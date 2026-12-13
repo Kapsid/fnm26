@@ -19,7 +19,7 @@ import 'package:fnm/shared/widgets/widgets.dart';
 ///
 /// [compact] is the hub's card: no goals column, a touch tighter, under a
 /// [GroupStandingHeader]. Shared by the senior and youth tables, so a U-21
-/// group reads exactly like the World Cup's.
+/// group reads exactly like the world finals'.
 class GroupStandingRow extends StatelessWidget {
   const GroupStandingRow({
     required this.pos,
@@ -84,11 +84,11 @@ class GroupStandingRow extends StatelessWidget {
                 children: [
                   FlagDisc(code(s.nationId), size: 22),
                   const SizedBox(width: AppSpacing.sm),
+                  // "Bosnia" where "Bosnia and Herzegovina" has no room.
                   Expanded(
-                    child: Text(
+                    child: NationNameText(
                       name(s.nationId),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      code: code(s.nationId),
                       style: AppTypography.bodySmall.copyWith(
                         fontWeight: isPlayer
                             ? FontWeight.w700

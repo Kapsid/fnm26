@@ -300,10 +300,9 @@ class TournamentHistory extends StatelessWidget {
                       FlagDisc(code(id), size: 20),
                       const SizedBox(width: AppSpacing.sm),
                       Expanded(
-                        child: Text(
+                        child: NationNameText(
                           name(id),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                          code: code(id),
                           style: AppTypography.bodySmall,
                         ),
                       ),
@@ -465,10 +464,9 @@ class TournamentHistory extends StatelessWidget {
       FlagDisc(code(nationId), size: champion ? 22 : 18),
       const SizedBox(width: AppSpacing.sm),
       Flexible(
-        child: Text(
+        child: NationNameText(
           name(nationId),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+          code: code(nationId),
           style: AppTypography.bodySmall.copyWith(
             fontWeight: champion ? FontWeight.w700 : FontWeight.w400,
             color: champion ? AppColors.onSurface : AppColors.onSurfaceVariant,

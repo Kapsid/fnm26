@@ -7,10 +7,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/features/squad/youth_championship_history_screen.dart';
+import 'package:fnm/features/squad/youth_competition_cards.dart';
+import 'package:fnm/shared/widgets/nation_name_text.dart';
 
 import '../helpers/seeded_save.dart';
 
@@ -19,10 +22,19 @@ import '../helpers/seeded_save.dart';
 void main() {
   /// Files one finished U-21 edition the manager's side won 2-1 in the
   /// final, and returns its key.
-  Future<String> seedEdition(WidgetTester tester, SeededSave save) async {
+  /// [opponent] names the beaten finalist (by default the first other
+  /// side of the confederation).
+  Future<String> seedEdition(
+    WidgetTester tester,
+    SeededSave save, {
+    String? opponent,
+  }) async {
     final me = save.nations.firstWhere((n) => n.id == save.nationId);
     final opp = save.nations.firstWhere(
-      (n) => n.id != save.nationId && n.confederation == me.confederation,
+      (n) =>
+          n.id != save.nationId &&
+          n.confederation == me.confederation &&
+          (opponent == null || n.name == opponent),
     );
     final mine = TeamId.of(save.nationId, TeamLevel.u21);
     final them = TeamId.of(opp.id, TeamLevel.u21);
@@ -166,6 +178,54 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('2-1'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    // Tester, 2026-12: the competition's name under the year ran out of
+    // its cell, and a long runner-up ran out of its own.
+    testWidgets('tablet: the year alone, a long name shortened, $size', (
+      tester,
+    ) async {
+      final save = await seedSave(tester, formFactor: FormFactor.tablet);
+      final key = await seedEdition(
+        tester,
+        save,
+        opponent: 'Bosnia and Herzegovina',
+      );
+      for (final kind in [null, YouthCompKind.u21]) {
+        await pumpRoute(
+          tester,
+          save,
+          youthChampionshipHistoryRoute(save.careerId, kind),
+          size: size,
+        );
+        expect(tester.takeException(), isNull);
+        final row = find.byKey(Key('youthChampHistory.edition.$key'));
+        expect(row, findsOneWidget);
+        expect(
+          find.descendant(of: row, matching: find.text('2027')),
+          findsOneWidget,
+        );
+        // The page is the competition's: its name is not repeated.
+        expect(
+          find.descendant(
+            of: row,
+            matching: find.text(
+              youthCompetitionLabel(
+                enL,
+                YouthCompKind.u21,
+                Confederation.europe,
+              ),
+            ),
+          ),
+          findsNothing,
+        );
+        final bih = find.descendant(
+          of: row,
+          matching: find.byType(NationNameText),
+        );
+        expect(bih, findsNWidgets(2));
+      }
       await tester.pumpWidget(const SizedBox());
     });
   }

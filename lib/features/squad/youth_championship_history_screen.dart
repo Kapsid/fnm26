@@ -361,10 +361,9 @@ class _NationLine extends StatelessWidget {
                     const SizedBox(width: AppSpacing.sm),
                   ],
                   Flexible(
-                    child: Text(
+                    child: NationNameText(
                       n?.name ?? '',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      code: n?.code ?? '',
                       style: AppTypography.bodyMedium.copyWith(
                         color: ours ? AppColors.primary : null,
                         fontWeight: bold || ours ? FontWeight.w700 : null,
@@ -610,32 +609,17 @@ class _EditionRow extends StatelessWidget {
               children: [
                 YouthLevelBadge(r.edition.kind.level),
                 const SizedBox(width: AppSpacing.xs),
-                // The year over the name, so a long name ("Kontinentale
-                // U-21-Meisterschaft (Europa)") never cuts it off.
+                // The year alone: the badge already says which side, and
+                // the page is the competition's own history, so its name
+                // under the year only repeated it (and overflowed the cell).
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '${r.edition.year}',
-                        maxLines: 1,
-                        style: AppTypography.labelMedium.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Text(
-                        youthCompetitionLabel(
-                          l,
-                          r.edition.kind,
-                          r.edition.confederation,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTypography.labelSmall.copyWith(
-                          color: AppColors.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
+                  child: Text(
+                    '${r.edition.year}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.labelMedium.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               ],

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/theme/app_colors.dart';
+import 'package:fnm/core/util/match_stage.dart';
 import 'package:fnm/domain/entities/career.dart';
+import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
@@ -11,6 +13,7 @@ import 'package:fnm/shared/widgets/primary_button.dart';
 
 import '../helpers/fixtures.dart';
 import '../helpers/pump_app.dart';
+import '../helpers/seeded_save.dart' show enL;
 
 HubData _hub({required bool drawWatched}) => HubData(
   career: Career(
@@ -65,6 +68,8 @@ Future<void> _pump(WidgetTester tester, HubData hub, {int unread = 0}) async {
 }
 
 void main() {
+  _shortCompetitionTests();
+
   testWidgets('shows the nation, the next fixture and Continue', (
     tester,
   ) async {
@@ -198,4 +203,68 @@ void main() {
     expect(find.text('99+'), findsOneWidget);
     expect(find.textContaining('Bosnia', findRichText: true), findsOneWidget);
   });
+}
+
+/// Tester, 2026-12: the next match's competition ran off the bar. Where the
+/// whole line does not fit, the fan's abbreviation of the competition goes
+/// in its place, and the full line stays in the chip's tooltip.
+void _shortCompetitionTests() {
+  for (final size in const [Size(1194, 834), Size(1024, 768)]) {
+    testWidgets('a long fixture abbreviates its competition, $size', (
+      tester,
+    ) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final hub = _hub(drawWatched: true);
+      final longNames = HubData(
+        career: hub.career,
+        group: null,
+        next: hub.next,
+        fixtures: const [],
+        nations: {
+          1: nation(id: 1, name: 'Saint Vincent and the Grenadines'),
+          2: nation(id: 2, name: 'Bosnia and Herzegovina'),
+        },
+        squadSize: 23,
+        squadRating: 75,
+        championNationId: null,
+        hasFinals: false,
+        nextDrawWatched: true,
+      );
+      await tester.pumpApp(
+        const Scaffold(body: TabletTopBar(careerId: 1)),
+        overrides: [
+          hubDataProvider(1).overrideWith((ref) async => longNames),
+          unreadMessagesProvider(1).overrideWith((ref) async => 0),
+          nextEventProvider(1).overrideWith(
+            (ref) async => const HubEvent(
+              kind: HubEventKind.advance,
+              label: 'Continue',
+              icon: Icons.play_arrow_rounded,
+            ),
+          ),
+        ],
+      );
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      final full = MatchStage.labelCompact(
+        enL,
+        hub.next!,
+        conf: Confederation.europe,
+      );
+      final tiny = MatchStage.tinyParts(enL, hub.next!, Confederation.europe);
+      expect(
+        find.byWidgetPredicate(
+          (w) => w is Tooltip && (w.message ?? '').contains(full),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining(tiny.competition, findRichText: true),
+        findsOneWidget,
+      );
+      expect(find.textContaining(full, findRichText: true), findsNothing);
+    });
+  }
 }

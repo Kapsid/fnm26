@@ -522,12 +522,30 @@ class _BugSide extends StatelessWidget {
           ? codeLabel
           : LayoutBuilder(
               builder: (context, constraints) {
+                // A youth side's name carries its level ("Czechia U-21"):
+                // the name goes without it and the level takes the same
+                // tag the code does, so the two sides read alike whether
+                // one is named and the other coded (tester, 2026-12: one
+                // read "U-21" in text, the other on the tag).
+                final level = MatchTeamLevel.of(context);
+                final tag = level == TeamLevel.senior
+                    ? null
+                    : teamLevelLabel(AppLocalizations.of(context), level);
+                var bare = name;
+                if (tag != null && bare.endsWith(' $tag')) {
+                  bare = bare.substring(0, bare.length - tag.length - 1);
+                }
                 final full = capsFor(
-                  name,
+                  bare,
                   Localizations.localeOf(context).languageCode,
                 );
+                // Measured with the level in text, a touch wider than its
+                // tag, so a name that fits keeps its tag in the room too.
                 final painter = TextPainter(
-                  text: TextSpan(text: full, style: _style),
+                  text: TextSpan(
+                    text: tag == null ? full : '$full $tag',
+                    style: _style,
+                  ),
                   textDirection: Directionality.of(context),
                   textScaler: MediaQuery.textScalerOf(context),
                   maxLines: 1,
@@ -539,12 +557,18 @@ class _BugSide extends StatelessWidget {
                 return Align(
                   alignment: align,
                   widthFactor: 1,
-                  child: Text(
-                    full,
-                    key: matchBugSideNameKey,
-                    maxLines: 1,
-                    softWrap: false,
-                    style: _style,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        full,
+                        key: matchBugSideNameKey,
+                        maxLines: 1,
+                        softWrap: false,
+                        style: _style,
+                      ),
+                      const MatchLevelTag(before: 4),
+                    ],
                   ),
                 );
               },

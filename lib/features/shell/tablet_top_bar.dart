@@ -19,7 +19,7 @@ import 'package:fnm/features/hub/hub_event_button.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/messages/message_providers.dart';
 import 'package:fnm/features/squad/youth_competition_cards.dart'
-    show youthEditionLabel;
+    show youthEditionLabel, youthEditionShortLabel;
 import 'package:fnm/features/squad/youth_competition_providers.dart'
     show youthPendingMatchProvider;
 import 'package:fnm/l10n/app_localizations.dart';
@@ -226,29 +226,22 @@ class _NextChip extends StatelessWidget {
         ? '${name(next.homeNationId)} ${l.hubVs.toLowerCase()} '
               '${name(next.awayNationId)}'
         : l.topBarDrawPending;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLow,
-        borderRadius: AppRadii.lgAll,
-        border: Border.all(color: AppColors.outlineVariant),
-      ),
-      child: Text.rich(
-        TextSpan(
-          children: [
-            TextSpan(text: '${l.topBarNext}  ', style: TabletText.barMeta),
-            TextSpan(text: teams, style: TabletText.barStrong),
-            TextSpan(
-              text:
-                  '  ${MatchStage.labelCompact(l, next, conf: hub.nations[hub.career.nationId]?.confederation)}, '
-                  '${AppDate.dayMonth(context, next.date)}',
-              style: TabletText.barMeta,
-            ),
-          ],
-        ),
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
+    final conf = hub.nations[hub.career.nationId]?.confederation;
+    final day = AppDate.dayMonth(context, next.date);
+    final full = MatchStage.labelCompact(l, next, conf: conf);
+    // Where the bar is short of room, the fan's abbreviation of the
+    // competition ("EC Q · MD 1") rather than its name cut off mid-word.
+    final tiny = conf == null ? null : MatchStage.tinyParts(l, next, conf);
+    return _ChipFrame(
+      lead: [
+        TextSpan(text: '${l.topBarNext}  ', style: TabletText.barMeta),
+        TextSpan(text: teams, style: TabletText.barStrong),
+      ],
+      tail: '  $full, $day',
+      shortTail: tiny == null
+          ? null
+          : '  ${[tiny.competition, ?tiny.stage].join(' · ')}, $day',
+      tooltip: '$teams, $full, $day',
     );
   }
 }
@@ -278,36 +271,92 @@ class _YouthNextChip extends StatelessWidget {
         : l.teamU21Label;
     String name(int team) =>
         hub.nations[TeamId.nationOf(team)]?.name ?? l.hubUnknown;
-    return Container(
+    final teams =
+        '${name(match.home)} ${l.hubVs.toLowerCase()} ${name(match.away)}';
+    final day = AppDate.dayMonth(context, match.date);
+    final full = youthEditionLabel(l, match.edition);
+    return _ChipFrame(
       key: chipKey,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLow,
-        borderRadius: AppRadii.lgAll,
-        border: Border.all(color: AppColors.outlineVariant),
-      ),
-      child: Text.rich(
-        TextSpan(
-          children: [
-            TextSpan(text: '${l.topBarNext}  ', style: TabletText.barMeta),
-            TextSpan(text: '$side ', style: TabletText.barMeta),
-            TextSpan(
-              text:
-                  '${name(match.home)} ${l.hubVs.toLowerCase()} '
-                  '${name(match.away)}',
-              style: TabletText.barStrong,
-            ),
-            TextSpan(
-              text:
-                  '  ${youthEditionLabel(l, match.edition)}, '
-                  '${AppDate.dayMonth(context, match.date)}',
-              style: TabletText.barMeta,
-            ),
-          ],
-        ),
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
+      lead: [
+        TextSpan(text: '${l.topBarNext}  ', style: TabletText.barMeta),
+        TextSpan(text: '$side ', style: TabletText.barMeta),
+        TextSpan(text: teams, style: TabletText.barStrong),
+      ],
+      tail: '  $full, $day',
+      // The side's level is already before the teams: the championship's
+      // short name ("Continental Championship 2027") where room is short.
+      shortTail: '  ${youthEditionShortLabel(l, match.edition)}, $day',
+      tooltip: '$side $teams, $full, $day',
     );
   }
+}
+
+/// A "Next" chip's pill: [lead] (the label and the teams), then [tail]
+/// (the competition and the day) on one line, [shortTail] in its place when
+/// the whole line would not fit, an ellipsis only after that, and the whole
+/// line in full on a long press.
+class _ChipFrame extends StatelessWidget {
+  const _ChipFrame({
+    required this.lead,
+    required this.tail,
+    required this.tooltip,
+    this.shortTail,
+    super.key,
+  });
+
+  final List<InlineSpan> lead;
+  final String tail;
+  final String? shortTail;
+  final String tooltip;
+
+  static const EdgeInsets _padding = EdgeInsets.symmetric(
+    horizontal: 12,
+    vertical: 6,
+  );
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      TextSpan line(String t) => TextSpan(
+        children: [
+          ...lead,
+          TextSpan(text: t, style: TabletText.barMeta),
+        ],
+      );
+      var shown = line(tail);
+      final short = shortTail;
+      if (short != null && box.maxWidth.isFinite) {
+        final painter = TextPainter(
+          text: TextSpan(
+            style: DefaultTextStyle.of(context).style,
+            children: [shown],
+          ),
+          maxLines: 1,
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+        )..layout();
+        // The pill's padding and border take their share of the room.
+        if (painter.width > box.maxWidth - _padding.horizontal - 2) {
+          shown = line(short);
+        }
+        painter.dispose();
+      }
+      return Tooltip(
+        message: tooltip,
+        child: Container(
+          padding: _padding,
+          decoration: BoxDecoration(
+            color: AppColors.surfaceContainerLow,
+            borderRadius: AppRadii.lgAll,
+            border: Border.all(color: AppColors.outlineVariant),
+          ),
+          child: Text.rich(
+            shown,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      );
+    },
+  );
 }

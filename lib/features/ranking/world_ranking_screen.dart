@@ -17,6 +17,7 @@ import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/services/nation/nation_short_names.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/features/shell/detail_pane_host.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -26,7 +27,7 @@ import 'package:go_router/go_router.dart';
 
 part 'world_ranking_tablet_layout.dart';
 
-/// FIFA-style world ranking of every nation, filterable by confederation, with
+/// The world ranking of every nation, filterable by confederation, with
 /// the player's team highlighted. Opens focused on the manager's own nation.
 ///
 /// The phone reads top down: the manager's own nation on a card (place,
@@ -611,12 +612,18 @@ class RankRow extends StatelessWidget {
                   FlagDisc(nation.code, size: 22),
                   const SizedBox(width: 10),
                   Expanded(
-                    // A name too long for the row gives way to its code
-                    // ("Bosnia and Herzegovina" to "BIH") rather than an
-                    // ellipsis.
+                    // A name too long for the row gives way to its short
+                    // form ("Bosnia and Herzegovina" to "Bosnia"), or else
+                    // its code, rather than an ellipsis.
                     child: WholeText(
                       nation.name,
-                      shortText: nation.shortCode,
+                      shortText:
+                          NationShortNames.shortFor(
+                            nation.code,
+                            nation.name,
+                            Localizations.localeOf(context).languageCode,
+                          ) ??
+                          nation.shortCode,
                       maxLines: 1,
                       shrinkBeforeShortening: 1,
                       breakWords: false,
