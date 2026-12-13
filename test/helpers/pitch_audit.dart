@@ -537,6 +537,24 @@ class PitchAudit {
           if (crossLat != null) fail(shot.t1, 'saved behind the goal line');
         }
       case ShotOutcome.wide:
+        // Wide off one of theirs for the corner that follows: struck into
+        // a defender (or the keeper) and on off him behind the line, wide
+        // of the goal.
+        final off = shot.toActor;
+        final struck = shot;
+        if (off != null && team(off) != m.teamNationId) {
+          final on = s.ballPhases
+              .whereType<FlightPhase>()
+              .where((p) => p.t0 >= struck.t1 - 1e-9 && !p.resting)
+              .firstOrNull;
+          final behind =
+              on != null &&
+              depth(on.to, dir) > PitchDims.length &&
+              lat(on.to, dir).abs() > PitchDims.goalHalfWidth;
+          if (!behind) fail(struck.t1, 'wide shot not deflected behind');
+          count('wide shot off a defender for the corner');
+          break;
+        }
         if (shot.toActor != null ||
             crossLat == null ||
             (crossLat.abs() <= PitchDims.goalHalfWidth + 0.11 &&

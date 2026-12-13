@@ -628,11 +628,13 @@ class _CornerPlan extends _DeadBallPlan {
     if (!taken) {
       final ob = outBy;
       if (ob != null && now.carrierId == ob) {
-        // Off his head (or his foot) and out behind.
+        // Off his head (or his foot) and out behind, over his own goal
+        // line on the corner's side.
         outBy = null;
-        final d = now.ball.distanceTo(out);
+        final to = _outFrom(now.ball) ?? _behind(now.ball);
+        final d = now.ball.distanceTo(to);
         return KickAction(
-          to: out,
+          to: to,
           arriveAt: t + math.max(d / 16, 0.3),
           peak: outHigh ? 1.5 : 0.3,
           fromHeight: outHigh ? headerHeight : 0,
@@ -681,6 +683,15 @@ class _CornerPlan extends _DeadBallPlan {
           if (r != null) return r;
         }
         wentOut = true;
+        // Still in play with nobody of theirs to put it out: the picture
+        // cuts to it set, never the ball played from open play to the
+        // flag (2D, 2026-12: "a corner happens because someone kicks the
+        // ball towards the corner flag").
+        if (_inPlay(now.ball) && now.ball.distanceTo(ballSpot) > 3) {
+          if (!settledIn(t) || lateCut) return null;
+          lateCut = true;
+          return cutTo(t, now, keeperAt: keeperSpot);
+        }
         // Out of play, and the taker fetches it and puts it on the arc
         // himself: never a ball rolling there on its own, off the
         // defender who put it out (2D, 2026-12-06: "the corners are
@@ -764,11 +775,22 @@ class _CornerPlan extends _DeadBallPlan {
     wentOut = true;
     final car = now.carrierId;
     if (car != null && now.teams[car] == opp) {
-      return place(t, now, out, speed: 18);
+      // Already his: hacked clear under pressure and sliced behind, never
+      // a ball calmly rolled to the flag. Too far off the line or the
+      // wrong side of goal for that: no run out.
+      final to = _outFrom(now.ball);
+      if (to == null) return null;
+      final d = now.ball.distanceTo(to);
+      return KickAction(
+        to: to,
+        arriveAt: t + math.max(d / 18, 0.3),
+        peak: math.min(1 + 0.1 * d, 3),
+      );
     }
     final defs = available(now, opp)
         .where((o) => !now.keepers.contains(o))
         .where((o) => now.players[o]!.distanceTo(now.ball) < 25)
+        .where((o) => _outFrom(now.players[o]!) != null)
         .toList();
     final d = nearest(now, defs, now.ball);
     if (d == null) return null;
@@ -783,6 +805,34 @@ class _CornerPlan extends _DeadBallPlan {
       peak: outHigh ? math.min(1.5 + 0.08 * dist, 3.5) : 0.2,
       toHeight: outHigh ? headerHeight : 0,
     );
+  }
+
+  /// Where a defender's touch from [b] puts the ball behind for the
+  /// corner: on toward his own goal line, drifting to the corner's side,
+  /// over it wide of the post on that side; null when [b] is too far from
+  /// the line (never a clearance run 20 m to the flag) or the line wide
+  /// of the post is too far across to reach by a believable deflection.
+  Offset2? _outFrom(Offset2 b) {
+    final span = _goalLine - depthOf(b);
+    if (span < 0.3 || span > 24) return null;
+    final post = PitchDims.goalHalfWidth + 1.2;
+    final drift = span * (0.25 + 0.45 * _unit(c.seed, 307));
+    final lat = math.max(
+      sigma * latOf(b) + drift,
+      post + 2 * _unit(c.seed, 311),
+    );
+    if (lat > 30) return null;
+    // Never more across than 60 degrees off straight behind.
+    if (lat - sigma * latOf(b) > 1.7 * span) return null;
+    final line = at(_goalLine, sigma * lat);
+    return line + (line - b).unit * (1.2 + _unit(c.seed, 313));
+  }
+
+  /// Straight behind from [b] on the corner's side, wide of the post: for
+  /// a touch [_outFrom] has no way out for.
+  Offset2 _behind(Offset2 b) {
+    final lat = math.max(sigma * latOf(b), PitchDims.goalHalfWidth + 1.5);
+    return at(_goalLine + 1.5, sigma * lat);
   }
 
   /// The defender who puts it out, while he is about it.
