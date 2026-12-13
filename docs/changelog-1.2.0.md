@@ -1,6 +1,6 @@
 # Changelog 1.2.0 (54): vše od 1.1.4 (53, b7bff76e)
 
-Úplný seznam změn pro testování, 214 commitů od 1. do 9. 12. 2026.
+Úplný seznam změn pro testování, 261 commitů od 1. do 13. 12. 2026.
 Texty do obchodů jsou v `docs/release-notes-1.2.0.md`.
 
 ## Nákupy a refundy (nejdůležitější k otestování)
@@ -37,6 +37,17 @@ Texty do obchodů jsou v `docs/release-notes-1.2.0.md`.
 - Rozpočet vede na nastavení mládeže; událost na hubu, krok v průvodci, karta při překročení limitu.
 - Tablet: hub mládeže, stránky týmů, pool; čip Next ukazuje dnešní mládežnický zápas.
 - Oprava: Jižní Amerika se už nezasekne v mládežnických hracích dnech.
+- **Nový hub mládeže:** nadcházející zápas, 5 nejlepších hráčů, zaměření akademie, odkaz na pyramidu, karty týmů a nastavení (přepínač zpráv, nastavení mládeže). Umístění karty okna mládeže jde nastavit.
+- **Zaměření tréninku akademie** (nové), hned pod nejlepšími hráči.
+- **Mladý hráč roku** přepracován: jeden vítěz ročně, váha mládežnických šampionátů, hranice pro supertalenty.
+- Pyramida: jména mladých hráčů se už neořezávají kvůli údaji o zlepšení.
+- **Statistiky:** všechny mládežnické šampionáty (i ty zrovna nehrané) a skuteční vítězové z minulosti (svět U20 od 1977, Evropa U21 od 1978, Evropa U19/U18 od 1981, ostatní částečně).
+- Taktika mládeže: jasná volba „jako A-tým" nebo vlastní.
+- Každý mládežnický kádr má vždy aspoň 2 brankáře.
+- Odstraněna záložka historie na stránkách mládežnických šampionátů.
+- Řazení kádru podle pozice / kvality, hvězdičky top talentů; zprávy o výjimečných talentech chodí vždy.
+- Krátké názvy šampionátů v hlavičkách mládeže; úroveň mládeže u každého zápasu.
+- Oprava pádu při nominaci mládeže.
 
 ## Stadiony 2 (nové)
 
@@ -57,12 +68,42 @@ Texty do obchodů jsou v `docs/release-notes-1.2.0.md`.
 - Samostatní exekutoři rohů a přímých kopů.
 - Hráč zápasu zohledňuje odehrané minuty.
 - Dresy: červený hostující tým už nenastoupí proti červenému domácímu.
+- Únava v zápase o 16 % nižší.
+- Góly mají rozehrávku; obránci ve vápně zůstávají mezi útočníkem a brankou; méně osamocených útočníků.
+- Střídání už nepřehrává znovu předchozí klip (zaseklá animace).
+- Míč se od tyče a břevna skutečně odrazí (už nezůstane viset).
+- Rohy vznikají z teče obránce za vlastní brankovou čáru, ne z míče kopnutého k praporku.
+- Bez zlatého rámečku branky ve finále.
+- Brankář skáče po linii míče, pestřejší zakončení, zákroky, kličky, oslavy, míč v síti, žlutá čára ofsajdu.
+- První zápas v klasických dresech, plošší střely, červené karty mimo hru před výkopem.
 
 ## Disciplína a absence
 
 - Tresty: druhé žluté, tresty soupeřů, přátelské zápasy, finále i mládež se počítají správně.
 - Trest se ukazuje jen u zápasu, který opravdu vynechá; živá tabulka nejlepších třetích sleduje živé pořadí.
 - Absence říkají proč a do kdy: důvod trestu, návrat, značka posledního varování; krátký odznak s detailem po klepnutí.
+
+## Losování
+
+- **Animovaná ceremonie losu finálových turnajů:** velká mísa, otevírání lístků, motiv podle poháru. Kvalifikace zůstávají v klasickém losu.
+- Nastavení **Styl losu**: Animovaný / Klasický.
+- Telefon zavibruje, když se vylosuje tvůj národ (v obou stylech).
+- **Žádné spoilery:** zprávy, posty na Y, tabulky ani skupiny se neukážou před ceremonií. Zpráva o losu přijde až po ní.
+- Skupina na hubu bere skupinu příštího zápasu (už ne skupinu finále a kvalifikace najednou).
+
+## Y
+
+- **Lajky, reposty a vlákna odpovědí**, ploché stříbrné provedení (jako Twitter, bez licencí).
+
+## Tablet a přetékání
+
+- Krátké názvy národů v úzkých buňkách (např. „Bosna"), v tabulkách jen vlajka.
+- Opraveno přetékání: historie šampionátů, národnost mladých hráčů, hráč zápasu, název soutěže v horní liště, štítek U21 v živé simulaci (jen jeden).
+
+## Ostatní
+
+- Nová hra: formulář nad klávesnicí; zaoblený návrhář dresů, správné barvy uložených sad.
+- Classic Cups: přepínač Svět/Evropa jako segmentové záložky, víc pořadatelů zalamuje vlajky nad titulem, rok ročníku v názvu živého zápasu, umístění ve skupinách v historii.
 
 ## Soutěže a kalendář
 
@@ -75,6 +116,14 @@ Texty do obchodů jsou v `docs/release-notes-1.2.0.md`.
 - Nové kariéry: skuteční pořadatelé prvního cyklu (EURO 2028 Británie a Irsko, MS 2030 Španělsko, Portugalsko, Maroko), bez ceremonie výběru pořadatele.
 - Hub se zastaví v den losu, který se manažera týká.
 - Skupina finále MS na hubu otevírá MS, ne kontinentální pohár.
+- **Roky ročníků všude:** šampionáty hrané dvakrát za cyklus (Afrika, Severní Amerika) uvádějí rok v názvu, v hubu, výsledcích, zprávách, pop-upech, postech na Y i v tiskovkách. Kvalifikace a finále dvou různých ročníků se už nepletou.
+- **Asijská kvalifikace:** přepínač kol otevřený na aktuálním kole; jedno pravidlo pro třetí místa ve 2. kole (při 9 skupinách nepostupuje žádný třetí).
+- **Pohár jižní Afriky:** nový formát, 12 týmů ve 3 skupinách po 4, do semifinále vítězové a nejlepší druhý. Staré savy fungují.
+- **Evropská kvalifikace:** tabulka týmů na druhých místech pod skupinami, férové porovnání (bez výsledků proti poslednímu).
+- **Severní Amerika:** legenda k Poháru národů vysvětluje, jak se z něj skládá příští šampionát; první šampionát podle skutečného posledního ročníku; manažer se dozví, jak vzniklo pole účastníků.
+- Pořadatelé kontinentálních šampionátů pro všechny konfederace; sdílená asijská kvalifikační kola.
+- South America Cup: ceremonie pořadatele, oznámení s hosty každý cyklus, hosté označení, pozvat lze i tvůj národ; zprávy jen pro jeho konfederaci.
+- Pevná místa ve finále v kalendáři, kompaktní banner pořadatele.
 
 ## Přátelské turnaje (nové)
 
@@ -103,6 +152,9 @@ Texty do obchodů jsou v `docs/release-notes-1.2.0.md`.
 - Naturalizace: nižší základní šance, úroveň budovy přidává; naturalizovaný si drží rating.
 - Učení pozice vyžaduje 60 minut.
 - Hráč, který odejde do zahraničního klubu, tam většinou zůstane.
+- Pozitivní traity jako ploché stříbrné tlačítka (negativní zůstávají varovné).
+- Výběr asistenta funguje na jedno klepnutí.
+- Varování ke standardním situacím.
 
 ## Jazyky
 
@@ -114,6 +166,8 @@ Texty do obchodů jsou v `docs/release-notes-1.2.0.md`.
 - Mazání účtů na Y (herních i přidaných).
 - Mazání výchozích sponzorů: jde to, dokud zůstane aspoň jeden sponzor každého typu smlouvy nabízený všem národům (vlastní sponzoři konkrétní země jdou smazat vždy). Smazaný sponzor se už nenabídne ani neobjeví na tabulích; smlouva uzavřená dřív platí dál. Formát balíčku 12, starší soubory se čtou beze změny.
 - Web editor: sekce Classic Cups.
+- Filtr hráčů podle věku: Vše / Senior / U21 / U19.
+- Limit kádru 40 → 50.
 
 ## Rychlost, velikost, Android
 
