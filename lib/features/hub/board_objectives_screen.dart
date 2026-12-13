@@ -320,8 +320,10 @@ List<({CycleObjective? objective, ObjectiveGap? gap})> objectiveRows(
     TournamentTier.continentalSecond => 1,
     TournamentTier.nationsCup => 2,
     TournamentTier.regional => 3,
-    TournamentTier.world => 4,
-    TournamentTier.clash => 5,
+    TournamentTier.regionalSecond => 4,
+    TournamentTier.regionalThird => 5,
+    TournamentTier.world => 6,
+    TournamentTier.clash => 7,
   };
   final rows = <({CycleObjective? objective, ObjectiveGap? gap})>[
     for (final o in objectives) (objective: o, gap: null),

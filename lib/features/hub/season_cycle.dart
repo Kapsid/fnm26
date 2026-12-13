@@ -205,6 +205,14 @@ extension SeasonCycle on SeasonService {
             conf: await _managerConfederation(careerId),
             edition: o.tier == TournamentTier.continentalSecond ? 1 : 0,
           ),
+        TournamentTier.regional ||
+        TournamentTier.regionalSecond ||
+        TournamentTier.regionalThird => await regionalBriefYear(
+          _comp,
+          career,
+          o.competition,
+          o.tier,
+        ),
         _ => null,
       };
       final comp = MsgComp(o.competition, year: editionYear);

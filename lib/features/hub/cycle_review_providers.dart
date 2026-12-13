@@ -354,7 +354,9 @@ cycleReviewProvider = FutureProvider.autoDispose.family<CycleReview?, int>((
       nation == null ? null : Trophies.forConfederation(nation.confederation),
     TournamentTier.nationsCup => Trophies.nationsCup,
     TournamentTier.clash => Trophies.continentalClash,
-    TournamentTier.regional => Trophies.forCompetitionName(
+    TournamentTier.regional ||
+    TournamentTier.regionalSecond ||
+    TournamentTier.regionalThird => Trophies.forCompetitionName(
       competition,
     ),
   };

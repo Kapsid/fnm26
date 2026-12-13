@@ -138,6 +138,10 @@ String withEditionYear(String stored, int? year) =>
 /// play-offs ([stored]) named with its finals [year]; null for any other
 /// competition.
 String? _editionLabel(AppLocalizations l, String stored, int year) {
+  // A regional cup is played more than once a cycle: its edition by year.
+  if (RegionalCups.names.contains(stored)) {
+    return l.recordsTrophyLatest(_byEnglishName(l)[stored] ?? stored, '$year');
+  }
   for (final e in ContinentalCups.byConfederation.entries) {
     final cup = e.value.name;
     if (stored == cup) return continentalEditionName(l, e.key, year);

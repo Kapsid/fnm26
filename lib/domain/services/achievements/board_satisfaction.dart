@@ -25,6 +25,12 @@ enum TournamentTier {
   /// like a Nations Cup, so two championships a cycle do not double the
   /// board's stake against a manager whose continent plays one.
   continentalSecond,
+
+  /// The second and third editions of a regional cup in a cycle (see
+  /// `RegionalCups.editionOf`): each a brief of its own, weighed as the
+  /// first.
+  regionalSecond,
+  regionalThird,
 }
 
 /// Where the manager's nation finished a tournament.
@@ -262,6 +268,16 @@ abstract final class BoardSatisfaction {
       Placing.third: 1,
     },
     TournamentTier.regional: {
+      Placing.champion: 7,
+      Placing.runnerUp: 3,
+      Placing.third: 1,
+    },
+    TournamentTier.regionalSecond: {
+      Placing.champion: 7,
+      Placing.runnerUp: 3,
+      Placing.third: 1,
+    },
+    TournamentTier.regionalThird: {
       Placing.champion: 7,
       Placing.runnerUp: 3,
       Placing.third: 1,
@@ -505,7 +521,9 @@ abstract final class BoardSatisfaction {
         TournamentTier.continental => (met: 12, step: 5),
         TournamentTier.nationsCup => (met: 5, step: 2),
         TournamentTier.clash => (met: 2, step: 1),
-        TournamentTier.regional => (met: 3, step: 1),
+        TournamentTier.regional ||
+        TournamentTier.regionalSecond ||
+        TournamentTier.regionalThird => (met: 3, step: 1),
         TournamentTier.continentalSecond => (met: 5, step: 2),
       };
 

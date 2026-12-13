@@ -122,7 +122,9 @@ abstract final class HistoricMoment {
     TournamentTier.continentalSecond ||
     TournamentTier.nationsCup ||
     TournamentTier.clash => 1,
-    TournamentTier.regional => 0,
+    TournamentTier.regional ||
+    TournamentTier.regionalSecond ||
+    TournamentTier.regionalThird => 0,
   };
 
   /// The cut-offs: a [surprise] from [surpriseFrom], a [fairytale] from

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/core/util/message_text.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
@@ -622,19 +623,20 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
             .where((c) => c.memberCodes.contains(me.code))
             .firstOrNull;
   if (regional != null) {
-    final brief = await _regionalBrief(
-      comp: comp,
-      careerId: careerId,
-      cup: regional,
-      cycle: career.cyclePointer,
-      wcYear: CareerService.worldCupYear(career.cyclePointer),
-      today: career.inGameDate,
-      nations: nations,
-      baseline: baseline,
-      nationId: career.nationId,
-      fixtures: fixtures,
+    out.addAll(
+      await _regionalBriefs(
+        comp: comp,
+        careerId: careerId,
+        cup: regional,
+        cycle: career.cyclePointer,
+        wcYear: CareerService.worldCupYear(career.cyclePointer),
+        today: career.inGameDate,
+        nations: nations,
+        baseline: baseline,
+        nationId: career.nationId,
+        fixtures: fixtures,
+      ),
     );
-    if (brief != null) out.add(brief);
   }
 
   // --- The World Cup ---------------------------------------------------------
@@ -704,7 +706,12 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
         career.nationId,
       );
   if (afcOut) wcActual = 0;
-  if (wcActual == 0 && wcDrawn == null && !afcOut) {
+  // Not in the finals, whether or not a draw is stored: the campaign is
+  // judged on its qualifying group. A side that won its group and still
+  // missed out (a host took a place, and the play-off went against it)
+  // met a "top half" brief; reading the missing draw as a bottom half
+  // told it otherwise.
+  if (wcActual == 0 && !afcOut) {
     wcActual = await _qualifyingOrdinal(
       comp: comp,
       careerId: careerId,
@@ -748,7 +755,7 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
 /// cup's field at the start of the cycle: the best side is told to win it,
 /// the second to reach the final, the third and fourth the semi-finals; the
 /// rest get no brief. Settled the day the cup's honour is filed.
-Future<ObjectiveOutcome?> _regionalBrief({
+Future<List<ObjectiveOutcome>> _regionalBriefs({
   required CompetitionRepository comp,
   required int careerId,
   required RegionalCup cup,
@@ -767,47 +774,99 @@ Future<ObjectiveOutcome?> _regionalBrief({
     wcYear,
     cup,
   );
-  int? slot;
-  for (var i = 0; i < years.length && slot == null; i++) {
-    if (await comp.hasTournament(
-      careerId,
-      RegionalCups.kind,
-      confederation: RegionalCups.confederation,
-      edition: RegionalCups.editionOf(cup, i),
-    )) {
-      slot = i;
-    }
-  }
-  if (slot == null) {
-    // Not an edition already on file as real history (the 1.1.2 calendar
-    // opens a new career's first cycle on December 2026, the last edition
-    // the history holds): there is nothing left to brief in it.
-    final filed = {
-      for (final h in await comp.honours(careerId))
-        if (h.competition == cup.name) h.year,
-    };
-    for (var i = 0; i < years.length && slot == null; i++) {
-      if (filed.contains(years[i])) continue;
-      if (!today.isAfter(RegionalCups.latestDraw(cup, years[i]))) slot = i;
-    }
-  }
-  if (slot == null) return null;
-  final year = years[slot];
   final field = RegionalCups.fieldOf(
     cup,
     nations,
     rankById: baseline.isEmpty ? null : baseline,
   );
   final place = field.indexOf(nationId) + 1;
-  if (place == 0 || place > 4) return null;
+  if (place == 0 || place > 4) return const [];
   final target = switch (place) {
     1 => 7,
     2 => 6,
     _ => 5,
   };
-  final honour = (await comp.honours(
-    careerId,
-  )).where((h) => h.competition == cup.name && h.year == year).firstOrNull;
+  final honours = await comp.honours(careerId);
+  final out = <ObjectiveOutcome>[];
+  // Every edition of the cycle is a brief of its own, as a championship
+  // played twice a cycle is: an edition drawn, or one still to be drawn.
+  // Not an edition already on file as real history (the 1.1.2 calendar
+  // opens a new career's first cycle on December 2026, the last edition
+  // the history holds), nor one whose draw the clock has passed.
+  for (
+    var slot = 0;
+    slot < years.length && slot < regionalTiers.length;
+    slot++
+  ) {
+    final year = years[slot];
+    final drawn = await comp.hasTournament(
+      careerId,
+      RegionalCups.kind,
+      confederation: RegionalCups.confederation,
+      edition: RegionalCups.editionOf(cup, slot),
+    );
+    final honour = honours
+        .where((h) => h.competition == cup.name && h.year == year)
+        .firstOrNull;
+    if (!drawn &&
+        (honour != null || today.isAfter(RegionalCups.latestDraw(cup, year)))) {
+      continue;
+    }
+    out.add(
+      _regionalOutcome(
+        cup: cup,
+        tier: regionalTiers[slot],
+        year: year,
+        target: target,
+        honour: honour,
+        nationId: nationId,
+        fixtures: fixtures,
+      ),
+    );
+  }
+  return out;
+}
+
+/// The tier of a regional cup's brief by its edition in the cycle (see
+/// [RegionalCups.editionOf]): first, second, third.
+const List<TournamentTier> regionalTiers = [
+  TournamentTier.regional,
+  TournamentTier.regionalSecond,
+  TournamentTier.regionalThird,
+];
+
+/// The year of the regional cup edition a [tier] brief is about (see
+/// [regionalTiers]), or null for any other brief.
+Future<int?> regionalBriefYear(
+  CompetitionRepository comp,
+  Career career,
+  String competition,
+  TournamentTier tier,
+) async {
+  final slot = regionalTiers.indexOf(tier);
+  if (slot < 0) return null;
+  final cup = RegionalCups.all.where((c) => c.name == competition).firstOrNull;
+  if (cup == null) return null;
+  final years = await RegionalCups.yearsFor(
+    comp,
+    career.id,
+    career.cyclePointer,
+    CareerService.worldCupYear(career.cyclePointer),
+    cup,
+  );
+  return slot < years.length ? years[slot] : null;
+}
+
+/// One edition's regional brief, graded.
+ObjectiveOutcome _regionalOutcome({
+  required RegionalCup cup,
+  required TournamentTier tier,
+  required int year,
+  required int target,
+  required Honour? honour,
+  required int nationId,
+  required List<Fixture> fixtures,
+}) {
   final r = RegionalCups.roundsOf(cup);
   final mine = [
     for (final f in fixtures)
@@ -835,7 +894,7 @@ Future<ObjectiveOutcome?> _regionalBrief({
       : 0;
   final decided = honour != null;
   return (
-    tier: TournamentTier.regional,
+    tier: tier,
     competition: cup.name,
     target: target,
     decided: decided,
@@ -868,10 +927,23 @@ cycleObjectivesProvider = FutureProvider.autoDispose
       // Only a World Championship run that stopped at the knockout rung needs
       // the fixtures, to tell the last 32 from the last 16.
       var roundOf32 = false;
+      final career = await ref.watch(careerRepositoryProvider).byId(careerId);
+      // A regional cup plays more than one edition a cycle: each brief is
+      // named with its year.
+      final regionalYears = <TournamentTier, int?>{
+        if (career != null)
+          for (final o in outcomes)
+            if (regionalTiers.contains(o.tier))
+              o.tier: await regionalBriefYear(
+                ref.watch(competitionRepositoryProvider),
+                career,
+                o.competition,
+                o.tier,
+              ),
+      };
       if (outcomes.any(
         (o) => o.tier == TournamentTier.world && o.actual == 3,
       )) {
-        final career = await ref.watch(careerRepositoryProvider).byId(careerId);
         if (career != null) {
           roundOf32 = endedAtRoundOf32(
             await ref
@@ -891,6 +963,11 @@ cycleObjectivesProvider = FutureProvider.autoDispose
               // A biennial championship's second edition of the cycle.
               final name when o.tier == TournamentTier.continentalSecond =>
                 l.objectiveSecondEdition(competitionLabel(l, name)),
+              final name when regionalYears[o.tier] != null => competitionLabel(
+                l,
+                name,
+                year: regionalYears[o.tier],
+              ),
               final name => competitionLabel(l, name),
             },
             label: _labelFor(
