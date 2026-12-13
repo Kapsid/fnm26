@@ -353,7 +353,7 @@ class _Shot {
               (saveKind == _SaveKind.corner || saveKind == _SaveKind.overBar)
           ? 1.4
           : 0.2,
-    ShotOutcome.wide => cornerNext != null ? 1.1 : 0.7,
+    ShotOutcome.wide => cornerNext != null ? 1.5 : 0.7,
     ShotOutcome.woodwork => 0.8,
     ShotOutcome.blocked => 0.5,
   };
@@ -373,14 +373,14 @@ class _Shot {
 
   /// Who a wide shot from [b] goes off for the corner next: a defender
   /// standing in its path toward goal, else the keeper on his line.
-  int? _offWhom(ScriptState now, Offset2 b) {
+  int? _offWhom(ScriptState now, Offset2 b, {bool keeperOnly = false}) {
     final g = p.goal;
     final span = b.distanceTo(g);
     final ahead = (g - b).unit;
     int? best;
     var bestAcross = 3.5;
     for (final id in p.available(now, p.opp)) {
-      if (now.keepers.contains(id)) continue;
+      if (keeperOnly || now.keepers.contains(id)) continue;
       final rel = now.players[id]! - b;
       final along = rel.x * ahead.x + rel.y * ahead.y;
       final across = (rel.x * ahead.y - rel.y * ahead.x).abs();
@@ -400,7 +400,16 @@ class _Shot {
   /// it).
   BallAction? _offHimBehind(double t, ScriptState now) {
     final car = now.carrierId;
-    if (deflectDone || car == null || car != blocker) return null;
+    if (deflectDone) {
+      // Out and lying: back out to the corner's arc, as a save turned
+      // behind is, never left lying by the goal.
+      if (backDone || car != null) return null;
+      behindAt ??= t;
+      if (t < behindAt! + 0.2) return null;
+      backDone = true;
+      return _backForCorner(t, now);
+    }
+    if (car == null || car != blocker) return null;
     deflectDone = true;
     final cn = cornerNext!;
     final sign = cn.left ? -1.0 : 1.0;
@@ -716,19 +725,25 @@ class _Shot {
         // Wide for the corner the record has next: off a defender in its
         // path (or the keeper's fingertips) and behind, never a shot of
         // the attackers' own rolling out for a corner.
-        final off = cornerNext == null ? null : _offWhom(now, b);
+        // A free kick goes over the wall to the keeper's fingertips.
+        final off = cornerNext == null
+            ? null
+            : _offWhom(now, b, keeperOnly: wallDepth != null);
         if (off != null) {
           offDefender = true;
           blocker = off;
-          deflectHeight = math.min(fromHeight, 1.1);
           final d = b.distanceTo(now.players[off]!);
+          final toH = wallDepth != null ? 1.6 : math.min(fromHeight, 1.2);
+          deflectHeight = toH;
           return KickAction(
             shot: true,
             toPlayerId: off,
             arriveAt: arr(d, v, atLeast: 0.12),
-            peak: fromHeight > 1 ? 0 : 0.2,
+            peak: wallDepth != null
+                ? peakOver(p.depthOf(now.players[off]!), 0)
+                : (fromHeight > 1 ? 0 : 0.2),
             fromHeight: fromHeight,
-            toHeight: math.min(fromHeight, 1.2),
+            toHeight: toH,
             byPlayerId: by,
           );
         }
