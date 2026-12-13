@@ -88,6 +88,7 @@ import 'package:fnm/features/share/match_share_card.dart';
 import 'package:fnm/features/share/share_data.dart';
 import 'package:fnm/features/share/share_sheet.dart';
 import 'package:fnm/features/shell/detail_pane_host.dart' show openPlayer;
+import 'package:fnm/features/squad/youth_identity.dart' show teamLevelLabel;
 import 'package:fnm/features/studio/studio_broadcast.dart'
     show broadcastBugStyleProvider, retroFilterProvider;
 import 'package:fnm/features/studio/studio_kits.dart';

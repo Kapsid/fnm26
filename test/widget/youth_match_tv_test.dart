@@ -219,30 +219,36 @@ void main() {
     });
   }
 
-  testWidgets('tablet: the broadcast header names the level', (tester) async {
-    await pumpMatch(
+  // Tester, 2026-12: one side read "U-21" in text, the other on the tag.
+  // Named or coded, every side now carries the one tag.
+  for (final size in const [Size(1366, 1024), Size(1194, 834)]) {
+    testWidgets('tablet: both sides of the header tag the level, $size', (
       tester,
-      youthPreview(TeamLevel.u21),
-      size: const Size(1366, 1024),
-      formFactor: FormFactor.tablet,
-    );
-    expect(tester.takeException(), isNull);
-    final header = find.byKey(matchTvHeaderKey);
-    expect(header, findsOneWidget);
-    // Each side's name, whole where it fits, or its code with the tag.
-    final named = find.descendant(
-      of: header,
-      matching: find.byKey(matchBugSideNameKey),
-    );
-    final tagged = find.descendant(
-      of: header,
-      matching: find.byKey(matchLevelTagKey),
-    );
-    expect(named.evaluate().length + tagged.evaluate().length, 2);
-    for (final e in named.evaluate()) {
-      expect((e.widget as Text).data, endsWith('U-21'));
-    }
-  });
+    ) async {
+      await pumpMatch(
+        tester,
+        youthPreview(TeamLevel.u21),
+        size: size,
+        formFactor: FormFactor.tablet,
+      );
+      expect(tester.takeException(), isNull);
+      final header = find.byKey(matchTvHeaderKey);
+      expect(header, findsOneWidget);
+      final named = find.descendant(
+        of: header,
+        matching: find.byKey(matchBugSideNameKey),
+      );
+      final tagged = find.descendant(
+        of: header,
+        matching: find.byKey(matchLevelTagKey),
+      );
+      expect(tagged, findsNWidgets(2));
+      expect(tags(tester).map((t) => t.data).toSet(), {'U-21'});
+      for (final e in named.evaluate()) {
+        expect((e.widget as Text).data, isNot(contains('U-21')));
+      }
+    });
+  }
 
   // Owner, 2026-12-09: in the text view a youth side was marked U-21 on
   // some rows and not on others. Every code it prints carries the level.
@@ -312,7 +318,7 @@ void main() {
               level: level,
               nationName: 'Czech Republic',
               nationCode: 'CZE',
-              subtitle: 'U-21 Euro · Group A',
+              subtitle: 'U-21 Championship · Group A',
               trailing: const Text('switch'),
             ),
           ),

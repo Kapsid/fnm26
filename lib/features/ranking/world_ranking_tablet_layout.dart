@@ -278,7 +278,13 @@ List<GridColumnSet<Nation>> rankingColumnSets(
                 Flexible(
                   child: WholeText(
                     n.name,
-                    shortText: n.shortCode,
+                    shortText:
+                        NationShortNames.shortFor(
+                          n.code,
+                          n.name,
+                          l.localeName,
+                        ) ??
+                        n.shortCode,
                     maxLines: 1,
                     shrinkBeforeShortening: 1,
                     breakWords: false,

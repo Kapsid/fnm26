@@ -255,7 +255,10 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(inHeader('Away Striker'), findsOneWidget);
       expect(inHeader('8.7'), findsOneWidget);
-      expect(inHeader('Portugal'), findsOneWidget);
+      // The flag alone, its nation in the tooltip: no name to run out of
+      // room in a tablet's side column.
+      expect(inHeader('Portugal'), findsNothing);
+      expect(find.byTooltip('Portugal'), findsOneWidget);
       expect(inHeader(enL.tacticsAgeOnly(27)), findsOneWidget);
       expect(inHeader("81'"), findsOneWidget);
       expect(inHeader(enL.ratingPlayerOfTheMatch), findsOneWidget);
@@ -288,9 +291,42 @@ void main() {
         ),
       );
       expect(inHeader('Home Forward'), findsOneWidget);
-      expect(inHeader('Czechia'), findsOneWidget);
+      expect(find.byTooltip('Czechia'), findsOneWidget);
       expect(find.text('Away Striker'), findsNothing);
     });
+
+    // Tester, 2026-12: in a tablet's side column the nation's name ran
+    // out of room. The flag alone, at any width.
+    for (final width in const [260.0, 300.0, 390.0]) {
+      testWidgets('the flag alone, nothing overflows, at $width', (
+        tester,
+      ) async {
+        await _pump(
+          tester,
+          SizedBox(
+            width: width,
+            child: PlayerOfMatchHeader(
+              result: _result(),
+              nationCode: 'BIH',
+              nationName: 'Bosnia and Herzegovina',
+              age: 19,
+            ),
+          ),
+          size: Size(width, 900),
+          scale: 1.3,
+        );
+        expect(tester.takeException(), isNull);
+        expect(inHeader('Bosnia and Herzegovina'), findsNothing);
+        expect(find.byTooltip('Bosnia and Herzegovina'), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byType(PlayerOfMatchHeader),
+            matching: find.byType(FlagDisc),
+          ),
+          findsOneWidget,
+        );
+      });
+    }
 
     testWidgets('a keeper leads with his saves', (tester) async {
       await _pump(

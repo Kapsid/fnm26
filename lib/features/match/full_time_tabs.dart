@@ -126,18 +126,21 @@ class PlayerOfMatchHeader extends StatelessWidget {
       disc: motm.rating.toStringAsFixed(1),
       name: motm.playerName,
       meta: [
-        if (code != null) ...[
-          FlagDisc(code, size: 16),
-          const SizedBox(width: AppSpacing.xs),
-        ],
-        Flexible(
-          child: Text(
-            nationName ?? '',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: profileMetaStyle,
+        // The flag alone where there is one: in a tablet's side column the
+        // nation's name ran out of room beside the position.
+        if (code != null && nationName != null)
+          Tooltip(message: nationName, child: FlagDisc(code, size: 16))
+        else if (code != null)
+          FlagDisc(code, size: 16)
+        else
+          Flexible(
+            child: Text(
+              nationName ?? '',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: profileMetaStyle,
+            ),
           ),
-        ),
         profileMetaDot(),
         Flexible(flex: 0, child: ProfileChip(motm.position.label)),
       ],

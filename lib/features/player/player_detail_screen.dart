@@ -57,6 +57,10 @@ part 'player_tablet_layout.dart';
 typedef _PlayerView = ({
   Player? player,
   Nation? nation,
+
+  /// The nation the save's manager coaches, if any: one of its own boys
+  /// needs no nation spelled out on his card.
+  int? careerNationId,
   int goals,
   PlayerCareerStats? stats,
 
@@ -173,6 +177,7 @@ _playerDetailProvider = FutureProvider.autoDispose
         scout: career?.staffScout ?? StaffTier.none,
         player: player,
         nation: nation,
+        careerNationId: career?.nationId,
         goals: goals,
         stats: stats,
         spot: spot,
@@ -391,23 +396,34 @@ _playerSections(
       : (view.stats?.goals ?? 0);
   final form = view.stats?.formRating ?? 0;
 
+  // One of the manager's own youth boys: whose he is goes without saying,
+  // so his card keeps the flag and drops the name (in a tablet's side pane
+  // "Hungarian" took the room the position and age needed).
+  final ownYouth =
+      view.nation != null &&
+      p.nationId == view.careerNationId &&
+      YouthLevel.forAge(p.age) != null;
   final header = ProfileHeaderCard(
     key: PlayerDetailScreen.headerKey,
     disc: '${p.overall}',
     name: p.name,
     meta: [
       if (view.nation != null) ...[
-        FlagDisc(view.nation!.code, size: 16),
+        Tooltip(
+          message: view.nation!.name,
+          child: FlagDisc(view.nation!.code, size: 16),
+        ),
         const SizedBox(width: AppSpacing.xs),
       ],
-      Flexible(
-        child: Text(
-          view.nation?.name ?? '',
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: profileMetaStyle,
+      if (!ownYouth)
+        Flexible(
+          child: Text(
+            view.nation?.name ?? '',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: profileMetaStyle,
+          ),
         ),
-      ),
       profileMetaDot(),
       Flexible(flex: 0, child: ProfileChip(p.position.label)),
       profileMetaDot(),
