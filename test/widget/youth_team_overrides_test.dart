@@ -66,7 +66,10 @@ void main() {
     final scope = scopeOf(tester, TacticsScreen);
     expect(scope, isNot(same(save.container)));
     expect(scope.read(tacticsHostProvider).team, TeamLevel.u21);
+    expect(scope.read(tacticsHostProvider).readOnly, isFalse);
     expect(find.byKey(YouthReadOnlyBanner.bannerKey), findsNothing);
+    // The way back to the senior plan stays offered.
+    expect(find.byKey(YouthTacticSourceBanner.bannerKey), findsOneWidget);
     final next = seniorBefore == Formation.f442
         ? Formation.f433
         : Formation.f442;
@@ -97,19 +100,24 @@ void main() {
     });
   });
 
-  testWidgets('linked to the senior side: read-only, then its own copy', (
+  testWidgets('linked to the senior side: read-only, own copy, and back', (
     tester,
   ) async {
     final save = await seedSave(tester);
     final id = save.careerId;
     final u19 = TeamId.of(save.nationId, TeamLevel.u19);
-    await pumpRoute(tester, save, '${Routes.tactics}?careerId=$id&team=u19');
-    expect(find.byKey(YouthReadOnlyBanner.bannerKey), findsOneWidget);
-    expect(find.text(enL.youthUseOwnTactic), findsOneWidget);
-    final scope = scopeOf(tester, TacticsScreen);
     final db = save.container.read(appDatabaseProvider);
+    Future<YouthTacticSource> source() async =>
+        (await save.container.read(youthTeamRepositoryProvider).setup(id, u19))
+            .tacticSource;
+    await pumpRoute(tester, save, '${Routes.tactics}?careerId=$id&team=u19');
+    expect(find.byKey(YouthTacticSourceBanner.bannerKey), findsOneWidget);
+    expect(find.text(enL.youthUseOwnTactic), findsOneWidget);
+    expect(find.text(enL.youthTacticFollowSenior), findsOneWidget);
+    var scope = scopeOf(tester, TacticsScreen);
+    expect(scope.read(tacticsHostProvider).readOnly, isTrue);
     // A write through the read-only scope is dropped.
-    final done = scope
+    var done = scope
         .read(tacticServiceProvider)
         .setFormation(id, Formation.f352);
     await settle(tester);
@@ -120,23 +128,68 @@ void main() {
         isNull,
       );
     });
-    await tester.tap(find.byKey(YouthReadOnlyBanner.actionKey));
+    // Own tactic: begun from the senior plan, and his to change.
+    await tester.tap(
+      find.byKey(YouthTacticSourceBanner.segmentKey(YouthTacticSource.own)),
+    );
     await settle(tester);
+    late Formation seniorFormation;
     await tester.runAsync(() async {
-      final setup = await save.container
-          .read(youthTeamRepositoryProvider)
-          .setup(id, u19);
-      expect(setup.tacticSource, YouthTacticSource.own);
-    });
-    expect(find.byKey(YouthReadOnlyBanner.bannerKey), findsNothing);
-    await tester.runAsync(() async {
+      expect(await source(), YouthTacticSource.own);
       final senior = await DriftTacticsRepository(db).tacticForCareer(id);
+      seniorFormation = senior!.formation;
       final own = await DriftTacticsRepository(
         db,
         team: u19,
       ).tacticForCareer(id);
-      expect(own?.formation, senior?.formation);
+      expect(own?.formation, seniorFormation);
     });
+    scope = scopeOf(tester, TacticsScreen);
+    expect(scope.read(tacticsHostProvider).readOnly, isFalse);
+    final ownFormation = seniorFormation == Formation.f352
+        ? Formation.f442
+        : Formation.f352;
+    done = scope.read(tacticServiceProvider).setFormation(id, ownFormation);
+    await settle(tester);
+    await tester.runAsync(() async {
+      await done;
+    });
+    // ...and back to "like the senior side" (tester, 2026-12-13): stored,
+    // read-only again, and what it plays is the senior plan.
+    await tester.tap(
+      find.byKey(YouthTacticSourceBanner.segmentKey(YouthTacticSource.senior)),
+    );
+    await settle(tester);
+    await tester.runAsync(() async {
+      expect(await source(), YouthTacticSource.senior);
+    });
+    scope = scopeOf(tester, TacticsScreen);
+    expect(scope.read(tacticsHostProvider).readOnly, isTrue);
+    expect(
+      scope.read(tacticDataProvider(id)).valueOrNull?.tactic.formation,
+      seniorFormation,
+    );
+    await tester.runAsync(() async {
+      // His own tactic is kept for when he picks it again.
+      final own = await DriftTacticsRepository(
+        db,
+        team: u19,
+      ).tacticForCareer(id);
+      expect(own?.formation, ownFormation);
+    });
+    // Picking it again finds it.
+    await tester.tap(
+      find.byKey(YouthTacticSourceBanner.segmentKey(YouthTacticSource.own)),
+    );
+    await settle(tester);
+    scope = scopeOf(tester, TacticsScreen);
+    await tester.runAsync(() async {
+      expect(await source(), YouthTacticSource.own);
+    });
+    expect(
+      scope.read(tacticDataProvider(id)).valueOrNull?.tactic.formation,
+      ownFormation,
+    );
   });
 
   testWidgets("a coach-run side's call-ups: his squad, read-only", (

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/repositories/drift_squad_repository.dart';
+import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/youth_team_repository.dart';
@@ -14,6 +15,7 @@ import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/player/youth_depth.dart';
+import 'package:fnm/domain/services/squad/youth_eligibility.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/domain/services/squad/youth_squad_selection.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -88,6 +90,11 @@ typedef YouthPoolsState = ({
   /// The released players still in the nation's player pool, by id (the
   /// pool screen lists who went this year).
   Map<int, Player> releasedPlayers,
+
+  /// The academy's goalkeepers too young for the pools (under
+  /// [YouthPools.minAge]), best first: promoted into a side that cannot
+  /// otherwise carry two keepers (`YouthSquadSelection.pick`).
+  List<Player> reserveKeepers,
 });
 
 /// The manager's nation's U-21 and U-19 pools: his call-up pool (fifteen and
@@ -105,29 +112,31 @@ youthPoolsProvider = FutureProvider.autoDispose.family<YouthPoolsState?, int>((
   if (squad == null) return null;
   final years = CareerService.agingYears(career);
   final depthFrom = YouthDepth.depthFrom(ref.watch(youthTeamsEnabledProvider));
-  final depth = depthFrom == null
+  // The academy from its youngest: the depth boys of the pools' ages, and
+  // the keepers too young for them, who cover a side short of two.
+  final academy = depthFrom == null
       ? const <Player>[]
-      : [
-          for (final p
-              in await ref
-                  .watch(playerRepositoryProvider)
-                  .youthByNation(
-                    career.nationId,
-                    agingYears: years,
-                    saveSeed: career.rngSeed,
-                    careerId: career.id,
-                    youthBonusByCycle: await ref.watch(
-                      youthBonusByCycleProvider(careerId).future,
-                    ),
-                    careerStartsByPlayer: await ref.watch(
-                      careerDevBonusProvider(careerId).future,
-                    ),
-                    depthFrom: depthFrom,
-                    minAge: YouthPools.minAge,
-                    maxAge: PlayerLifecycle.depthMaxAge,
-                  ))
-            if (PlayerLifecycle.isDepthId(p.id)) p,
-        ];
+      : await ref
+            .watch(playerRepositoryProvider)
+            .youthByNation(
+              career.nationId,
+              agingYears: years,
+              saveSeed: career.rngSeed,
+              careerId: career.id,
+              youthBonusByCycle: await ref.watch(
+                youthBonusByCycleProvider(careerId).future,
+              ),
+              careerStartsByPlayer: await ref.watch(
+                careerDevBonusProvider(careerId).future,
+              ),
+              depthFrom: depthFrom,
+              minAge: YouthPools.reserveMinAge,
+              maxAge: PlayerLifecycle.depthMaxAge,
+            );
+  final depth = [
+    for (final p in academy)
+      if (PlayerLifecycle.isDepthId(p.id) && p.age >= YouthPools.minAge) p,
+  ];
   final released = (await ref.watch(
     youthReleasesProvider(careerId).future,
   )).keys.toSet();
@@ -157,6 +166,18 @@ youthPoolsProvider = FutureProvider.autoDispose.family<YouthPoolsState?, int>((
       for (final p in all)
         if (released.contains(p.id)) p.id: p,
     },
+    reserveKeepers:
+        [
+          for (final p in academy)
+            if (p.age < YouthPools.minAge &&
+                p.position.category == PositionCategory.goalkeeper &&
+                !released.contains(p.id) &&
+                YouthEligibility.isEligible(p, TeamLevel.u19, years))
+              p,
+        ]..sort((a, b) {
+          final c = b.overall.compareTo(a.overall);
+          return c != 0 ? c : a.id.compareTo(b.id);
+        }),
   );
 });
 
@@ -210,6 +231,7 @@ youthSquadsProvider = FutureProvider.autoDispose.family<List<YouthSquad>, int>((
     final eligible = [
       if (level == TeamLevel.u21) ...pools.split.u21,
       ...pools.split.u19,
+      ...pools.reserveKeepers,
     ];
     final priority = pools.priority[team.teamId] ?? const <int>{};
     // A U-19 priority player is the U-19's unless the U-21 wants him too.
@@ -247,6 +269,7 @@ youthSquadsProvider = FutureProvider.autoDispose.family<List<YouthSquad>, int>((
         formation: formation,
         absences: squad.absences,
         seed: career.rngSeed ^ team.teamId ^ pools.agingYears,
+        reserveKeepers: pools.reserveKeepers,
       );
       ids = pick.ids;
       shortFilled = pick.shortFilled;

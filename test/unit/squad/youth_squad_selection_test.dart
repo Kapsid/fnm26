@@ -239,9 +239,16 @@ void main() {
           ),
       ];
       final r = u21(own, lower);
-      expect(r.ids, hasLength(YouthSquadSelection.minSquad));
+      // Its own pool has one keeper: the second (the U-19's better one of
+      // its pair) comes on top of the sixteen (tester, 2026-12-13).
+      bool lowerKeeper(int id) =>
+          id >= 2000 &&
+          lower.firstWhere((p) => p.id == id).position == PlayerPosition.gk;
+      expect(r.ids.where(lowerKeeper), hasLength(1));
+      expect(r.ids, hasLength(YouthSquadSelection.minSquad + 1));
       expect(r.shortFilled, isTrue);
-      final taken = r.ids.where((id) => id >= 2000).toList()..sort();
+      final taken = r.ids.where((id) => id >= 2000 && !lowerKeeper(id)).toList()
+        ..sort();
       expect(taken.length, greaterThan(YouthSquadSelection.maxBorrow));
       expect(
         lower.length - taken.length,
@@ -257,7 +264,11 @@ void main() {
       // A U-21 that reaches 16 within the four borrowed takes no more, and
       // leaves the U-19 its 18.
       final enough = u21(band(1000, 12, 21, 60), lower);
-      expect(enough.ids.where((id) => id >= 2000).length, lessThanOrEqualTo(4));
+      // (Its second keeper, the U-19's, on top: see above.)
+      expect(
+        enough.ids.where((id) => id >= 2000 && !lowerKeeper(id)).length,
+        lessThanOrEqualTo(4),
+      );
       expect(enough.shortFilled, isFalse);
     });
 

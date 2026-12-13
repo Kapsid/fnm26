@@ -24,6 +24,7 @@ import 'package:fnm/domain/services/match/ai_substitutions.dart';
 import 'package:fnm/domain/services/match/attendance.dart' show MatchGround;
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/same_day_results.dart';
+import 'package:fnm/domain/services/squad/youth_squad_selection.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/features/achievements/achievement_providers.dart';
@@ -96,10 +97,11 @@ MatchPreview youthMatchPreview({
     homeTeam: setup.home,
     awayTeam: setup.away,
     playerNationId: mine,
-    bench: [
+    // A keeper on the bench whenever the squad has a spare one.
+    bench: YouthSquadSelection.benchWithKeeper([
       for (final p in bench)
         if (!his.xi.any((x) => x.id == p.id)) p,
-    ].take(kBenchSize).toList(),
+    ], kBenchSize),
     saveSeed: setup.rngSeed,
     opponentSubs: opponentSubs,
     neutralVenue: setup.neutral,

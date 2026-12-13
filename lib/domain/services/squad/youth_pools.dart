@@ -30,6 +30,10 @@ abstract final class YouthPools {
   /// The youngest in a youth pool (`PlayerLifecycle.callUpMinAge`).
   static const int minAge = PlayerLifecycle.callUpMinAge;
 
+  /// The youngest academy keeper promoted into a youth side short of two
+  /// keepers (`YouthSquadSelection.pick`'s reserve): a year under [minAge].
+  static const int reserveMinAge = minAge - 2;
+
   /// The most players [level]'s pool holds.
   static int maxPool(TeamLevel level) => switch (level) {
     TeamLevel.u19 || TeamLevel.u21 => 23,
@@ -130,18 +134,22 @@ abstract final class YouthPools {
     List<Player> u21Pool,
     int agingYears, {
     Set<int> promoted = const {},
-  }) => [
-    for (final p in u21Pool)
-      if (PlayerLifecycle.isDepthId(p.id) &&
-          !PlayerLifecycle.isElderDepthId(p.id) &&
-          !promoted.contains(p.id) &&
-          YouthEligibility.birthYear(p, agingYears) <
-              YouthEligibility.currentCutYear(TeamLevel.u21, agingYears + 1))
-        p,
-  ]..sort((a, b) {
-    final c = b.overall.compareTo(a.overall);
-    return c != 0 ? c : a.id.compareTo(b.id);
-  });
+  }) =>
+      [
+        for (final p in u21Pool)
+          if (PlayerLifecycle.isDepthId(p.id) &&
+              !PlayerLifecycle.isElderDepthId(p.id) &&
+              !promoted.contains(p.id) &&
+              YouthEligibility.birthYear(p, agingYears) <
+                  YouthEligibility.currentCutYear(
+                    TeamLevel.u21,
+                    agingYears + 1,
+                  ))
+            p,
+      ]..sort((a, b) {
+        final c = b.overall.compareTo(a.overall);
+        return c != 0 ? c : a.id.compareTo(b.id);
+      });
 
   /// [pool] weakest first, as the manager's release sheet lists it: by his
   /// level now only, as the hidden potential is not the manager's to see
