@@ -23188,4 +23188,16 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'Groen: zoals het nu staat door naar de halve finales, de groepswinnaars en de beste nummer twee';
+
+  @override
+  String get euro28RunnersUpTitle => 'RANGLIJST VAN DE NUMMERS TWEE';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'Groen: de $count beste nummers twee gaan direct naar het eindtoernooi';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'Volgorde op punten, dan doelsaldo, gemaakte doelpunten en overwinningen.';
 }

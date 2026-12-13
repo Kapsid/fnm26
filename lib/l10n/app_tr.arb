@@ -5830,5 +5830,8 @@
   "tourAfcRoundAcPlayoff": "Play-off turu",
   "tourAfcRoundAcGroups": "Son tur",
   "tourCupDestAfcThirdRound": "üçüncü tura",
-  "regionalCupLegendBestRunnerUp": "Yeşil: şu anki duruma göre grup birincileri ve en iyi ikinci yarı finale çıkıyor"
+  "regionalCupLegendBestRunnerUp": "Yeşil: şu anki duruma göre grup birincileri ve en iyi ikinci yarı finale çıkıyor",
+  "euro28RunnersUpTitle": "İKİNCİLER SIRALAMASI",
+  "euro28RunnersUpDirect": "Yeşil: en iyi {count} ikinci doğrudan finallere gider",
+  "euro28RunnersUpOrder": "Sıralama puana, sonra averaja, atılan gole ve galibiyete göre."
 }

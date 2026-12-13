@@ -5830,5 +5830,8 @@
   "tourAfcRoundAcPlayoff": "附加赛轮",
   "tourAfcRoundAcGroups": "最后一轮",
   "tourCupDestAfcThirdRound": "第三轮",
-  "regionalCupLegendBestRunnerUp": "绿色：按目前情况，各小组第一和成绩最好的小组第二晋级半决赛"
+  "regionalCupLegendBestRunnerUp": "绿色：按目前情况，各小组第一和成绩最好的小组第二晋级半决赛",
+  "euro28RunnersUpTitle": "小组第二名排名",
+  "euro28RunnersUpDirect": "绿色：成绩最好的{count}个小组第二直接晋级决赛圈",
+  "euro28RunnersUpOrder": "依次按积分、净胜球、进球数和胜场数排名。"
 }

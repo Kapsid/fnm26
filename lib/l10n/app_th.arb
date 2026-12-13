@@ -5830,5 +5830,8 @@
   "tourAfcRoundAcPlayoff": "รอบเพลย์ออฟ",
   "tourAfcRoundAcGroups": "รอบสุดท้าย",
   "tourCupDestAfcThirdRound": "รอบสาม",
-  "regionalCupLegendBestRunnerUp": "เขียว: ตามสถานการณ์ตอนนี้ แชมป์กลุ่มและอันดับสองที่ดีที่สุดผ่านเข้ารอบรองชนะเลิศ"
+  "regionalCupLegendBestRunnerUp": "เขียว: ตามสถานการณ์ตอนนี้ แชมป์กลุ่มและอันดับสองที่ดีที่สุดผ่านเข้ารอบรองชนะเลิศ",
+  "euro28RunnersUpTitle": "อันดับทีมรองแชมป์กลุ่ม",
+  "euro28RunnersUpDirect": "สีเขียว: รองแชมป์กลุ่มที่ดีที่สุด {count} ทีมผ่านเข้ารอบสุดท้ายโดยตรง",
+  "euro28RunnersUpOrder": "เรียงตามคะแนน จากนั้นผลต่างประตู ประตูที่ยิงได้ และจำนวนชนะ"
 }

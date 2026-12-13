@@ -23367,4 +23367,16 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'Зелёный: на данный момент в полуфинал проходят победители групп и лучшая команда со второго места';
+
+  @override
+  String get euro28RunnersUpTitle => 'РЕЙТИНГ ВТОРЫХ МЕСТ';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'Зелёный: $count лучших команд со вторых мест выходят прямо в финальный турнир';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'Порядок по очкам, затем по разнице мячей, забитым мячам и победам.';
 }

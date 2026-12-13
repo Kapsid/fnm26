@@ -5830,5 +5830,8 @@
   "tourAfcRoundAcPlayoff": "Runda barażowa",
   "tourAfcRoundAcGroups": "Ostatnia runda",
   "tourCupDestAfcThirdRound": "trzeciej rundy",
-  "regionalCupLegendBestRunnerUp": "Zielony: według obecnego stanu awans do półfinałów, zwycięzcy grup i najlepsza drużyna z drugiego miejsca"
+  "regionalCupLegendBestRunnerUp": "Zielony: według obecnego stanu awans do półfinałów, zwycięzcy grup i najlepsza drużyna z drugiego miejsca",
+  "euro28RunnersUpTitle": "RANKING DRUGICH DRUŻYN",
+  "euro28RunnersUpDirect": "Zielony: {count} najlepszych drużyn z drugich miejsc awansuje bezpośrednio do turnieju finałowego",
+  "euro28RunnersUpOrder": "Kolejność według punktów, potem różnicy bramek, strzelonych goli i zwycięstw."
 }

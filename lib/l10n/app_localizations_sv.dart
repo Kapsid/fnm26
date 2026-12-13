@@ -23073,4 +23073,16 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'Grön: gruppvinnarna och den bästa tvåan vidare till semifinalerna, som det ser ut nu';
+
+  @override
+  String get euro28RunnersUpTitle => 'RANKNING AV GRUPPTVÅOR';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'Grönt: de $count bästa grupptvåorna går direkt till slutturneringen';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'Ordning efter poäng, sedan målskillnad, gjorda mål och vinster.';
 }

@@ -8,6 +8,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/features/tournaments/best_thirds.dart';
+import 'package:fnm/features/tournaments/euro28_runners_up.dart';
 import 'package:fnm/features/tournaments/continental_detail_providers.dart';
 import 'package:fnm/features/tournaments/euro_playoff_draw_screen.dart';
 import 'package:fnm/features/tournaments/euro_playoff_providers.dart';
@@ -105,7 +106,8 @@ void main() {
 
     // The key: green, yellow, and the hosts' line.
     expect(find.text(enL.qualLegendDirect), findsOneWidget);
-    expect(find.text(enL.euro28LegendPlayoff), findsOneWidget);
+    // Yellow keyed twice: over the tables and on the runners-up ranking.
+    expect(find.text(enL.euro28LegendPlayoff), findsNWidgets(2));
     expect(find.text(enL.euro28LegendHosts(name(host))), findsOneWidget);
 
     // Winners green; the groups of five's runners-up (more points, no
@@ -138,25 +140,26 @@ void main() {
     // ...and tagged as the host, so its green does not read as a mistake.
     expect(
       find.descendant(
-        of: find.ancestor(
-          of: find.text(name(host)).first,
-          matching: find.byType(Row),
-        ).first,
+        of: find
+            .ancestor(
+              of: find.text(name(host)).first,
+              matching: find.byType(Row),
+            )
+            .first,
         matching: find.byType(HostTag),
       ),
       findsOneWidget,
     );
     expect(find.byType(HostTag), findsOneWidget);
 
-    // The runners-up ladder under the tables, the play-offs beneath it.
-    expect(find.text(enL.tourContBestRunnersUp), findsOneWidget);
+    // The runners-up ranking under the tables, the play-offs beneath it.
+    expect(find.byType(Euro28RunnersUpCard), findsOneWidget);
+    expect(find.text(enL.euro28RunnersUpTitle), findsOneWidget);
+    expect(find.text(enL.euro28RunnersUpDirect(8)), findsOneWidget);
+    expect(find.text(enL.tourContBestRunnersUp), findsNothing);
     expect(
-      find.text(enL.tourThirdsAdvance(8, enL.tourCupDestFinals)),
-      findsOneWidget,
-    );
-    expect(
-      find.text(enL.tourThirdsNextAdvance(4, enL.euro28DestPlayoffs)),
-      findsOneWidget,
+      tester.getTopLeft(find.byType(Euro28RunnersUpCard)).dy,
+      lessThan(tester.getTopLeft(find.text(enL.euro28CourseNote)).dy),
     );
     // The play-offs as they stand: the shape's own card.
     expect(find.text(enL.euro28CourseNote), findsOneWidget);

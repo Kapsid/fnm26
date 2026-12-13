@@ -5830,5 +5830,8 @@
   "tourAfcRoundAcPlayoff": "Playoff-runde",
   "tourAfcRoundAcGroups": "Siste runde",
   "tourCupDestAfcThirdRound": "tredje runde",
-  "regionalCupLegendBestRunnerUp": "Grønn: gruppevinnerne og den beste toeren videre til semifinalene, slik det står nå"
+  "regionalCupLegendBestRunnerUp": "Grønn: gruppevinnerne og den beste toeren videre til semifinalene, slik det står nå",
+  "euro28RunnersUpTitle": "RANGERING AV GRUPPETOERE",
+  "euro28RunnersUpDirect": "Grønn: de {count} beste gruppetoerne går rett til sluttspillet",
+  "euro28RunnersUpOrder": "Rekkefølge etter poeng, så målforskjell, scorede mål og seire."
 }

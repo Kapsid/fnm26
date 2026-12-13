@@ -9,7 +9,7 @@ import 'package:fnm/domain/services/competition/cross_group.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 
 /// Whether [cycle] of [careerId] runs Europe's qualifying for the continental
-/// finals in the EURO 2028 shape ([Euro28]). Stamped (with `calendar2`) at a
+/// finals in its 2028 shape ([Euro28]). Stamped (with `calendar2`) at a
 /// career's creation and at every rollover, so a cycle already under way
 /// keeps the shape it was opened with.
 Future<bool> isEuro28(CompetitionRepository comp, int careerId, int cycle) =>
@@ -24,8 +24,8 @@ typedef Euro28Settled = ({
   List<PlayoffPath> paths,
 });
 
-/// Europe's qualifying for the continental finals in the real UEFA EURO 2028
-/// shape, on the calendar2 rhythm (see `Calendar2`).
+/// Europe's qualifying for the continental finals in the real 2028 shape of
+/// the European championship, on the calendar2 rhythm (see `Calendar2`).
 ///
 /// * Every European nation plays qualifying, the hosts too: twelve groups,
 ///   six of five and six of four with Europe's 54 (in general the first
@@ -137,10 +137,37 @@ abstract final class Euro28 {
     return groups;
   }
 
+  /// The runners-up ladder's order of two comparable rows (best first):
+  /// points, goal difference, goals scored ([CrossGroup.rank]), then wins.
+  /// Sides level on all four keep the groups' drawn order (see [runnersUp]).
+  static int compareRunnersUp(GroupStanding a, GroupStanding b) {
+    final c = CrossGroup.rank(a, b);
+    if (c != 0) return c;
+    return b.won.compareTo(a.won);
+  }
+
   /// The runners-up ranked across [groups] on comparable records (best
-  /// first): the eight best go through, the rest to the play-offs.
-  static List<GroupStanding> runnersUp(List<List<GroupStanding>> groups) =>
-      CrossGroup.tier(groups, 1);
+  /// first): the eight best go through, the rest to the play-offs. The ONE
+  /// ladder both the decision ([direct], [entrants]) and the screens read.
+  ///
+  /// Comparable: when the groups are uneven (six of five and six of four
+  /// with Europe's 54, or groups of five and six), results against the sides
+  /// placed below the smallest group's last place are discarded first
+  /// ([CrossGroup.comparable]), so every runner-up is judged over the same
+  /// number of games. The rows come back with those reduced records, which
+  /// is what a ladder table shows. Ordered by [compareRunnersUp], ties left
+  /// in group order (an explicit, stable key, not the sort's whim).
+  static List<GroupStanding> runnersUp(List<List<GroupStanding>> groups) {
+    final rows =
+        [
+          for (final (i, g) in CrossGroup.comparable(groups).indexed)
+            if (g.length > 1) (group: i, row: g[1]),
+        ]..sort((a, b) {
+          final c = compareRunnersUp(a.row, b.row);
+          return c != 0 ? c : a.group.compareTo(b.group);
+        });
+    return [for (final r in rows) r.row];
+  }
 
   /// The twenty direct qualifiers (fewer for a small field): every group
   /// winner, then the best runners-up.

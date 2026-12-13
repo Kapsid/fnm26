@@ -5830,5 +5830,8 @@
   "tourAfcRoundAcPlayoff": "Play-off-Runde",
   "tourAfcRoundAcGroups": "Letzte Runde",
   "tourCupDestAfcThirdRound": "die dritte Runde",
-  "regionalCupLegendBestRunnerUp": "Grün: nach aktuellem Stand im Halbfinale, die Gruppensieger und der beste Gruppenzweite"
+  "regionalCupLegendBestRunnerUp": "Grün: nach aktuellem Stand im Halbfinale, die Gruppensieger und der beste Gruppenzweite",
+  "euro28RunnersUpTitle": "RANGLISTE DER GRUPPENZWEITEN",
+  "euro28RunnersUpDirect": "Grün: die {count} besten Gruppenzweiten fahren direkt zur Endrunde",
+  "euro28RunnersUpOrder": "Reihenfolge nach Punkten, dann Tordifferenz, erzielten Toren und Siegen."
 }

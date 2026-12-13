@@ -5830,5 +5830,8 @@
   "tourAfcRoundAcPlayoff": "Runda de baraj",
   "tourAfcRoundAcGroups": "Ultima rundă",
   "tourCupDestAfcThirdRound": "runda a treia",
-  "regionalCupLegendBestRunnerUp": "Verde: deocamdată, câștigătoarele grupelor și cea mai bună ocupantă a locului doi merg în semifinale"
+  "regionalCupLegendBestRunnerUp": "Verde: deocamdată, câștigătoarele grupelor și cea mai bună ocupantă a locului doi merg în semifinale",
+  "euro28RunnersUpTitle": "CLASAMENTUL OCUPANTELOR LOCULUI 2",
+  "euro28RunnersUpDirect": "Verde: cele mai bune {count} ocupante ale locului 2 merg direct la turneul final",
+  "euro28RunnersUpOrder": "Ordine după puncte, apoi golaveraj, goluri marcate și victorii."
 }

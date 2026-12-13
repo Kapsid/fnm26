@@ -13,8 +13,9 @@ import 'package:fnm/domain/entities/group_standing.dart';
 /// goals and a bigger goal difference for the same quality of football. Ranking
 /// them on raw totals rewards being drawn into the bigger group.
 ///
-/// The fix is the real UEFA/FIFA rule: when the groups are uneven, results
-/// against the bottom-placed team(s) of the LARGER groups are discarded, so
+/// The fix is the real-world governing bodies' rule: when the groups are
+/// uneven, results against the bottom-placed team(s) of the LARGER groups are
+/// discarded, so
 /// every team in the ladder is judged over the same number of matches. A
 /// six-team group drops its last-placed side; the five-team groups count in
 /// full; everyone is then compared over eight games.

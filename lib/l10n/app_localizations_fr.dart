@@ -23279,4 +23279,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'Vert : les premiers de groupe et le meilleur deuxième, qualifiés pour les demi-finales, en l\'état';
+
+  @override
+  String get euro28RunnersUpTitle => 'CLASSEMENT DES DEUXIÈMES';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'Vert : les $count meilleurs deuxièmes vont directement en phase finale';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'Classement aux points, puis à la différence de buts, aux buts marqués et aux victoires.';
 }

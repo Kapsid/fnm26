@@ -23244,4 +23244,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'Grün: nach aktuellem Stand im Halbfinale, die Gruppensieger und der beste Gruppenzweite';
+
+  @override
+  String get euro28RunnersUpTitle => 'RANGLISTE DER GRUPPENZWEITEN';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'Grün: die $count besten Gruppenzweiten fahren direkt zur Endrunde';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'Reihenfolge nach Punkten, dann Tordifferenz, erzielten Toren und Siegen.';
 }

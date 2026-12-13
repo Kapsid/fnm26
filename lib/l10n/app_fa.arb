@@ -5830,5 +5830,8 @@
   "tourAfcRoundAcPlayoff": "دور پلی‌آف",
   "tourAfcRoundAcGroups": "دور آخر",
   "tourCupDestAfcThirdRound": "دور سوم",
-  "regionalCupLegendBestRunnerUp": "سبز: با وضعیت فعلی، سرگروه‌ها و بهترین تیم دوم راهی نیمه‌نهایی"
+  "regionalCupLegendBestRunnerUp": "سبز: با وضعیت فعلی، سرگروه‌ها و بهترین تیم دوم راهی نیمه‌نهایی",
+  "euro28RunnersUpTitle": "رده‌بندی تیم‌های دوم",
+  "euro28RunnersUpDirect": "سبز: {count} تیم دوم برتر مستقیم به مرحله نهایی می‌روند",
+  "euro28RunnersUpOrder": "ترتیب بر اساس امتیاز، سپس تفاضل گل، گل‌های زده و بردها."
 }

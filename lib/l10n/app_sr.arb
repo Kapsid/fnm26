@@ -5830,5 +5830,8 @@
   "tourAfcRoundAcPlayoff": "Baraž",
   "tourAfcRoundAcGroups": "Poslednje kolo",
   "tourCupDestAfcThirdRound": "treće kolo",
-  "regionalCupLegendBestRunnerUp": "Зелено: према тренутном стању у полуфинале пролазе победници група и најбољи другопласирани тим"
+  "regionalCupLegendBestRunnerUp": "Зелено: према тренутном стању у полуфинале пролазе победници група и најбољи другопласирани тим",
+  "euro28RunnersUpTitle": "РАНГ-ЛИСТА ДРУГОПЛАСИРАНИХ",
+  "euro28RunnersUpDirect": "Зелено: {count} најбољих другопласираних иде директно на завршни турнир",
+  "euro28RunnersUpOrder": "Редослед по бодовима, затим гол-разлици, датим головима и победама."
 }

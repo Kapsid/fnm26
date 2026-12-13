@@ -26,6 +26,7 @@ import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/features/tournaments/afc_rounds_view.dart';
 import 'package:fnm/features/tournaments/best_thirds.dart';
 import 'package:fnm/features/tournaments/continental_detail_providers.dart';
+import 'package:fnm/features/tournaments/euro28_runners_up.dart';
 import 'package:fnm/features/tournaments/euro_playoff_draw_screen.dart';
 import 'package:fnm/features/tournaments/euro_playoff_providers.dart';
 import 'package:fnm/features/tournaments/tournament_awards.dart';
@@ -302,7 +303,7 @@ List<Widget> _continentalTabViews(
     // On the calendar2 rhythm the top two go through and the rest of the
     // places are won in the play-offs, not by the best thirds.
     final tables = [for (final g in data.qualifyingGroups) g.standings];
-    // The EURO 2028 shape: the winners through, the best runners-up on the
+    // The 2028 shape: the winners through, the best runners-up on the
     // ladder under the tables, the rest of them to the play-offs.
     final adv = data.euro28
         ? (
@@ -532,7 +533,7 @@ class _Groups extends StatelessWidget {
   final List<FinalsGroupTable> groups;
   final int playerNationId;
 
-  /// The EURO 2028 shape (see [Euro28]): yellow for the runners-up headed
+  /// The 2028 shape (see [Euro28]): yellow for the runners-up headed
   /// for the play-offs, green for a host on a held place, and a line on the
   /// hosts under the key.
   final bool euro28;
@@ -671,6 +672,21 @@ class _Groups extends StatelessWidget {
           card(g),
           const SizedBox(height: AppSpacing.sm),
         ],
+      // The European championship's ladder straight after the groups,
+      // before the play-offs it feeds: every runner-up on the ranking that
+      // decides direct qualification or the play-offs, on comparable
+      // records.
+      if (euro28) ...[
+        Euro28RunnersUpCard(
+          groups: groups,
+          hostIds: hostIds,
+          playerNationId: playerNationId,
+          code: code,
+          name: name,
+          careerId: careerId,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+      ],
       if (playoffs case final p?) ...[
         const SizedBox(height: AppSpacing.sm),
         Text(
@@ -696,7 +712,8 @@ class _Groups extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
       ],
-      if (contentionPos case final pos?)
+      // Europe's runners-up have their own table above.
+      if (contentionPos case final pos? when !euro28)
         if (contentionQualify > 0 && contended.length > contentionQualify)
           BestThirdsCard(
             thirds: contended,
@@ -708,10 +725,7 @@ class _Groups extends StatelessWidget {
             title: contentionLadderTitle(l, pos),
             adjustedForGroupSize: uneven,
             careerId: careerId,
-            // The EURO 2028 shape: the runners-up the ladder leaves out
-            // go to the play-offs.
             playoffNations: playoff,
-            playoffDestination: euro28 ? l.euro28DestPlayoffs : null,
             heldNations: held,
           ),
       if (!embedded) const SizedBox(height: AppSpacing.xl),
@@ -1044,11 +1058,11 @@ class _PlayoffCourseCard extends StatelessWidget {
     this.runnersUp = const {},
   });
 
-  /// The EURO 2028 shape: the runners-up and the Nations Cup's sides, in
+  /// The 2028 shape: the runners-up and the Nations Cup's sides, in
   /// paths or two-legged ties, each tagged with its way in.
   final bool euro28;
 
-  /// The qualifying groups' runners-up, as they stand (the EURO 2028
+  /// The qualifying groups' runners-up, as they stand (the 2028
   /// shape's tags: a runner-up, or a side in through the Nations Cup).
   final Set<int> runnersUp;
 
@@ -1151,7 +1165,7 @@ class _PlayoffCourseCard extends StatelessWidget {
 /// The yellow stripe's key over Europe's World Championship qualifying
 /// tables: the best runners-up, headed for a play-off path as things stand.
 /// The Nations Cup's way in is never marked in the tables (see the card
-/// under them). In the real UEFA shape ([allRunnersUp]) every runner-up.
+/// under them). In the real-world shape ([allRunnersUp]) every runner-up.
 class PlayoffStripeLegend extends StatelessWidget {
   const PlayoffStripeLegend({this.allRunnersUp = false, super.key});
 

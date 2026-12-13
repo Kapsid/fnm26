@@ -5830,5 +5830,8 @@
   "tourAfcRoundAcPlayoff": "Плейофен кръг",
   "tourAfcRoundAcGroups": "Последен кръг",
   "tourCupDestAfcThirdRound": "третия кръг",
-  "regionalCupLegendBestRunnerUp": "Зелено: засега победителите в групите и най-добрият втори продължават на полуфиналите"
+  "regionalCupLegendBestRunnerUp": "Зелено: засега победителите в групите и най-добрият втори продължават на полуфиналите",
+  "euro28RunnersUpTitle": "КЛАСИРАНЕ НА ВТОРИТЕ",
+  "euro28RunnersUpDirect": "Зелено: {count}-те най-добри втори отиват директно на финалите",
+  "euro28RunnersUpOrder": "Подредба по точки, после голова разлика, вкарани голове и победи."
 }

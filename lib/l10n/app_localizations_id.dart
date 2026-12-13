@@ -22982,4 +22982,16 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'Hijau: untuk saat ini, juara grup dan runner-up terbaik lolos ke semifinal';
+
+  @override
+  String get euro28RunnersUpTitle => 'PERINGKAT RUNNER-UP';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'Hijau: $count runner-up terbaik langsung ke putaran final';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'Diurutkan berdasarkan poin, lalu selisih gol, gol dicetak, dan kemenangan.';
 }

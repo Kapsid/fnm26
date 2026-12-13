@@ -5830,5 +5830,8 @@
   "tourAfcRoundAcPlayoff": "Play-offronde",
   "tourAfcRoundAcGroups": "Laatste ronde",
   "tourCupDestAfcThirdRound": "de derde ronde",
-  "regionalCupLegendBestRunnerUp": "Groen: zoals het nu staat door naar de halve finales, de groepswinnaars en de beste nummer twee"
+  "regionalCupLegendBestRunnerUp": "Groen: zoals het nu staat door naar de halve finales, de groepswinnaars en de beste nummer twee",
+  "euro28RunnersUpTitle": "RANGLIJST VAN DE NUMMERS TWEE",
+  "euro28RunnersUpDirect": "Groen: de {count} beste nummers twee gaan direct naar het eindtoernooi",
+  "euro28RunnersUpOrder": "Volgorde op punten, dan doelsaldo, gemaakte doelpunten en overwinningen."
 }

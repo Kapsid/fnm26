@@ -5830,5 +5830,8 @@
   "tourAfcRoundAcPlayoff": "Pusingan play-off",
   "tourAfcRoundAcGroups": "Pusingan terakhir",
   "tourCupDestAfcThirdRound": "pusingan ketiga",
-  "regionalCupLegendBestRunnerUp": "Hijau: buat masa ini, juara kumpulan dan naib juara terbaik mara ke separuh akhir"
+  "regionalCupLegendBestRunnerUp": "Hijau: buat masa ini, juara kumpulan dan naib juara terbaik mara ke separuh akhir",
+  "euro28RunnersUpTitle": "KEDUDUKAN NAIB JUARA KUMPULAN",
+  "euro28RunnersUpDirect": "Hijau: {count} naib juara terbaik terus ke pusingan akhir",
+  "euro28RunnersUpOrder": "Disusun mengikut mata, kemudian perbezaan gol, gol dijaringkan dan kemenangan."
 }

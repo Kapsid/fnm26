@@ -5830,5 +5830,8 @@
   "tourAfcRoundAcPlayoff": "प्ले-ऑफ़ दौर",
   "tourAfcRoundAcGroups": "अंतिम दौर",
   "tourCupDestAfcThirdRound": "तीसरे दौर",
-  "regionalCupLegendBestRunnerUp": "हरा: अभी की स्थिति में ग्रुप विजेता और सबसे अच्छी उपविजेता टीम सेमीफ़ाइनल में"
+  "regionalCupLegendBestRunnerUp": "हरा: अभी की स्थिति में ग्रुप विजेता और सबसे अच्छी उपविजेता टीम सेमीफ़ाइनल में",
+  "euro28RunnersUpTitle": "उपविजेताओं की रैंकिंग",
+  "euro28RunnersUpDirect": "हरा: शीर्ष {count} उपविजेता सीधे फ़ाइनल टूर्नामेंट में जाते हैं",
+  "euro28RunnersUpOrder": "क्रम अंकों से, फिर गोल अंतर, किए गए गोल और जीत से।"
 }

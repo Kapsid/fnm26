@@ -23055,4 +23055,16 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'Hijau: buat masa ini, juara kumpulan dan naib juara terbaik mara ke separuh akhir';
+
+  @override
+  String get euro28RunnersUpTitle => 'KEDUDUKAN NAIB JUARA KUMPULAN';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'Hijau: $count naib juara terbaik terus ke pusingan akhir';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'Disusun mengikut mata, kemudian perbezaan gol, gol dijaringkan dan kemenangan.';
 }

@@ -35292,6 +35292,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Green: the group winners and the best runner-up go through to the semi-finals, as things stand'**
   String get regionalCupLegendBestRunnerUp;
+
+  /// Heading of the runners-up ranking card under Europe's qualifying group tables for the continental finals: all twelve group runners-up ranked across the groups.
+  ///
+  /// In en, this message translates to:
+  /// **'RUNNERS-UP RANKING'**
+  String get euro28RunnersUpTitle;
+
+  /// Legend line on the runners-up ranking card: the green stripe marks the best runners-up, who qualify straight for the continental finals.
+  ///
+  /// In en, this message translates to:
+  /// **'Green: the {count} best runners-up go straight to the finals'**
+  String euro28RunnersUpDirect(int count);
+
+  /// Legend line on the runners-up ranking card: the order of the tiebreaks used to rank the runners-up across the groups.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranked on points, then goal difference, goals scored and wins.'**
+  String get euro28RunnersUpOrder;
 }
 
 class _AppLocalizationsDelegate

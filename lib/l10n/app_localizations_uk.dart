@@ -23425,4 +23425,16 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'Зелений: за поточним станом до півфіналу проходять переможці груп і найкраща команда з другого місця';
+
+  @override
+  String get euro28RunnersUpTitle => 'РЕЙТИНГ ДРУГИХ МІСЦЬ';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'Зелений: $count найкращих команд із других місць виходять просто до фінального турніру';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'Порядок за очками, потім за різницею м\'ячів, забитими м\'ячами та перемогами.';
 }

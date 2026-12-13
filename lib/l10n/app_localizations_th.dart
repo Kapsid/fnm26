@@ -22708,4 +22708,16 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'เขียว: ตามสถานการณ์ตอนนี้ แชมป์กลุ่มและอันดับสองที่ดีที่สุดผ่านเข้ารอบรองชนะเลิศ';
+
+  @override
+  String get euro28RunnersUpTitle => 'อันดับทีมรองแชมป์กลุ่ม';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'สีเขียว: รองแชมป์กลุ่มที่ดีที่สุด $count ทีมผ่านเข้ารอบสุดท้ายโดยตรง';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'เรียงตามคะแนน จากนั้นผลต่างประตู ประตูที่ยิงได้ และจำนวนชนะ';
 }

@@ -22275,4 +22275,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get regionalCupLegendBestRunnerUp => '緑：現時点で準決勝へ進出（各組1位と2位の最上位）';
+
+  @override
+  String get euro28RunnersUpTitle => '2位チームの順位';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return '緑：上位$countの2位チームが本大会に直接出場';
+  }
+
+  @override
+  String get euro28RunnersUpOrder => '勝点、得失点差、総得点、勝利数の順で順位を決定。';
 }

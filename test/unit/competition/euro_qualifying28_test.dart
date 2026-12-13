@@ -180,6 +180,42 @@ void main() {
       // So the group of four's runner-up takes the one place left.
       expect(Euro28.direct([x, y], berths: 3).toSet(), {1, 11, 12});
     });
+
+    test('groups of six and five: results against the sixth discarded', () {
+      // A group of six's runner-up beats the four below it by one goal,
+      // home and away: 24 points in full. A group of five's beats its three
+      // by two: 18 points. On raw totals the six's runner-up would lead;
+      // over the comparable eight games (its two wins over the sixth
+      // struck off) it has 18 points and +6 against 18 and +12.
+      final six = _pecking([1, 2, 3, 4, 5, 6], 1);
+      final five = _pecking([11, 12, 13, 14, 15], 2);
+      expect(six[1].points, 24);
+      expect(five[1].points, 18);
+      final ranked = Euro28.runnersUp([six, five]);
+      expect(ranked.map((s) => s.nationId), [12, 2]);
+      expect(ranked.map((s) => s.played), [8, 8]);
+      expect(ranked.last.points, 18);
+      // The decision reads the same ladder.
+      expect(Euro28.direct([six, five], berths: 3).toSet(), {1, 11, 12});
+    });
+
+    test('level on points, goal difference and goals: wins, then the draw', () {
+      GroupStanding row(int id, int won, int drawn) => GroupStanding(id)
+        ..played = 6
+        ..won = won
+        ..drawn = drawn
+        ..lost = 6 - won - drawn
+        ..goalsFor = 3
+        ..goalsAgainst = 3;
+      // Six points, level, 3-3 for every runner-up: two wins beat one win
+      // and three draws; the two level on wins too keep the draw's order.
+      final groups = [
+        [row(1, 4, 0), row(2, 1, 3)],
+        [row(11, 4, 0), row(12, 2, 0)],
+        [row(21, 4, 0), row(22, 1, 3)],
+      ];
+      expect(Euro28.runnersUp(groups).map((s) => s.nationId), [12, 2, 22]);
+    });
   });
 
   group('the host places', () {

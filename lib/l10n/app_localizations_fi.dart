@@ -23161,4 +23161,16 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'Vihreä: tämänhetkisen tilanteen mukaan lohkovoittajat ja paras kakkonen jatkavat välieriin';
+
+  @override
+  String get euro28RunnersUpTitle => 'KAKKOSSIJOJEN JÄRJESTYS';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'Vihreä: $count parasta kakkosta pääsee suoraan lopputurnaukseen';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'Järjestys pisteiden, sitten maalieron, tehtyjen maalien ja voittojen mukaan.';
 }

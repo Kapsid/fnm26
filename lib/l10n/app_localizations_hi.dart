@@ -22976,4 +22976,16 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'हरा: अभी की स्थिति में ग्रुप विजेता और सबसे अच्छी उपविजेता टीम सेमीफ़ाइनल में';
+
+  @override
+  String get euro28RunnersUpTitle => 'उपविजेताओं की रैंकिंग';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'हरा: शीर्ष $count उपविजेता सीधे फ़ाइनल टूर्नामेंट में जाते हैं';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'क्रम अंकों से, फिर गोल अंतर, किए गए गोल और जीत से।';
 }

@@ -5830,5 +5830,8 @@
   "tourAfcRoundAcPlayoff": "Ronda de repesca",
   "tourAfcRoundAcGroups": "Última ronda",
   "tourCupDestAfcThirdRound": "la tercera ronda",
-  "regionalCupLegendBestRunnerUp": "Verde: por ahora, los primeros de grupo y el mejor segundo pasan a semifinales"
+  "regionalCupLegendBestRunnerUp": "Verde: por ahora, los primeros de grupo y el mejor segundo pasan a semifinales",
+  "euro28RunnersUpTitle": "CLASIFICACIÓN DE SEGUNDOS",
+  "euro28RunnersUpDirect": "Verde: los {count} mejores segundos van directos a la fase final",
+  "euro28RunnersUpOrder": "Orden por puntos, luego diferencia de goles, goles a favor y victorias."
 }

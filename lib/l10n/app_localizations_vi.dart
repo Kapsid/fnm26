@@ -22923,4 +22923,16 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'Xanh lá: theo hiện tại, các đội nhất bảng và đội nhì tốt nhất vào bán kết';
+
+  @override
+  String get euro28RunnersUpTitle => 'BẢNG XẾP HẠNG CÁC ĐỘI NHÌ';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'Xanh lá: $count đội nhì tốt nhất vào thẳng vòng chung kết';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'Xếp theo điểm, rồi hiệu số, số bàn thắng và số trận thắng.';
 }

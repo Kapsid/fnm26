@@ -23467,4 +23467,16 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'Zeleně: podle aktuálního stavu postupují do semifinále vítězové skupin a nejlepší druhý tým';
+
+  @override
+  String get euro28RunnersUpTitle => 'POŘADÍ TÝMŮ NA DRUHÝCH MÍSTECH';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'Zelená: $count nejlepších týmů z druhých míst postupuje přímo na závěrečný turnaj';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'Pořadí podle bodů, pak rozdílu skóre, vstřelených gólů a výher.';
 }

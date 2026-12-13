@@ -5830,5 +5830,8 @@
   "tourAfcRoundAcPlayoff": "Kolo baráže",
   "tourAfcRoundAcGroups": "Poslední kolo",
   "tourCupDestAfcThirdRound": "3. kola",
-  "regionalCupLegendBestRunnerUp": "Zeleně: podle aktuálního stavu postupují do semifinále vítězové skupin a nejlepší druhý tým"
+  "regionalCupLegendBestRunnerUp": "Zeleně: podle aktuálního stavu postupují do semifinále vítězové skupin a nejlepší druhý tým",
+  "euro28RunnersUpTitle": "POŘADÍ TÝMŮ NA DRUHÝCH MÍSTECH",
+  "euro28RunnersUpDirect": "Zelená: {count} nejlepších týmů z druhých míst postupuje přímo na závěrečný turnaj",
+  "euro28RunnersUpOrder": "Pořadí podle bodů, pak rozdílu skóre, vstřelených gólů a výher."
 }

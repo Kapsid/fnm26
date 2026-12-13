@@ -23112,4 +23112,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'Green: the group winners and the best runner-up go through to the semi-finals, as things stand';
+
+  @override
+  String get euro28RunnersUpTitle => 'RUNNERS-UP RANKING';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'Green: the $count best runners-up go straight to the finals';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'Ranked on points, then goal difference, goals scored and wins.';
 }

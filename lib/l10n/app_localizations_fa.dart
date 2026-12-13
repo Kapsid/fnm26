@@ -23058,4 +23058,16 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'سبز: با وضعیت فعلی، سرگروه‌ها و بهترین تیم دوم راهی نیمه‌نهایی';
+
+  @override
+  String get euro28RunnersUpTitle => 'رده‌بندی تیم‌های دوم';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'سبز: $count تیم دوم برتر مستقیم به مرحله نهایی می‌روند';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'ترتیب بر اساس امتیاز، سپس تفاضل گل، گل‌های زده و بردها.';
 }

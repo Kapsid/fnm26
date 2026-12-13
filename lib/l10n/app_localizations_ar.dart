@@ -23416,4 +23416,16 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'الأخضر: متصدرو المجموعات وأفضل صاحب مركز ثانٍ يتأهلون إلى نصف النهائي، كما هو الوضع الآن';
+
+  @override
+  String get euro28RunnersUpTitle => 'ترتيب أصحاب المركز الثاني';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'الأخضر: أفضل $count من أصحاب المركز الثاني يتأهلون مباشرة إلى النهائيات';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'الترتيب حسب النقاط، ثم فارق الأهداف، ثم الأهداف المسجلة، ثم الانتصارات.';
 }

@@ -23293,4 +23293,16 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'Zielony: według obecnego stanu awans do półfinałów, zwycięzcy grup i najlepsza drużyna z drugiego miejsca';
+
+  @override
+  String get euro28RunnersUpTitle => 'RANKING DRUGICH DRUŻYN';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'Zielony: $count najlepszych drużyn z drugich miejsc awansuje bezpośrednio do turnieju finałowego';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'Kolejność według punktów, potem różnicy bramek, strzelonych goli i zwycięstw.';
 }

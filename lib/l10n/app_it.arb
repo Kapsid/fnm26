@@ -5830,5 +5830,8 @@
   "tourAfcRoundAcPlayoff": "Turno di spareggio",
   "tourAfcRoundAcGroups": "Ultimo turno",
   "tourCupDestAfcThirdRound": "il terzo turno",
-  "regionalCupLegendBestRunnerUp": "Verde: per ora, le prime dei gironi e la migliore seconda passano in semifinale"
+  "regionalCupLegendBestRunnerUp": "Verde: per ora, le prime dei gironi e la migliore seconda passano in semifinale",
+  "euro28RunnersUpTitle": "CLASSIFICA DELLE SECONDE",
+  "euro28RunnersUpDirect": "Verde: le {count} migliori seconde vanno direttamente alla fase finale",
+  "euro28RunnersUpOrder": "Ordine per punti, poi differenza reti, gol segnati e vittorie."
 }

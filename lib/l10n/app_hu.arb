@@ -5830,5 +5830,8 @@
   "tourAfcRoundAcPlayoff": "Pótselejtező kör",
   "tourAfcRoundAcGroups": "Utolsó kör",
   "tourCupDestAfcThirdRound": "a harmadik fordulóba",
-  "regionalCupLegendBestRunnerUp": "Zöld: a jelenlegi állás szerint a csoportgyőztesek és a legjobb második jut az elődöntőbe"
+  "regionalCupLegendBestRunnerUp": "Zöld: a jelenlegi állás szerint a csoportgyőztesek és a legjobb második jut az elődöntőbe",
+  "euro28RunnersUpTitle": "A CSOPORTMÁSODIKOK RANGSORA",
+  "euro28RunnersUpDirect": "Zöld: a {count} legjobb csoportmásodik egyenesen a döntő tornára jut",
+  "euro28RunnersUpOrder": "Sorrend: pontszám, majd gólkülönbség, szerzett gólok és győzelmek."
 }

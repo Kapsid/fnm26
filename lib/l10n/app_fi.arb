@@ -5830,5 +5830,8 @@
   "tourAfcRoundAcPlayoff": "Karsintakierros",
   "tourAfcRoundAcGroups": "Viimeinen kierros",
   "tourCupDestAfcThirdRound": "kolmannelle kierrokselle",
-  "regionalCupLegendBestRunnerUp": "Vihreä: tämänhetkisen tilanteen mukaan lohkovoittajat ja paras kakkonen jatkavat välieriin"
+  "regionalCupLegendBestRunnerUp": "Vihreä: tämänhetkisen tilanteen mukaan lohkovoittajat ja paras kakkonen jatkavat välieriin",
+  "euro28RunnersUpTitle": "KAKKOSSIJOJEN JÄRJESTYS",
+  "euro28RunnersUpDirect": "Vihreä: {count} parasta kakkosta pääsee suoraan lopputurnaukseen",
+  "euro28RunnersUpOrder": "Järjestys pisteiden, sitten maalieron, tehtyjen maalien ja voittojen mukaan."
 }

@@ -23203,4 +23203,16 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'Πράσινο: με τα σημερινά δεδομένα, οι νικητές των ομίλων και ο καλύτερος δεύτερος προκρίνονται στους ημιτελικούς';
+
+  @override
+  String get euro28RunnersUpTitle => 'ΚΑΤΑΤΑΞΗ ΔΕΥΤΕΡΩΝ';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'Πράσινο: οι $count καλύτεροι δεύτεροι πάνε απευθείας στην τελική φάση';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'Κατάταξη με βάση τους βαθμούς, μετά τη διαφορά τερμάτων, τα γκολ που σημειώθηκαν και τις νίκες.';
 }

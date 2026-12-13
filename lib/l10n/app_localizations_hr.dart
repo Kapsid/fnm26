@@ -23430,4 +23430,16 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'Zeleno: prema trenutačnom stanju u polufinale prolaze pobjednici skupina i najbolja drugoplasirana momčad';
+
+  @override
+  String get euro28RunnersUpTitle => 'POREDAK DRUGOPLASIRANIH';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'Zeleno: $count najboljih drugoplasiranih ide izravno na završni turnir';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'Poredak po bodovima, zatim gol-razlici, postignutim golovima i pobjedama.';
 }

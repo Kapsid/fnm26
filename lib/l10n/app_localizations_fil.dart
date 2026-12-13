@@ -23120,4 +23120,16 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'Berde: sa ngayon, pasok sa semi-finals ang mga nanguna sa grupo at ang pinakamahusay na pumangalawa';
+
+  @override
+  String get euro28RunnersUpTitle => 'RANKING NG MGA PUMANGALAWA';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'Berde: ang $count pinakamahusay na pumangalawa ay diretso sa finals';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'Inayos ayon sa puntos, saka goal difference, golong naiskor at panalo.';
 }

@@ -83,7 +83,7 @@ class BestThirdsCard extends StatelessWidget {
   /// Where [playoffNations] go, already written for the sentence around it.
   final String? playoffDestination;
 
-  /// Hosts below the cut who take a held place (Europe's EURO 2028 shape):
+  /// Hosts below the cut who take a held place (Europe's 2028 shape):
   /// blue and tagged, not left blank between the qualifiers and the
   /// play-off sides, nor green as if they had qualified.
   final Set<int> heldNations;
@@ -94,7 +94,7 @@ class BestThirdsCard extends StatelessWidget {
 
   /// A line under the heading in place of the "N advance to ..." lines: a
   /// table that ranks a tier rather than cuts it (Europe's runners-up in the
-  /// real UEFA shape, every one of them bound for the play-off).
+  /// real-world shape, every one of them bound for the play-off).
   final String? summary;
 
   /// Whether the groups behind this ladder are of different sizes, so the

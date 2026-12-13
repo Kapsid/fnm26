@@ -5830,5 +5830,8 @@
   "tourAfcRoundAcPlayoff": "Раунд плей-офф",
   "tourAfcRoundAcGroups": "Последний раунд",
   "tourCupDestAfcThirdRound": "третий раунд",
-  "regionalCupLegendBestRunnerUp": "Зелёный: на данный момент в полуфинал проходят победители групп и лучшая команда со второго места"
+  "regionalCupLegendBestRunnerUp": "Зелёный: на данный момент в полуфинал проходят победители групп и лучшая команда со второго места",
+  "euro28RunnersUpTitle": "РЕЙТИНГ ВТОРЫХ МЕСТ",
+  "euro28RunnersUpDirect": "Зелёный: {count} лучших команд со вторых мест выходят прямо в финальный турнир",
+  "euro28RunnersUpOrder": "Порядок по очкам, затем по разнице мячей, забитым мячам и победам."
 }

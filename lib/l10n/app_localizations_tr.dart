@@ -22987,4 +22987,16 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'Yeşil: şu anki duruma göre grup birincileri ve en iyi ikinci yarı finale çıkıyor';
+
+  @override
+  String get euro28RunnersUpTitle => 'İKİNCİLER SIRALAMASI';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'Yeşil: en iyi $count ikinci doğrudan finallere gider';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'Sıralama puana, sonra averaja, atılan gole ve galibiyete göre.';
 }

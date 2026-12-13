@@ -23205,4 +23205,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'Verde: por ahora, los primeros de grupo y el mejor segundo pasan a semifinales';
+
+  @override
+  String get euro28RunnersUpTitle => 'CLASIFICACIÓN DE SEGUNDOS';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'Verde: los $count mejores segundos van directos a la fase final';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'Orden por puntos, luego diferencia de goles, goles a favor y victorias.';
 }

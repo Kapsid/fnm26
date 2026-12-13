@@ -5830,5 +5830,8 @@
   "tourAfcRoundAcPlayoff": "Play-off round",
   "tourAfcRoundAcGroups": "Huling round",
   "tourCupDestAfcThirdRound": "ikatlong round",
-  "regionalCupLegendBestRunnerUp": "Berde: sa ngayon, pasok sa semi-finals ang mga nanguna sa grupo at ang pinakamahusay na pumangalawa"
+  "regionalCupLegendBestRunnerUp": "Berde: sa ngayon, pasok sa semi-finals ang mga nanguna sa grupo at ang pinakamahusay na pumangalawa",
+  "euro28RunnersUpTitle": "RANKING NG MGA PUMANGALAWA",
+  "euro28RunnersUpDirect": "Berde: ang {count} pinakamahusay na pumangalawa ay diretso sa finals",
+  "euro28RunnersUpOrder": "Inayos ayon sa puntos, saka goal difference, golong naiskor at panalo."
 }

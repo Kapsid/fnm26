@@ -5830,5 +5830,8 @@
   "tourAfcRoundAcPlayoff": "Babak play-off",
   "tourAfcRoundAcGroups": "Babak terakhir",
   "tourCupDestAfcThirdRound": "babak ketiga",
-  "regionalCupLegendBestRunnerUp": "Hijau: untuk saat ini, juara grup dan runner-up terbaik lolos ke semifinal"
+  "regionalCupLegendBestRunnerUp": "Hijau: untuk saat ini, juara grup dan runner-up terbaik lolos ke semifinal",
+  "euro28RunnersUpTitle": "PERINGKAT RUNNER-UP",
+  "euro28RunnersUpDirect": "Hijau: {count} runner-up terbaik langsung ke putaran final",
+  "euro28RunnersUpOrder": "Diurutkan berdasarkan poin, lalu selisih gol, gol dicetak, dan kemenangan."
 }

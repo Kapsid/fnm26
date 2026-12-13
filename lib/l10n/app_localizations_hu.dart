@@ -23022,4 +23022,16 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'Zöld: a jelenlegi állás szerint a csoportgyőztesek és a legjobb második jut az elődöntőbe';
+
+  @override
+  String get euro28RunnersUpTitle => 'A CSOPORTMÁSODIKOK RANGSORA';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'Zöld: a $count legjobb csoportmásodik egyenesen a döntő tornára jut';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'Sorrend: pontszám, majd gólkülönbség, szerzett gólok és győzelmek.';
 }

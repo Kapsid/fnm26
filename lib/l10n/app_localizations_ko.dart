@@ -22340,4 +22340,15 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       '초록: 현재 기준 준결승 진출 (각 조 1위와 최고의 2위)';
+
+  @override
+  String get euro28RunnersUpTitle => '조 2위 순위';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return '초록: 상위 $count개 조 2위 팀이 본선에 직행';
+  }
+
+  @override
+  String get euro28RunnersUpOrder => '승점, 골득실, 다득점, 승수 순으로 순위를 정합니다.';
 }

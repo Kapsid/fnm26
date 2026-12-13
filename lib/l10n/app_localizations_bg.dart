@@ -23159,4 +23159,16 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'Зелено: засега победителите в групите и най-добрият втори продължават на полуфиналите';
+
+  @override
+  String get euro28RunnersUpTitle => 'КЛАСИРАНЕ НА ВТОРИТЕ';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'Зелено: $count-те най-добри втори отиват директно на финалите';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'Подредба по точки, после голова разлика, вкарани голове и победи.';
 }

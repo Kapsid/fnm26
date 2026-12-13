@@ -22262,4 +22262,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get regionalCupLegendBestRunnerUp => '绿色：按目前情况，各小组第一和成绩最好的小组第二晋级半决赛';
+
+  @override
+  String get euro28RunnersUpTitle => '小组第二名排名';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return '绿色：成绩最好的$count个小组第二直接晋级决赛圈';
+  }
+
+  @override
+  String get euro28RunnersUpOrder => '依次按积分、净胜球、进球数和胜场数排名。';
 }

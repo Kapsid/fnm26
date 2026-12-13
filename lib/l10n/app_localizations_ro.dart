@@ -23527,4 +23527,16 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get regionalCupLegendBestRunnerUp =>
       'Verde: deocamdată, câștigătoarele grupelor și cea mai bună ocupantă a locului doi merg în semifinale';
+
+  @override
+  String get euro28RunnersUpTitle => 'CLASAMENTUL OCUPANTELOR LOCULUI 2';
+
+  @override
+  String euro28RunnersUpDirect(int count) {
+    return 'Verde: cele mai bune $count ocupante ale locului 2 merg direct la turneul final';
+  }
+
+  @override
+  String get euro28RunnersUpOrder =>
+      'Ordine după puncte, apoi golaveraj, goluri marcate și victorii.';
 }
