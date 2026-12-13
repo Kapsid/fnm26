@@ -434,19 +434,19 @@ void main() {
     });
 
     test('a merge that breaks a rule is kept and flagged', () {
-      // They added 18 players: 41 in the squad, over the cap.
+      // They added 28 players: 51 in the squad, over the cap.
       final theirs = _edit(
         _pack('Theirs'),
         1,
         (l) => l
           ..addAll([
-            for (var i = 1; i <= 18; i++)
+            for (var i = 1; i <= 28; i++)
               _p(kPackPlayerIdBase + i, name: 'Extra $i'),
           ]),
       );
       final plan = _plan(_pack('Mine'), theirs);
       final merged = PackMerge.apply(plan, plan.preselected).pack;
-      expect(merged.squads[1], hasLength(41));
+      expect(merged.squads[1], hasLength(PackRules.squadMax + 1));
       expect(
         PackRules.squadIssues(1, merged.squads[1]!),
         contains(isA<SquadTooSmall>()),

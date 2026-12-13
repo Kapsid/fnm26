@@ -169,7 +169,7 @@ enum ClubNameClash {
 }
 
 abstract final class PackRules {
-  static const squadMin = 23, squadMax = 40, gkMin = 3, defMin = 6;
+  static const squadMin = 23, squadMax = 50, gkMin = 3, defMin = 6;
   static const midMin = 6, fwdMin = 3;
 
   /// The ages a pack player may have, both ends included.

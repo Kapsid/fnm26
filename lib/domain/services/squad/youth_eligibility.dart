@@ -31,7 +31,11 @@ abstract final class YouthEligibility {
 
   /// [p]'s birth year, read at [agingYears].
   static int birthYear(Player p, int agingYears) =>
-      seasonYear(agingYears) - p.age;
+      birthYearOfAge(p.age, agingYears);
+
+  /// The birth year of a player of [age], read at [agingYears].
+  static int birthYearOfAge(int age, int agingYears) =>
+      seasonYear(agingYears) - age;
 
   /// The finals year of [level]'s edition current in [seasonYear]: U-21
   /// finals in odd years, U-19 every year.
@@ -61,7 +65,12 @@ abstract final class YouthEligibility {
   /// [agingYears]. Nationality is the caller's: a naturalised player whose
   /// birth year fits is eligible (owner, 2026-12-02).
   static bool isEligible(Player p, TeamLevel level, int agingYears) =>
-      birthYear(p, agingYears) >= currentCutYear(level, agingYears);
+      isEligibleAge(p.age, level, agingYears);
+
+  /// [isEligible] for a player of [age] (the editor's players have no
+  /// [Player] yet).
+  static bool isEligibleAge(int age, TeamLevel level, int agingYears) =>
+      birthYearOfAge(age, agingYears) >= currentCutYear(level, agingYears);
 
   /// The oldest age [level]'s current edition accepts at [agingYears].
   static int maxAge(TeamLevel level, int agingYears) =>

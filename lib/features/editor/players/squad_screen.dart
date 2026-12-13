@@ -13,6 +13,7 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/world_pack/pack_rules.dart';
 import 'package:fnm/domain/services/world_pack/world_pack.dart';
 import 'package:fnm/features/editor/editor_providers.dart';
@@ -21,6 +22,7 @@ import 'package:fnm/features/editor/players/nation_ranking.dart';
 import 'package:fnm/features/editor/players/player_edit_screen.dart';
 import 'package:fnm/features/editor/players/players_ui.dart';
 import 'package:fnm/features/editor/players/squad_edits.dart';
+import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -75,6 +77,10 @@ class SquadScreen extends ConsumerStatefulWidget {
   /// The Pool tab's position filter; null is everyone.
   static Key poolFilterKey(PositionCategory? c) =>
       Key('editorSquad.pool.filter.${c?.name ?? 'all'}');
+
+  /// The age filter over both tabs ([SquadEdits.ageBand]); null is All.
+  static Key bandFilterKey(TeamLevel? band) =>
+      Key('editorSquad.band.${band?.name ?? 'all'}');
 
   static Key playerKey(int id) => Key('editorSquad.player.$id');
   static Key poolPlayerKey(int id) => Key('editorSquad.pool.player.$id');
@@ -143,6 +149,9 @@ class _SquadScreenState extends ConsumerState<SquadScreen>
   final TextEditingController _search = TextEditingController();
   String _query = '';
   PositionCategory? _filter;
+
+  /// The age band both tabs show ([SquadEdits.ageBand]); null is everyone.
+  TeamLevel? _band;
 
   int get _id => widget.packId;
   int get _nation => widget.nationId;
@@ -246,12 +255,18 @@ class _SquadScreenState extends ConsumerState<SquadScreen>
 
   void _setFilter(PositionCategory? filter) => setState(() => _filter = filter);
 
+  void _setBand(TeamLevel? band) => setState(() => _band = band);
+
+  /// Whether [p] is in the age band on show.
+  bool _inBand(PackPlayer p) => _band == null || SquadEdits.ageBand(p) == _band;
+
   /// The new player is shown whatever was searched for.
   void _clearPoolSearch() {
     _search.clear();
     setState(() {
       _query = '';
       _filter = null;
+      _band = null;
     });
   }
 
@@ -458,6 +473,7 @@ class _SquadScreenState extends ConsumerState<SquadScreen>
     final filter = _filter;
     final shown = pool.where(
       (p) =>
+          _inBand(p) &&
           (filter == null || p.position.category == filter) &&
           (q.isEmpty ||
               searchFold(p.name).contains(q) ||
@@ -475,7 +491,7 @@ class _SquadScreenState extends ConsumerState<SquadScreen>
       ],
       duplicates: SquadEdits.duplicateNames(pool),
       counts: SquadEdits.counts(pool),
-      filtered: q.isNotEmpty || filter != null,
+      filtered: q.isNotEmpty || filter != null || _band != null,
     );
   }
 
@@ -513,7 +529,8 @@ class _SquadScreenState extends ConsumerState<SquadScreen>
     final view = (
       pack: pack,
       squad: squad,
-      lines: _lines(squad),
+      lines: _lines(squad.where(_inBand)),
+      filtered: _band != null,
       issues: issues,
       duplicates: SquadEdits.duplicateNames(squad),
       onFill: pool0 != null && SquadEdits.missingCount(squad) > 0
@@ -529,10 +546,21 @@ class _SquadScreenState extends ConsumerState<SquadScreen>
     final pool = shownPlayers(ref, pack, _key, pool: true);
     final poolView = _poolView(l, pack, pool, world);
     final undo = editor.canUndo ? editor.undo : null;
-    final tabs = _Tabs(
-      controller: _tabs,
-      squad: squad.length,
-      pool: pool?.length,
+    final tabs = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _Tabs(controller: _tabs, squad: squad.length, pool: pool?.length),
+        _BandChips(
+          picked: _band,
+          counts: SquadEdits.bandCounts(
+            _onPool ? pool ?? const <PackPlayer>[] : squad,
+          ),
+          onPick: _setBand,
+          padding: EdgeInsets.symmetric(
+            horizontal: tablet ? 0 : AppSpacing.marginMobile,
+          ),
+        ),
+      ],
     );
 
     if (tablet) {
@@ -599,6 +627,59 @@ class _SquadScreenState extends ConsumerState<SquadScreen>
                     onDemote: _demote,
                   ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// ALL · SENIOR · U-21 · U-19: the age filter over both tabs, each chip
+/// with how many of the tab's players are in it. The bands are the game's
+/// own youth pools on a career's first day ([SquadEdits.ageBand]); the
+/// game has no younger side than the U-19.
+class _BandChips extends StatelessWidget {
+  const _BandChips({
+    required this.picked,
+    required this.counts,
+    required this.onPick,
+    required this.padding,
+  });
+
+  final TeamLevel? picked;
+  final Map<TeamLevel, int> counts;
+  final ValueChanged<TeamLevel?> onPick;
+  final EdgeInsets padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final all = counts.values.fold(0, (a, b) => a + b);
+    // Built whole (four chips), scrolled sideways on a narrow phone.
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: padding.add(const EdgeInsets.only(top: AppSpacing.xs)),
+      child: Row(
+        children: [
+          for (final b in const [
+            null,
+            TeamLevel.senior,
+            TeamLevel.u21,
+            TeamLevel.u19,
+          ])
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: AppSpacing.xs),
+              child: ChoiceChip(
+                key: SquadScreen.bandFilterKey(b),
+                label: Text(
+                  '${b == null ? l.editorFilterAll : teamLevelLabel(l, b)}'
+                          ' ${b == null ? all : counts[b] ?? 0}'
+                      .toUpperCase(),
+                  style: AppTypography.labelSmall,
+                ),
+                selected: picked == b,
+                onSelected: (_) => onPick(b),
+              ),
+            ),
         ],
       ),
     );
@@ -697,6 +778,9 @@ typedef _SquadView = ({
   List<String> issues,
   Set<String> duplicates,
 
+  /// Whether the age filter is on (the lines are a part of the squad).
+  bool filtered,
+
   /// Fills the squad's gaps; null when it lacks no one (or the pool, which
   /// the players come from, is not read yet).
   VoidCallback? onFill,
@@ -732,10 +816,12 @@ class _SquadList extends StatelessWidget {
         if (lines.isEmpty) {
           return Padding(
             padding: const EdgeInsets.only(top: AppSpacing.xl),
-            child: EditorMessage(
-              l.editorSquadEmpty,
-              icon: Icons.person_add_alt_1,
-            ),
+            child: view.filtered
+                ? EditorMessage(l.squadNobodyMatches, icon: Icons.search_off)
+                : EditorMessage(
+                    l.editorSquadEmpty,
+                    icon: Icons.person_add_alt_1,
+                  ),
           );
         }
         final line = lines[i - 1];

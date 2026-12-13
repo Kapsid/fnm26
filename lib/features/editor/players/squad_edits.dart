@@ -6,10 +6,12 @@ import 'dart:math' as math;
 
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player_attributes.dart';
+import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/club/clubs.dart';
 import 'package:fnm/domain/services/player/player_traits.dart';
 import 'package:fnm/domain/services/player/secondary_positions.dart';
 import 'package:fnm/domain/services/rating/overall_rating.dart';
+import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/domain/services/world_pack/pack_rules.dart';
 import 'package:fnm/domain/services/world_pack/player_build.dart';
 import 'package:fnm/domain/services/world_pack/world_pack.dart';
@@ -44,6 +46,26 @@ abstract final class SquadEdits {
     final out = {for (final c in PositionCategory.values) c: 0};
     for (final p in squad) {
       out[p.position.category] = out[p.position.category]! + 1;
+    }
+    return out;
+  }
+
+  /// The aging year a pack's ages are read at: a pack is the world on the
+  /// first day of a career, its first season.
+  static const int packAgingYears = 0;
+
+  /// The age band [p] is in on a career's first day, by the game's own youth
+  /// pools ([YouthPools.levelOfAge]): the U-19 or U-21 pool, else senior
+  /// (a pack has no one under [YouthPools.minAge]).
+  static TeamLevel ageBand(PackPlayer p) =>
+      YouthPools.levelOfAge(p.age, packAgingYears) ?? TeamLevel.u19;
+
+  /// How many of [players] are in each age band ([ageBand]).
+  static Map<TeamLevel, int> bandCounts(Iterable<PackPlayer> players) {
+    final out = {for (final b in TeamLevel.values) b: 0};
+    for (final p in players) {
+      final b = ageBand(p);
+      out[b] = out[b]! + 1;
     }
     return out;
   }

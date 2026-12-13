@@ -90,7 +90,7 @@ abstract final class PackCodec {
   static const maxFileBytes = 8 << 20;
 
   /// The most a file (or a career bundle's world) may unzip to. The
-  /// largest legal world (every nation with a 40-man squad and a fixed pool
+  /// largest legal world (every nation with a 50-man squad and a fixed pool
   /// of 150, every added list and `localized` at its cap) is about 11 MB
   /// of JSON; this leaves it twice that.
   static const maxJsonBytes = 24 << 20;
