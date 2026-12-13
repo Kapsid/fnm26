@@ -8,6 +8,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
@@ -41,6 +42,7 @@ class TournamentStatus {
     required this.label,
     required this.championId,
     this.championYear,
+    this.editionYear,
   });
 
   final TournamentPhase phase;
@@ -49,6 +51,10 @@ class TournamentStatus {
 
   /// The year that title was won; null when it cannot be told.
   final int? championYear;
+
+  /// The finals year of the edition under way, for a championship played
+  /// twice a cycle (see `ContinentalBiennial`); null for any other.
+  final int? editionYear;
 
   bool get available => phase != TournamentPhase.upcoming;
 }
@@ -307,11 +313,26 @@ tournamentsOverviewProvider = FutureProvider.autoDispose.family<TournamentsOverv
       phase = TournamentPhase.upcoming;
       label = l.tourStatusComingSoon;
     }
+    // The edition under way, where there are two a cycle.
+    int? editionYear;
+    if (liveThisCycle &&
+        ContinentalBiennial.twoEditions(conf) &&
+        await ContinentalBiennial.isOn(comp, careerId, career.cyclePointer)) {
+      editionYear = (await ContinentalBiennial.current(
+        comp,
+        careerId,
+        career.cyclePointer,
+        CareerService.worldCupYear(career.cyclePointer),
+        conf,
+        name,
+      )).year;
+    }
     statuses[conf] = TournamentStatus(
       phase: phase,
       label: label,
       championId: champion,
       championYear: championYear,
+      editionYear: editionYear,
     );
   }
 

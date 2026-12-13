@@ -15,6 +15,7 @@ import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
+import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/wc_playoffs.dart';
@@ -430,7 +431,11 @@ class _RoundSheetState extends State<_RoundSheet> {
               // The record carries the CANONICAL stored name (a test keys on
               // it); the heading is written for the manager, like every other
               // competition name in the app.
-              competitionLabel(l, popup.competition).capsIn(l.localeName),
+              competitionLabel(
+                l,
+                popup.competition,
+                year: ContinentalEditionYears.ofFixtures(popup.fixtures),
+              ).capsIn(l.localeName),
               style: AppTypography.labelSmall.copyWith(
                 color: AppColors.primary,
               ),

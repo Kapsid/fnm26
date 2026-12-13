@@ -3,7 +3,9 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
+import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
@@ -56,8 +58,29 @@ String _continentalCupName(AppLocalizations l, Confederation c) => switch (c) {
 /// renamed (its value for the app's language, else its main one), and
 /// "`<new name>` Qualifiers" (in the manager's language) for its qualifying
 /// campaign.
-String competitionLabel(AppLocalizations l, String stored) {
+///
+/// A continental championship played twice a cycle names its edition by the
+/// year of its finals ("African Championship 2028", "African Championship
+/// 2030 Qualifiers"), so the finals of one edition and the qualifying of the
+/// next, played at the same time, never read alike: [year] when given, else
+/// the year [ContinentalEditionYears] holds for [competitionId] or
+/// [groupId]. Every other competition reads as it always did.
+String competitionLabel(
+  AppLocalizations l,
+  String stored, {
+  int? year,
+  int? competitionId,
+  int? groupId,
+}) {
   final trimmed = stored.trim();
+  final editionYear =
+      year ??
+      ContinentalEditionYears.of(competitionId) ??
+      ContinentalEditionYears.ofGroup(groupId);
+  if (editionYear != null) {
+    final edition = _editionLabel(l, trimmed, editionYear);
+    if (edition != null) return edition;
+  }
   final world = ActiveWorld.current;
   if (!world.isDefault) {
     final renamed = world.competition(trimmed);
@@ -89,6 +112,54 @@ String competitionLabel(AppLocalizations l, String stored) {
 }
 
 const String _qualifiersSuffix = ' Qualifiers';
+
+/// The edition of a continental championship, its qualifying or its
+/// play-offs ([stored]) named with its finals [year]; null for any other
+/// competition.
+String? _editionLabel(AppLocalizations l, String stored, int year) {
+  for (final e in ContinentalCups.byConfederation.entries) {
+    final cup = e.value.name;
+    if (stored == cup) return continentalEditionName(l, e.key, year);
+    if (stored == '$cup$_qualifiersSuffix') {
+      return continentalEditionName(l, e.key, year, qualifying: true);
+    }
+    if (stored == '$cup$_playoffsSuffix') {
+      return l.compPlayoffs(continentalEditionName(l, e.key, year));
+    }
+  }
+  return null;
+}
+
+/// [conf]'s championship named with the [year] of its finals ("African
+/// Championship 2028"), or its qualifying ("African Championship 2030
+/// Qualifiers") when [qualifying].
+String continentalEditionName(
+  AppLocalizations l,
+  Confederation conf,
+  int year, {
+  bool qualifying = false,
+}) {
+  final named = l.recordsTrophyLatest(continentalCupLabel(l, conf), '$year');
+  return qualifying ? l.compQualifiers(named) : named;
+}
+
+/// [conf]'s [edition] of a cycle whose World Championship is played in
+/// [wcYear], named with the year of its finals (see
+/// [ContinentalBiennial.finalsYear]): the one label for an edition, its
+/// finals or (when [qualifying]) its qualifying.
+String continentalEditionLabel(
+  AppLocalizations l,
+  Confederation conf,
+  int edition, {
+  required int wcYear,
+  required bool biennial,
+  bool qualifying = false,
+}) => continentalEditionName(
+  l,
+  conf,
+  ContinentalBiennial.finalsYear(conf, wcYear, edition, biennial: biennial),
+  qualifying: qualifying,
+);
 
 /// The stored names of the World Championship's qualifying campaign.
 const Set<String> _worldChampionshipQualifying = {

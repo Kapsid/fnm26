@@ -381,7 +381,11 @@ class _CompetitionListRow extends StatelessWidget {
                           : NationsCups.isNationsCup(c.name) &&
                                 ActiveWorld.current.competition(c.name) == null
                           ? l.compNationsCup
-                          : competitionLabel(l, c.name),
+                          : competitionLabel(
+                              l,
+                              c.name,
+                              year: spec.status?.editionYear,
+                            ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TabletText.cell.copyWith(
@@ -471,7 +475,11 @@ class _PaneHeader extends StatelessWidget {
               (spec.championship.fullName ??
                       (spec.championship.custom
                           ? spec.championship.name
-                          : competitionLabel(l, spec.championship.name)))
+                          : competitionLabel(
+                              l,
+                              spec.championship.name,
+                              year: spec.status?.editionYear,
+                            )))
                   .capsIn(l.localeName),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

@@ -813,7 +813,7 @@ class _ChampionshipTile extends StatelessWidget {
         : NationsCups.isNationsCup(c.name) &&
               ActiveWorld.current.competition(c.name) == null
         ? l.compNationsCup
-        : competitionLabel(l, c.name);
+        : competitionLabel(l, c.name, year: status?.editionYear);
     final holder = championName;
     final code = championCode;
     // A competition that is not being played shows only its winner: no strap,

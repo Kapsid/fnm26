@@ -168,6 +168,46 @@ class DriftCompetitionRepository implements CompetitionRepository {
   }
 
   @override
+  Future<
+    List<
+      ({
+        int id,
+        Confederation confederation,
+        CompetitionKind kind,
+        int cycle,
+        int edition,
+        List<int> groupIds,
+      })
+    >
+  >
+  continentalEditions(int careerId, Set<CompetitionKind> kinds) async {
+    final comps =
+        await (_db.select(_db.competitions)..where(
+              (t) => t.careerId.equals(careerId) & t.kind.isInValues(kinds),
+            ))
+            .get();
+    if (comps.isEmpty) return const [];
+    final groups = await (_db.select(
+      _db.qualifyingGroups,
+    )..where((t) => t.competitionId.isIn([for (final c in comps) c.id]))).get();
+    final byComp = <int, List<int>>{};
+    for (final g in groups) {
+      (byComp[g.competitionId] ??= []).add(g.id);
+    }
+    return [
+      for (final c in comps)
+        (
+          id: c.id,
+          confederation: c.confederation,
+          kind: c.kind,
+          cycle: c.cycle,
+          edition: c.edition,
+          groupIds: byComp[c.id] ?? const <int>[],
+        ),
+    ];
+  }
+
+  @override
   Future<Map<int, String>> competitionNames(int careerId) async {
     final comps = await (_db.select(
       _db.competitions,

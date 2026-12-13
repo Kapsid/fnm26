@@ -94,7 +94,10 @@ extension SeasonBiennial on SeasonService {
       careerId: careerId,
       dedupKey: 'contqdraw:$year',
       category: 'news',
-      title: MsgText(MsgKey.newsBiennialQualDrawTitle, [cup]),
+      // The title names the edition (its body already says the year).
+      title: MsgText(MsgKey.newsBiennialQualDrawTitle, [
+        MsgComp(cup.stored, year: year),
+      ]),
       body: MsgText(MsgKey.newsBiennialQualDrawBody, [
         cup,
         year,
@@ -321,7 +324,7 @@ extension SeasonBiennial on SeasonService {
         edition,
         biennial: true,
       );
-      final cupName = MsgComp(cont.name);
+      final cupName = MsgComp(cont.name, year: year);
       await _comp.addTextMessage(
         l: _l,
         careerId: careerId,

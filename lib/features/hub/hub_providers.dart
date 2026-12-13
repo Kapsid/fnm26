@@ -38,6 +38,7 @@ import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
+import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/services/competition/cross_group.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
@@ -382,6 +383,13 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
       today: career.inGameDate,
     );
   }
+  // The year of each edition of a championship played twice a cycle, so
+  // its labels tell the finals of one from the qualifying of the next.
+  await ContinentalEditionYears.load(
+    compRepo,
+    careerId,
+    SeasonService.finalsYear,
+  );
   final nations = {
     for (final n
         in await ref.watch(nationRepositoryProvider).forCareer(careerId))

@@ -231,7 +231,9 @@ class _NextChip extends StatelessWidget {
     final full = MatchStage.labelCompact(l, next, conf: conf);
     // Where the bar is short of room, the fan's abbreviation of the
     // competition ("EC Q · MD 1") rather than its name cut off mid-word.
-    final tiny = conf == null ? null : MatchStage.tinyParts(l, next, conf);
+    final tiny = conf == null
+        ? null
+        : MatchStage.tinyParts(l, next, conf, edition: true);
     return _ChipFrame(
       lead: [
         TextSpan(text: '${l.topBarNext}  ', style: TabletText.barMeta),

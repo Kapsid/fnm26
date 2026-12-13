@@ -71,6 +71,8 @@ class ContinentalData {
     this.identity,
     this.teamOfTournament = const [],
     this.goldenGlove,
+    this.qualifyingYear,
+    this.finalsYear,
     this.topGames = const [],
     this.topCups = const [],
     this.myNationIds = const {},
@@ -218,6 +220,14 @@ class ContinentalData {
 
   /// Past editions of this championship, newest first.
   final List<Honour> honours;
+
+  /// The finals year of the edition whose qualifying is on screen, where the
+  /// championship is played twice a cycle (see `ContinentalBiennial`), so
+  /// it never reads as the finals beside it; else null.
+  final int? qualifyingYear;
+
+  /// The finals year of the edition on screen, likewise; else null.
+  final int? finalsYear;
 
   /// The nation that held this championship coming into the edition on screen
   /// — null before it has ever been won (a continent with no history yet).
@@ -1129,7 +1139,48 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
         )).paths
       : const <PlayoffPath>[];
 
+  // Each tab's edition, where there are two a cycle: in January W-2 Africa
+  // plays one edition's finals during the next one's qualifying.
+  int? qualifyingYear;
+  int? finalsYear;
+  if (ContinentalBiennial.twoEditions(key.confederation) &&
+      await ContinentalBiennial.isOn(comp, key.careerId, career.cyclePointer)) {
+    final wcYear = CareerService.worldCupYear(career.cyclePointer);
+    int? latest(List<int> editions) {
+      if (editions.isEmpty) return null;
+      final e = editions.reduce((a, b) => a > b ? a : b);
+      return ContinentalBiennial.finalsYear(
+        key.confederation,
+        wcYear,
+        e,
+        biennial: true,
+      );
+    }
+
+    final rows = [
+      for (final r in await comp.continentalEditions(key.careerId, const {
+        CompetitionKind.continentalQualifying,
+        CompetitionKind.continentalFinals,
+      }))
+        if (r.confederation == key.confederation &&
+            r.cycle == career.cyclePointer)
+          r,
+    ];
+    qualifyingYear = latest([
+      for (final r in rows)
+        if (r.kind == CompetitionKind.continentalQualifying) r.edition,
+    ]);
+    finalsYear = groups.isEmpty && knockout.isEmpty
+        ? editionYear
+        : latest([
+            for (final r in rows)
+              if (r.kind == CompetitionKind.continentalFinals) r.edition,
+          ]);
+  }
+
   return ContinentalData(
+    qualifyingYear: qualifyingYear,
+    finalsYear: finalsYear,
     afc: key.confederation == Confederation.asia
         ? await readAfcEarlyRounds(
             comp,

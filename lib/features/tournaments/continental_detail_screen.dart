@@ -142,7 +142,11 @@ class ContinentalDetailScreen extends ConsumerWidget {
             dataAsync.maybeWhen(
               data: (d) => d == null
                   ? l.tourContChampionship
-                  : competitionLabel(l, d.name).capsIn(l.localeName),
+                  : competitionLabel(
+                      l,
+                      d.name,
+                      year: d.finalsYear,
+                    ).capsIn(l.localeName),
               orElse: () => l.tourContChampionship,
             ),
             style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
@@ -239,7 +243,7 @@ List<Widget> _continentalTabViews(
     // its quarter-final ties shown here) and the hosts straight in; the
     // rest play the qualifying round. Where the manager's side stands is
     // said too.
-    final cupLabel = competitionLabel(l, data.name);
+    final cupLabel = competitionLabel(l, data.name, year: data.finalsYear);
     final me = name(data.playerNationId);
     final prevA = data.naPrevLeagueA;
     final naEntryLine = switch (data.naEntry) {
@@ -284,7 +288,9 @@ List<Widget> _continentalTabViews(
     if (data.qualifyingGroups.isEmpty) {
       return TournamentSoon(
         message: !data.isPlayerRegion
-            ? l.tourContBackgroundRegion(competitionLabel(l, data.name))
+            ? l.tourContBackgroundRegion(
+                competitionLabel(l, data.name, year: data.finalsYear),
+              )
             // Only a host is really seeded straight in; anyone else's
             // qualifying is still to be drawn, or is read off another
             // competition.
@@ -334,7 +340,27 @@ List<Widget> _continentalTabViews(
       playoffs: data.playoffs,
       euro28: data.euro28,
       hostIds: data.hostIds,
-      header: [if (naNote != null) QualifyingNoteCard(text: naNote)],
+      header: [
+        // Which edition this qualifying leads to, where there are two a
+        // cycle: the finals of the other can be on at the same time.
+        if (data.qualifyingYear case final year?)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            child: Text(
+              continentalEditionName(
+                l,
+                data.confederation,
+                year,
+                qualifying: true,
+              ).capsIn(l.localeName),
+              key: const ValueKey('continental.qualifyingEdition'),
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.primary,
+              ),
+            ),
+          ),
+        if (naNote != null) QualifyingNoteCard(text: naNote),
+      ],
       // The contested places lead to the finals here, not to a
       // knockout round.
       contentionDestination: l.tourCupDestFinals,
@@ -418,7 +444,7 @@ List<Widget> _continentalTabViews(
         message: data.isPlayerRegion
             ? l.tourContFinalsDrawAfterQual
             : l.tourContBackgroundRegion(
-                competitionLabel(l, data.name),
+                competitionLabel(l, data.name, year: data.finalsYear),
               ),
       ),
     if (data.knockout.isNotEmpty)
@@ -430,7 +456,11 @@ List<Widget> _continentalTabViews(
         ladder: ContinentalDetailScreen._ladder,
         champion: data.champion,
         championLabel: l.tourContChampionsHeading(
-          competitionLabel(l, data.name).capsIn(l.localeName),
+          competitionLabel(
+            l,
+            data.name,
+            year: data.finalsYear,
+          ).capsIn(l.localeName),
         ),
         playerNationId: data.playerNationId,
         // Only the manager's own confederation is played out, so a
@@ -444,7 +474,7 @@ List<Widget> _continentalTabViews(
                 knockout: data.knockout,
                 groups: data.groups,
                 championTitle: l.tourContWinnersTitle(
-                  competitionLabel(l, data.name),
+                  competitionLabel(l, data.name, year: data.finalsYear),
                 ),
               ),
         groupSeeds: groupSeedsOf(data.groups),
@@ -456,7 +486,7 @@ List<Widget> _continentalTabViews(
         message: data.isPlayerRegion
             ? l.tourContContestedBeforeWc
             : l.tourContBackgroundRegion(
-                competitionLabel(l, data.name),
+                competitionLabel(l, data.name, year: data.finalsYear),
               ),
       ),
     TournamentAwardsTab(
@@ -1254,7 +1284,7 @@ class _AfcQualifyingTabState extends State<_AfcQualifyingTab> {
     final careerId = widget.careerId;
     String code(int id) => data.nations[id]?.code ?? '??';
     String name(int id) => data.nations[id]?.name ?? l.tourContUnknown;
-    final cup = competitionLabel(l, data.name);
+    final cup = competitionLabel(l, data.name, year: data.finalsYear);
     final world = l.compWorldCup;
     final options = afcQualifyingRounds(afc);
     final shown = options.any((o) => o.round == _picked)

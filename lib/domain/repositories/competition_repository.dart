@@ -336,6 +336,23 @@ abstract interface class CompetitionRepository {
   /// that just finished). Those read this instead.
   Future<List<Fixture>> cycleFixturesForNation(int careerId, int nationId);
 
+  /// Every competition of [kinds] in the save, with its confederation,
+  /// cycle and edition and the ids of its groups (see
+  /// `ContinentalEditionYears`).
+  Future<
+    List<
+      ({
+        int id,
+        Confederation confederation,
+        CompetitionKind kind,
+        int cycle,
+        int edition,
+        List<int> groupIds,
+      })
+    >
+  >
+  continentalEditions(int careerId, Set<CompetitionKind> kinds);
+
   /// The display name of every competition in the save, keyed by competition
   /// id — so a fixture's `competitionId` can be shown as a readable label.
   Future<Map<int, String>> competitionNames(int careerId);

@@ -486,7 +486,10 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                         onTap: () => _openGroup(context, hub),
                       )
                     else
-                      _GroupPlaceholder(competition: hub.group!.competition),
+                      _GroupPlaceholder(
+                        competition: hub.group!.competition,
+                        groupId: hub.group!.groupId,
+                      ),
                   // The youth card, when the coach or the assistant plays.
                   YouthWindowHubCard(
                     careerId: careerId,
@@ -1030,9 +1033,13 @@ class HubRank extends StatelessWidget {
 /// Stand-in for the group table before its draw ceremony has been watched —
 /// the competition is known, the groups are not yet revealed.
 class _GroupPlaceholder extends StatelessWidget {
-  const _GroupPlaceholder({required this.competition});
+  const _GroupPlaceholder({required this.competition, this.groupId});
 
   final String competition;
+
+  /// The group's id, so a championship played twice a cycle names its
+  /// edition's year.
+  final int? groupId;
 
   @override
   Widget build(BuildContext context) {
@@ -1047,7 +1054,11 @@ class _GroupPlaceholder extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  competitionLabel(l, competition).capsIn(l.localeName),
+                  competitionLabel(
+                    l,
+                    competition,
+                    groupId: groupId,
+                  ).capsIn(l.localeName),
                   style: AppTypography.labelSmall.copyWith(
                     color: AppColors.primary,
                   ),
@@ -1136,7 +1147,11 @@ class _GroupTable extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  competitionLabel(l, group.competition).capsIn(l.localeName),
+                  competitionLabel(
+                    l,
+                    group.competition,
+                    groupId: group.groupId,
+                  ).capsIn(l.localeName),
                   style: AppTypography.labelSmall.copyWith(
                     color: AppColors.primary,
                   ),

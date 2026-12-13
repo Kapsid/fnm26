@@ -119,7 +119,14 @@ class _RoundResultsTabletLayout extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          competitionLabel(l, results.competition).capsIn(l.localeName),
+          competitionLabel(
+            l,
+            results.competition,
+            year: ContinentalEditionYears.ofFixtures([
+              ...results.knockoutFixtures,
+              for (final g in results.groups) ...g.fixtures,
+            ]),
+          ).capsIn(l.localeName),
           style: TabletText.panelTitle.copyWith(color: AppColors.primary),
         ),
         Text(

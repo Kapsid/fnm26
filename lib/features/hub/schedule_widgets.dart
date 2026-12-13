@@ -13,6 +13,7 @@ import 'package:fnm/core/util/bidi.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/core/util/match_stage.dart';
+import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
@@ -217,7 +218,12 @@ String _rowCompetition(AppLocalizations l, Fixture f, String? groupName) {
   if (groupName == null) return MatchStage.labelCompact(l, f);
   return switch (f.round) {
     null => l.resultsCategoryWorldCupQualifyingShort.capsIn(l.localeName),
-    'CQ' => l.resultsCategoryContinentalQualifyingShort.capsIn(l.localeName),
+    // The edition's year, where the championship is played twice a cycle:
+    // its qualifying and the last edition's finals can share a month.
+    'CQ' => MatchStage.withYear(
+      l.resultsCategoryContinentalQualifyingShort.capsIn(l.localeName),
+      ContinentalEditionYears.of(f.competitionId),
+    ),
     _ => MatchStage.labelCompact(l, f),
   };
 }
@@ -685,8 +691,8 @@ class UpcomingFixtureCard extends StatelessWidget {
               competition: conf == null
                   ? MatchStage.labelCompact(l, f)
                   : groupName != null
-                  ? MatchStage.tinyParts(l, f, conf).competition
-                  : MatchStage.labelTiny(l, f, conf),
+                  ? MatchStage.tinyParts(l, f, conf, edition: true).competition
+                  : MatchStage.labelTiny(l, f, conf, edition: true),
               groupName: groupName,
               // The date line above already says home or away.
               withVenue: false,

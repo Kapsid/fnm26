@@ -8,6 +8,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
+import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/friendly_cup_format.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
@@ -155,7 +156,33 @@ abstract final class MatchStage {
   /// reads by its new name: the World Championship and the Clash always,
   /// the continental championship and the Nations Cup when [conf] (the
   /// manager's confederation, the only one whose cups he plays) is given.
+  ///
+  /// [competitionId], when given, names the edition of a championship played
+  /// twice a cycle by the year of its finals (see [ContinentalEditionYears]):
+  /// "African Championship 2028", "African Championship 2030 Qualifiers".
   static String category(
+    AppLocalizations l,
+    String? round, {
+    Confederation? conf,
+    int? competitionId,
+  }) {
+    final year = ContinentalEditionYears.of(competitionId);
+    final base = _category(l, round, conf: conf);
+    if (year == null) return base;
+    if (conf != null && isContinentalQualifyingRound(round)) {
+      return continentalEditionName(l, conf, year, qualifying: true);
+    }
+    return withYear(base, year);
+  }
+
+  /// Whether [round] is a game of a continental championship's qualifying.
+  static bool isContinentalQualifyingRound(String? round) =>
+      round == 'CQ' ||
+      EuroPlayoffs.rounds.contains(round) ||
+      round == 'AQPL1' ||
+      round == 'AQPL2';
+
+  static String _category(
     AppLocalizations l,
     String? round, {
     Confederation? conf,
@@ -304,7 +331,23 @@ abstract final class MatchStage {
   ///
   /// Two parts rather than one string, so a tile can let the round drop onto
   /// a line of its own instead of breaking inside either of them.
+  ///
+  /// With [edition], a championship played twice a cycle adds its edition's
+  /// year ("AfrC Q 2030"), for a line with the room for it (the hub's next
+  /// match, the tablet's top bar); the call-up tiles keep the bare tag.
   static ({String competition, String? stage}) tinyParts(
+    AppLocalizations l,
+    Fixture f,
+    Confederation conf, {
+    bool edition = false,
+  }) {
+    final parts = _tinyParts(l, f, conf);
+    final year = edition ? ContinentalEditionYears.of(f.competitionId) : null;
+    if (year == null) return parts;
+    return (competition: withYear(parts.competition, year), stage: parts.stage);
+  }
+
+  static ({String competition, String? stage}) _tinyParts(
     AppLocalizations l,
     Fixture f,
     Confederation conf,
@@ -421,8 +464,13 @@ abstract final class MatchStage {
 
   /// [tinyParts] as one line ("WC Q · MD 1"), for anywhere that has the room
   /// for both on one line, and for the tests.
-  static String labelTiny(AppLocalizations l, Fixture f, Confederation conf) {
-    final parts = tinyParts(l, f, conf);
+  static String labelTiny(
+    AppLocalizations l,
+    Fixture f,
+    Confederation conf, {
+    bool edition = false,
+  }) {
+    final parts = tinyParts(l, f, conf, edition: edition);
     final stage = parts.stage;
     return stage == null ? parts.competition : '${parts.competition} · $stage';
   }
@@ -445,7 +493,10 @@ abstract final class MatchStage {
     Confederation? conf,
     int? year,
   ) {
-    String named(String head) => withYear(head, year);
+    // A championship played twice a cycle names its edition (see
+    // [ContinentalEditionYears]).
+    final editionYear = year ?? ContinentalEditionYears.of(f.competitionId);
+    String named(String head) => withYear(head, editionYear);
     final round = f.round;
     // A friendly and a Continental Clash are one-offs: naming them twice
     // ("FRIENDLIES · FRIENDLY") reads as a bug.
@@ -469,7 +520,12 @@ abstract final class MatchStage {
                       ? (round == null
                             ? l.resultsCategoryWorldCupQualifyingShort
                             : l.resultsCategoryContinentalQualifyingShort)
-                      : category(l, round, conf: conf)))
+                      : category(
+                          l,
+                          round,
+                          conf: conf,
+                          competitionId: f.competitionId,
+                        )))
               .capsIn(l.localeName);
       return '${named(head)} · '
           '${l.matchStageMatchday(f.matchday).capsIn(l.localeName)}';

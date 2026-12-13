@@ -298,7 +298,7 @@ class _GroupPanel extends ConsumerWidget {
     }
     if (!hub.groupDrawWatched) {
       return Panel(
-        title: competitionLabel(l, g.competition),
+        title: competitionLabel(l, g.competition, groupId: g.groupId),
         child: Row(
           children: [
             const Icon(Icons.casino, color: AppColors.primary, size: 20),
@@ -311,7 +311,7 @@ class _GroupPanel extends ConsumerWidget {
       );
     }
     return Panel(
-      title: competitionLabel(l, g.competition),
+      title: competitionLabel(l, g.competition, groupId: g.groupId),
       action: PanelLink(label: l.panelViewAll, onTap: onOpen),
       child: _GroupTable(
         framed: false,

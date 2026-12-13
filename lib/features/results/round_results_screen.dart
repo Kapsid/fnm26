@@ -10,6 +10,7 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
+import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/core/util/match_stage.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
@@ -562,7 +563,12 @@ class LastOwnResultCard extends ConsumerWidget {
       padding: const EdgeInsets.all(AppSpacing.marginMobile),
       children: [
         Text(
-          MatchStage.category(l, f.round, conf: conf).capsIn(l.localeName),
+          MatchStage.category(
+            l,
+            f.round,
+            conf: conf,
+            competitionId: f.competitionId,
+          ).capsIn(l.localeName),
           style: AppTypography.labelSmall.copyWith(color: AppColors.primary),
         ),
         Text(
@@ -688,7 +694,14 @@ class RoundResultsScreen extends ConsumerWidget {
             padding: const EdgeInsets.all(AppSpacing.marginMobile),
             children: [
               Text(
-                competitionLabel(l, results.competition).capsIn(l.localeName),
+                competitionLabel(
+                  l,
+                  results.competition,
+                  year: ContinentalEditionYears.ofFixtures([
+                    ...results.knockoutFixtures,
+                    for (final g in results.groups) ...g.fixtures,
+                  ]),
+                ).capsIn(l.localeName),
                 style: AppTypography.labelSmall.copyWith(
                   color: AppColors.primary,
                 ),

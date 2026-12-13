@@ -1025,10 +1025,14 @@ final class MsgText extends MsgPart {
 /// A competition's CANONICAL STORED name, written for the manager when it is
 /// read — the same [competitionLabel] every screen goes through.
 final class MsgComp extends MsgPart {
-  const MsgComp(this.stored);
+  const MsgComp(this.stored, {this.year});
 
   /// The English name the save holds ('World Championship', 'Nations Cup').
   final String stored;
+
+  /// The finals year of the edition meant, for a championship played twice
+  /// a cycle (see `competitionLabel`); null for any other.
+  final int? year;
 }
 
 /// A day of the calendar ("12 Mar"), written in the reader's language when
@@ -1068,7 +1072,7 @@ final class MsgLower extends MsgPart {
 /// The words for [part], in the language of [l].
 String renderMsgPart(AppLocalizations l, MsgPart part) => switch (part) {
   MsgText() => renderMsgKey(l, part),
-  MsgComp() => competitionLabel(l, part.stored),
+  MsgComp() => competitionLabel(l, part.stored, year: part.year),
   MsgDate() => _msgDay(l, part.date),
   MsgJoin() => [
     for (final p in part.parts) _renderArg(l, p),
@@ -1174,7 +1178,7 @@ Map<String, Object?> _encodePart(MsgPart part) => switch (part) {
     'k': part.key.name,
     if (part.args.isNotEmpty) 'a': [for (final a in part.args) _encodeArg(a)],
   },
-  MsgComp() => {'c': part.stored},
+  MsgComp() => {'c': part.stored, if (part.year != null) 'y': part.year},
   MsgDate() => {
     'd': [part.date.year, part.date.month, part.date.day],
   },
@@ -1199,7 +1203,9 @@ MsgPart? _decodePart(Object? json) {
         for (final a in args) _decodeArg(a),
     ]);
   }
-  if (json['c'] case final String stored) return MsgComp(stored);
+  if (json['c'] case final String stored) {
+    return MsgComp(stored, year: json['y'] as int?);
+  }
   if (json['d'] case [final int y, final int m, final int d]) {
     return MsgDate(DateTime(y, m, d));
   }

@@ -94,7 +94,14 @@ class ResultsScreen extends ConsumerStatefulWidget {
   static List<ResultSection> sections(AppLocalizations l, List<Fixture> all) {
     final groups = <String, List<Fixture>>{};
     for (final f in all) {
-      (groups[MatchStage.category(l, f.round)] ??= []).add(f);
+      // A championship played twice a cycle keeps each edition apart.
+      (groups[MatchStage.category(
+                l,
+                f.round,
+                competitionId: f.competitionId,
+              )] ??=
+              [])
+          .add(f);
     }
 
     int keyFor(List<Fixture> fx) {

@@ -106,7 +106,11 @@ class _ContinentalDetailTabletLayout extends ConsumerWidget {
       scaffoldKey: ContinentalDetailScreen.tabletLayoutKey,
       title: data == null
           ? l.tourContChampionship
-          : competitionLabel(l, data.name).capsIn(l.localeName),
+          : competitionLabel(
+              l,
+              data.name,
+              year: data.finalsYear,
+            ).capsIn(l.localeName),
       onBack: () => context.go('${Routes.tournaments}?careerId=$careerId'),
       child: ContinentalDetailView(
         careerId: careerId,
