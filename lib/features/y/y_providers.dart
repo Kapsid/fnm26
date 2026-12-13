@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/config/ui_language.dart' show uiLanguageCodeProvider;
+import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/core/util/sponsor_label.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/repositories/world_pack_repository.dart';
@@ -23,6 +24,7 @@ import 'package:fnm/domain/repositories/player_repository.dart'
     show namePoolsV7Kind;
 import 'package:fnm/domain/services/achievements/board_satisfaction.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
+import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/federation/sponsors.dart';
@@ -730,9 +732,18 @@ Future<YTimeline> _feedOf(
     if (competition == null || favourite == null || darkHorse == null) {
       continue;
     }
+    // A championship played twice a cycle: the edition the call was about.
+    final editionYear = await ContinentalEditionYears.forMessage(
+      ref.watch(competitionRepositoryProvider),
+      careerId,
+      cycle: call.cycle,
+      wcYear: YouthCalendar.wcYear(call.cycle),
+      conf: conf,
+      from: call.date,
+    );
     posts.addAll(
       YFeed.forPundits(
-        competition: competition,
+        competition: withEditionYear(competition, editionYear),
         favourite: favourite,
         darkHorse: darkHorse,
         date: call.date,
@@ -1486,7 +1497,12 @@ Future<List<YMilestone>> _milestones(
     // that is true of a group winner waiting on a draw as much as of a side on
     // the plane home.
     worldFixtures: await comp.allFixtures(careerId),
-    names: await comp.competitionNames(careerId),
+    // A championship played twice a cycle names the edition (see
+    // [ContinentalEditionYears], read with the hub).
+    names: {
+      for (final e in (await comp.competitionNames(careerId)).entries)
+        e.key: withEditionYear(e.value, ContinentalEditionYears.of(e.key)),
+    },
     nationId: nationId,
   );
 }

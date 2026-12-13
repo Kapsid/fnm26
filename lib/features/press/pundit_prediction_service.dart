@@ -7,10 +7,12 @@ import 'package:fnm/core/util/message_text.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/services/competition/warm_ups.dart';
 import 'package:fnm/domain/services/match/ai_tactics.dart';
 import 'package:fnm/domain/services/press/pundit_predictions.dart';
 import 'package:fnm/domain/services/press/y_feed.dart';
+import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart'
     show YAccountsScope;
 import 'package:fnm/features/federation/career_pool.dart';
@@ -129,6 +131,16 @@ class PunditPredictionService {
       ),
       removed: y.removed,
     );
+    final editionYear = finals.worldChampionship
+        ? null
+        : await ContinentalEditionYears.forMessage(
+            _ref.read(competitionRepositoryProvider),
+            career.id,
+            cycle: career.cyclePointer,
+            wcYear: YouthCalendar.wcYear(career.cyclePointer),
+            conf: nations[career.nationId]?.confederation,
+            year: finals.opener.year,
+          );
     await _ref
         .read(competitionRepositoryProvider)
         .addTextMessage(
@@ -136,7 +148,10 @@ class PunditPredictionService {
           careerId: career.id,
           dedupKey: key,
           category: 'pundits',
-          title: MsgText(MsgKey.punditsMsgTitle, [MsgComp(finals.name)]),
+          // A championship played twice a cycle names the edition.
+          title: MsgText(MsgKey.punditsMsgTitle, [
+            MsgComp(finals.name, year: editionYear),
+          ]),
           body: body,
           year: career.inGameDate.year,
         );

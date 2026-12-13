@@ -413,6 +413,10 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
                           l,
                           facts.campaign,
                           hub.nations[hub.career.nationId]?.confederation,
+                          competitionId: hub.fixtures
+                              .where((f) => f.id == conference!.row.fixtureId)
+                              .firstOrNull
+                              ?.competitionId,
                         ),
                   rivalName: facts?.rivalNationId == null
                       ? ''

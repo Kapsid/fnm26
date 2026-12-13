@@ -513,7 +513,7 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
       worldCupConfedSteps: wcCal2,
     );
     groupDirect = adv.direct;
-    // Europe's real UEFA shape sends EVERY runner-up to the paths, exactly
+    // Europe's real shape sends EVERY runner-up to the paths, exactly
     // as the cup's own tables mark them.
     final wcAllRunnersUp =
         wcPaths > 0 &&
@@ -4455,6 +4455,19 @@ class SeasonService implements LiveMatchSeason {
 
     final oppName = nations[oppId]?.name ?? l.msgANation;
     final year = fixture.date.year;
+    // A championship played twice a cycle names the edition (its finals
+    // are played in the year they are filed under).
+    final editionYear = cup.kind == CompetitionKind.continentalFinals
+        ? await ContinentalEditionYears.forMessage(
+            _comp,
+            careerId,
+            cycle: career.cyclePointer,
+            wcYear: CareerService.worldCupYear(career.cyclePointer),
+            conf: conf,
+            year: year,
+          )
+        : null;
+    final cupName = MsgComp(cup.name, year: editionYear);
 
     // A knockout tie: losing it (bar the final, which is a runner-up finish)
     // ends the campaign.
@@ -4463,7 +4476,6 @@ class SeasonService implements LiveMatchSeason {
       final core = round!.startsWith('C') ? round.substring(1) : round;
       if (core == 'FINAL') {
         final s = varietySeed('runnerup:${fixture.id}');
-        final cupName = MsgComp(cup.name);
         await _comp.addTextMessage(
           l: l,
           careerId: careerId,
@@ -4483,7 +4495,6 @@ class SeasonService implements LiveMatchSeason {
         );
       } else {
         final s = varietySeed('out:${fixture.id}');
-        final cupName = MsgComp(cup.name);
         // The stage as a key, lower-cased where the copy reads it into the
         // middle of a sentence — the round is stored, the words are not.
         final stage = MsgLower(MsgText(stageMsgKey(core)));
@@ -4521,7 +4532,6 @@ class SeasonService implements LiveMatchSeason {
       );
       if (!inKnockout) {
         final s = varietySeed('groupout:${cup.kind.name}:$year');
-        final cupName = MsgComp(cup.name);
         await _comp.addTextMessage(
           l: l,
           careerId: careerId,

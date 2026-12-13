@@ -72,9 +72,11 @@ String competitionLabel(
   int? competitionId,
   int? groupId,
 }) {
-  final trimmed = stored.trim();
+  final carried = _carriedEdition(stored);
+  final trimmed = (carried?.stored ?? stored).trim();
   final editionYear =
       year ??
+      carried?.year ??
       ContinentalEditionYears.of(competitionId) ??
       ContinentalEditionYears.ofGroup(groupId);
   if (editionYear != null) {
@@ -112,6 +114,25 @@ String competitionLabel(
 }
 
 const String _qualifiersSuffix = ' Qualifiers';
+
+/// What separates a stored name from the edition year [withEditionYear]
+/// adds to it.
+const String _editionMark = '#';
+
+/// [stored] carrying the finals [year] of a two-edition championship's
+/// edition (unchanged when [year] is null), for text that holds a
+/// competition as one string, a Y post's argument: [competitionLabel] reads
+/// it back as that edition ("African Championship 2028").
+String withEditionYear(String stored, int? year) =>
+    year == null ? stored : '$stored$_editionMark$year';
+
+/// The stored name and year [withEditionYear] wrote into [stored], or null.
+({String stored, int year})? _carriedEdition(String stored) {
+  final at = stored.lastIndexOf(_editionMark);
+  if (at <= 0) return null;
+  final year = int.tryParse(stored.substring(at + 1));
+  return year == null ? null : (stored: stored.substring(0, at), year: year);
+}
 
 /// The edition of a continental championship, its qualifying or its
 /// play-offs ([stored]) named with its finals [year]; null for any other

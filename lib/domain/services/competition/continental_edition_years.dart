@@ -6,6 +6,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
+import 'package:fnm/domain/services/competition/continental_cups.dart';
 
 /// The year of the finals each stored edition of a two-edition continental
 /// championship leads to (see [ContinentalBiennial]), by competition id and
@@ -47,6 +48,79 @@ abstract final class ContinentalEditionYears {
     _byGroup
       ..clear()
       ..addAll(groups);
+  }
+
+  /// The finals year a message names [conf]'s championship by, or null
+  /// when [conf] plays it once in career [careerId]'s [cycle] (World
+  /// Championship year [wcYear]): a message is filed the moment it happens
+  /// and read later, so it carries the year rather than asking this cache.
+  ///
+  /// [year], when given, is a finals year already known (a fixture's, an
+  /// honour's) and answered when it is one of the cycle's editions;
+  /// [edition] names the edition; [from], the first edition whose finals
+  /// open on or after that day (a call made ahead of them);
+  /// with none, the edition under way (see [ContinentalBiennial.current]).
+  static Future<int?> forMessage(
+    CompetitionRepository comp,
+    int careerId, {
+    required int cycle,
+    required int wcYear,
+    required Confederation? conf,
+    int? edition,
+    int? year,
+    DateTime? from,
+  }) async {
+    if (conf == null || !ContinentalBiennial.twoEditions(conf)) return null;
+    if (!await ContinentalBiennial.isOn(comp, careerId, cycle)) return null;
+    if (year != null) {
+      return ContinentalBiennial.editionOfYear(
+                conf,
+                wcYear,
+                year,
+                biennial: true,
+              ) ==
+              null
+          ? null
+          : year;
+    }
+    if (edition != null) {
+      return ContinentalBiennial.finalsYear(
+        conf,
+        wcYear,
+        edition,
+        biennial: true,
+      );
+    }
+    final cup = ContinentalCups.byConfederation[conf];
+    if (cup == null) return null;
+    if (from != null) {
+      for (final e in ContinentalBiennial.editionsOf(conf, biennial: true)) {
+        final opener = ContinentalBiennial.opener(
+          conf,
+          wcYear,
+          e,
+          cup.month,
+          biennial: true,
+        );
+        if (!opener.isBefore(from)) {
+          return ContinentalBiennial.finalsYear(
+            conf,
+            wcYear,
+            e,
+            biennial: true,
+          );
+        }
+      }
+      return null;
+    }
+    return (await ContinentalBiennial.current(
+      comp,
+      careerId,
+      cycle,
+      wcYear,
+      conf,
+      cup.name,
+    )).year;
   }
 
   /// The kinds an edition is stored under.

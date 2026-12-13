@@ -8,6 +8,7 @@ import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
+import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -116,8 +117,23 @@ hostDrawProvider = FutureProvider.autoDispose.family<HostDrawData?, HostDrawArg>
       seed: career.rngSeed,
       nations: all,
     );
+    // A championship played twice a cycle: the hosts are chosen for the
+    // cycle, and the edition they open with is named by its finals year.
+    final firstYear = arg.saCup
+        ? null
+        : await ContinentalEditionYears.forMessage(
+            ref.watch(competitionRepositoryProvider),
+            arg.careerId,
+            cycle: career.cyclePointer,
+            wcYear: CareerService.worldCupYear(career.cyclePointer),
+            conf: playerConf,
+            edition: 0,
+          );
     title = l.tourDrawContHost(
-      continentalCupLabel(l, playerConf).capsIn(l.localeName),
+      (firstYear == null
+              ? continentalCupLabel(l, playerConf)
+              : continentalEditionName(l, playerConf, firstYear))
+          .capsIn(l.localeName),
     );
     watchedKind = arg.saCup
         ? southAmericaCupHostDrawKind

@@ -19,16 +19,22 @@ import 'package:fnm/l10n/app_localizations.dart';
 
 /// The competition a preview [campaign] is about, as the manager reads it:
 /// the World Championship, or his own confederation's championship.
+///
+/// [competitionId], the fixture's, names the edition of a championship
+/// played twice a cycle by its finals year (see `ContinentalEditionYears`).
 String previewCompetitionName(
   AppLocalizations l,
   PreviewCampaign campaign,
-  Confederation? confederation,
-) {
+  Confederation? confederation, {
+  int? competitionId,
+}) {
   if (campaign.isWorld) return l.objectiveWorldCup;
   final cup = confederation == null
       ? null
       : ContinentalCups.byConfederation[confederation];
-  return cup == null ? l.objectiveWorldCup : competitionLabel(l, cup.name);
+  return cup == null
+      ? l.objectiveWorldCup
+      : competitionLabel(l, cup.name, competitionId: competitionId);
 }
 
 T _pick<T>(List<T> list, int seed) => list[seed.abs() % list.length];

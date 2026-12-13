@@ -194,7 +194,20 @@ extension SeasonCycle on SeasonService {
           roundOf32: roundOf32,
         ),
       );
-      final comp = MsgComp(o.competition);
+      // A championship played twice a cycle names the edition graded.
+      final editionYear = switch (o.tier) {
+        TournamentTier.continental || TournamentTier.continentalSecond =>
+          await ContinentalEditionYears.forMessage(
+            _comp,
+            careerId,
+            cycle: career.cyclePointer,
+            wcYear: SeasonService.finalsYear(career.cyclePointer),
+            conf: await _managerConfederation(careerId),
+            edition: o.tier == TournamentTier.continentalSecond ? 1 : 0,
+          ),
+        _ => null,
+      };
+      final comp = MsgComp(o.competition, year: editionYear);
       await _comp.addTextMessage(
         l: _l,
         careerId: careerId,
@@ -894,7 +907,7 @@ extension SeasonCycle on SeasonService {
     }
   }
 
-  /// A ladder cup (Europe, CONCACAF): once the groups are done, League A's
+  /// A ladder cup (Europe, North America): once the groups are done, League A's
   /// four group winners contest a Finals Four (two semi-finals then a final);
   /// the final's winner takes the title. Fewer than four League A groups fall
   /// back to a single decider (or crown a lone winner outright).
@@ -1866,7 +1879,17 @@ extension SeasonCycle on SeasonService {
     // not need telling they missed out on a cup they were never in.
     if (isManagers && !field.contains(career.nationId)) {
       final year = wcYear - 2;
-      final cupName = MsgComp(cont.name);
+      final cupName = MsgComp(
+        cont.name,
+        year: await ContinentalEditionYears.forMessage(
+          _comp,
+          careerId,
+          cycle: career.cyclePointer,
+          wcYear: wcYear,
+          conf: conf,
+          year: year,
+        ),
+      );
       await _comp.addTextMessage(
         l: _l,
         careerId: careerId,

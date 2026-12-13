@@ -19,6 +19,7 @@ import 'package:fnm/domain/services/campaign/campaigns.dart';
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
+import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
@@ -1012,7 +1013,13 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
     final conf = hub.nations[hub.career.nationId]?.confederation;
     final cupName = conf == null
         ? l.hubEventContinentalFinalsFallback
-        : continentalCupLabel(l, conf);
+        : await continentalEditionCupLabel(
+            l,
+            comp,
+            careerId,
+            hub.career.cyclePointer,
+            conf,
+          );
     return HubEvent(
       kind: HubEventKind.watchTournament,
       label: l.hubEventPlayCupMatch(cupName),
@@ -1566,7 +1573,12 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
         label: l.hubEventPressConference,
         icon: Icons.mic_rounded,
         subtitle: l.hubEventPressPreviewSub(
-          previewCompetitionName(l, preview.campaign, playerConf),
+          previewCompetitionName(
+            l,
+            preview.campaign,
+            playerConf,
+            competitionId: preview.fixture.competitionId,
+          ),
         ),
       );
     }
@@ -1614,7 +1626,13 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
     final conf = myConf;
     final cupName = conf == null
         ? l.hubEventContinentalFinalsFallback
-        : continentalCupLabel(l, conf);
+        : await continentalEditionCupLabel(
+            l,
+            comp,
+            careerId,
+            hub.career.cyclePointer,
+            conf,
+          );
     return HubEvent(
       kind: HubEventKind.watchTournament,
       label: l.hubEventPlayCupMatch(cupName),
@@ -1632,3 +1650,25 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
     icon: Icons.fast_forward_rounded,
   );
 });
+
+/// [conf]'s championship as the manager reads it, naming the edition under
+/// way in career [careerId]'s [cycle] by its finals year when [conf] plays
+/// two a cycle ("African Championship 2028"); otherwise its plain name.
+Future<String> continentalEditionCupLabel(
+  AppLocalizations l,
+  CompetitionRepository comp,
+  int careerId,
+  int cycle,
+  Confederation conf,
+) async {
+  final year = await ContinentalEditionYears.forMessage(
+    comp,
+    careerId,
+    cycle: cycle,
+    wcYear: CareerService.worldCupYear(cycle),
+    conf: conf,
+  );
+  return year == null
+      ? continentalCupLabel(l, conf)
+      : continentalEditionName(l, conf, year);
+}

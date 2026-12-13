@@ -18,6 +18,7 @@ import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
+import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
@@ -144,6 +145,38 @@ class MessageService {
     final cycle = career.cyclePointer;
     final wcYear = CareerService.worldCupYear(cycle);
     final existing = await comp.messageKeys(careerId);
+    // A championship played twice a cycle (see [ContinentalBiennial]) names
+    // the edition a message is about by its finals year; every other one
+    // reads as [contComp].
+    Future<MsgComp> contEdition({int? edition, int? year}) async {
+      final y = await ContinentalEditionYears.forMessage(
+        comp,
+        careerId,
+        cycle: cycle,
+        wcYear: wcYear,
+        conf: conf,
+        edition: edition,
+        year: year,
+      );
+      return y == null ? contComp : MsgComp(contComp.stored, year: y);
+    }
+
+    // The hosts and the qualifying draw are the first edition's news; the
+    // finals draw is the edition whose finals are drawn (the second's once
+    // it exists: its draw lifts the first's ceremony marker, see
+    // `SeasonBiennial`).
+    final contFirst = await contEdition(edition: 0);
+    final contDrawEdition =
+        conf != null &&
+            await comp.hasTournament(
+              careerId,
+              CompetitionKind.continentalFinals,
+              confederation: conf,
+              edition: 1,
+            )
+        ? 1
+        : 0;
+    final contDrawn = await contEdition(edition: contDrawEdition);
 
     // In-game years each phase actually falls in, so messages read as the year
     // they happened rather than the far-off finals year.
@@ -324,14 +357,14 @@ class MessageService {
     final drawSpecs = <(String, MsgPart, MsgPart, int)>[
       (
         continentalHostDrawKind,
-        MsgText(MsgKey.msgContHostTitle, [contComp, contHostName]),
-        MsgText(MsgKey.msgContHostBody, [contHostName, contComp]),
+        MsgText(MsgKey.msgContHostTitle, [contFirst, contHostName]),
+        MsgText(MsgKey.msgContHostBody, [contHostName, contFirst]),
         cycleStartYear,
       ),
       (
         continentalQualDrawKind,
-        MsgText(MsgKey.msgContQualDrawTitle, [contComp]),
-        MsgText(MsgKey.msgContQualDrawBody, [contComp]),
+        MsgText(MsgKey.msgContQualDrawTitle, [contFirst]),
+        MsgText(MsgKey.msgContQualDrawBody, [contFirst]),
         cycleStartYear,
       ),
       (
@@ -348,8 +381,8 @@ class MessageService {
       ),
       (
         continentalFinalsDrawKind,
-        MsgText(MsgKey.msgContFinalsDrawTitle, [contComp]),
-        MsgText(MsgKey.msgContFinalsDrawBody, [contComp]),
+        MsgText(MsgKey.msgContFinalsDrawTitle, [contDrawn]),
+        MsgText(MsgKey.msgContFinalsDrawBody, [contDrawn]),
         contYear,
       ),
       (
@@ -361,7 +394,21 @@ class MessageService {
     ];
     for (final (kind, title, body, year) in drawSpecs) {
       if (await comp.hasWatchedDraw(careerId, cycle, kind)) {
-        drafts.add(_Draft('draw:$kind:$cycle', 'draw', title, body, year, 1));
+        // The second edition's finals draw is news of its own (the first's
+        // keeps its key).
+        final second = kind == continentalFinalsDrawKind && contDrawEdition > 0;
+        drafts.add(
+          _Draft(
+            second
+                ? 'draw:$kind:$cycle:e$contDrawEdition'
+                : 'draw:$kind:$cycle',
+            'draw',
+            title,
+            body,
+            second ? (contDrawn.year ?? year) : year,
+            1,
+          ),
+        );
       }
     }
 
@@ -399,6 +446,7 @@ class MessageService {
         if (f.round == 'CGROUP') f.date.year,
     }) {
       final qcs = varietySeed('qualcont:$y:${career.rngSeed}');
+      final contComp = await contEdition(year: y);
       drafts.add(
         _Draft(
           'qual:cont:$y',
@@ -430,6 +478,25 @@ class MessageService {
     for (final h in honours) {
       if (!CareerService.isOwnHonourYear(h.year)) continue;
       final display = MsgComp(h.competition);
+      // The title names a two-edition championship's edition; the body
+      // already says the year.
+      final hConf = ContinentalCups.byConfederation.entries
+          .where((e) => e.value.name == h.competition)
+          .firstOrNull
+          ?.key;
+      final editionYear = hConf == null
+          ? null
+          : await ContinentalEditionYears.forMessage(
+              comp,
+              careerId,
+              cycle: cycle,
+              wcYear: wcYear,
+              conf: hConf,
+              year: h.year,
+            );
+      final titled = editionYear == null
+          ? display
+          : MsgComp(h.competition, year: editionYear);
       final mine = h.championId == career.nationId;
 
       final homeScore = h.finalHomeScore;
@@ -449,14 +516,14 @@ class MessageService {
       final loser = nameOf(h.runnerUpId);
       final champTitle = mine
           ? pickVariant([
-              MsgText(MsgKey.msgChampTitleMine1, [display]),
-              MsgText(MsgKey.msgChampTitleMine2, [display]),
-              MsgText(MsgKey.msgChampTitleMine3, [display]),
+              MsgText(MsgKey.msgChampTitleMine1, [titled]),
+              MsgText(MsgKey.msgChampTitleMine2, [titled]),
+              MsgText(MsgKey.msgChampTitleMine3, [titled]),
             ], chSeed)
           : pickVariant([
-              MsgText(MsgKey.msgChampTitleOther1, [display]),
-              MsgText(MsgKey.msgChampTitleOther2, [display]),
-              MsgText(MsgKey.msgChampTitleOther3, [display]),
+              MsgText(MsgKey.msgChampTitleOther1, [titled]),
+              MsgText(MsgKey.msgChampTitleOther2, [titled]),
+              MsgText(MsgKey.msgChampTitleOther3, [titled]),
             ], chSeed);
       final champBody = mine
           ? pickVariant([
