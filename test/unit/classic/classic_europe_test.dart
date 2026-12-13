@@ -149,8 +149,12 @@ void main() {
         for (final g in ed.groups.values) {
           expect(g, hasLength(4), reason: '$y');
         }
-        // Unlimited holds the three newest, as the brief has it.
-        expect(ed.free, y < 2016, reason: '$y free');
+        // Unlimited holds five editions spread across the eras.
+        expect(
+          ed.free,
+          !const {1968, 1980, 1992, 2008, 2020}.contains(y),
+          reason: '$y free',
+        );
       }
     });
 
@@ -662,7 +666,7 @@ void main() {
       expect(run.year, 1984);
       expect((await store.run(1984))!.toJson(), run.toJson());
       await expectLater(
-        service.start(2024, e(2024).result.champion),
+        service.start(2020, e(2020).result.champion),
         throwsStateError,
       );
       await store.addRecord(
