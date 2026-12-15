@@ -23593,4 +23593,104 @@ class AppLocalizationsRo extends AppLocalizations {
   String newsGalaOwnBody(String names) {
     return 'Premiați la gală: $names.';
   }
+
+  @override
+  String get natzScoutHubLabel => 'Raportul scoutului';
+
+  @override
+  String get natzScoutHubSub => 'Scoutul de naturalizare are nume de abordat';
+
+  @override
+  String get natzScoutTitle => 'Scout de naturalizare';
+
+  @override
+  String get natzScoutIntro =>
+      'Jucători găsiți de scout care ar putea schimba naționala. Abordează unul, continuă să-l urmărești sau lasă-l să plece. Un jucător urmărit rămâne pe listă, dar dacă joacă pentru țara lui, dispare.';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'Raport: anul $year';
+  }
+
+  @override
+  String get natzScoutScouted => 'Găsiți';
+
+  @override
+  String get natzScoutWatchList => 'Urmăriți';
+
+  @override
+  String get natzScoutNobody => 'Nimeni nou de data aceasta.';
+
+  @override
+  String get natzScoutNoWatch => 'Nimeni urmărit.';
+
+  @override
+  String get natzScoutBetween =>
+      'Scoutul raportează în anul 1 al fiecărui ciclu și din nou în anul 3 dacă Biroul de naturalizare este bine finanțat.';
+
+  @override
+  String get natzScoutPotential => 'Potențial';
+
+  @override
+  String get natzScoutPeak => 'Apogeu';
+
+  @override
+  String get natzScoutNationRank => 'Rangul țării';
+
+  @override
+  String get natzScoutChance => 'Șansă';
+
+  @override
+  String get natzScoutApproach => 'Abordează';
+
+  @override
+  String get natzScoutWatch => 'Urmărește în continuare';
+
+  @override
+  String get natzScoutDismiss => 'Respinge';
+
+  @override
+  String get natzScoutClose => 'Închide raportul';
+
+  @override
+  String get natzScoutReportTitle => 'Raportul scoutului de naturalizare';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'Jucători găsiți de scout care ar putea schimba naționala: $count. Deschide raportul din centru.';
+  }
+
+  @override
+  String get natzScoutEmptyTitle =>
+      'Scout de naturalizare: nimeni de data aceasta';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'Scoutul nu a găsit pe nimeni care să merite. Un buget mai mare pentru Biroul de naturalizare îi lărgește căutarea.';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation îl păstrează pe $name';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation i-a făcut o contraofertă lui $name, care a decis să rămână.';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name a ieșit de pe lista urmăriților';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name a jucat pentru $nation și nu mai poate schimba naționala.';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'Ofertă acceptată';
+
+  @override
+  String get natzScoutResultKept => 'Ofertă respinsă';
 }

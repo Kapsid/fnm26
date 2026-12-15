@@ -22774,4 +22774,103 @@ class AppLocalizationsTh extends AppLocalizations {
   String newsGalaOwnBody(String names) {
     return 'ได้รับเกียรติในงานกาล่า: $names';
   }
+
+  @override
+  String get natzScoutHubLabel => 'รายงานแมวมอง';
+
+  @override
+  String get natzScoutHubSub => 'แมวมองแปลงสัญชาติมีรายชื่อให้ติดต่อ';
+
+  @override
+  String get natzScoutTitle => 'แมวมองแปลงสัญชาติ';
+
+  @override
+  String get natzScoutIntro =>
+      'ผู้เล่นที่แมวมองพบซึ่งอาจเปลี่ยนทีมชาติได้ ติดต่อคนหนึ่ง ติดตามต่อ หรือปล่อยไป ผู้เล่นที่ติดตามจะอยู่ในรายชื่อ แต่ถ้าเขาลงเล่นให้ประเทศของตน เขาจะหายไป';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'รายงาน: ปีที่ $year';
+  }
+
+  @override
+  String get natzScoutScouted => 'ที่พบ';
+
+  @override
+  String get natzScoutWatchList => 'รายชื่อติดตาม';
+
+  @override
+  String get natzScoutNobody => 'ครั้งนี้ไม่มีใครใหม่';
+
+  @override
+  String get natzScoutNoWatch => 'ไม่มีใครในรายชื่อติดตาม';
+
+  @override
+  String get natzScoutBetween =>
+      'แมวมองรายงานในปีที่ 1 ของทุกรอบ และอีกครั้งในปีที่ 3 หากสำนักงานแปลงสัญชาติได้รับงบประมาณดี';
+
+  @override
+  String get natzScoutPotential => 'ศักยภาพ';
+
+  @override
+  String get natzScoutPeak => 'จุดสูงสุด';
+
+  @override
+  String get natzScoutNationRank => 'อันดับประเทศ';
+
+  @override
+  String get natzScoutChance => 'โอกาส';
+
+  @override
+  String get natzScoutApproach => 'ติดต่อ';
+
+  @override
+  String get natzScoutWatch => 'ติดตามต่อ';
+
+  @override
+  String get natzScoutDismiss => 'ตัดออก';
+
+  @override
+  String get natzScoutClose => 'ปิดรายงาน';
+
+  @override
+  String get natzScoutReportTitle => 'รายงานแมวมองแปลงสัญชาติ';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'ผู้เล่นที่แมวมองพบซึ่งอาจเปลี่ยนทีมชาติได้: $count เปิดรายงานจากศูนย์กลาง';
+  }
+
+  @override
+  String get natzScoutEmptyTitle => 'แมวมองแปลงสัญชาติ: ครั้งนี้ไม่มีใคร';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'แมวมองไม่พบใครที่คุ้มค่าจะติดต่อ งบประมาณที่มากขึ้นสำหรับสำนักงานแปลงสัญชาติจะขยายการค้นหา';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation รั้ง $name ไว้';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation ยื่นข้อเสนอกลับให้ $name และเขาตัดสินใจอยู่ต่อ';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name ออกจากรายชื่อติดตาม';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name ลงเล่นให้ $nation แล้ว และไม่สามารถเปลี่ยนทีมชาติได้อีก';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'ข้อเสนอได้รับการยอมรับ';
+
+  @override
+  String get natzScoutResultKept => 'ข้อเสนอถูกปฏิเสธ';
 }

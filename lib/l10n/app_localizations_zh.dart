@@ -22326,4 +22326,101 @@ class AppLocalizationsZh extends AppLocalizations {
   String newsGalaOwnBody(String names) {
     return '盛典获奖：$names。';
   }
+
+  @override
+  String get natzScoutHubLabel => '球探报告';
+
+  @override
+  String get natzScoutHubSub => '归化球探有可接洽的球员';
+
+  @override
+  String get natzScoutTitle => '归化球探';
+
+  @override
+  String get natzScoutIntro =>
+      '球探找到的可以更换国家队的球员。接洽一人、继续关注，或放弃。关注中的球员会留在名单上，但如果他为本国出场，就会消失。';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return '报告：第 $year 年';
+  }
+
+  @override
+  String get natzScoutScouted => '发现';
+
+  @override
+  String get natzScoutWatchList => '关注名单';
+
+  @override
+  String get natzScoutNobody => '这次没有新人。';
+
+  @override
+  String get natzScoutNoWatch => '关注名单为空。';
+
+  @override
+  String get natzScoutBetween => '球探在每个周期的第 1 年报告，归化办公室投入充足时第 3 年再报告一次。';
+
+  @override
+  String get natzScoutPotential => '潜力';
+
+  @override
+  String get natzScoutPeak => '巅峰';
+
+  @override
+  String get natzScoutNationRank => '国家排名';
+
+  @override
+  String get natzScoutChance => '几率';
+
+  @override
+  String get natzScoutApproach => '接洽';
+
+  @override
+  String get natzScoutWatch => '继续关注';
+
+  @override
+  String get natzScoutDismiss => '放弃';
+
+  @override
+  String get natzScoutClose => '关闭报告';
+
+  @override
+  String get natzScoutReportTitle => '归化球探报告';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return '球探找到的可以更换国家队的球员：$count 人。请在主页打开报告。';
+  }
+
+  @override
+  String get natzScoutEmptyTitle => '归化球探：这次一无所获';
+
+  @override
+  String get natzScoutEmptyBody => '球探没有找到值得接洽的人。增加归化办公室预算可以扩大搜索范围。';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation留住了$name';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation向$name提出了反报价，他决定留下。';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name已移出关注名单';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name已代表$nation出场，无法再更换国家队。';
+  }
+
+  @override
+  String get natzScoutResultJoined => '接洽成功';
+
+  @override
+  String get natzScoutResultKept => '接洽被拒';
 }

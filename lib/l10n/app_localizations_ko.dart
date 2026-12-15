@@ -22404,4 +22404,103 @@ class AppLocalizationsKo extends AppLocalizations {
   String newsGalaOwnBody(String names) {
     return '갈라 수상: $names.';
   }
+
+  @override
+  String get natzScoutHubLabel => '스카우트 보고서';
+
+  @override
+  String get natzScoutHubSub => '귀화 스카우트가 접촉할 선수를 찾았습니다';
+
+  @override
+  String get natzScoutTitle => '귀화 스카우트';
+
+  @override
+  String get natzScoutIntro =>
+      '스카우트가 찾은, 대표팀을 바꿀 수 있는 선수들입니다. 접촉하거나, 계속 지켜보거나, 보내 주세요. 지켜보는 선수는 목록에 남지만 자국 대표로 뛰면 사라집니다.';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return '보고서: $year년차';
+  }
+
+  @override
+  String get natzScoutScouted => '발굴';
+
+  @override
+  String get natzScoutWatchList => '관찰 목록';
+
+  @override
+  String get natzScoutNobody => '이번에는 새로운 선수가 없습니다.';
+
+  @override
+  String get natzScoutNoWatch => '관찰 중인 선수가 없습니다.';
+
+  @override
+  String get natzScoutBetween =>
+      '스카우트는 매 주기 1년차에 보고하고, 귀화 사무소 투자가 충분하면 3년차에도 보고합니다.';
+
+  @override
+  String get natzScoutPotential => '잠재력';
+
+  @override
+  String get natzScoutPeak => '전성기';
+
+  @override
+  String get natzScoutNationRank => '국가 순위';
+
+  @override
+  String get natzScoutChance => '확률';
+
+  @override
+  String get natzScoutApproach => '접촉';
+
+  @override
+  String get natzScoutWatch => '계속 관찰';
+
+  @override
+  String get natzScoutDismiss => '제외';
+
+  @override
+  String get natzScoutClose => '보고서 닫기';
+
+  @override
+  String get natzScoutReportTitle => '귀화 스카우트 보고서';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return '스카우트가 찾은, 대표팀을 바꿀 수 있는 선수: $count명. 허브에서 보고서를 여세요.';
+  }
+
+  @override
+  String get natzScoutEmptyTitle => '귀화 스카우트: 이번에는 없음';
+
+  @override
+  String get natzScoutEmptyBody =>
+      '스카우트가 접촉할 만한 선수를 찾지 못했습니다. 귀화 사무소 예산을 늘리면 탐색 범위가 넓어집니다.';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation, $name 붙잡아';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation이(가) $name에게 역제안을 했고, 그는 남기로 했습니다.';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name, 관찰 목록에서 제외';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name은(는) $nation 대표로 뛰어 더 이상 대표팀을 바꿀 수 없습니다.';
+  }
+
+  @override
+  String get natzScoutResultJoined => '제안 수락';
+
+  @override
+  String get natzScoutResultKept => '제안 거절';
 }

@@ -23271,4 +23271,105 @@ class AppLocalizationsEs extends AppLocalizations {
   String newsGalaOwnBody(String names) {
     return 'Premiados en la gala: $names.';
   }
+
+  @override
+  String get natzScoutHubLabel => 'Informe del ojeador';
+
+  @override
+  String get natzScoutHubSub =>
+      'Tu ojeador de nacionalizaciones tiene nombres que tantear';
+
+  @override
+  String get natzScoutTitle => 'Ojeador de nacionalizaciones';
+
+  @override
+  String get natzScoutIntro =>
+      'Jugadores que tu ojeador ha encontrado y que podrían cambiar de selección. Tantea a uno, sigue observándolo o déjalo ir. Un jugador observado sigue en la lista, pero si juega con su país, desaparece.';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'Informe: año $year';
+  }
+
+  @override
+  String get natzScoutScouted => 'Encontrados';
+
+  @override
+  String get natzScoutWatchList => 'En seguimiento';
+
+  @override
+  String get natzScoutNobody => 'Nadie nuevo esta vez.';
+
+  @override
+  String get natzScoutNoWatch => 'Nadie en seguimiento.';
+
+  @override
+  String get natzScoutBetween =>
+      'El ojeador informa el año 1 de cada ciclo, y de nuevo el año 3 si la Oficina de Nacionalización está bien financiada.';
+
+  @override
+  String get natzScoutPotential => 'Potencial';
+
+  @override
+  String get natzScoutPeak => 'Plenitud';
+
+  @override
+  String get natzScoutNationRank => 'Rango del país';
+
+  @override
+  String get natzScoutChance => 'Opción';
+
+  @override
+  String get natzScoutApproach => 'Tantear';
+
+  @override
+  String get natzScoutWatch => 'Seguir observando';
+
+  @override
+  String get natzScoutDismiss => 'Descartar';
+
+  @override
+  String get natzScoutClose => 'Cerrar informe';
+
+  @override
+  String get natzScoutReportTitle => 'Informe del ojeador de nacionalizaciones';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'Jugadores que tu ojeador ha encontrado y que podrían cambiar de selección: $count. Abre el informe desde el centro.';
+  }
+
+  @override
+  String get natzScoutEmptyTitle =>
+      'Ojeador de nacionalizaciones: nadie esta vez';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'El ojeador no ha encontrado a nadie que merezca la pena. Más presupuesto para la Oficina de Nacionalización amplía su búsqueda.';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation retiene a $name';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation hizo una contraoferta a $name y ha decidido quedarse.';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name sale de la lista de seguimiento';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name ha jugado con $nation y ya no puede cambiar de selección.';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'Propuesta aceptada';
+
+  @override
+  String get natzScoutResultKept => 'Propuesta rechazada';
 }

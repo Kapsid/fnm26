@@ -23178,4 +23178,104 @@ class AppLocalizationsEn extends AppLocalizations {
   String newsGalaOwnBody(String names) {
     return 'Honoured at the gala: $names.';
   }
+
+  @override
+  String get natzScoutHubLabel => 'Scout report';
+
+  @override
+  String get natzScoutHubSub =>
+      'Your naturalisation scout has names to approach';
+
+  @override
+  String get natzScoutTitle => 'Naturalisation scout';
+
+  @override
+  String get natzScoutIntro =>
+      'Players your scout found who could switch allegiance. Approach one, keep watching him or let him go. A watched player stays on the list, but if he plays for his country he is gone.';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'Report: year $year';
+  }
+
+  @override
+  String get natzScoutScouted => 'Scouted';
+
+  @override
+  String get natzScoutWatchList => 'Watch list';
+
+  @override
+  String get natzScoutNobody => 'Nobody new this time.';
+
+  @override
+  String get natzScoutNoWatch => 'Nobody on the watch list.';
+
+  @override
+  String get natzScoutBetween =>
+      'The scout reports in year 1 of each cycle, and again in year 3 when the Naturalisation Office is well funded.';
+
+  @override
+  String get natzScoutPotential => 'Potential';
+
+  @override
+  String get natzScoutPeak => 'Peak';
+
+  @override
+  String get natzScoutNationRank => 'Nation rank';
+
+  @override
+  String get natzScoutChance => 'Chance';
+
+  @override
+  String get natzScoutApproach => 'Approach';
+
+  @override
+  String get natzScoutWatch => 'Keep watching';
+
+  @override
+  String get natzScoutDismiss => 'Dismiss';
+
+  @override
+  String get natzScoutClose => 'Close report';
+
+  @override
+  String get natzScoutReportTitle => 'Naturalisation scout report';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'Players your scout found who could switch allegiance: $count. Open the report from the hub.';
+  }
+
+  @override
+  String get natzScoutEmptyTitle => 'Naturalisation scout: nobody this time';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'The scout found nobody worth approaching. A bigger Naturalisation Office budget widens his search.';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation keeps $name';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation made $name a counter-offer and he has decided to stay.';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name is off the watch list';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name has played for $nation and can no longer switch allegiance.';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'Approach accepted';
+
+  @override
+  String get natzScoutResultKept => 'Approach rejected';
 }

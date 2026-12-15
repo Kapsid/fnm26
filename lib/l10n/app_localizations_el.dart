@@ -23269,4 +23269,105 @@ class AppLocalizationsEl extends AppLocalizations {
   String newsGalaOwnBody(String names) {
     return 'Βραβεύτηκαν στο γκαλά: $names.';
   }
+
+  @override
+  String get natzScoutHubLabel => 'Αναφορά σκάουτ';
+
+  @override
+  String get natzScoutHubSub =>
+      'Ο σκάουτ πολιτογραφήσεων έχει ονόματα για προσέγγιση';
+
+  @override
+  String get natzScoutTitle => 'Σκάουτ πολιτογραφήσεων';
+
+  @override
+  String get natzScoutIntro =>
+      'Παίκτες που βρήκε ο σκάουτ και θα μπορούσαν να αλλάξουν εθνική ομάδα. Προσέγγισε έναν, συνέχισε να τον παρακολουθείς ή άφησέ τον. Ένας παρακολουθούμενος παίκτης μένει στη λίστα, αλλά αν παίξει για τη χώρα του, χάνεται.';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'Αναφορά: έτος $year';
+  }
+
+  @override
+  String get natzScoutScouted => 'Εντοπίστηκαν';
+
+  @override
+  String get natzScoutWatchList => 'Παρακολούθηση';
+
+  @override
+  String get natzScoutNobody => 'Κανείς νέος αυτή τη φορά.';
+
+  @override
+  String get natzScoutNoWatch => 'Κανείς υπό παρακολούθηση.';
+
+  @override
+  String get natzScoutBetween =>
+      'Ο σκάουτ αναφέρει το 1ο έτος κάθε κύκλου και ξανά το 3ο αν το Γραφείο Πολιτογραφήσεων χρηματοδοτείται καλά.';
+
+  @override
+  String get natzScoutPotential => 'Δυναμικό';
+
+  @override
+  String get natzScoutPeak => 'Κορύφωση';
+
+  @override
+  String get natzScoutNationRank => 'Κατάταξη χώρας';
+
+  @override
+  String get natzScoutChance => 'Πιθανότητα';
+
+  @override
+  String get natzScoutApproach => 'Προσέγγιση';
+
+  @override
+  String get natzScoutWatch => 'Συνέχισε παρακολούθηση';
+
+  @override
+  String get natzScoutDismiss => 'Απόρριψη';
+
+  @override
+  String get natzScoutClose => 'Κλείσιμο αναφοράς';
+
+  @override
+  String get natzScoutReportTitle => 'Αναφορά σκάουτ πολιτογραφήσεων';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'Παίκτες που βρήκε ο σκάουτ και θα μπορούσαν να αλλάξουν εθνική ομάδα: $count. Άνοιξε την αναφορά από το κέντρο.';
+  }
+
+  @override
+  String get natzScoutEmptyTitle =>
+      'Σκάουτ πολιτογραφήσεων: κανείς αυτή τη φορά';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'Ο σκάουτ δεν βρήκε κανέναν που να αξίζει. Μεγαλύτερος προϋπολογισμός για το Γραφείο Πολιτογραφήσεων διευρύνει την αναζήτηση.';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation: κρατά τον $name';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation: έκανε αντιπρόταση και ο $name αποφάσισε να μείνει.';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name: εκτός λίστας παρακολούθησης';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name: αγωνίστηκε για $nation και δεν μπορεί πλέον να αλλάξει εθνική ομάδα.';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'Η πρόταση έγινε δεκτή';
+
+  @override
+  String get natzScoutResultKept => 'Η πρόταση απορρίφθηκε';
 }

@@ -23254,4 +23254,104 @@ class AppLocalizationsNl extends AppLocalizations {
   String newsGalaOwnBody(String names) {
     return 'Geëerd op het gala: $names.';
   }
+
+  @override
+  String get natzScoutHubLabel => 'Scoutingrapport';
+
+  @override
+  String get natzScoutHubSub =>
+      'Je naturalisatiescout heeft namen om te benaderen';
+
+  @override
+  String get natzScoutTitle => 'Naturalisatiescout';
+
+  @override
+  String get natzScoutIntro =>
+      'Spelers die je scout heeft gevonden en die van land kunnen wisselen. Benader er een, blijf hem volgen of laat hem gaan. Een gevolgde speler blijft op de lijst, maar speelt hij voor zijn land, dan is hij weg.';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'Rapport: jaar $year';
+  }
+
+  @override
+  String get natzScoutScouted => 'Gevonden';
+
+  @override
+  String get natzScoutWatchList => 'Volglijst';
+
+  @override
+  String get natzScoutNobody => 'Deze keer niemand nieuw.';
+
+  @override
+  String get natzScoutNoWatch => 'Niemand op de volglijst.';
+
+  @override
+  String get natzScoutBetween =>
+      'De scout rapporteert in jaar 1 van elke cyclus, en opnieuw in jaar 3 als het Naturalisatiebureau goed gefinancierd is.';
+
+  @override
+  String get natzScoutPotential => 'Potentieel';
+
+  @override
+  String get natzScoutPeak => 'Piek';
+
+  @override
+  String get natzScoutNationRank => 'Landrang';
+
+  @override
+  String get natzScoutChance => 'Kans';
+
+  @override
+  String get natzScoutApproach => 'Benaderen';
+
+  @override
+  String get natzScoutWatch => 'Blijven volgen';
+
+  @override
+  String get natzScoutDismiss => 'Afwijzen';
+
+  @override
+  String get natzScoutClose => 'Rapport sluiten';
+
+  @override
+  String get natzScoutReportTitle => 'Rapport van de naturalisatiescout';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'Spelers die je scout heeft gevonden en die van land kunnen wisselen: $count. Open het rapport vanuit het overzicht.';
+  }
+
+  @override
+  String get natzScoutEmptyTitle => 'Naturalisatiescout: deze keer niemand';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'De scout vond niemand die de moeite waard is. Een groter budget voor het Naturalisatiebureau verbreedt zijn zoektocht.';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation houdt $name';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation deed $name een tegenbod en hij heeft besloten te blijven.';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name staat niet meer op de volglijst';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name heeft voor $nation gespeeld en kan niet meer van land wisselen.';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'Benadering geaccepteerd';
+
+  @override
+  String get natzScoutResultKept => 'Benadering afgewezen';
 }

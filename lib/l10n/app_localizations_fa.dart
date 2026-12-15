@@ -23124,4 +23124,103 @@ class AppLocalizationsFa extends AppLocalizations {
   String newsGalaOwnBody(String names) {
     return 'تقدیرشدگان در جشن: $names.';
   }
+
+  @override
+  String get natzScoutHubLabel => 'گزارش استعدادیاب';
+
+  @override
+  String get natzScoutHubSub => 'استعدادیاب تابعیت نام‌هایی برای مذاکره دارد';
+
+  @override
+  String get natzScoutTitle => 'استعدادیاب تابعیت';
+
+  @override
+  String get natzScoutIntro =>
+      'بازیکنانی که استعدادیاب پیدا کرده و می‌توانند تیم ملی خود را تغییر دهند. با یکی مذاکره کنید، او را زیر نظر داشته باشید یا رهایش کنید. بازیکن زیر نظر در فهرست می‌ماند، اما اگر برای کشورش بازی کند، از فهرست خارج می‌شود.';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'گزارش: سال $year';
+  }
+
+  @override
+  String get natzScoutScouted => 'یافته‌شده';
+
+  @override
+  String get natzScoutWatchList => 'زیر نظر';
+
+  @override
+  String get natzScoutNobody => 'این بار کسی تازه نیست.';
+
+  @override
+  String get natzScoutNoWatch => 'کسی زیر نظر نیست.';
+
+  @override
+  String get natzScoutBetween =>
+      'استعدادیاب در سال اول هر دوره گزارش می‌دهد و اگر دفتر تابعیت بودجه خوبی داشته باشد، دوباره در سال سوم.';
+
+  @override
+  String get natzScoutPotential => 'پتانسیل';
+
+  @override
+  String get natzScoutPeak => 'اوج';
+
+  @override
+  String get natzScoutNationRank => 'رتبه کشور';
+
+  @override
+  String get natzScoutChance => 'شانس';
+
+  @override
+  String get natzScoutApproach => 'مذاکره';
+
+  @override
+  String get natzScoutWatch => 'ادامه زیر نظر';
+
+  @override
+  String get natzScoutDismiss => 'رد';
+
+  @override
+  String get natzScoutClose => 'بستن گزارش';
+
+  @override
+  String get natzScoutReportTitle => 'گزارش استعدادیاب تابعیت';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'بازیکنانی که استعدادیاب پیدا کرده و می‌توانند تیم ملی خود را تغییر دهند: $count. گزارش را از مرکز باز کنید.';
+  }
+
+  @override
+  String get natzScoutEmptyTitle => 'استعدادیاب تابعیت: این بار هیچ‌کس';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'استعدادیاب کسی را شایسته مذاکره نیافت. بودجه بیشتر برای دفتر تابعیت جستجو را گسترده‌تر می‌کند.';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation $name را نگه می‌دارد';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation به $name پیشنهاد متقابل داد و او تصمیم گرفت بماند.';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name از فهرست زیر نظر خارج شد';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name برای $nation بازی کرده و دیگر نمی‌تواند تیم ملی را تغییر دهد.';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'پیشنهاد پذیرفته شد';
+
+  @override
+  String get natzScoutResultKept => 'پیشنهاد رد شد';
 }

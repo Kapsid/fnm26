@@ -23482,4 +23482,103 @@ class AppLocalizationsAr extends AppLocalizations {
   String newsGalaOwnBody(String names) {
     return 'المكرّمون في الحفل: $names.';
   }
+
+  @override
+  String get natzScoutHubLabel => 'تقرير الكشاف';
+
+  @override
+  String get natzScoutHubSub => 'لدى كشاف التجنيس أسماء يمكن التواصل معها';
+
+  @override
+  String get natzScoutTitle => 'كشاف التجنيس';
+
+  @override
+  String get natzScoutIntro =>
+      'لاعبون وجدهم الكشاف ويمكنهم تغيير منتخبهم. تواصل مع أحدهم، أو واصل متابعته، أو اتركه. يبقى اللاعب المتابَع في القائمة، لكن إن لعب لبلده يختفي منها.';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'التقرير: السنة $year';
+  }
+
+  @override
+  String get natzScoutScouted => 'المكتشفون';
+
+  @override
+  String get natzScoutWatchList => 'قائمة المتابعة';
+
+  @override
+  String get natzScoutNobody => 'لا أحد جديد هذه المرة.';
+
+  @override
+  String get natzScoutNoWatch => 'لا أحد في قائمة المتابعة.';
+
+  @override
+  String get natzScoutBetween =>
+      'يقدم الكشاف تقريره في السنة الأولى من كل دورة، ومرة أخرى في السنة الثالثة إذا كان مكتب التجنيس ممولًا جيدًا.';
+
+  @override
+  String get natzScoutPotential => 'الإمكانات';
+
+  @override
+  String get natzScoutPeak => 'الذروة';
+
+  @override
+  String get natzScoutNationRank => 'ترتيب البلد';
+
+  @override
+  String get natzScoutChance => 'الفرصة';
+
+  @override
+  String get natzScoutApproach => 'تواصل';
+
+  @override
+  String get natzScoutWatch => 'واصل المتابعة';
+
+  @override
+  String get natzScoutDismiss => 'استبعد';
+
+  @override
+  String get natzScoutClose => 'أغلق التقرير';
+
+  @override
+  String get natzScoutReportTitle => 'تقرير كشاف التجنيس';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'لاعبون وجدهم الكشاف ويمكنهم تغيير منتخبهم: $count. افتح التقرير من المركز.';
+  }
+
+  @override
+  String get natzScoutEmptyTitle => 'كشاف التجنيس: لا أحد هذه المرة';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'لم يجد الكشاف أحدًا يستحق التواصل. ميزانية أكبر لمكتب التجنيس توسع بحثه.';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation تحتفظ بـ $name';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return 'قدمت $nation عرضًا مضادًا إلى $name وقرر البقاء.';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name خارج قائمة المتابعة';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return 'لعب $name مع $nation ولم يعد بإمكانه تغيير منتخبه.';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'قُبل العرض';
+
+  @override
+  String get natzScoutResultKept => 'رُفض العرض';
 }

@@ -23048,4 +23048,105 @@ class AppLocalizationsId extends AppLocalizations {
   String newsGalaOwnBody(String names) {
     return 'Dihormati di gala: $names.';
   }
+
+  @override
+  String get natzScoutHubLabel => 'Laporan pemandu bakat';
+
+  @override
+  String get natzScoutHubSub =>
+      'Pemandu bakat naturalisasi punya nama untuk didekati';
+
+  @override
+  String get natzScoutTitle => 'Pemandu bakat naturalisasi';
+
+  @override
+  String get natzScoutIntro =>
+      'Pemain temuan pemandu bakat yang bisa berganti tim nasional. Dekati satu, terus pantau, atau lepaskan. Pemain yang dipantau tetap di daftar, tetapi jika bermain untuk negaranya, ia hilang.';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'Laporan: tahun $year';
+  }
+
+  @override
+  String get natzScoutScouted => 'Ditemukan';
+
+  @override
+  String get natzScoutWatchList => 'Dipantau';
+
+  @override
+  String get natzScoutNobody => 'Tidak ada yang baru kali ini.';
+
+  @override
+  String get natzScoutNoWatch => 'Tidak ada yang dipantau.';
+
+  @override
+  String get natzScoutBetween =>
+      'Pemandu bakat melapor di tahun 1 setiap siklus, dan lagi di tahun 3 jika Kantor Naturalisasi didanai dengan baik.';
+
+  @override
+  String get natzScoutPotential => 'Potensi';
+
+  @override
+  String get natzScoutPeak => 'Puncak';
+
+  @override
+  String get natzScoutNationRank => 'Peringkat negara';
+
+  @override
+  String get natzScoutChance => 'Peluang';
+
+  @override
+  String get natzScoutApproach => 'Dekati';
+
+  @override
+  String get natzScoutWatch => 'Terus pantau';
+
+  @override
+  String get natzScoutDismiss => 'Abaikan';
+
+  @override
+  String get natzScoutClose => 'Tutup laporan';
+
+  @override
+  String get natzScoutReportTitle => 'Laporan pemandu bakat naturalisasi';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'Pemain temuan pemandu bakat yang bisa berganti tim nasional: $count. Buka laporan dari hub.';
+  }
+
+  @override
+  String get natzScoutEmptyTitle =>
+      'Pemandu bakat naturalisasi: tidak ada kali ini';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'Pemandu bakat tidak menemukan yang layak didekati. Anggaran Kantor Naturalisasi yang lebih besar memperluas pencariannya.';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation mempertahankan $name';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation memberi $name tawaran balasan dan ia memutuskan bertahan.';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name keluar dari daftar pantauan';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name telah bermain untuk $nation dan tidak bisa lagi berganti tim nasional.';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'Tawaran diterima';
+
+  @override
+  String get natzScoutResultKept => 'Tawaran ditolak';
 }

@@ -23053,4 +23053,104 @@ class AppLocalizationsTr extends AppLocalizations {
   String newsGalaOwnBody(String names) {
     return 'Gecede ödüllendirilenler: $names.';
   }
+
+  @override
+  String get natzScoutHubLabel => 'Gözlemci raporu';
+
+  @override
+  String get natzScoutHubSub =>
+      'Vatandaşlık gözlemcinin yaklaşılacak isimleri var';
+
+  @override
+  String get natzScoutTitle => 'Vatandaşlık gözlemcisi';
+
+  @override
+  String get natzScoutIntro =>
+      'Gözlemcinin bulduğu, milli takım değiştirebilecek oyuncular. Birine teklif yap, izlemeye devam et ya da bırak. İzlenen oyuncu listede kalır ama ülkesi için oynarsa gider.';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'Rapor: $year. yıl';
+  }
+
+  @override
+  String get natzScoutScouted => 'Bulunanlar';
+
+  @override
+  String get natzScoutWatchList => 'İzlenenler';
+
+  @override
+  String get natzScoutNobody => 'Bu kez yeni kimse yok.';
+
+  @override
+  String get natzScoutNoWatch => 'İzlenen kimse yok.';
+
+  @override
+  String get natzScoutBetween =>
+      'Gözlemci her döngünün 1. yılında, Vatandaşlık Ofisi iyi finanse edilirse 3. yılında yeniden rapor verir.';
+
+  @override
+  String get natzScoutPotential => 'Potansiyel';
+
+  @override
+  String get natzScoutPeak => 'Zirve';
+
+  @override
+  String get natzScoutNationRank => 'Ülke sırası';
+
+  @override
+  String get natzScoutChance => 'Şans';
+
+  @override
+  String get natzScoutApproach => 'Teklif yap';
+
+  @override
+  String get natzScoutWatch => 'İzlemeye devam';
+
+  @override
+  String get natzScoutDismiss => 'Reddet';
+
+  @override
+  String get natzScoutClose => 'Raporu kapat';
+
+  @override
+  String get natzScoutReportTitle => 'Vatandaşlık gözlemcisi raporu';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'Gözlemcinin bulduğu, milli takım değiştirebilecek oyuncular: $count. Raporu merkezden aç.';
+  }
+
+  @override
+  String get natzScoutEmptyTitle => 'Vatandaşlık gözlemcisi: bu kez kimse yok';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'Gözlemci yaklaşmaya değer kimseyi bulamadı. Vatandaşlık Ofisi için daha büyük bütçe aramayı genişletir.';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation, $name adlı oyuncuyu tutuyor';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation karşı teklif yaptı ve $name kalmaya karar verdi.';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name izleme listesinden çıktı';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name, $nation için oynadı ve artık milli takım değiştiremez.';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'Teklif kabul edildi';
+
+  @override
+  String get natzScoutResultKept => 'Teklif reddedildi';
 }

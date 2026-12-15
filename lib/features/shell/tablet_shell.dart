@@ -62,6 +62,7 @@ const Set<String> tabletReadyPaths = <String>{
   Routes.budgetSetup,
   Routes.trainingCamp,
   Routes.naturalization,
+  Routes.naturalizationScout,
   Routes.hostBid,
   Routes.stadiums,
   Routes.stadiumsMap,

@@ -23227,4 +23227,103 @@ class AppLocalizationsFi extends AppLocalizations {
   String newsGalaOwnBody(String names) {
     return 'Palkittu gaalassa: $names.';
   }
+
+  @override
+  String get natzScoutHubLabel => 'Kykyjenetsijän raportti';
+
+  @override
+  String get natzScoutHubSub => 'Kansalaistamisen kykyjenetsijällä on pelaajia';
+
+  @override
+  String get natzScoutTitle => 'Kansalaistamisen kykyjenetsijä';
+
+  @override
+  String get natzScoutIntro =>
+      'Pelaajat, jotka kykyjenetsijä löysi ja jotka voisivat vaihtaa maajoukkuetta. Tee tarjous, jatka seuraamista tai päästä hänet. Seurattu pelaaja pysyy listalla, mutta jos hän pelaa maansa puolesta, hän katoaa.';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'Raportti: vuosi $year';
+  }
+
+  @override
+  String get natzScoutScouted => 'Löydetyt';
+
+  @override
+  String get natzScoutWatchList => 'Seurannassa';
+
+  @override
+  String get natzScoutNobody => 'Ei uusia tällä kertaa.';
+
+  @override
+  String get natzScoutNoWatch => 'Ketään ei seurata.';
+
+  @override
+  String get natzScoutBetween =>
+      'Kykyjenetsijä raportoi jokaisen syklin 1. vuonna ja uudelleen 3. vuonna, jos kansalaistamistoimisto on hyvin rahoitettu.';
+
+  @override
+  String get natzScoutPotential => 'Potentiaali';
+
+  @override
+  String get natzScoutPeak => 'Huippu';
+
+  @override
+  String get natzScoutNationRank => 'Maan sijoitus';
+
+  @override
+  String get natzScoutChance => 'Mahdollisuus';
+
+  @override
+  String get natzScoutApproach => 'Tee tarjous';
+
+  @override
+  String get natzScoutWatch => 'Jatka seurantaa';
+
+  @override
+  String get natzScoutDismiss => 'Hylkää';
+
+  @override
+  String get natzScoutClose => 'Sulje raportti';
+
+  @override
+  String get natzScoutReportTitle => 'Kansalaistamisen kykyjenetsijän raportti';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'Pelaajat, jotka kykyjenetsijä löysi ja jotka voisivat vaihtaa maajoukkuetta: $count. Avaa raportti keskuksesta.';
+  }
+
+  @override
+  String get natzScoutEmptyTitle => 'Kykyjenetsijä: ei ketään tällä kertaa';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'Kykyjenetsijä ei löytänyt ketään tarjouksen arvoista. Suurempi budjetti kansalaistamistoimistolle laajentaa hakua.';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation pitää pelaajan $name';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation teki vastatarjouksen ja $name päätti jäädä.';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name poistui seurantalistalta';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name on pelannut maajoukkueessa ($nation) eikä voi enää vaihtaa.';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'Tarjous hyväksytty';
+
+  @override
+  String get natzScoutResultKept => 'Tarjous hylätty';
 }

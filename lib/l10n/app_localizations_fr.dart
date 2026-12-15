@@ -23345,4 +23345,105 @@ class AppLocalizationsFr extends AppLocalizations {
   String newsGalaOwnBody(String names) {
     return 'À l\'honneur au gala : $names.';
   }
+
+  @override
+  String get natzScoutHubLabel => 'Rapport du recruteur';
+
+  @override
+  String get natzScoutHubSub =>
+      'Votre recruteur de naturalisation a des noms à approcher';
+
+  @override
+  String get natzScoutTitle => 'Recruteur de naturalisation';
+
+  @override
+  String get natzScoutIntro =>
+      'Les joueurs trouvés par votre recruteur qui pourraient changer de sélection. Approchez-en un, continuez à le suivre ou laissez-le partir. Un joueur suivi reste sur la liste, mais s\'il joue pour son pays, il disparaît.';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'Rapport : année $year';
+  }
+
+  @override
+  String get natzScoutScouted => 'Repérés';
+
+  @override
+  String get natzScoutWatchList => 'Joueurs suivis';
+
+  @override
+  String get natzScoutNobody => 'Personne de nouveau cette fois.';
+
+  @override
+  String get natzScoutNoWatch => 'Personne n\'est suivi.';
+
+  @override
+  String get natzScoutBetween =>
+      'Le recruteur fait son rapport la 1re année de chaque cycle, puis la 3e année si le bureau de naturalisation est bien financé.';
+
+  @override
+  String get natzScoutPotential => 'Potentiel';
+
+  @override
+  String get natzScoutPeak => 'Apogée';
+
+  @override
+  String get natzScoutNationRank => 'Rang du pays';
+
+  @override
+  String get natzScoutChance => 'Chance';
+
+  @override
+  String get natzScoutApproach => 'Approcher';
+
+  @override
+  String get natzScoutWatch => 'Continuer à suivre';
+
+  @override
+  String get natzScoutDismiss => 'Écarter';
+
+  @override
+  String get natzScoutClose => 'Fermer le rapport';
+
+  @override
+  String get natzScoutReportTitle => 'Rapport du recruteur de naturalisation';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'Joueurs trouvés par votre recruteur qui pourraient changer de sélection : $count. Ouvrez le rapport depuis le tableau de bord.';
+  }
+
+  @override
+  String get natzScoutEmptyTitle =>
+      'Recruteur de naturalisation : personne cette fois';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'Le recruteur n\'a trouvé personne qui vaille la peine. Un budget plus important pour le bureau de naturalisation élargit ses recherches.';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation retient $name';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation a fait une contre-offre à $name, qui a décidé de rester.';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name n\'est plus suivi';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name a joué pour $nation et ne peut plus changer de sélection.';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'Approche acceptée';
+
+  @override
+  String get natzScoutResultKept => 'Approche refusée';
 }

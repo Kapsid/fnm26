@@ -35782,5 +35782,156 @@
         "type": "String"
       }
     }
+  },
+  "natzScoutHubLabel": "Scout report",
+  "@natzScoutHubLabel": {
+    "description": "Hub event button: the naturalisation scout's report is open."
+  },
+  "natzScoutHubSub": "Your naturalisation scout has names to approach",
+  "@natzScoutHubSub": {
+    "description": "Hub event subtitle for the naturalisation scout's report."
+  },
+  "natzScoutTitle": "Naturalisation scout",
+  "@natzScoutTitle": {
+    "description": "Title of the naturalisation scout screen."
+  },
+  "natzScoutIntro": "Players your scout found who could switch allegiance. Approach one, keep watching him or let him go. A watched player stays on the list, but if he plays for his country he is gone.",
+  "@natzScoutIntro": {
+    "description": "Intro text on the naturalisation scout screen."
+  },
+  "natzScoutReportLabel": "Report: year {year}",
+  "@natzScoutReportLabel": {
+    "description": "Small label: which report this is (year 1 or 3 of the four-year cycle).",
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "natzScoutScouted": "Scouted",
+  "@natzScoutScouted": {
+    "description": "Section label: players the scout found in this report."
+  },
+  "natzScoutWatchList": "Watch list",
+  "@natzScoutWatchList": {
+    "description": "Section label: players the manager keeps watching from earlier reports."
+  },
+  "natzScoutNobody": "Nobody new this time.",
+  "@natzScoutNobody": {
+    "description": "Empty state: the scout found nobody new in this report."
+  },
+  "natzScoutNoWatch": "Nobody on the watch list.",
+  "@natzScoutNoWatch": {
+    "description": "Empty state: nobody on the watch list."
+  },
+  "natzScoutBetween": "The scout reports in year 1 of each cycle, and again in year 3 when the Naturalisation Office is well funded.",
+  "@natzScoutBetween": {
+    "description": "Shown when no report is open: when the scout reports."
+  },
+  "natzScoutPotential": "Potential",
+  "@natzScoutPotential": {
+    "description": "Short stat label: the scout's read on the player's ceiling."
+  },
+  "natzScoutPeak": "Peak",
+  "@natzScoutPeak": {
+    "description": "Stat value: the player is past developing."
+  },
+  "natzScoutNationRank": "Nation rank",
+  "@natzScoutNationRank": {
+    "description": "Short stat label: his current nation's place in the world ranking."
+  },
+  "natzScoutChance": "Chance",
+  "@natzScoutChance": {
+    "description": "Short stat label: chance the player accepts an approach."
+  },
+  "natzScoutApproach": "Approach",
+  "@natzScoutApproach": {
+    "description": "Button: approach the player to switch allegiance."
+  },
+  "natzScoutWatch": "Keep watching",
+  "@natzScoutWatch": {
+    "description": "Button: keep the player on the watch list."
+  },
+  "natzScoutDismiss": "Dismiss",
+  "@natzScoutDismiss": {
+    "description": "Button: drop the player from the list."
+  },
+  "natzScoutClose": "Close report",
+  "@natzScoutClose": {
+    "description": "Button: close the scout's report and return to the hub."
+  },
+  "natzScoutReportTitle": "Naturalisation scout report",
+  "@natzScoutReportTitle": {
+    "description": "Inbox title: the naturalisation scout's report is ready."
+  },
+  "natzScoutReportBody": "Players your scout found who could switch allegiance: {count}. Open the report from the hub.",
+  "@natzScoutReportBody": {
+    "description": "Inbox body: how many players the scout found.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "natzScoutEmptyTitle": "Naturalisation scout: nobody this time",
+  "@natzScoutEmptyTitle": {
+    "description": "Inbox title: the scout found nobody."
+  },
+  "natzScoutEmptyBody": "The scout found nobody worth approaching. A bigger Naturalisation Office budget widens his search.",
+  "@natzScoutEmptyBody": {
+    "description": "Inbox body: the scout found nobody."
+  },
+  "natzRefusedTitle": "{nation} keeps {name}",
+  "@natzRefusedTitle": {
+    "description": "Inbox title and notice: the player's home nation kept him with a counter-offer.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "natzRefusedBody": "{nation} made {name} a counter-offer and he has decided to stay.",
+  "@natzRefusedBody": {
+    "description": "Inbox body: the player's home nation kept him with a counter-offer.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "natzCappedTitle": "{name} is off the watch list",
+  "@natzCappedTitle": {
+    "description": "Inbox title: a watched player is no longer eligible.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "natzCappedBody": "{name} has played for {nation} and can no longer switch allegiance.",
+  "@natzCappedBody": {
+    "description": "Inbox body: a watched player played for his country and can no longer switch.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "natzScoutResultJoined": "Approach accepted",
+  "@natzScoutResultJoined": {
+    "description": "Popup label: the approached player agreed to switch allegiance."
+  },
+  "natzScoutResultKept": "Approach rejected",
+  "@natzScoutResultKept": {
+    "description": "Popup label: the approached player's home nation kept him."
   }
 }

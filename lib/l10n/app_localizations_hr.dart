@@ -23496,4 +23496,103 @@ class AppLocalizationsHr extends AppLocalizations {
   String newsGalaOwnBody(String names) {
     return 'Nagrađeni na gali: $names.';
   }
+
+  @override
+  String get natzScoutHubLabel => 'Izvješće skauta';
+
+  @override
+  String get natzScoutHubSub => 'Skaut za naturalizaciju ima kandidate';
+
+  @override
+  String get natzScoutTitle => 'Skaut za naturalizaciju';
+
+  @override
+  String get natzScoutIntro =>
+      'Igrači koje je skaut pronašao i koji bi mogli promijeniti reprezentaciju. Ponudite, nastavite pratiti ili ih pustite. Praćeni igrač ostaje na popisu, ali ako zaigra za svoju zemlju, nestaje.';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'Izvješće: godina $year';
+  }
+
+  @override
+  String get natzScoutScouted => 'Pronađeni';
+
+  @override
+  String get natzScoutWatchList => 'Praćeni';
+
+  @override
+  String get natzScoutNobody => 'Ovaj put nitko novi.';
+
+  @override
+  String get natzScoutNoWatch => 'Nitko nije na popisu praćenih.';
+
+  @override
+  String get natzScoutBetween =>
+      'Skaut podnosi izvješće u 1. godini svakog ciklusa i ponovno u 3. godini ako je Ured za naturalizaciju dobro financiran.';
+
+  @override
+  String get natzScoutPotential => 'Potencijal';
+
+  @override
+  String get natzScoutPeak => 'Vrhunac';
+
+  @override
+  String get natzScoutNationRank => 'Rang zemlje';
+
+  @override
+  String get natzScoutChance => 'Šansa';
+
+  @override
+  String get natzScoutApproach => 'Ponudi';
+
+  @override
+  String get natzScoutWatch => 'Nastavi pratiti';
+
+  @override
+  String get natzScoutDismiss => 'Odbaci';
+
+  @override
+  String get natzScoutClose => 'Zatvori izvješće';
+
+  @override
+  String get natzScoutReportTitle => 'Izvješće skauta za naturalizaciju';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'Igrači koje je skaut pronašao i koji bi mogli promijeniti reprezentaciju: $count. Otvorite izvješće iz centra.';
+  }
+
+  @override
+  String get natzScoutEmptyTitle => 'Skaut za naturalizaciju: ovaj put nitko';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'Skaut nije pronašao nikoga vrijednog pažnje. Veći proračun Ureda za naturalizaciju širi potragu.';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation zadržava igrača $name';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation je dala protuponudu i $name je odlučio ostati.';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name više nije na popisu praćenih';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name je igrao za $nation i više ne može promijeniti reprezentaciju.';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'Ponuda prihvaćena';
+
+  @override
+  String get natzScoutResultKept => 'Ponuda odbijena';
 }

@@ -23088,4 +23088,103 @@ class AppLocalizationsHu extends AppLocalizations {
   String newsGalaOwnBody(String names) {
     return 'Díjazottak a gálán: $names.';
   }
+
+  @override
+  String get natzScoutHubLabel => 'Megfigyelői jelentés';
+
+  @override
+  String get natzScoutHubSub => 'A honosítási megfigyelődnek vannak jelöltjei';
+
+  @override
+  String get natzScoutTitle => 'Honosítási megfigyelő';
+
+  @override
+  String get natzScoutIntro =>
+      'Játékosok, akiket a megfigyelőd talált, és válogatottat válthatnak. Keresd meg őket, figyeld tovább vagy engedd el. A figyelt játékos a listán marad, de ha pályára lép hazájáért, eltűnik.';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'Jelentés: $year. év';
+  }
+
+  @override
+  String get natzScoutScouted => 'Talált';
+
+  @override
+  String get natzScoutWatchList => 'Figyelt';
+
+  @override
+  String get natzScoutNobody => 'Ezúttal senki új.';
+
+  @override
+  String get natzScoutNoWatch => 'Senkit sem figyelsz.';
+
+  @override
+  String get natzScoutBetween =>
+      'A megfigyelő minden ciklus 1. évében jelent, és a 3. évben újra, ha a Honosítási Iroda jól finanszírozott.';
+
+  @override
+  String get natzScoutPotential => 'Potenciál';
+
+  @override
+  String get natzScoutPeak => 'Csúcs';
+
+  @override
+  String get natzScoutNationRank => 'Ország helye';
+
+  @override
+  String get natzScoutChance => 'Esély';
+
+  @override
+  String get natzScoutApproach => 'Megkeres';
+
+  @override
+  String get natzScoutWatch => 'Figyeld tovább';
+
+  @override
+  String get natzScoutDismiss => 'Elvet';
+
+  @override
+  String get natzScoutClose => 'Jelentés bezárása';
+
+  @override
+  String get natzScoutReportTitle => 'A honosítási megfigyelő jelentése';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'Játékosok, akiket a megfigyelőd talált, és válogatottat válthatnak: $count. Nyisd meg a jelentést a központból.';
+  }
+
+  @override
+  String get natzScoutEmptyTitle => 'Honosítási megfigyelő: ezúttal senki';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'A megfigyelő senkit sem talált, aki megérné. Nagyobb költségvetés a Honosítási Irodának szélesíti a keresést.';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation megtartja: $name';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation ellenajánlatot tett, és $name a maradás mellett döntött.';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name lekerült a figyelőlistáról';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name pályára lépett ($nation), és már nem válthat válogatottat.';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'Ajánlat elfogadva';
+
+  @override
+  String get natzScoutResultKept => 'Ajánlat elutasítva';
 }

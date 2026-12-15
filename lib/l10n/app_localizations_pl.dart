@@ -23359,4 +23359,104 @@ class AppLocalizationsPl extends AppLocalizations {
   String newsGalaOwnBody(String names) {
     return 'Nagrodzeni na gali: $names.';
   }
+
+  @override
+  String get natzScoutHubLabel => 'Raport skauta';
+
+  @override
+  String get natzScoutHubSub =>
+      'Twój skaut naturalizacyjny ma zawodników do pozyskania';
+
+  @override
+  String get natzScoutTitle => 'Skaut naturalizacyjny';
+
+  @override
+  String get natzScoutIntro =>
+      'Zawodnicy znalezieni przez skauta, którzy mogliby zmienić reprezentację. Złóż ofertę, obserwuj dalej albo odpuść. Obserwowany zawodnik zostaje na liście, ale jeśli zagra dla swojego kraju, znika.';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'Raport: rok $year';
+  }
+
+  @override
+  String get natzScoutScouted => 'Znalezieni';
+
+  @override
+  String get natzScoutWatchList => 'Obserwowani';
+
+  @override
+  String get natzScoutNobody => 'Tym razem nikogo nowego.';
+
+  @override
+  String get natzScoutNoWatch => 'Nikogo nie obserwujesz.';
+
+  @override
+  String get natzScoutBetween =>
+      'Skaut składa raport w 1. roku każdego cyklu i ponownie w 3. roku, gdy Biuro Naturalizacji jest dobrze finansowane.';
+
+  @override
+  String get natzScoutPotential => 'Potencjał';
+
+  @override
+  String get natzScoutPeak => 'Szczyt';
+
+  @override
+  String get natzScoutNationRank => 'Ranking kraju';
+
+  @override
+  String get natzScoutChance => 'Szansa';
+
+  @override
+  String get natzScoutApproach => 'Złóż ofertę';
+
+  @override
+  String get natzScoutWatch => 'Obserwuj dalej';
+
+  @override
+  String get natzScoutDismiss => 'Odrzuć';
+
+  @override
+  String get natzScoutClose => 'Zamknij raport';
+
+  @override
+  String get natzScoutReportTitle => 'Raport skauta naturalizacyjnego';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'Zawodnicy znalezieni przez skauta, którzy mogliby zmienić reprezentację: $count. Otwórz raport z centrum.';
+  }
+
+  @override
+  String get natzScoutEmptyTitle => 'Skaut naturalizacyjny: tym razem nikt';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'Skaut nie znalazł nikogo wartego uwagi. Większy budżet Biura Naturalizacji poszerza jego poszukiwania.';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation zatrzymuje: $name';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation złożyła kontrofertę ($name) i zawodnik postanowił zostać.';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name poza listą obserwowanych';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name zagrał dla reprezentacji ($nation) i nie może już jej zmienić.';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'Oferta przyjęta';
+
+  @override
+  String get natzScoutResultKept => 'Oferta odrzucona';
 }
