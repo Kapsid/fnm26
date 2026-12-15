@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name} sale de la lista de seguimiento",
   "natzCappedBody": "{name} ha jugado con {nation} y ya no puede cambiar de selección.",
   "natzScoutResultJoined": "Propuesta aceptada",
-  "natzScoutResultKept": "Propuesta rechazada"
+  "natzScoutResultKept": "Propuesta rechazada",
+  "newsNcPlayoffTitle": "Promoción Liga {upper}/{lower}",
+  "newsNcPlayoffBody": "Una promoción a doble partido contra {opponent} en marzo decide la próxima edición: el ganador jugará en la Liga {upper}, el perdedor en la Liga {lower}.",
+  "newsNcPlayoffWonTitle": "Promoción ganada: Liga {league}",
+  "newsNcPlayoffWonBody": "{opponent} superado en la eliminatoria: la próxima edición se juega en la Liga {league}.",
+  "newsNcPlayoffLostTitle": "Promoción perdida: Liga {league}",
+  "newsNcPlayoffLostBody": "{opponent} ganó la eliminatoria: la próxima edición se juega en la Liga {league}.",
+  "ncLegendPlayoff": "Promoción: un tercero contra un segundo de la liga inferior, ida y vuelta en marzo",
+  "ncPlayoffsTitle": "Promociones de ascenso y descenso",
+  "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
+  "ncPlayoffsNote": "Ida y vuelta en marzo: el ganador juega la próxima edición en la liga superior, el perdedor en la inferior."
 }

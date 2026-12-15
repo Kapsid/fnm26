@@ -15,6 +15,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/cross_group.dart';
 import 'package:fnm/domain/services/competition/group_advancement.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
@@ -235,6 +236,16 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
     // Winners and bottom sides that a short boundary leaves where they are
     // (League C's four bottom sides over League D's two groups: two drop).
     final undecided = NationsCup.ladderUndecidedOf(v.groups);
+    // The sides in a promotion/relegation play-off place as things stand
+    // (once drawn, the drawn ties' sides): an edition drawn before the
+    // play-offs existed marks none.
+    final playoff = !v.hasPlayoffs
+        ? const <int>{}
+        : v.playoffLegs.isNotEmpty
+        ? {
+            for (final f in v.playoffLegs) ...[f.homeNationId, f.awayNationId],
+          }
+        : NationsCup.playoffZoneOf(v.groups);
     return _LeagueTabs(
       capitals: grid,
       leagues: leagues,
@@ -259,6 +270,7 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
           code: code,
           isLowestLeague: NationsCup.tierOfGroupName(g.name) >= v.maxTier,
           undecided: undecided,
+          playoff: playoff,
           naRoute: v.naRoute,
         );
         return ListView(
@@ -281,6 +293,9 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
               uncertain: shown.any(
                 (g) => g.standings.any((s) => undecided.contains(s.nationId)),
               ),
+              playoff: shown.any(
+                (g) => g.standings.any((s) => playoff.contains(s.nationId)),
+              ),
             ),
             const SizedBox(height: AppSpacing.md),
             if (grid) ...[
@@ -295,6 +310,13 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
             // other, when fewer go up than there are groups (North
             // America's League B: five winners, four places).
             ?_winnersLadder(l, v, shown, name, code),
+            // The play-off ties this league plays in, with their legs and
+            // aggregates, once drawn.
+            ?_playoffTies(
+              v,
+              NationsCup.tierOfGroupName(shown.first.name),
+              code,
+            ),
             // North America's: what these places mean for the next North
             // American championship, at the bottom.
             if (v.naRoute case final route?) ...[
@@ -346,6 +368,42 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
         ),
         adjustedForGroupSize: CrossGroup.isUneven(standings),
         careerId: careerId,
+      ),
+    );
+  }
+
+  /// The promotion/relegation play-off ties [tier] plays in (with the league
+  /// above and the league below), or null before they are drawn.
+  Widget? _playoffTies(
+    NationsCupData v,
+    int tier,
+    String Function(int) code,
+  ) {
+    if (v.playoffLegs.isEmpty) return null;
+    final tierOf = <int, int>{
+      for (final g in v.groups)
+        for (final s in g.standings)
+          s.nationId: NationsCup.tierOfGroupName(g.name),
+    };
+    final byBoundary = <int, List<(Fixture, Fixture?)>>{};
+    for (final f in v.playoffLegs) {
+      if (f.round != NationsCup.playoffLeg2) continue;
+      // The second leg's hosts are the higher league's side.
+      final upper = tierOf[f.homeNationId];
+      if (upper == null || (upper != tier && upper + 1 != tier)) continue;
+      (byBoundary[upper] ??= []).add((
+        f,
+        TwoLegged.firstLegAmong(f, v.playoffLegs),
+      ));
+    }
+    if (byBoundary.isEmpty) return null;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.xl),
+      child: _PlayoffTiesCard(
+        careerId: careerId,
+        boundaries: byBoundary,
+        playerNationId: v.playerNationId,
+        code: code,
       ),
     );
   }
@@ -576,8 +634,13 @@ class _GroupCard extends StatelessWidget {
     required this.isLowestLeague,
     this.undecided = const {},
     this.ladder = const {},
+    this.playoff = const {},
     this.naRoute,
   });
+
+  /// The sides in a promotion/relegation play-off place (see
+  /// [NationsCup.playoffTies]): amber.
+  final Set<int> playoff;
 
   /// North America's: the rows marked for the next North American
   /// championship, at the end of the row (see [NaChampionshipLegend]).
@@ -649,6 +712,8 @@ class _GroupCard extends StatelessWidget {
         ? AppColors.positive
         : adv.relegate > 0 && pos > total - adv.relegate
         ? AppColors.error
+        : playoff.contains(s.nationId)
+        ? AppColors.warning
         : null;
     final gd = s.goalDifference;
     return Container(
@@ -884,7 +949,11 @@ class _LeagueLegend extends StatelessWidget {
     required this.top,
     required this.lowest,
     this.uncertain = false,
+    this.playoff = false,
   });
+
+  /// Some side here is in a promotion/relegation play-off place.
+  final bool playoff;
 
   /// League A: its winners go to the Finals Four, not up.
   final bool top;
@@ -927,8 +996,137 @@ class _LeagueLegend extends StatelessWidget {
           top ? l.ncLegendWinnerFinalsFour : l.ncLegendWinnerUp,
         ),
         if (!lowest) line(stripe(AppColors.error), l.ncLegendLastDown),
+        if (playoff) line(stripe(AppColors.warning), l.ncLegendPlayoff),
         if (uncertain) line(stripe(Colors.transparent), l.ncLegendMayMove),
       ],
+    );
+  }
+}
+
+/// The promotion/relegation play-off ties of one league's boundaries: per
+/// boundary (League A / League B), each tie's two sides, both legs and the
+/// aggregate, the winner's side in the positive colour once decided. Flat,
+/// 1px lines, mono labels, like the other cards here.
+class _PlayoffTiesCard extends StatelessWidget {
+  const _PlayoffTiesCard({
+    required this.careerId,
+    required this.boundaries,
+    required this.playerNationId,
+    required this.code,
+  });
+
+  final int careerId;
+
+  /// Upper tier of each boundary, and its ties: (second leg, first leg).
+  final Map<int, List<(Fixture, Fixture?)>> boundaries;
+  final int playerNationId;
+  final String Function(int) code;
+
+  static const Key cardKey = Key('nationsCup.playoffs');
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final order = boundaries.keys.toList()..sort();
+    return AppCard(
+      key: cardKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l.ncPlayoffsTitle.capsIn(l.localeName),
+            style: AppTypography.labelMedium,
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            l.ncPlayoffsNote,
+            style: AppTypography.labelSmall.copyWith(
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
+          for (final tier in order) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              l
+                  .ncPlayoffsBoundary(
+                    NationsCup.leagueLetter(tier),
+                    NationsCup.leagueLetter(tier + 1),
+                  )
+                  .capsIn(l.localeName),
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            for (final (second, first) in boundaries[tier]!)
+              _tie(second, first),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _tie(Fixture second, Fixture? first) {
+    // Seen from the higher league's side (the second leg's hosts).
+    final upper = second.homeNationId;
+    final lower = second.awayNationId;
+    final decided = first != null && first.hasResult && second.hasResult;
+    final winner = decided ? TwoLegged.winner(first, second) : null;
+    final mine = upper == playerNationId || lower == playerNationId;
+    String leg(Fixture? f, {required bool firstLeg}) {
+      if (f == null || !f.hasResult) return '-';
+      // Upper side's goals first.
+      return firstLeg
+          ? '${f.awayScore}-${f.homeScore}'
+          : '${f.homeScore}-${f.awayScore}';
+    }
+
+    final agg = decided ? TwoLegged.aggregate(first, second) : null;
+    Widget side(int id) => Expanded(
+      child: Row(
+        children: [
+          FlagDisc(code(id), size: 18),
+          const SizedBox(width: AppSpacing.xs),
+          Flexible(
+            child: Text(
+              code(id),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.labelSmall.copyWith(
+                color: winner == id
+                    ? AppColors.positive
+                    : winner != null
+                    ? AppColors.onSurfaceVariant
+                    : null,
+                fontWeight: id == playerNationId
+                    ? FontWeight.w700
+                    : FontWeight.w400,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    return Container(
+      decoration: BoxDecoration(
+        color: mine ? AppColors.surfaceContainerHigh : null,
+        border: const Border(
+          top: BorderSide(color: AppColors.outlineVariant, width: 1),
+        ),
+      ),
+      padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+      child: Row(
+        children: [
+          side(upper),
+          Text(
+            '${leg(first, firstLeg: true)}  ${leg(second, firstLeg: false)}'
+            '${agg == null ? '' : '  (${agg.$1}-${agg.$2})'}',
+            style: AppTypography.labelSmall,
+          ),
+          const SizedBox(width: AppSpacing.sm),
+          side(lower),
+        ],
+      ),
     );
   }
 }

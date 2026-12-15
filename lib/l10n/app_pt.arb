@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name} saiu da lista de observação",
   "natzCappedBody": "{name} jogou por {nation} e não pode mais mudar de seleção.",
   "natzScoutResultJoined": "Proposta aceita",
-  "natzScoutResultKept": "Proposta recusada"
+  "natzScoutResultKept": "Proposta recusada",
+  "newsNcPlayoffTitle": "Play-off Liga {upper}/{lower}",
+  "newsNcPlayoffBody": "Um play-off a duas mãos contra {opponent} em março decide a próxima edição: o vencedor joga na Liga {upper}, o derrotado na Liga {lower}.",
+  "newsNcPlayoffWonTitle": "Play-off vencido: Liga {league}",
+  "newsNcPlayoffWonBody": "{opponent} batido em duas mãos: a próxima edição joga-se na Liga {league}.",
+  "newsNcPlayoffLostTitle": "Play-off perdido: Liga {league}",
+  "newsNcPlayoffLostBody": "{opponent} venceu a eliminatória: a próxima edição joga-se na Liga {league}.",
+  "ncLegendPlayoff": "Play-off: um terceiro contra um segundo da liga abaixo, a duas mãos em março",
+  "ncPlayoffsTitle": "Play-offs de subida e descida",
+  "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
+  "ncPlayoffsNote": "Duas mãos em março: o vencedor joga a próxima edição na liga superior, o derrotado na inferior."
 }

@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name} више није на листи праћених",
   "natzCappedBody": "{name} је играо за {nation} и више не може да промени репрезентацију.",
   "natzScoutResultJoined": "Понуда прихваћена",
-  "natzScoutResultKept": "Понуда одбијена"
+  "natzScoutResultKept": "Понуда одбијена",
+  "newsNcPlayoffTitle": "Baraž Liga {upper}/{lower}",
+  "newsNcPlayoffBody": "Baraž u dve utakmice protiv {opponent} u martu odlučuje o sledećem izdanju: pobednik igra u Ligi {upper}, poraženi u Ligi {lower}.",
+  "newsNcPlayoffWonTitle": "Baraž dobijen: Liga {league}",
+  "newsNcPlayoffWonBody": "{opponent} savladan u dve utakmice: sledeće izdanje igra se u Ligi {league}.",
+  "newsNcPlayoffLostTitle": "Baraž izgubljen: Liga {league}",
+  "newsNcPlayoffLostBody": "{opponent} je dobio dvomeč: sledeće izdanje igra se u Ligi {league}.",
+  "ncLegendPlayoff": "Baraž: trećeplasirani protiv drugoplasiranog iz niže lige, kod kuće i u gostima u martu",
+  "ncPlayoffsTitle": "Baraž za ulazak i ispadanje",
+  "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
+  "ncPlayoffsNote": "Dve utakmice u martu: pobednik sledeće izdanje igra u višoj ligi, poraženi u nižoj."
 }

@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name}: εκτός λίστας παρακολούθησης",
   "natzCappedBody": "{name}: αγωνίστηκε για {nation} και δεν μπορεί πλέον να αλλάξει εθνική ομάδα.",
   "natzScoutResultJoined": "Η πρόταση έγινε δεκτή",
-  "natzScoutResultKept": "Η πρόταση απορρίφθηκε"
+  "natzScoutResultKept": "Η πρόταση απορρίφθηκε",
+  "newsNcPlayoffTitle": "Μπαράζ Λίγκα {upper}/{lower}",
+  "newsNcPlayoffBody": "Ένα μπαράζ δύο αγώνων με {opponent} τον Μάρτιο κρίνει την επόμενη διοργάνωση: ο νικητής παίζει στη Λίγκα {upper}, ο ηττημένος στη Λίγκα {lower}.",
+  "newsNcPlayoffWonTitle": "Νίκη στο μπαράζ: Λίγκα {league}",
+  "newsNcPlayoffWonBody": "{opponent} νικήθηκε σε δύο αγώνες: η επόμενη διοργάνωση παίζεται στη Λίγκα {league}.",
+  "newsNcPlayoffLostTitle": "Ήττα στο μπαράζ: Λίγκα {league}",
+  "newsNcPlayoffLostBody": "{opponent} κέρδισε τη διπλή αναμέτρηση: η επόμενη διοργάνωση παίζεται στη Λίγκα {league}.",
+  "ncLegendPlayoff": "Μπαράζ: μια τρίτη ομάδα απέναντι σε μια δεύτερη της χαμηλότερης λίγκας, εντός και εκτός τον Μάρτιο",
+  "ncPlayoffsTitle": "Μπαράζ ανόδου και υποβιβασμού",
+  "ncPlayoffsBoundary": "Λίγκα {upper} / Λίγκα {lower}",
+  "ncPlayoffsNote": "Δύο αγώνες τον Μάρτιο: ο νικητής παίζει την επόμενη διοργάνωση στην ανώτερη λίγκα, ο ηττημένος στην κατώτερη."
 }

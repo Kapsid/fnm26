@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name} вибув зі списку нагляду",
   "natzCappedBody": "{name} зіграв за збірну ({nation}) і більше не може її змінити.",
   "natzScoutResultJoined": "Пропозицію прийнято",
-  "natzScoutResultKept": "Пропозицію відхилено"
+  "natzScoutResultKept": "Пропозицію відхилено",
+  "newsNcPlayoffTitle": "Стикові матчі: Ліга {upper}/{lower}",
+  "newsNcPlayoffBody": "Стикові матчі з командою {opponent} у березні вирішать, де пройде наступний розіграш: переможець зіграє в Лізі {upper}, той, хто програв, у Лізі {lower}.",
+  "newsNcPlayoffWonTitle": "Стикові виграно: Ліга {league}",
+  "newsNcPlayoffWonBody": "{opponent} переграно за сумою двох матчів: наступний розіграш пройде в Лізі {league}.",
+  "newsNcPlayoffLostTitle": "Стикові програно: Ліга {league}",
+  "newsNcPlayoffLostBody": "{opponent} виграв за сумою двох матчів: наступний розіграш пройде в Лізі {league}.",
+  "ncLegendPlayoff": "Стикові матчі: третя команда проти другої з нижчої ліги, вдома й у гостях у березні",
+  "ncPlayoffsTitle": "Стикові матчі за підвищення та пониження",
+  "ncPlayoffsBoundary": "Ліга {upper} / Ліга {lower}",
+  "ncPlayoffsNote": "Два матчі в березні: переможець грає наступний розіграш у вищій лізі, той, хто програв, у нижчій."
 }

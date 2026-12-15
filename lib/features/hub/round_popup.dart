@@ -9,6 +9,7 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
+import 'package:fnm/core/util/match_stage.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
@@ -54,6 +55,8 @@ const _knockoutRounds = <String, ({int order, String label})>{
   'NQF': (order: 1, label: 'Quarter-finals'),
   'NSF': (order: 2, label: 'Semi-finals'),
   'NFINAL': (order: 3, label: 'Final'),
+  'NPOL1': (order: -2, label: 'Play-off, first leg'),
+  'NPOL2': (order: -1, label: 'Play-off, second leg'),
   'EPSF': (order: 0, label: 'Semi-finals'),
   'EPFINAL': (order: 1, label: 'Final'),
   'EPL1': (order: 0, label: 'First leg'),
@@ -81,6 +84,7 @@ String stageLabelFor(AppLocalizations l, String round) => switch (round) {
   'SF' || 'CSF' || 'NSF' => l.finishSemiFinals,
   '3RD' || 'C3RD' => l.hubStageThirdPlace,
   'FINAL' || 'CFINAL' || 'NFINAL' => l.hubFinal,
+  'NPOL1' || 'NPOL2' => MatchStage.stage(l, round),
   _ => l.finishGroupStage,
 };
 
@@ -188,7 +192,7 @@ latestRoundPopupProvider = FutureProvider.autoDispose.family<RoundPopup?, int>((
                 NationsCups.forConfederation(ncConf)!.format ==
                     NationsCupFormat.zones
                 ? const ['NR16', 'NQF', 'NSF', 'NFINAL']
-                : const ['NSF', 'NFINAL'],
+                : const ['NPOL1', 'NPOL2', 'NSF', 'NFINAL'],
             confederation: ncConf,
           ),
       ];

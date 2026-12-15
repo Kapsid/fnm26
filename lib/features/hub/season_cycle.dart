@@ -428,7 +428,7 @@ extension SeasonCycle on SeasonService {
       if (!today.isBefore(Calendar2.secondEditionDue(wcYear)) &&
           (crowned || !today.isBefore(Calendar2.secondEditionLatest(wcYear)))) {
         // A first edition that never finished still moves its ladder.
-        await _ladderAfterFirstEdition(careerId, cycle);
+        await _ladderAfterFirstEdition(careerId, cycle, force: true);
         await CareerService.buildNationsCup(
           comp: _comp,
           nations: (await _nationsById(careerId)).values.toList(),
@@ -707,9 +707,44 @@ extension SeasonCycle on SeasonService {
   /// second is drawn (the rollover moves it on the second's, as every cycle's
   /// only cup always has). The other confederations' ladders wait for the
   /// rollover as before.
-  Future<void> _ladderAfterFirstEdition(int careerId, int cycle) async {
+  ///
+  /// An edition drawn with promotion/relegation play-offs waits for them (the
+  /// March after its league phase) unless [force]d: the second edition is due
+  /// and the ladder must move on whatever is decided.
+  Future<void> _ladderAfterFirstEdition(
+    int careerId,
+    int cycle, {
+    bool force = false,
+  }) async {
     if (await _comp.hasWatchedDraw(careerId, cycle, ncFirstLadderKind)) {
       return;
+    }
+    const europe = Confederation.europe;
+    const first = Calendar2.firstEdition;
+    final playoffs = await ncPlayoffResults(_comp, careerId, europe, first);
+    if (!force &&
+        await _comp.hasWatchedDraw(
+          careerId,
+          cycle,
+          NationsCup.playoffsKind(europe, first),
+        )) {
+      // Not drawn yet (the play-offs are drawn just after this step), or
+      // drawn and still to be played.
+      if (!await _comp.hasWatchedDraw(
+        careerId,
+        cycle,
+        '${NationsCup.playoffsKind(europe, first)}:drawn',
+      )) {
+        return;
+      }
+      final legOnes = await _comp.fixturesByRound(
+        careerId,
+        NationsCup.playoffLeg1,
+        kind: CompetitionKind.nationsLeague,
+        confederation: europe,
+        edition: first,
+      );
+      if (playoffs.length < legOnes.length) return;
     }
     var tiers = await _careers.nationsCupTiers(careerId);
     final tables = await _comp.tournamentGroupTables(
@@ -722,6 +757,7 @@ extension SeasonCycle on SeasonService {
       tiers = NationsCup.promoteRelegate(
         tiers: tiers,
         groups: NationsCup.ladderGroupsOf(tables),
+        playoffs: playoffs,
       );
       final confOf = {
         for (final n in (await _nationsById(careerId)).values)
@@ -736,6 +772,7 @@ extension SeasonCycle on SeasonService {
         before: before,
         after: after,
         dedupKey: 'ncmove:$cycle:${Calendar2.firstEdition}',
+        playoffs: playoffs,
       );
     }
     await _comp.markDrawWatched(careerId, cycle, ncFirstLadderKind);
@@ -750,10 +787,13 @@ extension SeasonCycle on SeasonService {
     required Map<int, int> before,
     required Map<int, int> after,
     required String dedupKey,
+    List<NcPlayoffResult> playoffs = const [],
   }) async {
     final career = await _careers.byId(careerId);
     if (career == null) return;
     final me = career.nationId;
+    // A move decided in a play-off was told with the tie's result.
+    if (playoffs.any((p) => p.winner == me || p.loser == me)) return;
     final was = before[me];
     final now = after[me];
     if (was == null || now == null || was == now) return;
@@ -857,6 +897,7 @@ extension SeasonCycle on SeasonService {
     for (final conf in order) {
       for (final edition in Calendar2.editionsOf(conf, calendar2: cal2)) {
         await _progressNationsCupFor(careerId, conf, edition, calendar2: cal2);
+        await _progressNcPlayoffs(careerId, conf, edition, calendar2: cal2);
       }
     }
   }

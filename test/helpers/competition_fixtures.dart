@@ -239,6 +239,8 @@ NationsCupData fakeNationsCup(int playerNationId) {
     nations: realNationsById,
     maxTier: 1,
     naRoute: null,
+    hasPlayoffs: false,
+    playoffLegs: const [],
   );
 }
 
@@ -394,5 +396,7 @@ NationsCupData fakeAfricanNationsCup(int playerNationId) {
     nations: realNationsById,
     maxTier: 0,
     naRoute: null,
+    hasPlayoffs: false,
+    playoffLegs: const [],
   );
 }

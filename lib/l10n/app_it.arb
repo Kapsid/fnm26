@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name} esce dalla lista degli osservati",
   "natzCappedBody": "{name} ha giocato per {nation} e non può più cambiare nazionale.",
   "natzScoutResultJoined": "Proposta accettata",
-  "natzScoutResultKept": "Proposta respinta"
+  "natzScoutResultKept": "Proposta respinta",
+  "newsNcPlayoffTitle": "Spareggio Lega {upper}/{lower}",
+  "newsNcPlayoffBody": "Uno spareggio di andata e ritorno contro {opponent} a marzo decide la prossima edizione: chi vince giocherà in Lega {upper}, chi perde in Lega {lower}.",
+  "newsNcPlayoffWonTitle": "Spareggio vinto: Lega {league}",
+  "newsNcPlayoffWonBody": "{opponent} battuto in due partite: la prossima edizione si gioca in Lega {league}.",
+  "newsNcPlayoffLostTitle": "Spareggio perso: Lega {league}",
+  "newsNcPlayoffLostBody": "{opponent} ha vinto il doppio confronto: la prossima edizione si gioca in Lega {league}.",
+  "ncLegendPlayoff": "Spareggio: una terza contro una seconda della lega inferiore, andata e ritorno a marzo",
+  "ncPlayoffsTitle": "Spareggi promozione/retrocessione",
+  "ncPlayoffsBoundary": "Lega {upper} / Lega {lower}",
+  "ncPlayoffsNote": "Andata e ritorno a marzo: chi vince gioca la prossima edizione nella lega superiore, chi perde in quella inferiore."
 }

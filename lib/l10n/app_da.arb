@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name} er ikke længere på listen",
   "natzCappedBody": "{name} har spillet for {nation} og kan ikke længere skifte landshold.",
   "natzScoutResultJoined": "Tilbud accepteret",
-  "natzScoutResultKept": "Tilbud afvist"
+  "natzScoutResultKept": "Tilbud afvist",
+  "newsNcPlayoffTitle": "Playoff Liga {upper}/{lower}",
+  "newsNcPlayoffBody": "En playoff over to kampe mod {opponent} i marts afgør næste udgave: vinderen spiller i Liga {upper}, taberen i Liga {lower}.",
+  "newsNcPlayoffWonTitle": "Playoff vundet: Liga {league}",
+  "newsNcPlayoffWonBody": "{opponent} slået over to kampe: næste udgave spilles i Liga {league}.",
+  "newsNcPlayoffLostTitle": "Playoff tabt: Liga {league}",
+  "newsNcPlayoffLostBody": "{opponent} vandt opgøret: næste udgave spilles i Liga {league}.",
+  "ncLegendPlayoff": "Playoff: en treer mod en toer fra ligaen under, ude og hjemme i marts",
+  "ncPlayoffsTitle": "Op- og nedrykningsplayoff",
+  "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
+  "ncPlayoffsNote": "To kampe i marts: vinderen spiller næste udgave i den højere liga, taberen i den lavere."
 }

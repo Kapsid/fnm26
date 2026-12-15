@@ -59,39 +59,41 @@ abstract final class MatchStage {
 
   /// The short column heading for a knockout round in a visual bracket
   /// ("QF", "čtvrtf."). Unknown codes are returned as they are.
-  static String ladderLabel(AppLocalizations l, String round) =>
-      switch (round) {
-        _ when _regional(round) != null => switch (_regional(round)!.stage) {
-          'F' => l.matchTinyFinal,
-          'Q' => l.matchTinyQuarterFinal,
-          _ => l.matchTinySemiFinal,
-        },
-        'R32' => l.matchTinyRoundOf32,
-        'R16' || 'NR16' || 'CR16' => l.matchTinyRoundOf16,
-        'QF' || 'NQF' || 'CQF' => l.matchTinyQuarterFinal,
-        'SF' ||
-        'NSF' ||
-        'CSF' ||
-        'POSF' ||
-        'EPSF' ||
-        'UPSF' ||
-        'ICSF' ||
-        'AFSF' => l.matchTinySemiFinal,
-        'FINAL' ||
-        'NFINAL' ||
-        'CFINAL' ||
-        'POFINAL' ||
-        'EPFINAL' ||
-        'UPFINAL' ||
-        'ICFINAL' ||
-        'AFFINAL' ||
-        'OFINAL' => l.matchTinyFinal,
-        'AQ4' => l.matchTinyFourthRound,
-        'AQ5L1' || 'EPL1' || 'AQ1L1' || 'AQPL1' => l.matchTinyFirstLeg,
-        'AQ5L2' || 'EPL2' || 'AQ1L2' || 'AQPL2' => l.matchTinySecondLeg,
-        '3RD' || 'C3RD' => l.matchTinyThirdPlace,
-        _ => round,
-      };
+  static String ladderLabel(
+    AppLocalizations l,
+    String round,
+  ) => switch (round) {
+    _ when _regional(round) != null => switch (_regional(round)!.stage) {
+      'F' => l.matchTinyFinal,
+      'Q' => l.matchTinyQuarterFinal,
+      _ => l.matchTinySemiFinal,
+    },
+    'R32' => l.matchTinyRoundOf32,
+    'R16' || 'NR16' || 'CR16' => l.matchTinyRoundOf16,
+    'QF' || 'NQF' || 'CQF' => l.matchTinyQuarterFinal,
+    'SF' ||
+    'NSF' ||
+    'CSF' ||
+    'POSF' ||
+    'EPSF' ||
+    'UPSF' ||
+    'ICSF' ||
+    'AFSF' => l.matchTinySemiFinal,
+    'FINAL' ||
+    'NFINAL' ||
+    'CFINAL' ||
+    'POFINAL' ||
+    'EPFINAL' ||
+    'UPFINAL' ||
+    'ICFINAL' ||
+    'AFFINAL' ||
+    'OFINAL' => l.matchTinyFinal,
+    'AQ4' => l.matchTinyFourthRound,
+    'AQ5L1' || 'EPL1' || 'AQ1L1' || 'AQPL1' || 'NPOL1' => l.matchTinyFirstLeg,
+    'AQ5L2' || 'EPL2' || 'AQ1L2' || 'AQPL2' || 'NPOL2' => l.matchTinySecondLeg,
+    '3RD' || 'C3RD' => l.matchTinyThirdPlace,
+    _ => round,
+  };
 
   /// The round on its own ("Quarter-final"). Unknown codes are returned as
   /// they are, which is what an untranslated new competition should show.
@@ -126,8 +128,12 @@ abstract final class MatchStage {
     'OFINAL' => l.resultsStageFinal,
     'AQ4' => l.resultsStageFourthRound,
     'AQ5L1' || 'AQ5L2' => l.resultsStageFifthRound,
-    'EPL1' || 'AQPL1' => '${l.resultsStagePlayoff}, ${l.matchTinyFirstLeg}',
-    'EPL2' || 'AQPL2' => '${l.resultsStagePlayoff}, ${l.matchTinySecondLeg}',
+    'EPL1' ||
+    'AQPL1' ||
+    'NPOL1' => '${l.resultsStagePlayoff}, ${l.matchTinyFirstLeg}',
+    'EPL2' ||
+    'AQPL2' ||
+    'NPOL2' => '${l.resultsStagePlayoff}, ${l.matchTinySecondLeg}',
     'AQ1L1' => '${l.resultsStageFirstRound}, ${l.matchTinyFirstLeg}',
     'AQ1L2' => '${l.resultsStageFirstRound}, ${l.matchTinySecondLeg}',
     _ => round,
@@ -383,8 +389,8 @@ abstract final class MatchStage {
       'AFFINAL' ||
       'OFINAL' => l.matchTinyFinal,
       'AQ4' => l.matchTinyFourthRound,
-      'AQ5L1' || 'EPL1' => l.matchTinyFirstLeg,
-      'AQ5L2' || 'EPL2' => l.matchTinySecondLeg,
+      'AQ5L1' || 'EPL1' || 'NPOL1' => l.matchTinyFirstLeg,
+      'AQ5L2' || 'EPL2' || 'NPOL2' => l.matchTinySecondLeg,
       '3RD' || 'C3RD' => l.matchTinyThirdPlace,
       _ => null,
     };

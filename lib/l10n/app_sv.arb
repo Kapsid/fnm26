@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name} är inte längre bevakad",
   "natzCappedBody": "{name} har spelat för {nation} och kan inte längre byta landslag.",
   "natzScoutResultJoined": "Erbjudandet accepterat",
-  "natzScoutResultKept": "Erbjudandet avvisat"
+  "natzScoutResultKept": "Erbjudandet avvisat",
+  "newsNcPlayoffTitle": "Kval Liga {upper}/{lower}",
+  "newsNcPlayoffBody": "Ett kval över två matcher mot {opponent} i mars avgör nästa upplaga: vinnaren spelar i Liga {upper}, förloraren i Liga {lower}.",
+  "newsNcPlayoffWonTitle": "Kval vunnet: Liga {league}",
+  "newsNcPlayoffWonBody": "{opponent} besegrat över två matcher: nästa upplaga spelas i Liga {league}.",
+  "newsNcPlayoffLostTitle": "Kval förlorat: Liga {league}",
+  "newsNcPlayoffLostBody": "{opponent} vann dubbelmötet: nästa upplaga spelas i Liga {league}.",
+  "ncLegendPlayoff": "Kval: en trea mot en tvåa från ligan under, hemma och borta i mars",
+  "ncPlayoffsTitle": "Kval för upp- och nedflyttning",
+  "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
+  "ncPlayoffsNote": "Två matcher i mars: vinnaren spelar nästa upplaga i den högre ligan, förloraren i den lägre."
 }

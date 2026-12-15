@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name} ist nicht mehr auf der Beobachtungsliste",
   "natzCappedBody": "{name} hat für {nation} gespielt und kann den Verband nicht mehr wechseln.",
   "natzScoutResultJoined": "Angebot angenommen",
-  "natzScoutResultKept": "Angebot abgelehnt"
+  "natzScoutResultKept": "Angebot abgelehnt",
+  "newsNcPlayoffTitle": "Relegation Liga {upper}/{lower}",
+  "newsNcPlayoffBody": "Eine Relegation in Hin- und Rückspiel gegen {opponent} im März entscheidet über die nächste Ausgabe: Der Sieger spielt in Liga {upper}, der Verlierer in Liga {lower}.",
+  "newsNcPlayoffWonTitle": "Relegation gewonnen: Liga {league}",
+  "newsNcPlayoffWonBody": "{opponent} in zwei Spielen bezwungen: Die nächste Ausgabe wird in Liga {league} gespielt.",
+  "newsNcPlayoffLostTitle": "Relegation verloren: Liga {league}",
+  "newsNcPlayoffLostBody": "{opponent} hat sich in zwei Spielen durchgesetzt: Die nächste Ausgabe wird in Liga {league} gespielt.",
+  "ncLegendPlayoff": "Relegation: ein Gruppendritter gegen einen Gruppenzweiten der Liga darunter, Hin- und Rückspiel im März",
+  "ncPlayoffsTitle": "Auf- und Abstiegsrelegation",
+  "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
+  "ncPlayoffsNote": "Zwei Spiele im März: Der Sieger spielt in der nächsten Ausgabe in der höheren Liga, der Verlierer in der niedrigeren."
 }

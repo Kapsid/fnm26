@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name}已移出关注名单",
   "natzCappedBody": "{name}已代表{nation}出场，无法再更换国家队。",
   "natzScoutResultJoined": "接洽成功",
-  "natzScoutResultKept": "接洽被拒"
+  "natzScoutResultKept": "接洽被拒",
+  "newsNcPlayoffTitle": "{upper}/{lower}级联赛附加赛",
+  "newsNcPlayoffBody": "3月与{opponent}的两回合附加赛将决定下一届的归属：胜者进入{upper}级联赛，负者进入{lower}级联赛。",
+  "newsNcPlayoffWonTitle": "附加赛获胜：{league}级联赛",
+  "newsNcPlayoffWonBody": "两回合击败{opponent}：下一届在{league}级联赛进行。",
+  "newsNcPlayoffLostTitle": "附加赛失利：{league}级联赛",
+  "newsNcPlayoffLostBody": "{opponent}赢下两回合对决：下一届在{league}级联赛进行。",
+  "ncLegendPlayoff": "附加赛：小组第三对阵下一级联赛的小组第二，3月主客场",
+  "ncPlayoffsTitle": "升降级附加赛",
+  "ncPlayoffsBoundary": "{upper}级联赛 / {lower}级联赛",
+  "ncPlayoffsNote": "3月两回合：胜者下一届参加更高一级联赛，负者参加更低一级联赛。"
 }

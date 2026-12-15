@@ -23368,4 +23368,50 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get natzScoutResultKept => 'Proposta recusada';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Play-off Liga $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'Um play-off a duas mãos contra $opponent em março decide a próxima edição: o vencedor joga na Liga $upper, o derrotado na Liga $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Play-off vencido: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent batido em duas mãos: a próxima edição joga-se na Liga $league.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Play-off perdido: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent venceu a eliminatória: a próxima edição joga-se na Liga $league.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Play-off: um terceiro contra um segundo da liga abaixo, a duas mãos em março';
+
+  @override
+  String get ncPlayoffsTitle => 'Play-offs de subida e descida';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'Liga $upper / Liga $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'Duas mãos em março: o vencedor joga a próxima edição na liga superior, o derrotado na inferior.';
 }

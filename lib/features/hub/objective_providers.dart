@@ -601,6 +601,31 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
         actual = 2;
       }
     }
+    // A promotion/relegation play-off (`NationsCup.playoffTies`): the board
+    // waits for it, and a side of this league beaten in it goes down.
+    final myPlayoff = [
+      for (final f in ncReadFixtures)
+        if (NationsCup.isPlayoffRound(f.round)) f,
+    ];
+    if (myPlayoff.isNotEmpty) {
+      if (!myPlayoff.every((f) => f.hasResult)) {
+        decided = false;
+      } else {
+        final second = myPlayoff
+            .where((f) => f.round == NationsCup.playoffLeg2)
+            .firstOrNull;
+        final first = second == null
+            ? null
+            : TwoLegged.firstLegAmong(second, myPlayoff);
+        // The second leg's hosts are the higher league's side.
+        if (second != null &&
+            first != null &&
+            second.homeNationId == career.nationId &&
+            TwoLegged.winner(first, second) != career.nationId) {
+          actual = 1;
+        }
+      }
+    }
     out.add((
       tier: TournamentTier.nationsCup,
       competition: ncCup.name,

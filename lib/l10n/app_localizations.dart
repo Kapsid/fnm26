@@ -35565,6 +35565,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Approach rejected'**
   String get natzScoutResultKept;
+
+  /// Inbox title: the manager's nation is in a Nations Cup promotion/relegation play-off between two leagues (letters).
+  ///
+  /// In en, this message translates to:
+  /// **'League {upper}/{lower} play-off'**
+  String newsNcPlayoffTitle(String upper, String lower);
+
+  /// Inbox body: the two-legged March play-off, its opponent and the two leagues at stake (letters).
+  ///
+  /// In en, this message translates to:
+  /// **'A two-legged play-off against {opponent} in March decides where the next edition is played: the winner in League {upper}, the loser in League {lower}.'**
+  String newsNcPlayoffBody(String opponent, String upper, String lower);
+
+  /// Inbox title: Nations Cup play-off won; league is where the nation plays next edition (letter).
+  ///
+  /// In en, this message translates to:
+  /// **'Play-off won: League {league}'**
+  String newsNcPlayoffWonTitle(String league);
+
+  /// Inbox body: play-off won against the opponent; league (letter) of the next edition.
+  ///
+  /// In en, this message translates to:
+  /// **'{opponent} beaten over two legs: the next edition is played in League {league}.'**
+  String newsNcPlayoffWonBody(String opponent, String league);
+
+  /// Inbox title: Nations Cup play-off lost; league is where the nation plays next edition (letter).
+  ///
+  /// In en, this message translates to:
+  /// **'Play-off lost: League {league}'**
+  String newsNcPlayoffLostTitle(String league);
+
+  /// Inbox body: play-off lost to the opponent; league (letter) of the next edition.
+  ///
+  /// In en, this message translates to:
+  /// **'{opponent} took the tie over two legs: the next edition is played in League {league}.'**
+  String newsNcPlayoffLostBody(String opponent, String league);
+
+  /// Nations Cup table legend: the play-off colour (third-placed sides and runners-up of the league below).
+  ///
+  /// In en, this message translates to:
+  /// **'Play-off: a third-placed side against a runner-up of the league below, home and away in March'**
+  String get ncLegendPlayoff;
+
+  /// Nations Cup screen: heading of the promotion/relegation play-offs section.
+  ///
+  /// In en, this message translates to:
+  /// **'Promotion/relegation play-offs'**
+  String get ncPlayoffsTitle;
+
+  /// Nations Cup screen: the two leagues (letters) a group of play-off ties is between.
+  ///
+  /// In en, this message translates to:
+  /// **'League {upper} / League {lower}'**
+  String ncPlayoffsBoundary(String upper, String lower);
+
+  /// Nations Cup screen: one line under the play-offs heading explaining what is at stake.
+  ///
+  /// In en, this message translates to:
+  /// **'Two legs in March: the winner plays in the higher league next edition, the loser in the lower one.'**
+  String get ncPlayoffsNote;
 }
 
 class _AppLocalizationsDelegate

@@ -23247,4 +23247,50 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get natzScoutResultKept => 'Tilbud afvist';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Playoff Liga $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'En playoff over to kampe mod $opponent i marts afgør næste udgave: vinderen spiller i Liga $upper, taberen i Liga $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Playoff vundet: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent slået over to kampe: næste udgave spilles i Liga $league.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Playoff tabt: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent vandt opgøret: næste udgave spilles i Liga $league.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Playoff: en treer mod en toer fra ligaen under, ude og hjemme i marts';
+
+  @override
+  String get ncPlayoffsTitle => 'Op- og nedrykningsplayoff';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'Liga $upper / Liga $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'To kampe i marts: vinderen spiller næste udgave i den højere liga, taberen i den lavere.';
 }

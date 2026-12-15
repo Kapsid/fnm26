@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name} keluar dari senarai perhatian",
   "natzCappedBody": "{name} telah bermain untuk {nation} dan tidak lagi boleh menukar pasukan kebangsaan.",
   "natzScoutResultJoined": "Tawaran diterima",
-  "natzScoutResultKept": "Tawaran ditolak"
+  "natzScoutResultKept": "Tawaran ditolak",
+  "newsNcPlayoffTitle": "Play-off Liga {upper}/{lower}",
+  "newsNcPlayoffBody": "Play-off dua perlawanan menentang {opponent} pada Mac menentukan edisi seterusnya: pemenang bermain dalam Liga {upper}, yang kalah dalam Liga {lower}.",
+  "newsNcPlayoffWonTitle": "Play-off dimenangi: Liga {league}",
+  "newsNcPlayoffWonBody": "{opponent} ditewaskan dalam dua perlawanan: edisi seterusnya dimainkan dalam Liga {league}.",
+  "newsNcPlayoffLostTitle": "Play-off tewas: Liga {league}",
+  "newsNcPlayoffLostBody": "{opponent} memenangi saingan dua perlawanan: edisi seterusnya dimainkan dalam Liga {league}.",
+  "ncLegendPlayoff": "Play-off: pasukan ketiga menentang naib johan liga di bawah, tempat sendiri dan lawan pada Mac",
+  "ncPlayoffsTitle": "Play-off naik dan turun liga",
+  "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
+  "ncPlayoffsNote": "Dua perlawanan pada Mac: pemenang bermain dalam liga lebih tinggi edisi seterusnya, yang kalah dalam liga lebih rendah."
 }

@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name}が注視リストから外れました",
   "natzCappedBody": "{name}は{nation}代表でプレーしたため、代表を変更できなくなりました。",
   "natzScoutResultJoined": "打診が受け入れられました",
-  "natzScoutResultKept": "打診は断られました"
+  "natzScoutResultKept": "打診は断られました",
+  "newsNcPlayoffTitle": "リーグ{upper}/{lower} プレーオフ",
+  "newsNcPlayoffBody": "3月の{opponent}とのホーム&アウェーのプレーオフで次回大会の所属が決まる。勝者はリーグ{upper}、敗者はリーグ{lower}でプレーする。",
+  "newsNcPlayoffWonTitle": "プレーオフ勝利: リーグ{league}",
+  "newsNcPlayoffWonBody": "2試合合計で{opponent}を下した。次回大会はリーグ{league}でプレーする。",
+  "newsNcPlayoffLostTitle": "プレーオフ敗退: リーグ{league}",
+  "newsNcPlayoffLostBody": "{opponent}が2試合合計で勝利。次回大会はリーグ{league}でプレーする。",
+  "ncLegendPlayoff": "プレーオフ: 3位チームと下位リーグの2位チームが3月にホーム&アウェーで対戦",
+  "ncPlayoffsTitle": "昇格・降格プレーオフ",
+  "ncPlayoffsBoundary": "リーグ{upper} / リーグ{lower}",
+  "ncPlayoffsNote": "3月に2試合: 勝者は次回大会で上位リーグ、敗者は下位リーグでプレーする。"
 }

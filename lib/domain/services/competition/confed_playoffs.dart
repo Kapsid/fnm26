@@ -9,6 +9,7 @@ import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
+import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/qualification.dart';
 import 'package:fnm/domain/services/competition/qualification_format.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
@@ -33,6 +34,7 @@ abstract final class TwoLegged {
   /// Each second leg's first leg.
   static final Map<String, String> firstLegOf = {
     ConfedPlayoffs.afc5Leg2: ConfedPlayoffs.afc5Leg1,
+    NationsCup.playoffLeg2: NationsCup.playoffLeg1,
     EuroPlayoffs.legTwoRound: EuroPlayoffs.legOneRound,
     ...AfcQualifying.firstLegOf,
     ...RegionalCups.firstLegOf,

@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name} a ieșit de pe lista urmăriților",
   "natzCappedBody": "{name} a jucat pentru {nation} și nu mai poate schimba naționala.",
   "natzScoutResultJoined": "Ofertă acceptată",
-  "natzScoutResultKept": "Ofertă respinsă"
+  "natzScoutResultKept": "Ofertă respinsă",
+  "newsNcPlayoffTitle": "Baraj Liga {upper}/{lower}",
+  "newsNcPlayoffBody": "Un baraj tur-retur cu {opponent} în martie decide următoarea ediție: câștigătoarea joacă în Liga {upper}, învinsa în Liga {lower}.",
+  "newsNcPlayoffWonTitle": "Baraj câștigat: Liga {league}",
+  "newsNcPlayoffWonBody": "{opponent} învinsă în dubla manșă: următoarea ediție se joacă în Liga {league}.",
+  "newsNcPlayoffLostTitle": "Baraj pierdut: Liga {league}",
+  "newsNcPlayoffLostBody": "{opponent} a câștigat dubla manșă: următoarea ediție se joacă în Liga {league}.",
+  "ncLegendPlayoff": "Baraj: o echipă de pe locul trei contra unei ocupante a locului doi din liga inferioară, tur-retur în martie",
+  "ncPlayoffsTitle": "Baraje de promovare și retrogradare",
+  "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
+  "ncPlayoffsNote": "Două meciuri în martie: câștigătoarea joacă următoarea ediție în liga superioară, învinsa în cea inferioară."
 }

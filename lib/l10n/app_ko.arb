@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name}, 관찰 목록에서 제외",
   "natzCappedBody": "{name}은(는) {nation} 대표로 뛰어 더 이상 대표팀을 바꿀 수 없습니다.",
   "natzScoutResultJoined": "제안 수락",
-  "natzScoutResultKept": "제안 거절"
+  "natzScoutResultKept": "제안 거절",
+  "newsNcPlayoffTitle": "리그 {upper}/{lower} 플레이오프",
+  "newsNcPlayoffBody": "3월 {opponent}와의 홈 앤드 어웨이 플레이오프가 다음 대회를 결정한다. 승자는 리그 {upper}, 패자는 리그 {lower}에서 뛴다.",
+  "newsNcPlayoffWonTitle": "플레이오프 승리: 리그 {league}",
+  "newsNcPlayoffWonBody": "합계로 {opponent}를 꺾었다. 다음 대회는 리그 {league}에서 열린다.",
+  "newsNcPlayoffLostTitle": "플레이오프 패배: 리그 {league}",
+  "newsNcPlayoffLostBody": "{opponent}가 합계로 이겼다. 다음 대회는 리그 {league}에서 열린다.",
+  "ncLegendPlayoff": "플레이오프: 3위 팀과 하위 리그 2위 팀이 3월에 홈 앤드 어웨이로 맞대결",
+  "ncPlayoffsTitle": "승강 플레이오프",
+  "ncPlayoffsBoundary": "리그 {upper} / 리그 {lower}",
+  "ncPlayoffsNote": "3월 두 경기: 승자는 다음 대회에서 상위 리그, 패자는 하위 리그에서 뛴다."
 }

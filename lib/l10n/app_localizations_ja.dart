@@ -22438,4 +22438,48 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get natzScoutResultKept => '打診は断られました';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'リーグ$upper/$lower プレーオフ';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return '3月の$opponentとのホーム&アウェーのプレーオフで次回大会の所属が決まる。勝者はリーグ$upper、敗者はリーグ$lowerでプレーする。';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'プレーオフ勝利: リーグ$league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '2試合合計で$opponentを下した。次回大会はリーグ$leagueでプレーする。';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'プレーオフ敗退: リーグ$league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponentが2試合合計で勝利。次回大会はリーグ$leagueでプレーする。';
+  }
+
+  @override
+  String get ncLegendPlayoff => 'プレーオフ: 3位チームと下位リーグの2位チームが3月にホーム&アウェーで対戦';
+
+  @override
+  String get ncPlayoffsTitle => '昇格・降格プレーオフ';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'リーグ$upper / リーグ$lower';
+  }
+
+  @override
+  String get ncPlayoffsNote => '3月に2試合: 勝者は次回大会で上位リーグ、敗者は下位リーグでプレーする。';
 }

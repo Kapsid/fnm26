@@ -23410,4 +23410,50 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get natzScoutResultKept => 'Angebot abgelehnt';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Relegation Liga $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'Eine Relegation in Hin- und Rückspiel gegen $opponent im März entscheidet über die nächste Ausgabe: Der Sieger spielt in Liga $upper, der Verlierer in Liga $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Relegation gewonnen: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent in zwei Spielen bezwungen: Die nächste Ausgabe wird in Liga $league gespielt.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Relegation verloren: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent hat sich in zwei Spielen durchgesetzt: Die nächste Ausgabe wird in Liga $league gespielt.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Relegation: ein Gruppendritter gegen einen Gruppenzweiten der Liga darunter, Hin- und Rückspiel im März';
+
+  @override
+  String get ncPlayoffsTitle => 'Auf- und Abstiegsrelegation';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'Liga $upper / Liga $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'Zwei Spiele im März: Der Sieger spielt in der nächsten Ausgabe in der höheren Liga, der Verlierer in der niedrigeren.';
 }

@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name} خارج قائمة المتابعة",
   "natzCappedBody": "لعب {name} مع {nation} ولم يعد بإمكانه تغيير منتخبه.",
   "natzScoutResultJoined": "قُبل العرض",
-  "natzScoutResultKept": "رُفض العرض"
+  "natzScoutResultKept": "رُفض العرض",
+  "newsNcPlayoffTitle": "ملحق الدوري {upper}/{lower}",
+  "newsNcPlayoffBody": "يحسم ملحق من مباراتين أمام {opponent} في مارس مكان النسخة المقبلة: الفائز يلعب في الدوري {upper} والخاسر في الدوري {lower}.",
+  "newsNcPlayoffWonTitle": "الفوز في الملحق: الدوري {league}",
+  "newsNcPlayoffWonBody": "تم تجاوز {opponent} في مباراتين: النسخة المقبلة في الدوري {league}.",
+  "newsNcPlayoffLostTitle": "الخسارة في الملحق: الدوري {league}",
+  "newsNcPlayoffLostBody": "فاز {opponent} بالمواجهة: النسخة المقبلة في الدوري {league}.",
+  "ncLegendPlayoff": "الملحق: صاحب المركز الثالث ضد وصيف من الدوري الأدنى، ذهابًا وإيابًا في مارس",
+  "ncPlayoffsTitle": "ملحق الصعود والهبوط",
+  "ncPlayoffsBoundary": "الدوري {upper} / الدوري {lower}",
+  "ncPlayoffsNote": "مباراتان في مارس: الفائز يلعب النسخة المقبلة في الدوري الأعلى، والخاسر في الأدنى."
 }

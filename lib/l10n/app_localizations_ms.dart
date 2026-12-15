@@ -23222,4 +23222,50 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get natzScoutResultKept => 'Tawaran ditolak';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Play-off Liga $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'Play-off dua perlawanan menentang $opponent pada Mac menentukan edisi seterusnya: pemenang bermain dalam Liga $upper, yang kalah dalam Liga $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Play-off dimenangi: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent ditewaskan dalam dua perlawanan: edisi seterusnya dimainkan dalam Liga $league.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Play-off tewas: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent memenangi saingan dua perlawanan: edisi seterusnya dimainkan dalam Liga $league.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Play-off: pasukan ketiga menentang naib johan liga di bawah, tempat sendiri dan lawan pada Mac';
+
+  @override
+  String get ncPlayoffsTitle => 'Play-off naik dan turun liga';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'Liga $upper / Liga $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'Dua perlawanan pada Mac: pemenang bermain dalam liga lebih tinggi edisi seterusnya, yang kalah dalam liga lebih rendah.';
 }

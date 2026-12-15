@@ -23326,4 +23326,50 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get natzScoutResultKept => 'Tarjous hylätty';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Karsinta Liiga $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'Kaksiosainen karsinta joukkuetta $opponent vastaan maaliskuussa ratkaisee seuraavan kauden: voittaja pelaa liigassa $upper, häviäjä liigassa $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Karsinta voitettu: liiga $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent kaatui kahdessa ottelussa: seuraava kausi pelataan liigassa $league.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Karsinta hävitty: liiga $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent voitti karsintaparin: seuraava kausi pelataan liigassa $league.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Karsinta: lohkon kolmonen vastaan alemman liigan kakkonen, koti- ja vierasottelu maaliskuussa';
+
+  @override
+  String get ncPlayoffsTitle => 'Nousu- ja putoamiskarsinnat';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'Liiga $upper / liiga $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'Kaksi ottelua maaliskuussa: voittaja pelaa seuraavalla kaudella ylemmässä liigassa, häviäjä alemmassa.';
 }

@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name} staat niet meer op de volglijst",
   "natzCappedBody": "{name} heeft voor {nation} gespeeld en kan niet meer van land wisselen.",
   "natzScoutResultJoined": "Benadering geaccepteerd",
-  "natzScoutResultKept": "Benadering afgewezen"
+  "natzScoutResultKept": "Benadering afgewezen",
+  "newsNcPlayoffTitle": "Play-off League {upper}/{lower}",
+  "newsNcPlayoffBody": "Een play-off over twee duels tegen {opponent} in maart beslist over de volgende editie: de winnaar speelt in League {upper}, de verliezer in League {lower}.",
+  "newsNcPlayoffWonTitle": "Play-off gewonnen: League {league}",
+  "newsNcPlayoffWonBody": "{opponent} over twee duels verslagen: de volgende editie wordt in League {league} gespeeld.",
+  "newsNcPlayoffLostTitle": "Play-off verloren: League {league}",
+  "newsNcPlayoffLostBody": "{opponent} won het tweeluik: de volgende editie wordt in League {league} gespeeld.",
+  "ncLegendPlayoff": "Play-off: een nummer drie tegen een nummer twee van de league eronder, thuis en uit in maart",
+  "ncPlayoffsTitle": "Promotie/degradatie-play-offs",
+  "ncPlayoffsBoundary": "League {upper} / League {lower}",
+  "ncPlayoffsNote": "Twee duels in maart: de winnaar speelt de volgende editie in de hogere league, de verliezer in de lagere."
 }

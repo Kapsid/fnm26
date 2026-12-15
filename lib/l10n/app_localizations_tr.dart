@@ -23153,4 +23153,50 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get natzScoutResultKept => 'Teklif reddedildi';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Lig $upper/$lower play-off';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'Mart ayında $opponent ile oynanacak iki maçlık play-off bir sonraki turnuvayı belirler: kazanan Lig $upper seviyesinde, kaybeden Lig $lower seviyesinde oynar.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Play-off kazanıldı: Lig $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent iki maçta geçildi: bir sonraki turnuva Lig $league seviyesinde oynanacak.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Play-off kaybedildi: Lig $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent eşleşmeyi kazandı: bir sonraki turnuva Lig $league seviyesinde oynanacak.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Play-off: bir grup üçüncüsü alt ligin bir grup ikincisine karşı, martta iç saha ve deplasman';
+
+  @override
+  String get ncPlayoffsTitle => 'Yükselme ve düşme play-offları';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'Lig $upper / Lig $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'Martta iki maç: kazanan bir sonraki turnuvada üst ligde, kaybeden alt ligde oynar.';
 }

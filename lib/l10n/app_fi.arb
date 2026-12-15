@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name} poistui seurantalistalta",
   "natzCappedBody": "{name} on pelannut maajoukkueessa ({nation}) eikä voi enää vaihtaa.",
   "natzScoutResultJoined": "Tarjous hyväksytty",
-  "natzScoutResultKept": "Tarjous hylätty"
+  "natzScoutResultKept": "Tarjous hylätty",
+  "newsNcPlayoffTitle": "Karsinta Liiga {upper}/{lower}",
+  "newsNcPlayoffBody": "Kaksiosainen karsinta joukkuetta {opponent} vastaan maaliskuussa ratkaisee seuraavan kauden: voittaja pelaa liigassa {upper}, häviäjä liigassa {lower}.",
+  "newsNcPlayoffWonTitle": "Karsinta voitettu: liiga {league}",
+  "newsNcPlayoffWonBody": "{opponent} kaatui kahdessa ottelussa: seuraava kausi pelataan liigassa {league}.",
+  "newsNcPlayoffLostTitle": "Karsinta hävitty: liiga {league}",
+  "newsNcPlayoffLostBody": "{opponent} voitti karsintaparin: seuraava kausi pelataan liigassa {league}.",
+  "ncLegendPlayoff": "Karsinta: lohkon kolmonen vastaan alemman liigan kakkonen, koti- ja vierasottelu maaliskuussa",
+  "ncPlayoffsTitle": "Nousu- ja putoamiskarsinnat",
+  "ncPlayoffsBoundary": "Liiga {upper} / liiga {lower}",
+  "ncPlayoffsNote": "Kaksi ottelua maaliskuussa: voittaja pelaa seuraavalla kaudella ylemmässä liigassa, häviäjä alemmassa."
 }

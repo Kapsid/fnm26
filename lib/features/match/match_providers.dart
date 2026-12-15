@@ -1049,6 +1049,8 @@ bool _isKnockout(String? round) {
     'NQF',
     'NSF',
     'NFINAL',
+    'NPOL1',
+    'NPOL2',
   };
   return knockouts.contains(round);
 }

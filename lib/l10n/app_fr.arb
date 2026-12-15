@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name} n'est plus suivi",
   "natzCappedBody": "{name} a joué pour {nation} et ne peut plus changer de sélection.",
   "natzScoutResultJoined": "Approche acceptée",
-  "natzScoutResultKept": "Approche refusée"
+  "natzScoutResultKept": "Approche refusée",
+  "newsNcPlayoffTitle": "Barrage Ligue {upper}/{lower}",
+  "newsNcPlayoffBody": "Un barrage aller-retour contre {opponent} en mars décide de la prochaine édition : le vainqueur jouera en Ligue {upper}, le perdant en Ligue {lower}.",
+  "newsNcPlayoffWonTitle": "Barrage gagné : Ligue {league}",
+  "newsNcPlayoffWonBody": "{opponent} battu sur deux matchs : la prochaine édition se joue en Ligue {league}.",
+  "newsNcPlayoffLostTitle": "Barrage perdu : Ligue {league}",
+  "newsNcPlayoffLostBody": "{opponent} a remporté la double confrontation : la prochaine édition se joue en Ligue {league}.",
+  "ncLegendPlayoff": "Barrage : un troisième contre un deuxième de la ligue inférieure, aller-retour en mars",
+  "ncPlayoffsTitle": "Barrages de promotion et relégation",
+  "ncPlayoffsBoundary": "Ligue {upper} / Ligue {lower}",
+  "ncPlayoffsNote": "Deux matchs en mars : le vainqueur joue la prochaine édition dans la ligue supérieure, le perdant dans l’inférieure."
 }

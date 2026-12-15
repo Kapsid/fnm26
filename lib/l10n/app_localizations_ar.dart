@@ -23581,4 +23581,50 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get natzScoutResultKept => 'رُفض العرض';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'ملحق الدوري $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'يحسم ملحق من مباراتين أمام $opponent في مارس مكان النسخة المقبلة: الفائز يلعب في الدوري $upper والخاسر في الدوري $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'الفوز في الملحق: الدوري $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return 'تم تجاوز $opponent في مباراتين: النسخة المقبلة في الدوري $league.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'الخسارة في الملحق: الدوري $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return 'فاز $opponent بالمواجهة: النسخة المقبلة في الدوري $league.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'الملحق: صاحب المركز الثالث ضد وصيف من الدوري الأدنى، ذهابًا وإيابًا في مارس';
+
+  @override
+  String get ncPlayoffsTitle => 'ملحق الصعود والهبوط';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'الدوري $upper / الدوري $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'مباراتان في مارس: الفائز يلعب النسخة المقبلة في الدوري الأعلى، والخاسر في الأدنى.';
 }

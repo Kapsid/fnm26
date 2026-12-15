@@ -23693,4 +23693,50 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get natzScoutResultKept => 'Ofertă respinsă';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Baraj Liga $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'Un baraj tur-retur cu $opponent în martie decide următoarea ediție: câștigătoarea joacă în Liga $upper, învinsa în Liga $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Baraj câștigat: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent învinsă în dubla manșă: următoarea ediție se joacă în Liga $league.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Baraj pierdut: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent a câștigat dubla manșă: următoarea ediție se joacă în Liga $league.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Baraj: o echipă de pe locul trei contra unei ocupante a locului doi din liga inferioară, tur-retur în martie';
+
+  @override
+  String get ncPlayoffsTitle => 'Baraje de promovare și retrogradare';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'Liga $upper / Liga $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'Două meciuri în martie: câștigătoarea joacă următoarea ediție în liga superioară, învinsa în cea inferioară.';
 }

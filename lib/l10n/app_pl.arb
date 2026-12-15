@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name} poza listą obserwowanych",
   "natzCappedBody": "{name} zagrał dla reprezentacji ({nation}) i nie może już jej zmienić.",
   "natzScoutResultJoined": "Oferta przyjęta",
-  "natzScoutResultKept": "Oferta odrzucona"
+  "natzScoutResultKept": "Oferta odrzucona",
+  "newsNcPlayoffTitle": "Baraż o Ligę {upper}/{lower}",
+  "newsNcPlayoffBody": "O tym, gdzie zagrasz w następnej edycji, zdecyduje dwumecz barażowy z {opponent} w marcu: zwycięzca zagra w Lidze {upper}, przegrany w Lidze {lower}.",
+  "newsNcPlayoffWonTitle": "Baraż wygrany: Liga {league}",
+  "newsNcPlayoffWonBody": "{opponent} pokonany w dwumeczu: następna edycja w Lidze {league}.",
+  "newsNcPlayoffLostTitle": "Baraż przegrany: Liga {league}",
+  "newsNcPlayoffLostBody": "{opponent} wygrał dwumecz: następna edycja w Lidze {league}.",
+  "ncLegendPlayoff": "Baraż: trzecia drużyna przeciw drugiej z niższej ligi, mecz i rewanż w marcu",
+  "ncPlayoffsTitle": "Baraże o awans i spadek",
+  "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
+  "ncPlayoffsNote": "Dwumecz w marcu: zwycięzca gra w następnej edycji w wyższej lidze, przegrany w niższej."
 }

@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name} rời danh sách theo dõi",
   "natzCappedBody": "{name} đã thi đấu cho {nation} và không thể đổi đội tuyển nữa.",
   "natzScoutResultJoined": "Đề nghị được chấp nhận",
-  "natzScoutResultKept": "Đề nghị bị từ chối"
+  "natzScoutResultKept": "Đề nghị bị từ chối",
+  "newsNcPlayoffTitle": "Play-off Hạng {upper}/{lower}",
+  "newsNcPlayoffBody": "Trận play-off hai lượt gặp {opponent} vào tháng Ba sẽ quyết định giải kế tiếp: đội thắng đá ở Hạng {upper}, đội thua ở Hạng {lower}.",
+  "newsNcPlayoffWonTitle": "Thắng play-off: Hạng {league}",
+  "newsNcPlayoffWonBody": "Vượt qua {opponent} sau hai lượt: giải kế tiếp đá ở Hạng {league}.",
+  "newsNcPlayoffLostTitle": "Thua play-off: Hạng {league}",
+  "newsNcPlayoffLostBody": "{opponent} thắng chung cuộc: giải kế tiếp đá ở Hạng {league}.",
+  "ncLegendPlayoff": "Play-off: đội hạng ba gặp đội nhì của hạng dưới, lượt đi và lượt về vào tháng Ba",
+  "ncPlayoffsTitle": "Play-off thăng/xuống hạng",
+  "ncPlayoffsBoundary": "Hạng {upper} / Hạng {lower}",
+  "ncPlayoffsNote": "Hai lượt vào tháng Ba: đội thắng đá giải kế tiếp ở hạng trên, đội thua ở hạng dưới."
 }

@@ -23223,4 +23223,50 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get natzScoutResultKept => 'پیشنهاد رد شد';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'پلی‌آف لیگ $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'یک پلی‌آف دو بازی مقابل $opponent در مارس جایگاه دورهٔ بعد را تعیین می‌کند: برنده در لیگ $upper و بازنده در لیگ $lower بازی می‌کند.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'پیروزی در پلی‌آف: لیگ $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent در دو بازی شکست خورد: دورهٔ بعد در لیگ $league برگزار می‌شود.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'شکست در پلی‌آف: لیگ $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent دیدار رفت و برگشت را برد: دورهٔ بعد در لیگ $league برگزار می‌شود.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'پلی‌آف: تیم سوم مقابل تیم دوم لیگ پایین‌تر، رفت و برگشت در مارس';
+
+  @override
+  String get ncPlayoffsTitle => 'پلی‌آف صعود و سقوط';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'لیگ $upper / لیگ $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'دو بازی در مارس: برنده دورهٔ بعد را در لیگ بالاتر و بازنده در لیگ پایین‌تر بازی می‌کند.';
 }

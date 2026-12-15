@@ -23278,4 +23278,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get natzScoutResultKept => 'Approach rejected';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'League $upper/$lower play-off';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'A two-legged play-off against $opponent in March decides where the next edition is played: the winner in League $upper, the loser in League $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Play-off won: League $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent beaten over two legs: the next edition is played in League $league.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Play-off lost: League $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent took the tie over two legs: the next edition is played in League $league.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Play-off: a third-placed side against a runner-up of the league below, home and away in March';
+
+  @override
+  String get ncPlayoffsTitle => 'Promotion/relegation play-offs';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'League $upper / League $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'Two legs in March: the winner plays in the higher league next edition, the loser in the lower one.';
 }

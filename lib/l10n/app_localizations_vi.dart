@@ -23090,4 +23090,50 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get natzScoutResultKept => 'Đề nghị bị từ chối';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Play-off Hạng $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'Trận play-off hai lượt gặp $opponent vào tháng Ba sẽ quyết định giải kế tiếp: đội thắng đá ở Hạng $upper, đội thua ở Hạng $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Thắng play-off: Hạng $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return 'Vượt qua $opponent sau hai lượt: giải kế tiếp đá ở Hạng $league.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Thua play-off: Hạng $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent thắng chung cuộc: giải kế tiếp đá ở Hạng $league.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Play-off: đội hạng ba gặp đội nhì của hạng dưới, lượt đi và lượt về vào tháng Ba';
+
+  @override
+  String get ncPlayoffsTitle => 'Play-off thăng/xuống hạng';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'Hạng $upper / Hạng $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'Hai lượt vào tháng Ba: đội thắng đá giải kế tiếp ở hạng trên, đội thua ở hạng dưới.';
 }

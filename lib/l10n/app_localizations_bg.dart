@@ -23324,4 +23324,50 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get natzScoutResultKept => 'Офертата е отхвърлена';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Бараж Лига $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'Бараж в два мача срещу $opponent през март решава следващото издание: победителят играе в Лига $upper, загубилият в Лига $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Спечелен бараж: Лига $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent победен в два мача: следващото издание се играе в Лига $league.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Загубен бараж: Лига $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent спечели двубоя: следващото издание се играе в Лига $league.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Бараж: трети срещу втори от по-долната лига, у дома и като гост през март';
+
+  @override
+  String get ncPlayoffsTitle => 'Баражи за влизане и изпадане';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'Лига $upper / Лига $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'Два мача през март: победителят играе следващото издание в по-горната лига, загубилият в по-долната.';
 }

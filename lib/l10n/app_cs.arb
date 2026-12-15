@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name} už není mezi sledovanými",
   "natzCappedBody": "{name} nastoupil za {nation} a už nemůže změnit reprezentaci.",
   "natzScoutResultJoined": "Nabídka přijata",
-  "natzScoutResultKept": "Nabídka odmítnuta"
+  "natzScoutResultKept": "Nabídka odmítnuta",
+  "newsNcPlayoffTitle": "Baráž o ligu {upper}/{lower}",
+  "newsNcPlayoffBody": "O tom, kde se hraje příští ročník, rozhodne v březnu dvouzápasová baráž proti týmu {opponent}: vítěz hraje ligu {upper}, poražený ligu {lower}.",
+  "newsNcPlayoffWonTitle": "Baráž vyhrána: liga {league}",
+  "newsNcPlayoffWonBody": "{opponent} poražen ve dvou zápasech: příští ročník se hraje v lize {league}.",
+  "newsNcPlayoffLostTitle": "Baráž prohrána: liga {league}",
+  "newsNcPlayoffLostBody": "{opponent} vyhrál dvojzápas: příští ročník se hraje v lize {league}.",
+  "ncLegendPlayoff": "Baráž: tým na třetím místě proti druhému z nižší ligy, doma a venku v březnu",
+  "ncPlayoffsTitle": "Baráž o postup a sestup",
+  "ncPlayoffsBoundary": "Liga {upper} / liga {lower}",
+  "ncPlayoffsNote": "Dva zápasy v březnu: vítěz hraje příští ročník ve vyšší lize, poražený v nižší."
 }

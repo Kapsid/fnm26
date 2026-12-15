@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name} नज़र की सूची से बाहर",
   "natzCappedBody": "{name} {nation} के लिए खेल चुका है और अब राष्ट्रीय टीम नहीं बदल सकता।",
   "natzScoutResultJoined": "पेशकश स्वीकार",
-  "natzScoutResultKept": "पेशकश अस्वीकार"
+  "natzScoutResultKept": "पेशकश अस्वीकार",
+  "newsNcPlayoffTitle": "लीग {upper}/{lower} प्ले-ऑफ",
+  "newsNcPlayoffBody": "मार्च में {opponent} के खिलाफ दो चरणों का प्ले-ऑफ अगले संस्करण का फैसला करेगा: विजेता लीग {upper} में, हारने वाला लीग {lower} में खेलेगा।",
+  "newsNcPlayoffWonTitle": "प्ले-ऑफ जीता: लीग {league}",
+  "newsNcPlayoffWonBody": "{opponent} को दो मैचों में हराया: अगला संस्करण लीग {league} में खेला जाएगा।",
+  "newsNcPlayoffLostTitle": "प्ले-ऑफ हारा: लीग {league}",
+  "newsNcPlayoffLostBody": "{opponent} ने मुकाबला जीता: अगला संस्करण लीग {league} में खेला जाएगा।",
+  "ncLegendPlayoff": "प्ले-ऑफ: तीसरे स्थान की टीम बनाम निचली लीग की दूसरे स्थान की टीम, मार्च में घरेलू और बाहरी मैच",
+  "ncPlayoffsTitle": "प्रमोशन/रेलीगेशन प्ले-ऑफ",
+  "ncPlayoffsBoundary": "लीग {upper} / लीग {lower}",
+  "ncPlayoffsNote": "मार्च में दो मैच: विजेता अगले संस्करण में ऊपरी लीग में, हारने वाला निचली लीग में खेलेगा।"
 }

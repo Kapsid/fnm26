@@ -23370,4 +23370,50 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get natzScoutResultKept => 'Η πρόταση απορρίφθηκε';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Μπαράζ Λίγκα $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'Ένα μπαράζ δύο αγώνων με $opponent τον Μάρτιο κρίνει την επόμενη διοργάνωση: ο νικητής παίζει στη Λίγκα $upper, ο ηττημένος στη Λίγκα $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Νίκη στο μπαράζ: Λίγκα $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent νικήθηκε σε δύο αγώνες: η επόμενη διοργάνωση παίζεται στη Λίγκα $league.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Ήττα στο μπαράζ: Λίγκα $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent κέρδισε τη διπλή αναμέτρηση: η επόμενη διοργάνωση παίζεται στη Λίγκα $league.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Μπαράζ: μια τρίτη ομάδα απέναντι σε μια δεύτερη της χαμηλότερης λίγκας, εντός και εκτός τον Μάρτιο';
+
+  @override
+  String get ncPlayoffsTitle => 'Μπαράζ ανόδου και υποβιβασμού';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'Λίγκα $upper / Λίγκα $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'Δύο αγώνες τον Μάρτιο: ο νικητής παίζει την επόμενη διοργάνωση στην ανώτερη λίγκα, ο ηττημένος στην κατώτερη.';
 }

@@ -21,6 +21,7 @@ import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
+import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
@@ -211,7 +212,9 @@ String _callUpLabel(AppLocalizations l, Fixture f) {
   return switch (f.round) {
     'GROUP' => l.hubCallUpWorldCup,
     'CGROUP' => l.hubCallUpFinals,
-    'NGROUP' => l.hubCallUpNationsCup,
+    'NGROUP' ||
+    NationsCup.playoffLeg1 ||
+    NationsCup.playoffLeg2 => l.hubCallUpNationsCup,
     EuroPlayoffs.semiRound ||
     EuroPlayoffs.finalRound ||
     EuroPlayoffs.legOneRound ||

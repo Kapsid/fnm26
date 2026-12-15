@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name} izleme listesinden çıktı",
   "natzCappedBody": "{name}, {nation} için oynadı ve artık milli takım değiştiremez.",
   "natzScoutResultJoined": "Teklif kabul edildi",
-  "natzScoutResultKept": "Teklif reddedildi"
+  "natzScoutResultKept": "Teklif reddedildi",
+  "newsNcPlayoffTitle": "Lig {upper}/{lower} play-off",
+  "newsNcPlayoffBody": "Mart ayında {opponent} ile oynanacak iki maçlık play-off bir sonraki turnuvayı belirler: kazanan Lig {upper} seviyesinde, kaybeden Lig {lower} seviyesinde oynar.",
+  "newsNcPlayoffWonTitle": "Play-off kazanıldı: Lig {league}",
+  "newsNcPlayoffWonBody": "{opponent} iki maçta geçildi: bir sonraki turnuva Lig {league} seviyesinde oynanacak.",
+  "newsNcPlayoffLostTitle": "Play-off kaybedildi: Lig {league}",
+  "newsNcPlayoffLostBody": "{opponent} eşleşmeyi kazandı: bir sonraki turnuva Lig {league} seviyesinde oynanacak.",
+  "ncLegendPlayoff": "Play-off: bir grup üçüncüsü alt ligin bir grup ikincisine karşı, martta iç saha ve deplasman",
+  "ncPlayoffsTitle": "Yükselme ve düşme play-offları",
+  "ncPlayoffsBoundary": "Lig {upper} / Lig {lower}",
+  "ncPlayoffsNote": "Martta iki maç: kazanan bir sonraki turnuvada üst ligde, kaybeden alt ligde oynar."
 }

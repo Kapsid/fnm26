@@ -23590,4 +23590,50 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get natzScoutResultKept => 'Пропозицію відхилено';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Стикові матчі: Ліга $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'Стикові матчі з командою $opponent у березні вирішать, де пройде наступний розіграш: переможець зіграє в Лізі $upper, той, хто програв, у Лізі $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Стикові виграно: Ліга $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent переграно за сумою двох матчів: наступний розіграш пройде в Лізі $league.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Стикові програно: Ліга $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent виграв за сумою двох матчів: наступний розіграш пройде в Лізі $league.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Стикові матчі: третя команда проти другої з нижчої ліги, вдома й у гостях у березні';
+
+  @override
+  String get ncPlayoffsTitle => 'Стикові матчі за підвищення та пониження';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'Ліга $upper / Ліга $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'Два матчі в березні: переможець грає наступний розіграш у вищій лізі, той, хто програв, у нижчій.';
 }

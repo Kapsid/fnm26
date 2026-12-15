@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "Wala na si {name} sa listahan",
   "natzCappedBody": "Naglaro na si {name} para sa {nation} at hindi na makakalipat ng pambansang koponan.",
   "natzScoutResultJoined": "Tinanggap ang alok",
-  "natzScoutResultKept": "Tinanggihan ang alok"
+  "natzScoutResultKept": "Tinanggihan ang alok",
+  "newsNcPlayoffTitle": "Play-off ng Liga {upper}/{lower}",
+  "newsNcPlayoffBody": "Isang dalawang-larong play-off laban sa {opponent} sa Marso ang magpapasya sa susunod na edisyon: ang panalo ay lalaro sa Liga {upper}, ang talo sa Liga {lower}.",
+  "newsNcPlayoffWonTitle": "Panalo sa play-off: Liga {league}",
+  "newsNcPlayoffWonBody": "Natalo ang {opponent} sa dalawang laro: sa Liga {league} lalaruin ang susunod na edisyon.",
+  "newsNcPlayoffLostTitle": "Talo sa play-off: Liga {league}",
+  "newsNcPlayoffLostBody": "Nanalo ang {opponent} sa tie: sa Liga {league} lalaruin ang susunod na edisyon.",
+  "ncLegendPlayoff": "Play-off: isang pangatlo laban sa isang pangalawa ng mas mababang liga, home at away sa Marso",
+  "ncPlayoffsTitle": "Mga play-off ng promotion/relegation",
+  "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
+  "ncPlayoffsNote": "Dalawang laro sa Marso: ang panalo ay lalaro sa mas mataas na liga sa susunod na edisyon, ang talo sa mas mababa."
 }

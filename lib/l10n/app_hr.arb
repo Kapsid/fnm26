@@ -5876,5 +5876,15 @@
   "natzCappedTitle": "{name} više nije na popisu praćenih",
   "natzCappedBody": "{name} je igrao za {nation} i više ne može promijeniti reprezentaciju.",
   "natzScoutResultJoined": "Ponuda prihvaćena",
-  "natzScoutResultKept": "Ponuda odbijena"
+  "natzScoutResultKept": "Ponuda odbijena",
+  "newsNcPlayoffTitle": "Doigravanje Liga {upper}/{lower}",
+  "newsNcPlayoffBody": "Doigravanje u dvije utakmice protiv {opponent} u ožujku odlučuje o sljedećem izdanju: pobjednik igra u Ligi {upper}, poraženi u Ligi {lower}.",
+  "newsNcPlayoffWonTitle": "Doigravanje dobiveno: Liga {league}",
+  "newsNcPlayoffWonBody": "{opponent} svladan u dvije utakmice: sljedeće izdanje igra se u Ligi {league}.",
+  "newsNcPlayoffLostTitle": "Doigravanje izgubljeno: Liga {league}",
+  "newsNcPlayoffLostBody": "{opponent} je dobio dvoboj: sljedeće izdanje igra se u Ligi {league}.",
+  "ncLegendPlayoff": "Doigravanje: trećeplasirani protiv drugoplasiranog iz niže lige, kod kuće i u gostima u ožujku",
+  "ncPlayoffsTitle": "Doigravanje za ulazak i ispadanje",
+  "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
+  "ncPlayoffsNote": "Dvije utakmice u ožujku: pobjednik sljedeće izdanje igra u višoj ligi, poraženi u nižoj."
 }
