@@ -23171,4 +23171,103 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Подредба по точки, после голова разлика, вкарани голове и победи.';
+
+  @override
+  String get natzScoutHubLabel => 'Доклад на скаута';
+
+  @override
+  String get natzScoutHubSub => 'Скаутът по натурализация има кандидати';
+
+  @override
+  String get natzScoutTitle => 'Скаут по натурализация';
+
+  @override
+  String get natzScoutIntro =>
+      'Играчи, открити от скаута, които могат да сменят националния отбор. Отправете оферта, продължете да наблюдавате или ги пуснете. Наблюдаваният играч остава в списъка, но ако играе за страната си, изчезва.';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'Доклад: година $year';
+  }
+
+  @override
+  String get natzScoutScouted => 'Открити';
+
+  @override
+  String get natzScoutWatchList => 'Наблюдавани';
+
+  @override
+  String get natzScoutNobody => 'Този път никой нов.';
+
+  @override
+  String get natzScoutNoWatch => 'Няма наблюдавани.';
+
+  @override
+  String get natzScoutBetween =>
+      'Скаутът докладва през 1-вата година на всеки цикъл и отново през 3-тата, ако отделът по натурализация е добре финансиран.';
+
+  @override
+  String get natzScoutPotential => 'Потенциал';
+
+  @override
+  String get natzScoutPeak => 'Връх';
+
+  @override
+  String get natzScoutNationRank => 'Ранг на страната';
+
+  @override
+  String get natzScoutChance => 'Шанс';
+
+  @override
+  String get natzScoutApproach => 'Оферта';
+
+  @override
+  String get natzScoutWatch => 'Наблюдавай';
+
+  @override
+  String get natzScoutDismiss => 'Откажи';
+
+  @override
+  String get natzScoutClose => 'Затвори доклада';
+
+  @override
+  String get natzScoutReportTitle => 'Доклад на скаута по натурализация';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'Играчи, открити от скаута, които могат да сменят националния отбор: $count. Отворете доклада от центъра.';
+  }
+
+  @override
+  String get natzScoutEmptyTitle => 'Скаут по натурализация: този път никой';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'Скаутът не откри никого, който си струва. По-голям бюджет за отдела по натурализация разширява търсенето.';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation задържа $name';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation отправи контраоферта и $name реши да остане.';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name отпада от наблюдаваните';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name игра за $nation и вече не може да смени националния отбор.';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'Офертата е приета';
+
+  @override
+  String get natzScoutResultKept => 'Офертата е отхвърлена';
 }

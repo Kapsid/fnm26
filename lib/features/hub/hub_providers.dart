@@ -64,6 +64,7 @@ import 'package:fnm/domain/services/competition/world_pedigree.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
 import 'package:fnm/domain/services/federation/naturalization_rules.dart';
+import 'package:fnm/domain/services/federation/naturalization_scout.dart';
 import 'package:fnm/domain/services/federation/naturalization_suitors.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/match/ai_counter.dart';
@@ -3211,7 +3212,7 @@ class SeasonService implements LiveMatchSeason {
   Future<void> _advance(int careerId) async {
     await _ensureRank(careerId);
     // A foreign talent may declare interest at any random point in the cycle.
-    await _rollNaturalizationIfDue(careerId);
+    await _openNaturalizationScoutIfDue(careerId);
     // And anybody who asked where he stood and was never answered may have
     // stopped waiting. Settled before the clock moves, so the squad the next
     // match is picked from is the squad that is actually available.

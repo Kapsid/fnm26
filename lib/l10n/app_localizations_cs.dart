@@ -23479,4 +23479,103 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Pořadí podle bodů, pak rozdílu skóre, vstřelených gólů a výher.';
+
+  @override
+  String get natzScoutHubLabel => 'Zpráva skauta';
+
+  @override
+  String get natzScoutHubSub => 'Skaut pro naturalizace má hráče k oslovení';
+
+  @override
+  String get natzScoutTitle => 'Skaut pro naturalizace';
+
+  @override
+  String get natzScoutIntro =>
+      'Hráči, které skaut našel a kteří by mohli změnit reprezentaci. Oslovte je, sledujte je dál, nebo je nechte být. Sledovaný hráč na seznamu zůstane, ale když nastoupí za svou zemi, je pryč.';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'Zpráva: rok $year';
+  }
+
+  @override
+  String get natzScoutScouted => 'Nalezení';
+
+  @override
+  String get natzScoutWatchList => 'Sledovaní';
+
+  @override
+  String get natzScoutNobody => 'Tentokrát nikdo nový.';
+
+  @override
+  String get natzScoutNoWatch => 'Nikoho nesledujete.';
+
+  @override
+  String get natzScoutBetween =>
+      'Skaut podává zprávu v 1. roce každého cyklu a ve 3. roce znovu, pokud je Oddělení naturalizace dobře financováno.';
+
+  @override
+  String get natzScoutPotential => 'Potenciál';
+
+  @override
+  String get natzScoutPeak => 'Vrchol';
+
+  @override
+  String get natzScoutNationRank => 'Pořadí země';
+
+  @override
+  String get natzScoutChance => 'Šance';
+
+  @override
+  String get natzScoutApproach => 'Oslovit';
+
+  @override
+  String get natzScoutWatch => 'Sledovat dál';
+
+  @override
+  String get natzScoutDismiss => 'Odmítnout';
+
+  @override
+  String get natzScoutClose => 'Zavřít zprávu';
+
+  @override
+  String get natzScoutReportTitle => 'Zpráva skauta pro naturalizace';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'Hráči, které skaut našel a kteří by mohli změnit reprezentaci: $count. Otevřete zprávu z přehledu.';
+  }
+
+  @override
+  String get natzScoutEmptyTitle => 'Skaut pro naturalizace: tentokrát nikdo';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'Skaut nenašel nikoho, koho by stálo za to oslovit. Větší rozpočet Oddělení naturalizace rozšíří jeho hledání.';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation si drží hráče $name';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation dala hráči $name protinabídku a on se rozhodl zůstat.';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name už není mezi sledovanými';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name nastoupil za $nation a už nemůže změnit reprezentaci.';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'Nabídka přijata';
+
+  @override
+  String get natzScoutResultKept => 'Nabídka odmítnuta';
 }

@@ -42,6 +42,7 @@ import 'package:fnm/features/federation/finances_screen.dart';
 import 'package:fnm/features/federation/host_bid_screen.dart';
 import 'package:fnm/features/federation/national_stadiums_screen.dart';
 import 'package:fnm/features/federation/naturalization_screen.dart';
+import 'package:fnm/features/federation/naturalization_scout_screen.dart';
 import 'package:fnm/features/federation/sponsor_screen.dart';
 import 'package:fnm/features/federation/stadiums2/stadium_attendance_screen.dart';
 import 'package:fnm/features/federation/stadiums2/stadium_detail_screen.dart';
@@ -354,6 +355,9 @@ abstract final class Routes {
   static const nationsCup = '/nations-cup';
   static const nationsCupDraw = '/nations-cup-draw';
   static const naturalization = '/naturalization';
+
+  /// The naturalisation scout's report and watch list. Expects `?careerId=`.
+  static const naturalizationScout = '/naturalization-scout';
 
   /// A bid to host the next cycle's championship. Expects
   /// `?careerId=&comp=` (`wc` or `cont`).
@@ -1122,6 +1126,17 @@ final routerProvider = Provider<GoRouter>((ref) {
             ) ??
             0;
         return NaturalizationScreen(careerId: id);
+      },
+    ),
+    GoRoute(
+      path: Routes.naturalizationScout,
+      builder: (context, state) {
+        final id =
+            int.tryParse(
+              state.uri.queryParameters['careerId'] ?? '',
+            ) ??
+            0;
+        return NaturalizationScoutScreen(careerId: id);
       },
     ),
     GoRoute(

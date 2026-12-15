@@ -3,17 +3,24 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/rng/seeded_rng.dart';
+import 'package:fnm/core/util/message_text.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/repositories/career_repository.dart';
+import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/federation/naturalization_scout.dart';
+import 'package:fnm/domain/services/federation/naturalization_suitors.dart';
 import 'package:fnm/domain/services/manager/stints.dart';
 import 'package:fnm/domain/services/player/international_retirement.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
+import 'package:fnm/domain/services/player/prospects.dart';
 import 'package:fnm/domain/services/player/selection_age_cap.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
+import 'package:fnm/l10n/app_localizations.dart';
 
 /// The pending naturalisation offer resolved for the decision screen: the
 /// candidate player (with their real name/attributes) and the nations either
@@ -240,3 +247,220 @@ final AutoDisposeFutureProviderFamily<int, int> naturalizedCountProvider =
       if (career == null) return 0;
       return (await naturalizationsHeldBy(repo, career)).length;
     });
+
+/// One name on the naturalisation scout's report, or on the watch list.
+typedef ScoutCandidate = ({
+  Player player,
+
+  /// The nation he plays for now.
+  Nation nation,
+
+  /// [nation]'s place on the world table (1 = strongest).
+  int nationPlace,
+
+  /// The chance his home federation counter-offers and keeps him (see
+  /// [NaturalizationScout.rejectionChance]).
+  double rejection,
+
+  /// The scout's read on his ceiling, 1 to 5; null once he is past
+  /// developing ([ScoutReport] shows "peak").
+  int? stars,
+});
+
+/// The naturalisation scout's screen: the open report's names, the watch
+/// list, and the nation they would join.
+typedef ScoutReport = ({
+  Nation home,
+  int homePlace,
+  List<ScoutCandidate> scouted,
+  List<ScoutCandidate> watching,
+
+  /// The report open now (1 or 3), or null between reports, when the watch
+  /// list can be read and pruned but nobody approached.
+  int? openWindow,
+});
+
+/// The age from which a candidate's ceiling is no longer shown: he is what
+/// he is.
+const int kScoutPeakAge = 26;
+
+/// The scout's report open now for [career] (1 or 3), or null: one opened
+/// this cycle, not yet closed, with somebody on it or on the watch list.
+Future<int?> openNaturalizationReport(
+  CompetitionRepository comp,
+  CareerRepository repo,
+  Career career,
+) async {
+  final cycle = career.cyclePointer;
+  int? window;
+  for (final w in const [1, 3]) {
+    if (await comp.hasWatchedDraw(
+          career.id,
+          cycle,
+          NaturalizationScout.openedKind(w),
+        ) &&
+        !await comp.hasWatchedDraw(
+          career.id,
+          cycle,
+          NaturalizationScout.closedKind(w),
+        )) {
+      window = w;
+    }
+  }
+  if (window == null) return null;
+  final rows = await repo.naturalizationOffers(career.id);
+  final anyone = rows.any(
+    (o) =>
+        o.status == NaturalizationScout.statusScouted ||
+        o.status == NaturalizationScout.statusWatching,
+  );
+  return anyone ? window : null;
+}
+
+final AutoDisposeFutureProviderFamily<ScoutReport?, int>
+naturalizationScoutProvider = FutureProvider.autoDispose
+    .family<ScoutReport?, int>((ref, careerId) async {
+      final careers = ref.watch(careerRepositoryProvider);
+      final career = await careers.byId(careerId);
+      if (career == null) return null;
+      final world = await ref
+          .watch(nationRepositoryProvider)
+          .forCareer(careerId);
+      final nations = {for (final n in world) n.id: n};
+      final home = nations[career.nationId];
+      if (home == null) return null;
+      final places = NaturalizationSuitors.positions(world);
+      final homePlace = places[home.id] ?? world.length;
+      final window = await openNaturalizationReport(
+        ref.watch(competitionRepositoryProvider),
+        careers,
+        career,
+      );
+      final players = ref.watch(playerRepositoryProvider);
+      final years = CareerService.agingYears(career);
+      final youthBonus = await ref.watch(
+        youthBonusByCycleProvider(careerId).future,
+      );
+      final scouted = <ScoutCandidate>[];
+      final watching = <ScoutCandidate>[];
+      for (final o in await careers.naturalizationOffers(careerId)) {
+        final isScouted = o.status == NaturalizationScout.statusScouted;
+        if (!isScouted && o.status != NaturalizationScout.statusWatching) {
+          continue;
+        }
+        final p = await players.byId(
+          o.playerId,
+          agingYears: years,
+          saveSeed: career.rngSeed,
+          careerId: careerId,
+          youthBonusByCycle: youthBonus,
+        );
+        final from = nations[o.sourceNationId];
+        if (p == null || from == null) continue;
+        final place = places[from.id] ?? world.length;
+        final c = (
+          player: p,
+          nation: from,
+          nationPlace: place,
+          rejection: NaturalizationScout.rejectionChance(
+            homePlace: homePlace,
+            sourcePlace: place,
+          ),
+          stars: p.age >= kScoutPeakAge
+              ? null
+              : Prospects.scoutedStars(p.id, age: p.age),
+        );
+        (isScouted ? scouted : watching).add(c);
+      }
+      int byRating(ScoutCandidate a, ScoutCandidate b) =>
+          b.player.overall.compareTo(a.player.overall);
+      return (
+        home: home,
+        homePlace: homePlace,
+        scouted: scouted..sort(byRating),
+        watching: watching..sort(byRating),
+        openWindow: window,
+      );
+    });
+
+/// What came of an approach: he joined, or his home federation kept him.
+enum ApproachResult { joined, kept }
+
+/// Approaches [c] for [career]'s nation: his home federation counter-offers
+/// with [ScoutCandidate.rejection] (rolled from the save's seed, so reloading
+/// does not change the answer). Joined, he is naturalised in the current
+/// cycle (a watched man's row moves to it, so he plays for the nation the
+/// manager has now); kept, he is off the list for good. Files a message
+/// either way.
+Future<ApproachResult> approachScoutCandidate({
+  required CareerRepository careers,
+  required CompetitionRepository comp,
+  required AppLocalizations l,
+  required Career career,
+  required Nation home,
+  required ScoutCandidate c,
+}) async {
+  final rng = SeededRng(
+    career.rngSeed ^ (c.player.id * 0x9E37) ^ (career.cyclePointer * 0x3C1),
+  );
+  final kept = rng.nextDouble() < c.rejection;
+  final year = career.inGameDate.year;
+  if (kept) {
+    await careers.setNaturalizationStatus(
+      career.id,
+      c.player.id,
+      NaturalizationScout.statusRefused,
+    );
+    await comp.addTextMessage(
+      l: l,
+      careerId: career.id,
+      dedupKey: 'natzrefused:${c.player.id}',
+      category: 'naturalize',
+      title: MsgText(MsgKey.natzRefusedTitle, [c.player.name, c.nation.name]),
+      body: MsgText(MsgKey.natzRefusedBody, [c.player.name, c.nation.name]),
+      year: year,
+    );
+    return ApproachResult.kept;
+  }
+  await careers.addNaturalizationOffer(
+    careerId: career.id,
+    playerId: c.player.id,
+    sourceNationId: c.nation.id,
+    cycle: career.cyclePointer,
+    status: 'accepted',
+  );
+  await comp.addTextMessage(
+    l: l,
+    careerId: career.id,
+    dedupKey: 'natzdone:${c.player.id}',
+    category: 'naturalize',
+    title: MsgText(MsgKey.federationNaturalisedTitle, [c.player.name]),
+    body: MsgText(MsgKey.federationNaturalisedBody, [
+      c.player.name,
+      home.name,
+    ]),
+    year: year,
+  );
+  return ApproachResult.joined;
+}
+
+/// Closes the open report: the names not answered go back to their
+/// federations; the watch list stays.
+Future<void> closeNaturalizationReport({
+  required CareerRepository careers,
+  required CompetitionRepository comp,
+  required Career career,
+}) async {
+  for (final o in await careers.naturalizationOffers(career.id)) {
+    if (o.status == NaturalizationScout.statusScouted) {
+      await careers.setNaturalizationStatus(career.id, o.playerId, 'declined');
+    }
+  }
+  for (final w in const [1, 3]) {
+    await comp.markDrawWatched(
+      career.id,
+      career.cyclePointer,
+      NaturalizationScout.closedKind(w),
+    );
+  }
+}

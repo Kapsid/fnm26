@@ -343,6 +343,7 @@ class DriftCareerRepository implements CareerRepository {
     required int playerId,
     required int sourceNationId,
     required int cycle,
+    String status = 'pending',
   }) async {
     await _db
         .into(_db.naturalizedPlayers)
@@ -352,7 +353,7 @@ class DriftCareerRepository implements CareerRepository {
             playerId: playerId,
             sourceNationId: sourceNationId,
             cycle: cycle,
-            status: 'pending',
+            status: status,
           ),
         );
   }

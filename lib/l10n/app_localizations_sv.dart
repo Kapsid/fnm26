@@ -23085,4 +23085,105 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Ordning efter poäng, sedan målskillnad, gjorda mål och vinster.';
+
+  @override
+  String get natzScoutHubLabel => 'Scoutrapport';
+
+  @override
+  String get natzScoutHubSub =>
+      'Din naturaliseringsscout har namn att kontakta';
+
+  @override
+  String get natzScoutTitle => 'Naturaliseringsscout';
+
+  @override
+  String get natzScoutIntro =>
+      'Spelare din scout har hittat som kan byta landslag. Kontakta en, fortsätt bevaka honom eller låt honom gå. En bevakad spelare stannar på listan, men spelar han för sitt land är han borta.';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'Rapport: år $year';
+  }
+
+  @override
+  String get natzScoutScouted => 'Hittade';
+
+  @override
+  String get natzScoutWatchList => 'Bevakas';
+
+  @override
+  String get natzScoutNobody => 'Ingen ny den här gången.';
+
+  @override
+  String get natzScoutNoWatch => 'Ingen bevakas.';
+
+  @override
+  String get natzScoutBetween =>
+      'Scouten rapporterar år 1 i varje cykel och igen år 3 om naturaliseringskontoret är välfinansierat.';
+
+  @override
+  String get natzScoutPotential => 'Potential';
+
+  @override
+  String get natzScoutPeak => 'Topp';
+
+  @override
+  String get natzScoutNationRank => 'Landsrank';
+
+  @override
+  String get natzScoutChance => 'Chans';
+
+  @override
+  String get natzScoutApproach => 'Kontakta';
+
+  @override
+  String get natzScoutWatch => 'Fortsätt bevaka';
+
+  @override
+  String get natzScoutDismiss => 'Avfärda';
+
+  @override
+  String get natzScoutClose => 'Stäng rapport';
+
+  @override
+  String get natzScoutReportTitle => 'Naturaliseringsscoutens rapport';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'Spelare din scout har hittat som kan byta landslag: $count. Öppna rapporten från översikten.';
+  }
+
+  @override
+  String get natzScoutEmptyTitle =>
+      'Naturaliseringsscout: ingen den här gången';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'Scouten hittade ingen värd att kontakta. En större budget för naturaliseringskontoret breddar sökandet.';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation behåller $name';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation gav $name ett motbud och han har bestämt sig för att stanna.';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name är inte längre bevakad';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name har spelat för $nation och kan inte längre byta landslag.';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'Erbjudandet accepterat';
+
+  @override
+  String get natzScoutResultKept => 'Erbjudandet avvisat';
 }

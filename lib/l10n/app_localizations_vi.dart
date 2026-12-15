@@ -22935,4 +22935,105 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Xếp theo điểm, rồi hiệu số, số bàn thắng và số trận thắng.';
+
+  @override
+  String get natzScoutHubLabel => 'Báo cáo tuyển trạch';
+
+  @override
+  String get natzScoutHubSub =>
+      'Tuyển trạch viên nhập tịch có cầu thủ để tiếp cận';
+
+  @override
+  String get natzScoutTitle => 'Tuyển trạch viên nhập tịch';
+
+  @override
+  String get natzScoutIntro =>
+      'Các cầu thủ tuyển trạch viên tìm được có thể đổi đội tuyển. Tiếp cận một người, tiếp tục theo dõi hoặc bỏ qua. Cầu thủ đang theo dõi vẫn ở trong danh sách, nhưng nếu thi đấu cho đất nước mình, anh ấy sẽ biến mất.';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'Báo cáo: năm $year';
+  }
+
+  @override
+  String get natzScoutScouted => 'Tìm được';
+
+  @override
+  String get natzScoutWatchList => 'Đang theo dõi';
+
+  @override
+  String get natzScoutNobody => 'Lần này không có ai mới.';
+
+  @override
+  String get natzScoutNoWatch => 'Không theo dõi ai.';
+
+  @override
+  String get natzScoutBetween =>
+      'Tuyển trạch viên báo cáo vào năm 1 của mỗi chu kỳ, và lại vào năm 3 nếu Văn phòng nhập tịch được đầu tư tốt.';
+
+  @override
+  String get natzScoutPotential => 'Tiềm năng';
+
+  @override
+  String get natzScoutPeak => 'Đỉnh cao';
+
+  @override
+  String get natzScoutNationRank => 'Hạng quốc gia';
+
+  @override
+  String get natzScoutChance => 'Cơ hội';
+
+  @override
+  String get natzScoutApproach => 'Tiếp cận';
+
+  @override
+  String get natzScoutWatch => 'Tiếp tục theo dõi';
+
+  @override
+  String get natzScoutDismiss => 'Bỏ qua';
+
+  @override
+  String get natzScoutClose => 'Đóng báo cáo';
+
+  @override
+  String get natzScoutReportTitle => 'Báo cáo của tuyển trạch viên nhập tịch';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'Các cầu thủ tuyển trạch viên tìm được có thể đổi đội tuyển: $count. Mở báo cáo từ trung tâm.';
+  }
+
+  @override
+  String get natzScoutEmptyTitle =>
+      'Tuyển trạch viên nhập tịch: lần này không có ai';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'Tuyển trạch viên không tìm được ai đáng tiếp cận. Ngân sách lớn hơn cho Văn phòng nhập tịch sẽ mở rộng tìm kiếm.';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation giữ chân $name';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation đã đưa ra đề nghị ngược và $name quyết định ở lại.';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name rời danh sách theo dõi';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name đã thi đấu cho $nation và không thể đổi đội tuyển nữa.';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'Đề nghị được chấp nhận';
+
+  @override
+  String get natzScoutResultKept => 'Đề nghị bị từ chối';
 }

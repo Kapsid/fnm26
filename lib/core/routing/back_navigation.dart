@@ -53,6 +53,7 @@ const Set<String> _stayPut = {
   Routes.roundResults,
   Routes.trainingCamp,
   Routes.naturalization,
+  Routes.naturalizationScout,
   Routes.hostDraw,
   Routes.intercontinentalPlayoff,
   Routes.finalsDraw,

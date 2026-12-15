@@ -757,6 +757,15 @@ extension SeasonRollover on SeasonService {
         'declined',
       );
     }
+    // The scout's names and the watch list were the old federation's too (a
+    // report still open has nobody left on it, so it no longer stops the
+    // hub: see `openNaturalizationReport`).
+    for (final o in await careers.naturalizationOffers(careerId)) {
+      if (o.status == NaturalizationScout.statusScouted ||
+          o.status == NaturalizationScout.statusWatching) {
+        await careers.setNaturalizationStatus(careerId, o.playerId, 'declined');
+      }
+    }
     _ref
       ..invalidate(pendingNaturalizationProvider(careerId))
       ..invalidate(naturalizedCountProvider(careerId));
@@ -802,9 +811,13 @@ extension SeasonRollover on SeasonService {
   /// man, and only from a side stronger than the manager's (see
   /// `NaturalizationSuitors.offerSources`).
   /// Rolls this cycle's naturalisation offer, weighted by the naturalisation
-  /// budget just allocated for it. Called from the budget-setup event, so the
-  /// investment is in place when the chance is computed (a strong naturalisation
-  /// spend should make an offer likely). No-op if it can't run.
+  /// budget allocated for it. No-op if it can't run.
+  ///
+  /// The old random offer: since 1.2.1 the game no longer calls it (the
+  /// naturalisation scout's report replaced it, see
+  /// [openNaturalizationScout]). Kept for the tests that pin the eligibility
+  /// rules it shares with the scout (sources, ceilings, caps).
+  @visibleForTesting
   Future<void> rollNaturalization(int careerId) async {
     final career = await _careers.byId(careerId);
     if (career == null) return;
@@ -816,24 +829,6 @@ extension SeasonRollover on SeasonService {
       career.inGameDate,
       nations,
     );
-  }
-
-  /// Rolls the cycle's naturalization interest at a seed-derived random point in
-  /// the cycle (not tied to setting the budget), once per cycle. An approach
-  /// from a foreign talent can then arrive at any time rather than always right
-  /// after the budget is confirmed.
-  Future<void> _rollNaturalizationIfDue(int careerId) async {
-    final career = await _careers.byId(careerId);
-    if (career == null) return;
-    final cycle = career.cyclePointer;
-    if (await _comp.hasWatchedDraw(careerId, cycle, 'natzrolled')) return;
-    // A seed-derived due date between ~three and one years before the World Cup.
-    final wcYear = CareerService.worldCupYear(cycle);
-    final rng = SeededRng(career.rngSeed ^ (cycle * 0x2717) ^ 0x9A72CE);
-    final due = DateTime(wcYear - 1 - rng.nextInt(3), 1 + rng.nextInt(12));
-    if (career.inGameDate.isBefore(due)) return; // not time yet
-    await _comp.markDrawWatched(careerId, cycle, 'natzrolled');
-    await rollNaturalization(careerId);
   }
 
   Future<void> _maybeGenerateNaturalizationOffer(
@@ -997,6 +992,237 @@ extension SeasonRollover on SeasonService {
         year: SeasonService.finalsYear(nextCycle),
       );
       break;
+    }
+  }
+
+  /// Opens the naturalisation scout's report when one is due (see
+  /// [NaturalizationScout]): February of the cycle's first year, and of its
+  /// third for a federation that invests enough. Before that, the watch list
+  /// is settled: a watched man who has since played himself out of
+  /// eligibility leaves it, with a message.
+  Future<void> _openNaturalizationScoutIfDue(int careerId) async {
+    final career = await _careers.byId(careerId);
+    if (career == null) return;
+    await settleNaturalizationWatchList(careerId);
+    final cycle = career.cyclePointer;
+    final firstYear = CareerService.worldCupYear(cycle) - 3;
+    for (final window in const [1, 3]) {
+      final opens = DateTime(
+        firstYear + window - 1,
+        NaturalizationScout.openMonth,
+      );
+      if (career.inGameDate.isBefore(opens)) return;
+      final kind = NaturalizationScout.openedKind(window);
+      if (await _comp.hasWatchedDraw(careerId, cycle, kind)) continue;
+      await _comp.markDrawWatched(careerId, cycle, kind);
+      await openNaturalizationScout(careerId, window: window);
+    }
+  }
+
+  /// The scout's report for [window] (1 or 3) of the current cycle: rolls
+  /// how many names he brings from the cycle's spend and the building (see
+  /// [NaturalizationScout.scoutScore]), lists them, and files a message. A
+  /// year-3 report only opens for a federation that earned it
+  /// ([NaturalizationScout.opensSecondWindow]); a report with nobody new and
+  /// nobody watched closes at once.
+  Future<void> openNaturalizationScout(
+    int careerId, {
+    required int window,
+  }) async {
+    final career = await _careers.byId(careerId);
+    if (career == null) return;
+    final cycle = career.cyclePointer;
+    final invest = await _careers.investment(careerId, cycle);
+    final buildingLevel = FederationBuildings.levelBefore({
+      for (final e in (await _careers.investments(careerId)).entries)
+        e.key: e.value.naturalization,
+    }, cycle);
+    final closed = NaturalizationScout.closedKind(window);
+    if (window == 3 &&
+        !NaturalizationScout.opensSecondWindow(
+          invest.naturalization,
+          buildingLevel,
+        )) {
+      await _comp.markDrawWatched(careerId, cycle, closed);
+      return;
+    }
+    final nations = await _nationsById(careerId);
+    final home = nations[career.nationId];
+    if (home == null) return;
+    final score = NaturalizationScout.scoutScore(
+      invest.naturalization,
+      buildingLevel,
+    );
+    final rng = SeededRng(
+      career.rngSeed ^ (cycle * 0x4E17) ^ (window * 0x51ED) ^ 0x5C0E7,
+    );
+    final count = NaturalizationScout.rollCount(score, rng);
+    final offers = await _careers.naturalizationOffers(careerId);
+    final picked = count == 0
+        ? const <Player>[]
+        : await _scoutCandidates(
+            career,
+            home,
+            nations,
+            count: count,
+            score: score,
+            buildingLevel: buildingLevel,
+            taken: {for (final o in offers) o.playerId},
+            rng: rng,
+          );
+    for (final p in picked) {
+      await _careers.addNaturalizationOffer(
+        careerId: careerId,
+        playerId: p.id,
+        sourceNationId: p.nationId,
+        cycle: cycle,
+        status: NaturalizationScout.statusScouted,
+      );
+    }
+    final watching = offers.any(
+      (o) => o.status == NaturalizationScout.statusWatching,
+    );
+    final year = career.inGameDate.year;
+    if (picked.isEmpty) {
+      await _comp.addTextMessage(
+        l: _l,
+        careerId: careerId,
+        dedupKey: 'natzscout:$cycle:$window',
+        category: 'naturalize',
+        title: const MsgText(MsgKey.natzScoutEmptyTitle),
+        body: const MsgText(MsgKey.natzScoutEmptyBody),
+        year: year,
+      );
+      // Nothing to decide unless someone is on the watch list.
+      if (!watching) await _comp.markDrawWatched(careerId, cycle, closed);
+      return;
+    }
+    await _comp.addTextMessage(
+      l: _l,
+      careerId: careerId,
+      dedupKey: 'natzscout:$cycle:$window',
+      category: 'naturalize',
+      title: const MsgText(MsgKey.natzScoutReportTitle),
+      body: MsgText(MsgKey.natzScoutReportBody, [picked.length]),
+      year: year,
+    );
+  }
+
+  /// [count] distinct eligible players for the scout, from the nations
+  /// [NaturalizationSuitors.scoutSources] names: of an age and rating the
+  /// naturalisation rules allow (see [naturalizationCeiling], lifted by the
+  /// building), capped no more than [kMaxCapsToSwitch] times, never one in
+  /// [taken]. Each slot keeps the best of [NaturalizationScout.qualityDraws]
+  /// draws, so a better-equipped scout finds better men; now and then (more
+  /// often with a better score) a young star from a top side.
+  Future<List<Player>> _scoutCandidates(
+    Career career,
+    Nation home,
+    Map<int, Nation> nations, {
+    required int count,
+    required double score,
+    required int buildingLevel,
+    required Set<int> taken,
+    required SeededRng rng,
+  }) async {
+    final sources = NaturalizationSuitors.scoutSources(
+      home,
+      nations.values.toList(),
+    );
+    if (sources.isEmpty) return const [];
+    final playerRepo = _ref.read(playerRepositoryProvider);
+    final ceilingBonus = FederationFinance.naturalizationCeilingBonus(
+      buildingLevel,
+    );
+    final years = CareerService.agingYears(career);
+    final pool = <Player>[];
+    final seen = <int>{};
+    for (var i = 0; i < 10 && pool.length < 30; i++) {
+      final n = NaturalizationSuitors.pick(sources, rng)!;
+      if (!seen.add(n.id)) continue;
+      for (final p in await playerRepo.byNation(
+        n.id,
+        agingYears: years,
+        saveSeed: career.rngSeed,
+        careerId: career.id,
+      )) {
+        final ceiling = naturalizationCeiling(p.age);
+        if (ceiling == null ||
+            p.overall < 62 ||
+            p.overall > ceiling + ceilingBonus ||
+            taken.contains(p.id) ||
+            PlayerLifecycle.hasRetiredAt(p.id, p.age, years)) {
+          continue;
+        }
+        if (!canSwitchAllegiance(
+          await _comp.capsFor(career.id, n.id, p.id),
+        )) {
+          continue;
+        }
+        pool.add(p);
+      }
+    }
+    final out = <Player>[];
+    final draws = NaturalizationScout.qualityDraws(score);
+    for (var slot = 0; slot < count && pool.isNotEmpty; slot++) {
+      Player? best;
+      for (var d = 0; d < draws; d++) {
+        final c = pool[rng.nextInt(pool.length)];
+        if (best == null || c.overall > best.overall) best = c;
+      }
+      out.add(best!);
+      pool.removeWhere((p) => p.id == best!.id);
+    }
+    return out;
+  }
+
+  /// Drops from the watch list every watched man who can no longer switch:
+  /// capped more than [kMaxCapsToSwitch] times for his country, or retired.
+  /// Each leaves with a message.
+  Future<void> settleNaturalizationWatchList(int careerId) async {
+    final career = await _careers.byId(careerId);
+    if (career == null) return;
+    final watched = [
+      for (final o in await _careers.naturalizationOffers(career.id))
+        if (o.status == NaturalizationScout.statusWatching) o,
+    ];
+    if (watched.isEmpty) return;
+    final nations = await _nationsById(career.id);
+    final years = CareerService.agingYears(career);
+    final players = _ref.read(playerRepositoryProvider);
+    for (final o in watched) {
+      final p = await players.byId(
+        o.playerId,
+        agingYears: years,
+        saveSeed: career.rngSeed,
+        careerId: career.id,
+      );
+      final gone =
+          p == null ||
+          PlayerLifecycle.hasRetiredAt(p.id, p.age, years) ||
+          !canSwitchAllegiance(
+            await _comp.capsFor(career.id, o.sourceNationId, o.playerId),
+          );
+      if (!gone) continue;
+      await _careers.setNaturalizationStatus(
+        career.id,
+        o.playerId,
+        NaturalizationScout.statusCapped,
+      );
+      if (p == null) continue;
+      await _comp.addTextMessage(
+        l: _l,
+        careerId: career.id,
+        dedupKey: 'natzcapped:${o.playerId}',
+        category: 'naturalize',
+        title: MsgText(MsgKey.natzCappedTitle, [p.name]),
+        body: MsgText(MsgKey.natzCappedBody, [
+          p.name,
+          nations[o.sourceNationId]?.name ??
+              const MsgText(MsgKey.newsTheirNation),
+        ]),
+        year: career.inGameDate.year,
+      );
     }
   }
 }

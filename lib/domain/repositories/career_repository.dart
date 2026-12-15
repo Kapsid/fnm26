@@ -176,7 +176,9 @@ abstract interface class CareerRepository {
   /// Commits [investment] for [cycle] (overwrites any existing allocation).
   Future<void> setInvestment(int careerId, int cycle, FederationInvestment i);
 
-  /// Records a foreign player's pending offer to switch allegiance. The
+  /// Records a naturalisation row for a foreign player, as [status]
+  /// ('pending' for an old build's offer; the scout's statuses, see
+  /// `NaturalizationScout`). Overwrites the row a player already has. The
   /// [playerId] resolves the player's live attributes/name; [sourceNationId]
   /// is the nation they came from.
   Future<void> addNaturalizationOffer({
@@ -184,6 +186,7 @@ abstract interface class CareerRepository {
     required int playerId,
     required int sourceNationId,
     required int cycle,
+    String status = 'pending',
   });
 
   /// The pending naturalisation offer awaiting a decision, or null if none.

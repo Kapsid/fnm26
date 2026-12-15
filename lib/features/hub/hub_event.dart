@@ -90,6 +90,9 @@ enum HubEventKind {
   /// A foreign player's offer to naturalise, awaiting accept/decline.
   naturalization,
 
+  /// The naturalisation scout's report: names to approach, watch or let go.
+  naturalizationScout,
+
   /// A prompt to arrange friendlies in the gap before the next block.
   friendlies,
 
@@ -492,6 +495,24 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
       icon: Icons.how_to_reg_rounded,
       route: '${Routes.naturalization}?careerId=$careerId',
       subtitle: l.hubEventNaturalizationSub,
+    );
+  }
+
+  // 1b'. The naturalisation scout's report is open (year 1 of the cycle, and
+  //      year 3 for a federation that invests): the manager approaches,
+  //      watches or lets go of each name, then closes it.
+  if (await openNaturalizationReport(
+        comp,
+        ref.watch(careerRepositoryProvider),
+        hub.career,
+      ) !=
+      null) {
+    return HubEvent(
+      kind: HubEventKind.naturalizationScout,
+      label: l.natzScoutHubLabel,
+      icon: Icons.travel_explore_rounded,
+      route: '${Routes.naturalizationScout}?careerId=$careerId',
+      subtitle: l.natzScoutHubSub,
     );
   }
 

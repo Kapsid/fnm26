@@ -23132,4 +23132,104 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Inayos ayon sa puntos, saka goal difference, golong naiskor at panalo.';
+
+  @override
+  String get natzScoutHubLabel => 'Ulat ng scout';
+
+  @override
+  String get natzScoutHubSub =>
+      'May mga pangalan ang naturalization scout mo na puwedeng lapitan';
+
+  @override
+  String get natzScoutTitle => 'Naturalization scout';
+
+  @override
+  String get natzScoutIntro =>
+      'Mga manlalarong nakita ng scout na puwedeng lumipat ng pambansang koponan. Lapitan ang isa, patuloy siyang bantayan, o pakawalan. Nananatili sa listahan ang binabantayan, pero kapag naglaro siya para sa bansa niya, mawawala siya.';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'Ulat: taon $year';
+  }
+
+  @override
+  String get natzScoutScouted => 'Natagpuan';
+
+  @override
+  String get natzScoutWatchList => 'Binabantayan';
+
+  @override
+  String get natzScoutNobody => 'Walang bago ngayon.';
+
+  @override
+  String get natzScoutNoWatch => 'Walang binabantayan.';
+
+  @override
+  String get natzScoutBetween =>
+      'Nag-uulat ang scout sa taon 1 ng bawat cycle, at muli sa taon 3 kung maayos ang pondo ng Naturalization Office.';
+
+  @override
+  String get natzScoutPotential => 'Potensyal';
+
+  @override
+  String get natzScoutPeak => 'Rurok';
+
+  @override
+  String get natzScoutNationRank => 'Ranggo ng bansa';
+
+  @override
+  String get natzScoutChance => 'Tsansa';
+
+  @override
+  String get natzScoutApproach => 'Lapitan';
+
+  @override
+  String get natzScoutWatch => 'Patuloy na bantayan';
+
+  @override
+  String get natzScoutDismiss => 'Itapon';
+
+  @override
+  String get natzScoutClose => 'Isara ang ulat';
+
+  @override
+  String get natzScoutReportTitle => 'Ulat ng naturalization scout';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'Mga manlalarong nakita ng scout na puwedeng lumipat ng pambansang koponan: $count. Buksan ang ulat mula sa hub.';
+  }
+
+  @override
+  String get natzScoutEmptyTitle => 'Naturalization scout: wala ngayon';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'Walang nakitang sulit lapitan ang scout. Mas malaking badyet para sa Naturalization Office ang magpapalawak ng paghahanap.';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return 'Hawak pa rin ng $nation si $name';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return 'Nagbigay ang $nation ng counter-offer kay $name at nagpasya siyang manatili.';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return 'Wala na si $name sa listahan';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return 'Naglaro na si $name para sa $nation at hindi na makakalipat ng pambansang koponan.';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'Tinanggap ang alok';
+
+  @override
+  String get natzScoutResultKept => 'Tinanggihan ang alok';
 }

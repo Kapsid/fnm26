@@ -7,6 +7,8 @@ import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/services/federation/naturalization_scout.dart';
+import 'package:fnm/features/federation/naturalization_providers.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/seed/dormant_seed.dart';
 import 'package:fnm/data/seed/seed_source.dart';
@@ -480,6 +482,27 @@ class StoryDriver {
           careerId,
           link!.playerId,
           labEngaged ? 'accepted' : 'declined',
+        );
+      case HubEventKind.naturalizationScout:
+        // The scout's report: an engaged manager takes every name on it,
+        // anyone else lets them go; closing settles the rest.
+        final repo = c.read(careerRepositoryProvider);
+        final career = (await repo.byId(careerId))!;
+        if (labEngaged) {
+          for (final o in await repo.naturalizationOffers(careerId)) {
+            if (o.status == NaturalizationScout.statusScouted) {
+              await repo.setNaturalizationStatus(
+                careerId,
+                o.playerId,
+                'accepted',
+              );
+            }
+          }
+        }
+        await closeNaturalizationReport(
+          careers: repo,
+          comp: c.read(competitionRepositoryProvider),
+          career: career,
         );
       case HubEventKind.friendlies:
         await _friendlies();

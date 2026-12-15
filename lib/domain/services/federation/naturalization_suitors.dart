@@ -100,6 +100,29 @@ abstract final class NaturalizationSuitors {
     ];
   }
 
+  /// The nations the naturalisation scout may find a player in for [home]:
+  /// every side [offerSources] names, with its weight, plus the weaker sides
+  /// that are not [isOut], at a lower weight (a man from a smaller nation
+  /// is easier to bring over, but there are fewer worth the trip).
+  static List<({Nation nation, double weight})> scoutSources(
+    Nation home,
+    List<Nation> world,
+  ) {
+    final above = offerSources(home, world);
+    final listed = {for (final e in above) e.nation.id};
+    final pos = positions(world);
+    final mine = pos[home.id] ?? world.length;
+    return [
+      ...above,
+      for (final n in world)
+        if (n.id != home.id &&
+            !listed.contains(n.id) &&
+            !isOut(n, pos, world.length) &&
+            pos[n.id]! > mine)
+          (nation: n, weight: 0.6),
+    ];
+  }
+
   static double _offerWeight(int p, int home) {
     if (p < home) {
       final gap = (home - p).clamp(1, 40);

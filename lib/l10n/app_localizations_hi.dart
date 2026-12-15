@@ -22988,4 +22988,104 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'क्रम अंकों से, फिर गोल अंतर, किए गए गोल और जीत से।';
+
+  @override
+  String get natzScoutHubLabel => 'स्काउट रिपोर्ट';
+
+  @override
+  String get natzScoutHubSub =>
+      'आपके नागरिकता स्काउट के पास संपर्क के लिए नाम हैं';
+
+  @override
+  String get natzScoutTitle => 'नागरिकता स्काउट';
+
+  @override
+  String get natzScoutIntro =>
+      'स्काउट को मिले खिलाड़ी जो राष्ट्रीय टीम बदल सकते हैं। किसी से संपर्क करें, उस पर नज़र रखें या उसे जाने दें। नज़र में रखा खिलाड़ी सूची में रहता है, पर अगर वह अपने देश के लिए खेले तो चला जाता है।';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'रिपोर्ट: वर्ष $year';
+  }
+
+  @override
+  String get natzScoutScouted => 'मिले खिलाड़ी';
+
+  @override
+  String get natzScoutWatchList => 'नज़र में';
+
+  @override
+  String get natzScoutNobody => 'इस बार कोई नया नहीं।';
+
+  @override
+  String get natzScoutNoWatch => 'नज़र में कोई नहीं।';
+
+  @override
+  String get natzScoutBetween =>
+      'स्काउट हर चक्र के पहले वर्ष रिपोर्ट देता है, और नागरिकता कार्यालय को अच्छा बजट मिले तो तीसरे वर्ष फिर से।';
+
+  @override
+  String get natzScoutPotential => 'क्षमता';
+
+  @override
+  String get natzScoutPeak => 'शिखर';
+
+  @override
+  String get natzScoutNationRank => 'देश रैंक';
+
+  @override
+  String get natzScoutChance => 'संभावना';
+
+  @override
+  String get natzScoutApproach => 'संपर्क करें';
+
+  @override
+  String get natzScoutWatch => 'नज़र रखें';
+
+  @override
+  String get natzScoutDismiss => 'हटाएँ';
+
+  @override
+  String get natzScoutClose => 'रिपोर्ट बंद करें';
+
+  @override
+  String get natzScoutReportTitle => 'नागरिकता स्काउट रिपोर्ट';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'स्काउट को मिले खिलाड़ी जो राष्ट्रीय टीम बदल सकते हैं: $count। हब से रिपोर्ट खोलें।';
+  }
+
+  @override
+  String get natzScoutEmptyTitle => 'नागरिकता स्काउट: इस बार कोई नहीं';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'स्काउट को संपर्क लायक कोई नहीं मिला। नागरिकता कार्यालय का बड़ा बजट उसकी खोज बढ़ाता है।';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation ने $name को रोक लिया';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation ने $name को जवाबी पेशकश दी और उसने रुकने का फ़ैसला किया।';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name नज़र की सूची से बाहर';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name $nation के लिए खेल चुका है और अब राष्ट्रीय टीम नहीं बदल सकता।';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'पेशकश स्वीकार';
+
+  @override
+  String get natzScoutResultKept => 'पेशकश अस्वीकार';
 }

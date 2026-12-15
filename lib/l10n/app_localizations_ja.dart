@@ -22286,4 +22286,103 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get euro28RunnersUpOrder => '勝点、得失点差、総得点、勝利数の順で順位を決定。';
+
+  @override
+  String get natzScoutHubLabel => 'スカウト報告';
+
+  @override
+  String get natzScoutHubSub => '帰化スカウトから打診できる選手の報告があります';
+
+  @override
+  String get natzScoutTitle => '帰化スカウト';
+
+  @override
+  String get natzScoutIntro =>
+      'スカウトが見つけた、代表を変更できる選手です。打診する、注視を続ける、見送るから選べます。注視中の選手はリストに残りますが、母国代表でプレーすると外れます。';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return '報告: $year年目';
+  }
+
+  @override
+  String get natzScoutScouted => '発見';
+
+  @override
+  String get natzScoutWatchList => '注視リスト';
+
+  @override
+  String get natzScoutNobody => '今回は新しい選手はいません。';
+
+  @override
+  String get natzScoutNoWatch => '注視中の選手はいません。';
+
+  @override
+  String get natzScoutBetween =>
+      'スカウトは各サイクルの1年目に報告し、帰化オフィスへの投資が十分なら3年目にも報告します。';
+
+  @override
+  String get natzScoutPotential => 'ポテンシャル';
+
+  @override
+  String get natzScoutPeak => '全盛期';
+
+  @override
+  String get natzScoutNationRank => '国の順位';
+
+  @override
+  String get natzScoutChance => '確率';
+
+  @override
+  String get natzScoutApproach => '打診する';
+
+  @override
+  String get natzScoutWatch => '注視を続ける';
+
+  @override
+  String get natzScoutDismiss => '見送る';
+
+  @override
+  String get natzScoutClose => '報告を閉じる';
+
+  @override
+  String get natzScoutReportTitle => '帰化スカウトの報告';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'スカウトが見つけた、代表を変更できる選手: $count人。ハブから報告を開いてください。';
+  }
+
+  @override
+  String get natzScoutEmptyTitle => '帰化スカウト: 今回は該当なし';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'スカウトは打診する価値のある選手を見つけられませんでした。帰化オフィスの予算を増やすと探索の幅が広がります。';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nationが$nameを引き留め';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nationが$nameに対抗オファーを出し、彼は残留を決めました。';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$nameが注視リストから外れました';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$nameは$nation代表でプレーしたため、代表を変更できなくなりました。';
+  }
+
+  @override
+  String get natzScoutResultJoined => '打診が受け入れられました';
+
+  @override
+  String get natzScoutResultKept => '打診は断られました';
 }

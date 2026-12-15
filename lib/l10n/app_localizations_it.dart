@@ -23202,4 +23202,106 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Ordine per punti, poi differenza reti, gol segnati e vittorie.';
+
+  @override
+  String get natzScoutHubLabel => 'Rapporto dell\'osservatore';
+
+  @override
+  String get natzScoutHubSub =>
+      'Il tuo osservatore per le naturalizzazioni ha nomi da contattare';
+
+  @override
+  String get natzScoutTitle => 'Osservatore naturalizzazioni';
+
+  @override
+  String get natzScoutIntro =>
+      'Giocatori trovati dal tuo osservatore che potrebbero cambiare nazionale. Contattane uno, continua a seguirlo o lascialo andare. Un giocatore seguito resta in lista, ma se gioca per il suo paese sparisce.';
+
+  @override
+  String natzScoutReportLabel(int year) {
+    return 'Rapporto: anno $year';
+  }
+
+  @override
+  String get natzScoutScouted => 'Segnalati';
+
+  @override
+  String get natzScoutWatchList => 'Osservati';
+
+  @override
+  String get natzScoutNobody => 'Nessuno di nuovo questa volta.';
+
+  @override
+  String get natzScoutNoWatch => 'Nessuno sotto osservazione.';
+
+  @override
+  String get natzScoutBetween =>
+      'L\'osservatore riferisce nell\'anno 1 di ogni ciclo e di nuovo nell\'anno 3 se l\'Ufficio naturalizzazioni è ben finanziato.';
+
+  @override
+  String get natzScoutPotential => 'Potenziale';
+
+  @override
+  String get natzScoutPeak => 'Apice';
+
+  @override
+  String get natzScoutNationRank => 'Rank nazione';
+
+  @override
+  String get natzScoutChance => 'Probabilità';
+
+  @override
+  String get natzScoutApproach => 'Contatta';
+
+  @override
+  String get natzScoutWatch => 'Continua a seguire';
+
+  @override
+  String get natzScoutDismiss => 'Scarta';
+
+  @override
+  String get natzScoutClose => 'Chiudi rapporto';
+
+  @override
+  String get natzScoutReportTitle =>
+      'Rapporto dell\'osservatore naturalizzazioni';
+
+  @override
+  String natzScoutReportBody(int count) {
+    return 'Giocatori trovati dal tuo osservatore che potrebbero cambiare nazionale: $count. Apri il rapporto dalla plancia.';
+  }
+
+  @override
+  String get natzScoutEmptyTitle =>
+      'Osservatore naturalizzazioni: nessuno questa volta';
+
+  @override
+  String get natzScoutEmptyBody =>
+      'L\'osservatore non ha trovato nessuno che valga la pena. Un budget maggiore per l\'Ufficio naturalizzazioni amplia la ricerca.';
+
+  @override
+  String natzRefusedTitle(String name, String nation) {
+    return '$nation trattiene $name';
+  }
+
+  @override
+  String natzRefusedBody(String name, String nation) {
+    return '$nation ha fatto una controfferta a $name, che ha deciso di restare.';
+  }
+
+  @override
+  String natzCappedTitle(String name) {
+    return '$name esce dalla lista degli osservati';
+  }
+
+  @override
+  String natzCappedBody(String name, String nation) {
+    return '$name ha giocato per $nation e non può più cambiare nazionale.';
+  }
+
+  @override
+  String get natzScoutResultJoined => 'Proposta accettata';
+
+  @override
+  String get natzScoutResultKept => 'Proposta respinta';
 }

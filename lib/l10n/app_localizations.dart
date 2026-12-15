@@ -35307,6 +35307,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ranked on points, then goal difference, goals scored and wins.'**
   String get euro28RunnersUpOrder;
+
+  /// Hub event button: the naturalisation scout's report is open.
+  ///
+  /// In en, this message translates to:
+  /// **'Scout report'**
+  String get natzScoutHubLabel;
+
+  /// Hub event subtitle for the naturalisation scout's report.
+  ///
+  /// In en, this message translates to:
+  /// **'Your naturalisation scout has names to approach'**
+  String get natzScoutHubSub;
+
+  /// Title of the naturalisation scout screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Naturalisation scout'**
+  String get natzScoutTitle;
+
+  /// Intro text on the naturalisation scout screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Players your scout found who could switch allegiance. Approach one, keep watching him or let him go. A watched player stays on the list, but if he plays for his country he is gone.'**
+  String get natzScoutIntro;
+
+  /// Small label: which report this is (year 1 or 3 of the four-year cycle).
+  ///
+  /// In en, this message translates to:
+  /// **'Report: year {year}'**
+  String natzScoutReportLabel(int year);
+
+  /// Section label: players the scout found in this report.
+  ///
+  /// In en, this message translates to:
+  /// **'Scouted'**
+  String get natzScoutScouted;
+
+  /// Section label: players the manager keeps watching from earlier reports.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch list'**
+  String get natzScoutWatchList;
+
+  /// Empty state: the scout found nobody new in this report.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody new this time.'**
+  String get natzScoutNobody;
+
+  /// Empty state: nobody on the watch list.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody on the watch list.'**
+  String get natzScoutNoWatch;
+
+  /// Shown when no report is open: when the scout reports.
+  ///
+  /// In en, this message translates to:
+  /// **'The scout reports in year 1 of each cycle, and again in year 3 when the Naturalisation Office is well funded.'**
+  String get natzScoutBetween;
+
+  /// Short stat label: the scout's read on the player's ceiling.
+  ///
+  /// In en, this message translates to:
+  /// **'Potential'**
+  String get natzScoutPotential;
+
+  /// Stat value: the player is past developing.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak'**
+  String get natzScoutPeak;
+
+  /// Short stat label: his current nation's place in the world ranking.
+  ///
+  /// In en, this message translates to:
+  /// **'Nation rank'**
+  String get natzScoutNationRank;
+
+  /// Short stat label: chance the player accepts an approach.
+  ///
+  /// In en, this message translates to:
+  /// **'Chance'**
+  String get natzScoutChance;
+
+  /// Button: approach the player to switch allegiance.
+  ///
+  /// In en, this message translates to:
+  /// **'Approach'**
+  String get natzScoutApproach;
+
+  /// Button: keep the player on the watch list.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep watching'**
+  String get natzScoutWatch;
+
+  /// Button: drop the player from the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get natzScoutDismiss;
+
+  /// Button: close the scout's report and return to the hub.
+  ///
+  /// In en, this message translates to:
+  /// **'Close report'**
+  String get natzScoutClose;
+
+  /// Inbox title: the naturalisation scout's report is ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Naturalisation scout report'**
+  String get natzScoutReportTitle;
+
+  /// Inbox body: how many players the scout found.
+  ///
+  /// In en, this message translates to:
+  /// **'Players your scout found who could switch allegiance: {count}. Open the report from the hub.'**
+  String natzScoutReportBody(int count);
+
+  /// Inbox title: the scout found nobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Naturalisation scout: nobody this time'**
+  String get natzScoutEmptyTitle;
+
+  /// Inbox body: the scout found nobody.
+  ///
+  /// In en, this message translates to:
+  /// **'The scout found nobody worth approaching. A bigger Naturalisation Office budget widens his search.'**
+  String get natzScoutEmptyBody;
+
+  /// Inbox title and notice: the player's home nation kept him with a counter-offer.
+  ///
+  /// In en, this message translates to:
+  /// **'{nation} keeps {name}'**
+  String natzRefusedTitle(String name, String nation);
+
+  /// Inbox body: the player's home nation kept him with a counter-offer.
+  ///
+  /// In en, this message translates to:
+  /// **'{nation} made {name} a counter-offer and he has decided to stay.'**
+  String natzRefusedBody(String name, String nation);
+
+  /// Inbox title: a watched player is no longer eligible.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is off the watch list'**
+  String natzCappedTitle(String name);
+
+  /// Inbox body: a watched player played for his country and can no longer switch.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has played for {nation} and can no longer switch allegiance.'**
+  String natzCappedBody(String name, String nation);
+
+  /// Popup label: the approached player agreed to switch allegiance.
+  ///
+  /// In en, this message translates to:
+  /// **'Approach accepted'**
+  String get natzScoutResultJoined;
+
+  /// Popup label: the approached player's home nation kept him.
+  ///
+  /// In en, this message translates to:
+  /// **'Approach rejected'**
+  String get natzScoutResultKept;
 }
 
 class _AppLocalizationsDelegate
