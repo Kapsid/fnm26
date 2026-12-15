@@ -5833,5 +5833,20 @@
   "regionalCupLegendBestRunnerUp": "الأخضر: متصدرو المجموعات وأفضل صاحب مركز ثانٍ يتأهلون إلى نصف النهائي، كما هو الوضع الآن",
   "euro28RunnersUpTitle": "ترتيب أصحاب المركز الثاني",
   "euro28RunnersUpDirect": "الأخضر: أفضل {count} من أصحاب المركز الثاني يتأهلون مباشرة إلى النهائيات",
-  "euro28RunnersUpOrder": "الترتيب حسب النقاط، ثم فارق الأهداف، ثم الأهداف المسجلة، ثم الانتصارات."
+  "euro28RunnersUpOrder": "الترتيب حسب النقاط، ثم فارق الأهداف، ثم الأهداف المسجلة، ثم الانتصارات.",
+  "galaTitle": "حفل الأمم {year}",
+  "galaSub": "جوائز العام: الأفضل في كل قارة، واللاعب الشاب، وفريق العام، ولاعب العام.",
+  "galaSkipToResults": "انتقل إلى النتائج",
+  "galaCatContinents": "الأفضل في كل قارة",
+  "galaContinentBest": "أفضل لاعب: {continent}",
+  "galaNominees": "المرشحون",
+  "galaWinner": "الفائز",
+  "galaSkipCategory": "تخطي الفئة",
+  "galaSkipAll": "تخطي الحفل",
+  "galaNext": "التالي",
+  "galaResults": "النتائج",
+  "awardContinentPlayerOfYear": "أفضل لاعب في القارة لهذا العام",
+  "awardTeamOfYear": "فريق العام",
+  "newsGalaOwnTitle": "حفل الأمم {year}: تكريم لاعبيك",
+  "newsGalaOwnBody": "المكرّمون في الحفل: {names}."
 }

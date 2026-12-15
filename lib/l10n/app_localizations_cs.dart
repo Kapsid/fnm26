@@ -23479,4 +23479,58 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Pořadí podle bodů, pak rozdílu skóre, vstřelených gólů a výher.';
+
+  @override
+  String galaTitle(int year) {
+    return 'Gala národů $year';
+  }
+
+  @override
+  String get galaSub =>
+      'Ocenění roku: nejlepší hráč každého kontinentu, mladý hráč, tým roku a hráč roku.';
+
+  @override
+  String get galaSkipToResults => 'Přeskočit na výsledky';
+
+  @override
+  String get galaCatContinents => 'Nejlepší z každého kontinentu';
+
+  @override
+  String galaContinentBest(String continent) {
+    return 'Nejlepší hráč: $continent';
+  }
+
+  @override
+  String get galaNominees => 'NOMINOVANÍ';
+
+  @override
+  String get galaWinner => 'VÍTĚZ';
+
+  @override
+  String get galaSkipCategory => 'Přeskočit kategorii';
+
+  @override
+  String get galaSkipAll => 'Přeskočit ceremoniál';
+
+  @override
+  String get galaNext => 'Další';
+
+  @override
+  String get galaResults => 'Výsledky';
+
+  @override
+  String get awardContinentPlayerOfYear => 'Kontinentální hráč roku';
+
+  @override
+  String get awardTeamOfYear => 'Tým roku';
+
+  @override
+  String newsGalaOwnTitle(int year) {
+    return 'Gala národů $year: vaši hráči oceněni';
+  }
+
+  @override
+  String newsGalaOwnBody(String names) {
+    return 'Ocenění na gala večeru: $names.';
+  }
 }

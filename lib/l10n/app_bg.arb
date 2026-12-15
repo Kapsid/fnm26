@@ -5833,5 +5833,20 @@
   "regionalCupLegendBestRunnerUp": "Зелено: засега победителите в групите и най-добрият втори продължават на полуфиналите",
   "euro28RunnersUpTitle": "КЛАСИРАНЕ НА ВТОРИТЕ",
   "euro28RunnersUpDirect": "Зелено: {count}-те най-добри втори отиват директно на финалите",
-  "euro28RunnersUpOrder": "Подредба по точки, после голова разлика, вкарани голове и победи."
+  "euro28RunnersUpOrder": "Подредба по точки, после голова разлика, вкарани голове и победи.",
+  "galaTitle": "Гала на нациите {year}",
+  "galaSub": "Наградите на годината: най-добрият от всеки континент, младият играч, отборът на годината и играчът на годината.",
+  "galaSkipToResults": "Към резултатите",
+  "galaCatContinents": "Най-добрите от всеки континент",
+  "galaContinentBest": "Най-добър играч: {continent}",
+  "galaNominees": "НОМИНИРАНИ",
+  "galaWinner": "ПОБЕДИТЕЛ",
+  "galaSkipCategory": "Пропусни категорията",
+  "galaSkipAll": "Пропусни церемонията",
+  "galaNext": "Напред",
+  "galaResults": "Резултати",
+  "awardContinentPlayerOfYear": "Континентален играч на годината",
+  "awardTeamOfYear": "Отбор на годината",
+  "newsGalaOwnTitle": "Гала на нациите {year}: твоите играчи са наградени",
+  "newsGalaOwnBody": "Наградени на галата: {names}."
 }

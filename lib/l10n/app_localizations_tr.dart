@@ -22999,4 +22999,58 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Sıralama puana, sonra averaja, atılan gole ve galibiyete göre.';
+
+  @override
+  String galaTitle(int year) {
+    return 'Uluslar Gecesi $year';
+  }
+
+  @override
+  String get galaSub =>
+      'Yılın ödülleri: her kıtanın en iyisi, genç oyuncu, yılın takımı ve yılın oyuncusu.';
+
+  @override
+  String get galaSkipToResults => 'Sonuçlara geç';
+
+  @override
+  String get galaCatContinents => 'Her kıtanın en iyisi';
+
+  @override
+  String galaContinentBest(String continent) {
+    return 'En iyi oyuncu: $continent';
+  }
+
+  @override
+  String get galaNominees => 'ADAYLAR';
+
+  @override
+  String get galaWinner => 'KAZANAN';
+
+  @override
+  String get galaSkipCategory => 'Kategoriyi atla';
+
+  @override
+  String get galaSkipAll => 'Töreni atla';
+
+  @override
+  String get galaNext => 'İleri';
+
+  @override
+  String get galaResults => 'Sonuçlar';
+
+  @override
+  String get awardContinentPlayerOfYear => 'Yılın kıta oyuncusu';
+
+  @override
+  String get awardTeamOfYear => 'Yılın takımı';
+
+  @override
+  String newsGalaOwnTitle(int year) {
+    return 'Uluslar Gecesi $year: oyuncuların ödüllendirildi';
+  }
+
+  @override
+  String newsGalaOwnBody(String names) {
+    return 'Gecede ödüllendirilenler: $names.';
+  }
 }

@@ -23442,4 +23442,58 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Poredak po bodovima, zatim gol-razlici, postignutim golovima i pobjedama.';
+
+  @override
+  String galaTitle(int year) {
+    return 'Gala nacija $year';
+  }
+
+  @override
+  String get galaSub =>
+      'Nagrade godine: najbolji s svakog kontinenta, mladi igrač, momčad godine i igrač godine.';
+
+  @override
+  String get galaSkipToResults => 'Preskoči na rezultate';
+
+  @override
+  String get galaCatContinents => 'Najbolji s svakog kontinenta';
+
+  @override
+  String galaContinentBest(String continent) {
+    return 'Najbolji igrač: $continent';
+  }
+
+  @override
+  String get galaNominees => 'NOMINIRANI';
+
+  @override
+  String get galaWinner => 'POBJEDNIK';
+
+  @override
+  String get galaSkipCategory => 'Preskoči kategoriju';
+
+  @override
+  String get galaSkipAll => 'Preskoči ceremoniju';
+
+  @override
+  String get galaNext => 'Dalje';
+
+  @override
+  String get galaResults => 'Rezultati';
+
+  @override
+  String get awardContinentPlayerOfYear => 'Kontinentalni igrač godine';
+
+  @override
+  String get awardTeamOfYear => 'Momčad godine';
+
+  @override
+  String newsGalaOwnTitle(int year) {
+    return 'Gala nacija $year: tvoji igrači nagrađeni';
+  }
+
+  @override
+  String newsGalaOwnBody(String names) {
+    return 'Nagrađeni na gali: $names.';
+  }
 }

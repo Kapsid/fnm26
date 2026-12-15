@@ -23428,4 +23428,58 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'الترتيب حسب النقاط، ثم فارق الأهداف، ثم الأهداف المسجلة، ثم الانتصارات.';
+
+  @override
+  String galaTitle(int year) {
+    return 'حفل الأمم $year';
+  }
+
+  @override
+  String get galaSub =>
+      'جوائز العام: الأفضل في كل قارة، واللاعب الشاب، وفريق العام، ولاعب العام.';
+
+  @override
+  String get galaSkipToResults => 'انتقل إلى النتائج';
+
+  @override
+  String get galaCatContinents => 'الأفضل في كل قارة';
+
+  @override
+  String galaContinentBest(String continent) {
+    return 'أفضل لاعب: $continent';
+  }
+
+  @override
+  String get galaNominees => 'المرشحون';
+
+  @override
+  String get galaWinner => 'الفائز';
+
+  @override
+  String get galaSkipCategory => 'تخطي الفئة';
+
+  @override
+  String get galaSkipAll => 'تخطي الحفل';
+
+  @override
+  String get galaNext => 'التالي';
+
+  @override
+  String get galaResults => 'النتائج';
+
+  @override
+  String get awardContinentPlayerOfYear => 'أفضل لاعب في القارة لهذا العام';
+
+  @override
+  String get awardTeamOfYear => 'فريق العام';
+
+  @override
+  String newsGalaOwnTitle(int year) {
+    return 'حفل الأمم $year: تكريم لاعبيك';
+  }
+
+  @override
+  String newsGalaOwnBody(String names) {
+    return 'المكرّمون في الحفل: $names.';
+  }
 }

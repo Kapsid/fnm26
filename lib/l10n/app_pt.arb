@@ -5833,5 +5833,20 @@
   "regionalCupLegendBestRunnerUp": "Verde: por agora, os vencedores dos grupos e o melhor segundo seguem para as meias-finais",
   "euro28RunnersUpTitle": "CLASSIFICAÇÃO DOS SEGUNDOS",
   "euro28RunnersUpDirect": "Verde: os {count} melhores segundos vão diretamente à fase final",
-  "euro28RunnersUpOrder": "Ordem por pontos, depois saldo de gols, gols marcados e vitórias."
+  "euro28RunnersUpOrder": "Ordem por pontos, depois saldo de gols, gols marcados e vitórias.",
+  "galaTitle": "Gala das Nações {year}",
+  "galaSub": "Os prémios do ano: o melhor de cada continente, o jogador jovem, a equipa do ano e o jogador do ano.",
+  "galaSkipToResults": "Ir para os resultados",
+  "galaCatContinents": "O melhor de cada continente",
+  "galaContinentBest": "Melhor jogador: {continent}",
+  "galaNominees": "NOMEADOS",
+  "galaWinner": "VENCEDOR",
+  "galaSkipCategory": "Saltar categoria",
+  "galaSkipAll": "Saltar cerimónia",
+  "galaNext": "Seguinte",
+  "galaResults": "Resultados",
+  "awardContinentPlayerOfYear": "Jogador continental do ano",
+  "awardTeamOfYear": "Equipa do ano",
+  "newsGalaOwnTitle": "Gala das Nações {year}: os teus jogadores distinguidos",
+  "newsGalaOwnBody": "Distinguidos na gala: {names}."
 }

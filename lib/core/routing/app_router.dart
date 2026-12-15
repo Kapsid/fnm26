@@ -16,7 +16,7 @@ import 'package:fnm/domain/services/youth/youth_calendar.dart'
     show YouthCompKind;
 import 'package:fnm/features/achievements/achievements_screen.dart';
 import 'package:fnm/features/achievements/challenges_screen.dart';
-import 'package:fnm/features/awards/awards_ceremony_screen.dart';
+import 'package:fnm/features/awards/gala_screen.dart';
 import 'package:fnm/features/awards/poty_history_screen.dart';
 import 'package:fnm/features/campaign/campaign_brief_screen.dart';
 import 'package:fnm/features/campaign/campaign_verdict_screen.dart';
@@ -1225,7 +1225,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       path: Routes.awardsCeremony,
       builder: (context, state) {
         final q = state.uri.queryParameters;
-        return AwardsCeremonyScreen(
+        return GalaScreen(
           careerId: int.tryParse(q['careerId'] ?? '') ?? 0,
           year: int.tryParse(q['year'] ?? '') ?? 0,
           watch: q['watch'] == '1',

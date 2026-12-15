@@ -23124,4 +23124,58 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Ranked on points, then goal difference, goals scored and wins.';
+
+  @override
+  String galaTitle(int year) {
+    return 'Nations Gala $year';
+  }
+
+  @override
+  String get galaSub =>
+      'The year\'s awards: the best of each continent, the young player, the Team of the Year and the Player of the Year.';
+
+  @override
+  String get galaSkipToResults => 'Skip to the results';
+
+  @override
+  String get galaCatContinents => 'Best of each continent';
+
+  @override
+  String galaContinentBest(String continent) {
+    return 'Best player: $continent';
+  }
+
+  @override
+  String get galaNominees => 'NOMINEES';
+
+  @override
+  String get galaWinner => 'WINNER';
+
+  @override
+  String get galaSkipCategory => 'Skip category';
+
+  @override
+  String get galaSkipAll => 'Skip ceremony';
+
+  @override
+  String get galaNext => 'Next';
+
+  @override
+  String get galaResults => 'Results';
+
+  @override
+  String get awardContinentPlayerOfYear => 'Continental Player of the Year';
+
+  @override
+  String get awardTeamOfYear => 'Team of the Year';
+
+  @override
+  String newsGalaOwnTitle(int year) {
+    return 'Nations Gala $year: your players honoured';
+  }
+
+  @override
+  String newsGalaOwnBody(String names) {
+    return 'Honoured at the gala: $names.';
+  }
 }

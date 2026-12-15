@@ -14,6 +14,7 @@ import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/achievements/achievements.dart'
     show worldCupHonourName;
 import 'package:fnm/domain/services/awards/award_year.dart';
+import 'package:fnm/domain/services/awards/awards_night.dart';
 import 'package:fnm/domain/services/awards/player_of_year.dart';
 import 'package:fnm/domain/services/awards/young_player_of_year.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
@@ -164,6 +165,22 @@ potyVoteProvider = FutureProvider.autoDispose
         if (decodePotyVote(m.body) case final vote?) return vote;
       }
       return null;
+    });
+
+/// A year's year-end gala categories (each continent's best, the Team of
+/// the Year), from its inbox message: [noGala] for a year filed before
+/// 1.2.1.
+final AutoDisposeFutureProviderFamily<GalaResults, ({int careerId, int year})>
+galaResultsProvider = FutureProvider.autoDispose
+    .family<GalaResults, ({int careerId, int year})>((ref, arg) async {
+      final messages = await ref
+          .watch(competitionRepositoryProvider)
+          .messages(arg.careerId);
+      for (final m in messages) {
+        if (m.category != 'award' || m.year != arg.year) continue;
+        if (decodePotyVote(m.body) != null) return decodeGala(m.body);
+      }
+      return noGala;
     });
 
 /// Hands out the trophies a finished year has earned.
@@ -364,6 +381,17 @@ class AwardService {
           ...t.semiFinalists,
         ],
     };
+    // The year-end gala's continent awards: every confederation's best few
+    // lines join the field, so Oceania has a best player too.
+    final perConf = <Confederation, int>{};
+    for (final line in ranked) {
+      final conf = nations[line.nationId]?.confederation;
+      if (conf == null) continue;
+      final n = perConf[conf] ?? 0;
+      if (n >= _continentField) continue;
+      perConf[conf] = n + 1;
+      nationIds.add(line.nationId);
+    }
     final profiles = <int, VoterProfile>{};
     for (final nationId in nationIds.toList()..sort()) {
       final pool = await careerPoolOf(
@@ -433,6 +461,12 @@ class AwardService {
         handed.where((h) => h.kind == kind).firstOrNull?.playerId;
     best = _winnerFirst(best, handedTo(AwardKind.playerOfYear));
     young = _winnerFirst(young, handedTo(AwardKind.youngPlayerOfYear));
+    final gala = byStanding
+        ? (
+            continents: <Confederation, List<PotyEntry>>{},
+            team: <XiSlot, PotyEntry>{},
+          )
+        : _gala(awardYear, profiles, nations, honours: honours, floor: floor);
     for (final (entry, kind) in [
       (best.first, AwardKind.playerOfYear),
       if (young.isNotEmpty) (young.first, AwardKind.youngPlayerOfYear),
@@ -447,11 +481,47 @@ class AwardService {
       );
     }
 
-    final vote = await _vote(
-      career: career,
-      nations: nations,
-      best: best,
-      young: young,
+    // The gala's own trophies: each continent's winner and the eleven.
+    final galaHanded = {
+      for (final h in handed)
+        if (h.kind == AwardKind.continentPlayerOfYear ||
+            h.kind == AwardKind.teamOfYear)
+          (h.kind, h.playerId),
+    };
+    for (final (entry, kind) in [
+      for (final list in gala.continents.values)
+        (list.first, AwardKind.continentPlayerOfYear),
+      for (final e in gala.team.values) (e, AwardKind.teamOfYear),
+    ]) {
+      if (galaHanded.contains((kind, entry.playerId))) continue;
+      await comp.recordPlayerHonour(
+        careerId: careerId,
+        playerId: entry.playerId,
+        nationId: entry.nationId,
+        kind: kind,
+        year: year,
+      );
+    }
+
+    final placeOf = _placer(career, nations);
+    final vote = (
+      best: [
+        for (var i = 0; i < best.length; i++) await placeOf(best[i], i + 1),
+      ],
+      young: [
+        for (var i = 0; i < young.length; i++) await placeOf(young[i], i + 1),
+      ],
+    );
+    final galaResults = (
+      continents: [
+        for (final MapEntry(key: conf, value: list) in gala.continents.entries)
+          for (var i = 0; i < list.length; i++)
+            (slot: conf.name, place: await placeOf(list[i], i + 1)),
+      ],
+      team: [
+        for (final MapEntry(key: slot, value: e) in gala.team.entries)
+          (slot: slot.name, place: await placeOf(e, 1)),
+      ],
     );
     await comp.addTextMessage(
       l: l,
@@ -459,9 +529,30 @@ class AwardService {
       dedupKey: 'poty:$year',
       category: 'award',
       title: MsgText(MsgKey.newsPotyTitle, [year]),
-      rawBody: encodePotyVote(vote),
+      rawBody: encodePotyVote(vote, gala: galaResults),
       year: year,
     );
+    // The manager's own men honoured at the gala, named in the inbox: a
+    // continent's best or a place in the eleven (the Player of the Year
+    // and the young award are the vote's own message above).
+    final ownHonoured = <String>{
+      for (final g in [
+        ...galaResults.continents.where((g) => g.place.rank == 1),
+        ...galaResults.team,
+      ])
+        if (g.place.own) g.place.name,
+    };
+    if (ownHonoured.isNotEmpty) {
+      await comp.addTextMessage(
+        l: l,
+        careerId: careerId,
+        dedupKey: 'galaOwn:$year',
+        category: 'award',
+        title: MsgText(MsgKey.newsGalaOwnTitle, [year]),
+        body: MsgText(MsgKey.newsGalaOwnBody, [ownHonoured.join(', ')]),
+        year: year,
+      );
+    }
     await comp.markDrawWatched(careerId, 0, potyDueKind(year));
 
     // The manager's own man is the best in the world: the dressing room
@@ -488,7 +579,8 @@ class AwardService {
     }
     _ref
       ..invalidate(playerAwardsProvider)
-      ..invalidate(potyVoteProvider);
+      ..invalidate(potyVoteProvider)
+      ..invalidate(galaResultsProvider);
     return true;
   }
 
@@ -897,28 +989,26 @@ class AwardService {
     return YoungPlayerOfYear.rank(candidates, exclude: exclude);
   }
 
-  /// The year's vote as it is filed: every place resolved by id with all of
-  /// the repository's inputs, because a rating is only right with all four of
-  /// them (the pool the shortlist was read from has two).
-  Future<PotyVote> _vote({
-    required Career career,
-    required Map<int, Nation> nations,
-    required List<PotyEntry> best,
-    required List<PotyEntry> young,
-  }) async {
+  /// How a vote's place is filed: every place resolved by id with all of
+  /// the repository's inputs, because a rating is only right with all four
+  /// of them (the pool the shortlist was read from has two).
+  Future<PotyPlace> Function(PotyEntry e, int rank) _placer(
+    Career career,
+    Map<int, Nation> nations,
+  ) {
     final repo = _ref.read(playerRepositoryProvider);
-    final youth = await _ref.read(youthBonusByCycleProvider(career.id).future);
-    final careerDev = await _ref.read(
-      careerDevBonusProvider(career.id).future,
-    );
-    Future<PotyPlace> place(PotyEntry e, int rank) async {
+    Map<int, double>? youth;
+    Map<int, int>? careerDev;
+    return (e, rank) async {
+      youth ??= await _ref.read(youthBonusByCycleProvider(career.id).future);
+      careerDev ??= await _ref.read(careerDevBonusProvider(career.id).future);
       final player = await repo.byId(
         e.playerId,
         agingYears: CareerService.agingYears(career),
         saveSeed: career.rngSeed,
         careerId: career.id,
-        youthBonusByCycle: youth,
-        careerStartsByPlayer: careerDev,
+        youthBonusByCycle: youth!,
+        careerStartsByPlayer: careerDev!,
       );
       final nation = nations[e.nationId];
       final l = e.line;
@@ -945,15 +1035,72 @@ class AwardService {
         youthApps: e.youthApps,
         youthGoals: e.youthGoals,
       );
-    }
+    };
+  }
 
+  /// The field of the year-end gala's continent awards and Team of the
+  /// Year: every profiled man who played enough, scored as the Player of
+  /// the Year vote scores him (his own year, what his nation won with him,
+  /// his tournament honours), without the vote's one-man-a-nation ballot.
+  ({
+    Map<Confederation, List<PotyEntry>> continents,
+    Map<XiSlot, PotyEntry> team,
+  })
+  _gala(
+    AwardYear year,
+    Map<int, VoterProfile> profiles,
+    Map<int, Nation> nations, {
+    required Map<int, List<VoteHonour>> honours,
+    required int floor,
+  }) {
+    final entries = <int, PotyEntry>{};
+    final field = <GalaCandidate>[];
+    for (final MapEntry(key: id, value: p) in profiles.entries) {
+      final l = year.lines[id];
+      final conf = l == null ? null : nations[l.nationId]?.confederation;
+      if (l == null || conf == null || l.apps < floor) continue;
+      if (p.overall < galaMinOverall) continue;
+      final e = PotyEntry(
+        playerId: id,
+        nationId: l.nationId,
+        profile: p,
+        line: l,
+        individual:
+            PlayerOfYear.individual(l, p.position.category, minApps: floor) *
+            PlayerOfYear.standing(p.overall),
+        team: PlayerOfYear.team(l, year.trophies),
+        honours: PlayerOfYear.honours(honours[id] ?? const []),
+      );
+      entries[id] = e;
+      field.add((
+        playerId: id,
+        nationId: l.nationId,
+        confederation: conf,
+        position: p.position,
+        score: e.total,
+      ));
+    }
     return (
-      best: [for (var i = 0; i < best.length; i++) await place(best[i], i + 1)],
-      young: [
-        for (var i = 0; i < young.length; i++) await place(young[i], i + 1),
-      ],
+      continents: {
+        for (final MapEntry(key: conf, value: list)
+            in AwardsNight.continentShortlists(field).entries)
+          conf: [for (final c in list) entries[c.playerId]!],
+      },
+      team: {
+        for (final MapEntry(key: slot, value: c) in AwardsNight.teamOfYear(
+          field,
+        ).entries)
+          slot: entries[c.playerId]!,
+      },
     );
   }
+
+  /// The standing below which a man is not in the gala's field.
+  static const int galaMinOverall = 55;
+
+  /// How many of each confederation's best lines have their nation read
+  /// for the gala's continent award.
+  static const int _continentField = 4;
 }
 
 final Provider<AwardService> awardServiceProvider = Provider(AwardService.new);

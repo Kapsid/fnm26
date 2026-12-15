@@ -5833,5 +5833,20 @@
   "regionalCupLegendBestRunnerUp": "Groen: zoals het nu staat door naar de halve finales, de groepswinnaars en de beste nummer twee",
   "euro28RunnersUpTitle": "RANGLIJST VAN DE NUMMERS TWEE",
   "euro28RunnersUpDirect": "Groen: de {count} beste nummers twee gaan direct naar het eindtoernooi",
-  "euro28RunnersUpOrder": "Volgorde op punten, dan doelsaldo, gemaakte doelpunten en overwinningen."
+  "euro28RunnersUpOrder": "Volgorde op punten, dan doelsaldo, gemaakte doelpunten en overwinningen.",
+  "galaTitle": "Gala der Naties {year}",
+  "galaSub": "De prijzen van het jaar: de beste van elk continent, de jonge speler, het team van het jaar en de speler van het jaar.",
+  "galaSkipToResults": "Naar de uitslagen",
+  "galaCatContinents": "De beste van elk continent",
+  "galaContinentBest": "Beste speler: {continent}",
+  "galaNominees": "GENOMINEERDEN",
+  "galaWinner": "WINNAAR",
+  "galaSkipCategory": "Categorie overslaan",
+  "galaSkipAll": "Ceremonie overslaan",
+  "galaNext": "Volgende",
+  "galaResults": "Uitslagen",
+  "awardContinentPlayerOfYear": "Continentale speler van het jaar",
+  "awardTeamOfYear": "Team van het jaar",
+  "newsGalaOwnTitle": "Gala der Naties {year}: je spelers in de prijzen",
+  "newsGalaOwnBody": "Geëerd op het gala: {names}."
 }

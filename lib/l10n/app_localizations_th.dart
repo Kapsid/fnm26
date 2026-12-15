@@ -22720,4 +22720,58 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'เรียงตามคะแนน จากนั้นผลต่างประตู ประตูที่ยิงได้ และจำนวนชนะ';
+
+  @override
+  String galaTitle(int year) {
+    return 'งานกาล่าแห่งชาติ $year';
+  }
+
+  @override
+  String get galaSub =>
+      'รางวัลประจำปี: ยอดเยี่ยมของแต่ละทวีป ผู้เล่นดาวรุ่ง ทีมแห่งปี และผู้เล่นแห่งปี';
+
+  @override
+  String get galaSkipToResults => 'ข้ามไปที่ผลรางวัล';
+
+  @override
+  String get galaCatContinents => 'ยอดเยี่ยมของแต่ละทวีป';
+
+  @override
+  String galaContinentBest(String continent) {
+    return 'ผู้เล่นยอดเยี่ยม: $continent';
+  }
+
+  @override
+  String get galaNominees => 'ผู้เข้าชิง';
+
+  @override
+  String get galaWinner => 'ผู้ชนะ';
+
+  @override
+  String get galaSkipCategory => 'ข้ามหมวดนี้';
+
+  @override
+  String get galaSkipAll => 'ข้ามพิธี';
+
+  @override
+  String get galaNext => 'ถัดไป';
+
+  @override
+  String get galaResults => 'ผลรางวัล';
+
+  @override
+  String get awardContinentPlayerOfYear => 'ผู้เล่นยอดเยี่ยมประจำทวีป';
+
+  @override
+  String get awardTeamOfYear => 'ทีมแห่งปี';
+
+  @override
+  String newsGalaOwnTitle(int year) {
+    return 'งานกาล่าแห่งชาติ $year: ผู้เล่นของคุณได้รับรางวัล';
+  }
+
+  @override
+  String newsGalaOwnBody(String names) {
+    return 'ได้รับเกียรติในงานกาล่า: $names';
+  }
 }

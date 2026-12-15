@@ -23132,4 +23132,58 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Inayos ayon sa puntos, saka goal difference, golong naiskor at panalo.';
+
+  @override
+  String galaTitle(int year) {
+    return 'Gala ng mga Bansa $year';
+  }
+
+  @override
+  String get galaSub =>
+      'Mga gantimpala ng taon: ang pinakamahusay sa bawat kontinente, ang batang manlalaro, ang Koponan ng Taon at ang Manlalaro ng Taon.';
+
+  @override
+  String get galaSkipToResults => 'Lumaktaw sa mga resulta';
+
+  @override
+  String get galaCatContinents => 'Pinakamahusay sa bawat kontinente';
+
+  @override
+  String galaContinentBest(String continent) {
+    return 'Pinakamahusay na manlalaro: $continent';
+  }
+
+  @override
+  String get galaNominees => 'MGA NOMINADO';
+
+  @override
+  String get galaWinner => 'NANALO';
+
+  @override
+  String get galaSkipCategory => 'Laktawan ang kategorya';
+
+  @override
+  String get galaSkipAll => 'Laktawan ang seremonya';
+
+  @override
+  String get galaNext => 'Susunod';
+
+  @override
+  String get galaResults => 'Mga resulta';
+
+  @override
+  String get awardContinentPlayerOfYear => 'Manlalaro ng Taon ng Kontinente';
+
+  @override
+  String get awardTeamOfYear => 'Koponan ng Taon';
+
+  @override
+  String newsGalaOwnTitle(int year) {
+    return 'Gala ng mga Bansa $year: pinarangalan ang iyong mga manlalaro';
+  }
+
+  @override
+  String newsGalaOwnBody(String names) {
+    return 'Pinarangalan sa gala: $names.';
+  }
 }

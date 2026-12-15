@@ -22988,4 +22988,58 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'क्रम अंकों से, फिर गोल अंतर, किए गए गोल और जीत से।';
+
+  @override
+  String galaTitle(int year) {
+    return 'राष्ट्र गाला $year';
+  }
+
+  @override
+  String get galaSub =>
+      'साल के पुरस्कार: हर महाद्वीप का सर्वश्रेष्ठ, युवा खिलाड़ी, साल की टीम और साल का खिलाड़ी।';
+
+  @override
+  String get galaSkipToResults => 'नतीजों पर जाएँ';
+
+  @override
+  String get galaCatContinents => 'हर महाद्वीप का सर्वश्रेष्ठ';
+
+  @override
+  String galaContinentBest(String continent) {
+    return 'सर्वश्रेष्ठ खिलाड़ी: $continent';
+  }
+
+  @override
+  String get galaNominees => 'नामांकित';
+
+  @override
+  String get galaWinner => 'विजेता';
+
+  @override
+  String get galaSkipCategory => 'श्रेणी छोड़ें';
+
+  @override
+  String get galaSkipAll => 'समारोह छोड़ें';
+
+  @override
+  String get galaNext => 'आगे';
+
+  @override
+  String get galaResults => 'नतीजे';
+
+  @override
+  String get awardContinentPlayerOfYear => 'साल का महाद्वीपीय खिलाड़ी';
+
+  @override
+  String get awardTeamOfYear => 'साल की टीम';
+
+  @override
+  String newsGalaOwnTitle(int year) {
+    return 'राष्ट्र गाला $year: आपके खिलाड़ी सम्मानित';
+  }
+
+  @override
+  String newsGalaOwnBody(String names) {
+    return 'गाला में सम्मानित: $names।';
+  }
 }

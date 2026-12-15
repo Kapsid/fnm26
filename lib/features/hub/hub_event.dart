@@ -472,10 +472,10 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
   if (ceremonyYear != null) {
     return HubEvent(
       kind: HubEventKind.awardsCeremony,
-      label: l.hubEventAwardsCeremony(ceremonyYear),
+      label: l.galaTitle(ceremonyYear),
       icon: Icons.workspace_premium_rounded,
       route: '${Routes.awardsCeremony}?careerId=$careerId&year=$ceremonyYear',
-      subtitle: l.hubEventAwardsCeremonySub,
+      subtitle: l.galaSub,
     );
   }
 

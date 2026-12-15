@@ -5833,5 +5833,20 @@
   "regionalCupLegendBestRunnerUp": "Zelenou: podľa aktuálneho stavu postupujú do semifinále víťazi skupín a najlepší druhý tím",
   "euro28RunnersUpTitle": "PORADIE TÍMOV NA DRUHÝCH MIESTACH",
   "euro28RunnersUpDirect": "Zelená: {count} najlepších tímov z druhých miest postupuje priamo na záverečný turnaj",
-  "euro28RunnersUpOrder": "Poradie podľa bodov, potom gólového rozdielu, strelených gólov a víťazstiev."
+  "euro28RunnersUpOrder": "Poradie podľa bodov, potom gólového rozdielu, strelených gólov a víťazstiev.",
+  "galaTitle": "Gala národov {year}",
+  "galaSub": "Ocenenia roka: najlepší hráč každého kontinentu, mladý hráč, tím roka a hráč roka.",
+  "galaSkipToResults": "Preskočiť na výsledky",
+  "galaCatContinents": "Najlepší z každého kontinentu",
+  "galaContinentBest": "Najlepší hráč: {continent}",
+  "galaNominees": "NOMINOVANÍ",
+  "galaWinner": "VÍŤAZ",
+  "galaSkipCategory": "Preskočiť kategóriu",
+  "galaSkipAll": "Preskočiť ceremoniál",
+  "galaNext": "Ďalej",
+  "galaResults": "Výsledky",
+  "awardContinentPlayerOfYear": "Kontinentálny hráč roka",
+  "awardTeamOfYear": "Tím roka",
+  "newsGalaOwnTitle": "Gala národov {year}: vaši hráči ocenení",
+  "newsGalaOwnBody": "Ocenení na gala večeri: {names}."
 }

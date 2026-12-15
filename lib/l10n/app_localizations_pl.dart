@@ -23305,4 +23305,58 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Kolejność według punktów, potem różnicy bramek, strzelonych goli i zwycięstw.';
+
+  @override
+  String galaTitle(int year) {
+    return 'Gala Narodów $year';
+  }
+
+  @override
+  String get galaSub =>
+      'Nagrody roku: najlepszy z każdego kontynentu, młody zawodnik, drużyna roku i piłkarz roku.';
+
+  @override
+  String get galaSkipToResults => 'Przejdź do wyników';
+
+  @override
+  String get galaCatContinents => 'Najlepsi z każdego kontynentu';
+
+  @override
+  String galaContinentBest(String continent) {
+    return 'Najlepszy zawodnik: $continent';
+  }
+
+  @override
+  String get galaNominees => 'NOMINOWANI';
+
+  @override
+  String get galaWinner => 'ZWYCIĘZCA';
+
+  @override
+  String get galaSkipCategory => 'Pomiń kategorię';
+
+  @override
+  String get galaSkipAll => 'Pomiń ceremonię';
+
+  @override
+  String get galaNext => 'Dalej';
+
+  @override
+  String get galaResults => 'Wyniki';
+
+  @override
+  String get awardContinentPlayerOfYear => 'Kontynentalny piłkarz roku';
+
+  @override
+  String get awardTeamOfYear => 'Drużyna roku';
+
+  @override
+  String newsGalaOwnTitle(int year) {
+    return 'Gala Narodów $year: twoi zawodnicy nagrodzeni';
+  }
+
+  @override
+  String newsGalaOwnBody(String names) {
+    return 'Nagrodzeni na gali: $names.';
+  }
 }

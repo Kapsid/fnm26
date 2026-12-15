@@ -55,7 +55,7 @@ class AwardsCeremonyChoiceSheet extends StatelessWidget {
             const Center(child: _Trophy(height: 48)),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              l.newsPotyTitle(year),
+              l.galaTitle(year),
               textAlign: TextAlign.center,
               style: AppTypography.headlineMedium.copyWith(
                 fontWeight: FontWeight.w800,
@@ -63,7 +63,7 @@ class AwardsCeremonyChoiceSheet extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              l.hubEventAwardsCeremonySub,
+              l.galaSub,
               textAlign: TextAlign.center,
               style: AppTypography.bodySmall.copyWith(
                 color: AppColors.onSurfaceVariant,
@@ -84,7 +84,7 @@ class AwardsCeremonyChoiceSheet extends StatelessWidget {
                 minimumSize: const Size.fromHeight(AppSpacing.minHitArea),
               ),
               child: Text(
-                l.potyCeremonySkipToList,
+                l.galaSkipToResults,
                 textAlign: TextAlign.center,
               ),
             ),
@@ -1165,7 +1165,8 @@ class _RankBadge extends StatelessWidget {
       alignment: Alignment.center,
       decoration: decoration,
       child: Text(
-        '$rank',
+        // Rank 0: a nominee before the reveal, unnumbered.
+        rank == 0 ? '' : '$rank',
         style: AppTypography.labelMedium.copyWith(
           color: switch (rank) {
             1 => AppColors.onPrimary,

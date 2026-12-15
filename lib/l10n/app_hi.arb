@@ -5833,5 +5833,20 @@
   "regionalCupLegendBestRunnerUp": "हरा: अभी की स्थिति में ग्रुप विजेता और सबसे अच्छी उपविजेता टीम सेमीफ़ाइनल में",
   "euro28RunnersUpTitle": "उपविजेताओं की रैंकिंग",
   "euro28RunnersUpDirect": "हरा: शीर्ष {count} उपविजेता सीधे फ़ाइनल टूर्नामेंट में जाते हैं",
-  "euro28RunnersUpOrder": "क्रम अंकों से, फिर गोल अंतर, किए गए गोल और जीत से।"
+  "euro28RunnersUpOrder": "क्रम अंकों से, फिर गोल अंतर, किए गए गोल और जीत से।",
+  "galaTitle": "राष्ट्र गाला {year}",
+  "galaSub": "साल के पुरस्कार: हर महाद्वीप का सर्वश्रेष्ठ, युवा खिलाड़ी, साल की टीम और साल का खिलाड़ी।",
+  "galaSkipToResults": "नतीजों पर जाएँ",
+  "galaCatContinents": "हर महाद्वीप का सर्वश्रेष्ठ",
+  "galaContinentBest": "सर्वश्रेष्ठ खिलाड़ी: {continent}",
+  "galaNominees": "नामांकित",
+  "galaWinner": "विजेता",
+  "galaSkipCategory": "श्रेणी छोड़ें",
+  "galaSkipAll": "समारोह छोड़ें",
+  "galaNext": "आगे",
+  "galaResults": "नतीजे",
+  "awardContinentPlayerOfYear": "साल का महाद्वीपीय खिलाड़ी",
+  "awardTeamOfYear": "साल की टीम",
+  "newsGalaOwnTitle": "राष्ट्र गाला {year}: आपके खिलाड़ी सम्मानित",
+  "newsGalaOwnBody": "गाला में सम्मानित: {names}।"
 }

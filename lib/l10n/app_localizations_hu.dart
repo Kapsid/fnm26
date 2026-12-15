@@ -23034,4 +23034,58 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Sorrend: pontszám, majd gólkülönbség, szerzett gólok és győzelmek.';
+
+  @override
+  String galaTitle(int year) {
+    return 'Nemzetek Gálája $year';
+  }
+
+  @override
+  String get galaSub =>
+      'Az év díjai: minden kontinens legjobbja, a fiatal játékos, az év csapata és az év játékosa.';
+
+  @override
+  String get galaSkipToResults => 'Ugrás az eredményekhez';
+
+  @override
+  String get galaCatContinents => 'Minden kontinens legjobbja';
+
+  @override
+  String galaContinentBest(String continent) {
+    return 'Legjobb játékos: $continent';
+  }
+
+  @override
+  String get galaNominees => 'JELÖLTEK';
+
+  @override
+  String get galaWinner => 'GYŐZTES';
+
+  @override
+  String get galaSkipCategory => 'Kategória kihagyása';
+
+  @override
+  String get galaSkipAll => 'Ceremónia kihagyása';
+
+  @override
+  String get galaNext => 'Tovább';
+
+  @override
+  String get galaResults => 'Eredmények';
+
+  @override
+  String get awardContinentPlayerOfYear => 'Az év kontinentális játékosa';
+
+  @override
+  String get awardTeamOfYear => 'Az év csapata';
+
+  @override
+  String newsGalaOwnTitle(int year) {
+    return 'Nemzetek Gálája $year: játékosaid díjat kaptak';
+  }
+
+  @override
+  String newsGalaOwnBody(String names) {
+    return 'Díjazottak a gálán: $names.';
+  }
 }

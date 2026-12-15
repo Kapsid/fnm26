@@ -22351,4 +22351,57 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get euro28RunnersUpOrder => '승점, 골득실, 다득점, 승수 순으로 순위를 정합니다.';
+
+  @override
+  String galaTitle(int year) {
+    return '네이션스 갈라 $year';
+  }
+
+  @override
+  String get galaSub => '올해의 시상: 대륙별 최고 선수, 영플레이어, 올해의 팀, 올해의 선수.';
+
+  @override
+  String get galaSkipToResults => '결과로 건너뛰기';
+
+  @override
+  String get galaCatContinents => '대륙별 최고 선수';
+
+  @override
+  String galaContinentBest(String continent) {
+    return '최고 선수: $continent';
+  }
+
+  @override
+  String get galaNominees => '후보';
+
+  @override
+  String get galaWinner => '수상자';
+
+  @override
+  String get galaSkipCategory => '부문 건너뛰기';
+
+  @override
+  String get galaSkipAll => '시상식 건너뛰기';
+
+  @override
+  String get galaNext => '다음';
+
+  @override
+  String get galaResults => '결과';
+
+  @override
+  String get awardContinentPlayerOfYear => '올해의 대륙 선수';
+
+  @override
+  String get awardTeamOfYear => '올해의 팀';
+
+  @override
+  String newsGalaOwnTitle(int year) {
+    return '네이션스 갈라 $year: 당신의 선수들이 수상';
+  }
+
+  @override
+  String newsGalaOwnBody(String names) {
+    return '갈라 수상: $names.';
+  }
 }

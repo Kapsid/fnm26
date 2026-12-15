@@ -23173,4 +23173,58 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Järjestys pisteiden, sitten maalieron, tehtyjen maalien ja voittojen mukaan.';
+
+  @override
+  String galaTitle(int year) {
+    return 'Kansakuntien gaala $year';
+  }
+
+  @override
+  String get galaSub =>
+      'Vuoden palkinnot: jokaisen maanosan paras, nuori pelaaja, vuoden joukkue ja vuoden pelaaja.';
+
+  @override
+  String get galaSkipToResults => 'Siirry tuloksiin';
+
+  @override
+  String get galaCatContinents => 'Jokaisen maanosan paras';
+
+  @override
+  String galaContinentBest(String continent) {
+    return 'Paras pelaaja: $continent';
+  }
+
+  @override
+  String get galaNominees => 'EHDOKKAAT';
+
+  @override
+  String get galaWinner => 'VOITTAJA';
+
+  @override
+  String get galaSkipCategory => 'Ohita kategoria';
+
+  @override
+  String get galaSkipAll => 'Ohita seremonia';
+
+  @override
+  String get galaNext => 'Seuraava';
+
+  @override
+  String get galaResults => 'Tulokset';
+
+  @override
+  String get awardContinentPlayerOfYear => 'Vuoden maanosan pelaaja';
+
+  @override
+  String get awardTeamOfYear => 'Vuoden joukkue';
+
+  @override
+  String newsGalaOwnTitle(int year) {
+    return 'Kansakuntien gaala $year: pelaajasi palkittiin';
+  }
+
+  @override
+  String newsGalaOwnBody(String names) {
+    return 'Palkittu gaalassa: $names.';
+  }
 }

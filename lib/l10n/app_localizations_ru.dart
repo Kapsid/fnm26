@@ -23379,4 +23379,58 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Порядок по очкам, затем по разнице мячей, забитым мячам и победам.';
+
+  @override
+  String galaTitle(int year) {
+    return 'Гала наций $year';
+  }
+
+  @override
+  String get galaSub =>
+      'Награды года: лучший на каждом континенте, молодой игрок, команда года и игрок года.';
+
+  @override
+  String get galaSkipToResults => 'К результатам';
+
+  @override
+  String get galaCatContinents => 'Лучшие на каждом континенте';
+
+  @override
+  String galaContinentBest(String continent) {
+    return 'Лучший игрок: $continent';
+  }
+
+  @override
+  String get galaNominees => 'НОМИНАНТЫ';
+
+  @override
+  String get galaWinner => 'ПОБЕДИТЕЛЬ';
+
+  @override
+  String get galaSkipCategory => 'Пропустить категорию';
+
+  @override
+  String get galaSkipAll => 'Пропустить церемонию';
+
+  @override
+  String get galaNext => 'Далее';
+
+  @override
+  String get galaResults => 'Результаты';
+
+  @override
+  String get awardContinentPlayerOfYear => 'Лучший игрок континента';
+
+  @override
+  String get awardTeamOfYear => 'Команда года';
+
+  @override
+  String newsGalaOwnTitle(int year) {
+    return 'Гала наций $year: ваши игроки награждены';
+  }
+
+  @override
+  String newsGalaOwnBody(String names) {
+    return 'Награждены на гала-вечере: $names.';
+  }
 }

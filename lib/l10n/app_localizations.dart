@@ -35307,6 +35307,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ranked on points, then goal difference, goals scored and wins.'**
   String get euro28RunnersUpOrder;
+
+  /// Year-end awards event: its name, with the year.
+  ///
+  /// In en, this message translates to:
+  /// **'Nations Gala {year}'**
+  String galaTitle(int year);
+
+  /// Sheet subtitle: what the year-end awards event shows.
+  ///
+  /// In en, this message translates to:
+  /// **'The year\'s awards: the best of each continent, the young player, the Team of the Year and the Player of the Year.'**
+  String get galaSub;
+
+  /// Button: skip the whole awards ceremony and go straight to the results.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip to the results'**
+  String get galaSkipToResults;
+
+  /// Awards ceremony category: the best player of each continent.
+  ///
+  /// In en, this message translates to:
+  /// **'Best of each continent'**
+  String get galaCatContinents;
+
+  /// Awards ceremony: the best player of one continent.
+  ///
+  /// In en, this message translates to:
+  /// **'Best player: {continent}'**
+  String galaContinentBest(String continent);
+
+  /// Awards ceremony label above the nominees (mono uppercase).
+  ///
+  /// In en, this message translates to:
+  /// **'NOMINEES'**
+  String get galaNominees;
+
+  /// Awards ceremony label above the winner (mono uppercase).
+  ///
+  /// In en, this message translates to:
+  /// **'WINNER'**
+  String get galaWinner;
+
+  /// Button: skip the current category to its winner.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip category'**
+  String get galaSkipCategory;
+
+  /// Button: skip the rest of the ceremony to the results.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip ceremony'**
+  String get galaSkipAll;
+
+  /// Button: go on to the next category of the ceremony.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get galaNext;
+
+  /// Awards ceremony: heading of the results summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get galaResults;
+
+  /// Award: the best player of a continent over a calendar year.
+  ///
+  /// In en, this message translates to:
+  /// **'Continental Player of the Year'**
+  String get awardContinentPlayerOfYear;
+
+  /// Award: named in the year's best eleven.
+  ///
+  /// In en, this message translates to:
+  /// **'Team of the Year'**
+  String get awardTeamOfYear;
+
+  /// Inbox: the manager's players were honoured at the year-end awards event.
+  ///
+  /// In en, this message translates to:
+  /// **'Nations Gala {year}: your players honoured'**
+  String newsGalaOwnTitle(int year);
+
+  /// Inbox body: the names of the manager's players honoured at the awards event.
+  ///
+  /// In en, this message translates to:
+  /// **'Honoured at the gala: {names}.'**
+  String newsGalaOwnBody(String names);
 }
 
 class _AppLocalizationsDelegate

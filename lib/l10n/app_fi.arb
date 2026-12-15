@@ -5833,5 +5833,20 @@
   "regionalCupLegendBestRunnerUp": "Vihreä: tämänhetkisen tilanteen mukaan lohkovoittajat ja paras kakkonen jatkavat välieriin",
   "euro28RunnersUpTitle": "KAKKOSSIJOJEN JÄRJESTYS",
   "euro28RunnersUpDirect": "Vihreä: {count} parasta kakkosta pääsee suoraan lopputurnaukseen",
-  "euro28RunnersUpOrder": "Järjestys pisteiden, sitten maalieron, tehtyjen maalien ja voittojen mukaan."
+  "euro28RunnersUpOrder": "Järjestys pisteiden, sitten maalieron, tehtyjen maalien ja voittojen mukaan.",
+  "galaTitle": "Kansakuntien gaala {year}",
+  "galaSub": "Vuoden palkinnot: jokaisen maanosan paras, nuori pelaaja, vuoden joukkue ja vuoden pelaaja.",
+  "galaSkipToResults": "Siirry tuloksiin",
+  "galaCatContinents": "Jokaisen maanosan paras",
+  "galaContinentBest": "Paras pelaaja: {continent}",
+  "galaNominees": "EHDOKKAAT",
+  "galaWinner": "VOITTAJA",
+  "galaSkipCategory": "Ohita kategoria",
+  "galaSkipAll": "Ohita seremonia",
+  "galaNext": "Seuraava",
+  "galaResults": "Tulokset",
+  "awardContinentPlayerOfYear": "Vuoden maanosan pelaaja",
+  "awardTeamOfYear": "Vuoden joukkue",
+  "newsGalaOwnTitle": "Kansakuntien gaala {year}: pelaajasi palkittiin",
+  "newsGalaOwnBody": "Palkittu gaalassa: {names}."
 }

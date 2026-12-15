@@ -5833,5 +5833,20 @@
   "regionalCupLegendBestRunnerUp": "Зелёный: на данный момент в полуфинал проходят победители групп и лучшая команда со второго места",
   "euro28RunnersUpTitle": "РЕЙТИНГ ВТОРЫХ МЕСТ",
   "euro28RunnersUpDirect": "Зелёный: {count} лучших команд со вторых мест выходят прямо в финальный турнир",
-  "euro28RunnersUpOrder": "Порядок по очкам, затем по разнице мячей, забитым мячам и победам."
+  "euro28RunnersUpOrder": "Порядок по очкам, затем по разнице мячей, забитым мячам и победам.",
+  "galaTitle": "Гала наций {year}",
+  "galaSub": "Награды года: лучший на каждом континенте, молодой игрок, команда года и игрок года.",
+  "galaSkipToResults": "К результатам",
+  "galaCatContinents": "Лучшие на каждом континенте",
+  "galaContinentBest": "Лучший игрок: {continent}",
+  "galaNominees": "НОМИНАНТЫ",
+  "galaWinner": "ПОБЕДИТЕЛЬ",
+  "galaSkipCategory": "Пропустить категорию",
+  "galaSkipAll": "Пропустить церемонию",
+  "galaNext": "Далее",
+  "galaResults": "Результаты",
+  "awardContinentPlayerOfYear": "Лучший игрок континента",
+  "awardTeamOfYear": "Команда года",
+  "newsGalaOwnTitle": "Гала наций {year}: ваши игроки награждены",
+  "newsGalaOwnBody": "Награждены на гала-вечере: {names}."
 }
