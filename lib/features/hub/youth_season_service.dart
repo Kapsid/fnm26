@@ -24,7 +24,6 @@ import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/player/youth_depth.dart';
-import 'package:fnm/domain/services/squad/youth_eligibility.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
 import 'package:fnm/domain/services/tactics/youth_tactic_resolver.dart';
