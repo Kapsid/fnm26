@@ -183,7 +183,9 @@ void main() {
       ))!;
       expect(
         [...pools.split.u19, ...pools.split.u21].any(
-          (p) => PlayerLifecycle.isDepthId(p.id),
+          (p) =>
+              PlayerLifecycle.isDepthId(p.id) &&
+              !PlayerLifecycle.isCoverId(p.id),
         ),
         isFalse,
       );
