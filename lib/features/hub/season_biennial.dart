@@ -82,6 +82,12 @@ extension SeasonBiennial on SeasonService {
       edition: 1,
     )).where((t) => t.standings.any((s) => s.nationId == career.nationId));
     if (mine.isEmpty) return;
+    // The second campaign is drawn at a ceremony of its own, as the first
+    // was: the first's mark is lifted, so the hub's next stop before its
+    // first window is the qualifying draw (its groups, fixtures and this
+    // news wait behind it, see [DrawNews]). It used to be news alone, the
+    // one qualifying draw of the cycle the manager never got to watch.
+    await _comp.unmarkDrawWatched(careerId, cycle, continentalQualDrawKind);
     final year = ContinentalBiennial.finalsYear(
       africa,
       wcYear,
@@ -92,7 +98,7 @@ extension SeasonBiennial on SeasonService {
     await _comp.addTextMessage(
       l: _l,
       careerId: careerId,
-      dedupKey: 'contqdraw:$year',
+      dedupKey: '${DrawNews.biennialQualPrefix}:$year',
       category: 'news',
       // The title names the edition (its body already says the year).
       title: MsgText(MsgKey.newsBiennialQualDrawTitle, [

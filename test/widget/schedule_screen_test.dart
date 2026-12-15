@@ -188,9 +188,34 @@ void main() {
     expect(world.year, wcYear);
     expect(world.from, DateTime(wcYear, 6, 11));
     expect(world.until, DateTime(wcYear, 7, 19));
-    expect(world.hostIds, isNotEmpty);
+    // No host is named before its ceremony: the banner on the World
+    // Championship's placeholder named the hosts to a manager still playing
+    // his Nations Cup, long before the host selection.
+    expect(world.hostIds, isEmpty);
+    expect(finals.first.hostIds, isEmpty);
     expect(finals.first.year, wcYear - 2);
     expect(finals.first.from.isBefore(world.from), isTrue);
+  });
+
+  testWidgets('a finals placeholder names its hosts once they are shown', (
+    tester,
+  ) async {
+    final save = await seedSave(tester);
+    final cycle = save.career.cyclePointer;
+    final finals = (await tester.runAsync(() async {
+      final comp = save.container.read(competitionRepositoryProvider);
+      await comp.markDrawWatched(save.careerId, cycle, worldCupHostDrawKind);
+      await comp.markDrawWatched(
+        save.careerId,
+        cycle,
+        continentalHostDrawKind,
+      );
+      save.container.invalidate(hubDataProvider);
+      return save.container.read(scheduleFinalsProvider(save.careerId).future);
+    }))!;
+    expect(finals.map((f) => f.confederation), [isNotNull, isNull]);
+    expect(finals.last.hostIds, isNotEmpty);
+    expect(finals.first.hostIds, isNotEmpty);
   });
 
   group('a finals still to be reached', () {

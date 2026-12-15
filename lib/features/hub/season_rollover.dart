@@ -76,6 +76,9 @@ extension SeasonRollover on SeasonService {
     // fixtures were out of reach and the verdict could never be filed at all.
     // Deduped per cycle and tier, so this is a no-op when it already landed.
     await _gradeObjectivesIfDecided(careerId);
+    // Likewise an exit from the finals: filed under the cycle it happened in,
+    // never read off the next one's fixtures.
+    await _fileEliminationsDue(careerId);
 
     // Settle the finishing cycle's finances: bank income, then commit the
     // manager's allocation for the cycle about to begin. The sum (income

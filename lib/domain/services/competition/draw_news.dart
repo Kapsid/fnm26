@@ -13,12 +13,19 @@
 /// World Championship year of its cycle (or a year two before it), and is
 /// shown only once the ceremony's `draws_watched` mark is in that cycle.
 abstract final class DrawNews {
+  /// The dedup-key prefix of the news of a biennial championship's second
+  /// qualifying draw (Africa's), held behind its ceremony.
+  static const String biennialQualPrefix = 'contqdraw2';
+
   /// The draw marks (`draws_watched` kinds) that unlock news, by the prefix
   /// of its message's dedup key. The values are the hub's own keys: the
   /// continental qualifying draw, the intercontinental play-off and
   /// Europe's play-off paths. A draw with no ceremony (Asia's first round,
-  /// a biennial edition's qualifying groups) is news the day it is made.
+  /// its championship's groups) is news the day it is made.
   static const Map<String, String> heldBy = {
+    // Africa's second qualifying campaign of a biennial cycle, shown at its
+    // own qualifying ceremony (the first's mark is lifted when it is drawn).
+    biennialQualPrefix: 'contQualDraw',
     // Asia's second round (see `AfcQualifying`), shown at its qualifying
     // ceremony.
     'afc2': 'contQualDraw',
