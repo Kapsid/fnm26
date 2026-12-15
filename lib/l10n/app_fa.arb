@@ -5833,5 +5833,15 @@
   "regionalCupLegendBestRunnerUp": "سبز: با وضعیت فعلی، سرگروه‌ها و بهترین تیم دوم راهی نیمه‌نهایی",
   "euro28RunnersUpTitle": "رده‌بندی تیم‌های دوم",
   "euro28RunnersUpDirect": "سبز: {count} تیم دوم برتر مستقیم به مرحله نهایی می‌روند",
-  "euro28RunnersUpOrder": "ترتیب بر اساس امتیاز، سپس تفاضل گل، گل‌های زده و بردها."
+  "euro28RunnersUpOrder": "ترتیب بر اساس امتیاز، سپس تفاضل گل، گل‌های زده و بردها.",
+  "newsNcPlayoffTitle": "پلی‌آف لیگ {upper}/{lower}",
+  "newsNcPlayoffBody": "یک پلی‌آف دو بازی مقابل {opponent} در مارس جایگاه دورهٔ بعد را تعیین می‌کند: برنده در لیگ {upper} و بازنده در لیگ {lower} بازی می‌کند.",
+  "newsNcPlayoffWonTitle": "پیروزی در پلی‌آف: لیگ {league}",
+  "newsNcPlayoffWonBody": "{opponent} در دو بازی شکست خورد: دورهٔ بعد در لیگ {league} برگزار می‌شود.",
+  "newsNcPlayoffLostTitle": "شکست در پلی‌آف: لیگ {league}",
+  "newsNcPlayoffLostBody": "{opponent} دیدار رفت و برگشت را برد: دورهٔ بعد در لیگ {league} برگزار می‌شود.",
+  "ncLegendPlayoff": "پلی‌آف: تیم سوم مقابل تیم دوم لیگ پایین‌تر، رفت و برگشت در مارس",
+  "ncPlayoffsTitle": "پلی‌آف صعود و سقوط",
+  "ncPlayoffsBoundary": "لیگ {upper} / لیگ {lower}",
+  "ncPlayoffsNote": "دو بازی در مارس: برنده دورهٔ بعد را در لیگ بالاتر و بازنده در لیگ پایین‌تر بازی می‌کند."
 }

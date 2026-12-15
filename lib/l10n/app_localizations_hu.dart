@@ -23034,4 +23034,50 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Sorrend: pontszám, majd gólkülönbség, szerzett gólok és győzelmek.';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Osztályozó: $upper/$lower liga';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'Márciusban kétmeccses osztályozó dönt a következő kiírásról a(z) $opponent ellen: a győztes a(z) $upper ligában, a vesztes a(z) $lower ligában játszik.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Osztályozó megnyerve: $league liga';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent legyőzve két meccsen: a következő kiírás a(z) $league ligában zajlik.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Osztályozó elvesztve: $league liga';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent nyerte a párharcot: a következő kiírás a(z) $league ligában zajlik.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Osztályozó: egy csoportharmadik az alsóbb liga egyik csoportmásodikja ellen, oda-vissza márciusban';
+
+  @override
+  String get ncPlayoffsTitle => 'Feljutási és kiesési osztályozók';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return '$upper liga / $lower liga';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'Két meccs márciusban: a győztes a következő kiírásban a magasabb ligában, a vesztes az alacsonyabban játszik.';
 }

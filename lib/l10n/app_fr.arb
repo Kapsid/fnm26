@@ -5833,5 +5833,15 @@
   "regionalCupLegendBestRunnerUp": "Vert : les premiers de groupe et le meilleur deuxième, qualifiés pour les demi-finales, en l'état",
   "euro28RunnersUpTitle": "CLASSEMENT DES DEUXIÈMES",
   "euro28RunnersUpDirect": "Vert : les {count} meilleurs deuxièmes vont directement en phase finale",
-  "euro28RunnersUpOrder": "Classement aux points, puis à la différence de buts, aux buts marqués et aux victoires."
+  "euro28RunnersUpOrder": "Classement aux points, puis à la différence de buts, aux buts marqués et aux victoires.",
+  "newsNcPlayoffTitle": "Barrage Ligue {upper}/{lower}",
+  "newsNcPlayoffBody": "Un barrage aller-retour contre {opponent} en mars décide de la prochaine édition : le vainqueur jouera en Ligue {upper}, le perdant en Ligue {lower}.",
+  "newsNcPlayoffWonTitle": "Barrage gagné : Ligue {league}",
+  "newsNcPlayoffWonBody": "{opponent} battu sur deux matchs : la prochaine édition se joue en Ligue {league}.",
+  "newsNcPlayoffLostTitle": "Barrage perdu : Ligue {league}",
+  "newsNcPlayoffLostBody": "{opponent} a remporté la double confrontation : la prochaine édition se joue en Ligue {league}.",
+  "ncLegendPlayoff": "Barrage : un troisième contre un deuxième de la ligue inférieure, aller-retour en mars",
+  "ncPlayoffsTitle": "Barrages de promotion et relégation",
+  "ncPlayoffsBoundary": "Ligue {upper} / Ligue {lower}",
+  "ncPlayoffsNote": "Deux matchs en mars : le vainqueur joue la prochaine édition dans la ligue supérieure, le perdant dans l’inférieure."
 }

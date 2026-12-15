@@ -44,6 +44,8 @@ void main() {
       nations: b.nations,
       maxTier: b.maxTier,
       naRoute: r,
+      hasPlayoffs: false,
+      playoffLegs: const [],
     );
     return make(route(make(null)));
   }

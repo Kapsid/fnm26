@@ -22720,4 +22720,50 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'เรียงตามคะแนน จากนั้นผลต่างประตู ประตูที่ยิงได้ และจำนวนชนะ';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'เพลย์ออฟลีก $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'เพลย์ออฟสองนัดกับ $opponent ในเดือนมีนาคมจะตัดสินรายการครั้งถัดไป: ผู้ชนะเล่นในลีก $upper ผู้แพ้เล่นในลีก $lower';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'ชนะเพลย์ออฟ: ลีก $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return 'เอาชนะ $opponent ได้ในสองนัด: รายการครั้งถัดไปเล่นในลีก $league';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'แพ้เพลย์ออฟ: ลีก $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent ชนะการพบกันสองนัด: รายการครั้งถัดไปเล่นในลีก $league';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'เพลย์ออฟ: ทีมอันดับสามพบทีมอันดับสองของลีกล่าง เหย้าและเยือนในเดือนมีนาคม';
+
+  @override
+  String get ncPlayoffsTitle => 'เพลย์ออฟเลื่อนชั้น/ตกชั้น';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'ลีก $upper / ลีก $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'สองนัดในเดือนมีนาคม: ผู้ชนะเล่นรายการครั้งถัดไปในลีกที่สูงกว่า ผู้แพ้ในลีกที่ต่ำกว่า';
 }

@@ -5833,5 +5833,15 @@
   "regionalCupLegendBestRunnerUp": "Verde: por agora, os vencedores dos grupos e o melhor segundo seguem para as meias-finais",
   "euro28RunnersUpTitle": "CLASSIFICAÇÃO DOS SEGUNDOS",
   "euro28RunnersUpDirect": "Verde: os {count} melhores segundos vão diretamente à fase final",
-  "euro28RunnersUpOrder": "Ordem por pontos, depois saldo de gols, gols marcados e vitórias."
+  "euro28RunnersUpOrder": "Ordem por pontos, depois saldo de gols, gols marcados e vitórias.",
+  "newsNcPlayoffTitle": "Play-off Liga {upper}/{lower}",
+  "newsNcPlayoffBody": "Um play-off a duas mãos contra {opponent} em março decide a próxima edição: o vencedor joga na Liga {upper}, o derrotado na Liga {lower}.",
+  "newsNcPlayoffWonTitle": "Play-off vencido: Liga {league}",
+  "newsNcPlayoffWonBody": "{opponent} batido em duas mãos: a próxima edição joga-se na Liga {league}.",
+  "newsNcPlayoffLostTitle": "Play-off perdido: Liga {league}",
+  "newsNcPlayoffLostBody": "{opponent} venceu a eliminatória: a próxima edição joga-se na Liga {league}.",
+  "ncLegendPlayoff": "Play-off: um terceiro contra um segundo da liga abaixo, a duas mãos em março",
+  "ncPlayoffsTitle": "Play-offs de subida e descida",
+  "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
+  "ncPlayoffsNote": "Duas mãos em março: o vencedor joga a próxima edição na liga superior, o derrotado na inferior."
 }

@@ -5833,5 +5833,15 @@
   "regionalCupLegendBestRunnerUp": "เขียว: ตามสถานการณ์ตอนนี้ แชมป์กลุ่มและอันดับสองที่ดีที่สุดผ่านเข้ารอบรองชนะเลิศ",
   "euro28RunnersUpTitle": "อันดับทีมรองแชมป์กลุ่ม",
   "euro28RunnersUpDirect": "สีเขียว: รองแชมป์กลุ่มที่ดีที่สุด {count} ทีมผ่านเข้ารอบสุดท้ายโดยตรง",
-  "euro28RunnersUpOrder": "เรียงตามคะแนน จากนั้นผลต่างประตู ประตูที่ยิงได้ และจำนวนชนะ"
+  "euro28RunnersUpOrder": "เรียงตามคะแนน จากนั้นผลต่างประตู ประตูที่ยิงได้ และจำนวนชนะ",
+  "newsNcPlayoffTitle": "เพลย์ออฟลีก {upper}/{lower}",
+  "newsNcPlayoffBody": "เพลย์ออฟสองนัดกับ {opponent} ในเดือนมีนาคมจะตัดสินรายการครั้งถัดไป: ผู้ชนะเล่นในลีก {upper} ผู้แพ้เล่นในลีก {lower}",
+  "newsNcPlayoffWonTitle": "ชนะเพลย์ออฟ: ลีก {league}",
+  "newsNcPlayoffWonBody": "เอาชนะ {opponent} ได้ในสองนัด: รายการครั้งถัดไปเล่นในลีก {league}",
+  "newsNcPlayoffLostTitle": "แพ้เพลย์ออฟ: ลีก {league}",
+  "newsNcPlayoffLostBody": "{opponent} ชนะการพบกันสองนัด: รายการครั้งถัดไปเล่นในลีก {league}",
+  "ncLegendPlayoff": "เพลย์ออฟ: ทีมอันดับสามพบทีมอันดับสองของลีกล่าง เหย้าและเยือนในเดือนมีนาคม",
+  "ncPlayoffsTitle": "เพลย์ออฟเลื่อนชั้น/ตกชั้น",
+  "ncPlayoffsBoundary": "ลีก {upper} / ลีก {lower}",
+  "ncPlayoffsNote": "สองนัดในเดือนมีนาคม: ผู้ชนะเล่นรายการครั้งถัดไปในลีกที่สูงกว่า ผู้แพ้ในลีกที่ต่ำกว่า"
 }

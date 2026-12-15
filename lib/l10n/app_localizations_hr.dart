@@ -23442,4 +23442,50 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Poredak po bodovima, zatim gol-razlici, postignutim golovima i pobjedama.';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Doigravanje Liga $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'Doigravanje u dvije utakmice protiv $opponent u ožujku odlučuje o sljedećem izdanju: pobjednik igra u Ligi $upper, poraženi u Ligi $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Doigravanje dobiveno: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent svladan u dvije utakmice: sljedeće izdanje igra se u Ligi $league.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Doigravanje izgubljeno: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent je dobio dvoboj: sljedeće izdanje igra se u Ligi $league.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Doigravanje: trećeplasirani protiv drugoplasiranog iz niže lige, kod kuće i u gostima u ožujku';
+
+  @override
+  String get ncPlayoffsTitle => 'Doigravanje za ulazak i ispadanje';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'Liga $upper / Liga $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'Dvije utakmice u ožujku: pobjednik sljedeće izdanje igra u višoj ligi, poraženi u nižoj.';
 }

@@ -5833,5 +5833,15 @@
   "regionalCupLegendBestRunnerUp": "Grøn: gruppevinderne og den bedste toer går videre til semifinalerne, som det står nu",
   "euro28RunnersUpTitle": "RANGLISTE OVER GRUPPETOERE",
   "euro28RunnersUpDirect": "Grøn: de {count} bedste gruppetoere går direkte til slutrunden",
-  "euro28RunnersUpOrder": "Rækkefølge efter point, derefter målforskel, scorede mål og sejre."
+  "euro28RunnersUpOrder": "Rækkefølge efter point, derefter målforskel, scorede mål og sejre.",
+  "newsNcPlayoffTitle": "Playoff Liga {upper}/{lower}",
+  "newsNcPlayoffBody": "En playoff over to kampe mod {opponent} i marts afgør næste udgave: vinderen spiller i Liga {upper}, taberen i Liga {lower}.",
+  "newsNcPlayoffWonTitle": "Playoff vundet: Liga {league}",
+  "newsNcPlayoffWonBody": "{opponent} slået over to kampe: næste udgave spilles i Liga {league}.",
+  "newsNcPlayoffLostTitle": "Playoff tabt: Liga {league}",
+  "newsNcPlayoffLostBody": "{opponent} vandt opgøret: næste udgave spilles i Liga {league}.",
+  "ncLegendPlayoff": "Playoff: en treer mod en toer fra ligaen under, ude og hjemme i marts",
+  "ncPlayoffsTitle": "Op- og nedrykningsplayoff",
+  "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
+  "ncPlayoffsNote": "To kampe i marts: vinderen spiller næste udgave i den højere liga, taberen i den lavere."
 }

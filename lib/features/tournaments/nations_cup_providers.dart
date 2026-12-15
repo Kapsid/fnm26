@@ -50,6 +50,12 @@ typedef NationsCupData = ({
   /// North America's cup: the North American championship it feeds and the
   /// rows marked for it (see [naChampionshipRoute]); null for the others.
   NaChampionshipRoute? naRoute,
+
+  /// Whether this edition plays promotion/relegation play-offs (an edition
+  /// drawn before them keeps the direct rule), and their legs once drawn
+  /// (see `SeasonNcPlayoffs`).
+  bool hasPlayoffs,
+  List<Fixture> playoffLegs,
 });
 
 /// Which cup: `confederation`'s, or (null) the manager's own, Europe's for a
@@ -152,6 +158,17 @@ nationsCupProvider = FutureProvider.autoDispose.family<NationsCupData?, NationsC
   final quarters = await round('NQF');
   final semis = await round('NSF');
   final finalFx = await round('NFINAL');
+  final playoffLegs = [
+    ...await round(NationsCup.playoffLeg1),
+    ...await round(NationsCup.playoffLeg2),
+  ];
+  final hasPlayoffs =
+      cup.format == NationsCupFormat.ladder &&
+      await comp.hasWatchedDraw(
+        careerId,
+        career.cyclePointer,
+        NationsCup.playoffsKind(conf, edition ?? Calendar2.firstEdition),
+      );
   final maxTier = NationsCup.lowestTier(
     tiers: tiers,
     confederation: conf,
@@ -221,5 +238,7 @@ nationsCupProvider = FutureProvider.autoDispose.family<NationsCupData?, NationsC
             groups: groups,
           )
         : null,
+    hasPlayoffs: hasPlayoffs,
+    playoffLegs: playoffLegs,
   );
 });

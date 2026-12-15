@@ -1147,6 +1147,16 @@ class CareerService {
         fixtureRound: 'NGROUP',
         edition: edition,
       );
+      // Drawn with its promotion/relegation play-offs (see
+      // `SeasonNcPlayoffs`): an edition drawn before them keeps the direct
+      // rule.
+      if (info.format == NationsCupFormat.ladder) {
+        await comp.markDrawWatched(
+          careerId,
+          cycle,
+          NationsCup.playoffsKind(confederation, edition),
+        );
+      }
     }
   }
 

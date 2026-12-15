@@ -956,6 +956,7 @@ abstract final class YFeed {
     if (round == 'EPFINAL') return YStakes.knockout;
     // And a two-legged European play-off tie (`Euro28`).
     if (round == 'EPL1' || round == 'EPL2') return YStakes.knockout;
+    if (round == 'NPOL1' || round == 'NPOL2') return YStakes.knockout;
     // And the World Championship's calendar2 path finals (Europe's and the
     // intercontinental play-off's).
     if (round == 'UPFINAL' || round == 'ICFINAL') return YStakes.knockout;

@@ -23085,4 +23085,50 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Ordning efter poäng, sedan målskillnad, gjorda mål och vinster.';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Kval Liga $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'Ett kval över två matcher mot $opponent i mars avgör nästa upplaga: vinnaren spelar i Liga $upper, förloraren i Liga $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Kval vunnet: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent besegrat över två matcher: nästa upplaga spelas i Liga $league.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Kval förlorat: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent vann dubbelmötet: nästa upplaga spelas i Liga $league.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Kval: en trea mot en tvåa från ligan under, hemma och borta i mars';
+
+  @override
+  String get ncPlayoffsTitle => 'Kval för upp- och nedflyttning';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'Liga $upper / Liga $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'Två matcher i mars: vinnaren spelar nästa upplaga i den högre ligan, förloraren i den lägre.';
 }

@@ -23202,4 +23202,50 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Ordine per punti, poi differenza reti, gol segnati e vittorie.';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Spareggio Lega $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'Uno spareggio di andata e ritorno contro $opponent a marzo decide la prossima edizione: chi vince giocherà in Lega $upper, chi perde in Lega $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Spareggio vinto: Lega $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent battuto in due partite: la prossima edizione si gioca in Lega $league.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Spareggio perso: Lega $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent ha vinto il doppio confronto: la prossima edizione si gioca in Lega $league.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Spareggio: una terza contro una seconda della lega inferiore, andata e ritorno a marzo';
+
+  @override
+  String get ncPlayoffsTitle => 'Spareggi promozione/retrocessione';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'Lega $upper / Lega $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'Andata e ritorno a marzo: chi vince gioca la prossima edizione nella lega superiore, chi perde in quella inferiore.';
 }

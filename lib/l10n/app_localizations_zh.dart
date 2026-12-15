@@ -22273,4 +22273,48 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get euro28RunnersUpOrder => '依次按积分、净胜球、进球数和胜场数排名。';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return '$upper/$lower级联赛附加赛';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return '3月与$opponent的两回合附加赛将决定下一届的归属：胜者进入$upper级联赛，负者进入$lower级联赛。';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return '附加赛获胜：$league级联赛';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '两回合击败$opponent：下一届在$league级联赛进行。';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return '附加赛失利：$league级联赛';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent赢下两回合对决：下一届在$league级联赛进行。';
+  }
+
+  @override
+  String get ncLegendPlayoff => '附加赛：小组第三对阵下一级联赛的小组第二，3月主客场';
+
+  @override
+  String get ncPlayoffsTitle => '升降级附加赛';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return '$upper级联赛 / $lower级联赛';
+  }
+
+  @override
+  String get ncPlayoffsNote => '3月两回合：胜者下一届参加更高一级联赛，负者参加更低一级联赛。';
 }

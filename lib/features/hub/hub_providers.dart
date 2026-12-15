@@ -197,6 +197,7 @@ part 'season_confed_playoffs.dart';
 part 'season_cycle.dart';
 part 'season_euro_playoffs.dart';
 part 'season_finals.dart';
+part 'season_nc_playoffs.dart';
 part 'season_friendly_cups.dart';
 part 'season_regional_cups.dart';
 part 'season_rollover.dart';

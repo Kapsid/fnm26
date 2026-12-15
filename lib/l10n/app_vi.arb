@@ -5833,5 +5833,15 @@
   "regionalCupLegendBestRunnerUp": "Xanh lá: theo hiện tại, các đội nhất bảng và đội nhì tốt nhất vào bán kết",
   "euro28RunnersUpTitle": "BẢNG XẾP HẠNG CÁC ĐỘI NHÌ",
   "euro28RunnersUpDirect": "Xanh lá: {count} đội nhì tốt nhất vào thẳng vòng chung kết",
-  "euro28RunnersUpOrder": "Xếp theo điểm, rồi hiệu số, số bàn thắng và số trận thắng."
+  "euro28RunnersUpOrder": "Xếp theo điểm, rồi hiệu số, số bàn thắng và số trận thắng.",
+  "newsNcPlayoffTitle": "Play-off Hạng {upper}/{lower}",
+  "newsNcPlayoffBody": "Trận play-off hai lượt gặp {opponent} vào tháng Ba sẽ quyết định giải kế tiếp: đội thắng đá ở Hạng {upper}, đội thua ở Hạng {lower}.",
+  "newsNcPlayoffWonTitle": "Thắng play-off: Hạng {league}",
+  "newsNcPlayoffWonBody": "Vượt qua {opponent} sau hai lượt: giải kế tiếp đá ở Hạng {league}.",
+  "newsNcPlayoffLostTitle": "Thua play-off: Hạng {league}",
+  "newsNcPlayoffLostBody": "{opponent} thắng chung cuộc: giải kế tiếp đá ở Hạng {league}.",
+  "ncLegendPlayoff": "Play-off: đội hạng ba gặp đội nhì của hạng dưới, lượt đi và lượt về vào tháng Ba",
+  "ncPlayoffsTitle": "Play-off thăng/xuống hạng",
+  "ncPlayoffsBoundary": "Hạng {upper} / Hạng {lower}",
+  "ncPlayoffsNote": "Hai lượt vào tháng Ba: đội thắng đá giải kế tiếp ở hạng trên, đội thua ở hạng dưới."
 }

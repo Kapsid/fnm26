@@ -35702,5 +35702,98 @@
   "euro28RunnersUpOrder": "Ranked on points, then goal difference, goals scored and wins.",
   "@euro28RunnersUpOrder": {
     "description": "Legend line on the runners-up ranking card: the order of the tiebreaks used to rank the runners-up across the groups."
+  },
+  "newsNcPlayoffTitle": "League {upper}/{lower} play-off",
+  "@newsNcPlayoffTitle": {
+    "description": "Inbox title: the manager's nation is in a Nations Cup promotion/relegation play-off between two leagues (letters).",
+    "placeholders": {
+      "upper": {
+        "type": "String"
+      },
+      "lower": {
+        "type": "String"
+      }
+    }
+  },
+  "newsNcPlayoffBody": "A two-legged play-off against {opponent} in March decides where the next edition is played: the winner in League {upper}, the loser in League {lower}.",
+  "@newsNcPlayoffBody": {
+    "description": "Inbox body: the two-legged March play-off, its opponent and the two leagues at stake (letters).",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      },
+      "upper": {
+        "type": "String"
+      },
+      "lower": {
+        "type": "String"
+      }
+    }
+  },
+  "newsNcPlayoffWonTitle": "Play-off won: League {league}",
+  "@newsNcPlayoffWonTitle": {
+    "description": "Inbox title: Nations Cup play-off won; league is where the nation plays next edition (letter).",
+    "placeholders": {
+      "league": {
+        "type": "String"
+      }
+    }
+  },
+  "newsNcPlayoffWonBody": "{opponent} beaten over two legs: the next edition is played in League {league}.",
+  "@newsNcPlayoffWonBody": {
+    "description": "Inbox body: play-off won against the opponent; league (letter) of the next edition.",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      },
+      "league": {
+        "type": "String"
+      }
+    }
+  },
+  "newsNcPlayoffLostTitle": "Play-off lost: League {league}",
+  "@newsNcPlayoffLostTitle": {
+    "description": "Inbox title: Nations Cup play-off lost; league is where the nation plays next edition (letter).",
+    "placeholders": {
+      "league": {
+        "type": "String"
+      }
+    }
+  },
+  "newsNcPlayoffLostBody": "{opponent} took the tie over two legs: the next edition is played in League {league}.",
+  "@newsNcPlayoffLostBody": {
+    "description": "Inbox body: play-off lost to the opponent; league (letter) of the next edition.",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      },
+      "league": {
+        "type": "String"
+      }
+    }
+  },
+  "ncLegendPlayoff": "Play-off: a third-placed side against a runner-up of the league below, home and away in March",
+  "@ncLegendPlayoff": {
+    "description": "Nations Cup table legend: the play-off colour (third-placed sides and runners-up of the league below)."
+  },
+  "ncPlayoffsTitle": "Promotion/relegation play-offs",
+  "@ncPlayoffsTitle": {
+    "description": "Nations Cup screen: heading of the promotion/relegation play-offs section."
+  },
+  "ncPlayoffsBoundary": "League {upper} / League {lower}",
+  "@ncPlayoffsBoundary": {
+    "description": "Nations Cup screen: the two leagues (letters) a group of play-off ties is between.",
+    "placeholders": {
+      "upper": {
+        "type": "String"
+      },
+      "lower": {
+        "type": "String"
+      }
+    }
+  },
+  "ncPlayoffsNote": "Two legs in March: the winner plays in the higher league next edition, the loser in the lower one.",
+  "@ncPlayoffsNote": {
+    "description": "Nations Cup screen: one line under the play-offs heading explaining what is at stake."
   }
 }

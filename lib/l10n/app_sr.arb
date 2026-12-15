@@ -5833,5 +5833,15 @@
   "regionalCupLegendBestRunnerUp": "Зелено: према тренутном стању у полуфинале пролазе победници група и најбољи другопласирани тим",
   "euro28RunnersUpTitle": "РАНГ-ЛИСТА ДРУГОПЛАСИРАНИХ",
   "euro28RunnersUpDirect": "Зелено: {count} најбољих другопласираних иде директно на завршни турнир",
-  "euro28RunnersUpOrder": "Редослед по бодовима, затим гол-разлици, датим головима и победама."
+  "euro28RunnersUpOrder": "Редослед по бодовима, затим гол-разлици, датим головима и победама.",
+  "newsNcPlayoffTitle": "Baraž Liga {upper}/{lower}",
+  "newsNcPlayoffBody": "Baraž u dve utakmice protiv {opponent} u martu odlučuje o sledećem izdanju: pobednik igra u Ligi {upper}, poraženi u Ligi {lower}.",
+  "newsNcPlayoffWonTitle": "Baraž dobijen: Liga {league}",
+  "newsNcPlayoffWonBody": "{opponent} savladan u dve utakmice: sledeće izdanje igra se u Ligi {league}.",
+  "newsNcPlayoffLostTitle": "Baraž izgubljen: Liga {league}",
+  "newsNcPlayoffLostBody": "{opponent} je dobio dvomeč: sledeće izdanje igra se u Ligi {league}.",
+  "ncLegendPlayoff": "Baraž: trećeplasirani protiv drugoplasiranog iz niže lige, kod kuće i u gostima u martu",
+  "ncPlayoffsTitle": "Baraž za ulazak i ispadanje",
+  "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
+  "ncPlayoffsNote": "Dve utakmice u martu: pobednik sledeće izdanje igra u višoj ligi, poraženi u nižoj."
 }

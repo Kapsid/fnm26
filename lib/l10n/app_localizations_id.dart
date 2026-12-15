@@ -22994,4 +22994,50 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Diurutkan berdasarkan poin, lalu selisih gol, gol dicetak, dan kemenangan.';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Play-off Liga $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'Play-off dua leg melawan $opponent pada Maret menentukan edisi berikutnya: pemenang bermain di Liga $upper, yang kalah di Liga $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Play-off dimenangi: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent dikalahkan dalam dua leg: edisi berikutnya dimainkan di Liga $league.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Play-off kalah: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent memenangi duel dua leg: edisi berikutnya dimainkan di Liga $league.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Play-off: peringkat ketiga melawan runner-up liga di bawahnya, kandang dan tandang pada Maret';
+
+  @override
+  String get ncPlayoffsTitle => 'Play-off promosi/degradasi';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'Liga $upper / Liga $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'Dua leg pada Maret: pemenang bermain di liga lebih tinggi pada edisi berikutnya, yang kalah di liga lebih rendah.';
 }

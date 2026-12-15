@@ -107,7 +107,13 @@ import '../../helpers/test_database.dart';
 /// three summers a cycle play other matches on other days, so the ranking
 /// and every result after them can move. Before it, both were
 /// 103223_22896dddc2a61b01.
-const String kSeniorCycleFingerprint = '103374_2d4c615951be9072';
+///
+/// Both re-pinned again on 2026-12-15 for the Nations Cup's promotion and
+/// relegation play-offs (`NationsCup.playoffTies`): each league's thirds meet
+/// the runners-up of the league below over two legs in the March after the
+/// league phase, so more senior matches are played and the ladder moves on
+/// them. Before it, both were 103374_2d4c615951be9072.
+const String kSeniorCycleFingerprint = '104910_1dd0659414330eb9';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -123,7 +129,7 @@ const String kSeniorCycleFingerprint = '103374_2d4c615951be9072';
 /// man and below, who start no senior match and sit on no senior bench
 /// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '103374_2d4c615951be9072';
+    '104910_1dd0659414330eb9';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each

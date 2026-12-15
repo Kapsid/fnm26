@@ -200,6 +200,7 @@ extension SeasonRollover on SeasonService {
       career.cyclePointer,
     );
     var ncTiers = await _careers.nationsCupTiers(careerId);
+    final allPlayoffs = <NcPlayoffResult>[];
     if (ncTiers.isNotEmpty) {
       var moved = false;
       for (final conf in NationsCups.confederations) {
@@ -215,7 +216,20 @@ extension SeasonRollover on SeasonService {
         );
         if (ncTables.isEmpty) continue;
         final groups = NationsCup.ladderGroupsOf(ncTables);
-        ncTiers = NationsCup.promoteRelegate(tiers: ncTiers, groups: groups);
+        // The promotion/relegation play-offs decided in March (none for an
+        // edition drawn before them: the direct rule alone).
+        final playoffs = await ncPlayoffResults(
+          _comp,
+          careerId,
+          conf,
+          Calendar2.gradedEdition(conf, calendar2: closingCal2),
+        );
+        allPlayoffs.addAll(playoffs);
+        ncTiers = NationsCup.promoteRelegate(
+          tiers: ncTiers,
+          groups: groups,
+          playoffs: playoffs,
+        );
         moved = true;
       }
       // Fold any league too small to play into the one above it, the way the
@@ -248,6 +262,7 @@ extension SeasonRollover on SeasonService {
             dedupKey:
                 'ncmove:${career.cyclePointer}:'
                 '${Calendar2.gradedEdition(myConf!, calendar2: true)}',
+            playoffs: allPlayoffs,
           );
         }
       }

@@ -5833,5 +5833,15 @@
   "regionalCupLegendBestRunnerUp": "Berde: sa ngayon, pasok sa semi-finals ang mga nanguna sa grupo at ang pinakamahusay na pumangalawa",
   "euro28RunnersUpTitle": "RANKING NG MGA PUMANGALAWA",
   "euro28RunnersUpDirect": "Berde: ang {count} pinakamahusay na pumangalawa ay diretso sa finals",
-  "euro28RunnersUpOrder": "Inayos ayon sa puntos, saka goal difference, golong naiskor at panalo."
+  "euro28RunnersUpOrder": "Inayos ayon sa puntos, saka goal difference, golong naiskor at panalo.",
+  "newsNcPlayoffTitle": "Play-off ng Liga {upper}/{lower}",
+  "newsNcPlayoffBody": "Isang dalawang-larong play-off laban sa {opponent} sa Marso ang magpapasya sa susunod na edisyon: ang panalo ay lalaro sa Liga {upper}, ang talo sa Liga {lower}.",
+  "newsNcPlayoffWonTitle": "Panalo sa play-off: Liga {league}",
+  "newsNcPlayoffWonBody": "Natalo ang {opponent} sa dalawang laro: sa Liga {league} lalaruin ang susunod na edisyon.",
+  "newsNcPlayoffLostTitle": "Talo sa play-off: Liga {league}",
+  "newsNcPlayoffLostBody": "Nanalo ang {opponent} sa tie: sa Liga {league} lalaruin ang susunod na edisyon.",
+  "ncLegendPlayoff": "Play-off: isang pangatlo laban sa isang pangalawa ng mas mababang liga, home at away sa Marso",
+  "ncPlayoffsTitle": "Mga play-off ng promotion/relegation",
+  "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
+  "ncPlayoffsNote": "Dalawang laro sa Marso: ang panalo ay lalaro sa mas mataas na liga sa susunod na edisyon, ang talo sa mas mababa."
 }

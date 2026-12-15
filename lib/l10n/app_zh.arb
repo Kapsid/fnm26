@@ -5833,5 +5833,15 @@
   "regionalCupLegendBestRunnerUp": "绿色：按目前情况，各小组第一和成绩最好的小组第二晋级半决赛",
   "euro28RunnersUpTitle": "小组第二名排名",
   "euro28RunnersUpDirect": "绿色：成绩最好的{count}个小组第二直接晋级决赛圈",
-  "euro28RunnersUpOrder": "依次按积分、净胜球、进球数和胜场数排名。"
+  "euro28RunnersUpOrder": "依次按积分、净胜球、进球数和胜场数排名。",
+  "newsNcPlayoffTitle": "{upper}/{lower}级联赛附加赛",
+  "newsNcPlayoffBody": "3月与{opponent}的两回合附加赛将决定下一届的归属：胜者进入{upper}级联赛，负者进入{lower}级联赛。",
+  "newsNcPlayoffWonTitle": "附加赛获胜：{league}级联赛",
+  "newsNcPlayoffWonBody": "两回合击败{opponent}：下一届在{league}级联赛进行。",
+  "newsNcPlayoffLostTitle": "附加赛失利：{league}级联赛",
+  "newsNcPlayoffLostBody": "{opponent}赢下两回合对决：下一届在{league}级联赛进行。",
+  "ncLegendPlayoff": "附加赛：小组第三对阵下一级联赛的小组第二，3月主客场",
+  "ncPlayoffsTitle": "升降级附加赛",
+  "ncPlayoffsBoundary": "{upper}级联赛 / {lower}级联赛",
+  "ncPlayoffsNote": "3月两回合：胜者下一届参加更高一级联赛，负者参加更低一级联赛。"
 }

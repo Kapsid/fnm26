@@ -22351,4 +22351,48 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get euro28RunnersUpOrder => '승점, 골득실, 다득점, 승수 순으로 순위를 정합니다.';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return '리그 $upper/$lower 플레이오프';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return '3월 $opponent와의 홈 앤드 어웨이 플레이오프가 다음 대회를 결정한다. 승자는 리그 $upper, 패자는 리그 $lower에서 뛴다.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return '플레이오프 승리: 리그 $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '합계로 $opponent를 꺾었다. 다음 대회는 리그 $league에서 열린다.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return '플레이오프 패배: 리그 $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent가 합계로 이겼다. 다음 대회는 리그 $league에서 열린다.';
+  }
+
+  @override
+  String get ncLegendPlayoff => '플레이오프: 3위 팀과 하위 리그 2위 팀이 3월에 홈 앤드 어웨이로 맞대결';
+
+  @override
+  String get ncPlayoffsTitle => '승강 플레이오프';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return '리그 $upper / 리그 $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote => '3월 두 경기: 승자는 다음 대회에서 상위 리그, 패자는 하위 리그에서 뛴다.';
 }

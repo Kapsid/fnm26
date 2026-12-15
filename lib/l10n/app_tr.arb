@@ -5833,5 +5833,15 @@
   "regionalCupLegendBestRunnerUp": "Yeşil: şu anki duruma göre grup birincileri ve en iyi ikinci yarı finale çıkıyor",
   "euro28RunnersUpTitle": "İKİNCİLER SIRALAMASI",
   "euro28RunnersUpDirect": "Yeşil: en iyi {count} ikinci doğrudan finallere gider",
-  "euro28RunnersUpOrder": "Sıralama puana, sonra averaja, atılan gole ve galibiyete göre."
+  "euro28RunnersUpOrder": "Sıralama puana, sonra averaja, atılan gole ve galibiyete göre.",
+  "newsNcPlayoffTitle": "Lig {upper}/{lower} play-off",
+  "newsNcPlayoffBody": "Mart ayında {opponent} ile oynanacak iki maçlık play-off bir sonraki turnuvayı belirler: kazanan Lig {upper} seviyesinde, kaybeden Lig {lower} seviyesinde oynar.",
+  "newsNcPlayoffWonTitle": "Play-off kazanıldı: Lig {league}",
+  "newsNcPlayoffWonBody": "{opponent} iki maçta geçildi: bir sonraki turnuva Lig {league} seviyesinde oynanacak.",
+  "newsNcPlayoffLostTitle": "Play-off kaybedildi: Lig {league}",
+  "newsNcPlayoffLostBody": "{opponent} eşleşmeyi kazandı: bir sonraki turnuva Lig {league} seviyesinde oynanacak.",
+  "ncLegendPlayoff": "Play-off: bir grup üçüncüsü alt ligin bir grup ikincisine karşı, martta iç saha ve deplasman",
+  "ncPlayoffsTitle": "Yükselme ve düşme play-offları",
+  "ncPlayoffsBoundary": "Lig {upper} / Lig {lower}",
+  "ncPlayoffsNote": "Martta iki maç: kazanan bir sonraki turnuvada üst ligde, kaybeden alt ligde oynar."
 }

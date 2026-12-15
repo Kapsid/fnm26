@@ -22988,4 +22988,50 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'क्रम अंकों से, फिर गोल अंतर, किए गए गोल और जीत से।';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'लीग $upper/$lower प्ले-ऑफ';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'मार्च में $opponent के खिलाफ दो चरणों का प्ले-ऑफ अगले संस्करण का फैसला करेगा: विजेता लीग $upper में, हारने वाला लीग $lower में खेलेगा।';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'प्ले-ऑफ जीता: लीग $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent को दो मैचों में हराया: अगला संस्करण लीग $league में खेला जाएगा।';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'प्ले-ऑफ हारा: लीग $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent ने मुकाबला जीता: अगला संस्करण लीग $league में खेला जाएगा।';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'प्ले-ऑफ: तीसरे स्थान की टीम बनाम निचली लीग की दूसरे स्थान की टीम, मार्च में घरेलू और बाहरी मैच';
+
+  @override
+  String get ncPlayoffsTitle => 'प्रमोशन/रेलीगेशन प्ले-ऑफ';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'लीग $upper / लीग $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'मार्च में दो मैच: विजेता अगले संस्करण में ऊपरी लीग में, हारने वाला निचली लीग में खेलेगा।';
 }

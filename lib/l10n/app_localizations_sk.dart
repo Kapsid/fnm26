@@ -23520,4 +23520,50 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Poradie podľa bodov, potom gólového rozdielu, strelených gólov a víťazstiev.';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Baráž o ligu $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'O tom, kde sa hrá budúci ročník, rozhodne v marci dvojzápasová baráž proti tímu $opponent: víťaz hrá ligu $upper, porazený ligu $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Baráž vyhratá: liga $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent porazený v dvoch zápasoch: budúci ročník sa hrá v lige $league.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Baráž prehratá: liga $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent vyhral dvojzápas: budúci ročník sa hrá v lige $league.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Baráž: tím na treťom mieste proti druhému z nižšej ligy, doma a vonku v marci';
+
+  @override
+  String get ncPlayoffsTitle => 'Baráž o postup a zostup';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'Liga $upper / liga $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'Dva zápasy v marci: víťaz hrá budúci ročník vo vyššej lige, porazený v nižšej.';
 }

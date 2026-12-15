@@ -23305,4 +23305,50 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Kolejność według punktów, potem różnicy bramek, strzelonych goli i zwycięstw.';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Baraż o Ligę $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'O tym, gdzie zagrasz w następnej edycji, zdecyduje dwumecz barażowy z $opponent w marcu: zwycięzca zagra w Lidze $upper, przegrany w Lidze $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Baraż wygrany: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent pokonany w dwumeczu: następna edycja w Lidze $league.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Baraż przegrany: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent wygrał dwumecz: następna edycja w Lidze $league.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Baraż: trzecia drużyna przeciw drugiej z niższej ligi, mecz i rewanż w marcu';
+
+  @override
+  String get ncPlayoffsTitle => 'Baraże o awans i spadek';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'Liga $upper / Liga $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'Dwumecz w marcu: zwycięzca gra w następnej edycji w wyższej lidze, przegrany w niższej.';
 }

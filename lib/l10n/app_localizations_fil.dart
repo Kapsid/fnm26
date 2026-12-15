@@ -23132,4 +23132,50 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Inayos ayon sa puntos, saka goal difference, golong naiskor at panalo.';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Play-off ng Liga $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'Isang dalawang-larong play-off laban sa $opponent sa Marso ang magpapasya sa susunod na edisyon: ang panalo ay lalaro sa Liga $upper, ang talo sa Liga $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Panalo sa play-off: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return 'Natalo ang $opponent sa dalawang laro: sa Liga $league lalaruin ang susunod na edisyon.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Talo sa play-off: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return 'Nanalo ang $opponent sa tie: sa Liga $league lalaruin ang susunod na edisyon.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Play-off: isang pangatlo laban sa isang pangalawa ng mas mababang liga, home at away sa Marso';
+
+  @override
+  String get ncPlayoffsTitle => 'Mga play-off ng promotion/relegation';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'Liga $upper / Liga $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'Dalawang laro sa Marso: ang panalo ay lalaro sa mas mataas na liga sa susunod na edisyon, ang talo sa mas mababa.';
 }

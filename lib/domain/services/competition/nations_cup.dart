@@ -15,6 +15,15 @@ import 'package:fnm/domain/entities/nation.dart';
 /// than candidates, the best winners go up and the worst bottoms go down.
 typedef LadderGroup = ({int tier, GroupStanding winner, GroupStanding bottom});
 
+/// One promotion/relegation play-off between two adjacent leagues: a
+/// third-placed side of League [tier] ([upper]) against a runner-up of the
+/// league below ([lower]), over two legs. The winner plays in League [tier]
+/// next edition, the loser in the league below.
+typedef NcPlayoffTie = ({int tier, int upper, int lower});
+
+/// A decided play-off: who stays (or goes) up, and who goes (or stays) down.
+typedef NcPlayoffResult = ({int tier, int winner, int loser});
+
 /// The Nations Cup league ladder: a confederation's nations split into leagues
 /// of [leagueSize] (League A = tier 0, League B = tier 1, …). The ladder is
 /// seeded from the world ranking for the very first cup, then persisted and
@@ -141,9 +150,16 @@ abstract final class NationsCup {
   /// up, compared across the whole league by points, then goal difference, then
   /// goals — so when there are fewer places than candidates it is the table
   /// that decides who takes them.
+  ///
+  /// [playoffs] are the decided promotion/relegation play-offs between the
+  /// same leagues ([playoffTies]): each winner plays in the higher league next
+  /// edition and each loser in the lower one, so every league keeps its size.
+  /// None (an edition played before the play-offs existed) is the old direct
+  /// rule alone.
   static Map<int, int> promoteRelegate({
     required Map<int, int> tiers,
     required List<LadderGroup> groups,
+    List<NcPlayoffResult> playoffs = const [],
   }) {
     if (groups.isEmpty) return tiers;
     final maxTier = groups.map((g) => g.tier).reduce((a, b) => a > b ? a : b);
@@ -164,8 +180,115 @@ abstract final class NationsCup {
         next[down[i].bottom.nationId] = tier; // relegated
       }
     }
+    for (final p in playoffs) {
+      if (!tiers.containsKey(p.winner) || !tiers.containsKey(p.loser)) continue;
+      next[p.winner] = p.tier;
+      next[p.loser] = p.tier + 1;
+    }
     return next;
   }
+
+  /// The round codes of a play-off's two legs: the runner-up of the lower
+  /// league at home first, the higher league's side at home in the second
+  /// (where extra time and penalties settle a level aggregate).
+  static const String playoffLeg1 = 'NPOL1';
+  static const String playoffLeg2 = 'NPOL2';
+
+  /// The `draws_watched` mark of an edition drawn with play-offs: stamped by
+  /// the draw itself, so an edition drawn before the play-offs existed (an
+  /// older save mid-edition) keeps the direct rule it was drawn with.
+  static String playoffsKind(Confederation conf, int edition) =>
+      'ncPlayoffs1:${conf.name}:$edition';
+
+  /// The play-off legs' days: 20 and 23 March after the league phase played
+  /// in the autumn of [leagueYear], the March window of the real competition
+  /// (clear of the qualifying matchdays, the 3rd to the 12th, and the
+  /// friendly day, the 14th).
+  static ({DateTime leg1, DateTime leg2}) playoffDates(int leagueYear) => (
+    leg1: DateTime(leagueYear + 1, 3, 20),
+    leg2: DateTime(leagueYear + 1, 3, 23),
+  );
+
+  /// Whether [round] is a leg of a promotion/relegation play-off.
+  static bool isPlayoffRound(String? round) =>
+      round == playoffLeg1 || round == playoffLeg2;
+
+  /// The promotion/relegation play-offs a confederation's finished (or, as
+  /// things stand, unfinished) league [tables] produce, as in the real
+  /// competition: between each pair of adjacent leagues the third-placed
+  /// sides of the higher league meet the runners-up of the lower one.
+  ///
+  /// A third-placed side counts only in a group of four or more (in a group
+  /// of three it is the bottom side, relegated outright), a runner-up only in
+  /// a group of three or more (in a group of two it is the bottom). A
+  /// boundary plays as many ties as both sides can fill: when the leagues
+  /// have a different number of groups, the WORST thirds of the higher
+  /// league (the ones most at risk) meet the BEST runners-up of the lower,
+  /// each compared across its league as the ladder compares its winners
+  /// ([ladderGroupsOf]). Within a boundary the best third meets the worst
+  /// runner-up, the second best third the second worst runner-up, and so on.
+  /// Every tie sends one side to each league, so no league grows or shrinks.
+  /// A confederation with a single league has no play-offs.
+  static List<NcPlayoffTie> playoffTies(
+    Iterable<({String name, List<GroupStanding> standings})> tables,
+  ) {
+    final byTier =
+        <int, List<({String name, List<GroupStanding> standings})>>{};
+    for (final t in tables) {
+      if (t.standings.length < 2) continue;
+      (byTier[tierOfGroupName(t.name)] ??= []).add(t);
+    }
+    // Every row comparable across its league (uneven groups judged over the
+    // same matches), keyed by nation.
+    final fair = <int, GroupStanding>{};
+    for (final league in byTier.values) {
+      final adjusted = CrossGroup.comparable([
+        for (final t in league) t.standings,
+      ]);
+      for (var i = 0; i < league.length; i++) {
+        final real = league[i].standings;
+        for (var p = 0; p < real.length && p < adjusted[i].length; p++) {
+          fair[real[p].nationId] = adjusted[i].firstWhere(
+            (s) => s.nationId == real[p].nationId,
+            orElse: () => real[p],
+          );
+        }
+      }
+    }
+    GroupStanding f(GroupStanding s) => fair[s.nationId] ?? s;
+
+    final out = <NcPlayoffTie>[];
+    final order = byTier.keys.toList()..sort();
+    for (final tier in order) {
+      final below = byTier[tier + 1];
+      if (below == null) continue;
+      final thirds = [
+        for (final t in byTier[tier]!)
+          if (t.standings.length >= 4) f(t.standings[2]),
+      ]..sort(_strongerFirst);
+      final seconds = [
+        for (final t in below)
+          if (t.standings.length >= 3) f(t.standings[1]),
+      ]..sort(_strongerFirst);
+      final n = thirds.length < seconds.length ? thirds.length : seconds.length;
+      if (n == 0) continue;
+      // The worst n thirds, best first; the best n runners-up, worst first.
+      final up = thirds.sublist(thirds.length - n);
+      final low = seconds.take(n).toList().reversed.toList();
+      for (var i = 0; i < n; i++) {
+        out.add((tier: tier, upper: up[i].nationId, lower: low[i].nationId));
+      }
+    }
+    return out;
+  }
+
+  /// Every side in a play-off place of [tables] as things stand
+  /// ([playoffTies]): the tables mark them in the play-off colour.
+  static Set<int> playoffZoneOf(
+    Iterable<({String name, List<GroupStanding> standings})> tables,
+  ) => {
+    for (final t in playoffTies(tables)) ...[t.upper, t.lower],
+  };
 
   /// The group winners and bottom sides that [promoteRelegate] would leave
   /// where they are if the tables ended now: when a boundary has fewer places

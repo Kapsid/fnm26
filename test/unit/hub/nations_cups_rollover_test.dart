@@ -9,6 +9,7 @@ import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/seed/seed_source.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
@@ -90,10 +91,24 @@ void main() {
           confederation: conf,
         );
     // Every winner compared over the same matches (League B's groups are
-    // uneven in North America), as the rollover compares them.
+    // uneven in North America), as the rollover compares them, and the
+    // promotion/relegation play-offs decided in March.
     return NationsCup.promoteRelegate(
       tiers: tiers,
       groups: NationsCup.ladderGroupsOf(tables),
+      playoffs: await ncPlayoffResults(
+        c.read(competitionRepositoryProvider),
+        careerId,
+        conf,
+        Calendar2.gradedEdition(
+          conf,
+          calendar2: await isCalendar2(
+            c.read(competitionRepositoryProvider),
+            careerId,
+            0,
+          ),
+        ),
+      ),
     );
   }
 

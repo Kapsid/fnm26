@@ -23200,4 +23200,50 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Volgorde op punten, dan doelsaldo, gemaakte doelpunten en overwinningen.';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Play-off League $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'Een play-off over twee duels tegen $opponent in maart beslist over de volgende editie: de winnaar speelt in League $upper, de verliezer in League $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Play-off gewonnen: League $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent over twee duels verslagen: de volgende editie wordt in League $league gespeeld.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Play-off verloren: League $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent won het tweeluik: de volgende editie wordt in League $league gespeeld.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Play-off: een nummer drie tegen een nummer twee van de league eronder, thuis en uit in maart';
+
+  @override
+  String get ncPlayoffsTitle => 'Promotie/degradatie-play-offs';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'League $upper / League $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'Twee duels in maart: de winnaar speelt de volgende editie in de hogere league, de verliezer in de lagere.';
 }

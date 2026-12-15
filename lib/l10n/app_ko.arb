@@ -5833,5 +5833,15 @@
   "regionalCupLegendBestRunnerUp": "초록: 현재 기준 준결승 진출 (각 조 1위와 최고의 2위)",
   "euro28RunnersUpTitle": "조 2위 순위",
   "euro28RunnersUpDirect": "초록: 상위 {count}개 조 2위 팀이 본선에 직행",
-  "euro28RunnersUpOrder": "승점, 골득실, 다득점, 승수 순으로 순위를 정합니다."
+  "euro28RunnersUpOrder": "승점, 골득실, 다득점, 승수 순으로 순위를 정합니다.",
+  "newsNcPlayoffTitle": "리그 {upper}/{lower} 플레이오프",
+  "newsNcPlayoffBody": "3월 {opponent}와의 홈 앤드 어웨이 플레이오프가 다음 대회를 결정한다. 승자는 리그 {upper}, 패자는 리그 {lower}에서 뛴다.",
+  "newsNcPlayoffWonTitle": "플레이오프 승리: 리그 {league}",
+  "newsNcPlayoffWonBody": "합계로 {opponent}를 꺾었다. 다음 대회는 리그 {league}에서 열린다.",
+  "newsNcPlayoffLostTitle": "플레이오프 패배: 리그 {league}",
+  "newsNcPlayoffLostBody": "{opponent}가 합계로 이겼다. 다음 대회는 리그 {league}에서 열린다.",
+  "ncLegendPlayoff": "플레이오프: 3위 팀과 하위 리그 2위 팀이 3월에 홈 앤드 어웨이로 맞대결",
+  "ncPlayoffsTitle": "승강 플레이오프",
+  "ncPlayoffsBoundary": "리그 {upper} / 리그 {lower}",
+  "ncPlayoffsNote": "3월 두 경기: 승자는 다음 대회에서 상위 리그, 패자는 하위 리그에서 뛴다."
 }

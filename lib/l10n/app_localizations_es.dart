@@ -23217,4 +23217,50 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Orden por puntos, luego diferencia de goles, goles a favor y victorias.';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Promoción Liga $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'Una promoción a doble partido contra $opponent en marzo decide la próxima edición: el ganador jugará en la Liga $upper, el perdedor en la Liga $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Promoción ganada: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent superado en la eliminatoria: la próxima edición se juega en la Liga $league.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Promoción perdida: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent ganó la eliminatoria: la próxima edición se juega en la Liga $league.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Promoción: un tercero contra un segundo de la liga inferior, ida y vuelta en marzo';
+
+  @override
+  String get ncPlayoffsTitle => 'Promociones de ascenso y descenso';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'Liga $upper / Liga $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'Ida y vuelta en marzo: el ganador juega la próxima edición en la liga superior, el perdedor en la inferior.';
 }

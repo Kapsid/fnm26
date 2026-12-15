@@ -5833,5 +5833,15 @@
   "regionalCupLegendBestRunnerUp": "Vihreä: tämänhetkisen tilanteen mukaan lohkovoittajat ja paras kakkonen jatkavat välieriin",
   "euro28RunnersUpTitle": "KAKKOSSIJOJEN JÄRJESTYS",
   "euro28RunnersUpDirect": "Vihreä: {count} parasta kakkosta pääsee suoraan lopputurnaukseen",
-  "euro28RunnersUpOrder": "Järjestys pisteiden, sitten maalieron, tehtyjen maalien ja voittojen mukaan."
+  "euro28RunnersUpOrder": "Järjestys pisteiden, sitten maalieron, tehtyjen maalien ja voittojen mukaan.",
+  "newsNcPlayoffTitle": "Karsinta Liiga {upper}/{lower}",
+  "newsNcPlayoffBody": "Kaksiosainen karsinta joukkuetta {opponent} vastaan maaliskuussa ratkaisee seuraavan kauden: voittaja pelaa liigassa {upper}, häviäjä liigassa {lower}.",
+  "newsNcPlayoffWonTitle": "Karsinta voitettu: liiga {league}",
+  "newsNcPlayoffWonBody": "{opponent} kaatui kahdessa ottelussa: seuraava kausi pelataan liigassa {league}.",
+  "newsNcPlayoffLostTitle": "Karsinta hävitty: liiga {league}",
+  "newsNcPlayoffLostBody": "{opponent} voitti karsintaparin: seuraava kausi pelataan liigassa {league}.",
+  "ncLegendPlayoff": "Karsinta: lohkon kolmonen vastaan alemman liigan kakkonen, koti- ja vierasottelu maaliskuussa",
+  "ncPlayoffsTitle": "Nousu- ja putoamiskarsinnat",
+  "ncPlayoffsBoundary": "Liiga {upper} / liiga {lower}",
+  "ncPlayoffsNote": "Kaksi ottelua maaliskuussa: voittaja pelaa seuraavalla kaudella ylemmässä liigassa, häviäjä alemmassa."
 }

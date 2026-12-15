@@ -5833,5 +5833,15 @@
   "regionalCupLegendBestRunnerUp": "Зелено: засега победителите в групите и най-добрият втори продължават на полуфиналите",
   "euro28RunnersUpTitle": "КЛАСИРАНЕ НА ВТОРИТЕ",
   "euro28RunnersUpDirect": "Зелено: {count}-те най-добри втори отиват директно на финалите",
-  "euro28RunnersUpOrder": "Подредба по точки, после голова разлика, вкарани голове и победи."
+  "euro28RunnersUpOrder": "Подредба по точки, после голова разлика, вкарани голове и победи.",
+  "newsNcPlayoffTitle": "Бараж Лига {upper}/{lower}",
+  "newsNcPlayoffBody": "Бараж в два мача срещу {opponent} през март решава следващото издание: победителят играе в Лига {upper}, загубилият в Лига {lower}.",
+  "newsNcPlayoffWonTitle": "Спечелен бараж: Лига {league}",
+  "newsNcPlayoffWonBody": "{opponent} победен в два мача: следващото издание се играе в Лига {league}.",
+  "newsNcPlayoffLostTitle": "Загубен бараж: Лига {league}",
+  "newsNcPlayoffLostBody": "{opponent} спечели двубоя: следващото издание се играе в Лига {league}.",
+  "ncLegendPlayoff": "Бараж: трети срещу втори от по-долната лига, у дома и като гост през март",
+  "ncPlayoffsTitle": "Баражи за влизане и изпадане",
+  "ncPlayoffsBoundary": "Лига {upper} / Лига {lower}",
+  "ncPlayoffsNote": "Два мача през март: победителят играе следващото издание в по-горната лига, загубилият в по-долната."
 }

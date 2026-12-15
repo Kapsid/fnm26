@@ -5833,5 +5833,15 @@
   "regionalCupLegendBestRunnerUp": "Verde: deocamdată, câștigătoarele grupelor și cea mai bună ocupantă a locului doi merg în semifinale",
   "euro28RunnersUpTitle": "CLASAMENTUL OCUPANTELOR LOCULUI 2",
   "euro28RunnersUpDirect": "Verde: cele mai bune {count} ocupante ale locului 2 merg direct la turneul final",
-  "euro28RunnersUpOrder": "Ordine după puncte, apoi golaveraj, goluri marcate și victorii."
+  "euro28RunnersUpOrder": "Ordine după puncte, apoi golaveraj, goluri marcate și victorii.",
+  "newsNcPlayoffTitle": "Baraj Liga {upper}/{lower}",
+  "newsNcPlayoffBody": "Un baraj tur-retur cu {opponent} în martie decide următoarea ediție: câștigătoarea joacă în Liga {upper}, învinsa în Liga {lower}.",
+  "newsNcPlayoffWonTitle": "Baraj câștigat: Liga {league}",
+  "newsNcPlayoffWonBody": "{opponent} învinsă în dubla manșă: următoarea ediție se joacă în Liga {league}.",
+  "newsNcPlayoffLostTitle": "Baraj pierdut: Liga {league}",
+  "newsNcPlayoffLostBody": "{opponent} a câștigat dubla manșă: următoarea ediție se joacă în Liga {league}.",
+  "ncLegendPlayoff": "Baraj: o echipă de pe locul trei contra unei ocupante a locului doi din liga inferioară, tur-retur în martie",
+  "ncPlayoffsTitle": "Baraje de promovare și retrogradare",
+  "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
+  "ncPlayoffsNote": "Două meciuri în martie: câștigătoarea joacă următoarea ediție în liga superioară, învinsa în cea inferioară."
 }

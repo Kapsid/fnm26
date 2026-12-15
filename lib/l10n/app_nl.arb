@@ -5833,5 +5833,15 @@
   "regionalCupLegendBestRunnerUp": "Groen: zoals het nu staat door naar de halve finales, de groepswinnaars en de beste nummer twee",
   "euro28RunnersUpTitle": "RANGLIJST VAN DE NUMMERS TWEE",
   "euro28RunnersUpDirect": "Groen: de {count} beste nummers twee gaan direct naar het eindtoernooi",
-  "euro28RunnersUpOrder": "Volgorde op punten, dan doelsaldo, gemaakte doelpunten en overwinningen."
+  "euro28RunnersUpOrder": "Volgorde op punten, dan doelsaldo, gemaakte doelpunten en overwinningen.",
+  "newsNcPlayoffTitle": "Play-off League {upper}/{lower}",
+  "newsNcPlayoffBody": "Een play-off over twee duels tegen {opponent} in maart beslist over de volgende editie: de winnaar speelt in League {upper}, de verliezer in League {lower}.",
+  "newsNcPlayoffWonTitle": "Play-off gewonnen: League {league}",
+  "newsNcPlayoffWonBody": "{opponent} over twee duels verslagen: de volgende editie wordt in League {league} gespeeld.",
+  "newsNcPlayoffLostTitle": "Play-off verloren: League {league}",
+  "newsNcPlayoffLostBody": "{opponent} won het tweeluik: de volgende editie wordt in League {league} gespeeld.",
+  "ncLegendPlayoff": "Play-off: een nummer drie tegen een nummer twee van de league eronder, thuis en uit in maart",
+  "ncPlayoffsTitle": "Promotie/degradatie-play-offs",
+  "ncPlayoffsBoundary": "League {upper} / League {lower}",
+  "ncPlayoffsNote": "Twee duels in maart: de winnaar speelt de volgende editie in de hogere league, de verliezer in de lagere."
 }

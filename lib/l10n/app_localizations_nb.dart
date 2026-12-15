@@ -23079,4 +23079,50 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Rekkefølge etter poeng, så målforskjell, scorede mål og seire.';
+
+  @override
+  String newsNcPlayoffTitle(String upper, String lower) {
+    return 'Kvalifisering Liga $upper/$lower';
+  }
+
+  @override
+  String newsNcPlayoffBody(String opponent, String upper, String lower) {
+    return 'En kvalifisering over to kamper mot $opponent i mars avgjør neste utgave: vinneren spiller i Liga $upper, taperen i Liga $lower.';
+  }
+
+  @override
+  String newsNcPlayoffWonTitle(String league) {
+    return 'Kvalifisering vunnet: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffWonBody(String opponent, String league) {
+    return '$opponent slått over to kamper: neste utgave spilles i Liga $league.';
+  }
+
+  @override
+  String newsNcPlayoffLostTitle(String league) {
+    return 'Kvalifisering tapt: Liga $league';
+  }
+
+  @override
+  String newsNcPlayoffLostBody(String opponent, String league) {
+    return '$opponent vant oppgjøret: neste utgave spilles i Liga $league.';
+  }
+
+  @override
+  String get ncLegendPlayoff =>
+      'Kvalifisering: en treer mot en toer fra ligaen under, hjemme og borte i mars';
+
+  @override
+  String get ncPlayoffsTitle => 'Opp- og nedrykkskvalifisering';
+
+  @override
+  String ncPlayoffsBoundary(String upper, String lower) {
+    return 'Liga $upper / Liga $lower';
+  }
+
+  @override
+  String get ncPlayoffsNote =>
+      'To kamper i mars: vinneren spiller neste utgave i den høyere ligaen, taperen i den lavere.';
 }

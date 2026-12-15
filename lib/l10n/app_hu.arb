@@ -5833,5 +5833,15 @@
   "regionalCupLegendBestRunnerUp": "Zöld: a jelenlegi állás szerint a csoportgyőztesek és a legjobb második jut az elődöntőbe",
   "euro28RunnersUpTitle": "A CSOPORTMÁSODIKOK RANGSORA",
   "euro28RunnersUpDirect": "Zöld: a {count} legjobb csoportmásodik egyenesen a döntő tornára jut",
-  "euro28RunnersUpOrder": "Sorrend: pontszám, majd gólkülönbség, szerzett gólok és győzelmek."
+  "euro28RunnersUpOrder": "Sorrend: pontszám, majd gólkülönbség, szerzett gólok és győzelmek.",
+  "newsNcPlayoffTitle": "Osztályozó: {upper}/{lower} liga",
+  "newsNcPlayoffBody": "Márciusban kétmeccses osztályozó dönt a következő kiírásról a(z) {opponent} ellen: a győztes a(z) {upper} ligában, a vesztes a(z) {lower} ligában játszik.",
+  "newsNcPlayoffWonTitle": "Osztályozó megnyerve: {league} liga",
+  "newsNcPlayoffWonBody": "{opponent} legyőzve két meccsen: a következő kiírás a(z) {league} ligában zajlik.",
+  "newsNcPlayoffLostTitle": "Osztályozó elvesztve: {league} liga",
+  "newsNcPlayoffLostBody": "{opponent} nyerte a párharcot: a következő kiírás a(z) {league} ligában zajlik.",
+  "ncLegendPlayoff": "Osztályozó: egy csoportharmadik az alsóbb liga egyik csoportmásodikja ellen, oda-vissza márciusban",
+  "ncPlayoffsTitle": "Feljutási és kiesési osztályozók",
+  "ncPlayoffsBoundary": "{upper} liga / {lower} liga",
+  "ncPlayoffsNote": "Két meccs márciusban: a győztes a következő kiírásban a magasabb ligában, a vesztes az alacsonyabban játszik."
 }
