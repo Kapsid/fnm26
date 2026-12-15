@@ -156,15 +156,24 @@ youthPoolsProvider = FutureProvider.autoDispose.family<YouthPoolsState?, int>((
     for (final p in depth)
       if (!senior.contains(p.id)) p,
   ]..sort((a, b) => b.overall.compareTo(a.overall));
-  return (
-    split: YouthPools.split(all, years, released: released),
+  final lines = youthPoolsWithLines(
+    all: all,
+    academy: academy,
     agingYears: years,
     nationId: career.nationId,
     released: released,
+    seeded: squad.pool,
+  );
+  final kept = released.difference(lines.restored);
+  return (
+    split: lines.split,
+    agingYears: years,
+    nationId: career.nationId,
+    released: kept,
     priority: priority,
     releasedPlayers: {
       for (final p in all)
-        if (released.contains(p.id)) p.id: p,
+        if (kept.contains(p.id)) p.id: p,
     },
     reserveKeepers:
         [
@@ -180,6 +189,55 @@ youthPoolsProvider = FutureProvider.autoDispose.family<YouthPoolsState?, int>((
         }),
   );
 });
+
+/// [all] (the nation's players and depth boys) split into the youth pools
+/// at [agingYears], [released] left out, with every line of each pool
+/// topped up to its minimum ([YouthPools.ensureLines], 1.2.1): from the
+/// released men first, then (the U-19) the academy's younger boys of
+/// [academy], then cover boys drawn for [nationId] from [seeded]. Run on
+/// every read, so an existing save short of a line is repaired the moment
+/// its pools are loaded (the hub's pool review among them).
+({YouthPoolSplit split, Set<int> restored}) youthPoolsWithLines({
+  required List<Player> all,
+  required List<Player> academy,
+  required int agingYears,
+  required int nationId,
+  required Set<int> released,
+  required List<Player> seeded,
+}) {
+  final inPools = {for (final p in all) p.id};
+  return YouthPools.ensureLines(
+    YouthPools.split(all, agingYears, released: released),
+    agingYears,
+    restorable: [
+      for (final p in all)
+        if (released.contains(p.id)) p,
+    ],
+    younger: [
+      for (final p in academy)
+        if (!released.contains(p.id) && !inPools.contains(p.id)) p,
+    ],
+    cover: (level, line, count) {
+      final age = YouthPools.coverAge(level, agingYears);
+      if (age == null) return const [];
+      return PlayerLifecycle.coverBoys(
+        [
+          for (final p in seeded)
+            if (!PlayerLifecycle.isNewgenId(p.id)) p,
+        ].ifEmpty(seeded),
+        nationId,
+        agingYears,
+        age: age,
+        line: line,
+        count: count,
+      );
+    },
+  );
+}
+
+extension on List<Player> {
+  List<Player> ifEmpty(List<Player> other) => isEmpty ? other : this;
+}
 
 /// A youth side's squad for the current window.
 typedef YouthSquad = ({

@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:fnm/core/rng/seeded_rng.dart';
+import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
@@ -134,7 +135,149 @@ abstract final class YouthPools {
           final c = read[a.id]!.compareTo(read[b.id]!);
           return c != 0 ? c : a.id.compareTo(b.id);
         });
-    return [for (final p in candidates.take(over)) p.id];
+    // Never below a line's minimum (1.2.1: a coach's cut emptied a U-19 of
+    // its keepers): a man of a line at its floor is passed over.
+    final counts = lineCounts(pool);
+    final cut = <int>[];
+    for (final p in candidates) {
+      if (cut.length >= over) break;
+      final line = p.position.category;
+      if (counts[line]! <= lineMin(line)) continue;
+      counts[line] = counts[line]! - 1;
+      cut.add(p.id);
+    }
+    return cut;
+  }
+
+  /// The fewest players of [line] a youth pool holds (1.2.1): two keepers,
+  /// four defenders, four midfielders, two forwards, enough for a starting
+  /// shape and a matchday bench in any formation the youth sides play.
+  static int lineMin(PositionCategory line) => switch (line) {
+    PositionCategory.goalkeeper => 2,
+    PositionCategory.defender => 4,
+    PositionCategory.midfielder => 4,
+    PositionCategory.forward => 2,
+  };
+
+  /// How many of [pool] play in each line.
+  static Map<PositionCategory, int> lineCounts(Iterable<Player> pool) {
+    final out = {for (final l in PositionCategory.values) l: 0};
+    for (final p in pool) {
+      out[p.position.category] = out[p.position.category]! + 1;
+    }
+    return out;
+  }
+
+  /// How many [pool] is short of each line's [lineMin] (lines at or above
+  /// it left out).
+  static Map<PositionCategory, int> lineShortfall(Iterable<Player> pool) {
+    final counts = lineCounts(pool);
+    return {
+      for (final l in PositionCategory.values)
+        if (counts[l]! < lineMin(l)) l: lineMin(l) - counts[l]!,
+    };
+  }
+
+  /// Of [players] (to be released from [pool]), those whose release keeps
+  /// every line at its [lineMin], taken in order: a man of a line already
+  /// at its floor stays.
+  static List<Player> releasable(List<Player> pool, List<Player> players) {
+    final counts = lineCounts(pool);
+    final out = <Player>[];
+    for (final p in players) {
+      final line = p.position.category;
+      if (counts[line]! <= lineMin(line)) continue;
+      counts[line] = counts[line]! - 1;
+      out.add(p);
+    }
+    return out;
+  }
+
+  /// [split] with every pool topped up to each line's [lineMin] (1.2.1: a
+  /// youth side must never lack a position, existing saves included).
+  ///
+  /// A short line of a pool is filled, best first, from [restorable] (the
+  /// released men still in the nation's pool: the cut was the coach's or
+  /// the manager's, and a line at its floor takes precedence), each only
+  /// into the pool his age belongs to; the U-19 then from [younger] (the
+  /// academy's boys under [minAge] eligible for it); and what is still
+  /// missing from [cover], which returns that many fictional youngsters of
+  /// the line for the level (`PlayerLifecycle.coverBoys`). Returns the new
+  /// split and the ids restored from [restorable].
+  static ({YouthPoolSplit split, Set<int> restored}) ensureLines(
+    YouthPoolSplit split,
+    int agingYears, {
+    List<Player> restorable = const [],
+    List<Player> younger = const [],
+    List<Player> Function(TeamLevel level, PositionCategory line, int count)?
+    cover,
+  }) {
+    int best(Player a, Player b) {
+      final c = b.overall.compareTo(a.overall);
+      return c != 0 ? c : a.id.compareTo(b.id);
+    }
+
+    final restored = <int>{};
+    final restorableIds = {for (final p in restorable) p.id};
+    final taken = {
+      for (final p in [...split.u21, ...split.u19]) p.id,
+    };
+    List<Player> fill(TeamLevel level, List<Player> pool) {
+      final out = [...pool];
+      for (final MapEntry(key: line, value: short) in lineShortfall(
+        out,
+      ).entries) {
+        var need = short;
+        final sources = <List<Player>>[
+          [
+            for (final p in restorable)
+              if (levelOfAge(p.age, agingYears) == level) p,
+          ]..sort(best),
+          if (level == TeamLevel.u19)
+            [
+              for (final p in younger)
+                if (p.age < minAge &&
+                    YouthEligibility.isEligible(p, TeamLevel.u19, agingYears))
+                  p,
+            ]..sort(best),
+        ];
+        for (final source in sources) {
+          for (final p in source) {
+            if (need <= 0) break;
+            if (p.position.category != line || taken.contains(p.id)) continue;
+            taken.add(p.id);
+            if (restorableIds.contains(p.id)) restored.add(p.id);
+            out.add(p);
+            need--;
+          }
+        }
+        if (need > 0 && cover != null) {
+          for (final p in cover(level, line, need)) {
+            if (!taken.add(p.id)) continue;
+            out.add(p);
+          }
+        }
+      }
+      return out;
+    }
+
+    return (
+      split: (
+        u21: fill(TeamLevel.u21, split.u21),
+        u19: fill(TeamLevel.u19, split.u19),
+      ),
+      restored: restored,
+    );
+  }
+
+  /// The age a cover boy of [level] is drawn at, at [agingYears]: the
+  /// youngest the pool takes (he stays in it longest), or null when no age
+  /// from [minAge] up belongs to [level].
+  static int? coverAge(TeamLevel level, int agingYears) {
+    for (var age = minAge; age <= PlayerLifecycle.depthMaxAge; age++) {
+      if (levelOfAge(age, agingYears) == level) return age;
+    }
+    return null;
   }
 
   /// The depth boys of [u21Pool] who graduate into the senior pool at
@@ -157,6 +300,7 @@ abstract final class YouthPools {
         for (final p in u21Pool)
           if (PlayerLifecycle.isDepthId(p.id) &&
               !PlayerLifecycle.isElderDepthId(p.id) &&
+              !PlayerLifecycle.isCoverId(p.id) &&
               !promoted.contains(p.id) &&
               YouthEligibility.birthYear(p, agingYears) <
                   YouthEligibility.currentCutYear(
