@@ -38,6 +38,7 @@ import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
+import 'package:fnm/domain/services/competition/draw_news.dart';
 import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/services/competition/cross_group.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
@@ -3715,6 +3716,9 @@ class SeasonService implements LiveMatchSeason {
     // match was months away put "Player of the Year 2029" in the middle of
     // the 2030 finals.
     await _settleAwards(careerId);
+    // An exit from a finals this step played (his own tie quick-simmed, or
+    // the knockout drawn without him), told the step it happens.
+    await _fileEliminationsDue(careerId);
     // The board's verdict on any objective this run has just settled, so it
     // lands with the result rather than at the end of the cycle.
     await _gradeObjectivesIfDecided(careerId);
@@ -3934,6 +3938,9 @@ class SeasonService implements LiveMatchSeason {
     // match was months away put "Player of the Year 2029" in the middle of
     // the 2030 finals.
     await _settleAwards(careerId);
+    // An exit from a finals this step played (his own tie quick-simmed, or
+    // the knockout drawn without him), told the step it happens.
+    await _fileEliminationsDue(careerId);
     // The board's verdict on any objective this run has just settled, so it
     // lands with the result rather than at the end of the cycle.
     await _gradeObjectivesIfDecided(careerId);
@@ -4354,9 +4361,6 @@ class SeasonService implements LiveMatchSeason {
       career.rngSeed,
       excludeNationId: career.nationId,
     );
-    // If this match (or the round it completed) knocked the manager out of a
-    // cup, tell them — a tournament exit shouldn't pass unremarked.
-    await _fileEliminationIfOut(careerId, career, fixture, hs, as);
     // A championship whose final was just played has its individual honours
     // fixed now, as they read on the screen tonight (see
     // [AwardService.storeFinishedTournaments]).
@@ -4368,6 +4372,9 @@ class SeasonService implements LiveMatchSeason {
     // match was months away put "Player of the Year 2029" in the middle of
     // the 2030 finals.
     await _settleAwards(careerId);
+    // An exit from a finals this step played (his own tie quick-simmed, or
+    // the knockout drawn without him), told the step it happens.
+    await _fileEliminationsDue(careerId);
     // The board's verdict on any objective this run has just settled, so it
     // lands with the result rather than at the end of the cycle.
     await _gradeObjectivesIfDecided(careerId);
@@ -4414,143 +4421,222 @@ class SeasonService implements LiveMatchSeason {
     _invalidateCompetitionViews();
   }
 
-  /// Files an inbox message when [fixture] knocked the manager out of a cup —
-  /// a lost knockout tie, or the group match that left them short of the cut.
-  Future<void> _fileEliminationIfOut(
-    int careerId,
-    Career career,
-    Fixture fixture,
-    int hs,
-    int as,
-  ) async {
-    final round = fixture.round;
+  /// Files an inbox message for every way the manager's nation has gone out
+  /// of a finals tournament of the CURRENT cycle — a lost knockout tie (the
+  /// final as a runner-up finish), or a group stage that ended without it in
+  /// the knockout draw — that has not been filed yet.
+  ///
+  /// A scan of the cycle's own competitions rather than a reading of the
+  /// match just played: the old reading only ran after a match he played by
+  /// hand, so a tie he quick-simmed went unreported, and a group exit was
+  /// only noticed if the knockout happened to be drawn by the evening of his
+  /// last group game (the other groups often finish days later). And its
+  /// lookup of "the knockout" named no confederation and no cycle-scoped
+  /// competition, so it could read another continent's bracket and tell him
+  /// he was out of his own cup. Every step (played, skipped or idle) and the
+  /// rollover call this, and it only ever reads the cycle under way, so an
+  /// exit is told when it happens and never turns up after the cycle has
+  /// rolled over. Deduped by key (the same keys as before), so it is cheap
+  /// to call again.
+  Future<void> _fileEliminationsDue(int careerId) async {
+    final career = await _careers.byId(careerId);
+    if (career == null) return;
     final me = career.nationId;
-    final playerIsHome = fixture.homeNationId == me;
-    final myScore = playerIsHome ? hs : as;
-    final oppScore = playerIsHome ? as : hs;
-    final oppId = playerIsHome ? fixture.awayNationId : fixture.homeNationId;
-
-    // Which cup, and its display name.
     final nations = await _nationsById(careerId);
     final l = _l;
     final conf = nations[me]?.confederation;
-    // The cup by its CANONICAL STORED name, which is what a message carries:
-    // the words are made when the manager reads it.
     final contName = conf == null
         ? 'Continental Championship'
         : ContinentalCups.byConfederation[conf]?.name ??
               'Continental Championship';
-    final cup = switch (round) {
-      'GROUP' || 'R32' || 'R16' || 'QF' || 'SF' || '3RD' || 'FINAL' => (
+    final existing = await _comp.messageKeys(careerId);
+    final mine = await _comp.cycleFixturesForNation(careerId, me);
+
+    // Each finals the manager's nation can be in this cycle: the World
+    // Championship, and every edition of its own continental championship.
+    final cups =
+        <
+          ({
+            int compId,
+            String name,
+            CompetitionKind kind,
+            String group,
+            int? edition,
+          })
+        >[];
+    final wcId = await _comp.competitionIdOf(
+      careerId,
+      CompetitionKind.worldCupFinals,
+    );
+    if (wcId != null) {
+      cups.add((
+        compId: wcId,
         name: 'World Championship',
         kind: CompetitionKind.worldCupFinals,
-      ),
-      'CGROUP' || 'CR16' || 'CQF' || 'CSF' || 'CFINAL' => (
-        name: contName,
-        kind: CompetitionKind.continentalFinals,
-      ),
-      _ => null,
-    };
-    if (cup == null) return; // not a finals-tournament match
-
-    final oppName = nations[oppId]?.name ?? l.msgANation;
-    final year = fixture.date.year;
-    // A championship played twice a cycle names the edition (its finals
-    // are played in the year they are filed under).
-    final editionYear = cup.kind == CompetitionKind.continentalFinals
-        ? await ContinentalEditionYears.forMessage(
-            _comp,
-            careerId,
-            cycle: career.cyclePointer,
-            wcYear: CareerService.worldCupYear(career.cyclePointer),
-            conf: conf,
-            year: year,
-          )
-        : null;
-    final cupName = MsgComp(cup.name, year: editionYear);
-
-    // A knockout tie: losing it (bar the final, which is a runner-up finish)
-    // ends the campaign.
-    if (Rounds.isKnockout(round)) {
-      if (myScore >= oppScore) return; // won the tie — still in
-      final core = round!.startsWith('C') ? round.substring(1) : round;
-      if (core == 'FINAL') {
-        final s = varietySeed('runnerup:${fixture.id}');
-        await _comp.addTextMessage(
-          l: l,
-          careerId: careerId,
-          dedupKey: 'runnerup:${fixture.id}',
-          category: 'eliminated',
-          title: pickVariant([
-            const MsgText(MsgKey.hubRunnerUpTitle1),
-            const MsgText(MsgKey.hubRunnerUpTitle2),
-            const MsgText(MsgKey.hubRunnerUpTitle3),
-          ], s),
-          body: pickVariant([
-            MsgText(MsgKey.hubRunnerUpBody1, [cupName, oppName]),
-            MsgText(MsgKey.hubRunnerUpBody2, [oppName, cupName]),
-            MsgText(MsgKey.hubRunnerUpBody3, [cupName, oppName]),
-          ], s),
-          year: year,
+        group: 'GROUP',
+        edition: null,
+      ));
+    }
+    if (conf != null) {
+      final seen = <int>{};
+      for (final edition in const [0, 1]) {
+        final id = await _comp.competitionIdOf(
+          careerId,
+          CompetitionKind.continentalFinals,
+          confederation: conf,
+          edition: edition,
         );
-      } else {
-        final s = varietySeed('out:${fixture.id}');
-        // The stage as a key, lower-cased where the copy reads it into the
-        // middle of a sentence — the round is stored, the words are not.
-        final stage = MsgLower(MsgText(stageMsgKey(core)));
-        await _comp.addTextMessage(
-          l: l,
-          careerId: careerId,
-          dedupKey: 'out:${fixture.id}',
-          category: 'eliminated',
-          title: pickVariant([
-            const MsgText(MsgKey.hubKnockedOutTitle1),
-            const MsgText(MsgKey.hubKnockedOutTitle2),
-            const MsgText(MsgKey.hubKnockedOutTitle3),
-          ], s),
-          body: pickVariant([
-            MsgText(MsgKey.hubKnockedOutBody1, [cupName, oppName, stage]),
-            MsgText(MsgKey.hubKnockedOutBody2, [oppName, cupName, stage]),
-            MsgText(MsgKey.hubKnockedOutBody3, [cupName, stage, oppName]),
-          ], s),
-          year: year,
-        );
+        if (id == null || !seen.add(id)) continue;
+        cups.add((
+          compId: id,
+          name: contName,
+          kind: CompetitionKind.continentalFinals,
+          group: 'CGROUP',
+          edition: edition,
+        ));
       }
-      return;
     }
 
-    // A group match: if the group stage is now complete and the knockout has
-    // been drawn without the manager's nation, they failed to advance.
-    final firstKo = cup.kind == CompetitionKind.worldCupFinals
-        ? ['R32']
-        : ['CR16', 'CQF', 'CSF'];
-    for (final ko in firstKo) {
-      final ties = await _comp.fixturesByRound(careerId, ko, kind: cup.kind);
-      if (ties.isEmpty) continue;
-      final inKnockout = ties.any(
-        (t) => t.homeNationId == me || t.awayNationId == me,
-      );
-      if (!inKnockout) {
-        final s = varietySeed('groupout:${cup.kind.name}:$year');
-        await _comp.addTextMessage(
-          l: l,
-          careerId: careerId,
-          dedupKey: 'groupout:${cup.kind.name}:$year',
-          category: 'eliminated',
-          title: pickVariant([
-            const MsgText(MsgKey.hubGroupExitTitle1),
-            const MsgText(MsgKey.hubGroupExitTitle2),
-            const MsgText(MsgKey.hubGroupExitTitle3),
-          ], s),
-          body: pickVariant([
-            MsgText(MsgKey.hubGroupExitBody1, [cupName]),
-            MsgText(MsgKey.hubGroupExitBody2, [cupName]),
-            MsgText(MsgKey.hubGroupExitBody3, [cupName]),
-          ], s),
-          year: year,
-        );
+    for (final cup in cups) {
+      final played = [
+        for (final f in mine)
+          if (f.competitionId == cup.compId && f.hasResult) f,
+      ];
+      if (played.isEmpty) continue;
+      final year = played.first.date.year;
+      // A championship played twice a cycle names the edition (its finals
+      // are played in the year they are filed under).
+      final editionYear = cup.kind == CompetitionKind.continentalFinals
+          ? await ContinentalEditionYears.forMessage(
+              _comp,
+              careerId,
+              cycle: career.cyclePointer,
+              wcYear: CareerService.worldCupYear(career.cyclePointer),
+              conf: conf,
+              year: year,
+            )
+          : null;
+      final cupName = MsgComp(cup.name, year: editionYear);
+
+      // A knockout tie lost (bar the third-place match: he was out already).
+      for (final f in played) {
+        final round = f.round;
+        if (!Rounds.isKnockout(round)) continue;
+        final core = round!.startsWith('C') ? round.substring(1) : round;
+        if (core == '3RD') continue;
+        final home = f.homeNationId == me;
+        final mineScore = home ? f.homeScore! : f.awayScore!;
+        final theirs = home ? f.awayScore! : f.homeScore!;
+        final lost = f.wentToShootout
+            ? (home
+                  ? f.homePenalties! < f.awayPenalties!
+                  : f.awayPenalties! < f.homePenalties!)
+            : mineScore < theirs;
+        if (!lost) continue;
+        final oppName =
+            nations[home ? f.awayNationId : f.homeNationId]?.name ??
+            l.msgANation;
+        final fYear = f.date.year;
+        if (core == 'FINAL') {
+          final key = 'runnerup:${f.id}';
+          if (existing.contains(key)) continue;
+          final s = varietySeed(key);
+          await _comp.addTextMessage(
+            l: l,
+            careerId: careerId,
+            dedupKey: key,
+            category: 'eliminated',
+            title: pickVariant([
+              const MsgText(MsgKey.hubRunnerUpTitle1),
+              const MsgText(MsgKey.hubRunnerUpTitle2),
+              const MsgText(MsgKey.hubRunnerUpTitle3),
+            ], s),
+            body: pickVariant([
+              MsgText(MsgKey.hubRunnerUpBody1, [cupName, oppName]),
+              MsgText(MsgKey.hubRunnerUpBody2, [oppName, cupName]),
+              MsgText(MsgKey.hubRunnerUpBody3, [cupName, oppName]),
+            ], s),
+            year: fYear,
+          );
+        } else {
+          final key = 'out:${f.id}';
+          if (existing.contains(key)) continue;
+          final s = varietySeed(key);
+          // The stage as a key, lower-cased where the copy reads it into the
+          // middle of a sentence — the round is stored, the words are not.
+          final stage = MsgLower(MsgText(stageMsgKey(core)));
+          await _comp.addTextMessage(
+            l: l,
+            careerId: careerId,
+            dedupKey: key,
+            category: 'eliminated',
+            title: pickVariant([
+              const MsgText(MsgKey.hubKnockedOutTitle1),
+              const MsgText(MsgKey.hubKnockedOutTitle2),
+              const MsgText(MsgKey.hubKnockedOutTitle3),
+            ], s),
+            body: pickVariant([
+              MsgText(MsgKey.hubKnockedOutBody1, [cupName, oppName, stage]),
+              MsgText(MsgKey.hubKnockedOutBody2, [oppName, cupName, stage]),
+              MsgText(MsgKey.hubKnockedOutBody3, [cupName, stage, oppName]),
+            ], s),
+            year: fYear,
+          );
+        }
       }
-      return;
+
+      // The group stage: every group game of his played, the knockout drawn
+      // (in THIS competition) and his nation nowhere in it.
+      final groupKey = 'groupout:${cup.kind.name}:$year';
+      if (existing.contains(groupKey)) continue;
+      final allMine = [
+        for (final f in mine)
+          if (f.competitionId == cup.compId) f,
+      ];
+      final groupGames = [
+        for (final f in allMine)
+          if (f.round == cup.group) f,
+      ];
+      if (groupGames.isEmpty || groupGames.any((f) => !f.hasResult)) continue;
+      if (allMine.any((f) => Rounds.isKnockout(f.round))) continue;
+      var drawn = false;
+      for (final ko
+          in cup.kind == CompetitionKind.worldCupFinals
+              ? const ['R32', 'R16', 'QF']
+              : const ['CR16', 'CQF', 'CSF']) {
+        final ties = await _comp.fixturesByRound(
+          careerId,
+          ko,
+          kind: cup.kind,
+          confederation: cup.kind == CompetitionKind.continentalFinals
+              ? conf
+              : null,
+          edition: cup.edition,
+        );
+        if (ties.any((t) => t.competitionId == cup.compId)) {
+          drawn = true;
+          break;
+        }
+      }
+      if (!drawn) continue;
+      final s = varietySeed(groupKey);
+      await _comp.addTextMessage(
+        l: l,
+        careerId: careerId,
+        dedupKey: groupKey,
+        category: 'eliminated',
+        title: pickVariant([
+          const MsgText(MsgKey.hubGroupExitTitle1),
+          const MsgText(MsgKey.hubGroupExitTitle2),
+          const MsgText(MsgKey.hubGroupExitTitle3),
+        ], s),
+        body: pickVariant([
+          MsgText(MsgKey.hubGroupExitBody1, [cupName]),
+          MsgText(MsgKey.hubGroupExitBody2, [cupName]),
+          MsgText(MsgKey.hubGroupExitBody3, [cupName]),
+        ], s),
+        year: year,
+      );
     }
   }
 

@@ -16,6 +16,8 @@ import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/match_schedule.dart';
 import 'package:fnm/domain/services/competition/tournament_calendar.dart';
 import 'package:fnm/features/career/career_providers.dart';
+import 'package:fnm/features/federation/host_bid_providers.dart'
+    show hostsShown;
 import 'package:fnm/features/hub/draw_reveal.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/hub/objective_providers.dart';
@@ -161,6 +163,17 @@ scheduleFinalsProvider = FutureProvider.autoDispose
       final nations = hub.nations.values.toList();
       final fixtures = await comp.cycleFixturesForNation(careerId, nationId);
       final out = <ScheduleFinals>[];
+      // The hosts are named only once their ceremony (or the finals draw)
+      // has shown them: the host banner on a finals placeholder, months
+      // before the host selection, told a manager in the middle of his
+      // Nations Cup who would hold the World Championship. Until then the
+      // row is the championship's name and dates alone.
+      final known = await hostsShown(
+        comp,
+        careerId,
+        cycle,
+        cycleOver: await comp.worldChampion(careerId) != null,
+      );
 
       // The World Championship.
       final world = FinalsPlaceholder.span(
@@ -192,11 +205,13 @@ scheduleFinalsProvider = FutureProvider.autoDispose
           until: world.until,
           today: today,
         )) {
-          final hosts = WorldCupHosts.hostsFor(
-            year: wcYear,
-            nations: nations,
-            seed: career.rngSeed,
-          );
+          final hosts = known.worldCup
+              ? WorldCupHosts.hostsFor(
+                  year: wcYear,
+                  nations: nations,
+                  seed: career.rngSeed,
+                )
+              : const <int>[];
           out.add((
             confederation: null,
             year: wcYear,
@@ -270,12 +285,14 @@ scheduleFinalsProvider = FutureProvider.autoDispose
             until: span.until,
             today: today,
           )) {
-            final hosts = WorldCupHosts.continentalHostsFor(
-              confederation: conf,
-              cycle: cycle,
-              seed: career.rngSeed,
-              nations: nations,
-            );
+            final hosts = known.continental
+                ? WorldCupHosts.continentalHostsFor(
+                    confederation: conf,
+                    cycle: cycle,
+                    seed: career.rngSeed,
+                    nations: nations,
+                  )
+                : const <int>[];
             out.add((
               confederation: conf,
               year: current.year,
