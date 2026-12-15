@@ -26,3 +26,7 @@ const String kWebEditorAddress = 'footballnationsmanager.com/editor';
 /// The Instagram account, shown as its handle and opened from Settings.
 const String kInstagramHandle = '@fnm.football';
 const String kInstagramUrl = 'https://instagram.com/fnm.football';
+
+/// The X account, shown as its handle and opened from Settings.
+const String kXHandle = '@FNMfootball';
+const String kXUrl = 'https://x.com/FNMfootball';

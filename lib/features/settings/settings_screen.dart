@@ -978,7 +978,7 @@ final linkLauncherProvider = Provider<Future<bool> Function(Uri url)>(
       (url) => launchUrl(url, mode: LaunchMode.externalApplication),
 );
 
-/// Where managers gather: the Discord and the Instagram account. Tapping
+/// Where managers gather: the Discord, the Instagram and the X account. Tapping
 /// opens the link in the browser or app; if the phone cannot (or it throws),
 /// the link is copied instead, as the contact card does.
 class CommunityCard extends ConsumerWidget {
@@ -986,6 +986,7 @@ class CommunityCard extends ConsumerWidget {
 
   static const Key discordKey = Key('settings.discord');
   static const Key instagramKey = Key('settings.instagram');
+  static const Key xKey = Key('settings.x');
 
   Future<void> _open(BuildContext context, WidgetRef ref, String url) async {
     final l = AppLocalizations.of(context);
@@ -1047,6 +1048,18 @@ class CommunityCard extends ConsumerWidget {
             ),
             title: const Text('Instagram', style: AppTypography.bodyMedium),
             subtitle: Text(kInstagramHandle, style: sub),
+            trailing: const Icon(
+              Icons.open_in_new,
+              size: 18,
+              color: AppColors.primary,
+            ),
+          ),
+          ListTile(
+            key: xKey,
+            onTap: () => _open(context, ref, kXUrl),
+            leading: const Icon(Icons.alternate_email, color: AppColors.primary),
+            title: const Text('X', style: AppTypography.bodyMedium),
+            subtitle: Text(kXHandle, style: sub),
             trailing: const Icon(
               Icons.open_in_new,
               size: 18,
