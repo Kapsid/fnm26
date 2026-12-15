@@ -191,6 +191,9 @@ abstract final class PlayerLifecycle {
     final within = (id - _idBase) % _nationStride;
     final bornYearIndex = within ~/ _cycleStride;
     final slot = within % _cycleStride;
+    if (slot >= coverSlotBase) {
+      return _coverSequenceBase + bornYearIndex * 100 + (slot - coverSlotBase);
+    }
     if (slot >= depthSlotBase) {
       return _depthSequenceBase +
           bornYearIndex * depthPerYear +
@@ -277,6 +280,101 @@ abstract final class PlayerLifecycle {
       isDepthId(id) ? -depthBackfillYears : -backfillYears;
 
   static const int _depthSequenceBase = 1000000;
+  static const int _coverSequenceBase = 2000000;
+
+  // --- The cover boys (1.2.1) -----------------------------------------------
+  //
+  // A youth pool must never lack a line (tester: a U-19 with no keeper). When
+  // the nation's players, the depth boys and the released men restored to it
+  // still leave a line short, the academy brings in cover boys: fictional
+  // youngsters drawn with the depth recipe, one born year and line at a time.
+  // They exist only while a pool needs them (the pools derive them on every
+  // read), never join the senior pool and never graduate.
+
+  /// The first slot of a cover boy's id: past every depth slot.
+  static const int coverSlotBase = 600;
+
+  /// Cover boys per (born year, line) at most.
+  static const int coverPerLine = 10;
+
+  /// Whether [id] is a cover boy (see [coverBoys]).
+  static bool isCoverId(int id) =>
+      isNewgenId(id) && (id - _idBase) % _cycleStride >= coverSlotBase;
+
+  /// [count] cover boys of [line] for [nationId], aged [age] at
+  /// [agingYears], numbered from [from]: each drawn at [intakeAge] in the
+  /// year he would have been taken in, with the depth recipe on a stream of
+  /// his own, then grown to [age]. Deterministic: the same arguments give
+  /// the same boys, ids and names. Empty without [seeded] players to draw
+  /// names and level from.
+  static List<Player> coverBoys(
+    List<Player> seeded,
+    int nationId,
+    int agingYears, {
+    required int age,
+    required PositionCategory line,
+    required int count,
+    int from = 0,
+  }) {
+    if (seeded.isEmpty || count <= 0) return const [];
+    final intakeYear = agingYears - (age - intakeAge);
+    final firsts = [for (final p in seeded) _firstName(p.name)];
+    final lasts = [for (final p in seeded) _lastName(p.name)];
+    final clubs = [for (final p in seeded) p.club];
+    final ranked = [...seeded]..sort((a, b) => b.overall.compareTo(a.overall));
+    final avg = _averageAttributes(ranked.take(30).toList());
+    final positions = switch (line) {
+      PositionCategory.goalkeeper => const [PlayerPosition.gk],
+      PositionCategory.defender => const [
+        PlayerPosition.cb,
+        PlayerPosition.lb,
+        PlayerPosition.cb,
+        PlayerPosition.rb,
+      ],
+      PositionCategory.midfielder => const [
+        PlayerPosition.cm,
+        PlayerPosition.dm,
+        PlayerPosition.am,
+        PlayerPosition.lm,
+        PlayerPosition.rm,
+      ],
+      PositionCategory.forward => const [
+        PlayerPosition.st,
+        PlayerPosition.lw,
+        PlayerPosition.rw,
+      ],
+    };
+    final bornYearIndex = _bornYearIndexOf(intakeYear);
+    final out = <Player>[];
+    final last = min(from + count, coverPerLine);
+    for (var k = from; k < last; k++) {
+      final slot = coverSlotBase + line.index * coverPerLine + k;
+      final rng = SeededRng(
+        (nationId * 0x9E3779B1) ^
+            (intakeYear * 0x85EBCA77) ^
+            (slot * 0x27D4EB2F) ^
+            0x0C0FE5,
+      );
+      final talent = (0.50 + rng.nextDouble() * 0.30).clamp(0.40, 1.05);
+      final g = Player(
+        id:
+            _idBase +
+            nationId * _nationStride +
+            bornYearIndex * _cycleStride +
+            slot,
+        nationId: nationId,
+        name:
+            '${firsts[rng.nextInt(firsts.length)]} '
+            '${lasts[rng.nextInt(lasts.length)]}',
+        age: intakeAge,
+        position: positions[k % positions.length],
+        attributes: _asChild(_scale(avg, talent, rng)),
+        club: clubs[rng.nextInt(clubs.length)],
+      );
+      out.add(PlayerAging.agedYears(g, age - intakeAge));
+    }
+    return out;
+  }
 
   /// Whether [id] is a depth boy (see [depthPerYear]).
   static bool isDepthId(int id) =>

@@ -245,15 +245,19 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
           : () async {
               setState(() => _busy = true);
               try {
-                await ref.read(youthPoolServiceProvider).release(
-                  widget.careerId,
-                  teamId,
-                  [
-                    for (final p in pool)
-                      if (marked.contains(p.id)) p,
-                  ],
-                  agingYear: pools.agingYears,
-                );
+                await ref
+                    .read(youthPoolServiceProvider)
+                    .release(
+                      widget.careerId,
+                      teamId,
+                      // Never a line below its minimum (1.2.1): the pools
+                      // would only bring such a man straight back.
+                      YouthPools.releasable(pool, [
+                        for (final p in pool)
+                          if (marked.contains(p.id)) p,
+                      ]),
+                      agingYear: pools.agingYears,
+                    );
               } finally {
                 if (mounted) setState(() => _busy = false);
               }

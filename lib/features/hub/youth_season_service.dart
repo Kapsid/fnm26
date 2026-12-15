@@ -24,7 +24,6 @@ import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/player/youth_depth.dart';
-import 'package:fnm/domain/services/squad/youth_eligibility.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
 import 'package:fnm/domain/services/tactics/youth_tactic_resolver.dart';
@@ -437,12 +436,27 @@ class YouthSeasonService {
           maxAge: PlayerLifecycle.depthMaxAge,
         );
     final level = TeamId.levelOf(teamId);
+    // Every line covered (1.2.1): an opponent short of keepers or a line is
+    // topped up with cover boys like the manager's own pools.
+    final lines = YouthPools.ensureLines(
+      YouthPools.split(players, years),
+      years,
+      cover: (lvl, line, count) {
+        final age = YouthPools.coverAge(lvl, years);
+        if (age == null) return const [];
+        return PlayerLifecycle.coverBoys(
+          players,
+          nationId,
+          years,
+          age: age,
+          line: line,
+          count: count,
+        );
+      },
+    ).split;
     final eligible = [
-      for (final p in players)
-        if (YouthEligibility.isEligible(p, TeamLevel.u19, years) ||
-            (level == TeamLevel.u21 &&
-                YouthEligibility.isEligible(p, TeamLevel.u21, years)))
-          p,
+      ...lines.u19,
+      if (level == TeamLevel.u21) ...lines.u21,
     ];
     return _eleven(Formation.f433, eligible);
   }

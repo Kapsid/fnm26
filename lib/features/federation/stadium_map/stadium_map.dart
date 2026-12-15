@@ -5,6 +5,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -69,6 +70,10 @@ class StadiumMap extends StatefulWidget {
   static Key candidateKey(String city) => Key('stadiumMap.city.$city');
   static const Key fitKey = Key('stadiumMap.fit');
   static const Key canvasKey = Key('stadiumMap.canvas');
+  static const Key pinchKey = Key('stadiumMap.pinch');
+
+  /// The closest the map zooms in.
+  static const double maxZoom = 10;
 
   final NationGeo geo;
   final List<StadiumPin> pins;
@@ -117,6 +122,36 @@ class _StadiumMapState extends State<StadiumMap> {
   }
 
   void _fit() => _zoom.value = Matrix4.identity();
+
+  Matrix4 _pinchFrom = Matrix4.identity();
+  Offset _pinchFocal = Offset.zero;
+
+  void _pinchStart(ScaleStartDetails d) {
+    _pinchFrom = _zoom.value.clone();
+    _pinchFocal = d.localFocalPoint;
+  }
+
+  /// The pinch's zoom about its focal point (and its pan), as the
+  /// [InteractiveViewer] would: scale held to 1..[StadiumMap.maxZoom], the
+  /// country never pushed further off screen than the viewer's margin.
+  void _pinchUpdate(ScaleUpdateDetails d, Size size) {
+    final from = _pinchFrom.getMaxScaleOnAxis();
+    final scale = (from * d.scale).clamp(1.0, StadiumMap.maxZoom);
+    final scene = MatrixUtils.transformPoint(
+      Matrix4.inverted(_pinchFrom),
+      _pinchFocal,
+    );
+    final margin = size.shortestSide / 3;
+    double hold(double t, double extent) =>
+        t.clamp(extent - extent * scale - margin, margin);
+    final tx = hold(d.localFocalPoint.dx - scene.dx * scale, size.width);
+    final ty = hold(d.localFocalPoint.dy - scene.dy * scale, size.height);
+    _zoom.value = Matrix4.identity()
+      ..setEntry(0, 0, scale)
+      ..setEntry(1, 1, scale)
+      ..setEntry(0, 3, tx)
+      ..setEntry(1, 3, ty);
+  }
 
   @override
   void didUpdateWidget(StadiumMap old) {
@@ -168,18 +203,38 @@ class _StadiumMapState extends State<StadiumMap> {
                       ],
                     ),
                   ),
-                  child: InteractiveViewer(
-                    key: StadiumMap.canvasKey,
-                    transformationController: _zoom,
-                    maxScale: 10,
-                    boundaryMargin: EdgeInsets.all(size.shortestSide / 3),
-                    child: SizedBox.fromSize(
-                      size: size,
-                      child: CustomPaint(
-                        painter: _LandPainter(
-                          geo: widget.geo,
-                          fit: fit,
-                          zoom: _zoom,
+                  // A pinch claims the map the moment a second finger
+                  // lands (1.2.1): inside a scrolling list or a tab view the
+                  // parent's drag (whose slop follows the device's, often
+                  // far under the pinch's fixed scale slop) used to win the
+                  // gesture arena first, so the map sometimes would not
+                  // zoom at all. One finger still pans the map or scrolls
+                  // the page as before.
+                  child: RawGestureDetector(
+                    key: StadiumMap.pinchKey,
+                    gestures: {
+                      _PinchRecognizer:
+                          GestureRecognizerFactoryWithHandlers<
+                            _PinchRecognizer
+                          >(_PinchRecognizer.new, (r) {
+                            r
+                              ..onStart = _pinchStart
+                              ..onUpdate = (d) => _pinchUpdate(d, size);
+                          }),
+                    },
+                    child: InteractiveViewer(
+                      key: StadiumMap.canvasKey,
+                      transformationController: _zoom,
+                      maxScale: StadiumMap.maxZoom,
+                      boundaryMargin: EdgeInsets.all(size.shortestSide / 3),
+                      child: SizedBox.fromSize(
+                        size: size,
+                        child: CustomPaint(
+                          painter: _LandPainter(
+                            geo: widget.geo,
+                            fit: fit,
+                            zoom: _zoom,
+                          ),
                         ),
                       ),
                     ),
@@ -886,5 +941,21 @@ class _InsetTarget extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// A [ScaleGestureRecognizer] that wins the gesture arena as soon as a
+/// second pointer is down on it, before any scrolling ancestor's drag can
+/// (see the stadium map's pinch). With one pointer it is an ordinary scale
+/// recognizer.
+class _PinchRecognizer extends ScaleGestureRecognizer {
+  _PinchRecognizer() : super(debugOwner: null);
+
+  @override
+  void handleEvent(PointerEvent event) {
+    super.handleEvent(event);
+    if (event is PointerDownEvent && pointerCount >= 2) {
+      resolve(GestureDisposition.accepted);
+    }
   }
 }
