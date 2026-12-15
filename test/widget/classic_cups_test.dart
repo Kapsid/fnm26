@@ -772,8 +772,9 @@ void main() {
         findsOneWidget,
       );
       // A run keeps goals, not caps: no caps column, filter or sort.
-      expect(find.text(enL.squadGoalsShort.toUpperCase()), findsWidgets);
-      expect(find.text(enL.squadCapsShort.toUpperCase()), findsNothing);
+      // The record sits on a row only where there is one ("2 Gls").
+      expect(find.text('2 ${enL.squadGoalsShort}'), findsWidgets);
+      expect(find.textContaining(' ${enL.squadCapsShort}'), findsNothing);
       expect(find.text(enL.squadFilterUncapped), findsNothing);
       // His two goals for Spain, his top-scorer line; no captain, no morale.
       expect(find.text(enL.squadGoalsValue(scorer.name, 2)), findsOneWidget);

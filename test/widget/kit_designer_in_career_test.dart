@@ -73,6 +73,9 @@ void main() {
       save,
       '${Routes.tactics}?careerId=${save.careerId}&tab=3',
     );
+    // The kit designer sits in the squad toolbar's overflow menu.
+    await tester.tap(find.byKey(NationSquadTab.moreKey));
+    await settle(tester);
     final row = find.byKey(NationSquadTab.kitsKey);
     expect(row, findsOneWidget);
     await tester.tap(row);
@@ -100,7 +103,7 @@ void main() {
     final back = router.routeInformationProvider.value.uri;
     expect(back.path, Routes.tactics);
     expect(back.queryParameters['tab'], '3');
-    expect(find.byKey(NationSquadTab.kitsKey), findsOneWidget);
+    expect(find.byKey(NationSquadTab.moreKey), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 

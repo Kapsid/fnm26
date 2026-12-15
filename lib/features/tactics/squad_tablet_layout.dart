@@ -149,6 +149,28 @@ class _SquadTabletLayoutState extends ConsumerState<SquadTabletLayout> {
     PositionCategory.forward => l.squadLineForwards,
   };
 
+  /// Called up, average rating and age, and who is out, on one line.
+  String _summary(AppLocalizations l, NationSquadData data) {
+    var injured = 0;
+    var suspended = 0;
+    for (final r in data.rows) {
+      if (r.absence?.isAvailable ?? true) continue;
+      if ((r.absence?.injuryMatches ?? 0) > 0) {
+        injured++;
+      } else {
+        suspended++;
+      }
+    }
+    final lang = l.localeName;
+    return [
+      '${l.squadStatInSquad.capsIn(lang)} ${data.calledUp}',
+      '${l.hubAvgRating.capsIn(lang)} ${data.averageRating}',
+      '${l.squadStatAvgAge.capsIn(lang)} ${data.averageAge.toStringAsFixed(1)}',
+      '${l.absenceInjured.capsIn(lang)} $injured',
+      '${l.absenceSuspended.capsIn(lang)} $suspended',
+    ].join('  ·  ');
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -184,6 +206,15 @@ class _SquadTabletLayoutState extends ConsumerState<SquadTabletLayout> {
                         Expanded(
                           child: Text(
                             l.squadShowingOf(rows.length, data.size),
+                            style: TabletText.barMeta,
+                          ),
+                        ),
+                        // The pool at a glance, as the phone's summary has it.
+                        Flexible(
+                          child: Text(
+                            _summary(l, data),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: TabletText.barMeta,
                           ),
                         ),
