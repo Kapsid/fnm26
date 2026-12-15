@@ -5833,5 +5833,20 @@
   "regionalCupLegendBestRunnerUp": "Hijau: untuk saat ini, juara grup dan runner-up terbaik lolos ke semifinal",
   "euro28RunnersUpTitle": "PERINGKAT RUNNER-UP",
   "euro28RunnersUpDirect": "Hijau: {count} runner-up terbaik langsung ke putaran final",
-  "euro28RunnersUpOrder": "Diurutkan berdasarkan poin, lalu selisih gol, gol dicetak, dan kemenangan."
+  "euro28RunnersUpOrder": "Diurutkan berdasarkan poin, lalu selisih gol, gol dicetak, dan kemenangan.",
+  "galaTitle": "Gala Bangsa-Bangsa {year}",
+  "galaSub": "Penghargaan tahun ini: yang terbaik dari tiap benua, pemain muda, tim terbaik tahun ini, dan pemain terbaik tahun ini.",
+  "galaSkipToResults": "Lompat ke hasil",
+  "galaCatContinents": "Yang terbaik dari tiap benua",
+  "galaContinentBest": "Pemain terbaik: {continent}",
+  "galaNominees": "NOMINE",
+  "galaWinner": "PEMENANG",
+  "galaSkipCategory": "Lewati kategori",
+  "galaSkipAll": "Lewati upacara",
+  "galaNext": "Berikutnya",
+  "galaResults": "Hasil",
+  "awardContinentPlayerOfYear": "Pemain Benua Terbaik Tahun Ini",
+  "awardTeamOfYear": "Tim Terbaik Tahun Ini",
+  "newsGalaOwnTitle": "Gala Bangsa-Bangsa {year}: pemainmu dihormati",
+  "newsGalaOwnBody": "Dihormati di gala: {names}."
 }

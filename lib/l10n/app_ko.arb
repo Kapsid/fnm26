@@ -5833,5 +5833,20 @@
   "regionalCupLegendBestRunnerUp": "초록: 현재 기준 준결승 진출 (각 조 1위와 최고의 2위)",
   "euro28RunnersUpTitle": "조 2위 순위",
   "euro28RunnersUpDirect": "초록: 상위 {count}개 조 2위 팀이 본선에 직행",
-  "euro28RunnersUpOrder": "승점, 골득실, 다득점, 승수 순으로 순위를 정합니다."
+  "euro28RunnersUpOrder": "승점, 골득실, 다득점, 승수 순으로 순위를 정합니다.",
+  "galaTitle": "네이션스 갈라 {year}",
+  "galaSub": "올해의 시상: 대륙별 최고 선수, 영플레이어, 올해의 팀, 올해의 선수.",
+  "galaSkipToResults": "결과로 건너뛰기",
+  "galaCatContinents": "대륙별 최고 선수",
+  "galaContinentBest": "최고 선수: {continent}",
+  "galaNominees": "후보",
+  "galaWinner": "수상자",
+  "galaSkipCategory": "부문 건너뛰기",
+  "galaSkipAll": "시상식 건너뛰기",
+  "galaNext": "다음",
+  "galaResults": "결과",
+  "awardContinentPlayerOfYear": "올해의 대륙 선수",
+  "awardTeamOfYear": "올해의 팀",
+  "newsGalaOwnTitle": "네이션스 갈라 {year}: 당신의 선수들이 수상",
+  "newsGalaOwnBody": "갈라 수상: {names}."
 }

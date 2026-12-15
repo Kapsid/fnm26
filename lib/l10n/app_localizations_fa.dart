@@ -23070,4 +23070,58 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'ترتیب بر اساس امتیاز، سپس تفاضل گل، گل‌های زده و بردها.';
+
+  @override
+  String galaTitle(int year) {
+    return 'جشن ملت‌ها $year';
+  }
+
+  @override
+  String get galaSub =>
+      'جوایز سال: بهترین هر قاره، بازیکن جوان، تیم سال و بازیکن سال.';
+
+  @override
+  String get galaSkipToResults => 'رفتن به نتایج';
+
+  @override
+  String get galaCatContinents => 'بهترین‌های هر قاره';
+
+  @override
+  String galaContinentBest(String continent) {
+    return 'بهترین بازیکن: $continent';
+  }
+
+  @override
+  String get galaNominees => 'نامزدها';
+
+  @override
+  String get galaWinner => 'برنده';
+
+  @override
+  String get galaSkipCategory => 'رد کردن این بخش';
+
+  @override
+  String get galaSkipAll => 'رد کردن مراسم';
+
+  @override
+  String get galaNext => 'بعدی';
+
+  @override
+  String get galaResults => 'نتایج';
+
+  @override
+  String get awardContinentPlayerOfYear => 'بهترین بازیکن قاره در سال';
+
+  @override
+  String get awardTeamOfYear => 'تیم سال';
+
+  @override
+  String newsGalaOwnTitle(int year) {
+    return 'جشن ملت‌ها $year: بازیکنان شما تقدیر شدند';
+  }
+
+  @override
+  String newsGalaOwnBody(String names) {
+    return 'تقدیرشدگان در جشن: $names.';
+  }
 }

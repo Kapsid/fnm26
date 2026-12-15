@@ -170,6 +170,8 @@ Future<List<PlayerAward>> storedTournamentHonours(
   for (final h in await comp.playerHonoursForYear(careerId, year))
     if (h.competition == competition &&
         h.kind != AwardKind.playerOfYear &&
-        h.kind != AwardKind.youngPlayerOfYear)
+        h.kind != AwardKind.youngPlayerOfYear &&
+        h.kind != AwardKind.continentPlayerOfYear &&
+        h.kind != AwardKind.teamOfYear)
       h,
 ];

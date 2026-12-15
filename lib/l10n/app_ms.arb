@@ -5833,5 +5833,20 @@
   "regionalCupLegendBestRunnerUp": "Hijau: buat masa ini, juara kumpulan dan naib juara terbaik mara ke separuh akhir",
   "euro28RunnersUpTitle": "KEDUDUKAN NAIB JUARA KUMPULAN",
   "euro28RunnersUpDirect": "Hijau: {count} naib juara terbaik terus ke pusingan akhir",
-  "euro28RunnersUpOrder": "Disusun mengikut mata, kemudian perbezaan gol, gol dijaringkan dan kemenangan."
+  "euro28RunnersUpOrder": "Disusun mengikut mata, kemudian perbezaan gol, gol dijaringkan dan kemenangan.",
+  "galaTitle": "Gala Negara-Negara {year}",
+  "galaSub": "Anugerah tahun ini: terbaik setiap benua, pemain muda, pasukan tahun ini dan pemain tahun ini.",
+  "galaSkipToResults": "Langkau ke keputusan",
+  "galaCatContinents": "Terbaik setiap benua",
+  "galaContinentBest": "Pemain terbaik: {continent}",
+  "galaNominees": "PENCALONAN",
+  "galaWinner": "PEMENANG",
+  "galaSkipCategory": "Langkau kategori",
+  "galaSkipAll": "Langkau majlis",
+  "galaNext": "Seterusnya",
+  "galaResults": "Keputusan",
+  "awardContinentPlayerOfYear": "Pemain Benua Tahun Ini",
+  "awardTeamOfYear": "Pasukan Tahun Ini",
+  "newsGalaOwnTitle": "Gala Negara-Negara {year}: pemain anda diraikan",
+  "newsGalaOwnBody": "Diraikan di gala: {names}."
 }

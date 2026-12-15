@@ -1026,6 +1026,8 @@ class _TrophyCabinet extends ConsumerWidget {
     AwardKind.teamOfTournament => Icons.groups_rounded,
     AwardKind.playerOfYear => Icons.workspace_premium_rounded,
     AwardKind.youngPlayerOfYear => Icons.auto_awesome_rounded,
+    AwardKind.continentPlayerOfYear => Icons.public_rounded,
+    AwardKind.teamOfYear => Icons.groups_2_rounded,
   };
 }
 
@@ -1037,6 +1039,8 @@ String awardName(AppLocalizations l, AwardKind kind) => switch (kind) {
   AwardKind.teamOfTournament => l.awardTeamOfTournament,
   AwardKind.playerOfYear => l.awardPlayerOfYear,
   AwardKind.youngPlayerOfYear => l.awardYoungPlayerOfYear,
+  AwardKind.continentPlayerOfYear => l.awardContinentPlayerOfYear,
+  AwardKind.teamOfYear => l.awardTeamOfYear,
 };
 
 /// One match on the player's history list: date, opponent, the scoreline from

@@ -5833,5 +5833,20 @@
   "regionalCupLegendBestRunnerUp": "Verde: deocamdată, câștigătoarele grupelor și cea mai bună ocupantă a locului doi merg în semifinale",
   "euro28RunnersUpTitle": "CLASAMENTUL OCUPANTELOR LOCULUI 2",
   "euro28RunnersUpDirect": "Verde: cele mai bune {count} ocupante ale locului 2 merg direct la turneul final",
-  "euro28RunnersUpOrder": "Ordine după puncte, apoi golaveraj, goluri marcate și victorii."
+  "euro28RunnersUpOrder": "Ordine după puncte, apoi golaveraj, goluri marcate și victorii.",
+  "galaTitle": "Gala Națiunilor {year}",
+  "galaSub": "Premiile anului: cel mai bun de pe fiecare continent, tânărul jucător, echipa anului și jucătorul anului.",
+  "galaSkipToResults": "Sari la rezultate",
+  "galaCatContinents": "Cel mai bun de pe fiecare continent",
+  "galaContinentBest": "Cel mai bun jucător: {continent}",
+  "galaNominees": "NOMINALIZAȚI",
+  "galaWinner": "CÂȘTIGĂTOR",
+  "galaSkipCategory": "Sari peste categorie",
+  "galaSkipAll": "Sari peste ceremonie",
+  "galaNext": "Înainte",
+  "galaResults": "Rezultate",
+  "awardContinentPlayerOfYear": "Jucătorul continental al anului",
+  "awardTeamOfYear": "Echipa anului",
+  "newsGalaOwnTitle": "Gala Națiunilor {year}: jucătorii tăi premiați",
+  "newsGalaOwnBody": "Premiați la gală: {names}."
 }

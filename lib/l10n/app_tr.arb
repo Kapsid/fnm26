@@ -5833,5 +5833,20 @@
   "regionalCupLegendBestRunnerUp": "Yeşil: şu anki duruma göre grup birincileri ve en iyi ikinci yarı finale çıkıyor",
   "euro28RunnersUpTitle": "İKİNCİLER SIRALAMASI",
   "euro28RunnersUpDirect": "Yeşil: en iyi {count} ikinci doğrudan finallere gider",
-  "euro28RunnersUpOrder": "Sıralama puana, sonra averaja, atılan gole ve galibiyete göre."
+  "euro28RunnersUpOrder": "Sıralama puana, sonra averaja, atılan gole ve galibiyete göre.",
+  "galaTitle": "Uluslar Gecesi {year}",
+  "galaSub": "Yılın ödülleri: her kıtanın en iyisi, genç oyuncu, yılın takımı ve yılın oyuncusu.",
+  "galaSkipToResults": "Sonuçlara geç",
+  "galaCatContinents": "Her kıtanın en iyisi",
+  "galaContinentBest": "En iyi oyuncu: {continent}",
+  "galaNominees": "ADAYLAR",
+  "galaWinner": "KAZANAN",
+  "galaSkipCategory": "Kategoriyi atla",
+  "galaSkipAll": "Töreni atla",
+  "galaNext": "İleri",
+  "galaResults": "Sonuçlar",
+  "awardContinentPlayerOfYear": "Yılın kıta oyuncusu",
+  "awardTeamOfYear": "Yılın takımı",
+  "newsGalaOwnTitle": "Uluslar Gecesi {year}: oyuncuların ödüllendirildi",
+  "newsGalaOwnBody": "Gecede ödüllendirilenler: {names}."
 }

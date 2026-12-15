@@ -23539,4 +23539,58 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Ordine după puncte, apoi golaveraj, goluri marcate și victorii.';
+
+  @override
+  String galaTitle(int year) {
+    return 'Gala Națiunilor $year';
+  }
+
+  @override
+  String get galaSub =>
+      'Premiile anului: cel mai bun de pe fiecare continent, tânărul jucător, echipa anului și jucătorul anului.';
+
+  @override
+  String get galaSkipToResults => 'Sari la rezultate';
+
+  @override
+  String get galaCatContinents => 'Cel mai bun de pe fiecare continent';
+
+  @override
+  String galaContinentBest(String continent) {
+    return 'Cel mai bun jucător: $continent';
+  }
+
+  @override
+  String get galaNominees => 'NOMINALIZAȚI';
+
+  @override
+  String get galaWinner => 'CÂȘTIGĂTOR';
+
+  @override
+  String get galaSkipCategory => 'Sari peste categorie';
+
+  @override
+  String get galaSkipAll => 'Sari peste ceremonie';
+
+  @override
+  String get galaNext => 'Înainte';
+
+  @override
+  String get galaResults => 'Rezultate';
+
+  @override
+  String get awardContinentPlayerOfYear => 'Jucătorul continental al anului';
+
+  @override
+  String get awardTeamOfYear => 'Echipa anului';
+
+  @override
+  String newsGalaOwnTitle(int year) {
+    return 'Gala Națiunilor $year: jucătorii tăi premiați';
+  }
+
+  @override
+  String newsGalaOwnBody(String names) {
+    return 'Premiați la gală: $names.';
+  }
 }

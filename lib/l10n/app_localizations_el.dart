@@ -23215,4 +23215,58 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Κατάταξη με βάση τους βαθμούς, μετά τη διαφορά τερμάτων, τα γκολ που σημειώθηκαν και τις νίκες.';
+
+  @override
+  String galaTitle(int year) {
+    return 'Γκαλά των Εθνών $year';
+  }
+
+  @override
+  String get galaSub =>
+      'Τα βραβεία της χρονιάς: ο καλύτερος κάθε ηπείρου, ο νέος παίκτης, η ομάδα της χρονιάς και ο παίκτης της χρονιάς.';
+
+  @override
+  String get galaSkipToResults => 'Μετάβαση στα αποτελέσματα';
+
+  @override
+  String get galaCatContinents => 'Οι καλύτεροι κάθε ηπείρου';
+
+  @override
+  String galaContinentBest(String continent) {
+    return 'Καλύτερος παίκτης: $continent';
+  }
+
+  @override
+  String get galaNominees => 'ΥΠΟΨΗΦΙΟΙ';
+
+  @override
+  String get galaWinner => 'ΝΙΚΗΤΗΣ';
+
+  @override
+  String get galaSkipCategory => 'Παράλειψη κατηγορίας';
+
+  @override
+  String get galaSkipAll => 'Παράλειψη τελετής';
+
+  @override
+  String get galaNext => 'Επόμενο';
+
+  @override
+  String get galaResults => 'Αποτελέσματα';
+
+  @override
+  String get awardContinentPlayerOfYear => 'Ηπειρωτικός παίκτης της χρονιάς';
+
+  @override
+  String get awardTeamOfYear => 'Ομάδα της χρονιάς';
+
+  @override
+  String newsGalaOwnTitle(int year) {
+    return 'Γκαλά των Εθνών $year: οι παίκτες σου βραβεύτηκαν';
+  }
+
+  @override
+  String newsGalaOwnBody(String names) {
+    return 'Βραβεύτηκαν στο γκαλά: $names.';
+  }
 }

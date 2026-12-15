@@ -137,34 +137,93 @@ typedef PotyVote = ({List<PotyPlace> best, List<PotyPlace> young});
 /// builds; those years have no ceremony.
 const String _potyTagV2 = '#poty/v2';
 
-/// Encodes a year's vote as a message body.
-String encodePotyVote(PotyVote vote) => [
+/// One place of the year-end gala's continent awards or Team of the Year:
+/// [slot] is the confederation's name (a continent's nominee) or the
+/// [XiSlot]'s name (a Team of the Year place).
+typedef GalaPlace = ({String slot, PotyPlace place});
+
+/// The gala's categories beyond the vote: each continent's nominees (rank 1
+/// the winner) and the Team of the Year. Empty for a year filed before
+/// 1.2.1, which had no gala.
+typedef GalaResults = ({List<GalaPlace> continents, List<GalaPlace> team});
+
+/// No gala categories: a year filed before 1.2.1.
+const GalaResults noGala = (continents: [], team: []);
+
+List<String> _placeFields(PotyPlace r) => [
+  '${r.rank}',
+  '${r.playerId}',
+  '${r.nationId}',
+  if (r.own) '1' else '0',
+  r.name.replaceAll('|', ' '),
+  r.nationCode,
+  r.nationName.replaceAll('|', ' '),
+  '${r.age}',
+  '${r.overall}',
+  r.position.name,
+  '${r.apps}',
+  '${r.goals}',
+  '${r.assists}',
+  '${r.cleanSheets}',
+  r.meanRating.toStringAsFixed(2),
+  '${r.motms}',
+  r.score.toStringAsFixed(1),
+  '${r.youthApps}',
+  '${r.youthGoals}',
+];
+
+/// Encodes a year's vote as a message body, with the year-end gala's
+/// categories ([gala]) on lines of their own ('cont' and 'xi', the slot
+/// last), which a build before 1.2.1 skips.
+String encodePotyVote(PotyVote vote, {GalaResults gala = noGala}) => [
   _potyTagV2,
   for (final (tag, places) in [('best', vote.best), ('young', vote.young)])
-    for (final r in places)
-      [
-        tag,
-        '${r.rank}',
-        '${r.playerId}',
-        '${r.nationId}',
-        if (r.own) '1' else '0',
-        r.name.replaceAll('|', ' '),
-        r.nationCode,
-        r.nationName.replaceAll('|', ' '),
-        '${r.age}',
-        '${r.overall}',
-        r.position.name,
-        '${r.apps}',
-        '${r.goals}',
-        '${r.assists}',
-        '${r.cleanSheets}',
-        r.meanRating.toStringAsFixed(2),
-        '${r.motms}',
-        r.score.toStringAsFixed(1),
-        '${r.youthApps}',
-        '${r.youthGoals}',
-      ].join('|'),
+    for (final r in places) [tag, ..._placeFields(r)].join('|'),
+  for (final (tag, places) in [('cont', gala.continents), ('xi', gala.team)])
+    for (final g in places) [tag, ..._placeFields(g.place), g.slot].join('|'),
 ].join('\n');
+
+PotyPlace _parsePlace(List<String> f) => (
+  rank: int.tryParse(f[1]) ?? 0,
+  playerId: int.tryParse(f[2]) ?? 0,
+  nationId: int.tryParse(f[3]) ?? 0,
+  own: f[4] == '1',
+  name: f[5],
+  nationCode: f[6],
+  nationName: f[7],
+  age: int.tryParse(f[8]) ?? 0,
+  overall: int.tryParse(f[9]) ?? 0,
+  position:
+      PlayerPosition.values.where((p) => p.name == f[10]).firstOrNull ??
+      PlayerPosition.cm,
+  apps: int.tryParse(f[11]) ?? 0,
+  goals: int.tryParse(f[12]) ?? 0,
+  assists: int.tryParse(f[13]) ?? 0,
+  cleanSheets: int.tryParse(f[14]) ?? 0,
+  meanRating: double.tryParse(f[15]) ?? 0,
+  motms: int.tryParse(f[16]) ?? 0,
+  score: double.tryParse(f[17]) ?? 0,
+  youthApps: f.length > 18 ? int.tryParse(f[18]) ?? 0 : 0,
+  youthGoals: f.length > 19 ? int.tryParse(f[19]) ?? 0 : 0,
+);
+
+/// The year-end gala's categories of a body written by [encodePotyVote]
+/// ([noGala] for any other body, or one filed before 1.2.1).
+GalaResults decodeGala(String body) {
+  final lines = body.split('\n');
+  if (lines.first.trim() != _potyTagV2) return noGala;
+  final continents = <GalaPlace>[];
+  final team = <GalaPlace>[];
+  for (final line in lines.skip(1)) {
+    final f = line.split('|');
+    if (f.length < 21 || (f[0] != 'cont' && f[0] != 'xi')) continue;
+    (f[0] == 'cont' ? continents : team).add((
+      slot: f[20],
+      place: _parsePlace(f),
+    ));
+  }
+  return (continents: continents, team: team);
+}
 
 /// Decodes a body written by [encodePotyVote], or null if it is not one.
 PotyVote? decodePotyVote(String body) {
@@ -176,30 +235,8 @@ PotyVote? decodePotyVote(String body) {
     if (line.trim().isEmpty) continue;
     final f = line.split('|');
     if (f.length < 18) continue;
-    final place = (
-      rank: int.tryParse(f[1]) ?? 0,
-      playerId: int.tryParse(f[2]) ?? 0,
-      nationId: int.tryParse(f[3]) ?? 0,
-      own: f[4] == '1',
-      name: f[5],
-      nationCode: f[6],
-      nationName: f[7],
-      age: int.tryParse(f[8]) ?? 0,
-      overall: int.tryParse(f[9]) ?? 0,
-      position:
-          PlayerPosition.values.where((p) => p.name == f[10]).firstOrNull ??
-          PlayerPosition.cm,
-      apps: int.tryParse(f[11]) ?? 0,
-      goals: int.tryParse(f[12]) ?? 0,
-      assists: int.tryParse(f[13]) ?? 0,
-      cleanSheets: int.tryParse(f[14]) ?? 0,
-      meanRating: double.tryParse(f[15]) ?? 0,
-      motms: int.tryParse(f[16]) ?? 0,
-      score: double.tryParse(f[17]) ?? 0,
-      youthApps: f.length > 18 ? int.tryParse(f[18]) ?? 0 : 0,
-      youthGoals: f.length > 19 ? int.tryParse(f[19]) ?? 0 : 0,
-    );
-    (f[0] == 'young' ? young : best).add(place);
+    if (f[0] != 'best' && f[0] != 'young') continue;
+    (f[0] == 'young' ? young : best).add(_parsePlace(f));
   }
   // A vote filed before 1.1.0's fix could fill a short ballot with a man who
   // had not played all year (0 caps, 0 goals, a 0.00 mark). He is dropped

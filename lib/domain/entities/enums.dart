@@ -244,4 +244,10 @@ enum AwardKind {
 
   /// The world's best under-21 over a calendar year.
   youngPlayerOfYear,
+
+  /// A confederation's best player over a calendar year (the year-end gala).
+  continentPlayerOfYear,
+
+  /// Named in the year-end gala's Team of the Year.
+  teamOfYear,
 }

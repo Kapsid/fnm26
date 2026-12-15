@@ -22935,4 +22935,58 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Xếp theo điểm, rồi hiệu số, số bàn thắng và số trận thắng.';
+
+  @override
+  String galaTitle(int year) {
+    return 'Gala Các Quốc gia $year';
+  }
+
+  @override
+  String get galaSub =>
+      'Giải thưởng của năm: người xuất sắc nhất mỗi châu lục, cầu thủ trẻ, đội hình tiêu biểu và cầu thủ của năm.';
+
+  @override
+  String get galaSkipToResults => 'Chuyển đến kết quả';
+
+  @override
+  String get galaCatContinents => 'Xuất sắc nhất mỗi châu lục';
+
+  @override
+  String galaContinentBest(String continent) {
+    return 'Cầu thủ xuất sắc nhất: $continent';
+  }
+
+  @override
+  String get galaNominees => 'ĐỀ CỬ';
+
+  @override
+  String get galaWinner => 'CHIẾN THẮNG';
+
+  @override
+  String get galaSkipCategory => 'Bỏ qua hạng mục';
+
+  @override
+  String get galaSkipAll => 'Bỏ qua lễ trao giải';
+
+  @override
+  String get galaNext => 'Tiếp';
+
+  @override
+  String get galaResults => 'Kết quả';
+
+  @override
+  String get awardContinentPlayerOfYear => 'Cầu thủ châu lục của năm';
+
+  @override
+  String get awardTeamOfYear => 'Đội hình của năm';
+
+  @override
+  String newsGalaOwnTitle(int year) {
+    return 'Gala Các Quốc gia $year: cầu thủ của bạn được vinh danh';
+  }
+
+  @override
+  String newsGalaOwnBody(String names) {
+    return 'Được vinh danh tại gala: $names.';
+  }
 }

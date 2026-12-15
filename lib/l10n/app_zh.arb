@@ -5833,5 +5833,20 @@
   "regionalCupLegendBestRunnerUp": "绿色：按目前情况，各小组第一和成绩最好的小组第二晋级半决赛",
   "euro28RunnersUpTitle": "小组第二名排名",
   "euro28RunnersUpDirect": "绿色：成绩最好的{count}个小组第二直接晋级决赛圈",
-  "euro28RunnersUpOrder": "依次按积分、净胜球、进球数和胜场数排名。"
+  "euro28RunnersUpOrder": "依次按积分、净胜球、进球数和胜场数排名。",
+  "galaTitle": "国家盛典 {year}",
+  "galaSub": "年度奖项：各大洲最佳球员、最佳年轻球员、年度最佳阵容和年度最佳球员。",
+  "galaSkipToResults": "跳至结果",
+  "galaCatContinents": "各大洲最佳",
+  "galaContinentBest": "最佳球员：{continent}",
+  "galaNominees": "提名",
+  "galaWinner": "得主",
+  "galaSkipCategory": "跳过此奖项",
+  "galaSkipAll": "跳过颁奖典礼",
+  "galaNext": "下一步",
+  "galaResults": "结果",
+  "awardContinentPlayerOfYear": "年度大洲最佳球员",
+  "awardTeamOfYear": "年度最佳阵容",
+  "newsGalaOwnTitle": "国家盛典 {year}：你的球员获奖",
+  "newsGalaOwnBody": "盛典获奖：{names}。"
 }

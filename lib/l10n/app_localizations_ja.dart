@@ -22286,4 +22286,57 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get euro28RunnersUpOrder => '勝点、得失点差、総得点、勝利数の順で順位を決定。';
+
+  @override
+  String galaTitle(int year) {
+    return 'ネーションズ・ガラ $year';
+  }
+
+  @override
+  String get galaSub => '年間表彰：各大陸の最優秀選手、最優秀若手選手、年間ベストイレブン、年間最優秀選手。';
+
+  @override
+  String get galaSkipToResults => '結果へ進む';
+
+  @override
+  String get galaCatContinents => '各大陸のベスト';
+
+  @override
+  String galaContinentBest(String continent) {
+    return '最優秀選手：$continent';
+  }
+
+  @override
+  String get galaNominees => 'ノミネート';
+
+  @override
+  String get galaWinner => '受賞';
+
+  @override
+  String get galaSkipCategory => 'この部門をスキップ';
+
+  @override
+  String get galaSkipAll => '式典をスキップ';
+
+  @override
+  String get galaNext => '次へ';
+
+  @override
+  String get galaResults => '結果';
+
+  @override
+  String get awardContinentPlayerOfYear => '大陸年間最優秀選手';
+
+  @override
+  String get awardTeamOfYear => '年間ベストイレブン';
+
+  @override
+  String newsGalaOwnTitle(int year) {
+    return 'ネーションズ・ガラ $year：あなたの選手が受賞';
+  }
+
+  @override
+  String newsGalaOwnBody(String names) {
+    return 'ガラで表彰：$names。';
+  }
 }

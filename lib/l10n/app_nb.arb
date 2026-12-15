@@ -5833,5 +5833,20 @@
   "regionalCupLegendBestRunnerUp": "Grønn: gruppevinnerne og den beste toeren videre til semifinalene, slik det står nå",
   "euro28RunnersUpTitle": "RANGERING AV GRUPPETOERE",
   "euro28RunnersUpDirect": "Grønn: de {count} beste gruppetoerne går rett til sluttspillet",
-  "euro28RunnersUpOrder": "Rekkefølge etter poeng, så målforskjell, scorede mål og seire."
+  "euro28RunnersUpOrder": "Rekkefølge etter poeng, så målforskjell, scorede mål og seire.",
+  "galaTitle": "Nasjonenes gala {year}",
+  "galaSub": "Årets priser: den beste fra hvert kontinent, den unge spilleren, årets lag og årets spiller.",
+  "galaSkipToResults": "Hopp til resultatene",
+  "galaCatContinents": "Den beste fra hvert kontinent",
+  "galaContinentBest": "Beste spiller: {continent}",
+  "galaNominees": "NOMINERTE",
+  "galaWinner": "VINNER",
+  "galaSkipCategory": "Hopp over kategori",
+  "galaSkipAll": "Hopp over seremonien",
+  "galaNext": "Neste",
+  "galaResults": "Resultater",
+  "awardContinentPlayerOfYear": "Årets kontinentale spiller",
+  "awardTeamOfYear": "Årets lag",
+  "newsGalaOwnTitle": "Nasjonenes gala {year}: spillerne dine hedret",
+  "newsGalaOwnBody": "Hedret på gallaen: {names}."
 }

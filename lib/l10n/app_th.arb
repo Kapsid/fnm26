@@ -5833,5 +5833,20 @@
   "regionalCupLegendBestRunnerUp": "เขียว: ตามสถานการณ์ตอนนี้ แชมป์กลุ่มและอันดับสองที่ดีที่สุดผ่านเข้ารอบรองชนะเลิศ",
   "euro28RunnersUpTitle": "อันดับทีมรองแชมป์กลุ่ม",
   "euro28RunnersUpDirect": "สีเขียว: รองแชมป์กลุ่มที่ดีที่สุด {count} ทีมผ่านเข้ารอบสุดท้ายโดยตรง",
-  "euro28RunnersUpOrder": "เรียงตามคะแนน จากนั้นผลต่างประตู ประตูที่ยิงได้ และจำนวนชนะ"
+  "euro28RunnersUpOrder": "เรียงตามคะแนน จากนั้นผลต่างประตู ประตูที่ยิงได้ และจำนวนชนะ",
+  "galaTitle": "งานกาล่าแห่งชาติ {year}",
+  "galaSub": "รางวัลประจำปี: ยอดเยี่ยมของแต่ละทวีป ผู้เล่นดาวรุ่ง ทีมแห่งปี และผู้เล่นแห่งปี",
+  "galaSkipToResults": "ข้ามไปที่ผลรางวัล",
+  "galaCatContinents": "ยอดเยี่ยมของแต่ละทวีป",
+  "galaContinentBest": "ผู้เล่นยอดเยี่ยม: {continent}",
+  "galaNominees": "ผู้เข้าชิง",
+  "galaWinner": "ผู้ชนะ",
+  "galaSkipCategory": "ข้ามหมวดนี้",
+  "galaSkipAll": "ข้ามพิธี",
+  "galaNext": "ถัดไป",
+  "galaResults": "ผลรางวัล",
+  "awardContinentPlayerOfYear": "ผู้เล่นยอดเยี่ยมประจำทวีป",
+  "awardTeamOfYear": "ทีมแห่งปี",
+  "newsGalaOwnTitle": "งานกาล่าแห่งชาติ {year}: ผู้เล่นของคุณได้รับรางวัล",
+  "newsGalaOwnBody": "ได้รับเกียรติในงานกาล่า: {names}"
 }

@@ -5833,5 +5833,20 @@
   "regionalCupLegendBestRunnerUp": "Berde: sa ngayon, pasok sa semi-finals ang mga nanguna sa grupo at ang pinakamahusay na pumangalawa",
   "euro28RunnersUpTitle": "RANKING NG MGA PUMANGALAWA",
   "euro28RunnersUpDirect": "Berde: ang {count} pinakamahusay na pumangalawa ay diretso sa finals",
-  "euro28RunnersUpOrder": "Inayos ayon sa puntos, saka goal difference, golong naiskor at panalo."
+  "euro28RunnersUpOrder": "Inayos ayon sa puntos, saka goal difference, golong naiskor at panalo.",
+  "galaTitle": "Gala ng mga Bansa {year}",
+  "galaSub": "Mga gantimpala ng taon: ang pinakamahusay sa bawat kontinente, ang batang manlalaro, ang Koponan ng Taon at ang Manlalaro ng Taon.",
+  "galaSkipToResults": "Lumaktaw sa mga resulta",
+  "galaCatContinents": "Pinakamahusay sa bawat kontinente",
+  "galaContinentBest": "Pinakamahusay na manlalaro: {continent}",
+  "galaNominees": "MGA NOMINADO",
+  "galaWinner": "NANALO",
+  "galaSkipCategory": "Laktawan ang kategorya",
+  "galaSkipAll": "Laktawan ang seremonya",
+  "galaNext": "Susunod",
+  "galaResults": "Mga resulta",
+  "awardContinentPlayerOfYear": "Manlalaro ng Taon ng Kontinente",
+  "awardTeamOfYear": "Koponan ng Taon",
+  "newsGalaOwnTitle": "Gala ng mga Bansa {year}: pinarangalan ang iyong mga manlalaro",
+  "newsGalaOwnBody": "Pinarangalan sa gala: {names}."
 }

@@ -177,7 +177,12 @@ class PotyHistoryScreen extends ConsumerWidget {
                     padding: const EdgeInsets.all(12),
                     children: [
                       for (final y in h.years)
-                        _YearRow(year: y, history: h, nations: nations),
+                        _YearRow(
+                          careerId: careerId,
+                          year: y,
+                          history: h,
+                          nations: nations,
+                        ),
                     ],
                   ),
                 ),
@@ -252,7 +257,12 @@ class PotyHistoryScreen extends ConsumerWidget {
             _OwnSummary(history: h, nations: nations),
             _Heading(l.potyHistoryByYear),
             for (final y in h.years)
-              _YearRow(year: y, history: h, nations: nations),
+              _YearRow(
+                careerId: careerId,
+                year: y,
+                history: h,
+                nations: nations,
+              ),
             _Heading(l.potyHistoryMostWins),
             ..._mostWins(h),
             _Heading(l.potyHistoryByNation),
@@ -365,11 +375,13 @@ class _OwnSummary extends StatelessWidget {
 /// under him, the young award's winner.
 class _YearRow extends StatelessWidget {
   const _YearRow({
+    required this.careerId,
     required this.year,
     required this.history,
     required this.nations,
   });
 
+  final int careerId;
   final PotyHistoryYear year;
   final PotyHistory history;
   final Map<int, Nation> nations;
@@ -389,6 +401,11 @@ class _YearRow extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: AppCard(
         key: Key('potyHistory.year.${year.year}'),
+        // The year's whole gala (continents, Team of the Year), when it
+        // had one; an older year's opens on its vote.
+        onTap: () => context.push(
+          '${Routes.awardsCeremony}?careerId=$careerId&year=${year.year}',
+        ),
         border: own
             ? Border.all(color: AppColors.primary.withValues(alpha: 0.7))
             : null,

@@ -5833,5 +5833,20 @@
   "regionalCupLegendBestRunnerUp": "緑：現時点で準決勝へ進出（各組1位と2位の最上位）",
   "euro28RunnersUpTitle": "2位チームの順位",
   "euro28RunnersUpDirect": "緑：上位{count}の2位チームが本大会に直接出場",
-  "euro28RunnersUpOrder": "勝点、得失点差、総得点、勝利数の順で順位を決定。"
+  "euro28RunnersUpOrder": "勝点、得失点差、総得点、勝利数の順で順位を決定。",
+  "galaTitle": "ネーションズ・ガラ {year}",
+  "galaSub": "年間表彰：各大陸の最優秀選手、最優秀若手選手、年間ベストイレブン、年間最優秀選手。",
+  "galaSkipToResults": "結果へ進む",
+  "galaCatContinents": "各大陸のベスト",
+  "galaContinentBest": "最優秀選手：{continent}",
+  "galaNominees": "ノミネート",
+  "galaWinner": "受賞",
+  "galaSkipCategory": "この部門をスキップ",
+  "galaSkipAll": "式典をスキップ",
+  "galaNext": "次へ",
+  "galaResults": "結果",
+  "awardContinentPlayerOfYear": "大陸年間最優秀選手",
+  "awardTeamOfYear": "年間ベストイレブン",
+  "newsGalaOwnTitle": "ネーションズ・ガラ {year}：あなたの選手が受賞",
+  "newsGalaOwnBody": "ガラで表彰：{names}。"
 }

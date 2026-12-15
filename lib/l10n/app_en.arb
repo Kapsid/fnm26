@@ -35702,5 +35702,85 @@
   "euro28RunnersUpOrder": "Ranked on points, then goal difference, goals scored and wins.",
   "@euro28RunnersUpOrder": {
     "description": "Legend line on the runners-up ranking card: the order of the tiebreaks used to rank the runners-up across the groups."
+  },
+  "galaTitle": "Nations Gala {year}",
+  "@galaTitle": {
+    "description": "Year-end awards event: its name, with the year.",
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "galaSub": "The year's awards: the best of each continent, the young player, the Team of the Year and the Player of the Year.",
+  "@galaSub": {
+    "description": "Sheet subtitle: what the year-end awards event shows."
+  },
+  "galaSkipToResults": "Skip to the results",
+  "@galaSkipToResults": {
+    "description": "Button: skip the whole awards ceremony and go straight to the results."
+  },
+  "galaCatContinents": "Best of each continent",
+  "@galaCatContinents": {
+    "description": "Awards ceremony category: the best player of each continent."
+  },
+  "galaContinentBest": "Best player: {continent}",
+  "@galaContinentBest": {
+    "description": "Awards ceremony: the best player of one continent.",
+    "placeholders": {
+      "continent": {
+        "type": "String"
+      }
+    }
+  },
+  "galaNominees": "NOMINEES",
+  "@galaNominees": {
+    "description": "Awards ceremony label above the nominees (mono uppercase)."
+  },
+  "galaWinner": "WINNER",
+  "@galaWinner": {
+    "description": "Awards ceremony label above the winner (mono uppercase)."
+  },
+  "galaSkipCategory": "Skip category",
+  "@galaSkipCategory": {
+    "description": "Button: skip the current category to its winner."
+  },
+  "galaSkipAll": "Skip ceremony",
+  "@galaSkipAll": {
+    "description": "Button: skip the rest of the ceremony to the results."
+  },
+  "galaNext": "Next",
+  "@galaNext": {
+    "description": "Button: go on to the next category of the ceremony."
+  },
+  "galaResults": "Results",
+  "@galaResults": {
+    "description": "Awards ceremony: heading of the results summary."
+  },
+  "awardContinentPlayerOfYear": "Continental Player of the Year",
+  "@awardContinentPlayerOfYear": {
+    "description": "Award: the best player of a continent over a calendar year."
+  },
+  "awardTeamOfYear": "Team of the Year",
+  "@awardTeamOfYear": {
+    "description": "Award: named in the year's best eleven."
+  },
+  "newsGalaOwnTitle": "Nations Gala {year}: your players honoured",
+  "@newsGalaOwnTitle": {
+    "description": "Inbox: the manager's players were honoured at the year-end awards event.",
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "newsGalaOwnBody": "Honoured at the gala: {names}.",
+  "@newsGalaOwnBody": {
+    "description": "Inbox body: the names of the manager's players honoured at the awards event.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
   }
 }

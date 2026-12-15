@@ -22273,4 +22273,57 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get euro28RunnersUpOrder => '依次按积分、净胜球、进球数和胜场数排名。';
+
+  @override
+  String galaTitle(int year) {
+    return '国家盛典 $year';
+  }
+
+  @override
+  String get galaSub => '年度奖项：各大洲最佳球员、最佳年轻球员、年度最佳阵容和年度最佳球员。';
+
+  @override
+  String get galaSkipToResults => '跳至结果';
+
+  @override
+  String get galaCatContinents => '各大洲最佳';
+
+  @override
+  String galaContinentBest(String continent) {
+    return '最佳球员：$continent';
+  }
+
+  @override
+  String get galaNominees => '提名';
+
+  @override
+  String get galaWinner => '得主';
+
+  @override
+  String get galaSkipCategory => '跳过此奖项';
+
+  @override
+  String get galaSkipAll => '跳过颁奖典礼';
+
+  @override
+  String get galaNext => '下一步';
+
+  @override
+  String get galaResults => '结果';
+
+  @override
+  String get awardContinentPlayerOfYear => '年度大洲最佳球员';
+
+  @override
+  String get awardTeamOfYear => '年度最佳阵容';
+
+  @override
+  String newsGalaOwnTitle(int year) {
+    return '国家盛典 $year：你的球员获奖';
+  }
+
+  @override
+  String newsGalaOwnBody(String names) {
+    return '盛典获奖：$names。';
+  }
 }

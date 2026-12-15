@@ -5833,5 +5833,20 @@
   "regionalCupLegendBestRunnerUp": "Zeleno: prema trenutačnom stanju u polufinale prolaze pobjednici skupina i najbolja drugoplasirana momčad",
   "euro28RunnersUpTitle": "POREDAK DRUGOPLASIRANIH",
   "euro28RunnersUpDirect": "Zeleno: {count} najboljih drugoplasiranih ide izravno na završni turnir",
-  "euro28RunnersUpOrder": "Poredak po bodovima, zatim gol-razlici, postignutim golovima i pobjedama."
+  "euro28RunnersUpOrder": "Poredak po bodovima, zatim gol-razlici, postignutim golovima i pobjedama.",
+  "galaTitle": "Gala nacija {year}",
+  "galaSub": "Nagrade godine: najbolji s svakog kontinenta, mladi igrač, momčad godine i igrač godine.",
+  "galaSkipToResults": "Preskoči na rezultate",
+  "galaCatContinents": "Najbolji s svakog kontinenta",
+  "galaContinentBest": "Najbolji igrač: {continent}",
+  "galaNominees": "NOMINIRANI",
+  "galaWinner": "POBJEDNIK",
+  "galaSkipCategory": "Preskoči kategoriju",
+  "galaSkipAll": "Preskoči ceremoniju",
+  "galaNext": "Dalje",
+  "galaResults": "Rezultati",
+  "awardContinentPlayerOfYear": "Kontinentalni igrač godine",
+  "awardTeamOfYear": "Momčad godine",
+  "newsGalaOwnTitle": "Gala nacija {year}: tvoji igrači nagrađeni",
+  "newsGalaOwnBody": "Nagrađeni na gali: {names}."
 }

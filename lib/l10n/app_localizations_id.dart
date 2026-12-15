@@ -22994,4 +22994,58 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get euro28RunnersUpOrder =>
       'Diurutkan berdasarkan poin, lalu selisih gol, gol dicetak, dan kemenangan.';
+
+  @override
+  String galaTitle(int year) {
+    return 'Gala Bangsa-Bangsa $year';
+  }
+
+  @override
+  String get galaSub =>
+      'Penghargaan tahun ini: yang terbaik dari tiap benua, pemain muda, tim terbaik tahun ini, dan pemain terbaik tahun ini.';
+
+  @override
+  String get galaSkipToResults => 'Lompat ke hasil';
+
+  @override
+  String get galaCatContinents => 'Yang terbaik dari tiap benua';
+
+  @override
+  String galaContinentBest(String continent) {
+    return 'Pemain terbaik: $continent';
+  }
+
+  @override
+  String get galaNominees => 'NOMINE';
+
+  @override
+  String get galaWinner => 'PEMENANG';
+
+  @override
+  String get galaSkipCategory => 'Lewati kategori';
+
+  @override
+  String get galaSkipAll => 'Lewati upacara';
+
+  @override
+  String get galaNext => 'Berikutnya';
+
+  @override
+  String get galaResults => 'Hasil';
+
+  @override
+  String get awardContinentPlayerOfYear => 'Pemain Benua Terbaik Tahun Ini';
+
+  @override
+  String get awardTeamOfYear => 'Tim Terbaik Tahun Ini';
+
+  @override
+  String newsGalaOwnTitle(int year) {
+    return 'Gala Bangsa-Bangsa $year: pemainmu dihormati';
+  }
+
+  @override
+  String newsGalaOwnBody(String names) {
+    return 'Dihormati di gala: $names.';
+  }
 }
