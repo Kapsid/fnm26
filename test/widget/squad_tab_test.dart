@@ -91,10 +91,19 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('the filter strip fits a narrow phone', (tester) async {
+  Future<void> slice(WidgetTester tester, String item) async {
+    await tester.tap(find.byKey(NationSquadTab.filterKey));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(item).last);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('the toolbar fits a narrow phone', (tester) async {
     await pumpTab(tester);
     expect(find.text('EVERYONE'), findsOneWidget);
+    expect(find.byKey(NationSquadTab.lineKey(null)), findsOneWidget);
     expect(find.text('ALL LINES'), findsOneWidget);
+    expect(find.byKey(NationSquadTab.sortKey('position')), findsOneWidget);
     expect(
       tester.takeException(),
       isNull,
@@ -102,35 +111,39 @@ void main() {
     );
   });
 
-  testWidgets('the whole pool is listed by default', (tester) async {
+  testWidgets('the whole pool is listed by default, grouped by line', (
+    tester,
+  ) async {
     await pumpTab(tester);
     for (final name in ['Alonso', 'Barrow', 'Costa', 'Duval', 'Engel']) {
       expect(find.text(name), findsOneWidget);
     }
     expect(find.text('Showing 5 of 5 players'), findsOneWidget);
+    // Keepers first, then the defence: Duval (GK, 74) above Barrow (CB, 80).
+    expect(
+      tester.getTopLeft(find.text('Duval')).dy,
+      lessThan(tester.getTopLeft(find.text('Barrow')).dy),
+    );
   });
 
   testWidgets('the squad filter narrows the list to the called-up', (
     tester,
   ) async {
     await pumpTab(tester);
-    await tester.tap(find.text('IN THE SQUAD'));
-    await tester.pumpAndSettle();
+    await slice(tester, 'In the squad');
 
     expect(find.text('Alonso'), findsOneWidget);
     expect(find.text('Costa'), findsOneWidget);
     expect(find.text('Barrow'), findsNothing);
     expect(find.text('Showing 2 of 5 players'), findsOneWidget);
+    expect(find.text('IN THE SQUAD'), findsOneWidget, reason: 'the button');
   });
 
   testWidgets('the unavailable filter finds the injured player', (
     tester,
   ) async {
     await pumpTab(tester);
-    await tester.ensureVisible(find.text('UNAVAILABLE'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('UNAVAILABLE'));
-    await tester.pumpAndSettle();
+    await slice(tester, 'Unavailable');
 
     expect(find.text('Engel'), findsOneWidget);
     expect(find.text('Alonso'), findsNothing);
@@ -138,13 +151,10 @@ void main() {
 
   testWidgets('a line filter and a slice filter combine', (tester) async {
     await pumpTab(tester);
-    await tester.tap(find.text('IN THE SQUAD'));
-    await tester.pumpAndSettle();
-    // The line chips sit to the right of the slice chips on one scrolling
-    // strip, so on a narrow phone they have to be scrolled to.
-    await tester.ensureVisible(find.text('MIDFIELD'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('MIDFIELD'));
+    await slice(tester, 'In the squad');
+    await tester.tap(
+      find.byKey(NationSquadTab.lineKey(PositionCategory.midfielder)),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('Costa'), findsOneWidget);
@@ -161,9 +171,9 @@ void main() {
       find.byKey(CallUpScreen.positionFilterKey(PositionCategory.defender)),
       findsNothing,
     );
-    await tester.ensureVisible(find.text('DEFENCE'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('DEFENCE'));
+    await tester.tap(
+      find.byKey(NationSquadTab.lineKey(PositionCategory.defender)),
+    );
     await tester.pumpAndSettle();
     final cb = find.byKey(
       CallUpScreen.positionChipKey(
@@ -180,23 +190,40 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('sorting is a menu, not a row of chips', (tester) async {
+  testWidgets('sorting is one tap on the bar; the rarer orders are a menu', (
+    tester,
+  ) async {
     await pumpTab(tester);
-    // Five sort orders used to take a labelled row of their own. Only the
-    // active one is shown now, and the rest live behind it.
-    expect(find.text('RATING'), findsOneWidget);
-    expect(find.text('GOALS'), findsNothing, reason: 'no sort chip row');
-
-    await tester.tap(find.text('RATING'));
+    for (final s in ['position', 'rating', 'age', 'form']) {
+      expect(find.byKey(NationSquadTab.sortKey(s)), findsOneWidget);
+    }
+    await tester.tap(find.byKey(NationSquadTab.sortKey('rating')));
     await tester.pumpAndSettle();
-    // Opened: every order is offered, in sentence case (menu items, not chips).
-    for (final order in ['Rating', 'Caps', 'Goals', 'Age', 'Name']) {
+    // One ranked list: Alonso (88) above Duval (74), no line headers.
+    expect(
+      tester.getTopLeft(find.text('Alonso')).dy,
+      lessThan(tester.getTopLeft(find.text('Duval')).dy),
+    );
+    expect(find.text('KEEPERS'), findsOneWidget, reason: 'only the chip');
+
+    await tester.tap(find.byKey(NationSquadTab.moreSortKey));
+    await tester.pumpAndSettle();
+    for (final order in ['Caps', 'Goals', 'Name']) {
       expect(find.text(order), findsOneWidget);
     }
-
     await tester.tap(find.text('Caps'));
     await tester.pumpAndSettle();
-    expect(find.text('Rating'), findsNothing, reason: 'the menu closed');
+    expect(find.text('Goals'), findsNothing, reason: 'the menu closed');
+    expect(find.text('CAPS'), findsOneWidget, reason: 'named on the bar');
+  });
+
+  testWidgets('the overflow menu holds the call-ups, kits and the key', (
+    tester,
+  ) async {
+    await pumpTab(tester);
+    await tester.tap(find.byKey(NationSquadTab.moreKey));
+    await tester.pumpAndSettle();
+    expect(find.text('What the marks mean'), findsOneWidget);
   });
 
   // Both widths and both languages. The names are data and do not translate,
