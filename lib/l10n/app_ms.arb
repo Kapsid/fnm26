@@ -5031,7 +5031,7 @@
   "youthFilterAll": "Semua",
   "youthPoolKeep": "Kekalkan",
   "youthPoolKept": "Dikekalkan",
-  "youthPoolTrimNote": "Jurulatih mengekalkan kumpulan pada {max} dan melepaskan pemain yang dinilainya paling rendah. Pemain yang anda kekalkan tidak akan dilepaskan.",
+  "youthPoolTrimNote": "Melebihi {max}, jurulatih mencadangkan siapa yang dilepaskan dan anda yang membuat keputusan. Pemain yang anda simpan tidak pernah dicadangkan.",
   "youthPoolReleasedTitle": "Dilepaskan tahun ini",
   "youthPoolOpen": "Buka kumpulan",
   "youthFilterMovingUp": "Naik ke B-21",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "Play-off: pasukan ketiga menentang naib johan liga di bawah, tempat sendiri dan lawan pada Mac",
   "ncPlayoffsTitle": "Play-off naik dan turun liga",
   "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
-  "ncPlayoffsNote": "Dua perlawanan pada Mac: pemenang bermain dalam liga lebih tinggi edisi seterusnya, yang kalah dalam liga lebih rendah."
+  "ncPlayoffsNote": "Dua perlawanan pada Mac: pemenang bermain dalam liga lebih tinggi edisi seterusnya, yang kalah dalam liga lebih rendah.",
+  "hubEventYouthPoolOver": "Skuad {side} melebihi had",
+  "hubEventYouthPoolOverSub": "Jurulatih mencadangkan siapa yang dilepaskan ({count})",
+  "youthPoolSuggested": "Cadangan jurulatih",
+  "youthPoolReleaseSuggested": "Lepaskan yang dicadangkan",
+  "youthPoolSuggestNote": "Skuad melebihi had maksimum {max} sebanyak {over}. Jurulatih mencadangkan pemain yang ditanda dilepaskan: lepaskan mereka atau pilih yang lain."
 }

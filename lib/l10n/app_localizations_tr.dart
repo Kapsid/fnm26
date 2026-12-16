@@ -19932,7 +19932,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return 'Antrenör havuzu $max oyuncuda tutar ve en düşük değerlendirdiklerini serbest bırakır. Tuttuğun oyuncular asla serbest bırakılmaz.';
+    return '$max üzerinde teknik direktör kimin gönderileceğini önerir, kararı sen verirsin. Tuttuğun oyuncular asla önerilmez.';
   }
 
   @override
@@ -23199,4 +23199,25 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get ncPlayoffsNote =>
       'Martta iki maç: kazanan bir sonraki turnuvada üst ligde, kaybeden alt ligde oynar.';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return '$side havuzu limitin üzerinde';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return 'Teknik direktör kimin gönderileceğini öneriyor ($count)';
+  }
+
+  @override
+  String get youthPoolSuggested => 'Hoca önerisi';
+
+  @override
+  String get youthPoolReleaseSuggested => 'Önerilenleri gönder';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return 'Havuz, $max olan sınırın $over üzerinde. Teknik direktör işaretli oyuncuların gönderilmesini öneriyor: onları gönder ya da başkalarını seç.';
+  }
 }

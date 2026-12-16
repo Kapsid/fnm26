@@ -20118,7 +20118,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return 'L\'allenatore mantiene il gruppo a $max, lasciando andare i giocatori che valuta peggio. I giocatori che tieni non vengono mai svincolati.';
+    return 'Oltre $max, l\'allenatore suggerisce chi svincolare e decidi tu. I giocatori che tieni non vengono mai suggeriti.';
   }
 
   @override
@@ -23404,4 +23404,25 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get ncPlayoffsNote =>
       'Andata e ritorno a marzo: chi vince gioca la prossima edizione nella lega superiore, chi perde in quella inferiore.';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return 'Rosa $side oltre il limite';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return 'L\'allenatore suggerisce chi svincolare ($count)';
+  }
+
+  @override
+  String get youthPoolSuggested => 'Suggerito dall\'allenatore';
+
+  @override
+  String get youthPoolReleaseSuggested => 'Svincola i suggeriti';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return 'La rosa supera di $over il massimo di $max. L\'allenatore suggerisce di svincolare i giocatori segnati: svincolali o scegline altri.';
+  }
 }

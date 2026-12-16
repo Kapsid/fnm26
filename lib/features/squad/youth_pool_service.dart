@@ -18,22 +18,25 @@ import 'package:fnm/features/squad/youth_team_providers.dart';
 /// The youth pools' trim (owner, 2026-12-06: "releasing young players is
 /// completely pointless, you always have to pick all the ones it offers").
 ///
-/// A pool over its maximum is cut back by the federation's youth coach, by
-/// what he reads in each man ([YouthPools.coachCut]: [YouthPools.worth]
-/// through the eye of the academy's coach, the caretaker's when there is
-/// none), whoever runs the side's matches. The manager's priority players
-/// are never cut. He hears about it in one inbox message per trim, and can
-/// still release players by hand on the pool screen at any time.
+/// A pool over its maximum is read by the federation's youth coach, by what
+/// he reads in each man ([YouthPools.coachCut]: [YouthPools.worth] through
+/// the eye of the academy's coach, the caretaker's when there is none). His
+/// cut is a SUGGESTION to the manager (1.2.1, owner: "give that suggestion to
+/// me as the manager and I can release someone else"): the hub stops on it
+/// ([youthCutSuggestionsProvider]) and the pool screen opens with his men
+/// marked, to release as they are or swapped for others. The manager's
+/// priority players are never suggested. Nothing is stored: the cut is
+/// deterministic for the pool, the eye and the aging year, so it is read
+/// again from the pool every time and goes the moment the pool is within
+/// its maximum, however it got there.
 ///
 /// Pools grow once a year, when a birth year moves up at the December aging
 /// step and the intake reaching fifteen joins the U-19 pool, so the yearly
-/// review (graduation into the senior pool included) runs once per side and
-/// aging year (a cycle-0 mark), from the inbox's sync. The trim itself runs
-/// on every sync that finds a pool over its maximum, so a save left over it
-/// (the manager's nudge of old) is trimmed at its next advance. The first
-/// review a save ever has is the academy's own trim of the backfilled
-/// pyramid, silent: an upgraded save, or a new one, opens with its pools at
-/// their maxima rather than with news of it.
+/// review (graduation into the senior pool) runs once per side and aging
+/// year (a cycle-0 mark), from the inbox's sync. The first review a save
+/// ever has is the academy's own trim of the backfilled pyramid, silent and
+/// carried out at once: an upgraded save, or a new one, opens with its pools
+/// at their maxima rather than with a decision.
 class YouthPoolService {
   YouthPoolService(this._ref);
 
@@ -59,11 +62,45 @@ class YouthPoolService {
     }
   }
 
-  /// Reviews both of [careerId]'s youth sides: the yearly review once per
-  /// aging year each ([force] runs it again), and the coach's trim of any
-  /// pool over its maximum. Whether anything ran: a trim or a graduation
-  /// changes what the pools show, so callers that show them refresh them
-  /// from their own ref ([invalidateYouthPools]) when it is true.
+  /// The coach's suggested cut of [level]'s pool in [pools] (empty when
+  /// within its maximum): [YouthPools.coachCut] with [eye], never a priority
+  /// player of either side (the U-21 can want a U-19 boy).
+  static List<int> suggestedCut(
+    YouthPoolsState pools,
+    TeamLevel level, {
+    required StaffTier? eye,
+    required int rngSeed,
+  }) => YouthPools.coachCut(
+    pool: YouthPools.of(pools.split, level),
+    max: YouthPools.maxPool(level),
+    eye: eye,
+    seed: trimSeed(
+      rngSeed,
+      TeamId.of(pools.nationId, level),
+      pools.agingYears,
+    ),
+    keep: {for (final s in pools.priority.values) ...s},
+  );
+
+  /// Whether [careerId]'s [teamId] has had its first review (the academy's
+  /// silent trim): only after it is a pool over its maximum the manager's
+  /// decision.
+  Future<bool> reviewed(int careerId, int teamId) async =>
+      (await _ref
+              .read(competitionRepositoryProvider)
+              .watchedKindsWithPrefix(
+                reviewPrefix(teamId),
+              ))
+          .any((k) => k.careerId == careerId);
+
+  /// Reviews both of [careerId]'s youth sides once per aging year each
+  /// ([force] runs it again): the graduation into the senior pool, and on a
+  /// save's very first review the academy's silent trim of any pool over
+  /// its maximum. Later a pool over its maximum is left as it is: the coach
+  /// only suggests a cut ([youthCutSuggestionsProvider]), the manager
+  /// decides. Whether anything ran: a trim or a graduation changes what the
+  /// pools show, so callers that show them refresh them from their own ref
+  /// ([invalidateYouthPools]) when it is true.
   Future<bool> review(int careerId, {bool force = false}) async {
     final comp = _ref.read(competitionRepositoryProvider);
     final pools = await _read(youthPoolsProvider(careerId).future);
@@ -72,34 +109,25 @@ class YouthPoolService {
     final repo = _ref.read(youthTeamRepositoryProvider);
     final career = await _ref.read(careerRepositoryProvider).byId(careerId);
     if (career == null) return false;
-    final l = _ref.read(appLocalizationsProvider);
     var changed = false;
     final coachTier = await _read(youthCoachTierProvider(careerId).future);
     for (final team in teams) {
       final kind = reviewKind(team.teamId, pools.agingYears);
       final due = force || !await comp.hasWatchedDraw(careerId, 0, kind);
+      if (!due) continue;
       final pool = YouthPools.of(pools.split, team.level);
-      final max = YouthPools.maxPool(team.level);
-      // Reviewed this year and within the maximum: nothing to do.
-      if (!due && pool.length <= max) continue;
-      final first =
-          due &&
-          (await comp.watchedKindsWithPrefix(
-            reviewPrefix(team.teamId),
-          )).where((k) => k.careerId == careerId).isEmpty;
-      if (due) await comp.markDrawWatched(careerId, 0, kind);
+      final first = !await reviewed(careerId, team.teamId);
+      await comp.markDrawWatched(careerId, 0, kind);
       changed = true;
-      final cut = YouthPools.coachCut(
-        pool: pool,
-        max: max,
+      final cut = suggestedCut(
+        pools,
+        team.level,
         // The academy's own first trim reads straight; afterwards the
         // youth coach with his own eye (the caretaker's without one).
         eye: first ? StaffTier.elite : coachTier,
-        seed: trimSeed(career.rngSeed, team.teamId, pools.agingYears),
-        // A priority player of either side (the U-21 can want a U-19 boy).
-        keep: {for (final s in pools.priority.values) ...s},
+        rngSeed: career.rngSeed,
       );
-      if (cut.isNotEmpty) {
+      if (first && cut.isNotEmpty) {
         await repo.release(
           careerId,
           team.teamId,
@@ -107,31 +135,16 @@ class YouthPoolService {
           agingYear: pools.agingYears,
         );
       }
-      if (due && team.level == TeamLevel.u21) {
+      if (team.level == TeamLevel.u21) {
+        // Those the coach would let go do not graduate, whether or not the
+        // manager has followed him yet: a depth boy graduates having
+        // survived every cut, as he did when the coach cut by himself.
         final gone = cut.toSet();
         await _graduate(careerId, pools, [
           for (final p in pool)
             if (!gone.contains(p.id)) p,
         ], silent: first);
       }
-      if (first || cut.isEmpty) continue;
-      final label = team.level == TeamLevel.u21 ? 'U-21' : 'U-19';
-      final byId = {for (final p in pool) p.id: p};
-      await comp.addTextMessage(
-        l: l,
-        careerId: careerId,
-        // A released man never returns, so the first of a cut names it.
-        dedupKey: 'youthCut:${team.teamId}:${pools.agingYears}:${cut.first}',
-        category: 'youth',
-        // The level after the label is not shown: the message sheet reads
-        // it to link to the pool ([youthCutLevelOf]).
-        title: MsgText(MsgKey.msgYouthCoachCutTitle, [label, team.level.name]),
-        body: MsgText(MsgKey.msgYouthCoachCutBody, [
-          max,
-          [for (final id in cut) byId[id]?.name ?? '$id'].join(', '),
-        ]),
-        year: YouthEligibility.seasonYear(pools.agingYears),
-      );
     }
     return changed;
   }
@@ -218,6 +231,49 @@ TeamLevel? youthCutLevelOf(String? spec) {
       ? TeamLevel.u19
       : null;
 }
+
+/// One youth side's pool over its maximum and the coach's suggested cut.
+typedef YouthCutSuggestion = ({
+  int teamId,
+  TeamLevel level,
+
+  /// The players the coach suggests releasing, weakest first as he reads
+  /// them.
+  List<int> cut,
+
+  /// How many the pool is over its maximum.
+  int over,
+});
+
+/// The coach's suggested cut of each of [careerId]'s youth pools over its
+/// maximum ([YouthPoolService.suggestedCut]), U-21 first. Empty when both
+/// are within, or the youth sides are off. Read again from the pools, so a
+/// release by any hand, or the aging step, settles it.
+final AutoDisposeFutureProviderFamily<List<YouthCutSuggestion>, int>
+youthCutSuggestionsProvider = FutureProvider.autoDispose
+    .family<List<YouthCutSuggestion>, int>((ref, careerId) async {
+      final pools = await ref.watch(youthPoolsProvider(careerId).future);
+      if (pools == null) return const [];
+      final career = await ref.watch(careerRepositoryProvider).byId(careerId);
+      if (career == null) return const [];
+      final eye = await ref.watch(youthCoachTierProvider(careerId).future);
+      return [
+        for (final level in [TeamLevel.u21, TeamLevel.u19])
+          if (YouthPools.overBy(level, pools.split) case final over
+              when over > 0)
+            (
+              teamId: TeamId.of(pools.nationId, level),
+              level: level,
+              cut: YouthPoolService.suggestedCut(
+                pools,
+                level,
+                eye: eye,
+                rngSeed: career.rngSeed,
+              ),
+              over: over,
+            ),
+      ];
+    });
 
 /// The youth pool review and the manager's releases.
 final Provider<YouthPoolService> youthPoolServiceProvider = Provider(

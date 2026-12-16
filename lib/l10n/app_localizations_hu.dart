@@ -19965,7 +19965,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return 'Az edző $max főn tartja a keretet, és elengedi azokat, akiket a leggyengébbnek ítél. Akiket megtartasz, azokat soha nem engedi el.';
+    return '$max fő felett az edző javasolja, kit engedj el, és te döntesz. A megtartott játékosokat sosem javasolja.';
   }
 
   @override
@@ -23233,4 +23233,25 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get ncPlayoffsNote =>
       'Két meccs márciusban: a győztes a következő kiírásban a magasabb ligában, a vesztes az alacsonyabban játszik.';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return 'A(z) $side keret a limit felett';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return 'Az edző javasolja, kit engedj el ($count)';
+  }
+
+  @override
+  String get youthPoolSuggested => 'Edzői javaslat';
+
+  @override
+  String get youthPoolReleaseSuggested => 'Javasoltak elengedése';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return 'A keret $over fővel a $max fős maximum felett van. Az edző a megjelölt játékosok elengedését javasolja: engedd el őket, vagy válassz másokat.';
+  }
 }

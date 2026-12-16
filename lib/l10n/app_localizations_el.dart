@@ -20128,7 +20128,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return 'Ο προπονητής κρατά το ρόστερ στους $max, αφήνοντας όσους αξιολογεί χαμηλότερα. Οι παίκτες που κρατάς δεν αποδεσμεύονται ποτέ.';
+    return 'Πάνω από $max, ο προπονητής προτείνει ποιους να αποδεσμεύσεις και εσύ αποφασίζεις. Οι παίκτες που κρατάς δεν προτείνονται ποτέ.';
   }
 
   @override
@@ -23416,4 +23416,25 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get ncPlayoffsNote =>
       'Δύο αγώνες τον Μάρτιο: ο νικητής παίζει την επόμενη διοργάνωση στην ανώτερη λίγκα, ο ηττημένος στην κατώτερη.';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return 'Ρόστερ $side πάνω από το όριο';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return 'Ο προπονητής προτείνει ποιους να αποδεσμεύσεις ($count)';
+  }
+
+  @override
+  String get youthPoolSuggested => 'Πρόταση προπονητή';
+
+  @override
+  String get youthPoolReleaseSuggested => 'Αποδέσμευση προτεινόμενων';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return 'Το ρόστερ είναι $over πάνω από το μέγιστο των $max. Ο προπονητής προτείνει να αποδεσμεύσεις τους σημειωμένους παίκτες: αποδέσμευσέ τους ή διάλεξε άλλους.';
+  }
 }

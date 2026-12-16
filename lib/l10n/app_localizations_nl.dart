@@ -20119,7 +20119,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return 'De trainer houdt de groep op $max en laat de spelers gaan die hij het laagst inschat. Spelers die je houdt, worden nooit vrijgegeven.';
+    return 'Boven $max stelt de trainer voor wie te laten gaan en beslis jij. Spelers die je houdt worden nooit voorgesteld.';
   }
 
   @override
@@ -23400,4 +23400,25 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get ncPlayoffsNote =>
       'Twee duels in maart: de winnaar speelt de volgende editie in de hogere league, de verliezer in de lagere.';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return '$side-selectie boven de limiet';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return 'De trainer stelt voor wie te laten gaan ($count)';
+  }
+
+  @override
+  String get youthPoolSuggested => 'Voorstel trainer';
+
+  @override
+  String get youthPoolReleaseSuggested => 'Voorstel laten gaan';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return 'De selectie zit $over boven het maximum van $max. De trainer stelt voor de gemarkeerde spelers te laten gaan: laat ze gaan of kies anderen.';
+  }
 }

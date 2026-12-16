@@ -58,6 +58,7 @@ import 'package:fnm/features/squad/camp_scandal_providers.dart';
 import 'package:fnm/features/squad/grievance_providers.dart';
 import 'package:fnm/features/squad/injury_cover_providers.dart';
 import 'package:fnm/features/squad/training_camp_providers.dart';
+import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/features/tournaments/finals_draw_providers.dart';
 import 'package:fnm/features/tournaments/host_draw_providers.dart';
@@ -117,6 +118,10 @@ enum HubEventKind {
   /// Who runs the youth teams (1.2.0, behind its flag): offered once to a
   /// save that owes the choice, right after the budget.
   youthSetup,
+
+  /// A youth pool over its maximum (1.2.1): the coach suggests whom to
+  /// release, the manager decides on the pool screen.
+  youthPoolOver,
 
   /// The cycle's general sponsor offers, left open after the budget: sign
   /// one or none. Only a save from before the sponsor existed, caught
@@ -431,6 +436,36 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
       route: '${Routes.youthSetup}?careerId=$careerId',
       subtitle: l.hubEventYouthSetupSub,
     );
+  }
+
+  // 1a-i'. A youth pool over its maximum (1.2.1, owner: the coach's cut is
+  //        a suggestion to the manager, who can release someone else). It
+  //        stops the hub until the pool is back within its maximum, however
+  //        that happens: the suggested men released, others instead, or the
+  //        aging step. Never before the side's first review, the academy's
+  //        own silent trim of a new or upgraded save.
+  if (ref.watch(youthTeamsEnabledProvider)) {
+    final over = await ref.watch(youthCutSuggestionsProvider(careerId).future);
+    for (final s in over) {
+      if (!await ref
+          .read(youthPoolServiceProvider)
+          .reviewed(
+            careerId,
+            s.teamId,
+          )) {
+        continue;
+      }
+      final side = s.level == TeamLevel.u21 ? l.teamU21Label : l.teamU19Label;
+      return HubEvent(
+        kind: HubEventKind.youthPoolOver,
+        label: l.hubEventYouthPoolOver(side),
+        icon: Icons.group_remove_rounded,
+        route:
+            '${Routes.youthPool}?careerId=$careerId&team=${s.level.name}'
+            '&suggest=1',
+        subtitle: l.hubEventYouthPoolOverSub(s.cut.length),
+      );
+    }
   }
 
   // 1a-ii. Points to spend on the manager himself. Two arrive at the end of

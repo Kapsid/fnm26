@@ -19923,7 +19923,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return 'कोच पूल को $max पर रखता है और जिन्हें वह सबसे कम आँकता है उन्हें छोड़ देता है। जिन खिलाड़ियों को आप रखते हैं, वे कभी नहीं छोड़े जाते।';
+    return '$max से ऊपर, कोच सुझाते हैं किसे रिलीज़ करें और फ़ैसला आपका है। जिन खिलाड़ियों को आप रखते हैं, उनका सुझाव कभी नहीं दिया जाता।';
   }
 
   @override
@@ -23188,4 +23188,25 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get ncPlayoffsNote =>
       'मार्च में दो मैच: विजेता अगले संस्करण में ऊपरी लीग में, हारने वाला निचली लीग में खेलेगा।';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return '$side पूल सीमा से ऊपर';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return 'कोच सुझाव देते हैं किसे रिलीज़ करें ($count)';
+  }
+
+  @override
+  String get youthPoolSuggested => 'कोच का सुझाव';
+
+  @override
+  String get youthPoolReleaseSuggested => 'सुझाए गए रिलीज़ करें';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return 'पूल अपनी अधिकतम सीमा $max से $over ऊपर है। कोच चिह्नित खिलाड़ियों को रिलीज़ करने का सुझाव देते हैं: उन्हें रिलीज़ करें या दूसरों को चुनें।';
+  }
 }

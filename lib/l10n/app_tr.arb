@@ -5031,7 +5031,7 @@
   "youthFilterAll": "Tümü",
   "youthPoolKeep": "Tut",
   "youthPoolKept": "Tutuldu",
-  "youthPoolTrimNote": "Antrenör havuzu {max} oyuncuda tutar ve en düşük değerlendirdiklerini serbest bırakır. Tuttuğun oyuncular asla serbest bırakılmaz.",
+  "youthPoolTrimNote": "{max} üzerinde teknik direktör kimin gönderileceğini önerir, kararı sen verirsin. Tuttuğun oyuncular asla önerilmez.",
   "youthPoolReleasedTitle": "Bu yıl serbest bırakılanlar",
   "youthPoolOpen": "Havuzu aç",
   "youthFilterMovingUp": "U21'e yükseliyor",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "Play-off: bir grup üçüncüsü alt ligin bir grup ikincisine karşı, martta iç saha ve deplasman",
   "ncPlayoffsTitle": "Yükselme ve düşme play-offları",
   "ncPlayoffsBoundary": "Lig {upper} / Lig {lower}",
-  "ncPlayoffsNote": "Martta iki maç: kazanan bir sonraki turnuvada üst ligde, kaybeden alt ligde oynar."
+  "ncPlayoffsNote": "Martta iki maç: kazanan bir sonraki turnuvada üst ligde, kaybeden alt ligde oynar.",
+  "hubEventYouthPoolOver": "{side} havuzu limitin üzerinde",
+  "hubEventYouthPoolOverSub": "Teknik direktör kimin gönderileceğini öneriyor ({count})",
+  "youthPoolSuggested": "Hoca önerisi",
+  "youthPoolReleaseSuggested": "Önerilenleri gönder",
+  "youthPoolSuggestNote": "Havuz, {max} olan sınırın {over} üzerinde. Teknik direktör işaretli oyuncuların gönderilmesini öneriyor: onları gönder ya da başkalarını seç."
 }

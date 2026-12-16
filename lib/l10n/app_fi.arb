@@ -5031,7 +5031,7 @@
   "youthFilterAll": "Kaikki",
   "youthPoolKeep": "Pidä",
   "youthPoolKept": "Pidetty",
-  "youthPoolTrimNote": "Valmentaja pitää ryhmän {max} pelaajassa ja päästää lähtemään ne, jotka hän arvioi heikoimmiksi. Pitämiäsi pelaajia ei koskaan vapauteta.",
+  "youthPoolTrimNote": "Yli {max} pelaajan valmentaja ehdottaa vapautettavia, ja sinä päätät. Pitämiäsi pelaajia ei koskaan ehdoteta.",
   "youthPoolReleasedTitle": "Vapautetut tänä vuonna",
   "youthPoolOpen": "Avaa ryhmä",
   "youthFilterMovingUp": "Siirtyvät U21-ryhmään",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "Karsinta: lohkon kolmonen vastaan alemman liigan kakkonen, koti- ja vierasottelu maaliskuussa",
   "ncPlayoffsTitle": "Nousu- ja putoamiskarsinnat",
   "ncPlayoffsBoundary": "Liiga {upper} / liiga {lower}",
-  "ncPlayoffsNote": "Kaksi ottelua maaliskuussa: voittaja pelaa seuraavalla kaudella ylemmässä liigassa, häviäjä alemmassa."
+  "ncPlayoffsNote": "Kaksi ottelua maaliskuussa: voittaja pelaa seuraavalla kaudella ylemmässä liigassa, häviäjä alemmassa.",
+  "hubEventYouthPoolOver": "{side}-ryhmä yli rajan",
+  "hubEventYouthPoolOverSub": "Valmentaja ehdottaa vapautettavia ({count})",
+  "youthPoolSuggested": "Valmentajan ehdotus",
+  "youthPoolReleaseSuggested": "Vapauta ehdotetut",
+  "youthPoolSuggestNote": "Ryhmä on {over} yli enimmäismäärän {max}. Valmentaja ehdottaa merkittyjen pelaajien vapauttamista: vapauta heidät tai valitse muita."
 }

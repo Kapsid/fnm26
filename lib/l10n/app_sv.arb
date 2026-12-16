@@ -5031,7 +5031,7 @@
   "youthFilterAll": "Alla",
   "youthPoolKeep": "Behåll",
   "youthPoolKept": "Behållen",
-  "youthPoolTrimNote": "Tränaren håller truppen på {max} och släpper dem han värderar lägst. Spelare du behåller släpps aldrig.",
+  "youthPoolTrimNote": "Över {max} föreslår tränaren vilka som ska släppas, och du bestämmer. Spelare du behåller föreslås aldrig.",
   "youthPoolReleasedTitle": "Släppta i år",
   "youthPoolOpen": "Öppna truppen",
   "youthFilterMovingUp": "Flyttas upp till U21",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "Kval: en trea mot en tvåa från ligan under, hemma och borta i mars",
   "ncPlayoffsTitle": "Kval för upp- och nedflyttning",
   "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
-  "ncPlayoffsNote": "Två matcher i mars: vinnaren spelar nästa upplaga i den högre ligan, förloraren i den lägre."
+  "ncPlayoffsNote": "Två matcher i mars: vinnaren spelar nästa upplaga i den högre ligan, förloraren i den lägre.",
+  "hubEventYouthPoolOver": "{side}-truppen är över gränsen",
+  "hubEventYouthPoolOverSub": "Tränaren föreslår vilka som ska släppas ({count})",
+  "youthPoolSuggested": "Tränarens förslag",
+  "youthPoolReleaseSuggested": "Släpp föreslagna",
+  "youthPoolSuggestNote": "Truppen är {over} över maxgränsen på {max}. Tränaren föreslår att de markerade spelarna släpps: släpp dem eller välj andra."
 }

@@ -5031,7 +5031,7 @@
   "youthFilterAll": "الكل",
   "youthPoolKeep": "إبقاء",
   "youthPoolKept": "باقٍ",
-  "youthPoolTrimNote": "يحافظ المدرب على المجموعة عند {max} لاعبًا، ويستغني عن الأقل تقييمًا لديه. اللاعبون الذين تبقيهم لا يُستغنى عنهم أبدًا.",
+  "youthPoolTrimNote": "فوق {max} يقترح المدرب من يُستغنى عنه والقرار لك. اللاعبون الذين تحتفظ بهم لا يُقترحون أبداً.",
   "youthPoolReleasedTitle": "المستغنى عنهم هذا العام",
   "youthPoolOpen": "فتح المجموعة",
   "youthFilterMovingUp": "ينتقلون إلى تحت 21",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "الملحق: صاحب المركز الثالث ضد وصيف من الدوري الأدنى، ذهابًا وإيابًا في مارس",
   "ncPlayoffsTitle": "ملحق الصعود والهبوط",
   "ncPlayoffsBoundary": "الدوري {upper} / الدوري {lower}",
-  "ncPlayoffsNote": "مباراتان في مارس: الفائز يلعب النسخة المقبلة في الدوري الأعلى، والخاسر في الأدنى."
+  "ncPlayoffsNote": "مباراتان في مارس: الفائز يلعب النسخة المقبلة في الدوري الأعلى، والخاسر في الأدنى.",
+  "hubEventYouthPoolOver": "مجموعة {side} فوق الحد",
+  "hubEventYouthPoolOverSub": "المدرب يقترح من يُستغنى عنه ({count})",
+  "youthPoolSuggested": "اقتراح المدرب",
+  "youthPoolReleaseSuggested": "الاستغناء عن المقترحين",
+  "youthPoolSuggestNote": "تتجاوز المجموعة حدها الأقصى {max} بعدد {over}. يقترح المدرب الاستغناء عن اللاعبين المحددين: استغنِ عنهم أو اختر غيرهم."
 }

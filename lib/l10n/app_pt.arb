@@ -5031,7 +5031,7 @@
   "youthFilterAll": "Todos",
   "youthPoolKeep": "Manter",
   "youthPoolKept": "Mantido",
-  "youthPoolTrimNote": "O treinador mantém o grupo em {max}, dispensando os jogadores que avalia pior. Os jogadores que você mantiver nunca serão dispensados.",
+  "youthPoolTrimNote": "Acima de {max}, o treinador sugere quem dispensar e você decide. Jogadores que você mantém nunca são sugeridos.",
   "youthPoolReleasedTitle": "Dispensados este ano",
   "youthPoolOpen": "Abrir o grupo",
   "youthFilterMovingUp": "Sobem aos Sub-21",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "Play-off: um terceiro contra um segundo da liga abaixo, a duas mãos em março",
   "ncPlayoffsTitle": "Play-offs de subida e descida",
   "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
-  "ncPlayoffsNote": "Duas mãos em março: o vencedor joga a próxima edição na liga superior, o derrotado na inferior."
+  "ncPlayoffsNote": "Duas mãos em março: o vencedor joga a próxima edição na liga superior, o derrotado na inferior.",
+  "hubEventYouthPoolOver": "Plantel {side} acima do limite",
+  "hubEventYouthPoolOverSub": "O treinador sugere quem dispensar ({count})",
+  "youthPoolSuggested": "Sugestão do treinador",
+  "youthPoolReleaseSuggested": "Dispensar sugeridos",
+  "youthPoolSuggestNote": "O plantel está {over} acima do máximo de {max}. O treinador sugere dispensar os jogadores marcados: dispense-os ou escolha outros."
 }

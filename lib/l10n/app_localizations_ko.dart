@@ -19346,7 +19346,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return '코치는 명단을 $max명으로 유지하며 가장 낮게 평가한 선수를 내보냅니다. 유지한 선수는 절대 방출되지 않습니다.';
+    return '$max명을 넘으면 코치가 방출 대상을 제안하고 결정은 감독이 합니다. 지킨 선수는 절대 제안되지 않습니다.';
   }
 
   @override
@@ -22547,4 +22547,25 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ncPlayoffsNote => '3월 두 경기: 승자는 다음 대회에서 상위 리그, 패자는 하위 리그에서 뛴다.';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return '$side 풀 정원 초과';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return '코치가 방출 대상을 제안합니다 ($count)';
+  }
+
+  @override
+  String get youthPoolSuggested => '코치 제안';
+
+  @override
+  String get youthPoolReleaseSuggested => '제안대로 방출';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return '풀이 최대 $max명보다 $over명 많습니다. 코치가 표시된 선수의 방출을 제안합니다. 그대로 방출하거나 다른 선수를 고르세요.';
+  }
 }

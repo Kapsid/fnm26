@@ -20175,7 +20175,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return 'Der Trainer hält den Kader bei $max und gibt die Spieler ab, die er am schwächsten einschätzt. Spieler, die du behältst, werden nie abgegeben.';
+    return 'Über $max schlägt der Trainer vor, wen du freigibst, und du entscheidest. Behaltene Spieler schlägt er nie vor.';
   }
 
   @override
@@ -23456,4 +23456,25 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get ncPlayoffsNote =>
       'Zwei Spiele im März: Der Sieger spielt in der nächsten Ausgabe in der höheren Liga, der Verlierer in der niedrigeren.';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return '$side-Kader über dem Limit';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return 'Der Trainer schlägt Freigaben vor ($count)';
+  }
+
+  @override
+  String get youthPoolSuggested => 'Trainervorschlag';
+
+  @override
+  String get youthPoolReleaseSuggested => 'Vorschlag freigeben';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return 'Der Kader liegt $over über seinem Maximum von $max. Der Trainer schlägt vor, die markierten Spieler freizugeben: Gib sie frei oder wähle andere.';
+  }
 }

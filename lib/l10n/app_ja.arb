@@ -5031,7 +5031,7 @@
   "youthFilterAll": "すべて",
   "youthPoolKeep": "残す",
   "youthPoolKept": "残留",
-  "youthPoolTrimNote": "コーチは候補を{max}人に保ち、評価の低い選手から放出します。あなたが残した選手は放出されません。",
+  "youthPoolTrimNote": "{max}人を超えると、コーチが放出候補を提案し、あなたが決定します。キープした選手は提案されません。",
   "youthPoolReleasedTitle": "今年の放出",
   "youthPoolOpen": "候補を開く",
   "youthFilterMovingUp": "U-21へ昇格",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "プレーオフ: 3位チームと下位リーグの2位チームが3月にホーム&アウェーで対戦",
   "ncPlayoffsTitle": "昇格・降格プレーオフ",
   "ncPlayoffsBoundary": "リーグ{upper} / リーグ{lower}",
-  "ncPlayoffsNote": "3月に2試合: 勝者は次回大会で上位リーグ、敗者は下位リーグでプレーする。"
+  "ncPlayoffsNote": "3月に2試合: 勝者は次回大会で上位リーグ、敗者は下位リーグでプレーする。",
+  "hubEventYouthPoolOver": "{side}の候補が上限超過",
+  "hubEventYouthPoolOverSub": "コーチが放出候補を提案（{count}）",
+  "youthPoolSuggested": "コーチの提案",
+  "youthPoolReleaseSuggested": "提案どおり放出",
+  "youthPoolSuggestNote": "候補は上限{max}人を{over}人超えています。コーチは印の付いた選手の放出を提案しています。そのまま放出するか、別の選手を選んでください。"
 }

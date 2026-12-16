@@ -495,6 +495,9 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
         });
         // Pushed: the page leaves by popping itself (Back or Continue).
         if (event.route != null) context.push(event.route!);
+      case HubEventKind.youthPoolOver:
+        // Pushed: the pool screen pops itself once the release is confirmed.
+        if (event.route != null) context.push(event.route!);
       case HubEventKind.cycleRollover:
       case HubEventKind.campaignVerdict:
       case HubEventKind.draw:

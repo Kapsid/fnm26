@@ -20449,7 +20449,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return 'Antrenorul menține lotul la $max, renunțând la jucătorii pe care îi apreciază cel mai puțin. Jucătorii pe care îi păstrezi nu sunt niciodată lăsați să plece.';
+    return 'Peste $max, antrenorul sugerează pe cine să eliberezi, iar tu decizi. Jucătorii păstrați nu sunt niciodată sugerați.';
   }
 
   @override
@@ -23739,4 +23739,25 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get ncPlayoffsNote =>
       'Două meciuri în martie: câștigătoarea joacă următoarea ediție în liga superioară, învinsa în cea inferioară.';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return 'Lotul $side peste limită';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return 'Antrenorul sugerează pe cine să eliberezi ($count)';
+  }
+
+  @override
+  String get youthPoolSuggested => 'Sugestia antrenorului';
+
+  @override
+  String get youthPoolReleaseSuggested => 'Eliberează sugerații';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return 'Lotul depășește cu $over maximul de $max. Antrenorul sugerează eliberarea jucătorilor marcați: eliberează-i sau alege alții.';
+  }
 }

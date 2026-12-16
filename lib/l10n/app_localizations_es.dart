@@ -20131,7 +20131,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return 'El entrenador mantiene el grupo en $max y deja ir a los que peor valora. Los jugadores que mantengas nunca serán descartados.';
+    return 'Por encima de $max, el técnico sugiere a quién liberar y tú decides. Los jugadores que conserves nunca se sugieren.';
   }
 
   @override
@@ -23418,4 +23418,25 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get ncPlayoffsNote =>
       'Ida y vuelta en marzo: el ganador juega la próxima edición en la liga superior, el perdedor en la inferior.';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return 'Plantel $side por encima del límite';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return 'El técnico sugiere a quién liberar ($count)';
+  }
+
+  @override
+  String get youthPoolSuggested => 'Sugerencia del técnico';
+
+  @override
+  String get youthPoolReleaseSuggested => 'Liberar sugeridos';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return 'El plantel supera en $over su máximo de $max. El técnico sugiere liberar a los jugadores marcados: libéralos o elige a otros.';
+  }
 }

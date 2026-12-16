@@ -20000,7 +20000,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return 'مربی فهرست را در $max نفر نگه می‌دارد و کم‌امتیازترین‌ها از نظر خودش را کنار می‌گذارد. بازیکنانی که شما نگه دارید هرگز کنار گذاشته نمی‌شوند.';
+    return 'بالاتر از $max، مربی پیشنهاد می‌دهد چه کسانی کنار گذاشته شوند و تصمیم با شماست. بازیکنانی که نگه می‌دارید هرگز پیشنهاد نمی‌شوند.';
   }
 
   @override
@@ -23269,4 +23269,25 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get ncPlayoffsNote =>
       'دو بازی در مارس: برنده دورهٔ بعد را در لیگ بالاتر و بازنده در لیگ پایین‌تر بازی می‌کند.';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return 'گروه $side بالاتر از سقف';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return 'مربی پیشنهاد می‌کند چه کسانی کنار گذاشته شوند ($count)';
+  }
+
+  @override
+  String get youthPoolSuggested => 'پیشنهاد مربی';
+
+  @override
+  String get youthPoolReleaseSuggested => 'کنار گذاشتن پیشنهادشده‌ها';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return 'گروه $over نفر بیش از سقف $max است. مربی پیشنهاد می‌کند بازیکنان علامت‌خورده کنار گذاشته شوند: آن‌ها را کنار بگذارید یا دیگران را انتخاب کنید.';
+  }
 }

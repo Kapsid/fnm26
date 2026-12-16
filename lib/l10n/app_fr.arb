@@ -5031,7 +5031,7 @@
   "youthFilterAll": "Tous",
   "youthPoolKeep": "Garder",
   "youthPoolKept": "Gardé",
-  "youthPoolTrimNote": "L'entraîneur maintient le groupe à {max} en libérant les joueurs qu'il juge les plus faibles. Les joueurs que vous gardez ne sont jamais libérés.",
+  "youthPoolTrimNote": "Au-delà de {max}, l'entraîneur suggère qui libérer et vous décidez. Les joueurs que vous gardez ne sont jamais suggérés.",
   "youthPoolReleasedTitle": "Libérés cette année",
   "youthPoolOpen": "Ouvrir le groupe",
   "youthFilterMovingUp": "Montent chez les Espoirs",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "Barrage : un troisième contre un deuxième de la ligue inférieure, aller-retour en mars",
   "ncPlayoffsTitle": "Barrages de promotion et relégation",
   "ncPlayoffsBoundary": "Ligue {upper} / Ligue {lower}",
-  "ncPlayoffsNote": "Deux matchs en mars : le vainqueur joue la prochaine édition dans la ligue supérieure, le perdant dans l’inférieure."
+  "ncPlayoffsNote": "Deux matchs en mars : le vainqueur joue la prochaine édition dans la ligue supérieure, le perdant dans l’inférieure.",
+  "hubEventYouthPoolOver": "Groupe {side} au-dessus de la limite",
+  "hubEventYouthPoolOverSub": "L'entraîneur suggère qui libérer ({count})",
+  "youthPoolSuggested": "Suggestion du coach",
+  "youthPoolReleaseSuggested": "Libérer la suggestion",
+  "youthPoolSuggestNote": "Le groupe dépasse de {over} son maximum de {max}. L'entraîneur suggère de libérer les joueurs marqués : libérez-les ou choisissez-en d'autres."
 }
