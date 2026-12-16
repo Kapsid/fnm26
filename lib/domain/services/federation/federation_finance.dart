@@ -324,6 +324,22 @@ abstract final class FederationFinance {
     );
   }
 
+  /// [youthTalentBonus] on the 1.2.1 curve (a save under `GrowthEra`):
+  /// concave, `youthMaxBonus * sqrt(invested / maxInvestPerDepartment)`, so
+  /// a small nation's few millions buy a real lift (€10M: 0.09 against the
+  /// old 0.045). The building part and the split are unchanged.
+  static double youthTalentBonus2(int invested, {int? buildingEuros}) {
+    final curve = min(
+      youthMaxBonus,
+      youthMaxBonus * sqrt(max(0, invested) / maxInvestPerDepartment),
+    );
+    if (buildingEuros == null) return curve;
+    return min(
+      youthMaxBonus,
+      cycleEffectShare * curve + youthBuildingBonus(buildingEuros),
+    );
+  }
+
   /// The most the academy adds to the intake's talent scale.
   static const double youthMaxBonus = 0.18;
 
@@ -475,19 +491,19 @@ abstract final class FederationFinance {
   // exactly today's ceiling: the most any department can do has not moved.
   //
   // Funding a department at a steady S a cycle keeps 4 x S in its building
-  // (S / (1 - carryOver)). The building is full at [buildingFullCycles] x the
-  // department's ceiling, so at that steady state its part is 4 / 3.5 = 1.14
-  // times its same-money share and the total settles about 5% above today's
-  // (never above the ceiling): about 82% from the cycle, 18% from the building.
-  // From a standing start it climbs back to within 5% of today's in the
-  // sixth funded cycle (75%, 83%, 88%, 92%, 96% of today's, then 98%).
+  // (S / (1 - carryOver)); the building is full at [buildingFullCycles] x the
+  // department's ceiling, so at that steady state it gives S / ceiling of its
+  // part and the total settles at today's curve: 67% from the cycle, 33%
+  // from the building (1.2.1: was 82/18, the owner asked for long-term
+  // investment to weigh more). From a standing start it climbs 67%, 75%,
+  // 81%, 86%, 90%, 92% of today's, then 94% in the seventh funded cycle.
   //
   // A one-off spend in a cycle with no building buys [cycleEffectShare] of
   // what it does today in that cycle; what it put into the building pays the
   // rest back, and a little more, over the cycles after.
 
   /// The share of a department's full effect this cycle's spend can buy.
-  static const double cycleEffectShare = 0.82;
+  static const double cycleEffectShare = 0.67;
 
   /// The share its building can add on top, once full. With
   /// [cycleEffectShare], exactly 1: the ceiling stays today's.

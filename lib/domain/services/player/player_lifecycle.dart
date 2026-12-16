@@ -13,6 +13,7 @@ import 'package:fnm/domain/services/club/clubs.dart';
 import 'package:fnm/domain/services/player/depth_chart.dart';
 import 'package:fnm/domain/services/player/golden_generation.dart';
 import 'package:fnm/domain/services/player/growth_difficulty.dart';
+import 'package:fnm/domain/services/player/growth_era.dart';
 import 'package:fnm/domain/services/player/growth_profile.dart';
 import 'package:fnm/domain/services/player/player_aging.dart';
 import 'package:fnm/domain/services/rating/overall_rating.dart';
@@ -471,7 +472,11 @@ abstract final class PlayerLifecycle {
     final out = <Player>[];
     final first = max(depthFrom, agingYears - (depthMaxAge - intakeAge));
     for (var year = first; year <= agingYears; year++) {
-      final bonus = youthBonusByCycle[cycleOfIntake(year)] ?? 0.0;
+      final bonus = GrowthEra.bonusFor(
+        youthBonusByCycle,
+        cycleOfIntake(year),
+        year,
+      );
       final focus = YouthFocus.forIntake(youthBonusByCycle, year);
       for (final g in _depthIntake(
         seeded,
@@ -479,6 +484,7 @@ abstract final class PlayerLifecycle {
         year,
         youthBonus: bonus,
         focus: focus,
+        inputs: youthBonusByCycle,
       )) {
         final aged = PlayerAging.agedYears(g, agingYears - year);
         if (aged.age < minAge || aged.age > depthMaxAge) continue;
@@ -572,7 +578,11 @@ abstract final class PlayerLifecycle {
     // Every intake year that has happened, including the ones backfilled from
     // before the save opened.
     for (var year = -backfillYears; year <= agingYears; year++) {
-      final bonus = youthBonusByCycle[cycleOfIntake(year)] ?? 0.0;
+      final bonus = GrowthEra.bonusFor(
+        youthBonusByCycle,
+        cycleOfIntake(year),
+        year,
+      );
       final focus = YouthFocus.forIntake(youthBonusByCycle, year);
       for (final g in _intake(
         seeded,
@@ -580,6 +590,7 @@ abstract final class PlayerLifecycle {
         year,
         youthBonus: bonus,
         focus: focus,
+        inputs: youthBonusByCycle,
       )) {
         final aged = PlayerAging.agedYears(g, agingYears - year);
         if (aged.age < minAge) continue;
@@ -693,7 +704,13 @@ abstract final class PlayerLifecycle {
     // Weight by the club-league tier the player's (pre-bump) overall implies,
     // so a top-flight regular improves faster than a lower-league one.
     final tier = ClubService.tierForOverall(aged.overall);
-    final tierWeight = (6 - tier) / 5.0; // tier 1 → 1.0 … tier 5 … → 0.2
+    final tierWeight0 = (6 - tier) / 5.0; // tier 1 → 1.0 … tier 5 … → 0.2
+    // 1.2.1 (a save under [GrowthEra]): a young player grows from playing
+    // even at a small club, so a minnow's kids are worth capping.
+    final tierWeight =
+        GrowthEra.current != null && aged.age <= GrowthEra.youngMaxAge
+        ? max(GrowthEra.youngTierFloor, tierWeight0)
+        : tierWeight0;
     // Game time is a slow burn on top of the age curve, not a second one
     // running alongside it. At the old rate a regular picked up the cap in a
     // single cycle and the two effects compounded into squads that improved
@@ -769,7 +786,13 @@ abstract final class PlayerLifecycle {
   /// ordinary, with rare wonderkids (~1.75×) and busts (~0.35×) at the tails.
   /// The ceiling a player is BORN with, before any late bloom.
   static double basePotential(int id) {
-    final h = _mix(id);
+    // A newgen of a save on the 1.2.1 rules (see [GrowthEra]) draws his
+    // ceiling with the save's seed in it, so each save has its own future
+    // stars (as rare as ever); every older newgen keeps his own.
+    final era = GrowthEra.current;
+    final h = era != null && isNewgenId(id) && intakeYearOf(id) >= era.from
+        ? _mix(id ^ _mix(era.seed ^ 0x6A09E667))
+        : _mix(id);
     // Two sub-draws averaged → a triangular distribution centred on 0.5, so the
     // extremes (a true gem, a total flop) are uncommon rather than uniform.
     final a = (h & 0x3ff) / 1024.0;
@@ -967,7 +990,11 @@ abstract final class PlayerLifecycle {
       return null;
     }
     final nationId = rem ~/ _nationStride;
-    final bonus = youthBonusByCycle[cycleOfIntake(intakeYear)] ?? 0.0;
+    final bonus = GrowthEra.bonusFor(
+      youthBonusByCycle,
+      cycleOfIntake(intakeYear),
+      intakeYear,
+    );
     final focus = YouthFocus.forIntake(youthBonusByCycle, intakeYear);
     final intake = isDepthId(id)
         ? _depthIntake(
@@ -976,6 +1003,7 @@ abstract final class PlayerLifecycle {
             intakeYear,
             youthBonus: bonus,
             focus: focus,
+            inputs: youthBonusByCycle,
           )
         : _intake(
             seeded,
@@ -983,6 +1011,7 @@ abstract final class PlayerLifecycle {
             intakeYear,
             youthBonus: bonus,
             focus: focus,
+            inputs: youthBonusByCycle,
           );
     for (final g in intake) {
       if (g.id != id) continue;
@@ -1034,7 +1063,11 @@ abstract final class PlayerLifecycle {
       if (intakeYear < _firstIntakeFor(id) || intakeYear > season) continue;
       final nationId = rem ~/ _nationStride;
       final depth = isDepthId(id);
-      final bonus = youthBonusByCycle[cycleOfIntake(intakeYear)] ?? 0.0;
+      final bonus = GrowthEra.bonusFor(
+        youthBonusByCycle,
+        cycleOfIntake(intakeYear),
+        intakeYear,
+      );
       final focus = YouthFocus.forIntake(youthBonusByCycle, intakeYear);
       final boys = intakes[(nationId, intakeYear, depth)] ??= {
         for (final g
@@ -1045,6 +1078,7 @@ abstract final class PlayerLifecycle {
                     intakeYear,
                     youthBonus: bonus,
                     focus: focus,
+                    inputs: youthBonusByCycle,
                   )
                 : _intake(
                     seeded,
@@ -1052,6 +1086,7 @@ abstract final class PlayerLifecycle {
                     intakeYear,
                     youthBonus: bonus,
                     focus: focus,
+                    inputs: youthBonusByCycle,
                   ))
           g.id: g,
       };
@@ -1077,6 +1112,7 @@ abstract final class PlayerLifecycle {
     int intakeYear, {
     double youthBonus = 0,
     YouthFocus focus = YouthFocus.balanced,
+    Map<int, double> inputs = const {},
   }) {
     if (seeded.isEmpty) return const [];
     final rng = SeededRng(
@@ -1089,6 +1125,7 @@ abstract final class PlayerLifecycle {
     // debut clearly below the established stars.
     final ranked = [...seeded]..sort((a, b) => b.overall.compareTo(a.overall));
     final avg = _averageAttributes(ranked.take(30).toList());
+    final lift = _anchorLift(ranked, intakeYear, inputs);
 
     // The nation's own depth chart for this intake — see [DepthChart]. Every
     // country used to produce the same fixed cycle of positions every cycle, so
@@ -1136,7 +1173,7 @@ abstract final class PlayerLifecycle {
               '${lasts[rng.nextInt(lasts.length)]}',
           age: intakeAge,
           position: pos,
-          attributes: _asChild(_scale(avg, talent, rng)),
+          attributes: _asChild(_scale(avg, talent * lift, rng)),
           club: clubs[rng.nextInt(clubs.length)],
         ),
       );
@@ -1154,6 +1191,7 @@ abstract final class PlayerLifecycle {
     int intakeYear, {
     double youthBonus = 0,
     YouthFocus focus = YouthFocus.balanced,
+    Map<int, double> inputs = const {},
   }) {
     if (seeded.isEmpty) return const [];
     final rng = SeededRng(
@@ -1164,6 +1202,7 @@ abstract final class PlayerLifecycle {
     final clubs = [for (final p in seeded) p.club];
     final ranked = [...seeded]..sort((a, b) => b.overall.compareTo(a.overall));
     final avg = _averageAttributes(ranked.take(30).toList());
+    final lift = _anchorLift(ranked, intakeYear, inputs);
     final positions = DepthChart.forNation(
       nationId: nationId,
       count: depthPerYear,
@@ -1192,7 +1231,7 @@ abstract final class PlayerLifecycle {
                 '${lasts[rng.nextInt(lasts.length)]}',
             age: intakeAge,
             position: positions[i],
-            attributes: _asChild(_scale(avg, talent, rng)),
+            attributes: _asChild(_scale(avg, talent * lift, rng)),
             club: clubs[rng.nextInt(clubs.length)],
           );
         }(),
@@ -1219,6 +1258,31 @@ abstract final class PlayerLifecycle {
     technical: (a.technical - 12).clamp(5, 95),
     stamina: (a.stamina - 14).clamp(5, 95),
   );
+
+  /// The factor an intake of [intakeYear] scales its day-one anchor by
+  /// (1.2.1, see [GrowthEra.anchorScale]): exactly 1 for an intake before the
+  /// save's upgrade, and for a nation at or above [GrowthEra.floorOverall]
+  /// whose senior side has not climbed past its day-one level. [ranked] is
+  /// the seeded pool, best first; [inputs] the manager's youth-bonus map
+  /// (empty for every other nation).
+  static double _anchorLift(
+    List<Player> ranked,
+    int intakeYear,
+    Map<int, double> inputs,
+  ) {
+    if (!GrowthEra.appliesTo(intakeYear)) return 1;
+    final top = ranked.take(30).toList();
+    if (top.isEmpty) return 1;
+    final dayOne = top.fold<int>(0, (s, p) => s + p.overall) / top.length;
+    final cycle = cycleOfIntake(intakeYear);
+    final from = GrowthEra.current!.from;
+    return GrowthEra.anchorScale(
+      dayOne,
+      youthLevel: (inputs[GrowthEra.levelKey(cycle)] ?? 0).round(),
+      current: inputs[GrowthEra.currentKey(cycle)],
+      cyclesIn: cycle - cycleOfIntake(from) + 1,
+    );
+  }
 
   static String _firstName(String full) => full.trim().split(' ').first;
 

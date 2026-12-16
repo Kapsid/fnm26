@@ -420,6 +420,7 @@ extension SeasonRollover on SeasonService {
     await _comp.markDrawWatched(careerId, nextCycle, MatchBalance.kind);
     final opened = await _careers.byId(careerId);
     if (opened != null) await stampYouthHand(_comp, opened);
+    if (opened != null) await _stampSeniorStrength(opened);
     // Its national teams are run by world managers (see worldManagersKind).
     await _comp.markDrawWatched(careerId, nextCycle, worldManagersKind);
     // Its departments share their effect with their buildings (see
@@ -1037,6 +1038,52 @@ extension SeasonRollover on SeasonService {
     }
   }
 
+  /// What [career]'s federation takes in a cycle as it stands: the central
+  /// grant at its world place (no movement counted).
+  Future<int> _cycleIncome(Career career) async {
+    final rank = (await _nationsById(career.id))[career.nationId]?.ranking;
+    return FederationFinance.centralGrantFor(
+      worldRank: rank ?? 100,
+      rankChangeOverCycle: 0,
+    );
+  }
+
+  /// Records the senior side's strength (its top-30 overall) as the cycle
+  /// [career] stands in opens, for a save on the 1.2.1 growth rules
+  /// ([GrowthEra.currentKind]): a better squad raises the next intakes'
+  /// anchor, slowly (see [GrowthEra.anchorScale]).
+  Future<void> _stampSeniorStrength(Career career) async {
+    final players = _ref.read(playerRepositoryProvider);
+    if (await players.growthEraOf(career.id) == null) return;
+    final pool = await players.byNation(
+      career.nationId,
+      agingYears: CareerService.agingYears(career),
+      saveSeed: career.rngSeed,
+      careerId: career.id,
+      youthBonusByCycle: await _ref.read(
+        youthBonusByCycleProvider(career.id).future,
+      ),
+      careerStartsByPlayer: await _ref.read(
+        careerDevBonusProvider(career.id).future,
+      ),
+      includeIntlRetired: true,
+    );
+    final top =
+        (pool.map((p) => p.overall).toList()..sort((a, b) => b.compareTo(a)))
+            .take(30)
+            .toList();
+    if (top.isEmpty) return;
+    await _comp.markDrawWatched(
+      career.id,
+      career.cyclePointer,
+      GrowthEra.currentKind(
+        career.cyclePointer,
+        top.reduce((a, b) => a + b) / top.length,
+      ),
+    );
+    _ref.invalidate(youthBonusByCycleProvider(career.id));
+  }
+
   /// The scout's report for [window] (1 or 3) of the current cycle: rolls
   /// how many names he brings from the cycle's spend and the building (see
   /// [NaturalizationScout.scoutScore]), lists them, and files a message. A
@@ -1056,10 +1103,13 @@ extension SeasonRollover on SeasonService {
         e.key: e.value.naturalization,
     }, cycle);
     final closed = NaturalizationScout.closedKind(window);
+    final era = await _ref.read(playerRepositoryProvider).growthEraOf(careerId);
     if (window == 3 &&
         !NaturalizationScout.opensSecondWindow(
           invest.naturalization,
           buildingLevel,
+          // 1.2.1: the spend bar follows the nation's own income.
+          cycleIncome: era == null ? null : await _cycleIncome(career),
         )) {
       await _comp.markDrawWatched(careerId, cycle, closed);
       return;
@@ -1182,6 +1232,24 @@ extension SeasonRollover on SeasonService {
     }
     final out = <Player>[];
     final draws = NaturalizationScout.qualityDraws(score);
+    // 1.2.1 (a save under GrowthEra): the scout looks for what the squad
+    // lacks (see NaturalizationScout.needs).
+    if (await playerRepo.growthEraOf(career.id) != null) {
+      final own = await playerRepo.byNation(
+        career.nationId,
+        agingYears: years,
+        saveSeed: career.rngSeed,
+        careerId: career.id,
+      );
+      return NaturalizationScout.pickForNeeds(
+        pool,
+        own,
+        count: count,
+        draws: draws,
+        homeRank: home.ranking,
+        rng: rng,
+      );
+    }
     for (var slot = 0; slot < count && pool.isNotEmpty; slot++) {
       Player? best;
       for (var d = 0; d < draws; d++) {

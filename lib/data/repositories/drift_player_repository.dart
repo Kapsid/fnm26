@@ -40,11 +40,12 @@ import 'package:fnm/domain/services/manager/stints.dart';
 import 'package:fnm/domain/services/names/name_pool.dart';
 import 'package:fnm/domain/services/nation/dormant_nations.dart';
 import 'package:fnm/domain/services/player/golden_generation.dart';
-import 'package:fnm/domain/services/player/selection_age_cap.dart';
+import 'package:fnm/domain/services/player/growth_era.dart';
 import 'package:fnm/domain/services/player/international_retirement.dart';
 import 'package:fnm/domain/services/player/learned_positions.dart';
 import 'package:fnm/domain/services/player/player_aging.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
+import 'package:fnm/domain/services/player/selection_age_cap.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/domain/services/world_pack/world_pack.dart';
 
@@ -277,6 +278,23 @@ class DriftPlayerRepository implements PlayerRepository {
     if (!WorldZone.runs(world?.zone)) {
       return WorldZone.runFor(
         world?.zone,
+        () => byNation(
+          nationId,
+          agingYears: agingYears,
+          saveSeed: saveSeed,
+          careerId: careerId,
+          youthBonusByCycle: youthBonusByCycle,
+          careerStartsByPlayer: careerStartsByPlayer,
+          minAge: minAge,
+          includeIntlRetired: includeIntlRetired,
+          newCareerNames: newCareerNames,
+        ),
+      );
+    }
+    final era = await _growthEraFor(careerId);
+    if (!GrowthEra.runs(era)) {
+      return GrowthEra.runFor(
+        era,
         () => byNation(
           nationId,
           agingYears: agingYears,
@@ -553,6 +571,23 @@ class DriftPlayerRepository implements PlayerRepository {
         ),
       );
     }
+    final era = await _growthEraFor(careerId);
+    if (!GrowthEra.runs(era)) {
+      return GrowthEra.runFor(
+        era,
+        () => youthByNation(
+          nationId,
+          agingYears: agingYears,
+          saveSeed: saveSeed,
+          careerId: careerId,
+          youthBonusByCycle: youthBonusByCycle,
+          careerStartsByPlayer: careerStartsByPlayer,
+          depthFrom: depthFrom,
+          minAge: minAge,
+          maxAge: maxAge,
+        ),
+      );
+    }
     final seeded = await _seededRowsFor(careerId, nationId);
     // `overall` is position-weighted and derived (not a column), so build the
     // aged pool (seeded survivors + newgen intakes) and order in Dart.
@@ -794,8 +829,55 @@ class DriftPlayerRepository implements PlayerRepository {
 
   final Map<int, int> _clubsAbroad = {};
 
+  /// [careerId]'s 1.2.1 growth era ([GrowthEra]), once stamped; null for
+  /// no career or one not yet stamped. Only a yes is kept. Sets
+  /// [GrowthEra.active] to it, for reads outside a pool build.
+  Future<GrowthEraData?> _growthEraFor(int? careerId) async {
+    if (careerId == null) return null;
+    if (_growthEras[careerId] case final known?) {
+      return GrowthEra.active = known;
+    }
+    final t = _db.drawsWatched;
+    final first = t.cycle.min();
+    final from =
+        await (_db.selectOnly(t)
+              ..addColumns([first])
+              ..where(
+                t.careerId.equals(careerId) & t.kind.equals(GrowthEra.kind),
+              ))
+            .map((r) => r.read(first))
+            .getSingle();
+    if (from == null) return GrowthEra.active = null;
+    final career = await (_db.select(
+      _db.careers,
+    )..where((c) => c.id.equals(careerId))).getSingleOrNull();
+    if (career == null) return null;
+    final era = GrowthEraData(from: from, seed: career.rngSeed);
+    _growthEras[careerId] = era;
+    return GrowthEra.active = era;
+  }
+
+  final Map<int, GrowthEraData> _growthEras = {};
+
+  @override
+  Future<GrowthEraData?> growthEraOf(int careerId) => _growthEraFor(careerId);
+
   @override
   Future<void> settleClubsFrom(int careerId, int fromAging) async {
+    // The 1.2.1 growth rules from the first intake not yet drawn (see
+    // [GrowthEra]); a mark already there (a new career's, from 0) stays.
+    if (await _growthEraFor(careerId) == null) {
+      await _db
+          .into(_db.drawsWatched)
+          .insert(
+            DrawWatchedRow(
+              careerId: careerId,
+              cycle: fromAging,
+              kind: GrowthEra.kind,
+            ),
+            mode: InsertMode.insertOrIgnore,
+          );
+    }
     for (final (kind, known) in [
       (clubSettledKind, await _clubsSettledFrom(careerId)),
       (clubAbroadKind, await _clubsAbroadFrom(careerId)),
@@ -1150,6 +1232,21 @@ class DriftPlayerRepository implements PlayerRepository {
     if (!WorldZone.runs(world?.zone)) {
       return WorldZone.runFor(
         world?.zone,
+        () => byId(
+          id,
+          agingYears: agingYears,
+          saveSeed: saveSeed,
+          careerId: careerId,
+          youthBonusByCycle: youthBonusByCycle,
+          careerStartsByPlayer: careerStartsByPlayer,
+          newCareerNames: newCareerNames,
+        ),
+      );
+    }
+    final era = await _growthEraFor(careerId);
+    if (!GrowthEra.runs(era)) {
+      return GrowthEra.runFor(
+        era,
         () => byId(
           id,
           agingYears: agingYears,

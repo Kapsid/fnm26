@@ -55,6 +55,7 @@ import 'package:fnm/domain/services/manager/stints.dart';
 import 'package:fnm/domain/services/match/big_game_difficulty.dart';
 import 'package:fnm/domain/services/match/match_balance.dart';
 import 'package:fnm/domain/services/nation/dormant_nations.dart';
+import 'package:fnm/domain/services/player/growth_era.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
 import 'package:fnm/domain/services/world_pack/pack_ranking.dart';
 import 'package:fnm/domain/services/world_pack/pack_status.dart';
@@ -698,6 +699,9 @@ class CareerService {
       await comp.markDrawWatched(career.id, 0, BigGameDifficulty.kind);
       await stampYouthHand(comp, career);
     }
+    // Its intakes and its players' growth follow the 1.2.1 rules from its
+    // first intake on (see GrowthEra).
+    await comp.markDrawWatched(career.id, 0, GrowthEra.kind);
     // Its national teams have managers of their own (see worldManagersKind),
     // seeded the first time something asks for them, never here.
     await comp.markDrawWatched(career.id, 0, worldManagersKind);

@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:fnm/domain/entities/enums.dart' show PlayerPosition;
 import 'package:fnm/domain/entities/player.dart';
+import 'package:fnm/domain/services/player/growth_era.dart';
 import 'package:fnm/domain/services/player/international_retirement.dart';
 import 'package:fnm/domain/services/world_pack/world_pack.dart';
 
@@ -199,6 +200,10 @@ abstract interface class PlayerRepository {
   /// mark already there is never moved: the seasons it settled stay
   /// settled).
   Future<void> settleClubsFrom(int careerId, int fromAging);
+
+  /// [careerId]'s 1.2.1 growth era (`GrowthEra`), null until stamped (by
+  /// [settleClubsFrom], or on creation).
+  Future<GrowthEraData?> growthEraOf(int careerId);
 
   /// The international retirements (and comebacks) [careerId] has seen, by
   /// player id. [byNation] already leaves out whoever is retired at the year

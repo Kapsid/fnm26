@@ -5,6 +5,8 @@
 import 'dart:math';
 
 import 'package:fnm/core/rng/seeded_rng.dart';
+import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
 
 /// The naturalisation scout (1.2.1): no more foreign players offering
@@ -55,8 +57,127 @@ abstract final class NaturalizationScout {
   /// Whether the scout reports a second time, in year 3: the cycle's
   /// naturalisation spend is at least [secondWindowSpend], or the building
   /// stands at level [secondWindowLevel] or better.
-  static bool opensSecondWindow(int invested, int buildingLevel) =>
-      invested >= secondWindowSpend || buildingLevel >= secondWindowLevel;
+  ///
+  /// [cycleIncome] (1.2.1, a save under `GrowthEra`): the spend bar is
+  /// [secondWindowIncomeShare] of the nation's own income in a cycle rather
+  /// than the fixed [secondWindowSpend], so a small federation can earn it.
+  static bool opensSecondWindow(
+    int invested,
+    int buildingLevel, {
+    int? cycleIncome,
+  }) =>
+      invested >=
+          (cycleIncome == null
+              ? secondWindowSpend
+              : (cycleIncome * secondWindowIncomeShare).round()) ||
+      buildingLevel >= secondWindowLevel;
+
+  /// The share of a cycle's income that earns the year-3 report (1.2.1).
+  static const double secondWindowIncomeShare = 1.5;
+
+  /// Below this world place the scout prefers men of [preferredMinAge] to
+  /// [preferredMaxAge] (1.2.1): a small nation builds, it cannot rent.
+  static const int preferYoungBelowRank = 120;
+  static const int preferredMinAge = 22;
+  static const int preferredMaxAge = 27;
+
+  /// The lines of a squad, for [needs].
+  static PositionCategory _lineOf(Player p) => p.position.category;
+
+  /// How much each line needs reinforcing, from [own] (the nation's pool):
+  /// the gap between the squad's best-23 level and the line's best men
+  /// (the starters a line fields: 1 goalkeeper, 4 defenders, 4 midfielders,
+  /// 2 forwards), at least 1 so every line can still be scouted. The
+  /// weakest line weighs most.
+  static Map<PositionCategory, double> needs(List<Player> own) {
+    const starters = {
+      PositionCategory.goalkeeper: 1,
+      PositionCategory.defender: 4,
+      PositionCategory.midfielder: 4,
+      PositionCategory.forward: 2,
+    };
+    final sorted = [...own]..sort((a, b) => b.overall.compareTo(a.overall));
+    final best23 = sorted.take(23).toList();
+    final level = best23.isEmpty
+        ? 0.0
+        : best23.fold<int>(0, (s, p) => s + p.overall) / best23.length;
+    final out = <PositionCategory, double>{};
+    for (final e in starters.entries) {
+      final line = [
+        for (final p in sorted)
+          if (_lineOf(p) == e.key) p.overall,
+      ].take(e.value).toList();
+      final have = [
+        ...line,
+        for (var i = line.length; i < e.value; i++) 0,
+      ];
+      final mean = have.reduce((a, b) => a + b) / have.length;
+      out[e.key] = max(1.0, level - mean + 1);
+    }
+    return out;
+  }
+
+  /// The weakest line of [needs].
+  static PositionCategory weakestLine(Map<PositionCategory, double> needs) =>
+      needs.entries.reduce((a, b) => b.value > a.value ? b : a).key;
+
+  /// The 1.2.1 scout's picks: [count] men from [pool], each slot first
+  /// choosing a line by [needs] of [own] (weighted), then keeping the best
+  /// of [draws] candidates of that line. At most one goalkeeper per report
+  /// unless goalkeeping is the weakest line; below [preferYoungBelowRank]
+  /// ([homeRank]) a man of [preferredMinAge]-[preferredMaxAge] beats an
+  /// older one of up to 3 points more.
+  static List<Player> pickForNeeds(
+    List<Player> pool,
+    List<Player> own, {
+    required int count,
+    required int draws,
+    required int? homeRank,
+    required SeededRng rng,
+  }) {
+    final left = [...pool];
+    final need = needs(own);
+    final gkWeakest = weakestLine(need) == PositionCategory.goalkeeper;
+    final preferYoung = homeRank != null && homeRank > preferYoungBelowRank;
+    double value(Player p) {
+      final young = p.age >= preferredMinAge && p.age <= preferredMaxAge;
+      return p.overall + (preferYoung && young ? 3 : 0);
+    }
+
+    final out = <Player>[];
+    var keepers = 0;
+    for (var slot = 0; slot < count && left.isNotEmpty; slot++) {
+      final allowed = {
+        for (final c in need.keys)
+          if (c != PositionCategory.goalkeeper || gkWeakest || keepers == 0)
+            if (left.any((p) => _lineOf(p) == c)) c,
+      };
+      if (allowed.isEmpty) break;
+      final total = allowed.fold<double>(0, (s, c) => s + need[c]!);
+      var roll = rng.nextDouble() * total;
+      var line = allowed.first;
+      for (final c in allowed) {
+        roll -= need[c]!;
+        if (roll <= 0) {
+          line = c;
+          break;
+        }
+      }
+      final ofLine = [
+        for (final p in left)
+          if (_lineOf(p) == line) p,
+      ];
+      Player? best;
+      for (var d = 0; d < draws; d++) {
+        final c = ofLine[rng.nextInt(ofLine.length)];
+        if (best == null || value(c) > value(best)) best = c;
+      }
+      out.add(best!);
+      if (line == PositionCategory.goalkeeper) keepers++;
+      left.removeWhere((p) => p.id == best!.id);
+    }
+    return out;
+  }
 
   /// 0..1: how well the scout is equipped. Seventy per cent the cycle's spend
   /// (concave: a modest spend already counts), thirty the building.
