@@ -106,8 +106,11 @@ extension _OpenPlay on _Builder {
         presser = o;
       }
     }
-    // The man sent to close him down wins it once he is on him.
+    // The man sent to close him down wins it once he is on him (and not
+    // off a ball his keeper has just played him: that would read as the
+    // keeper's giveaway).
     final closing = presser != null && presser.index == _closerNow(t);
+    if (closing && t < _keeperBallFree(a)) return false;
     if (presser == null || (!closing && rng.nextDouble() >= _tackleOdds)) {
       return false;
     }
@@ -117,6 +120,13 @@ extension _OpenPlay on _Builder {
     _startFlight(t, a, presser, intercept: true, quick: true, pass: false);
     return true;
   }
+
+  /// The first moment the man [a] on the ball may be closed down and
+  /// robbed: a second and a bit after his keeper played it to him (the
+  /// keeper-giveaway scan counts a ball lost within a second of the
+  /// keeper's as the keeper's), else at once.
+  double _keeperBallFree(_Agent a) =>
+      fromKeeper == a.index ? fromKeeperAt + 1.1 : -1;
 
   /// The opponent closing down the man on the ball, while he still has it
   /// and there is time left.
@@ -162,7 +172,7 @@ extension _OpenPlay on _Builder {
     if (best == null) return false;
     // Time to get there and win it before [deadline], the ball's handover
     // to the side the next moment belongs to.
-    final until = t + 0.5 + bestD / 7;
+    final until = math.max(t + 0.5 + bestD / 7, _keeperBallFree(a) + 0.3);
     if (until + 0.2 > deadline) return false;
     closer = best.index;
     closeUntil = until;
