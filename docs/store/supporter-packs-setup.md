@@ -227,3 +227,33 @@ With the store (`kSupporterPackTestToggles = false`):
    header and on a shared result.
 4. Delete and reinstall, open the Studio: the packs are owned again without
    pressing Restore (the store is asked at launch); Restore also works.
+
+## Store images (review screenshots and icons)
+
+Every image is in `docs/store/iap-images/`, made by a test harness that
+never runs in the normal suite. To redraw them after the Studio changes:
+
+    STORE_IMAGES=1 flutter test test/store_images/
+
+| Pack | Review screenshot (1290x2796) | Promotional image / icon (1024x1024) | 512 copy |
+|---|---|---|---|
+| Supporter | `supporter_review.png` (Support tab, Supporter ticket owned) | `supporter_promo.png` (bronze shield) | `supporter_icon_512.png` |
+| Themes | `themes_review.png` (Theme tab, a nation theme applied) | `themes_promo.png` (red flag) | `themes_icon_512.png` |
+| Broadcast | `broadcast_review.png` (score bug styles, retro filter on) | `broadcast_promo.png` (blue TV with score bug) | `broadcast_icon_512.png` |
+| Cards | `cards_review.png` (a legend card, every frame open) | `cards_promo.png` (violet card stack) | `cards_icon_512.png` |
+| Manager | `manager_review.png` (manager card with outfit, gold frame, signature) | `manager_promo.png` (teal manager) | `manager_icon_512.png` |
+
+All are opaque sRGB PNGs (no alpha channel).
+
+Where they go:
+
+- **App Store Connect**, each in-app purchase > **Review Information** >
+  **Screenshot**: upload `<pack>_review.png`. Required before the purchase
+  can be submitted for review. It is for App Review only and is never shown
+  to players.
+- **App Store Connect**, each in-app purchase > **App Store Promotion** >
+  **Promotional Image**: upload `<pack>_promo.png`. Optional; it is the
+  purchase's icon on the product page, in the purchase sheet and wherever
+  the purchase is promoted. Needed only if the purchase is promoted.
+- **Google Play Console**: one-time products take no image; nothing to
+  upload. `<pack>_icon_512.png` is there in case one is needed elsewhere.
