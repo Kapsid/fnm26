@@ -311,15 +311,52 @@ on open by `settleClubsFrom`). No schema migration.
 
 | rule | constant(s) | applies to |
 |---|---|---|
-| 1 intake anchor | lift 1/3 of the gap to 52 (top-30 overall), +1% per Youth building level; compounding = max(lifted anchor, last snapshot of the senior top-30) from Youth level 2, capped at +2 per cycle since the upgrade; only for nations whose day-one top-30 is below 52 | intakes >= Y |
-| 2 youth money | `0.18 * sqrt(invested / 40M)` (clamped at 0.18); intake bonus cap 0.14 below world rank 100 (0.10 otherwise) | intakes >= Y |
-| 3 game time | tier weight floor 0.5 for age <= 23 (inside devCap; youth credit goes through the same bump) | immediately |
+| 1 intake anchor | lift 1/3 of the gap to 52 (top-30 overall), +2% per Youth building level (retune; was +1%); compounding = max(lifted anchor, last snapshot of the senior top-30) from Youth level 2, capped at +3 per cycle since the upgrade (retune; was +2); only for nations whose day-one top-30 is below 52 | intakes >= Y |
+| 2 youth money | `0.18 * sqrt(invested / 40M)` (clamped at 0.18); intake bonus cap 0.14 below world rank 100 (0.10 otherwise); a day-one top-50 nation keeps the old youth money exactly (retune) | intakes >= Y |
+| 3 game time | tier weight floor 0.5 for age <= 23 (inside devCap; youth credit goes through the same bump); not for players of a day-one top-50 nation (retune, `GrowthEra.strongRank`) | immediately |
 | 4 needs-led scout | line weights from the gap between the best-23 level and each line's starters; one GK per report unless GK is the weakest line; below rank 120 ages 22-27 get +3 in the pick; second report at 1.5x the cycle's central grant or building level 4 | immediately |
 | 5 superstar per save | save seed mixed into `basePotential` | newgens >= Y (a new career: all newgens, its backfilled day-one ones included) |
 | 6 building share | `cycleEffectShare` 0.82 -> 0.67 (building 0.33); intakes before Y keep 0.82 (`legacyCycleEffectShare`) so no born newgen changes | immediately |
 | 7 building levels | level floors EUR 5, 13, 25, 40, 58, 78, 100, 124, 150M (levels 2..10); effects stay linear in euros (the level-stepped Naturalisation extras and the youth coach tier read the new levels) | immediately |
-| 8 starting buildings | maintained euros by rank: top 10 EUR 62M (L6), 11-30 30M (L4), 31-80 17M (L3), 81-130 8M (L2), else 0; Naturalisation one band lower; stored as cycle -1, decaying normally | new careers |
+| 8 starting buildings | maintained euros by rank: top 10 EUR 30M (L4), 11-80 17M (L3), 81-130 8M (L2), else 0 (retune; was top 10 62M/L6, 11-30 30M/L4); Naturalisation one band lower; stored as cycle -1, decaying normally | new careers |
 | 9 expected intake | `PlayerLifecycle.expectedIntakePeak` (next intake's core boys aged to 26, with and without the academy part) shown on the Youth Academy sheet | display |
+
+Custom databases are untouched: a career on a world/editor pack is never
+stamped `growth2` (new career or `settleClubsFrom`), `growthEraOf` answers
+null for it even if a mark is present, and it gets no starting buildings, so
+its intakes, newgen ceilings and growth are the legacy ones
+(`test/unit/world_pack/pack_growth_untouched_test.dart`).
+
+### Retune lab (2026-12-16, seed 1000, balanced, 4 cycles, expanded pool)
+
+| nation | start avg23 / rank | end (retune) | end (first growth2) | end (old balance) |
+|---|---|---|---|---|
+| San Marino (45) | 42.7 / 210 | 52.0 / 177 (c3 end, from the 12-cycle run) | 51.8 / 177 | - |
+| Malta (33) | 52.0 / 160 | 55.8 / 125 | 55.4 / 124 | - |
+| Faroe Islands (16) | 57.6 / 122 | 59.2 / 101 | 59.2 / 101 | - |
+| Luxembourg (32) | 60.4 / 97 | 63.1 / 88 | 63.1 / 88 | - |
+| Kenya (126) | 61.3 / 92 | 61.5 / 92 | 61.5 / 92 | - |
+| Czechia (12) | 78.9 / 46 | 77.5 / 38 | 78.8 / 42 | 75.9 / 29 |
+| Germany (20) | 86.5 / 19 | 87.5 / 19 | 88.4 / 2 (88.5 / 5 rerun) | 86.7 / 15 |
+
+San Marino, 12 cycles (avg23 / rank at each March): 2026 42.7/210,
+2030 46.9/205, 2034 49.1/203, 2038 49.9/191, 2042 52.2/177, 2046 55.1/176,
+2050 54.9/165, 2054 57.4/153, 2058 59.5/137, 2062 59.4/129, 2066 59.8/116,
+2070 61.0/118, end 2074 62.7/103 (first growth2: 61.7/88).
+
+Reading: the strong-nation fixes work (Germany back to 19th, +1.0 over
+four cycles against +0.2 on the old balance; Czechia within ~1.5 of the old
+balance, the gap mostly the old balance's decline). Weak nations are at
+least as good as before. The long-term levers (+3 compounding cap, +2% per
+Youth level) did not change the San Marino trend: about +1.67 avg23 a cycle
+(+9.3 in the first four cycles, mostly naturalisations; about +1.2 a cycle
+from cycle 4 on). The compounding cap is not what binds: the senior top-30
+snapshot rarely stands more than a point or two above the lifted anchor, so
+the anchor never needs the extra room. At ~1.2-1.7 a cycle, top 20 (about
+84) is 13-18 more cycles away (cycle 25-30) and top 1 (about 90) 17-23 more.
+A steeper long-term path needs a different lever (e.g. compounding off the
+best-23 rather than the top-30, or an anchor floor that rises with the Youth
+level); not done in this retune.
 
 ### Lab (seed 1000, San Marino, expanded pool)
 
