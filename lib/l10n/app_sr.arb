@@ -5031,7 +5031,7 @@
   "youthFilterAll": "Сви",
   "youthPoolKeep": "Задржи",
   "youthPoolKept": "Задржан",
-  "youthPoolTrimNote": "Тренер држи групу на {max} и пушта оне које најниже оцењује. Играчи које задржите никада неће бити отпуштени.",
+  "youthPoolTrimNote": "Iznad {max} trener predlaže koga da otpustite, a vi odlučujete. Zadržani igrači se nikada ne predlažu.",
   "youthPoolReleasedTitle": "Отпуштени ове године",
   "youthPoolOpen": "Отвори групу",
   "youthFilterMovingUp": "Прелазе у У-21",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "Baraž: trećeplasirani protiv drugoplasiranog iz niže lige, kod kuće i u gostima u martu",
   "ncPlayoffsTitle": "Baraž za ulazak i ispadanje",
   "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
-  "ncPlayoffsNote": "Dve utakmice u martu: pobednik sledeće izdanje igra u višoj ligi, poraženi u nižoj."
+  "ncPlayoffsNote": "Dve utakmice u martu: pobednik sledeće izdanje igra u višoj ligi, poraženi u nižoj.",
+  "hubEventYouthPoolOver": "Kadar {side} iznad limita",
+  "hubEventYouthPoolOverSub": "Trener predlaže koga da otpustite ({count})",
+  "youthPoolSuggested": "Predlog trenera",
+  "youthPoolReleaseSuggested": "Otpusti predložene",
+  "youthPoolSuggestNote": "Kadar je {over} iznad maksimuma od {max}. Trener predlaže da otpustite označene igrače: otpustite ih ili izaberite druge."
 }

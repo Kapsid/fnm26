@@ -46,6 +46,8 @@ import 'package:fnm/features/friendlies/warm_up_providers.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/hub/youth_season_service.dart';
+import 'package:fnm/features/squad/youth_pool_service.dart';
+import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/manager/manager_providers.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart'
@@ -471,6 +473,16 @@ class StoryDriver {
         await c
             .read(competitionRepositoryProvider)
             .markDrawWatched(careerId, 0, youthSetupOfferedKind);
+      case HubEventKind.youthPoolOver:
+        // The coach's suggestion, taken as it is.
+        c.invalidate(youthCutSuggestionsProvider(careerId));
+        final pools = await _read(youthPoolsProvider(careerId));
+        for (final s in await _read(youthCutSuggestionsProvider(careerId))) {
+          await c
+              .read(youthTeamRepositoryProvider)
+              .release(careerId, s.teamId, s.cut, agingYear: pools!.agingYears);
+        }
+        invalidateYouthPools(c.invalidate, careerId);
       case HubEventKind.sponsor:
         await c.read(sponsorServiceProvider).decline(careerId);
       case HubEventKind.naturalization:

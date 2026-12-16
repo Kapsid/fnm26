@@ -20134,7 +20134,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return 'O treinador mantém o grupo em $max, dispensando os jogadores que avalia pior. Os jogadores que você mantiver nunca serão dispensados.';
+    return 'Acima de $max, o treinador sugere quem dispensar e você decide. Jogadores que você mantém nunca são sugeridos.';
   }
 
   @override
@@ -23414,4 +23414,25 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get ncPlayoffsNote =>
       'Duas mãos em março: o vencedor joga a próxima edição na liga superior, o derrotado na inferior.';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return 'Plantel $side acima do limite';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return 'O treinador sugere quem dispensar ($count)';
+  }
+
+  @override
+  String get youthPoolSuggested => 'Sugestão do treinador';
+
+  @override
+  String get youthPoolReleaseSuggested => 'Dispensar sugeridos';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return 'O plantel está $over acima do máximo de $max. O treinador sugere dispensar os jogadores marcados: dispense-os ou escolha outros.';
+  }
 }

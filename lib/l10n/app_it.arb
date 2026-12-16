@@ -5031,7 +5031,7 @@
   "youthFilterAll": "Tutti",
   "youthPoolKeep": "Tieni",
   "youthPoolKept": "Tenuto",
-  "youthPoolTrimNote": "L'allenatore mantiene il gruppo a {max}, lasciando andare i giocatori che valuta peggio. I giocatori che tieni non vengono mai svincolati.",
+  "youthPoolTrimNote": "Oltre {max}, l'allenatore suggerisce chi svincolare e decidi tu. I giocatori che tieni non vengono mai suggeriti.",
   "youthPoolReleasedTitle": "Svincolati quest'anno",
   "youthPoolOpen": "Apri il gruppo",
   "youthFilterMovingUp": "Salgono all'Under 21",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "Spareggio: una terza contro una seconda della lega inferiore, andata e ritorno a marzo",
   "ncPlayoffsTitle": "Spareggi promozione/retrocessione",
   "ncPlayoffsBoundary": "Lega {upper} / Lega {lower}",
-  "ncPlayoffsNote": "Andata e ritorno a marzo: chi vince gioca la prossima edizione nella lega superiore, chi perde in quella inferiore."
+  "ncPlayoffsNote": "Andata e ritorno a marzo: chi vince gioca la prossima edizione nella lega superiore, chi perde in quella inferiore.",
+  "hubEventYouthPoolOver": "Rosa {side} oltre il limite",
+  "hubEventYouthPoolOverSub": "L'allenatore suggerisce chi svincolare ({count})",
+  "youthPoolSuggested": "Suggerito dall'allenatore",
+  "youthPoolReleaseSuggested": "Svincola i suggeriti",
+  "youthPoolSuggestNote": "La rosa supera di {over} il massimo di {max}. L'allenatore suggerisce di svincolare i giocatori segnati: svincolali o scegline altri."
 }

@@ -19865,7 +19865,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return 'HLV giữ nhóm ở mức $max và cho ra đi những cầu thủ ông đánh giá thấp nhất. Cầu thủ bạn giữ lại sẽ không bao giờ bị loại.';
+    return 'Khi vượt $max, HLV đề xuất người cần chia tay và bạn quyết định. Cầu thủ bạn giữ lại không bao giờ được đề xuất.';
   }
 
   @override
@@ -23136,4 +23136,25 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get ncPlayoffsNote =>
       'Hai lượt vào tháng Ba: đội thắng đá giải kế tiếp ở hạng trên, đội thua ở hạng dưới.';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return 'Nhóm $side vượt giới hạn';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return 'HLV đề xuất người cần chia tay ($count)';
+  }
+
+  @override
+  String get youthPoolSuggested => 'HLV đề xuất';
+
+  @override
+  String get youthPoolReleaseSuggested => 'Chia tay người được đề xuất';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return 'Nhóm vượt mức tối đa $max người là $over. HLV đề xuất chia tay các cầu thủ được đánh dấu: chia tay họ hoặc chọn người khác.';
+  }
 }

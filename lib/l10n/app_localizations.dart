@@ -30448,10 +30448,10 @@ abstract class AppLocalizations {
   /// **'Kept'**
   String get youthPoolKept;
 
-  /// Pool screen note: the youth coach trims the pool to its maximum by himself.
+  /// Pool screen note: over its maximum, the youth coach suggests whom to release and the manager decides.
   ///
   /// In en, this message translates to:
-  /// **'The coach keeps the pool at {max}, letting go of the players he rates lowest. Players you keep are never released.'**
+  /// **'Over {max}, the coach suggests whom to release and you decide. Players you keep are never suggested.'**
   String youthPoolTrimNote(int max);
 
   /// Pool screen heading: the players released from this pool in the current year (final).
@@ -35625,6 +35625,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Two legs in March: the winner plays in the higher league next edition, the loser in the lower one.'**
   String get ncPlayoffsNote;
+
+  /// Hub event label: a youth pool (side is U-21 or U-19) has more players than its maximum; the coach has suggested whom to release.
+  ///
+  /// In en, this message translates to:
+  /// **'{side} pool over the limit'**
+  String hubEventYouthPoolOver(String side);
+
+  /// Hub event subtitle under the youth pool over the limit event: how many players the coach suggests releasing.
+  ///
+  /// In en, this message translates to:
+  /// **'The coach suggests whom to release ({count})'**
+  String hubEventYouthPoolOverSub(int count);
+
+  /// Small tag on a youth pool row: the youth coach suggests releasing this player. Shown upper case.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach suggests'**
+  String get youthPoolSuggested;
+
+  /// Youth pool screen button: release exactly the players the coach suggested, in one tap.
+  ///
+  /// In en, this message translates to:
+  /// **'Release suggested'**
+  String get youthPoolReleaseSuggested;
+
+  /// Youth pool screen note while the pool is over its maximum: the coach's suggestion is marked; the manager can release it or pick others.
+  ///
+  /// In en, this message translates to:
+  /// **'The pool is {over} over its maximum of {max}. The coach suggests releasing the marked players: release them, or pick others instead.'**
+  String youthPoolSuggestNote(int over, int max);
 }
 
 class _AppLocalizationsDelegate

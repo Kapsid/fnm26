@@ -5031,7 +5031,7 @@
   "youthFilterAll": "Svi",
   "youthPoolKeep": "Zadrži",
   "youthPoolKept": "Zadržan",
-  "youthPoolTrimNote": "Trener drži skupinu na {max} i pušta one koje najniže ocjenjuje. Igrači koje zadržite nikad neće biti otpušteni.",
+  "youthPoolTrimNote": "Iznad {max} trener predlaže koga otpustiti, a vi odlučujete. Zadržani igrači nikad se ne predlažu.",
   "youthPoolReleasedTitle": "Otpušteni ove godine",
   "youthPoolOpen": "Otvori skupinu",
   "youthFilterMovingUp": "Prelaze u U-21",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "Doigravanje: trećeplasirani protiv drugoplasiranog iz niže lige, kod kuće i u gostima u ožujku",
   "ncPlayoffsTitle": "Doigravanje za ulazak i ispadanje",
   "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
-  "ncPlayoffsNote": "Dvije utakmice u ožujku: pobjednik sljedeće izdanje igra u višoj ligi, poraženi u nižoj."
+  "ncPlayoffsNote": "Dvije utakmice u ožujku: pobjednik sljedeće izdanje igra u višoj ligi, poraženi u nižoj.",
+  "hubEventYouthPoolOver": "Kadar {side} iznad ograničenja",
+  "hubEventYouthPoolOverSub": "Trener predlaže koga otpustiti ({count})",
+  "youthPoolSuggested": "Prijedlog trenera",
+  "youthPoolReleaseSuggested": "Otpusti predložene",
+  "youthPoolSuggestNote": "Kadar je {over} iznad maksimuma od {max}. Trener predlaže otpustiti označene igrače: otpustite ih ili odaberite druge."
 }

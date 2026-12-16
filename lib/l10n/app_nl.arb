@@ -5031,7 +5031,7 @@
   "youthFilterAll": "Alle",
   "youthPoolKeep": "Houden",
   "youthPoolKept": "Gehouden",
-  "youthPoolTrimNote": "De trainer houdt de groep op {max} en laat de spelers gaan die hij het laagst inschat. Spelers die je houdt, worden nooit vrijgegeven.",
+  "youthPoolTrimNote": "Boven {max} stelt de trainer voor wie te laten gaan en beslis jij. Spelers die je houdt worden nooit voorgesteld.",
   "youthPoolReleasedTitle": "Dit jaar vrijgegeven",
   "youthPoolOpen": "Groep openen",
   "youthFilterMovingUp": "Naar Jong",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "Play-off: een nummer drie tegen een nummer twee van de league eronder, thuis en uit in maart",
   "ncPlayoffsTitle": "Promotie/degradatie-play-offs",
   "ncPlayoffsBoundary": "League {upper} / League {lower}",
-  "ncPlayoffsNote": "Twee duels in maart: de winnaar speelt de volgende editie in de hogere league, de verliezer in de lagere."
+  "ncPlayoffsNote": "Twee duels in maart: de winnaar speelt de volgende editie in de hogere league, de verliezer in de lagere.",
+  "hubEventYouthPoolOver": "{side}-selectie boven de limiet",
+  "hubEventYouthPoolOverSub": "De trainer stelt voor wie te laten gaan ({count})",
+  "youthPoolSuggested": "Voorstel trainer",
+  "youthPoolReleaseSuggested": "Voorstel laten gaan",
+  "youthPoolSuggestNote": "De selectie zit {over} boven het maximum van {max}. De trainer stelt voor de gemarkeerde spelers te laten gaan: laat ze gaan of kies anderen."
 }

@@ -20049,7 +20049,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return 'Pinananatili ng coach ang grupo sa $max, at pinakakawalan ang mga pinakamababa sa tingin niya. Hindi kailanman pakakawalan ang mga manlalarong pinanatili mo.';
+    return 'Kapag lampas sa $max, nagmumungkahi ang coach kung sino ang ire-release at ikaw ang magpapasya. Hindi kailanman imumungkahi ang mga manlalarong pinanatili mo.';
   }
 
   @override
@@ -23332,4 +23332,25 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get ncPlayoffsNote =>
       'Dalawang laro sa Marso: ang panalo ay lalaro sa mas mataas na liga sa susunod na edisyon, ang talo sa mas mababa.';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return 'Lampas sa limit ang pool ng $side';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return 'Mungkahi ng coach kung sino ang ire-release ($count)';
+  }
+
+  @override
+  String get youthPoolSuggested => 'Mungkahi ng coach';
+
+  @override
+  String get youthPoolReleaseSuggested => 'I-release ang mungkahi';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return 'Lampas ng $over ang pool sa maximum na $max. Mungkahi ng coach na i-release ang mga minarkahang manlalaro: i-release sila o pumili ng iba.';
+  }
 }

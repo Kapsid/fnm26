@@ -5031,7 +5031,7 @@
   "youthFilterAll": "Todos",
   "youthPoolKeep": "Mantener",
   "youthPoolKept": "Mantenido",
-  "youthPoolTrimNote": "El entrenador mantiene el grupo en {max} y deja ir a los que peor valora. Los jugadores que mantengas nunca serán descartados.",
+  "youthPoolTrimNote": "Por encima de {max}, el técnico sugiere a quién liberar y tú decides. Los jugadores que conserves nunca se sugieren.",
   "youthPoolReleasedTitle": "Descartados este año",
   "youthPoolOpen": "Abrir el grupo",
   "youthFilterMovingUp": "Suben a la Sub-21",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "Promoción: un tercero contra un segundo de la liga inferior, ida y vuelta en marzo",
   "ncPlayoffsTitle": "Promociones de ascenso y descenso",
   "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
-  "ncPlayoffsNote": "Ida y vuelta en marzo: el ganador juega la próxima edición en la liga superior, el perdedor en la inferior."
+  "ncPlayoffsNote": "Ida y vuelta en marzo: el ganador juega la próxima edición en la liga superior, el perdedor en la inferior.",
+  "hubEventYouthPoolOver": "Plantel {side} por encima del límite",
+  "hubEventYouthPoolOverSub": "El técnico sugiere a quién liberar ({count})",
+  "youthPoolSuggested": "Sugerencia del técnico",
+  "youthPoolReleaseSuggested": "Liberar sugeridos",
+  "youthPoolSuggestNote": "El plantel supera en {over} su máximo de {max}. El técnico sugiere liberar a los jugadores marcados: libéralos o elige a otros."
 }

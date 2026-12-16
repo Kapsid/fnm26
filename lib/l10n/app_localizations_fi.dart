@@ -20095,7 +20095,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return 'Valmentaja pitää ryhmän $max pelaajassa ja päästää lähtemään ne, jotka hän arvioi heikoimmiksi. Pitämiäsi pelaajia ei koskaan vapauteta.';
+    return 'Yli $max pelaajan valmentaja ehdottaa vapautettavia, ja sinä päätät. Pitämiäsi pelaajia ei koskaan ehdoteta.';
   }
 
   @override
@@ -23372,4 +23372,25 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get ncPlayoffsNote =>
       'Kaksi ottelua maaliskuussa: voittaja pelaa seuraavalla kaudella ylemmässä liigassa, häviäjä alemmassa.';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return '$side-ryhmä yli rajan';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return 'Valmentaja ehdottaa vapautettavia ($count)';
+  }
+
+  @override
+  String get youthPoolSuggested => 'Valmentajan ehdotus';
+
+  @override
+  String get youthPoolReleaseSuggested => 'Vapauta ehdotetut';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return 'Ryhmä on $over yli enimmäismäärän $max. Valmentaja ehdottaa merkittyjen pelaajien vapauttamista: vapauta heidät tai valitse muita.';
+  }
 }

@@ -20437,7 +20437,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return 'Tréner drží káder na $max hráčoch a púšťa tých, ktorých hodnotí najnižšie. Hráči, ktorých si ponecháte, nikdy vyradení nebudú.';
+    return 'Nad $max hráčov tréner navrhne, koho prepustiť, a rozhodnete vy. Hráčov, ktorých si ponecháte, nikdy nenavrhne.';
   }
 
   @override
@@ -23720,4 +23720,25 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get ncPlayoffsNote =>
       'Dva zápasy v marci: víťaz hrá budúci ročník vo vyššej lige, porazený v nižšej.';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return 'Káder $side je nad limitom';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return 'Tréner navrhuje, koho prepustiť ($count)';
+  }
+
+  @override
+  String get youthPoolSuggested => 'Návrh trénera';
+
+  @override
+  String get youthPoolReleaseSuggested => 'Prepustiť navrhnutých';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return 'Káder má o $over hráčov viac ako maximum $max. Tréner navrhuje prepustiť označených hráčov: prepustite ich, alebo vyberte iných.';
+  }
 }

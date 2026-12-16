@@ -5031,7 +5031,7 @@
   "youthFilterAll": "Alle",
   "youthPoolKeep": "Behold",
   "youthPoolKept": "Beholdt",
-  "youthPoolTrimNote": "Træneren holder truppen på {max} og lader dem gå, han vurderer lavest. Spillere, du beholder, frigives aldrig.",
+  "youthPoolTrimNote": "Over {max} foreslår træneren, hvem der skal frigives, og du bestemmer. Spillere, du beholder, foreslås aldrig.",
   "youthPoolReleasedTitle": "Frigivet i år",
   "youthPoolOpen": "Åbn truppen",
   "youthFilterMovingUp": "Rykker op til U21",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "Playoff: en treer mod en toer fra ligaen under, ude og hjemme i marts",
   "ncPlayoffsTitle": "Op- og nedrykningsplayoff",
   "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
-  "ncPlayoffsNote": "To kampe i marts: vinderen spiller næste udgave i den højere liga, taberen i den lavere."
+  "ncPlayoffsNote": "To kampe i marts: vinderen spiller næste udgave i den højere liga, taberen i den lavere.",
+  "hubEventYouthPoolOver": "{side}-truppen er over grænsen",
+  "hubEventYouthPoolOverSub": "Træneren foreslår, hvem der skal frigives ({count})",
+  "youthPoolSuggested": "Trænerens forslag",
+  "youthPoolReleaseSuggested": "Frigiv forslag",
+  "youthPoolSuggestNote": "Truppen er {over} over sit maksimum på {max}. Træneren foreslår at frigive de markerede spillere: frigiv dem, eller vælg andre."
 }

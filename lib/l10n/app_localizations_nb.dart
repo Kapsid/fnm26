@@ -20007,7 +20007,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return 'Treneren holder gruppen på $max og lar dem han vurderer lavest gå. Spillere du beholder, blir aldri frigitt.';
+    return 'Over $max foreslår treneren hvem som skal frigis, og du bestemmer. Spillere du beholder, foreslås aldri.';
   }
 
   @override
@@ -23280,4 +23280,25 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get ncPlayoffsNote =>
       'To kamper i mars: vinneren spiller neste utgave i den høyere ligaen, taperen i den lavere.';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return '$side-troppen er over grensen';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return 'Treneren foreslår hvem som skal frigis ($count)';
+  }
+
+  @override
+  String get youthPoolSuggested => 'Trenerens forslag';
+
+  @override
+  String get youthPoolReleaseSuggested => 'Frigi forslaget';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return 'Troppen er $over over maksimum på $max. Treneren foreslår å frigi de markerte spillerne: frigi dem, eller velg andre.';
+  }
 }

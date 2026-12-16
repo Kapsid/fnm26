@@ -5031,7 +5031,7 @@
   "youthFilterAll": "전체",
   "youthPoolKeep": "유지",
   "youthPoolKept": "유지됨",
-  "youthPoolTrimNote": "코치는 명단을 {max}명으로 유지하며 가장 낮게 평가한 선수를 내보냅니다. 유지한 선수는 절대 방출되지 않습니다.",
+  "youthPoolTrimNote": "{max}명을 넘으면 코치가 방출 대상을 제안하고 결정은 감독이 합니다. 지킨 선수는 절대 제안되지 않습니다.",
   "youthPoolReleasedTitle": "올해 방출",
   "youthPoolOpen": "명단 열기",
   "youthFilterMovingUp": "U-21로 올라감",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "플레이오프: 3위 팀과 하위 리그 2위 팀이 3월에 홈 앤드 어웨이로 맞대결",
   "ncPlayoffsTitle": "승강 플레이오프",
   "ncPlayoffsBoundary": "리그 {upper} / 리그 {lower}",
-  "ncPlayoffsNote": "3월 두 경기: 승자는 다음 대회에서 상위 리그, 패자는 하위 리그에서 뛴다."
+  "ncPlayoffsNote": "3월 두 경기: 승자는 다음 대회에서 상위 리그, 패자는 하위 리그에서 뛴다.",
+  "hubEventYouthPoolOver": "{side} 풀 정원 초과",
+  "hubEventYouthPoolOverSub": "코치가 방출 대상을 제안합니다 ({count})",
+  "youthPoolSuggested": "코치 제안",
+  "youthPoolReleaseSuggested": "제안대로 방출",
+  "youthPoolSuggestNote": "풀이 최대 {max}명보다 {over}명 많습니다. 코치가 표시된 선수의 방출을 제안합니다. 그대로 방출하거나 다른 선수를 고르세요."
 }

@@ -20353,7 +20353,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return 'Тренер тримає склад на рівні $max, відпускаючи тих, кого оцінює найнижче. Гравців, яких ви залишили, він ніколи не відпустить.';
+    return 'Понад $max тренер пропонує, кого відпустити, а вирішуєте ви. Залишених гравців він ніколи не пропонує.';
   }
 
   @override
@@ -23636,4 +23636,25 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get ncPlayoffsNote =>
       'Два матчі в березні: переможець грає наступний розіграш у вищій лізі, той, хто програв, у нижчій.';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return 'Склад $side понад ліміт';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return 'Тренер пропонує, кого відпустити ($count)';
+  }
+
+  @override
+  String get youthPoolSuggested => 'Пропозиція тренера';
+
+  @override
+  String get youthPoolReleaseSuggested => 'Відпустити запропонованих';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return 'У складі на $over більше за максимум $max. Тренер пропонує відпустити позначених гравців: відпустіть їх або оберіть інших.';
+  }
 }

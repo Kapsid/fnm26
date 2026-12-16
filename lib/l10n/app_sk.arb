@@ -5031,7 +5031,7 @@
   "youthFilterAll": "Všetci",
   "youthPoolKeep": "Ponechať",
   "youthPoolKept": "Ponechaný",
-  "youthPoolTrimNote": "Tréner drží káder na {max} hráčoch a púšťa tých, ktorých hodnotí najnižšie. Hráči, ktorých si ponecháte, nikdy vyradení nebudú.",
+  "youthPoolTrimNote": "Nad {max} hráčov tréner navrhne, koho prepustiť, a rozhodnete vy. Hráčov, ktorých si ponecháte, nikdy nenavrhne.",
   "youthPoolReleasedTitle": "Vyradení tento rok",
   "youthPoolOpen": "Otvoriť káder",
   "youthFilterMovingUp": "Postupujú do U21",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "Baráž: tím na treťom mieste proti druhému z nižšej ligy, doma a vonku v marci",
   "ncPlayoffsTitle": "Baráž o postup a zostup",
   "ncPlayoffsBoundary": "Liga {upper} / liga {lower}",
-  "ncPlayoffsNote": "Dva zápasy v marci: víťaz hrá budúci ročník vo vyššej lige, porazený v nižšej."
+  "ncPlayoffsNote": "Dva zápasy v marci: víťaz hrá budúci ročník vo vyššej lige, porazený v nižšej.",
+  "hubEventYouthPoolOver": "Káder {side} je nad limitom",
+  "hubEventYouthPoolOverSub": "Tréner navrhuje, koho prepustiť ({count})",
+  "youthPoolSuggested": "Návrh trénera",
+  "youthPoolReleaseSuggested": "Prepustiť navrhnutých",
+  "youthPoolSuggestNote": "Káder má o {over} hráčov viac ako maximum {max}. Tréner navrhuje prepustiť označených hráčov: prepustite ich, alebo vyberte iných."
 }

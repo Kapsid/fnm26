@@ -19303,7 +19303,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return '教练会把人才库保持在$max人，放走他评价最低的球员。你保留的球员永远不会被放走。';
+    return '超过$max人时，教练会建议放走谁，由你决定。你保留的球员永远不会被建议放走。';
   }
 
   @override
@@ -22467,4 +22467,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ncPlayoffsNote => '3月两回合：胜者下一届参加更高一级联赛，负者参加更低一级联赛。';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return '$side人才库超出上限';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return '教练建议放走的球员（$count）';
+  }
+
+  @override
+  String get youthPoolSuggested => '教练建议';
+
+  @override
+  String get youthPoolReleaseSuggested => '按建议放走';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return '人才库比上限$max人多出$over人。教练建议放走已标记的球员：放走他们，或改选其他人。';
+  }
 }

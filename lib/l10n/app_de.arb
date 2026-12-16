@@ -5031,7 +5031,7 @@
   "youthFilterAll": "Alle",
   "youthPoolKeep": "Behalten",
   "youthPoolKept": "Behalten",
-  "youthPoolTrimNote": "Der Trainer hält den Kader bei {max} und gibt die Spieler ab, die er am schwächsten einschätzt. Spieler, die du behältst, werden nie abgegeben.",
+  "youthPoolTrimNote": "Über {max} schlägt der Trainer vor, wen du freigibst, und du entscheidest. Behaltene Spieler schlägt er nie vor.",
   "youthPoolReleasedTitle": "Dieses Jahr abgegeben",
   "youthPoolOpen": "Kader öffnen",
   "youthFilterMovingUp": "Wechseln in die U21",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "Relegation: ein Gruppendritter gegen einen Gruppenzweiten der Liga darunter, Hin- und Rückspiel im März",
   "ncPlayoffsTitle": "Auf- und Abstiegsrelegation",
   "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
-  "ncPlayoffsNote": "Zwei Spiele im März: Der Sieger spielt in der nächsten Ausgabe in der höheren Liga, der Verlierer in der niedrigeren."
+  "ncPlayoffsNote": "Zwei Spiele im März: Der Sieger spielt in der nächsten Ausgabe in der höheren Liga, der Verlierer in der niedrigeren.",
+  "hubEventYouthPoolOver": "{side}-Kader über dem Limit",
+  "hubEventYouthPoolOverSub": "Der Trainer schlägt Freigaben vor ({count})",
+  "youthPoolSuggested": "Trainervorschlag",
+  "youthPoolReleaseSuggested": "Vorschlag freigeben",
+  "youthPoolSuggestNote": "Der Kader liegt {over} über seinem Maximum von {max}. Der Trainer schlägt vor, die markierten Spieler freizugeben: Gib sie frei oder wähle andere."
 }

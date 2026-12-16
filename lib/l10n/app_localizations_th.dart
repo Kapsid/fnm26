@@ -19670,7 +19670,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return 'โค้ชคุมกลุ่มไว้ที่ $max คน และปล่อยผู้เล่นที่เขาประเมินต่ำสุด ผู้เล่นที่คุณเก็บไว้จะไม่ถูกปล่อยเลย';
+    return 'เมื่อเกิน $max คน โค้ชจะแนะนำว่าควรปล่อยใคร และคุณเป็นผู้ตัดสินใจ ผู้เล่นที่คุณเก็บไว้จะไม่ถูกแนะนำ';
   }
 
   @override
@@ -22919,4 +22919,25 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get ncPlayoffsNote =>
       'สองนัดในเดือนมีนาคม: ผู้ชนะเล่นรายการครั้งถัดไปในลีกที่สูงกว่า ผู้แพ้ในลีกที่ต่ำกว่า';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return 'ทีม $side เกินโควตา';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return 'โค้ชแนะนำผู้เล่นที่ควรปล่อยตัว ($count)';
+  }
+
+  @override
+  String get youthPoolSuggested => 'โค้ชแนะนำ';
+
+  @override
+  String get youthPoolReleaseSuggested => 'ปล่อยตัวตามคำแนะนำ';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return 'ทีมเกินโควตาสูงสุด $max คนอยู่ $over คน โค้ชแนะนำให้ปล่อยตัวผู้เล่นที่ทำเครื่องหมายไว้: ปล่อยตัวพวกเขา หรือเลือกคนอื่นแทน';
+  }
 }

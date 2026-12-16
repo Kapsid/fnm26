@@ -5031,7 +5031,7 @@
   "youthFilterAll": "Mind",
   "youthPoolKeep": "Megtart",
   "youthPoolKept": "Megtartva",
-  "youthPoolTrimNote": "Az edző {max} főn tartja a keretet, és elengedi azokat, akiket a leggyengébbnek ítél. Akiket megtartasz, azokat soha nem engedi el.",
+  "youthPoolTrimNote": "{max} fő felett az edző javasolja, kit engedj el, és te döntesz. A megtartott játékosokat sosem javasolja.",
   "youthPoolReleasedTitle": "Idén elengedve",
   "youthPoolOpen": "Keret megnyitása",
   "youthFilterMovingUp": "Az U21-be lépnek",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "Osztályozó: egy csoportharmadik az alsóbb liga egyik csoportmásodikja ellen, oda-vissza márciusban",
   "ncPlayoffsTitle": "Feljutási és kiesési osztályozók",
   "ncPlayoffsBoundary": "{upper} liga / {lower} liga",
-  "ncPlayoffsNote": "Két meccs márciusban: a győztes a következő kiírásban a magasabb ligában, a vesztes az alacsonyabban játszik."
+  "ncPlayoffsNote": "Két meccs márciusban: a győztes a következő kiírásban a magasabb ligában, a vesztes az alacsonyabban játszik.",
+  "hubEventYouthPoolOver": "A(z) {side} keret a limit felett",
+  "hubEventYouthPoolOverSub": "Az edző javasolja, kit engedj el ({count})",
+  "youthPoolSuggested": "Edzői javaslat",
+  "youthPoolReleaseSuggested": "Javasoltak elengedése",
+  "youthPoolSuggestNote": "A keret {over} fővel a {max} fős maximum felett van. Az edző a megjelölt játékosok elengedését javasolja: engedd el őket, vagy válassz másokat."
 }

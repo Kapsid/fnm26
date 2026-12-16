@@ -352,8 +352,12 @@ void main() {
     });
   }
 
-  testWidgets('the December step: the coach trims the pools on the hub '
-      'load, no over-cap card, a message to the pool', (tester) async {
+  // 1.2.1 (owner: "give that suggestion to me as the manager and I can
+  // release someone else"): the coach no longer releases anyone at the
+  // December step. The hub stops on the pool over its maximum, with his
+  // suggestion, and nothing is released until the manager confirms.
+  testWidgets('the December step: the hub stops on the pools over their '
+      'maximum with the coach\'s suggestion, nobody released', (tester) async {
     final save = await seedSave(tester, nationId: czechia);
     final c = save.container;
     final id = save.careerId;
@@ -383,41 +387,31 @@ void main() {
       await tester.tap(next.first);
       await settle(tester);
     }
-    // No over-cap card, for either side.
-    expect(find.byKey(const Key('hub.youthPoolOver.u21')), findsNothing);
-    expect(find.byKey(const Key('hub.youthPoolOver.u19')), findsNothing);
-    expect(find.textContaining('over the cap'), findsNothing);
+    // The hub's main action: the U-21 pool first.
+    expect(
+      find.text(enL.hubEventYouthPoolOver(enL.teamU21Label)),
+      findsWidgets,
+    );
     // Off the hub before reading the repos in the real zone.
     await tester.pumpWidget(const SizedBox());
     await tester.pump();
     await tester.runAsync(() async {
-      // The hub load's sync trimmed this year's pools (the providers the
-      // hub built in the test's zone are not read again here: the repos
-      // say what happened, `youth_onboarding_test` checks the pools).
-      final cutThisYear = {
+      // Nobody released this year: the cut is the manager's to confirm.
+      final cutThisYear = [
         for (final m
             in await c
                 .read(youthTeamRepositoryProvider)
                 .marks(id, kind: YouthMarkKind.released))
           if (m.agingYear == 1) m.teamId,
-      };
-      // Czechia's pools both go over at the step.
-      expect(cutThisYear, {
-        TeamId.of(czechia, TeamLevel.u21),
-        TeamId.of(czechia, TeamLevel.u19),
-      });
-      // Each side trimmed this year has its one message, linking to it.
+      ];
+      expect(cutThisYear, isEmpty);
+      // No coach's cut message any more.
       final linked = [
         for (final m
             in await c.read(competitionRepositoryProvider).messages(id))
           ?youthCutLevelOf(m.spec),
       ];
-      for (final teamId in cutThisYear) {
-        expect(
-          linked.where((l) => TeamId.of(czechia, l) == teamId),
-          hasLength(1),
-        );
-      }
+      expect(linked, isEmpty);
     });
     await finish(tester, save);
   });

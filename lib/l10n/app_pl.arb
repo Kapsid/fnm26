@@ -5031,7 +5031,7 @@
   "youthFilterAll": "Wszyscy",
   "youthPoolKeep": "Zatrzymaj",
   "youthPoolKept": "Zatrzymany",
-  "youthPoolTrimNote": "Trener utrzymuje kadrę na poziomie {max}, zwalniając tych, których ocenia najniżej. Zawodnicy, których zatrzymasz, nigdy nie zostaną zwolnieni.",
+  "youthPoolTrimNote": "Powyżej {max} trener proponuje, kogo zwolnić, a decyzja należy do ciebie. Zatrzymanych zawodników nigdy nie proponuje.",
   "youthPoolReleasedTitle": "Zwolnieni w tym roku",
   "youthPoolOpen": "Otwórz kadrę",
   "youthFilterMovingUp": "Przechodzą do U-21",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "Baraż: trzecia drużyna przeciw drugiej z niższej ligi, mecz i rewanż w marcu",
   "ncPlayoffsTitle": "Baraże o awans i spadek",
   "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
-  "ncPlayoffsNote": "Dwumecz w marcu: zwycięzca gra w następnej edycji w wyższej lidze, przegrany w niższej."
+  "ncPlayoffsNote": "Dwumecz w marcu: zwycięzca gra w następnej edycji w wyższej lidze, przegrany w niższej.",
+  "hubEventYouthPoolOver": "Kadra {side} ponad limit",
+  "hubEventYouthPoolOverSub": "Trener proponuje, kogo zwolnić ({count})",
+  "youthPoolSuggested": "Propozycja trenera",
+  "youthPoolReleaseSuggested": "Zwolnij proponowanych",
+  "youthPoolSuggestNote": "Kadra przekracza maksimum {max} o {over}. Trener proponuje zwolnić zaznaczonych zawodników: zwolnij ich lub wybierz innych."
 }

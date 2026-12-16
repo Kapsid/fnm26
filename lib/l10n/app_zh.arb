@@ -5031,7 +5031,7 @@
   "youthFilterAll": "全部",
   "youthPoolKeep": "保留",
   "youthPoolKept": "已保留",
-  "youthPoolTrimNote": "教练会把人才库保持在{max}人，放走他评价最低的球员。你保留的球员永远不会被放走。",
+  "youthPoolTrimNote": "超过{max}人时，教练会建议放走谁，由你决定。你保留的球员永远不会被建议放走。",
   "youthPoolReleasedTitle": "今年放走的",
   "youthPoolOpen": "打开人才库",
   "youthFilterMovingUp": "即将升入U21",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "附加赛：小组第三对阵下一级联赛的小组第二，3月主客场",
   "ncPlayoffsTitle": "升降级附加赛",
   "ncPlayoffsBoundary": "{upper}级联赛 / {lower}级联赛",
-  "ncPlayoffsNote": "3月两回合：胜者下一届参加更高一级联赛，负者参加更低一级联赛。"
+  "ncPlayoffsNote": "3月两回合：胜者下一届参加更高一级联赛，负者参加更低一级联赛。",
+  "hubEventYouthPoolOver": "{side}人才库超出上限",
+  "hubEventYouthPoolOverSub": "教练建议放走的球员（{count}）",
+  "youthPoolSuggested": "教练建议",
+  "youthPoolReleaseSuggested": "按建议放走",
+  "youthPoolSuggestNote": "人才库比上限{max}人多出{over}人。教练建议放走已标记的球员：放走他们，或改选其他人。"
 }

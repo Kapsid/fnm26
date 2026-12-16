@@ -19929,7 +19929,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return 'Pelatih menjaga grup di $max pemain dan melepas yang ia nilai paling rendah. Pemain yang kamu pertahankan tidak pernah dilepas.';
+    return 'Di atas $max, pelatih menyarankan siapa yang dilepas dan Anda yang memutuskan. Pemain yang Anda pertahankan tidak pernah disarankan.';
   }
 
   @override
@@ -23195,4 +23195,25 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get ncPlayoffsNote =>
       'Dua leg pada Maret: pemenang bermain di liga lebih tinggi pada edisi berikutnya, yang kalah di liga lebih rendah.';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return 'Skuad $side melebihi batas';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return 'Pelatih menyarankan siapa yang dilepas ($count)';
+  }
+
+  @override
+  String get youthPoolSuggested => 'Saran pelatih';
+
+  @override
+  String get youthPoolReleaseSuggested => 'Lepas yang disarankan';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return 'Skuad kelebihan $over dari batas maksimum $max. Pelatih menyarankan melepas pemain yang ditandai: lepas mereka atau pilih yang lain.';
+  }
 }

@@ -20050,7 +20050,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String youthPoolTrimNote(int max) {
-    return 'The coach keeps the pool at $max, letting go of the players he rates lowest. Players you keep are never released.';
+    return 'Over $max, the coach suggests whom to release and you decide. Players you keep are never suggested.';
   }
 
   @override
@@ -23324,4 +23324,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ncPlayoffsNote =>
       'Two legs in March: the winner plays in the higher league next edition, the loser in the lower one.';
+
+  @override
+  String hubEventYouthPoolOver(String side) {
+    return '$side pool over the limit';
+  }
+
+  @override
+  String hubEventYouthPoolOverSub(int count) {
+    return 'The coach suggests whom to release ($count)';
+  }
+
+  @override
+  String get youthPoolSuggested => 'Coach suggests';
+
+  @override
+  String get youthPoolReleaseSuggested => 'Release suggested';
+
+  @override
+  String youthPoolSuggestNote(int over, int max) {
+    return 'The pool is $over over its maximum of $max. The coach suggests releasing the marked players: release them, or pick others instead.';
+  }
 }

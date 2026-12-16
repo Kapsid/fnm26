@@ -30783,9 +30783,9 @@
   "@youthPoolKept": {
     "description": "Pool screen row button, on: a kept (priority) player; tap to stop keeping him."
   },
-  "youthPoolTrimNote": "The coach keeps the pool at {max}, letting go of the players he rates lowest. Players you keep are never released.",
+  "youthPoolTrimNote": "Over {max}, the coach suggests whom to release and you decide. Players you keep are never suggested.",
   "@youthPoolTrimNote": {
-    "description": "Pool screen note: the youth coach trims the pool to its maximum by himself.",
+    "description": "Pool screen note: over its maximum, the youth coach suggests whom to release and the manager decides.",
     "placeholders": {
       "max": {
         "type": "int"
@@ -36026,5 +36026,43 @@
   "ncPlayoffsNote": "Two legs in March: the winner plays in the higher league next edition, the loser in the lower one.",
   "@ncPlayoffsNote": {
     "description": "Nations Cup screen: one line under the play-offs heading explaining what is at stake."
+  },
+  "hubEventYouthPoolOver": "{side} pool over the limit",
+  "@hubEventYouthPoolOver": {
+    "description": "Hub event label: a youth pool (side is U-21 or U-19) has more players than its maximum; the coach has suggested whom to release.",
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "hubEventYouthPoolOverSub": "The coach suggests whom to release ({count})",
+  "@hubEventYouthPoolOverSub": {
+    "description": "Hub event subtitle under the youth pool over the limit event: how many players the coach suggests releasing.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youthPoolSuggested": "Coach suggests",
+  "@youthPoolSuggested": {
+    "description": "Small tag on a youth pool row: the youth coach suggests releasing this player. Shown upper case."
+  },
+  "youthPoolReleaseSuggested": "Release suggested",
+  "@youthPoolReleaseSuggested": {
+    "description": "Youth pool screen button: release exactly the players the coach suggested, in one tap."
+  },
+  "youthPoolSuggestNote": "The pool is {over} over its maximum of {max}. The coach suggests releasing the marked players: release them, or pick others instead.",
+  "@youthPoolSuggestNote": {
+    "description": "Youth pool screen note while the pool is over its maximum: the coach's suggestion is marked; the manager can release it or pick others.",
+    "placeholders": {
+      "over": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -5031,7 +5031,7 @@
   "youthFilterAll": "Tất cả",
   "youthPoolKeep": "Giữ lại",
   "youthPoolKept": "Đã giữ",
-  "youthPoolTrimNote": "HLV giữ nhóm ở mức {max} và cho ra đi những cầu thủ ông đánh giá thấp nhất. Cầu thủ bạn giữ lại sẽ không bao giờ bị loại.",
+  "youthPoolTrimNote": "Khi vượt {max}, HLV đề xuất người cần chia tay và bạn quyết định. Cầu thủ bạn giữ lại không bao giờ được đề xuất.",
   "youthPoolReleasedTitle": "Bị loại năm nay",
   "youthPoolOpen": "Mở nhóm",
   "youthFilterMovingUp": "Lên U21",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "Play-off: đội hạng ba gặp đội nhì của hạng dưới, lượt đi và lượt về vào tháng Ba",
   "ncPlayoffsTitle": "Play-off thăng/xuống hạng",
   "ncPlayoffsBoundary": "Hạng {upper} / Hạng {lower}",
-  "ncPlayoffsNote": "Hai lượt vào tháng Ba: đội thắng đá giải kế tiếp ở hạng trên, đội thua ở hạng dưới."
+  "ncPlayoffsNote": "Hai lượt vào tháng Ba: đội thắng đá giải kế tiếp ở hạng trên, đội thua ở hạng dưới.",
+  "hubEventYouthPoolOver": "Nhóm {side} vượt giới hạn",
+  "hubEventYouthPoolOverSub": "HLV đề xuất người cần chia tay ({count})",
+  "youthPoolSuggested": "HLV đề xuất",
+  "youthPoolReleaseSuggested": "Chia tay người được đề xuất",
+  "youthPoolSuggestNote": "Nhóm vượt mức tối đa {max} người là {over}. HLV đề xuất chia tay các cầu thủ được đánh dấu: chia tay họ hoặc chọn người khác."
 }

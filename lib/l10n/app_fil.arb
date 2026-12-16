@@ -5031,7 +5031,7 @@
   "youthFilterAll": "Lahat",
   "youthPoolKeep": "Panatilihin",
   "youthPoolKept": "Pinanatili",
-  "youthPoolTrimNote": "Pinananatili ng coach ang grupo sa {max}, at pinakakawalan ang mga pinakamababa sa tingin niya. Hindi kailanman pakakawalan ang mga manlalarong pinanatili mo.",
+  "youthPoolTrimNote": "Kapag lampas sa {max}, nagmumungkahi ang coach kung sino ang ire-release at ikaw ang magpapasya. Hindi kailanman imumungkahi ang mga manlalarong pinanatili mo.",
   "youthPoolReleasedTitle": "Pinakawalan ngayong taon",
   "youthPoolOpen": "Buksan ang grupo",
   "youthFilterMovingUp": "Aakyat sa U-21",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "Play-off: isang pangatlo laban sa isang pangalawa ng mas mababang liga, home at away sa Marso",
   "ncPlayoffsTitle": "Mga play-off ng promotion/relegation",
   "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
-  "ncPlayoffsNote": "Dalawang laro sa Marso: ang panalo ay lalaro sa mas mataas na liga sa susunod na edisyon, ang talo sa mas mababa."
+  "ncPlayoffsNote": "Dalawang laro sa Marso: ang panalo ay lalaro sa mas mataas na liga sa susunod na edisyon, ang talo sa mas mababa.",
+  "hubEventYouthPoolOver": "Lampas sa limit ang pool ng {side}",
+  "hubEventYouthPoolOverSub": "Mungkahi ng coach kung sino ang ire-release ({count})",
+  "youthPoolSuggested": "Mungkahi ng coach",
+  "youthPoolReleaseSuggested": "I-release ang mungkahi",
+  "youthPoolSuggestNote": "Lampas ng {over} ang pool sa maximum na {max}. Mungkahi ng coach na i-release ang mga minarkahang manlalaro: i-release sila o pumili ng iba."
 }

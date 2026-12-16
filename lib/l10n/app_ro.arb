@@ -5031,7 +5031,7 @@
   "youthFilterAll": "Toți",
   "youthPoolKeep": "Păstrează",
   "youthPoolKept": "Păstrat",
-  "youthPoolTrimNote": "Antrenorul menține lotul la {max}, renunțând la jucătorii pe care îi apreciază cel mai puțin. Jucătorii pe care îi păstrezi nu sunt niciodată lăsați să plece.",
+  "youthPoolTrimNote": "Peste {max}, antrenorul sugerează pe cine să eliberezi, iar tu decizi. Jucătorii păstrați nu sunt niciodată sugerați.",
   "youthPoolReleasedTitle": "Lăsați să plece anul acesta",
   "youthPoolOpen": "Deschide lotul",
   "youthFilterMovingUp": "Urcă la U21",
@@ -5886,5 +5886,10 @@
   "ncLegendPlayoff": "Baraj: o echipă de pe locul trei contra unei ocupante a locului doi din liga inferioară, tur-retur în martie",
   "ncPlayoffsTitle": "Baraje de promovare și retrogradare",
   "ncPlayoffsBoundary": "Liga {upper} / Liga {lower}",
-  "ncPlayoffsNote": "Două meciuri în martie: câștigătoarea joacă următoarea ediție în liga superioară, învinsa în cea inferioară."
+  "ncPlayoffsNote": "Două meciuri în martie: câștigătoarea joacă următoarea ediție în liga superioară, învinsa în cea inferioară.",
+  "hubEventYouthPoolOver": "Lotul {side} peste limită",
+  "hubEventYouthPoolOverSub": "Antrenorul sugerează pe cine să eliberezi ({count})",
+  "youthPoolSuggested": "Sugestia antrenorului",
+  "youthPoolReleaseSuggested": "Eliberează sugerații",
+  "youthPoolSuggestNote": "Lotul depășește cu {over} maximul de {max}. Antrenorul sugerează eliberarea jucătorilor marcați: eliberează-i sau alege alții."
 }
