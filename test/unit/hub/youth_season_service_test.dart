@@ -13,12 +13,15 @@ import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/repositories/drift_absence_repository.dart';
+import 'package:fnm/data/repositories/drift_tactics_repository.dart';
 import 'package:fnm/data/seed/seed_source.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/player_absence.dart';
+import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
@@ -131,6 +134,74 @@ Future<Set<int>> _nextSeniorMatch(_Save s) async {
 }
 
 void main() {
+  test('his own youth tactic: the match plays his lineup, man for slot '
+      '(2026-12-16)', () async {
+    final s = await _save();
+    final team = TeamId.of(s.career.nationId, TeamLevel.u21);
+    final seniors =
+        (await s.c
+                .read(playerRepositoryProvider)
+                .byNation(
+                  s.career.nationId,
+                  agingYears: CareerService.agingYears(s.career),
+                  saveSeed: s.career.rngSeed,
+                  careerId: s.career.id,
+                ))
+            .where((p) => p.age >= 23)
+            .toList()
+          ..sort((a, b) => b.overall.compareTo(a.overall));
+    await s.c.read(squadRepositoryProvider).setCallUps(s.career.id, {
+      for (final p in seniors.take(23)) p.id,
+    });
+    final youth = s.c.read(youthSeasonServiceProvider);
+    final repo = s.c.read(youthCompetitionRepositoryProvider);
+    await youth.catchUp(s.career.id, DateTime(2026, 7, 2));
+    final first = (await repo.fixturesForTeam(s.career.id, team)).first;
+    await youth.setTakeOver(first.id, takeOver: true);
+    await _advanceUntil(
+      s,
+      (c) async => await youth.pendingManagerMatch(c.id) != null,
+      max: 40,
+    );
+    // The side's auto-picked eleven, then his own tactic: a 4-4-2 with a
+    // switched place and his lineup laid out for it.
+    final auto = (await youth.matchSetup(s.career.id, first.id))!;
+    final mine = auto.home.nationId == team ? auto.home : auto.away;
+    final teams = s.c.read(youthTeamRepositoryProvider);
+    await teams.save(
+      s.career.id,
+      team,
+      (await teams.setup(
+            s.career.id,
+            team,
+          ))
+          .runningBy(YouthRunBy.manager)
+          .copyWith(
+            tacticSource: YouthTacticSource.own,
+          ),
+    );
+    const formation = Formation.f442;
+    final switches = SlotSwitches.none.withSlot(
+      formation,
+      6,
+      PlayerPosition.am,
+    );
+    final slots = switches.apply(formation);
+    final pool = [...mine.xi];
+    final lineup = <int?>[
+      for (var k = 0; k < 11; k++) pool[(k * 4) % 11].id,
+    ];
+    await DriftTacticsRepository(s.db, team: team).saveTactic(
+      s.career.id,
+      Tactic(formation: formation, lineup: lineup, switches: switches),
+    );
+    final setup = (await youth.matchSetup(s.career.id, first.id))!;
+    final his = setup.home.nationId == team ? setup.home : setup.away;
+    expect([for (final p in his.xi) p.id], lineup);
+    expect(his.formation, formation);
+    expect(his.switches.apply(formation), slots);
+  }, timeout: const Timeout(Duration(minutes: 3)));
+
   test('a new save draws every youth edition of its first cycle', () async {
     final s = await _save();
     final youth = s.c.read(youthSeasonServiceProvider);

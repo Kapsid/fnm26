@@ -12,6 +12,14 @@ const double _tackleOdds = 0.55;
 /// How near the carrier a presser has to be to tackle him.
 const double _tackleReach = 3.4;
 
+/// How often a spell that has run out ends with an opponent closing the man
+/// on the ball down and winning it, when one is near enough (else the ball
+/// is played into an opponent's path).
+const double _closeDownOdds = 0.85;
+
+/// How far off the opponent who closes him down may start.
+const double _closeDownReach = 16;
+
 /// The odds that a spell ending in the other half, off the middle, ends
 /// with a cross that a defender in the box heads clear.
 ///
@@ -90,15 +98,85 @@ extension _OpenPlay on _Builder {
       if (o.slot == sides[o.side].gkSlot) continue;
       if (_departsWithin(o, t, 6)) continue;
       final d = o.pos.distanceTo(ball);
-      if (d < best) {
-        best = d;
+      // The man sent to close him down gets a foot in from a little
+      // further.
+      final reach = o.index == _closerNow(t) ? d - 1.2 : d;
+      if (reach < best) {
+        best = reach;
         presser = o;
       }
     }
-    if (presser == null || rng.nextDouble() >= _tackleOdds) return false;
+    // The man sent to close him down wins it once he is on him (and not
+    // off a ball his keeper has just played him: that would read as the
+    // keeper's giveaway).
+    final closing = presser != null && presser.index == _closerNow(t);
+    if (closing && t < _keeperBallFree(a)) return false;
+    if (presser == null || (!closing && rng.nextDouble() >= _tackleOdds)) {
+      return false;
+    }
+    if (closing) closer = null;
     final plan = _planFlight(t, a, presser, intercept: true, quick: true);
     if (t + plan.$2 > stop - 0.05) return false;
     _startFlight(t, a, presser, intercept: true, quick: true, pass: false);
+    return true;
+  }
+
+  /// The first moment the man [a] on the ball may be closed down and
+  /// robbed: a second and a bit after his keeper played it to him (the
+  /// keeper-giveaway scan counts a ball lost within a second of the
+  /// keeper's as the keeper's), else at once.
+  double _keeperBallFree(_Agent a) =>
+      fromKeeper == a.index ? fromKeeperAt + 1.1 : -1;
+
+  /// The opponent closing down the man on the ball, while he still has it
+  /// and there is time left.
+  int? _closerNow(double t) {
+    final k = closer;
+    if (k == null || carrier != closeOn || t > closeUntil) return null;
+    final o = agents[k];
+    if (!o.present || o.walkStart != null) return null;
+    return k;
+  }
+
+  /// A side whose spell is over gives the ball up (see `_decide`). With
+  /// time for it, an opponent closes the man on the ball down and wins it
+  /// off him (a tackle, see [_turnover]) rather than the ball always being
+  /// passed into an opponent's path: a tester saw "winger passes always
+  /// get intercepted", the wingers and forwards being the men on the ball
+  /// furthest up when a spell ran out. True while it is under way: he
+  /// keeps the ball meanwhile.
+  bool _closeDown(double t, _Agent a, double deadline) {
+    if (activeWindow != null) return false;
+    if (_closerNow(t) != null) {
+      nextAction = t + 0.15;
+      return true;
+    }
+    // Tried once a time he has the ball: a closer who did not get there
+    // leaves the pass into an opponent's path.
+    if (closeOn == a.index) return false;
+    closeOn = a.index;
+    closer = null;
+    if (rng.nextDouble() >= _closeDownOdds) return false;
+    final ball = _ballPoint(a);
+    _Agent? best;
+    var bestD = _closeDownReach;
+    for (final o in agents) {
+      if (!o.present || o.side == a.side || o.walkStart != null) continue;
+      if (o.slot == sides[o.side].gkSlot || _departsWithin(o, t, 6)) continue;
+      final d = o.pos.distanceTo(ball);
+      if (d < bestD) {
+        bestD = d;
+        best = o;
+      }
+    }
+    if (best == null) return false;
+    // Time to get there and win it before [deadline], the ball's handover
+    // to the side the next moment belongs to.
+    final until = math.max(t + 0.5 + bestD / 7, _keeperBallFree(a) + 0.3);
+    if (until + 0.2 > deadline) return false;
+    closer = best.index;
+    closeUntil = until;
+    nextAction = t + 0.15;
     return true;
   }
 

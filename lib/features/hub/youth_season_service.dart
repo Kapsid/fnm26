@@ -38,6 +38,7 @@ import 'package:fnm/features/squad/youth_focus_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
+import 'package:meta/meta.dart' show visibleForTesting;
 
 /// The youth championships as the save plays them (1.2.0 stage 2): draws
 /// each cycle's editions for every nation, plays what is due, spawns the
@@ -373,34 +374,23 @@ class YouthSeasonService {
     if (career == null || f == null || f.played) return null;
     final mine = _mineOf(career, f);
     if (mine == null) return null;
-    final setup = await _ref
-        .read(youthTeamRepositoryProvider)
-        .setup(careerId, mine);
     final side = await _managerSide(career, mine, f, false);
-    final db = _ref.read(appDatabaseProvider);
-    final senior = await _ref
-        .read(tacticsRepositoryProvider)
-        .tacticForCareer(careerId);
-    final own = await DriftTacticsRepository(
-      db,
-      team: mine,
-    ).tacticForCareer(careerId);
-    final formation = await _formation(careerId, mine, setup);
-    final tactic = senior == null
-        ? null
-        : YouthTacticResolver.resolve(
-            senior: senior,
-            own: own,
-            source: setup.tacticSource,
-            youthLineup: [for (final p in side.xi) p.id],
-          );
+    final tactic = side.plan;
     final opponentTeam = f.home == mine ? f.away : f.home;
     final opponentXi = await _opponentXi(career, opponentTeam, f);
+    // The eleven in the plan's slot order, with its places (switches),
+    // slot roles and arrows, as the senior match reads its tactic: the
+    // engine and the Pitch view place each man by his slot.
+    final full = side.xi.length == 11;
     final his = MatchTeam(
       nationId: mine,
       xi: side.xi,
-      instructions: tactic?.instructions ?? const TacticalInstructions(),
-      formation: tactic?.formation ?? formation,
+      instructions: tactic.instructions,
+      formation: tactic.formation,
+      fullBacks: tactic.fullBacks,
+      switches: full ? tactic.switches : SlotSwitches.none,
+      slotRoles: full ? tactic.roles : SlotRoles.none,
+      arrows: full ? tactic.arrows : SlotArrows.none,
     );
     final them = MatchTeam(
       nationId: opponentTeam,
@@ -1249,10 +1239,15 @@ class YouthSeasonService {
       for (final p in squad)
         if (absent[p.id]?.isAvailable ?? true) p,
     ];
-    final formation = await _formation(career.id, teamId, setup);
-    final xi = _eleven(formation, available);
-    final bestXi = _eleven(formation, eligible);
+    final plan = await _plan(career.id, teamId, setup);
+    final xi = youthEleven(
+      plan: plan,
+      available: available,
+      useLineup: _ownLineup(setup),
+    );
+    final bestXi = youthEleven(plan: plan, available: eligible);
     return _Side(
+      plan: plan,
       xi: xi,
       bestXi: bestXi,
       bonus: bonus,
@@ -1289,23 +1284,70 @@ class YouthSeasonService {
     return (pool: pool, squad: squad);
   }
 
-  Future<Formation> _formation(
+  /// The plan the youth side [teamId] plays (see [YouthTacticResolver]):
+  /// its own tactic, with its saved lineup, or the senior one's shape and
+  /// style with no lineup; a plain 4-3-3 with neither.
+  Future<Tactic> _plan(
     int careerId,
     int teamId,
     YouthTeamSetup setup,
   ) async {
-    final senior = await _ref
-        .read(tacticsRepositoryProvider)
-        .tacticForCareer(careerId);
-    if (setup.tacticSource == YouthTacticSource.own) {
-      // The youth side's own plan, stored under its team.
-      final own = await DriftTacticsRepository(
-        _ref.read(appDatabaseProvider),
-        team: teamId,
-      ).tacticForCareer(careerId);
-      return own?.formation ?? senior?.formation ?? Formation.f433;
-    }
-    return senior?.formation ?? Formation.f433;
+    final senior =
+        await _ref.read(tacticsRepositoryProvider).tacticForCareer(careerId) ??
+        Tactic(formation: Formation.f433, lineup: List<int?>.filled(11, null));
+    final own = setup.tacticSource == YouthTacticSource.own
+        ? await DriftTacticsRepository(
+            _ref.read(appDatabaseProvider),
+            team: teamId,
+          ).tacticForCareer(careerId)
+        : null;
+    return YouthTacticResolver.resolve(
+      senior: senior,
+      own: own,
+      source: setup.tacticSource,
+      youthLineup: own?.lineup ?? List<int?>.filled(11, null),
+    );
+  }
+
+  /// Whether the side plays the lineup the manager saved for it: he runs it
+  /// and it has its own tactic, the one case its screens let him set one
+  /// (see `youthTeamOverrides`).
+  static bool _ownLineup(YouthTeamSetup setup) =>
+      !setup.hasCoach && setup.tacticSource == YouthTacticSource.own;
+
+  /// The eleven a youth side fields under [plan], in slot order: with
+  /// [useLineup], the manager's saved lineup, each man in the slot he put
+  /// him in, and only a man not [available] (injured, banned, out of the
+  /// squad) replaced by the best fit for that slot; else the best eleven
+  /// for the plan's slots. Either way read off the plan's own places (its
+  /// switches applied), never the bare formation's.
+  ///
+  /// Until 2026-12-16 the match ignored the saved lineup and auto-picked the
+  /// eleven for the bare formation (a tester: "after setting them up, some
+  /// players end up out of position, so I only coach the senior team"); a
+  /// short eleven (fewer than eleven fit) also slid every man after a gap
+  /// into the slot before his.
+  @visibleForTesting
+  static List<Player> youthEleven({
+    required Tactic plan,
+    required List<Player> available,
+    bool useLineup = false,
+  }) {
+    if (available.isEmpty) return const [];
+    final byId = {for (final p in available) p.id: p};
+    final slots = plan.positions;
+    final ids = useLineup
+        ? refillEleven(
+            plan.formation,
+            [for (final id in plan.lineup) byId.containsKey(id) ? id : null],
+            available,
+            slots: slots,
+          )
+        : bestEleven(plan.formation, available, slots: slots);
+    return [
+      for (final id in ids)
+        if (id != null && byId[id] != null) byId[id]!,
+    ];
   }
 
   static List<Player> _eleven(Formation formation, List<Player> pool) {
@@ -1355,6 +1397,7 @@ class _World {
 /// The manager's side for one match.
 class _Side {
   const _Side({
+    required this.plan,
     required this.xi,
     required this.bestXi,
     required this.bonus,
@@ -1364,6 +1407,8 @@ class _Side {
     required this.seniorSquad,
   });
 
+  /// The plan it plays; [xi] is in its slot order.
+  final Tactic plan;
   final List<Player> xi;
   final List<Player> bestXi;
   final int bonus;

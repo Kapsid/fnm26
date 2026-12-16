@@ -602,6 +602,58 @@ class _Guarded implements StagedPlan {
   bool settled(double t, ScriptState now) => _run((p) => p.settled(t, now));
 }
 
+/// A ball played on in the staging, as [StoryLayer.debugOnKick] reports it.
+@visibleForTesting
+final class StagedKick {
+  const StagedKick({
+    required this.t,
+    required this.fromId,
+    required this.toId,
+    required this.fromPosition,
+    required this.toOtherSide,
+    required this.pass,
+    required this.staged,
+    required this.gain,
+    required this.carried,
+    required this.carrySeconds,
+    required this.freeAhead,
+    required this.depth,
+  });
+
+  final double t;
+  final int fromId;
+  final int toId;
+
+  /// The place the passer's slot plays, when he has one.
+  final PlayerPosition? fromPosition;
+
+  /// Whether it goes to a man of the other side.
+  final bool toOtherSide;
+
+  /// Whether it is a pass (not a tackle's poke, a cross met by a defender,
+  /// a shot).
+  final bool pass;
+
+  /// Whether a moment's own staging played it (else the quiet play).
+  final bool staged;
+
+  /// Metres up the pitch the ball goes (negative: back).
+  final double gain;
+
+  /// Metres up the pitch the passer ran with it since he had it.
+  final double carried;
+
+  /// Screen seconds he had it.
+  final double carrySeconds;
+
+  /// The nearest opponent in front of him (within 35 degrees either side
+  /// of straight up the pitch), in metres; 99 when none.
+  final double freeAhead;
+
+  /// How far up the pitch the ball is, from the passer's own goal line.
+  final double depth;
+}
+
 /// Builds a match's [PitchScript].
 abstract final class StoryLayer {
   /// The keyframe spacing, in screen seconds.
@@ -623,6 +675,12 @@ abstract final class StoryLayer {
   /// screen second it starts, the man on the ball and the man he takes on.
   @visibleForTesting
   static void Function(double t, int dribblerId, int markerId)? debugOnDribble;
+
+  /// Told of every ball a man plays on (a pass, a tackle's poke, a cross,
+  /// a clearance), as it leaves him: for the pass scans (who gives it
+  /// away, and where a man running with the ball plays it).
+  @visibleForTesting
+  static void Function(StagedKick kick)? debugOnKick;
 
   static void _report(Object error, StackTrace stack) {
     final hook = onStagingError;
@@ -1123,6 +1181,17 @@ class _Builder {
   /// never depends on what came before it.
   final List<int> recentOnBall = [];
   int? lastPasser;
+
+  /// Where and when the man on the ball took it.
+  Offset2 carryOrigin = Offset2.zero;
+  double carryOriginAt = 0;
+  int? carryOf;
+
+  /// The opponent closing down the man on the ball ([closeOn]) to win it
+  /// off him, until [closeUntil] (see `_closeDown`).
+  int? closer;
+  int? closeOn;
+  double closeUntil = 0;
 
   /// Open play's incidents (see `_OpenPlay`): the defender who heads a
   /// cross clear as it reaches him, and the man taking his marker on, which
@@ -2654,6 +2723,10 @@ class _Builder {
         !keeper &&
         _turnover(t, a, handover && !handoverDue ? latest : stop)) {
       return;
+    } else if (giveAway &&
+        !keeper &&
+        _closeDown(t, a, handover ? latest : stop)) {
+      return;
     } else if (giveAway) {
       target = _pickInterceptor(a, t, short: quick);
       intercept = true;
@@ -2833,6 +2906,20 @@ class _Builder {
     final next = _leadWindows(t);
     final wanted = next.isEmpty ? null : _wantedOnBall(next.first);
     final avoid = _busyAhead(t);
+    // A man running with the ball into open grass keeps going forward:
+    // he never stops to play it back (a tester: "a player already carrying
+    // the ball on his own then passes backward to look for a teammate").
+    // Forward or square, or he carries on (no receiver: he looks again in
+    // a moment). The man a moment ahead turns on may still have it back;
+    // not on the break (that has its own forward rule), not a keeper.
+    final runningFree =
+        !breaking &&
+        a.slot != side.gkSlot &&
+        carryOf == a.index &&
+        carrier == a.index &&
+        (ball.x - carryOrigin.x) * dir >= _freeRunCarried &&
+        ballDepth < _freeRunDepth &&
+        _freeAhead(a, dir) >= _freeRunSpace;
     // Nobody is found in an offside position.
     final onsideUpTo = math.max(_secondLastDepth(s, dir), ballDepth);
     _Agent? best;
@@ -2848,6 +2935,7 @@ class _Builder {
       final keeper = m.slot == side.gkSlot;
       if (keeper && ballDepth > 35) continue;
       final gain = xToDepth(m.pos.x, dir) - ballDepth;
+      if (runningFree && gain < -2 && m.id != wanted) continue;
       var open = 8.0;
       var lane = 4.0;
       for (final o in agents) {
@@ -2897,6 +2985,16 @@ class _Builder {
     }
     return best;
   }
+
+  /// A man who has run at least this far up the pitch with the ball ...
+  static const double _freeRunCarried = 3;
+
+  /// ... short of this depth (beyond it he works it in from the flank) ...
+  static const double _freeRunDepth = 80;
+
+  /// ... with nobody this near in front of him plays it no further back
+  /// than square (see [_pickReceiver]).
+  static const double _freeRunSpace = 10;
 
   /// The odds of each kind of pass for side [s], read off its tactics and
   /// its opponent's (the instructions as they stand, the AI's drift
@@ -3467,6 +3565,8 @@ class _Builder {
         pressers.add(a.index);
       }
     }
+    final closing = _closerNow(t0);
+    if (closing != null) pressers.add(closing);
     _clearBallRoom(anchors, pressers, ball, owner);
 
     final present = [
@@ -3820,6 +3920,12 @@ class _Builder {
     if (isKeeper) return (anchor, 5.5, 2);
     final role = _leadRole(a, t, minute);
     if (role != null) return role;
+    if (a.index == _closerNow(t)) {
+      // Closing the man on the ball down to win it: straight at the ball,
+      // from goal-side.
+      final ownGoal = Offset2(depthToX(0, dir), PitchDims.width / 2);
+      return (ball + (ownGoal - ball).unit * 0.9, 6.8, 1);
+    }
     if (pressers.contains(a.index)) {
       final ownGoal = Offset2(depthToX(0, dir), PitchDims.width / 2);
       final spot = ball + (ownGoal - ball).unit * 2.2;
