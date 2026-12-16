@@ -12,6 +12,7 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/domain/services/entitlement/supporter_service.dart';
+import 'package:fnm/features/studio/pack_emblem.dart';
 import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
@@ -238,8 +239,9 @@ class _StudioSupportTabState extends ConsumerState<StudioSupportTab> {
   }
 }
 
-/// One pack's ticket: cream paper with the pack's badge colour down its
-/// edge, the name in bold capitals, its seat line, its badge and what it
+/// One pack's ticket: cream paper with the pack's silver emblem
+/// ([PackEmblem]) on a dark plate down its edge, the name in bold
+/// capitals, its seat line, its badge and what it
 /// unlocks, then a perforation and the stub. The stub is the price (dark,
 /// tappable) or, once owned, "Owned" with a tick on the paper itself; an
 /// owned ticket is faded and carries its serial number.
@@ -406,7 +408,7 @@ class SupporterTicket extends StatelessWidget {
                 onChanged: onToggle,
                 materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 activeThumbColor: AppColors.ticketInk,
-                activeTrackColor: supporterMetal(pack),
+                activeTrackColor: supporterSilver,
                 inactiveThumbColor: AppColors.ticketPaper,
                 inactiveTrackColor: AppColors.ticketInkMuted,
                 trackOutlineColor: const WidgetStatePropertyAll(
@@ -494,6 +496,9 @@ class SupporterTicket extends StatelessWidget {
       );
     }
 
+    // The emblem's plate: a full logo tile on a roomy phone or a tablet, a
+    // slimmer one on a narrow phone so the name and seat line still fit.
+    final plate = MediaQuery.sizeOf(context).width >= 400 ? 64.0 : 32.0;
     final ticket = Container(
       key: keyFor(pack),
       constraints: const BoxConstraints(minHeight: 118),
@@ -502,7 +507,20 @@ class SupporterTicket extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Container(width: 8, color: supporterMetal(pack)),
+            // The pack's silver emblem on a dark plate down the edge, the
+            // same ink as the stub.
+            Container(
+              width: plate,
+              color: AppColors.ticketInk,
+              alignment: Alignment.center,
+              child: PackEmblem(
+                pack,
+                size: plate - 6,
+                showName: false,
+                frame: false,
+                background: AppColors.ticketInk,
+              ),
+            ),
             Expanded(child: body),
             const SizedBox(
               width: 8,
@@ -562,8 +580,8 @@ class _DashPainter extends CustomPainter {
   bool shouldRepaint(_DashPainter oldDelegate) => false;
 }
 
-/// The thank-you after a ticket is bought: a flat panel edged in the
-/// ticket's metal, with the new tag. Inline, never a pop-up; it stays until
+/// The thank-you after a ticket is bought: a flat panel edged in silver,
+/// with the new tag. Inline, never a pop-up; it stays until
 /// the player closes it or leaves.
 class _ThankYou extends StatelessWidget {
   const _ThankYou({required this.pack, required this.onDone});
@@ -584,7 +602,7 @@ class _ThankYou extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Container(width: 4, color: supporterMetal(pack)),
+            Container(width: 4, color: supporterSilver),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(

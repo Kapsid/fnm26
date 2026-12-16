@@ -9,32 +9,21 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
-/// The supporter badge (the Studio's "tag style A"): a solid rectangle with
-/// the pack's badge name in bold monospace capitals, the same family as the
-/// youth sides' U-21 / U-19 badge. Each pack has its own colour: bronze
-/// SUPPORTER, red ULTRAS, blue COMMENTATOR, green KITMAN, violet COLLECTOR,
-/// teal GAFFER;
-/// no gradient, no glow.
+/// The supporter badge (the Studio's "tag style A"): the pack's badge name
+/// (SUPPORTER, ULTRAS, COMMENTATOR, KITMAN, COLLECTOR, GAFFER) in bold
+/// monospace capitals on a flat silver chip, the same silver as the Y feed's
+/// buttons and the helpful trait chips: an [AppColors.ySilver] face, a 1px
+/// [AppColors.ySilverPressed] rim and dark ink. Every pack wears the same
+/// silver (owner, 2026-12); the name tells them apart. No gradient, no glow.
 
-/// [pack]'s badge fill.
-Color supporterMetal(SupporterPack pack) => switch (pack) {
-  SupporterPack.supporter => AppColors.medalBronze,
-  SupporterPack.themes => AppColors.badgeUltras,
-  SupporterPack.broadcast => AppColors.badgeCommentator,
-  SupporterPack.kits => AppColors.badgeKitman,
-  SupporterPack.cards => AppColors.badgeCollector,
-  SupporterPack.manager => AppColors.badgeGaffer,
-};
+/// Every badge's face.
+const Color supporterSilver = AppColors.ySilver;
 
-/// The ink on [pack]'s badge (4.5:1 or better on each).
-Color supporterInk(SupporterPack pack) => switch (pack) {
-  SupporterPack.supporter => AppColors.onMedalBronze,
-  SupporterPack.themes => AppColors.onBadgeUltras,
-  SupporterPack.broadcast => AppColors.onBadgeCommentator,
-  SupporterPack.kits => AppColors.onBadgeKitman,
-  SupporterPack.cards => AppColors.onBadgeCollector,
-  SupporterPack.manager => AppColors.onBadgeGaffer,
-};
+/// Every badge's 1px rim.
+const Color supporterSilverRim = AppColors.ySilverPressed;
+
+/// The ink on a badge (well over 4.5:1 on [supporterSilver]).
+const Color supporterSilverInk = AppColors.surfaceContainerLowest;
 
 /// [pack]'s badge name in the current language: "Supporter", "Ultras",
 /// "Commentator", "Kitman", "Collector", "Gaffer".
@@ -91,13 +80,16 @@ class SupporterTag extends StatelessWidget {
         horizontal: size * (dense ? 0.6 : 0.72),
         vertical: size * (dense ? 0.2 : 0.36),
       ),
-      color: supporterMetal(pack),
+      decoration: BoxDecoration(
+        color: supporterSilver,
+        border: Border.all(color: supporterSilverRim),
+      ),
       child: Text(
         supporterBadgeName(l, pack).toUpperCase(),
         maxLines: 1,
         softWrap: false,
         style: AppTypography.labelSmall.copyWith(
-          color: supporterInk(pack),
+          color: supporterSilverInk,
           fontWeight: FontWeight.w700,
           fontSize: size,
           height: 1.2,

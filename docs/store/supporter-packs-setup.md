@@ -30,7 +30,7 @@ The kits pack's place on sale goes to a new pack with **its own id**:
 
 | Pack | Product id (both stores) | Type | Price | Badge |
 |---|---|---|---|---|
-| Manager | `com.fnm.fnm.supporter.pack.manager` | Non-consumable | €0.99 | GAFFER (teal) |
+| Manager | `com.fnm.fnm.supporter.pack.manager` | Non-consumable | €0.99 | GAFFER (silver) |
 
 It unlocks the Studio's Manager tab: six outfits for the manager on his
 manager card (suit, suit and scarf, tracksuit, long coat, padded jacket,
@@ -48,10 +48,10 @@ but shows the free look until it returns, as the broadcast styles do.
   *Oblečení, rámečky karty, váš podpis*.
 - Play Console: new one-time product, €0.99. English: "Your manager's look
   on his manager card: six outfits, five card frames and your own
-  signature, drawn or typed, also on the images you share, plus the teal
+  signature, drawn or typed, also on the images you share, plus the silver
   GAFFER badge. Cosmetic only." Czech: "Vzhled vašeho trenéra na trenérské
   kartě: šest oblečení, pět rámečků a váš vlastní podpis, kreslený nebo
-  psaný, i na obrázcích, které sdílíte, k tomu tyrkysový odznak KOUČ. Jen
+  psaný, i na obrázcích, které sdílíte, k tomu stříbrný odznak KOUČ. Jen
   vzhled."
 - The old Legend ticket (`tier3`) stood for every pack, so it now grants
   the manager pack too (`SupporterProducts.packsOf`). Fan and Supporter do
@@ -78,12 +78,12 @@ at all.
 
 | Pack | Product id (both stores) | Type | Price | Badge |
 |---|---|---|---|---|
-| Supporter | `com.fnm.fnm.supporter.pack.supporter` | Non-consumable | €0.99 | SUPPORTER (bronze) |
-| Themes | `com.fnm.fnm.supporter.pack.themes` | Non-consumable | €0.99 | ULTRAS (red) |
-| Broadcast | `com.fnm.fnm.supporter.pack.broadcast` | Non-consumable | €0.99 | COMMENTATOR (blue) |
-| Kits | `com.fnm.fnm.supporter.pack.kits` | Non-consumable | €1.99 | KITMAN (green), retired: not sold |
-| Cards | `com.fnm.fnm.supporter.pack.cards` | Non-consumable | €0.99 | COLLECTOR (violet) |
-| Manager | `com.fnm.fnm.supporter.pack.manager` | Non-consumable | €0.99 | GAFFER (teal) |
+| Supporter | `com.fnm.fnm.supporter.pack.supporter` | Non-consumable | €0.99 | SUPPORTER (silver) |
+| Themes | `com.fnm.fnm.supporter.pack.themes` | Non-consumable | €0.99 | ULTRAS (silver) |
+| Broadcast | `com.fnm.fnm.supporter.pack.broadcast` | Non-consumable | €0.99 | COMMENTATOR (silver) |
+| Kits | `com.fnm.fnm.supporter.pack.kits` | Non-consumable | €1.99 | KITMAN (silver), retired: not sold |
+| Cards | `com.fnm.fnm.supporter.pack.cards` | Non-consumable | €0.99 | COLLECTOR (silver) |
+| Manager | `com.fnm.fnm.supporter.pack.manager` | Non-consumable | €0.99 | GAFFER (silver) |
 
 - The ids follow Unlimited's own (`com.fnm.fnm.premium`). They must match
   exactly, in both stores, or the Studio shows the tickets without prices
@@ -177,29 +177,29 @@ Name (max. 55 characters) and description (max. 200):
 
 **English (en-US, en-GB)**
 
-- Supporter pack: "A thank-you, nothing more: the bronze SUPPORTER badge beside your
+- Supporter pack: "A thank-you, nothing more: the silver SUPPORTER badge beside your
   name and on the images you share. Cosmetic only."
-- Themes pack: "Every nation's colour theme for the whole game, plus the red
+- Themes pack: "Every nation's colour theme for the whole game, plus the silver
   ULTRAS badge. Cosmetic only."
 - Broadcast pack: "Every score bug style and the retro TV filter for the 2D match,
-  plus the blue COMMENTATOR badge. Cosmetic only."
+  plus the silver COMMENTATOR badge. Cosmetic only."
 - Kits pack: "The full kit designer: colours, patterns, collars, the keeper's kit
-  and five saved sets, plus the green KITMAN badge. Cosmetic only."
+  and five saved sets, plus the silver KITMAN badge. Cosmetic only."
 - Cards pack: "Legend cards of your players in every frame, an album and sharing,
-  plus the violet COLLECTOR badge. Cosmetic only."
+  plus the silver COLLECTOR badge. Cosmetic only."
 
 **Czech (cs-CZ)**
 
-- Balíček Podporovatel: "Prostě poděkování: bronzový odznak PODPOROVATEL u vašeho jména a na
+- Balíček Podporovatel: "Prostě poděkování: stříbrný odznak PODPOROVATEL u vašeho jména a na
   obrázcích, které sdílíte. Jen vzhled."
-- Balíček Motivy: "Barevné motivy všech národů pro celou hru a k tomu červený odznak
+- Balíček Motivy: "Barevné motivy všech národů pro celou hru a k tomu stříbrný odznak
   ULTRAS. Jen vzhled."
 - Balíček Přenos: "Všechny styly ukazatele skóre a retro TV filtr pro 2D zápas a k tomu
-  modrý odznak KOMENTÁTOR. Jen vzhled."
+  stříbrný odznak KOMENTÁTOR. Jen vzhled."
 - Balíček Dresy: "Celý návrhář dresů: barvy, vzory, límce, brankářský dres a pět
-  uložených sad, k tomu zelený odznak KUSTOD. Jen vzhled."
+  uložených sad, k tomu stříbrný odznak KUSTOD. Jen vzhled."
 - Balíček Karty: "Karty legend z vašich hráčů ve všech rámečcích, album a sdílení, k
-  tomu fialový odznak SBĚRATEL. Jen vzhled."
+  tomu stříbrný odznak SBĚRATEL. Jen vzhled."
 
 Activate all five. Play's review needs no notes for in-app products; if
 asked, use the App Store text above.
@@ -237,21 +237,26 @@ never runs in the normal suite. To redraw them after the Studio changes:
 
 | Pack | Review screenshot (1290x2796) | Promotional image / icon (1024x1024) | 512 copy |
 |---|---|---|---|
-| Supporter | `supporter_review.png` (Support tab, Supporter ticket owned) | `supporter_promo.png` (silver shield, bronze band) | `supporter_icon_512.png` |
-| Themes | `themes_review.png` (Theme tab, a nation theme applied) | `themes_promo.png` (silver flag, red hoist band) | `themes_icon_512.png` |
-| Broadcast | `broadcast_review.png` (score bug styles, retro filter on) | `broadcast_promo.png` (silver TV, score bug with a blue score block) | `broadcast_icon_512.png` |
-| Cards | `cards_review.png` (a legend card, every frame open) | `cards_promo.png` (silver card fan, violet star) | `cards_icon_512.png` |
-| Manager | `manager_review.png` (manager card with outfit, gold frame, signature) | `manager_promo.png` (silver manager, teal tie) | `manager_icon_512.png` |
+| Supporter | `supporter_review.png` (Support tab, Supporter ticket owned) | `supporter_promo.png` (silver shield with a chevron over FNM / SUPPORTER) | `supporter_icon_512.png` |
+| Themes | `themes_review.png` (Theme tab, a nation theme applied) | `themes_promo.png` (silver three-band flag over FNM / THEMES) | `themes_icon_512.png` |
+| Broadcast | `broadcast_review.png` (score bug styles, retro filter on) | `broadcast_promo.png` (silver TV with a score bug over FNM / BROADCAST) | `broadcast_icon_512.png` |
+| Cards | `cards_review.png` (a legend card, every frame open) | `cards_promo.png` (silver fan of three cards, a star on the front, over FNM / CARDS) | `cards_icon_512.png` |
+| Manager | `manager_review.png` (manager card with outfit, gold frame, signature) | `manager_promo.png` (silver manager in jacket and tie over FNM / MANAGER) | `manager_icon_512.png` |
 
 All are opaque sRGB PNGs (no alpha channel).
 
-The icons are one consistent silver set, in the silver of the Y feed and
-the helpful trait chips: each symbol is a flat silver face (`ySilver`) with
-a darker silver rim (`ySilverPressed`) and dark ink details
-(`surfaceContainerLowest`), on the app's dark surface inside a thin
-muted-silver keyline (`ySilverMuted`). One small part of each symbol is in
-the pack's badge colour so the five tell apart. No gradients, glows or
-text; the symbol keeps about a 20% margin each side and reads at 60 px.
+The icons are one consistent all-silver logo set, drawn by the app's own
+`PackEmblem` widget (`lib/features/studio/pack_emblem.dart`), the same one
+that puts each pack's symbol on its Studio ticket. Each is a lockup on the
+app's dark surface inside a thin muted-silver keyline (`ySilverMuted`): the
+pack's symbol as a flat silver face (`ySilver`) with a darker silver rim and
+shading (`ySilverPressed`) and dark ink details (`surfaceContainerLowest`);
+under it a muted-silver rule broken by "FNM"; then the pack's name
+(SUPPORTER, THEMES, BROADCAST, CARDS, MANAGER) in silver bold JetBrains Mono
+capitals, letter-spaced. Every name is the same size on the same baseline;
+the long ones close their letter spacing to fit. Only silver and dark ink,
+no pack colours, gradients or glows. The lockup keeps about a 14% margin
+each side; the name reads at 120 px and the symbol at 60 px.
 
 Where they go:
 

@@ -541,14 +541,6 @@ void main() {
       home: Scaffold(body: Center(child: child)),
     );
 
-    const colours = {
-      SupporterPack.supporter: AppColors.medalBronze,
-      SupporterPack.themes: AppColors.badgeUltras,
-      SupporterPack.broadcast: AppColors.badgeCommentator,
-      SupporterPack.kits: AppColors.badgeKitman,
-      SupporterPack.cards: AppColors.badgeCollector,
-      SupporterPack.manager: AppColors.badgeGaffer,
-    };
     const names = {
       SupporterPack.supporter: 'SUPPORTER',
       SupporterPack.themes: 'ULTRAS',
@@ -558,7 +550,7 @@ void main() {
       SupporterPack.manager: 'GAFFER',
     };
 
-    testWidgets('one solid colour and name per pack, nothing for none', (
+    testWidgets('flat silver with its name per pack, nothing for none', (
       tester,
     ) async {
       for (final p in SupporterPack.values) {
@@ -566,31 +558,22 @@ void main() {
         final box = tester.widget<Container>(
           find.byKey(SupporterTag.keyFor(p)),
         );
-        expect(box.color, colours[p]);
-        expect(box.decoration, isNull, reason: 'solid, no gradient');
-        expect(find.text(names[p]!), findsOneWidget);
+        final d = box.decoration! as BoxDecoration;
+        expect(d.color, AppColors.ySilver);
+        expect(d.gradient, isNull, reason: 'flat, no gradient');
+        expect(d.border, Border.all(color: AppColors.ySilverPressed));
+        final text = tester.widget<Text>(find.text(names[p]!));
+        expect(text.style!.color, AppColors.surfaceContainerLowest);
       }
       await tester.pumpWidget(host(const SupporterTag(null)));
       expect(find.byType(Text), findsNothing);
     });
 
-    test('six distinct colours', () {
-      expect(colours.values.toSet(), hasLength(6));
-      for (final p in SupporterPack.values) {
-        expect(supporterMetal(p), colours[p]);
-      }
+    test('the ink reads on the silver (4.5:1 or better)', () {
+      final a = supporterSilver.computeLuminance();
+      final b = supporterSilverInk.computeLuminance();
+      expect((a + 0.05) / (b + 0.05), greaterThanOrEqualTo(4.5));
     });
-
-    for (final p in SupporterPack.values) {
-      test('${names[p]}: the ink reads on its colour (4.5:1 or better)', () {
-        final a = supporterMetal(p).computeLuminance();
-        final b = supporterInk(p).computeLuminance();
-        final ratio = (a > b)
-            ? (a + 0.05) / (b + 0.05)
-            : (b + 0.05) / (a + 0.05);
-        expect(ratio, greaterThanOrEqualTo(4.5), reason: p.name);
-      });
-    }
 
     testWidgets('in the hub header, beside the name, whichever badge', (
       tester,
