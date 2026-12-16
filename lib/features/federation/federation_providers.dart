@@ -45,6 +45,7 @@ youthBonusByCycleProvider = FutureProvider.autoDispose.family<Map<int, double>, 
   // not funded; an older cycle reads today's curve whole, so the intake it
   // already produced comes out the same.
   final bonuses = <int, double>{};
+  final academy1 = <int, double>{};
   final academy2 = <int, double>{};
   final hands = <int, double>{};
   final youthByCycle = spendByCycle(invests, Department.youth);
@@ -68,6 +69,7 @@ youthBonusByCycleProvider = FutureProvider.autoDispose.family<Map<int, double>, 
       cycleShare: FederationFinance.legacyCycleEffectShare,
     );
     if (bonus > 0) bonuses[cycle] = bonus;
+    academy1[cycle] = bonus;
     // The same money on the 1.2.1 curve (concave, sized for small budgets),
     // read by intakes from the save's upgrade on (see GrowthEra.bonusFor).
     academy2[cycle] = FederationFinance.youthTalentBonus2(
@@ -163,6 +165,13 @@ youthBonusByCycleProvider = FutureProvider.autoDispose.family<Map<int, double>, 
       cycle++
     ) {
       final others = (hands[cycle] ?? 0) + (standing[cycle] ?? 0);
+      // A day-one strong nation keeps the old youth money exactly (rule 2
+      // is a lift for the small: owner, "strong nations play as before").
+      if (dayOneRank != null && dayOneRank <= GrowthEra.strongRank) {
+        bonuses[GrowthEra.bonusKey(cycle)] = bonuses[cycle] ?? 0;
+        bonuses[GrowthEra.academyKey(cycle)] = academy1[cycle] ?? 0;
+        continue;
+      }
       final cap = GrowthEra.intakeBonusCap(rankAt(cycle - 1));
       final capped = math.min((academy2[cycle] ?? 0) + others, cap);
       bonuses[GrowthEra.bonusKey(cycle)] = capped;

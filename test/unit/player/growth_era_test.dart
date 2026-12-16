@@ -40,10 +40,10 @@ void main() {
   group('rule 1: the intake anchor', () {
     test('lifts a weak nation by a third of the gap to 52', () {
       expect(GrowthEra.anchorScale(43), closeTo(46 / 43, 1e-9));
-      // +1% per Youth building level on top.
+      // +2% per Youth building level on top.
       expect(
         GrowthEra.anchorScale(43, youthLevel: 3),
-        closeTo(46 * 1.03 / 43, 1e-9),
+        closeTo(46 * 1.06 / 43, 1e-9),
       );
     });
 
@@ -56,17 +56,17 @@ void main() {
       // No building to speak of: the day-one anchor only.
       expect(
         GrowthEra.anchorScale(43, youthLevel: 1, current: 60),
-        closeTo(46 * 1.01 / 43, 1e-9),
+        closeTo(46 * 1.02 / 43, 1e-9),
       );
-      // Level 2: up to +2 a cycle over the lifted anchor.
-      final lifted = 46 * 1.02;
+      // Level 2: up to +3 a cycle over the lifted anchor.
+      final lifted = 46 * 1.04;
       expect(
         GrowthEra.anchorScale(43, youthLevel: 2, current: 60),
-        closeTo((lifted + 2) / 43, 1e-9),
+        closeTo((lifted + 3) / 43, 1e-9),
       );
       expect(
         GrowthEra.anchorScale(43, youthLevel: 2, current: 60, cyclesIn: 3),
-        closeTo((lifted + 6) / 43, 1e-9),
+        closeTo((lifted + 9) / 43, 1e-9),
       );
       // A strong side that has not climbed past its day one: unchanged.
       expect(GrowthEra.anchorScale(80, youthLevel: 5, current: 78), 1);
@@ -145,6 +145,17 @@ void main() {
       expect(gained / 40, greaterThan(oldGained / 40 + 0.5));
       // Within the cap: never more than three points.
       expect(gained / 40, lessThanOrEqualTo(3));
+    });
+
+    test('a day-one top-30 nation\'s young player is unchanged', () {
+      const era = GrowthEraData(from: 0, seed: 1000, strongNations: {1});
+      for (var id = 1; id <= 20; id++) {
+        final p = player(id: id, nationId: 1, age: 20, attributes: flat(50));
+        expect(
+          GrowthEra.runFor(era, () => PlayerLifecycle.withCareerDev(p, 30)),
+          GrowthEra.runFor(null, () => PlayerLifecycle.withCareerDev(p, 30)),
+        );
+      }
     });
 
     test('an older player is unchanged', () {
@@ -425,12 +436,12 @@ void main() {
       ),
     }, 0);
     test('by world rank, Naturalisation one lower', () {
-      expect(level(3, Department.youth), 6);
-      expect(level(20, Department.youth), 4);
+      expect(level(3, Department.youth), 4);
+      expect(level(20, Department.youth), 3);
       expect(level(50, Department.youth), 3);
       expect(level(100, Department.youth), 2);
       expect(level(180, Department.youth), 1);
-      expect(level(3, Department.naturalization), 4);
+      expect(level(3, Department.naturalization), 3);
       expect(level(20, Department.naturalization), 3);
       expect(level(180, Department.naturalization), 1);
     });

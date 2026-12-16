@@ -700,16 +700,23 @@ class CareerService {
       await stampYouthHand(comp, career);
     }
     // Its intakes and its players' growth follow the 1.2.1 rules from its
-    // first intake on (see GrowthEra).
-    await comp.markDrawWatched(career.id, 0, GrowthEra.kind);
+    // first intake on (see GrowthEra). Not a career on a custom world: its
+    // database's players are generated and grown exactly as before 1.2.1.
+    if (pack == null) {
+      await comp.markDrawWatched(career.id, 0, GrowthEra.kind);
+    }
     // And its federation's buildings start where its football stands (new
-    // careers only): kept-up money before the first cycle, which decays
-    // like any other when left unfunded.
-    final homeRank = [
-      for (final n
-          in await _ref.read(nationRepositoryProvider).forCareer(career.id))
-        if (n.id == nationId) n.ranking,
-    ].firstOrNull;
+    // default-world careers only): kept-up money before the first cycle,
+    // which decays like any other when left unfunded.
+    final homeRank = pack != null
+        ? null
+        : [
+            for (final n
+                in await _ref
+                    .read(nationRepositoryProvider)
+                    .forCareer(career.id))
+              if (n.id == nationId) n.ranking,
+          ].firstOrNull;
     if (homeRank != null) {
       int start(Department d) => FederationBuildings.startingEuros(homeRank, d);
       await repo.setInvestment(career.id, FederationBuildings.startingCycle, (

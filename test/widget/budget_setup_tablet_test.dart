@@ -52,10 +52,23 @@ Future<SeededSave> _open(
     ],
   );
   // The cycle's sponsor is offered just before the budget; answered here,
-  // so the bar offers the budget itself.
-  await tester.runAsync(
-    () => save.container.read(sponsorServiceProvider).decline(save.careerId),
-  );
+  // so the bar offers the budget itself. The page's effect lines are read
+  // for a federation with nothing kept up yet: no starting buildings (a new
+  // career's by its rank, 1.2.1).
+  await tester.runAsync(() async {
+    await save.container.read(sponsorServiceProvider).decline(save.careerId);
+    await save.container.read(careerRepositoryProvider).setInvestment(
+      save.careerId,
+      FederationBuildings.startingCycle,
+      (
+        youth: 0,
+        commercial: 0,
+        medical: 0,
+        naturalization: 0,
+        boardRelations: 0,
+      ),
+    );
+  });
   await pumpRoute(
     tester,
     save,
@@ -180,7 +193,12 @@ void main() {
   testWidgets('a slider moves its effect on the right', (tester) async {
     await _open(tester, kTabletSize);
     await _set(tester, 0, 8); // eight levels: €8M
-    final line = DepartmentEffect.describe(enL, Department.youth, 8000000);
+    final line = DepartmentEffect.describe(
+      enL,
+      Department.youth,
+      8000000,
+      buildingEuros: 0,
+    );
     expect(tester.widget<Text>(_effect(Department.youth)).data, line);
     // Said once: the slider's own effect line is hidden on a tablet.
     expect(find.text(line), findsOneWidget);
@@ -200,7 +218,12 @@ void main() {
     expect(_slider(tester, 0).label, '€1M');
     expect(
       tester.widget<Text>(_effect(Department.youth)).data,
-      DepartmentEffect.describe(enL, Department.youth, 1000000),
+      DepartmentEffect.describe(
+        enL,
+        Department.youth,
+        1000000,
+        buildingEuros: 0,
+      ),
     );
     await _set(tester, 0, 7);
     expect(find.text(enL.deptLevelCost(7, '€7M')), findsOneWidget);
@@ -242,7 +265,12 @@ void main() {
     expect(_slider(tester, 0).value, 8);
     expect(
       tester.widget<Text>(_effect(Department.youth)).data,
-      DepartmentEffect.describe(enL, Department.youth, 8000000),
+      DepartmentEffect.describe(
+        enL,
+        Department.youth,
+        8000000,
+        buildingEuros: 0,
+      ),
     );
     await tester.pumpWidget(const SizedBox());
   });

@@ -706,9 +706,11 @@ abstract final class PlayerLifecycle {
     final tier = ClubService.tierForOverall(aged.overall);
     final tierWeight0 = (6 - tier) / 5.0; // tier 1 → 1.0 … tier 5 … → 0.2
     // 1.2.1 (a save under [GrowthEra]): a young player grows from playing
-    // even at a small club, so a minnow's kids are worth capping.
+    // even at a small club, so a minnow's kids are worth capping (not a
+    // day-one top-30 nation's: a strong side plays as it always did).
     final tierWeight =
-        GrowthEra.current != null && aged.age <= GrowthEra.youngMaxAge
+        aged.age <= GrowthEra.youngMaxAge &&
+            GrowthEra.youngFloorFor(aged.nationId)
         ? max(GrowthEra.youngTierFloor, tierWeight0)
         : tierWeight0;
     // Game time is a slow burn on top of the age curve, not a second one

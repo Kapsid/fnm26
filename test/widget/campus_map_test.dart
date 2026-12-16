@@ -99,13 +99,14 @@ void main() {
     }
     // Youth kept up at €30M two cycles running on top of the starting
     // buildings a new career gets by its standing (1.2.1), on the
-    // progressive level thresholds: level 6, fading with nothing in yet
+    // progressive level thresholds: level 5 (6 before the
+    // 2026-12-16 retune of the top-10 starting buildings), fading with nothing in yet
     // this cycle.
     expect(
       find.bySemanticsLabel(
         enL.campusBuildingFadingSemantics(
           departmentBuildingName(enL, Department.youth),
-          6,
+          5,
         ),
       ),
       findsOneWidget,
@@ -116,7 +117,7 @@ void main() {
       find.bySemanticsLabel(
         enL.campusBuildingFadingSemantics(
           departmentBuildingName(enL, Department.boardRelations),
-          4,
+          2,
         ),
       ),
       findsOneWidget,
@@ -138,10 +139,12 @@ void main() {
     expect(find.byType(Slider), findsOneWidget);
     final building = tester
         .widget<Text>(
-          find.descendant(
-            of: find.byKey(BuildingDetail.buildingPartKey),
-            matching: find.byType(Text),
-          ).last,
+          find
+              .descendant(
+                of: find.byKey(BuildingDetail.buildingPartKey),
+                matching: find.byType(Text),
+              )
+              .last,
         )
         .data;
     // The starting building plus €52.5M kept up (1.2.1: a third of the
@@ -156,15 +159,18 @@ void main() {
     expect(draft?.alloc.youth, 20 * _m);
     final total = tester
         .widget<Text>(
-          find.descendant(
-            of: find.byKey(BuildingDetail.totalKey),
-            matching: find.byType(Text),
-          ).last,
+          find
+              .descendant(
+                of: find.byKey(BuildingDetail.totalKey),
+                matching: find.byType(Text),
+              )
+              .last,
         )
         .data;
     // The €20M on the new square-root youth curve (1.2.1), plus the
-    // building's part: +8.
-    expect(total, '+8');
+    // building's part: +7 (+8 with the first 1.2.1 build's level-6
+    // starting building).
+    expect(total, '+7');
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });
@@ -254,7 +260,9 @@ void main() {
       expect(r.width, greaterThanOrEqualTo(44), reason: '$d');
     }
     expectNothingCut(tester, 'the campus at 320');
-    await tester.tap(find.byKey(CampusMap.buildingKey(Department.boardRelations)));
+    await tester.tap(
+      find.byKey(CampusMap.buildingKey(Department.boardRelations)),
+    );
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expectNothingCut(tester, 'a building sheet at 320');

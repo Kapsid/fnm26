@@ -830,13 +830,16 @@ class DriftPlayerRepository implements PlayerRepository {
   final Map<int, int> _clubsAbroad = {};
 
   /// [careerId]'s 1.2.1 growth era ([GrowthEra]), once stamped; null for
-  /// no career or one not yet stamped. Only a yes is kept. Sets
-  /// [GrowthEra.active] to it, for reads outside a pool build.
+  /// no career, one not yet stamped, and one on a custom world (a custom
+  /// database is never touched by the 1.2.1 player rules, whatever marker
+  /// it carries). Only a yes is kept. Sets [GrowthEra.active] to it, for
+  /// reads outside a pool build.
   Future<GrowthEraData?> _growthEraFor(int? careerId) async {
     if (careerId == null) return null;
     if (_growthEras[careerId] case final known?) {
       return GrowthEra.active = known;
     }
+    if (await _worldFor(careerId) != null) return GrowthEra.active = null;
     final t = _db.drawsWatched;
     final first = t.cycle.min();
     final from =
@@ -852,7 +855,15 @@ class DriftPlayerRepository implements PlayerRepository {
       _db.careers,
     )..where((c) => c.id.equals(careerId))).getSingleOrNull();
     if (career == null) return null;
-    final era = GrowthEraData(from: from, seed: career.rngSeed);
+    final rows = _nationRows ??= await _db.select(_db.nations).get();
+    final era = GrowthEraData(
+      from: from,
+      seed: career.rngSeed,
+      strongNations: {
+        for (final n in rows)
+          if (n.ranking > 0 && n.ranking <= GrowthEra.strongRank) n.id,
+      },
+    );
     _growthEras[careerId] = era;
     return GrowthEra.active = era;
   }
@@ -870,7 +881,9 @@ class DriftPlayerRepository implements PlayerRepository {
   Future<void> settleClubsFrom(int careerId, int fromAging) async {
     // The 1.2.1 growth rules from the first intake not yet drawn (see
     // [GrowthEra]); a mark already there (a new career's, from 0) stays.
-    if (await _growthEraFor(careerId) == null) {
+    // Never on a custom world: its database stays as its editor made it.
+    if (await _worldFor(careerId) == null &&
+        await _growthEraFor(careerId) == null) {
       await _db
           .into(_db.drawsWatched)
           .insert(

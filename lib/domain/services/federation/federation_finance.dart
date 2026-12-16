@@ -630,12 +630,13 @@ abstract final class FederationBuildings {
   static const int startingCycle = -1;
 
   /// What a new career (1.2.1) finds kept up in [dept]'s building, from its
-  /// nation's world [rank]: a top-10 nation about level 6, 11-30 level 4,
-  /// 31-80 level 3, 81-130 level 2, the rest level 1; Naturalisation one
-  /// level lower. Each sits mid-level, so one unfunded cycle does not drop
-  /// it a level at once.
+  /// nation's world [rank]: a top-10 nation about level 4, 11-80 level 3,
+  /// 81-130 level 2, the rest level 1; Naturalisation one level lower. Each
+  /// sits mid-level, so one unfunded cycle does not drop it a level at once.
+  /// (The first 1.2.1 build gave the top 10 level 6 and 11-30 level 4,
+  /// which made a strong nation stronger than it ever was.)
   static int startingEuros(int rank, Department dept) {
-    const byBand = [62000000, 30000000, 17000000, 8000000, 0];
+    const byBand = [30000000, 17000000, 17000000, 8000000, 0];
     final band = rank <= 10
         ? 0
         : rank <= 30

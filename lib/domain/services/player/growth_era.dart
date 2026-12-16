@@ -13,7 +13,11 @@ import 'package:meta/meta.dart';
 /// so each save gets its own future stars).
 @immutable
 class GrowthEraData {
-  const GrowthEraData({required this.from, required this.seed});
+  const GrowthEraData({
+    required this.from,
+    required this.seed,
+    this.strongNations = const {},
+  });
 
   /// The first intake (aging) year drawn on the new rules. Every earlier
   /// intake keeps the old formula exactly, so no existing newgen changes.
@@ -21,6 +25,11 @@ class GrowthEraData {
 
   /// The save's rng seed.
   final int seed;
+
+  /// The nations ranked in the world's top [GrowthEra.strongRank] on day
+  /// one: the game-time floor (rule 3) is not theirs, so a strong side
+  /// plays as it always did. Not part of equality (it follows the save).
+  final Set<int> strongNations;
 
   @override
   bool operator ==(Object other) =>
@@ -101,8 +110,10 @@ abstract final class GrowthEra {
   /// (owner: "not overpowered").
   static const double liftShare = 1 / 3;
 
-  /// The anchor lift per Youth building level (weak nations only).
-  static const double perYouthLevel = 0.01;
+  /// The anchor lift per Youth building level (weak nations only; was 0.01
+  /// in the first 1.2.1 build: a small nation that keeps investing needs a
+  /// long-term path up).
+  static const double perYouthLevel = 0.02;
 
   /// The Youth building level from which the senior side's current
   /// strength ([currentKey]) may carry the anchor: compounding needs
@@ -110,8 +121,9 @@ abstract final class GrowthEra {
   static const int compoundingLevel = 2;
 
   /// The most the current-strength anchor may stand above the day-one one,
-  /// per cycle since the upgrade (so it cannot run away).
-  static const double risePerCycle = 2;
+  /// per cycle since the upgrade (so it cannot run away; was 2 in the first
+  /// 1.2.1 build).
+  static const double risePerCycle = 3;
 
   /// The factor the intake's day-one anchor is scaled by for a nation whose
   /// top-30 average overall is [dayOne]: the weak-nation lift plus the Youth
@@ -215,6 +227,19 @@ abstract final class GrowthEra {
   /// player aged [youngMaxAge] or under.
   static const double youngTierFloor = 0.5;
   static const int youngMaxAge = 23;
+
+  /// Nations ranked this high or better on day one keep the old game-time
+  /// rule (no [youngTierFloor]) and the old youth money (rule 2): the 1.2.1
+  /// lift is for the small, a strong or mid-table side plays as it always
+  /// did (the first 1.2.1 build lifted Germany from 15th to 2nd).
+  static const int strongRank = 50;
+
+  /// Whether a young player of [nationId] grows on [youngTierFloor] in the
+  /// code running now.
+  static bool youngFloorFor(int nationId) {
+    final era = current;
+    return era != null && !era.strongNations.contains(nationId);
+  }
 }
 
 class _Box {
