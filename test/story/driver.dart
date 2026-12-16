@@ -11,6 +11,7 @@ import 'package:fnm/domain/services/federation/naturalization_scout.dart';
 import 'package:fnm/features/federation/naturalization_providers.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/seed/dormant_seed.dart';
+import 'package:fnm/data/seed/pool_generator.dart';
 import 'package:fnm/data/seed/seed_source.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
@@ -169,6 +170,24 @@ final List<Player> _labIsleOfMan = () {
 /// manager-skill point into youth development. Without it the autopilot
 /// spreads the money evenly, declines every offer and spends no points.
 final bool labEngaged = Platform.environment['LAB_ENGAGED'] == '1';
+
+/// LAB_EXPANDED=1: the seed pool padded with clubs and fringe players as the
+/// app's asset source does (`PoolGenerator.expand`), instead of the 23 base
+/// players per nation the stories were found on.
+final bool labExpandedPool = Platform.environment['LAB_EXPANDED'] == '1';
+final List<Player> _expandedPlayers = () {
+  final raw =
+      jsonDecode(File('assets/data/country_names.json').readAsStringSync())
+          as Map<String, Object?>;
+  final names = <int, ({List<String> first, List<String> sur})>{
+    for (final e in raw.entries)
+      int.parse(e.key): (
+        first: ((e.value! as Map)['first'] as List).cast<String>(),
+        sur: ((e.value! as Map)['sur'] as List).cast<String>(),
+      ),
+  };
+  return PoolGenerator.expand(_players, namesByNation: names);
+}();
 final Map<int, Nation> nationById = {for (final n in storyNations) n.id: n};
 final List<Player> _players =
     (jsonDecode(File('assets/data/players.json').readAsStringSync()) as List)
@@ -221,7 +240,7 @@ ProviderContainer _storyContainer(
       seedSourceProvider.overrideWithValue(
         InMemorySeedSource(
           nationList: storyNations,
-          playerList: _players,
+          playerList: labExpandedPool ? _expandedPlayers : _players,
           // As the app's asset source: the dormant nations are in every
           // database, and only their own campaign's world includes each.
           // Their 23 base players, like every other nation here
@@ -276,6 +295,20 @@ class StoryDriver {
   /// How many friendlies to book per friendlies event (labs set 0 to play a
   /// manager who never arranges any).
   int friendliesPerEvent = 2;
+
+  /// A lab's own budget split, given the free money (overrides the even
+  /// split and LAB_ENGAGED's). Null: as before.
+  FederationInvestment Function(int free)? investPolicy;
+
+  /// A lab's answer to every naturalisation offer and scout report (true:
+  /// take every name). Null: LAB_ENGAGED decides, as before.
+  bool? takeNaturalizations;
+
+  /// A lab's manager-skill focus: every point goes into it. Null: as before.
+  ManagerSkill? skillFocus;
+
+  /// A lab's friendly opponents (overrides England's rivals).
+  List<int>? friendlyRivals;
 
   static Future<StoryDriver> start(
     ProviderContainer c,
@@ -493,14 +526,14 @@ class StoryDriver {
         await repo.setNaturalizationStatus(
           careerId,
           link!.playerId,
-          labEngaged ? 'accepted' : 'declined',
+          (takeNaturalizations ?? labEngaged) ? 'accepted' : 'declined',
         );
       case HubEventKind.naturalizationScout:
         // The scout's report: an engaged manager takes every name on it,
         // anyone else lets them go; closing settles the rest.
         final repo = c.read(careerRepositoryProvider);
         final career = (await repo.byId(careerId))!;
-        if (labEngaged) {
+        if (takeNaturalizations ?? labEngaged) {
           for (final o in await repo.naturalizationOffers(careerId)) {
             if (o.status == NaturalizationScout.statusScouted) {
               await repo.setNaturalizationStatus(
@@ -533,12 +566,12 @@ class StoryDriver {
             .read(grievanceServiceProvider)
             .answer(careerId, g, GrievanceTone.reassure);
       case HubEventKind.managerSkills:
-        if (labEngaged) {
+        if (skillFocus != null || labEngaged) {
           // Every point into youth development, the one skill that lifts
           // the nation's own players.
           while (await c
               .read(managerServiceProvider)
-              .raise(careerId, ManagerSkill.youthDevelopment)) {}
+              .raise(careerId, skillFocus ?? ManagerSkill.youthDevelopment)) {}
         }
         await _watch(skillsPromptKind);
       case HubEventKind.awardsCeremony:
@@ -658,7 +691,9 @@ class StoryDriver {
     // An engaged manager (LAB_ENGAGED) puts everything into the academy, and
     // what it cannot absorb into the naturalisation office.
     final youthAll = cap(Department.youth, free);
-    final FederationInvestment a = labEngaged
+    final a = investPolicy != null
+        ? investPolicy!(free)
+        : labEngaged
         ? (
             youth: youthAll,
             commercial: 0,
@@ -691,10 +726,11 @@ class StoryDriver {
     final plan = (await _read(friendliesPlanProvider(careerId)))!;
     final picks = <DateTime, int>{};
     for (final w in plan.windows.take(friendliesPerEvent)) {
-      var rival = rivalIds[_friendlyCursor++ % rivalIds.length];
+      final rivals = friendlyRivals ?? rivalIds;
+      var rival = rivals[_friendlyCursor++ % rivals.length];
       // A career run for one of the rivals never books itself.
       if (rival == plan.playerNationId) {
-        rival = rivalIds[_friendlyCursor++ % rivalIds.length];
+        rival = rivals[_friendlyCursor++ % rivals.length];
       }
       picks[w] = rival;
     }
