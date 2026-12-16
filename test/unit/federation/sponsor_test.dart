@@ -470,6 +470,17 @@ void main() {
       () async {
         final c = open();
         final id = await newCareer(c);
+        // An old save: no starting buildings (1.2.1, new careers only), so
+        // its commercial income is the sponsor's alone.
+        await c
+            .read(careerRepositoryProvider)
+            .setInvestment(id, FederationBuildings.startingCycle, (
+              youth: 0,
+              commercial: 0,
+              medical: 0,
+              naturalization: 0,
+              boardRelations: 0,
+            ));
         await c
             .read(competitionRepositoryProvider)
             .markDrawWatched(id, 0, budgetSetupKind);

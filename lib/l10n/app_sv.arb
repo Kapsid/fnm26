@@ -5547,6 +5547,8 @@
   "campusExplainer": "Den här cykelns budget gör fortfarande det mesta av jobbet. Byggnaden lägger till lite extra och förfaller om du slutar finansiera den.",
   "campusInvestThisCycle": "Investera den här cykeln",
   "campusFading": "Förfaller, inga pengar den här cykeln",
+  "campusExpectedIntake": "Förväntad nivå på kullen ~{peak}",
+  "campusExpectedIntakeAcademy": "Förväntad nivå på kullen ~{peak} (+{academy} från akademin)",
   "campusEntryTitle": "Förbundets anläggning",
   "campusEntrySub": "Dina byggnader på kartan och vad de tillför",
   "deptEffectPercent": "{value}%",

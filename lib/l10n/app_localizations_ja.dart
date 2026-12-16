@@ -21125,6 +21125,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get campusFading => '今サイクルは資金なし、老朽化中';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return '次の育成世代の予想レベル ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return '次の育成世代の予想レベル ~$peak（アカデミーで+$academy）';
+  }
+
+  @override
   String get campusEntryTitle => '協会キャンパス';
 
   @override

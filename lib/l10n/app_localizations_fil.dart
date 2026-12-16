@@ -21949,6 +21949,16 @@ class AppLocalizationsFil extends AppLocalizations {
   String get campusFading => 'Humihina, walang pera sa cycle na ito';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return 'Inaasahang antas ng batch ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return 'Inaasahang antas ng batch ~$peak (+$academy mula sa akademya)';
+  }
+
+  @override
   String get campusEntryTitle => 'Campus ng federation';
 
   @override

@@ -70,6 +70,8 @@ void main() {
       );
       // A strong side that has not climbed past its day one: unchanged.
       expect(GrowthEra.anchorScale(80, youthLevel: 5, current: 78), 1);
+      // A mid-table side that climbed: no compounding either.
+      expect(GrowthEra.anchorScale(60, youthLevel: 5, current: 66), 1);
     });
 
     test(
@@ -90,19 +92,20 @@ void main() {
         expect(newWeak.map((p) => p.id), oldWeak.map((p) => p.id));
         expect(mean(newWeak), greaterThan(mean(oldWeak)));
         // A strong nation: no anchor lift. Only its stars differ (rule 5), so
-      // over many intakes its level is the same.
-      var oldSum = 0.0;
-      var newSum = 0.0;
-      for (var y = 0; y < 40; y++) {
-        List<Player> at(GrowthEraData? era) => GrowthEra.runFor(
-          era,
-          () => PlayerLifecycle.youthPoolAt(strong, 8, y),
-        ).where((p) => p.age == PlayerLifecycle.intakeAge).toList();
-        oldSum += mean(at(null));
-        newSum += mean(at(era0));
-      }
-      expect((newSum - oldSum) / 40, closeTo(0, 0.5));
-    });
+        // over many intakes its level is the same.
+        var oldSum = 0.0;
+        var newSum = 0.0;
+        for (var y = 0; y < 40; y++) {
+          List<Player> at(GrowthEraData? era) => GrowthEra.runFor(
+            era,
+            () => PlayerLifecycle.youthPoolAt(strong, 8, y),
+          ).where((p) => p.age == PlayerLifecycle.intakeAge).toList();
+          oldSum += mean(at(null));
+          newSum += mean(at(era0));
+        }
+        expect((newSum - oldSum) / 40, closeTo(0, 0.5));
+      },
+    );
 
     test('a small nation may be lifted further', () {
       expect(GrowthEra.intakeBonusCap(150), 0.14);
@@ -293,6 +296,22 @@ void main() {
     });
   });
 
+  test('a new career salts its day-one (backfilled) newgens too', () {
+    final backfilled = [
+      for (final p in PlayerLifecycle.youthPoolAt(side(45, 45), 45, 0))
+        if (PlayerLifecycle.isNewgenId(p.id) &&
+            PlayerLifecycle.intakeYearOf(p.id) < 0)
+          p.id,
+    ];
+    expect(backfilled, isNotEmpty);
+    final changed = backfilled.where(
+      (id) =>
+          GrowthEra.runFor(era0, () => PlayerLifecycle.basePotential(id)) !=
+          GrowthEra.runFor(null, () => PlayerLifecycle.basePotential(id)),
+    );
+    expect(changed, isNotEmpty);
+  });
+
   test('an old save keeps its newgens on upgrade; the next intake is new', () {
     final seeded = side(45, 45);
     // Year 9 of an old save; upgraded now, so intakes from year 10 are new.
@@ -331,5 +350,134 @@ void main() {
       }
     }
     expect(newIntakeStronger, greaterThan(0));
+  });
+
+  group('rule 2: youth money', () {
+    test('concave: a small budget buys a real lift', () {
+      const m = 1000000;
+      expect(FederationFinance.youthTalentBonus2(10 * m), closeTo(0.09, 1e-9));
+      expect(FederationFinance.youthTalentBonus2(40 * m), 0.18);
+      expect(FederationFinance.youthTalentBonus2(80 * m), 0.18);
+      expect(
+        FederationFinance.youthTalentBonus2(10 * m),
+        greaterThan(FederationFinance.youthTalentBonus(10 * m)),
+      );
+    });
+
+    test('an intake from before the upgrade reads the old split', () {
+      const m = 1000000;
+      // 0.82 x the old curve plus 0.18 of the building's ceiling part.
+      expect(
+        FederationFinance.youthTalentBonus(
+          20 * m,
+          buildingEuros: 0,
+          cycleShare: FederationFinance.legacyCycleEffectShare,
+        ),
+        closeTo(0.82 * 0.09, 1e-9),
+      );
+    });
+  });
+
+  group('rule 6: the building weighs more', () {
+    test('a third of the effect is the building', () {
+      expect(FederationFinance.cycleEffectShare, 0.67);
+      expect(FederationFinance.buildingEffectShare, closeTo(0.33, 1e-9));
+      expect(FederationFinance.legacyCycleEffectShare, 0.82);
+    });
+  });
+
+  group('rule 7: progressive building levels', () {
+    const m = 1000000;
+    test('levels start at the progressive floors', () {
+      final floors = [5, 13, 25, 40, 58, 78, 100, 124, 150];
+      expect(FederationBuildings.levelFor(0), 1);
+      expect(FederationBuildings.levelFor(5 * m - 1), 1);
+      for (var i = 0; i < floors.length; i++) {
+        expect(FederationBuildings.levelFor(floors[i] * m), i + 2);
+        expect(FederationBuildings.levelFor(floors[i] * m - 1), i + 1);
+      }
+      expect(FederationBuildings.levelFor(400 * m), 10);
+    });
+
+    test('progress runs through the level\'s own span', () {
+      expect(FederationBuildings.progressFor(0), 0);
+      expect(FederationBuildings.progressFor(9 * m), closeTo(0.5, 1e-9));
+      expect(FederationBuildings.eurosIntoLevel(9 * m), 4 * m);
+      expect(FederationBuildings.spanOf(2), 8 * m);
+      expect(FederationBuildings.progressFor(150 * m), 1);
+      expect(FederationBuildings.spanOf(10), 0);
+    });
+
+    test('the effect stays linear in the euros', () {
+      expect(
+        FederationFinance.buildingFraction(Department.youth, 80 * m),
+        closeTo(0.5, 1e-9),
+      );
+    });
+  });
+
+  group('rule 8: starting buildings by strength', () {
+    const m = 1000000;
+    int level(int rank, Department d) => FederationBuildings.levelBefore({
+      FederationBuildings.startingCycle: FederationBuildings.startingEuros(
+        rank,
+        d,
+      ),
+    }, 0);
+    test('by world rank, Naturalisation one lower', () {
+      expect(level(3, Department.youth), 6);
+      expect(level(20, Department.youth), 4);
+      expect(level(50, Department.youth), 3);
+      expect(level(100, Department.youth), 2);
+      expect(level(180, Department.youth), 1);
+      expect(level(3, Department.naturalization), 4);
+      expect(level(20, Department.naturalization), 3);
+      expect(level(180, Department.naturalization), 1);
+    });
+
+    test('they decay when left unfunded', () {
+      final spend = {FederationBuildings.startingCycle: 62 * m};
+      expect(FederationBuildings.buildingEurosBefore(spend, 0), 62 * m);
+      expect(
+        FederationBuildings.buildingEurosBefore(spend, 1),
+        (62 * m * 0.75).round(),
+      );
+      expect(FederationBuildings.levelBefore(spend, 4), lessThan(6));
+    });
+
+    test('a save without them reads exactly as before', () {
+      final spend = {0: 10 * m, 1: 20 * m};
+      expect(FederationBuildings.buildingEurosBefore(spend, 0), 0);
+      expect(FederationBuildings.maintainedEuros(spend, 1), 27500000);
+    });
+  });
+
+  group('rule 9: the expected intake level', () {
+    test('a weak nation\'s academy shows in its expected level', () {
+      final weak = side(7, 45);
+      const cycle = 1;
+      final none = GrowthEra.runFor(
+        era0,
+        () => PlayerLifecycle.expectedIntakePeak(weak, 7, 4),
+      );
+      final funded = GrowthEra.runFor(
+        era0,
+        () => PlayerLifecycle.expectedIntakePeak(
+          weak,
+          7,
+          4,
+          youthBonusByCycle: {
+            GrowthEra.bonusKey(cycle): 0.12,
+            GrowthEra.academyKey(cycle): 0.12,
+            GrowthEra.levelKey(cycle): 4,
+          },
+        ),
+      );
+      expect(none.academy, 0);
+      expect(none.peak, greaterThan(0));
+      expect(funded.peak, greaterThan(none.peak));
+      expect(funded.academy, greaterThan(0));
+      expect(funded.peak - funded.academy, closeTo(none.peak, 1));
+    });
   });
 }

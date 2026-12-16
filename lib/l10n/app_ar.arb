@@ -5547,6 +5547,8 @@
   "campusExplainer": "ما زالت ميزانية هذه الدورة تقوم بمعظم العمل. يضيف المبنى القليل فوقها، ويتراجع إذا توقفت عن تمويله.",
   "campusInvestThisCycle": "الاستثمار في هذه الدورة",
   "campusFading": "يتراجع بلا أموال في هذه الدورة",
+  "campusExpectedIntake": "المستوى المتوقع للدفعة ~{peak}",
+  "campusExpectedIntakeAcademy": "المستوى المتوقع للدفعة ~{peak} (+{academy} من الأكاديمية)",
   "campusEntryTitle": "مجمع الاتحاد",
   "campusEntrySub": "مبانيك على الخريطة وما تضيفه",
   "deptEffectPercent": "{value}%",

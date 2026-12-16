@@ -113,7 +113,14 @@ import '../../helpers/test_database.dart';
 /// the runners-up of the league below over two legs in the March after the
 /// league phase, so more senior matches are played and the ladder moves on
 /// them. Before it, both were 103374_2d4c615951be9072.
-const String kSeniorCycleFingerprint = '104910_1dd0659414330eb9';
+///
+/// Both re-pinned again on 2026-12-16 for the 1.2.1 minnow growth tuning
+/// (`GrowthEra`): a new career starts with buildings by its world rank, its
+/// newgens' hidden ceilings carry the save's seed, a weak nation's intakes
+/// are anchored higher and young players grow from game time at any club,
+/// so the squads, and every result after them, move. Before it, both were
+/// 104910_1dd0659414330eb9.
+const String kSeniorCycleFingerprint = '104890_1ffa14a155e09345';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -129,7 +136,7 @@ const String kSeniorCycleFingerprint = '104910_1dd0659414330eb9';
 /// man and below, who start no senior match and sit on no senior bench
 /// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '104910_1dd0659414330eb9';
+    '104890_1ffa14a155e09345';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each

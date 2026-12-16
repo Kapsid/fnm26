@@ -5547,6 +5547,8 @@
   "campusExplainer": "Väčšinu práce naďalej odvádza rozpočet tohto cyklu. Budova pridá niečo navyše a chátra, ak ju prestanete financovať.",
   "campusInvestThisCycle": "Investícia v tomto cykle",
   "campusFading": "Chátra, v tomto cykle bez peňazí",
+  "campusExpectedIntake": "Očakávaná úroveň ročníka ~{peak}",
+  "campusExpectedIntakeAcademy": "Očakávaná úroveň ročníka ~{peak} (+{academy} vďaka akadémii)",
   "campusEntryTitle": "Areál zväzu",
   "campusEntrySub": "Vaše budovy na mape a čo prinášajú",
   "deptEffectPercent": "{value} %",

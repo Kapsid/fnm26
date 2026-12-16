@@ -5547,6 +5547,8 @@
   "campusExplainer": "Budżet tego cyklu nadal robi większość pracy. Budynek dokłada trochę od siebie i podupada, gdy przestajesz go finansować.",
   "campusInvestThisCycle": "Inwestuj w tym cyklu",
   "campusFading": "Podupada, bez pieniędzy w tym cyklu",
+  "campusExpectedIntake": "Oczekiwany poziom naboru ~{peak}",
+  "campusExpectedIntakeAcademy": "Oczekiwany poziom naboru ~{peak} (+{academy} dzięki akademii)",
   "campusEntryTitle": "Ośrodek federacji",
   "campusEntrySub": "Twoje budynki na mapie i co dają",
   "deptEffectPercent": "{value}%",

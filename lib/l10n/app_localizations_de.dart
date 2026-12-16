@@ -22075,6 +22075,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get campusFading => 'Verfällt ohne Geld in diesem Zyklus';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return 'Erwartetes Niveau des Jahrgangs ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return 'Erwartetes Niveau des Jahrgangs ~$peak (+$academy durch die Akademie)';
+  }
+
+  @override
   String get campusEntryTitle => 'Verbandsgelände';
 
   @override

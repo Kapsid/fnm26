@@ -14,6 +14,7 @@ import 'package:fnm/domain/services/federation/federation_finance.dart';
 import 'package:fnm/features/federation/budget_setup_screen.dart';
 import 'package:fnm/features/federation/campus/campus_map.dart';
 import 'package:fnm/features/federation/department_effect.dart';
+import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/federation/investment_editor.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -87,6 +88,7 @@ class BuildingDetail extends ConsumerWidget {
   static const Key totalKey = Key('campus.detail.total');
   static const Key setBudgetKey = Key('campus.detail.setBudget');
   static const Key lockedKey = Key('campus.detail.locked');
+  static const Key expectedIntakeKey = Key('campus.detail.expectedIntake');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -150,6 +152,19 @@ class BuildingDetail extends ConsumerWidget {
             style: AppTypography.labelSmall.copyWith(color: AppColors.warning),
           ),
         ],
+        // The Youth Academy: what the next intake is expected to become.
+        if (d == Department.youth)
+          if (ref.watch(expectedIntakeProvider(careerId)).valueOrNull
+              case final e?) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              e.academy > 0
+                  ? l.campusExpectedIntakeAcademy(e.peak, e.academy)
+                  : l.campusExpectedIntake(e.peak),
+              key: expectedIntakeKey,
+              style: AppTypography.bodyMedium,
+            ),
+          ],
         const SizedBox(height: AppSpacing.md),
         // Progress to the next level.
         Row(
@@ -164,7 +179,7 @@ class BuildingDetail extends ConsumerWidget {
             if (!b.maxed)
               Text(
                 '${formatEuros(b.eurosIntoLevel)} / '
-                '${formatEuros(FederationBuildings.eurosPerLevel)}',
+                '${formatEuros(b.eurosForLevel)}',
                 style: AppTypography.labelSmall,
               ),
           ],

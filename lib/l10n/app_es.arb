@@ -5547,6 +5547,8 @@
   "campusExplainer": "El presupuesto de este ciclo sigue haciendo casi todo el trabajo. El edificio suma un poco más y decae si dejas de financiarlo.",
   "campusInvestThisCycle": "Invertir este ciclo",
   "campusFading": "En declive, sin dinero este ciclo",
+  "campusExpectedIntake": "Nivel esperado de la cantera ~{peak}",
+  "campusExpectedIntakeAcademy": "Nivel esperado de la cantera ~{peak} (+{academy} por la academia)",
   "campusEntryTitle": "Complejo de la federación",
   "campusEntrySub": "Tus edificios en el mapa y lo que aportan",
   "deptEffectPercent": "{value}%",

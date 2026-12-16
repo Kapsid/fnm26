@@ -5547,6 +5547,8 @@
   "campusExplainer": "Буџет овог циклуса и даље обавља већину посла. Зграда додаје мало преко тога и пропада ако престанеш да је финансираш.",
   "campusInvestThisCycle": "Уложи овај циклус",
   "campusFading": "Пропада, без новца овај циклус",
+  "campusExpectedIntake": "Očekivani nivo generacije ~{peak}",
+  "campusExpectedIntakeAcademy": "Očekivani nivo generacije ~{peak} (+{academy} od akademije)",
   "campusEntryTitle": "Комплекс савеза",
   "campusEntrySub": "Твоје зграде на мапи и шта доносе",
   "deptEffectPercent": "{value}%",

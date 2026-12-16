@@ -49,17 +49,23 @@ youthBonusByCycleProvider = FutureProvider.autoDispose.family<Map<int, double>, 
   final hands = <int, double>{};
   final youthByCycle = spendByCycle(invests, Department.youth);
   final cycles = {
-    ...invests.keys,
+    // Not a new career's starting buildings (FederationBuildings.startingCycle),
+    // which are no cycle's spend.
+    for (final c in invests.keys)
+      if (c >= 0) c,
     if (career != null)
       for (var c = 0; c <= career.cyclePointer; c++) c,
   };
   for (final cycle in cycles) {
     final split = await isBuildingSplit(comp, careerId, cycle);
+    // The old map value is what every intake drawn before the save's 1.2.1
+    // upgrade reads: on the old split, so no newgen already born changes.
     final bonus = FederationFinance.youthTalentBonus(
       youthByCycle[cycle] ?? 0,
       buildingEuros: split
           ? FederationBuildings.buildingEurosBefore(youthByCycle, cycle)
           : null,
+      cycleShare: FederationFinance.legacyCycleEffectShare,
     );
     if (bonus > 0) bonuses[cycle] = bonus;
     // The same money on the 1.2.1 curve (concave, sized for small budgets),
@@ -156,12 +162,12 @@ youthBonusByCycleProvider = FutureProvider.autoDispose.family<Map<int, double>, 
       cycle <= career.cyclePointer;
       cycle++
     ) {
-      final total =
-          (academy2[cycle] ?? 0) + (hands[cycle] ?? 0) + (standing[cycle] ?? 0);
-      bonuses[GrowthEra.bonusKey(cycle)] = math.min(
-        total,
-        GrowthEra.intakeBonusCap(rankAt(cycle - 1)),
-      );
+      final others = (hands[cycle] ?? 0) + (standing[cycle] ?? 0);
+      final cap = GrowthEra.intakeBonusCap(rankAt(cycle - 1));
+      final capped = math.min((academy2[cycle] ?? 0) + others, cap);
+      bonuses[GrowthEra.bonusKey(cycle)] = capped;
+      // What the academy adds under the cap (for the expected-intake line).
+      bonuses[GrowthEra.academyKey(cycle)] = capped - math.min(others, cap);
       bonuses[GrowthEra.levelKey(cycle)] = FederationBuildings.levelBefore(
         youthByCycle,
         cycle,
@@ -257,3 +263,45 @@ careerDevBonusProvider = FutureProvider.autoDispose.family<Map<int, int>, int>(
   (ref, careerId) =>
       ref.watch(competitionRepositoryProvider).careerStartsByPlayer(careerId),
 );
+
+/// The expected level of the next intake (1.2.1): the expected peak overall
+/// of an average boy of the next intake the save has not yet drawn, and what
+/// the Youth Academy adds to it (see [PlayerLifecycle.expectedIntakePeak]).
+/// An intake of a cycle not yet open reads this cycle's academy as it
+/// stands. Null for no career, or a save not on the 1.2.1 rules.
+final AutoDisposeFutureProviderFamily<({int peak, int academy})?, int>
+expectedIntakeProvider = FutureProvider.autoDispose
+    .family<({int peak, int academy})?, int>((ref, careerId) async {
+      final career = await ref.watch(careerRepositoryProvider).byId(careerId);
+      if (career == null) return null;
+      final players = ref.watch(playerRepositoryProvider);
+      final era = await players.growthEraOf(careerId);
+      if (era == null) return null;
+      final seeded = await players.seededOf(careerId, career.nationId);
+      final bonuses = await ref.watch(
+        youthBonusByCycleProvider(careerId).future,
+      );
+      final year = CareerService.agingYears(career) + 1;
+      final cycle = PlayerLifecycle.cycleOfIntake(year);
+      final now = career.cyclePointer;
+      final inputs = {
+        ...bonuses,
+        if (cycle != now)
+          for (final key in [
+            GrowthEra.bonusKey,
+            GrowthEra.academyKey,
+            GrowthEra.levelKey,
+            GrowthEra.currentKey,
+          ])
+            if (bonuses[key(now)] case final v?) key(cycle): v,
+      };
+      return GrowthEra.runFor(
+        era,
+        () => PlayerLifecycle.expectedIntakePeak(
+          seeded,
+          career.nationId,
+          year,
+          youthBonusByCycle: inputs,
+        ),
+      );
+    });

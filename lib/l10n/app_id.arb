@@ -5547,6 +5547,8 @@
   "campusExplainer": "Anggaran siklus ini tetap melakukan sebagian besar kerja. Gedung menambah sedikit di atasnya dan memburuk bila Anda berhenti mendanainya.",
   "campusInvestThisCycle": "Investasi siklus ini",
   "campusFading": "Memburuk, tanpa dana siklus ini",
+  "campusExpectedIntake": "Perkiraan level angkatan ~{peak}",
+  "campusExpectedIntakeAcademy": "Perkiraan level angkatan ~{peak} (+{academy} dari akademi)",
   "campusEntryTitle": "Kompleks federasi",
   "campusEntrySub": "Gedung Anda di peta dan apa yang ditambahkannya",
   "deptEffectPercent": "{value}%",

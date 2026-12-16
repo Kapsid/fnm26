@@ -5547,6 +5547,8 @@
   "campusExplainer": "効果の大半は今サイクルの予算によるものです。施設は少し上乗せし、資金を止めると老朽化していきます。",
   "campusInvestThisCycle": "今サイクルの投資",
   "campusFading": "今サイクルは資金なし、老朽化中",
+  "campusExpectedIntake": "次の育成世代の予想レベル ~{peak}",
+  "campusExpectedIntakeAcademy": "次の育成世代の予想レベル ~{peak}（アカデミーで+{academy}）",
   "campusEntryTitle": "協会キャンパス",
   "campusEntrySub": "地図上の施設と、その効果",
   "deptEffectPercent": "{value}%",

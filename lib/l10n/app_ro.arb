@@ -5547,6 +5547,8 @@
   "campusExplainer": "Bugetul acestui ciclu face în continuare cea mai mare parte a muncii. Clădirea adaugă puțin în plus și se degradează dacă nu o mai finanțați.",
   "campusInvestThisCycle": "Investiți în acest ciclu",
   "campusFading": "Se degradează, fără bani în acest ciclu",
+  "campusExpectedIntake": "Nivelul așteptat al generației ~{peak}",
+  "campusExpectedIntakeAcademy": "Nivelul așteptat al generației ~{peak} (+{academy} de la academie)",
   "campusEntryTitle": "Complexul federației",
   "campusEntrySub": "Clădirile dvs. pe hartă și ce aduc",
   "deptEffectPercent": "{value}%",

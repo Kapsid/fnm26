@@ -5547,6 +5547,8 @@
   "campusExplainer": "Denne cyklus' budget gør stadig det meste af arbejdet. Bygningen lægger lidt ekstra oveni og forfalder, hvis du holder op med at finansiere den.",
   "campusInvestThisCycle": "Invester denne cyklus",
   "campusFading": "Forfalder uden penge denne cyklus",
+  "campusExpectedIntake": "Forventet niveau for årgangen ~{peak}",
+  "campusExpectedIntakeAcademy": "Forventet niveau for årgangen ~{peak} (+{academy} fra akademiet)",
   "campusEntryTitle": "Forbundets anlæg",
   "campusEntrySub": "Dine bygninger på kortet og hvad de giver",
   "deptEffectPercent": "{value} %",

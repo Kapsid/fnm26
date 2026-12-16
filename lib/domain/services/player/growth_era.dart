@@ -132,7 +132,12 @@ abstract final class GrowthEra {
       anchor += liftShare * (floorOverall - dayOne);
       anchor *= 1 + perYouthLevel * youthLevel;
     }
-    if (current != null && youthLevel >= compoundingLevel) {
+    // Compounding is for a nation that started weak only: a mid-table or
+    // strong side is never carried above today's intake (owner: "must not
+    // make strong nations stronger").
+    if (dayOne < floorOverall &&
+        current != null &&
+        youthLevel >= compoundingLevel) {
       final cap = anchor + risePerCycle * math.max(1, cyclesIn);
       anchor = math.max(anchor, math.min(current, cap));
     }
@@ -147,6 +152,11 @@ abstract final class GrowthEra {
   static const int _bonusBase = 2000000;
   static const int _levelBase = 3000000;
   static const int _currentBase = 4000000;
+  static const int _academyBase = 5000000;
+
+  /// The academy's own part (money and building) of [bonusKey], for the
+  /// expected-intake line (see `PlayerLifecycle.expectedIntakePeak`).
+  static int academyKey(int cycle) => _academyBase + cycle;
 
   /// The cycle's intake bonus on the 1.2.1 rules (rule 2).
   static int bonusKey(int cycle) => _bonusBase + cycle;

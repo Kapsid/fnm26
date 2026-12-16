@@ -205,6 +205,10 @@ abstract interface class PlayerRepository {
   /// [settleClubsFrom], or on creation).
   Future<GrowthEraData?> growthEraOf(int careerId);
 
+  /// [nationId]'s seeded (day-one) players in [careerId]'s world: what its
+  /// intakes are anchored to (see `PlayerLifecycle.expectedIntakePeak`).
+  Future<List<Player>> seededOf(int? careerId, int nationId);
+
   /// The international retirements (and comebacks) [careerId] has seen, by
   /// player id. [byNation] already leaves out whoever is retired at the year
   /// it is asked for; this is for the screens that SAY so (the player page)

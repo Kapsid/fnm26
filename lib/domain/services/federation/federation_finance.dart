@@ -312,7 +312,15 @@ abstract final class FederationFinance {
   /// [FederationBuildings.splitKind]): today's curve whole, as it always
   /// read. Otherwise the cycle's spend buys [cycleEffectShare] of that curve
   /// and the building adds up to [buildingEffectShare] of the ceiling.
-  static double youthTalentBonus(int invested, {int? buildingEuros}) {
+  ///
+  /// [cycleShare] is the share of the split in force for that cycle's
+  /// intake: [legacyCycleEffectShare] for an intake drawn before the save's
+  /// 1.2.1 upgrade (so a newgen already born never changes).
+  static double youthTalentBonus(
+    int invested, {
+    int? buildingEuros,
+    double cycleShare = cycleEffectShare,
+  }) {
     final curve = min(
       youthMaxBonus,
       invested / maxInvestPerDepartment * youthMaxBonus,
@@ -320,7 +328,8 @@ abstract final class FederationFinance {
     if (buildingEuros == null) return curve;
     return min(
       youthMaxBonus,
-      cycleEffectShare * curve + youthBuildingBonus(buildingEuros),
+      cycleShare * curve +
+          youthBuildingBonus(buildingEuros, buildingShare: 1 - cycleShare),
     );
   }
 
@@ -344,8 +353,11 @@ abstract final class FederationFinance {
   static const double youthMaxBonus = 0.18;
 
   /// The Youth Academy building's part of [youthTalentBonus].
-  static double youthBuildingBonus(int buildingEuros) =>
-      buildingEffectShare *
+  static double youthBuildingBonus(
+    int buildingEuros, {
+    double buildingShare = buildingEffectShare,
+  }) =>
+      buildingShare *
       youthMaxBonus *
       buildingFraction(Department.youth, buildingEuros);
 
@@ -505,6 +517,10 @@ abstract final class FederationFinance {
   /// The share of a department's full effect this cycle's spend can buy.
   static const double cycleEffectShare = 0.67;
 
+  /// [cycleEffectShare] before 1.2.1: what the intakes drawn before a save's
+  /// upgrade read, so the newgens they produced stay exactly as they were.
+  static const double legacyCycleEffectShare = 0.82;
+
   /// The share its building can add on top, once full. With
   /// [cycleEffectShare], exactly 1: the ceiling stays today's.
   static const double buildingEffectShare = 1 - cycleEffectShare;
@@ -542,10 +558,31 @@ abstract final class FederationFinance {
 /// chance and candidate quality (see
 /// [FederationFinance.naturalizationCycleChance]).
 abstract final class FederationBuildings {
-  /// Euros of *maintained* investment that separate one building level from the
-  /// next — reached in a couple of well-funded cycles, so infrastructure grows
-  /// at a satisfying pace.
-  static const int eurosPerLevel = 15000000;
+  /// The *maintained* euros at which each level from 2 to [maxLevel] starts
+  /// (1.2.1: progressive, was a flat €15M a level). Display and the
+  /// level-stepped extras only: the departments' building parts stay linear
+  /// in the euros (see [FederationFinance.buildingFraction]). The first
+  /// steps come cheap, so a small federation sees its building move; level
+  /// 10 needs about what €40M a cycle keeps up (€160M).
+  static const List<int> levelFloors = [
+    5000000,
+    13000000,
+    25000000,
+    40000000,
+    58000000,
+    78000000,
+    100000000,
+    124000000,
+    150000000,
+  ];
+
+  /// The maintained euros at which [level] starts (0 for level 1).
+  static int floorOf(int level) =>
+      level <= 1 ? 0 : levelFloors[(level - 2).clamp(0, maxLevel - 2)];
+
+  /// The euros between [level] and the next one (0 at [maxLevel]).
+  static int spanOf(int level) =>
+      level >= maxLevel ? 0 : floorOf(level + 1) - floorOf(level);
 
   /// How much of a building's standing carries into the next cycle. Below 1 it
   /// decays, so a department left unfunded slides back down its levels rather
@@ -559,12 +596,16 @@ abstract final class FederationBuildings {
   /// per-cycle [carryOver] decay to each past cycle's spend, given [spendByCycle]
   /// (cycle → euros) up to and including [currentCycle]. Recent, sustained
   /// funding dominates; old one-off splurges fade.
+  ///
+  /// A new career's starting buildings (see [startingEuros]) sit in cycle
+  /// [startingCycle], before the first; no other cycle is ever negative.
   static int maintainedEuros(
     Map<int, int> spendByCycle,
     int currentCycle,
   ) {
     var effective = 0.0;
-    for (var c = 0; c <= currentCycle; c++) {
+    final first = spendByCycle.containsKey(startingCycle) ? startingCycle : 0;
+    for (var c = first; c <= currentCycle; c++) {
       effective = effective * carryOver + (spendByCycle[c] ?? 0);
     }
     return effective.round();
@@ -581,7 +622,32 @@ abstract final class FederationBuildings {
   /// [cycle]'s own (0 for the opening cycle). What the departments' building
   /// parts read (see [FederationFinance.buildingFraction]).
   static int buildingEurosBefore(Map<int, int> spendByCycle, int cycle) =>
-      cycle <= 0 ? 0 : maintainedEuros(spendByCycle, cycle - 1);
+      cycle < 0 ? 0 : maintainedEuros(spendByCycle, cycle - 1);
+
+  /// The cycle a new career's starting buildings are stored under (1.2.1):
+  /// the one before the first, so they count as money kept up going into it
+  /// and then decay like any other when left unfunded.
+  static const int startingCycle = -1;
+
+  /// What a new career (1.2.1) finds kept up in [dept]'s building, from its
+  /// nation's world [rank]: a top-10 nation about level 6, 11-30 level 4,
+  /// 31-80 level 3, 81-130 level 2, the rest level 1; Naturalisation one
+  /// level lower. Each sits mid-level, so one unfunded cycle does not drop
+  /// it a level at once.
+  static int startingEuros(int rank, Department dept) {
+    const byBand = [62000000, 30000000, 17000000, 8000000, 0];
+    final band = rank <= 10
+        ? 0
+        : rank <= 30
+        ? 1
+        : rank <= 80
+        ? 2
+        : rank <= 130
+        ? 3
+        : 4;
+    final b = dept == Department.naturalization ? min(4, band + 1) : band;
+    return byBand[b];
+  }
 
   /// The watched-draw kind marking a cycle whose departments split their
   /// effect between the cycle's budget and the building (see
@@ -593,15 +659,24 @@ abstract final class FederationBuildings {
   static const String splitKind = 'buildingSplit';
 
   /// The building level for [cumulativeEuros] poured into a department over the
-  /// save so far — level 1 from the first euro, one level per [eurosPerLevel].
+  /// save so far — level 1 from the first euro, then up the [levelFloors].
   static int levelFor(int cumulativeEuros) {
-    final level = 1 + cumulativeEuros ~/ eurosPerLevel;
-    return level > maxLevel ? maxLevel : level;
+    var level = 1;
+    for (final f in levelFloors) {
+      if (cumulativeEuros < f) break;
+      level++;
+    }
+    return level;
   }
+
+  /// The euros [cumulativeEuros] stands above its level's floor.
+  static int eurosIntoLevel(int cumulativeEuros) =>
+      max(0, cumulativeEuros - floorOf(levelFor(cumulativeEuros)));
 
   /// How far (0–1) the building is toward its next level; 1.0 once maxed.
   static double progressFor(int cumulativeEuros) {
-    if (levelFor(cumulativeEuros) >= maxLevel) return 1;
-    return (cumulativeEuros % eurosPerLevel) / eurosPerLevel;
+    final level = levelFor(cumulativeEuros);
+    if (level >= maxLevel) return 1;
+    return eurosIntoLevel(cumulativeEuros) / spanOf(level);
   }
 }

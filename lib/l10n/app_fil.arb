@@ -5547,6 +5547,8 @@
   "campusExplainer": "Ang badyet ng cycle na ito pa rin ang gumagawa ng karamihan ng trabaho. May kaunting dagdag ang gusali at humihina ito kapag hininto mo ang pagpopondo.",
   "campusInvestThisCycle": "Mamuhunan sa cycle na ito",
   "campusFading": "Humihina, walang pera sa cycle na ito",
+  "campusExpectedIntake": "Inaasahang antas ng batch ~{peak}",
+  "campusExpectedIntakeAcademy": "Inaasahang antas ng batch ~{peak} (+{academy} mula sa akademya)",
   "campusEntryTitle": "Campus ng federation",
   "campusEntrySub": "Ang mga gusali mo sa mapa at ang idinadagdag nila",
   "deptEffectPercent": "{value}%",

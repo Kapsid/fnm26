@@ -21125,6 +21125,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get campusFading => '本周期没有投入，正在衰退';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return '下一批青训预计水平 ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return '下一批青训预计水平 ~$peak（青训学院 +$academy）';
+  }
+
+  @override
   String get campusEntryTitle => '足协园区';
 
   @override

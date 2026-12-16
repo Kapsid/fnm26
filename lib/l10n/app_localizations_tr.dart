@@ -21820,6 +21820,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get campusFading => 'Bu dönem para yok, yıpranıyor';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return 'Beklenen altyapı seviyesi ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return 'Beklenen altyapı seviyesi ~$peak (akademiden +$academy)';
+  }
+
+  @override
   String get campusEntryTitle => 'Federasyon tesisleri';
 
   @override

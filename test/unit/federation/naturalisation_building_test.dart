@@ -124,15 +124,17 @@ void main() {
         expect(levels[c], lessThanOrEqualTo(levels[c - 1]));
       }
       expect(levels.last, lessThan(peak));
-      expect(levels.last, 1);
+      // (1.2.1 progressive levels: €5.5M left is still level 2.)
+      expect(levels.last, lessThanOrEqualTo(2));
     });
 
     test("its level for a cycle counts only earlier cycles' money", () {
       final spend = {0: 30 * m, 1: 40 * m};
       // Going into cycle 0 there is nothing yet, however much cycle 0 spends.
       expect(FederationBuildings.levelBefore(spend, 0), 1);
-      // Going into cycle 1: cycle 0's €30M (level 3), not cycle 1's €40M.
-      expect(FederationBuildings.levelBefore(spend, 1), 3);
+      // Going into cycle 1: cycle 0's €30M (level 4 on the 1.2.1 floors),
+      // not cycle 1's €40M.
+      expect(FederationBuildings.levelBefore(spend, 1), 4);
       expect(
         FederationBuildings.levelBefore({0: 30 * m}, 1),
         FederationBuildings.levelBefore(spend, 1),

@@ -21543,6 +21543,16 @@ class AppLocalizationsTh extends AppLocalizations {
   String get campusFading => 'กำลังทรุดโทรม รอบนี้ไม่มีเงิน';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return 'ระดับที่คาดของรุ่นเยาวชน ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return 'ระดับที่คาดของรุ่นเยาวชน ~$peak (+$academy จากอะคาเดมี)';
+  }
+
+  @override
   String get campusEntryTitle => 'ศูนย์ของสมาคม';
 
   @override

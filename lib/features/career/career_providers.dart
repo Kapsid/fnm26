@@ -702,6 +702,24 @@ class CareerService {
     // Its intakes and its players' growth follow the 1.2.1 rules from its
     // first intake on (see GrowthEra).
     await comp.markDrawWatched(career.id, 0, GrowthEra.kind);
+    // And its federation's buildings start where its football stands (new
+    // careers only): kept-up money before the first cycle, which decays
+    // like any other when left unfunded.
+    final homeRank = [
+      for (final n
+          in await _ref.read(nationRepositoryProvider).forCareer(career.id))
+        if (n.id == nationId) n.ranking,
+    ].firstOrNull;
+    if (homeRank != null) {
+      int start(Department d) => FederationBuildings.startingEuros(homeRank, d);
+      await repo.setInvestment(career.id, FederationBuildings.startingCycle, (
+        youth: start(Department.youth),
+        commercial: start(Department.commercial),
+        medical: start(Department.medical),
+        naturalization: start(Department.naturalization),
+        boardRelations: start(Department.boardRelations),
+      ));
+    }
     // Its national teams have managers of their own (see worldManagersKind),
     // seeded the first time something asks for them, never here.
     await comp.markDrawWatched(career.id, 0, worldManagersKind);

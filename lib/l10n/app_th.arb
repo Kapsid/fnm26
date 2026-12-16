@@ -5547,6 +5547,8 @@
   "campusExplainer": "งบประมาณรอบนี้ยังคงทำงานส่วนใหญ่ อาคารช่วยเสริมอีกเล็กน้อย และจะทรุดโทรมหากคุณหยุดให้เงิน",
   "campusInvestThisCycle": "ลงทุนรอบนี้",
   "campusFading": "กำลังทรุดโทรม รอบนี้ไม่มีเงิน",
+  "campusExpectedIntake": "ระดับที่คาดของรุ่นเยาวชน ~{peak}",
+  "campusExpectedIntakeAcademy": "ระดับที่คาดของรุ่นเยาวชน ~{peak} (+{academy} จากอะคาเดมี)",
   "campusEntryTitle": "ศูนย์ของสมาคม",
   "campusEntrySub": "อาคารของคุณบนแผนที่ และสิ่งที่เพิ่มให้",
   "deptEffectPercent": "{value}%",

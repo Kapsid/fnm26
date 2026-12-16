@@ -5547,6 +5547,8 @@
   "campusExplainer": "بودجه این دوره‌تان همچنان بیشتر کار را انجام می‌دهد. ساختمان کمی به آن اضافه می‌کند و اگر بودجه‌اش را قطع کنید افت می‌کند.",
   "campusInvestThisCycle": "سرمایه‌گذاری در این دوره",
   "campusFading": "در حال افت، بدون بودجه در این دوره",
+  "campusExpectedIntake": "سطح مورد انتظار ورودی‌ها ~{peak}",
+  "campusExpectedIntakeAcademy": "سطح مورد انتظار ورودی‌ها ~{peak} (+{academy} از آکادمی)",
   "campusEntryTitle": "مجموعه فدراسیون",
   "campusEntrySub": "ساختمان‌هایتان روی نقشه، و آنچه اضافه می‌کنند",
   "deptEffectPercent": "{value}%",

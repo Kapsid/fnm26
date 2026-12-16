@@ -21915,6 +21915,16 @@ class AppLocalizationsDa extends AppLocalizations {
   String get campusFading => 'Forfalder uden penge denne cyklus';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return 'Forventet niveau for årgangen ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return 'Forventet niveau for årgangen ~$peak (+$academy fra akademiet)';
+  }
+
+  @override
   String get campusEntryTitle => 'Forbundets anlæg';
 
   @override

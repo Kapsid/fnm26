@@ -21186,6 +21186,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get campusFading => '이번 주기 자금 없음, 노후화 중';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return '다음 유스 세대 예상 수준 ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return '다음 유스 세대 예상 수준 ~$peak (아카데미로 +$academy)';
+  }
+
+  @override
   String get campusEntryTitle => '협회 캠퍼스';
 
   @override

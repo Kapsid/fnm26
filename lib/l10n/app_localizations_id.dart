@@ -21819,6 +21819,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get campusFading => 'Memburuk, tanpa dana siklus ini';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return 'Perkiraan level angkatan ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return 'Perkiraan level angkatan ~$peak (+$academy dari akademi)';
+  }
+
+  @override
   String get campusEntryTitle => 'Kompleks federasi';
 
   @override

@@ -5547,6 +5547,8 @@
   "campusExplainer": "Бюджетът за този цикъл все още върши повечето работа. Сградата добавя малко отгоре и запада, ако спреш да я финансираш.",
   "campusInvestThisCycle": "Инвестирай този цикъл",
   "campusFading": "Западa без пари този цикъл",
+  "campusExpectedIntake": "Очаквано ниво на набора ~{peak}",
+  "campusExpectedIntakeAcademy": "Очаквано ниво на набора ~{peak} (+{academy} от академията)",
   "campusEntryTitle": "Комплекс на федерацията",
   "campusEntrySub": "Сградите ти на картата и какво добавят",
   "deptEffectPercent": "{value}%",

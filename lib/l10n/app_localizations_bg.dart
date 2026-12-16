@@ -21992,6 +21992,16 @@ class AppLocalizationsBg extends AppLocalizations {
   String get campusFading => 'Западa без пари този цикъл';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return 'Очаквано ниво на набора ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return 'Очаквано ниво на набора ~$peak (+$academy от академията)';
+  }
+
+  @override
   String get campusEntryTitle => 'Комплекс на федерацията';
 
   @override

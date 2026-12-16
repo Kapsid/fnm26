@@ -5547,6 +5547,8 @@
   "campusExplainer": "İşin çoğunu yine bu dönemin bütçesi yapar. Bina üstüne biraz katkı ekler ve finansmanı kesersen yıpranır.",
   "campusInvestThisCycle": "Bu dönem yatırım yap",
   "campusFading": "Bu dönem para yok, yıpranıyor",
+  "campusExpectedIntake": "Beklenen altyapı seviyesi ~{peak}",
+  "campusExpectedIntakeAcademy": "Beklenen altyapı seviyesi ~{peak} (akademiden +{academy})",
   "campusEntryTitle": "Federasyon tesisleri",
   "campusEntrySub": "Binaların haritada ve sana kattıkları",
   "deptEffectPercent": "%{value}",

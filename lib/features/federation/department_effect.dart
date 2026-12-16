@@ -28,7 +28,7 @@ abstract final class DepartmentEffect {
   /// [FederationFinance.youthTalentBonus]).
   static int youthOverall(int euros, {int? buildingEuros}) {
     final points = overallFromTalentBonus(
-      FederationFinance.youthTalentBonus(euros, buildingEuros: buildingEuros),
+      FederationFinance.youthTalentBonus2(euros, buildingEuros: buildingEuros),
     );
     return euros > 0 && points < 1 ? 1 : points;
   }

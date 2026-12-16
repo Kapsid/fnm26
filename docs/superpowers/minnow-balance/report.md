@@ -301,3 +301,40 @@ world, so it needs a new-careers-only marker.)
 | y2041 | 2041-02-27 | 52.2 | 87/32st | 158 | 1293 | 20: 87/32st 81/31am 81/25rb 67/30dm 47/32lm 47/28cm 47/28lm 46/32cb 46/23cm 45/30rm 45/22cm 45/19st 45/28dm 44/31gk 44/31rb 44/21st 43/23st 42/27st 42/22cb 42/22rb | 5: 81/31am 81/25rb 68/36gk 67/30dm 61/37gk | 87/32st | 2.3 | c-1:n31/max87/avg38.9 c0:n24/max46/avg35.5 c1:n23/max45/avg34.9 c2:n25/max35/avg22.3 |
 | y2042 | 2042-03-26 | 52.0 | 82/33st | 158 | 1274 | 21: 82/33st 81/26rb 80/32am 67/31dm 48/20st 47/23cm 47/22st 47/24cm 47/29lm 47/29cm 45/33lm 45/31rm 45/29dm 44/23cb 44/33cb 44/24st 43/22lb 43/23rb 42/32gk 42/21am 42/32rb | 5: 81/26rb 80/32am 67/31dm 66/37gk 58/38gk | 82/33st | 2.3 | c-1:n31/max82/avg37.9 c0:n24/max47/avg35.8 c1:n23/max48/avg37.1 c2:n25/max39/avg25.6 c3:n6/max25/avg18.3 |
 | end | 2042-07-19 | 52.0 | 82/33st | 158 | 1274 | 21: 82/33st 81/26rb 80/32am 67/31dm 48/20st 47/23cm 47/22st 47/24cm 47/29lm 47/29cm 45/33lm 45/31rm 45/29dm 44/23cb 44/33cb 44/24st 43/22lb 43/23rb 42/32gk 42/21am 42/32rb | 5: 81/26rb 80/32am 67/31dm 66/37gk 58/38gk | 82/33st | 2.3 | c-1:n31/max82/avg37.9 c0:n24/max47/avg35.8 c1:n23/max48/avg37.1 c2:n25/max39/avg25.6 c3:n6/max25/avg18.3 |
+
+## After tuning (1.2.1, 2026-12-16)
+
+Owner-approved rules, gated per save by the `growth2` marker (`GrowthEra`,
+`draws_watched` kind `growth2`, its cycle column = the first intake year on the
+new rules: 0 for a new career, `agingYears + 1` for an old save, stamped once
+on open by `settleClubsFrom`). No schema migration.
+
+| rule | constant(s) | applies to |
+|---|---|---|
+| 1 intake anchor | lift 1/3 of the gap to 52 (top-30 overall), +1% per Youth building level; compounding = max(lifted anchor, last snapshot of the senior top-30) from Youth level 2, capped at +2 per cycle since the upgrade; only for nations whose day-one top-30 is below 52 | intakes >= Y |
+| 2 youth money | `0.18 * sqrt(invested / 40M)` (clamped at 0.18); intake bonus cap 0.14 below world rank 100 (0.10 otherwise) | intakes >= Y |
+| 3 game time | tier weight floor 0.5 for age <= 23 (inside devCap; youth credit goes through the same bump) | immediately |
+| 4 needs-led scout | line weights from the gap between the best-23 level and each line's starters; one GK per report unless GK is the weakest line; below rank 120 ages 22-27 get +3 in the pick; second report at 1.5x the cycle's central grant or building level 4 | immediately |
+| 5 superstar per save | save seed mixed into `basePotential` | newgens >= Y (a new career: all newgens, its backfilled day-one ones included) |
+| 6 building share | `cycleEffectShare` 0.82 -> 0.67 (building 0.33); intakes before Y keep 0.82 (`legacyCycleEffectShare`) so no born newgen changes | immediately |
+| 7 building levels | level floors EUR 5, 13, 25, 40, 58, 78, 100, 124, 150M (levels 2..10); effects stay linear in euros (the level-stepped Naturalisation extras and the youth coach tier read the new levels) | immediately |
+| 8 starting buildings | maintained euros by rank: top 10 EUR 62M (L6), 11-30 30M (L4), 31-80 17M (L3), 81-130 8M (L2), else 0; Naturalisation one band lower; stored as cycle -1, decaying normally | new careers |
+| 9 expected intake | `PlayerLifecycle.expectedIntakePeak` (next intake's core boys aged to 26, with and without the academy part) shown on the Youth Academy sheet | display |
+
+### Lab (seed 1000, San Marino, expanded pool)
+
+Partial: the 4-cycle run takes about 7 minutes per cycle-year batch on this
+machine and had reached 2036 (2.5 cycles) when this was written; it ran on
+the build before the last rule-5 change (new careers salting backfilled
+newgens), so the day-one 17-year-old superstar is still the old one here.
+
+| strategy | avg23 start -> 2034 -> 2036 | rank 2036 | before tuning, 2034 |
+|---|---|---|---|
+| none | 43.3 -> 47.0 -> 47.2 | 208 | 47.0 |
+| youth | 43.3 -> 47.0 -> 47.3 | 208 | 47.0 |
+| balanced | 43.3 -> 49.8 -> 51.1 | 198 | 51.8 |
+
+Through 2034 none and youth are identical to before: the first boys on the new
+rules (intake age 11) are only 19 at the end of cycle 2, so rules 1-2 show in
+the senior side from cycle 3 on. The 12-cycle trend run was not done within
+the time budget.

@@ -5547,6 +5547,8 @@
   "campusExplainer": "Das Budget dieses Zyklus leistet weiter den Großteil. Das Gebäude legt etwas obendrauf und verfällt, wenn Sie es nicht mehr finanzieren.",
   "campusInvestThisCycle": "In diesem Zyklus investieren",
   "campusFading": "Verfällt ohne Geld in diesem Zyklus",
+  "campusExpectedIntake": "Erwartetes Niveau des Jahrgangs ~{peak}",
+  "campusExpectedIntakeAcademy": "Erwartetes Niveau des Jahrgangs ~{peak} (+{academy} durch die Akademie)",
   "campusEntryTitle": "Verbandsgelände",
   "campusEntrySub": "Ihre Gebäude auf der Karte und was sie bringen",
   "deptEffectPercent": "{value}%",

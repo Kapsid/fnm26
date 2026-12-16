@@ -1081,7 +1081,9 @@ extension SeasonRollover on SeasonService {
         top.reduce((a, b) => a + b) / top.length,
       ),
     );
-    _ref.invalidate(youthBonusByCycleProvider(career.id));
+    _ref
+      ..invalidate(intakeStandingByCycleProvider(career.id))
+      ..invalidate(youthBonusByCycleProvider(career.id));
   }
 
   /// The scout's report for [window] (1 or 3) of the current cycle: rolls

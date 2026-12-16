@@ -5547,6 +5547,8 @@
   "campusExplainer": "本周期的预算仍起主要作用。建筑在此基础上略有加成，如果停止投入会逐渐衰退。",
   "campusInvestThisCycle": "本周期投入",
   "campusFading": "本周期没有投入，正在衰退",
+  "campusExpectedIntake": "下一批青训预计水平 ~{peak}",
+  "campusExpectedIntakeAcademy": "下一批青训预计水平 ~{peak}（青训学院 +{academy}）",
   "campusEntryTitle": "足协园区",
   "campusEntrySub": "地图上的建筑及其加成",
   "deptEffectPercent": "{value}%",

@@ -21887,6 +21887,16 @@ class AppLocalizationsMs extends AppLocalizations {
   String get campusFading => 'Semakin usang, tiada wang kitaran ini';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return 'Jangkaan tahap kumpulan ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return 'Jangkaan tahap kumpulan ~$peak (+$academy daripada akademi)';
+  }
+
+  @override
   String get campusEntryTitle => 'Kompleks persekutuan';
 
   @override

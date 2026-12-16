@@ -22018,6 +22018,16 @@ class AppLocalizationsNl extends AppLocalizations {
   String get campusFading => 'In verval, geen geld deze cyclus';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return 'Verwacht niveau van de lichting ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return 'Verwacht niveau van de lichting ~$peak (+$academy door de academie)';
+  }
+
+  @override
   String get campusEntryTitle => 'Bondscomplex';
 
   @override

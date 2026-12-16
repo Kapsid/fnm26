@@ -5547,6 +5547,8 @@
   "campusExplainer": "Бюджет цього циклу й надалі робить більшу частину роботи. Будівля додає трохи зверху і занепадає, якщо ти перестанеш її фінансувати.",
   "campusInvestThisCycle": "Інвестувати цього циклу",
   "campusFading": "Занепадає, цього циклу без грошей",
+  "campusExpectedIntake": "Очікуваний рівень набору ~{peak}",
+  "campusExpectedIntakeAcademy": "Очікуваний рівень набору ~{peak} (+{academy} завдяки академії)",
   "campusEntryTitle": "Комплекс федерації",
   "campusEntrySub": "Твої будівлі на мапі і що вони дають",
   "deptEffectPercent": "{value}%",

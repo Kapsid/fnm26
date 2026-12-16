@@ -21907,6 +21907,16 @@ class AppLocalizationsSv extends AppLocalizations {
   String get campusFading => 'Förfaller, inga pengar den här cykeln';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return 'Förväntad nivå på kullen ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return 'Förväntad nivå på kullen ~$peak (+$academy från akademin)';
+  }
+
+  @override
   String get campusEntryTitle => 'Förbundets anläggning';
 
   @override

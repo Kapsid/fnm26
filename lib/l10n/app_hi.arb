@@ -5547,6 +5547,8 @@
   "campusExplainer": "ज़्यादातर काम अब भी इस चक्र का बजट करता है। भवन थोड़ा और जोड़ता है, और धन देना बंद करने पर जर्जर होने लगता है।",
   "campusInvestThisCycle": "इस चक्र में निवेश करें",
   "campusFading": "जर्जर हो रहा है, इस चक्र में पैसा नहीं",
+  "campusExpectedIntake": "अगले बैच का अपेक्षित स्तर ~{peak}",
+  "campusExpectedIntakeAcademy": "अगले बैच का अपेक्षित स्तर ~{peak} (अकादमी से +{academy})",
   "campusEntryTitle": "महासंघ परिसर",
   "campusEntrySub": "नक्शे पर आपके भवन, और वे क्या जोड़ते हैं",
   "deptEffectPercent": "{value}%",

@@ -22251,6 +22251,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get campusFading => 'Занепадає, цього циклу без грошей';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return 'Очікуваний рівень набору ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return 'Очікуваний рівень набору ~$peak (+$academy завдяки академії)';
+  }
+
+  @override
   String get campusEntryTitle => 'Комплекс федерації';
 
   @override

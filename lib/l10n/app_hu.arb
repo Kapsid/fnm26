@@ -5547,6 +5547,8 @@
   "campusExplainer": "A munka nagyját továbbra is a ciklus költségvetése végzi. Az épület hozzátesz még egy keveset, és romlik, ha nem finanszírozod tovább.",
   "campusInvestThisCycle": "Befektetés ebben a ciklusban",
   "campusFading": "Romlik, ebben a ciklusban nincs rá pénz",
+  "campusExpectedIntake": "Várható évfolyamszint ~{peak}",
+  "campusExpectedIntakeAcademy": "Várható évfolyamszint ~{peak} (+{academy} az akadémiától)",
   "campusEntryTitle": "Szövetségi központ",
   "campusEntrySub": "Az épületeid a térképen, és amit hozzáadnak",
   "deptEffectPercent": "{value}%",

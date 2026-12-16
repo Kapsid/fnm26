@@ -5547,6 +5547,8 @@
   "campusExplainer": "Il budget di questo ciclo fa ancora la maggior parte del lavoro. La struttura aggiunge qualcosa in più e decade se smetti di finanziarla.",
   "campusInvestThisCycle": "Investi in questo ciclo",
   "campusFading": "In declino, nessun fondo in questo ciclo",
+  "campusExpectedIntake": "Livello atteso dei giovani ~{peak}",
+  "campusExpectedIntakeAcademy": "Livello atteso dei giovani ~{peak} (+{academy} dall'accademia)",
   "campusEntryTitle": "Centro federale",
   "campusEntrySub": "Le tue strutture sulla mappa e cosa aggiungono",
   "deptEffectPercent": "{value}%",

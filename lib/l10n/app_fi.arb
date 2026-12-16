@@ -5547,6 +5547,8 @@
   "campusExplainer": "Tämän kauden budjetti tekee yhä suurimman osan työstä. Rakennus tuo vähän lisää ja rapistuu, jos lopetat sen rahoittamisen.",
   "campusInvestThisCycle": "Sijoita tällä kaudella",
   "campusFading": "Rapistuu, ei rahaa tällä kaudella",
+  "campusExpectedIntake": "Ikäluokan odotettu taso ~{peak}",
+  "campusExpectedIntakeAcademy": "Ikäluokan odotettu taso ~{peak} (+{academy} akatemiasta)",
   "campusEntryTitle": "Liiton keskus",
   "campusEntrySub": "Rakennuksesi kartalla ja mitä ne tuovat",
   "deptEffectPercent": "{value} %",

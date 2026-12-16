@@ -21892,6 +21892,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get campusFading => 'در حال افت، بدون بودجه در این دوره';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return 'سطح مورد انتظار ورودی‌ها ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return 'سطح مورد انتظار ورودی‌ها ~$peak (+$academy از آکادمی)';
+  }
+
+  @override
   String get campusEntryTitle => 'مجموعه فدراسیون';
 
   @override

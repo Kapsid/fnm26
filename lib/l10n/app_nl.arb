@@ -5547,6 +5547,8 @@
   "campusExplainer": "Het budget van deze cyclus doet nog steeds het meeste werk. Het gebouw voegt er wat aan toe en raakt in verval als je het niet meer financiert.",
   "campusInvestThisCycle": "Investeren deze cyclus",
   "campusFading": "In verval, geen geld deze cyclus",
+  "campusExpectedIntake": "Verwacht niveau van de lichting ~{peak}",
+  "campusExpectedIntakeAcademy": "Verwacht niveau van de lichting ~{peak} (+{academy} door de academie)",
   "campusEntryTitle": "Bondscomplex",
   "campusEntrySub": "Je gebouwen op de kaart en wat ze opleveren",
   "deptEffectPercent": "{value}%",

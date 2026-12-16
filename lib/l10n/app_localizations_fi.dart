@@ -21993,6 +21993,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get campusFading => 'Rapistuu, ei rahaa tällä kaudella';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return 'Ikäluokan odotettu taso ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return 'Ikäluokan odotettu taso ~$peak (+$academy akatemiasta)';
+  }
+
+  @override
   String get campusEntryTitle => 'Liiton keskus';
 
   @override

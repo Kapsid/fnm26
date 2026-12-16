@@ -22236,6 +22236,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get campusFading => 'يتراجع بلا أموال في هذه الدورة';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return 'المستوى المتوقع للدفعة ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return 'المستوى المتوقع للدفعة ~$peak (+$academy من الأكاديمية)';
+  }
+
+  @override
   String get campusEntryTitle => 'مجمع الاتحاد';
 
   @override

@@ -21810,6 +21810,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get campusFading => 'जर्जर हो रहा है, इस चक्र में पैसा नहीं';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return 'अगले बैच का अपेक्षित स्तर ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return 'अगले बैच का अपेक्षित स्तर ~$peak (अकादमी से +$academy)';
+  }
+
+  @override
   String get campusEntryTitle => 'महासंघ परिसर';
 
   @override

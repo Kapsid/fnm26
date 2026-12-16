@@ -21754,6 +21754,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get campusFading => 'Đang xuống cấp, chu kỳ này không có tiền';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return 'Trình độ dự kiến của lứa trẻ ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return 'Trình độ dự kiến của lứa trẻ ~$peak (+$academy nhờ học viện)';
+  }
+
+  @override
   String get campusEntryTitle => 'Khu liên hợp liên đoàn';
 
   @override

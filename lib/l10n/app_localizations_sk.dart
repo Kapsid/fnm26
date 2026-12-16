@@ -22338,6 +22338,16 @@ class AppLocalizationsSk extends AppLocalizations {
   String get campusFading => 'Chátra, v tomto cykle bez peňazí';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return 'Očakávaná úroveň ročníka ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return 'Očakávaná úroveň ročníka ~$peak (+$academy vďaka akadémii)';
+  }
+
+  @override
   String get campusEntryTitle => 'Areál zväzu';
 
   @override

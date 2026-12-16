@@ -69,19 +69,23 @@ void main() {
   });
 
   test(
-    'steady funding settles within 5% of today, from the sixth cycle on',
+    'steady funding settles within 10% of today from the sixth cycle on, '
+    'within 5% from the ninth',
     () {
       for (final d in splitDepts) {
         final top = FederationFinance.ceilingOf(d);
         for (final euros in [top ~/ 4, top ~/ 2, top * 3 ~/ 4, top]) {
           final today = effect(d, euros, null);
           for (final n in [5, 6, 8, 12, 40]) {
+            // 1.2.1 (cycleEffectShare 0.67): 92% in the sixth cycle, 94%
+            // in the seventh, 97% in the ninth.
+            final within = n < 8 ? 0.10 : 0.05;
             final now = effect(d, euros, steady(euros, n));
             // Board patience is whole points: allow the rounding.
             final slack = d == Department.boardRelations ? 1.0 : 0.001;
             expect(
               (now - today).abs(),
-              lessThanOrEqualTo(today * 0.05 + slack),
+              lessThanOrEqualTo(today * within + slack),
               reason: '$d at ${euros ~/ m}M, cycle ${n + 1}: $now vs $today',
             );
           }
@@ -90,7 +94,7 @@ void main() {
     },
   );
 
-  test('well funded, about 80% comes from the cycle and 20% from the '
+  test('well funded, about 67% comes from the cycle and 33% from the '
       'building', () {
     final euros = 20 * m;
     final building = steady(euros, 40);
@@ -99,7 +103,7 @@ void main() {
       buildingEuros: building,
     );
     final part = FederationFinance.youthBuildingBonus(building);
-    expect(part / total, inInclusiveRange(0.15, 0.22));
+    expect(part / total, inInclusiveRange(0.28, 0.36));
   });
 
   test('a one-off spend gives a bit less than today in its cycle, and the '
@@ -155,7 +159,8 @@ void main() {
       FederationBuildings.buildingEurosBefore(spend, 2),
       FederationBuildings.buildingEurosBefore({0: 10 * m, 1: 20 * m}, 2),
     );
-    expect(FederationBuildings.levelBefore(spend, 2), 2);
+    // 1.2.1 progressive levels: €27.5M is level 4 (from €25M).
+    expect(FederationBuildings.levelBefore(spend, 2), 4);
   });
 
   group('the campus map', () {
@@ -184,15 +189,17 @@ void main() {
       // Nothing this cycle with something to lose.
       expect(b(52500000, 0).decaying, isTrue);
       // Too little to hold its level: it drops one.
-      expect(b(46 * m, 1 * m).level, 3);
+      // (1.2.1 progressive levels: €46M is level 5, €35.5M level 4.)
+      expect(b(46 * m, 1 * m).level, 4);
       expect(b(46 * m, 1 * m).decaying, isTrue);
       // An empty plot with nothing in it is not fading.
       expect(b(0, 0).decaying, isFalse);
     });
 
     test('scaffolding goes up past halfway to the next level', () {
-      expect(b(0, 8 * m).scaffolding, isTrue);
-      expect(b(0, 7 * m).scaffolding, isFalse);
+      // Level 2 runs €5M to €13M: past halfway from €9M.
+      expect(b(0, 10 * m).scaffolding, isTrue);
+      expect(b(0, 8 * m).scaffolding, isFalse);
       expect(b(52500000, 0).scaffolding, isFalse, reason: 'fading');
     });
 

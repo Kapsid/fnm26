@@ -22259,6 +22259,16 @@ class AppLocalizationsHr extends AppLocalizations {
   String get campusFading => 'Propada, bez novca ovaj ciklus';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return 'Očekivana razina generacije ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return 'Očekivana razina generacije ~$peak (+$academy od akademije)';
+  }
+
+  @override
   String get campusEntryTitle => 'Kompleks saveza';
 
   @override

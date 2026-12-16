@@ -5547,6 +5547,8 @@
   "campusExplainer": "Ngân sách chu kỳ này vẫn gánh phần lớn việc. Công trình bổ sung thêm một chút và xuống cấp nếu bạn ngừng rót tiền.",
   "campusInvestThisCycle": "Đầu tư chu kỳ này",
   "campusFading": "Đang xuống cấp, chu kỳ này không có tiền",
+  "campusExpectedIntake": "Trình độ dự kiến của lứa trẻ ~{peak}",
+  "campusExpectedIntakeAcademy": "Trình độ dự kiến của lứa trẻ ~{peak} (+{academy} nhờ học viện)",
   "campusEntryTitle": "Khu liên hợp liên đoàn",
   "campusEntrySub": "Các công trình của bạn trên bản đồ và những gì chúng mang lại",
   "deptEffectPercent": "{value}%",

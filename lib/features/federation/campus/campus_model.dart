@@ -85,8 +85,11 @@ class CampusBuilding {
   /// How far (0 to 1) the building is toward its next level.
   double get progress => FederationBuildings.progressFor(eurosNow);
 
-  /// Euros toward the next level, of [FederationBuildings.eurosPerLevel].
-  int get eurosIntoLevel => eurosNow % FederationBuildings.eurosPerLevel;
+  /// Euros toward the next level, of [eurosForLevel].
+  int get eurosIntoLevel => FederationBuildings.eurosIntoLevel(eurosNow);
+
+  /// The euros between this level and the next.
+  int get eurosForLevel => FederationBuildings.spanOf(level);
 
   bool get maxed => level >= FederationBuildings.maxLevel;
 

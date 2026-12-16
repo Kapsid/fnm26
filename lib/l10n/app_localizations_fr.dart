@@ -22109,6 +22109,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get campusFading => 'S’érode sans financement ce cycle';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return 'Niveau attendu des jeunes recrues ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return 'Niveau attendu des jeunes recrues ~$peak (+$academy grâce au centre)';
+  }
+
+  @override
   String get campusEntryTitle => 'Campus de la fédération';
 
   @override

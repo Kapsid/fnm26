@@ -21856,6 +21856,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get campusFading => 'Romlik, ebben a ciklusban nincs rá pénz';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return 'Várható évfolyamszint ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return 'Várható évfolyamszint ~$peak (+$academy az akadémiától)';
+  }
+
+  @override
   String get campusEntryTitle => 'Szövetségi központ';
 
   @override

@@ -5547,6 +5547,8 @@
   "campusExplainer": "O orçamento deste ciclo continua a fazer quase todo o trabalho. O edifício acrescenta um pouco e se desgasta se você deixar de financiá-lo.",
   "campusInvestThisCycle": "Investir neste ciclo",
   "campusFading": "Em declínio, sem dinheiro neste ciclo",
+  "campusExpectedIntake": "Nível esperado da formação ~{peak}",
+  "campusExpectedIntakeAcademy": "Nível esperado da formação ~{peak} (+{academy} da academia)",
   "campusEntryTitle": "Complexo da federação",
   "campusEntrySub": "Seus edifícios no mapa e o que acrescentam",
   "deptEffectPercent": "{value}%",

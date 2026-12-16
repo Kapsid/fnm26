@@ -790,7 +790,12 @@ abstract final class PlayerLifecycle {
     // ceiling with the save's seed in it, so each save has its own future
     // stars (as rare as ever); every older newgen keeps his own.
     final era = GrowthEra.current;
-    final h = era != null && isNewgenId(id) && intakeYearOf(id) >= era.from
+    // A new career (stamped from 0) salts its backfilled newgens too, so
+    // even the stars already in its day-one squad are its own.
+    final h =
+        era != null &&
+            isNewgenId(id) &&
+            (era.from == 0 || intakeYearOf(id) >= era.from)
         ? _mix(id ^ _mix(era.seed ^ 0x6A09E667))
         : _mix(id);
     // Two sub-draws averaged → a triangular distribution centred on 0.5, so the
@@ -1258,6 +1263,53 @@ abstract final class PlayerLifecycle {
     technical: (a.technical - 12).clamp(5, 95),
     stamina: (a.stamina - 14).clamp(5, 95),
   );
+
+  /// The age an intake's expected level is read at (see
+  /// [expectedIntakePeak]): a homegrown player's prime.
+  static const int expectedPeakAge = 26;
+
+  /// The expected peak overall of an average boy of [nationId]'s intake of
+  /// [intakeYear] (1.2.1), on the rules in force, from its [seeded] day-one
+  /// players and the manager's [youthBonusByCycle]: the mean of that
+  /// intake's core boys, each aged to [expectedPeakAge]. `academy` is what
+  /// the Youth Academy (its money and its building) adds to it: the same
+  /// intake drawn without them. Rounded; both 0 for no players.
+  static ({int peak, int academy}) expectedIntakePeak(
+    List<Player> seeded,
+    int nationId,
+    int intakeYear, {
+    Map<int, double> youthBonusByCycle = const {},
+  }) {
+    if (seeded.isEmpty) return (peak: 0, academy: 0);
+    final cycle = cycleOfIntake(intakeYear);
+    double mean(Map<int, double> inputs) {
+      final boys = _intake(
+        seeded,
+        nationId,
+        intakeYear,
+        youthBonus: GrowthEra.bonusFor(inputs, cycle, intakeYear),
+        focus: YouthFocus.forIntake(inputs, intakeYear),
+        inputs: inputs,
+      );
+      if (boys.isEmpty) return 0;
+      var sum = 0;
+      for (final g in boys) {
+        sum += PlayerAging.agedYears(g, expectedPeakAge - intakeAge).overall;
+      }
+      return sum / boys.length;
+    }
+
+    final withAcademy = mean(youthBonusByCycle);
+    final academyPart = youthBonusByCycle[GrowthEra.academyKey(cycle)] ?? 0;
+    final bonusKey = GrowthEra.bonusKey(cycle);
+    final without = {
+      ...youthBonusByCycle,
+      if (youthBonusByCycle[bonusKey] case final b?) bonusKey: b - academyPart,
+      GrowthEra.levelKey(cycle): 0.0,
+    };
+    final peak = withAcademy.round();
+    return (peak: peak, academy: max(0, peak - mean(without).round()));
+  }
 
   /// The factor an intake of [intakeYear] scales its day-one anchor by
   /// (1.2.1, see [GrowthEra.anchorScale]): exactly 1 for an intake before the

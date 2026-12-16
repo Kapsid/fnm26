@@ -863,6 +863,10 @@ class DriftPlayerRepository implements PlayerRepository {
   Future<GrowthEraData?> growthEraOf(int careerId) => _growthEraFor(careerId);
 
   @override
+  Future<List<Player>> seededOf(int? careerId, int nationId) =>
+      _seededRowsFor(careerId, nationId);
+
+  @override
   Future<void> settleClubsFrom(int careerId, int fromAging) async {
     // The 1.2.1 growth rules from the first intake not yet drawn (see
     // [GrowthEra]); a mark already there (a new career's, from 0) stays.

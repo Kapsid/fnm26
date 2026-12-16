@@ -33637,6 +33637,27 @@
   "@campusFading": {
     "description": "A building that is losing standing because nothing is invested this cycle."
   },
+  "campusExpectedIntake": "Expected intake level ~{peak}",
+  "@campusExpectedIntake": {
+    "description": "Youth Academy sheet: the expected peak overall of an average boy of the next intake.",
+    "placeholders": {
+      "peak": {
+        "type": "int"
+      }
+    }
+  },
+  "campusExpectedIntakeAcademy": "Expected intake level ~{peak} (+{academy} from the academy)",
+  "@campusExpectedIntakeAcademy": {
+    "description": "Youth Academy sheet: the expected peak overall of an average boy of the next intake, and how much of it the academy (its money and building) adds.",
+    "placeholders": {
+      "peak": {
+        "type": "int"
+      },
+      "academy": {
+        "type": "int"
+      }
+    }
+  },
   "campusEntryTitle": "Federation campus",
   "@campusEntryTitle": {
     "description": "Budget screen row title that opens the campus map."

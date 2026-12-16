@@ -5547,6 +5547,8 @@
   "campusExplainer": "Bajet kitaran ini masih melakukan kebanyakan kerja. Bangunan menambah sedikit lagi dan semakin usang jika anda berhenti membiayainya.",
   "campusInvestThisCycle": "Labur kitaran ini",
   "campusFading": "Semakin usang, tiada wang kitaran ini",
+  "campusExpectedIntake": "Jangkaan tahap kumpulan ~{peak}",
+  "campusExpectedIntakeAcademy": "Jangkaan tahap kumpulan ~{peak} (+{academy} daripada akademi)",
   "campusEntryTitle": "Kompleks persekutuan",
   "campusEntrySub": "Bangunan anda di peta dan apa yang ditambahnya",
   "deptEffectPercent": "{value}%",

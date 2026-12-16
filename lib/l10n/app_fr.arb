@@ -5547,6 +5547,8 @@
   "campusExplainer": "Le budget de ce cycle fait toujours l’essentiel. Le bâtiment ajoute un petit plus et s’érode si vous cessez de le financer.",
   "campusInvestThisCycle": "Investir ce cycle",
   "campusFading": "S’érode sans financement ce cycle",
+  "campusExpectedIntake": "Niveau attendu des jeunes recrues ~{peak}",
+  "campusExpectedIntakeAcademy": "Niveau attendu des jeunes recrues ~{peak} (+{academy} grâce au centre)",
   "campusEntryTitle": "Campus de la fédération",
   "campusEntrySub": "Vos bâtiments sur le plan, et ce qu’ils apportent",
   "deptEffectPercent": "{value} %",

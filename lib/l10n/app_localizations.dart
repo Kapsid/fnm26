@@ -33549,6 +33549,18 @@ abstract class AppLocalizations {
   /// **'Fading with no money this cycle'**
   String get campusFading;
 
+  /// Youth Academy sheet: the expected peak overall of an average boy of the next intake.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected intake level ~{peak}'**
+  String campusExpectedIntake(int peak);
+
+  /// Youth Academy sheet: the expected peak overall of an average boy of the next intake, and how much of it the academy (its money and building) adds.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected intake level ~{peak} (+{academy} from the academy)'**
+  String campusExpectedIntakeAcademy(int peak, int academy);
+
   /// Budget screen row title that opens the campus map.
   ///
   /// In en, this message translates to:

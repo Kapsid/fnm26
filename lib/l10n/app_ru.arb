@@ -5547,6 +5547,8 @@
   "campusExplainer": "Бюджет этого цикла по-прежнему делает большую часть работы. Здание добавляет немного сверху и приходит в упадок, если перестать его финансировать.",
   "campusInvestThisCycle": "Вложить в этом цикле",
   "campusFading": "Приходит в упадок, в этом цикле без денег",
+  "campusExpectedIntake": "Ожидаемый уровень набора ~{peak}",
+  "campusExpectedIntakeAcademy": "Ожидаемый уровень набора ~{peak} (+{academy} благодаря академии)",
   "campusEntryTitle": "Комплекс федерации",
   "campusEntrySub": "Твои здания на карте и что они дают",
   "deptEffectPercent": "{value}%",

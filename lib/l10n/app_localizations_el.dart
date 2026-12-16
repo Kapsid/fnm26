@@ -22033,6 +22033,16 @@ class AppLocalizationsEl extends AppLocalizations {
   String get campusFading => 'Φθείρεται, χωρίς χρήματα αυτόν τον κύκλο';
 
   @override
+  String campusExpectedIntake(int peak) {
+    return 'Αναμενόμενο επίπεδο φουρνιάς ~$peak';
+  }
+
+  @override
+  String campusExpectedIntakeAcademy(int peak, int academy) {
+    return 'Αναμενόμενο επίπεδο φουρνιάς ~$peak (+$academy από την ακαδημία)';
+  }
+
+  @override
   String get campusEntryTitle => 'Εγκαταστάσεις ομοσπονδίας';
 
   @override
