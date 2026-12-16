@@ -107,6 +107,40 @@ void main() {
     expect(avgCut, lessThan(avgPool));
   });
 
+  test('no coach cuts the best men of a pool (1.2.1: "they released the '
+      'best players")', () {
+    // Thirty U-21 men rated 40 to 69, on ids whose hidden growth varies
+    // widely. Whatever a boy's growth, the ten best now are worth keeping.
+    for (final base in [300, 5000, 77000]) {
+      final pool = [for (var i = 0; i < 30; i++) p(base + i * 7, 20, 40 + i)];
+      final best = ([...pool]..sort((a, b) => b.overall.compareTo(a.overall)))
+          .take(10)
+          .map((x) => x.id)
+          .toSet();
+      for (final eye in [
+        StaffTier.elite,
+        StaffTier.good,
+        StaffTier.basic,
+        null,
+      ]) {
+        for (final seed in [1, 2, 3]) {
+          final cut = YouthPools.coachCut(
+            pool: pool,
+            max: 23,
+            eye: eye,
+            seed: seed,
+          );
+          expect(cut, hasLength(7));
+          expect(
+            cut.toSet().intersection(best),
+            isEmpty,
+            reason: 'base $base, eye $eye, seed $seed',
+          );
+        }
+      }
+    }
+  });
+
   test("the auto-trim's message names its side; the trim seed is per side "
       'and year', () {
     String spec(List<Object> args) => encodeMessageSpec(
