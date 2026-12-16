@@ -508,6 +508,9 @@ extension _BallMechanics on _Builder {
     );
     flight = null;
     carrier = to.index;
+    carryOrigin = point;
+    carryOriginAt = t;
+    carryOf = to.index;
     lastTouch = to.index;
     phaseStart = t;
     final passer = f.fromActor;
@@ -575,6 +578,8 @@ extension _BallMechanics on _Builder {
     double toHeight = 0,
   }) {
     final plan = _planFlight(t, from, to, intercept: intercept, quick: quick);
+    final hook = StoryLayer.debugOnKick;
+    if (hook != null) _reportKick(hook, t, from, to, plan.$4, pass: pass);
     final fastest = t + plan.$1.distanceTo(plan.$4) / 30;
     final t1 = arriveAt != null ? math.max(arriveAt, fastest) : t + plan.$2;
     _closePhase(t);
@@ -593,6 +598,55 @@ extension _BallMechanics on _Builder {
     carrier = null;
     restAt = null;
     lastTouch = from.index;
+  }
+
+  /// The nearest opponent in front of [a] (within 35 degrees either side
+  /// of straight up the pitch), in metres; 99 when there is none.
+  double _freeAhead(_Agent a, int dir) {
+    final ball = _ballPoint(a);
+    var free = 99.0;
+    for (final o in agents) {
+      if (!o.present || o.side == a.side || o.walkStart != null) continue;
+      final dx = (o.pos.x - ball.x) * dir;
+      final dy = (o.pos.y - ball.y).abs();
+      if (dx <= 0 || dy > dx * 0.7) continue;
+      free = math.min(free, o.pos.distanceTo(ball));
+    }
+    return free;
+  }
+
+  void _reportKick(
+    void Function(StagedKick) hook,
+    double t,
+    _Agent from,
+    _Agent to,
+    Offset2 lead, {
+    required bool pass,
+  }) {
+    final dir = _dir(from.side, pacer.matchAt(_Builder._dur(t)).minute);
+    final ball = _ballPoint(from);
+    final free = _freeAhead(from, dir);
+    final slot = from.slot;
+    final positions = sides[from.side].positions;
+    final held = carrier == from.index && carryOf == from.index;
+    hook(
+      StagedKick(
+        t: t,
+        fromId: from.id,
+        toId: to.id,
+        fromPosition: slot != null && slot < positions.length
+            ? positions[slot]
+            : null,
+        toOtherSide: to.side != from.side,
+        pass: pass,
+        staged: activeWindow != null,
+        gain: (lead.x - ball.x) * dir,
+        carried: held ? (ball.x - carryOrigin.x) * dir : 0,
+        carrySeconds: held ? t - carryOriginAt : 0,
+        freeAhead: free,
+        depth: xToDepth(ball.x, dir),
+      ),
+    );
   }
 
   (Offset2, double, double, Offset2) _planFlight(

@@ -60,6 +60,9 @@ void main() {
         for (final mo in w.moments) {
           if (mo is! ShotMoment) continue;
           // The shot's flight, as the director finds it: off the shot cue.
+          // Never one that ends as the cue comes (2026-12-16: a keeper's
+          // kick at the other end, cut off by the cut to this shot, was
+          // taken for it).
           final cue = w.cues
               .where(
                 (c) =>
@@ -73,7 +76,7 @@ void main() {
                 (p) =>
                     !p.pass &&
                     !p.resting &&
-                    p.t1 >= cue.t - 0.05 &&
+                    p.t1 > cue.t + 0.05 &&
                     p.t0 <= cue.t + 0.6,
               )
               .firstOrNull;
