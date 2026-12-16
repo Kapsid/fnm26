@@ -207,6 +207,12 @@ void main() {
       // which a career from then is stamped with only once it is opened,
       // from the season after the one it stands in. Nor the 1.1.4 name
       // pools' (namePoolsV7Kind): a 1.1.0 career reads the lists it had.
+      // Nor the 1.2.1 growth rules' (growth2): a career from before them
+      // keeps every newgen it had (only intakes after the upgrade change).
+      await (db.delete(db.drawsWatched)..where(
+            (t) => t.kind.like('growth2%'),
+          ))
+          .go();
       await (db.delete(db.drawsWatched)..where(
             (t) => t.kind.isIn(const [
               clubStrengthKind,

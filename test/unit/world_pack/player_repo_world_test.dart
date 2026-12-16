@@ -173,6 +173,12 @@ void main() {
                 ]),
           ))
           .go();
+      // Nor the 1.2.1 growth rules' (growth2): an old save keeps every
+      // newgen it had.
+      await (db.delete(db.drawsWatched)..where(
+            (t) => t.careerId.equals(career.id) & t.kind.like('growth2%'),
+          ))
+          .go();
       final c = greenlandContainer(db);
       addTearDown(c.dispose);
       // Round-trip through JSON so the comparison is like for like.
@@ -198,8 +204,19 @@ void main() {
                   .read(careerServiceProvider)
                   .create(nationId: 1, managerName: 'M', rngSeed: _goldenSeed))
               .valueOrNull!;
+      // Clubs are what this pins: read the career without the 1.2.1 growth
+      // rules (growth2), whose per-save newgen ceilings would move the
+      // newgens' rows (their own pins are in growth_era_test).
+      final db = c.read(appDatabaseProvider);
+      await (db.delete(db.drawsWatched)..where(
+            (t) => t.careerId.equals(career.id) & t.kind.like('growth2%'),
+          ))
+          .go();
+      // Read by a fresh app, so nothing cached under the mark is reused.
+      final fresh = greenlandContainer(db);
+      addTearDown(fresh.dispose);
       final got =
-          jsonDecode(jsonEncode(await _snapshot(c, career.id)))
+          jsonDecode(jsonEncode(await _snapshot(fresh, career.id)))
               as Map<String, Object?>;
       final old =
           jsonDecode(File(_goldenFile).readAsStringSync())

@@ -131,6 +131,21 @@ void main() {
           for (var n = 1; n <= notches; n++)
             DepartmentEffect.describe(l, dept, n * phoneNotch),
         ];
+        if (dept == Department.youth) {
+          // The academy's money pays on a square-root curve since 1.2.1
+          // (small budgets buy more, the top of the slider less), so its top
+          // notches can round to the same overall: held to "never worse".
+          for (var n = 1; n < notches; n++) {
+            expect(
+              DepartmentEffect.youthOverall((n + 1) * phoneNotch),
+              greaterThanOrEqualTo(
+                DepartmentEffect.youthOverall(n * phoneNotch),
+              ),
+              reason: '$dept notch $n',
+            );
+          }
+          continue;
+        }
         expect(lines.toSet(), hasLength(lines.length), reason: '$dept: $lines');
       }
     },
@@ -184,6 +199,8 @@ void main() {
 
   test('a single academy million never reads as 0 overall', () {
     expect(DepartmentEffect.youthOverall(0), 0);
-    expect(DepartmentEffect.youthOverall(price), 1);
+    // At least +1: the 1.2.1 square-root curve makes the first millions
+    // count most.
+    expect(DepartmentEffect.youthOverall(price), greaterThanOrEqualTo(1));
   });
 }
