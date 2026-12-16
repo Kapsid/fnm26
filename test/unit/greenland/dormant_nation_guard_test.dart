@@ -49,7 +49,14 @@ void main() {
       'newGameNationsProvider',
     },
     // New Game itself: the nation being taken, before the career exists.
-    'lib/features/career/new_game_screen.dart': {'newGameNationProvider'},
+    'lib/features/career/new_game_screen.dart': {
+      'newGameNationProvider',
+      // The nation list New Game picks from, before the career exists.
+      'newGameNationsProvider',
+    },
+    // The Supporter Studio's nation themes, picked from Settings: every
+    // nation of the base world, no career in scope.
+    'lib/features/studio/studio_theme.dart': {'nationsProvider'},
     // The world pickers (New Game's chip, Settings' default world) check
     // each database against the nations a career created NOW starts with:
     // no career is in scope, even with Settings pushed over one.

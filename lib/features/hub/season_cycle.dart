@@ -328,8 +328,9 @@ extension SeasonCycle on SeasonService {
   /// The draws of a calendar2 cycle (see [Calendar2]), each made the day its
   /// trigger is reached and never again:
   ///
-  /// * Europe's first Nations Cup league phase played out: its ladder moves
-  ///   ([_ladderAfterFirstEdition]) and Euro qualifying is drawn, the Finals
+  /// * Europe's first Nations Cup league phase played out: Euro qualifying is
+  ///   drawn (the ladder moves after the March play-offs, or at the latest
+  ///   with the second edition's draw, [_ladderAfterFirstEdition]), the Finals
   ///   Four's sides into groups that leave June free. December at the latest.
   /// * July after the first edition's Finals Four, once it is crowned:
   ///   Europe's second edition is drawn on the ladder it left.

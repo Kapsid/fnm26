@@ -209,15 +209,6 @@ class _SquadTabletLayoutState extends ConsumerState<SquadTabletLayout> {
                             style: TabletText.barMeta,
                           ),
                         ),
-                        // The pool at a glance, as the phone's summary has it.
-                        Flexible(
-                          child: Text(
-                            _summary(l, data),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TabletText.barMeta,
-                          ),
-                        ),
                         TextButton.icon(
                           onPressed: () => showSquadLegend(context),
                           icon: const Icon(
@@ -231,6 +222,12 @@ class _SquadTabletLayoutState extends ConsumerState<SquadTabletLayout> {
                         ),
                       ],
                     ),
+                  ),
+                  // The pool at a glance, as the phone's summary has it, on
+                  // its own line so nothing of it is cut.
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 12, 6),
+                    child: Text(_summary(l, data), style: TabletText.barMeta),
                   ),
                   Padding(
                     padding: const EdgeInsets.symmetric(

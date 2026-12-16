@@ -204,11 +204,17 @@ void main() {
     };
     for (final entry in wiring.entries) {
       test(entry.key, () {
-        final source = File(entry.key).readAsStringSync();
+        // Whitespace aside, and open-ended, so a call that grew named
+        // arguments (year:, groupId:) or was wrapped by the formatter still
+        // counts.
+        final source = File(
+          entry.key,
+        ).readAsStringSync().replaceAll(RegExp(r'\s'), '');
         for (final call in entry.value) {
+          final open = call.replaceAll(RegExp(r'\s'), '');
           expect(
             source,
-            contains(call),
+            contains(open.substring(0, open.length - 1)),
             reason:
                 '${entry.key} no longer routes a stored competition name '
                 'through competitionLabel, so it prints the English the save '

@@ -173,7 +173,9 @@ void main() {
             confederation: europe,
           )) {
         euroQualDrawnOn = at;
-        // Drawn once the first league phase is played, ladder moved first.
+        // Drawn once the first league phase is played. The ladder waits for
+        // the March play-offs (1.2.1), so it moves later (by the second
+        // edition's draw, checked below).
         final group = await fixturesOf(
           CompetitionKind.nationsLeague,
           europe,
@@ -183,7 +185,6 @@ void main() {
           group.where((f) => f.round == 'NGROUP').every((f) => f.played),
           isTrue,
         );
-        expect(await comp.hasWatchedDraw(id, 0, 'ncLadder:e0'), isTrue);
       }
       if (secondCupDrawnOn == null &&
           await comp.hasTournament(
@@ -193,6 +194,7 @@ void main() {
             edition: 1,
           )) {
         secondCupDrawnOn = at;
+        expect(await comp.hasWatchedDraw(id, 0, 'ncLadder:e0'), isTrue);
       }
       if (conmebolDrawnOn == null &&
           await comp.hasTournament(
