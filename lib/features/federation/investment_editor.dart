@@ -54,6 +54,9 @@ class InvestmentEditor extends StatefulWidget {
     super.key,
   });
 
+  /// A department's effect figure beside its slider.
+  static Key statKey(Department d) => Key('budget.sliderStat.${d.name}');
+
   /// Each department's building money kept up going into the cycle, whose
   /// part every effect line adds and names ("incl. building +3"); null for a
   /// cycle from before the building split, whose lines read as they always
@@ -182,6 +185,35 @@ class _InvestmentEditorState extends State<InvestmentEditor> {
     );
   }
 
+  /// What [value] in [dept] gives this cycle, building included: the same
+  /// total figure the campus detail sheet shows.
+  Widget _statChip(AppLocalizations l, Department dept, int value) {
+    final euros = widget.buildingEuros;
+    final total = DepartmentEffect.parts(
+      dept,
+      value,
+      buildingEuros: euros == null ? null : euros[dept] ?? 0,
+      naturalisationBuildingLevel: widget.naturalisationBuildingLevel,
+    ).total;
+    final on = total > 0;
+    return Container(
+      key: InvestmentEditor.statKey(dept),
+      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+      decoration: BoxDecoration(
+        border: Border.all(
+          color: on ? AppColors.positive : AppColors.outlineVariant,
+        ),
+      ),
+      child: Text(
+        DepartmentEffect.figure(l, dept, total),
+        style: AppTypography.labelSmall.copyWith(
+          fontWeight: FontWeight.w700,
+          color: on ? AppColors.positive : AppColors.onSurfaceVariant,
+        ),
+      ),
+    );
+  }
+
   Widget _slider(Department dept, int value, {bool enabled = true}) {
     final l = AppLocalizations.of(context);
     final movable = enabled && !widget.readOnly;
@@ -215,6 +247,10 @@ class _InvestmentEditorState extends State<InvestmentEditor> {
                       : AppColors.onSurfaceVariant,
                 ),
               ),
+              if (widget.showEffects) ...[
+                const SizedBox(width: AppSpacing.sm),
+                _statChip(l, dept, value),
+              ],
             ],
           ),
           Slider(

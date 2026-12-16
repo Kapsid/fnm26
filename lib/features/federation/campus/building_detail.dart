@@ -103,12 +103,7 @@ class BuildingDetail extends ConsumerWidget {
     final b = read.buildings.firstWhere((x) => x.department == d);
     final standing = read.data.standing;
     final effectEuros = standing.effectEuros;
-    final parts = DepartmentEffect.parts(
-      d,
-      b.spend,
-      buildingEuros: effectEuros == null ? null : effectEuros[d] ?? 0,
-      naturalisationBuildingLevel: b.levelBefore,
-    );
+    final parts = campusParts(b, standing);
     final free =
         ref.watch(federationFundsProvider(careerId)).valueOrNull?.free ?? 0;
     final available = read.settled ? investmentTotal(read.spend) : free;

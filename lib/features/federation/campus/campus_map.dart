@@ -61,6 +61,22 @@ CampusRead? readCampus(WidgetRef ref, int careerId) {
   );
 }
 
+/// What [b] gives this cycle under [standing]: the total and the building's
+/// part, as the detail sheet, the phone's rows, the map's labels and the
+/// budget sliders all show it.
+({int total, int building}) campusParts(
+  CampusBuilding b,
+  BuildingStanding standing,
+) {
+  final euros = standing.effectEuros;
+  return DepartmentEffect.parts(
+    b.department,
+    b.spend,
+    buildingEuros: euros == null ? null : euros[b.department] ?? 0,
+    naturalisationBuildingLevel: b.levelBefore,
+  );
+}
+
 /// The Facilities tab: the federation's campus as a top-down map, the
 /// national stadium in the middle and a building per department around it.
 /// Tapping a building opens what it gives and this cycle's slider for it: in
@@ -124,6 +140,7 @@ class _CampusTabState extends ConsumerState<CampusTab> {
       careerId: widget.careerId,
       stadiumName: read.data.stadiumName,
       stadiumCapacity: read.data.stadiumCapacity,
+      standing: read.data.standing,
       onBuilding: (d) => unawaited(_open(d)),
     );
     if (widget.wide) {
@@ -216,13 +233,7 @@ class _BuildingRow extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final b = building;
     final d = b.department;
-    final euros = standing.effectEuros;
-    final parts = DepartmentEffect.parts(
-      d,
-      b.spend,
-      buildingEuros: euros == null ? null : euros[d] ?? 0,
-      naturalisationBuildingLevel: b.levelBefore,
-    );
+    final parts = campusParts(b, standing);
     final color = b.decaying ? AppColors.warning : AppColors.onSurfaceVariant;
     return Padding(
       padding: const EdgeInsets.fromLTRB(
@@ -288,10 +299,15 @@ class CampusMap extends StatefulWidget {
     required this.onBuilding,
     this.stadiumName,
     this.stadiumCapacity,
+    this.standing,
     super.key,
   });
 
   final CampusScene scene;
+
+  /// The buildings going into the cycle, for each label's effect figure
+  /// (none without it).
+  final BuildingStanding? standing;
   final int careerId;
   final ValueChanged<Department> onBuilding;
   final String? stadiumName;
@@ -299,6 +315,9 @@ class CampusMap extends StatefulWidget {
 
   /// A building's tap target (its plot and its label).
   static Key buildingKey(Department d) => Key('campus.building.${d.name}');
+
+  /// A building's effect figure on its label.
+  static Key statKey(Department d) => Key('campus.stat.${d.name}');
 
   /// The national stadium's tap target.
   static const Key stadiumKey = Key('campus.stadium');
@@ -380,6 +399,14 @@ class _CampusMapState extends State<CampusMap> {
                         ? '${l.federationLevelBadge(b.level)} ↓'
                         : l.federationLevelBadge(b.level),
                     fading: b.decaying,
+                    stat: widget.standing == null
+                        ? null
+                        : DepartmentEffect.figure(
+                            l,
+                            b.department,
+                            campusParts(b, widget.standing!).total,
+                          ),
+                    statKey: CampusMap.statKey(b.department),
                   ),
                 ),
             ],
@@ -438,9 +465,15 @@ class _Label extends StatelessWidget {
     this.chip,
     this.fading = false,
     this.center = false,
+    this.stat,
+    this.statKey,
   });
 
   final String text;
+
+  /// What the building gives this cycle, after its name.
+  final String? stat;
+  final Key? statKey;
   final String? chip;
   final bool fading;
   final bool center;
@@ -479,6 +512,17 @@ class _Label extends StatelessWidget {
               color: fading ? AppColors.warning : AppColors.onSurfaceVariant,
             ),
           ),
+          if (stat != null) ...[
+            const SizedBox(width: 6),
+            Text(
+              stat!,
+              key: statKey,
+              style: mono.copyWith(
+                fontWeight: FontWeight.w700,
+                color: AppColors.positive,
+              ),
+            ),
+          ],
         ],
       ),
     );
