@@ -22503,4 +22503,64 @@ class AppLocalizationsJa extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return '候補は上限$max人を$over人超えています。コーチは印の付いた選手の放出を提案しています。そのまま放出するか、別の選手を選んでください。';
   }
+
+  @override
+  String get progressTitle => '成長';
+
+  @override
+  String get progressSquadAverage => 'チーム平均（上位23人）';
+
+  @override
+  String get progressWorldRank => '世界ランク';
+
+  @override
+  String get progressRankPoints => 'ランキングポイント';
+
+  @override
+  String get progressBestPlayer => '最高の選手';
+
+  @override
+  String get progressHomegrown => '自国育成選手';
+
+  @override
+  String get progressHomegrownBest => '最高の自国育成選手';
+
+  @override
+  String get progressNaturalized => 'このサイクルの帰化選手';
+
+  @override
+  String get progressBuildings => '連盟の施設';
+
+  @override
+  String get progressFromTo => 'サイクル開始 / 現在';
+
+  @override
+  String get progressTrendTitle => '年ごとの成長';
+
+  @override
+  String get progressTrendSquad => 'チーム平均';
+
+  @override
+  String get progressTrendRank => '世界ランク';
+
+  @override
+  String get progressTrendEmpty => 'プレーした1年ごとに線が1点ずつ伸びます。';
+
+  @override
+  String rankingHintNext(int points) {
+    return '順位を1つ上げるまで${points}pt';
+  }
+
+  @override
+  String get rankingHintTop => '世界1位';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return '同程度の順位の相手に対して。予選 勝利$win、引き分け$draw。親善試合 勝利$friendlyWin、引き分け$friendlyDraw。';
+  }
 }

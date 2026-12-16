@@ -23699,4 +23699,65 @@ class AppLocalizationsCs extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'Kádr má o $over hráčů víc než maximum $max. Trenér navrhuje propustit označené hráče: propusťte je, nebo vyberte jiné.';
   }
+
+  @override
+  String get progressTitle => 'Pokrok';
+
+  @override
+  String get progressSquadAverage => 'Průměr kádru (nejlepších 23)';
+
+  @override
+  String get progressWorldRank => 'Světové pořadí';
+
+  @override
+  String get progressRankPoints => 'Body v žebříčku';
+
+  @override
+  String get progressBestPlayer => 'Nejlepší hráč';
+
+  @override
+  String get progressHomegrown => 'Odchovanci';
+
+  @override
+  String get progressHomegrownBest => 'Nejlepší odchovanec';
+
+  @override
+  String get progressNaturalized => 'Naturalizováno v tomto cyklu';
+
+  @override
+  String get progressBuildings => 'Budovy svazu';
+
+  @override
+  String get progressFromTo => 'Začátek cyklu / nyní';
+
+  @override
+  String get progressTrendTitle => 'Pokrok po letech';
+
+  @override
+  String get progressTrendSquad => 'Průměr kádru';
+
+  @override
+  String get progressTrendRank => 'Světové pořadí';
+
+  @override
+  String get progressTrendEmpty =>
+      'Křivka přibývá o jeden bod za každý odehraný rok.';
+
+  @override
+  String rankingHintNext(int points) {
+    return '$points b. na posun o jedno místo';
+  }
+
+  @override
+  String get rankingHintTop => 'Světová jednička';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'Proti týmu s podobným pořadím. Kvalifikace výhra $win, remíza $draw. Přátelák výhra $friendlyWin, remíza $friendlyDraw.';
+  }
 }

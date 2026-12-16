@@ -130,6 +130,7 @@ import 'package:fnm/features/hub/hub_event.dart'
         nextEventProvider,
         worldCupQualDrawKind;
 import 'package:fnm/features/hub/objective_providers.dart';
+import 'package:fnm/features/hub/progress_providers.dart';
 import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/manager/manager_providers.dart';
 import 'package:fnm/features/match/live_match_season.dart' show LiveMatchSeason;
@@ -3244,6 +3245,9 @@ class SeasonService implements LiveMatchSeason {
     await _ref.read(sponsorServiceProvider).settleUnanswered(careerId);
     // And the year's individual trophies, once a year has actually finished.
     await _settleAwards(careerId);
+    // And the year's progress snapshot (squad average and world standing),
+    // once a year, for the progress card's line.
+    await recordProgressSnapshot(_ref, careerId);
     // Where this step began: a step that walks the world matchday by
     // matchday pauses once it has gone a quarter from here (see
     // [stepStopBefore]).

@@ -23289,4 +23289,65 @@ class AppLocalizationsMs extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'Skuad melebihi had maksimum $max sebanyak $over. Jurulatih mencadangkan pemain yang ditanda dilepaskan: lepaskan mereka atau pilih yang lain.';
   }
+
+  @override
+  String get progressTitle => 'Kemajuan';
+
+  @override
+  String get progressSquadAverage => 'Purata skuad (23 terbaik)';
+
+  @override
+  String get progressWorldRank => 'Ranking dunia';
+
+  @override
+  String get progressRankPoints => 'Mata ranking';
+
+  @override
+  String get progressBestPlayer => 'Pemain terbaik';
+
+  @override
+  String get progressHomegrown => 'Pemain binaan sendiri';
+
+  @override
+  String get progressHomegrownBest => 'Pemain binaan terbaik';
+
+  @override
+  String get progressNaturalized => 'Dinaturalisasikan kitaran ini';
+
+  @override
+  String get progressBuildings => 'Bangunan persekutuan';
+
+  @override
+  String get progressFromTo => 'Awal kitaran / kini';
+
+  @override
+  String get progressTrendTitle => 'Kemajuan mengikut tahun';
+
+  @override
+  String get progressTrendSquad => 'Purata skuad';
+
+  @override
+  String get progressTrendRank => 'Ranking dunia';
+
+  @override
+  String get progressTrendEmpty =>
+      'Garis bertambah satu titik bagi setiap tahun yang dimainkan.';
+
+  @override
+  String rankingHintNext(int points) {
+    return '$points mata untuk naik satu tangga';
+  }
+
+  @override
+  String get rankingHintTop => 'Nombor satu dunia';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'Menentang pasukan ranking setara. Kelayakan menang $win, seri $draw. Persahabatan menang $friendlyWin, seri $friendlyDraw.';
+  }
 }

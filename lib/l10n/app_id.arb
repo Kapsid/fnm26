@@ -5891,5 +5891,22 @@
   "hubEventYouthPoolOverSub": "Pelatih menyarankan siapa yang dilepas ({count})",
   "youthPoolSuggested": "Saran pelatih",
   "youthPoolReleaseSuggested": "Lepas yang disarankan",
-  "youthPoolSuggestNote": "Skuad kelebihan {over} dari batas maksimum {max}. Pelatih menyarankan melepas pemain yang ditandai: lepas mereka atau pilih yang lain."
+  "youthPoolSuggestNote": "Skuad kelebihan {over} dari batas maksimum {max}. Pelatih menyarankan melepas pemain yang ditandai: lepas mereka atau pilih yang lain.",
+  "progressTitle": "Kemajuan",
+  "progressSquadAverage": "Rata-rata skuad (23 terbaik)",
+  "progressWorldRank": "Peringkat dunia",
+  "progressRankPoints": "Poin peringkat",
+  "progressBestPlayer": "Pemain terbaik",
+  "progressHomegrown": "Pemain binaan sendiri",
+  "progressHomegrownBest": "Pemain binaan terbaik",
+  "progressNaturalized": "Dinaturalisasi siklus ini",
+  "progressBuildings": "Gedung federasi",
+  "progressFromTo": "Awal siklus / sekarang",
+  "progressTrendTitle": "Kemajuan per tahun",
+  "progressTrendSquad": "Rata-rata skuad",
+  "progressTrendRank": "Peringkat dunia",
+  "progressTrendEmpty": "Garis bertambah satu titik setiap tahun yang dimainkan.",
+  "rankingHintNext": "{points} poin untuk naik satu peringkat",
+  "rankingHintTop": "Nomor satu dunia",
+  "rankingHintResults": "Melawan tim berperingkat serupa. Kualifikasi menang {win}, seri {draw}. Uji coba menang {friendlyWin}, seri {friendlyDraw}."
 }

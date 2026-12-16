@@ -5891,5 +5891,22 @@
   "hubEventYouthPoolOverSub": "Tréner navrhuje, koho prepustiť ({count})",
   "youthPoolSuggested": "Návrh trénera",
   "youthPoolReleaseSuggested": "Prepustiť navrhnutých",
-  "youthPoolSuggestNote": "Káder má o {over} hráčov viac ako maximum {max}. Tréner navrhuje prepustiť označených hráčov: prepustite ich, alebo vyberte iných."
+  "youthPoolSuggestNote": "Káder má o {over} hráčov viac ako maximum {max}. Tréner navrhuje prepustiť označených hráčov: prepustite ich, alebo vyberte iných.",
+  "progressTitle": "Pokrok",
+  "progressSquadAverage": "Priemer kádra (najlepších 23)",
+  "progressWorldRank": "Svetové poradie",
+  "progressRankPoints": "Body v rebríčku",
+  "progressBestPlayer": "Najlepší hráč",
+  "progressHomegrown": "Odchovanci",
+  "progressHomegrownBest": "Najlepší odchovanec",
+  "progressNaturalized": "Naturalizovaní v tomto cykle",
+  "progressBuildings": "Budovy zväzu",
+  "progressFromTo": "Začiatok cyklu / teraz",
+  "progressTrendTitle": "Pokrok po rokoch",
+  "progressTrendSquad": "Priemer kádra",
+  "progressTrendRank": "Svetové poradie",
+  "progressTrendEmpty": "Krivka pribúda o jeden bod za každý odohraný rok.",
+  "rankingHintNext": "{points} b. na posun o jedno miesto",
+  "rankingHintTop": "Svetová jednotka",
+  "rankingHintResults": "Proti tímu s podobným poradím. Kvalifikácia výhra {win}, remíza {draw}. Prípravný zápas výhra {friendlyWin}, remíza {friendlyDraw}."
 }

@@ -5891,5 +5891,22 @@
   "hubEventYouthPoolOverSub": "Tränaren föreslår vilka som ska släppas ({count})",
   "youthPoolSuggested": "Tränarens förslag",
   "youthPoolReleaseSuggested": "Släpp föreslagna",
-  "youthPoolSuggestNote": "Truppen är {over} över maxgränsen på {max}. Tränaren föreslår att de markerade spelarna släpps: släpp dem eller välj andra."
+  "youthPoolSuggestNote": "Truppen är {over} över maxgränsen på {max}. Tränaren föreslår att de markerade spelarna släpps: släpp dem eller välj andra.",
+  "progressTitle": "Framsteg",
+  "progressSquadAverage": "Truppsnitt (bästa 23)",
+  "progressWorldRank": "Världsranking",
+  "progressRankPoints": "Rankingpoäng",
+  "progressBestPlayer": "Bästa spelare",
+  "progressHomegrown": "Egna produkter",
+  "progressHomegrownBest": "Bästa egna produkt",
+  "progressNaturalized": "Naturaliserade denna cykel",
+  "progressBuildings": "Förbundets byggnader",
+  "progressFromTo": "Cykelstart / nu",
+  "progressTrendTitle": "Framsteg år för år",
+  "progressTrendSquad": "Truppsnitt",
+  "progressTrendRank": "Världsranking",
+  "progressTrendEmpty": "Linjen växer med en punkt för varje spelat år.",
+  "rankingHintNext": "{points} poäng för att klättra en plats",
+  "rankingHintTop": "Världsetta",
+  "rankingHintResults": "Mot ett lag med liknande ranking. Kval vinst {win}, oavgjort {draw}. Träningsmatch vinst {friendlyWin}, oavgjort {friendlyDraw}."
 }

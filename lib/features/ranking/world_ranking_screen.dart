@@ -18,6 +18,7 @@ import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/nation/nation_short_names.dart';
+import 'package:fnm/features/hub/progress_views.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/features/shell/detail_pane_host.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -362,49 +363,57 @@ class RankTeamCard extends ConsumerWidget {
         vertical: 14,
       ),
       onTap: () => _openRankHistory(context, careerId: careerId, data: data),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          FlagDisc(me.code, size: 40),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                WholeText(
-                  '#$rank ${me.name}',
-                  shortText: '#$rank ${me.shortCode}',
-                  maxLines: 1,
-                  shrinkBeforeShortening: 1,
-                  breakWords: false,
-                  style: AppTypography.titleMedium,
+          Row(
+            children: [
+              FlagDisc(me.code, size: 40),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    WholeText(
+                      '#$rank ${me.name}',
+                      shortText: '#$rank ${me.shortCode}',
+                      maxLines: 1,
+                      shrinkBeforeShortening: 1,
+                      breakWords: false,
+                      style: AppTypography.titleMedium,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${_movementGlyph(movement)} '
+                              '${caption.capsIn(l.localeName)} · $points'
+                          .trimLeft(),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.labelSmall.copyWith(
+                        color: _movementColor(movement),
+                        letterSpacing: 0,
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  '${_movementGlyph(movement)} '
-                          '${caption.capsIn(l.localeName)} · $points'
-                      .trimLeft(),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.labelSmall.copyWith(
-                    color: _movementColor(movement),
-                    letterSpacing: 0,
+              ),
+              if (history != null && history.length >= 2) ...[
+                const SizedBox(width: 12),
+                Semantics(
+                  label: l.rankingTrend,
+                  child: SizedBox(
+                    width: 80,
+                    height: 36,
+                    child: CustomPaint(painter: RankSparklinePainter(history)),
                   ),
                 ),
               ],
-            ),
+            ],
           ),
-          if (history != null && history.length >= 2) ...[
-            const SizedBox(width: 12),
-            Semantics(
-              label: l.rankingTrend,
-              child: SizedBox(
-                width: 80,
-                height: 36,
-                child: CustomPaint(painter: RankSparklinePainter(history)),
-              ),
-            ),
-          ],
+          // What one more place costs, and what a result is worth.
+          RankingHintLine(data: data),
         ],
       ),
     );

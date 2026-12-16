@@ -5891,5 +5891,22 @@
   "hubEventYouthPoolOverSub": "HLV đề xuất người cần chia tay ({count})",
   "youthPoolSuggested": "HLV đề xuất",
   "youthPoolReleaseSuggested": "Chia tay người được đề xuất",
-  "youthPoolSuggestNote": "Nhóm vượt mức tối đa {max} người là {over}. HLV đề xuất chia tay các cầu thủ được đánh dấu: chia tay họ hoặc chọn người khác."
+  "youthPoolSuggestNote": "Nhóm vượt mức tối đa {max} người là {over}. HLV đề xuất chia tay các cầu thủ được đánh dấu: chia tay họ hoặc chọn người khác.",
+  "progressTitle": "Tiến bộ",
+  "progressSquadAverage": "Trung bình đội hình (23 người tốt nhất)",
+  "progressWorldRank": "Thứ hạng thế giới",
+  "progressRankPoints": "Điểm xếp hạng",
+  "progressBestPlayer": "Cầu thủ hay nhất",
+  "progressHomegrown": "Cầu thủ tự đào tạo",
+  "progressHomegrownBest": "Cầu thủ tự đào tạo hay nhất",
+  "progressNaturalized": "Nhập tịch trong chu kỳ này",
+  "progressBuildings": "Cơ sở liên đoàn",
+  "progressFromTo": "Đầu chu kỳ / hiện tại",
+  "progressTrendTitle": "Tiến bộ theo năm",
+  "progressTrendSquad": "Trung bình đội hình",
+  "progressTrendRank": "Thứ hạng thế giới",
+  "progressTrendEmpty": "Đường biểu diễn thêm một điểm cho mỗi năm thi đấu.",
+  "rankingHintNext": "Cần {points} điểm để lên một bậc",
+  "rankingHintTop": "Số một thế giới",
+  "rankingHintResults": "Gặp đội có thứ hạng tương đương. Vòng loại thắng {win}, hòa {draw}. Giao hữu thắng {friendlyWin}, hòa {friendlyDraw}."
 }

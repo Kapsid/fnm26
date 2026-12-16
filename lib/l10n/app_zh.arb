@@ -5891,5 +5891,22 @@
   "hubEventYouthPoolOverSub": "教练建议放走的球员（{count}）",
   "youthPoolSuggested": "教练建议",
   "youthPoolReleaseSuggested": "按建议放走",
-  "youthPoolSuggestNote": "人才库比上限{max}人多出{over}人。教练建议放走已标记的球员：放走他们，或改选其他人。"
+  "youthPoolSuggestNote": "人才库比上限{max}人多出{over}人。教练建议放走已标记的球员：放走他们，或改选其他人。",
+  "progressTitle": "进步",
+  "progressSquadAverage": "阵容平均（最佳23人）",
+  "progressWorldRank": "世界排名",
+  "progressRankPoints": "排名积分",
+  "progressBestPlayer": "最佳球员",
+  "progressHomegrown": "本土培养球员",
+  "progressHomegrownBest": "最佳本土培养球员",
+  "progressNaturalized": "本周期归化球员",
+  "progressBuildings": "足协设施",
+  "progressFromTo": "周期开始 / 现在",
+  "progressTrendTitle": "逐年进步",
+  "progressTrendSquad": "阵容平均",
+  "progressTrendRank": "世界排名",
+  "progressTrendEmpty": "每踢完一年，曲线增加一个点。",
+  "rankingHintNext": "再得{points}分可上升一位",
+  "rankingHintTop": "世界第一",
+  "rankingHintResults": "对阵排名相近的球队。预选赛 胜{win}，平{draw}。友谊赛 胜{friendlyWin}，平{friendlyDraw}。"
 }

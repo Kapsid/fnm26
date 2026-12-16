@@ -5891,5 +5891,22 @@
   "hubEventYouthPoolOverSub": "Trener predlaže koga otpustiti ({count})",
   "youthPoolSuggested": "Prijedlog trenera",
   "youthPoolReleaseSuggested": "Otpusti predložene",
-  "youthPoolSuggestNote": "Kadar je {over} iznad maksimuma od {max}. Trener predlaže otpustiti označene igrače: otpustite ih ili odaberite druge."
+  "youthPoolSuggestNote": "Kadar je {over} iznad maksimuma od {max}. Trener predlaže otpustiti označene igrače: otpustite ih ili odaberite druge.",
+  "progressTitle": "Napredak",
+  "progressSquadAverage": "Prosjek momčadi (najboljih 23)",
+  "progressWorldRank": "Svjetski poredak",
+  "progressRankPoints": "Bodovi na ljestvici",
+  "progressBestPlayer": "Najbolji igrač",
+  "progressHomegrown": "Domaći proizvodi",
+  "progressHomegrownBest": "Najbolji domaći proizvod",
+  "progressNaturalized": "Naturalizirani u ovom ciklusu",
+  "progressBuildings": "Zgrade saveza",
+  "progressFromTo": "Početak ciklusa / sada",
+  "progressTrendTitle": "Napredak po godinama",
+  "progressTrendSquad": "Prosjek momčadi",
+  "progressTrendRank": "Svjetski poredak",
+  "progressTrendEmpty": "Linija raste za jednu točku svake odigrane godine.",
+  "rankingHintNext": "{points} bod. za jedno mjesto više",
+  "rankingHintTop": "Prvi na svijetu",
+  "rankingHintResults": "Protiv momčadi sličnog poretka. Kvalifikacije pobjeda {win}, neriješeno {draw}. Prijateljska pobjeda {friendlyWin}, neriješeno {friendlyDraw}."
 }

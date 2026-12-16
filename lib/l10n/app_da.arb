@@ -5891,5 +5891,22 @@
   "hubEventYouthPoolOverSub": "Træneren foreslår, hvem der skal frigives ({count})",
   "youthPoolSuggested": "Trænerens forslag",
   "youthPoolReleaseSuggested": "Frigiv forslag",
-  "youthPoolSuggestNote": "Truppen er {over} over sit maksimum på {max}. Træneren foreslår at frigive de markerede spillere: frigiv dem, eller vælg andre."
+  "youthPoolSuggestNote": "Truppen er {over} over sit maksimum på {max}. Træneren foreslår at frigive de markerede spillere: frigiv dem, eller vælg andre.",
+  "progressTitle": "Fremgang",
+  "progressSquadAverage": "Trupgennemsnit (bedste 23)",
+  "progressWorldRank": "Verdensrangering",
+  "progressRankPoints": "Ranglistepoint",
+  "progressBestPlayer": "Bedste spiller",
+  "progressHomegrown": "Egne talenter",
+  "progressHomegrownBest": "Bedste egne talent",
+  "progressNaturalized": "Naturaliseret i denne cyklus",
+  "progressBuildings": "Forbundets bygninger",
+  "progressFromTo": "Cyklusstart / nu",
+  "progressTrendTitle": "Fremgang år for år",
+  "progressTrendSquad": "Trupgennemsnit",
+  "progressTrendRank": "Verdensrangering",
+  "progressTrendEmpty": "Linjen vokser med ét punkt for hvert spillet år.",
+  "rankingHintNext": "{points} point for at rykke én plads op",
+  "rankingHintTop": "Verdens nummer ét",
+  "rankingHintResults": "Mod et hold med lignende rang. Kvalifikation sejr {win}, uafgjort {draw}. Venskabskamp sejr {friendlyWin}, uafgjort {friendlyDraw}."
 }

@@ -5891,5 +5891,22 @@
   "hubEventYouthPoolOverSub": "L'entraîneur suggère qui libérer ({count})",
   "youthPoolSuggested": "Suggestion du coach",
   "youthPoolReleaseSuggested": "Libérer la suggestion",
-  "youthPoolSuggestNote": "Le groupe dépasse de {over} son maximum de {max}. L'entraîneur suggère de libérer les joueurs marqués : libérez-les ou choisissez-en d'autres."
+  "youthPoolSuggestNote": "Le groupe dépasse de {over} son maximum de {max}. L'entraîneur suggère de libérer les joueurs marqués : libérez-les ou choisissez-en d'autres.",
+  "progressTitle": "Progression",
+  "progressSquadAverage": "Moyenne de l'effectif (23 meilleurs)",
+  "progressWorldRank": "Rang mondial",
+  "progressRankPoints": "Points au classement",
+  "progressBestPlayer": "Meilleur joueur",
+  "progressHomegrown": "Joueurs formés au pays",
+  "progressHomegrownBest": "Meilleur joueur formé au pays",
+  "progressNaturalized": "Naturalisés ce cycle",
+  "progressBuildings": "Bâtiments de la fédération",
+  "progressFromTo": "Début du cycle / maintenant",
+  "progressTrendTitle": "Progression par année",
+  "progressTrendSquad": "Moyenne de l'effectif",
+  "progressTrendRank": "Rang mondial",
+  "progressTrendEmpty": "La courbe gagne un point par année jouée.",
+  "rankingHintNext": "{points} pts pour gagner une place",
+  "rankingHintTop": "Numéro un mondial",
+  "rankingHintResults": "Contre une équipe de rang proche. Qualifications victoire {win}, nul {draw}. Amical victoire {friendlyWin}, nul {friendlyDraw}."
 }

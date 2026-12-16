@@ -23209,4 +23209,65 @@ class AppLocalizationsHi extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'पूल अपनी अधिकतम सीमा $max से $over ऊपर है। कोच चिह्नित खिलाड़ियों को रिलीज़ करने का सुझाव देते हैं: उन्हें रिलीज़ करें या दूसरों को चुनें।';
   }
+
+  @override
+  String get progressTitle => 'प्रगति';
+
+  @override
+  String get progressSquadAverage => 'स्क्वॉड औसत (सर्वश्रेष्ठ 23)';
+
+  @override
+  String get progressWorldRank => 'विश्व रैंक';
+
+  @override
+  String get progressRankPoints => 'रैंकिंग अंक';
+
+  @override
+  String get progressBestPlayer => 'सर्वश्रेष्ठ खिलाड़ी';
+
+  @override
+  String get progressHomegrown => 'घरेलू अकादमी के खिलाड़ी';
+
+  @override
+  String get progressHomegrownBest => 'सर्वश्रेष्ठ घरेलू खिलाड़ी';
+
+  @override
+  String get progressNaturalized => 'इस चक्र में नागरिकता पाए';
+
+  @override
+  String get progressBuildings => 'महासंघ की इमारतें';
+
+  @override
+  String get progressFromTo => 'चक्र की शुरुआत / अभी';
+
+  @override
+  String get progressTrendTitle => 'साल-दर-साल प्रगति';
+
+  @override
+  String get progressTrendSquad => 'स्क्वॉड औसत';
+
+  @override
+  String get progressTrendRank => 'विश्व रैंक';
+
+  @override
+  String get progressTrendEmpty =>
+      'हर खेले गए साल के साथ रेखा एक बिंदु बढ़ती है।';
+
+  @override
+  String rankingHintNext(int points) {
+    return 'एक स्थान ऊपर जाने के लिए $points अंक';
+  }
+
+  @override
+  String get rankingHintTop => 'दुनिया में नंबर एक';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'समान रैंक की टीम के विरुद्ध। क्वालीफ़ायर जीत $win, ड्रॉ $draw। मैत्री मैच जीत $friendlyWin, ड्रॉ $friendlyDraw।';
+  }
 }

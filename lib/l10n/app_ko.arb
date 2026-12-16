@@ -5891,5 +5891,22 @@
   "hubEventYouthPoolOverSub": "코치가 방출 대상을 제안합니다 ({count})",
   "youthPoolSuggested": "코치 제안",
   "youthPoolReleaseSuggested": "제안대로 방출",
-  "youthPoolSuggestNote": "풀이 최대 {max}명보다 {over}명 많습니다. 코치가 표시된 선수의 방출을 제안합니다. 그대로 방출하거나 다른 선수를 고르세요."
+  "youthPoolSuggestNote": "풀이 최대 {max}명보다 {over}명 많습니다. 코치가 표시된 선수의 방출을 제안합니다. 그대로 방출하거나 다른 선수를 고르세요.",
+  "progressTitle": "발전",
+  "progressSquadAverage": "스쿼드 평균 (상위 23명)",
+  "progressWorldRank": "세계 순위",
+  "progressRankPoints": "랭킹 포인트",
+  "progressBestPlayer": "최고 선수",
+  "progressHomegrown": "자체 육성 선수",
+  "progressHomegrownBest": "최고 자체 육성 선수",
+  "progressNaturalized": "이번 주기 귀화 선수",
+  "progressBuildings": "협회 시설",
+  "progressFromTo": "주기 시작 / 현재",
+  "progressTrendTitle": "연도별 발전",
+  "progressTrendSquad": "스쿼드 평균",
+  "progressTrendRank": "세계 순위",
+  "progressTrendEmpty": "한 해를 치를 때마다 선에 점이 하나씩 늘어납니다.",
+  "rankingHintNext": "한 계단 오르려면 {points}점",
+  "rankingHintTop": "세계 1위",
+  "rankingHintResults": "비슷한 순위의 팀 상대. 예선 승리 {win}, 무승부 {draw}. 친선전 승리 {friendlyWin}, 무승부 {friendlyDraw}."
 }

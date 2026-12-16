@@ -23760,4 +23760,65 @@ class AppLocalizationsRo extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'Lotul depășește cu $over maximul de $max. Antrenorul sugerează eliberarea jucătorilor marcați: eliberează-i sau alege alții.';
   }
+
+  @override
+  String get progressTitle => 'Progres';
+
+  @override
+  String get progressSquadAverage => 'Media lotului (cei mai buni 23)';
+
+  @override
+  String get progressWorldRank => 'Locul mondial';
+
+  @override
+  String get progressRankPoints => 'Puncte în clasament';
+
+  @override
+  String get progressBestPlayer => 'Cel mai bun jucător';
+
+  @override
+  String get progressHomegrown => 'Jucători crescuți acasă';
+
+  @override
+  String get progressHomegrownBest => 'Cel mai bun jucător crescut acasă';
+
+  @override
+  String get progressNaturalized => 'Naturalizați în acest ciclu';
+
+  @override
+  String get progressBuildings => 'Clădirile federației';
+
+  @override
+  String get progressFromTo => 'Început de ciclu / acum';
+
+  @override
+  String get progressTrendTitle => 'Progres pe ani';
+
+  @override
+  String get progressTrendSquad => 'Media lotului';
+
+  @override
+  String get progressTrendRank => 'Locul mondial';
+
+  @override
+  String get progressTrendEmpty =>
+      'Linia crește cu un punct pentru fiecare an jucat.';
+
+  @override
+  String rankingHintNext(int points) {
+    return '$points pct. pentru a urca un loc';
+  }
+
+  @override
+  String get rankingHintTop => 'Locul întâi mondial';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'Contra unei echipe cu clasare similară. Preliminarii victorie $win, egal $draw. Amical victorie $friendlyWin, egal $friendlyDraw.';
+  }
 }

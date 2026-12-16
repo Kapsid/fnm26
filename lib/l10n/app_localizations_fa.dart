@@ -23290,4 +23290,65 @@ class AppLocalizationsFa extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'گروه $over نفر بیش از سقف $max است. مربی پیشنهاد می‌کند بازیکنان علامت‌خورده کنار گذاشته شوند: آن‌ها را کنار بگذارید یا دیگران را انتخاب کنید.';
   }
+
+  @override
+  String get progressTitle => 'پیشرفت';
+
+  @override
+  String get progressSquadAverage => 'میانگین تیم (۲۳ برتر)';
+
+  @override
+  String get progressWorldRank => 'رده جهانی';
+
+  @override
+  String get progressRankPoints => 'امتیاز رنکینگ';
+
+  @override
+  String get progressBestPlayer => 'بهترین بازیکن';
+
+  @override
+  String get progressHomegrown => 'بازیکنان پرورش‌یافته';
+
+  @override
+  String get progressHomegrownBest => 'بهترین پرورش‌یافته';
+
+  @override
+  String get progressNaturalized => 'تابعیت‌گرفته‌ها در این دوره';
+
+  @override
+  String get progressBuildings => 'ساختمان‌های فدراسیون';
+
+  @override
+  String get progressFromTo => 'آغاز دوره / اکنون';
+
+  @override
+  String get progressTrendTitle => 'پیشرفت سال به سال';
+
+  @override
+  String get progressTrendSquad => 'میانگین تیم';
+
+  @override
+  String get progressTrendRank => 'رده جهانی';
+
+  @override
+  String get progressTrendEmpty =>
+      'خط با هر سالی که بازی می‌شود یک نقطه بلندتر می‌شود.';
+
+  @override
+  String rankingHintNext(int points) {
+    return '$points امتیاز تا یک پله صعود';
+  }
+
+  @override
+  String get rankingHintTop => 'اول جهان';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'برابر تیمی با رده مشابه. مقدماتی برد $win، تساوی $draw. دوستانه برد $friendlyWin، تساوی $friendlyDraw.';
+  }
 }

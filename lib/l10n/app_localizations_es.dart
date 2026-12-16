@@ -23439,4 +23439,65 @@ class AppLocalizationsEs extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'El plantel supera en $over su máximo de $max. El técnico sugiere liberar a los jugadores marcados: libéralos o elige a otros.';
   }
+
+  @override
+  String get progressTitle => 'Progreso';
+
+  @override
+  String get progressSquadAverage => 'Media de la plantilla (mejores 23)';
+
+  @override
+  String get progressWorldRank => 'Puesto mundial';
+
+  @override
+  String get progressRankPoints => 'Puntos del ranking';
+
+  @override
+  String get progressBestPlayer => 'Mejor jugador';
+
+  @override
+  String get progressHomegrown => 'Jugadores de la cantera';
+
+  @override
+  String get progressHomegrownBest => 'Mejor canterano';
+
+  @override
+  String get progressNaturalized => 'Nacionalizados este ciclo';
+
+  @override
+  String get progressBuildings => 'Edificios de la federación';
+
+  @override
+  String get progressFromTo => 'Inicio del ciclo / ahora';
+
+  @override
+  String get progressTrendTitle => 'Progreso por año';
+
+  @override
+  String get progressTrendSquad => 'Media de la plantilla';
+
+  @override
+  String get progressTrendRank => 'Puesto mundial';
+
+  @override
+  String get progressTrendEmpty =>
+      'La línea suma un punto por cada año jugado.';
+
+  @override
+  String rankingHintNext(int points) {
+    return '$points pts para subir un puesto';
+  }
+
+  @override
+  String get rankingHintTop => 'Número uno del mundo';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'Ante un rival de ranking similar. Clasificación victoria $win, empate $draw. Amistoso victoria $friendlyWin, empate $friendlyDraw.';
+  }
 }

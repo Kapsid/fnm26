@@ -23437,4 +23437,65 @@ class AppLocalizationsEl extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'Το ρόστερ είναι $over πάνω από το μέγιστο των $max. Ο προπονητής προτείνει να αποδεσμεύσεις τους σημειωμένους παίκτες: αποδέσμευσέ τους ή διάλεξε άλλους.';
   }
+
+  @override
+  String get progressTitle => 'Πρόοδος';
+
+  @override
+  String get progressSquadAverage => 'Μέσος όρος ρόστερ (καλύτεροι 23)';
+
+  @override
+  String get progressWorldRank => 'Παγκόσμια θέση';
+
+  @override
+  String get progressRankPoints => 'Βαθμοί κατάταξης';
+
+  @override
+  String get progressBestPlayer => 'Καλύτερος παίκτης';
+
+  @override
+  String get progressHomegrown => 'Παίκτες από τις ακαδημίες';
+
+  @override
+  String get progressHomegrownBest => 'Καλύτερος από τις ακαδημίες';
+
+  @override
+  String get progressNaturalized => 'Πολιτογραφήσεις αυτού του κύκλου';
+
+  @override
+  String get progressBuildings => 'Κτίρια ομοσπονδίας';
+
+  @override
+  String get progressFromTo => 'Αρχή κύκλου / τώρα';
+
+  @override
+  String get progressTrendTitle => 'Πρόοδος ανά έτος';
+
+  @override
+  String get progressTrendSquad => 'Μέσος όρος ρόστερ';
+
+  @override
+  String get progressTrendRank => 'Παγκόσμια θέση';
+
+  @override
+  String get progressTrendEmpty =>
+      'Η γραμμή μεγαλώνει κατά ένα σημείο για κάθε χρονιά που παίζεται.';
+
+  @override
+  String rankingHintNext(int points) {
+    return '$points βαθμοί για μία θέση πάνω';
+  }
+
+  @override
+  String get rankingHintTop => 'Πρώτοι στον κόσμο';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'Απέναντι σε ομάδα παρόμοιας κατάταξης. Προκριματικά νίκη $win, ισοπαλία $draw. Φιλικό νίκη $friendlyWin, ισοπαλία $friendlyDraw.';
+  }
 }

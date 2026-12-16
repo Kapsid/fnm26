@@ -35655,6 +35655,113 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The pool is {over} over its maximum of {max}. The coach suggests releasing the marked players: release them, or pick others instead.'**
   String youthPoolSuggestNote(int over, int max);
+
+  /// End-of-cycle review: caption of the section comparing the nation at the cycle's start with now.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progressTitle;
+
+  /// Progress section and trend: mean overall of the 23 best players of the senior pool.
+  ///
+  /// In en, this message translates to:
+  /// **'Squad average (best 23)'**
+  String get progressSquadAverage;
+
+  /// Progress section: row label for the world ranking position.
+  ///
+  /// In en, this message translates to:
+  /// **'World rank'**
+  String get progressWorldRank;
+
+  /// Progress section: row label for the world ranking points.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranking points'**
+  String get progressRankPoints;
+
+  /// Progress section: row label, overall rating of the best player.
+  ///
+  /// In en, this message translates to:
+  /// **'Best player'**
+  String get progressBestPlayer;
+
+  /// Progress section: row label, number of academy products in the senior pool.
+  ///
+  /// In en, this message translates to:
+  /// **'Homegrown players'**
+  String get progressHomegrown;
+
+  /// Progress section: row label, overall rating of the best academy product.
+  ///
+  /// In en, this message translates to:
+  /// **'Best homegrown player'**
+  String get progressHomegrownBest;
+
+  /// Progress section: row label, number of players naturalised this cycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Naturalised this cycle'**
+  String get progressNaturalized;
+
+  /// Progress section: caption over the federation building levels.
+  ///
+  /// In en, this message translates to:
+  /// **'Federation buildings'**
+  String get progressBuildings;
+
+  /// Progress section: column heading, the value at the cycle's start and now.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle start / now'**
+  String get progressFromTo;
+
+  /// Federation screen: caption of the card with lines of squad average and world rank per year.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress by year'**
+  String get progressTrendTitle;
+
+  /// Trend card: legend of the squad average line.
+  ///
+  /// In en, this message translates to:
+  /// **'Squad average'**
+  String get progressTrendSquad;
+
+  /// Trend card: legend of the world rank line.
+  ///
+  /// In en, this message translates to:
+  /// **'World rank'**
+  String get progressTrendRank;
+
+  /// Trend card: shown while there are fewer than two years to draw.
+  ///
+  /// In en, this message translates to:
+  /// **'The line grows by one point every year you play.'**
+  String get progressTrendEmpty;
+
+  /// Ranking screen, own nation card: ranking points needed to pass the nation one place above.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} pts to climb one place'**
+  String rankingHintNext(int points);
+
+  /// Ranking screen, own nation card: shown instead of the points gap when the nation is first.
+  ///
+  /// In en, this message translates to:
+  /// **'Top of the world'**
+  String get rankingHintTop;
+
+  /// Ranking screen, own nation card: ranking points a 1-0 win or a draw against a side of similar rank is worth, in a qualifier and in a friendly. Values are signed numbers like +12.
+  ///
+  /// In en, this message translates to:
+  /// **'Vs a side of similar rank. Qualifier win {win}, draw {draw}. Friendly win {friendlyWin}, draw {friendlyDraw}.'**
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  );
 }
 
 class _AppLocalizationsDelegate

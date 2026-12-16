@@ -23662,4 +23662,65 @@ class AppLocalizationsHr extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'Kadar je $over iznad maksimuma od $max. Trener predlaže otpustiti označene igrače: otpustite ih ili odaberite druge.';
   }
+
+  @override
+  String get progressTitle => 'Napredak';
+
+  @override
+  String get progressSquadAverage => 'Prosjek momčadi (najboljih 23)';
+
+  @override
+  String get progressWorldRank => 'Svjetski poredak';
+
+  @override
+  String get progressRankPoints => 'Bodovi na ljestvici';
+
+  @override
+  String get progressBestPlayer => 'Najbolji igrač';
+
+  @override
+  String get progressHomegrown => 'Domaći proizvodi';
+
+  @override
+  String get progressHomegrownBest => 'Najbolji domaći proizvod';
+
+  @override
+  String get progressNaturalized => 'Naturalizirani u ovom ciklusu';
+
+  @override
+  String get progressBuildings => 'Zgrade saveza';
+
+  @override
+  String get progressFromTo => 'Početak ciklusa / sada';
+
+  @override
+  String get progressTrendTitle => 'Napredak po godinama';
+
+  @override
+  String get progressTrendSquad => 'Prosjek momčadi';
+
+  @override
+  String get progressTrendRank => 'Svjetski poredak';
+
+  @override
+  String get progressTrendEmpty =>
+      'Linija raste za jednu točku svake odigrane godine.';
+
+  @override
+  String rankingHintNext(int points) {
+    return '$points bod. za jedno mjesto više';
+  }
+
+  @override
+  String get rankingHintTop => 'Prvi na svijetu';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'Protiv momčadi sličnog poretka. Kvalifikacije pobjeda $win, neriješeno $draw. Prijateljska pobjeda $friendlyWin, neriješeno $friendlyDraw.';
+  }
 }

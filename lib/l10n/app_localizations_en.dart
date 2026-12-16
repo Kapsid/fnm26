@@ -23345,4 +23345,65 @@ class AppLocalizationsEn extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'The pool is $over over its maximum of $max. The coach suggests releasing the marked players: release them, or pick others instead.';
   }
+
+  @override
+  String get progressTitle => 'Progress';
+
+  @override
+  String get progressSquadAverage => 'Squad average (best 23)';
+
+  @override
+  String get progressWorldRank => 'World rank';
+
+  @override
+  String get progressRankPoints => 'Ranking points';
+
+  @override
+  String get progressBestPlayer => 'Best player';
+
+  @override
+  String get progressHomegrown => 'Homegrown players';
+
+  @override
+  String get progressHomegrownBest => 'Best homegrown player';
+
+  @override
+  String get progressNaturalized => 'Naturalised this cycle';
+
+  @override
+  String get progressBuildings => 'Federation buildings';
+
+  @override
+  String get progressFromTo => 'Cycle start / now';
+
+  @override
+  String get progressTrendTitle => 'Progress by year';
+
+  @override
+  String get progressTrendSquad => 'Squad average';
+
+  @override
+  String get progressTrendRank => 'World rank';
+
+  @override
+  String get progressTrendEmpty =>
+      'The line grows by one point every year you play.';
+
+  @override
+  String rankingHintNext(int points) {
+    return '$points pts to climb one place';
+  }
+
+  @override
+  String get rankingHintTop => 'Top of the world';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'Vs a side of similar rank. Qualifier win $win, draw $draw. Friendly win $friendlyWin, draw $friendlyDraw.';
+  }
 }

@@ -23307,4 +23307,65 @@ class AppLocalizationsSv extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'Truppen är $over över maxgränsen på $max. Tränaren föreslår att de markerade spelarna släpps: släpp dem eller välj andra.';
   }
+
+  @override
+  String get progressTitle => 'Framsteg';
+
+  @override
+  String get progressSquadAverage => 'Truppsnitt (bästa 23)';
+
+  @override
+  String get progressWorldRank => 'Världsranking';
+
+  @override
+  String get progressRankPoints => 'Rankingpoäng';
+
+  @override
+  String get progressBestPlayer => 'Bästa spelare';
+
+  @override
+  String get progressHomegrown => 'Egna produkter';
+
+  @override
+  String get progressHomegrownBest => 'Bästa egna produkt';
+
+  @override
+  String get progressNaturalized => 'Naturaliserade denna cykel';
+
+  @override
+  String get progressBuildings => 'Förbundets byggnader';
+
+  @override
+  String get progressFromTo => 'Cykelstart / nu';
+
+  @override
+  String get progressTrendTitle => 'Framsteg år för år';
+
+  @override
+  String get progressTrendSquad => 'Truppsnitt';
+
+  @override
+  String get progressTrendRank => 'Världsranking';
+
+  @override
+  String get progressTrendEmpty =>
+      'Linjen växer med en punkt för varje spelat år.';
+
+  @override
+  String rankingHintNext(int points) {
+    return '$points poäng för att klättra en plats';
+  }
+
+  @override
+  String get rankingHintTop => 'Världsetta';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'Mot ett lag med liknande ranking. Kval vinst $win, oavgjort $draw. Träningsmatch vinst $friendlyWin, oavgjort $friendlyDraw.';
+  }
 }

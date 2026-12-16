@@ -23648,4 +23648,64 @@ class AppLocalizationsAr extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'تتجاوز المجموعة حدها الأقصى $max بعدد $over. يقترح المدرب الاستغناء عن اللاعبين المحددين: استغنِ عنهم أو اختر غيرهم.';
   }
+
+  @override
+  String get progressTitle => 'التقدّم';
+
+  @override
+  String get progressSquadAverage => 'متوسط التشكيلة (أفضل 23)';
+
+  @override
+  String get progressWorldRank => 'الترتيب العالمي';
+
+  @override
+  String get progressRankPoints => 'نقاط التصنيف';
+
+  @override
+  String get progressBestPlayer => 'أفضل لاعب';
+
+  @override
+  String get progressHomegrown => 'لاعبو الأكاديمية';
+
+  @override
+  String get progressHomegrownBest => 'أفضل لاعب من الأكاديمية';
+
+  @override
+  String get progressNaturalized => 'المجنّسون في هذه الدورة';
+
+  @override
+  String get progressBuildings => 'مباني الاتحاد';
+
+  @override
+  String get progressFromTo => 'بداية الدورة / الآن';
+
+  @override
+  String get progressTrendTitle => 'التقدّم حسب السنة';
+
+  @override
+  String get progressTrendSquad => 'متوسط التشكيلة';
+
+  @override
+  String get progressTrendRank => 'الترتيب العالمي';
+
+  @override
+  String get progressTrendEmpty => 'يزداد الخط نقطة عن كل سنة تُلعب.';
+
+  @override
+  String rankingHintNext(int points) {
+    return '$points نقطة للصعود مركزًا واحدًا';
+  }
+
+  @override
+  String get rankingHintTop => 'الأول عالميًا';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'أمام منتخب بترتيب مماثل. التصفيات فوز $win، تعادل $draw. ودية فوز $friendlyWin، تعادل $friendlyDraw.';
+  }
 }

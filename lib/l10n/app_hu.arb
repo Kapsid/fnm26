@@ -5891,5 +5891,22 @@
   "hubEventYouthPoolOverSub": "Az edző javasolja, kit engedj el ({count})",
   "youthPoolSuggested": "Edzői javaslat",
   "youthPoolReleaseSuggested": "Javasoltak elengedése",
-  "youthPoolSuggestNote": "A keret {over} fővel a {max} fős maximum felett van. Az edző a megjelölt játékosok elengedését javasolja: engedd el őket, vagy válassz másokat."
+  "youthPoolSuggestNote": "A keret {over} fővel a {max} fős maximum felett van. Az edző a megjelölt játékosok elengedését javasolja: engedd el őket, vagy válassz másokat.",
+  "progressTitle": "Fejlődés",
+  "progressSquadAverage": "Keretátlag (legjobb 23)",
+  "progressWorldRank": "Világranglista-helyezés",
+  "progressRankPoints": "Ranglistapontok",
+  "progressBestPlayer": "Legjobb játékos",
+  "progressHomegrown": "Saját nevelésű játékosok",
+  "progressHomegrownBest": "Legjobb saját nevelésű",
+  "progressNaturalized": "Honosítottak ebben a ciklusban",
+  "progressBuildings": "Szövetségi épületek",
+  "progressFromTo": "Ciklus eleje / most",
+  "progressTrendTitle": "Fejlődés évente",
+  "progressTrendSquad": "Keretátlag",
+  "progressTrendRank": "Világranglista-helyezés",
+  "progressTrendEmpty": "A vonal minden lejátszott évvel egy ponttal nő.",
+  "rankingHintNext": "{points} pont kell egy hely előrelépéshez",
+  "rankingHintTop": "A világ első",
+  "rankingHintResults": "Hasonló helyezésű csapat ellen. Selejtező győzelem {win}, döntetlen {draw}. Barátságos győzelem {friendlyWin}, döntetlen {friendlyDraw}."
 }

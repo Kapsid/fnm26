@@ -5891,5 +5891,22 @@
   "hubEventYouthPoolOverSub": "Треньорът предлага кого да освободите ({count})",
   "youthPoolSuggested": "Предложение на треньора",
   "youthPoolReleaseSuggested": "Освободи предложените",
-  "youthPoolSuggestNote": "Съставът е с {over} над максимума от {max}. Треньорът предлага да освободите отбелязаните играчи: освободете ги или изберете други."
+  "youthPoolSuggestNote": "Съставът е с {over} над максимума от {max}. Треньорът предлага да освободите отбелязаните играчи: освободете ги или изберете други.",
+  "progressTitle": "Напредък",
+  "progressSquadAverage": "Среден рейтинг на състава (най-добрите 23)",
+  "progressWorldRank": "Световно класиране",
+  "progressRankPoints": "Точки в ранглистата",
+  "progressBestPlayer": "Най-добър играч",
+  "progressHomegrown": "Собствени възпитаници",
+  "progressHomegrownBest": "Най-добър възпитаник",
+  "progressNaturalized": "Натурализирани този цикъл",
+  "progressBuildings": "Сгради на федерацията",
+  "progressFromTo": "Начало на цикъла / сега",
+  "progressTrendTitle": "Напредък по години",
+  "progressTrendSquad": "Среден рейтинг на състава",
+  "progressTrendRank": "Световно класиране",
+  "progressTrendEmpty": "Линията расте с една точка за всяка изиграна година.",
+  "rankingHintNext": "{points} т. до едно място нагоре",
+  "rankingHintTop": "Номер едно в света",
+  "rankingHintResults": "Срещу отбор с близко класиране. Квалификация победа {win}, равен {draw}. Контрола победа {friendlyWin}, равен {friendlyDraw}."
 }

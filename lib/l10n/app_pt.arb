@@ -5891,5 +5891,22 @@
   "hubEventYouthPoolOverSub": "O treinador sugere quem dispensar ({count})",
   "youthPoolSuggested": "Sugestão do treinador",
   "youthPoolReleaseSuggested": "Dispensar sugeridos",
-  "youthPoolSuggestNote": "O plantel está {over} acima do máximo de {max}. O treinador sugere dispensar os jogadores marcados: dispense-os ou escolha outros."
+  "youthPoolSuggestNote": "O plantel está {over} acima do máximo de {max}. O treinador sugere dispensar os jogadores marcados: dispense-os ou escolha outros.",
+  "progressTitle": "Progresso",
+  "progressSquadAverage": "Média do plantel (melhores 23)",
+  "progressWorldRank": "Posição mundial",
+  "progressRankPoints": "Pontos no ranking",
+  "progressBestPlayer": "Melhor jogador",
+  "progressHomegrown": "Jogadores da formação",
+  "progressHomegrownBest": "Melhor jogador da formação",
+  "progressNaturalized": "Naturalizados neste ciclo",
+  "progressBuildings": "Edifícios da federação",
+  "progressFromTo": "Início do ciclo / agora",
+  "progressTrendTitle": "Progresso por ano",
+  "progressTrendSquad": "Média do plantel",
+  "progressTrendRank": "Posição mundial",
+  "progressTrendEmpty": "A linha ganha um ponto por cada ano jogado.",
+  "rankingHintNext": "{points} pts para subir um lugar",
+  "rankingHintTop": "Número um do mundo",
+  "rankingHintResults": "Contra uma seleção de ranking semelhante. Qualificação vitória {win}, empate {draw}. Amigável vitória {friendlyWin}, empate {friendlyDraw}."
 }

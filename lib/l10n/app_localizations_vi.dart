@@ -23157,4 +23157,65 @@ class AppLocalizationsVi extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'Nhóm vượt mức tối đa $max người là $over. HLV đề xuất chia tay các cầu thủ được đánh dấu: chia tay họ hoặc chọn người khác.';
   }
+
+  @override
+  String get progressTitle => 'Tiến bộ';
+
+  @override
+  String get progressSquadAverage => 'Trung bình đội hình (23 người tốt nhất)';
+
+  @override
+  String get progressWorldRank => 'Thứ hạng thế giới';
+
+  @override
+  String get progressRankPoints => 'Điểm xếp hạng';
+
+  @override
+  String get progressBestPlayer => 'Cầu thủ hay nhất';
+
+  @override
+  String get progressHomegrown => 'Cầu thủ tự đào tạo';
+
+  @override
+  String get progressHomegrownBest => 'Cầu thủ tự đào tạo hay nhất';
+
+  @override
+  String get progressNaturalized => 'Nhập tịch trong chu kỳ này';
+
+  @override
+  String get progressBuildings => 'Cơ sở liên đoàn';
+
+  @override
+  String get progressFromTo => 'Đầu chu kỳ / hiện tại';
+
+  @override
+  String get progressTrendTitle => 'Tiến bộ theo năm';
+
+  @override
+  String get progressTrendSquad => 'Trung bình đội hình';
+
+  @override
+  String get progressTrendRank => 'Thứ hạng thế giới';
+
+  @override
+  String get progressTrendEmpty =>
+      'Đường biểu diễn thêm một điểm cho mỗi năm thi đấu.';
+
+  @override
+  String rankingHintNext(int points) {
+    return 'Cần $points điểm để lên một bậc';
+  }
+
+  @override
+  String get rankingHintTop => 'Số một thế giới';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'Gặp đội có thứ hạng tương đương. Vòng loại thắng $win, hòa $draw. Giao hữu thắng $friendlyWin, hòa $friendlyDraw.';
+  }
 }

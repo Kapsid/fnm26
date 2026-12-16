@@ -5891,5 +5891,22 @@
   "hubEventYouthPoolOverSub": "Valmentaja ehdottaa vapautettavia ({count})",
   "youthPoolSuggested": "Valmentajan ehdotus",
   "youthPoolReleaseSuggested": "Vapauta ehdotetut",
-  "youthPoolSuggestNote": "Ryhmä on {over} yli enimmäismäärän {max}. Valmentaja ehdottaa merkittyjen pelaajien vapauttamista: vapauta heidät tai valitse muita."
+  "youthPoolSuggestNote": "Ryhmä on {over} yli enimmäismäärän {max}. Valmentaja ehdottaa merkittyjen pelaajien vapauttamista: vapauta heidät tai valitse muita.",
+  "progressTitle": "Kehitys",
+  "progressSquadAverage": "Joukkueen keskiarvo (parhaat 23)",
+  "progressWorldRank": "Maailmanranking",
+  "progressRankPoints": "Rankingpisteet",
+  "progressBestPlayer": "Paras pelaaja",
+  "progressHomegrown": "Omat kasvatit",
+  "progressHomegrownBest": "Paras oma kasvatti",
+  "progressNaturalized": "Kansalaistetut tässä syklissä",
+  "progressBuildings": "Liiton rakennukset",
+  "progressFromTo": "Syklin alku / nyt",
+  "progressTrendTitle": "Kehitys vuosittain",
+  "progressTrendSquad": "Joukkueen keskiarvo",
+  "progressTrendRank": "Maailmanranking",
+  "progressTrendEmpty": "Viiva kasvaa yhdellä pisteellä jokaista pelattua vuotta kohden.",
+  "rankingHintNext": "{points} p. yhden sijan nousuun",
+  "rankingHintTop": "Maailman ykkönen",
+  "rankingHintResults": "Samantasoista joukkuetta vastaan. Karsinta voitto {win}, tasapeli {draw}. Harjoitusottelu voitto {friendlyWin}, tasapeli {friendlyDraw}."
 }

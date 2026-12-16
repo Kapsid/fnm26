@@ -5891,5 +5891,22 @@
   "hubEventYouthPoolOverSub": "コーチが放出候補を提案（{count}）",
   "youthPoolSuggested": "コーチの提案",
   "youthPoolReleaseSuggested": "提案どおり放出",
-  "youthPoolSuggestNote": "候補は上限{max}人を{over}人超えています。コーチは印の付いた選手の放出を提案しています。そのまま放出するか、別の選手を選んでください。"
+  "youthPoolSuggestNote": "候補は上限{max}人を{over}人超えています。コーチは印の付いた選手の放出を提案しています。そのまま放出するか、別の選手を選んでください。",
+  "progressTitle": "成長",
+  "progressSquadAverage": "チーム平均（上位23人）",
+  "progressWorldRank": "世界ランク",
+  "progressRankPoints": "ランキングポイント",
+  "progressBestPlayer": "最高の選手",
+  "progressHomegrown": "自国育成選手",
+  "progressHomegrownBest": "最高の自国育成選手",
+  "progressNaturalized": "このサイクルの帰化選手",
+  "progressBuildings": "連盟の施設",
+  "progressFromTo": "サイクル開始 / 現在",
+  "progressTrendTitle": "年ごとの成長",
+  "progressTrendSquad": "チーム平均",
+  "progressTrendRank": "世界ランク",
+  "progressTrendEmpty": "プレーした1年ごとに線が1点ずつ伸びます。",
+  "rankingHintNext": "順位を1つ上げるまで{points}pt",
+  "rankingHintTop": "世界1位",
+  "rankingHintResults": "同程度の順位の相手に対して。予選 勝利{win}、引き分け{draw}。親善試合 勝利{friendlyWin}、引き分け{friendlyDraw}。"
 }

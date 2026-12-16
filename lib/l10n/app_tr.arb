@@ -5891,5 +5891,22 @@
   "hubEventYouthPoolOverSub": "Teknik direktör kimin gönderileceğini öneriyor ({count})",
   "youthPoolSuggested": "Hoca önerisi",
   "youthPoolReleaseSuggested": "Önerilenleri gönder",
-  "youthPoolSuggestNote": "Havuz, {max} olan sınırın {over} üzerinde. Teknik direktör işaretli oyuncuların gönderilmesini öneriyor: onları gönder ya da başkalarını seç."
+  "youthPoolSuggestNote": "Havuz, {max} olan sınırın {over} üzerinde. Teknik direktör işaretli oyuncuların gönderilmesini öneriyor: onları gönder ya da başkalarını seç.",
+  "progressTitle": "İlerleme",
+  "progressSquadAverage": "Kadro ortalaması (en iyi 23)",
+  "progressWorldRank": "Dünya sırası",
+  "progressRankPoints": "Sıralama puanı",
+  "progressBestPlayer": "En iyi oyuncu",
+  "progressHomegrown": "Altyapıdan yetişenler",
+  "progressHomegrownBest": "Altyapıdan en iyisi",
+  "progressNaturalized": "Bu döngüde vatandaşlığa alınanlar",
+  "progressBuildings": "Federasyon binaları",
+  "progressFromTo": "Döngü başı / şimdi",
+  "progressTrendTitle": "Yıllara göre ilerleme",
+  "progressTrendSquad": "Kadro ortalaması",
+  "progressTrendRank": "Dünya sırası",
+  "progressTrendEmpty": "Çizgi oynanan her yıl için bir nokta uzar.",
+  "rankingHintNext": "Bir sıra yükselmek için {points} puan",
+  "rankingHintTop": "Dünyanın bir numarası",
+  "rankingHintResults": "Benzer sıradaki bir rakibe karşı. Eleme galibiyet {win}, beraberlik {draw}. Hazırlık galibiyet {friendlyWin}, beraberlik {friendlyDraw}."
 }
