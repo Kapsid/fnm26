@@ -23230,4 +23230,89 @@ class AppLocalizationsTr extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'Havuz, $max olan sınırın $over üzerinde. Teknik direktör işaretli oyuncuların gönderilmesini öneriyor: onları gönder ya da başkalarını seç.';
   }
+
+  @override
+  String get progressTitle => 'İlerleme';
+
+  @override
+  String get progressSquadAverage => 'Kadro ortalaması (en iyi 23)';
+
+  @override
+  String get progressWorldRank => 'Dünya sırası';
+
+  @override
+  String get progressRankPoints => 'Sıralama puanı';
+
+  @override
+  String get progressBestPlayer => 'En iyi oyuncu';
+
+  @override
+  String get progressHomegrown => 'Altyapıdan yetişenler';
+
+  @override
+  String get progressHomegrownBest => 'Altyapıdan en iyisi';
+
+  @override
+  String get progressNaturalized => 'Bu döngüde vatandaşlığa alınanlar';
+
+  @override
+  String get progressBuildings => 'Federasyon binaları';
+
+  @override
+  String get progressFromTo => 'Döngü başı / şimdi';
+
+  @override
+  String get progressTrendTitle => 'Yıllara göre ilerleme';
+
+  @override
+  String get progressTrendSquad => 'Kadro ortalaması';
+
+  @override
+  String get progressTrendRank => 'Dünya sırası';
+
+  @override
+  String get progressTrendEmpty => 'Çizgi oynanan her yıl için bir nokta uzar.';
+
+  @override
+  String rankingHintNext(int points) {
+    return 'Bir sıra yükselmek için $points puan';
+  }
+
+  @override
+  String get rankingHintTop => 'Dünyanın bir numarası';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'Benzer sıradaki bir rakibe karşı. Eleme galibiyet $win, beraberlik $draw. Hazırlık galibiyet $friendlyWin, beraberlik $friendlyDraw.';
+  }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Gençler $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Getiri $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Sakatlık $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Teklif şansı $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Sabır $value';
+  }
 }

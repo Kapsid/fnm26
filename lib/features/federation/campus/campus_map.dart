@@ -61,6 +61,22 @@ CampusRead? readCampus(WidgetRef ref, int careerId) {
   );
 }
 
+/// What [b] gives this cycle under [standing]: the total and the building's
+/// part, as the detail sheet, the phone's rows, the map's labels and the
+/// budget sliders all show it.
+({int total, int building}) campusParts(
+  CampusBuilding b,
+  BuildingStanding standing,
+) {
+  final euros = standing.effectEuros;
+  return DepartmentEffect.parts(
+    b.department,
+    b.spend,
+    buildingEuros: euros == null ? null : euros[b.department] ?? 0,
+    naturalisationBuildingLevel: b.levelBefore,
+  );
+}
+
 /// The Facilities tab: the federation's campus as a top-down map, the
 /// national stadium in the middle and a building per department around it.
 /// Tapping a building opens what it gives and this cycle's slider for it: in
@@ -124,6 +140,7 @@ class _CampusTabState extends ConsumerState<CampusTab> {
       careerId: widget.careerId,
       stadiumName: read.data.stadiumName,
       stadiumCapacity: read.data.stadiumCapacity,
+      standing: read.data.standing,
       onBuilding: (d) => unawaited(_open(d)),
     );
     if (widget.wide) {
@@ -216,13 +233,7 @@ class _BuildingRow extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final b = building;
     final d = b.department;
-    final euros = standing.effectEuros;
-    final parts = DepartmentEffect.parts(
-      d,
-      b.spend,
-      buildingEuros: euros == null ? null : euros[d] ?? 0,
-      naturalisationBuildingLevel: b.levelBefore,
-    );
+    final parts = campusParts(b, standing);
     final color = b.decaying ? AppColors.warning : AppColors.onSurfaceVariant;
     return Padding(
       padding: const EdgeInsets.fromLTRB(
@@ -288,10 +299,15 @@ class CampusMap extends StatefulWidget {
     required this.onBuilding,
     this.stadiumName,
     this.stadiumCapacity,
+    this.standing,
     super.key,
   });
 
   final CampusScene scene;
+
+  /// The buildings going into the cycle, for each label's effect figure
+  /// (none without it).
+  final BuildingStanding? standing;
   final int careerId;
   final ValueChanged<Department> onBuilding;
   final String? stadiumName;
@@ -299,6 +315,9 @@ class CampusMap extends StatefulWidget {
 
   /// A building's tap target (its plot and its label).
   static Key buildingKey(Department d) => Key('campus.building.${d.name}');
+
+  /// A building's effect figure on its label.
+  static Key statKey(Department d) => Key('campus.stat.${d.name}');
 
   /// The national stadium's tap target.
   static const Key stadiumKey = Key('campus.stadium');
@@ -381,6 +400,13 @@ class _CampusMapState extends State<CampusMap> {
                         : l.federationLevelBadge(b.level),
                     fading: b.decaying,
                   ),
+                  stat: widget.standing == null
+                      ? null
+                      : _StatTag.of(
+                          l,
+                          b.department,
+                          campusParts(b, widget.standing!).total,
+                        ),
                 ),
             ],
           ),
@@ -397,6 +423,7 @@ class _CampusMapState extends State<CampusMap> {
     required String semantics,
     required VoidCallback onTap,
     required Widget label,
+    Widget? stat,
   }) {
     final height = rect.height + labelHeight + 2;
     final grow = height < AppSpacing.minHitArea
@@ -420,7 +447,22 @@ class _CampusMapState extends State<CampusMap> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SizedBox(height: rect.height + 2),
+              SizedBox(
+                height: rect.height + 2,
+                child: stat == null
+                    ? null
+                    : Padding(
+                        padding: const EdgeInsets.all(3),
+                        child: Align(
+                          alignment: AlignmentDirectional.topStart,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: AlignmentDirectional.topStart,
+                            child: stat,
+                          ),
+                        ),
+                      ),
+              ),
               SizedBox(height: labelHeight, child: label),
             ],
           ),
@@ -480,6 +522,48 @@ class _Label extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// What a building gives this cycle, as a flat tag in its plot's corner:
+/// dark panel, 1px line, mono figure ("PROSPECTS +3").
+class _StatTag extends StatelessWidget {
+  const _StatTag({required this.text, required this.on, super.key});
+
+  /// [dept]'s tag for its effect [total] this cycle.
+  factory _StatTag.of(AppLocalizations l, Department dept, int total) =>
+      _StatTag(
+        key: CampusMap.statKey(dept),
+        text: DepartmentEffect.stat(l, dept, total),
+        on: total > 0,
+      );
+
+  final String text;
+
+  /// Whether the building gives anything (muted when not).
+  final bool on;
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = Localizations.localeOf(context).languageCode;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        border: Border.all(color: AppColors.outlineVariant),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+        child: Text(
+          text.capsIn(lang),
+          maxLines: 1,
+          style: AppTypography.labelSmall.copyWith(
+            fontSize: 10,
+            fontWeight: FontWeight.w700,
+            color: on ? AppColors.positive : AppColors.onSurfaceVariant,
+          ),
+        ),
       ),
     );
   }

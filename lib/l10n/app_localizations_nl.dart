@@ -23431,4 +23431,90 @@ class AppLocalizationsNl extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'De selectie zit $over boven het maximum van $max. De trainer stelt voor de gemarkeerde spelers te laten gaan: laat ze gaan of kies anderen.';
   }
+
+  @override
+  String get progressTitle => 'Voortgang';
+
+  @override
+  String get progressSquadAverage => 'Selectiegemiddelde (beste 23)';
+
+  @override
+  String get progressWorldRank => 'Wereldranking';
+
+  @override
+  String get progressRankPoints => 'Rankingpunten';
+
+  @override
+  String get progressBestPlayer => 'Beste speler';
+
+  @override
+  String get progressHomegrown => 'Eigen kweek';
+
+  @override
+  String get progressHomegrownBest => 'Beste eigen kweek';
+
+  @override
+  String get progressNaturalized => 'Genaturaliseerd deze cyclus';
+
+  @override
+  String get progressBuildings => 'Bondsgebouwen';
+
+  @override
+  String get progressFromTo => 'Begin cyclus / nu';
+
+  @override
+  String get progressTrendTitle => 'Voortgang per jaar';
+
+  @override
+  String get progressTrendSquad => 'Selectiegemiddelde';
+
+  @override
+  String get progressTrendRank => 'Wereldranking';
+
+  @override
+  String get progressTrendEmpty =>
+      'De lijn groeit met één punt per gespeeld jaar.';
+
+  @override
+  String rankingHintNext(int points) {
+    return '$points ptn om één plek te stijgen';
+  }
+
+  @override
+  String get rankingHintTop => 'Nummer één van de wereld';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'Tegen een team met vergelijkbare ranking. Kwalificatie winst $win, gelijk $draw. Oefenduel winst $friendlyWin, gelijk $friendlyDraw.';
+  }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Talenten $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Opbrengst $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Blessures $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Aanbodkans $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Geduld $value';
+  }
 }

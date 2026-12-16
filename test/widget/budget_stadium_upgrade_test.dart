@@ -40,6 +40,9 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
+    // Clear of the bottom bar, whatever the rows above it measure.
+    await tester.ensureVisible(entry);
+    await tester.pumpAndSettle();
     await tester.tap(entry);
     await settle(tester);
     expect(find.byType(NationalStadiumsScreen), findsOneWidget);

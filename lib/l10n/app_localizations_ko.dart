@@ -22578,4 +22578,89 @@ class AppLocalizationsKo extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return '풀이 최대 $max명보다 $over명 많습니다. 코치가 표시된 선수의 방출을 제안합니다. 그대로 방출하거나 다른 선수를 고르세요.';
   }
+
+  @override
+  String get progressTitle => '발전';
+
+  @override
+  String get progressSquadAverage => '스쿼드 평균 (상위 23명)';
+
+  @override
+  String get progressWorldRank => '세계 순위';
+
+  @override
+  String get progressRankPoints => '랭킹 포인트';
+
+  @override
+  String get progressBestPlayer => '최고 선수';
+
+  @override
+  String get progressHomegrown => '자체 육성 선수';
+
+  @override
+  String get progressHomegrownBest => '최고 자체 육성 선수';
+
+  @override
+  String get progressNaturalized => '이번 주기 귀화 선수';
+
+  @override
+  String get progressBuildings => '협회 시설';
+
+  @override
+  String get progressFromTo => '주기 시작 / 현재';
+
+  @override
+  String get progressTrendTitle => '연도별 발전';
+
+  @override
+  String get progressTrendSquad => '스쿼드 평균';
+
+  @override
+  String get progressTrendRank => '세계 순위';
+
+  @override
+  String get progressTrendEmpty => '한 해를 치를 때마다 선에 점이 하나씩 늘어납니다.';
+
+  @override
+  String rankingHintNext(int points) {
+    return '한 계단 오르려면 $points점';
+  }
+
+  @override
+  String get rankingHintTop => '세계 1위';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return '비슷한 순위의 팀 상대. 예선 승리 $win, 무승부 $draw. 친선전 승리 $friendlyWin, 무승부 $friendlyDraw.';
+  }
+
+  @override
+  String deptStatYouth(String value) {
+    return '유망주 $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return '수익 $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return '부상 $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return '제안 확률 $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return '인내심 $value';
+  }
 }

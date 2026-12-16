@@ -23264,4 +23264,90 @@ class AppLocalizationsHu extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'A keret $over fővel a $max fős maximum felett van. Az edző a megjelölt játékosok elengedését javasolja: engedd el őket, vagy válassz másokat.';
   }
+
+  @override
+  String get progressTitle => 'Fejlődés';
+
+  @override
+  String get progressSquadAverage => 'Keretátlag (legjobb 23)';
+
+  @override
+  String get progressWorldRank => 'Világranglista-helyezés';
+
+  @override
+  String get progressRankPoints => 'Ranglistapontok';
+
+  @override
+  String get progressBestPlayer => 'Legjobb játékos';
+
+  @override
+  String get progressHomegrown => 'Saját nevelésű játékosok';
+
+  @override
+  String get progressHomegrownBest => 'Legjobb saját nevelésű';
+
+  @override
+  String get progressNaturalized => 'Honosítottak ebben a ciklusban';
+
+  @override
+  String get progressBuildings => 'Szövetségi épületek';
+
+  @override
+  String get progressFromTo => 'Ciklus eleje / most';
+
+  @override
+  String get progressTrendTitle => 'Fejlődés évente';
+
+  @override
+  String get progressTrendSquad => 'Keretátlag';
+
+  @override
+  String get progressTrendRank => 'Világranglista-helyezés';
+
+  @override
+  String get progressTrendEmpty =>
+      'A vonal minden lejátszott évvel egy ponttal nő.';
+
+  @override
+  String rankingHintNext(int points) {
+    return '$points pont kell egy hely előrelépéshez';
+  }
+
+  @override
+  String get rankingHintTop => 'A világ első';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'Hasonló helyezésű csapat ellen. Selejtező győzelem $win, döntetlen $draw. Barátságos győzelem $friendlyWin, döntetlen $friendlyDraw.';
+  }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Tehetségek $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Hozam $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Sérülések $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Ajánlati esély $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Türelem $value';
+  }
 }

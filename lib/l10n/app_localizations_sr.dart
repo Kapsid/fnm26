@@ -23692,4 +23692,90 @@ class AppLocalizationsSr extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'Kadar je $over iznad maksimuma od $max. Trener predlaže da otpustite označene igrače: otpustite ih ili izaberite druge.';
   }
+
+  @override
+  String get progressTitle => 'Napredak';
+
+  @override
+  String get progressSquadAverage => 'Prosek tima (najboljih 23)';
+
+  @override
+  String get progressWorldRank => 'Svetski poredak';
+
+  @override
+  String get progressRankPoints => 'Bodovi na rang-listi';
+
+  @override
+  String get progressBestPlayer => 'Najbolji igrač';
+
+  @override
+  String get progressHomegrown => 'Domaći proizvodi';
+
+  @override
+  String get progressHomegrownBest => 'Najbolji domaći proizvod';
+
+  @override
+  String get progressNaturalized => 'Naturalizovani u ovom ciklusu';
+
+  @override
+  String get progressBuildings => 'Zgrade saveza';
+
+  @override
+  String get progressFromTo => 'Početak ciklusa / sada';
+
+  @override
+  String get progressTrendTitle => 'Napredak po godinama';
+
+  @override
+  String get progressTrendSquad => 'Prosek tima';
+
+  @override
+  String get progressTrendRank => 'Svetski poredak';
+
+  @override
+  String get progressTrendEmpty =>
+      'Linija raste za jednu tačku svake odigrane godine.';
+
+  @override
+  String rankingHintNext(int points) {
+    return '$points bod. za jedno mesto više';
+  }
+
+  @override
+  String get rankingHintTop => 'Prvi na svetu';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'Protiv tima sličnog poretka. Kvalifikacije pobeda $win, nerešeno $draw. Prijateljska pobeda $friendlyWin, nerešeno $friendlyDraw.';
+  }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Таленти $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Повраћај $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Повреде $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Шанса за понуду $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Стрпљење $value';
+  }
 }

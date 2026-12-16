@@ -22498,4 +22498,89 @@ class AppLocalizationsZh extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return '人才库比上限$max人多出$over人。教练建议放走已标记的球员：放走他们，或改选其他人。';
   }
+
+  @override
+  String get progressTitle => '进步';
+
+  @override
+  String get progressSquadAverage => '阵容平均（最佳23人）';
+
+  @override
+  String get progressWorldRank => '世界排名';
+
+  @override
+  String get progressRankPoints => '排名积分';
+
+  @override
+  String get progressBestPlayer => '最佳球员';
+
+  @override
+  String get progressHomegrown => '本土培养球员';
+
+  @override
+  String get progressHomegrownBest => '最佳本土培养球员';
+
+  @override
+  String get progressNaturalized => '本周期归化球员';
+
+  @override
+  String get progressBuildings => '足协设施';
+
+  @override
+  String get progressFromTo => '周期开始 / 现在';
+
+  @override
+  String get progressTrendTitle => '逐年进步';
+
+  @override
+  String get progressTrendSquad => '阵容平均';
+
+  @override
+  String get progressTrendRank => '世界排名';
+
+  @override
+  String get progressTrendEmpty => '每踢完一年，曲线增加一个点。';
+
+  @override
+  String rankingHintNext(int points) {
+    return '再得$points分可上升一位';
+  }
+
+  @override
+  String get rankingHintTop => '世界第一';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return '对阵排名相近的球队。预选赛 胜$win，平$draw。友谊赛 胜$friendlyWin，平$friendlyDraw。';
+  }
+
+  @override
+  String deptStatYouth(String value) {
+    return '新秀 $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return '回报 $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return '伤病 $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return '报价几率 $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return '耐心 $value';
+  }
 }

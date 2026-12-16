@@ -22950,4 +22950,89 @@ class AppLocalizationsTh extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'ทีมเกินโควตาสูงสุด $max คนอยู่ $over คน โค้ชแนะนำให้ปล่อยตัวผู้เล่นที่ทำเครื่องหมายไว้: ปล่อยตัวพวกเขา หรือเลือกคนอื่นแทน';
   }
+
+  @override
+  String get progressTitle => 'ความก้าวหน้า';
+
+  @override
+  String get progressSquadAverage => 'ค่าเฉลี่ยทีม (23 คนที่ดีที่สุด)';
+
+  @override
+  String get progressWorldRank => 'อันดับโลก';
+
+  @override
+  String get progressRankPoints => 'คะแนนอันดับ';
+
+  @override
+  String get progressBestPlayer => 'ผู้เล่นที่ดีที่สุด';
+
+  @override
+  String get progressHomegrown => 'ผู้เล่นปั้นเอง';
+
+  @override
+  String get progressHomegrownBest => 'ผู้เล่นปั้นเองที่ดีที่สุด';
+
+  @override
+  String get progressNaturalized => 'โอนสัญชาติในรอบนี้';
+
+  @override
+  String get progressBuildings => 'อาคารของสมาคม';
+
+  @override
+  String get progressFromTo => 'เริ่มรอบ / ตอนนี้';
+
+  @override
+  String get progressTrendTitle => 'ความก้าวหน้ารายปี';
+
+  @override
+  String get progressTrendSquad => 'ค่าเฉลี่ยทีม';
+
+  @override
+  String get progressTrendRank => 'อันดับโลก';
+
+  @override
+  String get progressTrendEmpty => 'เส้นจะเพิ่มหนึ่งจุดทุกปีที่เล่น';
+
+  @override
+  String rankingHintNext(int points) {
+    return 'อีก $points คะแนนเพื่อขึ้นหนึ่งอันดับ';
+  }
+
+  @override
+  String get rankingHintTop => 'อันดับหนึ่งของโลก';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'เจอทีมอันดับใกล้เคียง รอบคัดเลือก ชนะ $win เสมอ $draw อุ่นเครื่อง ชนะ $friendlyWin เสมอ $friendlyDraw';
+  }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'ดาวรุ่ง $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'ผลตอบแทน $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'อาการบาดเจ็บ $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'โอกาสข้อเสนอ $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'ความอดทน $value';
+  }
 }

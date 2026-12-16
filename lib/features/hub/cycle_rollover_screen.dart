@@ -35,6 +35,7 @@ import 'package:fnm/features/hub/cycle_review_providers.dart';
 import 'package:fnm/features/hub/cycle_review_view.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/hub/objective_providers.dart';
+import 'package:fnm/features/hub/progress_views.dart';
 import 'package:fnm/features/manager/manager_age_widgets.dart';
 import 'package:fnm/features/messages/message_providers.dart';
 import 'package:fnm/features/paywall/premium_gate_screen.dart';
@@ -406,6 +407,8 @@ class _CycleRolloverScreenState extends ConsumerState<CycleRolloverScreen> {
       CycleReviewResults(review: r, careerId: widget.careerId),
       CycleReviewPlayers(review: r, careerId: widget.careerId),
       CycleReviewRanking(review: r),
+      // Cycle start against now: squad, rank, academy, buildings.
+      CycleProgressSection(careerId: widget.careerId),
     ],
   ];
 

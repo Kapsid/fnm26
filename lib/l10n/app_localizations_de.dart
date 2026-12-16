@@ -23487,4 +23487,90 @@ class AppLocalizationsDe extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'Der Kader liegt $over über seinem Maximum von $max. Der Trainer schlägt vor, die markierten Spieler freizugeben: Gib sie frei oder wähle andere.';
   }
+
+  @override
+  String get progressTitle => 'Fortschritt';
+
+  @override
+  String get progressSquadAverage => 'Kaderschnitt (beste 23)';
+
+  @override
+  String get progressWorldRank => 'Weltrang';
+
+  @override
+  String get progressRankPoints => 'Ranglistenpunkte';
+
+  @override
+  String get progressBestPlayer => 'Bester Spieler';
+
+  @override
+  String get progressHomegrown => 'Eigengewächse';
+
+  @override
+  String get progressHomegrownBest => 'Bestes Eigengewächs';
+
+  @override
+  String get progressNaturalized => 'In diesem Zyklus eingebürgert';
+
+  @override
+  String get progressBuildings => 'Verbandsgebäude';
+
+  @override
+  String get progressFromTo => 'Zyklusbeginn / jetzt';
+
+  @override
+  String get progressTrendTitle => 'Fortschritt nach Jahren';
+
+  @override
+  String get progressTrendSquad => 'Kaderschnitt';
+
+  @override
+  String get progressTrendRank => 'Weltrang';
+
+  @override
+  String get progressTrendEmpty =>
+      'Die Linie wächst mit jedem gespielten Jahr um einen Punkt.';
+
+  @override
+  String rankingHintNext(int points) {
+    return '$points Pkt. bis zum nächsten Platz';
+  }
+
+  @override
+  String get rankingHintTop => 'Weltspitze';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'Gegen ein Team mit ähnlichem Rang. Qualifikation Sieg $win, Remis $draw. Testspiel Sieg $friendlyWin, Remis $friendlyDraw.';
+  }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Talente $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Ertrag $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Verletzungen $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Angebotschance $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Geduld $value';
+  }
 }

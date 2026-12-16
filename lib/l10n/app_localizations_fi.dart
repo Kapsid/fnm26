@@ -23403,4 +23403,90 @@ class AppLocalizationsFi extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'Ryhmä on $over yli enimmäismäärän $max. Valmentaja ehdottaa merkittyjen pelaajien vapauttamista: vapauta heidät tai valitse muita.';
   }
+
+  @override
+  String get progressTitle => 'Kehitys';
+
+  @override
+  String get progressSquadAverage => 'Joukkueen keskiarvo (parhaat 23)';
+
+  @override
+  String get progressWorldRank => 'Maailmanranking';
+
+  @override
+  String get progressRankPoints => 'Rankingpisteet';
+
+  @override
+  String get progressBestPlayer => 'Paras pelaaja';
+
+  @override
+  String get progressHomegrown => 'Omat kasvatit';
+
+  @override
+  String get progressHomegrownBest => 'Paras oma kasvatti';
+
+  @override
+  String get progressNaturalized => 'Kansalaistetut tässä syklissä';
+
+  @override
+  String get progressBuildings => 'Liiton rakennukset';
+
+  @override
+  String get progressFromTo => 'Syklin alku / nyt';
+
+  @override
+  String get progressTrendTitle => 'Kehitys vuosittain';
+
+  @override
+  String get progressTrendSquad => 'Joukkueen keskiarvo';
+
+  @override
+  String get progressTrendRank => 'Maailmanranking';
+
+  @override
+  String get progressTrendEmpty =>
+      'Viiva kasvaa yhdellä pisteellä jokaista pelattua vuotta kohden.';
+
+  @override
+  String rankingHintNext(int points) {
+    return '$points p. yhden sijan nousuun';
+  }
+
+  @override
+  String get rankingHintTop => 'Maailman ykkönen';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'Samantasoista joukkuetta vastaan. Karsinta voitto $win, tasapeli $draw. Harjoitusottelu voitto $friendlyWin, tasapeli $friendlyDraw.';
+  }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Lupaukset $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Tuotto $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Loukkaantumiset $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Tarjoukset $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Kärsivällisyys $value';
+  }
 }

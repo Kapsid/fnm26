@@ -23226,4 +23226,90 @@ class AppLocalizationsId extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'Skuad kelebihan $over dari batas maksimum $max. Pelatih menyarankan melepas pemain yang ditandai: lepas mereka atau pilih yang lain.';
   }
+
+  @override
+  String get progressTitle => 'Kemajuan';
+
+  @override
+  String get progressSquadAverage => 'Rata-rata skuad (23 terbaik)';
+
+  @override
+  String get progressWorldRank => 'Peringkat dunia';
+
+  @override
+  String get progressRankPoints => 'Poin peringkat';
+
+  @override
+  String get progressBestPlayer => 'Pemain terbaik';
+
+  @override
+  String get progressHomegrown => 'Pemain binaan sendiri';
+
+  @override
+  String get progressHomegrownBest => 'Pemain binaan terbaik';
+
+  @override
+  String get progressNaturalized => 'Dinaturalisasi siklus ini';
+
+  @override
+  String get progressBuildings => 'Gedung federasi';
+
+  @override
+  String get progressFromTo => 'Awal siklus / sekarang';
+
+  @override
+  String get progressTrendTitle => 'Kemajuan per tahun';
+
+  @override
+  String get progressTrendSquad => 'Rata-rata skuad';
+
+  @override
+  String get progressTrendRank => 'Peringkat dunia';
+
+  @override
+  String get progressTrendEmpty =>
+      'Garis bertambah satu titik setiap tahun yang dimainkan.';
+
+  @override
+  String rankingHintNext(int points) {
+    return '$points poin untuk naik satu peringkat';
+  }
+
+  @override
+  String get rankingHintTop => 'Nomor satu dunia';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'Melawan tim berperingkat serupa. Kualifikasi menang $win, seri $draw. Uji coba menang $friendlyWin, seri $friendlyDraw.';
+  }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Prospek $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Hasil $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Cedera $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Peluang tawaran $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Kesabaran $value';
+  }
 }

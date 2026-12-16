@@ -124,6 +124,20 @@ abstract final class DepartmentEffect {
         Department.naturalization => l.deptEffectPercent(value),
       };
 
+  /// [dept]'s [total] (the [parts] total) as a short stat line, the campus
+  /// map's building tags and the budget sliders: "Prospects +3",
+  /// "Injuries -12%", "Return €6M". Fewer injuries read as a minus.
+  static String stat(AppLocalizations l, Department dept, int total) {
+    final value = figure(l, dept, total);
+    return switch (dept) {
+      Department.youth => l.deptStatYouth(value),
+      Department.commercial => l.deptStatCommercial(value),
+      Department.medical => l.deptStatMedical(total > 0 ? '-$value' : value),
+      Department.naturalization => l.deptStatNaturalisation(value),
+      Department.boardRelations => l.deptStatBoard(value),
+    };
+  }
+
   /// Whether [dept]'s line says something even with no money this cycle: a
   /// building above level 1 still gives its part.
   static bool hasEffect(

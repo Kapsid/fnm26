@@ -36085,5 +36085,137 @@
         "type": "int"
       }
     }
+  },
+  "progressTitle": "Progress",
+  "@progressTitle": {
+    "description": "End-of-cycle review: caption of the section comparing the nation at the cycle's start with now."
+  },
+  "progressSquadAverage": "Squad average (best 23)",
+  "@progressSquadAverage": {
+    "description": "Progress section and trend: mean overall of the 23 best players of the senior pool."
+  },
+  "progressWorldRank": "World rank",
+  "@progressWorldRank": {
+    "description": "Progress section: row label for the world ranking position."
+  },
+  "progressRankPoints": "Ranking points",
+  "@progressRankPoints": {
+    "description": "Progress section: row label for the world ranking points."
+  },
+  "progressBestPlayer": "Best player",
+  "@progressBestPlayer": {
+    "description": "Progress section: row label, overall rating of the best player."
+  },
+  "progressHomegrown": "Homegrown players",
+  "@progressHomegrown": {
+    "description": "Progress section: row label, number of academy products in the senior pool."
+  },
+  "progressHomegrownBest": "Best homegrown player",
+  "@progressHomegrownBest": {
+    "description": "Progress section: row label, overall rating of the best academy product."
+  },
+  "progressNaturalized": "Naturalised this cycle",
+  "@progressNaturalized": {
+    "description": "Progress section: row label, number of players naturalised this cycle."
+  },
+  "progressBuildings": "Federation buildings",
+  "@progressBuildings": {
+    "description": "Progress section: caption over the federation building levels."
+  },
+  "progressFromTo": "Cycle start / now",
+  "@progressFromTo": {
+    "description": "Progress section: column heading, the value at the cycle's start and now."
+  },
+  "progressTrendTitle": "Progress by year",
+  "@progressTrendTitle": {
+    "description": "Federation screen: caption of the card with lines of squad average and world rank per year."
+  },
+  "progressTrendSquad": "Squad average",
+  "@progressTrendSquad": {
+    "description": "Trend card: legend of the squad average line."
+  },
+  "progressTrendRank": "World rank",
+  "@progressTrendRank": {
+    "description": "Trend card: legend of the world rank line."
+  },
+  "progressTrendEmpty": "The line grows by one point every year you play.",
+  "@progressTrendEmpty": {
+    "description": "Trend card: shown while there are fewer than two years to draw."
+  },
+  "rankingHintNext": "{points} pts to climb one place",
+  "@rankingHintNext": {
+    "description": "Ranking screen, own nation card: ranking points needed to pass the nation one place above.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "rankingHintTop": "Top of the world",
+  "@rankingHintTop": {
+    "description": "Ranking screen, own nation card: shown instead of the points gap when the nation is first."
+  },
+  "rankingHintResults": "Vs a side of similar rank. Qualifier win {win}, draw {draw}. Friendly win {friendlyWin}, draw {friendlyDraw}.",
+  "@rankingHintResults": {
+    "description": "Ranking screen, own nation card: ranking points a 1-0 win or a draw against a side of similar rank is worth, in a qualifier and in a friendly. Values are signed numbers like +12.",
+    "placeholders": {
+      "win": {
+        "type": "String"
+      },
+      "draw": {
+        "type": "String"
+      },
+      "friendlyWin": {
+        "type": "String"
+      },
+      "friendlyDraw": {
+        "type": "String"
+      }
+    }
+  },
+  "deptStatYouth": "Prospects {value}",
+  "@deptStatYouth": {
+    "description": "Short stat line for a department on the campus map and the budget sliders: academy prospects' overall bonus. value is the figure, e.g. +3, €6M, -12%.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "deptStatCommercial": "Return {value}",
+  "@deptStatCommercial": {
+    "description": "Short stat line for a department on the campus map and the budget sliders: commercial return in euros. value is the figure, e.g. +3, €6M, -12%.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "deptStatMedical": "Injuries {value}",
+  "@deptStatMedical": {
+    "description": "Short stat line for a department on the campus map and the budget sliders: fewer injuries, e.g. -12%. value is the figure, e.g. +3, €6M, -12%.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "deptStatNaturalisation": "Offer chance {value}",
+  "@deptStatNaturalisation": {
+    "description": "Short stat line for a department on the campus map and the budget sliders: chance of a naturalisation offer. value is the figure, e.g. +3, €6M, -12%.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "deptStatBoard": "Patience {value}",
+  "@deptStatBoard": {
+    "description": "Short stat line for a department on the campus map and the budget sliders: board patience. value is the figure, e.g. +3, €6M, -12%.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -23536,4 +23536,90 @@ class AppLocalizationsPl extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'Kadra przekracza maksimum $max o $over. Trener proponuje zwolnić zaznaczonych zawodników: zwolnij ich lub wybierz innych.';
   }
+
+  @override
+  String get progressTitle => 'Postęp';
+
+  @override
+  String get progressSquadAverage => 'Średnia kadry (najlepszych 23)';
+
+  @override
+  String get progressWorldRank => 'Miejsce w rankingu';
+
+  @override
+  String get progressRankPoints => 'Punkty rankingowe';
+
+  @override
+  String get progressBestPlayer => 'Najlepszy zawodnik';
+
+  @override
+  String get progressHomegrown => 'Wychowankowie';
+
+  @override
+  String get progressHomegrownBest => 'Najlepszy wychowanek';
+
+  @override
+  String get progressNaturalized => 'Naturalizowani w tym cyklu';
+
+  @override
+  String get progressBuildings => 'Budynki federacji';
+
+  @override
+  String get progressFromTo => 'Początek cyklu / teraz';
+
+  @override
+  String get progressTrendTitle => 'Postęp rok po roku';
+
+  @override
+  String get progressTrendSquad => 'Średnia kadry';
+
+  @override
+  String get progressTrendRank => 'Miejsce w rankingu';
+
+  @override
+  String get progressTrendEmpty =>
+      'Linia rośnie o jeden punkt za każdy rozegrany rok.';
+
+  @override
+  String rankingHintNext(int points) {
+    return '$points pkt do awansu o jedno miejsce';
+  }
+
+  @override
+  String get rankingHintTop => 'Numer jeden na świecie';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'Z rywalem o podobnym rankingu. Eliminacje wygrana $win, remis $draw. Towarzyski wygrana $friendlyWin, remis $friendlyDraw.';
+  }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Talenty $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Zwrot $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Kontuzje $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Szansa oferty $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Cierpliwość $value';
+  }
 }

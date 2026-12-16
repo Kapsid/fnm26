@@ -23435,4 +23435,90 @@ class AppLocalizationsIt extends AppLocalizations {
   String youthPoolSuggestNote(int over, int max) {
     return 'La rosa supera di $over il massimo di $max. L\'allenatore suggerisce di svincolare i giocatori segnati: svincolali o scegline altri.';
   }
+
+  @override
+  String get progressTitle => 'Progressi';
+
+  @override
+  String get progressSquadAverage => 'Media della rosa (migliori 23)';
+
+  @override
+  String get progressWorldRank => 'Posizione mondiale';
+
+  @override
+  String get progressRankPoints => 'Punti ranking';
+
+  @override
+  String get progressBestPlayer => 'Miglior giocatore';
+
+  @override
+  String get progressHomegrown => 'Prodotti del vivaio';
+
+  @override
+  String get progressHomegrownBest => 'Miglior prodotto del vivaio';
+
+  @override
+  String get progressNaturalized => 'Naturalizzati in questo ciclo';
+
+  @override
+  String get progressBuildings => 'Strutture federali';
+
+  @override
+  String get progressFromTo => 'Inizio ciclo / ora';
+
+  @override
+  String get progressTrendTitle => 'Progressi per anno';
+
+  @override
+  String get progressTrendSquad => 'Media della rosa';
+
+  @override
+  String get progressTrendRank => 'Posizione mondiale';
+
+  @override
+  String get progressTrendEmpty =>
+      'La linea cresce di un punto per ogni anno giocato.';
+
+  @override
+  String rankingHintNext(int points) {
+    return '$points punti per salire di un posto';
+  }
+
+  @override
+  String get rankingHintTop => 'Primi al mondo';
+
+  @override
+  String rankingHintResults(
+    String win,
+    String draw,
+    String friendlyWin,
+    String friendlyDraw,
+  ) {
+    return 'Contro una squadra di ranking simile. Qualificazioni vittoria $win, pareggio $draw. Amichevole vittoria $friendlyWin, pareggio $friendlyDraw.';
+  }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Talenti $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Ritorno $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Infortuni $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Prob. offerta $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Pazienza $value';
+  }
 }
