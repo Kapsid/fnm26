@@ -80,8 +80,8 @@ at all.
 |---|---|---|---|---|
 | Supporter | `com.fnm.fnm.supporter.pack.supporter` | Non-consumable | €0.99 | SUPPORTER (bronze) |
 | Themes | `com.fnm.fnm.supporter.pack.themes` | Non-consumable | €0.99 | ULTRAS (red) |
-| Broadcast | `com.fnm.fnm.supporter.pack.broadcast` | Non-consumable | €1.99 | COMMENTATOR (blue) |
-| Kits | `com.fnm.fnm.supporter.pack.kits` | Non-consumable | €1.99 | KITMAN (green) |
+| Broadcast | `com.fnm.fnm.supporter.pack.broadcast` | Non-consumable | €0.99 | COMMENTATOR (blue) |
+| Kits | `com.fnm.fnm.supporter.pack.kits` | Non-consumable | €1.99 | KITMAN (green), retired: not sold |
 | Cards | `com.fnm.fnm.supporter.pack.cards` | Non-consumable | €0.99 | COLLECTOR (violet) |
 | Manager | `com.fnm.fnm.supporter.pack.manager` | Non-consumable | €0.99 | GAFFER (teal) |
 
@@ -91,7 +91,7 @@ at all.
 - Non-consumable on iOS; a one-time product (managed, not a subscription)
   on Google Play. All five are restorable: the Studio has a Restore link,
   and a reinstall or a new device is entitled at launch without it.
-- Pick the price point nearest to €0.99 / €1.99 and let each store derive
+- Pick the price point nearest to €0.99 / $0.99 (owner, 2026-12-16: every pack 1 USD / 1 EUR) and let each store derive
   the other countries. The game shows the store's own localised price,
   never a hard-coded one (the test switches show the list price above).
 - The packs are independent: none includes another, and nothing is
@@ -130,7 +130,7 @@ Features > In-App Purchases > (+) > Non-Consumable, once per product.
 |---|---|---|---|---|---|
 | Reference name | Supporter pack | Themes pack | Broadcast pack | Kits pack | Cards pack |
 | Product ID | com.fnm.fnm.supporter.pack.supporter | com.fnm.fnm.supporter.pack.themes | com.fnm.fnm.supporter.pack.broadcast | com.fnm.fnm.supporter.pack.kits | com.fnm.fnm.supporter.pack.cards |
-| Price | €0.99 tier | €0.99 tier | €1.99 tier | €1.99 tier | €0.99 tier |
+| Price | €0.99 tier | €0.99 tier | €0.99 tier | €1.99 tier (retired) | €0.99 tier |
 | Family Sharing | Off (as Unlimited) | Off | Off | Off | Off |
 
 Localisations (display name max. 30 characters, description max. 45):
@@ -171,7 +171,7 @@ Monetize > Products > In-app products > Create product, once per product.
 | Field | Supporter | Themes | Broadcast | Kits | Cards |
 |---|---|---|---|---|---|
 | Product ID | com.fnm.fnm.supporter.pack.supporter | com.fnm.fnm.supporter.pack.themes | com.fnm.fnm.supporter.pack.broadcast | com.fnm.fnm.supporter.pack.kits | com.fnm.fnm.supporter.pack.cards |
-| Price | €0.99 | €0.99 | €1.99 | €1.99 | €0.99 |
+| Price | €0.99 | €0.99 | €0.99 | €1.99 (retired) | €0.99 |
 
 Name (max. 55 characters) and description (max. 200):
 
