@@ -23351,4 +23351,29 @@ class AppLocalizationsFa extends AppLocalizations {
   ) {
     return 'برابر تیمی با رده مشابه. مقدماتی برد $win، تساوی $draw. دوستانه برد $friendlyWin، تساوی $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'استعدادها $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'بازده $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'مصدومیت‌ها $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'شانس پیشنهاد $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'صبر $value';
+  }
 }

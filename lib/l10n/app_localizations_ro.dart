@@ -23821,4 +23821,29 @@ class AppLocalizationsRo extends AppLocalizations {
   ) {
     return 'Contra unei echipe cu clasare similară. Preliminarii victorie $win, egal $draw. Amical victorie $friendlyWin, egal $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Talente $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Randament $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Accidentări $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Șansă ofertă $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Răbdare $value';
+  }
 }

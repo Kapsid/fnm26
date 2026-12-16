@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/federation_label.dart';
 import 'package:fnm/domain/repositories/career_repository.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
@@ -185,9 +186,10 @@ class _InvestmentEditorState extends State<InvestmentEditor> {
     );
   }
 
-  /// What [value] in [dept] gives this cycle, building included: the same
-  /// total figure the campus detail sheet shows.
-  Widget _statChip(AppLocalizations l, Department dept, int value) {
+  /// What [value] in [dept] gives this cycle, building included, as a
+  /// short stat beside its name: the same total figure the campus detail
+  /// sheet shows ("Prospects +3").
+  Widget _stat(AppLocalizations l, Department dept, int value) {
     final euros = widget.buildingEuros;
     final total = DepartmentEffect.parts(
       dept,
@@ -195,21 +197,12 @@ class _InvestmentEditorState extends State<InvestmentEditor> {
       buildingEuros: euros == null ? null : euros[dept] ?? 0,
       naturalisationBuildingLevel: widget.naturalisationBuildingLevel,
     ).total;
-    final on = total > 0;
-    return Container(
+    return Text(
+      DepartmentEffect.stat(l, dept, total).capsIn(l.localeName),
       key: InvestmentEditor.statKey(dept),
-      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
-      decoration: BoxDecoration(
-        border: Border.all(
-          color: on ? AppColors.positive : AppColors.outlineVariant,
-        ),
-      ),
-      child: Text(
-        DepartmentEffect.figure(l, dept, total),
-        style: AppTypography.labelSmall.copyWith(
-          fontWeight: FontWeight.w700,
-          color: on ? AppColors.positive : AppColors.onSurfaceVariant,
-        ),
+      style: AppTypography.labelSmall.copyWith(
+        fontWeight: FontWeight.w700,
+        color: total > 0 ? AppColors.positive : AppColors.onSurfaceVariant,
       ),
     );
   }
@@ -233,10 +226,21 @@ class _InvestmentEditorState extends State<InvestmentEditor> {
         children: [
           Row(
             children: [
+              // The name, and what the money buys beside it (under it
+              // when a long language leaves no room).
               Expanded(
-                child: Text(
-                  departmentLabel(l, dept),
-                  style: AppTypography.bodyMedium,
+                child: Wrap(
+                  spacing: AppSpacing.sm,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      departmentLabel(l, dept),
+                      style: AppTypography.bodyMedium,
+                    ),
+                    // Not in the campus sheet ([only]): it states the
+                    // building's total just above its slider.
+                    if (widget.only == null) _stat(l, dept, value),
+                  ],
                 ),
               ),
               Text(
@@ -247,10 +251,6 @@ class _InvestmentEditorState extends State<InvestmentEditor> {
                       : AppColors.onSurfaceVariant,
                 ),
               ),
-              if (widget.showEffects) ...[
-                const SizedBox(width: AppSpacing.sm),
-                _statChip(l, dept, value),
-              ],
             ],
           ),
           Slider(

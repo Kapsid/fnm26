@@ -399,15 +399,14 @@ class _CampusMapState extends State<CampusMap> {
                         ? '${l.federationLevelBadge(b.level)} ↓'
                         : l.federationLevelBadge(b.level),
                     fading: b.decaying,
-                    stat: widget.standing == null
-                        ? null
-                        : DepartmentEffect.figure(
-                            l,
-                            b.department,
-                            campusParts(b, widget.standing!).total,
-                          ),
-                    statKey: CampusMap.statKey(b.department),
                   ),
+                  stat: widget.standing == null
+                      ? null
+                      : _StatTag.of(
+                          l,
+                          b.department,
+                          campusParts(b, widget.standing!).total,
+                        ),
                 ),
             ],
           ),
@@ -424,6 +423,7 @@ class _CampusMapState extends State<CampusMap> {
     required String semantics,
     required VoidCallback onTap,
     required Widget label,
+    Widget? stat,
   }) {
     final height = rect.height + labelHeight + 2;
     final grow = height < AppSpacing.minHitArea
@@ -447,7 +447,22 @@ class _CampusMapState extends State<CampusMap> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SizedBox(height: rect.height + 2),
+              SizedBox(
+                height: rect.height + 2,
+                child: stat == null
+                    ? null
+                    : Padding(
+                        padding: const EdgeInsets.all(3),
+                        child: Align(
+                          alignment: AlignmentDirectional.topStart,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: AlignmentDirectional.topStart,
+                            child: stat,
+                          ),
+                        ),
+                      ),
+              ),
               SizedBox(height: labelHeight, child: label),
             ],
           ),
@@ -465,15 +480,9 @@ class _Label extends StatelessWidget {
     this.chip,
     this.fading = false,
     this.center = false,
-    this.stat,
-    this.statKey,
   });
 
   final String text;
-
-  /// What the building gives this cycle, after its name.
-  final String? stat;
-  final Key? statKey;
   final String? chip;
   final bool fading;
   final bool center;
@@ -512,18 +521,49 @@ class _Label extends StatelessWidget {
               color: fading ? AppColors.warning : AppColors.onSurfaceVariant,
             ),
           ),
-          if (stat != null) ...[
-            const SizedBox(width: 6),
-            Text(
-              stat!,
-              key: statKey,
-              style: mono.copyWith(
-                fontWeight: FontWeight.w700,
-                color: AppColors.positive,
-              ),
-            ),
-          ],
         ],
+      ),
+    );
+  }
+}
+
+/// What a building gives this cycle, as a flat tag in its plot's corner:
+/// dark panel, 1px line, mono figure ("PROSPECTS +3").
+class _StatTag extends StatelessWidget {
+  const _StatTag({required this.text, required this.on, super.key});
+
+  /// [dept]'s tag for its effect [total] this cycle.
+  factory _StatTag.of(AppLocalizations l, Department dept, int total) =>
+      _StatTag(
+        key: CampusMap.statKey(dept),
+        text: DepartmentEffect.stat(l, dept, total),
+        on: total > 0,
+      );
+
+  final String text;
+
+  /// Whether the building gives anything (muted when not).
+  final bool on;
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = Localizations.localeOf(context).languageCode;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        border: Border.all(color: AppColors.outlineVariant),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+        child: Text(
+          text.capsIn(lang),
+          maxLines: 1,
+          style: AppTypography.labelSmall.copyWith(
+            fontSize: 10,
+            fontWeight: FontWeight.w700,
+            color: on ? AppColors.positive : AppColors.onSurfaceVariant,
+          ),
+        ),
       ),
     );
   }

@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "خط با هر سالی که بازی می‌شود یک نقطه بلندتر می‌شود.",
   "rankingHintNext": "{points} امتیاز تا یک پله صعود",
   "rankingHintTop": "اول جهان",
-  "rankingHintResults": "برابر تیمی با رده مشابه. مقدماتی برد {win}، تساوی {draw}. دوستانه برد {friendlyWin}، تساوی {friendlyDraw}."
+  "rankingHintResults": "برابر تیمی با رده مشابه. مقدماتی برد {win}، تساوی {draw}. دوستانه برد {friendlyWin}، تساوی {friendlyDraw}.",
+  "deptStatYouth": "استعدادها {value}",
+  "deptStatCommercial": "بازده {value}",
+  "deptStatMedical": "مصدومیت‌ها {value}",
+  "deptStatNaturalisation": "شانس پیشنهاد {value}",
+  "deptStatBoard": "صبر {value}"
 }

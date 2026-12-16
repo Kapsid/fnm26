@@ -23414,4 +23414,29 @@ class AppLocalizationsFil extends AppLocalizations {
   ) {
     return 'Laban sa koponang may katulad na ranggo. Qualifier panalo $win, tabla $draw. Friendly panalo $friendlyWin, tabla $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Prospek $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Balik $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Pinsala $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Tsansa ng alok $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Pasensya $value';
+  }
 }

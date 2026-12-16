@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "Linjen vokser med ét punkt for hvert spillet år.",
   "rankingHintNext": "{points} point for at rykke én plads op",
   "rankingHintTop": "Verdens nummer ét",
-  "rankingHintResults": "Mod et hold med lignende rang. Kvalifikation sejr {win}, uafgjort {draw}. Venskabskamp sejr {friendlyWin}, uafgjort {friendlyDraw}."
+  "rankingHintResults": "Mod et hold med lignende rang. Kvalifikation sejr {win}, uafgjort {draw}. Venskabskamp sejr {friendlyWin}, uafgjort {friendlyDraw}.",
+  "deptStatYouth": "Talenter {value}",
+  "deptStatCommercial": "Afkast {value}",
+  "deptStatMedical": "Skader {value}",
+  "deptStatNaturalisation": "Tilbudschance {value}",
+  "deptStatBoard": "Tålmodighed {value}"
 }

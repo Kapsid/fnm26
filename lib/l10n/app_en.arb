@@ -36151,5 +36151,50 @@
         "type": "String"
       }
     }
+  },
+  "deptStatYouth": "Prospects {value}",
+  "@deptStatYouth": {
+    "description": "Short stat line for a department on the campus map and the budget sliders: academy prospects' overall bonus. value is the figure, e.g. +3, €6M, -12%.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "deptStatCommercial": "Return {value}",
+  "@deptStatCommercial": {
+    "description": "Short stat line for a department on the campus map and the budget sliders: commercial return in euros. value is the figure, e.g. +3, €6M, -12%.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "deptStatMedical": "Injuries {value}",
+  "@deptStatMedical": {
+    "description": "Short stat line for a department on the campus map and the budget sliders: fewer injuries, e.g. -12%. value is the figure, e.g. +3, €6M, -12%.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "deptStatNaturalisation": "Offer chance {value}",
+  "@deptStatNaturalisation": {
+    "description": "Short stat line for a department on the campus map and the budget sliders: chance of a naturalisation offer. value is the figure, e.g. +3, €6M, -12%.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "deptStatBoard": "Patience {value}",
+  "@deptStatBoard": {
+    "description": "Short stat line for a department on the campus map and the budget sliders: board patience. value is the figure, e.g. +3, €6M, -12%.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
   }
 }

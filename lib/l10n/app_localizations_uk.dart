@@ -23718,4 +23718,29 @@ class AppLocalizationsUk extends AppLocalizations {
   ) {
     return 'Проти команди близького рейтингу. Відбір перемога $win, нічия $draw. Товариський перемога $friendlyWin, нічия $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Таланти $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Дохід $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Травми $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Шанс пропозиції $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Терпіння $value';
+  }
 }

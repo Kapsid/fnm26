@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "हर खेले गए साल के साथ रेखा एक बिंदु बढ़ती है।",
   "rankingHintNext": "एक स्थान ऊपर जाने के लिए {points} अंक",
   "rankingHintTop": "दुनिया में नंबर एक",
-  "rankingHintResults": "समान रैंक की टीम के विरुद्ध। क्वालीफ़ायर जीत {win}, ड्रॉ {draw}। मैत्री मैच जीत {friendlyWin}, ड्रॉ {friendlyDraw}।"
+  "rankingHintResults": "समान रैंक की टीम के विरुद्ध। क्वालीफ़ायर जीत {win}, ड्रॉ {draw}। मैत्री मैच जीत {friendlyWin}, ड्रॉ {friendlyDraw}।",
+  "deptStatYouth": "प्रतिभाएँ {value}",
+  "deptStatCommercial": "रिटर्न {value}",
+  "deptStatMedical": "चोटें {value}",
+  "deptStatNaturalisation": "प्रस्ताव संभावना {value}",
+  "deptStatBoard": "धैर्य {value}"
 }

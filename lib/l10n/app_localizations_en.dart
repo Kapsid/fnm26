@@ -23406,4 +23406,29 @@ class AppLocalizationsEn extends AppLocalizations {
   ) {
     return 'Vs a side of similar rank. Qualifier win $win, draw $draw. Friendly win $friendlyWin, draw $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Prospects $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Return $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Injuries $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Offer chance $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Patience $value';
+  }
 }

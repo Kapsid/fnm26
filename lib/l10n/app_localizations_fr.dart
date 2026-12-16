@@ -23573,4 +23573,29 @@ class AppLocalizationsFr extends AppLocalizations {
   ) {
     return 'Contre une équipe de rang proche. Qualifications victoire $win, nul $draw. Amical victoire $friendlyWin, nul $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Espoirs $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Retour $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Blessures $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Chance d’offre $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Patience $value';
+  }
 }

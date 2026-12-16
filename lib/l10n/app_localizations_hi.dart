@@ -23270,4 +23270,29 @@ class AppLocalizationsHi extends AppLocalizations {
   ) {
     return 'समान रैंक की टीम के विरुद्ध। क्वालीफ़ायर जीत $win, ड्रॉ $draw। मैत्री मैच जीत $friendlyWin, ड्रॉ $friendlyDraw।';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'प्रतिभाएँ $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'रिटर्न $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'चोटें $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'प्रस्ताव संभावना $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'धैर्य $value';
+  }
 }

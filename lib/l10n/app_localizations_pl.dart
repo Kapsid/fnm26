@@ -23587,4 +23587,29 @@ class AppLocalizationsPl extends AppLocalizations {
   ) {
     return 'Z rywalem o podobnym rankingu. Eliminacje wygrana $win, remis $draw. Towarzyski wygrana $friendlyWin, remis $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Talenty $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Zwrot $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Kontuzje $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Szansa oferty $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Cierpliwość $value';
+  }
 }

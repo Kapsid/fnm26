@@ -23760,4 +23760,29 @@ class AppLocalizationsCs extends AppLocalizations {
   ) {
     return 'Proti týmu s podobným pořadím. Kvalifikace výhra $win, remíza $draw. Přátelák výhra $friendlyWin, remíza $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Talenty $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Výnos $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Zranění $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Šance na nabídku $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Trpělivost $value';
+  }
 }

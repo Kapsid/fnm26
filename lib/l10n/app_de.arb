@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "Die Linie wächst mit jedem gespielten Jahr um einen Punkt.",
   "rankingHintNext": "{points} Pkt. bis zum nächsten Platz",
   "rankingHintTop": "Weltspitze",
-  "rankingHintResults": "Gegen ein Team mit ähnlichem Rang. Qualifikation Sieg {win}, Remis {draw}. Testspiel Sieg {friendlyWin}, Remis {friendlyDraw}."
+  "rankingHintResults": "Gegen ein Team mit ähnlichem Rang. Qualifikation Sieg {win}, Remis {draw}. Testspiel Sieg {friendlyWin}, Remis {friendlyDraw}.",
+  "deptStatYouth": "Talente {value}",
+  "deptStatCommercial": "Ertrag {value}",
+  "deptStatMedical": "Verletzungen {value}",
+  "deptStatNaturalisation": "Angebotschance {value}",
+  "deptStatBoard": "Geduld {value}"
 }

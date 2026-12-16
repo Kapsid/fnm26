@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "A vonal minden lejátszott évvel egy ponttal nő.",
   "rankingHintNext": "{points} pont kell egy hely előrelépéshez",
   "rankingHintTop": "A világ első",
-  "rankingHintResults": "Hasonló helyezésű csapat ellen. Selejtező győzelem {win}, döntetlen {draw}. Barátságos győzelem {friendlyWin}, döntetlen {friendlyDraw}."
+  "rankingHintResults": "Hasonló helyezésű csapat ellen. Selejtező győzelem {win}, döntetlen {draw}. Barátságos győzelem {friendlyWin}, döntetlen {friendlyDraw}.",
+  "deptStatYouth": "Tehetségek {value}",
+  "deptStatCommercial": "Hozam {value}",
+  "deptStatMedical": "Sérülések {value}",
+  "deptStatNaturalisation": "Ajánlati esély {value}",
+  "deptStatBoard": "Türelem {value}"
 }

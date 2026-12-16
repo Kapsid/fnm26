@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "Линията расте с една точка за всяка изиграна година.",
   "rankingHintNext": "{points} т. до едно място нагоре",
   "rankingHintTop": "Номер едно в света",
-  "rankingHintResults": "Срещу отбор с близко класиране. Квалификация победа {win}, равен {draw}. Контрола победа {friendlyWin}, равен {friendlyDraw}."
+  "rankingHintResults": "Срещу отбор с близко класиране. Квалификация победа {win}, равен {draw}. Контрола победа {friendlyWin}, равен {friendlyDraw}.",
+  "deptStatYouth": "Таланти {value}",
+  "deptStatCommercial": "Възвръщаемост {value}",
+  "deptStatMedical": "Контузии {value}",
+  "deptStatNaturalisation": "Шанс за оферта {value}",
+  "deptStatBoard": "Търпение {value}"
 }

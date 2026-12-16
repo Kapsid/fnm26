@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "Linjen vokser med ett punkt for hvert spilte år.",
   "rankingHintNext": "{points} poeng for å klatre én plass",
   "rankingHintTop": "Verdens nummer én",
-  "rankingHintResults": "Mot et lag med lignende rangering. Kvalifisering seier {win}, uavgjort {draw}. Treningskamp seier {friendlyWin}, uavgjort {friendlyDraw}."
+  "rankingHintResults": "Mot et lag med lignende rangering. Kvalifisering seier {win}, uavgjort {draw}. Treningskamp seier {friendlyWin}, uavgjort {friendlyDraw}.",
+  "deptStatYouth": "Talenter {value}",
+  "deptStatCommercial": "Avkastning {value}",
+  "deptStatMedical": "Skader {value}",
+  "deptStatNaturalisation": "Tilbudssjanse {value}",
+  "deptStatBoard": "Tålmodighet {value}"
 }

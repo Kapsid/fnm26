@@ -23453,4 +23453,29 @@ class AppLocalizationsBg extends AppLocalizations {
   ) {
     return 'Срещу отбор с близко класиране. Квалификация победа $win, равен $draw. Контрола победа $friendlyWin, равен $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Таланти $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Възвръщаемост $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Контузии $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Шанс за оферта $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Търпение $value';
+  }
 }

@@ -23723,4 +23723,29 @@ class AppLocalizationsHr extends AppLocalizations {
   ) {
     return 'Protiv momčadi sličnog poretka. Kvalifikacije pobjeda $win, neriješeno $draw. Prijateljska pobjeda $friendlyWin, neriješeno $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Talenti $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Povrat $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Ozljede $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Šansa ponude $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Strpljenje $value';
+  }
 }

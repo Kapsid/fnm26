@@ -23000,4 +23000,29 @@ class AppLocalizationsTh extends AppLocalizations {
   ) {
     return 'เจอทีมอันดับใกล้เคียง รอบคัดเลือก ชนะ $win เสมอ $draw อุ่นเครื่อง ชนะ $friendlyWin เสมอ $friendlyDraw';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'ดาวรุ่ง $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'ผลตอบแทน $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'อาการบาดเจ็บ $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'โอกาสข้อเสนอ $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'ความอดทน $value';
+  }
 }

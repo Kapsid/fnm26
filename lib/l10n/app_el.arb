@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "Η γραμμή μεγαλώνει κατά ένα σημείο για κάθε χρονιά που παίζεται.",
   "rankingHintNext": "{points} βαθμοί για μία θέση πάνω",
   "rankingHintTop": "Πρώτοι στον κόσμο",
-  "rankingHintResults": "Απέναντι σε ομάδα παρόμοιας κατάταξης. Προκριματικά νίκη {win}, ισοπαλία {draw}. Φιλικό νίκη {friendlyWin}, ισοπαλία {friendlyDraw}."
+  "rankingHintResults": "Απέναντι σε ομάδα παρόμοιας κατάταξης. Προκριματικά νίκη {win}, ισοπαλία {draw}. Φιλικό νίκη {friendlyWin}, ισοπαλία {friendlyDraw}.",
+  "deptStatYouth": "Ταλέντα {value}",
+  "deptStatCommercial": "Απόδοση {value}",
+  "deptStatMedical": "Τραυματισμοί {value}",
+  "deptStatNaturalisation": "Πιθανότητα πρότασης {value}",
+  "deptStatBoard": "Υπομονή {value}"
 }

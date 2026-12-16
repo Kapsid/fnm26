@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "Linija raste za jednu točku svake odigrane godine.",
   "rankingHintNext": "{points} bod. za jedno mjesto više",
   "rankingHintTop": "Prvi na svijetu",
-  "rankingHintResults": "Protiv momčadi sličnog poretka. Kvalifikacije pobjeda {win}, neriješeno {draw}. Prijateljska pobjeda {friendlyWin}, neriješeno {friendlyDraw}."
+  "rankingHintResults": "Protiv momčadi sličnog poretka. Kvalifikacije pobjeda {win}, neriješeno {draw}. Prijateljska pobjeda {friendlyWin}, neriješeno {friendlyDraw}.",
+  "deptStatYouth": "Talenti {value}",
+  "deptStatCommercial": "Povrat {value}",
+  "deptStatMedical": "Ozljede {value}",
+  "deptStatNaturalisation": "Šansa ponude {value}",
+  "deptStatBoard": "Strpljenje {value}"
 }

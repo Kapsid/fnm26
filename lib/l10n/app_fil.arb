@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "Nadaragdagan ng isang punto ang linya sa bawat taong nalaro.",
   "rankingHintNext": "{points} pts para umakyat ng isang puwesto",
   "rankingHintTop": "Numero uno sa mundo",
-  "rankingHintResults": "Laban sa koponang may katulad na ranggo. Qualifier panalo {win}, tabla {draw}. Friendly panalo {friendlyWin}, tabla {friendlyDraw}."
+  "rankingHintResults": "Laban sa koponang may katulad na ranggo. Qualifier panalo {win}, tabla {draw}. Friendly panalo {friendlyWin}, tabla {friendlyDraw}.",
+  "deptStatYouth": "Prospek {value}",
+  "deptStatCommercial": "Balik {value}",
+  "deptStatMedical": "Pinsala {value}",
+  "deptStatNaturalisation": "Tsansa ng alok {value}",
+  "deptStatBoard": "Pasensya {value}"
 }

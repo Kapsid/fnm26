@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "Линия растёт на одну точку за каждый сыгранный год.",
   "rankingHintNext": "{points} оч. до подъёма на одно место",
   "rankingHintTop": "Первые в мире",
-  "rankingHintResults": "Против команды близкого рейтинга. Отбор победа {win}, ничья {draw}. Товарищеский победа {friendlyWin}, ничья {friendlyDraw}."
+  "rankingHintResults": "Против команды близкого рейтинга. Отбор победа {win}, ничья {draw}. Товарищеский победа {friendlyWin}, ничья {friendlyDraw}.",
+  "deptStatYouth": "Таланты {value}",
+  "deptStatCommercial": "Доход {value}",
+  "deptStatMedical": "Травмы {value}",
+  "deptStatNaturalisation": "Шанс предложения {value}",
+  "deptStatBoard": "Терпение {value}"
 }

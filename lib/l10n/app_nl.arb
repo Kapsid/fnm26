@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "De lijn groeit met één punt per gespeeld jaar.",
   "rankingHintNext": "{points} ptn om één plek te stijgen",
   "rankingHintTop": "Nummer één van de wereld",
-  "rankingHintResults": "Tegen een team met vergelijkbare ranking. Kwalificatie winst {win}, gelijk {draw}. Oefenduel winst {friendlyWin}, gelijk {friendlyDraw}."
+  "rankingHintResults": "Tegen een team met vergelijkbare ranking. Kwalificatie winst {win}, gelijk {draw}. Oefenduel winst {friendlyWin}, gelijk {friendlyDraw}.",
+  "deptStatYouth": "Talenten {value}",
+  "deptStatCommercial": "Opbrengst {value}",
+  "deptStatMedical": "Blessures {value}",
+  "deptStatNaturalisation": "Aanbodkans {value}",
+  "deptStatBoard": "Geduld {value}"
 }

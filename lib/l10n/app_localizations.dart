@@ -35762,6 +35762,36 @@ abstract class AppLocalizations {
     String friendlyWin,
     String friendlyDraw,
   );
+
+  /// Short stat line for a department on the campus map and the budget sliders: academy prospects' overall bonus. value is the figure, e.g. +3, €6M, -12%.
+  ///
+  /// In en, this message translates to:
+  /// **'Prospects {value}'**
+  String deptStatYouth(String value);
+
+  /// Short stat line for a department on the campus map and the budget sliders: commercial return in euros. value is the figure, e.g. +3, €6M, -12%.
+  ///
+  /// In en, this message translates to:
+  /// **'Return {value}'**
+  String deptStatCommercial(String value);
+
+  /// Short stat line for a department on the campus map and the budget sliders: fewer injuries, e.g. -12%. value is the figure, e.g. +3, €6M, -12%.
+  ///
+  /// In en, this message translates to:
+  /// **'Injuries {value}'**
+  String deptStatMedical(String value);
+
+  /// Short stat line for a department on the campus map and the budget sliders: chance of a naturalisation offer. value is the figure, e.g. +3, €6M, -12%.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer chance {value}'**
+  String deptStatNaturalisation(String value);
+
+  /// Short stat line for a department on the campus map and the budget sliders: board patience. value is the figure, e.g. +3, €6M, -12%.
+  ///
+  /// In en, this message translates to:
+  /// **'Patience {value}'**
+  String deptStatBoard(String value);
 }
 
 class _AppLocalizationsDelegate

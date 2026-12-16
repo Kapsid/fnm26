@@ -23375,4 +23375,29 @@ class AppLocalizationsDa extends AppLocalizations {
   ) {
     return 'Mod et hold med lignende rang. Kvalifikation sejr $win, uafgjort $draw. Venskabskamp sejr $friendlyWin, uafgjort $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Talenter $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Afkast $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Skader $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Tilbudschance $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Tålmodighed $value';
+  }
 }

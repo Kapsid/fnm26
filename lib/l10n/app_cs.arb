@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "Křivka přibývá o jeden bod za každý odehraný rok.",
   "rankingHintNext": "{points} b. na posun o jedno místo",
   "rankingHintTop": "Světová jednička",
-  "rankingHintResults": "Proti týmu s podobným pořadím. Kvalifikace výhra {win}, remíza {draw}. Přátelák výhra {friendlyWin}, remíza {friendlyDraw}."
+  "rankingHintResults": "Proti týmu s podobným pořadím. Kvalifikace výhra {win}, remíza {draw}. Přátelák výhra {friendlyWin}, remíza {friendlyDraw}.",
+  "deptStatYouth": "Talenty {value}",
+  "deptStatCommercial": "Výnos {value}",
+  "deptStatMedical": "Zranění {value}",
+  "deptStatNaturalisation": "Šance na nabídku {value}",
+  "deptStatBoard": "Trpělivost {value}"
 }

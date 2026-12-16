@@ -23277,4 +23277,29 @@ class AppLocalizationsId extends AppLocalizations {
   ) {
     return 'Melawan tim berperingkat serupa. Kualifikasi menang $win, seri $draw. Uji coba menang $friendlyWin, seri $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Prospek $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Hasil $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Cedera $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Peluang tawaran $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Kesabaran $value';
+  }
 }

@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "A linha ganha um ponto por cada ano jogado.",
   "rankingHintNext": "{points} pts para subir um lugar",
   "rankingHintTop": "Número um do mundo",
-  "rankingHintResults": "Contra uma seleção de ranking semelhante. Qualificação vitória {win}, empate {draw}. Amigável vitória {friendlyWin}, empate {friendlyDraw}."
+  "rankingHintResults": "Contra uma seleção de ranking semelhante. Qualificação vitória {win}, empate {draw}. Amigável vitória {friendlyWin}, empate {friendlyDraw}.",
+  "deptStatYouth": "Promessas {value}",
+  "deptStatCommercial": "Retorno {value}",
+  "deptStatMedical": "Lesões {value}",
+  "deptStatNaturalisation": "Chance de oferta {value}",
+  "deptStatBoard": "Paciência {value}"
 }

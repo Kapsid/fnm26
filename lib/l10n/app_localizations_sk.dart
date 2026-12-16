@@ -23802,4 +23802,29 @@ class AppLocalizationsSk extends AppLocalizations {
   ) {
     return 'Proti tímu s podobným poradím. Kvalifikácia výhra $win, remíza $draw. Prípravný zápas výhra $friendlyWin, remíza $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Talenty $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Výnos $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Zranenia $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Šanca na ponuku $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Trpezlivosť $value';
+  }
 }

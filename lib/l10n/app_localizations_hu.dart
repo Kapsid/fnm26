@@ -23315,4 +23315,29 @@ class AppLocalizationsHu extends AppLocalizations {
   ) {
     return 'Hasonló helyezésű csapat ellen. Selejtező győzelem $win, döntetlen $draw. Barátságos győzelem $friendlyWin, döntetlen $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Tehetségek $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Hozam $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Sérülések $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Ajánlati esély $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Türelem $value';
+  }
 }

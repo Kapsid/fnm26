@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "Çizgi oynanan her yıl için bir nokta uzar.",
   "rankingHintNext": "Bir sıra yükselmek için {points} puan",
   "rankingHintTop": "Dünyanın bir numarası",
-  "rankingHintResults": "Benzer sıradaki bir rakibe karşı. Eleme galibiyet {win}, beraberlik {draw}. Hazırlık galibiyet {friendlyWin}, beraberlik {friendlyDraw}."
+  "rankingHintResults": "Benzer sıradaki bir rakibe karşı. Eleme galibiyet {win}, beraberlik {draw}. Hazırlık galibiyet {friendlyWin}, beraberlik {friendlyDraw}.",
+  "deptStatYouth": "Gençler {value}",
+  "deptStatCommercial": "Getiri {value}",
+  "deptStatMedical": "Sakatlık {value}",
+  "deptStatNaturalisation": "Teklif şansı {value}",
+  "deptStatBoard": "Sabır {value}"
 }

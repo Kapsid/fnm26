@@ -22548,4 +22548,29 @@ class AppLocalizationsZh extends AppLocalizations {
   ) {
     return '对阵排名相近的球队。预选赛 胜$win，平$draw。友谊赛 胜$friendlyWin，平$friendlyDraw。';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return '新秀 $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return '回报 $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return '伤病 $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return '报价几率 $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return '耐心 $value';
+  }
 }

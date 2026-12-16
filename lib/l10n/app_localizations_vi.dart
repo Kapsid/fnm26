@@ -23218,4 +23218,29 @@ class AppLocalizationsVi extends AppLocalizations {
   ) {
     return 'Gặp đội có thứ hạng tương đương. Vòng loại thắng $win, hòa $draw. Giao hữu thắng $friendlyWin, hòa $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Triển vọng $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Lợi nhuận $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Chấn thương $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Cơ hội đề nghị $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Kiên nhẫn $value';
+  }
 }

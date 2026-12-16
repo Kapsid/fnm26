@@ -23482,4 +23482,29 @@ class AppLocalizationsNl extends AppLocalizations {
   ) {
     return 'Tegen een team met vergelijkbare ranking. Kwalificatie winst $win, gelijk $draw. Oefenduel winst $friendlyWin, gelijk $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Talenten $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Opbrengst $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Blessures $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Aanbodkans $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Geduld $value';
+  }
 }

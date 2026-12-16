@@ -22563,4 +22563,29 @@ class AppLocalizationsJa extends AppLocalizations {
   ) {
     return '同程度の順位の相手に対して。予選 勝利$win、引き分け$draw。親善試合 勝利$friendlyWin、引き分け$friendlyDraw。';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return '有望株 $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return '収益 $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return '負傷 $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return '打診確率 $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return '猶予 $value';
+  }
 }

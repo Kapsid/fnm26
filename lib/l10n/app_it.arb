@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "La linea cresce di un punto per ogni anno giocato.",
   "rankingHintNext": "{points} punti per salire di un posto",
   "rankingHintTop": "Primi al mondo",
-  "rankingHintResults": "Contro una squadra di ranking simile. Qualificazioni vittoria {win}, pareggio {draw}. Amichevole vittoria {friendlyWin}, pareggio {friendlyDraw}."
+  "rankingHintResults": "Contro una squadra di ranking simile. Qualificazioni vittoria {win}, pareggio {draw}. Amichevole vittoria {friendlyWin}, pareggio {friendlyDraw}.",
+  "deptStatYouth": "Talenti {value}",
+  "deptStatCommercial": "Ritorno {value}",
+  "deptStatMedical": "Infortuni {value}",
+  "deptStatNaturalisation": "Prob. offerta {value}",
+  "deptStatBoard": "Pazienza {value}"
 }

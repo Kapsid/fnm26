@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "Đường biểu diễn thêm một điểm cho mỗi năm thi đấu.",
   "rankingHintNext": "Cần {points} điểm để lên một bậc",
   "rankingHintTop": "Số một thế giới",
-  "rankingHintResults": "Gặp đội có thứ hạng tương đương. Vòng loại thắng {win}, hòa {draw}. Giao hữu thắng {friendlyWin}, hòa {friendlyDraw}."
+  "rankingHintResults": "Gặp đội có thứ hạng tương đương. Vòng loại thắng {win}, hòa {draw}. Giao hữu thắng {friendlyWin}, hòa {friendlyDraw}.",
+  "deptStatYouth": "Triển vọng {value}",
+  "deptStatCommercial": "Lợi nhuận {value}",
+  "deptStatMedical": "Chấn thương {value}",
+  "deptStatNaturalisation": "Cơ hội đề nghị {value}",
+  "deptStatBoard": "Kiên nhẫn {value}"
 }

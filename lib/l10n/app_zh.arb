@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "每踢完一年，曲线增加一个点。",
   "rankingHintNext": "再得{points}分可上升一位",
   "rankingHintTop": "世界第一",
-  "rankingHintResults": "对阵排名相近的球队。预选赛 胜{win}，平{draw}。友谊赛 胜{friendlyWin}，平{friendlyDraw}。"
+  "rankingHintResults": "对阵排名相近的球队。预选赛 胜{win}，平{draw}。友谊赛 胜{friendlyWin}，平{friendlyDraw}。",
+  "deptStatYouth": "新秀 {value}",
+  "deptStatCommercial": "回报 {value}",
+  "deptStatMedical": "伤病 {value}",
+  "deptStatNaturalisation": "报价几率 {value}",
+  "deptStatBoard": "耐心 {value}"
 }

@@ -23368,4 +23368,29 @@ class AppLocalizationsSv extends AppLocalizations {
   ) {
     return 'Mot ett lag med liknande ranking. Kval vinst $win, oavgjort $draw. Träningsmatch vinst $friendlyWin, oavgjort $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Talanger $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Avkastning $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Skador $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Erbjudandechans $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Tålamod $value';
+  }
 }

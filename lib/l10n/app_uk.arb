@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "Лінія зростає на одну точку за кожен зіграний рік.",
   "rankingHintNext": "{points} оч. до підйому на одне місце",
   "rankingHintTop": "Перші у світі",
-  "rankingHintResults": "Проти команди близького рейтингу. Відбір перемога {win}, нічия {draw}. Товариський перемога {friendlyWin}, нічия {friendlyDraw}."
+  "rankingHintResults": "Проти команди близького рейтингу. Відбір перемога {win}, нічия {draw}. Товариський перемога {friendlyWin}, нічия {friendlyDraw}.",
+  "deptStatYouth": "Таланти {value}",
+  "deptStatCommercial": "Дохід {value}",
+  "deptStatMedical": "Травми {value}",
+  "deptStatNaturalisation": "Шанс пропозиції {value}",
+  "deptStatBoard": "Терпіння {value}"
 }

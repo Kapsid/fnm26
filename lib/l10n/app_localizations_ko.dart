@@ -22628,4 +22628,29 @@ class AppLocalizationsKo extends AppLocalizations {
   ) {
     return '비슷한 순위의 팀 상대. 예선 승리 $win, 무승부 $draw. 친선전 승리 $friendlyWin, 무승부 $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return '유망주 $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return '수익 $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return '부상 $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return '제안 확률 $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return '인내심 $value';
+  }
 }

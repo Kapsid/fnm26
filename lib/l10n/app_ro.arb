@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "Linia crește cu un punct pentru fiecare an jucat.",
   "rankingHintNext": "{points} pct. pentru a urca un loc",
   "rankingHintTop": "Locul întâi mondial",
-  "rankingHintResults": "Contra unei echipe cu clasare similară. Preliminarii victorie {win}, egal {draw}. Amical victorie {friendlyWin}, egal {friendlyDraw}."
+  "rankingHintResults": "Contra unei echipe cu clasare similară. Preliminarii victorie {win}, egal {draw}. Amical victorie {friendlyWin}, egal {friendlyDraw}.",
+  "deptStatYouth": "Talente {value}",
+  "deptStatCommercial": "Randament {value}",
+  "deptStatMedical": "Accidentări {value}",
+  "deptStatNaturalisation": "Șansă ofertă {value}",
+  "deptStatBoard": "Răbdare {value}"
 }

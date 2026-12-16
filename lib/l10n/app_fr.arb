@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "La courbe gagne un point par année jouée.",
   "rankingHintNext": "{points} pts pour gagner une place",
   "rankingHintTop": "Numéro un mondial",
-  "rankingHintResults": "Contre une équipe de rang proche. Qualifications victoire {win}, nul {draw}. Amical victoire {friendlyWin}, nul {friendlyDraw}."
+  "rankingHintResults": "Contre une équipe de rang proche. Qualifications victoire {win}, nul {draw}. Amical victoire {friendlyWin}, nul {friendlyDraw}.",
+  "deptStatYouth": "Espoirs {value}",
+  "deptStatCommercial": "Retour {value}",
+  "deptStatMedical": "Blessures {value}",
+  "deptStatNaturalisation": "Chance d’offre {value}",
+  "deptStatBoard": "Patience {value}"
 }

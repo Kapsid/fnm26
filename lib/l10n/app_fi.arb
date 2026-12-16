@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "Viiva kasvaa yhdellä pisteellä jokaista pelattua vuotta kohden.",
   "rankingHintNext": "{points} p. yhden sijan nousuun",
   "rankingHintTop": "Maailman ykkönen",
-  "rankingHintResults": "Samantasoista joukkuetta vastaan. Karsinta voitto {win}, tasapeli {draw}. Harjoitusottelu voitto {friendlyWin}, tasapeli {friendlyDraw}."
+  "rankingHintResults": "Samantasoista joukkuetta vastaan. Karsinta voitto {win}, tasapeli {draw}. Harjoitusottelu voitto {friendlyWin}, tasapeli {friendlyDraw}.",
+  "deptStatYouth": "Lupaukset {value}",
+  "deptStatCommercial": "Tuotto {value}",
+  "deptStatMedical": "Loukkaantumiset {value}",
+  "deptStatNaturalisation": "Tarjoukset {value}",
+  "deptStatBoard": "Kärsivällisyys {value}"
 }

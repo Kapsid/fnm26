@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "Garis bertambah satu titik bagi setiap tahun yang dimainkan.",
   "rankingHintNext": "{points} mata untuk naik satu tangga",
   "rankingHintTop": "Nombor satu dunia",
-  "rankingHintResults": "Menentang pasukan ranking setara. Kelayakan menang {win}, seri {draw}. Persahabatan menang {friendlyWin}, seri {friendlyDraw}."
+  "rankingHintResults": "Menentang pasukan ranking setara. Kelayakan menang {win}, seri {draw}. Persahabatan menang {friendlyWin}, seri {friendlyDraw}.",
+  "deptStatYouth": "Prospek {value}",
+  "deptStatCommercial": "Pulangan {value}",
+  "deptStatMedical": "Kecederaan {value}",
+  "deptStatNaturalisation": "Peluang tawaran {value}",
+  "deptStatBoard": "Kesabaran {value}"
 }

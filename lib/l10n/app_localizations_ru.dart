@@ -23660,4 +23660,29 @@ class AppLocalizationsRu extends AppLocalizations {
   ) {
     return 'Против команды близкого рейтинга. Отбор победа $win, ничья $draw. Товарищеский победа $friendlyWin, ничья $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Таланты $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Доход $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Травмы $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Шанс предложения $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Терпение $value';
+  }
 }

@@ -23454,4 +23454,29 @@ class AppLocalizationsFi extends AppLocalizations {
   ) {
     return 'Samantasoista joukkuetta vastaan. Karsinta voitto $win, tasapeli $draw. Harjoitusottelu voitto $friendlyWin, tasapeli $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Lupaukset $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Tuotto $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Loukkaantumiset $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Tarjoukset $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Kärsivällisyys $value';
+  }
 }

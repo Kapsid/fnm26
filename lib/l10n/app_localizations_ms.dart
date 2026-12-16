@@ -23350,4 +23350,29 @@ class AppLocalizationsMs extends AppLocalizations {
   ) {
     return 'Menentang pasukan ranking setara. Kelayakan menang $win, seri $draw. Persahabatan menang $friendlyWin, seri $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Prospek $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Pulangan $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Kecederaan $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Peluang tawaran $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Kesabaran $value';
+  }
 }

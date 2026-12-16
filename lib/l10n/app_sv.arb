@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "Linjen växer med en punkt för varje spelat år.",
   "rankingHintNext": "{points} poäng för att klättra en plats",
   "rankingHintTop": "Världsetta",
-  "rankingHintResults": "Mot ett lag med liknande ranking. Kval vinst {win}, oavgjort {draw}. Träningsmatch vinst {friendlyWin}, oavgjort {friendlyDraw}."
+  "rankingHintResults": "Mot ett lag med liknande ranking. Kval vinst {win}, oavgjort {draw}. Träningsmatch vinst {friendlyWin}, oavgjort {friendlyDraw}.",
+  "deptStatYouth": "Talanger {value}",
+  "deptStatCommercial": "Avkastning {value}",
+  "deptStatMedical": "Skador {value}",
+  "deptStatNaturalisation": "Erbjudandechans {value}",
+  "deptStatBoard": "Tålamod {value}"
 }

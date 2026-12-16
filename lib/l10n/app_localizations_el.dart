@@ -23498,4 +23498,29 @@ class AppLocalizationsEl extends AppLocalizations {
   ) {
     return 'Απέναντι σε ομάδα παρόμοιας κατάταξης. Προκριματικά νίκη $win, ισοπαλία $draw. Φιλικό νίκη $friendlyWin, ισοπαλία $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Ταλέντα $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Απόδοση $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Τραυματισμοί $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Πιθανότητα πρότασης $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Υπομονή $value';
+  }
 }

@@ -23362,4 +23362,29 @@ class AppLocalizationsNb extends AppLocalizations {
   ) {
     return 'Mot et lag med lignende rangering. Kvalifisering seier $win, uavgjort $draw. Treningskamp seier $friendlyWin, uavgjort $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Talenter $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Avkastning $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Skader $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Tilbudssjanse $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Tålmodighet $value';
+  }
 }

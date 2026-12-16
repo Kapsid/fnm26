@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "プレーした1年ごとに線が1点ずつ伸びます。",
   "rankingHintNext": "順位を1つ上げるまで{points}pt",
   "rankingHintTop": "世界1位",
-  "rankingHintResults": "同程度の順位の相手に対して。予選 勝利{win}、引き分け{draw}。親善試合 勝利{friendlyWin}、引き分け{friendlyDraw}。"
+  "rankingHintResults": "同程度の順位の相手に対して。予選 勝利{win}、引き分け{draw}。親善試合 勝利{friendlyWin}、引き分け{friendlyDraw}。",
+  "deptStatYouth": "有望株 {value}",
+  "deptStatCommercial": "収益 {value}",
+  "deptStatMedical": "負傷 {value}",
+  "deptStatNaturalisation": "打診確率 {value}",
+  "deptStatBoard": "猶予 {value}"
 }

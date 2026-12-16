@@ -23708,4 +23708,29 @@ class AppLocalizationsAr extends AppLocalizations {
   ) {
     return 'أمام منتخب بترتيب مماثل. التصفيات فوز $win، تعادل $draw. ودية فوز $friendlyWin، تعادل $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'المواهب $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'العائد $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'الإصابات $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'فرصة العرض $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'الصبر $value';
+  }
 }

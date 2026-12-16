@@ -23280,4 +23280,29 @@ class AppLocalizationsTr extends AppLocalizations {
   ) {
     return 'Benzer sıradaki bir rakibe karşı. Eleme galibiyet $win, beraberlik $draw. Hazırlık galibiyet $friendlyWin, beraberlik $friendlyDraw.';
   }
+
+  @override
+  String deptStatYouth(String value) {
+    return 'Gençler $value';
+  }
+
+  @override
+  String deptStatCommercial(String value) {
+    return 'Getiri $value';
+  }
+
+  @override
+  String deptStatMedical(String value) {
+    return 'Sakatlık $value';
+  }
+
+  @override
+  String deptStatNaturalisation(String value) {
+    return 'Teklif şansı $value';
+  }
+
+  @override
+  String deptStatBoard(String value) {
+    return 'Sabır $value';
+  }
 }

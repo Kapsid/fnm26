@@ -5908,5 +5908,10 @@
   "progressTrendEmpty": "Linia rośnie o jeden punkt za każdy rozegrany rok.",
   "rankingHintNext": "{points} pkt do awansu o jedno miejsce",
   "rankingHintTop": "Numer jeden na świecie",
-  "rankingHintResults": "Z rywalem o podobnym rankingu. Eliminacje wygrana {win}, remis {draw}. Towarzyski wygrana {friendlyWin}, remis {friendlyDraw}."
+  "rankingHintResults": "Z rywalem o podobnym rankingu. Eliminacje wygrana {win}, remis {draw}. Towarzyski wygrana {friendlyWin}, remis {friendlyDraw}.",
+  "deptStatYouth": "Talenty {value}",
+  "deptStatCommercial": "Zwrot {value}",
+  "deptStatMedical": "Kontuzje {value}",
+  "deptStatNaturalisation": "Szansa oferty {value}",
+  "deptStatBoard": "Cierpliwość {value}"
 }
