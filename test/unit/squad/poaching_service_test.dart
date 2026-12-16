@@ -67,10 +67,12 @@ void main() {
     );
     addTearDown(c.dispose);
     await c.read(seedLoaderProvider).ensureSeeded();
+    // Seed 1 (1.2.1): newgens now draw their ceiling with the save's seed,
+    // so which young men a rival wants depends on it; seed 7 had none.
     career =
         (await c
                 .read(careerServiceProvider)
-                .create(nationId: _sanMarino, managerName: 'M', rngSeed: 7))
+                .create(nationId: _sanMarino, managerName: 'M', rngSeed: 1))
             .valueOrNull!;
   });
 
