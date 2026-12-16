@@ -37,9 +37,9 @@ import '../helpers/fake_store.dart';
 ///  * `<pack>_review.png`: the App Store "Review Information" screenshot,
 ///    1290x2796 (iPhone 6.7"), the Studio tab the pack opens, owned.
 ///  * `<pack>_promo.png`: the 1024x1024 promotional image, which the App
-///    Store shows as the purchase's icon: one flat symbol in the pack's
-///    badge colour on the app's dark surface. `<pack>_icon_512.png` is the
-///    same at 512x512.
+///    Store shows as the purchase's icon: one flat silver symbol (the Y
+///    feed's silver) with one small accent in the pack's badge colour, on
+///    the app's dark surface. `<pack>_icon_512.png` is the same at 512x512.
 ///
 /// Written to docs/store/iap-images/. Never runs in the normal suite:
 ///
@@ -425,13 +425,52 @@ void main() {
   }
 }
 
-/// A pack's icon on a 1024 square: the app's dark surface edge to edge, a
-/// 2px inset keyline, and one flat symbol in the pack's badge colour inside
-/// a safe area of about 22% each side (well clear of any rounded mask).
+/// A pack's icon on a 1024 square, in the app's silver (the Y feed's
+/// actions and the helpful trait chips): the dark surface edge to edge, a
+/// thin muted-silver keyline inset from the edge, and one symbol drawn as
+/// a flat silver face ([AppColors.ySilver]) with a darker silver rim
+/// ([AppColors.ySilverPressed]) and dark ink details
+/// ([AppColors.surfaceContainerLowest]). One small part of each symbol is
+/// in the pack's badge colour so the five tell apart. The symbol keeps a
+/// safe margin of about 20% each side (clear of any rounded mask). No
+/// gradients, no glows, no text.
 class _PackIcon extends CustomPainter {
   _PackIcon(this.pack);
 
   final SupporterPack pack;
+
+  static final _face = Paint()
+    ..color = AppColors.ySilver
+    ..isAntiAlias = true;
+  static final _rim = Paint()
+    ..color = AppColors.ySilverPressed
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 12
+    ..strokeJoin = StrokeJoin.round
+    ..isAntiAlias = true;
+  static final _ink = Paint()
+    ..color = AppColors.surfaceContainerLowest
+    ..isAntiAlias = true;
+  static final _cut = Paint()
+    ..color = AppColors.surface
+    ..isAntiAlias = true;
+
+  Paint get _accent => Paint()
+    ..color = supporterMetal(pack)
+    ..isAntiAlias = true;
+
+  static Paint _stroke(Color color, double width) => Paint()
+    ..color = color
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = width
+    ..strokeJoin = StrokeJoin.round
+    ..isAntiAlias = true;
+
+  /// [path] as a silver face with its rim.
+  static void _silver(Canvas c, Path path) {
+    c.drawPath(path, _face);
+    c.drawPath(path, _rim);
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -441,32 +480,29 @@ class _PackIcon extends CustomPainter {
       const Rect.fromLTWH(0, 0, 1024, 1024),
       Paint()..color = AppColors.surface,
     );
-    final metal = supporterMetal(pack);
-    final fill = Paint()
-      ..color = metal
-      ..isAntiAlias = true;
-    final cut = Paint()..color = AppColors.surface;
-    final line = Paint()
-      ..color = metal
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 16;
+    // The thin silver frame, like the rim of a Y card.
+    canvas.drawRRect(
+      RRect.fromLTRBR(56, 56, 968, 968, const Radius.circular(40)),
+      _stroke(AppColors.ySilverMuted, 6),
+    );
     switch (pack) {
       case SupporterPack.supporter:
-        _shield(canvas, fill, cut);
+        _shield(canvas);
       case SupporterPack.themes:
-        _flag(canvas, fill, cut);
+        _flag(canvas);
       case SupporterPack.broadcast:
-        _scoreBug(canvas, fill, cut, line);
+        _tv(canvas);
       case SupporterPack.kits:
       case SupporterPack.cards:
-        _cards(canvas, fill, cut);
+        _cards(canvas);
       case SupporterPack.manager:
-        _manager(canvas, fill, cut);
+        _manager(canvas);
     }
   }
 
-  /// A shield with a chevron cut through it.
-  void _shield(Canvas c, Paint fill, Paint cut) {
+  /// A silver shield: an ink keyline inside, a bronze band across its top
+  /// (the accent) and an ink chevron.
+  void _shield(Canvas c) {
     Path shield(double inset) {
       final l = 262.0 + inset, r = 762.0 - inset;
       final t = 222.0 + inset, b = 812.0 - inset * 1.4;
@@ -479,112 +515,124 @@ class _PackIcon extends CustomPainter {
         ..close();
     }
 
-    c.drawPath(shield(0), fill);
+    _silver(c, shield(0));
+    // The bronze chief, inside the keyline.
+    c.drawRect(const Rect.fromLTRB(296, 256, 728, 340), _accent);
     c.drawPath(
       shield(34),
-      Paint()
-        ..color = AppColors.surface
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 14,
+      _stroke(AppColors.surfaceContainerLowest, 14),
     );
-    // A bold chevron.
     final chevron = Path()
-      ..moveTo(352, 420)
-      ..lineTo(512, 560)
-      ..lineTo(672, 420)
-      ..lineTo(672, 500)
-      ..lineTo(512, 640)
-      ..lineTo(352, 500)
+      ..moveTo(352, 440)
+      ..lineTo(512, 580)
+      ..lineTo(672, 440)
+      ..lineTo(672, 520)
+      ..lineTo(512, 660)
+      ..lineTo(352, 520)
       ..close();
-    c.drawPath(chevron, cut);
+    c.drawPath(chevron, _ink);
   }
 
-  /// A flag on a pole, cut in three bands like a nation's colours.
-  void _flag(Canvas c, Paint fill, Paint cut) {
-    c.drawRect(const Rect.fromLTWH(232, 212, 36, 600), fill);
+  /// A silver flag on a silver pole: three bands split by ink gaps, the
+  /// band at the hoist in red (the accent).
+  void _flag(Canvas c) {
+    _silver(c, Path()..addRect(const Rect.fromLTWH(232, 212, 36, 600)));
     final flag = Path()
       ..moveTo(268, 232)
       ..cubicTo(420, 182, 560, 302, 792, 242)
       ..lineTo(792, 602)
       ..cubicTo(560, 662, 420, 542, 268, 592)
       ..close();
-    c.drawPath(flag, fill);
-    // Two vertical gaps: a tricolour swatch.
+    c.drawPath(flag, _face);
     c.save();
     c.clipPath(flag);
-    c.drawRect(const Rect.fromLTWH(418, 150, 18, 520), cut);
-    c.drawRect(const Rect.fromLTWH(614, 150, 18, 520), cut);
+    c.drawRect(const Rect.fromLTRB(268, 150, 427, 670), _accent);
+    c.drawRect(const Rect.fromLTWH(418, 150, 18, 520), _ink);
+    c.drawRect(const Rect.fromLTWH(614, 150, 18, 520), _ink);
     c.restore();
+    c.drawPath(flag, _rim);
   }
 
-  /// A TV frame with a score bug bar across its top.
-  void _scoreBug(Canvas c, Paint fill, Paint cut, Paint line) {
-    final screen = RRect.fromLTRBR(
+  /// A silver TV on a stand: a dark screen with a silver score bug across
+  /// its top (the score block in blue, the accent) and a halfway line.
+  void _tv(Canvas c) {
+    final body = RRect.fromLTRBR(
       192,
-      252,
+      232,
       832,
       712,
-      const Radius.circular(28),
+      const Radius.circular(36),
     );
-    c.drawRRect(screen, line..strokeWidth = 28);
-    // Stand.
-    c.drawRect(const Rect.fromLTWH(472, 712, 80, 60), fill);
-    c.drawRect(const Rect.fromLTWH(372, 772, 280, 28), fill);
-    // The bug: two team blocks and the score between them.
-    final bug = RRect.fromLTRBR(262, 322, 762, 422, const Radius.circular(10));
-    c.drawRRect(bug, fill);
-    c.drawRect(const Rect.fromLTWH(452, 322, 12, 100), cut);
-    c.drawRect(const Rect.fromLTWH(560, 322, 12, 100), cut);
-    // A pitch line under it.
-    c.drawRect(const Rect.fromLTWH(262, 592, 500, 12), fill);
-    c.drawCircle(const Offset(512, 598), 46, line..strokeWidth = 12);
+    _silver(c, Path()..addRect(const Rect.fromLTWH(472, 712, 80, 56)));
+    _silver(
+      c,
+      Path()..addRRect(
+        RRect.fromLTRBR(352, 768, 672, 808, const Radius.circular(12)),
+      ),
+    );
+    _silver(c, Path()..addRRect(body));
+    final screen = RRect.fromLTRBR(
+      236,
+      276,
+      788,
+      668,
+      const Radius.circular(16),
+    );
+    c.drawRRect(screen, _ink);
+    // The bug: two silver team blocks, the score between them in blue.
+    c.drawRRect(
+      RRect.fromLTRBR(280, 320, 744, 412, const Radius.circular(10)),
+      _face,
+    );
+    c.drawRect(const Rect.fromLTRB(458, 320, 566, 412), _accent);
+    // A halfway line and centre circle under it.
+    final pitch = _stroke(AppColors.ySilverMuted, 12);
+    c.drawLine(const Offset(280, 560), const Offset(744, 560), pitch);
+    c.drawCircle(const Offset(512, 560), 50, pitch);
   }
 
-  /// A fanned stack of three cards.
-  void _cards(Canvas c, Paint fill, Paint cut) {
-    const w = 330.0, h = 470.0;
-    for (final (angle, dx) in [(-0.30, -110.0), (0.30, 110.0), (0.0, 0.0)]) {
+  /// A fanned stack of three silver cards, a star in violet on the front
+  /// one (the accent) inside an ink frame.
+  void _cards(Canvas c) {
+    const w = 290.0, h = 420.0;
+    for (final (angle, dx) in [(-0.30, -96.0), (0.30, 96.0), (0.0, 0.0)]) {
       c.save();
-      c.translate(512 + dx, 560);
+      c.translate(512 + dx, 540);
       c.rotate(angle);
       final r = RRect.fromRectAndRadius(
         const Rect.fromLTWH(-w / 2, -h / 2, w, h),
         const Radius.circular(26),
       );
-      c.drawRRect(r.inflate(18), cut);
-      c.drawRRect(r, fill);
+      c.drawRRect(r.inflate(16), _cut);
+      _silver(c, Path()..addRRect(r));
       c.restore();
     }
-    // The front card's frame and star.
     c.save();
-    c.translate(512, 560);
-    final inner = RRect.fromRectAndRadius(
-      const Rect.fromLTWH(-w / 2 + 30, -h / 2 + 30, w - 60, h - 60),
-      const Radius.circular(12),
-    );
+    c.translate(512, 540);
     c.drawRRect(
-      inner,
-      Paint()
-        ..color = AppColors.surface
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 12,
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(-w / 2 + 32, -h / 2 + 32, w - 64, h - 64),
+        const Radius.circular(12),
+      ),
+      _stroke(AppColors.surfaceContainerLowest, 12),
     );
     final star = Path();
     for (var i = 0; i < 10; i++) {
-      final rad = i.isEven ? 86.0 : 36.0;
+      final rad = i.isEven ? 82.0 : 34.0;
       final a = -math.pi / 2 + i * math.pi / 5;
-      final p = Offset(rad * math.cos(a), rad * math.sin(a) - 20);
+      final p = Offset(rad * math.cos(a), rad * math.sin(a) - 22);
       i == 0 ? star.moveTo(p.dx, p.dy) : star.lineTo(p.dx, p.dy);
     }
     star.close();
-    c.drawPath(star, cut);
-    c.drawRect(const Rect.fromLTWH(-90, 110, 180, 16), cut);
+    c.drawPath(star, _accent);
+    c.drawPath(star, _stroke(AppColors.surfaceContainerLowest, 8));
+    c.drawRect(const Rect.fromLTWH(-80, 98, 160, 18), _ink);
     c.restore();
   }
 
-  /// A manager: head over a jacket with a V collar and a tie.
-  void _manager(Canvas c, Paint fill, Paint cut) {
-    c.drawCircle(const Offset(512, 340), 118, fill);
+  /// A silver manager: head over a jacket with an ink V collar and lapels,
+  /// the tie in teal (the accent).
+  void _manager(Canvas c) {
     final body = Path()
       ..moveTo(232, 812)
       ..lineTo(232, 650)
@@ -593,39 +641,32 @@ class _PackIcon extends CustomPainter {
       ..quadraticBezierTo(792, 490, 792, 650)
       ..lineTo(792, 812)
       ..close();
-    c.drawPath(body, fill);
-    // Gap between head and shoulders.
-    c.drawCircle(
-      const Offset(512, 340),
-      134,
-      Paint()
-        ..color = AppColors.surface
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 16,
+    _silver(c, body);
+    // Gap between head and shoulders, then the head.
+    c.drawCircle(const Offset(512, 340), 140, _cut);
+    _silver(
+      c,
+      Path()
+        ..addOval(Rect.fromCircle(center: const Offset(512, 340), radius: 118)),
     );
-    c.drawCircle(const Offset(512, 340), 118, fill);
-    // V collar (the shirt) and the tie.
     final collar = Path()
-      ..moveTo(430, 480)
-      ..lineTo(594, 480)
-      ..lineTo(512, 640)
+      ..moveTo(430, 486)
+      ..lineTo(594, 486)
+      ..lineTo(512, 646)
       ..close();
-    c.drawPath(collar, cut);
+    c.drawPath(collar, _ink);
     final tie = Path()
-      ..moveTo(496, 500)
-      ..lineTo(528, 500)
-      ..lineTo(540, 600)
-      ..lineTo(512, 640)
-      ..lineTo(484, 600)
+      ..moveTo(494, 504)
+      ..lineTo(530, 504)
+      ..lineTo(544, 604)
+      ..lineTo(512, 646)
+      ..lineTo(480, 604)
       ..close();
-    c.drawPath(tie, Paint()..color = supporterMetal(pack));
-    // Lapel lines.
-    final lapel = Paint()
-      ..color = AppColors.surface
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 14;
-    c.drawLine(const Offset(400, 490), const Offset(500, 700), lapel);
-    c.drawLine(const Offset(624, 490), const Offset(524, 700), lapel);
+    c.drawPath(tie, _accent);
+    final lapel = _stroke(AppColors.surfaceContainerLowest, 14)
+      ..strokeCap = StrokeCap.round;
+    c.drawLine(const Offset(400, 496), const Offset(500, 700), lapel);
+    c.drawLine(const Offset(624, 496), const Offset(524, 700), lapel);
   }
 
   @override

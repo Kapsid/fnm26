@@ -237,13 +237,21 @@ never runs in the normal suite. To redraw them after the Studio changes:
 
 | Pack | Review screenshot (1290x2796) | Promotional image / icon (1024x1024) | 512 copy |
 |---|---|---|---|
-| Supporter | `supporter_review.png` (Support tab, Supporter ticket owned) | `supporter_promo.png` (bronze shield) | `supporter_icon_512.png` |
-| Themes | `themes_review.png` (Theme tab, a nation theme applied) | `themes_promo.png` (red flag) | `themes_icon_512.png` |
-| Broadcast | `broadcast_review.png` (score bug styles, retro filter on) | `broadcast_promo.png` (blue TV with score bug) | `broadcast_icon_512.png` |
-| Cards | `cards_review.png` (a legend card, every frame open) | `cards_promo.png` (violet card stack) | `cards_icon_512.png` |
-| Manager | `manager_review.png` (manager card with outfit, gold frame, signature) | `manager_promo.png` (teal manager) | `manager_icon_512.png` |
+| Supporter | `supporter_review.png` (Support tab, Supporter ticket owned) | `supporter_promo.png` (silver shield, bronze band) | `supporter_icon_512.png` |
+| Themes | `themes_review.png` (Theme tab, a nation theme applied) | `themes_promo.png` (silver flag, red hoist band) | `themes_icon_512.png` |
+| Broadcast | `broadcast_review.png` (score bug styles, retro filter on) | `broadcast_promo.png` (silver TV, score bug with a blue score block) | `broadcast_icon_512.png` |
+| Cards | `cards_review.png` (a legend card, every frame open) | `cards_promo.png` (silver card fan, violet star) | `cards_icon_512.png` |
+| Manager | `manager_review.png` (manager card with outfit, gold frame, signature) | `manager_promo.png` (silver manager, teal tie) | `manager_icon_512.png` |
 
 All are opaque sRGB PNGs (no alpha channel).
+
+The icons are one consistent silver set, in the silver of the Y feed and
+the helpful trait chips: each symbol is a flat silver face (`ySilver`) with
+a darker silver rim (`ySilverPressed`) and dark ink details
+(`surfaceContainerLowest`), on the app's dark surface inside a thin
+muted-silver keyline (`ySilverMuted`). One small part of each symbol is in
+the pack's badge colour so the five tell apart. No gradients, glows or
+text; the symbol keeps about a 20% margin each side and reads at 60 px.
 
 Where they go:
 
