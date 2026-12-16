@@ -97,23 +97,26 @@ void main() {
       expect(find.byKey(CampusMap.buildingKey(d)), findsOneWidget);
       expect(find.byKey(CampusTab.rowKey(d)), findsOneWidget);
     }
-    // Youth kept up at €30M two cycles running: €52.5M going in, level 4;
-    // with nothing in yet this cycle it slips to level 3, fading.
+    // Youth kept up at €30M two cycles running on top of the starting
+    // buildings a new career gets by its standing (1.2.1), on the
+    // progressive level thresholds: level 6, fading with nothing in yet
+    // this cycle.
     expect(
       find.bySemanticsLabel(
         enL.campusBuildingFadingSemantics(
           departmentBuildingName(enL, Department.youth),
-          3,
+          6,
         ),
       ),
       findsOneWidget,
     );
-    // The board was never funded: an empty plot, not fading.
+    // The board was never funded by the manager: only its starting building,
+    // fading.
     expect(
       find.bySemanticsLabel(
-        enL.campusBuildingSemantics(
+        enL.campusBuildingFadingSemantics(
           departmentBuildingName(enL, Department.boardRelations),
-          1,
+          4,
         ),
       ),
       findsOneWidget,
@@ -141,8 +144,9 @@ void main() {
           ).last,
         )
         .data;
-    // €52.5M kept up of the €100M that fills it: +1 of the academy's +12.
-    expect(building, '+1');
+    // The starting building plus €52.5M kept up (1.2.1: a third of the
+    // effect is the building's): +2 of the academy's +12.
+    expect(building, '+2');
     final slider = tester.widget<Slider>(find.byType(Slider));
     expect(slider.onChanged, isNotNull);
     slider.onChanged!(20);
@@ -158,8 +162,9 @@ void main() {
           ).last,
         )
         .data;
-    // 0.82 x +6 for the €20M, plus the building's part: +6.
-    expect(total, '+6');
+    // The €20M on the new square-root youth curve (1.2.1), plus the
+    // building's part: +8.
+    expect(total, '+8');
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });

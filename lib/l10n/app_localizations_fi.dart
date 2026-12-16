@@ -23477,7 +23477,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String deptStatMedical(String value) {
-    return 'Loukkaantumiset $value';
+    return 'Vammat $value';
   }
 
   @override
