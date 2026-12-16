@@ -132,9 +132,14 @@ void main() {
       final u21Again = {for (final p in again[0].players) p.id};
       expect(u21Again, isNot(contains(star)));
       expect(u21Again.intersection(named), isEmpty);
-      // Backfilled: everyone he kept is still there, and the side is full or
-      // holds every man of its own pool the senior side left it.
-      expect(u21Again.containsAll(u21.difference(named)), isTrue);
+      // Backfilled: every man of its own pool he kept is still there (a boy
+      // borrowed from the U-19 can give way to another the reshaped side
+      // needs more), and the side is full or holds every man of its own pool
+      // the senior side left it.
+      expect(
+        u21Again.containsAll(u21.difference(named).difference(u19Pool)),
+        isTrue,
+      );
       expect(u21Again.length, lessThanOrEqualTo(23));
       final own = {
         for (final p in pp.split.u21)
