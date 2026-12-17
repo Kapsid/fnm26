@@ -3,13 +3,14 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:fnm/domain/services/federation/federation_finance.dart';
+import 'package:fnm/domain/services/federation/naturalization_scout.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
 /// What a department's spend actually buys, in words.
 ///
 /// The federation's five departments each have a real effect on the save —
-/// better prospects, fewer injuries, more money, a foreign player asking to
-/// switch allegiance, a more patient board — but that was only ever legible on
+/// better prospects, fewer injuries, more money, a stronger naturalisation
+/// scout, a more patient board — but that was only ever legible on
 /// the finances screen's impact table, one screen removed from the sliders
 /// where the decision is made. A manager dragging a slider could see the euros
 /// leave and nothing about what they bought.
@@ -53,21 +54,17 @@ abstract final class DepartmentEffect {
               100)
           .round();
 
-  /// The chance of a naturalisation offer this cycle, as a percentage: the
+  /// The naturalisation scout's strength this cycle, as a percentage: the
   /// spend plus the Naturalisation building at [buildingLevel] (its level
-  /// going into the cycle).
+  /// going into the cycle), on [NaturalizationScout.scoutScore]'s scale.
+  /// More strength, more and better names in the year-2 report.
   static int naturalisationPct(int euros, {int buildingLevel = 1}) =>
-      (FederationFinance.naturalizationCycleChance(
-                euros,
-                buildingLevel: buildingLevel,
-              ) *
-              100)
-          .round();
+      (NaturalizationScout.scoutScore(euros, buildingLevel) * 100).round();
 
-  /// The Naturalisation building's share of the offer chance at [level], in
-  /// percentage points.
+  /// The Naturalisation building's share of the scout's strength at
+  /// [level], in percentage points: the strength with nothing spent.
   static int naturalisationBuildingPct(int level) =>
-      (FederationFinance.naturalizationBuildingBonus(level) * 100).round();
+      (NaturalizationScout.scoutScore(0, level) * 100).round();
 
   /// [dept]'s effect this cycle as whole display figures: the [total] and
   /// the [building]'s part of it (never more than the total; the cycle's
@@ -115,7 +112,7 @@ abstract final class DepartmentEffect {
   }
 
   /// One of [dept]'s [parts] as the effect lines write it: `+3` overall,
-  /// `€6M` back, `12%` fewer injuries or chance, `+4` patience.
+  /// `€6M` back, `12%` fewer injuries or scout strength, `+4` patience.
   static String figure(AppLocalizations l, Department dept, int value) =>
       switch (dept) {
         Department.youth || Department.boardRelations => '+$value',

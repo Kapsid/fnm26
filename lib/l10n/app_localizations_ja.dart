@@ -2496,7 +2496,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String deptEffectNaturalisation(int percent) {
-    return '外国籍選手が代表変更を申し出る確率$percent%';
+    return 'スカウト力 $percent%：2年目の報告に載る名前が増え、質も上がる';
   }
 
   @override
@@ -9567,7 +9567,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get federationDeptMedicalBlurb => '負傷が減り、サイクルを通じてチームが万全に保たれる。';
 
   @override
-  String get federationDeptNaturalisationBlurb => '代表変更を申し出る外国籍選手が増える。';
+  String get federationDeptNaturalisationBlurb =>
+      'スカウトが帰化させられる選手を探します。予算が多いほど、報告に載る名前が増え、質も上がります。';
 
   @override
   String get federationDeptBoardRelationsBlurb => '協会があなたの成績をより寛容に評価する。';
@@ -22385,7 +22386,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'スカウトは各サイクルの1年目に報告し、帰化オフィスへの投資が十分なら3年目にも報告します。';
+      'スカウトは各サイクルの2年目に報告し、帰化オフィスへの投資が十分なら4年目にも報告することがあります。';
 
   @override
   String get natzScoutPotential => 'ポテンシャル';
@@ -22594,7 +22595,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String deptStatNaturalisation(String value) {
-    return '打診確率 $value';
+    return 'スカウト $value';
   }
 
   @override

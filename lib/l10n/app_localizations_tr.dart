@@ -2577,7 +2577,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String deptEffectNaturalisation(int percent) {
-    return 'Yabancı bir oyuncunun geçiş talep etme şansı %$percent';
+    return 'Gözlemci gücü %$percent: 2. yıl raporunda daha çok ve daha iyi isim';
   }
 
   @override
@@ -9809,7 +9809,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get federationDeptNaturalisationBlurb =>
-      'Daha fazla yabancı oyuncu ülkene geçmeyi teklif eder.';
+      'Gözlemcin vatandaşlığa alabileceğin oyuncuları bulur. Daha fazla para, raporunda daha çok ve daha iyi isim demek.';
 
   @override
   String get federationDeptBoardRelationsBlurb =>
@@ -23100,7 +23100,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Gözlemci her döngünün 1. yılında, Vatandaşlık Ofisi iyi finanse edilirse 3. yılında yeniden rapor verir.';
+      'Gözlemci her döngünün 2. yılında, Vatandaşlık Ofisi iyi finanse edilirse ara sıra 4. yılında da yeniden rapor verir.';
 
   @override
   String get natzScoutPotential => 'Potansiyel';
@@ -23311,7 +23311,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String deptStatNaturalisation(String value) {
-    return 'Teklif şansı $value';
+    return 'Gözlemci $value';
   }
 
   @override

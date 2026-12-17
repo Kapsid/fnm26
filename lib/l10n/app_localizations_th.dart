@@ -2548,7 +2548,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String deptEffectNaturalisation(int percent) {
-    return 'โอกาส $percent% ที่ผู้เล่นต่างชาติจะขอเปลี่ยนสัญชาติ';
+    return 'ความแข็งแกร่งของแมวมอง $percent%: ชื่อมากขึ้นและดีขึ้นในรายงานปีที่ 2';
   }
 
   @override
@@ -9706,7 +9706,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get federationDeptNaturalisationBlurb =>
-      'ผู้เล่นต่างชาติเสนอตัว เปลี่ยนมาเล่นให้ชาติคุณมากขึ้น';
+      'แมวมองของคุณค้นหานักเตะที่คุณอาจแปลงสัญชาติได้ ยิ่งใช้เงินมาก รายงานของเขาก็ยิ่งมีชื่อมากขึ้นและดีขึ้น';
 
   @override
   String get federationDeptBoardRelationsBlurb =>
@@ -22820,7 +22820,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'แมวมองรายงานในปีที่ 1 ของทุกรอบ และอีกครั้งในปีที่ 3 หากสำนักงานแปลงสัญชาติได้รับงบประมาณดี';
+      'แมวมองรายงานในปีที่ 2 ของทุกรอบ และบางครั้งอีกครั้งในปีที่ 4 หากสำนักงานแปลงสัญชาติได้รับงบประมาณดี';
 
   @override
   String get natzScoutPotential => 'ศักยภาพ';
@@ -23031,7 +23031,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String deptStatNaturalisation(String value) {
-    return 'โอกาสข้อเสนอ $value';
+    return 'แมวมอง $value';
   }
 
   @override

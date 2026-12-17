@@ -2590,7 +2590,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String deptEffectNaturalisation(int percent) {
-    return '$percent% az esélye, hogy egy külföldi játékos átigazolna hozzád';
+    return 'Megfigyelői erő $percent%: több és jobb név a 2. évi jelentésben';
   }
 
   @override
@@ -9844,7 +9844,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get federationDeptNaturalisationBlurb =>
-      'Több külföldi játékos ajánlkozik, hogy hozzád váltson.';
+      'A megfigyelőd olyan játékosokat keres, akiket honosíthatnál. Több pénz, több és jobb név a jelentésében.';
 
   @override
   String get federationDeptBoardRelationsBlurb =>
@@ -23134,7 +23134,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'A megfigyelő minden ciklus 1. évében jelent, és a 3. évben újra, ha a Honosítási Iroda jól finanszírozott.';
+      'A megfigyelő minden ciklus 2. évében jelent, és időnként a 4. évben újra, ha a Honosítási Iroda jól finanszírozott.';
 
   @override
   String get natzScoutPotential => 'Potenciál';
@@ -23346,7 +23346,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String deptStatNaturalisation(String value) {
-    return 'Ajánlati esély $value';
+    return 'Megfigyelő $value';
   }
 
   @override

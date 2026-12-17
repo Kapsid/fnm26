@@ -2504,7 +2504,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String deptEffectNaturalisation(int percent) {
-    return '외국 선수의 귀화 요청 확률 $percent%';
+    return '스카우트 역량 $percent%: 2년차 보고서에 더 많고 더 좋은 이름';
   }
 
   @override
@@ -9585,7 +9585,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get federationDeptNaturalisationBlurb =>
-      '더 많은 외국 선수가 우리 대표팀으로 귀화를 제안합니다.';
+      '스카우트가 귀화시킬 수 있는 선수를 찾습니다. 예산이 많을수록 보고서에 더 많고 더 좋은 이름이 올라옵니다.';
 
   @override
   String get federationDeptBoardRelationsBlurb => '이사회가 결과를 더 너그럽게 평가합니다.';
@@ -22450,7 +22450,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      '스카우트는 매 주기 1년차에 보고하고, 귀화 사무소 투자가 충분하면 3년차에도 보고합니다.';
+      '스카우트는 매 주기 2년차에 보고하고, 귀화 사무소 투자가 충분하면 가끔 4년차에도 보고합니다.';
 
   @override
   String get natzScoutPotential => '잠재력';
@@ -22659,7 +22659,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String deptStatNaturalisation(String value) {
-    return '제안 확률 $value';
+    return '스카우트 $value';
   }
 
   @override

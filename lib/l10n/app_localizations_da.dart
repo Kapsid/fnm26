@@ -2597,7 +2597,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String deptEffectNaturalisation(int percent) {
-    return '$percent % chance for, at en udenlandsk spiller beder om at skifte';
+    return 'Spejderstyrke $percent %: flere og bedre navne i rapporten i år 2';
   }
 
   @override
@@ -9895,7 +9895,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get federationDeptNaturalisationBlurb =>
-      'Flere udenlandske spillere tilbyder at skifte til dit land.';
+      'Din spejder finder spillere, du kan naturalisere. Flere penge, flere og bedre navne i hans rapport.';
 
   @override
   String get federationDeptBoardRelationsBlurb =>
@@ -23194,7 +23194,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Spejderen rapporterer i år 1 af hver cyklus og igen i år 3, hvis naturaliseringskontoret er godt finansieret.';
+      'Spejderen rapporterer i år 2 af hver cyklus og nu og da igen i år 4, hvis naturaliseringskontoret er godt finansieret.';
 
   @override
   String get natzScoutPotential => 'Potentiale';
@@ -23406,7 +23406,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String deptStatNaturalisation(String value) {
-    return 'Tilbudschance $value';
+    return 'Spejder $value';
   }
 
   @override

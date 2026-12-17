@@ -2637,7 +2637,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String deptEffectNaturalisation(int percent) {
-    return '$percent % todennäköisyys, että ulkomaalainen pelaaja pyytää vaihtoa';
+    return 'Kykyjenetsijän vahvuus $percent %: enemmän ja parempia nimiä 2. vuoden raportissa';
   }
 
   @override
@@ -9970,7 +9970,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get federationDeptNaturalisationBlurb =>
-      'Useammat ulkomaiset pelaajat tarjoutuvat vaihtamaan maatasi edustamaan.';
+      'Kykyjenetsijäsi löytää pelaajia, jotka voisit kansalaistaa. Enemmän rahaa, enemmän ja parempia nimiä hänen raportissaan.';
 
   @override
   String get federationDeptBoardRelationsBlurb =>
@@ -23273,7 +23273,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Kykyjenetsijä raportoi jokaisen syklin 1. vuonna ja uudelleen 3. vuonna, jos kansalaistamistoimisto on hyvin rahoitettu.';
+      'Kykyjenetsijä raportoi jokaisen syklin 2. vuonna ja silloin tällöin uudelleen 4. vuonna, jos kansalaistamistoimisto on hyvin rahoitettu.';
 
   @override
   String get natzScoutPotential => 'Potentiaali';
@@ -23485,7 +23485,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String deptStatNaturalisation(String value) {
-    return 'Tarjoukset $value';
+    return 'Kykyjenetsijä $value';
   }
 
   @override

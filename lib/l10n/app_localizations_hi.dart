@@ -2574,7 +2574,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String deptEffectNaturalisation(int percent) {
-    return 'किसी विदेशी खिलाड़ी के पाला बदलने की माँग करने की $percent% संभावना';
+    return 'स्काउट की ताकत $percent%: दूसरे वर्ष की रिपोर्ट में ज़्यादा और बेहतर नाम';
   }
 
   @override
@@ -9817,7 +9817,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get federationDeptNaturalisationBlurb =>
-      'ज़्यादा विदेशी खिलाड़ी आपके देश के लिए खेलने की पेशकश करते हैं।';
+      'आपका स्काउट ऐसे खिलाड़ी ढूँढता है जिन्हें आप नागरिकता दिला सकते हैं। ज़्यादा पैसा, उसकी रिपोर्ट में ज़्यादा और बेहतर नाम।';
 
   @override
   String get federationDeptBoardRelationsBlurb =>
@@ -23089,7 +23089,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'स्काउट हर चक्र के पहले वर्ष रिपोर्ट देता है, और नागरिकता कार्यालय को अच्छा बजट मिले तो तीसरे वर्ष फिर से।';
+      'स्काउट हर चक्र के दूसरे वर्ष रिपोर्ट देता है, और नागरिकता कार्यालय को अच्छा बजट मिले तो कभी-कभी चौथे वर्ष फिर से।';
 
   @override
   String get natzScoutPotential => 'क्षमता';
@@ -23301,7 +23301,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String deptStatNaturalisation(String value) {
-    return 'प्रस्ताव संभावना $value';
+    return 'स्काउट $value';
   }
 
   @override

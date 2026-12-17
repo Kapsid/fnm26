@@ -2623,7 +2623,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String deptEffectNaturalisation(int percent) {
-    return '$percent% احتمال درخواست تغییر تابعیت یک بازیکن خارجی';
+    return 'قدرت استعدادیاب $percent%: نام‌های بیشتر و بهتر در گزارش سال دوم';
   }
 
   @override
@@ -9908,7 +9908,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get federationDeptNaturalisationBlurb =>
-      'بازیکنان خارجی بیشتری پیشنهاد تغییر تابعیت به کشورتان می‌دهند.';
+      'استعدادیاب شما بازیکنانی را پیدا می‌کند که می‌توانید تابعیتشان را بگیرید. پول بیشتر یعنی نام‌های بیشتر و بهتر در گزارشش.';
 
   @override
   String get federationDeptBoardRelationsBlurb =>
@@ -23170,7 +23170,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'استعدادیاب در سال اول هر دوره گزارش می‌دهد و اگر دفتر تابعیت بودجه خوبی داشته باشد، دوباره در سال سوم.';
+      'استعدادیاب در سال دوم هر دوره گزارش می‌دهد و اگر دفتر تابعیت بودجه خوبی داشته باشد، گاهی دوباره در سال چهارم.';
 
   @override
   String get natzScoutPotential => 'پتانسیل';
@@ -23382,7 +23382,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String deptStatNaturalisation(String value) {
-    return 'شانس پیشنهاد $value';
+    return 'استعدادیاب $value';
   }
 
   @override

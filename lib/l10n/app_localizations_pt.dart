@@ -2643,7 +2643,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String deptEffectNaturalisation(int percent) {
-    return '$percent% de chance de um jogador estrangeiro pedir para mudar de seleção';
+    return 'Força do olheiro $percent%: mais e melhores nomes no relatório do ano 2';
   }
 
   @override
@@ -9975,7 +9975,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get federationDeptNaturalisationBlurb =>
-      'Mais jogadores estrangeiros se oferecem para mudar para a sua seleção.';
+      'O seu olheiro encontra jogadores que pode naturalizar. Mais dinheiro, mais e melhores nomes no relatório dele.';
 
   @override
   String get federationDeptBoardRelationsBlurb =>
@@ -23314,7 +23314,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'O olheiro relata no ano 1 de cada ciclo, e de novo no ano 3 se o Gabinete de Naturalização estiver bem financiado.';
+      'O olheiro relata no ano 2 de cada ciclo e, de vez em quando, de novo no ano 4 se o Gabinete de Naturalização estiver bem financiado.';
 
   @override
   String get natzScoutPotential => 'Potencial';
@@ -23527,7 +23527,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String deptStatNaturalisation(String value) {
-    return 'Chance de oferta $value';
+    return 'Olheiro $value';
   }
 
   @override

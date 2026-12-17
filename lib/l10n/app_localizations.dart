@@ -4437,10 +4437,10 @@ abstract class AppLocalizations {
   /// **'{percent}% fewer injuries'**
   String deptEffectMedical(int percent);
 
-  /// The chance naturalisation spending buys this cycle.
+  /// What naturalisation spending (plus the Naturalisation building) buys this cycle: the strength of the naturalisation scout, whose year-2 report lists more and better players the stronger he is. percent is that strength, 0 to 100.
   ///
   /// In en, this message translates to:
-  /// **'{percent}% chance a foreign player asks to switch'**
+  /// **'Scout strength {percent}%: more and better names in the year-2 report'**
   String deptEffectNaturalisation(int percent);
 
   /// How much board-relations spending raises the sacking threshold.
@@ -15325,7 +15325,7 @@ abstract class AppLocalizations {
   /// No description provided for @federationDeptNaturalisationBlurb.
   ///
   /// In en, this message translates to:
-  /// **'More foreign players offer to switch to your nation.'**
+  /// **'Your scout finds players you could naturalise. More money, more and better names in his report.'**
   String get federationDeptNaturalisationBlurb;
 
   /// No description provided for @federationDeptBoardRelationsBlurb.
@@ -33579,7 +33579,7 @@ abstract class AppLocalizations {
   /// **'Your buildings on the map, and what they add'**
   String get campusEntrySub;
 
-  /// A percentage figure in the campus building split (offer chance, fewer injuries).
+  /// A percentage figure in the campus building split (scout strength, fewer injuries).
   ///
   /// In en, this message translates to:
   /// **'{value}%'**
@@ -35470,10 +35470,10 @@ abstract class AppLocalizations {
   /// **'Nobody on the watch list.'**
   String get natzScoutNoWatch;
 
-  /// Shown when no report is open: when the scout reports.
+  /// Shown when no report is open: when the scout reports (year 2 of each cycle; occasionally year 4 too).
   ///
   /// In en, this message translates to:
-  /// **'The scout reports in year 1 of each cycle, and again in year 3 when the Naturalisation Office is well funded.'**
+  /// **'The scout reports in year 2 of each cycle, and now and then again in year 4 when the Naturalisation Office is well funded.'**
   String get natzScoutBetween;
 
   /// Short stat label: the scout's read on the player's ceiling.
@@ -35799,10 +35799,10 @@ abstract class AppLocalizations {
   /// **'Injuries {value}'**
   String deptStatMedical(String value);
 
-  /// Short stat line for a department on the campus map and the budget sliders: chance of a naturalisation offer. value is the figure, e.g. +3, €6M, -12%.
+  /// Short stat line for a department on the campus map and the budget sliders: the naturalisation scout's strength. value is the figure, e.g. 35%.
   ///
   /// In en, this message translates to:
-  /// **'Offer chance {value}'**
+  /// **'Scout {value}'**
   String deptStatNaturalisation(String value);
 
   /// Short stat line for a department on the campus map and the budget sliders: board patience. value is the figure, e.g. +3, €6M, -12%.

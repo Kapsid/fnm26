@@ -2576,7 +2576,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String deptEffectNaturalisation(int percent) {
-    return '$percent% khả năng một cầu thủ nước ngoài xin chuyển đổi';
+    return 'Sức mạnh tuyển trạch viên $percent%: nhiều cái tên hơn và tốt hơn trong báo cáo năm 2';
   }
 
   @override
@@ -9767,7 +9767,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get federationDeptNaturalisationBlurb =>
-      'Nhiều cầu thủ nước ngoài đề nghị chuyển sang đội tuyển của bạn hơn.';
+      'Tuyển trạch viên của bạn tìm những cầu thủ bạn có thể nhập tịch. Nhiều tiền hơn, báo cáo của anh ấy có nhiều cái tên hơn và tốt hơn.';
 
   @override
   String get federationDeptBoardRelationsBlurb =>
@@ -23036,7 +23036,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Tuyển trạch viên báo cáo vào năm 1 của mỗi chu kỳ, và lại vào năm 3 nếu Văn phòng nhập tịch được đầu tư tốt.';
+      'Tuyển trạch viên báo cáo vào năm 2 của mỗi chu kỳ, và thỉnh thoảng lại vào năm 4 nếu Văn phòng nhập tịch được đầu tư tốt.';
 
   @override
   String get natzScoutPotential => 'Tiềm năng';
@@ -23249,7 +23249,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String deptStatNaturalisation(String value) {
-    return 'Cơ hội đề nghị $value';
+    return 'Tuyển trạch $value';
   }
 
   @override

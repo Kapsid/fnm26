@@ -2643,7 +2643,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String deptEffectNaturalisation(int percent) {
-    return '$percent% шанс чужд играч да поиска да смени отбора';
+    return 'Сила на скаута $percent%: повече и по-добри имена в доклада през 2-рата година';
   }
 
   @override
@@ -9989,7 +9989,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get federationDeptNaturalisationBlurb =>
-      'Повече чуждестранни играчи предлагат да преминат към страната ти.';
+      'Вашият скаут открива играчи, които бихте могли да натурализирате. Повече пари – повече и по-добри имена в доклада му.';
 
   @override
   String get federationDeptBoardRelationsBlurb =>
@@ -23271,7 +23271,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Скаутът докладва през 1-вата година на всеки цикъл и отново през 3-тата, ако отделът по натурализация е добре финансиран.';
+      'Скаутът докладва през 2-рата година на всеки цикъл и понякога отново през 4-тата, ако отделът по натурализация е добре финансиран.';
 
   @override
   String get natzScoutPotential => 'Потенциал';
@@ -23484,7 +23484,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String deptStatNaturalisation(String value) {
-    return 'Шанс за оферта $value';
+    return 'Скаут $value';
   }
 
   @override

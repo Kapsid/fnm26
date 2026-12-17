@@ -2672,7 +2672,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String deptEffectNaturalisation(int percent) {
-    return 'فرصة $percent% أن يطلب لاعب أجنبي تغيير جنسيته الرياضية';
+    return 'قوة الكشاف $percent%: أسماء أكثر وأفضل في تقرير السنة الثانية';
   }
 
   @override
@@ -10126,7 +10126,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get federationDeptNaturalisationBlurb =>
-      'مزيد من اللاعبين الأجانب يعرضون الانتقال إلى منتخبك.';
+      'يبحث كشافك عن لاعبين يمكنك تجنيسهم. مال أكثر يعني أسماء أكثر وأفضل في تقريره.';
 
   @override
   String get federationDeptBoardRelationsBlurb =>
@@ -23528,7 +23528,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'يقدم الكشاف تقريره في السنة الأولى من كل دورة، ومرة أخرى في السنة الثالثة إذا كان مكتب التجنيس ممولًا جيدًا.';
+      'يقدم الكشاف تقريره في السنة الثانية من كل دورة، وأحيانًا مرة أخرى في السنة الرابعة إذا كان مكتب التجنيس ممولًا جيدًا.';
 
   @override
   String get natzScoutPotential => 'الإمكانات';
@@ -23739,7 +23739,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String deptStatNaturalisation(String value) {
-    return 'فرصة العرض $value';
+    return 'الكشاف $value';
   }
 
   @override

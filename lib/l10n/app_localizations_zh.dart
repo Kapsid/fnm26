@@ -2530,7 +2530,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String deptEffectNaturalisation(int percent) {
-    return '外籍球员申请改投的几率为$percent%';
+    return '球探实力 $percent%：第 2 年报告中人选更多、更好';
   }
 
   @override
@@ -9621,7 +9621,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get federationDeptMedicalBlurb => '伤病更少。阵容整个周期都可用。';
 
   @override
-  String get federationDeptNaturalisationBlurb => '更多外籍球员愿意改投你的国家。';
+  String get federationDeptNaturalisationBlurb =>
+      '你的球探会寻找可归化的球员。投入越多，他报告中的人选越多、越好。';
 
   @override
   String get federationDeptBoardRelationsBlurb => '董事会评判你的成绩时更有耐心。';
@@ -22371,7 +22372,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get natzScoutNoWatch => '关注名单为空。';
 
   @override
-  String get natzScoutBetween => '球探在每个周期的第 1 年报告，归化办公室投入充足时第 3 年再报告一次。';
+  String get natzScoutBetween => '球探在每个周期的第 2 年报告，归化办公室投入充足时偶尔会在第 4 年再报告一次。';
 
   @override
   String get natzScoutPotential => '潜力';
@@ -22579,7 +22580,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String deptStatNaturalisation(String value) {
-    return '报价几率 $value';
+    return '球探 $value';
   }
 
   @override

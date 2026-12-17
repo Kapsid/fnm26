@@ -3791,9 +3791,9 @@
       }
     }
   },
-  "deptEffectNaturalisation": "{percent}% chance a foreign player asks to switch",
+  "deptEffectNaturalisation": "Scout strength {percent}%: more and better names in the year-2 report",
   "@deptEffectNaturalisation": {
-    "description": "The chance naturalisation spending buys this cycle.",
+    "description": "What naturalisation spending (plus the Naturalisation building) buys this cycle: the strength of the naturalisation scout, whose year-2 report lists more and better players the stronger he is. percent is that strength, 0 to 100.",
     "placeholders": {
       "percent": {
         "type": "int"
@@ -15416,7 +15416,7 @@
   },
   "federationDeptCommercialBlurb": "Sponsorship brings extra income at the end of the cycle.",
   "federationDeptMedicalBlurb": "Fewer injuries. Your squad stays available all cycle.",
-  "federationDeptNaturalisationBlurb": "More foreign players offer to switch to your nation.",
+  "federationDeptNaturalisationBlurb": "Your scout finds players you could naturalise. More money, more and better names in his report.",
   "federationDeptBoardRelationsBlurb": "The board judges your results more patiently.",
   "federationBuildingAcademy": "Academy",
   "@federationBuildingAcademy": {
@@ -33672,7 +33672,7 @@
   },
   "deptEffectPercent": "{value}%",
   "@deptEffectPercent": {
-    "description": "A percentage figure in the campus building split (offer chance, fewer injuries).",
+    "description": "A percentage figure in the campus building split (scout strength, fewer injuries).",
     "placeholders": {
       "value": {
         "type": "int"
@@ -35849,9 +35849,9 @@
   "@natzScoutNoWatch": {
     "description": "Empty state: nobody on the watch list."
   },
-  "natzScoutBetween": "The scout reports in year 1 of each cycle, and again in year 3 when the Naturalisation Office is well funded.",
+  "natzScoutBetween": "The scout reports in year 2 of each cycle, and now and then again in year 4 when the Naturalisation Office is well funded.",
   "@natzScoutBetween": {
-    "description": "Shown when no report is open: when the scout reports."
+    "description": "Shown when no report is open: when the scout reports (year 2 of each cycle; occasionally year 4 too)."
   },
   "natzScoutPotential": "Potential",
   "@natzScoutPotential": {
@@ -36204,9 +36204,9 @@
       }
     }
   },
-  "deptStatNaturalisation": "Offer chance {value}",
+  "deptStatNaturalisation": "Scout {value}",
   "@deptStatNaturalisation": {
-    "description": "Short stat line for a department on the campus map and the budget sliders: chance of a naturalisation offer. value is the figure, e.g. +3, €6M, -12%.",
+    "description": "Short stat line for a department on the campus map and the budget sliders: the naturalisation scout's strength. value is the figure, e.g. 35%.",
     "placeholders": {
       "value": {
         "type": "String"

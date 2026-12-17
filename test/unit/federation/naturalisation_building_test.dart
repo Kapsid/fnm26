@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
+import 'package:fnm/domain/services/federation/naturalization_scout.dart';
 import 'package:fnm/features/federation/department_effect.dart';
 
 /// The naturalisation offer chance: this cycle's spend plus the standing of
@@ -39,9 +40,10 @@ void main() {
           expect(chance * 100, closeTo(e.value, 0.6));
           // The two rolls the rollover makes add up to the same figure.
           expect(rolled(euros, level), closeTo(chance, 1e-9));
+          // The effect line reads the scout's strength, not this chance.
           expect(
             DepartmentEffect.naturalisationPct(euros, buildingLevel: level),
-            closeTo(e.value, 1),
+            (NaturalizationScout.scoutScore(euros, level) * 100).round(),
           );
         });
       }
@@ -146,11 +148,12 @@ void main() {
       );
     });
 
-    test('its bonus line reads the bonus in points', () {
+    test("its bonus line reads its share of the scout's strength", () {
+      // 30% of the scout's strength comes from the building, full at L7.
       expect(DepartmentEffect.naturalisationBuildingPct(1), 0);
-      expect(DepartmentEffect.naturalisationBuildingPct(3), 7);
-      expect(DepartmentEffect.naturalisationBuildingPct(6), 18);
-      expect(DepartmentEffect.naturalisationBuildingPct(10), 20);
+      expect(DepartmentEffect.naturalisationBuildingPct(3), 10);
+      expect(DepartmentEffect.naturalisationBuildingPct(6), 25);
+      expect(DepartmentEffect.naturalisationBuildingPct(10), 30);
     });
   });
 }

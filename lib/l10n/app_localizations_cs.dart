@@ -2666,7 +2666,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String deptEffectNaturalisation(int percent) {
-    return '$percent% šance, že se ozve cizí hráč';
+    return 'Síla skauta $percent %: víc a lepších jmen ve zprávě ve 2. roce';
   }
 
   @override
@@ -10266,7 +10266,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get federationDeptNaturalisationBlurb =>
-      'Víc hráčů ze zahraničí nabídne přestup pod vaši vlajku.';
+      'Váš skaut hledá hráče, které byste mohli naturalizovat. Víc peněz, víc a lepších jmen v jeho zprávě.';
 
   @override
   String get federationDeptBoardRelationsBlurb =>
@@ -23579,7 +23579,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Skaut podává zprávu v 1. roce každého cyklu a ve 3. roce znovu, pokud je Oddělení naturalizace dobře financováno.';
+      'Skaut podává zprávu ve 2. roce každého cyklu a občas znovu ve 4. roce, pokud je Oddělení naturalizace dobře financováno.';
 
   @override
   String get natzScoutPotential => 'Potenciál';
@@ -23791,7 +23791,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String deptStatNaturalisation(String value) {
-    return 'Šance na nabídku $value';
+    return 'Skaut $value';
   }
 
   @override

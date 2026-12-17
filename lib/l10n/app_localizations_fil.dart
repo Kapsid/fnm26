@@ -2594,7 +2594,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String deptEffectNaturalisation(int percent) {
-    return '$percent% tsansa na may dayuhang manlalarong hihiling na lumipat';
+    return 'Lakas ng scout $percent%: mas marami at mas magagaling na pangalan sa ulat ng taon 2';
   }
 
   @override
@@ -9883,7 +9883,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get federationDeptNaturalisationBlurb =>
-      'Mas maraming dayuhang manlalaro ang mag-aalok na lumipat sa bansa mo.';
+      'Naghahanap ang scout mo ng mga manlalarong puwede mong i-naturalize. Mas maraming pera, mas marami at mas magagaling na pangalan sa ulat niya.';
 
   @override
   String get federationDeptBoardRelationsBlurb =>
@@ -23233,7 +23233,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Nag-uulat ang scout sa taon 1 ng bawat cycle, at muli sa taon 3 kung maayos ang pondo ng Naturalization Office.';
+      'Nag-uulat ang scout sa taon 2 ng bawat cycle, at paminsan-minsan muli sa taon 4 kung maayos ang pondo ng Naturalization Office.';
 
   @override
   String get natzScoutPotential => 'Potensyal';
@@ -23445,7 +23445,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String deptStatNaturalisation(String value) {
-    return 'Tsansa ng alok $value';
+    return 'Scout $value';
   }
 
   @override

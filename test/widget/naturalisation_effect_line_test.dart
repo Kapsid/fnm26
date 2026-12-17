@@ -61,7 +61,7 @@ void main() {
 
   testWidgets('the spend alone, with a level-1 building', (tester) async {
     await pumpEditor(tester, euros: 10 * m, buildingLevel: 1);
-    expect(line(tester), enL.deptEffectNaturalisation(43));
+    expect(line(tester), enL.deptEffectNaturalisation(35));
   });
 
   testWidgets('a level-6 building adds its bonus to the line', (tester) async {
@@ -75,7 +75,7 @@ void main() {
     await pumpEditor(tester, euros: 0, buildingLevel: 1);
     expect(line(tester), enL.deptEffectNone);
     await pumpEditor(tester, euros: 0, buildingLevel: 6);
-    expect(line(tester), enL.deptEffectNaturalisation(28));
+    expect(line(tester), enL.deptEffectNaturalisation(25));
   });
 
   testWidgets("the Naturalisation building's sheet names its bonus", (
@@ -86,7 +86,8 @@ void main() {
       overrides: [stadiums2EnabledProvider.overrideWithValue(false)],
     );
     // €30M kept up going into the next cycle, on top of the starting
-    // building and on the 1.2.1 progressive levels: +14 points.
+    // building and on the 1.2.1 progressive levels (level 5): +20 points of
+    // scout strength.
     await tester.runAsync(() async {
       final repo = save.container.read(careerRepositoryProvider);
       await repo.setInvestment(save.careerId, save.career.cyclePointer, (
@@ -120,7 +121,7 @@ void main() {
     expect(
       find.descendant(
         of: find.byKey(BuildingDetail.buildingPartKey),
-        matching: find.text(enL.deptEffectPercent(14)),
+        matching: find.text(enL.deptEffectPercent(20)),
       ),
       findsOneWidget,
     );
