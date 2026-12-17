@@ -23538,6 +23538,12 @@ class AppLocalizationsCs extends AppLocalizations {
   String get awardTeamOfYear => 'Tým roku';
 
   @override
+  String get awardGoalkeeperOfYear => 'Brankář roku';
+
+  @override
+  String get galaCatKeeper => 'Nejlepší brankář';
+
+  @override
   String newsGalaOwnTitle(int year) {
     return 'Gala národů $year: vaši hráči oceněni';
   }

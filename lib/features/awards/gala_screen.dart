@@ -25,7 +25,7 @@ import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 /// The categories of the year-end gala, in the order they are revealed.
-enum GalaCategory { continents, young, team, best }
+enum GalaCategory { continents, young, keeper, team, best }
 
 /// The year-end gala (Nations Gala): one event on 31 December with every
 /// individual award of the year, revealed category by category, then the
@@ -147,6 +147,7 @@ class _GalaCeremonyState extends State<GalaCeremony> {
   late final List<GalaCategory> _categories = [
     if (widget.gala.continents.isNotEmpty) GalaCategory.continents,
     if (widget.vote.young.isNotEmpty) GalaCategory.young,
+    if (widget.gala.keeper.isNotEmpty) GalaCategory.keeper,
     if (widget.gala.team.isNotEmpty) GalaCategory.team,
     if (widget.vote.best.isNotEmpty) GalaCategory.best,
   ];
@@ -171,6 +172,7 @@ class _GalaCeremonyState extends State<GalaCeremony> {
         if (g.place.rank == 1) g.place,
     ],
     GalaCategory.young => widget.vote.young.take(1).toList(),
+    GalaCategory.keeper => _keeperPlaces(widget.gala).take(1).toList(),
     GalaCategory.team => [for (final g in widget.gala.team) g.place],
     GalaCategory.best => widget.vote.best.take(1).toList(),
   };
@@ -204,6 +206,7 @@ class _GalaCeremonyState extends State<GalaCeremony> {
   String _categoryTitle(AppLocalizations l, GalaCategory c) => switch (c) {
     GalaCategory.continents => l.galaCatContinents,
     GalaCategory.young => l.potyLabelYoung,
+    GalaCategory.keeper => l.galaCatKeeper,
     GalaCategory.team => l.awardTeamOfYear,
     GalaCategory.best => l.potyLabelBest,
   };
@@ -363,6 +366,14 @@ class _GalaCeremonyState extends State<GalaCeremony> {
         _Mono(l.galaNominees),
         for (final p in _shortlist(widget.vote.best)) card(p),
       ],
+      (GalaCategory.keeper, false) => [
+        _Mono(l.galaNominees),
+        for (final p in _shortlist(_keeperPlaces(widget.gala))) card(p),
+      ],
+      (GalaCategory.keeper, true) => [
+        _Mono(l.galaWinner),
+        card(_keeperPlaces(widget.gala).first),
+      ],
       (GalaCategory.young, true) => [
         _Mono(l.galaWinner),
         card(widget.vote.young.first),
@@ -417,6 +428,12 @@ PotyPlace _unranked(PotyPlace p) => (
   youthApps: p.youthApps,
   youthGoals: p.youthGoals,
 );
+
+/// The Best Goalkeeper's nominees, the winner (the Team of the Year's
+/// keeper) first.
+List<PotyPlace> _keeperPlaces(GalaResults gala) => [
+  for (final g in gala.keeper) g.place,
+]..sort((a, b) => a.rank.compareTo(b.rank));
 
 /// Each continent's nominees, in the confederations' order, the winner
 /// first and the nominees in alphabetical order after the reveal.
@@ -590,6 +607,10 @@ class GalaResultsList extends StatelessWidget {
         if (vote.young.isNotEmpty) ...[
           _SubHeading(l.potyLabelYoung),
           card(vote.young.first),
+        ],
+        if (gala.keeper.isNotEmpty) ...[
+          _SubHeading(l.galaCatKeeper),
+          card(_keeperPlaces(gala).first),
         ],
         if (gala.continents.isNotEmpty) ...[
           _SubHeading(l.galaCatContinents),

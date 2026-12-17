@@ -23058,6 +23058,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get awardTeamOfYear => 'Yılın takımı';
 
   @override
+  String get awardGoalkeeperOfYear => 'Yılın kalecisi';
+
+  @override
+  String get galaCatKeeper => 'En iyi kaleci';
+
+  @override
   String newsGalaOwnTitle(int year) {
     return 'Uluslar Gecesi $year: oyuncuların ödüllendirildi';
   }

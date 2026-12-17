@@ -22409,6 +22409,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get awardTeamOfYear => '올해의 팀';
 
   @override
+  String get awardGoalkeeperOfYear => '올해의 골키퍼';
+
+  @override
+  String get galaCatKeeper => '최우수 골키퍼';
+
+  @override
   String newsGalaOwnTitle(int year) {
     return '네이션스 갈라 $year: 당신의 선수들이 수상';
   }

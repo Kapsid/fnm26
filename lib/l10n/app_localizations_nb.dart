@@ -23138,6 +23138,12 @@ class AppLocalizationsNb extends AppLocalizations {
   String get awardTeamOfYear => 'Årets lag';
 
   @override
+  String get awardGoalkeeperOfYear => 'Årets keeper';
+
+  @override
+  String get galaCatKeeper => 'Beste keeper';
+
+  @override
   String newsGalaOwnTitle(int year) {
     return 'Nasjonenes gala $year: spillerne dine hedret';
   }

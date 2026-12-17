@@ -23259,6 +23259,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get awardTeamOfYear => 'Team van het jaar';
 
   @override
+  String get awardGoalkeeperOfYear => 'Keeper van het jaar';
+
+  @override
+  String get galaCatKeeper => 'Beste keeper';
+
+  @override
   String newsGalaOwnTitle(int year) {
     return 'Gala der Naties $year: je spelers in de prijzen';
   }

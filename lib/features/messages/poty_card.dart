@@ -150,10 +150,15 @@ typedef GalaPlace = ({String slot, PotyPlace place});
 /// [success] is the team success the Player of the Year's win rests on,
 /// shown on his card ([PotySuccess.none] when his own year carried it, and
 /// for a year filed before it was stored).
+///
+/// [keeper] is the Best Goalkeeper's nominees (rank 1 the winner, always
+/// the Team of the Year's keeper; slot 'gk'), empty for a year filed
+/// before the award.
 typedef GalaResults = ({
   List<GalaPlace> continents,
   List<GalaPlace> team,
   PotySuccess success,
+  List<GalaPlace> keeper,
 });
 
 /// No gala categories: a year filed before 1.2.1.
@@ -161,6 +166,7 @@ const GalaResults noGala = (
   continents: [],
   team: [],
   success: PotySuccess.none,
+  keeper: [],
 );
 
 List<String> _placeFields(PotyPlace r) => [
@@ -192,7 +198,11 @@ String encodePotyVote(PotyVote vote, {GalaResults gala = noGala}) => [
   _potyTagV2,
   for (final (tag, places) in [('best', vote.best), ('young', vote.young)])
     for (final r in places) [tag, ..._placeFields(r)].join('|'),
-  for (final (tag, places) in [('cont', gala.continents), ('xi', gala.team)])
+  for (final (tag, places) in [
+    ('cont', gala.continents),
+    ('xi', gala.team),
+    ('gk', gala.keeper),
+  ])
     for (final g in places) [tag, ..._placeFields(g.place), g.slot].join('|'),
   if (gala.success != PotySuccess.none) 'why|${gala.success.name}',
 ].join('\n');
@@ -228,6 +238,7 @@ GalaResults decodeGala(String body) {
   if (lines.first.trim() != _potyTagV2) return noGala;
   final continents = <GalaPlace>[];
   final team = <GalaPlace>[];
+  final keeper = <GalaPlace>[];
   var success = PotySuccess.none;
   for (final line in lines.skip(1)) {
     final f = line.split('|');
@@ -237,13 +248,25 @@ GalaResults decodeGala(String body) {
           PotySuccess.none;
       continue;
     }
-    if (f.length < 21 || (f[0] != 'cont' && f[0] != 'xi')) continue;
-    (f[0] == 'cont' ? continents : team).add((
+    if (f.length < 21) continue;
+    final into = switch (f[0]) {
+      'cont' => continents,
+      'xi' => team,
+      'gk' => keeper,
+      _ => null,
+    };
+    if (into == null) continue;
+    into.add((
       slot: f[20],
       place: _parsePlace(f),
     ));
   }
-  return (continents: continents, team: team, success: success);
+  return (
+    continents: continents,
+    team: team,
+    success: success,
+    keeper: keeper,
+  );
 }
 
 /// Decodes a body written by [encodePotyVote], or null if it is not one.

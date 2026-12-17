@@ -172,6 +172,7 @@ Future<List<PlayerAward>> storedTournamentHonours(
         h.kind != AwardKind.playerOfYear &&
         h.kind != AwardKind.youngPlayerOfYear &&
         h.kind != AwardKind.continentPlayerOfYear &&
-        h.kind != AwardKind.teamOfYear)
+        h.kind != AwardKind.teamOfYear &&
+        h.kind != AwardKind.goalkeeperOfYear)
       h,
 ];

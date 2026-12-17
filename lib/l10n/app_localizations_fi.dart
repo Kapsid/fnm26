@@ -23232,6 +23232,12 @@ class AppLocalizationsFi extends AppLocalizations {
   String get awardTeamOfYear => 'Vuoden joukkue';
 
   @override
+  String get awardGoalkeeperOfYear => 'Vuoden maalivahti';
+
+  @override
+  String get galaCatKeeper => 'Paras maalivahti';
+
+  @override
   String newsGalaOwnTitle(int year) {
     return 'Kansakuntien gaala $year: pelaajasi palkittiin';
   }

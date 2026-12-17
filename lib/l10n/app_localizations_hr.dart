@@ -23501,6 +23501,12 @@ class AppLocalizationsHr extends AppLocalizations {
   String get awardTeamOfYear => 'Momčad godine';
 
   @override
+  String get awardGoalkeeperOfYear => 'Vratar godine';
+
+  @override
+  String get galaCatKeeper => 'Najbolji vratar';
+
+  @override
   String newsGalaOwnTitle(int year) {
     return 'Gala nacija $year: tvoji igrači nagrađeni';
   }

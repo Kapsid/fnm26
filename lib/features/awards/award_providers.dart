@@ -485,18 +485,36 @@ class AwardService {
     final handed = await comp.playerHonoursForYear(careerId, year);
     int? handedTo(AwardKind kind) =>
         handed.where((h) => h.kind == kind).firstOrNull?.playerId;
-    final gala = byStanding
+    // The gala reads the vote's one order (1.2.1 audit): first a field
+    // without a winner, for the continents' marks the winner is checked
+    // against, then the categories themselves with the Player of the Year
+    // at the head of his continent and in the eleven.
+    ({
+      Map<Confederation, List<PotyEntry>> continents,
+      Map<XiSlot, PotyEntry> team,
+      List<PotyEntry> keeper,
+    })
+    galaOf(PotyEntry? star) => byStanding
         ? (
             continents: <Confederation, List<PotyEntry>>{},
             team: <XiSlot, PotyEntry>{},
+            keeper: <PotyEntry>[],
           )
-        : _gala(awardYear, profiles, nations, honours: honours, floor: floor);
+        : _gala(
+            awardYear,
+            profiles,
+            nations,
+            honours: honours,
+            floor: floor,
+            star: star,
+          );
     // The winner has played enough, and is not below every continent's best
     // on his marks unless his nation's title is why he won (1.2.1).
     best = AwardsNight.checkedBallot(
       best,
       continentRatings: [
-        for (final list in gala.continents.values) list.first.line.meanRating,
+        for (final list in galaOf(null).continents.values)
+          list.first.line.meanRating,
       ],
       hasSuccess: (e) =>
           e.team > 0 &&
@@ -504,33 +522,7 @@ class AwardService {
     );
     best = _winnerFirst(best, handedTo(AwardKind.playerOfYear));
     young = _winnerFirst(young, handedTo(AwardKind.youngPlayerOfYear));
-    // The Player of the Year is always the best of his continent too (1.2.1,
-    // tester: "how can the world's best be second on his continent?"),
-    // first of its top three, whatever its own order said.
-    final starConf = nations[best.first.nationId]?.confederation;
-    final continents = byStanding || starConf == null
-        ? gala.continents
-        : {
-            for (final MapEntry(key: conf, value: list)
-                in gala.continents.entries)
-              conf: conf != starConf
-                  ? list
-                  : [
-                      best.first,
-                      ...list.where((e) => e.playerId != best.first.playerId),
-                    ].take(math.max(list.length, 1)).toList(),
-            if (!gala.continents.containsKey(starConf)) starConf: [best.first],
-          };
-    // The Player of the Year is always in the Team of the Year.
-    final team = byStanding
-        ? gala.team
-        : AwardsNight.withStar(
-            gala.team,
-            best.first,
-            positionOf: (e) => e.profile.position,
-            scoreOf: (e) => e.total,
-            idOf: (e) => e.playerId,
-          );
+    final (:continents, :team, :keeper) = galaOf(best.first);
     final bestSuccess = best.first.team > 0
         ? PlayerOfYear.success(best.first.line, awardYear.trophies)
         : PotySuccess.none;
@@ -552,13 +544,15 @@ class AwardService {
     final galaHanded = {
       for (final h in handed)
         if (h.kind == AwardKind.continentPlayerOfYear ||
-            h.kind == AwardKind.teamOfYear)
+            h.kind == AwardKind.teamOfYear ||
+            h.kind == AwardKind.goalkeeperOfYear)
           (h.kind, h.playerId),
     };
     for (final (entry, kind) in [
       for (final list in continents.values)
         (list.first, AwardKind.continentPlayerOfYear),
       for (final e in team.values) (e, AwardKind.teamOfYear),
+      if (keeper.isNotEmpty) (keeper.first, AwardKind.goalkeeperOfYear),
     ]) {
       if (galaHanded.contains((kind, entry.playerId))) continue;
       await comp.recordPlayerHonour(
@@ -590,6 +584,10 @@ class AwardService {
           (slot: slot.name, place: await placeOf(e, 1)),
       ],
       success: bestSuccess,
+      keeper: [
+        for (var i = 0; i < keeper.length; i++)
+          (slot: XiSlot.gk.name, place: await placeOf(keeper[i], i + 1)),
+      ],
     );
     await comp.addTextMessage(
       l: l,
@@ -606,6 +604,7 @@ class AwardService {
     final ownHonoured = <String>{
       for (final g in [
         ...galaResults.continents.where((g) => g.place.rank == 1),
+        ...galaResults.keeper.where((g) => g.place.rank == 1),
         ...galaResults.team,
       ])
         if (g.place.own) g.place.name,
@@ -1113,6 +1112,7 @@ class AwardService {
   ({
     Map<Confederation, List<PotyEntry>> continents,
     Map<XiSlot, PotyEntry> team,
+    List<PotyEntry> keeper,
   })
   _gala(
     AwardYear year,
@@ -1120,8 +1120,24 @@ class AwardService {
     Map<int, Nation> nations, {
     required Map<int, List<VoteHonour>> honours,
     required int floor,
+    PotyEntry? star,
   }) {
     final entries = <int, PotyEntry>{};
+    // The Player of the Year as the vote placed him: first of his
+    // continent and in the eleven (see [AwardsNight.ranked]).
+    final starConf = star == null
+        ? null
+        : nations[star.nationId]?.confederation;
+    final GalaCandidate? starCandidate = star == null || starConf == null
+        ? null
+        : (
+            playerId: star.playerId,
+            nationId: star.nationId,
+            confederation: starConf,
+            position: star.profile.position,
+            score: star.total,
+          );
+    if (starCandidate != null) entries[star!.playerId] = star;
     // The field at a given bar: [minApps] caps and [minOverall]. The full
     // bar is the year's floor and [galaMinOverall]; a continent with nobody
     // at it is judged on a lower one (see [_galaSteps]).
@@ -1172,18 +1188,30 @@ class AwardService {
       field,
       for (final (apps, overall) in _galaSteps(floor)) fieldAt(apps, overall),
     ];
+    final team = AwardsNight.teamOfYear(field, star: starCandidate);
     return (
       continents: {
         for (final MapEntry(key: conf, value: list)
-            in AwardsNight.tieredContinentShortlists(tiers).entries)
+            in AwardsNight.tieredContinentShortlists(
+              tiers,
+              star: starCandidate,
+            ).entries)
           conf: [for (final c in list) entries[c.playerId]!],
       },
       team: {
-        for (final MapEntry(key: slot, value: c) in AwardsNight.teamOfYear(
-          field,
-        ).entries)
+        for (final MapEntry(key: slot, value: c) in team.entries)
           slot: entries[c.playerId]!,
       },
+      // The Best Goalkeeper: the eleven's keeper, and the next keepers of
+      // the same order as his nominees.
+      keeper: [
+        for (final c in AwardsNight.keeperShortlist(
+          field,
+          team,
+          star: starCandidate,
+        ))
+          entries[c.playerId]!,
+      ],
     );
   }
 

@@ -22779,6 +22779,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get awardTeamOfYear => 'ทีมแห่งปี';
 
   @override
+  String get awardGoalkeeperOfYear => 'ผู้รักษาประตูยอดเยี่ยมแห่งปี';
+
+  @override
+  String get galaCatKeeper => 'ผู้รักษาประตูยอดเยี่ยม';
+
+  @override
   String newsGalaOwnTitle(int year) {
     return 'งานกาล่าแห่งชาติ $year: ผู้เล่นของคุณได้รับรางวัล';
   }

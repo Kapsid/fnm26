@@ -22332,6 +22332,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get awardTeamOfYear => '年度最佳阵容';
 
   @override
+  String get awardGoalkeeperOfYear => '年度最佳门将';
+
+  @override
+  String get galaCatKeeper => '最佳门将';
+
+  @override
   String newsGalaOwnTitle(int year) {
     return '国家盛典 $year：你的球员获奖';
   }

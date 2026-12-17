@@ -250,4 +250,8 @@ enum AwardKind {
 
   /// Named in the year-end gala's Team of the Year.
   teamOfYear,
+
+  /// The world's best goalkeeper over a calendar year (the year-end gala):
+  /// always the Team of the Year's keeper.
+  goalkeeperOfYear,
 }

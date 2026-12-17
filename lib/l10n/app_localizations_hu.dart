@@ -23093,6 +23093,12 @@ class AppLocalizationsHu extends AppLocalizations {
   String get awardTeamOfYear => 'Az év csapata';
 
   @override
+  String get awardGoalkeeperOfYear => 'Az év kapusa';
+
+  @override
+  String get galaCatKeeper => 'Legjobb kapus';
+
+  @override
   String newsGalaOwnTitle(int year) {
     return 'Nemzetek Gálája $year: játékosaid díjat kaptak';
   }

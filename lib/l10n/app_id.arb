@@ -5928,5 +5928,7 @@
   "ncZoneRelegationPlayoff": "Play-off degradasi",
   "ncZoneRelegated": "Degradasi",
   "ncZoneFaded": "Pudar: belum pasti",
-  "ncFourthsRanking": "Peringkat tim posisi ke-4"
+  "ncFourthsRanking": "Peringkat tim posisi ke-4",
+  "awardGoalkeeperOfYear": "Kiper Terbaik Tahun Ini",
+  "galaCatKeeper": "Kiper Terbaik"
 }

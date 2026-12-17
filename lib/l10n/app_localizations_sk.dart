@@ -23579,6 +23579,12 @@ class AppLocalizationsSk extends AppLocalizations {
   String get awardTeamOfYear => 'Tím roka';
 
   @override
+  String get awardGoalkeeperOfYear => 'Brankár roka';
+
+  @override
+  String get galaCatKeeper => 'Najlepší brankár';
+
+  @override
   String newsGalaOwnTitle(int year) {
     return 'Gala národov $year: vaši hráči ocenení';
   }

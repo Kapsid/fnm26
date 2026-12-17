@@ -5928,5 +5928,7 @@
   "ncZoneRelegationPlayoff": "Putoamiskarsinta",
   "ncZoneRelegated": "Putoaminen",
   "ncZoneFaded": "Haalea: ei vielä ratkaistu",
-  "ncFourthsRanking": "Neljänsien sijoitus"
+  "ncFourthsRanking": "Neljänsien sijoitus",
+  "awardGoalkeeperOfYear": "Vuoden maalivahti",
+  "galaCatKeeper": "Paras maalivahti"
 }

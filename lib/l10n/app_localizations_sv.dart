@@ -23144,6 +23144,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String get awardTeamOfYear => 'Årets lag';
 
   @override
+  String get awardGoalkeeperOfYear => 'Årets målvakt';
+
+  @override
+  String get galaCatKeeper => 'Bästa målvakt';
+
+  @override
   String newsGalaOwnTitle(int year) {
     return 'Nationernas gala $year: dina spelare prisade';
   }

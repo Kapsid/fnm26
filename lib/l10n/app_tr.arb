@@ -5928,5 +5928,7 @@
   "ncZoneRelegationPlayoff": "Düşme play-off'u",
   "ncZoneRelegated": "Küme düşer",
   "ncZoneFaded": "Soluk: henüz belli değil",
-  "ncFourthsRanking": "Dördüncülerin sıralaması"
+  "ncFourthsRanking": "Dördüncülerin sıralaması",
+  "awardGoalkeeperOfYear": "Yılın kalecisi",
+  "galaCatKeeper": "En iyi kaleci"
 }

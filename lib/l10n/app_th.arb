@@ -5928,5 +5928,7 @@
   "ncZoneRelegationPlayoff": "เพลย์ออฟตกชั้น",
   "ncZoneRelegated": "ตกชั้น",
   "ncZoneFaded": "สีจาง: ยังไม่ตัดสิน",
-  "ncFourthsRanking": "อันดับทีมที่ 4 ของกลุ่ม"
+  "ncFourthsRanking": "อันดับทีมที่ 4 ของกลุ่ม",
+  "awardGoalkeeperOfYear": "ผู้รักษาประตูยอดเยี่ยมแห่งปี",
+  "galaCatKeeper": "ผู้รักษาประตูยอดเยี่ยม"
 }

@@ -23047,6 +23047,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get awardTeamOfYear => 'साल की टीम';
 
   @override
+  String get awardGoalkeeperOfYear => 'साल का गोलकीपर';
+
+  @override
+  String get galaCatKeeper => 'सर्वश्रेष्ठ गोलकीपर';
+
+  @override
   String newsGalaOwnTitle(int year) {
     return 'राष्ट्र गाला $year: आपके खिलाड़ी सम्मानित';
   }

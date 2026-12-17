@@ -23598,6 +23598,12 @@ class AppLocalizationsRo extends AppLocalizations {
   String get awardTeamOfYear => 'Echipa anului';
 
   @override
+  String get awardGoalkeeperOfYear => 'Portarul anului';
+
+  @override
+  String get galaCatKeeper => 'Cel mai bun portar';
+
+  @override
   String newsGalaOwnTitle(int year) {
     return 'Gala Națiunilor $year: jucătorii tăi premiați';
   }

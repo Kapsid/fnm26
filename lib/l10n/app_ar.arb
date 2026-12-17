@@ -5928,5 +5928,7 @@
   "ncZoneRelegationPlayoff": "ملحق الهبوط",
   "ncZoneRelegated": "هبوط",
   "ncZoneFaded": "باهت: لم يُحسم بعد",
-  "ncFourthsRanking": "ترتيب أصحاب المركز الرابع"
+  "ncFourthsRanking": "ترتيب أصحاب المركز الرابع",
+  "awardGoalkeeperOfYear": "أفضل حارس مرمى في العام",
+  "galaCatKeeper": "أفضل حارس مرمى"
 }

@@ -5928,5 +5928,7 @@
   "ncZoneRelegationPlayoff": "Kval nedåt",
   "ncZoneRelegated": "Nedflyttad",
   "ncZoneFaded": "Blekt: ännu inte avgjort",
-  "ncFourthsRanking": "Rangordning av fyrorna"
+  "ncFourthsRanking": "Rangordning av fyrorna",
+  "awardGoalkeeperOfYear": "Årets målvakt",
+  "galaCatKeeper": "Bästa målvakt"
 }

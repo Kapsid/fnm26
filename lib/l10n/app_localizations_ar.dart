@@ -23487,6 +23487,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get awardTeamOfYear => 'فريق العام';
 
   @override
+  String get awardGoalkeeperOfYear => 'أفضل حارس مرمى في العام';
+
+  @override
+  String get galaCatKeeper => 'أفضل حارس مرمى';
+
+  @override
   String newsGalaOwnTitle(int year) {
     return 'حفل الأمم $year: تكريم لاعبيك';
   }

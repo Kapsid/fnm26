@@ -5928,5 +5928,7 @@
   "ncZoneRelegationPlayoff": "降级附加赛",
   "ncZoneRelegated": "降级",
   "ncZoneFaded": "淡色：尚未确定",
-  "ncFourthsRanking": "小组第四名排名"
+  "ncFourthsRanking": "小组第四名排名",
+  "awardGoalkeeperOfYear": "年度最佳门将",
+  "galaCatKeeper": "最佳门将"
 }

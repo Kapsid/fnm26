@@ -5928,5 +5928,7 @@
   "ncZoneRelegationPlayoff": "Abstiegs-Play-off",
   "ncZoneRelegated": "Abstieg",
   "ncZoneFaded": "Blass: noch nicht entschieden",
-  "ncFourthsRanking": "Rangliste der Gruppenvierten"
+  "ncFourthsRanking": "Rangliste der Gruppenvierten",
+  "awardGoalkeeperOfYear": "Torhüter des Jahres",
+  "galaCatKeeper": "Bester Torhüter"
 }

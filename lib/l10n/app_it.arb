@@ -5928,5 +5928,7 @@
   "ncZoneRelegationPlayoff": "Spareggio retrocessione",
   "ncZoneRelegated": "Retrocessa",
   "ncZoneFaded": "Sbiadito: non ancora deciso",
-  "ncFourthsRanking": "Classifica delle quarte"
+  "ncFourthsRanking": "Classifica delle quarte",
+  "awardGoalkeeperOfYear": "Portiere dell'anno",
+  "galaCatKeeper": "Miglior portiere"
 }

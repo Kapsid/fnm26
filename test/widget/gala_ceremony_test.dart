@@ -53,6 +53,11 @@ final GalaResults _gala = (
       (slot: s.name, place: _place(60 + i, 1)),
   ],
   success: PotySuccess.worldChampion,
+  // The Team of the Year's keeper (60) wins, two more nominated.
+  keeper: [
+    for (final (r, id) in [(1, 60), (2, 80), (3, 81)])
+      (slot: 'gk', place: _place(id, r, pos: PlayerPosition.gk)),
+  ],
 );
 
 Future<AppLocalizations> _pump(
@@ -87,13 +92,14 @@ String _category(WidgetTester tester) =>
     tester.widget<Text>(find.byKey(const Key('gala.category'))).data!;
 
 void main() {
-  testWidgets('categories run continents, young, team, then the big one', (
+  testWidgets('categories run continents, young, keeper, team, then the big '
+      'one', (
     tester,
   ) async {
     final l = await _pump(tester);
     final seen = <String>[_category(tester)];
     // Nominees, then the winner, of every category but the team.
-    for (var i = 0; i < 7; i++) {
+    for (var i = 0; i < 9; i++) {
       await tester.tap(find.byKey(const Key('gala.next')));
       await tester.pumpAndSettle();
       if (find.byKey(const Key('gala.category')).evaluate().isEmpty) break;
@@ -102,6 +108,7 @@ void main() {
     expect(seen, [
       l.galaCatContinents.toUpperCase(),
       l.potyLabelYoung.toUpperCase(),
+      l.galaCatKeeper.toUpperCase(),
       l.awardTeamOfYear.toUpperCase(),
       l.potyLabelBest.toUpperCase(),
     ]);
@@ -119,6 +126,26 @@ void main() {
     await tester.tap(find.byKey(const Key('gala.skipCategory')));
     await tester.pumpAndSettle();
     expect(_category(tester), l.potyLabelYoung.toUpperCase());
+  });
+
+  testWidgets('the keeper shows his nominees, then the eleven\'s keeper', (
+    tester,
+  ) async {
+    final l = await _pump(tester);
+    for (var i = 0; i < 4; i++) {
+      await tester.tap(find.byKey(const Key('gala.next')));
+      await tester.pumpAndSettle();
+    }
+    expect(_category(tester), l.galaCatKeeper.toUpperCase());
+    expect(find.text(l.galaNominees), findsOneWidget);
+    for (final id in [60, 80, 81]) {
+      expect(find.text('Player Number$id'), findsWidgets);
+    }
+    await tester.tap(find.byKey(const Key('gala.next')));
+    await tester.pumpAndSettle();
+    expect(find.text(l.galaWinner), findsOneWidget);
+    expect(find.text('Player Number60'), findsWidgets);
+    expect(find.text('Player Number80'), findsNothing);
   });
 
   testWidgets('skip ceremony goes straight to the results', (tester) async {

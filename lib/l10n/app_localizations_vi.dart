@@ -22994,6 +22994,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get awardTeamOfYear => 'Đội hình của năm';
 
   @override
+  String get awardGoalkeeperOfYear => 'Thủ môn của năm';
+
+  @override
+  String get galaCatKeeper => 'Thủ môn xuất sắc nhất';
+
+  @override
   String newsGalaOwnTitle(int year) {
     return 'Gala Các Quốc gia $year: cầu thủ của bạn được vinh danh';
   }

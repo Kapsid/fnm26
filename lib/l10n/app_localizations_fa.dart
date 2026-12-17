@@ -23129,6 +23129,12 @@ class AppLocalizationsFa extends AppLocalizations {
   String get awardTeamOfYear => 'تیم سال';
 
   @override
+  String get awardGoalkeeperOfYear => 'دروازه‌بان سال';
+
+  @override
+  String get galaCatKeeper => 'بهترین دروازه‌بان';
+
+  @override
   String newsGalaOwnTitle(int year) {
     return 'جشن ملت‌ها $year: بازیکنان شما تقدیر شدند';
   }

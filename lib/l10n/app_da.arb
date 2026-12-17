@@ -5928,5 +5928,7 @@
   "ncZoneRelegationPlayoff": "Nedrykningsplayoff",
   "ncZoneRelegated": "Rykker ned",
   "ncZoneFaded": "Falmet: endnu ikke afgjort",
-  "ncFourthsRanking": "Rangering af firerne"
+  "ncFourthsRanking": "Rangering af firerne",
+  "awardGoalkeeperOfYear": "Årets målmand",
+  "galaCatKeeper": "Bedste målmand"
 }

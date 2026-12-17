@@ -23274,6 +23274,12 @@ class AppLocalizationsEl extends AppLocalizations {
   String get awardTeamOfYear => 'Ομάδα της χρονιάς';
 
   @override
+  String get awardGoalkeeperOfYear => 'Τερματοφύλακας της χρονιάς';
+
+  @override
+  String get galaCatKeeper => 'Καλύτερος τερματοφύλακας';
+
+  @override
   String newsGalaOwnTitle(int year) {
     return 'Γκαλά των Εθνών $year: οι παίκτες σου βραβεύτηκαν';
   }

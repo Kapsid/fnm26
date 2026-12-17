@@ -5928,5 +5928,7 @@
   "ncZoneRelegationPlayoff": "Стыки за сохранение",
   "ncZoneRelegated": "Понижение",
   "ncZoneFaded": "Бледно: ещё не решено",
-  "ncFourthsRanking": "Рейтинг команд на 4-м месте"
+  "ncFourthsRanking": "Рейтинг команд на 4-м месте",
+  "awardGoalkeeperOfYear": "Вратарь года",
+  "galaCatKeeper": "Лучший вратарь"
 }

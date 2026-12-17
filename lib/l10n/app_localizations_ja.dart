@@ -22345,6 +22345,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get awardTeamOfYear => '年間ベストイレブン';
 
   @override
+  String get awardGoalkeeperOfYear => '年間最優秀ゴールキーパー';
+
+  @override
+  String get galaCatKeeper => '最優秀ゴールキーパー';
+
+  @override
   String newsGalaOwnTitle(int year) {
     return 'ネーションズ・ガラ $year：あなたの選手が受賞';
   }

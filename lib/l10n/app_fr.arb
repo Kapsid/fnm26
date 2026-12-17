@@ -5928,5 +5928,7 @@
   "ncZoneRelegationPlayoff": "Barrage de relégation",
   "ncZoneRelegated": "Relégué",
   "ncZoneFaded": "Estompé : pas encore décidé",
-  "ncFourthsRanking": "Classement des quatrièmes"
+  "ncFourthsRanking": "Classement des quatrièmes",
+  "awardGoalkeeperOfYear": "Gardien de l'année",
+  "galaCatKeeper": "Meilleur gardien"
 }

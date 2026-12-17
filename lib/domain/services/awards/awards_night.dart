@@ -60,17 +60,34 @@ abstract final class AwardsNight {
     return s != 0 ? s : a.playerId.compareTo(b.playerId);
   }
 
+  /// The gala's one order (1.2.1 audit): the Player of the Year ([star])
+  /// first, whatever his score, then everybody else best first on the
+  /// vote's score. The continent awards and the Team of the Year both read
+  /// it, so the world's best cannot be second on his continent or left out
+  /// of the eleven by a rule of its own.
+  static List<GalaCandidate> ranked(
+    Iterable<GalaCandidate> field, {
+    GalaCandidate? star,
+  }) {
+    final seen = <int>{};
+    final out = [
+      for (final c in field)
+        if (c.score > 0 && c.playerId != star?.playerId && seen.add(c.playerId))
+          c,
+    ]..sort(_byScore);
+    return [?star, ...out];
+  }
+
   /// Each confederation's shortlist, best first, at most [size] men, one
   /// man per player. A confederation with nobody in [field] is left out.
+  ///
+  /// The Player of the Year ([star]) heads his continent (see [ranked]).
   static Map<Confederation, List<GalaCandidate>> continentShortlists(
     Iterable<GalaCandidate> field, {
     int size = nominees,
+    GalaCandidate? star,
   }) {
-    final seen = <int>{};
-    final sorted = [
-      for (final c in field)
-        if (c.score > 0 && seen.add(c.playerId)) c,
-    ]..sort(_byScore);
+    final sorted = ranked(field, star: star);
     final out = <Confederation, List<GalaCandidate>>{};
     for (final conf in Confederation.values) {
       final list = sorted
@@ -88,13 +105,21 @@ abstract final class AwardsNight {
   /// to the loosest; each confederation is drawn from the first tier that has
   /// anybody of it, so every confederation with a man who played at all has
   /// a winner, and one that met the full bar is never judged on a looser one.
+  ///
+  /// The Player of the Year ([star]) is judged on the full bar, the first
+  /// tier, at the head of his continent.
   static Map<Confederation, List<GalaCandidate>> tieredContinentShortlists(
     List<Iterable<GalaCandidate>> tiers, {
     int size = nominees,
+    GalaCandidate? star,
   }) {
     final out = <Confederation, List<GalaCandidate>>{};
-    for (final tier in tiers) {
-      final lists = continentShortlists(tier, size: size);
+    for (final (i, tier) in tiers.indexed) {
+      final lists = continentShortlists(
+        tier,
+        size: size,
+        star: i == 0 ? star : null,
+      );
       for (final MapEntry(key: conf, value: list) in lists.entries) {
         out.putIfAbsent(conf, () => list);
       }
@@ -134,6 +159,9 @@ abstract final class AwardsNight {
     if (identical(pick, ballot.first)) return ballot;
     return [pick, ...ballot.where((e) => !identical(e, pick))];
   }
+
+  /// The positions [slot] is filled from, in order of preference.
+  static List<PlayerPosition> accepts(XiSlot slot) => _accepts(slot);
 
   /// The positions a slot is filled from, in order of preference.
   static List<PlayerPosition> _accepts(XiSlot slot) => switch (slot) {
@@ -191,11 +219,32 @@ abstract final class AwardsNight {
   /// nation while anybody else can play the slot. A slot nobody in [field]
   /// can play is left out, so a thin year has a short team rather than a
   /// keeper up front.
-  static Map<XiSlot, GalaCandidate> teamOfYear(Iterable<GalaCandidate> field) {
-    final sorted = [
-      for (final c in field)
-        if (c.score > 0) c,
-    ]..sort(_byScore);
+  ///
+  /// The Player of the Year ([star]) is picked first for a slot that takes
+  /// his position (see [ranked]), and put in by [withStar] should every
+  /// such slot go to a man in its own position before his comes up.
+  static Map<XiSlot, GalaCandidate> teamOfYear(
+    Iterable<GalaCandidate> field, {
+    GalaCandidate? star,
+  }) {
+    final team = _team(ranked(field, star: star), star: star?.playerId);
+    return star == null
+        ? team
+        : withStar(
+            team,
+            star,
+            positionOf: (c) => c.position,
+            scoreOf: (c) => c.score,
+            idOf: (c) => c.playerId,
+          );
+  }
+
+  /// [teamOfYear] from [sorted], best first; the [star] is never kept out
+  /// by the nation cap.
+  static Map<XiSlot, GalaCandidate> _team(
+    List<GalaCandidate> sorted, {
+    int? star,
+  }) {
     final out = <XiSlot, GalaCandidate>{};
     final used = <int>{};
     final perNation = <int, int>{};
@@ -209,7 +258,9 @@ abstract final class AwardsNight {
                 (c) =>
                     c.position == pos &&
                     !used.contains(c.playerId) &&
-                    (!capped || (perNation[c.nationId] ?? 0) < xiNationCap),
+                    (!capped ||
+                        c.playerId == star ||
+                        (perNation[c.nationId] ?? 0) < xiNationCap),
               )
               .firstOrNull;
           if (pick != null) break;
@@ -224,6 +275,27 @@ abstract final class AwardsNight {
       for (final slot in XiSlot.values)
         if (out[slot] case final c?) slot: c,
     };
+  }
+
+  /// The Best Goalkeeper's nominees, the winner first: the Team of the
+  /// Year's keeper ([team]'s [XiSlot.gk]), then the next keepers of the
+  /// gala's one order ([ranked]), at most [size]. The award and the eleven
+  /// cannot disagree on who the world's best keeper is. Empty when the
+  /// eleven has no keeper.
+  static List<GalaCandidate> keeperShortlist(
+    Iterable<GalaCandidate> field,
+    Map<XiSlot, GalaCandidate> team, {
+    GalaCandidate? star,
+    int size = nominees,
+  }) {
+    final gk = team[XiSlot.gk];
+    if (gk == null) return const [];
+    return [
+      gk,
+      ...ranked(field, star: star).where(
+        (c) => c.position == PlayerPosition.gk && c.playerId != gk.playerId,
+      ),
+    ].take(size).toList();
   }
 
   /// [team] with [star] (the Player of the Year) in it (1.2.1, tester: "the

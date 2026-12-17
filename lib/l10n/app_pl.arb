@@ -5928,5 +5928,7 @@
   "ncZoneRelegationPlayoff": "Baraż o utrzymanie",
   "ncZoneRelegated": "Spadek",
   "ncZoneFaded": "Wyblakłe: jeszcze nierozstrzygnięte",
-  "ncFourthsRanking": "Ranking drużyn z 4. miejsc"
+  "ncFourthsRanking": "Ranking drużyn z 4. miejsc",
+  "awardGoalkeeperOfYear": "Bramkarz roku",
+  "galaCatKeeper": "Najlepszy bramkarz"
 }

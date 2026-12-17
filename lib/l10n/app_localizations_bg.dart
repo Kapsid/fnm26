@@ -23230,6 +23230,12 @@ class AppLocalizationsBg extends AppLocalizations {
   String get awardTeamOfYear => 'Отбор на годината';
 
   @override
+  String get awardGoalkeeperOfYear => 'Вратар на годината';
+
+  @override
+  String get galaCatKeeper => 'Най-добър вратар';
+
+  @override
   String newsGalaOwnTitle(int year) {
     return 'Гала на нациите $year: твоите играчи са наградени';
   }

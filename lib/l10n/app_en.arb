@@ -35790,6 +35790,14 @@
   "@awardTeamOfYear": {
     "description": "Award: named in the year's best eleven."
   },
+  "awardGoalkeeperOfYear": "Goalkeeper of the Year",
+  "@awardGoalkeeperOfYear": {
+    "description": "Award: the best goalkeeper over a calendar year (the year-end gala)."
+  },
+  "galaCatKeeper": "Best Goalkeeper",
+  "@galaCatKeeper": {
+    "description": "Awards ceremony category: the year's best goalkeeper."
+  },
   "newsGalaOwnTitle": "Nations Gala {year}: your players honoured",
   "@newsGalaOwnTitle": {
     "description": "Inbox: the manager's players were honoured at the year-end awards event.",

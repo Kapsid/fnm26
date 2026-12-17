@@ -5928,5 +5928,7 @@
   "ncZoneRelegationPlayoff": "Μπαράζ παραμονής",
   "ncZoneRelegated": "Υποβιβασμός",
   "ncZoneFaded": "Αχνό: δεν έχει κριθεί ακόμη",
-  "ncFourthsRanking": "Κατάταξη των τέταρτων"
+  "ncFourthsRanking": "Κατάταξη των τέταρτων",
+  "awardGoalkeeperOfYear": "Τερματοφύλακας της χρονιάς",
+  "galaCatKeeper": "Καλύτερος τερματοφύλακας"
 }

@@ -5928,5 +5928,7 @@
   "ncZoneRelegationPlayoff": "Стикові за збереження",
   "ncZoneRelegated": "Пониження",
   "ncZoneFaded": "Бліде: ще не вирішено",
-  "ncFourthsRanking": "Рейтинг команд на 4-му місці"
+  "ncFourthsRanking": "Рейтинг команд на 4-му місці",
+  "awardGoalkeeperOfYear": "Воротар року",
+  "galaCatKeeper": "Найкращий воротар"
 }

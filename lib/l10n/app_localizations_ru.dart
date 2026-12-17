@@ -23438,6 +23438,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get awardTeamOfYear => 'Команда года';
 
   @override
+  String get awardGoalkeeperOfYear => 'Вратарь года';
+
+  @override
+  String get galaCatKeeper => 'Лучший вратарь';
+
+  @override
   String newsGalaOwnTitle(int year) {
     return 'Гала наций $year: ваши игроки награждены';
   }

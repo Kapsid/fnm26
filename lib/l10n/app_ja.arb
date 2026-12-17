@@ -5928,5 +5928,7 @@
   "ncZoneRelegationPlayoff": "降格プレーオフ",
   "ncZoneRelegated": "降格",
   "ncZoneFaded": "薄い表示: 未確定",
-  "ncFourthsRanking": "4位チームの順位"
+  "ncFourthsRanking": "4位チームの順位",
+  "awardGoalkeeperOfYear": "年間最優秀ゴールキーパー",
+  "galaCatKeeper": "最優秀ゴールキーパー"
 }

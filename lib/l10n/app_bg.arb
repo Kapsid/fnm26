@@ -5928,5 +5928,7 @@
   "ncZoneRelegationPlayoff": "Бараж за оставане",
   "ncZoneRelegated": "Изпадане",
   "ncZoneFaded": "Бледо: още не е решено",
-  "ncFourthsRanking": "Класиране на четвъртите"
+  "ncFourthsRanking": "Класиране на четвъртите",
+  "awardGoalkeeperOfYear": "Вратар на годината",
+  "galaCatKeeper": "Най-добър вратар"
 }

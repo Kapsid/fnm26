@@ -35404,6 +35404,18 @@ abstract class AppLocalizations {
   /// **'Team of the Year'**
   String get awardTeamOfYear;
 
+  /// Award: the best goalkeeper over a calendar year (the year-end gala).
+  ///
+  /// In en, this message translates to:
+  /// **'Goalkeeper of the Year'**
+  String get awardGoalkeeperOfYear;
+
+  /// Awards ceremony category: the year's best goalkeeper.
+  ///
+  /// In en, this message translates to:
+  /// **'Best Goalkeeper'**
+  String get galaCatKeeper;
+
   /// Inbox: the manager's players were honoured at the year-end awards event.
   ///
   /// In en, this message translates to:

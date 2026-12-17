@@ -326,6 +326,10 @@ void main() {
       continents: [(slot: 'africa', place: place(2, 1))],
       team: [(slot: 'lcb', place: place(3, 1))],
       success: PotySuccess.worldChampion,
+      keeper: [
+        (slot: 'gk', place: place(5, 1)),
+        (slot: 'gk', place: place(6, 2)),
+      ],
     );
     final body = encodePotyVote(vote, gala: gala);
     final back = decodePotyVote(body)!;
@@ -336,10 +340,15 @@ void main() {
     expect(g.continents.single.place.own, isTrue);
     expect(g.team.single.slot, 'lcb');
     expect(g.success, PotySuccess.worldChampion);
+    expect([for (final k in g.keeper) k.place.playerId], [5, 6]);
+    // The keeper's lines do not disturb the vote or the eleven.
+    expect(g.team.single.place.playerId, 3);
     // The reason line does not disturb the vote.
     expect(back.best.length, 1);
     // A year filed before the gala has none.
     expect(decodeGala(encodePotyVote(vote)).team, isEmpty);
+    // ... nor a keeper award (a year filed before it).
+    expect(decodeGala(encodePotyVote(vote)).keeper, isEmpty);
   });
 
   test('the Player of the Year is always in the Team of the Year', () {
@@ -380,5 +389,70 @@ void main() {
       ),
       team,
     );
+  });
+
+  group('one order (gala consistency audit)', () {
+    final field = _world();
+    // A Player of the Year scored under every man of his continent (he won
+    // the vote on what the gala's field does not see).
+    final star = _c(
+      9999,
+      PlayerPosition.am,
+      nation: 1001,
+      conf: Confederation.africa,
+      score: 1,
+    );
+
+    test('the star heads his continent and is in the eleven', () {
+      final lists = AwardsNight.continentShortlists(field, star: star);
+      expect(lists[Confederation.africa]!.first.playerId, 9999);
+      expect(lists[Confederation.africa], hasLength(AwardsNight.nominees));
+      // Every other continent is as without him.
+      final plain = AwardsNight.continentShortlists(field);
+      for (final conf in Confederation.values) {
+        if (conf == Confederation.africa) continue;
+        expect(lists[conf], plain[conf]);
+      }
+      final team = AwardsNight.teamOfYear(field, star: star);
+      expect(team.values.where((c) => c.playerId == 9999), hasLength(1));
+      expect(team, hasLength(11));
+      // On the tiered path too, from the first tier.
+      final tiered = AwardsNight.tieredContinentShortlists([
+        field,
+        field,
+      ], star: star);
+      expect(tiered[Confederation.africa]!.first.playerId, 9999);
+    });
+
+    test('the nation cap never keeps the star out', () {
+      final team = AwardsNight.teamOfYear(field);
+      final full = team.values.first.nationId;
+      final capped = _c(
+        9998,
+        PlayerPosition.gk,
+        nation: full,
+        score: 1,
+      );
+      final withHim = AwardsNight.teamOfYear([
+        ...field,
+        for (final c in team.values)
+          _c(c.playerId + 5000, c.position, nation: full, score: c.score + 1),
+      ], star: capped);
+      expect(withHim[XiSlot.gk]!.playerId, 9998);
+    });
+
+    test('the best keeper is the eleven\'s keeper', () {
+      for (final s in [null, star, _c(9997, PlayerPosition.gk, score: 1)]) {
+        final team = AwardsNight.teamOfYear(field, star: s);
+        final keepers = AwardsNight.keeperShortlist(field, team, star: s);
+        expect(keepers.first.playerId, team[XiSlot.gk]!.playerId);
+        expect(keepers, hasLength(AwardsNight.nominees));
+        expect(keepers.every((c) => c.position == PlayerPosition.gk), isTrue);
+        expect({for (final c in keepers) c.playerId}, hasLength(3));
+        // The nominees after him in the gala's order, best first.
+        expect(keepers[1].score, greaterThanOrEqualTo(keepers[2].score));
+      }
+      expect(AwardsNight.keeperShortlist(field, const {}), isEmpty);
+    });
   });
 }

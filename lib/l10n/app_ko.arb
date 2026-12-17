@@ -5928,5 +5928,7 @@
   "ncZoneRelegationPlayoff": "강등 플레이오프",
   "ncZoneRelegated": "강등",
   "ncZoneFaded": "흐리게: 아직 미확정",
-  "ncFourthsRanking": "4위 팀 순위"
+  "ncFourthsRanking": "4위 팀 순위",
+  "awardGoalkeeperOfYear": "올해의 골키퍼",
+  "galaCatKeeper": "최우수 골키퍼"
 }
