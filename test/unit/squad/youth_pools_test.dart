@@ -114,7 +114,7 @@ void main() {
     for (final base in [300, 5000, 77000]) {
       final pool = [for (var i = 0; i < 30; i++) p(base + i * 7, 20, 40 + i)];
       final best = ([...pool]..sort((a, b) => b.overall.compareTo(a.overall)))
-          .take(10)
+          .take(YouthPools.protectBest)
           .map((x) => x.id)
           .toSet();
       for (final eye in [

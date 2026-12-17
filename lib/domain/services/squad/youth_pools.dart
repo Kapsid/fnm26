@@ -144,10 +144,28 @@ abstract final class YouthPools {
     final read = {
       for (final p in pool) p.id: worth(p) + noise(seed, p.id, amp),
     };
+    // Never the pool's best (owner, 2026-12-17: "the good ones are still
+    // pre-selected"): the [protectBest] best by level now and the
+    // [protectProspects] best by expected peak are passed over, whatever
+    // the eye reads; only the rest are weighed.
+    final protected = <int>{
+      ...([...pool]..sort((a, b) {
+            final c = b.overall.compareTo(a.overall);
+            return c != 0 ? c : a.id.compareTo(b.id);
+          }))
+          .take(protectBest)
+          .map((p) => p.id),
+      ...([...pool]..sort((a, b) {
+            final c = _peak(b).compareTo(_peak(a));
+            return c != 0 ? c : a.id.compareTo(b.id);
+          }))
+          .take(protectProspects)
+          .map((p) => p.id),
+    };
     final candidates =
         [
           for (final p in pool)
-            if (!keep.contains(p.id)) p,
+            if (!keep.contains(p.id) && !protected.contains(p.id)) p,
         ]..sort((a, b) {
           final c = read[a.id]!.compareTo(read[b.id]!);
           return c != 0 ? c : a.id.compareTo(b.id);
@@ -165,6 +183,19 @@ abstract final class YouthPools {
     }
     return cut;
   }
+
+  /// How many of a pool's best by level now a coach never suggests
+  /// releasing.
+  static const int protectBest = 14;
+
+  /// How many of a pool's best prospects (by expected peak) a coach never
+  /// suggests releasing.
+  static const int protectProspects = 4;
+
+  static int _peak(Player p) => math.max(
+    p.overall,
+    PlayerLifecycle.peakOverall(p.id, p.position, p.attributes, p.age),
+  );
 
   /// The fewest players of [line] a youth pool holds (1.2.1): two keepers,
   /// four defenders, four midfielders, two forwards, enough for a starting
