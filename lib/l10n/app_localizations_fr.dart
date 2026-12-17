@@ -20086,7 +20086,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Seulement les rapports de match de l\'entraîneur, dans la boîte de réception et en fenêtre. Toujours affichés : un match de jeunes qui t\'attend, les coupes de l\'entraîneur dans l\'effectif, les nouvelles du centre de formation, et les blessures ou promus qui touchent l\'équipe A';
+      'Les rapports de match de l\'entraîneur et ses avis « prêt pour la sélection A », dans la boîte de réception. Toujours affichés : un match de jeunes qui t\'attend, les coupes de l\'entraîneur dans l\'effectif, les nouvelles du centre de formation, et les blessures ou promus qui touchent l\'équipe A';
 
   @override
   String get youthHubBestTitle => 'Les meilleurs joueurs, toutes catégories';

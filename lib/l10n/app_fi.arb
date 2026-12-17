@@ -4997,7 +4997,7 @@
   "youthSetupFollowSub": "Nuorten tulokset näkyvät ohjelmassa ja tuloksissa",
   "youthSetupPopups": "Ilmoitukset ja viestit",
   "youthSetupPopupsSub": "Lyhyt raportti jokaisen valmentajan tai avustajasi pelaaman ottelun jälkeen. Ei mitään joukkueesta, jota pelaat itse",
-  "youthHubMessagesSub": "Vain valmentajan otteluraportit, saapuneissa ja ponnahdusikkunoina. Näytetään aina: sinua odottava nuorten ottelu, valmentajan ryhmäkarsinnat, akatemian uutiset sekä A-ryhmään vaikuttavat loukkaantumiset tai siirtyjät",
+  "youthHubMessagesSub": "Valmentajan otteluraportit ja hänen ilmoituksensa ”valmis A-maajoukkueeseen”, saapuneissa. Näytetään aina: sinua odottava nuorten ottelu, valmentajan ryhmäkarsinnat, akatemian uutiset sekä A-ryhmään vaikuttavat loukkaantumiset tai siirtyjät",
   "youthHubBestTitle": "Parhaat pelaajat kaikista ikäluokista",
   "youthHubPyramidSub": "Kaikki ikäluokat ja niiden lupaukset",
   "youthPoolCount": "Ryhmä {count} / {max}",

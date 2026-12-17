@@ -20228,7 +20228,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Samo trenerova izvješća s utakmica, u pretincu i kao skočni prozori. Uvijek se prikazuje: utakmica mladih koja te čeka, trenerovi rezovi u kadru, vijesti iz akademije te ozljede ili promaknuti koji se tiču seniorske momčadi';
+      'Trenerova izvješća s utakmica i njegove napomene „spreman za A-reprezentaciju”, u pretincu. Uvijek se prikazuje: utakmica mladih koja te čeka, trenerovi rezovi u kadru, vijesti iz akademije te ozljede ili promaknuti koji se tiču seniorske momčadi';
 
   @override
   String get youthHubBestTitle => 'Najbolji igrači svih uzrasta';

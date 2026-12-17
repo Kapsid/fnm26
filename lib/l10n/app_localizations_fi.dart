@@ -19971,7 +19971,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Vain valmentajan otteluraportit, saapuneissa ja ponnahdusikkunoina. Näytetään aina: sinua odottava nuorten ottelu, valmentajan ryhmäkarsinnat, akatemian uutiset sekä A-ryhmään vaikuttavat loukkaantumiset tai siirtyjät';
+      'Valmentajan otteluraportit ja hänen ilmoituksensa ”valmis A-maajoukkueeseen”, saapuneissa. Näytetään aina: sinua odottava nuorten ottelu, valmentajan ryhmäkarsinnat, akatemian uutiset sekä A-ryhmään vaikuttavat loukkaantumiset tai siirtyjät';
 
   @override
   String get youthHubBestTitle => 'Parhaat pelaajat kaikista ikäluokista';

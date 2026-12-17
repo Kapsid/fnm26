@@ -19992,7 +19992,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Solo i resoconti partita dell\'allenatore, nella posta e come pop-up. Sempre visibili: una partita giovanile che ti aspetta, i tagli alla rosa dell\'allenatore, le notizie dal vivaio e infortuni o promossi che riguardano la nazionale maggiore';
+      'I resoconti partita dell\'allenatore e le sue segnalazioni «pronto per la nazionale maggiore», nella posta. Sempre visibili: una partita giovanile che ti aspetta, i tagli alla rosa dell\'allenatore, le notizie dal vivaio e infortuni o promossi che riguardano la nazionale maggiore';
 
   @override
   String get youthHubBestTitle => 'I migliori giocatori di tutte le categorie';

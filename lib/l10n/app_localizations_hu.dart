@@ -19841,7 +19841,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Csak az edző meccsjelentései, a postaládában és felugró ablakban. Mindig látható: rád váró utánpótlásmeccs, az edző keretszűkítései, akadémiai hírek, valamint a felnőtt keretet érintő sérülések vagy feljebb lépők';
+      'Az edző meccsjelentései és „készen áll a felnőtt válogatottra” jelzései, a postaládában. Mindig látható: rád váró utánpótlásmeccs, az edző keretszűkítései, akadémiai hírek, valamint a felnőtt keretet érintő sérülések vagy feljebb lépők';
 
   @override
   String get youthHubBestTitle => 'A legjobb játékosok minden korosztályból';

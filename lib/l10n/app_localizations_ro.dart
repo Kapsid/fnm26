@@ -20324,7 +20324,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Doar rapoartele de meci ale antrenorului, în inbox și ca ferestre pop-up. Afișate mereu: un meci de tineret care te așteaptă, reducerile de lot făcute de antrenor, știrile academiei și accidentările sau promovații care afectează naționala mare';
+      'Rapoartele de meci ale antrenorului și notele lui „pregătit pentru prima reprezentativă”, în inbox. Afișate mereu: un meci de tineret care te așteaptă, reducerile de lot făcute de antrenor, știrile academiei și accidentările sau promovații care afectează naționala mare';
 
   @override
   String get youthHubBestTitle => 'Cei mai buni jucători din toate categoriile';

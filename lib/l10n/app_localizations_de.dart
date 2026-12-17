@@ -20050,7 +20050,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Nur die Spielberichte des Trainers, im Posteingang und als Pop-up. Immer angezeigt: ein Jugendspiel, das auf dich wartet, die Kaderkürzungen des Trainers, Akademie-News sowie Verletzungen oder Aufsteiger, die den A-Kader betreffen';
+      'Die Spielberichte des Trainers und seine Hinweise „bereit für die A-Nationalmannschaft“, im Posteingang. Immer angezeigt: ein Jugendspiel, das auf dich wartet, die Kaderkürzungen des Trainers, Akademie-News sowie Verletzungen oder Aufsteiger, die den A-Kader betreffen';
 
   @override
   String get youthHubBestTitle => 'Die besten Spieler aller Altersklassen';

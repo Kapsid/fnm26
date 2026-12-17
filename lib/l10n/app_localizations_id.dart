@@ -19805,7 +19805,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Hanya laporan laga dari pelatih, di kotak masuk dan sebagai pop-up. Selalu tampil: laga muda yang menunggu Anda, pemangkasan skuad oleh pelatih, kabar akademi, serta cedera atau lulusan yang memengaruhi tim senior';
+      'Laporan laga dari pelatih dan catatan \"siap untuk tim senior\", di kotak masuk. Selalu tampil: laga muda yang menunggu Anda, pemangkasan skuad oleh pelatih, kabar akademi, serta cedera atau lulusan yang memengaruhi tim senior';
 
   @override
   String get youthHubBestTitle => 'Pemain terbaik semua kelompok umur';

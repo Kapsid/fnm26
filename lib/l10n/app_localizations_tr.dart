@@ -19808,7 +19808,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Yalnızca antrenörün maç raporları, gelen kutusunda ve açılır pencerede. Her zaman gösterilir: seni bekleyen bir genç maçı, antrenörün kadro kesintileri, akademi haberleri ve A takımını etkileyen sakatlıklar ya da yükselenler';
+      'Antrenörün maç raporları ve \"A Millî Takım\'a hazır\" notları, gelen kutusunda. Her zaman gösterilir: seni bekleyen bir genç maçı, antrenörün kadro kesintileri, akademi haberleri ve A takımını etkileyen sakatlıklar ya da yükselenler';
 
   @override
   String get youthHubBestTitle => 'Tüm yaş gruplarının en iyi oyuncuları';

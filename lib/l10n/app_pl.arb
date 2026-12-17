@@ -4997,7 +4997,7 @@
   "youthSetupFollowSub": "Wyniki młodzieżówek pojawią się w terminarzu i wynikach",
   "youthSetupPopups": "Powiadomienia i wiadomości",
   "youthSetupPopupsSub": "Krótki raport po każdym meczu, który rozegra trener lub twój asystent. Nic o drużynie, którą prowadzisz sam",
-  "youthHubMessagesSub": "Tylko raporty trenera po meczach, w skrzynce i jako wyskakujące okna. Zawsze widoczne: mecz młodzieżowy czekający na ciebie, cięcia trenera w kadrze, wieści z akademii oraz kontuzje lub absolwenci dotyczący pierwszej reprezentacji",
+  "youthHubMessagesSub": "Raporty trenera po meczach i jego uwagi „gotowy na pierwszą reprezentację”, w skrzynce. Zawsze widoczne: mecz młodzieżowy czekający na ciebie, cięcia trenera w kadrze, wieści z akademii oraz kontuzje lub absolwenci dotyczący pierwszej reprezentacji",
   "youthHubBestTitle": "Najlepsi zawodnicy ze wszystkich kategorii",
   "youthHubPyramidSub": "Wszystkie kategorie wiekowe i ich talenty",
   "youthPoolCount": "Pula {count} / {max}",

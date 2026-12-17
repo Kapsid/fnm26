@@ -491,8 +491,9 @@ class YouthHubSettings extends ConsumerWidget {
 /// The youth hub's switch for the youth sides' messages and pop-ups
 /// (owner, 2026-12: "I want to choose whether the youth teams send me
 /// messages"), the same per-career choice as the youth setup page's
-/// (`youthPopupsOn`, off by default). Off, the hub pops up no coach's report
-/// and the inbox gets no match report and no academy story. What asks
+/// (`youthPopupsOn`, off by default). Off, the inbox gets no coach's match
+/// report and no "ready for the senior squad" note (nothing about a youth
+/// match pops up either way, tester 1.2.0). What asks
 /// something of the manager or changes his pools is shown either way, and
 /// the switch's line says so: a youth match waiting for him, the coach's
 /// trim of a pool over its limit, a youth injury or graduates that touch

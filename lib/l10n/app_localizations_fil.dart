@@ -19924,7 +19924,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Mga ulat lang ng coach sa laro, sa inbox at bilang pop-up. Laging ipinapakita: larong pang-kabataan na naghihintay sa iyo, ang pagbabawas ng coach sa pool, balita ng akademya, at mga injury o graduate na may epekto sa senior squad';
+      'Mga ulat ng coach sa laro at mga paalalang \"handa na para sa senior squad\", sa inbox. Laging ipinapakita: larong pang-kabataan na naghihintay sa iyo, ang pagbabawas ng coach sa pool, balita ng akademya, at mga injury o graduate na may epekto sa senior squad';
 
   @override
   String get youthHubBestTitle =>

@@ -30247,7 +30247,7 @@ abstract class AppLocalizations {
   /// Youth hub switch subtitle: the youth messages switch covers only the coach's match reports (inbox and pop-up); always shown are what needs the manager, academy news, and what touches the senior squad.
   ///
   /// In en, this message translates to:
-  /// **'Only the coach\'s match reports, in the inbox and as pop-ups. Always shown: a youth match waiting for you, the coach\'s pool trims, academy news, and injuries or graduates that affect the senior squad'**
+  /// **'The coach\'s match reports and \"ready for the senior squad\" notes, in the inbox. Always shown: a youth match waiting for you, the coach\'s pool trims, academy news, and injuries or graduates that affect the senior squad'**
   String get youthHubMessagesSub;
 
   /// Youth hub overview heading over the five best players of every youth age group (U-13 to U-21) together.

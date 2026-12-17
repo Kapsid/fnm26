@@ -20009,7 +20009,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Apenas os relatórios de jogo do técnico, na caixa de entrada e como pop-up. Sempre visíveis: um jogo jovem à tua espera, os cortes do técnico no plantel, as notícias da formação e lesões ou promovidos que afetam a seleção principal';
+      'Os relatórios de jogo do técnico e os avisos «pronto para a seleção principal», na caixa de entrada. Sempre visíveis: um jogo jovem à tua espera, os cortes do técnico no plantel, as notícias da formação e lesões ou promovidos que afetam a seleção principal';
 
   @override
   String get youthHubBestTitle =>

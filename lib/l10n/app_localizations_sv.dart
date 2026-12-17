@@ -19888,7 +19888,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get youthHubMessagesSub =>
-      'Bara tränarens matchrapporter, i inkorgen och som popup. Visas alltid: en ungdomsmatch som väntar på dig, tränarens nedskärningar i truppen, akademinyheter och skador eller uppflyttade som rör A-truppen';
+      'Tränarens matchrapporter och hans besked ”redo för A-landslaget”, i inkorgen. Visas alltid: en ungdomsmatch som väntar på dig, tränarens nedskärningar i truppen, akademinyheter och skador eller uppflyttade som rör A-truppen';
 
   @override
   String get youthHubBestTitle => 'Bästa spelarna i alla åldersklasser';

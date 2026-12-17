@@ -4997,7 +4997,7 @@
   "youthSetupFollowSub": "Genç takım sonuçları fikstürde ve sonuçlarda görünür",
   "youthSetupPopups": "Bildirimler ve mesajlar",
   "youthSetupPopupsSub": "Antrenörün ya da yardımcının oynattığı her maçtan sonra kısa bir rapor. Kendin oynattığın takım için yok",
-  "youthHubMessagesSub": "Yalnızca antrenörün maç raporları, gelen kutusunda ve açılır pencerede. Her zaman gösterilir: seni bekleyen bir genç maçı, antrenörün kadro kesintileri, akademi haberleri ve A takımını etkileyen sakatlıklar ya da yükselenler",
+  "youthHubMessagesSub": "Antrenörün maç raporları ve \"A Millî Takım'a hazır\" notları, gelen kutusunda. Her zaman gösterilir: seni bekleyen bir genç maçı, antrenörün kadro kesintileri, akademi haberleri ve A takımını etkileyen sakatlıklar ya da yükselenler",
   "youthHubBestTitle": "Tüm yaş gruplarının en iyi oyuncuları",
   "youthHubPyramidSub": "Tüm yaş grupları ve yetenekleri",
   "youthPoolCount": "Havuz {count} / {max}",
