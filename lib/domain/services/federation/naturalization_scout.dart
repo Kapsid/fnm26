@@ -46,6 +46,10 @@ abstract final class NaturalizationScout {
   static String openedKind(int window) => 'natzscout$window';
   static String closedKind(int window) => 'natzscout${window}done';
 
+  /// The marker (a drawsWatched kind) of a cycle whose report named a man
+  /// above the squad's best player (see [pickForSquad]'s starBlocked).
+  static const String starKind = 'natzscoutstar';
+
   /// The cycle years the scout reports in: [mainWindow], then [extraWindow].
   static const List<int> windows = [mainWindow, extraWindow];
   static const int mainWindow = 2;
@@ -124,6 +128,34 @@ abstract final class NaturalizationScout {
       out[e.key] = max(1.0, level - mean + 1);
     }
     return out;
+  }
+
+  /// The overalls of [own]'s starting eleven as the scout reads a squad: the
+  /// best of each line in a 1-4-4-2 (missing men count 0), best first.
+  static List<int> startingEleven(List<Player> own) {
+    const starters = {
+      PositionCategory.goalkeeper: 1,
+      PositionCategory.defender: 4,
+      PositionCategory.midfielder: 4,
+      PositionCategory.forward: 2,
+    };
+    final sorted = [...own]..sort((a, b) => b.overall.compareTo(a.overall));
+    final out = <int>[];
+    for (final e in starters.entries) {
+      final line = [
+        for (final p in sorted)
+          if (_lineOf(p) == e.key) p.overall,
+      ].take(e.value).toList();
+      out.addAll([...line, for (var i = line.length; i < e.value; i++) 0]);
+    }
+    return out..sort((a, b) => b.compareTo(a));
+  }
+
+  /// The average of [startingEleven]: the level the scout measures a
+  /// candidate against.
+  static double xiLevel(List<Player> own) {
+    final xi = startingEleven(own);
+    return xi.reduce((a, b) => a + b) / xi.length;
   }
 
   /// How much of a slot's line choice follows the squad's [needs]; the
@@ -205,6 +237,190 @@ abstract final class NaturalizationScout {
       left.removeWhere((p) => p.id == best!.id);
     }
     return out;
+  }
+
+  // --- 1.2.1 balance (owner, 2026-12-17): names measured against the squad.
+  //
+  // The scout used to draw from everyone rated 62 to the age ceiling, the
+  // same for every nation: a small side's report was all men far above its
+  // best player (San Marino +36), a top side's all men below its eleven.
+  // He now reads the squad first: most names stand around its starting
+  // eleven, a clearly better one comes now and then, one above its best
+  // player only rarely, never in two reports running, and never far above
+  // it. See docs/superpowers/naturalisation-balance/report.md.
+
+  /// The ordinary name's band around the eleven's average ([xiLevel]).
+  static const int levelBand = 3;
+
+  /// The clearly better name: this far above the eleven's average...
+  static const int strongMin = 4;
+
+  /// ...up to this far, and never above the squad's best player.
+  static const int strongMax = 6;
+
+  /// The rare name above the squad's best: at most this far above him.
+  static const int starMargin = 2;
+
+  /// The chance a report holds one clearly better name: 15% with nothing
+  /// spent, up to 50% with the full office, times [catchUp], halved for each
+  /// man naturalised this cycle and in the year-4 report.
+  static double strongChance(
+    double score, {
+    int? homeRank,
+    int acceptedThisCycle = 0,
+    bool extraWindow = false,
+  }) =>
+      (0.15 + 0.35 * score) *
+      (1 + 0.5 * catchUp(homeRank)) *
+      pow(0.5, acceptedThisCycle) *
+      (extraWindow ? 0.5 : 1);
+
+  /// The chance a report holds one man above the squad's best: 1% to 5%,
+  /// never after a naturalisation this cycle, never in two reports running.
+  static double starChance(double score) => 0.01 + 0.04 * score;
+
+  /// 0 for a side in the top 80, up to 1 at place 180 and below: how much
+  /// catching up a small nation is helped with (a likelier clearly better
+  /// name, an ordinary one up to [catchUpLift] higher, [catchUpSlots]).
+  static double catchUp(int? homeRank) =>
+      homeRank == null ? 0 : ((homeRank - 80) / 100).clamp(0.0, 1.0);
+
+  /// How far up a full [catchUp] moves the ordinary name's band.
+  static const double catchUpLift = 1.5;
+
+  /// One more name in the year-2 report for a side at least half way down
+  /// the [catchUp] scale.
+  static int catchUpSlots(int? homeRank) => catchUp(homeRank) >= 0.5 ? 1 : 0;
+
+  /// The lowest overall the scout considers for a squad of [xi]: a few
+  /// below its eleven, never under 40 nor over 62 (the old flat floor).
+  static int poolFloor(double xi) => (xi - 2 * levelBand).floor().clamp(40, 62);
+
+  /// The 1.2.1 scout's picks, measured against [own]: [count] men from
+  /// [pool], each slot choosing a line as [pickForNeeds] does. Most stand
+  /// within [levelBand] of the eleven ([xiLevel]), shifted up by [catchUp],
+  /// the best of [qualityDraws] there; one may be clearly better
+  /// ([strongChance], [strongMin]-[strongMax] above, never above the best
+  /// player); one, rarely, above the best player ([starChance], up to
+  /// [starMargin] above him) unless [starBlocked] or someone was naturalised
+  /// this cycle ([acceptedThisCycle]). No name is ever above the best player
+  /// by more than [starMargin].
+  static List<Player> pickForSquad(
+    List<Player> pool,
+    List<Player> own, {
+    required int count,
+    required double score,
+    required int? homeRank,
+    required SeededRng rng,
+    int acceptedThisCycle = 0,
+    bool starBlocked = false,
+    bool extraWindow = false,
+  }) {
+    if (own.isEmpty) return const [];
+    final xi = xiLevel(own);
+    final best = own.map((p) => p.overall).reduce(max);
+    final lift = catchUpLift * catchUp(homeRank);
+    final draws = qualityDraws(score);
+    final left = [...pool];
+    final need = needs(own);
+    final gkWeakest = weakestLine(need) == PositionCategory.goalkeeper;
+    final preferYoung = homeRank != null && homeRank > preferYoungBelowRank;
+    double value(Player p) {
+      final young = p.age >= preferredMinAge && p.age <= preferredMaxAge;
+      return p.overall + (preferYoung && young ? 3 : 0);
+    }
+
+    final wantStar =
+        !starBlocked &&
+        acceptedThisCycle == 0 &&
+        rng.nextDouble() < starChance(score);
+    final wantStrong =
+        rng.nextDouble() <
+        strongChance(
+          score,
+          homeRank: homeRank,
+          acceptedThisCycle: acceptedThisCycle,
+          extraWindow: extraWindow,
+        );
+    final normal = (
+      lo: (xi - levelBand + lift).round(),
+      hi: min((xi + levelBand + lift).round(), best),
+    );
+    final strongHi = min((xi + strongMax).round(), best);
+    final strong = (
+      lo: min((xi + strongMin).round(), strongHi),
+      hi: strongHi,
+    );
+    final star = (lo: best + 1, hi: best + starMargin);
+    final wide = (lo: (xi - 2 * levelBand).round(), hi: normal.hi);
+
+    // The special names are rolled once a report and take the first
+    // slots; a slot that cannot fill one falls back to an ordinary name.
+    final special = [if (wantStar) star, if (wantStrong) strong];
+    final out = <Player>[];
+    var keepers = 0;
+    for (var slot = 0; slot < count && left.isNotEmpty; slot++) {
+      final allowed = {
+        for (final c in need.keys)
+          if (c != PositionCategory.goalkeeper || gkWeakest || keepers == 0)
+            if (left.any((p) => _lineOf(p) == c)) c,
+      };
+      if (allowed.isEmpty) break;
+      final line = _rollLine(allowed, need, rng);
+      final bands = [
+        if (slot < special.length) (band: special[slot], draws: 1),
+        (band: normal, draws: draws),
+        (band: wide, draws: draws),
+      ];
+      Player? chosen;
+      for (final b in bands) {
+        bool inBand(Player p) =>
+            p.overall >= b.band.lo &&
+            p.overall <= b.band.hi &&
+            (keepers == 0 ||
+                gkWeakest ||
+                _lineOf(p) != PositionCategory.goalkeeper);
+        var options = [
+          for (final p in left)
+            if (_lineOf(p) == line && inBand(p)) p,
+        ];
+        if (options.isEmpty) {
+          options = [
+            for (final p in left)
+              if (inBand(p)) p,
+          ];
+        }
+        if (options.isEmpty) continue;
+        for (var d = 0; d < b.draws; d++) {
+          final c = options[rng.nextInt(options.length)];
+          if (chosen == null || value(c) > value(chosen)) chosen = c;
+        }
+        break;
+      }
+      if (chosen == null) continue;
+      out.add(chosen);
+      if (_lineOf(chosen) == PositionCategory.goalkeeper) keepers++;
+      left.removeWhere((p) => p.id == chosen!.id);
+    }
+    return out;
+  }
+
+  static PositionCategory _rollLine(
+    Set<PositionCategory> allowed,
+    Map<PositionCategory, double> need,
+    SeededRng rng,
+  ) {
+    final needTotal = allowed.fold<double>(0, (s, c) => s + need[c]!);
+    final baseTotal = allowed.fold<double>(0, (s, c) => s + _base[c]!);
+    double weight(PositionCategory c) =>
+        needShare * need[c]! / needTotal +
+        (1 - needShare) * _base[c]! / baseTotal;
+    var roll = rng.nextDouble();
+    for (final c in allowed) {
+      roll -= weight(c);
+      if (roll <= 0) return c;
+    }
+    return allowed.first;
   }
 
   /// 0..1: how well the scout is equipped. Seventy per cent the cycle's spend
