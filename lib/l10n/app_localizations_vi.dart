@@ -23279,4 +23279,25 @@ class AppLocalizationsVi extends AppLocalizations {
   String galaStatCleanSheets(int count) {
     return '$count SS';
   }
+
+  @override
+  String get ncZonePromoted => 'Thăng hạng';
+
+  @override
+  String get ncZoneFinalsFour => 'Vòng chung kết 4 đội';
+
+  @override
+  String get ncZonePromotionPlayoff => 'Play-off thăng hạng';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'Play-off trụ hạng';
+
+  @override
+  String get ncZoneRelegated => 'Xuống hạng';
+
+  @override
+  String get ncZoneFaded => 'Mờ: chưa ngã ngũ';
+
+  @override
+  String get ncFourthsRanking => 'Xếp hạng các đội thứ 4';
 }

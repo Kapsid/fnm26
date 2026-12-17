@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "Відкрити гравця",
   "galaStatCaps": "{count} М",
   "galaStatGoals": "{count} Г",
-  "galaStatCleanSheets": "{count} СМ"
+  "galaStatCleanSheets": "{count} СМ",
+  "ncZonePromoted": "Підвищення",
+  "ncZoneFinalsFour": "Фінал чотирьох",
+  "ncZonePromotionPlayoff": "Стикові за підвищення",
+  "ncZoneRelegationPlayoff": "Стикові за збереження",
+  "ncZoneRelegated": "Пониження",
+  "ncZoneFaded": "Бліде: ще не вирішено",
+  "ncFourthsRanking": "Рейтинг команд на 4-му місці"
 }

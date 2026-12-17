@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "Xem cầu thủ",
   "galaStatCaps": "{count} TRẬN",
   "galaStatGoals": "{count} BT",
-  "galaStatCleanSheets": "{count} SS"
+  "galaStatCleanSheets": "{count} SS",
+  "ncZonePromoted": "Thăng hạng",
+  "ncZoneFinalsFour": "Vòng chung kết 4 đội",
+  "ncZonePromotionPlayoff": "Play-off thăng hạng",
+  "ncZoneRelegationPlayoff": "Play-off trụ hạng",
+  "ncZoneRelegated": "Xuống hạng",
+  "ncZoneFaded": "Mờ: chưa ngã ngũ",
+  "ncFourthsRanking": "Xếp hạng các đội thứ 4"
 }

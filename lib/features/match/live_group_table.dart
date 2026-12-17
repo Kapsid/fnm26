@@ -11,6 +11,8 @@ import 'package:fnm/core/util/bidi.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/services/match/same_day_results.dart';
+import 'package:fnm/domain/services/competition/nations_cup.dart';
+import 'package:fnm/features/tournaments/nc_zone_marks.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/flag_disc.dart';
@@ -220,7 +222,10 @@ class LiveGroupTableCard extends StatelessWidget {
                 );
               },
             ),
-          if (zones?.zone case final z?) ...[
+          if (zones?.ncMarks case final m?) ...[
+            const SizedBox(height: AppSpacing.xs),
+            NcZoneLegend(marks: [for (final s in now) ?m[s.nationId]]),
+          ] else if (zones?.zone case final z?) ...[
             const SizedBox(height: AppSpacing.xs),
             ZoneLegend(
               lines: zoneLegendLines(
@@ -262,7 +267,13 @@ class LiveTableZones {
     this.directNations = const {},
     this.undecided = const {},
     this.zone,
+    this.ncMarks,
   });
+
+  /// A Nations Cup ladder group's marks, worked out from the live table
+  /// ([NationsCup.zoneStatus], the one status the cup's tables and play-off
+  /// draw read): in place of every count and set above.
+  final Map<int, NcZoneMark>? ncMarks;
 
   /// Places that go through outright.
   final int direct;
@@ -287,7 +298,9 @@ class LiveTableZones {
   /// The mark for [place] (1-based) held by [nationId] in a table of
   /// [count], in the hub table's order of precedence; null for none.
   Color? colorAt(int place, int nationId, {required int count}) =>
-      undecided.contains(nationId)
+      ncMarks != null
+      ? NcZoneColors.bar(ncMarks![nationId])
+      : undecided.contains(nationId)
       ? null
       : place <= direct || directNations.contains(nationId)
       ? AppColors.positive

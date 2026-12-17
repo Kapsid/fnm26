@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "선수 보기",
   "galaStatCaps": "{count}경기",
   "galaStatGoals": "{count}골",
-  "galaStatCleanSheets": "{count}클린시트"
+  "galaStatCleanSheets": "{count}클린시트",
+  "ncZonePromoted": "승격",
+  "ncZoneFinalsFour": "파이널 포",
+  "ncZonePromotionPlayoff": "승격 플레이오프",
+  "ncZoneRelegationPlayoff": "강등 플레이오프",
+  "ncZoneRelegated": "강등",
+  "ncZoneFaded": "흐리게: 아직 미확정",
+  "ncFourthsRanking": "4위 팀 순위"
 }

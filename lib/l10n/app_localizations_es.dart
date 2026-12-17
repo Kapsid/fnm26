@@ -23561,4 +23561,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String galaStatCleanSheets(int count) {
     return '$count PI';
   }
+
+  @override
+  String get ncZonePromoted => 'Asciende';
+
+  @override
+  String get ncZoneFinalsFour => 'Final Four';
+
+  @override
+  String get ncZonePromotionPlayoff => 'Promoción de ascenso';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'Promoción de descenso';
+
+  @override
+  String get ncZoneRelegated => 'Desciende';
+
+  @override
+  String get ncZoneFaded => 'Atenuado: aún sin decidir';
+
+  @override
+  String get ncFourthsRanking => 'Clasificación de los cuartos';
 }

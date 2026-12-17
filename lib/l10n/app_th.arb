@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "ดูผู้เล่น",
   "galaStatCaps": "{count} นัด",
   "galaStatGoals": "{count} ประตู",
-  "galaStatCleanSheets": "{count} คลีนชีต"
+  "galaStatCleanSheets": "{count} คลีนชีต",
+  "ncZonePromoted": "เลื่อนชั้น",
+  "ncZoneFinalsFour": "รอบสี่ทีมสุดท้าย",
+  "ncZonePromotionPlayoff": "เพลย์ออฟเลื่อนชั้น",
+  "ncZoneRelegationPlayoff": "เพลย์ออฟตกชั้น",
+  "ncZoneRelegated": "ตกชั้น",
+  "ncZoneFaded": "สีจาง: ยังไม่ตัดสิน",
+  "ncFourthsRanking": "อันดับทีมที่ 4 ของกลุ่ม"
 }

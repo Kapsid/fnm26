@@ -230,8 +230,18 @@ class HubData {
     this.groupRelegateCount = 0,
     this.groupUndecided = const {},
     this.groupMarksFor,
+    this.groupNcMarks,
+    this.groupNcMarksFor,
     this.friendlyCup,
   });
+
+  /// A Nations Cup ladder group's marks ([NationsCup.zoneStatus]), the one
+  /// status every Nations Cup table reads; null for any other table.
+  final Map<int, NcZoneMark>? groupNcMarks;
+
+  /// [groupNcMarks] worked out again with [group]'s table replaced by `now`
+  /// (the live table during a match).
+  final Map<int, NcZoneMark> Function(List<GroupStanding> now)? groupNcMarksFor;
 
   /// The friendly cup the manager's side is playing, from its first game
   /// day until its last game is played: while it is on, the dashboard's
@@ -440,6 +450,7 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
   var groupRelegate = 0;
   var groupUndecided = const <int>{};
   GroupLiveMarks Function(List<GroupStanding> now)? groupMarksFor;
+  Map<int, NcZoneMark> Function(List<GroupStanding> now)? groupNcMarksFor;
   var groupDrawWatched = true;
   if (group != null) {
     final conf =
@@ -473,6 +484,50 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
         );
       };
       groupUndecided = groupMarksFor(group.standings).undecided;
+      if (NationsCups.forConfederation(conf)?.format ==
+          NationsCupFormat.ladder) {
+        // The one shared status ([NationsCup.zoneStatus]): an edition drawn
+        // before the play-offs existed marks none, and drawn ties stand as
+        // drawn.
+        Future<bool> drawnWith(int edition) => compRepo.hasWatchedDraw(
+          careerId,
+          career.cyclePointer,
+          NationsCup.playoffsKind(conf, edition),
+        );
+        final hasPlayoffs =
+            await drawnWith(Calendar2.firstEdition) ||
+            await drawnWith(Calendar2.secondEdition);
+        final tierOf = <int, int>{
+          for (final t in siblings)
+            for (final s in t.standings)
+              s.nationId: NationsCup.tierOfGroupName(t.name),
+        };
+        final legs = !hasPlayoffs
+            ? const <Fixture>[]
+            : [
+                for (final r in [
+                  NationsCup.playoffLeg1,
+                  NationsCup.playoffLeg2,
+                ])
+                  ...await compRepo.fixturesByRound(
+                    careerId,
+                    r,
+                    kind: CompetitionKind.nationsLeague,
+                    confederation: conf,
+                  ),
+              ];
+        final drawn = NationsCup.tiesFromLegs(legs, (id) => tierOf[id]);
+        groupNcMarksFor = (now) {
+          final live = CrossGroup.withGroup([
+            for (final t in siblings) t.standings,
+          ], now);
+          return NationsCup.zoneStatus(
+            [for (final (i, t) in live.indexed) (name: names[i], standings: t)],
+            playoffs: hasPlayoffs,
+            drawn: drawn.isEmpty ? null : drawn,
+          );
+        };
+      }
     }
     // World Cup hosts' places come out of their own confederation's
     // allocation, so qualifying sends that many fewer through.
@@ -660,6 +715,8 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
     groupRelegateCount: groupRelegate,
     groupUndecided: groupUndecided,
     groupMarksFor: groupMarksFor,
+    groupNcMarks: groupNcMarksFor?.call(group!.standings),
+    groupNcMarksFor: groupNcMarksFor,
     friendlyCup: friendlyCup,
   );
 });

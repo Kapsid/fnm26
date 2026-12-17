@@ -2949,6 +2949,12 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                               liveMarks?.direct ?? hub.groupDirectNations,
                           undecided: liveMarks?.undecided ?? hub.groupUndecided,
                           zone: hub.groupZone,
+                          // The Nations Cup's one status, from the live
+                          // order: the cup's tables and play-off draw read
+                          // the same function.
+                          ncMarks:
+                              hub.groupNcMarksFor?.call(t.now) ??
+                              hub.groupNcMarks,
                         )
                       : null,
                 );

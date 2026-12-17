@@ -23721,4 +23721,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String galaStatCleanSheets(int count) {
     return '$count СМ';
   }
+
+  @override
+  String get ncZonePromoted => 'Повышение';
+
+  @override
+  String get ncZoneFinalsFour => 'Финал четырёх';
+
+  @override
+  String get ncZonePromotionPlayoff => 'Стыки за повышение';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'Стыки за сохранение';
+
+  @override
+  String get ncZoneRelegated => 'Понижение';
+
+  @override
+  String get ncZoneFaded => 'Бледно: ещё не решено';
+
+  @override
+  String get ncFourthsRanking => 'Рейтинг команд на 4-м месте';
 }

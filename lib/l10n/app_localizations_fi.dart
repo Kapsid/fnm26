@@ -23515,4 +23515,25 @@ class AppLocalizationsFi extends AppLocalizations {
   String galaStatCleanSheets(int count) {
     return '$count NP';
   }
+
+  @override
+  String get ncZonePromoted => 'Nousu';
+
+  @override
+  String get ncZoneFinalsFour => 'Finaaliturnaus';
+
+  @override
+  String get ncZonePromotionPlayoff => 'Nousukarsinta';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'Putoamiskarsinta';
+
+  @override
+  String get ncZoneRelegated => 'Putoaminen';
+
+  @override
+  String get ncZoneFaded => 'Haalea: ei vielä ratkaistu';
+
+  @override
+  String get ncFourthsRanking => 'Neljänsien sijoitus';
 }

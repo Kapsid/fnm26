@@ -23061,4 +23061,25 @@ class AppLocalizationsTh extends AppLocalizations {
   String galaStatCleanSheets(int count) {
     return '$count คลีนชีต';
   }
+
+  @override
+  String get ncZonePromoted => 'เลื่อนชั้น';
+
+  @override
+  String get ncZoneFinalsFour => 'รอบสี่ทีมสุดท้าย';
+
+  @override
+  String get ncZonePromotionPlayoff => 'เพลย์ออฟเลื่อนชั้น';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'เพลย์ออฟตกชั้น';
+
+  @override
+  String get ncZoneRelegated => 'ตกชั้น';
+
+  @override
+  String get ncZoneFaded => 'สีจาง: ยังไม่ตัดสิน';
+
+  @override
+  String get ncFourthsRanking => 'อันดับทีมที่ 4 ของกลุ่ม';
 }

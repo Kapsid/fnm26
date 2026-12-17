@@ -23423,4 +23423,25 @@ class AppLocalizationsNb extends AppLocalizations {
   String galaStatCleanSheets(int count) {
     return '$count HN';
   }
+
+  @override
+  String get ncZonePromoted => 'Opprykk';
+
+  @override
+  String get ncZoneFinalsFour => 'Finalespill';
+
+  @override
+  String get ncZonePromotionPlayoff => 'Opprykkskvalik';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'Nedrykkskvalik';
+
+  @override
+  String get ncZoneRelegated => 'Nedrykk';
+
+  @override
+  String get ncZoneFaded => 'Blek: ikke avgjort ennå';
+
+  @override
+  String get ncFourthsRanking => 'Rangering av firerne';
 }

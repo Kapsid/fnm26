@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "Speler bekijken",
   "galaStatCaps": "{count} INT",
   "galaStatGoals": "{count} G",
-  "galaStatCleanSheets": "{count} CS"
+  "galaStatCleanSheets": "{count} CS",
+  "ncZonePromoted": "Promotie",
+  "ncZoneFinalsFour": "Final Four",
+  "ncZonePromotionPlayoff": "Promotie-play-off",
+  "ncZoneRelegationPlayoff": "Degradatie-play-off",
+  "ncZoneRelegated": "Degradatie",
+  "ncZoneFaded": "Vervaagd: nog niet beslist",
+  "ncFourthsRanking": "Ranglijst van de nummers vier"
 }

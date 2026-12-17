@@ -73,8 +73,12 @@ void main() {
     },
   );
 
-  test('a short boundary plays only as many ties as the smaller side holds: '
-      'the worst thirds meet the best runners-up', () {
+  // Tester, 1.2.0 (Kazakhstan career): League C/D took two of League C's
+  // thirds while its fourth-placed sides sat idle. The real format: League
+  // C's fourth-placed sides ranked across the groups, the worst two down,
+  // the best two against League D's runners-up, every third staying.
+  test('League C over League D: the worst two fourths go down, the best two '
+      'meet the runners-up, the thirds stay', () {
     final tables = [
       for (var g = 0; g < 4; g++)
         group('C${g + 1}', ids(300 + g * 10), margin: g + 1),
@@ -82,13 +86,117 @@ void main() {
         group('D${g + 1}', ids(400 + g * 10), margin: g + 1),
     ];
     final ties = NationsCup.playoffTies(tables);
-    expect(ties, hasLength(2));
-    // The two worst thirds (C3, C4) against D's two runners-up, the better
-    // third against the worse runner-up.
+    // The better fourth (C1's, losing by one) against the worse runner-up.
     expect(ties, [
-      (tier: 2, upper: 322, lower: 401),
-      (tier: 2, upper: 332, lower: 411),
+      (tier: 2, upper: 303, lower: 401),
+      (tier: 2, upper: 313, lower: 411),
     ]);
+    expect(NationsCup.relegatedOf(tables), {323, 333});
+    // No third is in a play-off, nor relegated.
+    for (final third in [302, 312, 322, 332]) {
+      expect(ties.any((t) => t.upper == third), isFalse);
+    }
+    // The cross-group ranking of the fourths, best first.
+    expect([
+      for (final s in NationsCup.bottomRanking(tables, 2)) s.nationId,
+    ], [303, 313, 323, 333]);
+    expect(NationsCup.bottomRanking(tables, 3), isEmpty);
+
+    // The ladder: D's winners up, the worst two fourths down, the play-offs
+    // decide the rest; C stays sixteen, D eight.
+    final tiers = {
+      for (final t in tables)
+        for (final s in t.standings)
+          s.nationId: NationsCup.tierOfGroupName(t.name),
+    };
+    final next = NationsCup.promoteRelegate(
+      tiers: tiers,
+      groups: NationsCup.ladderGroupsOf(tables),
+      playoffs: [
+        (tier: 2, winner: 401, loser: 303),
+        (tier: 2, winner: 313, loser: 411),
+      ],
+    );
+    int size(int tier) => next.values.where((t) => t == tier).length;
+    expect(size(2), 16);
+    expect(size(3), 8);
+    expect(next[400], 2);
+    expect(next[410], 2);
+    expect(next[323], 3);
+    expect(next[333], 3);
+    expect(next[401], 2);
+    expect(next[303], 3);
+    expect(next[313], 2);
+    expect(next[411], 3);
+    for (final third in [302, 312, 322, 332]) {
+      expect(next[third], 2);
+    }
+
+    // The shared status agrees with the draw and the ladder.
+    final zones = NationsCup.zoneStatus(tables);
+    expect(zones[400]?.zone, NcZone.promoted);
+    expect(zones[323]?.zone, NcZone.relegated);
+    expect(zones[333]?.zone, NcZone.relegated);
+    expect(zones[303]?.zone, NcZone.relegationPlayoff);
+    expect(zones[313]?.zone, NcZone.relegationPlayoff);
+    expect(zones[401]?.zone, NcZone.promotionPlayoff);
+    expect(zones[411]?.zone, NcZone.promotionPlayoff);
+    expect(zones[322], isNull); // a third stays
+    expect(zones.values.every((m) => !m.provisional), isTrue);
+  });
+
+  test('the shared status is provisional while it can still change', () {
+    final c1 = group('C1', ids(300), margin: 1);
+    // C2 with a match left: its sides have played five, not six.
+    final c2 = group('C2', ids(310), margin: 2);
+    for (final s in c2.standings) {
+      if (s.nationId == 310 || s.nationId == 313) s.played -= 1;
+    }
+    final tables = [
+      c1,
+      c2,
+      group('C3', ids(320), margin: 3),
+      group('C4', ids(330), margin: 4),
+      group('D1', ids(400)),
+      group('D2', ids(410), margin: 2),
+    ];
+    final zones = NationsCup.zoneStatus(tables);
+    // C1's fourth hangs on the other groups' fourths: provisional, though
+    // C1 itself is over.
+    expect(zones[303]?.zone, NcZone.relegationPlayoff);
+    expect(zones[303]?.provisional, isTrue);
+    // C2's own sides: provisional.
+    expect(zones[313]?.provisional, isTrue);
+
+    // An even boundary hangs on each group alone: a finished group's
+    // marks are decided even while the other groups play on.
+    final even = [
+      group('A1', ids(100)),
+      (name: 'A2', standings: c2.standings),
+      group('B1', ids(200)),
+      group('B2', ids(210)),
+    ];
+    final ez = NationsCup.zoneStatus(even);
+    expect(ez[100], (zone: NcZone.promoted, provisional: false));
+    expect(ez[103], (zone: NcZone.relegated, provisional: false));
+    expect(ez[102], (zone: NcZone.relegationPlayoff, provisional: false));
+    expect(ez[201], (zone: NcZone.promotionPlayoff, provisional: false));
+    expect(ez[310]?.provisional, isTrue);
+
+    // Drawn ties win over the tables (an older save's draw), and an
+    // edition without play-offs marks none.
+    final drawn = NationsCup.zoneStatus(
+      tables,
+      drawn: const [(tier: 2, upper: 302, lower: 401)],
+    );
+    expect(drawn[302], (zone: NcZone.relegationPlayoff, provisional: false));
+    expect(drawn[303]?.zone, isNot(NcZone.relegationPlayoff));
+    expect(
+      NationsCup.zoneStatus(tables, playoffs: false).values.any(
+        (m) => m.zone == NcZone.relegationPlayoff,
+      ),
+      isFalse,
+    );
   });
 
   test('a single league, or groups too small, plays no play-offs', () {

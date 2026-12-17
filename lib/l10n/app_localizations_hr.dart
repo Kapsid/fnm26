@@ -23784,4 +23784,25 @@ class AppLocalizationsHr extends AppLocalizations {
   String galaStatCleanSheets(int count) {
     return '$count ČM';
   }
+
+  @override
+  String get ncZonePromoted => 'Promocija';
+
+  @override
+  String get ncZoneFinalsFour => 'Završni turnir';
+
+  @override
+  String get ncZonePromotionPlayoff => 'Doigravanje za ulazak';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'Doigravanje za ostanak';
+
+  @override
+  String get ncZoneRelegated => 'Ispadanje';
+
+  @override
+  String get ncZoneFaded => 'Izblijedjelo: još nije odlučeno';
+
+  @override
+  String get ncFourthsRanking => 'Poredak četvrtoplasiranih';
 }

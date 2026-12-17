@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "عرض اللاعب",
   "galaStatCaps": "{count} مباراة",
   "galaStatGoals": "{count} هدف",
-  "galaStatCleanSheets": "{count} ش.ن"
+  "galaStatCleanSheets": "{count} ش.ن",
+  "ncZonePromoted": "صعود",
+  "ncZoneFinalsFour": "المربع الذهبي",
+  "ncZonePromotionPlayoff": "ملحق الصعود",
+  "ncZoneRelegationPlayoff": "ملحق الهبوط",
+  "ncZoneRelegated": "هبوط",
+  "ncZoneFaded": "باهت: لم يُحسم بعد",
+  "ncFourthsRanking": "ترتيب أصحاب المركز الرابع"
 }

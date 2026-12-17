@@ -23341,4 +23341,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String galaStatCleanSheets(int count) {
     return '$count GY';
   }
+
+  @override
+  String get ncZonePromoted => 'Üst lige çıkar';
+
+  @override
+  String get ncZoneFinalsFour => 'Dörtlü final';
+
+  @override
+  String get ncZonePromotionPlayoff => 'Yükselme play-off\'u';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'Düşme play-off\'u';
+
+  @override
+  String get ncZoneRelegated => 'Küme düşer';
+
+  @override
+  String get ncZoneFaded => 'Soluk: henüz belli değil';
+
+  @override
+  String get ncFourthsRanking => 'Dördüncülerin sıralaması';
 }

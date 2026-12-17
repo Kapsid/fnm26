@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "Прикажи играча",
   "galaStatCaps": "{count} НАС",
   "galaStatGoals": "{count} Г",
-  "galaStatCleanSheets": "{count} ЧМ"
+  "galaStatCleanSheets": "{count} ЧМ",
+  "ncZonePromoted": "Unapređenje",
+  "ncZoneFinalsFour": "Fajnal for",
+  "ncZonePromotionPlayoff": "Baraž za ulazak",
+  "ncZoneRelegationPlayoff": "Baraž za opstanak",
+  "ncZoneRelegated": "Ispadanje",
+  "ncZoneFaded": "Bledo: još nije odlučeno",
+  "ncFourthsRanking": "Poredak četvrtoplasiranih"
 }

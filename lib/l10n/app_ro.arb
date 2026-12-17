@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "Vezi jucătorul",
   "galaStatCaps": "{count} SEL",
   "galaStatGoals": "{count} G",
-  "galaStatCleanSheets": "{count} MFG"
+  "galaStatCleanSheets": "{count} MFG",
+  "ncZonePromoted": "Promovată",
+  "ncZoneFinalsFour": "Turneul final",
+  "ncZonePromotionPlayoff": "Baraj de promovare",
+  "ncZoneRelegationPlayoff": "Baraj de menținere",
+  "ncZoneRelegated": "Retrogradată",
+  "ncZoneFaded": "Estompat: încă nedecis",
+  "ncFourthsRanking": "Clasamentul locurilor 4"
 }

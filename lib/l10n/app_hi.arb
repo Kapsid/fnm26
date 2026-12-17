@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "खिलाड़ी देखें",
   "galaStatCaps": "{count} मैच",
   "galaStatGoals": "{count} गोल",
-  "galaStatCleanSheets": "{count} CS"
+  "galaStatCleanSheets": "{count} CS",
+  "ncZonePromoted": "पदोन्नति",
+  "ncZoneFinalsFour": "फ़ाइनल फ़ोर",
+  "ncZonePromotionPlayoff": "पदोन्नति प्ले-ऑफ़",
+  "ncZoneRelegationPlayoff": "निष्कासन प्ले-ऑफ़",
+  "ncZoneRelegated": "निष्कासित",
+  "ncZoneFaded": "फीका: अभी तय नहीं",
+  "ncFourthsRanking": "चौथे स्थान की टीमों की रैंकिंग"
 }

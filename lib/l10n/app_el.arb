@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "Προβολή παίκτη",
   "galaStatCaps": "{count} ΣΥΜ",
   "galaStatGoals": "{count} Γ",
-  "galaStatCleanSheets": "{count} ΑΠ"
+  "galaStatCleanSheets": "{count} ΑΠ",
+  "ncZonePromoted": "Άνοδος",
+  "ncZoneFinalsFour": "Φάιναλ Φορ",
+  "ncZonePromotionPlayoff": "Μπαράζ ανόδου",
+  "ncZoneRelegationPlayoff": "Μπαράζ παραμονής",
+  "ncZoneRelegated": "Υποβιβασμός",
+  "ncZoneFaded": "Αχνό: δεν έχει κριθεί ακόμη",
+  "ncFourthsRanking": "Κατάταξη των τέταρτων"
 }

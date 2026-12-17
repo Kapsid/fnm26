@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "Näytä pelaaja",
   "galaStatCaps": "{count} O",
   "galaStatGoals": "{count} M",
-  "galaStatCleanSheets": "{count} NP"
+  "galaStatCleanSheets": "{count} NP",
+  "ncZonePromoted": "Nousu",
+  "ncZoneFinalsFour": "Finaaliturnaus",
+  "ncZonePromotionPlayoff": "Nousukarsinta",
+  "ncZoneRelegationPlayoff": "Putoamiskarsinta",
+  "ncZoneRelegated": "Putoaminen",
+  "ncZoneFaded": "Haalea: ei vielä ratkaistu",
+  "ncFourthsRanking": "Neljänsien sijoitus"
 }

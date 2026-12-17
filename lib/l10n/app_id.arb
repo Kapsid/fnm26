@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "Lihat pemain",
   "galaStatCaps": "{count} LAGA",
   "galaStatGoals": "{count} G",
-  "galaStatCleanSheets": "{count} CS"
+  "galaStatCleanSheets": "{count} CS",
+  "ncZonePromoted": "Promosi",
+  "ncZoneFinalsFour": "Final Four",
+  "ncZonePromotionPlayoff": "Play-off promosi",
+  "ncZoneRelegationPlayoff": "Play-off degradasi",
+  "ncZoneRelegated": "Degradasi",
+  "ncZoneFaded": "Pudar: belum pasti",
+  "ncFourthsRanking": "Peringkat tim posisi ke-4"
 }

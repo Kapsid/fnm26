@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "選手を見る",
   "galaStatCaps": "{count}試合",
   "galaStatGoals": "{count}得点",
-  "galaStatCleanSheets": "{count}完封"
+  "galaStatCleanSheets": "{count}完封",
+  "ncZonePromoted": "昇格",
+  "ncZoneFinalsFour": "ファイナル4",
+  "ncZonePromotionPlayoff": "昇格プレーオフ",
+  "ncZoneRelegationPlayoff": "降格プレーオフ",
+  "ncZoneRelegated": "降格",
+  "ncZoneFaded": "薄い表示: 未確定",
+  "ncFourthsRanking": "4位チームの順位"
 }

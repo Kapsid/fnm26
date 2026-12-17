@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "Visa spelare",
   "galaStatCaps": "{count} LS",
   "galaStatGoals": "{count} M",
-  "galaStatCleanSheets": "{count} HN"
+  "galaStatCleanSheets": "{count} HN",
+  "ncZonePromoted": "Uppflyttad",
+  "ncZoneFinalsFour": "Finalspel",
+  "ncZonePromotionPlayoff": "Kval uppåt",
+  "ncZoneRelegationPlayoff": "Kval nedåt",
+  "ncZoneRelegated": "Nedflyttad",
+  "ncZoneFaded": "Blekt: ännu inte avgjort",
+  "ncFourthsRanking": "Rangordning av fyrorna"
 }

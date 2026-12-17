@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "查看球员",
   "galaStatCaps": "{count}场",
   "galaStatGoals": "{count}球",
-  "galaStatCleanSheets": "{count}零封"
+  "galaStatCleanSheets": "{count}零封",
+  "ncZonePromoted": "升级",
+  "ncZoneFinalsFour": "四强总决赛",
+  "ncZonePromotionPlayoff": "升级附加赛",
+  "ncZoneRelegationPlayoff": "降级附加赛",
+  "ncZoneRelegated": "降级",
+  "ncZoneFaded": "淡色：尚未确定",
+  "ncFourthsRanking": "小组第四名排名"
 }

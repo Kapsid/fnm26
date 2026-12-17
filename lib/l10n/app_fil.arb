@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "Tingnan ang manlalaro",
   "galaStatCaps": "{count} CAPS",
   "galaStatGoals": "{count} G",
-  "galaStatCleanSheets": "{count} CS"
+  "galaStatCleanSheets": "{count} CS",
+  "ncZonePromoted": "Promoted",
+  "ncZoneFinalsFour": "Finals Four",
+  "ncZonePromotionPlayoff": "Play-off sa promosyon",
+  "ncZoneRelegationPlayoff": "Play-off sa relegasyon",
+  "ncZoneRelegated": "Relegated",
+  "ncZoneFaded": "Malabo: hindi pa tiyak",
+  "ncFourthsRanking": "Ranggo ng mga ika-4 na koponan"
 }

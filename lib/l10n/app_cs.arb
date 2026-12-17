@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "Zobrazit hráče",
   "galaStatCaps": "{count} ZÁP",
   "galaStatGoals": "{count} G",
-  "galaStatCleanSheets": "{count} ČK"
+  "galaStatCleanSheets": "{count} ČK",
+  "ncZonePromoted": "Postup",
+  "ncZoneFinalsFour": "Finálový turnaj",
+  "ncZonePromotionPlayoff": "Baráž o postup",
+  "ncZoneRelegationPlayoff": "Baráž o udržení",
+  "ncZoneRelegated": "Sestup",
+  "ncZoneFaded": "Vybledlé: ještě nerozhodnuto",
+  "ncFourthsRanking": "Pořadí týmů na 4. místě"
 }

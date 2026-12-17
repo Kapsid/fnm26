@@ -87,6 +87,10 @@ abstract final class AppColors {
   /// qualifying). A clear yellow, apart from the orange [warning] amber.
   static const playoff = Color(0xFFF2DC4A);
 
+  /// A Nations Cup promotion play-off place: a lighter green than
+  /// [positive] (promoted), so "up" and "may go up" read as one family.
+  static const promotionPlayoff = Color(0xFFC3E9A8);
+
   /// A host on a place held for it (Europe's EURO 2028 shape): in the
   /// finals without having qualified, so neither green nor yellow.
   static const hostPlace = Color(0xFF6FA8FF);

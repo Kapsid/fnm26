@@ -23779,4 +23779,25 @@ class AppLocalizationsUk extends AppLocalizations {
   String galaStatCleanSheets(int count) {
     return '$count СМ';
   }
+
+  @override
+  String get ncZonePromoted => 'Підвищення';
+
+  @override
+  String get ncZoneFinalsFour => 'Фінал чотирьох';
+
+  @override
+  String get ncZonePromotionPlayoff => 'Стикові за підвищення';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'Стикові за збереження';
+
+  @override
+  String get ncZoneRelegated => 'Пониження';
+
+  @override
+  String get ncZoneFaded => 'Бліде: ще не вирішено';
+
+  @override
+  String get ncFourthsRanking => 'Рейтинг команд на 4-му місці';
 }

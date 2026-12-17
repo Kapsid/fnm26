@@ -23376,4 +23376,25 @@ class AppLocalizationsHu extends AppLocalizations {
   String galaStatCleanSheets(int count) {
     return '$count KN';
   }
+
+  @override
+  String get ncZonePromoted => 'Feljut';
+
+  @override
+  String get ncZoneFinalsFour => 'Négyes döntő';
+
+  @override
+  String get ncZonePromotionPlayoff => 'Osztályozó a feljutásért';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'Osztályozó a bennmaradásért';
+
+  @override
+  String get ncZoneRelegated => 'Kiesik';
+
+  @override
+  String get ncZoneFaded => 'Halvány: még nem dőlt el';
+
+  @override
+  String get ncFourthsRanking => 'A negyedik helyezettek rangsora';
 }

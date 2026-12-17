@@ -24,6 +24,7 @@ import 'package:fnm/features/tournaments/best_thirds.dart';
 import 'package:fnm/features/tournaments/na_championship_route.dart';
 import 'package:fnm/features/tournaments/nations_cup_providers.dart';
 import 'package:fnm/features/tournaments/tournament_history.dart';
+import 'package:fnm/features/tournaments/nc_zone_marks.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
@@ -233,19 +234,23 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
       if (v.isMine) v.playerLeague,
     }.toList()..sort();
 
-    // Winners and bottom sides that a short boundary leaves where they are
-    // (League C's four bottom sides over League D's two groups: two drop).
-    final undecided = NationsCup.ladderUndecidedOf(v.groups);
-    // The sides in a promotion/relegation play-off place as things stand
-    // (once drawn, the drawn ties' sides): an edition drawn before the
-    // play-offs existed marks none.
-    final playoff = !v.hasPlayoffs
-        ? const <int>{}
-        : v.playoffLegs.isNotEmpty
-        ? {
-            for (final f in v.playoffLegs) ...[f.homeNationId, f.awayNationId],
-          }
-        : NationsCup.playoffZoneOf(v.groups);
+    // Where every side is headed as things stand: the ONE status the
+    // tables, the hub, the live table and the play-off draw all read
+    // ([NationsCup.zoneStatus]). Once drawn, the drawn ties' sides are the
+    // play-off ones (an older save's draw stands as drawn); an edition drawn
+    // before the play-offs existed marks none.
+    final tierOf = <int, int>{
+      for (final g in v.groups)
+        for (final s in g.standings)
+          s.nationId: NationsCup.tierOfGroupName(g.name),
+    };
+    final marks = NationsCup.zoneStatus(
+      v.groups,
+      playoffs: v.hasPlayoffs,
+      drawn: v.hasPlayoffs && v.playoffLegs.isNotEmpty
+          ? NationsCup.tiesFromLegs(v.playoffLegs, (id) => tierOf[id])
+          : null,
+    );
     return _LeagueTabs(
       capitals: grid,
       leagues: leagues,
@@ -269,10 +274,11 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
           name: name,
           code: code,
           isLowestLeague: NationsCup.tierOfGroupName(g.name) >= v.maxTier,
-          undecided: undecided,
-          playoff: playoff,
+          marks: marks,
           naRoute: v.naRoute,
         );
+        final tier = NationsCup.tierOfGroupName(shown.first.name);
+        final bottoms = NationsCup.bottomRanking(v.groups, tier);
         return ListView(
           padding: const EdgeInsets.all(AppSpacing.marginMobile),
           children: [
@@ -287,16 +293,6 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
               ),
             ),
             const SizedBox(height: AppSpacing.xs),
-            _LeagueLegend(
-              top: NationsCup.tierOfGroupName(shown.first.name) == 0,
-              lowest: NationsCup.tierOfGroupName(shown.first.name) >= v.maxTier,
-              uncertain: shown.any(
-                (g) => g.standings.any((s) => undecided.contains(s.nationId)),
-              ),
-              playoff: shown.any(
-                (g) => g.standings.any((s) => playoff.contains(s.nationId)),
-              ),
-            ),
             const SizedBox(height: AppSpacing.md),
             if (grid) ...[
               ColumnFlow(children: [for (final g in shown) card(g)]),
@@ -306,6 +302,27 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
                 card(g),
                 const SizedBox(height: AppSpacing.md),
               ],
+            // Under the tables, one line: what the colours mean.
+            NcZoneLegend(
+              topLeague: tier == 0,
+              marks: [
+                for (final g in shown)
+                  for (final s in g.standings) ?marks[s.nationId],
+              ],
+            ),
+            const SizedBox(height: AppSpacing.md),
+            // League C over League D: its bottom sides ranked across the
+            // groups, the worst down and the next into the play-offs.
+            if (bottoms.isNotEmpty) ...[
+              NcBottomRankingCard(
+                ranking: bottoms,
+                marks: marks,
+                code: code,
+                name: name,
+                playerNationId: v.playerNationId,
+              ),
+              const SizedBox(height: AppSpacing.md),
+            ],
             // Below the tables: the league's winners ranked against each
             // other, when fewer go up than there are groups (North
             // America's League B: five winners, four places).
@@ -632,15 +649,15 @@ class _GroupCard extends StatelessWidget {
     required this.name,
     required this.code,
     required this.isLowestLeague,
-    this.undecided = const {},
+    this.marks,
     this.ladder = const {},
-    this.playoff = const {},
     this.naRoute,
   });
 
-  /// The sides in a promotion/relegation play-off place (see
-  /// [NationsCup.playoffTies]): amber.
-  final Set<int> playoff;
+  /// A ladder league's marks ([NationsCup.zoneStatus]), drawn in the one
+  /// Nations Cup scheme ([NcZoneColors]); null for the African zones, which
+  /// mark their own way.
+  final Map<int, NcZoneMark>? marks;
 
   /// North America's: the rows marked for the next North American
   /// championship, at the end of the row (see [NaChampionshipLegend]).
@@ -658,9 +675,6 @@ class _GroupCard extends StatelessWidget {
 
   /// The lowest league has nowhere to fall, so its bottom side isn't relegated.
   final bool isLowestLeague;
-
-  /// Winners and bottom sides the ladder leaves in place: unmarked.
-  final Set<int> undecided;
 
   /// The African zones' runners-up through to the Round of 16 as things
   /// stand: green, like the ladder card under the tables.
@@ -704,16 +718,11 @@ class _GroupCard extends StatelessWidget {
       continentalSize: 0,
       isLowestLeague: isLowestLeague,
     );
-    final moves =
-        pos <= adv.direct || (adv.relegate > 0 && pos > total - adv.relegate);
-    final zone = moves && undecided.contains(s.nationId)
-        ? null
+    final ncMarks = marks;
+    final zone = ncMarks != null
+        ? NcZoneColors.bar(ncMarks[s.nationId])
         : pos <= adv.direct || ladder.contains(s.nationId)
         ? AppColors.positive
-        : adv.relegate > 0 && pos > total - adv.relegate
-        ? AppColors.error
-        : playoff.contains(s.nationId)
-        ? AppColors.warning
         : null;
     final gd = s.goalDifference;
     return Container(
@@ -937,68 +946,6 @@ class _FinalsCard extends StatelessWidget {
             ? [label, const SizedBox(width: AppSpacing.xs), flag]
             : [flag, const SizedBox(width: AppSpacing.xs), label],
       ),
-    );
-  }
-}
-
-/// The key over a league's groups: what the green and red stripes mean
-/// there. (Who the cup sends to a play-off path is shown with the
-/// tournament the path leads to, not here: see `_PlayoffCourseCard`.)
-class _LeagueLegend extends StatelessWidget {
-  const _LeagueLegend({
-    required this.top,
-    required this.lowest,
-    this.uncertain = false,
-    this.playoff = false,
-  });
-
-  /// Some side here is in a promotion/relegation play-off place.
-  final bool playoff;
-
-  /// League A: its winners go to the Finals Four, not up.
-  final bool top;
-
-  /// The lowest league: nobody goes down.
-  final bool lowest;
-
-  /// Some winner or bottom side here is amber: fewer places than groups.
-  final bool uncertain;
-
-  static const Key legendKey = Key('nationsCup.legend');
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    Widget stripe(Color c) => Container(width: 3, height: 14, color: c);
-    Widget line(Widget mark, String text) => Padding(
-      padding: const EdgeInsets.only(top: 2),
-      child: Row(
-        children: [
-          SizedBox(width: 22, child: Center(child: mark)),
-          const SizedBox(width: AppSpacing.xs),
-          Expanded(
-            child: Text(
-              text,
-              style: AppTypography.labelSmall.copyWith(
-                color: AppColors.onSurfaceVariant,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-    return Column(
-      key: legendKey,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        line(
-          stripe(AppColors.positive),
-          top ? l.ncLegendWinnerFinalsFour : l.ncLegendWinnerUp,
-        ),
-        if (!lowest) line(stripe(AppColors.error), l.ncLegendLastDown),
-        if (playoff) line(stripe(AppColors.warning), l.ncLegendPlayoff),
-        if (uncertain) line(stripe(Colors.transparent), l.ncLegendMayMove),
-      ],
     );
   }
 }

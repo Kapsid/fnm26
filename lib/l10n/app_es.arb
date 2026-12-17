@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "Ver jugador",
   "galaStatCaps": "{count} PJ",
   "galaStatGoals": "{count} G",
-  "galaStatCleanSheets": "{count} PI"
+  "galaStatCleanSheets": "{count} PI",
+  "ncZonePromoted": "Asciende",
+  "ncZoneFinalsFour": "Final Four",
+  "ncZonePromotionPlayoff": "Promoción de ascenso",
+  "ncZoneRelegationPlayoff": "Promoción de descenso",
+  "ncZoneRelegated": "Desciende",
+  "ncZoneFaded": "Atenuado: aún sin decidir",
+  "ncFourthsRanking": "Clasificación de los cuartos"
 }

@@ -26,6 +26,7 @@ import 'package:fnm/domain/services/competition/friendly_cup_format.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/group_advancement.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
+import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/domain/services/competition/wc_playoffs.dart';
@@ -36,6 +37,7 @@ import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/tournaments/best_thirds.dart';
 import 'package:fnm/features/tournaments/continental_detail_providers.dart';
 import 'package:fnm/features/tournaments/wc_host_berths.dart';
+import 'package:fnm/features/tournaments/nc_zone_marks.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
@@ -76,7 +78,13 @@ Color? roundZoneColor({
   required Set<int> playoffNations,
   required bool relegated,
   required bool undecided,
-}) => undecided
+
+  /// A Nations Cup ladder table: the side's mark in the cup's one scheme
+  /// ([NationsCup.zoneStatus]) replaces every rule above.
+  Map<int, NcZoneMark>? ncMarks,
+}) => ncMarks != null
+    ? NcZoneColors.bar(ncMarks[nationId])
+    : undecided
     ? null
     : pos <= directCount || directNations.contains(nationId)
     ? AppColors.positive
@@ -112,12 +120,41 @@ Set<int> roundGuests(RoundResultsView view) {
   );
 }
 
+/// A Nations Cup ladder round's marks: the one shared status
+/// ([NationsCup.zoneStatus]) over the round's tables, as the cup's screen,
+/// the hub and the live table read it. Null for any other round.
+Map<int, NcZoneMark>? roundNcMarks(RoundResultsView view) {
+  final results = view.results;
+  final zone = view.zone;
+  if (results == null ||
+      zone == null ||
+      results.kind != CompetitionKind.nationsLeague ||
+      NationsCups.forConfederation(zone.confederation)?.format !=
+          NationsCupFormat.ladder) {
+    return null;
+  }
+  return NationsCup.zoneStatus([
+    for (final g in results.groups) (name: g.name, standings: g.standings),
+  ]);
+}
+
 /// The key over a round's group tables: a line for each colour they show.
 Widget roundZoneLegend(AppLocalizations l, RoundResultsView view) {
   final results = view.results;
   final zone = view.zone;
   if (results == null || zone == null || results.groups.isEmpty) {
     return const SizedBox.shrink();
+  }
+  if (roundNcMarks(view) case final m?) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      child: NcZoneLegend(
+        topLeague: results.groups.every(
+          (g) => NationsCup.tierOfGroupName(g.name) == 0,
+        ),
+        marks: m.values,
+      ),
+    );
   }
   final undecided = roundUndecided(results);
   final painted = <Color>{};
@@ -745,6 +782,7 @@ class RoundResultsScreen extends ConsumerWidget {
                         ? 0
                         : view.relegateCount,
                     undecided: roundUndecided(results),
+                    ncMarks: roundNcMarks(view),
                     guestIds: roundGuests(view),
                     code: code,
                     name: name,
@@ -782,12 +820,16 @@ class _GroupBlock extends StatelessWidget {
     required this.name,
     required this.careerId,
     this.undecided = const {},
+    this.ncMarks,
     this.directNations = const {},
     this.guestIds = const {},
   });
 
   final int careerId;
   final RoundResultGroup group;
+
+  /// See [roundNcMarks].
+  final Map<int, NcZoneMark>? ncMarks;
 
   /// The invited guests (see [roundGuests]).
   final Set<int> guestIds;
@@ -846,6 +888,7 @@ class _GroupBlock extends StatelessWidget {
                     relegateCount > 0 &&
                     i + 1 > group.standings.length - relegateCount,
                 undecided: undecided.contains(group.standings[i].nationId),
+                ncMarks: ncMarks,
                 guest: guestIds.contains(group.standings[i].nationId),
                 name: name,
                 code: code,
@@ -991,12 +1034,16 @@ class _StandingRow extends StatelessWidget {
     required this.code,
     required this.careerId,
     this.undecided = false,
+    this.ncMarks,
     this.directNations = const {},
     this.guest = false,
   });
 
   final int careerId;
   final int pos;
+
+  /// See [roundNcMarks].
+  final Map<int, NcZoneMark>? ncMarks;
 
   /// An invited guest (see [roundGuests]): tagged after its name.
   final bool guest;
@@ -1027,6 +1074,7 @@ class _StandingRow extends StatelessWidget {
       playoffNations: playoffNations,
       relegated: relegated,
       undecided: undecided,
+      ncMarks: ncMarks,
     );
     return Container(
       decoration: BoxDecoration(

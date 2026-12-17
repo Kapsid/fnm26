@@ -23559,4 +23559,25 @@ class AppLocalizationsEl extends AppLocalizations {
   String galaStatCleanSheets(int count) {
     return '$count ΑΠ';
   }
+
+  @override
+  String get ncZonePromoted => 'Άνοδος';
+
+  @override
+  String get ncZoneFinalsFour => 'Φάιναλ Φορ';
+
+  @override
+  String get ncZonePromotionPlayoff => 'Μπαράζ ανόδου';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'Μπαράζ παραμονής';
+
+  @override
+  String get ncZoneRelegated => 'Υποβιβασμός';
+
+  @override
+  String get ncZoneFaded => 'Αχνό: δεν έχει κριθεί ακόμη';
+
+  @override
+  String get ncFourthsRanking => 'Κατάταξη των τέταρτων';
 }

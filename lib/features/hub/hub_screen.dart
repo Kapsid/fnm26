@@ -57,6 +57,8 @@ import 'package:fnm/features/tournaments/friendly_cups_section.dart'
 import 'package:fnm/features/tournaments/group_standing_row.dart';
 import 'package:fnm/features/tournaments/wc_host_theme.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
+import 'package:fnm/domain/services/competition/nations_cup.dart';
+import 'package:fnm/features/tournaments/nc_zone_marks.dart';
 import 'package:fnm/features/y/y_providers.dart';
 import 'package:fnm/features/y/y_screen.dart' show yPostBody;
 import 'package:fnm/l10n/app_localizations.dart';
@@ -480,6 +482,7 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                         directNations: hub.groupDirectNations,
                         relegateCount: hub.groupRelegateCount,
                         undecided: hub.groupUndecided,
+                        ncMarks: hub.groupNcMarks,
                         guestIds: hub.groupGuests,
                         code: code,
                         name: name,
@@ -1092,10 +1095,15 @@ class _GroupTable extends StatelessWidget {
     required this.name,
     this.relegateCount = 0,
     this.undecided = const {},
+    this.ncMarks,
     this.guestIds = const {},
     this.onTap,
     this.framed = true,
   });
+
+  /// A Nations Cup ladder group's marks ([NationsCup.zoneStatus]): drawn in
+  /// the cup's one scheme ([NcZoneColors]) in place of the counts above.
+  final Map<int, NcZoneMark>? ncMarks;
 
   final int careerId;
   final GroupTable group;
@@ -1171,7 +1179,13 @@ class _GroupTable extends StatelessWidget {
         const Divider(),
         for (var i = 0; i < group.standings.length; i++)
           _standingRow(i + 1, group.standings[i]),
-        if (zone case final z?) ...[
+        if (ncMarks case final m?) ...[
+          const SizedBox(height: AppSpacing.sm),
+          NcZoneLegend(
+            topLeague: NationsCup.tierOfGroupName(group.name) == 0,
+            marks: [for (final s in group.standings) ?m[s.nationId]],
+          ),
+        ] else if (zone case final z?) ...[
           const SizedBox(height: AppSpacing.sm),
           ZoneLegend(
             lines: [
@@ -1199,6 +1213,7 @@ class _GroupTable extends StatelessWidget {
   }
 
   Color? _zoneColor(int pos, GroupStanding s) {
+    if (ncMarks case final m?) return NcZoneColors.bar(m[s.nationId]);
     // Greens the sides through as things stand (outright, or on a
     // cross-group ladder), yellows the play-off sides and reds the
     // relegation places, using the same format the tournament detail

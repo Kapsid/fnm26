@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "Vis spiller",
   "galaStatCaps": "{count} KMP",
   "galaStatGoals": "{count} M",
-  "galaStatCleanSheets": "{count} HN"
+  "galaStatCleanSheets": "{count} HN",
+  "ncZonePromoted": "Opprykk",
+  "ncZoneFinalsFour": "Finalespill",
+  "ncZonePromotionPlayoff": "Opprykkskvalik",
+  "ncZoneRelegationPlayoff": "Nedrykkskvalik",
+  "ncZoneRelegated": "Nedrykk",
+  "ncZoneFaded": "Blek: ikke avgjort ennå",
+  "ncFourthsRanking": "Rangering av firerne"
 }

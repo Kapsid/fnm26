@@ -22609,4 +22609,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String galaStatCleanSheets(int count) {
     return '$count零封';
   }
+
+  @override
+  String get ncZonePromoted => '升级';
+
+  @override
+  String get ncZoneFinalsFour => '四强总决赛';
+
+  @override
+  String get ncZonePromotionPlayoff => '升级附加赛';
+
+  @override
+  String get ncZoneRelegationPlayoff => '降级附加赛';
+
+  @override
+  String get ncZoneRelegated => '降级';
+
+  @override
+  String get ncZoneFaded => '淡色：尚未确定';
+
+  @override
+  String get ncFourthsRanking => '小组第四名排名';
 }

@@ -23412,4 +23412,25 @@ class AppLocalizationsFa extends AppLocalizations {
   String galaStatCleanSheets(int count) {
     return '$count کلین‌شیت';
   }
+
+  @override
+  String get ncZonePromoted => 'صعود';
+
+  @override
+  String get ncZoneFinalsFour => 'چهار تیم نهایی';
+
+  @override
+  String get ncZonePromotionPlayoff => 'پلی‌آف صعود';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'پلی‌آف سقوط';
+
+  @override
+  String get ncZoneRelegated => 'سقوط';
+
+  @override
+  String get ncZoneFaded => 'کم‌رنگ: هنوز قطعی نیست';
+
+  @override
+  String get ncFourthsRanking => 'رده‌بندی تیم‌های چهارم';
 }

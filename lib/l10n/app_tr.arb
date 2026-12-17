@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "Oyuncuyu gör",
   "galaStatCaps": "{count} MAÇ",
   "galaStatGoals": "{count} G",
-  "galaStatCleanSheets": "{count} GY"
+  "galaStatCleanSheets": "{count} GY",
+  "ncZonePromoted": "Üst lige çıkar",
+  "ncZoneFinalsFour": "Dörtlü final",
+  "ncZonePromotionPlayoff": "Yükselme play-off'u",
+  "ncZoneRelegationPlayoff": "Düşme play-off'u",
+  "ncZoneRelegated": "Küme düşer",
+  "ncZoneFaded": "Soluk: henüz belli değil",
+  "ncFourthsRanking": "Dördüncülerin sıralaması"
 }

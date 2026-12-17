@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "Открыть игрока",
   "galaStatCaps": "{count} М",
   "galaStatGoals": "{count} Г",
-  "galaStatCleanSheets": "{count} СМ"
+  "galaStatCleanSheets": "{count} СМ",
+  "ncZonePromoted": "Повышение",
+  "ncZoneFinalsFour": "Финал четырёх",
+  "ncZonePromotionPlayoff": "Стыки за повышение",
+  "ncZoneRelegationPlayoff": "Стыки за сохранение",
+  "ncZoneRelegated": "Понижение",
+  "ncZoneFaded": "Бледно: ещё не решено",
+  "ncFourthsRanking": "Рейтинг команд на 4-м месте"
 }

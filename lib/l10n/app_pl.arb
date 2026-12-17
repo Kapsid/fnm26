@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "Zobacz zawodnika",
   "galaStatCaps": "{count} MECZ.",
   "galaStatGoals": "{count} G",
-  "galaStatCleanSheets": "{count} CK"
+  "galaStatCleanSheets": "{count} CK",
+  "ncZonePromoted": "Awans",
+  "ncZoneFinalsFour": "Turniej finałowy",
+  "ncZonePromotionPlayoff": "Baraż o awans",
+  "ncZoneRelegationPlayoff": "Baraż o utrzymanie",
+  "ncZoneRelegated": "Spadek",
+  "ncZoneFaded": "Wyblakłe: jeszcze nierozstrzygnięte",
+  "ncFourthsRanking": "Ranking drużyn z 4. miejsc"
 }

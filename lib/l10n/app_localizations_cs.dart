@@ -23821,4 +23821,25 @@ class AppLocalizationsCs extends AppLocalizations {
   String galaStatCleanSheets(int count) {
     return '$count ČK';
   }
+
+  @override
+  String get ncZonePromoted => 'Postup';
+
+  @override
+  String get ncZoneFinalsFour => 'Finálový turnaj';
+
+  @override
+  String get ncZonePromotionPlayoff => 'Baráž o postup';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'Baráž o udržení';
+
+  @override
+  String get ncZoneRelegated => 'Sestup';
+
+  @override
+  String get ncZoneFaded => 'Vybledlé: ještě nerozhodnuto';
+
+  @override
+  String get ncFourthsRanking => 'Pořadí týmů na 4. místě';
 }

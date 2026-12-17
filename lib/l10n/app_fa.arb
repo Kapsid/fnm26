@@ -5921,5 +5921,12 @@
   "youthViewPlayer": "مشاهده بازیکن",
   "galaStatCaps": "{count} بازی",
   "galaStatGoals": "{count} گل",
-  "galaStatCleanSheets": "{count} کلین‌شیت"
+  "galaStatCleanSheets": "{count} کلین‌شیت",
+  "ncZonePromoted": "صعود",
+  "ncZoneFinalsFour": "چهار تیم نهایی",
+  "ncZonePromotionPlayoff": "پلی‌آف صعود",
+  "ncZoneRelegationPlayoff": "پلی‌آف سقوط",
+  "ncZoneRelegated": "سقوط",
+  "ncZoneFaded": "کم‌رنگ: هنوز قطعی نیست",
+  "ncFourthsRanking": "رده‌بندی تیم‌های چهارم"
 }
