@@ -37,9 +37,13 @@ abstract final class YouthPools {
   /// keepers (`YouthSquadSelection.pick`'s reserve): a year under [minAge].
   static const int reserveMinAge = minAge - 2;
 
-  /// The most players [level]'s pool holds.
+  /// The most players [level]'s pool holds. The U-19 holds 30 (owner,
+  /// 2026-12-17; docs/superpowers/youth-releases/report.md): at 23 it lost
+  /// about half of every intake each year, so too few boys reached the U-21,
+  /// which then ran short of keepers and defenders.
   static int maxPool(TeamLevel level) => switch (level) {
-    TeamLevel.u19 || TeamLevel.u21 => 23,
+    TeamLevel.u19 => 30,
+    TeamLevel.u21 => 23,
     TeamLevel.senior => throw ArgumentError.value(level, 'level'),
   };
 

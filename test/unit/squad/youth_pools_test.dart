@@ -41,9 +41,10 @@ void main() {
   });
 
   test('maxima and how far over', () {
-    expect(YouthPools.maxPool(TeamLevel.u19), 23);
+    // The U-19 holds 30 since 2026-12-17 (youth-releases report).
+    expect(YouthPools.maxPool(TeamLevel.u19), 30);
     expect(YouthPools.maxPool(TeamLevel.u21), 23);
-    final pool = [for (var i = 0; i < 28; i++) p(i, 16)];
+    final pool = [for (var i = 0; i < 35; i++) p(i, 16)];
     final s = YouthPools.split(pool, 0);
     expect(YouthPools.overBy(TeamLevel.u19, s), 5);
     expect(YouthPools.overBy(TeamLevel.u21, s), 0);
