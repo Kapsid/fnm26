@@ -200,7 +200,11 @@ void main() {
         }
       }
       expect(near / names, greaterThan(0.6));
-      expect(aboveBest / 400, lessThan(0.08), reason: 'a few % a report');
+      expect(
+        aboveBest / 400,
+        lessThan(0.10),
+        reason: 'a few % a report (2% to 7% since 2026-12-17)',
+      );
     });
 
     test('no man above the best after a naturalisation or a star report', () {
@@ -229,7 +233,7 @@ void main() {
         lessThan(NaturalizationScout.strongChance(0.5)),
       );
       expect(NaturalizationScout.strongChance(1, homeRank: 210), lessThan(1));
-      expect(NaturalizationScout.starChance(1), lessThanOrEqualTo(0.05));
+      expect(NaturalizationScout.starChance(1), lessThanOrEqualTo(0.07));
       int strong(int accepted) => [
         for (var s = 0; s < 400; s++)
           ...report(s, accepted: accepted).where((p) => p.overall >= xi + 4),

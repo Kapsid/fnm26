@@ -256,13 +256,13 @@ abstract final class NaturalizationScout {
   static const int strongMin = 4;
 
   /// ...up to this far, and never above the squad's best player.
-  static const int strongMax = 6;
+  static const int strongMax = 7;
 
   /// The rare name above the squad's best: at most this far above him.
-  static const int starMargin = 2;
+  static const int starMargin = 3;
 
   /// The chance a report holds one clearly better name: 15% with nothing
-  /// spent, up to 50% with the full office, times [catchUp], halved for each
+  /// spent, up to 60% with the full office, times [catchUp], halved for each
   /// man naturalised this cycle and in the year-4 report.
   static double strongChance(
     double score, {
@@ -270,14 +270,14 @@ abstract final class NaturalizationScout {
     int acceptedThisCycle = 0,
     bool extraWindow = false,
   }) =>
-      (0.15 + 0.35 * score) *
+      (0.20 + 0.40 * score) *
       (1 + 0.5 * catchUp(homeRank)) *
       pow(0.5, acceptedThisCycle) *
       (extraWindow ? 0.5 : 1);
 
-  /// The chance a report holds one man above the squad's best: 1% to 5%,
+  /// The chance a report holds one man above the squad's best: 2% to 7%,
   /// never after a naturalisation this cycle, never in two reports running.
-  static double starChance(double score) => 0.01 + 0.04 * score;
+  static double starChance(double score) => 0.02 + 0.05 * score;
 
   /// 0 for a side in the top 80, up to 1 at place 180 and below: how much
   /// catching up a small nation is helped with (a likelier clearly better
@@ -286,7 +286,11 @@ abstract final class NaturalizationScout {
       homeRank == null ? 0 : ((homeRank - 80) / 100).clamp(0.0, 1.0);
 
   /// How far up a full [catchUp] moves the ordinary name's band.
-  static const double catchUpLift = 1.5;
+  static const double catchUpLift = 2.5;
+
+  /// How far up every ordinary name's band sits (owner, 2026-12-17: "a
+  /// little better, but no overshoot").
+  static const double levelShift = 1.0;
 
   /// One more name in the year-2 report for a side at least half way down
   /// the [catchUp] scale.
@@ -319,7 +323,7 @@ abstract final class NaturalizationScout {
     if (own.isEmpty) return const [];
     final xi = xiLevel(own);
     final best = own.map((p) => p.overall).reduce(max);
-    final lift = catchUpLift * catchUp(homeRank);
+    final lift = levelShift + catchUpLift * catchUp(homeRank);
     final draws = qualityDraws(score);
     final left = [...pool];
     final need = needs(own);

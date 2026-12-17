@@ -190,3 +190,17 @@ Possible follow-ups, not done here:
   are the knobs. Example: a 2-3 XI-point gain at max for the minnows.
 - The scout's message does not yet tell the ancestry or residency story.
   No UI was changed.
+
+## Owner nudge, 2026-12-17: "a little better, but no overshoot"
+
+Changed: ordinary band +1 for every nation (levelShift), catch-up lift 1.5 -> 2.5, clearly better name up to XI+7 (was +6), its chance (0.20 + 0.40 x score) (was 0.15 + 0.35), the rare name above the best up to +3 (was +2) at 2-7% a report (was 1-5%). Still never two above-best reports running, clearly better names never above the best player.
+
+Cycle 1, 50 seeds, after the nudge:
+
+| nation / office | names | >= XI+4 / cycle | > best (share) | XI gain from naturalisation |
+|---|---|---|---|---|
+| Kazakhstan low / mid / max | 0.94 / 2.36 / 3.40 | 0.50 / 0.94 / 1.04 | 2% / 3% / 1% | 0.65 / 1.29 / 1.72 |
+| Malta low / mid / max | 1.70 / 3.28 / 4.36 | 0.02 / 0.02 / 0.06 | 1% / 1% / 1% | 0.70 / 1.31 / 1.59 |
+| San Marino low / mid / max | 1.66 / 3.16 / 4.14 | 0.02 / 0.08 / 0.10 | 1% / 1% / 1% | 0.77 / 1.28 / 1.55 |
+
+Above-best reports twice running: 0 of 50 everywhere. France unchanged (nobody above its XI).
