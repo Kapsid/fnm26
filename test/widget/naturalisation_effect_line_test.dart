@@ -85,7 +85,8 @@ void main() {
       tester,
       overrides: [stadiums2EnabledProvider.overrideWithValue(false)],
     );
-    // €30M kept up going into the next cycle: level 3, +7 points.
+    // €30M kept up going into the next cycle, on top of the starting
+    // building and on the 1.2.1 progressive levels: +14 points.
     await tester.runAsync(() async {
       final repo = save.container.read(careerRepositoryProvider);
       await repo.setInvestment(save.careerId, save.career.cyclePointer, (
@@ -119,7 +120,7 @@ void main() {
     expect(
       find.descendant(
         of: find.byKey(BuildingDetail.buildingPartKey),
-        matching: find.text(enL.deptEffectPercent(7)),
+        matching: find.text(enL.deptEffectPercent(14)),
       ),
       findsOneWidget,
     );
