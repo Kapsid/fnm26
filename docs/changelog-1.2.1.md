@@ -1,0 +1,48 @@
+# Changelog 1.2.1 (55): vše od 1.2.0
+
+Úplný seznam změn pro testování. Supporter Studio a balíčky jsou v kódu,
+ale vypnuté (`kSupporterStudio = false`); přijdou v další verzi.
+
+## Opravy chyb
+
+- **Pád U-21 („Null check operator used on a null value")** na hubu U-21 a v sestavě, když byl kluk z U-19 prioritním hráčem U-21.
+- **Trenéři mládeže pouštěli nejlepší hráče:** hodnotili podle růstového násobku, takže hotoví reprezentanti vypadali jako nejslabší. Teď půl současná úroveň, půl očekávaný vrchol.
+- **Mládežnickým týmům chyběly pozice** (třeba žádný brankář): každý pool má vždy aspoň 2 brankáře, 4 obránce, 4 záložníky a 2 útočníky; opraví i staré savy při načtení.
+- **Mladý hráč v A-týmu nerostl a chyběl v přehledu vývoje:** povolaný kluk teď dostává rozvoj za zápasy svého mládežnického týmu a v ročním přehledu je vždy v jedné záložce; karta Růst mládeže ukazuje minulé roky správně.
+- **Mládež hrála mimo pozice:** zápas mládeže teď hraje přesně sestavu a pozice z taktiky; za chybějícího hráče přijde nejlepší na tu pozici.
+- **Zpráva o vyřazení až v dalším cyklu:** vyřazení se hlásí po každém kroku (i rychlé simulaci) a nikdy po konci cyklu.
+- **Pořadatelé MS prozrazení před losem** (v kalendáři): ukážou se až po ceremonii.
+- **Druhý ročník africké kvalifikace bez živého losu:** teď má ceremonii jako první.
+- **Mapa stadionů nešla přiblížit:** zoom dvěma prsty funguje všude.
+
+## Nové
+
+- **Nations Gala 31. 12.:** jedna velká událost na konci roku: nejlepší hráč každého kontinentu, mladý hráč roku, Tým roku (4-3-3) a hráč roku. Lze přeskočit kategorii, celou ceremonii, nebo jít rovnou na výsledky; výsledky každého roku zůstávají v historii.
+- **Naturalizace se skautem:** místo náhodných nabídek skaut v 1. roce cyklu (ve 3. při větších investicích nebo lepší budově) ukáže hráče k oslovení. Odmítnutí max 20 % (podle síly země hráče), hráče lze sledovat; když mezitím nastoupí za svou zemi, zmizí. Skaut hledá podle potřeb týmu (nejvýš jeden brankář), malé země preferují 22 až 27 let.
+- **Baráž v Poháru národů:** 3. z vyšší ligy proti 2. z nižší, dvojzápas 20. a 23. března; zóna baráže v tabulkách, dvojice na obrazovce poháru, zprávy.
+- **Nový kádr:** skupiny podle řad, pevná lišta s hledáním, filtrem a řazením na jedno klepnutí, souhrn s počtem zraněných a vyloučených; návrhář dresů v menu.
+- **Trenér mládeže jen navrhuje,** koho pustit: hub se zastaví, návrh je předvybraný, lze ho potvrdit jedním klepnutím nebo vyměnit hráče. Nikdy nenavrhne 14 nejlepších ani 4 největší talenty; náhradníci se do limitu nepočítají.
+- **U-19 pool až 30 hráčů** (U-21 dál 23): méně propouštění, víc hráčů postupuje do U-21.
+- **Pokrok:** sekce Pokrok v hodnocení cyklu (průměr kádru, žebříček, odchovanci, naturalizovaní, budovy), graf průměru a žebříčku po letech (Svaz), na žebříčku kolik bodů chybí na další místo.
+- **Co budovy dávají:** u každé budovy na mapě kampusu a v rozpočtu (např. „Zranění −12 %"), v budově mládeže očekávaná úroveň dorostu.
+- **Odkaz na X** (@FNMfootball) v Nastavení.
+
+## Balanc (malé země)
+
+- **Dorost roste se silou týmu:** laťka dorostu slabých zemí zvednutá a pomalu sleduje současný A-tým (nejvýš +3 za cyklus).
+- **Investice do mládeže víc znát u malých rozpočtů** (odmocninová křivka), vyšší strop bonusu pro země pod 100. místem, budova mládeže +2 % za úroveň.
+- **Minuty rozvíjejí mladé** (do 23 let) i u slabších hráčů.
+- **Dlouhodobé investice:** 33 % efektu oddělení dává budova (dřív 18 %), 67 % investice v cyklu.
+- **Levnější první úrovně budov** (efekt se nemění, jen je vidět postup).
+- **Nové kariéry:** startovní budovy podle síly země (top 10 úroveň 4) a superstar v každém savu jiný.
+- **Silné země a vlastní databáze beze změny;** ve starých savech se existující hráči nemění, nová pravidla platí pro dorost od aktualizace.
+
+## 2D zápas
+
+- Přihrávky z křídla už tolik nekončí u soupeře: změna držení míče je častěji vidět jako souboj.
+- Hráč s volným prostorem před sebou nepřihrává dozadu, pokračuje dopředu.
+
+## Před vydáním
+
+- Přegenerovat goldeny na Macu (kádr, kampus, rozpočet, hodnocení cyklu, žebříček a další).
+- Store popisy 1.2.1.
