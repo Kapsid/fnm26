@@ -927,6 +927,59 @@ class YouthSeasonService {
           ),
       },
     );
+    // The boys of this side's age whom the SENIOR side has called up (and
+    // so claimed away from it, see `youthSquadsProvider`) keep growing as
+    // if they had played: an ordinary appearance's credit, at par, banked
+    // with the rest at the December step. Without it a sixteen-year-old
+    // the manager blooded stopped developing the day he was called up —
+    // no youth football, and senior game time only if he started, banked
+    // only once a qualifying campaign was over — and then shot up years
+    // later (tester, San Marino: "57, 57, then 64, 72"). Not an appearance:
+    // he did not play the match.
+    final calledUp = await _calledUpYouth(career, r.teamId);
+    if (calledUp.isEmpty) return;
+    await _repo.addDevCredits(
+      career.id,
+      fixtureId: f.id,
+      teamId: r.teamId,
+      agingYear: YouthDevelopment.agingYearOf(f.date),
+      appearance: false,
+      lines: {
+        for (final id in calledUp)
+          if (!r.lineup.contains(id))
+            id: (
+              rating: null,
+              credit: YouthDevelopment.creditFor(
+                multiplier: multiplier * focusOf(id),
+              ),
+            ),
+      },
+    );
+  }
+
+  /// The boys of youth side [teamId]'s own pool (the U-19 pool for the
+  /// U-19, the U-21 pool for the U-21, so nobody is credited twice) who are
+  /// in the senior squad. Empty when either cannot be read.
+  Future<Set<int>> _calledUpYouth(Career career, int teamId) async {
+    try {
+      final senior = await _senior(career);
+      if (senior == null || senior.squad.isEmpty) return const {};
+      final batch = _batch;
+      final pools = batch != null
+          ? batch.pools
+          : await _read(youthPoolsProvider(career.id).future);
+      if (pools == null) return const {};
+      final own = TeamId.levelOf(teamId) == TeamLevel.u21
+          ? pools.split.u21
+          : pools.split.u19;
+      return {
+        for (final p in own)
+          if (senior.squad.contains(p.id)) p.id,
+      };
+    } on Object catch (e, st) {
+      AppLog.error('youth call-ups', e, st);
+      return const {};
+    }
   }
 
   /// The academy's training focus as a development multiplier per player

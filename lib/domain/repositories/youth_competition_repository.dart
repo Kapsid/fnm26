@@ -107,13 +107,16 @@ abstract interface class YouthCompetitionRepository {
   /// Adds what youth fixture [fixtureId] earned [teamId]'s players toward
   /// their development (stage 3) in [agingYear]: an appearance each, his
   /// match rating (null when unrated) and the credit
-  /// (`YouthDevelopment.creditFor`, hundredths).
+  /// (`YouthDevelopment.creditFor`, hundredths). With [appearance] false
+  /// the credit is banked without counting an appearance (a boy the senior
+  /// side has called up, who grows with his side without playing for it).
   Future<void> addDevCredits(
     int careerId, {
     required int fixtureId,
     required int teamId,
     required int agingYear,
     required Map<int, ({double? rating, int credit})> lines,
+    bool appearance = true,
   });
 
   /// [playerId]'s development credits, by side and aging year, oldest
