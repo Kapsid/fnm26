@@ -70,7 +70,8 @@ void main() {
     // the same played count (2800 against 2787 fixtures played).
     // Re-pinned again on 2026-12-17 for the later 1.2.1 work: the U-19
     // pool of 30, game-time credit for called-up youth, the scout's years 2
-    // and 4, and the growing fan base move results by design.
+    // and 4, the growing fan base, the Nations Cup C/D play-off rule and
+    // the naturalisation retune move results by design.
     // Re-pinned again on 2026-12-17 for the play-offs' boundary rule
     // (tester, 1.2.0): where the league below has fewer groups, the higher
     // league's bottom sides ranked across its groups go down or play off,

@@ -321,7 +321,14 @@ Future<_Run> seniorCycleFingerprint({
                   .honours(career.id))
               .length,
       reports: youth.where((f) => f.report != null).length,
-      youthMessages: keys.where((k) => k.startsWith('youthReport:')).length,
+      // Coach reports go through fileYouthMessage since 1.2.1
+      // ('youth:report:'); 'youthReport:' was the key before it.
+      youthMessages: keys
+          .where(
+            (k) =>
+                k.startsWith('youthReport:') || k.startsWith('youth:report:'),
+          )
+          .length,
       youthInjuries: youth.where((f) {
         final r = f.report;
         return r != null && YouthMatchReport.fromJson(r).injuries.isNotEmpty;

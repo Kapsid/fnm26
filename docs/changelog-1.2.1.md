@@ -15,10 +15,16 @@ ale vypnuté (`kSupporterStudio = false`); přijdou v další verzi.
 - **Druhý ročník africké kvalifikace bez živého losu:** teď má ceremonii jako první.
 - **Mapa stadionů nešla přiblížit:** zoom dvěma prsty funguje všude.
 
+- **Baráž Poháru národů C/D:** sestupují dva nejhorší čtvrtí z ligy C (pořadí napříč skupinami), dva nejlepší čtvrtí hrají baráž s druhými z ligy D; třetí z ligy C zůstávají.
+- **Barvy v tabulkách Poháru národů:** jedno schéma pro všechny ligy (zelená postup, světle zelená baráž o postup, jantarová baráž o sestup, červená sestup), poloprůhledně dokud není rozhodnuto; legenda a pořadí čtvrtých v lize C; stejné značky v živé tabulce. Tabulky, živá tabulka i baráž počítají ze stejné funkce.
+- **Zprávy z mládeže jen jednou** (s ochranou proti duplicitám, štítek U-21 / U-19); pop-upy po zápasech mládeže zrušené; „X je připraven pro A-tým" jako zpráva s tlačítkem na hráče.
+- **Seznam propouštění mládeže:** pozice, „R. Tashenov", hvězdičky a overall v pevných sloupcích, jedno tlačítko Propustit / Zpět.
+- **Nations Gala:** každý kontinent má vždy vítěze (podmínky se postupně zmírní), hráč roku potřebuje aspoň 5 startů a nesmí mít horší hodnocení než vítězové kontinentů, pokud nevyhrál titul (důvod na kartě, např. Mistr světa); nadpis Player of the Year, „Rating" místo „Marked", top 3 na kontinent, hodnocení se nezalamuje.
+
 ## Nové
 
 - **Nations Gala 31. 12.:** jedna velká událost na konci roku: nejlepší hráč každého kontinentu, mladý hráč roku, Tým roku (4-3-3) a hráč roku. Lze přeskočit kategorii, celou ceremonii, nebo jít rovnou na výsledky; výsledky každého roku zůstávají v historii.
-- **Naturalizace se skautem:** místo náhodných nabídek skaut ve 2. roce cyklu ukáže hráče k oslovení; ve 4. roce (před MS) s malou šancí (25 %, jen při větších investicích nebo lepší budově) přinese ještě 1 až 2 jména. Odmítnutí max 20 % (podle síly země hráče), hráče lze sledovat; když mezitím nastoupí za svou zemi, zmizí. Pozice napůl podle potřeb týmu, napůl náhodně; malé země preferují 22 až 27 let.
+- **Naturalizace se skautem:** místo náhodných nabídek skaut ve 2. roce cyklu ukáže hráče k oslovení; ve 4. roce (před MS) s malou šancí (25 %, jen při větších investicích nebo lepší budově) přinese ještě 1 až 2 jména. Odmítnutí max 20 % (podle síly země hráče), hráče lze sledovat; když mezitím nastoupí za svou zemi, zmizí. Pozice napůl podle potřeb týmu, napůl náhodně; malé země preferují 22 až 27 let. Kandidáti hlavně kolem úrovně týmu (±3), výrazně lepší jen občas, lepší než nejlepší hráč týmu jen vzácně (do +2) a nikdy dvakrát po sobě; malé země dostanou víc jmen.
 - **Baráž v Poháru národů:** 3. z vyšší ligy proti 2. z nižší, dvojzápas 20. a 23. března; zóna baráže v tabulkách, dvojice na obrazovce poháru, zprávy.
 - **Nový kádr:** skupiny podle řad, pevná lišta s hledáním, filtrem a řazením na jedno klepnutí, souhrn s počtem zraněných a vyloučených; návrhář dresů v menu.
 - **Trenér mládeže jen navrhuje,** koho pustit: hub se zastaví, návrh je předvybraný, lze ho potvrdit jedním klepnutím nebo vyměnit hráče. Nikdy nenavrhne 14 nejlepších ani 4 největší talenty; náhradníci se do limitu nepočítají.
