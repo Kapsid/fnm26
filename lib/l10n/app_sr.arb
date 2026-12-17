@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "Повраћај {value}",
   "deptStatMedical": "Повреде {value}",
   "deptStatNaturalisation": "Шанса за понуду {value}",
-  "deptStatBoard": "Стрпљење {value}"
+  "deptStatBoard": "Стрпљење {value}",
+  "ncZonePromoted": "Unapređenje",
+  "ncZoneFinalsFour": "Fajnal for",
+  "ncZonePromotionPlayoff": "Baraž za ulazak",
+  "ncZoneRelegationPlayoff": "Baraž za opstanak",
+  "ncZoneRelegated": "Ispadanje",
+  "ncZoneFaded": "Bledo: još nije odlučeno",
+  "ncFourthsRanking": "Poredak četvrtoplasiranih"
 }

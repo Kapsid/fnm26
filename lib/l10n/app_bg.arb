@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "Възвръщаемост {value}",
   "deptStatMedical": "Контузии {value}",
   "deptStatNaturalisation": "Шанс за оферта {value}",
-  "deptStatBoard": "Търпение {value}"
+  "deptStatBoard": "Търпение {value}",
+  "ncZonePromoted": "Промоция",
+  "ncZoneFinalsFour": "Финална четворка",
+  "ncZonePromotionPlayoff": "Бараж за промоция",
+  "ncZoneRelegationPlayoff": "Бараж за оставане",
+  "ncZoneRelegated": "Изпадане",
+  "ncZoneFaded": "Бледо: още не е решено",
+  "ncFourthsRanking": "Класиране на четвъртите"
 }

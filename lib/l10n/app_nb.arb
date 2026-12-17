@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "Avkastning {value}",
   "deptStatMedical": "Skader {value}",
   "deptStatNaturalisation": "Tilbudssjanse {value}",
-  "deptStatBoard": "Tålmodighet {value}"
+  "deptStatBoard": "Tålmodighet {value}",
+  "ncZonePromoted": "Opprykk",
+  "ncZoneFinalsFour": "Finalespill",
+  "ncZonePromotionPlayoff": "Opprykkskvalik",
+  "ncZoneRelegationPlayoff": "Nedrykkskvalik",
+  "ncZoneRelegated": "Nedrykk",
+  "ncZoneFaded": "Blek: ikke avgjort ennå",
+  "ncFourthsRanking": "Rangering av firerne"
 }

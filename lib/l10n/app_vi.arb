@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "Lợi nhuận {value}",
   "deptStatMedical": "Chấn thương {value}",
   "deptStatNaturalisation": "Cơ hội đề nghị {value}",
-  "deptStatBoard": "Kiên nhẫn {value}"
+  "deptStatBoard": "Kiên nhẫn {value}",
+  "ncZonePromoted": "Thăng hạng",
+  "ncZoneFinalsFour": "Vòng chung kết 4 đội",
+  "ncZonePromotionPlayoff": "Play-off thăng hạng",
+  "ncZoneRelegationPlayoff": "Play-off trụ hạng",
+  "ncZoneRelegated": "Xuống hạng",
+  "ncZoneFaded": "Mờ: chưa ngã ngũ",
+  "ncFourthsRanking": "Xếp hạng các đội thứ 4"
 }

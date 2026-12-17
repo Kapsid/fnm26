@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "Zwrot {value}",
   "deptStatMedical": "Kontuzje {value}",
   "deptStatNaturalisation": "Szansa oferty {value}",
-  "deptStatBoard": "Cierpliwość {value}"
+  "deptStatBoard": "Cierpliwość {value}",
+  "ncZonePromoted": "Awans",
+  "ncZoneFinalsFour": "Turniej finałowy",
+  "ncZonePromotionPlayoff": "Baraż o awans",
+  "ncZoneRelegationPlayoff": "Baraż o utrzymanie",
+  "ncZoneRelegated": "Spadek",
+  "ncZoneFaded": "Wyblakłe: jeszcze nierozstrzygnięte",
+  "ncFourthsRanking": "Ranking drużyn z 4. miejsc"
 }

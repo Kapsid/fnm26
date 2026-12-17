@@ -22601,4 +22601,25 @@ class AppLocalizationsJa extends AppLocalizations {
   String deptStatBoard(String value) {
     return '猶予 $value';
   }
+
+  @override
+  String get ncZonePromoted => '昇格';
+
+  @override
+  String get ncZoneFinalsFour => 'ファイナル4';
+
+  @override
+  String get ncZonePromotionPlayoff => '昇格プレーオフ';
+
+  @override
+  String get ncZoneRelegationPlayoff => '降格プレーオフ';
+
+  @override
+  String get ncZoneRelegated => '降格';
+
+  @override
+  String get ncZoneFaded => '薄い表示: 未確定';
+
+  @override
+  String get ncFourthsRanking => '4位チームの順位';
 }

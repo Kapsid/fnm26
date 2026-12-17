@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "Povrat {value}",
   "deptStatMedical": "Ozljede {value}",
   "deptStatNaturalisation": "Šansa ponude {value}",
-  "deptStatBoard": "Strpljenje {value}"
+  "deptStatBoard": "Strpljenje {value}",
+  "ncZonePromoted": "Promocija",
+  "ncZoneFinalsFour": "Završni turnir",
+  "ncZonePromotionPlayoff": "Doigravanje za ulazak",
+  "ncZoneRelegationPlayoff": "Doigravanje za ostanak",
+  "ncZoneRelegated": "Ispadanje",
+  "ncZoneFaded": "Izblijedjelo: još nije odlučeno",
+  "ncFourthsRanking": "Poredak četvrtoplasiranih"
 }

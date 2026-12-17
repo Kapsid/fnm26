@@ -23746,4 +23746,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'الصبر $value';
   }
+
+  @override
+  String get ncZonePromoted => 'صعود';
+
+  @override
+  String get ncZoneFinalsFour => 'المربع الذهبي';
+
+  @override
+  String get ncZonePromotionPlayoff => 'ملحق الصعود';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'ملحق الهبوط';
+
+  @override
+  String get ncZoneRelegated => 'هبوط';
+
+  @override
+  String get ncZoneFaded => 'باهت: لم يُحسم بعد';
+
+  @override
+  String get ncFourthsRanking => 'ترتيب أصحاب المركز الرابع';
 }

@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "Hozam {value}",
   "deptStatMedical": "Sérülések {value}",
   "deptStatNaturalisation": "Ajánlati esély {value}",
-  "deptStatBoard": "Türelem {value}"
+  "deptStatBoard": "Türelem {value}",
+  "ncZonePromoted": "Feljut",
+  "ncZoneFinalsFour": "Négyes döntő",
+  "ncZonePromotionPlayoff": "Osztályozó a feljutásért",
+  "ncZoneRelegationPlayoff": "Osztályozó a bennmaradásért",
+  "ncZoneRelegated": "Kiesik",
+  "ncZoneFaded": "Halvány: még nem dőlt el",
+  "ncFourthsRanking": "A negyedik helyezettek rangsora"
 }

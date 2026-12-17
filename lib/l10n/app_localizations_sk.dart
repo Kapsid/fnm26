@@ -23840,4 +23840,25 @@ class AppLocalizationsSk extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Trpezlivosť $value';
   }
+
+  @override
+  String get ncZonePromoted => 'Postup';
+
+  @override
+  String get ncZoneFinalsFour => 'Finálový turnaj';
+
+  @override
+  String get ncZonePromotionPlayoff => 'Baráž o postup';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'Baráž o udržanie';
+
+  @override
+  String get ncZoneRelegated => 'Zostup';
+
+  @override
+  String get ncZoneFaded => 'Vyblednuté: ešte nerozhodnuté';
+
+  @override
+  String get ncFourthsRanking => 'Poradie tímov na 4. mieste';
 }

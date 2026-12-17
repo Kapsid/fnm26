@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "Výnos {value}",
   "deptStatMedical": "Zranenia {value}",
   "deptStatNaturalisation": "Šanca na ponuku {value}",
-  "deptStatBoard": "Trpezlivosť {value}"
+  "deptStatBoard": "Trpezlivosť {value}",
+  "ncZonePromoted": "Postup",
+  "ncZoneFinalsFour": "Finálový turnaj",
+  "ncZonePromotionPlayoff": "Baráž o postup",
+  "ncZoneRelegationPlayoff": "Baráž o udržanie",
+  "ncZoneRelegated": "Zostup",
+  "ncZoneFaded": "Vyblednuté: ešte nerozhodnuté",
+  "ncFourthsRanking": "Poradie tímov na 4. mieste"
 }

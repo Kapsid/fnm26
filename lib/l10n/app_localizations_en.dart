@@ -23444,4 +23444,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Patience $value';
   }
+
+  @override
+  String get ncZonePromoted => 'Promoted';
+
+  @override
+  String get ncZoneFinalsFour => 'Finals Four';
+
+  @override
+  String get ncZonePromotionPlayoff => 'Promotion play-off';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'Relegation play-off';
+
+  @override
+  String get ncZoneRelegated => 'Relegated';
+
+  @override
+  String get ncZoneFaded => 'Faded: not yet decided';
+
+  @override
+  String get ncFourthsRanking => 'Ranking of 4th-placed teams';
 }

@@ -23315,4 +23315,25 @@ class AppLocalizationsId extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Kesabaran $value';
   }
+
+  @override
+  String get ncZonePromoted => 'Promosi';
+
+  @override
+  String get ncZoneFinalsFour => 'Final Four';
+
+  @override
+  String get ncZonePromotionPlayoff => 'Play-off promosi';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'Play-off degradasi';
+
+  @override
+  String get ncZoneRelegated => 'Degradasi';
+
+  @override
+  String get ncZoneFaded => 'Pudar: belum pasti';
+
+  @override
+  String get ncFourthsRanking => 'Peringkat tim posisi ke-4';
 }

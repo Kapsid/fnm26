@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "Tuotto {value}",
   "deptStatMedical": "Vammat {value}",
   "deptStatNaturalisation": "Tarjoukset {value}",
-  "deptStatBoard": "Kärsivällisyys {value}"
+  "deptStatBoard": "Kärsivällisyys {value}",
+  "ncZonePromoted": "Nousu",
+  "ncZoneFinalsFour": "Finaaliturnaus",
+  "ncZonePromotionPlayoff": "Nousukarsinta",
+  "ncZoneRelegationPlayoff": "Putoamiskarsinta",
+  "ncZoneRelegated": "Putoaminen",
+  "ncZoneFaded": "Haalea: ei vielä ratkaistu",
+  "ncFourthsRanking": "Neljänsien sijoitus"
 }

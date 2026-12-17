@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "ผลตอบแทน {value}",
   "deptStatMedical": "อาการบาดเจ็บ {value}",
   "deptStatNaturalisation": "โอกาสข้อเสนอ {value}",
-  "deptStatBoard": "ความอดทน {value}"
+  "deptStatBoard": "ความอดทน {value}",
+  "ncZonePromoted": "เลื่อนชั้น",
+  "ncZoneFinalsFour": "รอบสี่ทีมสุดท้าย",
+  "ncZonePromotionPlayoff": "เพลย์ออฟเลื่อนชั้น",
+  "ncZoneRelegationPlayoff": "เพลย์ออฟตกชั้น",
+  "ncZoneRelegated": "ตกชั้น",
+  "ncZoneFaded": "สีจาง: ยังไม่ตัดสิน",
+  "ncFourthsRanking": "อันดับทีมที่ 4 ของกลุ่ม"
 }

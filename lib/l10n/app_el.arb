@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "Απόδοση {value}",
   "deptStatMedical": "Τραυματισμοί {value}",
   "deptStatNaturalisation": "Πιθανότητα πρότασης {value}",
-  "deptStatBoard": "Υπομονή {value}"
+  "deptStatBoard": "Υπομονή {value}",
+  "ncZonePromoted": "Άνοδος",
+  "ncZoneFinalsFour": "Φάιναλ Φορ",
+  "ncZonePromotionPlayoff": "Μπαράζ ανόδου",
+  "ncZoneRelegationPlayoff": "Μπαράζ παραμονής",
+  "ncZoneRelegated": "Υποβιβασμός",
+  "ncZoneFaded": "Αχνό: δεν έχει κριθεί ακόμη",
+  "ncFourthsRanking": "Κατάταξη των τέταρτων"
 }

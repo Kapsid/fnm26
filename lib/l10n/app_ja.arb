@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "収益 {value}",
   "deptStatMedical": "負傷 {value}",
   "deptStatNaturalisation": "打診確率 {value}",
-  "deptStatBoard": "猶予 {value}"
+  "deptStatBoard": "猶予 {value}",
+  "ncZonePromoted": "昇格",
+  "ncZoneFinalsFour": "ファイナル4",
+  "ncZonePromotionPlayoff": "昇格プレーオフ",
+  "ncZoneRelegationPlayoff": "降格プレーオフ",
+  "ncZoneRelegated": "降格",
+  "ncZoneFaded": "薄い表示: 未確定",
+  "ncFourthsRanking": "4位チームの順位"
 }

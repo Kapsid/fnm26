@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "العائد {value}",
   "deptStatMedical": "الإصابات {value}",
   "deptStatNaturalisation": "فرصة العرض {value}",
-  "deptStatBoard": "الصبر {value}"
+  "deptStatBoard": "الصبر {value}",
+  "ncZonePromoted": "صعود",
+  "ncZoneFinalsFour": "المربع الذهبي",
+  "ncZonePromotionPlayoff": "ملحق الصعود",
+  "ncZoneRelegationPlayoff": "ملحق الهبوط",
+  "ncZoneRelegated": "هبوط",
+  "ncZoneFaded": "باهت: لم يُحسم بعد",
+  "ncFourthsRanking": "ترتيب أصحاب المركز الرابع"
 }

@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "Доход {value}",
   "deptStatMedical": "Травмы {value}",
   "deptStatNaturalisation": "Шанс предложения {value}",
-  "deptStatBoard": "Терпение {value}"
+  "deptStatBoard": "Терпение {value}",
+  "ncZonePromoted": "Повышение",
+  "ncZoneFinalsFour": "Финал четырёх",
+  "ncZonePromotionPlayoff": "Стыки за повышение",
+  "ncZoneRelegationPlayoff": "Стыки за сохранение",
+  "ncZoneRelegated": "Понижение",
+  "ncZoneFaded": "Бледно: ещё не решено",
+  "ncFourthsRanking": "Рейтинг команд на 4-м месте"
 }

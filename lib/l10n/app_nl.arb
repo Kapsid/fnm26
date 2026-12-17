@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "Opbrengst {value}",
   "deptStatMedical": "Blessures {value}",
   "deptStatNaturalisation": "Aanbodkans {value}",
-  "deptStatBoard": "Geduld {value}"
+  "deptStatBoard": "Geduld {value}",
+  "ncZonePromoted": "Promotie",
+  "ncZoneFinalsFour": "Final Four",
+  "ncZonePromotionPlayoff": "Promotie-play-off",
+  "ncZoneRelegationPlayoff": "Degradatie-play-off",
+  "ncZoneRelegated": "Degradatie",
+  "ncZoneFaded": "Vervaagd: nog niet beslist",
+  "ncFourthsRanking": "Ranglijst van de nummers vier"
 }

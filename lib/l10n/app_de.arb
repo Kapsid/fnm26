@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "Ertrag {value}",
   "deptStatMedical": "Verletzungen {value}",
   "deptStatNaturalisation": "Angebotschance {value}",
-  "deptStatBoard": "Geduld {value}"
+  "deptStatBoard": "Geduld {value}",
+  "ncZonePromoted": "Aufstieg",
+  "ncZoneFinalsFour": "Finalturnier",
+  "ncZonePromotionPlayoff": "Aufstiegs-Play-off",
+  "ncZoneRelegationPlayoff": "Abstiegs-Play-off",
+  "ncZoneRelegated": "Abstieg",
+  "ncZoneFaded": "Blass: noch nicht entschieden",
+  "ncFourthsRanking": "Rangliste der Gruppenvierten"
 }

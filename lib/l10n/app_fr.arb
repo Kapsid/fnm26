@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "Retour {value}",
   "deptStatMedical": "Blessures {value}",
   "deptStatNaturalisation": "Chance d’offre {value}",
-  "deptStatBoard": "Patience {value}"
+  "deptStatBoard": "Patience {value}",
+  "ncZonePromoted": "Promu",
+  "ncZoneFinalsFour": "Final Four",
+  "ncZonePromotionPlayoff": "Barrage de promotion",
+  "ncZoneRelegationPlayoff": "Barrage de relégation",
+  "ncZoneRelegated": "Relégué",
+  "ncZoneFaded": "Estompé : pas encore décidé",
+  "ncFourthsRanking": "Classement des quatrièmes"
 }

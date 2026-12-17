@@ -23413,4 +23413,25 @@ class AppLocalizationsDa extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Tålmodighed $value';
   }
+
+  @override
+  String get ncZonePromoted => 'Rykker op';
+
+  @override
+  String get ncZoneFinalsFour => 'Finalestævne';
+
+  @override
+  String get ncZonePromotionPlayoff => 'Oprykningsplayoff';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'Nedrykningsplayoff';
+
+  @override
+  String get ncZoneRelegated => 'Rykker ned';
+
+  @override
+  String get ncZoneFaded => 'Falmet: endnu ikke afgjort';
+
+  @override
+  String get ncFourthsRanking => 'Rangering af firerne';
 }

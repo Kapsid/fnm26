@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "Avkastning {value}",
   "deptStatMedical": "Skador {value}",
   "deptStatNaturalisation": "Erbjudandechans {value}",
-  "deptStatBoard": "Tålamod {value}"
+  "deptStatBoard": "Tålamod {value}",
+  "ncZonePromoted": "Uppflyttad",
+  "ncZoneFinalsFour": "Finalspel",
+  "ncZonePromotionPlayoff": "Kval uppåt",
+  "ncZoneRelegationPlayoff": "Kval nedåt",
+  "ncZoneRelegated": "Nedflyttad",
+  "ncZoneFaded": "Blekt: ännu inte avgjort",
+  "ncFourthsRanking": "Rangordning av fyrorna"
 }

@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "रिटर्न {value}",
   "deptStatMedical": "चोटें {value}",
   "deptStatNaturalisation": "प्रस्ताव संभावना {value}",
-  "deptStatBoard": "धैर्य {value}"
+  "deptStatBoard": "धैर्य {value}",
+  "ncZonePromoted": "पदोन्नति",
+  "ncZoneFinalsFour": "फ़ाइनल फ़ोर",
+  "ncZonePromotionPlayoff": "पदोन्नति प्ले-ऑफ़",
+  "ncZoneRelegationPlayoff": "निष्कासन प्ले-ऑफ़",
+  "ncZoneRelegated": "निष्कासित",
+  "ncZoneFaded": "फीका: अभी तय नहीं",
+  "ncFourthsRanking": "चौथे स्थान की टीमों की रैंकिंग"
 }

@@ -23452,4 +23452,25 @@ class AppLocalizationsFil extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Pasensya $value';
   }
+
+  @override
+  String get ncZonePromoted => 'Promoted';
+
+  @override
+  String get ncZoneFinalsFour => 'Finals Four';
+
+  @override
+  String get ncZonePromotionPlayoff => 'Play-off sa promosyon';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'Play-off sa relegasyon';
+
+  @override
+  String get ncZoneRelegated => 'Relegated';
+
+  @override
+  String get ncZoneFaded => 'Malabo: hindi pa tiyak';
+
+  @override
+  String get ncFourthsRanking => 'Ranggo ng mga ika-4 na koponan';
 }

@@ -36221,5 +36221,33 @@
         "type": "String"
       }
     }
+  },
+  "ncZonePromoted": "Promoted",
+  "@ncZonePromoted": {
+    "description": "Nations Cup table legend: green, promoted a league."
+  },
+  "ncZoneFinalsFour": "Finals Four",
+  "@ncZoneFinalsFour": {
+    "description": "Nations Cup table legend, League A: green, into the Finals Four."
+  },
+  "ncZonePromotionPlayoff": "Promotion play-off",
+  "@ncZonePromotionPlayoff": {
+    "description": "Nations Cup table legend: light green, promotion play-off."
+  },
+  "ncZoneRelegationPlayoff": "Relegation play-off",
+  "@ncZoneRelegationPlayoff": {
+    "description": "Nations Cup table legend: amber, relegation play-off."
+  },
+  "ncZoneRelegated": "Relegated",
+  "@ncZoneRelegated": {
+    "description": "Nations Cup table legend: red, relegated a league."
+  },
+  "ncZoneFaded": "Faded: not yet decided",
+  "@ncZoneFaded": {
+    "description": "Nations Cup table legend: a faded bar is not yet decided."
+  },
+  "ncFourthsRanking": "Ranking of 4th-placed teams",
+  "@ncFourthsRanking": {
+    "description": "Nations Cup: heading of the cross-group ranking of the fourth-placed sides (League C)."
   }
 }

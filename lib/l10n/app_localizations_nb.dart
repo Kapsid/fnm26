@@ -23400,4 +23400,25 @@ class AppLocalizationsNb extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Tålmodighet $value';
   }
+
+  @override
+  String get ncZonePromoted => 'Opprykk';
+
+  @override
+  String get ncZoneFinalsFour => 'Finalespill';
+
+  @override
+  String get ncZonePromotionPlayoff => 'Opprykkskvalik';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'Nedrykkskvalik';
+
+  @override
+  String get ncZoneRelegated => 'Nedrykk';
+
+  @override
+  String get ncZoneFaded => 'Blek: ikke avgjort ennå';
+
+  @override
+  String get ncFourthsRanking => 'Rangering av firerne';
 }

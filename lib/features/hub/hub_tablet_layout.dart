@@ -324,6 +324,7 @@ class _GroupPanel extends ConsumerWidget {
         directNations: hub.groupDirectNations,
         relegateCount: hub.groupRelegateCount,
         undecided: hub.groupUndecided,
+        ncMarks: hub.groupNcMarks,
         guestIds: hub.groupGuests,
         code: (id) => hub.nations[id]?.code ?? '??',
         name: (id) => hub.nations[id]?.name ?? l.hubUnknown,

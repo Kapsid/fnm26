@@ -22666,4 +22666,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String deptStatBoard(String value) {
     return '인내심 $value';
   }
+
+  @override
+  String get ncZonePromoted => '승격';
+
+  @override
+  String get ncZoneFinalsFour => '파이널 포';
+
+  @override
+  String get ncZonePromotionPlayoff => '승격 플레이오프';
+
+  @override
+  String get ncZoneRelegationPlayoff => '강등 플레이오프';
+
+  @override
+  String get ncZoneRelegated => '강등';
+
+  @override
+  String get ncZoneFaded => '흐리게: 아직 미확정';
+
+  @override
+  String get ncFourthsRanking => '4위 팀 순위';
 }

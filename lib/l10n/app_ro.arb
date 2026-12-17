@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "Randament {value}",
   "deptStatMedical": "Accidentări {value}",
   "deptStatNaturalisation": "Șansă ofertă {value}",
-  "deptStatBoard": "Răbdare {value}"
+  "deptStatBoard": "Răbdare {value}",
+  "ncZonePromoted": "Promovată",
+  "ncZoneFinalsFour": "Turneul final",
+  "ncZonePromotionPlayoff": "Baraj de promovare",
+  "ncZoneRelegationPlayoff": "Baraj de menținere",
+  "ncZoneRelegated": "Retrogradată",
+  "ncZoneFaded": "Estompat: încă nedecis",
+  "ncFourthsRanking": "Clasamentul locurilor 4"
 }

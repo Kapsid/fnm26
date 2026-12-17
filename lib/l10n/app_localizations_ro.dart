@@ -23859,4 +23859,25 @@ class AppLocalizationsRo extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Răbdare $value';
   }
+
+  @override
+  String get ncZonePromoted => 'Promovată';
+
+  @override
+  String get ncZoneFinalsFour => 'Turneul final';
+
+  @override
+  String get ncZonePromotionPlayoff => 'Baraj de promovare';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'Baraj de menținere';
+
+  @override
+  String get ncZoneRelegated => 'Retrogradată';
+
+  @override
+  String get ncZoneFaded => 'Estompat: încă nedecis';
+
+  @override
+  String get ncFourthsRanking => 'Clasamentul locurilor 4';
 }

@@ -35810,6 +35810,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Patience {value}'**
   String deptStatBoard(String value);
+
+  /// Nations Cup table legend: green, promoted a league.
+  ///
+  /// In en, this message translates to:
+  /// **'Promoted'**
+  String get ncZonePromoted;
+
+  /// Nations Cup table legend, League A: green, into the Finals Four.
+  ///
+  /// In en, this message translates to:
+  /// **'Finals Four'**
+  String get ncZoneFinalsFour;
+
+  /// Nations Cup table legend: light green, promotion play-off.
+  ///
+  /// In en, this message translates to:
+  /// **'Promotion play-off'**
+  String get ncZonePromotionPlayoff;
+
+  /// Nations Cup table legend: amber, relegation play-off.
+  ///
+  /// In en, this message translates to:
+  /// **'Relegation play-off'**
+  String get ncZoneRelegationPlayoff;
+
+  /// Nations Cup table legend: red, relegated a league.
+  ///
+  /// In en, this message translates to:
+  /// **'Relegated'**
+  String get ncZoneRelegated;
+
+  /// Nations Cup table legend: a faded bar is not yet decided.
+  ///
+  /// In en, this message translates to:
+  /// **'Faded: not yet decided'**
+  String get ncZoneFaded;
+
+  /// Nations Cup: heading of the cross-group ranking of the fourth-placed sides (League C).
+  ///
+  /// In en, this message translates to:
+  /// **'Ranking of 4th-placed teams'**
+  String get ncFourthsRanking;
 }
 
 class _AppLocalizationsDelegate

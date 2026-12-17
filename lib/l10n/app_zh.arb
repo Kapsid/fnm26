@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "回报 {value}",
   "deptStatMedical": "伤病 {value}",
   "deptStatNaturalisation": "报价几率 {value}",
-  "deptStatBoard": "耐心 {value}"
+  "deptStatBoard": "耐心 {value}",
+  "ncZonePromoted": "升级",
+  "ncZoneFinalsFour": "四强总决赛",
+  "ncZonePromotionPlayoff": "升级附加赛",
+  "ncZoneRelegationPlayoff": "降级附加赛",
+  "ncZoneRelegated": "降级",
+  "ncZoneFaded": "淡色：尚未确定",
+  "ncFourthsRanking": "小组第四名排名"
 }

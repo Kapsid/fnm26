@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "Pulangan {value}",
   "deptStatMedical": "Kecederaan {value}",
   "deptStatNaturalisation": "Peluang tawaran {value}",
-  "deptStatBoard": "Kesabaran {value}"
+  "deptStatBoard": "Kesabaran {value}",
+  "ncZonePromoted": "Naik liga",
+  "ncZoneFinalsFour": "Final Four",
+  "ncZonePromotionPlayoff": "Play-off naik liga",
+  "ncZoneRelegationPlayoff": "Play-off turun liga",
+  "ncZoneRelegated": "Turun liga",
+  "ncZoneFaded": "Pudar: belum muktamad",
+  "ncFourthsRanking": "Kedudukan pasukan tempat ke-4"
 }

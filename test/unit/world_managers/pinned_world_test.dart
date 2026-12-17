@@ -71,6 +71,10 @@ void main() {
     // Re-pinned again on 2026-12-17 for the later 1.2.1 work: the U-19
     // pool of 30, game-time credit for called-up youth, the scout's years 2
     // and 4, and the growing fan base move results by design.
+    // Re-pinned again on 2026-12-17 for the play-offs' boundary rule
+    // (tester, 1.2.0): where the league below has fewer groups, the higher
+    // league's bottom sides ranked across its groups go down or play off,
+    // not its thirds, so the March ties and the results after them move.
     // Since 1.1.4 a long step pauses a quarter in (stepStopBefore), which
     // adds steps without moving a single result: the walk now runs until as
     // many fixtures are played as the pinned world holds.

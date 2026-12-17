@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "بازده {value}",
   "deptStatMedical": "مصدومیت‌ها {value}",
   "deptStatNaturalisation": "شانس پیشنهاد {value}",
-  "deptStatBoard": "صبر {value}"
+  "deptStatBoard": "صبر {value}",
+  "ncZonePromoted": "صعود",
+  "ncZoneFinalsFour": "چهار تیم نهایی",
+  "ncZonePromotionPlayoff": "پلی‌آف صعود",
+  "ncZoneRelegationPlayoff": "پلی‌آف سقوط",
+  "ncZoneRelegated": "سقوط",
+  "ncZoneFaded": "کم‌رنگ: هنوز قطعی نیست",
+  "ncFourthsRanking": "رده‌بندی تیم‌های چهارم"
 }

@@ -23308,4 +23308,25 @@ class AppLocalizationsHi extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'धैर्य $value';
   }
+
+  @override
+  String get ncZonePromoted => 'पदोन्नति';
+
+  @override
+  String get ncZoneFinalsFour => 'फ़ाइनल फ़ोर';
+
+  @override
+  String get ncZonePromotionPlayoff => 'पदोन्नति प्ले-ऑफ़';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'निष्कासन प्ले-ऑफ़';
+
+  @override
+  String get ncZoneRelegated => 'निष्कासित';
+
+  @override
+  String get ncZoneFaded => 'फीका: अभी तय नहीं';
+
+  @override
+  String get ncFourthsRanking => 'चौथे स्थान की टीमों की रैंकिंग';
 }

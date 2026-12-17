@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "수익 {value}",
   "deptStatMedical": "부상 {value}",
   "deptStatNaturalisation": "제안 확률 {value}",
-  "deptStatBoard": "인내심 {value}"
+  "deptStatBoard": "인내심 {value}",
+  "ncZonePromoted": "승격",
+  "ncZoneFinalsFour": "파이널 포",
+  "ncZonePromotionPlayoff": "승격 플레이오프",
+  "ncZoneRelegationPlayoff": "강등 플레이오프",
+  "ncZoneRelegated": "강등",
+  "ncZoneFaded": "흐리게: 아직 미확정",
+  "ncFourthsRanking": "4위 팀 순위"
 }

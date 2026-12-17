@@ -23491,4 +23491,25 @@ class AppLocalizationsBg extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Търпение $value';
   }
+
+  @override
+  String get ncZonePromoted => 'Промоция';
+
+  @override
+  String get ncZoneFinalsFour => 'Финална четворка';
+
+  @override
+  String get ncZonePromotionPlayoff => 'Бараж за промоция';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'Бараж за оставане';
+
+  @override
+  String get ncZoneRelegated => 'Изпадане';
+
+  @override
+  String get ncZoneFaded => 'Бледо: още не е решено';
+
+  @override
+  String get ncFourthsRanking => 'Класиране на четвъртите';
 }

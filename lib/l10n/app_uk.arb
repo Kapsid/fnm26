@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "Дохід {value}",
   "deptStatMedical": "Травми {value}",
   "deptStatNaturalisation": "Шанс пропозиції {value}",
-  "deptStatBoard": "Терпіння {value}"
+  "deptStatBoard": "Терпіння {value}",
+  "ncZonePromoted": "Підвищення",
+  "ncZoneFinalsFour": "Фінал чотирьох",
+  "ncZonePromotionPlayoff": "Стикові за підвищення",
+  "ncZoneRelegationPlayoff": "Стикові за збереження",
+  "ncZoneRelegated": "Пониження",
+  "ncZoneFaded": "Бліде: ще не вирішено",
+  "ncFourthsRanking": "Рейтинг команд на 4-му місці"
 }

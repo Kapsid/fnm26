@@ -120,7 +120,14 @@ import '../../helpers/test_database.dart';
 /// are anchored higher and young players grow from game time at any club,
 /// so the squads, and every result after them, move. Before it, both were
 /// 104910_1dd0659414330eb9.
-const String kSeniorCycleFingerprint = '104890_1ffa14a155e09345';
+///
+/// Both re-pinned again on 2026-12-17 for the play-offs' boundary rule
+/// (tester, 1.2.0): where the league below has fewer groups (League C over
+/// League D), the higher league's bottom sides are ranked across its groups,
+/// the worst go down and the next ones, not its thirds, meet the runners-up
+/// of the league below. Other ties, and every result after them, move.
+/// Before it, both were 104890_1ffa14a155e09345.
+const String kSeniorCycleFingerprint = '104887_564d266db33a970';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -136,7 +143,7 @@ const String kSeniorCycleFingerprint = '104890_1ffa14a155e09345';
 /// man and below, who start no senior match and sit on no senior bench
 /// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '104890_1ffa14a155e09345';
+    '104887_564d266db33a970';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each

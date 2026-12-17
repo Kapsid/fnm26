@@ -5916,5 +5916,12 @@
   "deptStatCommercial": "Balik {value}",
   "deptStatMedical": "Pinsala {value}",
   "deptStatNaturalisation": "Tsansa ng alok {value}",
-  "deptStatBoard": "Pasensya {value}"
+  "deptStatBoard": "Pasensya {value}",
+  "ncZonePromoted": "Promoted",
+  "ncZoneFinalsFour": "Finals Four",
+  "ncZonePromotionPlayoff": "Play-off sa promosyon",
+  "ncZoneRelegationPlayoff": "Play-off sa relegasyon",
+  "ncZoneRelegated": "Relegated",
+  "ncZoneFaded": "Malabo: hindi pa tiyak",
+  "ncFourthsRanking": "Ranggo ng mga ika-4 na koponan"
 }

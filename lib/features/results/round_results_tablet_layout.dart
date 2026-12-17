@@ -231,6 +231,7 @@ class _GroupResultsPanel extends StatelessWidget {
         : view.relegateCount;
     final results = view.results;
     final undecided = results == null ? const <int>{} : roundUndecided(results);
+    final ncMarks = roundNcMarks(view);
     return Panel(
       title: roundGroupTitle(l, group.name),
       child: Row(
@@ -268,6 +269,7 @@ class _GroupResultsPanel extends StatelessWidget {
                     undecided: undecided.contains(
                       group.standings[i].nationId,
                     ),
+                    ncMarks: ncMarks,
                     guest: roundGuests(view).contains(
                       group.standings[i].nationId,
                     ),

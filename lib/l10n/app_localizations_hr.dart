@@ -23761,4 +23761,25 @@ class AppLocalizationsHr extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Strpljenje $value';
   }
+
+  @override
+  String get ncZonePromoted => 'Promocija';
+
+  @override
+  String get ncZoneFinalsFour => 'Završni turnir';
+
+  @override
+  String get ncZonePromotionPlayoff => 'Doigravanje za ulazak';
+
+  @override
+  String get ncZoneRelegationPlayoff => 'Doigravanje za ostanak';
+
+  @override
+  String get ncZoneRelegated => 'Ispadanje';
+
+  @override
+  String get ncZoneFaded => 'Izblijedjelo: još nije odlučeno';
+
+  @override
+  String get ncFourthsRanking => 'Poredak četvrtoplasiranih';
 }
