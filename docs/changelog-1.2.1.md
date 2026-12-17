@@ -18,7 +18,7 @@ ale vypnuté (`kSupporterStudio = false`); přijdou v další verzi.
 ## Nové
 
 - **Nations Gala 31. 12.:** jedna velká událost na konci roku: nejlepší hráč každého kontinentu, mladý hráč roku, Tým roku (4-3-3) a hráč roku. Lze přeskočit kategorii, celou ceremonii, nebo jít rovnou na výsledky; výsledky každého roku zůstávají v historii.
-- **Naturalizace se skautem:** místo náhodných nabídek skaut v 1. roce cyklu (ve 3. při větších investicích nebo lepší budově) ukáže hráče k oslovení. Odmítnutí max 20 % (podle síly země hráče), hráče lze sledovat; když mezitím nastoupí za svou zemi, zmizí. Skaut hledá podle potřeb týmu (nejvýš jeden brankář), malé země preferují 22 až 27 let.
+- **Naturalizace se skautem:** místo náhodných nabídek skaut ve 2. roce cyklu ukáže hráče k oslovení; ve 4. roce (před MS) s malou šancí (25 %, jen při větších investicích nebo lepší budově) přinese ještě 1 až 2 jména. Odmítnutí max 20 % (podle síly země hráče), hráče lze sledovat; když mezitím nastoupí za svou zemi, zmizí. Pozice napůl podle potřeb týmu, napůl náhodně; malé země preferují 22 až 27 let.
 - **Baráž v Poháru národů:** 3. z vyšší ligy proti 2. z nižší, dvojzápas 20. a 23. března; zóna baráže v tabulkách, dvojice na obrazovce poháru, zprávy.
 - **Nový kádr:** skupiny podle řad, pevná lišta s hledáním, filtrem a řazením na jedno klepnutí, souhrn s počtem zraněných a vyloučených; návrhář dresů v menu.
 - **Trenér mládeže jen navrhuje,** koho pustit: hub se zastaví, návrh je předvybraný, lze ho potvrdit jedním klepnutím nebo vyměnit hráče. Nikdy nenavrhne 14 nejlepších ani 4 největší talenty; náhradníci se do limitu nepočítají.

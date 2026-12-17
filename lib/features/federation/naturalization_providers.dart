@@ -293,7 +293,8 @@ Future<int?> openNaturalizationReport(
 ) async {
   final cycle = career.cyclePointer;
   int? window;
-  for (final w in const [1, 3]) {
+  // The old years 1 and 3 too, for a report opened before 2026-12-17.
+  for (final w in const [1, 2, 3, 4]) {
     if (await comp.hasWatchedDraw(
           career.id,
           cycle,
@@ -456,7 +457,17 @@ Future<void> closeNaturalizationReport({
       await careers.setNaturalizationStatus(career.id, o.playerId, 'declined');
     }
   }
-  for (final w in const [1, 3]) {
+  // Only the reports that are open: closing the first must not close the
+  // later one before it opens (it used to mark every window closed). The
+  // old years 1 and 3 too, for a report opened before 2026-12-17.
+  for (final w in const [1, 2, 3, 4]) {
+    if (!await comp.hasWatchedDraw(
+      career.id,
+      career.cyclePointer,
+      NaturalizationScout.openedKind(w),
+    )) {
+      continue;
+    }
     await comp.markDrawWatched(
       career.id,
       career.cyclePointer,

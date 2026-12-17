@@ -1025,7 +1025,10 @@ extension SeasonRollover on SeasonService {
     await settleNaturalizationWatchList(careerId);
     final cycle = career.cyclePointer;
     final firstYear = CareerService.worldCupYear(cycle) - 3;
-    for (final window in const [1, 3]) {
+    // Years 2 and 4 of the cycle (owner, 2026-12-17); February of year 4
+    // is before the World Cup. A cycle that already had the old year-1
+    // report keeps it as its main one.
+    for (final window in NaturalizationScout.windows) {
       final opens = DateTime(
         firstYear + window - 1,
         NaturalizationScout.openMonth,
@@ -1033,6 +1036,14 @@ extension SeasonRollover on SeasonService {
       if (career.inGameDate.isBefore(opens)) return;
       final kind = NaturalizationScout.openedKind(window);
       if (await _comp.hasWatchedDraw(careerId, cycle, kind)) continue;
+      if (window == NaturalizationScout.mainWindow &&
+          await _comp.hasWatchedDraw(
+            careerId,
+            cycle,
+            NaturalizationScout.openedKind(1),
+          )) {
+        continue;
+      }
       await _comp.markDrawWatched(careerId, cycle, kind);
       await openNaturalizationScout(careerId, window: window);
     }
@@ -1106,13 +1117,22 @@ extension SeasonRollover on SeasonService {
     }, cycle);
     final closed = NaturalizationScout.closedKind(window);
     final era = await _ref.read(playerRepositoryProvider).growthEraOf(careerId);
-    if (window == 3 &&
+    if (window == NaturalizationScout.extraWindow &&
         !NaturalizationScout.opensSecondWindow(
           invest.naturalization,
           buildingLevel,
           // 1.2.1: the spend bar follows the nation's own income.
           cycleIncome: era == null ? null : await _cycleIncome(career),
         )) {
+      await _comp.markDrawWatched(careerId, cycle, closed);
+      return;
+    }
+    // Earned, the extra report still only comes now and then.
+    if (window == NaturalizationScout.extraWindow &&
+        SeededRng(
+              career.rngSeed ^ (cycle * 0x2B1D) ^ 0x4C4A,
+            ).nextDouble() >=
+            NaturalizationScout.extraWindowChance) {
       await _comp.markDrawWatched(careerId, cycle, closed);
       return;
     }
@@ -1126,7 +1146,7 @@ extension SeasonRollover on SeasonService {
     final rng = SeededRng(
       career.rngSeed ^ (cycle * 0x4E17) ^ (window * 0x51ED) ^ 0x5C0E7,
     );
-    final count = NaturalizationScout.rollCount(score, rng);
+    final count = NaturalizationScout.countFor(window, score, rng);
     final offers = await _careers.naturalizationOffers(careerId);
     final picked = count == 0
         ? const <Player>[]

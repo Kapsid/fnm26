@@ -13,11 +13,12 @@ import 'package:fnm/domain/services/federation/federation_finance.dart';
 /// themselves at random. Twice a cycle at most the scout brings the manager a
 /// short list of players he could approach, and the manager decides.
 ///
-/// * **Year 1** of every cycle (February of the cycle's first year) the scout
-///   always reports.
-/// * **Year 3** (February, the year before the World Cup) he reports again
-///   only for a federation that takes naturalisation seriously: see
-///   [opensSecondWindow].
+/// * **Year 2** of every cycle (February) the scout always reports
+///   ([mainWindow]).
+/// * **Year 4** (February, before the World Cup) he may report again with one
+///   or two names: only for a federation that takes naturalisation seriously
+///   ([opensSecondWindow]), and even then only now and then
+///   ([extraWindowChance]). (Owner, 2026-12-17; years 1 and 3 before.)
 ///
 /// How many names he brings, and how good they are, follow [scoutScore]: the
 /// cycle's spend in the Naturalisation Office and the standing of its
@@ -45,7 +46,15 @@ abstract final class NaturalizationScout {
   static String openedKind(int window) => 'natzscout$window';
   static String closedKind(int window) => 'natzscout${window}done';
 
-  /// The month a report opens, in the cycle's year [window] (1 or 3).
+  /// The cycle years the scout reports in: [mainWindow], then [extraWindow].
+  static const List<int> windows = [mainWindow, extraWindow];
+  static const int mainWindow = 2;
+  static const int extraWindow = 4;
+
+  /// The chance an earned year-4 report comes at all.
+  static const double extraWindowChance = 0.25;
+
+  /// The month a report opens, in the cycle's year [window].
   static const int openMonth = 2;
 
   /// The cycle spend (euros) that earns the year-3 report on its own...
@@ -117,12 +126,24 @@ abstract final class NaturalizationScout {
     return out;
   }
 
+  /// How much of a slot's line choice follows the squad's [needs]; the
+  /// rest follows [_base], so any position can turn up.
+  static const double needShare = 0.5;
+
+  /// How many of each line a squad plays: the scout's neutral spread.
+  static const Map<PositionCategory, double> _base = {
+    PositionCategory.goalkeeper: 1,
+    PositionCategory.defender: 4,
+    PositionCategory.midfielder: 4,
+    PositionCategory.forward: 2,
+  };
+
   /// The weakest line of [needs].
   static PositionCategory weakestLine(Map<PositionCategory, double> needs) =>
       needs.entries.reduce((a, b) => b.value > a.value ? b : a).key;
 
   /// The 1.2.1 scout's picks: [count] men from [pool], each slot first
-  /// choosing a line by [needs] of [own] (weighted), then keeping the best
+  /// choosing a line half by [needs] of [own], half by [_base], then keeping the best
   /// of [draws] candidates of that line. At most one goalkeeper per report
   /// unless goalkeeping is the weakest line; below [preferYoungBelowRank]
   /// ([homeRank]) a man of [preferredMinAge]-[preferredMaxAge] beats an
@@ -153,11 +174,18 @@ abstract final class NaturalizationScout {
             if (left.any((p) => _lineOf(p) == c)) c,
       };
       if (allowed.isEmpty) break;
-      final total = allowed.fold<double>(0, (s, c) => s + need[c]!);
-      var roll = rng.nextDouble() * total;
+      // Half by the squad's needs, half by how many a squad plays in each
+      // line (owner, 2026-12-17: "not only by the team's needs, the
+      // positions a little more random").
+      final needTotal = allowed.fold<double>(0, (s, c) => s + need[c]!);
+      final baseTotal = allowed.fold<double>(0, (s, c) => s + _base[c]!);
+      double weight(PositionCategory c) =>
+          needShare * need[c]! / needTotal +
+          (1 - needShare) * _base[c]! / baseTotal;
+      var roll = rng.nextDouble();
       var line = allowed.first;
       for (final c in allowed) {
-        roll -= need[c]!;
+        roll -= weight(c);
         if (roll <= 0) {
           line = c;
           break;
@@ -210,6 +238,19 @@ abstract final class NaturalizationScout {
       if (rng.nextDouble() < p) n++;
     }
     return n;
+  }
+
+  /// The most new names the year-4 report brings (owner, 2026-12-17: the
+  /// second look of a cycle finds one or two, the watched ones aside).
+  static const int secondWindowMax = 2;
+
+  /// How many new names the report of [window] brings: [rollCount], and in
+  /// year 4 one or two at most (at least one: the report only opens for a
+  /// federation that earned it).
+  static int countFor(int window, double score, SeededRng rng) {
+    final n = rollCount(score, rng);
+    if (window != extraWindow) return n;
+    return n.clamp(1, secondWindowMax);
   }
 
   /// The ceiling on any approach's rejection.

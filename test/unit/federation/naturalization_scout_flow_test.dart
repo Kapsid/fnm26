@@ -84,11 +84,14 @@ void main() {
       await comp.markDrawWatched(
         career.id,
         career.cyclePointer,
-        NaturalizationScout.openedKind(1),
+        NaturalizationScout.openedKind(NaturalizationScout.mainWindow),
       );
       await c
           .read(seasonServiceProvider)
-          .openNaturalizationScout(career.id, window: 1);
+          .openNaturalizationScout(
+            career.id,
+            window: NaturalizationScout.mainWindow,
+          );
       final rows = await careers.naturalizationOffers(career.id);
       final scouted = rows
           .where((r) => r.status == NaturalizationScout.statusScouted)
@@ -105,7 +108,10 @@ void main() {
         );
       }
       final fresh = (await careers.byId(career.id))!;
-      expect(await openNaturalizationReport(comp, careers, fresh), 1);
+      expect(
+        await openNaturalizationReport(comp, careers, fresh),
+        NaturalizationScout.mainWindow,
+      );
       await closeNaturalizationReport(
         careers: careers,
         comp: comp,
@@ -121,11 +127,14 @@ void main() {
     },
   );
 
-  test('no year-3 report without investment or a building', () async {
+  test('no year-4 report without investment or a building', () async {
     await invest(0);
     await c
         .read(seasonServiceProvider)
-        .openNaturalizationScout(career.id, window: 3);
+        .openNaturalizationScout(
+          career.id,
+          window: NaturalizationScout.extraWindow,
+        );
     final rows = await c
         .read(careerRepositoryProvider)
         .naturalizationOffers(career.id);
@@ -136,7 +145,7 @@ void main() {
           .hasWatchedDraw(
             career.id,
             career.cyclePointer,
-            NaturalizationScout.closedKind(3),
+            NaturalizationScout.closedKind(NaturalizationScout.extraWindow),
           ),
       isTrue,
     );
