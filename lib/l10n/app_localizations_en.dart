@@ -23145,7 +23145,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get galaSub =>
-      'The year\'s awards: the best of each continent, the young player, the Team of the Year and the Player of the Year.';
+      'The year\'s awards: the best of each continent, the young player, the best goalkeeper, the Team of the Year and the Player of the Year.';
 
   @override
   String get galaSkipToResults => 'Skip to the results';

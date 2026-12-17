@@ -23483,7 +23483,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get galaSub =>
-      'Nagrade godine: najbolji sa svakog kontinenta, mladi igrač, tim godine i igrač godine.';
+      'Nagrade godine: najbolji sa svakog kontinenta, mladi igrač, najbolji golman, tim godine i igrač godine.';
 
   @override
   String get galaSkipToResults => 'Preskoči na rezultate';

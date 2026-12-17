@@ -5838,7 +5838,7 @@
   "euro28RunnersUpDirect": "Zöld: a {count} legjobb csoportmásodik egyenesen a döntő tornára jut",
   "euro28RunnersUpOrder": "Sorrend: pontszám, majd gólkülönbség, szerzett gólok és győzelmek.",
   "galaTitle": "Nemzetek Gálája {year}",
-  "galaSub": "Az év díjai: minden kontinens legjobbja, a fiatal játékos, az év csapata és az év játékosa.",
+  "galaSub": "Az év díjai: minden kontinens legjobbja, a fiatal játékos, a legjobb kapus, az év csapata és az év játékosa.",
   "galaSkipToResults": "Ugrás az eredményekhez",
   "galaCatContinents": "Minden kontinens legjobbja",
   "galaContinentBest": "Legjobb játékos: {continent}",

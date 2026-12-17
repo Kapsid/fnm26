@@ -23238,7 +23238,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get galaSub =>
-      'Los premios del año: el mejor de cada continente, el jugador joven, el equipo del año y el jugador del año.';
+      'Los premios del año: el mejor de cada continente, el jugador joven, el mejor portero, el equipo del año y el jugador del año.';
 
   @override
   String get galaSkipToResults => 'Ir a los resultados';

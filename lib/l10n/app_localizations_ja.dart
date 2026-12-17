@@ -22307,7 +22307,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get galaSub => '年間表彰：各大陸の最優秀選手、最優秀若手選手、年間ベストイレブン、年間最優秀選手。';
+  String get galaSub => '年間表彰：各大陸の最優秀選手、最優秀若手選手、最優秀ゴールキーパー、年間ベストイレブン、年間最優秀選手。';
 
   @override
   String get galaSkipToResults => '結果へ進む';

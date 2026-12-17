@@ -5838,7 +5838,7 @@
   "euro28RunnersUpDirect": "Groen: de {count} beste nummers twee gaan direct naar het eindtoernooi",
   "euro28RunnersUpOrder": "Volgorde op punten, dan doelsaldo, gemaakte doelpunten en overwinningen.",
   "galaTitle": "Gala der Naties {year}",
-  "galaSub": "De prijzen van het jaar: de beste van elk continent, de jonge speler, het team van het jaar en de speler van het jaar.",
+  "galaSub": "De prijzen van het jaar: de beste van elk continent, de jonge speler, de beste keeper, het team van het jaar en de speler van het jaar.",
   "galaSkipToResults": "Naar de uitslagen",
   "galaCatContinents": "De beste van elk continent",
   "galaContinentBest": "Beste speler: {continent}",

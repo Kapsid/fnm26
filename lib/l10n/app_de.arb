@@ -5838,7 +5838,7 @@
   "euro28RunnersUpDirect": "Grün: die {count} besten Gruppenzweiten fahren direkt zur Endrunde",
   "euro28RunnersUpOrder": "Reihenfolge nach Punkten, dann Tordifferenz, erzielten Toren und Siegen.",
   "galaTitle": "Gala der Nationen {year}",
-  "galaSub": "Die Auszeichnungen des Jahres: die Besten jedes Kontinents, der junge Spieler, das Team des Jahres und der Spieler des Jahres.",
+  "galaSub": "Die Auszeichnungen des Jahres: die Besten jedes Kontinents, der junge Spieler, der beste Torhüter, das Team des Jahres und der Spieler des Jahres.",
   "galaSkipToResults": "Zu den Ergebnissen",
   "galaCatContinents": "Die Besten jedes Kontinents",
   "galaContinentBest": "Bester Spieler: {continent}",

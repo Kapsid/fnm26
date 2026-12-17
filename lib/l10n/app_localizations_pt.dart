@@ -23234,7 +23234,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get galaSub =>
-      'Os prémios do ano: o melhor de cada continente, o jogador jovem, a equipa do ano e o jogador do ano.';
+      'Os prémios do ano: o melhor de cada continente, o jogador jovem, o melhor guarda-redes, a equipa do ano e o jogador do ano.';
 
   @override
   String get galaSkipToResults => 'Ir para os resultados';
@@ -23272,10 +23272,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get awardTeamOfYear => 'Equipa do ano';
 
   @override
-  String get awardGoalkeeperOfYear => 'Goleiro do ano';
+  String get awardGoalkeeperOfYear => 'Guarda-redes do ano';
 
   @override
-  String get galaCatKeeper => 'Melhor goleiro';
+  String get galaCatKeeper => 'Melhor guarda-redes';
 
   @override
   String newsGalaOwnTitle(int year) {

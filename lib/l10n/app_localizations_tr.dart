@@ -23020,7 +23020,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get galaSub =>
-      'Yılın ödülleri: her kıtanın en iyisi, genç oyuncu, yılın takımı ve yılın oyuncusu.';
+      'Yılın ödülleri: her kıtanın en iyisi, genç oyuncu, en iyi kaleci, yılın takımı ve yılın oyuncusu.';
 
   @override
   String get galaSkipToResults => 'Sonuçlara geç';

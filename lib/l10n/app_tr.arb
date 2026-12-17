@@ -5838,7 +5838,7 @@
   "euro28RunnersUpDirect": "Yeşil: en iyi {count} ikinci doğrudan finallere gider",
   "euro28RunnersUpOrder": "Sıralama puana, sonra averaja, atılan gole ve galibiyete göre.",
   "galaTitle": "Uluslar Gecesi {year}",
-  "galaSub": "Yılın ödülleri: her kıtanın en iyisi, genç oyuncu, yılın takımı ve yılın oyuncusu.",
+  "galaSub": "Yılın ödülleri: her kıtanın en iyisi, genç oyuncu, en iyi kaleci, yılın takımı ve yılın oyuncusu.",
   "galaSkipToResults": "Sonuçlara geç",
   "galaCatContinents": "Her kıtanın en iyisi",
   "galaContinentBest": "En iyi oyuncu: {continent}",

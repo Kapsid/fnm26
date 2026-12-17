@@ -5838,7 +5838,7 @@
   "euro28RunnersUpDirect": "绿色：成绩最好的{count}个小组第二直接晋级决赛圈",
   "euro28RunnersUpOrder": "依次按积分、净胜球、进球数和胜场数排名。",
   "galaTitle": "国家盛典 {year}",
-  "galaSub": "年度奖项：各大洲最佳球员、最佳年轻球员、年度最佳阵容和年度最佳球员。",
+  "galaSub": "年度奖项：各大洲最佳球员、最佳年轻球员、最佳门将、年度最佳阵容和年度最佳球员。",
   "galaSkipToResults": "跳至结果",
   "galaCatContinents": "各大洲最佳",
   "galaContinentBest": "最佳球员：{continent}",

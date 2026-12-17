@@ -22741,7 +22741,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get galaSub =>
-      'รางวัลประจำปี: ยอดเยี่ยมของแต่ละทวีป ผู้เล่นดาวรุ่ง ทีมแห่งปี และผู้เล่นแห่งปี';
+      'รางวัลประจำปี: ยอดเยี่ยมของแต่ละทวีป ผู้เล่นดาวรุ่ง ผู้รักษาประตูยอดเยี่ยม ทีมแห่งปี และผู้เล่นแห่งปี';
 
   @override
   String get galaSkipToResults => 'ข้ามไปที่ผลรางวัล';

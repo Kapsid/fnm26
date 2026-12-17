@@ -5838,7 +5838,7 @@
   "euro28RunnersUpDirect": "Berde: ang {count} pinakamahusay na pumangalawa ay diretso sa finals",
   "euro28RunnersUpOrder": "Inayos ayon sa puntos, saka goal difference, golong naiskor at panalo.",
   "galaTitle": "Gala ng mga Bansa {year}",
-  "galaSub": "Mga gantimpala ng taon: ang pinakamahusay sa bawat kontinente, ang batang manlalaro, ang Koponan ng Taon at ang Manlalaro ng Taon.",
+  "galaSub": "Mga gantimpala ng taon: ang pinakamahusay sa bawat kontinente, ang batang manlalaro, ang pinakamahusay na goalkeeper, ang Koponan ng Taon at ang Manlalaro ng Taon.",
   "galaSkipToResults": "Lumaktaw sa mga resulta",
   "galaCatContinents": "Pinakamahusay sa bawat kontinente",
   "galaContinentBest": "Pinakamahusay na manlalaro: {continent}",

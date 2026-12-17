@@ -23153,7 +23153,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get galaSub =>
-      'Mga gantimpala ng taon: ang pinakamahusay sa bawat kontinente, ang batang manlalaro, ang Koponan ng Taon at ang Manlalaro ng Taon.';
+      'Mga gantimpala ng taon: ang pinakamahusay sa bawat kontinente, ang batang manlalaro, ang pinakamahusay na goalkeeper, ang Koponan ng Taon at ang Manlalaro ng Taon.';
 
   @override
   String get galaSkipToResults => 'Lumaktaw sa mga resulta';

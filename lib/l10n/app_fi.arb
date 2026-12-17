@@ -5838,7 +5838,7 @@
   "euro28RunnersUpDirect": "Vihreä: {count} parasta kakkosta pääsee suoraan lopputurnaukseen",
   "euro28RunnersUpOrder": "Järjestys pisteiden, sitten maalieron, tehtyjen maalien ja voittojen mukaan.",
   "galaTitle": "Kansakuntien gaala {year}",
-  "galaSub": "Vuoden palkinnot: jokaisen maanosan paras, nuori pelaaja, vuoden joukkue ja vuoden pelaaja.",
+  "galaSub": "Vuoden palkinnot: jokaisen maanosan paras, nuori pelaaja, paras maalivahti, vuoden joukkue ja vuoden pelaaja.",
   "galaSkipToResults": "Siirry tuloksiin",
   "galaCatContinents": "Jokaisen maanosan paras",
   "galaContinentBest": "Paras pelaaja: {continent}",

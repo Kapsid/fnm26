@@ -23114,7 +23114,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get galaSub =>
-      'Årets priser: den bedste fra hvert kontinent, den unge spiller, årets hold og årets spiller.';
+      'Årets priser: den bedste fra hvert kontinent, den unge spiller, den bedste målmand, årets hold og årets spiller.';
 
   @override
   String get galaSkipToResults => 'Spring til resultaterne';

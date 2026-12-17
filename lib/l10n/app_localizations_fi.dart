@@ -23194,7 +23194,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get galaSub =>
-      'Vuoden palkinnot: jokaisen maanosan paras, nuori pelaaja, vuoden joukkue ja vuoden pelaaja.';
+      'Vuoden palkinnot: jokaisen maanosan paras, nuori pelaaja, paras maalivahti, vuoden joukkue ja vuoden pelaaja.';
 
   @override
   String get galaSkipToResults => 'Siirry tuloksiin';

@@ -23560,7 +23560,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get galaSub =>
-      'Premiile anului: cel mai bun de pe fiecare continent, tânărul jucător, echipa anului și jucătorul anului.';
+      'Premiile anului: cel mai bun de pe fiecare continent, tânărul jucător, cel mai bun portar, echipa anului și jucătorul anului.';
 
   @override
   String get galaSkipToResults => 'Sari la rezultate';

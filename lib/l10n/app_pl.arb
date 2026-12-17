@@ -5838,7 +5838,7 @@
   "euro28RunnersUpDirect": "Zielony: {count} najlepszych drużyn z drugich miejsc awansuje bezpośrednio do turnieju finałowego",
   "euro28RunnersUpOrder": "Kolejność według punktów, potem różnicy bramek, strzelonych goli i zwycięstw.",
   "galaTitle": "Gala Narodów {year}",
-  "galaSub": "Nagrody roku: najlepszy z każdego kontynentu, młody zawodnik, drużyna roku i piłkarz roku.",
+  "galaSub": "Nagrody roku: najlepszy z każdego kontynentu, młody zawodnik, najlepszy bramkarz, drużyna roku i piłkarz roku.",
   "galaSkipToResults": "Przejdź do wyników",
   "galaCatContinents": "Najlepsi z każdego kontynentu",
   "galaContinentBest": "Najlepszy zawodnik: {continent}",

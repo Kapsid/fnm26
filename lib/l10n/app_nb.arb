@@ -5838,7 +5838,7 @@
   "euro28RunnersUpDirect": "Grønn: de {count} beste gruppetoerne går rett til sluttspillet",
   "euro28RunnersUpOrder": "Rekkefølge etter poeng, så målforskjell, scorede mål og seire.",
   "galaTitle": "Nasjonenes gala {year}",
-  "galaSub": "Årets priser: den beste fra hvert kontinent, den unge spilleren, årets lag og årets spiller.",
+  "galaSub": "Årets priser: den beste fra hvert kontinent, den unge spilleren, den beste keeperen, årets lag og årets spiller.",
   "galaSkipToResults": "Hopp til resultatene",
   "galaCatContinents": "Den beste fra hvert kontinent",
   "galaContinentBest": "Beste spiller: {continent}",

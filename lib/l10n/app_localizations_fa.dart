@@ -23091,7 +23091,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get galaSub =>
-      'جوایز سال: بهترین هر قاره، بازیکن جوان، تیم سال و بازیکن سال.';
+      'جوایز سال: بهترین هر قاره، بازیکن جوان، بهترین دروازه‌بان، تیم سال و بازیکن سال.';
 
   @override
   String get galaSkipToResults => 'رفتن به نتایج';

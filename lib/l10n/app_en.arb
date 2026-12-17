@@ -35737,7 +35737,7 @@
       }
     }
   },
-  "galaSub": "The year's awards: the best of each continent, the young player, the Team of the Year and the Player of the Year.",
+  "galaSub": "The year's awards: the best of each continent, the young player, the best goalkeeper, the Team of the Year and the Player of the Year.",
   "@galaSub": {
     "description": "Sheet subtitle: what the year-end awards event shows."
   },

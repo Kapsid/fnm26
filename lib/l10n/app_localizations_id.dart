@@ -23015,7 +23015,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get galaSub =>
-      'Penghargaan tahun ini: yang terbaik dari tiap benua, pemain muda, tim terbaik tahun ini, dan pemain terbaik tahun ini.';
+      'Penghargaan tahun ini: yang terbaik dari tiap benua, pemain muda, kiper terbaik, tim terbaik tahun ini, dan pemain terbaik tahun ini.';
 
   @override
   String get galaSkipToResults => 'Lompat ke hasil';

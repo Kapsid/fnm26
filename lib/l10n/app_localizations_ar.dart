@@ -23449,7 +23449,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get galaSub =>
-      'جوائز العام: الأفضل في كل قارة، واللاعب الشاب، وفريق العام، ولاعب العام.';
+      'جوائز العام: الأفضل في كل قارة، واللاعب الشاب، وأفضل حارس مرمى، وفريق العام، ولاعب العام.';
 
   @override
   String get galaSkipToResults => 'انتقل إلى النتائج';

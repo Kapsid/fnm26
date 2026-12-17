@@ -35335,7 +35335,7 @@ abstract class AppLocalizations {
   /// Sheet subtitle: what the year-end awards event shows.
   ///
   /// In en, this message translates to:
-  /// **'The year\'s awards: the best of each continent, the young player, the Team of the Year and the Player of the Year.'**
+  /// **'The year\'s awards: the best of each continent, the young player, the best goalkeeper, the Team of the Year and the Player of the Year.'**
   String get galaSub;
 
   /// Button: skip the whole awards ceremony and go straight to the results.

@@ -23500,7 +23500,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get galaSub =>
-      'Ocenění roku: nejlepší hráč každého kontinentu, mladý hráč, tým roku a hráč roku.';
+      'Ocenění roku: nejlepší hráč každého kontinentu, mladý hráč, nejlepší brankář, tým roku a hráč roku.';
 
   @override
   String get galaSkipToResults => 'Přeskočit na výsledky';

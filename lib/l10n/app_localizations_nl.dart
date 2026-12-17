@@ -23221,7 +23221,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get galaSub =>
-      'De prijzen van het jaar: de beste van elk continent, de jonge speler, het team van het jaar en de speler van het jaar.';
+      'De prijzen van het jaar: de beste van elk continent, de jonge speler, de beste keeper, het team van het jaar en de speler van het jaar.';
 
   @override
   String get galaSkipToResults => 'Naar de uitslagen';

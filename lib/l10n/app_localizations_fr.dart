@@ -23312,7 +23312,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get galaSub =>
-      'Les récompenses de l\'année : le meilleur de chaque continent, le jeune joueur, l\'équipe de l\'année et le joueur de l\'année.';
+      'Les récompenses de l\'année : le meilleur de chaque continent, le jeune joueur, le meilleur gardien, l\'équipe de l\'année et le joueur de l\'année.';
 
   @override
   String get galaSkipToResults => 'Passer aux résultats';

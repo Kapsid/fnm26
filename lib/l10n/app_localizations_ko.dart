@@ -22371,7 +22371,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get galaSub => '올해의 시상: 대륙별 최고 선수, 영플레이어, 올해의 팀, 올해의 선수.';
+  String get galaSub => '올해의 시상: 대륙별 최고 선수, 영플레이어, 최우수 골키퍼, 올해의 팀, 올해의 선수.';
 
   @override
   String get galaSkipToResults => '결과로 건너뛰기';

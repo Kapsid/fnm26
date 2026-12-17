@@ -23400,7 +23400,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get galaSub =>
-      'Награды года: лучший на каждом континенте, молодой игрок, команда года и игрок года.';
+      'Награды года: лучший на каждом континенте, молодой игрок, лучший вратарь, команда года и игрок года.';
 
   @override
   String get galaSkipToResults => 'К результатам';

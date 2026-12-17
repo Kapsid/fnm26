@@ -22294,7 +22294,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get galaSub => '年度奖项：各大洲最佳球员、最佳年轻球员、年度最佳阵容和年度最佳球员。';
+  String get galaSub => '年度奖项：各大洲最佳球员、最佳年轻球员、最佳门将、年度最佳阵容和年度最佳球员。';
 
   @override
   String get galaSkipToResults => '跳至结果';

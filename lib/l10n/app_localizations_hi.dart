@@ -23009,7 +23009,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get galaSub =>
-      'साल के पुरस्कार: हर महाद्वीप का सर्वश्रेष्ठ, युवा खिलाड़ी, साल की टीम और साल का खिलाड़ी।';
+      'साल के पुरस्कार: हर महाद्वीप का सर्वश्रेष्ठ, युवा खिलाड़ी, सर्वश्रेष्ठ गोलकीपर, साल की टीम और साल का खिलाड़ी।';
 
   @override
   String get galaSkipToResults => 'नतीजों पर जाएँ';

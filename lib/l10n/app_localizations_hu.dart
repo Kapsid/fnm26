@@ -23055,7 +23055,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get galaSub =>
-      'Az év díjai: minden kontinens legjobbja, a fiatal játékos, az év csapata és az év játékosa.';
+      'Az év díjai: minden kontinens legjobbja, a fiatal játékos, a legjobb kapus, az év csapata és az év játékosa.';
 
   @override
   String get galaSkipToResults => 'Ugrás az eredményekhez';

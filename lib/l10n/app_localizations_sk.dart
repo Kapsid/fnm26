@@ -23541,7 +23541,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get galaSub =>
-      'Ocenenia roka: najlepší hráč každého kontinentu, mladý hráč, tím roka a hráč roka.';
+      'Ocenenia roka: najlepší hráč každého kontinentu, mladý hráč, najlepší brankár, tím roka a hráč roka.';
 
   @override
   String get galaSkipToResults => 'Preskočiť na výsledky';

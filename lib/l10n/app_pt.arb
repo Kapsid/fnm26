@@ -5838,7 +5838,7 @@
   "euro28RunnersUpDirect": "Verde: os {count} melhores segundos vão diretamente à fase final",
   "euro28RunnersUpOrder": "Ordem por pontos, depois saldo de gols, gols marcados e vitórias.",
   "galaTitle": "Gala das Nações {year}",
-  "galaSub": "Os prémios do ano: o melhor de cada continente, o jogador jovem, a equipa do ano e o jogador do ano.",
+  "galaSub": "Os prémios do ano: o melhor de cada continente, o jogador jovem, o melhor guarda-redes, a equipa do ano e o jogador do ano.",
   "galaSkipToResults": "Ir para os resultados",
   "galaCatContinents": "O melhor de cada continente",
   "galaContinentBest": "Melhor jogador: {continent}",
@@ -5929,6 +5929,6 @@
   "ncZoneRelegated": "Despromovida",
   "ncZoneFaded": "Esbatido: ainda por decidir",
   "ncFourthsRanking": "Classificação dos quartos classificados",
-  "awardGoalkeeperOfYear": "Goleiro do ano",
-  "galaCatKeeper": "Melhor goleiro"
+  "awardGoalkeeperOfYear": "Guarda-redes do ano",
+  "galaCatKeeper": "Melhor guarda-redes"
 }

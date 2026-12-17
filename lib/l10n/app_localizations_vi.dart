@@ -22956,7 +22956,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get galaSub =>
-      'Giải thưởng của năm: người xuất sắc nhất mỗi châu lục, cầu thủ trẻ, đội hình tiêu biểu và cầu thủ của năm.';
+      'Giải thưởng của năm: người xuất sắc nhất mỗi châu lục, cầu thủ trẻ, thủ môn xuất sắc nhất, đội hình tiêu biểu và cầu thủ của năm.';
 
   @override
   String get galaSkipToResults => 'Chuyển đến kết quả';

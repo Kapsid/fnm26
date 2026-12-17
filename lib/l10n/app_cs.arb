@@ -5838,7 +5838,7 @@
   "euro28RunnersUpDirect": "Zelená: {count} nejlepších týmů z druhých míst postupuje přímo na závěrečný turnaj",
   "euro28RunnersUpOrder": "Pořadí podle bodů, pak rozdílu skóre, vstřelených gólů a výher.",
   "galaTitle": "Gala národů {year}",
-  "galaSub": "Ocenění roku: nejlepší hráč každého kontinentu, mladý hráč, tým roku a hráč roku.",
+  "galaSub": "Ocenění roku: nejlepší hráč každého kontinentu, mladý hráč, nejlepší brankář, tým roku a hráč roku.",
   "galaSkipToResults": "Přeskočit na výsledky",
   "galaCatContinents": "Nejlepší z každého kontinentu",
   "galaContinentBest": "Nejlepší hráč: {continent}",

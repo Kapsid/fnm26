@@ -5838,7 +5838,7 @@
   "euro28RunnersUpDirect": "Зелено: {count} најбољих другопласираних иде директно на завршни турнир",
   "euro28RunnersUpOrder": "Редослед по бодовима, затим гол-разлици, датим головима и победама.",
   "galaTitle": "Gala nacija {year}",
-  "galaSub": "Nagrade godine: najbolji sa svakog kontinenta, mladi igrač, tim godine i igrač godine.",
+  "galaSub": "Nagrade godine: najbolji sa svakog kontinenta, mladi igrač, najbolji golman, tim godine i igrač godine.",
   "galaSkipToResults": "Preskoči na rezultate",
   "galaCatContinents": "Najbolji sa svakog kontinenta",
   "galaContinentBest": "Najbolji igrač: {continent}",
