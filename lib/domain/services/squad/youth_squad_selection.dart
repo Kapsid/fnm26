@@ -173,7 +173,7 @@ abstract final class YouthSquadSelection {
       for (final p in [...ranked, ...lowerRanked]..sort(byRead))
         if (priority.contains(p.id)) p.id,
     }.take(size).toSet();
-    _fill(picked, ranked, formation, size);
+    _fill(picked, ranked, formation, size, {for (final p in all) p.id: p});
     // What the lower pool can spare: never more than [maxBorrow] (a priority
     // player of the lower pool counts), never below its own side's floor.
     int borrowed() => picked.where(lowerIds.contains).length;
@@ -338,14 +338,20 @@ abstract final class YouthSquadSelection {
 
   /// [SquadSelection.bestQuality]'s shape rule over [ranked], on top of what
   /// is already [picked].
+  ///
+  /// [known] is every player [picked] may already hold: a priority boy of
+  /// the lower pool is named before the fill and is not in [ranked] (1.2.1
+  /// tester crash: "Null check operator used on a null value" on the U-21
+  /// hub and lineup when a U-19 boy was a U-21 priority player).
   static void _fill(
     Set<int> picked,
     List<Player> ranked,
     Formation formation,
     int max,
+    Map<int, Player> known,
   ) {
     bool isGk(Player p) => p.position.category == PositionCategory.goalkeeper;
-    final byId = {for (final p in ranked) p.id: p};
+    final byId = {...known, for (final p in ranked) p.id: p};
     final fielded = <PositionCategory, int>{};
     for (final pos in formation.positions) {
       fielded[pos.category] = (fielded[pos.category] ?? 0) + 1;

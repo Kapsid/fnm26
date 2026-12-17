@@ -32,12 +32,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// badge, and the manager's look (his figure, frame and signature on the
 /// manager card and share cards).
 ///
-/// Held back from 1.2.0 to get the release out (owner, 2026-12-09), back on
-/// for 1.2.1 (owner, 2026-12-15). Off: no Studio row in Settings or link on the paywall, the pack
+/// Held back from 1.2.0 to get the release out (owner, 2026-12-09); held back
+/// again from this release (owner, 2026-12-17), the code stays. Off: no Studio row in Settings or link on the paywall, the pack
 /// service never starts (nothing is asked of the store, nothing is owned, so
 /// every perk is off), and the manager card shows no figure or frame. The kit
 /// designer is free and reached from Settings and the squad, so it stays.
-const bool kSupporterStudio = true;
+const bool kSupporterStudio = false;
 
 final supporterStudioEnabledProvider = Provider<bool>(
   (ref) => kSupporterStudio,

@@ -185,6 +185,29 @@ void main() {
           seed: 1,
         );
 
+    test('a U-19 boy who is a U-21 priority player is named without a '
+        'crash (1.2.1 tester: null check on the U-21 hub)', () {
+      final own = band(1000, 23, 21, 60);
+      final lower = band(2000, 23, 18, 50);
+      final keeperBoy = lower.firstWhere(
+        (p) => p.position == PlayerPosition.gk,
+      );
+      final r = YouthSquadSelection.pick(
+        level: TeamLevel.u21,
+        eligible: own,
+        lowerPool: lower,
+        claimed: const {},
+        priority: {lower[1].id, keeperBoy.id},
+        philosophy: YouthPhilosophy.results,
+        eye: StaffTier.elite,
+        formation: Formation.f433,
+        absences: const {},
+        seed: 1,
+      );
+      expect(r.ids, containsAll([lower[1].id, keeperBoy.id]));
+      expect(r.ids, hasLength(23));
+    });
+
     test('takes at most four from the U-19, only clearly better ones', () {
       final own = band(1000, 23, 21, 60);
       final lower = [...band(2000, 19, 18, 50), ...band(3000, 4, 18, 75)];

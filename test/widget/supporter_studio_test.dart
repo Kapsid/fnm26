@@ -114,20 +114,15 @@ void main() {
       expect(find.textContaining('Supporter'), findsNothing);
     });
 
-    testWidgets('back in 1.2.1: with Unlimited, Settings lists the Studio '
-        'by default', (tester) async {
-      expect(kSupporterStudio, isTrue);
+    testWidgets('held back: even with Unlimited, Settings does not list '
+        'the Studio', (tester) async {
+      expect(kSupporterStudio, isFalse);
       await tester.pumpApp(
         const SettingsScreen(),
         overrides: [premiumUnlockedProvider.overrideWith((ref) => true)],
       );
       await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(
-        find.byKey(StudioSettingsRow.rowKey),
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
-      expect(find.byKey(StudioSettingsRow.rowKey), findsOneWidget);
+      expect(find.byKey(StudioSettingsRow.rowKey), findsNothing);
     });
 
     testWidgets(
