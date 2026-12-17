@@ -504,6 +504,16 @@ class AwardService {
     );
     best = _winnerFirst(best, handedTo(AwardKind.playerOfYear));
     young = _winnerFirst(young, handedTo(AwardKind.youngPlayerOfYear));
+    // The Player of the Year is always in the Team of the Year.
+    final team = byStanding
+        ? gala.team
+        : AwardsNight.withStar(
+            gala.team,
+            best.first,
+            positionOf: (e) => e.profile.position,
+            scoreOf: (e) => e.total,
+            idOf: (e) => e.playerId,
+          );
     final bestSuccess = best.first.team > 0
         ? PlayerOfYear.success(best.first.line, awardYear.trophies)
         : PotySuccess.none;
@@ -531,7 +541,7 @@ class AwardService {
     for (final (entry, kind) in [
       for (final list in gala.continents.values)
         (list.first, AwardKind.continentPlayerOfYear),
-      for (final e in gala.team.values) (e, AwardKind.teamOfYear),
+      for (final e in team.values) (e, AwardKind.teamOfYear),
     ]) {
       if (galaHanded.contains((kind, entry.playerId))) continue;
       await comp.recordPlayerHonour(
@@ -559,7 +569,7 @@ class AwardService {
             (slot: conf.name, place: await placeOf(list[i], i + 1)),
       ],
       team: [
-        for (final MapEntry(key: slot, value: e) in gala.team.entries)
+        for (final MapEntry(key: slot, value: e) in team.entries)
           (slot: slot.name, place: await placeOf(e, 1)),
       ],
       success: bestSuccess,

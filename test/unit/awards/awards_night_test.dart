@@ -341,4 +341,44 @@ void main() {
     // A year filed before the gala has none.
     expect(decodeGala(encodePotyVote(vote)).team, isEmpty);
   });
+
+  test('the Player of the Year is always in the Team of the Year', () {
+    // A strong world: the star's slot is taken by better-scored men, and his
+    // nation already has two in the eleven.
+    final field = _world();
+    final team = AwardsNight.teamOfYear(field);
+    final star = _c(
+      9999,
+      PlayerPosition.am,
+      nation: team.values.first.nationId,
+      score: 1,
+    );
+    expect(team.values.any((c) => c.playerId == star.playerId), isFalse);
+    final withStar = AwardsNight.withStar(
+      team,
+      star,
+      positionOf: (c) => c.position,
+      scoreOf: (c) => c.score,
+      idOf: (c) => c.playerId,
+    );
+    expect(withStar.values.where((c) => c.playerId == 9999), hasLength(1));
+    expect(withStar.length, team.length);
+    // In a midfield slot (an attacking midfielder plays in the three).
+    final slot = withStar.entries
+        .firstWhere((e) => e.value.playerId == 9999)
+        .key;
+    expect([XiSlot.lcm, XiSlot.rcm, XiSlot.dm], contains(slot));
+    // Already in: unchanged.
+    final inTeam = team.values.first;
+    expect(
+      AwardsNight.withStar(
+        team,
+        inTeam,
+        positionOf: (c) => c.position,
+        scoreOf: (c) => c.score,
+        idOf: (c) => c.playerId,
+      ),
+      team,
+    );
+  });
 }

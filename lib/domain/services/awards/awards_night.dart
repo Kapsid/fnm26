@@ -225,4 +225,43 @@ abstract final class AwardsNight {
         if (out[slot] case final c?) slot: c,
     };
   }
+
+  /// [team] with [star] (the Player of the Year) in it (1.2.1, tester: "the
+  /// best player in the world is not in the Team of the Year"). Nothing
+  /// changes when he is already in. Otherwise he takes a slot that accepts
+  /// his position (his own position first, then the nearest, as
+  /// [teamOfYear] fills them), replacing the weakest of those slots'
+  /// holders; a slot left empty is taken first. [positionOf], [scoreOf] and
+  /// [idOf] read an entry.
+  static Map<XiSlot, T> withStar<T>(
+    Map<XiSlot, T> team,
+    T star, {
+    required PlayerPosition Function(T) positionOf,
+    required double Function(T) scoreOf,
+    required int Function(T) idOf,
+  }) {
+    if (team.values.any((e) => idOf(e) == idOf(star))) return team;
+    final pos = positionOf(star);
+    for (var rank = 0; rank < 4; rank++) {
+      final slots = [
+        for (final slot in XiSlot.values)
+          if (_accepts(slot).length > rank && _accepts(slot)[rank] == pos) slot,
+      ];
+      if (slots.isEmpty) continue;
+      final empty = slots.where((s) => !team.containsKey(s)).firstOrNull;
+      final slot =
+          empty ??
+          (slots..sort(
+                (a, b) => scoreOf(team[a] as T).compareTo(
+                  scoreOf(team[b] as T),
+                ),
+              ))
+              .first;
+      return {
+        for (final s in XiSlot.values)
+          if (s == slot) s: star else if (team[s] case final e?) s: e,
+      };
+    }
+    return team;
+  }
 }
