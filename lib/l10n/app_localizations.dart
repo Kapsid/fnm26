@@ -12835,7 +12835,7 @@ abstract class AppLocalizations {
   /// Award card: the winner's mean match mark over the year.
   ///
   /// In en, this message translates to:
-  /// **'Marked {value}'**
+  /// **'Rating {value}'**
   String potyRatingValue(String value);
 
   /// Inbox: the year's player award.
@@ -35822,6 +35822,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View player'**
   String get youthViewPlayer;
+
+  /// Awards card, compact mono stat (fits one line at 320 px): caps (appearances) this year, e.g. '8 CAPS'.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 CAP} other{{count} CAPS}}'**
+  String galaStatCaps(int count);
+
+  /// Awards card, compact mono stat (fits one line at 320 px): goals this year, e.g. '5 G'.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} G'**
+  String galaStatGoals(int count);
+
+  /// Awards card, compact mono stat (fits one line at 320 px): clean sheets this year, e.g. '5 CS'.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} CS'**
+  String galaStatCleanSheets(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -5918,5 +5918,8 @@
   "deptStatNaturalisation": "Aanbodkans {value}",
   "deptStatBoard": "Geduld {value}",
   "msgYouthReadyTitle": "{team}: {name} is klaar voor het A-elftal",
-  "youthViewPlayer": "Speler bekijken"
+  "youthViewPlayer": "Speler bekijken",
+  "galaStatCaps": "{count} INT",
+  "galaStatGoals": "{count} G",
+  "galaStatCleanSheets": "{count} CS"
 }

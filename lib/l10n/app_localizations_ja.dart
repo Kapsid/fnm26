@@ -22609,4 +22609,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get youthViewPlayer => '選手を見る';
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count試合';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count得点';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count完封';
+  }
 }

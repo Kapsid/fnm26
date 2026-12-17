@@ -5918,5 +5918,8 @@
   "deptStatNaturalisation": "Erbjudandechans {value}",
   "deptStatBoard": "Tålamod {value}",
   "msgYouthReadyTitle": "{team}: {name} är redo för A-landslaget",
-  "youthViewPlayer": "Visa spelare"
+  "youthViewPlayer": "Visa spelare",
+  "galaStatCaps": "{count} LS",
+  "galaStatGoals": "{count} M",
+  "galaStatCleanSheets": "{count} HN"
 }

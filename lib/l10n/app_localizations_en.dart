@@ -8404,7 +8404,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String potyRatingValue(String value) {
-    return 'Marked $value';
+    return 'Rating $value';
   }
 
   @override
@@ -23452,4 +23452,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get youthViewPlayer => 'View player';
+
+  @override
+  String galaStatCaps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count CAPS',
+      one: '1 CAP',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count G';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count CS';
+  }
 }

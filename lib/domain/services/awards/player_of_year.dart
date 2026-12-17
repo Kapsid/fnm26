@@ -18,6 +18,11 @@ typedef VoterProfile = ({
   int overall,
 });
 
+/// The team success a Player of the Year's win rests on, shown on his card
+/// (1.2.1): the strongest title his nation won that year with him playing in
+/// it, or [none].
+enum PotySuccess { none, worldChampion, continentalChampion, nationsCup }
+
 /// One of the world's best, as a short ballot may name him (see
 /// [PlayerOfYear.rank]'s `elite`).
 typedef EliteMan = ({VoterProfile profile, int nationId});
@@ -223,6 +228,48 @@ abstract final class PlayerOfYear {
     return total;
   }
 
+  /// At most this much of a man's trophies counts per point of his own year
+  /// (plus [teamCapFree]): 1.2.1, a World Champion's squad man with four
+  /// caps and a 6.97 mark won the award on his nation's title alone, below
+  /// every continent's best. His own year must carry him; the trophies only
+  /// lift a man who played well in them.
+  static const double teamCapRatio = 1.0;
+
+  /// What a title is worth to a man whatever his own year.
+  static const double teamCapFree = 4;
+
+  /// [team] points, capped by the man's own year ([individual], after
+  /// standing): see [teamCapRatio].
+  static double cappedTeam(double team, double individual) =>
+      math.min(team, teamCapFree + individual * teamCapRatio);
+
+  /// The fewest caps the Player of the Year himself must have (1.2.1): the
+  /// ballot's floor may fall to three in a thin year, but the winner of the
+  /// main award has played at least this many when anybody on it has.
+  static const int bestMinApps = 5;
+
+  /// The strongest title [l]'s nation won this year with him playing in it
+  /// (see [PotySuccess]).
+  static PotySuccess success(YearLine l, List<TrophyResult> trophies) {
+    var out = PotySuccess.none;
+    for (final t in trophies) {
+      if (t.placeOf(l.nationId) != 1) continue;
+      final c = l.competitions[t.competitionId];
+      if (c == null || c.apps == 0) continue;
+      final s = switch (t.family) {
+        TrophyFamily.worldChampionship => PotySuccess.worldChampion,
+        TrophyFamily.continental => PotySuccess.continentalChampion,
+        TrophyFamily.nationsCup => PotySuccess.nationsCup,
+        TrophyFamily.clash => PotySuccess.none,
+      };
+      if (s != PotySuccess.none &&
+          (out == PotySuccess.none || s.index < out.index)) {
+        out = s;
+      }
+    }
+    return out;
+  }
+
   /// A finish's full value, before his share.
   static double trophyPoints(TrophyResult t, int place) => switch (t.family) {
     TrophyFamily.worldChampionship => worldChampionship[place - 1],
@@ -404,7 +451,11 @@ abstract final class PlayerOfYear {
           individual:
               individual(l, p.position.category, minApps: floor) *
               standing(p.overall),
-          team: team(l, year.trophies),
+          team: cappedTeam(
+            team(l, year.trophies),
+            individual(l, p.position.category, minApps: floor) *
+                standing(p.overall),
+          ),
           honours: PlayerOfYear.honours(hs[l.playerId] ?? const []),
         ),
       );

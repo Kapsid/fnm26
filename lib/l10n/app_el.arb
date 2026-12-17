@@ -5918,5 +5918,8 @@
   "deptStatNaturalisation": "Πιθανότητα πρότασης {value}",
   "deptStatBoard": "Υπομονή {value}",
   "msgYouthReadyTitle": "{team}: Ο {name} είναι έτοιμος για την Εθνική ανδρών",
-  "youthViewPlayer": "Προβολή παίκτη"
+  "youthViewPlayer": "Προβολή παίκτη",
+  "galaStatCaps": "{count} ΣΥΜ",
+  "galaStatGoals": "{count} Γ",
+  "galaStatCleanSheets": "{count} ΑΠ"
 }

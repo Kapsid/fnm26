@@ -5918,5 +5918,8 @@
   "deptStatNaturalisation": "Teklif şansı {value}",
   "deptStatBoard": "Sabır {value}",
   "msgYouthReadyTitle": "{team}: {name} A Millî Takım'a hazır",
-  "youthViewPlayer": "Oyuncuyu gör"
+  "youthViewPlayer": "Oyuncuyu gör",
+  "galaStatCaps": "{count} MAÇ",
+  "galaStatGoals": "{count} G",
+  "galaStatCleanSheets": "{count} GY"
 }

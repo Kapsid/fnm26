@@ -5918,5 +5918,8 @@
   "deptStatNaturalisation": "打診確率 {value}",
   "deptStatBoard": "猶予 {value}",
   "msgYouthReadyTitle": "{team}：{name}はA代表に準備万端",
-  "youthViewPlayer": "選手を見る"
+  "youthViewPlayer": "選手を見る",
+  "galaStatCaps": "{count}試合",
+  "galaStatGoals": "{count}得点",
+  "galaStatCleanSheets": "{count}完封"
 }

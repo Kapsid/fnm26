@@ -5918,5 +5918,8 @@
   "deptStatNaturalisation": "Шанса за понуду {value}",
   "deptStatBoard": "Стрпљење {value}",
   "msgYouthReadyTitle": "{team}: {name} је спреман за А репрезентацију",
-  "youthViewPlayer": "Прикажи играча"
+  "youthViewPlayer": "Прикажи играча",
+  "galaStatCaps": "{count} НАС",
+  "galaStatGoals": "{count} Г",
+  "galaStatCleanSheets": "{count} ЧМ"
 }

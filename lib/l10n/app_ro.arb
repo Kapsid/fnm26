@@ -5918,5 +5918,8 @@
   "deptStatNaturalisation": "Șansă ofertă {value}",
   "deptStatBoard": "Răbdare {value}",
   "msgYouthReadyTitle": "{team}: {name} este pregătit pentru prima reprezentativă",
-  "youthViewPlayer": "Vezi jucătorul"
+  "youthViewPlayer": "Vezi jucătorul",
+  "galaStatCaps": "{count} SEL",
+  "galaStatGoals": "{count} G",
+  "galaStatCleanSheets": "{count} MFG"
 }

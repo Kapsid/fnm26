@@ -23460,4 +23460,19 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get youthViewPlayer => 'Tingnan ang manlalaro';
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count CAPS';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count G';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count CS';
+  }
 }

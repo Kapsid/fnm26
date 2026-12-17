@@ -5918,5 +5918,8 @@
   "deptStatNaturalisation": "Peluang tawaran {value}",
   "deptStatBoard": "Kesabaran {value}",
   "msgYouthReadyTitle": "{team}: {name} siap untuk tim senior",
-  "youthViewPlayer": "Lihat pemain"
+  "youthViewPlayer": "Lihat pemain",
+  "galaStatCaps": "{count} LAGA",
+  "galaStatGoals": "{count} G",
+  "galaStatCleanSheets": "{count} CS"
 }

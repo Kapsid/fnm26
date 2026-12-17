@@ -5918,5 +5918,8 @@
   "deptStatNaturalisation": "Tsansa ng alok {value}",
   "deptStatBoard": "Pasensya {value}",
   "msgYouthReadyTitle": "{team}: Handa na si {name} para sa senior squad",
-  "youthViewPlayer": "Tingnan ang manlalaro"
+  "youthViewPlayer": "Tingnan ang manlalaro",
+  "galaStatCaps": "{count} CAPS",
+  "galaStatGoals": "{count} G",
+  "galaStatCleanSheets": "{count} CS"
 }

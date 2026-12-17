@@ -907,10 +907,20 @@ class PotyTopList extends StatelessWidget {
 /// his year. The winner's card is edged in chrome; the manager's own men in
 /// the highlight token.
 class PotyPlaceCard extends StatelessWidget {
-  const PotyPlaceCard({required this.place, this.nation, super.key});
+  const PotyPlaceCard({
+    required this.place,
+    this.nation,
+    this.showRank = true,
+    super.key,
+  });
 
   final PotyPlace place;
   final Nation? nation;
+
+  /// Whether the place number is shown. A nominee before the reveal has
+  /// none (the gala's, 1.2.1: a lone "1" on every continent's winner read
+  /// as noise).
+  final bool showRank;
 
   @override
   Widget build(BuildContext context) {
@@ -928,8 +938,10 @@ class PotyPlaceCard extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _RankBadge(rank: place.rank, size: 30),
-            const SizedBox(width: AppSpacing.sm),
+            if (showRank) ...[
+              _RankBadge(rank: place.rank, size: 30),
+              const SizedBox(width: AppSpacing.sm),
+            ],
             _KitFlag(
               code: place.nationCode,
               nation: nation,
@@ -1036,62 +1048,32 @@ class PotyPlaceText extends StatelessWidget {
           style: mono,
         ),
         SizedBox(height: large ? AppSpacing.sm : AppSpacing.xs),
-        // A WRAP, so the figures go to a second line rather than being cut.
-        Wrap(
-          alignment: centred ? WrapAlignment.center : WrapAlignment.start,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.xs,
-          children: [
-            _Figure(l.msgTallyCaps(place.apps), style: mono),
-            _Dot(style: mono),
+        // The compact figures on one line of their own, and the mark's chip
+        // always on the line under them, in the same place on every card
+        // (1.2.1: the chip used to wrap, ending a line on one card and
+        // opening the next on another, depending on the language).
+        Text(
+          [
+            l.galaStatCaps(place.apps),
             if (atTheBack)
-              _Figure(l.potyTallyCleanSheets(place.cleanSheets), style: mono)
+              l.galaStatCleanSheets(place.cleanSheets)
             else
-              _Figure(l.msgTallyGoals(place.goals), style: mono),
-            _RatingChip(
-              l.potyRatingValue(place.meanRating.toStringAsFixed(2)),
-            ),
+              l.galaStatGoals(place.goals),
             // The young award counts his youth championships too.
             if (place.youthApps > 0)
-              _Figure(
-                l.potyTallyYouth(place.youthApps, place.youthGoals),
-                style: mono,
-              ),
-          ],
+              l.potyTallyYouth(place.youthApps, place.youthGoals),
+          ].join(' · '),
+          key: const Key('poty.figures'),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          textAlign: align,
+          style: mono,
         ),
+        const SizedBox(height: AppSpacing.xs),
+        _RatingChip(l.potyRatingValue(place.meanRating.toStringAsFixed(2))),
       ],
     );
   }
-}
-
-class _Figure extends StatelessWidget {
-  const _Figure(this.text, {required this.style});
-
-  final String text;
-  final TextStyle style;
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      text,
-      // Two lines: "6 kapott gól nélküli meccs" at a large text size is
-      // wider than the card, and a figure must never be cut.
-      maxLines: 2,
-      overflow: TextOverflow.ellipsis,
-      style: style,
-    );
-  }
-}
-
-class _Dot extends StatelessWidget {
-  const _Dot({required this.style});
-
-  final TextStyle style;
-
-  @override
-  Widget build(BuildContext context) =>
-      Text('·', style: style.copyWith(color: AppColors.outline));
 }
 
 /// The mean mark: a number in a neutral chip, the same for every mark.
@@ -1113,8 +1095,9 @@ class _RatingChip extends StatelessWidget {
       ),
       child: Text(
         text,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
+        key: const Key('poty.rating'),
+        maxLines: 1,
+        softWrap: false,
         style: AppTypography.labelSmall.copyWith(
           color: AppColors.onSurface,
           fontWeight: FontWeight.w800,

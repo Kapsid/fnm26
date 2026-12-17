@@ -5918,5 +5918,8 @@
   "deptStatNaturalisation": "شانس پیشنهاد {value}",
   "deptStatBoard": "صبر {value}",
   "msgYouthReadyTitle": "{team}: {name} برای تیم ملی بزرگسالان آماده است",
-  "youthViewPlayer": "مشاهده بازیکن"
+  "youthViewPlayer": "مشاهده بازیکن",
+  "galaStatCaps": "{count} بازی",
+  "galaStatGoals": "{count} گل",
+  "galaStatCleanSheets": "{count} کلین‌شیت"
 }

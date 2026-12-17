@@ -23806,4 +23806,19 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get youthViewPlayer => 'Zobrazit hráče';
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count ZÁP';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count G';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count ČK';
+  }
 }

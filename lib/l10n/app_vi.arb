@@ -5918,5 +5918,8 @@
   "deptStatNaturalisation": "Cơ hội đề nghị {value}",
   "deptStatBoard": "Kiên nhẫn {value}",
   "msgYouthReadyTitle": "{team}: {name} đã sẵn sàng cho đội tuyển quốc gia",
-  "youthViewPlayer": "Xem cầu thủ"
+  "youthViewPlayer": "Xem cầu thủ",
+  "galaStatCaps": "{count} TRẬN",
+  "galaStatGoals": "{count} BT",
+  "galaStatCleanSheets": "{count} SS"
 }

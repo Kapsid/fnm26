@@ -5918,5 +5918,8 @@
   "deptStatNaturalisation": "Ajánlati esély {value}",
   "deptStatBoard": "Türelem {value}",
   "msgYouthReadyTitle": "{team}: {name} készen áll a felnőtt válogatottra",
-  "youthViewPlayer": "Játékos megtekintése"
+  "youthViewPlayer": "Játékos megtekintése",
+  "galaStatCaps": "{count} MECCS",
+  "galaStatGoals": "{count} G",
+  "galaStatCleanSheets": "{count} KN"
 }

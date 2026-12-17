@@ -5918,5 +5918,8 @@
   "deptStatNaturalisation": "报价几率 {value}",
   "deptStatBoard": "耐心 {value}",
   "msgYouthReadyTitle": "{team}：{name}已可进入成年国家队",
-  "youthViewPlayer": "查看球员"
+  "youthViewPlayer": "查看球员",
+  "galaStatCaps": "{count}场",
+  "galaStatGoals": "{count}球",
+  "galaStatCleanSheets": "{count}零封"
 }

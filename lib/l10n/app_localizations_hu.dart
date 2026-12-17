@@ -23361,4 +23361,19 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get youthViewPlayer => 'Játékos megtekintése';
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count MECCS';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count G';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count KN';
+  }
 }

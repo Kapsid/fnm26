@@ -14,6 +14,7 @@ import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/awards/awards_night.dart';
+import 'package:fnm/domain/services/awards/player_of_year.dart';
 import 'package:fnm/features/awards/award_providers.dart';
 import 'package:fnm/features/awards/awards_ceremony_screen.dart';
 import 'package:fnm/features/messages/poty_card.dart';
@@ -335,8 +336,10 @@ class _GalaCeremonyState extends State<GalaCeremony> {
 
   Widget _stage(AppLocalizations l, GalaCategory cat) {
     final nations = widget.nations;
+    // No place numbers on the reveal: nominees are unranked, and a lone
+    // "1" on every winner read as noise (1.2.1). The results rank them.
     Widget card(PotyPlace p) =>
-        PotyPlaceCard(place: p, nation: nations[p.nationId]);
+        PotyPlaceCard(place: p, nation: nations[p.nationId], showRank: false);
     final children = switch ((cat, _revealed)) {
       (GalaCategory.continents, false) => [
         _Mono(l.galaNominees),
@@ -366,7 +369,11 @@ class _GalaCeremonyState extends State<GalaCeremony> {
       ],
       (GalaCategory.best, true) => [
         _Mono(l.galaWinner),
-        card(widget.vote.best.first),
+        GalaPotyCard(
+          place: widget.vote.best.first,
+          nation: nations[widget.vote.best.first.nationId],
+          success: widget.gala.success,
+        ),
       ],
       (GalaCategory.team, _) => [
         _Mono(l.galaWinner),
@@ -565,8 +572,16 @@ class GalaResultsList extends StatelessWidget {
         const SizedBox(height: AppSpacing.sm),
         Container(height: 1, color: AppColors.outlineVariant),
         if (vote.best.isNotEmpty) ...[
-          _SubHeading(l.potyTop5Heading),
-          for (final p in vote.best) card(p),
+          const SizedBox(height: AppSpacing.md),
+          GalaPotyCard(
+            place: vote.best.first,
+            nation: nations[vote.best.first.nationId],
+            success: gala.success,
+          ),
+          if (vote.best.length > 1) ...[
+            _SubHeading(l.potyTop5Heading),
+            for (final p in vote.best.skip(1)) card(p),
+          ],
         ],
         if (gala.team.isNotEmpty) ...[
           _SubHeading(l.awardTeamOfYear),
@@ -578,9 +593,10 @@ class GalaResultsList extends StatelessWidget {
         ],
         if (gala.continents.isNotEmpty) ...[
           _SubHeading(l.galaCatContinents),
+          // Each continent's top three, places 1 to 3 (1.2.1).
           for (final (conf, places) in _continentGroups(gala)) ...[
             _Mono(confederationLabel(l, conf)),
-            card(places.first),
+            for (final p in places.take(AwardsNight.nominees)) card(p),
           ],
         ],
         if (onContinue != null) ...[
@@ -593,6 +609,117 @@ class GalaResultsList extends StatelessWidget {
         ],
         const SizedBox(height: AppSpacing.lg),
       ],
+    );
+  }
+}
+
+/// The Player of the Year's own card, at the top of the results and on
+/// his reveal: titled (1.2.1, the top card had no title), and saying the
+/// team success his win rests on when there is one.
+class GalaPotyCard extends StatelessWidget {
+  const GalaPotyCard({
+    required this.place,
+    this.nation,
+    this.success = PotySuccess.none,
+    super.key,
+  });
+
+  final PotyPlace place;
+  final Nation? nation;
+  final PotySuccess success;
+
+  static String? successLabel(AppLocalizations l, PotySuccess s) => switch (s) {
+    PotySuccess.none => null,
+    PotySuccess.worldChampion => l.chWc1,
+    PotySuccess.continentalChampion => l.chCont1,
+    PotySuccess.nationsCup => l.chNc1,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final reason = successLabel(l, success);
+    final mono = AppTypography.labelSmall.copyWith(
+      color: AppColors.onSurfaceVariant,
+      fontWeight: FontWeight.w700,
+      letterSpacing: 2,
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      child: Container(
+        key: const Key('gala.poty'),
+        padding: const EdgeInsets.all(AppSpacing.sm),
+        decoration: BoxDecoration(
+          color: AppColors.surfaceContainer,
+          border: Border.all(
+            color: place.own
+                ? AppColors.positive
+                : AppColors.primary.withValues(alpha: 0.6),
+          ),
+          borderRadius: AppRadii.smAll,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l.potyLabelBest.capsIn(l.localeName),
+                    key: const Key('gala.potyTitle'),
+                    maxLines: 2,
+                    style: mono.copyWith(color: AppColors.primary),
+                  ),
+                ),
+                if (reason != null) ...[
+                  const SizedBox(width: AppSpacing.sm),
+                  Flexible(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.xs,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: AppColors.outline),
+                        borderRadius: AppRadii.smAll,
+                      ),
+                      child: Text(
+                        reason.capsIn(l.localeName),
+                        key: const Key('gala.potyReason'),
+                        maxLines: 2,
+                        textAlign: TextAlign.end,
+                        style: mono.copyWith(
+                          color: AppColors.onSurface,
+                          letterSpacing: 1,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Container(height: 1, color: AppColors.outlineVariant),
+            const SizedBox(height: AppSpacing.sm),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                FlagDisc(place.nationCode, size: 40),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: PotyPlaceText(
+                    place: place,
+                    nation: nation,
+                    nameStyle: AppTypography.titleMedium.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

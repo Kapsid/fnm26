@@ -22594,4 +22594,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get youthViewPlayer => '查看球员';
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count场';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count球';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count零封';
+  }
 }

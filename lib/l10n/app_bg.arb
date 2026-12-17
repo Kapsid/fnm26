@@ -5918,5 +5918,8 @@
   "deptStatNaturalisation": "Шанс за оферта {value}",
   "deptStatBoard": "Търпение {value}",
   "msgYouthReadyTitle": "{team}: {name} е готов за мъжкия национален отбор",
-  "youthViewPlayer": "Виж играча"
+  "youthViewPlayer": "Виж играча",
+  "galaStatCaps": "{count} МАЧА",
+  "galaStatGoals": "{count} Г",
+  "galaStatCleanSheets": "{count} СМ"
 }

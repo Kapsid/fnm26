@@ -23316,4 +23316,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get youthViewPlayer => 'खिलाड़ी देखें';
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count मैच';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count गोल';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count CS';
+  }
 }

@@ -5918,5 +5918,8 @@
   "deptStatNaturalisation": "제안 확률 {value}",
   "deptStatBoard": "인내심 {value}",
   "msgYouthReadyTitle": "{team}: {name}, 성인 대표팀 준비 완료",
-  "youthViewPlayer": "선수 보기"
+  "youthViewPlayer": "선수 보기",
+  "galaStatCaps": "{count}경기",
+  "galaStatGoals": "{count}골",
+  "galaStatCleanSheets": "{count}클린시트"
 }

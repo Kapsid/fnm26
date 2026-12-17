@@ -7,6 +7,7 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/services/awards/player_of_year.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 
@@ -145,10 +146,22 @@ typedef GalaPlace = ({String slot, PotyPlace place});
 /// The gala's categories beyond the vote: each continent's nominees (rank 1
 /// the winner) and the Team of the Year. Empty for a year filed before
 /// 1.2.1, which had no gala.
-typedef GalaResults = ({List<GalaPlace> continents, List<GalaPlace> team});
+///
+/// [success] is the team success the Player of the Year's win rests on,
+/// shown on his card ([PotySuccess.none] when his own year carried it, and
+/// for a year filed before it was stored).
+typedef GalaResults = ({
+  List<GalaPlace> continents,
+  List<GalaPlace> team,
+  PotySuccess success,
+});
 
 /// No gala categories: a year filed before 1.2.1.
-const GalaResults noGala = (continents: [], team: []);
+const GalaResults noGala = (
+  continents: [],
+  team: [],
+  success: PotySuccess.none,
+);
 
 List<String> _placeFields(PotyPlace r) => [
   '${r.rank}',
@@ -181,6 +194,7 @@ String encodePotyVote(PotyVote vote, {GalaResults gala = noGala}) => [
     for (final r in places) [tag, ..._placeFields(r)].join('|'),
   for (final (tag, places) in [('cont', gala.continents), ('xi', gala.team)])
     for (final g in places) [tag, ..._placeFields(g.place), g.slot].join('|'),
+  if (gala.success != PotySuccess.none) 'why|${gala.success.name}',
 ].join('\n');
 
 PotyPlace _parsePlace(List<String> f) => (
@@ -214,15 +228,22 @@ GalaResults decodeGala(String body) {
   if (lines.first.trim() != _potyTagV2) return noGala;
   final continents = <GalaPlace>[];
   final team = <GalaPlace>[];
+  var success = PotySuccess.none;
   for (final line in lines.skip(1)) {
     final f = line.split('|');
+    if (f.length == 2 && f[0] == 'why') {
+      success =
+          PotySuccess.values.where((s) => s.name == f[1]).firstOrNull ??
+          PotySuccess.none;
+      continue;
+    }
     if (f.length < 21 || (f[0] != 'cont' && f[0] != 'xi')) continue;
     (f[0] == 'cont' ? continents : team).add((
       slot: f[20],
       place: _parsePlace(f),
     ));
   }
-  return (continents: continents, team: team);
+  return (continents: continents, team: team, success: success);
 }
 
 /// Decodes a body written by [encodePotyVote], or null if it is not one.

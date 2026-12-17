@@ -23499,4 +23499,19 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get youthViewPlayer => 'Виж играча';
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count МАЧА';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count Г';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count СМ';
+  }
 }

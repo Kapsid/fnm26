@@ -5918,5 +5918,8 @@
   "deptStatNaturalisation": "Шанс пропозиції {value}",
   "deptStatBoard": "Терпіння {value}",
   "msgYouthReadyTitle": "{team}: {name} готовий до основної збірної",
-  "youthViewPlayer": "Відкрити гравця"
+  "youthViewPlayer": "Відкрити гравця",
+  "galaStatCaps": "{count} М",
+  "galaStatGoals": "{count} Г",
+  "galaStatCleanSheets": "{count} СМ"
 }

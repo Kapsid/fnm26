@@ -5918,5 +5918,8 @@
   "deptStatNaturalisation": "Angebotschance {value}",
   "deptStatBoard": "Geduld {value}",
   "msgYouthReadyTitle": "{team}: {name} ist bereit für die A-Nationalmannschaft",
-  "youthViewPlayer": "Spieler ansehen"
+  "youthViewPlayer": "Spieler ansehen",
+  "galaStatCaps": "{count} SP",
+  "galaStatGoals": "{count} T",
+  "galaStatCleanSheets": "{count} ZN"
 }

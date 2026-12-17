@@ -5918,5 +5918,8 @@
   "deptStatNaturalisation": "Prob. offerta {value}",
   "deptStatBoard": "Pazienza {value}",
   "msgYouthReadyTitle": "{team}: {name} è pronto per la nazionale maggiore",
-  "youthViewPlayer": "Vedi giocatore"
+  "youthViewPlayer": "Vedi giocatore",
+  "galaStatCaps": "{count} PRES",
+  "galaStatGoals": "{count} G",
+  "galaStatCleanSheets": "{count} PI"
 }

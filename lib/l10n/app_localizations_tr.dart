@@ -23326,4 +23326,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get youthViewPlayer => 'Oyuncuyu gör';
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count MAÇ';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count G';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count GY';
+  }
 }

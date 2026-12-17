@@ -5918,5 +5918,8 @@
   "deptStatNaturalisation": "Chance de oferta {value}",
   "deptStatBoard": "Paciência {value}",
   "msgYouthReadyTitle": "{team}: {name} está pronto para a seleção principal",
-  "youthViewPlayer": "Ver jogador"
+  "youthViewPlayer": "Ver jogador",
+  "galaStatCaps": "{count} JOG",
+  "galaStatGoals": "{count} G",
+  "galaStatCleanSheets": "{count} JSS"
 }

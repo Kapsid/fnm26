@@ -22674,4 +22674,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get youthViewPlayer => '선수 보기';
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count경기';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count골';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count클린시트';
+  }
 }

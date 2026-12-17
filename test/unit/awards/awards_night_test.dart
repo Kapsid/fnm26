@@ -4,7 +4,9 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/services/awards/award_year.dart';
 import 'package:fnm/domain/services/awards/awards_night.dart';
+import 'package:fnm/domain/services/awards/player_of_year.dart';
 import 'package:fnm/features/messages/poty_card.dart';
 
 GalaCandidate _c(
@@ -149,6 +151,154 @@ void main() {
     });
   });
 
+  group('every continent has a winner (1.2.1)', () {
+    test('a thin year: continents missing at the full bar come from a '
+        'looser one', () {
+      // The full bar: only Europe, North America, Africa and Oceania.
+      final strict = [
+        for (final (i, conf) in [
+          Confederation.europe,
+          Confederation.northAmerica,
+          Confederation.africa,
+          Confederation.oceania,
+        ].indexed)
+          _c(100 + i, PlayerPosition.st, conf: conf, score: 60),
+      ];
+      // Fewer caps: South America and Asia appear, and a weaker European
+      // who must not displace the one at the full bar.
+      final looser = [
+        _c(200, PlayerPosition.cm, conf: Confederation.southAmerica, score: 9),
+        _c(201, PlayerPosition.st, conf: Confederation.europe, score: 99),
+      ];
+      // Anyone who played: one more Asian.
+      final loosest = [
+        _c(300, PlayerPosition.gk, conf: Confederation.asia, score: 0.01),
+      ];
+      final lists = AwardsNight.tieredContinentShortlists([
+        strict,
+        looser,
+        loosest,
+      ]);
+      expect(
+        lists.keys.toSet(),
+        Confederation.values.toSet(),
+        reason: 'every confederation has a winner',
+      );
+      expect(lists[Confederation.europe]!.single.playerId, 100);
+      expect(lists[Confederation.southAmerica]!.single.playerId, 200);
+      expect(lists[Confederation.asia]!.single.playerId, 300);
+    });
+
+    test('a full year is judged on the full bar alone', () {
+      final full = AwardsNight.continentShortlists(_world());
+      final tiered = AwardsNight.tieredContinentShortlists([
+        _world(),
+        [_c(9999, PlayerPosition.st, score: 1000)],
+      ]);
+      expect(
+        {for (final e in tiered.entries) e.key: e.value.map((c) => c.playerId)},
+        {for (final e in full.entries) e.key: e.value.map((c) => c.playerId)},
+      );
+    });
+  });
+
+  group("the Player of the Year's ballot is checked (1.2.1)", () {
+    PotyEntry entry(
+      int id, {
+      required int apps,
+      required double rating,
+      double team = 0,
+      double individual = 10,
+    }) => PotyEntry(
+      playerId: id,
+      nationId: id,
+      profile: (
+        name: 'Player $id',
+        age: 27,
+        position: PlayerPosition.st,
+        overall: 84,
+      ),
+      line: YearLine(id, id)
+        ..apps = apps
+        ..ratingSum = rating * apps,
+      individual: individual,
+      team: team,
+      honours: 0,
+    );
+
+    test("a squad man on his nation's title alone gives way", () {
+      // The tester's year: the winner had 4 caps and a 6.97 mark, under
+      // every continent's best.
+      final ballot = [
+        entry(1, apps: 4, rating: 6.97, team: 30, individual: 2),
+        entry(2, apps: 8, rating: 7.45),
+        entry(3, apps: 9, rating: 7.30),
+      ];
+      final checked = AwardsNight.checkedBallot(
+        ballot,
+        continentRatings: const [7.2, 7.4, 7.6],
+        hasSuccess: (_) => false,
+      );
+      expect(checked.first.playerId, 2);
+      expect(checked.map((e) => e.playerId), [2, 1, 3]);
+      expect(
+        checked.first.line.meanRating,
+        greaterThanOrEqualTo(7.2),
+        reason: 'not below every continental winner',
+      );
+    });
+
+    test('the winner has the minimum caps when anybody on the ballot has', () {
+      final checked = AwardsNight.checkedBallot(
+        [
+          entry(1, apps: PlayerOfYear.bestMinApps - 1, rating: 8.0),
+          entry(2, apps: PlayerOfYear.bestMinApps, rating: 7.5),
+        ],
+        continentRatings: const [7.0],
+        hasSuccess: (_) => false,
+      );
+      expect(checked.first.playerId, 2);
+      expect(
+        checked.first.line.apps,
+        greaterThanOrEqualTo(PlayerOfYear.bestMinApps),
+      );
+    });
+
+    test('a World Champion stays on top when his title is the shown '
+        'reason', () {
+      final ballot = [
+        entry(1, apps: 7, rating: 7.0, team: 20),
+        entry(2, apps: 8, rating: 7.5),
+      ];
+      final checked = AwardsNight.checkedBallot(
+        ballot,
+        continentRatings: const [7.3, 7.6],
+        hasSuccess: (e) => e.team > 0,
+      );
+      expect(checked.first.playerId, 1);
+    });
+
+    test("a ballot whose winner passes is left as it is", () {
+      final ballot = [
+        entry(1, apps: 8, rating: 7.6),
+        entry(2, apps: 8, rating: 7.5),
+      ];
+      expect(
+        AwardsNight.checkedBallot(
+          ballot,
+          continentRatings: const [7.1],
+          hasSuccess: (_) => false,
+        ),
+        same(ballot),
+      );
+    });
+
+    test("trophies count no more than the man's own year allows", () {
+      expect(PlayerOfYear.cappedTeam(30, 2), PlayerOfYear.teamCapFree + 2);
+      expect(PlayerOfYear.cappedTeam(12, 25), 12);
+    });
+  });
+
   test('the gala round-trips through the award message body', () {
     PotyPlace place(int id, int rank) => (
       rank: rank,
@@ -175,6 +325,7 @@ void main() {
     final gala = (
       continents: [(slot: 'africa', place: place(2, 1))],
       team: [(slot: 'lcb', place: place(3, 1))],
+      success: PotySuccess.worldChampion,
     );
     final body = encodePotyVote(vote, gala: gala);
     final back = decodePotyVote(body)!;
@@ -184,6 +335,9 @@ void main() {
     expect(g.continents.single.slot, 'africa');
     expect(g.continents.single.place.own, isTrue);
     expect(g.team.single.slot, 'lcb');
+    expect(g.success, PotySuccess.worldChampion);
+    // The reason line does not disturb the vote.
+    expect(back.best.length, 1);
     // A year filed before the gala has none.
     expect(decodeGala(encodePotyVote(vote)).team, isEmpty);
   });

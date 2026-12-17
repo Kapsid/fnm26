@@ -23706,4 +23706,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get youthViewPlayer => 'Открыть игрока';
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count М';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count Г';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count СМ';
+  }
 }

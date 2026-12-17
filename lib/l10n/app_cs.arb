@@ -5918,5 +5918,8 @@
   "deptStatNaturalisation": "Šance na nabídku {value}",
   "deptStatBoard": "Trpělivost {value}",
   "msgYouthReadyTitle": "{team}: {name} je připraven na A-tým",
-  "youthViewPlayer": "Zobrazit hráče"
+  "youthViewPlayer": "Zobrazit hráče",
+  "galaStatCaps": "{count} ZÁP",
+  "galaStatGoals": "{count} G",
+  "galaStatCleanSheets": "{count} ČK"
 }

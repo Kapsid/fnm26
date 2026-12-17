@@ -23546,4 +23546,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get youthViewPlayer => 'Ver jugador';
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count PJ';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count G';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count PI';
+  }
 }

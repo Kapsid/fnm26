@@ -5918,5 +5918,8 @@
   "deptStatNaturalisation": "Tilbudssjanse {value}",
   "deptStatBoard": "Tålmodighet {value}",
   "msgYouthReadyTitle": "{team}: {name} er klar for A-landslaget",
-  "youthViewPlayer": "Vis spiller"
+  "youthViewPlayer": "Vis spiller",
+  "galaStatCaps": "{count} KMP",
+  "galaStatGoals": "{count} M",
+  "galaStatCleanSheets": "{count} HN"
 }
