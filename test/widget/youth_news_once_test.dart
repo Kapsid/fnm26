@@ -101,7 +101,7 @@ void main() {
 
   testWidgets('a full youth window (Kazakhstan): every report filed once, '
       'none popped, a second catch-up files nothing new', (tester) async {
-    final save = await seedSave(tester);
+    final save = await seedSave(tester, nationId: 27);
     final c = save.container;
     late Set<String> afterFirst;
     await tester.runAsync(() async {
