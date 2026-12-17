@@ -1293,27 +1293,26 @@ extension SeasonRollover on SeasonService {
       buildingLevel,
     );
     final years = CareerService.agingYears(career);
-    // 1.2.1 (a save under GrowthEra): the scout reads the squad first and
-    // measures every name against it (see NaturalizationScout.pickForSquad).
-    final growth = await playerRepo.growthEraOf(career.id) != null;
-    final own = growth
-        ? [
-            ...await playerRepo.byNation(
-              career.nationId,
-              agingYears: years,
-              saveSeed: career.rngSeed,
-              careerId: career.id,
-            ),
-            ...extraOwn,
-          ]
-        : const <Player>[];
+    // 1.2.1: the scout reads the squad first and measures every name
+    // against it (see NaturalizationScout.pickForSquad), in every save:
+    // old ones and custom databases too (owner, 2026-12-17). It picks from
+    // the world as it is and changes no player's data.
+    final own = [
+      ...await playerRepo.byNation(
+        career.nationId,
+        agingYears: years,
+        saveSeed: career.rngSeed,
+        careerId: career.id,
+      ),
+      ...extraOwn,
+    ];
     final floor = own.isEmpty
         ? 62
         : NaturalizationScout.poolFloor(NaturalizationScout.xiLevel(own));
     final pool = <Player>[];
     final seen = <int>{};
-    final tries = growth ? 25 : 10;
-    final enough = growth ? 60 : 30;
+    const tries = 25;
+    const enough = 60;
     for (var i = 0; i < tries && pool.length < enough; i++) {
       final n = NaturalizationSuitors.pick(sources, rng)!;
       if (!seen.add(n.id)) continue;
