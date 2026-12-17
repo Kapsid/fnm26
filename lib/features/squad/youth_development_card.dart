@@ -20,6 +20,7 @@ import 'package:fnm/domain/services/youth/youth_match_sim.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
+import 'package:fnm/features/player/growth_history.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -83,22 +84,36 @@ youthDevelopmentViewProvider = FutureProvider.autoDispose
         careerDevBonusProvider(arg.careerId).future,
       );
       final players = ref.watch(playerRepositoryProvider);
-      Future<Player?> at(int y, {bool developed = true}) => players.byId(
+      final comp = ref.watch(competitionRepositoryProvider);
+      // Each year read with the game time (senior starts and banked youth
+      // credit) he had by then, exactly as his development history reads
+      // it. The years gone used to be read bare and only today developed, so
+      // every point game time had earned him landed on the last bar: a boy
+      // who grew steadily looked flat for years and then leapt.
+      Future<Player?> at(int y) async => players.byId(
         arg.playerId,
         agingYears: y,
         saveSeed: career.rngSeed,
         careerId: career.id,
         youthBonusByCycle: youthBonus,
-        careerStartsByPlayer: developed ? starts : const {},
+        careerStartsByPlayer: await growthStartsAt(
+          comp,
+          career.id,
+          agingYear: y,
+          currentAgingYears: years,
+          today: starts,
+        ),
       );
       final player = await at(years);
       if (player == null || player.nationId != career.nationId) return null;
       final repo = ref.watch(youthCompetitionRepositoryProvider);
       final records = await repo.statsFor(career.id, player.id);
       final depth = PlayerLifecycle.isDepthId(player.id);
-      final marks = await ref.watch(youthTeamRepositoryProvider).marks(
-        career.id,
-      );
+      final marks = await ref
+          .watch(youthTeamRepositoryProvider)
+          .marks(
+            career.id,
+          );
       final promoted = marks.any(
         (m) => m.kind == YouthMarkKind.promote && m.playerId == player.id,
       );
@@ -110,12 +125,11 @@ youthDevelopmentViewProvider = FutureProvider.autoDispose
       if (records.isEmpty && player.age > PlayerLifecycle.depthMaxAge) {
         if (!promoted) return null;
       }
-      // The trend: his rating each year, aged only for the years gone (what
-      // he was then) and developed now (what he is).
+      // The trend: his rating each year as it stood then, and now.
       final trend = <({int age, int overall})>[];
       final first = (years - (player.age - YouthPools.minAge)).clamp(0, years);
       for (var y = (years - 6).clamp(first, years); y < years; y++) {
-        final then = await at(y, developed: false);
+        final then = await at(y);
         if (then != null && then.age >= YouthPools.minAge) {
           trend.add((age: then.age, overall: then.overall));
         }
@@ -194,14 +208,12 @@ Future<void> promoteToSenior(
 ) async {
   final career = await ref.read(careerRepositoryProvider).byId(careerId);
   if (career == null) return;
-  await ref
-      .read(youthTeamRepositoryProvider)
-      .promote(
-        careerId,
-        career.nationId,
-        [player.id],
-        agingYear: CareerService.agingYears(career),
-      );
+  await ref.read(youthTeamRepositoryProvider).promote(
+    careerId,
+    career.nationId,
+    [player.id],
+    agingYear: CareerService.agingYears(career),
+  );
   ref.read(seasonServiceProvider).forgetPools(careerId);
   ref
     ..invalidate(squadDataProvider(careerId))

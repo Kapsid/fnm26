@@ -255,14 +255,15 @@ class DriftYouthCompetitionRepository implements YouthCompetitionRepository {
     required int teamId,
     required int agingYear,
     required Map<int, ({double? rating, int credit})> lines,
+    bool appearance = true,
   }) async {
     if (lines.isEmpty) return;
     final cycle =
         (await (_db.selectOnly(_db.youthFixtures)
-                  ..addColumns([_db.youthFixtures.cycle])
-                  ..where(_db.youthFixtures.id.equals(fixtureId)))
-                .map((r) => r.read(_db.youthFixtures.cycle))
-                .getSingleOrNull()) ??
+              ..addColumns([_db.youthFixtures.cycle])
+              ..where(_db.youthFixtures.id.equals(fixtureId)))
+            .map((r) => r.read(_db.youthFixtures.cycle))
+            .getSingleOrNull()) ??
         0;
     await _db.transaction(() async {
       for (final e in lines.entries) {
@@ -270,9 +271,9 @@ class DriftYouthCompetitionRepository implements YouthCompetitionRepository {
         await _db.customStatement(
           'INSERT INTO youth_dev_credits '
           '(career_id, team_id, player_id, aging_year, cycle, apps, '
-          'rating_tenths, credit) VALUES (?, ?, ?, ?, ?, 1, ?, ?) '
+          'rating_tenths, credit) VALUES (?, ?, ?, ?, ?, ?, ?, ?) '
           'ON CONFLICT(career_id, team_id, player_id, aging_year) DO UPDATE '
-          'SET apps = apps + 1, '
+          'SET apps = apps + excluded.apps, '
           'rating_tenths = rating_tenths + excluded.rating_tenths, '
           'credit = credit + excluded.credit',
           [
@@ -281,6 +282,7 @@ class DriftYouthCompetitionRepository implements YouthCompetitionRepository {
             e.key,
             agingYear,
             cycle,
+            if (appearance) 1 else 0,
             rating == null ? 0 : (rating * 10).round(),
             e.value.credit,
           ],
