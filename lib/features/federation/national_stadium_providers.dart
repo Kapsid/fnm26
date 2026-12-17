@@ -17,6 +17,7 @@ import 'package:fnm/domain/services/match/stadium/ground_character.dart';
 import 'package:fnm/domain/services/press/fan_mood.dart';
 import 'package:fnm/features/federation/budget_setup_screen.dart'
     show budgetSetupKind;
+import 'package:fnm/features/federation/fan_base_providers.dart';
 import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/federation/host_bid_providers.dart'
     show
@@ -248,7 +249,12 @@ class NationalStadiumsView {
     required this.resizedThisCycle,
     required this.building,
     this.inflationCycle,
+    this.fanBase = 1,
   });
+
+  /// The nation's fan base, grown as it rose (`FanBase`; 1 for most): the
+  /// market every ground's income reads.
+  final double fanBase;
 
   /// The cycle whose cost inflation the works' prices take (the stadiums of
   /// 1.2.0, `kStadiums2`: +4% a cycle from the second); null, today's prices.
@@ -326,7 +332,11 @@ class NationalStadiumsView {
 
   /// What [s] earns at the next cycle start.
   int incomeOf(NationalStadium s) => s.openIn(cycle + 1)
-      ? NationalStadiums.groundIncome(seats: s.capacity, nationId: nationId)
+      ? NationalStadiums.groundIncome(
+          seats: s.capacity,
+          nationId: nationId,
+          fanBase: fanBase,
+        )
       : 0;
 
   /// Why [s] cannot be enlarged now, or null when it can.
@@ -413,10 +423,12 @@ Future<NationalStadiumsView?> _loadView(
     ...cities[nationId] ?? [for (final s in all) s.city],
     ...?build[nationId],
   };
+  final fanBase = await fanBaseOf(comp, careerId, nationId);
   return NationalStadiumsView(
     careerId: careerId,
     nationId: nationId,
     cycle: cycle,
+    fanBase: fanBase,
     stadiums: set,
     otherGrounds: NationalStadiums.otherGrounds(all),
     cities: [
@@ -437,6 +449,7 @@ Future<NationalStadiumsView?> _loadView(
             estate: NationalStadiums.incomeOf(
               NationalStadiums.openIn(set, cycle + 1),
               nationId,
+              fanBase: fanBase,
             ),
             mood: (await ref.read(fanMoodProvider(careerId).future)).band,
             grant:
@@ -779,8 +792,19 @@ class NationalStadiumService {
                 .incomeForCycle(careerId, intoCycle - 1))
             .grant;
     final career = await _ref.read(careerRepositoryProvider).byId(careerId);
+    final own = career != null && career.nationId == nationId;
     return (
-      estate: NationalStadiums.incomeOf(set, nationId),
+      estate: NationalStadiums.incomeOf(
+        set,
+        nationId,
+        fanBase: own
+            ? await fanBaseOf(
+                _ref.read(competitionRepositoryProvider),
+                careerId,
+                nationId,
+              )
+            : 1,
+      ),
       grant: grant,
       mood: career != null && career.nationId == nationId
           ? (await _ref.read(fanMoodProvider(careerId).future)).band

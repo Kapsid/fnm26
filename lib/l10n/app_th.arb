@@ -5283,6 +5283,7 @@
   "st2FacPrice": "ราคาตั๋ว",
   "st2FacNovelty": "ภูมิภาคใหม่",
   "st2FacWeather": "สภาพอากาศ",
+  "st2FacFanBase": "ฐานแฟนบอล (ชาติที่กำลังรุ่ง)",
   "st2Record": "สถิติสูงสุดของรอบ",
   "st2Lowest": "ต่ำสุด",
   "st2RecordSub": "{opponent} · {ground}",

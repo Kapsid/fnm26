@@ -5283,6 +5283,7 @@
   "st2FacPrice": "チケット価格",
   "st2FacNovelty": "新地域",
   "st2FacWeather": "天候",
+  "st2FacFanBase": "ファン層（台頭する国）",
   "st2Record": "サイクル最多",
   "st2Lowest": "最少",
   "st2RecordSub": "{opponent} · {ground}",

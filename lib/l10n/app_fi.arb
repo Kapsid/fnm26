@@ -5283,6 +5283,7 @@
   "st2FacPrice": "Lippujen hinnat",
   "st2FacNovelty": "Uusi alue",
   "st2FacWeather": "Sää",
+  "st2FacFanBase": "Kannattajakunta (nouseva maa)",
   "st2Record": "Syklin ennätys",
   "st2Lowest": "Pienin",
   "st2RecordSub": "{opponent} · {ground}",

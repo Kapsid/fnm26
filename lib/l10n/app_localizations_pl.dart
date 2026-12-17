@@ -21157,6 +21157,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get st2FacWeather => 'Pogoda';
 
   @override
+  String get st2FacFanBase => 'Baza kibiców (wschodząca reprezentacja)';
+
+  @override
   String get st2Record => 'Rekord cyklu';
 
   @override

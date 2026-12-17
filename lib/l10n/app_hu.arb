@@ -5283,6 +5283,7 @@
   "st2FacPrice": "Jegyárak",
   "st2FacNovelty": "Új régió",
   "st2FacWeather": "Időjárás",
+  "st2FacFanBase": "Szurkolótábor (feltörekvő nemzet)",
   "st2Record": "Ciklusrekord",
   "st2Lowest": "Legkevesebb",
   "st2RecordSub": "{opponent} · {ground}",

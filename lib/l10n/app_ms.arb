@@ -5283,6 +5283,7 @@
   "st2FacPrice": "Harga tiket",
   "st2FacNovelty": "Wilayah baharu",
   "st2FacWeather": "Cuaca",
+  "st2FacFanBase": "Pangkalan peminat (negara yang meningkat)",
   "st2Record": "Rekod kitaran",
   "st2Lowest": "Terendah",
   "st2RecordSub": "{opponent} · {ground}",

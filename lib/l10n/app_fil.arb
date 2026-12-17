@@ -5283,6 +5283,7 @@
   "st2FacPrice": "Presyo ng tiket",
   "st2FacNovelty": "Bagong rehiyon",
   "st2FacWeather": "Panahon",
+  "st2FacFanBase": "Base ng fans (umaangat na bansa)",
   "st2Record": "Rekord ng cycle",
   "st2Lowest": "Pinakamababa",
   "st2RecordSub": "{opponent} · {ground}",

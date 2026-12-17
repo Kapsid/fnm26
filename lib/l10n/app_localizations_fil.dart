@@ -20990,6 +20990,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get st2FacWeather => 'Panahon';
 
   @override
+  String get st2FacFanBase => 'Base ng fans (umaangat na bansa)';
+
+  @override
   String get st2Record => 'Rekord ng cycle';
 
   @override

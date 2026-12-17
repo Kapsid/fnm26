@@ -21032,6 +21032,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get st2FacWeather => 'Sää';
 
   @override
+  String get st2FacFanBase => 'Kannattajakunta (nouseva maa)';
+
+  @override
   String get st2Record => 'Syklin ennätys';
 
   @override

@@ -21224,6 +21224,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get st2FacWeather => 'Погода';
 
   @override
+  String get st2FacFanBase => 'Болельщики (растущая сборная)';
+
+  @override
   String get st2Record => 'Рекорд цикла';
 
   @override

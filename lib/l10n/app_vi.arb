@@ -5283,6 +5283,7 @@
   "st2FacPrice": "Giá vé",
   "st2FacNovelty": "Vùng mới",
   "st2FacWeather": "Thời tiết",
+  "st2FacFanBase": "Lượng cổ động viên (quốc gia đang lên)",
   "st2Record": "Kỷ lục chu kỳ",
   "st2Lowest": "Thấp nhất",
   "st2RecordSub": "{opponent} · {ground}",

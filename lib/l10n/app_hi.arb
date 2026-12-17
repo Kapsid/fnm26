@@ -5283,6 +5283,7 @@
   "st2FacPrice": "टिकट दाम",
   "st2FacNovelty": "नया क्षेत्र",
   "st2FacWeather": "मौसम",
+  "st2FacFanBase": "प्रशंसक आधार (उभरता राष्ट्र)",
   "st2Record": "चक्र का रिकॉर्ड",
   "st2Lowest": "सबसे कम",
   "st2RecordSub": "{opponent} · {ground}",

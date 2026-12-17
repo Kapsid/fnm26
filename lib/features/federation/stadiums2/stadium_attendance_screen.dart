@@ -170,7 +170,11 @@ class _StadiumAttendanceScreenState
                   ),
                 )
               else
-                for (final (label, value) in _factors(l, v.next!.demand))
+                for (final (label, value) in _factors(
+                  l,
+                  v.next!.demand,
+                  fanBase: v.fanBase,
+                ))
                   _factor(label, value),
             ],
           ),
@@ -265,10 +269,13 @@ class _StadiumAttendanceScreenState
   );
 
   /// The demand's parts that move it, as signed shares of the ground.
+  /// A rising nation's grown fan base ([fanBase] above 1) leads it.
   static List<(String, double)> _factors(
     AppLocalizations l,
-    DemandBreakdown d,
-  ) => [
+    DemandBreakdown d, {
+    double fanBase = 1,
+  }) => [
+    if (fanBase > 1.005) (l.st2FacFanBase, fanBase - 1),
     (l.st2FacForm, d.form),
     (l.st2FacAppeal, d.appeal),
     (l.st2FacOccasion, d.occasion - 0.8),

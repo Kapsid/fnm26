@@ -5283,6 +5283,7 @@
   "st2FacPrice": "票价",
   "st2FacNovelty": "新地区",
   "st2FacWeather": "天气",
+  "st2FacFanBase": "球迷基础（崛起中的国家）",
   "st2Record": "周期纪录",
   "st2Lowest": "最低",
   "st2RecordSub": "{opponent} · {ground}",

@@ -21269,6 +21269,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get st2FacWeather => 'الطقس';
 
   @override
+  String get st2FacFanBase => 'قاعدة المشجعين (منتخب صاعد)';
+
+  @override
   String get st2Record => 'رقم الدورة القياسي';
 
   @override

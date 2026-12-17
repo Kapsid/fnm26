@@ -20599,6 +20599,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get st2FacWeather => 'สภาพอากาศ';
 
   @override
+  String get st2FacFanBase => 'ฐานแฟนบอล (ชาติที่กำลังรุ่ง)';
+
+  @override
   String get st2Record => 'สถิติสูงสุดของรอบ';
 
   @override

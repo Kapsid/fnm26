@@ -5283,6 +5283,7 @@
   "st2FacPrice": "Prețul biletelor",
   "st2FacNovelty": "Regiune nouă",
   "st2FacWeather": "Vreme",
+  "st2FacFanBase": "Bază de fani (națiune în ascensiune)",
   "st2Record": "Recordul ciclului",
   "st2Lowest": "Minim",
   "st2RecordSub": "{opponent} · {ground}",

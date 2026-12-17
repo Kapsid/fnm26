@@ -5283,6 +5283,7 @@
   "st2FacPrice": "Prix des billets",
   "st2FacNovelty": "Nouvelle région",
   "st2FacWeather": "Météo",
+  "st2FacFanBase": "Base de supporters (nation en progression)",
   "st2Record": "Record du cycle",
   "st2Lowest": "Plus faible",
   "st2RecordSub": "{opponent} · {ground}",

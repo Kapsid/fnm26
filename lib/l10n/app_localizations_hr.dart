@@ -21292,6 +21292,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get st2FacWeather => 'Vrijeme';
 
   @override
+  String get st2FacFanBase => 'Navijačka baza (nacija u usponu)';
+
+  @override
   String get st2Record => 'Rekord ciklusa';
 
   @override

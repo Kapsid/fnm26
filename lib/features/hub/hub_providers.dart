@@ -110,6 +110,7 @@ import 'package:fnm/features/career/nation_offers_providers.dart'
     show rolloverVerdictProvider;
 import 'package:fnm/features/cloud/cloud_backup_providers.dart';
 import 'package:fnm/features/federation/career_pool.dart';
+import 'package:fnm/features/federation/fan_base_providers.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/federation/host_bid_providers.dart';
@@ -3249,6 +3250,8 @@ class SeasonService implements LiveMatchSeason {
     // And the year's progress snapshot (squad average and world standing),
     // once a year, for the progress card's line.
     await recordProgressSnapshot(_ref, careerId);
+    // And the year's step of a rising nation's fan base, read from it.
+    await updateFanBase(_ref, careerId);
     // Where this step began: a step that walks the world matchday by
     // matchday pauses once it has gone a quarter from here (see
     // [stepStopBefore]).

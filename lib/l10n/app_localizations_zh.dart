@@ -20206,6 +20206,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get st2FacWeather => '天气';
 
   @override
+  String get st2FacFanBase => '球迷基础（崛起中的国家）';
+
+  @override
   String get st2Record => '周期纪录';
 
   @override

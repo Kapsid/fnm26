@@ -528,9 +528,17 @@ abstract final class NationalStadiums {
     return nationalStadiumCapacity[nationId] ?? 42000;
   }
 
-  /// What a ground of [seats] earns [nationId] at a cycle start.
-  static int groundIncome({required int seats, required int nationId}) {
-    final demand = marketOf(nationId) * demandShare;
+  /// What a ground of [seats] earns [nationId] at a cycle start. [fanBase]
+  /// grows the market of a rising nation (`FanBase`; 1 for every other).
+  static int groundIncome({
+    required int seats,
+    required int nationId,
+    double fanBase = 1,
+  }) {
+    final market = fanBase <= 1
+        ? marketOf(nationId)
+        : (marketOf(nationId) * fanBase).round();
+    final demand = market * demandShare;
     final sold = seats <= demand
         ? seats.toDouble()
         : demand + (seats - demand) * overflowSold;
@@ -557,11 +565,16 @@ abstract final class NationalStadiums {
 
   /// What [stadiums] (one nation's, as they stand) earn at a cycle start,
   /// before the grant cap ([cappedToGrant]).
-  static int incomeOf(Iterable<NationalStadium> stadiums, int nationId) =>
-      stadiums.fold(
-        0,
-        (sum, s) => sum + groundIncome(seats: s.capacity, nationId: nationId),
-      );
+  static int incomeOf(
+    Iterable<NationalStadium> stadiums,
+    int nationId, {
+    double fanBase = 1,
+  }) => stadiums.fold(
+    0,
+    (sum, s) =>
+        sum +
+        groundIncome(seats: s.capacity, nationId: nationId, fanBase: fanBase),
+  );
 
   /// Seats a new stadium of [nationId] holds: nine tenths of its biggest real
   /// ground, never under 8,000 (a microstate's new ground is still a proper

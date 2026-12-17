@@ -20857,6 +20857,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get st2FacWeather => 'मौसम';
 
   @override
+  String get st2FacFanBase => 'प्रशंसक आधार (उभरता राष्ट्र)';
+
+  @override
   String get st2Record => 'चक्र का रिकॉर्ड';
 
   @override

@@ -21069,6 +21069,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get st2FacWeather => 'Καιρός';
 
   @override
+  String get st2FacFanBase => 'Βάση φιλάθλων (ανερχόμενο έθνος)';
+
+  @override
   String get st2Record => 'Ρεκόρ κύκλου';
 
   @override

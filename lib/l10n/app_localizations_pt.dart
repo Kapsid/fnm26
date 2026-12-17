@@ -21072,6 +21072,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get st2FacWeather => 'Tempo';
 
   @override
+  String get st2FacFanBase => 'Base de adeptos (seleção em ascensão)';
+
+  @override
   String get st2Record => 'Recorde do ciclo';
 
   @override

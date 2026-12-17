@@ -5283,6 +5283,7 @@
   "st2FacPrice": "Цени на билетите",
   "st2FacNovelty": "Нов регион",
   "st2FacWeather": "Време",
+  "st2FacFanBase": "Фенска база (растящ отбор)",
   "st2Record": "Рекорд на цикъла",
   "st2Lowest": "Най-малко",
   "st2RecordSub": "{opponent} · {ground}",

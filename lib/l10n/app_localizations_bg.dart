@@ -21029,6 +21029,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get st2FacWeather => 'Време';
 
   @override
+  String get st2FacFanBase => 'Фенска база (растящ отбор)';
+
+  @override
   String get st2Record => 'Рекорд на цикъла';
 
   @override

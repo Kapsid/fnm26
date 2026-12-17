@@ -21290,6 +21290,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get st2FacWeather => 'Погода';
 
   @override
+  String get st2FacFanBase => 'Уболівальники (збірна на підйомі)';
+
+  @override
   String get st2Record => 'Рекорд циклу';
 
   @override

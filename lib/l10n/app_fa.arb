@@ -5283,6 +5283,7 @@
   "st2FacPrice": "قیمت بلیت",
   "st2FacNovelty": "منطقه جدید",
   "st2FacWeather": "آب و هوا",
+  "st2FacFanBase": "پایگاه هواداران (کشور رو به رشد)",
   "st2Record": "رکورد دوره",
   "st2Lowest": "کمترین",
   "st2RecordSub": "{opponent} · ورزشگاه {ground}",

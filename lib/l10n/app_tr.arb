@@ -5283,6 +5283,7 @@
   "st2FacPrice": "Bilet fiyatları",
   "st2FacNovelty": "Yeni bölge",
   "st2FacWeather": "Hava",
+  "st2FacFanBase": "Taraftar kitlesi (yükselen ülke)",
   "st2Record": "Döngü rekoru",
   "st2Lowest": "En düşük",
   "st2RecordSub": "{opponent} · {ground}",

@@ -16,6 +16,7 @@ import 'package:fnm/domain/repositories/stadium_repository.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/competition/venues.dart';
 import 'package:fnm/domain/services/federation/national_stadiums.dart';
+import 'package:fnm/domain/services/federation/stadiums2/fan_base.dart';
 import 'package:fnm/domain/services/federation/stadiums2/stadium_condition.dart';
 import 'package:fnm/domain/services/federation/stadiums2/stadium_demand.dart';
 import 'package:fnm/domain/services/federation/stadiums2/stadium_economy.dart';
@@ -29,6 +30,7 @@ import 'package:fnm/domain/services/match/stadium/choreo.dart';
 import 'package:fnm/domain/services/match/stadium/match_weather.dart';
 import 'package:fnm/domain/services/match/venue.dart';
 import 'package:fnm/domain/services/press/fan_mood.dart';
+import 'package:fnm/features/federation/fan_base_providers.dart';
 import 'package:fnm/features/federation/national_stadium_providers.dart';
 import 'package:fnm/features/match/match_ground.dart';
 import 'package:fnm/features/settings/settings_providers.dart'
@@ -260,11 +262,15 @@ class _HomeContext {
     required this.opponentRank,
     required this.nationsById,
     required this.weather,
+    this.fanBase = 1,
   });
 
   final Career career;
   final Fixture fixture;
   final List<Ground2> estate;
+
+  /// The nation's fan base, grown as it rose ([FanBase]); 1 for most.
+  final double fanBase;
 
   /// The grounds the automatic choice may use, in the rotation's order
   /// (`HomeGround.rotationOrder`): the rotation's own ground first.
@@ -278,7 +284,8 @@ class _HomeContext {
   final Map<int, Nation> nationsById;
   final WeatherKind weather;
 
-  int get market => NationalStadiums.marketOf(career.nationId);
+  int get market =>
+      FanBase.market(NationalStadiums.marketOf(career.nationId), fanBase);
 
   /// Whether the side has not played at [g] lately: none of the last ten
   /// home crowds was there, and (with so little history that the rotation
@@ -486,6 +493,7 @@ Future<_HomeContext?> _context(
     badRun: lastThreeLost >= 2 || mood.score <= FanMood.restlessAt,
     opponentRank: _rankingOf(nations, fixture.awayNationId),
     nationsById: byId,
+    fanBase: await fanBaseOf(comp, career.id, career.nationId),
     weather: weatherAt(
       fixture,
       placeholder,
@@ -1461,10 +1469,14 @@ class StadiumAttendanceView {
     required this.price,
     required this.next,
     required this.opponents,
+    this.fanBase = 1,
   });
 
   final int careerId;
   final int cycle;
+
+  /// The nation's fan base, grown as it rose (`FanBase`; 1 for most).
+  final double fanBase;
 
   /// The cycle's home crowds, oldest first.
   final List<HomeAttendance> rows;
@@ -1526,6 +1538,11 @@ stadiumAttendanceViewProvider = FutureProvider.autoDispose
         break;
       }
       return StadiumAttendanceView(
+        fanBase: await fanBaseOf(
+          ref.read(competitionRepositoryProvider),
+          careerId,
+          career.nationId,
+        ),
         careerId: careerId,
         cycle: career.cyclePointer,
         rows: rows,

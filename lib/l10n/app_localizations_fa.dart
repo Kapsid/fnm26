@@ -20933,6 +20933,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get st2FacWeather => 'آب و هوا';
 
   @override
+  String get st2FacFanBase => 'پایگاه هواداران (کشور رو به رشد)';
+
+  @override
   String get st2Record => 'رکورد دوره';
 
   @override

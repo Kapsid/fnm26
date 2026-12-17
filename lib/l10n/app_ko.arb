@@ -5283,6 +5283,7 @@
   "st2FacPrice": "티켓 가격",
   "st2FacNovelty": "새 지역",
   "st2FacWeather": "날씨",
+  "st2FacFanBase": "팬층 (떠오르는 국가)",
   "st2Record": "주기 최다",
   "st2Lowest": "최저",
   "st2RecordSub": "{opponent} · {ground}",

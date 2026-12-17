@@ -20946,6 +20946,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get st2FacWeather => 'Väder';
 
   @override
+  String get st2FacFanBase => 'Supporterskara (nation på frammarsch)';
+
+  @override
   String get st2Record => 'Cykelrekord';
 
   @override

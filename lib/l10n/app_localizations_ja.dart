@@ -20203,6 +20203,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get st2FacWeather => '天候';
 
   @override
+  String get st2FacFanBase => 'ファン層（台頭する国）';
+
+  @override
   String get st2Record => 'サイクル最多';
 
   @override

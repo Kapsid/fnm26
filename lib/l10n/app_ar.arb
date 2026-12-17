@@ -5283,6 +5283,7 @@
   "st2FacPrice": "أسعار التذاكر",
   "st2FacNovelty": "منطقة جديدة",
   "st2FacWeather": "الطقس",
+  "st2FacFanBase": "قاعدة المشجعين (منتخب صاعد)",
   "st2Record": "رقم الدورة القياسي",
   "st2Lowest": "الأدنى",
   "st2RecordSub": "{opponent} · {ground}",

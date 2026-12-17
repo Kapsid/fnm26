@@ -21060,6 +21060,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get st2FacWeather => 'Meteo';
 
   @override
+  String get st2FacFanBase => 'Base di tifosi (nazione in ascesa)';
+
+  @override
   String get st2Record => 'Record del ciclo';
 
   @override

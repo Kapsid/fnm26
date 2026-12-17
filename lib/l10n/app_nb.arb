@@ -5283,6 +5283,7 @@
   "st2FacPrice": "Billettpriser",
   "st2FacNovelty": "Ny region",
   "st2FacWeather": "Vær",
+  "st2FacFanBase": "Tilhengerskare (nasjon på vei opp)",
   "st2Record": "Syklusrekord",
   "st2Lowest": "Lavest",
   "st2RecordSub": "{opponent} · {ground}",

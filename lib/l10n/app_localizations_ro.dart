@@ -21388,6 +21388,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get st2FacWeather => 'Vreme';
 
   @override
+  String get st2FacFanBase => 'Bază de fani (națiune în ascensiune)';
+
+  @override
   String get st2Record => 'Recordul ciclului';
 
   @override

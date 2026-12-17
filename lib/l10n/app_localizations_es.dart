@@ -21072,6 +21072,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get st2FacWeather => 'Tiempo';
 
   @override
+  String get st2FacFanBase => 'Afición (nación en auge)';
+
+  @override
   String get st2Record => 'Récord del ciclo';
 
   @override

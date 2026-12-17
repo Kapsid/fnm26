@@ -21373,6 +21373,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get st2FacWeather => 'Počasie';
 
   @override
+  String get st2FacFanBase => 'Fanúšikovská základňa (rastúci národ)';
+
+  @override
   String get st2Record => 'Rekord cyklu';
 
   @override

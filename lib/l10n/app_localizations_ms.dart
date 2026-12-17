@@ -20932,6 +20932,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get st2FacWeather => 'Cuaca';
 
   @override
+  String get st2FacFanBase => 'Pangkalan peminat (negara yang meningkat)';
+
+  @override
   String get st2Record => 'Rekod kitaran';
 
   @override

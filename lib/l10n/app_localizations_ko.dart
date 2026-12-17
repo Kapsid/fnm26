@@ -20260,6 +20260,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get st2FacWeather => '날씨';
 
   @override
+  String get st2FacFanBase => '팬층 (떠오르는 국가)';
+
+  @override
   String get st2Record => '주기 최다';
 
   @override

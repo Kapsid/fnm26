@@ -20902,6 +20902,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get st2FacWeather => 'Időjárás';
 
   @override
+  String get st2FacFanBase => 'Szurkolótábor (feltörekvő nemzet)';
+
+  @override
   String get st2Record => 'Ciklusrekord';
 
   @override

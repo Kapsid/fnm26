@@ -5283,6 +5283,7 @@
   "st2FacPrice": "Τιμές εισιτηρίων",
   "st2FacNovelty": "Νέα περιοχή",
   "st2FacWeather": "Καιρός",
+  "st2FacFanBase": "Βάση φιλάθλων (ανερχόμενο έθνος)",
   "st2Record": "Ρεκόρ κύκλου",
   "st2Lowest": "Ελάχιστο",
   "st2RecordSub": "{opponent} · {ground}",

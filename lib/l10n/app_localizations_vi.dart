@@ -20801,6 +20801,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get st2FacWeather => 'Thời tiết';
 
   @override
+  String get st2FacFanBase => 'Lượng cổ động viên (quốc gia đang lên)';
+
+  @override
   String get st2Record => 'Kỷ lục chu kỳ';
 
   @override

@@ -31965,6 +31965,12 @@ abstract class AppLocalizations {
   /// **'Weather'**
   String get st2FacWeather;
 
+  /// Demand factor (1.2.1): a rising nation's grown fan base; the value shows how far above the real market it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Fan base (rising nation)'**
+  String get st2FacFanBase;
+
   /// Stadiums 1.2.0: tile: biggest crowd this cycle.
   ///
   /// In en, this message translates to:

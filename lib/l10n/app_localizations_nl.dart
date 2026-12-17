@@ -21055,6 +21055,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get st2FacWeather => 'Weer';
 
   @override
+  String get st2FacFanBase => 'Achterban (opkomende natie)';
+
+  @override
   String get st2Record => 'Cyclusrecord';
 
   @override

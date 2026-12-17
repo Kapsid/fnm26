@@ -5283,6 +5283,7 @@
   "st2FacPrice": "Precio de las entradas",
   "st2FacNovelty": "Nueva región",
   "st2FacWeather": "Tiempo",
+  "st2FacFanBase": "Afición (nación en auge)",
   "st2Record": "Récord del ciclo",
   "st2Lowest": "Mínimo",
   "st2RecordSub": "{opponent} · {ground}",

@@ -20867,6 +20867,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get st2FacWeather => 'Hava';
 
   @override
+  String get st2FacFanBase => 'Taraftar kitlesi (yükselen ülke)';
+
+  @override
   String get st2Record => 'Döngü rekoru';
 
   @override

@@ -5283,6 +5283,7 @@
   "st2FacPrice": "Ceny vstupenek",
   "st2FacNovelty": "Nový kraj",
   "st2FacWeather": "Počasí",
+  "st2FacFanBase": "Fanouškovská základna (rostoucí národ)",
   "st2Record": "Rekord cyklu",
   "st2Lowest": "Nejméně",
   "st2RecordSub": "{opponent} · {ground}",

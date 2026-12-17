@@ -20865,6 +20865,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get st2FacWeather => 'Cuaca';
 
   @override
+  String get st2FacFanBase => 'Basis penggemar (negara yang naik)';
+
+  @override
   String get st2Record => 'Rekor siklus';
 
   @override

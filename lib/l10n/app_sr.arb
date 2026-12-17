@@ -5283,6 +5283,7 @@
   "st2FacPrice": "Цене улазница",
   "st2FacNovelty": "Нови регион",
   "st2FacWeather": "Време",
+  "st2FacFanBase": "Навијачка база (нација у успону)",
   "st2Record": "Рекорд циклуса",
   "st2Lowest": "Најмање",
   "st2RecordSub": "{opponent} · {ground}",

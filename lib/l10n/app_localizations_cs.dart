@@ -21333,6 +21333,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get st2FacWeather => 'Počasí';
 
   @override
+  String get st2FacFanBase => 'Fanouškovská základna (rostoucí národ)';
+
+  @override
   String get st2Record => 'Rekord cyklu';
 
   @override
