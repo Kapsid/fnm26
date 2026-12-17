@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/repositories/drift_absence_repository.dart';
@@ -220,9 +221,7 @@ youthSideViewProvider = FutureProvider.autoDispose
         squadSize: squad.length,
         poolSize: pools == null
             ? null
-            : (key.level == TeamLevel.u21
-                  ? pools.split.u21.length
-                  : pools.split.u19.length),
+            : YouthPools.counted(YouthPools.of(pools.split, key.level)),
         injured: injured,
         lastReport: lastReport,
         scorers: scorers,

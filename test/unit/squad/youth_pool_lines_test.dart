@@ -207,4 +207,44 @@ void main() {
     expect(YouthPools.graduates(cover, 0), isEmpty);
     expect(cover.map((x) => x.id).toSet(), hasLength(2));
   });
+
+  test('cover boys never push a pool over its maximum', () {
+    // 22 real men and 4 cover boys: 26 in the pool, 22 counted, so the
+    // coach suggests nobody (owner, 2026-12-17).
+    final real = [
+      for (var i = 0; i < 22; i++)
+        p(
+          500 + i,
+          20,
+          [
+            PlayerPosition.gk,
+            PlayerPosition.cb,
+            PlayerPosition.cm,
+            PlayerPosition.st,
+          ][i % 4],
+        ),
+    ];
+    final cover = PlayerLifecycle.coverBoys(
+      seeded,
+      7,
+      0,
+      age: 20,
+      line: PositionCategory.defender,
+      count: 4,
+    );
+    final pool = [...real, ...cover];
+    expect(YouthPools.counted(pool), 22);
+    expect(
+      YouthPools.coachCut(pool: pool, max: 23, eye: null, seed: 1),
+      isEmpty,
+    );
+    // Over by real men: only real men are suggested.
+    final more = [
+      ...pool,
+      for (var i = 0; i < 3; i++) p(600 + i, 20, PlayerPosition.cm, 40),
+    ];
+    final cut = YouthPools.coachCut(pool: more, max: 23, eye: null, seed: 1);
+    expect(cut, hasLength(2));
+    expect(cut.any(PlayerLifecycle.isCoverId), isFalse);
+  });
 }

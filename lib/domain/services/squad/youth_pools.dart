@@ -85,9 +85,16 @@ abstract final class YouthPools {
   static List<Player> of(YouthPoolSplit split, TeamLevel level) =>
       level == TeamLevel.u21 ? split.u21 : split.u19;
 
+  /// How many of [pool] count toward its maximum: everyone but the cover
+  /// boys ([PlayerLifecycle.isCoverId]), who only stand in for a short line
+  /// and go when it fills (owner, 2026-12-17: a side short of players must
+  /// never be asked to release anyone because its stand-ins filled it up).
+  static int counted(Iterable<Player> pool) =>
+      pool.where((p) => !PlayerLifecycle.isCoverId(p.id)).length;
+
   /// How many players [level]'s pool is over its maximum (0 when within).
   static int overBy(TeamLevel level, YouthPoolSplit split) {
-    final over = of(split, level).length - maxPool(level);
+    final over = counted(of(split, level)) - maxPool(level);
     return over > 0 ? over : 0;
   }
 
@@ -138,7 +145,7 @@ abstract final class YouthPools {
     required int seed,
     Set<int> keep = const {},
   }) {
-    final over = pool.length - max;
+    final over = counted(pool) - max;
     if (over <= 0) return const [];
     final amp = eyeNoise(eye);
     final read = {
@@ -165,7 +172,10 @@ abstract final class YouthPools {
     final candidates =
         [
           for (final p in pool)
-            if (!keep.contains(p.id) && !protected.contains(p.id)) p,
+            if (!keep.contains(p.id) &&
+                !protected.contains(p.id) &&
+                !PlayerLifecycle.isCoverId(p.id))
+              p,
         ]..sort((a, b) {
           final c = read[a.id]!.compareTo(read[b.id]!);
           return c != 0 ? c : a.id.compareTo(b.id);

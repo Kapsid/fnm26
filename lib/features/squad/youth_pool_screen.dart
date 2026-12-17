@@ -142,8 +142,8 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
       for (final p in pool)
         if (marked.contains(p.id)) p,
     ]);
-    final remaining = pool.length - toRelease.length;
-    final over = pool.length > max;
+    final remaining = YouthPools.counted(pool) - toRelease.length;
+    final over = YouthPools.counted(pool) > max;
     final weakest = YouthPools.weakestFirst(pool);
     final filter = _filter;
     // Who left this side's pool this year, by the coach or by hand.
@@ -181,7 +181,7 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
     );
     final note = Text(
       over
-          ? l.youthPoolSuggestNote(pool.length - max, max)
+          ? l.youthPoolSuggestNote(YouthPools.counted(pool) - max, max)
           : l.youthPoolTrimNote(max),
       key: const Key('youthPool.note'),
       style: AppTypography.bodySmall.copyWith(

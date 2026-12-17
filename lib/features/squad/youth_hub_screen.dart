@@ -254,7 +254,7 @@ class _YouthOverview extends ConsumerWidget {
           team: t,
           poolSize: pools == null
               ? null
-              : YouthPools.of(pools.split, t.level).length,
+              : YouthPools.counted(YouthPools.of(pools.split, t.level)),
           recent:
               comps?.sides
                   .where((c) => c.teamId == t.teamId)
