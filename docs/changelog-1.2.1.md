@@ -25,6 +25,7 @@ ale vypnuté (`kSupporterStudio = false`); přijdou v další verzi.
 - **U-19 pool až 30 hráčů** (U-21 dál 23): méně propouštění, víc hráčů postupuje do U-21.
 - **Pokrok:** sekce Pokrok v hodnocení cyklu (průměr kádru, žebříček, odchovanci, naturalizovaní, budovy), graf průměru a žebříčku po letech (Svaz), na žebříčku kolik bodů chybí na další místo.
 - **Co budovy dávají:** u každé budovy na mapě kampusu a v rozpočtu (např. „Zranění −12 %"), v budově mládeže očekávaná úroveň dorostu.
+- **Rostoucí fanouškovská základna:** země, která se dlouhodobě drží výš v žebříčku než na začátku, má víc fanoušků (+1 % za každé získané místo, max dvojnásobek, nejvýš +15 % ročně, při poklesu pomalu zpět). Víc diváků i příjmů ze stadionu; na obrazovce návštěvnosti řádek „Fanouškovská základna". Silné země beze změny.
 - **Odkaz na X** (@FNMfootball) v Nastavení.
 
 ## Balanc (malé země)

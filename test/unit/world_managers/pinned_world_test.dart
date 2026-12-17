@@ -68,6 +68,9 @@ void main() {
     // the growth2 balance (starting buildings, game-time development, the
     // 67/33 effect split) move results by design; the walk still ends at
     // the same played count (2800 against 2787 fixtures played).
+    // Re-pinned again on 2026-12-17 for the later 1.2.1 work: the U-19
+    // pool of 30, game-time credit for called-up youth, the scout's years 2
+    // and 4, and the growing fan base move results by design.
     // Since 1.1.4 a long step pauses a quarter in (stepStopBefore), which
     // adds steps without moving a single result: the walk now runs until as
     // many fixtures are played as the pinned world holds.
