@@ -504,6 +504,23 @@ class AwardService {
     );
     best = _winnerFirst(best, handedTo(AwardKind.playerOfYear));
     young = _winnerFirst(young, handedTo(AwardKind.youngPlayerOfYear));
+    // The Player of the Year is always the best of his continent too (1.2.1,
+    // tester: "how can the world's best be second on his continent?"),
+    // first of its top three, whatever its own order said.
+    final starConf = nations[best.first.nationId]?.confederation;
+    final continents = byStanding || starConf == null
+        ? gala.continents
+        : {
+            for (final MapEntry(key: conf, value: list)
+                in gala.continents.entries)
+              conf: conf != starConf
+                  ? list
+                  : [
+                      best.first,
+                      ...list.where((e) => e.playerId != best.first.playerId),
+                    ].take(math.max(list.length, 1)).toList(),
+            if (!gala.continents.containsKey(starConf)) starConf: [best.first],
+          };
     // The Player of the Year is always in the Team of the Year.
     final team = byStanding
         ? gala.team
@@ -539,7 +556,7 @@ class AwardService {
           (h.kind, h.playerId),
     };
     for (final (entry, kind) in [
-      for (final list in gala.continents.values)
+      for (final list in continents.values)
         (list.first, AwardKind.continentPlayerOfYear),
       for (final e in team.values) (e, AwardKind.teamOfYear),
     ]) {
@@ -564,7 +581,7 @@ class AwardService {
     );
     final galaResults = (
       continents: [
-        for (final MapEntry(key: conf, value: list) in gala.continents.entries)
+        for (final MapEntry(key: conf, value: list) in continents.entries)
           for (var i = 0; i < list.length; i++)
             (slot: conf.name, place: await placeOf(list[i], i + 1)),
       ],
