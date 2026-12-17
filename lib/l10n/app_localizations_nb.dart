@@ -23400,4 +23400,19 @@ class AppLocalizationsNb extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Tålmodighet $value';
   }
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count KMP';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count M';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count HN';
+  }
 }

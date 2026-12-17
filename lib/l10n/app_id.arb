@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "Hasil {value}",
   "deptStatMedical": "Cedera {value}",
   "deptStatNaturalisation": "Peluang tawaran {value}",
-  "deptStatBoard": "Kesabaran {value}"
+  "deptStatBoard": "Kesabaran {value}",
+  "galaStatCaps": "{count} LAGA",
+  "galaStatGoals": "{count} G",
+  "galaStatCleanSheets": "{count} CS"
 }

@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "Getiri {value}",
   "deptStatMedical": "Sakatlık {value}",
   "deptStatNaturalisation": "Teklif şansı {value}",
-  "deptStatBoard": "Sabır {value}"
+  "deptStatBoard": "Sabır {value}",
+  "galaStatCaps": "{count} MAÇ",
+  "galaStatGoals": "{count} G",
+  "galaStatCleanSheets": "{count} GY"
 }

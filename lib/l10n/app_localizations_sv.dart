@@ -23406,4 +23406,19 @@ class AppLocalizationsSv extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Tålamod $value';
   }
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count LS';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count M';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count HN';
+  }
 }

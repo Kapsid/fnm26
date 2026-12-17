@@ -23536,4 +23536,19 @@ class AppLocalizationsEl extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Υπομονή $value';
   }
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count ΣΥΜ';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count Γ';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count ΑΠ';
+  }
 }

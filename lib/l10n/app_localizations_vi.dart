@@ -23256,4 +23256,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Kiên nhẫn $value';
   }
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count TRẬN';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count BT';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count SS';
+  }
 }

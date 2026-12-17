@@ -23781,4 +23781,19 @@ class AppLocalizationsSr extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Стрпљење $value';
   }
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count НАС';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count Г';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count ЧМ';
+  }
 }

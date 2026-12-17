@@ -23611,4 +23611,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Patience $value';
   }
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count SÉL.';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count B';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count CS';
+  }
 }

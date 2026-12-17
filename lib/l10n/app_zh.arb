@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "回报 {value}",
   "deptStatMedical": "伤病 {value}",
   "deptStatNaturalisation": "报价几率 {value}",
-  "deptStatBoard": "耐心 {value}"
+  "deptStatBoard": "耐心 {value}",
+  "galaStatCaps": "{count}场",
+  "galaStatGoals": "{count}球",
+  "galaStatCleanSheets": "{count}零封"
 }

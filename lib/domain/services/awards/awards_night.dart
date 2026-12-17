@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/services/awards/player_of_year.dart';
 
 /// One man in the running at the year-end gala: who he is, where he plays
 /// his football, and what his year was worth to the voters (the Player of
@@ -79,6 +80,59 @@ abstract final class AwardsNight {
       if (list.isNotEmpty) out[conf] = list;
     }
     return out;
+  }
+
+  /// [continentShortlists] over a field relaxed step by step (1.2.1: South
+  /// America and Asia had no winner in a year whose best men fell under the
+  /// caps floor or the overall floor). [tiers] runs from the strictest field
+  /// to the loosest; each confederation is drawn from the first tier that has
+  /// anybody of it, so every confederation with a man who played at all has
+  /// a winner, and one that met the full bar is never judged on a looser one.
+  static Map<Confederation, List<GalaCandidate>> tieredContinentShortlists(
+    List<Iterable<GalaCandidate>> tiers, {
+    int size = nominees,
+  }) {
+    final out = <Confederation, List<GalaCandidate>>{};
+    for (final tier in tiers) {
+      final lists = continentShortlists(tier, size: size);
+      for (final MapEntry(key: conf, value: list) in lists.entries) {
+        out.putIfAbsent(conf, () => list);
+      }
+      if (out.length == Confederation.values.length) break;
+    }
+    return {
+      for (final conf in Confederation.values)
+        if (out[conf] case final list?) conf: list,
+    };
+  }
+
+  /// The Player of the Year's ballot with its winner checked (1.2.1): the
+  /// winner has at least [minApps] caps when anybody on the ballot has, and
+  /// his mean mark is not below every continent's winner's
+  /// ([continentRatings]) unless his nation's success ([hasSuccess]) is part
+  /// of why he won, which the card then says. Otherwise the best-placed man
+  /// who passes moves to the top, the rest keeping their order. A ballot
+  /// whose first man passes is returned as it is.
+  static List<PotyEntry> checkedBallot(
+    List<PotyEntry> ballot, {
+    required List<double> continentRatings,
+    required bool Function(PotyEntry e) hasSuccess,
+    int minApps = PlayerOfYear.bestMinApps,
+  }) {
+    if (ballot.isEmpty) return ballot;
+    final anyCapped = ballot.any((e) => e.line.apps >= minApps);
+    final floor = continentRatings.isEmpty
+        ? 0.0
+        : continentRatings.reduce((a, b) => a < b ? a : b);
+    bool capped(PotyEntry e) => !anyCapped || e.line.apps >= minApps;
+    bool rated(PotyEntry e) =>
+        hasSuccess(e) || e.line.meanRating + 1e-9 >= floor;
+    final pick =
+        ballot.where((e) => capped(e) && rated(e)).firstOrNull ??
+        ballot.where(capped).firstOrNull ??
+        ballot.first;
+    if (identical(pick, ballot.first)) return ballot;
+    return [pick, ...ballot.where((e) => !identical(e, pick))];
   }
 
   /// The positions a slot is filled from, in order of preference.

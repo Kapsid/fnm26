@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "Ritorno {value}",
   "deptStatMedical": "Infortuni {value}",
   "deptStatNaturalisation": "Prob. offerta {value}",
-  "deptStatBoard": "Pazienza {value}"
+  "deptStatBoard": "Pazienza {value}",
+  "galaStatCaps": "{count} PRES",
+  "galaStatGoals": "{count} G",
+  "galaStatCleanSheets": "{count} PI"
 }

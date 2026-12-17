@@ -23389,4 +23389,19 @@ class AppLocalizationsFa extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'صبر $value';
   }
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count بازی';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count گل';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count کلین‌شیت';
+  }
 }

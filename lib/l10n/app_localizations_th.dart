@@ -23038,4 +23038,19 @@ class AppLocalizationsTh extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'ความอดทน $value';
   }
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count นัด';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count ประตู';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count คลีนชีต';
+  }
 }

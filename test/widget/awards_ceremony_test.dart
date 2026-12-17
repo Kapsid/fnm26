@@ -261,8 +261,11 @@ void main() {
     tester,
   ) async {
     final l = await _pump(tester, watch: false);
-    expect(find.text(l.potyTallyCleanSheets(6)), findsNWidgets(2));
-    expect(find.text(l.msgTallyGoals(9)), findsWidgets);
+    expect(
+      find.textContaining(l.galaStatCleanSheets(6)),
+      findsNWidgets(2),
+    );
+    expect(find.textContaining(l.galaStatGoals(9)), findsWidgets);
   });
 
   for (final code in ['de', 'fi', 'hu', 'el', 'pt', 'cs', 'en']) {

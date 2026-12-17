@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "Lợi nhuận {value}",
   "deptStatMedical": "Chấn thương {value}",
   "deptStatNaturalisation": "Cơ hội đề nghị {value}",
-  "deptStatBoard": "Kiên nhẫn {value}"
+  "deptStatBoard": "Kiên nhẫn {value}",
+  "galaStatCaps": "{count} TRẬN",
+  "galaStatGoals": "{count} BT",
+  "galaStatCleanSheets": "{count} SS"
 }

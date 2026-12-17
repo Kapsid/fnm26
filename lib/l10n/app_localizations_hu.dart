@@ -23353,4 +23353,19 @@ class AppLocalizationsHu extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Türelem $value';
   }
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count MECCS';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count G';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count KN';
+  }
 }

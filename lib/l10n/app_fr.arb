@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "Retour {value}",
   "deptStatMedical": "Blessures {value}",
   "deptStatNaturalisation": "Chance d’offre {value}",
-  "deptStatBoard": "Patience {value}"
+  "deptStatBoard": "Patience {value}",
+  "galaStatCaps": "{count} SÉL.",
+  "galaStatGoals": "{count} B",
+  "galaStatCleanSheets": "{count} CS"
 }

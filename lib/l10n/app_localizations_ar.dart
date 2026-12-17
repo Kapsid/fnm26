@@ -23746,4 +23746,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'الصبر $value';
   }
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count مباراة';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count هدف';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count ش.ن';
+  }
 }

@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "Ertrag {value}",
   "deptStatMedical": "Verletzungen {value}",
   "deptStatNaturalisation": "Angebotschance {value}",
-  "deptStatBoard": "Geduld {value}"
+  "deptStatBoard": "Geduld {value}",
+  "galaStatCaps": "{count} SP",
+  "galaStatGoals": "{count} T",
+  "galaStatCleanSheets": "{count} ZN"
 }

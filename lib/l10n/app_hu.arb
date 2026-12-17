@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "Hozam {value}",
   "deptStatMedical": "Sérülések {value}",
   "deptStatNaturalisation": "Ajánlati esély {value}",
-  "deptStatBoard": "Türelem {value}"
+  "deptStatBoard": "Türelem {value}",
+  "galaStatCaps": "{count} MECCS",
+  "galaStatGoals": "{count} G",
+  "galaStatCleanSheets": "{count} KN"
 }

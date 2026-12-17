@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "Доход {value}",
   "deptStatMedical": "Травмы {value}",
   "deptStatNaturalisation": "Шанс предложения {value}",
-  "deptStatBoard": "Терпение {value}"
+  "deptStatBoard": "Терпение {value}",
+  "galaStatCaps": "{count} М",
+  "galaStatGoals": "{count} Г",
+  "galaStatCleanSheets": "{count} СМ"
 }

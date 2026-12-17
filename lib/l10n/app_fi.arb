@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "Tuotto {value}",
   "deptStatMedical": "Vammat {value}",
   "deptStatNaturalisation": "Tarjoukset {value}",
-  "deptStatBoard": "Kärsivällisyys {value}"
+  "deptStatBoard": "Kärsivällisyys {value}",
+  "galaStatCaps": "{count} O",
+  "galaStatGoals": "{count} M",
+  "galaStatCleanSheets": "{count} NP"
 }

@@ -23538,4 +23538,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Paciencia $value';
   }
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count PJ';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count G';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count PI';
+  }
 }

@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "収益 {value}",
   "deptStatMedical": "負傷 {value}",
   "deptStatNaturalisation": "打診確率 {value}",
-  "deptStatBoard": "猶予 {value}"
+  "deptStatBoard": "猶予 {value}",
+  "galaStatCaps": "{count}試合",
+  "galaStatGoals": "{count}得点",
+  "galaStatCleanSheets": "{count}完封"
 }

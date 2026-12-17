@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "Afkast {value}",
   "deptStatMedical": "Skader {value}",
   "deptStatNaturalisation": "Tilbudschance {value}",
-  "deptStatBoard": "Tålmodighed {value}"
+  "deptStatBoard": "Tålmodighed {value}",
+  "galaStatCaps": "{count} KMP",
+  "galaStatGoals": "{count} M",
+  "galaStatCleanSheets": "{count} RB"
 }

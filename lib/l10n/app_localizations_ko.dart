@@ -22666,4 +22666,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String deptStatBoard(String value) {
     return '인내심 $value';
   }
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count경기';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count골';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count클린시트';
+  }
 }

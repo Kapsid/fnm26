@@ -6,10 +6,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/awards/awards_night.dart';
+import 'package:fnm/domain/services/awards/player_of_year.dart';
 import 'package:fnm/features/awards/gala_screen.dart';
 import 'package:fnm/features/messages/poty_card.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
+import '../helpers/expect_whole.dart';
 import '../helpers/pump_app.dart';
 
 PotyPlace _place(int id, int rank, {PlayerPosition pos = PlayerPosition.st}) =>
@@ -50,11 +52,17 @@ final GalaResults _gala = (
     for (final (i, s) in XiSlot.values.indexed)
       (slot: s.name, place: _place(60 + i, 1)),
   ],
+  success: PotySuccess.worldChampion,
 );
 
-Future<AppLocalizations> _pump(WidgetTester tester, {bool watch = true}) async {
+Future<AppLocalizations> _pump(
+  WidgetTester tester, {
+  bool watch = true,
+  double width = 390,
+  Locale? locale,
+}) async {
   tester.view
-    ..physicalSize = const Size(390, 844)
+    ..physicalSize = Size(width, 844)
     ..devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   var done = 0;
@@ -69,6 +77,7 @@ Future<AppLocalizations> _pump(WidgetTester tester, {bool watch = true}) async {
         onDone: () => done++,
       ),
     ),
+    locale: locale,
   );
   await tester.pumpAndSettle();
   return AppLocalizations.of(tester.element(find.byType(GalaCeremony)));
@@ -124,6 +133,101 @@ void main() {
     );
     expect(find.byKey(const Key('gala.continue')), findsOneWidget);
   });
+
+  testWidgets('the top card is titled and says why he won', (tester) async {
+    final l = await _pump(tester, watch: false);
+    final title = find.byKey(const Key('gala.potyTitle'));
+    expect(title, findsOneWidget);
+    expect(tester.widget<Text>(title).data, l.potyLabelBest.toUpperCase());
+    expect(
+      tester.widget<Text>(find.byKey(const Key('gala.potyReason'))).data,
+      l.chWc1.toUpperCase(),
+    );
+    // The winner is in the titled card, not again in the list below it.
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('gala.poty')),
+        matching: find.text('Player Number1'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('poty.place.1')), findsNothing);
+  });
+
+  testWidgets('the mark is labelled "Rating", the figures compact', (
+    tester,
+  ) async {
+    await _pump(tester, watch: false);
+    expect(find.text('Rating 7.40'), findsWidgets);
+    expect(find.textContaining('Marked'), findsNothing);
+    expect(find.text('10 CAPS · 5 G'), findsWidgets);
+  });
+
+  testWidgets('the results rank each continent 1 to 3', (tester) async {
+    await _pump(tester, watch: false);
+    final europe = [for (var r = 1; r <= 3; r++) 40 + r];
+    for (final id in europe) {
+      await tester.scrollUntilVisible(
+        find.byKey(ValueKey('poty.place.$id')),
+        200,
+      );
+      expect(find.byKey(ValueKey('poty.place.$id')), findsOneWidget);
+    }
+    final card = find.byKey(const ValueKey('poty.place.43'));
+    expect(
+      find.descendant(of: card, matching: find.text('3')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('the reveal shows no place numbers', (tester) async {
+    await _pump(tester);
+    // Continents' nominees, then winners: no "1" anywhere.
+    for (var i = 0; i < 2; i++) {
+      for (final id in [41, 42, 43, 44]) {
+        final card = find.byKey(ValueKey('poty.place.$id'));
+        if (card.evaluate().isEmpty) continue;
+        expect(
+          find.descendant(of: card, matching: find.text('1')),
+          findsNothing,
+        );
+      }
+      await tester.tap(find.byKey(const Key('gala.next')));
+      await tester.pumpAndSettle();
+    }
+  });
+
+  for (final code in ['de', 'hu', 'tr', 'fr', 'ru', 'fi', 'el']) {
+    testWidgets('no wrapping at 320 px ($code)', (tester) async {
+      await _pump(
+        tester,
+        watch: false,
+        width: 320,
+        locale: Locale(code),
+      );
+      expect(tester.takeException(), isNull);
+      // The figures and the mark are never cut (the Team of the Year's
+      // tiles initial a long name by design).
+      expectWhole(find.byKey(const Key('poty.figures')), '$code figures');
+      expectWhole(find.byKey(const Key('poty.rating')), '$code rating');
+      expectWhole(find.byKey(const Key('gala.potyTitle')), '$code title');
+      final ratings = find.byKey(const Key('poty.rating'));
+      expect(ratings, findsWidgets);
+      for (final e in ratings.evaluate()) {
+        final box = e.renderObject! as RenderBox;
+        final text = tester.widget<Text>(find.byWidget(e.widget));
+        final style = text.style!;
+        // One line: never taller than a single line of its style.
+        expect(
+          box.size.height,
+          lessThanOrEqualTo(style.fontSize! * (style.height ?? 1.5) + 1),
+          reason: '$code: the rating chip wrapped',
+        );
+      }
+      final title = find.byKey(const Key('gala.potyTitle'));
+      expect(title, findsOneWidget);
+    });
+  }
 
   testWidgets('not watching opens on the results', (tester) async {
     await _pump(tester, watch: false);

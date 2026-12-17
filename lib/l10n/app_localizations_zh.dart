@@ -22586,4 +22586,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String deptStatBoard(String value) {
     return '耐心 $value';
   }
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count场';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count球';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count零封';
+  }
 }

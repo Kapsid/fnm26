@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "Zwrot {value}",
   "deptStatMedical": "Kontuzje {value}",
   "deptStatNaturalisation": "Szansa oferty {value}",
-  "deptStatBoard": "Cierpliwość {value}"
+  "deptStatBoard": "Cierpliwość {value}",
+  "galaStatCaps": "{count} MECZ.",
+  "galaStatGoals": "{count} G",
+  "galaStatCleanSheets": "{count} CK"
 }

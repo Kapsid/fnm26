@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "Výnos {value}",
   "deptStatMedical": "Zranění {value}",
   "deptStatNaturalisation": "Šance na nabídku {value}",
-  "deptStatBoard": "Trpělivost {value}"
+  "deptStatBoard": "Trpělivost {value}",
+  "galaStatCaps": "{count} ZÁP",
+  "galaStatGoals": "{count} G",
+  "galaStatCleanSheets": "{count} ČK"
 }

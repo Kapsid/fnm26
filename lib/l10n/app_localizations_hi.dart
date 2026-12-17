@@ -23308,4 +23308,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'धैर्य $value';
   }
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count मैच';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count गोल';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count CS';
+  }
 }

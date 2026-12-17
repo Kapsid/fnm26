@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "ผลตอบแทน {value}",
   "deptStatMedical": "อาการบาดเจ็บ {value}",
   "deptStatNaturalisation": "โอกาสข้อเสนอ {value}",
-  "deptStatBoard": "ความอดทน {value}"
+  "deptStatBoard": "ความอดทน {value}",
+  "galaStatCaps": "{count} นัด",
+  "galaStatGoals": "{count} ประตู",
+  "galaStatCleanSheets": "{count} คลีนชีต"
 }

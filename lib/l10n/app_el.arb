@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "Απόδοση {value}",
   "deptStatMedical": "Τραυματισμοί {value}",
   "deptStatNaturalisation": "Πιθανότητα πρότασης {value}",
-  "deptStatBoard": "Υπομονή {value}"
+  "deptStatBoard": "Υπομονή {value}",
+  "galaStatCaps": "{count} ΣΥΜ",
+  "galaStatGoals": "{count} Γ",
+  "galaStatCleanSheets": "{count} ΑΠ"
 }

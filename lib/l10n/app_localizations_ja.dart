@@ -22601,4 +22601,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String deptStatBoard(String value) {
     return '猶予 $value';
   }
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count試合';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count得点';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count完封';
+  }
 }

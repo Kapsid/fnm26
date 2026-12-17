@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "수익 {value}",
   "deptStatMedical": "부상 {value}",
   "deptStatNaturalisation": "제안 확률 {value}",
-  "deptStatBoard": "인내심 {value}"
+  "deptStatBoard": "인내심 {value}",
+  "galaStatCaps": "{count}경기",
+  "galaStatGoals": "{count}골",
+  "galaStatCleanSheets": "{count}클린시트"
 }

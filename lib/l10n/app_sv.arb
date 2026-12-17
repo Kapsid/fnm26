@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "Avkastning {value}",
   "deptStatMedical": "Skador {value}",
   "deptStatNaturalisation": "Erbjudandechans {value}",
-  "deptStatBoard": "Tålamod {value}"
+  "deptStatBoard": "Tålamod {value}",
+  "galaStatCaps": "{count} LS",
+  "galaStatGoals": "{count} M",
+  "galaStatCleanSheets": "{count} HN"
 }

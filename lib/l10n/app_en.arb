@@ -13351,7 +13351,7 @@
       }
     }
   },
-  "potyRatingValue": "Marked {value}",
+  "potyRatingValue": "Rating {value}",
   "@potyRatingValue": {
     "description": "Award card: the winner's mean match mark over the year.",
     "placeholders": {
@@ -36219,6 +36219,33 @@
     "placeholders": {
       "value": {
         "type": "String"
+      }
+    }
+  },
+  "galaStatCaps": "{count, plural, one{1 CAP} other{{count} CAPS}}",
+  "@galaStatCaps": {
+    "description": "Awards card, compact mono stat (fits one line at 320 px): caps (appearances) this year, e.g. '8 CAPS'.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "galaStatGoals": "{count} G",
+  "@galaStatGoals": {
+    "description": "Awards card, compact mono stat (fits one line at 320 px): goals this year, e.g. '5 G'.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "galaStatCleanSheets": "{count} CS",
+  "@galaStatCleanSheets": {
+    "description": "Awards card, compact mono stat (fits one line at 320 px): clean sheets this year, e.g. '5 CS'.",
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   }

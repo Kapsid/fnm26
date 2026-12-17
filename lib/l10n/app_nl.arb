@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "Opbrengst {value}",
   "deptStatMedical": "Blessures {value}",
   "deptStatNaturalisation": "Aanbodkans {value}",
-  "deptStatBoard": "Geduld {value}"
+  "deptStatBoard": "Geduld {value}",
+  "galaStatCaps": "{count} INT",
+  "galaStatGoals": "{count} G",
+  "galaStatCleanSheets": "{count} CS"
 }

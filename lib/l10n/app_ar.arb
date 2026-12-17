@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "العائد {value}",
   "deptStatMedical": "الإصابات {value}",
   "deptStatNaturalisation": "فرصة العرض {value}",
-  "deptStatBoard": "الصبر {value}"
+  "deptStatBoard": "الصبر {value}",
+  "galaStatCaps": "{count} مباراة",
+  "galaStatGoals": "{count} هدف",
+  "galaStatCleanSheets": "{count} ش.ن"
 }

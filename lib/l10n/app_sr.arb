@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "Повраћај {value}",
   "deptStatMedical": "Повреде {value}",
   "deptStatNaturalisation": "Шанса за понуду {value}",
-  "deptStatBoard": "Стрпљење {value}"
+  "deptStatBoard": "Стрпљење {value}",
+  "galaStatCaps": "{count} НАС",
+  "galaStatGoals": "{count} Г",
+  "galaStatCleanSheets": "{count} ЧМ"
 }

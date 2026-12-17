@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "Povrat {value}",
   "deptStatMedical": "Ozljede {value}",
   "deptStatNaturalisation": "Šansa ponude {value}",
-  "deptStatBoard": "Strpljenje {value}"
+  "deptStatBoard": "Strpljenje {value}",
+  "galaStatCaps": "{count} NAST",
+  "galaStatGoals": "{count} G",
+  "galaStatCleanSheets": "{count} ČM"
 }

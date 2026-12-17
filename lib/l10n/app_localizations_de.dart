@@ -23576,4 +23576,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Geduld $value';
   }
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count SP';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count T';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count ZN';
+  }
 }

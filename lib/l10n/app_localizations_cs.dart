@@ -23798,4 +23798,19 @@ class AppLocalizationsCs extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Trpělivost $value';
   }
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count ZÁP';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count G';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count ČK';
+  }
 }

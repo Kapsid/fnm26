@@ -23492,4 +23492,19 @@ class AppLocalizationsFi extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Kärsivällisyys $value';
   }
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count O';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count M';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count NP';
+  }
 }

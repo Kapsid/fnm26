@@ -23625,4 +23625,19 @@ class AppLocalizationsPl extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Cierpliwość $value';
   }
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count MECZ.';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count G';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count CK';
+  }
 }

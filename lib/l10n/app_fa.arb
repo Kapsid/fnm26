@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "بازده {value}",
   "deptStatMedical": "مصدومیت‌ها {value}",
   "deptStatNaturalisation": "شانس پیشنهاد {value}",
-  "deptStatBoard": "صبر {value}"
+  "deptStatBoard": "صبر {value}",
+  "galaStatCaps": "{count} بازی",
+  "galaStatGoals": "{count} گل",
+  "galaStatCleanSheets": "{count} کلین‌شیت"
 }

@@ -23452,4 +23452,19 @@ class AppLocalizationsFil extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Pasensya $value';
   }
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count CAPS';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count G';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count CS';
+  }
 }

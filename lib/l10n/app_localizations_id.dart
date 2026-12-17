@@ -23315,4 +23315,19 @@ class AppLocalizationsId extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Kesabaran $value';
   }
+
+  @override
+  String galaStatCaps(int count) {
+    return '$count LAGA';
+  }
+
+  @override
+  String galaStatGoals(int count) {
+    return '$count G';
+  }
+
+  @override
+  String galaStatCleanSheets(int count) {
+    return '$count CS';
+  }
 }

@@ -5916,5 +5916,8 @@
   "deptStatCommercial": "Pulangan {value}",
   "deptStatMedical": "Kecederaan {value}",
   "deptStatNaturalisation": "Peluang tawaran {value}",
-  "deptStatBoard": "Kesabaran {value}"
+  "deptStatBoard": "Kesabaran {value}",
+  "galaStatCaps": "{count} PERL",
+  "galaStatGoals": "{count} G",
+  "galaStatCleanSheets": "{count} CS"
 }
