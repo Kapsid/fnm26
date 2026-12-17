@@ -16,8 +16,9 @@ import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/match_screen.dart';
 import 'package:fnm/features/squad/youth_competition_providers.dart';
 import 'package:fnm/features/squad/youth_match_host.dart';
+import 'package:fnm/features/messages/message_sheet.dart';
+import 'package:fnm/features/messages/youth_messages.dart';
 import 'package:fnm/features/squad/youth_match_prompts.dart';
-import 'package:fnm/shared/widgets/widgets.dart';
 
 import '../helpers/seeded_save.dart';
 
@@ -136,48 +137,63 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets("the coach's report pops up once, then the form line", (
-    tester,
-  ) async {
-    final save = await seedSave(tester);
-    final first = await firstU21Match(tester, save);
-    await tester.runAsync(() async {
-      await save.container
-          .read(youthTeamRepositoryProvider)
-          .setPrefs(save.careerId, popups: true);
-      await save.container
-          .read(youthSeasonServiceProvider)
-          .quickSim(save.careerId, first.id);
-    });
-    await pumpRoute(tester, save, '${Routes.hub}?careerId=${save.careerId}');
-    expect(find.byKey(const Key('youth.report.close')), findsOneWidget);
-    // One sheet per unseen report (his other side may have played too).
-    for (var i = 0; i < 6; i++) {
-      if (find.byKey(const Key('youth.report.close')).evaluate().isEmpty) {
-        break;
-      }
-      // Pressed directly: the sheet takes no taps while it comes up, and
-      // the harness's settle does not run its entrance on.
-      tester
-          .widget<PrimaryButton>(find.byKey(const Key('youth.report.close')))
-          .onPressed!();
+  testWidgets(
+    'no youth result pop-up after an advance: the report waits, unread, in '
+    'the inbox, and the form line on the hub',
+    (tester) async {
+      final save = await seedSave(tester);
+      final first = await firstU21Match(tester, save);
+      final key = youthMessageKey(
+        YouthMsgType.report,
+        subject: TeamId.of(save.nationId, TeamLevel.u21),
+        date: first.date,
+      );
+      await tester.runAsync(() async {
+        await save.container
+            .read(youthTeamRepositoryProvider)
+            .setPrefs(save.careerId, popups: true);
+        await save.container
+            .read(youthSeasonServiceProvider)
+            .quickSim(save.careerId, first.id);
+      });
+      await pumpRoute(tester, save, '${Routes.hub}?careerId=${save.careerId}');
       await settle(tester);
-    }
-    expect(find.byKey(const Key('youth.report.close')), findsNothing);
-    await tester.runAsync(() async {
-      final unseen = await save.container
-          .read(youthCompetitionRepositoryProvider)
-          .unseenReports(save.careerId);
-      expect(unseen.where((f) => f.id == first.id), isEmpty);
-    });
-    await pumpRoute(
-      tester,
-      save,
-      '${Routes.youthHub}?careerId=${save.careerId}',
-    );
-    await scrollHubTo(tester, find.byKey(const Key('youthHub.form.u21')));
-    expect(find.byKey(const Key('youthHub.form.u21')), findsOneWidget);
-  });
+      // No sheet and no message popup about the match.
+      expect(find.byKey(const Key('youth.report.close')), findsNothing);
+      // Other news may pop (the hub's run of unread messages); never the
+      // youth match.
+      expect(
+        find.byWidgetPredicate(
+          (w) => w is MessageSheet && isYouthMatchReport(w.message.spec),
+        ),
+        findsNothing,
+      );
+      await tester.runAsync(() async {
+        // The hub has run its news popups; the report is still unread: it
+        // never popped.
+        final c = save.container;
+        final report =
+            (await c
+                    .read(competitionRepositoryProvider)
+                    .messages(save.careerId))
+                .where((m) => isYouthMatchReport(m.spec))
+                .toList();
+        expect(report, hasLength(greaterThanOrEqualTo(1)));
+        expect(report.where((m) => m.read), isEmpty);
+        final keys = await c
+            .read(competitionRepositoryProvider)
+            .messageKeys(save.careerId);
+        expect(keys, contains(key));
+      });
+      await pumpRoute(
+        tester,
+        save,
+        '${Routes.youthHub}?careerId=${save.careerId}',
+      );
+      await scrollHubTo(tester, find.byKey(const Key('youthHub.form.u21')));
+      expect(find.byKey(const Key('youthHub.form.u21')), findsOneWidget);
+    },
+  );
 
   test('form letters: a win, a loss, a shoot-out', () {
     YouthMatch m(int h, int a, {int? hp, int? ap}) => YouthMatch(

@@ -23389,4 +23389,12 @@ class AppLocalizationsFa extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'صبر $value';
   }
+
+  @override
+  String msgYouthReadyTitle(String team, String name) {
+    return '$team: $name برای تیم ملی بزرگسالان آماده است';
+  }
+
+  @override
+  String get youthViewPlayer => 'مشاهده بازیکن';
 }

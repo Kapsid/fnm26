@@ -23625,4 +23625,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Cierpliwość $value';
   }
+
+  @override
+  String msgYouthReadyTitle(String team, String name) {
+    return '$team: $name jest gotowy na pierwszą reprezentację';
+  }
+
+  @override
+  String get youthViewPlayer => 'Zobacz zawodnika';
 }

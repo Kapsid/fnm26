@@ -24,6 +24,8 @@ import 'package:fnm/features/nations/career_nations_providers.dart';
 import 'package:fnm/features/squad/poaching_providers.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/world_managers/world_manager_providers.dart';
+import 'package:fnm/domain/entities/team_id.dart';
+import 'package:fnm/features/messages/youth_messages.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -145,6 +147,10 @@ class MessageSheet extends StatelessWidget {
                       style: AppTypography.headlineMedium,
                     ),
                   ),
+                  if (youthMessageLevelOf(message.spec) case final level?) ...[
+                    YouthMessageTag(level),
+                    const SizedBox(width: AppSpacing.sm),
+                  ],
                   Text(
                     '${message.year}',
                     style: AppTypography.labelMedium.copyWith(
@@ -171,11 +177,20 @@ class MessageSheet extends StatelessWidget {
                       children: [
                         Text(words.title, style: AppTypography.headlineMedium),
                         const SizedBox(height: AppSpacing.xs),
-                        Text(
-                          '${message.year}',
-                          style: AppTypography.labelMedium.copyWith(
-                            color: AppColors.onSurfaceVariant,
-                          ),
+                        Row(
+                          children: [
+                            if (youthMessageLevelOf(message.spec)
+                                case final level?) ...[
+                              YouthMessageTag(level),
+                              const SizedBox(width: AppSpacing.sm),
+                            ],
+                            Text(
+                              '${message.year}',
+                              style: AppTypography.labelMedium.copyWith(
+                                color: AppColors.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
@@ -248,6 +263,26 @@ class MessageSheet extends StatelessWidget {
             if (saCupInviteCycleOf(message.spec) case final cycle?)
               if (_careerId(context) case final careerId?)
                 SaCupInviteActions(careerId: careerId, cycle: cycle),
+            // The coach's word that a boy is ready: the way to his page.
+            if (youthReadyPlayerOf(message.spec) case final playerId?)
+              if (_careerId(context) case final careerId?) ...[
+                const SizedBox(height: AppSpacing.sm),
+                OutlinedButton.icon(
+                  key: const Key('youthReady.viewPlayer'),
+                  icon: const Icon(Icons.person_outline_rounded),
+                  label: Text(AppLocalizations.of(context).youthViewPlayer),
+                  onPressed: () {
+                    final router = GoRouter.of(context);
+                    Navigator.of(context).pop();
+                    unawaited(
+                      router.push(
+                        '${Routes.player}?careerId=$careerId'
+                        '&playerId=$playerId',
+                      ),
+                    );
+                  },
+                ),
+              ],
             // The youth coach's trim: the way to the pool he trimmed.
             if (youthCutLevelOf(message.spec) case final level?)
               if (_careerId(context) case final careerId?) ...[
@@ -375,6 +410,33 @@ class _ManagerLinks extends ConsumerWidget {
                 onPressed: () => onOpen(careerId, id),
               ),
         ],
+      ),
+    );
+  }
+}
+
+/// The small U-21 / U-19 tag on a youth message (see
+/// [youthMessageLevelOf]): an outlined mono label, as the youth screens draw
+/// a side.
+class YouthMessageTag extends StatelessWidget {
+  const YouthMessageTag(this.level, {super.key});
+
+  final TeamLevel level;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+      decoration: BoxDecoration(
+        border: Border.all(color: AppColors.outline),
+        borderRadius: BorderRadius.circular(AppRadii.sm),
+      ),
+      child: Text(
+        level == TeamLevel.u21 ? l.teamU21Label : l.teamU19Label,
+        style: AppTypography.labelSmall.copyWith(
+          color: AppColors.onSurfaceVariant,
+        ),
       ),
     );
   }

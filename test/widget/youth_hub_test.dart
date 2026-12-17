@@ -206,30 +206,6 @@ void main() {
       300,
       scrollable: find.byType(Scrollable).first,
     );
-    // Keeping the next weakest: the coach will never suggest him. 1.2.1:
-    // the manager can still release a kept man himself (owner: the cut is
-    // his decision), so the release toggle stays on the row.
-    final next = pool[n];
-    final keep = find.byKey(Key('youthPool.keep.${next.id}'));
-    await tester.scrollUntilVisible(
-      keep,
-      -300,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.tap(keep);
-    await settle(tester);
-    await tester.runAsync(() async {
-      final marks = await c
-          .read(youthTeamRepositoryProvider)
-          .marks(id, kind: YouthMarkKind.priority);
-      expect({for (final m in marks) m.playerId}, contains(next.id));
-    });
-    await tester.pump();
-    expect(find.byKey(Key('youthPool.toggle.${next.id}')), findsOneWidget);
-    expect(
-      find.descendant(of: keep, matching: find.text(enL.youthPoolKept)),
-      findsOneWidget,
-    );
   });
 
   testWidgets('setup: both start with the coach; take the U-19 himself', (

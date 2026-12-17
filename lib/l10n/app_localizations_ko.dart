@@ -22666,4 +22666,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String deptStatBoard(String value) {
     return '인내심 $value';
   }
+
+  @override
+  String msgYouthReadyTitle(String team, String name) {
+    return '$team: $name, 성인 대표팀 준비 완료';
+  }
+
+  @override
+  String get youthViewPlayer => '선수 보기';
 }

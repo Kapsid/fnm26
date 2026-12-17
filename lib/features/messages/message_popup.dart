@@ -13,6 +13,7 @@ import 'package:fnm/features/awards/award_providers.dart';
 import 'package:fnm/features/historic/historic_moment_providers.dart';
 import 'package:fnm/features/messages/message_providers.dart';
 import 'package:fnm/features/messages/message_sheet.dart';
+import 'package:fnm/features/messages/youth_messages.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -78,7 +79,10 @@ Future<int> showUnreadMessagePopups(
                 !m.read &&
                 !(duringTournament &&
                     kBetweenSeasonsCategories.contains(m.category)) &&
-                !(m.category == 'award' && m.year == ceremonyYear),
+                !(m.category == 'award' && m.year == ceremonyYear) &&
+                // A youth match's report never pops up (tester, 1.2.0):
+                // it waits, unread, in the inbox.
+                !isYouthMatchReport(m.spec),
           )
           .toList()
         // The inbox is newest first; a run of events reads better in the order

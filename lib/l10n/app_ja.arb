@@ -5916,5 +5916,7 @@
   "deptStatCommercial": "収益 {value}",
   "deptStatMedical": "負傷 {value}",
   "deptStatNaturalisation": "打診確率 {value}",
-  "deptStatBoard": "猶予 {value}"
+  "deptStatBoard": "猶予 {value}",
+  "msgYouthReadyTitle": "{team}：{name}はA代表に準備万端",
+  "youthViewPlayer": "選手を見る"
 }

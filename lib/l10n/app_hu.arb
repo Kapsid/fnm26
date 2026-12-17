@@ -5916,5 +5916,7 @@
   "deptStatCommercial": "Hozam {value}",
   "deptStatMedical": "Sérülések {value}",
   "deptStatNaturalisation": "Ajánlati esély {value}",
-  "deptStatBoard": "Türelem {value}"
+  "deptStatBoard": "Türelem {value}",
+  "msgYouthReadyTitle": "{team}: {name} készen áll a felnőtt válogatottra",
+  "youthViewPlayer": "Játékos megtekintése"
 }

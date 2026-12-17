@@ -33,6 +33,7 @@ import 'package:fnm/domain/services/youth/youth_development.dart';
 import 'package:fnm/domain/services/youth/youth_focus.dart';
 import 'package:fnm/domain/services/youth/youth_match_sim.dart';
 import 'package:fnm/features/career/career_providers.dart';
+import 'package:fnm/features/messages/youth_messages.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/squad/youth_focus_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
@@ -1123,19 +1124,25 @@ class YouthSeasonService {
     final level = TeamId.levelOf(r.teamId) == TeamLevel.u21 ? 'U-21' : 'U-19';
     final l = _ref.read(appLocalizationsProvider);
     final f = await _repo.byId(r.fixtureId);
+    final comp = _ref.read(competitionRepositoryProvider);
     for (final e in hurt) {
       final name = names[e.key] ?? '';
-      await _ref
-          .read(competitionRepositoryProvider)
-          .addTextMessage(
-            l: l,
-            careerId: career.id,
-            dedupKey: 'youthInj:${r.fixtureId}:${e.key}',
-            category: 'injury',
-            title: MsgText(MsgKey.youthInjuryTitle, [name, level]),
-            body: MsgText(MsgKey.youthInjuryBody, [name, level, e.value]),
-            year: (f?.date ?? career.inGameDate).year,
-          );
+      await fileYouthMessage(
+        comp,
+        l: l,
+        careerId: career.id,
+        type: YouthMsgType.injury,
+        subject: e.key,
+        date: f?.date ?? career.inGameDate,
+        legacyKey: 'youthInj:${r.fixtureId}:${e.key}',
+        category: 'injury',
+        title: MsgText(MsgKey.youthInjuryTitle, [
+          name,
+          level,
+          youthLevelTag(TeamId.levelOf(r.teamId)),
+        ]),
+        body: MsgText(MsgKey.youthInjuryBody, [name, level, e.value]),
+      );
     }
   }
 
@@ -1170,48 +1177,71 @@ class YouthSeasonService {
     final level = TeamId.levelOf(r.teamId) == TeamLevel.u21 ? 'U-21' : 'U-19';
     final scorers = [for (final id in r.scorers) name(id)].join(', ');
     final hurt = [for (final id in r.injuries.keys) name(id)].join(', ');
-    await _ref
-        .read(competitionRepositoryProvider)
-        .addTextMessage(
-          l: l,
-          careerId: career.id,
-          dedupKey: 'youthReport:${f.id}',
-          category: 'youth',
-          title: MsgText(MsgKey.msgYouthReportTitle, [
-            level,
-            '${r.scored}-${r.conceded}',
-            opponent,
-          ]),
-          body: MsgJoin([
-            MsgText(MsgKey.msgYouthReportBody, [
-              MsgText(youthCompetitionMsgKey(f.edition.kind)),
-              if (scorers.isEmpty)
-                const MsgText(MsgKey.youthReportNone)
-              else
-                scorers,
-              name(r.bestPlayerId),
-              if (hurt.isEmpty) const MsgText(MsgKey.youthReportNone) else hurt,
-            ]),
-            ' ',
-            switch (r.recommendation) {
-              YouthRecommendation.promote => MsgText(
-                MsgKey.youthRecPromote,
-                [name(r.recommendedPlayerId)],
-              ),
-              YouthRecommendation.rest => MsgText(
-                MsgKey.youthRecRest,
-                [name(r.recommendedPlayerId)],
-              ),
-              YouthRecommendation.rethink => const MsgText(
-                MsgKey.youthRecRethink,
-              ),
-              YouthRecommendation.keepGoing => const MsgText(
-                MsgKey.youthRecKeepGoing,
-              ),
-            },
-          ]),
-          year: f.date.year,
-        );
+    final comp = _ref.read(competitionRepositoryProvider);
+    final tag = youthLevelTag(TeamId.levelOf(r.teamId));
+    await fileYouthMessage(
+      comp,
+      l: l,
+      careerId: career.id,
+      type: YouthMsgType.report,
+      subject: r.teamId,
+      date: f.date,
+      legacyKey: 'youthReport:${f.id}',
+      category: 'youth',
+      title: MsgText(MsgKey.msgYouthReportTitle, [
+        level,
+        '${r.scored}-${r.conceded}',
+        opponent,
+        tag,
+      ]),
+      body: MsgJoin([
+        MsgText(MsgKey.msgYouthReportBody, [
+          MsgText(youthCompetitionMsgKey(f.edition.kind)),
+          if (scorers.isEmpty)
+            const MsgText(MsgKey.youthReportNone)
+          else
+            scorers,
+          name(r.bestPlayerId),
+          if (hurt.isEmpty) const MsgText(MsgKey.youthReportNone) else hurt,
+        ]),
+        // The coach's call that a boy is ready is news of its own, below.
+        if (r.recommendation != YouthRecommendation.promote) ...[
+          ' ',
+          switch (r.recommendation) {
+            YouthRecommendation.rest => MsgText(
+              MsgKey.youthRecRest,
+              [name(r.recommendedPlayerId)],
+            ),
+            YouthRecommendation.rethink => const MsgText(
+              MsgKey.youthRecRethink,
+            ),
+            _ => const MsgText(MsgKey.youthRecKeepGoing),
+          },
+        ],
+      ]),
+    );
+    // "X is ready for the senior squad": its own message, with the way to
+    // the player (tester, 1.2.0), once per boy and day.
+    if (r.recommendation == YouthRecommendation.promote &&
+        r.recommendedPlayerId != null) {
+      final id = r.recommendedPlayerId!;
+      await fileYouthMessage(
+        comp,
+        l: l,
+        careerId: career.id,
+        type: YouthMsgType.ready,
+        subject: id,
+        date: f.date,
+        category: 'youth',
+        title: MsgText(MsgKey.msgYouthReadyTitle, [
+          level,
+          name(id),
+          tag,
+          '$id',
+        ]),
+        body: MsgText(MsgKey.youthRecPromote, [name(id)]),
+      );
+    }
   }
 
   Future<Map<int, String>> _names(Career career, YouthMatchReport r) async {

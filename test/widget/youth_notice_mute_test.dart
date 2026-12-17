@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/features/messages/youth_messages.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/team_id.dart';
@@ -18,6 +19,14 @@ import '../helpers/seeded_save.dart';
 /// pop-ups and messages on, a side he runs and plays files no report in the
 /// inbox and pops none up; a side the coach (or his assistant) plays still
 /// does. Each side by its own setup.
+/// The inbox key of the coach's report on [f] (see `youthMessageKey`).
+String reportKey(SeededSave save, YouthMatch f, TeamLevel level) =>
+    youthMessageKey(
+      YouthMsgType.report,
+      subject: TeamId.of(save.nationId, level),
+      date: f.date,
+    );
+
 void main() {
   /// Draws the youth championships and returns each side's first match.
   Future<({YouthMatch u21, YouthMatch u19})> firstMatches(
@@ -82,8 +91,8 @@ void main() {
       final keys = await save.container
           .read(competitionRepositoryProvider)
           .messageKeys(save.careerId);
-      expect(keys, isNot(contains('youthReport:${first.u21.id}')));
-      expect(keys, contains('youthReport:${first.u19.id}'));
+      expect(keys, isNot(contains(reportKey(save, first.u21, TeamLevel.u21))));
+      expect(keys, contains(reportKey(save, first.u19, TeamLevel.u19)));
       final unseen = {
         for (final r in await season.unseenReports(save.careerId)) r.$1.id,
       };
@@ -143,8 +152,8 @@ void main() {
       final keys = await save.container
           .read(competitionRepositoryProvider)
           .messageKeys(save.careerId);
-      expect(keys, contains('youthReport:${first.u21.id}'));
-      expect(keys, contains('youthReport:${first.u19.id}'));
+      expect(keys, contains(reportKey(save, first.u21, TeamLevel.u21)));
+      expect(keys, contains(reportKey(save, first.u19, TeamLevel.u19)));
       final unseen = {
         for (final r in await season.unseenReports(save.careerId)) r.$1.id,
       };

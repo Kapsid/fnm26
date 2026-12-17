@@ -23444,4 +23444,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Patience $value';
   }
+
+  @override
+  String msgYouthReadyTitle(String team, String name) {
+    return '$team: $name is ready for the senior squad';
+  }
+
+  @override
+  String get youthViewPlayer => 'View player';
 }

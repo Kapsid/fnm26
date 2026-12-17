@@ -5916,5 +5916,7 @@
   "deptStatCommercial": "Tuotto {value}",
   "deptStatMedical": "Vammat {value}",
   "deptStatNaturalisation": "Tarjoukset {value}",
-  "deptStatBoard": "Kärsivällisyys {value}"
+  "deptStatBoard": "Kärsivällisyys {value}",
+  "msgYouthReadyTitle": "{team}: {name} on valmis A-maajoukkueeseen",
+  "youthViewPlayer": "Näytä pelaaja"
 }

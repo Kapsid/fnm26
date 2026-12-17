@@ -23413,4 +23413,12 @@ class AppLocalizationsDa extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Tålmodighed $value';
   }
+
+  @override
+  String msgYouthReadyTitle(String team, String name) {
+    return '$team: $name er klar til A-landsholdet';
+  }
+
+  @override
+  String get youthViewPlayer => 'Vis spiller';
 }

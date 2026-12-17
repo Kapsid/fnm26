@@ -23536,4 +23536,12 @@ class AppLocalizationsEl extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Υπομονή $value';
   }
+
+  @override
+  String msgYouthReadyTitle(String team, String name) {
+    return '$team: Ο $name είναι έτοιμος για την Εθνική ανδρών';
+  }
+
+  @override
+  String get youthViewPlayer => 'Προβολή παίκτη';
 }

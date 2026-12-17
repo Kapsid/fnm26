@@ -16,6 +16,7 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/features/messages/message_providers.dart';
 import 'package:fnm/features/messages/message_sheet.dart';
+import 'package:fnm/features/messages/youth_messages.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -155,6 +156,10 @@ class _MessageCard extends StatelessWidget {
               ),
             ),
             const SizedBox(width: AppSpacing.sm),
+            if (youthMessageLevelOf(message.spec) case final level?) ...[
+              YouthMessageTag(level),
+              const SizedBox(width: AppSpacing.xs),
+            ],
             Text(
               '${message.year}',
               style: AppTypography.labelSmall.copyWith(

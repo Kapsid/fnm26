@@ -5916,5 +5916,7 @@
   "deptStatCommercial": "Pulangan {value}",
   "deptStatMedical": "Kecederaan {value}",
   "deptStatNaturalisation": "Peluang tawaran {value}",
-  "deptStatBoard": "Kesabaran {value}"
+  "deptStatBoard": "Kesabaran {value}",
+  "msgYouthReadyTitle": "{team}: {name} sedia untuk skuad senior",
+  "youthViewPlayer": "Lihat pemain"
 }

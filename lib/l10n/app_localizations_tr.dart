@@ -23318,4 +23318,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Sabır $value';
   }
+
+  @override
+  String msgYouthReadyTitle(String team, String name) {
+    return '$team: $name A Millî Takım\'a hazır';
+  }
+
+  @override
+  String get youthViewPlayer => 'Oyuncuyu gör';
 }

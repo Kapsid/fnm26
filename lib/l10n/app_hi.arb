@@ -5916,5 +5916,7 @@
   "deptStatCommercial": "रिटर्न {value}",
   "deptStatMedical": "चोटें {value}",
   "deptStatNaturalisation": "प्रस्ताव संभावना {value}",
-  "deptStatBoard": "धैर्य {value}"
+  "deptStatBoard": "धैर्य {value}",
+  "msgYouthReadyTitle": "{team}: {name} सीनियर टीम के लिए तैयार है",
+  "youthViewPlayer": "खिलाड़ी देखें"
 }

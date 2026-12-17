@@ -23520,4 +23520,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Geduld $value';
   }
+
+  @override
+  String msgYouthReadyTitle(String team, String name) {
+    return '$team: $name is klaar voor het A-elftal';
+  }
+
+  @override
+  String get youthViewPlayer => 'Speler bekijken';
 }

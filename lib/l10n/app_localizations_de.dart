@@ -23576,4 +23576,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Geduld $value';
   }
+
+  @override
+  String msgYouthReadyTitle(String team, String name) {
+    return '$team: $name ist bereit für die A-Nationalmannschaft';
+  }
+
+  @override
+  String get youthViewPlayer => 'Spieler ansehen';
 }

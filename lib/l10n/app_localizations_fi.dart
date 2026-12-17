@@ -23492,4 +23492,12 @@ class AppLocalizationsFi extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Kärsivällisyys $value';
   }
+
+  @override
+  String msgYouthReadyTitle(String team, String name) {
+    return '$team: $name on valmis A-maajoukkueeseen';
+  }
+
+  @override
+  String get youthViewPlayer => 'Näytä pelaaja';
 }

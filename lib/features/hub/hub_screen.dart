@@ -439,9 +439,9 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                   // Under the event button, so it never stands before Continue.
                   ManagerAgeQuestionCard(careerId: careerId, gapAbove: true),
                   // A youth match waiting for him: take it over or let the
-                  // assistant play it; and the coach's reports, if he asked.
+                  // assistant play it. The coach's reports never pop up:
+                  // they are in the inbox.
                   YouthPendingMatchCard(careerId: careerId, gapAbove: true),
-                  YouthReportPopup(careerId: careerId),
                   if (hub.championNationId == null) ...[
                     const SizedBox(height: AppSpacing.md),
                     _Upcoming(careerId: careerId),

@@ -22586,4 +22586,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String deptStatBoard(String value) {
     return '耐心 $value';
   }
+
+  @override
+  String msgYouthReadyTitle(String team, String name) {
+    return '$team：$name已可进入成年国家队';
+  }
+
+  @override
+  String get youthViewPlayer => '查看球员';
 }

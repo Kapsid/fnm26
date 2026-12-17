@@ -23798,4 +23798,12 @@ class AppLocalizationsCs extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Trpělivost $value';
   }
+
+  @override
+  String msgYouthReadyTitle(String team, String name) {
+    return '$team: $name je připraven na A-tým';
+  }
+
+  @override
+  String get youthViewPlayer => 'Zobrazit hráče';
 }

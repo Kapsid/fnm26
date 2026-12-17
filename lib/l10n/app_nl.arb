@@ -5916,5 +5916,7 @@
   "deptStatCommercial": "Opbrengst {value}",
   "deptStatMedical": "Blessures {value}",
   "deptStatNaturalisation": "Aanbodkans {value}",
-  "deptStatBoard": "Geduld {value}"
+  "deptStatBoard": "Geduld {value}",
+  "msgYouthReadyTitle": "{team}: {name} is klaar voor het A-elftal",
+  "youthViewPlayer": "Speler bekijken"
 }

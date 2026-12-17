@@ -206,6 +206,10 @@ class _InboxRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
+              if (youthMessageLevelOf(message.spec) case final level?) ...[
+                YouthMessageTag(level),
+                const SizedBox(width: AppSpacing.xs),
+              ],
               Text('${message.year}', style: TabletText.barMeta),
             ],
           ),

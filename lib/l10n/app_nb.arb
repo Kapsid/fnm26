@@ -5916,5 +5916,7 @@
   "deptStatCommercial": "Avkastning {value}",
   "deptStatMedical": "Skader {value}",
   "deptStatNaturalisation": "Tilbudssjanse {value}",
-  "deptStatBoard": "Tålmodighet {value}"
+  "deptStatBoard": "Tålmodighet {value}",
+  "msgYouthReadyTitle": "{team}: {name} er klar for A-landslaget",
+  "youthViewPlayer": "Vis spiller"
 }

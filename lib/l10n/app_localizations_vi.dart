@@ -23256,4 +23256,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Kiên nhẫn $value';
   }
+
+  @override
+  String msgYouthReadyTitle(String team, String name) {
+    return '$team: $name đã sẵn sàng cho đội tuyển quốc gia';
+  }
+
+  @override
+  String get youthViewPlayer => 'Xem cầu thủ';
 }

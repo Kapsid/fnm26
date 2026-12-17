@@ -23840,4 +23840,12 @@ class AppLocalizationsSk extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Trpezlivosť $value';
   }
+
+  @override
+  String msgYouthReadyTitle(String team, String name) {
+    return '$team: $name je pripravený na A-tím';
+  }
+
+  @override
+  String get youthViewPlayer => 'Zobraziť hráča';
 }

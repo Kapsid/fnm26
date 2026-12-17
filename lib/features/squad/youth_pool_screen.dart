@@ -14,12 +14,10 @@ import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/youth_team_repository.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
-import 'package:fnm/domain/services/player/growth_profile.dart';
 import 'package:fnm/domain/services/player/prospects.dart';
 import 'package:fnm/domain/services/squad/youth_eligibility.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/features/career/career_providers.dart';
-import 'package:fnm/features/player/growth_read.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_screen.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
@@ -44,9 +42,9 @@ youthReleaseMarksProvider = FutureProvider.autoDispose
 /// A youth side's pool, for the manager to manage (owner, 2026-12-06).
 ///
 /// The rows weakest first. He can mark players to release and confirm at
-/// any time (releasing is final), and keep a player, so the coach never
-/// suggests him (a priority player of the side). Under the rows, who left
-/// the pool this year.
+/// any time (releasing is final); a priority player of the side (set on
+/// the side's page) is never suggested by the coach. Under the rows, who
+/// left the pool this year.
 ///
 /// A pool over its maximum opens with the coach's suggested cut marked
 /// (1.2.1, `youthCutSuggestionsProvider`): released as it is in one tap, or
@@ -60,6 +58,13 @@ class YouthPoolScreen extends ConsumerStatefulWidget {
   });
 
   static const Key tabletLayoutKey = Key('youthPool.tabletLayout');
+
+  /// The row's fixed columns (see `_row`), so stars and levels line up.
+  static const double positionWidth = 38;
+  static const double starSize = 12;
+  static const double starsWidth = starSize * 5;
+  static const double overallWidth = 26;
+  static const double buttonWidth = 76;
 
   final int careerId;
   final TeamLevel level;
@@ -76,28 +81,6 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
   bool _seeded = false;
   _PoolFilter _filter = _PoolFilter.all;
   bool _busy = false;
-
-  /// Keeps [p] (a priority player of [teamId], so the coach never releases
-  /// him), or stops keeping him (for either side: the U-21 can have made a
-  /// U-19 boy its priority too).
-  Future<void> _setKept(Player p, int teamId, int agingYear, bool on) async {
-    final repo = ref.read(youthTeamRepositoryProvider);
-    for (final level in [TeamLevel.u21, TeamLevel.u19]) {
-      final team = TeamId.of(TeamId.nationOf(teamId), level);
-      if (on && team != teamId) continue;
-      await repo.setPriority(
-        widget.careerId,
-        team,
-        p.id,
-        priority: on,
-        agingYear: agingYear,
-      );
-    }
-    if (on) setState(() => _marked.remove(p.id));
-    ref
-      ..invalidate(youthPoolsProvider(widget.careerId))
-      ..invalidate(youthSquadsProvider(widget.careerId));
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -130,8 +113,6 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
       _seeded = true;
       _marked.addAll(suggestion.cut);
     }
-    // A priority player of either side is never released by the coach.
-    final priority = {for (final s in pools.priority.values) ...s};
     // Only marks on men still in the pool count: the pool can read again
     // under him (the coach's trim, a release elsewhere).
     final inPool = {for (final p in pool) p.id};
@@ -257,9 +238,7 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
           child: _row(
             l,
             p,
-            kept: priority.contains(p.id),
             suggested: suggested.contains(p.id),
-            onKeep: (on) => _setKept(p, teamId, pools.agingYears, on),
             scout: career?.staffScout ?? StaffTier.none,
           ),
         ),
@@ -406,118 +385,119 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
     );
   }
 
-  /// One player of the pool: his position, name, age and scouted stars, his
-  /// level, the keep toggle ([kept]: the coach never releases him) and the
-  /// release toggle (none for a kept player).
+  /// One player of the pool, in fixed columns so the stars and the levels
+  /// line up down the list (tester, 1.2.0: the old row squeezed age, growth
+  /// read and two buttons in and cut everything short): his position,
+  /// "R. Surname", his scouted stars in five slots, his level, and one
+  /// button. Kept is the default; Release marks him (the row dims, the name
+  /// is struck through) and the button turns to Undo. A man the coach
+  /// suggests letting go carries a small marker before his name.
   Widget _row(
     AppLocalizations l,
     Player p, {
-    required bool kept,
     required bool suggested,
-    required ValueChanged<bool> onKeep,
     required StaffTier scout,
-  }) => AppCard(
-    key: Key('youthPool.row.${p.id}'),
-    padding: const EdgeInsets.symmetric(
-      horizontal: AppSpacing.sm,
-      vertical: AppSpacing.xs,
-    ),
-    child: Row(
-      children: [
-        SizedBox(width: 38, child: TacticalChip(p.position.label)),
-        const SizedBox(width: AppSpacing.sm),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (suggested)
-                Text(
-                  l.youthPoolSuggested.toUpperCase(),
+  }) {
+    final marked = _marked.contains(p.id);
+    return Opacity(
+      opacity: marked ? 0.55 : 1,
+      child: AppCard(
+        key: Key('youthPool.row.${p.id}'),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm,
+          vertical: 2,
+        ),
+        child: Row(
+          children: [
+            SizedBox(
+              width: YouthPoolScreen.positionWidth,
+              child: TacticalChip(p.position.label),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            if (suggested) ...[
+              Tooltip(
+                message: l.youthPoolSuggested,
+                child: Icon(
+                  Icons.flag_outlined,
                   key: Key('youthPool.suggested.${p.id}'),
-                  style: AppTypography.labelSmall.copyWith(
-                    color: AppColors.warning,
-                  ),
+                  size: 14,
+                  semanticLabel: l.youthPoolSuggested,
+                  color: AppColors.warning,
                 ),
-              Text(
-                p.name,
+              ),
+              const SizedBox(width: AppSpacing.xs),
+            ],
+            Expanded(
+              child: Text(
+                youthRowName(p.name),
+                key: Key('youthPool.name.${p.id}'),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: _marked.contains(p.id)
+                style: marked
                     ? AppTypography.bodyMedium.copyWith(
                         decoration: TextDecoration.lineThrough,
                         color: AppColors.onSurfaceVariant,
                       )
                     : AppTypography.bodyMedium,
               ),
-              Row(
-                children: [
-                  // Gives way on a narrow phone (360 px) rather than
-                  // overflowing the row.
-                  Flexible(
-                    child: Text(
-                      l.youthRowAge(p.age),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTypography.labelSmall.copyWith(
-                        color: AppColors.onSurfaceVariant,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.xs),
-                  YouthStars(
-                    Prospects.scoutedStars(p.id, age: p.age, scout: scout),
-                    size: 12,
-                  ),
-                  const SizedBox(width: AppSpacing.xs),
-                  // How he develops, as the scout reads it before he has
-                  // played for the senior side (player growth, 1.2.0).
-                  Flexible(
-                    child: Builder(
-                      builder: (context) {
-                        final r = GrowthProfile.read(
-                          p.id,
-                          age: p.age,
-                          caps: 0,
-                          scout: scout,
-                        );
-                        return Text(
-                          growthReadText(l, r.read, certain: r.certain),
-                          key: Key('youthPool.growthRead.${p.id}'),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTypography.labelSmall.copyWith(
-                            color: growthReadColor(r.read),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ],
+            ),
+            const SizedBox(width: AppSpacing.xs),
+            SizedBox(
+              key: Key('youthPool.stars.${p.id}'),
+              width: YouthPoolScreen.starsWidth,
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: YouthStars(
+                  Prospects.scoutedStars(p.id, age: p.age, scout: scout),
+                  size: YouthPoolScreen.starSize,
+                ),
               ),
-            ],
-          ),
+            ),
+            SizedBox(
+              key: Key('youthPool.overall.${p.id}'),
+              width: YouthPoolScreen.overallWidth,
+              child: Text(
+                '${p.overall}',
+                textAlign: TextAlign.end,
+                style: AppTypography.titleMedium.copyWith(
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.xs),
+            SizedBox(
+              width: YouthPoolScreen.buttonWidth,
+              child: TextButton(
+                key: Key('youthPool.toggle.${p.id}'),
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  minimumSize: const Size(0, 40),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                onPressed: () => setState(() {
+                  if (!_marked.remove(p.id)) _marked.add(p.id);
+                }),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    marked ? l.youthUndo : l.youthRelease,
+                    maxLines: 1,
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
-        Text('${p.overall}', style: AppTypography.titleMedium),
-        const SizedBox(width: AppSpacing.sm),
-        TextButton(
-          key: Key('youthPool.keep.${p.id}'),
-          onPressed: () => onKeep(!kept),
-          child: Text(
-            kept ? l.youthPoolKept : l.youthPoolKeep,
-            style: kept
-                ? null
-                : const TextStyle(color: AppColors.onSurfaceVariant),
-          ),
-        ),
-        // A kept man too: the coach never suggests him, the manager can.
-        TextButton(
-          key: Key('youthPool.toggle.${p.id}'),
-          onPressed: () => setState(() {
-            if (!_marked.remove(p.id)) _marked.add(p.id);
-          }),
-          child: Text(_marked.contains(p.id) ? l.youthUndo : l.youthRelease),
-        ),
-      ],
-    ),
-  );
+      ),
+    );
+  }
+}
+
+/// [name] as a pool row shows it: the first name's initial and the rest,
+/// "R. Tashenov". A one-word name stays as it is.
+String youthRowName(String name) {
+  final parts = name.trim().split(RegExp(r'\s+'));
+  if (parts.length < 2 || parts.first.isEmpty) return name.trim();
+  final first = parts.first.characters.first;
+  return '$first. ${parts.skip(1).join(' ')}';
 }

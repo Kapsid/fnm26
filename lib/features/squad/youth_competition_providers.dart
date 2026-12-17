@@ -9,7 +9,6 @@ import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/youth_competition_repository.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
-import 'package:fnm/domain/services/youth/youth_match_sim.dart';
 import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 
@@ -125,16 +124,6 @@ youthPendingMatchProvider = FutureProvider.autoDispose.family<YouthMatch?, int>(
   (ref, careerId) =>
       ref.watch(youthSeasonServiceProvider).pendingManagerMatch(careerId),
 );
-
-/// The coach's reports not yet seen, oldest first: empty unless the manager
-/// asked for youth pop-ups. The pop-up marks each seen
-/// (`YouthCompetitionRepository.markReportSeen`).
-final AutoDisposeFutureProviderFamily<List<(YouthMatch, YouthMatchReport)>, int>
-youthUnseenReportsProvider = FutureProvider.autoDispose
-    .family<List<(YouthMatch, YouthMatchReport)>, int>(
-      (ref, careerId) =>
-          ref.watch(youthSeasonServiceProvider).unseenReports(careerId),
-    );
 
 /// [playerId]'s youth records, by side (a youth cap is never a senior cap).
 final AutoDisposeFutureProviderFamily<

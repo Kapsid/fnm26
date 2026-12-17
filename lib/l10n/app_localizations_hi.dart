@@ -23308,4 +23308,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'धैर्य $value';
   }
+
+  @override
+  String msgYouthReadyTitle(String team, String name) {
+    return '$team: $name सीनियर टीम के लिए तैयार है';
+  }
+
+  @override
+  String get youthViewPlayer => 'खिलाड़ी देखें';
 }

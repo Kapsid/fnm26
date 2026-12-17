@@ -5916,5 +5916,7 @@
   "deptStatCommercial": "Απόδοση {value}",
   "deptStatMedical": "Τραυματισμοί {value}",
   "deptStatNaturalisation": "Πιθανότητα πρότασης {value}",
-  "deptStatBoard": "Υπομονή {value}"
+  "deptStatBoard": "Υπομονή {value}",
+  "msgYouthReadyTitle": "{team}: Ο {name} είναι έτοιμος για την Εθνική ανδρών",
+  "youthViewPlayer": "Προβολή παίκτη"
 }

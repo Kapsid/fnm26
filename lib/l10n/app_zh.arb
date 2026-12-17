@@ -5916,5 +5916,7 @@
   "deptStatCommercial": "回报 {value}",
   "deptStatMedical": "伤病 {value}",
   "deptStatNaturalisation": "报价几率 {value}",
-  "deptStatBoard": "耐心 {value}"
+  "deptStatBoard": "耐心 {value}",
+  "msgYouthReadyTitle": "{team}：{name}已可进入成年国家队",
+  "youthViewPlayer": "查看球员"
 }

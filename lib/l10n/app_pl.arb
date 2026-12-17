@@ -5916,5 +5916,7 @@
   "deptStatCommercial": "Zwrot {value}",
   "deptStatMedical": "Kontuzje {value}",
   "deptStatNaturalisation": "Szansa oferty {value}",
-  "deptStatBoard": "Cierpliwość {value}"
+  "deptStatBoard": "Cierpliwość {value}",
+  "msgYouthReadyTitle": "{team}: {name} jest gotowy na pierwszą reprezentację",
+  "youthViewPlayer": "Zobacz zawodnika"
 }

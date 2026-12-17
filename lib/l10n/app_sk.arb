@@ -5916,5 +5916,7 @@
   "deptStatCommercial": "Výnos {value}",
   "deptStatMedical": "Zranenia {value}",
   "deptStatNaturalisation": "Šanca na ponuku {value}",
-  "deptStatBoard": "Trpezlivosť {value}"
+  "deptStatBoard": "Trpezlivosť {value}",
+  "msgYouthReadyTitle": "{team}: {name} je pripravený na A-tím",
+  "youthViewPlayer": "Zobraziť hráča"
 }

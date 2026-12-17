@@ -5916,5 +5916,7 @@
   "deptStatCommercial": "بازده {value}",
   "deptStatMedical": "مصدومیت‌ها {value}",
   "deptStatNaturalisation": "شانس پیشنهاد {value}",
-  "deptStatBoard": "صبر {value}"
+  "deptStatBoard": "صبر {value}",
+  "msgYouthReadyTitle": "{team}: {name} برای تیم ملی بزرگسالان آماده است",
+  "youthViewPlayer": "مشاهده بازیکن"
 }

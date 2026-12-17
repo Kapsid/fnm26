@@ -5916,5 +5916,7 @@
   "deptStatCommercial": "Povrat {value}",
   "deptStatMedical": "Ozljede {value}",
   "deptStatNaturalisation": "Šansa ponude {value}",
-  "deptStatBoard": "Strpljenje {value}"
+  "deptStatBoard": "Strpljenje {value}",
+  "msgYouthReadyTitle": "{team}: {name} je spreman za A-reprezentaciju",
+  "youthViewPlayer": "Prikaži igrača"
 }

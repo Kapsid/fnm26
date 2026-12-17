@@ -23353,4 +23353,12 @@ class AppLocalizationsHu extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Türelem $value';
   }
+
+  @override
+  String msgYouthReadyTitle(String team, String name) {
+    return '$team: $name készen áll a felnőtt válogatottra';
+  }
+
+  @override
+  String get youthViewPlayer => 'Játékos megtekintése';
 }

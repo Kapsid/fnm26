@@ -10,7 +10,6 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/features/career/career_providers.dart';
-import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/domain/services/youth/youth_match_sim.dart';
@@ -170,57 +169,14 @@ class YouthPendingMatchCard extends ConsumerWidget {
     ref
       ..invalidate(youthPendingMatchProvider(careerId))
       ..invalidate(youthCompetitionsViewProvider(careerId))
-      ..invalidate(youthUnseenReportsProvider(careerId))
       ..invalidate(nextEventProvider(careerId))
       ..invalidate(hubDataProvider(careerId));
   }
 }
 
-/// The coach's report on a youth match, for the manager who asked for youth
-/// pop-ups: shown once per match, over the hub, then marked seen. The coach
-/// is the federation's and has no name. Never for a match the manager
-/// played himself, nor for a side he runs and plays
-/// (`YouthTeamSetup.mutesReportOf`): he was there.
-class YouthReportPopup extends ConsumerStatefulWidget {
-  const YouthReportPopup({required this.careerId, super.key});
-
-  final int careerId;
-
-  @override
-  ConsumerState<YouthReportPopup> createState() => _YouthReportPopupState();
-}
-
-class _YouthReportPopupState extends ConsumerState<YouthReportPopup> {
-  /// The fixtures whose report this widget has shown, so a rebuild before
-  /// the seen mark lands never shows one twice.
-  final Set<int> _shown = {};
-  bool _open = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final reports = ref
-        .watch(youthUnseenReportsProvider(widget.careerId))
-        .valueOrNull;
-    final next = reports?.where((r) => !_shown.contains(r.$1.id)).firstOrNull;
-    if (next != null && !_open) {
-      _open = true;
-      _shown.add(next.$1.id);
-      WidgetsBinding.instance.addPostFrameCallback((_) async {
-        if (!mounted) return;
-        await showYouthReportSheet(context, widget.careerId, next.$1, next.$2);
-        await ref
-            .read(youthCompetitionRepositoryProvider)
-            .markReportSeen(next.$1.id);
-        if (!mounted) return;
-        _open = false;
-        ref.invalidate(youthUnseenReportsProvider(widget.careerId));
-      });
-    }
-    return const SizedBox.shrink();
-  }
-}
-
-/// The coach's report on [f] as a sheet: the score, the competition, who
+/// The coach's report on [f] as a sheet, opened only from the side's hub
+/// (the manager taps a result): after a match nothing pops up, the report
+/// lives in the inbox. The score, the competition, who
 /// scored, the best player, any knocks and the coach's recommendation.
 Future<void> showYouthReportSheet(
   BuildContext context,

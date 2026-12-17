@@ -22601,4 +22601,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String deptStatBoard(String value) {
     return '猶予 $value';
   }
+
+  @override
+  String msgYouthReadyTitle(String team, String name) {
+    return '$team：$nameはA代表に準備万端';
+  }
+
+  @override
+  String get youthViewPlayer => '選手を見る';
 }

@@ -12,6 +12,7 @@ import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/squad/youth_eligibility.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
+import 'package:fnm/features/messages/youth_messages.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 
@@ -174,19 +175,22 @@ class YouthPoolService {
     ], agingYear: pools.agingYears);
     _ref.read(seasonServiceProvider).forgetPools(careerId);
     if (silent) return;
-    await _ref
-        .read(competitionRepositoryProvider)
-        .addTextMessage(
-          l: _ref.read(appLocalizationsProvider),
-          careerId: careerId,
-          dedupKey: 'youthGraduates:${pools.nationId}:${pools.agingYears}',
-          category: 'youth',
-          title: const MsgText(MsgKey.msgYouthGraduatesTitle),
-          body: MsgText(MsgKey.msgYouthGraduatesBody, [
-            [for (final p in graduates) p.name].join(', '),
-          ]),
-          year: YouthEligibility.seasonYear(pools.agingYears),
-        );
+    await fileYouthMessage(
+      _ref.read(competitionRepositoryProvider),
+      l: _ref.read(appLocalizationsProvider),
+      careerId: careerId,
+      type: YouthMsgType.graduates,
+      subject: pools.nationId,
+      date: DateTime(YouthEligibility.seasonYear(pools.agingYears)),
+      legacyKey: 'youthGraduates:${pools.nationId}:${pools.agingYears}',
+      category: 'youth',
+      title: MsgText(MsgKey.msgYouthGraduatesTitle, [
+        youthLevelTag(TeamLevel.u21),
+      ]),
+      body: MsgText(MsgKey.msgYouthGraduatesBody, [
+        [for (final p in graduates) p.name].join(', '),
+      ]),
+    );
   }
 
   /// The manager releases [players] from [teamId]'s pool. The caller

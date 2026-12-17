@@ -23406,4 +23406,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Tålamod $value';
   }
+
+  @override
+  String msgYouthReadyTitle(String team, String name) {
+    return '$team: $name är redo för A-landslaget';
+  }
+
+  @override
+  String get youthViewPlayer => 'Visa spelare';
 }

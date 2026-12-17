@@ -23452,4 +23452,12 @@ class AppLocalizationsFil extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'Pasensya $value';
   }
+
+  @override
+  String msgYouthReadyTitle(String team, String name) {
+    return '$team: Handa na si $name para sa senior squad';
+  }
+
+  @override
+  String get youthViewPlayer => 'Tingnan ang manlalaro';
 }

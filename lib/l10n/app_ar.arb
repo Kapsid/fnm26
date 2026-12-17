@@ -5916,5 +5916,7 @@
   "deptStatCommercial": "العائد {value}",
   "deptStatMedical": "الإصابات {value}",
   "deptStatNaturalisation": "فرصة العرض {value}",
-  "deptStatBoard": "الصبر {value}"
+  "deptStatBoard": "الصبر {value}",
+  "msgYouthReadyTitle": "{team}: {name} جاهز للمنتخب الأول",
+  "youthViewPlayer": "عرض اللاعب"
 }

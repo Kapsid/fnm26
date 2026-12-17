@@ -5916,5 +5916,7 @@
   "deptStatCommercial": "ผลตอบแทน {value}",
   "deptStatMedical": "อาการบาดเจ็บ {value}",
   "deptStatNaturalisation": "โอกาสข้อเสนอ {value}",
-  "deptStatBoard": "ความอดทน {value}"
+  "deptStatBoard": "ความอดทน {value}",
+  "msgYouthReadyTitle": "{team}: {name} พร้อมสำหรับทีมชาติชุดใหญ่",
+  "youthViewPlayer": "ดูผู้เล่น"
 }

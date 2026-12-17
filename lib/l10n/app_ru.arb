@@ -5916,5 +5916,7 @@
   "deptStatCommercial": "Доход {value}",
   "deptStatMedical": "Травмы {value}",
   "deptStatNaturalisation": "Шанс предложения {value}",
-  "deptStatBoard": "Терпение {value}"
+  "deptStatBoard": "Терпение {value}",
+  "msgYouthReadyTitle": "{team}: {name} готов к основной сборной",
+  "youthViewPlayer": "Открыть игрока"
 }

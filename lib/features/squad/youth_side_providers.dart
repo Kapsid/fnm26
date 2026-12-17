@@ -344,7 +344,6 @@ void invalidateYouthSide(WidgetRef ref, int careerId) {
     ..invalidate(youthPoolsProvider(careerId))
     ..invalidate(youthCompetitionsViewProvider(careerId))
     ..invalidate(youthPendingMatchProvider(careerId))
-    ..invalidate(youthUnseenReportsProvider(careerId))
     ..invalidate(youthWindowProvider(careerId))
     ..invalidate(youthSideViewProvider)
     ..invalidate(youthCalendarProvider(careerId))

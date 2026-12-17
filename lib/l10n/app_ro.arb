@@ -5916,5 +5916,7 @@
   "deptStatCommercial": "Randament {value}",
   "deptStatMedical": "Accidentări {value}",
   "deptStatNaturalisation": "Șansă ofertă {value}",
-  "deptStatBoard": "Răbdare {value}"
+  "deptStatBoard": "Răbdare {value}",
+  "msgYouthReadyTitle": "{team}: {name} este pregătit pentru prima reprezentativă",
+  "youthViewPlayer": "Vezi jucătorul"
 }

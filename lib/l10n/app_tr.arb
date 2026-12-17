@@ -5916,5 +5916,7 @@
   "deptStatCommercial": "Getiri {value}",
   "deptStatMedical": "Sakatlık {value}",
   "deptStatNaturalisation": "Teklif şansı {value}",
-  "deptStatBoard": "Sabır {value}"
+  "deptStatBoard": "Sabır {value}",
+  "msgYouthReadyTitle": "{team}: {name} A Millî Takım'a hazır",
+  "youthViewPlayer": "Oyuncuyu gör"
 }

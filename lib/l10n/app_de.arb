@@ -5916,5 +5916,7 @@
   "deptStatCommercial": "Ertrag {value}",
   "deptStatMedical": "Verletzungen {value}",
   "deptStatNaturalisation": "Angebotschance {value}",
-  "deptStatBoard": "Geduld {value}"
+  "deptStatBoard": "Geduld {value}",
+  "msgYouthReadyTitle": "{team}: {name} ist bereit für die A-Nationalmannschaft",
+  "youthViewPlayer": "Spieler ansehen"
 }

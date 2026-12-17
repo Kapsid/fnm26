@@ -35810,6 +35810,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Patience {value}'**
   String deptStatBoard(String value);
+
+  /// Inbox title: the youth coach says a youth player is ready for the senior squad. team is U-21 or U-19.
+  ///
+  /// In en, this message translates to:
+  /// **'{team}: {name} is ready for the senior squad'**
+  String msgYouthReadyTitle(String team, String name);
+
+  /// Button on a youth inbox message: opens the player's page.
+  ///
+  /// In en, this message translates to:
+  /// **'View player'**
+  String get youthViewPlayer;
 }
 
 class _AppLocalizationsDelegate

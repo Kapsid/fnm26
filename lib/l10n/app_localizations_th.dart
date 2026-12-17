@@ -23038,4 +23038,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String deptStatBoard(String value) {
     return 'ความอดทน $value';
   }
+
+  @override
+  String msgYouthReadyTitle(String team, String name) {
+    return '$team: $name พร้อมสำหรับทีมชาติชุดใหญ่';
+  }
+
+  @override
+  String get youthViewPlayer => 'ดูผู้เล่น';
 }

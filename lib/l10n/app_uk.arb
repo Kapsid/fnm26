@@ -5916,5 +5916,7 @@
   "deptStatCommercial": "Дохід {value}",
   "deptStatMedical": "Травми {value}",
   "deptStatNaturalisation": "Шанс пропозиції {value}",
-  "deptStatBoard": "Терпіння {value}"
+  "deptStatBoard": "Терпіння {value}",
+  "msgYouthReadyTitle": "{team}: {name} готовий до основної збірної",
+  "youthViewPlayer": "Відкрити гравця"
 }
