@@ -1146,7 +1146,7 @@ extension SeasonRollover on SeasonService {
     final rng = SeededRng(
       career.rngSeed ^ (cycle * 0x4E17) ^ (window * 0x51ED) ^ 0x5C0E7,
     );
-    final count = NaturalizationScout.countFor(window, score, rng);
+    final count = await _scoutCount(careerId, home, window, score, rng);
     final offers = await _careers.naturalizationOffers(careerId);
     final picked = count == 0
         ? const <Player>[]
@@ -1159,6 +1159,7 @@ extension SeasonRollover on SeasonService {
             buildingLevel: buildingLevel,
             taken: {for (final o in offers) o.playerId},
             rng: rng,
+            window: window,
           );
     for (final p in picked) {
       await _careers.addNaturalizationOffer(
@@ -1198,6 +1199,68 @@ extension SeasonRollover on SeasonService {
     );
   }
 
+  /// How many names the report of [window] brings
+  /// ([NaturalizationScout.countFor]); on a 1.2.1 save a small nation's
+  /// year-2 report one more when it brings any
+  /// ([NaturalizationScout.catchUpSlots]).
+  Future<int> _scoutCount(
+    int careerId,
+    Nation home,
+    int window,
+    double score,
+    SeededRng rng,
+  ) async {
+    final n = NaturalizationScout.countFor(window, score, rng);
+    if (n == 0 || window != NaturalizationScout.mainWindow) return n;
+    if (await _ref.read(playerRepositoryProvider).growthEraOf(careerId) ==
+        null) {
+      return n;
+    }
+    return n + NaturalizationScout.catchUpSlots(home.ranking);
+  }
+
+  /// One report's names as [openNaturalizationScout] would roll them for
+  /// [careerId], without listing them or writing anything: the
+  /// naturalisation balance lab's probe (test/story/naturalization_balance_lab_test.dart).
+  /// [extraOwn] joins the nation's pool (men naturalised earlier in the lab).
+  @visibleForTesting
+  Future<List<Player>> scoutProbe(
+    int careerId, {
+    required int invested,
+    required int buildingLevel,
+    required int window,
+    required int seed,
+    Set<int> taken = const {},
+    List<Player> extraOwn = const [],
+    int acceptedThisCycle = 0,
+    bool starBlocked = false,
+  }) async {
+    final career = await _careers.byId(careerId);
+    if (career == null) return const [];
+    final nations = await _nationsById(careerId);
+    final home = nations[career.nationId];
+    if (home == null) return const [];
+    final score = NaturalizationScout.scoutScore(invested, buildingLevel);
+    final rng = SeededRng(seed);
+    final count = await _scoutCount(careerId, home, window, score, rng);
+    if (count == 0) return const [];
+    return _scoutCandidates(
+      career,
+      home,
+      nations,
+      count: count,
+      score: score,
+      buildingLevel: buildingLevel,
+      taken: taken,
+      rng: rng,
+      window: window,
+      extraOwn: extraOwn,
+      probe: true,
+      acceptedOverride: acceptedThisCycle,
+      starBlockedOverride: starBlocked,
+    );
+  }
+
   /// [count] distinct eligible players for the scout, from the nations
   /// [NaturalizationSuitors.scoutSources] names: of an age and rating the
   /// naturalisation rules allow (see [naturalizationCeiling], lifted by the
@@ -1214,6 +1277,11 @@ extension SeasonRollover on SeasonService {
     required int buildingLevel,
     required Set<int> taken,
     required SeededRng rng,
+    int window = NaturalizationScout.mainWindow,
+    List<Player> extraOwn = const [],
+    bool probe = false,
+    int? acceptedOverride,
+    bool? starBlockedOverride,
   }) async {
     final sources = NaturalizationSuitors.scoutSources(
       home,
@@ -1225,9 +1293,28 @@ extension SeasonRollover on SeasonService {
       buildingLevel,
     );
     final years = CareerService.agingYears(career);
+    // 1.2.1 (a save under GrowthEra): the scout reads the squad first and
+    // measures every name against it (see NaturalizationScout.pickForSquad).
+    final growth = await playerRepo.growthEraOf(career.id) != null;
+    final own = growth
+        ? [
+            ...await playerRepo.byNation(
+              career.nationId,
+              agingYears: years,
+              saveSeed: career.rngSeed,
+              careerId: career.id,
+            ),
+            ...extraOwn,
+          ]
+        : const <Player>[];
+    final floor = own.isEmpty
+        ? 62
+        : NaturalizationScout.poolFloor(NaturalizationScout.xiLevel(own));
     final pool = <Player>[];
     final seen = <int>{};
-    for (var i = 0; i < 10 && pool.length < 30; i++) {
+    final tries = growth ? 25 : 10;
+    final enough = growth ? 60 : 30;
+    for (var i = 0; i < tries && pool.length < enough; i++) {
       final n = NaturalizationSuitors.pick(sources, rng)!;
       if (!seen.add(n.id)) continue;
       for (final p in await playerRepo.byNation(
@@ -1238,7 +1325,7 @@ extension SeasonRollover on SeasonService {
       )) {
         final ceiling = naturalizationCeiling(p.age);
         if (ceiling == null ||
-            p.overall < 62 ||
+            p.overall < floor ||
             p.overall > ceiling + ceilingBonus ||
             taken.contains(p.id) ||
             PlayerLifecycle.hasRetiredAt(p.id, p.age, years)) {
@@ -1254,23 +1341,47 @@ extension SeasonRollover on SeasonService {
     }
     final out = <Player>[];
     final draws = NaturalizationScout.qualityDraws(score);
-    // 1.2.1 (a save under GrowthEra): the scout looks for what the squad
-    // lacks (see NaturalizationScout.needs).
-    if (await playerRepo.growthEraOf(career.id) != null) {
-      final own = await playerRepo.byNation(
-        career.nationId,
-        agingYears: years,
-        saveSeed: career.rngSeed,
-        careerId: career.id,
-      );
-      return NaturalizationScout.pickForNeeds(
+    if (own.isNotEmpty) {
+      final cycle = career.cyclePointer;
+      final accepted =
+          acceptedOverride ??
+          (await _careers.naturalizationOffers(
+            career.id,
+          )).where((o) => o.cycle == cycle && o.status == 'accepted').length;
+      // Never a man above the squad's best in two reports running: the
+      // last cycle's, or this cycle's year-2 one before year 4.
+      final starBlocked =
+          starBlockedOverride ??
+          (await _comp.hasWatchedDraw(
+                career.id,
+                cycle - 1,
+                NaturalizationScout.starKind,
+              ) ||
+              await _comp.hasWatchedDraw(
+                career.id,
+                cycle,
+                NaturalizationScout.starKind,
+              ));
+      final picked = NaturalizationScout.pickForSquad(
         pool,
         own,
         count: count,
-        draws: draws,
+        score: score,
         homeRank: home.ranking,
         rng: rng,
+        acceptedThisCycle: accepted,
+        starBlocked: starBlocked,
+        extraWindow: window == NaturalizationScout.extraWindow,
       );
+      final best = own.map((p) => p.overall).reduce((a, b) => a > b ? a : b);
+      if (!probe && picked.any((p) => p.overall > best)) {
+        await _comp.markDrawWatched(
+          career.id,
+          cycle,
+          NaturalizationScout.starKind,
+        );
+      }
+      return picked;
     }
     for (var slot = 0; slot < count && pool.isNotEmpty; slot++) {
       Player? best;

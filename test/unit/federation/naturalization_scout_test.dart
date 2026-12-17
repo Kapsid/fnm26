@@ -8,12 +8,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/services/federation/naturalization_scout.dart';
 import 'package:fnm/domain/services/federation/naturalization_suitors.dart';
 
+import '../../helpers/fixtures.dart';
+
 /// The naturalisation scout's balance (1.2.1): how many names a report
 /// brings by investment and building, the year-3 rule, and the ceiling on
-/// a home federation's counter-offer.
+/// a home federation's counter-offer, and (2026-12-17) every name measured
+/// against the squad: around its eleven, a better one now and then, one above
+/// its best player rarely and never far above him.
 void main() {
   double meanCount(int invested, int level) {
     final score = NaturalizationScout.scoutScore(invested, level);
@@ -127,5 +132,115 @@ void main() {
         ),
     ];
     expect(first.reduce(max), greaterThan(2));
+  });
+
+  group('names measured against the squad', () {
+    const lines = [
+      PlayerPosition.gk,
+      PlayerPosition.cb,
+      PlayerPosition.cm,
+      PlayerPosition.st,
+    ];
+    // A weak squad (an eleven in the low 50s) and a world of men from 40
+    // to 90 in every line: the old scout found it all far above the squad.
+    final own = [
+      for (var i = 0; i < 24; i++)
+        player(
+          id: 1000 + i,
+          nationId: 9,
+          age: 26,
+          position: lines[i % 4],
+          attributes: flatAttributes(48 + i % 9),
+        ),
+    ];
+    final pool = [
+      for (var r = 40; r <= 90; r++)
+        for (var k = 0; k < 4; k++)
+          player(
+            id: 5000 + r * 10 + k,
+            nationId: 3,
+            age: 24 + k,
+            position: lines[k],
+            attributes: flatAttributes(r),
+          ),
+    ];
+    final xi = NaturalizationScout.xiLevel(own);
+    final best = own.map((p) => p.overall).reduce(max);
+
+    List<Player> report(
+      int seed, {
+      double score = 1,
+      int accepted = 0,
+      bool blocked = false,
+      int rank = 110,
+    }) => NaturalizationScout.pickForSquad(
+      pool,
+      own,
+      count: 4,
+      score: score,
+      homeRank: rank,
+      rng: SeededRng(seed),
+      acceptedThisCycle: accepted,
+      starBlocked: blocked,
+    );
+
+    test('most names stand around the eleven, none far above the best', () {
+      var names = 0;
+      var near = 0;
+      var aboveBest = 0;
+      for (var s = 0; s < 400; s++) {
+        for (final p in report(s)) {
+          names++;
+          if ((p.overall - xi).abs() <= 4) near++;
+          if (p.overall > best) aboveBest++;
+          expect(
+            p.overall,
+            lessThanOrEqualTo(best + NaturalizationScout.starMargin),
+          );
+        }
+      }
+      expect(near / names, greaterThan(0.6));
+      expect(aboveBest / 400, lessThan(0.08), reason: 'a few % a report');
+    });
+
+    test('no man above the best after a naturalisation or a star report', () {
+      for (var s = 0; s < 400; s++) {
+        for (final p in [
+          ...report(s, accepted: 1),
+          ...report(s, blocked: true),
+        ]) {
+          expect(p.overall, lessThanOrEqualTo(best));
+        }
+      }
+    });
+
+    test('a better office and a small nation see the better man oftener; '
+        'a naturalisation this cycle makes him rarer', () {
+      expect(
+        NaturalizationScout.strongChance(1),
+        greaterThan(NaturalizationScout.strongChance(0)),
+      );
+      expect(
+        NaturalizationScout.strongChance(0.5, homeRank: 200),
+        greaterThan(NaturalizationScout.strongChance(0.5, homeRank: 40)),
+      );
+      expect(
+        NaturalizationScout.strongChance(0.5, acceptedThisCycle: 1),
+        lessThan(NaturalizationScout.strongChance(0.5)),
+      );
+      expect(NaturalizationScout.strongChance(1, homeRank: 210), lessThan(1));
+      expect(NaturalizationScout.starChance(1), lessThanOrEqualTo(0.05));
+      int strong(int accepted) => [
+        for (var s = 0; s < 400; s++)
+          ...report(s, accepted: accepted).where((p) => p.overall >= xi + 4),
+      ].length;
+      expect(strong(2), lessThan(strong(0)));
+    });
+
+    test('the floor follows the squad', () {
+      expect(NaturalizationScout.poolFloor(41), 40);
+      expect(NaturalizationScout.poolFloor(55.6), 49);
+      expect(NaturalizationScout.poolFloor(87), 62);
+    });
   });
 }
