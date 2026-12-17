@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
-import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/federation_label.dart';
 import 'package:fnm/domain/repositories/career_repository.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
@@ -56,7 +55,6 @@ class InvestmentEditor extends StatefulWidget {
   });
 
   /// A department's effect figure beside its slider.
-  static Key statKey(Department d) => Key('budget.sliderStat.${d.name}');
 
   /// Each department's building money kept up going into the cycle, whose
   /// part every effect line adds and names ("incl. building +3"); null for a
@@ -186,27 +184,6 @@ class _InvestmentEditorState extends State<InvestmentEditor> {
     );
   }
 
-  /// What [value] in [dept] gives this cycle, building included, as a
-  /// short stat beside its name: the same total figure the campus detail
-  /// sheet shows ("Prospects +3").
-  Widget _stat(AppLocalizations l, Department dept, int value) {
-    final euros = widget.buildingEuros;
-    final total = DepartmentEffect.parts(
-      dept,
-      value,
-      buildingEuros: euros == null ? null : euros[dept] ?? 0,
-      naturalisationBuildingLevel: widget.naturalisationBuildingLevel,
-    ).total;
-    return Text(
-      DepartmentEffect.stat(l, dept, total).capsIn(l.localeName),
-      key: InvestmentEditor.statKey(dept),
-      style: AppTypography.labelSmall.copyWith(
-        fontWeight: FontWeight.w700,
-        color: total > 0 ? AppColors.positive : AppColors.onSurfaceVariant,
-      ),
-    );
-  }
-
   Widget _slider(Department dept, int value, {bool enabled = true}) {
     final l = AppLocalizations.of(context);
     final movable = enabled && !widget.readOnly;
@@ -226,21 +203,12 @@ class _InvestmentEditorState extends State<InvestmentEditor> {
         children: [
           Row(
             children: [
-              // The name, and what the money buys beside it (under it
-              // when a long language leaves no room).
+              // The name only (owner, 2026-12-17: no effect stat beside
+              // it; the effect line under the slider says what it buys).
               Expanded(
-                child: Wrap(
-                  spacing: AppSpacing.sm,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Text(
-                      departmentLabel(l, dept),
-                      style: AppTypography.bodyMedium,
-                    ),
-                    // Not in the campus sheet ([only]): it states the
-                    // building's total just above its slider.
-                    if (widget.only == null) _stat(l, dept, value),
-                  ],
+                child: Text(
+                  departmentLabel(l, dept),
+                  style: AppTypography.bodyMedium,
                 ),
               ),
               Text(

@@ -12,7 +12,6 @@ import 'package:fnm/domain/repositories/career_repository.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
 import 'package:fnm/features/federation/campus/building_detail.dart';
 import 'package:fnm/features/federation/campus/campus_map.dart';
-import 'package:fnm/features/federation/investment_editor.dart';
 
 import '../helpers/expect_whole.dart';
 import '../helpers/seeded_save.dart';
@@ -96,7 +95,7 @@ String _word(Department d) => switch (d) {
 
 void main() {
   testWidgets('phone: every building wears its total, the same as its '
-      'sheet and the budget sliders', (tester) async {
+      'sheet, and the budget sliders carry none', (tester) async {
     final save = await _seed(tester);
     expect(tester.takeException(), isNull);
     final tags = <Department, String>{};
@@ -113,28 +112,17 @@ void main() {
         ),
         reason: '$d',
       );
-      // The sheet states it once, above its slider.
-      expect(find.byKey(InvestmentEditor.statKey(d)), findsNothing);
       await tester.tapAt(const Offset(4, 4));
       await tester.pumpAndSettle();
     }
     // Youth kept up: the academy gives something even with nothing in yet.
     expect(_tag(tester, Department.youth), isNot(endsWith('+0')));
-    // The budget screen, on the same (empty) draft, says the same beside
-    // each slider.
+    // The budget screen shows no stat beside a slider (owner, 2026-12-17).
     save.container
         .read(routerProvider)
         .go('${Routes.budgetSetup}?careerId=${save.careerId}');
     await settle(tester);
-    for (final d in Department.values) {
-      final stat = find.byKey(InvestmentEditor.statKey(d));
-      await tester.scrollUntilVisible(
-        stat,
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
-      expect(tester.widget<Text>(stat).data, tags[d], reason: '$d');
-    }
+    expect(find.textContaining(tags[Department.youth]!), findsNothing);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });
@@ -154,7 +142,7 @@ void main() {
   }
 
   for (final lang in ['de', 'ru', 'fi']) {
-    testWidgets('$lang at 320: tags legible, budget sliders whole', (
+    testWidgets('$lang at 320: tags legible, budget sliders uncut', (
       tester,
     ) async {
       final save = await _seed(
@@ -174,15 +162,6 @@ void main() {
           .read(routerProvider)
           .go('${Routes.budgetSetup}?careerId=${save.careerId}');
       await settle(tester);
-      for (final d in Department.values) {
-        final stat = find.byKey(InvestmentEditor.statKey(d));
-        await tester.scrollUntilVisible(
-          stat,
-          200,
-          scrollable: find.byType(Scrollable).first,
-        );
-        expectWhole(stat, '$lang $d stat');
-      }
       expect(tester.takeException(), isNull);
       expectNothingCut(tester, 'the budget sliders in $lang at 320');
       await tester.pumpWidget(const SizedBox());
