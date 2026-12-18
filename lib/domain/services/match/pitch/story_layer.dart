@@ -372,8 +372,10 @@ class StagingContext {
   });
 
   /// The length the pacer gives this window's set piece when its shot is
-  /// not a key one (`PitchPacer.plainSetPieceSeconds`; 0 for anything
-  /// else): its kick and delivery are timed to it, whatever the outcome.
+  /// not a key one (`PitchPacer.plainSetPieceSeconds`), or an open-play
+  /// chance up to just past its shot (`PitchPacer.plainChanceSeconds`);
+  /// 0 for anything else: the kick and delivery, or the move and the
+  /// strike, are timed to it, whatever the outcome.
   final double plainLength;
 
   /// What the match's earlier windows drew, for a stager to keep from
@@ -1545,7 +1547,8 @@ class _Builder {
       buildUp: w.moments.isEmpty ? 0 : pacer.buildUpOf(w.moments.first),
       plainLength: w.moments.isEmpty
           ? 0
-          : pacer.plainSetPieceSeconds(w.moments.first),
+          : pacer.plainSetPieceSeconds(w.moments.first) +
+                pacer.plainChanceSeconds(w.moments.first),
       memory: memory,
       hardEnd: [
         for (final r in [...resets, total])
