@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "심리전",
   "rivalryGestureDonePraise": "{manager} 감독을 공개적으로 칭찬했습니다.",
   "rivalryGestureDoneMindGames": "{manager} 감독에게 심리전을 걸었습니다.",
-  "rivalryLastWord": "그의 마지막 한마디"
+  "rivalryLastWord": "그의 마지막 한마디",
+  "compPanArabCup": "범아랍컵",
+  "matchTinyPanArab": "범아랍",
+  "tourZoneArabWorld": "아랍 세계",
+  "newsRegionalTieTitle": "{cup}: 예선 단판 승부",
+  "newsRegionalTieBody": "{cup} 예선 대진이 정해졌습니다. 12월 초 {rival}을(를) 꺾으면 조별리그에 진출합니다."
 }

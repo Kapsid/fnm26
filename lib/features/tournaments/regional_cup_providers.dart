@@ -29,7 +29,8 @@ typedef RegionalCupData = ({
   Map<int, String> playerNames,
 });
 
-/// The regional cup lettered [letter] (`G`, `A`, `S`) of career [careerId].
+/// The regional cup lettered [letter] (`G`, `A`, `S`, `P`) of career
+/// [careerId].
 final AutoDisposeFutureProviderFamily<
   RegionalCupData?,
   ({int careerId, String letter})
@@ -87,6 +88,7 @@ regionalCupProvider = FutureProvider.autoDispose
         );
         final r = RegionalCups.roundsOf(cup);
         for (final code in [
+          r.qualifying,
           r.quarter,
           r.semi,
           r.semiLeg1,

@@ -24213,4 +24213,23 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get rivalryLastWord => 'Jeho posledné slovo';
+
+  @override
+  String get compPanArabCup => 'Panarabský pohár';
+
+  @override
+  String get matchTinyPanArab => 'Panarab.';
+
+  @override
+  String get tourZoneArabWorld => 'ARABSKÝ SVET';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: kvalifikačný duel';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Kvalifikačné duely turnaja $cup sú vyžrebované. Porazte na začiatku decembra tím $rival a postúpite do skupín.';
+  }
 }

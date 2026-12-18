@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "माइंड गेम्स",
   "rivalryGestureDonePraise": "आपने {manager} की सार्वजनिक तारीफ़ की।",
   "rivalryGestureDoneMindGames": "आपने {manager} के साथ माइंड गेम्स खेले।",
-  "rivalryLastWord": "उनकी ताज़ा बात"
+  "rivalryLastWord": "उनकी ताज़ा बात",
+  "compPanArabCup": "अखिल अरब कप",
+  "matchTinyPanArab": "अरब",
+  "tourZoneArabWorld": "अरब जगत",
+  "newsRegionalTieTitle": "{cup}: क्वालिफ़ाइंग मुक़ाबला",
+  "newsRegionalTieBody": "{cup} के क्वालिफ़ाइंग मुक़ाबलों का ड्रॉ हो गया। दिसंबर की शुरुआत में {rival} को हराइए और आप ग्रुप चरण में होंगे।"
 }

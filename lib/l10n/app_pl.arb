@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "Gierki psychologiczne",
   "rivalryGestureDonePraise": "Publicznie pochwalił pan trenera {manager}.",
   "rivalryGestureDoneMindGames": "Zagrał pan w gierki psychologiczne z trenerem {manager}.",
-  "rivalryLastWord": "Jego ostatnie słowo"
+  "rivalryLastWord": "Jego ostatnie słowo",
+  "compPanArabCup": "Puchar Panarabski",
+  "matchTinyPanArab": "Panarab.",
+  "tourZoneArabWorld": "ŚWIAT ARABSKI",
+  "newsRegionalTieTitle": "{cup}: mecz eliminacyjny",
+  "newsRegionalTieBody": "Rozlosowano mecze eliminacyjne turnieju {cup}. Pokonaj {rival} na początku grudnia, a zagrasz w fazie grupowej."
 }

@@ -24136,4 +24136,23 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get rivalryLastWord => 'Njegova zadnja riječ';
+
+  @override
+  String get compPanArabCup => 'Panarapski kup';
+
+  @override
+  String get matchTinyPanArab => 'Panarap.';
+
+  @override
+  String get tourZoneArabWorld => 'ARAPSKI SVIJET';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: kvalifikacijska utakmica';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Izvučene su kvalifikacijske utakmice za $cup. Pobijedite $rival početkom prosinca i ulazite u skupine.';
+  }
 }

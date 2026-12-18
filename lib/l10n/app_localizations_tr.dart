@@ -23697,4 +23697,23 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get rivalryLastWord => 'Son sözü';
+
+  @override
+  String get compPanArabCup => 'Pan-Arap Kupası';
+
+  @override
+  String get matchTinyPanArab => 'Pan-Arap';
+
+  @override
+  String get tourZoneArabWorld => 'ARAP DÜNYASI';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: eleme maçı';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return '$cup eleme maçlarının kurası çekildi. Aralık başında $rival karşısında kazanırsanız grup aşamasındasınız.';
+  }
 }

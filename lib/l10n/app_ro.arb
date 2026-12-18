@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "Jocuri psihologice",
   "rivalryGestureDonePraise": "L-ați lăudat public pe {manager}.",
   "rivalryGestureDoneMindGames": "Ați jucat jocuri psihologice cu {manager}.",
-  "rivalryLastWord": "Ultimul lui cuvânt"
+  "rivalryLastWord": "Ultimul lui cuvânt",
+  "compPanArabCup": "Cupa Panarabă",
+  "matchTinyPanArab": "Panarabă",
+  "tourZoneArabWorld": "LUMEA ARABĂ",
+  "newsRegionalTieTitle": "{cup}: un meci de calificare",
+  "newsRegionalTieBody": "Meciurile de calificare din {cup} au fost trase la sorți. Învinge {rival} la începutul lui decembrie și ești în faza grupelor."
 }

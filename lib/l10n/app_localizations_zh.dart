@@ -22954,4 +22954,23 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get rivalryLastWord => '他的最新表态';
+
+  @override
+  String get compPanArabCup => '泛阿拉伯杯';
+
+  @override
+  String get matchTinyPanArab => '泛阿拉伯';
+
+  @override
+  String get tourZoneArabWorld => '阿拉伯世界';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup：资格赛';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return '$cup资格赛抽签已完成。12月初击败$rival，即可进入小组赛。';
+  }
 }

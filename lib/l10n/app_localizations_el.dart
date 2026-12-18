@@ -23914,4 +23914,23 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get rivalryLastWord => 'Η τελευταία του λέξη';
+
+  @override
+  String get compPanArabCup => 'Παναραβικό Κύπελλο';
+
+  @override
+  String get matchTinyPanArab => 'Παναραβ.';
+
+  @override
+  String get tourZoneArabWorld => 'ΑΡΑΒΙΚΟΣ ΚΟΣΜΟΣ';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: προκριματικός αγώνας';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Κληρώθηκαν οι προκριματικοί αγώνες του $cup. Νικήστε την ομάδα $rival στις αρχές Δεκεμβρίου και περνάτε στους ομίλους.';
+  }
 }

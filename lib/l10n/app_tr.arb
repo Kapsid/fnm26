@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "Psikolojik savaş",
   "rivalryGestureDonePraise": "{manager} için kamuoyu önünde övgüde bulundunuz.",
   "rivalryGestureDoneMindGames": "{manager} ile psikolojik savaşa girdiniz.",
-  "rivalryLastWord": "Son sözü"
+  "rivalryLastWord": "Son sözü",
+  "compPanArabCup": "Pan-Arap Kupası",
+  "matchTinyPanArab": "Pan-Arap",
+  "tourZoneArabWorld": "ARAP DÜNYASI",
+  "newsRegionalTieTitle": "{cup}: eleme maçı",
+  "newsRegionalTieBody": "{cup} eleme maçlarının kurası çekildi. Aralık başında {rival} karşısında kazanırsanız grup aşamasındasınız."
 }

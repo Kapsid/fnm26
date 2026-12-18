@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "Perang saraf",
   "rivalryGestureDonePraise": "Anda memuji {manager} secara terbuka.",
   "rivalryGestureDoneMindGames": "Anda melancarkan perang saraf terhadap {manager}.",
-  "rivalryLastWord": "Kata terakhirnya"
+  "rivalryLastWord": "Kata terakhirnya",
+  "compPanArabCup": "Piala Pan-Arab",
+  "matchTinyPanArab": "Pan-Arab",
+  "tourZoneArabWorld": "DUNIA ARAB",
+  "newsRegionalTieTitle": "{cup}: perlawanan kelayakan",
+  "newsRegionalTieBody": "Cabutan perlawanan kelayakan {cup} telah dibuat. Tewaskan {rival} pada awal Disember dan anda layak ke peringkat kumpulan."
 }

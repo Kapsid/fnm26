@@ -29,6 +29,10 @@ import 'package:fnm/domain/services/competition/round_robin.dart';
 ///   A1-B2 and B1-A2; three send their winners and the best runner-up.
 /// * `midYear`: played late June to mid-July, after the June window, instead
 ///   of December.
+/// * `prelims`: the members ranked out of the direct places play one-off
+///   qualifying ties for the field's last places (see [RegionalCups.entrantsOf]).
+/// * `quadrennial`: played once a cycle, the December before the World
+///   Championship, instead of twice.
 typedef RegionalCup = ({
   int index,
   String name,
@@ -39,6 +43,8 @@ typedef RegionalCup = ({
   bool twoLegged,
   int groups,
   bool midYear,
+  bool prelims,
+  bool quadrennial,
 });
 
 /// A regional cup's round codes. Group games and first legs are ordinary
@@ -46,6 +52,7 @@ typedef RegionalCup = ({
 /// (see `TwoLegged`), is settled in extra time and on penalties.
 typedef RegionalRounds = ({
   String group,
+  String qualifying,
   String quarter,
   String semi,
   String semiLeg1,
@@ -74,6 +81,8 @@ abstract final class RegionalCups {
     twoLegged: false,
     groups: 2,
     midYear: false,
+    prelims: false,
+    quadrennial: false,
   );
 
   /// The Southeast Asian Championship: the ten best of Southeast Asia, two
@@ -101,6 +110,8 @@ abstract final class RegionalCups {
     twoLegged: true,
     groups: 2,
     midYear: false,
+    prelims: false,
+    quadrennial: false,
   );
 
   /// The Southern African Cup: the twelve best ranked of the fourteen
@@ -138,9 +149,69 @@ abstract final class RegionalCups {
     twoLegged: false,
     groups: 3,
     midYear: true,
+    prelims: false,
+    quadrennial: false,
   );
 
-  static const List<RegionalCup> all = [gulf, southeastAsia, southernAfrica];
+  /// The Pan-Arab Cup (release 1.2.2): the Arab nations of Asia and Africa,
+  /// the only regional cup across two confederations. Played once a cycle,
+  /// the December before the World Championship, at one host. The best
+  /// ranked go straight into the sixteen; the rest play one-off qualifying
+  /// ties for the last places a week before the groups. Four groups of four
+  /// (one round), the top two of each to the quarter-finals, then one-off
+  /// semi-finals and the final; no third-place match.
+  static const RegionalCup panArab = (
+    index: 3,
+    name: 'Pan-Arab Cup',
+    letter: 'P',
+    memberCodes: [
+      // Asia.
+      'KSA',
+      'QAT',
+      'UAE',
+      'KUW',
+      'BHR',
+      'OMA',
+      'IRQ',
+      'JOR',
+      'SYR',
+      'LIB',
+      'PLE',
+      'YEM',
+      // Africa.
+      'EGY',
+      'MAR',
+      'ALG',
+      'TUN',
+      'LBY',
+      'SDN',
+      'MTN',
+      'SOM',
+      'DJI',
+      'COM',
+    ],
+    fieldSize: 16,
+    hosted: true,
+    twoLegged: false,
+    groups: 4,
+    midYear: false,
+    prelims: true,
+    quadrennial: true,
+  );
+
+  static const List<RegionalCup> all = [
+    gulf,
+    southeastAsia,
+    southernAfrica,
+    panArab,
+  ];
+
+  /// The regional cups [code] is a member of, in [all]'s order (a Gulf side
+  /// is in the Gulf Cup and the Pan-Arab Cup).
+  static List<RegionalCup> ofNation(String? code) => [
+    for (final c in all)
+      if (c.memberCodes.contains(code)) c,
+  ];
 
   /// Every regional cup's stored name.
   static final Set<String> names = {for (final c in all) c.name};
@@ -158,6 +229,9 @@ abstract final class RegionalCups {
     final p = 'X${cup.letter}';
     return (
       group: '${p}GROUP',
+      // A one-off qualifying tie: the 'R32' suffix makes it a knockout (see
+      // `Rounds.isKnockout`), settled in extra time and on penalties.
+      qualifying: '${p}R32',
       quarter: '${p}QF',
       semi: '${p}SF',
       semiLeg1: '${p}SFL1',
@@ -199,7 +273,7 @@ abstract final class RegionalCups {
   static Set<String> hostedRounds(RegionalCup cup) {
     if (!cup.hosted) return const {};
     final r = roundsOf(cup);
-    return {r.group, r.quarter, r.semi, r.finalRound};
+    return {r.group, r.qualifying, r.quarter, r.semi, r.finalRound};
   }
 
   /// A knockout round of any cup: its semi-finals and final, either leg.
@@ -225,7 +299,12 @@ abstract final class RegionalCups {
     RegionalCup cup,
     int wcYear, {
     bool cal2 = false,
-  }) => cup.midYear
+  }) => cup.quadrennial
+      // Once a cycle, the December before the World Championship: only on
+      // the 1.1.2 calendar, whose December cups leave that month free (the
+      // older one plays the Gulf Cup in it).
+      ? (cal2 ? [wcYear - 1] : const [])
+      : cup.midYear
       ? [wcYear - 3, wcYear - 2, wcYear - 1]
       : yearsOf(wcYear, cal2: cal2);
 
@@ -249,7 +328,9 @@ abstract final class RegionalCups {
   /// The edition column of [cup]'s [slot] in a cycle: two per December cup
   /// (0-1 the Gulf's, 2-3 Southeast Asia's), three for the Southern African
   /// Cup (4-6), which comes after them.
-  static int editionOf(RegionalCup cup, int slot) => cup.index * 2 + slot;
+  /// The Pan-Arab Cup's single edition comes after them all (7).
+  static int editionOf(RegionalCup cup, int slot) =>
+      (cup.index < 3 ? cup.index * 2 : 7) + slot;
 
   /// The day the field is drawn: 1 October of a December cup's year, 1 May
   /// of a mid-year cup's. An edition whose draw day was missed (a save that
@@ -259,8 +340,24 @@ abstract final class RegionalCups {
 
   /// The last day an edition can still be drawn: its group stage has to fit
   /// ahead of the clock.
-  static DateTime latestDraw(RegionalCup cup, int year) =>
-      cup.midYear ? DateTime(year, 6, 15) : DateTime(year, 11, 20);
+  static DateTime latestDraw(RegionalCup cup, int year) => cup.midYear
+      ? DateTime(year, 6, 15)
+      : cup.prelims
+      ? DateTime(year, 11, 18)
+      : DateTime(year, 11, 20);
+
+  /// The day of a cup's one-off qualifying ties (see [RegionalCup] `prelims`):
+  /// early December, clear of the November window and of the confederations'
+  /// qualifying play-offs after it (Asia's fifth round ends on the 30th at
+  /// the latest, see `ConfedPlayoffs.dates`), three days before the groups.
+  /// The group stage is drawn once they are in.
+  static DateTime qualifyingDay(RegionalCup cup, int year) =>
+      DateTime(year, 12, 3);
+
+  /// The day a cup with qualifying ties draws its groups: the day after the
+  /// ties, two before the first matchday.
+  static DateTime groupDrawDay(RegionalCup cup, int year) =>
+      DateTime(year, 12, 4);
 
   /// The group stage's matchdays. Four a side in a group of four plays three
   /// matchdays; a group of five plays five (one side resting each). A
@@ -268,6 +365,8 @@ abstract final class RegionalCups {
   /// (never past the 12th) and the friendly day (the 14th).
   static List<DateTime> groupDays(RegionalCup cup, int year) => cup.midYear
       ? [DateTime(year, 6, 24), DateTime(year, 6, 27), DateTime(year, 6, 30)]
+      : cup.groups == 4
+      ? [DateTime(year, 12, 6), DateTime(year, 12, 9), DateTime(year, 12, 12)]
       : cup.twoLegged
       ? [
           DateTime(year, 12),
@@ -305,6 +404,14 @@ abstract final class RegionalCups {
           fin: DateTime(year, 7, 8),
           fin2: null,
         )
+      : cup.groups == 4
+      ? (
+          quarter: DateTime(year, 12, 15),
+          semi: DateTime(year, 12, 18),
+          semi2: null,
+          fin: DateTime(year, 12, 21),
+          fin2: null,
+        )
       : cup.twoLegged
       ? (
           quarter: null,
@@ -329,7 +436,12 @@ abstract final class RegionalCups {
     bool seeded = false,
   }) {
     final k = knockoutDays(cup, year, seeded: seeded);
-    return (first: groupDays(cup, year).first, last: k.fin2 ?? k.fin);
+    return (
+      first: cup.prelims
+          ? qualifyingDay(cup, year)
+          : groupDays(cup, year).first,
+      last: k.fin2 ?? k.fin,
+    );
   }
 
   /// [cup]'s field among [nations]: the members the world has, best ranked
@@ -361,6 +473,63 @@ abstract final class RegionalCups {
     }
     return field;
   }
+
+  /// The entrants of a cup with qualifying ties: the members the world has,
+  /// best ranked first (as [fieldOf]), as the sides straight into the groups
+  /// and the qualifying ties for the last places. With `n` members (at most
+  /// twice the field), `n - fieldSize` ties decide the last places, played
+  /// by the `2 * (n - fieldSize)` worst ranked of the field; the best of them
+  /// meets the worst, the better ranked at home. A [host] always goes
+  /// straight in, the lowest direct place dropping to the ties for it.
+  static ({List<int> direct, List<(int home, int away)> ties}) entrantsOf(
+    RegionalCup cup,
+    Iterable<Nation> nations, {
+    Map<int, int>? rankById,
+    int host = 0,
+  }) {
+    final ranked = fieldOf(
+      cup,
+      nations,
+      rankById: rankById,
+      size: cup.fieldSize * 2,
+    );
+    final ties = (ranked.length - cup.fieldSize).clamp(0, cup.fieldSize);
+    final directCount = ranked.length - ties * 2;
+    final direct = ranked.take(directCount).toList();
+    final pool = ranked.skip(directCount).toList();
+    if (host != 0 && pool.contains(host) && direct.isNotEmpty) {
+      pool
+        ..remove(host)
+        ..insert(0, direct.removeLast());
+      direct.add(host);
+    }
+    return (
+      direct: direct,
+      ties: [
+        for (var i = 0; i < ties; i++) (pool[i], pool[pool.length - 1 - i]),
+      ],
+    );
+  }
+
+  /// The quarter-finals from four group tables, in bracket order: A1-B2,
+  /// B1-A2, C1-D2, D1-C2. The first two ties' winners meet in one
+  /// semi-final, the last two's in the other, so no group's two sides can
+  /// meet before the final.
+  static List<(int home, int away)> quarterFinalsOfFour(
+    List<List<GroupStanding>> t,
+  ) => [
+    (t[0][0].nationId, t[1][1].nationId),
+    (t[1][0].nationId, t[0][1].nationId),
+    (t[2][0].nationId, t[3][1].nationId),
+    (t[3][0].nationId, t[2][1].nationId),
+  ];
+
+  /// The semi-finals from the four quarter-finals' winners, in bracket
+  /// order: the first against the third, the second against the fourth.
+  static List<(int home, int away)> semiFinalsOfFour(List<int> winners) => [
+    (winners[0], winners[2]),
+    (winners[1], winners[3]),
+  ];
 
   /// The seeds of an edition of the Southern African Cup drawn in its old
   /// layout: the six best ranked members, who sat the groups out.
@@ -396,8 +565,19 @@ abstract final class RegionalCups {
   /// in half a century; the island guests of the Southern African Cup
   /// (Comoros, Mauritius, Seychelles) and Eswatini and Lesotho have never
   /// staged one.
+  ///
+  /// The Pan-Arab Cup's rotation keeps to its usual hosts: the Gulf, Jordan,
+  /// Iraq, Egypt and the Maghreb's three.
   static const Set<String> _neverHosts = {
     'YEM',
+    'SYR',
+    'LIB',
+    'PLE',
+    'LBY',
+    'SDN',
+    'MTN',
+    'SOM',
+    'DJI',
     'COM',
     'MRI',
     'SEY',
@@ -424,9 +604,14 @@ abstract final class RegionalCups {
     final order = SeededRng(seed ^ 0x6C0F ^ (cup.index * 0x1F3)).shuffled(
       members,
     );
-    // A December cup comes round every second year, a mid-year one every
-    // year.
-    return order[(cup.midYear ? year : year ~/ 2) % order.length];
+    // A December cup comes round every second year (the Pan-Arab Cup every
+    // fourth), a mid-year one every year.
+    final turn = cup.midYear
+        ? year
+        : cup.quadrennial
+        ? year ~/ 4
+        : year ~/ 2;
+    return order[turn % order.length];
   }
 
   /// The draw: [field] (best ranked first) into the cup's groups, the best

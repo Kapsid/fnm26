@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "心理戦",
   "rivalryGestureDonePraise": "{manager}監督を公の場で称えました。",
   "rivalryGestureDoneMindGames": "{manager}監督に心理戦を仕掛けました。",
-  "rivalryLastWord": "彼の最新の発言"
+  "rivalryLastWord": "彼の最新の発言",
+  "compPanArabCup": "汎アラブ杯",
+  "matchTinyPanArab": "汎アラブ",
+  "tourZoneArabWorld": "アラブ世界",
+  "newsRegionalTieTitle": "{cup}：予選の一戦",
+  "newsRegionalTieBody": "{cup}の予選の組み合わせが決まりました。12月初めに{rival}に勝てばグループステージ進出です。"
 }

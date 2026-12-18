@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "สงครามจิตวิทยา",
   "rivalryGestureDonePraise": "คุณชม {manager} ต่อหน้าสาธารณะ",
   "rivalryGestureDoneMindGames": "คุณเล่นสงครามจิตวิทยากับ {manager}",
-  "rivalryLastWord": "คำพูดล่าสุดของเขา"
+  "rivalryLastWord": "คำพูดล่าสุดของเขา",
+  "compPanArabCup": "แพนอาหรับคัพ",
+  "matchTinyPanArab": "แพนอาหรับ",
+  "tourZoneArabWorld": "โลกอาหรับ",
+  "newsRegionalTieTitle": "{cup}: นัดคัดเลือก",
+  "newsRegionalTieBody": "จับสลากนัดคัดเลือก {cup} แล้ว ชนะ {rival} ต้นเดือนธันวาคมแล้วคุณจะได้เข้ารอบแบ่งกลุ่ม"
 }

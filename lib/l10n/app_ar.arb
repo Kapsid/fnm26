@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "حرب نفسية",
   "rivalryGestureDonePraise": "أشدتَ علنًا بـ{manager}.",
   "rivalryGestureDoneMindGames": "خضتَ حربًا نفسية مع {manager}.",
-  "rivalryLastWord": "كلمته الأخيرة"
+  "rivalryLastWord": "كلمته الأخيرة",
+  "compPanArabCup": "الكأس العربية الشاملة",
+  "matchTinyPanArab": "العربية",
+  "tourZoneArabWorld": "العالم العربي",
+  "newsRegionalTieTitle": "{cup}: مباراة تأهيلية",
+  "newsRegionalTieBody": "أُجريت قرعة المباريات التأهيلية في {cup}. تغلّب على {rival} في أوائل ديسمبر لتبلغ دور المجموعات."
 }

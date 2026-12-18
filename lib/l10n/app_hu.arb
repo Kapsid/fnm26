@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "Pszichológiai játszma",
   "rivalryGestureDonePraise": "Nyilvánosan megdicsérte: {manager}.",
   "rivalryGestureDoneMindGames": "Pszichológiai játszmát játszott vele: {manager}.",
-  "rivalryLastWord": "Az utolsó szava"
+  "rivalryLastWord": "Az utolsó szava",
+  "compPanArabCup": "Pánarab Kupa",
+  "matchTinyPanArab": "Pánarab",
+  "tourZoneArabWorld": "ARAB VILÁG",
+  "newsRegionalTieTitle": "{cup}: selejtező párharc",
+  "newsRegionalTieBody": "Kisorsolták a(z) {cup} selejtezőit. Győzd le a(z) {rival} csapatát december elején, és ott leszel a csoportkörben."
 }

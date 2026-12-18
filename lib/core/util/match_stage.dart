@@ -35,6 +35,7 @@ abstract final class MatchStage {
     final r = RegionalCups.roundsOf(cup);
     return switch (round) {
       _ when round == r.group => (stage: 'G', leg: 0),
+      _ when round == r.qualifying => (stage: 'P', leg: 0),
       _ when round == r.quarter => (stage: 'Q', leg: 0),
       _ when round == r.semi => (stage: 'S', leg: 0),
       _ when round == r.semiLeg1 => (stage: 'S', leg: 1),
@@ -54,7 +55,8 @@ abstract final class MatchStage {
   }) => switch (cup.index) {
     0 => tiny ? l.matchTinyGulfCup : l.compGulfCup,
     1 => tiny ? l.matchTinySoutheastAsia : l.compSoutheastAsianChampionship,
-    _ => tiny ? l.matchTinySouthernAfrica : l.compSouthernAfricanCup,
+    2 => tiny ? l.matchTinySouthernAfrica : l.compSouthernAfricanCup,
+    _ => tiny ? l.matchTinyPanArab : l.compPanArabCup,
   };
 
   /// The short column heading for a knockout round in a visual bracket
@@ -66,6 +68,7 @@ abstract final class MatchStage {
     _ when _regional(round) != null => switch (_regional(round)!.stage) {
       'F' => l.matchTinyFinal,
       'Q' => l.matchTinyQuarterFinal,
+      'P' => l.matchTinyPlayoff,
       _ => l.matchTinySemiFinal,
     },
     'R32' => l.matchTinyRoundOf32,
@@ -145,6 +148,7 @@ abstract final class MatchStage {
   ) {
     final base = switch (r.stage) {
       'G' => l.resultsStageGroupStage,
+      'P' => l.resultsStageQualifier,
       'Q' => l.resultsStageQuarterFinal,
       'S' => l.resultsStageSemiFinal,
       _ => l.resultsStageFinal,
@@ -421,6 +425,7 @@ abstract final class MatchStage {
           (stage: _, leg: 2) => l.matchTinySecondLeg,
           (stage: 'S', leg: _) => l.matchTinySemiFinal,
           (stage: 'Q', leg: _) => l.matchTinyQuarterFinal,
+          (stage: 'P', leg: _) => l.matchTinyPlayoff,
           _ => l.matchTinyFinal,
         },
       );

@@ -36368,6 +36368,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'His last word'**
   String get rivalryLastWord;
+
+  /// Competition name: the regional cup of the Arab nations of Asia and Africa, an invented name (never the real tournament's).
+  ///
+  /// In en, this message translates to:
+  /// **'Pan-Arab Cup'**
+  String get compPanArabCup;
+
+  /// Very short tag for the Pan-Arab Cup on small fixture tiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Pan-Arab'**
+  String get matchTinyPanArab;
+
+  /// Tournaments screen: the zone line of the Pan-Arab Cup's tile (the Arab nations of Asia and Africa).
+  ///
+  /// In en, this message translates to:
+  /// **'ARAB WORLD'**
+  String get tourZoneArabWorld;
+
+  /// Inbox title: the manager's nation must play a one-off qualifying tie to reach the regional cup's group stage.
+  ///
+  /// In en, this message translates to:
+  /// **'{cup}: a qualifying tie'**
+  String newsRegionalTieTitle(String cup);
+
+  /// Inbox body: the regional cup's qualifying ties are drawn; rival is the nation the manager's side meets, early December, for a place in the group stage.
+  ///
+  /// In en, this message translates to:
+  /// **'The {cup} qualifying ties are drawn. Beat {rival} in early December and you are in the group stage.'**
+  String newsRegionalTieBody(String cup, String rival);
 }
 
 class _AppLocalizationsDelegate

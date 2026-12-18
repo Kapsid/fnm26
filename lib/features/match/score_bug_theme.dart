@@ -49,6 +49,9 @@ enum ScoreBugThemeKind {
   /// Every Southern African Cup match: a highveld sunset under jacaranda.
   southernAfrica,
 
+  /// Every Pan-Arab Cup match: sand and a deep oasis green.
+  panArab,
+
   /// Every Classic Cups match: its edition's own colours (`ClassicScene`
   /// builds one per edition); [ScoreBugTheme.all] holds the neutral one, for
   /// an edition with no scene of its own.
@@ -239,6 +242,17 @@ class ScoreBugTheme {
       accent: Color(0xFFC9A7F5),
       rim: Color(0xFF8E5CC9),
     ),
+    // The Pan-Arab Cup: deep oasis-green plates under a flat sand score
+    // block, a sand clock and a green rim.
+    ScoreBugThemeKind.panArab: ScoreBugTheme(
+      kind: ScoreBugThemeKind.panArab,
+      plates: [Color(0xFF0E3B2A), Color(0xFF061F15)],
+      score: [Color(0xFFF6ECD4), Color(0xFFE6D3A8)],
+      scoreText: Color(0xFF13281C),
+      clockText: Color(0xFFE9CF95),
+      accent: Color(0xFFE9CF95),
+      rim: Color(0xFF2E8B57),
+    ),
     // A Classic Cups edition with no scene of its own: slate plates under a
     // pale silver-blue score block.
     ScoreBugThemeKind.classicCup: ScoreBugTheme(
@@ -299,7 +313,8 @@ class ScoreBugTheme {
       return switch (regional.index) {
         0 => ScoreBugThemeKind.gulfCup,
         1 => ScoreBugThemeKind.southeastAsia,
-        _ => ScoreBugThemeKind.southernAfrica,
+        2 => ScoreBugThemeKind.southernAfrica,
+        _ => ScoreBugThemeKind.panArab,
       };
     }
     final continental = _continentalFinals.contains(round);

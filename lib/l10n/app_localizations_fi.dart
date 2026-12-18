@@ -23870,4 +23870,23 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get rivalryLastWord => 'Hänen viimeinen sanansa';
+
+  @override
+  String get compPanArabCup => 'Yleisarabialainen cup';
+
+  @override
+  String get matchTinyPanArab => 'Arab. cup';
+
+  @override
+  String get tourZoneArabWorld => 'ARABIMAAILMA';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: karsintaottelu';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Kilpailun $cup karsintaottelut on arvottu. Voittakaa $rival joulukuun alussa, niin pääsette lohkovaiheeseen.';
+  }
 }

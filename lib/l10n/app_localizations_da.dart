@@ -23792,4 +23792,23 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get rivalryLastWord => 'Hans sidste ord';
+
+  @override
+  String get compPanArabCup => 'Den panarabiske pokal';
+
+  @override
+  String get matchTinyPanArab => 'Panarab.';
+
+  @override
+  String get tourZoneArabWorld => 'DEN ARABISKE VERDEN';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: en kvalifikationskamp';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Kvalifikationskampene til $cup er trukket. Slå $rival i starten af december, så er I med i gruppespillet.';
+  }
 }

@@ -23410,4 +23410,23 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get rivalryLastWord => 'คำพูดล่าสุดของเขา';
+
+  @override
+  String get compPanArabCup => 'แพนอาหรับคัพ';
+
+  @override
+  String get matchTinyPanArab => 'แพนอาหรับ';
+
+  @override
+  String get tourZoneArabWorld => 'โลกอาหรับ';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: นัดคัดเลือก';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'จับสลากนัดคัดเลือก $cup แล้ว ชนะ $rival ต้นเดือนธันวาคมแล้วคุณจะได้เข้ารอบแบ่งกลุ่ม';
+  }
 }

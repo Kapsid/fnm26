@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "Psychologická hra",
   "rivalryGestureDonePraise": "Veřejně jste pochválil trenéra {manager}.",
   "rivalryGestureDoneMindGames": "S trenérem {manager} jste hrál psychologickou hru.",
-  "rivalryLastWord": "Jeho poslední slovo"
+  "rivalryLastWord": "Jeho poslední slovo",
+  "compPanArabCup": "Panarabský pohár",
+  "matchTinyPanArab": "Panarab.",
+  "tourZoneArabWorld": "ARABSKÝ SVĚT",
+  "newsRegionalTieTitle": "{cup}: kvalifikační duel",
+  "newsRegionalTieBody": "Kvalifikační duely turnaje {cup} jsou rozlosované. Porazte na začátku prosince tým {rival} a postoupíte do skupin."
 }

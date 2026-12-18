@@ -197,12 +197,17 @@ class _Edition extends StatelessWidget {
   static const Key groupsKey = Key('regionalCup.groups');
   static const Key knockoutKey = Key('regionalCup.knockout');
   static const Key legendKey = Key('regionalCup.legend');
+  static const Key qualifyingKey = Key('regionalCup.qualifying');
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final cup = data.cup;
     final r = RegionalCups.roundsOf(cup);
+    final ties = [
+      for (final f in data.knockout)
+        if (f.round == r.qualifying) f,
+    ];
     final quarters = [
       for (final f in data.knockout)
         if (f.round == r.quarter) f,
@@ -230,7 +235,7 @@ class _Edition extends StatelessWidget {
     // and the best runner-up; an old seeded edition's two groups their
     // winners alone; any other two groups their first two.
     final tables = [for (final g in data.groups) g.standings];
-    final threeGroups = tables.length > 2;
+    final threeGroups = tables.length == 3;
     final through = threeGroups
         ? RegionalCups.throughOfThree(tables)
         : {
@@ -283,26 +288,40 @@ class _Edition extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.md),
-        Text(l.regionalCupGroups, key: groupsKey, style: heading),
-        const SizedBox(height: AppSpacing.sm),
-        for (final g in data.groups) ...[
-          _GroupCard(
-            careerId: careerId,
-            group: g,
-            through: through,
-            playerNationId: data.playerNationId,
-            code: code,
-            name: name,
+        // The qualifying ties for the last places (the Pan-Arab Cup's).
+        if (ties.isNotEmpty) ...[
+          Text(
+            MatchStage.stage(l, r.qualifying),
+            key: qualifyingKey,
+            style: heading,
           ),
           const SizedBox(height: AppSpacing.sm),
+          _Ties(careerId: careerId, fixtures: ties, data: data, code: code),
+          const SizedBox(height: AppSpacing.md),
         ],
-        Text(
-          threeGroups ? l.regionalCupLegendBestRunnerUp : l.legendThrough,
-          key: legendKey,
-          style: AppTypography.labelSmall.copyWith(
-            color: AppColors.onSurfaceVariant,
+        // Before the ties are decided there are no groups yet to show.
+        if (data.groups.isNotEmpty || ties.isEmpty) ...[
+          Text(l.regionalCupGroups, key: groupsKey, style: heading),
+          const SizedBox(height: AppSpacing.sm),
+          for (final g in data.groups) ...[
+            _GroupCard(
+              careerId: careerId,
+              group: g,
+              through: through,
+              playerNationId: data.playerNationId,
+              code: code,
+              name: name,
+            ),
+            const SizedBox(height: AppSpacing.sm),
+          ],
+          Text(
+            threeGroups ? l.regionalCupLegendBestRunnerUp : l.legendThrough,
+            key: legendKey,
+            style: AppTypography.labelSmall.copyWith(
+              color: AppColors.onSurfaceVariant,
+            ),
           ),
-        ),
+        ],
         if (quarters.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.sm),
           Text(

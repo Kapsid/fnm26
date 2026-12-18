@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "Psychospiele",
   "rivalryGestureDonePraise": "Sie haben {manager} öffentlich gelobt.",
   "rivalryGestureDoneMindGames": "Sie haben mit {manager} Psychospiele gespielt.",
-  "rivalryLastWord": "Sein letztes Wort"
+  "rivalryLastWord": "Sein letztes Wort",
+  "compPanArabCup": "Panarabischer Pokal",
+  "matchTinyPanArab": "Panarab.",
+  "tourZoneArabWorld": "ARABISCHE WELT",
+  "newsRegionalTieTitle": "{cup}: ein Qualifikationsspiel",
+  "newsRegionalTieBody": "Die Qualifikationsspiele für den Wettbewerb {cup} sind ausgelost. Schlagt Anfang Dezember {rival}, dann seid ihr in der Gruppenphase."
 }

@@ -23632,4 +23632,23 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get rivalryLastWord => 'Lời cuối của ông ấy';
+
+  @override
+  String get compPanArabCup => 'Cúp Liên Ả Rập';
+
+  @override
+  String get matchTinyPanArab => 'Ả Rập';
+
+  @override
+  String get tourZoneArabWorld => 'THẾ GIỚI Ả RẬP';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: trận vòng loại';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Đã bốc thăm các trận vòng loại $cup. Thắng $rival vào đầu tháng 12 là bạn vào vòng bảng.';
+  }
 }

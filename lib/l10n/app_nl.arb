@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "Psychologische spelletjes",
   "rivalryGestureDonePraise": "U prees {manager} in het openbaar.",
   "rivalryGestureDoneMindGames": "U speelde psychologische spelletjes met {manager}.",
-  "rivalryLastWord": "Zijn laatste woord"
+  "rivalryLastWord": "Zijn laatste woord",
+  "compPanArabCup": "Pan-Arabische Beker",
+  "matchTinyPanArab": "Pan-Arab.",
+  "tourZoneArabWorld": "ARABISCHE WERELD",
+  "newsRegionalTieTitle": "{cup}: een kwalificatieduel",
+  "newsRegionalTieBody": "De kwalificatieduels voor de {cup} zijn geloot. Versla {rival} begin december en je speelt in de groepsfase."
 }

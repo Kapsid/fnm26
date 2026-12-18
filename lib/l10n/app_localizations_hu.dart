@@ -23726,4 +23726,23 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get rivalryLastWord => 'Az utolsó szava';
+
+  @override
+  String get compPanArabCup => 'Pánarab Kupa';
+
+  @override
+  String get matchTinyPanArab => 'Pánarab';
+
+  @override
+  String get tourZoneArabWorld => 'ARAB VILÁG';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: selejtező párharc';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Kisorsolták a(z) $cup selejtezőit. Győzd le a(z) $rival csapatát december elején, és ott leszel a csoportkörben.';
+  }
 }

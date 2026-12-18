@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "Psykologista peliä",
   "rivalryGestureDonePraise": "Kehuitte julkisesti: {manager}.",
   "rivalryGestureDoneMindGames": "Pelasitte psykologista peliä: {manager}.",
-  "rivalryLastWord": "Hänen viimeinen sanansa"
+  "rivalryLastWord": "Hänen viimeinen sanansa",
+  "compPanArabCup": "Yleisarabialainen cup",
+  "matchTinyPanArab": "Arab. cup",
+  "tourZoneArabWorld": "ARABIMAAILMA",
+  "newsRegionalTieTitle": "{cup}: karsintaottelu",
+  "newsRegionalTieBody": "Kilpailun {cup} karsintaottelut on arvottu. Voittakaa {rival} joulukuun alussa, niin pääsette lohkovaiheeseen."
 }

@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "جنگ روانی",
   "rivalryGestureDonePraise": "شما علناً از {manager} تعریف کردید.",
   "rivalryGestureDoneMindGames": "شما با {manager} جنگ روانی کردید.",
-  "rivalryLastWord": "تازه‌ترین حرف او"
+  "rivalryLastWord": "تازه‌ترین حرف او",
+  "compPanArabCup": "جام سراسری عربی",
+  "matchTinyPanArab": "عربی",
+  "tourZoneArabWorld": "جهان عرب",
+  "newsRegionalTieTitle": "{cup}: دیدار مقدماتی",
+  "newsRegionalTieBody": "قرعه دیدارهای مقدماتی {cup} انجام شد. {rival} را در اوایل دسامبر شکست دهید تا به مرحله گروهی برسید."
 }

@@ -24001,4 +24001,23 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get rivalryLastWord => 'Jego ostatnie słowo';
+
+  @override
+  String get compPanArabCup => 'Puchar Panarabski';
+
+  @override
+  String get matchTinyPanArab => 'Panarab.';
+
+  @override
+  String get tourZoneArabWorld => 'ŚWIAT ARABSKI';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: mecz eliminacyjny';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Rozlosowano mecze eliminacyjne turnieju $cup. Pokonaj $rival na początku grudnia, a zagrasz w fazie grupowej.';
+  }
 }

@@ -760,6 +760,20 @@ abstract interface class CompetitionRepository {
     List<DateTime>? matchdayDates,
   });
 
+  /// Adds [draw]'s groups and their games, dated by [matchdayDates] (from
+  /// matchday 1), to the current cycle's tournament of [kind] already saved
+  /// (one whose qualifying ties came first, the Pan-Arab Cup's). Nothing
+  /// happens when there is no such tournament.
+  Future<void> addTournamentGroups({
+    required int careerId,
+    required CompetitionKind kind,
+    required FinalsDraw draw,
+    required List<DateTime> matchdayDates,
+    Confederation? confederation,
+    int? edition,
+    String round = 'GROUP',
+  });
+
   /// Group tables for the current cycle's tournament of [kind], ordered by
   /// group name (empty if it has no group stage).
   ///

@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "Психологическа игра",
   "rivalryGestureDonePraise": "Похвалихте публично {manager}.",
   "rivalryGestureDoneMindGames": "Играхте психологическа игра с {manager}.",
-  "rivalryLastWord": "Последната му дума"
+  "rivalryLastWord": "Последната му дума",
+  "compPanArabCup": "Панарабска купа",
+  "matchTinyPanArab": "Панараб.",
+  "tourZoneArabWorld": "АРАБСКИЯТ СВЯТ",
+  "newsRegionalTieTitle": "{cup}: квалификационен мач",
+  "newsRegionalTieBody": "Квалификационните мачове за {cup} са изтеглени. Победете {rival} в началото на декември и сте в груповата фаза."
 }

@@ -23033,4 +23033,23 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get rivalryLastWord => '그의 마지막 한마디';
+
+  @override
+  String get compPanArabCup => '범아랍컵';
+
+  @override
+  String get matchTinyPanArab => '범아랍';
+
+  @override
+  String get tourZoneArabWorld => '아랍 세계';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: 예선 단판 승부';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return '$cup 예선 대진이 정해졌습니다. 12월 초 $rival을(를) 꺾으면 조별리그에 진출합니다.';
+  }
 }

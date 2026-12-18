@@ -23692,4 +23692,23 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get rivalryLastWord => 'Kata terakhirnya';
+
+  @override
+  String get compPanArabCup => 'Piala Pan-Arab';
+
+  @override
+  String get matchTinyPanArab => 'Pan-Arab';
+
+  @override
+  String get tourZoneArabWorld => 'DUNIA ARAB';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: laga kualifikasi';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Undian laga kualifikasi $cup sudah dilakukan. Kalahkan $rival awal Desember dan kamu lolos ke fase grup.';
+  }
 }

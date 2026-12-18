@@ -23917,4 +23917,23 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get rivalryLastWord => 'Su última palabra';
+
+  @override
+  String get compPanArabCup => 'Copa Panárabe';
+
+  @override
+  String get matchTinyPanArab => 'Panárabe';
+
+  @override
+  String get tourZoneArabWorld => 'MUNDO ÁRABE';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: una eliminatoria previa';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Ya se han sorteado las eliminatorias previas de la $cup. Gana a $rival a principios de diciembre y estarás en la fase de grupos.';
+  }
 }

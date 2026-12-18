@@ -36847,5 +36847,38 @@
   "rivalryLastWord": "His last word",
   "@rivalryLastWord": {
     "description": "Match preview: caption above the opposing manager's latest reaction to the player's press words."
+  },
+  "compPanArabCup": "Pan-Arab Cup",
+  "@compPanArabCup": {
+    "description": "Competition name: the regional cup of the Arab nations of Asia and Africa, an invented name (never the real tournament's)."
+  },
+  "matchTinyPanArab": "Pan-Arab",
+  "@matchTinyPanArab": {
+    "description": "Very short tag for the Pan-Arab Cup on small fixture tiles."
+  },
+  "tourZoneArabWorld": "ARAB WORLD",
+  "@tourZoneArabWorld": {
+    "description": "Tournaments screen: the zone line of the Pan-Arab Cup's tile (the Arab nations of Asia and Africa)."
+  },
+  "newsRegionalTieTitle": "{cup}: a qualifying tie",
+  "@newsRegionalTieTitle": {
+    "description": "Inbox title: the manager's nation must play a one-off qualifying tie to reach the regional cup's group stage.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
+  "newsRegionalTieBody": "The {cup} qualifying ties are drawn. Beat {rival} in early December and you are in the group stage.",
+  "@newsRegionalTieBody": {
+    "description": "Inbox body: the regional cup's qualifying ties are drawn; rival is the nation the manager's side meets, early December, for a place in the group stage.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "rival": {
+        "type": "String"
+      }
+    }
   }
 }

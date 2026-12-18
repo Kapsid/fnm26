@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "心理战",
   "rivalryGestureDonePraise": "你公开称赞了{manager}。",
   "rivalryGestureDoneMindGames": "你对{manager}打了心理战。",
-  "rivalryLastWord": "他的最新表态"
+  "rivalryLastWord": "他的最新表态",
+  "compPanArabCup": "泛阿拉伯杯",
+  "matchTinyPanArab": "泛阿拉伯",
+  "tourZoneArabWorld": "阿拉伯世界",
+  "newsRegionalTieTitle": "{cup}：资格赛",
+  "newsRegionalTieBody": "{cup}资格赛抽签已完成。12月初击败{rival}，即可进入小组赛。"
 }

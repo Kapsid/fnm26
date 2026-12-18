@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "Chiến tranh tâm lý",
   "rivalryGestureDonePraise": "Ông đã khen {manager} công khai.",
   "rivalryGestureDoneMindGames": "Ông đã chơi chiến tranh tâm lý với {manager}.",
-  "rivalryLastWord": "Lời cuối của ông ấy"
+  "rivalryLastWord": "Lời cuối của ông ấy",
+  "compPanArabCup": "Cúp Liên Ả Rập",
+  "matchTinyPanArab": "Ả Rập",
+  "tourZoneArabWorld": "THẾ GIỚI Ả RẬP",
+  "newsRegionalTieTitle": "{cup}: trận vòng loại",
+  "newsRegionalTieBody": "Đã bốc thăm các trận vòng loại {cup}. Thắng {rival} vào đầu tháng 12 là bạn vào vòng bảng."
 }

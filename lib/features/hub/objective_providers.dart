@@ -642,12 +642,9 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
   // A lighter brief, for the sides that contest one (see [RegionalCups]): the
   // cycle's first edition still to be played, or the one under way. Only
   // the field's best four are set a target; the rest are judged on results.
-  final regional = me == null
-      ? null
-      : RegionalCups.all
-            .where((c) => c.memberCodes.contains(me.code))
-            .firstOrNull;
-  if (regional != null) {
+  // A side in two (a Gulf side plays the Pan-Arab Cup too) has a brief
+  // for each.
+  for (final regional in RegionalCups.ofNation(me?.code)) {
     out.addAll(
       await _regionalBriefs(
         comp: comp,
@@ -955,11 +952,13 @@ cycleObjectivesProvider = FutureProvider.autoDispose
       final career = await ref.watch(careerRepositoryProvider).byId(careerId);
       // A regional cup plays more than one edition a cycle: each brief is
       // named with its year.
-      final regionalYears = <TournamentTier, int?>{
+      // Keyed by tier and cup: a Gulf side's first Gulf Cup and its
+      // Pan-Arab Cup share a tier.
+      final regionalYears = <(TournamentTier, String), int?>{
         if (career != null)
           for (final o in outcomes)
             if (regionalTiers.contains(o.tier))
-              o.tier: await regionalBriefYear(
+              (o.tier, o.competition): await regionalBriefYear(
                 ref.watch(competitionRepositoryProvider),
                 career,
                 o.competition,
@@ -988,11 +987,12 @@ cycleObjectivesProvider = FutureProvider.autoDispose
               // A biennial championship's second edition of the cycle.
               final name when o.tier == TournamentTier.continentalSecond =>
                 l.objectiveSecondEdition(competitionLabel(l, name)),
-              final name when regionalYears[o.tier] != null => competitionLabel(
-                l,
-                name,
-                year: regionalYears[o.tier],
-              ),
+              final name when regionalYears[(o.tier, o.competition)] != null =>
+                competitionLabel(
+                  l,
+                  name,
+                  year: regionalYears[(o.tier, o.competition)],
+                ),
               final name => competitionLabel(l, name),
             },
             label: _labelFor(

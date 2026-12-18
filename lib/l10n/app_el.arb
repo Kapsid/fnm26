@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "Ψυχολογικός πόλεμος",
   "rivalryGestureDonePraise": "Επαινέσατε δημόσια τον {manager}.",
   "rivalryGestureDoneMindGames": "Παίξατε ψυχολογικό πόλεμο με τον {manager}.",
-  "rivalryLastWord": "Η τελευταία του λέξη"
+  "rivalryLastWord": "Η τελευταία του λέξη",
+  "compPanArabCup": "Παναραβικό Κύπελλο",
+  "matchTinyPanArab": "Παναραβ.",
+  "tourZoneArabWorld": "ΑΡΑΒΙΚΟΣ ΚΟΣΜΟΣ",
+  "newsRegionalTieTitle": "{cup}: προκριματικός αγώνας",
+  "newsRegionalTieBody": "Κληρώθηκαν οι προκριματικοί αγώνες του {cup}. Νικήστε την ομάδα {rival} στις αρχές Δεκεμβρίου και περνάτε στους ομίλους."
 }

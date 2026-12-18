@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "Mind games",
   "rivalryGestureDonePraise": "Pinuri ninyo si {manager} sa publiko.",
   "rivalryGestureDoneMindGames": "Nakipag-mind games kayo kay {manager}.",
-  "rivalryLastWord": "Ang huling salita niya"
+  "rivalryLastWord": "Ang huling salita niya",
+  "compPanArabCup": "Pan-Arab Cup",
+  "matchTinyPanArab": "Pan-Arab",
+  "tourZoneArabWorld": "MUNDONG ARABE",
+  "newsRegionalTieTitle": "{cup}: isang qualifying tie",
+  "newsRegionalTieBody": "Nabunot na ang mga qualifying tie ng {cup}. Talunin ang {rival} sa unang bahagi ng Disyembre at nasa group stage ka na."
 }

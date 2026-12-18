@@ -23831,4 +23831,23 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get rivalryLastWord => 'Ang huling salita niya';
+
+  @override
+  String get compPanArabCup => 'Pan-Arab Cup';
+
+  @override
+  String get matchTinyPanArab => 'Pan-Arab';
+
+  @override
+  String get tourZoneArabWorld => 'MUNDONG ARABE';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: isang qualifying tie';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Nabunot na ang mga qualifying tie ng $cup. Talunin ang $rival sa unang bahagi ng Disyembre at nasa group stage ka na.';
+  }
 }

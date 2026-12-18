@@ -23767,4 +23767,23 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get rivalryLastWord => 'Kata terakhirnya';
+
+  @override
+  String get compPanArabCup => 'Piala Pan-Arab';
+
+  @override
+  String get matchTinyPanArab => 'Pan-Arab';
+
+  @override
+  String get tourZoneArabWorld => 'DUNIA ARAB';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: perlawanan kelayakan';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Cabutan perlawanan kelayakan $cup telah dibuat. Tewaskan $rival pada awal Disember dan anda layak ke peringkat kumpulan.';
+  }
 }

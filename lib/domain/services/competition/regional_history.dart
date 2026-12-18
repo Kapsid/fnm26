@@ -9,7 +9,8 @@ import 'package:fnm/domain/services/competition/real_history.dart';
 /// The real regional cups' past editions, mapped onto the game's names
 /// (country-level facts only), so a regional cup has a roll of honour from
 /// the first day: every Gulf Cup from 1970, every Southeast Asian
-/// Championship from 1996 and every Southern African Cup from 1997.
+/// Championship from 1996, every Southern African Cup from 1997 and every
+/// Pan-Arab Cup from 1963.
 ///
 /// As in [RealHistory], the champion leads the scoreline and an edition won
 /// on penalties is level. A two-legged final carries its aggregate. The
@@ -450,6 +451,120 @@ abstract final class RegionalHistory {
       finalHome: 4, // aggregate over two legs
       finalAway: 2,
     ),
+    // --- Pan-Arab Cup (the real cup of the Arab nations of Asia and Africa,
+    // filed from its first edition in 1963; played irregularly until the
+    // modern editions of 2021 and 2025, every four years since). Scores the
+    // record does not settle are left out.
+    (
+      year: 1963,
+      competition: 'Pan-Arab Cup',
+      hosts: ['Lebanon'],
+      champion: 'Tunisia',
+      runnerUp: 'Syria',
+      third: null,
+      finalHome: null, // a round-robin, no final
+      finalAway: null,
+    ),
+    (
+      year: 1964,
+      competition: 'Pan-Arab Cup',
+      hosts: ['Kuwait'],
+      champion: 'Iraq',
+      runnerUp: 'Lebanon',
+      third: null,
+      finalHome: null, // a round-robin, no final
+      finalAway: null,
+    ),
+    (
+      year: 1966,
+      competition: 'Pan-Arab Cup',
+      hosts: ['Iraq'],
+      champion: 'Iraq',
+      runnerUp: 'Syria',
+      third: null,
+      finalHome: 2,
+      finalAway: 1,
+    ),
+    (
+      year: 1985,
+      competition: 'Pan-Arab Cup',
+      hosts: ['Saudi Arabia'],
+      champion: 'Iraq',
+      runnerUp: 'Bahrain',
+      third: null,
+      finalHome: null, // score not filed
+      finalAway: null,
+    ),
+    (
+      year: 1988,
+      competition: 'Pan-Arab Cup',
+      hosts: ['Jordan'],
+      champion: 'Iraq',
+      runnerUp: 'Syria',
+      third: null,
+      finalHome: 1, // won on penalties
+      finalAway: 1,
+    ),
+    (
+      year: 1992,
+      competition: 'Pan-Arab Cup',
+      hosts: ['Syria'],
+      champion: 'Egypt',
+      runnerUp: 'Saudi Arabia',
+      third: null,
+      finalHome: 3,
+      finalAway: 2,
+    ),
+    (
+      year: 1998,
+      competition: 'Pan-Arab Cup',
+      hosts: ['Qatar'],
+      champion: 'Saudi Arabia',
+      runnerUp: 'Qatar',
+      third: null,
+      finalHome: 3,
+      finalAway: 1,
+    ),
+    (
+      year: 2002,
+      competition: 'Pan-Arab Cup',
+      hosts: ['Kuwait'],
+      champion: 'Saudi Arabia',
+      runnerUp: 'Bahrain',
+      third: null,
+      finalHome: 1,
+      finalAway: 0,
+    ),
+    (
+      year: 2012,
+      competition: 'Pan-Arab Cup',
+      hosts: ['Saudi Arabia'],
+      champion: 'Morocco',
+      runnerUp: 'Libya',
+      third: null,
+      finalHome: 1, // won on penalties
+      finalAway: 1,
+    ),
+    (
+      year: 2021,
+      competition: 'Pan-Arab Cup',
+      hosts: ['Qatar'],
+      champion: 'Algeria',
+      runnerUp: 'Tunisia',
+      third: 'Qatar',
+      finalHome: 2, // after extra time
+      finalAway: 0,
+    ),
+    (
+      year: 2025,
+      competition: 'Pan-Arab Cup',
+      hosts: ['Qatar'],
+      champion: 'Morocco',
+      runnerUp: 'Jordan',
+      third: null,
+      finalHome: 3, // after extra time
+      finalAway: 2,
+    ),
     // --- Southern African Cup (the real regional cup of Southern Africa,
     // filed from 1997; 2010-2012, 2014 and 2020 were not played).
     (
@@ -716,6 +831,7 @@ abstract final class RegionalHistory {
     'Southeast Asian Championship|2022': ('Indonesia', 'Malaysia'),
     'Southeast Asian Championship|2024': ('Philippines', 'Singapore'),
     'Southeast Asian Championship|2026': ('Malaysia', 'Singapore'),
+    'Pan-Arab Cup|2025': ('United Arab Emirates', 'Saudi Arabia'),
     'Southern African Cup|1999': ('Eswatini', 'Zambia'),
     'Southern African Cup|2000': ('South Africa', 'Angola'),
     'Southern African Cup|2001': ('Malawi', 'Zambia'),

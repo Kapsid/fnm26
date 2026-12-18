@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "Guerre psychologique",
   "rivalryGestureDonePraise": "Vous avez salué {manager} en public.",
   "rivalryGestureDoneMindGames": "Vous avez joué la guerre psychologique avec {manager}.",
-  "rivalryLastWord": "Son dernier mot"
+  "rivalryLastWord": "Son dernier mot",
+  "compPanArabCup": "Coupe panarabe",
+  "matchTinyPanArab": "Panarabe",
+  "tourZoneArabWorld": "MONDE ARABE",
+  "newsRegionalTieTitle": "{cup} : un barrage de qualification",
+  "newsRegionalTieBody": "Les barrages de qualification de la compétition {cup} sont tirés. Battez {rival} début décembre et vous serez en phase de groupes."
 }

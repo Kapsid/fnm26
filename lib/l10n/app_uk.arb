@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "Психологічна гра",
   "rivalryGestureDonePraise": "Ви публічно похвалили: {manager}.",
   "rivalryGestureDoneMindGames": "Ви затіяли психологічну гру: {manager}.",
-  "rivalryLastWord": "Його останнє слово"
+  "rivalryLastWord": "Його останнє слово",
+  "compPanArabCup": "Панарабський кубок",
+  "matchTinyPanArab": "Панараб.",
+  "tourZoneArabWorld": "АРАБСЬКИЙ СВІТ",
+  "newsRegionalTieTitle": "{cup}: кваліфікаційний матч",
+  "newsRegionalTieBody": "Кваліфікаційні матчі турніру {cup} розіграно. Обіграйте {rival} на початку грудня, і ви в груповому етапі."
 }

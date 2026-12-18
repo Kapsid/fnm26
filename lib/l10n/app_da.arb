@@ -6009,5 +6009,10 @@
   "rivalryGestureMindGames": "Psykologisk spil",
   "rivalryGestureDonePraise": "Du roste {manager} offentligt.",
   "rivalryGestureDoneMindGames": "Du spillede psykologisk spil med {manager}.",
-  "rivalryLastWord": "Hans sidste ord"
+  "rivalryLastWord": "Hans sidste ord",
+  "compPanArabCup": "Den panarabiske pokal",
+  "matchTinyPanArab": "Panarab.",
+  "tourZoneArabWorld": "DEN ARABISKE VERDEN",
+  "newsRegionalTieTitle": "{cup}: en kvalifikationskamp",
+  "newsRegionalTieBody": "Kvalifikationskampene til {cup} er trukket. Slå {rival} i starten af december, så er I med i gruppespillet."
 }

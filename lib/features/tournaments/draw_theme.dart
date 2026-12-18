@@ -66,7 +66,8 @@ class DrawTheme {
 
   /// A regional cup's draw ([index] into `RegionalCups.all`): the Gulf
   /// Cup's desert, the Southeast Asian Championship's light green, the
-  /// Southern African Cup's jacaranda.
+  /// Southern African Cup's jacaranda, the Pan-Arab Cup's sand on green
+  /// (over the Gulf's dune lines).
   factory DrawTheme.regional(
     int index, {
     required String title,
@@ -75,14 +76,16 @@ class DrawTheme {
     final kind = switch (index) {
       0 => ScoreBugThemeKind.gulfCup,
       1 => ScoreBugThemeKind.southeastAsia,
-      _ => ScoreBugThemeKind.southernAfrica,
+      2 => ScoreBugThemeKind.southernAfrica,
+      _ => ScoreBugThemeKind.panArab,
     };
     return DrawTheme(
       accent: muted(ScoreBugTheme.all[kind]!.accent),
       motif: switch (index) {
         0 => DrawMotif.dunes,
         1 => DrawMotif.ripples,
-        _ => DrawMotif.contours,
+        2 => DrawMotif.contours,
+        _ => DrawMotif.dunes,
       },
       title: title,
       subtitle: subtitle,

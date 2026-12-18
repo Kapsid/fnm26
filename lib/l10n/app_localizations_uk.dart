@@ -24132,4 +24132,23 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get rivalryLastWord => 'Його останнє слово';
+
+  @override
+  String get compPanArabCup => 'Панарабський кубок';
+
+  @override
+  String get matchTinyPanArab => 'Панараб.';
+
+  @override
+  String get tourZoneArabWorld => 'АРАБСЬКИЙ СВІТ';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: кваліфікаційний матч';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Кваліфікаційні матчі турніру $cup розіграно. Обіграйте $rival на початку грудня, і ви в груповому етапі.';
+  }
 }

@@ -22969,4 +22969,23 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get rivalryLastWord => '彼の最新の発言';
+
+  @override
+  String get compPanArabCup => '汎アラブ杯';
+
+  @override
+  String get matchTinyPanArab => '汎アラブ';
+
+  @override
+  String get tourZoneArabWorld => 'アラブ世界';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup：予選の一戦';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return '$cupの予選の組み合わせが決まりました。12月初めに$rivalに勝てばグループステージ進出です。';
+  }
 }

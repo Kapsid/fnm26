@@ -1765,6 +1765,47 @@ class DriftCompetitionRepository implements CompetitionRepository {
               edition: Value(edition),
             ),
           );
+      await _insertGroups(careerId, compId, draw, dateOf, round);
+    });
+  }
+
+  @override
+  Future<void> addTournamentGroups({
+    required int careerId,
+    required CompetitionKind kind,
+    required FinalsDraw draw,
+    required List<DateTime> matchdayDates,
+    Confederation? confederation,
+    int? edition,
+    String round = 'GROUP',
+  }) async {
+    final comp = await _tournamentComp(
+      careerId,
+      kind,
+      confederation: confederation,
+      edition: edition,
+    );
+    if (comp == null) return;
+    await _db.transaction(
+      () => _insertGroups(
+        careerId,
+        comp.id,
+        draw,
+        (_, md) => matchdayDates[(md - 1).clamp(0, matchdayDates.length - 1)],
+        round,
+      ),
+    );
+  }
+
+  /// [draw]'s groups, their members and games, into competition [compId].
+  Future<void> _insertGroups(
+    int careerId,
+    int compId,
+    FinalsDraw draw,
+    DateTime Function(int groupIndex, int matchday) dateOf,
+    String round,
+  ) async {
+    {
       for (final (gi, group) in draw.groups.indexed) {
         final groupId = await _db
             .into(_db.qualifyingGroups)
@@ -1798,7 +1839,7 @@ class DriftCompetitionRepository implements CompetitionRepository {
             ]);
         });
       }
-    });
+    }
   }
 
   @override

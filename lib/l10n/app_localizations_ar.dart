@@ -24113,4 +24113,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rivalryLastWord => 'كلمته الأخيرة';
+
+  @override
+  String get compPanArabCup => 'الكأس العربية الشاملة';
+
+  @override
+  String get matchTinyPanArab => 'العربية';
+
+  @override
+  String get tourZoneArabWorld => 'العالم العربي';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: مباراة تأهيلية';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'أُجريت قرعة المباريات التأهيلية في $cup. تغلّب على $rival في أوائل ديسمبر لتبلغ دور المجموعات.';
+  }
 }

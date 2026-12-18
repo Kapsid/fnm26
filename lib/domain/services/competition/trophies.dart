@@ -25,9 +25,22 @@ abstract final class Trophies {
   /// The Southern African Cup's: placeholder art, the African cup in copper.
   static const southernAfrica = '$_base/southernafrica.png';
 
+  /// The Pan-Arab Cup's: placeholder art, the Gulf's cup in a green.
+  static const panArab = '$_base/panarab.png';
+
   /// A regional cup's trophy key, by its index in [RegionalCups.all].
-  static const _regionalKeys = ['gulfcup', 'southeastasia', 'southernafrica'];
-  static const _regionalAssets = [gulfCup, southeastAsia, southernAfrica];
+  static const _regionalKeys = [
+    'gulfcup',
+    'southeastasia',
+    'southernafrica',
+    'panarab',
+  ];
+  static const _regionalAssets = [
+    gulfCup,
+    southeastAsia,
+    southernAfrica,
+    panArab,
+  ];
 
   /// A confederation's continental-championship trophy.
   static String forConfederation(Confederation c) => switch (c) {
