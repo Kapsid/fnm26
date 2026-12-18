@@ -19,6 +19,11 @@
 - **Rivalita manažerů:** vztah −100 až +100 (Rival, Negativní, Neutrální, Pozitivní, Přítel); časté souboje dělají rivaly; na tiskovkách občas otázka na soupeřova manažera se třemi tóny odpovědi a jeho reakcí; „Pochválit" a „Psychologická hra" v preview zápasu; ukazatel vztahu a klíčové momenty na stránce manažera.
 - **Naturalizace kdykoliv:** řádek „Naturalizační skaut · sledovaní" ve Svazu a v budově; sledované hráče lze oslovit nebo odebrat i mezi reporty.
 - **„Uspořádat znovu"** u dohraného jednorázového přátelského turnaje.
+- **Kampaň Sibiř (The Long Road):** obří region sužovaný cestováním (únava a náklady podle vzdálenosti, volba blízkého nebo velkého vzdáleného stadionu, zimní domácí výhoda), asijská konfederace, start na 150. místě, 30 cyklů, tři hvězdy (postup ze skupiny asijského šampionátu, MS, postup ze skupiny MS).
+- **Manažer na detailu země** (záložka Přehled, prokliknutelný, se štítkem vztahu).
+- **Los finálních turnajů** ve stříbrno-černém stylu s reálnějšími míčky.
+- **Historie pohárů doplněná** (africký a asijský šampionát od 50. let, severoamerický od 1963, Oceánie, severoamerický Pohár národů); staré savy ji dostanou při dalším postupu.
+- **Mládež už nehraje stejného soupeře jako A-tým** ve zprávách akademie.
 - **Supporter balíčky** zpět (stříbrný vzhled, 5 balíčků po 0,99).
 
 ## Před vydáním
