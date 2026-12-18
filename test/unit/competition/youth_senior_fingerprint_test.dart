@@ -134,9 +134,11 @@ import '../../helpers/test_database.dart';
 /// the boundary moves and play-offs, and every result after them, move.
 // Re-pinned 2026-12-18: card bans are served in the competition they
 // were earned in (a background XI can now field a man banned elsewhere),
-// and the Pan-Arab Cup is played in the December before the finals.
+// and the Pan-Arab Cup is played in the December before the finals; the
+// completed real history (older continental editions) moves the world's
+// pedigree and with it the draws.
 /// Before it, both were 104887_564d266db33a970.
-const String kSeniorCycleFingerprint = '106066_3468d2172339ef9b';
+const String kSeniorCycleFingerprint = '106131_6174ecaff3cb8c25';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -152,7 +154,7 @@ const String kSeniorCycleFingerprint = '106066_3468d2172339ef9b';
 /// man and below, who start no senior match and sit on no senior bench
 /// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '106066_3468d2172339ef9b';
+    '106131_6174ecaff3cb8c25';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each
