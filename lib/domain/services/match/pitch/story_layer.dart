@@ -2769,6 +2769,17 @@ class _Builder {
     );
     final limit = handover && !handoverDue ? latest : stop - 0.05;
     if (t + plan.$2 > limit) {
+      // No time for the pass he wants: a short one to a man nearby that
+      // does arrive in time, rather than standing on the ball to the
+      // moment (2D, 2026-12: a scorer stood 1.85 s on it before his
+      // goal's window, the pass he looked for a beat too long each time).
+      if (!intercept && !handover) {
+        final short = _shortPass(t, a, limit);
+        if (short != null) {
+          _startFlight(t, a, short, intercept: false);
+          return;
+        }
+      }
       nextAction = handover && !handoverDue
           ? math.min(t + 0.25, latest)
           : t + 0.25;
@@ -2776,6 +2787,24 @@ class _Builder {
     }
     if (howler) StoryLayer.debugOnKeeperError?.call(t);
     _startFlight(t, a, target, intercept: intercept, quick: intercept && quick);
+  }
+
+  /// The nearest team-mate of [a]'s, 6 to 18 m off, a pass to whom
+  /// arrives by [limit]; null when none does.
+  _Agent? _shortPass(double t, _Agent a, double limit) {
+    _Agent? best;
+    var bestD = double.infinity;
+    for (final m in agents) {
+      if (m == a || !m.present || m.side != a.side) continue;
+      if (m.walkStart != null || m.slot == sides[m.side].gkSlot) continue;
+      if (_departsWithin(m, t, 6)) continue;
+      final d = m.pos.distanceTo(a.pos);
+      if (d < 6 || d > 18 || d >= bestD) continue;
+      if (t + _planFlight(t, a, m, intercept: false).$2 > limit) continue;
+      best = m;
+      bestD = d;
+    }
+    return best;
   }
 
   /// Whether the next staged window after [t] opens with a shot in open
