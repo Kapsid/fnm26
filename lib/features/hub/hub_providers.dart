@@ -2402,11 +2402,24 @@ class SeasonService implements LiveMatchSeason {
     for (final n in members) {
       for (final f in all) {
         if (f.homeNationId != n && f.awayNationId != n) continue;
-        if (inGroup(f) && f.hasResult && f.date.isBefore(day)) byId[f.id] = f;
+        // Every result the group's table holds but the day's own (those
+        // come in live, from [sameDayResults]): by DAY, not by order, so a
+        // result stored for a fixture dated after ours (a group of five's
+        // bye moves a side's games around the window; a rescheduled game)
+        // is still in the table the hub shows, as here.
+        if (inGroup(f) &&
+            f.hasResult &&
+            f.id != ours.id &&
+            !_sameDay(f.date, day)) {
+          byId[f.id] = f;
+        }
       }
     }
     return (members: members.toList()..sort(), before: byId.values.toList());
   }
+
+  static bool _sameDay(DateTime a, DateTime b) =>
+      a.year == b.year && a.month == b.month && a.day == b.day;
 
   /// [ours]'s table in its friendly cup as it stood before its day: the
   /// sides of the table (the whole field) or of its group, and their games

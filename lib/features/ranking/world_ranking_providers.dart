@@ -333,3 +333,23 @@ playerRankProvider = FutureProvider.autoDispose
       if (rank == null) return null;
       return (rank: rank, movement: data.movement[data.playerNationId] ?? 0);
     });
+
+/// [nations] with each side's [Nation.ranking] its place in the career's
+/// world ranking today ([worldRankingProvider]): what a screen inside a
+/// career prints as "#36". [Nation.ranking] alone is the place frozen at the
+/// cycle's start (the seed ranking in a new save). A side the ranking does
+/// not list keeps its own.
+Map<int, Nation> withLiveRanking(
+  Map<int, Nation> nations,
+  Map<int, int>? position,
+) => position == null || position.isEmpty
+    ? nations
+    : {
+        for (final e in nations.entries)
+          e.key: switch (position[e.key]) {
+            final int p when p != e.value.ranking => e.value.copyWith(
+              ranking: p,
+            ),
+            _ => e.value,
+          },
+      };
