@@ -157,7 +157,7 @@ void main() {
   );
 
   test(
-    'rollover repairs a stored CONCACAF League C the calendar never played',
+    'rollover reshapes an old North American ladder into three leagues',
     () async {
       final s = await setUp();
       final careers = s.container.read(careerRepositoryProvider);
@@ -184,9 +184,14 @@ void main() {
           confederation: Confederation.northAmerica,
           confederationOf: (id) => confOf[id],
         ),
-        1,
+        2,
       );
-      expect([for (final n in na) after[n.id]].where((t) => t == 1).length, 19);
+      // 16 / 12 / 7 since 1.2.2: an old ladder (with its stray League C of
+      // three) is re-dealt at the rollover.
+      final per = [for (final n in na) after[n.id]];
+      expect(per.where((t) => t == 0).length, 16);
+      expect(per.where((t) => t == 1).length, 12);
+      expect(per.where((t) => t == 2).length, 7);
     },
     timeout: const Timeout(Duration(minutes: 8)),
   );
