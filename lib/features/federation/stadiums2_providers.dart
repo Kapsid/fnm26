@@ -321,7 +321,22 @@ class _HomeContext {
     conditionTotal: g.condition.total,
     bigMatch: _bigMatch,
     nationalSeats: _national.seats,
+    round: fixture.round,
+    bestFill: _bestFill,
   );
+
+  /// The best expected fill of any sound ground of the estate for this
+  /// match: the board's half-empty bar is relative to it
+  /// ([VenueVerdict.riskOf]), so the best a small nation has is no risk.
+  late final double? _bestFill = () {
+    double? best;
+    for (final g in estate) {
+      if (g.condition.total < VenueVerdict.riskCondition) continue;
+      final fill = _demandOf(g).fill;
+      if (best == null || fill > best) best = fill;
+    }
+    return best;
+  }();
 
   DemandBreakdown _demandOf(Ground2 g) => StadiumDemand.of(
     DemandInputs(
@@ -370,6 +385,8 @@ class _HomeContext {
         conditionTotal: g.condition.total,
         bigMatch: bigMatch,
         nationalSeats: national.seats,
+        round: fixture.round,
+        bestFill: _bestFill,
       ),
       risk: _riskOf(g, demand),
       atmosphereLevel: MatchAtmosphere.base(

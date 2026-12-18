@@ -275,36 +275,28 @@ Future<bool?> showFriendlyTournamentSheet(
     windows: windows,
     series: series,
   );
-  if (TabletShellScope.isActive(context)) {
-    return showDialog<bool>(
-      context: context,
-      builder: (context) => Dialog(
-        backgroundColor: AppColors.surfaceContainerLow,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 560, maxHeight: 720),
-          child: sheet,
-        ),
-      ),
-    );
-  }
-  return showModalBottomSheet<bool>(
+  // A sheet on a phone, a dialog on a tablet ([showAdaptiveSheet], which
+  // also keeps the phone sheet above the system navigation bar).
+  final dialog = sheetIsDialog(context);
+  return showAdaptiveSheet<bool>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: AppColors.surfaceContainerLow,
-    builder: (context) => Padding(
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).viewInsets.bottom,
-      ),
-      // Above the system navigation bar, which Android draws over the
-      // sheet's foot; with the keyboard up the inset above lifts it instead.
-      child: SheetBottomSafeArea(
-        child: SizedBox(
-          height: MediaQuery.of(context).size.height * 0.9,
-          child: sheet,
-        ),
-      ),
-    ),
+    builder: (context) => dialog
+        ? ConstrainedBox(
+            constraints: const BoxConstraints(maxHeight: 720),
+            child: sheet,
+          )
+        : Padding(
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+            ),
+            child: SizedBox(
+              height: MediaQuery.of(context).size.height * 0.9,
+              child: sheet,
+            ),
+          ),
   );
 }
 

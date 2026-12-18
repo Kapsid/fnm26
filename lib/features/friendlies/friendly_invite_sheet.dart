@@ -46,36 +46,28 @@ Future<int?> showFriendlyInviteSearch(
     taken: taken,
     showVenue: showVenue,
   );
-  if (TabletShellScope.isActive(context)) {
-    return showDialog<int>(
-      context: context,
-      builder: (context) => Dialog(
-        backgroundColor: AppColors.surfaceContainerLow,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 520, maxHeight: 640),
-          child: search,
-        ),
-      ),
-    );
-  }
-  return showModalBottomSheet<int>(
+  // A sheet on a phone, a dialog on a tablet ([showAdaptiveSheet], which
+  // also keeps the phone sheet above the system navigation bar).
+  final dialog = sheetIsDialog(context);
+  return showAdaptiveSheet<int>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: AppColors.surfaceContainerLow,
-    builder: (context) => Padding(
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).viewInsets.bottom,
-      ),
-      // Above the system navigation bar, which Android draws over the
-      // sheet's foot; with the keyboard up the inset above lifts it instead.
-      child: SheetBottomSafeArea(
-        child: SizedBox(
-          height: MediaQuery.of(context).size.height * 0.8,
-          child: search,
-        ),
-      ),
-    ),
+    builder: (context) => dialog
+        ? ConstrainedBox(
+            constraints: const BoxConstraints(maxHeight: 640),
+            child: search,
+          )
+        : Padding(
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+            ),
+            child: SizedBox(
+              height: MediaQuery.of(context).size.height * 0.8,
+              child: search,
+            ),
+          ),
   );
 }
 

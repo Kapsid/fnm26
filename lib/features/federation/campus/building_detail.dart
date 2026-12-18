@@ -19,6 +19,7 @@ import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/federation/investment_editor.dart';
 import 'package:fnm/features/federation/naturalization_scout_screen.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/tablet/adaptive_sheet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -27,7 +28,7 @@ Future<void> showBuildingSheet(
   BuildContext context, {
   required int careerId,
   required Department department,
-}) => showModalBottomSheet<void>(
+}) => showAdaptiveSheet<void>(
   context: context,
   isScrollControlled: true,
   backgroundColor: AppColors.surface,
@@ -41,7 +42,8 @@ Future<void> showBuildingSheet(
         AppSpacing.marginMobile,
         AppSpacing.sm,
         AppSpacing.marginMobile,
-        AppSpacing.marginMobile + MediaQuery.paddingOf(context).bottom,
+        // The helper keeps the sheet above the system navigation bar.
+        AppSpacing.marginMobile,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

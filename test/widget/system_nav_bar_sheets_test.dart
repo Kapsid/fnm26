@@ -208,9 +208,9 @@ void main() {
   testWidgets('every bottom sheet shown directly pads for the bar itself', (
     tester,
   ) async {
-    // showAdaptiveSheet pads every phone sheet. A sheet shown with
-    // showModalBottomSheet directly has to do it itself, so each one is
-    // named here, and a new one fails this until it is looked at.
+    // showAdaptiveSheet pads every phone sheet, and every sheet goes
+    // through it (1.2.2: the campus building and the friendly cup and
+    // invite sheets moved over): the helper is the only direct caller.
     final direct = <String>{
       for (final f in Directory('lib').listSync(recursive: true))
         if (f is File &&
@@ -218,26 +218,10 @@ void main() {
             f.readAsStringSync().contains('showModalBottomSheet<'))
           f.path.replaceAll(r'\', '/'),
     };
-    expect(direct, {
-      // The shared helper itself.
-      'lib/shared/tablet/adaptive_sheet.dart',
-      // Pads its scroll by MediaQuery.paddingOf(context).bottom.
-      'lib/features/federation/campus/building_detail.dart',
-      // SheetBottomSafeArea.
-      'lib/features/friendlies/friendly_tournament_sheet.dart',
-      'lib/features/friendlies/friendly_invite_sheet.dart',
-    });
-    for (final p in [
-      'lib/features/friendlies/friendly_tournament_sheet.dart',
-      'lib/features/friendlies/friendly_invite_sheet.dart',
-    ]) {
-      expect(File(p).readAsStringSync(), contains('SheetBottomSafeArea('));
-    }
+    expect(direct, {'lib/shared/tablet/adaptive_sheet.dart'});
     expect(
-      File(
-        'lib/features/federation/campus/building_detail.dart',
-      ).readAsStringSync(),
-      contains('MediaQuery.paddingOf(context).bottom'),
+      File('lib/shared/tablet/adaptive_sheet.dart').readAsStringSync(),
+      contains('SheetBottomSafeArea(child:'),
     );
   });
 
@@ -277,9 +261,12 @@ void main() {
           matching: find.byType(Scrollable),
         )
         .first;
-    tester.state<ScrollableState>(form).position.jumpTo(
-      tester.state<ScrollableState>(form).position.maxScrollExtent,
-    );
+    tester
+        .state<ScrollableState>(form)
+        .position
+        .jumpTo(
+          tester.state<ScrollableState>(form).position.maxScrollExtent,
+        );
     await tester.pump();
     await _checkEveryBar(
       tester,

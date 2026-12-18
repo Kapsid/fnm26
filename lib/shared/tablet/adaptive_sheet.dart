@@ -46,6 +46,7 @@ Future<T?> showAdaptiveSheet<T>({
   bool enableDrag = true,
   bool? showDragHandle,
   bool useSafeArea = false,
+  ShapeBorder? shape,
 }) {
   if (!sheetIsDialog(context)) {
     return showModalBottomSheet<T>(
@@ -57,6 +58,7 @@ Future<T?> showAdaptiveSheet<T>({
       enableDrag: enableDrag,
       showDragHandle: showDragHandle,
       useSafeArea: useSafeArea,
+      shape: shape,
     );
   }
   return showDialog<T>(
