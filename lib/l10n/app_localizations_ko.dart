@@ -22455,6 +22455,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get natzScoutNoWatch => '관찰 중인 선수가 없습니다.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return '관찰 중: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       '스카우트는 매 주기 2년차에 보고하고, 귀화 사무소 투자가 충분하면 가끔 4년차에도 보고합니다.';
 

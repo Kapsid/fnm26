@@ -23105,6 +23105,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get natzScoutNoWatch => 'İzlenen kimse yok.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'İzlenenler: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'Gözlemci her döngünün 2. yılında, Vatandaşlık Ofisi iyi finanse edilirse ara sıra 4. yılında da yeniden rapor verir.';
 

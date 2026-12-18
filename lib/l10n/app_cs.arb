@@ -5861,6 +5861,7 @@
   "natzScoutWatchList": "Sledovaní",
   "natzScoutNobody": "Tentokrát nikdo nový.",
   "natzScoutNoWatch": "Nikoho nesledujete.",
+  "natzScoutWatchedCount": "Sledovaní: {count}",
   "natzScoutBetween": "Skaut podává zprávu ve 2. roce každého cyklu a občas znovu ve 4. roce, pokud je Oddělení naturalizace dobře financováno.",
   "natzScoutPotential": "Potenciál",
   "natzScoutPeak": "Vrchol",

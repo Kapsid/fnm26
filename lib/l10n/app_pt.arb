@@ -5861,6 +5861,7 @@
   "natzScoutWatchList": "Em observação",
   "natzScoutNobody": "Ninguém novo desta vez.",
   "natzScoutNoWatch": "Ninguém em observação.",
+  "natzScoutWatchedCount": "Em observação: {count}",
   "natzScoutBetween": "O olheiro relata no ano 2 de cada ciclo e, de vez em quando, de novo no ano 4 se o Gabinete de Naturalização estiver bem financiado.",
   "natzScoutPotential": "Potencial",
   "natzScoutPeak": "Auge",

@@ -5861,6 +5861,7 @@
   "natzScoutWatchList": "Dipantau",
   "natzScoutNobody": "Tidak ada yang baru kali ini.",
   "natzScoutNoWatch": "Tidak ada yang dipantau.",
+  "natzScoutWatchedCount": "Dipantau: {count}",
   "natzScoutBetween": "Pemandu bakat melapor di tahun 2 setiap siklus, dan sesekali lagi di tahun 4 jika Kantor Naturalisasi didanai dengan baik.",
   "natzScoutPotential": "Potensi",
   "natzScoutPeak": "Puncak",

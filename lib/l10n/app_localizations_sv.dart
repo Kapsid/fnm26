@@ -23191,6 +23191,11 @@ class AppLocalizationsSv extends AppLocalizations {
   String get natzScoutNoWatch => 'Ingen bevakas.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'Bevakas: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'Scouten rapporterar år 2 i varje cykel och då och då igen år 4 om naturaliseringskontoret är välfinansierat.';
 

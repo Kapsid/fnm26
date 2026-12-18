@@ -5861,6 +5861,7 @@
   "natzScoutWatchList": "Під наглядом",
   "natzScoutNobody": "Цього разу нікого нового.",
   "natzScoutNoWatch": "Під наглядом нікого немає.",
+  "natzScoutWatchedCount": "Під наглядом: {count}",
   "natzScoutBetween": "Скаут звітує в 2-й рік кожного циклу і часом знову в 4-й, якщо відділ натуралізації добре фінансується.",
   "natzScoutPotential": "Потенціал",
   "natzScoutPeak": "Пік",

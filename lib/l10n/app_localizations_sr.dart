@@ -23567,6 +23567,11 @@ class AppLocalizationsSr extends AppLocalizations {
   String get natzScoutNoWatch => 'Нико није на листи праћених.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'Праћени: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'Скаут подноси извештај у 2. години сваког циклуса и повремено поново у 4. години ако је Канцеларија за натурализацију добро финансирана.';
 

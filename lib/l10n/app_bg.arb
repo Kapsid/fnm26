@@ -5861,6 +5861,7 @@
   "natzScoutWatchList": "Наблюдавани",
   "natzScoutNobody": "Този път никой нов.",
   "natzScoutNoWatch": "Няма наблюдавани.",
+  "natzScoutWatchedCount": "Наблюдавани: {count}",
   "natzScoutBetween": "Скаутът докладва през 2-рата година на всеки цикъл и понякога отново през 4-тата, ако отделът по натурализация е добре финансиран.",
   "natzScoutPotential": "Потенциал",
   "natzScoutPeak": "Връх",

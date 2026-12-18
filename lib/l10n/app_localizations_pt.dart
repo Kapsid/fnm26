@@ -23319,6 +23319,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get natzScoutNoWatch => 'Ninguém em observação.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'Em observação: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'O olheiro relata no ano 2 de cada ciclo e, de vez em quando, de novo no ano 4 se o Gabinete de Naturalização estiver bem financiado.';
 

@@ -5861,6 +5861,7 @@
   "natzScoutWatchList": "Binabantayan",
   "natzScoutNobody": "Walang bago ngayon.",
   "natzScoutNoWatch": "Walang binabantayan.",
+  "natzScoutWatchedCount": "Binabantayan: {count}",
   "natzScoutBetween": "Nag-uulat ang scout sa taon 2 ng bawat cycle, at paminsan-minsan muli sa taon 4 kung maayos ang pondo ng Naturalization Office.",
   "natzScoutPotential": "Potensyal",
   "natzScoutPeak": "Rurok",

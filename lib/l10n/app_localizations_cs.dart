@@ -23584,6 +23584,11 @@ class AppLocalizationsCs extends AppLocalizations {
   String get natzScoutNoWatch => 'Nikoho nesledujete.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'Sledovaní: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'Skaut podává zprávu ve 2. roce každého cyklu a občas znovu ve 4. roce, pokud je Oddělení naturalizace dobře financováno.';
 

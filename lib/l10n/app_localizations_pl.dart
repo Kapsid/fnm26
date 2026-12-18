@@ -23411,6 +23411,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String get natzScoutNoWatch => 'Nikogo nie obserwujesz.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'Obserwowani: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'Skaut składa raport w 2. roku każdego cyklu i czasem ponownie w 4. roku, gdy Biuro Naturalizacji jest dobrze finansowane.';
 

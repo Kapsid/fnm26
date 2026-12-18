@@ -23362,6 +23362,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get natzScoutNoWatch => 'Niemand auf der Beobachtungsliste.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'Beobachtet: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'Der Scout berichtet im 2. Jahr jedes Zyklus und hin und wieder erneut im 4. Jahr, wenn das Einbürgerungsbüro gut finanziert ist.';
 

@@ -35857,6 +35857,15 @@
   "@natzScoutNoWatch": {
     "description": "Empty state: nobody on the watch list."
   },
+  "natzScoutWatchedCount": "Watched: {count}",
+  "@natzScoutWatchedCount": {
+    "description": "Naturalisation scout entry row on the federation screen and building sheet: how many players are on the watch list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "natzScoutBetween": "The scout reports in year 2 of each cycle, and now and then again in year 4 when the Naturalisation Office is well funded.",
   "@natzScoutBetween": {
     "description": "Shown when no report is open: when the scout reports (year 2 of each cycle; occasionally year 4 too)."

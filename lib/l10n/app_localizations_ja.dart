@@ -22391,6 +22391,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get natzScoutNoWatch => '注視中の選手はいません。';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return '注視中: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'スカウトは各サイクルの2年目に報告し、帰化オフィスへの投資が十分なら4年目にも報告することがあります。';
 

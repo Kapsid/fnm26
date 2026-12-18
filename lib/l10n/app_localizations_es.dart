@@ -23323,6 +23323,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get natzScoutNoWatch => 'Nadie en seguimiento.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'En seguimiento: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'El ojeador informa el año 2 de cada ciclo, y de vez en cuando de nuevo el año 4 si la Oficina de Nacionalización está bien financiada.';
 

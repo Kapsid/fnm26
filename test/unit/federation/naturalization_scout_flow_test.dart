@@ -5,6 +5,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/data/data_providers.dart';
@@ -20,6 +21,7 @@ import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/naturalization_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart'
     show SeasonRollover, seasonServiceProvider;
+import 'package:fnm/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/test_database.dart';
@@ -188,6 +190,129 @@ void main() {
     expect(
       await comp.messageKeys(career.id),
       contains('natzcapped:${capped.id}'),
+    );
+  });
+
+  test('a watched man approached between reports joins, is kept, or has '
+      'gone; the next report still opens', () async {
+    final careers = c.read(careerRepositoryProvider);
+    final comp = c.read(competitionRepositoryProvider);
+    final l = lookupAppLocalizations(const Locale('en'));
+    final italians = await c
+        .read(playerRepositoryProvider)
+        .byNation(
+          _italy,
+          agingYears: CareerService.agingYears(career),
+          saveSeed: career.rngSeed,
+          careerId: career.id,
+        );
+    final nations = {
+      for (final n
+          in await c
+              .read(nationRepositoryProvider)
+              .forCareer(
+                career.id,
+              ))
+        n.id: n,
+    };
+    final eligible = italians.firstWhere(
+      (p) => p.age < 30,
+      orElse: () => italians.first,
+    );
+    final capped = italians.firstWhere((p) => p.id != eligible.id);
+    for (final p in [eligible, capped]) {
+      await careers.addNaturalizationOffer(
+        careerId: career.id,
+        playerId: p.id,
+        sourceNationId: _italy,
+        cycle: career.cyclePointer,
+        status: NaturalizationScout.statusWatching,
+      );
+    }
+    for (var i = 0; i <= kMaxCapsToSwitch; i++) {
+      await comp.recordAppearances(career.id, _italy, [capped.id]);
+    }
+    // No report open: the screen's read lists both, with nothing scouted.
+    expect(await openNaturalizationReport(comp, careers, career), isNull);
+    final report = (await c.read(
+      naturalizationScoutProvider(career.id).future,
+    ))!;
+    expect(report.openWindow, isNull);
+    expect(report.watching.map((w) => w.player.id).toSet(), {
+      eligible.id,
+      capped.id,
+    });
+    for (final w in report.watching) {
+      expect(w.rejection, lessThanOrEqualTo(0.20));
+    }
+    ScoutCandidate of(int id) =>
+        report.watching.firstWhere((w) => w.player.id == id);
+
+    final gone = await approachScoutCandidate(
+      careers: careers,
+      comp: comp,
+      l: l,
+      career: career,
+      home: nations[_iceland]!,
+      c: of(capped.id),
+    );
+    expect(gone, ApproachResult.ineligible);
+
+    final result = await approachScoutCandidate(
+      careers: careers,
+      comp: comp,
+      l: l,
+      career: career,
+      home: nations[_iceland]!,
+      c: of(eligible.id),
+    );
+    expect(result, isNot(ApproachResult.ineligible));
+    final status = {
+      for (final r in await careers.naturalizationOffers(career.id))
+        r.playerId: r.status,
+    };
+    expect(status[capped.id], NaturalizationScout.statusCapped);
+    final keys = await comp.messageKeys(career.id);
+    expect(keys, contains('natzcapped:${capped.id}'));
+    if (result == ApproachResult.joined) {
+      expect(status[eligible.id], 'accepted');
+      expect(keys, contains('natzdone:${eligible.id}'));
+      final held = await naturalizationsHeldBy(careers, career);
+      expect(held.map((h) => h.playerId), contains(eligible.id));
+    } else {
+      expect(status[eligible.id], NaturalizationScout.statusRefused);
+      expect(keys, contains('natzrefused:${eligible.id}'));
+    }
+    expect(await c.read(naturalizationWatchCountProvider(career.id).future), 0);
+
+    // The next report still opens, with names, and neither man on it again.
+    await invest(40000000);
+    await comp.markDrawWatched(
+      career.id,
+      career.cyclePointer,
+      NaturalizationScout.openedKind(NaturalizationScout.mainWindow),
+    );
+    await c
+        .read(seasonServiceProvider)
+        .openNaturalizationScout(
+          career.id,
+          window: NaturalizationScout.mainWindow,
+        );
+    final after = await careers.naturalizationOffers(career.id);
+    final scouted = after
+        .where((r) => r.status == NaturalizationScout.statusScouted)
+        .map((r) => r.playerId)
+        .toSet();
+    expect(scouted, isNotEmpty);
+    expect(scouted.contains(eligible.id), isFalse);
+    expect(scouted.contains(capped.id), isFalse);
+    expect(
+      await openNaturalizationReport(
+        comp,
+        careers,
+        (await careers.byId(career.id))!,
+      ),
+      NaturalizationScout.mainWindow,
     );
   });
 }

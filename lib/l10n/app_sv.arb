@@ -5861,6 +5861,7 @@
   "natzScoutWatchList": "Bevakas",
   "natzScoutNobody": "Ingen ny den här gången.",
   "natzScoutNoWatch": "Ingen bevakas.",
+  "natzScoutWatchedCount": "Bevakas: {count}",
   "natzScoutBetween": "Scouten rapporterar år 2 i varje cykel och då och då igen år 4 om naturaliseringskontoret är välfinansierat.",
   "natzScoutPotential": "Potential",
   "natzScoutPeak": "Topp",

@@ -5861,6 +5861,7 @@
   "natzScoutWatchList": "Følges",
   "natzScoutNobody": "Ingen nye denne gang.",
   "natzScoutNoWatch": "Ingen følges.",
+  "natzScoutWatchedCount": "Følges: {count}",
   "natzScoutBetween": "Spejderen rapporterer i år 2 af hver cyklus og nu og da igen i år 4, hvis naturaliseringskontoret er godt finansieret.",
   "natzScoutPotential": "Potentiale",
   "natzScoutPeak": "Top",

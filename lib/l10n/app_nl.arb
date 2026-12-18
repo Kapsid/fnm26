@@ -5861,6 +5861,7 @@
   "natzScoutWatchList": "Volglijst",
   "natzScoutNobody": "Deze keer niemand nieuw.",
   "natzScoutNoWatch": "Niemand op de volglijst.",
+  "natzScoutWatchedCount": "Gevolgd: {count}",
   "natzScoutBetween": "De scout rapporteert in jaar 2 van elke cyclus, en af en toe opnieuw in jaar 4 als het Naturalisatiebureau goed gefinancierd is.",
   "natzScoutPotential": "Potentieel",
   "natzScoutPeak": "Piek",

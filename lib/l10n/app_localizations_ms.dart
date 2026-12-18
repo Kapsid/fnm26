@@ -23173,6 +23173,11 @@ class AppLocalizationsMs extends AppLocalizations {
   String get natzScoutNoWatch => 'Tiada yang diperhati.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'Diperhati: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'Peninjau bakat melapor pada tahun 2 setiap kitaran, dan sekali-sekala lagi pada tahun 4 jika Pejabat Naturalisasi dibiayai dengan baik.';
 

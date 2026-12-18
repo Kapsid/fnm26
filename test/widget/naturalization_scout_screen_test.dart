@@ -117,4 +117,123 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
   }
+
+  for (final form in [FormFactor.phone, FormFactor.tablet]) {
+    testWidgets('between reports: the watch list, approach and remove '
+        '($form)', (tester) async {
+      final save = await seedSave(tester, formFactor: form);
+      late List<Player> names;
+      await tester.runAsync(() async {
+        final source = fieldOf(save.nationId, 2)[1];
+        final pool = await save.container
+            .read(playerRepositoryProvider)
+            .byNation(
+              source.id,
+              agingYears: CareerService.agingYears(save.career),
+              saveSeed: save.career.rngSeed,
+              careerId: save.career.id,
+            );
+        names = pool.take(2).toList();
+        final careers = save.container.read(careerRepositoryProvider);
+        for (final p in names) {
+          await careers.addNaturalizationOffer(
+            careerId: save.careerId,
+            playerId: p.id,
+            sourceNationId: source.id,
+            cycle: save.career.cyclePointer,
+            status: NaturalizationScout.statusWatching,
+          );
+        }
+      });
+      // No report open: reached from the federation screen's row.
+      await pumpRoute(
+        tester,
+        save,
+        '${Routes.finances}?careerId=${save.careerId}',
+        size: form == FormFactor.tablet ? kTabletSize : kPhoneSize,
+      );
+      final entry = find.byKey(NaturalizationScoutEntry.rowKey);
+      await tester.scrollUntilVisible(
+        entry,
+        200,
+        scrollable: find
+            .byWidgetPredicate(
+              (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+            )
+            .first,
+      );
+      await settle(tester);
+      expect(
+        find.text(enL.natzScoutWatchedCount(2).toUpperCase()),
+        findsOneWidget,
+      );
+      await tester.tap(entry);
+      await settle(tester);
+      expect(tester.takeException(), isNull);
+      expect(
+        save.container.read(routerProvider).state.uri.path,
+        Routes.naturalizationScout,
+      );
+      if (form == FormFactor.tablet) {
+        expect(
+          find.byKey(NaturalizationScoutScreen.tabletLayoutKey),
+          findsOneWidget,
+        );
+      }
+      expect(
+        find.byKey(NaturalizationScoutScreen.betweenNoteKey),
+        findsOneWidget,
+      );
+      expect(find.text(enL.natzScoutBetween), findsOneWidget);
+      expect(find.text(enL.natzScoutClose), findsNothing);
+      expect(find.text(enL.natzScoutWatchList.toUpperCase()), findsOneWidget);
+
+      final approach = find.byKey(
+        NaturalizationScoutScreen.approachKey(names[0].id),
+      );
+      await tester.ensureVisible(approach);
+      await tester.tap(approach);
+      await settle(tester);
+      expect(find.byKey(NaturalizationScoutScreen.resultOkKey), findsOneWidget);
+      await tester.tap(find.byKey(NaturalizationScoutScreen.resultOkKey));
+      await settle(tester);
+      expect(
+        (await statuses(tester, save))[names[0].id],
+        anyOf('accepted', NaturalizationScout.statusRefused),
+      );
+      late Set<String> keys;
+      await tester.runAsync(() async {
+        keys = await save.container
+            .read(competitionRepositoryProvider)
+            .messageKeys(save.careerId);
+      });
+      expect(
+        keys,
+        anyOf(
+          contains('natzdone:${names[0].id}'),
+          contains('natzrefused:${names[0].id}'),
+        ),
+        reason: 'the inbox hears of it',
+      );
+
+      final remove = find.byKey(
+        NaturalizationScoutScreen.dismissKey(names[1].id),
+      );
+      await tester.ensureVisible(remove);
+      await tester.tap(remove);
+      await settle(tester);
+      expect((await statuses(tester, save))[names[1].id], 'declined');
+      expect(find.text(enL.natzScoutNoWatch), findsOneWidget);
+
+      // Back where he came from: the federation screen.
+      await tester.tap(find.byKey(NaturalizationScoutScreen.closeKey));
+      await settle(tester);
+      expect(tester.takeException(), isNull);
+      expect(
+        save.container.read(routerProvider).state.uri.path,
+        Routes.finances,
+      );
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
 }

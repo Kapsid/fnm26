@@ -17,6 +17,7 @@ import 'package:fnm/features/federation/department_effect.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/federation/investment_editor.dart';
+import 'package:fnm/features/federation/naturalization_scout_screen.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -165,6 +166,11 @@ class BuildingDetail extends ConsumerWidget {
               style: AppTypography.bodyMedium,
             ),
           ],
+        // The Naturalisation Office: its scout and his watch list.
+        if (d == Department.naturalization) ...[
+          const SizedBox(height: AppSpacing.md),
+          NaturalizationScoutEntry(careerId: careerId),
+        ],
         const SizedBox(height: AppSpacing.md),
         // Progress to the next level.
         Row(

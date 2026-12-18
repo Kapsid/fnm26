@@ -23094,6 +23094,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get natzScoutNoWatch => 'नज़र में कोई नहीं।';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'नज़र में: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'स्काउट हर चक्र के दूसरे वर्ष रिपोर्ट देता है, और नागरिकता कार्यालय को अच्छा बजट मिले तो कभी-कभी चौथे वर्ष फिर से।';
 

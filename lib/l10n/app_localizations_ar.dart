@@ -23533,6 +23533,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get natzScoutNoWatch => 'لا أحد في قائمة المتابعة.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'المتابَعون: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'يقدم الكشاف تقريره في السنة الثانية من كل دورة، وأحيانًا مرة أخرى في السنة الرابعة إذا كان مكتب التجنيس ممولًا جيدًا.';
 

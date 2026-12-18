@@ -23644,6 +23644,11 @@ class AppLocalizationsRo extends AppLocalizations {
   String get natzScoutNoWatch => 'Nimeni urmărit.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'Urmăriți: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'Scoutul raportează în anul 2 al fiecărui ciclu și uneori din nou în anul 4 dacă Biroul de naturalizare este bine finanțat.';
 

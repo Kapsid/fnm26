@@ -5861,6 +5861,7 @@
   "natzScoutWatchList": "قائمة المتابعة",
   "natzScoutNobody": "لا أحد جديد هذه المرة.",
   "natzScoutNoWatch": "لا أحد في قائمة المتابعة.",
+  "natzScoutWatchedCount": "المتابَعون: {count}",
   "natzScoutBetween": "يقدم الكشاف تقريره في السنة الثانية من كل دورة، وأحيانًا مرة أخرى في السنة الرابعة إذا كان مكتب التجنيس ممولًا جيدًا.",
   "natzScoutPotential": "الإمكانات",
   "natzScoutPeak": "الذروة",
