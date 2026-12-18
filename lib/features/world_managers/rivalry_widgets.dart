@@ -95,6 +95,7 @@ class RivalryBlock extends ConsumerWidget {
   static const Key meterKey = Key('rivalry.meter');
   static const Key tierKey = Key('rivalry.tier');
   static const Key intensityKey = Key('rivalry.intensity');
+
   /// The [i]th moment's row, newest first.
   static Key momentKey(int i) => ValueKey('rivalry.moment.$i');
 
