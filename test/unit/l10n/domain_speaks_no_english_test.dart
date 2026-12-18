@@ -136,6 +136,11 @@ final RegExp _displayLiteral = RegExp(
 /// Each entry is matched as a PREFIX of the literal, so one line covers a
 /// sentence built by interpolation.
 const Map<String, Set<String>> _allowed = {
+  // The World Championship's CANONICAL stored competition name, used only
+  // as the key a custom world's rename is looked up by (never printed:
+  // the screen prints the world's name or the l10n one).
+  'lib/features/hub/hub_event.dart': {'World Championship'},
+  'lib/features/hub/schedule_widgets.dart': {'World Championship'},
   // A debug toString (test failure output, logs), never on a screen: the
   // slot switches are drawn as position badges through the l10n codes.
   'lib/domain/entities/tactics.dart': {r'SlotSwitches(${toJson()})'},
