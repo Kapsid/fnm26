@@ -23403,4 +23403,279 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'A negyedik helyezettek rangsora';
+
+  @override
+  String get rivalryQOpen1 => 'Még egy, a másik kispadról.';
+
+  @override
+  String get rivalryQOpen2 => 'Mielőtt elmegy.';
+
+  @override
+  String get rivalryQOpen3 => 'Ma reggel az újságok tele vannak ezzel.';
+
+  @override
+  String get rivalryQOpen4 => 'Egy kérdés a másik kispadon ülő emberről.';
+
+  @override
+  String rivalryQSaidNeg1(String manager) {
+    return '$manager szerint a csapatát túlértékelik.';
+  }
+
+  @override
+  String rivalryQSaidNeg2(String manager, String nation) {
+    return '$manager azt állítja, hogy $nation csapatának nincs mitől tartania.';
+  }
+
+  @override
+  String rivalryQSaidNeg3(String manager) {
+    return '$manager unalmasnak nevezte a futballjukat.';
+  }
+
+  @override
+  String rivalryQSaidNeg4(String manager) {
+    return '$manager célzott rá, hogy legutóbb szerencséjük volt.';
+  }
+
+  @override
+  String rivalryQSaidNeg5(String manager, String nation) {
+    return '$manager szerint egyik játékosa sem kerülne be az ő csapatába ($nation).';
+  }
+
+  @override
+  String rivalryQSaidNeg6(String manager) {
+    return '$manager szerint ön jobban beszél, mint ahogy a csapata játszik.';
+  }
+
+  @override
+  String rivalryQSaidPos1(String manager) {
+    return '$manager a futball egyik legélesebb elméjének nevezte önt.';
+  }
+
+  @override
+  String rivalryQSaidPos2(String manager, String nation) {
+    return '$manager szerint $nation hetek óta tanulmányozza a csapatát.';
+  }
+
+  @override
+  String rivalryQSaidPos3(String manager) {
+    return '$manager dicsérte, ahogy a csapata labda nélkül dolgozik.';
+  }
+
+  @override
+  String rivalryQSaidPos4(String manager) {
+    return '$manager kemény, sportszerű meccset vár egy csapat ellen, amelyet csodál.';
+  }
+
+  @override
+  String rivalryQSaidPos5(String manager) {
+    return '$manager elismerte, hogy önök ellen játszana a legkevésbé szívesen.';
+  }
+
+  @override
+  String get rivalryQTail1 => 'Mit válaszol?';
+
+  @override
+  String get rivalryQTail2 => 'Mit gondol erről?';
+
+  @override
+  String get rivalryQTail3 => 'Üzen neki valamit?';
+
+  @override
+  String get rivalryQTail4 => 'Hogyan fogadja ezt?';
+
+  @override
+  String get rivalryAnsRespect => 'Sok sikert neki. Tisztelem a munkáját.';
+
+  @override
+  String get rivalryAnsNeutral1 => 'A beszédet a játékosokra hagyom.';
+
+  @override
+  String get rivalryAnsNeutral2 => 'Mondjon, amit akar. Mi magunkra figyelünk.';
+
+  @override
+  String get rivalryAnsProvoke =>
+      'Majd meglátjuk, a meccs után is ezt mondja-e.';
+
+  @override
+  String rivalryReactRespect1(String manager) {
+    return '$manager viszonozta a bókot.';
+  }
+
+  @override
+  String rivalryReactRespect2(String manager) {
+    return '$manager melegen válaszolt.';
+  }
+
+  @override
+  String rivalryReactRespect3(String manager) {
+    return '$manager elmosolyodott, amikor meghallotta a szavait.';
+  }
+
+  @override
+  String rivalryReactRespect4(String manager) {
+    return '$manager a sajtón keresztül üdvözölte önt.';
+  }
+
+  @override
+  String rivalryReactRespect5(String manager) {
+    return '$manager jól fogadta a szavait.';
+  }
+
+  @override
+  String get rivalryReactRespectTail1 => 'Igazi meccset vár, ahogy azt kell.';
+
+  @override
+  String get rivalryReactRespectTail2 => 'Olyan edzőnek nevezte, akitől tanul.';
+
+  @override
+  String get rivalryReactRespectTail3 =>
+      'Azt mondta, a két kispad kezet fog, bármi történjék.';
+
+  @override
+  String rivalryReactNeutral1(String manager) {
+    return '$manager elhessegette a kérdést.';
+  }
+
+  @override
+  String rivalryReactNeutral2(String manager) {
+    return '$manager röviden válaszolt.';
+  }
+
+  @override
+  String rivalryReactNeutral3(String manager) {
+    return '$manager nem hagyta magát belerángatni.';
+  }
+
+  @override
+  String rivalryReactNeutral4(String manager) {
+    return '$manager keveset mondott önről.';
+  }
+
+  @override
+  String rivalryReactNeutral5(String manager) {
+    return '$manager elengedte a dolgot.';
+  }
+
+  @override
+  String get rivalryReactNeutralTail1 => 'Azt mondta, a meccs majd beszél.';
+
+  @override
+  String get rivalryReactNeutralTail2 =>
+      'Csak a saját játékosairól akar beszélni.';
+
+  @override
+  String get rivalryReactNeutralTail3 =>
+      'Azt mondta, nincs ebben semmi személyes.';
+
+  @override
+  String rivalryReactProvoke1(String manager) {
+    return '$manager azonnal visszavágott.';
+  }
+
+  @override
+  String rivalryReactProvoke2(String manager) {
+    return '$manager nem örült a szavainak.';
+  }
+
+  @override
+  String rivalryReactProvoke3(String manager) {
+    return '$manager a saját sajtótájékoztatóján vágott vissza.';
+  }
+
+  @override
+  String rivalryReactProvoke4(String manager) {
+    return '$manager megsértődött a szavain.';
+  }
+
+  @override
+  String rivalryReactProvoke5(String manager) {
+    return '$manager személyesnek vette a megjegyzéseit.';
+  }
+
+  @override
+  String get rivalryReactProvokeTail1 =>
+      'Azt mondta, inkább a saját csapatával törődjön.';
+
+  @override
+  String get rivalryReactProvokeTail2 =>
+      'Megígérte, hogy a játékosai emlékezni fognak rá.';
+
+  @override
+  String get rivalryReactProvokeTail3 => 'Egy ideges ember beszédének nevezte.';
+
+  @override
+  String get rivalryTitle => 'Viszony';
+
+  @override
+  String get rivalryTierFriend => 'Barát';
+
+  @override
+  String get rivalryTierPositive => 'Pozitív';
+
+  @override
+  String get rivalryTierNeutral => 'Semleges';
+
+  @override
+  String get rivalryTierNegative => 'Negatív';
+
+  @override
+  String get rivalryTierRival => 'Rivális';
+
+  @override
+  String get rivalryIntensity => 'Intenzitás';
+
+  @override
+  String get rivalryMoments => 'Kulcspillanatok';
+
+  @override
+  String get rivalryNoMoments => 'Még nincs semmi önök között.';
+
+  @override
+  String rivalryMomentKnockedHimOut(String nation) {
+    return 'Kiejtette: $nation';
+  }
+
+  @override
+  String rivalryMomentKnockedYouOut(String nation) {
+    return '$nation kiejtette önt';
+  }
+
+  @override
+  String rivalryMomentBigWin(String nation) {
+    return 'Nagy győzelem: $nation';
+  }
+
+  @override
+  String get rivalryMomentPressDig => 'Odaszúrt neki a sajtóban';
+
+  @override
+  String get rivalryMomentPressRespect => 'Megdicsérte a sajtóban';
+
+  @override
+  String get rivalryMomentPressNeutral => 'Semleges maradt a sajtóban';
+
+  @override
+  String get rivalryMomentPraise => 'Nyilvános dicséret a meccs előtt';
+
+  @override
+  String get rivalryMomentMindGames => 'Pszichológiai játszma a meccs előtt';
+
+  @override
+  String get rivalryGesturePraise => 'Dicsérd meg';
+
+  @override
+  String get rivalryGestureMindGames => 'Pszichológiai játszma';
+
+  @override
+  String rivalryGestureDonePraise(String manager) {
+    return 'Nyilvánosan megdicsérte: $manager.';
+  }
+
+  @override
+  String rivalryGestureDoneMindGames(String manager) {
+    return 'Pszichológiai játszmát játszott vele: $manager.';
+  }
+
+  @override
+  String get rivalryLastWord => 'Az utolsó szava';
 }

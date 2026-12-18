@@ -23,6 +23,16 @@ enum TieKind {
   formerPlayer,
   pressDig,
   pressRespect,
+
+  /// A press answer about him that kept it cool (1.2.2). Stored by name;
+  /// the values only ever grow at the end.
+  pressNeutral,
+
+  /// The player praised him in public before their match (1.2.2).
+  praise,
+
+  /// The player played mind games with him before their match (1.2.2).
+  mindGames,
 }
 
 /// One manager of the world: stored once, never renamed.

@@ -11,6 +11,7 @@ import 'package:fnm/domain/services/press/conference.dart';
 import 'package:fnm/domain/services/press/expectation.dart';
 import 'package:fnm/domain/services/press/statement.dart';
 import 'package:fnm/domain/services/world_managers/manager_relation.dart';
+import 'package:fnm/domain/services/world_managers/manager_rivalry.dart';
 import 'package:fnm/features/achievements/achievement_providers.dart';
 import 'package:fnm/features/hub/objective_providers.dart';
 import 'package:fnm/features/press/press_providers.dart';
@@ -280,6 +281,30 @@ class PressDesk {
       )).future,
     );
     if (relation.label == TieLabel.neutral) return c;
+    final career = await _ref.read(careerRepositoryProvider).byId(careerId);
+    if (career == null) return c;
+    final rivalry = await _ref.read(
+      managerRivalryProvider((
+        careerId: careerId,
+        managerId: manager.managerId,
+      )).future,
+    );
+    // Not every conference: a rival only sometimes (1.2.2).
+    if (!ManagerRivalry.shouldAsk(
+      seed: career.rngSeed,
+      conferenceId: c.row.id,
+      label: relation.label,
+      intensity: rivalry.intensity,
+      warmth: relation.warmth,
+    )) {
+      return c;
+    }
+    final asked = (await repo.ties(
+      careerId,
+    )).where((t) => ManagerRivalry.pressKinds.contains(t.kind)).length;
+    final nation = await _ref
+        .read(nationRepositoryProvider)
+        .byId(c.opponentNationId);
     final f = c.facts;
     return (
       row: c.row,
@@ -296,6 +321,10 @@ class PressDesk {
           managerId: manager.managerId,
           name: manager.name,
           label: relation.label,
+          warmth: relation.warmth,
+          nation: nation?.name ?? '',
+          lineSeed: career.rngSeed,
+          asked: asked,
         ),
       ),
       credibility: c.credibility,

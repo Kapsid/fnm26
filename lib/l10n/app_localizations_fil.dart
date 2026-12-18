@@ -23502,4 +23502,285 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Ranggo ng mga ika-4 na koponan';
+
+  @override
+  String get rivalryQOpen1 => 'Isa pa, tungkol sa kabilang bangko.';
+
+  @override
+  String get rivalryQOpen2 => 'Bago kayo umalis.';
+
+  @override
+  String get rivalryQOpen3 => 'Puno nito ang mga diyaryo ngayong umaga.';
+
+  @override
+  String get rivalryQOpen4 =>
+      'Isang tanong tungkol sa lalaki sa kabilang bangko.';
+
+  @override
+  String rivalryQSaidNeg1(String manager) {
+    return 'Sabi ni $manager, sobrang taas ang tingin sa koponan ninyo.';
+  }
+
+  @override
+  String rivalryQSaidNeg2(String manager, String nation) {
+    return 'Iginiit ni $manager na walang dapat ikatakot ang $nation sa inyo.';
+  }
+
+  @override
+  String rivalryQSaidNeg3(String manager) {
+    return 'Tinawag ni $manager na nakakabagot ang laro ninyo.';
+  }
+
+  @override
+  String rivalryQSaidNeg4(String manager) {
+    return 'Ipinahiwatig ni $manager na sinuwerte lang kayo noong huli.';
+  }
+
+  @override
+  String rivalryQSaidNeg5(String manager, String nation) {
+    return 'Sabi ni $manager, walang isa man sa mga manlalaro ninyo ang makakapasok sa koponan niya ($nation).';
+  }
+
+  @override
+  String rivalryQSaidNeg6(String manager) {
+    return 'Sabi ni $manager, mas magaling kayong magsalita kaysa maglaro ang koponan ninyo.';
+  }
+
+  @override
+  String rivalryQSaidPos1(String manager) {
+    return 'Tinawag kayo ni $manager na isa sa pinakamatalas na isip sa football.';
+  }
+
+  @override
+  String rivalryQSaidPos2(String manager, String nation) {
+    return 'Sabi ni $manager, ilang linggo nang pinag-aaralan ng $nation ang koponan ninyo.';
+  }
+
+  @override
+  String rivalryQSaidPos3(String manager) {
+    return 'Pinuri ni $manager ang trabaho ng koponan ninyo kahit walang bola.';
+  }
+
+  @override
+  String rivalryQSaidPos4(String manager) {
+    return 'Inaasahan ni $manager ang isang matindi at patas na laban kontra sa koponang hinahangaan niya.';
+  }
+
+  @override
+  String rivalryQSaidPos5(String manager) {
+    return 'Inamin ni $manager na ang koponan ninyo ang pinakaayaw niyang makaharap.';
+  }
+
+  @override
+  String get rivalryQTail1 => 'Ang tugon ninyo?';
+
+  @override
+  String get rivalryQTail2 => 'Ano ang masasabi ninyo?';
+
+  @override
+  String get rivalryQTail3 => 'May isasagot ba kayo?';
+
+  @override
+  String get rivalryQTail4 => 'Paano ninyo ito tinatanggap?';
+
+  @override
+  String get rivalryAnsRespect =>
+      'Good luck sa kanya. Iginagalang ko ang ginagawa niya.';
+
+  @override
+  String get rivalryAnsNeutral1 =>
+      'Hahayaan kong ang mga manlalaro ang magsalita.';
+
+  @override
+  String get rivalryAnsNeutral2 =>
+      'Bahala siya sa sasabihin niya. Sa sarili namin kami nakatutok.';
+
+  @override
+  String get rivalryAnsProvoke =>
+      'Tingnan natin kung sasabihin pa rin niya iyan pagkatapos ng laro.';
+
+  @override
+  String rivalryReactRespect1(String manager) {
+    return 'Ibinalik ni $manager ang papuri.';
+  }
+
+  @override
+  String rivalryReactRespect2(String manager) {
+    return 'Mainit ang naging sagot ni $manager.';
+  }
+
+  @override
+  String rivalryReactRespect3(String manager) {
+    return 'Napangiti si $manager nang marinig ang sinabi ninyo.';
+  }
+
+  @override
+  String rivalryReactRespect4(String manager) {
+    return 'Nagpaabot ng pagbati si $manager sa media.';
+  }
+
+  @override
+  String rivalryReactRespect5(String manager) {
+    return 'Maganda ang pagtanggap ni $manager sa mga salita ninyo.';
+  }
+
+  @override
+  String get rivalryReactRespectTail1 =>
+      'Inaasahan niya ang isang tunay na laban, nilaro nang tama.';
+
+  @override
+  String get rivalryReactRespectTail2 =>
+      'Tinawag niya kayong coach na pinag-aaralan niya.';
+
+  @override
+  String get rivalryReactRespectTail3 =>
+      'Sabi niya, magkakamay ang dalawang bangko anuman ang mangyari.';
+
+  @override
+  String rivalryReactNeutral1(String manager) {
+    return 'Hindi pinansin ni $manager ang tanong.';
+  }
+
+  @override
+  String rivalryReactNeutral2(String manager) {
+    return 'Maikli ang sagot ni $manager.';
+  }
+
+  @override
+  String rivalryReactNeutral3(String manager) {
+    return 'Hindi nagpadala si $manager.';
+  }
+
+  @override
+  String rivalryReactNeutral4(String manager) {
+    return 'Kaunti lang ang sinabi ni $manager tungkol sa inyo.';
+  }
+
+  @override
+  String rivalryReactNeutral5(String manager) {
+    return 'Pinalampas ni $manager ang sandali.';
+  }
+
+  @override
+  String get rivalryReactNeutralTail1 => 'Sabi niya, ang laro ang magsasalita.';
+
+  @override
+  String get rivalryReactNeutralTail2 =>
+      'Gusto lang niyang pag-usapan ang sarili niyang mga manlalaro.';
+
+  @override
+  String get rivalryReactNeutralTail3 => 'Sabi niya, walang personalan dito.';
+
+  @override
+  String rivalryReactProvoke1(String manager) {
+    return 'Agad na gumanti si $manager.';
+  }
+
+  @override
+  String rivalryReactProvoke2(String manager) {
+    return 'Hindi nagustuhan ni $manager ang sinabi ninyo.';
+  }
+
+  @override
+  String rivalryReactProvoke3(String manager) {
+    return 'Gumanti si $manager sa sarili niyang press conference.';
+  }
+
+  @override
+  String rivalryReactProvoke4(String manager) {
+    return 'Nasaktan si $manager sa mga salita ninyo.';
+  }
+
+  @override
+  String rivalryReactProvoke5(String manager) {
+    return 'Personal na tinanggap ni $manager ang mga komento ninyo.';
+  }
+
+  @override
+  String get rivalryReactProvokeTail1 =>
+      'Sabi niya, asikasuhin na lang ninyo ang sarili ninyong koponan.';
+
+  @override
+  String get rivalryReactProvokeTail2 =>
+      'Nangako siyang tatandaan ito ng mga manlalaro niya.';
+
+  @override
+  String get rivalryReactProvokeTail3 =>
+      'Tinawag niya itong salita ng isang taong kinakabahan.';
+
+  @override
+  String get rivalryTitle => 'Relasyon';
+
+  @override
+  String get rivalryTierFriend => 'Kaibigan';
+
+  @override
+  String get rivalryTierPositive => 'Positibo';
+
+  @override
+  String get rivalryTierNeutral => 'Neutral';
+
+  @override
+  String get rivalryTierNegative => 'Negatibo';
+
+  @override
+  String get rivalryTierRival => 'Karibal';
+
+  @override
+  String get rivalryIntensity => 'Tindi';
+
+  @override
+  String get rivalryMoments => 'Mahahalagang sandali';
+
+  @override
+  String get rivalryNoMoments => 'Wala pang namamagitan sa inyo.';
+
+  @override
+  String rivalryMomentKnockedHimOut(String nation) {
+    return 'Pinatalsik ninyo ang $nation';
+  }
+
+  @override
+  String rivalryMomentKnockedYouOut(String nation) {
+    return 'Pinatalsik kayo ng $nation';
+  }
+
+  @override
+  String rivalryMomentBigWin(String nation) {
+    return 'Malaking panalo laban sa $nation';
+  }
+
+  @override
+  String get rivalryMomentPressDig => 'Pinatamaan ninyo siya sa media';
+
+  @override
+  String get rivalryMomentPressRespect => 'Pinuri ninyo siya sa media';
+
+  @override
+  String get rivalryMomentPressNeutral => 'Nanatili kayong neutral sa media';
+
+  @override
+  String get rivalryMomentPraise => 'Pampublikong papuri bago ang laro';
+
+  @override
+  String get rivalryMomentMindGames => 'Mind games bago ang laro';
+
+  @override
+  String get rivalryGesturePraise => 'Purihin siya';
+
+  @override
+  String get rivalryGestureMindGames => 'Mind games';
+
+  @override
+  String rivalryGestureDonePraise(String manager) {
+    return 'Pinuri ninyo si $manager sa publiko.';
+  }
+
+  @override
+  String rivalryGestureDoneMindGames(String manager) {
+    return 'Nakipag-mind games kayo kay $manager.';
+  }
+
+  @override
+  String get rivalryLastWord => 'Ang huling salita niya';
 }

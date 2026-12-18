@@ -23368,4 +23368,285 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Dördüncülerin sıralaması';
+
+  @override
+  String get rivalryQOpen1 => 'Bir tane daha, diğer kulübe hakkında.';
+
+  @override
+  String get rivalryQOpen2 => 'Gitmeden önce.';
+
+  @override
+  String get rivalryQOpen3 =>
+      'Bu sabah gazeteler bundan başka bir şey yazmıyor.';
+
+  @override
+  String get rivalryQOpen4 => 'Diğer kulübedeki adam hakkında bir soru.';
+
+  @override
+  String rivalryQSaidNeg1(String manager) {
+    return '$manager, takımınızın abartıldığını söylüyor.';
+  }
+
+  @override
+  String rivalryQSaidNeg2(String manager, String nation) {
+    return '$manager, $nation takımının sizden korkacak bir şeyi olmadığını iddia ediyor.';
+  }
+
+  @override
+  String rivalryQSaidNeg3(String manager) {
+    return '$manager, futbolunuzu sıkıcı olarak nitelendirdi.';
+  }
+
+  @override
+  String rivalryQSaidNeg4(String manager) {
+    return '$manager, geçen sefer şanslı olduğunuzu ima etti.';
+  }
+
+  @override
+  String rivalryQSaidNeg5(String manager, String nation) {
+    return '$manager, oyuncularınızdan hiçbirinin kendi takımına ($nation) giremeyeceğini söyledi.';
+  }
+
+  @override
+  String rivalryQSaidNeg6(String manager) {
+    return '$manager, takımınızın oynadığından daha iyi konuştuğunuzu söylüyor.';
+  }
+
+  @override
+  String rivalryQSaidPos1(String manager) {
+    return '$manager, sizi futbolun en keskin zihinlerinden biri olarak tanımladı.';
+  }
+
+  @override
+  String rivalryQSaidPos2(String manager, String nation) {
+    return '$manager, $nation takımının haftalardır sizi incelediğini söylüyor.';
+  }
+
+  @override
+  String rivalryQSaidPos3(String manager) {
+    return '$manager, takımınızın topsuz oyununu övdü.';
+  }
+
+  @override
+  String rivalryQSaidPos4(String manager) {
+    return '$manager, hayran olduğu bir takıma karşı sert ama dürüst bir maç bekliyor.';
+  }
+
+  @override
+  String rivalryQSaidPos5(String manager) {
+    return '$manager, en az karşılaşmak istediği takımın sizinki olduğunu itiraf etti.';
+  }
+
+  @override
+  String get rivalryQTail1 => 'Yanıtınız?';
+
+  @override
+  String get rivalryQTail2 => 'Buna ne diyorsunuz?';
+
+  @override
+  String get rivalryQTail3 => 'Ona söyleyecek bir şeyiniz var mı?';
+
+  @override
+  String get rivalryQTail4 => 'Bunu nasıl karşılıyorsunuz?';
+
+  @override
+  String get rivalryAnsRespect => 'Ona başarılar. Yaptığı işe saygı duyuyorum.';
+
+  @override
+  String get rivalryAnsNeutral1 => 'Konuşmayı oyunculara bırakıyorum.';
+
+  @override
+  String get rivalryAnsNeutral2 =>
+      'İstediğini söyleyebilir. Biz kendimize bakıyoruz.';
+
+  @override
+  String get rivalryAnsProvoke =>
+      'Bakalım maçtan sonra da aynı şeyi söyleyecek mi.';
+
+  @override
+  String rivalryReactRespect1(String manager) {
+    return '$manager iltifata karşılık verdi.';
+  }
+
+  @override
+  String rivalryReactRespect2(String manager) {
+    return '$manager sıcak bir yanıt verdi.';
+  }
+
+  @override
+  String rivalryReactRespect3(String manager) {
+    return '$manager sözlerinizi duyunca gülümsedi.';
+  }
+
+  @override
+  String rivalryReactRespect4(String manager) {
+    return '$manager basın aracılığıyla selamlarını iletti.';
+  }
+
+  @override
+  String rivalryReactRespect5(String manager) {
+    return '$manager sözlerinizi iyi karşıladı.';
+  }
+
+  @override
+  String get rivalryReactRespectTail1 =>
+      'Gerçek bir maç, doğru şekilde oynanmış bir maç bekliyor.';
+
+  @override
+  String get rivalryReactRespectTail2 =>
+      'Sizi kendisine bir şeyler öğreten bir teknik adam olarak tanımladı.';
+
+  @override
+  String get rivalryReactRespectTail3 =>
+      'Ne olursa olsun iki kulübenin el sıkışacağını söyledi.';
+
+  @override
+  String rivalryReactNeutral1(String manager) {
+    return '$manager soruyu geçiştirdi.';
+  }
+
+  @override
+  String rivalryReactNeutral2(String manager) {
+    return '$manager kısa bir yanıt verdi.';
+  }
+
+  @override
+  String rivalryReactNeutral3(String manager) {
+    return '$manager tartışmaya girmedi.';
+  }
+
+  @override
+  String rivalryReactNeutral4(String manager) {
+    return '$manager sizin hakkınızda pek bir şey söylemedi.';
+  }
+
+  @override
+  String rivalryReactNeutral5(String manager) {
+    return '$manager konuyu geçti.';
+  }
+
+  @override
+  String get rivalryReactNeutralTail1 =>
+      'Maçın her şeyi göstereceğini söyledi.';
+
+  @override
+  String get rivalryReactNeutralTail2 =>
+      'Sadece kendi oyuncularından bahsetmek istiyor.';
+
+  @override
+  String get rivalryReactNeutralTail3 =>
+      'İşin içinde kişisel bir şey olmadığını söyledi.';
+
+  @override
+  String rivalryReactProvoke1(String manager) {
+    return '$manager hemen karşılık verdi.';
+  }
+
+  @override
+  String rivalryReactProvoke2(String manager) {
+    return '$manager söylediklerinizden hoşlanmadı.';
+  }
+
+  @override
+  String rivalryReactProvoke3(String manager) {
+    return '$manager kendi basın toplantısında karşılık verdi.';
+  }
+
+  @override
+  String rivalryReactProvoke4(String manager) {
+    return '$manager sözlerinizden alındı.';
+  }
+
+  @override
+  String rivalryReactProvoke5(String manager) {
+    return '$manager yorumlarınızı kişisel algıladı.';
+  }
+
+  @override
+  String get rivalryReactProvokeTail1 =>
+      'Kendi takımınızla ilgilenmeniz gerektiğini söyledi.';
+
+  @override
+  String get rivalryReactProvokeTail2 =>
+      'Oyuncularının bunu unutmayacağına söz verdi.';
+
+  @override
+  String get rivalryReactProvokeTail3 =>
+      'Bunu gergin bir adamın sözleri olarak niteledi.';
+
+  @override
+  String get rivalryTitle => 'İlişki';
+
+  @override
+  String get rivalryTierFriend => 'Dost';
+
+  @override
+  String get rivalryTierPositive => 'Olumlu';
+
+  @override
+  String get rivalryTierNeutral => 'Nötr';
+
+  @override
+  String get rivalryTierNegative => 'Olumsuz';
+
+  @override
+  String get rivalryTierRival => 'Rakip';
+
+  @override
+  String get rivalryIntensity => 'Yoğunluk';
+
+  @override
+  String get rivalryMoments => 'Önemli anlar';
+
+  @override
+  String get rivalryNoMoments => 'Aranızda henüz bir şey yok.';
+
+  @override
+  String rivalryMomentKnockedHimOut(String nation) {
+    return '$nation takımını elediniz';
+  }
+
+  @override
+  String rivalryMomentKnockedYouOut(String nation) {
+    return '$nation sizi eledi';
+  }
+
+  @override
+  String rivalryMomentBigWin(String nation) {
+    return '$nation karşısında farklı galibiyet';
+  }
+
+  @override
+  String get rivalryMomentPressDig => 'Basında ona laf soktunuz';
+
+  @override
+  String get rivalryMomentPressRespect => 'Basında onu övdünüz';
+
+  @override
+  String get rivalryMomentPressNeutral => 'Basında tarafsız kaldınız';
+
+  @override
+  String get rivalryMomentPraise => 'Maç öncesi kamuoyu önünde övgü';
+
+  @override
+  String get rivalryMomentMindGames => 'Maç öncesi psikolojik savaş';
+
+  @override
+  String get rivalryGesturePraise => 'Onu öv';
+
+  @override
+  String get rivalryGestureMindGames => 'Psikolojik savaş';
+
+  @override
+  String rivalryGestureDonePraise(String manager) {
+    return '$manager için kamuoyu önünde övgüde bulundunuz.';
+  }
+
+  @override
+  String rivalryGestureDoneMindGames(String manager) {
+    return '$manager ile psikolojik savaşa girdiniz.';
+  }
+
+  @override
+  String get rivalryLastWord => 'Son sözü';
 }

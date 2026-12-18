@@ -23848,4 +23848,279 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Pořadí týmů na 4. místě';
+
+  @override
+  String get rivalryQOpen1 => 'Ještě jedna, o protější lavičce.';
+
+  @override
+  String get rivalryQOpen2 => 'Než odejdete.';
+
+  @override
+  String get rivalryQOpen3 => 'Noviny jsou dnes ráno plné jediného tématu.';
+
+  @override
+  String get rivalryQOpen4 => 'Otázka na muže na druhé lavičce.';
+
+  @override
+  String rivalryQSaidNeg1(String manager) {
+    return '$manager tvrdí, že je váš tým přeceňovaný.';
+  }
+
+  @override
+  String rivalryQSaidNeg2(String manager, String nation) {
+    return '$manager prohlašuje, že $nation se vás nemusí bát.';
+  }
+
+  @override
+  String rivalryQSaidNeg3(String manager) {
+    return '$manager označil váš fotbal za nudný.';
+  }
+
+  @override
+  String rivalryQSaidNeg4(String manager) {
+    return '$manager naznačil, že jste měl při posledním střetnutí štěstí.';
+  }
+
+  @override
+  String rivalryQSaidNeg5(String manager, String nation) {
+    return '$manager řekl, že žádný z vašich hráčů by se do jeho týmu ($nation) nedostal.';
+  }
+
+  @override
+  String rivalryQSaidNeg6(String manager) {
+    return '$manager tvrdí, že víc mluvíte, než váš tým hraje.';
+  }
+
+  @override
+  String rivalryQSaidPos1(String manager) {
+    return '$manager vás označil za jednoho z nejbystřejších trenérů.';
+  }
+
+  @override
+  String rivalryQSaidPos2(String manager, String nation) {
+    return '$manager říká, že $nation studují váš tým už celé týdny.';
+  }
+
+  @override
+  String rivalryQSaidPos3(String manager) {
+    return '$manager chválil, jak váš tým pracuje bez míče.';
+  }
+
+  @override
+  String rivalryQSaidPos4(String manager) {
+    return '$manager řekl, že čeká férový a tvrdý zápas proti týmu, který obdivuje.';
+  }
+
+  @override
+  String rivalryQSaidPos5(String manager) {
+    return '$manager přiznal, že právě vás by potkat nechtěl ze všech nejméně.';
+  }
+
+  @override
+  String get rivalryQTail1 => 'Vaše reakce?';
+
+  @override
+  String get rivalryQTail2 => 'Co si o tom myslíte?';
+
+  @override
+  String get rivalryQTail3 => 'Chcete mu něco vzkázat?';
+
+  @override
+  String get rivalryQTail4 => 'Jak to berete?';
+
+  @override
+  String get rivalryAnsRespect => 'Ať se mu daří. Vážím si toho, co dělá.';
+
+  @override
+  String get rivalryAnsNeutral1 => 'Mluvení nechám na hráčích.';
+
+  @override
+  String get rivalryAnsNeutral2 =>
+      'Ať si říká, co chce. My se soustředíme na sebe.';
+
+  @override
+  String get rivalryAnsProvoke => 'Uvidíme, jestli to bude říkat i po zápase.';
+
+  @override
+  String rivalryReactRespect1(String manager) {
+    return '$manager vám poklonu oplatil.';
+  }
+
+  @override
+  String rivalryReactRespect2(String manager) {
+    return '$manager odpověděl vlídně.';
+  }
+
+  @override
+  String rivalryReactRespect3(String manager) {
+    return '$manager se usmál, když slyšel, co jste řekl.';
+  }
+
+  @override
+  String rivalryReactRespect4(String manager) {
+    return '$manager vás přes novináře pozdravuje.';
+  }
+
+  @override
+  String rivalryReactRespect5(String manager) {
+    return '$manager přijal vaše slova dobře.';
+  }
+
+  @override
+  String get rivalryReactRespectTail1 =>
+      'Čeká pořádný zápas, hraný správným způsobem.';
+
+  @override
+  String get rivalryReactRespectTail2 =>
+      'Označil vás za trenéra, od kterého se učí.';
+
+  @override
+  String get rivalryReactRespectTail3 =>
+      'Řekl, že si obě lavičky podají ruce, ať to dopadne jakkoli.';
+
+  @override
+  String rivalryReactNeutral1(String manager) {
+    return '$manager otázku odbyl.';
+  }
+
+  @override
+  String rivalryReactNeutral2(String manager) {
+    return '$manager odpověděl stručně.';
+  }
+
+  @override
+  String rivalryReactNeutral3(String manager) {
+    return '$manager se nenechal vtáhnout.';
+  }
+
+  @override
+  String rivalryReactNeutral4(String manager) {
+    return '$manager toho o vás moc neřekl.';
+  }
+
+  @override
+  String rivalryReactNeutral5(String manager) {
+    return '$manager to nechal být.';
+  }
+
+  @override
+  String get rivalryReactNeutralTail1 => 'Řekl, že mluvit bude zápas.';
+
+  @override
+  String get rivalryReactNeutralTail2 => 'Chce mluvit jen o svých hráčích.';
+
+  @override
+  String get rivalryReactNeutralTail3 => 'Řekl, že v tom nic osobního není.';
+
+  @override
+  String rivalryReactProvoke1(String manager) {
+    return '$manager okamžitě vrátil úder.';
+  }
+
+  @override
+  String rivalryReactProvoke2(String manager) {
+    return '$manager nebyl nadšený z toho, co jste řekl.';
+  }
+
+  @override
+  String rivalryReactProvoke3(String manager) {
+    return '$manager vám to vrátil na vlastní tiskovce.';
+  }
+
+  @override
+  String rivalryReactProvoke4(String manager) {
+    return '$manager se vašimi slovy cítil dotčen.';
+  }
+
+  @override
+  String rivalryReactProvoke5(String manager) {
+    return '$manager si vaše slova vzal osobně.';
+  }
+
+  @override
+  String get rivalryReactProvokeTail1 =>
+      'Řekl, že byste se měl starat o svůj tým.';
+
+  @override
+  String get rivalryReactProvokeTail2 =>
+      'Slíbil, že si to jeho hráči zapamatují.';
+
+  @override
+  String get rivalryReactProvokeTail3 => 'Označil to za řeči nervózního muže.';
+
+  @override
+  String get rivalryTitle => 'Vztah';
+
+  @override
+  String get rivalryTierFriend => 'Přítel';
+
+  @override
+  String get rivalryTierPositive => 'Kladný';
+
+  @override
+  String get rivalryTierNeutral => 'Neutrální';
+
+  @override
+  String get rivalryTierNegative => 'Záporný';
+
+  @override
+  String get rivalryTierRival => 'Rival';
+
+  @override
+  String get rivalryIntensity => 'Intenzita';
+
+  @override
+  String get rivalryMoments => 'Klíčové okamžiky';
+
+  @override
+  String get rivalryNoMoments => 'Zatím mezi vámi nic není.';
+
+  @override
+  String rivalryMomentKnockedHimOut(String nation) {
+    return 'Vyřadil jste tým $nation';
+  }
+
+  @override
+  String rivalryMomentKnockedYouOut(String nation) {
+    return '$nation vás vyřadili';
+  }
+
+  @override
+  String rivalryMomentBigWin(String nation) {
+    return 'Vysoká výhra nad týmem $nation';
+  }
+
+  @override
+  String get rivalryMomentPressDig => 'Rýpl jste si do něj v médiích';
+
+  @override
+  String get rivalryMomentPressRespect => 'Pochválil jste ho v médiích';
+
+  @override
+  String get rivalryMomentPressNeutral => 'V médiích jste zůstal neutrální';
+
+  @override
+  String get rivalryMomentPraise => 'Veřejná pochvala před zápasem';
+
+  @override
+  String get rivalryMomentMindGames => 'Psychologická hra před zápasem';
+
+  @override
+  String get rivalryGesturePraise => 'Pochválit ho';
+
+  @override
+  String get rivalryGestureMindGames => 'Psychologická hra';
+
+  @override
+  String rivalryGestureDonePraise(String manager) {
+    return 'Veřejně jste pochválil trenéra $manager.';
+  }
+
+  @override
+  String rivalryGestureDoneMindGames(String manager) {
+    return 'S trenérem $manager jste hrál psychologickou hru.';
+  }
+
+  @override
+  String get rivalryLastWord => 'Jeho poslední slovo';
 }

@@ -20,12 +20,14 @@ import 'package:fnm/domain/services/press/conference.dart';
 import 'package:fnm/domain/services/press/press.dart';
 import 'package:fnm/domain/services/press/statement.dart';
 import 'package:fnm/domain/services/squad/camp_scandal.dart';
+import 'package:fnm/domain/services/world_managers/manager_rivalry.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/naturalization_providers.dart';
 import 'package:fnm/features/hub/objective_providers.dart';
 import 'package:fnm/features/press/press_desk.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
+import 'package:fnm/features/world_managers/world_manager_providers.dart';
 
 bool _counts(PressAnswerRow a) => !a.questionKey.startsWith('grv:');
 
@@ -503,6 +505,10 @@ class ConferenceService {
           kind: TieKind.pressRespect,
           delta: ConferenceBuilder.respectTieDelta,
         ),
+        AnswerKind.deflectManager => (
+          kind: TieKind.pressNeutral,
+          delta: ManagerRivalry.pressNeutralDelta,
+        ),
         _ => null,
       };
       if (tie != null) {
@@ -515,6 +521,7 @@ class ConferenceService {
               delta: tie.delta,
               date: career.inGameDate,
             );
+        _ref.invalidate(careerPressTiesProvider(careerId));
       }
     }
     // A statement on the record shifts a named player's condition.
