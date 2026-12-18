@@ -10,6 +10,7 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/domain/entities/world_manager.dart';
 import 'package:fnm/domain/services/world_managers/manager_relation.dart';
+import 'package:fnm/domain/services/world_managers/manager_rivalry.dart';
 import 'package:fnm/features/world_managers/manager_detail_screen.dart';
 import 'package:fnm/features/world_managers/rivalry_widgets.dart';
 import 'package:fnm/features/world_managers/world_manager_providers.dart';
@@ -86,7 +87,8 @@ class TieChip extends StatelessWidget {
   }
 }
 
-/// The nation page's manager line: flag, name, age, when he took charge and
+/// The nation page's manager line: flag, name, his relationship badge with
+/// the player (when not neutral), age, when he took charge, his style and
 /// the nation's record under him. Watches its own provider, so the card's
 /// "now" block is untouched; a tap opens his profile.
 class ManagerRow extends ConsumerWidget {
@@ -96,6 +98,8 @@ class ManagerRow extends ConsumerWidget {
   final int nationId;
 
   static const Key rowKey = Key('managerRow.row');
+  static const Key tierKey = Key('managerRow.tier');
+  static const Key styleKey = Key('managerRow.style');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -104,6 +108,17 @@ class ManagerRow extends ConsumerWidget {
         .valueOrNull;
     if (view == null) return const SizedBox.shrink();
     final l = AppLocalizations.of(context);
+    final tier = ref
+        .watch(
+          managerRivalryProvider(
+            (careerId: careerId, managerId: view.m.managerId),
+          ),
+        )
+        .valueOrNull
+        ?.tier;
+    final muted = AppTypography.bodyMedium.copyWith(
+      color: AppColors.onSurfaceVariant,
+    );
     return InkWell(
       key: rowKey,
       onTap: () => openWorldManager(
@@ -126,6 +141,10 @@ class ManagerRow extends ConsumerWidget {
                   style: AppTypography.titleMedium,
                 ),
               ),
+              if (tier != null && tier != RelationTier.neutral) ...[
+                const SizedBox(width: AppSpacing.sm),
+                Flexible(child: TierBadge(tier, key: tierKey)),
+              ],
               const Icon(
                 Icons.chevron_right_rounded,
                 size: 18,
@@ -138,17 +157,18 @@ class ManagerRow extends ConsumerWidget {
               view.age,
               AppDate.dayMonthYear(context, view.spell.fromDate),
             ),
-            style: AppTypography.bodyMedium.copyWith(
-              color: AppColors.onSurfaceVariant,
-            ),
+            style: muted,
+          ),
+          Text(
+            l.mgrDossierStyle(managerStyleText(l, view.m.style)),
+            key: styleKey,
+            style: muted,
           ),
           Text(
             l.mgrRowRecord(
               managerRecordText(l, view.won, view.drawn, view.lost),
             ),
-            style: AppTypography.bodyMedium.copyWith(
-              color: AppColors.onSurfaceVariant,
-            ),
+            style: muted,
           ),
         ],
       ),

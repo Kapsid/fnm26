@@ -41,6 +41,11 @@ List<Widget> _overview(
           _FactsGrid(d: d),
           key: NationVitrineScreen.factsKey,
         );
+  // Who runs the side, near the top where he is seen (a tap opens him).
+  // The manager's own nation names him in the header's numbers alone.
+  final manager = d.isPlayerNation
+      ? null
+      : _ManagerSection(careerId: careerId, d: d);
   final ranking = _section(
     l.nationsRankingHistory,
     _RankingHistoryCard(d.vitrine, compact: true),
@@ -50,7 +55,7 @@ List<Widget> _overview(
     _HonoursCard(d.vitrine),
     key: NationVitrineScreen.medalsKey,
   );
-  if (!twoColumns) return [next, ?facts, ranking, medals];
+  if (!twoColumns) return [next, ?manager, ?facts, ranking, medals];
   return [
     Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -60,6 +65,8 @@ List<Widget> _overview(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               next,
+              if (!d.isPlayerNation)
+                _ManagerSection(careerId: careerId, d: d, gap: true),
               if (facts != null) ...[
                 const SizedBox(height: AppSpacing.md),
                 facts,
@@ -832,7 +839,6 @@ List<Widget> _history(BuildContext context, int careerId, NationDetail d) {
       _HostingCard(v),
       key: NationVitrineScreen.hostingKey,
     ),
-    if (!d.isPlayerNation) _ManagerSection(careerId: careerId, d: d),
   ];
 }
 
@@ -899,12 +905,18 @@ class _HostingCard extends StatelessWidget {
 }
 
 /// The world manager in charge, his spell and record (a tap opens him).
-/// Nothing while no manager is in charge.
+/// Nothing while no manager is in charge. With [gap] the page's gap sits
+/// above it (a tablet column), so an empty section leaves no hole.
 class _ManagerSection extends ConsumerWidget {
-  const _ManagerSection({required this.careerId, required this.d});
+  const _ManagerSection({
+    required this.careerId,
+    required this.d,
+    this.gap = false,
+  });
 
   final int careerId;
   final NationDetail d;
+  final bool gap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -914,12 +926,17 @@ class _ManagerSection extends ConsumerWidget {
         .watch(nationManagerProvider((careerId: careerId, nationId: nationId)))
         .valueOrNull;
     if (has == null) return const SizedBox.shrink();
-    return _section(
+    final section = _section(
       l.mgrRowLabel,
       AppCard(
         child: ManagerRow(careerId: careerId, nationId: nationId),
       ),
       key: NationVitrineScreen.managerKey,
+    );
+    if (!gap) return section;
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.md),
+      child: section,
     );
   }
 }

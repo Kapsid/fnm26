@@ -21,7 +21,6 @@ void main() {
         size: const Size(390, 844),
         locale: Locale(lang),
       );
-      await tester.tap(find.byKey(NationVitrineScreen.tabKeys[3]));
       await settle(tester, rounds: 10);
       expect(find.byKey(NationVitrineScreen.managerKey), findsOneWidget);
       await tester.ensureVisible(find.byKey(ManagerRow.rowKey));
