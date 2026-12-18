@@ -5930,5 +5930,11 @@
   "ncZoneFaded": "Izblijedjelo: još nije odlučeno",
   "ncFourthsRanking": "Poredak četvrtoplasiranih",
   "awardGoalkeeperOfYear": "Vratar godine",
-  "galaCatKeeper": "Najbolji vratar"
+  "galaCatKeeper": "Najbolji vratar",
+  "wcRunnersUpTableTitleBest": "Drugoplasirani: najboljih {count} ide u doigravanje",
+  "playoffCourseLegendBest": "Žuto: najboljih {count} drugoplasiranih ide u doigravanje",
+  "wcPlayoffIntroPaths": "Pobjednici skupina su prošli. Posljednja europska mjesta odlučuju se na putovima doigravanja s četiri momčadi (putova: {paths}, momčadi: {teams}): {entrants}. U ožujku polufinala na jednu utakmicu kod bolje postavljenih, zatim jedno finale.",
+  "wcPlayoffEntrantsRunnersUp": "najboljih {count} drugoplasiranih",
+  "wcPlayoffEntrantsMixed": "najboljih {runnersUp} drugoplasiranih i najboljih {nationsCup} pobjednika skupina Nations Cupa koji još nisu prošli",
+  "ncRouteNone": "Najboljih {count} drugoplasiranih popunjava sve putove doigravanja ({paths}), pa u ovom ciklusu nijedno mjesto ne ide preko Nations Cupa."
 }

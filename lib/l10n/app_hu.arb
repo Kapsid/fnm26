@@ -5930,5 +5930,11 @@
   "ncZoneFaded": "Halvány: még nem dőlt el",
   "ncFourthsRanking": "A negyedik helyezettek rangsora",
   "awardGoalkeeperOfYear": "Az év kapusa",
-  "galaCatKeeper": "Legjobb kapus"
+  "galaCatKeeper": "Legjobb kapus",
+  "wcRunnersUpTableTitleBest": "Csoportmásodikok: a legjobb {count} pótselejtezőt játszik",
+  "playoffCourseLegendBest": "Sárga: a legjobb {count} csoportmásodik pótselejtezőt játszik",
+  "wcPlayoffIntroPaths": "A csoportgyőztesek továbbjutottak. Európa utolsó helyeiről négycsapatos pótselejtező-ágak döntenek (ágak: {paths}, csapatok: {teams}): {entrants}. Márciusban egymeccses elődöntők a jobban kiemelt otthonában, aztán egy döntő.",
+  "wcPlayoffEntrantsRunnersUp": "a legjobb {count} csoportmásodik",
+  "wcPlayoffEntrantsMixed": "a legjobb {runnersUp} csoportmásodik és a Nations Cup legjobb {nationsCup} még nem továbbjutott csoportgyőztese",
+  "ncRouteNone": "A legjobb {count} csoportmásodik kitölti mind a pótselejtező-ágakat ({paths}), ezért ebben a ciklusban egy hely sem jut a Nations Cupon át."
 }

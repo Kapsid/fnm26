@@ -580,12 +580,27 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
         wcPaths > 0 &&
         conf == Confederation.europe &&
         await isEuroQuali2(compRepo, careerId, career.cyclePointer);
+    // …unless the paths are fewer than the runners-up: then the best of
+    // them, which the key says in numbers.
+    final wcRunnersUpCut = !wcAllRunnersUp
+        ? 0
+        : UefaWcPlayoffs.runnersUpCut(
+            paths: wcPaths,
+            groups: [
+              for (final t in await compRepo.allGroupTablesByConfederation(
+                careerId,
+                confederation: conf,
+              ))
+                if (t.confederation == conf) t,
+            ].length,
+          );
     groupZone = zoneSpec(
       kind: group.kind,
       confederation: conf,
       wcStep: wcCal2 && conf != Confederation.europe,
       wcPaths: wcPaths > 0,
       allRunnersUp: wcAllRunnersUp,
+      runnersUpCut: wcRunnersUpCut,
       euro28: contShape?.euro28 ?? false,
       topLeague:
           group.kind == CompetitionKind.nationsLeague &&
@@ -1318,6 +1333,44 @@ class SeasonService implements LiveMatchSeason {
       ..invalidate(nationSquadProvider);
   }
 
+  /// The career's competitions by id with their [BanScopes] family, loaded
+  /// once and again whenever a competition it does not know turns up (a new
+  /// cycle's draws add competitions mid-session).
+  Map<int, int> _banFamilies = const {};
+  int _banFamiliesCareer = 0;
+
+  Future<Map<int, int>> _banFamiliesFor(
+    int careerId,
+    int? competitionId,
+  ) async {
+    if (_banFamiliesCareer != careerId ||
+        (competitionId != null && !_banFamilies.containsKey(competitionId))) {
+      _banFamilies = await BanScopes.load(_comp, careerId);
+      _banFamiliesCareer = careerId;
+    }
+    return _banFamilies;
+  }
+
+  /// [stored] as they stand for a match of [competitionId] (see
+  /// [absencesForMatch]).
+  Future<Map<int, PlayerAbsence>> _forMatch(
+    int careerId,
+    Map<int, PlayerAbsence> stored, {
+    required bool friendly,
+    int? competitionId,
+  }) async {
+    if (friendly) return absencesForFriendly(stored);
+    if (competitionId == null || !stored.values.any((a) => a.banMatches > 0)) {
+      return stored;
+    }
+    return absencesForMatch(
+      stored,
+      friendly: false,
+      competitionId: competitionId,
+      banFamilies: await _banFamiliesFor(careerId, competitionId),
+    );
+  }
+
   /// Applies one match's cards and knocks to [nationId]'s standing.
   ///
   /// [Discipline.applyMatch] serves a game off every ban and injury it is
@@ -1354,6 +1407,7 @@ class SeasonService implements LiveMatchSeason {
       competitive: competitive,
       competitionId: competitionId,
       wipeYellows: wipeYellows,
+      banFamilies: await _banFamiliesFor(careerId, competitionId),
     );
     all
       ..removeWhere((id, _) => mine.contains(id))
@@ -1392,11 +1446,28 @@ class SeasonService implements LiveMatchSeason {
         if (e.teamNationId == nationId && e.type == MatchEventType.injury)
           e.playerId,
     };
+    final families = await _banFamiliesFor(careerId, f.competitionId);
+    // What was left of a man's ban once this match was served off it: none
+    // when the ban he now has is another competition's than the one he had
+    // (a new ban replaces one pending elsewhere, see [Discipline]).
+    int left(int id) {
+      final b = before[id];
+      if (b == null || b.banMatches <= 0) return 0;
+      final a = after[id];
+      if (a != null &&
+          a.banCompetition != b.banCompetition &&
+          !BanScopes.applies(b.banCompetition, a.banCompetition, families)) {
+        return 0;
+      }
+      final serves =
+          competitive &&
+          BanScopes.applies(b.banCompetition, f.competitionId, families);
+      return serves ? (b.banMatches - 1).clamp(0, 99) : b.banMatches;
+    }
+
     final banned = <int>[];
     for (final e in after.entries) {
-      final was = before[e.key]?.banMatches ?? 0;
-      final served = competitive ? (was - 1).clamp(0, 99) : was;
-      if (e.value.banMatches > served && names.containsKey(e.key)) {
+      if (e.value.banMatches > left(e.key) && names.containsKey(e.key)) {
         banned.add(e.key);
       }
     }
@@ -1414,8 +1485,7 @@ class SeasonService implements LiveMatchSeason {
     final year = f.date.year;
     for (final id in banned) {
       final a = after[id]!;
-      final was = before[id]?.banMatches ?? 0;
-      final added = a.banMatches - (competitive ? (was - 1).clamp(0, 99) : was);
+      final added = a.banMatches - left(id);
       final earnedIn = competitions[f.competitionId];
       final MsgPart how = switch (a.banReason) {
         BanReason.secondYellow => const MsgText(MsgKey.hubBanHowSecondYellow),
@@ -1438,7 +1508,12 @@ class SeasonService implements LiveMatchSeason {
                 ]),
         _ => const MsgText(MsgKey.absenceReasonRed),
       };
-      final ban = AbsenceOutlooks.banFixtures(upcoming, a.banMatches);
+      final ban = AbsenceOutlooks.banFixtures(
+        upcoming,
+        a.banMatches,
+        banCompetition: a.banCompetition,
+        banFamilies: families,
+      );
       final MsgPart misses = ban.matches.isEmpty
           ? MsgText(MsgKey.absenceMissesNextCompetitive, [ban.unscheduled])
           : MsgJoin([
@@ -1481,6 +1556,7 @@ class SeasonService implements LiveMatchSeason {
               upcoming: upcoming,
               from: f.date,
               nationId: nationId,
+              banFamilies: families,
             );
       final back = o?.back;
       final severity = switch (InjurySeverity.ofLength(a?.injuryLength ?? 0)) {
@@ -2138,6 +2214,7 @@ class SeasonService implements LiveMatchSeason {
       restIn: restFor == f.homeNationId ? f : null,
       restSeed: career.rngSeed,
       friendly: f.round == Rounds.friendly,
+      competitionId: f.competitionId,
     );
     final awayXi = await _fieldedXi(
       f.careerId,
@@ -2145,6 +2222,7 @@ class SeasonService implements LiveMatchSeason {
       restIn: restFor == f.awayNationId ? f : null,
       restSeed: career.rngSeed,
       friendly: f.round == Rounds.friendly,
+      competitionId: f.competitionId,
     );
     // …and the substitutes it brings on. Background sides used to play the
     // whole ninety with eleven men, so outside the manager's own fixtures no
@@ -2161,6 +2239,7 @@ class SeasonService implements LiveMatchSeason {
       homeXi,
       count: AiSubstitutions.drawCount(subsRng, friendly: friendly),
       friendly: friendly,
+      competitionId: f.competitionId,
     );
     final awaySubs = await _fieldedSubs(
       f.careerId,
@@ -2168,6 +2247,7 @@ class SeasonService implements LiveMatchSeason {
       awayXi,
       count: AiSubstitutions.drawCount(subsRng, friendly: friendly),
       friendly: friendly,
+      competitionId: f.competitionId,
     );
     // Both sides' strengths first; then, if either is the manager's, his
     // side is converted against the other (his plan, the opponent's counter
@@ -2192,6 +2272,7 @@ class SeasonService implements LiveMatchSeason {
       date: f.date,
       wide: hard,
       friendly: friendly,
+      competitionId: f.competitionId,
     );
     final asAway = await _withManagerTactics(
       f.careerId,
@@ -2203,6 +2284,7 @@ class SeasonService implements LiveMatchSeason {
       date: f.date,
       wide: hard,
       friendly: friendly,
+      competitionId: f.competitionId,
     );
     final homeStrength = asHome?.strength ?? homeBase;
     final awayStrength = asAway?.strength ?? awayBase;
@@ -2771,6 +2853,7 @@ class SeasonService implements LiveMatchSeason {
 
     /// The match is a friendly: the opponent's banned men may play it.
     bool friendly = false,
+    int? competitionId,
   }) async {
     final setup = await _ensureManagerSetup(careerId);
     if (setup == null || setup.nationId != nationId) return null;
@@ -2782,7 +2865,12 @@ class SeasonService implements LiveMatchSeason {
     final oppAbsences = await _ensureAbsences(careerId);
     final oppAvailable = selectable(
       oppPool,
-      friendly ? absencesForFriendly(oppAbsences) : oppAbsences,
+      await _forMatch(
+        careerId,
+        oppAbsences,
+        friendly: friendly,
+        competitionId: competitionId,
+      ),
     );
     final oppStrength = AiTactics.readStrength(oppAvailable);
     final oppStyle = NationIdentity.styleOf(opponent.code);
@@ -2906,6 +2994,7 @@ class SeasonService implements LiveMatchSeason {
     int careerId,
     int nationId, {
     bool friendly = false,
+    int? competitionId,
   }) async {
     final setup = await _ensureManagerSetup(careerId);
     if (setup == null || setup.nationId != nationId) return const [];
@@ -2915,7 +3004,12 @@ class SeasonService implements LiveMatchSeason {
     // absencesForFriendly).
     return selectable(
       availableSquad(pool, setup.callUps),
-      friendly ? absencesForFriendly(absences) : absences,
+      await _forMatch(
+        careerId,
+        absences,
+        friendly: friendly,
+        competitionId: competitionId,
+      ),
     );
   }
 
@@ -2936,8 +3030,14 @@ class SeasonService implements LiveMatchSeason {
     int careerId,
     int nationId, {
     bool friendly = false,
+    int? competitionId,
   }) async {
-    final squad = await _managerSquad(careerId, nationId, friendly: friendly);
+    final squad = await _managerSquad(
+      careerId,
+      nationId,
+      friendly: friendly,
+      competitionId: competitionId,
+    );
     if (squad.isEmpty) return null;
     final setup = _managerSetup!;
     final shape = setup.tactic?.formation ?? Formation.f433;
@@ -3001,6 +3101,10 @@ class SeasonService implements LiveMatchSeason {
 
     /// The match is a friendly: the manager's banned men may play it.
     bool friendly = false,
+
+    /// The match's competition: a ban earned in another one does not keep
+    /// anyone out of it ([BanScopes]).
+    int? competitionId,
   }) async {
     var pool = await _pool(nationId);
     if (restIn != null && pool.isNotEmpty) {
@@ -3010,7 +3114,12 @@ class SeasonService implements LiveMatchSeason {
       );
     }
     if (pool.isEmpty) return const [];
-    final mine = await _managerXi(careerId, nationId, friendly: friendly);
+    final mine = await _managerXi(
+      careerId,
+      nationId,
+      friendly: friendly,
+      competitionId: competitionId,
+    );
     if (mine != null) return mine;
     // A suspended or injured player does not play — for ANY nation, not just
     // the manager's. This is what makes the world's cards and knocks mean
@@ -3023,7 +3132,12 @@ class SeasonService implements LiveMatchSeason {
     final stored = await _absencesFor(careerId, nationId);
     final available = selectable(
       pool,
-      friendly ? absencesForFriendly(stored) : stored,
+      await _forMatch(
+        careerId,
+        stored,
+        friendly: friendly,
+        competitionId: competitionId,
+      ),
     );
     // Never field nobody: a pool decimated by absences still puts out its best
     // available eleven, and a pool somehow entirely absent falls back to itself
@@ -3049,16 +3163,27 @@ class SeasonService implements LiveMatchSeason {
     List<Player> xi, {
     required int count,
     bool friendly = false,
+    int? competitionId,
   }) async {
     if (xi.isEmpty) return const [];
     final pool = await _pool(nationId);
     final onPitch = xi.map((p) => p.id).toSet();
     final stored = await _absencesFor(careerId, nationId);
-    final absences = friendly ? absencesForFriendly(stored) : stored;
+    final absences = await _forMatch(
+      careerId,
+      stored,
+      friendly: friendly,
+      competitionId: competitionId,
+    );
     // The manager's bench is drawn from the squad HE named, like his XI — a
     // man he left at home does not come on in the 60th minute of a match he
     // skipped. Every other nation benches its best available.
-    final mine = await _managerSquad(careerId, nationId, friendly: friendly);
+    final mine = await _managerSquad(
+      careerId,
+      nationId,
+      friendly: friendly,
+      competitionId: competitionId,
+    );
     final fit = mine.isEmpty ? selectable(pool, absences) : mine;
     final available =
         [
@@ -3143,7 +3268,14 @@ class SeasonService implements LiveMatchSeason {
     // striker ever builds a tally. The best XI concentrates goals on the front
     // line, matching the detailed engine's behaviour. Substitutes are in the
     // draw too, weighted down for the half-hour they get.
-    final fielded = xi ?? await _fieldedXi(f.careerId, nationId);
+    final fielded =
+        xi ??
+        await _fieldedXi(
+          f.careerId,
+          nationId,
+          friendly: f.round == Rounds.friendly,
+          competitionId: f.competitionId,
+        );
     if (fielded.isEmpty) return const [];
     final rng = SeededRng.forFixture(rngSeed, f.id ^ salt);
     final ids = GoalAttribution.scorers(

@@ -23439,4 +23439,34 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'رده‌بندی تیم‌های چهارم';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'تیم‌های دوم: $count تیم برتر به پلی‌آف می‌روند';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'زرد: $count تیم دوم برتر به پلی‌آف می‌روند';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'تیم‌های اول گروه‌ها صعود کرده‌اند. آخرین سهمیه‌های اروپا در مسیرهای پلی‌آف چهارتیمی تعیین می‌شود (مسیرها: $paths، تیم‌ها: $teams): $entrants. نیمه‌نهایی تک‌بازی در خانه تیم بالاتر در ماه مارس، سپس یک فینال.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return '$count تیم دوم برتر';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return '$runnersUp تیم دوم برتر و $nationsCup تیم اول برتر گروه‌های جام ملت‌ها که هنوز صعود نکرده‌اند';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return '$count تیم دوم برتر همه $paths مسیر پلی‌آف را پر می‌کنند، پس در این دوره هیچ سهمیه‌ای از مسیر جام ملت‌ها نمی‌گذرد.';
+  }
 }

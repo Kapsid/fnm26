@@ -23502,4 +23502,34 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Ranggo ng mga ika-4 na koponan';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Mga pumangalawa sa grupo: ang $count pinakamahusay ay papunta sa play-off';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Dilaw: ang $count pinakamahusay na pumangalawa ay papunta sa play-off';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Pasok na ang mga nanalo sa grupo. Ang huling mga puwesto ng Europa ay pinaglalabanan sa mga landas ng play-off na may apat na koponan (landas: $paths, koponan: $teams): $entrants. Isang larong semi-final sa mas mataas na seed sa Marso, saka isang final.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'ang $count pinakamahusay na pumangalawa';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'ang $runnersUp pinakamahusay na pumangalawa at ang $nationsCup pinakamahusay na nanalo sa grupo ng Nations Cup na hindi pa pasok';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'Pinupuno ng $count pinakamahusay na pumangalawa ang lahat ng $paths landas ng play-off, kaya walang puwesto sa pamamagitan ng Nations Cup ngayong siklo.';
+  }
 }

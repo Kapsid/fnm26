@@ -23403,4 +23403,34 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'A negyedik helyezettek rangsora';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Csoportmásodikok: a legjobb $count pótselejtezőt játszik';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Sárga: a legjobb $count csoportmásodik pótselejtezőt játszik';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'A csoportgyőztesek továbbjutottak. Európa utolsó helyeiről négycsapatos pótselejtező-ágak döntenek (ágak: $paths, csapatok: $teams): $entrants. Márciusban egymeccses elődöntők a jobban kiemelt otthonában, aztán egy döntő.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'a legjobb $count csoportmásodik';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'a legjobb $runnersUp csoportmásodik és a Nations Cup legjobb $nationsCup még nem továbbjutott csoportgyőztese';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'A legjobb $count csoportmásodik kitölti mind a pótselejtező-ágakat ($paths), ezért ebben a ciklusban egy hely sem jut a Nations Cupon át.';
+  }
 }

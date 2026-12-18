@@ -84,7 +84,12 @@ String stageLabelFor(AppLocalizations l, String round) => switch (round) {
   'SF' || 'CSF' || 'NSF' => l.finishSemiFinals,
   '3RD' || 'C3RD' => l.hubStageThirdPlace,
   'FINAL' || 'CFINAL' || 'NFINAL' => l.hubFinal,
-  'NPOL1' || 'NPOL2' => MatchStage.stage(l, round),
+  // Every other knockout round the popup knows (the play-off paths'
+  // semi-finals and finals, the intercontinental and confederation
+  // play-offs, Asia's fourth and fifth rounds) in the results screen's
+  // words: they used to fall through to "Group stage" (1.2.2, a tester's
+  // "WORLD CHAMPIONSHIP PLAY-OFFS · GROUP STAGE" over a path semi-final).
+  _ when _knockoutRounds.containsKey(round) => MatchStage.stage(l, round),
   _ => l.finishGroupStage,
 };
 

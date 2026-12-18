@@ -35894,6 +35894,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ranking of 4th-placed teams'**
   String get ncFourthsRanking;
+
+  /// World Championship qualifying, Europe's runners-up table title when fewer play-off places than runners-up: only the best count go to the play-off paths.
+  ///
+  /// In en, this message translates to:
+  /// **'Runners-up: the best {count} go to the play-off'**
+  String wcRunnersUpTableTitleBest(int count);
+
+  /// Legend for the yellow stripe on Europe's World Championship qualifying tables when only the best count runners-up go to the play-off paths.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow: the best {count} runners-up go to the play-off'**
+  String playoffCourseLegendBest(int count);
+
+  /// Intro of Europe's World Championship play-off draw, from the drawn format: paths (four teams each), teams (4 x paths), entrants (wcPlayoffEntrantsRunnersUp or wcPlayoffEntrantsMixed).
+  ///
+  /// In en, this message translates to:
+  /// **'The group winners are through. Europe\'s last places are won in {paths, plural, =1{one four-team play-off path} other{{paths} four-team play-off paths}} ({teams} teams): {entrants}. One-leg semi-finals at the higher seed in March, then a one-off final.'**
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants);
+
+  /// Who fills Europe's play-off paths when only runners-up do (slot in wcPlayoffIntroPaths).
+  ///
+  /// In en, this message translates to:
+  /// **'the best {count} runners-up'**
+  String wcPlayoffEntrantsRunnersUp(int count);
+
+  /// Who fills Europe's play-off paths: runners-up plus Nations Cup group winners (slot in wcPlayoffIntroPaths).
+  ///
+  /// In en, this message translates to:
+  /// **'the best {runnersUp} runners-up and the best {nationsCup} Nations Cup group winners still out'**
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup);
+
+  /// Nations Cup route panel when the best runners-up already fill every play-off path, so there is no Nations Cup route this cycle.
+  ///
+  /// In en, this message translates to:
+  /// **'The best {count} runners-up fill all {paths} play-off paths, so no place goes through the Nations Cup this cycle.'**
+  String ncRouteNone(int count, int paths);
 }
 
 class _AppLocalizationsDelegate

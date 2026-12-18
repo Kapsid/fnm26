@@ -5930,5 +5930,11 @@
   "ncZoneFaded": "Бліде: ще не вирішено",
   "ncFourthsRanking": "Рейтинг команд на 4-му місці",
   "awardGoalkeeperOfYear": "Воротар року",
-  "galaCatKeeper": "Найкращий воротар"
+  "galaCatKeeper": "Найкращий воротар",
+  "wcRunnersUpTableTitleBest": "Другі команди: найкращі {count} йдуть у плей-оф",
+  "playoffCourseLegendBest": "Жовтий: найкращі другі команди ({count}) йдуть у плей-оф",
+  "wcPlayoffIntroPaths": "Переможці груп пройшли. Останні місця Європи розігруються в шляхах плей-оф по чотири команди (шляхів: {paths}, команд: {teams}): {entrants}. У березні півфінали в один матч у вище посіяного, потім один фінал.",
+  "wcPlayoffEntrantsRunnersUp": "найкращі другі команди ({count})",
+  "wcPlayoffEntrantsMixed": "найкращі другі команди ({runnersUp}) і найкращі переможці груп Nations Cup, які ще не пройшли ({nationsCup})",
+  "ncRouteNone": "Найкращі другі команди ({count}) заповнюють усі шляхи плей-оф ({paths}), тож у цьому циклі жодне місце не йде через Nations Cup."
 }

@@ -5930,5 +5930,11 @@
   "ncZoneFaded": "Vyblednuté: ešte nerozhodnuté",
   "ncFourthsRanking": "Poradie tímov na 4. mieste",
   "awardGoalkeeperOfYear": "Brankár roka",
-  "galaCatKeeper": "Najlepší brankár"
+  "galaCatKeeper": "Najlepší brankár",
+  "wcRunnersUpTableTitleBest": "Tímy na druhých miestach: najlepších {count} ide do baráže",
+  "playoffCourseLegendBest": "Žltou: do baráže ide najlepších {count} tímov z druhých miest",
+  "wcPlayoffIntroPaths": "Víťazi skupín sú istí. O posledných európskych miestach rozhodnú štvorčlenné cesty baráže (ciest: {paths}, tímov: {teams}): {entrants}. V marci jednozápasové semifinále u vyššie nasadeného, potom jediné finále.",
+  "wcPlayoffEntrantsRunnersUp": "najlepších {count} tímov z druhých miest",
+  "wcPlayoffEntrantsMixed": "najlepších {runnersUp} tímov z druhých miest a najlepší víťazi skupín Pohára národov, ktorí ešte nepostúpili ({nationsCup})",
+  "ncRouteNone": "Najlepších {count} tímov z druhých miest zaplní všetky cesty baráže ({paths}), takže cez Pohár národov v tomto cykle nepostupuje nikto."
 }

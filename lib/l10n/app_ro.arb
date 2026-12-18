@@ -5930,5 +5930,11 @@
   "ncZoneFaded": "Estompat: încă nedecis",
   "ncFourthsRanking": "Clasamentul locurilor 4",
   "awardGoalkeeperOfYear": "Portarul anului",
-  "galaCatKeeper": "Cel mai bun portar"
+  "galaCatKeeper": "Cel mai bun portar",
+  "wcRunnersUpTableTitleBest": "Ocupantele locului doi: cele mai bune {count} merg la baraj",
+  "playoffCourseLegendBest": "Galben: cele mai bune {count} ocupante ale locului doi merg la baraj",
+  "wcPlayoffIntroPaths": "Câștigătoarele grupelor s-au calificat. Ultimele locuri ale Europei se decid în drumuri de baraj cu patru echipe (drumuri: {paths}, echipe: {teams}): {entrants}. În martie, semifinale într-o singură manșă la echipa mai bine clasată, apoi o singură finală.",
+  "wcPlayoffEntrantsRunnersUp": "cele mai bune {count} ocupante ale locului doi",
+  "wcPlayoffEntrantsMixed": "cele mai bune {runnersUp} ocupante ale locului doi și cele mai bune {nationsCup} câștigătoare de grupă din Cupa Națiunilor încă necalificate",
+  "ncRouteNone": "Cele mai bune {count} ocupante ale locului doi umplu toate drumurile barajului ({paths}), așa că niciun loc nu trece prin Cupa Națiunilor în acest ciclu."
 }

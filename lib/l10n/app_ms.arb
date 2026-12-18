@@ -5930,5 +5930,11 @@
   "ncZoneFaded": "Pudar: belum muktamad",
   "ncFourthsRanking": "Kedudukan pasukan tempat ke-4",
   "awardGoalkeeperOfYear": "Penjaga Gol Tahun Ini",
-  "galaCatKeeper": "Penjaga Gol Terbaik"
+  "galaCatKeeper": "Penjaga Gol Terbaik",
+  "wcRunnersUpTableTitleBest": "Naib juara kumpulan: {count} terbaik ke play-off",
+  "playoffCourseLegendBest": "Kuning: {count} naib juara terbaik ke play-off",
+  "wcPlayoffIntroPaths": "Juara kumpulan sudah layak. Tempat terakhir Eropah ditentukan dalam laluan play-off empat pasukan (laluan: {paths}, pasukan: {teams}): {entrants}. Separuh akhir satu perlawanan di tempat pilihan lebih tinggi pada Mac, kemudian satu final.",
+  "wcPlayoffEntrantsRunnersUp": "{count} naib juara terbaik",
+  "wcPlayoffEntrantsMixed": "{runnersUp} naib juara terbaik dan {nationsCup} juara kumpulan terbaik Piala Negara-Negara yang belum layak",
+  "ncRouteNone": "{count} naib juara terbaik mengisi semua {paths} laluan play-off, jadi kitaran ini tiada tempat melalui Piala Negara-Negara."
 }

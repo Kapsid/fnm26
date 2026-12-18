@@ -5930,5 +5930,11 @@
   "ncZoneFaded": "Blass: noch nicht entschieden",
   "ncFourthsRanking": "Rangliste der Gruppenvierten",
   "awardGoalkeeperOfYear": "Torhüter des Jahres",
-  "galaCatKeeper": "Bester Torhüter"
+  "galaCatKeeper": "Bester Torhüter",
+  "wcRunnersUpTableTitleBest": "Gruppenzweite: die besten {count} gehen in die Play-offs",
+  "playoffCourseLegendBest": "Gelb: die besten {count} Gruppenzweiten gehen in die Play-offs",
+  "wcPlayoffIntroPaths": "Die Gruppensieger sind durch. Europas letzte Plätze werden in Play-off-Wegen mit vier Teams ausgespielt (Wege: {paths}, Teams: {teams}): {entrants}. Halbfinals mit nur einem Spiel beim besser gesetzten Team im März, dann ein einzelnes Finale.",
+  "wcPlayoffEntrantsRunnersUp": "die besten {count} Gruppenzweiten",
+  "wcPlayoffEntrantsMixed": "die besten {runnersUp} Gruppenzweiten und die besten {nationsCup} noch nicht qualifizierten Gruppensieger des Nationenpokals",
+  "ncRouteNone": "Die besten {count} Gruppenzweiten füllen alle {paths} Play-off-Wege, daher führt in diesem Zyklus kein Platz über den Nationenpokal."
 }

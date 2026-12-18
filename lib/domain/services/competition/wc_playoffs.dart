@@ -89,6 +89,19 @@ abstract final class UefaWcPlayoffs {
   /// At most four paths (sixteen places, twelve group winners).
   static const int maxPaths = 4;
 
+  /// How many runners-up the paths take in the real shape ([kind2]) when
+  /// that is fewer than all of them: four a path, out of one runner-up per
+  /// group of Europe's [groups]. 0 when every runner-up goes (or there are
+  /// no paths), which the screens say as "all go" (1.2.2: a cycle of two
+  /// paths and twelve groups read "Runners-up: all go to the play-off").
+  static int runnersUpCut({required int paths, required int groups}) =>
+      paths > 0 && 4 * paths < groups ? 4 * paths : 0;
+
+  /// The Nations Cup places in the real shape's paths: what the [runnersUp]
+  /// leave of the [paths]' four places each (never below 0).
+  static int nationsCupPlaces({required int paths, required int runnersUp}) =>
+      (4 * paths - runnersUp).clamp(0, 4 * maxPaths);
+
   /// The groups Europe's qualifying is drawn into on the calendar2 rhythm:
   /// twelve, fewer only when there are not four sides a group.
   static int groupCount(int nations) => (nations ~/ 4).clamp(1, 12);

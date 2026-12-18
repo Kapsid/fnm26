@@ -97,7 +97,7 @@ class WcPlayoffDrawScreen extends ConsumerWidget {
                         Text(
                           intercontinental
                               ? l.icPlayoffIntro
-                              : l.wcPlayoffIntro,
+                              : wcPlayoffIntroText(l, data),
                           style: AppTypography.bodySmall.copyWith(
                             color: AppColors.onSurfaceVariant,
                           ),

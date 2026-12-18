@@ -13,7 +13,7 @@ import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/player_absence.dart';
 import 'package:fnm/domain/entities/player_role.dart';
 import 'package:fnm/domain/entities/tactics.dart';
-import 'package:fnm/domain/services/competition/rounds.dart';
+import 'package:fnm/domain/services/player/discipline.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -83,10 +83,11 @@ Future<Map<int, PlayerAbsence>> absencesForNextMatch(
   );
   final career = await ref.read(careerRepositoryProvider).byId(careerId);
   if (career == null) return stored;
-  final next = await ref
-      .read(competitionRepositoryProvider)
-      .nextFixtureForNation(careerId, career.nationId);
-  return next?.round == Rounds.friendly ? absencesForFriendly(stored) : stored;
+  final comp = ref.read(competitionRepositoryProvider);
+  final next = await comp.nextFixtureForNation(careerId, career.nationId);
+  // A friendly, or a match of another competition than a ban's, is not kept
+  // out of by it ([BanScopes]).
+  return absencesForFixture(comp, careerId, stored, next);
 }
 
 /// Everything the tactics screen needs for a save.
@@ -179,12 +180,9 @@ tacticDataProvider = FutureProvider.autoDispose.family<TacticData?, int>((
   );
   // The next match a friendly: a card ban does not keep anyone out of it
   // (see absencesForFriendly); he serves it in the next competitive game.
-  final next = await ref
-      .watch(competitionRepositoryProvider)
-      .nextFixtureForNation(careerId, career.nationId);
-  final absences = next?.round == Rounds.friendly
-      ? absencesForFriendly(stored)
-      : stored;
+  final comp = ref.watch(competitionRepositoryProvider);
+  final next = await comp.nextFixtureForNation(careerId, career.nationId);
+  final absences = await absencesForFixture(comp, careerId, stored, next);
   final called = availableSquad(fullPool, callUps);
   final pool = selectable(called, absences);
   // Resolve over the full pool so the XI renders even if a player was just

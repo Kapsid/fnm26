@@ -23586,4 +23586,34 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Κατάταξη των τέταρτων';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Δεύτερες ομάδες: οι $count καλύτερες πάνε στα μπαράζ';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Κίτρινο: οι $count καλύτερες δεύτερες ομάδες πάνε στα μπαράζ';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Οι πρώτοι των ομίλων προκρίθηκαν. Οι τελευταίες θέσεις της Ευρώπης κρίνονται σε διαδρομές μπαράζ τεσσάρων ομάδων (διαδρομές: $paths, ομάδες: $teams): $entrants. Ημιτελικοί ενός αγώνα στην έδρα του υψηλότερα κατατασσόμενου τον Μάρτιο, μετά ένας τελικός.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'οι $count καλύτερες δεύτερες ομάδες';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'οι $runnersUp καλύτερες δεύτερες ομάδες και οι $nationsCup καλύτεροι πρώτοι ομίλων του Κυπέλλου Εθνών που δεν έχουν προκριθεί';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'Οι $count καλύτερες δεύτερες ομάδες γεμίζουν όλες τις διαδρομές των μπαράζ ($paths), οπότε σε αυτόν τον κύκλο καμία θέση δεν περνά από το Κύπελλο Εθνών.';
+  }
 }

@@ -23438,4 +23438,34 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Kedudukan pasukan tempat ke-4';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Naib juara kumpulan: $count terbaik ke play-off';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Kuning: $count naib juara terbaik ke play-off';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Juara kumpulan sudah layak. Tempat terakhir Eropah ditentukan dalam laluan play-off empat pasukan (laluan: $paths, pasukan: $teams): $entrants. Separuh akhir satu perlawanan di tempat pilihan lebih tinggi pada Mac, kemudian satu final.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return '$count naib juara terbaik';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return '$runnersUp naib juara terbaik dan $nationsCup juara kumpulan terbaik Piala Negara-Negara yang belum layak';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return '$count naib juara terbaik mengisi semua $paths laluan play-off, jadi kitaran ini tiada tempat melalui Piala Negara-Negara.';
+  }
 }

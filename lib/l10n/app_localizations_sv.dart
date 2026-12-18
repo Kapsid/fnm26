@@ -23456,4 +23456,34 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Rangordning av fyrorna';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Grupptvåor: de $count bästa går till playoff';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Gult: de $count bästa grupptvåorna går till playoff';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Gruppsegrarna är klara. Europas sista platser avgörs i playoffvägar med fyra lag (vägar: $paths, lag: $teams): $entrants. Semifinaler över en match hos det högst seedade laget i mars, sedan en final.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'de $count bästa grupptvåorna';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'de $runnersUp bästa grupptvåorna och de $nationsCup bästa gruppsegrarna i Nations Cup som inte är klara';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'De $count bästa grupptvåorna fyller alla $paths playoffvägar, så ingen plats går via Nations Cup den här cykeln.';
+  }
 }

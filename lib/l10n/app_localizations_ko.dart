@@ -22716,4 +22716,34 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => '4위 팀 순위';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return '조 2위 팀: 상위 $count팀이 플레이오프로';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return '노란색: 조 2위 상위 $count팀이 플레이오프로';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return '조 1위 팀은 본선 진출. 유럽의 마지막 자리는 4팀씩의 플레이오프 경로에서 가려집니다(경로: $paths, 팀: $teams): $entrants. 3월에 상위 시드 홈에서 단판 준결승, 이어 단판 결승.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return '조 2위 상위 $count팀';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return '조 2위 상위 $runnersUp팀과 아직 진출하지 못한 네이션스컵 조 1위 상위 $nationsCup팀';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return '조 2위 상위 $count팀이 플레이오프 $paths개 경로를 모두 채우므로, 이번 사이클에는 네이션스컵을 통한 자리가 없습니다.';
+  }
 }

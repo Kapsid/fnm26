@@ -9,7 +9,6 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/repositories/drift_absence_repository.dart';
 import 'package:fnm/domain/entities/player_absence.dart';
 import 'package:fnm/domain/entities/team_id.dart';
-import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/player/discipline.dart';
 import 'package:fnm/domain/services/squad/absence_outlook.dart';
 import 'package:fnm/domain/services/squad/squad_selection.dart';
@@ -41,6 +40,12 @@ absenceOutlookProvider = FutureProvider.autoDispose
       final names = await ref
           .watch(competitionRepositoryProvider)
           .competitionNames(careerId);
+      final families = absences.values.any((a) => a.banMatches > 0)
+          ? await BanScopes.load(
+              ref.watch(competitionRepositoryProvider),
+              careerId,
+            )
+          : const <int, int>{};
       // The opponents by name and code, so a badge can say who he is back
       // for and not only when.
       final nations = await ref
@@ -58,6 +63,7 @@ absenceOutlookProvider = FutureProvider.autoDispose
           competitionNames: names,
           nationNames: nationNames,
           nationCodes: nationCodes,
+          banFamilies: families,
         );
         if (o != null) out[e.key] = o;
       }
@@ -84,10 +90,9 @@ Future<Map<int, PlayerAbsence>> absencesWatchedForNextMatch(
   );
   if (repo is DriftAbsenceRepository && repo.team != 0) return stored;
   if (!stored.values.any((a) => a.banMatches > 0)) return stored;
-  final next = await ref
-      .watch(competitionRepositoryProvider)
-      .nextFixtureForNation(careerId, nationId);
-  return next?.round == Rounds.friendly ? absencesForFriendly(stored) : stored;
+  final comp = ref.watch(competitionRepositoryProvider);
+  final next = await comp.nextFixtureForNation(careerId, nationId);
+  return absencesForFixture(comp, careerId, stored, next);
 }
 
 /// The compact badge text for an absence: why he is out and the way back

@@ -5930,5 +5930,11 @@
   "ncZoneFaded": "باهت: لم يُحسم بعد",
   "ncFourthsRanking": "ترتيب أصحاب المركز الرابع",
   "awardGoalkeeperOfYear": "أفضل حارس مرمى في العام",
-  "galaCatKeeper": "أفضل حارس مرمى"
+  "galaCatKeeper": "أفضل حارس مرمى",
+  "wcRunnersUpTableTitleBest": "الوصفاء: أفضل {count} يذهبون إلى الملحق",
+  "playoffCourseLegendBest": "الأصفر: أفضل {count} وصفاء يذهبون إلى الملحق",
+  "wcPlayoffIntroPaths": "متصدرو المجموعات تأهلوا. تُحسم آخر مقاعد أوروبا في مسارات ملحق من أربعة فرق (المسارات: {paths}، الفرق: {teams}): {entrants}. نصف نهائي من مباراة واحدة على أرض الأعلى تصنيفًا في مارس، ثم نهائي واحد.",
+  "wcPlayoffEntrantsRunnersUp": "أفضل {count} وصفاء",
+  "wcPlayoffEntrantsMixed": "أفضل {runnersUp} وصفاء وأفضل {nationsCup} من متصدري مجموعات كأس الأمم غير المتأهلين",
+  "ncRouteNone": "أفضل {count} وصفاء يملؤون كل مسارات الملحق الـ{paths}، لذا لا يذهب أي مقعد عبر كأس الأمم في هذه الدورة."
 }

@@ -23661,4 +23661,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Classement des quatrièmes';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Deuxièmes de groupe : les $count meilleurs vont en barrage';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Jaune : les $count meilleurs deuxièmes de groupe vont en barrage';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Les premiers de groupe sont qualifiés. Les dernières places de l\'Europe se jouent dans des voies de barrage à quatre équipes (voies : $paths, équipes : $teams) : $entrants. Demi-finales sur un match chez la tête de série la mieux classée en mars, puis une finale unique.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'les $count meilleurs deuxièmes de groupe';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'les $runnersUp meilleurs deuxièmes de groupe et les $nationsCup meilleurs premiers de groupe de la Coupe des nations encore non qualifiés';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'Les $count meilleurs deuxièmes de groupe remplissent les $paths voies de barrage, donc aucune place ne passe par la Coupe des nations lors de ce cycle.';
+  }
 }

@@ -5,6 +5,7 @@
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/player_absence.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
+import 'package:fnm/domain/services/player/discipline.dart';
 
 /// One scheduled match a player sits out, or comes back for: its date and
 /// who it is against, by id and as the [AbsenceOutlooks.forAbsence] caller's
@@ -93,8 +94,15 @@ abstract final class AbsenceOutlooks {
     Map<int, String> competitionNames = const {},
     Map<int, String> nationNames = const {},
     Map<int, String> nationCodes = const {},
+    Map<int, int> banFamilies = const {},
   }) {
     if (absence == null || absence.isAvailable) return null;
+    // A ban covers only its own competition's matches ([BanScopes]): a
+    // match of another competition is played as a friendly is, neither kept
+    // out of nor serving the ban.
+    bool covered(Fixture f) =>
+        f.round != Rounds.friendly &&
+        BanScopes.applies(absence.banCompetition, f.competitionId, banFamilies);
     final fixtures = [...upcoming]..sort((a, b) => a.date.compareTo(b.date));
     // A ban is served only by COMPETITIVE matches and does not apply to a
     // friendly (`absencesForFriendly`): he may play a friendly while banned,
@@ -126,8 +134,7 @@ abstract final class AbsenceOutlooks {
     }
 
     for (var i = 0; i < fixtures.length; i++) {
-      final friendly = fixtures[i].round == Rounds.friendly;
-      final banned = !friendly && served < absence.banMatches;
+      final banned = covered(fixtures[i]) && served < absence.banMatches;
       final injured = i < absence.injuryMatches;
       if (!injured && served >= absence.banMatches) {
         back = back < 0 ? i : back;
@@ -193,13 +200,20 @@ abstract final class AbsenceOutlooks {
   /// in order, friendlies skipped (a ban neither keeps him out of one nor is
   /// served by it). [unscheduled] is what is left of the ban past the last
   /// competitive fixture on the calendar.
+  ///
+  /// Only matches of the competition the ban was earned in ([banCompetition],
+  /// 0 when unknown: every competitive match) count, by [BanScopes].
   static ({List<Fixture> matches, int unscheduled}) banFixtures(
     List<Fixture> upcoming,
-    int banMatches,
-  ) {
+    int banMatches, {
+    int banCompetition = 0,
+    Map<int, int> banFamilies = const {},
+  }) {
     final competitive = [
       for (final f in upcoming)
-        if (f.round != Rounds.friendly) f,
+        if (f.round != Rounds.friendly &&
+            BanScopes.applies(banCompetition, f.competitionId, banFamilies))
+          f,
     ]..sort((a, b) => a.date.compareTo(b.date));
     final matches = competitive.take(banMatches.clamp(0, 99)).toList();
     return (matches: matches, unscheduled: banMatches - matches.length);

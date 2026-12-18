@@ -5930,5 +5930,11 @@
   "ncZoneFaded": "کم‌رنگ: هنوز قطعی نیست",
   "ncFourthsRanking": "رده‌بندی تیم‌های چهارم",
   "awardGoalkeeperOfYear": "دروازه‌بان سال",
-  "galaCatKeeper": "بهترین دروازه‌بان"
+  "galaCatKeeper": "بهترین دروازه‌بان",
+  "wcRunnersUpTableTitleBest": "تیم‌های دوم: {count} تیم برتر به پلی‌آف می‌روند",
+  "playoffCourseLegendBest": "زرد: {count} تیم دوم برتر به پلی‌آف می‌روند",
+  "wcPlayoffIntroPaths": "تیم‌های اول گروه‌ها صعود کرده‌اند. آخرین سهمیه‌های اروپا در مسیرهای پلی‌آف چهارتیمی تعیین می‌شود (مسیرها: {paths}، تیم‌ها: {teams}): {entrants}. نیمه‌نهایی تک‌بازی در خانه تیم بالاتر در ماه مارس، سپس یک فینال.",
+  "wcPlayoffEntrantsRunnersUp": "{count} تیم دوم برتر",
+  "wcPlayoffEntrantsMixed": "{runnersUp} تیم دوم برتر و {nationsCup} تیم اول برتر گروه‌های جام ملت‌ها که هنوز صعود نکرده‌اند",
+  "ncRouteNone": "{count} تیم دوم برتر همه {paths} مسیر پلی‌آف را پر می‌کنند، پس در این دوره هیچ سهمیه‌ای از مسیر جام ملت‌ها نمی‌گذرد."
 }

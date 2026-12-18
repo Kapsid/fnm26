@@ -23358,4 +23358,34 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'चौथे स्थान की टीमों की रैंकिंग';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'ग्रुप उपविजेता: सर्वश्रेष्ठ $count प्ले-ऑफ़ में';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'पीला: सर्वश्रेष्ठ $count उपविजेता टीमें प्ले-ऑफ़ में जाती हैं';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'ग्रुप विजेता क्वालीफ़ाई कर चुके हैं। यूरोप की आख़िरी जगहें चार टीमों वाले प्ले-ऑफ़ रास्तों में तय होती हैं (रास्ते: $paths, टीमें: $teams): $entrants। मार्च में ऊँची सीड वाली टीम के मैदान पर एक मैच का सेमीफ़ाइनल, फिर एक फ़ाइनल।';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'सर्वश्रेष्ठ $count उपविजेता टीमें';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'सर्वश्रेष्ठ $runnersUp उपविजेता टीमें और नेशंस कप के सर्वश्रेष्ठ $nationsCup ग्रुप विजेता जो अभी क्वालीफ़ाई नहीं हुए';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'सर्वश्रेष्ठ $count उपविजेता टीमें प्ले-ऑफ़ के सभी $paths रास्ते भर देती हैं, इसलिए इस चक्र में नेशंस कप के ज़रिए कोई जगह नहीं है।';
+  }
 }

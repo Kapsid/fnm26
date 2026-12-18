@@ -23909,4 +23909,34 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Clasamentul locurilor 4';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Ocupantele locului doi: cele mai bune $count merg la baraj';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Galben: cele mai bune $count ocupante ale locului doi merg la baraj';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Câștigătoarele grupelor s-au calificat. Ultimele locuri ale Europei se decid în drumuri de baraj cu patru echipe (drumuri: $paths, echipe: $teams): $entrants. În martie, semifinale într-o singură manșă la echipa mai bine clasată, apoi o singură finală.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'cele mai bune $count ocupante ale locului doi';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'cele mai bune $runnersUp ocupante ale locului doi și cele mai bune $nationsCup câștigătoare de grupă din Cupa Națiunilor încă necalificate';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'Cele mai bune $count ocupante ale locului doi umplu toate drumurile barajului ($paths), așa că niciun loc nu trece prin Cupa Națiunilor în acest ciclu.';
+  }
 }

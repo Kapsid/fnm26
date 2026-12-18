@@ -5930,5 +5930,11 @@
   "ncZoneFaded": "Estompé : pas encore décidé",
   "ncFourthsRanking": "Classement des quatrièmes",
   "awardGoalkeeperOfYear": "Gardien de l'année",
-  "galaCatKeeper": "Meilleur gardien"
+  "galaCatKeeper": "Meilleur gardien",
+  "wcRunnersUpTableTitleBest": "Deuxièmes de groupe : les {count} meilleurs vont en barrage",
+  "playoffCourseLegendBest": "Jaune : les {count} meilleurs deuxièmes de groupe vont en barrage",
+  "wcPlayoffIntroPaths": "Les premiers de groupe sont qualifiés. Les dernières places de l'Europe se jouent dans des voies de barrage à quatre équipes (voies : {paths}, équipes : {teams}) : {entrants}. Demi-finales sur un match chez la tête de série la mieux classée en mars, puis une finale unique.",
+  "wcPlayoffEntrantsRunnersUp": "les {count} meilleurs deuxièmes de groupe",
+  "wcPlayoffEntrantsMixed": "les {runnersUp} meilleurs deuxièmes de groupe et les {nationsCup} meilleurs premiers de groupe de la Coupe des nations encore non qualifiés",
+  "ncRouteNone": "Les {count} meilleurs deuxièmes de groupe remplissent les {paths} voies de barrage, donc aucune place ne passe par la Coupe des nations lors de ce cycle."
 }

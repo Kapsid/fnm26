@@ -23588,4 +23588,34 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Clasificación de los cuartos';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Segundos de grupo: los $count mejores van a la repesca';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Amarillo: los $count mejores segundos van a la repesca';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Los primeros de grupo están clasificados. Las últimas plazas de Europa se deciden en caminos de repesca de cuatro equipos (caminos: $paths, equipos: $teams): $entrants. Semifinales a partido único en casa del mejor cabeza de serie en marzo y luego una final única.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'los $count mejores segundos';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'los $runnersUp mejores segundos y los $nationsCup mejores primeros de grupo de la Copa de las Naciones aún sin clasificar';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'Los $count mejores segundos llenan los $paths caminos de repesca, así que ninguna plaza pasa por la Copa de las Naciones en este ciclo.';
+  }
 }

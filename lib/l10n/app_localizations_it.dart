@@ -23574,4 +23574,34 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Classifica delle quarte';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Seconde classificate: le migliori $count vanno agli spareggi';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Giallo: le migliori $count seconde vanno agli spareggi';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Le vincitrici dei gironi sono qualificate. Gli ultimi posti dell\'Europa si decidono in percorsi di spareggio a quattro squadre (percorsi: $paths, squadre: $teams): $entrants. Semifinali in gara unica in casa della testa di serie migliore a marzo, poi una finale secca.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'le migliori $count seconde';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'le migliori $runnersUp seconde e le migliori $nationsCup vincitrici dei gironi della Coppa delle Nazioni non ancora qualificate';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'Le migliori $count seconde riempiono tutti i $paths percorsi degli spareggi, quindi in questo ciclo nessun posto passa dalla Coppa delle Nazioni.';
+  }
 }

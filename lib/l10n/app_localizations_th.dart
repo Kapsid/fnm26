@@ -23088,4 +23088,34 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'อันดับทีมที่ 4 ของกลุ่ม';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'ทีมอันดับสองของกลุ่ม: $count ทีมที่ดีที่สุดได้ไปเพลย์ออฟ';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'สีเหลือง: ทีมอันดับสองที่ดีที่สุด $count ทีมได้ไปเพลย์ออฟ';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'แชมป์กลุ่มผ่านเข้ารอบแล้ว ที่นั่งสุดท้ายของยุโรปตัดสินในเส้นทางเพลย์ออฟสายละสี่ทีม (สาย: $paths, ทีม: $teams): $entrants รอบรองชนะเลิศนัดเดียวในบ้านทีมวางที่สูงกว่าในเดือนมีนาคม แล้วนัดชิงนัดเดียว';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'ทีมอันดับสองที่ดีที่สุด $count ทีม';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'ทีมอันดับสองที่ดีที่สุด $runnersUp ทีม และแชมป์กลุ่มเนชันส์คัพที่ดีที่สุดที่ยังไม่ผ่าน $nationsCup ทีม';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'ทีมอันดับสองที่ดีที่สุด $count ทีมเต็มเส้นทางเพลย์ออฟทั้ง $paths สาย รอบนี้จึงไม่มีที่นั่งผ่านเนชันส์คัพ';
+  }
 }

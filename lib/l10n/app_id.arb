@@ -5930,5 +5930,11 @@
   "ncZoneFaded": "Pudar: belum pasti",
   "ncFourthsRanking": "Peringkat tim posisi ke-4",
   "awardGoalkeeperOfYear": "Kiper Terbaik Tahun Ini",
-  "galaCatKeeper": "Kiper Terbaik"
+  "galaCatKeeper": "Kiper Terbaik",
+  "wcRunnersUpTableTitleBest": "Runner-up grup: {count} terbaik masuk play-off",
+  "playoffCourseLegendBest": "Kuning: {count} runner-up terbaik masuk play-off",
+  "wcPlayoffIntroPaths": "Para juara grup sudah lolos. Tempat terakhir Eropa diperebutkan di jalur play-off empat tim (jalur: {paths}, tim: {teams}): {entrants}. Semifinal satu laga di kandang unggulan lebih tinggi pada Maret, lalu satu final.",
+  "wcPlayoffEntrantsRunnersUp": "{count} runner-up terbaik",
+  "wcPlayoffEntrantsMixed": "{runnersUp} runner-up terbaik dan {nationsCup} juara grup terbaik Piala Bangsa-Bangsa yang belum lolos",
+  "ncRouteNone": "{count} runner-up terbaik mengisi semua {paths} jalur play-off, jadi siklus ini tidak ada tempat lewat Piala Bangsa-Bangsa."
 }

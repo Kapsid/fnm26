@@ -5930,5 +5930,11 @@
   "ncZoneFaded": "Haalea: ei vielä ratkaistu",
   "ncFourthsRanking": "Neljänsien sijoitus",
   "awardGoalkeeperOfYear": "Vuoden maalivahti",
-  "galaCatKeeper": "Paras maalivahti"
+  "galaCatKeeper": "Paras maalivahti",
+  "wcRunnersUpTableTitleBest": "Lohkokakkoset: parhaat {count} menevät jatkokarsintaan",
+  "playoffCourseLegendBest": "Keltainen: parhaat {count} lohkokakkosta menevät jatkokarsintaan",
+  "wcPlayoffIntroPaths": "Lohkovoittajat ovat jatkossa. Euroopan viimeiset paikat ratkaistaan neljän joukkueen jatkokarsintapoluilla (polkuja: {paths}, joukkueita: {teams}): {entrants}. Yhden ottelun välierät paremmin sijoitetun kotona maaliskuussa, sitten yksi finaali.",
+  "wcPlayoffEntrantsRunnersUp": "parhaat {count} lohkokakkosta",
+  "wcPlayoffEntrantsMixed": "parhaat {runnersUp} lohkokakkosta ja parhaat {nationsCup} Nations Cupin lohkovoittajaa, jotka eivät ole vielä jatkossa",
+  "ncRouteNone": "Parhaat {count} lohkokakkosta täyttävät kaikki jatkokarsinnan polut ({paths}), joten Nations Cupin kautta ei mene tässä syklissä yhtään paikkaa."
 }
