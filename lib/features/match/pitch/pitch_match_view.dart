@@ -252,6 +252,10 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
   @visibleForTesting
   List<String> get debugLastNames => _actors?.lastNames ?? const [];
 
+  /// The camera's magnification now (for tests).
+  @visibleForTesting
+  double get debugCameraScale => _camera.scale;
+
   /// Where the last frame drew the stadium image (for tests).
   @visibleForTesting
   Rect? get debugStadiumRect => _stadiumRect;
@@ -271,7 +275,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       if (t > 14) _confettiTicker.stop();
     });
     _cameraTicker = createTicker(_onCameraTick);
-    widget.shootout?.active.addListener(_kickCamera);
+    widget.shootout?.active.addListener(_onCloseUp);
     _penalty = _penaltyFor(widget.script);
     _live
       ..setScore(widget.score, at: _seconds)
@@ -318,8 +322,11 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       widget.clock.addListener(_onClock);
     }
     if (!identical(old.shootout, widget.shootout)) {
-      old.shootout?.active.removeListener(_kickCamera);
-      widget.shootout?.active.addListener(_kickCamera);
+      old.shootout?.active.removeListener(_onCloseUp);
+      widget.shootout?.active.addListener(_onCloseUp);
+      // The match screen makes its stage and starts it before handing it
+      // in: already up, it never tells the listener.
+      _onCloseUp();
     }
     if (old.zoom != widget.zoom || old.viewStyle != widget.viewStyle) {
       _kickCamera();
@@ -352,7 +359,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
   @override
   void dispose() {
     widget.clock.removeListener(_onClock);
-    widget.shootout?.active.removeListener(_kickCamera);
+    widget.shootout?.active.removeListener(_onCloseUp);
     _cameraTicker.dispose();
     _camera.dispose();
     _bakeGeneration++;
@@ -412,6 +419,17 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       _confettiTicker.stop();
       _confetti.value = null;
     }
+  }
+
+  /// A close-up came up (or went): it is framed by its own painter, so the
+  /// camera goes straight to the whole picture for it, whatever the
+  /// manager's zoom (owner, 2026-12: "a shootout at 3x, Immersive figures,
+  /// is zoomed in more"), then eases back to his level after.
+  void _onCloseUp() {
+    if (_closeUp && !_camera.isIdentity) {
+      _camera.step(0, Offset.zero, 1, snap: true);
+    }
+    _kickCamera();
   }
 
   /// Runs the camera's ticker while it has work: while the clock runs (it
@@ -476,6 +494,10 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
         CameraDirector.boundsFor(PitchMatchView.projectionFor(drawSize)),
       );
       _cameraClock = double.nan;
+    }
+    // A close-up's frame is its own: never through the zoom.
+    if (_closeUp && !_camera.isIdentity) {
+      _camera.step(0, Offset.zero, 1, snap: true);
     }
     final level = _zoom.magFor(drawSize);
     if (!_cameraTicker.isActive &&

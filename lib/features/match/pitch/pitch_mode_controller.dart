@@ -361,17 +361,30 @@ class PitchModeController {
     _next = null;
     _spliceAt = null;
     _playback = pb;
+    // The old picture played out to its final whistle: so does the new
+    // one, never back into the match.
+    final over = t >= old.pacer.total;
     final m = old.pacer.matchAt(t);
-    var to = pb.pacer.screenAt(m.minute, m.stoppage, within: m.within);
+    var to = over
+        ? pb.pacer.total
+        : pb.pacer.screenAt(m.minute, m.stoppage, within: m.within);
     // Exactly the frame it was told from, at the splice.
-    if (t <= at || to < pb.start) to = pb.start;
+    if (!over && (t <= at || to < pb.start)) to = pb.start;
+    // Playing on, it plays on. A new pacing shorter than the old screen time
+    // (a quicker speed late in the match: 90+2 at 1x is past the whole match
+    // at 2x) clamps the clock to its end as the pacer is swapped, which
+    // stops its ticker; the seek then put it back in the match stopped, and
+    // nothing played it again (owner, 2026-12: "the 2D match froze for
+    // good right after I changed the speed, at 46' and at 90+2").
+    final playing = c.playing;
     _busy = true;
     c
       ..pacer = pb.pacer
       ..speed = pitchRateForStep(_nextSpeed)
       ..seek(to);
+    if (playing && !c.playing && !c.finished) c.play();
     _busy = false;
-    _lastT = pb.start;
+    _lastT = over ? c.value : pb.start;
   }
 
   /// Moves the clock to [t] without it reading as play: nothing between
