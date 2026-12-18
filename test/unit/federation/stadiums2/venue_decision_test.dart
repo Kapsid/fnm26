@@ -244,8 +244,16 @@ void main() {
         );
         expect(tag, VenueTag.risk);
         expect(VenueVerdict.board(_row(tag, best - 0.3)), lessThan(0));
-        // No warning, no penalty.
+        // No warning, no penalty, even half empty after a bad run.
         expect(VenueVerdict.board(_row(VenueTag.usual, best)), 0);
+        expect(
+          VenueVerdict.board(_row(VenueTag.usual, 0.4, badRun: true)),
+          0,
+        );
+        expect(
+          VenueVerdict.board(_row(VenueTag.risk, 0.2, badRun: true)),
+          VenueVerdict.riskDropped + VenueVerdict.halfEmptyAfterBadRun,
+        );
       });
 
       test('a knockout is held closer to the best than a qualifier', () {
@@ -277,14 +285,14 @@ void main() {
   });
 }
 
-StadiumVerdictRow _row(VenueTag tag, double fill) => (
+StadiumVerdictRow _row(VenueTag tag, double fill, {bool badRun = false}) => (
   tag: tag,
   chosen: true,
   fill: fill,
   price: TicketPrice.normal,
   scored: 0,
   conceded: 1,
-  badRun: false,
+  badRun: badRun,
   date: DateTime(2026),
 );
 

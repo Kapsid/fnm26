@@ -284,7 +284,13 @@ abstract final class VenueVerdict {
       case _:
         break;
     }
-    if (r.fill < halfEmpty && r.badRun) out += halfEmptyAfterBadRun;
+    // A half-empty ground after a bad run costs only when it carried the
+    // board's warning and he chose it (1.2.2): never the automatic ground,
+    // nor the best a small nation has, whose crowd stays away wherever it
+    // plays.
+    if (r.fill < halfEmpty && r.badRun && r.chosen && r.tag == VenueTag.risk) {
+      out += halfEmptyAfterBadRun;
+    }
     return out;
   }
 
