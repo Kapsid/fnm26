@@ -677,6 +677,12 @@ abstract final class YouthRealHistory {
       champion: 'Brazil',
       runnerUp: 'Uruguay',
     ),
+    (
+      competition: 'u19:southAmerica',
+      year: 2025,
+      champion: 'Brazil',
+      runnerUp: 'Argentina',
+    ),
     // South America's U-23 continental qualifying tournament.
     (
       competition: 'u21:southAmerica',
