@@ -695,7 +695,7 @@ class _CornerPlan extends _DeadBallPlan {
         // picture cuts to the corner ready.
         if (!wentOut &&
             now.flight == null &&
-            paceEnd - start >= 5 &&
+            len >= 5 &&
             now.ball.distanceTo(ballSpot) > 8 &&
             now.ball.distanceTo(out) < 35 &&
             _inPlay(now.ball)) {
@@ -723,7 +723,7 @@ class _CornerPlan extends _DeadBallPlan {
         // Out over the goal line first, when there is time, then onto the
         // arc.
         if (!wentOut &&
-            paceEnd - start >= 4 &&
+            len >= 4 &&
             now.ball.distanceTo(ballSpot) > 8 &&
             now.ball.distanceTo(out) < 35 &&
             _inPlay(now.ball)) {
@@ -1373,7 +1373,10 @@ class _FreeKickPlan extends _DeadBallPlan {
       final tk = now.players[taker];
       final set =
           ballSet(now) &&
-          _wallSet(now) &&
+          // After the cut to it ready the wall is up as cut, never waited
+          // for again (timed to a plain set piece's deadline, a goal's
+          // free kick cut to early was otherwise never taken).
+          (_wallSet(now) || (secondCut && t >= heldUntil)) &&
           _clear(now) &&
           blockerSet(now) &&
           (!danger || t >= latest || _marksNear(now)) &&
