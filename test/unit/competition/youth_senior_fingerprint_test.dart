@@ -133,7 +133,14 @@ import '../../helpers/test_database.dart';
 /// laddered 16, 12 and 7 instead of 16 and 19, so its League B and C groups,
 /// the boundary moves and play-offs, and every result after them, move.
 /// Before it, both were 104887_564d266db33a970.
-const String kSeniorCycleFingerprint = '104776_248228185ceb44cc';
+///
+/// Both re-pinned again on 2026-12-18 for the Pan-Arab Cup (1.2.2,
+/// `RegionalCups.panArab`): the cycle's December before the World
+/// Championship now plays its qualifying ties, four groups, quarter-finals,
+/// semi-finals and final, so the ranking and every result after them move.
+/// Before it, the branch it was built on read 104799_77c908492fd3cc82 (the
+/// pin, 104776_248228185ceb44cc, was already stale there from merged work).
+const String kSeniorCycleFingerprint = '106066_3468d2172339ef9b';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -149,7 +156,7 @@ const String kSeniorCycleFingerprint = '104776_248228185ceb44cc';
 /// man and below, who start no senior match and sit on no senior bench
 /// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '104776_248228185ceb44cc';
+    '106066_3468d2172339ef9b';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each
