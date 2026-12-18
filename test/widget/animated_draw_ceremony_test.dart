@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/routing/app_router.dart';
+import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_theme.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/domain/entities/enums.dart';
@@ -181,16 +182,12 @@ void main() {
   });
 
   group('themes', () {
-    test('each competition picks its own muted accent', () {
+    test('every competition wears the same silver; only the motif '
+        'differs', () {
       final europe = DrawTheme.continental(Confederation.europe, title: '');
       final africa = DrawTheme.continental(Confederation.africa, title: '');
       final gulf = DrawTheme.regional(0, title: '');
       final sea = DrawTheme.regional(1, title: '');
-      expect(world.accent, DrawTheme.inkAccent);
-      expect(
-        europe.accent,
-        DrawTheme.muted(DrawTheme.continentalAccent(Confederation.europe)),
-      );
       final accents = {
         world.accent,
         europe.accent,
@@ -198,7 +195,8 @@ void main() {
         gulf.accent,
         sea.accent,
       };
-      expect(accents, hasLength(5));
+      expect(accents, {DrawTheme.silver});
+      expect(DrawTheme.silver, AppColors.ySilver);
       expect(gulf.motif, DrawMotif.dunes);
       expect(sea.motif, DrawMotif.ripples);
       expect(europe.motif, DrawMotif.hatch);
@@ -335,10 +333,8 @@ void main() {
     final theme = tester
         .widget<AnimatedDrawCeremony>(find.byType(AnimatedDrawCeremony))
         .theme;
-    expect(
-      theme.accent,
-      DrawTheme.muted(DrawTheme.continentalAccent(Confederation.europe)),
-    );
+    expect(theme.accent, DrawTheme.silver);
+    expect(theme.motif, DrawMotif.hatch);
     await tester.tap(find.byKey(AnimatedDrawCeremony.skipKey));
     await tester.pump();
     expect(tester.takeException(), isNull);

@@ -24,8 +24,9 @@ import 'package:fnm/shared/widgets/widgets.dart';
 /// takes a 1px tick. The other pots wait as a strip of counters, and the
 /// bowl is refilled from the next one when it empties.
 ///
-/// House style: flat fills, 1px lines, mono capitals, one muted accent and
-/// a thin-line motif per competition ([DrawTheme]); no gradients, glows or
+/// House style: the app's silver on black (owner, 2026-12): black panels,
+/// flat silver ([AppColors.ySilver]) 1px lines, mono capitals, a thin-line
+/// motif per competition ([DrawTheme]); no gradients, glows, cup colours or
 /// springs. Purely presentational: the groups are already drawn, and the
 /// balls come out in [drawRevealOrder], the classic [DrawCeremony]'s order.
 class AnimatedDrawCeremony extends StatefulWidget {
@@ -459,7 +460,7 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
       key: AnimatedDrawCeremony.headerKey,
       height: 52,
       decoration: const BoxDecoration(
-        color: AppColors.surfaceContainerLow,
+        color: AppColors.surfaceContainerLowest,
         border: Border(bottom: BorderSide(color: AppColors.outlineVariant)),
       ),
       child: Stack(
@@ -468,7 +469,7 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
             child: CustomPaint(
               painter: DrawMotifPainter(
                 t.motif,
-                t.accent.withValues(alpha: 0.10),
+                t.accent.withValues(alpha: 0.07),
               ),
             ),
           ),
@@ -478,7 +479,7 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
             ),
             child: Row(
               children: [
-                Container(width: 3, height: 26, color: t.accent),
+                Container(width: 2, height: 26, color: t.accent),
                 const SizedBox(width: AppSpacing.sm + 2),
                 Expanded(
                   child: Column(
@@ -669,12 +670,12 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
           key: _cardKeys[gi],
           padding: const EdgeInsets.fromLTRB(10, 4, 10, 6),
           decoration: BoxDecoration(
-            color: AppColors.surfaceContainerLow,
+            color: AppColors.surfaceContainerLowest,
             borderRadius: AppRadii.smAll,
             border: Border.all(
               color: target
-                  ? accent.withValues(alpha: 0.7)
-                  : AppColors.outlineVariant,
+                  ? accent
+                  : AppColors.ySilverMuted.withValues(alpha: 0.45),
             ),
           ),
           child: Column(
@@ -692,7 +693,7 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
                           child: _OutlinedLetter(
                             group.name,
                             size: headH - 6,
-                            color: target ? accent : AppColors.onSurfaceVariant,
+                            color: target ? accent : AppColors.ySilverMuted,
                           ),
                         ),
                       ),
@@ -701,7 +702,7 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
                       '$filled/${group.nationIds.length}',
                       style: AppTypography.labelSmall.copyWith(
                         fontSize: 10,
-                        color: AppColors.outline,
+                        color: AppColors.ySilverMuted,
                       ),
                     ),
                   ],
@@ -743,7 +744,7 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
           padding: const EdgeInsets.only(bottom: 3),
           child: Container(
             height: 1,
-            color: AppColors.outlineVariant.withValues(alpha: 0.5),
+            color: AppColors.ySilverMuted.withValues(alpha: 0.25),
           ),
         ),
       ),
@@ -754,6 +755,12 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
     final own = id == widget.highlightNationId;
     final accent = widget.theme.accent;
     final seeds = widget.placeholderSeeds[id];
+    // The nation drawn last wears a flat silver fill with dark ink, like
+    // the trait chips, until the next one lands.
+    final latest = !done && _landed > 0 && _steps[_landed - 1].nationId == id;
+    final ink = latest
+        ? AppColors.onMedalSilver
+        : (own ? accent : AppColors.onSurface);
     final row = Row(
       children: [
         _potIndex(slot),
@@ -767,8 +774,10 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
                   style: AppTypography.labelSmall.copyWith(
                     fontSize: 11,
                     letterSpacing: 0.4,
-                    color: own ? accent : AppColors.onSurface,
-                    fontWeight: own ? FontWeight.w700 : FontWeight.w500,
+                    color: ink,
+                    fontWeight: own || latest
+                        ? FontWeight.w700
+                        : FontWeight.w500,
                   ),
                 ),
         ),
@@ -781,6 +790,19 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
       child: Stack(
         key: own ? AnimatedDrawCeremony.ownRowKey : null,
         children: [
+          if (latest)
+            const PositionedDirectional(
+              start: 14,
+              end: 0,
+              top: 1,
+              bottom: 1,
+              child: const DecoratedBox(
+                decoration: BoxDecoration(
+                  color: AppColors.ySilver,
+                  borderRadius: BorderRadius.all(Radius.circular(2)),
+                ),
+              ),
+            ),
           Positioned.fill(child: row),
           PositionedDirectional(
             start: 14,
@@ -789,7 +811,9 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
             child: _Tick(
               key: ValueKey('tick-$id'),
               animate: id == _justLanded,
-              settle: own ? accent : AppColors.outlineVariant,
+              settle: own
+                  ? accent
+                  : AppColors.ySilverMuted.withValues(alpha: 0.45),
               flash: accent,
               thickness: own ? 2 : 1,
             ),
@@ -953,7 +977,8 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
           c,
           ballD,
           rot,
-          id == widget.highlightNationId ? accent : AppColors.outline,
+          id == widget.highlightNationId ? accent : AppColors.ySilverMuted,
+          ring: id == widget.highlightNationId,
         ),
       );
     }
@@ -972,12 +997,22 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
     if (rise > 0 && fly < 1) {
       final c = Offset.lerp(pickFrom ?? centre, centre, rise)!;
       final d = ballD + (bigD - ballD) * rise;
-      final rot = pickRot * (1 - rise) + twist * 0.7 * (1 - open);
+      // A real ball taken out: it rolls a little as it rises, settles with
+      // a small rock while it hangs, then the halves twist before parting.
+      final pause = at(DrawPhase.pause);
+      final rock = sin(pause * pi * 2) * 0.12 * (1 - pause);
+      final rot =
+          pickRot * (1 - rise) +
+          sin(rise * pi) * 0.5 +
+          rock +
+          twist * 0.7 * (1 - open);
       big = _BallSpec(
         c,
         d,
         rot,
         accent,
+        ring: own,
+        shadow: false,
         split: open * slipW * 0.48,
         opacity: 1 - Curves.easeIn.transform((fly / 0.4).clamp(0.0, 1.0)),
         seamWidth: 1.5,
@@ -1102,6 +1137,8 @@ class _BallSpec {
     this.split = 0,
     this.opacity = 1,
     this.seamWidth = 1,
+    this.ring = false,
+    this.shadow = true,
   });
 
   final Offset centre;
@@ -1113,6 +1150,12 @@ class _BallSpec {
   final double split;
   final double opacity;
   final double seamWidth;
+
+  /// A thin silver ring around the ball: the manager's own nation.
+  final bool ring;
+
+  /// A soft contact shadow under it (the balls lying in the bowl).
+  final bool shadow;
 }
 
 /// The bowl in line, its balls flat with a rim and a seam, and the ball
@@ -1136,13 +1179,20 @@ class _StagePainter extends CustomPainter {
   final double left;
   final double right;
 
-  static const Color _ballFill = Color(0xFF34373B);
-  static const Color _bowlFill = Color(0xFF17191B);
+  /// The ball's silver, lit from the upper left: its face, its body and
+  /// its shaded edge. Shading lives on the balls alone.
+  static const Color _ballLight = Color(0xFFE4E7EA);
+  static const Color _ballMid = AppColors.ySilverPressed;
+  static const Color _ballDark = Color(0xFF4C5157);
+
+  /// The seam and the inside of an opened ball.
+  static const Color _seamInk = AppColors.onMedalSilver;
+  static const Color _bowlFill = AppColors.surfaceContainerLowest;
 
   @override
   void paint(Canvas canvas, Size size) {
     final line = Paint()
-      ..color = AppColors.outlineVariant
+      ..color = AppColors.ySilverMuted.withValues(alpha: 0.35)
       ..strokeWidth = 1;
     canvas.drawLine(Offset(left, baseline), Offset(right, baseline), line);
 
@@ -1164,7 +1214,7 @@ class _StagePainter extends CustomPainter {
       ..drawPath(
         shell,
         Paint()
-          ..color = rim.withValues(alpha: 0.85)
+          ..color = rim
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.5,
       )
@@ -1182,64 +1232,136 @@ class _StagePainter extends CustomPainter {
       Offset(bowl.left - 8, bowl.top),
       Offset(bowl.right + 8, bowl.top),
       Paint()
-        ..color = rim.withValues(alpha: 0.85)
+        ..color = rim
         ..strokeWidth = 1,
     );
     if (big != null) _ball(canvas, big!);
   }
 
+  /// The sphere's shading for a ball of radius [r], lit from the upper
+  /// left of the screen whatever the ball's [rotation].
+  Shader _shade(double r, double rotation, double opacity, Offset at) {
+    final light = Offset(-0.38 * r, -0.42 * r);
+    final c = cos(-rotation);
+    final s = sin(-rotation);
+    final local = Offset(
+      light.dx * c - light.dy * s,
+      light.dx * s + light.dy * c,
+    );
+    return RadialGradient(
+      center: Alignment(local.dx / r, local.dy / r),
+      radius: 1.25,
+      colors: [
+        _ballLight.withValues(alpha: opacity),
+        _ballMid.withValues(alpha: opacity),
+        _ballDark.withValues(alpha: opacity),
+      ],
+      stops: const [0, 0.45, 1],
+    ).createShader(Rect.fromCircle(center: at, radius: r));
+  }
+
   void _ball(Canvas canvas, _BallSpec b) {
     if (b.opacity <= 0) return;
-    final r = b.d / 2;
-    final fill = Paint()..color = _ballFill.withValues(alpha: b.opacity);
+    final r = b.d / 2 - 0.75;
+    final o = b.opacity;
     final edge = Paint()
-      ..color = b.rim.withValues(alpha: b.opacity)
+      ..color = _ballDark.withValues(alpha: o)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = b.d > 40 ? 1.5 : 1;
+      ..strokeWidth = 1;
     final seam = Paint()
-      ..color = b.rim.withValues(alpha: 0.75 * b.opacity)
+      ..color = _seamInk.withValues(alpha: 0.55 * o)
       ..style = PaintingStyle.stroke
       ..strokeWidth = b.seamWidth;
+    final spec = Paint()..color = Colors.white.withValues(alpha: 0.75 * o);
     canvas
       ..save()
       ..translate(b.centre.dx, b.centre.dy);
+    if (b.shadow) {
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(0, r * 0.9),
+          width: r * 1.6,
+          height: r * 0.42,
+        ),
+        Paint()
+          ..color = Colors.black.withValues(alpha: 0.45 * o)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, max(1, r * 0.14)),
+      );
+    }
+    if (b.ring) {
+      canvas.drawCircle(
+        Offset.zero,
+        r + 2.5,
+        Paint()
+          ..color = b.rim.withValues(alpha: o)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1,
+      );
+    }
+    // The small, sharp highlight, fixed to the light, not the ball.
+    void specular(Offset centre, [double dx = -0.38]) => canvas.drawOval(
+      Rect.fromCenter(
+        center: centre + Offset(dx * r, -0.44 * r),
+        width: r * 0.34,
+        height: r * 0.22,
+      ),
+      spec,
+    );
     if (b.split <= 0.01) {
       canvas
+        ..save()
         ..rotate(b.rotation)
-        ..drawCircle(Offset.zero, r - 0.75, fill)
-        ..drawCircle(Offset.zero, r - 0.75, edge)
-        // The seam: a gentle curve from pole to pole, and a short cross
-        // mark at its middle.
+        ..drawCircle(
+          Offset.zero,
+          r,
+          Paint()..shader = _shade(r, b.rotation, o, Offset.zero),
+        )
+        ..drawCircle(Offset.zero, r, edge)
+        // The seam where the two halves meet: a band round the ball, seen
+        // as a gentle curve from pole to pole.
         ..drawPath(
           Path()
-            ..moveTo(0, -r + 1)
-            ..quadraticBezierTo(r * 0.24, 0, 0, r - 1),
+            ..moveTo(0, -r + 0.5)
+            ..quadraticBezierTo(r * 0.24, 0, 0, r - 0.5),
           seam,
-        );
-      if (b.d > 40) {
-        canvas.drawLine(
-          Offset(r * 0.12 - 4, 0),
-          Offset(r * 0.12 + 4, 0),
-          seam,
-        );
-      }
+        )
+        ..restore();
+      specular(Offset.zero);
       canvas.restore();
       return;
     }
-    // Two halves, each moved out along the line across the seam.
+    // Two halves, each moved out along the line across the seam, the
+    // hollow inside showing at the cut.
     for (final side in const [-1, 1]) {
       canvas
         ..save()
         ..translate(side * b.split, 0)
         ..rotate(b.rotation);
-      final rect = Rect.fromCircle(center: Offset.zero, radius: r - 0.75);
+      final rect = Rect.fromCircle(center: Offset.zero, radius: r);
       final half = Path()
         ..addArc(rect, side < 0 ? pi / 2 : -pi / 2, pi)
         ..close();
+      final cut = Rect.fromCenter(
+        center: Offset.zero,
+        width: r * 0.42,
+        height: r * 2,
+      );
       canvas
-        ..drawPath(half, fill)
+        ..drawPath(
+          half,
+          Paint()..shader = _shade(r, b.rotation, o, Offset.zero),
+        )
         ..drawPath(half, edge)
+        ..drawOval(cut, Paint()..color = _seamInk.withValues(alpha: o))
+        ..drawOval(
+          cut,
+          Paint()
+            ..color = _ballMid.withValues(alpha: o)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1,
+        )
         ..restore();
+      specular(Offset(side * b.split, 0), side < 0 ? -0.38 : 0.36);
     }
     canvas.restore();
   }
@@ -1248,9 +1370,10 @@ class _StagePainter extends CustomPainter {
   bool shouldRepaint(_StagePainter old) => true;
 }
 
-/// The paper slip a ball opens on: the nation's flag and name in mono
-/// capitals, its pot and group under them. The manager's own nation's slip
-/// carries an accent edge and underline.
+/// The slip a ball opens on: a black card in a 1px silver line, the
+/// nation's flag and name in silver mono capitals, its pot and group under
+/// them. The manager's own nation's slip carries a silver edge and
+/// underline.
 class _Slip extends StatelessWidget {
   const _Slip({
     required this.code,
@@ -1271,14 +1394,13 @@ class _Slip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // The accent is set for a dark ground; on the paper it is deepened.
-    final ink = Color.lerp(accent, AppColors.ticketInk, 0.5)!;
+    final ink = accent;
     return Container(
       width: width,
       padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 12, 8),
       decoration: BoxDecoration(
-        color: AppColors.ticketPaper,
-        border: Border.all(color: AppColors.ticketPerforation),
+        color: AppColors.surfaceContainerLowest,
+        border: Border.all(color: accent),
         borderRadius: const BorderRadius.all(Radius.circular(2)),
       ),
       foregroundDecoration: own
@@ -1311,7 +1433,7 @@ class _Slip extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.labelMedium.copyWith(
-                      color: AppColors.ticketInk,
+                      color: accent,
                       fontWeight: FontWeight.w700,
                       fontSize: 15,
                       letterSpacing: 1,
@@ -1327,7 +1449,7 @@ class _Slip extends StatelessWidget {
                   style: AppTypography.labelSmall.copyWith(
                     fontSize: 9,
                     letterSpacing: 1,
-                    color: AppColors.ticketInkMuted,
+                    color: AppColors.ySilverMuted,
                     height: 1.1,
                   ),
                 ),

@@ -7,7 +7,6 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/domain/entities/enums.dart';
-import 'package:fnm/features/match/score_bug_theme.dart';
 
 /// The thin-line texture a draw's header carries: printed matter, never a
 /// picture. Each is a handful of 1px strokes at low opacity.
@@ -31,99 +30,69 @@ enum DrawMotif {
   grid,
 }
 
-/// How one competition's draw is dressed: a single muted accent, a motif
-/// and the competition's name for the header. Purely presentational.
+/// How one competition's draw is dressed: the competition's name for the
+/// header and a thin-line motif behind it. Every draw wears the same silver
+/// on black (the Y feed's [AppColors.ySilver]); there are no per-cup colour
+/// palettes (owner, 2026-12: "too colourful, doesn't fit the app"). Purely
+/// presentational.
 @immutable
 class DrawTheme {
   const DrawTheme({
-    required this.accent,
     required this.motif,
     required this.title,
     this.subtitle = '',
+    this.accent = silver,
   });
 
-  /// The world championship's draw: neutral ink on paper.
+  /// The world championship's draw: fine print rules.
   factory DrawTheme.world({required String title, String subtitle = ''}) =>
-      DrawTheme(
-        accent: inkAccent,
-        motif: DrawMotif.rules,
-        title: title,
-        subtitle: subtitle,
-      );
+      DrawTheme(motif: DrawMotif.rules, title: title, subtitle: subtitle);
 
-  /// A continental championship's draw, in that championship's own accent
-  /// (the one its score bar wears), muted.
+  /// A continental championship's draw: a sparse hatch. [confederation]
+  /// no longer changes the colour; it is kept so every caller reads the
+  /// same.
   factory DrawTheme.continental(
+    // ignore: avoid_unused_constructor_parameters
     Confederation confederation, {
     required String title,
     String subtitle = '',
-  }) => DrawTheme(
-    accent: muted(continentalAccent(confederation)),
-    motif: DrawMotif.hatch,
-    title: title,
-    subtitle: subtitle,
-  );
+  }) => DrawTheme(motif: DrawMotif.hatch, title: title, subtitle: subtitle);
 
   /// A regional cup's draw ([index] into `RegionalCups.all`): the Gulf
-  /// Cup's desert, the Southeast Asian Championship's light green, the
-  /// Southern African Cup's jacaranda, the Pan-Arab Cup's sand on green
-  /// (over the Gulf's dune lines).
+  /// Cup's dune lines, the Southeast Asian Championship's ripples, the
+  /// Southern African Cup's contours, the Pan-Arab Cup's dunes.
   factory DrawTheme.regional(
     int index, {
     required String title,
     String subtitle = '',
-  }) {
-    final kind = switch (index) {
-      0 => ScoreBugThemeKind.gulfCup,
-      1 => ScoreBugThemeKind.southeastAsia,
-      2 => ScoreBugThemeKind.southernAfrica,
-      _ => ScoreBugThemeKind.panArab,
-    };
-    return DrawTheme(
-      accent: muted(ScoreBugTheme.all[kind]!.accent),
-      motif: switch (index) {
-        0 => DrawMotif.dunes,
-        1 => DrawMotif.ripples,
-        2 => DrawMotif.contours,
-        _ => DrawMotif.dunes,
-      },
-      title: title,
-      subtitle: subtitle,
-    );
-  }
-
-  /// The Nations Cup's draw: its ice blue.
-  factory DrawTheme.nationsCup({required String title, String subtitle = ''}) =>
-      DrawTheme(
-        accent: muted(
-          ScoreBugTheme.all[ScoreBugThemeKind.nationsCup]!.accent,
-        ),
-        motif: DrawMotif.grid,
-        title: title,
-        subtitle: subtitle,
-      );
-
-  /// A youth side's draw: its accent, lifted a shade lighter.
-  factory DrawTheme.youth({
-    required bool u21,
-    required String title,
-    String subtitle = '',
   }) => DrawTheme(
-    accent: Color.lerp(
-      muted(u21 ? AppColors.youthU21 : AppColors.youthU19),
-      Colors.white,
-      0.25,
-    )!,
-    motif: DrawMotif.grid,
+    motif: switch (index) {
+      0 => DrawMotif.dunes,
+      1 => DrawMotif.ripples,
+      2 => DrawMotif.contours,
+      _ => DrawMotif.dunes,
+    },
     title: title,
     subtitle: subtitle,
   );
 
-  /// The neutral ink of the world championship: a warm, paper-grey.
-  static const Color inkAccent = Color(0xFFD6CFBF);
+  /// The Nations Cup's draw: a fine grid.
+  factory DrawTheme.nationsCup({required String title, String subtitle = ''}) =>
+      DrawTheme(motif: DrawMotif.grid, title: title, subtitle: subtitle);
+
+  /// A youth side's draw: a fine grid. [u21] no longer changes the colour.
+  factory DrawTheme.youth({
+    // ignore: avoid_unused_constructor_parameters
+    required bool u21,
+    required String title,
+    String subtitle = '',
+  }) => DrawTheme(motif: DrawMotif.grid, title: title, subtitle: subtitle);
+
+  /// The one accent of every draw: flat silver.
+  static const Color silver = AppColors.ySilver;
 
   /// The single accent: the active pot, the landing tick, the manager's
-  /// nation.
+  /// nation. [silver] for every competition.
   final Color accent;
   final DrawMotif motif;
 
@@ -132,22 +101,6 @@ class DrawTheme {
 
   /// A second, quieter line (the round or the stage), or empty.
   final String subtitle;
-
-  /// A confederation's championship accent: the one its score bar wears.
-  static Color continentalAccent(Confederation c) {
-    final kind = switch (c) {
-      Confederation.europe => ScoreBugThemeKind.europe,
-      Confederation.southAmerica => ScoreBugThemeKind.southAmerica,
-      Confederation.africa => ScoreBugThemeKind.africa,
-      Confederation.asia => ScoreBugThemeKind.asia,
-      Confederation.northAmerica => ScoreBugThemeKind.northAmerica,
-      Confederation.oceania => ScoreBugThemeKind.oceania,
-    };
-    return ScoreBugTheme.all[kind]!.accent;
-  }
-
-  /// [c] pulled a fifth of the way to a neutral grey: tasteful, not neon.
-  static Color muted(Color c) => Color.lerp(c, const Color(0xFFA4A8AD), 0.2)!;
 }
 
 /// Paints [motif] in thin [color] strokes across its box.
