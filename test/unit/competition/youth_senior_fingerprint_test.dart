@@ -132,8 +132,10 @@ import '../../helpers/test_database.dart';
 /// Nations Cup (1.2.2, tester idea, `NationsCup.leagueSizes`): its 35 are
 /// laddered 16, 12 and 7 instead of 16 and 19, so its League B and C groups,
 /// the boundary moves and play-offs, and every result after them, move.
+// Re-pinned 2026-12-18: card bans are served in the competition they
+// were earned in (a background XI can now field a man banned elsewhere).
 /// Before it, both were 104887_564d266db33a970.
-const String kSeniorCycleFingerprint = '104776_248228185ceb44cc';
+const String kSeniorCycleFingerprint = '104799_77c908492fd3cc82';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -149,7 +151,7 @@ const String kSeniorCycleFingerprint = '104776_248228185ceb44cc';
 /// man and below, who start no senior match and sit on no senior bench
 /// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '104776_248228185ceb44cc';
+    '104799_77c908492fd3cc82';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each
