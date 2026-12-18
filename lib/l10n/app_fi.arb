@@ -5621,6 +5621,7 @@
   "ftourHeading": "Ystävyysturnaus",
   "ftourHostIntro": "Kutsu joukkueita turnaukseen kotistadionillesi: sarjataulukko, lohkot tai pudotuspelit, kaikki yhdessä ikkunassa, kaikki ottelut ystävyysotteluita.",
   "ftourHostButton": "Järjestä turnaus",
+  "ftourHostAgain": "Järjestä uudelleen",
   "ftourDueBody": "Seuraava turnaus on tänä vuonna. Järjestä se, ohita se tai lopeta sarja.",
   "ftourHold": "Järjestä",
   "ftourSkip": "Ohita tämä kerta",

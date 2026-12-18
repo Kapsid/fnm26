@@ -22591,6 +22591,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get ftourHostButton => 'Uspořádat turnaj';
 
   @override
+  String get ftourHostAgain => 'Uspořádat znovu';
+
+  @override
   String get ftourDueBody =>
       'Letos je na řadě další ročník. Uspořádejte ho, vynechte, nebo sérii ukončete.';
 

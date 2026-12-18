@@ -34094,6 +34094,10 @@
   "@ftourHostButton": {
     "description": "Friendlies screen: button that opens the sheet to create a friendly tournament."
   },
+  "ftourHostAgain": "Host again",
+  "@ftourHostAgain": {
+    "description": "Friendly tournament page and list: button that opens the sheet to host a finished one-off tournament again, its format and field filled in."
+  },
   "ftourDueBody": "The next edition is due this year. Hold it, skip it or end the series.",
   "@ftourDueBody": {
     "description": "Friendlies screen: a recurring friendly tournament's next edition is due; the manager confirms, skips or ends it."

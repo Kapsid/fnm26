@@ -5621,6 +5621,7 @@
   "ftourHeading": "Tournoi amical",
   "ftourHostIntro": "Invitez des équipes à un tournoi à domicile : poule unique, groupes ou élimination directe, le tout dans une fenêtre, chaque match est amical.",
   "ftourHostButton": "Organiser un tournoi",
+  "ftourHostAgain": "Organiser à nouveau",
   "ftourDueBody": "La prochaine édition a lieu cette année. Organisez-la, sautez-la ou mettez fin à la série.",
   "ftourHold": "L’organiser",
   "ftourSkip": "Sauter cette édition",

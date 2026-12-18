@@ -22240,6 +22240,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ftourHostButton => 'Host a tournament';
 
   @override
+  String get ftourHostAgain => 'Host again';
+
+  @override
   String get ftourDueBody =>
       'The next edition is due this year. Hold it, skip it or end the series.';
 

@@ -22051,6 +22051,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get ftourHostButton => 'Tổ chức giải';
 
   @override
+  String get ftourHostAgain => 'Tổ chức lại';
+
+  @override
   String get ftourDueBody =>
       'Năm nay đến kỳ tiếp theo. Tổ chức, bỏ qua hoặc kết thúc chuỗi giải.';
 

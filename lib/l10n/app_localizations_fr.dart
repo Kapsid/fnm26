@@ -22406,6 +22406,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ftourHostButton => 'Organiser un tournoi';
 
   @override
+  String get ftourHostAgain => 'Organiser à nouveau';
+
+  @override
   String get ftourDueBody =>
       'La prochaine édition a lieu cette année. Organisez-la, sautez-la ou mettez fin à la série.';
 

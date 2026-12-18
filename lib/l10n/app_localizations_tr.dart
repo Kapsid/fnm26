@@ -22114,6 +22114,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ftourHostButton => 'Turnuva düzenle';
 
   @override
+  String get ftourHostAgain => 'Yeniden düzenle';
+
+  @override
   String get ftourDueBody =>
       'Bu yıl sıradaki turnuva var. Düzenleyin, atlayın ya da seriyi bitirin.';
 

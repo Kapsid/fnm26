@@ -22649,6 +22649,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get ftourHostButton => 'Organizează un turneu';
 
   @override
+  String get ftourHostAgain => 'Organizează din nou';
+
+  @override
   String get ftourDueBody =>
       'Ediția următoare este anul acesta. Organizeaz-o, sari peste ea sau încheie seria.';
 

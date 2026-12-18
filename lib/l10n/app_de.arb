@@ -5621,6 +5621,7 @@
   "ftourHeading": "Testspielturnier",
   "ftourHostIntro": "Laden Sie Teams zu einem Turnier in Ihr Heimstadion ein: Tabelle, Gruppen oder K.-o.-System, alles in einem Fenster, jedes Spiel ein Testspiel.",
   "ftourHostButton": "Turnier ausrichten",
+  "ftourHostAgain": "Erneut ausrichten",
   "ftourDueBody": "Dieses Jahr steht die nächste Ausgabe an. Ausrichten, aussetzen oder die Reihe beenden.",
   "ftourHold": "Ausrichten",
   "ftourSkip": "Ausgabe aussetzen",

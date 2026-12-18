@@ -22209,6 +22209,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get ftourHostButton => 'Afhold en turnering';
 
   @override
+  String get ftourHostAgain => 'Afhold igen';
+
+  @override
   String get ftourDueBody =>
       'Næste udgave er i år. Afhold den, spring den over eller afslut serien.';
 

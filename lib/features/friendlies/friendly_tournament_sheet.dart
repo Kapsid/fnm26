@@ -46,6 +46,9 @@ abstract final class FriendlyTournamentKeys {
   /// The field row of [nationId].
   static Key fieldRow(int nationId) => Key('ftour.field.$nationId');
 
+  /// "Host again" on the finished one-off [seriesId].
+  static Key again(int seriesId) => Key('ftour.again.$seriesId');
+
   /// A series' row in the list of the manager's tournaments.
   static Key series(int id) => Key('ftour.series.$id');
 }
@@ -241,6 +244,17 @@ class FriendlyTournamentPanel extends ConsumerWidget {
             ),
           ),
         );
+        if (friendlyTournamentAgainOf(data, plan, s.id) != null) {
+          children.add(
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: FriendlyTournamentAgainButton(
+                careerId: careerId,
+                seriesId: s.id,
+              ),
+            ),
+          );
+        }
       }
     }
     if (children.isEmpty) return const SizedBox.shrink();
@@ -257,6 +271,79 @@ class FriendlyTournamentPanel extends ConsumerWidget {
   }
 }
 
+/// A finished one-off friendly tournament to host again: its name, format
+/// and size, and the sides that came.
+typedef FriendlyTournamentAgain = ({
+  String name,
+  FriendlyCupPlan plan,
+  List<int> guests,
+});
+
+/// [seriesId] to host again, when it is a one-off whose edition is over and
+/// a window is free for a new one (no edition of another series waiting to
+/// be confirmed); null otherwise. A new one-off: [FriendlyTournamentSheet]
+/// with no series, in the next free window.
+FriendlyTournamentAgain? friendlyTournamentAgainOf(
+  FriendlyTournamentsData data,
+  FriendliesPlan? plan,
+  int seriesId,
+) {
+  final series = data.seriesById(seriesId);
+  if (series == null || series.recurring || plan == null) return null;
+  final last = data.editionsOf(seriesId).lastOrNull;
+  if (last == null || !last.finished) return null;
+  if (data.pending != null || _tournamentWindows(plan).isEmpty) return null;
+  return (
+    name: series.name,
+    plan: last.plan,
+    guests: [
+      for (final id in last.members)
+        if (id != plan.playerNationId) id,
+    ],
+  );
+}
+
+/// "Host again" for the finished one-off [seriesId]; nothing when it cannot
+/// be (see [friendlyTournamentAgainOf]).
+class FriendlyTournamentAgainButton extends ConsumerWidget {
+  const FriendlyTournamentAgainButton({
+    required this.careerId,
+    required this.seriesId,
+    super.key,
+  });
+
+  final int careerId;
+  final int seriesId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final data = ref.watch(friendlyTournamentsProvider(careerId)).valueOrNull;
+    final plan = ref.watch(friendliesPlanProvider(careerId)).valueOrNull;
+    if (data == null || plan == null) return const SizedBox.shrink();
+    final again = friendlyTournamentAgainOf(data, plan, seriesId);
+    if (again == null) return const SizedBox.shrink();
+    final l = AppLocalizations.of(context);
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: OutlinedButton.icon(
+        key: FriendlyTournamentKeys.again(seriesId),
+        onPressed: () => unawaited(
+          showFriendlyTournamentSheet(
+            context,
+            careerId: careerId,
+            plan: plan,
+            data: data,
+            windows: _tournamentWindows(plan),
+            again: again,
+          ),
+        ),
+        icon: const Icon(Icons.replay_rounded, size: 18),
+        label: Text(l.ftourHostAgain),
+      ),
+    );
+  }
+}
+
 /// Opens the sheet that makes an edition: a new tournament, or the next
 /// edition of [series] (its rhythm fixed) in one of [windows]. Returns
 /// whether one was made. A sheet on a phone, a dialog on a tablet.
@@ -267,6 +354,7 @@ Future<bool?> showFriendlyTournamentSheet(
   required FriendlyTournamentsData data,
   required List<DateTime> windows,
   FriendlyTournamentSeries? series,
+  FriendlyTournamentAgain? again,
 }) {
   final sheet = FriendlyTournamentSheet(
     careerId: careerId,
@@ -274,6 +362,7 @@ Future<bool?> showFriendlyTournamentSheet(
     data: data,
     windows: windows,
     series: series,
+    again: again,
   );
   // A sheet on a phone, a dialog on a tablet ([showAdaptiveSheet], which
   // also keeps the phone sheet above the system navigation bar).
@@ -309,8 +398,13 @@ class FriendlyTournamentSheet extends ConsumerStatefulWidget {
     required this.data,
     required this.windows,
     this.series,
+    this.again,
     super.key,
   });
+
+  /// A finished one-off hosted again: its name, format, size and field
+  /// filled in (the field hand-picked), all of it the manager's to change.
+  final FriendlyTournamentAgain? again;
 
   final int careerId;
   final FriendliesPlan plan;
@@ -341,17 +435,29 @@ class _FriendlyTournamentSheetState
   void initState() {
     super.initState();
     final series = widget.series;
+    final again = widget.again;
     _name = TextEditingController(
-      text: series?.name ?? FriendlyTournaments.defaultName(_host?.name ?? ''),
+      text:
+          series?.name ??
+          again?.name ??
+          FriendlyTournaments.defaultName(_host?.name ?? ''),
     );
     _window = widget.windows.first;
     _every = series?.every ?? 0;
     _open = series?.open ?? true;
     _conf = series?.confederation;
-    final plan = series?.latestPlan ?? FriendlyCupPlan.standard;
+    final plan = series?.latestPlan ?? again?.plan ?? FriendlyCupPlan.standard;
     _format = plan.format;
     _size = plan.size;
+    if (again != null) {
+      _open = false;
+      _picks.addAll([
+        for (final id in again.guests)
+          if (id != widget.plan.playerNationId) id,
+      ]);
+    }
     _fitPlan();
+    _trimPicks();
   }
 
   /// The cup as chosen.

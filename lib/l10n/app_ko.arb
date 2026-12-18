@@ -5621,6 +5621,7 @@
   "ftourHeading": "친선 토너먼트",
   "ftourHostIntro": "홈 경기장 대회에 팀들을 초대하세요: 풀리그, 조별, 토너먼트 중 선택하며, 한 소집 기간에 열리는 모든 경기는 친선 경기입니다.",
   "ftourHostButton": "토너먼트 개최",
+  "ftourHostAgain": "다시 개최",
   "ftourDueBody": "올해 다음 대회가 열립니다. 개최하거나 건너뛰거나 시리즈를 끝내세요.",
   "ftourHold": "개최",
   "ftourSkip": "이번 대회 건너뛰기",

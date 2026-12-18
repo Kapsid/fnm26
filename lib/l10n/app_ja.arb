@@ -5621,6 +5621,7 @@
   "ftourHeading": "親善トーナメント",
   "ftourHostIntro": "ホームスタジアムでの大会に各国を招待：総当たり、グループ、ノックアウトから選べ、1つのウィンドウで行う全試合が親善試合です。",
   "ftourHostButton": "トーナメントを開催",
+  "ftourHostAgain": "もう一度開催",
   "ftourDueBody": "今年は次回大会の年です。開催、見送り、またはシリーズ終了を選んでください。",
   "ftourHold": "開催する",
   "ftourSkip": "今回を見送る",

@@ -186,16 +186,25 @@ friendliesPlanProvider = FutureProvider.autoDispose.family<FriendliesPlan?, int>
     windows.sort();
     if (windows.isEmpty) return null;
 
-    final me = nations[career.nationId];
+    // Every side at its place in the career's world ranking today, as the
+    // ranking screen has it (the static seed ranking had a #36 side at
+    // #100): the shortlist is drawn by it, and every screen of the plan
+    // prints and picks by it (the friendly tournament's field, suggestions
+    // and invite search).
+    final live = withLiveRanking(
+      nations,
+      (await ref.watch(worldRankingProvider(careerId).future))?.position,
+    );
+    final me = live[career.nationId];
     final myRank = me?.ranking ?? 100;
     // A ranking-plausible candidate pool (closest ~60 by strength), then a
     // seeded shuffle so the suggested opponents vary cycle to cycle instead of
     // always being the same static nearest-neighbours list.
-    final byProximity = all.where((n) => n.id != career.nationId).toList()
-      ..sort(
-        (a, b) =>
-            (a.ranking - myRank).abs().compareTo((b.ranking - myRank).abs()),
-      );
+    final byProximity =
+        live.values.where((n) => n.id != career.nationId).toList()..sort(
+          (a, b) =>
+              (a.ranking - myRank).abs().compareTo((b.ranking - myRank).abs()),
+        );
     final pool = byProximity.take(60).toList();
     final rng = SeededRng(
       career.rngSeed ^ (career.cyclePointer * 0x2F) ^ 0xF1E4,
@@ -228,7 +237,7 @@ friendliesPlanProvider = FutureProvider.autoDispose.family<FriendliesPlan?, int>
     if (rivals.isEmpty) reason = FriendlyReason.ranking;
     final rivalNations = [
       for (final id in rivals)
-        if (nations[id] != null) nations[id]!,
+        if (live[id] != null) live[id]!,
     ];
     // A warm-up is played against another side going to the tournament, as
     // real send-offs are, and never against one he meets in his group: the
@@ -265,7 +274,7 @@ friendliesPlanProvider = FutureProvider.autoDispose.family<FriendliesPlan?, int>
             for (final n in rng.shuffled(
               [
                 for (final id in field)
-                  if (nations[id] != null) nations[id]!,
+                  if (live[id] != null) live[id]!,
               ]..sort((a, b) => a.id.compareTo(b.id)),
             ))
               n,
@@ -295,14 +304,7 @@ friendliesPlanProvider = FutureProvider.autoDispose.family<FriendliesPlan?, int>
       opponents: opponents.take(48).toList(),
       rivals: rivalNations,
       reason: reason,
-      // Each side at its place in the career's world ranking today, as the
-      // ranking screen has it: the friendly tournament's field, suggestions
-      // and invite search print and pick by it (the static seed ranking had
-      // a #36 host at #100).
-      nations: withLiveRanking(
-        nations,
-        (await ref.watch(worldRankingProvider(careerId).future))?.position,
-      ),
+      nations: live,
       playerNationId: career.nationId,
       cycle: career.cyclePointer,
     );

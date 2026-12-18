@@ -22183,6 +22183,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get ftourHostButton => 'Anjurkan kejohanan';
 
   @override
+  String get ftourHostAgain => 'Anjurkan semula';
+
+  @override
   String get ftourDueBody =>
       'Edisi seterusnya tahun ini. Anjurkan, langkau atau tamatkan siri.';
 

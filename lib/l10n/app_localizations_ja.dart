@@ -21416,6 +21416,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ftourHostButton => 'トーナメントを開催';
 
   @override
+  String get ftourHostAgain => 'もう一度開催';
+
+  @override
   String get ftourDueBody => '今年は次回大会の年です。開催、見送り、またはシリーズ終了を選んでください。';
 
   @override

@@ -22150,6 +22150,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get ftourHostButton => 'Torna rendezése';
 
   @override
+  String get ftourHostAgain => 'Rendezd meg újra';
+
+  @override
   String get ftourDueBody =>
       'Idén esedékes a következő kiírás. Rendezd meg, hagyd ki, vagy zárd le a sorozatot.';
 

@@ -22201,6 +22201,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get ftourHostButton => 'Arrangera en turnering';
 
   @override
+  String get ftourHostAgain => 'Arrangera igen';
+
+  @override
   String get ftourDueBody =>
       'Nästa upplaga är i år. Arrangera den, hoppa över den eller avsluta serien.';
 

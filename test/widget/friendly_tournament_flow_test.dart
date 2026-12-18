@@ -261,6 +261,79 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('phone: a finished one-off is hosted again, its format and '
+      'field filled in', (tester) async {
+    final save = await _open(
+      tester,
+      plan: _plan([DateTime(2027, 3, 14), DateTime(2027, 6, 14)]),
+    );
+    final host = find.byKey(FriendlyTournamentKeys.host);
+    await tester.ensureVisible(host);
+    await tester.tap(host);
+    await settle(tester);
+    await tester.enterText(
+      find.byKey(FriendlyTournamentKeys.name),
+      'Lakeside Cup',
+    );
+    await tester.pump();
+    final create = find.byKey(FriendlyTournamentKeys.create);
+    await tester.ensureVisible(create);
+    await tester.tap(create);
+    await settle(tester);
+    final first = (await _editions(tester, save)).single;
+    final series = (await _series(tester, save)).single;
+    expect(series.recurring, isFalse);
+
+    // Not over yet: nothing to host again.
+    await pumpRoute(
+      tester,
+      save,
+      '${Routes.friendlyTournament}?careerId=${save.careerId}'
+      '&series=${series.id}',
+    );
+    expect(find.byKey(FriendlyTournamentKeys.again(series.id)), findsNothing);
+
+    await _playOut(tester, save, first.fixtures, hostId: save.nationId);
+    await pumpRoute(
+      tester,
+      save,
+      '${Routes.friendlyTournament}?careerId=${save.careerId}'
+      '&series=${series.id}',
+    );
+    final again = find.byKey(FriendlyTournamentKeys.again(series.id));
+    expect(again, findsOneWidget);
+    expect(find.text(enL.ftourHostAgain), findsOneWidget);
+    await tester.ensureVisible(again);
+    await tester.tap(again);
+    await settle(tester);
+
+    // The sheet, its name and its field as they were: hand-picked.
+    expect(find.byType(FriendlyTournamentSheet), findsOneWidget);
+    expect(find.text('Lakeside Cup'), findsWidgets);
+    await _toField(tester);
+    for (final id in first.members.skip(1)) {
+      expect(find.byKey(FriendlyTournamentKeys.fieldRow(id)), findsOneWidget);
+    }
+    final go = find.byKey(FriendlyTournamentKeys.create);
+    await tester.ensureVisible(go);
+    await tester.tap(go);
+    await settle(tester);
+
+    // A new one-off, the same sides.
+    final all = await _series(tester, save);
+    expect(all, hasLength(2));
+    final made = all.firstWhere((s) => s.id != series.id);
+    expect(made.recurring, isFalse);
+    expect(made.name, 'Lakeside Cup');
+    final second = (await _editions(
+      tester,
+      save,
+    )).firstWhere((e) => e.seriesId == made.id);
+    expect(second.members.toSet(), first.members.toSet());
+    expect(second.plan, first.plan);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('phone: a hand-picked field holds three at most, the host '
       'making four', (tester) async {
     await _open(tester, plan: _plan([DateTime(2027, 3, 14)]));

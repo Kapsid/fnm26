@@ -22487,6 +22487,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ftourHostButton => 'Провести турнир';
 
   @override
+  String get ftourHostAgain => 'Провести снова';
+
+  @override
   String get ftourDueBody =>
       'В этом году очередной розыгрыш. Проведите его, пропустите или завершите серию.';
 

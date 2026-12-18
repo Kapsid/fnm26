@@ -5621,6 +5621,7 @@
   "ftourHeading": "Barátságos torna",
   "ftourHostIntro": "Hívj meg csapatokat egy tornára a hazai stadionodba: tabella, csoportok vagy egyenes kiesés, mind egy ablakban, minden meccs barátságos.",
   "ftourHostButton": "Torna rendezése",
+  "ftourHostAgain": "Rendezd meg újra",
   "ftourDueBody": "Idén esedékes a következő kiírás. Rendezd meg, hagyd ki, vagy zárd le a sorozatot.",
   "ftourHold": "Megrendezem",
   "ftourSkip": "Kiírás kihagyása",

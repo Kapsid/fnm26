@@ -33997,6 +33997,12 @@ abstract class AppLocalizations {
   /// **'Host a tournament'**
   String get ftourHostButton;
 
+  /// Friendly tournament page and list: button that opens the sheet to host a finished one-off tournament again, its format and field filled in.
+  ///
+  /// In en, this message translates to:
+  /// **'Host again'**
+  String get ftourHostAgain;
+
   /// Friendlies screen: a recurring friendly tournament's next edition is due; the manager confirms, skips or ends it.
   ///
   /// In en, this message translates to:

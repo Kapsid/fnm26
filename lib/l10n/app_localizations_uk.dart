@@ -22545,6 +22545,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ftourHostButton => 'Провести турнір';
 
   @override
+  String get ftourHostAgain => 'Провести знову';
+
+  @override
   String get ftourDueBody =>
       'Цього року черговий розіграш. Проведіть його, пропустіть або завершіть серію.';
 

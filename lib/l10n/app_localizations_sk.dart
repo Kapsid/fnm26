@@ -22632,6 +22632,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get ftourHostButton => 'Usporiadať turnaj';
 
   @override
+  String get ftourHostAgain => 'Usporiadať znova';
+
+  @override
   String get ftourDueBody =>
       'Tento rok je na rade ďalší ročník. Usporiadajte ho, vynechajte, alebo sériu ukončite.';
 

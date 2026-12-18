@@ -5621,6 +5621,7 @@
   "ftourHeading": "Venskabsturnering",
   "ftourHostIntro": "Inviter hold til en turnering på dit hjemmestadion: en tabel, grupper eller knockout, alt i ét vindue, alle kampe venskabskampe.",
   "ftourHostButton": "Afhold en turnering",
+  "ftourHostAgain": "Afhold igen",
   "ftourDueBody": "Næste udgave er i år. Afhold den, spring den over eller afslut serien.",
   "ftourHold": "Afhold",
   "ftourSkip": "Spring udgaven over",
