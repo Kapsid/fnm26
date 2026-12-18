@@ -483,7 +483,13 @@ enum MsgKey {
 /// is: a hole would render as an empty title and nobody would notice for a
 /// year. Every argument is read positionally, in the order the generated
 /// method takes it.
-String renderMsgKey(AppLocalizations l, MsgText text) {
+///
+/// On a custom world, a competition the world renamed reads by the world's
+/// name even where the copy names it in its own words ([withWorldNames]).
+String renderMsgKey(AppLocalizations l, MsgText text) =>
+    withWorldNames(l, _renderMsgKey(l, text));
+
+String _renderMsgKey(AppLocalizations l, MsgText text) {
   String s(int i) => _renderArg(l, text.args[i]);
   int n(int i) => (text.args[i]! as num).toInt();
   return switch (text.key) {

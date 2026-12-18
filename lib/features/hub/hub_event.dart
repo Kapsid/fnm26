@@ -161,12 +161,13 @@ enum HubEventKind {
 class HubEvent {
   const HubEvent({
     required this.kind,
-    required this.label,
+    required String label,
     required this.icon,
     this.route,
-    this.subtitle,
+    String? subtitle,
     this.youthLevel,
-  });
+  }) : _label = label,
+       _subtitle = subtitle;
 
   final HubEventKind kind;
 
@@ -175,15 +176,25 @@ class HubEvent {
   /// friendly to the assistant, the calendar's next row) is not offered for
   /// it.
   final TeamLevel? youthLevel;
-  final String label;
+
+  /// The button's line. On a custom world a competition the world renamed
+  /// reads by the world's name, even where the copy names it in its own
+  /// words ("Name your World Championship squad").
+  String get label => withActiveWorldNames(_label);
+  final String _label;
   final IconData icon;
 
   /// Where the action navigates, or null for an in-place action (advance /
   /// rollover handled by the hub).
   final String? route;
 
-  /// Optional one-line context shown under the button.
-  final String? subtitle;
+  /// Optional one-line context shown under the button (renamed
+  /// competitions as in [label]).
+  String? get subtitle => switch (_subtitle) {
+    final s? => withActiveWorldNames(s),
+    null => null,
+  };
+  final String? _subtitle;
 }
 
 /// Watched-draw keys for the qualifying draws (finals uses [worldCupDrawKind]).
@@ -212,7 +223,8 @@ const worldCupPlayoffKind = 'worldCupPlayoff';
 /// ("… World Championship squad") the editor replaced; [conf] is the
 /// manager's confederation, which says whose championship and Nations Cup
 /// it is.
-String _callUpLabel(AppLocalizations l, Fixture f, Confederation? conf) {
+@visibleForTesting
+String callUpLabel(AppLocalizations l, Fixture f, Confederation? conf) {
   if (f.round == 'FRIENDLY') return l.hubCallUpFriendlies;
   final regional = RegionalCups.ofRound(f.round);
   if (regional != null) {
@@ -1564,7 +1576,7 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
             );
           }
           return callUp(
-            _callUpLabel(
+            callUpLabel(
               l,
               Nomination.leadOf(period),
               hub.nations[hub.career.nationId]?.confederation,

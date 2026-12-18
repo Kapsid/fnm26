@@ -29,12 +29,12 @@ String previewCompetitionName(
   Confederation? confederation, {
   int? competitionId,
 }) {
-  if (campaign.isWorld) return l.objectiveWorldCup;
+  if (campaign.isWorld) return withWorldNames(l, l.objectiveWorldCup);
   final cup = confederation == null
       ? null
       : ContinentalCups.byConfederation[confederation];
   return cup == null
-      ? l.objectiveWorldCup
+      ? withWorldNames(l, l.objectiveWorldCup)
       : competitionLabel(l, cup.name, competitionId: competitionId);
 }
 
@@ -75,7 +75,9 @@ String beatQuestion(
       (beat.kind == BeatKind.throwback &&
           _namesPlayer(c.facts.throwback!.kind));
   final player = names ? _named(playerName) : playerName ?? '';
-  return switch (beat.kind) {
+  // A custom world's renamed competitions, where a question names one in
+  // its own words.
+  return withWorldNames(l, switch (beat.kind) {
     BeatKind.moment => _pick(
       _moment(l, c.facts.reason, tone, opponentName),
       seed,
@@ -109,7 +111,7 @@ String beatQuestion(
       final m? => RivalryCopy.question(l, m),
       null => _pick(_beat(l, beat.kind, tone, ''), seed),
     },
-  };
+  });
 }
 
 /// What the manager says when he picks [a]: one of its wordings by [seed].

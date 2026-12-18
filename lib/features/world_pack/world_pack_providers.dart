@@ -11,11 +11,14 @@ import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/result/result.dart';
+import 'package:fnm/core/util/match_stage.dart';
 import 'package:fnm/core/util/off_ui.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/repositories/pack_history_repository.dart';
 import 'package:fnm/data/repositories/world_pack_repository.dart';
 import 'package:fnm/data/seed/seed_source.dart';
+import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/repositories/nation_repository.dart';
 import 'package:fnm/domain/repositories/player_repository.dart';
@@ -295,6 +298,7 @@ class ActiveWorldSync {
   }
 
   void _set(ActiveWorld world) {
+    if (world.isDefault) MatchStage.careerConfederation = null;
     final controller = _ref.read(activeWorldProvider.notifier);
     if (!identical(controller.state, world)) controller.state = world;
   }
@@ -307,6 +311,7 @@ class ActiveWorldSync {
       if (stored == null) return null;
       final db = _ref.read(appDatabaseProvider);
       final rows = await db.select(db.nations).get();
+      await _readConfederation(careerId, rows);
       return ActiveWorld(
         stored.pack,
         trophies: stored.trophies,
@@ -317,6 +322,36 @@ class ActiveWorldSync {
       // nothing at all; the career's own reads report the damage.
       _report(e, st, 'loading the world of career $careerId');
       return null;
+    }
+  }
+
+  /// Sets [MatchStage.careerConfederation] to career [careerId]'s nation's
+  /// confederation, from [nations] (read afresh when null).
+  Future<void> _readConfederation(
+    int careerId, [
+    List<NationRow>? nations,
+  ]) async {
+    final db = _ref.read(appDatabaseProvider);
+    final career = await (db.select(
+      db.careers,
+    )..where((t) => t.id.equals(careerId))).getSingleOrNull();
+    final rows = nations ?? await db.select(db.nations).get();
+    Confederation? conf;
+    for (final r in rows) {
+      if (r.id == career?.nationId) conf = r.confederation;
+    }
+    if (_careerId == careerId) MatchStage.careerConfederation = conf;
+  }
+
+  /// Career [careerId]'s manager has moved to another nation: on a custom
+  /// world, the competitions [MatchStage] names without a confederation are
+  /// that nation's from now on.
+  Future<void> nationChanged(int careerId) async {
+    if (_careerId != careerId || !_withWorld.contains(careerId)) return;
+    try {
+      await _readConfederation(careerId);
+    } on Object catch (e, st) {
+      _report(e, st, 'reading the nation of career $careerId');
     }
   }
 

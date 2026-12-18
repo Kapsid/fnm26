@@ -49,7 +49,13 @@ String _youthComp(AppLocalizations l, String key) {
 /// missing string into an invisible bug: the post renders as an empty row and
 /// nobody notices for a year. The widget test walks every (template, variant)
 /// pair, and a hole here fails it loudly.
-String yPostBody(AppLocalizations l, YPost p) {
+///
+/// On a custom world a competition the world renamed reads by its name, even
+/// where the post names it in its own words ([withWorldNames]).
+String yPostBody(AppLocalizations l, YPost p) =>
+    withWorldNames(l, _yPostBody(l, p));
+
+String _yPostBody(AppLocalizations l, YPost p) {
   final a0 = p.args.isNotEmpty ? p.args[0] : '';
   final a1 = p.args.length > 1 ? p.args[1] : '';
   final a2 = p.args.length > 2 ? p.args[2] : '';

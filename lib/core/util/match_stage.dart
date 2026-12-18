@@ -26,6 +26,21 @@ import 'package:fnm/l10n/app_localizations.dart';
 /// Czech save doesn't say "WC FINALS · QUARTER-FINAL" on the one screen that
 /// matters most and "ČTVRTFINÁLE" on the next.
 abstract final class MatchStage {
+  /// The confederation of the nation the manager runs in the career on
+  /// screen, while that career is on a custom world (null otherwise). Set
+  /// by the world's sync as the career opens and when he changes nation.
+  ///
+  /// Many screens name a fixture without saying whose continental
+  /// championship or Nations Cup it is (the schedule, the results, a
+  /// nation's page): the game's own world then reads them generically
+  /// ("Continental Cup"), as it always has, but a world that renamed the
+  /// manager's own ones names them by that name everywhere.
+  static Confederation? careerConfederation;
+
+  /// [conf], or on a custom world the career's own ([careerConfederation]).
+  static Confederation? _confOr(Confederation? conf) =>
+      conf ?? (ActiveWorld.current.isDefault ? null : careerConfederation);
+
   /// A regional cup's round as the stage it is: `G` group, `Q`
   /// quarter-final, `S` semi-final, `F` final, with the leg (0 for a
   /// one-off), or null for any other round.
@@ -176,11 +191,12 @@ abstract final class MatchStage {
     Confederation? conf,
     int? competitionId,
   }) {
+    final c = _confOr(conf);
     final year = ContinentalEditionYears.of(competitionId);
-    final base = _category(l, round, conf: conf);
+    final base = _category(l, round, conf: c);
     if (year == null) return base;
-    if (conf != null && isContinentalQualifyingRound(round)) {
-      return continentalEditionName(l, conf, year, qualifying: true);
+    if (c != null && isContinentalQualifyingRound(round)) {
+      return continentalEditionName(l, c, year, qualifying: true);
     }
     return withYear(base, year);
   }
@@ -243,10 +259,11 @@ abstract final class MatchStage {
   static String? _renamedCategory(
     AppLocalizations l,
     String? round,
-    Confederation? conf,
+    Confederation? given,
   ) {
     final world = ActiveWorld.current;
     if (world.isDefault || round == 'FRIENDLY') return null;
+    final conf = _confOr(given);
     String? qualifiers(String? stored) {
       final name = stored == null ? null : world.competition(stored);
       return name == null ? null : l.compQualifiers(name);
@@ -549,9 +566,10 @@ abstract final class MatchStage {
     AppLocalizations l,
     Fixture f,
     bool compact,
-    Confederation? conf,
+    Confederation? given,
     int? year,
   ) {
+    final conf = _confOr(given);
     // A championship played twice a cycle names its edition (see
     // [ContinentalEditionYears]).
     final editionYear = year ?? ContinentalEditionYears.of(f.competitionId);
@@ -569,7 +587,10 @@ abstract final class MatchStage {
       return l.resultsStageFriendly.capsIn(l.localeName);
     }
     if (round == 'FFINAL') {
-      return named(l.resultsStageContinentalClash.capsIn(l.localeName));
+      return named(
+        (_renamedCategory(l, round, conf) ?? l.resultsStageContinentalClash)
+            .capsIn(l.localeName),
+      );
     }
     final renamed = _renamedCategory(l, round, conf);
     if (round == null || round == 'CQ') {

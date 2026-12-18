@@ -143,7 +143,10 @@ class _NextMatchCard extends ConsumerWidget {
                       ' · ${AppDate.dayMonthYear(context, next.date)}',
                       maxLines: 1,
                     ),
-                    _muted(MatchStage.labelCompact(l, next), maxLines: 1),
+                    _muted(
+                      MatchStage.labelCompact(l, next, conf: _worldConf(d)),
+                      maxLines: 1,
+                    ),
                   ],
                 ),
               ),
@@ -552,7 +555,7 @@ class _AgainstYouCard extends StatelessWidget {
             _muted(
               '${l.nationNowLastMeeting}: ${mine(last)}'
               ' · ${AppDate.dayMonthYear(context, last.fixture.date)}'
-              ' · ${MatchStage.label(l, last.fixture)}',
+              ' · ${MatchStage.label(l, last.fixture, conf: _worldConf(d))}',
               maxLines: 2,
             ),
           ],
@@ -635,7 +638,7 @@ class _FixtureRow extends StatelessWidget {
       detail: [
         Flexible(
           child: Text(
-            MatchStage.labelCompact(l, f),
+            MatchStage.labelCompact(l, f, conf: _worldConf(d)),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTypography.labelSmall.copyWith(
@@ -794,7 +797,7 @@ class _ResultRow extends StatelessWidget {
         Flexible(
           child: Text(
             '${AppDate.dayMonthShortYear(context, f.date)} · '
-            '${MatchStage.labelCompact(l, f)}',
+            '${MatchStage.labelCompact(l, f, conf: _worldConf(d))}',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTypography.labelSmall.copyWith(
@@ -1067,3 +1070,11 @@ class _StadiumsTab extends ConsumerWidget {
     );
   }
 }
+
+/// The nation on show's confederation, which names its continental
+/// championship and Nations Cup, on a custom world; null on the game's own,
+/// whose rows have always read those generically. (Without it a custom
+/// world would name them as the MANAGER's: see
+/// [MatchStage.careerConfederation].)
+Confederation? _worldConf(NationDetail d) =>
+    ActiveWorld.current.isDefault ? null : d.vitrine.nation.confederation;

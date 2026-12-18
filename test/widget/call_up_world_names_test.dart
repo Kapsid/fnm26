@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
+import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/core/util/match_stage.dart';
+import 'package:fnm/core/util/message_text.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/domain/services/world_pack/world_pack.dart';
+import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/records/record_book_providers.dart';
 import 'package:fnm/features/share/share_data.dart';
 import 'package:fnm/features/tactics/call_up_match_tiles.dart';
@@ -47,7 +50,76 @@ Fixture _at(String? round, {int id = 1}) => Fixture(
 );
 
 void main() {
-  tearDown(() => ActiveWorld.current = ActiveWorld.none);
+  tearDown(() {
+    ActiveWorld.current = ActiveWorld.none;
+    MatchStage.careerConfederation = null;
+  });
+
+  group('everywhere else', () {
+    test("the hub's call-up event names the world's finals", () {
+      const eu = Confederation.europe;
+      expect(callUpLabel(enL, _at('GROUP'), eu), enL.hubCallUpWorldCup);
+      expect(callUpLabel(enL, _at('NGROUP'), eu), enL.hubCallUpNationsCup);
+      ActiveWorld.current = ActiveWorld(_pack);
+      expect(
+        callUpLabel(enL, _at('GROUP'), eu),
+        enL.hubCallUpRegional('Taiga Cup'),
+      );
+      expect(
+        callUpLabel(enL, _at('CGROUP'), eu),
+        enL.hubCallUpRegional('Steppe Trophy'),
+      );
+      expect(
+        callUpLabel(enL, _at('NGROUP'), eu),
+        enL.hubCallUpRegional('Rail League'),
+      );
+      // The event's own line, written in the copy's words, is read back too.
+      final event = HubEvent(
+        kind: HubEventKind.advance,
+        label: enL.hubCallUpWorldCup,
+        icon: Icons.groups,
+        subtitle: enL.compWorldCup.toUpperCase(),
+      );
+      expect(event.label, 'Name your Taiga Cup squad');
+      expect(event.subtitle, 'TAIGA CUP');
+    });
+
+    test('copy naming a competition in its own words', () {
+      expect(withWorldNames(enL, enL.objectiveNcWinIt), enL.objectiveNcWinIt);
+      ActiveWorld.current = ActiveWorld(_pack);
+      MatchStage.careerConfederation = Confederation.europe;
+      expect(withWorldNames(enL, enL.objectiveNcWinIt), 'Win the Rail League');
+      expect(
+        renderMsgKey(enL, const MsgText(MsgKey.objectiveNcWinIt)),
+        'Win the Rail League',
+      );
+      // A longer name is never read as a shorter one inside it.
+      expect(
+        withWorldNames(enL, 'North America Nations Cup'),
+        'North America Nations Cup',
+      );
+      // Africa's cup shares Europe's English name: the manager's is meant.
+      MatchStage.careerConfederation = Confederation.africa;
+      expect(withWorldNames(enL, enL.objectiveNcWinIt), enL.objectiveNcWinIt);
+    });
+
+    test("headings without a confederation use the career's", () {
+      MatchStage.careerConfederation = Confederation.europe;
+      // The game's own world reads them as it always did.
+      expect(
+        MatchStage.category(enL, 'CGROUP'),
+        enL.resultsCategoryContinentalCup,
+      );
+      ActiveWorld.current = ActiveWorld(_pack);
+      expect(MatchStage.category(enL, 'CGROUP'), 'Steppe Trophy');
+      expect(MatchStage.category(enL, 'NGROUP'), 'Rail League');
+      expect(
+        MatchStage.labelCompact(enL, _at('CQ')),
+        startsWith(enL.compQualifiers('Steppe Trophy').toUpperCase()),
+      );
+      expect(MatchStage.labelCompact(enL, _at('FFINAL')), 'TUNDRA CLASH');
+    });
+  });
 
   group('tags and labels', () {
     test("a default career keeps the game's names", () {
@@ -163,6 +235,8 @@ void main() {
         size: form == FormFactor.tablet ? kTabletSize : kPhoneSize,
       );
       expect(tester.takeException(), isNull);
+      // Entering the career told the labels whose championships are meant.
+      expect(MatchStage.careerConfederation, Confederation.europe);
       final tiles = find.byType(CallUpMatchTiles);
       expect(tiles, findsOneWidget);
       expect(

@@ -13,12 +13,14 @@ import 'package:fnm/core/util/bidi.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/core/util/match_stage.dart';
+import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
 import 'package:fnm/domain/services/competition/match_schedule.dart';
+import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/hub/schedule_providers.dart';
@@ -216,6 +218,22 @@ class ScheduleFixtureRow extends StatelessWidget {
 /// matchday gives way to the group; everything else keeps its compact label.
 String _rowCompetition(AppLocalizations l, Fixture f, String? groupName) {
   if (groupName == null) return MatchStage.labelCompact(l, f);
+  // A custom world's own name for the campaign, where it renamed it: the
+  // short headings below are the game's.
+  final world = ActiveWorld.current;
+  final campaign = switch (f.round) {
+    null => 'World Championship',
+    'CQ' =>
+      ContinentalCups.byConfederation[MatchStage.careerConfederation]?.name,
+    _ => null,
+  };
+  if (campaign != null && world.competition(campaign) != null) {
+    return MatchStage.category(
+      l,
+      f.round,
+      competitionId: f.competitionId,
+    ).capsIn(l.localeName);
+  }
   return switch (f.round) {
     null => l.resultsCategoryWorldCupQualifyingShort.capsIn(l.localeName),
     // The edition's year, where the championship is played twice a cycle:

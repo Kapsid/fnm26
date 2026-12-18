@@ -362,6 +362,8 @@ extension SeasonRollover on SeasonService {
     }
     if (switching) {
       await _careers.switchNation(careerId, moveTo);
+      // A custom world names the new nation's championships from now on.
+      await _ref.read(activeWorldSyncProvider).nationChanged(careerId);
       await _resetSquadForNewNation(careerId, moveTo, career);
       // A new nation means an unfamiliar squad — the drilled-shape bonus resets.
       await _ref.read(tacticFamiliarityRepositoryProvider).reset(careerId);
