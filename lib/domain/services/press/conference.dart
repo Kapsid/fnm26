@@ -156,6 +156,9 @@ enum AnswerKind {
   /// (see `ConferenceService.answer`).
   hitBackAtManager,
   respectManager,
+
+  /// The neutral answer about him (1.2.2): neither a dig nor a compliment.
+  deflectManager,
 }
 
 typedef ConferenceFacts = ({
@@ -174,7 +177,26 @@ typedef ConferenceFacts = ({
   /// that is not neutral; null otherwise, and always null in a cycle not run
   /// by world managers. Filled when the conference is opened (see
   /// `PressDesk.withOpposingManager`), never on the hub's own reads.
-  ({int managerId, String name, TieLabel label})? opposingManager,
+  OpposingManagerFacts? opposingManager,
+});
+
+/// The opposing manager a conference asks about (see
+/// `ConferenceFacts.opposingManager`).
+typedef OpposingManagerFacts = ({
+  int managerId,
+  String name,
+  TieLabel label,
+
+  /// The relation's warmth: below zero he has been saying unkind things.
+  int warmth,
+
+  /// His nation's name, for the question's wording.
+  String nation,
+
+  /// The career's seed and how many such questions it has answered: the
+  /// question's line is the next of its deck (see `LineDeck`).
+  int lineSeed,
+  int asked,
 });
 
 typedef Beat = ({
@@ -279,6 +301,7 @@ abstract final class ConferenceBuilder {
     AnswerKind.teamFirst: (morale: 2, board: 0),
     AnswerKind.hitBackAtManager: (morale: 2, board: -1),
     AnswerKind.respectManager: (morale: 0, board: 1),
+    AnswerKind.deflectManager: (morale: 0, board: 0),
   };
 
   /// What answering [AnswerKind.hitBackAtManager] and
@@ -295,7 +318,12 @@ abstract final class ConferenceBuilder {
     if (m.name.trim().isEmpty) return null;
     return (
       kind: BeatKind.opposingManager,
-      answers: const [AnswerKind.hitBackAtManager, AnswerKind.respectManager],
+      // Respectful, neutral, provocative (1.2.2).
+      answers: const [
+        AnswerKind.respectManager,
+        AnswerKind.deflectManager,
+        AnswerKind.hitBackAtManager,
+      ],
       playerId: null,
     );
   }
@@ -498,7 +526,8 @@ abstract final class ConferenceBuilder {
     AnswerKind.teamFirst ||
     // The opposing manager's beat comes last; nothing reacts to it.
     AnswerKind.hitBackAtManager ||
-    AnswerKind.respectManager => _otherAnswerReaction(f),
+    AnswerKind.respectManager ||
+    AnswerKind.deflectManager => _otherAnswerReaction(f),
   };
 
   static Beat _demandMoreReaction(ConferenceFacts f) {

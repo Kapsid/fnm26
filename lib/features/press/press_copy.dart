@@ -8,6 +8,7 @@ import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/press/conference.dart';
 import 'package:fnm/domain/services/press/statement.dart';
 import 'package:fnm/features/press/press_providers.dart';
+import 'package:fnm/features/world_managers/rivalry_copy.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
 /// The words of a press conference: what the reporter asks, what the manager
@@ -103,10 +104,11 @@ String beatQuestion(
     BeatKind.rival => _pick(_rival(l, tone, rivalName), seed),
     BeatKind.keyPlayer => _pick(_keyPlayer(l, tone, player), seed),
     // A name, never translated.
-    BeatKind.opposingManager => _pick(
-      _beat(l, beat.kind, tone, c.facts.opposingManager?.name ?? ''),
-      seed,
-    ),
+    // Built from parts, the next line of the career's deck (1.2.2).
+    BeatKind.opposingManager => switch (c.facts.opposingManager) {
+      final m? => RivalryCopy.question(l, m),
+      null => _pick(_beat(l, beat.kind, tone, ''), seed),
+    },
   };
 }
 
@@ -208,8 +210,9 @@ String answerLabel(
       l.pressReplyRespectRival2,
     ],
     AnswerKind.teamFirst => [l.pressReplyTeamFirst1, l.pressReplyTeamFirst2],
-    AnswerKind.hitBackAtManager => [l.pressAnswerHitBackAtManager],
-    AnswerKind.respectManager => [l.pressAnswerRespectManager],
+    AnswerKind.hitBackAtManager ||
+    AnswerKind.respectManager ||
+    AnswerKind.deflectManager => RivalryCopy.answerVariants(l, a),
   };
   return _pick(variants, seed);
 }

@@ -23554,4 +23554,284 @@ class AppLocalizationsEn extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return 'The best $count runners-up fill all $paths play-off paths, so no place goes through the Nations Cup this cycle.';
   }
+
+  @override
+  String get rivalryQOpen1 => 'One more, about the other dugout.';
+
+  @override
+  String get rivalryQOpen2 => 'Before you go.';
+
+  @override
+  String get rivalryQOpen3 => 'The papers are full of it this morning.';
+
+  @override
+  String get rivalryQOpen4 => 'A question about the man in the other dugout.';
+
+  @override
+  String rivalryQSaidNeg1(String manager) {
+    return '$manager says your side is overrated.';
+  }
+
+  @override
+  String rivalryQSaidNeg2(String manager, String nation) {
+    return '$manager claims $nation have nothing to fear from you.';
+  }
+
+  @override
+  String rivalryQSaidNeg3(String manager) {
+    return '$manager called your football dull to watch.';
+  }
+
+  @override
+  String rivalryQSaidNeg4(String manager) {
+    return '$manager suggested you got lucky the last time you met.';
+  }
+
+  @override
+  String rivalryQSaidNeg5(String manager, String nation) {
+    return '$manager said none of your players would get into his $nation team.';
+  }
+
+  @override
+  String rivalryQSaidNeg6(String manager) {
+    return '$manager says you talk a better game than your team plays.';
+  }
+
+  @override
+  String rivalryQSaidPos1(String manager) {
+    return '$manager called you one of the sharpest minds in the game.';
+  }
+
+  @override
+  String rivalryQSaidPos2(String manager, String nation) {
+    return '$manager says $nation have studied your side for weeks.';
+  }
+
+  @override
+  String rivalryQSaidPos3(String manager) {
+    return '$manager praised the way your team works without the ball.';
+  }
+
+  @override
+  String rivalryQSaidPos4(String manager) {
+    return '$manager said he expects a fair, hard game against a side he admires.';
+  }
+
+  @override
+  String rivalryQSaidPos5(String manager) {
+    return '$manager admitted yours is the team he least wants to face.';
+  }
+
+  @override
+  String get rivalryQTail1 => 'Your response?';
+
+  @override
+  String get rivalryQTail2 => 'What do you make of that?';
+
+  @override
+  String get rivalryQTail3 => 'Anything to say back?';
+
+  @override
+  String get rivalryQTail4 => 'How do you take that?';
+
+  @override
+  String get rivalryAnsRespect => 'Good luck to him. I respect what he does.';
+
+  @override
+  String get rivalryAnsNeutral1 => 'I will leave the talking to the players.';
+
+  @override
+  String get rivalryAnsNeutral2 =>
+      'He can say what he likes. We focus on ourselves.';
+
+  @override
+  String get rivalryAnsProvoke =>
+      'Let us see if he still says that after the match.';
+
+  @override
+  String rivalryReactRespect1(String manager) {
+    return '$manager returned the compliment.';
+  }
+
+  @override
+  String rivalryReactRespect2(String manager) {
+    return '$manager answered warmly.';
+  }
+
+  @override
+  String rivalryReactRespect3(String manager) {
+    return '$manager smiled when he was told what you said.';
+  }
+
+  @override
+  String rivalryReactRespect4(String manager) {
+    return '$manager sent his regards through the press.';
+  }
+
+  @override
+  String rivalryReactRespect5(String manager) {
+    return '$manager took your words well.';
+  }
+
+  @override
+  String get rivalryReactRespectTail1 =>
+      'He expects a proper game, played the right way.';
+
+  @override
+  String get rivalryReactRespectTail2 =>
+      'He called you a coach he learns from.';
+
+  @override
+  String get rivalryReactRespectTail3 =>
+      'He said both benches will shake hands whatever happens.';
+
+  @override
+  String rivalryReactNeutral1(String manager) {
+    return '$manager shrugged off the question.';
+  }
+
+  @override
+  String rivalryReactNeutral2(String manager) {
+    return '$manager kept his answer short.';
+  }
+
+  @override
+  String rivalryReactNeutral3(String manager) {
+    return '$manager would not be drawn in.';
+  }
+
+  @override
+  String rivalryReactNeutral4(String manager) {
+    return '$manager gave little away when asked about you.';
+  }
+
+  @override
+  String rivalryReactNeutral5(String manager) {
+    return '$manager let the moment pass.';
+  }
+
+  @override
+  String get rivalryReactNeutralTail1 =>
+      'He said the match will do the talking.';
+
+  @override
+  String get rivalryReactNeutralTail2 =>
+      'He only wants to talk about his own players.';
+
+  @override
+  String get rivalryReactNeutralTail3 =>
+      'He said there is nothing personal in it.';
+
+  @override
+  String rivalryReactProvoke1(String manager) {
+    return '$manager hit back at once.';
+  }
+
+  @override
+  String rivalryReactProvoke2(String manager) {
+    return '$manager did not like what you said.';
+  }
+
+  @override
+  String rivalryReactProvoke3(String manager) {
+    return '$manager fired back in his own press conference.';
+  }
+
+  @override
+  String rivalryReactProvoke4(String manager) {
+    return '$manager was stung by your words.';
+  }
+
+  @override
+  String rivalryReactProvoke5(String manager) {
+    return '$manager took your comments personally.';
+  }
+
+  @override
+  String get rivalryReactProvokeTail1 =>
+      'He said you should worry about your own team.';
+
+  @override
+  String get rivalryReactProvokeTail2 =>
+      'He promised his players will remember it.';
+
+  @override
+  String get rivalryReactProvokeTail3 =>
+      'He called it the talk of a nervous man.';
+
+  @override
+  String get rivalryTitle => 'Relationship';
+
+  @override
+  String get rivalryTierFriend => 'Friend';
+
+  @override
+  String get rivalryTierPositive => 'Positive';
+
+  @override
+  String get rivalryTierNeutral => 'Neutral';
+
+  @override
+  String get rivalryTierNegative => 'Negative';
+
+  @override
+  String get rivalryTierRival => 'Rival';
+
+  @override
+  String get rivalryIntensity => 'Intensity';
+
+  @override
+  String get rivalryMoments => 'Key moments';
+
+  @override
+  String get rivalryNoMoments => 'Nothing between you yet.';
+
+  @override
+  String rivalryMomentKnockedHimOut(String nation) {
+    return 'You knocked $nation out';
+  }
+
+  @override
+  String rivalryMomentKnockedYouOut(String nation) {
+    return '$nation knocked you out';
+  }
+
+  @override
+  String rivalryMomentBigWin(String nation) {
+    return 'Big win over $nation';
+  }
+
+  @override
+  String get rivalryMomentPressDig => 'You hit back at him in the press';
+
+  @override
+  String get rivalryMomentPressRespect => 'You praised him in the press';
+
+  @override
+  String get rivalryMomentPressNeutral => 'You kept it neutral in the press';
+
+  @override
+  String get rivalryMomentPraise => 'Public praise before your match';
+
+  @override
+  String get rivalryMomentMindGames => 'Mind games before your match';
+
+  @override
+  String get rivalryGesturePraise => 'Praise him';
+
+  @override
+  String get rivalryGestureMindGames => 'Mind games';
+
+  @override
+  String rivalryGestureDonePraise(String manager) {
+    return 'You praised $manager in public.';
+  }
+
+  @override
+  String rivalryGestureDoneMindGames(String manager) {
+    return 'You played mind games with $manager.';
+  }
+
+  @override
+  String get rivalryLastWord => 'His last word';
 }

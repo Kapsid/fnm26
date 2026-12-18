@@ -35954,6 +35954,420 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The best {count} runners-up fill all {paths} play-off paths, so no place goes through the Nations Cup this cycle.'**
   String ncRouteNone(int count, int paths);
+
+  /// Press: opener of a question about a rival manager; followed by what he said and a tail. Combined freely, so keep each part a full sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'One more, about the other dugout.'**
+  String get rivalryQOpen1;
+
+  /// Press: opener of a question about a rival manager (see rivalryQOpen1).
+  ///
+  /// In en, this message translates to:
+  /// **'Before you go.'**
+  String get rivalryQOpen2;
+
+  /// Press: opener of a question about a rival manager (see rivalryQOpen1).
+  ///
+  /// In en, this message translates to:
+  /// **'The papers are full of it this morning.'**
+  String get rivalryQOpen3;
+
+  /// Press: opener of a question about a rival manager (see rivalryQOpen1).
+  ///
+  /// In en, this message translates to:
+  /// **'A question about the man in the other dugout.'**
+  String get rivalryQOpen4;
+
+  /// Press: an unkind thing the opposing manager said about the player's team. {manager} is his fictional name, {nation} his nation.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} says your side is overrated.'**
+  String rivalryQSaidNeg1(String manager);
+
+  /// See rivalryQSaidNeg1.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} claims {nation} have nothing to fear from you.'**
+  String rivalryQSaidNeg2(String manager, String nation);
+
+  /// See rivalryQSaidNeg1.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} called your football dull to watch.'**
+  String rivalryQSaidNeg3(String manager);
+
+  /// See rivalryQSaidNeg1.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} suggested you got lucky the last time you met.'**
+  String rivalryQSaidNeg4(String manager);
+
+  /// See rivalryQSaidNeg1.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} said none of your players would get into his {nation} team.'**
+  String rivalryQSaidNeg5(String manager, String nation);
+
+  /// See rivalryQSaidNeg1.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} says you talk a better game than your team plays.'**
+  String rivalryQSaidNeg6(String manager);
+
+  /// Press: a kind thing the opposing manager said about the player. {manager} is his fictional name, {nation} his nation.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} called you one of the sharpest minds in the game.'**
+  String rivalryQSaidPos1(String manager);
+
+  /// See rivalryQSaidPos1.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} says {nation} have studied your side for weeks.'**
+  String rivalryQSaidPos2(String manager, String nation);
+
+  /// See rivalryQSaidPos1.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} praised the way your team works without the ball.'**
+  String rivalryQSaidPos3(String manager);
+
+  /// See rivalryQSaidPos1.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} said he expects a fair, hard game against a side he admires.'**
+  String rivalryQSaidPos4(String manager);
+
+  /// See rivalryQSaidPos1.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} admitted yours is the team he least wants to face.'**
+  String rivalryQSaidPos5(String manager);
+
+  /// Press: closing words of a question about a rival manager.
+  ///
+  /// In en, this message translates to:
+  /// **'Your response?'**
+  String get rivalryQTail1;
+
+  /// See rivalryQTail1.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you make of that?'**
+  String get rivalryQTail2;
+
+  /// See rivalryQTail1.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything to say back?'**
+  String get rivalryQTail3;
+
+  /// See rivalryQTail1.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you take that?'**
+  String get rivalryQTail4;
+
+  /// Press: the player's respectful answer about a rival manager.
+  ///
+  /// In en, this message translates to:
+  /// **'Good luck to him. I respect what he does.'**
+  String get rivalryAnsRespect;
+
+  /// Press: the player's neutral answer about a rival manager.
+  ///
+  /// In en, this message translates to:
+  /// **'I will leave the talking to the players.'**
+  String get rivalryAnsNeutral1;
+
+  /// Press: the player's neutral answer about a rival manager.
+  ///
+  /// In en, this message translates to:
+  /// **'He can say what he likes. We focus on ourselves.'**
+  String get rivalryAnsNeutral2;
+
+  /// Press: the player's provocative answer about a rival manager.
+  ///
+  /// In en, this message translates to:
+  /// **'Let us see if he still says that after the match.'**
+  String get rivalryAnsProvoke;
+
+  /// A rival manager's reaction to the player's respectful press answer; followed by one of rivalryReactRespectTail1-3. {manager} is his fictional name.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} returned the compliment.'**
+  String rivalryReactRespect1(String manager);
+
+  /// See rivalryReactRespect1.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} answered warmly.'**
+  String rivalryReactRespect2(String manager);
+
+  /// See rivalryReactRespect1.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} smiled when he was told what you said.'**
+  String rivalryReactRespect3(String manager);
+
+  /// See rivalryReactRespect1.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} sent his regards through the press.'**
+  String rivalryReactRespect4(String manager);
+
+  /// See rivalryReactRespect1.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} took your words well.'**
+  String rivalryReactRespect5(String manager);
+
+  /// Second sentence of a rival manager's warm reaction (reported speech).
+  ///
+  /// In en, this message translates to:
+  /// **'He expects a proper game, played the right way.'**
+  String get rivalryReactRespectTail1;
+
+  /// See rivalryReactRespectTail1.
+  ///
+  /// In en, this message translates to:
+  /// **'He called you a coach he learns from.'**
+  String get rivalryReactRespectTail2;
+
+  /// See rivalryReactRespectTail1.
+  ///
+  /// In en, this message translates to:
+  /// **'He said both benches will shake hands whatever happens.'**
+  String get rivalryReactRespectTail3;
+
+  /// A rival manager's reaction to the player's neutral press answer; followed by one of rivalryReactNeutralTail1-3.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} shrugged off the question.'**
+  String rivalryReactNeutral1(String manager);
+
+  /// See rivalryReactNeutral1.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} kept his answer short.'**
+  String rivalryReactNeutral2(String manager);
+
+  /// See rivalryReactNeutral1.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} would not be drawn in.'**
+  String rivalryReactNeutral3(String manager);
+
+  /// See rivalryReactNeutral1.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} gave little away when asked about you.'**
+  String rivalryReactNeutral4(String manager);
+
+  /// See rivalryReactNeutral1.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} let the moment pass.'**
+  String rivalryReactNeutral5(String manager);
+
+  /// Second sentence of a rival manager's neutral reaction (reported speech).
+  ///
+  /// In en, this message translates to:
+  /// **'He said the match will do the talking.'**
+  String get rivalryReactNeutralTail1;
+
+  /// See rivalryReactNeutralTail1.
+  ///
+  /// In en, this message translates to:
+  /// **'He only wants to talk about his own players.'**
+  String get rivalryReactNeutralTail2;
+
+  /// See rivalryReactNeutralTail1.
+  ///
+  /// In en, this message translates to:
+  /// **'He said there is nothing personal in it.'**
+  String get rivalryReactNeutralTail3;
+
+  /// A rival manager's reaction to the player's provocative press answer; followed by one of rivalryReactProvokeTail1-3.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} hit back at once.'**
+  String rivalryReactProvoke1(String manager);
+
+  /// See rivalryReactProvoke1.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} did not like what you said.'**
+  String rivalryReactProvoke2(String manager);
+
+  /// See rivalryReactProvoke1.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} fired back in his own press conference.'**
+  String rivalryReactProvoke3(String manager);
+
+  /// See rivalryReactProvoke1.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} was stung by your words.'**
+  String rivalryReactProvoke4(String manager);
+
+  /// See rivalryReactProvoke1.
+  ///
+  /// In en, this message translates to:
+  /// **'{manager} took your comments personally.'**
+  String rivalryReactProvoke5(String manager);
+
+  /// Second sentence of a rival manager's angry reaction (reported speech).
+  ///
+  /// In en, this message translates to:
+  /// **'He said you should worry about your own team.'**
+  String get rivalryReactProvokeTail1;
+
+  /// See rivalryReactProvokeTail1.
+  ///
+  /// In en, this message translates to:
+  /// **'He promised his players will remember it.'**
+  String get rivalryReactProvokeTail2;
+
+  /// See rivalryReactProvokeTail1.
+  ///
+  /// In en, this message translates to:
+  /// **'He called it the talk of a nervous man.'**
+  String get rivalryReactProvokeTail3;
+
+  /// World manager page: heading of the block showing how the player and this manager get on.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship'**
+  String get rivalryTitle;
+
+  /// Relationship tier with a world manager: very warm.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend'**
+  String get rivalryTierFriend;
+
+  /// Relationship tier with a world manager: warm.
+  ///
+  /// In en, this message translates to:
+  /// **'Positive'**
+  String get rivalryTierPositive;
+
+  /// Relationship tier with a world manager: neither.
+  ///
+  /// In en, this message translates to:
+  /// **'Neutral'**
+  String get rivalryTierNeutral;
+
+  /// Relationship tier with a world manager: cold.
+  ///
+  /// In en, this message translates to:
+  /// **'Negative'**
+  String get rivalryTierNegative;
+
+  /// Relationship tier with a world manager: open rivalry.
+  ///
+  /// In en, this message translates to:
+  /// **'Rival'**
+  String get rivalryTierRival;
+
+  /// World manager page: caption of a bar showing how much the rivalry matters (how often you meet, how much was said).
+  ///
+  /// In en, this message translates to:
+  /// **'Intensity'**
+  String get rivalryIntensity;
+
+  /// World manager page: heading of the list of moments that shaped the relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Key moments'**
+  String get rivalryMoments;
+
+  /// World manager page: shown when no moment shaped the relationship yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing between you yet.'**
+  String get rivalryNoMoments;
+
+  /// Relationship moment: the player's side eliminated this manager's {nation}.
+  ///
+  /// In en, this message translates to:
+  /// **'You knocked {nation} out'**
+  String rivalryMomentKnockedHimOut(String nation);
+
+  /// Relationship moment: this manager's {nation} eliminated the player's side.
+  ///
+  /// In en, this message translates to:
+  /// **'{nation} knocked you out'**
+  String rivalryMomentKnockedYouOut(String nation);
+
+  /// Relationship moment: the player beat this manager's {nation} by three goals or more.
+  ///
+  /// In en, this message translates to:
+  /// **'Big win over {nation}'**
+  String rivalryMomentBigWin(String nation);
+
+  /// Relationship moment: a provocative press answer about him.
+  ///
+  /// In en, this message translates to:
+  /// **'You hit back at him in the press'**
+  String get rivalryMomentPressDig;
+
+  /// Relationship moment: a respectful press answer about him.
+  ///
+  /// In en, this message translates to:
+  /// **'You praised him in the press'**
+  String get rivalryMomentPressRespect;
+
+  /// Relationship moment: a neutral press answer about him.
+  ///
+  /// In en, this message translates to:
+  /// **'You kept it neutral in the press'**
+  String get rivalryMomentPressNeutral;
+
+  /// Relationship moment: the player praised him before their match.
+  ///
+  /// In en, this message translates to:
+  /// **'Public praise before your match'**
+  String get rivalryMomentPraise;
+
+  /// Relationship moment: the player played mind games with him before their match.
+  ///
+  /// In en, this message translates to:
+  /// **'Mind games before your match'**
+  String get rivalryMomentMindGames;
+
+  /// Match preview: one-tap button to praise the opposing manager in public before the match.
+  ///
+  /// In en, this message translates to:
+  /// **'Praise him'**
+  String get rivalryGesturePraise;
+
+  /// Match preview: one-tap button to play mind games with the opposing manager before the match.
+  ///
+  /// In en, this message translates to:
+  /// **'Mind games'**
+  String get rivalryGestureMindGames;
+
+  /// Match preview: shown after the player praised the opposing manager. {manager} is his fictional name.
+  ///
+  /// In en, this message translates to:
+  /// **'You praised {manager} in public.'**
+  String rivalryGestureDonePraise(String manager);
+
+  /// Match preview: shown after the player played mind games with the opposing manager.
+  ///
+  /// In en, this message translates to:
+  /// **'You played mind games with {manager}.'**
+  String rivalryGestureDoneMindGames(String manager);
+
+  /// Match preview: caption above the opposing manager's latest reaction to the player's press words.
+  ///
+  /// In en, this message translates to:
+  /// **'His last word'**
+  String get rivalryLastWord;
 }
 
 class _AppLocalizationsDelegate

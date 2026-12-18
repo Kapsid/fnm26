@@ -9,6 +9,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/world_manager.dart';
 import 'package:fnm/domain/services/world_managers/manager_relation.dart';
 import 'package:fnm/domain/services/world_managers/manager_reputation.dart';
+import 'package:fnm/domain/services/world_managers/manager_rivalry.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/world_managers/world_manager_service.dart';
 
@@ -103,6 +104,65 @@ managerRelationProvider = FutureProvider.autoDispose
         currentNationId: career.nationId,
         today: career.inGameDate,
       );
+    });
+
+/// The rivalry with one world manager (1.2.2): its tier, how intense it is
+/// and its key moments, read like [managerRelationProvider] and from the
+/// same rows. Read only by the screens that show it.
+final AutoDisposeFutureProviderFamily<
+  RivalryView,
+  ({int careerId, int managerId})
+>
+managerRivalryProvider = FutureProvider.autoDispose
+    .family<RivalryView, ({int careerId, int managerId})>((ref, key) async {
+      final relation = await ref.watch(managerRelationProvider(key).future);
+      final repo = ref.read(worldManagerRepositoryProvider);
+      final career = await ref
+          .read(careerRepositoryProvider)
+          .byId(key.careerId);
+      if (career == null) {
+        return (
+          tier: RelationTier.neutral,
+          intensity: 0,
+          moments: const <RelationMoment>[],
+        );
+      }
+      final stints = await ref
+          .read(careerRepositoryProvider)
+          .stints(key.careerId);
+      final ties = await repo.ties(key.careerId);
+      return ManagerRivalry.read(
+        relation: relation,
+        spells: await repo.spellsOf(key.careerId, key.managerId),
+        meetings: await ref
+            .read(competitionRepositoryProvider)
+            .fixturesForNations(
+              key.careerId,
+              playerNationsOf(stints, career.nationId),
+            ),
+        playerSideAt: (d) => {
+          stints[CareerService.cycleForYear(d.year)] ?? career.nationId,
+        },
+        ties: [
+          for (final t in ties)
+            if (t.managerId == key.managerId) t,
+        ],
+        today: career.inGameDate,
+      );
+    });
+
+/// The career's press ties toward every manager, oldest first: the counter
+/// and memory of the rivals' reaction lines (see `LineDeck`).
+final AutoDisposeFutureProviderFamily<List<ManagerTie>, int>
+careerPressTiesProvider = FutureProvider.autoDispose
+    .family<List<ManagerTie>, int>((ref, careerId) async {
+      final ties = await ref
+          .read(worldManagerRepositoryProvider)
+          .ties(careerId);
+      return [
+        for (final t in ties)
+          if (ManagerRivalry.pressKinds.contains(t.kind)) t,
+      ]..sort((a, b) => a.tieNo.compareTo(b.tieNo));
     });
 
 /// A nation's manager as a screen shows him: who, his spell, his age and the

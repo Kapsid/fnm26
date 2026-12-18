@@ -29,7 +29,15 @@ ConferenceFacts _facts({TieLabel? label}) => (
   preview: null,
   opposingManager: label == null
       ? null
-      : (managerId: 4, name: 'Karel Dvořák', label: label),
+      : (
+          managerId: 4,
+          name: 'Karel Dvořák',
+          label: label,
+          warmth: -20,
+          nation: 'Testland',
+          lineSeed: 7,
+          asked: 0,
+        ),
 );
 
 void main() {
@@ -49,17 +57,23 @@ void main() {
       final beat = ConferenceBuilder.opposingManagerBeat(_facts(label: label));
       expect(beat, isNotNull, reason: '$label');
       expect(beat!.kind, BeatKind.opposingManager);
+      // Respectful, neutral, provocative (1.2.2).
       expect(beat.answers, [
-        AnswerKind.hitBackAtManager,
         AnswerKind.respectManager,
+        AnswerKind.deflectManager,
+        AnswerKind.hitBackAtManager,
       ]);
       expect(beat.playerId, isNull);
     }
     // Stored by name, so both enums only ever grow at the end.
     expect(BeatKind.values.last, BeatKind.opposingManager);
-    expect(AnswerKind.values.last, AnswerKind.respectManager);
+    expect(AnswerKind.values.last, AnswerKind.deflectManager);
     expect(
       AnswerKind.values[AnswerKind.values.length - 2],
+      AnswerKind.respectManager,
+    );
+    expect(
+      AnswerKind.values[AnswerKind.values.length - 3],
       AnswerKind.hitBackAtManager,
     );
     // An old save's stored answers still decode.
@@ -79,7 +93,15 @@ void main() {
         playersWithOpenStatement: const <int>{},
         throwback: null,
         preview: null,
-        opposingManager: (managerId: 4, name: ' ', label: TieLabel.rival),
+        opposingManager: (
+          managerId: 4,
+          name: ' ',
+          label: TieLabel.rival,
+          warmth: 0,
+          nation: '',
+          lineSeed: 7,
+          asked: 0,
+        ),
       ),
       const {},
     );

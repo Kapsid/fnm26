@@ -36407,5 +36407,445 @@
         "type": "int"
       }
     }
+  },
+  "rivalryQOpen1": "One more, about the other dugout.",
+  "@rivalryQOpen1": {
+    "description": "Press: opener of a question about a rival manager; followed by what he said and a tail. Combined freely, so keep each part a full sentence."
+  },
+  "rivalryQOpen2": "Before you go.",
+  "@rivalryQOpen2": {
+    "description": "Press: opener of a question about a rival manager (see rivalryQOpen1)."
+  },
+  "rivalryQOpen3": "The papers are full of it this morning.",
+  "@rivalryQOpen3": {
+    "description": "Press: opener of a question about a rival manager (see rivalryQOpen1)."
+  },
+  "rivalryQOpen4": "A question about the man in the other dugout.",
+  "@rivalryQOpen4": {
+    "description": "Press: opener of a question about a rival manager (see rivalryQOpen1)."
+  },
+  "rivalryQSaidNeg1": "{manager} says your side is overrated.",
+  "@rivalryQSaidNeg1": {
+    "description": "Press: an unkind thing the opposing manager said about the player's team. {manager} is his fictional name, {nation} his nation.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryQSaidNeg2": "{manager} claims {nation} have nothing to fear from you.",
+  "@rivalryQSaidNeg2": {
+    "description": "See rivalryQSaidNeg1.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryQSaidNeg3": "{manager} called your football dull to watch.",
+  "@rivalryQSaidNeg3": {
+    "description": "See rivalryQSaidNeg1.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryQSaidNeg4": "{manager} suggested you got lucky the last time you met.",
+  "@rivalryQSaidNeg4": {
+    "description": "See rivalryQSaidNeg1.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryQSaidNeg5": "{manager} said none of your players would get into his {nation} team.",
+  "@rivalryQSaidNeg5": {
+    "description": "See rivalryQSaidNeg1.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryQSaidNeg6": "{manager} says you talk a better game than your team plays.",
+  "@rivalryQSaidNeg6": {
+    "description": "See rivalryQSaidNeg1.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryQSaidPos1": "{manager} called you one of the sharpest minds in the game.",
+  "@rivalryQSaidPos1": {
+    "description": "Press: a kind thing the opposing manager said about the player. {manager} is his fictional name, {nation} his nation.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryQSaidPos2": "{manager} says {nation} have studied your side for weeks.",
+  "@rivalryQSaidPos2": {
+    "description": "See rivalryQSaidPos1.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryQSaidPos3": "{manager} praised the way your team works without the ball.",
+  "@rivalryQSaidPos3": {
+    "description": "See rivalryQSaidPos1.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryQSaidPos4": "{manager} said he expects a fair, hard game against a side he admires.",
+  "@rivalryQSaidPos4": {
+    "description": "See rivalryQSaidPos1.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryQSaidPos5": "{manager} admitted yours is the team he least wants to face.",
+  "@rivalryQSaidPos5": {
+    "description": "See rivalryQSaidPos1.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryQTail1": "Your response?",
+  "@rivalryQTail1": {
+    "description": "Press: closing words of a question about a rival manager."
+  },
+  "rivalryQTail2": "What do you make of that?",
+  "@rivalryQTail2": {
+    "description": "See rivalryQTail1."
+  },
+  "rivalryQTail3": "Anything to say back?",
+  "@rivalryQTail3": {
+    "description": "See rivalryQTail1."
+  },
+  "rivalryQTail4": "How do you take that?",
+  "@rivalryQTail4": {
+    "description": "See rivalryQTail1."
+  },
+  "rivalryAnsRespect": "Good luck to him. I respect what he does.",
+  "@rivalryAnsRespect": {
+    "description": "Press: the player's respectful answer about a rival manager."
+  },
+  "rivalryAnsNeutral1": "I will leave the talking to the players.",
+  "@rivalryAnsNeutral1": {
+    "description": "Press: the player's neutral answer about a rival manager."
+  },
+  "rivalryAnsNeutral2": "He can say what he likes. We focus on ourselves.",
+  "@rivalryAnsNeutral2": {
+    "description": "Press: the player's neutral answer about a rival manager."
+  },
+  "rivalryAnsProvoke": "Let us see if he still says that after the match.",
+  "@rivalryAnsProvoke": {
+    "description": "Press: the player's provocative answer about a rival manager."
+  },
+  "rivalryReactRespect1": "{manager} returned the compliment.",
+  "@rivalryReactRespect1": {
+    "description": "A rival manager's reaction to the player's respectful press answer; followed by one of rivalryReactRespectTail1-3. {manager} is his fictional name.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryReactRespect2": "{manager} answered warmly.",
+  "@rivalryReactRespect2": {
+    "description": "See rivalryReactRespect1.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryReactRespect3": "{manager} smiled when he was told what you said.",
+  "@rivalryReactRespect3": {
+    "description": "See rivalryReactRespect1.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryReactRespect4": "{manager} sent his regards through the press.",
+  "@rivalryReactRespect4": {
+    "description": "See rivalryReactRespect1.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryReactRespect5": "{manager} took your words well.",
+  "@rivalryReactRespect5": {
+    "description": "See rivalryReactRespect1.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryReactRespectTail1": "He expects a proper game, played the right way.",
+  "@rivalryReactRespectTail1": {
+    "description": "Second sentence of a rival manager's warm reaction (reported speech)."
+  },
+  "rivalryReactRespectTail2": "He called you a coach he learns from.",
+  "@rivalryReactRespectTail2": {
+    "description": "See rivalryReactRespectTail1."
+  },
+  "rivalryReactRespectTail3": "He said both benches will shake hands whatever happens.",
+  "@rivalryReactRespectTail3": {
+    "description": "See rivalryReactRespectTail1."
+  },
+  "rivalryReactNeutral1": "{manager} shrugged off the question.",
+  "@rivalryReactNeutral1": {
+    "description": "A rival manager's reaction to the player's neutral press answer; followed by one of rivalryReactNeutralTail1-3.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryReactNeutral2": "{manager} kept his answer short.",
+  "@rivalryReactNeutral2": {
+    "description": "See rivalryReactNeutral1.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryReactNeutral3": "{manager} would not be drawn in.",
+  "@rivalryReactNeutral3": {
+    "description": "See rivalryReactNeutral1.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryReactNeutral4": "{manager} gave little away when asked about you.",
+  "@rivalryReactNeutral4": {
+    "description": "See rivalryReactNeutral1.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryReactNeutral5": "{manager} let the moment pass.",
+  "@rivalryReactNeutral5": {
+    "description": "See rivalryReactNeutral1.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryReactNeutralTail1": "He said the match will do the talking.",
+  "@rivalryReactNeutralTail1": {
+    "description": "Second sentence of a rival manager's neutral reaction (reported speech)."
+  },
+  "rivalryReactNeutralTail2": "He only wants to talk about his own players.",
+  "@rivalryReactNeutralTail2": {
+    "description": "See rivalryReactNeutralTail1."
+  },
+  "rivalryReactNeutralTail3": "He said there is nothing personal in it.",
+  "@rivalryReactNeutralTail3": {
+    "description": "See rivalryReactNeutralTail1."
+  },
+  "rivalryReactProvoke1": "{manager} hit back at once.",
+  "@rivalryReactProvoke1": {
+    "description": "A rival manager's reaction to the player's provocative press answer; followed by one of rivalryReactProvokeTail1-3.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryReactProvoke2": "{manager} did not like what you said.",
+  "@rivalryReactProvoke2": {
+    "description": "See rivalryReactProvoke1.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryReactProvoke3": "{manager} fired back in his own press conference.",
+  "@rivalryReactProvoke3": {
+    "description": "See rivalryReactProvoke1.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryReactProvoke4": "{manager} was stung by your words.",
+  "@rivalryReactProvoke4": {
+    "description": "See rivalryReactProvoke1.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryReactProvoke5": "{manager} took your comments personally.",
+  "@rivalryReactProvoke5": {
+    "description": "See rivalryReactProvoke1.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryReactProvokeTail1": "He said you should worry about your own team.",
+  "@rivalryReactProvokeTail1": {
+    "description": "Second sentence of a rival manager's angry reaction (reported speech)."
+  },
+  "rivalryReactProvokeTail2": "He promised his players will remember it.",
+  "@rivalryReactProvokeTail2": {
+    "description": "See rivalryReactProvokeTail1."
+  },
+  "rivalryReactProvokeTail3": "He called it the talk of a nervous man.",
+  "@rivalryReactProvokeTail3": {
+    "description": "See rivalryReactProvokeTail1."
+  },
+  "rivalryTitle": "Relationship",
+  "@rivalryTitle": {
+    "description": "World manager page: heading of the block showing how the player and this manager get on."
+  },
+  "rivalryTierFriend": "Friend",
+  "@rivalryTierFriend": {
+    "description": "Relationship tier with a world manager: very warm."
+  },
+  "rivalryTierPositive": "Positive",
+  "@rivalryTierPositive": {
+    "description": "Relationship tier with a world manager: warm."
+  },
+  "rivalryTierNeutral": "Neutral",
+  "@rivalryTierNeutral": {
+    "description": "Relationship tier with a world manager: neither."
+  },
+  "rivalryTierNegative": "Negative",
+  "@rivalryTierNegative": {
+    "description": "Relationship tier with a world manager: cold."
+  },
+  "rivalryTierRival": "Rival",
+  "@rivalryTierRival": {
+    "description": "Relationship tier with a world manager: open rivalry."
+  },
+  "rivalryIntensity": "Intensity",
+  "@rivalryIntensity": {
+    "description": "World manager page: caption of a bar showing how much the rivalry matters (how often you meet, how much was said)."
+  },
+  "rivalryMoments": "Key moments",
+  "@rivalryMoments": {
+    "description": "World manager page: heading of the list of moments that shaped the relationship."
+  },
+  "rivalryNoMoments": "Nothing between you yet.",
+  "@rivalryNoMoments": {
+    "description": "World manager page: shown when no moment shaped the relationship yet."
+  },
+  "rivalryMomentKnockedHimOut": "You knocked {nation} out",
+  "@rivalryMomentKnockedHimOut": {
+    "description": "Relationship moment: the player's side eliminated this manager's {nation}.",
+    "placeholders": {
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryMomentKnockedYouOut": "{nation} knocked you out",
+  "@rivalryMomentKnockedYouOut": {
+    "description": "Relationship moment: this manager's {nation} eliminated the player's side.",
+    "placeholders": {
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryMomentBigWin": "Big win over {nation}",
+  "@rivalryMomentBigWin": {
+    "description": "Relationship moment: the player beat this manager's {nation} by three goals or more.",
+    "placeholders": {
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryMomentPressDig": "You hit back at him in the press",
+  "@rivalryMomentPressDig": {
+    "description": "Relationship moment: a provocative press answer about him."
+  },
+  "rivalryMomentPressRespect": "You praised him in the press",
+  "@rivalryMomentPressRespect": {
+    "description": "Relationship moment: a respectful press answer about him."
+  },
+  "rivalryMomentPressNeutral": "You kept it neutral in the press",
+  "@rivalryMomentPressNeutral": {
+    "description": "Relationship moment: a neutral press answer about him."
+  },
+  "rivalryMomentPraise": "Public praise before your match",
+  "@rivalryMomentPraise": {
+    "description": "Relationship moment: the player praised him before their match."
+  },
+  "rivalryMomentMindGames": "Mind games before your match",
+  "@rivalryMomentMindGames": {
+    "description": "Relationship moment: the player played mind games with him before their match."
+  },
+  "rivalryGesturePraise": "Praise him",
+  "@rivalryGesturePraise": {
+    "description": "Match preview: one-tap button to praise the opposing manager in public before the match."
+  },
+  "rivalryGestureMindGames": "Mind games",
+  "@rivalryGestureMindGames": {
+    "description": "Match preview: one-tap button to play mind games with the opposing manager before the match."
+  },
+  "rivalryGestureDonePraise": "You praised {manager} in public.",
+  "@rivalryGestureDonePraise": {
+    "description": "Match preview: shown after the player praised the opposing manager. {manager} is his fictional name.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryGestureDoneMindGames": "You played mind games with {manager}.",
+  "@rivalryGestureDoneMindGames": {
+    "description": "Match preview: shown after the player played mind games with the opposing manager.",
+    "placeholders": {
+      "manager": {
+        "type": "String"
+      }
+    }
+  },
+  "rivalryLastWord": "His last word",
+  "@rivalryLastWord": {
+    "description": "Match preview: caption above the opposing manager's latest reaction to the player's press words."
   }
 }
