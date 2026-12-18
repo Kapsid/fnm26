@@ -5621,6 +5621,7 @@
   "ftourHeading": "Vennskapsturnering",
   "ftourHostIntro": "Inviter lag til en turnering på hjemmebanen: tabell, grupper eller utslag, alt i ett vindu, alle kamper vennskapskamper.",
   "ftourHostButton": "Arranger en turnering",
+  "ftourHostAgain": "Arranger igjen",
   "ftourDueBody": "Neste utgave er i år. Arranger den, hopp over den eller avslutt serien.",
   "ftourHold": "Arranger",
   "ftourSkip": "Hopp over utgaven",

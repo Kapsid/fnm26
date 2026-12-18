@@ -22288,6 +22288,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get ftourHostButton => 'Järjestä turnaus';
 
   @override
+  String get ftourHostAgain => 'Järjestä uudelleen';
+
+  @override
   String get ftourDueBody =>
       'Seuraava turnaus on tänä vuonna. Järjestä se, ohita se tai lopeta sarja.';
 

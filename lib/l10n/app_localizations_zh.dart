@@ -21404,6 +21404,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ftourHostButton => '举办邀请赛';
 
   @override
+  String get ftourHostAgain => '再次举办';
+
+  @override
   String get ftourDueBody => '下一届定于今年举行。举办、跳过或终止该系列赛。';
 
   @override

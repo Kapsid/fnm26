@@ -5621,6 +5621,7 @@
   "ftourHeading": "友谊邀请赛",
   "ftourHostIntro": "邀请球队来你的主场参加杯赛：单循环、小组赛或淘汰赛，全部在一个窗口内完成，每场都是友谊赛。",
   "ftourHostButton": "举办邀请赛",
+  "ftourHostAgain": "再次举办",
   "ftourDueBody": "下一届定于今年举行。举办、跳过或终止该系列赛。",
   "ftourHold": "举办",
   "ftourSkip": "跳过这一届",

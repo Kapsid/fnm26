@@ -22115,6 +22115,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get ftourHostButton => 'Gelar turnamen';
 
   @override
+  String get ftourHostAgain => 'Gelar lagi';
+
+  @override
   String get ftourDueBody =>
       'Edisi berikutnya jatuh tahun ini. Gelar, lewati, atau akhiri serinya.';
 

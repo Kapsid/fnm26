@@ -21478,6 +21478,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ftourHostButton => '토너먼트 개최';
 
   @override
+  String get ftourHostAgain => '다시 개최';
+
+  @override
   String get ftourDueBody => '올해 다음 대회가 열립니다. 개최하거나 건너뛰거나 시리즈를 끝내세요.';
 
   @override

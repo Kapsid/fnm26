@@ -5621,6 +5621,7 @@
   "ftourHeading": "Prípravný turnaj",
   "ftourHostIntro": "Pozvite tímy na turnaj na vlastnom štadióne: tabuľka, skupiny alebo vyraďovací systém, všetko v jednom okne, každý zápas prípravný.",
   "ftourHostButton": "Usporiadať turnaj",
+  "ftourHostAgain": "Usporiadať znova",
   "ftourDueBody": "Tento rok je na rade ďalší ročník. Usporiadajte ho, vynechajte, alebo sériu ukončite.",
   "ftourHold": "Usporiadať",
   "ftourSkip": "Vynechať ročník",

@@ -22529,6 +22529,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ftourHostButton => 'نظّم بطولة';
 
   @override
+  String get ftourHostAgain => 'نظّمها مجددًا';
+
+  @override
   String get ftourDueBody =>
       'موعد النسخة التالية هذا العام. نظّمها أو تخطّها أو أنهِ السلسلة.';
 

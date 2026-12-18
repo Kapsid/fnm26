@@ -22246,6 +22246,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get ftourHostButton => 'Mag-host ng torneo';
 
   @override
+  String get ftourHostAgain => 'Mag-host muli';
+
+  @override
   String get ftourDueBody =>
       'Ngayong taon ang susunod na edisyon. I-host ito, laktawan o tapusin ang serye.';
 

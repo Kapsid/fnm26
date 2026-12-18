@@ -11,6 +11,7 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/friendly_cup_format.dart';
+import 'package:fnm/features/friendlies/friendlies_screen.dart';
 import 'package:fnm/features/friendlies/friendly_cup_view.dart';
 import 'package:fnm/features/friendlies/friendly_tournament_providers.dart';
 import 'package:fnm/features/tournaments/tournament_history.dart';
@@ -145,6 +146,15 @@ class _Body extends ConsumerWidget {
                   nations: page.nations,
                   playerNationId: page.playerNationId,
                   careerId: careerId,
+                ),
+                // A one-off that is over: the same cup again, its field
+                // filled in, in the next free window.
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.sm),
+                  child: FriendlyTournamentAgainButton(
+                    careerId: careerId,
+                    seriesId: seriesId,
+                  ),
                 ),
               ],
             ),

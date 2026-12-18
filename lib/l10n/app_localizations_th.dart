@@ -21837,6 +21837,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get ftourHostButton => 'จัดทัวร์นาเมนต์';
 
   @override
+  String get ftourHostAgain => 'จัดอีกครั้ง';
+
+  @override
   String get ftourDueBody => 'ปีนี้ถึงคราวครั้งถัดไป จัด ข้าม หรือยุติรายการ';
 
   @override

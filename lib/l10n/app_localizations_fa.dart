@@ -22186,6 +22186,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get ftourHostButton => 'میزبانی یک تورنمنت';
 
   @override
+  String get ftourHostAgain => 'میزبانی دوباره';
+
+  @override
   String get ftourDueBody =>
       'دوره بعد امسال است. برگزارش کنید، از آن بگذرید یا مجموعه را تمام کنید.';
 

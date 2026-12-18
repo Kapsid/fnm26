@@ -5621,6 +5621,7 @@
   "ftourHeading": "Hazırlık turnuvası",
   "ftourHostIntro": "Takımları kendi stadyumunuzda bir turnuvaya davet edin: lig usulü, gruplar ya da eleme, hepsi tek pencerede, her maç hazırlık maçı.",
   "ftourHostButton": "Turnuva düzenle",
+  "ftourHostAgain": "Yeniden düzenle",
   "ftourDueBody": "Bu yıl sıradaki turnuva var. Düzenleyin, atlayın ya da seriyi bitirin.",
   "ftourHold": "Düzenle",
   "ftourSkip": "Bu turnuvayı atla",

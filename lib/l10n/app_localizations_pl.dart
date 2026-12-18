@@ -22414,6 +22414,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get ftourHostButton => 'Zorganizuj turniej';
 
   @override
+  String get ftourHostAgain => 'Zorganizuj ponownie';
+
+  @override
   String get ftourDueBody =>
       'W tym roku przypada kolejna edycja. Zorganizuj ją, pomiń lub zakończ cykl.';
 

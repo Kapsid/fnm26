@@ -22329,6 +22329,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get ftourHostButton => 'Διοργάνωση τουρνουά';
 
   @override
+  String get ftourHostAgain => 'Διοργάνωση ξανά';
+
+  @override
   String get ftourDueBody =>
       'Φέτος είναι η σειρά της επόμενης διοργάνωσης. Διοργανώστε την, παραλείψτε την ή τερματίστε τη σειρά.';
 

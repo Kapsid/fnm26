@@ -22553,6 +22553,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get ftourHostButton => 'Organiziraj turnir';
 
   @override
+  String get ftourHostAgain => 'Organiziraj ponovno';
+
+  @override
   String get ftourDueBody =>
       'Ove je godine na redu novo izdanje. Organizirajte ga, preskočite ili završite seriju.';
 
