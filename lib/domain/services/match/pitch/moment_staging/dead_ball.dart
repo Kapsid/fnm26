@@ -68,12 +68,36 @@ abstract class _DeadBallPlan extends _Plan {
   double earliest = 0;
   double latest = 0;
 
+  /// The tail every outcome's kick and delivery are timed for (see
+  /// [paceEnd]), whatever its own ending needs.
+  static const double _paceTail = 0.7;
+
+  /// The end the kick and the delivery are timed to: the window a set
+  /// piece whose shot is not a key one has (`StagingContext.plainLength`).
+  /// A goal's (or a big chance's) longer window is spent after its shot,
+  /// never as a longer hold over the ball before the kick or a slower
+  /// delivery: the tester, 2026-12, "before someone scores on a set piece
+  /// the ball stops, making it very easy to predict whether it will be a
+  /// goal or not" (the kick waited 1.8 s on a corner that scored, 0.5 to
+  /// 1 s on one that did not; 3 s on a direct free kick that scored).
+  double get paceEnd =>
+      c.plainLength > 0 ? math.min(end, start + c.plainLength) : end;
+
+  /// [paceEnd]'s share for what follows the kick: [shotPart] with its own
+  /// tail swapped for [_paceTail].
+  double _pacePart(double shotPart) {
+    final sh = shot;
+    return sh == null ? shotPart : shotPart - sh.tail + _paceTail;
+  }
+
   void setTimes({required double shotPart}) {
-    latest = math.max(start + 0.3, end - shotPart);
+    latest = math.max(
+      start + 0.3,
+      math.min(end - shotPart, paceEnd - _pacePart(shotPart)),
+    );
     // Taken once it is ready, not left lying a while first (1.1.4: too
-    // many stops between the shots); one that scores keeps its old wait.
-    final wait = shotMoment?.outcome == ShotOutcome.goal ? 0.5 : 0.3;
-    earliest = math.min(start + wait * (len - shotPart), latest);
+    // many stops between the shots), the same for every outcome.
+    earliest = math.min(start + 0.3 * (latest - start), latest);
   }
 
   /// Where each man the set piece needs stands for it.
@@ -98,8 +122,28 @@ abstract class _DeadBallPlan extends _Plan {
     final sm = s == null ? null : marks[s];
     if (sp != null && sm != null) need = math.max(need, sp.distanceTo(sm) / 7);
     need = math.max(need, now.ball.distanceTo(ballSpot) / 22);
+    // A header that is blocked: its blocker has to be goal-side of the
+    // man who meets it when it is taken. Left to the deadline, the late
+    // cut and the hold after it squeezed a blocked corner's delivery
+    // (1.36 s at 25 m/s against every other corner's 1.56 s at 22).
+    final m = shotMoment;
+    if (m != null &&
+        m.outcome == ShotOutcome.blocked &&
+        m.origin != ShotOrigin.directFreeKick &&
+        !blockerSet(now)) {
+      return true;
+    }
     return t + need > latest + (room - len) - 0.3;
   }
+
+  /// The least the ball lies ready after the cut to it before it is
+  /// taken, however late: a set piece cut to at its deadline was kicked
+  /// the instant the picture came back (a blocked corner's 0.03 s against
+  /// every other's half second, telling the outcome away).
+  static const double _cutHold = 0.5;
+
+  /// Not taken before this (see [_cutHold]).
+  double heldUntil = double.negativeInfinity;
 
   /// The furthest the side taking a set piece leaves its keeper out.
   static const double _ownKeeperDepth = 14;
@@ -109,6 +153,7 @@ abstract class _DeadBallPlan extends _Plan {
   CutAction cutTo(double t, ScriptState now, {Offset2? keeperAt}) {
     cutDone = true;
     earliest = math.max(earliest, t + 0.9);
+    heldUntil = t + _cutHold;
     final positions = <int, Offset2>{...marks, taker: takerSpot};
     final k = keeperOf(now, opp, shotMoment?.keeperId);
     if (k != null && keeperAt != null) positions[k] = keeperAt;
@@ -181,7 +226,10 @@ abstract class _DeadBallPlan extends _Plan {
   double arrival(double t, double d, double v) {
     final sh = shot;
     final need = sh == null ? 0.4 : 0.7 + sh.tail;
-    final by = end - need;
+    // Paced as a plain set piece's, whatever its outcome (see [paceEnd]).
+    final by = sh == null
+        ? end - need
+        : math.min(end - need, paceEnd - 0.7 - _paceTail);
     var at = t + d / v;
     if (at > by) at = math.max(by, t + d / 30);
     return math.max(at, t + 0.3);
@@ -647,7 +695,7 @@ class _CornerPlan extends _DeadBallPlan {
         // picture cuts to the corner ready.
         if (!wentOut &&
             now.flight == null &&
-            len >= 5 &&
+            paceEnd - start >= 5 &&
             now.ball.distanceTo(ballSpot) > 8 &&
             now.ball.distanceTo(out) < 35 &&
             _inPlay(now.ball)) {
@@ -675,7 +723,7 @@ class _CornerPlan extends _DeadBallPlan {
         // Out over the goal line first, when there is time, then onto the
         // arc.
         if (!wentOut &&
-            len >= 4 &&
+            paceEnd - start >= 4 &&
             now.ball.distanceTo(ballSpot) > 8 &&
             now.ball.distanceTo(out) < 35 &&
             _inPlay(now.ball)) {
@@ -710,6 +758,7 @@ class _CornerPlan extends _DeadBallPlan {
       }
       if (!set) return null;
       if (t < latest && (t < earliest || !_ready(now))) return null;
+      if (t < heldUntil) return null;
       taken = true;
       takenAt = t;
       return _deliver(t, now);
@@ -851,6 +900,10 @@ class _CornerPlan extends _DeadBallPlan {
     for (final e in marks.entries) {
       final p = now.players[e.key];
       if (p == null || now.walking.contains(e.key)) continue;
+      // A blocked header's blocker stands on the man who meets it, not on
+      // his mark (waited for, every blocked corner was cut to twice and
+      // taken late, its delivery hurried: a tell).
+      if (e.key == headBlocker) continue;
       if (p.distanceTo(e.value) > 1.5) return false;
     }
     return true;
@@ -1342,6 +1395,7 @@ class _FreeKickPlan extends _DeadBallPlan {
       // Never taken until it is set: the wall at 9.15 m, nobody nearer.
       if (!set) return null;
       if (t < earliest && t < latest) return null;
+      if (t < heldUntil) return null;
       taken = true;
       takenAt = t;
       if (direct && s != null && s.shooterId == taker) {
@@ -1350,7 +1404,9 @@ class _FreeKickPlan extends _DeadBallPlan {
           now,
           by: taker,
           wallDepth: depthOf(ballSpot + toGoal * wallDistance),
-          speed: 22 + 3 * rng.nextDouble(),
+          // Under the 21 m/s a save is held to (see `_Shot.strike`): one
+          // that scored flew a tenth faster than one saved, a tell.
+          speed: 18.5 + 2.5 * rng.nextDouble(),
         );
       }
       return _deliver(t, now);
@@ -1651,6 +1707,7 @@ class _ThrowPlan extends _DeadBallPlan {
           return cutTo(t, now);
         }
         if (t < latest && (t < earliest || !_ready(now))) return null;
+        if (t < heldUntil) return null;
         taken = true;
         takenAt = t;
         return _throw(t, now);
@@ -1714,6 +1771,10 @@ class _ThrowPlan extends _DeadBallPlan {
     for (final e in marks.entries) {
       final p = now.players[e.key];
       if (p == null || now.walking.contains(e.key)) continue;
+      // A blocked header's blocker stands on the man who meets it, not on
+      // his mark (waited for, every blocked corner was cut to twice and
+      // taken late, its delivery hurried: a tell).
+      if (e.key == headBlocker) continue;
       if (p.distanceTo(e.value) > 1.5) return false;
     }
     return true;

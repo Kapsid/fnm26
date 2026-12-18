@@ -257,6 +257,10 @@ class PitchPacer {
   static const double _freeKick = 3.5;
   static const double _penalty = 7;
 
+  /// A penalty's own length, before what its outcome adds (a goal's
+  /// celebration, a check, a follow-up): the run-up is timed to it.
+  static const double penaltySeconds = _penalty;
+
   /// What a penalty that stays live needs on top of its kick: the ball
   /// spilling, the men rushing in from the edge of the area and the
   /// follow-up (or the clearance).
@@ -399,6 +403,17 @@ class PitchPacer {
   /// out.
   double buildUpOf(MatchMoment m) => _buildUps[m] ?? 0;
 
+  /// The length a staged set piece [m] has when its shot is not a key one
+  /// (seconds; 0 for anything else): the time its kick and delivery are
+  /// paced to whatever the shot's outcome, so the hold before the kick and
+  /// the ball's flight never tell a goal from a miss (tester, 2026-12:
+  /// "before someone scores on a set piece the ball stops"). A key shot's
+  /// longer window spends the rest after the shot.
+  double plainSetPieceSeconds(MatchMoment m) =>
+      m is SetPieceMoment && _isStaged(m)
+      ? _seconds(m, _speed, null, plain: true)
+      : 0;
+
   final Map<MatchMoment, double> _buildUps = Map.identity();
 
   Duration momentLength(MatchMoment m) =>
@@ -466,7 +481,12 @@ class PitchPacer {
     return scaled < _floor ? _floor : scaled;
   }
 
-  double _seconds(MatchMoment m, PitchSpeed speed, ShotMoment? folded) {
+  double _seconds(
+    MatchMoment m,
+    PitchSpeed speed,
+    ShotMoment? folded, {
+    bool plain = false,
+  }) {
     final (std, minor) = switch (speed) {
       PitchSpeed.slow => (1.0, 1.0),
       PitchSpeed.mid => (0.7, 0.5),
@@ -514,10 +534,10 @@ class PitchPacer {
       case final SetPieceMoment p:
         if (!_isStaged(p)) return 0;
         // Staged only when it leads to a shot (folded into it).
-        if (folded == null) return 0;
+        if (folded == null && !plain) return 0;
         final base = _setPieceSeconds(p);
         final merged = base + _mergeExtra;
-        if (_keyShot(folded)) {
+        if (!plain && _keyShot(folded!)) {
           return merged + _inNetExtra(folded);
         }
         // Never so short the delivery and its shot cannot be shown.

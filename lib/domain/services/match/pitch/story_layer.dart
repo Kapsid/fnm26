@@ -367,8 +367,14 @@ class StagingContext {
     this.hardEnd = double.infinity,
     this.instructions = const {},
     this.buildUp = 0,
+    this.plainLength = 0,
     this.memory,
   });
+
+  /// The length the pacer gives this window's set piece when its shot is
+  /// not a key one (`PitchPacer.plainSetPieceSeconds`; 0 for anything
+  /// else): its kick and delivery are timed to it, whatever the outcome.
+  final double plainLength;
 
   /// What the match's earlier windows drew, for a stager to keep from
   /// repeating itself (the patterns of the goals so far): one object the
@@ -1537,6 +1543,9 @@ class _Builder {
       },
       resuming: resumeAt != null && (t - resumeAt!).abs() < 1e-9,
       buildUp: w.moments.isEmpty ? 0 : pacer.buildUpOf(w.moments.first),
+      plainLength: w.moments.isEmpty
+          ? 0
+          : pacer.plainSetPieceSeconds(w.moments.first),
       memory: memory,
       hardEnd: [
         for (final r in [...resets, total])

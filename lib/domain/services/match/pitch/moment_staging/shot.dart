@@ -361,8 +361,10 @@ class _Shot {
   double speedFor({bool header = false}) {
     if (header) return 14 + 3 * p.rng.nextDouble();
     return switch (m.origin) {
-      ShotOrigin.penalty => m.outcome == ShotOutcome.saved ? 19 : 23,
-      ShotOrigin.directFreeKick => 22 + 3 * p.rng.nextDouble(),
+      // A dead ball's shot flies at one pace whatever it ends in, under
+      // the 21 m/s a save is held to (see [strike]).
+      ShotOrigin.penalty => 20,
+      ShotOrigin.directFreeKick => 18.5 + 2.5 * p.rng.nextDouble(),
       _ => 23 + 6 * p.rng.nextDouble(),
     };
   }
@@ -660,7 +662,16 @@ class _Shot {
         return KickAction(
           shot: true,
           to: to,
-          arriveAt: arr(b.distanceTo(to), v * pace),
+          // A dead ball's goal at the pace its kick was given, like its
+          // save and its miss: the finish's pace (a driven one's 15 % more)
+          // told a free kick that scored from one that did not.
+          arriveAt: arr(
+            b.distanceTo(to),
+            m.origin == ShotOrigin.directFreeKick ||
+                    m.origin == ShotOrigin.penalty
+                ? v
+                : v * pace,
+          ),
           peak: peak,
           fromHeight: fromHeight,
           toHeight: inH,

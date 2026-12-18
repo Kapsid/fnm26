@@ -38,7 +38,15 @@ class _PenaltyPlan extends _Plan {
         ? _followUpTime
         : _followUpTime - 1;
     latest = end - 2.2 - goalPlus - more;
-    earliest = math.min(start + 0.5 * len, latest);
+    // Half the penalty's own length in, whatever it ends in: half the
+    // window, a goal's longer for its celebration (and a check), kept a
+    // scoring kick standing over the ball 4.7 s against a saved one's 3
+    // (tester, 2026-12: "before someone scores on a set piece the ball
+    // stops").
+    earliest = math.min(
+      start + 0.5 * math.min(len, PitchPacer.penaltySeconds),
+      latest,
+    );
     final r = rng;
     final side = r.chance(0.5) ? 1.0 : -1.0;
     switch (m.outcome) {
@@ -511,7 +519,9 @@ class _PenaltyPlan extends _Plan {
         t,
         now,
         by: taker,
-        speed: m.outcome == ShotOutcome.saved ? 18 : 23,
+        // The same pace whatever it ends in: a saved one at 18 m/s
+        // against a scoring one's 23 gave the save away as it was struck.
+        speed: 20,
       );
     }
     if (kickAt != null && t >= kickAt! + 0.6 && !runUpCut && settledIn(t)) {
