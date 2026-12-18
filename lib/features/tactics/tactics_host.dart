@@ -143,10 +143,32 @@ Widget? teamSwitcherFor(
 }) {
   final host = ref.watch(tacticsHostProvider);
   if (!host.career || !ref.watch(youthTeamsEnabledProvider)) return null;
+  // The hub's call-up event (`event`, `cycle`) rides along to every side
+  // and back, so the senior squad confirmed after a look at a youth side
+  // still retires the event and returns to the hub.
+  // (No router state in a screen pumped on its own: nothing to carry.)
+  Map<String, String> query;
+  try {
+    query = GoRouterState.of(context).uri.queryParameters;
+  } on Object catch (_) {
+    query = const {};
+  }
+  final event = callUps ? query['event'] : null;
+  final cycle = callUps ? query['cycle'] : null;
   return TeamSwitcher(
     selected: host.team,
-    onSelected: (team) => context.go(
-      teamRoute(callUps ? Routes.callUps : Routes.tactics, careerId, team),
-    ),
+    onSelected: (team) {
+      final route = teamRoute(
+        callUps ? Routes.callUps : Routes.tactics,
+        careerId,
+        team,
+      );
+      context.go(
+        event == null || cycle == null
+            ? route
+            : '$route&event=${Uri.encodeQueryComponent(event)}'
+                  '&cycle=$cycle',
+      );
+    },
   );
 }

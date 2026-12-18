@@ -4,8 +4,10 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/tournament_calendar.dart';
 import 'package:fnm/domain/services/squad/nomination.dart';
 import 'package:fnm/features/hub/draw_reveal.dart';
@@ -92,3 +94,34 @@ watchedFixtureDrawsProvider = FutureProvider.autoDispose
         career.cyclePointer,
       );
     });
+
+/// The call-up marker of the senior window open right now, or null when no
+/// window is open (the next match belongs to a period already under way, or
+/// none is left): `callup:<first match id>`, the key the hub's call-up event
+/// fires with and checks (see `nextEventProvider` and `pendingCallUpStop`).
+///
+/// A squad the manager confirms while a window is open is the squad for that
+/// window, however he reached the call-up screen. Only the hub's own event
+/// used to record it, so a squad confirmed from the Squad tab's menu, or
+/// after the Senior / U-21 / U-19 switcher had dropped the event from the
+/// route, was saved and never counted: the hub asked for it again, for ever
+/// (tester, 1.2.1: "I picked my squad for Nations Cup, but then the game
+/// still makes me pick it all over again").
+Future<({int cycle, String key})?> openWindowCallUpMark(
+  CompetitionRepository comp,
+  Career career,
+) async {
+  final fixtures = await comp.cycleFixturesForNation(
+    career.id,
+    career.nationId,
+  );
+  final spaced = await TournamentCalendar.isSpaced(
+    comp,
+    career.id,
+    career.cyclePointer,
+  );
+  if (!Nomination.windowOpen(fixtures, spaced: spaced)) return null;
+  final period = Nomination.currentPeriod(fixtures, spaced: spaced);
+  if (period.isEmpty) return null;
+  return (cycle: career.cyclePointer, key: 'callup:${period.first.id}');
+}
