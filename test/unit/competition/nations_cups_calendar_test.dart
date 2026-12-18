@@ -178,18 +178,18 @@ void main() {
 
       final na = cups[NationsCups.northAmerica]!;
       expect(_ids(na, (g) => g.startsWith('A')).length, 16);
-      expect(_ids(na, (g) => g.startsWith('B')).length, 19);
-      expect(na.keys.any((g) => g.startsWith('C')), isFalse);
+      // Three leagues since 1.2.2 (16 / 12 / 7), as the real format.
+      expect(_ids(na, (g) => g.startsWith('B')).length, 12);
+      expect(_ids(na, (g) => g.startsWith('C')).length, 7);
       expect(
         [
           for (final g
               in na.keys.where((g) => g.startsWith('B')).toList()..sort())
             _ids({g: na[g]!}).length,
         ],
-        [4, 4, 4, 4, 3],
+        [4, 4, 4],
       );
-      // The stored ladder agrees with the calendar: CONCACAF's bottom league
-      // is B, so B has no relegation zone and there is no empty League C.
+      // The stored ladder agrees with the calendar: the bottom league is C.
       final stored = await w.container
           .read(careerRepositoryProvider)
           .nationsCupTiers(w.careerId);
@@ -200,7 +200,7 @@ void main() {
           confederation: Confederation.northAmerica,
           confederationOf: (id) => confOf[id],
         ),
-        1,
+        2,
       );
 
       final af = cups[NationsCups.africa]!;

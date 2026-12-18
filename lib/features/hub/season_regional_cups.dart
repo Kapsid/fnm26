@@ -521,7 +521,39 @@ extension SeasonRegionalCups on SeasonService {
       host: host,
     );
     int rank(int id) => rankById[id] ?? nations[id]?.ranking ?? 999;
-    final field = [...entrants.direct, ...winners.cast<int>()]
+    // The sides straight in are everyone the ties left out: the ranking
+    // has moved since the ties were drawn, so a side that played a tie can
+    // now rank among the direct ones (it was drawn in two groups at once).
+    final inTies = {
+      for (final t in ties) ...[t.homeNationId, t.awayNationId],
+    };
+    final need = cup.fieldSize - winners.length;
+    final direct = [
+      for (final id in entrants.direct)
+        if (!inTies.contains(id)) id,
+    ];
+    if (direct.length < need) {
+      for (final id in RegionalCups.fieldOf(
+        cup,
+        nations.values,
+        rankById: rankById.isEmpty ? null : rankById,
+        size: cup.fieldSize * 2,
+      )) {
+        if (direct.length >= need) break;
+        if (!inTies.contains(id) && !direct.contains(id)) direct.add(id);
+      }
+    }
+    if (direct.length > need) {
+      final keep = direct.contains(host) ? [host] : <int>[];
+      final rest = [
+        for (final id in direct)
+          if (id != host) id,
+      ]..sort((a, b) => rank(a).compareTo(rank(b)));
+      direct
+        ..clear()
+        ..addAll([...keep, ...rest.take(need - keep.length)]);
+    }
+    final field = [...direct, ...winners.cast<int>()]
       ..sort((a, b) {
         final c = rank(a).compareTo(rank(b));
         return c != 0 ? c : a.compareTo(b);
