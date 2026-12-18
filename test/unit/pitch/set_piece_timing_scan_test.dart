@@ -27,7 +27,8 @@ const double _dt = 0.04;
 const double _still = 0.6;
 
 class _Row {
-  _Row(this.outcome, this.origin);
+  _Row(this.outcome, this.origin, [this.where = '']);
+  final String where;
   final String outcome;
   final String origin;
 
@@ -127,7 +128,9 @@ List<_Row> _scan(PitchSpeed speed) {
             p.t0 >= w.start - 1e-6 &&
             p.t0 <= w.end &&
             p.fromActor != null &&
-            s.actorList[p.fromActor!].playerId == taker,
+            s.actorList[p.fromActor!].playerId == taker &&
+            // Not the ball nudged onto its spot.
+            p.from.distanceTo(p.to) > 3,
       );
       if (k < 0) continue;
       final kick = phases[k] as FlightPhase;
@@ -144,6 +147,7 @@ List<_Row> _scan(PitchSpeed speed) {
       final r = _Row(
         _bucket(shot?.outcome),
         pen ? 'penalty' : (shot?.origin.name ?? sp!.kind.name),
+        'seed $seed, t ${kick.t0.toStringAsFixed(1)}',
       );
       final cut = s.cuts
           .where((c) => c <= kick.t0 + 1e-6)
@@ -257,7 +261,7 @@ void main() {
     for (final r in rows) {
       if (r.stillBetween > 0.2) {
         bad.add(
-          '${r.origin}/${r.outcome}: still '
+          '${r.origin}/${r.outcome} (${r.where}): still '
           '${r.stillBetween.toStringAsFixed(2)} s before the shot',
         );
       }
