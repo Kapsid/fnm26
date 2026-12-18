@@ -19,6 +19,7 @@ import 'package:fnm/domain/services/competition/warm_ups.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/friendlies/warm_up_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
+import 'package:fnm/features/ranking/world_ranking_providers.dart';
 
 /// International match windows (month numbers) a friendly can be arranged in.
 const _windowMonths = [9, 10, 11, 3, 6];
@@ -294,7 +295,14 @@ friendliesPlanProvider = FutureProvider.autoDispose.family<FriendliesPlan?, int>
       opponents: opponents.take(48).toList(),
       rivals: rivalNations,
       reason: reason,
-      nations: nations,
+      // Each side at its place in the career's world ranking today, as the
+      // ranking screen has it: the friendly tournament's field, suggestions
+      // and invite search print and pick by it (the static seed ranking had
+      // a #36 host at #100).
+      nations: withLiveRanking(
+        nations,
+        (await ref.watch(worldRankingProvider(careerId).future))?.position,
+      ),
       playerNationId: career.nationId,
       cycle: career.cyclePointer,
     );

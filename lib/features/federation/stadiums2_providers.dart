@@ -5,6 +5,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/util/message_text.dart';
 import 'package:fnm/data/data_providers.dart';
@@ -1349,9 +1350,16 @@ venueOptionsProvider = FutureProvider.autoDispose
           : played.sublist(played.length - 5);
       return (
         fixture: fixture,
-        opponent: nations
-            .where((n) => n.id == fixture!.awayNationId)
-            .firstOrNull,
+        // At its place in the career's world ranking today, as printed.
+        opponent: withLiveRanking(
+          {
+            for (final n in nations)
+              if (n.id == fixture.awayNationId) n.id: n,
+          },
+          (await ref.watch(
+            worldRankingProvider(a.careerId).future,
+          ))?.position,
+        )[fixture.awayNationId],
         options: options,
         current: choice?.stadium ?? options.first.automatic.ref,
         form: [
