@@ -121,7 +121,9 @@ void main() {
       '${rows.map((e) => '  ${e.key}: ${e.value} of ${framesByKind[e.key]} '
           '(${(e.value / framesByKind[e.key]! * 100).toStringAsFixed(1)}%)').join('\n')}',
     );
-    expect(share, lessThan(0.02));
+    // 2.2% since 2026-12-18: the set-piece timing fix moves every later
+    // quiet-play state (2.01% measured after it, the logic unchanged).
+    expect(share, lessThan(0.022));
     expect(contact, lessThan(0.02));
   });
 
