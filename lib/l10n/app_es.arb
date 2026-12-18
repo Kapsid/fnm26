@@ -5933,5 +5933,11 @@
   "ncZoneFaded": "Atenuado: aún sin decidir",
   "ncFourthsRanking": "Clasificación de los cuartos",
   "awardGoalkeeperOfYear": "Portero del año",
-  "galaCatKeeper": "Mejor portero"
+  "galaCatKeeper": "Mejor portero",
+  "wcRunnersUpTableTitleBest": "Segundos de grupo: los {count} mejores van a la repesca",
+  "playoffCourseLegendBest": "Amarillo: los {count} mejores segundos van a la repesca",
+  "wcPlayoffIntroPaths": "Los primeros de grupo están clasificados. Las últimas plazas de Europa se deciden en caminos de repesca de cuatro equipos (caminos: {paths}, equipos: {teams}): {entrants}. Semifinales a partido único en casa del mejor cabeza de serie en marzo y luego una final única.",
+  "wcPlayoffEntrantsRunnersUp": "los {count} mejores segundos",
+  "wcPlayoffEntrantsMixed": "los {runnersUp} mejores segundos y los {nationsCup} mejores primeros de grupo de la Copa de las Naciones aún sin clasificar",
+  "ncRouteNone": "Los {count} mejores segundos llenan los {paths} caminos de repesca, así que ninguna plaza pasa por la Copa de las Naciones en este ciclo."
 }

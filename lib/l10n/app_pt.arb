@@ -5933,5 +5933,11 @@
   "ncZoneFaded": "Esbatido: ainda por decidir",
   "ncFourthsRanking": "Classificação dos quartos classificados",
   "awardGoalkeeperOfYear": "Guarda-redes do ano",
-  "galaCatKeeper": "Melhor guarda-redes"
+  "galaCatKeeper": "Melhor guarda-redes",
+  "wcRunnersUpTableTitleBest": "Segundos colocados: os {count} melhores vão ao play-off",
+  "playoffCourseLegendBest": "Amarelo: os {count} melhores segundos colocados vão ao play-off",
+  "wcPlayoffIntroPaths": "Os vencedores dos grupos estão classificados. As últimas vagas da Europa são decididas em caminhos de play-off de quatro seleções (caminhos: {paths}, seleções: {teams}): {entrants}. Semifinais em jogo único na casa do cabeça de chave mais alto em março, depois uma final única.",
+  "wcPlayoffEntrantsRunnersUp": "os {count} melhores segundos colocados",
+  "wcPlayoffEntrantsMixed": "os {runnersUp} melhores segundos colocados e os {nationsCup} melhores vencedores de grupo da Copa das Nações ainda não classificados",
+  "ncRouteNone": "Os {count} melhores segundos colocados preenchem todos os {paths} caminhos do play-off, por isso nenhuma vaga passa pela Copa das Nações neste ciclo."
 }

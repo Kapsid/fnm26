@@ -23556,4 +23556,34 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Класиране на четвъртите';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Вторите отбори: най-добрите $count отиват на баражи';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Жълто: най-добрите $count втори отбора отиват на баражи';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Победителите в групите са класирани. Последните места на Европа се решават в баражни пътища от по четири отбора (пътища: $paths, отбори: $teams): $entrants. Полуфинали в един мач при по-високо поставения през март, после един финал.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'най-добрите $count втори отбора';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'най-добрите $runnersUp втори отбора и най-добрите $nationsCup победители в групи на Nations Cup, които още не са класирани';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'Най-добрите $count втори отбора запълват всички пътища на баражите ($paths), затова в този цикъл нито едно място не минава през Nations Cup.';
+  }
 }

@@ -23515,4 +23515,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Ranking of 4th-placed teams';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Runners-up: the best $count go to the play-off';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Yellow: the best $count runners-up go to the play-off';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    String _temp0 = intl.Intl.pluralLogic(
+      paths,
+      locale: localeName,
+      other: '$paths four-team play-off paths',
+      one: 'one four-team play-off path',
+    );
+    return 'The group winners are through. Europe\'s last places are won in $_temp0 ($teams teams): $entrants. One-leg semi-finals at the higher seed in March, then a one-off final.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'the best $count runners-up';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'the best $runnersUp runners-up and the best $nationsCup Nations Cup group winners still out';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'The best $count runners-up fill all $paths play-off paths, so no place goes through the Nations Cup this cycle.';
+  }
 }

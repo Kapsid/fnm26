@@ -5933,5 +5933,11 @@
   "ncZoneFaded": "淡色：尚未确定",
   "ncFourthsRanking": "小组第四名排名",
   "awardGoalkeeperOfYear": "年度最佳门将",
-  "galaCatKeeper": "最佳门将"
+  "galaCatKeeper": "最佳门将",
+  "wcRunnersUpTableTitleBest": "小组第二：最好的{count}支进入附加赛",
+  "playoffCourseLegendBest": "黄色：最好的{count}支小组第二进入附加赛",
+  "wcPlayoffIntroPaths": "各小组第一已经出线。欧洲最后的名额由四队一组的附加赛路径决出（路径：{paths}，球队：{teams}）：{entrants}。3月在种子排位较高一方主场进行单场半决赛，然后一场决赛。",
+  "wcPlayoffEntrantsRunnersUp": "最好的{count}支小组第二",
+  "wcPlayoffEntrantsMixed": "最好的{runnersUp}支小组第二，以及尚未出线的国家杯最好的{nationsCup}个小组第一",
+  "ncRouteNone": "最好的{count}支小组第二占满全部{paths}条附加赛路径，本周期没有名额通过国家杯分配。"
 }

@@ -5933,5 +5933,11 @@
   "ncZoneFaded": "Malabo: hindi pa tiyak",
   "ncFourthsRanking": "Ranggo ng mga ika-4 na koponan",
   "awardGoalkeeperOfYear": "Goalkeeper ng Taon",
-  "galaCatKeeper": "Pinakamahusay na Goalkeeper"
+  "galaCatKeeper": "Pinakamahusay na Goalkeeper",
+  "wcRunnersUpTableTitleBest": "Mga pumangalawa sa grupo: ang {count} pinakamahusay ay papunta sa play-off",
+  "playoffCourseLegendBest": "Dilaw: ang {count} pinakamahusay na pumangalawa ay papunta sa play-off",
+  "wcPlayoffIntroPaths": "Pasok na ang mga nanalo sa grupo. Ang huling mga puwesto ng Europa ay pinaglalabanan sa mga landas ng play-off na may apat na koponan (landas: {paths}, koponan: {teams}): {entrants}. Isang larong semi-final sa mas mataas na seed sa Marso, saka isang final.",
+  "wcPlayoffEntrantsRunnersUp": "ang {count} pinakamahusay na pumangalawa",
+  "wcPlayoffEntrantsMixed": "ang {runnersUp} pinakamahusay na pumangalawa at ang {nationsCup} pinakamahusay na nanalo sa grupo ng Nations Cup na hindi pa pasok",
+  "ncRouteNone": "Pinupuno ng {count} pinakamahusay na pumangalawa ang lahat ng {paths} landas ng play-off, kaya walang puwesto sa pamamagitan ng Nations Cup ngayong siklo."
 }

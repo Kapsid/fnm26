@@ -710,6 +710,12 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
           wcStep: m.steps,
           wcPaths: m.paths > 0,
           allRunnersUp: widget.allRunnersUp,
+          runnersUpCut: widget.allRunnersUp
+              ? UefaWcPlayoffs.runnersUpCut(
+                  paths: m.paths,
+                  groups: byConf[conf]?.length ?? 0,
+                )
+              : 0,
         ),
         painted,
       ),
@@ -2039,9 +2045,21 @@ class _RealShapeUnderTables extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final tables = [for (final g in groups) g.standings];
     final runnersUp = crossGroupTier(tables, 1);
-    // Every runner-up fills the paths: a European host's cycle (one path
-    // fewer, twelve runners-up for twelve places) leaves the cup none.
-    final hostCycle = groups.length >= 4 * paths;
+    // The runners-up the paths take: all of them, or the best four a path
+    // when there are more runners-up than places (1.2.2: two paths, twelve
+    // groups read "all go to the play-off").
+    final cut = UefaWcPlayoffs.runnersUpCut(
+      paths: paths,
+      groups: runnersUp.length,
+    );
+    final going = cut > 0 ? runnersUp.take(cut).toList() : runnersUp;
+    // Every runner-up fills the paths exactly: a European host's cycle (one
+    // path fewer, twelve runners-up for twelve places) leaves the cup none.
+    final hostCycle = runnersUp.length == 4 * paths;
+    final ncPlaces = UefaWcPlayoffs.nationsCupPlaces(
+      paths: paths,
+      runnersUp: runnersUp.length,
+    );
     final muted = AppTypography.bodySmall.copyWith(
       color: AppColors.onSurfaceVariant,
     );
@@ -2058,14 +2076,16 @@ class _RealShapeUnderTables extends StatelessWidget {
               playerNationId: playerNationId,
               code: code,
               name: name,
-              title: l.wcRunnersUpTableTitle,
+              title: cut > 0
+                  ? l.wcRunnersUpTableTitleBest(cut)
+                  : l.wcRunnersUpTableTitle,
               summary: l.wcRunnersUpTableNote,
-              playoffNations: {for (final s in runnersUp) s.nationId},
+              playoffNations: {for (final s in going) s.nationId},
               adjustedForGroupSize: CrossGroup.isUneven(tables),
               careerId: careerId,
             ),
           ),
-        if (hostCycle)
+        if (hostCycle || ncPlaces == 0)
           Padding(
             key: hostNoteKey,
             padding: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -2082,7 +2102,9 @@ class _RealShapeUnderTables extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
-                    l.ncRouteHostCycle(paths, runnersUp.length),
+                    hostCycle
+                        ? l.ncRouteHostCycle(paths, runnersUp.length)
+                        : l.ncRouteNone(going.length, paths),
                     style: muted,
                   ),
                 ],
@@ -2106,7 +2128,7 @@ class _RealShapeUnderTables extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
-                    l.ncRouteNote(4 * paths - runnersUp.length),
+                    l.ncRouteNote(ncPlaces),
                     style: muted,
                   ),
                   const SizedBox(height: AppSpacing.xs),

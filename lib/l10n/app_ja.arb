@@ -5933,5 +5933,11 @@
   "ncZoneFaded": "薄い表示: 未確定",
   "ncFourthsRanking": "4位チームの順位",
   "awardGoalkeeperOfYear": "年間最優秀ゴールキーパー",
-  "galaCatKeeper": "最優秀ゴールキーパー"
+  "galaCatKeeper": "最優秀ゴールキーパー",
+  "wcRunnersUpTableTitleBest": "各組2位：上位{count}チームがプレーオフへ",
+  "playoffCourseLegendBest": "黄色：各組2位の上位{count}チームがプレーオフへ",
+  "wcPlayoffIntroPaths": "各組1位は出場決定。ヨーロッパの残り枠は4チームずつのプレーオフで争われます（組み合わせ：{paths}、チーム：{teams}）：{entrants}。3月に上位シード側のホームで一発勝負の準決勝、その後一発勝負の決勝。",
+  "wcPlayoffEntrantsRunnersUp": "各組2位の上位{count}チーム",
+  "wcPlayoffEntrantsMixed": "各組2位の上位{runnersUp}チームと、まだ出場が決まっていないネーションズカップ各組1位の上位{nationsCup}チーム",
+  "ncRouteNone": "各組2位の上位{count}チームがプレーオフの{paths}つの組み合わせをすべて埋めるため、このサイクルではネーションズカップ経由の枠はありません。"
 }

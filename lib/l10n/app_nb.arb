@@ -5933,5 +5933,11 @@
   "ncZoneFaded": "Blek: ikke avgjort ennå",
   "ncFourthsRanking": "Rangering av firerne",
   "awardGoalkeeperOfYear": "Årets keeper",
-  "galaCatKeeper": "Beste keeper"
+  "galaCatKeeper": "Beste keeper",
+  "wcRunnersUpTableTitleBest": "Toere: de {count} beste går til playoff",
+  "playoffCourseLegendBest": "Gul: de {count} beste toerne går til playoff",
+  "wcPlayoffIntroPaths": "Gruppevinnerne er videre. Europas siste plasser avgjøres i playoffveier med fire lag (veier: {paths}, lag: {teams}): {entrants}. Semifinaler over én kamp hos det høyest seedede laget i mars, deretter én finale.",
+  "wcPlayoffEntrantsRunnersUp": "de {count} beste toerne",
+  "wcPlayoffEntrantsMixed": "de {runnersUp} beste toerne og de {nationsCup} beste gruppevinnerne fra Nations Cup som ikke er videre",
+  "ncRouteNone": "De {count} beste toerne fyller alle {paths} playoffveiene, så ingen plass går via Nations Cup i denne syklusen."
 }

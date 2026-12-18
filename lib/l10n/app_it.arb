@@ -5933,5 +5933,11 @@
   "ncZoneFaded": "Sbiadito: non ancora deciso",
   "ncFourthsRanking": "Classifica delle quarte",
   "awardGoalkeeperOfYear": "Portiere dell'anno",
-  "galaCatKeeper": "Miglior portiere"
+  "galaCatKeeper": "Miglior portiere",
+  "wcRunnersUpTableTitleBest": "Seconde classificate: le migliori {count} vanno agli spareggi",
+  "playoffCourseLegendBest": "Giallo: le migliori {count} seconde vanno agli spareggi",
+  "wcPlayoffIntroPaths": "Le vincitrici dei gironi sono qualificate. Gli ultimi posti dell'Europa si decidono in percorsi di spareggio a quattro squadre (percorsi: {paths}, squadre: {teams}): {entrants}. Semifinali in gara unica in casa della testa di serie migliore a marzo, poi una finale secca.",
+  "wcPlayoffEntrantsRunnersUp": "le migliori {count} seconde",
+  "wcPlayoffEntrantsMixed": "le migliori {runnersUp} seconde e le migliori {nationsCup} vincitrici dei gironi della Coppa delle Nazioni non ancora qualificate",
+  "ncRouteNone": "Le migliori {count} seconde riempiono tutti i {paths} percorsi degli spareggi, quindi in questo ciclo nessun posto passa dalla Coppa delle Nazioni."
 }

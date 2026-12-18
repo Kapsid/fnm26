@@ -23821,4 +23821,34 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Рейтинг команд на 4-му місці';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Другі команди: найкращі $count йдуть у плей-оф';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Жовтий: найкращі другі команди ($count) йдуть у плей-оф';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Переможці груп пройшли. Останні місця Європи розігруються в шляхах плей-оф по чотири команди (шляхів: $paths, команд: $teams): $entrants. У березні півфінали в один матч у вище посіяного, потім один фінал.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'найкращі другі команди ($count)';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'найкращі другі команди ($runnersUp) і найкращі переможці груп Nations Cup, які ще не пройшли ($nationsCup)';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'Найкращі другі команди ($count) заповнюють усі шляхи плей-оф ($paths), тож у цьому циклі жодне місце не йде через Nations Cup.';
+  }
 }

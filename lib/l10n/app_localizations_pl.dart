@@ -23690,4 +23690,34 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Ranking drużyn z 4. miejsc';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Drużyny z drugich miejsc: najlepsze $count grają w barażach';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Żółty: najlepsze $count drużyny z drugich miejsc grają w barażach';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Zwycięzcy grup awansowali. Ostatnie miejsca Europy rozstrzygają się w czterozespołowych ścieżkach baraży (ścieżki: $paths, drużyny: $teams): $entrants. W marcu półfinały w jednym meczu u wyżej rozstawionego, potem jeden finał.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'najlepsze $count drużyny z drugich miejsc';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'najlepsze $runnersUp drużyny z drugich miejsc i najlepsi zwycięzcy grup Pucharu Narodów, którzy jeszcze nie awansowali ($nationsCup)';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'Najlepsze $count drużyny z drugich miejsc wypełniają wszystkie ścieżki baraży ($paths), więc w tym cyklu żadne miejsce nie przechodzi przez Puchar Narodów.';
+  }
 }

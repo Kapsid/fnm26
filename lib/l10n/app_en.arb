@@ -36337,5 +36337,71 @@
   "ncFourthsRanking": "Ranking of 4th-placed teams",
   "@ncFourthsRanking": {
     "description": "Nations Cup: heading of the cross-group ranking of the fourth-placed sides (League C)."
+  },
+  "wcRunnersUpTableTitleBest": "Runners-up: the best {count} go to the play-off",
+  "@wcRunnersUpTableTitleBest": {
+    "description": "World Championship qualifying, Europe's runners-up table title when fewer play-off places than runners-up: only the best count go to the play-off paths.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playoffCourseLegendBest": "Yellow: the best {count} runners-up go to the play-off",
+  "@playoffCourseLegendBest": {
+    "description": "Legend for the yellow stripe on Europe's World Championship qualifying tables when only the best count runners-up go to the play-off paths.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wcPlayoffIntroPaths": "The group winners are through. Europe's last places are won in {paths, plural, =1{one four-team play-off path} other{{paths} four-team play-off paths}} ({teams} teams): {entrants}. One-leg semi-finals at the higher seed in March, then a one-off final.",
+  "@wcPlayoffIntroPaths": {
+    "description": "Intro of Europe's World Championship play-off draw, from the drawn format: paths (four teams each), teams (4 x paths), entrants (wcPlayoffEntrantsRunnersUp or wcPlayoffEntrantsMixed).",
+    "placeholders": {
+      "paths": {
+        "type": "int"
+      },
+      "teams": {
+        "type": "int"
+      },
+      "entrants": {
+        "type": "String"
+      }
+    }
+  },
+  "wcPlayoffEntrantsRunnersUp": "the best {count} runners-up",
+  "@wcPlayoffEntrantsRunnersUp": {
+    "description": "Who fills Europe's play-off paths when only runners-up do (slot in wcPlayoffIntroPaths).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wcPlayoffEntrantsMixed": "the best {runnersUp} runners-up and the best {nationsCup} Nations Cup group winners still out",
+  "@wcPlayoffEntrantsMixed": {
+    "description": "Who fills Europe's play-off paths: runners-up plus Nations Cup group winners (slot in wcPlayoffIntroPaths).",
+    "placeholders": {
+      "runnersUp": {
+        "type": "int"
+      },
+      "nationsCup": {
+        "type": "int"
+      }
+    }
+  },
+  "ncRouteNone": "The best {count} runners-up fill all {paths} play-off paths, so no place goes through the Nations Cup this cycle.",
+  "@ncRouteNone": {
+    "description": "Nations Cup route panel when the best runners-up already fill every play-off path, so there is no Nations Cup route this cycle.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "paths": {
+        "type": "int"
+      }
+    }
   }
 }

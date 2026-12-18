@@ -23641,4 +23641,34 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Rangliste der Gruppenvierten';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Gruppenzweite: die besten $count gehen in die Play-offs';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Gelb: die besten $count Gruppenzweiten gehen in die Play-offs';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Die Gruppensieger sind durch. Europas letzte Plätze werden in Play-off-Wegen mit vier Teams ausgespielt (Wege: $paths, Teams: $teams): $entrants. Halbfinals mit nur einem Spiel beim besser gesetzten Team im März, dann ein einzelnes Finale.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'die besten $count Gruppenzweiten';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'die besten $runnersUp Gruppenzweiten und die besten $nationsCup noch nicht qualifizierten Gruppensieger des Nationenpokals';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'Die besten $count Gruppenzweiten füllen alle $paths Play-off-Wege, daher führt in diesem Zyklus kein Platz über den Nationenpokal.';
+  }
 }

@@ -5933,5 +5933,11 @@
   "ncZoneFaded": "Blekt: ännu inte avgjort",
   "ncFourthsRanking": "Rangordning av fyrorna",
   "awardGoalkeeperOfYear": "Årets målvakt",
-  "galaCatKeeper": "Bästa målvakt"
+  "galaCatKeeper": "Bästa målvakt",
+  "wcRunnersUpTableTitleBest": "Grupptvåor: de {count} bästa går till playoff",
+  "playoffCourseLegendBest": "Gult: de {count} bästa grupptvåorna går till playoff",
+  "wcPlayoffIntroPaths": "Gruppsegrarna är klara. Europas sista platser avgörs i playoffvägar med fyra lag (vägar: {paths}, lag: {teams}): {entrants}. Semifinaler över en match hos det högst seedade laget i mars, sedan en final.",
+  "wcPlayoffEntrantsRunnersUp": "de {count} bästa grupptvåorna",
+  "wcPlayoffEntrantsMixed": "de {runnersUp} bästa grupptvåorna och de {nationsCup} bästa gruppsegrarna i Nations Cup som inte är klara",
+  "ncRouteNone": "De {count} bästa grupptvåorna fyller alla {paths} playoffvägar, så ingen plats går via Nations Cup den här cykeln."
 }

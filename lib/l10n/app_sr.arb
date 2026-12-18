@@ -5933,5 +5933,11 @@
   "ncZoneFaded": "Bledo: još nije odlučeno",
   "ncFourthsRanking": "Poredak četvrtoplasiranih",
   "awardGoalkeeperOfYear": "Golman godine",
-  "galaCatKeeper": "Najbolji golman"
+  "galaCatKeeper": "Najbolji golman",
+  "wcRunnersUpTableTitleBest": "Другопласирани: најбољих {count} иде у бараж",
+  "playoffCourseLegendBest": "Жуто: најбољих {count} другопласираних иде у бараж",
+  "wcPlayoffIntroPaths": "Победници група су прошли. Последња европска места одлучују се на баражним путевима са по четири тима (путева: {paths}, тимова: {teams}): {entrants}. У марту полуфинала на једну утакмицу код боље постављеног, затим једно финале.",
+  "wcPlayoffEntrantsRunnersUp": "најбољих {count} другопласираних",
+  "wcPlayoffEntrantsMixed": "најбољих {runnersUp} другопласираних и најбољи победници група Купа нација који још нису прошли ({nationsCup})",
+  "ncRouteNone": "Најбољих {count} другопласираних попуњава све баражне путеве ({paths}), па у овом циклусу ниједно место не иде преко Купа нација."
 }

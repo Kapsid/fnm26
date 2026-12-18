@@ -23478,4 +23478,34 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Rangering af firerne';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Toere: de bedste $count går til playoff';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Gul: de bedste $count toere går til playoff';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Gruppevinderne er videre. Europas sidste pladser afgøres i playoffveje med fire hold (veje: $paths, hold: $teams): $entrants. Semifinaler i én kamp hos det højest seedede hold i marts, derefter én finale.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'de bedste $count toere';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'de bedste $runnersUp toere og de bedste $nationsCup gruppevindere fra Nations Cup, der ikke er videre';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'De bedste $count toere fylder alle $paths playoffveje, så ingen plads går via Nations Cup i denne cyklus.';
+  }
 }

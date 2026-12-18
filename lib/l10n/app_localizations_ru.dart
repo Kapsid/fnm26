@@ -23763,4 +23763,34 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Рейтинг команд на 4-м месте';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Вторые места: лучшие $count идут в плей-офф';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Жёлтый: лучшие команды со вторых мест ($count) идут в плей-офф';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Победители групп прошли. Последние места Европы разыгрываются в путях плей-офф по четыре команды (путей: $paths, команд: $teams): $entrants. В марте полуфиналы в один матч у более высокого посева, затем один финал.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'лучшие команды со вторых мест ($count)';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'лучшие команды со вторых мест ($runnersUp) и лучшие победители групп Кубка наций, ещё не прошедшие ($nationsCup)';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'Лучшие команды со вторых мест ($count) заполняют все пути плей-офф ($paths), поэтому в этом цикле через Кубок наций мест нет.';
+  }
 }

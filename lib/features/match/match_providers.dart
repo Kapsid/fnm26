@@ -13,8 +13,8 @@ import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
-import 'package:fnm/domain/entities/player_absence.dart';
 import 'package:fnm/domain/entities/tactics.dart';
+import 'package:fnm/domain/services/player/discipline.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
@@ -539,9 +539,13 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
   );
   // A friendly: a card ban does not keep anyone out of it (see
   // absencesForFriendly).
-  final absences = fixture.round == Rounds.friendly
-      ? absencesForFriendly(stored)
-      : stored;
+  // …or a match of another competition than a ban's ([BanScopes]).
+  final absences = await absencesForFixture(
+    ref.watch(competitionRepositoryProvider),
+    careerId,
+    stored,
+    fixture,
+  );
   final calledUp = availableSquad(fullPool, callUps);
   // "Can he play THIS match" has one helper — [selectable] — and every caller
   // that asks it uses that helper: the tactics screen, the reshape pool, the

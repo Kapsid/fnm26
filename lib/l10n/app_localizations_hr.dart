@@ -23826,4 +23826,34 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Poredak četvrtoplasiranih';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Drugoplasirani: najboljih $count ide u doigravanje';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Žuto: najboljih $count drugoplasiranih ide u doigravanje';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Pobjednici skupina su prošli. Posljednja europska mjesta odlučuju se na putovima doigravanja s četiri momčadi (putova: $paths, momčadi: $teams): $entrants. U ožujku polufinala na jednu utakmicu kod bolje postavljenih, zatim jedno finale.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'najboljih $count drugoplasiranih';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'najboljih $runnersUp drugoplasiranih i najboljih $nationsCup pobjednika skupina Nations Cupa koji još nisu prošli';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'Najboljih $count drugoplasiranih popunjava sve putove doigravanja ($paths), pa u ovom ciklusu nijedno mjesto ne ide preko Nations Cupa.';
+  }
 }

@@ -22667,4 +22667,34 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => '4位チームの順位';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return '各組2位：上位$countチームがプレーオフへ';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return '黄色：各組2位の上位$countチームがプレーオフへ';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return '各組1位は出場決定。ヨーロッパの残り枠は4チームずつのプレーオフで争われます（組み合わせ：$paths、チーム：$teams）：$entrants。3月に上位シード側のホームで一発勝負の準決勝、その後一発勝負の決勝。';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return '各組2位の上位$countチーム';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return '各組2位の上位$runnersUpチームと、まだ出場が決まっていないネーションズカップ各組1位の上位$nationsCupチーム';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return '各組2位の上位$countチームがプレーオフの$pathsつの組み合わせをすべて埋めるため、このサイクルではネーションズカップ経由の枠はありません。';
+  }
 }

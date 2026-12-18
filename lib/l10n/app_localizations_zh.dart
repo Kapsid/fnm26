@@ -22652,4 +22652,34 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => '小组第四名排名';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return '小组第二：最好的$count支进入附加赛';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return '黄色：最好的$count支小组第二进入附加赛';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return '各小组第一已经出线。欧洲最后的名额由四队一组的附加赛路径决出（路径：$paths，球队：$teams）：$entrants。3月在种子排位较高一方主场进行单场半决赛，然后一场决赛。';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return '最好的$count支小组第二';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return '最好的$runnersUp支小组第二，以及尚未出线的国家杯最好的$nationsCup个小组第一';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return '最好的$count支小组第二占满全部$paths条附加赛路径，本周期没有名额通过国家杯分配。';
+  }
 }

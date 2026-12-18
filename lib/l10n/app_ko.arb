@@ -5933,5 +5933,11 @@
   "ncZoneFaded": "흐리게: 아직 미확정",
   "ncFourthsRanking": "4위 팀 순위",
   "awardGoalkeeperOfYear": "올해의 골키퍼",
-  "galaCatKeeper": "최우수 골키퍼"
+  "galaCatKeeper": "최우수 골키퍼",
+  "wcRunnersUpTableTitleBest": "조 2위 팀: 상위 {count}팀이 플레이오프로",
+  "playoffCourseLegendBest": "노란색: 조 2위 상위 {count}팀이 플레이오프로",
+  "wcPlayoffIntroPaths": "조 1위 팀은 본선 진출. 유럽의 마지막 자리는 4팀씩의 플레이오프 경로에서 가려집니다(경로: {paths}, 팀: {teams}): {entrants}. 3월에 상위 시드 홈에서 단판 준결승, 이어 단판 결승.",
+  "wcPlayoffEntrantsRunnersUp": "조 2위 상위 {count}팀",
+  "wcPlayoffEntrantsMixed": "조 2위 상위 {runnersUp}팀과 아직 진출하지 못한 네이션스컵 조 1위 상위 {nationsCup}팀",
+  "ncRouteNone": "조 2위 상위 {count}팀이 플레이오프 {paths}개 경로를 모두 채우므로, 이번 사이클에는 네이션스컵을 통한 자리가 없습니다."
 }

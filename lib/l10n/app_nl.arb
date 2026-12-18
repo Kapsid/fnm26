@@ -5933,5 +5933,11 @@
   "ncZoneFaded": "Vervaagd: nog niet beslist",
   "ncFourthsRanking": "Ranglijst van de nummers vier",
   "awardGoalkeeperOfYear": "Keeper van het jaar",
-  "galaCatKeeper": "Beste keeper"
+  "galaCatKeeper": "Beste keeper",
+  "wcRunnersUpTableTitleBest": "Nummers twee: de beste {count} gaan naar de play-offs",
+  "playoffCourseLegendBest": "Geel: de beste {count} nummers twee gaan naar de play-offs",
+  "wcPlayoffIntroPaths": "De groepswinnaars zijn door. Europa's laatste plaatsen worden verdeeld in play-offroutes van vier teams (routes: {paths}, teams: {teams}): {entrants}. Halve finales over één wedstrijd bij het hoogst geplaatste team in maart, dan één finale.",
+  "wcPlayoffEntrantsRunnersUp": "de beste {count} nummers twee",
+  "wcPlayoffEntrantsMixed": "de beste {runnersUp} nummers twee en de beste {nationsCup} groepswinnaars van de Nations Cup die nog niet door zijn",
+  "ncRouteNone": "De beste {count} nummers twee vullen alle {paths} play-offroutes, dus deze cyclus gaat er geen plaats via de Nations Cup."
 }

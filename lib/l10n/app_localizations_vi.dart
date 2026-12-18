@@ -23321,4 +23321,34 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Xếp hạng các đội thứ 4';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Các đội nhì bảng: $count đội tốt nhất vào vòng play-off';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Vàng: $count đội nhì bảng tốt nhất vào vòng play-off';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Các đội nhất bảng đã giành vé. Các suất cuối cùng của châu Âu được định đoạt ở các nhánh play-off bốn đội (nhánh: $paths, đội: $teams): $entrants. Bán kết một trận trên sân đội hạt giống cao hơn vào tháng Ba, rồi một trận chung kết.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return '$count đội nhì bảng tốt nhất';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return '$runnersUp đội nhì bảng tốt nhất và $nationsCup đội nhất bảng Nations Cup tốt nhất chưa giành vé';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return '$count đội nhì bảng tốt nhất lấp đầy cả $paths nhánh play-off, nên chu kỳ này không có suất nào qua Nations Cup.';
+  }
 }

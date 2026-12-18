@@ -23557,4 +23557,34 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Neljänsien sijoitus';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Lohkokakkoset: parhaat $count menevät jatkokarsintaan';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Keltainen: parhaat $count lohkokakkosta menevät jatkokarsintaan';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Lohkovoittajat ovat jatkossa. Euroopan viimeiset paikat ratkaistaan neljän joukkueen jatkokarsintapoluilla (polkuja: $paths, joukkueita: $teams): $entrants. Yhden ottelun välierät paremmin sijoitetun kotona maaliskuussa, sitten yksi finaali.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'parhaat $count lohkokakkosta';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'parhaat $runnersUp lohkokakkosta ja parhaat $nationsCup Nations Cupin lohkovoittajaa, jotka eivät ole vielä jatkossa';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'Parhaat $count lohkokakkosta täyttävät kaikki jatkokarsinnan polut ($paths), joten Nations Cupin kautta ei mene tässä syklissä yhtään paikkaa.';
+  }
 }

@@ -23383,4 +23383,34 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Dördüncülerin sıralaması';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Grup ikincileri: en iyi $count takım play-off\'a gider';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Sarı: en iyi $count grup ikincisi play-off\'a gider';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Grup birincileri katılımı garantiledi. Avrupa\'nın son yerleri dört takımlı play-off yollarında belirlenir (yollar: $paths, takımlar: $teams): $entrants. Mart\'ta daha üst seribaşının sahasında tek maçlık yarı finaller, ardından tek maçlık final.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'en iyi $count grup ikincisi';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'en iyi $runnersUp grup ikincisi ve henüz katılımı garantilemeyen en iyi $nationsCup Uluslar Kupası grup birincisi';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'En iyi $count grup ikincisi tüm play-off yollarını ($paths) dolduruyor, bu yüzden bu döngüde Uluslar Kupası üzerinden hiçbir yer verilmiyor.';
+  }
 }

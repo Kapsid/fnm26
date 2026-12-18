@@ -11,6 +11,7 @@ import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/wc_playoffs.dart';
+import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/features/tournaments/finals_draw_providers.dart'
     show worldCupDrawKind;
 
@@ -26,7 +27,15 @@ class WcPlayoffData {
     required this.nations,
     required this.playerNationId,
     this.finalsDrawWatched = true,
+    this.uefaRunnersUp = -1,
   });
+
+  /// How many of Europe's path entrants finished runner-up in their
+  /// qualifying group (the rest came through the Nations Cup); -1 when not
+  /// known. What the draw's intro counts (1.2.2: it named "the best
+  /// runners-up and the best Nations Cup group winners" over two paths of
+  /// runners-up only).
+  final int uefaRunnersUp;
 
   /// Whether the World Championship's draw has been watched: until then a
   /// path's group is not known, so [groupOf] keeps it.
@@ -155,15 +164,32 @@ Future<WcPlayoffData?> readWcPlayoffs(
   );
   if (finalsSlots.isEmpty) return null;
   const europe = Confederation.europe;
-  return WcPlayoffData(
-    uefaPaths: EuroPlayoffs.fromSlots(
-      await comp.drawSlots(
-        careerId,
-        cycle,
-        CompetitionKind.worldCupPlayoffEurope,
-        confederation: europe,
-      ),
+  final uefaPaths = EuroPlayoffs.fromSlots(
+    await comp.drawSlots(
+      careerId,
+      cycle,
+      CompetitionKind.worldCupPlayoffEurope,
+      confederation: europe,
     ),
+  );
+  // The runners-up among the entrants, off Europe's qualifying tables.
+  final secondPlaced = {
+    for (final t in await comp.allGroupTablesByConfederation(
+      careerId,
+      confederation: europe,
+    ))
+      if (t.confederation == europe && t.standings.length > 1)
+        t.standings[1].nationId,
+  };
+  return WcPlayoffData(
+    uefaPaths: uefaPaths,
+    uefaRunnersUp: secondPlaced.isEmpty
+        ? -1
+        : [
+            for (final p in uefaPaths)
+              for (final id in p.seeds)
+                if (secondPlaced.contains(id)) id,
+          ].length,
     icPaths: IcPlayoffs.fromSlots(
       await comp.drawSlots(careerId, cycle, CompetitionKind.worldCupPlayoff),
     ),
@@ -223,4 +249,24 @@ Future<WcPlayoffData?> readWcPlayoffs(
     groups.add(FinalsGroupDraw(name: name, nationIds: ids, fixtures: []));
   }
   return (draw: FinalsDraw(groups: groups), keys: keys);
+}
+
+/// The intro of Europe's play-off draw, from the drawn format (1.2.2): how
+/// many four-team paths, and who fills them, counted (the best runners-up,
+/// and the Nations Cup group winners only when there are any). The old
+/// fixed text ([AppLocalizations.wcPlayoffIntro]) when the paths or their
+/// runners-up are not known.
+String wcPlayoffIntroText(AppLocalizations l, WcPlayoffData data) {
+  final paths = data.uefaPaths.length;
+  final runnersUp = data.uefaRunnersUp;
+  if (paths == 0 || runnersUp < 0) return l.wcPlayoffIntro;
+  final teams = [for (final p in data.uefaPaths) ...p.seeds].length;
+  final nationsCup = (teams - runnersUp).clamp(0, teams);
+  return l.wcPlayoffIntroPaths(
+    paths,
+    teams,
+    nationsCup == 0
+        ? l.wcPlayoffEntrantsRunnersUp(runnersUp)
+        : l.wcPlayoffEntrantsMixed(runnersUp, nationsCup),
+  );
 }

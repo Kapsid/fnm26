@@ -1140,9 +1140,22 @@ MsgKey stageMsgKey(String round) => switch (round) {
   'R32' => MsgKey.hubStageRoundOf32,
   'R16' || 'CR16' || 'NR16' => MsgKey.finishRoundOf16,
   'QF' || 'CQF' || 'NQF' => MsgKey.finishQuarterFinals,
-  'SF' || 'CSF' || 'NSF' => MsgKey.finishSemiFinals,
+  'SF' ||
+  'CSF' ||
+  'NSF' ||
+  'EPSF' ||
+  'UPSF' ||
+  'ICSF' ||
+  'AFSF' => MsgKey.finishSemiFinals,
   '3RD' || 'C3RD' => MsgKey.hubStageThirdPlace,
-  'FINAL' || 'CFINAL' || 'NFINAL' => MsgKey.hubFinal,
+  'FINAL' ||
+  'CFINAL' ||
+  'NFINAL' ||
+  'EPFINAL' ||
+  'UPFINAL' ||
+  'ICFINAL' ||
+  'AFFINAL' ||
+  'OFINAL' => MsgKey.hubFinal,
   _ => MsgKey.finishGroupStage,
 };
 

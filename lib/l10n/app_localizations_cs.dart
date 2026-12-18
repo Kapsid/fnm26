@@ -23863,4 +23863,34 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Pořadí týmů na 4. místě';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Týmy na druhých místech: nejlepších $count jde do baráže';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Žlutě: do baráže jde nejlepších $count týmů z druhých míst';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Vítězové skupin jsou jistí. O posledních evropských místech rozhodnou čtyřčlenné cesty baráže (cest: $paths, týmů: $teams): $entrants. V březnu jednozápasová semifinále u výše nasazeného, pak jediné finále.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'nejlepších $count týmů z druhých míst';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'nejlepších $runnersUp týmů z druhých míst a nejlepší vítězové skupin Poháru národů, kteří ještě nepostoupili ($nationsCup)';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'Nejlepších $count týmů z druhých míst zaplní všechny cesty baráže ($paths), takže přes Pohár národů v tomto cyklu nepostupuje nikdo.';
+  }
 }

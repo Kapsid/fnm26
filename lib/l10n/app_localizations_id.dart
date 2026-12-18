@@ -23380,4 +23380,34 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Peringkat tim posisi ke-4';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Runner-up grup: $count terbaik masuk play-off';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Kuning: $count runner-up terbaik masuk play-off';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Para juara grup sudah lolos. Tempat terakhir Eropa diperebutkan di jalur play-off empat tim (jalur: $paths, tim: $teams): $entrants. Semifinal satu laga di kandang unggulan lebih tinggi pada Maret, lalu satu final.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return '$count runner-up terbaik';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return '$runnersUp runner-up terbaik dan $nationsCup juara grup terbaik Piala Bangsa-Bangsa yang belum lolos';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return '$count runner-up terbaik mengisi semua $paths jalur play-off, jadi siklus ini tidak ada tempat lewat Piala Bangsa-Bangsa.';
+  }
 }

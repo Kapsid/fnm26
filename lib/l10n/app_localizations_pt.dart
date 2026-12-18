@@ -23599,4 +23599,34 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Classificação dos quartos classificados';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Segundos colocados: os $count melhores vão ao play-off';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Amarelo: os $count melhores segundos colocados vão ao play-off';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Os vencedores dos grupos estão classificados. As últimas vagas da Europa são decididas em caminhos de play-off de quatro seleções (caminhos: $paths, seleções: $teams): $entrants. Semifinais em jogo único na casa do cabeça de chave mais alto em março, depois uma final única.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'os $count melhores segundos colocados';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'os $runnersUp melhores segundos colocados e os $nationsCup melhores vencedores de grupo da Copa das Nações ainda não classificados';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'Os $count melhores segundos colocados preenchem todos os $paths caminhos do play-off, por isso nenhuma vaga passa pela Copa das Nações neste ciclo.';
+  }
 }

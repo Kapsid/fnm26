@@ -23811,4 +23811,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'ترتيب أصحاب المركز الرابع';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'الوصفاء: أفضل $count يذهبون إلى الملحق';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'الأصفر: أفضل $count وصفاء يذهبون إلى الملحق';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'متصدرو المجموعات تأهلوا. تُحسم آخر مقاعد أوروبا في مسارات ملحق من أربعة فرق (المسارات: $paths، الفرق: $teams): $entrants. نصف نهائي من مباراة واحدة على أرض الأعلى تصنيفًا في مارس، ثم نهائي واحد.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'أفضل $count وصفاء';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'أفضل $runnersUp وصفاء وأفضل $nationsCup من متصدري مجموعات كأس الأمم غير المتأهلين';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'أفضل $count وصفاء يملؤون كل مسارات الملحق الـ$paths، لذا لا يذهب أي مقعد عبر كأس الأمم في هذه الدورة.';
+  }
 }

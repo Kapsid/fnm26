@@ -23585,4 +23585,34 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Ranglijst van de nummers vier';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Nummers twee: de beste $count gaan naar de play-offs';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Geel: de beste $count nummers twee gaan naar de play-offs';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'De groepswinnaars zijn door. Europa\'s laatste plaatsen worden verdeeld in play-offroutes van vier teams (routes: $paths, teams: $teams): $entrants. Halve finales over één wedstrijd bij het hoogst geplaatste team in maart, dan één finale.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'de beste $count nummers twee';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'de beste $runnersUp nummers twee en de beste $nationsCup groepswinnaars van de Nations Cup die nog niet door zijn';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'De beste $count nummers twee vullen alle $paths play-offroutes, dus deze cyclus gaat er geen plaats via de Nations Cup.';
+  }
 }
