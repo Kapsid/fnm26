@@ -5861,6 +5861,7 @@
   "natzScoutWatchList": "Beobachtungsliste",
   "natzScoutNobody": "Diesmal niemand Neues.",
   "natzScoutNoWatch": "Niemand auf der Beobachtungsliste.",
+  "natzScoutWatchedCount": "Beobachtet: {count}",
   "natzScoutBetween": "Der Scout berichtet im 2. Jahr jedes Zyklus und hin und wieder erneut im 4. Jahr, wenn das Einbürgerungsbüro gut finanziert ist.",
   "natzScoutPotential": "Potenzial",
   "natzScoutPeak": "Zenit",

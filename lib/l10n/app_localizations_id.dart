@@ -23100,6 +23100,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get natzScoutNoWatch => 'Tidak ada yang dipantau.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'Dipantau: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'Pemandu bakat melapor di tahun 2 setiap siklus, dan sesekali lagi di tahun 4 jika Kantor Naturalisasi didanai dengan baik.';
 

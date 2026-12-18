@@ -22825,6 +22825,11 @@ class AppLocalizationsTh extends AppLocalizations {
   String get natzScoutNoWatch => 'ไม่มีใครในรายชื่อติดตาม';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'ติดตาม: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'แมวมองรายงานในปีที่ 2 ของทุกรอบ และบางครั้งอีกครั้งในปีที่ 4 หากสำนักงานแปลงสัญชาติได้รับงบประมาณดี';
 

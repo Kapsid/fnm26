@@ -23238,6 +23238,11 @@ class AppLocalizationsFil extends AppLocalizations {
   String get natzScoutNoWatch => 'Walang binabantayan.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'Binabantayan: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'Nag-uulat ang scout sa taon 2 ng bawat cycle, at paminsan-minsan muli sa taon 4 kung maayos ang pondo ng Naturalization Office.';
 

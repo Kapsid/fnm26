@@ -23278,6 +23278,11 @@ class AppLocalizationsFi extends AppLocalizations {
   String get natzScoutNoWatch => 'Ketään ei seurata.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'Seurannassa: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'Kykyjenetsijä raportoi jokaisen syklin 2. vuonna ja silloin tällöin uudelleen 4. vuonna, jos kansalaistamistoimisto on hyvin rahoitettu.';
 

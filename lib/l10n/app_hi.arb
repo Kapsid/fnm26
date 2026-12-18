@@ -5861,6 +5861,7 @@
   "natzScoutWatchList": "नज़र में",
   "natzScoutNobody": "इस बार कोई नया नहीं।",
   "natzScoutNoWatch": "नज़र में कोई नहीं।",
+  "natzScoutWatchedCount": "नज़र में: {count}",
   "natzScoutBetween": "स्काउट हर चक्र के दूसरे वर्ष रिपोर्ट देता है, और नागरिकता कार्यालय को अच्छा बजट मिले तो कभी-कभी चौथे वर्ष फिर से।",
   "natzScoutPotential": "क्षमता",
   "natzScoutPeak": "शिखर",

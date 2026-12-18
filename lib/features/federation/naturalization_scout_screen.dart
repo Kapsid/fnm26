@@ -29,8 +29,12 @@ import 'package:go_router/go_router.dart';
 /// how likely it is to let him go), and the watch list kept from earlier
 /// reports. Approach, keep watching or dismiss; then close the report.
 ///
-/// Between reports the same screen shows the watch list alone, read-only
-/// but for letting a man go.
+/// Between reports (1.2.2) the same screen shows the watch list alone, a
+/// note on when the scout reports next and no "close report": a watched man
+/// can still be approached (the same roll as in a report, after the same
+/// eligibility check the watch list gets at a report) or let go. Reached at
+/// any time from the federation screen and the naturalisation building
+/// ([NaturalizationScoutEntry]).
 class NaturalizationScoutScreen extends ConsumerStatefulWidget {
   const NaturalizationScoutScreen({required this.careerId, super.key});
 
@@ -40,6 +44,7 @@ class NaturalizationScoutScreen extends ConsumerStatefulWidget {
   static Key watchKey(int id) => Key('naturalizationScout.watch.$id');
   static Key dismissKey(int id) => Key('naturalizationScout.dismiss.$id');
   static const Key resultOkKey = Key('naturalizationScout.resultOk');
+  static const Key betweenNoteKey = Key('naturalizationScout.between');
 
   final int careerId;
 
@@ -54,18 +59,20 @@ class _NaturalizationScoutScreenState
 
   /// Runs one write, then refreshes the report and the hub's event.
   Future<void> _act(
-    Future<({String title, String body, bool joined})?> Function() write,
+    Future<({String title, String body, ApproachResult result})?> Function()
+    write,
   ) async {
     if (_busy) return;
     setState(() => _busy = true);
     final container = ProviderScope.containerOf(context, listen: false);
     final careerId = widget.careerId;
-    ({String title, String body, bool joined})? note;
+    ({String title, String body, ApproachResult result})? note;
     try {
       note = await write();
     } finally {
       container
         ..invalidate(naturalizationScoutProvider(careerId))
+        ..invalidate(naturalizationWatchCountProvider(careerId))
         ..invalidate(hubDataProvider(careerId))
         ..invalidate(messageInboxProvider(careerId))
         ..invalidate(unreadMessagesProvider(careerId));
@@ -78,7 +85,7 @@ class _NaturalizationScoutScreenState
         builder: (context) => _ResultPopup(
           title: result.title,
           body: result.body,
-          joined: result.joined,
+          result: result.result,
         ),
       );
     }
@@ -99,6 +106,13 @@ class _NaturalizationScoutScreenState
         home: report.home,
         c: c,
       );
+      if (result == ApproachResult.ineligible) {
+        return (
+          title: l.natzCappedTitle(c.player.name),
+          body: l.natzCappedBody(c.player.name, c.nation.name),
+          result: result,
+        );
+      }
       if (result == ApproachResult.joined) {
         // The squad pool now includes him: refresh what reads it.
         container
@@ -108,13 +122,13 @@ class _NaturalizationScoutScreenState
         return (
           title: l.federationNaturalisedTitle(c.player.name),
           body: l.federationNaturalisedBody(c.player.name, report.home.name),
-          joined: true,
+          result: result,
         );
       }
       return (
         title: l.natzRefusedTitle(c.player.name, c.nation.name),
         body: l.natzRefusedBody(c.player.name, c.nation.name),
-        joined: false,
+        result: result,
       );
     });
   }
@@ -206,7 +220,8 @@ class _NaturalizationScoutScreenState
   }
 }
 
-/// Close the report (it is open), or go back to the hub (it is not).
+/// Close the report (it is open), or go back where the manager came from
+/// (it is not: the federation screen, the building sheet or the hub).
 class _Footer extends StatelessWidget {
   const _Footer({required this.state, required this.report});
 
@@ -225,7 +240,9 @@ class _Footer extends StatelessWidget {
           ? null
           : open
           ? () => unawaited(state._close())
-          : () => context.go('${Routes.hub}?careerId=${state.widget.careerId}'),
+          : () => context.canPop()
+                ? context.pop()
+                : context.go('${Routes.hub}?careerId=${state.widget.careerId}'),
     );
   }
 }
@@ -243,20 +260,31 @@ class _ReportBody extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final open = report.openWindow != null;
     final header = _Header(report: report);
-    final scouted = _Section(
-      label: l.natzScoutScouted,
-      count: report.scouted.length,
-      empty: open ? l.natzScoutNobody : l.natzScoutBetween,
-      children: [
-        for (final c in report.scouted)
-          _CandidateCard(
-            state: state,
-            report: report,
-            c: c,
-            watched: false,
-          ),
-      ],
-    );
+    // Between reports: nobody new to show, only when the scout comes next.
+    final Widget scouted = !open && report.scouted.isEmpty
+        ? AppCard(
+            key: NaturalizationScoutScreen.betweenNoteKey,
+            child: Text(
+              l.natzScoutBetween,
+              style: AppTypography.bodySmall.copyWith(
+                color: AppColors.onSurfaceVariant,
+              ),
+            ),
+          )
+        : _Section(
+            label: l.natzScoutScouted,
+            count: report.scouted.length,
+            empty: open ? l.natzScoutNobody : l.natzScoutBetween,
+            children: [
+              for (final c in report.scouted)
+                _CandidateCard(
+                  state: state,
+                  report: report,
+                  c: c,
+                  watched: false,
+                ),
+            ],
+          );
     final watching = _Section(
       label: l.natzScoutWatchList,
       count: report.watching.length,
@@ -269,7 +297,7 @@ class _ReportBody extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, box) {
         const pad = EdgeInsets.all(AppSpacing.marginMobile);
-        if (box.maxWidth >= 840) {
+        if (box.maxWidth >= 840 && open) {
           return SingleChildScrollView(
             padding: pad,
             child: Column(
@@ -566,7 +594,9 @@ class _CandidateCard extends StatelessWidget {
                           ),
                     child: Text(l.natzScoutWatch.toUpperCase()),
                   ),
-                if (open)
+                // A watched man can be approached at any time; a scouted
+                // one only while his report is open.
+                if (open || watched)
                   FilledButton(
                     key: NaturalizationScoutScreen.approachKey(p.id),
                     onPressed: busy
@@ -654,12 +684,12 @@ class _ResultPopup extends StatelessWidget {
   const _ResultPopup({
     required this.title,
     required this.body,
-    required this.joined,
+    required this.result,
   });
 
   final String title;
   final String body;
-  final bool joined;
+  final ApproachResult result;
 
   @override
   Widget build(BuildContext context) {
@@ -670,14 +700,20 @@ class _ResultPopup extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            (joined ? l.natzScoutResultJoined : l.natzScoutResultKept)
-                .toUpperCase(),
-            style: AppTypography.labelSmall.copyWith(
-              color: joined ? AppColors.positive : AppColors.warning,
+          if (result != ApproachResult.ineligible) ...[
+            Text(
+              (result == ApproachResult.joined
+                      ? l.natzScoutResultJoined
+                      : l.natzScoutResultKept)
+                  .toUpperCase(),
+              style: AppTypography.labelSmall.copyWith(
+                color: result == ApproachResult.joined
+                    ? AppColors.positive
+                    : AppColors.warning,
+              ),
             ),
-          ),
-          const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: AppSpacing.sm),
+          ],
           Text(title, style: AppTypography.titleMedium),
           const SizedBox(height: AppSpacing.sm),
           Text(
@@ -693,6 +729,75 @@ class _ResultPopup extends StatelessWidget {
             onPressed: () => Navigator.of(context).pop(),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// The way in to the scout at any time (1.2.2): a flat row, "NATURALISATION
+/// SCOUT" with how many men are watched, on the federation screen (phone and
+/// tablet) and in the naturalisation building's sheet.
+class NaturalizationScoutEntry extends ConsumerWidget {
+  const NaturalizationScoutEntry({required this.careerId, super.key});
+
+  static const Key rowKey = Key('naturalizationScout.entry');
+
+  final int careerId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final count =
+        ref.watch(naturalizationWatchCountProvider(careerId)).valueOrNull ?? 0;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppColors.surfaceContainerLow,
+        border: Border.all(color: AppColors.outlineVariant),
+      ),
+      child: InkWell(
+        key: rowKey,
+        onTap: () => context.push(
+          '${Routes.naturalizationScout}?careerId=$careerId',
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.md,
+            vertical: AppSpacing.sm + 4,
+          ),
+          child: Row(
+            children: [
+              const Icon(
+                Icons.travel_explore_rounded,
+                size: 18,
+                color: AppColors.primary,
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  l.natzScoutTitle.toUpperCase(),
+                  style: AppTypography.labelSmall.copyWith(
+                    color: AppColors.onSurface,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Text(
+                l.natzScoutWatchedCount(count).toUpperCase(),
+                style: AppTypography.labelSmall.copyWith(
+                  color: AppColors.primary,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.xs),
+              const Icon(
+                Icons.chevron_right_rounded,
+                size: 18,
+                color: AppColors.onSurfaceVariant,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

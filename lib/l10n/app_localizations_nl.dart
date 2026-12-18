@@ -23306,6 +23306,11 @@ class AppLocalizationsNl extends AppLocalizations {
   String get natzScoutNoWatch => 'Niemand op de volglijst.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'Gevolgd: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'De scout rapporteert in jaar 2 van elke cyclus, en af en toe opnieuw in jaar 4 als het Naturalisatiebureau goed gefinancierd is.';
 

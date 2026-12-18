@@ -23175,6 +23175,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get natzScoutNoWatch => 'کسی زیر نظر نیست.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'زیر نظر: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'استعدادیاب در سال دوم هر دوره گزارش می‌دهد و اگر دفتر تابعیت بودجه خوبی داشته باشد، گاهی دوباره در سال چهارم.';
 

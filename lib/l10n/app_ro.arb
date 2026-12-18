@@ -5861,6 +5861,7 @@
   "natzScoutWatchList": "Urmăriți",
   "natzScoutNobody": "Nimeni nou de data aceasta.",
   "natzScoutNoWatch": "Nimeni urmărit.",
+  "natzScoutWatchedCount": "Urmăriți: {count}",
   "natzScoutBetween": "Scoutul raportează în anul 2 al fiecărui ciclu și uneori din nou în anul 4 dacă Biroul de naturalizare este bine finanțat.",
   "natzScoutPotential": "Potențial",
   "natzScoutPeak": "Apogeu",

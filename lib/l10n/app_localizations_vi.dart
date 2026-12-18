@@ -23041,6 +23041,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get natzScoutNoWatch => 'Không theo dõi ai.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'Đang theo dõi: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'Tuyển trạch viên báo cáo vào năm 2 của mỗi chu kỳ, và thỉnh thoảng lại vào năm 4 nếu Văn phòng nhập tịch được đầu tư tốt.';
 

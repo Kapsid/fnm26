@@ -5861,6 +5861,7 @@
   "natzScoutWatchList": "Seurannassa",
   "natzScoutNobody": "Ei uusia tällä kertaa.",
   "natzScoutNoWatch": "Ketään ei seurata.",
+  "natzScoutWatchedCount": "Seurannassa: {count}",
   "natzScoutBetween": "Kykyjenetsijä raportoi jokaisen syklin 2. vuonna ja silloin tällöin uudelleen 4. vuonna, jos kansalaistamistoimisto on hyvin rahoitettu.",
   "natzScoutPotential": "Potentiaali",
   "natzScoutPeak": "Huippu",

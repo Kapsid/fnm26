@@ -23397,6 +23397,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get natzScoutNoWatch => 'Personne n\'est suivi.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'Joueurs suivis : $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'Le recruteur fait son rapport la 2e année de chaque cycle, et parfois à nouveau la 4e année si le bureau de naturalisation est bien financé.';
 

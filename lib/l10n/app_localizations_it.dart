@@ -23308,6 +23308,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get natzScoutNoWatch => 'Nessuno sotto osservazione.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'Osservati: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'L\'osservatore riferisce nell\'anno 2 di ogni ciclo e, ogni tanto, di nuovo nell\'anno 4 se l\'Ufficio naturalizzazioni è ben finanziato.';
 

@@ -5861,6 +5861,7 @@
   "natzScoutWatchList": "Osservati",
   "natzScoutNobody": "Nessuno di nuovo questa volta.",
   "natzScoutNoWatch": "Nessuno sotto osservazione.",
+  "natzScoutWatchedCount": "Osservati: {count}",
   "natzScoutBetween": "L'osservatore riferisce nell'anno 2 di ogni ciclo e, ogni tanto, di nuovo nell'anno 4 se l'Ufficio naturalizzazioni è ben finanziato.",
   "natzScoutPotential": "Potenziale",
   "natzScoutPeak": "Apice",

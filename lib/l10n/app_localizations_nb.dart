@@ -23185,6 +23185,11 @@ class AppLocalizationsNb extends AppLocalizations {
   String get natzScoutNoWatch => 'Ingen følges.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'Følges: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'Speideren rapporterer i år 2 av hver syklus og av og til igjen i år 4 hvis naturaliseringskontoret er godt finansiert.';
 

@@ -5861,6 +5861,7 @@
   "natzScoutWatchList": "Đang theo dõi",
   "natzScoutNobody": "Lần này không có ai mới.",
   "natzScoutNoWatch": "Không theo dõi ai.",
+  "natzScoutWatchedCount": "Đang theo dõi: {count}",
   "natzScoutBetween": "Tuyển trạch viên báo cáo vào năm 2 của mỗi chu kỳ, và thỉnh thoảng lại vào năm 4 nếu Văn phòng nhập tịch được đầu tư tốt.",
   "natzScoutPotential": "Tiềm năng",
   "natzScoutPeak": "Đỉnh cao",

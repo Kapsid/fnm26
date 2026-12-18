@@ -5861,6 +5861,7 @@
   "natzScoutWatchList": "Παρακολούθηση",
   "natzScoutNobody": "Κανείς νέος αυτή τη φορά.",
   "natzScoutNoWatch": "Κανείς υπό παρακολούθηση.",
+  "natzScoutWatchedCount": "Υπό παρακολούθηση: {count}",
   "natzScoutBetween": "Ο σκάουτ αναφέρει το 2ο έτος κάθε κύκλου και κάποιες φορές ξανά το 4ο, αν το Γραφείο Πολιτογραφήσεων χρηματοδοτείται καλά.",
   "natzScoutPotential": "Δυναμικό",
   "natzScoutPeak": "Κορύφωση",

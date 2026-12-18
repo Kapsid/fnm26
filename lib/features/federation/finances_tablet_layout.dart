@@ -83,6 +83,8 @@ class _FinancesTabletLayout extends ConsumerWidget {
                             HostingCard(careerId: careerId),
                             SponsorCard(careerId: careerId),
                             YouthTeamsCard(careerId: careerId),
+                            NaturalizationScoutEntry(careerId: careerId),
+                            const SizedBox(height: AppSpacing.md),
                             ProgressTrendCard(careerId: careerId),
                             FanMoodLine(careerId: careerId),
                             const SizedBox(height: AppSpacing.md),

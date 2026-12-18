@@ -23139,6 +23139,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get natzScoutNoWatch => 'Senkit sem figyelsz.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'Figyelt: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'A megfigyelő minden ciklus 2. évében jelent, és időnként a 4. évben újra, ha a Honosítási Iroda jól finanszírozott.';
 

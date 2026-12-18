@@ -35482,6 +35482,12 @@ abstract class AppLocalizations {
   /// **'Nobody on the watch list.'**
   String get natzScoutNoWatch;
 
+  /// Naturalisation scout entry row on the federation screen and building sheet: how many players are on the watch list.
+  ///
+  /// In en, this message translates to:
+  /// **'Watched: {count}'**
+  String natzScoutWatchedCount(int count);
+
   /// Shown when no report is open: when the scout reports (year 2 of each cycle; occasionally year 4 too).
   ///
   /// In en, this message translates to:

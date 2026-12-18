@@ -5861,6 +5861,7 @@
   "natzScoutWatchList": "Figyelt",
   "natzScoutNobody": "Ezúttal senki új.",
   "natzScoutNoWatch": "Senkit sem figyelsz.",
+  "natzScoutWatchedCount": "Figyelt: {count}",
   "natzScoutBetween": "A megfigyelő minden ciklus 2. évében jelent, és időnként a 4. évben újra, ha a Honosítási Iroda jól finanszírozott.",
   "natzScoutPotential": "Potenciál",
   "natzScoutPeak": "Csúcs",

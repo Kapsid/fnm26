@@ -23230,6 +23230,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get natzScoutNoWatch => 'Nobody on the watch list.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'Watched: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'The scout reports in year 2 of each cycle, and now and then again in year 4 when the Naturalisation Office is well funded.';
 

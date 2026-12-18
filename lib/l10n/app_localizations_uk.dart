@@ -23542,6 +23542,11 @@ class AppLocalizationsUk extends AppLocalizations {
   String get natzScoutNoWatch => 'Під наглядом нікого немає.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'Під наглядом: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'Скаут звітує в 2-й рік кожного циклу і часом знову в 4-й, якщо відділ натуралізації добре фінансується.';
 

@@ -23321,6 +23321,11 @@ class AppLocalizationsEl extends AppLocalizations {
   String get natzScoutNoWatch => 'Κανείς υπό παρακολούθηση.';
 
   @override
+  String natzScoutWatchedCount(int count) {
+    return 'Υπό παρακολούθηση: $count';
+  }
+
+  @override
   String get natzScoutBetween =>
       'Ο σκάουτ αναφέρει το 2ο έτος κάθε κύκλου και κάποιες φορές ξανά το 4ο, αν το Γραφείο Πολιτογραφήσεων χρηματοδοτείται καλά.';
 
