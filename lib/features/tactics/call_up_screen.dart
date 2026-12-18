@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -16,6 +17,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/player_absence.dart';
+import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/club/club_form.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/squad/absence_outlook.dart';
@@ -476,24 +478,24 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
       }
       return;
     }
-    // A camp scandal's man left out of the new squad has been sent home.
-    await container
-        .read(campScandalServiceProvider)
-        .settleDropped(widget.careerId);
-    // The squad is named: the draft has served its purpose.
-    final key = _draftKey;
-    if (key != null) {
-      await ref
-          .read(squadRepositoryProvider)
-          .clearCallUpDraft(widget.careerId, key);
-    }
-    // A timeline call-up records itself done so the event fires only once.
-    final kind = widget.eventKind;
-    final cycle = widget.eventCycle;
-    if (kind != null && cycle != null) {
-      await ref
-          .read(competitionRepositoryProvider)
-          .markDrawWatched(widget.careerId, cycle, kind);
+    // The squad is named for the window: recorded FIRST, before anything
+    // else this confirm does, so nothing after it can leave a saved squad
+    // the hub does not count (it would ask for the call-up again, for ever).
+    await _markWindowNamed(container);
+    try {
+      // A camp scandal's man left out of the new squad has been sent home.
+      await container
+          .read(campScandalServiceProvider)
+          .settleDropped(widget.careerId);
+      // The squad is named: the draft has served its purpose.
+      final key = _draftKey;
+      if (key != null) {
+        await container
+            .read(squadRepositoryProvider)
+            .clearCallUpDraft(widget.careerId, key);
+      }
+    } on Object catch (e, st) {
+      AppLog.error('callUps.confirm', e, st);
     }
     // The next event reads the watched marks straight from the database and
     // never notices this write. On tablet the top bar keeps watching it, so
@@ -503,6 +505,34 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
     // saved keeps the manager where he went.
     if (mounted && router.state.uri.path == Routes.callUps) {
       router.go(_exitRoute);
+    }
+  }
+
+  /// Records the confirmed squad as named for its window.
+  ///
+  /// A timeline call-up records its own event. The senior squad confirmed
+  /// while a window is open also records THAT window, whichever way the
+  /// manager came here: from the Squad tab's menu, or back from a youth
+  /// side through the switcher, which drops the event from the route. Only
+  /// the event used to count, so such a squad was saved and the hub asked
+  /// for it again on every visit, across restarts.
+  Future<void> _markWindowNamed(ProviderContainer container) async {
+    final comp = container.read(competitionRepositoryProvider);
+    final host = ref.read(tacticsHostProvider);
+    final senior = host.career && host.team == TeamLevel.senior;
+    final kind = widget.eventKind;
+    final cycle = widget.eventCycle;
+    if (senior && kind != null && cycle != null) {
+      await comp.markDrawWatched(widget.careerId, cycle, kind);
+    }
+    if (!senior) return;
+    final career = await container
+        .read(careerRepositoryProvider)
+        .byId(widget.careerId);
+    if (career == null) return;
+    final mark = await openWindowCallUpMark(comp, career);
+    if (mark != null) {
+      await comp.markDrawWatched(widget.careerId, mark.cycle, mark.key);
     }
   }
 
