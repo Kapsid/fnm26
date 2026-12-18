@@ -31,6 +31,7 @@ import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/career_pool.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/messages/poty_card.dart';
+import 'package:fnm/features/player/current_player.dart';
 import 'package:fnm/features/press/press_providers.dart' show potyPressPrefix;
 import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/tournaments/tournament_stars_of.dart';
@@ -1056,26 +1057,24 @@ class AwardService {
     return YoungPlayerOfYear.rank(candidates, exclude: exclude);
   }
 
-  /// How a vote's place is filed: every place resolved by id with all of
-  /// the repository's inputs, because a rating is only right with all four
-  /// of them (the pool the shortlist was read from has two).
+  /// How a vote's place is filed: every place's rating read the way his
+  /// player page reads it ([resolveCurrentPlayer]), because the pool the
+  /// shortlist was read from does not carry the save's development of the
+  /// manager's own men, and the player page does not credit a foreign man
+  /// with development the world never plays him at.
   Future<PotyPlace> Function(PotyEntry e, int rank) _placer(
     Career career,
     Map<int, Nation> nations,
   ) {
     final repo = _ref.read(playerRepositoryProvider);
-    Map<int, double>? youth;
-    Map<int, int>? careerDev;
+    CareerDevInputs? dev;
     return (e, rank) async {
-      youth ??= await _ref.read(youthBonusByCycleProvider(career.id).future);
-      careerDev ??= await _ref.read(careerDevBonusProvider(career.id).future);
-      final player = await repo.byId(
+      dev ??= await careerDevInputsOf(_ref, career);
+      final player = await resolveCurrentPlayer(
+        repo,
+        career,
         e.playerId,
-        agingYears: CareerService.agingYears(career),
-        saveSeed: career.rngSeed,
-        careerId: career.id,
-        youthBonusByCycle: youth!,
-        careerStartsByPlayer: careerDev!,
+        dev!,
       );
       final nation = nations[e.nationId];
       final l = e.line;

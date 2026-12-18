@@ -36,6 +36,7 @@ import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/player/club_history_card.dart';
 import 'package:fnm/features/player/club_history_providers.dart';
+import 'package:fnm/features/player/current_player.dart';
 import 'package:fnm/features/player/growth_history.dart';
 import 'package:fnm/features/player/growth_read.dart';
 import 'package:fnm/features/squad/youth_development_card.dart';
@@ -99,28 +100,27 @@ _playerDetailProvider = FutureProvider.autoDispose
       final career = await ref
           .watch(careerRepositoryProvider)
           .byId(arg.careerId);
-      // Resolved with the save's development inputs, exactly as every list that
-      // shows this player is. Without them the detail card read the base rating
-      // while the squad and call-up lists read the developed one, so the same
-      // player was two different numbers depending on where you tapped him.
-      final player = await ref
-          .watch(playerRepositoryProvider)
-          .byId(
-            arg.playerId,
-            agingYears: career == null ? 0 : CareerService.agingYears(career),
-            saveSeed: career?.rngSeed ?? 0,
-            careerId: career?.id,
-            youthBonusByCycle: career == null
-                ? const {}
-                : await ref.watch(
-                    youthBonusByCycleProvider(arg.careerId).future,
-                  ),
-            careerStartsByPlayer: career == null
-                ? const {}
-                : await ref.watch(
-                    careerDevBonusProvider(arg.careerId).future,
-                  ),
-          );
+      // The ONE read of his current rating (see [resolveCurrentPlayer]): a
+      // man of the manager's nation with the save's development inputs, as
+      // the squad and call-up lists read him; anyone else as the world reads
+      // his nation's pool. A team of the tournament, the gala and every other
+      // card that names his rating read him through the same function, so he
+      // is one number wherever he is tapped.
+      final player = career == null
+          ? await ref.watch(playerRepositoryProvider).byId(arg.playerId)
+          : await resolveCurrentPlayer(
+              ref.watch(playerRepositoryProvider),
+              career,
+              arg.playerId,
+              (
+                youthBonusByCycle: await ref.watch(
+                  youthBonusByCycleProvider(arg.careerId).future,
+                ),
+                careerStartsByPlayer: await ref.watch(
+                  careerDevBonusProvider(arg.careerId).future,
+                ),
+              ),
+            );
       Nation? nation;
       var goals = 0;
       PlayerCareerStats? stats;

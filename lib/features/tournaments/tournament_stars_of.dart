@@ -10,6 +10,7 @@ import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/tournament_stars.dart';
 import 'package:fnm/features/federation/career_pool.dart';
+import 'package:fnm/features/player/current_player.dart';
 
 /// How deep each World Championship knockout round goes, for a nation's run.
 const Map<String, int> worldChampionshipRoundDepth = {
@@ -137,12 +138,12 @@ Future<TournamentStarsOf> tournamentStarsOf(
           ?star(h.playerId),
     ]..sort((a, b) => b.meanRating.compareTo(a.meanRating));
     final glove = idOf(AwardKind.goldenGlove);
-    return (
+    return _withCurrentRatings(ref, career, (
       team: [if (ball != null) ?star(ball), ...rest],
       keeper: glove == null ? null : star(glove),
-    );
+    ));
   }
-  return (
+  return _withCurrentRatings(ref, career, (
     team: TournamentStars.teamOfTournament(
       candidates: candidates,
       goalsByPlayer: goalsByPlayer,
@@ -155,6 +156,38 @@ Future<TournamentStarsOf> tournamentStarsOf(
       formByPlayer: formByPlayer,
       cleanSheetsByPlayer: cleanSheetsByPlayer,
     ),
+  ));
+}
+
+/// [stars] with every man's rating as his player page shows it today (see
+/// [resolveCurrentPlayer]), the picks and the nation he played for left as
+/// they were.
+///
+/// The picks are made off the pools as the world reads them (no development
+/// inputs, so the same picks on every replay), and the card used to show
+/// that read's number: a man of the manager's own nation, or a foreign star
+/// read by id, was one rating on the Team of the Tournament and another the
+/// moment he was tapped.
+Future<TournamentStarsOf> _withCurrentRatings(
+  Ref ref,
+  Career career,
+  TournamentStarsOf stars,
+) async {
+  final current = await currentPlayersOf(ref, career, [
+    for (final s in stars.team) s.id,
+    if (stars.keeper case final k?) k.id,
+  ]);
+  StarPlayer now(StarPlayer s) => StarPlayer(
+    player: withCurrentRating(s.player, current[s.id]),
+    goals: s.goals,
+    score: s.score,
+    apps: s.apps,
+    meanRating: s.meanRating,
+    motms: s.motms,
+  );
+  return (
+    team: [for (final s in stars.team) now(s)],
+    keeper: stars.keeper == null ? null : now(stars.keeper!),
   );
 }
 
