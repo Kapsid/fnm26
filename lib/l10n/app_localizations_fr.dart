@@ -23706,4 +23706,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return 'Les $count meilleurs deuxièmes de groupe remplissent les $paths voies de barrage, donc aucune place ne passe par la Coupe des nations lors de ce cycle.';
   }
+
+  @override
+  String get compPanArabCup => 'Coupe panarabe';
+
+  @override
+  String get matchTinyPanArab => 'Panarabe';
+
+  @override
+  String get tourZoneArabWorld => 'MONDE ARABE';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup : un barrage de qualification';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Les barrages de qualification de la compétition $cup sont tirés. Battez $rival début décembre et vous serez en phase de groupes.';
+  }
 }

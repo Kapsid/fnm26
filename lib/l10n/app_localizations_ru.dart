@@ -23793,4 +23793,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return 'Лучшие команды со вторых мест ($count) заполняют все пути плей-офф ($paths), поэтому в этом цикле через Кубок наций мест нет.';
   }
+
+  @override
+  String get compPanArabCup => 'Панарабский кубок';
+
+  @override
+  String get matchTinyPanArab => 'Панараб.';
+
+  @override
+  String get tourZoneArabWorld => 'АРАБСКИЙ МИР';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: квалификационный матч';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Квалификационные матчи турнира $cup разыграны. Обыграйте $rival в начале декабря, и вы в групповом этапе.';
+  }
 }

@@ -23413,4 +23413,23 @@ class AppLocalizationsTr extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return 'En iyi $count grup ikincisi tüm play-off yollarını ($paths) dolduruyor, bu yüzden bu döngüde Uluslar Kupası üzerinden hiçbir yer verilmiyor.';
   }
+
+  @override
+  String get compPanArabCup => 'Pan-Arap Kupası';
+
+  @override
+  String get matchTinyPanArab => 'Pan-Arap';
+
+  @override
+  String get tourZoneArabWorld => 'ARAP DÜNYASI';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: eleme maçı';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return '$cup eleme maçlarının kurası çekildi. Aralık başında $rival karşısında kazanırsanız grup aşamasındasınız.';
+  }
 }

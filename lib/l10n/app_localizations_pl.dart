@@ -23720,4 +23720,23 @@ class AppLocalizationsPl extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return 'Najlepsze $count drużyny z drugich miejsc wypełniają wszystkie ścieżki baraży ($paths), więc w tym cyklu żadne miejsce nie przechodzi przez Puchar Narodów.';
   }
+
+  @override
+  String get compPanArabCup => 'Puchar Panarabski';
+
+  @override
+  String get matchTinyPanArab => 'Panarab.';
+
+  @override
+  String get tourZoneArabWorld => 'ŚWIAT ARABSKI';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: mecz eliminacyjny';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Rozlosowano mecze eliminacyjne turnieju $cup. Pokonaj $rival na początku grudnia, a zagrasz w fazie grupowej.';
+  }
 }

@@ -5939,5 +5939,10 @@
   "wcPlayoffIntroPaths": "Gruppevinnerne er videre. Europas siste plasser avgjøres i playoffveier med fire lag (veier: {paths}, lag: {teams}): {entrants}. Semifinaler over én kamp hos det høyest seedede laget i mars, deretter én finale.",
   "wcPlayoffEntrantsRunnersUp": "de {count} beste toerne",
   "wcPlayoffEntrantsMixed": "de {runnersUp} beste toerne og de {nationsCup} beste gruppevinnerne fra Nations Cup som ikke er videre",
-  "ncRouteNone": "De {count} beste toerne fyller alle {paths} playoffveiene, så ingen plass går via Nations Cup i denne syklusen."
+  "ncRouteNone": "De {count} beste toerne fyller alle {paths} playoffveiene, så ingen plass går via Nations Cup i denne syklusen.",
+  "compPanArabCup": "Den panarabiske cupen",
+  "matchTinyPanArab": "Panarab.",
+  "tourZoneArabWorld": "DEN ARABISKE VERDEN",
+  "newsRegionalTieTitle": "{cup}: en kvalifiseringskamp",
+  "newsRegionalTieBody": "Kvalifiseringskampene til {cup} er trukket. Slå {rival} i starten av desember, så er dere med i gruppespillet."
 }

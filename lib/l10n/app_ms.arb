@@ -5939,5 +5939,10 @@
   "wcPlayoffIntroPaths": "Juara kumpulan sudah layak. Tempat terakhir Eropah ditentukan dalam laluan play-off empat pasukan (laluan: {paths}, pasukan: {teams}): {entrants}. Separuh akhir satu perlawanan di tempat pilihan lebih tinggi pada Mac, kemudian satu final.",
   "wcPlayoffEntrantsRunnersUp": "{count} naib juara terbaik",
   "wcPlayoffEntrantsMixed": "{runnersUp} naib juara terbaik dan {nationsCup} juara kumpulan terbaik Piala Negara-Negara yang belum layak",
-  "ncRouteNone": "{count} naib juara terbaik mengisi semua {paths} laluan play-off, jadi kitaran ini tiada tempat melalui Piala Negara-Negara."
+  "ncRouteNone": "{count} naib juara terbaik mengisi semua {paths} laluan play-off, jadi kitaran ini tiada tempat melalui Piala Negara-Negara.",
+  "compPanArabCup": "Piala Pan-Arab",
+  "matchTinyPanArab": "Pan-Arab",
+  "tourZoneArabWorld": "DUNIA ARAB",
+  "newsRegionalTieTitle": "{cup}: perlawanan kelayakan",
+  "newsRegionalTieBody": "Cabutan perlawanan kelayakan {cup} telah dibuat. Tewaskan {rival} pada awal Disember dan anda layak ke peringkat kumpulan."
 }

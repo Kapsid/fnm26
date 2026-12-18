@@ -23587,4 +23587,23 @@ class AppLocalizationsFi extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return 'Parhaat $count lohkokakkosta täyttävät kaikki jatkokarsinnan polut ($paths), joten Nations Cupin kautta ei mene tässä syklissä yhtään paikkaa.';
   }
+
+  @override
+  String get compPanArabCup => 'Yleisarabialainen cup';
+
+  @override
+  String get matchTinyPanArab => 'Arab. cup';
+
+  @override
+  String get tourZoneArabWorld => 'ARABIMAAILMA';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: karsintaottelu';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Kilpailun $cup karsintaottelut on arvottu. Voittakaa $rival joulukuun alussa, niin pääsette lohkovaiheeseen.';
+  }
 }

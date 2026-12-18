@@ -5939,5 +5939,10 @@
   "wcPlayoffIntroPaths": "A csoportgyőztesek továbbjutottak. Európa utolsó helyeiről négycsapatos pótselejtező-ágak döntenek (ágak: {paths}, csapatok: {teams}): {entrants}. Márciusban egymeccses elődöntők a jobban kiemelt otthonában, aztán egy döntő.",
   "wcPlayoffEntrantsRunnersUp": "a legjobb {count} csoportmásodik",
   "wcPlayoffEntrantsMixed": "a legjobb {runnersUp} csoportmásodik és a Nations Cup legjobb {nationsCup} még nem továbbjutott csoportgyőztese",
-  "ncRouteNone": "A legjobb {count} csoportmásodik kitölti mind a pótselejtező-ágakat ({paths}), ezért ebben a ciklusban egy hely sem jut a Nations Cupon át."
+  "ncRouteNone": "A legjobb {count} csoportmásodik kitölti mind a pótselejtező-ágakat ({paths}), ezért ebben a ciklusban egy hely sem jut a Nations Cupon át.",
+  "compPanArabCup": "Pánarab Kupa",
+  "matchTinyPanArab": "Pánarab",
+  "tourZoneArabWorld": "ARAB VILÁG",
+  "newsRegionalTieTitle": "{cup}: selejtező párharc",
+  "newsRegionalTieBody": "Kisorsolták a(z) {cup} selejtezőit. Győzd le a(z) {rival} csapatát december elején, és ott leszel a csoportkörben."
 }

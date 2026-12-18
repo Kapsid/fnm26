@@ -179,6 +179,8 @@ void main() {
         twoLegged: false,
         groups: 2,
         midYear: true,
+        prelims: false,
+        quadrennial: false,
       );
       final draw = RegionalCups.draw(
         oldLayout,

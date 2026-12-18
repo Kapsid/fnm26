@@ -23619,4 +23619,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return 'Le migliori $count seconde riempiono tutti i $paths percorsi degli spareggi, quindi in questo ciclo nessun posto passa dalla Coppa delle Nazioni.';
   }
+
+  @override
+  String get compPanArabCup => 'Coppa Panaraba';
+
+  @override
+  String get matchTinyPanArab => 'Panaraba';
+
+  @override
+  String get tourZoneArabWorld => 'MONDO ARABO';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: uno spareggio di qualificazione';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Sorteggiati gli spareggi di qualificazione della $cup. Batti $rival a inizio dicembre e sei nella fase a gironi.';
+  }
 }

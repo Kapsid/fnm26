@@ -5939,5 +5939,10 @@
   "wcPlayoffIntroPaths": "各組1位は出場決定。ヨーロッパの残り枠は4チームずつのプレーオフで争われます（組み合わせ：{paths}、チーム：{teams}）：{entrants}。3月に上位シード側のホームで一発勝負の準決勝、その後一発勝負の決勝。",
   "wcPlayoffEntrantsRunnersUp": "各組2位の上位{count}チーム",
   "wcPlayoffEntrantsMixed": "各組2位の上位{runnersUp}チームと、まだ出場が決まっていないネーションズカップ各組1位の上位{nationsCup}チーム",
-  "ncRouteNone": "各組2位の上位{count}チームがプレーオフの{paths}つの組み合わせをすべて埋めるため、このサイクルではネーションズカップ経由の枠はありません。"
+  "ncRouteNone": "各組2位の上位{count}チームがプレーオフの{paths}つの組み合わせをすべて埋めるため、このサイクルではネーションズカップ経由の枠はありません。",
+  "compPanArabCup": "汎アラブ杯",
+  "matchTinyPanArab": "汎アラブ",
+  "tourZoneArabWorld": "アラブ世界",
+  "newsRegionalTieTitle": "{cup}：予選の一戦",
+  "newsRegionalTieBody": "{cup}の予選の組み合わせが決まりました。12月初めに{rival}に勝てばグループステージ進出です。"
 }

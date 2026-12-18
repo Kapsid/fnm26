@@ -5939,5 +5939,10 @@
   "wcPlayoffIntroPaths": "Grup birincileri katılımı garantiledi. Avrupa'nın son yerleri dört takımlı play-off yollarında belirlenir (yollar: {paths}, takımlar: {teams}): {entrants}. Mart'ta daha üst seribaşının sahasında tek maçlık yarı finaller, ardından tek maçlık final.",
   "wcPlayoffEntrantsRunnersUp": "en iyi {count} grup ikincisi",
   "wcPlayoffEntrantsMixed": "en iyi {runnersUp} grup ikincisi ve henüz katılımı garantilemeyen en iyi {nationsCup} Uluslar Kupası grup birincisi",
-  "ncRouteNone": "En iyi {count} grup ikincisi tüm play-off yollarını ({paths}) dolduruyor, bu yüzden bu döngüde Uluslar Kupası üzerinden hiçbir yer verilmiyor."
+  "ncRouteNone": "En iyi {count} grup ikincisi tüm play-off yollarını ({paths}) dolduruyor, bu yüzden bu döngüde Uluslar Kupası üzerinden hiçbir yer verilmiyor.",
+  "compPanArabCup": "Pan-Arap Kupası",
+  "matchTinyPanArab": "Pan-Arap",
+  "tourZoneArabWorld": "ARAP DÜNYASI",
+  "newsRegionalTieTitle": "{cup}: eleme maçı",
+  "newsRegionalTieBody": "{cup} eleme maçlarının kurası çekildi. Aralık başında {rival} karşısında kazanırsanız grup aşamasındasınız."
 }

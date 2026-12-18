@@ -23133,4 +23133,23 @@ class AppLocalizationsTh extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return 'ทีมอันดับสองที่ดีที่สุด $count ทีมเต็มเส้นทางเพลย์ออฟทั้ง $paths สาย รอบนี้จึงไม่มีที่นั่งผ่านเนชันส์คัพ';
   }
+
+  @override
+  String get compPanArabCup => 'แพนอาหรับคัพ';
+
+  @override
+  String get matchTinyPanArab => 'แพนอาหรับ';
+
+  @override
+  String get tourZoneArabWorld => 'โลกอาหรับ';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: นัดคัดเลือก';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'จับสลากนัดคัดเลือก $cup แล้ว ชนะ $rival ต้นเดือนธันวาคมแล้วคุณจะได้เข้ารอบแบ่งกลุ่ม';
+  }
 }

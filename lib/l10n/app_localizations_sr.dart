@@ -23876,4 +23876,23 @@ class AppLocalizationsSr extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return 'Најбољих $count другопласираних попуњава све баражне путеве ($paths), па у овом циклусу ниједно место не иде преко Купа нација.';
   }
+
+  @override
+  String get compPanArabCup => 'Панарапски куп';
+
+  @override
+  String get matchTinyPanArab => 'Панарап.';
+
+  @override
+  String get tourZoneArabWorld => 'АРАПСКИ СВЕТ';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: квалификациони меч';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Извучени су квалификациони мечеви за $cup. Победите $rival почетком децембра и улазите у групе.';
+  }
 }

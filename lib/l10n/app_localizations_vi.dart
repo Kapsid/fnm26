@@ -23351,4 +23351,23 @@ class AppLocalizationsVi extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return '$count đội nhì bảng tốt nhất lấp đầy cả $paths nhánh play-off, nên chu kỳ này không có suất nào qua Nations Cup.';
   }
+
+  @override
+  String get compPanArabCup => 'Cúp Liên Ả Rập';
+
+  @override
+  String get matchTinyPanArab => 'Ả Rập';
+
+  @override
+  String get tourZoneArabWorld => 'THẾ GIỚI Ả RẬP';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: trận vòng loại';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Đã bốc thăm các trận vòng loại $cup. Thắng $rival vào đầu tháng 12 là bạn vào vòng bảng.';
+  }
 }

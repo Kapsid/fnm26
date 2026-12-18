@@ -22682,4 +22682,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return '最好的$count支小组第二占满全部$paths条附加赛路径，本周期没有名额通过国家杯分配。';
   }
+
+  @override
+  String get compPanArabCup => '泛阿拉伯杯';
+
+  @override
+  String get matchTinyPanArab => '泛阿拉伯';
+
+  @override
+  String get tourZoneArabWorld => '阿拉伯世界';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup：资格赛';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return '$cup资格赛抽签已完成。12月初击败$rival，即可进入小组赛。';
+  }
 }

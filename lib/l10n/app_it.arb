@@ -5939,5 +5939,10 @@
   "wcPlayoffIntroPaths": "Le vincitrici dei gironi sono qualificate. Gli ultimi posti dell'Europa si decidono in percorsi di spareggio a quattro squadre (percorsi: {paths}, squadre: {teams}): {entrants}. Semifinali in gara unica in casa della testa di serie migliore a marzo, poi una finale secca.",
   "wcPlayoffEntrantsRunnersUp": "le migliori {count} seconde",
   "wcPlayoffEntrantsMixed": "le migliori {runnersUp} seconde e le migliori {nationsCup} vincitrici dei gironi della Coppa delle Nazioni non ancora qualificate",
-  "ncRouteNone": "Le migliori {count} seconde riempiono tutti i {paths} percorsi degli spareggi, quindi in questo ciclo nessun posto passa dalla Coppa delle Nazioni."
+  "ncRouteNone": "Le migliori {count} seconde riempiono tutti i {paths} percorsi degli spareggi, quindi in questo ciclo nessun posto passa dalla Coppa delle Nazioni.",
+  "compPanArabCup": "Coppa Panaraba",
+  "matchTinyPanArab": "Panaraba",
+  "tourZoneArabWorld": "MONDO ARABO",
+  "newsRegionalTieTitle": "{cup}: uno spareggio di qualificazione",
+  "newsRegionalTieBody": "Sorteggiati gli spareggi di qualificazione della {cup}. Batti {rival} a inizio dicembre e sei nella fase a gironi."
 }

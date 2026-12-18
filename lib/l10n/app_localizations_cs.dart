@@ -23893,4 +23893,23 @@ class AppLocalizationsCs extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return 'Nejlepších $count týmů z druhých míst zaplní všechny cesty baráže ($paths), takže přes Pohár národů v tomto cyklu nepostupuje nikdo.';
   }
+
+  @override
+  String get compPanArabCup => 'Panarabský pohár';
+
+  @override
+  String get matchTinyPanArab => 'Panarab.';
+
+  @override
+  String get tourZoneArabWorld => 'ARABSKÝ SVĚT';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: kvalifikační duel';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Kvalifikační duely turnaje $cup jsou rozlosované. Porazte na začátku prosince tým $rival a postoupíte do skupin.';
+  }
 }

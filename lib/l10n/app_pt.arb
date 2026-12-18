@@ -5939,5 +5939,10 @@
   "wcPlayoffIntroPaths": "Os vencedores dos grupos estão classificados. As últimas vagas da Europa são decididas em caminhos de play-off de quatro seleções (caminhos: {paths}, seleções: {teams}): {entrants}. Semifinais em jogo único na casa do cabeça de chave mais alto em março, depois uma final única.",
   "wcPlayoffEntrantsRunnersUp": "os {count} melhores segundos colocados",
   "wcPlayoffEntrantsMixed": "os {runnersUp} melhores segundos colocados e os {nationsCup} melhores vencedores de grupo da Copa das Nações ainda não classificados",
-  "ncRouteNone": "Os {count} melhores segundos colocados preenchem todos os {paths} caminhos do play-off, por isso nenhuma vaga passa pela Copa das Nações neste ciclo."
+  "ncRouteNone": "Os {count} melhores segundos colocados preenchem todos os {paths} caminhos do play-off, por isso nenhuma vaga passa pela Copa das Nações neste ciclo.",
+  "compPanArabCup": "Taça Pan-Árabe",
+  "matchTinyPanArab": "Pan-Árabe",
+  "tourZoneArabWorld": "MUNDO ÁRABE",
+  "newsRegionalTieTitle": "{cup}: uma eliminatória de qualificação",
+  "newsRegionalTieBody": "As eliminatórias de qualificação da {cup} foram sorteadas. Vença {rival} no início de dezembro e estará na fase de grupos."
 }

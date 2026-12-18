@@ -5939,5 +5939,10 @@
   "wcPlayoffIntroPaths": "Các đội nhất bảng đã giành vé. Các suất cuối cùng của châu Âu được định đoạt ở các nhánh play-off bốn đội (nhánh: {paths}, đội: {teams}): {entrants}. Bán kết một trận trên sân đội hạt giống cao hơn vào tháng Ba, rồi một trận chung kết.",
   "wcPlayoffEntrantsRunnersUp": "{count} đội nhì bảng tốt nhất",
   "wcPlayoffEntrantsMixed": "{runnersUp} đội nhì bảng tốt nhất và {nationsCup} đội nhất bảng Nations Cup tốt nhất chưa giành vé",
-  "ncRouteNone": "{count} đội nhì bảng tốt nhất lấp đầy cả {paths} nhánh play-off, nên chu kỳ này không có suất nào qua Nations Cup."
+  "ncRouteNone": "{count} đội nhì bảng tốt nhất lấp đầy cả {paths} nhánh play-off, nên chu kỳ này không có suất nào qua Nations Cup.",
+  "compPanArabCup": "Cúp Liên Ả Rập",
+  "matchTinyPanArab": "Ả Rập",
+  "tourZoneArabWorld": "THẾ GIỚI Ả RẬP",
+  "newsRegionalTieTitle": "{cup}: trận vòng loại",
+  "newsRegionalTieBody": "Đã bốc thăm các trận vòng loại {cup}. Thắng {rival} vào đầu tháng 12 là bạn vào vòng bảng."
 }

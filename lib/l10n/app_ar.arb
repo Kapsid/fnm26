@@ -5939,5 +5939,10 @@
   "wcPlayoffIntroPaths": "متصدرو المجموعات تأهلوا. تُحسم آخر مقاعد أوروبا في مسارات ملحق من أربعة فرق (المسارات: {paths}، الفرق: {teams}): {entrants}. نصف نهائي من مباراة واحدة على أرض الأعلى تصنيفًا في مارس، ثم نهائي واحد.",
   "wcPlayoffEntrantsRunnersUp": "أفضل {count} وصفاء",
   "wcPlayoffEntrantsMixed": "أفضل {runnersUp} وصفاء وأفضل {nationsCup} من متصدري مجموعات كأس الأمم غير المتأهلين",
-  "ncRouteNone": "أفضل {count} وصفاء يملؤون كل مسارات الملحق الـ{paths}، لذا لا يذهب أي مقعد عبر كأس الأمم في هذه الدورة."
+  "ncRouteNone": "أفضل {count} وصفاء يملؤون كل مسارات الملحق الـ{paths}، لذا لا يذهب أي مقعد عبر كأس الأمم في هذه الدورة.",
+  "compPanArabCup": "الكأس العربية الشاملة",
+  "matchTinyPanArab": "العربية",
+  "tourZoneArabWorld": "العالم العربي",
+  "newsRegionalTieTitle": "{cup}: مباراة تأهيلية",
+  "newsRegionalTieBody": "أُجريت قرعة المباريات التأهيلية في {cup}. تغلّب على {rival} في أوائل ديسمبر لتبلغ دور المجموعات."
 }

@@ -22761,4 +22761,23 @@ class AppLocalizationsKo extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return '조 2위 상위 $count팀이 플레이오프 $paths개 경로를 모두 채우므로, 이번 사이클에는 네이션스컵을 통한 자리가 없습니다.';
   }
+
+  @override
+  String get compPanArabCup => '범아랍컵';
+
+  @override
+  String get matchTinyPanArab => '범아랍';
+
+  @override
+  String get tourZoneArabWorld => '아랍 세계';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: 예선 단판 승부';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return '$cup 예선 대진이 정해졌습니다. 12월 초 $rival을(를) 꺾으면 조별리그에 진출합니다.';
+  }
 }

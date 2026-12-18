@@ -23671,4 +23671,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return 'Die besten $count Gruppenzweiten füllen alle $paths Play-off-Wege, daher führt in diesem Zyklus kein Platz über den Nationenpokal.';
   }
+
+  @override
+  String get compPanArabCup => 'Panarabischer Pokal';
+
+  @override
+  String get matchTinyPanArab => 'Panarab.';
+
+  @override
+  String get tourZoneArabWorld => 'ARABISCHE WELT';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: ein Qualifikationsspiel';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Die Qualifikationsspiele für den Wettbewerb $cup sind ausgelost. Schlagt Anfang Dezember $rival, dann seid ihr in der Gruppenphase.';
+  }
 }

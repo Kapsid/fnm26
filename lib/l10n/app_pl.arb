@@ -5939,5 +5939,10 @@
   "wcPlayoffIntroPaths": "Zwycięzcy grup awansowali. Ostatnie miejsca Europy rozstrzygają się w czterozespołowych ścieżkach baraży (ścieżki: {paths}, drużyny: {teams}): {entrants}. W marcu półfinały w jednym meczu u wyżej rozstawionego, potem jeden finał.",
   "wcPlayoffEntrantsRunnersUp": "najlepsze {count} drużyny z drugich miejsc",
   "wcPlayoffEntrantsMixed": "najlepsze {runnersUp} drużyny z drugich miejsc i najlepsi zwycięzcy grup Pucharu Narodów, którzy jeszcze nie awansowali ({nationsCup})",
-  "ncRouteNone": "Najlepsze {count} drużyny z drugich miejsc wypełniają wszystkie ścieżki baraży ({paths}), więc w tym cyklu żadne miejsce nie przechodzi przez Puchar Narodów."
+  "ncRouteNone": "Najlepsze {count} drużyny z drugich miejsc wypełniają wszystkie ścieżki baraży ({paths}), więc w tym cyklu żadne miejsce nie przechodzi przez Puchar Narodów.",
+  "compPanArabCup": "Puchar Panarabski",
+  "matchTinyPanArab": "Panarab.",
+  "tourZoneArabWorld": "ŚWIAT ARABSKI",
+  "newsRegionalTieTitle": "{cup}: mecz eliminacyjny",
+  "newsRegionalTieBody": "Rozlosowano mecze eliminacyjne turnieju {cup}. Pokonaj {rival} na początku grudnia, a zagrasz w fazie grupowej."
 }

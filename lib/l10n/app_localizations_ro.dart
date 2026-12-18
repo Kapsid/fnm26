@@ -23954,4 +23954,23 @@ class AppLocalizationsRo extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return 'Cele mai bune $count ocupante ale locului doi umplu toate drumurile barajului ($paths), așa că niciun loc nu trece prin Cupa Națiunilor în acest ciclu.';
   }
+
+  @override
+  String get compPanArabCup => 'Cupa Panarabă';
+
+  @override
+  String get matchTinyPanArab => 'Panarabă';
+
+  @override
+  String get tourZoneArabWorld => 'LUMEA ARABĂ';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: un meci de calificare';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Meciurile de calificare din $cup au fost trase la sorți. Învinge $rival la începutul lui decembrie și ești în faza grupelor.';
+  }
 }

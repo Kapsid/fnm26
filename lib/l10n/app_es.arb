@@ -5939,5 +5939,10 @@
   "wcPlayoffIntroPaths": "Los primeros de grupo están clasificados. Las últimas plazas de Europa se deciden en caminos de repesca de cuatro equipos (caminos: {paths}, equipos: {teams}): {entrants}. Semifinales a partido único en casa del mejor cabeza de serie en marzo y luego una final única.",
   "wcPlayoffEntrantsRunnersUp": "los {count} mejores segundos",
   "wcPlayoffEntrantsMixed": "los {runnersUp} mejores segundos y los {nationsCup} mejores primeros de grupo de la Copa de las Naciones aún sin clasificar",
-  "ncRouteNone": "Los {count} mejores segundos llenan los {paths} caminos de repesca, así que ninguna plaza pasa por la Copa de las Naciones en este ciclo."
+  "ncRouteNone": "Los {count} mejores segundos llenan los {paths} caminos de repesca, así que ninguna plaza pasa por la Copa de las Naciones en este ciclo.",
+  "compPanArabCup": "Copa Panárabe",
+  "matchTinyPanArab": "Panárabe",
+  "tourZoneArabWorld": "MUNDO ÁRABE",
+  "newsRegionalTieTitle": "{cup}: una eliminatoria previa",
+  "newsRegionalTieBody": "Ya se han sorteado las eliminatorias previas de la {cup}. Gana a {rival} a principios de diciembre y estarás en la fase de grupos."
 }

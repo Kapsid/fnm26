@@ -5939,5 +5939,10 @@
   "wcPlayoffIntroPaths": "조 1위 팀은 본선 진출. 유럽의 마지막 자리는 4팀씩의 플레이오프 경로에서 가려집니다(경로: {paths}, 팀: {teams}): {entrants}. 3월에 상위 시드 홈에서 단판 준결승, 이어 단판 결승.",
   "wcPlayoffEntrantsRunnersUp": "조 2위 상위 {count}팀",
   "wcPlayoffEntrantsMixed": "조 2위 상위 {runnersUp}팀과 아직 진출하지 못한 네이션스컵 조 1위 상위 {nationsCup}팀",
-  "ncRouteNone": "조 2위 상위 {count}팀이 플레이오프 {paths}개 경로를 모두 채우므로, 이번 사이클에는 네이션스컵을 통한 자리가 없습니다."
+  "ncRouteNone": "조 2위 상위 {count}팀이 플레이오프 {paths}개 경로를 모두 채우므로, 이번 사이클에는 네이션스컵을 통한 자리가 없습니다.",
+  "compPanArabCup": "범아랍컵",
+  "matchTinyPanArab": "범아랍",
+  "tourZoneArabWorld": "아랍 세계",
+  "newsRegionalTieTitle": "{cup}: 예선 단판 승부",
+  "newsRegionalTieBody": "{cup} 예선 대진이 정해졌습니다. 12월 초 {rival}을(를) 꺾으면 조별리그에 진출합니다."
 }

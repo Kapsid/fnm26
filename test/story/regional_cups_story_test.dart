@@ -96,6 +96,8 @@ void main() {
     expect(regionalNext, greaterThan(0), reason: 'never saw the cup coming');
 
     for (final cup in RegionalCups.all) {
+      // The Pan-Arab Cup is played once a cycle, in December 2029.
+      if (cup.quadrennial) continue;
       final won = (await comp.honours(
         id,
       )).where((h) => h.competition == cup.name && h.year == year).toList();
@@ -146,7 +148,7 @@ void main() {
     await db.customStatement(
       'DELETE FROM honours WHERE competition IN '
       "('Gulf Cup', 'Southeast Asian Championship', "
-      "'Southern African Cup')",
+      "'Southern African Cup', 'Pan-Arab Cup')",
     );
     expect(
       (await comp.honours(d.careerId)).where(

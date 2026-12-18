@@ -219,7 +219,11 @@ extension SeasonCycle on SeasonService {
       await _comp.addTextMessage(
         l: _l,
         careerId: careerId,
-        dedupKey: 'objective:${career.cyclePointer}:${o.tier.name}',
+        // The Pan-Arab Cup's brief shares a regional tier with a Gulf side's
+        // Gulf Cup one, so it carries its own key.
+        dedupKey:
+            'objective:${career.cyclePointer}:${o.tier.name}'
+            '${o.competition == RegionalCups.panArab.name ? ':panArab' : ''}',
         category: 'board',
         title: MsgText(
           o.met

@@ -23483,4 +23483,23 @@ class AppLocalizationsMs extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return '$count naib juara terbaik mengisi semua $paths laluan play-off, jadi kitaran ini tiada tempat melalui Piala Negara-Negara.';
   }
+
+  @override
+  String get compPanArabCup => 'Piala Pan-Arab';
+
+  @override
+  String get matchTinyPanArab => 'Pan-Arab';
+
+  @override
+  String get tourZoneArabWorld => 'DUNIA ARAB';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: perlawanan kelayakan';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Cabutan perlawanan kelayakan $cup telah dibuat. Tewaskan $rival pada awal Disember dan anda layak ke peringkat kumpulan.';
+  }
 }

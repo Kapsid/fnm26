@@ -23586,4 +23586,23 @@ class AppLocalizationsBg extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return 'Най-добрите $count втори отбора запълват всички пътища на баражите ($paths), затова в този цикъл нито едно място не минава през Nations Cup.';
   }
+
+  @override
+  String get compPanArabCup => 'Панарабска купа';
+
+  @override
+  String get matchTinyPanArab => 'Панараб.';
+
+  @override
+  String get tourZoneArabWorld => 'АРАБСКИЯТ СВЯТ';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: квалификационен мач';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Квалификационните мачове за $cup са изтеглени. Победете $rival в началото на декември и сте в груповата фаза.';
+  }
 }

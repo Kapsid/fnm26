@@ -5939,5 +5939,10 @@
   "wcPlayoffIntroPaths": "Para juara grup sudah lolos. Tempat terakhir Eropa diperebutkan di jalur play-off empat tim (jalur: {paths}, tim: {teams}): {entrants}. Semifinal satu laga di kandang unggulan lebih tinggi pada Maret, lalu satu final.",
   "wcPlayoffEntrantsRunnersUp": "{count} runner-up terbaik",
   "wcPlayoffEntrantsMixed": "{runnersUp} runner-up terbaik dan {nationsCup} juara grup terbaik Piala Bangsa-Bangsa yang belum lolos",
-  "ncRouteNone": "{count} runner-up terbaik mengisi semua {paths} jalur play-off, jadi siklus ini tidak ada tempat lewat Piala Bangsa-Bangsa."
+  "ncRouteNone": "{count} runner-up terbaik mengisi semua {paths} jalur play-off, jadi siklus ini tidak ada tempat lewat Piala Bangsa-Bangsa.",
+  "compPanArabCup": "Piala Pan-Arab",
+  "matchTinyPanArab": "Pan-Arab",
+  "tourZoneArabWorld": "DUNIA ARAB",
+  "newsRegionalTieTitle": "{cup}: laga kualifikasi",
+  "newsRegionalTieBody": "Undian laga kualifikasi {cup} sudah dilakukan. Kalahkan {rival} awal Desember dan kamu lolos ke fase grup."
 }

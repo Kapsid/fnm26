@@ -23484,4 +23484,23 @@ class AppLocalizationsFa extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return '$count تیم دوم برتر همه $paths مسیر پلی‌آف را پر می‌کنند، پس در این دوره هیچ سهمیه‌ای از مسیر جام ملت‌ها نمی‌گذرد.';
   }
+
+  @override
+  String get compPanArabCup => 'جام سراسری عربی';
+
+  @override
+  String get matchTinyPanArab => 'عربی';
+
+  @override
+  String get tourZoneArabWorld => 'جهان عرب';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: دیدار مقدماتی';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'قرعه دیدارهای مقدماتی $cup انجام شد. $rival را در اوایل دسامبر شکست دهید تا به مرحله گروهی برسید.';
+  }
 }

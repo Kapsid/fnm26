@@ -5939,5 +5939,10 @@
   "wcPlayoffIntroPaths": "Vítězové skupin jsou jistí. O posledních evropských místech rozhodnou čtyřčlenné cesty baráže (cest: {paths}, týmů: {teams}): {entrants}. V březnu jednozápasová semifinále u výše nasazeného, pak jediné finále.",
   "wcPlayoffEntrantsRunnersUp": "nejlepších {count} týmů z druhých míst",
   "wcPlayoffEntrantsMixed": "nejlepších {runnersUp} týmů z druhých míst a nejlepší vítězové skupin Poháru národů, kteří ještě nepostoupili ({nationsCup})",
-  "ncRouteNone": "Nejlepších {count} týmů z druhých míst zaplní všechny cesty baráže ({paths}), takže přes Pohár národů v tomto cyklu nepostupuje nikdo."
+  "ncRouteNone": "Nejlepších {count} týmů z druhých míst zaplní všechny cesty baráže ({paths}), takže přes Pohár národů v tomto cyklu nepostupuje nikdo.",
+  "compPanArabCup": "Panarabský pohár",
+  "matchTinyPanArab": "Panarab.",
+  "tourZoneArabWorld": "ARABSKÝ SVĚT",
+  "newsRegionalTieTitle": "{cup}: kvalifikační duel",
+  "newsRegionalTieBody": "Kvalifikační duely turnaje {cup} jsou rozlosované. Porazte na začátku prosince tým {rival} a postoupíte do skupin."
 }

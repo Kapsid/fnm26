@@ -23448,4 +23448,23 @@ class AppLocalizationsHu extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return 'A legjobb $count csoportmásodik kitölti mind a pótselejtező-ágakat ($paths), ezért ebben a ciklusban egy hely sem jut a Nations Cupon át.';
   }
+
+  @override
+  String get compPanArabCup => 'Pánarab Kupa';
+
+  @override
+  String get matchTinyPanArab => 'Pánarab';
+
+  @override
+  String get tourZoneArabWorld => 'ARAB VILÁG';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: selejtező párharc';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Kisorsolták a(z) $cup selejtezőit. Győzd le a(z) $rival csapatát december elején, és ott leszel a csoportkörben.';
+  }
 }

@@ -22697,4 +22697,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return '各組2位の上位$countチームがプレーオフの$pathsつの組み合わせをすべて埋めるため、このサイクルではネーションズカップ経由の枠はありません。';
   }
+
+  @override
+  String get compPanArabCup => '汎アラブ杯';
+
+  @override
+  String get matchTinyPanArab => '汎アラブ';
+
+  @override
+  String get tourZoneArabWorld => 'アラブ世界';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup：予選の一戦';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return '$cupの予選の組み合わせが決まりました。12月初めに$rivalに勝てばグループステージ進出です。';
+  }
 }

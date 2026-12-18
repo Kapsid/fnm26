@@ -23629,4 +23629,23 @@ class AppLocalizationsPt extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return 'Os $count melhores segundos colocados preenchem todos os $paths caminhos do play-off, por isso nenhuma vaga passa pela Copa das Nações neste ciclo.';
   }
+
+  @override
+  String get compPanArabCup => 'Taça Pan-Árabe';
+
+  @override
+  String get matchTinyPanArab => 'Pan-Árabe';
+
+  @override
+  String get tourZoneArabWorld => 'MUNDO ÁRABE';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: uma eliminatória de qualificação';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'As eliminatórias de qualificação da $cup foram sorteadas. Vença $rival no início de dezembro e estará na fase de grupos.';
+  }
 }

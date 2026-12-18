@@ -23501,4 +23501,23 @@ class AppLocalizationsSv extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return 'De $count bästa grupptvåorna fyller alla $paths playoffvägar, så ingen plats går via Nations Cup den här cykeln.';
   }
+
+  @override
+  String get compPanArabCup => 'Panarabiska cupen';
+
+  @override
+  String get matchTinyPanArab => 'Panarab.';
+
+  @override
+  String get tourZoneArabWorld => 'ARABVÄRLDEN';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: en kvalmatch';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Kvalmatcherna till $cup är lottade. Slå $rival i början av december så är ni med i gruppspelet.';
+  }
 }

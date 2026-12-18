@@ -23403,4 +23403,23 @@ class AppLocalizationsHi extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return 'सर्वश्रेष्ठ $count उपविजेता टीमें प्ले-ऑफ़ के सभी $paths रास्ते भर देती हैं, इसलिए इस चक्र में नेशंस कप के ज़रिए कोई जगह नहीं है।';
   }
+
+  @override
+  String get compPanArabCup => 'अखिल अरब कप';
+
+  @override
+  String get matchTinyPanArab => 'अरब';
+
+  @override
+  String get tourZoneArabWorld => 'अरब जगत';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: क्वालिफ़ाइंग मुक़ाबला';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return '$cup के क्वालिफ़ाइंग मुक़ाबलों का ड्रॉ हो गया। दिसंबर की शुरुआत में $rival को हराइए और आप ग्रुप चरण में होंगे।';
+  }
 }

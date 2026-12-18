@@ -23631,4 +23631,23 @@ class AppLocalizationsEl extends AppLocalizations {
   String ncRouteNone(int count, int paths) {
     return 'Οι $count καλύτερες δεύτερες ομάδες γεμίζουν όλες τις διαδρομές των μπαράζ ($paths), οπότε σε αυτόν τον κύκλο καμία θέση δεν περνά από το Κύπελλο Εθνών.';
   }
+
+  @override
+  String get compPanArabCup => 'Παναραβικό Κύπελλο';
+
+  @override
+  String get matchTinyPanArab => 'Παναραβ.';
+
+  @override
+  String get tourZoneArabWorld => 'ΑΡΑΒΙΚΟΣ ΚΟΣΜΟΣ';
+
+  @override
+  String newsRegionalTieTitle(String cup) {
+    return '$cup: προκριματικός αγώνας';
+  }
+
+  @override
+  String newsRegionalTieBody(String cup, String rival) {
+    return 'Κληρώθηκαν οι προκριματικοί αγώνες του $cup. Νικήστε την ομάδα $rival στις αρχές Δεκεμβρίου και περνάτε στους ομίλους.';
+  }
 }
