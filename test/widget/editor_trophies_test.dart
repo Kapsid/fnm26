@@ -84,6 +84,15 @@ Future<ProviderContainer> _container(
 /// Opens trophy [key], picks the file, frames it as it comes and previews
 /// it.
 Future<void> _pickAndPreview(WidgetTester tester, String key) async {
+  // The grid is lazy: scroll back up to the tile if the check above left
+  // it scrolled away.
+  await tester.scrollUntilVisible(
+    find.byKey(TrophySectionScreen.tileKey(key)),
+    -200,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.ensureVisible(find.byKey(TrophySectionScreen.tileKey(key)));
+  await tester.pumpAndSettle();
   await tester.tap(find.byKey(TrophySectionScreen.tileKey(key)));
   await settle(tester);
   await tester.tap(find.byKey(TrophySectionScreen.chooseKey));
@@ -122,10 +131,17 @@ void main() {
     final id = await insertPack(tester, c, testPack('Cups'));
     await pumpEditorRoute(tester, c, _at(id));
     expect(find.byType(TrophySectionScreen), findsOneWidget);
-    // All nine trophies, none custom yet.
+    // Every trophy (the Pan-Arab Cup's too since 1.2.2: it may sit below
+    // the fold), none custom yet.
     for (final key in TrophySectionScreen.keys) {
+      await tester.scrollUntilVisible(
+        find.byKey(TrophySectionScreen.tileKey(key)),
+        120,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.byKey(TrophySectionScreen.tileKey(key)), findsOneWidget);
     }
+
     expect(find.byKey(TrophySectionScreen.customKey('europe')), findsNothing);
 
     // An edit before the picture, for undo to go back over below.
