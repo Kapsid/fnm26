@@ -17,7 +17,6 @@ import 'package:fnm/features/federation/staff_legend_providers.dart';
 import 'package:fnm/features/federation/staff_providers.dart';
 import 'package:fnm/features/manager/manager_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
-import 'package:fnm/shared/tablet/adaptive_sheet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 
 String roleName(AppLocalizations l, StaffRole role) => switch (role) {
@@ -38,6 +37,15 @@ String tierName(AppLocalizations l, StaffTier tier) => switch (tier) {
   StaffTier.good => l.managerTierGood,
   StaffTier.elite => l.managerTierElite,
 };
+
+/// Keys of the staff card and its picker popup.
+abstract final class StaffCardKeys {
+  /// The picker popup's content.
+  static const Key picker = Key('staff.picker');
+
+  /// The picker's cancel button: closes it, nothing changed.
+  static const Key pickerClose = Key('staff.picker.close');
+}
 
 /// Hiring, on the screen where the money is.
 ///
@@ -71,7 +79,7 @@ class StaffCard extends ConsumerStatefulWidget {
 class _StaffCardState extends ConsumerState<StaffCard> {
   int get careerId => widget.careerId;
 
-  /// Picks made in the sheet whose hire has not yet come back through
+  /// Picks made in the picker whose hire has not yet come back through
   /// [staffRoomProvider]: the role's new man, or null for "leave vacant".
   ///
   /// A tap used to register only once the hire had been written AND the whole
@@ -102,88 +110,103 @@ class _StaffCardState extends ConsumerState<StaffCard> {
       if (legend != null && legend.role == role) legend,
     ];
     final current = _hiredIn(room, role);
-    final picked = await showAdaptiveSheet<int?>(
+    // A centred popup like the game's others (owner, 1.2.2), not a sheet
+    // from the bottom: it scrolls inside the popup, which keeps clear of the
+    // status and navigation bars (tester, 1.2.2: the last coach of the old
+    // sheet sat under Android's 3-button bar). One tap on a coach picks him.
+    final picked = await showAppPopup<int?>(
       context: context,
-      backgroundColor: AppColors.surfaceContainerLowest,
-      builder: (sheetContext) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.marginMobile),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                roleName(l, role).capsIn(l.localeName),
-                style: AppTypography.labelMedium.copyWith(
-                  color: AppColors.primary,
-                ),
+      builder: (popupContext) => Padding(
+        key: StaffCardKeys.picker,
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.lg,
+          0,
+          AppSpacing.lg,
+          AppSpacing.sm,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              roleName(l, role).capsIn(l.localeName),
+              style: AppTypography.labelMedium.copyWith(
+                color: AppColors.primary,
               ),
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                roleBlurb(l, role),
-                style: AppTypography.labelSmall.copyWith(
-                  color: AppColors.onSurfaceVariant,
-                ),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              roleBlurb(l, role),
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.onSurfaceVariant,
               ),
-              const SizedBox(height: AppSpacing.md),
-              for (final c in candidates)
-                ListTile(
-                  dense: true,
-                  contentPadding: EdgeInsets.zero,
-                  leading: FlagDisc(c.country, size: 22),
-                  // A person, so the concession is his forename and not his
-                  // size: an applicant list is read to tell one man from
-                  // another, and "J. Vondrackovsky" still does that where a
-                  // name scaled to half its height does not.
-                  title: _WithLegendSticker(
-                    id: c.id,
-                    child: WholeText(
-                      c.name,
-                      maxLines: 1,
-                      shortText: initialledName(c.name),
-                    ),
-                  ),
-                  subtitle: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      WholeText(
-                        '${tierName(l, c.tier)} · '
-                        '${formatEuros(Staff.costPerCycle(c.tier))}',
-                        maxLines: 1,
-                        style: AppTypography.labelSmall.copyWith(
-                          color: AppColors.onSurfaceVariant,
-                        ),
-                      ),
-                      // The price is only half the decision. What THIS man at
-                      // THIS tier buys goes beside it, so the spend is weighed
-                      // where it is made.
-                      _RoleEffect(role: role, hired: c.tier),
-                    ],
-                  ),
-                  trailing: current?.id == c.id
-                      ? const Icon(
-                          Icons.check_circle,
-                          color: AppColors.positive,
-                          size: 18,
-                        )
-                      : null,
-                  onTap: () => Navigator.of(sheetContext).pop(c.id),
-                ),
-              // Nobody is always an option, and it is the option a save that
-              // has never hired anyone is already on.
+            ),
+            const SizedBox(height: AppSpacing.md),
+            for (final c in candidates)
               ListTile(
                 dense: true,
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(
-                  Icons.person_off_outlined,
-                  color: AppColors.onSurfaceVariant,
+                leading: FlagDisc(c.country, size: 22),
+                // A person, so the concession is his forename and not his
+                // size: an applicant list is read to tell one man from
+                // another, and "J. Vondrackovsky" still does that where a
+                // name scaled to half its height does not.
+                title: _WithLegendSticker(
+                  id: c.id,
+                  child: WholeText(
+                    c.name,
+                    maxLines: 1,
+                    shortText: initialledName(c.name),
+                  ),
                 ),
-                title: Text(l.staffLeaveVacant),
-                onTap: () => Navigator.of(sheetContext).pop(-1),
+                subtitle: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    WholeText(
+                      '${tierName(l, c.tier)} · '
+                      '${formatEuros(Staff.costPerCycle(c.tier))}',
+                      maxLines: 1,
+                      style: AppTypography.labelSmall.copyWith(
+                        color: AppColors.onSurfaceVariant,
+                      ),
+                    ),
+                    // The price is only half the decision. What THIS man at
+                    // THIS tier buys goes beside it, so the spend is weighed
+                    // where it is made.
+                    _RoleEffect(role: role, hired: c.tier),
+                  ],
+                ),
+                trailing: current?.id == c.id
+                    ? const Icon(
+                        Icons.check_circle,
+                        color: AppColors.positive,
+                        size: 18,
+                      )
+                    : null,
+                onTap: () => Navigator.of(popupContext).pop(c.id),
               ),
-            ],
-          ),
+            // Nobody is always an option, and it is the option a save that
+            // has never hired anyone is already on.
+            ListTile(
+              dense: true,
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(
+                Icons.person_off_outlined,
+                color: AppColors.onSurfaceVariant,
+              ),
+              title: Text(l.staffLeaveVacant),
+              onTap: () => Navigator.of(popupContext).pop(-1),
+            ),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: TextButton(
+                key: StaffCardKeys.pickerClose,
+                onPressed: () => Navigator.of(popupContext).pop(),
+                child: Text(l.careerCancel),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -249,9 +272,7 @@ class _StaffCardState extends ConsumerState<StaffCard> {
             ListTile(
               dense: true,
               contentPadding: EdgeInsets.zero,
-              onTap: readOnly
-                  ? null
-                  : () => _pick(context, role, room, legend),
+              onTap: readOnly ? null : () => _pick(context, role, room, legend),
               title: WholeText(
                 roleName(l, role),
                 maxLines: 1,

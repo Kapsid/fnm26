@@ -300,15 +300,19 @@ class MessageService {
           careerId,
           cycle,
         );
+        // A League B winner is never told here: the pre-start edition has
+        // no League B winners straight in.
         final body = prevA != null
             ? switch (entry) {
-                NaEntry.direct => MsgKey.msgNaEntryBodyQf,
+                NaEntry.direct ||
+                NaEntry.leagueBWinner => MsgKey.msgNaEntryBodyQf,
                 NaEntry.prelim => MsgKey.msgNaEntryBodyQual,
                 NaEntry.none => MsgKey.msgNaEntryBodyNoPlace,
                 NaEntry.host || null => null,
               }
             : switch (entry) {
-                NaEntry.direct => MsgKey.msgNaEntryBodyDirect,
+                NaEntry.direct ||
+                NaEntry.leagueBWinner => MsgKey.msgNaEntryBodyDirect,
                 NaEntry.prelim => MsgKey.msgNaEntryBodyPrelim,
                 NaEntry.none => MsgKey.msgNaEntryBodyOut,
                 NaEntry.host || null => null,
@@ -325,10 +329,15 @@ class MessageService {
                 ContinentalCups
                     .byConfederation[Confederation.northAmerica]!
                     .size,
-                {
-                  ...hostIds,
-                  ...ContinentalBiennial.naQuarterFinalists(prevA),
-                }.length,
+                ContinentalBiennial.naFirstDirect(
+                  hosts: hostIds,
+                  leagueA: prevA,
+                  leagueBWinners: await CareerService.naPreviousLeagueBWinners(
+                    comp,
+                    careerId,
+                    cycle,
+                  ),
+                ).length,
               );
         if (body != null) {
           drafts.add(

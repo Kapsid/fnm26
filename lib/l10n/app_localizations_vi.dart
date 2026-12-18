@@ -22051,6 +22051,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get ftourHostButton => 'Tổ chức giải';
 
   @override
+  String get ftourHostAgain => 'Tổ chức lại';
+
+  @override
   String get ftourDueBody =>
       'Năm nay đến kỳ tiếp theo. Tổ chức, bỏ qua hoặc kết thúc chuỗi giải.';
 
@@ -22762,6 +22765,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation đứng đầu bảng League B ở Cúp các Quốc gia gần nhất: vào thẳng, không có trận vòng loại nào.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation đá vòng loại này để giành một trong những suất cuối.';
   }
@@ -22875,6 +22883,11 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'Suất được quyết định bởi bảng này: hạng đấu, thứ hạng trong bảng, điểm. Không đá thêm trận nào';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'Các đội nhất bảng Hạng B ($count): vào thẳng $cup $year';
+  }
 
   @override
   String get ncNaRouteHosts => 'Chủ nhà: mặc nhiên có suất';
@@ -23039,6 +23052,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get natzScoutNoWatch => 'Không theo dõi ai.';
+
+  @override
+  String natzScoutWatchedCount(int count) {
+    return 'Đang theo dõi: $count';
+  }
 
   @override
   String get natzScoutBetween =>
@@ -23306,4 +23324,312 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Xếp hạng các đội thứ 4';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Các đội nhì bảng: $count đội tốt nhất vào vòng play-off';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Vàng: $count đội nhì bảng tốt nhất vào vòng play-off';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Các đội nhất bảng đã giành vé. Các suất cuối cùng của châu Âu được định đoạt ở các nhánh play-off bốn đội (nhánh: $paths, đội: $teams): $entrants. Bán kết một trận trên sân đội hạt giống cao hơn vào tháng Ba, rồi một trận chung kết.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return '$count đội nhì bảng tốt nhất';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return '$runnersUp đội nhì bảng tốt nhất và $nationsCup đội nhất bảng Nations Cup tốt nhất chưa giành vé';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return '$count đội nhì bảng tốt nhất lấp đầy cả $paths nhánh play-off, nên chu kỳ này không có suất nào qua Nations Cup.';
+  }
+
+  @override
+  String get rivalryQOpen1 => 'Thêm một câu, về băng ghế bên kia.';
+
+  @override
+  String get rivalryQOpen2 => 'Trước khi ông rời đi.';
+
+  @override
+  String get rivalryQOpen3 => 'Sáng nay báo chí chỉ nói về chuyện đó.';
+
+  @override
+  String get rivalryQOpen4 => 'Một câu hỏi về người ở băng ghế bên kia.';
+
+  @override
+  String rivalryQSaidNeg1(String manager) {
+    return '$manager nói đội của ông được đánh giá quá cao.';
+  }
+
+  @override
+  String rivalryQSaidNeg2(String manager, String nation) {
+    return '$manager khẳng định $nation không có gì phải sợ ông.';
+  }
+
+  @override
+  String rivalryQSaidNeg3(String manager) {
+    return '$manager gọi lối đá của ông là nhàm chán.';
+  }
+
+  @override
+  String rivalryQSaidNeg4(String manager) {
+    return '$manager ám chỉ lần gặp trước ông chỉ gặp may.';
+  }
+
+  @override
+  String rivalryQSaidNeg5(String manager, String nation) {
+    return '$manager nói không cầu thủ nào của ông có chỗ trong đội của ông ấy ($nation).';
+  }
+
+  @override
+  String rivalryQSaidNeg6(String manager) {
+    return '$manager nói ông nói hay hơn đội của ông đá.';
+  }
+
+  @override
+  String rivalryQSaidPos1(String manager) {
+    return '$manager gọi ông là một trong những bộ óc sắc bén nhất của bóng đá.';
+  }
+
+  @override
+  String rivalryQSaidPos2(String manager, String nation) {
+    return '$manager nói $nation đã nghiên cứu đội của ông nhiều tuần.';
+  }
+
+  @override
+  String rivalryQSaidPos3(String manager) {
+    return '$manager khen cách đội của ông hoạt động khi không có bóng.';
+  }
+
+  @override
+  String rivalryQSaidPos4(String manager) {
+    return '$manager chờ đợi một trận đấu quyết liệt, sòng phẳng trước đội bóng ông ấy ngưỡng mộ.';
+  }
+
+  @override
+  String rivalryQSaidPos5(String manager) {
+    return '$manager thừa nhận đội của ông là đối thủ ông ấy ít muốn gặp nhất.';
+  }
+
+  @override
+  String get rivalryQTail1 => 'Ông phản hồi thế nào?';
+
+  @override
+  String get rivalryQTail2 => 'Ông nghĩ sao về điều đó?';
+
+  @override
+  String get rivalryQTail3 => 'Ông có muốn đáp lại không?';
+
+  @override
+  String get rivalryQTail4 => 'Ông đón nhận điều đó thế nào?';
+
+  @override
+  String get rivalryAnsRespect =>
+      'Chúc ông ấy may mắn. Tôi tôn trọng những gì ông ấy làm.';
+
+  @override
+  String get rivalryAnsNeutral1 => 'Tôi để các cầu thủ lên tiếng.';
+
+  @override
+  String get rivalryAnsNeutral2 =>
+      'Ông ấy muốn nói gì thì nói. Chúng tôi lo việc của mình.';
+
+  @override
+  String get rivalryAnsProvoke => 'Để xem sau trận ông ấy còn nói thế không.';
+
+  @override
+  String rivalryReactRespect1(String manager) {
+    return '$manager đáp lại lời khen.';
+  }
+
+  @override
+  String rivalryReactRespect2(String manager) {
+    return '$manager trả lời đầy thiện cảm.';
+  }
+
+  @override
+  String rivalryReactRespect3(String manager) {
+    return '$manager mỉm cười khi nghe lời của ông.';
+  }
+
+  @override
+  String rivalryReactRespect4(String manager) {
+    return '$manager gửi lời chào qua báo chí.';
+  }
+
+  @override
+  String rivalryReactRespect5(String manager) {
+    return '$manager đón nhận lời của ông một cách vui vẻ.';
+  }
+
+  @override
+  String get rivalryReactRespectTail1 =>
+      'Ông ấy chờ một trận đấu thực sự, đá đúng cách.';
+
+  @override
+  String get rivalryReactRespectTail2 =>
+      'Ông ấy gọi ông là người thầy mà ông ấy học hỏi.';
+
+  @override
+  String get rivalryReactRespectTail3 =>
+      'Ông ấy nói hai băng ghế sẽ bắt tay dù kết quả ra sao.';
+
+  @override
+  String rivalryReactNeutral1(String manager) {
+    return '$manager gạt câu hỏi sang một bên.';
+  }
+
+  @override
+  String rivalryReactNeutral2(String manager) {
+    return '$manager trả lời ngắn gọn.';
+  }
+
+  @override
+  String rivalryReactNeutral3(String manager) {
+    return '$manager không để bị cuốn vào.';
+  }
+
+  @override
+  String rivalryReactNeutral4(String manager) {
+    return '$manager nói rất ít về ông.';
+  }
+
+  @override
+  String rivalryReactNeutral5(String manager) {
+    return '$manager cho qua chuyện đó.';
+  }
+
+  @override
+  String get rivalryReactNeutralTail1 => 'Ông ấy nói trận đấu sẽ tự lên tiếng.';
+
+  @override
+  String get rivalryReactNeutralTail2 =>
+      'Ông ấy chỉ muốn nói về cầu thủ của mình.';
+
+  @override
+  String get rivalryReactNeutralTail3 => 'Ông ấy nói không có gì cá nhân cả.';
+
+  @override
+  String rivalryReactProvoke1(String manager) {
+    return '$manager đáp trả ngay lập tức.';
+  }
+
+  @override
+  String rivalryReactProvoke2(String manager) {
+    return '$manager không thích những gì ông nói.';
+  }
+
+  @override
+  String rivalryReactProvoke3(String manager) {
+    return '$manager đáp trả trong buổi họp báo của mình.';
+  }
+
+  @override
+  String rivalryReactProvoke4(String manager) {
+    return '$manager phật lòng vì lời của ông.';
+  }
+
+  @override
+  String rivalryReactProvoke5(String manager) {
+    return '$manager coi bình luận của ông là chuyện cá nhân.';
+  }
+
+  @override
+  String get rivalryReactProvokeTail1 =>
+      'Ông ấy nói ông nên lo cho đội của mình.';
+
+  @override
+  String get rivalryReactProvokeTail2 =>
+      'Ông ấy hứa các cầu thủ sẽ nhớ điều đó.';
+
+  @override
+  String get rivalryReactProvokeTail3 =>
+      'Ông ấy gọi đó là lời của một người đang lo lắng.';
+
+  @override
+  String get rivalryTitle => 'Quan hệ';
+
+  @override
+  String get rivalryTierFriend => 'Bạn';
+
+  @override
+  String get rivalryTierPositive => 'Tích cực';
+
+  @override
+  String get rivalryTierNeutral => 'Trung lập';
+
+  @override
+  String get rivalryTierNegative => 'Tiêu cực';
+
+  @override
+  String get rivalryTierRival => 'Kình địch';
+
+  @override
+  String get rivalryIntensity => 'Mức căng thẳng';
+
+  @override
+  String get rivalryMoments => 'Khoảnh khắc then chốt';
+
+  @override
+  String get rivalryNoMoments => 'Chưa có gì giữa hai người.';
+
+  @override
+  String rivalryMomentKnockedHimOut(String nation) {
+    return 'Ông loại $nation';
+  }
+
+  @override
+  String rivalryMomentKnockedYouOut(String nation) {
+    return '$nation loại ông';
+  }
+
+  @override
+  String rivalryMomentBigWin(String nation) {
+    return 'Thắng đậm $nation';
+  }
+
+  @override
+  String get rivalryMomentPressDig => 'Ông đá xoáy ông ấy trên báo';
+
+  @override
+  String get rivalryMomentPressRespect => 'Ông khen ông ấy trên báo';
+
+  @override
+  String get rivalryMomentPressNeutral => 'Ông giữ trung lập trên báo';
+
+  @override
+  String get rivalryMomentPraise => 'Khen công khai trước trận';
+
+  @override
+  String get rivalryMomentMindGames => 'Chiến tranh tâm lý trước trận';
+
+  @override
+  String get rivalryGesturePraise => 'Khen ông ấy';
+
+  @override
+  String get rivalryGestureMindGames => 'Chiến tranh tâm lý';
+
+  @override
+  String rivalryGestureDonePraise(String manager) {
+    return 'Ông đã khen $manager công khai.';
+  }
+
+  @override
+  String rivalryGestureDoneMindGames(String manager) {
+    return 'Ông đã chơi chiến tranh tâm lý với $manager.';
+  }
+
+  @override
+  String get rivalryLastWord => 'Lời cuối của ông ấy';
 }

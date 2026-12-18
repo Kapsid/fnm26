@@ -435,6 +435,12 @@ roundResultsViewProvider = FutureProvider.autoDispose
           wcStep: wcCal2 && conf != Confederation.europe,
           wcPaths: wcPaths > 0,
           allRunnersUp: wcAllRunnersUp,
+          runnersUpCut: wcAllRunnersUp
+              ? UefaWcPlayoffs.runnersUpCut(
+                  paths: wcPaths,
+                  groups: results.groups.length,
+                )
+              : 0,
           euro28: contShape?.euro28 ?? false,
           topLeague:
               results.kind == CompetitionKind.nationsLeague &&

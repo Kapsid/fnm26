@@ -21404,6 +21404,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ftourHostButton => '举办邀请赛';
 
   @override
+  String get ftourHostAgain => '再次举办';
+
+  @override
   String get ftourDueBody => '下一届定于今年举行。举办、跳过或终止该系列赛。';
 
   @override
@@ -22107,6 +22110,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation在上届国家杯B级联赛小组排名第一：直接晋级，无需参加预选赛。';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation参加这轮资格赛，争夺最后的名额之一。';
   }
@@ -22216,6 +22224,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ncNaRouteTable => '名额由此积分表决定：联赛级别、小组名次、积分。不加赛';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'B级联赛各小组第一（$count队）：直接进入$cup $year';
+  }
 
   @override
   String get ncNaRouteHosts => '东道主：自动获得资格';
@@ -22376,6 +22389,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get natzScoutNoWatch => '关注名单为空。';
+
+  @override
+  String natzScoutWatchedCount(int count) {
+    return '关注中：$count';
+  }
 
   @override
   String get natzScoutBetween => '球探在每个周期的第 2 年报告，归化办公室投入充足时偶尔会在第 4 年再报告一次。';
@@ -22637,4 +22655,303 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => '小组第四名排名';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return '小组第二：最好的$count支进入附加赛';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return '黄色：最好的$count支小组第二进入附加赛';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return '各小组第一已经出线。欧洲最后的名额由四队一组的附加赛路径决出（路径：$paths，球队：$teams）：$entrants。3月在种子排位较高一方主场进行单场半决赛，然后一场决赛。';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return '最好的$count支小组第二';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return '最好的$runnersUp支小组第二，以及尚未出线的国家杯最好的$nationsCup个小组第一';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return '最好的$count支小组第二占满全部$paths条附加赛路径，本周期没有名额通过国家杯分配。';
+  }
+
+  @override
+  String get rivalryQOpen1 => '再问一个，关于对面的教练席。';
+
+  @override
+  String get rivalryQOpen2 => '在您离开之前。';
+
+  @override
+  String get rivalryQOpen3 => '今天早上的报纸全是这件事。';
+
+  @override
+  String get rivalryQOpen4 => '一个关于对方主帅的问题。';
+
+  @override
+  String rivalryQSaidNeg1(String manager) {
+    return '$manager说你们的球队被高估了。';
+  }
+
+  @override
+  String rivalryQSaidNeg2(String manager, String nation) {
+    return '$manager声称$nation完全不必害怕你们。';
+  }
+
+  @override
+  String rivalryQSaidNeg3(String manager) {
+    return '$manager说你们的足球很沉闷。';
+  }
+
+  @override
+  String rivalryQSaidNeg4(String manager) {
+    return '$manager暗示你们上次交手只是运气好。';
+  }
+
+  @override
+  String rivalryQSaidNeg5(String manager, String nation) {
+    return '$manager说你们没有一名球员能进他的$nation队。';
+  }
+
+  @override
+  String rivalryQSaidNeg6(String manager) {
+    return '$manager说你说得比你的球队踢得好。';
+  }
+
+  @override
+  String rivalryQSaidPos1(String manager) {
+    return '$manager称你是足坛最敏锐的头脑之一。';
+  }
+
+  @override
+  String rivalryQSaidPos2(String manager, String nation) {
+    return '$manager说$nation已经研究你们球队好几个星期了。';
+  }
+
+  @override
+  String rivalryQSaidPos3(String manager) {
+    return '$manager称赞了你们球队的无球跑动。';
+  }
+
+  @override
+  String rivalryQSaidPos4(String manager) {
+    return '$manager期待与一支他欣赏的球队进行一场激烈而公平的比赛。';
+  }
+
+  @override
+  String rivalryQSaidPos5(String manager) {
+    return '$manager承认你们是他最不想碰到的球队。';
+  }
+
+  @override
+  String get rivalryQTail1 => '您怎么回应？';
+
+  @override
+  String get rivalryQTail2 => '您怎么看？';
+
+  @override
+  String get rivalryQTail3 => '有什么要回敬的吗？';
+
+  @override
+  String get rivalryQTail4 => '您如何看待这番话？';
+
+  @override
+  String get rivalryAnsRespect => '祝他好运。我尊重他的工作。';
+
+  @override
+  String get rivalryAnsNeutral1 => '让球员们用表现说话吧。';
+
+  @override
+  String get rivalryAnsNeutral2 => '他想说什么都行。我们专注于自己。';
+
+  @override
+  String get rivalryAnsProvoke => '看看比赛结束后他还会不会这么说。';
+
+  @override
+  String rivalryReactRespect1(String manager) {
+    return '$manager回敬了赞美。';
+  }
+
+  @override
+  String rivalryReactRespect2(String manager) {
+    return '$manager的回应很友善。';
+  }
+
+  @override
+  String rivalryReactRespect3(String manager) {
+    return '$manager听到你的话后笑了。';
+  }
+
+  @override
+  String rivalryReactRespect4(String manager) {
+    return '$manager通过媒体向你问好。';
+  }
+
+  @override
+  String rivalryReactRespect5(String manager) {
+    return '$manager很受用你的话。';
+  }
+
+  @override
+  String get rivalryReactRespectTail1 => '他期待一场真正的、踢得堂堂正正的比赛。';
+
+  @override
+  String get rivalryReactRespectTail2 => '他称你是值得他学习的教练。';
+
+  @override
+  String get rivalryReactRespectTail3 => '他说无论结果如何，双方教练席都会握手。';
+
+  @override
+  String rivalryReactNeutral1(String manager) {
+    return '$manager对这个问题一笑置之。';
+  }
+
+  @override
+  String rivalryReactNeutral2(String manager) {
+    return '$manager回答得很简短。';
+  }
+
+  @override
+  String rivalryReactNeutral3(String manager) {
+    return '$manager没有接招。';
+  }
+
+  @override
+  String rivalryReactNeutral4(String manager) {
+    return '$manager对你几乎只字未提。';
+  }
+
+  @override
+  String rivalryReactNeutral5(String manager) {
+    return '$manager没有就此多说。';
+  }
+
+  @override
+  String get rivalryReactNeutralTail1 => '他说比赛会说明一切。';
+
+  @override
+  String get rivalryReactNeutralTail2 => '他只想谈自己的球员。';
+
+  @override
+  String get rivalryReactNeutralTail3 => '他说这无关个人恩怨。';
+
+  @override
+  String rivalryReactProvoke1(String manager) {
+    return '$manager立刻反击。';
+  }
+
+  @override
+  String rivalryReactProvoke2(String manager) {
+    return '$manager不喜欢你说的话。';
+  }
+
+  @override
+  String rivalryReactProvoke3(String manager) {
+    return '$manager在自己的发布会上予以回击。';
+  }
+
+  @override
+  String rivalryReactProvoke4(String manager) {
+    return '$manager被你的话刺痛了。';
+  }
+
+  @override
+  String rivalryReactProvoke5(String manager) {
+    return '$manager把你的话当成了针对他个人。';
+  }
+
+  @override
+  String get rivalryReactProvokeTail1 => '他说你应该管好自己的球队。';
+
+  @override
+  String get rivalryReactProvokeTail2 => '他保证他的球员会记住这番话。';
+
+  @override
+  String get rivalryReactProvokeTail3 => '他称这是一个紧张的人说的话。';
+
+  @override
+  String get rivalryTitle => '关系';
+
+  @override
+  String get rivalryTierFriend => '朋友';
+
+  @override
+  String get rivalryTierPositive => '友好';
+
+  @override
+  String get rivalryTierNeutral => '中立';
+
+  @override
+  String get rivalryTierNegative => '不和';
+
+  @override
+  String get rivalryTierRival => '宿敌';
+
+  @override
+  String get rivalryIntensity => '激烈程度';
+
+  @override
+  String get rivalryMoments => '关键时刻';
+
+  @override
+  String get rivalryNoMoments => '你们之间还没有什么故事。';
+
+  @override
+  String rivalryMomentKnockedHimOut(String nation) {
+    return '你淘汰了$nation';
+  }
+
+  @override
+  String rivalryMomentKnockedYouOut(String nation) {
+    return '$nation淘汰了你';
+  }
+
+  @override
+  String rivalryMomentBigWin(String nation) {
+    return '大胜$nation';
+  }
+
+  @override
+  String get rivalryMomentPressDig => '你在媒体上回击了他';
+
+  @override
+  String get rivalryMomentPressRespect => '你在媒体上称赞了他';
+
+  @override
+  String get rivalryMomentPressNeutral => '你在媒体上保持中立';
+
+  @override
+  String get rivalryMomentPraise => '赛前公开称赞';
+
+  @override
+  String get rivalryMomentMindGames => '赛前心理战';
+
+  @override
+  String get rivalryGesturePraise => '称赞他';
+
+  @override
+  String get rivalryGestureMindGames => '心理战';
+
+  @override
+  String rivalryGestureDonePraise(String manager) {
+    return '你公开称赞了$manager。';
+  }
+
+  @override
+  String rivalryGestureDoneMindGames(String manager) {
+    return '你对$manager打了心理战。';
+  }
+
+  @override
+  String get rivalryLastWord => '他的最新表态';
 }

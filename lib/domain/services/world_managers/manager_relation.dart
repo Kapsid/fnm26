@@ -43,12 +43,21 @@ const double _daysPerYear = 365.25;
 /// A rivalry lapses after two cycles (eight years) without a meeting.
 const int _rivalYears = 8;
 
+/// Competitive meetings within [_rivalYears] that make a rival of a man the
+/// player keeps running into, when nothing warm stands between them (1.2.2:
+/// rivals are mainly the managers you meet most often).
+const int frequentRivalMeetings = 4;
+
 TieLabel? _structural(TieKind k) => switch (k) {
   TieKind.grudge => TieLabel.grudge,
   TieKind.successor => TieLabel.successor,
   TieKind.protege => TieLabel.protege,
   TieKind.formerPlayer => TieLabel.formerPlayer,
-  TieKind.pressDig || TieKind.pressRespect => null,
+  TieKind.pressDig ||
+  TieKind.pressRespect ||
+  TieKind.pressNeutral ||
+  TieKind.praise ||
+  TieKind.mindGames => null,
 };
 
 /// The player's relation with one manager, from his [spells], the player's
@@ -69,6 +78,7 @@ ManagerRelation readRelation({
   var met = 0;
   DateTime? lastKo;
   var koCount = 0;
+  final metOn = <DateTime>[];
 
   bool underHim(int nationId, DateTime d) => spells.any(
     (s) =>
@@ -99,6 +109,7 @@ ManagerRelation readRelation({
         mine != theirs ||
         (myPens != null && theirPens != null && myPens != theirPens);
     met++;
+    metOn.add(f.date);
     if (mine > theirs) {
       won++;
     } else if (mine == theirs) {
@@ -161,6 +172,16 @@ ManagerRelation readRelation({
   } else if (koCount >= 2 &&
       lastKo != null &&
       today.difference(lastKo).inDays <= _rivalYears * _daysPerYear) {
+    label = TieLabel.rival;
+  } else if (rounded <= 0 &&
+      metOn
+              .where(
+                (d) =>
+                    !d.isAfter(today) &&
+                    today.difference(d).inDays <= _rivalYears * _daysPerYear,
+              )
+              .length >=
+          frequentRivalMeetings) {
     label = TieLabel.rival;
   } else if (rounded >= 30) {
     label = TieLabel.respect;

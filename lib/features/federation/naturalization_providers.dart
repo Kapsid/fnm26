@@ -11,6 +11,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/repositories/career_repository.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/federation/naturalization_rules.dart';
 import 'package:fnm/domain/services/federation/naturalization_scout.dart';
 import 'package:fnm/domain/services/federation/naturalization_suitors.dart';
 import 'package:fnm/domain/services/manager/stints.dart';
@@ -384,8 +385,25 @@ naturalizationScoutProvider = FutureProvider.autoDispose
       );
     });
 
-/// What came of an approach: he joined, or his home federation kept him.
-enum ApproachResult { joined, kept }
+/// What came of an approach: he joined, his home federation kept him, or
+/// (a watched man approached between reports) he can no longer switch at
+/// all and has left the watch list.
+enum ApproachResult { joined, kept, ineligible }
+
+/// How many men are on [careerId]'s naturalisation watch list: the count on
+/// the scout's way in from the federation screen and the building sheet.
+final AutoDisposeFutureProviderFamily<int, int>
+naturalizationWatchCountProvider = FutureProvider.autoDispose.family<int, int>((
+  ref,
+  careerId,
+) async {
+  final rows = await ref
+      .watch(careerRepositoryProvider)
+      .naturalizationOffers(careerId);
+  return rows
+      .where((o) => o.status == NaturalizationScout.statusWatching)
+      .length;
+});
 
 /// Approaches [c] for [career]'s nation: his home federation counter-offers
 /// with [ScoutCandidate.rejection] (rolled from the save's seed, so reloading
@@ -393,6 +411,13 @@ enum ApproachResult { joined, kept }
 /// cycle (a watched man's row moves to it, so he plays for the nation the
 /// manager has now); kept, he is off the list for good. Files a message
 /// either way.
+///
+/// A watched man can be approached between reports too (owner, 1.2.2), so
+/// he is checked first exactly as the watch list is settled at a report
+/// (`settleNaturalizationWatchList`): capped past [kMaxCapsToSwitch] for
+/// his country, or retired, he cannot switch, leaves the list as
+/// [NaturalizationScout.statusCapped] with its message, and nothing is
+/// rolled.
 Future<ApproachResult> approachScoutCandidate({
   required CareerRepository careers,
   required CompetitionRepository comp,
@@ -401,6 +426,29 @@ Future<ApproachResult> approachScoutCandidate({
   required Nation home,
   required ScoutCandidate c,
 }) async {
+  final years = CareerService.agingYears(career);
+  final eligible =
+      !PlayerLifecycle.hasRetiredAt(c.player.id, c.player.age, years) &&
+      canSwitchAllegiance(
+        await comp.capsFor(career.id, c.nation.id, c.player.id),
+      );
+  if (!eligible) {
+    await careers.setNaturalizationStatus(
+      career.id,
+      c.player.id,
+      NaturalizationScout.statusCapped,
+    );
+    await comp.addTextMessage(
+      l: l,
+      careerId: career.id,
+      dedupKey: 'natzcapped:${c.player.id}',
+      category: 'naturalize',
+      title: MsgText(MsgKey.natzCappedTitle, [c.player.name]),
+      body: MsgText(MsgKey.natzCappedBody, [c.player.name, c.nation.name]),
+      year: career.inGameDate.year,
+    );
+    return ApproachResult.ineligible;
+  }
   final rng = SeededRng(
     career.rngSeed ^ (c.player.id * 0x9E37) ^ (career.cyclePointer * 0x3C1),
   );

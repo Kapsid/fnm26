@@ -1119,10 +1119,16 @@ class CareerService {
       // League B, group 2) so each league's results can be read back at
       // rollover.
       // A league too small for a group stage joins the league above it (a
-      // confederation of 35 would otherwise strand three nations).
-      final ladder = NationsCup.mergeRemainders({
-        for (final n in members) n.id: tiers[n.id] ?? 0,
-      }, (_) => confederation);
+      // confederation of 35 would otherwise strand three nations). A ladder
+      // stored before its confederation's shape (North America's two
+      // leagues of a save from before 1.2.2) is dealt into it here, at the
+      // draw, the very ladder the rollover stored for this edition.
+      final memberRank = {for (final n in members) n.id: rankOf(n)};
+      final ladder = NationsCup.reshapeLeagues(
+        {for (final n in members) n.id: tiers[n.id] ?? 0},
+        (_) => confederation,
+        (id) => memberRank[id] ?? 9999,
+      );
       final byTier = <int, List<Nation>>{};
       for (final n in members) {
         (byTier[ladder[n.id]!] ??= []).add(n);
@@ -1409,9 +1415,10 @@ class CareerService {
   /// * Africa: every member but the cycle's hosts, in twelve groups of four
   ///   (a few of five), home and away, over [ContinentalBiennial.africaQualifying].
   /// * North America, edition 0 only: the qualifying round, the ladder
-  ///   (League A first, then by ranking) below the hosts and the previous
+  ///   (League A first, then by ranking) below the hosts, the previous
   ///   Nations Cup's League A quarter-finalists ([naPreviousLeagueA], the
-  ///   pre-start edition's stored here when none is), in
+  ///   pre-start edition's stored here when none is) and its League B
+  ///   group winners ([naPreviousLeagueBWinners]), in
   ///   [ContinentalBiennial.naQualifyingGroups] groups of four, home and
   ///   away, over [ContinentalBiennial.naPrelim].
   ///
@@ -1477,7 +1484,11 @@ class CareerService {
     }
     final field = naQualifyingField(
       nations: nations,
-      direct: {...hosts, ...ContinentalBiennial.naQuarterFinalists(leagueA)},
+      direct: ContinentalBiennial.naFirstDirect(
+        hosts: hosts,
+        leagueA: leagueA,
+        leagueBWinners: await naPreviousLeagueBWinners(comp, careerId, cycle),
+      ).toSet(),
       rankOf: rankOf,
       nationsCupTiers: nationsCupTiers,
     );
@@ -1536,6 +1547,42 @@ class CareerService {
           ContinentalBiennial.naPrevKind(cycle, g, p, id),
         );
       }
+    }
+  }
+
+  /// The previous Nations Cup's League B group winners that North
+  /// America's edition 0 of [cycle] takes straight in (see
+  /// [ContinentalBiennial.naPrevBKind]); empty when none is stored (an
+  /// edition of the older two-league ladder, the pre-start edition, or
+  /// before the rollover).
+  static Future<List<int>> naPreviousLeagueBWinners(
+    CompetitionRepository comp,
+    int careerId,
+    int cycle,
+  ) async {
+    final rows = await comp.watchedKindsWithPrefix(
+      ContinentalBiennial.naPrevBCyclePrefix(cycle),
+    );
+    return ContinentalBiennial.naPrevBDecode(cycle, [
+      for (final r in rows)
+        if (r.careerId == careerId) r.kind,
+    ]);
+  }
+
+  /// Stores [winners] (by group) as the previous Nations Cup's League B
+  /// group winners of [cycle] (see [naPreviousLeagueBWinners]).
+  static Future<void> storeNaPreviousLeagueBWinners(
+    CompetitionRepository comp,
+    int careerId,
+    int cycle,
+    List<int> winners,
+  ) async {
+    for (final (g, id) in winners.indexed) {
+      await comp.markDrawWatched(
+        careerId,
+        cycle,
+        ContinentalBiennial.naPrevBKind(cycle, g, id),
+      );
     }
   }
 
@@ -1674,12 +1721,16 @@ class CareerService {
       // the qualifying round, else nowhere.
       final qf = ContinentalBiennial.naQuarterFinalists(leagueA);
       if (qf.contains(nationId)) return NaEntry.direct;
+      // The League B group winners of a three-league edition are straight
+      // in alongside them (1.2.2).
+      final leagueB = await naPreviousLeagueBWinners(comp, careerId, cycle);
+      if (leagueB.contains(nationId)) return NaEntry.leagueBWinner;
       final field =
           drawnIds ??
           {
             for (final n in naQualifyingField(
               nations: nations,
-              direct: {...hosts, ...qf},
+              direct: {...hosts, ...qf, ...leagueB},
               rankOf: rankOf,
               nationsCupTiers: nationsCupTiers,
             ))

@@ -22288,6 +22288,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get ftourHostButton => 'Järjestä turnaus';
 
   @override
+  String get ftourHostAgain => 'Järjestä uudelleen';
+
+  @override
   String get ftourDueBody =>
       'Seuraava turnaus on tänä vuonna. Järjestä se, ohita se tai lopeta sarja.';
 
@@ -23000,6 +23003,11 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation voitti viimeisimmässä Kansojen cupissa B-liigan lohkonsa: suoraan mukana, ei karsintaotteluita.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation pelaa tämän karsintakierroksen yhdestä viimeisistä paikoista.';
   }
@@ -23113,6 +23121,11 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'Paikat ratkaisee tämä taulukko: liiga, lohkosijoitus, pisteet. Ei ylimääräisiä otteluita';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'Liiga B:n lohkovoittajat ($count): suoraan $cup $year -turnaukseen';
+  }
 
   @override
   String get ncNaRouteHosts => 'Isännät: mukana automaattisesti';
@@ -23276,6 +23289,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get natzScoutNoWatch => 'Ketään ei seurata.';
+
+  @override
+  String natzScoutWatchedCount(int count) {
+    return 'Seurannassa: $count';
+  }
 
   @override
   String get natzScoutBetween =>
@@ -23542,4 +23560,314 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Neljänsien sijoitus';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Lohkokakkoset: parhaat $count menevät jatkokarsintaan';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Keltainen: parhaat $count lohkokakkosta menevät jatkokarsintaan';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Lohkovoittajat ovat jatkossa. Euroopan viimeiset paikat ratkaistaan neljän joukkueen jatkokarsintapoluilla (polkuja: $paths, joukkueita: $teams): $entrants. Yhden ottelun välierät paremmin sijoitetun kotona maaliskuussa, sitten yksi finaali.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'parhaat $count lohkokakkosta';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'parhaat $runnersUp lohkokakkosta ja parhaat $nationsCup Nations Cupin lohkovoittajaa, jotka eivät ole vielä jatkossa';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'Parhaat $count lohkokakkosta täyttävät kaikki jatkokarsinnan polut ($paths), joten Nations Cupin kautta ei mene tässä syklissä yhtään paikkaa.';
+  }
+
+  @override
+  String get rivalryQOpen1 => 'Vielä yksi, toisesta penkistä.';
+
+  @override
+  String get rivalryQOpen2 => 'Ennen kuin lähdette.';
+
+  @override
+  String get rivalryQOpen3 => 'Lehdet ovat tänä aamuna täynnä tätä.';
+
+  @override
+  String get rivalryQOpen4 => 'Kysymys miehestä toisella penkillä.';
+
+  @override
+  String rivalryQSaidNeg1(String manager) {
+    return '$manager sanoo joukkueenne olevan yliarvostettu.';
+  }
+
+  @override
+  String rivalryQSaidNeg2(String manager, String nation) {
+    return '$manager väittää, ettei joukkueella $nation ole teissä mitään pelättävää.';
+  }
+
+  @override
+  String rivalryQSaidNeg3(String manager) {
+    return '$manager kutsui jalkapalloanne tylsäksi.';
+  }
+
+  @override
+  String rivalryQSaidNeg4(String manager) {
+    return '$manager vihjasi, että teillä oli viimeksi tuuria.';
+  }
+
+  @override
+  String rivalryQSaidNeg5(String manager, String nation) {
+    return '$manager sanoi, ettei yksikään pelaajanne pääsisi hänen joukkueeseensa ($nation).';
+  }
+
+  @override
+  String rivalryQSaidNeg6(String manager) {
+    return '$manager sanoo, että puhutte paremmin kuin joukkueenne pelaa.';
+  }
+
+  @override
+  String rivalryQSaidPos1(String manager) {
+    return '$manager kutsui teitä yhdeksi jalkapallon terävimmistä päistä.';
+  }
+
+  @override
+  String rivalryQSaidPos2(String manager, String nation) {
+    return '$manager sanoo, että $nation on tutkinut joukkuettanne viikkoja.';
+  }
+
+  @override
+  String rivalryQSaidPos3(String manager) {
+    return '$manager kehui joukkueenne työskentelyä ilman palloa.';
+  }
+
+  @override
+  String rivalryQSaidPos4(String manager) {
+    return '$manager odottaa reilua ja kovaa ottelua joukkuetta vastaan, jota hän ihailee.';
+  }
+
+  @override
+  String rivalryQSaidPos5(String manager) {
+    return '$manager myönsi, että juuri teitä vastaan hän haluaa pelata vähiten.';
+  }
+
+  @override
+  String get rivalryQTail1 => 'Vastauksenne?';
+
+  @override
+  String get rivalryQTail2 => 'Mitä ajattelette siitä?';
+
+  @override
+  String get rivalryQTail3 => 'Haluatteko vastata hänelle?';
+
+  @override
+  String get rivalryQTail4 => 'Miten otatte sen?';
+
+  @override
+  String get rivalryAnsRespect => 'Onnea hänelle. Arvostan hänen työtään.';
+
+  @override
+  String get rivalryAnsNeutral1 => 'Annan pelaajien puhua.';
+
+  @override
+  String get rivalryAnsNeutral2 =>
+      'Hän saa sanoa mitä haluaa. Me keskitymme itseemme.';
+
+  @override
+  String get rivalryAnsProvoke =>
+      'Katsotaan, sanooko hän samaa ottelun jälkeen.';
+
+  @override
+  String rivalryReactRespect1(String manager) {
+    return '$manager palautti kohteliaisuuden.';
+  }
+
+  @override
+  String rivalryReactRespect2(String manager) {
+    return '$manager vastasi lämpimästi.';
+  }
+
+  @override
+  String rivalryReactRespect3(String manager) {
+    return '$manager hymyili kuullessaan sananne.';
+  }
+
+  @override
+  String rivalryReactRespect4(String manager) {
+    return '$manager lähetti terveisiä median kautta.';
+  }
+
+  @override
+  String rivalryReactRespect5(String manager) {
+    return '$manager otti sananne hyvin vastaan.';
+  }
+
+  @override
+  String get rivalryReactRespectTail1 =>
+      'Hän odottaa kunnon ottelua, oikealla tavalla pelattuna.';
+
+  @override
+  String get rivalryReactRespectTail2 =>
+      'Hän kutsui teitä valmentajaksi, jolta hän oppii.';
+
+  @override
+  String get rivalryReactRespectTail3 =>
+      'Hän sanoi, että penkit kättelevät tapahtui mitä tahansa.';
+
+  @override
+  String rivalryReactNeutral1(String manager) {
+    return '$manager kuittasi kysymyksen olankohautuksella.';
+  }
+
+  @override
+  String rivalryReactNeutral2(String manager) {
+    return '$manager vastasi lyhyesti.';
+  }
+
+  @override
+  String rivalryReactNeutral3(String manager) {
+    return '$manager ei lähtenyt mukaan.';
+  }
+
+  @override
+  String rivalryReactNeutral4(String manager) {
+    return '$manager sanoi teistä vähän.';
+  }
+
+  @override
+  String rivalryReactNeutral5(String manager) {
+    return '$manager antoi hetken mennä ohi.';
+  }
+
+  @override
+  String get rivalryReactNeutralTail1 =>
+      'Hän sanoi, että ottelu puhukoon puolestaan.';
+
+  @override
+  String get rivalryReactNeutralTail2 =>
+      'Hän haluaa puhua vain omista pelaajistaan.';
+
+  @override
+  String get rivalryReactNeutralTail3 =>
+      'Hän sanoi, ettei siinä ole mitään henkilökohtaista.';
+
+  @override
+  String rivalryReactProvoke1(String manager) {
+    return '$manager iski heti takaisin.';
+  }
+
+  @override
+  String rivalryReactProvoke2(String manager) {
+    return '$manager ei pitänyt sanoistanne.';
+  }
+
+  @override
+  String rivalryReactProvoke3(String manager) {
+    return '$manager vastasi omassa lehdistötilaisuudessaan.';
+  }
+
+  @override
+  String rivalryReactProvoke4(String manager) {
+    return '$manager loukkaantui sanoistanne.';
+  }
+
+  @override
+  String rivalryReactProvoke5(String manager) {
+    return '$manager otti kommenttinne henkilökohtaisesti.';
+  }
+
+  @override
+  String get rivalryReactProvokeTail1 =>
+      'Hän sanoi, että teidän kannattaisi huolehtia omasta joukkueestanne.';
+
+  @override
+  String get rivalryReactProvokeTail2 =>
+      'Hän lupasi, että hänen pelaajansa muistavat sen.';
+
+  @override
+  String get rivalryReactProvokeTail3 =>
+      'Hän kutsui sitä hermostuneen miehen puheeksi.';
+
+  @override
+  String get rivalryTitle => 'Suhde';
+
+  @override
+  String get rivalryTierFriend => 'Ystävä';
+
+  @override
+  String get rivalryTierPositive => 'Myönteinen';
+
+  @override
+  String get rivalryTierNeutral => 'Neutraali';
+
+  @override
+  String get rivalryTierNegative => 'Kielteinen';
+
+  @override
+  String get rivalryTierRival => 'Kilpakumppani';
+
+  @override
+  String get rivalryIntensity => 'Intensiteetti';
+
+  @override
+  String get rivalryMoments => 'Avainhetket';
+
+  @override
+  String get rivalryNoMoments => 'Välillänne ei ole vielä mitään.';
+
+  @override
+  String rivalryMomentKnockedHimOut(String nation) {
+    return 'Pudotitte joukkueen $nation';
+  }
+
+  @override
+  String rivalryMomentKnockedYouOut(String nation) {
+    return '$nation pudotti teidät';
+  }
+
+  @override
+  String rivalryMomentBigWin(String nation) {
+    return 'Murskavoitto joukkueesta $nation';
+  }
+
+  @override
+  String get rivalryMomentPressDig => 'Piikittelitte häntä mediassa';
+
+  @override
+  String get rivalryMomentPressRespect => 'Kehuitte häntä mediassa';
+
+  @override
+  String get rivalryMomentPressNeutral => 'Pysyitte neutraalina mediassa';
+
+  @override
+  String get rivalryMomentPraise => 'Julkinen kehu ennen otteluanne';
+
+  @override
+  String get rivalryMomentMindGames => 'Psykologista peliä ennen otteluanne';
+
+  @override
+  String get rivalryGesturePraise => 'Kehu häntä';
+
+  @override
+  String get rivalryGestureMindGames => 'Psykologista peliä';
+
+  @override
+  String rivalryGestureDonePraise(String manager) {
+    return 'Kehuitte julkisesti: $manager.';
+  }
+
+  @override
+  String rivalryGestureDoneMindGames(String manager) {
+    return 'Pelasitte psykologista peliä: $manager.';
+  }
+
+  @override
+  String get rivalryLastWord => 'Hänen viimeinen sanansa';
 }

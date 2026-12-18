@@ -22287,6 +22287,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get ftourHostButton => 'Организирай турнир';
 
   @override
+  String get ftourHostAgain => 'Организирай отново';
+
+  @override
   String get ftourDueBody =>
       'Тази година е ред на следващото издание. Организирайте го, пропуснете го или прекратете поредицата.';
 
@@ -22998,6 +23001,11 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation спечели групата си в Лига B на последната Купа на нациите: влиза директно, без квалификационен мач.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation играе този квалификационен кръг за едно от последните места.';
   }
@@ -23111,6 +23119,11 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'Местата се решават от тази таблица: лига, място в групата, точки. Без допълнителни мачове';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'Победителите в групите на Лига B ($count): директно на $cup $year';
+  }
 
   @override
   String get ncNaRouteHosts => 'Домакини: по право';
@@ -23274,6 +23287,11 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get natzScoutNoWatch => 'Няма наблюдавани.';
+
+  @override
+  String natzScoutWatchedCount(int count) {
+    return 'Наблюдавани: $count';
+  }
 
   @override
   String get natzScoutBetween =>
@@ -23541,4 +23559,309 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Класиране на четвъртите';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Вторите отбори: най-добрите $count отиват на баражи';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Жълто: най-добрите $count втори отбора отиват на баражи';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Победителите в групите са класирани. Последните места на Европа се решават в баражни пътища от по четири отбора (пътища: $paths, отбори: $teams): $entrants. Полуфинали в един мач при по-високо поставения през март, после един финал.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'най-добрите $count втори отбора';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'най-добрите $runnersUp втори отбора и най-добрите $nationsCup победители в групи на Nations Cup, които още не са класирани';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'Най-добрите $count втори отбора запълват всички пътища на баражите ($paths), затова в този цикъл нито едно място не минава през Nations Cup.';
+  }
+
+  @override
+  String get rivalryQOpen1 => 'Още един въпрос, за другата пейка.';
+
+  @override
+  String get rivalryQOpen2 => 'Преди да си тръгнете.';
+
+  @override
+  String get rivalryQOpen3 => 'Тази сутрин вестниците пишат само за това.';
+
+  @override
+  String get rivalryQOpen4 => 'Въпрос за човека на другата пейка.';
+
+  @override
+  String rivalryQSaidNeg1(String manager) {
+    return '$manager казва, че отборът ви е надценен.';
+  }
+
+  @override
+  String rivalryQSaidNeg2(String manager, String nation) {
+    return '$manager твърди, че $nation няма от какво да се страхува от вас.';
+  }
+
+  @override
+  String rivalryQSaidNeg3(String manager) {
+    return '$manager нарече футбола ви скучен.';
+  }
+
+  @override
+  String rivalryQSaidNeg4(String manager) {
+    return '$manager намекна, че миналия път сте имали късмет.';
+  }
+
+  @override
+  String rivalryQSaidNeg5(String manager, String nation) {
+    return '$manager каза, че никой от играчите ви не би влязъл в неговия отбор ($nation).';
+  }
+
+  @override
+  String rivalryQSaidNeg6(String manager) {
+    return '$manager казва, че говорите по-добре, отколкото играе отборът ви.';
+  }
+
+  @override
+  String rivalryQSaidPos1(String manager) {
+    return '$manager ви нарече един от най-острите умове във футбола.';
+  }
+
+  @override
+  String rivalryQSaidPos2(String manager, String nation) {
+    return '$manager казва, че $nation изучава отбора ви от седмици.';
+  }
+
+  @override
+  String rivalryQSaidPos3(String manager) {
+    return '$manager похвали как отборът ви работи без топка.';
+  }
+
+  @override
+  String rivalryQSaidPos4(String manager) {
+    return '$manager очаква честен и тежък мач срещу отбор, на който се възхищава.';
+  }
+
+  @override
+  String rivalryQSaidPos5(String manager) {
+    return '$manager призна, че най-малко иска да играе точно срещу вас.';
+  }
+
+  @override
+  String get rivalryQTail1 => 'Вашият отговор?';
+
+  @override
+  String get rivalryQTail2 => 'Какво мислите за това?';
+
+  @override
+  String get rivalryQTail3 => 'Искате ли да му отвърнете?';
+
+  @override
+  String get rivalryQTail4 => 'Как го приемате?';
+
+  @override
+  String get rivalryAnsRespect => 'Успех на него. Уважавам това, което прави.';
+
+  @override
+  String get rivalryAnsNeutral1 => 'Оставям приказките на играчите.';
+
+  @override
+  String get rivalryAnsNeutral2 =>
+      'Да казва каквото иска. Ние мислим за себе си.';
+
+  @override
+  String get rivalryAnsProvoke => 'Да видим дали ще го повтори след мача.';
+
+  @override
+  String rivalryReactRespect1(String manager) {
+    return '$manager ви върна комплимента.';
+  }
+
+  @override
+  String rivalryReactRespect2(String manager) {
+    return '$manager отговори топло.';
+  }
+
+  @override
+  String rivalryReactRespect3(String manager) {
+    return '$manager се усмихна, като чу думите ви.';
+  }
+
+  @override
+  String rivalryReactRespect4(String manager) {
+    return '$manager ви поздрави чрез медиите.';
+  }
+
+  @override
+  String rivalryReactRespect5(String manager) {
+    return '$manager прие добре думите ви.';
+  }
+
+  @override
+  String get rivalryReactRespectTail1 =>
+      'Очаква истински мач, изигран както трябва.';
+
+  @override
+  String get rivalryReactRespectTail2 => 'Нарече ви треньор, от когото се учи.';
+
+  @override
+  String get rivalryReactRespectTail3 =>
+      'Каза, че двете пейки ще си стиснат ръцете каквото и да стане.';
+
+  @override
+  String rivalryReactNeutral1(String manager) {
+    return '$manager отмина въпроса.';
+  }
+
+  @override
+  String rivalryReactNeutral2(String manager) {
+    return '$manager отговори кратко.';
+  }
+
+  @override
+  String rivalryReactNeutral3(String manager) {
+    return '$manager не се остави да бъде въвлечен.';
+  }
+
+  @override
+  String rivalryReactNeutral4(String manager) {
+    return '$manager каза малко за вас.';
+  }
+
+  @override
+  String rivalryReactNeutral5(String manager) {
+    return '$manager остави момента да отмине.';
+  }
+
+  @override
+  String get rivalryReactNeutralTail1 => 'Каза, че мачът ще говори сам.';
+
+  @override
+  String get rivalryReactNeutralTail2 =>
+      'Иска да говори само за своите играчи.';
+
+  @override
+  String get rivalryReactNeutralTail3 => 'Каза, че няма нищо лично.';
+
+  @override
+  String rivalryReactProvoke1(String manager) {
+    return '$manager веднага отвърна на удара.';
+  }
+
+  @override
+  String rivalryReactProvoke2(String manager) {
+    return '$manager не хареса думите ви.';
+  }
+
+  @override
+  String rivalryReactProvoke3(String manager) {
+    return '$manager отвърна на собствената си пресконференция.';
+  }
+
+  @override
+  String rivalryReactProvoke4(String manager) {
+    return '$manager беше засегнат от думите ви.';
+  }
+
+  @override
+  String rivalryReactProvoke5(String manager) {
+    return '$manager прие коментарите ви лично.';
+  }
+
+  @override
+  String get rivalryReactProvokeTail1 =>
+      'Каза, че трябва да се грижите за своя отбор.';
+
+  @override
+  String get rivalryReactProvokeTail2 =>
+      'Обеща, че играчите му ще го запомнят.';
+
+  @override
+  String get rivalryReactProvokeTail3 => 'Нарече го приказки на нервен човек.';
+
+  @override
+  String get rivalryTitle => 'Отношения';
+
+  @override
+  String get rivalryTierFriend => 'Приятел';
+
+  @override
+  String get rivalryTierPositive => 'Добри';
+
+  @override
+  String get rivalryTierNeutral => 'Неутрални';
+
+  @override
+  String get rivalryTierNegative => 'Лоши';
+
+  @override
+  String get rivalryTierRival => 'Съперник';
+
+  @override
+  String get rivalryIntensity => 'Напрежение';
+
+  @override
+  String get rivalryMoments => 'Ключови моменти';
+
+  @override
+  String get rivalryNoMoments => 'Все още няма нищо между вас.';
+
+  @override
+  String rivalryMomentKnockedHimOut(String nation) {
+    return 'Отстранихте $nation';
+  }
+
+  @override
+  String rivalryMomentKnockedYouOut(String nation) {
+    return '$nation ви отстрани';
+  }
+
+  @override
+  String rivalryMomentBigWin(String nation) {
+    return 'Голяма победа над $nation';
+  }
+
+  @override
+  String get rivalryMomentPressDig => 'Жилнахте го в медиите';
+
+  @override
+  String get rivalryMomentPressRespect => 'Похвалихте го в медиите';
+
+  @override
+  String get rivalryMomentPressNeutral => 'Останахте неутрален в медиите';
+
+  @override
+  String get rivalryMomentPraise => 'Публична похвала преди мача';
+
+  @override
+  String get rivalryMomentMindGames => 'Психологическа игра преди мача';
+
+  @override
+  String get rivalryGesturePraise => 'Похвали го';
+
+  @override
+  String get rivalryGestureMindGames => 'Психологическа игра';
+
+  @override
+  String rivalryGestureDonePraise(String manager) {
+    return 'Похвалихте публично $manager.';
+  }
+
+  @override
+  String rivalryGestureDoneMindGames(String manager) {
+    return 'Играхте психологическа игра с $manager.';
+  }
+
+  @override
+  String get rivalryLastWord => 'Последната му дума';
 }

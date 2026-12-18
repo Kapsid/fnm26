@@ -308,9 +308,23 @@ void main() {
       // is never held against him.
       expect(VenueVerdict.board(row(VenueTag.risk, 0, 3, chosen: false)), 0);
       expect(VenueVerdict.board(row(VenueTag.usual, 0, 3)), 0);
+      // Half empty after a bad run costs only at a chosen ground that
+      // carried the warning (1.2.2): on top of the risk's own -2.
+      expect(
+        VenueVerdict.board(row(VenueTag.risk, 0, 1, fill: 0.4, badRun: true)),
+        -4,
+      );
+      // Not at a ground without the warning (the best a minnow has), nor at
+      // a risk the game picked.
       expect(
         VenueVerdict.board(row(VenueTag.usual, 0, 1, fill: 0.4, badRun: true)),
-        -2,
+        0,
+      );
+      expect(
+        VenueVerdict.board(
+          row(VenueTag.risk, 0, 1, fill: 0.4, badRun: true, chosen: false),
+        ),
+        0,
       );
       expect(
         VenueVerdict.boardTerm([

@@ -21478,6 +21478,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ftourHostButton => '토너먼트 개최';
 
   @override
+  String get ftourHostAgain => '다시 개최';
+
+  @override
   String get ftourDueBody => '올해 다음 대회가 열립니다. 개최하거나 건너뛰거나 시리즈를 끝내세요.';
 
   @override
@@ -22181,6 +22184,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation은(는) 지난 네이션스컵 리그 B 조 1위: 예선 없이 직행.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation은(는) 남은 티켓 중 하나를 두고 이 예선 라운드를 치릅니다.';
   }
@@ -22292,6 +22300,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ncNaRouteTable => '이 순위표로 출전권 결정: 리그, 조 순위, 승점. 추가 경기 없음';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return '리그 B 각 조 1위($count팀): $cup $year 직행';
+  }
 
   @override
   String get ncNaRouteHosts => '개최국: 자동 출전';
@@ -22453,6 +22466,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get natzScoutNoWatch => '관찰 중인 선수가 없습니다.';
+
+  @override
+  String natzScoutWatchedCount(int count) {
+    return '관찰 중: $count';
+  }
 
   @override
   String get natzScoutBetween =>
@@ -22716,4 +22734,303 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => '4위 팀 순위';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return '조 2위 팀: 상위 $count팀이 플레이오프로';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return '노란색: 조 2위 상위 $count팀이 플레이오프로';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return '조 1위 팀은 본선 진출. 유럽의 마지막 자리는 4팀씩의 플레이오프 경로에서 가려집니다(경로: $paths, 팀: $teams): $entrants. 3월에 상위 시드 홈에서 단판 준결승, 이어 단판 결승.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return '조 2위 상위 $count팀';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return '조 2위 상위 $runnersUp팀과 아직 진출하지 못한 네이션스컵 조 1위 상위 $nationsCup팀';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return '조 2위 상위 $count팀이 플레이오프 $paths개 경로를 모두 채우므로, 이번 사이클에는 네이션스컵을 통한 자리가 없습니다.';
+  }
+
+  @override
+  String get rivalryQOpen1 => '하나만 더, 상대 벤치에 대해서입니다.';
+
+  @override
+  String get rivalryQOpen2 => '가시기 전에요.';
+
+  @override
+  String get rivalryQOpen3 => '오늘 아침 신문이 온통 그 얘기입니다.';
+
+  @override
+  String get rivalryQOpen4 => '상대 벤치의 감독에 관한 질문입니다.';
+
+  @override
+  String rivalryQSaidNeg1(String manager) {
+    return '$manager 감독은 당신의 팀이 과대평가됐다고 말합니다.';
+  }
+
+  @override
+  String rivalryQSaidNeg2(String manager, String nation) {
+    return '$manager 감독은 $nation이(가) 당신들을 두려워할 이유가 없다고 주장합니다.';
+  }
+
+  @override
+  String rivalryQSaidNeg3(String manager) {
+    return '$manager 감독은 당신의 축구를 지루하다고 평했습니다.';
+  }
+
+  @override
+  String rivalryQSaidNeg4(String manager) {
+    return '$manager 감독은 지난 맞대결은 운이 좋았을 뿐이라고 암시했습니다.';
+  }
+
+  @override
+  String rivalryQSaidNeg5(String manager, String nation) {
+    return '$manager 감독은 당신의 선수 중 누구도 자기 팀($nation)에 들 수 없다고 말했습니다.';
+  }
+
+  @override
+  String rivalryQSaidNeg6(String manager) {
+    return '$manager 감독은 당신이 팀의 경기력보다 말을 더 잘한다고 말합니다.';
+  }
+
+  @override
+  String rivalryQSaidPos1(String manager) {
+    return '$manager 감독은 당신을 축구계에서 가장 예리한 두뇌 중 하나라고 했습니다.';
+  }
+
+  @override
+  String rivalryQSaidPos2(String manager, String nation) {
+    return '$manager 감독은 $nation이(가) 몇 주 동안 당신의 팀을 연구했다고 말합니다.';
+  }
+
+  @override
+  String rivalryQSaidPos3(String manager) {
+    return '$manager 감독은 볼이 없을 때 당신 팀의 움직임을 칭찬했습니다.';
+  }
+
+  @override
+  String rivalryQSaidPos4(String manager) {
+    return '$manager 감독은 존경하는 팀을 상대로 치열하고 공정한 경기를 기대한다고 했습니다.';
+  }
+
+  @override
+  String rivalryQSaidPos5(String manager) {
+    return '$manager 감독은 가장 만나고 싶지 않은 팀이 당신의 팀이라고 인정했습니다.';
+  }
+
+  @override
+  String get rivalryQTail1 => '어떻게 답하시겠습니까?';
+
+  @override
+  String get rivalryQTail2 => '어떻게 생각하십니까?';
+
+  @override
+  String get rivalryQTail3 => '되받아칠 말이 있습니까?';
+
+  @override
+  String get rivalryQTail4 => '어떻게 받아들이십니까?';
+
+  @override
+  String get rivalryAnsRespect => '그에게 행운을 빕니다. 그의 일을 존중합니다.';
+
+  @override
+  String get rivalryAnsNeutral1 => '말은 선수들에게 맡기겠습니다.';
+
+  @override
+  String get rivalryAnsNeutral2 => '무슨 말을 하든 그의 자유입니다. 우리는 우리에게 집중합니다.';
+
+  @override
+  String get rivalryAnsProvoke => '경기 후에도 그 말을 할 수 있을지 봅시다.';
+
+  @override
+  String rivalryReactRespect1(String manager) {
+    return '$manager 감독이 칭찬으로 화답했습니다.';
+  }
+
+  @override
+  String rivalryReactRespect2(String manager) {
+    return '$manager 감독이 따뜻하게 답했습니다.';
+  }
+
+  @override
+  String rivalryReactRespect3(String manager) {
+    return '$manager 감독은 당신의 말을 전해 듣고 미소 지었습니다.';
+  }
+
+  @override
+  String rivalryReactRespect4(String manager) {
+    return '$manager 감독이 언론을 통해 안부를 전했습니다.';
+  }
+
+  @override
+  String rivalryReactRespect5(String manager) {
+    return '$manager 감독은 당신의 말을 좋게 받아들였습니다.';
+  }
+
+  @override
+  String get rivalryReactRespectTail1 => '제대로 된 방식으로 치러지는 진짜 경기를 기대한다고 했습니다.';
+
+  @override
+  String get rivalryReactRespectTail2 => '당신을 배울 점이 많은 감독이라고 했습니다.';
+
+  @override
+  String get rivalryReactRespectTail3 => '결과와 상관없이 두 벤치가 악수할 것이라고 했습니다.';
+
+  @override
+  String rivalryReactNeutral1(String manager) {
+    return '$manager 감독은 질문을 가볍게 넘겼습니다.';
+  }
+
+  @override
+  String rivalryReactNeutral2(String manager) {
+    return '$manager 감독은 짧게 답했습니다.';
+  }
+
+  @override
+  String rivalryReactNeutral3(String manager) {
+    return '$manager 감독은 말려들지 않았습니다.';
+  }
+
+  @override
+  String rivalryReactNeutral4(String manager) {
+    return '$manager 감독은 당신에 대해 말을 아꼈습니다.';
+  }
+
+  @override
+  String rivalryReactNeutral5(String manager) {
+    return '$manager 감독은 그냥 넘어갔습니다.';
+  }
+
+  @override
+  String get rivalryReactNeutralTail1 => '경기가 모든 것을 말해 줄 것이라고 했습니다.';
+
+  @override
+  String get rivalryReactNeutralTail2 => '자기 선수들 얘기만 하고 싶다고 했습니다.';
+
+  @override
+  String get rivalryReactNeutralTail3 => '개인적인 감정은 없다고 했습니다.';
+
+  @override
+  String rivalryReactProvoke1(String manager) {
+    return '$manager 감독이 곧바로 반격했습니다.';
+  }
+
+  @override
+  String rivalryReactProvoke2(String manager) {
+    return '$manager 감독은 당신의 말이 마음에 들지 않았습니다.';
+  }
+
+  @override
+  String rivalryReactProvoke3(String manager) {
+    return '$manager 감독이 자신의 기자회견에서 맞받아쳤습니다.';
+  }
+
+  @override
+  String rivalryReactProvoke4(String manager) {
+    return '$manager 감독은 당신의 말에 상처받았습니다.';
+  }
+
+  @override
+  String rivalryReactProvoke5(String manager) {
+    return '$manager 감독은 당신의 발언을 개인적으로 받아들였습니다.';
+  }
+
+  @override
+  String get rivalryReactProvokeTail1 => '자기 팀이나 신경 쓰라고 했습니다.';
+
+  @override
+  String get rivalryReactProvokeTail2 => '선수들이 이 말을 기억할 것이라고 했습니다.';
+
+  @override
+  String get rivalryReactProvokeTail3 => '초조한 사람의 말이라고 했습니다.';
+
+  @override
+  String get rivalryTitle => '관계';
+
+  @override
+  String get rivalryTierFriend => '친구';
+
+  @override
+  String get rivalryTierPositive => '우호적';
+
+  @override
+  String get rivalryTierNeutral => '중립';
+
+  @override
+  String get rivalryTierNegative => '적대적';
+
+  @override
+  String get rivalryTierRival => '라이벌';
+
+  @override
+  String get rivalryIntensity => '강도';
+
+  @override
+  String get rivalryMoments => '주요 순간';
+
+  @override
+  String get rivalryNoMoments => '아직 두 사람 사이에 아무 일도 없습니다.';
+
+  @override
+  String rivalryMomentKnockedHimOut(String nation) {
+    return '$nation을(를) 탈락시킴';
+  }
+
+  @override
+  String rivalryMomentKnockedYouOut(String nation) {
+    return '$nation에 탈락';
+  }
+
+  @override
+  String rivalryMomentBigWin(String nation) {
+    return '$nation 상대 대승';
+  }
+
+  @override
+  String get rivalryMomentPressDig => '언론에서 그를 공격함';
+
+  @override
+  String get rivalryMomentPressRespect => '언론에서 그를 칭찬함';
+
+  @override
+  String get rivalryMomentPressNeutral => '언론에서 중립을 지킴';
+
+  @override
+  String get rivalryMomentPraise => '경기 전 공개 칭찬';
+
+  @override
+  String get rivalryMomentMindGames => '경기 전 심리전';
+
+  @override
+  String get rivalryGesturePraise => '칭찬하기';
+
+  @override
+  String get rivalryGestureMindGames => '심리전';
+
+  @override
+  String rivalryGestureDonePraise(String manager) {
+    return '$manager 감독을 공개적으로 칭찬했습니다.';
+  }
+
+  @override
+  String rivalryGestureDoneMindGames(String manager) {
+    return '$manager 감독에게 심리전을 걸었습니다.';
+  }
+
+  @override
+  String get rivalryLastWord => '그의 마지막 한마디';
 }

@@ -264,7 +264,15 @@ class _YouthOverview extends ConsumerWidget {
         ),
     ];
     return ListView(
-      padding: const EdgeInsets.all(AppSpacing.marginMobile),
+      // Its own padding drops the inset a bare ListView adds: the foot
+      // carries the system navigation bar's, or the last link ends under
+      // Android's 3-button bar.
+      padding: EdgeInsets.fromLTRB(
+        AppSpacing.marginMobile,
+        AppSpacing.marginMobile,
+        AppSpacing.marginMobile,
+        AppSpacing.marginMobile + MediaQuery.paddingOf(context).bottom,
+      ),
       children: [
         // A match waiting for him: take it over or let the assistant play.
         YouthPendingMatchCard(careerId: careerId, gapBelow: AppSpacing.sm),

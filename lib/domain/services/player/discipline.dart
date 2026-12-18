@@ -3,7 +3,10 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:fnm/core/rng/seeded_rng.dart';
+import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/player_absence.dart';
+import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 
@@ -27,11 +30,17 @@ import 'package:fnm/domain/services/match/match_engine.dart';
 ///   (the worst offences). It leaves the pending tally as it was;
 /// * a knock sidelines the player for one to four matches.
 ///
-/// Bans **carry** until served: [banMatches] counts national-team games the
-/// player must still sit out, whatever competition they fall in, so a red in a
-/// qualifier is served in the next fixture even if that is a finals match — as
-/// a real suspension carries across stages (the real-world rule: a ban not served in
-/// its own competition is served in the next official match).
+/// Bans are served **in the competition they were earned in** (1.2.2, a
+/// tester's third booking in the regional Nations Cup kept him out of the
+/// next World Championship qualifier): a ban only keeps a man out of, and is
+/// only served by, matches of the same [BanScopes] family. A family joins the
+/// stages of one competition (the qualifiers and their play-offs, the finals'
+/// groups and knockouts) and its later editions, so a ban left over when a
+/// side goes out waits for that competition's next match, as real bans do.
+/// A ban from before 1.2.2 whose competition is unknown (0) is served in the
+/// next competitive match, as it always was; one whose competition is known
+/// now waits for that competition (a pending cross-competition ban from an
+/// older build is simply served where it belongs).
 ///
 /// FRIENDLIES are outside all of it: a card in a friendly earns no ban and
 /// adds nothing to a tally, and a friendly neither serves a ban nor is one
@@ -67,8 +76,8 @@ abstract final class Discipline {
   /// [a] with one match served: off the ban when [competitive] (a friendly
   /// serves none), off the injury always. A ban or a knock served down to
   /// nothing forgets its reason and its length with it.
-  static PlayerAbsence _served(PlayerAbsence a, bool competitive) {
-    final ban = competitive ? (a.banMatches - 1).clamp(0, 99) : a.banMatches;
+  static PlayerAbsence _served(PlayerAbsence a, bool serves) {
+    final ban = serves ? (a.banMatches - 1).clamp(0, 99) : a.banMatches;
     final injury = (a.injuryMatches - 1).clamp(0, 99);
     return PlayerAbsence(
       playerId: a.playerId,
@@ -108,10 +117,19 @@ abstract final class Discipline {
     bool competitive = true,
     int? competitionId,
     bool wipeYellows = false,
+    Map<int, int> banFamilies = const {},
   }) {
+    bool covers(PlayerAbsence a) =>
+        BanScopes.applies(a.banCompetition, competitionId, banFamilies);
     final next = <int, PlayerAbsence>{
-      for (final a in before.values) a.playerId: _served(a, competitive),
+      for (final a in before.values)
+        a.playerId: _served(a, competitive && covers(a)),
     };
+    // A new ban adds to one still to serve in the same competition; one
+    // pending in ANOTHER competition is replaced (a row holds one ban: the
+    // older, other competition's is the one dropped, a rare case).
+    int pending(PlayerAbsence a) =>
+        a.banMatches > 0 && covers(a) ? a.banMatches : 0;
 
     PlayerAbsence current(int id) => next[id] ?? PlayerAbsence(playerId: id);
 
@@ -149,7 +167,7 @@ abstract final class Discipline {
             next[e.playerId] = a.copyWith(
               yellows: yellows - _yellowsPerBan,
               yellowsCompetition: comp,
-              banMatches: a.banMatches + 1,
+              banMatches: pending(a) + 1,
               // Named as what it is: testers read a ban with no red card
               // behind it as a bug ("suspended after one match, no red").
               banReason: BanReason.accumulation,
@@ -169,7 +187,7 @@ abstract final class Discipline {
           // man sent off for a second booking were never added, above).
           final ban = e.secondYellow ? 1 : _straightRedBan(rng);
           next[e.playerId] = a.copyWith(
-            banMatches: a.banMatches + ban,
+            banMatches: pending(a) + ban,
             banReason: e.secondYellow
                 ? BanReason.secondYellow
                 : BanReason.straightRed,
@@ -205,4 +223,117 @@ abstract final class Discipline {
     next.removeWhere((_, a) => !a.isNotable);
     return next;
   }
+}
+
+/// Which matches a ban is served in (1.2.2): the competitions of one
+/// FAMILY, the stages of a single competition and its later editions.
+///
+/// * the World Championship qualifiers, the confederations' qualifying
+///   play-offs, the regional play-off paths and the intercontinental play-off;
+/// * the World Championship finals (groups and knockouts);
+/// * a continental championship's qualifiers and its play-offs;
+/// * the continental finals;
+/// * the Nations Cup (league stage and finals);
+/// * the champions' showpiece; a regional cup.
+///
+/// Friendlies are no family: a friendly serves no ban and is kept out of by
+/// none (`absencesForFriendly`).
+abstract final class BanScopes {
+  /// The family of a competition of [kind] (0 for a friendly).
+  static int familyOf(CompetitionKind kind) => switch (kind) {
+    CompetitionKind.friendly => 0,
+    CompetitionKind.worldCupQualifying ||
+    CompetitionKind.worldCupPlayoff ||
+    CompetitionKind.worldCupPlayoffEurope ||
+    CompetitionKind.worldCupQualifyingPlayoff => 1,
+    CompetitionKind.worldCupFinals => 2,
+    CompetitionKind.continentalQualifying ||
+    CompetitionKind.continentalPlayoff => 3,
+    CompetitionKind.continentalFinals => 4,
+    CompetitionKind.nationsLeague => 5,
+    CompetitionKind.finalissima => 6,
+    CompetitionKind.regionalCup => 7,
+  };
+
+  /// Whether a ban earned in [banCompetition] covers a match of
+  /// [matchCompetition], given [families] (competition id → [familyOf]).
+  /// A ban of unknown origin (0, from before 1.2.2's rule or a caller that
+  /// knows no competition) or a competition [families] does not know covers
+  /// every competitive match, as every ban did before.
+  static bool applies(
+    int banCompetition,
+    int? matchCompetition,
+    Map<int, int> families,
+  ) {
+    if (banCompetition == 0 || matchCompetition == null) return true;
+    if (banCompetition == matchCompetition) return true;
+    final a = families[banCompetition];
+    final b = families[matchCompetition];
+    if (a == null || b == null) return true;
+    return a == b;
+  }
+
+  /// Every competition of [careerId] by id, with its family.
+  static Future<Map<int, int>> load(
+    CompetitionRepository repo,
+    int careerId,
+  ) async {
+    try {
+      final comps = await repo.continentalEditions(
+        careerId,
+        CompetitionKind.values.toSet(),
+      );
+      return {for (final c in comps) c.id: familyOf(c.kind)};
+    } on Object {
+      // A repository that cannot list its competitions (a test double):
+      // every ban covers every competitive match, as before.
+      return const {};
+    }
+  }
+}
+
+/// [absences] as they stand for a match of [competitionId] ([friendly]
+/// for a friendly): a ban earned in another competition family does not
+/// keep anyone out of it ([BanScopes]), and a friendly is kept out of by no
+/// ban at all ([absencesForFriendly]).
+Map<int, PlayerAbsence> absencesForMatch(
+  Map<int, PlayerAbsence> absences, {
+  required bool friendly,
+  int? competitionId,
+  Map<int, int> banFamilies = const {},
+}) {
+  if (friendly) return absencesForFriendly(absences);
+  if (competitionId == null || banFamilies.isEmpty) return absences;
+  if (!absences.values.any((a) => a.banMatches > 0)) return absences;
+  return {
+    for (final e in absences.entries)
+      e.key:
+          e.value.banMatches == 0 ||
+              BanScopes.applies(
+                e.value.banCompetition,
+                competitionId,
+                banFamilies,
+              )
+          ? e.value
+          : e.value.copyWith(banMatches: 0),
+  };
+}
+
+/// [absencesForMatch] for [next] (no match: [stored] as they are), the
+/// competition families read from [repo] only when someone is banned.
+Future<Map<int, PlayerAbsence>> absencesForFixture(
+  CompetitionRepository repo,
+  int careerId,
+  Map<int, PlayerAbsence> stored,
+  Fixture? next,
+) async {
+  if (next == null) return stored;
+  if (next.round == Rounds.friendly) return absencesForFriendly(stored);
+  if (!stored.values.any((a) => a.banMatches > 0)) return stored;
+  return absencesForMatch(
+    stored,
+    friendly: false,
+    competitionId: next.competitionId,
+    banFamilies: await BanScopes.load(repo, careerId),
+  );
 }

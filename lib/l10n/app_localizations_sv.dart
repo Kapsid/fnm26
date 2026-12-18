@@ -22201,6 +22201,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get ftourHostButton => 'Arrangera en turnering';
 
   @override
+  String get ftourHostAgain => 'Arrangera igen';
+
+  @override
   String get ftourDueBody =>
       'Nästa upplaga är i år. Arrangera den, hoppa över den eller avsluta serien.';
 
@@ -22912,6 +22915,11 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation vann sin grupp i Liga B i senaste Nations Cup: direkt med, ingen kvalmatch.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation spelar den här kvalomgången om en av de sista platserna.';
   }
@@ -23025,6 +23033,11 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'Platser avgörs av denna tabell: liga, gruppplacering, poäng. Inga extra matcher';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'Gruppvinnarna i Liga B ($count): direkt till $cup $year';
+  }
 
   @override
   String get ncNaRouteHosts => 'Värdländer: med automatiskt';
@@ -23189,6 +23202,11 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get natzScoutNoWatch => 'Ingen bevakas.';
+
+  @override
+  String natzScoutWatchedCount(int count) {
+    return 'Bevakas: $count';
+  }
 
   @override
   String get natzScoutBetween =>
@@ -23456,4 +23474,314 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get ncFourthsRanking => 'Rangordning av fyrorna';
+
+  @override
+  String wcRunnersUpTableTitleBest(int count) {
+    return 'Grupptvåor: de $count bästa går till playoff';
+  }
+
+  @override
+  String playoffCourseLegendBest(int count) {
+    return 'Gult: de $count bästa grupptvåorna går till playoff';
+  }
+
+  @override
+  String wcPlayoffIntroPaths(int paths, int teams, String entrants) {
+    return 'Gruppsegrarna är klara. Europas sista platser avgörs i playoffvägar med fyra lag (vägar: $paths, lag: $teams): $entrants. Semifinaler över en match hos det högst seedade laget i mars, sedan en final.';
+  }
+
+  @override
+  String wcPlayoffEntrantsRunnersUp(int count) {
+    return 'de $count bästa grupptvåorna';
+  }
+
+  @override
+  String wcPlayoffEntrantsMixed(int runnersUp, int nationsCup) {
+    return 'de $runnersUp bästa grupptvåorna och de $nationsCup bästa gruppsegrarna i Nations Cup som inte är klara';
+  }
+
+  @override
+  String ncRouteNone(int count, int paths) {
+    return 'De $count bästa grupptvåorna fyller alla $paths playoffvägar, så ingen plats går via Nations Cup den här cykeln.';
+  }
+
+  @override
+  String get rivalryQOpen1 => 'En till, om den andra bänken.';
+
+  @override
+  String get rivalryQOpen2 => 'Innan du går.';
+
+  @override
+  String get rivalryQOpen3 => 'Tidningarna är fulla av det i morse.';
+
+  @override
+  String get rivalryQOpen4 => 'En fråga om mannen på andra bänken.';
+
+  @override
+  String rivalryQSaidNeg1(String manager) {
+    return '$manager säger att ditt lag är överskattat.';
+  }
+
+  @override
+  String rivalryQSaidNeg2(String manager, String nation) {
+    return '$manager hävdar att $nation inte har något att frukta.';
+  }
+
+  @override
+  String rivalryQSaidNeg3(String manager) {
+    return '$manager kallade er fotboll tråkig.';
+  }
+
+  @override
+  String rivalryQSaidNeg4(String manager) {
+    return '$manager antydde att ni hade tur förra gången.';
+  }
+
+  @override
+  String rivalryQSaidNeg5(String manager, String nation) {
+    return '$manager sa att ingen av dina spelare skulle ta plats i hans lag ($nation).';
+  }
+
+  @override
+  String rivalryQSaidNeg6(String manager) {
+    return '$manager säger att du pratar bättre än ditt lag spelar.';
+  }
+
+  @override
+  String rivalryQSaidPos1(String manager) {
+    return '$manager kallade dig en av fotbollens skarpaste hjärnor.';
+  }
+
+  @override
+  String rivalryQSaidPos2(String manager, String nation) {
+    return '$manager säger att $nation har studerat ditt lag i veckor.';
+  }
+
+  @override
+  String rivalryQSaidPos3(String manager) {
+    return '$manager berömde hur ditt lag jobbar utan boll.';
+  }
+
+  @override
+  String rivalryQSaidPos4(String manager) {
+    return '$manager väntar sig en hård och ärlig match mot ett lag han beundrar.';
+  }
+
+  @override
+  String rivalryQSaidPos5(String manager) {
+    return '$manager erkände att ditt lag är det han minst vill möta.';
+  }
+
+  @override
+  String get rivalryQTail1 => 'Ditt svar?';
+
+  @override
+  String get rivalryQTail2 => 'Vad säger du om det?';
+
+  @override
+  String get rivalryQTail3 => 'Något att svara honom?';
+
+  @override
+  String get rivalryQTail4 => 'Hur tar du det?';
+
+  @override
+  String get rivalryAnsRespect =>
+      'Lycka till honom. Jag respekterar det han gör.';
+
+  @override
+  String get rivalryAnsNeutral1 => 'Jag låter spelarna prata.';
+
+  @override
+  String get rivalryAnsNeutral2 =>
+      'Han får säga vad han vill. Vi fokuserar på oss själva.';
+
+  @override
+  String get rivalryAnsProvoke =>
+      'Vi får se om han säger samma sak efter matchen.';
+
+  @override
+  String rivalryReactRespect1(String manager) {
+    return '$manager återgäldade komplimangen.';
+  }
+
+  @override
+  String rivalryReactRespect2(String manager) {
+    return '$manager svarade varmt.';
+  }
+
+  @override
+  String rivalryReactRespect3(String manager) {
+    return '$manager log när han fick höra vad du sagt.';
+  }
+
+  @override
+  String rivalryReactRespect4(String manager) {
+    return '$manager hälsade till dig via pressen.';
+  }
+
+  @override
+  String rivalryReactRespect5(String manager) {
+    return '$manager tog dina ord väl.';
+  }
+
+  @override
+  String get rivalryReactRespectTail1 =>
+      'Han väntar sig en riktig match, spelad på rätt sätt.';
+
+  @override
+  String get rivalryReactRespectTail2 =>
+      'Han kallade dig en tränare han lär sig av.';
+
+  @override
+  String get rivalryReactRespectTail3 =>
+      'Han sa att bänkarna skakar hand vad som än händer.';
+
+  @override
+  String rivalryReactNeutral1(String manager) {
+    return '$manager viftade bort frågan.';
+  }
+
+  @override
+  String rivalryReactNeutral2(String manager) {
+    return '$manager höll svaret kort.';
+  }
+
+  @override
+  String rivalryReactNeutral3(String manager) {
+    return '$manager lät sig inte dras in.';
+  }
+
+  @override
+  String rivalryReactNeutral4(String manager) {
+    return '$manager sa inte mycket om dig.';
+  }
+
+  @override
+  String rivalryReactNeutral5(String manager) {
+    return '$manager lät stunden passera.';
+  }
+
+  @override
+  String get rivalryReactNeutralTail1 =>
+      'Han sa att matchen får tala för sig själv.';
+
+  @override
+  String get rivalryReactNeutralTail2 =>
+      'Han vill bara prata om sina egna spelare.';
+
+  @override
+  String get rivalryReactNeutralTail3 =>
+      'Han sa att det inte är något personligt.';
+
+  @override
+  String rivalryReactProvoke1(String manager) {
+    return '$manager slog tillbaka direkt.';
+  }
+
+  @override
+  String rivalryReactProvoke2(String manager) {
+    return '$manager gillade inte vad du sa.';
+  }
+
+  @override
+  String rivalryReactProvoke3(String manager) {
+    return '$manager svarade på sin egen presskonferens.';
+  }
+
+  @override
+  String rivalryReactProvoke4(String manager) {
+    return '$manager blev sårad av dina ord.';
+  }
+
+  @override
+  String rivalryReactProvoke5(String manager) {
+    return '$manager tog dina kommentarer personligt.';
+  }
+
+  @override
+  String get rivalryReactProvokeTail1 =>
+      'Han sa att du borde bry dig om ditt eget lag.';
+
+  @override
+  String get rivalryReactProvokeTail2 =>
+      'Han lovade att hans spelare kommer att minnas det.';
+
+  @override
+  String get rivalryReactProvokeTail3 => 'Han kallade det en nervös mans prat.';
+
+  @override
+  String get rivalryTitle => 'Relation';
+
+  @override
+  String get rivalryTierFriend => 'Vän';
+
+  @override
+  String get rivalryTierPositive => 'Positiv';
+
+  @override
+  String get rivalryTierNeutral => 'Neutral';
+
+  @override
+  String get rivalryTierNegative => 'Negativ';
+
+  @override
+  String get rivalryTierRival => 'Rival';
+
+  @override
+  String get rivalryIntensity => 'Intensitet';
+
+  @override
+  String get rivalryMoments => 'Nyckelögonblick';
+
+  @override
+  String get rivalryNoMoments => 'Inget mellan er ännu.';
+
+  @override
+  String rivalryMomentKnockedHimOut(String nation) {
+    return 'Du slog ut $nation';
+  }
+
+  @override
+  String rivalryMomentKnockedYouOut(String nation) {
+    return '$nation slog ut dig';
+  }
+
+  @override
+  String rivalryMomentBigWin(String nation) {
+    return 'Storseger mot $nation';
+  }
+
+  @override
+  String get rivalryMomentPressDig => 'Du gav igen i pressen';
+
+  @override
+  String get rivalryMomentPressRespect => 'Du berömde honom i pressen';
+
+  @override
+  String get rivalryMomentPressNeutral => 'Du höll dig neutral i pressen';
+
+  @override
+  String get rivalryMomentPraise => 'Offentligt beröm före er match';
+
+  @override
+  String get rivalryMomentMindGames => 'Psykologiskt spel före er match';
+
+  @override
+  String get rivalryGesturePraise => 'Beröm honom';
+
+  @override
+  String get rivalryGestureMindGames => 'Psykologiskt spel';
+
+  @override
+  String rivalryGestureDonePraise(String manager) {
+    return 'Du berömde $manager offentligt.';
+  }
+
+  @override
+  String rivalryGestureDoneMindGames(String manager) {
+    return 'Du spelade psykologiskt spel med $manager.';
+  }
+
+  @override
+  String get rivalryLastWord => 'Hans sista ord';
 }

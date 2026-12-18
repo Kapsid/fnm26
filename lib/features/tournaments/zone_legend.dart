@@ -26,6 +26,10 @@ typedef ZoneSpec = ({
   bool wcPaths,
   bool allRunnersUp,
 
+  /// With [allRunnersUp]: how many runners-up the paths take when that is
+  /// fewer than all (`UefaWcPlayoffs.runnersUpCut`), 0 when all go.
+  int runnersUpCut,
+
   /// Europe's qualifying for the continental finals in the EURO 2028 shape
   /// (`Euro28`): yellow is a runner-up headed for the play-offs.
   bool euro28,
@@ -40,6 +44,7 @@ ZoneSpec zoneSpec({
   bool wcStep = false,
   bool wcPaths = false,
   bool allRunnersUp = false,
+  int runnersUpCut = 0,
   bool euro28 = false,
   bool topLeague = false,
 }) => (
@@ -48,6 +53,7 @@ ZoneSpec zoneSpec({
   wcStep: wcStep,
   wcPaths: wcPaths,
   allRunnersUp: allRunnersUp,
+  runnersUpCut: runnersUpCut,
   euro28: euro28,
   topLeague: topLeague,
 );
@@ -89,7 +95,11 @@ List<(Color?, String)> zoneLegendLines(
       : spec.kind != CompetitionKind.worldCupQualifying
       ? null
       : spec.wcPaths
-      ? (spec.allRunnersUp ? l.playoffCourseLegendAll : l.playoffCourseLegend)
+      ? (!spec.allRunnersUp
+            ? l.playoffCourseLegend
+            : spec.runnersUpCut > 0
+            ? l.playoffCourseLegendBest(spec.runnersUpCut)
+            : l.playoffCourseLegendAll)
       : spec.wcStep
       ? switch (spec.confederation) {
           Confederation.asia => l.qualLegendAfcStep,

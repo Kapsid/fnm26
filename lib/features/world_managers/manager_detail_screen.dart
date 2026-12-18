@@ -16,6 +16,7 @@ import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/world_manager.dart';
 import 'package:fnm/features/world_managers/manager_row.dart';
+import 'package:fnm/features/world_managers/rivalry_widgets.dart';
 import 'package:fnm/features/world_managers/world_manager_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
@@ -217,7 +218,7 @@ class _ManagerDetailBody extends ConsumerWidget {
         final nations =
             ref.watch(managerNationsProvider(careerId)).valueOrNull ??
             const <int, Nation>{};
-        return builder(context, _sections(context, d, nations));
+        return builder(context, _sections(context, d, nations, careerId));
       },
     );
   }
@@ -227,6 +228,7 @@ _Sections _sections(
   BuildContext context,
   ManagerDetail d,
   Map<int, Nation> nations,
+  int careerId,
 ) {
   final l = AppLocalizations.of(context);
   final p = d.profile;
@@ -368,6 +370,12 @@ _Sections _sections(
             ),
           ],
         ),
+      ),
+      // The relationship (1.2.2): meter, intensity and its key moments.
+      RivalryBlock(
+        careerId: careerId,
+        managerId: m.managerId,
+        managerName: m.name,
       ),
     ],
     career: [

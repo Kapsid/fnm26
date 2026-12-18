@@ -191,10 +191,19 @@ extension SeasonBiennial on SeasonService {
         cycle,
       );
       if (leagueA != null) {
+        // The League B group winners of a three-league edition with them
+        // (1.2.2).
         final direct = [
-          ...hosts,
-          for (final id in ContinentalBiennial.naQuarterFinalists(leagueA))
-            if (!hosts.contains(id) && nations.containsKey(id)) id,
+          for (final id in ContinentalBiennial.naFirstDirect(
+            hosts: hosts,
+            leagueA: leagueA,
+            leagueBWinners: await CareerService.naPreviousLeagueBWinners(
+              _comp,
+              careerId,
+              cycle,
+            ),
+          ))
+            if (hosts.contains(id) || nations.containsKey(id)) id,
         ];
         final through = Qualification.qualifiers(
           tables.map((t) => t.standings).toList(),
@@ -263,11 +272,17 @@ extension SeasonBiennial on SeasonService {
         ))
           if (!placed.contains(n.id)) n.id,
       ];
-      field = [
-        ...hosts,
-        for (final id in order)
-          if (!hosts.contains(id)) id,
-      ];
+      // The hosts, then League B's group winners straight in (a
+      // three-league edition, 1.2.2), then the table.
+      field = ContinentalBiennial.naSecondField(
+        hosts: hosts,
+        leagueBWinners: ContinentalBiennial.naLeagueBWinners([
+          for (final t in tables)
+            (name: t.name, order: [for (final s in t.standings) s.nationId]),
+        ]),
+        order: order,
+        size: cont.size,
+      );
     }
     field = field.take(cont.size).toList();
     if (field.length < cont.size) return;

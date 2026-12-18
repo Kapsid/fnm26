@@ -11,6 +11,7 @@ import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/domain/entities/world_manager.dart';
 import 'package:fnm/domain/services/world_managers/manager_relation.dart';
 import 'package:fnm/features/world_managers/manager_detail_screen.dart';
+import 'package:fnm/features/world_managers/rivalry_widgets.dart';
 import 'package:fnm/features/world_managers/world_manager_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -192,8 +193,7 @@ class OpponentManagerLine extends ConsumerWidget {
         )
         .valueOrNull
         ?.label;
-    return Padding(
-      key: lineKey,
+    final line = Padding(
       padding: const EdgeInsets.only(top: AppSpacing.sm),
       // A tap opens his page, as his name does everywhere else.
       child: InkWell(
@@ -224,6 +224,22 @@ class OpponentManagerLine extends ConsumerWidget {
           ],
         ),
       ),
+    );
+    // His relationship with the player under the line (1.2.2): a badge, his
+    // last word and the one-tap gesture before the match.
+    return Column(
+      key: lineKey,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        line,
+        RivalryPreviewStrip(
+          careerId: careerId,
+          managerId: view.m.managerId,
+          managerName: view.m.name,
+          fixtureDate: date,
+        ),
+      ],
     );
   }
 }

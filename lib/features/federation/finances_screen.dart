@@ -16,6 +16,7 @@ import 'package:fnm/features/federation/campus/campus_map.dart';
 import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/federation/hosting_card.dart';
 import 'package:fnm/features/federation/investment_editor.dart';
+import 'package:fnm/features/federation/naturalization_scout_screen.dart';
 import 'package:fnm/features/federation/sponsor_card.dart';
 import 'package:fnm/features/federation/youth_teams_card.dart';
 import 'package:fnm/features/hub/progress_views.dart';
@@ -142,6 +143,9 @@ class _FinancesScreenState extends ConsumerState<FinancesScreen> {
                     SponsorCard(careerId: widget.careerId),
                     // The youth teams (1.2.0, behind their flag).
                     YouthTeamsCard(careerId: widget.careerId),
+                    // The naturalisation scout's watch list, at any time.
+                    NaturalizationScoutEntry(careerId: widget.careerId),
+                    const SizedBox(height: AppSpacing.md),
                     // The nation year by year: squad average and world rank.
                     ProgressTrendCard(careerId: widget.careerId),
                     _heading(l.federationProjectedAtSeasonEnd),

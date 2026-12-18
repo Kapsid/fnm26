@@ -237,14 +237,23 @@ extension SeasonRollover on SeasonService {
       }
       // Fold any league too small to play into the one above it, the way the
       // calendar already plays it. Run every rollover, moved or not: a save
-      // seeded before the fold still stores CONCACAF's last three as a League
-      // C that has no groups, and this is where it is repaired.
-      final confOf = {
-        for (final n
-            in await _ref.read(nationRepositoryProvider).forCareer(careerId))
-          n.id: n.confederation,
-      };
-      final folded = NationsCup.mergeRemainders(ncTiers, (id) => confOf[id]);
+      // seeded before the fold still stores North America's last three as
+      // a League C that has no groups, and this is where it is repaired.
+      final world = await _ref
+          .read(nationRepositoryProvider)
+          .forCareer(careerId);
+      final confOf = {for (final n in world) n.id: n.confederation};
+      // A ladder older than its confederation's shape (North America's two
+      // leagues, before 1.2.2) takes it here, at the draw of its next
+      // edition (the calendar built below draws it off these tiers): the
+      // edition just finished was played and moved in the leagues it was
+      // drawn with.
+      final rankNow = {for (final n in world) n.id: n.ranking};
+      final folded = NationsCup.reshapeLeagues(
+        ncTiers,
+        (id) => confOf[id],
+        (id) => rankNow[id] ?? 9999,
+      );
       if (folded.entries.any((e) => ncTiers[e.key] != e.value)) moved = true;
       ncTiers = folded;
       if (moved) {
@@ -275,15 +284,18 @@ extension SeasonRollover on SeasonService {
     // Cup: its League A's final order is kept on the next cycle (see
     // `ContinentalBiennial.naPrevKind`), read now while the tables are this
     // cycle's.
+    // A three-league edition's League B group winners are kept with it:
+    // they go straight in too (1.2.2).
     {
       const na = Confederation.northAmerica;
+      final naTables = await _comp.tournamentGroupTables(
+        careerId,
+        CompetitionKind.nationsLeague,
+        confederation: na,
+        edition: Calendar2.gradedEdition(na, calendar2: closingCal2),
+      );
       final leagueA = [
-        for (final t in await _comp.tournamentGroupTables(
-          careerId,
-          CompetitionKind.nationsLeague,
-          confederation: na,
-          edition: Calendar2.gradedEdition(na, calendar2: closingCal2),
-        ))
+        for (final t in naTables)
           if (NationsCup.tierOfGroupName(t.name) == 0 && t.standings.isNotEmpty)
             [for (final s in t.standings) s.nationId],
       ];
@@ -293,6 +305,15 @@ extension SeasonRollover on SeasonService {
           careerId,
           career.cyclePointer + 1,
           leagueA,
+        );
+        await CareerService.storeNaPreviousLeagueBWinners(
+          _comp,
+          careerId,
+          career.cyclePointer + 1,
+          ContinentalBiennial.naLeagueBWinners([
+            for (final t in naTables)
+              (name: t.name, order: [for (final s in t.standings) s.nationId]),
+          ]),
         );
       }
     }
