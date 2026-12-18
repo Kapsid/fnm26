@@ -187,5 +187,123 @@ void main() {
         VenueTag.risk,
       );
     });
+
+    group('half empty is relative to the best ground (1.2.2)', () {
+      // A minnow: no ground of its reaches three quarters in qualifying.
+      const best = 0.55;
+
+      test('the best ground, or one nearly as full, is no risk', () {
+        for (final fill in [best, best - 0.1]) {
+          expect(
+            VenueVerdict.riskOf(
+              national: false,
+              demand: filled(fill),
+              conditionTotal: 80,
+              round: 'CQ',
+              bestFill: best,
+            ),
+            VenueRisk.none,
+            reason: 'fill $fill',
+          );
+          expect(
+            VenueVerdict.tagFor(
+              national: false,
+              chosen: true,
+              novel: false,
+              demand: filled(fill),
+              conditionTotal: 80,
+              round: 'CQ',
+              bestFill: best,
+            ),
+            VenueTag.usual,
+          );
+        }
+      });
+
+      test('a ground far emptier than the best is the risk, and costs '
+          'dropped points', () {
+        final far = filled(best - 0.3);
+        expect(
+          VenueVerdict.riskOf(
+            national: false,
+            demand: far,
+            conditionTotal: 80,
+            round: 'CQ',
+            bestFill: best,
+          ),
+          VenueRisk.halfEmpty,
+        );
+        final tag = VenueVerdict.tagFor(
+          national: false,
+          chosen: true,
+          novel: false,
+          demand: far,
+          conditionTotal: 80,
+          round: 'CQ',
+          bestFill: best,
+        );
+        expect(tag, VenueTag.risk);
+        expect(VenueVerdict.board(_row(tag, best - 0.3)), lessThan(0));
+        // No warning, no penalty.
+        expect(VenueVerdict.board(_row(VenueTag.usual, best)), 0);
+      });
+
+      test('a knockout is held closer to the best than a qualifier', () {
+        final gap = filled(best - 0.15);
+        VenueRisk at(String round) => VenueVerdict.riskOf(
+          national: false,
+          demand: gap,
+          conditionTotal: 80,
+          round: round,
+          bestFill: best,
+        );
+        expect(at('CQ'), VenueRisk.none);
+        expect(at('FRIENDLY'), VenueRisk.none);
+        expect(at('QF'), VenueRisk.halfEmpty);
+      });
+
+      test('three quarters full is never half empty', () {
+        expect(
+          VenueVerdict.riskOf(
+            national: false,
+            demand: filled(0.8),
+            conditionTotal: 80,
+            bestFill: 1,
+          ),
+          VenueRisk.none,
+        );
+      });
+    });
   });
 }
+
+StadiumVerdictRow _row(VenueTag tag, double fill) => (
+  tag: tag,
+  chosen: true,
+  fill: fill,
+  price: TicketPrice.normal,
+  scored: 0,
+  conceded: 1,
+  badRun: false,
+  date: DateTime(2026),
+);
+
+/// A 20 000-seat regional ground expected [fill] full.
+DemandBreakdown filled(double fill) => DemandBreakdown(
+  occasion: 0,
+  appeal: 0,
+  form: 0,
+  mood: 0,
+  condition: 0,
+  novelty: 0,
+  modules: 0,
+  weather: 0,
+  wobble: 0,
+  price: 1,
+  share: fill,
+  interest: (20000 * fill).round(),
+  crowd: (20000 * fill).round(),
+  seats: 20000,
+  atmosphere: 1,
+  kotel: false,
+);

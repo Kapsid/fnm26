@@ -7,6 +7,7 @@ import 'dart:math' as math;
 import 'package:fnm/domain/services/federation/national_stadiums.dart';
 import 'package:fnm/domain/services/federation/stadiums2/stadium_demand.dart';
 import 'package:fnm/domain/services/federation/stadiums2/ticket_price.dart';
+import 'package:fnm/domain/services/match/attendance.dart';
 import 'package:meta/meta.dart' show immutable;
 
 /// What the board makes of where a home match is played (1.2.0, behind
@@ -39,7 +40,9 @@ enum VenueRisk {
   /// Falling apart: condition below [VenueVerdict.riskCondition].
   condition,
 
-  /// Expected below [VenueVerdict.riskFill] full.
+  /// Expected below [VenueVerdict.riskFill] full, and clearly emptier than
+  /// the best ground the nation had for the match
+  /// ([VenueVerdict.riskFillMarginFor]).
   halfEmpty,
 
   /// A big match (a knockout, a top visitor) taken away from the national
@@ -104,8 +107,26 @@ typedef StadiumVerdictRow = ({
 
 /// The board's and the fans' weights.
 abstract final class VenueVerdict {
-  /// The predicted fill below which a ground is a [VenueTag.risk].
+  /// The predicted fill below which a ground may be a [VenueTag.risk] (the
+  /// board's line says "under three quarters full").
   static const double riskFill = 0.75;
+
+  /// How far below the best ground's expected fill a ground must fall to be
+  /// a half-empty risk. The board blames the choice, not the nation: when
+  /// no ground of a small nation fills, the best of them is no risk, and
+  /// neither is one nearly as full. Tester, 1.2.2: every ground of a minnow
+  /// carried the warning in qualifying.
+  ///
+  /// A knockout ([riskFillMarginBig]) is held closer to the best than a
+  /// qualifier, a group match or a friendly ([riskFillMargin]).
+  static const double riskFillMargin = 0.2;
+  static const double riskFillMarginBig = 0.1;
+
+  /// The margin of a match of [round].
+  static double riskFillMarginFor(String? round) =>
+      Attendance.occasionFill(round) >= 0.93
+      ? riskFillMarginBig
+      : riskFillMargin;
 
   /// Below this total condition a ground is a risk too.
   static const int riskCondition = 50;
@@ -159,12 +180,19 @@ abstract final class VenueVerdict {
   /// Why a ground is a risk, or [VenueRisk.none]: [bigMatch] (a knockout or
   /// a top visitor, `HomeGround.isBigMatch`) at a ground of [seats] against
   /// the national stadium's [nationalSeats].
+  ///
+  /// Half empty is relative: below [riskFill] AND more than the margin of
+  /// [round] ([riskFillMarginFor]) below [bestFill], the best expected fill
+  /// of any sound ground the nation has for the match (null: the bar
+  /// alone).
   static VenueRisk riskOf({
     required bool national,
     required DemandBreakdown demand,
     required int conditionTotal,
     bool bigMatch = false,
     int? nationalSeats,
+    String? round,
+    double? bestFill,
   }) {
     if (conditionTotal < riskCondition) return VenueRisk.condition;
     if (bigMatch &&
@@ -173,7 +201,11 @@ abstract final class VenueVerdict {
         demand.seats < nationalSeats * bigMatchSeats) {
       return VenueRisk.bigMatchAway;
     }
-    if (demand.fill < riskFill) return VenueRisk.halfEmpty;
+    if (demand.fill < riskFill &&
+        (bestFill == null ||
+            demand.fill < bestFill - riskFillMarginFor(round))) {
+      return VenueRisk.halfEmpty;
+    }
     return VenueRisk.none;
   }
 
@@ -196,8 +228,8 @@ abstract final class VenueVerdict {
 
   /// The tag of a ground: [national] whether it is the national ground,
   /// [chosen] whether the manager picked it away from the automatic one,
-  /// [novel] whether the side has not played there lately; [bigMatch] and
-  /// [nationalSeats] as [riskOf].
+  /// [novel] whether the side has not played there lately; [bigMatch],
+  /// [nationalSeats], [round] and [bestFill] as [riskOf].
   static VenueTag tagFor({
     required bool national,
     required bool chosen,
@@ -206,6 +238,8 @@ abstract final class VenueVerdict {
     required int conditionTotal,
     bool bigMatch = false,
     int? nationalSeats,
+    String? round,
+    double? bestFill,
   }) {
     final risk = riskOf(
       national: national,
@@ -213,6 +247,8 @@ abstract final class VenueVerdict {
       conditionTotal: conditionTotal,
       bigMatch: bigMatch,
       nationalSeats: nationalSeats,
+      round: round,
+      bestFill: bestFill,
     );
     // A big match taken to a small ground is never an experiment the board
     // credits: it is the risk.
