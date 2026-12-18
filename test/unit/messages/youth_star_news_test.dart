@@ -251,4 +251,124 @@ void main() {
       expect(story(youth: [_boy(3, age: 13)]), isNull);
     });
   });
+
+  group("youth window opponents (tester report: not the seniors' side)", () {
+    // A world of 60 sides in two confederations; the manager's nation (1)
+    // ranked mid-table in UEFA.
+    final rivals = <YouthRival>[
+      for (var id = 1; id <= 60; id++)
+        (
+          id: id,
+          confederation: id <= 40
+              ? Confederation.europe
+              : Confederation.southAmerica,
+          ranking: id == _nation ? 30 : id * 3,
+        ),
+    ];
+    // Two years of windows, the seniors playing two sides in each, nations
+    // they meet often (2..9) so a mirror would show.
+    final fixtures = <Fixture>[
+      for (var w = 0; w < 16; w++) ...[
+        _fx(
+          w * 2,
+          DateTime(2027, 1, 1).add(Duration(days: w * 45)),
+          opponent: 2 + w % 8,
+        ),
+        _fx(
+          w * 2 + 1,
+          DateTime(2027, 1, 5).add(Duration(days: w * 45)),
+          opponent: 2 + (w + 3) % 8,
+        ),
+      ],
+    ];
+    final windows = recentYouthWindows(
+      fixtures: fixtures,
+      nationId: _nation,
+      today: DateTime(2029, 1, 1),
+      lookbackDays: 36500,
+    );
+    final picks = youthWindowOpponents(
+      windows: windows,
+      nationId: _nation,
+      saveSeed: 777,
+      rivals: rivals,
+    );
+
+    test("never the seniors' opponent, never each other, never repeated", () {
+      expect(windows, hasLength(16));
+      final seen = <YouthLevel, Set<int>>{};
+      Map<YouthLevel, int>? last;
+      for (final w in windows) {
+        final p = picks[w.key]!;
+        expect(p.keys, containsAll(kYouthReportLevels));
+        for (final level in kYouthReportLevels) {
+          final o = p[level]!;
+          expect(w.seniorOpponents, isNot(contains(o)), reason: w.key);
+          expect(o, isNot(_nation));
+          if (last != null) expect(o, isNot(last[level]), reason: w.key);
+          (seen[level] ??= {}).add(o);
+        }
+        expect(p[YouthLevel.u21], isNot(p[YouthLevel.u19]));
+        expect(p.values.toSet(), hasLength(p.length));
+        last = p;
+      }
+      // Variety: many different sides over two years, mostly the region's.
+      for (final s in seen.values) {
+        expect(s.length, greaterThanOrEqualTo(5));
+      }
+      final all = [for (final p in picks.values) ...p.values];
+      expect(
+        all.where((o) => o <= 40).length,
+        greaterThan(all.length * 3 ~/ 4),
+      );
+    });
+
+    test('deterministic for a save', () {
+      final again = youthWindowOpponents(
+        windows: windows,
+        nationId: _nation,
+        saveSeed: 777,
+        rivals: rivals,
+      );
+      expect(again, picks);
+    });
+
+    test('a genuine youth fixture stands as drawn', () {
+      final key = windows.first.key;
+      final senior = windows.first.opponentId;
+      final withReal = youthWindowOpponents(
+        windows: windows,
+        nationId: _nation,
+        saveSeed: 777,
+        rivals: rivals,
+        fixed: {
+          key: {YouthLevel.u19: senior},
+        },
+      );
+      expect(withReal[key]![YouthLevel.u19], senior);
+      expect(withReal[key]![YouthLevel.u21], isNot(senior));
+    });
+
+    test("the report names the age group's own opponent", () {
+      final l = AppLocalizationsEn();
+      for (final w in windows.take(6)) {
+        final p = picks[w.key]!;
+        final story = youthStandout(
+          windowKey: w.key,
+          saveSeed: 777,
+          youth: _pyramid(),
+          squadBar: 70,
+          opponents: {
+            for (final e in p.entries) e.key: 'Side${e.value}',
+          },
+          opponent: 'Seniors${w.opponentId}',
+        )!;
+        final body = renderMsgPart(l, story.body);
+        final boy = _pyramid().firstWhere((b) => b.id == story.playerId);
+        final band = YouthLevel.forAge(boy.age)!;
+        expect(body, contains('Side${p[band]}'));
+        expect(body, isNot(contains('Seniors')));
+      }
+    });
+  });
 }

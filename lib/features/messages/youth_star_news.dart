@@ -18,10 +18,13 @@ import 'package:fnm/domain/services/player/player_aging.dart';
 /// window, and is drawn only from what the game really knows about the boy:
 /// his position (a keeper keeps clean sheets, a forward scores), his three
 /// attributes (what the staff praise), and how far his rating sits from the
-/// senior squad's (how close he is). The opponent is the side the SENIORS met
-/// in the same window, which is how international age-group football is
-/// scheduled; nothing else in the game reports a youth result, so nothing can
-/// contradict the one told here.
+/// senior squad's (how close he is). The opponent is the age-group side's OWN
+/// opponent for the window (see [youthWindowOpponents]): a genuine youth
+/// competition fixture when the youth teams played one, otherwise a side drawn
+/// for that age group alone — never the nation the seniors met that window,
+/// never the opponent of another age group, never last window's again.
+/// (Earlier builds named the seniors' opponent, so the U-19s and the U-21s
+/// "played Tajikistan" whenever the seniors did — tester report, 2026-12.)
 
 /// How far back a finished window may be and still be reported, in days.
 ///
@@ -50,7 +53,16 @@ bool _ordinaryRound(String? round) =>
     round == 'NGROUP';
 
 /// One finished international window of the manager's nation.
-typedef YouthWindow = ({String key, DateTime end, int opponentId});
+///
+/// [opponentId] is the side the seniors met last in it; [seniorOpponents]
+/// every side they met in it.
+typedef YouthWindow = ({
+  String key,
+  DateTime start,
+  DateTime end,
+  int opponentId,
+  Set<int> seniorOpponents,
+});
 
 /// The manager's finished ordinary windows that ended within
 /// [lookbackDays] of [today], oldest first.
@@ -91,10 +103,17 @@ List<YouthWindow> recentYouthWindows({
       key:
           '${first.year}${first.month.toString().padLeft(2, '0')}'
           '${first.day.toString().padLeft(2, '0')}',
+      start: first,
       end: end,
       opponentId: last.homeNationId == nationId
           ? last.awayNationId
           : last.homeNationId,
+      seniorOpponents: {
+        for (final f in w) ...[
+          if (f.homeNationId == nationId) f.awayNationId,
+          if (f.awayNationId == nationId) f.homeNationId,
+        ],
+      },
     ));
   }
   return out;
@@ -172,17 +191,20 @@ const int kYouthNewsMinAge = 15;
 /// [youth] is the nation's pyramid now; [excluded] the boys already in the
 /// senior picture (capped or called up), who are squad news rather than
 /// academy news, plus the ones featured lately; [marked] the manager's
-/// watchlist, whose boys are always in the running. [opponent] is the name of
-/// the side met in the window, [squadBar] the senior squad's rating bar (see
-/// [seniorSquadBar]). [quietBands] are the age groups whose side the
-/// manager runs and plays himself (youth teams on): he saw its matches, so
-/// no story is told about one of its boys (owner, 2026-12-04).
+/// watchlist, whose boys are always in the running. [opponents] names the side
+/// each age group met in the window (see [youthWindowOpponents]); [opponent]
+/// is the fallback for an age group missing from it, [squadBar] the senior
+/// squad's rating bar (see [seniorSquadBar]). [quietBands] are the age
+/// groups whose side the manager runs and plays himself (youth teams on): he
+/// saw its matches, so no story is told about one of its boys (owner,
+/// 2026-12-04).
 YouthStandout? youthStandout({
   required String windowKey,
   required int saveSeed,
   required List<Player> youth,
   required int squadBar,
-  required String opponent,
+  String opponent = '',
+  Map<YouthLevel, String> opponents = const {},
   Set<int> excluded = const {},
   Set<int> marked = const {},
   Set<YouthLevel> quietBands = const {},
@@ -210,7 +232,9 @@ YouthStandout? youthStandout({
   ];
   final seed = varietySeed('youthstar:pick:$windowKey:$saveSeed');
   final player = candidates[seed % candidates.length];
-  final level = YouthLevel.forAge(player.age)!.label;
+  final band = YouthLevel.forAge(player.age)!;
+  final level = band.label;
+  final against = opponents[band] ?? opponent;
   final roll = varietySeed('youthstar:feat:$windowKey:${player.id}') % 100;
 
   final (feat, count) = switch (player.category) {
@@ -246,28 +270,28 @@ YouthStandout? youthStandout({
         MsgKey.newsYouthGoals2,
         MsgKey.newsYouthGoals3,
       ], v),
-      [name, level, opponent, count],
+      [name, level, against, count],
     ),
     YouthFeat.assists => MsgText(
       pickVariant(const [
         MsgKey.newsYouthAssists1,
         MsgKey.newsYouthAssists2,
       ], v),
-      [name, level, opponent, count],
+      [name, level, against, count],
     ),
     YouthFeat.cleanSheet => MsgText(
       pickVariant(const [
         MsgKey.newsYouthCleanSheet1,
         MsgKey.newsYouthCleanSheet2,
       ], v),
-      [name, level, opponent],
+      [name, level, against],
     ),
     YouthFeat.display => MsgText(
       pickVariant(const [
         MsgKey.newsYouthDisplay1,
         MsgKey.newsYouthDisplay2,
       ], v),
-      [name, level, opponent, mark],
+      [name, level, against, mark],
     ),
   };
   final readiness = readinessOf(player.overall, squadBar);
@@ -334,4 +358,97 @@ MsgKey strengthKey(Player p) {
     (PositionCategory.forward, 1) => MsgKey.newsYouthStrengthFwdTechnical,
     (PositionCategory.forward, _) => MsgKey.newsYouthStrengthFwdStamina,
   };
+}
+
+/// A side an age group may be drawn against: its nation, confederation and
+/// senior ranking (lower is stronger).
+typedef YouthRival = ({int id, Confederation confederation, int ranking});
+
+/// The age groups a youth report can be about.
+const List<YouthLevel> kYouthReportLevels = [
+  YouthLevel.u21,
+  YouthLevel.u19,
+  YouthLevel.u17,
+];
+
+/// How many of the nearest-ranked sides an age group's opponent is drawn
+/// from: wide enough for variety, narrow enough to stay plausible.
+const int _rivalPool = 10;
+
+/// Each age group's opponent in each of [windows] (oldest first), keyed by
+/// window key, then age group, as a nation id.
+///
+/// [fixed] holds the genuine youth fixtures of a window (the youth teams'
+/// competition matches, when they are on): those stand as drawn, even when
+/// they happen to meet the seniors' opponent. Every other age group gets a
+/// side of its own, drawn deterministically from the save seed and the
+/// window: mostly from [nationId]'s confederation and near its ranking,
+/// never [nationId] itself, never a side the seniors met in that window,
+/// never the side another age group meets in it, and never the same side as
+/// that age group's previous window.
+Map<String, Map<YouthLevel, int>> youthWindowOpponents({
+  required List<YouthWindow> windows,
+  required int nationId,
+  required int saveSeed,
+  required List<YouthRival> rivals,
+  Map<String, Map<YouthLevel, int>> fixed = const {},
+  List<YouthLevel> levels = kYouthReportLevels,
+}) {
+  YouthRival? own;
+  for (final r in rivals) {
+    if (r.id == nationId) own = r;
+  }
+  final ownRank = own?.ranking ?? 100;
+  final conf = own?.confederation;
+  final ordered =
+      [
+        for (final r in rivals)
+          if (r.id != nationId) r,
+      ]..sort((a, b) {
+        final byGap = (a.ranking - ownRank).abs().compareTo(
+          (b.ranking - ownRank).abs(),
+        );
+        return byGap != 0 ? byGap : a.id.compareTo(b.id);
+      });
+  final previous = <YouthLevel, int>{};
+  final out = <String, Map<YouthLevel, int>>{};
+  for (final w in windows) {
+    final genuine = fixed[w.key] ?? const <YouthLevel, int>{};
+    final taken = <int>{nationId, ...w.seniorOpponents, ...genuine.values};
+    final picks = <YouthLevel, int>{};
+    for (final level in levels) {
+      final real = genuine[level];
+      if (real != null) {
+        picks[level] = real;
+        continue;
+      }
+      bool free(YouthRival r) =>
+          !taken.contains(r.id) && r.id != previous[level];
+      final home = [
+        for (final r in ordered)
+          if (r.confederation == conf && free(r)) r,
+      ].take(_rivalPool).toList();
+      // A small confederation is topped up with the nearest-ranked sides of
+      // the rest of the world.
+      final pool = home.length >= 4
+          ? home
+          : [
+              ...home,
+              ...[
+                for (final r in ordered)
+                  if (r.confederation != conf && free(r)) r,
+              ].take(_rivalPool - home.length),
+            ];
+      if (pool.isEmpty) continue;
+      final seed = varietySeed('youthopp:${w.key}:${level.name}:$saveSeed');
+      final pick = pool[seed % pool.length].id;
+      picks[level] = pick;
+      taken.add(pick);
+    }
+    for (final e in picks.entries) {
+      previous[e.key] = e.value;
+    }
+    out[w.key] = picks;
+  }
+  return out;
 }

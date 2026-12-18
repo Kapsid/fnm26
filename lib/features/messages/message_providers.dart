@@ -1409,13 +1409,62 @@ class MessageService {
           if (setup.managerPlays) quietBands.add(band);
         }
       }
+      // Each age group's own opponent for the window: its genuine youth
+      // fixture when the youth teams played one, else a side drawn for it
+      // alone — never the seniors' opponent (tester report, 2026-12). The
+      // whole history is walked so "not last window's side again" holds.
+      final history = recentYouthWindows(
+        fixtures: fixtures,
+        nationId: career.nationId,
+        today: career.inGameDate,
+        lookbackDays: 36500,
+      );
+      final genuine = <String, Map<YouthLevel, int>>{};
+      if (_ref.read(youthTeamsEnabledProvider)) {
+        final youthRepo = _ref.read(youthCompetitionRepositoryProvider);
+        for (final (level, band) in const [
+          (TeamLevel.u21, YouthLevel.u21),
+          (TeamLevel.u19, YouthLevel.u19),
+        ]) {
+          final team = TeamId.of(career.nationId, level);
+          final played = [
+            for (final f in await youthRepo.fixturesForTeam(careerId, team))
+              if (f.played) f,
+          ];
+          for (final w in history) {
+            final from = w.start.subtract(const Duration(days: 7));
+            final to = w.end.add(const Duration(days: 7));
+            for (final f in played) {
+              if (f.date.isBefore(from) || f.date.isAfter(to)) continue;
+              (genuine[w.key] ??= {})[band] = TeamId.nationOf(
+                f.home == team ? f.away : f.home,
+              );
+            }
+          }
+        }
+      }
+      final youthOpponents = youthWindowOpponents(
+        windows: history,
+        nationId: career.nationId,
+        saveSeed: career.rngSeed,
+        rivals: [
+          for (final n in nations.values)
+            (id: n.id, confederation: n.confederation, ranking: n.ranking),
+        ],
+        fixed: genuine,
+      );
       for (final w in dueWindows) {
         final story = youthStandout(
           windowKey: w.key,
           saveSeed: career.rngSeed,
           youth: youth,
           squadBar: seniorSquadBar(seniors),
-          opponent: nameOf(w.opponentId),
+          opponents: {
+            for (final e
+                in (youthOpponents[w.key] ?? const <YouthLevel, int>{}).entries)
+              e.key: nameOf(e.value),
+          },
+          opponent: l.msgANation,
           excluded: {...senior, ...featured},
           marked: {for (final m in marks) m.playerId},
           quietBands: quietBands,
