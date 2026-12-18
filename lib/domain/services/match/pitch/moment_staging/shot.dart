@@ -2163,7 +2163,7 @@ class _OpenShotPlan extends _Plan {
       final still = t - _stillSince;
       final waited =
           (m.outcome.inNet || car == null) &&
-          still >= _standLimit + (shot.ownGoalSet(now) ? 0 : 0.15);
+          still >= _standLimit + _ownGoalBeat(now);
       if ((t >= earliest && near && shot.ownGoalSet(now)) ||
           waited ||
           t >= deadline ||
@@ -2732,6 +2732,18 @@ class _OpenShotPlan extends _Plan {
       _Route.cutBack => at(98.2, _flank * 16.5),
       _Route.direct || _Route.carry => zone,
     };
+  }
+
+  /// The beat more a goal stood over waits for its own goal's man: the
+  /// time he needs to get into its way (a 0.15 s beat, the most 2 s). Struck
+  /// at the plain beat with him 12 m off, it went in off the keeper.
+  double _ownGoalBeat(ScriptState now) {
+    if (shot.ownGoalSet(now)) return 0;
+    final og = shot.ownGoalBy;
+    final spot = shot.ownGoalSpot(now);
+    final op = og == null ? null : now.players[og];
+    if (op == null || spot == null) return 0.15;
+    return math.min(2.0, 0.15 + op.distanceTo(spot) / 8);
   }
 
   /// [extra] with an own goal's man put where the shot will come off him

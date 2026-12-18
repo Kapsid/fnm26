@@ -116,6 +116,20 @@ void main() {
               p.t1 < before - 1e-6) {
             break;
           }
+          // A man on the ball in play, well inside the lines, for a while
+          // before the cut: the ball was back in play after anything that
+          // went out before it (a header wide, the keeper's goal kick
+          // collected, then the cut to the corner). A second cut there
+          // used to hide it; a blocked corner is no longer cut to twice.
+          if (p is CarryPhase && p.t1 <= cut + 1e-6 && p.t1 - p.t0 >= 0.5) {
+            final at = s.ballAt(p.t0).$1;
+            if (at.x > 1 &&
+                at.x < PitchDims.length - 1 &&
+                at.y > 1 &&
+                at.y < PitchDims.width - 1) {
+              break;
+            }
+          }
           if (p is! FlightPhase || p.resting) continue;
           if (p.t1 <= cut + 1e-6 &&
               (!_onPitch(p.from) ||
