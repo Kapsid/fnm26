@@ -22815,6 +22815,11 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation ने पिछले नेशंस कप में लीग B का अपना ग्रुप जीता: सीधे प्रवेश, कोई क्वालीफ़ाइंग मैच नहीं।';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation आख़िरी स्थानों में से एक के लिए यह क्वालीफ़ाइंग दौर खेलता है।';
   }
@@ -22928,6 +22933,11 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'स्थान यह तालिका तय करती है: लीग, ग्रुप में स्थान, अंक. कोई अतिरिक्त मैच नहीं';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'लीग B के ग्रुप विजेता ($count): सीधे $cup $year में';
+  }
 
   @override
   String get ncNaRouteHosts => 'मेज़बान: सीधे प्रवेश';

@@ -22894,6 +22894,11 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation menjuarai kumpulannya di Liga B pada Piala Negara-Negara terakhir: terus layak, tiada perlawanan kelayakan.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation bermain dalam pusingan kelayakan ini untuk salah satu tempat terakhir.';
   }
@@ -23007,6 +23012,11 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'Tempat ditentukan oleh jadual ini: liga, kedudukan kumpulan, mata. Tiada perlawanan tambahan';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'Juara kumpulan Liga B ($count): terus ke $cup $year';
+  }
 
   @override
   String get ncNaRouteHosts => 'Tuan rumah: layak secara automatik';

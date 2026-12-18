@@ -22959,6 +22959,11 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return 'Nanalo ang $nation sa grupo nito sa League B sa huling Nations Cup: diretso, walang qualifying na laban.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return 'Nilalaro ng $nation ang qualifying round na ito para sa isa sa huling mga puwesto.';
   }
@@ -23072,6 +23077,11 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'Puwestong pinagpapasyahan ng talaang ito: liga, puwesto sa grupo, puntos. Walang dagdag na laro';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'Mga nanalo sa grupo ng League B ($count): diretso sa $cup $year';
+  }
 
   @override
   String get ncNaRouteHosts => 'Mga host: pasok na agad';

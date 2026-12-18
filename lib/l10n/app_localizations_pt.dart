@@ -23040,6 +23040,11 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation venceu o seu grupo da Liga B na última Taça das Nações: entra diretamente, nenhum jogo de qualificação para jogar.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation joga esta ronda de qualificação por um dos últimos lugares.';
   }
@@ -23153,6 +23158,11 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'Vagas decididas por esta tabela: liga, posição no grupo, pontos. Sem jogos extra';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'Os vencedores de grupo da Liga B ($count): direto para a $cup $year';
+  }
 
   @override
   String get ncNaRouteHosts => 'Anfitriões: qualificados por direito';

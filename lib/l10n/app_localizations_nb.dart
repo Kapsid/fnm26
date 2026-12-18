@@ -22906,6 +22906,11 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation vant sin gruppe i Liga B i forrige Nations Cup: direkte med, ingen kvalifiseringskamp.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation spiller denne kvalifiseringsrunden om en av de siste plassene.';
   }
@@ -23019,6 +23024,11 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'Plasser avgjort av denne tabellen: liga, gruppeplassering, poeng. Ingen ekstra kamper';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'Gruppevinnerne i Liga B ($count): direkte til $cup $year';
+  }
 
   @override
   String get ncNaRouteHosts => 'Vertsland: med automatisk';

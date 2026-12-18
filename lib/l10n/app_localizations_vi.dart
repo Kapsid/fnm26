@@ -22762,6 +22762,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation đứng đầu bảng League B ở Cúp các Quốc gia gần nhất: vào thẳng, không có trận vòng loại nào.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation đá vòng loại này để giành một trong những suất cuối.';
   }
@@ -22875,6 +22880,11 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'Suất được quyết định bởi bảng này: hạng đấu, thứ hạng trong bảng, điểm. Không đá thêm trận nào';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'Các đội nhất bảng Hạng B ($count): vào thẳng $cup $year';
+  }
 
   @override
   String get ncNaRouteHosts => 'Chủ nhà: mặc nhiên có suất';

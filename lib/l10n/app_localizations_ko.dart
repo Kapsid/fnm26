@@ -22181,6 +22181,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation은(는) 지난 네이션스컵 리그 B 조 1위: 예선 없이 직행.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation은(는) 남은 티켓 중 하나를 두고 이 예선 라운드를 치릅니다.';
   }
@@ -22292,6 +22297,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ncNaRouteTable => '이 순위표로 출전권 결정: 리그, 조 순위, 승점. 추가 경기 없음';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return '리그 B 각 조 1위($count팀): $cup $year 직행';
+  }
 
   @override
   String get ncNaRouteHosts => '개최국: 자동 출전';

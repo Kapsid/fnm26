@@ -22826,6 +22826,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation, son Uluslar Kupası\'nda B Ligi grubunu birinci bitirdi: doğrudan turnuvada, oynanacak eleme maçı yok.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation son yerlerden biri için bu eleme turunu oynuyor.';
   }
@@ -22939,6 +22944,11 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'Yerleri bu tablo belirler: lig, grup sırası, puan. Ek maç yok';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'Lig B\'deki grup birincileri ($count): doğrudan $cup $year turnuvasına';
+  }
 
   @override
   String get ncNaRouteHosts => 'Ev sahipleri: doğrudan';

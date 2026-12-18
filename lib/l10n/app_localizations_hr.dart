@@ -23269,6 +23269,11 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation je osvojio svoju skupinu Lige B na prošlom Kupu nacija: izravno, bez kvalifikacijske utakmice.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation igra ovo kvalifikacijsko kolo za jedno od posljednjih mjesta.';
   }
@@ -23382,6 +23387,11 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'Mjesta određuje ova tablica: liga, plasman u skupini, bodovi. Bez dodatnih utakmica';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'Pobjednici skupina Lige B ($count): izravno na $cup $year';
+  }
 
   @override
   String get ncNaRouteHosts => 'Domaćini: izravno';

@@ -23118,6 +23118,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation a remporté son groupe de Ligue B lors de la dernière Coupe des nations : qualifié d\'office, sans match de qualification.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation joue ce tour de qualification pour l\'une des dernières places.';
   }
@@ -23231,6 +23236,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'Places décidées par ce classement : ligue, rang dans le groupe, points. Aucun match en plus';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'Les vainqueurs de groupe de la Ligue B ($count) : directement à la $cup $year';
+  }
 
   @override
   String get ncNaRouteHosts => 'Pays hôtes : qualifiés d’office';

@@ -6,6 +6,7 @@ import 'dart:math';
 
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/competition/nations_cup.dart';
 
 /// The biennial continental championships (release 1.2.x): North America's
 /// and Africa's are played twice a four-year cycle, as the real ones are.
@@ -18,8 +19,9 @@ import 'package:fnm/domain/repositories/competition_repository.dart';
 ///   (18/21 June W-1). No North America Cup in June W-2 any more.
 ///   - Edition 0's field, read off the previous Nations Cup as the real
 ///     regional competition does: the top two of each League A group of
-///     the last Nations Cup (its eight quarter-finalists) and the hosts,
-///     straight in; every other place from a qualifying round the rest of
+///     the last Nations Cup (its eight quarter-finalists), its League B
+///     group winners (an edition of the three-league ladder, from 1.2.2:
+///     [naLeagueBWinners]) and the hosts, straight in; every other place from a qualifying round the rest of
 ///     the region plays (the next [naQualifyingGroups] fours of the ladder,
 ///     home and away, September W-4 to March W-3), the group winners and
 ///     the best runners-up through ([naBerths]); the smallest sides below
@@ -33,8 +35,9 @@ import 'package:fnm/domain/repositories/competition_repository.dart';
 ///     (the hosts and the best of League A up to [naDirect], a preliminary
 ///     round of the next sixteen for the last [naPrelimBerths]).
 ///   - Edition 1's field (a lighter qualifying: World Championship
-///     qualifying fills March to November W-1): the hosts, then the Nations
-///     Cup's league phase of the autumn W-2 read as a table, league by
+///     qualifying fills March to November W-1): the hosts and the League B
+///     group winners (three-league ladder), then the Nations Cup's league
+///     phase of the autumn W-2 read as a table, league by
 ///     league, group finish, points; no extra matches. Drawn once that
 ///     league phase is played out (by 1 December W-2 at the latest).
 /// * **Africa** keeps its January rhythm: edition 0 in January W-2, as
@@ -225,6 +228,99 @@ abstract final class ContinentalBiennial {
     for (final g in leagueA) ...g.take(naThroughPerGroup),
   ];
 
+  /// The group winners of League B of a North American Nations Cup whose
+  /// league [groups] (each its name and its sides in table order) are
+  /// given: straight into the region's championship, on top of League A's
+  /// own places (1.2.2, tester idea, as the real region does it). Only an
+  /// edition of the three-league ladder (one with a League C, see
+  /// [NationsCup.leagueSizes]) sends them: an edition drawn on the older
+  /// two-league ladder keeps the rule it was drawn under, and its League B
+  /// winners nothing. Groups in name order.
+  static List<int> naLeagueBWinners(
+    Iterable<({String name, List<int> order})> groups,
+  ) {
+    final list = [
+      for (final g in groups)
+        if (g.name.isNotEmpty && g.order.isNotEmpty) g,
+    ];
+    if (!list.any((g) => NationsCup.tierOfGroupName(g.name) >= 2)) {
+      return const [];
+    }
+    final b = [
+      for (final g in list)
+        if (NationsCup.tierOfGroupName(g.name) == 1) g,
+    ]..sort((x, y) => x.name.compareTo(y.name));
+    return [for (final g in b) g.order.first];
+  }
+
+  /// The marker prefix of the previous Nations Cup's League B group winners
+  /// as North America's edition 0 reads them (see [naPrevBKind]).
+  static const String naPrevBPrefix = 'naPrevB';
+
+  /// The `draws_watched` kind storing one League B group winner of the
+  /// previous Nations Cup for [cycle], [group] its group (0 first). None is
+  /// stored for an edition of the older two-league ladder.
+  static String naPrevBKind(int cycle, int group, int nationId) =>
+      '$naPrevBPrefix:$cycle:$group:$nationId';
+
+  /// What every [naPrevBKind] of [cycle] starts with.
+  static String naPrevBCyclePrefix(int cycle) => '$naPrevBPrefix:$cycle:';
+
+  /// The League B group winners stored for [cycle] in [kinds], by group.
+  static List<int> naPrevBDecode(int cycle, Iterable<String> kinds) {
+    final prefix = naPrevBCyclePrefix(cycle);
+    final rows = <(int, int)>[];
+    for (final k in kinds) {
+      if (!k.startsWith(prefix)) continue;
+      final parts = k.substring(prefix.length).split(':');
+      if (parts.length != 2) continue;
+      final g = int.tryParse(parts[0]);
+      final id = int.tryParse(parts[1]);
+      if (g == null || id == null) continue;
+      rows.add((g, id));
+    }
+    rows.sort((a, b) => a.$1.compareTo(b.$1));
+    return [for (final r in rows) r.$2];
+  }
+
+  /// North America's edition 0 straight-in sides: the [hosts], the
+  /// quarter-finalists of the previous Nations Cup's [leagueA], then its
+  /// League B group winners [leagueBWinners], each once. [naBerths] of the
+  /// finals' size are left for the qualifying round.
+  static List<int> naFirstDirect({
+    required Iterable<int> hosts,
+    required List<List<int>> leagueA,
+    List<int> leagueBWinners = const [],
+  }) {
+    final out = <int>[];
+    for (final id in [
+      ...hosts,
+      ...naQuarterFinalists(leagueA),
+      ...leagueBWinners,
+    ]) {
+      if (!out.contains(id)) out.add(id);
+    }
+    return out;
+  }
+
+  /// North America's edition 1 field of [size]: the [hosts], the League B
+  /// group winners of the Nations Cup's league phase ([leagueBWinners],
+  /// straight in), then the rest off the league-phase table [order]
+  /// ([naLeagueTable]), League A first.
+  static List<int> naSecondField({
+    required Iterable<int> hosts,
+    required List<int> leagueBWinners,
+    required List<int> order,
+    required int size,
+  }) {
+    final out = <int>[];
+    for (final id in [...hosts, ...leagueBWinners, ...order]) {
+      if (out.length >= size) break;
+      if (!out.contains(id)) out.add(id);
+    }
+    return out;
+  }
+
   /// The season of [naPreStartTies], as shown.
   static const String naPreStartSeason = '2024\u201325';
 
@@ -341,6 +437,10 @@ enum NaEntry {
   /// (the pre-start edition's in cycle 0); in a save drawn before that
   /// rule, its League A place.
   direct,
+
+  /// Straight in as a League B group winner of the previous Nations Cup
+  /// (the three-league ladder, 1.2.2).
+  leagueBWinner,
 
   /// In the qualifying round (the older preliminary round), for one of the
   /// last places.

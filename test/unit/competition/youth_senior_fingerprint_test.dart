@@ -127,7 +127,13 @@ import '../../helpers/test_database.dart';
 /// the worst go down and the next ones, not its thirds, meet the runners-up
 /// of the league below. Other ties, and every result after them, move.
 /// Before it, both were 104890_1ffa14a155e09345.
-const String kSeniorCycleFingerprint = '104887_564d266db33a970';
+///
+/// Both re-pinned again on 2026-12-18 for North America's three-league
+/// Nations Cup (1.2.2, tester idea, `NationsCup.leagueSizes`): its 35 are
+/// laddered 16, 12 and 7 instead of 16 and 19, so its League B and C groups,
+/// the boundary moves and play-offs, and every result after them, move.
+/// Before it, both were 104887_564d266db33a970.
+const String kSeniorCycleFingerprint = '104776_248228185ceb44cc';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -143,7 +149,7 @@ const String kSeniorCycleFingerprint = '104887_564d266db33a970';
 /// man and below, who start no senior match and sit on no senior bench
 /// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '104887_564d266db33a970';
+    '104776_248228185ceb44cc';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each

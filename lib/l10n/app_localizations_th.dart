@@ -22547,6 +22547,11 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation ได้แชมป์กลุ่มในลีก B ของเนชันส์คัพครั้งล่าสุด: เข้ารอบโดยตรง ไม่ต้องเล่นรอบคัดเลือก';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation เล่นรอบคัดเลือกนี้เพื่อแย่งหนึ่งในโควตาสุดท้าย';
   }
@@ -22660,6 +22665,11 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'ตารางนี้ตัดสินโควตา: ลีก อันดับในกลุ่ม คะแนน ไม่มีนัดเพิ่ม';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'แชมป์กลุ่มของลีก B ($count ทีม): เข้าสู่ $cup $year โดยตรง';
+  }
 
   @override
   String get ncNaRouteHosts => 'เจ้าภาพ: ได้สิทธิ์โดยตรง';

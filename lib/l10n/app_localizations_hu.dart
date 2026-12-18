@@ -22861,6 +22861,11 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation megnyerte a csoportját a B ligában a legutóbbi Nemzetek Kupáján: egyenesen bejut, selejtező nélkül.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation ezt a selejtezőkört játssza az egyik utolsó helyért.';
   }
@@ -22974,6 +22979,11 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'A helyeket ez a tabella dönti el: liga, csoporthelyezés, pontok. Nincs külön mérkőzés';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'A B liga csoportgyőztesei ($count): egyenesen a $cup $year tornára';
+  }
 
   @override
   String get ncNaRouteHosts => 'Rendezők: automatikusan';

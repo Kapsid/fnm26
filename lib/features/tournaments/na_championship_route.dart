@@ -27,11 +27,16 @@ import 'package:fnm/l10n/app_localizations.dart';
 /// * [edition] 0: the next cycle's first (W+1): the top two of each League A
 ///   group (the quarter-finalists) straight in ([field]), the rest of the
 ///   region in qualifying groups by ranking.
+///
+/// Either way, on the three-league ladder (1.2.2) every League B group
+/// winner goes straight in too: [leagueB] holds them as things stand (also
+/// in [field]); empty on an edition of the older two-league ladder.
 typedef NaChampionshipRoute = ({
   int edition,
   int year,
   Set<int> field,
   Set<int> hosts,
+  Set<int> leagueB,
 });
 
 /// The route of the North American Nations Cup whose league [groups] are
@@ -48,6 +53,7 @@ Future<NaChampionshipRoute> naChampionshipRoute(
 }) async {
   const na = Confederation.northAmerica;
   final cont = ContinentalCups.byConfederation[na]!;
+  final leagueB = naLeagueBLeaders(groups);
   final secondYear = ContinentalBiennial.finalsYear(
     na,
     wcYear,
@@ -71,25 +77,37 @@ Future<NaChampionshipRoute> naChampionshipRoute(
       nations: nations.values.toList(),
     );
     final order = naFieldOrder(groups, (id) => nations[id]?.ranking ?? 999);
-    final field = [
-      ...hosts,
-      for (final id in order)
-        if (!hosts.contains(id)) id,
-    ].take(cont.size).toSet();
+    final field = ContinentalBiennial.naSecondField(
+      hosts: hosts,
+      leagueBWinners: leagueB,
+      order: order,
+      size: cont.size,
+    ).toSet();
     return (
       edition: 1,
       year: secondYear,
       field: field,
       hosts: hosts.toSet(),
+      leagueB: leagueB.toSet(),
     );
   }
   return (
     edition: 0,
     year: ContinentalBiennial.finalsYear(na, wcYear + 4, 0, biennial: true),
-    field: naLeagueATopTwo(groups),
+    field: {...naLeagueATopTwo(groups), ...leagueB},
     hosts: const <int>{},
+    leagueB: leagueB.toSet(),
   );
 }
+
+/// The League B group winners of [groups] as things stand, straight into
+/// the championship on the three-league ladder (see
+/// [ContinentalBiennial.naLeagueBWinners]); empty on the older ladder.
+List<int> naLeagueBLeaders(List<FinalsGroupTable> groups) =>
+    ContinentalBiennial.naLeagueBWinners([
+      for (final g in groups)
+        (name: g.name, order: [for (final s in g.standings) s.nationId]),
+    ]);
 
 /// [groups] read as North America's edition 1 reads them: league, group
 /// finish, points, goal difference, then [rankOf].
@@ -153,14 +171,24 @@ class NaChampionshipLegend extends StatelessWidget {
         for (final s in g.standings) ?naRouteMark(route, s.nationId),
     };
     Color? ifPainted(Color c) => painted.contains(c) ? c : null;
+    // League B's winners: as many as League B has groups, read off the
+    // format the edition was drawn in.
+    final leagueB = route.leagueB.isEmpty
+        ? null
+        : (
+            ifPainted(AppColors.positive),
+            l.ncNaRouteLeagueBWinners(route.leagueB.length, cup, route.year),
+          );
     final lines = <(Color?, String)>[
       if (route.edition == 1) ...[
         if (route.hosts.isNotEmpty)
           (ifPainted(AppColors.hostPlace), l.ncNaRouteHosts),
+        ?leagueB,
         (ifPainted(AppColors.positive), l.ncNaRouteInNow(cup, route.year)),
         (null, l.ncNaRouteTable),
       ] else ...[
         (ifPainted(AppColors.positive), l.ncNaRouteTopTwo(cup, route.year)),
+        ?leagueB,
         (null, l.ncNaRouteOthers),
       ],
     ];

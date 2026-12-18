@@ -23042,6 +23042,11 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return 'Η $nation κέρδισε τον όμιλό της στη Λίγκα B στο τελευταίο Κύπελλο Εθνών: περνά απευθείας, χωρίς προκριματικό αγώνα.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation παίζει αυτόν τον προκριματικό γύρο για μία από τις τελευταίες θέσεις.';
   }
@@ -23155,6 +23160,11 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'Θέσεις βάσει αυτού του πίνακα: λίγκα, θέση στον όμιλο, βαθμοί. Χωρίς επιπλέον αγώνες';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'Οι νικητές των ομίλων της Λίγκας Β ($count): απευθείας στο $cup $year';
+  }
 
   @override
   String get ncNaRouteHosts => 'Διοργανωτές: δικαιωματικά';

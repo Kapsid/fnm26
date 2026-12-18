@@ -255,6 +255,7 @@ List<Widget> _continentalTabViews(
         data.naSeededAtStart
             ? l.tourContQualNaYouDirectStart(me)
             : l.tourContQualNaYouDirect(me),
+      NaEntry.leagueBWinner => l.tourContQualNaYouLeagueB(me),
       NaEntry.prelim when prevA != null => l.tourContQualNaYouQual(me),
       NaEntry.prelim => l.tourContQualNaYouPrelim(me),
       NaEntry.none => l.tourContQualNaYouOut(me, data.naLeagueYear),

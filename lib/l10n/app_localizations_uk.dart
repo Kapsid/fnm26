@@ -23264,6 +23264,11 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation в останньому Кубку націй виграла свою групу Ліги B: потрапляє напряму, без відбіркових матчів.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation грає в цьому відбірковому раунді за одне з останніх місць.';
   }
@@ -23377,6 +23382,11 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'Місця визначає ця таблиця: ліга, місце в групі, очки. Без додаткових матчів';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'Переможці груп Ліги B ($count): одразу на $cup $year';
+  }
 
   @override
   String get ncNaRouteHosts => 'Господарі: за правом';
