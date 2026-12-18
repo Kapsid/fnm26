@@ -35415,6 +35415,16 @@
       }
     }
   },
+  "tourContQualNaYouLeagueB": "{nation} won its League B group at the last Nations Cup: straight in, no qualifying match to play.",
+  "@tourContQualNaYouLeagueB": {
+    "description": "North American championship qualifying screen: the manager's nation ({nation}) won its League B group at the last Nations Cup (the three-league ladder) and goes straight in.",
+    "placeholders": {
+      "nation": {
+        "type": "String",
+        "example": "Trinidad and Tobago"
+      }
+    }
+  },
   "tourContQualNaYouQual": "{nation} plays this qualifying round for one of the last places.",
   "@tourContQualNaYouQual": {
     "description": "Continental championship detail, qualifying tab (North America, first edition): the manager's nation plays the qualifying round for one of the last places.",
@@ -35623,6 +35633,24 @@
   "ncNaRouteTable": "Places decided by this table: league, group finish, points. No extra matches",
   "@ncNaRouteTable": {
     "description": "North American Nations Cup legend, unmarked: the second North American championship's places are read off this league phase table (league, group finish, points), with no extra matches."
+  },
+  "ncNaRouteLeagueBWinners": "League B group winners ({count}): straight into the {cup} {year}",
+  "@ncNaRouteLeagueBWinners": {
+    "description": "North American Nations Cup legend (green stripe at the row's end): on the three-league ladder, each League B group winner ({count} of them, one per League B group) also goes straight into the North American championship ({cup} {year}).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      },
+      "cup": {
+        "type": "String",
+        "example": "North America Cup"
+      },
+      "year": {
+        "type": "int",
+        "example": "2027"
+      }
+    }
   },
   "ncNaRouteHosts": "Hosts: in by right",
   "@ncNaRouteHosts": {

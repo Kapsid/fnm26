@@ -35044,6 +35044,12 @@ abstract class AppLocalizations {
   /// **'{nation} finished in the top two of its League A group at the last Nations Cup: straight in, no qualifying match to play.'**
   String tourContQualNaYouQf(String nation);
 
+  /// North American championship qualifying screen: the manager's nation ({nation}) won its League B group at the last Nations Cup (the three-league ladder) and goes straight in.
+  ///
+  /// In en, this message translates to:
+  /// **'{nation} won its League B group at the last Nations Cup: straight in, no qualifying match to play.'**
+  String tourContQualNaYouLeagueB(String nation);
+
   /// Continental championship detail, qualifying tab (North America, first edition): the manager's nation plays the qualifying round for one of the last places.
   ///
   /// In en, this message translates to:
@@ -35199,6 +35205,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Places decided by this table: league, group finish, points. No extra matches'**
   String get ncNaRouteTable;
+
+  /// North American Nations Cup legend (green stripe at the row's end): on the three-league ladder, each League B group winner ({count} of them, one per League B group) also goes straight into the North American championship ({cup} {year}).
+  ///
+  /// In en, this message translates to:
+  /// **'League B group winners ({count}): straight into the {cup} {year}'**
+  String ncNaRouteLeagueBWinners(int count, String cup, int year);
 
   /// North American Nations Cup legend (blue stripe at the row's end): the championship's hosts are in by right.
   ///

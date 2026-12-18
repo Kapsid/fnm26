@@ -22951,6 +22951,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation won its League B group at the last Nations Cup: straight in, no qualifying match to play.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation plays this qualifying round for one of the last places.';
   }
@@ -23064,6 +23069,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'Places decided by this table: league, group finish, points. No extra matches';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'League B group winners ($count): straight into the $cup $year';
+  }
 
   @override
   String get ncNaRouteHosts => 'Hosts: in by right';

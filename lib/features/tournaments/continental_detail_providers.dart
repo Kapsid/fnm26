@@ -1198,10 +1198,15 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
         ? 0
         : ContinentalBiennial.naBerths(
             ContinentalCups.byConfederation[Confederation.northAmerica]!.size,
-            {
-              ...allHosts,
-              ...ContinentalBiennial.naQuarterFinalists(naPrevLeagueA),
-            }.length,
+            ContinentalBiennial.naFirstDirect(
+              hosts: allHosts,
+              leagueA: naPrevLeagueA,
+              leagueBWinners: await CareerService.naPreviousLeagueBWinners(
+                comp,
+                key.careerId,
+                career.cyclePointer,
+              ),
+            ).length,
           ),
     naLeagueYear: Calendar2.nationsCupLeagueYear(
       CareerService.worldCupYear(career.cyclePointer),
@@ -1342,10 +1347,15 @@ continentalQualifyingShape(
     final prevA = await CareerService.naPreviousLeagueA(comp, careerId, cycle);
     held = prevA == null
         ? ContinentalBiennial.naDirect
-        : {
-            ...hostIds,
-            ...ContinentalBiennial.naQuarterFinalists(prevA),
-          }.length;
+        : ContinentalBiennial.naFirstDirect(
+            hosts: hostIds,
+            leagueA: prevA,
+            leagueBWinners: await CareerService.naPreviousLeagueBWinners(
+              comp,
+              careerId,
+              cycle,
+            ),
+          ).length;
   }
   return (
     hosts: held,

@@ -22119,6 +22119,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nationは前回のネーションズカップでリーグBのグループ首位：予選なしで直接出場。';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nationは残りの枠のひとつをかけてこの予選ラウンドを戦います。';
   }
@@ -22229,6 +22234,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ncNaRouteTable => 'この表で出場枠を決定：リーグ、グループ順位、勝ち点。追加の試合なし';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'リーグBの各グループ首位（$countチーム）：$cup $yearへ直接出場';
+  }
 
   @override
   String get ncNaRouteHosts => '開催国：自動出場';

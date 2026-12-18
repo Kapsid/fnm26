@@ -113,6 +113,7 @@ void main() {
         year: 2027,
         field: naLeagueATopTwo(d.groups),
         hosts: const <int>{},
+        leagueB: const <int>{},
       ),
     );
     await open(tester, data);
@@ -141,6 +142,7 @@ void main() {
         year: 2029,
         field: {host, ...order.where((id) => id != host).take(5)},
         hosts: {host},
+        leagueB: const <int>{},
       );
     });
     await open(tester, data);
@@ -154,6 +156,56 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('three leagues: League B group winners straight in too, '
+      'their number off the format', (tester) async {
+    late Set<int> leagueB;
+    final data = naCup((d) {
+      // League B's leaders as the tables stand (any three sides will do for
+      // the legend: it counts them).
+      leagueB = {
+        for (final g in d.groups.take(3)) g.standings.first.nationId,
+      };
+      return (
+        edition: 0,
+        year: 2027,
+        field: {...naLeagueATopTwo(d.groups), ...leagueB},
+        hosts: const <int>{},
+        leagueB: leagueB,
+      );
+    });
+    await open(tester, data);
+    await scrollToLegend(tester);
+    final cup = continentalCupLabel(enL, na);
+    expect(find.text(enL.ncNaRouteTopTwo(cup, 2027)), findsOneWidget);
+    expect(
+      find.text(enL.ncNaRouteLeagueBWinners(3, cup, 2027)),
+      findsOneWidget,
+    );
+    expect(
+      enL.ncNaRouteLeagueBWinners(3, cup, 2027),
+      'League B group winners (3): straight into the $cup 2027',
+    );
+    expect(find.text(enL.ncNaRouteOthers), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  test('League B leaders count only on the three-league ladder', () {
+    GroupStanding s(int id) => GroupStanding(id)..played = 2;
+    final two = [
+      (name: 'A1', standings: [s(1), s(2)]),
+      (name: 'B1', standings: [s(5), s(6)]),
+    ];
+    expect(naLeagueBLeaders(two), isEmpty);
+    expect(
+      naLeagueBLeaders([
+        ...two,
+        (name: 'B2', standings: [s(7), s(8)]),
+        (name: 'C1', standings: [s(9), s(10)]),
+      ]),
+      [5, 7],
+    );
+  });
+
   testWidgets('on a tablet too', (tester) async {
     final data = naCup(
       (d) => (
@@ -161,6 +213,7 @@ void main() {
         year: 2027,
         field: naLeagueATopTwo(d.groups),
         hosts: const <int>{},
+        leagueB: const <int>{},
       ),
     );
     await open(

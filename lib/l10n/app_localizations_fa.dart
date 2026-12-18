@@ -22897,6 +22897,11 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation در آخرین جام ملت‌ها صدرنشین گروهش در لیگ B شد: مستقیم صعود می‌کند، بدون بازی مقدماتی.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation این دور مقدماتی را برای یکی از آخرین سهمیه‌ها بازی می‌کند.';
   }
@@ -23010,6 +23015,11 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'جایگاه‌ها را این جدول تعیین می‌کند: لیگ، رتبه در گروه، امتیاز. بدون بازی اضافه';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'صدرنشینان گروه‌های لیگ B ($count): مستقیم به $cup $year';
+  }
 
   @override
   String get ncNaRouteHosts => 'میزبانان: به‌طور خودکار';

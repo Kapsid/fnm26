@@ -23306,6 +23306,11 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation vyhrál svou skupinu Ligy B v minulém Poháru národů: postupuje přímo, bez kvalifikačního zápasu.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation hraje toto kvalifikační kolo o jedno z posledních míst.';
   }
@@ -23419,6 +23424,11 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'Místa rozhoduje tato tabulka: liga, pořadí ve skupině, body. Žádné zápasy navíc';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'Vítězové skupin Ligy B ($count): přímo na $cup $year';
+  }
 
   @override
   String get ncNaRouteHosts => 'Pořadatelé: automaticky';

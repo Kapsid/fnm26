@@ -23000,6 +23000,11 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation voitti viimeisimmässä Kansojen cupissa B-liigan lohkonsa: suoraan mukana, ei karsintaotteluita.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation pelaa tämän karsintakierroksen yhdestä viimeisistä paikoista.';
   }
@@ -23113,6 +23118,11 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'Paikat ratkaisee tämä taulukko: liiga, lohkosijoitus, pisteet. Ei ylimääräisiä otteluita';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'Liiga B:n lohkovoittajat ($count): suoraan $cup $year -turnaukseen';
+  }
 
   @override
   String get ncNaRouteHosts => 'Isännät: mukana automaattisesti';

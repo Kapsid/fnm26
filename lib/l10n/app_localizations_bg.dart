@@ -22998,6 +22998,11 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation спечели групата си в Лига B на последната Купа на нациите: влиза директно, без квалификационен мач.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation играе този квалификационен кръг за едно от последните места.';
   }
@@ -23111,6 +23116,11 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'Местата се решават от тази таблица: лига, място в групата, точки. Без допълнителни мачове';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'Победителите в групите на Лига B ($count): директно на $cup $year';
+  }
 
   @override
   String get ncNaRouteHosts => 'Домакини: по право';

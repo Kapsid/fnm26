@@ -22107,6 +22107,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation在上届国家杯B级联赛小组排名第一：直接晋级，无需参加预选赛。';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation参加这轮资格赛，争夺最后的名额之一。';
   }
@@ -22216,6 +22221,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ncNaRouteTable => '名额由此积分表决定：联赛级别、小组名次、积分。不加赛';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'B级联赛各小组第一（$count队）：直接进入$cup $year';
+  }
 
   @override
   String get ncNaRouteHosts => '东道主：自动获得资格';

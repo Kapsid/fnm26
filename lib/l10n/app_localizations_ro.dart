@@ -23366,6 +23366,11 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return '$nation și-a câștigat grupa din Liga B la ultima Cupă a Națiunilor: calificare directă, fără meci de calificare.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation joacă această rundă de calificare pentru unul dintre ultimele locuri.';
   }
@@ -23479,6 +23484,11 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'Locuri decise de acest clasament: ligă, locul în grupă, puncte. Fără meciuri în plus';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'Câștigătoarele grupelor Ligii B ($count): direct la $cup $year';
+  }
 
   @override
   String get ncNaRouteHosts => 'Gazde: calificate de drept';

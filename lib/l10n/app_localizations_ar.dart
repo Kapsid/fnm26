@@ -23255,6 +23255,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String tourContQualNaYouLeagueB(String nation) {
+    return 'تصدّر $nation مجموعته في الدوري B في كأس الأمم الأخيرة: متأهل مباشرة، دون مباريات تأهيلية.';
+  }
+
+  @override
   String tourContQualNaYouQual(String nation) {
     return '$nation يلعب هذا الدور التأهيلي على أحد آخر المقاعد.';
   }
@@ -23368,6 +23373,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get ncNaRouteTable =>
       'المراكز يحددها هذا الجدول: الدوري، الترتيب في المجموعة، النقاط. بلا مباريات إضافية';
+
+  @override
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) {
+    return 'متصدرو مجموعات الدوري ب ($count): مباشرة إلى $cup $year';
+  }
 
   @override
   String get ncNaRouteHosts => 'المستضيفون: بحكم الاستضافة';
