@@ -42,6 +42,7 @@ import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/real_first_hosts.dart';
 import 'package:fnm/domain/services/competition/real_history.dart';
+import 'package:fnm/domain/services/competition/real_history_backfill.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/regional_history.dart';
 import 'package:fnm/domain/services/competition/schedule_generator.dart';
@@ -2098,6 +2099,9 @@ class CareerService {
       );
     }
     await RegionalHistory.seed(compRepo, career.id, nations);
+    // A new save holds the whole real history: the top-up for older saves
+    // has nothing to do here.
+    await compRepo.markDrawWatched(career.id, 0, RealHistoryBackfill.marker);
   }
 
   /// Picks a sensible starting XI (best players in a 4-3-3) so a new save is

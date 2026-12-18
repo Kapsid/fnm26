@@ -33,4 +33,9 @@ Open / unverified (no web access during the audit):
 * Europe U-19 2025 is filed as Netherlands over Spain; worth a check.
 * The 2026 Gulf Cup and Southeast Asian Championship rows are game-made
   results (their real editions fall after the start); confirm they are meant.
-* Existing saves are seeded at creation, so only new saves get the added rows.
+* Existing saves get the added rows through the backfill below.
+
+Backfill: `RealHistoryBackfill` (marker `realHistory:v1`) files the editions an
+older save lacks on its next progression pass; raise its `version` whenever
+`RealHistory.editions` grows. Youth editions are read from the data on every
+view, so they need no backfill.

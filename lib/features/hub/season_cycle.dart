@@ -245,6 +245,7 @@ extension SeasonCycle on SeasonService {
   Future<void> _progress(int careerId) async {
     final career = await _careers.byId(careerId);
     if (career == null) return;
+    await _backfillRealHistory(careerId);
     // A cycle on the 1.1.2 rhythm draws its campaigns on its own dates (see
     // [_calendar2Draws]); one without the mark keeps today's.
     final cal2 = await isCalendar2(_comp, careerId, career.cyclePointer);
@@ -265,6 +266,23 @@ extension SeasonCycle on SeasonService {
     await _progressFinalissima(careerId);
     await _progressRegionalCups(careerId);
     await _progressFriendlyCups(careerId);
+  }
+
+  /// A save made before the latest real-history additions gets the real
+  /// editions it lacks, once per [RealHistoryBackfill.version].
+  Future<void> _backfillRealHistory(int careerId) async {
+    if (await _comp.hasWatchedDraw(careerId, 0, RealHistoryBackfill.marker)) {
+      return;
+    }
+    await RealHistoryBackfill.run(
+      _comp,
+      careerId,
+      {
+        for (final n in (await _nationsById(careerId)).values)
+          (n.englishName.isEmpty ? n.name : n.englishName): n.id,
+      },
+      lastRealYear: CareerService.cycleStart.year,
+    );
   }
 
   /// Draws World Cup qualifying once the cycle reaches it.
