@@ -1162,7 +1162,7 @@ class _PlayoffCourseCard extends StatelessWidget {
                       Text(
                         runnersUp.contains(id)
                             ? l.ncRouteTagRunnerUp
-                            : l.compNationsCup,
+                            : competitionLabel(l, 'Nations Cup'),
                         key: Key('continental.playoffCourse.tag.$id'),
                         style: AppTypography.labelSmall.copyWith(
                           color: runnersUp.contains(id)
@@ -1286,7 +1286,7 @@ class _AfcQualifyingTabState extends State<_AfcQualifyingTab> {
     String code(int id) => data.nations[id]?.code ?? '??';
     String name(int id) => data.nations[id]?.name ?? l.tourContUnknown;
     final cup = competitionLabel(l, data.name, year: data.finalsYear);
-    final world = l.compWorldCup;
+    final world = competitionLabel(l, 'World Championship');
     final options = afcQualifyingRounds(afc);
     final shown = options.any((o) => o.round == _picked)
         ? _picked!

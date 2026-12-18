@@ -19,6 +19,7 @@ import 'package:fnm/domain/services/campaign/campaigns.dart';
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
+import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
@@ -32,6 +33,7 @@ import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/domain/services/competition/tournament_calendar.dart';
 import 'package:fnm/domain/services/competition/wc_playoffs.dart';
 import 'package:fnm/domain/services/squad/nomination.dart';
+import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/features/awards/award_providers.dart';
 import 'package:fnm/features/campaign/campaign_providers.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -204,12 +206,33 @@ const worldCupPlayoffKind = 'worldCupPlayoff';
 /// qualifying campaign, a later window of it, a friendly window, or a specific
 /// tournament). [f] is [Nomination.leadOf] the period, so warm-ups before a
 /// finals are named for the finals, not as a friendly window.
-String _callUpLabel(AppLocalizations l, Fixture f) {
+///
+/// On a custom world a finals the world renamed is named by the world's own
+/// name ("Name your squad for the Taiga Cup"), never by the game's
+/// ("… World Championship squad") the editor replaced; [conf] is the
+/// manager's confederation, which says whose championship and Nations Cup
+/// it is.
+String _callUpLabel(AppLocalizations l, Fixture f, Confederation? conf) {
   if (f.round == 'FRIENDLY') return l.hubCallUpFriendlies;
   final regional = RegionalCups.ofRound(f.round);
   if (regional != null) {
-    return l.hubCallUpRegional(MatchStage.regionalCupLabel(l, regional));
+    return l.hubCallUpRegional(
+      ActiveWorld.current.competition(regional.name) ??
+          MatchStage.regionalCupLabel(l, regional),
+    );
   }
+  final stored = switch (f.round) {
+    'GROUP' => 'World Championship',
+    'CGROUP' =>
+      conf == null ? null : ContinentalCups.byConfederation[conf]?.name,
+    'NGROUP' || NationsCup.playoffLeg1 || NationsCup.playoffLeg2 =>
+      conf == null ? null : NationsCups.forConfederation(conf)?.name,
+    _ => null,
+  };
+  final renamed = stored == null
+      ? null
+      : ActiveWorld.current.competition(stored);
+  if (renamed != null) return l.hubCallUpRegional(renamed);
   // A later window of a campaign already under way.
   if ((f.round == null || f.round == 'CQ') && f.matchday > 1) {
     return l.hubCallUpRequalify;
@@ -1541,7 +1564,11 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
             );
           }
           return callUp(
-            _callUpLabel(l, Nomination.leadOf(period)),
+            _callUpLabel(
+              l,
+              Nomination.leadOf(period),
+              hub.nations[hub.career.nationId]?.confederation,
+            ),
             periodKey,
           );
         }

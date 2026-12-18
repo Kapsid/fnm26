@@ -36,7 +36,7 @@ import 'package:fnm/l10n/app_localizations.dart';
   String? stage(String r) => MatchStage.stage(l, r);
   return switch (round) {
     null => (
-      competition: MatchStage.category(l, round),
+      competition: MatchStage.category(l, round, conf: conf),
       round: l.matchStageMatchday(f.matchday),
       trophy: null,
     ),
@@ -46,29 +46,29 @@ import 'package:fnm/l10n/app_localizations.dart';
       trophy: null,
     ),
     'FFINAL' => (
-      competition: l.compContinentalClash,
+      competition: competitionLabel(l, 'Continental Clash'),
       round: null,
       trophy: 'continentalclash',
     ),
     'POSF' || 'POFINAL' || 'ICSF' || 'ICFINAL' => (
-      competition: l.compIntercontinentalPlayoff,
+      competition: competitionLabel(l, 'Intercontinental Play-off'),
       round: round == 'POFINAL' || round == 'ICFINAL'
           ? l.resultsStageFinal
           : l.resultsStageSemiFinal,
       trophy: null,
     ),
     'UPSF' || 'UPFINAL' => (
-      competition: l.compPlayoffs(l.compWorldCup),
+      competition: l.compPlayoffs(competitionLabel(l, 'World Championship')),
       round: round == 'UPFINAL' ? l.resultsStageFinal : l.resultsStageSemiFinal,
       trophy: null,
     ),
     'AFSF' || 'AFFINAL' || 'AQ4' || 'AQ5L1' || 'AQ5L2' || 'OFINAL' => (
-      competition: l.compPlayoffs(l.compWorldCup),
+      competition: l.compPlayoffs(competitionLabel(l, 'World Championship')),
       round: MatchStage.stage(l, round),
       trophy: null,
     ),
     'CQ' => (
-      competition: MatchStage.category(l, round),
+      competition: MatchStage.category(l, round, conf: conf),
       round: l.matchStageMatchday(f.matchday),
       trophy: null,
     ),
@@ -83,32 +83,32 @@ import 'package:fnm/l10n/app_localizations.dart';
       trophy: null,
     ),
     'NL' || 'NGROUP' => (
-      competition: MatchStage.category(l, round),
+      competition: MatchStage.category(l, round, conf: conf),
       round: null,
       trophy: 'nationscup',
     ),
     _ when round.startsWith('N') => (
-      competition: MatchStage.category(l, round),
+      competition: MatchStage.category(l, round, conf: conf),
       round: stage(round),
       trophy: 'nationscup',
     ),
     'CGROUP' => (
-      competition: MatchStage.category(l, round),
+      competition: MatchStage.category(l, round, conf: conf),
       round: l.resultsStageGroupStage,
       trophy: cont.name,
     ),
     _ when round.startsWith('C') => (
-      competition: MatchStage.category(l, round),
+      competition: MatchStage.category(l, round, conf: conf),
       round: stage(round),
       trophy: cont.name,
     ),
     'GROUP' => (
-      competition: MatchStage.category(l, round),
+      competition: MatchStage.category(l, round, conf: conf),
       round: l.resultsStageFinalsGroup,
       trophy: 'world',
     ),
     _ => (
-      competition: MatchStage.category(l, round),
+      competition: MatchStage.category(l, round, conf: conf),
       round: stage(round),
       trophy: 'world',
     ),

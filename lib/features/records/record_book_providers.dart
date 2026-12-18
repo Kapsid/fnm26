@@ -13,6 +13,7 @@ import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/stats/nation_results.dart';
+import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
@@ -56,7 +57,13 @@ typedef RecordBook = ({
 /// A stored honour name as the fan's abbreviation the fixture tags use ("WC",
 /// "EC", "NC"), so a title fits a third of a phone's width with its year.
 /// Anything without one is written out in full.
+///
+/// A custom world's own name for a competition it renamed is written out in
+/// full instead: the game's abbreviation would name the competition the
+/// editor replaced.
 String trophyTag(AppLocalizations l, String stored) {
+  final renamed = ActiveWorld.current.competition(stored);
+  if (renamed != null) return renamed;
   if (stored == 'World Championship') return l.matchTinyWorld;
   if (stored == 'Continental Clash') return l.matchTinyClash;
   final regional = RegionalCups.byName(stored);

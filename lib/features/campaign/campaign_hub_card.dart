@@ -417,7 +417,7 @@ class _CampaignHubCardState extends ConsumerState<CampaignHubCard> {
   List<String> _worldTexts(AppLocalizations l, CampaignProgress progress) => [
     for (var c = 0; c < progress.worldRuns.length; c++)
       l.campaignProgressCup(
-        l.compWorldCup,
+        competitionLabel(l, 'World Championship'),
         '${CareerService.worldCupYear(c)}',
         switch (progress.worldRuns[c]) {
           (ordinal: >= 2, over: _) => objectiveFinishText(

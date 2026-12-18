@@ -351,10 +351,58 @@ abstract final class MatchStage {
     Confederation conf, {
     bool edition = false,
   }) {
-    final parts = _tinyParts(l, f, conf);
+    final parts = _renamedTiny(l, f, conf) ?? _tinyParts(l, f, conf);
     final year = edition ? ContinentalEditionYears.of(f.competitionId) : null;
     if (year == null) return parts;
     return (competition: withYear(parts.competition, year), stage: parts.stage);
+  }
+
+  /// [_tinyParts] on a custom world that renamed the fixture's competition:
+  /// the world's own name in place of the game's abbreviation ("Taiga Cup"
+  /// rather than "WC", "Taiga Cup Q" for its qualifying), since an
+  /// abbreviation of a name the manager typed in the editor would mean
+  /// nothing to him. Null on the game's own world or for a competition the
+  /// world kept as it was.
+  static ({String competition, String? stage})? _renamedTiny(
+    AppLocalizations l,
+    Fixture f,
+    Confederation conf,
+  ) {
+    final world = ActiveWorld.current;
+    final round = f.round;
+    if (world.isDefault || round == 'FRIENDLY') return null;
+    final cup = ContinentalCups.byConfederation[conf]?.name;
+    final nationsCup = NationsCups.forConfederation(conf)?.name;
+    final regional = RegionalCups.ofRound(round)?.name;
+    final (String? stored, bool qualifying) = switch (round) {
+      _ when regional != null => (regional, false),
+      null ||
+      'UPSF' ||
+      'UPFINAL' ||
+      'AFSF' ||
+      'AFFINAL' ||
+      'AQ4' ||
+      'AQ5L1' ||
+      'AQ5L2' ||
+      'AQ1L1' ||
+      'AQ1L2' ||
+      'OFINAL' => ('World Championship', true),
+      'AQPL1' || 'AQPL2' => (cup, true),
+      'CQ' || 'EPSF' || 'EPFINAL' || 'EPL1' || 'EPL2' => (cup, true),
+      'FFINAL' => ('Continental Clash', false),
+      'ICSF' || 'ICFINAL' => ('Intercontinental Play-off', false),
+      'POSF' || 'POFINAL' => (null, false),
+      _ when round.startsWith('N') => (nationsCup, false),
+      _ when round.startsWith('C') => (cup, false),
+      _ => ('World Championship', false),
+    };
+    final name = stored == null ? null : world.competition(stored);
+    if (name == null) return null;
+    final parts = _tinyParts(l, f, conf);
+    return (
+      competition: qualifying ? l.matchTinyQualifying(name) : name,
+      stage: parts.stage,
+    );
   }
 
   static ({String competition, String? stage}) _tinyParts(

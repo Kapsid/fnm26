@@ -855,7 +855,12 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
     }
 
     return [
-      QualifyingNoteCard(text: l.tourAfcSharedNote(cup, l.compWorldCup)),
+      QualifyingNoteCard(
+        text: l.tourAfcSharedNote(
+          cup,
+          competitionLabel(l, 'World Championship'),
+        ),
+      ),
       AfcRoundSelector(
         options: options,
         selected: shown,
