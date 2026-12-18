@@ -23936,4 +23936,54 @@ class AppLocalizationsEs extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'Ya se han sorteado las eliminatorias previas de la $cup. Gana a $rival a principios de diciembre y estarás en la fase de grupos.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'El largo camino';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Siberia se une a Asia: una federación inmensa donde cada partido es un largo viaje, durante treinta ciclos';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Los jugadores de Siberia están repartidos por clubes en una docena de husos horarios, y sus estadios están a horas de vuelo entre sí. Cada ventana empieza con un viaje: once horas en el aire antes de un partido de clasificación no son nada raro, y la factura de los viajes llega a la mesa de la federación. Elige dónde jugar en casa, en el estadio cercano o en el grande del lejano este, y deja que el invierno haga su parte. Treinta ciclos para pasar del puesto 150 del mundo a las eliminatorias del Campeonato de Asia, luego a un Campeonato del Mundo y más allá.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Saca a Siberia de la fase de grupos de un Campeonato de Asia';
+
+  @override
+  String get campaignStars1Siberia =>
+      'Superar la fase de grupos de un Campeonato de Asia';
+
+  @override
+  String get campaignStars2Siberia =>
+      'Llegar a la fase final de un Campeonato del Mundo';
+
+  @override
+  String get campaignStars3Siberia =>
+      'Superar la fase de grupos de un Campeonato del Mundo';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'De Tiumén a Yakutsk, el largo camino valió cada hora.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Esta vez ganaron las distancias. El camino sigue ahí para quien venga después.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours horas en el aire antes del partido';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'El equipo vuela $km km para enfrentarse a $opponent. Espera piernas cansadas: un viaje tan largo resta frescura a los jugadores, y la federación paga cada kilómetro.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Viaje del equipo $km km';
+  }
 }

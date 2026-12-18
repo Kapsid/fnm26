@@ -24254,4 +24254,54 @@ class AppLocalizationsRo extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'Meciurile de calificare din $cup au fost trase la sorți. Învinge $rival la începutul lui decembrie și ești în faza grupelor.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'Drumul lung';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Siberia intră în Asia: o federație uriașă în care fiecare meci este o călătorie lungă, timp de treizeci de cicluri';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Jucătorii Siberiei sunt împrăștiați prin cluburi din o duzină de fusuri orare, iar stadioanele ei sunt la ore de zbor unul de altul. Fiecare fereastră începe cu o călătorie: unsprezece ore în aer înaintea unui meci de calificare nu sunt nimic neobișnuit, iar nota de plată a deplasărilor ajunge pe biroul federației. Alege unde joci acasă, pe stadionul apropiat sau pe cel mare, departe în est, și lasă iarna să-și facă partea. Treizeci de cicluri ca să ajungi de pe locul 150 în lume în fazele eliminatorii ale Campionatului Asiei, apoi la un Campionat Mondial și mai departe.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Treci Siberia de faza grupelor la un Campionat al Asiei';
+
+  @override
+  String get campaignStars1Siberia =>
+      'Treci de faza grupelor la un Campionat al Asiei';
+
+  @override
+  String get campaignStars2Siberia =>
+      'Ajungi la turneul final al unui Campionat Mondial';
+
+  @override
+  String get campaignStars3Siberia =>
+      'Treci de faza grupelor la un Campionat Mondial';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'De la Tiumen la Iakuțk, drumul lung a meritat fiecare oră.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'De data asta au câștigat distanțele. Drumul rămâne pentru cei care vin după tine.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours ore în aer înaintea meciului';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'Echipa zboară $km km pentru meciul cu $opponent. Așteaptă-te la picioare grele: o călătorie atât de lungă le ia jucătorilor din prospețime, iar federația plătește fiecare kilometru.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Deplasarea echipei $km km';
+  }
 }

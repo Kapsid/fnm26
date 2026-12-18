@@ -158,6 +158,26 @@ abstract final class DormantNations {
     secondaryColor: '#3A7DCE',
   );
 
+  /// Siberia, the ninth: the next free id after Antarctica. A football
+  /// federation of a vast cold region, its clubs and grounds spread across
+  /// a dozen time zones, so every international window is a long journey
+  /// (see `SiberiaTravel`). It takes Guam's place in Asia, so the
+  /// confederation keeps its 46 and every draw its shape, and starts 150th,
+  /// among the sides of its strength, sharing the place as Texas shares
+  /// Albania's. Its colours are the flag's: the deep green of the taiga and
+  /// the white of the snow.
+  static const int siberiaId = 219;
+
+  static const Nation siberia = Nation(
+    id: siberiaId,
+    name: 'Siberia',
+    code: 'SIB',
+    confederation: Confederation.asia,
+    ranking: 150,
+    primaryColor: '#1F5C46',
+    secondaryColor: '#FFFFFF',
+  );
+
   static const List<Nation> all = [
     greenland,
     zanzibar,
@@ -167,6 +187,7 @@ abstract final class DormantNations {
     texas,
     vatican,
     antarctica,
+    siberia,
   ];
 
   static const Set<int> ids = {
@@ -178,6 +199,7 @@ abstract final class DormantNations {
     texasId,
     vaticanId,
     antarcticaId,
+    siberiaId,
   };
 
   /// Dormant nations that join a world without standing in for anyone: the
@@ -198,6 +220,7 @@ abstract final class DormantNations {
     czechoslovakiaId: 12, // Czechia
     texasId: 66, // Anguilla
     vaticanId: 2, // Andorra, as for the Isle of Man
+    siberiaId: 164, // Guam
   };
 
   /// The nation a dormant nation stood in for before it was moved to its

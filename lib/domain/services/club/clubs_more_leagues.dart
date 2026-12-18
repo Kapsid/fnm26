@@ -1480,6 +1480,17 @@ const List<_League> _moreLeagues = [
     'Snowpetrel Point Albatross',
     'Ice Shelf United',
   ]),
+  // Siberia (dormant): the region's own clubs, spread over its cities.
+  _League('sib', 5, destination: false, [
+    'Novosibirsk Polar Stars',
+    'Irkutsk Angara',
+    'Krasnoyarsk Taiga',
+    'Omsk Irtysh Wanderers',
+    'Yakutsk Permafrost',
+    'Tomsk Cedars',
+    'Barnaul Steppe',
+    'Tyumen Riverside',
+  ]),
   // Tonga
   _League('tga', 5, destination: false, [
     "Nuku'alofa Foxes",

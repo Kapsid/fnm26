@@ -6014,5 +6014,17 @@
   "matchTinyPanArab": "Ả Rập",
   "tourZoneArabWorld": "THẾ GIỚI Ả RẬP",
   "newsRegionalTieTitle": "{cup}: trận vòng loại",
-  "newsRegionalTieBody": "Đã bốc thăm các trận vòng loại {cup}. Thắng {rival} vào đầu tháng 12 là bạn vào vòng bảng."
+  "newsRegionalTieBody": "Đã bốc thăm các trận vòng loại {cup}. Thắng {rival} vào đầu tháng 12 là bạn vào vòng bảng.",
+  "campaignSiberiaTitle": "Con đường dài",
+  "campaignSiberiaTwist": "Siberia gia nhập châu Á: một liên đoàn rộng lớn nơi mỗi trận đấu là một chuyến đi dài, trong ba mươi chu kỳ",
+  "campaignSiberiaIntro": "Các cầu thủ của Siberia tản mác ở các câu lạc bộ trên cả chục múi giờ, và các sân của họ cách nhau hàng giờ bay. Mỗi đợt tập trung bắt đầu bằng một chuyến đi: mười một giờ trên không trước một trận vòng loại chẳng có gì lạ, và hóa đơn đi lại rơi lên bàn của liên đoàn. Hãy chọn nơi đá sân nhà, sân gần hay sân lớn xa tận phía đông, và để mùa đông góp phần của nó. Ba mươi chu kỳ để đi từ hạng 150 thế giới đến vòng loại trực tiếp của Giải vô địch châu Á, rồi tới một kỳ Giải vô địch thế giới và xa hơn nữa.",
+  "campaignSiberiaGoal": "Đưa Siberia vượt qua vòng bảng tại một Giải vô địch châu Á",
+  "campaignStars1Siberia": "Vượt qua vòng bảng tại một Giải vô địch châu Á",
+  "campaignStars2Siberia": "Góp mặt tại vòng chung kết một kỳ Giải vô địch thế giới",
+  "campaignStars3Siberia": "Vượt qua vòng bảng tại một kỳ Giải vô địch thế giới",
+  "campaignVerdictSiberiaWon": "Từ Tyumen đến Yakutsk, con đường dài xứng đáng với từng giờ.",
+  "campaignVerdictSiberiaLost": "Lần này khoảng cách đã thắng. Con đường vẫn còn đó cho những người đến sau bạn.",
+  "msgSiberiaTripTitle": "{hours} giờ trên không trước trận đấu",
+  "msgSiberiaTripBody": "Đội bay {km} km để gặp {opponent}. Hãy chờ những đôi chân nặng nề: chuyến đi dài như vậy lấy đi sự sung sức của cầu thủ, và liên đoàn trả tiền cho từng cây số.",
+  "venueSiberiaTravel": "Hành trình của đội {km} km"
 }

@@ -196,6 +196,8 @@ abstract final class NationBackdrops {
     'TCH': (_oe, _hills),
     'VAT': (_oe, _hills),
     'RUS': (_sb, _plains),
+    // Siberia (dormant): its cities' blocks with the taiga behind them.
+    'SIB': (_sb, _hills),
     // South America
     'ARG': (_la, _plains), 'BOL': (_la, _andes), 'BRA': (_la, _sea),
     'CHI': (_la, _andes), 'COL': (_la, _andes), 'ECU': (_la, _volc),

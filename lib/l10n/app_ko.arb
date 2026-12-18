@@ -6014,5 +6014,17 @@
   "matchTinyPanArab": "범아랍",
   "tourZoneArabWorld": "아랍 세계",
   "newsRegionalTieTitle": "{cup}: 예선 단판 승부",
-  "newsRegionalTieBody": "{cup} 예선 대진이 정해졌습니다. 12월 초 {rival}을(를) 꺾으면 조별리그에 진출합니다."
+  "newsRegionalTieBody": "{cup} 예선 대진이 정해졌습니다. 12월 초 {rival}을(를) 꺾으면 조별리그에 진출합니다.",
+  "campaignSiberiaTitle": "머나먼 길",
+  "campaignSiberiaTwist": "시베리아가 아시아에 합류합니다. 모든 경기가 먼 여정인 거대한 협회와 함께 30사이클 동안",
+  "campaignSiberiaIntro": "시베리아의 선수들은 열두 개 시간대에 걸친 클럽들에 흩어져 있고, 경기장들은 서로 몇 시간 비행 거리입니다. 모든 A매치 기간은 이동으로 시작됩니다. 예선 전에 11시간을 하늘에서 보내는 일은 흔하고, 이동 비용 청구서는 협회 책상 위에 떨어집니다. 홈경기를 가까운 경기장에서 할지, 동쪽 멀리 있는 큰 경기장에서 할지 고르고, 겨울에게도 제 몫을 맡기세요. 세계 150위에서 아시아 챔피언십 토너먼트로, 그다음 세계 선수권으로, 그리고 그 너머로 가기 위한 30사이클입니다.",
+  "campaignSiberiaGoal": "아시아 챔피언십에서 시베리아를 조별리그 통과로 이끄세요",
+  "campaignStars1Siberia": "아시아 챔피언십 조별리그 통과",
+  "campaignStars2Siberia": "세계 선수권 본선 진출",
+  "campaignStars3Siberia": "세계 선수권 조별리그 통과",
+  "campaignVerdictSiberiaWon": "튜멘에서 야쿠츠크까지, 머나먼 길은 매 시간 그만한 가치가 있었습니다.",
+  "campaignVerdictSiberiaLost": "이번에는 거리가 이겼습니다. 그 길은 당신 뒤에 올 이들을 위해 남아 있습니다.",
+  "msgSiberiaTripTitle": "경기 전 {hours}시간 비행",
+  "msgSiberiaTripBody": "팀은 {opponent}와 맞붙기 위해 {km}km를 날아갑니다. 무거운 다리를 각오하세요. 이렇게 긴 여정은 선수들의 컨디션을 깎아 먹고, 협회는 1킬로미터마다 비용을 냅니다.",
+  "venueSiberiaTravel": "팀 이동 {km}km"
 }

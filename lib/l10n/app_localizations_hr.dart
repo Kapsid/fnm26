@@ -24155,4 +24155,52 @@ class AppLocalizationsHr extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'Izvučene su kvalifikacijske utakmice za $cup. Pobijedite $rival početkom prosinca i ulazite u skupine.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'Dugi put';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Sibir se pridružuje Aziji: golem savez u kojem je svaka utakmica dugo putovanje, kroz trideset ciklusa';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Igrači Sibira raspoređeni su po klubovima u desetak vremenskih zona, a njegove stadione dijele sati leta. Svako reprezentativno razdoblje počinje putovanjem: jedanaest sati u zraku prije kvalifikacija nije ništa neobično, a račun za putovanja stiže na stol saveza. Odaberi gdje igrati kod kuće, na bliskom stadionu ili na velikom daleko na istoku, i pusti zimu da odradi svoje. Trideset ciklusa da se sa 150. mjesta na svijetu stigne do nokaut faze Azijskog prvenstva, zatim do Svjetskog prvenstva i dalje.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Izvedi Sibir iz skupine na Azijskom prvenstvu';
+
+  @override
+  String get campaignStars1Siberia => 'Prolazak skupine na Azijskom prvenstvu';
+
+  @override
+  String get campaignStars2Siberia =>
+      'Plasman na završni turnir Svjetskog prvenstva';
+
+  @override
+  String get campaignStars3Siberia => 'Prolazak skupine na Svjetskom prvenstvu';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'Od Tjumenja do Jakutska, dugi put vrijedio je svakog sata.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Ovaj put pobijedile su udaljenosti. Put ostaje za one koji dolaze poslije tebe.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours sati u zraku prije utakmice';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'Momčad leti $km km na utakmicu protiv momčadi $opponent. Očekuj teške noge: tako dugo putovanje igračima oduzima svježinu, a savez plaća svaki kilometar.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Put momčadi $km km';
+  }
 }

@@ -167,6 +167,17 @@ CampaignWords campaignWords(AppLocalizations l, CampaignDef def) =>
           l.campaignStars3Vatican,
         ],
       ),
+      'siberia' => (
+        title: l.campaignSiberiaTitle,
+        twist: l.campaignSiberiaTwist,
+        intro: l.campaignSiberiaIntro,
+        goal: l.campaignSiberiaGoal,
+        stars: [
+          l.campaignStars1Siberia,
+          l.campaignStars2Siberia,
+          l.campaignStars3Siberia,
+        ],
+      ),
       _ => (
         title: l.campaignTransplantTitle,
         twist: l.campaignTransplantTwist,
@@ -202,6 +213,8 @@ String? campaignVerdictLine(AppLocalizations l, CampaignDef def, int stars) =>
         stars > 0
             ? l.campaignVerdictAntarcticaWon
             : l.campaignVerdictAntarcticaLost,
+      'siberia' =>
+        stars > 0 ? l.campaignVerdictSiberiaWon : l.campaignVerdictSiberiaLost,
       _ => null,
     };
 

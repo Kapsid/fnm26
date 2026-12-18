@@ -6014,5 +6014,17 @@
   "matchTinyPanArab": "Panarab.",
   "tourZoneArabWorld": "DEN ARABISKE VERDEN",
   "newsRegionalTieTitle": "{cup}: en kvalifikationskamp",
-  "newsRegionalTieBody": "Kvalifikationskampene til {cup} er trukket. Slå {rival} i starten af december, så er I med i gruppespillet."
+  "newsRegionalTieBody": "Kvalifikationskampene til {cup} er trukket. Slå {rival} i starten af december, så er I med i gruppespillet.",
+  "campaignSiberiaTitle": "Den lange vej",
+  "campaignSiberiaTwist": "Sibirien kommer med i Asien: et enormt forbund, hvor hver kamp er en lang rejse, i tredive cyklusser",
+  "campaignSiberiaIntro": "Sibiriens spillere er spredt over klubber i et dusin tidszoner, og der er timers flyvning mellem landets stadioner. Hver landskampsperiode begynder med en rejse: elleve timer i luften før en kvalifikationskamp er intet usædvanligt, og regningen for rejserne lander på forbundets bord. Vælg, hvor du spiller hjemme, på det nære stadion eller på det store langt mod øst, og lad vinteren gøre sit. Tredive cyklusser til at komme fra en 150.-plads i verden til knockoutfasen ved det asiatiske mesterskab, så til et VM og videre.",
+  "campaignSiberiaGoal": "Før Sibirien videre fra gruppen ved et asiatisk mesterskab",
+  "campaignStars1Siberia": "Gå videre fra gruppen ved et asiatisk mesterskab",
+  "campaignStars2Siberia": "Nå en VM-slutrunde",
+  "campaignStars3Siberia": "Gå videre fra gruppen ved et VM",
+  "campaignVerdictSiberiaWon": "Fra Tjumen til Jakutsk var den lange vej hver eneste time værd.",
+  "campaignVerdictSiberiaLost": "Denne gang vandt afstandene. Vejen ligger der stadig for dem, der kommer efter dig.",
+  "msgSiberiaTripTitle": "{hours} timer i luften før kampen",
+  "msgSiberiaTripBody": "Holdet flyver {km} km til kampen mod {opponent}. Regn med tunge ben: så lang en rejse koster spillerne friskhed, og forbundet betaler hver kilometer.",
+  "venueSiberiaTravel": "Holdets rejse {km} km"
 }

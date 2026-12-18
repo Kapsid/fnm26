@@ -69,6 +69,8 @@ const Map<int, int> nationalStadiumCapacity = {
   // Antarctica (dormant): temporary stands by the hangars at Port
   // Meridian, about 1,200 when every station flies its people in.
   218: 1200,
+  // Siberia (dormant): its national ground in Irkutsk, about 44,000.
+  219: 44000,
   // Belarus (dormant, in new careers from 1.0.9): the Dinamo Stadium in
   // Minsk, rebuilt in 2018 for about 22,000.
   6: 22000,

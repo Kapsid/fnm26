@@ -279,6 +279,7 @@ abstract final class NationNames {
     'TEX': 'Texas',
     'VAT': 'Vatikán',
     'ATA': 'Antarktida',
+    'SIB': 'Sibiř',
     'ZIM': 'Zimbabwe',
   };
 
@@ -519,6 +520,7 @@ abstract final class NationNames {
     'TEX': 'Texasu',
     'VAT': 'Vatikánu',
     'ATA': 'Antarktidě',
+    'SIB': 'Sibiři',
     'ZIM': 'Zimbabwe',
   };
 

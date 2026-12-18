@@ -846,6 +846,23 @@ const Set<String> realAntarcticaNames = {
   'Yevgeny Morozov',
 };
 
+/// Real people whose names no Siberia player may be given, in the two-name
+/// form the game prints: pairings the pools could spell that belong to a
+/// known footballer, coach or athlete of the region (or a common enough name
+/// to be one). The pools hold no famous international's surname at all; the
+/// namer steps over every one for Siberia (see [guardedNamesByNation]).
+const Set<String> realSiberiaNames = {
+  'Aisen Nikiforov',
+  'Bair Badmaev',
+  'Danila Kozlov',
+  'Ilya Sobolev',
+  'Kirill Nikiforov',
+  'Nikita Zakharov',
+  'Ruslan Galimov',
+  'Timur Zakharov',
+  'Yegor Sobolev',
+};
+
 /// The real-name guard per nation, applied by the namer only to dormant
 /// nations (see `DormantNations`): widening it to an ordinary nation would
 /// rename players in that nation's existing saves.
@@ -858,6 +875,7 @@ const Map<int, Set<String>> guardedNamesByNation = {
   216: realTexasNames,
   217: realVaticanNames,
   218: realAntarcticaNames,
+  219: realSiberiaNames,
 };
 
 /// The extra real-name guard per nation for careers on the full pools (see

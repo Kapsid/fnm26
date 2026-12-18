@@ -23716,4 +23716,54 @@ class AppLocalizationsTr extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return '$cup eleme maçlarının kurası çekildi. Aralık başında $rival karşısında kazanırsanız grup aşamasındasınız.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'Uzun Yol';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Sibirya Asya\'ya katılıyor: her maçın uzun bir yolculuk olduğu dev bir federasyon, otuz döngü boyunca';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Sibirya\'nın oyuncuları bir düzine saat dilimindeki kulüplere dağılmış durumda ve stadyumları arasında saatlerce uçuş var. Her milli ara bir yolculukla başlıyor: bir eleme maçından önce on bir saat havada olmak sıradan bir şey ve yol masrafları federasyonun masasına geliyor. Evinde nerede oynayacağını seç, yakındaki stadyumda mı yoksa uzak doğudaki büyük stadyumda mı, ve kışın da payını almasına izin ver. Dünya sıralamasında 150. sıradan Asya Şampiyonası\'nın eleme turlarına, sonra bir Dünya Şampiyonası\'na ve ötesine gitmek için otuz döngü.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Sibirya\'yı bir Asya Şampiyonası\'nda gruptan çıkar';
+
+  @override
+  String get campaignStars1Siberia =>
+      'Bir Asya Şampiyonası\'nda gruptan çıkmak';
+
+  @override
+  String get campaignStars2Siberia =>
+      'Bir Dünya Şampiyonası finallerine katılmak';
+
+  @override
+  String get campaignStars3Siberia =>
+      'Bir Dünya Şampiyonası\'nda gruptan çıkmak';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'Tümen\'den Yakutsk\'a, uzun yol her saatine değdi.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Bu sefer mesafeler kazandı. Yol, senden sonra gelecekler için hâlâ orada.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return 'Maçtan önce havada $hours saat';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'Takım $opponent maçı için $km km uçuyor. Ağır bacaklar bekle: bu kadar uzun bir yolculuk oyunculardan tazelik götürür ve federasyon her kilometreyi öder.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Takımın yolu $km km';
+  }
 }

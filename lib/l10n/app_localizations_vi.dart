@@ -23651,4 +23651,54 @@ class AppLocalizationsVi extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'Đã bốc thăm các trận vòng loại $cup. Thắng $rival vào đầu tháng 12 là bạn vào vòng bảng.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'Con đường dài';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Siberia gia nhập châu Á: một liên đoàn rộng lớn nơi mỗi trận đấu là một chuyến đi dài, trong ba mươi chu kỳ';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Các cầu thủ của Siberia tản mác ở các câu lạc bộ trên cả chục múi giờ, và các sân của họ cách nhau hàng giờ bay. Mỗi đợt tập trung bắt đầu bằng một chuyến đi: mười một giờ trên không trước một trận vòng loại chẳng có gì lạ, và hóa đơn đi lại rơi lên bàn của liên đoàn. Hãy chọn nơi đá sân nhà, sân gần hay sân lớn xa tận phía đông, và để mùa đông góp phần của nó. Ba mươi chu kỳ để đi từ hạng 150 thế giới đến vòng loại trực tiếp của Giải vô địch châu Á, rồi tới một kỳ Giải vô địch thế giới và xa hơn nữa.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Đưa Siberia vượt qua vòng bảng tại một Giải vô địch châu Á';
+
+  @override
+  String get campaignStars1Siberia =>
+      'Vượt qua vòng bảng tại một Giải vô địch châu Á';
+
+  @override
+  String get campaignStars2Siberia =>
+      'Góp mặt tại vòng chung kết một kỳ Giải vô địch thế giới';
+
+  @override
+  String get campaignStars3Siberia =>
+      'Vượt qua vòng bảng tại một kỳ Giải vô địch thế giới';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'Từ Tyumen đến Yakutsk, con đường dài xứng đáng với từng giờ.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Lần này khoảng cách đã thắng. Con đường vẫn còn đó cho những người đến sau bạn.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours giờ trên không trước trận đấu';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'Đội bay $km km để gặp $opponent. Hãy chờ những đôi chân nặng nề: chuyến đi dài như vậy lấy đi sự sung sức của cầu thủ, và liên đoàn trả tiền cho từng cây số.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Hành trình của đội $km km';
+  }
 }

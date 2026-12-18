@@ -24011,4 +24011,54 @@ class AppLocalizationsFr extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'Les barrages de qualification de la compétition $cup sont tirés. Battez $rival début décembre et vous serez en phase de groupes.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'La longue route';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'La Sibérie rejoint l\'Asie, une immense fédération où chaque match est un long voyage, pour trente cycles';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Les joueurs sibériens sont répartis dans des clubs sur une douzaine de fuseaux horaires, et ses stades sont à des heures de vol les uns des autres. Chaque fenêtre commence par un voyage. Onze heures d\'avion avant un match de qualification n\'ont rien d\'exceptionnel, et la facture des déplacements atterrit sur le bureau de la fédération. Choisis où jouer à domicile, le stade proche ou le grand stade loin à l\'est, et laisse l\'hiver faire sa part. Trente cycles pour passer de la 150e place mondiale à la phase à élimination directe du Championnat d\'Asie, puis à un Championnat du monde, et plus loin encore.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Sortir la Sibérie de la phase de groupes d\'un Championnat d\'Asie';
+
+  @override
+  String get campaignStars1Siberia =>
+      'Sortir de la phase de groupes d\'un Championnat d\'Asie';
+
+  @override
+  String get campaignStars2Siberia =>
+      'Atteindre la phase finale d\'un Championnat du monde';
+
+  @override
+  String get campaignStars3Siberia =>
+      'Sortir de la phase de groupes d\'un Championnat du monde';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'De Tioumen à Iakoutsk, la longue route valait chacune de ses heures.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Les distances ont gagné cette fois. La route reste ouverte pour ceux qui viendront après toi.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours heures d\'avion avant le match';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'L\'équipe parcourt $km km pour affronter $opponent. Attends-toi à des jambes lourdes. Un voyage aussi long coûte de la fraîcheur aux joueurs, et la fédération paie chaque kilomètre.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Trajet de l\'équipe $km km';
+  }
 }

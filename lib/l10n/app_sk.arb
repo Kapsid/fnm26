@@ -6014,5 +6014,17 @@
   "matchTinyPanArab": "Panarab.",
   "tourZoneArabWorld": "ARABSKÝ SVET",
   "newsRegionalTieTitle": "{cup}: kvalifikačný duel",
-  "newsRegionalTieBody": "Kvalifikačné duely turnaja {cup} sú vyžrebované. Porazte na začiatku decembra tím {rival} a postúpite do skupín."
+  "newsRegionalTieBody": "Kvalifikačné duely turnaja {cup} sú vyžrebované. Porazte na začiatku decembra tím {rival} a postúpite do skupín.",
+  "campaignSiberiaTitle": "Dlhá cesta",
+  "campaignSiberiaTwist": "Sibír vstupuje do Ázie: rozľahlý zväz, kde je každý zápas dlhou cestou, na tridsať cyklov",
+  "campaignSiberiaIntro": "Hráči Sibíri pôsobia v kluboch naprieč tuctom časových pásiem a jej štadióny delia hodiny letu. Každé reprezentačné okno sa začína cestou: jedenásť hodín vo vzduchu pred kvalifikáciou nie je nič nezvyčajné a účet za cestovanie pristane na stole zväzu. Vyber, kde hrať doma, či na blízkom štadióne, alebo na veľkom ďaleko na východe, a nechaj zimu, nech urobí svoje. Tridsať cyklov na cestu zo 150. miesta na svete do vyraďovacej fázy majstrovstiev Ázie, potom na majstrovstvá sveta a ďalej.",
+  "campaignSiberiaGoal": "Dostaň Sibír zo skupiny na majstrovstvách Ázie",
+  "campaignStars1Siberia": "Postup zo skupiny na majstrovstvách Ázie",
+  "campaignStars2Siberia": "Účasť na záverečnom turnaji majstrovstiev sveta",
+  "campaignStars3Siberia": "Postup zo skupiny na majstrovstvách sveta",
+  "campaignVerdictSiberiaWon": "Od Ťumene po Jakutsk, tá dlhá cesta stála za každú hodinu.",
+  "campaignVerdictSiberiaLost": "Tentoraz vyhrali vzdialenosti. Cesta tu ostáva pre toho, kto príde po tebe.",
+  "msgSiberiaTripTitle": "{hours} hodín vo vzduchu pred zápasom",
+  "msgSiberiaTripBody": "Tím letí {km} km na zápas s tímom {opponent}. Počítaj s ťažkými nohami: taká dlhá cesta hráčom uberie sviežosť a zväz platí za každý kilometer.",
+  "venueSiberiaTravel": "Cesta tímu {km} km"
 }

@@ -473,6 +473,8 @@ enum MsgKey {
   msgSaCupInviteOffTitle,
   msgSaCupInviteLapsedBody,
   msgSaCupInviteWithdrawnBody,
+  msgSiberiaTripTitle,
+  msgSiberiaTripBody,
 }
 
 /// The words for one [MsgText], in the language of [l].
@@ -1035,6 +1037,8 @@ String renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.msgStadiumMovedBody => l.msgStadiumMovedBody(s(0), s(1)),
     MsgKey.youthInjuryTitle => l.youthInjuryTitle(s(0), s(1)),
     MsgKey.youthInjuryBody => l.youthInjuryBody(s(0), s(1), n(2)),
+    MsgKey.msgSiberiaTripTitle => l.msgSiberiaTripTitle(n(0)),
+    MsgKey.msgSiberiaTripBody => l.msgSiberiaTripBody(s(0), n(1)),
   };
 }
 

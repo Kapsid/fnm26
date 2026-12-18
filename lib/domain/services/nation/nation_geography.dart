@@ -243,6 +243,8 @@ abstract final class NationGeography {
     'VAN': 'melanesia',
     // Antarctica, a dormant nation: nobody's neighbour.
     'ATA': 'antarctica',
+    // Siberia, a dormant nation: the north of Asia.
+    'SIB': 'northAsia',
   };
 
   /// The subregion for [code], falling back to [fallback] (e.g. the

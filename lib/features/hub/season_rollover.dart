@@ -102,6 +102,14 @@ extension SeasonRollover on SeasonService {
         .read(stadiums2ServiceProvider)
         .closeCycle(careerId, career.cyclePointer);
     var budget = money.balance;
+    // The Long Road (a Siberia run only): the cycle's travel bill, every
+    // match's flights and hotels by its distance, out of the balance banked.
+    // Zero in every other career.
+    final travelBill = await siberiaCycleBill(
+      _ref,
+      career,
+      career.cyclePointer,
+    );
     final stadiumIncome = money.stadiumIncome;
     final next = career.cyclePointer + 1;
     // Banked once. The rollover is not one transaction: a run killed after
@@ -146,6 +154,7 @@ extension SeasonRollover on SeasonService {
           );
         }
       }
+      budget = (budget - travelBill).clamp(0, budget).toInt();
       budget = await _ref
           .read(hostBidServiceProvider)
           .settlePledges(

@@ -23976,4 +23976,54 @@ class AppLocalizationsDe extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'Die Qualifikationsspiele für den Wettbewerb $cup sind ausgelost. Schlagt Anfang Dezember $rival, dann seid ihr in der Gruppenphase.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'Der lange Weg';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Sibirien tritt Asien bei: ein riesiger Verband, in dem jedes Spiel eine lange Reise ist, für dreißig Zyklen';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Sibiriens Spieler sind über Vereine in einem Dutzend Zeitzonen verteilt, und zwischen seinen Stadien liegen Flugstunden. Jedes Länderspielfenster beginnt mit einer Reise: elf Stunden in der Luft vor einem Qualifikationsspiel sind nichts Ungewöhnliches, und die Reisekosten landen auf dem Tisch des Verbands. Wähle, wo du zu Hause spielst, im nahen Stadion oder im großen weit im Osten, und lass den Winter seinen Teil tun. Dreißig Zyklen, um vom 150. Platz der Welt in die K.-o.-Runde der Asienmeisterschaft zu kommen, dann zu einer Weltmeisterschaft und weiter.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Führe Sibirien bei einer Asienmeisterschaft aus der Gruppe';
+
+  @override
+  String get campaignStars1Siberia =>
+      'Bei einer Asienmeisterschaft die Gruppe überstehen';
+
+  @override
+  String get campaignStars2Siberia =>
+      'Eine Weltmeisterschaftsendrunde erreichen';
+
+  @override
+  String get campaignStars3Siberia =>
+      'Bei einer Weltmeisterschaft die Gruppe überstehen';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'Von Tjumen bis Jakutsk: Der lange Weg war jede Stunde wert.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Diesmal haben die Entfernungen gewonnen. Der Weg bleibt für die, die nach dir kommen.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours Stunden in der Luft vor dem Spiel';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'Die Mannschaft fliegt $km km zum Spiel gegen $opponent. Rechne mit schweren Beinen: Eine so lange Reise kostet die Spieler Frische, und der Verband zahlt jeden Kilometer.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Reise der Mannschaft $km km';
+  }
 }

@@ -23797,4 +23797,52 @@ class AppLocalizationsNb extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'Kvalifiseringskampene til $cup er trukket. Slå $rival i starten av desember, så er dere med i gruppespillet.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'Den lange veien';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Sibir blir med i Asia: et enormt forbund der hver kamp er en lang reise, i tretti sykluser';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Sibirs spillere er spredt på klubber i et dusin tidssoner, og det er timer med fly mellom stadionene. Hvert landskapsvindu begynner med en reise: elleve timer i lufta før en kvalifiseringskamp er ikke noe uvanlig, og regningen for reisene havner på forbundets bord. Velg hvor du spiller hjemme, på det nære stadionet eller på det store langt mot øst, og la vinteren gjøre sitt. Tretti sykluser for å komme fra 150.-plass i verden til utslagsrundene i det asiatiske mesterskapet, så til et VM og videre.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Før Sibir videre fra gruppen i et asiatisk mesterskap';
+
+  @override
+  String get campaignStars1Siberia =>
+      'Gå videre fra gruppen i et asiatisk mesterskap';
+
+  @override
+  String get campaignStars2Siberia => 'Nå et VM-sluttspill';
+
+  @override
+  String get campaignStars3Siberia => 'Gå videre fra gruppen i et VM';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'Fra Tjumen til Jakutsk var den lange veien verdt hver eneste time.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Denne gangen vant avstandene. Veien ligger der fortsatt for dem som kommer etter deg.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours timer i lufta før kampen';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'Laget flyr $km km til kampen mot $opponent. Regn med tunge bein: en så lang reise koster spillerne friskhet, og forbundet betaler hver kilometer.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Lagets reise $km km';
+  }
 }

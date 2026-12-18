@@ -917,6 +917,44 @@ void main() {
     });
   });
 
+  group('Siberia', () {
+    const def = Campaigns.siberia;
+    // Its world: Guam out, Siberia in (what forCareer gives the run).
+    final world = campaignWorld(def, nations);
+
+    test("its world swaps Guam for Siberia and keeps Asia's 46", () {
+      expect(world, hasLength(nations.length));
+      expect(world.map((n) => n.id), isNot(contains(164)));
+      expect(
+        world.where((n) => n.confederation == Confederation.asia),
+        hasLength(46),
+      );
+      expect(world.firstWhere((n) => n.id == 219).ranking, 150);
+    });
+
+    test('seed 219 keeps Siberia from hosting either championship in all '
+        'thirty cycles of its run', () {
+      expect(def.rngSeed, 219);
+      expect(def.cycles, 30);
+      expect(def.unlimited, isFalse);
+      for (var cycle = 0; cycle < def.cycles; cycle++) {
+        final world0 = WorldCupHosts.hostsFor(
+          year: CareerService.worldCupYear(cycle),
+          nations: world,
+          seed: def.rngSeed,
+        );
+        final asia = WorldCupHosts.continentalHostsFor(
+          confederation: Confederation.asia,
+          cycle: cycle,
+          seed: def.rngSeed,
+          nations: world,
+        );
+        expect(world0, isNot(contains(219)), reason: 'cycle $cycle');
+        expect(asia, isNot(contains(219)), reason: 'cycle $cycle');
+      }
+    });
+  });
+
   group('Isle of Man', () {
     const def = Campaigns.isleOfMan;
     final world = campaignWorld(def, nations);

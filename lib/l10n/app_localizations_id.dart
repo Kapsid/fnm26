@@ -23711,4 +23711,51 @@ class AppLocalizationsId extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'Undian laga kualifikasi $cup sudah dilakukan. Kalahkan $rival awal Desember dan kamu lolos ke fase grup.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'Jalan Panjang';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Siberia bergabung dengan Asia: federasi luas tempat setiap pertandingan adalah perjalanan jauh, selama tiga puluh siklus';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Para pemain Siberia tersebar di klub-klub di selusin zona waktu, dan stadion-stadionnya terpisah berjam-jam penerbangan. Setiap jeda internasional dimulai dengan perjalanan: sebelas jam di udara sebelum laga kualifikasi bukan hal aneh, dan tagihan perjalanan mendarat di meja federasi. Pilih di mana bermain kandang, di stadion yang dekat atau di stadion besar yang jauh di timur, dan biarkan musim dingin ikut bekerja. Tiga puluh siklus untuk naik dari peringkat 150 dunia ke babak gugur Kejuaraan Asia, lalu ke Kejuaraan Dunia, dan lebih jauh lagi.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Bawa Siberia lolos dari fase grup di Kejuaraan Asia';
+
+  @override
+  String get campaignStars1Siberia => 'Lolos dari fase grup di Kejuaraan Asia';
+
+  @override
+  String get campaignStars2Siberia => 'Mencapai putaran final Kejuaraan Dunia';
+
+  @override
+  String get campaignStars3Siberia => 'Lolos dari fase grup di Kejuaraan Dunia';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'Dari Tyumen sampai Yakutsk, jalan panjang ini sepadan dengan setiap jamnya.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Kali ini jarak yang menang. Jalannya masih ada untuk siapa pun yang datang sesudahmu.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours jam di udara sebelum pertandingan';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'Tim terbang $km km untuk menghadapi $opponent. Bersiaplah untuk kaki yang berat: perjalanan sejauh ini menguras kesegaran pemain, dan federasi membayar setiap kilometernya.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Perjalanan tim $km km';
+  }
 }

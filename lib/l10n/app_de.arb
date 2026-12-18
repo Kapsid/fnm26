@@ -6014,5 +6014,17 @@
   "matchTinyPanArab": "Panarab.",
   "tourZoneArabWorld": "ARABISCHE WELT",
   "newsRegionalTieTitle": "{cup}: ein Qualifikationsspiel",
-  "newsRegionalTieBody": "Die Qualifikationsspiele für den Wettbewerb {cup} sind ausgelost. Schlagt Anfang Dezember {rival}, dann seid ihr in der Gruppenphase."
+  "newsRegionalTieBody": "Die Qualifikationsspiele für den Wettbewerb {cup} sind ausgelost. Schlagt Anfang Dezember {rival}, dann seid ihr in der Gruppenphase.",
+  "campaignSiberiaTitle": "Der lange Weg",
+  "campaignSiberiaTwist": "Sibirien tritt Asien bei: ein riesiger Verband, in dem jedes Spiel eine lange Reise ist, für dreißig Zyklen",
+  "campaignSiberiaIntro": "Sibiriens Spieler sind über Vereine in einem Dutzend Zeitzonen verteilt, und zwischen seinen Stadien liegen Flugstunden. Jedes Länderspielfenster beginnt mit einer Reise: elf Stunden in der Luft vor einem Qualifikationsspiel sind nichts Ungewöhnliches, und die Reisekosten landen auf dem Tisch des Verbands. Wähle, wo du zu Hause spielst, im nahen Stadion oder im großen weit im Osten, und lass den Winter seinen Teil tun. Dreißig Zyklen, um vom 150. Platz der Welt in die K.-o.-Runde der Asienmeisterschaft zu kommen, dann zu einer Weltmeisterschaft und weiter.",
+  "campaignSiberiaGoal": "Führe Sibirien bei einer Asienmeisterschaft aus der Gruppe",
+  "campaignStars1Siberia": "Bei einer Asienmeisterschaft die Gruppe überstehen",
+  "campaignStars2Siberia": "Eine Weltmeisterschaftsendrunde erreichen",
+  "campaignStars3Siberia": "Bei einer Weltmeisterschaft die Gruppe überstehen",
+  "campaignVerdictSiberiaWon": "Von Tjumen bis Jakutsk: Der lange Weg war jede Stunde wert.",
+  "campaignVerdictSiberiaLost": "Diesmal haben die Entfernungen gewonnen. Der Weg bleibt für die, die nach dir kommen.",
+  "msgSiberiaTripTitle": "{hours} Stunden in der Luft vor dem Spiel",
+  "msgSiberiaTripBody": "Die Mannschaft fliegt {km} km zum Spiel gegen {opponent}. Rechne mit schweren Beinen: Eine so lange Reise kostet die Spieler Frische, und der Verband zahlt jeden Kilometer.",
+  "venueSiberiaTravel": "Reise der Mannschaft {km} km"
 }

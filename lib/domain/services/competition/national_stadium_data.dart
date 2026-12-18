@@ -1415,4 +1415,15 @@ const Map<int, List<(String, int)>> nationalStadiumData = {
   // Antarctica (dormant): a pitch rolled flat on the snow at Port
   // Meridian, its biggest station, and another at Aurora Station.
   218: [('Port Meridian', 1200), ('Aurora Station', 500)],
+  // Siberia (dormant): its grounds lie far apart. The biggest is in
+  // Irkutsk, far east of Novosibirsk, where the squad gathers; the
+  // Novosibirsk ground is the near one and a small one (see
+  // `SiberiaTravel`).
+  219: [
+    ('Irkutsk', 44000),
+    ('Krasnoyarsk', 30000),
+    ('Novosibirsk', 18000),
+    ('Omsk', 15000),
+    ('Yakutsk', 10000),
+  ],
 };

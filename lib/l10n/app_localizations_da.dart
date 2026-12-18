@@ -23811,4 +23811,52 @@ class AppLocalizationsDa extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'Kvalifikationskampene til $cup er trukket. Slå $rival i starten af december, så er I med i gruppespillet.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'Den lange vej';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Sibirien kommer med i Asien: et enormt forbund, hvor hver kamp er en lang rejse, i tredive cyklusser';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Sibiriens spillere er spredt over klubber i et dusin tidszoner, og der er timers flyvning mellem landets stadioner. Hver landskampsperiode begynder med en rejse: elleve timer i luften før en kvalifikationskamp er intet usædvanligt, og regningen for rejserne lander på forbundets bord. Vælg, hvor du spiller hjemme, på det nære stadion eller på det store langt mod øst, og lad vinteren gøre sit. Tredive cyklusser til at komme fra en 150.-plads i verden til knockoutfasen ved det asiatiske mesterskab, så til et VM og videre.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Før Sibirien videre fra gruppen ved et asiatisk mesterskab';
+
+  @override
+  String get campaignStars1Siberia =>
+      'Gå videre fra gruppen ved et asiatisk mesterskab';
+
+  @override
+  String get campaignStars2Siberia => 'Nå en VM-slutrunde';
+
+  @override
+  String get campaignStars3Siberia => 'Gå videre fra gruppen ved et VM';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'Fra Tjumen til Jakutsk var den lange vej hver eneste time værd.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Denne gang vandt afstandene. Vejen ligger der stadig for dem, der kommer efter dig.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours timer i luften før kampen';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'Holdet flyver $km km til kampen mod $opponent. Regn med tunge ben: så lang en rejse koster spillerne friskhed, og forbundet betaler hver kilometer.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Holdets rejse $km km';
+  }
 }

@@ -135,6 +135,7 @@ void main() {
         'texas',
         'vatican',
         'antarctica',
+        'siberia',
       ],
     );
   });
@@ -292,7 +293,7 @@ void main() {
     expect(def.goal, CampaignGoal.pointThenWinThenFinalRound);
     expect(def.difficulty, CampaignDifficulty.hard);
     expect(def.rngSeed, 218);
-    expect(Campaigns.all.last, def);
+    expect(Campaigns.all[Campaigns.all.length - 2], def);
     expect(Campaigns.byId('antarctica'), def);
   });
 

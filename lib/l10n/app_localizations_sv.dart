@@ -23803,4 +23803,52 @@ class AppLocalizationsSv extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'Kvalmatcherna till $cup är lottade. Slå $rival i början av december så är ni med i gruppspelet.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'Den långa vägen';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Sibirien går med i Asien: ett väldigt förbund där varje match är en lång resa, i trettio cykler';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Sibiriens spelare är utspridda i klubbar över ett dussin tidszoner, och mellan dess arenor är det timmar av flyg. Varje landslagsfönster börjar med en resa: elva timmar i luften före en kvalmatch är inget ovanligt, och notan för resorna landar på förbundets bord. Välj var du spelar hemma, på den närbelägna arenan eller på den stora långt österut, och låt vintern göra sitt. Trettio cykler för att ta sig från 150:e plats i världen till slutspelet i asiatiska mästerskapet, sedan till ett VM och vidare.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Ta Sibirien vidare från gruppen i ett asiatiskt mästerskap';
+
+  @override
+  String get campaignStars1Siberia =>
+      'Gå vidare från gruppen i ett asiatiskt mästerskap';
+
+  @override
+  String get campaignStars2Siberia => 'Nå en VM-slutturnering';
+
+  @override
+  String get campaignStars3Siberia => 'Gå vidare från gruppen i ett VM';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'Från Tiumen till Jakutsk var den långa vägen värd varenda timme.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Den här gången vann avstånden. Vägen finns kvar för dem som kommer efter dig.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours timmar i luften före matchen';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'Laget flyger $km km till matchen mot $opponent. Räkna med tunga ben: en så lång resa kostar spelarna fräschhet, och förbundet betalar varje kilometer.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Lagets resa $km km';
+  }
 }

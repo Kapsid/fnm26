@@ -359,7 +359,8 @@ campaignProgressProvider = FutureProvider.autoDispose
           def.goal == CampaignGoal.qualifyBothThenWorldTitle ||
           def.goal == CampaignGoal.titleTreble ||
           def.goal == CampaignGoal.hostOutOfGroupThenQuarterThenSemi ||
-          def.goal == CampaignGoal.qualifyWorldThenSemiThenTitle;
+          def.goal == CampaignGoal.qualifyWorldThenSemiThenTitle ||
+          def.goal == CampaignGoal.outOfGroupThenWorldThenKnockout;
       final cycleRuns = <({int ordinal, bool over})>[];
       final worldRuns = <({int ordinal, bool over})>[];
       // Read once: a century-long campaign has up to 24 past cycles.
@@ -508,6 +509,12 @@ campaignProgressProvider = FutureProvider.autoDispose
             won: milestones.win,
             finalRound: milestones.finalRound,
           ),
+        CampaignGoal.outOfGroupThenWorldThenKnockout => longRoadStars(
+          bestContinental: bestOrdinal,
+          bestWorld: worldRuns
+              .map((r) => r.ordinal)
+              .reduce((a, b) => a > b ? a : b),
+        ),
       };
       var settled = switch (def.goal) {
         CampaignGoal.qualifyContinental => run.over,
@@ -552,6 +559,8 @@ campaignProgressProvider = FutureProvider.autoDispose
         CampaignGoal.qualifyWorldThenSemiThenTitle => reached == 3,
         // A run with no end has nothing else to end it.
         CampaignGoal.pointThenWinThenFinalRound => reached == 3,
+        // The knockouts of a World Championship end the long road.
+        CampaignGoal.outOfGroupThenWorldThenKnockout => reached == 3,
       };
       // A cycle is over. At the end of the campaign's LAST cycle whatever is
       // still open is judged as it stands; at the end of any cycle a manager

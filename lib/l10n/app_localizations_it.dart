@@ -23920,4 +23920,54 @@ class AppLocalizationsIt extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'Sorteggiati gli spareggi di qualificazione della $cup. Batti $rival a inizio dicembre e sei nella fase a gironi.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'La lunga strada';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'La Siberia entra in Asia: una federazione immensa in cui ogni partita è un lungo viaggio, per trenta cicli';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'I giocatori della Siberia sono sparsi in club su una dozzina di fusi orari, e i suoi stadi sono a ore di volo l\'uno dall\'altro. Ogni finestra comincia con un viaggio: undici ore in volo prima di una qualificazione non sono una rarità, e il conto dei viaggi arriva sulla scrivania della federazione. Scegli dove giocare in casa, nello stadio vicino o in quello grande lontano a est, e lascia che l\'inverno faccia la sua parte. Trenta cicli per passare dal 150º posto al mondo alla fase a eliminazione diretta del Campionato asiatico, poi a un Mondiale e oltre.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Porta la Siberia oltre la fase a gironi di un Campionato asiatico';
+
+  @override
+  String get campaignStars1Siberia =>
+      'Superare la fase a gironi di un Campionato asiatico';
+
+  @override
+  String get campaignStars2Siberia =>
+      'Raggiungere la fase finale di un Mondiale';
+
+  @override
+  String get campaignStars3Siberia =>
+      'Superare la fase a gironi di un Mondiale';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'Da Tjumen\' a Jakutsk, la lunga strada è valsa ogni ora.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Stavolta hanno vinto le distanze. La strada resta lì per chi verrà dopo.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours ore in volo prima della partita';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'La squadra vola per $km km per affrontare $opponent. Aspettati gambe pesanti: un viaggio così lungo toglie freschezza ai giocatori, e la federazione paga ogni chilometro.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Viaggio della squadra $km km';
+  }
 }

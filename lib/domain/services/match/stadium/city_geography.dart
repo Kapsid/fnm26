@@ -1368,6 +1368,19 @@ abstract final class CityGeography {
       'Mukalla': 'c',
     },
 
+    // Siberia (dormant): its cities on the great rivers, the taiga round
+    // them, the mountains by Lake Baikal behind Irkutsk.
+    'SIB': {
+      'Novosibirsk': 'ri',
+      'Irkutsk': 'rm',
+      'Krasnoyarsk': 'rm',
+      'Omsk': 'r',
+      'Yakutsk': 'rf',
+      'Tomsk': 'f',
+      'Barnaul': 'r',
+      'Tyumen': 'r',
+    },
+
     // --- Oceania -----------------------------------------------------------
     // Antarctica (dormant): research stations on the coast, the ice
     // sheet's ridges behind them.

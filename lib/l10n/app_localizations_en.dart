@@ -23853,4 +23853,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'The $cup qualifying ties are drawn. Beat $rival in early December and you are in the group stage.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'The Long Road';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Siberia joins Asia: a vast federation where every match is a long journey, for thirty cycles';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Siberia\'s players are spread over clubs in a dozen time zones, and its grounds lie a flight apart. Every window starts with a journey: eleven hours in the air before a qualifier is nothing unusual, and the travel bill lands on the federation\'s desk. Choose where to play at home, the near ground or the big one far to the east, and let the winter do its part. Thirty cycles to go from 150th in the world to the knockouts of the Asian Championship, then to a World Championship, and further.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Get Siberia out of the group at an Asian Championship';
+
+  @override
+  String get campaignStars1Siberia =>
+      'Get out of the group at an Asian Championship';
+
+  @override
+  String get campaignStars2Siberia => 'Reach a World Championship finals';
+
+  @override
+  String get campaignStars3Siberia =>
+      'Get out of the group at a World Championship';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'From Tyumen to Yakutsk, the long road was worth every hour of it.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'The distances won this time. The road is still there for whoever comes next.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours hours in the air before the match';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'The squad flies $km km to face $opponent. Expect heavy legs: a trip this long costs the players some of their freshness, and the federation pays for every kilometre.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Squad travel $km km';
+  }
 }

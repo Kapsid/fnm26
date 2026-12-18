@@ -6014,5 +6014,17 @@
   "matchTinyPanArab": "Pan-Arab",
   "tourZoneArabWorld": "MUNDONG ARABE",
   "newsRegionalTieTitle": "{cup}: isang qualifying tie",
-  "newsRegionalTieBody": "Nabunot na ang mga qualifying tie ng {cup}. Talunin ang {rival} sa unang bahagi ng Disyembre at nasa group stage ka na."
+  "newsRegionalTieBody": "Nabunot na ang mga qualifying tie ng {cup}. Talunin ang {rival} sa unang bahagi ng Disyembre at nasa group stage ka na.",
+  "campaignSiberiaTitle": "Ang Mahabang Daan",
+  "campaignSiberiaTwist": "Sumali ang Siberia sa Asia: isang napakalawak na federation kung saan bawat laban ay mahabang biyahe, sa loob ng tatlumpung cycle",
+  "campaignSiberiaIntro": "Nakakalat ang mga manlalaro ng Siberia sa mga club sa isang dosenang time zone, at ilang oras ng lipad ang pagitan ng mga istadyum nito. Nagsisimula ang bawat window sa isang biyahe: labing-isang oras sa himpapawid bago ang isang qualifier ay pangkaraniwan lang, at bumabagsak sa mesa ng federation ang bayarin sa biyahe. Piliin kung saan maglalaro sa bahay, sa malapit na istadyum o sa malaking istadyum sa malayong silangan, at hayaang gawin ng taglamig ang bahagi nito. Tatlumpung cycle para umakyat mula ika-150 sa mundo hanggang sa knockout ng Asian Championship, saka sa isang World Championship at higit pa.",
+  "campaignSiberiaGoal": "Ilampas ang Siberia sa group stage ng isang Asian Championship",
+  "campaignStars1Siberia": "Lumampas sa group stage ng isang Asian Championship",
+  "campaignStars2Siberia": "Makarating sa finals ng isang World Championship",
+  "campaignStars3Siberia": "Lumampas sa group stage ng isang World Championship",
+  "campaignVerdictSiberiaWon": "Mula Tyumen hanggang Yakutsk, sulit ang bawat oras ng mahabang daan.",
+  "campaignVerdictSiberiaLost": "Ang layo ang nanalo ngayon. Nariyan pa rin ang daan para sa mga susunod sa iyo.",
+  "msgSiberiaTripTitle": "{hours} oras sa himpapawid bago ang laban",
+  "msgSiberiaTripBody": "Lilipad ang koponan nang {km} km para harapin ang {opponent}. Asahan ang mabibigat na binti: ang ganito kahabang biyahe ay nagpapapagod sa mga manlalaro, at binabayaran ng federation ang bawat kilometro.",
+  "venueSiberiaTravel": "Biyahe ng koponan {km} km"
 }

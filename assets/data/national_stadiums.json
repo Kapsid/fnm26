@@ -5240,5 +5240,27 @@
    "city": "Aurora Station",
    "seats": 500
   }
+ ],
+ "219": [
+  {
+   "city": "Irkutsk",
+   "seats": 44000
+  },
+  {
+   "city": "Krasnoyarsk",
+   "seats": 30000
+  },
+  {
+   "city": "Novosibirsk",
+   "seats": 18000
+  },
+  {
+   "city": "Omsk",
+   "seats": 15000
+  },
+  {
+   "city": "Yakutsk",
+   "seats": 10000
+  }
  ]
 }

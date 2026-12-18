@@ -36398,6 +36398,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The {cup} qualifying ties are drawn. Beat {rival} in early December and you are in the group stage.'**
   String newsRegionalTieBody(String cup, String rival);
+
+  /// Campaign title: The Long Road, Siberia, a fictional football federation of a vast cold region in the Asian confederation, where every match means long travel. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'The Long Road'**
+  String get campaignSiberiaTitle;
+
+  /// One-line twist of The Long Road campaign: Siberia joins the Asian confederation, every match is a long journey, and the run lasts thirty cycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Siberia joins Asia: a vast federation where every match is a long journey, for thirty cycles'**
+  String get campaignSiberiaTwist;
+
+  /// Brief screen introduction of The Long Road campaign: Siberia (a fictional football federation of a vast region): players spread over clubs in many time zones, grounds far apart, long flights before matches, travel costs paid by the federation, a choice between a near small home ground and a big far one, the cold winter as a home edge; thirty cycles from 150th in the world to the Asian Championship knockouts, a World Championship and beyond.
+  ///
+  /// In en, this message translates to:
+  /// **'Siberia\'s players are spread over clubs in a dozen time zones, and its grounds lie a flight apart. Every window starts with a journey: eleven hours in the air before a qualifier is nothing unusual, and the travel bill lands on the federation\'s desk. Choose where to play at home, the near ground or the big one far to the east, and let the winter do its part. Thirty cycles to go from 150th in the world to the knockouts of the Asian Championship, then to a World Championship, and further.'**
+  String get campaignSiberiaIntro;
+
+  /// One-line goal of The Long Road campaign (its first star): get Siberia out of the group stage at an Asian Championship.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Siberia out of the group at an Asian Championship'**
+  String get campaignSiberiaGoal;
+
+  /// What earns the first star in The Long Road campaign: get out of the group stage at an Asian Championship.
+  ///
+  /// In en, this message translates to:
+  /// **'Get out of the group at an Asian Championship'**
+  String get campaignStars1Siberia;
+
+  /// What earns the second star in The Long Road campaign: reach a World Championship finals tournament.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a World Championship finals'**
+  String get campaignStars2Siberia;
+
+  /// What earns the third star in The Long Road campaign: get out of the group stage at a World Championship.
+  ///
+  /// In en, this message translates to:
+  /// **'Get out of the group at a World Championship'**
+  String get campaignStars3Siberia;
+
+  /// Campaign verdict, under the stamp, for a Long Road (Siberia) run with a star. Tyumen and Yakutsk are Siberian cities at either end of the region. One sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'From Tyumen to Yakutsk, the long road was worth every hour of it.'**
+  String get campaignVerdictSiberiaWon;
+
+  /// Campaign verdict, under the stamp, for a Long Road (Siberia) run with no star. One or two sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'The distances won this time. The road is still there for whoever comes next.'**
+  String get campaignVerdictSiberiaLost;
+
+  /// Inbox title, The Long Road campaign (Siberia): before a long trip, the hours the squad spends flying to the match.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} hours in the air before the match'**
+  String msgSiberiaTripTitle(int hours);
+
+  /// Inbox body, The Long Road campaign (Siberia): the squad flies {km} km to play {opponent} (a nation name); a trip this long costs the players freshness, and the federation pays the travel costs.
+  ///
+  /// In en, this message translates to:
+  /// **'The squad flies {km} km to face {opponent}. Expect heavy legs: a trip this long costs the players some of their freshness, and the federation pays for every kilometre.'**
+  String msgSiberiaTripBody(String opponent, int km);
+
+  /// Home venue choice row, The Long Road campaign (Siberia) only: how far the squad travels from its base to this ground, in kilometres. Short label.
+  ///
+  /// In en, this message translates to:
+  /// **'Squad travel {km} km'**
+  String venueSiberiaTravel(int km);
 }
 
 class _AppLocalizationsDelegate

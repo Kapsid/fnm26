@@ -6014,5 +6014,17 @@
   "matchTinyPanArab": "Panarab.",
   "tourZoneArabWorld": "ŚWIAT ARABSKI",
   "newsRegionalTieTitle": "{cup}: mecz eliminacyjny",
-  "newsRegionalTieBody": "Rozlosowano mecze eliminacyjne turnieju {cup}. Pokonaj {rival} na początku grudnia, a zagrasz w fazie grupowej."
+  "newsRegionalTieBody": "Rozlosowano mecze eliminacyjne turnieju {cup}. Pokonaj {rival} na początku grudnia, a zagrasz w fazie grupowej.",
+  "campaignSiberiaTitle": "Długa droga",
+  "campaignSiberiaTwist": "Syberia dołącza do Azji: ogromna federacja, w której każdy mecz to długa podróż, na trzydzieści cykli",
+  "campaignSiberiaIntro": "Piłkarze Syberii grają w klubach rozrzuconych po kilkunastu strefach czasowych, a jej stadiony dzielą godziny lotu. Każde okno zaczyna się od podróży: jedenaście godzin w powietrzu przed meczem eliminacji to nic niezwykłego, a rachunek za podróże ląduje na biurku federacji. Wybierz, gdzie grać u siebie, na bliskim stadionie czy na dużym daleko na wschodzie, i pozwól zimie zrobić swoje. Trzydzieści cykli, by przejść ze 150. miejsca na świecie do fazy pucharowej mistrzostw Azji, potem na mistrzostwa świata i dalej.",
+  "campaignSiberiaGoal": "Wyprowadź Syberię z grupy na mistrzostwach Azji",
+  "campaignStars1Siberia": "Wyjść z grupy na mistrzostwach Azji",
+  "campaignStars2Siberia": "Awansować na turniej finałowy mistrzostw świata",
+  "campaignStars3Siberia": "Wyjść z grupy na mistrzostwach świata",
+  "campaignVerdictSiberiaWon": "Od Tiumeni po Jakuck: długa droga była warta każdej godziny.",
+  "campaignVerdictSiberiaLost": "Tym razem wygrały odległości. Droga czeka na tych, którzy przyjdą po tobie.",
+  "msgSiberiaTripTitle": "{hours} godzin w powietrzu przed meczem",
+  "msgSiberiaTripBody": "Drużyna leci {km} km na mecz z rywalem {opponent}. Licz się z ciężkimi nogami: tak długa podróż odbiera piłkarzom świeżość, a federacja płaci za każdy kilometr.",
+  "venueSiberiaTravel": "Podróż drużyny {km} km"
 }

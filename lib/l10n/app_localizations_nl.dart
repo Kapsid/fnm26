@@ -23919,4 +23919,52 @@ class AppLocalizationsNl extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'De kwalificatieduels voor de $cup zijn geloot. Versla $rival begin december en je speelt in de groepsfase.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'De lange weg';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Siberië sluit zich aan bij Azië: een enorme bond waar elke wedstrijd een lange reis is, voor dertig cycli';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'De spelers van Siberië zitten verspreid over clubs in een dozijn tijdzones, en tussen de stadions liggen uren vliegen. Elke interlandperiode begint met een reis: elf uur in de lucht voor een kwalificatieduel is niets bijzonders, en de reisrekening belandt op het bureau van de bond. Kies waar je thuis speelt, in het stadion dichtbij of in het grote ver in het oosten, en laat de winter zijn werk doen. Dertig cycli om van de 150e plaats van de wereld naar de knock-outfase van het Aziatisch kampioenschap te komen, dan naar een WK en verder.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Loods Siberië door de groepsfase van een Aziatisch kampioenschap';
+
+  @override
+  String get campaignStars1Siberia =>
+      'Door de groepsfase van een Aziatisch kampioenschap komen';
+
+  @override
+  String get campaignStars2Siberia => 'Een WK-eindronde halen';
+
+  @override
+  String get campaignStars3Siberia => 'Door de groepsfase van een WK komen';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'Van Tjoemen tot Jakoetsk: de lange weg was elk uur waard.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Deze keer wonnen de afstanden. De weg ligt er nog voor wie na jou komt.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours uur in de lucht voor de wedstrijd';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'De ploeg vliegt $km km naar het duel met $opponent. Reken op zware benen: zo\'n lange reis kost de spelers frisheid, en de bond betaalt elke kilometer.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Reis van de ploeg $km km';
+  }
 }

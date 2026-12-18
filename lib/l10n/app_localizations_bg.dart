@@ -23883,4 +23883,54 @@ class AppLocalizationsBg extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'Квалификационните мачове за $cup са изтеглени. Победете $rival в началото на декември и сте в груповата фаза.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'Дългият път';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Сибир се присъединява към Азия: огромна федерация, в която всеки мач е дълго пътуване, за тридесет цикъла';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Играчите на Сибир са пръснати по клубове в десетина часови пояса, а стадионите му делят часове полет. Всеки прозорец започва с пътуване: единадесет часа във въздуха преди квалификация не са нищо необичайно, а сметката за пътуванията пристига на бюрото на федерацията. Избери къде да играеш у дома, на близкия стадион или на големия далеч на изток, и остави зимата да свърши своето. Тридесет цикъла, за да стигнеш от 150-о място в света до елиминациите на Азиатското първенство, после до Световно първенство и по-нататък.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Изведи Сибир от групата на Азиатско първенство';
+
+  @override
+  String get campaignStars1Siberia =>
+      'Излизане от групата на Азиатско първенство';
+
+  @override
+  String get campaignStars2Siberia =>
+      'Класиране за финалите на Световно първенство';
+
+  @override
+  String get campaignStars3Siberia =>
+      'Излизане от групата на Световно първенство';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'От Тюмен до Якутск дългият път си струваше всеки час.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Този път победиха разстоянията. Пътят остава за тези, които идват след теб.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours часа във въздуха преди мача';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'Отборът лети $km км за мача срещу $opponent. Очаквай тежки крака: толкова дълго пътуване отнема от свежестта на играчите, а федерацията плаща всеки километър.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Пътуване на отбора $km км';
+  }
 }

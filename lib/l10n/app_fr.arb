@@ -6014,5 +6014,17 @@
   "matchTinyPanArab": "Panarabe",
   "tourZoneArabWorld": "MONDE ARABE",
   "newsRegionalTieTitle": "{cup} : un barrage de qualification",
-  "newsRegionalTieBody": "Les barrages de qualification de la compétition {cup} sont tirés. Battez {rival} début décembre et vous serez en phase de groupes."
+  "newsRegionalTieBody": "Les barrages de qualification de la compétition {cup} sont tirés. Battez {rival} début décembre et vous serez en phase de groupes.",
+  "campaignSiberiaTitle": "La longue route",
+  "campaignSiberiaTwist": "La Sibérie rejoint l'Asie, une immense fédération où chaque match est un long voyage, pour trente cycles",
+  "campaignSiberiaIntro": "Les joueurs sibériens sont répartis dans des clubs sur une douzaine de fuseaux horaires, et ses stades sont à des heures de vol les uns des autres. Chaque fenêtre commence par un voyage. Onze heures d'avion avant un match de qualification n'ont rien d'exceptionnel, et la facture des déplacements atterrit sur le bureau de la fédération. Choisis où jouer à domicile, le stade proche ou le grand stade loin à l'est, et laisse l'hiver faire sa part. Trente cycles pour passer de la 150e place mondiale à la phase à élimination directe du Championnat d'Asie, puis à un Championnat du monde, et plus loin encore.",
+  "campaignSiberiaGoal": "Sortir la Sibérie de la phase de groupes d'un Championnat d'Asie",
+  "campaignStars1Siberia": "Sortir de la phase de groupes d'un Championnat d'Asie",
+  "campaignStars2Siberia": "Atteindre la phase finale d'un Championnat du monde",
+  "campaignStars3Siberia": "Sortir de la phase de groupes d'un Championnat du monde",
+  "campaignVerdictSiberiaWon": "De Tioumen à Iakoutsk, la longue route valait chacune de ses heures.",
+  "campaignVerdictSiberiaLost": "Les distances ont gagné cette fois. La route reste ouverte pour ceux qui viendront après toi.",
+  "msgSiberiaTripTitle": "{hours} heures d'avion avant le match",
+  "msgSiberiaTripBody": "L'équipe parcourt {km} km pour affronter {opponent}. Attends-toi à des jambes lourdes. Un voyage aussi long coûte de la fraîcheur aux joueurs, et la fédération paie chaque kilomètre.",
+  "venueSiberiaTravel": "Trajet de l'équipe {km} km"
 }

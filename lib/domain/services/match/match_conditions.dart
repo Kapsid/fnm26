@@ -29,7 +29,10 @@ enum ClimateBand {
   // Antarctica's coast, in the northern calendar (a southern nation's
   // months are shifted): barely above freezing at the height of its
   // summer, twenty below in its winter.
-  polar([-1, -4, -9, -14, -18, -20, -22, -21, -18, -12, -6, -2]);
+  polar([-1, -4, -9, -14, -18, -20, -22, -21, -18, -12, -6, -2]),
+  // Siberia's cities (a dormant nation): a long hard winter, the autumn
+  // windows already below freezing, a short warm summer.
+  siberian([-17, -14, -5, 4, 12, 18, 21, 18, 11, 3, -7, -14]);
 
   const ClimateBand(this.monthly);
 
@@ -487,6 +490,8 @@ abstract final class MatchClimate {
     // Antarctica (dormant), added to Oceania: the coldest place a
     // match is played.
     218: ClimateBand.polar,
+    // Siberia (dormant), in Guam's place: its long frozen winter.
+    219: ClimateBand.siberian,
     // Belarus (dormant, in new careers from 1.0.9): cold winters, warm
     // summers.
     6: ClimateBand.continental,
@@ -635,6 +640,21 @@ class MatchConditions {
   static const int hazeExtraHeat = 2;
   static const int hazeFloor = 31;
 
+  /// From this temperature down a Siberian ground's cold costs the legs of
+  /// a side not raised in such winters (see [coldDrainPerDegree]).
+  static const int coldFrom = 0;
+
+  /// Extra drain per degree below [coldFrom] on a Siberian ground, for a
+  /// side whose own coldest month is milder than [coldUsedTo]: at -7 in
+  /// November about 0.08, a tenth of what La Paz's thin air costs. Read
+  /// only where the ground's climate is [ClimateBand.siberian], so no other
+  /// ground in the world plays any differently.
+  static const double coldDrainPerDegree = 0.012;
+
+  /// A side whose home climate's coldest month reaches this is used to the
+  /// cold and pays nothing.
+  static const int coldUsedTo = -10;
+
   /// The conditions at [city] in [groundNationId] in [month] (1-12), for
   /// [homeNationId] hosting [awayNationId], in [weather].
   factory MatchConditions.at({
@@ -673,13 +693,26 @@ class MatchConditions {
       return heatDrainPerDegree * hot * _heatTolerance(nationId);
     }
 
+    // A Siberian ground's frozen evening: the cold costs a side from a
+    // milder climate, never the side used to it. Carried in the heat drain
+    // (both are the weather's toll on the legs), so the engine and the
+    // background simulator read it with no new term.
+    final siberian =
+        MatchClimate.bandOf(groundNationId, city: city) == ClimateBand.siberian;
+    double cold(int nationId) {
+      if (!siberian || temperature >= coldFrom) return 0;
+      final coldest = MatchClimate.bandOf(nationId).monthly.reduce(min);
+      if (coldest <= coldUsedTo) return 0;
+      return coldDrainPerDegree * (coldFrom - temperature);
+    }
+
     return MatchConditions(
       altitude: altitude,
       temperature: temperature,
       homeAltitudeDrain: thinAir(homeNationId),
       awayAltitudeDrain: thinAir(awayNationId),
-      homeHeatDrain: heat(homeNationId),
-      awayHeatDrain: heat(awayNationId),
+      homeHeatDrain: heat(homeNationId) + cold(homeNationId),
+      awayHeatDrain: heat(awayNationId) + cold(awayNationId),
       weather: weather,
     );
   }

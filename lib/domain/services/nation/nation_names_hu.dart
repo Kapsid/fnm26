@@ -220,5 +220,6 @@ const Map<String, String> nationNamesHu = <String, String>{
   'TEX': 'Texas',
   'VAT': 'Vatikán',
   'ATA': 'Antarktisz',
+  'SIB': 'Szibéria',
   'ZIM': 'Zimbabwe',
 };

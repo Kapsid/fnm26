@@ -24132,4 +24132,51 @@ class AppLocalizationsAr extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'أُجريت قرعة المباريات التأهيلية في $cup. تغلّب على $rival في أوائل ديسمبر لتبلغ دور المجموعات.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'الطريق الطويل';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'سيبيريا تنضم إلى آسيا: اتحاد شاسع كل مباراة فيه رحلة طويلة، لمدة ثلاثين دورة';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'يتوزع لاعبو سيبيريا على أندية في اثنتي عشرة منطقة زمنية، وتفصل بين ملاعبها ساعات من الطيران. تبدأ كل فترة دولية برحلة، فإحدى عشرة ساعة في الجو قبل مباراة تصفيات أمر عادي، وتصل فاتورة السفر إلى مكتب الاتحاد. اختر أين تلعب على أرضك، في الملعب القريب أو في الملعب الكبير البعيد في الشرق، ودع الشتاء يقوم بدوره. ثلاثون دورة للانتقال من المركز 150 عالميًا إلى الأدوار الإقصائية في بطولة آسيا، ثم إلى بطولة العالم وأبعد.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'قُد سيبيريا إلى تجاوز دور المجموعات في بطولة آسيا';
+
+  @override
+  String get campaignStars1Siberia => 'تجاوز دور المجموعات في بطولة آسيا';
+
+  @override
+  String get campaignStars2Siberia => 'بلوغ النهائيات في بطولة العالم';
+
+  @override
+  String get campaignStars3Siberia => 'تجاوز دور المجموعات في بطولة العالم';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'من تيومين إلى ياكوتسك، كان الطريق الطويل يستحق كل ساعة.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'انتصرت المسافات هذه المرة. يبقى الطريق لمن يأتي بعدك.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours ساعة في الجو قبل المباراة';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'يطير الفريق $km كم لمواجهة $opponent. توقّع أرجلًا ثقيلة، فرحلة بهذا الطول تسلب اللاعبين شيئًا من نشاطهم، ويدفع الاتحاد ثمن كل كيلومتر.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'سفر الفريق $km كم';
+  }
 }

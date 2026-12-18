@@ -97,6 +97,7 @@ import 'package:fnm/domain/services/squad/nomination.dart';
 import 'package:fnm/domain/services/stats/spot_lines.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
 import 'package:fnm/domain/services/tactics/team_chemistry.dart';
+import 'package:fnm/features/campaign/siberia_travel_providers.dart';
 import 'package:fnm/features/achievements/achievement_providers.dart';
 import 'package:fnm/features/achievements/challenge_providers.dart'
     show challengesViewProvider;

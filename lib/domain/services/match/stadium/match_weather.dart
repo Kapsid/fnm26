@@ -72,6 +72,10 @@ abstract final class MatchWeather {
   /// any month and never rains.
   static const Set<String> polar = {'ATA'};
 
+  /// The Siberian winter (a dormant nation): snow, frost and the wind
+  /// that drives it into a blizzard from October to April.
+  static const Set<String> siberianWinter = {'SIB'};
+
   /// The wet maritime north: Britain, Ireland, the Low Countries and the
   /// Nordic coast.
   static const Set<String> wetNorth = {
@@ -285,6 +289,17 @@ abstract final class MatchWeather {
       if (band(0.18)) return WeatherKind.windy;
       if (band(0.08)) return WeatherKind.fog;
       if (band(evening || dark ? 0.3 : 0.15)) return WeatherKind.frostyNight;
+      return WeatherKind.clear;
+    }
+
+    if (siberianWinter.contains(c) && (m >= 10 || m <= 4)) {
+      // The deep of it (November to March) snows on a third of match days
+      // and drives the snow on a gale on a few more; the shoulders less.
+      final deep = m >= 11 || m <= 3;
+      if (band(deep ? 0.35 : 0.18)) return WeatherKind.snow;
+      if (band(deep ? 0.12 : 0.06)) return WeatherKind.windy;
+      if (band(0.06)) return WeatherKind.fog;
+      if (band(evening ? 0.35 : 0.2)) return WeatherKind.frostyNight;
       return WeatherKind.clear;
     }
 

@@ -24190,4 +24190,52 @@ class AppLocalizationsCs extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'Kvalifikační duely turnaje $cup jsou rozlosované. Porazte na začátku prosince tým $rival a postoupíte do skupin.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'Dlouhá cesta';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Sibiř vstupuje do Asie: rozlehlý svaz, kde je každý zápas dlouhou cestou, na třicet cyklů';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Hráči Sibiře působí v klubech napříč tuctem časových pásem a její stadiony dělí hodiny letu. Každé reprezentační okno začíná cestou: jedenáct hodin ve vzduchu před kvalifikací není nic neobvyklého a účet za cestování přistane na stole svazu. Vyber, kde hrát doma, zda na blízkém stadionu, nebo na velkém daleko na východě, a nech zimu, ať udělá své. Třicet cyklů na cestu ze 150. místa na světě do vyřazovací fáze mistrovství Asie, pak na mistrovství světa a dál.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Dostaň Sibiř ze skupiny na mistrovství Asie';
+
+  @override
+  String get campaignStars1Siberia => 'Postup ze skupiny na mistrovství Asie';
+
+  @override
+  String get campaignStars2Siberia =>
+      'Účast na závěrečném turnaji mistrovství světa';
+
+  @override
+  String get campaignStars3Siberia => 'Postup ze skupiny na mistrovství světa';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'Od Ťumeně po Jakutsk, ta dlouhá cesta stála za každou hodinu.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Tentokrát vyhrály vzdálenosti. Cesta tu zůstává pro toho, kdo přijde po tobě.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours hodin ve vzduchu před zápasem';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'Tým letí $km km k zápasu s týmem $opponent. Počítej s těžkýma nohama: tak dlouhá cesta hráčům ubere svěžest a svaz platí za každý kilometr.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Cesta týmu $km km';
+  }
 }

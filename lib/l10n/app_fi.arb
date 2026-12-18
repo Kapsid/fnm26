@@ -6014,5 +6014,17 @@
   "matchTinyPanArab": "Arab. cup",
   "tourZoneArabWorld": "ARABIMAAILMA",
   "newsRegionalTieTitle": "{cup}: karsintaottelu",
-  "newsRegionalTieBody": "Kilpailun {cup} karsintaottelut on arvottu. Voittakaa {rival} joulukuun alussa, niin pääsette lohkovaiheeseen."
+  "newsRegionalTieBody": "Kilpailun {cup} karsintaottelut on arvottu. Voittakaa {rival} joulukuun alussa, niin pääsette lohkovaiheeseen.",
+  "campaignSiberiaTitle": "Pitkä tie",
+  "campaignSiberiaTwist": "Siperia liittyy Aasiaan: valtava liitto, jossa jokainen ottelu on pitkä matka, kolmenkymmenen syklin ajan",
+  "campaignSiberiaIntro": "Siperian pelaajat ovat hajallaan seuroissa kymmenellä aikavyöhykkeellä, ja sen stadionien välillä on tuntien lennot. Jokainen maaotteluikkuna alkaa matkalla: yksitoista tuntia ilmassa ennen karsintaottelua ei ole mitään tavatonta, ja matkojen lasku päätyy liiton pöydälle. Valitse, missä pelaat kotona, lähellä olevalla stadionilla vai suurella kaukana idässä, ja anna talven tehdä osansa. Kolmekymmentä sykliä matkaan maailman 150. sijalta Aasian mestaruusturnauksen pudotuspeleihin, sitten MM-kisoihin ja pidemmälle.",
+  "campaignSiberiaGoal": "Vie Siperia jatkoon lohkosta Aasian mestaruusturnauksessa",
+  "campaignStars1Siberia": "Jatkoon lohkosta Aasian mestaruusturnauksessa",
+  "campaignStars2Siberia": "Pääsy MM-lopputurnaukseen",
+  "campaignStars3Siberia": "Jatkoon lohkosta MM-kisoissa",
+  "campaignVerdictSiberiaWon": "Tjumenista Jakutskiin pitkä tie oli jokaisen tunnin arvoinen.",
+  "campaignVerdictSiberiaLost": "Tällä kertaa etäisyydet voittivat. Tie odottaa niitä, jotka tulevat jälkeesi.",
+  "msgSiberiaTripTitle": "{hours} tuntia ilmassa ennen ottelua",
+  "msgSiberiaTripBody": "Joukkue lentää {km} km otteluun vastaan {opponent}. Varaudu raskaisiin jalkoihin: näin pitkä matka vie pelaajilta tuoreutta, ja liitto maksaa jokaisen kilometrin.",
+  "venueSiberiaTravel": "Joukkueen matka {km} km"
 }

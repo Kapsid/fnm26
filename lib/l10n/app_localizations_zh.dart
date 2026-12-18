@@ -22973,4 +22973,47 @@ class AppLocalizationsZh extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return '$cup资格赛抽签已完成。12月初击败$rival，即可进入小组赛。';
   }
+
+  @override
+  String get campaignSiberiaTitle => '漫漫长路';
+
+  @override
+  String get campaignSiberiaTwist => '西伯利亚加入亚洲：一个辽阔的足协，每场比赛都是一次长途跋涉，共三十个周期';
+
+  @override
+  String get campaignSiberiaIntro =>
+      '西伯利亚的球员分散在跨越十几个时区的俱乐部里，各个球场之间也相隔数小时航程。每个国际比赛窗口都从一次长途旅行开始：预选赛前在空中飞行十一个小时并不稀奇，差旅账单则落到足协的办公桌上。选择主场在哪里踢，是近处的球场，还是遥远东方的大球场，并让冬天发挥它的作用。用三十个周期，从世界第150位打进亚洲锦标赛的淘汰赛，再闯入世界锦标赛，走得更远。';
+
+  @override
+  String get campaignSiberiaGoal => '带领西伯利亚在亚洲锦标赛小组出线';
+
+  @override
+  String get campaignStars1Siberia => '在亚洲锦标赛小组出线';
+
+  @override
+  String get campaignStars2Siberia => '打进世界锦标赛决赛圈';
+
+  @override
+  String get campaignStars3Siberia => '在世界锦标赛小组出线';
+
+  @override
+  String get campaignVerdictSiberiaWon => '从秋明到雅库茨克，这条漫漫长路每一个小时都值得。';
+
+  @override
+  String get campaignVerdictSiberiaLost => '这一次，距离赢了。这条路仍在，留给后来的人。';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '赛前在空中飞行$hours小时';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return '球队飞行$km公里去迎战$opponent。准备好双腿沉重吧：这样的长途旅行会消耗球员的体能，而足协要为每一公里买单。';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return '球队行程 $km 公里';
+  }
 }

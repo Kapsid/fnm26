@@ -8,6 +8,9 @@ import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/features/campaign/campaign_providers.dart';
+import 'package:fnm/domain/services/campaign/campaigns.dart';
+import 'package:fnm/domain/services/campaign/siberia_travel.dart';
 import 'package:fnm/domain/services/federation/stadiums2/stadium_modules.dart';
 import 'package:fnm/domain/services/federation/stadiums2/ticket_price.dart';
 import 'package:fnm/features/federation/national_stadiums_screen.dart';
@@ -190,6 +193,58 @@ void main() {
       view!.current,
       view.options.firstWhere((o) => o.ground.key == picked).ground.ref,
     );
+  });
+
+  testWidgets('The Long Road: the venue picker shows each ground\'s travel', (
+    tester,
+  ) async {
+    final save = await seedSave(tester);
+    final career = await tester.runAsync(
+      () => save.container
+          .read(campaignServiceProvider)
+          .start(Campaigns.siberia, managerName: 'Me'),
+    );
+    final id = career!.id;
+    // Its first home match.
+    final fixtures = await tester.runAsync(
+      () => save.container
+          .read(competitionRepositoryProvider)
+          .fixturesForNation(id, Campaigns.siberia.nationId),
+    );
+    final home = fixtures!.firstWhere(
+      (f) => f.homeNationId == Campaigns.siberia.nationId && !f.hasResult,
+    );
+    final view = await tester.runAsync(
+      () => save.container.read(
+        venueOptionsProvider((careerId: id, fixtureId: home.id)).future,
+      ),
+    );
+    await pumpRoute(
+      tester,
+      save,
+      '${Routes.stadiumVenue}?careerId=$id&fixtureId=${home.id}',
+    );
+    expect(find.byKey(VenueChoiceScreen.pageKey), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    if (view == null || view.options.isEmpty) {
+      expect(find.byKey(VenueChoiceScreen.emptyKey), findsOneWidget);
+      return;
+    }
+    // Every ground carries its trip from the squad's base; the near one
+    // and the far one differ.
+    final km = {
+      for (final o in view.options)
+        SiberiaTravel.homeTripKm(o.ground.stadium.city),
+    };
+    expect(km.length, greaterThan(1));
+    final first = view.options.first.ground.key;
+    await tester.ensureVisible(
+      find.byKey(VenueChoiceScreen.optionKey(first)),
+    );
+    expect(find.byKey(VenueChoiceScreen.travelKey(first)), findsOneWidget);
+    expect(find.textContaining('SQUAD TRAVEL'), findsWidgets);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
   });
 
   testWidgets('the venue picker with no fixture to place shows its empty '

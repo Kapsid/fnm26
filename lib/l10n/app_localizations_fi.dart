@@ -23889,4 +23889,52 @@ class AppLocalizationsFi extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'Kilpailun $cup karsintaottelut on arvottu. Voittakaa $rival joulukuun alussa, niin pääsette lohkovaiheeseen.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'Pitkä tie';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Siperia liittyy Aasiaan: valtava liitto, jossa jokainen ottelu on pitkä matka, kolmenkymmenen syklin ajan';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Siperian pelaajat ovat hajallaan seuroissa kymmenellä aikavyöhykkeellä, ja sen stadionien välillä on tuntien lennot. Jokainen maaotteluikkuna alkaa matkalla: yksitoista tuntia ilmassa ennen karsintaottelua ei ole mitään tavatonta, ja matkojen lasku päätyy liiton pöydälle. Valitse, missä pelaat kotona, lähellä olevalla stadionilla vai suurella kaukana idässä, ja anna talven tehdä osansa. Kolmekymmentä sykliä matkaan maailman 150. sijalta Aasian mestaruusturnauksen pudotuspeleihin, sitten MM-kisoihin ja pidemmälle.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Vie Siperia jatkoon lohkosta Aasian mestaruusturnauksessa';
+
+  @override
+  String get campaignStars1Siberia =>
+      'Jatkoon lohkosta Aasian mestaruusturnauksessa';
+
+  @override
+  String get campaignStars2Siberia => 'Pääsy MM-lopputurnaukseen';
+
+  @override
+  String get campaignStars3Siberia => 'Jatkoon lohkosta MM-kisoissa';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'Tjumenista Jakutskiin pitkä tie oli jokaisen tunnin arvoinen.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Tällä kertaa etäisyydet voittivat. Tie odottaa niitä, jotka tulevat jälkeesi.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours tuntia ilmassa ennen ottelua';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'Joukkue lentää $km km otteluun vastaan $opponent. Varaudu raskaisiin jalkoihin: näin pitkä matka vie pelaajilta tuoreutta, ja liitto maksaa jokaisen kilometrin.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Joukkueen matka $km km';
+  }
 }

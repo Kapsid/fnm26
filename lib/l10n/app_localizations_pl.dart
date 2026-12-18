@@ -24020,4 +24020,52 @@ class AppLocalizationsPl extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'Rozlosowano mecze eliminacyjne turnieju $cup. Pokonaj $rival na początku grudnia, a zagrasz w fazie grupowej.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'Długa droga';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Syberia dołącza do Azji: ogromna federacja, w której każdy mecz to długa podróż, na trzydzieści cykli';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Piłkarze Syberii grają w klubach rozrzuconych po kilkunastu strefach czasowych, a jej stadiony dzielą godziny lotu. Każde okno zaczyna się od podróży: jedenaście godzin w powietrzu przed meczem eliminacji to nic niezwykłego, a rachunek za podróże ląduje na biurku federacji. Wybierz, gdzie grać u siebie, na bliskim stadionie czy na dużym daleko na wschodzie, i pozwól zimie zrobić swoje. Trzydzieści cykli, by przejść ze 150. miejsca na świecie do fazy pucharowej mistrzostw Azji, potem na mistrzostwa świata i dalej.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Wyprowadź Syberię z grupy na mistrzostwach Azji';
+
+  @override
+  String get campaignStars1Siberia => 'Wyjść z grupy na mistrzostwach Azji';
+
+  @override
+  String get campaignStars2Siberia =>
+      'Awansować na turniej finałowy mistrzostw świata';
+
+  @override
+  String get campaignStars3Siberia => 'Wyjść z grupy na mistrzostwach świata';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'Od Tiumeni po Jakuck: długa droga była warta każdej godziny.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Tym razem wygrały odległości. Droga czeka na tych, którzy przyjdą po tobie.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours godzin w powietrzu przed meczem';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'Drużyna leci $km km na mecz z rywalem $opponent. Licz się z ciężkimi nogami: tak długa podróż odbiera piłkarzom świeżość, a federacja płaci za każdy kilometr.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Podróż drużyny $km km';
+  }
 }

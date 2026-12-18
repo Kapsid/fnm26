@@ -218,10 +218,11 @@ void main() {
       'TEX': 'northAmericaMainland',
       'VAT': 'italyMalta',
       'ATA': 'antarctica',
+      'SIB': 'northAsia',
     };
     // Every one a minnow but Czechoslovakia, the 1976 European champions,
     // and Texas, a tier above.
-    const pedigree = {'TCH': 2, 'TEX': 4};
+    const pedigree = {'TCH': 2, 'TEX': 4, 'SIB': 4};
     for (final n in DormantNations.all) {
       expect(NationNames.csByCode[n.code], isNotNull);
       expect(NationNames.csDativeByCode[n.code], isNotNull);

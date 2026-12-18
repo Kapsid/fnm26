@@ -139,6 +139,7 @@ class _CampaignHubCardState extends ConsumerState<CampaignHubCard> {
         goal == CampaignGoal.qualifyBothThenTitle ||
         goal == CampaignGoal.qualifyBothThenWorldTitle ||
         goal == CampaignGoal.qualifyWorldThenSemiThenTitle ||
+        goal == CampaignGoal.outOfGroupThenWorldThenKnockout ||
         goal == CampaignGoal.titleTreble;
     // A goal judged across its cycles lists each cycle's championship.
     final perCycle = titles || goal == CampaignGoal.beatRivalsThenContinental;

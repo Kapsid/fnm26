@@ -23850,4 +23850,54 @@ class AppLocalizationsFil extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'Nabunot na ang mga qualifying tie ng $cup. Talunin ang $rival sa unang bahagi ng Disyembre at nasa group stage ka na.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'Ang Mahabang Daan';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Sumali ang Siberia sa Asia: isang napakalawak na federation kung saan bawat laban ay mahabang biyahe, sa loob ng tatlumpung cycle';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Nakakalat ang mga manlalaro ng Siberia sa mga club sa isang dosenang time zone, at ilang oras ng lipad ang pagitan ng mga istadyum nito. Nagsisimula ang bawat window sa isang biyahe: labing-isang oras sa himpapawid bago ang isang qualifier ay pangkaraniwan lang, at bumabagsak sa mesa ng federation ang bayarin sa biyahe. Piliin kung saan maglalaro sa bahay, sa malapit na istadyum o sa malaking istadyum sa malayong silangan, at hayaang gawin ng taglamig ang bahagi nito. Tatlumpung cycle para umakyat mula ika-150 sa mundo hanggang sa knockout ng Asian Championship, saka sa isang World Championship at higit pa.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Ilampas ang Siberia sa group stage ng isang Asian Championship';
+
+  @override
+  String get campaignStars1Siberia =>
+      'Lumampas sa group stage ng isang Asian Championship';
+
+  @override
+  String get campaignStars2Siberia =>
+      'Makarating sa finals ng isang World Championship';
+
+  @override
+  String get campaignStars3Siberia =>
+      'Lumampas sa group stage ng isang World Championship';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'Mula Tyumen hanggang Yakutsk, sulit ang bawat oras ng mahabang daan.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Ang layo ang nanalo ngayon. Nariyan pa rin ang daan para sa mga susunod sa iyo.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours oras sa himpapawid bago ang laban';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'Lilipad ang koponan nang $km km para harapin ang $opponent. Asahan ang mabibigat na binti: ang ganito kahabang biyahe ay nagpapapagod sa mga manlalaro, at binabayaran ng federation ang bawat kilometro.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Biyahe ng koponan $km km';
+  }
 }

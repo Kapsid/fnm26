@@ -6014,5 +6014,17 @@
   "matchTinyPanArab": "Pan-Arab",
   "tourZoneArabWorld": "DUNIA ARAB",
   "newsRegionalTieTitle": "{cup}: laga kualifikasi",
-  "newsRegionalTieBody": "Undian laga kualifikasi {cup} sudah dilakukan. Kalahkan {rival} awal Desember dan kamu lolos ke fase grup."
+  "newsRegionalTieBody": "Undian laga kualifikasi {cup} sudah dilakukan. Kalahkan {rival} awal Desember dan kamu lolos ke fase grup.",
+  "campaignSiberiaTitle": "Jalan Panjang",
+  "campaignSiberiaTwist": "Siberia bergabung dengan Asia: federasi luas tempat setiap pertandingan adalah perjalanan jauh, selama tiga puluh siklus",
+  "campaignSiberiaIntro": "Para pemain Siberia tersebar di klub-klub di selusin zona waktu, dan stadion-stadionnya terpisah berjam-jam penerbangan. Setiap jeda internasional dimulai dengan perjalanan: sebelas jam di udara sebelum laga kualifikasi bukan hal aneh, dan tagihan perjalanan mendarat di meja federasi. Pilih di mana bermain kandang, di stadion yang dekat atau di stadion besar yang jauh di timur, dan biarkan musim dingin ikut bekerja. Tiga puluh siklus untuk naik dari peringkat 150 dunia ke babak gugur Kejuaraan Asia, lalu ke Kejuaraan Dunia, dan lebih jauh lagi.",
+  "campaignSiberiaGoal": "Bawa Siberia lolos dari fase grup di Kejuaraan Asia",
+  "campaignStars1Siberia": "Lolos dari fase grup di Kejuaraan Asia",
+  "campaignStars2Siberia": "Mencapai putaran final Kejuaraan Dunia",
+  "campaignStars3Siberia": "Lolos dari fase grup di Kejuaraan Dunia",
+  "campaignVerdictSiberiaWon": "Dari Tyumen sampai Yakutsk, jalan panjang ini sepadan dengan setiap jamnya.",
+  "campaignVerdictSiberiaLost": "Kali ini jarak yang menang. Jalannya masih ada untuk siapa pun yang datang sesudahmu.",
+  "msgSiberiaTripTitle": "{hours} jam di udara sebelum pertandingan",
+  "msgSiberiaTripBody": "Tim terbang {km} km untuk menghadapi {opponent}. Bersiaplah untuk kaki yang berat: perjalanan sejauh ini menguras kesegaran pemain, dan federasi membayar setiap kilometernya.",
+  "venueSiberiaTravel": "Perjalanan tim {km} km"
 }

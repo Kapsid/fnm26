@@ -11,6 +11,7 @@ import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/player/player_traits.dart';
 import 'package:fnm/domain/services/press/statement.dart';
 import 'package:fnm/domain/services/squad/condition.dart';
+import 'package:fnm/features/campaign/siberia_travel_providers.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/press/press_providers.dart';
 import 'package:fnm/features/squad/captain_providers.dart';
@@ -109,6 +110,10 @@ squadConditionProvider = FutureProvider.autoDispose
       // The tournament base camp, while one is running: where the squad is living
       // shows up as travel wear and a sharpness lift.
       final camp = await ref.watch(activeCampProvider(careerId).future);
+      // The Long Road (a Siberia run only): the trip to the next match, and
+      // a long one in the window before it, cost the squad's freshness.
+      // Null, so nothing, in every other career.
+      final trip = await ref.watch(siberiaNextTripProvider(careerId).future);
       final asOf = career.inGameDate;
       // A cycle whose finals are spaced (see TournamentCalendar) weighs each
       // appearance by how recent it is; an older cycle keeps the plain count.
@@ -157,7 +162,7 @@ squadConditionProvider = FutureProvider.autoDispose
               asOf,
               mDelta,
               travelFatigue: camp?.travelFatigue ?? 1,
-              campBonus: camp?.conditionBonus ?? 0,
+              campBonus: (camp?.conditionBonus ?? 0) + (trip?.penalty ?? 0),
               clubDelta: standing == null
                   ? 0
                   : ClubForm.sharpnessDelta(standing),

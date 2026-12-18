@@ -24232,4 +24232,54 @@ class AppLocalizationsSk extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'Kvalifikačné duely turnaja $cup sú vyžrebované. Porazte na začiatku decembra tím $rival a postúpite do skupín.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'Dlhá cesta';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Sibír vstupuje do Ázie: rozľahlý zväz, kde je každý zápas dlhou cestou, na tridsať cyklov';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Hráči Sibíri pôsobia v kluboch naprieč tuctom časových pásiem a jej štadióny delia hodiny letu. Každé reprezentačné okno sa začína cestou: jedenásť hodín vo vzduchu pred kvalifikáciou nie je nič nezvyčajné a účet za cestovanie pristane na stole zväzu. Vyber, kde hrať doma, či na blízkom štadióne, alebo na veľkom ďaleko na východe, a nechaj zimu, nech urobí svoje. Tridsať cyklov na cestu zo 150. miesta na svete do vyraďovacej fázy majstrovstiev Ázie, potom na majstrovstvá sveta a ďalej.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Dostaň Sibír zo skupiny na majstrovstvách Ázie';
+
+  @override
+  String get campaignStars1Siberia =>
+      'Postup zo skupiny na majstrovstvách Ázie';
+
+  @override
+  String get campaignStars2Siberia =>
+      'Účasť na záverečnom turnaji majstrovstiev sveta';
+
+  @override
+  String get campaignStars3Siberia =>
+      'Postup zo skupiny na majstrovstvách sveta';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'Od Ťumene po Jakutsk, tá dlhá cesta stála za každú hodinu.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Tentoraz vyhrali vzdialenosti. Cesta tu ostáva pre toho, kto príde po tebe.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours hodín vo vzduchu pred zápasom';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'Tím letí $km km na zápas s tímom $opponent. Počítaj s ťažkými nohami: taká dlhá cesta hráčom uberie sviežosť a zväz platí za každý kilometer.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Cesta tímu $km km';
+  }
 }

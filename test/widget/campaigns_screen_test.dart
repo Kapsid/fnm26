@@ -63,7 +63,7 @@ void main() {
     expect(find.text('4 cycles'), findsOneWidget);
     expect(find.text('5 cycles'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('The Three Legs'), 200);
-    expect(find.text('THE LONG HAUL · 5'), findsOneWidget);
+    expect(find.text('THE LONG HAUL · 6'), findsOneWidget);
     expect(find.text('A Greenland Century'), findsOneWidget);
     expect(find.text('Zanzibar Rising'), findsOneWidget);
     expect(find.text('25 cycles'), findsNWidgets(3));
@@ -72,6 +72,9 @@ void main() {
     expect(find.text('50 cycles'), findsWidgets);
     // Antarctica XI, fifty cycles too since 2026-12-03, last.
     await tester.scrollUntilVisible(find.text('Antarctica XI'), 200);
+    // The Long Road (Siberia), thirty cycles, after it.
+    await tester.scrollUntilVisible(find.text('The Long Road'), 200);
+    expect(find.text('30 cycles'), findsOneWidget);
     expect(find.text('No end'), findsNothing);
     expect(find.byKey(CampaignTile.starsKey), findsNothing);
     expect(find.byKey(CampaignTile.inProgressKey), findsNothing);
@@ -205,6 +208,20 @@ void main() {
     await tester.pump();
   });
 
+  testWidgets('The Long Road: its tile opens its brief, the story of the '
+      'distances', (tester) async {
+    final save = await seedSave(tester, overrides: free);
+    await pumpRoute(tester, save, Routes.campaigns);
+    await openBrief(tester, 'siberia');
+    expect(find.text('The Long Road'), findsWidgets);
+    expect(
+      find.textContaining('eleven hours in the air', findRichText: true),
+      findsOneWidget,
+    );
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
+  });
+
   testWidgets('the brief of a started campaign offers Resume and Abandon; '
       'Abandon brings Start back', (tester) async {
     final save = await seedSave(tester, overrides: free);
@@ -265,81 +282,84 @@ void main() {
     await tester.pump();
   });
 
-  testWidgets("a free manager: the lock on Unlimited tiles, and the brief's Start "
-      'says Part of Unlimited and opens the paywall, never a run', (
-    tester,
-  ) async {
-    final save = await seedSave(tester, overrides: free);
-    await pumpRoute(tester, save, Routes.campaigns);
-    for (final id in ['guineas', 'youngFinns', 'greenland', 'zanzibar']) {
-      await tester.scrollUntilVisible(tile(id), 200);
-      final badge = find.descendant(
-        of: tile(id),
-        matching: find.byKey(CampaignTile.proBadgeKey),
-      );
-      expect(badge, findsOneWidget, reason: id);
-      // A lock, not the word "Unlimited", which stays as its semantics
-      // label. The product is Unlimited: no "Pro" anywhere.
-      expect(
-        find.descendant(of: badge, matching: find.byIcon(Icons.lock)),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: badge, matching: find.text('Unlimited')),
-        findsNothing,
-      );
-      expect(
-        find.descendant(
-          of: badge,
-          matching: find.byWidgetPredicate(
-            (w) => w is Semantics && w.properties.label == 'Unlimited',
+  testWidgets(
+    "a free manager: the lock on Unlimited tiles, and the brief's Start "
+    'says Part of Unlimited and opens the paywall, never a run',
+    (
+      tester,
+    ) async {
+      final save = await seedSave(tester, overrides: free);
+      await pumpRoute(tester, save, Routes.campaigns);
+      for (final id in ['guineas', 'youngFinns', 'greenland', 'zanzibar']) {
+        await tester.scrollUntilVisible(tile(id), 200);
+        final badge = find.descendant(
+          of: tile(id),
+          matching: find.byKey(CampaignTile.proBadgeKey),
+        );
+        expect(badge, findsOneWidget, reason: id);
+        // A lock, not the word "Unlimited", which stays as its semantics
+        // label. The product is Unlimited: no "Pro" anywhere.
+        expect(
+          find.descendant(of: badge, matching: find.byIcon(Icons.lock)),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: badge, matching: find.text('Unlimited')),
+          findsNothing,
+        );
+        expect(
+          find.descendant(
+            of: badge,
+            matching: find.byWidgetPredicate(
+              (w) => w is Semantics && w.properties.label == 'Unlimited',
+            ),
           ),
-        ),
+          findsOneWidget,
+        );
+        expect(find.text('Pro'), findsNothing);
+        expect(
+          find.descendant(of: tile(id), matching: find.text('Free')),
+          findsNothing,
+        );
+      }
+      await tester.scrollUntilVisible(tile('transplant'), -200);
+      expect(
+        find.descendant(of: tile('transplant'), matching: find.text('Free')),
         findsOneWidget,
       );
-      expect(find.text('Pro'), findsNothing);
-      expect(
-        find.descendant(of: tile(id), matching: find.text('Free')),
-        findsNothing,
-      );
-    }
-    await tester.scrollUntilVisible(tile('transplant'), -200);
-    expect(
-      find.descendant(of: tile('transplant'), matching: find.text('Free')),
-      findsOneWidget,
-    );
 
-    await openBrief(tester, 'guineas');
-    final start = find.byKey(CampaignBriefScreen.startKey);
-    expect(
-      find.descendant(of: start, matching: find.text('Part of Unlimited')),
-      findsOneWidget,
-    );
-    expect(
-      find.descendant(of: start, matching: find.byIcon(Icons.lock)),
-      findsOneWidget,
-    );
-    await tester.ensureVisible(start);
-    await tester.pumpAndSettle();
-    await tester.tap(start);
-    await settle(tester);
-    expect(find.byType(PaywallSheet), findsOneWidget);
-    // Opened from a campaign, the sheet leads with the campaigns line.
-    expect(
-      tester.widget<PaywallSheet>(find.byType(PaywallSheet)).reason,
-      PaywallContext.campaign,
-    );
-    final runs = await tester.runAsync(
-      () => save.container.read(campaignRunsProvider.future),
-    );
-    expect(runs, isEmpty);
-    final uri = save.container
-        .read(routerProvider)
-        .routeInformationProvider
-        .value
-        .uri;
-    expect(uri.path, Routes.campaignBrief);
-  });
+      await openBrief(tester, 'guineas');
+      final start = find.byKey(CampaignBriefScreen.startKey);
+      expect(
+        find.descendant(of: start, matching: find.text('Part of Unlimited')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: start, matching: find.byIcon(Icons.lock)),
+        findsOneWidget,
+      );
+      await tester.ensureVisible(start);
+      await tester.pumpAndSettle();
+      await tester.tap(start);
+      await settle(tester);
+      expect(find.byType(PaywallSheet), findsOneWidget);
+      // Opened from a campaign, the sheet leads with the campaigns line.
+      expect(
+        tester.widget<PaywallSheet>(find.byType(PaywallSheet)).reason,
+        PaywallContext.campaign,
+      );
+      final runs = await tester.runAsync(
+        () => save.container.read(campaignRunsProvider.future),
+      );
+      expect(runs, isEmpty);
+      final uri = save.container
+          .read(routerProvider)
+          .routeInformationProvider
+          .value
+          .uri;
+      expect(uri.path, Routes.campaignBrief);
+    },
+  );
 
   testWidgets('a Pro manager starts Finish the Legacy from its brief', (
     tester,
@@ -439,6 +459,16 @@ void main() {
         locale: Locale(locale),
       );
       for (final def in Campaigns.all) {
+        // Back to the top first: the list runs by length, not in this
+        // order, and a tile above the view may be out of the tree.
+        if (tile(def.id).evaluate().isEmpty) {
+          await tester.fling(
+            find.byType(Scrollable).first,
+            const Offset(0, 20000),
+            10000,
+          );
+          await tester.pumpAndSettle();
+        }
         await tester.scrollUntilVisible(tile(def.id), 200);
         await tester.pumpAndSettle();
         // The title is shown whole, not cut off with an ellipsis.

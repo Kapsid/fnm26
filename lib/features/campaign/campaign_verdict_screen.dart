@@ -50,7 +50,8 @@ bool campaignRunCounts(CampaignGoal goal, String? round) {
   if (goal == CampaignGoal.qualifyBothThenTitle ||
       goal == CampaignGoal.qualifyBothThenWorldTitle ||
       goal == CampaignGoal.qualifyWorldThenSemiThenTitle ||
-      goal == CampaignGoal.pointThenWinThenFinalRound) {
+      goal == CampaignGoal.pointThenWinThenFinalRound ||
+      goal == CampaignGoal.outOfGroupThenWorldThenKnockout) {
     return round != 'FRIENDLY';
   }
   if (round == null) return false;

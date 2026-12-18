@@ -58,6 +58,12 @@ enum CampaignGoal {
   /// reached counts, across all the campaign's cycles (see
   /// `pointThenWinThenFinalRoundStars`). Antarctica XI's.
   pointThenWinThenFinalRound,
+
+  /// The long road of a side from far away: out of the group at a continental
+  /// championship, then a World Championship finals, then out of the group
+  /// there. One star each, the highest reached counts, across all the
+  /// campaign's cycles (see `longRoadStars`). Siberia's.
+  outOfGroupThenWorldThenKnockout,
 }
 
 /// How hard a campaign plays, from the calibration lab
@@ -587,6 +593,34 @@ abstract final class Campaigns {
     rngSeed: 2032,
   );
 
+  /// The Long Road: Siberia, a federation the world does not have, takes
+  /// Guam's place in Asia for thirty cycles (owner, 2026-12-18), from 150th
+  /// on the starting ranking. Built the way A Greenland Century was: its own
+  /// stored pool (Hong Kong's slots at `siberiaAttributeFactor`), the same
+  /// youth pyramid, newgens and aging as any nation's. The story is the
+  /// distance: its players are spread over clubs in a dozen time zones, so
+  /// every window costs the squad freshness and the federation a travel bill
+  /// (`SiberiaTravel`), its home grounds are far apart (the near one small,
+  /// the far one big), and its cold is a home edge. Pro, hard. The stars are
+  /// out of the group at an Asian Championship, a World Championship finals,
+  /// then out of the group there, the highest reached across the thirty
+  /// cycles; the third settles the run. The run opens with a home friendly
+  /// against Mongolia. Seed 219 keeps Siberia from hosting
+  /// either championship in all thirty cycles (campaign_seeds_test.dart).
+  static const siberia = CampaignDef(
+    id: 'siberia',
+    nationId: 219, // DormantNations.siberiaId
+    dormantNationId: 219,
+    goal: CampaignGoal.outOfGroupThenWorldThenKnockout,
+    // A home friendly against Mongolia, the neighbour to the south, in the
+    // first free window: the first choice of where to play at home.
+    friendlyNationId: 179,
+    cycles: 30,
+    needsPro: true,
+    difficulty: CampaignDifficulty.hard,
+    rngSeed: 219,
+  );
+
   static const List<CampaignDef> all = [
     transplant,
     grudge,
@@ -602,6 +636,7 @@ abstract final class Campaigns {
     texas,
     vatican,
     antarctica,
+    siberia,
   ];
 
   static CampaignDef? byId(String id) {

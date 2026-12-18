@@ -23429,4 +23429,51 @@ class AppLocalizationsTh extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'จับสลากนัดคัดเลือก $cup แล้ว ชนะ $rival ต้นเดือนธันวาคมแล้วคุณจะได้เข้ารอบแบ่งกลุ่ม';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'เส้นทางอันยาวไกล';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'ไซบีเรียเข้าร่วมเอเชีย สหพันธ์อันกว้างใหญ่ที่ทุกนัดคือการเดินทางไกล เป็นเวลาสามสิบรอบ';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'นักเตะของไซบีเรียกระจายอยู่ตามสโมสรในเขตเวลาเป็นโหล และสนามของที่นี่ห่างกันหลายชั่วโมงบิน ทุกช่วงทีมชาติเริ่มต้นด้วยการเดินทาง การอยู่บนเครื่องสิบเอ็ดชั่วโมงก่อนนัดคัดเลือกเป็นเรื่องปกติ และบิลค่าเดินทางก็ไปตกอยู่บนโต๊ะของสหพันธ์ เลือกว่าจะเล่นในบ้านที่ไหน สนามที่ใกล้หรือสนามใหญ่ที่ไกลออกไปทางตะวันออก แล้วปล่อยให้ฤดูหนาวทำหน้าที่ของมัน สามสิบรอบเพื่อไต่จากอันดับ 150 ของโลกสู่รอบน็อกเอาต์ของชิงแชมป์เอเชีย แล้วสู่ฟุตบอลชิงแชมป์โลกและไกลกว่านั้น';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'พาไซบีเรียผ่านรอบแบ่งกลุ่มในชิงแชมป์เอเชีย';
+
+  @override
+  String get campaignStars1Siberia => 'ผ่านรอบแบ่งกลุ่มในชิงแชมป์เอเชีย';
+
+  @override
+  String get campaignStars2Siberia => 'เข้าถึงรอบสุดท้ายของชิงแชมป์โลก';
+
+  @override
+  String get campaignStars3Siberia => 'ผ่านรอบแบ่งกลุ่มในชิงแชมป์โลก';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'จากทูย์เมนถึงยาคุตสค์ เส้นทางยาวไกลนี้คุ้มค่าทุกชั่วโมง';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'ครั้งนี้ระยะทางเป็นฝ่ายชนะ เส้นทางยังคงรอผู้ที่จะมาต่อจากคุณ';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours ชั่วโมงบนเครื่องก่อนการแข่งขัน';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'ทีมบินไกล $km กม. เพื่อพบกับ $opponent เตรียมรับมือกับขาที่หนักอึ้ง การเดินทางยาวขนาดนี้ทำให้นักเตะเสียความสดชื่น และสหพันธ์ต้องจ่ายทุกกิโลเมตร';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'การเดินทางของทีม $km กม.';
+  }
 }

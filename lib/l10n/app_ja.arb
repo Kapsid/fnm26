@@ -6014,5 +6014,17 @@
   "matchTinyPanArab": "汎アラブ",
   "tourZoneArabWorld": "アラブ世界",
   "newsRegionalTieTitle": "{cup}：予選の一戦",
-  "newsRegionalTieBody": "{cup}の予選の組み合わせが決まりました。12月初めに{rival}に勝てばグループステージ進出です。"
+  "newsRegionalTieBody": "{cup}の予選の組み合わせが決まりました。12月初めに{rival}に勝てばグループステージ進出です。",
+  "campaignSiberiaTitle": "長い道",
+  "campaignSiberiaTwist": "シベリアがアジアに加盟。すべての試合が長旅となる広大な協会で、30サイクルに挑む",
+  "campaignSiberiaIntro": "シベリアの選手たちは十数のタイムゾーンにまたがるクラブに散らばり、スタジアム同士も飛行機で何時間も離れている。毎回の代表ウィンドウは移動から始まる。予選の前に11時間も空の上にいるのは珍しくなく、移動費の請求書は協会の机に届く。ホームを近くのスタジアムにするか、東の遠くにある大きなスタジアムにするかを選び、冬にも一役買ってもらおう。世界150位からアジア選手権の決勝トーナメントへ、そして世界選手権へ、さらにその先へ。30サイクルの道のりだ。",
+  "campaignSiberiaGoal": "アジア選手権でシベリアをグループリーグ突破に導く",
+  "campaignStars1Siberia": "アジア選手権でグループリーグを突破する",
+  "campaignStars2Siberia": "世界選手権本大会に出場する",
+  "campaignStars3Siberia": "世界選手権でグループリーグを突破する",
+  "campaignVerdictSiberiaWon": "チュメニからヤクーツクまで、長い道のりは一時間残らず報われた。",
+  "campaignVerdictSiberiaLost": "今回は距離が勝った。道は、あなたの後に続く者のために残っている。",
+  "msgSiberiaTripTitle": "試合前に{hours}時間の空の旅",
+  "msgSiberiaTripBody": "チームは{opponent}との試合のため{km}km を飛ぶ。足が重くなるのは覚悟しよう。これほどの長旅は選手の鮮度を奪い、協会は1キロごとに費用を払う。",
+  "venueSiberiaTravel": "チームの移動 {km}km"
 }

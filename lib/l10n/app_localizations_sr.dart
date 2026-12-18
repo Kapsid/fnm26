@@ -24174,4 +24174,52 @@ class AppLocalizationsSr extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'Извучени су квалификациони мечеви за $cup. Победите $rival почетком децембра и улазите у групе.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'Дуги пут';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Сибир се придружује Азији: огроман савез у коме је свака утакмица дуго путовање, током тридесет циклуса';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Играчи Сибира распоређени су по клубовима у десетак временских зона, а његове стадионе деле сати лета. Сваки репрезентативни прозор почиње путовањем: једанаест сати у ваздуху пре квалификација није ништа необично, а рачун за путовања стиже на сто савеза. Изабери где ћеш играти код куће, на блиском стадиону или на великом далеко на истоку, и пусти зиму да уради своје. Тридесет циклуса да се са 150. места на свету стигне до нокаут фазе Азијског првенства, затим до Светског првенства и даље.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Изведи Сибир из групе на Азијском првенству';
+
+  @override
+  String get campaignStars1Siberia => 'Пролазак групе на Азијском првенству';
+
+  @override
+  String get campaignStars2Siberia =>
+      'Пласман на завршни турнир Светског првенства';
+
+  @override
+  String get campaignStars3Siberia => 'Пролазак групе на Светском првенству';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'Од Тјумења до Јакутска, дуги пут вредео је сваког сата.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Овај пут победиле су удаљености. Пут остаје за оне који долазе после тебе.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours сати у ваздуху пре утакмице';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'Тим лети $km км на утакмицу против тима $opponent. Очекуј тешке ноге: тако дуго путовање играчима одузима свежину, а савез плаћа сваки километар.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Пут тима $km км';
+  }
 }

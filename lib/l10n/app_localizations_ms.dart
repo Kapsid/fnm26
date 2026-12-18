@@ -23786,4 +23786,53 @@ class AppLocalizationsMs extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'Cabutan perlawanan kelayakan $cup telah dibuat. Tewaskan $rival pada awal Disember dan anda layak ke peringkat kumpulan.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'Jalan Panjang';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Siberia menyertai Asia: persekutuan luas di mana setiap perlawanan ialah perjalanan jauh, selama tiga puluh kitaran';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Pemain Siberia tersebar di kelab-kelab merentasi sedozen zon waktu, dan stadium-stadiumnya dipisahkan berjam-jam penerbangan. Setiap jendela antarabangsa bermula dengan perjalanan: sebelas jam di udara sebelum perlawanan kelayakan bukan perkara luar biasa, dan bil perjalanan mendarat di meja persekutuan. Pilih di mana untuk bermain di tempat sendiri, di stadium yang dekat atau di stadium besar yang jauh di timur, dan biarkan musim sejuk memainkan peranannya. Tiga puluh kitaran untuk naik dari tangga ke-150 dunia ke peringkat kalah mati Kejohanan Asia, kemudian ke Kejohanan Dunia dan lebih jauh lagi.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Bawa Siberia mara dari peringkat kumpulan di Kejohanan Asia';
+
+  @override
+  String get campaignStars1Siberia =>
+      'Mara dari peringkat kumpulan di Kejohanan Asia';
+
+  @override
+  String get campaignStars2Siberia => 'Layak ke pusingan akhir Kejohanan Dunia';
+
+  @override
+  String get campaignStars3Siberia =>
+      'Mara dari peringkat kumpulan di Kejohanan Dunia';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'Dari Tyumen ke Yakutsk, jalan panjang ini berbaloi setiap jamnya.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Kali ini jarak yang menang. Jalan itu masih ada untuk sesiapa yang datang selepasmu.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours jam di udara sebelum perlawanan';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'Pasukan terbang $km km untuk menentang $opponent. Jangkakan kaki yang berat: perjalanan sejauh ini meragut kesegaran pemain, dan persekutuan membayar setiap kilometer.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Perjalanan pasukan $km km';
+  }
 }

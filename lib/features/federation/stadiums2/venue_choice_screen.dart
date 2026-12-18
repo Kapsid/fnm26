@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/domain/services/campaign/siberia_travel.dart';
 import 'package:fnm/domain/services/federation/national_stadiums.dart';
 import 'package:fnm/domain/services/federation/stadiums2/stadium_condition.dart';
 import 'package:fnm/domain/services/federation/stadiums2/venue_choice.dart';
@@ -33,6 +34,9 @@ class VenueChoiceScreen extends ConsumerStatefulWidget {
   static const Key confirmKey = Key('stadiums2.venue.confirm');
   static const Key emptyKey = Key('stadiums2.venue.empty');
   static Key optionKey(String key) => Key('stadiums2.venue.option.$key');
+
+  /// One option's travel line, The Long Road (a Siberia run) only.
+  static Key travelKey(String key) => Key('stadiums2.venue.travel.$key');
 
   final int careerId;
   final int? fixtureId;
@@ -200,7 +204,12 @@ class _VenueChoiceScreenState extends ConsumerState<VenueChoiceScreen> {
               ),
               const SizedBox(height: 12),
               for (final o in v.options) ...[
-                _option(l, o, o.ground.ref == pick),
+                _option(
+                  l,
+                  o,
+                  o.ground.ref == pick,
+                  nationId: v.fixture.homeNationId,
+                ),
                 const SizedBox(height: 8),
               ],
             ],
@@ -254,7 +263,12 @@ class _VenueChoiceScreenState extends ConsumerState<VenueChoiceScreen> {
     ),
   );
 
-  Widget _option(AppLocalizations l, HomeMatchStadium o, bool on) {
+  Widget _option(
+    AppLocalizations l,
+    HomeMatchStadium o,
+    bool on, {
+    required int nationId,
+  }) {
     final d = o.demand;
     final fill = d.fill;
     final base = o.automatic.ref == o.ground.ref ? null : _automaticOf(o);
@@ -291,6 +305,21 @@ class _VenueChoiceScreenState extends ConsumerState<VenueChoiceScreen> {
                         color: AppColors.onSurfaceVariant,
                       ),
                     ),
+                    // The Long Road: how far the squad flies to this ground
+                    // from where it gathers. The near ground is the light
+                    // one on the legs; the far one fills more seats.
+                    if (SiberiaTravel.appliesTo(nationId))
+                      Text(
+                        l
+                            .venueSiberiaTravel(
+                              SiberiaTravel.homeTripKm(o.ground.stadium.city),
+                            )
+                            .toUpperCase(),
+                        key: VenueChoiceScreen.travelKey(o.ground.key),
+                        style: AppTypography.labelSmall.copyWith(
+                          color: AppColors.onSurfaceVariant,
+                        ),
+                      ),
                   ],
                 ),
               ),

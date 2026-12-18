@@ -9,6 +9,7 @@ import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/util/message_text.dart';
 import 'package:fnm/core/util/text_variety.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/services/campaign/siberia_travel.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
@@ -26,6 +27,7 @@ import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/player/prospects.dart';
 import 'package:fnm/domain/services/player/youth_depth.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
+import 'package:fnm/features/campaign/siberia_travel_providers.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/cloud/backup_settings.dart';
 import 'package:fnm/features/federation/career_pool.dart';
@@ -421,6 +423,35 @@ class MessageService {
             1,
           ),
         );
+      }
+    }
+
+    // The Long Road (a Siberia run only): before a long-haul trip, the
+    // journey's hours in the air. Read for that one nation only.
+    if (SiberiaTravel.appliesTo(career.nationId)) {
+      final trip = await _ref.read(
+        siberiaNextTripProvider(careerId).future,
+      );
+      if (trip != null && trip.km >= SiberiaTravel.longTripKm) {
+        final next = (await comp.fixturesForNation(
+          careerId,
+          career.nationId,
+        )).where((f) => f.id == trip.fixtureId).firstOrNull;
+        if (next != null) {
+          final opp = next.homeNationId == career.nationId
+              ? next.awayNationId
+              : next.homeNationId;
+          drafts.add(
+            _Draft(
+              'siberiaTrip:${trip.fixtureId}',
+              'news',
+              MsgText(MsgKey.msgSiberiaTripTitle, [trip.hours]),
+              MsgText(MsgKey.msgSiberiaTripBody, [nameOf(opp), trip.km]),
+              career.inGameDate.year,
+              0,
+            ),
+          );
+        }
       }
     }
 

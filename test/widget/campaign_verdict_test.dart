@@ -299,6 +299,7 @@ void main() {
           goal == CampaignGoal.qualifyBothThenWorldTitle ||
           goal == CampaignGoal.qualifyWorldThenSemiThenTitle ||
           goal == CampaignGoal.pointThenWinThenFinalRound ||
+          goal == CampaignGoal.outOfGroupThenWorldThenKnockout ||
           goal == CampaignGoal.titleTreble) {
         continue;
       }

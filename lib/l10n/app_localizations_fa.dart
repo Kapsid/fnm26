@@ -23783,4 +23783,50 @@ class AppLocalizationsFa extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'قرعه دیدارهای مقدماتی $cup انجام شد. $rival را در اوایل دسامبر شکست دهید تا به مرحله گروهی برسید.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'راه طولانی';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'سیبری به آسیا می‌پیوندد: فدراسیونی پهناور که هر بازی‌اش سفری طولانی است، برای سی دوره';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'بازیکنان سیبری در باشگاه‌هایی در دوازده منطقهٔ زمانی پراکنده‌اند و میان ورزشگاه‌هایش ساعت‌ها پرواز فاصله است. هر پنجرهٔ ملی با سفری آغاز می‌شود: یازده ساعت در هوا پیش از یک بازی مقدماتی چیز غریبی نیست و صورت‌حساب سفرها روی میز فدراسیون می‌نشیند. انتخاب کن در خانه کجا بازی کنی، ورزشگاه نزدیک یا ورزشگاه بزرگ دور در شرق، و بگذار زمستان کار خودش را بکند. سی دوره تا از رتبهٔ ۱۵۰ جهان به مرحلهٔ حذفی قهرمانی آسیا برسی، بعد به قهرمانی جهان و فراتر.';
+
+  @override
+  String get campaignSiberiaGoal => 'سیبری را در قهرمانی آسیا از گروه بالا ببر';
+
+  @override
+  String get campaignStars1Siberia => 'صعود از گروه در قهرمانی آسیا';
+
+  @override
+  String get campaignStars2Siberia => 'رسیدن به مرحلهٔ نهایی قهرمانی جهان';
+
+  @override
+  String get campaignStars3Siberia => 'صعود از گروه در قهرمانی جهان';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'از تیومن تا یاکوتسک، این راه طولانی به هر ساعتش می‌ارزید.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'این بار فاصله‌ها بردند. راه برای کسانی که پس از تو می‌آیند باقی است.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours ساعت در هوا پیش از بازی';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'تیم $km کیلومتر پرواز می‌کند تا با $opponent روبه‌رو شود. انتظار پاهای سنگین را داشته باش؛ سفری به این درازی از شادابی بازیکنان می‌کاهد و فدراسیون هزینهٔ هر کیلومتر را می‌پردازد.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'سفر تیم $km کیلومتر';
+  }
 }

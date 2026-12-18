@@ -23745,4 +23745,54 @@ class AppLocalizationsHu extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'Kisorsolták a(z) $cup selejtezőit. Győzd le a(z) $rival csapatát december elején, és ott leszel a csoportkörben.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'A hosszú út';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Szibéria csatlakozik Ázsiához: hatalmas szövetség, ahol minden meccs hosszú utazás, harminc cikluson át';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Szibéria játékosai egy tucat időzóna klubjaiban szétszórva játszanak, stadionjai között órákig tart a repülés. Minden válogatott időszak utazással kezdődik: tizenegy óra a levegőben egy selejtező előtt semmi különös, és az utazás számlája a szövetség asztalán landol. Válaszd meg, hol játszol otthon, a közeli stadionban vagy a nagyban messze keleten, és hagyd, hogy a tél is megtegye a magáét. Harminc ciklus, hogy a világranglista 150. helyéről eljuss az Ázsia-bajnokság egyenes kieséses szakaszába, aztán egy világbajnokságra és tovább.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Juttasd tovább Szibériát a csoportból egy Ázsia-bajnokságon';
+
+  @override
+  String get campaignStars1Siberia =>
+      'Továbbjutás a csoportból egy Ázsia-bajnokságon';
+
+  @override
+  String get campaignStars2Siberia =>
+      'Kijutás egy világbajnokság döntő tornájára';
+
+  @override
+  String get campaignStars3Siberia =>
+      'Továbbjutás a csoportból egy világbajnokságon';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'Tyumenytől Jakutszkig a hosszú út minden órát megért.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Ezúttal a távolságok győztek. Az út megvan még azoknak, akik utánad jönnek.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours óra a levegőben a meccs előtt';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'A csapat $km km-t repül a(z) $opponent elleni meccsre. Nehéz lábakra számíts: egy ilyen hosszú út elveszi a játékosok frissességét, és a szövetség minden kilométert megfizet.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'A csapat útja $km km';
+  }
 }

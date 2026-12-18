@@ -22988,4 +22988,47 @@ class AppLocalizationsJa extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return '$cupの予選の組み合わせが決まりました。12月初めに$rivalに勝てばグループステージ進出です。';
   }
+
+  @override
+  String get campaignSiberiaTitle => '長い道';
+
+  @override
+  String get campaignSiberiaTwist => 'シベリアがアジアに加盟。すべての試合が長旅となる広大な協会で、30サイクルに挑む';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'シベリアの選手たちは十数のタイムゾーンにまたがるクラブに散らばり、スタジアム同士も飛行機で何時間も離れている。毎回の代表ウィンドウは移動から始まる。予選の前に11時間も空の上にいるのは珍しくなく、移動費の請求書は協会の机に届く。ホームを近くのスタジアムにするか、東の遠くにある大きなスタジアムにするかを選び、冬にも一役買ってもらおう。世界150位からアジア選手権の決勝トーナメントへ、そして世界選手権へ、さらにその先へ。30サイクルの道のりだ。';
+
+  @override
+  String get campaignSiberiaGoal => 'アジア選手権でシベリアをグループリーグ突破に導く';
+
+  @override
+  String get campaignStars1Siberia => 'アジア選手権でグループリーグを突破する';
+
+  @override
+  String get campaignStars2Siberia => '世界選手権本大会に出場する';
+
+  @override
+  String get campaignStars3Siberia => '世界選手権でグループリーグを突破する';
+
+  @override
+  String get campaignVerdictSiberiaWon => 'チュメニからヤクーツクまで、長い道のりは一時間残らず報われた。';
+
+  @override
+  String get campaignVerdictSiberiaLost => '今回は距離が勝った。道は、あなたの後に続く者のために残っている。';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '試合前に$hours時間の空の旅';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'チームは$opponentとの試合のため${km}km を飛ぶ。足が重くなるのは覚悟しよう。これほどの長旅は選手の鮮度を奪い、協会は1キロごとに費用を払う。';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'チームの移動 ${km}km';
+  }
 }

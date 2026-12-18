@@ -23933,4 +23933,54 @@ class AppLocalizationsEl extends AppLocalizations {
   String newsRegionalTieBody(String cup, String rival) {
     return 'Κληρώθηκαν οι προκριματικοί αγώνες του $cup. Νικήστε την ομάδα $rival στις αρχές Δεκεμβρίου και περνάτε στους ομίλους.';
   }
+
+  @override
+  String get campaignSiberiaTitle => 'Ο μακρύς δρόμος';
+
+  @override
+  String get campaignSiberiaTwist =>
+      'Η Σιβηρία μπαίνει στην Ασία: μια τεράστια ομοσπονδία όπου κάθε αγώνας είναι ένα μακρύ ταξίδι, για τριάντα κύκλους';
+
+  @override
+  String get campaignSiberiaIntro =>
+      'Οι παίκτες της Σιβηρίας είναι σκορπισμένοι σε συλλόγους σε δώδεκα ζώνες ώρας, και τα γήπεδά της απέχουν ώρες πτήσης μεταξύ τους. Κάθε παράθυρο αρχίζει με ένα ταξίδι: έντεκα ώρες στον αέρα πριν από έναν προκριματικό δεν είναι κάτι ασυνήθιστο, και ο λογαριασμός των ταξιδιών καταλήγει στο γραφείο της ομοσπονδίας. Διάλεξε πού θα παίζεις εντός έδρας, στο κοντινό γήπεδο ή στο μεγάλο μακριά στα ανατολικά, και άφησε τον χειμώνα να κάνει τη δουλειά του. Τριάντα κύκλοι για να φτάσεις από την 150ή θέση στον κόσμο στη νοκ άουτ φάση του Πρωταθλήματος Ασίας, μετά σε ένα Παγκόσμιο Πρωτάθλημα και ακόμη πιο πέρα.';
+
+  @override
+  String get campaignSiberiaGoal =>
+      'Πέρνα τη Σιβηρία από τους ομίλους σε ένα Πρωτάθλημα Ασίας';
+
+  @override
+  String get campaignStars1Siberia =>
+      'Πρόκριση από τους ομίλους σε Πρωτάθλημα Ασίας';
+
+  @override
+  String get campaignStars2Siberia =>
+      'Συμμετοχή στην τελική φάση ενός Παγκοσμίου Πρωταθλήματος';
+
+  @override
+  String get campaignStars3Siberia =>
+      'Πρόκριση από τους ομίλους σε Παγκόσμιο Πρωτάθλημα';
+
+  @override
+  String get campaignVerdictSiberiaWon =>
+      'Από το Τιουμέν ως το Γιακούτσκ, ο μακρύς δρόμος άξιζε κάθε ώρα.';
+
+  @override
+  String get campaignVerdictSiberiaLost =>
+      'Αυτή τη φορά νίκησαν οι αποστάσεις. Ο δρόμος μένει για όσους έρθουν μετά από σένα.';
+
+  @override
+  String msgSiberiaTripTitle(int hours) {
+    return '$hours ώρες στον αέρα πριν από τον αγώνα';
+  }
+
+  @override
+  String msgSiberiaTripBody(String opponent, int km) {
+    return 'Η ομάδα πετά $km χλμ. για τον αγώνα με $opponent. Περίμενε βαριά πόδια: ένα τόσο μακρύ ταξίδι κοστίζει στους παίκτες φρεσκάδα, και η ομοσπονδία πληρώνει κάθε χιλιόμετρο.';
+  }
+
+  @override
+  String venueSiberiaTravel(int km) {
+    return 'Ταξίδι ομάδας $km χλμ.';
+  }
 }

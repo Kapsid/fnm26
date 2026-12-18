@@ -468,6 +468,13 @@ abstract final class NationIdentity {
       style: NationStyle.defensive,
       pedigree: 5,
     ),
+    // Siberia, a dormant nation: a side used to long journeys and hard
+    // winters, which keeps its shape and waits for the cold to tell.
+    'SIB': (
+      nickname: 'The Snow Leopards',
+      style: NationStyle.defensive,
+      pedigree: 4,
+    ),
     'PNG': (nickname: 'Kapuls', style: NationStyle.balanced, pedigree: 3),
     'SOL': (nickname: 'Bonitos', style: NationStyle.balanced, pedigree: 3),
     'TAH': (nickname: 'Toa Aito', style: NationStyle.balanced, pedigree: 3),

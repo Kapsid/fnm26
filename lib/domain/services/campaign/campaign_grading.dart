@@ -144,3 +144,19 @@ int pointThenWinThenFinalRoundStars({
     : point
     ? 1
     : 0;
+
+/// Stars for the long road (Siberia's), each judged across all the
+/// campaign's cycles on the board's scale (2 group, 3 the first knockout
+/// round, … 7 champions): out of the group at a continental championship
+/// ([bestContinental] 3 or more) is one, a World Championship finals
+/// ([bestWorld] 2 or more) two, out of the group there (3 or more) three.
+/// The highest tier reached counts on its own: a World Championship reached
+/// without a continental knockout is still two.
+int longRoadStars({required int bestContinental, required int bestWorld}) =>
+    bestWorld >= 3
+    ? 3
+    : bestWorld >= 2
+    ? 2
+    : bestContinental >= 3
+    ? 1
+    : 0;
