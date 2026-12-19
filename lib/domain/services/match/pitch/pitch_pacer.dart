@@ -324,10 +324,10 @@ class PitchPacer {
   /// the move into it and the strike are timed to it. What a goal (its
   /// celebration, a check) or the woodwork adds comes after the shot.
   static double chancePlainOf(PitchSpeed speed) => switch (speed) {
-    PitchSpeed.slow => 4.6,
-    PitchSpeed.mid => 4.2,
-    PitchSpeed.fast => 3.6,
-    PitchSpeed.turbo => 3.0,
+    PitchSpeed.slow => 5.4,
+    PitchSpeed.mid => 5.0,
+    PitchSpeed.fast => 4.6,
+    PitchSpeed.turbo => 3.2,
   };
 
   /// What a shot off the woodwork adds after it: the ball coming back off
@@ -542,13 +542,8 @@ class PitchPacer {
         final goal = _inNetExtra(s);
         if (s.origin == ShotOrigin.openPlay) {
           // Every chance in open play the same up to its shot (see
-          // [plainChanceSeconds]); at the quickest a minor one is not
-          // shown at all, as before.
-          final minorShot =
-              s.outcome == ShotOutcome.wide || s.outcome == ShotOutcome.blocked;
-          if (speed == PitchSpeed.turbo && minorShot && !_keyShot(s)) {
-            return 0;
-          }
+          // [plainChanceSeconds]), at the quickest too: a minor one left
+          // out there told the rest would go in.
           return chancePlainOf(speed) +
               goal +
               (s.outcome == ShotOutcome.woodwork ? _woodworkAfter : 0);

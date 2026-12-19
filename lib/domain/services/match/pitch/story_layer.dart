@@ -76,6 +76,10 @@ abstract final class LeadIn {
   /// offside drifts beyond the line.
   static const double ball = 3.5;
 
+  /// How much further back than [ball] the quiet play leads the ball
+  /// into an open-play chance, whatever it ends in (2026-12-18).
+  static const double chance = 3;
+
   /// A set piece's (or penalty's) taker heads for his ball; the look-ahead
   /// over the windows to come.
   static const double taker = 10;

@@ -15,6 +15,7 @@ import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
+import 'package:fnm/domain/services/match/pitch/moment_staging.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_pacer.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
@@ -26,8 +27,11 @@ const int _seeds = 60;
 Duration _at(double t) => Duration(microseconds: (t * 1e6).round());
 
 class ChanceRow {
-  ChanceRow(this.outcome, this.where);
+  ChanceRow(this.outcome, this.pattern, this.where);
   final String outcome;
+
+  /// The pattern the stager drew it as (`MomentStaging.debugOnPattern`).
+  final String pattern;
   final String where;
   final m = <String, double>{};
 }
@@ -47,7 +51,11 @@ List<ChanceRow> scanChances(PitchSpeed speed, {int seeds = _seeds}) {
   final rows = <ChanceRow>[];
   for (var seed = 0; seed < seeds; seed++) {
     final m = labMatch(seed);
+    final drawn = <(int, int, int), String>{};
+    MomentStaging.debugOnPattern = (x, p) =>
+        drawn[(x.minute, x.stoppage, x.seq)] = p;
     final s = labScript(m, speed, seed: seed);
+    MomentStaging.debugOnPattern = null;
     final breaks = [...s.cuts, ...s.resets]..sort();
     // Same-side passes and carries over the script.
     final passes = <(double, int, int)>[];
@@ -77,6 +85,7 @@ List<ChanceRow> scanChances(PitchSpeed speed, {int seeds = _seeds}) {
       final st = cue.t;
       final r = ChanceRow(
         _bucket(shot.outcome),
+        drawn[(shot.minute, shot.stoppage, shot.seq)] ?? '?',
         'seed $seed ${s.minuteLabel(st)}',
       );
       r.m['window'] = w.end - w.start;
@@ -94,6 +103,14 @@ List<ChanceRow> scanChances(PitchSpeed speed, {int seeds = _seeds}) {
           .fold(double.negativeInfinity, (a, c) => c > a ? c : a);
       r.m['seen'] = math.min(12, st - cut);
       r.m['cutInWindow'] = cut >= w.start - 1e-6 ? 1 : 0;
+      // A phase cut (the picture jumping to the attack) just before the
+      // strike: the move skipped.
+      r.m['phaseCut'] =
+          cut > double.negativeInfinity &&
+              st - cut <= 2.5 &&
+              s.cutKinds[cut] == PitchCutKind.phase
+          ? 1
+          : 0;
       final from = math.max(cut, st - 8);
       final mine = passes.where(
         (p) =>
@@ -159,21 +176,51 @@ Map<String, Map<String, double>> summarize(List<ChanceRow> rows) {
   return out;
 }
 
-/// How far the goals' mean may sit from the other chances' (all of
-/// them, wide, saved, blocked and the woodwork together), for each
-/// feature read before the strike. Before the fix (mid speed, 60 lab
-/// matches): a goal's window ran 8.6 s against 1.8 to 3.5 s, it was
+/// How far the goals' mean may sit from the other chances' of the same
+/// kind (the chances that come to nothing, weighted pattern by pattern
+/// to the goals' mix of patterns: a long shot is a long shot, whatever
+/// becomes of it), for each feature read before the first strike.
+///
+/// Before the fix (2026-12-18, mid speed, 60 lab matches, all outcomes
+/// together): a goal's window ran 8.6 s against 1.8 to 3.5 s, it was
 /// struck 4.2 s into it against 0.1 to 1.7 s, 6.7 s of its move were seen
 /// since the last cut against 0.5 to 2.7 s, it took 1.2 passes in its last
 /// 8 s against 0.1 to 0.6, and it was cut to half as often (49% against
 /// 78 to 93%).
 const _tolerance = <String, double>{
+  'firstShotIn': 0.45,
   'seen': 0.6,
   'passes8s': 0.3,
   'shooterSpeed': 1.2,
   'stillBefore': 0.15,
   'cutInWindow': 0.15,
+  'phaseCut': 0.15,
 };
+
+/// The mean of [key] over [rows] that come to nothing, pattern by pattern
+/// weighted to the goals' mix of patterns (patterns no miss was drawn as
+/// left out).
+double _likeForLike(List<ChanceRow> rows, String key) {
+  final goals = <String, int>{};
+  final miss = <String, List<double>>{};
+  for (final r in rows) {
+    final v = r.m[key];
+    if (r.outcome == 'goal') {
+      if (v != null) goals[r.pattern] = (goals[r.pattern] ?? 0) + 1;
+    } else if (v != null) {
+      miss.putIfAbsent(r.pattern, () => []).add(v);
+    }
+  }
+  var sum = 0.0;
+  var w = 0;
+  goals.forEach((p, n) {
+    final xs = miss[p];
+    if (xs == null || xs.isEmpty) return;
+    sum += n * _mean(xs);
+    w += n;
+  });
+  return w == 0 ? double.nan : sum / w;
+}
 
 void main() {
   test('an open-play chance does not give its outcome away before it is '
@@ -196,15 +243,16 @@ void main() {
     // ignore: avoid_print
     print(b);
     expect(sum['goal']!['n'], greaterThan(_seeds));
-    final misses = summarize([
-      for (final r in rows)
-        if (r.outcome != 'goal') ChanceRow('miss', r.where)..m.addAll(r.m),
-    ])['miss']!;
     final goals = sum['goal']!;
     final bad = <String>[];
     for (final e in _tolerance.entries) {
       final g = goals[e.key]!;
-      final o = misses[e.key]!;
+      final o = _likeForLike(rows, e.key);
+      // ignore: avoid_print
+      print(
+        '${e.key}: goals ${g.toStringAsFixed(2)}, the rest like for like '
+        '${o.toStringAsFixed(2)}',
+      );
       if ((g - o).abs() > e.value) {
         bad.add(
           '${e.key}: goals ${g.toStringAsFixed(2)}, '

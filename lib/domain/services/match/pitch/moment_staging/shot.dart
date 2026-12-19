@@ -1606,7 +1606,7 @@ class _OpenShotPlan extends _Plan {
 
   /// The share of open-play goals the record gives an assist: a chance
   /// that comes to nothing is set up by a team-mate as often.
-  static const double _setUpShare = 0.7;
+  static const double _setUpShare = 0.85;
 
   /// The time a plain chance keeps after the ball arrives, whatever its
   /// end: the outcome's own tail runs on into the time the window adds.
@@ -1814,8 +1814,9 @@ class _OpenShotPlan extends _Plan {
     // 2026-12-06: "MINIMIZE GKs passing to the opponent!").
     // (Not a goal: the build-up to one is played, never cut to.)
     final car = now.carrierId;
+    // (Every chance timed to its plain length alike, goal or not.)
     if (car != null &&
-        !m.outcome.inNet &&
+        (!m.outcome.inNet || _plain) &&
         now.keepers.contains(car) &&
         now.teams[car] == opp &&
         longOutlet(now, car, zone) == null) {
@@ -1911,7 +1912,7 @@ class _OpenShotPlan extends _Plan {
 
   /// [_goalCutLead] for a chance timed to its plain length: shorter, the
   /// open play before it given a chance to bring the ball there first.
-  static const double _plainCutLead = 1.6;
+  static const double _plainCutLead = 2.6;
 
   /// How long after a cut to a goal's move the set-up man carries the
   /// ball before he plays it in.
@@ -2149,7 +2150,7 @@ class _OpenShotPlan extends _Plan {
                 route == _Route.oneTwo ||
                 route == _Route.cutBack));
     final lead = _goalRun && !making
-        ? (_plain ? _plainCutLead : _goalCutLead)
+        ? (_plain ? math.min(_plainCutLead, c.plainLength - 2.0) : _goalCutLead)
         : 0.0;
     final cutDue =
         late ||
@@ -2473,9 +2474,16 @@ class _OpenShotPlan extends _Plan {
   /// the goals that did outnumbered them.
   static const double _cleanThroughGoal = 0.08;
   static const double _cleanThroughMiss = 0.45;
+  static const double _cleanThroughPlain = 0.25;
 
   void _pickMarker(ScriptState now) {
-    final clean = m.outcome.inNet ? _cleanThroughGoal : _cleanThroughMiss;
+    // A chance timed to its plain length: as often clean through whatever
+    // it ends in, the man on him no promise either way (2026-12-18).
+    final clean = _plain
+        ? _cleanThroughPlain
+        : m.outcome.inNet
+        ? _cleanThroughGoal
+        : _cleanThroughMiss;
     if (_unit(c.seed, 107) < clean) return;
     final sp = now.players[m.shooterId];
     final defs = available(
@@ -2492,7 +2500,7 @@ class _OpenShotPlan extends _Plan {
     // A goal's chance with every man of theirs left behind: the nearest
     // one gets back at him all the same, a clean run being the share
     // above, not every pass the scorer runs onto.
-    if (marker == null && m.outcome.inNet) {
+    if (marker == null && (m.outcome.inNet || _plain)) {
       marker = nearest(now, defs, sp ?? zone);
     }
   }
