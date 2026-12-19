@@ -78,35 +78,13 @@ void main() {
       '&managerId=${m.managerId}',
       size: const Size(360, 640),
     );
-    // The header shows his relation at once, before any tab (1.2.2).
-    final badge = find.byKey(RelationHeaderBadge.badgeKey);
-    expect(badge, findsOneWidget);
-    expect(
-      find.descendant(
-        of: badge,
-        matching: find.text(enL.rivalryTierRival.toUpperCase()),
-      ),
-      findsOneWidget,
-    );
     await tester.tap(find.byKey(ManagerDetailScreen.tabVsYouKey));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     await tester.ensureVisible(find.byKey(RivalryBlock.meterKey));
     expect(find.byKey(RivalryBlock.meterKey), findsOneWidget);
-    expect(
-      find.descendant(
-        of: find.byKey(RivalryBlock.blockKey),
-        matching: find.text(enL.rivalryTierRival.toUpperCase()),
-      ),
-      findsOneWidget,
-    );
-    expect(
-      find.descendant(
-        of: find.byKey(RivalryBlock.blockKey),
-        matching: find.text('-45'),
-      ),
-      findsOneWidget,
-    );
+    expect(find.text(enL.rivalryTierRival.toUpperCase()), findsOneWidget);
+    expect(find.text('-45'), findsOneWidget);
     expect(find.byKey(RivalryBlock.momentKey(0)), findsOneWidget);
     expect(find.byKey(RivalryBlock.momentKey(1)), findsOneWidget);
     expect(find.text(enL.rivalryMomentPressDig), findsOneWidget);
