@@ -173,20 +173,24 @@ class PitchPacer {
       stagedTotal += s;
       if (s == 0) quietSlots++;
     }
-    // An open-play goal's build-up (see [_goalBuildUp]): the screen may run
-    // up to [_buildUpOverrun] over its budget for them.
-    final goals = [
+    // An open-play chance's build-up (see [_chanceBuildUp]): every one of
+    // them, whatever it ends in, so a long move into the chance never
+    // tells a goal from a miss (owner, 2026-12-18: "it is obvious from
+    // certain actions when a goal is coming"; until then only the goals
+    // had one, and twice the window). The screen may run up to
+    // [_buildUpOverrun] over its budget for them.
+    final chances = [
       for (final m in r.moments)
         if (m is ShotMoment &&
-            m.outcome.inNet &&
             m.origin == ShotOrigin.openPlay &&
-            !mergedInto.containsKey(m))
+            !mergedInto.containsKey(m) &&
+            (_lengths[m] ?? 0) > 0)
           m,
     ];
     // The quiet minutes keep the time they had before the build-ups: the
     // build-ups are the overrun.
     final momentsOnly = stagedTotal;
-    if (goals.isNotEmpty && speed != PitchSpeed.turbo) {
+    if (chances.isNotEmpty && speed != PitchSpeed.turbo) {
       // Up to the overrun allowed, less whatever the moments alone already
       // run over (a match crowded with them gets nothing).
       final over = math.max(
@@ -194,10 +198,10 @@ class PitchPacer {
         momentsOnly + quietSlots * minQuietSeconds - budget,
       );
       final spare = budget * _buildUpOverrun - over;
-      final each = (spare / goals.length).clamp(0.0, _goalBuildUp);
-      if (each > 0) {
-        for (final g in goals) {
-          // Played in the minute before the goal's, as open play (the
+      final each = (spare / chances.length).clamp(0.0, _chanceBuildUp);
+      if (each > 0.2) {
+        for (final g in chances) {
+          // Played in the minute before the chance's, as open play (the
           // quiet play leads the ball into the chance): never across a
           // break, nor before the first minute.
           final slot = _slotOf(g.minute, g.stoppage, slotCount);
@@ -208,13 +212,8 @@ class PitchPacer {
                   g.minute == 91 ||
                   g.minute == 106);
           if (slot == 0 || kickOff) continue;
-          // Part before the shot's window as open play, part inside it for
-          // the move itself.
-          final inside = each * _buildUpInWindow;
-          _buildUps[g] = each - inside;
-          openAfter[slot - 1] += each - inside;
-          _lengths[g] = _lengths[g]! + inside;
-          staged[slot] += inside;
+          _buildUps[g] = each;
+          openAfter[slot - 1] += each;
           stagedTotal += each;
         }
       }
@@ -313,14 +312,27 @@ class PitchPacer {
   /// `RefereeCardShow.reviewAt`).
   static const double cardVarExtra = 3.5;
 
-  /// An open-play goal's build-up: time for the attack to be played from
-  /// wherever the ball is. Without it a third of open-play goals were
-  /// reached by a cut straight to the shot (players saw the move skipped).
-  static const double _goalBuildUp = 4;
+  /// An open-play chance's build-up: open play in the minute before it,
+  /// time for the attack to be led toward it from wherever the ball is.
+  /// Until 2026-12-18 only goals had one (4 s, half of it inside their
+  /// window): a third of open-play goals had been reached by a cut
+  /// straight to the shot, but a long move then meant a goal.
+  static const double _chanceBuildUp = 2;
 
-  /// The share of a goal's build-up given to its own window (the move into
-  /// the chance); the rest is open play in the minute before.
-  static const double _buildUpInWindow = 0.5;
+  /// The length every open-play chance's window has up to and just past
+  /// its shot, whatever it ends in, at each speed (see [plainChanceSeconds]):
+  /// the move into it and the strike are timed to it. What a goal (its
+  /// celebration, a check) or the woodwork adds comes after the shot.
+  static double chancePlainOf(PitchSpeed speed) => switch (speed) {
+    PitchSpeed.slow => 5.4,
+    PitchSpeed.mid => 5.0,
+    PitchSpeed.fast => 4.6,
+    PitchSpeed.turbo => 3.2,
+  };
+
+  /// What a shot off the woodwork adds after it: the ball coming back off
+  /// the frame and dropping.
+  static const double _woodworkAfter = 0.8;
 
   /// How far over its budget the screen may run for the goals' build-ups.
   static const double _buildUpOverrun = 0.12;
@@ -415,6 +427,18 @@ class PitchPacer {
       : 0;
 
   final Map<MatchMoment, double> _buildUps = Map.identity();
+
+  /// The length an open-play chance [m]'s window has up to and just past
+  /// its shot, whatever the shot ends in (seconds; 0 for anything else,
+  /// or a chance not shown): the stager times the move and the strike to
+  /// it, so the time before the shot never tells a goal from a miss. The
+  /// window's own length adds what its outcome needs after the shot.
+  double plainChanceSeconds(MatchMoment m) =>
+      m is ShotMoment &&
+          m.origin == ShotOrigin.openPlay &&
+          (_lengths[m] ?? _seconds(m, _speed, null)) > 0
+      ? chancePlainOf(_speed)
+      : 0;
 
   Duration momentLength(MatchMoment m) =>
       _dur(_lengths[m] ?? _seconds(m, _speed, null));
@@ -516,6 +540,14 @@ class PitchPacer {
     switch (m) {
       case final ShotMoment s:
         final goal = _inNetExtra(s);
+        if (s.origin == ShotOrigin.openPlay) {
+          // Every chance in open play the same up to its shot (see
+          // [plainChanceSeconds]), at the quickest too: a minor one left
+          // out there told the rest would go in.
+          return chancePlainOf(speed) +
+              goal +
+              (s.outcome == ShotOutcome.woodwork ? _woodworkAfter : 0);
+        }
         if (_keyShot(s)) {
           if (s.origin != ShotOrigin.penalty) return _shot + goal;
           final f = _followUps[s];

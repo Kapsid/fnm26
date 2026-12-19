@@ -1555,8 +1555,34 @@ class _OpenShotPlan extends _Plan {
         e.teams[a] == side) {
       assister = a;
       keeperAssist = e.keepers.contains(a);
+    } else if (_plain &&
+        !m.outcome.inNet &&
+        m.outcome != ShotOutcome.blocked &&
+        !m.header &&
+        _unit(c.seed, 211) < _setUpShare) {
+      // A chance that comes to nothing is set up by a team-mate as often
+      // as a goal is: a move of passes into it never promises a goal.
+      final sp = e.players[m.shooterId];
+      final mates = available(
+        e,
+        side,
+        except: {m.shooterId},
+      ).where((id) => !e.keepers.contains(id));
+      // One of the men around him, not always the nearest (a goal's
+      // maker is whoever the record names).
+      final from = sp ?? zone;
+      final near = mates.toList()
+        ..sort(
+          (p, q) => e.players[p]!
+              .distanceTo(from)
+              .compareTo(e.players[q]!.distanceTo(from)),
+        );
+      if (near.isNotEmpty) {
+        final k = math.min(near.length, 5);
+        assister = near[(_unit(c.seed, 213) * k).floor() % k];
+      }
     }
-    earliest = start + (0.3 * len).clamp(0.15, 1.4);
+    earliest = start + (0.3 * pLen).clamp(0.15, 1.4);
     _setDeadline();
 
     if (resumed) _readResume(e);
@@ -1566,6 +1592,25 @@ class _OpenShotPlan extends _Plan {
   late final _Shot shot;
   late Offset2 zone;
   int? assister;
+
+  /// Whether the chance is timed to its plain length (see
+  /// `StagingContext.plainLength`): the move and the strike the same
+  /// whatever the shot ends in, what a goal or the woodwork adds after it
+  /// (owner, 2026-12-18: "it is obvious from certain actions when a goal
+  /// is coming").
+  late final bool _plain = c.plainLength > 0 && m.origin == ShotOrigin.openPlay;
+
+  /// The end the chance is worked to: its plain length's, or the window's.
+  double get pEnd => _plain ? math.min(end, start + c.plainLength) : end;
+  double get pLen => pEnd - start;
+
+  /// The share of open-play goals the record gives an assist: a chance
+  /// that comes to nothing is set up by a team-mate as often.
+  static const double _setUpShare = 0.85;
+
+  /// The time a plain chance keeps after the ball arrives, whatever its
+  /// end: the outcome's own tail runs on into the time the window adds.
+  static const double _plainTail = 0.6;
 
   /// The goal drawn as a rebound, when it is (see [_Rebound]).
   _Rebound? rebound;
@@ -1675,8 +1720,8 @@ class _OpenShotPlan extends _Plan {
   /// The latest the shooter can still strike it from [zone] and have it
   /// arrive, its ending played, before the window closes.
   void _setDeadline() {
-    final flightEst = zone.distanceTo(goal) / 24;
-    deadline = end - flightEst - shot.tail;
+    final flightEst = _plain ? 1.0 : zone.distanceTo(goal) / 24;
+    deadline = pEnd - flightEst - (_plain ? _plainTail : shot.tail);
   }
 
   /// How the chance is made, once the picture cuts to it (see [_Route]),
@@ -1769,8 +1814,9 @@ class _OpenShotPlan extends _Plan {
     // 2026-12-06: "MINIMIZE GKs passing to the opponent!").
     // (Not a goal: the build-up to one is played, never cut to.)
     final car = now.carrierId;
+    // (Every chance timed to its plain length alike, goal or not.)
     if (car != null &&
-        !m.outcome.inNet &&
+        (!m.outcome.inNet || _plain) &&
         now.keepers.contains(car) &&
         now.teams[car] == opp &&
         longOutlet(now, car, zone) == null) {
@@ -1786,7 +1832,7 @@ class _OpenShotPlan extends _Plan {
         ballTo(now, holder) +
         math.max(0.0, hp.distanceTo(zone) - reach) / 6.5 * 0.6;
     if (assister != null) need += 0.7;
-    need += zone.distanceTo(goal) / 24 + shot.tail;
+    need += zone.distanceTo(goal) / 24 + (_plain ? _plainTail : shot.tail);
     if (m.outcome == ShotOutcome.blocked) {
       // Somebody has to get across to block it.
       final lane = zone + (goal - zone).unit * 2.0;
@@ -1808,11 +1854,17 @@ class _OpenShotPlan extends _Plan {
             shot.tail,
       );
     }
-    return need > room + 0.2;
+    return need > (_plain ? pLen + 0.6 : room) + 0.2;
   }
 
   /// The latest the shot can still be worked and struck in its window.
   double get strikeBy {
+    if (_plain) {
+      // The same for every outcome and from wherever it is struck: a
+      // chance from close in struck no later than one from distance.
+      const f = 1.0;
+      return pEnd - f - (assister != null && !delivered ? 0.55 : 0);
+    }
     final flight = switch (m.outcome) {
       ShotOutcome.goal ||
       ShotOutcome.disallowed => shot.ownGoalBy != null ? 1.45 : 1.1,
@@ -1847,7 +1899,8 @@ class _OpenShotPlan extends _Plan {
   /// ball until it has reached the scorer: then he runs it in; a header
   /// from one never).
   bool get _goalRun =>
-      m.outcome.inNet &&
+      (m.outcome.inNet ||
+          (_plain && m.outcome != ShotOutcome.blocked && !m.header)) &&
       (!keeperAssist || (delivered && !m.header)) &&
       shot.ownGoalBy == null;
 
@@ -1856,6 +1909,10 @@ class _OpenShotPlan extends _Plan {
   /// seen: the goal three seconds and more after the cut, never struck
   /// as the picture comes back.
   static const double _goalCutLead = 3.0;
+
+  /// [_goalCutLead] for a chance timed to its plain length: shorter, the
+  /// open play before it given a chance to bring the ball there first.
+  static const double _plainCutLead = 2.6;
 
   /// How long after a cut to a goal's move the set-up man carries the
   /// ball before he plays it in.
@@ -2065,18 +2122,20 @@ class _OpenShotPlan extends _Plan {
     // Late: by the time it could be struck and arrive, the window is out
     // (a step's grace, and a goal half a second before its cut).
     final toGoal = now.ball.distanceTo(goal);
-    final flight = switch (m.outcome) {
-      ShotOutcome.goal || ShotOutcome.disallowed => toGoal / 30 + 0.5,
-      ShotOutcome.blocked => 0.2,
-      ShotOutcome.saved => math.max(toGoal / 21, 0.42),
-      _ => toGoal / 30,
-    };
+    final flight = _plain
+        ? toGoal / 26 + 0.25
+        : switch (m.outcome) {
+            ShotOutcome.goal || ShotOutcome.disallowed => toGoal / 30 + 0.5,
+            ShotOutcome.blocked => 0.2,
+            ShotOutcome.saved => math.max(toGoal / 21, 0.42),
+            _ => toGoal / 30,
+          };
     final setUp = assister != null && !delivered ? 0.6 : 0.0;
     // A ball still in the air has to come down first.
     final f = now.flight;
     final pending = f == null ? 0.0 : math.max(0.0, f.t1 - t);
     final late =
-        (t >= strikeBy - 1e-9 || t + pending + flight + setUp + 0.3 >= end) &&
+        (t >= strikeBy - 1e-9 || t + pending + flight + setUp + 0.3 >= pEnd) &&
         settledIn(t);
     // A goal is cut to while its move can still be played out after the
     // cut ([_goalCutLead]).
@@ -2090,12 +2149,14 @@ class _OpenShotPlan extends _Plan {
             (route == _Route.through ||
                 route == _Route.oneTwo ||
                 route == _Route.cutBack));
-    final lead = _goalRun && !making ? _goalCutLead : 0.0;
+    final lead = _goalRun && !making
+        ? (_plain ? math.min(_plainCutLead, c.plainLength - 2.0) : _goalCutLead)
+        : 0.0;
     final cutDue =
         late ||
         (lead > 0 &&
             (t >= strikeBy - lead - 1e-9 ||
-                t + pending + flight + setUp + 0.3 + lead >= end) &&
+                t + pending + flight + setUp + 0.3 + lead >= pEnd) &&
             settledIn(t));
     // Never a shot from far beyond where it happened: within a few strides
     // of its zone (a 40 m strike for a 30 m long shot read as a glitch).
@@ -2162,7 +2223,7 @@ class _OpenShotPlan extends _Plan {
       // a six-yard box, the lead-up to the goal after it).
       final still = t - _stillSince;
       final waited =
-          (m.outcome.inNet || car == null) &&
+          (m.outcome.inNet || _plain || car == null) &&
           still >= _standLimit + _ownGoalBeat(now);
       if ((t >= earliest && near && shot.ownGoalSet(now)) ||
           waited ||
@@ -2206,7 +2267,7 @@ class _OpenShotPlan extends _Plan {
       // Only ever to a man onside. A goal's scorer steps back onside while
       // there is time, the move played out, not cut to.
       if (!onside(now, s)) {
-        if (m.outcome.inNet && !late) return null;
+        if ((m.outcome.inNet || _plain) && !late) return null;
         if (onsideCut) return null;
         onsideCut = true;
         return holdOnside(now, s, PitchCutKind.phase);
@@ -2293,7 +2354,7 @@ class _OpenShotPlan extends _Plan {
     if (sp != null && !lateCut && car != s && settledIn(t) && !landing(now)) {
       final reach = sp.distanceTo(now.ball) / 22 + 0.15;
       final strike = sp.distanceTo(goal) / 30;
-      if (t + reach + strike + 0.3 + lead >= math.min(end, c.hardEnd)) {
+      if (t + reach + strike + 0.3 + lead >= math.min(pEnd, c.hardEnd)) {
         lateCut = true;
         return _phaseCut(now);
       }
@@ -2413,9 +2474,16 @@ class _OpenShotPlan extends _Plan {
   /// the goals that did outnumbered them.
   static const double _cleanThroughGoal = 0.08;
   static const double _cleanThroughMiss = 0.45;
+  static const double _cleanThroughPlain = 0.25;
 
   void _pickMarker(ScriptState now) {
-    final clean = m.outcome.inNet ? _cleanThroughGoal : _cleanThroughMiss;
+    // A chance timed to its plain length: as often clean through whatever
+    // it ends in, the man on him no promise either way (2026-12-18).
+    final clean = _plain
+        ? _cleanThroughPlain
+        : m.outcome.inNet
+        ? _cleanThroughGoal
+        : _cleanThroughMiss;
     if (_unit(c.seed, 107) < clean) return;
     final sp = now.players[m.shooterId];
     final defs = available(
@@ -2432,7 +2500,7 @@ class _OpenShotPlan extends _Plan {
     // A goal's chance with every man of theirs left behind: the nearest
     // one gets back at him all the same, a clean run being the share
     // above, not every pass the scorer runs onto.
-    if (marker == null && m.outcome.inNet) {
+    if (marker == null && (m.outcome.inNet || _plain)) {
       marker = nearest(now, defs, sp ?? zone);
     }
   }
@@ -2525,7 +2593,7 @@ class _OpenShotPlan extends _Plan {
     };
     // (A plain chance that comes to nothing is made as the side makes its
     // chances: the pattern is a goal's promise to keep, not a miss's.)
-    if (want == _Route.direct && m.outcome.inNet) return;
+    if (want == _Route.direct && (m.outcome.inNet || _plain)) return;
     // (A run at a man is the pattern's own: never a miss's by default.)
     if (want != _Route.carry) options.remove(_Route.carry);
     if (options.isEmpty) return;
@@ -2950,8 +3018,7 @@ class _OpenShotPlan extends _Plan {
         final me = now.players[s]!;
         // A goal only, and never one the video referee checks: his check
         // needs the window's time after the ball is in.
-        if (m.outcome.inNet &&
-            !shot.checked &&
+        if ((_plain || (m.outcome.inNet && !shot.checked)) &&
             mp != null &&
             depthOf(mp) > depthOf(me) &&
             mp.distanceTo(me) < 6) {

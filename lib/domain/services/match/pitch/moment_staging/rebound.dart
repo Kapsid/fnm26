@@ -83,7 +83,10 @@ class _Rebound {
     if (m.keeperId == null || now.players[m.keeperId] == null) return null;
     // The time it needs: the cut, the shot, the parry, the follow-up and
     // the goal's half second before the cut to the kick-off.
-    if (math.min(p.end, c.hardEnd) - now.t < _needsFor(goal)) return null;
+    if (math.min(p.pEnd, c.hardEnd) - now.t <
+        (p._plain ? 3 + _plainRunTime : _needsFor(goal))) {
+      return null;
+    }
     final s = m.shooterId;
     final lat = p.latOf(p.zone).clamp(-9.0, 9.0);
     final from = p.at(_goalLine - 12.5 - 4 * _unit(c.seed, 113), lat * 0.8);
@@ -96,7 +99,7 @@ class _Rebound {
       // The assist's maker's shot it is: he still sets it up.
       if (now.keepers.contains(a)) return null;
       first = a;
-    } else if (mateRoll < _mateFirst || !goal) {
+    } else if (mateRoll < _mateFirst || !goal || p._plain) {
       // (A chance that comes to nothing: always a team-mate's first, the
       // recorded shot the follow-up.)
       first =
@@ -139,11 +142,17 @@ class _Rebound {
   /// nothing, cut to as before).
   bool get _goal => p.m.outcome == ShotOutcome.goal;
 
+  /// Whether the first man runs the ball in before he strikes it: a
+  /// goal's, and every chance timed to its plain length whatever it ends
+  /// in (2026-12-18: a rebound cut straight to its first shot told it
+  /// would come to nothing).
+  bool get _runs => _goal || p._plain;
+
   /// The screen seconds this rebound needs from its cut (see [_needsFor]).
-  double get needs => _needsFor(_goal);
+  double get needs => p._plain ? 3 + _plainRunTime : _needsFor(_goal);
 
   /// The time given to run it in: a goal's only.
-  double get _runIn => _goal ? _runTime : 0;
+  double get _runIn => p._plain ? _plainRunTime : (_goal ? _runTime : 0);
 
   /// How far short of where he strikes it the first man picks the ball up
   /// at the cut, and the time he is given to run it in. The owner,
@@ -155,8 +164,12 @@ class _Rebound {
   static const double _run = 12;
   static const double _runTime = 2.4;
 
+  /// [_runTime] for a chance timed to its plain length, whatever it ends
+  /// in: shorter, to fit it.
+  static const double _plainRunTime = 1.4;
+
   /// Where the first man picks it up at the cut ([_run] short of [from]).
-  Offset2 get approach => !_goal
+  Offset2 get approach => !_runs
       ? from
       : p.at(
           math.max(p.depthOf(from) - _run, PitchDims.length / 2 + 2),
@@ -168,7 +181,7 @@ class _Rebound {
   /// ahead of him, toward where it will drop.
   CutAction cut(double t, ScriptState now) {
     cutAt = t;
-    if (own) return p.cutToPhase(now, scorer, approach, carry: _goal);
+    if (own) return p.cutToPhase(now, scorer, approach, carry: _runs);
     final lt = p.latOf(tap);
     final start = p.at(
       math.min(p.depthOf(tap) - 4, p.depthOf(from) + 2),
@@ -180,20 +193,20 @@ class _Rebound {
       approach,
       extra: {scorer: start},
       onside: {scorer},
-      carry: _goal,
+      carry: _runs,
     );
   }
 
   /// Whether the first man has run the ball in to where he strikes it, or
   /// is out of time to.
   bool _ranIn(double t, ScriptState now) {
-    if (!_goal) return true;
+    if (!_runs) return true;
     final fp = now.players[first];
     if (fp == null || fp.distanceTo(from) < 1.6) return true;
     // Held off the spot (a defender goal-side stands on it): he strikes
     // from where the run has brought him, not stand there to the deadline.
-    if (t - (cutAt ?? t) >= _runTime + 0.4) return true;
-    return math.min(p.end, p.c.hardEnd) - t < needs - _runTime;
+    if (t - (cutAt ?? t) >= _runIn + 0.4) return true;
+    return math.min(p.pEnd, p.c.hardEnd) - t < needs - _runIn;
   }
 
   /// The ball through the rebound, or null while it waits.
@@ -231,7 +244,7 @@ class _Rebound {
         );
         final d = now.ball.distanceTo(kp);
         // Leaves the parry and the follow-up their time.
-        final limit = math.min(p.end, p.c.hardEnd) - 1.6;
+        final limit = math.min(p.pEnd, p.c.hardEnd) - 1.6;
         final want = math.max(d / 22, 0.42);
         final quickest = d / 34;
         stage = 1;
