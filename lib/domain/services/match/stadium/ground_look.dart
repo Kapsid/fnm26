@@ -35,7 +35,8 @@ enum GoalStyle {
   /// An older, smaller ground's goal: a shallow net pegged to a ground bar.
   oldGround;
 
-  /// Grounds under this capacity mostly have the [oldGround] goal.
+  /// Grounds under this capacity have the [square] goal, or in Latin
+  /// America mostly the [oldGround] one.
   static const int smallGround = 12000;
 
   static const Map<String, GoalStyle> _byCountry = {
@@ -63,8 +64,24 @@ enum GoalStyle {
     required int capacity,
   }) {
     final h = varietySeed('goal:$stadium');
-    if (capacity < smallGround && h % 10 < 7) return oldGround;
-    final country = _byCountry[groundCode.toUpperCase()];
+    final code = groundCode.toUpperCase();
+    if (capacity < smallGround) {
+      // The old shallow goal belongs to Latin America's small grounds
+      // (South and Central America, the Caribbean); a small ground
+      // anywhere else has the plain square goal (players' feedback,
+      // 2026-12-20).
+      final latin =
+          confederation == Confederation.southAmerica ||
+          (confederation == Confederation.northAmerica &&
+              code != 'USA' &&
+              code != 'CAN');
+      if (latin) {
+        if (h % 10 < 7) return oldGround;
+      } else {
+        return square;
+      }
+    }
+    final country = _byCountry[code];
     if (country != null) return country;
     final (main, other) = switch (confederation) {
       Confederation.southAmerica => (boxNet, square),

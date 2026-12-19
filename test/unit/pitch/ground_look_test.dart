@@ -172,5 +172,39 @@ void main() {
       expect(box, greaterThan(140));
       expect(old, greaterThan(110));
     });
+
+    test('a small ground outside Latin America has the square goal', () {
+      for (final (code, conf) in [
+        ('GIB', Confederation.europe),
+        ('USA', Confederation.northAmerica),
+        ('JPN', Confederation.asia),
+        ('NGA', Confederation.africa),
+      ]) {
+        for (var i = 0; i < 50; i++) {
+          expect(
+            GoalStyle.forGround(
+              stadium: 'G$i',
+              groundCode: code,
+              confederation: conf,
+              capacity: 5000,
+            ),
+            GoalStyle.square,
+          );
+        }
+      }
+      var old = 0;
+      for (var i = 0; i < 200; i++) {
+        if (GoalStyle.forGround(
+              stadium: 'H$i',
+              groundCode: 'HON',
+              confederation: Confederation.northAmerica,
+              capacity: 5000,
+            ) ==
+            GoalStyle.oldGround) {
+          old++;
+        }
+      }
+      expect(old, greaterThan(110));
+    });
   });
 }
