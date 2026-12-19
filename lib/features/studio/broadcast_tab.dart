@@ -310,7 +310,7 @@ class _StyleTile extends StatelessWidget {
           decoration: BoxDecoration(
             border: Border.all(
               width: selected ? 2 : 1,
-              color: selected ? AppColors.onSurface : AppColors.outlineVariant,
+              color: selected ? AppColors.ySilver : AppColors.outlineVariant,
             ),
           ),
           child: Column(
@@ -521,7 +521,7 @@ class _Segment extends StatelessWidget {
           alignment: Alignment.center,
           padding: const EdgeInsets.symmetric(horizontal: 4),
           decoration: BoxDecoration(
-            color: selected ? AppColors.onSurface : null,
+            color: selected ? AppColors.ySilver : null,
             border: selected
                 ? null
                 : Border.all(color: AppColors.outlineVariant),
@@ -602,7 +602,7 @@ class _ApplyBar extends StatelessWidget {
                   key: StudioBroadcastTab.revertKey,
                   label: l.studioThemeRevert.toUpperCase(),
                   style: mono.copyWith(color: AppColors.onSurface),
-                  border: AppColors.outline,
+                  border: AppColors.ySilverMuted,
                   onTap: dirty ? onRevert : null,
                 ),
               ),
@@ -615,7 +615,7 @@ class _ApplyBar extends StatelessWidget {
                     color: AppColors.surfaceContainerLow,
                     fontWeight: FontWeight.w700,
                   ),
-                  fill: AppColors.onSurface,
+                  fill: AppColors.ySilver,
                   onTap: dirty ? onApply : null,
                 ),
               ),

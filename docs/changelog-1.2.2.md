@@ -24,10 +24,10 @@
 - **Los finálních turnajů** ve stříbrno-černém stylu s reálnějšími míčky.
 - **Historie pohárů doplněná** (africký a asijský šampionát od 50. let, severoamerický od 1963, Oceánie, severoamerický Pohár národů); staré savy ji dostanou při dalším postupu.
 - **Mládež už nehraje stejného soupeře jako A-tým** ve zprávách akademie.
-- **Supporter balíčky** zpět (stříbrný vzhled, 5 balíčků po 0,99).
+- **Supporter balíčky** zpět ve stříbrném vzhledu: prodávají se jen 3 (Přenos s retro TV, Karty, Trenér) po 0,99. Motivy národů jsou nově zdarma pro všechny; kdo dřív koupil Supporter nebo Motivy, odznak si nechává.
 
 ## Před vydáním
 
 - Přegenerovat goldeny na Macu.
-- Produkty Supporter balíčků v obchodech (viz `docs/store/supporter-packs-setup.md`).
+- Produkty Supporter balíčků v obchodech: založit jen 3 (broadcast, cards, manager; viz `docs/store/supporter-packs-setup.md`).
 - Trofej Pan-arabského poháru je zatím přebarvená zástupná grafika.

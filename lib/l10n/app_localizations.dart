@@ -32703,29 +32703,11 @@ abstract class AppLocalizations {
   /// **'Collector'**
   String get supporterBadgeCollector;
 
-  /// Supporter ticket: its printed seat line, flavour text like a stadium ticket.
-  ///
-  /// In en, this message translates to:
-  /// **'Stand C · Row 1'**
-  String get studioTicketSeatSupporter;
-
-  /// The themes pack ticket's seat line, printed small.
-  ///
-  /// In en, this message translates to:
-  /// **'Stand B · Row 12'**
-  String get studioTicketSeatThemes;
-
   /// The broadcast pack ticket's seat line (the press box), printed small.
   ///
   /// In en, this message translates to:
   /// **'Press box'**
   String get studioTicketSeatBroadcast;
-
-  /// The kits pack ticket's seat line (the dressing room), printed small.
-  ///
-  /// In en, this message translates to:
-  /// **'Dressing room'**
-  String get studioTicketSeatKits;
 
   /// The cards pack ticket's seat line, printed small.
   ///
@@ -32733,29 +32715,11 @@ abstract class AppLocalizations {
   /// **'Main stand · Box'**
   String get studioTicketSeatCards;
 
-  /// What the Supporter pack gives: nothing but its badge, as thanks. Follows the badge chip.
-  ///
-  /// In en, this message translates to:
-  /// **'A thank-you, nothing more. Just the badge beside your name.'**
-  String get studioTicketPerksSupporter;
-
-  /// What the themes pack unlocks: every nation's colour theme. Follows the badge chip.
-  ///
-  /// In en, this message translates to:
-  /// **'Every nation\'s colours as the game\'s look'**
-  String get studioTicketPerksThemes;
-
   /// What the broadcast pack unlocks. Follows the badge chip.
   ///
   /// In en, this message translates to:
   /// **'Every score bug style · Retro TV filter'**
   String get studioTicketPerksBroadcast;
-
-  /// The retired kits pack's ticket, shown only to someone who bought it: the kit designer it held is now free for everyone, and the badge stays theirs. Follows the badge chip.
-  ///
-  /// In en, this message translates to:
-  /// **'Retired pack: the kit designer is now free for everyone. Your Kitman badge stays yours.'**
-  String get studioTicketPerksKits;
 
   /// What the cards pack unlocks. Follows the badge chip.
   ///
@@ -32906,12 +32870,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No nation matches that.'**
   String get studioThemeNoResults;
-
-  /// Studio, Theme tab: why some flags are faded. {tier} is a ticket name (Fan).
-  ///
-  /// In en, this message translates to:
-  /// **'Faded flags unlock with the {tier} ticket.'**
-  String studioThemeLockedHint(String tier);
 
   /// Studio, Theme tab: the theme currently applied. {name} is a nation or Default.
   ///

@@ -155,26 +155,6 @@ void main() {
     });
   });
 
-  group('gating', () {
-    test('Default is always allowed', () {
-      expect(studioThemeAllowed(null, SupporterPerks.none), isTrue);
-    });
-
-    test('no themes pack: no nation theme, not even his own', () {
-      expect(studioThemeAllowed(italy, SupporterPerks.none), isFalse);
-      for (final p in SupporterPack.values) {
-        if (p == SupporterPack.themes) continue;
-        expect(studioThemeAllowed(italy, SupporterPerks([p])), isFalse);
-      }
-    });
-
-    test('the themes pack: every nation', () {
-      final perks = SupporterPerks(const [SupporterPack.themes]);
-      expect(studioThemeAllowed(italy, perks), isTrue);
-      expect(studioThemeAllowed(brazil, perks), isTrue);
-    });
-  });
-
   group('the theme in force', () {
     ProviderContainer make({
       required List<SupporterPack> packs,
@@ -190,8 +170,8 @@ void main() {
       return c;
     }
 
-    test('with the themes pack, any nation is worn', () async {
-      final c = make(packs: const [SupporterPack.themes], stored: brazil);
+    test('without any pack, any nation is worn: themes are free', () async {
+      final c = make(packs: const [], stored: brazil);
       expect(c.read(studioThemeProvider), brazil);
       expect(
         c.read(appThemeProvider).colorScheme.primary,
@@ -199,7 +179,7 @@ void main() {
       );
     });
 
-    test('a refund falls back to Default without a word', () async {
+    test('an old themes purchase changes nothing: still worn', () async {
       final c = make(packs: const [SupporterPack.themes], stored: brazil);
       expect(c.read(studioThemeProvider), brazil);
       c.updateOverrides([
@@ -208,10 +188,11 @@ void main() {
         ]),
         storedStudioThemeProvider.overrideWith((ref) => brazil),
       ]);
-      expect(c.read(studioThemeProvider), isNull);
-      expect(c.read(appThemeProvider).colorScheme.primary, AppColors.primary);
-      // The choice itself is kept, for the pack's return.
-      expect(c.read(storedStudioThemeProvider), brazil);
+      expect(c.read(studioThemeProvider), brazil);
+      expect(
+        c.read(appThemeProvider).colorScheme.primary,
+        brazil.palette.accent,
+      );
     });
   });
 }

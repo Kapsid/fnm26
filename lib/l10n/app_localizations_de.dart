@@ -21597,35 +21597,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get supporterBadgeCollector => 'Sammler';
 
   @override
-  String get studioTicketSeatSupporter => 'Tribüne C · Reihe 1';
-
-  @override
-  String get studioTicketSeatThemes => 'Tribüne B · Reihe 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'Pressetribüne';
-
-  @override
-  String get studioTicketSeatKits => 'Kabine';
 
   @override
   String get studioTicketSeatCards => 'Haupttribüne · Loge';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'Einfach ein Dankeschön. Nur das Abzeichen neben Ihrem Namen.';
-
-  @override
-  String get studioTicketPerksThemes =>
-      'Die Farben jeder Nation als Look des Spiels';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'Jeder Stil der Spielstandsanzeige · Retro-TV-Filter';
-
-  @override
-  String get studioTicketPerksKits =>
-      'Eingestelltes Paket: Der Trikot-Designer ist jetzt für alle kostenlos. Dein Zeugwart-Abzeichen bleibt dir.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21712,11 +21691,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'Keine Nation passt dazu.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'Blasse Flaggen schaltet das $tier-Ticket frei.';
-  }
 
   @override
   String studioThemeInUse(String name) {

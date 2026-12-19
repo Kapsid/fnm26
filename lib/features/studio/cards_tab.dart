@@ -751,7 +751,7 @@ class _FrameSwatch extends StatelessWidget {
       padding: EdgeInsets.all(frame == CardFrame.classic ? 0 : 6),
       foregroundDecoration: BoxDecoration(
         border: Border.all(
-          color: selected ? AppColors.onSurface : AppColors.outlineVariant,
+          color: selected ? AppColors.ySilver : AppColors.outlineVariant,
           width: selected ? 2 : 1,
         ),
         gradient: frame == CardFrame.foil
@@ -905,7 +905,7 @@ class _Chip extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: AppSpacing.minHitArea),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: selected ? AppColors.onSurface : null,
+          color: selected ? AppColors.ySilver : null,
           border: selected ? null : Border.all(color: AppColors.outlineVariant),
         ),
         child: Column(
@@ -1058,7 +1058,7 @@ class _ActionBar extends StatelessWidget {
               shareLabel,
               mono.copyWith(color: AppColors.onSurface),
               onShare,
-              border: AppColors.outline,
+              border: AppColors.ySilverMuted,
             ),
           ),
           const SizedBox(width: 10),
@@ -1071,7 +1071,7 @@ class _ActionBar extends StatelessWidget {
                 fontWeight: FontWeight.w700,
               ),
               add == null ? null : (_) => add(),
-              fill: AppColors.onSurface,
+              fill: AppColors.ySilver,
             ),
           ),
         ],

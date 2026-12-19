@@ -21340,35 +21340,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get supporterBadgeCollector => 'Koleksiyoncu';
 
   @override
-  String get studioTicketSeatSupporter => 'C Tribünü · Sıra 1';
-
-  @override
-  String get studioTicketSeatThemes => 'B Tribünü · Sıra 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'Basın tribünü';
-
-  @override
-  String get studioTicketSeatKits => 'Soyunma odası';
 
   @override
   String get studioTicketSeatCards => 'Ana tribün · Loca';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'Sadece bir teşekkür. Adının yanında yalnızca rozet.';
-
-  @override
-  String get studioTicketPerksThemes =>
-      'Her milli takımın renkleri oyunun görünümü olarak';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'Tüm skor bandı stilleri · Retro TV filtresi';
-
-  @override
-  String get studioTicketPerksKits =>
-      'Satıştan kalkan paket: forma tasarımcısı artık herkese ücretsiz. Malzemeci rozetin sende kalıyor.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21455,11 +21434,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'Eşleşen milli takım yok.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'Soluk bayrakların kilidi $tier biletiyle açılır.';
-  }
 
   @override
   String studioThemeInUse(String name) {

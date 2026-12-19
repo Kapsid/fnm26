@@ -26,7 +26,7 @@ import '../helpers/pump_app.dart';
 import '../helpers/seeded_save.dart' show kTabletSizes;
 
 /// The Supporter Studio's Support tab: who can find it (Unlimited owners,
-/// from Settings, and nobody else), the five pack tickets with and without
+/// from Settings, and nobody else), the three pack tickets with and without
 /// the store's prices, the test switches that stand in for the store, the
 /// badge picker, the buy and restore flows, and the badge on every surface
 /// it is drawn on.
@@ -175,13 +175,28 @@ void main() {
   });
 
   group('tickets, with the store', () {
-    testWidgets('five tickets on sale, each with its own price and badge; '
-        'no kits ticket (the designer is free), the manager pack instead', (
+    testWidgets('three tickets on sale (broadcast, cards, manager), each '
+        'with its own price and badge; no retired pack offered', (
       tester,
     ) async {
       await pumpStudio(tester, toggles: false, products: allProducts());
-      expect(find.byType(SupporterTicket), findsNWidgets(5));
-      expect(find.text('€0.99'), findsNWidgets(5));
+      expect(find.byType(SupporterTicket), findsNWidgets(3));
+      expect(find.text('€0.99'), findsNWidgets(3));
+      // In Studio order.
+      final tops = [
+        for (final p in SupporterPack.sold)
+          tester.getTopLeft(find.byKey(SupporterTicket.keyFor(p))).dy,
+      ];
+      expect(tops, [...tops]..sort());
+      for (final p in SupporterPack.retired) {
+        expect(find.byKey(SupporterTicket.keyFor(p)), findsNothing);
+      }
+      // No copy about the retired packs.
+      expect(find.text('SUPPORTER'), findsNothing);
+      expect(find.text('ULTRAS'), findsNothing);
+      expect(find.text('KITMAN'), findsNothing);
+      expect(find.textContaining('colour theme'), findsNothing);
+      expect(find.textContaining('Retired'), findsNothing);
       expect(
         find.byKey(SupporterTicket.keyFor(SupporterPack.manager)),
         findsOneWidget,
@@ -200,13 +215,7 @@ void main() {
           findsOneWidget,
         );
       }
-      for (final badge in [
-        'SUPPORTER',
-        'ULTRAS',
-        'COMMENTATOR',
-        'COLLECTOR',
-        'GAFFER',
-      ]) {
+      for (final badge in ['COMMENTATOR', 'COLLECTOR', 'GAFFER']) {
         expect(
           find.descendant(
             of: find.byType(SupporterTag),
@@ -230,7 +239,7 @@ void main() {
       tester,
     ) async {
       await pumpStudio(tester, toggles: false);
-      expect(find.byType(SupporterTicket), findsNWidgets(5));
+      expect(find.byType(SupporterTicket), findsNWidgets(3));
       expect(find.textContaining('€'), findsNothing);
       expect(find.byKey(StudioSupportTab.noPricesKey), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -243,30 +252,49 @@ void main() {
         tester,
         toggles: false,
         products: allProducts(),
-        owned: {SupporterPack.kits.productId},
+        owned: {SupporterPack.cards.productId},
       );
       expect(find.text('OWNED'), findsOneWidget);
       expect(find.textContaining('NO. '), findsOneWidget);
-      expect(find.text('€0.99'), findsNWidgets(5));
+      expect(find.text('€0.99'), findsNWidgets(2));
       expect(
         find.ancestor(
-          of: find.byKey(SupporterTicket.keyFor(SupporterPack.kits)),
+          of: find.byKey(SupporterTicket.keyFor(SupporterPack.cards)),
           matching: find.byType(Opacity),
         ),
         findsOneWidget,
       );
       // One pack: no picker, nothing to choose.
       expect(find.byKey(StudioSupportTab.badgePickerKey), findsNothing);
-      // The retired kits pack: its buyer keeps the stub and the badge, told
-      // the designer is free now.
-      expect(
-        find.textContaining(
-          'Retired pack: the kit designer is now free for everyone.',
-          findRichText: true,
-        ),
-        findsOneWidget,
-      );
     });
+
+    for (final retired in [SupporterPack.supporter, SupporterPack.themes]) {
+      testWidgets('an old ${retired.name} purchase: no ticket, but its badge '
+          'is kept and shown', (tester) async {
+        await pumpStudio(
+          tester,
+          toggles: false,
+          products: allProducts(),
+          owned: {retired.productId},
+        );
+        final c = containerOf(tester);
+        expect(c.read(supporterOwnedPacksProvider), [retired]);
+        expect(c.read(supporterBadgeProvider), retired);
+        expect(find.byKey(SupporterTicket.keyFor(retired)), findsNothing);
+        expect(find.byType(SupporterTicket), findsNWidgets(3));
+        expect(find.text('OWNED'), findsNothing);
+        // The picker shows the badge the buyer keeps.
+        expect(find.byKey(StudioSupportTab.badgePickerKey), findsOneWidget);
+        expect(find.byKey(StudioSupportTab.badgeKey(retired)), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byKey(StudioSupportTab.badgeKey(retired)),
+            matching: find.byKey(SupporterTag.keyFor(retired)),
+          ),
+          findsOneWidget,
+        );
+      });
+    }
   });
 
   group('buying', () {
@@ -310,8 +338,8 @@ void main() {
         toggles: false,
         products: allProducts(),
       );
-      await tapKey(tester, SupporterTicket.stubKeyFor(SupporterPack.supporter));
-      store.emit(SupporterPack.supporter.productId, PurchaseStatus.error);
+      await tapKey(tester, SupporterTicket.stubKeyFor(SupporterPack.manager));
+      store.emit(SupporterPack.manager.productId, PurchaseStatus.error);
       await tester.pumpAndSettle();
       expect(find.byKey(StudioSupportTab.errorKey), findsOneWidget);
       expect(find.text("The purchase didn't go through."), findsOneWidget);
@@ -328,9 +356,20 @@ void main() {
       expect(store.restores, 1);
       store
         ..emit(SupporterPack.themes.productId, PurchaseStatus.restored)
-        ..emit(SupporterPack.kits.productId, PurchaseStatus.restored);
+        ..emit(SupporterPack.supporter.productId, PurchaseStatus.restored)
+        ..emit(SupporterPack.cards.productId, PurchaseStatus.restored);
       await tester.pumpAndSettle();
-      expect(find.text('OWNED'), findsNWidgets(2));
+      // The pack on sale turns to Owned; the retired ones are restored
+      // too, their badges in the picker.
+      expect(find.text('OWNED'), findsOneWidget);
+      expect(containerOf(tester).read(supporterOwnedPacksProvider), [
+        SupporterPack.themes,
+        SupporterPack.supporter,
+        SupporterPack.cards,
+      ]);
+      for (final p in [SupporterPack.themes, SupporterPack.supporter]) {
+        expect(find.byKey(StudioSupportTab.badgeKey(p)), findsOneWidget);
+      }
       expect(find.byKey(StudioSupportTab.thanksKey), findsNothing);
       await tester.pump(const Duration(milliseconds: 200));
     });
@@ -347,13 +386,13 @@ void main() {
   });
 
   group('the test switches', () {
-    testWidgets('five tickets, each with its list price and an Off switch; '
+    testWidgets('three tickets, each with its list price and an Off switch; '
         'no store, no restore', (tester) async {
       await pumpStudio(tester, toggles: true);
-      expect(find.byType(SupporterTicket), findsNWidgets(5));
-      expect(find.byType(Switch), findsNWidgets(5));
-      expect(find.text('OFF'), findsNWidgets(5));
-      expect(find.text('€0.99'), findsNWidgets(5));
+      expect(find.byType(SupporterTicket), findsNWidgets(3));
+      expect(find.byType(Switch), findsNWidgets(3));
+      expect(find.text('OFF'), findsNWidgets(3));
+      expect(find.text('€0.99'), findsNWidgets(3));
       expect(find.byKey(StudioSupportTab.testNoteKey), findsOneWidget);
       expect(find.byKey(StudioSupportTab.restoreKey), findsNothing);
       expect(find.byKey(StudioSupportTab.noPricesKey), findsNothing);
@@ -382,12 +421,12 @@ void main() {
 
     testWidgets('a kept switch is on at the next launch', (tester) async {
       SharedPreferences.setMockInitialValues({
-        'supporter.testPacks': ['cards', 'themes'],
+        'supporter.testPacks': ['cards', 'manager'],
       });
       await pumpStudio(tester, toggles: true);
       expect(containerOf(tester).read(supporterOwnedPacksProvider), [
         SupporterPack.cards,
-        SupporterPack.themes,
+        SupporterPack.manager,
       ]);
       expect(find.text('ON'), findsNWidgets(2));
       expect(
@@ -419,7 +458,7 @@ void main() {
     ) async {
       await pumpStudio(tester, toggles: true);
       final c = containerOf(tester);
-      await tapKey(tester, SupporterTicket.toggleKeyFor(SupporterPack.themes));
+      await tapKey(tester, SupporterTicket.toggleKeyFor(SupporterPack.cards));
       expect(find.byKey(StudioSupportTab.badgePickerKey), findsNothing);
       await tapKey(
         tester,
@@ -429,20 +468,20 @@ void main() {
       expect(find.text('YOUR BADGE'), findsOneWidget);
       expect(c.read(supporterBadgeProvider), SupporterPack.broadcast);
       for (final p in SupporterPack.values) {
-        final owned = p == SupporterPack.themes || p == SupporterPack.broadcast;
+        final owned = p == SupporterPack.cards || p == SupporterPack.broadcast;
         expect(
           find.byKey(StudioSupportTab.badgeKey(p)),
           owned ? findsOneWidget : findsNothing,
         );
       }
 
-      await tapKey(tester, StudioSupportTab.badgeKey(SupporterPack.themes));
-      expect(c.read(supporterBadgeProvider), SupporterPack.themes);
+      await tapKey(tester, StudioSupportTab.badgeKey(SupporterPack.cards));
+      expect(c.read(supporterBadgeProvider), SupporterPack.cards);
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getString('supporter.badge'), 'themes');
+      expect(prefs.getString('supporter.badge'), 'cards');
 
       // Switching the picked pack off falls back to the one still owned.
-      await tapKey(tester, SupporterTicket.toggleKeyFor(SupporterPack.themes));
+      await tapKey(tester, SupporterTicket.toggleKeyFor(SupporterPack.cards));
       expect(c.read(supporterBadgeProvider), SupporterPack.broadcast);
       expect(find.byKey(StudioSupportTab.badgePickerKey), findsNothing);
     });
@@ -489,7 +528,7 @@ void main() {
       size: const Size(320, 2000),
       locale: const Locale('cs'),
     );
-    final name = find.text('PODPOROVATEL');
+    final name = find.text('PŘENOS');
     expect(name, findsWidgets);
     for (final e in name.evaluate()) {
       final p = e.renderObject! as RenderParagraph;

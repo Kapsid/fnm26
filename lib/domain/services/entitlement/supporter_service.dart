@@ -38,12 +38,13 @@ enum SupporterFlowState { idle, loading, pending, error }
 /// Why the last buy or restore did not end in a ticket.
 enum SupporterError { storeUnavailable, failed, nothingToRestore }
 
-/// The store side of the Supporter Studio: the five pack listings, buying
-/// one, restoring them, and keeping [supporterOwnedProductsProvider] true to
-/// what this account owns across offline launches and reinstalls. It also
-/// keeps the two things decided on this device: the picked badge, and,
-/// while `kSupporterPackTestToggles` is on, the packs the test switches
-/// grant (then the store is not asked at all).
+/// The store side of the Supporter Studio: the listings of the three packs
+/// on sale, buying one, restoring them (retired packs included), and
+/// keeping [supporterOwnedProductsProvider] true to what this account owns
+/// across offline launches and reinstalls. It also keeps the two things
+/// decided on this device: the picked badge, and, while
+/// `kSupporterPackTestToggles` is on, the packs the test switches grant
+/// (then the store is not asked at all).
 ///
 /// It follows [EntitlementService]'s trust model exactly, for the same
 /// reasons (see there): the OS store is the authority and is asked first at
@@ -332,7 +333,7 @@ class SupporterService {
     _sub = null;
   }
 
-  /// The five packs' store listings by product id (localised prices). A
+  /// The listings of the packs on sale, by product id (localised prices). A
   /// missing entry means that ticket cannot be sold right now; an empty map
   /// means the store could not be reached or sells none of them. Never
   /// throws.
@@ -368,7 +369,7 @@ class SupporterService {
   /// flow could not start.
   Future<bool> buy(ProductDetails details) async {
     final pack = SupporterProducts.packOf(details.id);
-    // A retired pack (the kits pack) is no longer sold.
+    // A retired pack (supporter, themes, kits) is no longer sold.
     if (pack == null || !pack.onSale) return false;
     lastError = null;
     _buying = pack;

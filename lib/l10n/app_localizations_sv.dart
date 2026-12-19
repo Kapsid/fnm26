@@ -21429,35 +21429,14 @@ class AppLocalizationsSv extends AppLocalizations {
   String get supporterBadgeCollector => 'Samlare';
 
   @override
-  String get studioTicketSeatSupporter => 'Läktare C · Rad 1';
-
-  @override
-  String get studioTicketSeatThemes => 'Läktare B · Rad 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'Presslåda';
-
-  @override
-  String get studioTicketSeatKits => 'Omklädningsrum';
 
   @override
   String get studioTicketSeatCards => 'Huvudläktaren · Loge';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'Bara ett tack. Bara märket bredvid ditt namn.';
-
-  @override
-  String get studioTicketPerksThemes =>
-      'Varje nations färger som spelets utseende';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'Alla stilar för resultatlisten · Retro-tv-filter';
-
-  @override
-  String get studioTicketPerksKits =>
-      'Utgånget paket: matchställsdesignern är nu gratis för alla. Ditt Materialare-märke är fortfarande ditt.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21544,11 +21523,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'Ingen nation matchar.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'Bleka flaggor låses upp med $tier-biljetten.';
-  }
 
   @override
   String studioThemeInUse(String name) {

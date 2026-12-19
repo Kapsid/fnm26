@@ -21779,35 +21779,14 @@ class AppLocalizationsHr extends AppLocalizations {
   String get supporterBadgeCollector => 'Kolekcionar';
 
   @override
-  String get studioTicketSeatSupporter => 'Tribina C · Red 1';
-
-  @override
-  String get studioTicketSeatThemes => 'Tribina B · Red 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'Novinarska loža';
-
-  @override
-  String get studioTicketSeatKits => 'Svlačionica';
 
   @override
   String get studioTicketSeatCards => 'Glavna tribina · Loža';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'Samo hvala, ništa više. Samo značka uz tvoje ime.';
-
-  @override
-  String get studioTicketPerksThemes =>
-      'Boje svake reprezentacije kao izgled igre';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'Svi stilovi trake rezultata · Retro TV filtar';
-
-  @override
-  String get studioTicketPerksKits =>
-      'Povučeni paket: dizajner dresova sada je besplatan za sve. Značka Ekonom ostaje tvoja.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21894,11 +21873,6 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'Nijedna reprezentacija ne odgovara.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'Izblijedjele zastave otključava ulaznica $tier.';
-  }
 
   @override
   String studioThemeInUse(String name) {

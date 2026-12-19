@@ -806,7 +806,7 @@ class _Swatch extends StatelessWidget {
             borderRadius: AppRadii.smAll,
             border: Border.all(
               width: selected ? 2 : 1,
-              color: selected ? AppColors.onSurface : AppColors.outlineVariant,
+              color: selected ? AppColors.ySilver : AppColors.outlineVariant,
             ),
           ),
           child: DecoratedBox(
@@ -1023,7 +1023,7 @@ class _Chip extends StatelessWidget {
             constraints: const BoxConstraints(minHeight: AppSpacing.minHitArea),
             padding: const EdgeInsets.symmetric(horizontal: 12),
             decoration: BoxDecoration(
-              color: selected ? AppColors.onSurface : null,
+              color: selected ? AppColors.ySilver : null,
               borderRadius: AppRadii.baseAll,
               border: selected
                   ? null
@@ -1267,7 +1267,7 @@ class _ApplyBar extends StatelessWidget {
                   l.studioThemeRevert.toUpperCase(),
                   mono.copyWith(color: AppColors.onSurface),
                   dirty ? onRevert : null,
-                  border: AppColors.outline,
+                  border: AppColors.ySilverMuted,
                 ),
               ),
               const SizedBox(width: 10),
@@ -1280,7 +1280,7 @@ class _ApplyBar extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                   dirty ? onApply : null,
-                  fill: AppColors.onSurface,
+                  fill: AppColors.ySilver,
                 ),
               ),
             ],

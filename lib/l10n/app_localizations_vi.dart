@@ -21275,35 +21275,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get supporterBadgeCollector => 'Nhà sưu tầm';
 
   @override
-  String get studioTicketSeatSupporter => 'Khán đài C · Hàng 1';
-
-  @override
-  String get studioTicketSeatThemes => 'Khán đài B · Hàng 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'Khu báo chí';
-
-  @override
-  String get studioTicketSeatKits => 'Phòng thay đồ';
 
   @override
   String get studioTicketSeatCards => 'Khán đài chính · Lô VIP';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'Chỉ là lời cảm ơn, không hơn. Chỉ có huy hiệu cạnh tên bạn.';
-
-  @override
-  String get studioTicketPerksThemes =>
-      'Màu của mọi đội tuyển làm giao diện trò chơi';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'Mọi kiểu thanh tỉ số · Bộ lọc TV cổ điển';
-
-  @override
-  String get studioTicketPerksKits =>
-      'Gói đã ngừng bán: công cụ thiết kế áo đấu nay miễn phí cho mọi người. Huy hiệu Hậu cần vẫn là của bạn.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21390,11 +21369,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'Không có đội tuyển nào khớp.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'Cờ mờ được mở khóa bằng vé $tier.';
-  }
 
   @override
   String studioThemeInUse(String name) {

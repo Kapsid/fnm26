@@ -24,11 +24,13 @@ import 'package:fnm/features/studio/studio_manager.dart';
 import 'package:fnm/features/studio/studio_screen.dart';
 import 'package:fnm/features/studio/studio_theme.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/fake_store.dart';
 
-/// Store images for the five Supporter Studio in-app purchases:
+/// Store images for the three Supporter Studio in-app purchases on sale
+/// (broadcast, cards, manager; [SupporterPack.sold]):
 ///
 ///  * `<pack>_review.png`: the App Store "Review Information" screenshot,
 ///    1290x2796 (iPhone 6.7"), the Studio tab the pack opens, owned.
@@ -41,9 +43,15 @@ import '../helpers/fake_store.dart';
 /// Written to docs/store/iap-images/. Never runs in the normal suite:
 ///
 ///     STORE_IMAGES=1 flutter test test/store_images/
+///
+/// With `STUDIO_SILVER=1` it instead writes phone screenshots of the
+/// Studio in its silver design to docs/superpowers/studio-silver/.
 void main() {
+  final silver = Platform.environment['STUDIO_SILVER'] == '1';
   final on = Platform.environment['STORE_IMAGES'] == '1';
-  const out = 'docs/store/iap-images';
+  final out = silver
+      ? 'docs/superpowers/studio-silver'
+      : 'docs/store/iap-images';
   const root = Key('store.root');
 
   // Phone: 430x932 logical at 3x = 1290x2796.
@@ -51,7 +59,7 @@ void main() {
   const dpr = 3.0;
 
   setUpAll(() async {
-    if (!on) return;
+    if (!on && !silver) return;
     final icons = File(
       '${Platform.environment['FLUTTER_ROOT'] ?? '/opt/flutter'}'
       '/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
@@ -280,8 +288,24 @@ void main() {
     required StudioTab tab,
     required List<SupporterPack> packs,
     List<Override> overrides = const [],
+    bool prices = false,
   }) async {
     final store = FakeStore();
+    if (prices) {
+      store
+        ..available = true
+        ..products = [
+          for (final p in SupporterPack.sold)
+            ProductDetails(
+              id: p.productId,
+              title: p.name,
+              description: '',
+              price: p.euroPrice,
+              rawPrice: p.euroCents / 100,
+              currencyCode: 'EUR',
+            ),
+        ];
+    }
     addTearDown(store.purchases.close);
     tester.view
       ..physicalSize = logical * dpr
@@ -351,15 +375,6 @@ void main() {
   }
 
   final review = <SupporterPack, (StudioTab, List<Override>)>{
-    SupporterPack.supporter: (StudioTab.support, const []),
-    SupporterPack.themes: (
-      StudioTab.theme,
-      [
-        storedStudioThemeProvider.overrideWith(
-          (ref) => StudioThemeChoice.of(italy),
-        ),
-      ],
-    ),
     SupporterPack.broadcast: (
       StudioTab.broadcast,
       [
@@ -398,6 +413,49 @@ void main() {
       await write(tester, '${pack.name}_review', dpr);
     });
   }
+
+  // The Studio in its silver design, for the owner (STUDIO_SILVER=1).
+  testWidgets('silver: support tab, nothing owned', skip: !silver, (
+    tester,
+  ) async {
+    await pumpStudio(
+      tester,
+      tab: StudioTab.support,
+      packs: const [],
+      prices: true,
+    );
+    await write(tester, '1_support', 2);
+  });
+
+  testWidgets(
+    'silver: support tab, cards owned, old badge kept',
+    skip: !silver,
+    (tester) async {
+      await pumpStudio(
+        tester,
+        tab: StudioTab.support,
+        packs: const [SupporterPack.supporter, SupporterPack.cards],
+        prices: true,
+      );
+      await write(tester, '2_support_owned', 2);
+    },
+  );
+
+  testWidgets('silver: theme tab, free for everyone', skip: !silver, (
+    tester,
+  ) async {
+    await pumpStudio(
+      tester,
+      tab: StudioTab.theme,
+      packs: const [],
+      overrides: [
+        storedStudioThemeProvider.overrideWith(
+          (ref) => StudioThemeChoice.of(italy),
+        ),
+      ],
+    );
+    await write(tester, '3_theme', 2);
+  });
 
   for (final pack in SupporterPack.sold) {
     testWidgets('${pack.name}: promotional image (icon)', skip: !on, (

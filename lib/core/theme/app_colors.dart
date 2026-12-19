@@ -156,7 +156,7 @@ abstract final class AppColors {
   /// [ySilver] at rest, for an action the manager has not taken.
   static const ySilverMuted = Color(0xFF8F949A);
 
-  // --- Ink on a medal fill (the supporter tags) -----------------------------
+  // --- Ink on a medal fill (the classic podium) -----------------------------
   // A dark ink tinted toward each metal; every pair clears 4.5:1 by far.
   /// Text on [medalBronze].
   static const onMedalBronze = Color(0xFF1B120C);
@@ -166,52 +166,6 @@ abstract final class AppColors {
 
   /// Text on [medalGold].
   static const onMedalGold = Color(0xFF231C04);
-
-  // --- Supporter pack badges (the Studio) -----------------------------------
-  // The Supporter pack wears [medalBronze]; each other pack its own solid
-  // colour, with a near-white ink that clears 4.5:1 on it.
-  /// The themes pack's ULTRAS badge: flare red.
-  static const badgeUltras = Color(0xFFB3261E);
-
-  /// Text on [badgeUltras].
-  static const onBadgeUltras = Color(0xFFFFF6F4);
-
-  /// The broadcast pack's COMMENTATOR badge: studio blue.
-  static const badgeCommentator = Color(0xFF1E4FA3);
-
-  /// Text on [badgeCommentator].
-  static const onBadgeCommentator = Color(0xFFF4F7FF);
-
-  /// The kits pack's KITMAN badge: pitch green.
-  static const badgeKitman = Color(0xFF256B2A);
-
-  /// Text on [badgeKitman].
-  static const onBadgeKitman = Color(0xFFF2FFF2);
-
-  /// The cards pack's COLLECTOR badge: album violet.
-  static const badgeCollector = Color(0xFF6A3FA0);
-
-  /// Text on [badgeCollector].
-  static const onBadgeCollector = Color(0xFFFAF5FF);
-
-  /// The manager pack's GAFFER badge: dugout teal.
-  static const badgeGaffer = Color(0xFF15676B);
-
-  /// Text on [badgeGaffer].
-  static const onBadgeGaffer = Color(0xFFF0FBFB);
-
-  // --- Supporter tickets (the Studio) ---------------------------------------
-  /// A ticket's cream paper.
-  static const ticketPaper = Color(0xFFE9E2CF);
-
-  /// Print on the ticket paper.
-  static const ticketInk = Color(0xFF1B1A17);
-
-  /// The ticket's fainter print (footers, perforation).
-  static const ticketInkMuted = Color(0xFF5B5547);
-
-  /// The dashed line between a ticket and its stub.
-  static const ticketPerforation = Color(0xFF8A8270);
 
   // --- Silver boxes (the record podium's leader) ----------------------------
   /// The bright end of a silver box's sheen.

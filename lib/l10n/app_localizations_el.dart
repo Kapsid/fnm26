@@ -21554,35 +21554,14 @@ class AppLocalizationsEl extends AppLocalizations {
   String get supporterBadgeCollector => 'Συλλέκτης';
 
   @override
-  String get studioTicketSeatSupporter => 'Θύρα Γ · Σειρά 1';
-
-  @override
-  String get studioTicketSeatThemes => 'Θύρα Β · Σειρά 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'Θεωρείο Τύπου';
-
-  @override
-  String get studioTicketSeatKits => 'Αποδυτήρια';
 
   @override
   String get studioTicketSeatCards => 'Κεντρική κερκίδα · Θεωρείο';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'Ένα ευχαριστώ, τίποτα παραπάνω. Μόνο το σήμα δίπλα στο όνομά σου.';
-
-  @override
-  String get studioTicketPerksThemes =>
-      'Τα χρώματα κάθε εθνικής ως εμφάνιση του παιχνιδιού';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'Κάθε στυλ πίνακα σκορ · Ρετρό φίλτρο TV';
-
-  @override
-  String get studioTicketPerksKits =>
-      'Αποσυρμένο πακέτο: ο σχεδιαστής φανέλας είναι πλέον δωρεάν για όλους. Το σήμα Φροντιστής μένει δικό σου.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21669,11 +21648,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'Καμία εθνική δεν ταιριάζει.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'Οι ξεθωριασμένες σημαίες ξεκλειδώνουν με το εισιτήριο $tier.';
-  }
 
   @override
   String studioThemeInUse(String name) {

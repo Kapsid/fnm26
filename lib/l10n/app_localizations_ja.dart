@@ -20665,32 +20665,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get supporterBadgeCollector => 'コレクター';
 
   @override
-  String get studioTicketSeatSupporter => 'Cスタンド · 1列';
-
-  @override
-  String get studioTicketSeatThemes => 'Bスタンド · 12列';
-
-  @override
   String get studioTicketSeatBroadcast => '記者席';
-
-  @override
-  String get studioTicketSeatKits => 'ロッカールーム';
 
   @override
   String get studioTicketSeatCards => 'メインスタンド · ボックス席';
 
   @override
-  String get studioTicketPerksSupporter => '感謝のしるしです。名前の横のバッジだけ。';
-
-  @override
-  String get studioTicketPerksThemes => '全代表国のカラーをゲームの見た目に';
-
-  @override
   String get studioTicketPerksBroadcast => 'スコア表示の全スタイル · レトロTVフィルター';
-
-  @override
-  String get studioTicketPerksKits =>
-      '販売終了パック：ユニフォームデザイナーは全員無料になりました。キットマンのバッジはそのままです。';
 
   @override
   String get studioTicketPerksCards => 'レジェンドカード · 全フレーム · アルバム · 共有';
@@ -20772,11 +20753,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => '該当する代表チームはありません。';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return '薄い国旗は$tierチケットで解放されます。';
-  }
 
   @override
   String studioThemeInUse(String name) {

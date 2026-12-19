@@ -8,13 +8,12 @@ import 'package:fnm/core/theme/app_theme.dart';
 import 'package:fnm/core/theme/nation_theme.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/nation.dart';
-import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/nations/nation_select_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// The Studio's colour themes: which one the player applied, whether his
-/// ticket still covers it, and the [ThemeData] the whole app is drawn with.
+/// The Studio's colour themes (free for everyone): which one the player
+/// applied, and the [ThemeData] the whole app is drawn with.
 ///
 /// A theme is stored with its nation's kit colours, not only the nation's id,
 /// so the app wears it from the first frame, before any database is open.
@@ -108,21 +107,13 @@ int? ownNationOf(Iterable<Career> saves) {
 final FutureProvider<List<Nation>> studioThemeNationsProvider =
     FutureProvider<List<Nation>>((ref) => ref.watch(nationsProvider.future));
 
-/// Whether [choice] may be worn with [perks]: Default (null) always may;
-/// any nation's theme with the themes pack.
-bool studioThemeAllowed(StudioThemeChoice? choice, SupporterPerks perks) =>
-    choice == null || perks.canUseNationTheme(choice.nationId);
-
-/// The theme in force: the applied one while the themes pack is owned, else
-/// Default. A refunded (or switched off) pack falls back without a word; the
-/// choice itself is kept, so the theme returns with the pack.
+/// The theme in force: the applied one. Every nation's colour theme is free
+/// for everyone (the themes pack that held them is retired, owner 2026-12),
+/// so no pack is asked.
 final Provider<StudioThemeChoice?> studioThemeProvider =
-    Provider<StudioThemeChoice?>((ref) {
-      final chosen = ref.watch(storedStudioThemeProvider);
-      return studioThemeAllowed(chosen, ref.watch(supporterPerksProvider))
-          ? chosen
-          : null;
-    });
+    Provider<StudioThemeChoice?>(
+      (ref) => ref.watch(storedStudioThemeProvider),
+    );
 
 /// The theme the whole app is drawn with.
 final Provider<ThemeData> appThemeProvider = Provider<ThemeData>(

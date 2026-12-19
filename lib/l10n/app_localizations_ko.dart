@@ -20724,32 +20724,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get supporterBadgeCollector => '수집가';
 
   @override
-  String get studioTicketSeatSupporter => 'C 스탠드 · 1열';
-
-  @override
-  String get studioTicketSeatThemes => 'B 스탠드 · 12열';
-
-  @override
   String get studioTicketSeatBroadcast => '기자석';
-
-  @override
-  String get studioTicketSeatKits => '라커룸';
 
   @override
   String get studioTicketSeatCards => '메인 스탠드 · 박스석';
 
   @override
-  String get studioTicketPerksSupporter => '그저 감사의 표시입니다. 이름 옆의 배지만.';
-
-  @override
-  String get studioTicketPerksThemes => '모든 국가의 색을 게임 테마로';
-
-  @override
   String get studioTicketPerksBroadcast => '모든 스코어 표시 스타일 · 레트로 TV 필터';
-
-  @override
-  String get studioTicketPerksKits =>
-      '판매 종료 팩: 유니폼 디자이너는 이제 모두에게 무료입니다. 키트맨 배지는 그대로 유지됩니다.';
 
   @override
   String get studioTicketPerksCards => '레전드 카드 · 모든 프레임 · 앨범 · 공유';
@@ -20832,11 +20813,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => '일치하는 대표팀이 없습니다.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return '흐린 국기는 $tier 티켓으로 잠금 해제됩니다.';
-  }
 
   @override
   String studioThemeInUse(String name) {

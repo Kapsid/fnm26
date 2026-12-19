@@ -486,7 +486,7 @@ class _ChoiceTile extends StatelessWidget {
         decoration: BoxDecoration(
           border: Border.all(
             width: selected ? 2 : 1,
-            color: selected ? AppColors.onSurface : AppColors.outlineVariant,
+            color: selected ? AppColors.ySilver : AppColors.outlineVariant,
           ),
         ),
         child: Column(
@@ -553,7 +553,7 @@ class _Segment extends StatelessWidget {
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(horizontal: 4),
         decoration: BoxDecoration(
-          color: selected ? AppColors.onSurface : null,
+          color: selected ? AppColors.ySilver : null,
           border: selected ? null : Border.all(color: AppColors.outlineVariant),
         ),
         child: FittedBox(

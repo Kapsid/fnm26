@@ -9,7 +9,6 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
-import 'package:fnm/core/theme/nation_theme.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/features/studio/broadcast_tab.dart';
 import 'package:fnm/features/studio/cards_tab.dart';
@@ -78,7 +77,7 @@ class _StudioScreenState extends ConsumerState<StudioScreen> {
 
   Widget _page() => switch (_tab) {
     StudioTab.support => const StudioSupportTab(),
-    StudioTab.theme => StudioThemeTab(onOpenSupport: _openSupport),
+    StudioTab.theme => const StudioThemeTab(),
     StudioTab.broadcast => StudioBroadcastTab(onOpenSupport: _openSupport),
     StudioTab.kits => const StudioKitsTab(),
     StudioTab.cards => StudioCardsTab(onOpenSupport: _openSupport),
@@ -217,7 +216,8 @@ class StudioPhoneHeader extends StatelessWidget {
   }
 }
 
-/// The phone's tab strip: monospace capitals, the chosen one underlined.
+/// The phone's tab strip: monospace capitals, the chosen one underlined in
+/// flat silver.
 /// Scrolls sideways when a language's names do not fit.
 class _TabStrip extends StatelessWidget {
   const _TabStrip({
@@ -261,8 +261,7 @@ class _TabStrip extends StatelessWidget {
                       bottom: BorderSide(
                         width: 2,
                         color: t == selected
-                            ? NationPalette.of(context)?.accent ??
-                                  AppColors.onSurface
+                            ? AppColors.ySilver
                             : Colors.transparent,
                       ),
                     ),
@@ -312,9 +311,7 @@ class _SideTab extends StatelessWidget {
           border: BorderDirectional(
             start: BorderSide(
               width: 2,
-              color: selected
-                  ? NationPalette.of(context)?.accent ?? AppColors.activeBar
-                  : Colors.transparent,
+              color: selected ? AppColors.ySilver : Colors.transparent,
             ),
             bottom: const BorderSide(color: AppColors.surfaceContainerHigh),
           ),

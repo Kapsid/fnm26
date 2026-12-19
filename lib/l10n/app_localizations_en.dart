@@ -21468,35 +21468,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supporterBadgeCollector => 'Collector';
 
   @override
-  String get studioTicketSeatSupporter => 'Stand C · Row 1';
-
-  @override
-  String get studioTicketSeatThemes => 'Stand B · Row 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'Press box';
-
-  @override
-  String get studioTicketSeatKits => 'Dressing room';
 
   @override
   String get studioTicketSeatCards => 'Main stand · Box';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'A thank-you, nothing more. Just the badge beside your name.';
-
-  @override
-  String get studioTicketPerksThemes =>
-      'Every nation\'s colours as the game\'s look';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'Every score bug style · Retro TV filter';
-
-  @override
-  String get studioTicketPerksKits =>
-      'Retired pack: the kit designer is now free for everyone. Your Kitman badge stays yours.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21583,11 +21562,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'No nation matches that.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'Faded flags unlock with the $tier ticket.';
-  }
 
   @override
   String studioThemeInUse(String name) {

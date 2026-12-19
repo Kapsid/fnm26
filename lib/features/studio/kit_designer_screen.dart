@@ -39,9 +39,7 @@ class KitDesignerScreen extends ConsumerWidget {
     void back() => context.canPop()
         ? context.pop()
         : context.go(
-            id == null
-                ? Routes.settings
-                : '${Routes.hub}?careerId=$id',
+            id == null ? Routes.settings : '${Routes.hub}?careerId=$id',
           );
     final tab = StudioKitsTab(careerId: id);
     if (useTabletLayout(context, ref)) {

@@ -20670,31 +20670,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get supporterBadgeCollector => '收藏家';
 
   @override
-  String get studioTicketSeatSupporter => 'C看台 · 第1排';
-
-  @override
-  String get studioTicketSeatThemes => 'B看台 · 第12排';
-
-  @override
   String get studioTicketSeatBroadcast => '媒体席';
-
-  @override
-  String get studioTicketSeatKits => '更衣室';
 
   @override
   String get studioTicketSeatCards => '主看台 · 包厢';
 
   @override
-  String get studioTicketPerksSupporter => '一份谢意，仅此而已。只有你名字旁的徽章。';
-
-  @override
-  String get studioTicketPerksThemes => '以每个国家的颜色作为游戏外观';
-
-  @override
   String get studioTicketPerksBroadcast => '所有比分牌样式 · 复古电视滤镜';
-
-  @override
-  String get studioTicketPerksKits => '已停售：球衣设计现已对所有人免费。你的装备管理员徽章永久保留。';
 
   @override
   String get studioTicketPerksCards => '传奇卡片 · 所有边框 · 卡册 · 分享';
@@ -20776,11 +20758,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => '没有匹配的国家。';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return '淡色旗帜需$tier门票解锁。';
-  }
 
   @override
   String studioThemeInUse(String name) {

@@ -21820,34 +21820,14 @@ class AppLocalizationsCs extends AppLocalizations {
   String get supporterBadgeCollector => 'Sběratel';
 
   @override
-  String get studioTicketSeatSupporter => 'Tribuna C · Řada 1';
-
-  @override
-  String get studioTicketSeatThemes => 'Tribuna B · Řada 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'Tisková tribuna';
-
-  @override
-  String get studioTicketSeatKits => 'Šatna';
 
   @override
   String get studioTicketSeatCards => 'Hlavní tribuna · Lóže';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'Prostě poděkování. Jen odznak u vašeho jména.';
-
-  @override
-  String get studioTicketPerksThemes => 'Barvy všech národů jako vzhled hry';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'Všechny styly ukazatele skóre · Retro TV filtr';
-
-  @override
-  String get studioTicketPerksKits =>
-      'Vyřazený balíček: návrhář dresů je teď zdarma pro všechny. Odznak Kustod ti zůstává.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21933,11 +21913,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'Žádný národ neodpovídá.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'Vybledlé vlajky odemkne vstupenka $tier.';
-  }
 
   @override
   String studioThemeInUse(String name) {

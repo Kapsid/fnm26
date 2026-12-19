@@ -21555,35 +21555,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get supporterBadgeCollector => 'Coleccionista';
 
   @override
-  String get studioTicketSeatSupporter => 'Grada C · Fila 1';
-
-  @override
-  String get studioTicketSeatThemes => 'Grada B · Fila 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'Palco de prensa';
-
-  @override
-  String get studioTicketSeatKits => 'Vestuario';
 
   @override
   String get studioTicketSeatCards => 'Tribuna principal · Palco';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'Un gracias, nada más. Solo la insignia junto a tu nombre.';
-
-  @override
-  String get studioTicketPerksThemes =>
-      'Los colores de cada selección como aspecto del juego';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'Todos los estilos del marcador · Filtro de TV retro';
-
-  @override
-  String get studioTicketPerksKits =>
-      'Paquete retirado: el diseñador de equipaciones ahora es gratis para todos. Tu insignia de Utilero sigue siendo tuya.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21670,11 +21649,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'Ninguna nación coincide.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'Las banderas atenuadas se desbloquean con la entrada $tier.';
-  }
 
   @override
   String studioThemeInUse(String name) {

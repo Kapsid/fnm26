@@ -118,70 +118,62 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  group('without the themes pack', () {
+  group('free for everyone (the themes pack is retired)', () {
     for (final packs in [const <SupporterPack>[], otherPacks]) {
-      testWidgets('owning ${packs.length} other packs: every nation, his '
-          'own too, faded with the ULTRAS badge', (tester) async {
+      testWidgets('owning ${packs.length} other packs: every nation open, '
+          'no badge, no lock', (tester) async {
         await pumpTab(tester, packs: packs);
-        expect(
-          find.descendant(
-            of: find.byKey(StudioThemeTab.ownKey),
-            matching: find.byKey(SupporterTag.keyFor(SupporterPack.themes)),
-          ),
-          findsOneWidget,
-        );
+        expect(find.byType(SupporterTag), findsNothing);
+        expect(find.text('ULTRAS'), findsNothing);
         for (final n in [brazil, japan]) {
-          expect(find.byKey(StudioThemeTab.lockKey(n.id)), findsOneWidget);
-          expect(
-            find.descendant(
-              of: find.byKey(StudioThemeTab.nationKey(n.id)),
-              matching: find.byKey(SupporterTag.keyFor(SupporterPack.themes)),
-            ),
-            findsOneWidget,
-          );
+          expect(find.byKey(StudioThemeTab.nationKey(n.id)), findsOneWidget);
         }
-        expect(find.byKey(StudioThemeTab.lockedHintKey), findsOneWidget);
-        expect(find.text('ULTRAS'), findsWidgets);
         // The own nation is pinned at the top, not repeated in the grid.
         expect(find.byKey(StudioThemeTab.nationKey(italy.id)), findsNothing);
         expect(tester.takeException(), isNull);
       });
     }
 
-    testWidgets('a locked nation opens the Support tab, no pop-up', (
-      tester,
-    ) async {
-      final c = await pumpTab(tester, packs: otherPacks);
-      await tester.tap(find.byKey(StudioThemeTab.nationKey(brazil.id)));
-      await tester.pumpAndSettle();
-      expect(find.byType(StudioSupportTab), findsOneWidget);
-      expect(find.byType(Dialog), findsNothing);
-      expect(find.byType(BottomSheet), findsNothing);
-      expect(c.read(storedStudioThemeProvider), isNull);
-    });
-
-    testWidgets('his own nation is locked too, and opens the Support tab', (
+    testWidgets('without any purchase, a nation previews and applies', (
       tester,
     ) async {
       final c = await pumpTab(tester, packs: const []);
+      await tester.tap(find.byKey(StudioThemeTab.nationKey(brazil.id)));
+      await tester.pumpAndSettle();
+      expect(find.byType(StudioSupportTab), findsNothing);
+      expect(
+        previewFill(tester),
+        NationPalette.fromKit('#FFDF00', '#009C3B').fill,
+      );
+      await tester.tap(find.byKey(StudioThemeTab.applyKey));
+      await tester.pumpAndSettle();
+      expect(c.read(studioThemeProvider)?.nationId, brazil.id);
+      expect(
+        c.read(appThemeProvider).colorScheme.primary,
+        NationPalette.fromKit('#FFDF00', '#009C3B').accent,
+      );
+    });
+
+    testWidgets('his own nation is open without any purchase', (tester) async {
+      final c = await pumpTab(tester, packs: const []);
       await tester.tap(find.byKey(StudioThemeTab.ownKey));
       await tester.pumpAndSettle();
-      expect(find.byType(StudioSupportTab), findsOneWidget);
-      expect(c.read(storedStudioThemeProvider), isNull);
+      expect(find.byType(StudioSupportTab), findsNothing);
+      await tester.tap(find.byKey(StudioThemeTab.applyKey));
+      await tester.pumpAndSettle();
+      expect(c.read(studioThemeProvider)?.nationId, italy.id);
     });
   });
 
-  group('with the themes pack', () {
+  group('an old themes purchase', () {
     testWidgets('every nation open; search and continents filter', (
       tester,
     ) async {
       await pumpTab(tester, packs: themes);
       for (final n in [brazil, japan]) {
-        expect(find.byKey(StudioThemeTab.lockKey(n.id)), findsNothing);
         expect(find.byKey(StudioThemeTab.nationKey(n.id)), findsOneWidget);
       }
       expect(find.byType(SupporterTag), findsNothing);
-      expect(find.byKey(StudioThemeTab.lockedHintKey), findsNothing);
 
       await tester.enterText(find.byKey(StudioThemeTab.searchKey), 'jap');
       await tester.pumpAndSettle();
@@ -249,7 +241,7 @@ void main() {
     });
   });
 
-  testWidgets('every language, a narrow phone, locked: ULTRAS fits', (
+  testWidgets('every language, a narrow phone: the tab fits', (
     tester,
   ) async {
     for (final locale in AppLocalizations.supportedLocales) {
@@ -259,7 +251,7 @@ void main() {
         size: const Size(360, 900),
         locale: locale,
       );
-      expect(find.byKey(StudioThemeTab.lockedHintKey), findsOneWidget);
+      expect(find.byKey(StudioThemeTab.previewKey), findsOneWidget);
       expect(tester.takeException(), isNull, reason: '$locale');
     }
   });

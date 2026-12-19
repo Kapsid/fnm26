@@ -21415,34 +21415,14 @@ class AppLocalizationsFa extends AppLocalizations {
   String get supporterBadgeCollector => 'کلکسیونر';
 
   @override
-  String get studioTicketSeatSupporter => 'جایگاه C · ردیف 1';
-
-  @override
-  String get studioTicketSeatThemes => 'جایگاه B · ردیف 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'جایگاه خبرنگاران';
-
-  @override
-  String get studioTicketSeatKits => 'رختکن';
 
   @override
   String get studioTicketSeatCards => 'جایگاه اصلی · لژ';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'یک تشکر، نه بیشتر. فقط نشانی کنار نامتان.';
-
-  @override
-  String get studioTicketPerksThemes => 'رنگ‌های همه کشورها به‌عنوان ظاهر بازی';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'همه سبک‌های نمایش نتیجه · فیلتر تلویزیون قدیمی';
-
-  @override
-  String get studioTicketPerksKits =>
-      'بسته بازنشسته: طراح لباس حالا برای همه رایگان است. نشان تدارکات برای شما می‌ماند.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21529,11 +21509,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'هیچ کشوری جور نیست.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'پرچم‌های کم‌رنگ با بلیت $tier باز می‌شوند.';
-  }
 
   @override
   String studioThemeInUse(String name) {

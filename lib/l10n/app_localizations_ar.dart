@@ -21765,34 +21765,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get supporterBadgeCollector => 'جامع البطاقات';
 
   @override
-  String get studioTicketSeatSupporter => 'المدرج C · الصف 1';
-
-  @override
-  String get studioTicketSeatThemes => 'المدرج B · الصف 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'منصة الصحافة';
-
-  @override
-  String get studioTicketSeatKits => 'غرفة الملابس';
 
   @override
   String get studioTicketSeatCards => 'المنصة الرئيسية · مقصورة';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'شكرٌ لا أكثر. الشارة فقط بجانب اسمك.';
-
-  @override
-  String get studioTicketPerksThemes => 'ألوان كل الدول مظهرًا للعبة';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'كل أنماط شريط النتيجة · فلتر التلفاز القديم';
-
-  @override
-  String get studioTicketPerksKits =>
-      'حزمة متوقفة: مصمم الأطقم أصبح مجانيًا للجميع. تبقى شارة المجهِّز لك.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21877,11 +21857,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'لا يوجد منتخب مطابق.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'تُفتح الأعلام الباهتة بتذكرة $tier.';
-  }
 
   @override
   String studioThemeInUse(String name) {

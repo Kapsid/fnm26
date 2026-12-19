@@ -21630,35 +21630,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get supporterBadgeCollector => 'Collectionneur';
 
   @override
-  String get studioTicketSeatSupporter => 'Tribune C · Rang 1';
-
-  @override
-  String get studioTicketSeatThemes => 'Tribune B · Rang 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'Tribune de presse';
-
-  @override
-  String get studioTicketSeatKits => 'Vestiaire';
 
   @override
   String get studioTicketSeatCards => 'Tribune d’honneur · Loge';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'Un merci, rien de plus. Juste le badge à côté de votre nom.';
-
-  @override
-  String get studioTicketPerksThemes =>
-      'Les couleurs de chaque nation pour habiller le jeu';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'Tous les styles de bandeau de score · Filtre TV rétro';
-
-  @override
-  String get studioTicketPerksKits =>
-      'Pack retiré, le créateur de maillots est désormais gratuit pour tous. Votre badge Intendant reste le vôtre.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21745,11 +21724,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'Aucune nation ne correspond.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'Les drapeaux estompés se débloquent avec le billet $tier.';
-  }
 
   @override
   String studioThemeInUse(String name) {

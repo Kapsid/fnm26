@@ -21339,35 +21339,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get supporterBadgeCollector => 'Kolektor';
 
   @override
-  String get studioTicketSeatSupporter => 'Tribun C · Baris 1';
-
-  @override
-  String get studioTicketSeatThemes => 'Tribun B · Baris 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'Ruang pers';
-
-  @override
-  String get studioTicketSeatKits => 'Ruang ganti';
 
   @override
   String get studioTicketSeatCards => 'Tribun utama · Boks';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'Sekadar terima kasih. Hanya lencana di samping namamu.';
-
-  @override
-  String get studioTicketPerksThemes =>
-      'Warna setiap negara sebagai tampilan game';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'Semua gaya papan skor · Filter TV retro';
-
-  @override
-  String get studioTicketPerksKits =>
-      'Paket dihentikan: desainer jersey kini gratis untuk semua. Lencana Kitman tetap milikmu.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21454,11 +21433,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'Tidak ada negara yang cocok.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'Bendera pudar terbuka dengan tiket $tier.';
-  }
 
   @override
   String studioThemeInUse(String name) {

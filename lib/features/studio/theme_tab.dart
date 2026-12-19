@@ -14,9 +14,7 @@ import 'package:fnm/core/theme/nation_theme.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
-import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/features/studio/studio_theme.dart';
-import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/country_flag.dart';
 
@@ -24,13 +22,10 @@ import 'package:fnm/shared/widgets/country_flag.dart';
 /// manager's own nation, then every nation's flag with a search and the
 /// continents. Picking one previews it; Apply re-themes the app.
 ///
-/// A theme the owned packs does not cover is shown faded with the ticket's
-/// tag, and tapping it opens the Support tab. Nothing pops up.
+/// Every theme is free for everyone: the themes pack that held them is
+/// retired (owner, 2026-12), so nothing here is locked.
 class StudioThemeTab extends ConsumerStatefulWidget {
-  const StudioThemeTab({required this.onOpenSupport, super.key});
-
-  /// Opens the Support tab, where the tickets are.
-  final VoidCallback onOpenSupport;
+  const StudioThemeTab({super.key});
 
   static const Key previewKey = Key('studio.theme.preview');
   static const Key defaultKey = Key('studio.theme.default');
@@ -38,10 +33,8 @@ class StudioThemeTab extends ConsumerStatefulWidget {
   static const Key searchKey = Key('studio.theme.search');
   static const Key applyKey = Key('studio.theme.apply');
   static const Key revertKey = Key('studio.theme.revert');
-  static const Key lockedHintKey = Key('studio.theme.lockedHint');
   static const Key previewButtonKey = Key('studio.theme.preview.button');
   static Key nationKey(int id) => Key('studio.theme.nation.$id');
-  static Key lockKey(int id) => Key('studio.theme.lock.$id');
   static Key confederationKey(Confederation? c) =>
       Key('studio.theme.conf.${c?.name ?? 'all'}');
 
@@ -95,7 +88,6 @@ class _StudioThemeTabState extends ConsumerState<StudioThemeTab> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final perks = ref.watch(supporterPerksProvider);
     final applied = ref.watch(studioThemeProvider);
     final ownId = ref.watch(studioOwnNationProvider).valueOrNull;
     final nations =
@@ -105,22 +97,12 @@ class _StudioThemeTabState extends ConsumerState<StudioThemeTab> {
     final selected = _picked ? _choice : applied;
     final selectedNation = selected == null ? null : byId[selected.nationId];
 
-    bool unlocked(Nation n) => perks.canUseNationTheme(n.id);
-    const lockPack = SupporterPack.themes;
-
-    void tapNation(Nation n) {
-      if (!unlocked(n)) {
-        widget.onOpenSupport();
-        return;
-      }
-      _pick(StudioThemeChoice.of(n));
-    }
+    void tapNation(Nation n) => _pick(StudioThemeChoice.of(n));
 
     final shown = [
       for (final n in nations)
         if (n.id != ownId && _matches(n)) n,
     ];
-    final anyLocked = !perks.canUseAllThemes;
     final dirty = selected != applied;
     final label = AppTypography.labelSmall.copyWith(
       fontSize: 11,
@@ -188,7 +170,6 @@ class _StudioThemeTabState extends ConsumerState<StudioThemeTab> {
                                       caption: l.studioThemeYourNation,
                                       title: own.name,
                                       selected: selected?.nationId == own.id,
-                                      lockedBy: unlocked(own) ? null : lockPack,
                                       onTap: () => tapNation(own),
                                     ),
                             ),
@@ -258,7 +239,6 @@ class _StudioThemeTabState extends ConsumerState<StudioThemeTab> {
                             key: StudioThemeTab.nationKey(n.id),
                             nation: n,
                             selected: selected?.nationId == n.id,
-                            lockedBy: unlocked(n) ? null : lockPack,
                             onTap: () => tapNation(n),
                           );
                         },
@@ -266,34 +246,6 @@ class _StudioThemeTabState extends ConsumerState<StudioThemeTab> {
                       ),
                     ),
                   ),
-                  if (anyLocked)
-                    SliverPadding(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.md,
-                        AppSpacing.md - 4,
-                        AppSpacing.md,
-                        0,
-                      ),
-                      sliver: SliverToBoxAdapter(
-                        child: Row(
-                          key: StudioThemeTab.lockedHintKey,
-                          children: [
-                            const SupporterTag(lockPack, dense: true),
-                            const SizedBox(width: AppSpacing.sm),
-                            Expanded(
-                              child: Text(
-                                l.studioThemeLockedHint(
-                                  supporterPackName(l, lockPack),
-                                ),
-                                style: AppTypography.bodySmall.copyWith(
-                                  color: AppColors.onSurfaceVariant,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
                   const SliverToBoxAdapter(
                     child: SizedBox(height: AppSpacing.lg),
                   ),
@@ -521,7 +473,6 @@ class _WideTile extends StatelessWidget {
     required this.title,
     required this.selected,
     required this.onTap,
-    this.lockedBy,
     super.key,
   });
 
@@ -531,12 +482,8 @@ class _WideTile extends StatelessWidget {
   final bool selected;
   final VoidCallback? onTap;
 
-  /// The ticket that unlocks it, or null when it is unlocked.
-  final SupporterPack? lockedBy;
-
   @override
   Widget build(BuildContext context) {
-    final locked = lockedBy != null;
     return Semantics(
       button: onTap != null,
       selected: selected,
@@ -548,37 +495,27 @@ class _WideTile extends StatelessWidget {
           decoration: BoxDecoration(
             color: AppColors.surfaceContainerLow,
             border: Border.all(
-              color: selected ? AppColors.onSurface : AppColors.outlineVariant,
+              color: selected ? AppColors.ySilver : AppColors.outlineVariant,
               width: selected ? 2 : 1,
             ),
           ),
           child: Row(
             children: [
-              Opacity(opacity: locked ? 0.45 : 1, child: swatch),
+              swatch,
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            caption.toUpperCase(),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTypography.labelSmall.copyWith(
-                              fontSize: 9,
-                              letterSpacing: 0.8,
-                              color: AppColors.outline,
-                            ),
-                          ),
-                        ),
-                        if (locked) ...[
-                          const SizedBox(width: 6),
-                          SupporterTag(lockedBy, dense: true),
-                        ],
-                      ],
+                    Text(
+                      caption.toUpperCase(),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.labelSmall.copyWith(
+                        fontSize: 9,
+                        letterSpacing: 0.8,
+                        color: AppColors.outline,
+                      ),
                     ),
                     const SizedBox(height: 3),
                     Text(
@@ -587,9 +524,7 @@ class _WideTile extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: AppTypography.bodySmall.copyWith(
                         fontWeight: FontWeight.w600,
-                        color: locked
-                            ? AppColors.onSurfaceVariant
-                            : AppColors.onSurface,
+                        color: AppColors.onSurface,
                       ),
                     ),
                   ],
@@ -603,81 +538,55 @@ class _WideTile extends StatelessWidget {
   }
 }
 
-/// One nation in the grid: its flag and code. Faded, with the pack's badge,
-/// when the owned packs does not cover it.
+/// One nation in the grid: its flag and code.
 class _FlagCell extends StatelessWidget {
   const _FlagCell({
     required this.nation,
     required this.selected,
     required this.onTap,
-    this.lockedBy,
     super.key,
   });
 
   final Nation nation;
   final bool selected;
   final VoidCallback onTap;
-  final SupporterPack? lockedBy;
 
   @override
   Widget build(BuildContext context) {
-    final locked = lockedBy != null;
-    final l = AppLocalizations.of(context);
     return Semantics(
       button: true,
       selected: selected,
-      label: locked
-          ? '${nation.name}, ${supporterBadgeName(l, lockedBy!)}'
-          : nation.name,
+      label: nation.name,
       excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
             border: Border.all(
-              color: selected ? AppColors.onSurface : AppColors.outlineVariant,
+              color: selected ? AppColors.ySilver : AppColors.outlineVariant,
               width: selected ? 2 : 1,
             ),
           ),
-          child: Stack(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Positioned.fill(
-                child: Opacity(
-                  opacity: locked ? 0.4 : 1,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SizedBox(
-                        width: 44,
-                        height: 30,
-                        child: CountryFlag(nation.code),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        nation.shortCode,
-                        maxLines: 1,
-                        style: AppTypography.labelSmall.copyWith(
-                          fontSize: 9,
-                          letterSpacing: 0.8,
-                          color: selected
-                              ? AppColors.onSurface
-                              : AppColors.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ),
+              SizedBox(
+                width: 44,
+                height: 30,
+                child: CountryFlag(nation.code),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                nation.shortCode,
+                maxLines: 1,
+                style: AppTypography.labelSmall.copyWith(
+                  fontSize: 9,
+                  letterSpacing: 0.8,
+                  color: selected
+                      ? AppColors.onSurface
+                      : AppColors.onSurfaceVariant,
                 ),
               ),
-              if (locked)
-                PositionedDirectional(
-                  top: 0,
-                  end: 0,
-                  child: SupporterTag(
-                    lockedBy,
-                    key: StudioThemeTab.lockKey(nation.id),
-                    fontSize: 8,
-                  ),
-                ),
             ],
           ),
         ),
@@ -759,9 +668,9 @@ class _FilterChip extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: 32),
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           decoration: BoxDecoration(
-            color: selected ? AppColors.onSurface : null,
+            color: selected ? AppColors.ySilver : null,
             border: Border.all(
-              color: selected ? AppColors.onSurface : AppColors.outlineVariant,
+              color: selected ? AppColors.ySilver : AppColors.outlineVariant,
             ),
           ),
           child: Text(
@@ -835,7 +744,7 @@ class _ApplyBar extends StatelessWidget {
                   key: StudioThemeTab.revertKey,
                   label: l.studioThemeRevert.toUpperCase(),
                   style: mono.copyWith(color: AppColors.onSurface),
-                  border: AppColors.outline,
+                  border: AppColors.ySilverMuted,
                   onTap: dirty ? onRevert : null,
                 ),
               ),
@@ -848,7 +757,7 @@ class _ApplyBar extends StatelessWidget {
                     color: AppColors.surfaceContainerLow,
                     fontWeight: FontWeight.w700,
                   ),
-                  fill: AppColors.onSurface,
+                  fill: AppColors.ySilver,
                   onTap: dirty ? onApply : null,
                 ),
               ),

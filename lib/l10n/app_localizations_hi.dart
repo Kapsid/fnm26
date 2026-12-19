@@ -21333,34 +21333,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get supporterBadgeCollector => 'संग्रहकर्ता';
 
   @override
-  String get studioTicketSeatSupporter => 'स्टैंड C · पंक्ति 1';
-
-  @override
-  String get studioTicketSeatThemes => 'स्टैंड B · पंक्ति 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'प्रेस बॉक्स';
-
-  @override
-  String get studioTicketSeatKits => 'ड्रेसिंग रूम';
 
   @override
   String get studioTicketSeatCards => 'मुख्य स्टैंड · बॉक्स';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'बस एक धन्यवाद, और कुछ नहीं। आपके नाम के पास सिर्फ़ बैज।';
-
-  @override
-  String get studioTicketPerksThemes => 'हर देश के रंग, खेल के रूप के तौर पर';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'स्कोर पट्टी की हर शैली · रेट्रो टीवी फ़िल्टर';
-
-  @override
-  String get studioTicketPerksKits =>
-      'बंद किया गया पैक: किट डिज़ाइनर अब सबके लिए मुफ़्त है। आपका किटमैन बैज आपका ही रहेगा।';
 
   @override
   String get studioTicketPerksCards =>
@@ -21447,11 +21427,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'कोई देश मेल नहीं खाता।';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'फीके झंडे $tier टिकट से खुलते हैं।';
-  }
 
   @override
   String studioThemeInUse(String name) {

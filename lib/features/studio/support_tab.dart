@@ -18,10 +18,15 @@ import 'package:fnm/l10n/app_localizations.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
 /// The Studio's Support tab: the maker's short note, the badge picker (when
-/// more than one pack is owned), five paper tickets, one per pack, each with
-/// its own price on its stub, and the restore link. No pressure anywhere on
-/// it: nothing pops up, nothing counts down, and a store that cannot be
-/// reached just leaves the stubs blank with one quiet line saying why.
+/// a badge can be picked, or one is kept from a retired pack), three
+/// tickets, one per pack on sale (broadcast, cards, manager), each with its
+/// own price on its stub, and the restore link. No pressure anywhere on it:
+/// nothing pops up, nothing counts down, and a store that cannot be reached
+/// just leaves the stubs blank with one quiet line saying why.
+///
+/// Drawn in the app's silver: flat black panels, 1px silver lines, mono
+/// capitals, one flat silver for every badge and emblem. No gradients, no
+/// glows, no pack colours.
 ///
 /// While [kSupporterPackTestToggles] is on, each stub carries an On/Off
 /// switch instead of the buy, the store is not asked, and the restore link
@@ -130,7 +135,9 @@ class _StudioSupportTabState extends ConsumerState<StudioSupportTab> {
         const SizedBox(height: 12),
         Text(l.studioSignature.toUpperCase(), style: muted),
         const SizedBox(height: 18),
-        if (owned.length > 1) ...[
+        // The badge picker, also for a lone badge kept from a retired pack
+        // (no ticket shows it any more).
+        if (owned.length > 1 || owned.any((p) => !p.onSale)) ...[
           _BadgePicker(
             owned: owned,
             shown: badge,
@@ -148,23 +155,22 @@ class _StudioSupportTabState extends ConsumerState<StudioSupportTab> {
           ),
           const SizedBox(height: 12),
         ],
-        // The packs on sale, and a retired one (the kits pack) only as the
-        // stub its buyer keeps.
-        for (final p in SupporterPack.values)
-          if (p.onSale || owned.contains(p)) ...[
-            SupporterTicket(
-              pack: p,
-              owned: owned.contains(p),
-              serial: owned.contains(p) ? serials[p.productId] : null,
-              product: products?[p.productId],
-              enabled: !busy,
-              onBuy: (d) => unawaited(service.buy(d)),
-              onToggle: testing
-                  ? (on) => unawaited(service.setTestPack(p, on: on))
-                  : null,
-            ),
-            const SizedBox(height: 12),
-          ],
+        // Only the packs on sale. A retired pack's buyer keeps its badge,
+        // shown in the picker above.
+        for (final p in SupporterPack.sold) ...[
+          SupporterTicket(
+            pack: p,
+            owned: owned.contains(p),
+            serial: owned.contains(p) ? serials[p.productId] : null,
+            product: products?[p.productId],
+            enabled: !busy,
+            onBuy: (d) => unawaited(service.buy(d)),
+            onToggle: testing
+                ? (on) => unawaited(service.setTestPack(p, on: on))
+                : null,
+          ),
+          const SizedBox(height: 12),
+        ],
         if (noPrices) ...[
           Text(
             l.studioPricesUnavailable,
@@ -212,7 +218,7 @@ class _StudioSupportTabState extends ConsumerState<StudioSupportTab> {
                   padding: const EdgeInsets.symmetric(
                     horizontal: AppSpacing.xs,
                   ),
-                  foregroundColor: AppColors.primary,
+                  foregroundColor: AppColors.ySilver,
                 ),
                 child: Text(
                   l.studioRestore.toUpperCase(),
@@ -220,7 +226,7 @@ class _StudioSupportTabState extends ConsumerState<StudioSupportTab> {
                     fontSize: 11,
                     letterSpacing: 0.9,
                     decoration: TextDecoration.underline,
-                    decorationColor: AppColors.primary,
+                    decorationColor: AppColors.ySilver,
                   ),
                 ),
               ),
@@ -239,12 +245,14 @@ class _StudioSupportTabState extends ConsumerState<StudioSupportTab> {
   }
 }
 
-/// One pack's ticket: cream paper with the pack's silver emblem
-/// ([PackEmblem]) on a dark plate down its edge, the name in bold
-/// capitals, its seat line, its badge and what it
-/// unlocks, then a perforation and the stub. The stub is the price (dark,
-/// tappable) or, once owned, "Owned" with a tick on the paper itself; an
-/// owned ticket is faded and carries its serial number.
+/// One pack's ticket, in the app's silver: a flat black panel in a 1px
+/// silver line, the pack's silver emblem ([PackEmblem]) down its edge, the
+/// name in bold mono capitals, its seat line, its badge and what it
+/// unlocks, then a dashed 1px line and the stub. The stub is the price (a
+/// flat silver block with dark ink, tappable) or, once owned, "Owned" with
+/// a tick; an owned ticket is faded and carries its serial number.
+///
+/// Only a pack on sale ([SupporterPack.onSale]) has a ticket.
 ///
 /// With [onToggle] (the test switches, see [kSupporterPackTestToggles]) the
 /// stub is the list price over an On/Off switch instead, never faded.
@@ -258,13 +266,21 @@ class SupporterTicket extends StatelessWidget {
     this.serial,
     this.enabled = true,
     super.key,
-  });
+  }) : assert(pack != SupporterPack.supporter, 'retired: no ticket'),
+       assert(pack != SupporterPack.themes, 'retired: no ticket'),
+       assert(pack != SupporterPack.kits, 'retired: no ticket');
 
   static Key keyFor(SupporterPack pack) => Key('studio.ticket.${pack.name}');
   static Key stubKeyFor(SupporterPack pack) =>
       Key('studio.ticket.${pack.name}.stub');
   static Key toggleKeyFor(SupporterPack pack) =>
       Key('studio.ticket.${pack.name}.toggle');
+
+  /// The panel's black.
+  static const Color panel = AppColors.surfaceContainerLowest;
+
+  /// The panel's 1px lines.
+  static const Color line = AppColors.ySilverMuted;
 
   final SupporterPack pack;
   final bool owned;
@@ -282,21 +298,23 @@ class SupporterTicket extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final name = supporterPackName(l, pack);
-    final seat = switch (pack) {
-      SupporterPack.supporter => l.studioTicketSeatSupporter,
-      SupporterPack.themes => l.studioTicketSeatThemes,
-      SupporterPack.broadcast => l.studioTicketSeatBroadcast,
-      SupporterPack.kits => l.studioTicketSeatKits,
-      SupporterPack.cards => l.studioTicketSeatCards,
-      SupporterPack.manager => l.studioTicketSeatManager,
-    };
-    final perks = switch (pack) {
-      SupporterPack.supporter => l.studioTicketPerksSupporter,
-      SupporterPack.themes => l.studioTicketPerksThemes,
-      SupporterPack.broadcast => l.studioTicketPerksBroadcast,
-      SupporterPack.kits => l.studioTicketPerksKits,
-      SupporterPack.cards => l.studioTicketPerksCards,
-      SupporterPack.manager => l.studioTicketPerksManager,
+    // A retired pack has no ticket (see the asserts); its lines are empty.
+    final (seat, perks) = switch (pack) {
+      SupporterPack.broadcast => (
+        l.studioTicketSeatBroadcast,
+        l.studioTicketPerksBroadcast,
+      ),
+      SupporterPack.cards => (
+        l.studioTicketSeatCards,
+        l.studioTicketPerksCards,
+      ),
+      SupporterPack.manager => (
+        l.studioTicketSeatManager,
+        l.studioTicketPerksManager,
+      ),
+      SupporterPack.supporter ||
+      SupporterPack.themes ||
+      SupporterPack.kits => ('', ''),
     };
     final footer = owned
         ? l.studioTicketSerial((serial ?? 0).toString().padLeft(6, '0'))
@@ -306,7 +324,7 @@ class SupporterTicket extends StatelessWidget {
       fontSize: 9,
       height: 1.3,
       letterSpacing: 0.7,
-      color: AppColors.ticketInk,
+      color: AppColors.ySilverMuted,
     );
     final body = Padding(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
@@ -317,8 +335,8 @@ class SupporterTicket extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.baseline,
             textBaseline: TextBaseline.alphabetic,
             children: [
-              // Shrinks to fit rather than clipping: a long name
-              // ("PODPOROVATEL") must stay whole on a narrow ticket.
+              // Shrinks to fit rather than clipping: a long name must stay
+              // whole on a narrow ticket.
               Expanded(
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
@@ -327,13 +345,13 @@ class SupporterTicket extends StatelessWidget {
                     name.toUpperCase(),
                     maxLines: 1,
                     style: const TextStyle(
-                      fontFamily: AppFonts.sans,
+                      fontFamily: AppFonts.mono,
                       fontFamilyFallback: AppFonts.fallback,
                       fontWeight: FontWeight.w800,
-                      fontSize: 22,
+                      fontSize: 19,
                       height: 1,
-                      letterSpacing: -0.4,
-                      color: AppColors.ticketInk,
+                      letterSpacing: 1.2,
+                      color: AppColors.ySilver,
                     ),
                   ),
                 ),
@@ -342,7 +360,7 @@ class SupporterTicket extends StatelessWidget {
               Text(seat.toUpperCase(), style: mono9),
             ],
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 8),
           Text.rich(
             TextSpan(
               children: [
@@ -356,16 +374,13 @@ class SupporterTicket extends StatelessWidget {
             style: AppTypography.bodySmall.copyWith(
               fontSize: 12,
               height: 1.45,
-              color: AppColors.ticketInk,
+              color: AppColors.onSurfaceVariant,
             ),
           ),
           if (footer != null) ...[
             const SizedBox(height: 6),
             const Spacer(),
-            Text(
-              footer.toUpperCase(),
-              style: mono9.copyWith(color: AppColors.ticketInkMuted),
-            ),
+            Text(footer.toUpperCase(), style: mono9),
           ],
         ],
       ),
@@ -375,11 +390,9 @@ class SupporterTicket extends StatelessWidget {
     final canBuy = !owned && product != null && enabled;
     final Widget stub;
     if (onToggle != null) {
-      final paper = mono9.copyWith(color: AppColors.ticketPaper);
       stub = Container(
         key: stubKeyFor(pack),
         width: 78,
-        color: AppColors.ticketInk,
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -390,12 +403,12 @@ class SupporterTicket extends StatelessWidget {
                 pack.euroPrice,
                 maxLines: 1,
                 style: const TextStyle(
-                  fontFamily: AppFonts.sans,
+                  fontFamily: AppFonts.mono,
                   fontFamilyFallback: AppFonts.fallback,
                   fontWeight: FontWeight.w800,
-                  fontSize: 17,
+                  fontSize: 15,
                   height: 1.1,
-                  color: AppColors.ticketPaper,
+                  color: AppColors.ySilver,
                 ),
               ),
             ),
@@ -407,13 +420,11 @@ class SupporterTicket extends StatelessWidget {
                 value: owned,
                 onChanged: onToggle,
                 materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                activeThumbColor: AppColors.ticketInk,
+                activeThumbColor: panel,
                 activeTrackColor: supporterSilver,
-                inactiveThumbColor: AppColors.ticketPaper,
-                inactiveTrackColor: AppColors.ticketInkMuted,
-                trackOutlineColor: const WidgetStatePropertyAll(
-                  AppColors.ticketPaper,
-                ),
+                inactiveThumbColor: AppColors.ySilverMuted,
+                inactiveTrackColor: panel,
+                trackOutlineColor: const WidgetStatePropertyAll(line),
               ),
             ),
             const SizedBox(height: 2),
@@ -422,7 +433,7 @@ class SupporterTicket extends StatelessWidget {
               child: Text(
                 (owned ? l.studioTicketOn : l.studioTicketOff).toUpperCase(),
                 maxLines: 1,
-                style: paper,
+                style: mono9.copyWith(color: AppColors.ySilver),
               ),
             ),
           ],
@@ -436,9 +447,12 @@ class SupporterTicket extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(l.studioTicketOwned.toUpperCase(), style: mono9),
+            Text(
+              l.studioTicketOwned.toUpperCase(),
+              style: mono9.copyWith(color: AppColors.ySilver),
+            ),
             const SizedBox(height: 4),
-            const Icon(Icons.check, size: 18, color: AppColors.ticketInk),
+            const Icon(Icons.check, size: 18, color: AppColors.ySilver),
           ],
         ),
       );
@@ -449,10 +463,12 @@ class SupporterTicket extends StatelessWidget {
         label: product == null ? name : l.studioTicketBuy(name, product.price),
         excludeSemantics: true,
         child: Material(
-          color: AppColors.ticketInk,
+          color: product == null ? panel : AppColors.ySilver,
           child: InkWell(
             key: stubKeyFor(pack),
             onTap: canBuy ? () => onBuy(product) : null,
+            splashColor: AppColors.ySilverPressed,
+            highlightColor: AppColors.ySilverPressed,
             child: SizedBox(
               width: 78,
               child: product == null
@@ -468,12 +484,12 @@ class SupporterTicket extends StatelessWidget {
                               product.price,
                               maxLines: 1,
                               style: const TextStyle(
-                                fontFamily: AppFonts.sans,
+                                fontFamily: AppFonts.mono,
                                 fontFamilyFallback: AppFonts.fallback,
                                 fontWeight: FontWeight.w800,
-                                fontSize: 20,
+                                fontSize: 17,
                                 height: 1.1,
-                                color: AppColors.ticketPaper,
+                                color: panel,
                               ),
                             ),
                           ),
@@ -481,10 +497,7 @@ class SupporterTicket extends StatelessWidget {
                             const SizedBox(height: 2),
                             Text(
                               product.currencyCode.toUpperCase(),
-                              style: mono9.copyWith(
-                                fontSize: 8,
-                                color: AppColors.ticketPaper,
-                              ),
+                              style: mono9.copyWith(fontSize: 8, color: panel),
                             ),
                           ],
                         ],
@@ -502,30 +515,30 @@ class SupporterTicket extends StatelessWidget {
     final ticket = Container(
       key: keyFor(pack),
       constraints: const BoxConstraints(minHeight: 118),
-      color: AppColors.ticketPaper,
+      decoration: BoxDecoration(
+        color: panel,
+        border: Border.all(color: line),
+      ),
       child: IntrinsicHeight(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // The pack's silver emblem on a dark plate down the edge, the
-            // same ink as the stub.
+            // The pack's silver emblem down the edge, behind a 1px line.
             Container(
               width: plate,
-              color: AppColors.ticketInk,
               alignment: Alignment.center,
+              decoration: const BoxDecoration(
+                border: BorderDirectional(end: BorderSide(color: line)),
+              ),
               child: PackEmblem(
                 pack,
                 size: plate - 6,
                 showName: false,
                 frame: false,
-                background: AppColors.ticketInk,
+                background: panel,
               ),
             ),
             Expanded(child: body),
-            const SizedBox(
-              width: 8,
-              child: CustomPaint(painter: _PerforationPainter()),
-            ),
             const SizedBox(
               width: 1,
               child: CustomPaint(painter: _DashPainter()),
@@ -541,31 +554,14 @@ class SupporterTicket extends StatelessWidget {
   }
 }
 
-/// The punched holes between a ticket and its stub: small circles of the
-/// page's own colour down the paper.
-class _PerforationPainter extends CustomPainter {
-  const _PerforationPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = AppColors.surface;
-    for (var y = 7.0; y < size.height; y += 14) {
-      canvas.drawCircle(Offset(size.width / 2, y), 2, paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_PerforationPainter oldDelegate) => false;
-}
-
-/// The stub's dashed edge.
+/// The stub's dashed 1px silver edge.
 class _DashPainter extends CustomPainter {
   const _DashPainter();
 
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = AppColors.ticketPerforation
+      ..color = SupporterTicket.line
       ..strokeWidth = 1;
     for (var y = 0.0; y < size.height; y += 6) {
       canvas.drawLine(
@@ -713,7 +709,7 @@ class _BadgePicker extends StatelessWidget {
                       decoration: BoxDecoration(
                         border: Border.all(
                           color: p == shown
-                              ? AppColors.onSurface
+                              ? AppColors.ySilver
                               : AppColors.outlineVariant,
                           width: p == shown ? 2 : 1,
                         ),
@@ -727,7 +723,7 @@ class _BadgePicker extends StatelessWidget {
                             const Icon(
                               Icons.check,
                               size: 16,
-                              color: AppColors.onSurface,
+                              color: AppColors.ySilver,
                             ),
                           ],
                         ],

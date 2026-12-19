@@ -21773,35 +21773,14 @@ class AppLocalizationsUk extends AppLocalizations {
   String get supporterBadgeCollector => 'Колекціонер';
 
   @override
-  String get studioTicketSeatSupporter => 'Трибуна В · Ряд 1';
-
-  @override
-  String get studioTicketSeatThemes => 'Трибуна Б · Ряд 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'Ложа преси';
-
-  @override
-  String get studioTicketSeatKits => 'Роздягальня';
 
   @override
   String get studioTicketSeatCards => 'Центральна трибуна · Ложа';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'Просто дяка, нічого більше. Лише значок біля твого імені.';
-
-  @override
-  String get studioTicketPerksThemes =>
-      'Кольори будь-якої збірної як вигляд гри';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'Усі стилі плашки рахунку · Ретро-ТБ-фільтр';
-
-  @override
-  String get studioTicketPerksKits =>
-      'Пакет знято з продажу: конструктор форми тепер безкоштовний для всіх. Значок «Адміністратор» залишається у вас.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21888,11 +21867,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'Жодна збірна не підходить.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'Бліді прапори відкриває квиток $tier.';
-  }
 
   @override
   String studioThemeInUse(String name) {

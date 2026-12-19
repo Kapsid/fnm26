@@ -21555,35 +21555,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get supporterBadgeCollector => 'Colecionador';
 
   @override
-  String get studioTicketSeatSupporter => 'Setor C · Fila 1';
-
-  @override
-  String get studioTicketSeatThemes => 'Setor B · Fila 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'Cabine de imprensa';
-
-  @override
-  String get studioTicketSeatKits => 'Vestiário';
 
   @override
   String get studioTicketSeatCards => 'Tribuna principal · Camarote';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'Um obrigado, nada mais. Só o selo ao lado do seu nome.';
-
-  @override
-  String get studioTicketPerksThemes =>
-      'As cores de cada seleção como visual do jogo';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'Todos os estilos de placar · Filtro de TV retrô';
-
-  @override
-  String get studioTicketPerksKits =>
-      'Pacote descontinuado: o criador de uniformes agora é grátis para todos. Seu emblema de Roupeiro continua seu.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21670,11 +21649,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'Nenhuma seleção corresponde.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'As bandeiras apagadas são liberadas com o ingresso $tier.';
-  }
 
   @override
   String studioThemeInUse(String name) {

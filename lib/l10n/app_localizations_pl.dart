@@ -21641,35 +21641,14 @@ class AppLocalizationsPl extends AppLocalizations {
   String get supporterBadgeCollector => 'Kolekcjoner';
 
   @override
-  String get studioTicketSeatSupporter => 'Trybuna C · Rząd 1';
-
-  @override
-  String get studioTicketSeatThemes => 'Trybuna B · Rząd 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'Loża prasowa';
-
-  @override
-  String get studioTicketSeatKits => 'Szatnia';
 
   @override
   String get studioTicketSeatCards => 'Trybuna główna · Loża';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'Po prostu podziękowanie. Tylko odznaka przy twoim nazwisku.';
-
-  @override
-  String get studioTicketPerksThemes =>
-      'Barwy każdej reprezentacji jako wygląd gry';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'Wszystkie style paska wyniku · Filtr retro TV';
-
-  @override
-  String get studioTicketPerksKits =>
-      'Wycofany pakiet: projektant strojów jest teraz darmowy dla wszystkich. Odznaka Magazynier zostaje Twoja.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21756,11 +21735,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'Żadna reprezentacja nie pasuje.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'Wyblakłe flagi odblokowuje bilet $tier.';
-  }
 
   @override
   String studioThemeInUse(String name) {

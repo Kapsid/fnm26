@@ -21543,35 +21543,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get supporterBadgeCollector => 'Collezionista';
 
   @override
-  String get studioTicketSeatSupporter => 'Settore C · Fila 1';
-
-  @override
-  String get studioTicketSeatThemes => 'Settore B · Fila 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'Tribuna stampa';
-
-  @override
-  String get studioTicketSeatKits => 'Spogliatoio';
 
   @override
   String get studioTicketSeatCards => 'Tribuna centrale · Palco';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'Un grazie, niente di più. Solo il badge accanto al tuo nome.';
-
-  @override
-  String get studioTicketPerksThemes =>
-      'I colori di ogni nazionale come aspetto del gioco';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'Tutti gli stili del tabellone · Filtro TV retrò';
-
-  @override
-  String get studioTicketPerksKits =>
-      'Pacchetto ritirato: il creatore di divise ora è gratis per tutti. Il tuo distintivo da Magazziniere resta tuo.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21658,11 +21637,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'Nessuna nazione corrisponde.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'Le bandiere sbiadite si sbloccano con il biglietto $tier.';
-  }
 
   @override
   String studioThemeInUse(String name) {

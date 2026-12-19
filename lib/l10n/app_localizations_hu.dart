@@ -21378,35 +21378,14 @@ class AppLocalizationsHu extends AppLocalizations {
   String get supporterBadgeCollector => 'Gyűjtő';
 
   @override
-  String get studioTicketSeatSupporter => 'C lelátó · 1. sor';
-
-  @override
-  String get studioTicketSeatThemes => 'B lelátó · 12. sor';
-
-  @override
   String get studioTicketSeatBroadcast => 'Sajtópáholy';
-
-  @override
-  String get studioTicketSeatKits => 'Öltöző';
 
   @override
   String get studioTicketSeatCards => 'Főlelátó · Páholy';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'Egy köszönet, semmi több. Csak a jelvény a neved mellett.';
-
-  @override
-  String get studioTicketPerksThemes =>
-      'Minden nemzet színei a játék megjelenéseként';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'Az eredményjelző minden stílusa · Retró TV-szűrő';
-
-  @override
-  String get studioTicketPerksKits =>
-      'Kivezetett csomag: a meztervező most mindenkinek ingyenes. A Szertáros jelvényed megmarad.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21493,11 +21472,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'Nincs ilyen nemzet.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'A halvány zászlókat a(z) $tier jegy oldja fel.';
-  }
 
   @override
   String studioThemeInUse(String name) {

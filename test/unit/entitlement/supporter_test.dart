@@ -8,14 +8,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/fake_store.dart';
 
-/// The Supporter Studio's entitlement: five independent packs, what each
+/// The Supporter Studio's entitlement: independent packs (three sold), what each
 /// unlocks, the badge shown, the test switches, the migration from the old
 /// cumulative tickets, and the store flows.
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   group('packs and products', () {
-    test('six packs, each its own non-consumable id; five still sold', () {
+    test('six packs, each its own non-consumable id; three still sold', () {
       expect(SupporterPack.values.map((p) => p.name), [
         'supporter',
         'themes',
@@ -24,17 +24,17 @@ void main() {
         'cards',
         'manager',
       ]);
-      // The kits pack is retired (its kit designer is free for everyone):
-      // no longer priced or sold, but its id still reads as the pack, so
-      // whoever bought it keeps it.
+      // Supporter, themes and kits are retired: no longer priced or sold,
+      // but their ids still read as the packs, so whoever bought one keeps
+      // it.
       expect(SupporterProducts.all, [
-        'com.fnm.fnm.supporter.pack.supporter',
-        'com.fnm.fnm.supporter.pack.themes',
         'com.fnm.fnm.supporter.pack.broadcast',
         'com.fnm.fnm.supporter.pack.cards',
         'com.fnm.fnm.supporter.pack.manager',
       ]);
       expect(SupporterPack.kits.onSale, isFalse);
+      expect(SupporterPack.supporter.onSale, isFalse);
+      expect(SupporterPack.themes.onSale, isFalse);
       // The manager pack replaces the kits pack on sale with an id of its
       // own: the retired id is never reused.
       expect(
@@ -46,23 +46,38 @@ void main() {
         isNot(SupporterPack.kits.productId),
       );
       expect(SupporterPack.manager.onSale, isTrue);
-      expect(SupporterPack.retired, {SupporterPack.kits});
-      expect(SupporterPack.sold, [
+      expect(SupporterPack.retired, {
         SupporterPack.supporter,
         SupporterPack.themes,
-        SupporterPack.broadcast,
-        SupporterPack.cards,
-        SupporterPack.manager,
-      ]);
-      expect(
-        SupporterProducts.packOf('com.fnm.fnm.supporter.pack.kits'),
         SupporterPack.kits,
-      );
+      });
+      for (final id in [
+        'com.fnm.fnm.supporter.pack.supporter',
+        'com.fnm.fnm.supporter.pack.themes',
+        'com.fnm.fnm.supporter.pack.kits',
+      ]) {
+        expect(SupporterProducts.packOf(id), isNotNull, reason: id);
+        expect(SupporterProducts.all, isNot(contains(id)));
+      }
       for (final p in SupporterPack.values) {
         expect(SupporterProducts.packOf(SupporterProducts.idOf(p)), p);
       }
       expect(SupporterProducts.packOf('com.fnm.fnm.premium'), isNull);
       expect(SupporterProducts.packOf('com.fnm.fnm.supporter.pack.x'), isNull);
+    });
+
+    test('sold: exactly broadcast, cards, manager, in Studio order', () {
+      expect(SupporterPack.sold, [
+        SupporterPack.broadcast,
+        SupporterPack.cards,
+        SupporterPack.manager,
+      ]);
+      expect(
+        () => SupporterPack.sold.add(SupporterPack.themes),
+        throwsA(
+          isA<UnsupportedError>(),
+        ),
+      );
     });
 
     test('prices: every pack €0.99', () {
@@ -137,7 +152,6 @@ void main() {
       expect(p.unlocked, isEmpty);
       expect(p.showsTag, isFalse);
       expect(p.cardFrames, isEmpty);
-      expect(p.canUseNationTheme(1), isFalse);
     });
 
     test('each pack alone unlocks exactly its own perks', () {
@@ -152,17 +166,22 @@ void main() {
       }
     });
 
-    test('Supporter: the badge and nothing else', () {
+    test('Supporter (retired): the badge and nothing else', () {
       final p = SupporterPerks(const [SupporterPack.supporter]);
       expect(p.unlocked, isEmpty);
       expect(p.showsTag, isTrue);
+      expect(p.badges, {SupporterPack.supporter});
     });
 
-    test('Themes: every nation', () {
+    test('Themes (retired): the badge, still owned; themes are free', () {
       final p = SupporterPerks(const [SupporterPack.themes]);
-      expect(p.canUseAllThemes, isTrue);
-      expect(p.canUseNationTheme(7), isTrue);
+      expect(p.unlocked, isEmpty);
+      expect(p.showsTag, isTrue);
+      expect(p.badges, {SupporterPack.themes});
       expect(p.broadcastStylesAvailable, isFalse);
+      for (final perk in SupporterPerk.values) {
+        expect(perk.pack, isNot(SupporterPack.themes), reason: perk.name);
+      }
     });
 
     test('Broadcast: every style and the filter', () {
@@ -187,7 +206,7 @@ void main() {
       final p = SupporterPerks(const [SupporterPack.cards]);
       expect(p.legendCards, isTrue);
       expect(p.cardFrames, CardFrame.values.toSet());
-      expect(p.canUseAllThemes, isFalse);
+      expect(p.retroFilter, isFalse);
     });
 
     test('Manager: outfits, frames and the signature; nothing else', () {
@@ -196,7 +215,6 @@ void main() {
       expect(p.managerFrames, isTrue);
       expect(p.managerSignature, isTrue);
       expect(p.legendCards, isFalse);
-      expect(p.canUseAllThemes, isFalse);
       expect(p.broadcastStylesAvailable, isFalse);
       expect(SupporterPerks.none.managerOutfits, isFalse);
       expect(SupporterPerks.none.managerSignature, isFalse);
@@ -500,18 +518,66 @@ void main() {
       final found = await c.read(supporterServiceProvider).products();
       expect(found.keys.toSet(), SupporterProducts.all.toSet());
       expect(found[cards]!.price, '€0.99');
-      // The retired kits pack is not asked for, so never shown for sale.
+      // The retired packs are not asked for, so never shown for sale.
+      expect(
+        found.keys,
+        unorderedEquals([
+          SupporterPack.broadcast.productId,
+          cards,
+          SupporterPack.manager.productId,
+        ]),
+      );
       expect(found, isNot(contains(kits)));
+      expect(found, isNot(contains(themes)));
+      expect(found, isNot(contains(SupporterPack.supporter.productId)));
     });
 
-    test('the retired kits pack cannot be bought', () async {
-      final c = launch();
-      final s = c.read(supporterServiceProvider);
-      await s.init();
-      final listing = store.products.firstWhere((p) => p.id == kits);
-      expect(await s.buy(listing), isFalse);
-      expect(store.bought, isEmpty);
-      expect(c.read(supporterOwnedPacksProvider), isEmpty);
+    for (final retired in SupporterPack.retired) {
+      test('the retired ${retired.name} pack cannot be bought', () async {
+        final c = launch();
+        final s = c.read(supporterServiceProvider);
+        await s.init();
+        final listing = store.products.firstWhere(
+          (p) => p.id == retired.productId,
+        );
+        expect(await s.buy(listing), isFalse);
+        expect(store.bought, isEmpty);
+        expect(c.read(supporterOwnedPacksProvider), isEmpty);
+      });
+    }
+
+    test(
+      'an old supporter or themes purchase restores with its badge',
+      () async {
+        final c = launch();
+        final s = c.read(supporterServiceProvider);
+        await s.init();
+        await s.restore();
+        store.emit(SupporterPack.supporter.productId, PurchaseStatus.restored);
+        await drain();
+        expect(c.read(supporterOwnedPacksProvider), [SupporterPack.supporter]);
+        expect(c.read(supporterBadgeProvider), SupporterPack.supporter);
+        store.emit(themes, PurchaseStatus.restored);
+        await drain();
+        expect(c.read(supporterOwnedPacksProvider), [
+          SupporterPack.supporter,
+          SupporterPack.themes,
+        ]);
+        expect(c.read(supporterBadgeProvider), SupporterPack.themes);
+        expect(c.read(supporterPerksProvider).showsTag, isTrue);
+        final prefs = await SharedPreferences.getInstance();
+        expect(prefs.getStringList('supporter.owned'), [
+          SupporterPack.supporter.productId,
+          themes,
+        ]);
+      },
+    );
+
+    test('a fresh install is entitled to an old supporter pack', () async {
+      final c = launch(storeOwns: {SupporterPack.supporter.productId});
+      await c.read(supporterServiceProvider).init();
+      expect(c.read(supporterOwnedPacksProvider), [SupporterPack.supporter]);
+      expect(c.read(supporterBadgeProvider), SupporterPack.supporter);
     });
 
     test('no store: no listings, no throw', () async {
@@ -556,8 +622,8 @@ void main() {
       final c = launch();
       final s = c.read(supporterServiceProvider);
       await s.init();
-      await s.buy((await s.products())[themes]!);
-      store.emit(themes, PurchaseStatus.canceled);
+      await s.buy((await s.products())[cards]!);
+      store.emit(cards, PurchaseStatus.canceled);
       await drain();
       expect(c.read(supporterOwnedPacksProvider), isEmpty);
       expect(c.read(supporterThanksProvider), isNull);
@@ -581,7 +647,7 @@ void main() {
       final c = launch();
       final s = c.read(supporterServiceProvider);
       await s.init();
-      final p = (await s.products())[themes]!;
+      final p = (await s.products())[cards]!;
       store.throwOnBuy = true;
       expect(await s.buy(p), isFalse);
       expect(s.lastError, SupporterError.storeUnavailable);

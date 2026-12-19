@@ -21539,35 +21539,14 @@ class AppLocalizationsNl extends AppLocalizations {
   String get supporterBadgeCollector => 'Verzamelaar';
 
   @override
-  String get studioTicketSeatSupporter => 'Tribune C · Rij 1';
-
-  @override
-  String get studioTicketSeatThemes => 'Tribune B · Rij 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'Perstribune';
-
-  @override
-  String get studioTicketSeatKits => 'Kleedkamer';
 
   @override
   String get studioTicketSeatCards => 'Hoofdtribune · Loge';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'Gewoon een bedankje. Alleen de badge naast je naam.';
-
-  @override
-  String get studioTicketPerksThemes =>
-      'De kleuren van elk land als uiterlijk van het spel';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'Elke stijl van de scorebalk · Retro-tv-filter';
-
-  @override
-  String get studioTicketPerksKits =>
-      'Gestopt pakket: de tenue-ontwerper is nu gratis voor iedereen. Je Materiaalman-badge blijft van jou.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21654,11 +21633,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'Geen land gevonden.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'Vervaagde vlaggen ontgrendel je met het $tier-ticket.';
-  }
 
   @override
   String studioThemeInUse(String name) {

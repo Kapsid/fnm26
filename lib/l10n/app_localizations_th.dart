@@ -21071,34 +21071,14 @@ class AppLocalizationsTh extends AppLocalizations {
   String get supporterBadgeCollector => 'นักสะสม';
 
   @override
-  String get studioTicketSeatSupporter => 'อัฒจันทร์ C · แถว 1';
-
-  @override
-  String get studioTicketSeatThemes => 'อัฒจันทร์ B · แถว 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'ห้องสื่อมวลชน';
-
-  @override
-  String get studioTicketSeatKits => 'ห้องแต่งตัว';
 
   @override
   String get studioTicketSeatCards => 'อัฒจันทร์หลัก · ห้อง VIP';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'แค่คำขอบคุณ ไม่มีอะไรมากกว่านั้น มีเพียงป้ายข้างชื่อคุณ';
-
-  @override
-  String get studioTicketPerksThemes => 'สีของทุกชาติเป็นหน้าตาของเกม';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'แถบสกอร์ทุกรูปแบบ · ฟิลเตอร์ทีวีย้อนยุค';
-
-  @override
-  String get studioTicketPerksKits =>
-      'แพ็กที่เลิกขายแล้ว: ตัวออกแบบชุดแข่งใช้ฟรีสำหรับทุกคนแล้ว ตราคิทแมนยังเป็นของคุณ';
 
   @override
   String get studioTicketPerksCards =>
@@ -21184,11 +21164,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'ไม่พบทีมชาติที่ตรงกัน';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'ธงสีจางปลดล็อกได้ด้วยตั๋ว $tier';
-  }
 
   @override
   String studioThemeInUse(String name) {

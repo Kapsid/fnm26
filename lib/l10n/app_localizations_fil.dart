@@ -21469,35 +21469,14 @@ class AppLocalizationsFil extends AppLocalizations {
   String get supporterBadgeCollector => 'Kolektor';
 
   @override
-  String get studioTicketSeatSupporter => 'Stand C · Hanay 1';
-
-  @override
-  String get studioTicketSeatThemes => 'Stand B · Hanay 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'Press box';
-
-  @override
-  String get studioTicketSeatKits => 'Dressing room';
 
   @override
   String get studioTicketSeatCards => 'Main stand · Box';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'Pasasalamat lang, wala nang iba. Ang badge lang sa tabi ng pangalan mo.';
-
-  @override
-  String get studioTicketPerksThemes =>
-      'Ang kulay ng bawat bansa bilang itsura ng laro';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'Lahat ng estilo ng score bar · Retro TV filter';
-
-  @override
-  String get studioTicketPerksKits =>
-      'Retiradong pack: libre na sa lahat ang disenyo ng uniporme. Sa iyo pa rin ang Kitman badge mo.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21584,11 +21563,6 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'Walang tugmang bansa.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'Nabubuksan ang malalabong bandila gamit ang $tier ticket.';
-  }
 
   @override
   String studioThemeInUse(String name) {

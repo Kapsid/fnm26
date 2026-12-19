@@ -32969,41 +32969,17 @@
   "@supporterBadgeCollector": {
     "description": "The cards pack's badge: a card collector. In capitals on a small tag; keep it short."
   },
-  "studioTicketSeatSupporter": "Stand C · Row 1",
-  "@studioTicketSeatSupporter": {
-    "description": "Supporter ticket: its printed seat line, flavour text like a stadium ticket."
-  },
-  "studioTicketSeatThemes": "Stand B · Row 12",
-  "@studioTicketSeatThemes": {
-    "description": "The themes pack ticket's seat line, printed small."
-  },
   "studioTicketSeatBroadcast": "Press box",
   "@studioTicketSeatBroadcast": {
     "description": "The broadcast pack ticket's seat line (the press box), printed small."
-  },
-  "studioTicketSeatKits": "Dressing room",
-  "@studioTicketSeatKits": {
-    "description": "The kits pack ticket's seat line (the dressing room), printed small."
   },
   "studioTicketSeatCards": "Main stand · Box",
   "@studioTicketSeatCards": {
     "description": "The cards pack ticket's seat line, printed small."
   },
-  "studioTicketPerksSupporter": "A thank-you, nothing more. Just the badge beside your name.",
-  "@studioTicketPerksSupporter": {
-    "description": "What the Supporter pack gives: nothing but its badge, as thanks. Follows the badge chip."
-  },
-  "studioTicketPerksThemes": "Every nation's colours as the game's look",
-  "@studioTicketPerksThemes": {
-    "description": "What the themes pack unlocks: every nation's colour theme. Follows the badge chip."
-  },
   "studioTicketPerksBroadcast": "Every score bug style · Retro TV filter",
   "@studioTicketPerksBroadcast": {
     "description": "What the broadcast pack unlocks. Follows the badge chip."
-  },
-  "studioTicketPerksKits": "Retired pack: the kit designer is now free for everyone. Your Kitman badge stays yours.",
-  "@studioTicketPerksKits": {
-    "description": "The retired kits pack's ticket, shown only to someone who bought it: the kit designer it held is now free for everyone, and the badge stays theirs. Follows the badge chip."
   },
   "studioTicketPerksCards": "Legend cards · Every frame · The album · Sharing",
   "@studioTicketPerksCards": {
@@ -33122,15 +33098,6 @@
   "studioThemeNoResults": "No nation matches that.",
   "@studioThemeNoResults": {
     "description": "Studio, Theme tab: the search found nothing."
-  },
-  "studioThemeLockedHint": "Faded flags unlock with the {tier} ticket.",
-  "@studioThemeLockedHint": {
-    "description": "Studio, Theme tab: why some flags are faded. {tier} is a ticket name (Fan).",
-    "placeholders": {
-      "tier": {
-        "type": "String"
-      }
-    }
   },
   "studioThemeInUse": "In use: {name}",
   "@studioThemeInUse": {

@@ -8,14 +8,21 @@ import 'package:fnm/core/config/testing_flags.dart';
 
 /// The Supporter Studio's entitlement: independent, cosmetic-only packs a
 /// player who already owns Unlimited may buy to chip in. Each is bought on
-/// its own, unlocks one Studio tab (or, for [SupporterPack.supporter],
-/// nothing but its badge) and carries its own badge.
+/// its own, unlocks one Studio tab and carries its own badge.
 ///
-/// The kit designer used to be a pack of its own ([SupporterPack.kits]). It
-/// is now part of the game, free for everyone (owner, 2026-12), so that pack
-/// unlocks nothing any more and is no longer sold ([SupporterPack.onSale]).
-/// Whoever bought it keeps it: it is still read from the store and restored,
-/// still owned, and its Kitman badge is still theirs to show.
+/// Only three are sold: [SupporterPack.broadcast], [SupporterPack.cards] and
+/// [SupporterPack.manager] (owner, 2026-12). The others are retired
+/// ([SupporterPack.retired]):
+///
+///  * [SupporterPack.kits]: the kit designer is now part of the game, free
+///    for everyone.
+///  * [SupporterPack.themes]: every nation's colour theme is now free for
+///    everyone too.
+///  * [SupporterPack.supporter]: the badge-only thank-you is no longer
+///    offered.
+///
+/// Whoever bought a retired pack keeps it: it is still read from the store
+/// and restored, still owned, and its badge is still theirs to show.
 ///
 /// Nothing here touches gameplay. The whole API for the Studio's tabs is:
 ///
@@ -34,10 +41,13 @@ import 'package:fnm/core/config/testing_flags.dart';
 /// One supporter pack. Each is a separate non-consumable product with its
 /// own price and its own badge.
 enum SupporterPack {
-  /// Just the badge: a thank-you. EUR 0.99.
+  /// Retired: it was just the badge, a thank-you. No longer sold ([onSale]);
+  /// bought before, it is still owned and still shows its badge.
   supporter(99),
 
-  /// Every nation's colour theme (Default is always free). EUR 0.99.
+  /// Retired: it held every nation's colour theme, which are now free for
+  /// everyone. No longer sold ([onSale]); bought before, it is still owned
+  /// and still shows its badge.
   themes(99),
 
   /// Every score bug style and the retro TV filter. EUR 0.99.
@@ -70,15 +80,17 @@ enum SupporterPack {
   /// The store product id that sells this pack.
   String get productId => '${SupporterProducts.prefix}$name';
 
-  /// Whether the pack is still sold. A retired pack ([kits]) is no longer
-  /// offered or priced, but a purchase of it is still read and restored.
+  /// Whether the pack is still sold. A retired pack ([supporter], [themes],
+  /// [kits]) is no longer offered or priced, but a purchase of it is still
+  /// read and restored.
   bool get onSale => !retired.contains(this);
 
   /// Packs no longer sold. Their product ids are never reused for another
   /// pack: a new pack gets its own enum value and so its own id.
-  static const Set<SupporterPack> retired = {kits};
+  static const Set<SupporterPack> retired = {supporter, themes, kits};
 
-  /// The packs still sold, in the order the Studio lists them.
+  /// The packs still sold, in the order the Studio lists them: broadcast,
+  /// cards, manager.
   static final List<SupporterPack> sold = List.unmodifiable([
     for (final p in values)
       if (p.onSale) p,
@@ -89,8 +101,9 @@ enum SupporterPack {
 /// must match a NON-CONSUMABLE product in App Store Connect and a one-time
 /// (managed) product in the Play Console; see
 /// docs/store/supporter-packs-setup.md. A retired pack's id
-/// ([SupporterPack.kits]) is no longer listed for sale but is still read
-/// from purchases ([packOf]), so its buyers keep it.
+/// ([SupporterPack.supporter], [SupporterPack.themes], [SupporterPack.kits])
+/// is no longer listed for sale but is still read from purchases
+/// ([packOf]), so its buyers keep it.
 abstract final class SupporterProducts {
   /// Every pack's id is this plus the pack's name.
   static const String prefix = 'com.fnm.fnm.supporter.pack.';
@@ -160,12 +173,9 @@ List<SupporterPack> packsFromOwned(Iterable<String> productIds) {
 }
 
 /// One thing a pack unlocks, with the pack that unlocks it. A pack unlocks
-/// its whole tab: nothing inside a tab is graded. The kit designer is not
-/// here: it is free for everyone.
+/// its whole tab: nothing inside a tab is graded. The kit designer and the
+/// nation colour themes are not here: they are free for everyone.
 enum SupporterPerk {
-  /// Every nation's colour theme.
-  allNationThemes(SupporterPack.themes),
-
   /// Every score bug style.
   broadcastStyles(SupporterPack.broadcast),
 
@@ -231,7 +241,6 @@ class SupporterPerks {
   Set<SupporterPack> get badges => owned;
 
   bool get legendCards => allows(SupporterPerk.legendCards);
-  bool get canUseAllThemes => allows(SupporterPerk.allNationThemes);
   bool get broadcastStylesAvailable => allows(SupporterPerk.broadcastStyles);
   bool get retroFilter => allows(SupporterPerk.retroTvFilter);
   bool get managerOutfits => allows(SupporterPerk.managerOutfits);
@@ -241,10 +250,6 @@ class SupporterPerks {
   /// The card frames unlocked: every one with the cards pack.
   Set<CardFrame> get cardFrames =>
       legendCards ? CardFrame.values.toSet() : const <CardFrame>{};
-
-  /// Whether a nation's colour theme may be worn: with the themes pack,
-  /// every nation's; without it, none (Default is always free).
-  bool canUseNationTheme(int nationId) => canUseAllThemes;
 
   @override
   bool operator ==(Object other) =>

@@ -21515,34 +21515,14 @@ class AppLocalizationsFi extends AppLocalizations {
   String get supporterBadgeCollector => 'Keräilijä';
 
   @override
-  String get studioTicketSeatSupporter => 'Katsomo C · Rivi 1';
-
-  @override
-  String get studioTicketSeatThemes => 'Katsomo B · Rivi 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'Lehdistöaitio';
-
-  @override
-  String get studioTicketSeatKits => 'Pukukoppi';
 
   @override
   String get studioTicketSeatCards => 'Pääkatsomo · Aitio';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'Pelkkä kiitos. Vain merkki nimesi vieressä.';
-
-  @override
-  String get studioTicketPerksThemes => 'Kaikkien maiden värit pelin ilmeenä';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'Kaikki tulospalkin tyylit · Retro-TV-suodin';
-
-  @override
-  String get studioTicketPerksKits =>
-      'Poistunut paketti: peliasusuunnittelija on nyt kaikille ilmainen. Huoltaja-merkkisi pysyy sinulla.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21629,11 +21609,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'Yksikään maa ei vastaa hakua.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'Haalistetut liput avautuvat $tier-lipulla.';
-  }
 
   @override
   String studioThemeInUse(String name) {

@@ -21876,35 +21876,14 @@ class AppLocalizationsRo extends AppLocalizations {
   String get supporterBadgeCollector => 'Colecționar';
 
   @override
-  String get studioTicketSeatSupporter => 'Peluza C · Rândul 1';
-
-  @override
-  String get studioTicketSeatThemes => 'Peluza B · Rândul 12';
-
-  @override
   String get studioTicketSeatBroadcast => 'Tribuna presei';
-
-  @override
-  String get studioTicketSeatKits => 'Vestiar';
 
   @override
   String get studioTicketSeatCards => 'Tribuna oficială · Lojă';
 
   @override
-  String get studioTicketPerksSupporter =>
-      'Un mulțumesc, nimic mai mult. Doar insigna de lângă numele tău.';
-
-  @override
-  String get studioTicketPerksThemes =>
-      'Culorile fiecărei naționale ca aspect al jocului';
-
-  @override
   String get studioTicketPerksBroadcast =>
       'Toate stilurile tabelei de scor · Filtru TV retro';
-
-  @override
-  String get studioTicketPerksKits =>
-      'Pachet retras: designerul de echipamente este acum gratuit pentru toți. Insigna de Magazioner rămâne a ta.';
 
   @override
   String get studioTicketPerksCards =>
@@ -21991,11 +21970,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get studioThemeNoResults => 'Nicio națiune nu se potrivește.';
-
-  @override
-  String studioThemeLockedHint(String tier) {
-    return 'Steagurile estompate se deblochează cu biletul $tier.';
-  }
 
   @override
   String studioThemeInUse(String name) {
