@@ -27,8 +27,13 @@ const int _seeds = 60;
 Duration _at(double t) => Duration(microseconds: (t * 1e6).round());
 
 class ChanceRow {
-  ChanceRow(this.outcome, this.pattern, this.where);
+  ChanceRow(this.outcome, this.pattern, this.where, {this.zone = ''});
   final String outcome;
+
+  /// Where the record has the shot taken from (`PitchZone`): a shot from
+  /// the six-yard box goes in more often than one from distance, and is
+  /// worked closer in.
+  final String zone;
 
   /// The pattern the stager drew it as (`MomentStaging.debugOnPattern`).
   final String pattern;
@@ -87,8 +92,10 @@ List<ChanceRow> scanChances(PitchSpeed speed, {int seeds = _seeds}) {
         _bucket(shot.outcome),
         drawn[(shot.minute, shot.stoppage, shot.seq)] ?? '?',
         'seed $seed ${s.minuteLabel(st)}',
+        zone: shot.zone.name,
       );
       r.m['window'] = w.end - w.start;
+      r.m['plain'] = PitchPacer.chancePlainFor(shot, speed);
       r.m['rebound'] = w.cues.any((c) => c.kind == PitchCueKind.rebound)
           ? 1
           : 0;
@@ -222,6 +229,60 @@ double _likeForLike(List<ChanceRow> rows, String key) {
   return w == 0 ? double.nan : sum / w;
 }
 
+/// The two-sample Kolmogorov-Smirnov statistic of the goals' [key]
+/// against the rest's, the rest weighted pattern by pattern and zone by
+/// zone to the goals' mix (as [_likeForLike]; a shot from close in is
+/// worked closer in, and scores more often, whatever the picture does),
+/// and its critical value at the 1% level ([c] 1.63; 1.95 for 0.1%), the
+/// rest's size taken as its effective one under those weights.
+(double, double) ksLikeForLike(
+  List<ChanceRow> rows,
+  String key, {
+  double c = 1.63,
+}) {
+  String kind(ChanceRow r) => '${r.pattern} ${r.zone}';
+  final goalsBy = <String, int>{};
+  final restBy = <String, int>{};
+  for (final r in rows) {
+    if (r.m[key] == null) continue;
+    final by = r.outcome == 'goal' ? goalsBy : restBy;
+    by[kind(r)] = (by[kind(r)] ?? 0) + 1;
+  }
+  final g = <double>[];
+  final o = <(double, double)>[];
+  for (final r in rows) {
+    final v = r.m[key];
+    if (v == null) continue;
+    if (r.outcome == 'goal') {
+      if (restBy.containsKey(kind(r))) g.add(v);
+    } else if (goalsBy.containsKey(kind(r))) {
+      o.add((v, goalsBy[kind(r)]! / restBy[kind(r)]!));
+    }
+  }
+  g.sort();
+  o.sort((a, b) => a.$1.compareTo(b.$1));
+  final wSum = o.fold(0.0, (s, e) => s + e.$2);
+  final w2 = o.fold(0.0, (s, e) => s + e.$2 * e.$2);
+  var i = 0;
+  var j = 0;
+  var cw = 0.0;
+  var d = 0.0;
+  while (i < g.length && j < o.length) {
+    final v = math.min(g[i], o[j].$1);
+    while (i < g.length && g[i] <= v) {
+      i++;
+    }
+    while (j < o.length && o[j].$1 <= v) {
+      cw += o[j].$2;
+      j++;
+    }
+    d = math.max(d, (i / g.length - cw / wSum).abs());
+  }
+  final n = g.length.toDouble();
+  final m = wSum * wSum / w2;
+  return (d, c * math.sqrt((n + m) / (n * m)));
+}
+
 void main() {
   test('an open-play chance does not give its outcome away before it is '
       'struck: $_seeds lab matches', () {
@@ -260,23 +321,70 @@ void main() {
         );
       }
     }
-    // The window up to its strike: every chance's the same length, what a
-    // goal or the woodwork adds after the ball is struck.
-    final plain = PitchPacer.chancePlainOf(PitchSpeed.mid);
+    // The window up to its strike: every chance's its own plain length
+    // (2026-12-19: varied chance by chance, drawn from the chance and never
+    // from its outcome, the owner wanting some moves long and some quick),
+    // what a goal or the woodwork adds after the ball is struck.
     for (final r in rows) {
       if (r.outcome != 'goal' &&
           r.outcome != 'wood' &&
-          (r.m['window']! - plain).abs() > 1e-3) {
+          (r.m['window']! - r.m['plain']!).abs() > 1e-3) {
         bad.add('${r.outcome} (${r.where}): window ${r.m['window']}');
+      }
+    }
+    // The plain lengths vary (not one fixed length) ...
+    final plains = rows.map((r) => r.m['plain']!).toList()..sort();
+    expect(plains.last - plains.first, greaterThan(2.0));
+    // ... and goals' are drawn as everything else's: the lengths, the time
+    // to the first strike and how much of the move is seen, goals against
+    // the rest like for like (weighted pattern by pattern and zone by zone
+    // to the goals' mix, see [ksLikeForLike]), as one distribution: a
+    // two-sample Kolmogorov-Smirnov test at the 0.1% level. (The plain
+    // length is drawn from the chance alone; the rest follows from how the
+    // move is played. A goal is still struck about 0.3 s later on average
+    // than a chance of its kind that comes to nothing, D about 0.2 against
+    // 0.19 at the 1% level and 0.22 at 0.1%: inside the means' tolerance
+    // above, and far from the 4.2 s against 0.1 to 1.7 s before the fix.)
+    for (final k in ['plain', 'firstShotIn', 'strikeIn', 'seen']) {
+      final (d, crit) = ksLikeForLike(rows, k, c: 1.95);
+      // ignore: avoid_print
+      print(
+        '$k: KS D ${d.toStringAsFixed(3)} '
+        '(0.1% critical ${crit.toStringAsFixed(3)})',
+      );
+      if (d > crit) {
+        bad.add('$k: goals and the rest differ (KS D ${d.toStringAsFixed(3)})');
       }
     }
     // Struck past its plain length (a man still short of it as it ran
     // out): rare, and as rare for a goal as for anything else.
     final late = rows
-        .where((r) => r.m['window']! - r.m['afterStrike']! > plain + 0.05)
+        .where(
+          (r) => r.m['window']! - r.m['afterStrike']! > r.m['plain']! + 0.05,
+        )
         .toList();
     expect(late.length, lessThanOrEqualTo(rows.length ~/ 100));
     expect(late.where((r) => r.outcome == 'goal').length, lessThanOrEqualTo(3));
     expect(bad, isEmpty, reason: bad.take(20).join('\n'));
   }, timeout: const Timeout(Duration(minutes: 10)));
+
+  // 2026-12-19: the same at the other speeds, distribution against
+  // distribution: the plain length, the time to the strike and how much of
+  // the move is seen, at the 0.1% level as at mid (see there).
+  test('at every other speed too, a chance looks the same whatever it ends '
+      'in: $_seeds lab matches each', () {
+    final bad = <String>[];
+    for (final sp in [PitchSpeed.slow, PitchSpeed.fast, PitchSpeed.turbo]) {
+      final rows = scanChances(sp);
+      for (final k in ['plain', 'firstShotIn', 'strikeIn', 'seen']) {
+        final (d, crit) = ksLikeForLike(rows, k, c: 1.95);
+        // ignore: avoid_print
+        print(
+          '$sp $k: KS D ${d.toStringAsFixed(3)} (${crit.toStringAsFixed(3)})',
+        );
+        if (d > crit) bad.add('$sp $k: KS D ${d.toStringAsFixed(3)}');
+      }
+    }
+    expect(bad, isEmpty, reason: bad.join('\n'));
+  }, timeout: const Timeout(Duration(minutes: 15)));
 }

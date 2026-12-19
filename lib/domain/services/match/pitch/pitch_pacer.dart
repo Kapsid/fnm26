@@ -11,6 +11,8 @@ library;
 
 import 'dart:math' as math;
 
+import '../../../../core/rng/seeded_rng.dart';
+
 import '../match_engine.dart';
 import '../match_moments.dart';
 
@@ -34,10 +36,11 @@ enum PitchSpeed {
 /// breaks take no screen time here; the screen pauses for them separately.
 ///
 /// A slot holding staged moments lasts exactly the sum of their lengths.
-/// Every other slot is quiet and shares the remainder of the budget evenly,
-/// never less than [minQuietSeconds]. When the moments alone overflow the
-/// budget, quiet time drops to that minimum and the total simply runs over:
-/// real moments are never rushed.
+/// Every other slot is quiet and shares the remainder of the budget evenly
+/// (less the open-play chances' build-ups), never less than [minQuietOf]
+/// its speed. When the moments alone overflow the budget, quiet time drops
+/// to that minimum and the total simply runs over: real moments are never
+/// rushed.
 class PitchPacer {
   PitchPacer(MatchResult r, PitchSpeed speed)
     : _stoppage = r.stoppage,
@@ -143,6 +146,8 @@ class PitchPacer {
       }
     }
     var unstaged = 0;
+    // The open-play chances at the quickest (see below).
+    var turboChances = 0;
     for (final m in r.moments) {
       if (mergedInto.containsKey(m) || followed.contains(m)) {
         _lengths[m] = 0;
@@ -152,6 +157,11 @@ class PitchPacer {
       _lengths[m] = seconds;
       if (seconds > 0) {
         add(m.minute, m.stoppage, seconds);
+        if (speed == PitchSpeed.turbo &&
+            m is ShotMoment &&
+            m.origin == ShotOrigin.openPlay) {
+          turboChances++;
+        }
       } else if (m is SetPieceMoment && _isStaged(m)) {
         unstaged++;
       }
@@ -164,7 +174,14 @@ class PitchPacer {
 
     final (lo, hi) = bandOf(speed);
     final scale = slotCount / 90;
-    final eventfulness = ((stagedCount + unstaged) / 40).clamp(0.0, 1.0);
+    // At the quickest an open-play chance counts toward how eventful the
+    // match is at [_turboChanceWeight]: until 2026-12-19 the minor ones
+    // (about half) were not shown there and not counted, and every one
+    // shown now must not make the match run longer than it did.
+    final eventfulness =
+        ((stagedCount - turboChances * (1 - _turboChanceWeight) + unstaged) /
+                40)
+            .clamp(0.0, 1.0);
     final budget = (lo + (hi - lo) * eventfulness) * scale;
 
     var stagedTotal = 0.0;
@@ -177,8 +194,7 @@ class PitchPacer {
     // them, whatever it ends in, so a long move into the chance never
     // tells a goal from a miss (owner, 2026-12-18: "it is obvious from
     // certain actions when a goal is coming"; until then only the goals
-    // had one, and twice the window). The screen may run up to
-    // [_buildUpOverrun] over its budget for them.
+    // had one, and twice the window).
     final chances = [
       for (final m in r.moments)
         if (m is ShotMoment &&
@@ -187,18 +203,25 @@ class PitchPacer {
             (_lengths[m] ?? 0) > 0)
           m,
     ];
-    // The quiet minutes keep the time they had before the build-ups: the
-    // build-ups are the overrun.
+    // The time the match is given on screen: its budget and a fixed
+    // share over it ([_overrun]). Since 2026-12-19 every chance is played
+    // at its plain length whatever it ends in, and every one has its
+    // build-up: what that adds comes out of the quiet play between the
+    // chances, so a match runs as long as it did when only the goals had
+    // their long windows and build-ups (owner's choice: keep the chances'
+    // length and the match's). The target never depends on how the
+    // chances end, so the pace of the quiet minutes tells nothing either.
+    final floor = minQuietOf(speed);
     final momentsOnly = stagedTotal;
+    final target = budget * (1 + _overrunOf(speed));
+    final openTime = target - momentsOnly;
+    // The open time beyond the quiet minutes' floor: the build-ups' first.
+    final spare = math.max(0.0, openTime - quietSlots * floor);
     if (chances.isNotEmpty && speed != PitchSpeed.turbo) {
-      // Up to the overrun allowed, less whatever the moments alone already
-      // run over (a match crowded with them gets nothing).
-      final over = math.max(
-        0.0,
-        momentsOnly + quietSlots * minQuietSeconds - budget,
+      final each = math.min(
+        _chanceBuildUp,
+        spare * _buildUpShare / chances.length,
       );
-      final spare = budget * _buildUpOverrun - over;
-      final each = (spare / chances.length).clamp(0.0, _chanceBuildUp);
       if (each > 0.2) {
         for (final g in chances) {
           // Played in the minute before the chance's, as open play (the
@@ -212,23 +235,28 @@ class PitchPacer {
                   g.minute == 91 ||
                   g.minute == 106);
           if (slot == 0 || kickOff) continue;
-          _buildUps[g] = each;
-          openAfter[slot - 1] += each;
-          stagedTotal += each;
+          // Varied chance by chance, outcome aside (see [_buildUpSpread]).
+          final b = each * (1 + _buildUpSpread * (2 * chanceDraw(g, 2) - 1));
+          _buildUps[g] = b;
+          openAfter[slot - 1] += b;
+          stagedTotal += b;
         }
       }
     }
+    // The quiet minutes share what is left (never less than the floor: a
+    // match crowded with moments simply runs over).
     final quiet = quietSlots == 0
         ? 0.0
-        : ((budget - momentsOnly) / quietSlots).clamp(
-            minQuietSeconds,
+        : ((target - stagedTotal) / quietSlots).clamp(
+            floor,
             double.infinity,
           );
 
     _start = List<double>.filled(slotCount + 1, 0);
+    _own = List<double>.filled(slotCount, 0);
     for (var i = 0; i < slotCount; i++) {
-      _start[i + 1] =
-          _start[i] + (staged[i] == 0 ? quiet : staged[i]) + openAfter[i];
+      _own[i] = staged[i] == 0 ? quiet : staged[i];
+      _start[i + 1] = _start[i] + _own[i] + openAfter[i];
     }
   }
 
@@ -250,6 +278,30 @@ class PitchPacer {
 
   /// The least screen time a quiet minute gets.
   static const double minQuietSeconds = 0.25;
+
+  /// The least quiet-minute length the quiet play's passing is paced to
+  /// (the longer a minute's play has to cover in a second, the longer the
+  /// ball is played): about what a quiet minute had at this speed before
+  /// 2026-12-19. Every chance played at its plain length since takes its
+  /// time from the quiet minutes, and the play between the chances is to
+  /// look as it did, only shorter (with the minute's own length, a
+  /// patient side's passing went as long as a direct one's).
+  double get passPaceSeconds => switch (_speed) {
+    PitchSpeed.slow => 2.0,
+    PitchSpeed.mid => 1.3,
+    PitchSpeed.fast => 0.55,
+    PitchSpeed.turbo => 0.28,
+  };
+
+  /// The least a quiet minute gets at [speed]: at the quickest two less,
+  /// the time every chance is played at its plain length taken from the
+  /// quiet play between them (2026-12-19; until then [minQuietSeconds]
+  /// at every speed, the minor chances left out or cut short there).
+  static double minQuietOf(PitchSpeed speed) => switch (speed) {
+    PitchSpeed.slow || PitchSpeed.mid => minQuietSeconds,
+    PitchSpeed.fast => 0.1,
+    PitchSpeed.turbo => 0.02,
+  };
 
   static const double _shot = 3.5;
   static const double _corner = 3.5;
@@ -319,7 +371,7 @@ class PitchPacer {
   /// straight to the shot, but a long move then meant a goal.
   static const double _chanceBuildUp = 2;
 
-  /// The length every open-play chance's window has up to and just past
+  /// The mean length an open-play chance's window has up to and just past
   /// its shot, whatever it ends in, at each speed (see [plainChanceSeconds]):
   /// the move into it and the strike are timed to it. What a goal (its
   /// celebration, a check) or the woodwork adds comes after the shot.
@@ -330,12 +382,66 @@ class PitchPacer {
     PitchSpeed.turbo => 3.2,
   };
 
+  /// The weight an open-play chance has in a match's eventfulness at the
+  /// quickest: about the share of them that were shown there before
+  /// 2026-12-19 (the wide and blocked ones were left out).
+  static const double _turboChanceWeight = 0.5;
+
+  /// How far a chance's plain length strays either side of its speed's
+  /// mean ([chancePlainOf]), and its build-up either side of the one the
+  /// match can give (owner, 2026-12-19: "why can't a move sometimes be
+  /// longer and not end in a goal?"): some chances quick, some long,
+  /// drawn from the chance itself (see [chanceDraw]), never from its
+  /// outcome, so a long move is as likely to end in a save or a miss as
+  /// any chance is.
+  static const double _plainSpread = 0.3;
+  static const double _buildUpSpread = 0.6;
+
+  /// A draw in [0, 1) for the chance [s], keyed on when and by whom it
+  /// was taken ([salt] apart for each use), never on how it ends: the
+  /// same for a goal as for a miss.
+  static double chanceDraw(ShotMoment s, int salt) {
+    // (Exact on the web too: [SeededRng] keeps to 32 bits, each value
+    // folded in below 2^21.)
+    var r = SeededRng(0x2545F491);
+    for (final v in [
+      s.minute,
+      s.stoppage,
+      s.seq,
+      s.teamNationId,
+      s.shooterId,
+      salt,
+    ]) {
+      r = r.fork(v & 0x1FFFFF);
+      r.nextDouble();
+    }
+    return r.nextDouble();
+  }
+
+  /// The plain length of the open-play chance [s] at [speed]: its speed's
+  /// mean, varied by [_plainSpread] either way (see [chanceDraw]).
+  static double chancePlainFor(ShotMoment s, PitchSpeed speed) =>
+      chancePlainOf(speed) * (1 + _plainSpread * (2 * chanceDraw(s, 1) - 1));
+
   /// What a shot off the woodwork adds after it: the ball coming back off
   /// the frame and dropping.
   static const double _woodworkAfter = 0.8;
 
-  /// How far over its budget the screen may run for the goals' build-ups.
-  static const double _buildUpOverrun = 0.12;
+  /// How far over its budget the screen runs at [speed] (2026-12-19;
+  /// before, up to 0.12 for the goals' build-ups alone): the same for
+  /// every match whatever its chances end in, set so a match runs as long
+  /// on average as it did then. At the quickest none (it never had
+  /// build-ups to run over for); at fast less, its crowded matches
+  /// already running over on their moments.
+  static double _overrunOf(PitchSpeed speed) => switch (speed) {
+    PitchSpeed.slow || PitchSpeed.mid => 0.04,
+    PitchSpeed.fast => 0.02,
+    PitchSpeed.turbo => 0,
+  };
+
+  /// The most of the open time beyond the quiet minutes' floor the
+  /// chances' build-ups take: the rest keeps the play between them going.
+  static const double _buildUpShare = 0.5;
 
   /// The share of their full length open play's standard and minor stops
   /// get at the slowest speed (see [_seconds]).
@@ -354,6 +460,14 @@ class PitchPacer {
   /// Screen seconds at the start of each slot; the last entry is the total.
   late final List<double> _start;
 
+  /// Each slot's own length: its moments, or its quiet time, without the
+  /// build-up of the chance in the minute after it that runs on after
+  /// them. A minute's fraction ([screenAt]'s `within`) is of this, the
+  /// build-up all at its end (2026-12-19: with every chance given one, a
+  /// moment's end read back as a fraction of the minute and laid out again
+  /// on a match changed after it, a substitution's, fell inside a moment).
+  late final List<double> _own;
+
   /// Screen duration of the whole match, including stoppage and extra time.
   Duration get total => _dur(_start.last);
 
@@ -362,7 +476,7 @@ class PitchPacer {
   Duration screenAt(int minute, int stoppage, {double within = 0}) {
     final i = _slotOf(minute, stoppage, _start.length - 1);
     final w = within.clamp(0.0, 1.0);
-    return _dur(_start[i] + (_start[i + 1] - _start[i]) * w);
+    return _dur(_start[i] + _own[i] * w);
   }
 
   /// The inverse of [screenAt]: which minute the screen time falls in and how
@@ -381,8 +495,9 @@ class PitchPacer {
         hi = mid - 1;
       }
     }
-    final len = _start[lo + 1] - _start[lo];
-    final within = len <= 0 ? 0.0 : ((s - _start[lo]) / len).clamp(0.0, 1.0);
+    final len = _own[lo];
+    final w = len <= 0 ? 0.0 : ((s - _start[lo]) / len).clamp(0.0, 1.0);
+    final within = w > 1 - 1e-9 ? 1.0 : w;
     final (minute, stoppage) = _positionOf(lo);
     return (minute: minute, stoppage: stoppage, within: within);
   }
@@ -403,16 +518,21 @@ class PitchPacer {
   ///   straight before or after a card (in its minute, or the next);
   ///
   /// and no moment drops below one second. A penalty's foul is a key moment
-  /// too, card or not: it is staged before the kick. A goal adds 2.5 s, and one from open play 4 s more for its build-up. A set piece
-  /// that leads to a shot is one moment: its length plus 1.5 s, carried by the
-  /// set piece (the folded shot reports zero). Moments that are not staged
+  /// too, card or not: it is staged before the kick. Every open-play shot
+  /// is played at its speed's plain chance length ([chancePlainOf]),
+  /// whatever it ends in, at the quickest too (2026-12-19; the tiers above
+  /// for the rest). A goal adds 2.5 s (and a check, when there is one),
+  /// the woodwork 0.8 s. A set piece that leads to a shot is one moment:
+  /// its length plus 1.5 s, carried by the set piece (the folded shot
+  /// reports zero). Moments that are not staged
   /// (routine set pieces, corners, free kicks and long throws that lead to
   /// no shot, fouls without a card that give no penalty, offsides that end
   /// nothing) have no length.
+  ///
   /// The build-up [m] was given (seconds; 0 for anything but an open-play
-  /// goal, or a match with no time to spare): open play in the minute
-  /// before it, the ball its side's, which the quiet play around it evens
-  /// out.
+  /// chance, whatever it ends in, or a match with no time to spare): open
+  /// play in the minute before it, the ball its side's, which the quiet
+  /// play around it evens out.
   double buildUpOf(MatchMoment m) => _buildUps[m] ?? 0;
 
   /// The length a staged set piece [m] has when its shot is not a key one
@@ -437,7 +557,7 @@ class PitchPacer {
       m is ShotMoment &&
           m.origin == ShotOrigin.openPlay &&
           (_lengths[m] ?? _seconds(m, _speed, null)) > 0
-      ? chancePlainOf(_speed)
+      ? chancePlainFor(m, _speed)
       : 0;
 
   Duration momentLength(MatchMoment m) =>
@@ -544,7 +664,7 @@ class PitchPacer {
           // Every chance in open play the same up to its shot (see
           // [plainChanceSeconds]), at the quickest too: a minor one left
           // out there told the rest would go in.
-          return chancePlainOf(speed) +
+          return chancePlainFor(s, speed) +
               goal +
               (s.outcome == ShotOutcome.woodwork ? _woodworkAfter : 0);
         }

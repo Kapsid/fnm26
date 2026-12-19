@@ -168,6 +168,10 @@ class _Rebound {
   /// in: shorter, to fit it.
   static const double _plainRunTime = 1.4;
 
+  /// The least a chance timed to its plain length must have left when the
+  /// first shot is struck: the parry, the follow-up and its landing.
+  static const double _plainAfterFirst = 3.2;
+
   /// Where the first man picks it up at the cut ([_run] short of [from]).
   Offset2 get approach => !_runs
       ? from
@@ -222,6 +226,14 @@ class _Rebound {
         if (since < 0.35) return null;
         // Running it in (see [steer]).
         if (!_ranIn(t, now)) return null;
+        // A chance timed to its plain length has no goal's tail to run the
+        // follow-up into: with too little of it left for the parry and the
+        // follow-up to land, finished as usual (2026-12-19: a follow-up
+        // struck wide too late to land before the window closed).
+        if (p._plain && math.min(p.pEnd, p.c.hardEnd) - t < _plainAfterFirst) {
+          done = true;
+          return null;
+        }
         // A team-mate following up must be onside as it is struck.
         if (!own && since < 1.0 + _runIn && !p.clearlyOnside(now, scorer)) {
           return null;

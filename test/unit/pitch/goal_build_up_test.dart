@@ -29,38 +29,70 @@ double? _ballIn(PitchScript s, double from, double to) {
 /// a longer moment for the move), and its set-up man plays it in from a
 /// pass's length: about one goal in six now, a third before.
 void main() {
-  test('few goals come straight after a cut to the attack', () {
+  // 2026-12-19: every open-play chance is led into and played the same way
+  // whatever it ends in (owner: "it is obvious from certain actions when a
+  // goal is coming"): a goal is cut to as often as any chance is, no more
+  // and no less. Until then a goal alone had a build-up and a window twice
+  // the others' (under 22% of the goals straight after a phase cut,
+  // against four chances in five that came to nothing); now 48% of the
+  // open-play goals and 61% of the other open-play chances (slow, 200
+  // lab matches). The goals' share is held to the other chances' (a goal
+  // never cut to more often: the build-up skipped, the owner's complaint)
+  // and to under 55%.
+  test('goals come straight after a cut to the attack no more often than '
+      'other chances', () {
     var goals = 0;
     var skipped = 0;
+    var chances = 0;
+    var chancesSkipped = 0;
+    bool afterCut(PitchScript s, double t) {
+      double? last;
+      for (final c in s.cuts) {
+        if (c <= t && (last == null || c > last)) last = c;
+      }
+      return last != null &&
+          t - last <= 3.5 &&
+          s.cutKinds[last] == PitchCutKind.phase;
+    }
+
     for (var seed = 1; seed <= 200; seed++) {
       final m = labMatch(seed);
       final s = labScript(m, PitchSpeed.slow);
       for (final w in s.windows) {
-        for (final c in w.cues) {
-          if (c.kind != PitchCueKind.goal) continue;
-          goals++;
-          double? last;
-          for (final t in s.cuts) {
-            if (t <= c.t && (last == null || t > last)) last = t;
+        final shot = w.moments.whereType<ShotMoment>().firstOrNull;
+        if (shot == null || shot.origin != ShotOrigin.openPlay) continue;
+        if (shot.outcome.inNet) {
+          for (final c in w.cues) {
+            if (c.kind == PitchCueKind.goal) {
+              goals++;
+              if (afterCut(s, c.t)) skipped++;
+            }
           }
-          if (last != null &&
-              c.t - last <= 3.5 &&
-              s.cutKinds[last] == PitchCutKind.phase) {
-            skipped++;
-          }
+          continue;
         }
+        final st = w.cues
+            .where((c) => c.kind == PitchCueKind.shot)
+            .map((c) => c.t)
+            .firstOrNull;
+        if (st == null) continue;
+        chances++;
+        // As a goal's is read: up to its goal cue, about a second after
+        // the strike.
+        if (afterCut(s, st + 1.0)) chancesSkipped++;
       }
     }
-    expect(goals, greaterThan(400));
-    expect(
-      skipped / goals,
-      // 0.18 until 2026-12-06; since then a goal is drawn more often as a
-      // made chance (a rebound, a ball through, a one-two: "goals seem
-      // predictable"), which the picture opens with a cut to the move,
-      // ~20%.
-      lessThan(0.22),
-      reason: '$skipped of $goals goals came straight after a phase cut',
+    expect(goals, greaterThan(250));
+    expect(chances, greaterThan(1000));
+    final share = skipped / goals;
+    final others = chancesSkipped / chances;
+    // ignore: avoid_print
+    print(
+      'straight after a phase cut: $skipped of $goals goals '
+      '(${(share * 100).toStringAsFixed(1)}%), $chancesSkipped of $chances '
+      'other open-play chances (${(others * 100).toStringAsFixed(1)}%)',
     );
+    expect(share, lessThan(0.55));
+    expect(share, lessThan(others + 0.06));
   });
 
   /// The owner, 2026-12: "a player runs, the build-up gets skipped and I
@@ -75,10 +107,12 @@ void main() {
   /// Nor does anything tell of the goal before the ball is in:
   /// the score (the event's reveal), the stop for it and the goal cue the
   /// commentary, the flash and the celebration hang on.
-  test('a goal is never cut straight to its shot, nor shown before the '
-      'ball is in (100 lab matches)', () {
+  test('a goal is seldom cut straight to its shot, no more than any chance, '
+      'and never shown before the ball is in (100 lab matches)', () {
     var goals = 0;
     var afterCut = 0;
+    var others = 0;
+    var othersShort = 0;
     final cutShort = <String>[];
     final early = <String>[];
     for (var seed = 0; seed < 100; seed++) {
@@ -93,6 +127,27 @@ void main() {
       final s = pb.script;
       for (final w in s.windows) {
         final shot = w.moments.whereType<ShotMoment>().firstOrNull;
+        if (shot != null &&
+            !shot.outcome.inNet &&
+            shot.origin == ShotOrigin.openPlay) {
+          // The other open-play chances, read the same way.
+          final first = w.cues
+              .where((c) => c.kind == PitchCueKind.shot)
+              .map((c) => c.t)
+              .firstOrNull;
+          if (first == null) continue;
+          others++;
+          double? cut;
+          for (final t in s.cuts) {
+            if (t <= first + 1e-9 && (cut == null || t > cut)) cut = t;
+          }
+          if (cut != null &&
+              s.cutKinds[cut] == PitchCutKind.phase &&
+              first - cut < 1.0) {
+            othersShort++;
+          }
+          continue;
+        }
         if (shot == null || !shot.outcome.inNet) continue;
         final goal = w.cues
             .where((c) => c.kind == PitchCueKind.goal)
@@ -154,7 +209,27 @@ void main() {
       'cut, ${cutShort.length} cut short, ${early.length} shown early',
     );
     expect(goals, greaterThan(250), reason: 'the scan barely ran');
-    expect(cutShort, isEmpty, reason: cutShort.join('\n'));
+    // 2026-12-19: a goal's chance is played as every other chance is, at
+    // the same plain length (owner: "it is obvious from certain actions
+    // when a goal is coming"); until then only goals had a build-up and a
+    // window twice the others', and none was ever cut short. Now a short
+    // one (3.5 s at mid) cut to late is struck soon after the cut, as any
+    // chance of that length is: rare, and no more often for a goal.
+    // ignore: avoid_print
+    print(
+      'cut short: ${cutShort.length} of $goals goals, $othersShort of '
+      '$others other open-play chances',
+    );
+    expect(
+      cutShort.length / goals,
+      lessThan(0.03),
+      reason: cutShort.join('\n'),
+    );
+    expect(
+      cutShort.length / goals,
+      lessThan(othersShort / others + 0.015),
+      reason: cutShort.join('\n'),
+    );
     expect(early, isEmpty, reason: early.join('\n'));
   });
 }

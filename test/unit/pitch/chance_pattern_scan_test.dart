@@ -83,7 +83,12 @@ void main() {
     // Before (2026-12-06, 200 matches): a rebound 56 of 56 scored, a goal
     // drawn as a plain finish 48% of all goals, two goals running the
     // same way 67 of 242; a one-on-one with the keeper 29%, a take-on 5%.
-    expect(rate('takeOn'), inInclusiveRange(0.30, 0.55), reason: 'take-on');
+    // 2026-12-19: a chance's pattern is drawn from the same weights
+    // whatever it ends in (owner: "it is obvious from certain actions when
+    // a goal is coming"), so a take-on scores about as often as the
+    // chances it is drawn for: 21% (30-55% while a goal drew its own
+    // weights, more of them take-ons).
+    expect(rate('takeOn'), inInclusiveRange(0.12, 0.55), reason: 'take-on');
     // Through on the keeper: a big chance, scored about one time in three.
     expect(rate('through'), inInclusiveRange(0.20, 0.50), reason: '1v1');
     expect(rate('rebound'), inInclusiveRange(0.20, 0.45), reason: 'rebound');

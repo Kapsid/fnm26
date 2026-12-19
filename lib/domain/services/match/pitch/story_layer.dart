@@ -1822,10 +1822,10 @@ class _Builder {
         if (len > 0) {
           // The minute's moments fill it to its end, give or take the
           // microsecond each length is rounded to: never a hair into the
-          // next minute's first moment.
-          final to = cur + len > end && cur + len - end < 1e-5
-              ? end
-              : cur + len;
+          // next minute's first moment, nor a hair short of its end (a
+          // window ending a microsecond before the half-time reset was
+          // judged in the second half, 2026-12-19).
+          final to = (cur + len - end).abs() < 1e-5 ? end : cur + len;
           last = StagedWindow(start: cur, end: to, moments: [m]);
           windows.add(last);
           cur = to;
@@ -4253,7 +4253,7 @@ class _Builder {
     final len =
         _secs(pacer.screenAt(m.minute, m.stoppage, within: 1)) -
         _secs(pacer.screenAt(m.minute, m.stoppage));
-    return math.max(len, PitchPacer.minQuietSeconds);
+    return math.max(len, pacer.passPaceSeconds);
   }
 
   int _slotIndex(int minute, int stoppage) {
