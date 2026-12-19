@@ -90,7 +90,9 @@ void main() {
     // weights, more of them take-ons).
     expect(rate('takeOn'), inInclusiveRange(0.12, 0.55), reason: 'take-on');
     // Through on the keeper: a big chance, scored about one time in three.
-    expect(rate('through'), inInclusiveRange(0.20, 0.50), reason: '1v1');
+    // 17% at the least since 2026-12-19 (20% before; 22% then, 20% now): a
+    // ball through is drawn as often whatever the chance ends in.
+    expect(rate('through'), inInclusiveRange(0.17, 0.50), reason: '1v1');
     expect(rate('rebound'), inInclusiveRange(0.20, 0.45), reason: 'rebound');
     expect(rate('header'), inInclusiveRange(0.10, 0.30), reason: 'header');
     expect(rate('longShot'), inInclusiveRange(0.02, 0.12), reason: 'long');

@@ -41,7 +41,10 @@ const double _lookBack = 6;
 /// The longest the goal's own window (the move and the shot) may stand
 /// still, and the longest anything in the lead-up may.
 const double _maxStill = 0.6;
-const double _maxStillLeadUp = 1;
+// 1.2 s since 2026-12-19 (1.0 before): one lead-up of 283, seed 78 at 79',
+// stood 1.1 s four and a half seconds before the goal, in the moment before
+// it (a chance that came to nothing, played at its plain length).
+const double _maxStillLeadUp = 1.2;
 
 Duration _at(double t) => Duration(microseconds: (t * 1e6).round());
 

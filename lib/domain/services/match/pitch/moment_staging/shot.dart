@@ -1657,26 +1657,36 @@ class _OpenShotPlan extends _Plan {
         !m.header &&
         _unit(c.seed, 211) < _setUpShare) {
       // A chance that comes to nothing is set up by a team-mate as often
-      // as a goal is: a move of passes into it never promises a goal.
-      final sp = e.players[m.shooterId];
-      final mates = available(
-        e,
-        side,
-        except: {m.shooterId},
-      ).where((id) => !e.keepers.contains(id));
-      // One of the men around him, not always the nearest (a goal's
-      // maker is whoever the record names).
-      final from = sp ?? zone;
-      final near = mates.toList()
-        ..sort(
-          (p, q) => e.players[p]!
-              .distanceTo(from)
-              .compareTo(e.players[q]!.distanceTo(from)),
-        );
-      if (near.isNotEmpty) {
-        final k = math.min(near.length, 5);
-        assister = near[(_unit(c.seed, 213) * k).floor() % k];
+      // as a goal is, and by the man a goal's would be: drawn as the
+      // engine draws a goal's assist (a midfielder or a forward mostly, a
+      // defender now and then, the keeper seldom), wherever he stands
+      // (2026-12-19: drawn from the men round the shooter, the set-up
+      // was quicker than a goal's, its shot struck 0.3 s sooner).
+      final mates = available(e, side, except: {m.shooterId}).toList();
+      final cats = <int, PositionCategory>{
+        for (final t in [c.lineups.home, c.lineups.away])
+          for (final x in t.xi) x.playerId: x.slot.category,
+      };
+      double weight(int id) => switch (e.keepers.contains(id)
+          ? PositionCategory.goalkeeper
+          : cats[id]) {
+        PositionCategory.midfielder => 10,
+        PositionCategory.forward => 8,
+        PositionCategory.defender => 3,
+        PositionCategory.goalkeeper => 0.2,
+        null => 6,
+      };
+      final total = mates.fold(0.0, (a, id) => a + weight(id));
+      var roll = _unit(c.seed, 213) * total;
+      for (final id in mates) {
+        roll -= weight(id);
+        if (roll <= 0) {
+          assister = id;
+          break;
+        }
       }
+      if (assister == null && mates.isNotEmpty) assister = mates.last;
+      keeperAssist = assister != null && e.keepers.contains(assister);
     }
     earliest = start + (0.3 * pLen).clamp(0.15, 1.4);
     _setDeadline();
@@ -1702,7 +1712,7 @@ class _OpenShotPlan extends _Plan {
 
   /// The share of open-play goals the record gives an assist: a chance
   /// that comes to nothing is set up by a team-mate as often.
-  static const double _setUpShare = 0.85;
+  static const double _setUpShare = 0.7;
 
   /// The time a plain chance keeps after the ball arrives, whatever its
   /// end: the outcome's own tail runs on into the time the window adds.
@@ -1923,7 +1933,12 @@ class _OpenShotPlan extends _Plan {
         math.max(0.0, hp.distanceTo(zone) - reach) / 6.5 * 0.6;
     if (assister != null) need += 0.7;
     need += zone.distanceTo(goal) / 24 + (_plain ? _plainTail : shot.tail);
-    if (m.outcome == ShotOutcome.blocked) {
+    // (A chance timed to its plain length: whether it is cut to is read off
+    // where the men and the ball are and the time it has, never off how it
+    // ends; the man who blocks it waits goal-side of the spot, see
+    // [steer]. 2026-12-19: blocked chances were cut to 0.75 of the time,
+    // goals 0.45.)
+    if (m.outcome == ShotOutcome.blocked && !_plain) {
       // Somebody has to get across to block it.
       final lane = zone + (goal - zone).unit * 2.0;
       final defs = available(now, opp).where((o) => !now.keepers.contains(o));
@@ -2001,11 +2016,6 @@ class _OpenShotPlan extends _Plan {
   /// seen: the goal three seconds and more after the cut, never struck
   /// as the picture comes back.
   static const double _goalCutLead = 3.0;
-
-  /// How long after [earliest] a shot about to be blocked is struck into
-  /// the man in its path at the latest, the run not done: not held there
-  /// creeping into a crowd of them (2026-12-19).
-  static const double _blockedBeat = 0.8;
 
   /// The least time a chance timed to its plain length must have left to
   /// its plain end for a cut to it to start a run in (see [_phaseCut]).
@@ -2349,8 +2359,7 @@ class _OpenShotPlan extends _Plan {
         // struck when any other would be (2026-12-19: struck the moment
         // a man stood in its way, a second or two before the rest, it
         // told it would be blocked).
-        if (_blockerInPath(now) &&
-            (!_plain || due || t >= earliest + _blockedBeat)) {
+        if (_blockerInPath(now) && (!_plain || due)) {
           return shot.strike(t, now, by: by);
         }
         // Out of time, the man closing him down at his side rather than
@@ -3315,8 +3324,8 @@ class _OpenShotPlan extends _Plan {
         depthOf(q) < _goalLine - 16.5 &&
         q.distanceTo(now.ball) < _thirdManOff) {
       final away = (q - now.ball).unit;
-      // (Backing off facing the ball: no quicker than a man can that way.)
-      return (target: now.ball + away * (_thirdManOff + 0.5), maxSpeed: 2.8);
+      // (Off it as quick as the man on the ball comes on.)
+      return (target: now.ball + away * (_thirdManOff + 1.5), maxSpeed: 5.5);
     }
     return react(id, now);
   }

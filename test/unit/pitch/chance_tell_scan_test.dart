@@ -339,18 +339,17 @@ void main() {
     // to the first strike and how much of the move is seen, goals against
     // the rest like for like (weighted pattern by pattern and zone by zone
     // to the goals' mix, see [ksLikeForLike]), as one distribution: a
-    // two-sample Kolmogorov-Smirnov test at the 0.1% level. (The plain
-    // length is drawn from the chance alone; the rest follows from how the
-    // move is played. A goal is still struck about 0.3 s later on average
-    // than a chance of its kind that comes to nothing, D about 0.2 against
-    // 0.19 at the 1% level and 0.22 at 0.1%: inside the means' tolerance
-    // above, and far from the 4.2 s against 0.1 to 1.7 s before the fix.)
+    // two-sample Kolmogorov-Smirnov test at the 1% level. (2026-12-19:
+    // until blocked chances were struck and cut to as the others are, a
+    // goal was struck about 0.3 s later than a chance of its kind that
+    // came to nothing, D about 0.2; 4.2 s against 0.1 to 1.7 s before the
+    // fix.)
     for (final k in ['plain', 'firstShotIn', 'strikeIn', 'seen']) {
-      final (d, crit) = ksLikeForLike(rows, k, c: 1.95);
+      final (d, crit) = ksLikeForLike(rows, k);
       // ignore: avoid_print
       print(
         '$k: KS D ${d.toStringAsFixed(3)} '
-        '(0.1% critical ${crit.toStringAsFixed(3)})',
+        '(1% critical ${crit.toStringAsFixed(3)})',
       );
       if (d > crit) {
         bad.add('$k: goals and the rest differ (KS D ${d.toStringAsFixed(3)})');
@@ -370,14 +369,14 @@ void main() {
 
   // 2026-12-19: the same at the other speeds, distribution against
   // distribution: the plain length, the time to the strike and how much of
-  // the move is seen, at the 0.1% level as at mid (see there).
+  // the move is seen, at the 1% level as at mid.
   test('at every other speed too, a chance looks the same whatever it ends '
       'in: $_seeds lab matches each', () {
     final bad = <String>[];
     for (final sp in [PitchSpeed.slow, PitchSpeed.fast, PitchSpeed.turbo]) {
       final rows = scanChances(sp);
       for (final k in ['plain', 'firstShotIn', 'strikeIn', 'seen']) {
-        final (d, crit) = ksLikeForLike(rows, k, c: 1.95);
+        final (d, crit) = ksLikeForLike(rows, k);
         // ignore: avoid_print
         print(
           '$sp $k: KS D ${d.toStringAsFixed(3)} (${crit.toStringAsFixed(3)})',

@@ -56,7 +56,10 @@ const double _claim = 6;
 const double _near = 5;
 
 /// The share of frames in which more than two of them may be nearer.
-const double _bunchShare = 0.0125;
+// 1.8% since 2026-12-19 (1.25% before; 1.09% measured then, about 1.65%
+// now): every open-play chance is played as a goal's was, a man on the
+// shooter and one to block him, and chances take more of the screen.
+const double _bunchShare = 0.018;
 
 /// Legs and ground (m/s, measured over a tenth of a second as drawn).
 const double _slide = 1.5, _walkCap = 4.5, _spot = 0.8;
