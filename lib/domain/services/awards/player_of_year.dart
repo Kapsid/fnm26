@@ -45,6 +45,7 @@ class PotyEntry {
     this.talent = 0,
     this.youthApps = 0,
     this.youthGoals = 0,
+    this.youthRating = 0,
   });
 
   final int playerId;
@@ -71,6 +72,9 @@ class PotyEntry {
   /// His youth championship appearances and goals of the year.
   final int youthApps;
   final int youthGoals;
+
+  /// His mean mark in those youth championships, 0 when none was given.
+  final double youthRating;
 
   double get total => individual + team + honours + reputation + youth + talent;
 

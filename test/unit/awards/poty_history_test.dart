@@ -66,6 +66,7 @@ PotyPlace _place(int rank, int player, int nation, {int age = 24}) => (
   score: 30,
   youthApps: 0,
   youthGoals: 0,
+  youthRating: 0,
 );
 
 void main() {

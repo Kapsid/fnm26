@@ -55,6 +55,7 @@ PotyPlace _place(
     score: 80.0 - rank,
     youthApps: 0,
     youthGoals: 0,
+    youthRating: 0,
   );
 }
 
@@ -233,6 +234,57 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text(l.potyYoungTop3Heading), findsOneWidget);
+  });
+
+  testWidgets('a capless boy shows his youth mark, never a 0.00', (
+    tester,
+  ) async {
+    // Two boys who only played youth championships (0 caps): one rated
+    // there, one with no mark at all.
+    PotyPlace boy(int rank, double youthRating) {
+      final p = _place(rank, age: 18, nationId: 50, id: 300 + rank);
+      return (
+        rank: p.rank,
+        playerId: p.playerId,
+        nationId: p.nationId,
+        own: p.own,
+        name: 'Youth Boy$rank',
+        nationCode: p.nationCode,
+        nationName: p.nationName,
+        age: p.age,
+        overall: p.overall,
+        position: p.position,
+        apps: 0,
+        goals: 0,
+        assists: 0,
+        cleanSheets: 0,
+        meanRating: 0,
+        motms: 0,
+        score: p.score,
+        youthApps: 14,
+        youthGoals: 4,
+        youthRating: youthRating,
+      );
+    }
+
+    final vote = (best: _vote().best, young: [boy(1, 7.35), boy(2, 0)]);
+    final l = await _pump(tester, watch: false, vote: vote);
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('poty.place.302')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(l.potyRatingValue('7.35')), findsOneWidget);
+    expect(find.text(l.potyRatingValue('0.00')), findsNothing);
+    // The unrated boy's card has no chip at all.
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('poty.place.302')),
+        matching: find.byKey(const Key('poty.rating')),
+      ),
+      findsNothing,
+    );
   });
 
   testWidgets("the manager's own man is picked out", (tester) async {

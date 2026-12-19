@@ -126,7 +126,22 @@ typedef PotyPlace = ({
   /// year (0 on the main ballot, and in a vote filed before 1.2.1).
   int youthApps,
   int youthGoals,
+
+  /// The young award's: his mean mark in those youth championships (0 when
+  /// none was given, on the main ballot and in a vote filed before it was
+  /// stored). What a boy without a cap shows in place of a senior mark.
+  double youthRating,
 });
+
+/// The mark a place shows: his senior mean when he played a rated senior
+/// match, else his youth championships' mean (a boy of the young award with
+/// no cap yet), else null, and the screens leave the mark out. Never a 0.00,
+/// which read as the worst year in the world for a boy who never had one.
+double? shownRating(PotyPlace p) {
+  if (p.apps > 0 && p.meanRating > 0) return p.meanRating;
+  if (p.youthApps > 0 && p.youthRating > 0) return p.youthRating;
+  return null;
+}
 
 /// A year's whole vote: the top five, and the young award's top three.
 typedef PotyVote = ({List<PotyPlace> best, List<PotyPlace> young});
@@ -196,8 +211,11 @@ List<String> _placeFields(PotyPlace r) => [
 /// last), which a build before 1.2.1 skips.
 String encodePotyVote(PotyVote vote, {GalaResults gala = noGala}) => [
   _potyTagV2,
+  // The vote's places carry the youth mark last (a build before it reads
+  // the fields before it and stops).
   for (final (tag, places) in [('best', vote.best), ('young', vote.young)])
-    for (final r in places) [tag, ..._placeFields(r)].join('|'),
+    for (final r in places)
+      [tag, ..._placeFields(r), r.youthRating.toStringAsFixed(2)].join('|'),
   for (final (tag, places) in [
     ('cont', gala.continents),
     ('xi', gala.team),
@@ -207,7 +225,9 @@ String encodePotyVote(PotyVote vote, {GalaResults gala = noGala}) => [
   if (gala.success != PotySuccess.none) 'why|${gala.success.name}',
 ].join('\n');
 
-PotyPlace _parsePlace(List<String> f) => (
+/// [youthRating] says whether the line carries the youth mark (field 20):
+/// the vote's places do, the gala's do not (their field 20 is the slot).
+PotyPlace _parsePlace(List<String> f, {bool youthRating = false}) => (
   rank: int.tryParse(f[1]) ?? 0,
   playerId: int.tryParse(f[2]) ?? 0,
   nationId: int.tryParse(f[3]) ?? 0,
@@ -229,6 +249,7 @@ PotyPlace _parsePlace(List<String> f) => (
   score: double.tryParse(f[17]) ?? 0,
   youthApps: f.length > 18 ? int.tryParse(f[18]) ?? 0 : 0,
   youthGoals: f.length > 19 ? int.tryParse(f[19]) ?? 0 : 0,
+  youthRating: youthRating && f.length > 20 ? double.tryParse(f[20]) ?? 0 : 0,
 );
 
 /// The year-end gala's categories of a body written by [encodePotyVote]
@@ -280,7 +301,7 @@ PotyVote? decodePotyVote(String body) {
     final f = line.split('|');
     if (f.length < 18) continue;
     if (f[0] != 'best' && f[0] != 'young') continue;
-    (f[0] == 'young' ? young : best).add(_parsePlace(f));
+    (f[0] == 'young' ? young : best).add(_parsePlace(f, youthRating: true));
   }
   // A vote filed before 1.1.0's fix could fill a short ballot with a man who
   // had not played all year (0 caps, 0 goals, a 0.00 mark). He is dropped
@@ -310,6 +331,7 @@ PotyVote? decodePotyVote(String body) {
           score: p.score,
           youthApps: p.youthApps,
           youthGoals: p.youthGoals,
+          youthRating: p.youthRating,
         ),
     ];
   }
@@ -342,7 +364,9 @@ List<PotyRow> potyWinnerRows(
         apps: places.first.apps,
         goals: places.first.goals,
         assists: places.first.assists,
-        meanRating: places.first.meanRating,
+        // 0 when he has no mark to show (see [shownRating]): the card
+        // leaves it out.
+        meanRating: shownRating(places.first) ?? 0,
         motms: places.first.motms,
       ),
 ];
@@ -470,11 +494,14 @@ class _WinnerCard extends StatelessWidget {
               _Stat(l.msgTallyCaps(row.apps)),
               _Stat(l.msgTallyGoals(row.goals)),
               if (row.assists > 0) _Stat(l.potyTallyAssists(row.assists)),
-              _Stat(
-                l.potyRatingValue(row.meanRating.toStringAsFixed(2)),
-                color: AppColors.ratingColor(row.meanRating),
-                strong: true,
-              ),
+              // No mark at all (a year with no rated match): left out,
+              // never a 0.00.
+              if (row.meanRating > 0)
+                _Stat(
+                  l.potyRatingValue(row.meanRating.toStringAsFixed(2)),
+                  color: AppColors.ratingColor(row.meanRating),
+                  strong: true,
+                ),
               if (row.motms > 0) _Stat(l.statsMotmShort(row.motms)),
             ],
           ),

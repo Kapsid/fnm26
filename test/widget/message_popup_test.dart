@@ -7,6 +7,7 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/achievements/achievements.dart';
+import 'package:fnm/features/awards/award_providers.dart';
 import 'package:fnm/features/achievements/achievement_providers.dart';
 import 'package:fnm/features/messages/message_popup.dart';
 import 'package:fnm/features/messages/message_providers.dart';
@@ -96,6 +97,37 @@ void main() {
     expect(find.text('World ranking · #7'), findsOneWidget);
     expect(find.text('Body of World ranking · #7'), findsOneWidget);
     expect(find.text('Done'), findsOneWidget);
+  });
+
+  testWidgets('no award message pops while its gala waits in the hub', (
+    tester,
+  ) async {
+    // Two years filed by a catch-up: both ceremonies due, neither seen yet
+    // (the older is marked seen only when the catch-up ends). Neither
+    // year's results may pop before the gala is tapped in the hub; the
+    // popup used to hold back only the oldest waiting year.
+    await container
+        .read(careerRepositoryProvider)
+        .updateInGameDate(careerId, DateTime(2028, 1, 15));
+    for (final year in [2026, 2027]) {
+      await comp.markDrawWatched(careerId, 0, potyDueKind(year));
+      await comp.addMessage(
+        careerId: careerId,
+        dedupKey: 'poty:$year',
+        category: 'award',
+        title: 'Awards $year',
+        body: 'Results $year',
+        year: year,
+      );
+    }
+    await addMessage('a', 'World ranking · #7');
+    await pumpAndPop(tester);
+    expect(find.text('World ranking · #7'), findsOneWidget);
+    expect(find.text('Awards 2026'), findsNothing);
+    expect(find.text('Awards 2027'), findsNothing);
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    expect(await comp.unreadMessageCount(careerId), 2);
   });
 
   testWidgets('a run steps through with Next, then marks them read', (
