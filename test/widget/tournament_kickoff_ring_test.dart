@@ -140,15 +140,15 @@ void _expectLaidOut(WidgetTester tester, KickoffData data, Size size) {
 }
 
 void main() {
-  test('hosts open the ring, then the world ranking clockwise', () {
-    final rank = {1: 30, 2: 2, 3: 9, 4: 1, 5: 9};
+  test('hosts open the ring, then the rest alphabetically clockwise', () {
+    final code = {1: 'usa', 2: 'ger', 3: 'arg', 4: 'BRA', 5: 'mex'};
     expect(
       kickoffRingOrder(
         participants: [1, 2, 3, 4, 5],
         hosts: [5, 1, 99],
-        rank: (id) => rank[id]!,
+        code: (id) => code[id]!,
       ),
-      [5, 1, 4, 2, 3],
+      [5, 1, 3, 4, 2],
     );
   });
 
@@ -400,22 +400,11 @@ void main() {
     expect(after.teams.take(hosts.length).every((t) => t.host), isTrue);
     expect(after.teams.where((t) => t.player).length, 1);
     expect({for (final t in after.teams) t.code}.length, 32);
-    // Past the hosts, strongest first by the live world ranking.
-    late Map<int, int> position;
-    await tester.runAsync(() async {
-      final sub = save.container.listen(
-        worldRankingProvider(save.careerId).future,
-        (_, _) {},
-      );
-      position = (await sub.read())!.position;
-      sub.close();
-    });
+    // Past the hosts, alphabetically by the code under each flag.
     final rest = [
-      for (final t in after.teams.skip(hosts.length)) position[byCode[t.code]]!,
+      for (final t in after.teams.skip(hosts.length)) t.code.toUpperCase(),
     ];
-    for (var i = 1; i < rest.length; i++) {
-      expect(rest[i], greaterThan(rest[i - 1]));
-    }
+    expect(rest, [...rest]..sort());
 
     await pumpRoute(
       tester,

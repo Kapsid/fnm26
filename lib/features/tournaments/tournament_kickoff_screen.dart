@@ -41,7 +41,7 @@ typedef KickoffTeam = ({String code, bool host, bool player});
 /// host nation(s) and the flags of its whole field — regardless of whether
 /// the manager is in the finals.
 ///
-/// [teams] is in ring order (hosts first, then by live world ranking).
+/// [teams] is in ring order (hosts first, then alphabetically by code).
 /// [fieldSize] is how many sides play the finals: 0 when the field is not
 /// known (no groups or knockout ties saved yet), when [teams] holds the hosts
 /// alone.
@@ -56,12 +56,12 @@ typedef KickoffData = ({
 });
 
 /// The ring's order for a finals field: the hosts first (in [hosts]' order,
-/// those that play in it), then every other side by [rank] (1 = the world's
-/// best), ties by id so the order never wobbles.
+/// those that play in it), then every other side alphabetically by the code
+/// shown under its flag, ties by id so the order never wobbles.
 List<int> kickoffRingOrder({
   required Iterable<int> participants,
   required List<int> hosts,
-  required int Function(int nationId) rank,
+  required String Function(int nationId) code,
 }) {
   final field = participants.toSet();
   final first = [
@@ -73,7 +73,7 @@ List<int> kickoffRingOrder({
         for (final id in field)
           if (!first.contains(id)) id,
       ]..sort((a, b) {
-        final c = rank(a).compareTo(rank(b));
+        final c = code(a).toUpperCase().compareTo(code(b).toUpperCase());
         return c != 0 ? c : a.compareTo(b);
       });
   return [...first, ...rest];
@@ -165,8 +165,8 @@ tournamentKickoffProvider = FutureProvider.autoDispose
         );
       }
 
-      // The ring: the field in the world ranking of today, the order the
-      // ranking screen prints, not the one frozen at the cycle's start.
+      // The field's nations with today's ranking (the ring itself runs
+      // alphabetically past the hosts).
       final ranking = await ref.watch(
         worldRankingProvider(arg.careerId).future,
       );
@@ -186,7 +186,7 @@ tournamentKickoffProvider = FutureProvider.autoDispose
           : kickoffRingOrder(
               participants: field,
               hosts: hosts,
-              rank: (id) => byId[id]!.ranking,
+              code: (id) => byId[id]!.code,
             );
       return (
         title: title,
@@ -338,7 +338,7 @@ class KickoffRingGeometry {
 /// kicks off, for the World Cup and every continental championship alike:
 /// the trophy rises at the centre, then the flag of every side in the finals
 /// takes its place on a ring around it, the hosts at twelve o'clock and the
-/// rest clockwise by world ranking, the manager's own nation ringed in
+/// rest clockwise alphabetically, the manager's own nation ringed in
 /// silver. A tap anywhere skips to the end. "Let the finals begin" marks it
 /// watched (so it fires once) and opens the tournament.
 class TournamentKickoffScreen extends ConsumerWidget {
@@ -666,11 +666,15 @@ class _KickoffStageState extends State<_KickoffStage>
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: AppColors.surface,
+              // The hosts stand out in full-contrast ink, the manager's
+              // own nation in silver (silver wins when he hosts).
               border: Border.all(
                 color: team.player
                     ? AppColors.ySilver
+                    : team.host
+                    ? AppColors.onSurface
                     : AppColors.outlineVariant,
-                width: team.player ? 2 : 1,
+                width: team.player || team.host ? 2 : 1,
               ),
             ),
             child: ClipOval(child: CountryFlag(team.code)),
@@ -695,6 +699,7 @@ class _KickoffStageState extends State<_KickoffStage>
                 fontSize: g.codeSize,
                 height: 1.3,
                 letterSpacing: 0.5,
+                fontWeight: team.host ? FontWeight.w700 : null,
                 color: team.player
                     ? AppColors.ySilver
                     : team.host
