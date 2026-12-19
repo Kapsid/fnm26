@@ -23101,6 +23101,15 @@ class AppLocalizationsTr extends AppLocalizations {
       'Gözlemcinin bulduğu, milli takım değiştirebilecek oyuncular. Birine teklif yap, izlemeye devam et ya da bırak. İzlenen oyuncu listede kalır ama ülkesi için oynarsa gider.';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'Bu rapordaki gözlemci gücü: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'Bir rapor, hazırlandığı andaki gözlemci gücünü korur. Daha yüksek bütçe veya daha yüksek bina seviyesi bir sonraki rapordan itibaren sayılır; bina, döngü başladığında sahip olduğu seviyeyle sayılır.';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'Rapor: $year. yıl';
   }

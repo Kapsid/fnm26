@@ -5859,6 +5859,8 @@
   "natzScoutHubSub": "Il tuo osservatore per le naturalizzazioni ha nomi da contattare",
   "natzScoutTitle": "Osservatore naturalizzazioni",
   "natzScoutIntro": "Giocatori trovati dal tuo osservatore che potrebbero cambiare nazionale. Contattane uno, continua a seguirlo o lascialo andare. Un giocatore seguito resta in lista, ma se gioca per il suo paese sparisce.",
+  "natzScoutReportStrength": "Forza dell'osservatore per questo rapporto: {pct}",
+  "natzScoutStrengthTiming": "Un rapporto mantiene la forza dell'osservatore con cui è stato redatto. Più budget o un edificio di livello superiore conta dal rapporto successivo, e l'edificio conta al livello che aveva all'inizio del ciclo.",
   "natzScoutReportLabel": "Rapporto: anno {year}",
   "natzScoutScouted": "Segnalati",
   "natzScoutWatchList": "Osservati",

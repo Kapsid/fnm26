@@ -5859,6 +5859,8 @@
   "natzScoutHubSub": "Skaut pre naturalizácie má hráčov na oslovenie",
   "natzScoutTitle": "Skaut pre naturalizácie",
   "natzScoutIntro": "Hráči, ktorých skaut našiel a ktorí by mohli zmeniť reprezentáciu. Oslovte ich, sledujte ďalej alebo ich nechajte tak. Sledovaný hráč na zozname zostane, ale keď nastúpi za svoju krajinu, je preč.",
+  "natzScoutReportStrength": "Sila skauta pre túto správu: {pct}",
+  "natzScoutStrengthTiming": "Správa si ponecháva silu skauta, s ktorou vznikla. Vyšší rozpočet alebo vyššia úroveň budovy sa prejaví až v ďalšej správe a budova sa počíta s úrovňou, ktorú mala na začiatku cyklu.",
   "natzScoutReportLabel": "Správa: rok {year}",
   "natzScoutScouted": "Nájdení",
   "natzScoutWatchList": "Sledovaní",

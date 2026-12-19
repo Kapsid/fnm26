@@ -23171,6 +23171,15 @@ class AppLocalizationsFa extends AppLocalizations {
       'بازیکنانی که استعدادیاب پیدا کرده و می‌توانند تیم ملی خود را تغییر دهند. با یکی مذاکره کنید، او را زیر نظر داشته باشید یا رهایش کنید. بازیکن زیر نظر در فهرست می‌ماند، اما اگر برای کشورش بازی کند، از فهرست خارج می‌شود.';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'قدرت استعدادیاب در این گزارش: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'هر گزارش قدرت استعدادیابی را که با آن تهیه شده نگه می‌دارد. بودجهٔ بیشتر یا سطح بالاتر ساختمان از گزارش بعدی حساب می‌شود و ساختمان با سطحی که در آغاز دوره داشت حساب می‌شود.';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'گزارش: سال $year';
   }

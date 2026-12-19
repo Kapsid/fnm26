@@ -5859,6 +5859,8 @@
   "natzScoutHubSub": "Din naturaliseringsscout har namn att kontakta",
   "natzScoutTitle": "Naturaliseringsscout",
   "natzScoutIntro": "Spelare din scout har hittat som kan byta landslag. Kontakta en, fortsätt bevaka honom eller låt honom gå. En bevakad spelare stannar på listan, men spelar han för sitt land är han borta.",
+  "natzScoutReportStrength": "Scoutens styrka i den här rapporten: {pct}",
+  "natzScoutStrengthTiming": "En rapport behåller den scoutstyrka den togs fram med. Större budget eller högre byggnadsnivå räknas från nästa rapport, och byggnaden räknas med den nivå den hade när cykeln började.",
   "natzScoutReportLabel": "Rapport: år {year}",
   "natzScoutScouted": "Hittade",
   "natzScoutWatchList": "Bevakas",

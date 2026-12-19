@@ -23319,6 +23319,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'Jugadores que tu ojeador ha encontrado y que podrían cambiar de selección. Tantea a uno, sigue observándolo o déjalo ir. Un jugador observado sigue en la lista, pero si juega con su país, desaparece.';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'Fuerza del ojeador en este informe: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'Un informe conserva la fuerza del ojeador con la que se elaboró. Más presupuesto o un edificio de nivel más alto cuenta desde el siguiente informe, y el edificio cuenta con el nivel que tenía al empezar el ciclo.';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'Informe: año $year';
   }

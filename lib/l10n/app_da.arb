@@ -5859,6 +5859,8 @@
   "natzScoutHubSub": "Din naturaliseringsspejder har navne at kontakte",
   "natzScoutTitle": "Naturaliseringsspejder",
   "natzScoutIntro": "Spillere din spejder har fundet, som kan skifte landshold. Kontakt en, bliv ved med at følge ham, eller lad ham gå. En fulgt spiller bliver på listen, men spiller han for sit land, er han væk.",
+  "natzScoutReportStrength": "Spejderens styrke i denne rapport: {pct}",
+  "natzScoutStrengthTiming": "En rapport beholder den spejderstyrke, den blev lavet med. Et større budget eller et højere bygningsniveau tæller fra næste rapport, og bygningen tæller med det niveau, den havde, da cyklussen begyndte.",
   "natzScoutReportLabel": "Rapport: år {year}",
   "natzScoutScouted": "Fundet",
   "natzScoutWatchList": "Følges",

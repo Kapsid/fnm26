@@ -78,6 +78,13 @@ void main() {
       );
       expect(tester.takeException(), isNull);
       expect(find.text(enL.natzScoutScouted.toUpperCase()), findsOneWidget);
+      // The strength the open report was drawn at, and when a stronger
+      // office shows (2026-12-19).
+      expect(
+        find.byKey(NaturalizationScoutScreen.strengthKey),
+        findsOneWidget,
+      );
+      expect(find.byKey(NaturalizationScoutScreen.timingKey), findsOneWidget);
 
       final watch = find.byKey(NaturalizationScoutScreen.watchKey(names[0].id));
       await tester.ensureVisible(watch);

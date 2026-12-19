@@ -5859,6 +5859,8 @@
   "natzScoutHubSub": "A honosítási megfigyelődnek vannak jelöltjei",
   "natzScoutTitle": "Honosítási megfigyelő",
   "natzScoutIntro": "Játékosok, akiket a megfigyelőd talált, és válogatottat válthatnak. Keresd meg őket, figyeld tovább vagy engedd el. A figyelt játékos a listán marad, de ha pályára lép hazájáért, eltűnik.",
+  "natzScoutReportStrength": "A megfigyelő ereje ebben a jelentésben: {pct}",
+  "natzScoutStrengthTiming": "A jelentés megtartja azt a megfigyelői erőt, amellyel készült. A nagyobb költségvetés vagy a magasabb épületszint a következő jelentéstől számít, az épület pedig a ciklus elején elért szintjével számít.",
   "natzScoutReportLabel": "Jelentés: {year}. év",
   "natzScoutScouted": "Talált",
   "natzScoutWatchList": "Figyelt",

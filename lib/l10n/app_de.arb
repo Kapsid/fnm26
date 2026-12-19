@@ -5859,6 +5859,8 @@
   "natzScoutHubSub": "Dein Einbürgerungsscout hat Spieler zum Ansprechen",
   "natzScoutTitle": "Einbürgerungsscout",
   "natzScoutIntro": "Spieler, die dein Scout gefunden hat und die den Verband wechseln könnten. Sprich einen an, beobachte ihn weiter oder lass ihn ziehen. Ein beobachteter Spieler bleibt auf der Liste, aber spielt er für sein Land, ist er weg.",
+  "natzScoutReportStrength": "Scoutstärke für diesen Bericht: {pct}",
+  "natzScoutStrengthTiming": "Ein Bericht behält die Scoutstärke, mit der er erstellt wurde. Mehr Budget oder eine höhere Gebäudestufe zählt ab dem nächsten Bericht, und das Gebäude zählt mit der Stufe, die es zu Beginn des Zyklus hatte.",
   "natzScoutReportLabel": "Bericht: Jahr {year}",
   "natzScoutScouted": "Gesichtet",
   "natzScoutWatchList": "Beobachtungsliste",

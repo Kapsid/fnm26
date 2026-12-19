@@ -5859,6 +5859,8 @@
   "natzScoutHubSub": "Peninjau bakat naturalisasi anda ada nama untuk didekati",
   "natzScoutTitle": "Peninjau bakat naturalisasi",
   "natzScoutIntro": "Pemain yang ditemui peninjau bakat dan boleh menukar pasukan kebangsaan. Dekati seorang, terus perhati atau lepaskan. Pemain yang diperhati kekal dalam senarai, tetapi jika dia bermain untuk negaranya, dia hilang.",
+  "natzScoutReportStrength": "Kekuatan peninjau bakat untuk laporan ini: {pct}",
+  "natzScoutStrengthTiming": "Laporan mengekalkan kekuatan peninjau bakat semasa ia dibuat. Bajet lebih besar atau tahap bangunan lebih tinggi dikira mulai laporan seterusnya, dan bangunan dikira pada tahap yang dimilikinya ketika kitaran bermula.",
   "natzScoutReportLabel": "Laporan: tahun {year}",
   "natzScoutScouted": "Ditemui",
   "natzScoutWatchList": "Diperhati",

@@ -23529,6 +23529,15 @@ class AppLocalizationsAr extends AppLocalizations {
       'لاعبون وجدهم الكشاف ويمكنهم تغيير منتخبهم. تواصل مع أحدهم، أو واصل متابعته، أو اتركه. يبقى اللاعب المتابَع في القائمة، لكن إن لعب لبلده يختفي منها.';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'قوة الكشاف في هذا التقرير: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'يحتفظ التقرير بقوة الكشاف التي أُعدّ بها. الميزانية الأكبر أو مستوى المبنى الأعلى يُحتسبان من التقرير التالي، ويُحتسب المبنى بالمستوى الذي كان عليه عند بداية الدورة.';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'التقرير: السنة $year';
   }

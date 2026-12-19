@@ -23226,6 +23226,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Players your scout found who could switch allegiance. Approach one, keep watching him or let him go. A watched player stays on the list, but if he plays for his country he is gone.';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'Scout strength for this report: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'A report keeps the scout strength it was drawn with. More budget or a higher building level counts from the next report, and the building counts at the level it had when the cycle began.';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'Report: year $year';
   }

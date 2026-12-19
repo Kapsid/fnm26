@@ -23302,6 +23302,15 @@ class AppLocalizationsNl extends AppLocalizations {
       'Spelers die je scout heeft gevonden en die van land kunnen wisselen. Benader er een, blijf hem volgen of laat hem gaan. Een gevolgde speler blijft op de lijst, maar speelt hij voor zijn land, dan is hij weg.';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'Scoutsterkte voor dit rapport: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'Een rapport houdt de scoutsterkte waarmee het is opgesteld. Meer budget of een hoger gebouwniveau telt vanaf het volgende rapport, en het gebouw telt op het niveau dat het had toen de cyclus begon.';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'Rapport: jaar $year';
   }

@@ -5859,6 +5859,8 @@
   "natzScoutHubSub": "Skaut za naturalizaciju ima kandidate",
   "natzScoutTitle": "Skaut za naturalizaciju",
   "natzScoutIntro": "Igrači koje je skaut pronašao i koji bi mogli promijeniti reprezentaciju. Ponudite, nastavite pratiti ili ih pustite. Praćeni igrač ostaje na popisu, ali ako zaigra za svoju zemlju, nestaje.",
+  "natzScoutReportStrength": "Snaga skauta za ovo izvješće: {pct}",
+  "natzScoutStrengthTiming": "Izvješće zadržava snagu skauta s kojom je sastavljeno. Veći proračun ili viša razina zgrade vrijedi od sljedećeg izvješća, a zgrada se računa s razinom koju je imala na početku ciklusa.",
   "natzScoutReportLabel": "Izvješće: godina {year}",
   "natzScoutScouted": "Pronađeni",
   "natzScoutWatchList": "Praćeni",

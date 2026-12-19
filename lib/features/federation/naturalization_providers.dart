@@ -11,6 +11,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/repositories/career_repository.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/federation/federation_finance.dart';
 import 'package:fnm/domain/services/federation/naturalization_rules.dart';
 import 'package:fnm/domain/services/federation/naturalization_scout.dart';
 import 'package:fnm/domain/services/federation/naturalization_suitors.dart';
@@ -21,6 +22,7 @@ import 'package:fnm/domain/services/player/prospects.dart';
 import 'package:fnm/domain/services/player/selection_age_cap.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
+import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
 /// The pending naturalisation offer resolved for the decision screen: the
@@ -279,6 +281,11 @@ typedef ScoutReport = ({
   /// The report open now (1 or 3), or null between reports, when the watch
   /// list can be read and pruned but nobody approached.
   int? openWindow,
+
+  /// The scout's strength (per cent) the open report was drawn at; null
+  /// between reports. Money or a building level added since shows only in
+  /// the next report.
+  int? strength,
 });
 
 /// The age from which a candidate's ceiling is no longer shown: he is what
@@ -325,19 +332,42 @@ naturalizationScoutProvider = FutureProvider.autoDispose
       final careers = ref.watch(careerRepositoryProvider);
       final career = await careers.byId(careerId);
       if (career == null) return null;
-      final world = await ref
-          .watch(nationRepositoryProvider)
-          .forCareer(careerId);
-      final nations = {for (final n in world) n.id: n};
+      // Every side at its place in the LIVE world ranking, as the ranking
+      // screen numbers it. [Nation.ranking] alone is the place frozen when
+      // the career began: the header read "#208" for a side the ranking
+      // had at 135th, and every federation's counter-offer was judged on
+      // those old places (fixed 2026-12-19).
+      final nations = withLiveRanking(
+        {
+          for (final n
+              in await ref.watch(nationRepositoryProvider).forCareer(careerId))
+            n.id: n,
+        },
+        (await ref.watch(worldRankingProvider(careerId).future))?.position,
+      );
+      final world = nations.values.toList();
       final home = nations[career.nationId];
       if (home == null) return null;
       final places = NaturalizationSuitors.positions(world);
       final homePlace = places[home.id] ?? world.length;
-      final window = await openNaturalizationReport(
-        ref.watch(competitionRepositoryProvider),
-        careers,
-        career,
-      );
+      final comp = ref.watch(competitionRepositoryProvider);
+      final window = await openNaturalizationReport(comp, careers, career);
+      final strength = window == null
+          ? null
+          : NaturalizationScout.strengthOf(
+                  [
+                    for (final k in await comp.watchedKindsWithPrefix(
+                      NaturalizationScout.strengthPrefix,
+                    ))
+                      if (k.careerId == careerId) k.kind,
+                  ],
+                  career.cyclePointer,
+                  window,
+                ) ??
+                // A report drawn before its strength was kept: the
+                // cycle's budget and the building going into it, as
+                // the report read them.
+                await _cycleScoutStrength(careers, career);
       final players = ref.watch(playerRepositoryProvider);
       final years = CareerService.agingYears(career);
       final youthBonus = await ref.watch(
@@ -382,8 +412,23 @@ naturalizationScoutProvider = FutureProvider.autoDispose
         scouted: scouted..sort(byRating),
         watching: watching..sort(byRating),
         openWindow: window,
+        strength: strength,
       );
     });
+
+/// The scout's strength (per cent, [NaturalizationScout.scoutScore]) for
+/// [career]'s current cycle: its Naturalisation budget and the building's
+/// level going into the cycle, as `openNaturalizationScout` reads them.
+Future<int> _cycleScoutStrength(CareerRepository repo, Career career) async {
+  final cycle = career.cyclePointer;
+  final invest = await repo.investment(career.id, cycle);
+  final level = FederationBuildings.levelBefore({
+    for (final e in (await repo.investments(career.id)).entries)
+      e.key: e.value.naturalization,
+  }, cycle);
+  return (NaturalizationScout.scoutScore(invest.naturalization, level) * 100)
+      .round();
+}
 
 /// What came of an approach: he joined, his home federation kept him, or
 /// (a watched man approached between reports) he can no longer switch at

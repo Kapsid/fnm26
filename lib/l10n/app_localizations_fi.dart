@@ -23274,6 +23274,15 @@ class AppLocalizationsFi extends AppLocalizations {
       'Pelaajat, jotka kykyjenetsijä löysi ja jotka voisivat vaihtaa maajoukkuetta. Tee tarjous, jatka seuraamista tai päästä hänet. Seurattu pelaaja pysyy listalla, mutta jos hän pelaa maansa puolesta, hän katoaa.';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'Kykyjenetsijän vahvuus tässä raportissa: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'Raportti säilyttää kykyjenetsijän vahvuuden, jolla se laadittiin. Suurempi budjetti tai rakennuksen korkeampi taso lasketaan seuraavasta raportista alkaen, ja rakennus lasketaan sillä tasolla, joka sillä oli syklin alkaessa.';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'Raportti: vuosi $year';
   }

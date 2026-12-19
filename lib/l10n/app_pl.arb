@@ -5859,6 +5859,8 @@
   "natzScoutHubSub": "Twój skaut naturalizacyjny ma zawodników do pozyskania",
   "natzScoutTitle": "Skaut naturalizacyjny",
   "natzScoutIntro": "Zawodnicy znalezieni przez skauta, którzy mogliby zmienić reprezentację. Złóż ofertę, obserwuj dalej albo odpuść. Obserwowany zawodnik zostaje na liście, ale jeśli zagra dla swojego kraju, znika.",
+  "natzScoutReportStrength": "Siła skauta w tym raporcie: {pct}",
+  "natzScoutStrengthTiming": "Raport zachowuje siłę skauta, z jaką powstał. Większy budżet lub wyższy poziom budynku liczy się od następnego raportu, a budynek liczy się z poziomem, jaki miał na początku cyklu.",
   "natzScoutReportLabel": "Raport: rok {year}",
   "natzScoutScouted": "Znalezieni",
   "natzScoutWatchList": "Obserwowani",

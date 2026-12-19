@@ -23393,6 +23393,15 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les joueurs trouvés par votre recruteur qui pourraient changer de sélection. Approchez-en un, continuez à le suivre ou laissez-le partir. Un joueur suivi reste sur la liste, mais s\'il joue pour son pays, il disparaît.';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'Force du recruteur pour ce rapport : $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'Un rapport garde la force du recruteur avec laquelle il a été établi. Un budget plus élevé ou un bâtiment de niveau supérieur compte à partir du rapport suivant, et le bâtiment compte au niveau qu\'il avait au début du cycle.';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'Rapport : année $year';
   }

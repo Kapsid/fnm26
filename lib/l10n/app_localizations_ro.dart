@@ -23640,6 +23640,15 @@ class AppLocalizationsRo extends AppLocalizations {
       'Jucători găsiți de scout care ar putea schimba naționala. Abordează unul, continuă să-l urmărești sau lasă-l să plece. Un jucător urmărit rămâne pe listă, dar dacă joacă pentru țara lui, dispare.';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'Puterea scoutului pentru acest raport: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'Un raport păstrează puterea scoutului cu care a fost întocmit. Un buget mai mare sau un nivel mai înalt al clădirii contează de la raportul următor, iar clădirea contează cu nivelul pe care îl avea la începutul ciclului.';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'Raport: anul $year';
   }
