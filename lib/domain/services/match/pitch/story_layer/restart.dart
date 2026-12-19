@@ -99,8 +99,12 @@ extension _Restarts on _Builder {
     _Restart? plan;
     // A goal kick: the other side's ball runs out behind [side]'s goal, and
     // the keeper's long kick starts the counter that ends in the moment.
+    // (From 42 m out since 2026-12-20, 35 before: a side now keeps a ball
+    // it has just won, so the other side was seldom on it that deep before
+    // a moment of the first's, 4 goal kicks in 300 lab matches against 10;
+    // 6 now.)
     final keeperIdx = side.owner[side.gkSlot];
-    if (xToDepth(ball.x, dir) < 35 &&
+    if (xToDepth(ball.x, dir) < 42 &&
         keeperIdx != null &&
         side.standIn == null &&
         agents[keeperIdx].walkStart == null &&

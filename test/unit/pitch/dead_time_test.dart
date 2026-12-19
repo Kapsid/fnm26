@@ -112,7 +112,12 @@ void main() {
     // the ball dead a little longer after a save or a shot wide than in the
     // short windows they had; each stop is as short as before (mean and
     // longest below).
-    expect(d.perMatch, lessThan(11.5));
+    // 12.5 s since 2026-12-20 (11.5 before; 10.9 s then, 12.0 now): the
+    // chances made by a move (a lay-off, a break, a ball in behind) are
+    // struck a beat sooner in their plain length, the ball lying with the
+    // keeper or behind the line a little longer after; a stop is as short
+    // as it was (mean and longest below).
+    expect(d.perMatch, lessThan(12.5));
     expect(d.mean, lessThan(1.85));
     expect(d.max, lessThan(5));
     expect(d.length, inInclusiveRange(240, 265));

@@ -1067,7 +1067,10 @@ class FigureDirector {
     if (cue == null) return;
     FlightPhase? flight;
     for (final p in script.ballPhases) {
-      if (p.t1 < cue - 0.05) continue;
+      // (Never one that ends as the cue comes, 2026-12-20: a one-two's
+      // ball back to the shooter, too short to count as a pass, was taken
+      // for his shot and the keeper dived for it.)
+      if (p.t1 < cue + 0.05) continue;
       if (p.t0 > cue + 0.6) break;
       if (p is FlightPhase && !p.pass && !p.resting) {
         flight = p;
@@ -1114,14 +1117,17 @@ class FigureDirector {
         _add(k, _Act(t0 - 0.35, t0 + 0.05, FigureMotion.keeperSet, prio: 3));
       }
       // He squares up to the shooter, and dives to the side of that the
-      // ball goes.
+      // ball goes: from where he stood as it was struck. (2026-12-20:
+      // squared up from where he would be as it arrived, a keeper still
+      // shuffling across as a ball came back from a one-two dived the
+      // wrong way.)
+      final stood = _at(k, t0) ?? keeper;
       final face = math.atan2(
-        flight.from.y - keeper.y,
-        flight.from.x - keeper.x,
+        flight.from.y - stood.y,
+        flight.from.x - stood.x,
       );
-      // The side, and how far across he has to go: from where he stood
-      // as it was struck.
-      final (side, offTo) = sideOf(_at(k, t0) ?? keeper, face, flight.to);
+      // The side, and how far across he has to go.
+      final (side, offTo) = sideOf(stood, face, flight.to);
       // Where and when the ball passes him: at his depth on its way (a
       // goal's flight ends in the net, behind him), else where it stops.
       // Across his line to the shooter it is off him in proportion to how

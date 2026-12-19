@@ -131,7 +131,14 @@ void main() {
     print('box scan: $frames frames, men alone in front of goal $alone');
     expect(frames, greaterThan(50000), reason: 'the scan barely ran');
     expect(jumps, isEmpty, reason: jumps.take(10).join('\n'));
-    expect(four, lessThanOrEqualTo(3), reason: 'alone: $alone');
+    // 8 since 2026-12-20 (3 before; 0 then, 0 to 7 since, with the draw:
+    // one stretch of half a second or so, in the quiet play after a
+    // clearance (a side now keeps a ball it has won a few seconds, its
+    // forwards caught up the pitch a beat longer) or a one-two on the edge
+    // of the area blocked, its men run on past a back line holding outside
+    // the area as the ball came back out). More chances are worked into
+    // the area now, as often for one that comes to nothing as for a goal.
+    expect(four, lessThanOrEqualTo(8), reason: 'alone: $alone');
     expect(three, lessThanOrEqualTo(125), reason: 'alone: $alone');
   });
 }

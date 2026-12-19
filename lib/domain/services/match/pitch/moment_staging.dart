@@ -113,8 +113,22 @@ class MomentStaging implements MomentStager {
 
   /// Test hook: called once for each open-play shot as it is struck, with
   /// the pattern the chance was drawn as (`takeOn`, `through`, `oneTwo`,
-  /// `cutBack`, `rebound`, `header`, `longShot`, `direct`).
+  /// `cutBack`, `overlap`, `switch`, `counter`, `layOff`, `cutInside`,
+  /// `rebound`, `header`, `longShot`, or a plain finish: `placed`,
+  /// `driven`, `curled`).
   static void Function(ShotMoment m, String pattern)? debugOnPattern;
+
+  /// Test hook: as [debugOnPattern], with the pattern drawn for the chance
+  /// before it was played (its intent: `direct`, `through`, `takeOn`,
+  /// `oneTwo`, `cutBack`, `overlap`, `switch`, `counter`, `layOff`,
+  /// `cutInside`, `rebound`, `header`) beside the one it was struck as.
+  static void Function(ShotMoment m, String intent, String pattern)?
+  debugOnIntent;
+
+  /// Test hook: the weights an open-play chance's pattern is drawn from
+  /// (see [debugOnIntent]), as it is drawn: the chance's own, never its
+  /// outcome's.
+  static void Function(ShotMoment m, Map<String, double> weights)? debugOnDraw;
 
   @override
   StagedPlan stage(StagingContext context) {

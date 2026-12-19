@@ -351,6 +351,11 @@ final class KickAction extends BallAction {
 class StagingMemory {
   /// The patterns the match's goals so far were drawn as, in order.
   final List<String> goalPatterns = [];
+
+  /// The patterns each side's open-play chances timed to their plain
+  /// length were struck as, in order, by side (0 home, 1 away), whatever
+  /// they ended in.
+  final Map<int, List<String>> chancePatterns = {};
 }
 
 /// What a stager is told about the window it fills.
@@ -835,6 +840,22 @@ const double _subSpill = 1.2;
 
 /// How long before a moment the side it belongs to keeps the ball it has.
 const double _handover = 1.3;
+
+/// The least a side that has just won the ball keeps it in quiet play
+/// before it gives it up of its own accord (its spell run out, or ahead of
+/// its share), screen seconds: long enough to string a pass or two
+/// together. The owner, 2026-12-18: "passes are sometimes ping-pong; it
+/// should be more natural" (2026-12-20: a side lost the ball again within
+/// 4 s of winning it at 41% of the quiet play's changes of hands, a spell
+/// had 0.7 passes on average, five in six spells none or one).
+const double _minSpell = 4.5;
+
+/// [_minSpell] for a side well over its share of the ball (the picture's
+/// possession is the engine's; far over it, a side gives it up at once),
+/// and for one out wide in the other half, whose spell may end with a
+/// cross headed clear.
+const double _minSpellAhead = 2.0;
+const double _minSpellWide = 2.0;
 
 /// How long before a moment the ball changes hands, at the latest, when it
 /// has to and the side on it is owed ball time.
@@ -2654,8 +2675,12 @@ class _Builder {
     // before his side loses it, unless time is up: else the picture showed
     // the keeper's pass as good as going to the other side.
     final settling = fromKeeper == c && t < fromKeeperAt + _keeperBallSettle;
+    // (Not at once off a ball it has just won: ahead of its share or not,
+    // it keeps it to the last moment rather than giving it straight back.)
     final handoverDue =
-        handover && (t >= latest - 1e-9 || (ahead > 0 && !settling));
+        handover &&
+        (t >= latest - 1e-9 ||
+            (ahead > 0 && !settling && t - spellStart >= _keepFor(ahead)));
     if (handover && !handoverDue) wakeAt = latest;
     // A cross met in the box is headed clear at once.
     if (clearer == c && _clearance(t, a)) return;
@@ -2680,9 +2705,15 @@ class _Builder {
     var intercept = false;
     // In a short quiet spell the ball changes hands quickly or not at all.
     final quick = handoverDue || stop - t < 1.5;
+    // Nor does it give the ball up of its own accord a few seconds before
+    // a moment of its own (unless well over its share): it would only have
+    // to win it straight back for it (2026-12-20: four in five of the
+    // quiet play's balls lost and won back within 4 s were won back so).
+    final ownsNext =
+        _nextSide(t) == a.side && stop - t < _ownMomentKeep && ahead < 0.3;
     final giveAway =
         handoverDue ||
-        (!keep && !handover && !settling && _spellOver(t, ahead));
+        (!keep && !handover && !settling && !ownsNext && _spellOver(t, ahead));
     // A keeper never rolls the ball to a forward. With time to spare he
     // plays it out to his own men and they lose it, as a side does; when it
     // must change hands now he kicks it long, and it is won in midfield.
@@ -2716,7 +2747,13 @@ class _Builder {
         !(keeperHolds && latest - t < _keeperShortNeeds)) {
       final minute = pacer.matchAt(_dur(t)).minute;
       target = _pickReceiver(a, t, minute, lead?.$2);
-    } else if (keeper && (giveAway || (handover && stop - t < _duelAhead))) {
+    } else if (keeper &&
+        (giveAway ||
+            (handover && stop - t < _duelAhead) ||
+            // (With the ball due to the other side before the man he
+            // would play it to has had it a while, 2026-12-20: a ball out
+            // to him was given away the moment it arrived.)
+            (handover && latest - t < _keeperShortNeeds + 1.5))) {
       // It must change hands now, or soon with too little time for his
       // men to lose it in their own time: he kicks it long for a
       // team-mate in midfield, and the man marking him wins it as it
@@ -2727,7 +2764,9 @@ class _Builder {
       // ball on he keeps it, and the moment's stager takes it from his
       // hands (a long ball of its own, or a cut to the chance).
       if (_keeperDuel(t, a, stop)) return;
-      if (keeperHolds) {
+      // (Held into the moment only when it must change hands now or soon:
+      // not a ball he would merely have played out too late.)
+      if (keeperHolds && (giveAway || stop - t < _duelAhead)) {
         keeperWaits = c;
         keeperWaitsUntil = stop;
         nextAction = t + 0.25;
@@ -2795,6 +2834,24 @@ class _Builder {
     if (howler) StoryLayer.debugOnKeeperError?.call(t);
     _startFlight(t, a, target, intercept: intercept, quick: intercept && quick);
   }
+
+  /// The side the next staged moment after [t] belongs to (0 home, 1
+  /// away): null for none, or a substitution.
+  int? _nextSide(double t) {
+    for (var k = wi; k < windows.length; k++) {
+      final w = windows[k];
+      if (w.start <= t + 1e-9) continue;
+      if (w.moments.isEmpty) return null;
+      final m = w.moments.first;
+      if (m is SubMoment) return null;
+      return m.teamNationId == lineups.home.nationId ? 0 : 1;
+    }
+    return null;
+  }
+
+  /// How long before a moment of its own a side keeps the ball it has
+  /// (see [_decide]).
+  static const double _ownMomentKeep = 6;
 
   /// The nearest team-mate of [a]'s, 6 to 18 m off, a pass to whom
   /// arrives by [limit]; null when none does.
@@ -2870,8 +2927,34 @@ class _Builder {
     // A side on the break keeps it until the break is done, unless it has
     // had far more than its share.
     if (t < sides[possession].counterUntil && ahead < 0.8) return false;
-    if (ahead > 0.15 && t - spellStart > 0.3) return true;
+    // A ball just won is kept a while (see [_minSpell]): less long by a
+    // side well over its share, or one out wide in the other half, whose
+    // spell may end with its cross.
+    if (t - spellStart < _keepFor(ahead)) return false;
+    if (ahead > 0.15) return true;
     return t >= spellEnd && ahead > -0.3;
+  }
+
+  /// How long a side keeps a ball it has just won before it may give it
+  /// up of its own accord (see [_minSpell]): [ahead] seconds over its
+  /// share of the ball, the man on it where he might cross it.
+  double _keepFor(double ahead) {
+    final keep = ahead > 1.6
+        ? 0.3
+        : ahead > 0.8
+        ? _minSpellAhead
+        : _minSpell;
+    final c = carrier;
+    if (c != null) {
+      final a = agents[c];
+      final minute = pacer.matchAt(_dur(spellStart)).minute;
+      final dir = _dir(a.side, minute);
+      final ball = _ballPoint(a);
+      final depth = xToDepth(ball.x, dir);
+      final lat = (ball.y - PitchDims.width / 2) * dir;
+      if (depth > 56 && lat.abs() > 6) return math.min(keep, _minSpellWide);
+    }
+    return keep;
   }
 
   double _nextStop(double t) {
@@ -3118,7 +3201,7 @@ class _Builder {
         ? share
         : (s == 0 ? homeBallTime + home : awayBallTime + away) / played;
     final corr = (1 + 6 * (share - h)).clamp(0.3, 3.0);
-    final base = 1.6 + 1.6 * rng.nextDouble();
+    final base = 2.6 + 2.4 * rng.nextDouble();
     return (base * share / 0.5 * corr).clamp(0.8, 10.0);
   }
 

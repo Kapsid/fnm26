@@ -77,15 +77,21 @@ String _route(PitchScript s, StagedWindow w, ShotMoment m) {
   if (strike == null) return 'none';
   final toHim = balls.where((p) => p.toActor == si).toList();
   final fromHim = balls.where((p) => p.fromActor == si).toList();
+  double lat(Offset2 p) => (p.y - PitchDims.width / 2) * dir;
   if (toHim.isEmpty) {
     // His own ball: a run with it from well short (from where the picture
-    // cut to him) is a carry.
+    // cut to him) is a carry; one in off the flank, cutting inside.
     var from = w.start;
     for (final c in s.cuts) {
       if (c >= w.start - 1e-9 && c < strike.t0) from = c;
     }
     final ball = s.sample(_at(from + 1e-5)).ball;
-    return depth(strike.from) - depth(ball) > 5 ? 'carry' : 'direct';
+    if (depth(strike.from) - depth(ball) <= 5) return 'direct';
+    if (lat(ball).abs() >= 15 &&
+        lat(ball).abs() - lat(strike.from).abs() >= 5) {
+      return 'cut-inside';
+    }
+    return 'carry';
   }
   final last = toHim.last;
   if (fromHim.any((p) => p.t0 < last.t0 && p.toActor == last.fromActor)) {
@@ -93,6 +99,29 @@ String _route(PitchScript s, StagedWindow w, ShotMoment m) {
   }
   if (depth(last.from) >= 95 && depth(last.to) < depth(last.from) - 3) {
     return 'cut-back';
+  }
+  // Crossed in low from out wide: after a ball switched across the
+  // pitch to the crosser, a switch; else an overlap down the flank.
+  if (lat(last.from).abs() >= 17 &&
+      depth(last.from) >= 78 &&
+      depth(last.to) >= PitchDims.length - 18) {
+    final before = balls.where((p) => p.toActor == last.fromActor).toList();
+    if (before.isNotEmpty &&
+        (lat(before.last.to) - lat(before.last.from)).abs() >= 25) {
+      return 'switch';
+    }
+    return 'cross';
+  }
+  // Laid back to him short of the box.
+  if (depth(last.to) < depth(last.from) - 2 &&
+      depth(last.to) < PitchDims.length - 16) {
+    return 'lay-off';
+  }
+  // A break: the ball won deep and played long into his run.
+  if (depth(last.from) < 72 &&
+      depth(last.to) - depth(last.from) >= 15 &&
+      last.from.distanceTo(last.to) >= 18) {
+    return 'counter';
   }
   // Into space: forward, and he runs on to meet it.
   final (at, _) = s.actorAt(si!, last.t0);
@@ -201,13 +230,31 @@ void main() {
         direct.routes['through'] ?? 0,
         greaterThan(patient.routes['through'] ?? 0),
       );
+      // Twice as many one-twos for the patient side since 2026-12-20
+      // (more at all since 2026-12-19, at 10.2% against 9.3%; 12.6%
+      // against 3.7% before that): each side's patterns are drawn from its
+      // way of playing, whatever the chance ends in.
       expect(
         _share(patient.routes, patient.shots, 'one-two'),
-        // More, not half as many again, since 2026-12-19 (10.2% against
-        // 9.3% now; 12.6% against 3.7% then): a chance that comes to
-        // nothing is drawn the way a goal is, with a set-up man as often,
-        // and most chances of either side are now a pass into the shooter.
-        greaterThan(_share(direct.routes, direct.shots, 'one-two')),
+        greaterThan(2 * _share(direct.routes, direct.shots, 'one-two')),
+      );
+      // A direct side breaks and plays balls in behind; a patient one lays
+      // it back for a shot from distance and switches play.
+      expect(
+        _share(direct.routes, direct.shots, 'counter'),
+        greaterThan(3 * _share(patient.routes, patient.shots, 'counter')),
+      );
+      expect(
+        _share(direct.routes, direct.shots, 'through'),
+        greaterThan(2 * _share(patient.routes, patient.shots, 'through')),
+      );
+      expect(
+        _share(patient.routes, patient.shots, 'lay-off'),
+        greaterThan(_share(direct.routes, direct.shots, 'lay-off')),
+      );
+      expect(
+        _share(patient.routes, patient.shots, 'switch'),
+        greaterThan(_share(direct.routes, direct.shots, 'switch')),
       );
       expect(direct.long, greaterThan(1.5 * patient.long));
     },
@@ -216,9 +263,14 @@ void main() {
   test('open-play chances are made in different ways', () {
     final routes = <String, int>{};
     var shots = 0;
-    for (var seed = 0; seed < 40; seed++) {
+    // (2026-12-20: at the three slower speeds, 60 matches. At the
+    // quickest a chance has 1.9 to 3.5 s and is mostly finished from a
+    // pass into the shooter, a move of two or three balls not fitting:
+    // left out, as it took most of the chances it had to the plain
+    // pattern's count.)
+    for (var seed = 0; seed < 60; seed++) {
       final m = labMatch(seed);
-      final speed = PitchSpeed.values[seed % PitchSpeed.values.length];
+      final speed = PitchSpeed.values[seed % 3];
       final s = labScript(m, speed, seed: seed);
       for (final w in s.windows) {
         final first = w.moments.firstOrNull;
@@ -241,13 +293,26 @@ void main() {
         reason: '$r too rare: $routes',
       );
     }
-    expect(routes['carry'] ?? 0, greaterThan(0), reason: '$routes');
+    // The ways added 2026-12-20 (owner: "add more types of actions"): a
+    // low cross after an overlap, a ball laid back for a shot from
+    // distance, a break; and now and then a switch of play to the far
+    // winger, a run in off the flank.
+    for (final r in ['cross', 'lay-off', 'counter']) {
+      expect(
+        routes[r] ?? 0,
+        greaterThan(shots * 0.02),
+        reason: '$r too rare: $routes',
+      );
+    }
+    for (final r in ['switch', 'cut-inside', 'carry']) {
+      expect(routes[r] ?? 0, greaterThan(0), reason: '$r unseen: $routes');
+    }
     final most = routes.values.reduce((a, b) => a > b ? a : b);
-    // 65% since 2026-12-19 (45% before): a chance that comes to nothing is
-    // set up by a team-mate as often as a goal is (seven in ten, as the
-    // engine draws a goal's assist), so a pass into the shooter is the
-    // commonest way (about 60%); the other ways all still well above 4%.
-    expect(most, lessThan(shots * 0.65), reason: 'samey: $routes');
+    // 35% since 2026-12-20 (65% from 2026-12-19, 45% before; a pass into
+    // the shooter 60% then): every pattern drawn whatever the chance ends
+    // in, the time and the ground it needs taken into account, and five
+    // ways more. A pass into the shooter is still the commonest way.
+    expect(most, lessThan(shots * 0.35), reason: 'samey: $routes');
   });
 
   test('the build-up mixes short passes, long ones and switches', () {

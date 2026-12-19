@@ -86,17 +86,17 @@ class _Rebound {
     // The time it needs: the cut, the shot, the parry, the follow-up and
     // the goal's half second before the cut to the kick-off.
     if (math.min(p.pEnd, c.hardEnd) - now.t <
-        (p._plain ? 3 + _plainRunTime : _needsFor(goal))) {
+        (p._plain ? plainNeeds : _needsFor(goal))) {
       return null;
     }
     final s = m.shooterId;
     final lat = p.latOf(p.zone).clamp(-9.0, 9.0);
-    final from = p.at(_goalLine - 12.5 - 4 * _unit(c.seed, 113), lat * 0.8);
+    final from = p.at(_goalLine - 12.5 - 4 * p._mixed(113), lat * 0.8);
     var first = s;
     final a = p.assister;
     // An assist the picture cannot show is never covered by a rebound.
     if (a == null && m.assistId != null && m.assistId != s) return null;
-    final mateRoll = _unit(c.seed, 127);
+    final mateRoll = p._mixed(127);
     if (a != null) {
       // The assist's maker's shot it is: he still sets it up.
       if (now.keepers.contains(a)) return null;
@@ -118,12 +118,12 @@ class _Rebound {
     final Offset2 tap;
     if (first == s) {
       // Back off the keeper into his path, a few strides on.
-      final on = from + (p.goal - from).unit * (4 + 2 * _unit(c.seed, 131));
+      final on = from + (p.goal - from).unit * (4 + 2 * p._mixed(131));
       tap = p.at(p.depthOf(on), p.latOf(on) * 0.7);
     } else {
       tap = p.at(
-        _goalLine - 6.5 - 4 * _unit(c.seed, 137),
-        (lat * 0.4 + (_unit(c.seed, 139) - 0.5) * 6).clamp(-5.0, 5.0),
+        _goalLine - 6.5 - 4 * p._mixed(137),
+        (lat * 0.4 + (p._mixed(139) - 0.5) * 6).clamp(-5.0, 5.0),
       );
     }
     return _Rebound(p, first, from, tap);
@@ -173,6 +173,10 @@ class _Rebound {
   /// [_runTime] for a chance timed to its plain length, whatever it ends
   /// in: shorter, to fit it.
   static const double _plainRunTime = 1.0;
+
+  /// The time a rebound in a chance timed to its plain length needs from
+  /// the cut to its end.
+  static const double plainNeeds = 3 + _plainRunTime;
 
   /// The least a chance timed to its plain length must have left when the
   /// first shot is struck: the parry, the follow-up and its landing.
