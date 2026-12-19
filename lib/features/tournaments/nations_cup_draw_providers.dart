@@ -9,6 +9,7 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
+import 'package:fnm/features/ranking/world_ranking_providers.dart';
 
 /// Watched-draw key for the Nations Cup group draw (one per cycle).
 const nationsCupDrawKind = 'nationsCupDraw';
@@ -19,8 +20,10 @@ typedef NcDrawGroup = ({String name, List<int> nationIds});
 
 /// The Nations Cup group draw recomputed for the ceremony. It reads the already
 /// persisted groups of the manager's own league (or, in the African cup, his
-/// own zone) and orders each by world ranking into pots, so the shared draw
-/// ceremony can reveal them pot by pot. Only the cup of the manager's own
+/// own zone) and orders each into pots by the world ranking the draw itself
+/// seeded from (the live standings frozen when the cycle's groups were made,
+/// see [seedRankByIdProvider]), so the shared draw ceremony reveals them pot
+/// by pot exactly as they were drawn. Only the cup of the manager's own
 /// confederation is drawn for him: a manager whose confederation has none has
 /// no ceremony at all.
 class NationsCupDrawData {
@@ -79,7 +82,20 @@ nationsCupDrawProvider = FutureProvider.autoDispose
           .firstOrNull;
       if (own == null || own.name.isEmpty) return null;
       final letter = own.name[0];
-      int rank(int id) => nations[id]?.ranking ?? 9999;
+      // The ranking the groups were drawn on: the cycle's frozen standings
+      // (`CareerService.buildNationsCup` seeds every league's pots off it),
+      // the starting ranking only in cycle 0 or a save with no snapshot.
+      // Ordering by [Nation.ranking] read the save's STARTING positions in
+      // every later cycle: a side that had climbed since (Trinidad and
+      // Tobago, fourth in North America and seeded in pot 1) was shown
+      // coming out of pot 3 of the very group it headed.
+      final seedRank = await ref.watch(
+        seedRankByIdProvider((
+          careerId: careerId,
+          cycle: career.cyclePointer,
+        )).future,
+      );
+      int rank(int id) => seedRank[id] ?? nations[id]?.ranking ?? 9999;
 
       // Only the manager's own league (or zone), its groups in order.
       final leagueTables = [
@@ -92,8 +108,8 @@ nationsCupDrawProvider = FutureProvider.autoDispose
         for (final t in leagueTables)
           (
             name: t.name,
-            // Order each group by ranking so pot 1 shows the seeds, pot 4 the
-            // lowest-ranked — a plausible pot draw of the already-decided groups.
+            // Each group best-first by that ranking: the pots it was drawn
+            // from, pot 1 the seeds.
             nationIds: [
               for (final s in t.standings) s.nationId,
             ]..sort((a, b) => rank(a).compareTo(rank(b))),
