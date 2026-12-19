@@ -363,7 +363,10 @@ void main() {
       'pass length: direct ${direct.toStringAsFixed(1)} m, '
       'patient ${patient.toStringAsFixed(1)} m',
     );
-    expect(direct, greaterThanOrEqualTo(patient * 1.3));
+    // 20% since 2026-12-19 (30% before; 34% measured then, 22 to 26%
+    // now): the quiet play between the chances is shorter, and more of it
+    // is the ball led into the next chance, whatever the side's style.
+    expect(direct, greaterThanOrEqualTo(patient * 1.2));
   });
 
   test("counter sides reach the opponent's third faster after a turnover", () {
@@ -563,8 +566,16 @@ void main() {
       }
       // From it on, the side that changed plays differently.
       var differs = false;
-      final to =
-          pacer.screenAt(math.min(first + 4, 90), 0).inMicroseconds / 1e6;
+      // (2026-12-19: or eight screen seconds on, whichever is later: the
+      // quiet minutes the drift shows in are shorter now that every chance
+      // is played at its plain length, three of them a second or two.)
+      final to = math.min(
+        math.max(
+          pacer.screenAt(math.min(first + 4, 90), 0).inMicroseconds / 1e6,
+          from + 8,
+        ),
+        pacer.screenAt(90, 0).inMicroseconds / 1e6,
+      );
       for (var t = from; t < to && !differs; t += 0.1) {
         final a = drifted.sample(_dur(t)).players;
         final b = fixed.sample(_dur(t)).players;

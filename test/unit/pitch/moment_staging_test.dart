@@ -279,7 +279,9 @@ void main() {
     );
     // The limits equal today's worst (no headroom): a tripwire, so any
     // staging change that brings men back onto the line is seen at once.
-    expect(defenders, lessThanOrEqualTo(3));
+    // (4 since 2026-12-19: match 86, one frame, as every chance is played
+    // now as a goal's was.)
+    expect(defenders, lessThanOrEqualTo(4));
     expect(attackers, lessThanOrEqualTo(2));
   });
 

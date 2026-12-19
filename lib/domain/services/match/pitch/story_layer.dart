@@ -76,6 +76,10 @@ abstract final class LeadIn {
   /// offside drifts beyond the line.
   static const double ball = 3.5;
 
+  /// How much further back than [ball] the quiet play leads the ball
+  /// into an open-play chance, whatever it ends in (2026-12-18).
+  static const double chance = 3;
+
   /// A set piece's (or penalty's) taker heads for his ball; the look-ahead
   /// over the windows to come.
   static const double taker = 10;
@@ -372,8 +376,10 @@ class StagingContext {
   });
 
   /// The length the pacer gives this window's set piece when its shot is
-  /// not a key one (`PitchPacer.plainSetPieceSeconds`; 0 for anything
-  /// else): its kick and delivery are timed to it, whatever the outcome.
+  /// not a key one (`PitchPacer.plainSetPieceSeconds`), or an open-play
+  /// chance up to just past its shot (`PitchPacer.plainChanceSeconds`);
+  /// 0 for anything else: the kick and delivery, or the move and the
+  /// strike, are timed to it, whatever the outcome.
   final double plainLength;
 
   /// What the match's earlier windows drew, for a stager to keep from
@@ -1545,7 +1551,8 @@ class _Builder {
       buildUp: w.moments.isEmpty ? 0 : pacer.buildUpOf(w.moments.first),
       plainLength: w.moments.isEmpty
           ? 0
-          : pacer.plainSetPieceSeconds(w.moments.first),
+          : pacer.plainSetPieceSeconds(w.moments.first) +
+                pacer.plainChanceSeconds(w.moments.first),
       memory: memory,
       hardEnd: [
         for (final r in [...resets, total])
@@ -1815,10 +1822,10 @@ class _Builder {
         if (len > 0) {
           // The minute's moments fill it to its end, give or take the
           // microsecond each length is rounded to: never a hair into the
-          // next minute's first moment.
-          final to = cur + len > end && cur + len - end < 1e-5
-              ? end
-              : cur + len;
+          // next minute's first moment, nor a hair short of its end (a
+          // window ending a microsecond before the half-time reset was
+          // judged in the second half, 2026-12-19).
+          final to = (cur + len - end).abs() < 1e-5 ? end : cur + len;
           last = StagedWindow(start: cur, end: to, moments: [m]);
           windows.add(last);
           cur = to;
@@ -4246,7 +4253,7 @@ class _Builder {
     final len =
         _secs(pacer.screenAt(m.minute, m.stoppage, within: 1)) -
         _secs(pacer.screenAt(m.minute, m.stoppage));
-    return math.max(len, PitchPacer.minQuietSeconds);
+    return math.max(len, pacer.passPaceSeconds);
   }
 
   int _slotIndex(int minute, int stoppage) {

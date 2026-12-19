@@ -352,6 +352,10 @@ class PitchModeController {
 
   /// The picture built ahead ([_next]) takes over at [t] of the one on
   /// show: the clock goes on from the same match position in it.
+  /// How far past the splice the clock may have run when the new picture
+  /// takes over and still go on from the splice by screen time.
+  static const Duration _overrunCarry = Duration(milliseconds: 500);
+
   void _swap(Duration t) {
     final pb = _next;
     final c = _clock;
@@ -369,7 +373,15 @@ class PitchModeController {
         ? pb.pacer.total
         : pb.pacer.screenAt(m.minute, m.stoppage, within: m.within);
     // Exactly the frame it was told from, at the splice.
-    if (!over && (t <= at || to < pb.start)) to = pb.start;
+    if (!over && (t <= at || to < pb.start)) {
+      to = pb.start;
+    } else if (!over && t - at < _overrunCarry) {
+      // A frame or two past it: on from there by as much screen time,
+      // not by the share of a minute the new match may lay out longer
+      // (2026-12-19: 0.05 s into a short minute of the old picture read
+      // as 0.5 s into the new one's).
+      to = pb.start + (t - at);
+    }
     // Playing on, it plays on. A new pacing shorter than the old screen time
     // (a quicker speed late in the match: 90+2 at 1x is past the whole match
     // at 2x) clamps the clock to its end as the pacer is swapped, which

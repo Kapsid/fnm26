@@ -107,6 +107,8 @@ void main() {
     expect(rate('winger'), lessThan(0.37));
     expect(rate('cm'), lessThan(0.34));
     expect(rate('winger') - rate('cm'), lessThan(0.06));
-    expect(back / (back + fwd), lessThan(0.2));
+    // 22% since 2026-12-19 (20% before; about 21% now): more of the quiet
+    // play is the ball led back into the next chance.
+    expect(back / (back + fwd), lessThan(0.22));
   });
 }

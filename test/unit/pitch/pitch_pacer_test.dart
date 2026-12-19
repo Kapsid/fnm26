@@ -43,6 +43,9 @@ List<MatchMoment> _shots(
 
 double _secs(PitchPacer p) => p.total.inMicroseconds / 1e6;
 
+Duration _dur(double seconds) =>
+    Duration(microseconds: (seconds * 1e6).round());
+
 void main() {
   const bands = {
     PitchSpeed.slow: (180.0, 240.0),
@@ -65,7 +68,11 @@ void main() {
     for (final e in bands.entries) {
       final t = _secs(PitchPacer(_result(moments, stoppage: 0), e.key));
       final (lo, hi) = e.value;
-      expect(t, inInclusiveRange((lo + hi) / 2, hi * 1.15), reason: '${e.key}');
+      // (2026-12-19: every chance at its plain length, which varies chance
+      // by chance; at fast 25 of them can overrun the band a little more,
+      // up to a fifth.)
+      final over = e.key == PitchSpeed.fast ? 1.2 : 1.15;
+      expect(t, inInclusiveRange((lo + hi) / 2, hi * over), reason: '${e.key}');
     }
   });
 
@@ -96,17 +103,28 @@ void main() {
   test('moments never shorter than their fixed length', () {
     final goal = _shots(1, outcome: ShotOutcome.goal).single;
     final p = PitchPacer(_result([goal], stoppage: 0), PitchSpeed.fast);
-    // 6 s, and an open-play goal's build-up on top when the match has the
-    // time (a quiet one does): never more than 4 s of it.
-    expect(p.momentLength(goal).inMilliseconds, inInclusiveRange(6000, 10000));
+    // Its plain length and 2.5 s for the goal (2026-12-19: the plain
+    // length every chance has, whatever it ends in, 70% to 130% of its
+    // speed's mean; until then 6 s and half of a 4 s build-up).
+    double secs(Duration d) => d.inMicroseconds / 1e6;
+    expect(
+      secs(p.momentLength(goal)),
+      closeTo(p.plainChanceSeconds(goal) + 2.5, 1e-5),
+    );
+    expect(
+      secs(p.momentLength(goal)),
+      greaterThanOrEqualTo(
+        PitchPacer.chancePlainOf(PitchSpeed.fast) * 0.7 + 2.5,
+      ),
+    );
     final span = p.screenAt(goal.minute + 1, 0) - p.screenAt(goal.minute, 0);
     expect(span, greaterThanOrEqualTo(p.momentLength(goal)));
-    // A key moment keeps its full length at every speed (the build-up
-    // aside, which only ever adds).
+    // At every speed its plain length there and the goal's 2.5 s.
     for (final sp in PitchSpeed.values) {
+      final q = PitchPacer(_result([goal]), sp);
       expect(
-        PitchPacer(_result([goal]), sp).momentLength(goal).inMilliseconds,
-        inInclusiveRange(6000, 10000),
+        secs(q.momentLength(goal)),
+        closeTo(PitchPacer.chancePlainFor(goal as ShotMoment, sp) + 2.5, 1e-5),
       );
     }
     const corner = SetPieceMoment(
@@ -178,12 +196,28 @@ void main() {
       sp(21, SetPieceKind.freeKick),
       sp(31, SetPieceKind.longThrow),
     ];
-    final shots = _shots(20, from: 2);
     for (final speed in PitchSpeed.values) {
+      // (2026-12-19: every open-play chance is played at its plain length
+      // now, at the quickest too; at fast and the quickest twenty of them
+      // overrun the band and pin the quiet minutes to their floor, which
+      // would hide what the set pieces add to the budget. Twelve leave it
+      // room.)
+      final shots = _shots(
+        speed.index >= PitchSpeed.fast.index ? 12 : 20,
+        from: 2,
+      );
       final p = PitchPacer(_result([...idle, ...shots]), speed);
       for (final m in idle) {
         expect(p.momentLength(m), Duration.zero, reason: '$m');
-        final minute = p.screenAt(m.minute + 1, 0) - p.screenAt(m.minute, 0);
+        // (2026-12-19: every open-play chance, not only a goal, has its
+        // build-up played in the minute before it; that open play is the
+        // next chance's, not the set piece's.)
+        final next = shots.where((x) => x.minute == m.minute + 1);
+        final buildUp = next.fold(0.0, (a, x) => a + p.buildUpOf(x));
+        final minute =
+            p.screenAt(m.minute + 1, 0) -
+            p.screenAt(m.minute, 0) -
+            Duration(microseconds: (buildUp * 1e6).round());
         expect(minute, lessThan(const Duration(seconds: 3)), reason: '$m');
       }
       // The budget counts them still: as long as staging them was.
@@ -213,28 +247,89 @@ void main() {
     expect(_secs(q), greaterThan(120));
   });
 
-  test('key moments have the same length at every speed', () {
+  // 2026-12-19: every open-play chance is played at its plain length up
+  // to the shot whatever it ends in (owner: "it is obvious from certain
+  // actions when a goal is coming"), a goal or the woodwork adding its own
+  // time after the shot. Until then a goal and the woodwork kept 3.5 s at
+  // every speed and a wide shot was cut to 65% / 50% / 30% of it, and left
+  // out at the quickest: the length of the move told the outcome.
+  test('open-play chances: the same plain length whatever their outcome', () {
     final goal = _shots(1, outcome: ShotOutcome.goal).single;
     final wood = _shots(1, outcome: ShotOutcome.woodwork).single;
     final wide = _shots(1, outcome: ShotOutcome.wide).single;
-    final lens = [
-      for (final sp in PitchSpeed.values)
-        PitchPacer(_result([goal, wood, wide]), sp),
-    ];
-    for (final k in [goal, wood]) {
-      expect(lens.map((p) => p.momentLength(k)).toSet().length, 1);
+    final saved = _shots(1).single;
+    for (final sp in PitchSpeed.values) {
+      final p = PitchPacer(_result([goal, wood, wide, saved]), sp);
+      double secs(MatchMoment m) => p.momentLength(m).inMicroseconds / 1e6;
+      for (final m in [goal, wood, wide, saved]) {
+        // Shown at every speed, the quickest too, at the chance's own
+        // plain length, never by its outcome.
+        expect(
+          p.plainChanceSeconds(m),
+          closeTo(PitchPacer.chancePlainFor(m as ShotMoment, sp), 1e-9),
+        );
+        expect(
+          p.plainChanceSeconds(m),
+          greaterThanOrEqualTo(PitchPacer.chancePlainOf(sp) * 0.7 - 1e-9),
+        );
+      }
+      // The same moment had it ended otherwise: the same plain length.
+      expect(p.plainChanceSeconds(goal), p.plainChanceSeconds(wide));
+      expect(p.plainChanceSeconds(goal), p.plainChanceSeconds(saved));
+      // What only the outcome adds comes after the shot: the goal's
+      // celebration, the ball off the frame.
+      expect(secs(wide), closeTo(p.plainChanceSeconds(wide), 1e-5));
+      expect(secs(saved), closeTo(p.plainChanceSeconds(saved), 1e-5));
+      expect(secs(goal), closeTo(p.plainChanceSeconds(goal) + 2.5, 1e-5));
+      expect(secs(wood), closeTo(p.plainChanceSeconds(wood) + 0.8, 1e-5));
     }
-    // At slow a minor stop of open play plays at 65% (1.1.4).
-    expect(lens[0].momentLength(wide), const Duration(milliseconds: 2275));
-    expect(lens[1].momentLength(wide), const Duration(milliseconds: 1750));
-    expect(lens[2].momentLength(wide), const Duration(milliseconds: 1050));
-    // At the quickest (5x) a minor moment is left out altogether.
-    expect(lens[3].momentLength(wide), Duration.zero);
-    for (final p in lens.take(3)) {
-      expect(
-        p.momentLength(wide),
-        greaterThanOrEqualTo(const Duration(seconds: 1)),
-      );
+  });
+
+  // The plain length varies chance by chance (owner, 2026-12-19: some
+  // moves short, some long), around its speed's mean and drawn from the
+  // chance, never its outcome.
+  test('plain chance lengths vary around the mean, outcome aside', () {
+    for (final sp in PitchSpeed.values) {
+      final mean = PitchPacer.chancePlainOf(sp);
+      final xs = <double>[];
+      for (var i = 0; i < 400; i++) {
+        final shot = ShotMoment(
+          minute: 1 + i % 90,
+          stoppage: 0,
+          seq: i ~/ 90,
+          teamNationId: 1 + i % 2,
+          shooterId: 10 + i % 11,
+          zone: PitchZone.boxCentre,
+          xg: 0.1,
+          outcome: ShotOutcome.saved,
+          origin: ShotOrigin.openPlay,
+        );
+        final x = PitchPacer.chancePlainFor(shot, sp);
+        xs.add(x);
+        // The same chance ending in a goal: the same length.
+        final asGoal = ShotMoment(
+          minute: shot.minute,
+          stoppage: 0,
+          seq: shot.seq,
+          teamNationId: shot.teamNationId,
+          shooterId: shot.shooterId,
+          zone: PitchZone.sixYard,
+          xg: 0.6,
+          outcome: ShotOutcome.goal,
+          origin: ShotOrigin.openPlay,
+          assistId: 99,
+        );
+        expect(PitchPacer.chancePlainFor(asGoal, sp), x);
+      }
+      xs.sort();
+      final avg = xs.reduce((a, b) => a + b) / xs.length;
+      expect(avg, closeTo(mean, mean * 0.05), reason: '$sp');
+      expect(xs.first, greaterThanOrEqualTo(mean * 0.7 - 1e-9));
+      expect(xs.last, lessThanOrEqualTo(mean * 1.3 + 1e-9));
+      // Really varied: a quarter of them a fifth short of the mean or more,
+      // a quarter a fifth over.
+      expect(xs[xs.length ~/ 4], lessThan(mean * 0.88), reason: '$sp');
+      expect(xs[xs.length * 3 ~/ 4], greaterThan(mean * 1.12), reason: '$sp');
     }
   });
 
@@ -305,7 +400,16 @@ void main() {
         'median ${v[v.length ~/ 2].toStringAsFixed(1)} '
         'max ${v.last.toStringAsFixed(1)} | within ceiling+15%: ${inBand[s]}/200',
       );
-      expect(inBand[s]!, greaterThanOrEqualTo(180), reason: '$s');
+      // 2026-12-19: at the quickest every open-play chance is shown at its
+      // plain length now (the wide and blocked ones were left out there,
+      // which told a goal was coming): the matches crowded with chances
+      // run over more often (192 of 200 within before, 177 now). The
+      // other speeds keep 180.
+      expect(
+        inBand[s]!,
+        greaterThanOrEqualTo(s == PitchSpeed.turbo ? 170 : 180),
+        reason: '$s',
+      );
       // The goals' build-ups may run a match up to 12% over its band.
       expect(
         v[v.length ~/ 2],
@@ -415,9 +519,19 @@ void main() {
         moments: [saved, big, goal, yellowFoul],
       );
       final slow = PitchPacer(r, PitchSpeed.slow);
-      expect(slow.momentLength(saved), const Duration(milliseconds: 2625));
+      // (2026-12-19: open-play shots, a big save or not, are played at
+      // their plain chance length whatever they end in; see 'open-play
+      // chances: the same plain length whatever their outcome'. Before, a
+      // saved shot was trimmed to 75% here and a big save kept 3.5 s.)
+      expect(
+        slow.momentLength(saved),
+        _dur(PitchPacer.chancePlainFor(saved as ShotMoment, PitchSpeed.slow)),
+      );
       expect(big.isBigSave, isTrue);
-      expect(slow.momentLength(big), const Duration(milliseconds: 3500));
+      expect(
+        slow.momentLength(big),
+        _dur(PitchPacer.chancePlainFor(big, PitchSpeed.slow)),
+      );
       expect(slow.momentLength(yellowFoul), const Duration(seconds: 3));
       expect(
         slow.momentLength(goal).inMilliseconds,
@@ -427,7 +541,10 @@ void main() {
       // band says.
       expect(_secs(slow), inInclusiveRange(180, 240 * 1.12));
       final fast = PitchPacer(r, PitchSpeed.fast);
-      expect(fast.momentLength(saved), const Duration(milliseconds: 1575));
+      expect(
+        fast.momentLength(saved),
+        _dur(PitchPacer.chancePlainFor(saved as ShotMoment, PitchSpeed.fast)),
+      );
     },
   );
 

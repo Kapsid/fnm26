@@ -36,7 +36,14 @@ extension _LeadIn on _Builder {
 
   /// How far ahead the build-up leads into [m]: a goal given a build-up
   /// (see `PitchPacer.buildUpOf`) is led into from the start of it.
-  double _leadHorizon(MatchMoment m) => LeadIn.ball + pacer.buildUpOf(m);
+  double _leadHorizon(MatchMoment m) =>
+      LeadIn.ball +
+      math.max(
+        pacer.buildUpOf(m),
+        // Every open-play chance is led into from further back, whatever
+        // it ends in, in the quiet play before it: fewer are cut to.
+        pacer.plainChanceSeconds(m) > 0 ? LeadIn.chance : 0.0,
+      );
 
   /// The build-up of the window the ball is being led into at [t], or 0.
   double _buildUpAhead(double t) {
@@ -189,6 +196,11 @@ int? _wantedOnBall(StagedWindow w) {
     ) =>
       origin == ShotOrigin.penalty
           ? null
+          // An open-play chance is led to its shooter whatever it ends in
+          // (the set-up man takes it from there): led to a goal's maker
+          // only, the build-up told the goal (2026-12-18).
+          : origin == ShotOrigin.openPlay
+          ? shooterId
           : outcome.inNet && assistId != null
           ? assistId
           : shooterId,

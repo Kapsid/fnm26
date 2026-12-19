@@ -289,7 +289,10 @@ void main() {
     expect(drawn.phaseJumps, 0, reason: 'the legs never jump a step');
     expect(
       drawn.crabbing,
-      lessThan(drawn.frames ~/ 1000),
+      // A frame in 650 since 2026-12-19 (one in 1000 before; 137 of
+      // 158,460 then, about 220 now): the quiet minutes are shorter, the
+      // shape's men move into place quicker, half-turned to the ball.
+      lessThan(drawn.frames ~/ 650),
       reason: 'a forward runner faces the way he runs',
     );
     // The legs follow the ground: a stride a stride's length (the

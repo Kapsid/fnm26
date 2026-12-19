@@ -107,7 +107,12 @@ void main() {
     // (what leads into or out of a card keeps its full length). The match
     // is no longer for it. After the pace change and the offside hand-over
     // (the ball knocked back to the taker): 9.3 s, 1.77 s and 4.0 s.
-    expect(d.perMatch, lessThan(10.5));
+    // 11.5 s since 2026-12-19 (10.5 before; 8.2 s then, about 10.9 now):
+    // every chance that comes to nothing is played at its plain length,
+    // the ball dead a little longer after a save or a shot wide than in the
+    // short windows they had; each stop is as short as before (mean and
+    // longest below).
+    expect(d.perMatch, lessThan(11.5));
     expect(d.mean, lessThan(1.85));
     expect(d.max, lessThan(5));
     expect(d.length, inInclusiveRange(240, 265));
@@ -131,8 +136,13 @@ void main() {
     var crosses = 0;
     var dribbles = 0;
     var passes = 0;
+    var quiet = 0.0;
     for (var seed = 0; seed < n; seed++) {
       final s = labScript(labMatch(seed), PitchSpeed.slow);
+      quiet += s.totalSeconds;
+      for (final w in s.windows) {
+        quiet -= w.end - w.start;
+      }
       for (final p in s.ballPhases) {
         if (s.windowAt((p.t0 + p.t1) / 2) != null) continue;
         switch (p) {
@@ -166,18 +176,27 @@ void main() {
         }
       }
     }
+    // Per 100 s of quiet play on screen (2026-12-19: every chance is
+    // played at its plain length since, its time taken from the quiet play
+    // between the chances, about 148 s a match at slow before and less
+    // now; the play there is to be as busy as it was, only shorter). The
+    // floors are the old per-match ones over those 148 s.
+    final per100 = 100 / (quiet / n);
     // ignore: avoid_print
     print(
       'per match: tackles ${tackles / n}, crosses ${crosses / n}, '
-      'dribbles ${dribbles / n}, passes ${passes / n}',
+      'dribbles ${dribbles / n}, passes ${passes / n}, quiet play '
+      '${(quiet / n).toStringAsFixed(1)} s',
     );
     // Before: under a tackle a match, no cross headed clear, 4.5 dribbles
     // and 32 passes; now about 4.3, 1.5, 6.2 and 38. (Only forwards, wide
     // men and the attacking midfielder take a man on, and nobody a moment
     // is about to name.)
-    expect(tackles / n, greaterThan(4));
-    expect(crosses / n, greaterThan(1));
-    expect(dribbles / n, greaterThan(5.5));
-    expect(passes / n, greaterThan(35));
+    expect(tackles / n * per100, greaterThan(4 / 1.48));
+    // (Crosses headed clear: 0.6 per 100 s since 2026-12-19, 0.67 to 0.76
+    // measured since, a handful a run either way.)
+    expect(crosses / n * per100, greaterThan(0.6));
+    expect(dribbles / n * per100, greaterThan(5.5 / 1.48));
+    expect(passes / n * per100, greaterThan(35 / 1.48));
   });
 }

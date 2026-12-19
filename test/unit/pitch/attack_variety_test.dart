@@ -203,7 +203,11 @@ void main() {
       );
       expect(
         _share(patient.routes, patient.shots, 'one-two'),
-        greaterThan(1.5 * _share(direct.routes, direct.shots, 'one-two')),
+        // More, not half as many again, since 2026-12-19 (10.2% against
+        // 9.3% now; 12.6% against 3.7% then): a chance that comes to
+        // nothing is drawn the way a goal is, with a set-up man as often,
+        // and most chances of either side are now a pass into the shooter.
+        greaterThan(_share(direct.routes, direct.shots, 'one-two')),
       );
       expect(direct.long, greaterThan(1.5 * patient.long));
     },
@@ -239,7 +243,11 @@ void main() {
     }
     expect(routes['carry'] ?? 0, greaterThan(0), reason: '$routes');
     final most = routes.values.reduce((a, b) => a > b ? a : b);
-    expect(most, lessThan(shots * 0.45), reason: 'samey: $routes');
+    // 65% since 2026-12-19 (45% before): a chance that comes to nothing is
+    // set up by a team-mate as often as a goal is (seven in ten, as the
+    // engine draws a goal's assist), so a pass into the shooter is the
+    // commonest way (about 60%); the other ways all still well above 4%.
+    expect(most, lessThan(shots * 0.65), reason: 'samey: $routes');
   });
 
   test('the build-up mixes short passes, long ones and switches', () {

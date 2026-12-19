@@ -72,6 +72,10 @@ abstract class _DeadBallPlan extends _Plan {
   /// [paceEnd]), whatever its own ending needs.
   static const double _paceTail = 0.7;
 
+  /// How long after the cut to it ready a free kick still held up is
+  /// taken all the same (see its `ball`).
+  static const double _forcedAfter = 0.5;
+
   /// The end the kick and the delivery are timed to: the window a set
   /// piece whose shot is not a key one has (`StagingContext.plainLength`).
   /// A goal's (or a big chance's) longer window is spent after its shot,
@@ -1396,7 +1400,17 @@ class _FreeKickPlan extends _DeadBallPlan {
         return place(t, now, ballSpot, speed: 10);
       }
       // Never taken until it is set: the wall at 9.15 m, nobody nearer.
-      if (!set) return null;
+      // Cut to ready and still held up a beat after (a man of theirs a
+      // stride inside the 9.15 m as the wall settles): taken all the same,
+      // not left lying to the end of the window (2026-12-19, a free kick
+      // never taken at fast).
+      final forced =
+          secondCut &&
+          t >= heldUntil + _DeadBallPlan._forcedAfter &&
+          ballSet(now) &&
+          tk != null &&
+          tk.distanceTo(ballSpot) <= 1.2;
+      if (!set && !forced) return null;
       if (t < earliest && t < latest) return null;
       if (t < heldUntil) return null;
       taken = true;
@@ -1517,6 +1531,20 @@ class _FreeKickPlan extends _DeadBallPlan {
   }
 
   @override
+  /// [d] for a man of theirs, kept the 9.15 m off the ball until it is
+  /// kicked (2026-12-19: the man a wide shot was to go off stepped in to
+  /// 8.5 m as it was about to be taken, and it never was).
+  PlayerDrive _keepOff(int id, PlayerDrive d, ScriptState now) {
+    if (taken || now.teams[id] != opp || now.keepers.contains(id)) return d;
+    final off = d.target - ballSpot;
+    if (off.length >= wallDistance) return d;
+    final away = off.length < 1e-6 ? toGoal * -1.0 : off.unit;
+    return (
+      target: _clamp(ballSpot + away * wallDistance),
+      maxSpeed: d.maxSpeed,
+    );
+  }
+
   PlayerDrive? steer(int id, double t, ScriptState now) {
     final sh = shot;
     if (sh != null) {
@@ -1525,10 +1553,10 @@ class _FreeKickPlan extends _DeadBallPlan {
       final sm = shotMoment;
       if (sm != null) sh.anchor ??= marks[sm.shooterId];
       final d = sh.drive(id, t, now);
-      if (d != null) return d;
+      if (d != null) return _keepOff(id, d, now);
     }
     final bd = blockerDrive(id, now);
-    if (bd != null) return bd;
+    if (bd != null) return _keepOff(id, bd, now);
     final f = now.flight;
     if (f != null && f.toId == id) return null;
     if (id == taker) {
@@ -1561,7 +1589,20 @@ class _FreeKickPlan extends _DeadBallPlan {
         return (target: at(d, latOf(mark)), maxSpeed: 5);
       }
       if (taken && wall.contains(id)) return (target: mark, maxSpeed: 2);
-      return (target: mark, maxSpeed: wall.contains(id) ? 7 : 6.5);
+      return _keepOff(id, (
+        target: mark,
+        maxSpeed: wall.contains(id) ? 7 : 6.5,
+      ), now);
+    }
+    // Anybody else of theirs who has wandered inside the 9.15 m steps
+    // back out of it.
+    final q = now.players[id];
+    if (q != null &&
+        !taken &&
+        now.teams[id] == opp &&
+        !now.keepers.contains(id) &&
+        q.distanceTo(ballSpot) < wallDistance) {
+      return _keepOff(id, (target: q, maxSpeed: 5), now);
     }
     return null;
   }
