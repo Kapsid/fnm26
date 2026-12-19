@@ -269,8 +269,6 @@ _Sections _sections(
         ),
       ),
       profileMetaDot(),
-      Flexible(child: ProfileChip(managerStyleText(l, m.style))),
-      profileMetaDot(),
       Flexible(
         flex: 0,
         child: Text(
@@ -280,6 +278,14 @@ _Sections _sections(
           softWrap: false,
           style: profileMetaStyle,
         ),
+      ),
+    ],
+    // His style on a line of its own, whole: in the meta row it was cut
+    // ("COUNTER-…") beside a long nation name.
+    notes: [
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: ProfileChip(managerStyleText(l, m.style)),
       ),
     ],
     stats: [
