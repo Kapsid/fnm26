@@ -476,7 +476,7 @@
   "hubEventWorldCupHere": "Le Championnat du monde commence",
   "hubEventWatchFinalsDraw": "Suivre le tirage de la phase finale",
   "hubEventFinalsHere": "La phase finale commence",
-  "hubEventRegionalCupHere": "Coup d’envoi : {cup}",
+  "hubEventRegionalCupHere": "Coup d’envoi : {cup}",
   "hubEventPlayWcRound": "Jouer le prochain tour du Championnat du monde",
   "hubEventPlayCupMatch": "Jouer le prochain match : {cup}",
   "hubEventPlayNationsCupMatch": "Jouer le prochain match de Coupe des Nations",

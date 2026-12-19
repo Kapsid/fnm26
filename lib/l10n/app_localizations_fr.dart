@@ -1730,7 +1730,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String hubEventRegionalCupHere(String cup) {
-    return 'Coup d’envoi : $cup';
+    return 'Coup d’envoi : $cup';
   }
 
   @override
