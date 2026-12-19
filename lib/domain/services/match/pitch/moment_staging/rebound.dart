@@ -79,8 +79,10 @@ class _Rebound {
     }
     if (p.intent != 'rebound') return null;
     if (p.keeperOf(now, p.opp, m.keeperId) == null) return null;
-    // The keeper the shot was at, on the pitch to parry it.
-    if (m.keeperId == null || now.players[m.keeperId] == null) return null;
+    // The keeper the shot was at, on the pitch to parry it (a chance timed
+    // to its plain length that goes wide had no keeper named: theirs).
+    final kid = m.keeperId ?? (p._plain ? p.keeperOf(now, p.opp, null) : null);
+    if (kid == null || now.players[kid] == null) return null;
     // The time it needs: the cut, the shot, the parry, the follow-up and
     // the goal's half second before the cut to the kick-off.
     if (math.min(p.pEnd, c.hardEnd) - now.t <
@@ -162,21 +164,28 @@ class _Rebound {
   /// is seen: he carries it a dozen metres into the box before he strikes
   /// it, the goal four seconds and more after the cut.
   static const double _run = 12;
+
+  /// [_run] for a chance timed to its plain length: as far as he gets in
+  /// its shorter run-in time, so he strikes it in the box (2026-12-19).
+  static const double _plainRun = 6;
   static const double _runTime = 2.4;
 
   /// [_runTime] for a chance timed to its plain length, whatever it ends
   /// in: shorter, to fit it.
-  static const double _plainRunTime = 1.4;
+  static const double _plainRunTime = 1.0;
 
   /// The least a chance timed to its plain length must have left when the
   /// first shot is struck: the parry, the follow-up and its landing.
-  static const double _plainAfterFirst = 3.2;
+  static const double _plainAfterFirst = 2.8;
 
   /// Where the first man picks it up at the cut ([_run] short of [from]).
   Offset2 get approach => !_runs
       ? from
       : p.at(
-          math.max(p.depthOf(from) - _run, PitchDims.length / 2 + 2),
+          math.max(
+            p.depthOf(from) - (p._plain ? _plainRun : _run),
+            PitchDims.length / 2 + 2,
+          ),
           p.latOf(from) * 0.75,
         );
 

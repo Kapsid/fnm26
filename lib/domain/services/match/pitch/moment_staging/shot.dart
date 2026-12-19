@@ -1351,6 +1351,10 @@ class _Shot {
   /// How long he holds it before he rolls it out.
   static const double _holdBeat = 0.9;
 
+  /// How long before the other side's next moment a keeper still rolls
+  /// the ball out after a save (see [_rollOut]).
+  static const double _rollOutClear = 6;
+
   /// The keeper's ball out after a save he held: rolled or thrown to the
   /// man of his nearest him who is free of the shot's crowd, 10 to 35 m
   /// off. Null with nobody to play it to.
@@ -1358,6 +1362,17 @@ class _Shot {
     final kp = now.players[k];
     final side = now.teams[k];
     if (kp == null || side == null) return null;
+    // Only when the ball is his side's to keep for a while: with the other
+    // side's moment soon after, the man he rolled it to had to give it
+    // straight back (keeper_giveaway_scan); he holds it, his own
+    // distribution playing it on.
+    final n = p.c.next;
+    final nm = n == null || n.moments.isEmpty ? null : n.moments.first;
+    if (n != null &&
+        n.start - p.end < _rollOutClear &&
+        (nm == null || nm.teamNationId != side)) {
+      return null;
+    }
     int? best;
     var bestD = double.infinity;
     for (final id in p.available(now, side, except: {k})) {
@@ -1614,7 +1629,9 @@ const _intentPlain = (
   takeOn: 0.6,
   oneTwo: 1.1,
   cutBack: 1.1,
-  rebound: 1.6,
+  // More often than the others' weight says: a rebound needs more of the
+  // window than most chances have, and is let go when it has not.
+  rebound: 1.8,
 );
 
 class _OpenShotPlan extends _Plan {
@@ -1717,7 +1734,7 @@ class _OpenShotPlan extends _Plan {
     final reboundable =
         m.origin == ShotOrigin.openPlay &&
         _boxZone(m.zone) &&
-        m.keeperId != null &&
+        (m.keeperId != null || _plain) &&
         m.outcome != ShotOutcome.disallowed;
     final iw = _plain
         ? _intentPlain
@@ -2091,8 +2108,11 @@ class _OpenShotPlan extends _Plan {
           );
     final extra = <int, Offset2>{};
     if (m.outcome == ShotOutcome.blocked) {
-      // The man who blocks it is right on him.
-      final lane = spot + (goal - spot).unit * 2.0;
+      // The man who blocks it is right on him; for a run in, goal-side of
+      // where he will strike it, to step across as he gets there (2026-12-19:
+      // on him for the whole run, the men round the ball bunched).
+      final from = run && _plain ? zone : spot;
+      final lane = from + (goal - from).unit * 2.0;
       final defs = available(now, opp).where((o) => !now.keepers.contains(o));
       final b = nearest(now, defs, lane);
       if (b != null) {
@@ -2294,7 +2314,14 @@ class _OpenShotPlan extends _Plan {
       // In the box he gets right to it: a stride short of a spot near
       // its edge is a shot from outside it.
       final reach = depthOf(zone) >= _goalLine - 16.5 ? 0.8 : 2.0;
-      final near = sp.distanceTo(_strikeFrom(now)) < reach;
+      // (A shot from distance timed to its plain length: struck once he is
+      // within range of it, not carried on into the men closing him down,
+      // 2026-12-19.)
+      final near =
+          sp.distanceTo(_strikeFrom(now)) < reach ||
+          (_plain &&
+              reach > 1 &&
+              now.ball.distanceTo(goal) <= zone.distanceTo(goal) + 3);
       if (m.header && delivered && car == s) {
         return shot.strike(t, now, fromHeight: headerHeight, by: by);
       }
@@ -3163,7 +3190,10 @@ class _OpenShotPlan extends _Plan {
     final k = keeperOf(now, opp, m.keeperId);
     if (id == k) return (target: shot.keeperSet(now.ball), maxSpeed: 6);
     if (id == shot.blocker) {
-      final from = car == s ? now.ball : zone;
+      // (A chance timed to its plain length: he waits goal-side of the
+      // spot until the man running in is near it.)
+      final near = !_plain || now.ball.distanceTo(zone) < 9;
+      final from = car == s && near ? now.ball : zone;
       final lane = from + (goal - from).unit * 2.0;
       return (target: lane, maxSpeed: 8.8);
     }
@@ -3265,6 +3295,33 @@ class _OpenShotPlan extends _Plan {
       final p = now.players[id]!;
       return (target: at(depthOf(p) + 3, latOf(p)), maxSpeed: 3);
     }
+    // Before the strike in a chance timed to its plain length, a man of
+    // theirs the chance does not name keeps off the ball outside their
+    // area: the one on the shooter and the one in its path close him,
+    // not a third (2026-12-19: every chance now played as a goal's was,
+    // three of them round the ball five times as often).
+    final q = now.players[id];
+    if (_plain &&
+        !shot.struck &&
+        q != null &&
+        now.teams[id] == opp &&
+        !now.keepers.contains(id) &&
+        id != marker &&
+        id != shot.blocker &&
+        id != closer &&
+        id != beaten &&
+        id != shot.ownGoalBy &&
+        depthOf(now.ball) < _goalLine - 16.5 &&
+        depthOf(q) < _goalLine - 16.5 &&
+        q.distanceTo(now.ball) < _thirdManOff) {
+      final away = (q - now.ball).unit;
+      // (Backing off facing the ball: no quicker than a man can that way.)
+      return (target: now.ball + away * (_thirdManOff + 0.5), maxSpeed: 2.8);
+    }
     return react(id, now);
   }
+
+  /// How far off the ball a man of theirs the chance does not name keeps
+  /// before the strike (see [steer]).
+  static const double _thirdManOff = 5.2;
 }

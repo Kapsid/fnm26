@@ -144,8 +144,12 @@ void main() {
         final prefs = await SharedPreferences.getInstance();
         expect(prefs.getString(kPitchZoomPrefsKey), 'x2');
       });
-      // The camera eases in.
-      for (var i = 0; i < 120; i++) {
+      // The camera eases in. (2026-12-19: the camera goes wider for a
+      // long ball in flight, by design, and with the quiet play between the
+      // chances shorter one can be in the air two seconds in: it eases in
+      // within five seconds, whatever the ball does.)
+      final want = PitchZoom.x2.magFor(state.debugCamera.viewport) * 0.95;
+      for (var i = 0; i < 300 && state.debugCamera.scale <= want; i++) {
         await tester.pump(const Duration(milliseconds: 16));
       }
       expect(

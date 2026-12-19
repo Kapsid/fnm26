@@ -144,8 +144,11 @@ void main() {
           expect(f.at.y, inInclusiveRange(0, PitchDims.width), reason: why);
         }
         // Held up for the whole hold unless a cut takes the picture away.
+        // (2026-12-19: and lowered before it, when the cut leaves the
+        // lift's time to: a cut 0.05 s after the hold, as the quiet play
+        // between moments is shorter now, finds it on its way down.)
         final full = show.cardAt + RefereeCardShow.hold;
-        if (show.until > full) {
+        if (show.until >= full + RefereeCardShow.lift) {
           final held = show.frameAt(full - 0.01)!;
           expect(held.card, RefereeCard.red, reason: why);
           expect(held.raise, closeTo(1, 1e-6), reason: why);

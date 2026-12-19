@@ -186,9 +186,14 @@ void main() {
         painter.offsideLineAt(flag.t + ActorsPainter.offsideLineHold + 0.5),
         isNull,
       );
-      // Nowhere near any flag: none.
-      final quiet = flags.first.t / 2;
-      expect(flags.every((f) => (f.t - quiet).abs() > 5), isTrue);
+      // Nowhere near any flag: none. (2026-12-19: the first flag can come
+      // in the first ten seconds now the quiet play between the chances is
+      // shorter; the first stretch more than 5 s from every flag.)
+      var quiet = 0.0;
+      while (flags.any((f) => (f.t - quiet).abs() <= 5)) {
+        quiet += 0.5;
+      }
+      expect(quiet, lessThan(m.script.totalSeconds));
       expect(painter.offsideLineAt(quiet), isNull);
       await tester.pumpWidget(const SizedBox());
     });

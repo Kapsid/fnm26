@@ -268,7 +268,10 @@ void main() {
           p.plainChanceSeconds(m),
           closeTo(PitchPacer.chancePlainFor(m as ShotMoment, sp), 1e-9),
         );
-        expect(p.plainChanceSeconds(m), greaterThanOrEqualTo(2.2));
+        expect(
+          p.plainChanceSeconds(m),
+          greaterThanOrEqualTo(PitchPacer.chancePlainOf(sp) * 0.7 - 1e-9),
+        );
       }
       // The same moment had it ended otherwise: the same plain length.
       expect(p.plainChanceSeconds(goal), p.plainChanceSeconds(wide));

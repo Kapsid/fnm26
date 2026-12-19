@@ -281,26 +281,26 @@ class PitchPacer {
 
   /// The least quiet-minute length the quiet play's passing is paced to
   /// (the longer a minute's play has to cover in a second, the longer the
-  /// ball is played): about what a quiet minute had at this speed before
-  /// 2026-12-19. Every chance played at its plain length since takes its
+  /// ball is played): about the shortest a quiet minute had at this speed
+  /// before 2026-12-19. Every chance played at its plain length since takes its
   /// time from the quiet minutes, and the play between the chances is to
   /// look as it did, only shorter (with the minute's own length, a
   /// patient side's passing went as long as a direct one's).
   double get passPaceSeconds => switch (_speed) {
-    PitchSpeed.slow => 2.0,
-    PitchSpeed.mid => 1.3,
-    PitchSpeed.fast => 0.55,
-    PitchSpeed.turbo => 0.28,
+    PitchSpeed.slow => 1.4,
+    PitchSpeed.mid => 0.9,
+    PitchSpeed.fast => 0.38,
+    PitchSpeed.turbo => 0.2,
   };
 
-  /// The least a quiet minute gets at [speed]: at the quickest two less,
+  /// The least a quiet minute gets at [speed]: at the two quickest less,
   /// the time every chance is played at its plain length taken from the
   /// quiet play between them (2026-12-19; until then [minQuietSeconds]
   /// at every speed, the minor chances left out or cut short there).
   static double minQuietOf(PitchSpeed speed) => switch (speed) {
     PitchSpeed.slow || PitchSpeed.mid => minQuietSeconds,
     PitchSpeed.fast => 0.1,
-    PitchSpeed.turbo => 0.02,
+    PitchSpeed.turbo => 0.01,
   };
 
   static const double _shot = 3.5;
@@ -379,7 +379,7 @@ class PitchPacer {
     PitchSpeed.slow => 5.4,
     PitchSpeed.mid => 5.0,
     PitchSpeed.fast => 4.6,
-    PitchSpeed.turbo => 3.2,
+    PitchSpeed.turbo => 2.7,
   };
 
   /// The weight an open-play chance has in a match's eventfulness at the
@@ -430,13 +430,12 @@ class PitchPacer {
   /// How far over its budget the screen runs at [speed] (2026-12-19;
   /// before, up to 0.12 for the goals' build-ups alone): the same for
   /// every match whatever its chances end in, set so a match runs as long
-  /// on average as it did then. At the quickest none (it never had
-  /// build-ups to run over for); at fast less, its crowded matches
+  /// on average as it did then. At fast less, its crowded matches
   /// already running over on their moments.
   static double _overrunOf(PitchSpeed speed) => switch (speed) {
     PitchSpeed.slow || PitchSpeed.mid => 0.04,
     PitchSpeed.fast => 0.02,
-    PitchSpeed.turbo => 0,
+    PitchSpeed.turbo => 0.04,
   };
 
   /// The most of the open time beyond the quiet minutes' floor the

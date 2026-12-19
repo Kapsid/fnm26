@@ -2368,7 +2368,12 @@ void _ownerFeedbackTests() {
             _ready(tester) &&
             _clock(tester).playing &&
             _pb(tester).pacer == _clock(tester).pacer &&
-            find.text(label).evaluate().isNotEmpty,
+            find.text(label).evaluate().isNotEmpty &&
+            // A change of speed takes over once the moment on show has
+            // played (2026-12-19: with every chance at its plain length
+            // the tap now often lands in one; the wait was read before
+            // the hand-over).
+            _clock(tester).speed == rate,
       );
       expect(_clock(tester).speed, rate, reason: label);
       // A quarter of a second of real time is rate x as much screen time.

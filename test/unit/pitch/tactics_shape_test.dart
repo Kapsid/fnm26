@@ -18,7 +18,10 @@ import '../../helpers/fixtures.dart';
 /// Home is a 4-3-3 (nation 1): slot k is player 100 + k, the back four
 /// 101 to 104, the front three 108 to 110.
 
-const _seeds = 6;
+// 40 since 2026-12-19 (6 before): every chance is played at its plain
+// length now, its time taken from the quiet play between them, and six
+// matches no longer gave the hundred quiet frames the shape is read over.
+const _seeds = 40;
 
 MatchTeam _side(int nation, Formation f, TacticalInstructions i) => MatchTeam(
   nationId: nation,
