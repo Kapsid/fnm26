@@ -24,13 +24,14 @@ Future<SeededSave> _open(
     '${conf == null ? '' : '&conf=${conf.name}'}',
     size: size,
   );
-  await tester.pump(const Duration(milliseconds: 1200));
+  // The whole ceremony: the trophy, the ring, the words, the button.
+  await tester.pump(const Duration(seconds: 8));
   return save;
 }
 
 void main() {
   for (final size in kTabletSizes) {
-    testWidgets('the trophy beside the words, full screen, $size', (
+    testWidgets('the ring of flags beside the words, full screen, $size', (
       tester,
     ) async {
       await _open(tester, size);
@@ -48,7 +49,9 @@ void main() {
                   .first,
             )
             .dx,
-        lessThan(tester.getCenter(find.text(enL.tourSharedFinalsAreHere)).dx),
+        lessThan(
+          tester.getCenter(find.byKey(TournamentKickoffScreen.infoKey)).dx,
+        ),
       );
       await tester.pumpWidget(const SizedBox());
     });
