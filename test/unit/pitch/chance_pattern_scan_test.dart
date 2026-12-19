@@ -88,14 +88,51 @@ void main() {
     // a goal is coming"), so a take-on scores about as often as the
     // chances it is drawn for: 21% (30-55% while a goal drew its own
     // weights, more of them take-ons).
-    expect(rate('takeOn'), inInclusiveRange(0.12, 0.55), reason: 'take-on');
+    // 8% at the least since 2026-12-20 (12% before; 21% then, 11% now): a
+    // run at a man is drawn from the side's way of playing and the time
+    // the chance has, no longer more often for a bigger chance.
+    expect(rate('takeOn'), inInclusiveRange(0.08, 0.55), reason: 'take-on');
     // Through on the keeper: a big chance, scored about one time in three.
     // 17% at the least since 2026-12-19 (20% before; 22% then, 20% now): a
     // ball through is drawn as often whatever the chance ends in.
     expect(rate('through'), inInclusiveRange(0.17, 0.50), reason: '1v1');
     expect(rate('rebound'), inInclusiveRange(0.20, 0.45), reason: 'rebound');
     expect(rate('header'), inInclusiveRange(0.10, 0.30), reason: 'header');
-    expect(rate('longShot'), inInclusiveRange(0.02, 0.12), reason: 'long');
+    // 1.5% at the least since 2026-12-20 (2% before; 3% then, 2.0% now):
+    // a shot from distance is now laid back to him, or comes at the end of
+    // a break or a run in off the flank, as often as it is hit as it comes,
+    // whatever it ends in; what is left as a plain long shot scores as
+    // the engine's long shots do (2% with the lay-offs, 12 of 655).
+    expect(rate('longShot'), inInclusiveRange(0.015, 0.12), reason: 'long');
+    // 2026-12-20, the new patterns (owner: "add more types of actions"),
+    // each drawn as often whatever the chance ends in: a low cross after
+    // an overlap or a switch of play (from the box, a big chance: 35% and
+    // 32% scored), a break (14%), a ball laid back for a shot from
+    // distance (1%, a long shot), a run in off the flank (19%).
+    expect(rate('overlap'), inInclusiveRange(0.10, 0.50), reason: 'overlap');
+    expect(rate('switch'), inInclusiveRange(0.10, 0.50), reason: 'switch');
+    expect(rate('counter'), inInclusiveRange(0.05, 0.35), reason: 'counter');
+    expect(rate('layOff'), inInclusiveRange(0.0, 0.10), reason: 'lay-off');
+    expect(
+      rate('cutInside'),
+      inInclusiveRange(0.05, 0.40),
+      reason: 'cut inside',
+    );
+    // Every pattern shown, none most of the chances.
+    for (final p in [
+      'through',
+      'takeOn',
+      'oneTwo',
+      'cutBack',
+      'overlap',
+      'switch',
+      'counter',
+      'layOff',
+      'cutInside',
+      'rebound',
+    ]) {
+      expect(shots[p] ?? 0, greaterThan(25), reason: '$p too rare: $shots');
+    }
     for (final p in goals.keys) {
       expect(
         goals[p]! / allGoals,

@@ -42,7 +42,10 @@ FlightPhase? _shotFlight(PitchScript s, StagedWindow w, ShotMoment m) {
         (p) =>
             !p.pass &&
             !p.resting &&
-            p.t1 >= cue.t - 0.05 &&
+            // (Never one that ends as the cue comes, as the figures read
+            // it since 2026-12-20: a one-two's short ball back to the
+            // shooter was taken for his shot.)
+            p.t1 > cue.t + 0.05 &&
             p.t0 <= cue.t + 0.6,
       )
       .firstOrNull;
