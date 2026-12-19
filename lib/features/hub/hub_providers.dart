@@ -125,6 +125,7 @@ import 'package:fnm/features/friendlies/friendlies_providers.dart'
     show friendliesPlanProvider;
 import 'package:fnm/features/friendlies/warm_up_providers.dart';
 import 'package:fnm/features/hub/draw_reveal.dart';
+import 'package:fnm/features/hub/history_top_up.dart';
 import 'package:fnm/features/hub/hub_event.dart'
     show
         HubEvent,
@@ -355,6 +356,9 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
 
   final career = await careerRepo.byId(careerId);
   if (career == null) return null;
+  // A save updated to a release with new real editions files them as it
+  // opens (see [historyTopUpProvider]).
+  await ref.read(historyTopUpProvider(careerId).future);
 
   // Independent reads, issued together (Future.wait rethrows the first
   // error as it is).

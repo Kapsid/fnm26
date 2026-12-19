@@ -968,6 +968,20 @@ abstract interface class CompetitionRepository {
     required int toYear,
   });
 
+  /// Rewrites the placings and final score of [competition]'s [year]
+  /// honour, its champion and hosts kept (a save heal: a real edition filed
+  /// with a placing the record has since corrected). No row, no change.
+  Future<void> amendHonourPlacings({
+    required int careerId,
+    required String competition,
+    required int year,
+    required int runnerUpId,
+    int? thirdId,
+    int? thirdId2,
+    int? finalHomeScore,
+    int? finalAwayScore,
+  });
+
   /// The roll of honour for the save, newest first.
   Future<List<Honour>> honours(int careerId);
 

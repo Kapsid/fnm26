@@ -337,6 +337,47 @@ void main() {
       'Egypt': 1,
       'Algeria': 1,
     });
+    // Runners-up and third places as the record has them (checked on
+    // 2026-12-19): 2002 and 2025 played no third-place match and share it.
+    expect(
+      {for (final e in mine) e.year: e.runnerUp},
+      {
+        1963: 'Syria',
+        1964: 'Libya',
+        1966: 'Syria',
+        1985: 'Bahrain',
+        1988: 'Syria',
+        1992: 'Saudi Arabia',
+        1998: 'Qatar',
+        2002: 'Bahrain',
+        2012: 'Libya',
+        2021: 'Tunisia',
+        2025: 'Jordan',
+      },
+    );
+    expect(
+      {for (final e in mine) e.year: e.third},
+      {
+        1963: 'Lebanon',
+        1964: 'Lebanon',
+        1966: 'Libya',
+        1985: 'Saudi Arabia',
+        1988: 'Egypt',
+        1992: 'Kuwait',
+        1998: 'Kuwait',
+        2002: null,
+        2012: 'Iraq',
+        2021: 'Qatar',
+        2025: null,
+      },
+    );
+    for (final year in [2002, 2025]) {
+      final shared = RegionalHistory.bronzes['${cup.name}|$year']!;
+      expect(names, containsAll([shared.$1, shared.$2]));
+    }
+    for (final e in mine) {
+      if (e.third != null) expect(names, contains(e.third));
+    }
     // A save holding every other cup's history is seeded with its own.
     expect(
       RegionalHistory.latestOfEachCup.map((e) => e.competition),

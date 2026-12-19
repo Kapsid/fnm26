@@ -453,15 +453,17 @@ abstract final class RegionalHistory {
     ),
     // --- Pan-Arab Cup (the real cup of the Arab nations of Asia and Africa,
     // filed from its first edition in 1963; played irregularly until the
-    // modern editions of 2021 and 2025, every four years since). Scores the
-    // record does not settle are left out.
+    // modern editions of 2021 and 2025, every four years since). Checked
+    // against the record on 2026-12-19: 1964's runner-up is Libya (Lebanon
+    // third), 1985's final 1-0, and every third place decided is filed (2002
+    // and 2025 played none and share it, see [bronzes]).
     (
       year: 1963,
       competition: 'Pan-Arab Cup',
       hosts: ['Lebanon'],
       champion: 'Tunisia',
       runnerUp: 'Syria',
-      third: null,
+      third: 'Lebanon',
       finalHome: null, // a round-robin, no final
       finalAway: null,
     ),
@@ -470,8 +472,8 @@ abstract final class RegionalHistory {
       competition: 'Pan-Arab Cup',
       hosts: ['Kuwait'],
       champion: 'Iraq',
-      runnerUp: 'Lebanon',
-      third: null,
+      runnerUp: 'Libya',
+      third: 'Lebanon',
       finalHome: null, // a round-robin, no final
       finalAway: null,
     ),
@@ -481,7 +483,7 @@ abstract final class RegionalHistory {
       hosts: ['Iraq'],
       champion: 'Iraq',
       runnerUp: 'Syria',
-      third: null,
+      third: 'Libya',
       finalHome: 2,
       finalAway: 1,
     ),
@@ -491,9 +493,9 @@ abstract final class RegionalHistory {
       hosts: ['Saudi Arabia'],
       champion: 'Iraq',
       runnerUp: 'Bahrain',
-      third: null,
-      finalHome: null, // score not filed
-      finalAway: null,
+      third: 'Saudi Arabia',
+      finalHome: 1,
+      finalAway: 0,
     ),
     (
       year: 1988,
@@ -501,7 +503,7 @@ abstract final class RegionalHistory {
       hosts: ['Jordan'],
       champion: 'Iraq',
       runnerUp: 'Syria',
-      third: null,
+      third: 'Egypt',
       finalHome: 1, // won on penalties
       finalAway: 1,
     ),
@@ -511,7 +513,7 @@ abstract final class RegionalHistory {
       hosts: ['Syria'],
       champion: 'Egypt',
       runnerUp: 'Saudi Arabia',
-      third: null,
+      third: 'Kuwait',
       finalHome: 3,
       finalAway: 2,
     ),
@@ -521,7 +523,7 @@ abstract final class RegionalHistory {
       hosts: ['Qatar'],
       champion: 'Saudi Arabia',
       runnerUp: 'Qatar',
-      third: null,
+      third: 'Kuwait',
       finalHome: 3,
       finalAway: 1,
     ),
@@ -532,7 +534,7 @@ abstract final class RegionalHistory {
       champion: 'Saudi Arabia',
       runnerUp: 'Bahrain',
       third: null,
-      finalHome: 1,
+      finalHome: 1, // after extra time
       finalAway: 0,
     ),
     (
@@ -541,7 +543,7 @@ abstract final class RegionalHistory {
       hosts: ['Saudi Arabia'],
       champion: 'Morocco',
       runnerUp: 'Libya',
-      third: null,
+      third: 'Iraq',
       finalHome: 1, // won on penalties
       finalAway: 1,
     ),
@@ -831,6 +833,7 @@ abstract final class RegionalHistory {
     'Southeast Asian Championship|2022': ('Indonesia', 'Malaysia'),
     'Southeast Asian Championship|2024': ('Philippines', 'Singapore'),
     'Southeast Asian Championship|2026': ('Malaysia', 'Singapore'),
+    'Pan-Arab Cup|2002': ('Jordan', 'Morocco'),
     'Pan-Arab Cup|2025': ('United Arab Emirates', 'Saudi Arabia'),
     'Southern African Cup|1999': ('Eswatini', 'Zambia'),
     'Southern African Cup|2000': ('South Africa', 'Angola'),

@@ -9,6 +9,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/features/career/career_providers.dart' show CareerService;
+import 'package:fnm/features/hub/history_top_up.dart';
 
 /// One regional cup's page: its latest edition of the cycle (groups and
 /// knockout ties) or, before the cycle's first, the year of the next one,
@@ -44,6 +45,9 @@ regionalCupProvider = FutureProvider.autoDispose
       final careerId = arg.careerId;
       final career = await ref.watch(careerRepositoryProvider).byId(careerId);
       if (career == null) return null;
+      // Its roll of honour holds the real editions even in a save opened
+      // straight onto this page after an update.
+      await ref.read(historyTopUpProvider(careerId).future);
       final cup = RegionalCups.all
           .where((c) => c.letter == arg.letter)
           .firstOrNull;
