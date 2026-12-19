@@ -19761,6 +19761,16 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return 'Játékjogosult: $year-ben vagy később születettek';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return '$year-ben született: belefér a korhatárba, amely a teljes ciklusra szól';
+  }
+
+  @override
   String get youthTeamSquad => 'Keret';
 
   @override

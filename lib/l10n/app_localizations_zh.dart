@@ -19111,6 +19111,16 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return '参赛资格：$year年或之后出生';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return '$year年出生：在整个周期固定的年龄线之内';
+  }
+
+  @override
   String get youthTeamSquad => '阵容';
 
   @override

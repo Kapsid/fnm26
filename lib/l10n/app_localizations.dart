@@ -30106,6 +30106,18 @@ abstract class AppLocalizations {
   /// **'Born {year} or later'**
   String youthTeamEligibility(String year);
 
+  /// Youth call-up screen: the birth-year cut-off of the side's current edition (a year fixed for the whole two-year cycle).
+  ///
+  /// In en, this message translates to:
+  /// **'Eligible: born {year} or later'**
+  String callUpYouthEligible(String year);
+
+  /// Youth call-up row: a player older than the side's name (e.g. 22 in the U-21) is still eligible, because he was born within the cut-off year, which is fixed for the whole cycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Born {year}: within the cut-off, fixed for the whole cycle'**
+  String callUpYouthOverAge(String year);
+
   /// Youth team card: the squad preview heading.
   ///
   /// In en, this message translates to:

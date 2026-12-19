@@ -19720,6 +19720,16 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return 'पात्र: $year या उसके बाद जन्मे';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return '$year में जन्मे: पूरे चक्र के लिए तय सीमा के भीतर';
+  }
+
+  @override
   String get youthTeamSquad => 'दल';
 
   @override

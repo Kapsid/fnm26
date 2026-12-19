@@ -208,7 +208,21 @@ class _CallUpTabletLayout extends StatelessWidget {
             width: 44,
             numeric: true,
             sortKey: (p) => p.age,
-            cell: (p) => Text('${p.age}'),
+            // An over-age youth player: his age in the accent, and why he
+            // is eligible a long-press away.
+            cell: (p) => switch (state.ref
+                .watch(tacticsHostProvider)
+                .youthOverAgeBirthYear(p)) {
+              final born? => Tooltip(
+                key: CallUpScreen.overAgeKey(p.id),
+                message: l.callUpYouthOverAge('$born'),
+                child: Text(
+                  '${p.age}*',
+                  style: const TextStyle(color: AppColors.primary),
+                ),
+              ),
+              null => Text('${p.age}'),
+            },
           ),
           GridColumn<Player>(
             id: 'ovr',
@@ -275,6 +289,16 @@ class _CallUpTabletLayout extends StatelessWidget {
                           : AppColors.error,
                     ),
                   ),
+                  // A youth side: the edition's birth-year cut-off.
+                  if (state.ref.watch(tacticsHostProvider).youthCutYear
+                      case final cut?)
+                    Text(
+                      l.callUpYouthEligible('$cut'),
+                      key: CallUpScreen.youthCutKey,
+                      style: AppTypography.labelSmall.copyWith(
+                        color: AppColors.primary,
+                      ),
+                    ),
                 ],
               ),
             ),

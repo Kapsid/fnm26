@@ -4974,6 +4974,8 @@
   "youthTeamsTitle": "Nuorisomaajoukkueet",
   "youthTeamRunByYou": "Johdat joukkuetta itse",
   "youthTeamEligibility": "Syntyneet {year} tai myöhemmin",
+  "callUpYouthEligible": "Pelikelpoiset: syntyneet {year} tai myöhemmin",
+  "callUpYouthOverAge": "Syntynyt {year}: rajan sisällä, joka pätee koko syklin",
   "youthTeamSquad": "Ryhmä",
   "youthTeamShortSquad": "Liian vähän kelpoisia pelaajia: täydennetty nuoremmista",
   "youthTeamReleasedToSenior": "Annettu A-maajoukkueelle",

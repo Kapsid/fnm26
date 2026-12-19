@@ -19891,6 +19891,16 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return 'Pelikelpoiset: syntyneet $year tai myöhemmin';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return 'Syntynyt $year: rajan sisällä, joka pätee koko syklin';
+  }
+
+  @override
   String get youthTeamSquad => 'Ryhmä';
 
   @override

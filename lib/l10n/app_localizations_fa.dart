@@ -19796,6 +19796,16 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return 'واجد شرایط: متولد $year یا بعد از آن';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return 'متولد $year: در محدوده‌ی سنی که برای کل دوره ثابت است';
+  }
+
+  @override
   String get youthTeamSquad => 'تیم';
 
   @override

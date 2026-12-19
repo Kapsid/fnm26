@@ -4974,6 +4974,8 @@
   "youthTeamsTitle": "ทีมเยาวชน",
   "youthTeamRunByYou": "คุณคุมทีมนี้เอง",
   "youthTeamEligibility": "เกิดปี {year} ขึ้นไป",
+  "callUpYouthEligible": "มีสิทธิ์: เกิดปี {year} ขึ้นไป",
+  "callUpYouthOverAge": "เกิดปี {year}: อยู่ในเกณฑ์ที่ใช้ตลอดทั้งรอบ",
   "youthTeamSquad": "ทีมชุดนี้",
   "youthTeamShortSquad": "ผู้เล่นที่มีสิทธิ์ไม่พอ: เติมจากรุ่นอายุที่เล็กกว่า",
   "youthTeamReleasedToSenior": "ปล่อยให้ทีมชุดใหญ่",

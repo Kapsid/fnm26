@@ -19727,6 +19727,16 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return 'Uygun: $year ve sonrası doğumlular';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return '$year doğumlu: tüm döngü boyunca geçerli yaş sınırı içinde';
+  }
+
+  @override
   String get youthTeamSquad => 'Kadro';
 
   @override

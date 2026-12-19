@@ -20005,6 +20005,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return 'Éligibles : nés en $year ou après';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return 'Né en $year : éligible, la date limite vaut pour tout le cycle';
+  }
+
+  @override
   String get youthTeamSquad => 'Effectif';
 
   @override

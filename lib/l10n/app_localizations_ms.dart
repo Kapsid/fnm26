@@ -19787,6 +19787,16 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return 'Layak: lahir $year atau selepasnya';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return 'Lahir $year: dalam had yang ditetapkan untuk seluruh kitaran';
+  }
+
+  @override
   String get youthTeamSquad => 'Skuad';
 
   @override

@@ -4974,6 +4974,8 @@
   "youthTeamsTitle": "Mga youth team",
   "youthTeamRunByYou": "Ikaw ang namamahala sa team na ito",
   "youthTeamEligibility": "Ipinanganak noong {year} pataas",
+  "callUpYouthEligible": "Kwalipikado: ipinanganak noong {year} pataas",
+  "callUpYouthOverAge": "Ipinanganak noong {year}: pasok sa limitasyong nakatakda sa buong siklo",
   "youthTeamSquad": "Squad",
   "youthTeamShortSquad": "Kulang ang puwedeng maglaro: dinagdagan mula sa mas batang grupo",
   "youthTeamReleasedToSenior": "Ibinigay sa senior team",

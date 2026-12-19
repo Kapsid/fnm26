@@ -20149,6 +20149,16 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return 'Pravo nastupa: rođeni $year. ili kasnije';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return 'Rođen $year.: unutar granice za cijeli ciklus';
+  }
+
+  @override
   String get youthTeamSquad => 'Momčad';
 
   @override

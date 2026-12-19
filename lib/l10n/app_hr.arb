@@ -4974,6 +4974,8 @@
   "youthTeamsTitle": "Mlade reprezentacije",
   "youthTeamRunByYou": "Ovu momčad vodite vi",
   "youthTeamEligibility": "Rođeni {year}. ili kasnije",
+  "callUpYouthEligible": "Pravo nastupa: rođeni {year}. ili kasnije",
+  "callUpYouthOverAge": "Rođen {year}.: unutar granice za cijeli ciklus",
   "youthTeamSquad": "Momčad",
   "youthTeamShortSquad": "Premalo igrača: popunjeno iz mlađeg godišta",
   "youthTeamReleasedToSenior": "Ustupljen A-reprezentaciji",

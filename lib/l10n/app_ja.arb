@@ -4974,6 +4974,8 @@
   "youthTeamsTitle": "ユース代表",
   "youthTeamRunByYou": "このチームはあなたが率いる",
   "youthTeamEligibility": "{year}年以降生まれ",
+  "callUpYouthEligible": "出場資格：{year}年以降生まれ",
+  "callUpYouthOverAge": "{year}年生まれ：サイクル全体で固定の基準内",
   "youthTeamSquad": "メンバー",
   "youthTeamShortSquad": "対象選手が足りず、下の年代から補充",
   "youthTeamReleasedToSenior": "A代表に招集",

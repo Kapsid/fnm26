@@ -4974,6 +4974,8 @@
   "youthTeamsTitle": "تیم‌های پایه",
   "youthTeamRunByYou": "این تیم را خودتان هدایت می‌کنید",
   "youthTeamEligibility": "متولد {year} یا بعد از آن",
+  "callUpYouthEligible": "واجد شرایط: متولد {year} یا بعد از آن",
+  "callUpYouthOverAge": "متولد {year}: در محدوده‌ی سنی که برای کل دوره ثابت است",
   "youthTeamSquad": "تیم",
   "youthTeamShortSquad": "بازیکن واجد شرایط کافی نیست: از رده سنی پایین‌تر تکمیل شد",
   "youthTeamReleasedToSenior": "به تیم بزرگسالان سپرده شد",

@@ -19809,6 +19809,16 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return 'Spelberättigade: födda $year eller senare';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return 'Född $year: inom gränsen, som gäller hela cykeln';
+  }
+
+  @override
   String get youthTeamSquad => 'Trupp';
 
   @override

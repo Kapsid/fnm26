@@ -4974,6 +4974,8 @@
   "youthTeamsTitle": "Các đội trẻ",
   "youthTeamRunByYou": "Bạn tự dẫn dắt đội này",
   "youthTeamEligibility": "Sinh từ năm {year} trở về sau",
+  "callUpYouthEligible": "Đủ điều kiện: sinh từ năm {year} trở về sau",
+  "callUpYouthOverAge": "Sinh năm {year}: trong giới hạn áp dụng cho cả chu kỳ",
   "youthTeamSquad": "Đội hình",
   "youthTeamShortSquad": "Không đủ cầu thủ hợp lệ: bổ sung từ lứa dưới",
   "youthTeamReleasedToSenior": "Nhường cho đội tuyển quốc gia",

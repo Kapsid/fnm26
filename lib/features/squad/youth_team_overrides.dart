@@ -27,6 +27,7 @@ import 'package:fnm/domain/repositories/squad_repository.dart';
 import 'package:fnm/domain/repositories/tactics_repository.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/squad/absence_outlook.dart';
+import 'package:fnm/domain/services/squad/youth_eligibility.dart';
 import 'package:fnm/domain/services/squad/youth_squad_selection.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
 import 'package:fnm/domain/services/tactics/youth_tactic_resolver.dart';
@@ -333,6 +334,7 @@ List<Override> youthTeamOverrides({
   required YouthTeamSetup setup,
   required bool readOnly,
   WidgetBuilder? banner,
+  int? agingYears,
 }) {
   Future<Tactic?> tactic(int id) => youthTactic(
     root,
@@ -350,6 +352,14 @@ List<Override> youthTeamOverrides({
         readOnlyBanner: banner,
         maxSquad: YouthSquadSelection.squadSize(level),
         exitRoute: '${Routes.youthHub}?careerId=$careerId',
+        // The edition's birth-year cut-off, said on the call-up screen so a
+        // man of 22 in the U-21 reads as eligible rather than a mistake.
+        youthCutYear: agingYears == null
+            ? null
+            : YouthEligibility.currentCutYear(level, agingYears),
+        youthSeasonYear: agingYears == null
+            ? null
+            : YouthEligibility.seasonYear(agingYears),
       ),
     ),
     // The side's own state, bound to its team id.
@@ -537,9 +547,12 @@ class YouthTeamRoute extends ConsumerWidget {
     }
     final teams = ref.watch(youthTeamsProvider(careerId)).valueOrNull;
     final team = teams?.where((t) => t.level == level).firstOrNull;
-    if (team == null) {
+    // The pools' aging year, for the edition's cut-off the screens state.
+    final pools = ref.watch(youthPoolsProvider(careerId));
+    if (team == null || pools.isLoading && !pools.hasValue) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
+    final agingYears = pools.valueOrNull?.agingYears;
     final setup = team.setup;
     final linked = !callUps && setup.tacticSource == YouthTacticSource.senior;
     final readOnly = setup.hasCoach || linked;
@@ -586,6 +599,7 @@ class YouthTeamRoute extends ConsumerWidget {
         setup: setup,
         readOnly: readOnly,
         banner: banner,
+        agingYears: agingYears,
       ),
       child: callUps
           ? CallUpScreen(careerId: careerId)

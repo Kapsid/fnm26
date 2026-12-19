@@ -19925,6 +19925,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return 'Elegibles: nacidos en $year o después';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return 'Nacido en $year: dentro del límite, fijo para todo el ciclo';
+  }
+
+  @override
   String get youthTeamSquad => 'Plantilla';
 
   @override

@@ -4974,6 +4974,8 @@
   "youthTeamsTitle": "युवा टीमें",
   "youthTeamRunByYou": "यह टीम आप चलाते हैं",
   "youthTeamEligibility": "{year} या उसके बाद जन्मे",
+  "callUpYouthEligible": "पात्र: {year} या उसके बाद जन्मे",
+  "callUpYouthOverAge": "{year} में जन्मे: पूरे चक्र के लिए तय सीमा के भीतर",
   "youthTeamSquad": "दल",
   "youthTeamShortSquad": "योग्य खिलाड़ी कम हैं: छोटे आयु वर्ग से पूरा किया गया",
   "youthTeamReleasedToSenior": "सीनियर टीम को दिया गया",

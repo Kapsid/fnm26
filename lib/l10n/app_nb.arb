@@ -4974,6 +4974,8 @@
   "youthTeamsTitle": "Ungdomslandslag",
   "youthTeamRunByYou": "Du styrer laget selv",
   "youthTeamEligibility": "Født {year} eller senere",
+  "callUpYouthEligible": "Spilleberettiget: født {year} eller senere",
+  "callUpYouthOverAge": "Født {year}: innenfor grensen, som gjelder hele syklusen",
   "youthTeamSquad": "Tropp",
   "youthTeamShortSquad": "For få spillere med riktig alder: fylt opp fra årgangen under",
   "youthTeamReleasedToSenior": "Avgitt til A-landslaget",

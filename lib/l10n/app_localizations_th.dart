@@ -19470,6 +19470,16 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return 'มีสิทธิ์: เกิดปี $year ขึ้นไป';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return 'เกิดปี $year: อยู่ในเกณฑ์ที่ใช้ตลอดทั้งรอบ';
+  }
+
+  @override
   String get youthTeamSquad => 'ทีมชุดนี้';
 
   @override

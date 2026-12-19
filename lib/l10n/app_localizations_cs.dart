@@ -20195,6 +20195,16 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return 'Způsobilí: ročník $year a mladší';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return 'Ročník $year: v limitu, platí po celý cyklus';
+  }
+
+  @override
   String get youthTeamSquad => 'Kádr';
 
   @override

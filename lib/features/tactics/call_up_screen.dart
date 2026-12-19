@@ -71,6 +71,12 @@ class CallUpScreen extends ConsumerStatefulWidget {
 
   static const Key tabletLayoutKey = Key('callUps.tabletLayout');
 
+  /// A youth side's birth-year cut-off line.
+  static const Key youthCutKey = Key('callUps.youthCut');
+
+  /// The note on an over-age youth player's row saying why he is eligible.
+  static Key overAgeKey(int playerId) => Key('callUps.overAge.$playerId');
+
   /// The row narrowing [line] to one position.
   static Key positionFilterKey(PositionCategory line) =>
       ValueKey('callUps.positions.${line.name}');
@@ -713,6 +719,24 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
                 banner(context),
               // Who may not be named under a capped selection, and why.
               SelectionAgeCapBanner(careerId: widget.careerId),
+              // A youth side: the edition's birth-year cut-off, so a man
+              // older than the side's name reads as eligible, not a slip.
+              if (ref.watch(tacticsHostProvider).youthCutYear case final cut?)
+                Padding(
+                  key: CallUpScreen.youthCutKey,
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.marginMobile,
+                    AppSpacing.sm,
+                    AppSpacing.marginMobile,
+                    0,
+                  ),
+                  child: Text(
+                    l.callUpYouthEligible('$cut'),
+                    style: AppTypography.labelSmall.copyWith(
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ),
               if (window != null && window.matches.isNotEmpty)
                 _CoverageBanner(
                   window: window,
@@ -953,6 +977,7 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
     final warnings =
         ref.watch(yellowWarningsProvider(widget.careerId)).valueOrNull ??
         const <int, String?>{};
+    final host = ref.watch(tacticsHostProvider);
     final position = _positionFor(pool, category);
     final players =
         pool
@@ -993,6 +1018,7 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
                 condition: condition[p.id],
                 coverage: coverage,
                 saveSeed: saveSeed,
+                overAgeBirthYear: host.youthOverAgeBirthYear(p),
                 // A banned or injured player CAN be named in the squad — real
                 // managers call up someone serving a one-game ban or returning
                 // from a knock, they just can't field them until they're clear.
@@ -1213,7 +1239,12 @@ class _PlayerToggle extends StatelessWidget {
     this.coverage = 1,
     this.yellowWarning = false,
     this.yellowCompetition,
+    this.overAgeBirthYear,
   });
+
+  /// A youth side's over-age man's birth year
+  /// ([TacticsHost.youthOverAgeBirthYear]): the row says why he may be named.
+  final int? overAgeBirthYear;
 
   /// One booking from a ban ("one more yellow = ban"), and in what.
   final bool yellowWarning;
@@ -1325,6 +1356,17 @@ class _PlayerToggle extends StatelessWidget {
               color: AppColors.onSurfaceVariant,
             ),
           ),
+          // Older than the youth side's name, yet eligible: born within
+          // the edition's cut-off (player report, 2026-12-19: a 22-year-old
+          // in the U-21 read as a bug).
+          if (overAgeBirthYear case final born?)
+            Text(
+              l.callUpYouthOverAge('$born'),
+              key: CallUpScreen.overAgeKey(player.id),
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.primary,
+              ),
+            ),
           // One booking from a ban: on this line, which wraps, not beside
           // the name, which on a narrow phone has no room to spare.
           if (yellowWarning) YellowWarningMark(competition: yellowCompetition),

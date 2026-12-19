@@ -4974,6 +4974,8 @@
   "youthTeamsTitle": "Utánpótlás-válogatottak",
   "youthTeamRunByYou": "Ezt a csapatot ön vezeti",
   "youthTeamEligibility": "{year}-ben vagy később születettek",
+  "callUpYouthEligible": "Játékjogosult: {year}-ben vagy később születettek",
+  "callUpYouthOverAge": "{year}-ben született: belefér a korhatárba, amely a teljes ciklusra szól",
   "youthTeamSquad": "Keret",
   "youthTeamShortSquad": "Kevés a játékjogosult: a fiatalabb korosztályból kiegészítve",
   "youthTeamReleasedToSenior": "Átadva a felnőtt csapatnak",

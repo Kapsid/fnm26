@@ -4974,6 +4974,8 @@
   "youthTeamsTitle": "Selecciones juveniles",
   "youthTeamRunByYou": "Tú diriges este equipo",
   "youthTeamEligibility": "Nacidos en {year} o después",
+  "callUpYouthEligible": "Elegibles: nacidos en {year} o después",
+  "callUpYouthOverAge": "Nacido en {year}: dentro del límite, fijo para todo el ciclo",
   "youthTeamSquad": "Plantilla",
   "youthTeamShortSquad": "Faltan jugadores elegibles: completado con la categoría inferior",
   "youthTeamReleasedToSenior": "Cedido a la absoluta",

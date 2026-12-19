@@ -19102,6 +19102,16 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return '出場資格：$year年以降生まれ';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return '$year年生まれ：サイクル全体で固定の基準内';
+  }
+
+  @override
   String get youthTeamSquad => 'メンバー';
 
   @override

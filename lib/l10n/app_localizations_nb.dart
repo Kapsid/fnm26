@@ -19805,6 +19805,16 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return 'Spilleberettiget: født $year eller senere';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return 'Født $year: innenfor grensen, som gjelder hele syklusen';
+  }
+
+  @override
   String get youthTeamSquad => 'Tropp';
 
   @override

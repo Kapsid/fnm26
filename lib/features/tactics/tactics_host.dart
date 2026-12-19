@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/routing/app_router.dart';
+import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/shared/widgets/team_switcher.dart';
 import 'package:go_router/go_router.dart';
@@ -30,6 +31,8 @@ class TacticsHost {
     this.readOnly = false,
     this.readOnlyBanner,
     this.maxSquad,
+    this.youthCutYear,
+    this.youthSeasonYear,
     bool? squadTab,
   }) : _squadTab = squadTab;
 
@@ -67,6 +70,33 @@ class TacticsHost {
 
   /// The most players a squad may name (null: the senior side's maximum).
   final int? maxSquad;
+
+  /// A youth side's birth-year cut-off for its current edition
+  /// (`YouthEligibility.currentCutYear`): born in it or later may be named.
+  /// Null for the senior side.
+  final int? youthCutYear;
+
+  /// The calendar year the youth side picks in
+  /// (`YouthEligibility.seasonYear`), so a player's birth year can be read
+  /// off his age. Null for the senior side.
+  final int? youthSeasonYear;
+
+  /// The birth year of [p] when he is older than the youth side's name
+  /// says (21 and up for the U-21, 19 and up for the U-19) yet eligible:
+  /// the cut-off is a birth year fixed for the whole two-year cycle, as in
+  /// real youth football, so a U-21 can field a man of 22 or 23 at its
+  /// finals. Null when he is not over-age, or for the senior side.
+  int? youthOverAgeBirthYear(Player p) {
+    final season = youthSeasonYear;
+    if (youthCutYear == null || season == null) return null;
+    final nominal = switch (team) {
+      TeamLevel.u21 => 21,
+      TeamLevel.u19 => 19,
+      TeamLevel.senior => null,
+    };
+    if (nominal == null || p.age < nominal) return null;
+    return season - p.age;
+  }
 
   final bool? _squadTab;
 

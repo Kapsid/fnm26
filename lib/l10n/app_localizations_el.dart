@@ -19923,6 +19923,16 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return 'Δικαίωμα συμμετοχής: γεννημένοι το $year ή αργότερα';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return 'Γεννήθηκε το $year: εντός του ορίου, που ισχύει για όλο τον κύκλο';
+  }
+
+  @override
   String get youthTeamSquad => 'Ρόστερ';
 
   @override

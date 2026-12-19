@@ -19892,6 +19892,16 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return 'Допустими: родени $year или по-късно';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return 'Роден $year: в рамките на границата за целия цикъл';
+  }
+
+  @override
   String get youthTeamSquad => 'Състав';
 
   @override

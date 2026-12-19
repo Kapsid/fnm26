@@ -19153,6 +19153,16 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return '출전 자격: $year년 이후 출생';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return '$year년생: 사이클 전체에 적용되는 기준 이내';
+  }
+
+  @override
   String get youthTeamSquad => '선수단';
 
   @override

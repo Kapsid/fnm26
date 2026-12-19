@@ -20134,6 +20134,16 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return 'المؤهلون: مواليد $year فما بعد';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return 'مواليد $year: ضمن الحد المعتمد للدورة كاملة';
+  }
+
+  @override
   String get youthTeamSquad => 'التشكيلة';
 
   @override

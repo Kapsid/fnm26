@@ -4974,6 +4974,8 @@
   "youthTeamsTitle": "Reprezentacje młodzieżowe",
   "youthTeamRunByYou": "Ten zespół prowadzisz sam",
   "youthTeamEligibility": "Rocznik {year} i młodsi",
+  "callUpYouthEligible": "Uprawnieni: rocznik {year} i młodsi",
+  "callUpYouthOverAge": "Rocznik {year}: mieści się w limicie obowiązującym przez cały cykl",
   "youthTeamSquad": "Kadra",
   "youthTeamShortSquad": "Za mało uprawnionych: uzupełniono z młodszego rocznika",
   "youthTeamReleasedToSenior": "Oddany do pierwszej reprezentacji",

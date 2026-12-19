@@ -19970,6 +19970,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return 'Spielberechtigt: Jahrgang $year und jünger';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return 'Jahrgang $year: innerhalb des Stichtags, der für den ganzen Zyklus gilt';
+  }
+
+  @override
   String get youthTeamSquad => 'Kader';
 
   @override

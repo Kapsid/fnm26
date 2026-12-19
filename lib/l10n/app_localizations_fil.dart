@@ -19843,6 +19843,16 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return 'Kwalipikado: ipinanganak noong $year pataas';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return 'Ipinanganak noong $year: pasok sa limitasyong nakatakda sa buong siklo';
+  }
+
+  @override
   String get youthTeamSquad => 'Squad';
 
   @override

@@ -33,6 +33,7 @@ import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/squad/youth_competition_providers.dart';
+import 'package:fnm/features/squad/youth_match_host.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/l10n/app_localizations_en.dart';
@@ -481,6 +482,51 @@ void main() {
     expect(setup!.home.xi, hasLength(11));
     expect(setup.away.xi, hasLength(11));
     expect({setup.home.nationId, setup.away.nationId}, contains(team));
+    // His bench: the squad's other men, never a starter.
+    final his = setup.home.nationId == team ? setup.home : setup.away;
+    final starters = {for (final p in his.xi) p.id};
+    expect(setup.bench, isNotEmpty);
+    expect(setup.bench.where((p) => starters.contains(p.id)), isEmpty);
+    // Regression (player report, 2026-12-19): a boy serving a ban, or
+    // injured, was left out of the eleven but sat on the bench and could
+    // come on. Neither may now be among the substitutes.
+    expect(setup.bench.length, greaterThanOrEqualTo(2));
+    final banned = setup.bench[0];
+    final hurt = setup.bench[1];
+    final absences = DriftAbsenceRepository(s.db, team: team);
+    await absences.replace(s.career.id, [
+      PlayerAbsence(playerId: banned.id, banMatches: 1),
+      PlayerAbsence(playerId: hurt.id, injuryMatches: 2),
+    ]);
+    final out = (await youth.matchSetup(s.career.id, first.id))!;
+    final outHis = out.home.nationId == team ? out.home : out.away;
+    final benchIds = {for (final p in out.bench) p.id};
+    expect(benchIds, isNot(contains(banned.id)));
+    expect(benchIds, isNot(contains(hurt.id)));
+    expect(
+      [for (final p in outHis.xi) p.id],
+      isNot(anyOf(contains(banned.id), contains(hurt.id))),
+    );
+    // The live screen's bench is built from it.
+    final preview = youthMatchPreview(
+      setup: out,
+      careerId: s.career.id,
+      mine: team,
+      nations: const {},
+      ground: (
+        stadium: '',
+        city: '',
+        groundNationId: 0,
+        capacity: 1000,
+        attendance: 500,
+        soldOut: false,
+      ),
+    );
+    final previewBench = {for (final p in preview.bench) p.id};
+    expect(previewBench, isNotEmpty);
+    expect(previewBench, isNot(contains(banned.id)));
+    expect(previewBench, isNot(contains(hurt.id)));
+    await absences.replace(s.career.id, const []);
     final result = const MatchEngine().play(
       home: setup.home,
       away: setup.away,

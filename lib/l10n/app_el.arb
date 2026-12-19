@@ -4974,6 +4974,8 @@
   "youthTeamsTitle": "Μικρές εθνικές",
   "youthTeamRunByYou": "Την ομάδα την κουμαντάρετε εσείς",
   "youthTeamEligibility": "Γεννημένοι το {year} ή αργότερα",
+  "callUpYouthEligible": "Δικαίωμα συμμετοχής: γεννημένοι το {year} ή αργότερα",
+  "callUpYouthOverAge": "Γεννήθηκε το {year}: εντός του ορίου, που ισχύει για όλο τον κύκλο",
   "youthTeamSquad": "Ρόστερ",
   "youthTeamShortSquad": "Λίγοι διαθέσιμοι παίκτες: συμπληρώθηκε από τη μικρότερη ηλικία",
   "youthTeamReleasedToSenior": "Δόθηκε στην πρώτη ομάδα",

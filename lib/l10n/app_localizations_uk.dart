@@ -20151,6 +20151,16 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return 'Допускаються: народжені у $year році й пізніше';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return '$year року народження: проходить за віковим порогом усього циклу';
+  }
+
+  @override
   String get youthTeamSquad => 'Склад';
 
   @override

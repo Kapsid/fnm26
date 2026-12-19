@@ -30493,6 +30493,24 @@
       }
     }
   },
+  "callUpYouthEligible": "Eligible: born {year} or later",
+  "@callUpYouthEligible": {
+    "description": "Youth call-up screen: the birth-year cut-off of the side's current edition (a year fixed for the whole two-year cycle).",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "callUpYouthOverAge": "Born {year}: within the cut-off, fixed for the whole cycle",
+  "@callUpYouthOverAge": {
+    "description": "Youth call-up row: a player older than the side's name (e.g. 22 in the U-21) is still eligible, because he was born within the cut-off year, which is fixed for the whole cycle.",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
   "youthTeamSquad": "Squad",
   "@youthTeamSquad": {
     "description": "Youth team card: the squad preview heading."

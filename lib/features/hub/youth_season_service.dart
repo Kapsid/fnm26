@@ -365,7 +365,9 @@ class YouthSeasonService {
   /// The two sides of [fixtureId] as the normal match screen plays them when
   /// the manager takes it over: his side's squad (less its own banned and
   /// injured) in its resolved tactic ("play like the senior side" or its
-  /// own), the opponent's eligible boys in their best XI. Each
+  /// own), the opponent's eligible boys in their best XI, and his [bench]:
+  /// the same available men outside the eleven, so a banned or injured boy
+  /// can no more come on than start. Each
   /// [MatchTeam.nationId] is the youth TEAM id (`TeamId.nationOf` names the
   /// nation for kit and flag). Null when the match is not his or is played.
   /// The screen records the result with [recordPlayed].
@@ -398,10 +400,15 @@ class YouthSeasonService {
       xi: opponentXi,
       instructions: const TacticalInstructions(),
     );
+    final starting = {for (final p in side.xi) p.id};
     return (
       fixture: f,
       home: f.home == mine ? his : them,
       away: f.home == mine ? them : his,
+      bench: [
+        for (final p in side.available)
+          if (!starting.contains(p.id)) p,
+      ],
       neutral: f.stage != YouthStage.qualifying,
       knockout: YouthStage.isKnockout(f.stage),
       rngSeed: YouthMatchSim.rngFor(career.rngSeed, f.id).state,
@@ -1332,6 +1339,7 @@ class YouthSeasonService {
     return _Side(
       plan: plan,
       xi: xi,
+      available: available,
       bestXi: bestXi,
       bonus: bonus,
       devMultiplier: devMultiplier,
@@ -1482,6 +1490,7 @@ class _Side {
   const _Side({
     required this.plan,
     required this.xi,
+    required this.available,
     required this.bestXi,
     required this.bonus,
     required this.devMultiplier,
@@ -1493,6 +1502,9 @@ class _Side {
   /// The plan it plays; [xi] is in its slot order.
   final Tactic plan;
   final List<Player> xi;
+
+  /// The squad less its banned and injured: who may start or come on.
+  final List<Player> available;
   final List<Player> bestXi;
   final int bonus;
 
@@ -1517,6 +1529,10 @@ typedef YouthMatchSetup = ({
   YouthMatch fixture,
   MatchTeam home,
   MatchTeam away,
+
+  /// The manager's substitutes: his squad's available men outside the XI
+  /// (never a banned or injured one), best first as the squad is ordered.
+  List<Player> bench,
   bool neutral,
   bool knockout,
 

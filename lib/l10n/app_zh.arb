@@ -4974,6 +4974,8 @@
   "youthTeamsTitle": "青年队",
   "youthTeamRunByYou": "由你执教",
   "youthTeamEligibility": "{year}年或之后出生",
+  "callUpYouthEligible": "参赛资格：{year}年或之后出生",
+  "callUpYouthOverAge": "{year}年出生：在整个周期固定的年龄线之内",
   "youthTeamSquad": "阵容",
   "youthTeamShortSquad": "符合年龄的球员不足：由下一年龄段补充",
   "youthTeamReleasedToSenior": "放行至成年队",

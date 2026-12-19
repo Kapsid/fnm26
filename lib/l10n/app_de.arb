@@ -4974,6 +4974,8 @@
   "youthTeamsTitle": "Junioren-Nationalteams",
   "youthTeamRunByYou": "Sie führen dieses Team selbst",
   "youthTeamEligibility": "Jahrgang {year} und jünger",
+  "callUpYouthEligible": "Spielberechtigt: Jahrgang {year} und jünger",
+  "callUpYouthOverAge": "Jahrgang {year}: innerhalb des Stichtags, der für den ganzen Zyklus gilt",
   "youthTeamSquad": "Kader",
   "youthTeamShortSquad": "Zu wenige spielberechtigte Spieler: aus dem jüngeren Jahrgang aufgefüllt",
   "youthTeamReleasedToSenior": "An die A-Nationalmannschaft abgegeben",

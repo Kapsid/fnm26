@@ -19662,6 +19662,16 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return 'Đủ điều kiện: sinh từ năm $year trở về sau';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return 'Sinh năm $year: trong giới hạn áp dụng cho cả chu kỳ';
+  }
+
+  @override
   String get youthTeamSquad => 'Đội hình';
 
   @override

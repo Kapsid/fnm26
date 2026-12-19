@@ -9,9 +9,12 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/repositories/drift_squad_repository.dart';
 import 'package:fnm/data/repositories/drift_tactics_repository.dart';
+import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/formation.dart';
+import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
+import 'package:fnm/domain/services/squad/youth_eligibility.dart';
 import 'package:fnm/features/squad/youth_team_overrides.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tactics/call_up_screen.dart';
@@ -20,6 +23,7 @@ import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/features/tactics/tactics_screen.dart';
 import 'package:fnm/shared/widgets/team_switcher.dart';
 
+import '../helpers/fixtures.dart';
 import '../helpers/seeded_save.dart';
 
 /// The tactics and call-up screens for a youth side (plan Task 13): the
@@ -264,6 +268,76 @@ void main() {
       expect(await DriftSquadRepository(db, team: u19).callUps(id), named);
       expect(await DriftSquadRepository(db).callUps(id), seniorBefore);
     });
+  });
+
+  testWidgets(
+    "a U-21's call-ups state the cycle's birth-year cut-off and why an "
+    'over-age man is eligible',
+    (tester) async {
+      // Player report (2026-12-19): a 22-year-old keeper in the U-21 read as
+      // a bug. It is the rule (a birth year fixed for the whole two-year
+      // cycle, `YouthEligibility`), so the screen now says so.
+      final save = await seedSave(tester);
+      final id = save.careerId;
+      await pumpRoute(tester, save, '${Routes.callUps}?careerId=$id&team=u21');
+      final scope = scopeOf(tester, CallUpScreen);
+      final host = scope.read(tacticsHostProvider);
+      expect(host.team, TeamLevel.u21);
+      // A new save: aging year 0, the 2027 edition, born 2004 or later.
+      expect(
+        host.youthCutYear,
+        YouthEligibility.currentCutYear(TeamLevel.u21, 0),
+      );
+      expect(host.youthSeasonYear, 2026);
+      expect(find.byKey(CallUpScreen.youthCutKey), findsOneWidget);
+      expect(find.text(enL.callUpYouthEligible('2004')), findsOneWidget);
+      // Every man the screen offers is within the cut-off; one of 21 and
+      // over carries the note, a younger one does not.
+      final pool = scope.read(squadDataProvider(id)).requireValue!.pool;
+      for (final p in pool) {
+        expect(
+          YouthEligibility.isEligible(p, TeamLevel.u21, 0),
+          isTrue,
+          reason: '${p.name} (${p.age}) is past the cut-off',
+        );
+        final born = host.youthOverAgeBirthYear(p);
+        if (p.age >= 21) {
+          expect(born, 2026 - p.age);
+          expect(born, greaterThanOrEqualTo(2004));
+        } else {
+          expect(born, isNull);
+        }
+      }
+      final keepers = pool
+          .where((p) => p.position.category == PositionCategory.goalkeeper)
+          .toList();
+      for (final p in keepers) {
+        expect(
+          find.byKey(CallUpScreen.overAgeKey(p.id)),
+          p.age >= 21 ? findsOneWidget : findsNothing,
+        );
+      }
+    },
+  );
+
+  test("the over-age note: only past the side's name, only for youth", () {
+    const u21 = TacticsHost(
+      team: TeamLevel.u21,
+      youthCutYear: 2004,
+      youthSeasonYear: 2027,
+    );
+    const u19 = TacticsHost(
+      team: TeamLevel.u19,
+      youthCutYear: 2008,
+      youthSeasonYear: 2027,
+    );
+    Player aged(int age) => player(id: age, nationId: 1, age: age);
+    expect(u21.youthOverAgeBirthYear(aged(20)), isNull);
+    expect(u21.youthOverAgeBirthYear(aged(22)), 2005);
+    expect(u21.youthOverAgeBirthYear(aged(23)), 2004);
+    expect(u19.youthOverAgeBirthYear(aged(18)), isNull);
+    expect(u19.youthOverAgeBirthYear(aged(19)), 2008);
+    expect(TacticsHost.careerHost.youthOverAgeBirthYear(aged(23)), isNull);
   });
 
   testWidgets('the senior screens get no scope', (tester) async {

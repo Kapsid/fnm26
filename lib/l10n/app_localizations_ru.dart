@@ -20085,6 +20085,16 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String callUpYouthEligible(String year) {
+    return 'Допускаются: родившиеся в $year году и позже';
+  }
+
+  @override
+  String callUpYouthOverAge(String year) {
+    return '$year года рождения: проходит по возрастному порогу всего цикла';
+  }
+
+  @override
   String get youthTeamSquad => 'Состав';
 
   @override

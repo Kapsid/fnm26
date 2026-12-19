@@ -12,7 +12,6 @@ import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
-import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart'
     show HeadToHead;
@@ -41,7 +40,6 @@ import 'package:fnm/features/records/head_to_head_providers.dart';
 import 'package:fnm/features/squad/youth_competition_cards.dart'
     show youthEditionLabel, youthStageLabel;
 import 'package:fnm/features/squad/youth_competition_providers.dart';
-import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
 import 'package:fnm/features/tournaments/city_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -68,7 +66,6 @@ MatchPreview youthMatchPreview({
   required int careerId,
   required int mine,
   required Map<int, Nation> nations,
-  required List<Player> bench,
   required MatchGround ground,
 }) {
   final f = setup.fixture;
@@ -97,9 +94,12 @@ MatchPreview youthMatchPreview({
     homeTeam: setup.home,
     awayTeam: setup.away,
     playerNationId: mine,
-    // A keeper on the bench whenever the squad has a spare one.
+    // A keeper on the bench whenever the squad has a spare one. Only the
+    // side's available men ([YouthMatchSetup.bench]): a boy serving a ban or
+    // carrying a knock was left out of the eleven, and the bench read the
+    // whole squad, so he could still come on (player report, 2026-12-19).
     bench: YouthSquadSelection.benchWithKeeper([
-      for (final p in bench)
+      for (final p in setup.bench)
         if (!his.xi.any((x) => x.id == p.id)) p,
     ], kBenchSize),
     saveSeed: setup.rngSeed,
@@ -280,17 +280,12 @@ Future<YouthMatchLoad?> loadYouthMatch(
         t: n.copyWith(id: t, name: '${n.name} ${youthTeamLabel(l, t)}'),
   };
   final cities = await read(countryCitiesProvider.future);
-  final squads = await read(youthSquadsProvider(careerId).future);
-  final bench =
-      squads.where((s) => s.teamId == mine).firstOrNull?.players ??
-      const <Player>[];
   return (
     preview: youthMatchPreview(
       setup: setup,
       careerId: careerId,
       mine: mine,
       nations: nations,
-      bench: bench,
       ground: youthMatchGround(
         fixture: f,
         neutral: setup.neutral,

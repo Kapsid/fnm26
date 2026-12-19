@@ -4974,6 +4974,8 @@
   "youthTeamsTitle": "Jeugdteams",
   "youthTeamRunByYou": "Je leidt dit team zelf",
   "youthTeamEligibility": "Geboren in {year} of later",
+  "callUpYouthEligible": "Speelgerechtigd: geboren in {year} of later",
+  "callUpYouthOverAge": "Geboren in {year}: binnen de grens, die de hele cyclus geldt",
   "youthTeamSquad": "Selectie",
   "youthTeamShortSquad": "Te weinig speelgerechtigde spelers: aangevuld uit de jongere lichting",
   "youthTeamReleasedToSenior": "Afgestaan aan het eerste elftal",
