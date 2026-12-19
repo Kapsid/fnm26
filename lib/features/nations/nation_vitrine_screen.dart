@@ -347,6 +347,12 @@ class _FoldingHeaderDelegate extends SliverPersistentHeaderDelegate {
   final EdgeInsets padding;
   final Color background;
 
+  /// The fold at which the open card has faded out completely.
+  static const double _headerGone = 0.5;
+
+  /// The fold at which the bar starts to fade in.
+  static const double _barFrom = 0.5;
+
   /// The room the open header takes: the page's top inset, the card and the
   /// gap to the tabs.
   double get _open => padding.top + headerH + AppSpacing.sm;
@@ -362,6 +368,10 @@ class _FoldingHeaderDelegate extends SliverPersistentHeaderDelegate {
     final range = maxExtent - minExtent;
     final t = range <= 0 ? 1.0 : (shrinkOffset / range).clamp(0.0, 1.0);
     final top = math.max(minExtent, maxExtent - shrinkOffset) - tabsH;
+    // The open card and the bar share the same strip, so they never show at
+    // once: the card is gone before the bar starts to fade in.
+    final headerOpacity = (1 - t / _headerGone).clamp(0.0, 1.0);
+    final barOpacity = ((t - _barFrom) / (1 - _barFrom)).clamp(0.0, 1.0);
     return ColoredBox(
       color: background,
       child: Padding(
@@ -373,36 +383,39 @@ class _FoldingHeaderDelegate extends SliverPersistentHeaderDelegate {
           children: [
             SizedBox(
               height: top,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  if (t < 1)
-                    Opacity(
-                      opacity: (1 - t).clamp(0.0, 1.0),
-                      child: ClipRect(
-                        child: OverflowBox(
-                          alignment: Alignment.bottomCenter,
-                          minHeight: _open,
-                          maxHeight: _open,
-                          child: Padding(
-                            padding: EdgeInsets.only(
-                              top: padding.top,
-                              bottom: AppSpacing.sm,
+              child: ClipRect(
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    if (headerOpacity > 0)
+                      IgnorePointer(
+                        ignoring: headerOpacity < 1,
+                        child: Opacity(
+                          opacity: headerOpacity,
+                          child: OverflowBox(
+                            alignment: Alignment.bottomCenter,
+                            minHeight: _open,
+                            maxHeight: _open,
+                            child: Padding(
+                              padding: EdgeInsets.only(
+                                top: padding.top,
+                                bottom: AppSpacing.sm,
+                              ),
+                              child: header,
                             ),
-                            child: header,
                           ),
                         ),
                       ),
-                    ),
-                  if (t > 0.6)
-                    Align(
-                      alignment: Alignment.topCenter,
-                      child: Opacity(
-                        opacity: ((t - 0.6) / 0.4).clamp(0.0, 1.0),
-                        child: SizedBox(height: barH, child: bar),
+                    if (barOpacity > 0)
+                      Align(
+                        alignment: Alignment.topCenter,
+                        child: Opacity(
+                          opacity: barOpacity,
+                          child: SizedBox(height: barH, child: bar),
+                        ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
             ),
             SizedBox(height: tabsH, child: tabs),
@@ -866,26 +879,54 @@ class _CollapsedBar extends StatelessWidget {
     return Padding(
       key: NationVitrineScreen.collapsedKey,
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-      child: Row(
-        children: [
-          FlagDisc(n.code, size: 28, highlighted: d.isPlayerNation),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Text(
-              n.name.capsIn(l.localeName),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTypography.titleMedium.copyWith(
-                fontWeight: FontWeight.w800,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final half = box.maxWidth / 2;
+          return Row(
+            children: [
+              FlagDisc(n.code, size: 28, highlighted: d.isPlayerNation),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  n.name.capsIn(l.localeName),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.titleMedium.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
               ),
-            ),
-          ),
-          if (now.rank != null) ...[
-            Text('#${now.rank}', style: style),
-            if (now.movement != 0) _Movement(now.movement),
-          ],
-          if (now.overall != null) Text(' · ${now.overall}', style: style),
-        ],
+              if (now.rank != null || now.overall != null) ...[
+                const SizedBox(width: AppSpacing.sm),
+                // The numbers keep at most half the row, shrinking rather than
+                // pushing the name (already cut short) off a narrow phone.
+                ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: half),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (now.rank != null) ...[
+                          Text('#${now.rank}', style: style),
+                          if (now.movement != 0) _Movement(now.movement),
+                        ],
+                        if (now.overall != null)
+                          Text(
+                            now.rank == null
+                                ? '${now.overall}'
+                                : ' · ${now.overall}',
+                            style: style,
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          );
+        },
       ),
     );
   }
