@@ -2587,6 +2587,34 @@ class DriftCompetitionRepository implements CompetitionRepository {
   }
 
   @override
+  Future<void> amendHonourPlacings({
+    required int careerId,
+    required String competition,
+    required int year,
+    required int runnerUpId,
+    int? thirdId,
+    int? thirdId2,
+    int? finalHomeScore,
+    int? finalAwayScore,
+  }) async {
+    await (_db.update(_db.honours)..where(
+          (t) =>
+              t.careerId.equals(careerId) &
+              t.competition.equals(competition) &
+              t.year.equals(year),
+        ))
+        .write(
+          HonoursCompanion(
+            runnerUpId: Value(runnerUpId),
+            thirdId: Value(thirdId),
+            thirdId2: Value(thirdId2),
+            finalHomeScore: Value(finalHomeScore),
+            finalAwayScore: Value(finalAwayScore),
+          ),
+        );
+  }
+
+  @override
   Future<List<Honour>> honours(int careerId) async {
     final rows =
         await (_db.select(_db.honours)

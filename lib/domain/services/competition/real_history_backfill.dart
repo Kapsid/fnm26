@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/real_history.dart';
+import 'package:fnm/domain/services/competition/regional_history.dart';
 
 /// Tops a save made with an older [RealHistory] up to the current one.
 ///
@@ -12,12 +13,24 @@ import 'package:fnm/domain/services/competition/real_history.dart';
 /// edition the save does not hold yet: a `competition|year` it already has
 /// is left exactly as it is, and no year the career plays itself (after
 /// [lastRealYear]) is ever touched. A marker stamped per [version] makes it
-/// run once; raise [version] whenever [RealHistory.editions] grows.
+/// run once; raise [version] whenever [RealHistory.editions] or
+/// [RegionalHistory.editions] grows or is corrected.
+///
+/// Version 2 (2026-12-19) files the regional cups' real editions too, so a
+/// save opened before its first step past 1.2.2 already shows the Pan-Arab
+/// Cup's roll of honour, and rewrites the placings of the Pan-Arab editions
+/// a save already holds ([corrected]: the 1964 runner-up and every third
+/// place were filed wrong or missing).
 ///
 /// The youth championships need no pass: their real editions are read from
 /// the data on every view (`YouthRealHistory.withSaved`), never stored.
 abstract final class RealHistoryBackfill {
-  static const version = 1;
+  static const version = 2;
+
+  /// The cups whose real editions a save already holds are rewritten to the
+  /// record's placings by [run] (only years up to the last real one, which
+  /// no career ever plays).
+  static const corrected = {'Pan-Arab Cup'};
 
   /// The draw-watched marker kind that records [version] has run.
   static String get marker => 'realHistory:v$version';
@@ -38,6 +51,7 @@ abstract final class RealHistoryBackfill {
       careerId,
       idByName,
       lastRealYear: lastRealYear,
+      amendCorrected: true,
     );
     await comp.markDrawWatched(careerId, 0, marker);
     return filed;
@@ -50,6 +64,7 @@ abstract final class RealHistoryBackfill {
     int careerId,
     Map<String, int> idByName, {
     required int lastRealYear,
+    bool amendCorrected = false,
   }) async {
     int? resolve(String? name) {
       if (name == null || name.isEmpty) return null;
@@ -60,22 +75,39 @@ abstract final class RealHistoryBackfill {
     }
 
     var filed = 0;
-    for (final e in RealHistory.editions) {
+    for (final e in [...RealHistory.editions, ...RegionalHistory.editions]) {
       if (e.year > lastRealYear) continue;
       final champion = resolve(e.champion);
       final runnerUp = resolve(e.runnerUp);
       if (champion == null || runnerUp == null) continue;
-      if (await comp.hasHonour(careerId, e.competition, e.year)) continue;
+      final key = '${e.competition}|${e.year}';
       final shared =
-          RealHistory.continentalBronzes['${e.competition}|${e.year}'];
+          RealHistory.continentalBronzes[key] ?? RegionalHistory.bronzes[key];
+      final thirdId = shared != null ? resolve(shared.$1) : resolve(e.third);
+      final thirdId2 = shared != null ? resolve(shared.$2) : null;
+      if (await comp.hasHonour(careerId, e.competition, e.year)) {
+        if (amendCorrected && corrected.contains(e.competition)) {
+          await comp.amendHonourPlacings(
+            careerId: careerId,
+            competition: e.competition,
+            year: e.year,
+            runnerUpId: runnerUp,
+            thirdId: thirdId,
+            thirdId2: thirdId2,
+            finalHomeScore: e.finalHome,
+            finalAwayScore: e.finalAway,
+          );
+        }
+        continue;
+      }
       await comp.recordHonour(
         careerId: careerId,
         year: e.year,
         competition: e.competition,
         championId: champion,
         runnerUpId: runnerUp,
-        thirdId: shared != null ? resolve(shared.$1) : resolve(e.third),
-        thirdId2: shared != null ? resolve(shared.$2) : null,
+        thirdId: thirdId,
+        thirdId2: thirdId2,
         hostIds: e.hosts.map(resolve).whereType<int>().toList(),
         finalHomeScore: e.finalHome,
         finalAwayScore: e.finalAway,
