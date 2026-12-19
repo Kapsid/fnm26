@@ -8,6 +8,7 @@ import 'dart:io';
 import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/core/util/message_text.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/seed/seed_source.dart';
@@ -21,6 +22,7 @@ import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/naturalization_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart'
     show SeasonRollover, seasonServiceProvider;
+import 'package:fnm/features/messages/message_sheet.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -128,6 +130,66 @@ void main() {
       );
     },
   );
+
+  test('a report that finds nobody says so, and promises no window', () async {
+    // Tester's report (2026-12-19): "a message said there would be a
+    // naturalisation report, but no window opened. Did he find nobody?"
+    // With nothing spent the scout has one slot at 35%: a save whose roll
+    // misses it gets the honest message and no report to open.
+    final careers = c.read(careerRepositoryProvider);
+    final comp = c.read(competitionRepositoryProvider);
+    Career? empty;
+    for (var seed = 1; seed <= 40 && empty == null; seed++) {
+      final other =
+          (await c
+                  .read(careerServiceProvider)
+                  .create(nationId: _iceland, managerName: 'M', rngSeed: seed))
+              .valueOrNull!;
+      await comp.markDrawWatched(
+        other.id,
+        other.cyclePointer,
+        NaturalizationScout.openedKind(NaturalizationScout.mainWindow),
+      );
+      await c
+          .read(seasonServiceProvider)
+          .openNaturalizationScout(
+            other.id,
+            window: NaturalizationScout.mainWindow,
+          );
+      final scouted = (await careers.naturalizationOffers(
+        other.id,
+      )).where((r) => r.status == NaturalizationScout.statusScouted);
+      if (scouted.isEmpty) empty = other;
+    }
+    expect(empty, isNotNull, reason: 'some unfunded scout finds nobody');
+    final messages = await comp.messages(empty!.id);
+    final keys = [
+      for (final m in messages)
+        if (decodeMessageSpec(m.spec)?.title case final MsgText t) t.key,
+    ];
+    expect(keys, contains(MsgKey.natzScoutEmptyTitle));
+    expect(keys, isNot(contains(MsgKey.natzScoutReportTitle)));
+    expect(messages.where((m) => isNatzScoutReport(m.spec)), isEmpty);
+    // Nothing to open: no hub event, and the report is closed.
+    expect(
+      await openNaturalizationReport(
+        comp,
+        careers,
+        (await careers.byId(empty.id))!,
+      ),
+      isNull,
+    );
+    expect(
+      await comp.hasWatchedDraw(
+        empty.id,
+        empty.cyclePointer,
+        NaturalizationScout.closedKind(NaturalizationScout.mainWindow),
+      ),
+      isTrue,
+    );
+    final en = lookupAppLocalizations(const Locale('en'));
+    expect(en.natzScoutEmptyTitle.toLowerCase(), contains('nobody'));
+  });
 
   test('no year-4 report without investment or a building', () async {
     await invest(0);

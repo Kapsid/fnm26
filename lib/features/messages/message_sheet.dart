@@ -77,6 +77,15 @@ import 'package:go_router/go_router.dart';
       _ => (icon: Icons.mail_outline, color: AppColors.onSurfaceVariant),
     };
 
+/// Whether [spec] is the naturalisation scout's report with names on it
+/// ([MsgKey.natzScoutReportTitle]): the message gets a button straight to
+/// the report. The empty report ([MsgKey.natzScoutEmptyTitle]) promises
+/// nothing, so it gets none.
+bool isNatzScoutReport(String? spec) {
+  final title = decodeMessageSpec(spec)?.title;
+  return title is MsgText && title.key == MsgKey.natzScoutReportTitle;
+}
+
 /// The save the current screen belongs to, read off the route, or null.
 int? _careerId(BuildContext context) {
   final router = GoRouter.maybeOf(context);
@@ -115,6 +124,9 @@ class MessageSheet extends StatelessWidget {
   /// The button opening manager [managerId]'s page. One per manager: a
   /// message can name two (a retirement and the successor), and a shared key
   /// made the Wrap holding them throw.
+  /// The button under the scout's report opening it.
+  static const Key natzScoutOpenKey = Key('message.natzScoutOpen');
+
   static Key managerLinkKey(int managerId) =>
       ValueKey('message.managerLink.$managerId');
 
@@ -278,6 +290,33 @@ class MessageSheet extends StatelessWidget {
                       router.push(
                         '${Routes.player}?careerId=$careerId'
                         '&playerId=$playerId',
+                      ),
+                    );
+                  },
+                ),
+              ],
+            // The scout's report with names on it: the way to the report
+            // itself, wherever the message is read. The hub's event stays
+            // until the report is closed; this is the same screen (fixed
+            // 2026-12-19, a report announced after a match the assistant
+            // ran had no way in from the news).
+            if (isNatzScoutReport(message.spec))
+              if (_careerId(context) case final careerId?) ...[
+                const SizedBox(height: AppSpacing.sm),
+                OutlinedButton.icon(
+                  key: MessageSheet.natzScoutOpenKey,
+                  icon: const Icon(Icons.travel_explore_rounded),
+                  label: Text(AppLocalizations.of(context).natzScoutHubLabel),
+                  onPressed: () {
+                    final router = GoRouter.of(context);
+                    // Out of the popup first; the tablet inbox shows the
+                    // message in its own pane, which is not to be popped.
+                    if (ModalRoute.of(context) is PopupRoute) {
+                      Navigator.of(context).pop();
+                    }
+                    unawaited(
+                      router.push(
+                        '${Routes.naturalizationScout}?careerId=$careerId',
                       ),
                     );
                   },
