@@ -3015,6 +3015,12 @@ abstract class AppLocalizations {
   /// **'The finals are here'**
   String get hubEventFinalsHere;
 
+  /// Hub action: a regional cup's opening ceremony (its groups are about to kick off).
+  ///
+  /// In en, this message translates to:
+  /// **'The {cup} kicks off'**
+  String hubEventRegionalCupHere(String cup);
+
   /// Hub action: step the World Championship forward one round.
   ///
   /// In en, this message translates to:

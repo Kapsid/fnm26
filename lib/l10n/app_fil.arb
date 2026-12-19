@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "Narito na ang Kampeonato ng Mundo",
   "hubEventWatchFinalsDraw": "Panoorin ang draw ng finals",
   "hubEventFinalsHere": "Narito na ang finals",
+  "hubEventRegionalCupHere": "Magsisimula na ang {cup}",
   "hubEventPlayWcRound": "Laruin ang susunod na round ng Kampeonato ng Mundo",
   "hubEventPlayCupMatch": "Laruin ang susunod na laro sa {cup}",
   "hubEventPlayNationsCupMatch": "Laruin ang susunod na laro sa Nations Cup",

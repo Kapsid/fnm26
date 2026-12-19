@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "Die Weltmeisterschaft ist da",
   "hubEventWatchFinalsDraw": "Endrunden-Auslosung verfolgen",
   "hubEventFinalsHere": "Die Endrunde ist da",
+  "hubEventRegionalCupHere": "{cup}: Der Anpfiff naht",
   "hubEventPlayWcRound": "Nächste WM-Runde spielen",
   "hubEventPlayCupMatch": "Nächstes Spiel ({cup}) spielen",
   "hubEventPlayNationsCupMatch": "Nächstes Spiel im Pokal der Nationen spielen",

@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "Το Παγκόσμιο Πρωτάθλημα ξεκινά",
   "hubEventWatchFinalsDraw": "Δες την κλήρωση της τελικής φάσης",
   "hubEventFinalsHere": "Η τελική φάση ξεκινά",
+  "hubEventRegionalCupHere": "Σέντρα: {cup}",
   "hubEventPlayWcRound": "Παίξε τον επόμενο γύρο του Παγκόσμιου Πρωταθλήματος",
   "hubEventPlayCupMatch": "Επόμενος αγώνας: {cup}",
   "hubEventPlayNationsCupMatch": "Παίξε τον επόμενο αγώνα του Κυπέλλου Εθνών",

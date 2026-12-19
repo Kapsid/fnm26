@@ -251,6 +251,14 @@ abstract final class RegionalCups {
     return null;
   }
 
+  /// The cup whose round letter is [letter], or null.
+  static RegionalCup? ofLetter(String? letter) {
+    for (final c in all) {
+      if (c.letter == letter) return c;
+    }
+    return null;
+  }
+
   /// Whether [round] is a regional cup's.
   static bool isRound(String? round) => ofRound(round) != null;
 

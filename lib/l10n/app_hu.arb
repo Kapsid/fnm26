@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "Itt a világbajnokság",
   "hubEventWatchFinalsDraw": "A döntő tornájának sorsolása",
   "hubEventFinalsHere": "Itt a döntő tornája",
+  "hubEventRegionalCupHere": "Kezdődik: {cup}",
   "hubEventPlayWcRound": "A világbajnokság következő fordulója",
   "hubEventPlayCupMatch": "Következő meccs: {cup}",
   "hubEventPlayNationsCupMatch": "A Nations Cup következő meccse",

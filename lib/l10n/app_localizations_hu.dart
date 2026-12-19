@@ -1688,6 +1688,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get hubEventFinalsHere => 'Itt a döntő tornája';
 
   @override
+  String hubEventRegionalCupHere(String cup) {
+    return 'Kezdődik: $cup';
+  }
+
+  @override
   String get hubEventPlayWcRound => 'A világbajnokság következő fordulója';
 
   @override

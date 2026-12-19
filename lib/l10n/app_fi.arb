@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "MM-kisat alkavat",
   "hubEventWatchFinalsDraw": "Katso lopputurnauksen arvonta",
   "hubEventFinalsHere": "Lopputurnaus alkaa",
+  "hubEventRegionalCupHere": "{cup} alkaa",
   "hubEventPlayWcRound": "Pelaa MM-kisojen seuraava kierros",
   "hubEventPlayCupMatch": "Pelaa seuraava ottelu: {cup}",
   "hubEventPlayNationsCupMatch": "Pelaa seuraava Nations Cup -ottelu",

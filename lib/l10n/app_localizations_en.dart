@@ -1718,6 +1718,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hubEventFinalsHere => 'The finals are here';
 
   @override
+  String hubEventRegionalCupHere(String cup) {
+    return 'The $cup kicks off';
+  }
+
+  @override
   String get hubEventPlayWcRound => 'Play the next World Championship round';
 
   @override

@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/regional_history.dart';
+import 'package:fnm/features/hub/hub_event.dart';
 
 import 'driver.dart';
 
@@ -15,7 +16,8 @@ import 'driver.dart';
 /// on 1 October and played at the host on 3 December; the sixteen are then
 /// drawn into four groups, the top two of each go to the quarter-finals,
 /// and the edition is decided and filed by 21 December, clear of every other
-/// fixture of the side.
+/// fixture of the side. Its opening ceremony is held once, between the
+/// group draw and the first matchday.
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   const jordan = 171;
@@ -43,6 +45,16 @@ void main() {
         ),
       );
 
+      // 2026-12-19: its opening ceremony comes up once, on the clock between
+      // the group draw and the first matchday.
+      final kickoffs = <DateTime>[];
+      d.beforeEvent = (e) async {
+        if (e.kind == HubEventKind.tournamentKickoff &&
+            Uri.parse(e.route!).queryParameters['regional'] == cup.letter) {
+          kickoffs.add((await careers.byId(id))!.inGameDate);
+        }
+      };
+
       var steps = 0;
       while ((await careers.byId(id))!.inGameDate.isBefore(
         DateTime(year, 12, 24),
@@ -50,6 +62,16 @@ void main() {
         if (++steps > 8000) fail('stuck');
         if (!await d.step(stopAtRollover: true)) break;
       }
+
+      expect(kickoffs, hasLength(1));
+      expect(
+        kickoffs.single.isBefore(RegionalCups.groupDrawDay(cup, year)),
+        isFalse,
+      );
+      expect(
+        kickoffs.single.isAfter(RegionalCups.groupDays(cup, year).first),
+        isFalse,
+      );
 
       final filed = (await comp.honours(
         id,

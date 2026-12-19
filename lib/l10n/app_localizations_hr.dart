@@ -1736,6 +1736,11 @@ class AppLocalizationsHr extends AppLocalizations {
   String get hubEventFinalsHere => 'Završnica je tu';
 
   @override
+  String hubEventRegionalCupHere(String cup) {
+    return 'Počinje $cup';
+  }
+
+  @override
   String get hubEventPlayWcRound => 'Odigraj sljedeće kolo Svjetskog prvenstva';
 
   @override

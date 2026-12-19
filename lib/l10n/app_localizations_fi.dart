@@ -1732,6 +1732,11 @@ class AppLocalizationsFi extends AppLocalizations {
   String get hubEventFinalsHere => 'Lopputurnaus alkaa';
 
   @override
+  String hubEventRegionalCupHere(String cup) {
+    return '$cup alkaa';
+  }
+
+  @override
   String get hubEventPlayWcRound => 'Pelaa MM-kisojen seuraava kierros';
 
   @override

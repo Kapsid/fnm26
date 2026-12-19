@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "Чемпіонат світу розпочався",
   "hubEventWatchFinalsDraw": "Дивись жеребкування фіналів",
   "hubEventFinalsHere": "Фінальна частина розпочалася",
+  "hubEventRegionalCupHere": "{cup}: старт",
   "hubEventPlayWcRound": "Зіграти наступний раунд чемпіонату світу",
   "hubEventPlayCupMatch": "Зіграти наступний матч: {cup}",
   "hubEventPlayNationsCupMatch": "Зіграти наступний матч Nations Cup",

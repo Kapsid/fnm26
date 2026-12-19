@@ -1679,6 +1679,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get hubEventFinalsHere => 'Vòng chung kết đã đến';
 
   @override
+  String hubEventRegionalCupHere(String cup) {
+    return '$cup khởi tranh';
+  }
+
+  @override
   String get hubEventPlayWcRound =>
       'Đá vòng tiếp theo của Giải vô địch thế giới';
 

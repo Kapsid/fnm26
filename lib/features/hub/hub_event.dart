@@ -11,6 +11,7 @@ import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/core/util/match_stage.dart';
 import 'package:fnm/core/util/nation_label.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/team_id.dart';
@@ -68,7 +69,7 @@ import 'package:fnm/features/tournaments/nations_cup_draw_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
 export 'package:fnm/domain/services/competition/kickoff_keys.dart'
-    show continentalKickoffKind, worldCupKickoffKind;
+    show continentalKickoffKind, regionalKickoffKind, worldCupKickoffKind;
 
 /// The kinds of thing the hub's main action can be — the game is a timeline of
 /// these events rather than a single "continue".
@@ -944,6 +945,24 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
     );
   }
 
+  // 2a·6. A regional cup's opening ceremony (the Pan-Arab Cup's): the same
+  //       trophy and ring of flags, once per edition, the day its groups
+  //       are drawn, before their first matchday. Like the World Cup's, for
+  //       every manager, in the cup or only watching it; a world without
+  //       the cup (no members to draw) never has an edition to open.
+  final regionalKickoff = await pendingRegionalKickoff(comp, hub.career);
+  if (regionalKickoff != null) {
+    final (:cup, :year) = regionalKickoff;
+    return HubEvent(
+      kind: HubEventKind.tournamentKickoff,
+      label: l.hubEventRegionalCupHere(competitionLabel(l, cup.name)),
+      icon: Icons.emoji_events_rounded,
+      route:
+          '${Routes.tournamentKickoff}?careerId=$careerId'
+          '&regional=${cup.letter}&year=$year',
+    );
+  }
+
   // 2b. Somebody wants a word. A man who has been in the squad without
   //     playing, or left out of it altogether, has come to ask where he
   //     stands — and leaving him unanswered has a price.
@@ -1769,4 +1788,56 @@ Future<String> continentalEditionCupLabel(
   return year == null
       ? continentalCupLabel(l, conf)
       : continentalEditionName(l, conf, year);
+}
+
+/// The regional cups that open with a kickoff ceremony.
+const List<RegionalCup> kickoffRegionalCups = [RegionalCups.panArab];
+
+/// The regional cup edition ([kickoffRegionalCups]) of [career]'s cycle whose
+/// opening ceremony is due: its groups drawn, none of their games played and
+/// the clock not past its first matchday, its ceremony not yet watched.
+Future<({RegionalCup cup, int year})?> pendingRegionalKickoff(
+  CompetitionRepository comp,
+  Career career,
+) async {
+  final cycle = career.cyclePointer;
+  final today = career.inGameDate;
+  for (final cup in kickoffRegionalCups) {
+    final years = await RegionalCups.yearsFor(
+      comp,
+      career.id,
+      cycle,
+      SeasonService.finalsYear(cycle),
+      cup,
+    );
+    for (final (slot, year) in years.indexed) {
+      final first = RegionalCups.groupDays(cup, year).first;
+      if (today.isAfter(first)) continue;
+      if (await comp.hasWatchedDraw(
+        career.id,
+        cycle,
+        regionalKickoffKind(cup.letter, year),
+      )) {
+        continue;
+      }
+      final edition = RegionalCups.editionOf(cup, slot);
+      final tables = await comp.tournamentGroupTables(
+        career.id,
+        RegionalCups.kind,
+        confederation: RegionalCups.confederation,
+        edition: edition,
+      );
+      if (tables.isEmpty) continue;
+      final games = await comp.fixturesByRound(
+        career.id,
+        RegionalCups.roundsOf(cup).group,
+        kind: RegionalCups.kind,
+        confederation: RegionalCups.confederation,
+        edition: edition,
+      );
+      if (games.any((f) => f.hasResult)) continue;
+      return (cup: cup, year: year);
+    }
+  }
+  return null;
 }

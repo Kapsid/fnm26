@@ -1513,7 +1513,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         final conf = Confederation.values
             .where((c) => c.name == confName)
             .firstOrNull;
-        return TournamentKickoffScreen(careerId: id, conf: conf);
+        return TournamentKickoffScreen(
+          careerId: id,
+          conf: conf,
+          regional: state.uri.queryParameters['regional'],
+          regionalYear: int.tryParse(
+            state.uri.queryParameters['year'] ?? '',
+          ),
+        );
       },
     ),
     GoRoute(

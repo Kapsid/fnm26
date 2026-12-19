@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "O Campeonato Mundial chegou",
   "hubEventWatchFinalsDraw": "Assistir ao sorteio da fase final",
   "hubEventFinalsHere": "A fase final chegou",
+  "hubEventRegionalCupHere": "Começa: {cup}",
   "hubEventPlayWcRound": "Jogar a próxima rodada do Campeonato Mundial",
   "hubEventPlayCupMatch": "Jogar a próxima partida: {cup}",
   "hubEventPlayNationsCupMatch": "Jogar a próxima partida da Copa das Nações",

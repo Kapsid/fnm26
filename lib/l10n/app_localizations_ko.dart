@@ -1626,6 +1626,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get hubEventFinalsHere => '본선 개막';
 
   @override
+  String hubEventRegionalCupHere(String cup) {
+    return '$cup 개막';
+  }
+
+  @override
   String get hubEventPlayWcRound => '세계 선수권 다음 라운드 진행';
 
   @override

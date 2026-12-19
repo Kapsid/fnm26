@@ -1715,6 +1715,11 @@ class AppLocalizationsNb extends AppLocalizations {
   String get hubEventFinalsHere => 'Sluttspillet er her';
 
   @override
+  String hubEventRegionalCupHere(String cup) {
+    return '$cup starter';
+  }
+
+  @override
   String get hubEventPlayWcRound => 'Spill neste runde i Verdensmesterskapet';
 
   @override

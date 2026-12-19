@@ -16,3 +16,9 @@ const String worldCupKickoffKind = 'worldCupKickoff';
 /// Watched key for a continental championship's opening ceremony (trophy +
 /// host reveal), so it fires once per edition like the World Cup kickoff.
 const String continentalKickoffKind = 'contKickoff';
+
+/// Watched key for a regional cup's opening ceremony: one per edition, by
+/// the cup's round [letter] and the edition's [year] (a cup can be played
+/// more than once a cycle).
+String regionalKickoffKind(String letter, int year) =>
+    'regionalKickoff:$letter:$year';
