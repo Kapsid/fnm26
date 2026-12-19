@@ -25,17 +25,21 @@ class ActiveBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      // Silver, flat, a 1px line (2026-12-20): the app's own label look,
+      // not a green pill.
       decoration: BoxDecoration(
-        color: AppColors.positive.withValues(alpha: 0.15),
+        border: Border.all(color: AppColors.ySilverMuted),
         borderRadius: AppRadii.smAll,
       ),
       child: Text(
         AppLocalizations.of(context).recordsActive,
         maxLines: 1,
         style: AppTypography.labelSmall.copyWith(
-          color: AppColors.positive,
+          fontFamily: AppFonts.mono,
+          color: AppColors.ySilver,
           fontSize: 9,
           fontWeight: FontWeight.w700,
+          letterSpacing: 0.6,
         ),
       ),
     );
