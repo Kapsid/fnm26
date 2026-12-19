@@ -320,6 +320,7 @@ void main() {
       score: 40,
       youthApps: 0,
       youthGoals: 0,
+      youthRating: 0,
     );
     final vote = (best: [place(1, 1)], young: [place(9, 1)]);
     final gala = (

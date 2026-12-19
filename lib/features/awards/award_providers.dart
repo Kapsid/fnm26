@@ -155,6 +155,22 @@ Future<int?> pendingCeremonyYear(
   return null;
 }
 
+/// Every year whose ceremony is waiting to be seen (see
+/// [pendingCeremonyYear]). More than one while a catch-up of several years
+/// is filing them (the older ones are marked seen only once it is done).
+Future<Set<int>> pendingCeremonyYears(
+  CompetitionRepository comp,
+  Career career,
+) async {
+  final latest = potyYearOn(career.inGameDate);
+  return {
+    for (var year = CareerService.cycleStart.year; year <= latest; year++)
+      if (await comp.hasWatchedDraw(career.id, 0, potyDueKind(year)) &&
+          !await comp.hasWatchedDraw(career.id, 0, potySeenKind(year)))
+        year,
+  };
+}
+
 /// A year's filed vote, from its inbox message, or null when the year has
 /// none (or was filed by an older build, whose body is the old two cards).
 final AutoDisposeFutureProviderFamily<PotyVote?, ({int careerId, int year})>
@@ -263,6 +279,9 @@ class AwardService {
       } else {
         await comp.markDrawWatched(careerId, 0, potyVoidKind(year));
         await comp.markDrawWatched(careerId, 0, potyVoidCheckedKind(year));
+        // Its ceremony may have been made due before the filing failed
+        // (see [_settle]): a void year never waits in the hub.
+        await comp.markDrawWatched(careerId, 0, potySeenKind(year));
       }
     }
     // A catch-up of several years at once offers ONE ceremony, the most
@@ -590,6 +609,13 @@ class AwardService {
           (slot: XiSlot.gk.name, place: await placeOf(keeper[i], i + 1)),
       ],
     );
+    // The ceremony is due BEFORE its messages exist: the hub's news popup
+    // holds back an award message of a year whose ceremony waits (see
+    // [pendingCeremonyYears]), and with the message filed first a popup
+    // reading between the two showed the results (and the manager's men
+    // honoured) before the gala could be tapped in the hub (tester, 1.2.x:
+    // "it sent me this before I could click on it").
+    await comp.markDrawWatched(careerId, 0, potyDueKind(year));
     await comp.addTextMessage(
       l: l,
       careerId: careerId,
@@ -621,7 +647,6 @@ class AwardService {
         year: year,
       );
     }
-    await comp.markDrawWatched(careerId, 0, potyDueKind(year));
 
     // The manager's own man is the best in the world: the dressing room
     // feels it. Small, and through the press effect every other mood swing
@@ -1100,6 +1125,7 @@ class AwardService {
         score: e.total,
         youthApps: e.youthApps,
         youthGoals: e.youthGoals,
+        youthRating: e.youthRating,
       );
     };
   }

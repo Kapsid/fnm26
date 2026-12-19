@@ -68,18 +68,27 @@ Future<int> showUnreadMessagePopups(
   // A Player of the Year vote whose ceremony is still to be watched is not
   // news yet: popping it would give the winner away before the ceremony. It
   // stays unread, and pops as ordinary news if the ceremony is passed by.
+  //
+  // The messages are read FIRST and the waiting ceremonies after: a vote is
+  // filed with its ceremony already due (see [AwardService.settleYear]), so
+  // any vote message read here has its year among the waiting ones. Read the
+  // other way round, a vote filed in between (the hub catching a year up
+  // while this ran) popped its results before the gala was tapped. Every
+  // waiting year is held, not only the oldest: a catch-up of several years
+  // has more than one waiting until it is done.
   final career = await ref.read(careerRepositoryProvider).byId(careerId);
-  final ceremonyYear = career == null
-      ? null
-      : await pendingCeremonyYear(comp, career);
+  final messages = await comp.messages(careerId);
+  final ceremonyYears = career == null
+      ? const <int>{}
+      : await pendingCeremonyYears(comp, career);
   final unread =
-      (await comp.messages(careerId))
+      messages
           .where(
             (m) =>
                 !m.read &&
                 !(duringTournament &&
                     kBetweenSeasonsCategories.contains(m.category)) &&
-                !(m.category == 'award' && m.year == ceremonyYear) &&
+                !(m.category == 'award' && ceremonyYears.contains(m.year)) &&
                 // A youth match's report never pops up (tester, 1.2.0):
                 // it waits, unread, in the inbox.
                 !isYouthMatchReport(m.spec),

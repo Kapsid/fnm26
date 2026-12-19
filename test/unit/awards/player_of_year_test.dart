@@ -643,6 +643,7 @@ void main() {
       score: 66.4,
       youthApps: 0,
       youthGoals: 0,
+      youthRating: 0,
     );
 
     test('round trips, places in order', () {
@@ -682,6 +683,7 @@ void main() {
         score: 9,
         youthApps: 0,
         youthGoals: 0,
+        youthRating: 0,
       );
       final back = decodePotyVote(
         encodePotyVote((

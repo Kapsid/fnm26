@@ -427,6 +427,7 @@ PotyPlace _unranked(PotyPlace p) => (
   score: p.score,
   youthApps: p.youthApps,
   youthGoals: p.youthGoals,
+  youthRating: p.youthRating,
 );
 
 /// The Best Goalkeeper's nominees, the winner (the Team of the Year's
@@ -537,7 +538,10 @@ class _XiTile extends StatelessWidget {
             ),
           ),
           Text(
-            '${place.position.label} · ${place.meanRating.toStringAsFixed(2)}',
+            [
+              place.position.label,
+              if (shownRating(place) case final r?) r.toStringAsFixed(2),
+            ].join(' · '),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTypography.labelSmall.copyWith(

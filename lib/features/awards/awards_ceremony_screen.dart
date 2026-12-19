@@ -1069,8 +1069,12 @@ class PotyPlaceText extends StatelessWidget {
           textAlign: align,
           style: mono,
         ),
-        const SizedBox(height: AppSpacing.xs),
-        _RatingChip(l.potyRatingValue(place.meanRating.toStringAsFixed(2))),
+        // His senior mark, or a capless boy's youth championships' mark;
+        // no chip at all when he has neither, never a 0.00.
+        if (shownRating(place) case final rating?) ...[
+          const SizedBox(height: AppSpacing.xs),
+          _RatingChip(l.potyRatingValue(rating.toStringAsFixed(2))),
+        ],
       ],
     );
   }

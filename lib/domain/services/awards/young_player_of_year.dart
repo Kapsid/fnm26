@@ -390,6 +390,7 @@ abstract final class YoungPlayerOfYear {
           talent: talentPoints(c.playerId, c.profile.age, c.profile.overall),
           youthApps: c.youth?.apps ?? 0,
           youthGoals: c.youth?.goals ?? 0,
+          youthRating: c.youth?.meanRating ?? 0,
         ),
     ];
     out.sort((a, b) {

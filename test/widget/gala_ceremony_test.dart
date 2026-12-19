@@ -35,6 +35,7 @@ PotyPlace _place(int id, int rank, {PlayerPosition pos = PlayerPosition.st}) =>
       score: 50.0 - id,
       youthApps: 0,
       youthGoals: 0,
+      youthRating: 0,
     );
 
 final PotyVote _vote = (
