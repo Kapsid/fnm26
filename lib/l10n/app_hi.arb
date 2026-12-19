@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "विश्व चैंपियनशिप आ गई है",
   "hubEventWatchFinalsDraw": "फ़ाइनल्स का ड्रॉ देखें",
   "hubEventFinalsHere": "फ़ाइनल्स आ गए हैं",
+  "hubEventRegionalCupHere": "{cup} शुरू हो रहा है",
   "hubEventPlayWcRound": "विश्व चैंपियनशिप का अगला राउंड खेलें",
   "hubEventPlayCupMatch": "अगला {cup} मैच खेलें",
   "hubEventPlayNationsCupMatch": "नेशंस कप का अगला मैच खेलें",

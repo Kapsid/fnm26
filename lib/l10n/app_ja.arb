@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "世界選手権、開幕",
   "hubEventWatchFinalsDraw": "本大会の抽選を見る",
   "hubEventFinalsHere": "本大会、開幕",
+  "hubEventRegionalCupHere": "{cup}、開幕",
   "hubEventPlayWcRound": "世界選手権の次のラウンドへ",
   "hubEventPlayCupMatch": "{cup}の次の試合へ",
   "hubEventPlayNationsCupMatch": "ネーションズカップの次の試合へ",

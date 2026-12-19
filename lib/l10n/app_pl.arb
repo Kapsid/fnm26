@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "Mistrzostwa Świata czas zacząć",
   "hubEventWatchFinalsDraw": "Obejrzyj losowanie turnieju finałowego",
   "hubEventFinalsHere": "Turniej finałowy czas zacząć",
+  "hubEventRegionalCupHere": "Rusza {cup}",
   "hubEventPlayWcRound": "Rozegraj kolejną rundę Mistrzostw Świata",
   "hubEventPlayCupMatch": "Rozegraj kolejny mecz turnieju: {cup}",
   "hubEventPlayNationsCupMatch": "Rozegraj kolejny mecz Pucharu Narodów",

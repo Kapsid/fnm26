@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "Svjetsko prvenstvo je tu",
   "hubEventWatchFinalsDraw": "Gledaj ždrijeb završnice",
   "hubEventFinalsHere": "Završnica je tu",
+  "hubEventRegionalCupHere": "Počinje {cup}",
   "hubEventPlayWcRound": "Odigraj sljedeće kolo Svjetskog prvenstva",
   "hubEventPlayCupMatch": "Odigraj sljedeću utakmicu: {cup}",
   "hubEventPlayNationsCupMatch": "Odigraj sljedeću utakmicu natjecanja Nations Cup",

@@ -454,6 +454,7 @@
   "hubEventWorldCupHere": "بطولة العالم انطلقت",
   "hubEventWatchFinalsDraw": "شاهد قرعة النهائيات",
   "hubEventFinalsHere": "النهائيات انطلقت",
+  "hubEventRegionalCupHere": "انطلاق {cup}",
   "hubEventPlayWcRound": "العب الجولة التالية من بطولة العالم",
   "hubEventPlayCupMatch": "العب المباراة التالية في {cup}",
   "hubEventPlayNationsCupMatch": "العب المباراة التالية في كأس الأمم",

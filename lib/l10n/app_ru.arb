@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "Чемпионат мира начинается",
   "hubEventWatchFinalsDraw": "Смотреть жеребьёвку финального турнира",
   "hubEventFinalsHere": "Финальный турнир начинается",
+  "hubEventRegionalCupHere": "{cup}: старт",
   "hubEventPlayWcRound": "Сыграть следующий раунд чемпионата мира",
   "hubEventPlayCupMatch": "Сыграть следующий матч: {cup}",
   "hubEventPlayNationsCupMatch": "Сыграть следующий матч Кубка наций",

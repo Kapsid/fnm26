@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "Världsmästerskapet är här",
   "hubEventWatchFinalsDraw": "Se lottningen till slutspelet",
   "hubEventFinalsHere": "Slutspelet är här",
+  "hubEventRegionalCupHere": "{cup} drar igång",
   "hubEventPlayWcRound": "Spela nästa omgång i Världsmästerskapet",
   "hubEventPlayCupMatch": "Spela nästa match i {cup}",
   "hubEventPlayNationsCupMatch": "Spela nästa match i Nations Cup",

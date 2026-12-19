@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "Mistrovství světa je tady",
   "hubEventWatchFinalsDraw": "Sledovat los závěrečného turnaje",
   "hubEventFinalsHere": "Závěrečný turnaj je tady",
+  "hubEventRegionalCupHere": "Začíná {cup}",
   "hubEventPlayWcRound": "Odehrát další kolo MS",
   "hubEventPlayCupMatch": "Odehrát další zápas: {cup}",
   "hubEventPlayNationsCupMatch": "Odehrát další zápas Poháru národů",

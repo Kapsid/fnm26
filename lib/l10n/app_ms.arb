@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "Kejohanan Dunia telah tiba",
   "hubEventWatchFinalsDraw": "Tonton cabutan undian pusingan akhir",
   "hubEventFinalsHere": "Pusingan akhir telah tiba",
+  "hubEventRegionalCupHere": "{cup} bermula",
   "hubEventPlayWcRound": "Main pusingan Kejohanan Dunia seterusnya",
   "hubEventPlayCupMatch": "Main perlawanan {cup} seterusnya",
   "hubEventPlayNationsCupMatch": "Main perlawanan Piala Negara-Negara seterusnya",

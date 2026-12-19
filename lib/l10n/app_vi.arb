@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "Giải vô địch thế giới đã đến",
   "hubEventWatchFinalsDraw": "Xem lễ bốc thăm vòng chung kết",
   "hubEventFinalsHere": "Vòng chung kết đã đến",
+  "hubEventRegionalCupHere": "{cup} khởi tranh",
   "hubEventPlayWcRound": "Đá vòng tiếp theo của Giải vô địch thế giới",
   "hubEventPlayCupMatch": "Đá trận {cup} tiếp theo",
   "hubEventPlayNationsCupMatch": "Đá trận Nations Cup tiếp theo",

@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "قهرمانی جهان از راه رسید",
   "hubEventWatchFinalsDraw": "تماشای قرعه‌کشی مرحله نهایی",
   "hubEventFinalsHere": "مرحله نهایی از راه رسید",
+  "hubEventRegionalCupHere": "{cup} آغاز می‌شود",
   "hubEventPlayWcRound": "انجام دور بعد قهرمانی جهان",
   "hubEventPlayCupMatch": "انجام بازی بعدی {cup}",
   "hubEventPlayNationsCupMatch": "انجام بازی بعدی جام ملت‌ها",

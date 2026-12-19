@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "A sosit Campionatul Mondial",
   "hubEventWatchFinalsDraw": "Urmăriți tragerea la sorți a turneului final",
   "hubEventFinalsHere": "A sosit turneul final",
+  "hubEventRegionalCupHere": "Începe {cup}",
   "hubEventPlayWcRound": "Jucați următoarea rundă a Campionatului Mondial",
   "hubEventPlayCupMatch": "Jucați următorul meci: {cup}",
   "hubEventPlayNationsCupMatch": "Jucați următorul meci din Cupa Națiunilor",

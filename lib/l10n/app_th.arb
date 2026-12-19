@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "ชิงแชมป์โลกมาถึงแล้ว",
   "hubEventWatchFinalsDraw": "ชมการจับสลากรอบสุดท้าย",
   "hubEventFinalsHere": "รอบสุดท้ายมาถึงแล้ว",
+  "hubEventRegionalCupHere": "{cup} เปิดฉาก",
   "hubEventPlayWcRound": "เล่นรอบถัดไปของชิงแชมป์โลก",
   "hubEventPlayCupMatch": "เล่นเกมถัดไปของ {cup}",
   "hubEventPlayNationsCupMatch": "เล่นเกมถัดไปของเนชันส์คัพ",

@@ -39,7 +39,10 @@ void main() {
           accepted++;
           continue;
         }
-        if (e.kind == HubEventKind.tournamentKickoff) {
+        // A regional cup's ceremony (the Pan-Arab Cup's) opens on its group
+        // draw day, not a finals' eve (see regional_kickoff_test.dart).
+        if (e.kind == HubEventKind.tournamentKickoff &&
+            Uri.parse(e.route!).queryParameters['regional'] == null) {
           final conf = Uri.parse(e.route!).queryParameters['conf'];
           final kind = conf == null
               ? CompetitionKind.worldCupFinals

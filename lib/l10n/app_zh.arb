@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "世界锦标赛开幕",
   "hubEventWatchFinalsDraw": "观看决赛圈抽签",
   "hubEventFinalsHere": "决赛圈开幕",
+  "hubEventRegionalCupHere": "{cup}开幕",
   "hubEventPlayWcRound": "进行世界锦标赛下一轮",
   "hubEventPlayCupMatch": "进行下一场{cup}比赛",
   "hubEventPlayNationsCupMatch": "进行下一场国家杯比赛",

@@ -2517,6 +2517,15 @@
   "@hubEventFinalsHere": {
     "description": "Hub action: the continental opening ceremony."
   },
+  "hubEventRegionalCupHere": "The {cup} kicks off",
+  "@hubEventRegionalCupHere": {
+    "description": "Hub action: a regional cup's opening ceremony (its groups are about to kick off).",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
   "hubEventPlayWcRound": "Play the next World Championship round",
   "@hubEventPlayWcRound": {
     "description": "Hub action: step the World Championship forward one round."

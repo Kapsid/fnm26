@@ -1620,6 +1620,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get hubEventFinalsHere => '本大会、開幕';
 
   @override
+  String hubEventRegionalCupHere(String cup) {
+    return '$cup、開幕';
+  }
+
+  @override
   String get hubEventPlayWcRound => '世界選手権の次のラウンドへ';
 
   @override

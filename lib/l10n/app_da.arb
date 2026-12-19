@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "Verdensmesterskabet er i gang",
   "hubEventWatchFinalsDraw": "Se lodtrækningen til slutrunden",
   "hubEventFinalsHere": "Slutrunden er her",
+  "hubEventRegionalCupHere": "{cup} begynder",
   "hubEventPlayWcRound": "Spil næste runde i Verdensmesterskabet",
   "hubEventPlayCupMatch": "Spil næste kamp i {cup}",
   "hubEventPlayNationsCupMatch": "Spil næste Nations Cup-kamp",

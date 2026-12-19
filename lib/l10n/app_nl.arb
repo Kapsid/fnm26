@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "Het Wereldkampioenschap is begonnen",
   "hubEventWatchFinalsDraw": "Bekijk de loting van de eindronde",
   "hubEventFinalsHere": "De eindronde is begonnen",
+  "hubEventRegionalCupHere": "{cup} begint",
   "hubEventPlayWcRound": "Speel de volgende ronde van het Wereldkampioenschap",
   "hubEventPlayCupMatch": "Speel de volgende wedstrijd van {cup}",
   "hubEventPlayNationsCupMatch": "Speel de volgende Nations Cup-wedstrijd",

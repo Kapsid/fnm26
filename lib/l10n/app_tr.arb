@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "Dünya Şampiyonası başlıyor",
   "hubEventWatchFinalsDraw": "Final turnuvası kurasını izle",
   "hubEventFinalsHere": "Final turnuvası başlıyor",
+  "hubEventRegionalCupHere": "{cup} başlıyor",
   "hubEventPlayWcRound": "Dünya Şampiyonası'nın sıradaki turunu oyna",
   "hubEventPlayCupMatch": "Sıradaki {cup} maçını oyna",
   "hubEventPlayNationsCupMatch": "Sıradaki Uluslar Kupası maçını oyna",

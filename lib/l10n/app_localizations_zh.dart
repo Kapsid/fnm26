@@ -1650,6 +1650,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hubEventFinalsHere => '决赛圈开幕';
 
   @override
+  String hubEventRegionalCupHere(String cup) {
+    return '$cup开幕';
+  }
+
+  @override
   String get hubEventPlayWcRound => '进行世界锦标赛下一轮';
 
   @override

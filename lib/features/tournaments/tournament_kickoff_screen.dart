@@ -15,10 +15,12 @@ import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
+import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/hub/hub_event.dart';
@@ -32,6 +34,10 @@ import 'package:go_router/go_router.dart';
 /// Which tournament a kickoff ceremony is for: the World Cup ([conf] == null)
 /// or a continental championship (the named confederation's cup).
 typedef KickoffArg = ({int careerId, Confederation? conf});
+
+/// Which regional cup edition a kickoff ceremony is for: the cup (by its
+/// round letter, see [RegionalCups]) and the edition's [year].
+typedef RegionalKickoffArg = ({int careerId, String cup, int year});
 
 /// One flag on the ceremony's ring: the nation's code, whether it hosts the
 /// tournament and whether it is the manager's own nation.
@@ -165,50 +171,130 @@ tournamentKickoffProvider = FutureProvider.autoDispose
         );
       }
 
-      // The field's nations with today's ranking (the ring itself runs
-      // alphabetically past the hosts).
-      final ranking = await ref.watch(
-        worldRankingProvider(arg.careerId).future,
-      );
-      final byId = withLiveRanking({
-        for (final n in allNations) n.id: n,
-      }, ranking?.position);
-      final field = [
-        for (final id in await _finalsField(comp, arg.careerId, conf))
-          if (byId.containsKey(id)) id,
-      ];
-      final hostSet = hosts.toSet();
-      final order = field.isEmpty
-          ? [
-              for (final h in hosts)
-                if (byId.containsKey(h)) h,
-            ]
-          : kickoffRingOrder(
-              participants: field,
-              hosts: hosts,
-              code: (id) => byId[id]!.code,
-            );
-      return (
+      return _kickoffData(
+        ref,
+        careerId: arg.careerId,
+        playerNationId: career.nationId,
+        allNations: allNations,
         title: title,
         year: year,
-        trophyAsset: trophy,
-        hostCodes: [
+        trophy: trophy,
+        hosts: hosts,
+        participants: await _finalsField(comp, arg.careerId, conf),
+      );
+    });
+
+/// The ceremony's details from what each tournament knows of itself: the
+/// field's nations with today's ranking (the ring itself runs alphabetically
+/// past the hosts), hosts first. An empty [participants] (nothing drawn yet)
+/// shows the hosts alone.
+Future<KickoffData> _kickoffData(
+  Ref ref, {
+  required int careerId,
+  required int playerNationId,
+  required List<Nation> allNations,
+  required String title,
+  required int year,
+  required String trophy,
+  required List<int> hosts,
+  required List<int> participants,
+}) async {
+  final ranking = await ref.watch(worldRankingProvider(careerId).future);
+  final byId = withLiveRanking({
+    for (final n in allNations) n.id: n,
+  }, ranking?.position);
+  final field = [
+    for (final id in participants)
+      if (byId.containsKey(id)) id,
+  ];
+  final hostSet = hosts.toSet();
+  final order = field.isEmpty
+      ? [
           for (final h in hosts)
-            if (byId[h] != null) byId[h]!.code,
+            if (byId.containsKey(h)) h,
+        ]
+      : kickoffRingOrder(
+          participants: field,
+          hosts: hosts,
+          code: (id) => byId[id]!.code,
+        );
+  return (
+    title: title,
+    year: year,
+    trophyAsset: trophy,
+    hostCodes: [
+      for (final h in hosts)
+        if (byId[h] != null) byId[h]!.code,
+    ],
+    hostNames: [
+      for (final h in hosts)
+        if (byId[h] != null) byId[h]!.name,
+    ],
+    teams: [
+      for (final id in order)
+        (
+          code: byId[id]!.code,
+          host: hostSet.contains(id),
+          player: id == playerNationId,
+        ),
+    ],
+    fieldSize: field.length,
+  );
+}
+
+/// The opening-ceremony details for a regional cup's edition (the Pan-Arab
+/// Cup's, see `pendingRegionalKickoff`): its name (a custom world's own),
+/// trophy, host and the field drawn into its groups; null for a cup the game
+/// does not know or an edition this cycle does not hold.
+final AutoDisposeFutureProviderFamily<KickoffData?, RegionalKickoffArg>
+regionalKickoffProvider = FutureProvider.autoDispose
+    .family<KickoffData?, RegionalKickoffArg>((ref, arg) async {
+      await ref.watch(seedLoaderProvider).ensureSeeded();
+      final cup = RegionalCups.ofLetter(arg.cup);
+      if (cup == null) return null;
+      final career = await ref
+          .watch(careerRepositoryProvider)
+          .byId(arg.careerId);
+      if (career == null) return null;
+      final l = ref.watch(appLocalizationsProvider);
+      final allNations = await ref
+          .watch(nationRepositoryProvider)
+          .forCareer(arg.careerId);
+      final comp = ref.read(competitionRepositoryProvider);
+      final years = await RegionalCups.yearsFor(
+        comp,
+        arg.careerId,
+        career.cyclePointer,
+        CareerService.worldCupYear(career.cyclePointer),
+        cup,
+      );
+      final slot = years.indexOf(arg.year);
+      if (slot < 0) return null;
+      final tables = await comp.tournamentGroupTables(
+        arg.careerId,
+        RegionalCups.kind,
+        confederation: RegionalCups.confederation,
+        edition: RegionalCups.editionOf(cup, slot),
+      );
+      final host = RegionalCups.hostOf(
+        cup,
+        arg.year,
+        career.rngSeed,
+        allNations,
+      );
+      return _kickoffData(
+        ref,
+        careerId: arg.careerId,
+        playerNationId: career.nationId,
+        allNations: allNations,
+        title: competitionLabel(l, cup.name).capsIn(l.localeName),
+        year: arg.year,
+        trophy: Trophies.forCompetitionName(cup.name) ?? Trophies.worldCup,
+        hosts: [if (host != 0) host],
+        participants: [
+          for (final t in tables)
+            for (final s in t.standings) s.nationId,
         ],
-        hostNames: [
-          for (final h in hosts)
-            if (byId[h] != null) byId[h]!.name,
-        ],
-        teams: [
-          for (final id in order)
-            (
-              code: byId[id]!.code,
-              host: hostSet.contains(id),
-              player: id == career.nationId,
-            ),
-        ],
-        fieldSize: field.length,
       );
     });
 
@@ -342,7 +428,13 @@ class KickoffRingGeometry {
 /// silver. A tap anywhere skips to the end. "Let the finals begin" marks it
 /// watched (so it fires once) and opens the tournament.
 class TournamentKickoffScreen extends ConsumerWidget {
-  const TournamentKickoffScreen({required this.careerId, this.conf, super.key});
+  const TournamentKickoffScreen({
+    required this.careerId,
+    this.conf,
+    this.regional,
+    this.regionalYear,
+    super.key,
+  });
 
   static const Key landscapeKey = Key('kickoff.landscape');
 
@@ -363,16 +455,33 @@ class TournamentKickoffScreen extends ConsumerWidget {
   /// The confederation whose cup is kicking off, or null for the World Cup.
   final Confederation? conf;
 
+  /// The round letter of the regional cup kicking off (see [RegionalCups]),
+  /// with its edition's [regionalYear]; null for a finals tournament.
+  final String? regional;
+
+  /// The year of the regional cup's edition ([regional]).
+  final int? regionalYear;
+
+  /// The regional edition this ceremony opens, when it is one.
+  RegionalKickoffArg? get _regionalArg {
+    final cup = regional;
+    final year = regionalYear;
+    if (cup == null || year == null) return null;
+    return (careerId: careerId, cup: cup, year: year);
+  }
+
   Future<void> _begin(BuildContext context, WidgetRef ref) async {
     final career = await ref.read(careerRepositoryProvider).byId(careerId);
     if (career != null) {
-      await ref
-          .read(competitionRepositoryProvider)
-          .markDrawWatched(
-            careerId,
-            career.cyclePointer,
-            conf == null ? worldCupKickoffKind : continentalKickoffKind,
-          );
+      await ref.read(competitionRepositoryProvider).markDrawWatched(
+        careerId,
+        career.cyclePointer,
+        switch (_regionalArg) {
+          final r? => regionalKickoffKind(r.cup, r.year),
+          _ when conf == null => worldCupKickoffKind,
+          _ => continentalKickoffKind,
+        },
+      );
     }
     if (!context.mounted) return;
     // Just close back to the hub — the ceremony was the last thing before the
@@ -383,8 +492,11 @@ class TournamentKickoffScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final regionalArg = _regionalArg;
     final async = ref.watch(
-      tournamentKickoffProvider((careerId: careerId, conf: conf)),
+      regionalArg != null
+          ? regionalKickoffProvider(regionalArg)
+          : tournamentKickoffProvider((careerId: careerId, conf: conf)),
     );
     final landscape = useTabletLayout(context, ref);
     return Scaffold(

@@ -476,6 +476,7 @@
   "hubEventWorldCupHere": "세계 선수권 개막",
   "hubEventWatchFinalsDraw": "본선 조 추첨 보기",
   "hubEventFinalsHere": "본선 개막",
+  "hubEventRegionalCupHere": "{cup} 개막",
   "hubEventPlayWcRound": "세계 선수권 다음 라운드 진행",
   "hubEventPlayCupMatch": "{cup} 다음 경기 진행",
   "hubEventPlayNationsCupMatch": "네이션스컵 다음 경기 진행",

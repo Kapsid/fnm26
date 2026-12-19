@@ -193,7 +193,7 @@ Future<String> playGreece({
         shot(
           await save(),
           'snap',
-          'c${cycle}_kickoff_${Uri.parse(route!).queryParameters['conf'] ?? 'wc'}',
+          'c${cycle}_kickoff_${Uri.parse(route!).queryParameters['regional'] ?? Uri.parse(route).queryParameters['conf'] ?? 'wc'}',
           {
             'route': route,
             'extra': 12,

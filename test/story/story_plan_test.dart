@@ -111,6 +111,8 @@ void main() {
               );
             }
           case HubEventKind.tournamentKickoff:
+            // The finals' ceremonies (a regional cup's is not shot).
+            if (Uri.parse(route!).queryParameters['regional'] != null) break;
             shot(await save(), 'snap', 'c${cycle}_kickoff', {
               'route': route,
               'extra': 12,

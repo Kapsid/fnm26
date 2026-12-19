@@ -1740,6 +1740,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get hubEventFinalsHere => 'Die Endrunde ist da';
 
   @override
+  String hubEventRegionalCupHere(String cup) {
+    return '$cup: Der Anpfiff naht';
+  }
+
+  @override
   String get hubEventPlayWcRound => 'Nächste WM-Runde spielen';
 
   @override

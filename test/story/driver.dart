@@ -454,8 +454,14 @@ class StoryDriver {
           await _watch(continentalHostDrawKind);
         }
       case HubEventKind.tournamentKickoff:
+        final regional = uri!.queryParameters['regional'];
         await _watch(
-          uri!.queryParameters['conf'] == null
+          regional != null
+              ? regionalKickoffKind(
+                  regional,
+                  int.parse(uri.queryParameters['year']!),
+                )
+              : uri.queryParameters['conf'] == null
               ? worldCupKickoffKind
               : continentalKickoffKind,
         );
