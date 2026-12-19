@@ -110,8 +110,12 @@ void main() {
       // 329 lines move, 112 of them in who plays, as qualifying and the draw
       // follow; every round's dates unchanged), and for the 1.1.5 pace of
       // the match and the scorer's breather (when goals come, so scores
-      // and the ties they decide; the dump is still 330 lines).
-      expect(fnv(dump), 'b76eac65d0d8bc0');
+      // and the ties they decide; the dump is still 330 lines). Re-pinned
+      // 2026-12-19 for 1.2.2: bans served per competition and the real
+      // history filed into old saves (scores and who plays move; still 330
+      // lines, and the World Championship's dates are checked unchanged in
+      // the test below).
+      expect(fnv(dump), '3e24ade740e314a0');
     },
     timeout: const Timeout(Duration(minutes: 20)),
   );
