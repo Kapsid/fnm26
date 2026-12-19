@@ -23169,6 +23169,15 @@ class AppLocalizationsMs extends AppLocalizations {
       'Pemain yang ditemui peninjau bakat dan boleh menukar pasukan kebangsaan. Dekati seorang, terus perhati atau lepaskan. Pemain yang diperhati kekal dalam senarai, tetapi jika dia bermain untuk negaranya, dia hilang.';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'Kekuatan peninjau bakat untuk laporan ini: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'Laporan mengekalkan kekuatan peninjau bakat semasa ia dibuat. Bajet lebih besar atau tahap bangunan lebih tinggi dikira mulai laporan seterusnya, dan bangunan dikira pada tahap yang dimilikinya ketika kitaran bermula.';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'Laporan: tahun $year';
   }

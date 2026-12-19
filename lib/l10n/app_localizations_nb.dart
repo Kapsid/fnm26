@@ -23181,6 +23181,15 @@ class AppLocalizationsNb extends AppLocalizations {
       'Spillere speideren din har funnet som kan bytte landslag. Kontakt en, fortsett å følge ham eller la ham gå. En fulgt spiller blir på listen, men spiller han for landet sitt, er han borte.';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'Speiderens styrke i denne rapporten: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'En rapport beholder speiderstyrken den ble laget med. Større budsjett eller høyere bygningsnivå teller fra neste rapport, og bygningen teller med nivået den hadde da syklusen begynte.';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'Rapport: år $year';
   }

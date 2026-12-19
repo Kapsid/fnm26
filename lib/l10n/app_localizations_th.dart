@@ -22821,6 +22821,15 @@ class AppLocalizationsTh extends AppLocalizations {
       'ผู้เล่นที่แมวมองพบซึ่งอาจเปลี่ยนทีมชาติได้ ติดต่อคนหนึ่ง ติดตามต่อ หรือปล่อยไป ผู้เล่นที่ติดตามจะอยู่ในรายชื่อ แต่ถ้าเขาลงเล่นให้ประเทศของตน เขาจะหายไป';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'ความแข็งแกร่งของแมวมองในรายงานนี้: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'รายงานจะคงความแข็งแกร่งของแมวมองไว้ตามตอนที่จัดทำ งบประมาณที่มากขึ้นหรือระดับอาคารที่สูงขึ้นจะมีผลตั้งแต่รายงานถัดไป และอาคารจะนับตามระดับที่มีตอนเริ่มรอบ';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'รายงาน: ปีที่ $year';
   }

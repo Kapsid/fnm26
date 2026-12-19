@@ -46,6 +46,28 @@ abstract final class NaturalizationScout {
   static String openedKind(int window) => 'natzscout$window';
   static String closedKind(int window) => 'natzscout${window}done';
 
+  /// The marker (a drawsWatched kind) recording the strength ([scoutScore],
+  /// in whole per cent) [cycle]'s report of [window] was drawn at: the
+  /// report's screen quotes it, since money or a building level added after
+  /// the report was drawn only shows in the next one. The cycle is in the
+  /// kind itself so [strengthPrefix] finds it across cycles.
+  static String strengthKind(int cycle, int window, double score) =>
+      '$strengthPrefix$cycle:$window:${(score * 100).round()}';
+
+  /// The prefix of every [strengthKind].
+  static const String strengthPrefix = 'natzscoutpct:';
+
+  /// The strength (per cent) of [cycle]'s report of [window] among the
+  /// [kinds] stored with [strengthPrefix], or null for a report drawn before
+  /// it was recorded (2026-12-19).
+  static int? strengthOf(Iterable<String> kinds, int cycle, int window) {
+    final head = '$strengthPrefix$cycle:$window:';
+    for (final k in kinds) {
+      if (k.startsWith(head)) return int.tryParse(k.substring(head.length));
+    }
+    return null;
+  }
+
   /// The marker (a drawsWatched kind) of a cycle whose report named a man
   /// above the squad's best player (see [pickForSquad]'s starBlocked).
   static const String starKind = 'natzscoutstar';

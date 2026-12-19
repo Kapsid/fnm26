@@ -35470,6 +35470,18 @@ abstract class AppLocalizations {
   /// **'Players your scout found who could switch allegiance. Approach one, keep watching him or let him go. A watched player stays on the list, but if he plays for his country he is gone.'**
   String get natzScoutIntro;
 
+  /// Naturalisation scout report header: the scout strength (a percentage, already formatted) the open report was drawn with.
+  ///
+  /// In en, this message translates to:
+  /// **'Scout strength for this report: {pct}'**
+  String natzScoutReportStrength(String pct);
+
+  /// Note on the naturalisation scout screen and the Naturalisation Office: when a stronger office (budget, building) takes effect on the scout's reports.
+  ///
+  /// In en, this message translates to:
+  /// **'A report keeps the scout strength it was drawn with. More budget or a higher building level counts from the next report, and the building counts at the level it had when the cycle began.'**
+  String get natzScoutStrengthTiming;
+
   /// Small label: which report this is (year 1 or 3 of the four-year cycle).
   ///
   /// In en, this message translates to:

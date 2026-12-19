@@ -23234,6 +23234,15 @@ class AppLocalizationsFil extends AppLocalizations {
       'Mga manlalarong nakita ng scout na puwedeng lumipat ng pambansang koponan. Lapitan ang isa, patuloy siyang bantayan, o pakawalan. Nananatili sa listahan ang binabantayan, pero kapag naglaro siya para sa bansa niya, mawawala siya.';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'Lakas ng scout sa ulat na ito: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'Pinapanatili ng ulat ang lakas ng scout noong ginawa ito. Ang mas malaking badyet o mas mataas na antas ng gusali ay bibilang mula sa susunod na ulat, at bibilang ang gusali sa antas nito noong nagsimula ang cycle.';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'Ulat: taon $year';
   }

@@ -22451,6 +22451,15 @@ class AppLocalizationsKo extends AppLocalizations {
       '스카우트가 찾은, 대표팀을 바꿀 수 있는 선수들입니다. 접촉하거나, 계속 지켜보거나, 보내 주세요. 지켜보는 선수는 목록에 남지만 자국 대표로 뛰면 사라집니다.';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return '이 보고서의 스카우트 역량: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      '보고서는 작성될 때의 스카우트 역량을 유지합니다. 예산 증액이나 건물 레벨 상승은 다음 보고서부터 반영되며, 건물은 사이클이 시작될 때의 레벨로 계산됩니다.';
+
+  @override
   String natzScoutReportLabel(int year) {
     return '보고서: $year년차';
   }

@@ -23096,6 +23096,15 @@ class AppLocalizationsId extends AppLocalizations {
       'Pemain temuan pemandu bakat yang bisa berganti tim nasional. Dekati satu, terus pantau, atau lepaskan. Pemain yang dipantau tetap di daftar, tetapi jika bermain untuk negaranya, ia hilang.';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'Kekuatan pemandu bakat untuk laporan ini: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'Laporan tetap memakai kekuatan pemandu bakat saat laporan itu dibuat. Anggaran lebih besar atau level gedung lebih tinggi dihitung mulai laporan berikutnya, dan gedung dihitung dengan level yang dimilikinya saat siklus dimulai.';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'Laporan: tahun $year';
   }

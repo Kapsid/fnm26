@@ -23037,6 +23037,15 @@ class AppLocalizationsVi extends AppLocalizations {
       'Các cầu thủ tuyển trạch viên tìm được có thể đổi đội tuyển. Tiếp cận một người, tiếp tục theo dõi hoặc bỏ qua. Cầu thủ đang theo dõi vẫn ở trong danh sách, nhưng nếu thi đấu cho đất nước mình, anh ấy sẽ biến mất.';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'Năng lực tuyển trạch của báo cáo này: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'Một báo cáo giữ nguyên năng lực tuyển trạch lúc nó được lập. Ngân sách lớn hơn hay cấp tòa nhà cao hơn được tính từ báo cáo tiếp theo, và tòa nhà được tính theo cấp nó có khi chu kỳ bắt đầu.';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'Báo cáo: năm $year';
   }

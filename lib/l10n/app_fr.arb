@@ -5859,6 +5859,8 @@
   "natzScoutHubSub": "Votre recruteur de naturalisation a des noms à approcher",
   "natzScoutTitle": "Recruteur de naturalisation",
   "natzScoutIntro": "Les joueurs trouvés par votre recruteur qui pourraient changer de sélection. Approchez-en un, continuez à le suivre ou laissez-le partir. Un joueur suivi reste sur la liste, mais s'il joue pour son pays, il disparaît.",
+  "natzScoutReportStrength": "Force du recruteur pour ce rapport : {pct}",
+  "natzScoutStrengthTiming": "Un rapport garde la force du recruteur avec laquelle il a été établi. Un budget plus élevé ou un bâtiment de niveau supérieur compte à partir du rapport suivant, et le bâtiment compte au niveau qu'il avait au début du cycle.",
   "natzScoutReportLabel": "Rapport : année {year}",
   "natzScoutScouted": "Repérés",
   "natzScoutWatchList": "Joueurs suivis",

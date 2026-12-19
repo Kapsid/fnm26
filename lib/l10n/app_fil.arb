@@ -5859,6 +5859,8 @@
   "natzScoutHubSub": "May mga pangalan ang naturalization scout mo na puwedeng lapitan",
   "natzScoutTitle": "Naturalization scout",
   "natzScoutIntro": "Mga manlalarong nakita ng scout na puwedeng lumipat ng pambansang koponan. Lapitan ang isa, patuloy siyang bantayan, o pakawalan. Nananatili sa listahan ang binabantayan, pero kapag naglaro siya para sa bansa niya, mawawala siya.",
+  "natzScoutReportStrength": "Lakas ng scout sa ulat na ito: {pct}",
+  "natzScoutStrengthTiming": "Pinapanatili ng ulat ang lakas ng scout noong ginawa ito. Ang mas malaking badyet o mas mataas na antas ng gusali ay bibilang mula sa susunod na ulat, at bibilang ang gusali sa antas nito noong nagsimula ang cycle.",
   "natzScoutReportLabel": "Ulat: taon {year}",
   "natzScoutScouted": "Natagpuan",
   "natzScoutWatchList": "Binabantayan",

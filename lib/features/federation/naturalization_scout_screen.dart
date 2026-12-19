@@ -45,6 +45,8 @@ class NaturalizationScoutScreen extends ConsumerStatefulWidget {
   static Key dismissKey(int id) => Key('naturalizationScout.dismiss.$id');
   static const Key resultOkKey = Key('naturalizationScout.resultOk');
   static const Key betweenNoteKey = Key('naturalizationScout.between');
+  static const Key strengthKey = Key('naturalizationScout.strength');
+  static const Key timingKey = Key('naturalizationScout.timing');
 
   final int careerId;
 
@@ -368,10 +370,29 @@ class _Header extends StatelessWidget {
                 color: AppColors.primary,
               ),
             ),
+            if (report.strength case final pct?)
+              Text(
+                l.natzScoutReportStrength(l.deptEffectPercent(pct)),
+                key: NaturalizationScoutScreen.strengthKey,
+                style: AppTypography.labelSmall.copyWith(
+                  color: AppColors.onSurface,
+                ),
+              ),
           ],
           const SizedBox(height: AppSpacing.xs),
           Text(
             l.natzScoutIntro,
+            style: AppTypography.bodySmall.copyWith(
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          // When a stronger office shows (owner report, 2026-12-19: "the
+          // same level of report after upgrading the building"): a report
+          // is drawn once, at the strength of its day.
+          Text(
+            l.natzScoutStrengthTiming,
+            key: NaturalizationScoutScreen.timingKey,
             style: AppTypography.bodySmall.copyWith(
               color: AppColors.onSurfaceVariant,
             ),

@@ -5859,6 +5859,8 @@
   "natzScoutHubSub": "Kansalaistamisen kykyjenetsijällä on pelaajia",
   "natzScoutTitle": "Kansalaistamisen kykyjenetsijä",
   "natzScoutIntro": "Pelaajat, jotka kykyjenetsijä löysi ja jotka voisivat vaihtaa maajoukkuetta. Tee tarjous, jatka seuraamista tai päästä hänet. Seurattu pelaaja pysyy listalla, mutta jos hän pelaa maansa puolesta, hän katoaa.",
+  "natzScoutReportStrength": "Kykyjenetsijän vahvuus tässä raportissa: {pct}",
+  "natzScoutStrengthTiming": "Raportti säilyttää kykyjenetsijän vahvuuden, jolla se laadittiin. Suurempi budjetti tai rakennuksen korkeampi taso lasketaan seuraavasta raportista alkaen, ja rakennus lasketaan sillä tasolla, joka sillä oli syklin alkaessa.",
   "natzScoutReportLabel": "Raportti: vuosi {year}",
   "natzScoutScouted": "Löydetyt",
   "natzScoutWatchList": "Seurannassa",

@@ -23622,6 +23622,15 @@ class AppLocalizationsSk extends AppLocalizations {
       'Hráči, ktorých skaut našiel a ktorí by mohli zmeniť reprezentáciu. Oslovte ich, sledujte ďalej alebo ich nechajte tak. Sledovaný hráč na zozname zostane, ale keď nastúpi za svoju krajinu, je preč.';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'Sila skauta pre túto správu: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'Správa si ponecháva silu skauta, s ktorou vznikla. Vyšší rozpočet alebo vyššia úroveň budovy sa prejaví až v ďalšej správe a budova sa počíta s úrovňou, ktorú mala na začiatku cyklu.';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'Správa: rok $year';
   }

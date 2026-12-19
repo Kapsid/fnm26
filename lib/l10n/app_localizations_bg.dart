@@ -23272,6 +23272,15 @@ class AppLocalizationsBg extends AppLocalizations {
       'Играчи, открити от скаута, които могат да сменят националния отбор. Отправете оферта, продължете да наблюдавате или ги пуснете. Наблюдаваният играч остава в списъка, но ако играе за страната си, изчезва.';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'Сила на скаута за този доклад: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'Докладът запазва силата на скаута, с която е изготвен. По-голям бюджет или по-високо ниво на сградата важат от следващия доклад, а сградата се брои с нивото си от началото на цикъла.';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'Доклад: година $year';
   }

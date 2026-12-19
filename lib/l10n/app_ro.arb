@@ -5859,6 +5859,8 @@
   "natzScoutHubSub": "Scoutul de naturalizare are nume de abordat",
   "natzScoutTitle": "Scout de naturalizare",
   "natzScoutIntro": "Jucători găsiți de scout care ar putea schimba naționala. Abordează unul, continuă să-l urmărești sau lasă-l să plece. Un jucător urmărit rămâne pe listă, dar dacă joacă pentru țara lui, dispare.",
+  "natzScoutReportStrength": "Puterea scoutului pentru acest raport: {pct}",
+  "natzScoutStrengthTiming": "Un raport păstrează puterea scoutului cu care a fost întocmit. Un buget mai mare sau un nivel mai înalt al clădirii contează de la raportul următor, iar clădirea contează cu nivelul pe care îl avea la începutul ciclului.",
   "natzScoutReportLabel": "Raport: anul {year}",
   "natzScoutScouted": "Găsiți",
   "natzScoutWatchList": "Urmăriți",

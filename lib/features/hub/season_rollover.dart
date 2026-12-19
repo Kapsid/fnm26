@@ -1081,10 +1081,22 @@ extension SeasonRollover on SeasonService {
     }
   }
 
+  /// The career's world with every nation's [Nation.ranking] its place in
+  /// the LIVE world ranking (the ranking screen's), for the naturalisation
+  /// scout. [Nation.ranking] alone is the place frozen when the career
+  /// began: a side that had climbed from 208th to 135th was still scouted,
+  /// and its candidates' federations still judged, as the 208th (fixed
+  /// 2026-12-19).
+  Future<Map<int, Nation>> _liveNationsById(int careerId) async {
+    final nations = await _nationsById(careerId);
+    await _ensureRank(careerId);
+    return withLiveRanking(nations, _liveRankById(nations));
+  }
+
   /// What [career]'s federation takes in a cycle as it stands: the central
-  /// grant at its world place (no movement counted).
+  /// grant at its world place (no movement counted), its live one.
   Future<int> _cycleIncome(Career career) async {
-    final rank = (await _nationsById(career.id))[career.nationId]?.ranking;
+    final rank = (await _liveNationsById(career.id))[career.nationId]?.ranking;
     return FederationFinance.centralGrantFor(
       worldRank: rank ?? 100,
       rankChangeOverCycle: 0,
@@ -1168,12 +1180,19 @@ extension SeasonRollover on SeasonService {
       await _comp.markDrawWatched(careerId, cycle, closed);
       return;
     }
-    final nations = await _nationsById(careerId);
+    final nations = await _liveNationsById(careerId);
     final home = nations[career.nationId];
     if (home == null) return;
     final score = NaturalizationScout.scoutScore(
       invest.naturalization,
       buildingLevel,
+    );
+    // The strength this report is drawn at, for its screen: a stronger
+    // office shows from the next report, never in this one.
+    await _comp.markDrawWatched(
+      careerId,
+      cycle,
+      NaturalizationScout.strengthKind(cycle, window, score),
     );
     final rng = SeededRng(
       career.rngSeed ^ (cycle * 0x4E17) ^ (window * 0x51ED) ^ 0x5C0E7,
@@ -1269,7 +1288,7 @@ extension SeasonRollover on SeasonService {
   }) async {
     final career = await _careers.byId(careerId);
     if (career == null) return const [];
-    final nations = await _nationsById(careerId);
+    final nations = await _liveNationsById(careerId);
     final home = nations[career.nationId];
     if (home == null) return const [];
     final score = NaturalizationScout.scoutScore(invested, buildingLevel);

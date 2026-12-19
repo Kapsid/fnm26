@@ -5859,6 +5859,8 @@
   "natzScoutHubSub": "Seu olheiro de naturalização tem nomes para abordar",
   "natzScoutTitle": "Olheiro de naturalização",
   "natzScoutIntro": "Jogadores que seu olheiro encontrou e que poderiam mudar de seleção. Aborde um, continue observando ou deixe-o ir. Um jogador observado fica na lista, mas se jogar pelo seu país, sai dela.",
+  "natzScoutReportStrength": "Força do olheiro neste relatório: {pct}",
+  "natzScoutStrengthTiming": "Um relatório mantém a força do olheiro com que foi feito. Mais orçamento ou um edifício de nível mais alto conta a partir do relatório seguinte, e o edifício conta com o nível que tinha no início do ciclo.",
   "natzScoutReportLabel": "Relatório: ano {year}",
   "natzScoutScouted": "Encontrados",
   "natzScoutWatchList": "Em observação",

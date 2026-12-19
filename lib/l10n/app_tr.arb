@@ -5859,6 +5859,8 @@
   "natzScoutHubSub": "Vatandaşlık gözlemcinin yaklaşılacak isimleri var",
   "natzScoutTitle": "Vatandaşlık gözlemcisi",
   "natzScoutIntro": "Gözlemcinin bulduğu, milli takım değiştirebilecek oyuncular. Birine teklif yap, izlemeye devam et ya da bırak. İzlenen oyuncu listede kalır ama ülkesi için oynarsa gider.",
+  "natzScoutReportStrength": "Bu rapordaki gözlemci gücü: {pct}",
+  "natzScoutStrengthTiming": "Bir rapor, hazırlandığı andaki gözlemci gücünü korur. Daha yüksek bütçe veya daha yüksek bina seviyesi bir sonraki rapordan itibaren sayılır; bina, döngü başladığında sahip olduğu seviyeyle sayılır.",
   "natzScoutReportLabel": "Rapor: {year}. yıl",
   "natzScoutScouted": "Bulunanlar",
   "natzScoutWatchList": "İzlenenler",

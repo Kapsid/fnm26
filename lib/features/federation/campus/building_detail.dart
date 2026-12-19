@@ -92,6 +92,7 @@ class BuildingDetail extends ConsumerWidget {
   static const Key setBudgetKey = Key('campus.detail.setBudget');
   static const Key lockedKey = Key('campus.detail.locked');
   static const Key expectedIntakeKey = Key('campus.detail.expectedIntake');
+  static const Key scoutTimingKey = Key('campus.detail.scoutTiming');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -172,6 +173,17 @@ class BuildingDetail extends ConsumerWidget {
         if (d == Department.naturalization) ...[
           const SizedBox(height: AppSpacing.md),
           NaturalizationScoutEntry(careerId: careerId),
+          const SizedBox(height: AppSpacing.xs),
+          // The level above counts this cycle's money; the scout reads the
+          // building as the cycle began, and a report already drawn keeps
+          // its strength.
+          Text(
+            l.natzScoutStrengthTiming,
+            key: scoutTimingKey,
+            style: AppTypography.bodySmall.copyWith(
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
         ],
         const SizedBox(height: AppSpacing.md),
         // Progress to the next level.

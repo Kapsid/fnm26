@@ -23135,6 +23135,15 @@ class AppLocalizationsHu extends AppLocalizations {
       'Játékosok, akiket a megfigyelőd talált, és válogatottat válthatnak. Keresd meg őket, figyeld tovább vagy engedd el. A figyelt játékos a listán marad, de ha pályára lép hazájáért, eltűnik.';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'A megfigyelő ereje ebben a jelentésben: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'A jelentés megtartja azt a megfigyelői erőt, amellyel készült. A nagyobb költségvetés vagy a magasabb épületszint a következő jelentéstől számít, az épület pedig a ciklus elején elért szintjével számít.';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'Jelentés: $year. év';
   }

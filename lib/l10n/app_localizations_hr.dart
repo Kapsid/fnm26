@@ -23543,6 +23543,15 @@ class AppLocalizationsHr extends AppLocalizations {
       'Igrači koje je skaut pronašao i koji bi mogli promijeniti reprezentaciju. Ponudite, nastavite pratiti ili ih pustite. Praćeni igrač ostaje na popisu, ali ako zaigra za svoju zemlju, nestaje.';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'Snaga skauta za ovo izvješće: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'Izvješće zadržava snagu skauta s kojom je sastavljeno. Veći proračun ili viša razina zgrade vrijedi od sljedećeg izvješća, a zgrada se računa s razinom koju je imala na početku ciklusa.';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'Izvješće: godina $year';
   }

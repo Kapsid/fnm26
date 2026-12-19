@@ -23315,6 +23315,15 @@ class AppLocalizationsPt extends AppLocalizations {
       'Jogadores que seu olheiro encontrou e que poderiam mudar de seleção. Aborde um, continue observando ou deixe-o ir. Um jogador observado fica na lista, mas se jogar pelo seu país, sai dela.';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'Força do olheiro neste relatório: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'Um relatório mantém a força do olheiro com que foi feito. Mais orçamento ou um edifício de nível mais alto conta a partir do relatório seguinte, e o edifício conta com o nível que tinha no início do ciclo.';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'Relatório: ano $year';
   }

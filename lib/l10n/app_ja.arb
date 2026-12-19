@@ -5859,6 +5859,8 @@
   "natzScoutHubSub": "帰化スカウトから打診できる選手の報告があります",
   "natzScoutTitle": "帰化スカウト",
   "natzScoutIntro": "スカウトが見つけた、代表を変更できる選手です。打診する、注視を続ける、見送るから選べます。注視中の選手はリストに残りますが、母国代表でプレーすると外れます。",
+  "natzScoutReportStrength": "このレポートのスカウト力: {pct}",
+  "natzScoutStrengthTiming": "レポートは作成時のスカウト力のままです。予算の増額や建物のレベルアップは次のレポートから反映され、建物はサイクル開始時のレベルで計算されます。",
   "natzScoutReportLabel": "報告: {year}年目",
   "natzScoutScouted": "発見",
   "natzScoutWatchList": "注視リスト",

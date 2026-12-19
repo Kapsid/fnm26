@@ -5859,6 +5859,8 @@
   "natzScoutHubSub": "Tuyển trạch viên nhập tịch có cầu thủ để tiếp cận",
   "natzScoutTitle": "Tuyển trạch viên nhập tịch",
   "natzScoutIntro": "Các cầu thủ tuyển trạch viên tìm được có thể đổi đội tuyển. Tiếp cận một người, tiếp tục theo dõi hoặc bỏ qua. Cầu thủ đang theo dõi vẫn ở trong danh sách, nhưng nếu thi đấu cho đất nước mình, anh ấy sẽ biến mất.",
+  "natzScoutReportStrength": "Năng lực tuyển trạch của báo cáo này: {pct}",
+  "natzScoutStrengthTiming": "Một báo cáo giữ nguyên năng lực tuyển trạch lúc nó được lập. Ngân sách lớn hơn hay cấp tòa nhà cao hơn được tính từ báo cáo tiếp theo, và tòa nhà được tính theo cấp nó có khi chu kỳ bắt đầu.",
   "natzScoutReportLabel": "Báo cáo: năm {year}",
   "natzScoutScouted": "Tìm được",
   "natzScoutWatchList": "Đang theo dõi",

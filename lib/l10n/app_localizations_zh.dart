@@ -22374,6 +22374,15 @@ class AppLocalizationsZh extends AppLocalizations {
       '球探找到的可以更换国家队的球员。接洽一人、继续关注，或放弃。关注中的球员会留在名单上，但如果他为本国出场，就会消失。';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return '本报告的球探实力：$pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      '报告保持生成时的球探实力。更多预算或更高的建筑等级从下一份报告起生效，建筑按周期开始时的等级计算。';
+
+  @override
   String natzScoutReportLabel(int year) {
     return '报告：第 $year 年';
   }

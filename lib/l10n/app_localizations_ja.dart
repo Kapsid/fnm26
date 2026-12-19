@@ -22387,6 +22387,15 @@ class AppLocalizationsJa extends AppLocalizations {
       'スカウトが見つけた、代表を変更できる選手です。打診する、注視を続ける、見送るから選べます。注視中の選手はリストに残りますが、母国代表でプレーすると外れます。';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'このレポートのスカウト力: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'レポートは作成時のスカウト力のままです。予算の増額や建物のレベルアップは次のレポートから反映され、建物はサイクル開始時のレベルで計算されます。';
+
+  @override
   String natzScoutReportLabel(int year) {
     return '報告: $year年目';
   }

@@ -23090,6 +23090,15 @@ class AppLocalizationsHi extends AppLocalizations {
       'स्काउट को मिले खिलाड़ी जो राष्ट्रीय टीम बदल सकते हैं। किसी से संपर्क करें, उस पर नज़र रखें या उसे जाने दें। नज़र में रखा खिलाड़ी सूची में रहता है, पर अगर वह अपने देश के लिए खेले तो चला जाता है।';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'इस रिपोर्ट के लिए स्काउट की ताकत: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'रिपोर्ट उसी स्काउट ताकत पर बनी रहती है जिससे वह तैयार हुई थी। ज़्यादा बजट या इमारत का ऊँचा स्तर अगली रिपोर्ट से गिना जाता है, और इमारत उसी स्तर पर गिनी जाती है जो चक्र की शुरुआत में था।';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'रिपोर्ट: वर्ष $year';
   }

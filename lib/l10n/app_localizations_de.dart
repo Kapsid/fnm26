@@ -23358,6 +23358,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Spieler, die dein Scout gefunden hat und die den Verband wechseln könnten. Sprich einen an, beobachte ihn weiter oder lass ihn ziehen. Ein beobachteter Spieler bleibt auf der Liste, aber spielt er für sein Land, ist er weg.';
 
   @override
+  String natzScoutReportStrength(String pct) {
+    return 'Scoutstärke für diesen Bericht: $pct';
+  }
+
+  @override
+  String get natzScoutStrengthTiming =>
+      'Ein Bericht behält die Scoutstärke, mit der er erstellt wurde. Mehr Budget oder eine höhere Gebäudestufe zählt ab dem nächsten Bericht, und das Gebäude zählt mit der Stufe, die es zu Beginn des Zyklus hatte.';
+
+  @override
   String natzScoutReportLabel(int year) {
     return 'Bericht: Jahr $year';
   }
