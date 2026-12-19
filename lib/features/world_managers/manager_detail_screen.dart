@@ -287,6 +287,12 @@ _Sections _sections(
         alignment: AlignmentDirectional.centerStart,
         child: ProfileChip(managerStyleText(l, m.style)),
       ),
+      // His relation to you, seen at once (players missed it on the
+      // "vs you" tab).
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: RelationHeaderBadge(careerId: careerId, managerId: m.managerId),
+      ),
     ],
     stats: [
       ProfileKeyStat.text('$matches', label: l.mgrDetailMatches),

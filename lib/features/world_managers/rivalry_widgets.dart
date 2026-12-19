@@ -57,6 +57,56 @@ class TierBadge extends StatelessWidget {
   }
 }
 
+/// His relation to you at a glance, for the header of his page (1.2.2):
+/// the tier badge and the meter's number, so it is seen without opening
+/// the "vs you" tab.
+class RelationHeaderBadge extends ConsumerWidget {
+  const RelationHeaderBadge({
+    required this.careerId,
+    required this.managerId,
+    super.key,
+  });
+
+  final int careerId;
+  final int managerId;
+
+  static const Key badgeKey = Key('rivalry.headerBadge');
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final key = (careerId: careerId, managerId: managerId);
+    final relation = ref.watch(managerRelationProvider(key)).valueOrNull;
+    final rivalry = ref.watch(managerRivalryProvider(key)).valueOrNull;
+    if (relation == null || rivalry == null) return const SizedBox.shrink();
+    final l = AppLocalizations.of(context);
+    final w = relation.warmth;
+    return Row(
+      key: badgeKey,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          l.rivalryTitle.capsIn(l.localeName),
+          style: AppTypography.labelSmall.copyWith(
+            fontFamily: AppFonts.mono,
+            color: AppColors.onSurfaceVariant,
+            letterSpacing: 0.8,
+          ),
+        ),
+        const SizedBox(width: AppSpacing.sm),
+        Flexible(child: TierBadge(rivalry.tier)),
+        const SizedBox(width: AppSpacing.sm),
+        Text(
+          w > 0 ? '+$w' : '$w',
+          style: AppTypography.labelMedium.copyWith(
+            fontFamily: AppFonts.mono,
+            color: tierColor(rivalry.tier),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 /// His reaction to the player's [ordinal]th press tie, worded for the
 /// career's seed (see [RivalryCopy.reaction]).
 String? reactionLine(
