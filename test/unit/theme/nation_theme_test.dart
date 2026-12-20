@@ -10,23 +10,13 @@ import 'package:fnm/core/theme/nation_theme.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/features/studio/studio_theme.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-/// The Studio's nation themes: the accent each nation's kit gives, its
-/// contrast on the dark base, who may wear which, and the quiet fall back
-/// to Default when a ticket no longer covers the theme.
+/// The nation palettes: the accent each nation's kit gives and its contrast
+/// on the dark base; and, the Studio's nation themes being gone, the app
+/// always in its own look, an old stored theme ignored and cleared.
 void main() {
-  const italy = StudioThemeChoice(
-    nationId: 40,
-    code: 'ITA',
-    primaryHex: '#0066CC',
-    secondaryHex: '#FFFFFF',
-  );
-  const brazil = StudioThemeChoice(
-    nationId: 7,
-    code: 'BRA',
-    primaryHex: '#FFDF00',
-    secondaryHex: '#009C3B',
-  );
+  final italy = NationPalette.fromKit('#0066CC', '#FFFFFF');
 
   group('contrast', () {
     test('ratio is the WCAG one', () {
@@ -110,7 +100,7 @@ void main() {
     });
 
     test('the themed ThemeData keeps the dark base, moves the accent', () {
-      final p = italy.palette;
+      final p = italy;
       final t = AppTheme.themed(p);
       final base = AppTheme.theme;
       expect(t.colorScheme.primary, p.accent);
@@ -125,14 +115,7 @@ void main() {
     });
   });
 
-  group('stored choice', () {
-    test('encodes and decodes', () {
-      expect(StudioThemeChoice.decode(italy.encode()), italy);
-      expect(StudioThemeChoice.decode(null), isNull);
-      expect(StudioThemeChoice.decode('garbage'), isNull);
-      expect(StudioThemeChoice.decode('x|ITA|#000000|#FFFFFF'), isNull);
-    });
-
+  group('the nation themes are gone', () {
     test("the own nation is the last-played save's", () {
       Career c(int id, int nation, DateTime? played) => Career(
         id: id,
@@ -153,46 +136,35 @@ void main() {
         20,
       );
     });
-  });
 
-  group('the theme in force', () {
-    ProviderContainer make({
-      required List<SupporterPack> packs,
-      StudioThemeChoice? stored,
-    }) {
-      final c = ProviderContainer(
-        overrides: [
-          supporterOwnedPacksProvider.overrideWithValue(packs),
-          storedStudioThemeProvider.overrideWith((ref) => stored),
-        ],
-      );
-      addTearDown(c.dispose);
-      return c;
+    for (final packs in const [
+      <SupporterPack>[],
+      [SupporterPack.themes],
+    ]) {
+      test('the app wears its own look (${packs.length} packs)', () {
+        final c = ProviderContainer(
+          overrides: [supporterOwnedPacksProvider.overrideWithValue(packs)],
+        );
+        addTearDown(c.dispose);
+        final t = c.read(appThemeProvider);
+        expect(t.colorScheme.primary, AppColors.primary);
+        expect(t.extension<NationAccent>(), isNull);
+      });
     }
 
-    test('without any pack, any nation is worn: themes are free', () async {
-      final c = make(packs: const [], stored: brazil);
-      expect(c.read(studioThemeProvider), brazil);
-      expect(
-        c.read(appThemeProvider).colorScheme.primary,
-        brazil.palette.accent,
-      );
-    });
-
-    test('an old themes purchase changes nothing: still worn', () async {
-      final c = make(packs: const [SupporterPack.themes], stored: brazil);
-      expect(c.read(studioThemeProvider), brazil);
-      c.updateOverrides([
-        supporterOwnedPacksProvider.overrideWithValue(const [
-          SupporterPack.kits,
-        ]),
-        storedStudioThemeProvider.overrideWith((ref) => brazil),
-      ]);
-      expect(c.read(studioThemeProvider), brazil);
-      expect(
-        c.read(appThemeProvider).colorScheme.primary,
-        brazil.palette.accent,
-      );
+    test('a theme an older version stored is ignored, then cleared', () async {
+      SharedPreferences.setMockInitialValues({
+        kStudioThemePrefKey: '7|BRA|#FFDF00|#009C3B',
+      });
+      final c = ProviderContainer();
+      addTearDown(c.dispose);
+      expect(c.read(appThemeProvider).colorScheme.primary, AppColors.primary);
+      await clearStoredStudioTheme();
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.containsKey(kStudioThemePrefKey), isFalse);
+      // Nothing stored, or garbage: still no crash.
+      SharedPreferences.setMockInitialValues({kStudioThemePrefKey: 42});
+      await clearStoredStudioTheme();
     });
   });
 }

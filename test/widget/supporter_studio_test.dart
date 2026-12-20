@@ -542,11 +542,23 @@ void main() {
   ) async {
     expect(kStudioLiveTabs, StudioTab.values.toSet());
     expect(studioVisibleTabs, StudioTab.values);
+    // Exactly four: the Theme and Kits tabs are gone.
+    expect(StudioTab.values, const [
+      StudioTab.support,
+      StudioTab.broadcast,
+      StudioTab.cards,
+      StudioTab.manager,
+    ]);
     await pumpStudio(
       tester,
       toggles: true,
       overrides: [studioCardPoolProvider.overrideWith((ref) async => null)],
     );
+    for (final t in StudioTab.values) {
+      expect(find.byKey(StudioScreen.tabKey(t)), findsOneWidget);
+    }
+    expect(find.text('THEME'), findsNothing);
+    expect(find.text('KITS'), findsNothing);
     await tester.tap(find.byKey(StudioScreen.tabKey(StudioTab.cards)));
     await tester.pumpAndSettle();
     expect(find.byType(StudioCardsTab), findsOneWidget);

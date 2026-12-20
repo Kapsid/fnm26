@@ -21847,39 +21847,6 @@ class AppLocalizationsHr extends AppLocalizations {
   String get studioWaiting => 'Čekam trgovinu…';
 
   @override
-  String get studioThemePreview => 'Pregled uživo';
-
-  @override
-  String get studioThemeDefault => 'Zadano';
-
-  @override
-  String get studioThemeDefaultBlurb => 'Srebro igre';
-
-  @override
-  String get studioThemeYourNation => 'Tvoja reprezentacija';
-
-  @override
-  String get studioThemeNoNation =>
-      'Započni karijeru i nosi boje svoje reprezentacije.';
-
-  @override
-  String get studioThemeNations => 'Reprezentacije';
-
-  @override
-  String get studioThemeSearch => 'Traži reprezentacije';
-
-  @override
-  String get studioThemeAll => 'Sve';
-
-  @override
-  String get studioThemeNoResults => 'Nijedna reprezentacija ne odgovara.';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'U upotrebi: $name';
-  }
-
-  @override
   String get studioThemeApply => 'Primijeni';
 
   @override
@@ -22058,33 +22025,6 @@ class AppLocalizationsHr extends AppLocalizations {
   String get studioCardsRibbon => 'Vrpca';
 
   @override
-  String get studioCardsFrame => 'Okvir';
-
-  @override
-  String get studioCardsFrameClassic => 'Klasični';
-
-  @override
-  String get studioCardsFrameTitles => 'Naslovi';
-
-  @override
-  String get studioCardsFrameRecords => 'Rekordi';
-
-  @override
-  String get studioCardsFrameFoil => 'Folija';
-
-  @override
-  String get studioCardsFrameGold => 'Zlatni';
-
-  @override
-  String get studioCardsFrameSilver => 'Srebrni';
-
-  @override
-  String get studioCardsNoTitles => 'Još bez naslova';
-
-  @override
-  String get studioCardsNoRecords => 'Još bez rekorda';
-
-  @override
   String get studioCardsAlbum => 'Album';
 
   @override
@@ -22125,7 +22065,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'Izblijedjele okvire otključava ulaznica $tier.';
+    return 'Oba izgleda otključava ulaznica $tier.';
   }
 
   @override
@@ -24225,4 +24165,58 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'Zbirka legendi';
+
+  @override
+  String get studioCardsLook => 'Izgled';
+
+  @override
+  String get studioCardsLookMetal => 'Metal';
+
+  @override
+  String get studioCardsLookBlack => 'Crna';
+
+  @override
+  String get studioCardsFace => 'Lice';
+
+  @override
+  String get studioCardsGenerateFace => 'Novo lice';
+
+  @override
+  String get studioCardsResetFace => 'Vrati';
+
+  @override
+  String get studioCardsFlip => 'Okreni';
+
+  @override
+  String get studioCardsSideFront => 'Prednja';
+
+  @override
+  String get studioCardsSideBack => 'Stražnja';
+
+  @override
+  String get studioCardsSideBoth => 'Obje';
+
+  @override
+  String get studioCardsAchievements => 'Uspjesi';
+
+  @override
+  String get studioCardsLayout => 'Raspored';
+
+  @override
+  String get studioCardsLayoutCollector => 'Kolekcionar';
+
+  @override
+  String get studioCardsLayoutPass => 'Putovnica';
+
+  @override
+  String get studioCardsEdit => 'Uredi';
+
+  @override
+  String get studioCardsViewGallery => 'Galerija';
+
+  @override
+  String get studioCardsViewGrid => 'Mreža';
+
+  @override
+  String get studioCardsMoreFaces => 'Još';
 }

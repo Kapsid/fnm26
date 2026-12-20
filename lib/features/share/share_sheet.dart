@@ -30,6 +30,25 @@ typedef ShareCardBuilder = Widget Function(ShareFormat format);
 /// phone's photos.
 enum ShareAction { share, save }
 
+/// One of several images a share sheet offers (a legend card's front, back,
+/// or both): its name on the chip, how it is drawn, and what its file is
+/// called ([fileStem], before the format).
+@immutable
+class ShareVariant {
+  const ShareVariant({
+    required this.id,
+    required this.label,
+    required this.card,
+    required this.fileStem,
+  });
+
+  /// A stable name for its key ([ShareKeys.variant]).
+  final String id;
+  final String label;
+  final ShareCardBuilder card;
+  final String fileStem;
+}
+
 /// Keys for tests.
 abstract final class ShareKeys {
   static const button = Key('share.button');
@@ -37,6 +56,7 @@ abstract final class ShareKeys {
   static Key format(ShareFormat f) => Key('share.format.${f.name}');
   static Key action(ShareAction a) => Key('share.action.${a.name}');
   static Key preview(ShareFormat f) => Key('share.preview.${f.name}');
+  static Key variant(String id) => Key('share.variant.$id');
 }
 
 /// Asks for a format (square or story) and what to do with it (share, or
@@ -44,12 +64,17 @@ abstract final class ShareKeys {
 ///
 /// [origin] is the tapped button's rect, taken before any await (an iPad's
 /// popover points at it).
+///
+/// With [variants], the sheet offers each of them over the formats (the
+/// first chosen to begin with), and the chosen one is drawn and named
+/// instead of [card] and [fileStem].
 Future<void> shareCard(
   BuildContext context, {
   required ShareCardBuilder card,
   required String fileStem,
   Iterable<String> flagCodes = const [],
   Iterable<Uint8List> images = const [],
+  List<ShareVariant> variants = const [],
   Rect? origin,
 }) async {
   final l = AppLocalizations.of(context);
@@ -60,37 +85,44 @@ Future<void> shareCard(
   final badge = container.read(supporterBadgeProvider);
   // And the manager's look (his signature), the same way.
   final look = container.read(managerLookProvider);
-  Widget tagged(ShareFormat f) => ManagerLookScope(
+  Widget taggedWith(ShareCardBuilder b, ShareFormat f) => ManagerLookScope(
     look: look,
-    child: SupporterTagScope(pack: badge, child: card(f)),
+    child: SupporterTagScope(pack: badge, child: b(f)),
   );
+  final options = variants.isEmpty
+      ? [ShareVariant(id: 'card', label: '', card: card, fileStem: fileStem)]
+      : variants;
   final sink = container.read(shareImageSinkProvider);
   final saver = container.read(shareImageSaverProvider);
-  final choice = await showAdaptiveSheet<(ShareFormat, ShareAction)>(
+  final choice = await showAdaptiveSheet<(ShareFormat, ShareAction, int)>(
     context: context,
     // As tall as the preview needs, up to the screen: the sheet scrolls the
     // rest and keeps its buttons pinned.
     isScrollControlled: true,
     builder: (sheetContext) => _FormatSheet(
-      card: tagged,
+      cards: [
+        for (final v in options) (ShareFormat f) => taggedWith(v.card, f),
+      ],
+      variants: variants,
       flagCodes: flagCodes,
       images: images,
-      onPick: (f, a) => Navigator.of(sheetContext).pop((f, a)),
+      onPick: (f, a, v) => Navigator.of(sheetContext).pop((f, a, v)),
     ),
   );
   if (choice == null || !context.mounted) return;
-  final (format, action) = choice;
+  final (format, action, which) = choice;
+  final chosen = options[which];
   void say(String text) =>
       messenger?.showSnackBar(SnackBar(content: Text(text)));
   try {
     final png = await renderShareCard(
       context,
-      card: tagged(format),
+      card: taggedWith(chosen.card, format),
       format: format,
       flagCodes: flagCodes,
       images: images,
     );
-    final name = '$fileStem-${format.name}';
+    final name = '${chosen.fileStem}-${format.name}';
     switch (action) {
       case ShareAction.share:
         await sink(png, '$name.png', origin);
@@ -121,16 +153,20 @@ Future<void> shareCard(
 /// pinned under them, so they are in reach on the smallest phone.
 class _FormatSheet extends StatefulWidget {
   const _FormatSheet({
-    required this.card,
+    required this.cards,
+    required this.variants,
     required this.flagCodes,
     required this.images,
     required this.onPick,
   });
 
-  final ShareCardBuilder card;
+  /// One builder per variant (one alone without variants).
+  final List<ShareCardBuilder> cards;
+  final List<ShareVariant> variants;
   final Iterable<String> flagCodes;
   final Iterable<Uint8List> images;
-  final void Function(ShareFormat format, ShareAction action) onPick;
+  final void Function(ShareFormat format, ShareAction action, int variant)
+  onPick;
 
   @override
   State<_FormatSheet> createState() => _FormatSheetState();
@@ -138,6 +174,7 @@ class _FormatSheet extends StatefulWidget {
 
 class _FormatSheetState extends State<_FormatSheet> {
   ShareFormat _format = ShareFormat.square;
+  int _variant = 0;
   bool _warm = false;
   bool _warming = false;
 
@@ -186,6 +223,14 @@ class _FormatSheetState extends State<_FormatSheet> {
                       style: AppTypography.titleMedium,
                     ),
                     const SizedBox(height: AppSpacing.md),
+                    if (widget.variants.length > 1) ...[
+                      _VariantRow(
+                        variants: widget.variants,
+                        selected: _variant,
+                        onSelect: (i) => setState(() => _variant = i),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                    ],
                     Row(
                       children: [
                         for (final f in ShareFormat.values) ...[
@@ -207,7 +252,7 @@ class _FormatSheetState extends State<_FormatSheet> {
                     const SizedBox(height: AppSpacing.md),
                     _Preview(
                       format: _format,
-                      card: _warm ? widget.card(_format) : null,
+                      card: _warm ? widget.cards[_variant](_format) : null,
                     ),
                   ],
                 ),
@@ -221,7 +266,8 @@ class _FormatSheetState extends State<_FormatSheet> {
                     height: 48,
                     child: OutlinedButton.icon(
                       key: ShareKeys.action(ShareAction.save),
-                      onPressed: () => widget.onPick(_format, ShareAction.save),
+                      onPressed: () =>
+                          widget.onPick(_format, ShareAction.save, _variant),
                       // The theme's outlined button reads as switched off
                       // beside the filled one: give it the bright ink.
                       style: OutlinedButton.styleFrom(
@@ -243,7 +289,7 @@ class _FormatSheetState extends State<_FormatSheet> {
                     child: FilledButton.icon(
                       key: ShareKeys.action(ShareAction.share),
                       onPressed: () =>
-                          widget.onPick(_format, ShareAction.share),
+                          widget.onPick(_format, ShareAction.share, _variant),
                       icon: const Icon(Icons.ios_share, size: 18),
                       label: FittedBox(
                         fit: BoxFit.scaleDown,
@@ -259,6 +305,66 @@ class _FormatSheetState extends State<_FormatSheet> {
       ),
     );
   }
+}
+
+/// The variants as a row of flat chips in mono capitals, the chosen one
+/// filled in silver.
+class _VariantRow extends StatelessWidget {
+  const _VariantRow({
+    required this.variants,
+    required this.selected,
+    required this.onSelect,
+  });
+
+  final List<ShareVariant> variants;
+  final int selected;
+  final ValueChanged<int> onSelect;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      for (var i = 0; i < variants.length; i++) ...[
+        if (i > 0) const SizedBox(width: AppSpacing.sm),
+        Expanded(
+          child: Semantics(
+            button: true,
+            selected: i == selected,
+            child: InkWell(
+              key: ShareKeys.variant(variants[i].id),
+              onTap: () => onSelect(i),
+              child: Container(
+                height: AppSpacing.minHitArea,
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                decoration: BoxDecoration(
+                  color: i == selected ? AppColors.ySilver : null,
+                  border: Border.all(
+                    color: i == selected
+                        ? AppColors.ySilver
+                        : AppColors.outlineVariant,
+                  ),
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    variants[i].label.toUpperCase(),
+                    maxLines: 1,
+                    style: AppTypography.labelSmall.copyWith(
+                      fontSize: 11,
+                      letterSpacing: 0.9,
+                      color: i == selected
+                          ? AppColors.surfaceContainerLow
+                          : AppColors.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    ],
+  );
 }
 
 /// The card in [format], scaled to fit: never wider than the sheet, and

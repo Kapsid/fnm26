@@ -21783,39 +21783,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get studioWaiting => 'Ожидание магазина…';
 
   @override
-  String get studioThemePreview => 'Предпросмотр';
-
-  @override
-  String get studioThemeDefault => 'По умолчанию';
-
-  @override
-  String get studioThemeDefaultBlurb => 'Фирменное серебро игры';
-
-  @override
-  String get studioThemeYourNation => 'Ваша сборная';
-
-  @override
-  String get studioThemeNoNation =>
-      'Начните карьеру, чтобы носить цвета своей сборной.';
-
-  @override
-  String get studioThemeNations => 'Сборные';
-
-  @override
-  String get studioThemeSearch => 'Поиск сборных';
-
-  @override
-  String get studioThemeAll => 'Все';
-
-  @override
-  String get studioThemeNoResults => 'Ни одна сборная не подходит.';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'Сейчас: $name';
-  }
-
-  @override
   String get studioThemeApply => 'Применить';
 
   @override
@@ -21994,33 +21961,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get studioCardsRibbon => 'Лента';
 
   @override
-  String get studioCardsFrame => 'Рамка';
-
-  @override
-  String get studioCardsFrameClassic => 'Классика';
-
-  @override
-  String get studioCardsFrameTitles => 'Титулы';
-
-  @override
-  String get studioCardsFrameRecords => 'Рекорды';
-
-  @override
-  String get studioCardsFrameFoil => 'Фольга';
-
-  @override
-  String get studioCardsFrameGold => 'Золото';
-
-  @override
-  String get studioCardsFrameSilver => 'Серебро';
-
-  @override
-  String get studioCardsNoTitles => 'Пока без титулов';
-
-  @override
-  String get studioCardsNoRecords => 'Пока без рекордов';
-
-  @override
   String get studioCardsAlbum => 'Альбом';
 
   @override
@@ -22061,7 +22001,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'Бледные рамки открывает билет $tier.';
+    return 'Оба вида открывает билет $tier.';
   }
 
   @override
@@ -24164,4 +24104,58 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'Коллекция легенд';
+
+  @override
+  String get studioCardsLook => 'Вид';
+
+  @override
+  String get studioCardsLookMetal => 'Металл';
+
+  @override
+  String get studioCardsLookBlack => 'Чёрный';
+
+  @override
+  String get studioCardsFace => 'Лицо';
+
+  @override
+  String get studioCardsGenerateFace => 'Создать лицо';
+
+  @override
+  String get studioCardsResetFace => 'Сбросить';
+
+  @override
+  String get studioCardsFlip => 'Перевернуть';
+
+  @override
+  String get studioCardsSideFront => 'Лицевая';
+
+  @override
+  String get studioCardsSideBack => 'Оборот';
+
+  @override
+  String get studioCardsSideBoth => 'Обе';
+
+  @override
+  String get studioCardsAchievements => 'Достижения';
+
+  @override
+  String get studioCardsLayout => 'Макет';
+
+  @override
+  String get studioCardsLayoutCollector => 'Коллекционер';
+
+  @override
+  String get studioCardsLayoutPass => 'Паспорт';
+
+  @override
+  String get studioCardsEdit => 'Изменить';
+
+  @override
+  String get studioCardsViewGallery => 'Галерея';
+
+  @override
+  String get studioCardsViewGrid => 'Сетка';
+
+  @override
+  String get studioCardsMoreFaces => 'Ещё';
 }

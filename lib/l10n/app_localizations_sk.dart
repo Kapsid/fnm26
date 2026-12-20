@@ -21928,38 +21928,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get studioWaiting => 'Čakám na obchod…';
 
   @override
-  String get studioThemePreview => 'Živý náhľad';
-
-  @override
-  String get studioThemeDefault => 'Predvolený';
-
-  @override
-  String get studioThemeDefaultBlurb => 'Striebro hry';
-
-  @override
-  String get studioThemeYourNation => 'Tvoj národ';
-
-  @override
-  String get studioThemeNoNation => 'Začni kariéru a nos farby svojho národa.';
-
-  @override
-  String get studioThemeNations => 'Národy';
-
-  @override
-  String get studioThemeSearch => 'Hľadať národ';
-
-  @override
-  String get studioThemeAll => 'Všetko';
-
-  @override
-  String get studioThemeNoResults => 'Žiadny národ nezodpovedá.';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'Používa sa: $name';
-  }
-
-  @override
   String get studioThemeApply => 'Použiť';
 
   @override
@@ -22138,33 +22106,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get studioCardsRibbon => 'Stuha';
 
   @override
-  String get studioCardsFrame => 'Rámček';
-
-  @override
-  String get studioCardsFrameClassic => 'Klasický';
-
-  @override
-  String get studioCardsFrameTitles => 'Tituly';
-
-  @override
-  String get studioCardsFrameRecords => 'Rekordy';
-
-  @override
-  String get studioCardsFrameFoil => 'Fólia';
-
-  @override
-  String get studioCardsFrameGold => 'Zlatý';
-
-  @override
-  String get studioCardsFrameSilver => 'Strieborný';
-
-  @override
-  String get studioCardsNoTitles => 'Zatiaľ bez titulu';
-
-  @override
-  String get studioCardsNoRecords => 'Zatiaľ bez rekordu';
-
-  @override
   String get studioCardsAlbum => 'Album';
 
   @override
@@ -22205,7 +22146,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'Vyblednuté rámčeky odomkne vstupenka $tier.';
+    return 'Oba vzhľady odomkne vstupenka $tier.';
   }
 
   @override
@@ -24305,4 +24246,58 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'Zbierka legiend';
+
+  @override
+  String get studioCardsLook => 'Vzhľad';
+
+  @override
+  String get studioCardsLookMetal => 'Plech';
+
+  @override
+  String get studioCardsLookBlack => 'Čierna';
+
+  @override
+  String get studioCardsFace => 'Tvár';
+
+  @override
+  String get studioCardsGenerateFace => 'Vygenerovať tvár';
+
+  @override
+  String get studioCardsResetFace => 'Obnoviť';
+
+  @override
+  String get studioCardsFlip => 'Otočiť';
+
+  @override
+  String get studioCardsSideFront => 'Predná strana';
+
+  @override
+  String get studioCardsSideBack => 'Zadná strana';
+
+  @override
+  String get studioCardsSideBoth => 'Obe';
+
+  @override
+  String get studioCardsAchievements => 'Úspechy';
+
+  @override
+  String get studioCardsLayout => 'Rozloženie';
+
+  @override
+  String get studioCardsLayoutCollector => 'Zberateľ';
+
+  @override
+  String get studioCardsLayoutPass => 'Pas';
+
+  @override
+  String get studioCardsEdit => 'Upraviť';
+
+  @override
+  String get studioCardsViewGallery => 'Galéria';
+
+  @override
+  String get studioCardsViewGrid => 'Mriežka';
+
+  @override
+  String get studioCardsMoreFaces => 'Ďalšie';
 }

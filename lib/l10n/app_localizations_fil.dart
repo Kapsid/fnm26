@@ -21537,39 +21537,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get studioWaiting => 'Hinihintay ang store…';
 
   @override
-  String get studioThemePreview => 'Live preview';
-
-  @override
-  String get studioThemeDefault => 'Default';
-
-  @override
-  String get studioThemeDefaultBlurb => 'Ang sariling pilak ng laro';
-
-  @override
-  String get studioThemeYourNation => 'Ang bansa mo';
-
-  @override
-  String get studioThemeNoNation =>
-      'Magsimula ng career para magamit ang kulay ng bansa mo.';
-
-  @override
-  String get studioThemeNations => 'Mga bansa';
-
-  @override
-  String get studioThemeSearch => 'Maghanap ng bansa';
-
-  @override
-  String get studioThemeAll => 'Lahat';
-
-  @override
-  String get studioThemeNoResults => 'Walang tugmang bansa.';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'Gamit: $name';
-  }
-
-  @override
   String get studioThemeApply => 'Ilapat';
 
   @override
@@ -21748,33 +21715,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get studioCardsRibbon => 'Ribbon';
 
   @override
-  String get studioCardsFrame => 'Frame';
-
-  @override
-  String get studioCardsFrameClassic => 'Klasiko';
-
-  @override
-  String get studioCardsFrameTitles => 'Titulo';
-
-  @override
-  String get studioCardsFrameRecords => 'Rekord';
-
-  @override
-  String get studioCardsFrameFoil => 'Foil';
-
-  @override
-  String get studioCardsFrameGold => 'Ginto';
-
-  @override
-  String get studioCardsFrameSilver => 'Pilak';
-
-  @override
-  String get studioCardsNoTitles => 'Wala pang titulo';
-
-  @override
-  String get studioCardsNoRecords => 'Wala pang rekord';
-
-  @override
   String get studioCardsAlbum => 'Album';
 
   @override
@@ -21815,7 +21755,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'Nabubuksan ang malalabong frame gamit ang $tier ticket.';
+    return 'Nabubuksan ang dalawang itsura gamit ang $tier ticket.';
   }
 
   @override
@@ -23922,4 +23862,58 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'Koleksiyon ng mga alamat';
+
+  @override
+  String get studioCardsLook => 'Itsura';
+
+  @override
+  String get studioCardsLookMetal => 'Metal';
+
+  @override
+  String get studioCardsLookBlack => 'Itim';
+
+  @override
+  String get studioCardsFace => 'Mukha';
+
+  @override
+  String get studioCardsGenerateFace => 'Gumawa ng mukha';
+
+  @override
+  String get studioCardsResetFace => 'I-reset';
+
+  @override
+  String get studioCardsFlip => 'Baligtarin';
+
+  @override
+  String get studioCardsSideFront => 'Harap';
+
+  @override
+  String get studioCardsSideBack => 'Likod';
+
+  @override
+  String get studioCardsSideBoth => 'Pareho';
+
+  @override
+  String get studioCardsAchievements => 'Mga nakamit';
+
+  @override
+  String get studioCardsLayout => 'Layout';
+
+  @override
+  String get studioCardsLayoutCollector => 'Kolektor';
+
+  @override
+  String get studioCardsLayoutPass => 'Pass';
+
+  @override
+  String get studioCardsEdit => 'I-edit';
+
+  @override
+  String get studioCardsViewGallery => 'Gallery';
+
+  @override
+  String get studioCardsViewGrid => 'Grid';
+
+  @override
+  String get studioCardsMoreFaces => 'Iba pa';
 }

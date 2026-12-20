@@ -21497,39 +21497,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get studioWaiting => 'Väntar på butiken…';
 
   @override
-  String get studioThemePreview => 'Förhandsvisning';
-
-  @override
-  String get studioThemeDefault => 'Standard';
-
-  @override
-  String get studioThemeDefaultBlurb => 'Spelets eget silver';
-
-  @override
-  String get studioThemeYourNation => 'Din nation';
-
-  @override
-  String get studioThemeNoNation =>
-      'Starta en karriär för att bära din nations färger.';
-
-  @override
-  String get studioThemeNations => 'Nationer';
-
-  @override
-  String get studioThemeSearch => 'Sök nationer';
-
-  @override
-  String get studioThemeAll => 'Alla';
-
-  @override
-  String get studioThemeNoResults => 'Ingen nation matchar.';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'Används: $name';
-  }
-
-  @override
   String get studioThemeApply => 'Använd';
 
   @override
@@ -21707,33 +21674,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get studioCardsRibbon => 'Band';
 
   @override
-  String get studioCardsFrame => 'Ram';
-
-  @override
-  String get studioCardsFrameClassic => 'Klassisk';
-
-  @override
-  String get studioCardsFrameTitles => 'Titlar';
-
-  @override
-  String get studioCardsFrameRecords => 'Rekord';
-
-  @override
-  String get studioCardsFrameFoil => 'Folie';
-
-  @override
-  String get studioCardsFrameGold => 'Guld';
-
-  @override
-  String get studioCardsFrameSilver => 'Silver';
-
-  @override
-  String get studioCardsNoTitles => 'Inga titlar än';
-
-  @override
-  String get studioCardsNoRecords => 'Inga rekord än';
-
-  @override
   String get studioCardsAlbum => 'Album';
 
   @override
@@ -21774,7 +21714,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'Bleka ramar låses upp med $tier-biljetten.';
+    return 'Båda utseendena låses upp med $tier-biljetten.';
   }
 
   @override
@@ -23873,4 +23813,58 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'Legendsamling';
+
+  @override
+  String get studioCardsLook => 'Utseende';
+
+  @override
+  String get studioCardsLookMetal => 'Metall';
+
+  @override
+  String get studioCardsLookBlack => 'Svart';
+
+  @override
+  String get studioCardsFace => 'Ansikte';
+
+  @override
+  String get studioCardsGenerateFace => 'Skapa ansikte';
+
+  @override
+  String get studioCardsResetFace => 'Återställ';
+
+  @override
+  String get studioCardsFlip => 'Vänd';
+
+  @override
+  String get studioCardsSideFront => 'Framsida';
+
+  @override
+  String get studioCardsSideBack => 'Baksida';
+
+  @override
+  String get studioCardsSideBoth => 'Båda';
+
+  @override
+  String get studioCardsAchievements => 'Meriter';
+
+  @override
+  String get studioCardsLayout => 'Layout';
+
+  @override
+  String get studioCardsLayoutCollector => 'Samlare';
+
+  @override
+  String get studioCardsLayoutPass => 'Pass';
+
+  @override
+  String get studioCardsEdit => 'Redigera';
+
+  @override
+  String get studioCardsViewGallery => 'Galleri';
+
+  @override
+  String get studioCardsViewGrid => 'Rutnät';
+
+  @override
+  String get studioCardsMoreFaces => 'Fler';
 }

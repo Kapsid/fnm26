@@ -24,27 +24,32 @@ import 'package:fnm/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 /// A legend card of one player in one save, made from wherever he is shown
-/// (his page): the live card, his trophies, the ribbon and the frame, the
-/// album it goes into, and Share for the card and for the whole album.
+/// (his page): the live card, turning to its back, his trophies, the
+/// ribbon, the look and the face, the album it goes into, and Share for the
+/// card (front, back or both) and for the whole album.
 ///
 /// Gated by the cards pack exactly as the Studio's Cards tab is: without it
-/// the card is shown faded in the classic frame, every frame wears the
-/// pack's tag, and a tap on anything the pack opens goes to the Support
-/// tab. Nothing pops up.
+/// the card is shown faded in the black look, both looks wear the pack's
+/// tag, and a tap on anything the pack opens goes to the Support tab.
+/// Nothing pops up.
 class LegendCardEditorScreen extends ConsumerStatefulWidget {
   const LegendCardEditorScreen({
     required this.careerId,
     required this.playerId,
-    this.initialFrame = CardFrame.classic,
+    this.initialLook = CardLook.black,
     this.initialRibbon,
+    this.initialFace = 0,
+    this.initialLayout = CardLayout.collector,
     this.onOpenSupport,
     super.key,
   });
 
   final int careerId;
   final int playerId;
-  final CardFrame initialFrame;
+  final CardLook initialLook;
   final CardRibbon? initialRibbon;
+  final int initialFace;
+  final CardLayout initialLayout;
 
   /// Opens the Support tab. By default the editor closes and the Studio
   /// opens on it.
@@ -63,16 +68,20 @@ class LegendCardEditorScreen extends ConsumerStatefulWidget {
     BuildContext context, {
     required int careerId,
     required int playerId,
-    CardFrame frame = CardFrame.classic,
+    CardLook look = CardLook.black,
     CardRibbon? ribbon,
+    int face = 0,
+    CardLayout layout = CardLayout.collector,
     VoidCallback? onOpenSupport,
   }) => Navigator.of(context, rootNavigator: true).push(
     MaterialPageRoute<void>(
       builder: (_) => LegendCardEditorScreen(
         careerId: careerId,
         playerId: playerId,
-        initialFrame: frame,
+        initialLook: look,
         initialRibbon: ribbon,
+        initialFace: face,
+        initialLayout: layout,
         onOpenSupport: onOpenSupport,
       ),
     ),
@@ -85,8 +94,10 @@ class LegendCardEditorScreen extends ConsumerStatefulWidget {
 
 class _LegendCardEditorScreenState
     extends ConsumerState<LegendCardEditorScreen> {
-  late CardFrame _frame = widget.initialFrame;
+  late CardLook _look = widget.initialLook;
   late CardRibbon? _ribbon = widget.initialRibbon;
+  late int _face = widget.initialFace;
+  late CardLayout _layout = widget.initialLayout;
   bool _full = false;
 
   void _openSupport() {
@@ -183,22 +194,33 @@ class _LegendCardEditorScreenState
     List<SavedCard> album,
     Map<int, KitSet> worn,
   ) {
-    final frame = cardFrameWorn(_frame, perks, data);
+    final look = cardLookWorn(_look, perks);
     final ribbon = data.ribbonFor(_ribbon);
     final saved = SavedCard(
       careerId: data.careerId,
       playerId: data.playerId,
-      frame: frame,
+      look: look,
       ribbon: ribbon,
+      face: _face,
+      layout: _layout,
       name: data.name,
     );
     final at = album.indexWhere(saved.sameAs);
+    final number = at >= 0 ? at + 1 : album.length + 1;
     final card = LegendCard(
       data: data,
-      frame: frame,
+      look: look,
       ribbon: ribbon,
-      number: at >= 0 ? at + 1 : album.length + 1,
+      number: number,
       kit: cardKit(data, worn),
+      face: _face,
+      layout: _layout,
+    );
+    final back = LegendCardBack(
+      data: data,
+      look: look,
+      number: number,
+      layout: _layout,
     );
     final missing = perks.has(SupporterPack.cards) ? null : SupporterPack.cards;
     void gated(VoidCallback f) => perks.legendCards ? f() : _openSupport();
@@ -222,10 +244,12 @@ class _LegendCardEditorScreenState
                   Center(
                     child: Opacity(
                       opacity: perks.legendCards ? 1 : 0.6,
-                      child: LegendCardView(
-                        key: LegendCardEditorScreen.cardKey,
+                      child: LegendCard3D(
+                        cardKey: LegendCardEditorScreen.cardKey,
+                        front: card,
+                        back: back,
+                        look: look,
                         width: LegendCard.size.width,
-                        card: card,
                       ),
                     ),
                   ),
@@ -249,24 +273,25 @@ class _LegendCardEditorScreenState
                       ],
                     ),
                   ],
-                  _heading(l.studioCardsFrame),
-                  CardFrameRow(
-                    frames: [
-                      for (final f in CardFrame.values)
-                        (frame: f, state: cardFrameState(f, perks, data)),
-                    ],
-                    selected: frame,
-                    onTap: (f, state) {
-                      switch (state) {
-                        case CardFrameState.open:
-                          setState(() => _frame = f);
-                        case CardFrameState.locked:
-                          _openSupport();
-                        case CardFrameState.noTitles:
-                        case CardFrameState.noRecords:
-                          break;
-                      }
-                    },
+                  _heading(l.studioCardsLook),
+                  CardLookRow(
+                    perks: perks,
+                    selected: look,
+                    onPick: (f) => setState(() => _look = f),
+                    onLocked: _openSupport,
+                  ),
+                  _heading(l.studioCardsLayout),
+                  CardLayoutRow(
+                    selected: _layout,
+                    onPick: (f) => gated(() => setState(() => _layout = f)),
+                  ),
+                  _heading(l.studioCardsFace),
+                  CardFacePicker(
+                    kit: cardKit(data, worn),
+                    selected: _face,
+                    enabled: perks.legendCards,
+                    onLocked: _openSupport,
+                    onPick: (seed) => setState(() => _face = seed),
                   ),
                   _heading(
                     l.studioCardsAlbum,
@@ -347,11 +372,10 @@ class _LegendCardEditorScreenState
           onShare: (button) {
             if (!perks.legendCards) return _openSupport();
             unawaited(
-              shareCard(
+              shareLegendCard(
                 context,
-                card: (f) => LegendShareCard(format: f, card: card),
-                fileStem: 'fnm-legend-card',
-                flagCodes: [data.nation.code],
+                front: card,
+                back: back,
                 origin: shareOriginOf(button),
               ),
             );
@@ -431,8 +455,92 @@ class _TrophyList extends StatelessWidget {
   }
 }
 
-/// Shares the whole album as one image: every card whose save is still
-/// there, in its frame and ribbon, on a grid (see
+/// Shares one card: its front, its back, or both side by side, as the
+/// manager picks on the share sheet.
+Future<void> shareLegendCard(
+  BuildContext context, {
+  required LegendCard front,
+  required LegendCardBack back,
+  Rect? origin,
+}) {
+  final l = AppLocalizations.of(context);
+  return shareCard(
+    context,
+    card: (f) => LegendShareCard(format: f, card: front),
+    fileStem: 'fnm-legend-card',
+    flagCodes: [front.data.nation.code],
+    // The back draws the trophy cabinet's artwork, which the share capture
+    // warms with every card.
+    variants: [
+      ShareVariant(
+        id: 'front',
+        label: l.studioCardsSideFront,
+        card: (f) => LegendShareCard(format: f, card: front),
+        fileStem: 'fnm-legend-card',
+      ),
+      ShareVariant(
+        id: 'back',
+        label: l.studioCardsSideBack,
+        card: (f) => LegendShareCard(format: f, card: back),
+        fileStem: 'fnm-legend-card-back',
+      ),
+      ShareVariant(
+        id: 'both',
+        label: l.studioCardsSideBoth,
+        card: (f) => LegendBothShareCard(format: f, front: front, back: back),
+        fileStem: 'fnm-legend-card-both',
+      ),
+    ],
+    origin: origin,
+  );
+}
+
+/// Shares the album card [card] (number [number]): its sides read from the
+/// save as it stands. Nothing when its save is gone.
+Future<void> shareSavedCard(
+  BuildContext context,
+  SavedCard card,
+  int number, {
+  Rect? origin,
+}) async {
+  final container = ProviderScope.containerOf(context, listen: false);
+  final perks = container.read(supporterPerksProvider);
+  final worn = container.read(studioWornKitsProvider);
+  final key = (careerId: card.careerId, playerId: card.playerId);
+  final sub = container.listen(legendCardDataProvider(key), (_, _) {});
+  LegendCardData? data;
+  try {
+    data = await container.read(legendCardDataProvider(key).future);
+  } on Object {
+    data = null;
+  } finally {
+    sub.close();
+  }
+  if (data == null || !context.mounted) return;
+  final look = cardLookWorn(card.look, perks);
+  await shareLegendCard(
+    context,
+    front: LegendCard(
+      data: data,
+      look: look,
+      ribbon: data.ribbonFor(card.ribbon),
+      number: number,
+      kit: cardKit(data, worn),
+      face: card.face,
+      layout: card.layout,
+    ),
+    back: LegendCardBack(
+      data: data,
+      look: look,
+      number: number,
+      layout: card.layout,
+    ),
+    origin: origin,
+  );
+}
+
+/// Shares the whole album as one image: the front of every card whose save
+/// is still there, in its look, ribbon and face, on a grid (see
 /// [LegendCollectionShareCard]). A card whose save is gone is left out.
 ///
 /// [origin] is the tapped button's rect, taken before any await.
@@ -467,10 +575,12 @@ Future<void> shareLegendAlbum(BuildContext context, {Rect? origin}) async {
     cards.add(
       LegendCard(
         data: data,
-        frame: cardFrameWorn(c.frame, perks, data),
+        look: cardLookWorn(c.look, perks),
         ribbon: data.ribbonFor(c.ribbon),
         number: i + 1,
         kit: cardKit(data, worn),
+        face: c.face,
+        layout: c.layout,
       ),
     );
     if (data.career case final k? when !careers.contains(k.nationName)) {

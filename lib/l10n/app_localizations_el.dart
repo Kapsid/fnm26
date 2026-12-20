@@ -21622,39 +21622,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get studioWaiting => 'Αναμονή για το κατάστημα…';
 
   @override
-  String get studioThemePreview => 'Ζωντανή προεπισκόπηση';
-
-  @override
-  String get studioThemeDefault => 'Προεπιλογή';
-
-  @override
-  String get studioThemeDefaultBlurb => 'Το ασήμι του παιχνιδιού';
-
-  @override
-  String get studioThemeYourNation => 'Η εθνική σου';
-
-  @override
-  String get studioThemeNoNation =>
-      'Ξεκίνα μια καριέρα για να φορέσεις τα χρώματα της εθνικής σου.';
-
-  @override
-  String get studioThemeNations => 'Εθνικές';
-
-  @override
-  String get studioThemeSearch => 'Αναζήτηση εθνικών';
-
-  @override
-  String get studioThemeAll => 'Όλες';
-
-  @override
-  String get studioThemeNoResults => 'Καμία εθνική δεν ταιριάζει.';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'Σε χρήση: $name';
-  }
-
-  @override
   String get studioThemeApply => 'Εφαρμογή';
 
   @override
@@ -21832,33 +21799,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get studioCardsRibbon => 'Κορδέλα';
 
   @override
-  String get studioCardsFrame => 'Πλαίσιο';
-
-  @override
-  String get studioCardsFrameClassic => 'Κλασικό';
-
-  @override
-  String get studioCardsFrameTitles => 'Τίτλοι';
-
-  @override
-  String get studioCardsFrameRecords => 'Ρεκόρ';
-
-  @override
-  String get studioCardsFrameFoil => 'Φόιλ';
-
-  @override
-  String get studioCardsFrameGold => 'Χρυσό';
-
-  @override
-  String get studioCardsFrameSilver => 'Ασημένιο';
-
-  @override
-  String get studioCardsNoTitles => 'Χωρίς τίτλους ακόμα';
-
-  @override
-  String get studioCardsNoRecords => 'Χωρίς ρεκόρ ακόμα';
-
-  @override
   String get studioCardsAlbum => 'Άλμπουμ';
 
   @override
@@ -21899,7 +21839,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'Τα αχνά πλαίσια ξεκλειδώνουν με το εισιτήριο $tier.';
+    return 'Και οι δύο εμφανίσεις ξεκλειδώνουν με το εισιτήριο $tier.';
   }
 
   @override
@@ -24005,4 +23945,58 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'Συλλογή θρύλων';
+
+  @override
+  String get studioCardsLook => 'Εμφάνιση';
+
+  @override
+  String get studioCardsLookMetal => 'Μέταλλο';
+
+  @override
+  String get studioCardsLookBlack => 'Μαύρο';
+
+  @override
+  String get studioCardsFace => 'Πρόσωπο';
+
+  @override
+  String get studioCardsGenerateFace => 'Νέο πρόσωπο';
+
+  @override
+  String get studioCardsResetFace => 'Επαναφορά';
+
+  @override
+  String get studioCardsFlip => 'Γύρισμα';
+
+  @override
+  String get studioCardsSideFront => 'Μπροστά';
+
+  @override
+  String get studioCardsSideBack => 'Πίσω';
+
+  @override
+  String get studioCardsSideBoth => 'Και τα δύο';
+
+  @override
+  String get studioCardsAchievements => 'Επιτεύγματα';
+
+  @override
+  String get studioCardsLayout => 'Διάταξη';
+
+  @override
+  String get studioCardsLayoutCollector => 'Συλλέκτης';
+
+  @override
+  String get studioCardsLayoutPass => 'Διαβατήριο';
+
+  @override
+  String get studioCardsEdit => 'Επεξεργασία';
+
+  @override
+  String get studioCardsViewGallery => 'Συλλογή';
+
+  @override
+  String get studioCardsViewGrid => 'Πλέγμα';
+
+  @override
+  String get studioCardsMoreFaces => 'Περισσότερα';
 }

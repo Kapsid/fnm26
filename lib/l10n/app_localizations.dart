@@ -32817,66 +32817,6 @@ abstract class AppLocalizations {
   /// **'Waiting for the store…'**
   String get studioWaiting;
 
-  /// Studio, Theme tab: label over the live preview of the theme.
-  ///
-  /// In en, this message translates to:
-  /// **'Live preview'**
-  String get studioThemePreview;
-
-  /// Studio, Theme tab: the game's own look, always available.
-  ///
-  /// In en, this message translates to:
-  /// **'Default'**
-  String get studioThemeDefault;
-
-  /// Studio, Theme tab: one line under Default.
-  ///
-  /// In en, this message translates to:
-  /// **'The game\'s own silver'**
-  String get studioThemeDefaultBlurb;
-
-  /// Studio, Theme tab: caption of the manager's own nation's theme.
-  ///
-  /// In en, this message translates to:
-  /// **'Your nation'**
-  String get studioThemeYourNation;
-
-  /// Studio, Theme tab: no save yet, so no own nation.
-  ///
-  /// In en, this message translates to:
-  /// **'Start a career to wear your nation\'s colours.'**
-  String get studioThemeNoNation;
-
-  /// Studio, Theme tab: label over the list of every nation's theme.
-  ///
-  /// In en, this message translates to:
-  /// **'Nations'**
-  String get studioThemeNations;
-
-  /// Studio, Theme tab: hint in the nation search field.
-  ///
-  /// In en, this message translates to:
-  /// **'Search nations'**
-  String get studioThemeSearch;
-
-  /// Studio, Theme tab: the continent filter that shows every nation.
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get studioThemeAll;
-
-  /// Studio, Theme tab: the search found nothing.
-  ///
-  /// In en, this message translates to:
-  /// **'No nation matches that.'**
-  String get studioThemeNoResults;
-
-  /// Studio, Theme tab: the theme currently applied. {name} is a nation or Default.
-  ///
-  /// In en, this message translates to:
-  /// **'In use: {name}'**
-  String studioThemeInUse(String name);
-
   /// Studio, Theme tab: applies the previewed theme to the whole app.
   ///
   /// In en, this message translates to:
@@ -33207,60 +33147,6 @@ abstract class AppLocalizations {
   /// **'Ribbon'**
   String get studioCardsRibbon;
 
-  /// Studio, Cards tab: heading over the card frames.
-  ///
-  /// In en, this message translates to:
-  /// **'Frame'**
-  String get studioCardsFrame;
-
-  /// Studio, Cards tab: the plain paper card frame.
-  ///
-  /// In en, this message translates to:
-  /// **'Classic'**
-  String get studioCardsFrameClassic;
-
-  /// Studio, Cards tab: the frame for a player who won titles.
-  ///
-  /// In en, this message translates to:
-  /// **'Titles'**
-  String get studioCardsFrameTitles;
-
-  /// Studio, Cards tab: the frame for a player who holds a record.
-  ///
-  /// In en, this message translates to:
-  /// **'Records'**
-  String get studioCardsFrameRecords;
-
-  /// Studio, Cards tab: the silver foil frame (a trading card's shiny finish).
-  ///
-  /// In en, this message translates to:
-  /// **'Foil'**
-  String get studioCardsFrameFoil;
-
-  /// Studio, Cards tab: the gold frame.
-  ///
-  /// In en, this message translates to:
-  /// **'Gold'**
-  String get studioCardsFrameGold;
-
-  /// Studio, Cards tab: the silver frame (black card, silver rim and type, the Studio's own look).
-  ///
-  /// In en, this message translates to:
-  /// **'Silver'**
-  String get studioCardsFrameSilver;
-
-  /// Studio, Cards tab: under the titles frame when the player won no title. Short.
-  ///
-  /// In en, this message translates to:
-  /// **'No titles yet'**
-  String get studioCardsNoTitles;
-
-  /// Studio, Cards tab: under the records frame when the player holds no record. Short.
-  ///
-  /// In en, this message translates to:
-  /// **'No records yet'**
-  String get studioCardsNoRecords;
-
   /// Studio, Cards tab: the saved cards (a collector's album).
   ///
   /// In en, this message translates to:
@@ -33330,7 +33216,7 @@ abstract class AppLocalizations {
   /// Studio, Cards tab: under the frames; {tier} is the ticket name (Supporter, Fan, Legend).
   ///
   /// In en, this message translates to:
-  /// **'Faded frames unlock with the {tier} ticket.'**
+  /// **'Both looks unlock with the {tier} ticket.'**
   String studioCardsLockedHint(String tier);
 
   /// Legend card: international appearances (short label, capitals on the card).
@@ -36506,6 +36392,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Legends collection'**
   String get studioCardsCollectionTitle;
+
+  /// Legend card editor heading: the card's look (metal or black). Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Look'**
+  String get studioCardsLook;
+
+  /// Legend card look: a brushed sheet of silver metal with dark type. One short word.
+  ///
+  /// In en, this message translates to:
+  /// **'Metal'**
+  String get studioCardsLookMetal;
+
+  /// Legend card look: the app's flat black with silver type. One short word (the colour).
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get studioCardsLookBlack;
+
+  /// Legend card editor heading: the player's generated (made-up, drawn) face on the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Face'**
+  String get studioCardsFace;
+
+  /// Legend card editor button: draw the player a new made-up face. Short; shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate face'**
+  String get studioCardsGenerateFace;
+
+  /// Legend card editor button: back to the player's first generated face. One short word; shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get studioCardsResetFace;
+
+  /// Button under a legend card: turn the card over to see its other side. One short word; shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip'**
+  String get studioCardsFlip;
+
+  /// Share sheet choice for a legend card: share its front side. One short word.
+  ///
+  /// In en, this message translates to:
+  /// **'Front'**
+  String get studioCardsSideFront;
+
+  /// Share sheet choice for a legend card: share its back side (the achievements). One short word.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get studioCardsSideBack;
+
+  /// Share sheet choice for a legend card: share both sides side by side. One short word.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get studioCardsSideBoth;
+
+  /// Heading on the back of a legend card, beside the player's name: his trophies, awards and records. One short word; shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get studioCardsAchievements;
+
+  /// Legend card editor heading: how the card is laid out (two designs to pick from). Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Layout'**
+  String get studioCardsLayout;
+
+  /// Legend card layout name: the classic collector's trading card (big portrait, stats under the name). One short word; shown as "A · COLLECTOR".
+  ///
+  /// In en, this message translates to:
+  /// **'Collector'**
+  String get studioCardsLayoutCollector;
+
+  /// Legend card layout name: laid out like an ID pass or passport (a strip with flag and rating down the side). One short word; shown as "C · PASS".
+  ///
+  /// In en, this message translates to:
+  /// **'Pass'**
+  String get studioCardsLayoutPass;
+
+  /// Album gallery action under a legend card: open it in the card editor. One short word.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get studioCardsEdit;
+
+  /// Album toggle (tooltip): show the cards one at a time, big, swiping sideways. One short word.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get studioCardsViewGallery;
+
+  /// Album toggle (tooltip): show every card small, in a grid. One short word.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid'**
+  String get studioCardsViewGrid;
+
+  /// Legend card editor link under the grid of faces to pick from: show twelve other faces. One short word; shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get studioCardsMoreFaces;
 }
 
 class _AppLocalizationsDelegate

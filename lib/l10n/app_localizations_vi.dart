@@ -21343,39 +21343,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studioWaiting => 'Đang chờ cửa hàng…';
 
   @override
-  String get studioThemePreview => 'Xem trước trực tiếp';
-
-  @override
-  String get studioThemeDefault => 'Mặc định';
-
-  @override
-  String get studioThemeDefaultBlurb => 'Màu bạc của trò chơi';
-
-  @override
-  String get studioThemeYourNation => 'Đội tuyển của bạn';
-
-  @override
-  String get studioThemeNoNation =>
-      'Bắt đầu sự nghiệp để dùng màu của đội tuyển bạn.';
-
-  @override
-  String get studioThemeNations => 'Đội tuyển';
-
-  @override
-  String get studioThemeSearch => 'Tìm đội tuyển';
-
-  @override
-  String get studioThemeAll => 'Tất cả';
-
-  @override
-  String get studioThemeNoResults => 'Không có đội tuyển nào khớp.';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'Đang dùng: $name';
-  }
-
-  @override
   String get studioThemeApply => 'Áp dụng';
 
   @override
@@ -21553,33 +21520,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studioCardsRibbon => 'Ruy băng';
 
   @override
-  String get studioCardsFrame => 'Khung';
-
-  @override
-  String get studioCardsFrameClassic => 'Cổ điển';
-
-  @override
-  String get studioCardsFrameTitles => 'Danh hiệu';
-
-  @override
-  String get studioCardsFrameRecords => 'Kỷ lục';
-
-  @override
-  String get studioCardsFrameFoil => 'Ánh kim';
-
-  @override
-  String get studioCardsFrameGold => 'Vàng';
-
-  @override
-  String get studioCardsFrameSilver => 'Bạc';
-
-  @override
-  String get studioCardsNoTitles => 'Chưa có danh hiệu';
-
-  @override
-  String get studioCardsNoRecords => 'Chưa có kỷ lục';
-
-  @override
   String get studioCardsAlbum => 'Album';
 
   @override
@@ -21620,7 +21560,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'Các khung mờ được mở bằng vé $tier.';
+    return 'Cả hai kiểu được mở bằng vé $tier.';
   }
 
   @override
@@ -23723,4 +23663,58 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'Bộ sưu tập huyền thoại';
+
+  @override
+  String get studioCardsLook => 'Kiểu';
+
+  @override
+  String get studioCardsLookMetal => 'Kim loại';
+
+  @override
+  String get studioCardsLookBlack => 'Đen';
+
+  @override
+  String get studioCardsFace => 'Khuôn mặt';
+
+  @override
+  String get studioCardsGenerateFace => 'Tạo khuôn mặt';
+
+  @override
+  String get studioCardsResetFace => 'Đặt lại';
+
+  @override
+  String get studioCardsFlip => 'Lật';
+
+  @override
+  String get studioCardsSideFront => 'Mặt trước';
+
+  @override
+  String get studioCardsSideBack => 'Mặt sau';
+
+  @override
+  String get studioCardsSideBoth => 'Cả hai';
+
+  @override
+  String get studioCardsAchievements => 'Thành tích';
+
+  @override
+  String get studioCardsLayout => 'Bố cục';
+
+  @override
+  String get studioCardsLayoutCollector => 'Sưu tầm';
+
+  @override
+  String get studioCardsLayoutPass => 'Hộ chiếu';
+
+  @override
+  String get studioCardsEdit => 'Sửa';
+
+  @override
+  String get studioCardsViewGallery => 'Thư viện';
+
+  @override
+  String get studioCardsViewGrid => 'Lưới';
+
+  @override
+  String get studioCardsMoreFaces => 'Thêm';
 }

@@ -33063,51 +33063,6 @@
   "@studioWaiting": {
     "description": "Studio: a purchase or restore is waiting on the store."
   },
-  "studioThemePreview": "Live preview",
-  "@studioThemePreview": {
-    "description": "Studio, Theme tab: label over the live preview of the theme."
-  },
-  "studioThemeDefault": "Default",
-  "@studioThemeDefault": {
-    "description": "Studio, Theme tab: the game's own look, always available."
-  },
-  "studioThemeDefaultBlurb": "The game's own silver",
-  "@studioThemeDefaultBlurb": {
-    "description": "Studio, Theme tab: one line under Default."
-  },
-  "studioThemeYourNation": "Your nation",
-  "@studioThemeYourNation": {
-    "description": "Studio, Theme tab: caption of the manager's own nation's theme."
-  },
-  "studioThemeNoNation": "Start a career to wear your nation's colours.",
-  "@studioThemeNoNation": {
-    "description": "Studio, Theme tab: no save yet, so no own nation."
-  },
-  "studioThemeNations": "Nations",
-  "@studioThemeNations": {
-    "description": "Studio, Theme tab: label over the list of every nation's theme."
-  },
-  "studioThemeSearch": "Search nations",
-  "@studioThemeSearch": {
-    "description": "Studio, Theme tab: hint in the nation search field."
-  },
-  "studioThemeAll": "All",
-  "@studioThemeAll": {
-    "description": "Studio, Theme tab: the continent filter that shows every nation."
-  },
-  "studioThemeNoResults": "No nation matches that.",
-  "@studioThemeNoResults": {
-    "description": "Studio, Theme tab: the search found nothing."
-  },
-  "studioThemeInUse": "In use: {name}",
-  "@studioThemeInUse": {
-    "description": "Studio, Theme tab: the theme currently applied. {name} is a nation or Default.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "studioThemeApply": "Apply",
   "@studioThemeApply": {
     "description": "Studio, Theme tab: applies the previewed theme to the whole app."
@@ -33349,42 +33304,6 @@
   "@studioCardsRibbon": {
     "description": "Studio, Cards tab: heading over the ribbon choices (the banner on the card naming an achievement)."
   },
-  "studioCardsFrame": "Frame",
-  "@studioCardsFrame": {
-    "description": "Studio, Cards tab: heading over the card frames."
-  },
-  "studioCardsFrameClassic": "Classic",
-  "@studioCardsFrameClassic": {
-    "description": "Studio, Cards tab: the plain paper card frame."
-  },
-  "studioCardsFrameTitles": "Titles",
-  "@studioCardsFrameTitles": {
-    "description": "Studio, Cards tab: the frame for a player who won titles."
-  },
-  "studioCardsFrameRecords": "Records",
-  "@studioCardsFrameRecords": {
-    "description": "Studio, Cards tab: the frame for a player who holds a record."
-  },
-  "studioCardsFrameFoil": "Foil",
-  "@studioCardsFrameFoil": {
-    "description": "Studio, Cards tab: the silver foil frame (a trading card's shiny finish)."
-  },
-  "studioCardsFrameGold": "Gold",
-  "@studioCardsFrameGold": {
-    "description": "Studio, Cards tab: the gold frame."
-  },
-  "studioCardsFrameSilver": "Silver",
-  "@studioCardsFrameSilver": {
-    "description": "Studio, Cards tab: the silver frame (black card, silver rim and type, the Studio's own look)."
-  },
-  "studioCardsNoTitles": "No titles yet",
-  "@studioCardsNoTitles": {
-    "description": "Studio, Cards tab: under the titles frame when the player won no title. Short."
-  },
-  "studioCardsNoRecords": "No records yet",
-  "@studioCardsNoRecords": {
-    "description": "Studio, Cards tab: under the records frame when the player holds no record. Short."
-  },
   "studioCardsAlbum": "Album",
   "@studioCardsAlbum": {
     "description": "Studio, Cards tab: the saved cards (a collector's album)."
@@ -33437,7 +33356,7 @@
   "@studioCardsBlurb": {
     "description": "Studio, Cards tab: how cards and the album work."
   },
-  "studioCardsLockedHint": "Faded frames unlock with the {tier} ticket.",
+  "studioCardsLockedHint": "Both looks unlock with the {tier} ticket.",
   "@studioCardsLockedHint": {
     "description": "Studio, Cards tab: under the frames; {tier} is the ticket name (Supporter, Fan, Legend).",
     "placeholders": {
@@ -36985,5 +36904,77 @@
   "studioCardsCollectionTitle": "Legends collection",
   "@studioCardsCollectionTitle": {
     "description": "Shared image of the whole album: its title."
+  },
+  "studioCardsLook": "Look",
+  "@studioCardsLook": {
+    "description": "Legend card editor heading: the card's look (metal or black). Short."
+  },
+  "studioCardsLookMetal": "Metal",
+  "@studioCardsLookMetal": {
+    "description": "Legend card look: a brushed sheet of silver metal with dark type. One short word."
+  },
+  "studioCardsLookBlack": "Black",
+  "@studioCardsLookBlack": {
+    "description": "Legend card look: the app's flat black with silver type. One short word (the colour)."
+  },
+  "studioCardsFace": "Face",
+  "@studioCardsFace": {
+    "description": "Legend card editor heading: the player's generated (made-up, drawn) face on the card."
+  },
+  "studioCardsGenerateFace": "Generate face",
+  "@studioCardsGenerateFace": {
+    "description": "Legend card editor button: draw the player a new made-up face. Short; shown in capitals."
+  },
+  "studioCardsResetFace": "Reset",
+  "@studioCardsResetFace": {
+    "description": "Legend card editor button: back to the player's first generated face. One short word; shown in capitals."
+  },
+  "studioCardsFlip": "Flip",
+  "@studioCardsFlip": {
+    "description": "Button under a legend card: turn the card over to see its other side. One short word; shown in capitals."
+  },
+  "studioCardsSideFront": "Front",
+  "@studioCardsSideFront": {
+    "description": "Share sheet choice for a legend card: share its front side. One short word."
+  },
+  "studioCardsSideBack": "Back",
+  "@studioCardsSideBack": {
+    "description": "Share sheet choice for a legend card: share its back side (the achievements). One short word."
+  },
+  "studioCardsSideBoth": "Both",
+  "@studioCardsSideBoth": {
+    "description": "Share sheet choice for a legend card: share both sides side by side. One short word."
+  },
+  "studioCardsAchievements": "Achievements",
+  "@studioCardsAchievements": {
+    "description": "Heading on the back of a legend card, beside the player's name: his trophies, awards and records. One short word; shown in capitals."
+  },
+  "studioCardsLayout": "Layout",
+  "@studioCardsLayout": {
+    "description": "Legend card editor heading: how the card is laid out (two designs to pick from). Short."
+  },
+  "studioCardsLayoutCollector": "Collector",
+  "@studioCardsLayoutCollector": {
+    "description": "Legend card layout name: the classic collector's trading card (big portrait, stats under the name). One short word; shown as \"A · COLLECTOR\"."
+  },
+  "studioCardsLayoutPass": "Pass",
+  "@studioCardsLayoutPass": {
+    "description": "Legend card layout name: laid out like an ID pass or passport (a strip with flag and rating down the side). One short word; shown as \"C · PASS\"."
+  },
+  "studioCardsEdit": "Edit",
+  "@studioCardsEdit": {
+    "description": "Album gallery action under a legend card: open it in the card editor. One short word."
+  },
+  "studioCardsViewGallery": "Gallery",
+  "@studioCardsViewGallery": {
+    "description": "Album toggle (tooltip): show the cards one at a time, big, swiping sideways. One short word."
+  },
+  "studioCardsViewGrid": "Grid",
+  "@studioCardsViewGrid": {
+    "description": "Album toggle (tooltip): show every card small, in a grid. One short word."
+  },
+  "studioCardsMoreFaces": "More",
+  "@studioCardsMoreFaces": {
+    "description": "Legend card editor link under the grid of faces to pick from: show twelve other faces. One short word; shown in capitals."
   }
 }

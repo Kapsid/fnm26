@@ -21408,39 +21408,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get studioWaiting => 'Mağaza bekleniyor…';
 
   @override
-  String get studioThemePreview => 'Canlı önizleme';
-
-  @override
-  String get studioThemeDefault => 'Varsayılan';
-
-  @override
-  String get studioThemeDefaultBlurb => 'Oyunun kendi gümüşü';
-
-  @override
-  String get studioThemeYourNation => 'Milli takımın';
-
-  @override
-  String get studioThemeNoNation =>
-      'Milli takımının renklerini kullanmak için bir kariyer başlat.';
-
-  @override
-  String get studioThemeNations => 'Milli takımlar';
-
-  @override
-  String get studioThemeSearch => 'Milli takım ara';
-
-  @override
-  String get studioThemeAll => 'Tümü';
-
-  @override
-  String get studioThemeNoResults => 'Eşleşen milli takım yok.';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'Kullanımda: $name';
-  }
-
-  @override
   String get studioThemeApply => 'Uygula';
 
   @override
@@ -21619,33 +21586,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get studioCardsRibbon => 'Kurdele';
 
   @override
-  String get studioCardsFrame => 'Çerçeve';
-
-  @override
-  String get studioCardsFrameClassic => 'Klasik';
-
-  @override
-  String get studioCardsFrameTitles => 'Kupalar';
-
-  @override
-  String get studioCardsFrameRecords => 'Rekorlar';
-
-  @override
-  String get studioCardsFrameFoil => 'Folyo';
-
-  @override
-  String get studioCardsFrameGold => 'Altın';
-
-  @override
-  String get studioCardsFrameSilver => 'Gümüş';
-
-  @override
-  String get studioCardsNoTitles => 'Henüz kupa yok';
-
-  @override
-  String get studioCardsNoRecords => 'Henüz rekor yok';
-
-  @override
   String get studioCardsAlbum => 'Albüm';
 
   @override
@@ -21686,7 +21626,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'Soluk çerçevelerin kilidini $tier bileti açar.';
+    return 'İki görünümün kilidini $tier bileti açar.';
   }
 
   @override
@@ -23788,4 +23728,58 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'Efsaneler koleksiyonu';
+
+  @override
+  String get studioCardsLook => 'Görünüm';
+
+  @override
+  String get studioCardsLookMetal => 'Metal';
+
+  @override
+  String get studioCardsLookBlack => 'Siyah';
+
+  @override
+  String get studioCardsFace => 'Yüz';
+
+  @override
+  String get studioCardsGenerateFace => 'Yüz oluştur';
+
+  @override
+  String get studioCardsResetFace => 'Sıfırla';
+
+  @override
+  String get studioCardsFlip => 'Çevir';
+
+  @override
+  String get studioCardsSideFront => 'Ön yüz';
+
+  @override
+  String get studioCardsSideBack => 'Arka yüz';
+
+  @override
+  String get studioCardsSideBoth => 'İkisi';
+
+  @override
+  String get studioCardsAchievements => 'Başarılar';
+
+  @override
+  String get studioCardsLayout => 'Düzen';
+
+  @override
+  String get studioCardsLayoutCollector => 'Koleksiyoncu';
+
+  @override
+  String get studioCardsLayoutPass => 'Pasaport';
+
+  @override
+  String get studioCardsEdit => 'Düzenle';
+
+  @override
+  String get studioCardsViewGallery => 'Galeri';
+
+  @override
+  String get studioCardsViewGrid => 'Izgara';
+
+  @override
+  String get studioCardsMoreFaces => 'Daha fazla';
 }

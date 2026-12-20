@@ -21401,39 +21401,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get studioWaiting => 'स्टोर का इंतज़ार…';
 
   @override
-  String get studioThemePreview => 'लाइव पूर्वावलोकन';
-
-  @override
-  String get studioThemeDefault => 'डिफ़ॉल्ट';
-
-  @override
-  String get studioThemeDefaultBlurb => 'गेम का अपना सिल्वर';
-
-  @override
-  String get studioThemeYourNation => 'आपका देश';
-
-  @override
-  String get studioThemeNoNation =>
-      'अपने देश के रंग पहनने के लिए करियर शुरू करें।';
-
-  @override
-  String get studioThemeNations => 'देश';
-
-  @override
-  String get studioThemeSearch => 'देश खोजें';
-
-  @override
-  String get studioThemeAll => 'सभी';
-
-  @override
-  String get studioThemeNoResults => 'कोई देश मेल नहीं खाता।';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'उपयोग में: $name';
-  }
-
-  @override
   String get studioThemeApply => 'लागू करें';
 
   @override
@@ -21611,33 +21578,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get studioCardsRibbon => 'रिबन';
 
   @override
-  String get studioCardsFrame => 'फ़्रेम';
-
-  @override
-  String get studioCardsFrameClassic => 'क्लासिक';
-
-  @override
-  String get studioCardsFrameTitles => 'ख़िताब';
-
-  @override
-  String get studioCardsFrameRecords => 'रिकॉर्ड';
-
-  @override
-  String get studioCardsFrameFoil => 'फ़ॉइल';
-
-  @override
-  String get studioCardsFrameGold => 'गोल्ड';
-
-  @override
-  String get studioCardsFrameSilver => 'सिल्वर';
-
-  @override
-  String get studioCardsNoTitles => 'अभी कोई ख़िताब नहीं';
-
-  @override
-  String get studioCardsNoRecords => 'अभी कोई रिकॉर्ड नहीं';
-
-  @override
   String get studioCardsAlbum => 'एल्बम';
 
   @override
@@ -21678,7 +21618,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'धुँधले फ़्रेम $tier टिकट से खुलते हैं।';
+    return 'दोनों रूप $tier टिकट से खुलते हैं।';
   }
 
   @override
@@ -23778,4 +23718,58 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'लेजेंड्स संग्रह';
+
+  @override
+  String get studioCardsLook => 'रूप';
+
+  @override
+  String get studioCardsLookMetal => 'धातु';
+
+  @override
+  String get studioCardsLookBlack => 'काला';
+
+  @override
+  String get studioCardsFace => 'चेहरा';
+
+  @override
+  String get studioCardsGenerateFace => 'नया चेहरा';
+
+  @override
+  String get studioCardsResetFace => 'रीसेट';
+
+  @override
+  String get studioCardsFlip => 'पलटें';
+
+  @override
+  String get studioCardsSideFront => 'आगे';
+
+  @override
+  String get studioCardsSideBack => 'पीछे';
+
+  @override
+  String get studioCardsSideBoth => 'दोनों';
+
+  @override
+  String get studioCardsAchievements => 'उपलब्धियाँ';
+
+  @override
+  String get studioCardsLayout => 'लेआउट';
+
+  @override
+  String get studioCardsLayoutCollector => 'संग्राहक';
+
+  @override
+  String get studioCardsLayoutPass => 'पास';
+
+  @override
+  String get studioCardsEdit => 'संपादित करें';
+
+  @override
+  String get studioCardsViewGallery => 'गैलरी';
+
+  @override
+  String get studioCardsViewGrid => 'ग्रिड';
+
+  @override
+  String get studioCardsMoreFaces => 'और';
 }

@@ -35,6 +35,7 @@ class _PlayerTabletLayoutState extends ConsumerState<_PlayerTabletLayout> {
     return TabletPage(
       scaffoldKey: PlayerDetailScreen.tabletLayoutKey,
       title: l.playerPageTitle,
+      trailing: _MakeCardAction(careerId: careerId, playerId: widget.playerId),
       // Back to the screen that pushed him; opened by a link with nothing
       // beneath, the parent the system back button would pick.
       onBack: () {

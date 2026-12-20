@@ -60,8 +60,9 @@ class _FnmAppState extends ConsumerState<FnmApp> {
     }
     // Load persisted settings (sound & haptics) into their providers.
     unawaited(loadSettings(ref));
-    // The Studio theme the player applied, if any (see [appThemeProvider]).
-    unawaited(loadStudioTheme(ref));
+    // The Studio's nation themes are gone: clear one an older version kept
+    // (the app is drawn in its own look regardless; see [appThemeProvider]).
+    unawaited(clearStoredStudioTheme());
     unawaited(loadStudioBroadcast(ref));
     unawaited(loadStudioKits(ref));
     unawaited(loadStudioCards(ref));

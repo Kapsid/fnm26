@@ -10,6 +10,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/domain/services/entitlement/supporter_service.dart';
+import 'package:fnm/features/studio/kit_designer_screen.dart';
 import 'package:fnm/features/studio/kits_tab.dart';
 import 'package:fnm/features/studio/studio_kits.dart';
 import 'package:fnm/features/studio/studio_screen.dart';
@@ -23,7 +24,7 @@ import '../helpers/fake_store.dart';
 import '../helpers/pump_app.dart';
 import '../helpers/seeded_save.dart' show kTabletSizes;
 
-/// The Studio's Kits tab: the manager's nation's home, away and keeper kits,
+/// The kit designer (once the Studio's Kits tab, now a page of the game): the manager's nation's home, away and keeper kits,
 /// all of the designer open to everyone (it is no longer a pack's), Apply
 /// storing the kits by nation, the saved sets' slots, and the page fitting
 /// tablets and Arabic.
@@ -68,7 +69,7 @@ void main() {
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpApp(
-      const StudioScreen(initialTab: StudioTab.kits),
+      const KitDesignerScreen(),
       locale: locale,
       overrides: [
         premiumUnlockedProvider.overrideWith((ref) => true),
@@ -92,7 +93,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     return ProviderScope.containerOf(
-      tester.element(find.byType(StudioScreen)),
+      tester.element(find.byType(KitDesignerScreen)),
     );
   }
 
@@ -111,8 +112,10 @@ void main() {
     SupporterPack.cards,
   ];
 
-  testWidgets('Kits is a live tab', (tester) async {
-    expect(kStudioLiveTabs, contains(StudioTab.kits));
+  testWidgets('the designer opens on its own page, not in the Studio', (
+    tester,
+  ) async {
+    expect(StudioTab.values.map((t) => t.name), isNot(contains('kits')));
     await pumpTab(tester, packs: kits);
     expect(find.byKey(StudioKitsTab.previewKey), findsOneWidget);
     expect(find.byKey(StudioKitsTab.figureKey), findsOneWidget);
@@ -344,7 +347,7 @@ void main() {
         size: size,
         formFactor: FormFactor.tablet,
       );
-      expect(find.byKey(StudioScreen.tabletLayoutKey), findsOneWidget);
+      expect(find.byKey(KitDesignerScreen.tabletLayoutKey), findsOneWidget);
       expect(find.byKey(StudioKitsTab.previewKey), findsOneWidget);
       expect(tester.takeException(), isNull);
     });

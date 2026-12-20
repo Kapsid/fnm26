@@ -21139,38 +21139,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get studioWaiting => 'กำลังรอร้านค้า…';
 
   @override
-  String get studioThemePreview => 'ตัวอย่างสด';
-
-  @override
-  String get studioThemeDefault => 'ค่าเริ่มต้น';
-
-  @override
-  String get studioThemeDefaultBlurb => 'สีเงินของเกม';
-
-  @override
-  String get studioThemeYourNation => 'ทีมชาติของคุณ';
-
-  @override
-  String get studioThemeNoNation => 'เริ่มอาชีพเพื่อใช้สีของทีมชาติคุณ';
-
-  @override
-  String get studioThemeNations => 'ทีมชาติ';
-
-  @override
-  String get studioThemeSearch => 'ค้นหาทีมชาติ';
-
-  @override
-  String get studioThemeAll => 'ทั้งหมด';
-
-  @override
-  String get studioThemeNoResults => 'ไม่พบทีมชาติที่ตรงกัน';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'ใช้อยู่: $name';
-  }
-
-  @override
   String get studioThemeApply => 'ใช้';
 
   @override
@@ -21346,33 +21314,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get studioCardsRibbon => 'ริบบิ้น';
 
   @override
-  String get studioCardsFrame => 'กรอบ';
-
-  @override
-  String get studioCardsFrameClassic => 'คลาสสิก';
-
-  @override
-  String get studioCardsFrameTitles => 'แชมป์';
-
-  @override
-  String get studioCardsFrameRecords => 'สถิติ';
-
-  @override
-  String get studioCardsFrameFoil => 'ฟอยล์';
-
-  @override
-  String get studioCardsFrameGold => 'ทอง';
-
-  @override
-  String get studioCardsFrameSilver => 'เงิน';
-
-  @override
-  String get studioCardsNoTitles => 'ยังไม่มีแชมป์';
-
-  @override
-  String get studioCardsNoRecords => 'ยังไม่มีสถิติ';
-
-  @override
   String get studioCardsAlbum => 'อัลบั้ม';
 
   @override
@@ -21412,7 +21353,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'กรอบที่จางปลดล็อกได้ด้วยตั๋ว $tier';
+    return 'ทั้งสองรูปแบบปลดล็อกได้ด้วยตั๋ว $tier';
   }
 
   @override
@@ -23499,4 +23440,58 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'คอลเลกชันตำนาน';
+
+  @override
+  String get studioCardsLook => 'รูปแบบ';
+
+  @override
+  String get studioCardsLookMetal => 'โลหะ';
+
+  @override
+  String get studioCardsLookBlack => 'ดำ';
+
+  @override
+  String get studioCardsFace => 'ใบหน้า';
+
+  @override
+  String get studioCardsGenerateFace => 'สร้างใบหน้า';
+
+  @override
+  String get studioCardsResetFace => 'รีเซ็ต';
+
+  @override
+  String get studioCardsFlip => 'พลิก';
+
+  @override
+  String get studioCardsSideFront => 'ด้านหน้า';
+
+  @override
+  String get studioCardsSideBack => 'ด้านหลัง';
+
+  @override
+  String get studioCardsSideBoth => 'ทั้งสองด้าน';
+
+  @override
+  String get studioCardsAchievements => 'ความสำเร็จ';
+
+  @override
+  String get studioCardsLayout => 'เลย์เอาต์';
+
+  @override
+  String get studioCardsLayoutCollector => 'นักสะสม';
+
+  @override
+  String get studioCardsLayoutPass => 'พาส';
+
+  @override
+  String get studioCardsEdit => 'แก้ไข';
+
+  @override
+  String get studioCardsViewGallery => 'แกลเลอรี';
+
+  @override
+  String get studioCardsViewGrid => 'ตาราง';
+
+  @override
+  String get studioCardsMoreFaces => 'เพิ่มเติม';
 }

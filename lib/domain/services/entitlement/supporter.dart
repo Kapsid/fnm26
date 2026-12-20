@@ -58,7 +58,7 @@ enum SupporterPack {
   /// shows its badge.
   kits(99),
 
-  /// Legend cards, every frame, the album and sharing. EUR 0.99.
+  /// Legend cards, both looks, the album and sharing. EUR 0.99.
   cards(99),
 
   /// The manager's own look: his outfits on the manager card, its frames
@@ -182,7 +182,7 @@ enum SupporterPerk {
   /// The retro TV picture filter.
   retroTvFilter(SupporterPack.broadcast),
 
-  /// Legend cards, every frame, the album and sharing them.
+  /// Legend cards, both looks, the album and sharing them.
   legendCards(SupporterPack.cards),
 
   /// Every manager outfit beyond the free one.
@@ -200,9 +200,25 @@ enum SupporterPerk {
   final SupporterPack pack;
 }
 
-/// A legend card's frame. Every frame comes with the cards pack; titles and
-/// records still need the achievement on the card.
-enum CardFrame { classic, titles, records, foil, gold, silver }
+/// A legend card's look, in the app's own style: [metal], a stamped sheet of
+/// the app's silver with dark ink, or [black], the app's flat dark surface
+/// with silver type. Both come with the cards pack.
+///
+/// They replace the six frames of before (classic, titles, records, foil,
+/// gold, silver): [CardLook.fromStored] reads an old album's frame as the
+/// look nearest to it.
+enum CardLook {
+  black,
+  metal;
+
+  /// The look a stored name stands for: a look's own name, or an old
+  /// frame's (classic, titles and records were paper or ink: [black]; foil,
+  /// gold and silver were metal: [metal]). Anything else reads as [black].
+  static CardLook fromStored(Object? name) => switch (name) {
+    'metal' || 'foil' || 'gold' || 'silver' => metal,
+    _ => black,
+  };
+}
 
 /// What a set of owned packs lets the player use. Immutable and pure, so a
 /// tab can test its gating without a store.
@@ -247,9 +263,9 @@ class SupporterPerks {
   bool get managerFrames => allows(SupporterPerk.managerFrames);
   bool get managerSignature => allows(SupporterPerk.managerSignature);
 
-  /// The card frames unlocked: every one with the cards pack.
-  Set<CardFrame> get cardFrames =>
-      legendCards ? CardFrame.values.toSet() : const <CardFrame>{};
+  /// The card looks unlocked: both with the cards pack.
+  Set<CardLook> get cardLooks =>
+      legendCards ? CardLook.values.toSet() : const <CardLook>{};
 
   @override
   bool operator ==(Object other) =>

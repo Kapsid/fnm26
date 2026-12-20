@@ -21475,39 +21475,6 @@ class AppLocalizationsMs extends AppLocalizations {
   String get studioWaiting => 'Menunggu kedai…';
 
   @override
-  String get studioThemePreview => 'Pratonton langsung';
-
-  @override
-  String get studioThemeDefault => 'Lalai';
-
-  @override
-  String get studioThemeDefaultBlurb => 'Perak asli permainan';
-
-  @override
-  String get studioThemeYourNation => 'Negara anda';
-
-  @override
-  String get studioThemeNoNation =>
-      'Mulakan kerjaya untuk memakai warna negara anda.';
-
-  @override
-  String get studioThemeNations => 'Negara';
-
-  @override
-  String get studioThemeSearch => 'Cari negara';
-
-  @override
-  String get studioThemeAll => 'Semua';
-
-  @override
-  String get studioThemeNoResults => 'Tiada negara yang sepadan.';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'Digunakan: $name';
-  }
-
-  @override
   String get studioThemeApply => 'Guna';
 
   @override
@@ -21686,33 +21653,6 @@ class AppLocalizationsMs extends AppLocalizations {
   String get studioCardsRibbon => 'Reben';
 
   @override
-  String get studioCardsFrame => 'Bingkai';
-
-  @override
-  String get studioCardsFrameClassic => 'Klasik';
-
-  @override
-  String get studioCardsFrameTitles => 'Gelaran';
-
-  @override
-  String get studioCardsFrameRecords => 'Rekod';
-
-  @override
-  String get studioCardsFrameFoil => 'Foil';
-
-  @override
-  String get studioCardsFrameGold => 'Emas';
-
-  @override
-  String get studioCardsFrameSilver => 'Perak';
-
-  @override
-  String get studioCardsNoTitles => 'Belum ada gelaran';
-
-  @override
-  String get studioCardsNoRecords => 'Belum ada rekod';
-
-  @override
   String get studioCardsAlbum => 'Album';
 
   @override
@@ -21753,7 +21693,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'Bingkai pudar dibuka dengan tiket $tier.';
+    return 'Kedua-dua rupa dibuka dengan tiket $tier.';
   }
 
   @override
@@ -23857,4 +23797,58 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'Koleksi legenda';
+
+  @override
+  String get studioCardsLook => 'Rupa';
+
+  @override
+  String get studioCardsLookMetal => 'Logam';
+
+  @override
+  String get studioCardsLookBlack => 'Hitam';
+
+  @override
+  String get studioCardsFace => 'Wajah';
+
+  @override
+  String get studioCardsGenerateFace => 'Jana wajah';
+
+  @override
+  String get studioCardsResetFace => 'Set semula';
+
+  @override
+  String get studioCardsFlip => 'Terbalikkan';
+
+  @override
+  String get studioCardsSideFront => 'Depan';
+
+  @override
+  String get studioCardsSideBack => 'Belakang';
+
+  @override
+  String get studioCardsSideBoth => 'Kedua-dua';
+
+  @override
+  String get studioCardsAchievements => 'Pencapaian';
+
+  @override
+  String get studioCardsLayout => 'Susun atur';
+
+  @override
+  String get studioCardsLayoutCollector => 'Pengumpul';
+
+  @override
+  String get studioCardsLayoutPass => 'Pas';
+
+  @override
+  String get studioCardsEdit => 'Sunting';
+
+  @override
+  String get studioCardsViewGallery => 'Galeri';
+
+  @override
+  String get studioCardsViewGrid => 'Grid';
+
+  @override
+  String get studioCardsMoreFaces => 'Lagi';
 }

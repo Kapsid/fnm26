@@ -21623,39 +21623,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get studioWaiting => 'Esperando a la tienda…';
 
   @override
-  String get studioThemePreview => 'Vista previa';
-
-  @override
-  String get studioThemeDefault => 'Predeterminado';
-
-  @override
-  String get studioThemeDefaultBlurb => 'La plata del juego';
-
-  @override
-  String get studioThemeYourNation => 'Tu nación';
-
-  @override
-  String get studioThemeNoNation =>
-      'Empieza una carrera para lucir los colores de tu nación.';
-
-  @override
-  String get studioThemeNations => 'Naciones';
-
-  @override
-  String get studioThemeSearch => 'Buscar naciones';
-
-  @override
-  String get studioThemeAll => 'Todas';
-
-  @override
-  String get studioThemeNoResults => 'Ninguna nación coincide.';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'En uso: $name';
-  }
-
-  @override
   String get studioThemeApply => 'Aplicar';
 
   @override
@@ -21834,33 +21801,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get studioCardsRibbon => 'Cinta';
 
   @override
-  String get studioCardsFrame => 'Marco';
-
-  @override
-  String get studioCardsFrameClassic => 'Clásico';
-
-  @override
-  String get studioCardsFrameTitles => 'Títulos';
-
-  @override
-  String get studioCardsFrameRecords => 'Récords';
-
-  @override
-  String get studioCardsFrameFoil => 'Holo';
-
-  @override
-  String get studioCardsFrameGold => 'Oro';
-
-  @override
-  String get studioCardsFrameSilver => 'Plata';
-
-  @override
-  String get studioCardsNoTitles => 'Aún sin títulos';
-
-  @override
-  String get studioCardsNoRecords => 'Aún sin récords';
-
-  @override
   String get studioCardsAlbum => 'Álbum';
 
   @override
@@ -21901,7 +21841,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'Los marcos atenuados se desbloquean con el pase $tier.';
+    return 'Ambos aspectos se desbloquean con el pase $tier.';
   }
 
   @override
@@ -24008,4 +23948,58 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'Colección de leyendas';
+
+  @override
+  String get studioCardsLook => 'Aspecto';
+
+  @override
+  String get studioCardsLookMetal => 'Metal';
+
+  @override
+  String get studioCardsLookBlack => 'Negro';
+
+  @override
+  String get studioCardsFace => 'Cara';
+
+  @override
+  String get studioCardsGenerateFace => 'Generar cara';
+
+  @override
+  String get studioCardsResetFace => 'Restablecer';
+
+  @override
+  String get studioCardsFlip => 'Girar';
+
+  @override
+  String get studioCardsSideFront => 'Anverso';
+
+  @override
+  String get studioCardsSideBack => 'Reverso';
+
+  @override
+  String get studioCardsSideBoth => 'Ambas';
+
+  @override
+  String get studioCardsAchievements => 'Logros';
+
+  @override
+  String get studioCardsLayout => 'Diseño';
+
+  @override
+  String get studioCardsLayoutCollector => 'Coleccionista';
+
+  @override
+  String get studioCardsLayoutPass => 'Pase';
+
+  @override
+  String get studioCardsEdit => 'Editar';
+
+  @override
+  String get studioCardsViewGallery => 'Galería';
+
+  @override
+  String get studioCardsViewGrid => 'Cuadrícula';
+
+  @override
+  String get studioCardsMoreFaces => 'Más';
 }

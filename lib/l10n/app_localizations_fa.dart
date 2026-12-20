@@ -21483,39 +21483,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get studioWaiting => 'در انتظار فروشگاه…';
 
   @override
-  String get studioThemePreview => 'پیش‌نمایش زنده';
-
-  @override
-  String get studioThemeDefault => 'پیش‌فرض';
-
-  @override
-  String get studioThemeDefaultBlurb => 'نقره‌ای خود بازی';
-
-  @override
-  String get studioThemeYourNation => 'کشور شما';
-
-  @override
-  String get studioThemeNoNation =>
-      'یک دوران مربیگری شروع کنید تا رنگ‌های کشورتان را بپوشید.';
-
-  @override
-  String get studioThemeNations => 'کشورها';
-
-  @override
-  String get studioThemeSearch => 'جست‌وجوی کشورها';
-
-  @override
-  String get studioThemeAll => 'همه';
-
-  @override
-  String get studioThemeNoResults => 'هیچ کشوری جور نیست.';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'در حال استفاده: $name';
-  }
-
-  @override
   String get studioThemeApply => 'اعمال';
 
   @override
@@ -21693,33 +21660,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get studioCardsRibbon => 'روبان';
 
   @override
-  String get studioCardsFrame => 'قاب';
-
-  @override
-  String get studioCardsFrameClassic => 'کلاسیک';
-
-  @override
-  String get studioCardsFrameTitles => 'عناوین';
-
-  @override
-  String get studioCardsFrameRecords => 'رکوردها';
-
-  @override
-  String get studioCardsFrameFoil => 'فویل';
-
-  @override
-  String get studioCardsFrameGold => 'طلایی';
-
-  @override
-  String get studioCardsFrameSilver => 'نقره‌ای';
-
-  @override
-  String get studioCardsNoTitles => 'هنوز عنوانی ندارد';
-
-  @override
-  String get studioCardsNoRecords => 'هنوز رکوردی ندارد';
-
-  @override
   String get studioCardsAlbum => 'آلبوم';
 
   @override
@@ -21760,7 +21700,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'قاب‌های کم‌رنگ با بلیت $tier باز می‌شوند.';
+    return 'هر دو ظاهر با بلیت $tier باز می‌شوند.';
   }
 
   @override
@@ -23852,4 +23792,58 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'مجموعهٔ اسطوره‌ها';
+
+  @override
+  String get studioCardsLook => 'ظاهر';
+
+  @override
+  String get studioCardsLookMetal => 'فلزی';
+
+  @override
+  String get studioCardsLookBlack => 'مشکی';
+
+  @override
+  String get studioCardsFace => 'چهره';
+
+  @override
+  String get studioCardsGenerateFace => 'چهرهٔ تازه';
+
+  @override
+  String get studioCardsResetFace => 'بازنشانی';
+
+  @override
+  String get studioCardsFlip => 'برگردان';
+
+  @override
+  String get studioCardsSideFront => 'رو';
+
+  @override
+  String get studioCardsSideBack => 'پشت';
+
+  @override
+  String get studioCardsSideBoth => 'هر دو';
+
+  @override
+  String get studioCardsAchievements => 'دستاوردها';
+
+  @override
+  String get studioCardsLayout => 'چیدمان';
+
+  @override
+  String get studioCardsLayoutCollector => 'کلکسیونر';
+
+  @override
+  String get studioCardsLayoutPass => 'گذرنامه';
+
+  @override
+  String get studioCardsEdit => 'ویرایش';
+
+  @override
+  String get studioCardsViewGallery => 'گالری';
+
+  @override
+  String get studioCardsViewGrid => 'شبکه';
+
+  @override
+  String get studioCardsMoreFaces => 'بیشتر';
 }

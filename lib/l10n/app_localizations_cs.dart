@@ -21888,38 +21888,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get studioWaiting => 'Čekám na obchod…';
 
   @override
-  String get studioThemePreview => 'Živý náhled';
-
-  @override
-  String get studioThemeDefault => 'Výchozí';
-
-  @override
-  String get studioThemeDefaultBlurb => 'Stříbro hry';
-
-  @override
-  String get studioThemeYourNation => 'Tvůj národ';
-
-  @override
-  String get studioThemeNoNation => 'Začni kariéru a nos barvy svého národa.';
-
-  @override
-  String get studioThemeNations => 'Národy';
-
-  @override
-  String get studioThemeSearch => 'Hledat národ';
-
-  @override
-  String get studioThemeAll => 'Vše';
-
-  @override
-  String get studioThemeNoResults => 'Žádný národ neodpovídá.';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'Používá se: $name';
-  }
-
-  @override
   String get studioThemeApply => 'Použít';
 
   @override
@@ -22097,33 +22065,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get studioCardsRibbon => 'Stuha';
 
   @override
-  String get studioCardsFrame => 'Rámeček';
-
-  @override
-  String get studioCardsFrameClassic => 'Klasický';
-
-  @override
-  String get studioCardsFrameTitles => 'Tituly';
-
-  @override
-  String get studioCardsFrameRecords => 'Rekordy';
-
-  @override
-  String get studioCardsFrameFoil => 'Fólie';
-
-  @override
-  String get studioCardsFrameGold => 'Zlatý';
-
-  @override
-  String get studioCardsFrameSilver => 'Stříbrný';
-
-  @override
-  String get studioCardsNoTitles => 'Zatím bez titulu';
-
-  @override
-  String get studioCardsNoRecords => 'Zatím bez rekordu';
-
-  @override
   String get studioCardsAlbum => 'Album';
 
   @override
@@ -22164,7 +22105,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'Vybledlé rámečky odemkne vstupenka $tier.';
+    return 'Oba vzhledy odemkne vstupenka $tier.';
   }
 
   @override
@@ -24261,4 +24202,58 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'Sbírka legend';
+
+  @override
+  String get studioCardsLook => 'Vzhled';
+
+  @override
+  String get studioCardsLookMetal => 'Plech';
+
+  @override
+  String get studioCardsLookBlack => 'Černá';
+
+  @override
+  String get studioCardsFace => 'Tvář';
+
+  @override
+  String get studioCardsGenerateFace => 'Vygenerovat tvář';
+
+  @override
+  String get studioCardsResetFace => 'Obnovit';
+
+  @override
+  String get studioCardsFlip => 'Otočit';
+
+  @override
+  String get studioCardsSideFront => 'Přední strana';
+
+  @override
+  String get studioCardsSideBack => 'Zadní strana';
+
+  @override
+  String get studioCardsSideBoth => 'Obě';
+
+  @override
+  String get studioCardsAchievements => 'Úspěchy';
+
+  @override
+  String get studioCardsLayout => 'Rozvržení';
+
+  @override
+  String get studioCardsLayoutCollector => 'Sběratel';
+
+  @override
+  String get studioCardsLayoutPass => 'Pas';
+
+  @override
+  String get studioCardsEdit => 'Upravit';
+
+  @override
+  String get studioCardsViewGallery => 'Galerie';
+
+  @override
+  String get studioCardsViewGrid => 'Mřížka';
+
+  @override
+  String get studioCardsMoreFaces => 'Další';
 }

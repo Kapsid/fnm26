@@ -151,7 +151,7 @@ void main() {
       const p = SupporterPerks.none;
       expect(p.unlocked, isEmpty);
       expect(p.showsTag, isFalse);
-      expect(p.cardFrames, isEmpty);
+      expect(p.cardLooks, isEmpty);
     });
 
     test('each pack alone unlocks exactly its own perks', () {
@@ -202,10 +202,10 @@ void main() {
       }
     });
 
-    test('Cards: legend cards in every frame', () {
+    test('Cards: legend cards in both looks', () {
       final p = SupporterPerks(const [SupporterPack.cards]);
       expect(p.legendCards, isTrue);
-      expect(p.cardFrames, CardFrame.values.toSet());
+      expect(p.cardLooks, CardLook.values.toSet());
       expect(p.retroFilter, isFalse);
     });
 

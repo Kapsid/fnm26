@@ -17,11 +17,11 @@ import 'package:fnm/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// The Studio's Cards tab: legend cards of the manager's players, drawn from
-/// his career as it stands, in the frames his ticket covers, and the album
+/// his career as it stands, in the looks his ticket covers, and the album
 /// he keeps of them.
 ///
-/// Nothing about a card is frozen when it is saved but the player, the frame
-/// and the ribbon: the caps, goals, titles and the rest are read from the
+/// Nothing about a card is frozen when it is saved but the player, the look,
+/// the ribbon and the face: the caps, goals, titles and the rest are read from the
 /// save each time the card is drawn, so an album card grows with the man.
 
 /// The most cards the album keeps.
@@ -217,6 +217,51 @@ List<CardTrophy> cardTrophiesFor({
   ];
 }
 
+/// One shelf on the back of a card: a kind of honour and every year he
+/// has it, oldest first. A title's is the cup ([CardTrophy.isTitle]); an
+/// award's the award (with its tournament, for a tournament's).
+@immutable
+class CardShelf {
+  const CardShelf(this.first, this.years);
+
+  /// The first of its kind on his list (it names the shelf).
+  final CardTrophy first;
+  final List<int> years;
+
+  bool get isTitle => first.isTitle;
+  int get count => years.length;
+}
+
+/// [trophies] ([cardTrophiesFor], best first) gathered into shelves, one per
+/// cup or award, in the order each first appears; the years oldest first.
+List<CardShelf> cardShelves(Iterable<CardTrophy> trophies) {
+  final order = <(String, AwardKind?)>[];
+  final firsts = <(String, AwardKind?), CardTrophy>{};
+  final years = <(String, AwardKind?), List<int>>{};
+  for (final t in trophies) {
+    // Every stored name of the World Championship is one shelf.
+    final cup = t.isWorldTitle ? 'World Championship' : t.competition.trim();
+    final k = (cup, t.award);
+    if (!firsts.containsKey(k)) {
+      order.add(k);
+      firsts[k] = t;
+      years[k] = [];
+    }
+    years[k]!.add(t.year);
+  }
+  return [
+    for (final k in order) CardShelf(firsts[k]!, years[k]!..sort()),
+  ];
+}
+
+/// The records a card's back lists: the nation's record scorer, its most
+/// capped, a century of caps.
+List<CardRibbon> cardRecords(LegendCardData d) => [
+  if (d.recordScorer) const CardRibbon(CardRibbonKind.recordScorer),
+  if (d.mostCapped) const CardRibbon(CardRibbonKind.mostCapped),
+  if (d.caps >= kCenturyOfCaps) const CardRibbon(CardRibbonKind.centuryOfCaps),
+];
+
 /// The save a card was made in, as the card names it: the nation the
 /// manager coaches there, his name, and the years the save has run.
 @immutable
@@ -301,7 +346,7 @@ class LegendCardData {
   /// The save the card comes from, or null where it is not known.
   final CardCareer? career;
 
-  /// Whether he holds a record the records frame celebrates.
+  /// Whether he holds a record the back of his card lists.
   bool get hasRecord => recordScorer || mostCapped || caps >= kCenturyOfCaps;
 
   /// The ribbon a card asking for [wanted] wears: it while he still has
@@ -412,97 +457,110 @@ LegendCardData legendCardFrom({
   );
 }
 
-/// Whether a frame can be used on a card.
-enum CardFrameState {
+/// How a card's two sides are laid out. Both work in either look.
+enum CardLayout {
+  /// A · Collector: the overall and the flag over a big portrait with the
+  /// ribbon at its foot, the name, the stats; on the back a grid of trophies.
+  collector,
+
+  /// C · Pass: a strip down the side with the flag and the overall, the
+  /// portrait filling the rest, the name and stats in a band below; on the
+  /// back the biggest trophy large, the rest in a row under it.
+  pass;
+
+  /// A stored name read back; anything else is [collector].
+  static CardLayout fromStored(Object? name) =>
+      name == 'pass' ? pass : collector;
+}
+
+/// Whether a look can be used on a card.
+enum CardLookState {
   /// Yes.
   open,
 
   /// The ticket does not cover it.
   locked,
-
-  /// The titles frame, for a man with no titles.
-  noTitles,
-
-  /// The records frame, for a man with no record.
-  noRecords,
 }
 
-/// Whether [frame] can be used, with [perks], on [card].
-CardFrameState cardFrameState(
-  CardFrame frame,
-  SupporterPerks perks,
-  LegendCardData card,
-) {
-  if (!perks.cardFrames.contains(frame)) return CardFrameState.locked;
-  if (frame == CardFrame.titles && card.titles == 0) {
-    return CardFrameState.noTitles;
-  }
-  if (frame == CardFrame.records && !card.hasRecord) {
-    return CardFrameState.noRecords;
-  }
-  return CardFrameState.open;
-}
+/// Whether [look] can be used with [perks].
+CardLookState cardLookState(CardLook look, SupporterPerks perks) =>
+    perks.cardLooks.contains(look) ? CardLookState.open : CardLookState.locked;
 
-/// The frame a card asking for [wanted] is drawn in: it while it can be
-/// used, else the classic one. The cards pack refunded, or a record lost, falls
-/// back without a word; the album keeps the choice.
-CardFrame cardFrameWorn(
-  CardFrame wanted,
-  SupporterPerks perks,
-  LegendCardData card,
-) => cardFrameState(wanted, perks, card) == CardFrameState.open
+/// The look a card asking for [wanted] is drawn in: it while it can be
+/// used, else black. The cards pack refunded falls back without a word; the
+/// album keeps the choice.
+CardLook cardLookWorn(CardLook wanted, SupporterPerks perks) =>
+    cardLookState(wanted, perks) == CardLookState.open
     ? wanted
-    : CardFrame.classic;
+    : CardLook.black;
 
-/// One card in the album: whose, in which frame, with which ribbon. The rest
-/// is read from the save each time it is drawn. [name] is only a label for
-/// a card whose save is gone.
+/// One card in the album: whose, in which look, with which ribbon and which
+/// face, laid out how. The rest is read from the save each time it is
+/// drawn. [name] is
+/// only a label for a card whose save is gone.
+///
+/// [face] is the variant of his generated face (0: the one he is first
+/// drawn with; see `LegendFace`).
 @immutable
 class SavedCard {
   const SavedCard({
     required this.careerId,
     required this.playerId,
-    required this.frame,
+    required this.look,
     required this.ribbon,
+    this.layout = CardLayout.collector,
+    this.face = 0,
     this.name = '',
   });
 
   final int careerId;
   final int playerId;
-  final CardFrame frame;
+  final CardLook look;
   final CardRibbon ribbon;
+  final CardLayout layout;
+  final int face;
   final String name;
 
   /// Whether [other] is the same card (the label aside).
   bool sameAs(SavedCard other) =>
       other.careerId == careerId &&
       other.playerId == playerId &&
-      other.frame == frame &&
-      other.ribbon == ribbon;
+      other.look == look &&
+      other.ribbon == ribbon &&
+      other.layout == layout &&
+      other.face == face;
 
+  /// The look is stored under `f`, where the old frames were, so an old
+  /// album reads back ([CardLook.fromStored]); the layout under `a` and the
+  /// face under `v`, each left out for the first.
   Map<String, Object?> toJson() => {
     's': careerId,
     'p': playerId,
-    'f': frame.name,
+    'f': look.name,
     'r': ribbon.toJson(),
+    if (layout != CardLayout.collector) 'a': layout.name,
+    if (face != 0) 'v': face,
     if (name.isNotEmpty) 'n': name,
   };
 
+  /// Tolerant: an unknown or missing look reads as black, an unreadable
+  /// face as the first. Only a card without its save, player or ribbon is
+  /// dropped.
   static SavedCard? fromJson(Object? json) {
     if (json is! Map) return null;
     final s = json['s'];
     final p = json['p'];
-    final frame = CardFrame.values.asNameMap()[json['f']];
     final ribbon = CardRibbon.fromJson(json['r']);
     final n = json['n'];
-    if (s is! int || p is! int || frame == null || ribbon == null) {
-      return null;
-    }
+    final v = json['v'];
+    if (s is! int || p is! int || ribbon == null) return null;
     return SavedCard(
       careerId: s,
       playerId: p,
-      frame: frame,
+      look: CardLook.fromStored(json['f']),
       ribbon: ribbon,
+      layout: CardLayout.fromStored(json['a']),
+      face: v is int && v >= 0 ? v : 0,
       name: n is String ? n : '',
     );
   }

@@ -441,22 +441,6 @@ void main() {
     },
   );
 
-  testWidgets('silver: theme tab, free for everyone', skip: !silver, (
-    tester,
-  ) async {
-    await pumpStudio(
-      tester,
-      tab: StudioTab.theme,
-      packs: const [],
-      overrides: [
-        storedStudioThemeProvider.overrideWith(
-          (ref) => StudioThemeChoice.of(italy),
-        ),
-      ],
-    );
-    await write(tester, '3_theme', 2);
-  });
-
   for (final pack in SupporterPack.sold) {
     testWidgets('${pack.name}: promotional image (icon)', skip: !on, (
       tester,

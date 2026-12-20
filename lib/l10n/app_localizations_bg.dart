@@ -21580,39 +21580,6 @@ class AppLocalizationsBg extends AppLocalizations {
   String get studioWaiting => 'Изчакване на магазина…';
 
   @override
-  String get studioThemePreview => 'Преглед на живо';
-
-  @override
-  String get studioThemeDefault => 'По подразбиране';
-
-  @override
-  String get studioThemeDefaultBlurb => 'Среброто на играта';
-
-  @override
-  String get studioThemeYourNation => 'Твоят отбор';
-
-  @override
-  String get studioThemeNoNation =>
-      'Започни кариера, за да носиш цветовете на своя отбор.';
-
-  @override
-  String get studioThemeNations => 'Отбори';
-
-  @override
-  String get studioThemeSearch => 'Търси отбори';
-
-  @override
-  String get studioThemeAll => 'Всички';
-
-  @override
-  String get studioThemeNoResults => 'Няма такъв отбор.';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'Използва се: $name';
-  }
-
-  @override
   String get studioThemeApply => 'Приложи';
 
   @override
@@ -21791,33 +21758,6 @@ class AppLocalizationsBg extends AppLocalizations {
   String get studioCardsRibbon => 'Лента';
 
   @override
-  String get studioCardsFrame => 'Рамка';
-
-  @override
-  String get studioCardsFrameClassic => 'Класическа';
-
-  @override
-  String get studioCardsFrameTitles => 'Титли';
-
-  @override
-  String get studioCardsFrameRecords => 'Рекорди';
-
-  @override
-  String get studioCardsFrameFoil => 'Фолио';
-
-  @override
-  String get studioCardsFrameGold => 'Златна';
-
-  @override
-  String get studioCardsFrameSilver => 'Сребърна';
-
-  @override
-  String get studioCardsNoTitles => 'Още няма титли';
-
-  @override
-  String get studioCardsNoRecords => 'Още няма рекорди';
-
-  @override
   String get studioCardsAlbum => 'Албум';
 
   @override
@@ -21858,7 +21798,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'Избледнелите рамки се отключват с билета $tier.';
+    return 'Двете визии се отключват с билета $tier.';
   }
 
   @override
@@ -23955,4 +23895,58 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'Колекция легенди';
+
+  @override
+  String get studioCardsLook => 'Визия';
+
+  @override
+  String get studioCardsLookMetal => 'Метал';
+
+  @override
+  String get studioCardsLookBlack => 'Черно';
+
+  @override
+  String get studioCardsFace => 'Лице';
+
+  @override
+  String get studioCardsGenerateFace => 'Ново лице';
+
+  @override
+  String get studioCardsResetFace => 'Нулиране';
+
+  @override
+  String get studioCardsFlip => 'Обърни';
+
+  @override
+  String get studioCardsSideFront => 'Лице';
+
+  @override
+  String get studioCardsSideBack => 'Гръб';
+
+  @override
+  String get studioCardsSideBoth => 'И двете';
+
+  @override
+  String get studioCardsAchievements => 'Постижения';
+
+  @override
+  String get studioCardsLayout => 'Оформление';
+
+  @override
+  String get studioCardsLayoutCollector => 'Колекционер';
+
+  @override
+  String get studioCardsLayoutPass => 'Паспорт';
+
+  @override
+  String get studioCardsEdit => 'Редактирай';
+
+  @override
+  String get studioCardsViewGallery => 'Галерия';
+
+  @override
+  String get studioCardsViewGrid => 'Мрежа';
+
+  @override
+  String get studioCardsMoreFaces => 'Още';
 }

@@ -12,23 +12,21 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/features/studio/broadcast_tab.dart';
 import 'package:fnm/features/studio/cards_tab.dart';
-import 'package:fnm/features/studio/kits_tab.dart';
 import 'package:fnm/features/studio/manager_tab.dart';
 import 'package:fnm/features/studio/support_tab.dart';
-import 'package:fnm/features/studio/theme_tab.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:go_router/go_router.dart';
 
-/// The Supporter Studio's tabs, in the order they are listed.
-enum StudioTab { support, theme, broadcast, kits, cards, manager }
+/// The Supporter Studio's tabs, in the order they are listed. The Theme and
+/// Kits tabs are gone (owner, 2026-12): the nation themes with them, and the
+/// kit designer lives on in the game (Squad's shirt, [Routes.kitDesigner]).
+enum StudioTab { support, broadcast, cards, manager }
 
-/// The tabs that are built: since stage 5, all of them.
+/// The tabs that are built: all of them.
 const Set<StudioTab> kStudioLiveTabs = {
   StudioTab.support,
-  StudioTab.theme,
   StudioTab.broadcast,
-  StudioTab.kits,
   StudioTab.cards,
   StudioTab.manager,
 };
@@ -41,9 +39,7 @@ List<StudioTab> get studioVisibleTabs => [
 
 String studioTabLabel(AppLocalizations l, StudioTab tab) => switch (tab) {
   StudioTab.support => l.studioTabSupport,
-  StudioTab.theme => l.studioTabTheme,
   StudioTab.broadcast => l.studioTabBroadcast,
-  StudioTab.kits => l.studioTabKits,
   StudioTab.cards => l.studioTabCards,
   StudioTab.manager => l.studioTabManager,
 };
@@ -77,9 +73,7 @@ class _StudioScreenState extends ConsumerState<StudioScreen> {
 
   Widget _page() => switch (_tab) {
     StudioTab.support => const StudioSupportTab(),
-    StudioTab.theme => const StudioThemeTab(),
     StudioTab.broadcast => StudioBroadcastTab(onOpenSupport: _openSupport),
-    StudioTab.kits => const StudioKitsTab(),
     StudioTab.cards => StudioCardsTab(onOpenSupport: _openSupport),
     StudioTab.manager => StudioManagerTab(onOpenSupport: _openSupport),
   };

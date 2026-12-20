@@ -20733,38 +20733,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get studioWaiting => '正在等待商店…';
 
   @override
-  String get studioThemePreview => '实时预览';
-
-  @override
-  String get studioThemeDefault => '默认';
-
-  @override
-  String get studioThemeDefaultBlurb => '游戏原本的银色';
-
-  @override
-  String get studioThemeYourNation => '你的国家';
-
-  @override
-  String get studioThemeNoNation => '开始生涯后即可换上你国家的颜色。';
-
-  @override
-  String get studioThemeNations => '国家';
-
-  @override
-  String get studioThemeSearch => '搜索国家';
-
-  @override
-  String get studioThemeAll => '全部';
-
-  @override
-  String get studioThemeNoResults => '没有匹配的国家。';
-
-  @override
-  String studioThemeInUse(String name) {
-    return '使用中：$name';
-  }
-
-  @override
   String get studioThemeApply => '应用';
 
   @override
@@ -20937,33 +20905,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get studioCardsRibbon => '绶带';
 
   @override
-  String get studioCardsFrame => '边框';
-
-  @override
-  String get studioCardsFrameClassic => '经典';
-
-  @override
-  String get studioCardsFrameTitles => '冠军';
-
-  @override
-  String get studioCardsFrameRecords => '纪录';
-
-  @override
-  String get studioCardsFrameFoil => '闪卡';
-
-  @override
-  String get studioCardsFrameGold => '金卡';
-
-  @override
-  String get studioCardsFrameSilver => '银卡';
-
-  @override
-  String get studioCardsNoTitles => '尚无冠军';
-
-  @override
-  String get studioCardsNoRecords => '尚无纪录';
-
-  @override
   String get studioCardsAlbum => '卡册';
 
   @override
@@ -21000,7 +20941,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return '淡色边框需$tier门票解锁。';
+    return '两种外观需$tier门票解锁。';
   }
 
   @override
@@ -23041,4 +22982,58 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => '传奇收藏';
+
+  @override
+  String get studioCardsLook => '外观';
+
+  @override
+  String get studioCardsLookMetal => '金属';
+
+  @override
+  String get studioCardsLookBlack => '黑色';
+
+  @override
+  String get studioCardsFace => '面孔';
+
+  @override
+  String get studioCardsGenerateFace => '生成面孔';
+
+  @override
+  String get studioCardsResetFace => '重置';
+
+  @override
+  String get studioCardsFlip => '翻转';
+
+  @override
+  String get studioCardsSideFront => '正面';
+
+  @override
+  String get studioCardsSideBack => '背面';
+
+  @override
+  String get studioCardsSideBoth => '双面';
+
+  @override
+  String get studioCardsAchievements => '成就';
+
+  @override
+  String get studioCardsLayout => '版式';
+
+  @override
+  String get studioCardsLayoutCollector => '收藏家';
+
+  @override
+  String get studioCardsLayoutPass => '护照';
+
+  @override
+  String get studioCardsEdit => '编辑';
+
+  @override
+  String get studioCardsViewGallery => '画廊';
+
+  @override
+  String get studioCardsViewGrid => '网格';
+
+  @override
+  String get studioCardsMoreFaces => '更多';
 }

@@ -13,9 +13,9 @@ import 'package:fnm/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// The Studio's legend cards as data: a card's numbers from the career,
-/// the ribbon it may wear, which frames each ticket opens (and which a
-/// player has to earn), the silent fall back when either is lost, and the
-/// album stored across launches.
+/// the ribbon it may wear, which looks the ticket opens, the silent fall
+/// back when it is lost, and the album stored across launches (an old
+/// album of frames reading back as looks).
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
@@ -187,81 +187,57 @@ void main() {
     });
   });
 
-  group('frames', () {
-    final titled = card(scorer: true);
-    final plain = card(caps: 20, won: const []);
-
+  group('looks', () {
     final cards = SupporterPerks(const [SupporterPack.cards]);
 
-    test('the cards pack opens every frame; nothing else opens any', () {
-      for (final f in CardFrame.values) {
-        expect(cardFrameState(f, cards, titled), CardFrameState.open);
-        expect(
-          cardFrameState(f, SupporterPerks.none, titled),
-          CardFrameState.locked,
-        );
+    test('the cards pack opens both looks; nothing else opens any', () {
+      for (final f in CardLook.values) {
+        expect(cardLookState(f, cards), CardLookState.open);
+        expect(cardLookState(f, SupporterPerks.none), CardLookState.locked);
         for (final p in SupporterPack.values) {
           if (p == SupporterPack.cards) continue;
           expect(
-            cardFrameState(f, SupporterPerks([p]), titled),
-            CardFrameState.locked,
+            cardLookState(f, SupporterPerks([p])),
+            CardLookState.locked,
             reason: '${p.name} ${f.name}',
           );
         }
       }
     });
 
-    test('titles and records must be earned', () {
+    test('a lost pack falls back to black', () {
+      expect(cardLookWorn(CardLook.metal, cards), CardLook.metal);
       expect(
-        cardFrameState(CardFrame.titles, cards, plain),
-        CardFrameState.noTitles,
-      );
-      expect(
-        cardFrameState(CardFrame.records, cards, plain),
-        CardFrameState.noRecords,
-      );
-      expect(
-        cardFrameState(CardFrame.records, cards, titled),
-        CardFrameState.open,
-      );
-      // A hundred caps is a record by itself.
-      expect(
-        cardFrameState(CardFrame.records, cards, card(won: const [])),
-        CardFrameState.open,
-      );
-      // Locked comes before earned: without the pack, the ticket first.
-      expect(
-        cardFrameState(CardFrame.titles, SupporterPerks.none, plain),
-        CardFrameState.locked,
+        cardLookWorn(
+          CardLook.metal,
+          SupporterPerks(const [SupporterPack.themes]),
+        ),
+        CardLook.black,
       );
     });
 
-    test('a lost pack or a lost record falls back to classic', () {
-      expect(cardFrameWorn(CardFrame.gold, cards, titled), CardFrame.gold);
-      expect(
-        cardFrameWorn(
-          CardFrame.gold,
-          SupporterPerks(const [SupporterPack.themes]),
-          titled,
-        ),
-        CardFrame.classic,
-      );
-      expect(
-        cardFrameWorn(CardFrame.records, cards, plain),
-        CardFrame.classic,
-      );
+    test('the old frames read as the nearest look', () {
+      for (final f in ['classic', 'titles', 'records', null, 'x', 3]) {
+        expect(CardLook.fromStored(f), CardLook.black, reason: '$f');
+      }
+      for (final f in ['foil', 'gold', 'silver', 'metal']) {
+        expect(CardLook.fromStored(f), CardLook.metal, reason: f);
+      }
+      expect(CardLook.fromStored('black'), CardLook.black);
+      expect(CardLayout.fromStored('pass'), CardLayout.pass);
+      expect(CardLayout.fromStored(null), CardLayout.collector);
+      expect(CardLayout.fromStored('plaque'), CardLayout.collector);
     });
   });
 
   group('album', () {
-    SavedCard saved(int player, {CardFrame frame = CardFrame.classic}) =>
-        SavedCard(
-          careerId: 1,
-          playerId: player,
-          frame: frame,
-          ribbon: const CardRibbon(CardRibbonKind.recordScorer),
-          name: 'Player $player',
-        );
+    SavedCard saved(int player, {CardLook look = CardLook.black}) => SavedCard(
+      careerId: 1,
+      playerId: player,
+      look: look,
+      ribbon: const CardRibbon(CardRibbonKind.recordScorer),
+      name: 'Player $player',
+    );
 
     test('adds, keeps across launches, deletes', () async {
       final c = ProviderContainer();
@@ -269,22 +245,22 @@ void main() {
       final album = c.read(cardAlbumProvider.notifier);
       expect(await addToCardAlbum(album, saved(1)), AlbumAddResult.added);
       expect(
-        await addToCardAlbum(album, saved(2, frame: CardFrame.gold)),
+        await addToCardAlbum(album, saved(2, look: CardLook.metal)),
         AlbumAddResult.added,
       );
       expect(
         await addToCardAlbum(album, saved(1)),
         AlbumAddResult.alreadyThere,
       );
-      // The same man in another frame is another card.
+      // The same man in another look is another card.
       expect(
-        await addToCardAlbum(album, saved(1, frame: CardFrame.foil)),
+        await addToCardAlbum(album, saved(1, look: CardLook.metal)),
         AlbumAddResult.added,
       );
       final read = await readCardAlbum();
       expect(read, hasLength(3));
       expect(read[1].playerId, 2);
-      expect(read[1].frame, CardFrame.gold);
+      expect(read[1].look, CardLook.metal);
       expect(read[1].ribbon, const CardRibbon(CardRibbonKind.recordScorer));
       expect(read[1].name, 'Player 2');
 
@@ -309,11 +285,51 @@ void main() {
       expect(decodeCardAlbum('{"a":1}'), isEmpty);
       final cards = decodeCardAlbum(
         '[{"s":1,"p":5,"f":"gold","r":{"k":"prospect"}},'
-        '{"s":1,"p":6,"f":"diamond","r":{"k":"prospect"}},'
+        '{"s":1,"p":6,"f":"diamond","r":{"k":"nope"}},'
         '{"p":7}]',
       );
       expect(cards.map((c) => c.playerId), [5]);
-      expect(encodeCardAlbum(cards), contains('"f":"gold"'));
+      expect(encodeCardAlbum(cards), contains('"f":"metal"'));
+    });
+
+    test('an old album of frames loads, every card in its nearest look', () {
+      final old = decodeCardAlbum(
+        '[{"s":1,"p":1,"f":"classic","r":{"k":"prospect"}},'
+        '{"s":1,"p":2,"f":"titles","r":{"k":"prospect"},"n":"Bo"},'
+        '{"s":1,"p":3,"f":"records","r":{"k":"recordScorer"}},'
+        '{"s":1,"p":4,"f":"foil","r":{"k":"prospect"}},'
+        '{"s":1,"p":5,"f":"gold","r":{"k":"worldChampion","y":2034}},'
+        '{"s":1,"p":6,"f":"silver","r":{"k":"prospect"}},'
+        '{"s":1,"p":7,"f":"diamond","r":{"k":"prospect"},"v":"x"},'
+        '{"s":1,"p":8,"r":{"k":"prospect"},"v":-3,"a":7}]',
+      );
+      expect(old.map((c) => c.playerId), [1, 2, 3, 4, 5, 6, 7, 8]);
+      expect(old.map((c) => c.look), [
+        CardLook.black,
+        CardLook.black,
+        CardLook.black,
+        CardLook.metal,
+        CardLook.metal,
+        CardLook.metal,
+        CardLook.black,
+        CardLook.black,
+      ]);
+      expect(old.every((c) => c.face == 0), isTrue);
+      expect(old.every((c) => c.layout == CardLayout.collector), isTrue);
+      expect(old[1].name, 'Bo');
+      // Written back in the new shape; a face and a layout kept.
+      const card = SavedCard(
+        careerId: 1,
+        playerId: 9,
+        look: CardLook.metal,
+        ribbon: CardRibbon(CardRibbonKind.prospect),
+        face: 424242,
+        layout: CardLayout.pass,
+      );
+      final back = decodeCardAlbum(encodeCardAlbum([card])).single;
+      expect(back.face, 424242);
+      expect(back.layout, CardLayout.pass);
+      expect(back.sameAs(card), isTrue);
     });
 
     test('a stored album loads at start', () async {

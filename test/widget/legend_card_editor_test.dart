@@ -25,6 +25,7 @@ import 'package:fnm/features/studio/cards_providers.dart';
 import 'package:fnm/features/studio/cards_tab.dart';
 import 'package:fnm/features/studio/legend_card.dart';
 import 'package:fnm/features/studio/legend_card_editor.dart';
+import 'package:fnm/features/studio/legend_face.dart';
 import 'package:fnm/features/studio/studio_cards.dart';
 import 'package:fnm/features/studio/studio_screen.dart';
 import 'package:fnm/features/studio/studio_theme.dart';
@@ -36,8 +37,10 @@ import '../helpers/fake_store.dart';
 import '../helpers/pump_app.dart';
 import '../helpers/seeded_save.dart';
 
-/// A legend card made from a player's page: the editor it opens, the card
-/// with his trophies and the career it comes from, a man of a nation the
+/// A legend card made from a player's page (the Career tab's row and the
+/// header's action): the editor it opens, the card's back with his
+/// trophies, awards, records and the career it comes from (in both
+/// layouts), the generated faces, a man of a nation the
 /// manager does not coach, saving into the one album, and sharing the whole
 /// album as one image.
 void main() {
@@ -205,6 +208,16 @@ void main() {
     matching: f,
   );
 
+  Finder onBack(Finder f) =>
+      find.descendant(of: find.byType(LegendCardBack), matching: f);
+
+  Future<void> flip(WidgetTester tester) async {
+    await tester.ensureVisible(find.byKey(LegendCard3D.flipKey));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(LegendCard3D.flipKey));
+    await tester.pumpAndSettle();
+  }
+
   Future<void> tapKey(WidgetTester tester, Key key) async {
     await tester.ensureVisible(find.byKey(key));
     await tester.pumpAndSettle();
@@ -212,7 +225,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('the card lists his trophies and the career it comes from', (
+  testWidgets('the back lists his trophies, awards and the career', (
     tester,
   ) async {
     await pumpEditor(tester);
@@ -223,23 +236,42 @@ void main() {
     // manager's nation's title of the same year.
     expect(c.data.trophies, hasLength(3));
     expect(c.data.titles, 2);
+    // The front: the face, the footer; no trophies.
+    expect(onCard(find.byKey(LegendCard.faceKey)), findsOneWidget);
+    expect(onCard(find.text('OTHERLAND · LEADER')), findsOneWidget);
+    expect(find.byType(LegendCardBack), findsNothing);
+
+    await flip(tester);
+    expect(find.byType(LegendCardBack), findsOneWidget);
+    expect(find.byType(LegendCard), findsNothing, reason: 'one side drawn');
     final l = enL;
     for (final t in c.data.trophies) {
       expect(
-        onCard(find.text(cardTrophyText(l, t).toUpperCase())),
+        onBack(find.text(cardTrophyText(l, t).toUpperCase())),
         findsOneWidget,
         reason: cardTrophyText(l, t),
       );
     }
-    expect(onCard(find.text('2034')), findsOneWidget);
-    expect(onCard(find.text('2035')), findsOneWidget);
+    expect(onBack(find.byKey(LegendCardBack.trophiesKey)), findsOneWidget);
+    expect(onBack(find.text('ACHIEVEMENTS')), findsOneWidget);
+    expect(onBack(find.text('2034')), findsOneWidget);
+    expect(onBack(find.text('2035')), findsOneWidget);
     expect(
-      onCard(find.text('CAREER · TESTLAND · A. TESTER · 26–38')),
+      onBack(find.text('CAREER · TESTLAND · A. TESTER · 26–38')),
       findsOneWidget,
     );
-    expect(onCard(find.text('OTHERLAND · LEADER')), findsOneWidget);
     // And the editor lists them all, too.
     expect(find.byKey(LegendCardEditorScreen.trophiesKey), findsOneWidget);
+
+    // The pass layout: the biggest one large, the rest in a row.
+    await tapKey(tester, StudioCardsTab.layoutKey(CardLayout.pass));
+    expect(onBack(find.byKey(LegendCardBack.heroKey)), findsOneWidget);
+    expect(onBack(find.text('WORLD CHAMPIONSHIP')), findsOneWidget);
+    expect(onBack(find.text("'32")), findsOneWidget);
+    // Back again.
+    await flip(tester);
+    expect(find.byType(LegendCardBack), findsNothing);
+    expect(shown(tester).layout, CardLayout.pass);
     expect(tester.takeException(), isNull);
   });
 
@@ -249,11 +281,13 @@ void main() {
     await pumpEditor(tester, careerId: careerB, playerId: 7);
     expect(shown(tester).data.trophies, isEmpty);
     expect(find.byKey(LegendCardEditorScreen.noTrophiesKey), findsOneWidget);
-    expect(onCard(find.textContaining('B. EXAMPLE')), findsOneWidget);
+    await flip(tester);
+    expect(onBack(find.textContaining('B. EXAMPLE')), findsOneWidget);
+    expect(onBack(find.byKey(LegendCardBack.trophiesKey)), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('more trophies than the card holds: the rest are counted', (
+  testWidgets('more trophies than the back holds: the rest are counted', (
     tester,
   ) async {
     final many = legendCardFrom(
@@ -266,11 +300,14 @@ void main() {
       caps: 140,
       goals: 70,
       honours: [
-        for (var y = 2028; y <= 2040; y += 2)
-          honour(y, 'European Championship', away.id),
+        for (var i = 0; i < 14; i++)
+          honour(2026 + i, 'Test Cup ${i + 1}', away.id),
+        honour(2040, 'Test Cup 1', away.id),
       ],
-      fromYear: 2027,
+      fromYear: 2026,
       toYear: 2040,
+      recordScorer: true,
+      mostCapped: true,
     );
     await pumpEditor(
       tester,
@@ -278,24 +315,85 @@ void main() {
         legendCardDataProvider.overrideWith((ref, key) async => many),
       ],
     );
-    expect(shown(tester).data.trophies, hasLength(7));
-    expect(onCard(find.text('+5')), findsOneWidget);
-    for (final f in CardFrame.values) {
-      await tapKey(tester, StudioCardsTab.frameKey(f));
-      expect(tester.takeException(), isNull, reason: f.name);
+    expect(shown(tester).data.trophies, hasLength(15));
+    await flip(tester);
+    // Fourteen cups, more than the grid holds: the last place counts the
+    // rest.
+    expect(onBack(find.byKey(LegendCardBack.moreKey)), findsOneWidget);
+    expect(onBack(find.text('2026 · 2040')), findsOneWidget, reason: 'twice');
+    expect(onBack(find.byKey(LegendCardBack.recordsKey)), findsOneWidget);
+    expect(onBack(find.text('RECORD SCORER')), findsOneWidget);
+    expect(onBack(find.text('CENTURY OF CAPS')), findsOneWidget);
+    for (final layout in CardLayout.values) {
+      await tapKey(tester, StudioCardsTab.layoutKey(layout));
+      for (final f in CardLook.values) {
+        await tapKey(tester, StudioCardsTab.lookKey(f));
+        expect(onBack(find.byKey(LegendCardBack.moreKey)), findsOneWidget);
+        expect(tester.takeException(), isNull, reason: '$layout ${f.name}');
+      }
     }
+  });
+
+  testWidgets('faces: his own by default, the same for the same seed, a '
+      'new one on Generate, one picked from the grid, Reset', (tester) async {
+    final c = await pumpEditor(tester);
+    expect(shown(tester).face, 0);
+    final own = shown(tester).faceSeed;
+    expect(FaceSpec.of(own), FaceSpec.of(own));
+    expect(
+      tester.widget<LegendFace>(onCard(find.byType(LegendFace))).spec,
+      FaceSpec.of(own),
+    );
+    await tapKey(tester, StudioCardsTab.faceGenerateKey);
+    final generated = shown(tester).face;
+    expect(generated, isNot(0));
+    expect(shown(tester).faceSeed, isNot(own));
+    await tapKey(tester, StudioCardsTab.facePickKey(5));
+    final picked = shown(tester).face;
+    expect(picked, isNot(generated));
+    expect(
+      tester.widget<LegendFace>(onCard(find.byType(LegendFace))).spec,
+      FaceSpec.of(picked),
+    );
+    // More draws twelve others.
+    final before = tester
+        .widget<LegendFace>(
+          find.descendant(
+            of: find.byKey(StudioCardsTab.facePickKey(0)),
+            matching: find.byType(LegendFace),
+          ),
+        )
+        .spec;
+    await tapKey(tester, StudioCardsTab.faceMoreKey);
+    expect(
+      tester
+          .widget<LegendFace>(
+            find.descendant(
+              of: find.byKey(StudioCardsTab.facePickKey(0)),
+              matching: find.byType(LegendFace),
+            ),
+          )
+          .spec,
+      isNot(before),
+    );
+    // Saved with its face, read back with it.
+    await tapKey(tester, StudioCardsTab.addKey);
+    expect(c.read(cardAlbumProvider).single.face, picked);
+    expect((await readCardAlbum()).single.face, picked);
+    await tapKey(tester, StudioCardsTab.faceResetKey);
+    expect(shown(tester).face, 0);
   });
 
   testWidgets('saved to the one album, with its career', (tester) async {
     final c = await pumpEditor(tester);
-    await tapKey(tester, StudioCardsTab.frameKey(CardFrame.gold));
-    expect(shown(tester).frame, CardFrame.gold);
+    await tapKey(tester, StudioCardsTab.lookKey(CardLook.metal));
+    expect(shown(tester).look, CardLook.metal);
     await tapKey(tester, StudioCardsTab.addKey);
     final album = c.read(cardAlbumProvider);
     expect(album, hasLength(1));
     expect(album.single.careerId, careerA);
     expect(album.single.playerId, 41);
-    expect(album.single.frame, CardFrame.gold);
+    expect(album.single.look, CardLook.metal);
     expect(find.text('IN ALBUM'), findsOneWidget);
     expect((await readCardAlbum()).single.careerId, careerA, reason: 'stored');
   });
@@ -309,24 +407,30 @@ void main() {
       packs: const [SupporterPack.kits],
       onOpenSupport: () => support++,
     );
-    expect(shown(tester).frame, CardFrame.classic);
-    for (final f in CardFrame.values) {
-      expect(find.byKey(StudioCardsTab.frameLockKey(f)), findsOneWidget);
+    expect(shown(tester).look, CardLook.black);
+    for (final f in CardLook.values) {
+      expect(find.byKey(StudioCardsTab.lookLockKey(f)), findsOneWidget);
     }
     expect(
       find.descendant(
-        of: find.byKey(StudioCardsTab.frameKey(CardFrame.gold)),
+        of: find.byKey(StudioCardsTab.lookKey(CardLook.metal)),
         matching: find.byKey(SupporterTag.keyFor(SupporterPack.cards)),
       ),
       findsOneWidget,
     );
     expect(find.byKey(LegendCardEditorScreen.lockedHintKey), findsOneWidget);
-    await tapKey(tester, StudioCardsTab.frameKey(CardFrame.gold));
+    await tapKey(tester, StudioCardsTab.lookKey(CardLook.metal));
     expect(support, 1);
     await tapKey(tester, StudioCardsTab.addKey);
     expect(support, 2);
     await tapKey(tester, StudioCardsTab.shareKey);
     expect(support, 3);
+    await tapKey(tester, StudioCardsTab.faceGenerateKey);
+    expect(support, 4);
+    await tapKey(tester, StudioCardsTab.layoutKey(CardLayout.pass));
+    expect(support, 5);
+    expect(shown(tester).face, 0);
+    expect(shown(tester).layout, CardLayout.collector);
     expect(c.read(cardAlbumProvider), isEmpty);
     expect(find.byType(Dialog), findsNothing);
   });
@@ -342,13 +446,13 @@ void main() {
             SavedCard(
               careerId: careerA,
               playerId: 41,
-              frame: CardFrame.gold,
+              look: CardLook.metal,
               ribbon: CardRibbon(CardRibbonKind.worldChampion, year: 2034),
             ),
             SavedCard(
               careerId: careerB,
               playerId: 7,
-              frame: CardFrame.classic,
+              look: CardLook.black,
               ribbon: CardRibbon(CardRibbonKind.international, year: 2028),
             ),
           ],
@@ -358,8 +462,10 @@ void main() {
         ),
       ],
     );
-    await tester.ensureVisible(
+    await tester.scrollUntilVisible(
       find.byKey(LegendCardEditorScreen.shareAlbumKey),
+      200,
+      scrollable: find.byType(Scrollable).first,
     );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(LegendCardEditorScreen.shareAlbumKey));
@@ -447,8 +553,10 @@ void main() {
               SavedCard(
                 careerId: careerA,
                 playerId: 41,
-                frame: CardFrame.foil,
+                look: CardLook.metal,
                 ribbon: CardRibbon(CardRibbonKind.worldChampion, year: 2034),
+                face: 3,
+                layout: CardLayout.pass,
               ),
             ],
           ),
@@ -461,17 +569,20 @@ void main() {
     await tester.tap(find.byKey(StudioCardsTab.seeAllKey));
     await tester.pumpAndSettle();
     expect(find.byKey(StudioCardsTab.shareAlbumKey), findsOneWidget);
+    expect(find.byKey(StudioCardsTab.albumGalleryKey), findsOneWidget);
     expect(
       find.text('TESTLAND · A. TESTER · 26–38'),
       findsOneWidget,
       reason: 'the save it comes from',
     );
-    // A card from another save opens in its own editor.
-    await tester.tap(find.byKey(StudioCardsTab.thumbKey(0)));
+    // A card from another save opens in its own editor, as saved.
+    await tester.tap(find.byKey(StudioCardsTab.editKey(0)));
     await tester.pumpAndSettle();
     expect(find.byType(LegendCardEditorScreen), findsOneWidget);
     expect(shown(tester).data.playerId, 41);
-    expect(shown(tester).frame, CardFrame.foil);
+    expect(shown(tester).look, CardLook.metal);
+    expect(shown(tester).face, 3);
+    expect(shown(tester).layout, CardLayout.pass);
     expect(tester.takeException(), isNull);
   });
 
@@ -504,6 +615,47 @@ void main() {
       await tester.tap(find.byKey(PlayerDetailScreen.makeCardKey));
       await settle(tester);
     }
+
+    testWidgets('the page header has the card action too', (tester) async {
+      final save = await seedSave(tester);
+      late int playerId;
+      await tester.runAsync(() async {
+        final pool = await save.container
+            .read(playerRepositoryProvider)
+            .byNation(
+              save.nationId,
+              agingYears: CareerService.agingYears(save.career),
+              saveSeed: save.career.rngSeed,
+              careerId: save.career.id,
+            );
+        playerId = pool.first.id;
+      });
+      tester.view
+        ..physicalSize = const Size(390, 2400)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: save.container,
+          child: MaterialApp(
+            theme: AppTheme.theme,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: PlayerDetailScreen(
+              careerId: save.careerId,
+              playerId: playerId,
+            ),
+          ),
+        ),
+      );
+      await settle(tester);
+      expect(find.byKey(PlayerDetailScreen.makeCardActionKey), findsOneWidget);
+      await tester.tap(find.byKey(PlayerDetailScreen.makeCardActionKey));
+      await settle(tester);
+      expect(find.byType(LegendCardEditorScreen), findsOneWidget);
+      expect(shown(tester).data.playerId, playerId);
+      expect(tester.takeException(), isNull);
+    });
 
     testWidgets("a man of the manager's nation: the action opens his card", (
       tester,

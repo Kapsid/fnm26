@@ -21,23 +21,27 @@ import 'package:fnm/features/share/share_capture.dart';
 import 'package:fnm/features/share/share_card_kit.dart';
 import 'package:fnm/features/studio/cards_providers.dart';
 import 'package:fnm/features/studio/legend_card.dart';
+import 'package:fnm/features/studio/cards_tab.dart';
 import 'package:fnm/features/studio/legend_card_editor.dart';
 import 'package:fnm/features/studio/studio_cards.dart';
 import 'package:fnm/features/studio/studio_kits.dart';
+import 'package:fnm/features/studio/studio_screen.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Screenshots of the legend card made from a player's page: the editor,
-/// the card on its own, and the whole album as it is shared. Fictional
+/// Screenshots of the 3D legend cards: both layouts (A · Collector, C ·
+/// Pass) in both looks (metal, black), front and back; a card mid-turn with
+/// its edge showing; the album gallery; both sides shared side by side; the
+/// editor; the whole album shared; and the Studio's four tabs. Fictional
 /// players and nations.
 ///
-/// Written to docs/superpowers/legend-cards/. Never runs in the normal
+/// Written to docs/superpowers/legend-cards-3d/. Never runs in the normal
 /// suite:
 ///
 ///     LEGEND_CARDS=1 flutter test test/store_images/legend_cards_images_test.dart
 void main() {
   final on = Platform.environment['LEGEND_CARDS'] == '1';
-  const out = 'docs/superpowers/legend-cards';
+  const out = 'docs/superpowers/legend-cards-3d';
   const root = Key('legendCards.root');
 
   setUpAll(() async {
@@ -130,17 +134,20 @@ void main() {
     honours: [
       honour(2034, 'World Championship', away.id),
       honour(2036, 'European Championship', away.id),
-      honour(2032, 'Nations Cup', away.id),
+      honour(2032, 'European Championship', away.id),
+      honour(2030, 'Nations Cup', away.id),
     ],
     awards: [
       award(AwardKind.playerOfYear, 2035),
       award(AwardKind.goldenBall, 2034, competition: 'World Championship'),
+      award(AwardKind.goldenBoot, 2036, competition: 'European Championship'),
     ],
     career: careerOne,
     fromYear: 2028,
     toYear: 2041,
     trait: PlayerTrait.bigGame,
     mostCapped: true,
+    recordScorer: true,
   );
   final keeper = legendCardFrom(
     careerId: 3,
@@ -186,6 +193,23 @@ void main() {
   };
 
   List<Override> overrides() => [
+    studioCardPoolProvider.overrideWith(
+      (ref) async => CardPool(
+        careerId: 3,
+        nation: away,
+        players: [
+          for (final d in [rival])
+            (
+              playerId: d.playerId,
+              name: d.name,
+              position: d.position,
+              overall: d.overall,
+              caps: d.caps,
+              youth: false,
+            ),
+        ],
+      ),
+    ),
     premiumUnlockedProvider.overrideWith((ref) => true),
     supporterOwnedPacksProvider.overrideWithValue(const [
       SupporterPack.cards,
@@ -195,8 +219,15 @@ void main() {
       (ref) => const [
         SavedCard(
           careerId: 3,
+          playerId: 41,
+          look: CardLook.metal,
+          ribbon: CardRibbon(CardRibbonKind.worldChampion, year: 2034),
+        ),
+        SavedCard(
+          careerId: 3,
           playerId: 7,
-          frame: CardFrame.titles,
+          look: CardLook.black,
+          layout: CardLayout.pass,
           ribbon: CardRibbon(
             CardRibbonKind.title,
             competition: 'European Championship',
@@ -206,7 +237,8 @@ void main() {
         SavedCard(
           careerId: 9,
           playerId: 8,
-          frame: CardFrame.records,
+          look: CardLook.metal,
+          layout: CardLayout.pass,
           ribbon: CardRibbon(CardRibbonKind.recordScorer),
         ),
       ],
@@ -253,6 +285,128 @@ void main() {
     await warm(tester);
   }
 
+  Widget stage(Widget child, {Color colour = const Color(0xFF17191C)}) =>
+      ColoredBox(
+        color: colour,
+        child: Center(child: child),
+      );
+
+  for (final layout in CardLayout.values) {
+    for (final look in CardLook.values) {
+      for (final back in [false, true]) {
+        final name = '${back ? 'back' : 'front'}_${layout.name}_${look.name}';
+        testWidgets(name, skip: !on, (tester) async {
+          await pump(
+            tester,
+            const Size(340, 470),
+            stage(
+              SizedBox.fromSize(
+                size: LegendCard.size,
+                child: back
+                    ? LegendCardBack(
+                        data: rival,
+                        look: look,
+                        number: 7,
+                        layout: layout,
+                      )
+                    : LegendCard(
+                        data: rival,
+                        look: look,
+                        ribbon: rival.ribbons.first,
+                        number: 7,
+                        kit: KitSet.defaultsFor(away).home,
+                        layout: layout,
+                      ),
+              ),
+            ),
+          );
+          await write(tester, name, 3);
+        });
+      }
+    }
+  }
+
+  for (final look in CardLook.values) {
+    testWidgets('mid-turn, ${look.name}', skip: !on, (tester) async {
+      await pump(
+        tester,
+        const Size(420, 560),
+        stage(
+          LegendCard3D(
+            front: LegendCard(
+              data: rival,
+              look: look,
+              ribbon: rival.ribbons.first,
+              number: 7,
+              kit: KitSet.defaultsFor(away).home,
+            ),
+            back: LegendCardBack(data: rival, look: look, number: 7),
+            look: look,
+            width: 252,
+            flipButton: false,
+            // 62° round, 9° tipped: the edge and the light on show.
+            initialTurn: 62 * 3.14159265 / 180,
+            initialTip: 9 * 3.14159265 / 180,
+          ),
+        ),
+      );
+      await write(tester, 'mid_turn_${look.name}', 3);
+    });
+  }
+
+  testWidgets('the album gallery', skip: !on, (tester) async {
+    await pump(
+      tester,
+      const Size(430, 860),
+      Scaffold(
+        backgroundColor: const Color(0xFF121416),
+        body: SafeArea(
+          child: Consumer(
+            builder: (context, ref, _) => AlbumGallery(
+              album: ref.watch(cardAlbumProvider),
+              onEdit: (_) {},
+              onDelete: (_) {},
+              onOpenSupport: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await write(tester, 'album_gallery', 2);
+  });
+
+  for (final format in ShareFormat.values) {
+    testWidgets('both sides shared, ${format.name}', skip: !on, (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        format.size,
+        LegendBothShareCard(
+          format: format,
+          front: LegendCard(
+            data: rival,
+            look: CardLook.metal,
+            ribbon: rival.ribbons.first,
+            number: 7,
+            kit: KitSet.defaultsFor(away).home,
+          ),
+          back: LegendCardBack(data: rival, look: CardLook.metal, number: 7),
+        ),
+      );
+      await write(tester, 'share_both_${format.name}', 1);
+    });
+  }
+
+  testWidgets('the Studio, four tabs', skip: !on, (tester) async {
+    await pump(
+      tester,
+      const Size(430, 1400),
+      const StudioScreen(initialTab: StudioTab.cards),
+    );
+    await write(tester, 'studio_tabs', 2);
+  });
+
   testWidgets('the editor from a player page', skip: !on, (tester) async {
     await pump(
       tester,
@@ -260,7 +414,7 @@ void main() {
       const LegendCardEditorScreen(
         careerId: 3,
         playerId: 41,
-        initialFrame: CardFrame.silver,
+        initialLook: CardLook.metal,
       ),
     );
     await write(tester, 'editor', 2);
@@ -274,7 +428,7 @@ void main() {
         format: ShareFormat.square,
         card: LegendCard(
           data: rival,
-          frame: CardFrame.foil,
+          look: CardLook.metal,
           ribbon: rival.ribbons.first,
           number: 3,
           kit: KitSet.defaultsFor(away).home,
@@ -296,7 +450,8 @@ void main() {
           for (final (i, d) in [rival, keeper, striker].indexed)
             LegendCard(
               data: d,
-              frame: [CardFrame.silver, CardFrame.titles, CardFrame.gold][i],
+              look: CardLook.values[i % 2],
+              layout: CardLayout.values[i ~/ 2],
               ribbon: d.ribbons.first,
               number: i + 1,
               kit: KitSet.defaultsFor(d.nation).home,

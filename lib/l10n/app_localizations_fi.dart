@@ -21583,39 +21583,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get studioWaiting => 'Odotetaan kauppaa…';
 
   @override
-  String get studioThemePreview => 'Esikatselu';
-
-  @override
-  String get studioThemeDefault => 'Oletus';
-
-  @override
-  String get studioThemeDefaultBlurb => 'Pelin oma hopea';
-
-  @override
-  String get studioThemeYourNation => 'Oma maasi';
-
-  @override
-  String get studioThemeNoNation =>
-      'Aloita ura, niin voit käyttää maasi värejä.';
-
-  @override
-  String get studioThemeNations => 'Maat';
-
-  @override
-  String get studioThemeSearch => 'Hae maita';
-
-  @override
-  String get studioThemeAll => 'Kaikki';
-
-  @override
-  String get studioThemeNoResults => 'Yksikään maa ei vastaa hakua.';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'Käytössä: $name';
-  }
-
-  @override
   String get studioThemeApply => 'Käytä';
 
   @override
@@ -21793,33 +21760,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get studioCardsRibbon => 'Nauha';
 
   @override
-  String get studioCardsFrame => 'Kehys';
-
-  @override
-  String get studioCardsFrameClassic => 'Klassinen';
-
-  @override
-  String get studioCardsFrameTitles => 'Mestaruudet';
-
-  @override
-  String get studioCardsFrameRecords => 'Ennätykset';
-
-  @override
-  String get studioCardsFrameFoil => 'Folio';
-
-  @override
-  String get studioCardsFrameGold => 'Kulta';
-
-  @override
-  String get studioCardsFrameSilver => 'Hopea';
-
-  @override
-  String get studioCardsNoTitles => 'Ei vielä mestaruuksia';
-
-  @override
-  String get studioCardsNoRecords => 'Ei vielä ennätyksiä';
-
-  @override
   String get studioCardsAlbum => 'Albumi';
 
   @override
@@ -21860,7 +21800,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'Haalistetut kehykset avautuvat $tier-lipulla.';
+    return 'Molemmat ulkoasut avautuvat $tier-lipulla.';
   }
 
   @override
@@ -23960,4 +23900,58 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'Legendakokoelma';
+
+  @override
+  String get studioCardsLook => 'Ulkoasu';
+
+  @override
+  String get studioCardsLookMetal => 'Metalli';
+
+  @override
+  String get studioCardsLookBlack => 'Musta';
+
+  @override
+  String get studioCardsFace => 'Kasvot';
+
+  @override
+  String get studioCardsGenerateFace => 'Luo kasvot';
+
+  @override
+  String get studioCardsResetFace => 'Palauta';
+
+  @override
+  String get studioCardsFlip => 'Käännä';
+
+  @override
+  String get studioCardsSideFront => 'Etupuoli';
+
+  @override
+  String get studioCardsSideBack => 'Takapuoli';
+
+  @override
+  String get studioCardsSideBoth => 'Molemmat';
+
+  @override
+  String get studioCardsAchievements => 'Saavutukset';
+
+  @override
+  String get studioCardsLayout => 'Asettelu';
+
+  @override
+  String get studioCardsLayoutCollector => 'Keräilijä';
+
+  @override
+  String get studioCardsLayoutPass => 'Passi';
+
+  @override
+  String get studioCardsEdit => 'Muokkaa';
+
+  @override
+  String get studioCardsViewGallery => 'Galleria';
+
+  @override
+  String get studioCardsViewGrid => 'Ruudukko';
+
+  @override
+  String get studioCardsMoreFaces => 'Lisää';
 }

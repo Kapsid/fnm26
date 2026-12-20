@@ -30,8 +30,8 @@ import '../helpers/pump_app.dart';
 import '../helpers/seeded_save.dart' show kTabletSizes;
 
 /// The Studio's Cards tab: a legend card of any of the manager's players,
-/// the frames each ticket opens (and those a player must earn), the album,
-/// sharing the card as an image, and the page on tablets, in Arabic and
+/// its looks and layouts (the cards pack opens them), the album (a gallery
+/// and a grid), sharing the card's front, back or both as an image, and the page on tablets, in Arabic and
 /// with a long name.
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -227,7 +227,8 @@ void main() {
     await pumpTab(tester, packs: cardsPack);
     final c = shown(tester);
     expect(c.data.playerId, 1);
-    expect(c.frame, CardFrame.classic);
+    expect(c.look, CardLook.black);
+    expect(c.layout, CardLayout.collector);
     expect(c.ribbon.kind, CardRibbonKind.worldChampion);
     expect(c.number, 1);
     expect(find.text('ARI TESTMAN'), findsOneWidget);
@@ -235,7 +236,7 @@ void main() {
     expect(find.text('112'), findsOneWidget);
     expect(find.text('27–41'), findsOneWidget);
     expect(find.text('TESTLAND · LEADER'), findsOneWidget);
-    expect(find.text('No. 01'), findsOneWidget);
+    expect(find.text('NO. 01'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -247,14 +248,14 @@ void main() {
 
   group('without the cards pack', () {
     for (final packs in [const <SupporterPack>[], otherPacks]) {
-      testWidgets('owning ${packs.length} other packs: every frame wears '
+      testWidgets('owning ${packs.length} other packs: both looks wear '
           'COLLECTOR, Add opens Support', (tester) async {
         await pumpTab(tester, packs: packs);
-        for (final f in CardFrame.values) {
-          expect(find.byKey(StudioCardsTab.frameLockKey(f)), findsOneWidget);
+        for (final f in CardLook.values) {
+          expect(find.byKey(StudioCardsTab.lookLockKey(f)), findsOneWidget);
           expect(
             find.descendant(
-              of: find.byKey(StudioCardsTab.frameKey(f)),
+              of: find.byKey(StudioCardsTab.lookKey(f)),
               matching: find.byKey(SupporterTag.keyFor(SupporterPack.cards)),
             ),
             findsOneWidget,
@@ -265,74 +266,143 @@ void main() {
       });
     }
 
-    testWidgets('a locked frame opens Support', (tester) async {
+    testWidgets('a locked look opens Support', (tester) async {
       await pumpTab(tester, packs: otherPacks);
-      await expectOpensSupport(tester, StudioCardsTab.frameKey(CardFrame.gold));
+      await expectOpensSupport(
+        tester,
+        StudioCardsTab.lookKey(CardLook.metal),
+      );
+    });
+
+    testWidgets('a layout opens Support', (tester) async {
+      await pumpTab(tester, packs: otherPacks);
+      await expectOpensSupport(
+        tester,
+        StudioCardsTab.layoutKey(CardLayout.pass),
+      );
     });
   });
 
   group('with the cards pack', () {
-    testWidgets('every frame open; titles and records for a man who has '
-        'them', (tester) async {
-      await pumpTab(tester, packs: cardsPack);
-      for (final f in CardFrame.values) {
-        expect(find.byKey(StudioCardsTab.frameLockKey(f)), findsNothing);
-      }
-      expect(find.byKey(StudioCardsTab.lockedHintKey), findsNothing);
-      await tapKey(tester, StudioCardsTab.frameKey(CardFrame.titles));
-      expect(shown(tester).frame, CardFrame.titles);
-      await tapKey(tester, StudioCardsTab.frameKey(CardFrame.records));
-      expect(shown(tester).frame, CardFrame.records);
-    });
-
-    testWidgets('titles and records faded, with why, for a man without', (
+    testWidgets('both looks and both layouts open, every one fits', (
       tester,
     ) async {
-      await pumpTab(tester, packs: cardsPack, first: 2);
-      expect(shown(tester).data.playerId, 2);
-      expect(
-        find.byKey(StudioCardsTab.frameReasonKey(CardFrame.titles)),
-        findsOneWidget,
-      );
-      expect(find.text('No titles yet'), findsOneWidget);
-      expect(find.text('No records yet'), findsOneWidget);
-      await tapKey(tester, StudioCardsTab.frameKey(CardFrame.titles));
-      expect(find.byType(StudioCardsTab), findsOneWidget);
-      expect(shown(tester).frame, CardFrame.classic);
+      await pumpTab(tester, packs: cardsPack);
+      for (final f in CardLook.values) {
+        expect(find.byKey(StudioCardsTab.lookLockKey(f)), findsNothing);
+      }
+      expect(find.byKey(StudioCardsTab.lockedHintKey), findsNothing);
+      for (final layout in CardLayout.values) {
+        await tapKey(tester, StudioCardsTab.layoutKey(layout));
+        for (final f in CardLook.values) {
+          await tapKey(tester, StudioCardsTab.lookKey(f));
+          expect(shown(tester).look, f);
+          expect(shown(tester).layout, layout);
+          expect(tester.takeException(), isNull, reason: '$layout $f');
+        }
+      }
     });
 
-    testWidgets('gold, into the album, see all, delete', (tester) async {
+    testWidgets('metal, into the album; the gallery, the grid, delete', (
+      tester,
+    ) async {
       final c = await pumpTab(tester, packs: cardsPack);
-      await tapKey(tester, StudioCardsTab.frameKey(CardFrame.gold));
-      expect(shown(tester).frame, CardFrame.gold);
+      await tapKey(tester, StudioCardsTab.lookKey(CardLook.metal));
+      expect(shown(tester).look, CardLook.metal);
       await tapKey(tester, StudioCardsTab.addKey);
       final album = c.read(cardAlbumProvider);
       expect(album, hasLength(1));
-      expect(album.single.frame, CardFrame.gold);
+      expect(album.single.look, CardLook.metal);
       expect(album.single.playerId, 1);
       expect(find.text('1 / 60'), findsOneWidget);
       expect(find.text('IN ALBUM'), findsOneWidget);
       expect(
-        (await readCardAlbum()).single.frame,
-        CardFrame.gold,
+        (await readCardAlbum()).single.look,
+        CardLook.metal,
         reason: 'stored',
       );
 
-      await tapKey(tester, StudioCardsTab.frameKey(CardFrame.foil));
+      await tapKey(tester, StudioCardsTab.lookKey(CardLook.black));
       await tapKey(tester, StudioCardsTab.newCardKey);
       expect(c.read(cardAlbumProvider), hasLength(2));
 
       await tapKey(tester, StudioCardsTab.seeAllKey);
+      // The gallery first, on the newest card.
+      expect(find.byKey(StudioCardsTab.albumGalleryKey), findsOneWidget);
+      expect(find.byKey(StudioCardsTab.galleryIndexKey), findsOneWidget);
+      expect(find.text('2 / 2'), findsOneWidget);
+      await tapKey(tester, StudioCardsTab.albumViewToggleKey);
       expect(find.byKey(StudioCardsTab.albumGridKey), findsOneWidget);
       expect(find.byType(LegendCard), findsNWidgets(2));
       await tapKey(tester, StudioCardsTab.deleteKey(0));
-      expect(c.read(cardAlbumProvider).single.frame, CardFrame.foil);
+      expect(c.read(cardAlbumProvider).single.look, CardLook.black);
+      await tapKey(tester, StudioCardsTab.albumViewToggleKey);
+      expect(find.byKey(StudioCardsTab.albumGalleryKey), findsOneWidget);
       await tapKey(tester, StudioCardsTab.deleteKey(0));
       expect(find.byKey(StudioCardsTab.albumEmptyKey), findsOneWidget);
       await tapKey(tester, StudioCardsTab.albumBackKey);
       expect(find.byKey(StudioCardsTab.cardKey), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+  });
+
+  testWidgets('the album gallery: swiped beside the card it pages, on the '
+      'card it spins', (tester) async {
+    final c = await pumpTab(
+      tester,
+      packs: cardsPack,
+      size: const Size(390, 900),
+      overrides: [
+        cardAlbumProvider.overrideWith(
+          (ref) => [
+            for (final p in [1, 2, 3])
+              SavedCard(
+                careerId: careerId,
+                playerId: p,
+                look: p.isOdd ? CardLook.metal : CardLook.black,
+                ribbon: cards[p]!.ribbons.first,
+                layout: p == 2 ? CardLayout.pass : CardLayout.collector,
+              ),
+          ],
+        ),
+      ],
+    );
+    String? index() =>
+        tester.widget<Text>(find.byKey(StudioCardsTab.galleryIndexKey)).data;
+    await tapKey(tester, StudioCardsTab.seeAllKey);
+    expect(find.byKey(StudioCardsTab.albumGalleryKey), findsOneWidget);
+    expect(index(), '3 / 3');
+    // A swipe at the page's edge, beside the card, pages back.
+    final gallery = tester.getRect(find.byKey(StudioCardsTab.albumGalleryKey));
+    await tester.flingFrom(
+      Offset(gallery.left + 8, gallery.top + 150),
+      const Offset(300, 0),
+      1500,
+    );
+    await tester.pumpAndSettle();
+    expect(index(), '2 / 3');
+    // The middle card is the second, in its own layout; a drag on it spins
+    // it over (the page stays).
+    final card = find.byKey(StudioCardsTab.galleryCardKey(1));
+    final front = tester.widget<LegendCard3D>(card).front as LegendCard;
+    expect(front.layout, CardLayout.pass);
+    final g = await tester.startGesture(tester.getCenter(card));
+    for (var i = 0; i < 10; i++) {
+      await g.moveBy(const Offset(30, 0));
+      await tester.pump();
+    }
+    await g.up();
+    await tester.pumpAndSettle();
+    expect(index(), '2 / 3', reason: 'it did not page');
+    expect(
+      tester.state<LegendCard3DState>(card).showingBack,
+      isTrue,
+      reason: 'turned over',
+    );
+    // Neighbours stand smaller and turned away.
+    expect(find.byKey(StudioCardsTab.galleryCardKey(0)), findsOneWidget);
+    expect(c.read(cardAlbumProvider), hasLength(3));
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('search picks another player; the ribbon can be chosen', (
@@ -386,7 +456,7 @@ void main() {
     expect(shown(tester).kit.pattern, KitPattern.hoops);
   });
 
-  testWidgets('a pack lost: album cards fall back to classic', (
+  testWidgets('a pack lost: album cards fall back to black', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({
@@ -394,7 +464,7 @@ void main() {
         const SavedCard(
           careerId: careerId,
           playerId: 1,
-          frame: CardFrame.gold,
+          look: CardLook.metal,
           ribbon: CardRibbon(CardRibbonKind.recordScorer),
         ),
       ]),
@@ -411,66 +481,85 @@ void main() {
         matching: find.byType(LegendCard),
       ),
     );
-    expect(thumb.frame, CardFrame.classic);
+    expect(thumb.look, CardLook.black);
     expect(thumb.ribbon.kind, CardRibbonKind.recordScorer);
   });
 
-  testWidgets('Share renders the card as a 1080 PNG with the badge', (
-    tester,
-  ) async {
-    final shared = <(Uint8List, String)>[];
-    await pumpTab(
+  for (final (side, stem, type) in [
+    ('front', 'fnm-legend-card', LegendShareCard),
+    ('back', 'fnm-legend-card-back', LegendShareCard),
+    ('both', 'fnm-legend-card-both', LegendBothShareCard),
+  ]) {
+    testWidgets('Share $side renders a 1080 PNG with the badge', (
       tester,
-      packs: const [SupporterPack.kits, SupporterPack.cards],
-      overrides: [
-        shareImageSinkProvider.overrideWithValue(
-          (png, name, origin) async => shared.add((png, name)),
-        ),
-      ],
-    );
-    await tapKey(tester, StudioCardsTab.frameKey(CardFrame.gold));
-    await tester.tap(find.byKey(StudioCardsTab.shareKey));
-    for (
-      var i = 0;
-      i < 60 && find.byKey(ShareKeys.sheet).evaluate().isEmpty;
-      i++
-    ) {
-      await tester.pump(const Duration(milliseconds: 50));
-    }
-    expect(find.byKey(ShareKeys.sheet), findsOneWidget);
-    // The preview is the very card, over the watermark with the tag.
-    final preview = find.byKey(ShareKeys.preview(ShareFormat.square));
-    final tag = find.descendant(
-      of: preview,
-      matching: find.byKey(SupporterTag.keyFor(SupporterPack.cards)),
-    );
-    for (var i = 0; i < 60 && tag.evaluate().isEmpty; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 30)),
+    ) async {
+      final shared = <(Uint8List, String)>[];
+      await pumpTab(
+        tester,
+        packs: const [SupporterPack.kits, SupporterPack.cards],
+        overrides: [
+          shareImageSinkProvider.overrideWithValue(
+            (png, name, origin) async => shared.add((png, name)),
+          ),
+        ],
       );
-      await tester.pump(const Duration(milliseconds: 50));
-    }
-    expect(tag, findsOneWidget);
-    await tester.pump(const Duration(seconds: 1));
-    expect(
-      find.descendant(of: preview, matching: find.byType(LegendCard)),
-      findsOneWidget,
-    );
-    await tester.tap(find.byKey(ShareKeys.action(ShareAction.share)));
-    for (var i = 0; i < 100 && shared.isEmpty; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 30)),
+      await tapKey(tester, StudioCardsTab.lookKey(CardLook.metal));
+      await tester.tap(find.byKey(StudioCardsTab.shareKey));
+      for (
+        var i = 0;
+        i < 60 && find.byKey(ShareKeys.sheet).evaluate().isEmpty;
+        i++
+      ) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(find.byKey(ShareKeys.sheet), findsOneWidget);
+      for (final v in const ['front', 'back', 'both']) {
+        expect(find.byKey(ShareKeys.variant(v)), findsOneWidget);
+      }
+      // The preview is the very image, over the watermark with the tag.
+      final preview = find.byKey(ShareKeys.preview(ShareFormat.square));
+      final tag = find.descendant(
+        of: preview,
+        matching: find.byKey(SupporterTag.keyFor(SupporterPack.cards)),
       );
-      await tester.pump(const Duration(milliseconds: 50));
-    }
-    expect(find.byType(SnackBar), findsNothing);
-    expect(shared, hasLength(1));
-    final png = shared.single.$1;
-    final w = ByteData.sublistView(png, 16, 20).getUint32(0);
-    final h = ByteData.sublistView(png, 20, 24).getUint32(0);
-    expect((w, h), (1080, 1080));
-    expect(shared.single.$2, 'fnm-legend-card-square.png');
-  });
+      for (var i = 0; i < 60 && tag.evaluate().isEmpty; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 30)),
+        );
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(tag, findsOneWidget);
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.byKey(ShareKeys.variant(side)));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(
+        find.descendant(of: preview, matching: find.byType(type)),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: preview, matching: find.byType(LegendCard)),
+        side == 'back' ? findsNothing : findsOneWidget,
+      );
+      expect(
+        find.descendant(of: preview, matching: find.byType(LegendCardBack)),
+        side == 'front' ? findsNothing : findsOneWidget,
+      );
+      await tester.tap(find.byKey(ShareKeys.action(ShareAction.share)));
+      for (var i = 0; i < 100 && shared.isEmpty; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 30)),
+        );
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(find.byType(SnackBar), findsNothing);
+      expect(shared, hasLength(1));
+      final png = shared.single.$1;
+      final w = ByteData.sublistView(png, 16, 20).getUint32(0);
+      final h = ByteData.sublistView(png, 20, 24).getUint32(0);
+      expect((w, h), (1080, 1080));
+      expect(shared.single.$2, '$stem-square.png');
+    });
+  }
 
   for (final size in kTabletSizes) {
     testWidgets('tablet $size: the tab fits', (tester) async {
@@ -484,7 +573,7 @@ void main() {
       expect(find.byType(LegendCard), findsWidgets);
       await tapKey(tester, StudioCardsTab.addKey);
       await tapKey(tester, StudioCardsTab.seeAllKey);
-      expect(find.byKey(StudioCardsTab.albumGridKey), findsOneWidget);
+      expect(find.byKey(StudioCardsTab.albumGalleryKey), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
@@ -504,10 +593,12 @@ void main() {
     await pumpTab(tester, packs: cardsPack, first: 4);
     expect(shown(tester).data.name, longName);
     expect(find.text(longName.toUpperCase()), findsOneWidget);
-    for (final f in CardFrame.values) {
-      if (f == CardFrame.titles || f == CardFrame.records) continue;
-      await tapKey(tester, StudioCardsTab.frameKey(f));
-      expect(tester.takeException(), isNull, reason: f.name);
+    for (final layout in CardLayout.values) {
+      await tapKey(tester, StudioCardsTab.layoutKey(layout));
+      for (final f in CardLook.values) {
+        await tapKey(tester, StudioCardsTab.lookKey(f));
+        expect(tester.takeException(), isNull, reason: '$layout ${f.name}');
+      }
     }
   });
 }

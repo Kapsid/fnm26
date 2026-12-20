@@ -21832,38 +21832,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get studioWaiting => 'بانتظار المتجر…';
 
   @override
-  String get studioThemePreview => 'معاينة مباشرة';
-
-  @override
-  String get studioThemeDefault => 'الافتراضي';
-
-  @override
-  String get studioThemeDefaultBlurb => 'فضة اللعبة';
-
-  @override
-  String get studioThemeYourNation => 'منتخبك';
-
-  @override
-  String get studioThemeNoNation => 'ابدأ مسيرة لترتدي ألوان منتخبك.';
-
-  @override
-  String get studioThemeNations => 'المنتخبات';
-
-  @override
-  String get studioThemeSearch => 'ابحث عن منتخب';
-
-  @override
-  String get studioThemeAll => 'الكل';
-
-  @override
-  String get studioThemeNoResults => 'لا يوجد منتخب مطابق.';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'المستخدم: $name';
-  }
-
-  @override
   String get studioThemeApply => 'تطبيق';
 
   @override
@@ -22040,33 +22008,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get studioCardsRibbon => 'الشريط';
 
   @override
-  String get studioCardsFrame => 'الإطار';
-
-  @override
-  String get studioCardsFrameClassic => 'كلاسيكي';
-
-  @override
-  String get studioCardsFrameTitles => 'الألقاب';
-
-  @override
-  String get studioCardsFrameRecords => 'الأرقام القياسية';
-
-  @override
-  String get studioCardsFrameFoil => 'لامع';
-
-  @override
-  String get studioCardsFrameGold => 'ذهبي';
-
-  @override
-  String get studioCardsFrameSilver => 'فضي';
-
-  @override
-  String get studioCardsNoTitles => 'لا ألقاب بعد';
-
-  @override
-  String get studioCardsNoRecords => 'لا أرقام قياسية بعد';
-
-  @override
   String get studioCardsAlbum => 'الألبوم';
 
   @override
@@ -22104,7 +22045,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'تُفتح الإطارات الباهتة بتذكرة $tier.';
+    return 'يُفتح المظهران بتذكرة $tier.';
   }
 
   @override
@@ -24202,4 +24143,58 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'مجموعة الأساطير';
+
+  @override
+  String get studioCardsLook => 'المظهر';
+
+  @override
+  String get studioCardsLookMetal => 'معدني';
+
+  @override
+  String get studioCardsLookBlack => 'أسود';
+
+  @override
+  String get studioCardsFace => 'الوجه';
+
+  @override
+  String get studioCardsGenerateFace => 'وجه جديد';
+
+  @override
+  String get studioCardsResetFace => 'إعادة';
+
+  @override
+  String get studioCardsFlip => 'اقلب';
+
+  @override
+  String get studioCardsSideFront => 'الأمام';
+
+  @override
+  String get studioCardsSideBack => 'الخلف';
+
+  @override
+  String get studioCardsSideBoth => 'الوجهان';
+
+  @override
+  String get studioCardsAchievements => 'الإنجازات';
+
+  @override
+  String get studioCardsLayout => 'التصميم';
+
+  @override
+  String get studioCardsLayoutCollector => 'المقتني';
+
+  @override
+  String get studioCardsLayoutPass => 'الجواز';
+
+  @override
+  String get studioCardsEdit => 'تعديل';
+
+  @override
+  String get studioCardsViewGallery => 'معرض';
+
+  @override
+  String get studioCardsViewGrid => 'شبكة';
+
+  @override
+  String get studioCardsMoreFaces => 'المزيد';
 }

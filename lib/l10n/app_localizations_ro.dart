@@ -21944,39 +21944,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get studioWaiting => 'Se așteaptă magazinul…';
 
   @override
-  String get studioThemePreview => 'Previzualizare live';
-
-  @override
-  String get studioThemeDefault => 'Implicit';
-
-  @override
-  String get studioThemeDefaultBlurb => 'Argintul jocului';
-
-  @override
-  String get studioThemeYourNation => 'Națiunea ta';
-
-  @override
-  String get studioThemeNoNation =>
-      'Începe o carieră ca să porți culorile națiunii tale.';
-
-  @override
-  String get studioThemeNations => 'Națiuni';
-
-  @override
-  String get studioThemeSearch => 'Caută națiuni';
-
-  @override
-  String get studioThemeAll => 'Toate';
-
-  @override
-  String get studioThemeNoResults => 'Nicio națiune nu se potrivește.';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'În uz: $name';
-  }
-
-  @override
   String get studioThemeApply => 'Aplică';
 
   @override
@@ -22155,33 +22122,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get studioCardsRibbon => 'Panglică';
 
   @override
-  String get studioCardsFrame => 'Ramă';
-
-  @override
-  String get studioCardsFrameClassic => 'Clasică';
-
-  @override
-  String get studioCardsFrameTitles => 'Titluri';
-
-  @override
-  String get studioCardsFrameRecords => 'Recorduri';
-
-  @override
-  String get studioCardsFrameFoil => 'Folie';
-
-  @override
-  String get studioCardsFrameGold => 'Aur';
-
-  @override
-  String get studioCardsFrameSilver => 'Argint';
-
-  @override
-  String get studioCardsNoTitles => 'Încă fără titluri';
-
-  @override
-  String get studioCardsNoRecords => 'Încă fără recorduri';
-
-  @override
   String get studioCardsAlbum => 'Album';
 
   @override
@@ -22222,7 +22162,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'Ramele estompate se deblochează cu biletul $tier.';
+    return 'Ambele aspecte se deblochează cu biletul $tier.';
   }
 
   @override
@@ -24326,4 +24266,58 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'Colecția de legende';
+
+  @override
+  String get studioCardsLook => 'Aspect';
+
+  @override
+  String get studioCardsLookMetal => 'Metal';
+
+  @override
+  String get studioCardsLookBlack => 'Negru';
+
+  @override
+  String get studioCardsFace => 'Chip';
+
+  @override
+  String get studioCardsGenerateFace => 'Generează chip';
+
+  @override
+  String get studioCardsResetFace => 'Resetează';
+
+  @override
+  String get studioCardsFlip => 'Întoarce';
+
+  @override
+  String get studioCardsSideFront => 'Față';
+
+  @override
+  String get studioCardsSideBack => 'Verso';
+
+  @override
+  String get studioCardsSideBoth => 'Ambele';
+
+  @override
+  String get studioCardsAchievements => 'Realizări';
+
+  @override
+  String get studioCardsLayout => 'Machetă';
+
+  @override
+  String get studioCardsLayoutCollector => 'Colecționar';
+
+  @override
+  String get studioCardsLayoutPass => 'Pașaport';
+
+  @override
+  String get studioCardsEdit => 'Editează';
+
+  @override
+  String get studioCardsViewGallery => 'Galerie';
+
+  @override
+  String get studioCardsViewGrid => 'Grilă';
+
+  @override
+  String get studioCardsMoreFaces => 'Mai multe';
 }

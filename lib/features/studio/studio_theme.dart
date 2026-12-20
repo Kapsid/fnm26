@@ -5,81 +5,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/theme/app_theme.dart';
-import 'package:fnm/core/theme/nation_theme.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/nations/nation_select_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// The Studio's colour themes (free for everyone): which one the player
-/// applied, and the [ThemeData] the whole app is drawn with.
+/// What is left of the Studio's colour themes, which are gone (owner,
+/// 2026-12): the app is always drawn in its own silver ([appThemeProvider]),
+/// and a theme an older version stored is cleared once at start
+/// ([clearStoredStudioTheme]).
 ///
-/// A theme is stored with its nation's kit colours, not only the nation's id,
-/// so the app wears it from the first frame, before any database is open.
+/// The nations the Studio's tabs list, and the manager's own, stay here.
 
-/// A nation's theme as applied (and stored).
-@immutable
-class StudioThemeChoice {
-  const StudioThemeChoice({
-    required this.nationId,
-    required this.code,
-    required this.primaryHex,
-    required this.secondaryHex,
-  });
-
-  factory StudioThemeChoice.of(Nation n) => StudioThemeChoice(
-    nationId: n.id,
-    code: n.code,
-    primaryHex: n.primaryColor,
-    secondaryHex: n.secondaryColor,
-  );
-
-  final int nationId;
-
-  /// The nation's flag key (`Nation.code`).
-  final String code;
-  final String primaryHex;
-  final String secondaryHex;
-
-  NationPalette get palette => NationPalette.fromKit(primaryHex, secondaryHex);
-
-  /// `id|code|#primary|#secondary`.
-  String encode() => '$nationId|$code|$primaryHex|$secondaryHex';
-
-  /// [encode] read back; null for anything else.
-  static StudioThemeChoice? decode(String? s) {
-    final parts = s?.split('|');
-    if (parts == null || parts.length != 4) return null;
-    final id = int.tryParse(parts[0]);
-    if (id == null) return null;
-    return StudioThemeChoice(
-      nationId: id,
-      code: parts[1],
-      primaryHex: parts[2],
-      secondaryHex: parts[3],
-    );
-  }
-
-  @override
-  bool operator ==(Object other) =>
-      other is StudioThemeChoice &&
-      other.nationId == nationId &&
-      other.code == code &&
-      other.primaryHex == primaryHex &&
-      other.secondaryHex == secondaryHex;
-
-  @override
-  int get hashCode => Object.hash(nationId, code, primaryHex, secondaryHex);
-}
-
-/// Where the applied theme is kept.
+/// Where an older version kept the applied theme. Only ever cleared now.
 const String kStudioThemePrefKey = 'studio.theme';
-
-/// The theme the player applied, as stored; null for Default. Read
-/// [studioThemeProvider] for the one in force.
-final StateProvider<StudioThemeChoice?> storedStudioThemeProvider =
-    StateProvider<StudioThemeChoice?>((ref) => null);
 
 /// The nation the manager manages: the senior side of the save he played
 /// last (a save that also runs youth sides is still one nation's). Null with
@@ -107,46 +47,22 @@ int? ownNationOf(Iterable<Career> saves) {
 final FutureProvider<List<Nation>> studioThemeNationsProvider =
     FutureProvider<List<Nation>>((ref) => ref.watch(nationsProvider.future));
 
-/// The theme in force: the applied one. Every nation's colour theme is free
-/// for everyone (the themes pack that held them is retired, owner 2026-12),
-/// so no pack is asked.
-final Provider<StudioThemeChoice?> studioThemeProvider =
-    Provider<StudioThemeChoice?>(
-      (ref) => ref.watch(storedStudioThemeProvider),
-    );
-
-/// The theme the whole app is drawn with.
+/// The theme the whole app is drawn with: always the game's own. A nation
+/// theme stored by an older version is ignored.
 final Provider<ThemeData> appThemeProvider = Provider<ThemeData>(
-  (ref) => AppTheme.themed(ref.watch(studioThemeProvider)?.palette),
+  (ref) => AppTheme.themed(null),
 );
 
-/// Reads the stored theme into [storedStudioThemeProvider]. Call once at
-/// app start; safe offline.
-Future<void> loadStudioTheme(WidgetRef ref) async {
+/// Clears a nation theme an older version stored, once at app start, so it
+/// does not linger in the preferences. Safe offline and with unreadable
+/// preferences: the theme is ignored whatever is stored.
+Future<void> clearStoredStudioTheme() async {
   try {
     final prefs = await SharedPreferences.getInstance();
-    final choice = StudioThemeChoice.decode(
-      prefs.getString(kStudioThemePrefKey),
-    );
-    if (choice != null) {
-      ref.read(storedStudioThemeProvider.notifier).state = choice;
-    }
-  } on Object {
-    // Unreadable preferences: the default look.
-  }
-}
-
-/// Applies and stores [choice] (null: Default).
-Future<void> applyStudioTheme(WidgetRef ref, StudioThemeChoice? choice) async {
-  ref.read(storedStudioThemeProvider.notifier).state = choice;
-  try {
-    final prefs = await SharedPreferences.getInstance();
-    if (choice == null) {
+    if (prefs.containsKey(kStudioThemePrefKey)) {
       await prefs.remove(kStudioThemePrefKey);
-    } else {
-      await prefs.setString(kStudioThemePrefKey, choice.encode());
     }
   } on Object {
-    // Not stored: it holds until the app closes.
+    // Unreadable preferences: nothing to clear, the default look regardless.
   }
 }

@@ -25,9 +25,11 @@ products.
 Three earlier packs are no longer sold (`SupporterPack.retired`):
 
 - **Kits** (`com.fnm.fnm.supporter.pack.kits`): the kit designer is now
-  part of the game, free for everyone.
-- **Themes** (`com.fnm.fnm.supporter.pack.themes`): every nation's colour
-  theme is now free for everyone (the Studio's Theme tab, nothing locked).
+  part of the game, free for everyone (Squad's shirt icon, or Settings; it
+  is no longer a Studio tab).
+- **Themes** (`com.fnm.fnm.supporter.pack.themes`): the nation colour
+  themes are gone altogether, with the Studio's Theme tab; the app always
+  wears its own silver look (a theme applied before falls back to it).
 - **Supporter** (`com.fnm.fnm.supporter.pack.supporter`): the badge-only
   thank-you is no longer offered.
 
@@ -88,9 +90,9 @@ any result.
 
 - **Broadcast**: the Broadcast tab: every score bug style and the retro TV
   filter.
-- **Cards**: the Cards tab: legend cards in every frame (the titles and
-  records frames still need the achievement on the card), the album and
-  sharing them.
+- **Cards**: the Cards tab: legend cards in both looks (metal and black),
+  turning in the hand to their back of achievements, with a generated face;
+  the album and sharing them (front, back or both).
 - **Manager**: the Manager tab: six outfits for the manager on his manager
   card (suit, suit and scarf, tracksuit, long coat, padded jacket,
   waistcoat), five card frames (double line, corners, captain's band,
@@ -119,7 +121,7 @@ Localisations (display name max. 30 characters, description max. 45):
 | Broadcast, name | Broadcast pack | Balíček Přenos |
 | Broadcast, description | All score bug styles, retro TV | Všechny styly skóre, retro TV |
 | Cards, name | Cards pack | Balíček Karty |
-| Cards, description | Legend cards, every frame, album | Karty legend, všechny rámečky, album |
+| Cards, description | Legend cards, both looks, album | Karty legend, oba vzhledy, album |
 | Manager, name | Manager pack | Balíček Trenér |
 | Manager, description | Outfits, card frames, your signature | Oblečení, rámečky karty, váš podpis |
 
@@ -154,7 +156,7 @@ Name (max. 55 characters) and description (max. 200):
 
 - Broadcast pack: "Every score bug style and the retro TV filter for the 2D match,
   plus the silver COMMENTATOR badge. Cosmetic only."
-- Cards pack: "Legend cards of your players in every frame, an album and sharing,
+- Cards pack: "Legend cards of your players in metal and black, an album and sharing,
   plus the silver COLLECTOR badge. Cosmetic only."
 - Manager pack: "Your manager's look on his manager card: six outfits, five card
   frames and your own signature, drawn or typed, also on the images you
@@ -179,7 +181,8 @@ With the test switches (`kSupporterPackTestToggles = true`):
 
 1. An install that owns Unlimited. Settings > Studio > Support: three
    tickets (Broadcast, Cards, Manager), each with its list price and an
-   Off switch. The Theme and Kits tabs are open to everyone.
+   Off switch. The Studio has four tabs: Support, Broadcast, Cards and
+   Manager (no Theme or Kits tab).
 2. Switch Cards on: the COLLECTOR badge appears in the hub header, and the
    Cards tab is fully open. Switch Broadcast on too: "Your badge" appears;
    pick one.

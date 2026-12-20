@@ -20728,38 +20728,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get studioWaiting => 'ストアの応答を待っています…';
 
   @override
-  String get studioThemePreview => 'ライブプレビュー';
-
-  @override
-  String get studioThemeDefault => 'デフォルト';
-
-  @override
-  String get studioThemeDefaultBlurb => 'ゲーム本来のシルバー';
-
-  @override
-  String get studioThemeYourNation => 'あなたの代表';
-
-  @override
-  String get studioThemeNoNation => 'キャリアを始めると、代表チームのカラーを使えます。';
-
-  @override
-  String get studioThemeNations => '代表チーム';
-
-  @override
-  String get studioThemeSearch => '代表チームを検索';
-
-  @override
-  String get studioThemeAll => 'すべて';
-
-  @override
-  String get studioThemeNoResults => '該当する代表チームはありません。';
-
-  @override
-  String studioThemeInUse(String name) {
-    return '使用中：$name';
-  }
-
-  @override
   String get studioThemeApply => '適用';
 
   @override
@@ -20934,33 +20902,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get studioCardsRibbon => 'リボン';
 
   @override
-  String get studioCardsFrame => 'フレーム';
-
-  @override
-  String get studioCardsFrameClassic => 'クラシック';
-
-  @override
-  String get studioCardsFrameTitles => 'タイトル';
-
-  @override
-  String get studioCardsFrameRecords => '記録';
-
-  @override
-  String get studioCardsFrameFoil => 'ホイル';
-
-  @override
-  String get studioCardsFrameGold => 'ゴールド';
-
-  @override
-  String get studioCardsFrameSilver => 'シルバー';
-
-  @override
-  String get studioCardsNoTitles => 'タイトルなし';
-
-  @override
-  String get studioCardsNoRecords => '記録なし';
-
-  @override
   String get studioCardsAlbum => 'アルバム';
 
   @override
@@ -20998,7 +20939,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return '薄く表示されたフレームは$tierチケットで解放されます。';
+    return '2つのデザインは$tierチケットで解放されます。';
   }
 
   @override
@@ -23055,4 +22996,58 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'レジェンドコレクション';
+
+  @override
+  String get studioCardsLook => 'デザイン';
+
+  @override
+  String get studioCardsLookMetal => 'メタル';
+
+  @override
+  String get studioCardsLookBlack => 'ブラック';
+
+  @override
+  String get studioCardsFace => '顔';
+
+  @override
+  String get studioCardsGenerateFace => '顔を生成';
+
+  @override
+  String get studioCardsResetFace => 'リセット';
+
+  @override
+  String get studioCardsFlip => '裏返す';
+
+  @override
+  String get studioCardsSideFront => '表';
+
+  @override
+  String get studioCardsSideBack => '裏';
+
+  @override
+  String get studioCardsSideBoth => '両面';
+
+  @override
+  String get studioCardsAchievements => '実績';
+
+  @override
+  String get studioCardsLayout => 'レイアウト';
+
+  @override
+  String get studioCardsLayoutCollector => 'コレクター';
+
+  @override
+  String get studioCardsLayoutPass => 'パス';
+
+  @override
+  String get studioCardsEdit => '編集';
+
+  @override
+  String get studioCardsViewGallery => 'ギャラリー';
+
+  @override
+  String get studioCardsViewGrid => 'グリッド';
+
+  @override
+  String get studioCardsMoreFaces => 'もっと';
 }

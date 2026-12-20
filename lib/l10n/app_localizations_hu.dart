@@ -21446,39 +21446,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get studioWaiting => 'Várakozás az áruházra…';
 
   @override
-  String get studioThemePreview => 'Élő előnézet';
-
-  @override
-  String get studioThemeDefault => 'Alapértelmezett';
-
-  @override
-  String get studioThemeDefaultBlurb => 'A játék saját ezüstje';
-
-  @override
-  String get studioThemeYourNation => 'A nemzeted';
-
-  @override
-  String get studioThemeNoNation =>
-      'Kezdj karriert, hogy nemzeted színeit viseld.';
-
-  @override
-  String get studioThemeNations => 'Nemzetek';
-
-  @override
-  String get studioThemeSearch => 'Nemzetek keresése';
-
-  @override
-  String get studioThemeAll => 'Mind';
-
-  @override
-  String get studioThemeNoResults => 'Nincs ilyen nemzet.';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'Használatban: $name';
-  }
-
-  @override
   String get studioThemeApply => 'Alkalmaz';
 
   @override
@@ -21656,33 +21623,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get studioCardsRibbon => 'Szalag';
 
   @override
-  String get studioCardsFrame => 'Keret';
-
-  @override
-  String get studioCardsFrameClassic => 'Klasszikus';
-
-  @override
-  String get studioCardsFrameTitles => 'Címek';
-
-  @override
-  String get studioCardsFrameRecords => 'Rekordok';
-
-  @override
-  String get studioCardsFrameFoil => 'Fólia';
-
-  @override
-  String get studioCardsFrameGold => 'Arany';
-
-  @override
-  String get studioCardsFrameSilver => 'Ezüst';
-
-  @override
-  String get studioCardsNoTitles => 'Még nincs címe';
-
-  @override
-  String get studioCardsNoRecords => 'Még nincs rekordja';
-
-  @override
   String get studioCardsAlbum => 'Album';
 
   @override
@@ -21723,7 +21663,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'A halvány kereteket a(z) $tier jegy oldja fel.';
+    return 'Mindkét megjelenést a(z) $tier jegy oldja fel.';
   }
 
   @override
@@ -23817,4 +23757,58 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'Legendagyűjtemény';
+
+  @override
+  String get studioCardsLook => 'Megjelenés';
+
+  @override
+  String get studioCardsLookMetal => 'Fém';
+
+  @override
+  String get studioCardsLookBlack => 'Fekete';
+
+  @override
+  String get studioCardsFace => 'Arc';
+
+  @override
+  String get studioCardsGenerateFace => 'Új arc';
+
+  @override
+  String get studioCardsResetFace => 'Visszaállítás';
+
+  @override
+  String get studioCardsFlip => 'Megfordítás';
+
+  @override
+  String get studioCardsSideFront => 'Előlap';
+
+  @override
+  String get studioCardsSideBack => 'Hátlap';
+
+  @override
+  String get studioCardsSideBoth => 'Mindkettő';
+
+  @override
+  String get studioCardsAchievements => 'Eredmények';
+
+  @override
+  String get studioCardsLayout => 'Elrendezés';
+
+  @override
+  String get studioCardsLayoutCollector => 'Gyűjtő';
+
+  @override
+  String get studioCardsLayoutPass => 'Útlevél';
+
+  @override
+  String get studioCardsEdit => 'Szerkesztés';
+
+  @override
+  String get studioCardsViewGallery => 'Galéria';
+
+  @override
+  String get studioCardsViewGrid => 'Rács';
+
+  @override
+  String get studioCardsMoreFaces => 'Több';
 }

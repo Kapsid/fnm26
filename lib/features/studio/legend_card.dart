@@ -6,46 +6,47 @@ import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/domain/services/player/player_traits.dart';
 import 'package:fnm/features/share/share_card_kit.dart';
-import 'package:fnm/features/studio/kits_tab.dart' show paintBigKitPattern;
+import 'package:fnm/features/studio/legend_card_style.dart';
+import 'package:fnm/features/studio/legend_face.dart';
 import 'package:fnm/features/studio/studio_cards.dart';
 import 'package:fnm/features/studio/studio_kits.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/country_flag.dart';
 
-/// A legend card: a paper trading card. A kit-coloured panel with a flat
-/// silhouette (the game draws no faces), the overall, the flag and the
-/// ribbon on it; the name and position under it; caps, goals, titles and
-/// years; his trophies (the best few, with years); the career the card
-/// comes from; the nation, his best trait and the card's number at the
-/// foot.
+export 'package:fnm/features/studio/legend_card_3d.dart';
+export 'package:fnm/features/studio/legend_card_style.dart'
+    show CardLookStyle, kCardHeight, kCardWidth;
+
+/// A legend card, both sides, in one of two layouts ([CardLayout]: A ·
+/// Collector and C · Pass) and one of two looks ([CardLook]: metal and
+/// black), as the design mock draws them. Every size is in the card's own
+/// unit ([cq]), every colour from [CardLookStyle]: a restyle is made in
+/// `legend_card_style.dart`.
 ///
-/// Laid out at [size] whatever it is shown at (scale it with
-/// [LegendCardView]), with fixed fonts and no images but the flag, so the
-/// share capture draws exactly what the tab shows.
+/// The FRONT ([LegendCard]): his generated face in his nation's kit, the
+/// overall, position, flag and ribbon; his name; caps, goals, titles and
+/// years; the nation, his best trait and the card's number.
+///
+/// The BACK ([LegendCardBack]): his name over "Achievements"; his trophies
+/// and awards (the trophy cabinet's own artwork where the game has it), each
+/// with its name and years; his records; the stats and the career the card
+/// comes from.
+///
+/// Both are laid out at [LegendCard.size] whatever they are shown at (scale
+/// them with [LegendCardView]), with fixed fonts, so the share capture draws
+/// exactly what the screen shows. [LegendCard3D] holds the two as one card
+/// that turns in the hand.
 
-/// The card's paper, ink and ribbon.
-const Color kCardPaper = Color(0xFFEFE8D6);
-const Color kCardInk = Color(0xFF1B1A17);
-const Color kCardRibbon = AppColors.medalGold;
+/// The black look's sheet colour (a card whose save is gone wears it).
+const Color kCardBlackBody = Color(0xFF15171A);
 
-/// The silver frame's black: the house's own flat dark, not the paper's ink.
-const Color kCardSilverBody = Color(0xFF15171A);
-
-/// A frame's own colour, around the paper (classic has none).
-Color cardFrameColour(CardFrame f) => switch (f) {
-  CardFrame.classic => kCardPaper,
-  CardFrame.titles => const Color(0xFF1D3FA8),
-  CardFrame.records => kCardInk,
-  CardFrame.foil => AppColors.medalSilver,
-  CardFrame.gold => AppColors.medalGold,
-  CardFrame.silver => AppColors.ySilver,
-};
-
-/// The home kit a card's panel wears: the one the manager designed for the
-/// nation in Studio Kits ([worn]) when there is one, else the nation's own.
+/// The home kit a card's shirt wears: the one the manager designed for the
+/// nation in the kit designer ([worn]) when there is one, else the nation's
+/// own.
 KitDesign cardKit(LegendCardData d, Map<int, KitSet> worn) =>
     worn[d.nation.id]?.home ?? KitSet.defaultsFor(d.nation).home;
 
@@ -71,9 +72,6 @@ String cardTraitName(AppLocalizations l, PlayerTrait t) => switch (t) {
   PlayerTrait.individualistic => l.traitIndividualistic,
 };
 
-/// How many trophies a card lists before it counts the rest ("+3").
-const int kCardTrophiesShown = 3;
-
 /// A card's years: "27–41", one year in full, or a dash before his first
 /// cap.
 String cardYears(int? from, int? to) {
@@ -83,109 +81,525 @@ String cardYears(int? from, int? to) {
   return '${two(from)}–${two(to)}';
 }
 
-class LegendCard extends StatelessWidget {
-  const LegendCard({
-    required this.data,
-    required this.frame,
-    required this.ribbon,
-    required this.number,
-    required this.kit,
+/// A shelf's years as the back prints them: "2032 · 2036" (or, [short],
+/// "'32 · '36"), with more than [max] the last [max] after a "+N".
+String cardShelfYears(List<int> years, {int max = 2, bool short = false}) {
+  String y(int v) => short ? "'${(v % 100).toString().padLeft(2, '0')}" : '$v';
+  final shown = years.length <= max ? years : years.sublist(years.length - max);
+  final text = shown.map(y).join(' · ');
+  return years.length <= max ? text : '+${years.length - max} · $text';
+}
+
+/// The trophy artwork for a title (the trophy cabinet's own), or null for a
+/// cup the game has no picture of and for an award.
+String? cardTrophyAsset(CardTrophy t) {
+  if (!t.isTitle) return null;
+  if (t.isWorldTitle) return Trophies.worldCup;
+  return Trophies.forCompetitionName(t.competition.trim());
+}
+
+/// A trophy as the back draws it: the cabinet's artwork, or the glyph.
+class CardTrophyArt extends StatelessWidget {
+  const CardTrophyArt({
+    required this.trophy,
+    required this.look,
+    required this.width,
+    required this.height,
     super.key,
   });
 
-  /// The size the card is laid out at.
-  static const Size size = Size(252, 352);
+  final CardTrophy trophy;
+  final CardLook look;
+  final double width;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final st = CardLookStyle.of(look);
+    final glyph = CustomPaint(
+      size: Size(width, height),
+      painter: CardGlyphPainter(cardGlyphFor(trophy.award), st.ink, st.muted),
+    );
+    final asset = cardTrophyAsset(trophy);
+    return SizedBox(
+      width: width,
+      height: height,
+      child: asset == null
+          ? glyph
+          : Image.asset(
+              asset,
+              width: width,
+              height: height,
+              fit: BoxFit.contain,
+              errorBuilder: (_, _, _) => glyph,
+            ),
+    );
+  }
+}
+
+/// The flag in a hairline.
+class _Flag extends StatelessWidget {
+  const _Flag(this.code, this.look, {required this.width});
+
+  final String code;
+  final CardLook look;
+  final double width;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: width,
+    height: width * 2 / 3,
+    decoration: BoxDecoration(
+      border: Border.all(color: CardLookStyle.of(look).line),
+    ),
+    child: CountryFlag(code),
+  );
+}
+
+/// Caps, goals, titles and years: a label over a figure each.
+class _Stats extends StatelessWidget {
+  const _Stats(this.data, this.look);
 
   final LegendCardData data;
-
-  /// The frame drawn (already gated: see [cardFrameWorn]).
-  final CardFrame frame;
-  final CardRibbon ribbon;
-
-  /// Its number in the album.
-  final int number;
-  final KitDesign kit;
+  final CardLook look;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final gold = frame == CardFrame.gold;
-    final silver = frame == CardFrame.silver;
-    // Silver is the Studio's own look: flat black, silver rim, silver type.
-    final body = silver ? kCardSilverBody : (gold ? kCardInk : kCardPaper);
-    final ink = silver ? AppColors.ySilver : (gold ? kCardPaper : kCardInk);
-    final rim = frame == CardFrame.classic ? 0.0 : 7.0;
-    final pad = frame == CardFrame.classic ? 12.0 : 7.0;
-    final mono = AppTypography.labelSmall.copyWith(
-      color: ink,
-      height: 1.15,
-      letterSpacing: 0.6,
-    );
-    final footer = [
-      data.nation.name,
-      if (data.trait case final t?) cardTraitName(l, t),
-    ].join(' · ').toUpperCase();
-
+    final st = CardLookStyle.of(look);
     Widget stat(String label, String value) => Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: AlignmentDirectional.centerStart,
-            child: Text(
-              label.toUpperCase(),
-              maxLines: 1,
-              style: mono.copyWith(fontSize: 8),
-            ),
+          Text(
+            label.toUpperCase(),
+            maxLines: 1,
+            overflow: TextOverflow.clip,
+            softWrap: false,
+            style: st.mono(cq(3.1), colour: st.muted, weight: FontWeight.w400),
           ),
-          const SizedBox(height: 2),
+          SizedBox(height: cq(0.6)),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: AlignmentDirectional.centerStart,
             child: Text(
               value,
               maxLines: 1,
-              style: mono.copyWith(
-                fontSize: 15,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0,
-              ),
+              style: st.heavy(cq(6)).copyWith(fontWeight: FontWeight.w800),
             ),
           ),
         ],
       ),
     );
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        stat(l.studioCardsCaps, '${data.caps}'),
+        stat(l.studioCardsGoals, '${data.goals}'),
+        stat(l.studioCardsTitles, '${data.titles}'),
+        stat(l.studioCardsYears, cardYears(data.fromYear, data.toYear)),
+      ],
+    );
+  }
+}
 
-    final card = Container(
-      width: size.width,
-      height: size.height,
-      padding: EdgeInsets.all(rim),
-      decoration: BoxDecoration(
-        color: cardFrameColour(frame),
-        border: Border.all(color: kCardInk),
+/// The ribbon strip, in the look's inverted colours.
+class _Ribbon extends StatelessWidget {
+  const _Ribbon(this.text, this.look);
+
+  final String text;
+  final CardLook look;
+
+  @override
+  Widget build(BuildContext context) {
+    final st = CardLookStyle.of(look);
+    return Container(
+      color: st.ribbon,
+      padding: EdgeInsets.symmetric(horizontal: cq(2.6), vertical: cq(1.4)),
+      child: Text(
+        text.toUpperCase(),
+        maxLines: 1,
+        softWrap: false,
+        style: st
+            .mono(cq(3.2), colour: st.onRibbon)
+            .copyWith(shadows: const []),
       ),
-      child: Container(
-        color: body,
-        padding: EdgeInsets.all(pad),
+    );
+  }
+}
+
+/// The front of a legend card.
+class LegendCard extends StatelessWidget {
+  const LegendCard({
+    required this.data,
+    required this.look,
+    required this.ribbon,
+    required this.number,
+    required this.kit,
+    this.face = 0,
+    this.layout = CardLayout.collector,
+    super.key,
+  });
+
+  /// The size the card is laid out at.
+  static const Size size = Size(kCardWidth, kCardHeight);
+
+  static const Key faceKey = Key('legendCard.face');
+
+  final LegendCardData data;
+
+  /// The look drawn (already gated: see [cardLookWorn]).
+  final CardLook look;
+  final CardRibbon ribbon;
+
+  /// Its number in the album.
+  final int number;
+  final KitDesign kit;
+
+  /// The chosen face's seed; 0 for the player's own ([faceSeedFor]).
+  final int face;
+  final CardLayout layout;
+
+  /// The seed the face is drawn from.
+  int get faceSeed => faceSeedFor(data.playerId, face);
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final st = CardLookStyle.of(look);
+    final footer = [
+      data.nation.name,
+      if (data.trait case final t?) cardTraitName(l, t),
+    ].join(' · ').toUpperCase();
+    final no = l.studioCardsNumber(number.toString().padLeft(2, '0'));
+    final small = st.mono(cq(3.1), colour: st.muted, weight: FontWeight.w400);
+    final portrait = LegendFace(
+      key: faceKey,
+      spec: FaceSpec.of(faceSeed),
+      kit: kit,
+    );
+    final ribbonStrip = _Ribbon(cardRibbonText(l, ribbon), look);
+    Widget name(double size) => ShareFitText(
+      data.name.toUpperCase(),
+      minSize: size * 0.5,
+      textAlign: TextAlign.start,
+      style: st.heavy(size),
+    );
+
+    final Widget body = switch (layout) {
+      CardLayout.collector => Padding(
+        padding: EdgeInsets.all(cq(4.5)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(
-              height: frame == CardFrame.classic ? 176 : 182,
-              child: _Panel(
-                kit: kit,
-                overall: data.overall,
-                flagCode: data.nation.code,
-                ribbon: cardRibbonText(l, ribbon),
-                ribbonColour: silver ? AppColors.ySilver : kCardRibbon,
+            Row(
+              children: [
+                Container(
+                  color: st.chip,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: cq(2.4),
+                    vertical: cq(1.2),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        '${data.overall}',
+                        style: st
+                            .heavy(cq(9), colour: st.onChip)
+                            .copyWith(shadows: const []),
+                      ),
+                      SizedBox(width: cq(1.6)),
+                      Text(
+                        data.position.label,
+                        style: st
+                            .mono(cq(3.2), colour: st.onChip)
+                            .copyWith(shadows: const []),
+                      ),
+                    ],
+                  ),
+                ),
+                const Spacer(),
+                _Flag(data.nation.code, look, width: cq(11)),
+              ],
+            ),
+            SizedBox(height: cq(2.6)),
+            Container(
+              height: (kCardHeight - cq(9)) * 0.58,
+              decoration: BoxDecoration(border: Border.all(color: st.line)),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  portrait,
+                  PositionedDirectional(
+                    start: 0,
+                    bottom: 0,
+                    end: cq(10),
+                    child: Align(
+                      alignment: AlignmentDirectional.bottomStart,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: ribbonStrip,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 9),
+            SizedBox(height: cq(3.2)),
             Container(
-              padding: const EdgeInsets.only(bottom: 5),
+              padding: EdgeInsets.only(bottom: cq(2)),
               decoration: BoxDecoration(
-                border: Border(bottom: BorderSide(color: ink, width: 2)),
+                border: Border(
+                  bottom: BorderSide(color: st.ink, width: cq(0.6)),
+                ),
+              ),
+              child: name(cq(9.4)),
+            ),
+            SizedBox(height: cq(2.2)),
+            _Stats(data, look),
+            const Spacer(),
+            Container(
+              padding: EdgeInsets.only(top: cq(2)),
+              decoration: BoxDecoration(
+                border: Border(top: BorderSide(color: st.line)),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      footer,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: small,
+                    ),
+                  ),
+                  SizedBox(width: cq(2)),
+                  Text(no.toUpperCase(), maxLines: 1, style: small),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+      CardLayout.pass => Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            width: cq(15),
+            padding: EdgeInsets.symmetric(vertical: cq(4)),
+            decoration: BoxDecoration(
+              border: BorderDirectional(end: BorderSide(color: st.line)),
+            ),
+            child: Column(
+              children: [
+                _Flag(data.nation.code, look, width: cq(9)),
+                SizedBox(height: cq(3)),
+                RotatedBox(
+                  quarterTurns: 3,
+                  child: Text(
+                    '${data.overall}',
+                    style: st.heavy(cq(13)).copyWith(letterSpacing: cq(0.26)),
+                  ),
+                ),
+                SizedBox(height: cq(3)),
+                RotatedBox(
+                  quarterTurns: 3,
+                  child: Text(
+                    data.position.label,
+                    style: st.mono(cq(3.3), colour: st.muted),
+                  ),
+                ),
+                const Spacer(),
+                RotatedBox(
+                  quarterTurns: 3,
+                  child: Text(no.toUpperCase(), maxLines: 1, style: small),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      border: Border(bottom: BorderSide(color: st.line)),
+                    ),
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        portrait,
+                        PositionedDirectional(
+                          top: cq(4),
+                          end: 0,
+                          start: cq(10),
+                          child: Align(
+                            alignment: AlignmentDirectional.topEnd,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: ribbonStrip,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.fromLTRB(cq(4), cq(3.4), cq(4), cq(4)),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      name(cq(10)),
+                      SizedBox(height: cq(1.6)),
+                      _Stats(data, look),
+                      SizedBox(height: cq(2.4)),
+                      Text(
+                        footer,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: small,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    };
+    return CardSheet(look: look, child: body);
+  }
+}
+
+/// The back of a legend card: his achievements.
+class LegendCardBack extends StatelessWidget {
+  const LegendCardBack({
+    required this.data,
+    required this.look,
+    required this.number,
+    this.layout = CardLayout.collector,
+    super.key,
+  });
+
+  static const Key trophiesKey = Key('legendCardBack.trophies');
+  static const Key heroKey = Key('legendCardBack.hero');
+  static const Key recordsKey = Key('legendCardBack.records');
+  static const Key careerKey = Key('legendCardBack.career');
+  static const Key moreKey = Key('legendCardBack.more');
+  static Key shelfKey(int i) => Key('legendCardBack.shelf.$i');
+
+  final LegendCardData data;
+  final CardLook look;
+  final int number;
+  final CardLayout layout;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final st = CardLookStyle.of(look);
+    final shelves = cardShelves(data.trophies);
+    final records = cardRecords(data);
+
+    final Widget body;
+    if (shelves.isEmpty) {
+      body = Padding(
+        padding: EdgeInsets.only(top: cq(3.2)),
+        child: Text(
+          l.studioCardsNoTrophies.toUpperCase(),
+          maxLines: 2,
+          style: st.mono(cq(2.8), colour: st.muted),
+        ),
+      );
+    } else if (layout == CardLayout.collector) {
+      body = Padding(
+        padding: EdgeInsets.only(top: cq(3.2)),
+        child: _ShelfGrid(
+          key: trophiesKey,
+          shelves: shelves,
+          look: look,
+          columns: 3,
+          names: true,
+        ),
+      );
+    } else {
+      final hero = shelves.first;
+      body = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            key: heroKey,
+            margin: EdgeInsets.only(top: cq(3)),
+            padding: EdgeInsets.only(bottom: cq(2.4)),
+            decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: st.line)),
+            ),
+            child: Row(
+              children: [
+                CardTrophyArt(
+                  key: shelfKey(0),
+                  trophy: hero.first,
+                  look: look,
+                  width: cq(24),
+                  height: cq(28),
+                ),
+                SizedBox(width: cq(3)),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        cardTrophyText(l, hero.first).toUpperCase(),
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: st.heavy(cq(5.4)),
+                      ),
+                      SizedBox(height: cq(1)),
+                      Text(
+                        cardShelfYears(hero.years, max: 3),
+                        maxLines: 1,
+                        style: st.mono(cq(3.2), colour: st.muted),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (shelves.length > 1)
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.only(top: cq(2.4)),
+                child: _ShelfGrid(
+                  key: trophiesKey,
+                  shelves: shelves.sublist(1),
+                  look: look,
+                  columns: 5,
+                  names: false,
+                  firstIndex: 1,
+                ),
+              ),
+            ),
+        ],
+      );
+    }
+
+    return CardSheet(
+      look: look,
+      child: Padding(
+        padding: EdgeInsets.all(cq(4.5)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              padding: EdgeInsets.only(bottom: cq(1.6)),
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(color: st.ink, width: cq(0.6)),
+                ),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -193,291 +607,202 @@ class LegendCard extends StatelessWidget {
                   Expanded(
                     child: ShareFitText(
                       data.name.toUpperCase(),
-                      minSize: 11,
+                      minSize: cq(3.5),
                       textAlign: TextAlign.start,
-                      style: AppTypography.headlineMedium.copyWith(
-                        fontSize: 21,
-                        height: 1.05,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.3,
-                        color: ink,
-                      ),
+                      style: st.heavy(cq(6.4)),
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  SizedBox(width: cq(2)),
                   Text(
-                    data.position.label,
-                    style: mono.copyWith(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    l.studioCardsAchievements.toUpperCase(),
+                    maxLines: 1,
+                    style: st.mono(cq(3), colour: st.muted),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 7),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                stat(l.studioCardsCaps, '${data.caps}'),
-                const SizedBox(width: 4),
-                stat(l.studioCardsGoals, '${data.goals}'),
-                const SizedBox(width: 4),
-                stat(l.studioCardsTitles, '${data.titles}'),
-                const SizedBox(width: 4),
-                stat(l.studioCardsYears, cardYears(data.fromYear, data.toYear)),
-              ],
-            ),
-            const SizedBox(height: 7),
-            Expanded(
-              child: _Trophies(
-                trophies: data.trophies,
-                ink: ink,
-                style: mono,
-              ),
-            ),
-            if (data.career case final c?) ...[
-              Text(
-                '${l.studioCardsCareer} · ${cardCareerText(c)}'.toUpperCase(),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: mono.copyWith(fontSize: 7.5, letterSpacing: 0.5),
-              ),
-              const SizedBox(height: 3),
-            ],
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    footer,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: mono.copyWith(fontSize: 8),
-                  ),
+            Expanded(child: body),
+            if (records.isNotEmpty)
+              Padding(
+                padding: EdgeInsets.only(top: cq(2.6)),
+                child: Wrap(
+                  key: recordsKey,
+                  spacing: cq(1.4),
+                  runSpacing: cq(1.4),
+                  children: [
+                    for (final r in records)
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: cq(1.6),
+                          vertical: cq(0.9),
+                        ),
+                        decoration: BoxDecoration(
+                          border: Border.all(color: st.line),
+                        ),
+                        child: Text(
+                          cardRibbonText(l, r).toUpperCase(),
+                          maxLines: 1,
+                          style: st.mono(cq(2.6)),
+                        ),
+                      ),
+                  ],
                 ),
-                const SizedBox(width: 6),
-                Text(
-                  l.studioCardsNumber(number.toString().padLeft(2, '0')),
-                  maxLines: 1,
-                  style: mono.copyWith(fontSize: 8),
-                ),
-              ],
+              ),
+            Container(
+              margin: EdgeInsets.only(top: cq(2.4)),
+              padding: EdgeInsets.only(top: cq(2.4)),
+              decoration: BoxDecoration(
+                border: Border(top: BorderSide(color: st.line)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _Stats(data, look),
+                  if (data.career case final c?) ...[
+                    SizedBox(height: cq(2)),
+                    Text(
+                      '${l.studioCardsCareer} · ${cardCareerText(c)}'
+                          .toUpperCase(),
+                      key: careerKey,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: st.mono(
+                        cq(2.8),
+                        colour: st.muted,
+                        weight: FontWeight.w400,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
             ),
           ],
         ),
       ),
     );
-    if (frame != CardFrame.foil) return card;
-    // Foil is the one material with a sheen: a single diagonal band of
-    // light across the card.
-    return Stack(
-      children: [
-        card,
-        const Positioned.fill(
-          child: IgnorePointer(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment(-1, -0.7),
-                  end: Alignment(1, 0.7),
-                  colors: [
-                    Color(0x00FFFFFF),
-                    Color(0x4DFFFFFF),
-                    Color(0x00FFFFFF),
-                  ],
-                  stops: [0.36, 0.46, 0.56],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
   }
 }
 
-/// The card's trophy list: up to [kCardTrophiesShown] rows of a name and a
-/// year over a hairline, the last row counting the rest when there are
-/// more. Nothing at all for a man with none: the paper stays clear.
-class _Trophies extends StatelessWidget {
-  const _Trophies({
-    required this.trophies,
-    required this.ink,
-    required this.style,
+/// Trophies in a grid of [columns]: the art, with [names] the name, and the
+/// years; as many rows as the room holds, the last place counting the rest
+/// ("+3") when they do not all fit.
+class _ShelfGrid extends StatelessWidget {
+  const _ShelfGrid({
+    required this.shelves,
+    required this.look,
+    required this.columns,
+    required this.names,
+    this.firstIndex = 0,
+    super.key,
   });
 
-  final List<CardTrophy> trophies;
-  final Color ink;
-  final TextStyle style;
+  final List<CardShelf> shelves;
+  final CardLook look;
+  final int columns;
+  final bool names;
+
+  /// The [LegendCardBack.shelfKey] of the first.
+  final int firstIndex;
 
   @override
   Widget build(BuildContext context) {
-    if (trophies.isEmpty) return const SizedBox.shrink();
     final l = AppLocalizations.of(context);
-    final row = style.copyWith(fontSize: 7.5, letterSpacing: 0.5);
-    const rowHeight = 11.0;
-    Widget line(String name, String year) => Container(
-      height: rowHeight,
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: ink.withValues(alpha: 0.25), width: 0.5),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              name.toUpperCase(),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: row,
-            ),
-          ),
-          const SizedBox(width: 6),
-          Text(
-            year,
-            maxLines: 1,
-            style: row.copyWith(fontWeight: FontWeight.w700),
-          ),
-        ],
-      ),
-    );
+    final st = CardLookStyle.of(look);
+    final artW = cq(13);
+    final artH = cq(15);
+    final label = st.mono(cq(2.6));
+    final years = st.mono(cq(2.6), colour: st.muted, weight: FontWeight.w400);
+    final nameH = names ? label.fontSize! * label.height! * 2 : 0.0;
+    final cellH =
+        artH + cq(1) + nameH + years.fontSize! * years.height! + cq(0.4);
+    final gap = cq(2.4);
     return LayoutBuilder(
       builder: (context, box) {
-        // As many rows as the paper holds, never more than the card lists.
-        final room = (box.maxHeight / rowHeight).floor().clamp(
-          0,
-          kCardTrophiesShown,
-        );
+        final rows = box.maxHeight.isFinite
+            ? ((box.maxHeight + gap) / (cellH + gap)).floor().clamp(0, 9)
+            : (shelves.length / columns).ceil();
+        final room = rows * columns;
         if (room == 0) return const SizedBox.shrink();
-        final more = trophies.length > room;
-        final shown = trophies.take(more ? room - 1 : room);
+        final more = shelves.length > room;
+        final shown = shelves.take(more ? room - 1 : room).toList();
+        Widget cell(int i) {
+          final s = shown[i];
+          return SizedBox(
+            key: LegendCardBack.shelfKey(firstIndex + i),
+            height: cellH,
+            child: Column(
+              children: [
+                CardTrophyArt(
+                  trophy: s.first,
+                  look: look,
+                  width: artW,
+                  height: artH,
+                ),
+                SizedBox(height: cq(1)),
+                if (names)
+                  SizedBox(
+                    height: nameH,
+                    child: Text(
+                      cardTrophyText(l, s.first).toUpperCase(),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      style: label,
+                    ),
+                  ),
+                Text(
+                  cardShelfYears(s.years, short: !names),
+                  maxLines: 1,
+                  overflow: TextOverflow.clip,
+                  softWrap: false,
+                  style: years,
+                ),
+              ],
+            ),
+          );
+        }
+
+        final cells = <Widget>[
+          for (var i = 0; i < shown.length; i++) cell(i),
+          if (more)
+            SizedBox(
+              key: LegendCardBack.moreKey,
+              height: cellH,
+              child: Center(
+                child: Text(
+                  '+${shelves.length - shown.length}',
+                  style: st.heavy(cq(6)),
+                ),
+              ),
+            ),
+        ];
         return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (final t in shown) line(cardTrophyText(l, t), '${t.year}'),
-            if (more) line('+${trophies.length - shown.length}', ''),
+            for (var r = 0; r < cells.length; r += columns)
+              Padding(
+                padding: EdgeInsets.only(top: r == 0 ? 0 : gap),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (var c = r; c < r + columns; c++)
+                      Expanded(
+                        child: c < cells.length
+                            ? Padding(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: cq(0.8),
+                                ),
+                                child: cells[c],
+                              )
+                            : const SizedBox.shrink(),
+                      ),
+                  ],
+                ),
+              ),
           ],
         );
       },
     );
   }
-}
-
-/// The kit-coloured panel: the kit's base and pattern, the silhouette, the
-/// overall, the flag and the ribbon.
-class _Panel extends StatelessWidget {
-  const _Panel({
-    required this.kit,
-    required this.overall,
-    required this.flagCode,
-    required this.ribbon,
-    required this.ribbonColour,
-  });
-
-  final KitDesign kit;
-  final int overall;
-  final String flagCode;
-  final String ribbon;
-  final Color ribbonColour;
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipRect(
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          CustomPaint(painter: _PanelPainter(kit)),
-          PositionedDirectional(
-            start: 8,
-            top: 8,
-            child: Container(
-              color: kCardInk,
-              padding: const EdgeInsets.fromLTRB(8, 5, 8, 4),
-              child: Text(
-                '$overall',
-                style: AppTypography.headlineMedium.copyWith(
-                  fontSize: 26,
-                  height: 1,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0,
-                  color: kCardPaper,
-                ),
-              ),
-            ),
-          ),
-          PositionedDirectional(
-            end: 8,
-            top: 8,
-            child: Container(
-              width: 36,
-              height: 25,
-              decoration: BoxDecoration(
-                border: Border.all(color: kCardInk),
-              ),
-              child: CountryFlag(flagCode),
-            ),
-          ),
-          PositionedDirectional(
-            start: 0,
-            bottom: 0,
-            end: 24,
-            child: Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: Container(
-                color: ribbonColour,
-                padding: const EdgeInsets.fromLTRB(8, 5, 8, 5),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    ribbon.toUpperCase(),
-                    maxLines: 1,
-                    style: AppTypography.labelSmall.copyWith(
-                      fontSize: 10,
-                      height: 1.1,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.8,
-                      color: kCardInk,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// The kit and, over it, a player's silhouette in flat ink: a head and
-/// shoulders, no face.
-class _PanelPainter extends CustomPainter {
-  _PanelPainter(this.kit);
-
-  final KitDesign kit;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final r = Offset.zero & size;
-    canvas.drawRect(r, Paint()..color = kit.base);
-    paintBigKitPattern(canvas, kit.pattern, kit.detail, r);
-    // The ink, or the paper on a shirt too dark for ink.
-    final dark = kit.base.computeLuminance() < 0.08;
-    final fill = Paint()..color = dark ? kCardPaper : kCardInk;
-    final w = size.width;
-    final h = size.height;
-    canvas.drawCircle(Offset(w / 2, h * 0.36), h * 0.145, fill);
-    final body = Path()
-      ..moveTo(w * 0.19, h)
-      ..quadraticBezierTo(w * 0.22, h * 0.58, w / 2, h * 0.53)
-      ..quadraticBezierTo(w * 0.78, h * 0.58, w * 0.81, h)
-      ..close();
-    canvas.drawPath(body, fill);
-  }
-
-  @override
-  bool shouldRepaint(_PanelPainter old) => old.kit != kit;
 }
 
 /// [card] at [width] (its height in proportion), its fonts unscaled.
@@ -499,13 +824,16 @@ class LegendCardView extends StatelessWidget {
   );
 }
 
-/// The card as it is shared: on the app's flat dark ground, as big as the
-/// format holds, over the brand strip (with the sharer's supporter tag).
+/// One side of the card as it is shared: on the app's flat dark ground, as
+/// big as the format holds, over the brand strip (with the sharer's
+/// supporter tag).
 class LegendShareCard extends StatelessWidget {
   const LegendShareCard({required this.format, required this.card, super.key});
 
   final ShareFormat format;
-  final LegendCard card;
+
+  /// One side: a [LegendCard] or a [LegendCardBack].
+  final Widget card;
 
   @override
   Widget build(BuildContext context) => ShareCanvas(
@@ -531,6 +859,64 @@ class LegendShareCard extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// Both sides as they are shared: the front and the back side by side, each
+/// turned a touch, on the app's flat dark ground, over the brand strip.
+class LegendBothShareCard extends StatelessWidget {
+  const LegendBothShareCard({
+    required this.format,
+    required this.front,
+    required this.back,
+    super.key,
+  });
+
+  static const Key frontKey = Key('legendBothShare.front');
+  static const Key backKey = Key('legendBothShare.back');
+
+  final ShareFormat format;
+  final LegendCard front;
+  final LegendCardBack back;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget side(Key key, Widget card, double turn) => Expanded(
+      child: Transform.rotate(
+        angle: turn,
+        child: FittedBox(
+          key: key,
+          child: SizedBox.fromSize(size: LegendCard.size, child: card),
+        ),
+      ),
+    );
+    return ShareCanvas(
+      format: format,
+      child: ColoredBox(
+        color: AppColors.surface,
+        child: Padding(
+          padding: format.contentInsets,
+          child: Column(
+            children: [
+              Expanded(
+                child: Center(
+                  child: Row(
+                    children: [
+                      side(frontKey, front, -0.035),
+                      const SizedBox(width: 36),
+                      side(backKey, back, 0.035),
+                    ],
+                  ),
+                ),
+              ),
+              SizedBox(height: format.isStory ? 56 : 32),
+              ShareWatermark(format: format),
+              if (!format.isStory) const SizedBox(height: 44),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// How a collection of [count] cards is laid out in [box] with [gap]

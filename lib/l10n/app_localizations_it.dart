@@ -21611,39 +21611,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get studioWaiting => 'In attesa dello store…';
 
   @override
-  String get studioThemePreview => 'Anteprima dal vivo';
-
-  @override
-  String get studioThemeDefault => 'Predefinito';
-
-  @override
-  String get studioThemeDefaultBlurb => 'L\'argento del gioco';
-
-  @override
-  String get studioThemeYourNation => 'La tua nazione';
-
-  @override
-  String get studioThemeNoNation =>
-      'Inizia una carriera per indossare i colori della tua nazione.';
-
-  @override
-  String get studioThemeNations => 'Nazioni';
-
-  @override
-  String get studioThemeSearch => 'Cerca nazioni';
-
-  @override
-  String get studioThemeAll => 'Tutte';
-
-  @override
-  String get studioThemeNoResults => 'Nessuna nazione corrisponde.';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'In uso: $name';
-  }
-
-  @override
   String get studioThemeApply => 'Applica';
 
   @override
@@ -21821,33 +21788,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get studioCardsRibbon => 'Nastro';
 
   @override
-  String get studioCardsFrame => 'Cornice';
-
-  @override
-  String get studioCardsFrameClassic => 'Classica';
-
-  @override
-  String get studioCardsFrameTitles => 'Titoli';
-
-  @override
-  String get studioCardsFrameRecords => 'Record';
-
-  @override
-  String get studioCardsFrameFoil => 'Olografica';
-
-  @override
-  String get studioCardsFrameGold => 'Oro';
-
-  @override
-  String get studioCardsFrameSilver => 'Argento';
-
-  @override
-  String get studioCardsNoTitles => 'Ancora nessun titolo';
-
-  @override
-  String get studioCardsNoRecords => 'Ancora nessun record';
-
-  @override
   String get studioCardsAlbum => 'Album';
 
   @override
@@ -21888,7 +21828,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'Le cornici sbiadite si sbloccano con il biglietto $tier.';
+    return 'Entrambi gli stili si sbloccano con il biglietto $tier.';
   }
 
   @override
@@ -23992,4 +23932,58 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'Collezione di leggende';
+
+  @override
+  String get studioCardsLook => 'Stile';
+
+  @override
+  String get studioCardsLookMetal => 'Metallo';
+
+  @override
+  String get studioCardsLookBlack => 'Nero';
+
+  @override
+  String get studioCardsFace => 'Volto';
+
+  @override
+  String get studioCardsGenerateFace => 'Genera volto';
+
+  @override
+  String get studioCardsResetFace => 'Ripristina';
+
+  @override
+  String get studioCardsFlip => 'Gira';
+
+  @override
+  String get studioCardsSideFront => 'Fronte';
+
+  @override
+  String get studioCardsSideBack => 'Retro';
+
+  @override
+  String get studioCardsSideBoth => 'Entrambi';
+
+  @override
+  String get studioCardsAchievements => 'Successi';
+
+  @override
+  String get studioCardsLayout => 'Layout';
+
+  @override
+  String get studioCardsLayoutCollector => 'Collezionista';
+
+  @override
+  String get studioCardsLayoutPass => 'Passaporto';
+
+  @override
+  String get studioCardsEdit => 'Modifica';
+
+  @override
+  String get studioCardsViewGallery => 'Galleria';
+
+  @override
+  String get studioCardsViewGrid => 'Griglia';
+
+  @override
+  String get studioCardsMoreFaces => 'Altri';
 }

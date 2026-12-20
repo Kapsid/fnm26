@@ -20788,38 +20788,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get studioWaiting => '스토어 응답을 기다리는 중…';
 
   @override
-  String get studioThemePreview => '실시간 미리보기';
-
-  @override
-  String get studioThemeDefault => '기본';
-
-  @override
-  String get studioThemeDefaultBlurb => '게임 고유의 실버';
-
-  @override
-  String get studioThemeYourNation => '내 대표팀';
-
-  @override
-  String get studioThemeNoNation => '커리어를 시작하면 대표팀 색상을 쓸 수 있습니다.';
-
-  @override
-  String get studioThemeNations => '대표팀';
-
-  @override
-  String get studioThemeSearch => '대표팀 검색';
-
-  @override
-  String get studioThemeAll => '전체';
-
-  @override
-  String get studioThemeNoResults => '일치하는 대표팀이 없습니다.';
-
-  @override
-  String studioThemeInUse(String name) {
-    return '사용 중: $name';
-  }
-
-  @override
   String get studioThemeApply => '적용';
 
   @override
@@ -20994,33 +20962,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get studioCardsRibbon => '리본';
 
   @override
-  String get studioCardsFrame => '프레임';
-
-  @override
-  String get studioCardsFrameClassic => '클래식';
-
-  @override
-  String get studioCardsFrameTitles => '타이틀';
-
-  @override
-  String get studioCardsFrameRecords => '기록';
-
-  @override
-  String get studioCardsFrameFoil => '호일';
-
-  @override
-  String get studioCardsFrameGold => '골드';
-
-  @override
-  String get studioCardsFrameSilver => '실버';
-
-  @override
-  String get studioCardsNoTitles => '아직 타이틀 없음';
-
-  @override
-  String get studioCardsNoRecords => '아직 기록 없음';
-
-  @override
   String get studioCardsAlbum => '앨범';
 
   @override
@@ -21058,7 +20999,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return '흐린 프레임은 $tier 티켓으로 열립니다.';
+    return '두 스타일 모두 $tier 티켓으로 열립니다.';
   }
 
   @override
@@ -23122,4 +23063,58 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => '레전드 컬렉션';
+
+  @override
+  String get studioCardsLook => '스타일';
+
+  @override
+  String get studioCardsLookMetal => '메탈';
+
+  @override
+  String get studioCardsLookBlack => '블랙';
+
+  @override
+  String get studioCardsFace => '얼굴';
+
+  @override
+  String get studioCardsGenerateFace => '얼굴 생성';
+
+  @override
+  String get studioCardsResetFace => '초기화';
+
+  @override
+  String get studioCardsFlip => '뒤집기';
+
+  @override
+  String get studioCardsSideFront => '앞면';
+
+  @override
+  String get studioCardsSideBack => '뒷면';
+
+  @override
+  String get studioCardsSideBoth => '양면';
+
+  @override
+  String get studioCardsAchievements => '업적';
+
+  @override
+  String get studioCardsLayout => '레이아웃';
+
+  @override
+  String get studioCardsLayoutCollector => '컬렉터';
+
+  @override
+  String get studioCardsLayoutPass => '패스';
+
+  @override
+  String get studioCardsEdit => '편집';
+
+  @override
+  String get studioCardsViewGallery => '갤러리';
+
+  @override
+  String get studioCardsViewGrid => '그리드';
+
+  @override
+  String get studioCardsMoreFaces => '더 보기';
 }

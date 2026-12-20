@@ -21505,39 +21505,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get studioWaiting => 'Venter på butikken…';
 
   @override
-  String get studioThemePreview => 'Live-forhåndsvisning';
-
-  @override
-  String get studioThemeDefault => 'Standard';
-
-  @override
-  String get studioThemeDefaultBlurb => 'Spillets eget sølv';
-
-  @override
-  String get studioThemeYourNation => 'Din nation';
-
-  @override
-  String get studioThemeNoNation =>
-      'Start en karriere for at bære din nations farver.';
-
-  @override
-  String get studioThemeNations => 'Nationer';
-
-  @override
-  String get studioThemeSearch => 'Søg efter nationer';
-
-  @override
-  String get studioThemeAll => 'Alle';
-
-  @override
-  String get studioThemeNoResults => 'Ingen nation passer.';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'I brug: $name';
-  }
-
-  @override
   String get studioThemeApply => 'Anvend';
 
   @override
@@ -21715,33 +21682,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get studioCardsRibbon => 'Bånd';
 
   @override
-  String get studioCardsFrame => 'Ramme';
-
-  @override
-  String get studioCardsFrameClassic => 'Klassisk';
-
-  @override
-  String get studioCardsFrameTitles => 'Titler';
-
-  @override
-  String get studioCardsFrameRecords => 'Rekorder';
-
-  @override
-  String get studioCardsFrameFoil => 'Folie';
-
-  @override
-  String get studioCardsFrameGold => 'Guld';
-
-  @override
-  String get studioCardsFrameSilver => 'Sølv';
-
-  @override
-  String get studioCardsNoTitles => 'Ingen titler endnu';
-
-  @override
-  String get studioCardsNoRecords => 'Ingen rekorder endnu';
-
-  @override
   String get studioCardsAlbum => 'Album';
 
   @override
@@ -21782,7 +21722,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'Falmede rammer låses op med $tier-billetten.';
+    return 'Begge udseender låses op med $tier-billetten.';
   }
 
   @override
@@ -23881,4 +23821,58 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'Legendesamling';
+
+  @override
+  String get studioCardsLook => 'Udseende';
+
+  @override
+  String get studioCardsLookMetal => 'Metal';
+
+  @override
+  String get studioCardsLookBlack => 'Sort';
+
+  @override
+  String get studioCardsFace => 'Ansigt';
+
+  @override
+  String get studioCardsGenerateFace => 'Nyt ansigt';
+
+  @override
+  String get studioCardsResetFace => 'Nulstil';
+
+  @override
+  String get studioCardsFlip => 'Vend';
+
+  @override
+  String get studioCardsSideFront => 'Forside';
+
+  @override
+  String get studioCardsSideBack => 'Bagside';
+
+  @override
+  String get studioCardsSideBoth => 'Begge';
+
+  @override
+  String get studioCardsAchievements => 'Bedrifter';
+
+  @override
+  String get studioCardsLayout => 'Layout';
+
+  @override
+  String get studioCardsLayoutCollector => 'Samler';
+
+  @override
+  String get studioCardsLayoutPass => 'Pas';
+
+  @override
+  String get studioCardsEdit => 'Rediger';
+
+  @override
+  String get studioCardsViewGallery => 'Galleri';
+
+  @override
+  String get studioCardsViewGrid => 'Gitter';
+
+  @override
+  String get studioCardsMoreFaces => 'Flere';
 }

@@ -21841,39 +21841,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get studioWaiting => 'Очікування магазину…';
 
   @override
-  String get studioThemePreview => 'Попередній перегляд';
-
-  @override
-  String get studioThemeDefault => 'Типово';
-
-  @override
-  String get studioThemeDefaultBlurb => 'Фірмове срібло гри';
-
-  @override
-  String get studioThemeYourNation => 'Ваша збірна';
-
-  @override
-  String get studioThemeNoNation =>
-      'Почніть кар\'єру, щоб носити кольори своєї збірної.';
-
-  @override
-  String get studioThemeNations => 'Збірні';
-
-  @override
-  String get studioThemeSearch => 'Пошук збірних';
-
-  @override
-  String get studioThemeAll => 'Усі';
-
-  @override
-  String get studioThemeNoResults => 'Жодна збірна не підходить.';
-
-  @override
-  String studioThemeInUse(String name) {
-    return 'Зараз: $name';
-  }
-
-  @override
   String get studioThemeApply => 'Застосувати';
 
   @override
@@ -22051,33 +22018,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get studioCardsRibbon => 'Стрічка';
 
   @override
-  String get studioCardsFrame => 'Рамка';
-
-  @override
-  String get studioCardsFrameClassic => 'Класика';
-
-  @override
-  String get studioCardsFrameTitles => 'Титули';
-
-  @override
-  String get studioCardsFrameRecords => 'Рекорди';
-
-  @override
-  String get studioCardsFrameFoil => 'Фольга';
-
-  @override
-  String get studioCardsFrameGold => 'Золото';
-
-  @override
-  String get studioCardsFrameSilver => 'Срібло';
-
-  @override
-  String get studioCardsNoTitles => 'Поки без титулів';
-
-  @override
-  String get studioCardsNoRecords => 'Поки без рекордів';
-
-  @override
   String get studioCardsAlbum => 'Альбом';
 
   @override
@@ -22118,7 +22058,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String studioCardsLockedHint(String tier) {
-    return 'Бліді рамки відкриває квиток $tier.';
+    return 'Обидва вигляди відкриває квиток $tier.';
   }
 
   @override
@@ -24220,4 +24160,58 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get studioCardsCollectionTitle => 'Колекція легенд';
+
+  @override
+  String get studioCardsLook => 'Вигляд';
+
+  @override
+  String get studioCardsLookMetal => 'Метал';
+
+  @override
+  String get studioCardsLookBlack => 'Чорний';
+
+  @override
+  String get studioCardsFace => 'Обличчя';
+
+  @override
+  String get studioCardsGenerateFace => 'Створити обличчя';
+
+  @override
+  String get studioCardsResetFace => 'Скинути';
+
+  @override
+  String get studioCardsFlip => 'Перевернути';
+
+  @override
+  String get studioCardsSideFront => 'Лицьовий';
+
+  @override
+  String get studioCardsSideBack => 'Зворот';
+
+  @override
+  String get studioCardsSideBoth => 'Обидва';
+
+  @override
+  String get studioCardsAchievements => 'Досягнення';
+
+  @override
+  String get studioCardsLayout => 'Макет';
+
+  @override
+  String get studioCardsLayoutCollector => 'Колекціонер';
+
+  @override
+  String get studioCardsLayoutPass => 'Паспорт';
+
+  @override
+  String get studioCardsEdit => 'Змінити';
+
+  @override
+  String get studioCardsViewGallery => 'Галерея';
+
+  @override
+  String get studioCardsViewGrid => 'Сітка';
+
+  @override
+  String get studioCardsMoreFaces => 'Ще';
 }

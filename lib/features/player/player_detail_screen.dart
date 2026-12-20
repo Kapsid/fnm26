@@ -260,8 +260,11 @@ class PlayerDetailScreen extends ConsumerWidget {
   static const Key tabStatsKey = Key('player.tab.stats');
   static const Key tabCareerKey = Key('player.tab.career');
 
-  /// Opens the legend card editor for him.
+  /// Opens the legend card editor for him (the row on the Career tab).
   static const Key makeCardKey = Key('player.makeCard');
+
+  /// Opens the legend card editor for him (the header's action).
+  static const Key makeCardActionKey = Key('player.makeCardAction');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -283,6 +286,7 @@ class PlayerDetailScreen extends ConsumerWidget {
           style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
         ),
         centerTitle: true,
+        actions: [_MakeCardAction(careerId: careerId, playerId: playerId)],
       ),
       body: PlayerView(careerId: careerId, playerId: playerId),
     );
@@ -625,6 +629,39 @@ _playerSections(
         ),
     ],
   );
+}
+
+/// The way into his legend card from the page's header: a card icon, shown
+/// once the page knows he can have one (a man of a save with a nation).
+class _MakeCardAction extends ConsumerWidget {
+  const _MakeCardAction({required this.careerId, required this.playerId});
+
+  final int careerId;
+  final int playerId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final view = ref
+        .watch(
+          _playerDetailProvider((careerId: careerId, playerId: playerId)),
+        )
+        .valueOrNull;
+    if (view?.player == null || view?.careerNationId == null) {
+      return const SizedBox.shrink();
+    }
+    return IconButton(
+      key: PlayerDetailScreen.makeCardActionKey,
+      tooltip: AppLocalizations.of(context).studioCardsMake,
+      icon: const Icon(Icons.style_outlined, color: AppColors.ySilver),
+      onPressed: () => unawaited(
+        LegendCardEditorScreen.open(
+          context,
+          careerId: careerId,
+          playerId: playerId,
+        ),
+      ),
+    );
+  }
 }
 
 /// The way into his legend card: a flat row with a silver hairline, the
