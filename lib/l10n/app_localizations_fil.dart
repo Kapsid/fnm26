@@ -23898,4 +23898,25 @@ class AppLocalizationsFil extends AppLocalizations {
   String venueSiberiaTravel(int km) {
     return 'Biyahe ng koponan $km km';
   }
+
+  @override
+  String get studioCardsMake => 'Gumawa ng legend card';
+
+  @override
+  String get studioCardsEditorTitle => 'Legend card';
+
+  @override
+  String get studioCardsCareer => 'Karera';
+
+  @override
+  String get studioCardsTrophies => 'Mga tropeo';
+
+  @override
+  String get studioCardsNoTrophies => 'Wala pang tropeo';
+
+  @override
+  String get studioCardsShareAlbum => 'Ibahagi ang album';
+
+  @override
+  String get studioCardsCollectionTitle => 'Koleksiyon ng mga alamat';
 }

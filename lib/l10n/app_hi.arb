@@ -6024,5 +6024,12 @@
   "campaignVerdictSiberiaLost": "इस बार दूरियाँ जीत गईं। रास्ता उनके लिए बाक़ी है जो तुम्हारे बाद आएँगे।",
   "msgSiberiaTripTitle": "मैच से पहले {hours} घंटे हवा में",
   "msgSiberiaTripBody": "टीम {opponent} से भिड़ने के लिए {km} किमी उड़ान भरती है। थकी टाँगों की उम्मीद रखो: इतनी लंबी यात्रा खिलाड़ियों की ताज़गी छीन लेती है, और फ़ेडरेशन हर किलोमीटर का भुगतान करता है।",
-  "venueSiberiaTravel": "टीम की यात्रा {km} किमी"
+  "venueSiberiaTravel": "टीम की यात्रा {km} किमी",
+  "studioCardsMake": "लेजेंड कार्ड बनाएँ",
+  "studioCardsEditorTitle": "लेजेंड कार्ड",
+  "studioCardsCareer": "करियर",
+  "studioCardsTrophies": "ट्रॉफ़ियाँ",
+  "studioCardsNoTrophies": "अभी कोई ट्रॉफ़ी नहीं",
+  "studioCardsShareAlbum": "एल्बम शेयर करें",
+  "studioCardsCollectionTitle": "लेजेंड्स संग्रह"
 }

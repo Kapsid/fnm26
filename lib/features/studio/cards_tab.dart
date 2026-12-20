@@ -15,6 +15,7 @@ import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/features/share/share_sheet.dart';
 import 'package:fnm/features/studio/cards_providers.dart';
 import 'package:fnm/features/studio/legend_card.dart';
+import 'package:fnm/features/studio/legend_card_editor.dart';
 import 'package:fnm/features/studio/studio_cards.dart';
 import 'package:fnm/features/studio/studio_kits.dart';
 import 'package:fnm/features/studio/supporter_tag.dart';
@@ -54,6 +55,8 @@ class StudioCardsTab extends ConsumerStatefulWidget {
   static const Key albumEmptyKey = Key('studio.cards.albumEmpty');
   static const Key newCardKey = Key('studio.cards.newCard');
   static const Key lockedHintKey = Key('studio.cards.lockedHint');
+  static const Key shareAlbumKey = Key('studio.cards.shareAlbum');
+  static Key careerKey(int i) => Key('studio.cards.career.$i');
   static Key frameKey(CardFrame f) => Key('studio.cards.frame.${f.name}');
   static Key frameLockKey(CardFrame f) =>
       Key('studio.cards.frameLock.${f.name}');
@@ -90,13 +93,34 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
     FocusScope.of(context).unfocus();
   });
 
-  void _load(SavedCard c) => setState(() {
-    _playerId = c.playerId;
-    _frame = c.frame;
-    _ribbon = c.ribbon;
-    _album = false;
-    _full = false;
-  });
+  void _load(SavedCard c) {
+    // A card from another save opens in its own editor: this page draws
+    // the save played last.
+    final pool = ref.read(studioCardPoolProvider).valueOrNull;
+    if (pool != null && c.careerId != pool.careerId) {
+      unawaited(
+        LegendCardEditorScreen.open(
+          context,
+          careerId: c.careerId,
+          playerId: c.playerId,
+          frame: c.frame,
+          ribbon: c.ribbon,
+          onOpenSupport: () {
+            Navigator.of(context, rootNavigator: true).pop();
+            widget.onOpenSupport();
+          },
+        ),
+      );
+      return;
+    }
+    setState(() {
+      _playerId = c.playerId;
+      _frame = c.frame;
+      _ribbon = c.ribbon;
+      _album = false;
+      _full = false;
+    });
+  }
 
   Future<void> _add(SavedCard card) async {
     final r = await addToCardAlbum(ref.read(cardAlbumProvider.notifier), card);
@@ -118,7 +142,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
     }
     final p = pool.valueOrNull;
     if (p == null || p.players.isEmpty) {
-      return _Note(
+      return CardNote(
         key: StudioCardsTab.noNationKey,
         text: l.studioCardsNoNation,
       );
@@ -241,7 +265,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
                   runSpacing: 6,
                   children: [
                     for (var i = 0; i < data.ribbons.length; i++)
-                      _Chip(
+                      CardChip(
                         key: StudioCardsTab.ribbonKey(i),
                         label: cardRibbonText(l, data.ribbons[i]),
                         selected: data.ribbons[i] == ribbon,
@@ -253,7 +277,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
                 ),
               ],
               _heading(l.studioCardsFrame),
-              _FrameRow(
+              CardFrameRow(
                 frames: [
                   for (final f in CardFrame.values)
                     (
@@ -289,7 +313,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
                     ),
                     if (album.isNotEmpty) ...[
                       const SizedBox(width: 12),
-                      _TextLink(
+                      CardTextLink(
                         key: StudioCardsTab.seeAllKey,
                         label: l.studioCardsSeeAll,
                         onTap: () => setState(() => _album = true),
@@ -348,7 +372,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
             ],
           ),
         ),
-        _ActionBar(
+        CardActionBar(
           shareLabel: l.studioCardsShare,
           addLabel: at >= 0 ? l.studioCardsInAlbum : l.studioCardsAddToAlbum,
           onShare: card == null
@@ -413,12 +437,32 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
                 l.studioCardsAlbumCount(album.length, kCardAlbumCap),
                 style: _label,
               ),
+              if (album.isNotEmpty) ...[
+                const SizedBox(width: 12),
+                Builder(
+                  builder: (button) => CardTextLink(
+                    key: StudioCardsTab.shareAlbumKey,
+                    label: l.studioCardsShareAlbum,
+                    onTap: () {
+                      if (!ref.read(supporterPerksProvider).legendCards) {
+                        return widget.onOpenSupport();
+                      }
+                      unawaited(
+                        shareLegendAlbum(
+                          context,
+                          origin: shareOriginOf(button),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
             ],
           ),
         ),
         Expanded(
           child: album.isEmpty
-              ? _Note(
+              ? CardNote(
                   key: StudioCardsTab.albumEmptyKey,
                   text: l.studioCardsAlbumEmpty,
                 )
@@ -522,7 +566,7 @@ class SavedCardView extends ConsumerWidget {
   }
 }
 
-class _AlbumCell extends StatelessWidget {
+class _AlbumCell extends ConsumerWidget {
   const _AlbumCell({
     required this.index,
     required this.card,
@@ -538,7 +582,17 @@ class _AlbumCell extends StatelessWidget {
   final VoidCallback onDelete;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Which save the card comes from, under it: the album holds every save.
+    final career = ref
+        .watch(
+          legendCardDataProvider((
+            careerId: card.careerId,
+            playerId: card.playerId,
+          )),
+        )
+        .valueOrNull
+        ?.career;
     return LayoutBuilder(
       builder: (context, box) => Column(
         children: [
@@ -554,15 +608,33 @@ class _AlbumCell extends StatelessWidget {
           const Spacer(),
           SizedBox(
             height: AppSpacing.minHitArea,
-            child: IconButton(
-              key: StudioCardsTab.deleteKey(index),
-              tooltip: deleteTooltip,
-              onPressed: onDelete,
-              icon: const Icon(
-                Icons.delete_outline,
-                size: 20,
-                color: AppColors.outline,
-              ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    career == null ? '' : cardCareerText(career).toUpperCase(),
+                    key: StudioCardsTab.careerKey(index),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.labelSmall.copyWith(
+                      fontSize: 9,
+                      height: 1.2,
+                      letterSpacing: 0.5,
+                      color: AppColors.outline,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  key: StudioCardsTab.deleteKey(index),
+                  tooltip: deleteTooltip,
+                  onPressed: onDelete,
+                  icon: const Icon(
+                    Icons.delete_outline,
+                    size: 20,
+                    color: AppColors.outline,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -630,18 +702,19 @@ class _AlbumStrip extends StatelessWidget {
   }
 }
 
-typedef _FrameChoice = ({CardFrame frame, CardFrameState state});
+typedef CardFrameChoice = ({CardFrame frame, CardFrameState state});
 
 /// The five frames, each a small swatch of itself, its name, and under it
 /// the ticket it needs (faded) or why it cannot be used.
-class _FrameRow extends StatelessWidget {
-  const _FrameRow({
+class CardFrameRow extends StatelessWidget {
+  const CardFrameRow({
     required this.frames,
     required this.selected,
     required this.onTap,
+    super.key,
   });
 
-  final List<_FrameChoice> frames;
+  final List<CardFrameChoice> frames;
   final CardFrame selected;
   final void Function(CardFrame frame, CardFrameState state) onTap;
 
@@ -883,8 +956,8 @@ class _ResultRow extends StatelessWidget {
   }
 }
 
-class _Chip extends StatelessWidget {
-  const _Chip({
+class CardChip extends StatelessWidget {
+  const CardChip({
     required this.label,
     required this.selected,
     required this.onTap,
@@ -929,8 +1002,8 @@ class _Chip extends StatelessWidget {
   );
 }
 
-class _TextLink extends StatelessWidget {
-  const _TextLink({required this.label, required this.onTap, super.key});
+class CardTextLink extends StatelessWidget {
+  const CardTextLink({required this.label, required this.onTap, super.key});
 
   final String label;
   final VoidCallback onTap;
@@ -955,8 +1028,8 @@ class _TextLink extends StatelessWidget {
 }
 
 /// No save, or no players yet: a flat panel saying so.
-class _Note extends StatelessWidget {
-  const _Note({required this.text, super.key});
+class CardNote extends StatelessWidget {
+  const CardNote({required this.text, super.key});
 
   final String text;
 
@@ -982,12 +1055,13 @@ class _Note extends StatelessWidget {
 }
 
 /// Share and Add to album, pinned under the page.
-class _ActionBar extends StatelessWidget {
-  const _ActionBar({
+class CardActionBar extends StatelessWidget {
+  const CardActionBar({
     required this.shareLabel,
     required this.addLabel,
     required this.onShare,
     required this.onAdd,
+    super.key,
   });
 
   final String shareLabel;

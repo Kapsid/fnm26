@@ -6024,5 +6024,12 @@
   "campaignVerdictSiberiaLost": "Kali ini jarak yang menang. Jalannya masih ada untuk siapa pun yang datang sesudahmu.",
   "msgSiberiaTripTitle": "{hours} jam di udara sebelum pertandingan",
   "msgSiberiaTripBody": "Tim terbang {km} km untuk menghadapi {opponent}. Bersiaplah untuk kaki yang berat: perjalanan sejauh ini menguras kesegaran pemain, dan federasi membayar setiap kilometernya.",
-  "venueSiberiaTravel": "Perjalanan tim {km} km"
+  "venueSiberiaTravel": "Perjalanan tim {km} km",
+  "studioCardsMake": "Buat kartu legenda",
+  "studioCardsEditorTitle": "Kartu legenda",
+  "studioCardsCareer": "Karier",
+  "studioCardsTrophies": "Trofi",
+  "studioCardsNoTrophies": "Belum ada trofi",
+  "studioCardsShareAlbum": "Bagikan album",
+  "studioCardsCollectionTitle": "Koleksi legenda"
 }

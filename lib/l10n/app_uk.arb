@@ -6024,5 +6024,12 @@
   "campaignVerdictSiberiaLost": "Цього разу перемогли відстані. Дорога лишається для тих, хто прийде після тебе.",
   "msgSiberiaTripTitle": "{hours} год у повітрі перед матчем",
   "msgSiberiaTripBody": "Команда летить {km} км на матч із суперником {opponent}. Чекай важких ніг: така довга подорож забирає в гравців свіжість, а федерація платить за кожен кілометр.",
-  "venueSiberiaTravel": "Шлях команди {km} км"
+  "venueSiberiaTravel": "Шлях команди {km} км",
+  "studioCardsMake": "Створити картку легенди",
+  "studioCardsEditorTitle": "Картка легенди",
+  "studioCardsCareer": "Кар'єра",
+  "studioCardsTrophies": "Трофеї",
+  "studioCardsNoTrophies": "Поки без трофеїв",
+  "studioCardsShareAlbum": "Поділитися альбомом",
+  "studioCardsCollectionTitle": "Колекція легенд"
 }

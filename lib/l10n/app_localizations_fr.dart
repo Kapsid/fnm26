@@ -24059,4 +24059,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String venueSiberiaTravel(int km) {
     return 'Trajet de l\'équipe $km km';
   }
+
+  @override
+  String get studioCardsMake => 'Créer une carte de légende';
+
+  @override
+  String get studioCardsEditorTitle => 'Carte de légende';
+
+  @override
+  String get studioCardsCareer => 'Carrière';
+
+  @override
+  String get studioCardsTrophies => 'Trophées';
+
+  @override
+  String get studioCardsNoTrophies => 'Aucun trophée pour l’instant';
+
+  @override
+  String get studioCardsShareAlbum => 'Partager l’album';
+
+  @override
+  String get studioCardsCollectionTitle => 'Collection de légendes';
 }

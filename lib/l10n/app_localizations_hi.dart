@@ -23754,4 +23754,25 @@ class AppLocalizationsHi extends AppLocalizations {
   String venueSiberiaTravel(int km) {
     return 'टीम की यात्रा $km किमी';
   }
+
+  @override
+  String get studioCardsMake => 'लेजेंड कार्ड बनाएँ';
+
+  @override
+  String get studioCardsEditorTitle => 'लेजेंड कार्ड';
+
+  @override
+  String get studioCardsCareer => 'करियर';
+
+  @override
+  String get studioCardsTrophies => 'ट्रॉफ़ियाँ';
+
+  @override
+  String get studioCardsNoTrophies => 'अभी कोई ट्रॉफ़ी नहीं';
+
+  @override
+  String get studioCardsShareAlbum => 'एल्बम शेयर करें';
+
+  @override
+  String get studioCardsCollectionTitle => 'लेजेंड्स संग्रह';
 }

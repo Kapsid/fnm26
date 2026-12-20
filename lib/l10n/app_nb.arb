@@ -6024,5 +6024,12 @@
   "campaignVerdictSiberiaLost": "Denne gangen vant avstandene. Veien ligger der fortsatt for dem som kommer etter deg.",
   "msgSiberiaTripTitle": "{hours} timer i lufta før kampen",
   "msgSiberiaTripBody": "Laget flyr {km} km til kampen mot {opponent}. Regn med tunge bein: en så lang reise koster spillerne friskhet, og forbundet betaler hver kilometer.",
-  "venueSiberiaTravel": "Lagets reise {km} km"
+  "venueSiberiaTravel": "Lagets reise {km} km",
+  "studioCardsMake": "Lag et legendekort",
+  "studioCardsEditorTitle": "Legendekort",
+  "studioCardsCareer": "Karriere",
+  "studioCardsTrophies": "Trofeer",
+  "studioCardsNoTrophies": "Ingen trofeer ennå",
+  "studioCardsShareAlbum": "Del album",
+  "studioCardsCollectionTitle": "Legendesamling"
 }

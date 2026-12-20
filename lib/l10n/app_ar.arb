@@ -6024,5 +6024,12 @@
   "campaignVerdictSiberiaLost": "انتصرت المسافات هذه المرة. يبقى الطريق لمن يأتي بعدك.",
   "msgSiberiaTripTitle": "{hours} ساعة في الجو قبل المباراة",
   "msgSiberiaTripBody": "يطير الفريق {km} كم لمواجهة {opponent}. توقّع أرجلًا ثقيلة، فرحلة بهذا الطول تسلب اللاعبين شيئًا من نشاطهم، ويدفع الاتحاد ثمن كل كيلومتر.",
-  "venueSiberiaTravel": "سفر الفريق {km} كم"
+  "venueSiberiaTravel": "سفر الفريق {km} كم",
+  "studioCardsMake": "اصنع بطاقة أسطورة",
+  "studioCardsEditorTitle": "بطاقة أسطورة",
+  "studioCardsCareer": "المسيرة",
+  "studioCardsTrophies": "الكؤوس",
+  "studioCardsNoTrophies": "لا كؤوس بعد",
+  "studioCardsShareAlbum": "مشاركة الألبوم",
+  "studioCardsCollectionTitle": "مجموعة الأساطير"
 }

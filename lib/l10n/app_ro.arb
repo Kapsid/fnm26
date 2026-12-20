@@ -6024,5 +6024,12 @@
   "campaignVerdictSiberiaLost": "De data asta au câștigat distanțele. Drumul rămâne pentru cei care vin după tine.",
   "msgSiberiaTripTitle": "{hours} ore în aer înaintea meciului",
   "msgSiberiaTripBody": "Echipa zboară {km} km pentru meciul cu {opponent}. Așteaptă-te la picioare grele: o călătorie atât de lungă le ia jucătorilor din prospețime, iar federația plătește fiecare kilometru.",
-  "venueSiberiaTravel": "Deplasarea echipei {km} km"
+  "venueSiberiaTravel": "Deplasarea echipei {km} km",
+  "studioCardsMake": "Creează o carte de legendă",
+  "studioCardsEditorTitle": "Carte de legendă",
+  "studioCardsCareer": "Carieră",
+  "studioCardsTrophies": "Trofee",
+  "studioCardsNoTrophies": "Încă niciun trofeu",
+  "studioCardsShareAlbum": "Distribuie albumul",
+  "studioCardsCollectionTitle": "Colecția de legende"
 }

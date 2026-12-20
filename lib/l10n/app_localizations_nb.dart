@@ -23843,4 +23843,25 @@ class AppLocalizationsNb extends AppLocalizations {
   String venueSiberiaTravel(int km) {
     return 'Lagets reise $km km';
   }
+
+  @override
+  String get studioCardsMake => 'Lag et legendekort';
+
+  @override
+  String get studioCardsEditorTitle => 'Legendekort';
+
+  @override
+  String get studioCardsCareer => 'Karriere';
+
+  @override
+  String get studioCardsTrophies => 'Trofeer';
+
+  @override
+  String get studioCardsNoTrophies => 'Ingen trofeer ennå';
+
+  @override
+  String get studioCardsShareAlbum => 'Del album';
+
+  @override
+  String get studioCardsCollectionTitle => 'Legendesamling';
 }

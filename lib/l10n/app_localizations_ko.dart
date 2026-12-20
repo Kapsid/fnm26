@@ -23098,4 +23098,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String venueSiberiaTravel(int km) {
     return '팀 이동 ${km}km';
   }
+
+  @override
+  String get studioCardsMake => '레전드 카드 만들기';
+
+  @override
+  String get studioCardsEditorTitle => '레전드 카드';
+
+  @override
+  String get studioCardsCareer => '커리어';
+
+  @override
+  String get studioCardsTrophies => '트로피';
+
+  @override
+  String get studioCardsNoTrophies => '아직 트로피 없음';
+
+  @override
+  String get studioCardsShareAlbum => '앨범 공유';
+
+  @override
+  String get studioCardsCollectionTitle => '레전드 컬렉션';
 }

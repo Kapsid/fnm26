@@ -6024,5 +6024,12 @@
   "campaignVerdictSiberiaLost": "این بار فاصله‌ها بردند. راه برای کسانی که پس از تو می‌آیند باقی است.",
   "msgSiberiaTripTitle": "{hours} ساعت در هوا پیش از بازی",
   "msgSiberiaTripBody": "تیم {km} کیلومتر پرواز می‌کند تا با {opponent} روبه‌رو شود. انتظار پاهای سنگین را داشته باش؛ سفری به این درازی از شادابی بازیکنان می‌کاهد و فدراسیون هزینهٔ هر کیلومتر را می‌پردازد.",
-  "venueSiberiaTravel": "سفر تیم {km} کیلومتر"
+  "venueSiberiaTravel": "سفر تیم {km} کیلومتر",
+  "studioCardsMake": "ساخت کارت اسطوره",
+  "studioCardsEditorTitle": "کارت اسطوره",
+  "studioCardsCareer": "دوران مربیگری",
+  "studioCardsTrophies": "جام‌ها",
+  "studioCardsNoTrophies": "هنوز جامی نیست",
+  "studioCardsShareAlbum": "اشتراک‌گذاری آلبوم",
+  "studioCardsCollectionTitle": "مجموعهٔ اسطوره‌ها"
 }

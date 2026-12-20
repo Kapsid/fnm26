@@ -36953,5 +36953,33 @@
         "type": "int"
       }
     }
+  },
+  "studioCardsMake": "Make a legend card",
+  "@studioCardsMake": {
+    "description": "Player page: the button that opens the legend card editor for this player."
+  },
+  "studioCardsEditorTitle": "Legend card",
+  "@studioCardsEditorTitle": {
+    "description": "Title of the legend card editor opened from a player's page."
+  },
+  "studioCardsCareer": "Career",
+  "@studioCardsCareer": {
+    "description": "Legend card: label before the career (save) the card comes from."
+  },
+  "studioCardsTrophies": "Trophies",
+  "@studioCardsTrophies": {
+    "description": "Legend card editor: heading over the player's trophies (titles and awards)."
+  },
+  "studioCardsNoTrophies": "No trophies yet",
+  "@studioCardsNoTrophies": {
+    "description": "Legend card editor: the player has no trophies."
+  },
+  "studioCardsShareAlbum": "Share album",
+  "@studioCardsShareAlbum": {
+    "description": "Studio, Cards: share the whole album of legend cards as one image."
+  },
+  "studioCardsCollectionTitle": "Legends collection",
+  "@studioCardsCollectionTitle": {
+    "description": "Shared image of the whole album: its title."
   }
 }

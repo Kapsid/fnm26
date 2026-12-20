@@ -23764,4 +23764,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String venueSiberiaTravel(int km) {
     return 'Takımın yolu $km km';
   }
+
+  @override
+  String get studioCardsMake => 'Efsane kartı yap';
+
+  @override
+  String get studioCardsEditorTitle => 'Efsane kartı';
+
+  @override
+  String get studioCardsCareer => 'Kariyer';
+
+  @override
+  String get studioCardsTrophies => 'Kupalar';
+
+  @override
+  String get studioCardsNoTrophies => 'Henüz kupa yok';
+
+  @override
+  String get studioCardsShareAlbum => 'Albümü paylaş';
+
+  @override
+  String get studioCardsCollectionTitle => 'Efsaneler koleksiyonu';
 }

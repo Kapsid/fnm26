@@ -6024,5 +6024,12 @@
   "campaignVerdictSiberiaLost": "Tym razem wygrały odległości. Droga czeka na tych, którzy przyjdą po tobie.",
   "msgSiberiaTripTitle": "{hours} godzin w powietrzu przed meczem",
   "msgSiberiaTripBody": "Drużyna leci {km} km na mecz z rywalem {opponent}. Licz się z ciężkimi nogami: tak długa podróż odbiera piłkarzom świeżość, a federacja płaci za każdy kilometr.",
-  "venueSiberiaTravel": "Podróż drużyny {km} km"
+  "venueSiberiaTravel": "Podróż drużyny {km} km",
+  "studioCardsMake": "Stwórz kartę legendy",
+  "studioCardsEditorTitle": "Karta legendy",
+  "studioCardsCareer": "Kariera",
+  "studioCardsTrophies": "Trofea",
+  "studioCardsNoTrophies": "Na razie bez trofeów",
+  "studioCardsShareAlbum": "Udostępnij album",
+  "studioCardsCollectionTitle": "Kolekcja legend"
 }

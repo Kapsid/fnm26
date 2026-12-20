@@ -6024,5 +6024,12 @@
   "campaignVerdictSiberiaLost": "Αυτή τη φορά νίκησαν οι αποστάσεις. Ο δρόμος μένει για όσους έρθουν μετά από σένα.",
   "msgSiberiaTripTitle": "{hours} ώρες στον αέρα πριν από τον αγώνα",
   "msgSiberiaTripBody": "Η ομάδα πετά {km} χλμ. για τον αγώνα με {opponent}. Περίμενε βαριά πόδια: ένα τόσο μακρύ ταξίδι κοστίζει στους παίκτες φρεσκάδα, και η ομοσπονδία πληρώνει κάθε χιλιόμετρο.",
-  "venueSiberiaTravel": "Ταξίδι ομάδας {km} χλμ."
+  "venueSiberiaTravel": "Ταξίδι ομάδας {km} χλμ.",
+  "studioCardsMake": "Φτιάξε κάρτα θρύλου",
+  "studioCardsEditorTitle": "Κάρτα θρύλου",
+  "studioCardsCareer": "Καριέρα",
+  "studioCardsTrophies": "Τρόπαια",
+  "studioCardsNoTrophies": "Κανένα τρόπαιο ακόμα",
+  "studioCardsShareAlbum": "Κοινοποίηση άλμπουμ",
+  "studioCardsCollectionTitle": "Συλλογή θρύλων"
 }

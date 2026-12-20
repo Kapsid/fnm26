@@ -6024,5 +6024,12 @@
   "campaignVerdictSiberiaLost": "今回は距離が勝った。道は、あなたの後に続く者のために残っている。",
   "msgSiberiaTripTitle": "試合前に{hours}時間の空の旅",
   "msgSiberiaTripBody": "チームは{opponent}との試合のため{km}km を飛ぶ。足が重くなるのは覚悟しよう。これほどの長旅は選手の鮮度を奪い、協会は1キロごとに費用を払う。",
-  "venueSiberiaTravel": "チームの移動 {km}km"
+  "venueSiberiaTravel": "チームの移動 {km}km",
+  "studioCardsMake": "レジェンドカードを作る",
+  "studioCardsEditorTitle": "レジェンドカード",
+  "studioCardsCareer": "キャリア",
+  "studioCardsTrophies": "トロフィー",
+  "studioCardsNoTrophies": "トロフィーはまだありません",
+  "studioCardsShareAlbum": "アルバムを共有",
+  "studioCardsCollectionTitle": "レジェンドコレクション"
 }

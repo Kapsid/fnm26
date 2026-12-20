@@ -14,6 +14,7 @@ import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/services/player/player_traits.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
+import 'package:fnm/features/player/current_player.dart';
 import 'package:fnm/features/player/growth_history.dart';
 import 'package:fnm/features/records/legends_providers.dart';
 import 'package:fnm/features/studio/studio_cards.dart';
@@ -206,10 +207,11 @@ String foldForSearch(String s) {
   return b.toString();
 }
 
-/// One player's card data, read from the save: his caps and goals for the
-/// manager's nation, the years he played for it, the titles it won in them,
-/// his records, his best overall and his best trait. Null when the save or
-/// the player is gone.
+/// One player's card data, read from the save: his caps and goals for his
+/// nation (the manager's or any other), the years he played for it, the
+/// titles it won in them, his own awards, his records, his best overall,
+/// his best trait, and the save it comes from. Null when the save or the
+/// player is gone.
 final AutoDisposeFutureProviderFamily<LegendCardData?, CardKey>
 legendCardDataProvider = FutureProvider.autoDispose
     .family<LegendCardData?, CardKey>((ref, key) async {
@@ -218,27 +220,28 @@ legendCardDataProvider = FutureProvider.autoDispose
           .byId(key.careerId);
       if (career == null) return null;
       final careerId = career.id;
-      final nationId = career.nationId;
-      Nation? nation;
-      for (final n
-          in await ref.watch(nationRepositoryProvider).forCareer(careerId)) {
-        if (n.id == nationId) nation = n;
-      }
-      if (nation == null) return null;
+      final nations = {
+        for (final n
+            in await ref.watch(nationRepositoryProvider).forCareer(careerId))
+          n.id: n,
+      };
       final comp = ref.watch(competitionRepositoryProvider);
       final youth = await ref.watch(youthBonusByCycleProvider(careerId).future);
       final dev = await ref.watch(careerDevBonusProvider(careerId).future);
-      final player = await ref
-          .watch(playerRepositoryProvider)
-          .byId(
-            key.playerId,
-            agingYears: CareerService.agingYears(career),
-            saveSeed: career.rngSeed,
-            careerId: careerId,
-            youthBonusByCycle: youth,
-            careerStartsByPlayer: dev,
-          );
+      // As the player page reads him (see [resolveCurrentPlayer]): a man of
+      // the manager's nation with the save's development, anyone else as
+      // the world reads his nation's pool.
+      final player = await resolveCurrentPlayer(
+        ref.watch(playerRepositoryProvider),
+        career,
+        key.playerId,
+        (youthBonusByCycle: youth, careerStartsByPlayer: dev),
+      );
       if (player == null) return null;
+      // His own nation; the manager's for a man the save has none for.
+      final nation = nations[player.nationId] ?? nations[career.nationId];
+      if (nation == null) return null;
+      final nationId = nation.id;
 
       final stats = await comp.playerCareerStats(careerId, player.id);
       final logged = await comp.capsFor(careerId, nationId, player.id);
@@ -257,6 +260,7 @@ legendCardDataProvider = FutureProvider.autoDispose
         limit: 1,
       );
       final honours = await comp.honours(careerId);
+      final awards = await comp.playerHonours(careerId, player.id);
       final span = await legendCareerOf(
         comp,
         careerId,
@@ -290,6 +294,8 @@ legendCardDataProvider = FutureProvider.autoDispose
         caps: caps,
         goals: goals,
         honours: honours,
+        awards: awards,
+        career: cardCareerOf(career, nations),
         fromYear: span.from,
         toYear: span.to,
         trait: bestTrait(PlayerTraits.of(player, saveSeed: career.rngSeed)),
@@ -303,3 +309,12 @@ legendCardDataProvider = FutureProvider.autoDispose
             mostCaps.first.playerId == player.id,
       );
     });
+
+/// [career] as a card names it: the nation the manager coaches, his name,
+/// and the years from the save's start to its date today.
+CardCareer cardCareerOf(Career career, Map<int, Nation> nations) => CardCareer(
+  nationName: nations[career.nationId]?.name ?? '',
+  manager: career.managerName,
+  fromYear: CareerService.cycleStart.year,
+  toYear: math.max(CareerService.cycleStart.year, career.inGameDate.year),
+);

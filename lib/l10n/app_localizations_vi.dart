@@ -23699,4 +23699,25 @@ class AppLocalizationsVi extends AppLocalizations {
   String venueSiberiaTravel(int km) {
     return 'Hành trình của đội $km km';
   }
+
+  @override
+  String get studioCardsMake => 'Tạo thẻ huyền thoại';
+
+  @override
+  String get studioCardsEditorTitle => 'Thẻ huyền thoại';
+
+  @override
+  String get studioCardsCareer => 'Sự nghiệp';
+
+  @override
+  String get studioCardsTrophies => 'Danh hiệu';
+
+  @override
+  String get studioCardsNoTrophies => 'Chưa có danh hiệu';
+
+  @override
+  String get studioCardsShareAlbum => 'Chia sẻ album';
+
+  @override
+  String get studioCardsCollectionTitle => 'Bộ sưu tập huyền thoại';
 }

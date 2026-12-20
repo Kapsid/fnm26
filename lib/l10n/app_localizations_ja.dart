@@ -23031,4 +23031,25 @@ class AppLocalizationsJa extends AppLocalizations {
   String venueSiberiaTravel(int km) {
     return 'チームの移動 ${km}km';
   }
+
+  @override
+  String get studioCardsMake => 'レジェンドカードを作る';
+
+  @override
+  String get studioCardsEditorTitle => 'レジェンドカード';
+
+  @override
+  String get studioCardsCareer => 'キャリア';
+
+  @override
+  String get studioCardsTrophies => 'トロフィー';
+
+  @override
+  String get studioCardsNoTrophies => 'トロフィーはまだありません';
+
+  @override
+  String get studioCardsShareAlbum => 'アルバムを共有';
+
+  @override
+  String get studioCardsCollectionTitle => 'レジェンドコレクション';
 }

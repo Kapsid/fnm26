@@ -6024,5 +6024,12 @@
   "campaignVerdictSiberiaLost": "Deze keer wonnen de afstanden. De weg ligt er nog voor wie na jou komt.",
   "msgSiberiaTripTitle": "{hours} uur in de lucht voor de wedstrijd",
   "msgSiberiaTripBody": "De ploeg vliegt {km} km naar het duel met {opponent}. Reken op zware benen: zo'n lange reis kost de spelers frisheid, en de bond betaalt elke kilometer.",
-  "venueSiberiaTravel": "Reis van de ploeg {km} km"
+  "venueSiberiaTravel": "Reis van de ploeg {km} km",
+  "studioCardsMake": "Legendekaart maken",
+  "studioCardsEditorTitle": "Legendekaart",
+  "studioCardsCareer": "Carrière",
+  "studioCardsTrophies": "Trofeeën",
+  "studioCardsNoTrophies": "Nog geen trofeeën",
+  "studioCardsShareAlbum": "Album delen",
+  "studioCardsCollectionTitle": "Legendecollectie"
 }

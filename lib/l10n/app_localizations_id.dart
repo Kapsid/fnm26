@@ -23756,4 +23756,25 @@ class AppLocalizationsId extends AppLocalizations {
   String venueSiberiaTravel(int km) {
     return 'Perjalanan tim $km km';
   }
+
+  @override
+  String get studioCardsMake => 'Buat kartu legenda';
+
+  @override
+  String get studioCardsEditorTitle => 'Kartu legenda';
+
+  @override
+  String get studioCardsCareer => 'Karier';
+
+  @override
+  String get studioCardsTrophies => 'Trofi';
+
+  @override
+  String get studioCardsNoTrophies => 'Belum ada trofi';
+
+  @override
+  String get studioCardsShareAlbum => 'Bagikan album';
+
+  @override
+  String get studioCardsCollectionTitle => 'Koleksi legenda';
 }

@@ -18,7 +18,9 @@ import 'package:fnm/shared/widgets/country_flag.dart';
 /// A legend card: a paper trading card. A kit-coloured panel with a flat
 /// silhouette (the game draws no faces), the overall, the flag and the
 /// ribbon on it; the name and position under it; caps, goals, titles and
-/// years; the nation, his best trait and the card's number at the foot.
+/// years; his trophies (the best few, with years); the career the card
+/// comes from; the nation, his best trait and the card's number at the
+/// foot.
 ///
 /// Laid out at [size] whatever it is shown at (scale it with
 /// [LegendCardView]), with fixed fonts and no images but the flag, so the
@@ -64,6 +66,9 @@ String cardTraitName(AppLocalizations l, PlayerTrait t) => switch (t) {
   PlayerTrait.poorUnderPressure => l.traitPoorUnderPressure,
   PlayerTrait.individualistic => l.traitIndividualistic,
 };
+
+/// How many trophies a card lists before it counts the rest ("+3").
+const int kCardTrophiesShown = 3;
 
 /// A card's years: "27–41", one year in full, or a dash before his first
 /// cap.
@@ -161,7 +166,7 @@ class LegendCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             SizedBox(
-              height: frame == CardFrame.classic ? 200 : 206,
+              height: frame == CardFrame.classic ? 176 : 182,
               child: _Panel(
                 kit: kit,
                 overall: data.overall,
@@ -216,7 +221,23 @@ class LegendCard extends StatelessWidget {
                 stat(l.studioCardsYears, cardYears(data.fromYear, data.toYear)),
               ],
             ),
-            const Spacer(),
+            const SizedBox(height: 7),
+            Expanded(
+              child: _Trophies(
+                trophies: data.trophies,
+                ink: ink,
+                style: mono,
+              ),
+            ),
+            if (data.career case final c?) ...[
+              Text(
+                '${l.studioCardsCareer} · ${cardCareerText(c)}'.toUpperCase(),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: mono.copyWith(fontSize: 7.5, letterSpacing: 0.5),
+              ),
+              const SizedBox(height: 3),
+            ],
             Row(
               children: [
                 Expanded(
@@ -264,6 +285,74 @@ class LegendCard extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// The card's trophy list: up to [kCardTrophiesShown] rows of a name and a
+/// year over a hairline, the last row counting the rest when there are
+/// more. Nothing at all for a man with none: the paper stays clear.
+class _Trophies extends StatelessWidget {
+  const _Trophies({
+    required this.trophies,
+    required this.ink,
+    required this.style,
+  });
+
+  final List<CardTrophy> trophies;
+  final Color ink;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    if (trophies.isEmpty) return const SizedBox.shrink();
+    final l = AppLocalizations.of(context);
+    final row = style.copyWith(fontSize: 7.5, letterSpacing: 0.5);
+    const rowHeight = 11.0;
+    Widget line(String name, String year) => Container(
+      height: rowHeight,
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: ink.withValues(alpha: 0.25), width: 0.5),
+        ),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              name.toUpperCase(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: row,
+            ),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            year,
+            maxLines: 1,
+            style: row.copyWith(fontWeight: FontWeight.w700),
+          ),
+        ],
+      ),
+    );
+    return LayoutBuilder(
+      builder: (context, box) {
+        // As many rows as the paper holds, never more than the card lists.
+        final room = (box.maxHeight / rowHeight).floor().clamp(
+          0,
+          kCardTrophiesShown,
+        );
+        if (room == 0) return const SizedBox.shrink();
+        final more = trophies.length > room;
+        final shown = trophies.take(more ? room - 1 : room);
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final t in shown) line(cardTrophyText(l, t), '${t.year}'),
+            if (more) line('+${trophies.length - shown.length}', ''),
+          ],
+        );
+      },
     );
   }
 }
@@ -433,4 +522,119 @@ class LegendShareCard extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// How a collection of [count] cards is laid out in [box] with [gap]
+/// between them: the number across and each card's width, the cards as big
+/// as the box holds.
+({int across, double width}) collectionGrid(
+  int count,
+  Size box, {
+  double gap = 16,
+}) {
+  final aspect = LegendCard.size.height / LegendCard.size.width;
+  var best = (across: 1, width: 0.0);
+  for (var across = 1; across <= count; across++) {
+    final rows = (count / across).ceil();
+    final byWidth = (box.width - gap * (across - 1)) / across;
+    final byHeight = (box.height - gap * (rows - 1)) / rows / aspect;
+    final w = byWidth < byHeight ? byWidth : byHeight;
+    if (w > best.width) best = (across: across, width: w);
+  }
+  return best;
+}
+
+/// The whole album as it is shared: the title and the careers the cards
+/// come from over a grid of every card, on the app's flat dark ground,
+/// over the brand strip.
+class LegendCollectionShareCard extends StatelessWidget {
+  const LegendCollectionShareCard({
+    required this.format,
+    required this.title,
+    required this.subtitle,
+    required this.cards,
+    super.key,
+  });
+
+  final ShareFormat format;
+  final String title;
+
+  /// The careers the cards come from ("TESTLAND · OTHERLAND").
+  final String subtitle;
+  final List<LegendCard> cards;
+
+  @override
+  Widget build(BuildContext context) {
+    final story = format.isStory;
+    return ShareCanvas(
+      format: format,
+      child: ColoredBox(
+        color: AppColors.surface,
+        child: Padding(
+          padding: format.contentInsets,
+          child: Column(
+            children: [
+              Text(
+                title.toUpperCase(),
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.headlineMedium.copyWith(
+                  fontSize: story ? 52 : 44,
+                  height: 1.1,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 3,
+                  color: AppColors.onSurface,
+                ),
+              ),
+              if (subtitle.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                ShareCaption(
+                  subtitle,
+                  size: story ? 22 : 20,
+                  color: AppColors.ySilver,
+                ),
+              ],
+              SizedBox(height: story ? 40 : 28),
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, box) {
+                    const gap = 16.0;
+                    final grid = collectionGrid(cards.length, box.biggest);
+                    final h =
+                        grid.width *
+                        LegendCard.size.height /
+                        LegendCard.size.width;
+                    return Center(
+                      child: Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: gap,
+                        runSpacing: gap,
+                        children: [
+                          for (final c in cards)
+                            SizedBox(
+                              width: grid.width,
+                              height: h,
+                              child: FittedBox(
+                                child: SizedBox.fromSize(
+                                  size: LegendCard.size,
+                                  child: c,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ),
+              SizedBox(height: story ? 56 : 32),
+              ShareWatermark(format: format),
+              if (!story) const SizedBox(height: 44),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

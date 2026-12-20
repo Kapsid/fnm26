@@ -23017,4 +23017,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String venueSiberiaTravel(int km) {
     return '球队行程 $km 公里';
   }
+
+  @override
+  String get studioCardsMake => '制作传奇卡';
+
+  @override
+  String get studioCardsEditorTitle => '传奇卡';
+
+  @override
+  String get studioCardsCareer => '生涯';
+
+  @override
+  String get studioCardsTrophies => '奖杯';
+
+  @override
+  String get studioCardsNoTrophies => '暂无奖杯';
+
+  @override
+  String get studioCardsShareAlbum => '分享卡册';
+
+  @override
+  String get studioCardsCollectionTitle => '传奇收藏';
 }

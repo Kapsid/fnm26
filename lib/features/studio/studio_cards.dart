@@ -12,6 +12,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/domain/services/player/player_traits.dart';
+import 'package:fnm/features/awards/award_name.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -125,6 +126,125 @@ String cardRibbonText(AppLocalizations l, CardRibbon r) => switch (r.kind) {
   CardRibbonKind.prospect => l.studioCardsRibbonProspect,
 };
 
+/// [t]'s name as the card prints it: the competition's name in the
+/// manager's language for a title, the award's for an award.
+String cardTrophyText(AppLocalizations l, CardTrophy t) => switch (t.award) {
+  null => competitionLabel(l, t.competition),
+  final a => awardName(l, a),
+};
+
+/// The card's career line: the manager's nation, his name and the years
+/// the save has run ("TESTLAND · A. TESTER · 26–35"). Not upper-cased.
+String cardCareerText(CardCareer c) {
+  String two(int y) => (y % 100).toString().padLeft(2, '0');
+  final years = c.fromYear == c.toYear
+      ? '${c.fromYear}'
+      : '${two(c.fromYear)}–${two(c.toYear)}';
+  return [
+    c.nationName,
+    if (c.manager.trim().isNotEmpty) c.manager.trim(),
+    years,
+  ].join(' · ');
+}
+
+/// One honour a card lists: a title his nation won in his years, or an award
+/// of his own. [competition] is the stored (English) name of a title's cup
+/// (and of a tournament award's); [award] the kind of an award.
+@immutable
+class CardTrophy {
+  const CardTrophy.title(this.competition, this.year) : award = null;
+  const CardTrophy.award(this.award, this.year, {this.competition = ''});
+
+  final String competition;
+  final AwardKind? award;
+  final int year;
+
+  bool get isTitle => award == null;
+  bool get isWorldTitle =>
+      isTitle && kWorldTitleNames.contains(competition.trim());
+
+  @override
+  bool operator ==(Object other) =>
+      other is CardTrophy &&
+      other.competition == competition &&
+      other.award == award &&
+      other.year == year;
+
+  @override
+  int get hashCode => Object.hash(competition, award, year);
+}
+
+/// The order a card lists a man's own awards in: the year's and the
+/// tournament's best first, the teams he was named in last.
+const List<AwardKind> _awardOrder = [
+  AwardKind.playerOfYear,
+  AwardKind.goldenBall,
+  AwardKind.goldenBoot,
+  AwardKind.goldenGlove,
+  AwardKind.goalkeeperOfYear,
+  AwardKind.continentPlayerOfYear,
+  AwardKind.youngPlayerOfYear,
+  AwardKind.teamOfTournament,
+  AwardKind.teamOfYear,
+];
+
+/// Everything a card lists, best first: the World Championships won in his
+/// years, then the nation's other titles (newest first), then his own
+/// awards ([_awardOrder], newest first within each).
+List<CardTrophy> cardTrophiesFor({
+  required List<Honour> titlesWon,
+  List<PlayerAward> awards = const [],
+}) {
+  final titles = [
+    for (final h in titlesWon) CardTrophy.title(h.competition, h.year),
+  ]..sort((a, b) => b.year.compareTo(a.year));
+  final own =
+      [
+        for (final a in awards)
+          CardTrophy.award(a.kind, a.year, competition: a.competition),
+      ]..sort((a, b) {
+        final k = _awardOrder
+            .indexOf(a.award!)
+            .compareTo(_awardOrder.indexOf(b.award!));
+        return k != 0 ? k : b.year.compareTo(a.year);
+      });
+  return [
+    for (final t in titles)
+      if (t.isWorldTitle) t,
+    for (final t in titles)
+      if (!t.isWorldTitle) t,
+    ...own,
+  ];
+}
+
+/// The save a card was made in, as the card names it: the nation the
+/// manager coaches there, his name, and the years the save has run.
+@immutable
+class CardCareer {
+  const CardCareer({
+    required this.nationName,
+    required this.fromYear,
+    required this.toYear,
+    this.manager = '',
+  });
+
+  final String nationName;
+  final String manager;
+  final int fromYear;
+  final int toYear;
+
+  @override
+  bool operator ==(Object other) =>
+      other is CardCareer &&
+      other.nationName == nationName &&
+      other.manager == manager &&
+      other.fromYear == fromYear &&
+      other.toYear == toYear;
+
+  @override
+  int get hashCode => Object.hash(nationName, manager, fromYear, toYear);
+}
+
 /// One player as a card draws him: who he is, and his international career
 /// for [nation] in the save [careerId].
 @immutable
@@ -145,6 +265,8 @@ class LegendCardData {
     this.trait,
     this.recordScorer = false,
     this.mostCapped = false,
+    this.trophies = const [],
+    this.career,
   });
 
   final int careerId;
@@ -155,7 +277,7 @@ class LegendCardData {
   /// His best overall in the save (his peak, or today's).
   final int overall;
 
-  /// The nation he played for under the manager.
+  /// The nation he plays for: the manager's, or any other in the save.
   final Nation nation;
   final int caps;
   final int goals;
@@ -172,6 +294,12 @@ class LegendCardData {
 
   /// Every ribbon he has earned, best first. Never empty.
   final List<CardRibbon> ribbons;
+
+  /// His honours, best first ([cardTrophiesFor]): may be empty.
+  final List<CardTrophy> trophies;
+
+  /// The save the card comes from, or null where it is not known.
+  final CardCareer? career;
 
   /// Whether he holds a record the records frame celebrates.
   bool get hasRecord => recordScorer || mostCapped || caps >= kCenturyOfCaps;
@@ -250,6 +378,8 @@ LegendCardData legendCardFrom({
   PlayerTrait? trait,
   bool recordScorer = false,
   bool mostCapped = false,
+  List<PlayerAward> awards = const [],
+  CardCareer? career,
 }) {
   final won = titlesInSpan(honours, nation.id, fromYear, toYear);
   final ribbons = cardRibbonsFor(
@@ -277,6 +407,8 @@ LegendCardData legendCardFrom({
     ribbons: ribbons.isEmpty
         ? const [CardRibbon(CardRibbonKind.prospect)]
         : ribbons,
+    trophies: cardTrophiesFor(titlesWon: won, awards: awards),
+    career: career,
   );
 }
 

@@ -6024,5 +6024,12 @@
   "campaignVerdictSiberiaLost": "Diesmal haben die Entfernungen gewonnen. Der Weg bleibt für die, die nach dir kommen.",
   "msgSiberiaTripTitle": "{hours} Stunden in der Luft vor dem Spiel",
   "msgSiberiaTripBody": "Die Mannschaft fliegt {km} km zum Spiel gegen {opponent}. Rechne mit schweren Beinen: Eine so lange Reise kostet die Spieler Frische, und der Verband zahlt jeden Kilometer.",
-  "venueSiberiaTravel": "Reise der Mannschaft {km} km"
+  "venueSiberiaTravel": "Reise der Mannschaft {km} km",
+  "studioCardsMake": "Legendenkarte erstellen",
+  "studioCardsEditorTitle": "Legendenkarte",
+  "studioCardsCareer": "Karriere",
+  "studioCardsTrophies": "Trophäen",
+  "studioCardsNoTrophies": "Noch keine Trophäen",
+  "studioCardsShareAlbum": "Album teilen",
+  "studioCardsCollectionTitle": "Legendensammlung"
 }
