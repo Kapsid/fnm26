@@ -20688,10 +20688,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get studioTabCards => '카드';
 
   @override
-  String get studioSupportIntro =>
-      '이미 무제한을 갖고 계십니다. 그래도 조금 보태고 싶으시다면 이 티켓들이 준비되어 있습니다. 게임의 겉모습만 바뀝니다. 그 이상은 없습니다.';
-
-  @override
   String get studioSupportPersonal =>
       '이 게임은 저 혼자 만들고 있습니다. 관중석에 함께해 주셔서 고맙습니다.';
 
@@ -23117,4 +23113,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get studioCardsMoreFaces => '더 보기';
+
+  @override
+  String get studioSupportBlurb =>
+      '무제한 이후에도 게임을 응원하고 싶으신가요? 이곳은 상징적인 스튜디오입니다. 게임에는 아무 영향이 없고 비주얼만 더해 줍니다.';
+
+  @override
+  String get studioCardsAllCareers => '전체';
 }

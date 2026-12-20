@@ -41,6 +41,7 @@ class StudioSupportTab extends ConsumerStatefulWidget {
   static const Key errorKey = Key('studio.error');
   static const Key badgePickerKey = Key('studio.badgePicker');
   static const Key testNoteKey = Key('studio.testNote');
+  static const Key blurbKey = Key('studio.supportBlurb');
   static Key badgeKey(SupporterPack pack) => Key('studio.badge.${pack.name}');
 
   @override
@@ -107,6 +108,25 @@ class _StudioSupportTabState extends ConsumerState<StudioSupportTab> {
         AppSpacing.lg + MediaQuery.viewPaddingOf(context).bottom,
       ),
       children: [
+        // What the Studio is, before anything else: a flat panel, a silver
+        // hairline.
+        Container(
+          key: StudioSupportTab.blurbKey,
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            color: AppColors.surfaceContainerLow,
+            border: Border.all(color: AppColors.ySilverMuted),
+          ),
+          child: Text(
+            l.studioSupportBlurb,
+            style: AppTypography.bodyMedium.copyWith(
+              fontSize: 15,
+              height: 1.5,
+              color: AppColors.onSurface,
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.md),
         if (thanks != null) ...[
           _ThankYou(
             pack: thanks,
@@ -115,15 +135,6 @@ class _StudioSupportTabState extends ConsumerState<StudioSupportTab> {
           ),
           const SizedBox(height: AppSpacing.lg),
         ],
-        Text(
-          l.studioSupportIntro,
-          style: AppTypography.bodyMedium.copyWith(
-            fontSize: 15,
-            height: 1.55,
-            color: AppColors.onSurfaceVariant,
-          ),
-        ),
-        const SizedBox(height: 10),
         Text(
           l.studioSupportPersonal,
           style: AppTypography.bodyMedium.copyWith(

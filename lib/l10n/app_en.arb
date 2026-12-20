@@ -32925,10 +32925,6 @@
   "@studioTabCards": {
     "description": "Studio tab: legend cards (coming in a later update)."
   },
-  "studioSupportIntro": "You already have Unlimited. If you'd still like to chip in, these are for you. They change how the game looks, nothing more.",
-  "@studioSupportIntro": {
-    "description": "Studio Support tab: the developer's personal note, first paragraph."
-  },
   "studioSupportPersonal": "It's just me making this. Thanks for being in the stands.",
   "@studioSupportPersonal": {
     "description": "Studio Support tab: the developer's personal note, second paragraph."
@@ -36976,5 +36972,13 @@
   "studioCardsMoreFaces": "More",
   "@studioCardsMoreFaces": {
     "description": "Legend card editor link under the grid of faces to pick from: show twelve other faces. One short word; shown in capitals."
+  },
+  "studioSupportBlurb": "Want to support the game beyond Unlimited? This is a symbolic studio: it changes nothing in the game, it only adds visuals.",
+  "@studioSupportBlurb": {
+    "description": "Studio, top of the Support tab: the first thing seen. Supporting the game past Unlimited is optional; the Studio is symbolic and only adds visuals, it changes nothing in play."
+  },
+  "studioCardsAllCareers": "All",
+  "@studioCardsAllCareers": {
+    "description": "Studio, card album: the filter chip that shows the cards of every career (save). One short word; shown in capitals."
   }
 }

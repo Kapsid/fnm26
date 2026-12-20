@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "Sändning",
   "studioTabKits": "Matchställ",
   "studioTabCards": "Kort",
-  "studioSupportIntro": "Du har redan Unlimited. Om du ändå vill bidra är de här för dig. De ändrar bara hur spelet ser ut, inget annat.",
   "studioSupportPersonal": "Det är bara jag som gör det här. Tack för att du står på läktaren.",
   "studioSignature": "Martin",
   "studioBadgeTitle": "Ditt märke",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "Redigera",
   "studioCardsViewGallery": "Galleri",
   "studioCardsViewGrid": "Rutnät",
-  "studioCardsMoreFaces": "Fler"
+  "studioCardsMoreFaces": "Fler",
+  "studioSupportBlurb": "Vill du stödja spelet utöver Unlimited? Det här är en symbolisk studio: den ändrar ingenting i spelet, den lägger bara till det visuella.",
+  "studioCardsAllCareers": "Alla"
 }

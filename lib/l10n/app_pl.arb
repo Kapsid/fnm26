@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "Transmisja",
   "studioTabKits": "Stroje",
   "studioTabCards": "Karty",
-  "studioSupportIntro": "Masz już Unlimited. Jeśli mimo to chcesz się dorzucić, te bilety są dla ciebie. Zmieniają tylko wygląd gry, nic więcej.",
   "studioSupportPersonal": "Robię to wszystko sam. Dzięki, że jesteś na trybunach.",
   "studioSignature": "Martin",
   "studioBadgeTitle": "Twoja odznaka",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "Edytuj",
   "studioCardsViewGallery": "Galeria",
   "studioCardsViewGrid": "Siatka",
-  "studioCardsMoreFaces": "Więcej"
+  "studioCardsMoreFaces": "Więcej",
+  "studioSupportBlurb": "Chcesz wesprzeć grę także poza Unlimited? To symboliczne studio: niczego nie zmienia w grze, dodaje tylko oprawę wizualną.",
+  "studioCardsAllCareers": "Wszystkie"
 }

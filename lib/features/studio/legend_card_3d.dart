@@ -44,6 +44,8 @@ class LegendCard3D extends StatefulWidget {
     required this.width,
     this.look = CardLook.black,
     this.interactive = true,
+    this.spinnable = true,
+    this.onTap,
     this.eager = false,
     this.flipButton = true,
     this.cardKey,
@@ -66,6 +68,14 @@ class LegendCard3D extends StatefulWidget {
 
   /// Whether a finger turns it.
   final bool interactive;
+
+  /// Whether a drag spins it. Off in the album gallery, where a sideways
+  /// drag pages: there a double tap still flips it and it still floats.
+  final bool spinnable;
+
+  /// A single tap on the card (the gallery opens its viewer). It waits for
+  /// a double tap to be ruled out.
+  final VoidCallback? onTap;
 
   /// Whether its drag wins over a sideways scroll it sits in (the album
   /// gallery's middle card): it claims a drag after a few pixels.
@@ -466,7 +476,7 @@ class LegendCard3DState extends State<LegendCard3D>
       surface = RawGestureDetector(
         behavior: HitTestBehavior.opaque,
         gestures: {
-          if (!still)
+          if (!still && widget.spinnable)
             _CardPan: GestureRecognizerFactoryWithHandlers<_CardPan>(
               _CardPan.new,
               (r) => r
@@ -483,6 +493,12 @@ class LegendCard3DState extends State<LegendCard3D>
                 DoubleTapGestureRecognizer.new,
                 (r) => r.onDoubleTap = flip,
               ),
+          if (widget.onTap case final tap?)
+            TapGestureRecognizer:
+                GestureRecognizerFactoryWithHandlers<TapGestureRecognizer>(
+                  TapGestureRecognizer.new,
+                  (r) => r.onTap = tap,
+                ),
         },
         child: surface,
       );

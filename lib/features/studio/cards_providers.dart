@@ -320,6 +320,7 @@ legendCardDataProvider = FutureProvider.autoDispose
 /// and the years from the save's start to its date today.
 CardCareer cardCareerOf(Career career, Map<int, Nation> nations) => CardCareer(
   nationName: nations[career.nationId]?.name ?? '',
+  nationCode: nations[career.nationId]?.code ?? '',
   manager: career.managerName,
   fromYear: CareerService.cycleStart.year,
   toYear: math.max(CareerService.cycleStart.year, career.inGameDate.year),

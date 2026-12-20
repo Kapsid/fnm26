@@ -21303,10 +21303,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get studioTabCards => 'Kartlar';
 
   @override
-  String get studioSupportIntro =>
-      'Unlimited zaten sende. Yine de katkıda bulunmak istersen bunlar senin için. Yalnızca oyunun görünümünü değiştirir, başka hiçbir şeyi değil.';
-
-  @override
   String get studioSupportPersonal =>
       'Bu oyunu tek başıma yapıyorum. Tribünde olduğun için teşekkürler.';
 
@@ -23782,4 +23778,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get studioCardsMoreFaces => 'Daha fazla';
+
+  @override
+  String get studioSupportBlurb =>
+      'Oyunu Unlimited\'ın ötesinde de desteklemek ister misin? Bu sembolik bir stüdyo: oyunda hiçbir şeyi değiştirmez, yalnızca görsel öğeler ekler.';
+
+  @override
+  String get studioCardsAllCareers => 'Tümü';
 }

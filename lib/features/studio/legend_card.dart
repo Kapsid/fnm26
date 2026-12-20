@@ -156,6 +156,31 @@ class _Flag extends StatelessWidget {
   );
 }
 
+/// The career mark in a card front's footer ("CAREER · TESTLAND"): mono
+/// capitals in a hairline box, cut short rather than wrapped.
+class _CareerMark extends StatelessWidget {
+  const _CareerMark(this.text, this.look, {super.key});
+
+  final String text;
+  final CardLook look;
+
+  @override
+  Widget build(BuildContext context) {
+    final st = CardLookStyle.of(look);
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: cq(1.4), vertical: cq(0.5)),
+      decoration: BoxDecoration(border: Border.all(color: st.line)),
+      child: Text(
+        text.toUpperCase(),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        softWrap: false,
+        style: st.mono(cq(2.7), colour: st.ink, weight: FontWeight.w700),
+      ),
+    );
+  }
+}
+
 /// Caps, goals, titles and years: a label over a figure each.
 class _Stats extends StatelessWidget {
   const _Stats(this.data, this.look);
@@ -245,6 +270,7 @@ class LegendCard extends StatelessWidget {
   static const Size size = Size(kCardWidth, kCardHeight);
 
   static const Key faceKey = Key('legendCard.face');
+  static const Key careerMarkKey = Key('legendCard.careerMark');
 
   final LegendCardData data;
 
@@ -279,6 +305,15 @@ class LegendCard extends StatelessWidget {
       kit: kit,
     );
     final ribbonStrip = _Ribbon(cardRibbonText(l, ribbon), look);
+    // Which career the card is from: a small mark in the footer.
+    final Widget? career = switch (data.career) {
+      null => null,
+      final c => _CareerMark(
+        '${l.studioCardsCareer} · ${c.nationName}',
+        look,
+        key: careerMarkKey,
+      ),
+    };
     Widget name(double size) => ShareFitText(
       data.name.toUpperCase(),
       minSize: size * 0.5,
@@ -374,6 +409,10 @@ class LegendCard extends StatelessWidget {
                       style: small,
                     ),
                   ),
+                  if (career != null) ...[
+                    SizedBox(width: cq(2)),
+                    Flexible(child: career),
+                  ],
                   SizedBox(width: cq(2)),
                   Text(no.toUpperCase(), maxLines: 1, style: small),
                 ],
@@ -456,11 +495,21 @@ class LegendCard extends StatelessWidget {
                       SizedBox(height: cq(1.6)),
                       _Stats(data, look),
                       SizedBox(height: cq(2.4)),
-                      Text(
-                        footer,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: small,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              footer,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: small,
+                            ),
+                          ),
+                          if (career != null) ...[
+                            SizedBox(width: cq(2)),
+                            Flexible(child: career),
+                          ],
+                        ],
                       ),
                     ],
                   ),
@@ -660,16 +709,35 @@ class LegendCardBack extends StatelessWidget {
                   _Stats(data, look),
                   if (data.career case final c?) ...[
                     SizedBox(height: cq(2)),
-                    Text(
-                      '${l.studioCardsCareer} · ${cardCareerText(c)}'
-                          .toUpperCase(),
-                      key: careerKey,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: st.mono(
-                        cq(2.8),
-                        colour: st.muted,
-                        weight: FontWeight.w400,
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: cq(2),
+                        vertical: cq(1.2),
+                      ),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: st.line),
+                      ),
+                      child: Row(
+                        children: [
+                          if (c.nationCode.isNotEmpty) ...[
+                            _Flag(c.nationCode, look, width: cq(5)),
+                            SizedBox(width: cq(1.8)),
+                          ],
+                          Expanded(
+                            child: Text(
+                              '${l.studioCardsCareer} · ${cardCareerText(c)}'
+                                  .toUpperCase(),
+                              key: careerKey,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: st.mono(
+                                cq(3),
+                                colour: st.ink,
+                                weight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],

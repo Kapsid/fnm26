@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "Yayın",
   "studioTabKits": "Formalar",
   "studioTabCards": "Kartlar",
-  "studioSupportIntro": "Unlimited zaten sende. Yine de katkıda bulunmak istersen bunlar senin için. Yalnızca oyunun görünümünü değiştirir, başka hiçbir şeyi değil.",
   "studioSupportPersonal": "Bu oyunu tek başıma yapıyorum. Tribünde olduğun için teşekkürler.",
   "studioSignature": "Martin",
   "studioBadgeTitle": "Rozetin",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "Düzenle",
   "studioCardsViewGallery": "Galeri",
   "studioCardsViewGrid": "Izgara",
-  "studioCardsMoreFaces": "Daha fazla"
+  "studioCardsMoreFaces": "Daha fazla",
+  "studioSupportBlurb": "Oyunu Unlimited'ın ötesinde de desteklemek ister misin? Bu sembolik bir stüdyo: oyunda hiçbir şeyi değiştirmez, yalnızca görsel öğeler ekler.",
+  "studioCardsAllCareers": "Tümü"
 }

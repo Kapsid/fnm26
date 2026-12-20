@@ -25,7 +25,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// save each time the card is drawn, so an album card grows with the man.
 
 /// The most cards the album keeps.
-const int kCardAlbumCap = 60;
+const int kCardAlbumCap = 100;
 
 /// Where the album is kept.
 const String kStudioCardsPrefKey = 'studio.cards.album';
@@ -145,6 +145,15 @@ String cardCareerText(CardCareer c) {
     if (c.manager.trim().isNotEmpty) c.manager.trim(),
     years,
   ].join(' · ');
+}
+
+/// The career's manager and years in full, as the album's career header
+/// names them ("A. TESTER · 2026–2042"). Not upper-cased.
+String cardCareerManagerLine(CardCareer c) {
+  final years = c.fromYear == c.toYear
+      ? '${c.fromYear}'
+      : '${c.fromYear}–${c.toYear}';
+  return [if (c.manager.trim().isNotEmpty) c.manager.trim(), years].join(' · ');
 }
 
 /// One honour a card lists: a title his nation won in his years, or an award
@@ -271,9 +280,13 @@ class CardCareer {
     required this.fromYear,
     required this.toYear,
     this.manager = '',
+    this.nationCode = '',
   });
 
   final String nationName;
+
+  /// The nation's FIFA code, for its flag; empty where not known.
+  final String nationCode;
   final String manager;
   final int fromYear;
   final int toYear;
@@ -282,12 +295,14 @@ class CardCareer {
   bool operator ==(Object other) =>
       other is CardCareer &&
       other.nationName == nationName &&
+      other.nationCode == nationCode &&
       other.manager == manager &&
       other.fromYear == fromYear &&
       other.toYear == toYear;
 
   @override
-  int get hashCode => Object.hash(nationName, manager, fromYear, toYear);
+  int get hashCode =>
+      Object.hash(nationName, nationCode, manager, fromYear, toYear);
 }
 
 /// One player as a card draws him: who he is, and his international career

@@ -21370,10 +21370,6 @@ class AppLocalizationsMs extends AppLocalizations {
   String get studioTabCards => 'Kad';
 
   @override
-  String get studioSupportIntro =>
-      'Anda sudah ada Tanpa Had. Jika masih mahu menyumbang, tiket ini untuk anda. Ia hanya mengubah rupa permainan, tidak lebih.';
-
-  @override
   String get studioSupportPersonal =>
       'Saya seorang sahaja yang membuat permainan ini. Terima kasih kerana berada di stadium.';
 
@@ -23851,4 +23847,11 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get studioCardsMoreFaces => 'Lagi';
+
+  @override
+  String get studioSupportBlurb =>
+      'Mahu menyokong permainan ini melebihi Tanpa Had? Ini studio simbolik: ia tidak mengubah apa-apa dalam permainan, hanya menambah visual.';
+
+  @override
+  String get studioCardsAllCareers => 'Semua';
 }

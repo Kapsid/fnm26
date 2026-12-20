@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "البث",
   "studioTabKits": "الأطقم",
   "studioTabCards": "البطاقات",
-  "studioSupportIntro": "لديك الإصدار غير المحدود بالفعل. إن كنت لا تزال ترغب في المساهمة، فهذه لك. تغيّر شكل اللعبة فقط، لا أكثر.",
   "studioSupportPersonal": "أصنع هذه اللعبة وحدي. شكرًا لوجودك في المدرجات.",
   "studioSignature": "Martin",
   "studioBadgeTitle": "شارتك",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "تعديل",
   "studioCardsViewGallery": "معرض",
   "studioCardsViewGrid": "شبكة",
-  "studioCardsMoreFaces": "المزيد"
+  "studioCardsMoreFaces": "المزيد",
+  "studioSupportBlurb": "هل تريد دعم اللعبة إلى ما بعد الإصدار غير المحدود؟ هذا استوديو رمزي: لا يغيّر شيئًا في اللعبة، بل يضيف لمسات بصرية فقط.",
+  "studioCardsAllCareers": "الكل"
 }

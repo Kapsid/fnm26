@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "Пренос",
   "studioTabKits": "Дресови",
   "studioTabCards": "Картице",
-  "studioSupportIntro": "Већ имаш Unlimited. Ако ипак желиш да допринесеш, ове су за тебе. Мењају само изглед игре, ништа више.",
   "studioSupportPersonal": "Све радим сам. Хвала што си на трибинама.",
   "studioSignature": "Martin",
   "studioBadgeTitle": "Твоја значка",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "Izmeni",
   "studioCardsViewGallery": "Galerija",
   "studioCardsViewGrid": "Mreža",
-  "studioCardsMoreFaces": "Još"
+  "studioCardsMoreFaces": "Još",
+  "studioSupportBlurb": "Желиш ли да подржиш игру и после Unlimited? Ово је симболичан студио: ништа не мења у игри, само додаје визуелне елементе.",
+  "studioCardsAllCareers": "Све"
 }

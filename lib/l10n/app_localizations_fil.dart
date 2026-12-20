@@ -21432,10 +21432,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get studioTabCards => 'Kard';
 
   @override
-  String get studioSupportIntro =>
-      'Mayroon ka nang Unlimited. Kung gusto mo pa ring tumulong, para sa iyo ang mga ito. Binabago lang nila ang itsura ng laro, wala nang iba.';
-
-  @override
   String get studioSupportPersonal =>
       'Ako lang ang gumagawa nito. Salamat sa pagpunta sa stands.';
 
@@ -23916,4 +23912,11 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get studioCardsMoreFaces => 'Iba pa';
+
+  @override
+  String get studioSupportBlurb =>
+      'Gusto mo bang suportahan ang laro lampas pa sa Unlimited? Isa itong simbolikong studio: wala itong binabago sa laro, nagdadagdag lang ito ng mga biswal.';
+
+  @override
+  String get studioCardsAllCareers => 'Lahat';
 }

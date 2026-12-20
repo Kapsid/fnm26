@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "Transmisie",
   "studioTabKits": "Echipamente",
   "studioTabCards": "Cărți",
-  "studioSupportIntro": "Ai deja Unlimited. Dacă tot vrei să contribui, acestea sunt pentru tine. Schimbă doar felul în care arată jocul, nimic mai mult.",
   "studioSupportPersonal": "Fac totul singur. Mulțumesc că ești în tribune.",
   "studioSignature": "Martin",
   "studioBadgeTitle": "Insigna ta",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "Editează",
   "studioCardsViewGallery": "Galerie",
   "studioCardsViewGrid": "Grilă",
-  "studioCardsMoreFaces": "Mai multe"
+  "studioCardsMoreFaces": "Mai multe",
+  "studioSupportBlurb": "Vrei să sprijini jocul și dincolo de Unlimited? Acesta este un studio simbolic: nu schimbă nimic în joc, doar adaugă elemente vizuale.",
+  "studioCardsAllCareers": "Toate"
 }

@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "Broadcast",
   "studioTabKits": "Uniporme",
   "studioTabCards": "Kard",
-  "studioSupportIntro": "Mayroon ka nang Unlimited. Kung gusto mo pa ring tumulong, para sa iyo ang mga ito. Binabago lang nila ang itsura ng laro, wala nang iba.",
   "studioSupportPersonal": "Ako lang ang gumagawa nito. Salamat sa pagpunta sa stands.",
   "studioSignature": "Martin",
   "studioBadgeTitle": "Ang badge mo",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "I-edit",
   "studioCardsViewGallery": "Gallery",
   "studioCardsViewGrid": "Grid",
-  "studioCardsMoreFaces": "Iba pa"
+  "studioCardsMoreFaces": "Iba pa",
+  "studioSupportBlurb": "Gusto mo bang suportahan ang laro lampas pa sa Unlimited? Isa itong simbolikong studio: wala itong binabago sa laro, nagdadagdag lang ito ng mga biswal.",
+  "studioCardsAllCareers": "Lahat"
 }

@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "中継",
   "studioTabKits": "ユニフォーム",
   "studioTabCards": "カード",
-  "studioSupportIntro": "無制限版はもうお持ちです。それでも応援したいという方へ、こちらをどうぞ。変わるのはゲームの見た目だけです。",
   "studioSupportPersonal": "このゲームはひとりで作っています。スタンドにいてくれてありがとう。",
   "studioSignature": "Martin",
   "studioBadgeTitle": "あなたのバッジ",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "編集",
   "studioCardsViewGallery": "ギャラリー",
   "studioCardsViewGrid": "グリッド",
-  "studioCardsMoreFaces": "もっと"
+  "studioCardsMoreFaces": "もっと",
+  "studioSupportBlurb": "無制限版のほかにもゲームを応援したいですか？ここは象徴的なスタジオです。ゲームには一切影響せず、ビジュアルを追加するだけです。",
+  "studioCardsAllCareers": "すべて"
 }

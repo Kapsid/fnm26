@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "转播",
   "studioTabKits": "球衣",
   "studioTabCards": "卡片",
-  "studioSupportIntro": "你已经拥有无限版。如果还想支持一下，这些是为你准备的。只改变游戏外观，别无其他。",
   "studioSupportPersonal": "这个游戏只有我一个人在做。感谢你来到看台。",
   "studioSignature": "Martin",
   "studioBadgeTitle": "你的徽章",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "编辑",
   "studioCardsViewGallery": "画廊",
   "studioCardsViewGrid": "网格",
-  "studioCardsMoreFaces": "更多"
+  "studioCardsMoreFaces": "更多",
+  "studioSupportBlurb": "想在无限版之外继续支持游戏吗？这是一个象征性的工作室：它不会改变游戏中的任何内容，只会增加视觉效果。",
+  "studioCardsAllCareers": "全部"
 }

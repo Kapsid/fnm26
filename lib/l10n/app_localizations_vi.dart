@@ -21238,10 +21238,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studioTabCards => 'Thẻ';
 
   @override
-  String get studioSupportIntro =>
-      'Bạn đã có Unlimited. Nếu vẫn muốn góp thêm một chút, những tấm vé này dành cho bạn. Chúng chỉ thay đổi giao diện của game, không gì hơn.';
-
-  @override
   String get studioSupportPersonal =>
       'Chỉ có mình tôi làm game này. Cảm ơn bạn đã có mặt trên khán đài.';
 
@@ -23717,4 +23713,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get studioCardsMoreFaces => 'Thêm';
+
+  @override
+  String get studioSupportBlurb =>
+      'Bạn muốn ủng hộ trò chơi nhiều hơn cả Unlimited? Đây là một studio mang tính biểu tượng: không thay đổi gì trong trò chơi, chỉ thêm phần hình ảnh.';
+
+  @override
+  String get studioCardsAllCareers => 'Tất cả';
 }

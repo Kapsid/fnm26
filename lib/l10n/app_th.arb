@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "ถ่ายทอดสด",
   "studioTabKits": "ชุดแข่ง",
   "studioTabCards": "การ์ด",
-  "studioSupportIntro": "คุณมี Unlimited อยู่แล้ว ถ้ายังอยากช่วยสนับสนุน ตั๋วเหล่านี้มีไว้ให้คุณ เปลี่ยนแค่หน้าตาของเกม ไม่มีอะไรมากกว่านั้น",
   "studioSupportPersonal": "ผมทำเกมนี้คนเดียว ขอบคุณที่มาอยู่บนอัฒจันทร์",
   "studioSignature": "Martin",
   "studioBadgeTitle": "ป้ายของคุณ",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "แก้ไข",
   "studioCardsViewGallery": "แกลเลอรี",
   "studioCardsViewGrid": "ตาราง",
-  "studioCardsMoreFaces": "เพิ่มเติม"
+  "studioCardsMoreFaces": "เพิ่มเติม",
+  "studioSupportBlurb": "อยากสนับสนุนเกมต่อจาก Unlimited ไหม? นี่คือสตูดิโอเชิงสัญลักษณ์: ไม่เปลี่ยนแปลงอะไรในเกม แค่เพิ่มงานภาพเท่านั้น",
+  "studioCardsAllCareers": "ทั้งหมด"
 }

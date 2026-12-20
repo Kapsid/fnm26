@@ -500,6 +500,50 @@ void main() {
     });
   });
 
+  testWidgets('the Support tab opens on what the Studio is: symbolic, '
+      'visuals only, in a silver-lined panel above everything', (
+    tester,
+  ) async {
+    for (final (code, text) in [
+      (
+        'en',
+        'Want to support the game beyond Unlimited? This is a symbolic '
+            'studio: it changes nothing in the game, it only adds visuals.',
+      ),
+      (
+        'cs',
+        'Chcete hru podpořit i po Unlimited? Tohle je symbolické studio: '
+            'hru nijak nemění, jen přidává vizuály.',
+      ),
+    ]) {
+      await pumpStudio(
+        tester,
+        toggles: false,
+        products: allProducts(),
+        size: const Size(360, 2000),
+        locale: Locale(code),
+      );
+      final blurb = find.byKey(StudioSupportTab.blurbKey);
+      expect(blurb, findsOneWidget, reason: code);
+      expect(
+        find.descendant(of: blurb, matching: find.text(text)),
+        findsOneWidget,
+        reason: code,
+      );
+      // First on the page: above every ticket.
+      final top = tester.getRect(blurb).bottom;
+      for (final p in SupporterPack.sold) {
+        expect(
+          tester.getTopLeft(find.byKey(SupporterTicket.keyFor(p))).dy,
+          greaterThan(top),
+        );
+      }
+      final box = tester.widget<Container>(blurb).decoration! as BoxDecoration;
+      expect(box.border, Border.all(color: AppColors.ySilverMuted));
+      expect(tester.takeException(), isNull, reason: code);
+    }
+  });
+
   testWidgets('a long language still fits on a narrow phone', (tester) async {
     SharedPreferences.setMockInitialValues({
       'supporter.testPacks': ['kits', 'broadcast', 'cards'],

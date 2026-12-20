@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "Uitzending",
   "studioTabKits": "Tenues",
   "studioTabCards": "Kaarten",
-  "studioSupportIntro": "Je hebt Unlimited al. Wil je toch een steentje bijdragen, dan zijn deze voor jou. Ze veranderen alleen hoe het spel eruitziet, verder niets.",
   "studioSupportPersonal": "Ik maak dit helemaal alleen. Bedankt dat je op de tribune zit.",
   "studioSignature": "Martin",
   "studioBadgeTitle": "Je badge",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "Bewerken",
   "studioCardsViewGallery": "Galerij",
   "studioCardsViewGrid": "Raster",
-  "studioCardsMoreFaces": "Meer"
+  "studioCardsMoreFaces": "Meer",
+  "studioSupportBlurb": "Wil je de game ook na Unlimited steunen? Dit is een symbolische studio: hij verandert niets aan het spel, hij voegt alleen visuals toe.",
+  "studioCardsAllCareers": "Alle"
 }

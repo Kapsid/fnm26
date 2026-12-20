@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "Közvetítés",
   "studioTabKits": "Mezek",
   "studioTabCards": "Kártyák",
-  "studioSupportIntro": "Már megvan az Unlimited. Ha ennek ellenére szeretnél még hozzájárulni, ezek neked szólnak. Csak a játék kinézetét változtatják meg, semmi mást.",
   "studioSupportPersonal": "Egyedül készítem az egészet. Köszönöm, hogy ott vagy a lelátón.",
   "studioSignature": "Martin",
   "studioBadgeTitle": "A jelvényed",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "Szerkesztés",
   "studioCardsViewGallery": "Galéria",
   "studioCardsViewGrid": "Rács",
-  "studioCardsMoreFaces": "Több"
+  "studioCardsMoreFaces": "Több",
+  "studioSupportBlurb": "Az Unlimiteden túl is támogatnád a játékot? Ez egy jelképes stúdió: semmit sem változtat a játékon, csak látványelemeket ad hozzá.",
+  "studioCardsAllCareers": "Mind"
 }

@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "Lähetys",
   "studioTabKits": "Peliasut",
   "studioTabCards": "Kortit",
-  "studioSupportIntro": "Sinulla on jo Unlimited. Jos haluat silti tukea, nämä ovat sinulle. Ne muuttavat vain pelin ulkoasua, eivät mitään muuta.",
   "studioSupportPersonal": "Teen tätä ihan yksin. Kiitos, että olet katsomossa.",
   "studioSignature": "Martin",
   "studioBadgeTitle": "Merkkisi",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "Muokkaa",
   "studioCardsViewGallery": "Galleria",
   "studioCardsViewGrid": "Ruudukko",
-  "studioCardsMoreFaces": "Lisää"
+  "studioCardsMoreFaces": "Lisää",
+  "studioSupportBlurb": "Haluatko tukea peliä vielä Unlimitedin jälkeenkin? Tämä on symbolinen studio: se ei muuta pelissä mitään, se vain lisää visuaalista ilmettä.",
+  "studioCardsAllCareers": "Kaikki"
 }

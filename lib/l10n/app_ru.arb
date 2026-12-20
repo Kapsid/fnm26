@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "Трансляция",
   "studioTabKits": "Форма",
   "studioTabCards": "Карточки",
-  "studioSupportIntro": "У тебя уже есть Unlimited. Если всё же хочешь поддержать, эти билеты для тебя. Они меняют только внешний вид игры, ничего больше.",
   "studioSupportPersonal": "Я делаю всё это один. Спасибо, что ты на трибунах.",
   "studioSignature": "Martin",
   "studioBadgeTitle": "Твой значок",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "Изменить",
   "studioCardsViewGallery": "Галерея",
   "studioCardsViewGrid": "Сетка",
-  "studioCardsMoreFaces": "Ещё"
+  "studioCardsMoreFaces": "Ещё",
+  "studioSupportBlurb": "Хочешь поддержать игру и после Unlimited? Это символическая студия: она ничего не меняет в игре, а только добавляет оформление.",
+  "studioCardsAllCareers": "Все"
 }

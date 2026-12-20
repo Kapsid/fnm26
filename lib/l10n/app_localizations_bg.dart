@@ -21475,10 +21475,6 @@ class AppLocalizationsBg extends AppLocalizations {
   String get studioTabCards => 'Карти';
 
   @override
-  String get studioSupportIntro =>
-      'Вече имаш Unlimited. Ако все пак искаш да помогнеш, тези са за теб. Променят само как изглежда играта, нищо повече.';
-
-  @override
   String get studioSupportPersonal =>
       'Правя всичко сам. Благодаря, че си на трибуните.';
 
@@ -23949,4 +23945,11 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get studioCardsMoreFaces => 'Още';
+
+  @override
+  String get studioSupportBlurb =>
+      'Искаш ли да подкрепиш играта и след Unlimited? Това е символично студио: не променя нищо в играта, само добавя визуални елементи.';
+
+  @override
+  String get studioCardsAllCareers => 'Всички';
 }

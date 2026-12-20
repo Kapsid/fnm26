@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "Diretta",
   "studioTabKits": "Divise",
   "studioTabCards": "Carte",
-  "studioSupportIntro": "Hai già Illimitato. Se vuoi comunque dare una mano, questi sono per te. Cambiano l'aspetto del gioco, niente di più.",
   "studioSupportPersonal": "Faccio tutto da solo. Grazie di essere sugli spalti.",
   "studioSignature": "Martin",
   "studioBadgeTitle": "Il tuo badge",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "Modifica",
   "studioCardsViewGallery": "Galleria",
   "studioCardsViewGrid": "Griglia",
-  "studioCardsMoreFaces": "Altri"
+  "studioCardsMoreFaces": "Altri",
+  "studioSupportBlurb": "Vuoi sostenere il gioco anche oltre Illimitato? Questo è uno studio simbolico: non cambia nulla nel gioco, aggiunge solo elementi visivi.",
+  "studioCardsAllCareers": "Tutte"
 }

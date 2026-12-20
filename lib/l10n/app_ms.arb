@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "Siaran",
   "studioTabKits": "Jersi",
   "studioTabCards": "Kad",
-  "studioSupportIntro": "Anda sudah ada Tanpa Had. Jika masih mahu menyumbang, tiket ini untuk anda. Ia hanya mengubah rupa permainan, tidak lebih.",
   "studioSupportPersonal": "Saya seorang sahaja yang membuat permainan ini. Terima kasih kerana berada di stadium.",
   "studioSignature": "Martin",
   "studioBadgeTitle": "Lencana anda",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "Sunting",
   "studioCardsViewGallery": "Galeri",
   "studioCardsViewGrid": "Grid",
-  "studioCardsMoreFaces": "Lagi"
+  "studioCardsMoreFaces": "Lagi",
+  "studioSupportBlurb": "Mahu menyokong permainan ini melebihi Tanpa Had? Ini studio simbolik: ia tidak mengubah apa-apa dalam permainan, hanya menambah visual.",
+  "studioCardsAllCareers": "Semua"
 }

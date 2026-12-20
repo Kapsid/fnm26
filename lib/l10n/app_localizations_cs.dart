@@ -21783,10 +21783,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get studioTabCards => 'Karty';
 
   @override
-  String get studioSupportIntro =>
-      'Neomezené FNM už máte. Pokud byste přesto chtěli přispět, tyhle jsou pro vás. Mění jen vzhled hry, nic víc.';
-
-  @override
   String get studioSupportPersonal =>
       'Dělám to celé sám. Díky, že jste v hledišti.';
 
@@ -24256,4 +24252,11 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studioCardsMoreFaces => 'Další';
+
+  @override
+  String get studioSupportBlurb =>
+      'Chcete hru podpořit i po Unlimited? Tohle je symbolické studio: hru nijak nemění, jen přidává vizuály.';
+
+  @override
+  String get studioCardsAllCareers => 'Všechny';
 }

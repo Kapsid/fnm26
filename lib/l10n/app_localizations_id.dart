@@ -21302,10 +21302,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get studioTabCards => 'Kartu';
 
   @override
-  String get studioSupportIntro =>
-      'Kamu sudah punya Unlimited. Kalau masih ingin ikut mendukung, tiket ini untukmu. Hanya mengubah tampilan game, tidak lebih.';
-
-  @override
   String get studioSupportPersonal =>
       'Aku membuat game ini sendirian. Terima kasih sudah hadir di tribun.';
 
@@ -23774,4 +23770,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get studioCardsMoreFaces => 'Lainnya';
+
+  @override
+  String get studioSupportBlurb =>
+      'Ingin mendukung game ini lebih dari sekadar Unlimited? Ini studio simbolis: tidak mengubah apa pun dalam game, hanya menambahkan visual.';
+
+  @override
+  String get studioCardsAllCareers => 'Semua';
 }
