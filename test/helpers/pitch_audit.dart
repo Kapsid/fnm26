@@ -614,10 +614,15 @@ class PitchAudit {
           final dist = shot.from.distanceTo(shot.to);
           note('block distance (m)', dist);
           // A free kick is blocked by its wall; anything else by a man
-          // right on the shooter.
-          final reach = m.origin == ShotOrigin.directFreeKick
-              ? wallDistance + 1.2
-              : 3.0;
+          // right on the shooter, or (open play, 2026-12-20: 3.0 m before)
+          // one a few strides out in its line: a chance timed to its plain
+          // length is struck when any other is, not held until its man is
+          // on him (held, a block was struck 0.26 s after it was due).
+          final reach = switch (m.origin) {
+            ShotOrigin.directFreeKick => wallDistance + 1.2,
+            ShotOrigin.openPlay => 6.5,
+            _ => 3.0,
+          };
           if (dist > reach) {
             fail(shot.t0, 'blocked ${dist.toStringAsFixed(1)} m out');
           }

@@ -28,10 +28,17 @@ import '../../helpers/pitch_match_lab.dart';
 /// against a 1% critical 0.107; base 0.053 and 0.067).
 const int _seeds = 160;
 
-/// Matches scanned at each other speed: 60 as before (at 160 the quickest
-/// shows a first strike timed apart for a goal, KS D 0.132 against 0.107,
-/// as it did before the 2026-12-20 patterns: left for its own fix).
-const int _speedSeeds = 60;
+/// Matches scanned at each other speed: 160 since 2026-12-20 (60 before:
+/// at 160 the quickest told a goal by its strike, KS D of the time to it
+/// 0.127 and of how much of the move is seen 0.143 against a 1% critical
+/// 0.104. A block was held after it was due until its man stood square
+/// in its path, a header that came to nothing was never set up by a
+/// team-mate, and a rebound's follow-up to a save or a miss came sooner
+/// after the parry than a goal's. Since, the time to the strike 0.051,
+/// 0.040 and 0.047 at slow, fast and the quickest, how much is seen
+/// 0.061, 0.044 and 0.082; at mid 0.041 and 0.058, 0.074 and 0.099
+/// before).
+const int _speedSeeds = 160;
 
 Duration _at(double t) => Duration(microseconds: (t * 1e6).round());
 

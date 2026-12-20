@@ -346,8 +346,11 @@ class _Rebound {
         // drop: stood where the cut put him, he had twenty metres to make
         // up after the parry, and the keeper stood on the ball for him.
         // A couple of strides behind the ball, so as to be clearly
-        // onside when it is struck.
-        if (_goal) {
+        // onside when it is struck. A chance timed to its plain length
+        // whatever it ends in (2026-12-20: stood where the cut put him by
+        // the drop, the follow-up to a save or a miss was struck 0.35 s
+        // sooner after the parry than a goal's).
+        if (_goal || p._plain) {
           final d = math.min(p.depthOf(tap), p.depthOf(now.ball) - 2.5);
           return (
             target: p.keepOnside(now, p.at(d, p.latOf(tap))),

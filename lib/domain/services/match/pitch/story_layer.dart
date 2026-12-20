@@ -816,6 +816,9 @@ const double _safeGap = 0.9;
 /// How fast a man runs on to a ball played into space for him (m/s).
 const double _runMeet = 7.5;
 
+/// How long before the final whistle the men ease up ([_Builder._step]).
+const double _whistleEase = 0.8;
+
 /// How much two shirts may overlap on screen when neither has to be where
 /// he is, and how hard a man steps off one he stands on (m/s).
 const double _screenRoom = 0.05;
@@ -3802,6 +3805,13 @@ class _Builder {
       }
       final walker = a.walkStart != null;
       v = v.capped(math.max(maxSpeed, maxSpeed > 0 && !walker ? 2.0 : 0.0));
+      // Into the final whistle every man eases up, none caught in full
+      // stride as the picture stops (2026-12-20: a match ending with men
+      // at a run left them running on the spot after it).
+      final left = total - t1;
+      if (left < _whistleEase) {
+        v = v.capped(_hardSpeed * math.max(0.0, left) / _whistleEase);
+      }
       // Stepping off a man on screen comes on top of his run.
       v = v + push;
       final dv = (v - a.vel).capped(_accel * dt);
