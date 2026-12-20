@@ -17,6 +17,15 @@ const Duration kGoalBannerSlide = Duration(milliseconds: 280);
 /// seen, even at the fastest speed (1.1 s of pause and 0.7 s more, as it
 /// always was). The banner's whole life: out, held, back in.
 const Duration kGoalFlashHold = Duration(milliseconds: 1800);
+
+/// How long the Timeline holds the clock for the video referee's check of
+/// a goal: the same for every call, so its length never tells it.
+const Duration kVarCheckHold = Duration(milliseconds: 2200);
+
+/// How long the Timeline shows his call against a goal ("goal disallowed:
+/// offside") before play goes on; a goal he lets stand has its own flash
+/// ([kGoalFlashHold]) instead.
+const Duration kVarCallHold = Duration(milliseconds: 1800);
 const Duration _kGoalPulse = Duration(milliseconds: 700);
 
 /// How long the silver plate's sheen takes to sweep across it on a goal.

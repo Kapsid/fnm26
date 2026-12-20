@@ -59,7 +59,6 @@ class VarCheckOverlay extends StatefulWidget {
   /// capitals).
   static String textOf(AppLocalizations l, VarCheckShow v, VarStage stage) =>
       switch ((stage, v.review)) {
-        (VarStage.checking, VarReview.onside) => l.pitchVarCheckingOffside,
         (
           VarStage.checking,
           VarReview.redUpheld || VarReview.redToYellow,
@@ -67,6 +66,8 @@ class VarCheckOverlay extends StatefulWidget {
           l.pitchVarCheckingRed,
         (VarStage.checking, VarReview.yellowToRed) =>
           l.pitchVarCheckingChallenge,
+        // Every goal's check reads the same, whatever the call: "checking
+        // offside" over a flag that went up only ever ended one way.
         (VarStage.checking, _) => l.pitchVarCheckingGoal,
         (VarStage.decided, VarReview.confirmed) => l.pitchVarConfirmed,
         (VarStage.decided, VarReview.offside) => l.pitchVarDisallowedOffside,

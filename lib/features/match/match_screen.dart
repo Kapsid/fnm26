@@ -41,6 +41,8 @@ import 'package:fnm/domain/services/match/match_atmosphere.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
 import 'package:fnm/domain/services/match/penalty_takers.dart';
+import 'package:fnm/domain/services/match/pitch/match_officials.dart'
+    show VarStage;
 import 'package:fnm/domain/services/match/pitch/moment_staging.dart'
     show ShootoutCast, ShootoutStaging;
 import 'package:fnm/domain/services/match/same_day_results.dart';
@@ -272,8 +274,20 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   bool _committing = false;
 
   /// The goal currently flashed on the "GOAL!" overlay (null when hidden).
+  /// On the Timeline a goal the video referee checks takes the overlay
+  /// for his check first ([_varStage]), and only then, if it stands, for
+  /// the goal.
   MatchEvent? _goalFlash;
   Timer? _flashTimer;
+
+  /// Where the Timeline's video referee check of [_goalFlash] stands: null
+  /// when it is no check (or the goal has been given), checking, or his
+  /// call against it on show (see [_VarFlash]).
+  VarStage? _varStage;
+
+  /// Every goal whose video referee check has been seen through, on either
+  /// view: never checked again when the views hand a minute over.
+  final Set<MatchEventKey> _varDone = {};
 
   /// Goals that came into view while another goal's flash was out (two in
   /// one minute): each gets its own flash and buzz, in turn.
@@ -422,20 +436,33 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   /// minute, its next tick shows them before moving on.
   Set<MatchEventKey> _held = const {};
 
-  /// On the 2D TV, the goals the video referee goes on to chalk off that
-  /// have gone in and whose call is still to come (see
-  /// `PitchPlayback.provisional`): until then they are goals like any other.
-  Set<MatchEventKey> _pitchBallIn = const {};
+  /// On the 2D TV, the goals the video referee is checking: gone in, his
+  /// call still to come (see `PitchPlayback.underReview`).
+  Set<MatchEventKey> _pitchUnderReview = const {};
 
-  /// Whether [e] is, for now, shown as the goal it looks like although the
-  /// video referee chalks it off: a goal must look and feel the same as the
-  /// ball goes in, checked or not, or the missing buzz gives his call away.
-  /// On the 2D TV, from the ball going in to his call; on the Timeline
-  /// (which has no check to show), while its "GOAL!" flash is out.
-  bool _provisional(MatchEvent e) {
-    if (e.type != MatchEventType.disallowedGoal) return false;
-    if (_onPitch) return _pitchBallIn.contains(_keyOf(e));
-    return identical(_goalFlash, e) || _goalQueue.any((q) => identical(q, e));
+  /// Whether [e] is a goal the video referee checks (one he lets stand or
+  /// one he chalks off).
+  static bool _checked(MatchEvent e) =>
+      (e.type == MatchEventType.goal ||
+          e.type == MatchEventType.disallowedGoal) &&
+      (e.varReview?.onGoal ?? false);
+
+  /// Whether [e] is a goal the video referee is checking now: in the net,
+  /// his call still to come. Until it is made, nothing on the screen tells
+  /// it: not the score, the scorer and his assist, the Timeline, the stats,
+  /// the ratings or the momentum, and not "offside" or "foul" either. A
+  /// goal he lets stand and one he chalks off look the same until then.
+  /// On the 2D TV, from the ball going in to his call; on the Timeline,
+  /// while its check is on the overlay (or waiting its turn for it).
+  bool _underReview(MatchEvent e) {
+    if (!_checked(e)) return false;
+    // The Timeline's check on the overlay, on whichever view now.
+    if (identical(_goalFlash, e) && _varStage != null) {
+      return _varStage == VarStage.checking;
+    }
+    if (_onPitch) return _pitchUnderReview.contains(_keyOf(e));
+    return !_varDone.contains(_keyOf(e)) &&
+        _goalQueue.any((q) => identical(q, e));
   }
 
   /// The final whistle has gone (the shootout's taker sheet).
@@ -892,8 +919,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   }
 
   /// Whether [e] went in as a goal: one that stands, or one the video
-  /// referee chalks off later (flashed and felt the same, see
-  /// [_provisional]).
+  /// referee chalks off later (felt the same as it goes in, and checked
+  /// the same, see [_underReview]).
   static bool _goesInAsGoal(MatchEvent e) =>
       e.type == MatchEventType.goal || e.type == MatchEventType.disallowedGoal;
 
@@ -935,27 +962,60 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
 
   /// Puts [e] on the goal flash and buzzes for it; when it clears, the
   /// next goal waiting has its turn, or play goes on.
+  ///
+  /// On the Timeline a goal the video referee checks is his first: the
+  /// buzz as it goes in, then "VAR: checking goal" for [kVarCheckHold],
+  /// the same for every call ([_varStage]); then the goal's own flash if
+  /// it stands, or his call ("goal disallowed: offside") for
+  /// [kVarCallHold] if it does not. (The 2D TV shows his check on the
+  /// picture, and flashes a goal he lets stand with his call.)
   void _showGoalFlash(MatchEvent e) {
     _goalFlash = e;
+    _varStage = null;
     if (_goalsFelt.add(_keyOf(e))) {
       MatchFeedback.goal(ref.read(soundHapticsEnabledProvider));
     }
     _pitchClock?.pause();
     _flashTimer?.cancel();
-    _flashTimer = Timer(kGoalFlashHold, () {
-      if (!mounted) return;
-      if (_goalQueue.isNotEmpty) {
-        setState(() => _showGoalFlash(_goalQueue.removeAt(0)));
-        return;
-      }
-      setState(() => _goalFlash = null);
-      // Resume only if nothing else has taken over the clock (half-time in
-      // the same minute, a manual pause, or full time) — those paths own
-      // their own resume. Injuries no longer pause play.
-      if (_playing && !_clockDone && !_atInterval) {
-        _restartTimer();
-      }
+    if (_checked(e) && !_onPitch && !_varDone.contains(_keyOf(e))) {
+      _varStage = VarStage.checking;
+      _flashTimer = Timer(kVarCheckHold, () {
+        if (!mounted) return;
+        setState(() {
+          _varDone.add(_keyOf(e));
+          if (e.type == MatchEventType.goal) {
+            _varStage = null;
+            _flashTimer = Timer(kGoalFlashHold, _goalFlashCleared);
+          } else {
+            _varStage = VarStage.decided;
+            _flashTimer = Timer(kVarCallHold, _goalFlashCleared);
+          }
+        });
+      });
+      return;
+    }
+    _varDone.add(_keyOf(e));
+    _flashTimer = Timer(kGoalFlashHold, _goalFlashCleared);
+  }
+
+  /// The goal flash (or the video referee's call) has had its time: the
+  /// next goal waiting has its turn, or play goes on.
+  void _goalFlashCleared() {
+    if (!mounted) return;
+    if (_goalQueue.isNotEmpty) {
+      setState(() => _showGoalFlash(_goalQueue.removeAt(0)));
+      return;
+    }
+    setState(() {
+      _goalFlash = null;
+      _varStage = null;
     });
+    // Resume only if nothing else has taken over the clock (half-time in
+    // the same minute, a manual pause, or full time) — those paths own
+    // their own resume. Injuries no longer pause play.
+    if (_playing && !_clockDone && !_atInterval) {
+      _restartTimer();
+    }
   }
 
   /// The manager's own players sent off so far in this match.
@@ -1375,13 +1435,22 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       baseline: baseline,
       minute: _minute,
       wobble: wobble,
+      // A goal the video referee is checking leans the needle as any goal
+      // to come does, whichever way his call goes, and swings it only once
+      // he lets it stand; one he chalks off leans it the same until his
+      // call, then drops out.
       goals: [
         for (final e in _result?.events ?? const <MatchEvent>[])
-          if (e.type == MatchEventType.goal)
+          if (e.type == MatchEventType.goal ||
+              (e.type == MatchEventType.disallowedGoal &&
+                  (!_reached(e) || _underReview(e))))
             (
               minute: e.minute,
               home: e.teamNationId == homeId,
-              reached: _reached(e),
+              reached:
+                  e.type == MatchEventType.goal &&
+                  _reached(e) &&
+                  !_underReview(e),
             ),
       ],
       // The engine's REAL momentum (the mechanic that actually shifted the
@@ -1639,9 +1708,12 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       // line with the net still.
       final stop = _pc.dueStop(
         clock.value,
-        (e) => _goesInAsGoal(e)
-            ? !_goalsAnnounced.contains(_keyOf(e))
-            : !_reached(e) && _stopsForSquad(e),
+        (e) => switch (e.type) {
+          MatchEventType.goal => !_goalsAnnounced.contains(_keyOf(e)),
+          // Chalked off: nothing to flash, nothing to stop for.
+          MatchEventType.disallowedGoal => false,
+          _ => !_reached(e) && _stopsForSquad(e),
+        },
       );
       if (stop != null) _pc.jump(stop);
     }
@@ -1665,20 +1737,21 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
           }
         : null;
     final now = _pc.read(minute: _minute, added: _added, held: _held);
-    // A goal the video referee chalks off later, gone in, his call to come.
+    // A goal the video referee is checking: gone in, his call to come.
     final t = _pitchClock!.value;
-    final ballIn = <MatchEventKey>{
+    final underReview = <MatchEventKey>{
       for (var i = 0; i < events.length; i++)
-        if (_pitch!.provisional(i, t)) _keyOf(events[i]),
+        if (_pitch!.underReview(i, t)) _keyOf(events[i]),
     };
-    // The goals whose hold play has reached (the ball in, the net rippled:
-    // see `PitchPlayback.holdAt`), not yet flashed: each flashed and felt
-    // as the goal it looks like, once ([_flashGoal] never announces a goal
-    // twice, so neither his call nor a switch of view buzzes for it again).
+    // The goals whose hold play has reached (the ball in, the net rippled;
+    // a goal the video referee checks, his call: see
+    // `PitchPlayback.holdAt`), not yet flashed: each flashed once
+    // ([_flashGoal] never announces a goal twice, so a switch of view
+    // never flashes it again). One he chalks off is never flashed.
     final dueGoals = announce
         ? [
             for (var i = 0; i < events.length; i++)
-              if (_goesInAsGoal(events[i]) &&
+              if (events[i].type == MatchEventType.goal &&
                   _pitch!.holdReached(i, t) &&
                   !_goalsAnnounced.contains(_keyOf(events[i])))
                 events[i],
@@ -1701,15 +1774,15 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
         now.added != _added ||
         now.held.length != _held.length ||
         !now.held.every(_held.contains) ||
-        ballIn.length != _pitchBallIn.length ||
-        !ballIn.every(_pitchBallIn.contains);
+        underReview.length != _pitchUnderReview.length ||
+        !underReview.every(_pitchUnderReview.contains);
     if (!changed) return;
     final arrived = <MatchEvent>[];
     setState(() {
       _minute = now.minute;
       _added = now.added;
       _held = now.held;
-      _pitchBallIn = ballIn;
+      _pitchUnderReview = underReview;
       if (before == null) return;
       _checkElsewhere();
       MatchEvent? notice;
@@ -1717,6 +1790,10 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       for (final e in events) {
         final key = _keyOf(e);
         if (!_reached(e) || before.contains(key)) continue;
+        // The video referee's call is in: his check is seen through, and
+        // a goal he chalks off has nothing more to announce.
+        if (_checked(e)) _varDone.add(key);
+        if (e.type == MatchEventType.disallowedGoal) _goalsAnnounced.add(key);
         if (flashesAsEvent(e)) notice = e;
         if (e.type == MatchEventType.redCard) red = e;
         arrived.add(e);
@@ -1759,6 +1836,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
         var a = 0;
         for (final e in events) {
           if (e.type != MatchEventType.goal || e.minute > m) continue;
+          if (_underReview(e)) continue;
           if (e.teamNationId == homeId) {
             h++;
           } else {
@@ -1847,7 +1925,14 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       _elsewhere = null;
       _added = _stoppage;
       _held = const {};
-      _pitchBallIn = const {};
+      _pitchUnderReview = const {};
+      // A video referee check on the Timeline's overlay: the whistle has
+      // gone, the result says the rest.
+      if (_varStage != null) {
+        _flashTimer?.cancel();
+        _goalFlash = null;
+        _varStage = null;
+      }
       _whistled = true;
       _playing = false;
       // A skip taken AT an interval must not leave its panel sitting over the
@@ -2518,16 +2603,13 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
               // Extra-time events are the engine's own, minutes 91-120, so the
               // clock reveals them like the ninety's.
               //
-              // A goal the video referee goes on to chalk off is shown as the
-              // goal it looks like until his call (see [_provisional]): on
-              // the score, the scorers and the Timeline alike.
+              // A goal the video referee is checking is not shown until his
+              // call, whichever way it goes (see [_underReview]): not on the
+              // score, the scorers, the Timeline, the stats or the ratings.
               final ftNow = _fullTime;
               final shown = [
                 for (final e in r.events)
-                  if (!ftNow && _provisional(e))
-                    e.reviewed(VarReview.confirmed)
-                  else if (_reached(e))
-                    e,
+                  if (_reached(e) && (ftNow || !_underReview(e))) e,
               ];
               final timelineEvents = [...shown]
                 ..sort((a, b) {
@@ -2579,6 +2661,17 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                   liveHome;
               final homeScore = ft ? shownHome : liveHome;
               final awayScore = ft ? shownAway : liveAway;
+              // The goals the video referee is checking, each side's.
+              final reviewed = ft
+                  ? const <MatchEvent>[]
+                  : [
+                      for (final e in r.events)
+                        if (_underReview(e)) e,
+                    ];
+              final reviewedHome = reviewed
+                  .where((e) => e.teamNationId == homeId)
+                  .length;
+              final reviewedAway = reviewed.length - reviewedHome;
               // The atmosphere as of the minute shown: the stands follow it.
               final atmosphere = _atmosphereNow(preview, shown);
               // Red cards shown so far, marked on the 2D TV's bar for the
@@ -2636,6 +2729,9 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
               // banner stands for the goal flash's card over the picture.
               final bug = !tablet && _onPitch;
               final bugTheme = bug ? finalsTheme : null;
+              // The goal on the flash, once it is one: never while the video
+              // referee checks it, nor with his call against it.
+              final goalShown = _varStage == null ? _goalFlash : null;
               final clockLabel = ft
                   ? (decidedByShootout
                         ? l.matchClockFullTimePenalties
@@ -2697,8 +2793,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                 compact: bug,
                 homeColor: homeC,
                 awayColor: awayC,
-                goal: bug ? _goalFlash : null,
-                goalForHome: _goalFlash?.teamNationId == homeId,
+                goal: bug ? goalShown : null,
+                goalForHome: goalShown?.teamNationId == homeId,
                 notice: bug && _redFlash == null ? _eventFlash : null,
                 noticeForHome: _eventFlash?.teamNationId == homeId,
                 bugTheme: bugTheme,
@@ -3034,12 +3130,21 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                 // A substitution pops up on the 2D TV only: the phone shows it
                 // as the banner under the score bug, the tablet on its TV
                 // header's strip. The Timeline never pops it up.
-                if (_goalFlash != null && !bug && !tabletTv)
+                if (goalShown != null && !bug && !tabletTv)
                   _GoalFlash(
-                    event: _goalFlash!,
-                    flagCode: code(_goalFlash!.teamNationId),
+                    event: goalShown,
+                    flagCode: code(goalShown.teamNationId),
                     goalNumber: homeScore + awayScore,
-                    color: _goalFlash!.teamNationId == homeId ? homeC : awayC,
+                    color: goalShown.teamNationId == homeId ? homeC : awayC,
+                  ),
+                // The Timeline's video referee check, then his call against
+                // a goal (one he lets stand has its own flash): on every
+                // view, should the manager switch while it is out.
+                if (_goalFlash case final e? when _varStage != null)
+                  _VarFlash(
+                    event: e,
+                    stage: _varStage!,
+                    flagCode: code(e.teamNationId),
                   ),
                 // A goal in another match of the day, up from the foot of the
                 // screen, on the Pitch and the Timeline alike.
@@ -3164,8 +3269,13 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                             names: _pc.names,
                             onReady: _syncPitchClock,
                             shootout: _stage,
-                            // The fans follow the header's score.
-                            score: (home: homeScore, away: awayScore),
+                            // The fans follow the header's score, and a goal
+                            // the video referee is checking: in the net, it
+                            // is cheered whichever way his call will go.
+                            score: (
+                              home: homeScore + reviewedHome,
+                              away: awayScore + reviewedAway,
+                            ),
                             atmosphere: atmosphere,
                           ),
                         ),
@@ -3296,8 +3406,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                           live: !ft,
                           homeColor: homeC,
                           awayColor: awayC,
-                          goal: _goalFlash,
-                          goalForHome: _goalFlash?.teamNationId == homeId,
+                          goal: goalShown,
+                          goalForHome: goalShown?.teamNationId == homeId,
                           theme: finalsTheme,
                           homeNationId: homeId,
                           homeReds: homeReds,

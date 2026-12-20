@@ -258,7 +258,10 @@ String pitchVarLine(
         l.pitchComVarYellowCheck1,
         l.pitchComVarYellowCheck2(p),
       ],
-      _ => [l.pitchComVarCheck1, l.pitchComVarCheck2(p)],
+      // A goal's: the same words whatever the call, and no name. Said as
+      // the ball goes in, in place of the goal's own line, it must not
+      // put a scorer to a goal that may yet come off.
+      _ => [l.pitchComVarCheck1],
     });
   }
   final line = pick(switch (v.review) {

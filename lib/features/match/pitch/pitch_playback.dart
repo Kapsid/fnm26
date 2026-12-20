@@ -39,7 +39,7 @@ class PitchPlayback {
     _reveal = _revealTimes(script, varChecks);
     _ballIn = {
       for (final v in varChecks)
-        if (v.disallowed) v.eventIndex: v.goalAt,
+        if (!v.onCard) v.eventIndex: v.goalAt,
     };
     _hold = _goalHolds(script, _reveal, _ballIn);
     _lines = _commentaryCues(script, varChecks);
@@ -117,23 +117,25 @@ class PitchPlayback {
       ? null
       : pacer.screenAt(106, 0);
 
-  /// The screen second at which `result.events[i]` shows.
+  /// The screen second at which `result.events[i]` shows. An event the
+  /// video referee checks (a goal, one chalked off, a card) shows with his
+  /// call, whatever it is: until then nothing on the screen may tell it.
   double revealAt(int i) => _reveal[i];
 
   /// Whether `result.events[i]` has shown by screen time [t].
   bool shown(int i, Duration t) => _reveal[i] <= _secs(t) + _slack;
 
-  /// For a goal the video referee goes on to chalk off (a
-  /// `MatchEventType.disallowedGoal`, which itself shows only with his
-  /// call), the screen second the ball goes in; null for every other event.
-  /// Until the call it is a goal like any other, to the eye and the hand:
-  /// it is flashed, felt and counted as one, so the check gives nothing
-  /// away before it is made.
+  /// For a goal the video referee checks (one he lets stand or one he
+  /// chalks off: either shows only with his call), the screen second the
+  /// ball goes in; null for every other event. From then to the call it is
+  /// felt as a goal (the buzz as the ball goes in, as for any goal), and
+  /// nothing else: not on the score, the scorers or the Timeline, so the
+  /// check gives nothing away before it is made.
   double? ballInAt(int i) => _ballIn[i];
 
-  /// When `result.events[i]` stops play as a goal: as the ball goes in for
-  /// one the video referee chalks off later ([ballInAt]), as it shows
-  /// otherwise ([revealAt]).
+  /// When the ball goes in for `result.events[i]`: as it goes in for one
+  /// the video referee checks ([ballInAt]), as it shows otherwise
+  /// ([revealAt]).
   double stopAt(int i) => _ballIn[i] ?? _reveal[i];
 
   /// Whether play has reached [stopAt] for `result.events[i]` by screen
@@ -143,7 +145,8 @@ class PitchPlayback {
   /// When the screen holds play for `result.events[i]` (its flash, its
   /// pause): a goal once the ball has gone in and the net has rippled
   /// ([goalRunOn] past [stopAt]), so the picture never freezes on the ball
-  /// at the line with the net still; any other event at [stopAt].
+  /// at the line with the net still; a goal the video referee checks with
+  /// his call ([revealAt]); any other event at [stopAt].
   double holdAt(int i) => _hold[i] ?? stopAt(i);
 
   /// Whether play has reached [holdAt] for `result.events[i]` by screen
@@ -171,7 +174,12 @@ class PitchPlayback {
           e.type != MatchEventType.disallowedGoal) {
         continue;
       }
-      final base = ballIn[i] ?? reveal[i];
+      // Checked: held for the flash with the call, the net long still.
+      if (ballIn.containsKey(i)) {
+        out[i] = reveal[i];
+        continue;
+      }
+      final base = reveal[i];
       var hold = base + goalRunOn;
       for (final c in cuts) {
         if (c > base + 1e-6) {
@@ -193,9 +201,9 @@ class PitchPlayback {
     return out;
   }
 
-  /// Whether `result.events[i]` is a goal still to be chalked off that has
-  /// gone in by screen time [t], its call not yet made (see [ballInAt]).
-  bool provisional(int i, Duration t) {
+  /// Whether `result.events[i]` is a goal the video referee is checking at
+  /// screen time [t]: the ball in, his call not yet made (see [ballInAt]).
+  bool underReview(int i, Duration t) {
     final at = _ballIn[i];
     return at != null && at <= _secs(t) + _slack && !shown(i, t);
   }
@@ -243,13 +251,13 @@ class PitchPlayback {
         if (i >= 0) out[i] = w.end;
       }
     }
-    // A goal chalked off shows as the video referee gives the call; one
-    // he confirms stood from the moment it went in. A card he changes
-    // shows as the card it ends on goes up; a red he upholds, as it was
-    // shown.
+    // Whatever the video referee checks shows as he gives the call, the
+    // same for every call: a goal he lets stand as one he chalks off, a
+    // red he upholds as one he takes back. Shown earlier, the one that
+    // stood was on the score (or the bar's red marks) through the check
+    // while the other was not, and gave the call away before it was made.
     for (final v in checks) {
-      final late = v.disallowed || (v.onCard && v.review.overturned);
-      if (late && valid(v.eventIndex)) out[v.eventIndex] = v.decisionAt;
+      if (valid(v.eventIndex)) out[v.eventIndex] = v.decisionAt;
     }
     // Never outside its own minute: the minute rule and the screen time
     // must agree on which minute an event belongs to. (The first instant of
@@ -364,6 +372,11 @@ class PitchPlayback {
     List<VarCheckShow> checks,
   ) {
     final r = s.result;
+    // The goals the video referee checks, by their shot.
+    final checkOf = Map<MatchMoment, VarCheckShow>.identity();
+    for (final v in checks) {
+      if (!v.onCard) checkOf[v.moment] = v;
+    }
     final inWindow = Set<MatchMoment>.identity();
     for (final w in s.windows) {
       inWindow.addAll(w.moments);
@@ -406,6 +419,11 @@ class PitchPlayback {
     }
 
     _Cue shotCue(double t, ShotMoment m, [StagedWindow? w]) {
+      // One the video referee checks: as it goes in, the check, and
+      // nothing that names the scorer or puts the goal on the score (see
+      // [pitchVarLine]). The call says the rest.
+      final check = checkOf[m];
+      if (check != null) return _Cue(t, check: check);
       final g = m.goalEventIndex;
       // One the video referee chalks off later is a goal as it goes in.
       final goal = m.outcome.inNet;
@@ -491,18 +509,18 @@ class PitchPlayback {
         }
       }
     }
-    // The video referee's check, and his call with the score as it stands.
+    // The video referee's check (a goal's is said as it goes in), and his
+    // call with the score as it stands.
     for (final v in checks) {
-      out
-        ..add(_Cue(v.checkFrom, check: v))
-        ..add(
-          _Cue(
-            v.decisionAt,
-            check: v,
-            decided: true,
-            score: v.onCard ? null : scoreAfter(v.eventIndex),
-          ),
-        );
+      if (v.onCard) out.add(_Cue(v.checkFrom, check: v));
+      out.add(
+        _Cue(
+          v.decisionAt,
+          check: v,
+          decided: true,
+          score: v.onCard ? null : scoreAfter(v.eventIndex),
+        ),
+      );
     }
     // Stable: lines of one window keep their order on a tie.
     final indexed = [for (var i = 0; i < out.length; i++) (i, out[i])]

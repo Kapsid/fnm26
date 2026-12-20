@@ -434,9 +434,9 @@ class PitchModeController {
   /// The screen time of the first event that stops play ([stops]: a goal,
   /// an injury to one of the manager's own, not yet shown) that play has
   /// run past since the clock was last read, however long the frame was.
-  /// A goal stops it once the ball has gone in and the net has rippled,
-  /// one the video referee chalks off later as one he lets stand does (see
-  /// `PitchPlayback.holdAt`). A [jump] is not play and stops nowhere.
+  /// A goal stops it once the ball has gone in and the net has rippled; one
+  /// the video referee checks, with his call (see `PitchPlayback.holdAt`).
+  /// A [jump] is not play and stops nowhere.
   Duration? dueStop(Duration t, bool Function(MatchEvent e) stops) {
     final pb = _playback;
     if (pb == null || t <= _lastT) return null;

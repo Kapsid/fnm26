@@ -127,7 +127,98 @@ void main() {
     expect(find.text('Awards 2027'), findsNothing);
     await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
-    expect(await comp.unreadMessageCount(careerId), 2);
+    // Held from the inbox's count as well, and still unread behind it.
+    expect(await comp.unreadMessageCount(careerId), 0);
+    final held = await comp.messages(careerId, includeHeld: true);
+    expect(held.where((m) => m.category == 'award' && !m.read), hasLength(2));
+  });
+
+  group('the gala results wait for the gala', () {
+    const year = 2027;
+
+    /// Files [year]'s vote (its ceremony due) and the manager's own men
+    /// honoured, as the vote does, and a ranking message beside them.
+    Future<void> fileGala({bool due = true}) async {
+      await container
+          .read(careerRepositoryProvider)
+          .updateInGameDate(careerId, DateTime(year + 1, 1, 2));
+      if (due) await comp.markDrawWatched(careerId, 0, potyDueKind(year));
+      await comp.addMessage(
+        careerId: careerId,
+        dedupKey: 'poty:$year',
+        category: 'award',
+        title: 'Player of the Year $year',
+        body: 'Results $year',
+        year: year,
+      );
+      await comp.addMessage(
+        careerId: careerId,
+        dedupKey: 'galaOwn:$year',
+        category: 'award',
+        title: 'Your men honoured $year',
+        body: 'Honoured $year',
+        year: year,
+      );
+      await addMessage('a', 'World ranking · #7');
+    }
+
+    Future<List<String>> inbox() async => [
+      for (final m in (await container.read(
+        messageInboxProvider(careerId).future,
+      )).messages)
+        m.title,
+    ];
+
+    test('while its ceremony waits: not in the inbox, its unread badge, '
+        'nor the hub\'s inbox panel (the same inbox)', () async {
+      await fileGala();
+      expect(await inbox(), ['World ranking · #7']);
+      expect(
+        await container.read(unreadMessagesProvider(careerId).future),
+        1,
+      );
+      expect(await comp.unreadMessageCount(careerId), 1);
+      // "Mark all read" never reads them unseen.
+      await comp.markMessagesRead(careerId);
+      final all = await comp.messages(careerId, includeHeld: true);
+      expect(
+        all.where((m) => m.category == 'award').map((m) => m.read),
+        [false, false],
+      );
+      // The ceremony itself still reads its results.
+      expect(all.map((m) => m.title), contains('Player of the Year $year'));
+    });
+
+    test('taken (watched or skipped): its news is in the inbox, the '
+        'results read', () async {
+      await fileGala();
+      container.invalidate(messageInboxProvider(careerId));
+      await container.read(awardServiceProvider).takeCeremony(careerId, year);
+      container.invalidate(messageInboxProvider(careerId));
+      expect(await inbox(), [
+        'World ranking · #7',
+        'Your men honoured $year',
+        'Player of the Year $year',
+      ]);
+    });
+
+    test('passed by (the world moved on): its news is in the inbox, '
+        'unread', () async {
+      await fileGala();
+      await container.read(awardServiceProvider).markCeremoniesSeen(careerId);
+      expect(await comp.unreadMessageCount(careerId), 3);
+      expect(await inbox(), hasLength(3));
+    });
+
+    test('an old save (a ceremony already taken, or a year filed before '
+        'ceremonies): nothing is hidden', () async {
+      await fileGala(due: false);
+      expect(await comp.unreadMessageCount(careerId), 3);
+      await comp.markDrawWatched(careerId, 0, potyDueKind(year));
+      await comp.markDrawWatched(careerId, 0, potySeenKind(year));
+      expect(await comp.unreadMessageCount(careerId), 3);
+      expect(await inbox(), hasLength(3));
+    });
   });
 
   testWidgets('a run steps through with Next, then marks them read', (

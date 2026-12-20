@@ -6,7 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
-import 'package:fnm/features/awards/award_providers.dart' show potyYearOn;
+import 'package:fnm/features/awards/award_providers.dart'
+    show pendingCeremonyYears, potyYearOn;
 import 'package:fnm/features/awards/poty_history.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/career_pool.dart';
@@ -140,7 +141,11 @@ final AutoDisposeFutureProviderFamily<PotyHistory?, int> potyHistoryProvider =
       final codes = {for (final n in nations) n.id: n.code};
       final honours = <PlayerAward>[];
       final last = potyYearOn(career.inGameDate);
+      // A year whose gala is still to be watched is not history yet: its
+      // winners wait for the ceremony, as its inbox message does.
+      final waiting = await pendingCeremonyYears(comp, career);
       for (var year = CareerService.cycleStart.year; year <= last; year++) {
+        if (waiting.contains(year)) continue;
         honours.addAll(await comp.playerHonoursForYear(careerId, year));
       }
       final messages = await comp.messages(careerId);

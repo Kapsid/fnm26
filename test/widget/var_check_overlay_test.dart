@@ -78,7 +78,8 @@ void main() {
       false,
     ),
     (VarReview.foul, en.pitchVarCheckingGoal, en.pitchVarDisallowedFoul, false),
-    (VarReview.onside, en.pitchVarCheckingOffside, en.pitchVarOnside, true),
+    // The same words for every goal's check, whatever the call.
+    (VarReview.onside, en.pitchVarCheckingGoal, en.pitchVarOnside, true),
     (VarReview.redUpheld, en.pitchVarCheckingRed, en.pitchVarRedUpheld, true),
     (
       VarReview.redToYellow,

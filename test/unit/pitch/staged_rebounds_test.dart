@@ -173,6 +173,12 @@ void main() {
         final shot = w.moments.first as ShotMoment;
         final at = Duration(microseconds: (goal.first.t * 1e6).round() + 1);
         final g = shot.goalEventIndex!;
+        // One the video referee checks has his check said as it goes in,
+        // the scorer named only with his call (see pitch_playback_test).
+        if (r.events[g].varReview != null) {
+          expect(pb.lineAt(l, at, names, seed), l.pitchComVarCheck1);
+          continue;
+        }
         var home = 0;
         var away = 0;
         for (var i = 0; i <= g; i++) {

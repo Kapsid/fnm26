@@ -11,6 +11,7 @@ import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/awards/award_year.dart';
 import 'package:fnm/domain/services/awards/awards.dart';
+import 'package:fnm/domain/services/awards/gala_news.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/cycle_finish.dart';
 import 'package:fnm/domain/services/competition/draw_news.dart';
@@ -4022,7 +4023,10 @@ class DriftCompetitionRepository implements CompetitionRepository {
   }
 
   @override
-  Future<List<MessageItem>> messages(int careerId) async {
+  Future<List<MessageItem>> messages(
+    int careerId, {
+    bool includeHeld = false,
+  }) async {
     final rows =
         await (_db.select(_db.messages)
               ..where((t) => t.careerId.equals(careerId))
@@ -4030,7 +4034,9 @@ class DriftCompetitionRepository implements CompetitionRepository {
                 (t) => OrderingTerm(expression: t.id, mode: OrderingMode.desc),
               ]))
             .get();
-    final held = await _drawNewsHeld(careerId);
+    final held = includeHeld
+        ? (String _) => false
+        : await _drawNewsHeld(careerId);
     return [
       for (final r in rows)
         if (!held(r.dedupKey))
@@ -4056,20 +4062,31 @@ class DriftCompetitionRepository implements CompetitionRepository {
   }
 
   /// Whether a message (by its dedup key) is a draw's news still held behind
-  /// its ceremony (see [DrawNews]): hidden from the inbox, its count and its
-  /// popups, and never marked read unseen.
+  /// its ceremony (see [DrawNews]), or the year-end gala's held behind its
+  /// own (see [GalaNews]): hidden from the inbox, its count and its popups,
+  /// and never marked read unseen.
   Future<bool Function(String dedupKey)> _drawNewsHeld(int careerId) async {
     final cycle = await _cycle(careerId);
+    final rows =
+        await (_db.select(_db.drawsWatched)..where(
+              (t) =>
+                  t.careerId.equals(careerId) &
+                  (t.cycle.equals(cycle) | t.cycle.equals(0)),
+            ))
+            .get();
     final watched = {
-      for (final r
-          in await (_db.select(_db.drawsWatched)..where(
-                (t) => t.careerId.equals(careerId) & t.cycle.equals(cycle),
-              ))
-              .get())
-        r.kind,
+      for (final r in rows)
+        if (r.cycle == cycle) r.kind,
+    };
+    // The gala's marks are kept at cycle 0, with the year in the kind.
+    final gala = {
+      for (final r in rows)
+        if (r.cycle == 0) r.kind,
     };
     final wcYear = YouthCalendar.wcYear(cycle);
-    return (String key) => DrawNews.held(key, wcYear: wcYear, watched: watched);
+    return (String key) =>
+        DrawNews.held(key, wcYear: wcYear, watched: watched) ||
+        GalaNews.held(key, gala);
   }
 
   @override

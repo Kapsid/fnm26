@@ -17,6 +17,7 @@ import 'package:fnm/domain/services/achievements/achievements.dart'
     show worldCupHonourName;
 import 'package:fnm/domain/services/awards/award_year.dart';
 import 'package:fnm/domain/services/awards/awards_night.dart';
+import 'package:fnm/domain/services/awards/gala_news.dart';
 import 'package:fnm/domain/services/awards/player_of_year.dart';
 import 'package:fnm/domain/services/awards/young_player_of_year.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
@@ -39,22 +40,39 @@ import 'package:fnm/features/tournaments/tournament_stars_of.dart';
 /// A player's trophy cabinet, newest first.
 typedef AwardArg = ({int careerId, int playerId});
 
+/// A player's honours, as his page shows them: the year-end gala's of a
+/// year whose ceremony is still to be watched are held back with its news
+/// (see [GalaNews]), so his page never tells the gala before it is held.
 final AutoDisposeFutureProviderFamily<List<PlayerAward>, AwardArg>
 playerAwardsProvider = FutureProvider.autoDispose
-    .family<List<PlayerAward>, AwardArg>(
-      (
-        ref,
-        arg,
-      ) => ref
-          .watch(competitionRepositoryProvider)
-          .playerHonours(arg.careerId, arg.playerId),
-    );
+    .family<List<PlayerAward>, AwardArg>((ref, arg) async {
+      final comp = ref.watch(competitionRepositoryProvider);
+      final honours = await comp.playerHonours(arg.careerId, arg.playerId);
+      if (!honours.any((h) => GalaNews.kinds.contains(h.kind))) return honours;
+      final career = await ref
+          .watch(careerRepositoryProvider)
+          .byId(arg.careerId);
+      if (career == null) return honours;
+      return withoutHeldGala(honours, await pendingCeremonyYears(comp, career));
+    });
+
+/// [honours] without the year-end gala's of the [waiting] years (whose
+/// ceremony is still to be watched, see [pendingCeremonyYears]).
+List<PlayerAward> withoutHeldGala(
+  List<PlayerAward> honours,
+  Set<int> waiting,
+) => waiting.isEmpty
+    ? honours
+    : [
+        for (final h in honours)
+          if (!(GalaNews.kinds.contains(h.kind) && waiting.contains(h.year))) h,
+      ];
 
 /// Marks a year whose vote was filed with a ceremony to watch (the vote body
 /// of [encodePotyVote]). Stored at cycle 0 with the year, like the campaign
 /// markers, so no schema change; a year filed by an older build has none and
 /// so never offers a ceremony.
-String potyDueKind(int year) => 'potyDue:$year';
+String potyDueKind(int year) => GalaNews.dueKind(year);
 
 /// Marks a year whose vote could not be held (nobody qualified, or the vote
 /// failed [potyMaxFailures] times), so it is not tried again at every step
@@ -77,7 +95,7 @@ const int potyMaxFailures = 3;
 
 /// Marks a year's ceremony as taken: watched, skipped to the list, or
 /// simulated past.
-String potySeenKind(int year) => 'potySeen:$year';
+String potySeenKind(int year) => GalaNews.seenKind(year);
 
 /// The day of a year's vote: 31 December, once the whole year's football
 /// is in (the owner's rule: "2030 on 31/12/2030").
@@ -176,9 +194,10 @@ Future<Set<int>> pendingCeremonyYears(
 final AutoDisposeFutureProviderFamily<PotyVote?, ({int careerId, int year})>
 potyVoteProvider = FutureProvider.autoDispose
     .family<PotyVote?, ({int careerId, int year})>((ref, arg) async {
+      // Held from the inbox while its ceremony waits: the ceremony reads it.
       final messages = await ref
           .watch(competitionRepositoryProvider)
-          .messages(arg.careerId);
+          .messages(arg.careerId, includeHeld: true);
       for (final m in messages) {
         if (m.category != 'award' || m.year != arg.year) continue;
         if (decodePotyVote(m.body) case final vote?) return vote;
@@ -194,7 +213,7 @@ galaResultsProvider = FutureProvider.autoDispose
     .family<GalaResults, ({int careerId, int year})>((ref, arg) async {
       final messages = await ref
           .watch(competitionRepositoryProvider)
-          .messages(arg.careerId);
+          .messages(arg.careerId, includeHeld: true);
       for (final m in messages) {
         if (m.category != 'award' || m.year != arg.year) continue;
         if (decodePotyVote(m.body) != null) return decodeGala(m.body);
@@ -609,17 +628,17 @@ class AwardService {
           (slot: XiSlot.gk.name, place: await placeOf(keeper[i], i + 1)),
       ],
     );
-    // The ceremony is due BEFORE its messages exist: the hub's news popup
-    // holds back an award message of a year whose ceremony waits (see
-    // [pendingCeremonyYears]), and with the message filed first a popup
-    // reading between the two showed the results (and the manager's men
-    // honoured) before the gala could be tapped in the hub (tester, 1.2.x:
-    // "it sent me this before I could click on it").
+    // The ceremony is due BEFORE its messages exist: the inbox, its unread
+    // count and the hub's news popup hold back a gala message of a year
+    // whose ceremony waits (see [GalaNews]), and with the message filed
+    // first a popup reading between the two showed the results (and the
+    // manager's men honoured) before the gala could be tapped in the hub
+    // (tester, 1.2.x: "it sent me this before I could click on it").
     await comp.markDrawWatched(careerId, 0, potyDueKind(year));
     await comp.addTextMessage(
       l: l,
       careerId: careerId,
-      dedupKey: 'poty:$year',
+      dedupKey: '${GalaNews.votePrefix}:$year',
       category: 'award',
       title: MsgText(MsgKey.newsPotyTitle, [year]),
       rawBody: encodePotyVote(vote, gala: galaResults),
@@ -640,7 +659,7 @@ class AwardService {
       await comp.addTextMessage(
         l: l,
         careerId: careerId,
-        dedupKey: 'galaOwn:$year',
+        dedupKey: '${GalaNews.ownPrefix}:$year',
         category: 'award',
         title: MsgText(MsgKey.newsGalaOwnTitle, [year]),
         body: MsgText(MsgKey.newsGalaOwnBody, [ownHonoured.join(', ')]),

@@ -1543,6 +1543,126 @@ class _GoalFlash extends StatelessWidget {
   }
 }
 
+/// The key of the Timeline's video referee card ([_VarFlash]), for tests.
+const Key matchVarFlashKey = Key('match.varFlash');
+
+/// The Timeline's video referee card, in the goal flash's place: while he
+/// checks a goal ([VarStage.checking]) the "VAR" tag, the side's flag, "CHECKING
+/// GOAL" and the minute, the same whatever his call will be (no scorer, no
+/// "offside", no "foul"); then, for a goal he chalks off, his call
+/// ("GOAL DISALLOWED: OFFSIDE"). One he lets stand has the goal's own flash
+/// instead. A flat dark plate with a hairline rim, the tag in silver.
+class _VarFlash extends StatelessWidget {
+  const _VarFlash({
+    required this.event,
+    required this.stage,
+    required this.flagCode,
+  });
+
+  final MatchEvent event;
+  final VarStage stage;
+  final String flagCode;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    final call = stage == VarStage.checking
+        ? l.pitchVarCheckingGoal
+        : event.varReview == VarReview.foul
+        ? l.pitchVarDisallowedFoul
+        : l.pitchVarDisallowedOffside;
+    final mono = AppTypography.labelMedium.copyWith(
+      fontFamily: AppFonts.mono,
+      fontWeight: FontWeight.w700,
+      letterSpacing: 1,
+      height: 1,
+    );
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.marginMobile,
+            ),
+            child: Container(
+              key: matchVarFlashKey,
+              decoration: BoxDecoration(
+                color: AppColors.surfaceContainerHigh,
+                borderRadius: AppRadii.smAll,
+                border: Border.all(color: AppColors.outlineVariant),
+              ),
+              child: IntrinsicHeight(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Container(
+                      color: AppColors.ySilver,
+                      alignment: Alignment.center,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.md,
+                        vertical: AppSpacing.md,
+                      ),
+                      child: Text(
+                        capsFor(l.pitchVarTag, lang),
+                        style: mono.copyWith(
+                          color: AppColors.onPrimaryFixed,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                    Container(width: 1, color: AppColors.outlineVariant),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.md,
+                      ),
+                      child: Center(child: FlagDisc(flagCode, size: 22)),
+                    ),
+                    Flexible(
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.only(
+                          end: AppSpacing.md,
+                        ),
+                        child: Center(
+                          widthFactor: 1,
+                          child: Text(
+                            capsFor(call, lang),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: mono.copyWith(color: AppColors.onSurface),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Container(width: 1, color: AppColors.outlineVariant),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.md,
+                      ),
+                      child: Center(
+                        child: Text(
+                          _eventClock(event),
+                          style: mono.copyWith(
+                            color: AppColors.onSurfaceVariant,
+                            fontFeatures: const [
+                              FontFeature.tabularFigures(),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// A blocking overlay shown when one of the manager's players is injured: the
 /// clock is paused and the manager must decide whether to bring on a
 /// replacement or play on. Dimmed scrim intercepts taps behind it.

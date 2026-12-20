@@ -7,6 +7,7 @@ import 'package:fnm/data/db/career_bundle.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/features/awards/award_providers.dart';
+import 'package:fnm/features/awards/poty_history_providers.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/messages/poty_card.dart';
@@ -36,9 +37,12 @@ void main() {
     throw StateError('no ceremony');
   }
 
+  /// The award messages filed, held behind a waiting ceremony or not.
   Future<List<({int id, String body, bool read, int year})>> awards() async => [
     for (final m
-        in await c.read(competitionRepositoryProvider).messages(d.careerId))
+        in await c
+            .read(competitionRepositoryProvider)
+            .messages(d.careerId, includeHeld: true))
       if (m.category == 'award')
         (id: m.id, body: m.body, read: m.read, year: m.year),
   ];
@@ -75,6 +79,54 @@ void main() {
       potyVoteProvider((careerId: d.careerId, year: year)).future,
     );
     expect(back!.best.first.playerId, vote.best.first.playerId);
+  });
+
+  test('its results wait for it: not in the inbox, its count, the '
+      "winner's page or the award's history until it is taken", () async {
+    final e = await untilCeremony();
+    final year = int.parse(Uri.parse(e.route!).queryParameters['year']!);
+    final comp = c.read(competitionRepositoryProvider);
+    final vote = decodePotyVote((await awards()).single.body)!;
+    final winner = vote.best.first.playerId;
+    Future<bool> inInbox() async => (await comp.messages(
+      d.careerId,
+    )).any((m) => m.category == 'award' && m.year == year);
+    Future<bool> onHisPage() async => (await c.read(
+      playerAwardsProvider((careerId: d.careerId, playerId: winner)).future,
+    )).any((a) => a.kind == AwardKind.playerOfYear && a.year == year);
+    Future<bool> inHistory() async =>
+        (await c.read(potyHistoryProvider(d.careerId).future))?.years.any(
+          (y) => y.year == year,
+        ) ??
+        false;
+    expect(await inInbox(), isFalse);
+    // Nor counted: the badge counts what the inbox lists.
+    final unreadHeld = (await comp.messages(
+      d.careerId,
+      includeHeld: true,
+    )).where((m) => !m.read).length;
+    final heldAward = (await awards())
+        .where((m) => m.year == year && !m.read)
+        .length;
+    expect(heldAward, greaterThan(0));
+    expect(
+      await comp.unreadMessageCount(d.careerId),
+      unreadHeld - heldAward,
+    );
+    expect(await onHisPage(), isFalse);
+    expect(await inHistory(), isFalse);
+    // The ceremony reads its results all the same.
+    final back = await c.read(
+      potyVoteProvider((careerId: d.careerId, year: year)).future,
+    );
+    expect(back!.best.first.playerId, winner);
+    await c.read(awardServiceProvider).takeCeremony(d.careerId, year);
+    c
+      ..invalidate(playerAwardsProvider)
+      ..invalidate(potyHistoryProvider);
+    expect(await inInbox(), isTrue);
+    expect(await onHisPage(), isTrue);
+    expect(await inHistory(), isTrue);
   });
 
   test('taking it marks it seen and reads the message, once', () async {

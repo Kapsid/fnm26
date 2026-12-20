@@ -1261,8 +1261,10 @@ abstract interface class CompetitionRepository {
     String? spec,
   });
 
-  /// The inbox, newest first.
-  Future<List<MessageItem>> messages(int careerId);
+  /// The inbox, newest first. News held behind a ceremony still to be
+  /// watched (a draw's, the year-end gala's) is left out, unless
+  /// [includeHeld]: the ceremony itself reads its results from it.
+  Future<List<MessageItem>> messages(int careerId, {bool includeHeld = false});
 
   /// How many messages are unread.
   Future<int> unreadMessageCount(int careerId);

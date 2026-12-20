@@ -94,12 +94,17 @@ void main() {
             final cue = w.cues.where((c) => c.kind == PitchCueKind.goal);
             if (cue.isEmpty) continue;
             goals++;
-            // A goal chalked off shows on the video referee's call.
-            if (m.outcome == ShotOutcome.disallowed) {
-              final v = pb.varChecks.firstWhere((v) => identical(v.shot, m));
+            // A goal the video referee checks shows on his call, whichever
+            // way it goes.
+            final v = pb.varChecks
+                .where((v) => identical(v.shot, m))
+                .firstOrNull;
+            if (v != null) {
               expect(pb.revealAt(m.goalEventIndex!), v.decisionAt);
+              expect(pb.ballInAt(m.goalEventIndex!), cue.first.t);
               continue;
             }
+            expect(m.outcome, isNot(ShotOutcome.disallowed));
             expect(pb.revealAt(m.goalEventIndex!), cue.first.t);
           }
           if (m is FoulMoment && m.cardEventIndex != null) {
@@ -130,6 +135,9 @@ void main() {
       for (var i = 0; i < r.events.length; i++) {
         final e = r.events[i];
         if (e.type != MatchEventType.goal) continue;
+        // A goal the video referee checks is told with his call (see the
+        // test of the check below).
+        if (e.varReview != null) continue;
         final t = _at(pb.revealAt(i));
         var home = 0;
         var away = 0;
@@ -179,6 +187,60 @@ void main() {
       }
     }
     expect(checked, greaterThan(40));
+  });
+
+  test('a goal the video referee checks gives nothing away before his '
+      'call: not on the score, not in the commentary, and timed the same '
+      'whatever it is', () {
+    final seen = <bool>{};
+    final settles = <double>{};
+    final checks = <double>{};
+    for (var seed = 0; seed < 600 && seen.length < 2; seed++) {
+      final m = labMatch(seed);
+      if (!m.result.events.any((e) => e.varReview?.onGoal ?? false)) continue;
+      final pb = PitchPlayback(
+        labScript(m, PitchSpeed.values[seed % 3], seed: seed),
+      );
+      final r = pb.result;
+      final names = _names(r);
+      for (final v in pb.varChecks.where((v) => !v.onCard)) {
+        final i = v.eventIndex;
+        final e = r.events[i];
+        final why = 'match $seed ${v.review.name} at ${v.goalAt}';
+        seen.add(v.disallowed);
+        settles.add(((v.checkFrom - v.goalAt) * 1000).roundToDouble());
+        checks.add(((v.decisionAt - v.checkFrom) * 1000).roundToDouble());
+        expect(pb.ballInAt(i), v.goalAt, reason: why);
+        expect(pb.revealAt(i), closeTo(v.decisionAt, 1e-6), reason: why);
+        // Through the check: under review, not shown, and the commentary
+        // the check's alone, with no scorer and no score.
+        for (final t in [
+          v.goalAt + 1e-3,
+          v.checkFrom,
+          (v.checkFrom + v.decisionAt) / 2,
+          v.decisionAt - 1e-3,
+        ]) {
+          expect(pb.underReview(i, _at(t)), isTrue, reason: '$why $t');
+          expect(pb.shown(i, _at(t)), isFalse, reason: '$why $t');
+          final line = pb.lineAt(_l, _at(t), names, seed);
+          expect(line, _l.pitchComVarCheck1, reason: '$why $t');
+          expect(line, isNot(contains(names[e.playerId]!)), reason: why);
+        }
+        // His call: shown, and said.
+        final after = _at(v.decisionAt + 1e-3);
+        expect(pb.underReview(i, after), isFalse, reason: why);
+        expect(pb.shown(i, after), isTrue, reason: why);
+        expect(
+          pb.lineAt(_l, after, names, seed),
+          isNot(_l.pitchComVarCheck1),
+          reason: why,
+        );
+      }
+    }
+    expect(seen, {true, false}, reason: 'a goal let stand and one chalked off');
+    // The first beat and the check, the same length every time.
+    expect(settles, hasLength(1));
+    expect(checks, hasLength(1));
   });
 
   test('a penalty is given, then taken; a set piece, then its shot', () {

@@ -233,13 +233,16 @@ void main() {
           v.disallowed ? RefereeSignal.armUp : RefereeSignal.toCentre,
           reason: why,
         );
-        // The commentary has the check and the call.
+        // The commentary has the check (the same words whatever the call,
+        // and no name) and the call.
         final lines = pb.linesUpTo(_l, _at(v.until - 1e-3), names, seed);
-        final check = [
-          _l.pitchComVarCheck1,
-          _l.pitchComVarCheck2('P${e.playerId}'),
-        ];
-        expect(lines.any(check.contains), isTrue, reason: why);
+        expect(lines, contains(_l.pitchComVarCheck1), reason: why);
+        // The check is held as long whatever the call.
+        expect(
+          v.decisionAt - v.checkFrom,
+          closeTo(VarCheckShow.checkFor, 1e-9),
+          reason: why,
+        );
         if (v.disallowed) {
           denied++;
           expect(e.type, MatchEventType.disallowedGoal, reason: why);
@@ -274,7 +277,9 @@ void main() {
           );
         } else {
           expect(e.type, MatchEventType.goal, reason: why);
-          expect(pb.revealAt(v.eventIndex), lessThan(v.checkFrom));
+          // On the call too: a goal he lets stand is not counted through
+          // the check any more than one he chalks off.
+          expect(pb.revealAt(v.eventIndex), closeTo(v.decisionAt, 1e-6));
         }
       }
     }
@@ -303,8 +308,12 @@ void main() {
         final call = o.frameAt((v.decisionAt + v.until) / 2);
         expect(near ? call.flagA : call.flagB, 0, reason: why);
         expect(call.signal, RefereeSignal.toCentre, reason: why);
-        // Counted from the moment it went in.
-        expect(pb.revealAt(v.eventIndex), lessThan(v.checkFrom), reason: why);
+        // Counted with the call, not as it went in.
+        expect(
+          pb.revealAt(v.eventIndex),
+          closeTo(v.decisionAt, 1e-6),
+          reason: why,
+        );
         final line = pb.lineAt(_l, _at(v.decisionAt + 1e-3), names, seed)!;
         expect(
           line.contains(_l.pitchComVarOnside1) ||
@@ -315,6 +324,39 @@ void main() {
       }
     }
     expect(onside, greaterThan(0));
+  });
+
+  test('a goal the video referee finds offside has the flag up as it goes '
+      'in too: a flag never tells which way his check will go', () {
+    var offside = 0;
+    var unflagged = 0;
+    for (var seed = 0; seed < 1500 && (offside < 3 || unflagged < 3); seed++) {
+      final m = labMatch(seed);
+      if (!m.result.events.any((e) => e.varReview?.onGoal ?? false)) continue;
+      final s = labScript(m, PitchSpeed.values[seed % 4], seed: seed);
+      final o = MatchOfficials.of(s);
+      for (final v in o.checks.where((v) => !v.onCard)) {
+        final why = 'match $seed goal at ${v.goalAt}';
+        final near = v.goalX < PitchDims.length / 2;
+        final f = o.frameAt(v.goalAt + OffsideFlagShow.flagAfterGoal + 0.2);
+        final up = near ? f.flagA : f.flagB;
+        switch (v.review) {
+          case VarReview.offside:
+            offside++;
+            expect(up, greaterThan(0.99), reason: why);
+            // Down by the call, which chalks it off: arm up.
+            final call = o.frameAt((v.decisionAt + v.until) / 2);
+            expect(near ? call.flagA : call.flagB, 0, reason: why);
+            expect(call.signal, RefereeSignal.armUp, reason: why);
+          case VarReview.confirmed || VarReview.foul:
+            if (up == 0) unflagged++;
+          default:
+            break;
+        }
+      }
+    }
+    expect(offside, greaterThan(0));
+    expect(unflagged, greaterThan(0));
   });
 
   test('a card the video referee checks: the card, the check, the card it '
@@ -360,12 +402,10 @@ void main() {
         // ...and the card it ends on.
         final z = v.decisionAt + RefereeCardShow.lift;
         if (show.until > z) expect(o.frameAt(z).card, last, reason: why);
-        // Shown in the Timeline once the call is made when it changed.
-        if (v.review.overturned) {
-          expect(pb.revealAt(v.eventIndex), closeTo(v.decisionAt, 1e-6));
-        } else {
-          expect(pb.revealAt(v.eventIndex), lessThan(v.checkFrom));
-        }
+        // Shown in the Timeline (and on the bar's red marks) once the call
+        // is made, whichever way it goes: a red upheld counted through the
+        // check while one taken back was not gave the call away.
+        expect(pb.revealAt(v.eventIndex), closeTo(v.decisionAt, 1e-6));
         // The commentary: the first card, the check, the call.
         final lines = pb.linesUpTo(_l, _at(v.until - 1e-3), names, seed);
         final p = 'P${e.playerId}';

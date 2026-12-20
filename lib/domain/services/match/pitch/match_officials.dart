@@ -50,8 +50,10 @@ enum VarStage {
 /// ([checkFrom], a finger to his ear) and gives the call ([decisionAt]),
 /// shown until the picture moves on to the restart ([until]): a kick-off
 /// for a goal that stands, the defending side's free kick for one chalked
-/// off. A goal the assistant flagged ([VarReview.onside]) has his flag up
-/// as it goes in, and the check restores it.
+/// off. A goal the assistant flagged has his flag up as it goes in, and the
+/// check restores it ([VarReview.onside]) or upholds the flag
+/// ([VarReview.offside]). The check is held for the same [checkFor]
+/// whatever the call, and looks the same until it is made.
 ///
 /// A card he checks the same way: the referee shows it ([goalAt] is then
 /// the card's cue), takes it down, holds the check with a finger to his
@@ -113,11 +115,10 @@ class VarCheckShow {
   /// How long the call is shown before the restart.
   static const double callFor = 1.6;
 
-  /// The least time the check itself is held.
-  static const double minCheck = 1.2;
-
-  /// The most time the check itself is held.
-  static const double maxCheck = 2;
+  /// How long the check itself is held: always the same, whatever the call
+  /// and however much room its window has, so its length never tells the
+  /// call before it is made (a long window shows the call longer instead).
+  static const double checkFor = 1.6;
 
   /// The stage at screen second [t], or null outside the check.
   VarStage? stageAt(double t) {
@@ -147,20 +148,20 @@ class VarCheckShow {
             goal ??
             math.max(
               w.start,
-              w.end - PitchPacer.varExtra - callFor - settle - minCheck,
+              w.end - PitchPacer.varExtra - callFor - settle - checkFor,
             );
         // A goal late in its window has the first beat of the celebration
         // cut short rather than the check and its call run on into the next
         // moment.
-        final room = w.end - at - minCheck - callFor;
+        final room = w.end - at - checkFor - callFor;
         final from = at + room.clamp(0.2, settle);
-        final until = math.max(w.end, from + minCheck + callFor);
-        // Never held past [maxCheck]: a long window shows the call longer
-        // instead of a check that drags (1.1.4 owner).
-        final decision = math.min(
-          from + maxCheck,
-          math.max(from + minCheck, until - callFor),
-        );
+        // Held for [checkFor] exactly, whatever the call: a check that ran
+        // to the room its window had lasted longer or shorter by the way
+        // the moment was staged, and a watcher could learn to read it. A
+        // long window shows the call longer instead of a check that drags
+        // (1.1.4 owner).
+        final decision = from + checkFor;
+        final until = math.max(w.end, decision + callFor);
         final ball = script.ballAt(at).$1;
         out.add(
           VarCheckShow(
@@ -243,10 +244,10 @@ class OffsideFlagShow {
   }
 
   /// Every offside flag [script] shows, in time order: each offside's, and
-  /// the flag up for a goal the video referee then restores
-  /// ([VarReview.onside], among [checks]: `VarCheckShow.of(script)` when
-  /// not given), raised over the scorer as the ball goes in and down by
-  /// the call.
+  /// the flag up for a goal the video referee then checks for offside
+  /// ([VarReview.onside] or [VarReview.offside], among [checks]:
+  /// `VarCheckShow.of(script)` when not given), raised over the scorer as
+  /// the ball goes in and down by the call.
   static List<OffsideFlagShow> of(
     PitchScript script, {
     List<VarCheckShow>? checks,
@@ -255,7 +256,9 @@ class OffsideFlagShow {
     final breaks = [...script.cuts, ...script.resets]..sort();
     for (final v in checks ?? VarCheckShow.of(script)) {
       final shot = v.shot;
-      if (v.review != VarReview.onside || shot == null) continue;
+      // A goal he restores, and one he finds offside: the flag says only
+      // that the assistant saw an offside, never which way the check goes.
+      if (!_flagged(v.review) || shot == null) continue;
       final at = v.goalAt + flagAfterGoal;
       final man = script.sample(_dur(at)).players[shot.shooterId];
       if (man == null) continue;
@@ -294,6 +297,12 @@ class OffsideFlagShow {
     return out;
   }
 }
+
+/// Whether the assistant's flag goes up as a goal [review]ed this way goes
+/// in: one restored as onside, and one chalked off for offside. A flag that
+/// only ever went up for a goal that stood told the call before the check.
+bool _flagged(VarReview review) =>
+    review == VarReview.onside || review == VarReview.offside;
 
 /// What the referee does with his arms beyond a card.
 enum RefereeSignal {

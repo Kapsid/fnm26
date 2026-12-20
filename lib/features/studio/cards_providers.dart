@@ -12,6 +12,8 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/services/player/player_traits.dart';
+import 'package:fnm/features/awards/award_providers.dart'
+    show pendingCeremonyYears, withoutHeldGala;
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/player/current_player.dart';
@@ -260,7 +262,11 @@ legendCardDataProvider = FutureProvider.autoDispose
         limit: 1,
       );
       final honours = await comp.honours(careerId);
-      final awards = await comp.playerHonours(careerId, player.id);
+      // The year-end gala's honours wait for its ceremony (see GalaNews).
+      final awards = withoutHeldGala(
+        await comp.playerHonours(careerId, player.id),
+        await pendingCeremonyYears(comp, career),
+      );
       final span = await legendCareerOf(
         comp,
         careerId,
