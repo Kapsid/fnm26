@@ -152,6 +152,7 @@ class TacticsScreen extends ConsumerWidget {
 
   /// The tablet layout's root, for tests.
   static const Key tabletLayoutKey = Key('tactics.tabletLayout');
+  static const Key kitsKey = Key('tactics.kits');
 
   /// Which tab to open on (0 lineup, 1 instructions, 2 set pieces, 3 squad).
   ///
@@ -284,6 +285,16 @@ class TacticsScreen extends ConsumerWidget {
                 tooltip: l.tacticsYouth,
                 onPressed: () =>
                     context.push('${Routes.youth}?careerId=$careerId'),
+              ),
+            // The kit designer beside the youth: what the side runs out in
+            // is settled while looking at the squad.
+            if (host.career)
+              IconButton(
+                key: TacticsScreen.kitsKey,
+                icon: const Icon(Icons.checkroom, color: AppColors.primary),
+                tooltip: l.kitDesignerTitle,
+                onPressed: () =>
+                    context.push('${Routes.teamKits}?careerId=$careerId'),
               ),
           ],
         ),

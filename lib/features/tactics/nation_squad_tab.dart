@@ -39,7 +39,7 @@ enum _SquadSort { position, rating, age, form, caps, goals, name }
 enum _SquadFilter { all, squad, uncapped, unavailable }
 
 /// What the toolbar's overflow menu offers.
-enum _More { callUps, kits, legend }
+enum _More { callUps, legend }
 
 /// The nation's whole playing pool: every eligible player, what they have done
 /// for the country, and where they stand for selection.
@@ -56,7 +56,6 @@ class NationSquadTab extends ConsumerStatefulWidget {
 
   /// The kit designer entry (in the overflow menu), which opens the kit
   /// designer for this career's nation.
-  static const Key kitsKey = Key('squad.kits');
 
   /// The toolbar's overflow menu button.
   static const Key moreKey = Key('squad.more');
@@ -148,8 +147,6 @@ class _NationSquadTabState extends ConsumerState<NationSquadTab> {
     switch (m) {
       case _More.callUps:
         context.push('${Routes.callUps}?careerId=$id');
-      case _More.kits:
-        context.push('${Routes.teamKits}?careerId=$id');
       case _More.legend:
         showSquadLegend(context);
     }
@@ -200,8 +197,6 @@ class _NationSquadTabState extends ConsumerState<NationSquadTab> {
 
         final more = [
           if (host.career && !host.readOnly) _More.callUps,
-          // A Classic Cup run keeps its historical kits.
-          if (host.career) _More.kits,
           _More.legend,
         ];
 
@@ -841,7 +836,6 @@ class _Toolbar extends StatelessWidget {
                     for (final m in more)
                       PopupMenuItem(
                         key: switch (m) {
-                          _More.kits => NationSquadTab.kitsKey,
                           _More.callUps => NationSquadTab.callUpsKey,
                           _More.legend => null,
                         },
@@ -852,7 +846,6 @@ class _Toolbar extends StatelessWidget {
                             Icon(
                               switch (m) {
                                 _More.callUps => Icons.how_to_reg_outlined,
-                                _More.kits => Icons.checkroom,
                                 _More.legend => Icons.help_outline_rounded,
                               },
                               size: 18,
@@ -862,7 +855,6 @@ class _Toolbar extends StatelessWidget {
                             Text(
                               switch (m) {
                                 _More.callUps => l.tacticsTooltipCallUps,
-                                _More.kits => l.kitDesignerTitle,
                                 _More.legend => l.squadLegendTitle,
                               },
                               style: AppTypography.bodySmall,

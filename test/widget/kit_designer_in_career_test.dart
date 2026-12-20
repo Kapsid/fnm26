@@ -21,6 +21,7 @@ import 'package:fnm/features/studio/kits_tab.dart';
 import 'package:fnm/features/studio/studio_kits.dart';
 import 'package:fnm/features/studio/studio_theme.dart';
 import 'package:fnm/features/tactics/nation_squad_tab.dart';
+import 'package:fnm/features/tactics/tactics_screen.dart';
 
 import '../helpers/seeded_save.dart';
 
@@ -73,10 +74,8 @@ void main() {
       save,
       '${Routes.tactics}?careerId=${save.careerId}&tab=3',
     );
-    // The kit designer sits in the squad toolbar's overflow menu.
-    await tester.tap(find.byKey(NationSquadTab.moreKey));
-    await settle(tester);
-    final row = find.byKey(NationSquadTab.kitsKey);
+    // The kit designer sits in the squad's top bar, beside the youth.
+    final row = find.byKey(TacticsScreen.kitsKey);
     expect(row, findsOneWidget);
     await tester.tap(row);
     await settle(tester);
