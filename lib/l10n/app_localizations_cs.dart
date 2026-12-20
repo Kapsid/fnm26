@@ -23174,6 +23174,53 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Předkolo';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup, čtvrtfinále: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Dva zápasy proti týmu $opponent v březnu. Vítěz postupuje do finálové čtyřky a přímo na $finals, poražený do jeho předkola.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: předkolo';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Dva zápasy proti týmu $opponent. Vítěz hraje na turnaji $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Kdo hraje $cup: pořadatelé, čtyři vítězové čtvrtfinále Poháru národů a vítězové předkola (doma a venku) mezi poraženými čtvrtfinalisty, zbytkem Ligy A a nejlepšími z Ligy B.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Kdo hraje $cup: pořadatelé, čtyři vítězové čtvrtfinále posledního Poháru národů a vítězové předkola (doma a venku) mezi zbytkem jeho Ligy A a nejlepšími z Ligy B.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Dvojice předkola se určí po čtvrtfinále Poháru národů.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'První 2 z každé skupiny Ligy A: čtvrtfinále doma a venku; vítězové do finálové čtyřky a přímo na $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Poražení čtvrtfinalisté, zbytek Ligy A a nejlepší z Ligy B: předkolo turnaje $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Před turnajem $cup se nehraje žádný Pohár národů: jeho liga A je ta ze začátku hry, sestavená podle žebříčku před startem. Nejlepší týmy ligy A Poháru národů postupují na $cup přímo. Tohle předkolo rozhodne o posledních místech: $count.';
   }

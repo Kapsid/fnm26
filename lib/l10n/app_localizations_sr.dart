@@ -23155,6 +23155,53 @@ class AppLocalizationsSr extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Претколо';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup, четвртфинале: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Две утакмице против $opponent у марту. Победник иде на фајнал фор и директно на $finals, поражени у његово претколо.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: претколо';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Две утакмице против $opponent. Победник игра на $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Ко игра на $cup: домаћини, четири победника четвртфинала Купа нација и победници претколе (код куће и у гостима) између поражених у четвртфиналу, остатка Лиге А и најбољих из Лиге Б.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Ко игра на $cup: домаћини, четири победника четвртфинала прошлог Купа нација и победници претколе (код куће и у гостима) између остатка његове Лиге А и најбољих из Лиге Б.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Парови претколе одређују се после четвртфинала Купа нација.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Прве 2 из сваке групе Лиге А: четвртфинале код куће и у гостима; победници на фајнал фор и директно на $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Поражени у четвртфиналу, остатак Лиге А и најбољи из Лиге Б: претколо за $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Pre ovog takmičenja $cup ne igra se nijedan Kup nacija: njegova Liga A je ona s početka igre, postavljena prema poretku pre starta. Najbolji iz Lige A Kupa nacija idu direktno na $cup. Ovo pretkolo odlučuje o poslednjim mestima: $count.';
   }

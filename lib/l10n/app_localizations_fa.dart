@@ -22764,6 +22764,53 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'دور مقدماتی';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return 'یک‌چهارم نهایی $cup: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'رفت و برگشت مقابل $opponent در مارس. برنده به مرحله نهایی چهارجانبه و مستقیم به $finals می‌رود و بازنده به دور مقدماتی آن.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: دور مقدماتی';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'رفت و برگشت مقابل $opponent. برنده در $cup بازی می‌کند.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'چه کسانی در $cup بازی می‌کنند: میزبانان، چهار برنده یک‌چهارم نهایی جام ملت‌ها و برندگان دور مقدماتی (رفت و برگشت) میان بازندگان یک‌چهارم نهایی، بقیه لیگ A و بهترین‌های لیگ B.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'چه کسانی در $cup بازی می‌کنند: میزبانان، چهار برنده یک‌چهارم نهایی جام ملت‌های گذشته و برندگان دور مقدماتی (رفت و برگشت) میان بقیه لیگ A آن و بهترین‌های لیگ B.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'جفت‌های دور مقدماتی پس از یک‌چهارم نهایی جام ملت‌ها مشخص می‌شوند.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'دو تیم برتر هر گروه لیگ A: یک‌چهارم نهایی رفت و برگشت؛ برندگان به مرحله نهایی چهارجانبه و مستقیم به $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'بازندگان یک‌چهارم نهایی، بقیه لیگ A و بهترین‌های لیگ B: دور مقدماتی $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'پیش از این $cup هیچ جام ملت‌هایی برگزار نمی‌شود: لیگ A آن همان لیگ آغاز بازی است، بر پایه رده‌بندی پیش از شروع. بهترین‌های لیگ A جام ملت‌ها مستقیم به $cup می‌روند. این دور مقدماتی آخرین سهمیه‌ها را تعیین می‌کند: $count.';
   }

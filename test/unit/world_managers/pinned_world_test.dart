@@ -83,20 +83,28 @@ void main() {
     // promotion/relegation play-offs any more (direct moves, as the real
     // competition), so its March ties go (3628 to 3624 rows) and the
     // results after them move.
+    // Re-pinned again on 2026-12-20 (testers): from the rollover on, North
+    // America's championships qualify on the real region's shape
+    // (NaCupQualifying: no more qualifying groups for the first, a
+    // preliminary round of two-legged ties in March instead; 3624 to 3584
+    // rows) and the second championship of a cycle has hosts of its own
+    // (HostBidding.edition2Kind), so the region's fixtures and the results
+    // after them move.
     // Since 1.1.4 a long step pauses a quarter in (stepStopBefore), which
     // adds steps without moving a single result: the walk now runs until as
     // many fixtures are played as the pinned world holds.
     final goldenRows = (jsonDecode(File(golden).readAsStringSync()) as List)
         .cast<List<Object?>>();
     final goldenPlayed = goldenRows.where((r) => r[4] != null).length;
-    Future<int> played() async => (await db
-            .customSelect(
-              'SELECT COUNT(*) AS n FROM fixtures '
-              'WHERE career_id = ? AND home_score IS NOT NULL',
-              variables: [Variable<int>(d.careerId)],
-            )
-            .getSingle())
-        .read<int>('n');
+    Future<int> played() async =>
+        (await db
+                .customSelect(
+                  'SELECT COUNT(*) AS n FROM fixtures '
+                  'WHERE career_id = ? AND home_score IS NOT NULL',
+                  variables: [Variable<int>(d.careerId)],
+                )
+                .getSingle())
+            .read<int>('n');
     for (var i = 0; i < 400 && await played() < goldenPlayed; i++) {
       await d.step();
     }

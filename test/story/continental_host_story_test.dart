@@ -8,7 +8,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
-import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/features/hub/hub_event.dart';
@@ -117,36 +116,23 @@ void main() {
         expect(data.hostCities.keys, containsAll(hosts));
 
         if (conf == Confederation.northAmerica) {
-          // Its qualifying tab says how its field is made: from the
-          // pre-start Nations Cup (the real last edition), its League A
-          // quarter-finalists and the hosts straight in, the rest in the
-          // qualifying round.
+          // Its qualifying tab says how its field is made, on the real
+          // region's shape (see NaCupQualifying): the pre-start Nations
+          // Cup's (the real last edition's) quarter-final winners and the
+          // hosts straight in, the rest in the preliminary round, its ties
+          // on the tab. Mexico, a real quarter-final winner, plays none.
           expect(data.naEdition, 0);
-          final qf = ContinentalBiennial.naQuarterFinalists(
-            data.naPrevLeagueA!,
-          );
-          expect(qf, hasLength(8));
-          expect(
-            {
-              for (final n in all)
-                if (qf.contains(n.id)) n.code,
-            },
-            {
-              for (final (a, b) in ContinentalBiennial.naPreStartTies) ...[
-                a,
-                b,
-              ],
-            },
-          );
-          expect(
-            data.naEntry,
-            hosts.contains(id)
-                ? NaEntry.host
-                : qf.contains(id)
-                ? NaEntry.direct
-                : NaEntry.prelim,
-          );
-          expect(data.qualifyingGroups, hasLength(6));
+          final na = data.naCup;
+          expect(na, isNotNull);
+          expect(na!.edition, 0);
+          expect(na.quarterFinals, isEmpty);
+          expect(na.prelims, isNotEmpty);
+          final entrants = {
+            for (final f in na.prelims) ...[f.homeNationId, f.awayNationId],
+          };
+          expect(entrants, isNot(contains(id)));
+          expect(entrants.intersection(hosts.toSet()), isEmpty);
+          expect(data.qualifyingGroups, isEmpty);
         }
         if (name == 'Hong Kong') {
           // Asia's first round: the manager's first leg is behind him.

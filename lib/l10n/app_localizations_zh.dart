@@ -21979,6 +21979,52 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => '预选赛';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup四分之一决赛：$opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return '3月与$opponent进行主客场两回合较量。胜者进入四强总决赛并直接晋级$finals，负者进入其预选赛。';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup：预选赛';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return '与$opponent进行主客场两回合较量。胜者参加$cup。';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return '谁参加$cup：东道主、国家杯四分之一决赛的四个胜者，以及在四分之一决赛负者、A级联赛其余球队和B级联赛最佳球队之间进行的预选赛（主客场）的胜者。';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return '谁参加$cup：东道主、上届国家杯四分之一决赛的四个胜者，以及在其A级联赛其余球队和B级联赛最佳球队之间进行的预选赛（主客场）的胜者。';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon => '预选赛对阵将在国家杯四分之一决赛结束后确定。';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'A级联赛各小组前2名：主客场四分之一决赛；胜者进入四强总决赛并直接晋级$cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return '四分之一决赛负者、A级联赛其余球队和B级联赛最佳球队：$cup预选赛';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return '本届$cup之前不进行国家杯：其A级联赛沿用游戏开始时的名单，按开始前的排名确定。国家杯A级联赛的最佳球队直接进入$cup。这轮预赛决定最后$count个名额。';
   }

@@ -22867,6 +22867,53 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Alkukierros';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup, puolivälierä: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Kaksi ottelua joukkuetta $opponent vastaan maaliskuussa. Voittaja pääsee Final Fouriin ja suoraan $finals -turnaukseen, häviäjä sen alkukierrokselle.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: alkukierros';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Kaksi ottelua joukkuetta $opponent vastaan. Voittaja pelaa $cup -turnauksessa.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Ketkä pelaavat $cup -turnauksessa: isännät, Nations Cupin neljä puolivälierävoittajaa ja alkukierroksen (koti ja vieras) voittajat puolivälierien häviäjien, muun Liiga A:n ja Liiga B:n parhaiden kesken.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Ketkä pelaavat $cup -turnauksessa: isännät, edellisen Nations Cupin neljä puolivälierävoittajaa ja alkukierroksen (koti ja vieras) voittajat sen muun Liiga A:n ja Liiga B:n parhaiden kesken.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Alkukierroksen parit ratkeavat, kun Nations Cupin puolivälierät on pelattu.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Liiga A:n lohkojen 2 parasta: puolivälierät koti ja vieras; voittajat Final Fouriin ja suoraan $cup $year -turnaukseen';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Puolivälierien häviäjät, muu Liiga A ja Liiga B:n parhaat: $cup -turnauksen alkukierros';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Ennen turnausta $cup ei pelata yhtään Kansojen cupia: sen A-liiga on pelin alun liiga, asetettu alkua edeltävän rankingin mukaan. Kansojen cupin A-liigan parhaat pääsevät suoraan turnaukseen $cup. Tämä alkukierros ratkaisee viimeiset paikat: $count.';
   }

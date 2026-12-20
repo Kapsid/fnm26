@@ -80,6 +80,9 @@ void main() {
           seed,
           nationId: id,
           continentalBiennial: true,
+          // The shape before the real region's (see NaCupQualifying),
+          // still played by a save drawn under it.
+          naCupQualifying: false,
           realFirstHosts: true,
         );
         final comp = c.read(competitionRepositoryProvider);

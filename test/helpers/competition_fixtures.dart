@@ -241,6 +241,7 @@ NationsCupData fakeNationsCup(int playerNationId) {
     naRoute: null,
     hasPlayoffs: false,
     playoffLegs: const [],
+    quarterLegs: const [],
   );
 }
 
@@ -398,5 +399,6 @@ NationsCupData fakeAfricanNationsCup(int playerNationId) {
     naRoute: null,
     hasPlayoffs: false,
     playoffLegs: const [],
+    quarterLegs: const [],
   );
 }

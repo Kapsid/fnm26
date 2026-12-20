@@ -22910,6 +22910,53 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Ronda preliminar';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup, cuartos de final: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Ida y vuelta contra $opponent en marzo. El ganador llega a la final a cuatro y va directo a la $finals; el perdedor, a su ronda preliminar.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: ronda preliminar';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Ida y vuelta contra $opponent. El ganador juega la $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Quién juega la $cup: los anfitriones, los cuatro ganadores de cuartos de la Copa de Naciones y los ganadores de la ronda preliminar (ida y vuelta) entre los perdedores de cuartos, el resto de la Liga A y los mejores de la Liga B.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Quién juega la $cup: los anfitriones, los cuatro ganadores de cuartos de la última Copa de Naciones y los ganadores de la ronda preliminar (ida y vuelta) entre el resto de su Liga A y los mejores de la Liga B.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Los cruces de la ronda preliminar se fijan cuando se juegan los cuartos de la Copa de Naciones.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Los 2 primeros de cada grupo de la Liga A: cuartos de ida y vuelta; los ganadores, a la final a cuatro y directos a la $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Perdedores de cuartos, el resto de la Liga A y los mejores de la Liga B: la ronda preliminar de la $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'No se juega ninguna Copa de Naciones antes de este $cup: su Liga A es la del inicio de la partida, fijada por la clasificación previa al inicio. Los mejores de la Liga A de la Copa de Naciones entran directamente en el $cup. Esta ronda preliminar decide las últimas $count plazas.';
   }

@@ -9,6 +9,7 @@ import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
+import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -56,6 +57,11 @@ typedef NationsCupData = ({
   /// (see `SeasonNcPlayoffs`).
   bool hasPlayoffs,
   List<Fixture> playoffLegs,
+
+  /// North America's quarter-finals on the real region's shape (see
+  /// `NaCupQualifying`), both legs once drawn: their winners make the
+  /// Finals Four and the North America Cup. Empty for every other cup.
+  List<Fixture> quarterLegs,
 });
 
 /// Which cup: `confederation`'s, or (null) the manager's own, Europe's for a
@@ -162,6 +168,12 @@ nationsCupProvider = FutureProvider.autoDispose.family<NationsCupData?, NationsC
     ...await round(NationsCup.playoffLeg1),
     ...await round(NationsCup.playoffLeg2),
   ];
+  final quarterLegs = conf != Confederation.northAmerica
+      ? const <Fixture>[]
+      : [
+          ...await round(NaCupQualifying.qfLeg1),
+          ...await round(NaCupQualifying.qfLeg2),
+        ];
   final hasPlayoffs =
       cup.format == NationsCupFormat.ladder &&
       (NationsCups.hasPlayoffs(conf) || playoffLegs.isNotEmpty) &&
@@ -241,5 +253,6 @@ nationsCupProvider = FutureProvider.autoDispose.family<NationsCupData?, NationsC
         : null,
     hasPlayoffs: hasPlayoffs,
     playoffLegs: playoffLegs,
+    quarterLegs: quarterLegs,
   );
 });

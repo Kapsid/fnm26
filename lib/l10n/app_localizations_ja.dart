@@ -21988,6 +21988,52 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => '予備予選';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup 準々決勝: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return '3月に$opponentとホーム・アンド・アウェーで対戦。勝者はファイナル4と$finals本大会へ直接進み、敗者は予備予選へ回る。';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: 予備予選';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return '$opponentとホーム・アンド・アウェーで対戦。勝者が$cupに出場する。';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return '$cupの出場国：開催国、ネーションズカップ準々決勝の勝者4か国、そして準々決勝の敗者、リーグAの残り、リーグBの上位による予備予選（ホーム・アンド・アウェー）の勝者。';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return '$cupの出場国：開催国、前回ネーションズカップ準々決勝の勝者4か国、そしてそのリーグAの残りとリーグBの上位による予備予選（ホーム・アンド・アウェー）の勝者。';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon => '予備予選の組み合わせは、ネーションズカップ準々決勝の後に決まる。';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'リーグAの各グループ上位2チーム：ホーム・アンド・アウェーの準々決勝。勝者はファイナル4と$cup $yearへ直接出場';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return '準々決勝の敗者、リーグAの残り、リーグBの上位：$cup予備予選';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'この$cupの前にネーションズカップは行われません。リーグAはゲーム開始時のもので、開始前のランキングで決まっています。ネーションズカップ・リーグAの上位国は$cupに直接出場します。この予備予選で残り$count枠が決まります。';
   }

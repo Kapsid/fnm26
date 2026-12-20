@@ -22864,6 +22864,53 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Предварителен кръг';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup, четвъртфинал: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Два мача срещу $opponent през март. Победителят отива на финалната четворка и директно на $finals, загубилият – в предварителния кръг.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: предварителен кръг';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Два мача срещу $opponent. Победителят играе на $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Кой играе на $cup: домакините, четиримата победители от четвъртфиналите на Купата на нациите и победителите от предварителния кръг (два мача) между загубилите четвъртфиналисти, останалите от Лига А и най-добрите от Лига Б.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Кой играе на $cup: домакините, четиримата победители от четвъртфиналите на последната Купа на нациите и победителите от предварителния кръг (два мача) между останалите от нейната Лига А и най-добрите от Лига Б.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Двойките в предварителния кръг се определят след четвъртфиналите на Купата на нациите.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Първите 2 от всяка група на Лига А: четвъртфинали в два мача; победителите отиват на финалната четворка и директно на $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Загубилите четвъртфиналисти, останалите от Лига А и най-добрите от Лига Б: предварителният кръг на $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Преди това $cup не се играе Купа на нациите: неговата Лига A е тази от началото на играта, подредена по класирането преди старта. Най-добрите от Лига A на Купата на нациите отиват директно на $cup. Този предварителен кръг решава последните места: $count.';
   }

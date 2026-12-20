@@ -171,7 +171,14 @@ extension SeasonBiennial on SeasonService {
     final rankById = _liveRankById(nations);
     int rankOf(Nation n) => rankById[n.id] ?? n.ranking;
     List<int> field;
-    if (conf == Confederation.africa) {
+    if (conf == Confederation.northAmerica &&
+        await NaCupQualifying.isOn(_comp, careerId, cycle, edition)) {
+      // The real region's shape (see NaCupQualifying): the hosts, the
+      // Nations Cup's quarter-final winners, the preliminary round's.
+      final f = await _naCupField(career, edition, hosts, nations, rankOf);
+      if (f == null) return;
+      field = f;
+    } else if (conf == Confederation.africa) {
       final tables = await playedQualifying();
       if (tables == null) return;
       final berths = (cont.size - hosts.length).clamp(1, cont.size);

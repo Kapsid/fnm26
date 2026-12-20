@@ -236,6 +236,44 @@ List<Widget> _continentalTabViews(
         grid: grid,
       );
     }
+    // North America on the real region's shape (see `NaCupQualifying`):
+    // the Nations Cup's quarter-finals (the second edition's) and the
+    // preliminary round, each a list of two-legged ties.
+    if (data.naCup case final na?) {
+      final cup = competitionLabel(l, data.name, year: data.finalsYear);
+      return ListView(
+        key: const ValueKey('continental.naCupQualifying'),
+        padding: const EdgeInsets.all(AppSpacing.marginMobile),
+        children: [
+          if (data.playerIsHost) QualifyingNoteCard(text: l.tourContQualSeeded),
+          QualifyingNoteCard(
+            text: na.edition == 0
+                ? l.tourContQualNaCupPrev(cup)
+                : l.tourContQualNaCupNow(cup),
+          ),
+          if (na.quarterFinals.isNotEmpty) ...[
+            QualifyingSectionHeading(text: l.resultsStageQuarterFinal),
+            TwoLeggedTiesCard(
+              fixtures: na.quarterFinals,
+              playerNationId: data.playerNationId,
+              code: code,
+              careerId: careerId,
+            ),
+          ],
+          QualifyingSectionHeading(text: l.resultsStagePrelimRound),
+          if (na.prelims.isEmpty)
+            QualifyingNoteCard(text: l.tourContQualNaPrelimsSoon)
+          else
+            TwoLeggedTiesCard(
+              fixtures: na.prelims,
+              playerNationId: data.playerNationId,
+              code: code,
+              careerId: careerId,
+            ),
+          const SizedBox(height: AppSpacing.xl),
+        ],
+      );
+    }
     // North America's field is read off the Nations Cup (see
     // `ContinentalBiennial`): said over the qualifying round, or instead of
     // it. Its first edition takes the previous Nations Cup's League A

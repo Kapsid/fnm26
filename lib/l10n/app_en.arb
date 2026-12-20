@@ -35173,6 +35173,99 @@
       }
     }
   },
+  "resultsStagePrelimRound": "Preliminary round",
+  "@resultsStagePrelimRound": {
+    "description": "Results stage: the North America Cup's preliminary round (two-legged ties)."
+  },
+  "newsNaQfTitle": "{cup} quarter-final: {opponent}",
+  "@newsNaQfTitle": {
+    "description": "News: the manager's North America Nations Cup quarter-final tie.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "newsNaQfBody": "Two legs against {opponent} in March. The winner reaches the Finals Four and goes straight into the {finals}; the loser goes to its preliminary round.",
+  "@newsNaQfBody": {
+    "description": "News body: the quarter-final tie; the winner qualifies for the North America Cup ({finals}).",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      },
+      "finals": {
+        "type": "String"
+      }
+    }
+  },
+  "newsNaPrelimTitle": "{cup}: preliminary round",
+  "@newsNaPrelimTitle": {
+    "description": "News: the manager's North America Cup preliminary-round tie.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
+  "newsNaPrelimBody": "Two legs against {opponent}. The winner plays in the {cup}.",
+  "@newsNaPrelimBody": {
+    "description": "News body: the preliminary-round tie.",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      },
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
+  "tourContQualNaCupNow": "Who plays the {cup}: the hosts, the Nations Cup's four quarter-final winners, and the winners of the preliminary round (home and away) between the quarter-final losers, the rest of League A and the best of League B.",
+  "@tourContQualNaCupNow": {
+    "description": "Qualifying tab note: how the North America Cup field is filled from this cycle's Nations Cup.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
+  "tourContQualNaCupPrev": "Who plays the {cup}: the hosts, the last Nations Cup's four quarter-final winners, and the winners of the preliminary round (home and away) between the rest of its League A and the best of League B.",
+  "@tourContQualNaCupPrev": {
+    "description": "Qualifying tab note: how the first North America Cup of a cycle is filled from the previous Nations Cup.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
+  "tourContQualNaPrelimsSoon": "The preliminary ties are set once the Nations Cup quarter-finals are played.",
+  "@tourContQualNaPrelimsSoon": {
+    "description": "Qualifying tab: the preliminary ties are not set yet."
+  },
+  "ncNaRouteQf": "Top 2 of each League A group: quarter-finals, home and away; the winners to the Finals Four and straight into the {cup} {year}",
+  "@ncNaRouteQf": {
+    "description": "Nations Cup legend (North America): League A's top two play the quarter-finals.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int",
+        "example": "2033"
+      }
+    }
+  },
+  "ncNaRoutePrelims": "Quarter-final losers, the rest of League A and the best of League B: the {cup} preliminary round",
+  "@ncNaRoutePrelims": {
+    "description": "Nations Cup legend (North America): who plays the North America Cup preliminary round.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      }
+    }
+  },
   "tourContQualNaStart": "No Nations Cup is played before this {cup}: its League A is the one the game started with, set on the pre-start ranking. The best of the Nations Cup's League A go straight into the {cup}. This preliminary round decides the last {count} places.",
   "@tourContQualNaStart": {
     "description": "Continental championship detail, qualifying tab (North America, first edition of a save's first cycle): no Nations Cup is played before it, so the League A that sends its best straight in is the starting one, seeded from the pre-start ranking; a preliminary round decides the last places.",

@@ -22687,6 +22687,53 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Babak pendahuluan';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return 'Perempat final $cup: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Dua leg melawan $opponent pada bulan Maret. Pemenang ke Empat Besar Final dan langsung ke $finals; yang kalah ke babak pendahuluannya.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: babak pendahuluan';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Dua leg melawan $opponent. Pemenang bermain di $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Siapa yang bermain di $cup: tuan rumah, empat pemenang perempat final Piala Negara, dan para pemenang babak pendahuluan (kandang dan tandang) antara yang kalah di perempat final, sisa Liga A, dan tim terbaik Liga B.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Siapa yang bermain di $cup: tuan rumah, empat pemenang perempat final Piala Negara terakhir, dan para pemenang babak pendahuluan (kandang dan tandang) antara sisa Liga A-nya dan tim terbaik Liga B.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Laga babak pendahuluan ditetapkan setelah perempat final Piala Negara dimainkan.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return '2 teratas tiap grup Liga A: perempat final kandang dan tandang; pemenang ke Empat Besar Final dan langsung ke $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Yang kalah di perempat final, sisa Liga A, dan tim terbaik Liga B: babak pendahuluan $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Tidak ada Piala Bangsa-Bangsa sebelum $cup ini: Liga A-nya adalah liga dari awal permainan, ditetapkan menurut peringkat sebelum mulai. Tim terbaik Liga A Piala Bangsa-Bangsa langsung lolos ke $cup. Babak pendahuluan ini menentukan tempat terakhir: $count.';
   }

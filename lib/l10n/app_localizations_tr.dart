@@ -22692,6 +22692,53 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Ön eleme turu';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup çeyrek finali: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Mart ayında $opponent ile iki maç. Kazanan Final Dörtlüsü\'ne ve doğrudan $finals turnuvasına, kaybeden ön eleme turuna gider.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: ön eleme turu';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return '$opponent ile iki maç. Kazanan $cup turnuvasında oynar.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return '$cup turnuvasında kimler oynar: ev sahipleri, Uluslar Kupası\'nın dört çeyrek final galibi ve çeyrek finali kaybedenler, Lig A\'nın geri kalanı ile Lig B\'nin en iyileri arasındaki ön eleme turunun (iç ve dış saha) galipleri.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return '$cup turnuvasında kimler oynar: ev sahipleri, son Uluslar Kupası\'nın dört çeyrek final galibi ve onun Lig A\'sının geri kalanı ile Lig B\'nin en iyileri arasındaki ön eleme turunun (iç ve dış saha) galipleri.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Ön eleme eşleşmeleri Uluslar Kupası çeyrek finallerinden sonra belli olur.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Lig A\'daki her grubun ilk 2\'si: iç ve dış sahada çeyrek final; kazananlar Final Dörtlüsü\'ne ve doğrudan $cup $year turnuvasına';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Çeyrek finali kaybedenler, Lig A\'nın geri kalanı ve Lig B\'nin en iyileri: $cup ön eleme turu';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Bu $cup öncesinde Uluslar Kupası oynanmaz: A Ligi oyunun başındaki, başlangıç öncesi sıralamaya göre belirlenmiş ligdir. Uluslar Kupası A Ligi\'nin en iyileri doğrudan $cup turnuvasına gider. Bu ön tur son yerleri belirler: $count.';
   }

@@ -107,8 +107,20 @@ abstract final class MatchStage {
     'AFFINAL' ||
     'OFINAL' => l.matchTinyFinal,
     'AQ4' => l.matchTinyFourthRound,
-    'AQ5L1' || 'EPL1' || 'AQ1L1' || 'AQPL1' || 'NPOL1' => l.matchTinyFirstLeg,
-    'AQ5L2' || 'EPL2' || 'AQ1L2' || 'AQPL2' || 'NPOL2' => l.matchTinySecondLeg,
+    'AQ5L1' ||
+    'EPL1' ||
+    'AQ1L1' ||
+    'AQPL1' ||
+    'NPOL1' ||
+    'NQF1' ||
+    'NAP1' => l.matchTinyFirstLeg,
+    'AQ5L2' ||
+    'EPL2' ||
+    'AQ1L2' ||
+    'AQPL2' ||
+    'NPOL2' ||
+    'NQF2' ||
+    'NAP2' => l.matchTinySecondLeg,
     '3RD' || 'C3RD' => l.matchTinyThirdPlace,
     _ => round,
   };
@@ -154,6 +166,12 @@ abstract final class MatchStage {
     'NPOL2' => '${l.resultsStagePlayoff}, ${l.matchTinySecondLeg}',
     'AQ1L1' => '${l.resultsStageFirstRound}, ${l.matchTinyFirstLeg}',
     'AQ1L2' => '${l.resultsStageFirstRound}, ${l.matchTinySecondLeg}',
+    // North America's Nations Cup quarter-finals and its championship's
+    // preliminary round (see `NaCupQualifying`).
+    'NQF1' => '${l.resultsStageQuarterFinal}, ${l.matchTinyFirstLeg}',
+    'NQF2' => '${l.resultsStageQuarterFinal}, ${l.matchTinySecondLeg}',
+    'NAP1' => '${l.resultsStagePrelimRound}, ${l.matchTinyFirstLeg}',
+    'NAP2' => '${l.resultsStagePrelimRound}, ${l.matchTinySecondLeg}',
     _ => round,
   };
 
@@ -458,8 +476,8 @@ abstract final class MatchStage {
       'AFFINAL' ||
       'OFINAL' => l.matchTinyFinal,
       'AQ4' => l.matchTinyFourthRound,
-      'AQ5L1' || 'EPL1' || 'NPOL1' => l.matchTinyFirstLeg,
-      'AQ5L2' || 'EPL2' || 'NPOL2' => l.matchTinySecondLeg,
+      'AQ5L1' || 'EPL1' || 'NPOL1' || 'NQF1' || 'NAP1' => l.matchTinyFirstLeg,
+      'AQ5L2' || 'EPL2' || 'NPOL2' || 'NQF2' || 'NAP2' => l.matchTinySecondLeg,
       '3RD' || 'C3RD' => l.matchTinyThirdPlace,
       _ => null,
     };

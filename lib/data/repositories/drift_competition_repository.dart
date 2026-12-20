@@ -1266,6 +1266,7 @@ class DriftCompetitionRepository implements CompetitionRepository {
     required List<(int home, int away)> pairings,
     required DateTime date,
     String firstRound = 'R16',
+    int edition = 0,
   }) async {
     final compId = await _db
         .into(_db.competitions)
@@ -1276,6 +1277,7 @@ class DriftCompetitionRepository implements CompetitionRepository {
             name: name,
             kind: Value(kind),
             cycle: Value(cycle),
+            edition: Value(edition),
           ),
         );
     await _db.batch((b) {

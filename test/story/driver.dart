@@ -339,6 +339,11 @@ class StoryDriver {
     /// rollover stamps it anyway.
     bool continentalBiennial = false,
 
+    /// North America's qualifying on the real region's shape
+    /// (`NaCupQualifying`), with [continentalBiennial]; on by default, as
+    /// every new career.
+    bool naCupQualifying = true,
+
     /// Asia's five-round qualifying (`AfcQualifying.kind`) from cycle 0.
     /// Off by default, as [continentalBiennial].
     bool afcQualifying = false,
@@ -375,6 +380,7 @@ class StoryDriver {
                   euroQuali2: euroQuali2,
                   euro28: euro28,
                   continentalBiennial: continentalBiennial,
+                  naCupQualifying: naCupQualifying,
                   afcQualifying: afcQualifying,
                   southAmericaEarly: southAmericaEarly,
                   saCupLate: saCupLate,

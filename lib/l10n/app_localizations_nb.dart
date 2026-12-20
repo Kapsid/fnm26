@@ -22772,6 +22772,53 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Innledende runde';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup, kvartfinale: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'To kamper mot $opponent i mars. Vinneren går til Final Four og direkte til $finals, taperen til den innledende runden.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: innledende runde';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'To kamper mot $opponent. Vinneren spiller i $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Hvem spiller $cup: vertene, Nations Cupens fire kvartfinalevinnere og vinnerne av den innledende runden (hjemme og borte) mellom kvartfinaletaperne, resten av Liga A og de beste fra Liga B.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Hvem spiller $cup: vertene, den forrige Nations Cupens fire kvartfinalevinnere og vinnerne av den innledende runden (hjemme og borte) mellom resten av dens Liga A og de beste fra Liga B.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Den innledende runden settes opp når Nations Cupens kvartfinaler er spilt.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Topp 2 i hver gruppe i Liga A: kvartfinaler hjemme og borte; vinnerne til Final Four og direkte til $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Kvartfinaletaperne, resten av Liga A og de beste fra Liga B: den innledende runden til $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Det spilles ingen Nations Cup før denne $cup: liga A er den fra spillets start, satt etter rankingen fra før starten. De beste fra Nations Cupens liga A går rett til $cup. Denne innledende runden avgjør de siste $count plassene.';
   }

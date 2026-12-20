@@ -22786,6 +22786,53 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Indledende runde';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup, kvartfinale: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'To kampe mod $opponent i marts. Vinderen går til Final Four og direkte til $finals, taberen til den indledende runde.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: indledende runde';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'To kampe mod $opponent. Vinderen spiller ved $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Hvem spiller $cup: værterne, Nations Cuppens fire kvartfinalevindere og vinderne af den indledende runde (ude og hjemme) mellem kvartfinaletaberne, resten af Liga A og de bedste fra Liga B.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Hvem spiller $cup: værterne, den seneste Nations Cups fire kvartfinalevindere og vinderne af den indledende runde (ude og hjemme) mellem resten af dens Liga A og de bedste fra Liga B.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Den indledende runde trækkes, når Nations Cuppens kvartfinaler er spillet.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Top 2 i hver gruppe i Liga A: kvartfinaler ude og hjemme; vinderne går til Final Four og direkte til $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Kvartfinaletaberne, resten af Liga A og de bedste fra Liga B: den indledende runde til $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Der spilles ingen Nations Cup før denne $cup: dens Liga A er den fra spillets start, sat efter ranglisten fra før starten. De bedste fra Nations Cuppens Liga A går direkte til $cup. Denne indledende runde afgør de sidste $count pladser.';
   }

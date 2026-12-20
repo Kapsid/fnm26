@@ -22050,6 +22050,52 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => '예비 라운드';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup 8강: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return '3월 $opponent와 홈 앤드 어웨이. 승자는 파이널 포와 $finals 본선에 직행하고, 패자는 예비 라운드로 간다.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: 예비 라운드';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return '$opponent와 홈 앤드 어웨이. 승자는 $cup에 출전한다.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return '$cup 출전국: 개최국, 네이션스컵 8강 승자 4팀, 그리고 8강 패자, 리그 A 나머지 팀, 리그 B 상위 팀이 치르는 예비 라운드(홈 앤드 어웨이)의 승자.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return '$cup 출전국: 개최국, 지난 네이션스컵 8강 승자 4팀, 그리고 그 리그 A 나머지 팀과 리그 B 상위 팀이 치르는 예비 라운드(홈 앤드 어웨이)의 승자.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon => '예비 라운드 대진은 네이션스컵 8강이 끝난 뒤 정해진다.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return '리그 A 각 조 상위 2팀: 홈 앤드 어웨이 8강. 승자는 파이널 포와 $cup $year 직행';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return '8강 패자, 리그 A 나머지 팀, 리그 B 상위 팀: $cup 예비 라운드';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return '이번 $cup 전에는 네이션스컵이 열리지 않습니다. 리그 A는 게임 시작 때의 것으로, 시작 전 랭킹으로 정해졌습니다. 네이션스컵 리그 A의 상위 국가는 $cup에 바로 진출합니다. 이 예비 라운드가 남은 $count장의 티켓을 결정합니다.';
   }

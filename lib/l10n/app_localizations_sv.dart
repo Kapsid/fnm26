@@ -22778,6 +22778,53 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Inledande omgång';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup, kvartsfinal: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Dubbelmöte mot $opponent i mars. Vinnaren går till Final Four och direkt till $finals, förloraren till den inledande omgången.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: inledande omgång';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Dubbelmöte mot $opponent. Vinnaren spelar i $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Vilka som spelar $cup: värdarna, Nations Cupens fyra kvartsfinalvinnare och vinnarna av den inledande omgången (hemma och borta) mellan kvartsfinalförlorarna, resten av Liga A och de bästa i Liga B.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Vilka som spelar $cup: värdarna, den senaste Nations Cupens fyra kvartsfinalvinnare och vinnarna av den inledande omgången (hemma och borta) mellan resten av dess Liga A och de bästa i Liga B.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Den inledande omgångens möten bestäms när Nations Cupens kvartsfinaler är spelade.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Topp 2 i varje grupp i Liga A: kvartsfinaler hemma och borta; vinnarna till Final Four och direkt till $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Kvartsfinalförlorarna, resten av Liga A och de bästa i Liga B: den inledande omgången till $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Ingen Nations Cup spelas före denna $cup: dess liga A är den från spelets start, satt efter rankingen från före starten. De bästa från Nations Cupens liga A går direkt till $cup. Den här inledande omgången avgör de sista $count platserna.';
   }

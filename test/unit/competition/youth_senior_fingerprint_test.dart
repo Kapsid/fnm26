@@ -144,7 +144,16 @@ import '../../helpers/test_database.dart';
 /// play-offs (tester, `NationsCups.hasPlayoffs`), so its March ties go and
 /// every result after them moves. Before it, both were
 /// 106131_6174ecaff3cb8c25.
-const String kSeniorCycleFingerprint = '105972_19c353a8081b37d8';
+///
+/// Both re-pinned again on 2026-12-20 (testers): North America's and
+/// Africa's second championship of a cycle get hosts of their own
+/// (`HostBidding.edition2Kind`), and North America's championships qualify
+/// on the real region's shape (`NaCupQualifying`: the Nations Cup's
+/// quarter-finals in March, a preliminary round of two-legged ties for the
+/// rest), so the region's March fixtures, its fields and their hosts move,
+/// and every result after them. Before it, both were
+/// 105972_19c353a8081b37d8.
+const String kSeniorCycleFingerprint = '105416_5c469db9af71ebc1';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -160,7 +169,7 @@ const String kSeniorCycleFingerprint = '105972_19c353a8081b37d8';
 /// man and below, who start no senior match and sit on no senior bench
 /// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '105972_19c353a8081b37d8';
+    '105416_5c469db9af71ebc1';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each

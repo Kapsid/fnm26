@@ -22949,6 +22949,53 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Vorrunde';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup, Viertelfinale: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Hin- und Rückspiel gegen $opponent im März. Der Sieger erreicht das Final Four und direkt den $finals, der Verlierer dessen Vorrunde.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: Vorrunde';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Hin- und Rückspiel gegen $opponent. Der Sieger spielt beim $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Wer den $cup spielt: die Gastgeber, die vier Viertelfinalsieger des Nations Cup und die Sieger der Vorrunde (Hin- und Rückspiel) zwischen den Viertelfinalverlierern, dem Rest der Liga A und den Besten der Liga B.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Wer den $cup spielt: die Gastgeber, die vier Viertelfinalsieger des letzten Nations Cup und die Sieger der Vorrunde (Hin- und Rückspiel) zwischen dem Rest seiner Liga A und den Besten der Liga B.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Die Vorrunde wird ausgelost, sobald die Viertelfinals des Nations Cup gespielt sind.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Die ersten 2 jeder Gruppe der Liga A: Viertelfinals mit Hin- und Rückspiel; die Sieger ins Final Four und direkt zum $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Die Viertelfinalverlierer, der Rest der Liga A und die Besten der Liga B: die Vorrunde zum $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Vor dieser $cup wird kein Nations Cup gespielt: Ihre Liga A ist die vom Spielstart, gesetzt nach der Rangliste vor dem Start. Die Besten der Liga A des Nations Cup ziehen direkt in die $cup ein. Diese Vorrunde entscheidet über die letzten $count Plätze.';
   }

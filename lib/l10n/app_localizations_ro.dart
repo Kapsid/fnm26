@@ -23232,6 +23232,53 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Turul preliminar';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup, sferturi: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Tur și retur cu $opponent în martie. Câștigătoarea merge la Final Four și direct la $finals, învinsa în turul preliminar.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: turul preliminar';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Tur și retur cu $opponent. Câștigătoarea joacă la $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Cine joacă la $cup: gazdele, cele patru câștigătoare din sferturile Cupei Națiunilor și câștigătoarele turului preliminar (tur și retur) dintre învinsele din sferturi, restul Ligii A și cele mai bune din Liga B.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Cine joacă la $cup: gazdele, cele patru câștigătoare din sferturile ultimei Cupe a Națiunilor și câștigătoarele turului preliminar (tur și retur) dintre restul Ligii A a acesteia și cele mai bune din Liga B.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Meciurile turului preliminar se stabilesc după sferturile Cupei Națiunilor.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Primele 2 din fiecare grupă a Ligii A: sferturi tur-retur; câștigătoarele la Final Four și direct la $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Învinsele din sferturi, restul Ligii A și cele mai bune din Liga B: turul preliminar al $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Înainte de acest $cup nu se joacă nicio Cupă a Națiunilor: Liga A este cea de la începutul jocului, stabilită după clasamentul dinaintea startului. Cele mai bune din Liga A a Cupei Națiunilor merg direct la $cup. Această rundă preliminară decide ultimele $count locuri.';
   }

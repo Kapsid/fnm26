@@ -22682,6 +22682,53 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'प्रारंभिक दौर';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup क्वार्टरफ़ाइनल: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'मार्च में $opponent के ख़िलाफ़ दो लेग। विजेता फ़ाइनल्स फ़ोर में पहुँचेगा और सीधे $finals में जाएगा, हारने वाला उसके प्रारंभिक दौर में।';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: प्रारंभिक दौर';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return '$opponent के ख़िलाफ़ दो लेग। विजेता $cup में खेलेगा।';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return '$cup में कौन खेलेगा: मेज़बान, नेशंस कप के चार क्वार्टरफ़ाइनल विजेता, और क्वार्टरफ़ाइनल में हारी टीमों, लीग A की बाक़ी टीमों और लीग B की सबसे अच्छी टीमों के बीच प्रारंभिक दौर (घर और बाहर) के विजेता।';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return '$cup में कौन खेलेगा: मेज़बान, पिछले नेशंस कप के चार क्वार्टरफ़ाइनल विजेता, और उसकी लीग A की बाक़ी टीमों व लीग B की सबसे अच्छी टीमों के बीच प्रारंभिक दौर (घर और बाहर) के विजेता।';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'नेशंस कप के क्वार्टरफ़ाइनल के बाद प्रारंभिक दौर के मुक़ाबले तय होंगे।';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'लीग A के हर ग्रुप की शीर्ष 2 टीमें: घर और बाहर क्वार्टरफ़ाइनल; विजेता फ़ाइनल्स फ़ोर में और सीधे $cup $year में';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'क्वार्टरफ़ाइनल में हारी टीमें, लीग A की बाक़ी टीमें और लीग B की सबसे अच्छी टीमें: $cup का प्रारंभिक दौर';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'इस $cup से पहले कोई नेशंस कप नहीं खेला जाता: इसकी लीग A वही है जो खेल की शुरुआत में थी, शुरुआत से पहले की रैंकिंग के अनुसार। नेशंस कप की लीग A की सर्वश्रेष्ठ टीमें सीधे $cup में जाती हैं। यह प्रारंभिक दौर आख़िरी स्थान तय करता है: $count।';
   }

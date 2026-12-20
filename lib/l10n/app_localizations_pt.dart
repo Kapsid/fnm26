@@ -22906,6 +22906,53 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Fase preliminar';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup, quartas de final: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Ida e volta contra $opponent em março. O vencedor vai ao Final Four e direto para a $finals; o perdedor, para a fase preliminar.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: fase preliminar';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Ida e volta contra $opponent. O vencedor joga a $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Quem joga a $cup: os anfitriões, os quatro vencedores das quartas da Copa das Nações e os vencedores da fase preliminar (ida e volta) entre os perdedores das quartas, o resto da Liga A e os melhores da Liga B.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Quem joga a $cup: os anfitriões, os quatro vencedores das quartas da última Copa das Nações e os vencedores da fase preliminar (ida e volta) entre o resto da sua Liga A e os melhores da Liga B.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Os confrontos da fase preliminar são definidos depois das quartas da Copa das Nações.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Os 2 primeiros de cada grupo da Liga A: quartas em ida e volta; os vencedores ao Final Four e direto para a $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Perdedores das quartas, o resto da Liga A e os melhores da Liga B: a fase preliminar da $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Não se joga nenhuma Taça das Nações antes deste $cup: a sua Liga A é a do início do jogo, fixada pelo ranking anterior ao arranque. Os melhores da Liga A da Taça das Nações entram diretamente no $cup. Esta ronda preliminar decide os últimos $count lugares.';
   }

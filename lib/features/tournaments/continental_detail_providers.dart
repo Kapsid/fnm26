@@ -10,6 +10,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
+import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
@@ -41,6 +42,17 @@ import 'package:fnm/features/tournaments/tournament_stars_of.dart';
 
 /// Identifies one continental championship within a save.
 typedef ContinentalKey = ({int careerId, Confederation confederation});
+
+/// North America's championship qualifying on the real region's shape (see
+/// [NaCupQualifying]) for the edition on screen: the Nations Cup's
+/// quarter-finals that fill it (both legs; none for the first edition,
+/// filled from the previous Nations Cup), and its preliminary round (both
+/// legs; none until set).
+typedef NaCupQualView = ({
+  int edition,
+  List<Fixture> quarterFinals,
+  List<Fixture> prelims,
+});
 
 /// Data for the continental-championship detail screen.
 class ContinentalData {
@@ -90,7 +102,13 @@ class ContinentalData {
     this.naLeagueYear = 0,
     this.naPrevLeagueA,
     this.naQualBerths = 0,
+    this.naCup,
   });
+
+  /// North America's qualifying on the real region's shape for the edition
+  /// on screen, or null (another championship, or an edition drawn before
+  /// it).
+  final NaCupQualView? naCup;
 
   /// The previous Nations Cup's League A North America's first edition is
   /// filled from (see [CareerService.naPreviousLeagueA]), each group in
@@ -1059,7 +1077,45 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
           )
       ? edition.edition
       : null;
-  final naEntry = naEdition == 0 && isPlayerRegion
+  // The real region's shape (see NaCupQualifying): its ties on screen.
+  NaCupQualView? naCup;
+  if (naEdition != null &&
+      await NaCupQualifying.isOn(
+        comp,
+        key.careerId,
+        career.cyclePointer,
+        naEdition,
+      )) {
+    int byDate(Fixture a, Fixture b) {
+      final d = a.date.compareTo(b.date);
+      return d != 0 ? d : a.id.compareTo(b.id);
+    }
+
+    naCup = (
+      edition: naEdition,
+      quarterFinals: naEdition == 0
+          ? const <Fixture>[]
+          : ([
+              for (final r in const [
+                NaCupQualifying.qfLeg1,
+                NaCupQualifying.qfLeg2,
+              ])
+                ...await comp.fixturesByRound(
+                  key.careerId,
+                  r,
+                  kind: CompetitionKind.nationsLeague,
+                  confederation: Confederation.northAmerica,
+                ),
+            ]..sort(byDate)),
+      prelims: (await CareerService.naCupPrelimLegs(
+        comp,
+        key.careerId,
+        wcYear: CareerService.worldCupYear(career.cyclePointer),
+        edition: naEdition,
+      ))..sort(byDate),
+    );
+  }
+  final naEntry = naEdition == 0 && isPlayerRegion && naCup == null
       ? await CareerService.naFirstEditionEntry(
           comp: comp,
           nations: nations.values.toList(),
@@ -1215,6 +1271,7 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
     naEntry: naEntry,
     naSeededAtStart: ContinentalBiennial.naSeededAtStart(career.cyclePointer),
     naPrevLeagueA: naPrevLeagueA,
+    naCup: naCup,
     naQualBerths: naPrevLeagueA == null
         ? 0
         : ContinentalBiennial.naBerths(

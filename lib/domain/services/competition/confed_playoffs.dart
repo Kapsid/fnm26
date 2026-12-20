@@ -9,6 +9,7 @@ import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
+import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/qualification.dart';
 import 'package:fnm/domain/services/competition/qualification_format.dart';
@@ -28,7 +29,9 @@ abstract final class TwoLegged {
   /// stands); only the second leg can need extra time.
   /// Asia's first and fifth rounds and its Asian Championship play-off
   /// round (`AfcQualifying`), Europe's two-legged play-off ties (`Euro28`),
-  /// and the regional cups' two-legged semi-finals and finals.
+  /// the regional cups' two-legged semi-finals and finals, and North
+  /// America's Nations Cup quarter-finals and North America Cup preliminary
+  /// round (`NaCupQualifying`).
   static final Set<String> secondLegs = {...firstLegOf.keys};
 
   /// Each second leg's first leg.
@@ -38,6 +41,7 @@ abstract final class TwoLegged {
     EuroPlayoffs.legTwoRound: EuroPlayoffs.legOneRound,
     ...AfcQualifying.firstLegOf,
     ...RegionalCups.firstLegOf,
+    ...NaCupQualifying.firstLegOf,
   };
 
   /// Whether [round] is the second leg of a two-legged tie.

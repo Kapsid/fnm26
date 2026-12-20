@@ -22415,6 +22415,53 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'รอบคัดเลือกเบื้องต้น';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup รอบ 8 ทีม: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'สองนัดเหย้าเยือนกับ $opponent ในเดือนมีนาคม ผู้ชนะเข้ารอบสี่ทีมสุดท้ายและเข้าสู่ $finals โดยตรง ผู้แพ้ไปเล่นรอบคัดเลือกเบื้องต้น';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: รอบคัดเลือกเบื้องต้น';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'สองนัดเหย้าเยือนกับ $opponent ผู้ชนะได้เล่นใน $cup';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'ใครได้เล่นใน $cup: เจ้าภาพ ผู้ชนะรอบ 8 ทีมของเนชันส์คัพทั้งสี่ทีม และผู้ชนะรอบคัดเลือกเบื้องต้น (เหย้าเยือน) ระหว่างผู้แพ้รอบ 8 ทีม ทีมที่เหลือในลีก A และทีมที่ดีที่สุดในลีก B';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'ใครได้เล่นใน $cup: เจ้าภาพ ผู้ชนะรอบ 8 ทีมของเนชันส์คัพครั้งล่าสุดทั้งสี่ทีม และผู้ชนะรอบคัดเลือกเบื้องต้น (เหย้าเยือน) ระหว่างทีมที่เหลือในลีก A ของรายการนั้นกับทีมที่ดีที่สุดในลีก B';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'คู่รอบคัดเลือกเบื้องต้นจะกำหนดหลังรอบ 8 ทีมของเนชันส์คัพจบลง';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return '2 อันดับแรกของแต่ละกลุ่มในลีก A: รอบ 8 ทีมแบบเหย้าเยือน ผู้ชนะเข้ารอบสี่ทีมสุดท้ายและเข้าสู่ $cup $year โดยตรง';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'ผู้แพ้รอบ 8 ทีม ทีมที่เหลือในลีก A และทีมที่ดีที่สุดในลีก B: รอบคัดเลือกเบื้องต้นของ $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'ไม่มีเนชันส์คัพก่อน $cup ครั้งนี้ ลีก A ของรายการคือลีกตอนเริ่มเกม จัดตามอันดับโลกก่อนเริ่ม ทีมที่ดีที่สุดของลีก A ในเนชันส์คัพเข้าสู่ $cup โดยตรง รอบเบื้องต้นนี้ตัดสินโควตาสุดท้าย: $count';
   }

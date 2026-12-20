@@ -22908,6 +22908,53 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Προκριματικός γύρος';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup, προημιτελικός: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Δύο αγώνες με $opponent τον Μάρτιο. Ο νικητής πάει στην τελική τετράδα και απευθείας στο $finals, ο ηττημένος στον προκριματικό του γύρο.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: προκριματικός γύρος';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Δύο αγώνες με $opponent. Ο νικητής παίζει στο $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Ποιοι παίζουν στο $cup: οι διοργανωτές, οι τέσσερις νικητές των προημιτελικών του Κυπέλλου Εθνών και οι νικητές του προκριματικού γύρου (εντός και εκτός) ανάμεσα στους ηττημένους των προημιτελικών, τους υπόλοιπους της Λίγκας Α και τους καλύτερους της Λίγκας Β.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Ποιοι παίζουν στο $cup: οι διοργανωτές, οι τέσσερις νικητές των προημιτελικών του τελευταίου Κυπέλλου Εθνών και οι νικητές του προκριματικού γύρου (εντός και εκτός) ανάμεσα στους υπόλοιπους της Λίγκας Α του και τους καλύτερους της Λίγκας Β.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Ο προκριματικός γύρος κληρώνεται μόλις ολοκληρωθούν οι προημιτελικοί του Κυπέλλου Εθνών.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Οι 2 πρώτοι κάθε ομίλου της Λίγκας Α: προημιτελικοί εντός και εκτός· οι νικητές στην τελική τετράδα και απευθείας στο $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Οι ηττημένοι των προημιτελικών, οι υπόλοιποι της Λίγκας Α και οι καλύτεροι της Λίγκας Β: ο προκριματικός γύρος του $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Πριν από αυτό το $cup δεν διεξάγεται Κύπελλο Εθνών: η Λίγκα A του είναι αυτή της αρχής του παιχνιδιού, βάσει της κατάταξης πριν από την έναρξη. Οι καλύτεροι της Λίγκας A του Κυπέλλου Εθνών περνούν απευθείας στο $cup. Αυτός ο προκαταρκτικός γύρος κρίνει τις τελευταίες θέσεις: $count.';
   }

@@ -34834,6 +34834,66 @@ abstract class AppLocalizations {
   /// **'This {cup}\'s field is read off the Nations Cup\'s league phase, league by league: no extra qualifying matches.'**
   String tourContQualNaLeague(String cup);
 
+  /// Results stage: the North America Cup's preliminary round (two-legged ties).
+  ///
+  /// In en, this message translates to:
+  /// **'Preliminary round'**
+  String get resultsStagePrelimRound;
+
+  /// News: the manager's North America Nations Cup quarter-final tie.
+  ///
+  /// In en, this message translates to:
+  /// **'{cup} quarter-final: {opponent}'**
+  String newsNaQfTitle(String cup, String opponent);
+
+  /// News body: the quarter-final tie; the winner qualifies for the North America Cup ({finals}).
+  ///
+  /// In en, this message translates to:
+  /// **'Two legs against {opponent} in March. The winner reaches the Finals Four and goes straight into the {finals}; the loser goes to its preliminary round.'**
+  String newsNaQfBody(String opponent, String finals);
+
+  /// News: the manager's North America Cup preliminary-round tie.
+  ///
+  /// In en, this message translates to:
+  /// **'{cup}: preliminary round'**
+  String newsNaPrelimTitle(String cup);
+
+  /// News body: the preliminary-round tie.
+  ///
+  /// In en, this message translates to:
+  /// **'Two legs against {opponent}. The winner plays in the {cup}.'**
+  String newsNaPrelimBody(String opponent, String cup);
+
+  /// Qualifying tab note: how the North America Cup field is filled from this cycle's Nations Cup.
+  ///
+  /// In en, this message translates to:
+  /// **'Who plays the {cup}: the hosts, the Nations Cup\'s four quarter-final winners, and the winners of the preliminary round (home and away) between the quarter-final losers, the rest of League A and the best of League B.'**
+  String tourContQualNaCupNow(String cup);
+
+  /// Qualifying tab note: how the first North America Cup of a cycle is filled from the previous Nations Cup.
+  ///
+  /// In en, this message translates to:
+  /// **'Who plays the {cup}: the hosts, the last Nations Cup\'s four quarter-final winners, and the winners of the preliminary round (home and away) between the rest of its League A and the best of League B.'**
+  String tourContQualNaCupPrev(String cup);
+
+  /// Qualifying tab: the preliminary ties are not set yet.
+  ///
+  /// In en, this message translates to:
+  /// **'The preliminary ties are set once the Nations Cup quarter-finals are played.'**
+  String get tourContQualNaPrelimsSoon;
+
+  /// Nations Cup legend (North America): League A's top two play the quarter-finals.
+  ///
+  /// In en, this message translates to:
+  /// **'Top 2 of each League A group: quarter-finals, home and away; the winners to the Finals Four and straight into the {cup} {year}'**
+  String ncNaRouteQf(String cup, int year);
+
+  /// Nations Cup legend (North America): who plays the North America Cup preliminary round.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarter-final losers, the rest of League A and the best of League B: the {cup} preliminary round'**
+  String ncNaRoutePrelims(String cup);
+
   /// Continental championship detail, qualifying tab (North America, first edition of a save's first cycle): no Nations Cup is played before it, so the League A that sends its best straight in is the starting one, seeded from the pre-start ranking; a preliminary round decides the last places.
   ///
   /// In en, this message translates to:

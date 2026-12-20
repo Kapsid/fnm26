@@ -10,6 +10,7 @@ import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
+import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/competition/wc_playoffs.dart';
@@ -45,6 +46,10 @@ String? drawKindForFixture(Fixture f) {
   // Asia's first round and its championship's play-off round (see
   // AfcQualifying): ties set by the ranking, no ceremony; news when made.
   if (AfcQualifying.isRound(round)) return null;
+  // North America's Nations Cup quarter-finals and its championship's
+  // preliminary round (see NaCupQualifying): set by the tables and the
+  // ranking, no ceremony; news when made.
+  if (NaCupQualifying.isRound(round)) return null;
   // The confederations' own play-off steps to the World Championship
   // (Africa's, Asia's fourth and fifth rounds, Oceania's final; see
   // ConfedPlayoffs): set by the tables, no ceremony, news when made. They

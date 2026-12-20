@@ -22895,6 +22895,53 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Turno preliminare';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup, quarti di finale: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Andata e ritorno contro $opponent a marzo. La vincente va alla Final Four e direttamente alla $finals, la perdente al suo turno preliminare.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: turno preliminare';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Andata e ritorno contro $opponent. La vincente gioca la $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Chi gioca la $cup: i paesi ospitanti, le quattro vincenti dei quarti della Coppa delle Nazioni e le vincenti del turno preliminare (andata e ritorno) tra le perdenti dei quarti, il resto della Lega A e le migliori della Lega B.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Chi gioca la $cup: i paesi ospitanti, le quattro vincenti dei quarti dell\'ultima Coppa delle Nazioni e le vincenti del turno preliminare (andata e ritorno) tra il resto della sua Lega A e le migliori della Lega B.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Gli accoppiamenti del turno preliminare si decidono dopo i quarti della Coppa delle Nazioni.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Le prime 2 di ogni girone della Lega A: quarti di andata e ritorno; le vincenti alla Final Four e direttamente alla $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Perdenti dei quarti, resto della Lega A e migliori della Lega B: il turno preliminare della $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Prima di questo $cup non si gioca nessuna Coppa delle Nazioni: la sua Lega A è quella d\'inizio partita, fissata sul ranking precedente all\'avvio. Le migliori della Lega A della Coppa delle Nazioni vanno direttamente al $cup. Questo turno preliminare assegna gli ultimi $count posti.';
   }

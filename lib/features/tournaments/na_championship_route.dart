@@ -14,6 +14,7 @@ import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
+import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
@@ -31,12 +32,17 @@ import 'package:fnm/l10n/app_localizations.dart';
 /// Either way, on the three-league ladder (1.2.2) every League B group
 /// winner goes straight in too: [leagueB] holds them as things stand (also
 /// in [field]); empty on an edition of the older two-league ladder.
+///
+/// On the real region's shape ([realShape], see `NaCupQualifying`) [field]
+/// holds the top two of each League A group, who play the quarter-finals
+/// for the places straight in; everyone else plays the preliminary round.
 typedef NaChampionshipRoute = ({
   int edition,
   int year,
   Set<int> field,
   Set<int> hosts,
   Set<int> leagueB,
+  bool realShape,
 });
 
 /// The route of the North American Nations Cup whose league [groups] are
@@ -69,6 +75,29 @@ Future<NaChampionshipRoute> naChampionshipRoute(
         confederation: na,
         edition: 1,
       )).isEmpty;
+  // The real region's shape (see NaCupQualifying): League A's top two play
+  // the quarter-finals; nobody else is straight in. Every cycle from this
+  // build on plays it, so the next first edition reads the same way.
+  if (await NaCupQualifying.isOn(comp, careerId, cycle, 1)) {
+    return (
+      edition: secondPending ? 1 : 0,
+      year: secondPending
+          ? secondYear
+          : ContinentalBiennial.finalsYear(na, wcYear + 4, 0, biennial: true),
+      field: naLeagueATopTwo(groups),
+      hosts: secondPending
+          ? WorldCupHosts.continentalHostsFor(
+              confederation: na,
+              cycle: cycle,
+              seed: rngSeed,
+              nations: nations.values.toList(),
+              edition: 1,
+            ).toSet()
+          : const <int>{},
+      leagueB: const <int>{},
+      realShape: true,
+    );
+  }
   if (secondPending) {
     // The second edition's own hosts (see `WorldCupHosts.hasSecondHosts`).
     final hosts = WorldCupHosts.continentalHostsFor(
@@ -91,6 +120,7 @@ Future<NaChampionshipRoute> naChampionshipRoute(
       field: field,
       hosts: hosts.toSet(),
       leagueB: leagueB.toSet(),
+      realShape: false,
     );
   }
   return (
@@ -99,6 +129,7 @@ Future<NaChampionshipRoute> naChampionshipRoute(
     field: {...naLeagueATopTwo(groups), ...leagueB},
     hosts: const <int>{},
     leagueB: leagueB.toSet(),
+    realShape: false,
   );
 }
 
@@ -182,7 +213,12 @@ class NaChampionshipLegend extends StatelessWidget {
             l.ncNaRouteLeagueBWinners(route.leagueB.length, cup, route.year),
           );
     final lines = <(Color?, String)>[
-      if (route.edition == 1) ...[
+      if (route.realShape) ...[
+        if (route.hosts.isNotEmpty)
+          (ifPainted(AppColors.hostPlace), l.ncNaRouteHosts),
+        (ifPainted(AppColors.positive), l.ncNaRouteQf(cup, route.year)),
+        (null, l.ncNaRoutePrelims(cup)),
+      ] else if (route.edition == 1) ...[
         if (route.hosts.isNotEmpty)
           (ifPainted(AppColors.hostPlace), l.ncNaRouteHosts),
         ?leagueB,

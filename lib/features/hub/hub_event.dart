@@ -23,6 +23,7 @@ import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
+import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
 import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
@@ -240,7 +241,11 @@ String callUpLabel(AppLocalizations l, Fixture f, Confederation? conf) {
     'GROUP' => 'World Championship',
     'CGROUP' =>
       conf == null ? null : ContinentalCups.byConfederation[conf]?.name,
-    'NGROUP' || NationsCup.playoffLeg1 || NationsCup.playoffLeg2 =>
+    'NGROUP' ||
+    NationsCup.playoffLeg1 ||
+    NationsCup.playoffLeg2 ||
+    NaCupQualifying.qfLeg1 ||
+    NaCupQualifying.qfLeg2 =>
       conf == null ? null : NationsCups.forConfederation(conf)?.name,
     _ => null,
   };
@@ -257,7 +262,11 @@ String callUpLabel(AppLocalizations l, Fixture f, Confederation? conf) {
     'CGROUP' => l.hubCallUpFinals,
     'NGROUP' ||
     NationsCup.playoffLeg1 ||
-    NationsCup.playoffLeg2 => l.hubCallUpNationsCup,
+    NationsCup.playoffLeg2 ||
+    NaCupQualifying.qfLeg1 ||
+    NaCupQualifying.qfLeg2 => l.hubCallUpNationsCup,
+    NaCupQualifying.prelimLeg1 ||
+    NaCupQualifying.prelimLeg2 => l.hubCallUpQualifying,
     EuroPlayoffs.semiRound ||
     EuroPlayoffs.finalRound ||
     EuroPlayoffs.legOneRound ||
@@ -1440,6 +1449,14 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
               CompetitionKind.continentalQualifying,
               confederation: playerConf,
             ) ||
+            // North America's preliminary round (see NaCupQualifying),
+            // drawn with the cycle: its campaign is open.
+            (playerConf == Confederation.northAmerica &&
+                await comp.hasTournament(
+                  careerId,
+                  CompetitionKind.continentalPlayoff,
+                  confederation: playerConf,
+                )) ||
             (playerConf == Confederation.asia &&
                 await AfcQualifying.isOn(comp, careerId, cycle)));
     // The South America Cup's host sees its own ceremony at 2a-s.

@@ -22,6 +22,8 @@ import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/features/tournaments/best_thirds.dart';
 import 'package:fnm/features/tournaments/na_championship_route.dart';
+import 'package:fnm/features/tournaments/afc_rounds_view.dart'
+    show QualifyingSectionHeading, TwoLeggedTiesCard;
 import 'package:fnm/features/tournaments/nations_cup_providers.dart';
 import 'package:fnm/features/tournaments/tournament_history.dart';
 import 'package:fnm/features/tournaments/nc_zone_marks.dart';
@@ -552,6 +554,7 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
     final zones = v.format == NationsCupFormat.zones;
     if (v.roundOf16.isEmpty &&
         v.quarters.isEmpty &&
+        v.quarterLegs.isEmpty &&
         v.semis.isEmpty &&
         v.finalFx.isEmpty) {
       return TournamentSoon(
@@ -561,17 +564,33 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.marginMobile),
       children: [
-        _FinalsCard(
-          careerId: careerId,
-          title: zones ? l.tourContTabFinalsEight : l.tourContTabFinalsFour,
-          roundOf16: v.roundOf16,
-          quarters: v.quarters,
-          semis: v.semis,
-          finalFx: v.finalFx,
-          playerNationId: v.playerNationId,
-          name: name,
-          code: code,
-        ),
+        // North America's quarter-finals (see `NaCupQualifying`): two legs
+        // each, their winners the Finals Four.
+        if (v.quarterLegs.isNotEmpty) ...[
+          QualifyingSectionHeading(text: l.resultsStageQuarterFinal),
+          TwoLeggedTiesCard(
+            key: const ValueKey('nationsCup.naQuarterFinals'),
+            fixtures: v.quarterLegs,
+            playerNationId: v.playerNationId,
+            code: code,
+            careerId: careerId,
+          ),
+        ],
+        if (v.roundOf16.isNotEmpty ||
+            v.quarters.isNotEmpty ||
+            v.semis.isNotEmpty ||
+            v.finalFx.isNotEmpty)
+          _FinalsCard(
+            careerId: careerId,
+            title: zones ? l.tourContTabFinalsEight : l.tourContTabFinalsFour,
+            roundOf16: v.roundOf16,
+            quarters: v.quarters,
+            semis: v.semis,
+            finalFx: v.finalFx,
+            playerNationId: v.playerNationId,
+            name: name,
+            code: code,
+          ),
         const SizedBox(height: AppSpacing.xl),
       ],
     );

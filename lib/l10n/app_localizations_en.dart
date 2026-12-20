@@ -22817,6 +22817,53 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Preliminary round';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup quarter-final: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Two legs against $opponent in March. The winner reaches the Finals Four and goes straight into the $finals; the loser goes to its preliminary round.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: preliminary round';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Two legs against $opponent. The winner plays in the $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Who plays the $cup: the hosts, the Nations Cup\'s four quarter-final winners, and the winners of the preliminary round (home and away) between the quarter-final losers, the rest of League A and the best of League B.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Who plays the $cup: the hosts, the last Nations Cup\'s four quarter-final winners, and the winners of the preliminary round (home and away) between the rest of its League A and the best of League B.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'The preliminary ties are set once the Nations Cup quarter-finals are played.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Top 2 of each League A group: quarter-finals, home and away; the winners to the Finals Four and straight into the $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Quarter-final losers, the rest of League A and the best of League B: the $cup preliminary round';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'No Nations Cup is played before this $cup: its League A is the one the game started with, set on the pre-start ranking. The best of the Nations Cup\'s League A go straight into the $cup. This preliminary round decides the last $count places.';
   }

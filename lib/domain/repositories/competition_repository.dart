@@ -833,6 +833,9 @@ abstract interface class CompetitionRepository {
     required List<(int home, int away)> pairings,
     required DateTime date,
     String firstRound = 'R16',
+
+    /// The competition's edition of the cycle (see [tournamentGroupTables]).
+    int edition = 0,
   });
 
   /// The World Cup winner (FINAL fixture winner) once played, else null.

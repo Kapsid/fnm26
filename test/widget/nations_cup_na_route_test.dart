@@ -46,6 +46,7 @@ void main() {
       naRoute: r,
       hasPlayoffs: false,
       playoffLegs: const [],
+      quarterLegs: const [],
     );
     return make(route(make(null)));
   }
@@ -114,6 +115,7 @@ void main() {
         field: naLeagueATopTwo(d.groups),
         hosts: const <int>{},
         leagueB: const <int>{},
+        realShape: false,
       ),
     );
     await open(tester, data);
@@ -143,6 +145,7 @@ void main() {
         field: {host, ...order.where((id) => id != host).take(5)},
         hosts: {host},
         leagueB: const <int>{},
+        realShape: false,
       );
     });
     await open(tester, data);
@@ -171,6 +174,7 @@ void main() {
         field: {...naLeagueATopTwo(d.groups), ...leagueB},
         hosts: const <int>{},
         leagueB: leagueB,
+        realShape: false,
       );
     });
     await open(tester, data);
@@ -214,6 +218,7 @@ void main() {
         field: naLeagueATopTwo(d.groups),
         hosts: const <int>{},
         leagueB: const <int>{},
+        realShape: false,
       ),
     );
     await open(

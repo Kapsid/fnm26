@@ -31,6 +31,7 @@ import 'package:fnm/domain/repositories/player_repository.dart'
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
+import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
@@ -382,6 +383,13 @@ class CareerService {
     /// cycle passes false. Its rollovers stamp it as every save's do.
     bool continentalBiennial = true,
 
+    /// Whether North America's championships qualify on the real region's
+    /// shape from its first cycle (`NaCupQualifying`; only with
+    /// [continentalBiennial]): the Nations Cup's quarter-finals and a
+    /// preliminary round. Defaults to true; a test of the shape before
+    /// passes false. Its rollovers stamp it as every save's do.
+    bool naCupQualifying = true,
+
     /// Whether Asia qualifies on the real five-round shape from its first
     /// cycle (`AfcQualifying.kind`; only with [calendar2]). Defaults to
     /// true; a test whose world was pinned on the shape before passes false.
@@ -690,6 +698,20 @@ class CareerService {
     // by the calendar built below.
     if (calendar2 && continentalBiennial) {
       await comp.markDrawWatched(career.id, 0, ContinentalBiennial.kind);
+      // And North America's on the real region's shape (see
+      // NaCupQualifying), both editions.
+      if (naCupQualifying) {
+        for (final e in const [0, 1]) {
+          await comp.markDrawWatched(
+            career.id,
+            0,
+            NaCupQualifying.kindFor(e),
+          );
+        }
+      }
+      // Decided here, either way: only a save from before the shape adopts
+      // it mid-cycle (see `SeasonNaCup`).
+      await comp.markDrawWatched(career.id, 0, NaCupQualifying.adoptedKind);
     }
     // And Asia's five-round qualifying, read by the calendar built below.
     if (calendar2 && afcQualifying) {
@@ -1493,6 +1515,45 @@ class CareerService {
       );
       await storeNaPreviousLeagueA(comp, careerId, cycle, leagueA);
     }
+    // The real region's shape (1.2.2, see [NaCupQualifying]): the previous
+    // Nations Cup's quarter-final winners straight in with the hosts, its
+    // preliminary round in March W-3 for the rest.
+    if (await NaCupQualifying.isOn(comp, careerId, cycle, 0)) {
+      final direct = await naFirstEditionDirect(
+        comp: comp,
+        careerId: careerId,
+        cycle: cycle,
+        nations: nations,
+        leagueA: leagueA,
+      );
+      await buildNaCupPrelims(
+        comp: comp,
+        careerId: careerId,
+        cycle: cycle,
+        wcYear: wcYear,
+        edition: 0,
+        nations: nations,
+        hosts: hosts,
+        direct: direct,
+        qfLosers: [
+          for (final g in leagueA)
+            for (final id in g.take(ContinentalBiennial.naThroughPerGroup))
+              if (!direct.contains(id)) id,
+        ],
+        leagueA: leagueA,
+        leagueB: [
+          for (final id in await naPreviousLeagueBWinners(
+            comp,
+            careerId,
+            cycle,
+          ))
+            [id],
+        ],
+        rankOf: rankOf,
+        nationsCupTiers: nationsCupTiers,
+      );
+      return;
+    }
     final field = naQualifyingField(
       nations: nations,
       direct: ContinentalBiennial.naFirstDirect(
@@ -1595,6 +1656,185 @@ class CareerService {
         ContinentalBiennial.naPrevBKind(cycle, g, id),
       );
     }
+  }
+
+  /// The previous Nations Cup's quarter-final winners stored for [cycle]
+  /// (see [NaCupQualifying.prevQfKind]); empty when none is.
+  static Future<List<int>> naPreviousQfWinners(
+    CompetitionRepository comp,
+    int careerId,
+    int cycle,
+  ) async {
+    final rows = await comp.watchedKindsWithPrefix(
+      '${NaCupQualifying.prevQfPrefix}:$cycle:',
+    );
+    return NaCupQualifying.prevQfDecode(cycle, [
+      for (final r in rows)
+        if (r.careerId == careerId) r.kind,
+    ]);
+  }
+
+  /// Stores [winners] as the previous Nations Cup's quarter-final winners
+  /// of [cycle] (see [naPreviousQfWinners]).
+  static Future<void> storeNaPreviousQfWinners(
+    CompetitionRepository comp,
+    int careerId,
+    int cycle,
+    List<int> winners,
+  ) async {
+    for (final id in winners) {
+      await comp.markDrawWatched(
+        careerId,
+        cycle,
+        NaCupQualifying.prevQfKind(cycle, id),
+      );
+    }
+  }
+
+  /// North America's first edition's sides straight in besides the hosts
+  /// (see [NaCupQualifying]): the previous Nations Cup's quarter-final
+  /// winners, kept at the rollover. In a save's first cycle, the real last
+  /// edition's (2024-25, [NaCupQualifying.preStartQfWinners]), a side the
+  /// world lacks replaced by the other side of its tie in [leagueA] (each
+  /// group headed by one tie, see [naPreStartLeagueA]); stored then.
+  static Future<List<int>> naFirstEditionDirect({
+    required CompetitionRepository comp,
+    required int careerId,
+    required int cycle,
+    required List<Nation> nations,
+    required List<List<int>> leagueA,
+  }) async {
+    final stored = await naPreviousQfWinners(comp, careerId, cycle);
+    if (stored.isNotEmpty) return stored;
+    final real = {
+      for (final n in nations)
+        if (NaCupQualifying.preStartQfWinners.contains(n.code) &&
+            n.confederation == Confederation.northAmerica)
+          n.id,
+    };
+    final winners = [
+      for (final g in leagueA)
+        if (g.length >= 2)
+          g.take(2).any(real.contains)
+              ? g.take(2).firstWhere(real.contains)
+              : g.first,
+    ];
+    await storeNaPreviousQfWinners(comp, careerId, cycle, winners);
+    return winners;
+  }
+
+  /// [edition]'s preliminary ties already drawn (both legs), told apart by
+  /// their year: both editions' rounds are North America's continental
+  /// play-off.
+  static Future<List<Fixture>> naCupPrelimLegs(
+    CompetitionRepository comp,
+    int careerId, {
+    required int wcYear,
+    required int edition,
+  }) async {
+    final year = NaCupQualifying.prelimDates(wcYear, edition).leg1.year;
+    return [
+      for (final r in const [
+        NaCupQualifying.prelimLeg1,
+        NaCupQualifying.prelimLeg2,
+      ])
+        for (final f in await comp.fixturesByRound(
+          careerId,
+          r,
+          kind: CompetitionKind.continentalPlayoff,
+          confederation: Confederation.northAmerica,
+          edition: edition,
+        ))
+          if (f.date.year == year) f,
+    ];
+  }
+
+  /// Draws North America's [edition] preliminary round (see
+  /// [NaCupQualifying]): as many two-legged ties as places are left in the
+  /// finals once the [hosts] and the [direct] sides are in, between the
+  /// quarter-final losers ([qfLosers]), League A's lower places
+  /// ([leagueA]), League B's best ([leagueB]) and the ladder below, seeded
+  /// by the ranking. On its dates, or on the first free days after [today]
+  /// when they are past. Nothing when no place is left.
+  static Future<void> buildNaCupPrelims({
+    required CompetitionRepository comp,
+    required int careerId,
+    required int cycle,
+    required int wcYear,
+    required int edition,
+    required List<Nation> nations,
+    required Set<int> hosts,
+    required List<int> direct,
+    required List<int> qfLosers,
+    required List<List<int>> leagueA,
+    required List<List<int>> leagueB,
+    required int Function(Nation) rankOf,
+    Map<int, int> nationsCupTiers = const {},
+    DateTime? today,
+  }) async {
+    const na = Confederation.northAmerica;
+    final cont = ContinentalCups.byConfederation[na];
+    if (cont == null) return;
+    final directIn = [
+      for (final id in direct)
+        if (!hosts.contains(id)) id,
+    ];
+    final ties = NaCupQualifying.prelimTies(
+      size: cont.size,
+      hosts: hosts.length,
+      direct: directIn.length,
+    );
+    if (ties == 0) return;
+    final byId = {for (final n in nations) n.id: n};
+    final ladder = [
+      for (final n in naLadderOrder(
+        nations: nations,
+        rankOf: rankOf,
+        nationsCupTiers: nationsCupTiers,
+      ))
+        n.id,
+    ];
+    final entrants = NaCupQualifying.prelimEntrants(
+      qfLosers: qfLosers,
+      leagueA: leagueA,
+      leagueB: leagueB,
+      rest: ladder,
+      exclude: {...hosts, ...directIn},
+      count: ties * 2,
+    ).where(byId.containsKey).toList();
+    final pairs = NaCupQualifying.prelimPairs(
+      entrants,
+      (id) => byId[id] == null ? 1 << 20 : rankOf(byId[id]!),
+    );
+    if (pairs.isEmpty) return;
+    final days = NaCupQualifying.prelimDates(wcYear, edition);
+    var leg1 = days.leg1;
+    if (today != null && !leg1.isAfter(today)) {
+      leg1 = today.add(const Duration(days: 3));
+    }
+    final leg2 = leg1.add(days.leg2.difference(days.leg1));
+    // Each edition's round a competition of its own (named by its edition,
+    // so every label reads its year).
+    await comp.createKnockout(
+      careerId: careerId,
+      cycle: cycle,
+      confederation: na,
+      kind: CompetitionKind.continentalPlayoff,
+      name: NaCupQualifying.prelimName,
+      pairings: pairs,
+      date: leg1,
+      firstRound: NaCupQualifying.prelimLeg1,
+      edition: edition,
+    );
+    await comp.addKnockoutFixtures(
+      careerId: careerId,
+      round: NaCupQualifying.prelimLeg2,
+      kind: CompetitionKind.continentalPlayoff,
+      confederation: na,
+      pairings: [for (final (h, a) in pairs) (a, h)],
+      date: leg2,
+      edition: edition,
+    );
   }
 
   /// The pre-start Nations Cup's League A for North America's edition 0 of

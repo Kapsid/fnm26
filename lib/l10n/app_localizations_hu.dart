@@ -22727,6 +22727,53 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Előselejtező';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup, negyeddöntő: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Oda-vissza a(z) $opponent ellen márciusban. A győztes a Final Fourba és egyenesen a(z) $finals tornára jut, a vesztes annak előselejtezőjébe.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: előselejtező';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Oda-vissza a(z) $opponent ellen. A győztes a(z) $cup tornán játszik.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Kik játszanak a(z) $cup tornán: a rendezők, a Nemzetek Kupája négy negyeddöntő-győztese, valamint az előselejtező (oda-vissza) győztesei a negyeddöntő vesztesei, az A liga többi csapata és a B liga legjobbjai közül.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Kik játszanak a(z) $cup tornán: a rendezők, a legutóbbi Nemzetek Kupája négy negyeddöntő-győztese, valamint az előselejtező (oda-vissza) győztesei annak A ligájának többi csapata és a B liga legjobbjai közül.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Az előselejtező párosítása a Nemzetek Kupája negyeddöntői után dől el.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Az A liga minden csoportjának első 2 helyezettje: oda-vissza negyeddöntő; a győztesek a Final Fourba és egyenesen a $cup $year tornára';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'A negyeddöntő vesztesei, az A liga többi csapata és a B liga legjobbjai: a(z) $cup előselejtezője';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'A(z) $cup előtt nincs Nemzetek Kupája: az A ligája a játék kezdetéé, a rajt előtti ranglista szerint. A Nemzetek Kupája A ligájának legjobbjai egyenesen a(z) $cup tornára jutnak. Ez az előselejtező dönt az utolsó helyekről: $count.';
   }

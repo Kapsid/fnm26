@@ -57,6 +57,8 @@ const _knockoutRounds = <String, ({int order, String label})>{
   'NFINAL': (order: 3, label: 'Final'),
   'NPOL1': (order: -2, label: 'Play-off, first leg'),
   'NPOL2': (order: -1, label: 'Play-off, second leg'),
+  'NQF1': (order: 0, label: 'Quarter-final, first leg'),
+  'NQF2': (order: 1, label: 'Quarter-final, second leg'),
   'EPSF': (order: 0, label: 'Semi-finals'),
   'EPFINAL': (order: 1, label: 'Final'),
   'EPL1': (order: 0, label: 'First leg'),
@@ -197,7 +199,7 @@ latestRoundPopupProvider = FutureProvider.autoDispose.family<RoundPopup?, int>((
                 NationsCups.forConfederation(ncConf)!.format ==
                     NationsCupFormat.zones
                 ? const ['NR16', 'NQF', 'NSF', 'NFINAL']
-                : const ['NPOL1', 'NPOL2', 'NSF', 'NFINAL'],
+                : const ['NPOL1', 'NPOL2', 'NQF1', 'NQF2', 'NSF', 'NFINAL'],
             confederation: ncConf,
           ),
       ];

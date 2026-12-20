@@ -22760,6 +22760,53 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Pusingan awal';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return 'Suku akhir $cup: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Dua perlawanan menentang $opponent pada bulan Mac. Pemenang ke Final Empat dan terus ke $finals; yang kalah ke pusingan awalnya.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: pusingan awal';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Dua perlawanan menentang $opponent. Pemenang bermain di $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Siapa bermain di $cup: tuan rumah, empat pemenang suku akhir Piala Negara, dan pemenang pusingan awal (laman sendiri dan lawan) antara yang tewas di suku akhir, baki Liga A dan pasukan terbaik Liga B.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Siapa bermain di $cup: tuan rumah, empat pemenang suku akhir Piala Negara yang lalu, dan pemenang pusingan awal (laman sendiri dan lawan) antara baki Liga A-nya dan pasukan terbaik Liga B.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Perlawanan pusingan awal ditetapkan selepas suku akhir Piala Negara dimainkan.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return '2 teratas setiap kumpulan Liga A: suku akhir laman sendiri dan lawan; pemenang ke Final Empat dan terus ke $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Yang tewas di suku akhir, baki Liga A dan pasukan terbaik Liga B: pusingan awal $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Tiada Piala Negara-Negara dimainkan sebelum $cup ini: Liga A-nya ialah liga dari awal permainan, ditetapkan mengikut ranking sebelum bermula. Pasukan terbaik Liga A Piala Negara-Negara terus layak ke $cup. Pusingan awal ini menentukan tempat terakhir: $count.';
   }

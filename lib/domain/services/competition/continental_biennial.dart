@@ -50,9 +50,15 @@ import 'package:fnm/domain/services/competition/nations_cup.dart';
 ///     on 1 August W-3, once edition 0's is over), clear of the Nations Cup
 ///     (autumn W-2) and World Championship qualifying (from March W-1).
 ///
-/// Every edition of a cycle is hosted by that cycle's continental hosts (the
-/// ones the federation's bids decide), so where its matches are played needs
-/// no second host race.
+/// The first edition is hosted by the cycle's continental hosts. The second
+/// has hosts of its own, chosen in a race of its own and announced at its
+/// own ceremony, in a cycle marked `HostBidding.edition2Kind` (every cycle
+/// from 1.2.2 on; see `WorldCupHosts.hasSecondHosts`); an older cycle plays
+/// both with the first edition's hosts, as it was decided.
+///
+/// North America's fields on the real region's shape (the Nations Cup's
+/// quarter-finals and a preliminary round, 1.2.2) are `NaCupQualifying`'s;
+/// the rules below are those of an edition drawn before it.
 ///
 /// The editions are stored as competitions of the continental kinds with
 /// `edition` 0 and 1; a lookup that names no edition reads the latest one

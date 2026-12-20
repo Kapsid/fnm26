@@ -18,7 +18,10 @@ import 'package:fnm/domain/services/achievements/achievements.dart';
 import 'package:fnm/domain/services/cloud/cloud_backup_policy.dart';
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
+import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
+import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
+import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
@@ -379,6 +382,79 @@ class MessageService {
             ),
           );
         }
+      }
+    }
+
+    // North America's championships on the real region's shape (see
+    // NaCupQualifying): the manager's Nations Cup quarter-final and his
+    // preliminary-round tie are news the day they are set (no ceremony).
+    if (conf == Confederation.northAmerica) {
+      final me = career.nationId;
+      Fixture? mineOf(Iterable<Fixture> legs, String leg1) => legs
+          .where(
+            (f) =>
+                f.round == leg1 &&
+                (f.homeNationId == me || f.awayNationId == me),
+          )
+          .firstOrNull;
+      int opponentOf(Fixture f) =>
+          f.homeNationId == me ? f.awayNationId : f.homeNationId;
+      if (await NaCupQualifying.isOn(comp, careerId, cycle, 1)) {
+        final qf = mineOf(
+          await comp.fixturesByRound(
+            careerId,
+            NaCupQualifying.qfLeg1,
+            kind: CompetitionKind.nationsLeague,
+            confederation: Confederation.northAmerica,
+          ),
+          NaCupQualifying.qfLeg1,
+        );
+        final key = 'naqf:$cycle';
+        if (qf != null && !existing.contains(key)) {
+          drafts.add(
+            _Draft(
+              key,
+              'draw',
+              MsgText(MsgKey.newsNaQfTitle, [
+                const MsgComp(NationsCups.northAmerica),
+                nameOf(opponentOf(qf)),
+              ]),
+              MsgText(MsgKey.newsNaQfBody, [
+                nameOf(opponentOf(qf)),
+                await contEdition(edition: 1),
+              ]),
+              qf.date.year,
+              1,
+            ),
+          );
+        }
+      }
+      for (final edition in const [0, 1]) {
+        if (!await NaCupQualifying.isOn(comp, careerId, cycle, edition)) {
+          continue;
+        }
+        final tie = mineOf(
+          await CareerService.naCupPrelimLegs(
+            comp,
+            careerId,
+            wcYear: wcYear,
+            edition: edition,
+          ),
+          NaCupQualifying.prelimLeg1,
+        );
+        final key = 'naprelim:$cycle:$edition';
+        if (tie == null || existing.contains(key)) continue;
+        final cup = await contEdition(edition: edition);
+        drafts.add(
+          _Draft(
+            key,
+            'draw',
+            MsgText(MsgKey.newsNaPrelimTitle, [cup]),
+            MsgText(MsgKey.newsNaPrelimBody, [nameOf(opponentOf(tie)), cup]),
+            edition == 0 ? cycleStartYear : tie.date.year,
+            1,
+          ),
+        );
       }
     }
 

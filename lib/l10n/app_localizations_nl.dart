@@ -22893,6 +22893,53 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Voorronde';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup, kwartfinale: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Twee duels tegen $opponent in maart. De winnaar gaat naar de Final Four en rechtstreeks naar de $finals, de verliezer naar de voorronde ervan.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: voorronde';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Twee duels tegen $opponent. De winnaar speelt de $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Wie de $cup speelt: de gastlanden, de vier kwartfinalewinnaars van de Nations Cup en de winnaars van de voorronde (thuis en uit) tussen de verliezers van de kwartfinales, de rest van Divisie A en de besten van Divisie B.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Wie de $cup speelt: de gastlanden, de vier kwartfinalewinnaars van de vorige Nations Cup en de winnaars van de voorronde (thuis en uit) tussen de rest van zijn Divisie A en de besten van Divisie B.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'De voorronde wordt bepaald zodra de kwartfinales van de Nations Cup gespeeld zijn.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Nummers 1 en 2 van elke groep in Divisie A: kwartfinales thuis en uit; de winnaars naar de Final Four en rechtstreeks naar de $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Verliezers van de kwartfinales, de rest van Divisie A en de besten van Divisie B: de voorronde van de $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Vóór dit $cup wordt geen Nations Cup gespeeld: de League A is die van de start van het spel, vastgesteld op de ranglijst van vóór de start. De besten uit League A van de Nations Cup gaan direct naar het $cup. Deze voorronde beslist over de laatste $count plaatsen.';
   }

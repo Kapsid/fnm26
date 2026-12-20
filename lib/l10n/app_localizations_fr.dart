@@ -22984,6 +22984,53 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Tour préliminaire';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup, quart de finale : $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Aller-retour contre $opponent en mars. Le vainqueur rejoint le Final Four et va directement à la $finals, le perdant à son tour préliminaire.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup : tour préliminaire';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Aller-retour contre $opponent. Le vainqueur joue la $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Qui joue la $cup : les pays hôtes, les quatre vainqueurs des quarts de finale de la Coupe des nations et les vainqueurs du tour préliminaire (aller-retour) entre les perdants des quarts, le reste de la Ligue A et les meilleurs de la Ligue B.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Qui joue la $cup : les pays hôtes, les quatre vainqueurs des quarts de finale de la dernière Coupe des nations et les vainqueurs du tour préliminaire (aller-retour) entre le reste de sa Ligue A et les meilleurs de la Ligue B.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Les affiches du tour préliminaire sont fixées une fois les quarts de finale de la Coupe des nations joués.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Les 2 premiers de chaque groupe de la Ligue A : quarts de finale aller-retour ; les vainqueurs au Final Four et directement à la $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Perdants des quarts, reste de la Ligue A et meilleurs de la Ligue B : le tour préliminaire de la $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Aucune Coupe des nations n\'est jouée avant ce $cup : sa Ligue A est celle du début de partie, fixée sur le classement d\'avant le départ. Les meilleurs de la Ligue A de la Coupe des nations vont directement au $cup. Ce tour préliminaire attribue les $count dernières places.';
   }

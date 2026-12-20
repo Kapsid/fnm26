@@ -22825,6 +22825,53 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Paunang round';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup, quarterfinal: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Dalawang laro laban sa $opponent sa Marso. Ang mananalo ay papasok sa Final Four at diretso sa $finals; ang matatalo ay sa paunang round nito.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: paunang round';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Dalawang laro laban sa $opponent. Ang mananalo ay maglalaro sa $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Sino ang maglalaro sa $cup: ang mga host, ang apat na nanalo sa quarterfinal ng Nations Cup, at ang mga nanalo sa paunang round (home at away) sa pagitan ng mga natalo sa quarterfinal, ng iba pa sa League A at ng pinakamagagaling sa League B.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Sino ang maglalaro sa $cup: ang mga host, ang apat na nanalo sa quarterfinal ng huling Nations Cup, at ang mga nanalo sa paunang round (home at away) sa pagitan ng iba pa sa League A nito at ng pinakamagagaling sa League B.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Itatakda ang mga laban sa paunang round kapag tapos na ang quarterfinal ng Nations Cup.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Top 2 ng bawat grupo ng League A: quarterfinal, home at away; ang mga mananalo ay sa Final Four at diretso sa $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Mga natalo sa quarterfinal, ang iba pa sa League A at ang pinakamagagaling sa League B: ang paunang round ng $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Walang Nations Cup na nilalaro bago ang $cup na ito: ang League A nito ay ang sa simula ng laro, batay sa ranking bago magsimula. Ang pinakamahuhusay ng League A ng Nations Cup ay diretsong pasok sa $cup. Itong preliminary round ang magpapasya sa huling mga puwesto: $count.';
   }

@@ -23135,6 +23135,53 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Pretkolo';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup, četvrtfinale: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Dvije utakmice protiv reprezentacije $opponent u ožujku. Pobjednik ide na Final Four i izravno na $finals, poraženi u njegovo pretkolo.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: pretkolo';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Dvije utakmice protiv reprezentacije $opponent. Pobjednik igra na $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Tko igra $cup: domaćini, četiri pobjednika četvrtfinala Kupa nacija i pobjednici pretkola (kod kuće i u gostima) između poraženih četvrtfinalista, ostatka Lige A i najboljih iz Lige B.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Tko igra $cup: domaćini, četiri pobjednika četvrtfinala prošlog Kupa nacija i pobjednici pretkola (kod kuće i u gostima) između ostatka njegove Lige A i najboljih iz Lige B.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Parovi pretkola određuju se nakon četvrtfinala Kupa nacija.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Prve 2 iz svake skupine Lige A: četvrtfinale kod kuće i u gostima; pobjednici na Final Four i izravno na $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Poraženi četvrtfinalisti, ostatak Lige A i najbolji iz Lige B: pretkolo za $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Prije ovog natjecanja $cup ne igra se nijedan Kup nacija: njegova Liga A je ona s početka igre, postavljena prema poretku prije starta. Najbolji iz Lige A Kupa nacija idu izravno na $cup. Ovo pretkolo odlučuje o posljednjim mjestima: $count.';
   }

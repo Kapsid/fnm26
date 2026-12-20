@@ -22998,6 +22998,53 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Runda wstępna';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup, ćwierćfinał: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Dwumecz z $opponent w marcu. Zwycięzca awansuje do Finału Czterech i bezpośrednio do $finals, przegrany do rundy wstępnej.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: runda wstępna';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Dwumecz z $opponent. Zwycięzca zagra w $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Kto gra w $cup: gospodarze, czterej zwycięzcy ćwierćfinałów Pucharu Narodów oraz zwycięzcy rundy wstępnej (mecz i rewanż) między przegranymi ćwierćfinałów, resztą Ligi A i najlepszymi z Ligi B.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Kto gra w $cup: gospodarze, czterej zwycięzcy ćwierćfinałów ostatniego Pucharu Narodów oraz zwycięzcy rundy wstępnej (mecz i rewanż) między resztą jego Ligi A a najlepszymi z Ligi B.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Pary rundy wstępnej ustala się po ćwierćfinałach Pucharu Narodów.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Pierwsze 2 drużyny z każdej grupy Ligi A: ćwierćfinały w dwumeczu; zwycięzcy do Finału Czterech i bezpośrednio do $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Przegrani ćwierćfinałów, reszta Ligi A i najlepsi z Ligi B: runda wstępna $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Przed tym turniejem $cup nie rozgrywa się żadnego Pucharu Narodów: jego Liga A to ta z początku gry, ustalona według rankingu sprzed startu. Najlepsi z Ligi A Pucharu Narodów awansują na $cup bezpośrednio. Ta runda wstępna rozstrzyga o ostatnich miejscach: $count.';
   }

@@ -23130,6 +23130,53 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Попередній раунд';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup, чвертьфінал: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Два матчі з $opponent у березні. Переможець виходить у Final Four і одразу на $finals, той, хто програв, іде в попередній раунд.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: попередній раунд';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Два матчі з $opponent. Переможець зіграє на $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Хто грає на $cup: господарі, чотири переможці чвертьфіналів Кубка націй і переможці попереднього раунду (вдома та в гостях) серед тих, хто програв у чвертьфіналах, решти Ліги A та найкращих із Ліги B.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Хто грає на $cup: господарі, чотири переможці чвертьфіналів минулого Кубка націй і переможці попереднього раунду (вдома та в гостях) серед решти його Ліги A та найкращих із Ліги B.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Пари попереднього раунду визначать після чвертьфіналів Кубка націй.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Перші 2 у кожній групі Ліги A: чвертьфінали вдома та в гостях; переможці у Final Four і одразу на $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Ті, хто програв у чвертьфіналах, решта Ліги A та найкращі з Ліги B: попередній раунд $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Перед цим турніром $cup Кубок націй не проводиться: його Ліга A та, що була на початку гри, за рейтингом до старту. Найкращі з Ліги A Кубка націй виходять на $cup напряму. Цей попередній раунд вирішує долю останніх місць: $count.';
   }

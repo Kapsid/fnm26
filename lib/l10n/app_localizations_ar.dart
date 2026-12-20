@@ -23123,6 +23123,53 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'الدور التمهيدي';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return 'ربع نهائي $cup: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'مباراتا ذهاب وإياب أمام $opponent في مارس. الفائز يبلغ المربع الذهبي ويتأهل مباشرة إلى $finals، والخاسر ينتقل إلى دوره التمهيدي.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: الدور التمهيدي';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'مباراتا ذهاب وإياب أمام $opponent. الفائز يلعب في $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'من يلعب $cup: المستضيفون، والفائزون الأربعة في ربع نهائي كأس الأمم، والفائزون في الدور التمهيدي (ذهاب وإياب) بين خاسري ربع النهائي وبقية الدوري أ وأفضل فرق الدوري ب.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'من يلعب $cup: المستضيفون، والفائزون الأربعة في ربع نهائي كأس الأمم الماضية، والفائزون في الدور التمهيدي (ذهاب وإياب) بين بقية فرق دوريها أ وأفضل فرق الدوري ب.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'تُجرى قرعة الدور التمهيدي بعد انتهاء ربع نهائي كأس الأمم.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'أول اثنين في كل مجموعة من الدوري أ: ربع النهائي ذهابًا وإيابًا، والفائزون إلى المربع الذهبي ومباشرة إلى $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'خاسرو ربع النهائي وبقية الدوري أ وأفضل فرق الدوري ب: الدور التمهيدي لـ $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'لا تُقام أي كأس أمم قبل $cup هذه: دوريها A هو دوري بداية اللعبة، المحدد وفق التصنيف السابق للانطلاق. يتأهل أفضل منتخبات الدوري A في كأس الأمم مباشرة إلى $cup. يحسم هذا الدور التمهيدي آخر المقاعد: $count.';
   }

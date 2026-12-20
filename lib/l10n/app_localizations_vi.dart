@@ -22628,6 +22628,53 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Vòng sơ loại';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return 'Tứ kết $cup: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Hai lượt trận với $opponent vào tháng Ba. Đội thắng vào Final Four và thẳng tới $finals; đội thua xuống vòng sơ loại.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: vòng sơ loại';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Hai lượt trận với $opponent. Đội thắng được dự $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Ai dự $cup: chủ nhà, bốn đội thắng tứ kết Cúp các Quốc gia và các đội thắng vòng sơ loại (lượt đi, lượt về) giữa các đội thua tứ kết, phần còn lại của Hạng A và những đội tốt nhất Hạng B.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Ai dự $cup: chủ nhà, bốn đội thắng tứ kết Cúp các Quốc gia gần nhất và các đội thắng vòng sơ loại (lượt đi, lượt về) giữa phần còn lại của Hạng A giải đó và những đội tốt nhất Hạng B.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Các cặp đấu vòng sơ loại được xác định sau tứ kết Cúp các Quốc gia.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return '2 đội đầu mỗi bảng Hạng A: tứ kết lượt đi, lượt về; đội thắng vào Final Four và thẳng tới $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Các đội thua tứ kết, phần còn lại của Hạng A và những đội tốt nhất Hạng B: vòng sơ loại $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Không có Cúp các Quốc gia nào diễn ra trước $cup này: League A của giải là của lúc bắt đầu trò chơi, xếp theo bảng xếp hạng trước khi bắt đầu. Các đội mạnh nhất League A của Cúp các Quốc gia vào thẳng $cup. Vòng sơ loại này quyết định những suất cuối: $count.';
   }

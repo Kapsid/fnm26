@@ -23073,6 +23073,53 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get resultsStagePrelimRound => 'Предварительный раунд';
+
+  @override
+  String newsNaQfTitle(String cup, String opponent) {
+    return '$cup, четвертьфинал: $opponent';
+  }
+
+  @override
+  String newsNaQfBody(String opponent, String finals) {
+    return 'Два матча с $opponent в марте. Победитель выходит в финал четырёх и сразу на $finals, проигравший уходит в предварительный раунд.';
+  }
+
+  @override
+  String newsNaPrelimTitle(String cup) {
+    return '$cup: предварительный раунд';
+  }
+
+  @override
+  String newsNaPrelimBody(String opponent, String cup) {
+    return 'Два матча с $opponent. Победитель сыграет на $cup.';
+  }
+
+  @override
+  String tourContQualNaCupNow(String cup) {
+    return 'Кто играет на $cup: хозяева, четыре победителя четвертьфиналов Кубка наций и победители предварительного раунда (дома и в гостях) среди проигравших в четвертьфиналах, остальных команд Лиги A и лучших из Лиги B.';
+  }
+
+  @override
+  String tourContQualNaCupPrev(String cup) {
+    return 'Кто играет на $cup: хозяева, четыре победителя четвертьфиналов прошлого Кубка наций и победители предварительного раунда (дома и в гостях) среди остальных команд его Лиги A и лучших из Лиги B.';
+  }
+
+  @override
+  String get tourContQualNaPrelimsSoon =>
+      'Пары предварительного раунда определятся после четвертьфиналов Кубка наций.';
+
+  @override
+  String ncNaRouteQf(String cup, int year) {
+    return 'Первые 2 в каждой группе Лиги A: четвертьфиналы дома и в гостях; победители в финал четырёх и сразу на $cup $year';
+  }
+
+  @override
+  String ncNaRoutePrelims(String cup) {
+    return 'Проигравшие в четвертьфиналах, остальные из Лиги A и лучшие из Лиги B: предварительный раунд $cup';
+  }
+
+  @override
   String tourContQualNaStart(int count, String cup) {
     return 'Перед этим турниром $cup Кубок наций не проводится: его Лига A та, что была в начале игры, по рейтингу до старта. Лучшие из Лиги A Кубка наций выходят на $cup напрямую. Этот предварительный раунд решает судьбу последних мест: $count.';
   }

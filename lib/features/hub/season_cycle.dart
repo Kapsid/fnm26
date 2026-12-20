@@ -261,6 +261,7 @@ extension SeasonCycle on SeasonService {
     await _revealQualifyingToHost(careerId);
     await _progressWorldCup(careerId);
     await _progressBiennialQualifying(careerId);
+    await _adoptNaCupQualifying(careerId);
     await _progressContinental(careerId);
     await _progressNationsLeague(careerId);
     await _progressFinalissima(careerId);
@@ -1025,12 +1026,30 @@ extension SeasonCycle on SeasonService {
         edition: edition,
       );
       // The title is contested by League A (tier 0) — its group winners meet in
-      // the Finals Four.
-      final winners = [
-        for (final t in tables)
-          if (t.standings.isNotEmpty && NationsCup.tierOfGroupName(t.name) == 0)
-            t.standings.first,
-      ]..sort(SeasonService._rankStandings);
+      // the Finals Four. North America's on the real region's shape (see
+      // NaCupQualifying): its top two of each group play quarter-finals
+      // first, and their winners meet there.
+      final career0 = await _careers.byId(careerId);
+      if (career0 == null) return;
+      final List<GroupStanding> winners;
+      if (conf == Confederation.northAmerica &&
+          await NaCupQualifying.isOn(
+            _comp,
+            careerId,
+            career0.cyclePointer,
+            1,
+          )) {
+        final qf = await _naQuarterFinals(careerId, edition, tables);
+        if (qf == null) return;
+        winners = qf..sort(SeasonService._rankStandings);
+      } else {
+        winners = [
+          for (final t in tables)
+            if (t.standings.isNotEmpty &&
+                NationsCup.tierOfGroupName(t.name) == 0)
+              t.standings.first,
+        ]..sort(SeasonService._rankStandings);
+      }
       if (winners.isEmpty) return;
       if (winners.length < 2) {
         await _recordNationsLeagueHonour(

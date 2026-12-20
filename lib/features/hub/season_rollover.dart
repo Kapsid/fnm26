@@ -318,6 +318,50 @@ extension SeasonRollover on SeasonService {
             [for (final s in t.standings) s.nationId],
       ];
       if (leagueA.isNotEmpty) {
+        // Its quarter-final winners too (the next first edition's sides
+        // straight in, see NaCupQualifying); an edition without them
+        // (drawn before them) sends its Finals Four, else its League A
+        // group winners.
+        const ncKind = CompetitionKind.nationsLeague;
+        final ncEdition = Calendar2.gradedEdition(na, calendar2: closingCal2);
+        final qfLegs = [
+          for (final r in const [
+            NaCupQualifying.qfLeg1,
+            NaCupQualifying.qfLeg2,
+          ])
+            ...await _comp.fixturesByRound(
+              careerId,
+              r,
+              kind: ncKind,
+              confederation: na,
+              edition: ncEdition,
+            ),
+        ];
+        var qfWinners = NaCupQualifying.tieWinners(
+          qfLegs,
+          NaCupQualifying.qfLeg1,
+          NaCupQualifying.qfLeg2,
+        );
+        if (qfWinners.isEmpty) {
+          final semis = await _comp.fixturesByRound(
+            careerId,
+            'NSF',
+            kind: ncKind,
+            confederation: na,
+            edition: ncEdition,
+          );
+          qfWinners = semis.isNotEmpty
+              ? [
+                  for (final f in semis) ...[f.homeNationId, f.awayNationId],
+                ]
+              : [for (final g in leagueA) g.first];
+        }
+        await CareerService.storeNaPreviousQfWinners(
+          _comp,
+          careerId,
+          career.cyclePointer + 1,
+          qfWinners,
+        );
         await CareerService.storeNaPreviousLeagueA(
           _comp,
           careerId,
@@ -446,6 +490,21 @@ extension SeasonRollover on SeasonService {
       careerId,
       nextCycle,
       ContinentalBiennial.kind,
+    );
+    // And North America's on the real region's shape (see NaCupQualifying):
+    // the Nations Cup's quarter-finals and a preliminary round, for both
+    // editions of the cycle this opens.
+    for (final e in const [0, 1]) {
+      await _comp.markDrawWatched(
+        careerId,
+        nextCycle,
+        NaCupQualifying.kindFor(e),
+      );
+    }
+    await _comp.markDrawWatched(
+      careerId,
+      nextCycle,
+      NaCupQualifying.adoptedKind,
     );
     // And Asia's five-round qualifying (see AfcQualifying).
     await _comp.markDrawWatched(careerId, nextCycle, AfcQualifying.kind);
