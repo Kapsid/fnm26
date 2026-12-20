@@ -6032,5 +6032,7 @@
   "studioCardsViewGrid": "Сітка",
   "studioCardsMoreFaces": "Ще",
   "studioSupportBlurb": "Хочеш підтримати гру й після Unlimited? Це символічна студія: вона нічого не змінює в грі, лише додає оформлення.",
-  "studioCardsAllCareers": "Усі"
+  "studioCardsAllCareers": "Усі",
+  "absenceUndrawnMatchIn": "{competition} (жеребкування попереду)",
+  "absenceUndrawnMatch": "матч, який ще не визначило жеребкування"
 }

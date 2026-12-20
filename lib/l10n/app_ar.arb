@@ -6032,5 +6032,7 @@
   "studioCardsViewGrid": "شبكة",
   "studioCardsMoreFaces": "المزيد",
   "studioSupportBlurb": "هل تريد دعم اللعبة إلى ما بعد الإصدار غير المحدود؟ هذا استوديو رمزي: لا يغيّر شيئًا في اللعبة، بل يضيف لمسات بصرية فقط.",
-  "studioCardsAllCareers": "الكل"
+  "studioCardsAllCareers": "الكل",
+  "absenceUndrawnMatchIn": "{competition} (القرعة قادمة)",
+  "absenceUndrawnMatch": "مباراة لم تُسحب قرعتها بعد"
 }

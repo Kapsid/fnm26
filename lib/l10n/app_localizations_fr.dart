@@ -24080,4 +24080,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get studioCardsAllCareers => 'Toutes';
+
+  @override
+  String absenceUndrawnMatchIn(String competition) {
+    return '$competition (tirage à venir)';
+  }
+
+  @override
+  String get absenceUndrawnMatch => 'un match pas encore tiré au sort';
 }

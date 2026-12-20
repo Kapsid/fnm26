@@ -6032,5 +6032,7 @@
   "studioCardsViewGrid": "Ruudukko",
   "studioCardsMoreFaces": "Lisää",
   "studioSupportBlurb": "Haluatko tukea peliä vielä Unlimitedin jälkeenkin? Tämä on symbolinen studio: se ei muuta pelissä mitään, se vain lisää visuaalista ilmettä.",
-  "studioCardsAllCareers": "Kaikki"
+  "studioCardsAllCareers": "Kaikki",
+  "absenceUndrawnMatchIn": "{competition} (arvonta tulossa)",
+  "absenceUndrawnMatch": "ottelu, jota ei ole vielä arvottu"
 }

@@ -292,6 +292,8 @@ enum MsgKey {
   absenceInjuryModerate,
   absenceInjurySerious,
   absenceVsDate,
+  absenceUndrawnMatchIn,
+  absenceUndrawnMatch,
   absenceMissesList,
   absenceBackForMatch,
   absenceMissesNextCompetitive,
@@ -843,6 +845,8 @@ String _renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.absenceInjuryModerate => l.absenceInjuryModerate,
     MsgKey.absenceInjurySerious => l.absenceInjurySerious,
     MsgKey.absenceVsDate => l.absenceVsDate(s(0), s(1)),
+    MsgKey.absenceUndrawnMatchIn => l.absenceUndrawnMatchIn(s(0)),
+    MsgKey.absenceUndrawnMatch => l.absenceUndrawnMatch,
     MsgKey.absenceMissesList => l.absenceMissesList(s(0)),
     MsgKey.absenceBackForMatch => l.absenceBackForMatch(s(0)),
     MsgKey.absenceMissesNextCompetitive => l.absenceMissesNextCompetitive(

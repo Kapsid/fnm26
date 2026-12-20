@@ -6032,5 +6032,7 @@
   "studioCardsViewGrid": "Siatka",
   "studioCardsMoreFaces": "Więcej",
   "studioSupportBlurb": "Chcesz wesprzeć grę także poza Unlimited? To symboliczne studio: niczego nie zmienia w grze, dodaje tylko oprawę wizualną.",
-  "studioCardsAllCareers": "Wszystkie"
+  "studioCardsAllCareers": "Wszystkie",
+  "absenceUndrawnMatchIn": "{competition} (losowanie wkrótce)",
+  "absenceUndrawnMatch": "mecz, który nie został jeszcze wylosowany"
 }

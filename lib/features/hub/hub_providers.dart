@@ -124,6 +124,7 @@ import 'package:fnm/features/federation/youth_hand.dart';
 import 'package:fnm/features/friendlies/friendlies_providers.dart'
     show friendliesPlanProvider;
 import 'package:fnm/features/friendlies/warm_up_providers.dart';
+import 'package:fnm/features/hub/absence_news.dart';
 import 'package:fnm/features/hub/draw_reveal.dart';
 import 'package:fnm/features/hub/history_top_up.dart';
 import 'package:fnm/features/hub/hub_event.dart'
@@ -1489,10 +1490,21 @@ class SeasonService implements LiveMatchSeason {
     ];
     final nations = await _nationsById(careerId);
     final competitions = await _comp.competitionNames(careerId);
-    MsgPart vs(Fixture x) => MsgText(MsgKey.absenceVsDate, [
-      nations[AbsenceOutlooks.opponentOf(x, nationId)]?.name ?? '?',
-      MsgDate(x.date),
-    ]);
+    // A match whose draw the manager has not watched yet is not named: the
+    // note is written now and kept, so naming its opponent would give the
+    // draw away for good. It says the competition instead.
+    final career = await _careers.byId(careerId);
+    final revealed = career == null
+        ? AbsenceOutlooks.shown
+        : await fixtureRevealer(_comp, careerId, career.cyclePointer);
+    MsgPart vs(Fixture x) => absenceMatchPart(
+      revealed: revealed(x),
+      opponentName:
+          nations[AbsenceOutlooks.opponentOf(x, nationId)]?.name ?? '?',
+      date: x.date,
+      competition: competitions[x.competitionId],
+      editionYear: ContinentalEditionYears.of(x.competitionId),
+    );
     final year = f.date.year;
     for (final id in banned) {
       final a = after[id]!;
@@ -1568,6 +1580,7 @@ class SeasonService implements LiveMatchSeason {
               from: f.date,
               nationId: nationId,
               banFamilies: families,
+              revealed: revealed,
             );
       final back = o?.back;
       final severity = switch (InjurySeverity.ofLength(a?.injuryLength ?? 0)) {
@@ -1590,10 +1603,13 @@ class SeasonService implements LiveMatchSeason {
           if (back != null) ...[
             ' ',
             MsgText(MsgKey.absenceBackForMatch, [
-              MsgText(MsgKey.absenceVsDate, [
-                nations[back.opponentId]?.name ?? '?',
-                MsgDate(back.date),
-              ]),
+              absenceMatchPart(
+                revealed: back.revealed,
+                opponentName: nations[back.opponentId]?.name ?? '?',
+                date: back.date,
+                competition: back.competition,
+                editionYear: ContinentalEditionYears.of(back.competitionId),
+              ),
             ]),
             '.',
           ],

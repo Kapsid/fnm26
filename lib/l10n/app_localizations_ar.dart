@@ -24200,4 +24200,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studioCardsAllCareers => 'الكل';
+
+  @override
+  String absenceUndrawnMatchIn(String competition) {
+    return '$competition (القرعة قادمة)';
+  }
+
+  @override
+  String get absenceUndrawnMatch => 'مباراة لم تُسحب قرعتها بعد';
 }

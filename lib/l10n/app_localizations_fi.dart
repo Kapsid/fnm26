@@ -23957,4 +23957,12 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get studioCardsAllCareers => 'Kaikki';
+
+  @override
+  String absenceUndrawnMatchIn(String competition) {
+    return '$competition (arvonta tulossa)';
+  }
+
+  @override
+  String get absenceUndrawnMatch => 'ottelu, jota ei ole vielä arvottu';
 }

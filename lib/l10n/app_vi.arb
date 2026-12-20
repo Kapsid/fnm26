@@ -6032,5 +6032,7 @@
   "studioCardsViewGrid": "Lưới",
   "studioCardsMoreFaces": "Thêm",
   "studioSupportBlurb": "Bạn muốn ủng hộ trò chơi nhiều hơn cả Unlimited? Đây là một studio mang tính biểu tượng: không thay đổi gì trong trò chơi, chỉ thêm phần hình ảnh.",
-  "studioCardsAllCareers": "Tất cả"
+  "studioCardsAllCareers": "Tất cả",
+  "absenceUndrawnMatchIn": "{competition} (chưa bốc thăm)",
+  "absenceUndrawnMatch": "một trận đấu chưa được bốc thăm"
 }

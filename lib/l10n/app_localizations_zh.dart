@@ -23040,4 +23040,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get studioCardsAllCareers => '全部';
+
+  @override
+  String absenceUndrawnMatchIn(String competition) {
+    return '$competition（待抽签）';
+  }
+
+  @override
+  String get absenceUndrawnMatch => '尚未抽签的比赛';
 }

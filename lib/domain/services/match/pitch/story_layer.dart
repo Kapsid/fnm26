@@ -2340,7 +2340,27 @@ class _Builder {
     // began from where the old one ended with the ends changed, and both
     // keepers ran the length of the pitch past halfway, their goals empty,
     // the owner's 2026-11 "a GK runs toward the middle of the pitch".)
-    bool shows(double r) => state.t >= r - 1e-9;
+    //
+    // An interval's kick-off is judged by how many of them the OLD picture
+    // had taken ([ScriptState.kickOffsShown]), never by [ScriptState.t]
+    // against this picture's clock: [ScriptState.t] is the old picture's
+    // screen second, and a change made at the break re-paces the match, so
+    // this picture's second-half kick-off can fall a little earlier on the
+    // screen than the old one's. Read that way, a state a microsecond short
+    // of the old whistle "showed" the new kick-off, the line-up for the
+    // second half was skipped, and the side's keeper started the half at
+    // the end he had kept in the first: his own goal empty for its opening
+    // seconds while he ran the length of the pitch (a tester, 2026-12: "the
+    // no GK bug at half", which the engine, deciding every outcome, never
+    // punished). In 200 lab matches with a substitution at the break, about
+    // one in five did it.
+    final shownBreaks = state.kickOffsShown;
+    bool shows(double r) {
+      final i = resets.indexWhere((k) => (k - r).abs() < 1e-9);
+      if (i != -1 && shownBreaks != null) return i < shownBreaks;
+      return state.t >= r - 1e-9;
+    }
+
     // Everything due before the resume point has happened: replay it, then
     // put everybody exactly where the state has them.
     // On an interval's kick-off what the interval brings is brought now

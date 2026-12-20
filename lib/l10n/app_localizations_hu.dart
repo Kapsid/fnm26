@@ -23814,4 +23814,12 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get studioCardsAllCareers => 'Mind';
+
+  @override
+  String absenceUndrawnMatchIn(String competition) {
+    return '$competition (a sorsolás még hátravan)';
+  }
+
+  @override
+  String get absenceUndrawnMatch => 'egy még ki nem sorsolt mérkőzés';
 }

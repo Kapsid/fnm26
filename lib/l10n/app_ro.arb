@@ -6032,5 +6032,7 @@
   "studioCardsViewGrid": "Grilă",
   "studioCardsMoreFaces": "Mai multe",
   "studioSupportBlurb": "Vrei să sprijini jocul și dincolo de Unlimited? Acesta este un studio simbolic: nu schimbă nimic în joc, doar adaugă elemente vizuale.",
-  "studioCardsAllCareers": "Toate"
+  "studioCardsAllCareers": "Toate",
+  "absenceUndrawnMatchIn": "{competition} (tragerea la sorți urmează)",
+  "absenceUndrawnMatch": "un meci încă netras la sorți"
 }

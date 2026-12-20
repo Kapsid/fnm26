@@ -23120,4 +23120,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get studioCardsAllCareers => '전체';
+
+  @override
+  String absenceUndrawnMatchIn(String competition) {
+    return '$competition (추첨 예정)';
+  }
+
+  @override
+  String get absenceUndrawnMatch => '아직 추첨되지 않은 경기';
 }

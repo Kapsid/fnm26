@@ -6032,5 +6032,7 @@
   "studioCardsViewGrid": "Kisi",
   "studioCardsMoreFaces": "Lainnya",
   "studioSupportBlurb": "Ingin mendukung game ini lebih dari sekadar Unlimited? Ini studio simbolis: tidak mengubah apa pun dalam game, hanya menambahkan visual.",
-  "studioCardsAllCareers": "Semua"
+  "studioCardsAllCareers": "Semua",
+  "absenceUndrawnMatchIn": "{competition} (undian menyusul)",
+  "absenceUndrawnMatch": "laga yang belum diundi"
 }

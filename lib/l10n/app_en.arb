@@ -36980,5 +36980,19 @@
   "studioCardsAllCareers": "All",
   "@studioCardsAllCareers": {
     "description": "Studio, card album: the filter chip that shows the cards of every career (save). One short word; shown in capitals."
+  },
+  "absenceUndrawnMatchIn": "{competition} (draw to come)",
+  "@absenceUndrawnMatchIn": {
+    "description": "In the list of matches a suspended or injured player misses (absenceMissesList) or comes back for (absenceBackForMatch): a match whose draw the manager has not watched yet, so its opponent and date are not named. {competition} is the competition's name, e.g. 'North America Cup 2053 Qualifiers'.",
+    "placeholders": {
+      "competition": {
+        "type": "String",
+        "example": "North America Cup 2053 Qualifiers"
+      }
+    }
+  },
+  "absenceUndrawnMatch": "a match still to be drawn",
+  "@absenceUndrawnMatch": {
+    "description": "As absenceUndrawnMatchIn, when the competition is not known: a match whose draw the manager has not watched yet."
   }
 }

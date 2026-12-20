@@ -24323,4 +24323,12 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get studioCardsAllCareers => 'Toate';
+
+  @override
+  String absenceUndrawnMatchIn(String competition) {
+    return '$competition (tragerea la sorți urmează)';
+  }
+
+  @override
+  String get absenceUndrawnMatch => 'un meci încă netras la sorți';
 }

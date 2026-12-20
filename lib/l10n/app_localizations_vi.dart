@@ -23720,4 +23720,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get studioCardsAllCareers => 'Tất cả';
+
+  @override
+  String absenceUndrawnMatchIn(String competition) {
+    return '$competition (chưa bốc thăm)';
+  }
+
+  @override
+  String get absenceUndrawnMatch => 'một trận đấu chưa được bốc thăm';
 }

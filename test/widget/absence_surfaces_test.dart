@@ -13,6 +13,7 @@ import 'package:fnm/data/repositories/drift_absence_repository.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/player_absence.dart';
 import 'package:fnm/features/career/career_providers.dart';
+import 'package:fnm/features/hub/draw_reveal.dart';
 import 'package:fnm/features/match/match_preview_screen.dart';
 import 'package:fnm/features/player/player_detail_screen.dart';
 import 'package:fnm/features/tactics/absence_details.dart';
@@ -33,11 +34,35 @@ void main() {
 
   /// The seeded nation's three best men, out three ways, and a fourth one
   /// booking from a ban.
+  ///
+  /// With [drawWatched] (the usual case) every draw that picked the side's
+  /// fixtures has been watched, so the absences may name the opponents; a
+  /// match whose draw is still to be watched is never named (see
+  /// `test/unit/squad/undrawn_absence_test.dart`).
   Future<({Player red, Player accumulation, Player hurt, Player warned})>
-  seedAbsences(WidgetTester tester, SeededSave save) async {
+  seedAbsences(
+    WidgetTester tester,
+    SeededSave save, {
+    bool drawWatched = true,
+  }) async {
     late List<Player> pool;
     late int competitionId;
     await tester.runAsync(() async {
+      if (drawWatched) {
+        final comp = save.container.read(competitionRepositoryProvider);
+        for (final f in await comp.fixturesForNation(
+          save.careerId,
+          save.nationId,
+        )) {
+          final kind = drawKindForFixture(f);
+          if (kind == null) continue;
+          await comp.markDrawWatched(
+            save.careerId,
+            save.career.cyclePointer,
+            kind,
+          );
+        }
+      }
       pool = await save.container
           .read(playerRepositoryProvider)
           .byNation(
@@ -211,6 +236,68 @@ void main() {
       expect(find.byKey(PlayerDetailScreen.headerKey), findsOneWidget);
     });
   }
+
+  testWidgets('before the draw is watched, his page names no opponent and no '
+      'date for the matches he misses', (tester) async {
+    final save = await seedSave(tester);
+    final men = await seedAbsences(tester, save, drawWatched: false);
+    late String opponent;
+    var undrawn = false;
+    await tester.runAsync(() async {
+      final comp = save.container.read(competitionRepositoryProvider);
+      final next = await comp.nextFixtureForNation(
+        save.careerId,
+        save.nationId,
+      );
+      undrawn =
+          drawKindForFixture(next!) != null &&
+          !await comp.hasWatchedDraw(
+            save.careerId,
+            save.career.cyclePointer,
+            drawKindForFixture(next)!,
+          );
+      final id = next.homeNationId == save.nationId
+          ? next.awayNationId
+          : next.homeNationId;
+      opponent =
+          (await save.container
+                  .read(nationRepositoryProvider)
+                  .forCareer(save.careerId))
+              .firstWhere((n) => n.id == id)
+              .name;
+    });
+    // The seeded save's next match is a drawn competition's, its ceremony
+    // still to come: the case the tester met.
+    expect(undrawn, isTrue);
+    await pumpRoute(
+      tester,
+      save,
+      '${Routes.player}?careerId=${save.careerId}&playerId=${men.red.id}',
+    );
+    await settle(tester);
+    expect(tester.takeException(), isNull);
+    final block = find.byKey(const Key('player.availability'));
+    expect(block, findsOneWidget);
+    expect(
+      find.descendant(of: block, matching: find.textContaining('Misses: ')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: block, matching: find.textContaining('vs ')),
+      findsNothing,
+    );
+    expect(
+      find.descendant(of: block, matching: find.textContaining(opponent)),
+      findsNothing,
+    );
+    expect(
+      find.descendant(
+        of: block,
+        matching: find.textContaining('(draw to come)'),
+      ),
+      findsWidgets,
+    );
+  });
 
   testWidgets('a man two bookings in reads "one more yellow = ban" on his '
       'page', (tester) async {

@@ -24217,4 +24217,12 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get studioCardsAllCareers => 'Усі';
+
+  @override
+  String absenceUndrawnMatchIn(String competition) {
+    return '$competition (жеребкування попереду)';
+  }
+
+  @override
+  String get absenceUndrawnMatch => 'матч, який ще не визначило жеребкування';
 }

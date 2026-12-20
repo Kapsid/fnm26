@@ -265,6 +265,7 @@ class ScriptState {
     this.minute = 1,
     this.stoppage = 0,
     this.within = 0,
+    this.kickOffsShown,
   });
 
   /// Screen seconds.
@@ -301,6 +302,18 @@ class ScriptState {
   final int minute;
   final int stoppage;
   final double within;
+
+  /// How many of the picture's interval kick-offs ([PitchScript.resets]:
+  /// the second half, extra time, its second half) had been taken by [t];
+  /// null when not known (a state the story layer reads mid-build).
+  ///
+  /// The story layer resuming from this state asks it whether the state
+  /// already shows a kick-off. [t] cannot answer: it is the OLD picture's
+  /// screen second, and a re-simulated match is paced afresh, so the new
+  /// picture's kick-off may sit at another second. Nor can [minute] and
+  /// [within]: a microsecond short of the whistle already reads as the new
+  /// half's first instant.
+  final int? kickOffsShown;
 }
 
 /// One staged-moment window: the gap the story layer leaves for a real
@@ -614,6 +627,7 @@ class PitchScript {
       minute: m.minute,
       stoppage: m.stoppage,
       within: m.within,
+      kickOffsShown: resets.where((r) => t >= r - 1e-9).length,
     );
   }
 

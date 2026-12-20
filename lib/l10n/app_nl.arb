@@ -6032,5 +6032,7 @@
   "studioCardsViewGrid": "Raster",
   "studioCardsMoreFaces": "Meer",
   "studioSupportBlurb": "Wil je de game ook na Unlimited steunen? Dit is een symbolische studio: hij verandert niets aan het spel, hij voegt alleen visuals toe.",
-  "studioCardsAllCareers": "Alle"
+  "studioCardsAllCareers": "Alle",
+  "absenceUndrawnMatchIn": "{competition} (loting volgt)",
+  "absenceUndrawnMatch": "een wedstrijd die nog geloot moet worden"
 }

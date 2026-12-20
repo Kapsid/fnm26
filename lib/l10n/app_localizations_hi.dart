@@ -23775,4 +23775,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get studioCardsAllCareers => 'सभी';
+
+  @override
+  String absenceUndrawnMatchIn(String competition) {
+    return '$competition (ड्रॉ अभी बाकी)';
+  }
+
+  @override
+  String get absenceUndrawnMatch => 'एक मैच जिसका ड्रॉ अभी बाकी है';
 }

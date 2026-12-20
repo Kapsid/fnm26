@@ -6032,5 +6032,7 @@
   "studioCardsViewGrid": "Grelha",
   "studioCardsMoreFaces": "Mais",
   "studioSupportBlurb": "Quer apoiar o jogo além do modo sem limites? Este é um estúdio simbólico: não muda nada no jogo, só acrescenta visuais.",
-  "studioCardsAllCareers": "Todas"
+  "studioCardsAllCareers": "Todas",
+  "absenceUndrawnMatchIn": "{competition} (sorteio por fazer)",
+  "absenceUndrawnMatch": "um jogo ainda por sortear"
 }

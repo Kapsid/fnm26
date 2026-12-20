@@ -23919,4 +23919,12 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get studioCardsAllCareers => 'Lahat';
+
+  @override
+  String absenceUndrawnMatchIn(String competition) {
+    return '$competition (darating pa ang draw)';
+  }
+
+  @override
+  String get absenceUndrawnMatch => 'isang laban na hindi pa nabubunot';
 }

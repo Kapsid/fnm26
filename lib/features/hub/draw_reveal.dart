@@ -100,6 +100,25 @@ bool fixtureRevealed(Fixture f, Set<String> watched) {
   return kind == null || watched.contains(kind);
 }
 
+/// The one test of whether a fixture of [careerId]'s may be NAMED (its
+/// opponent, its date) anywhere a manager reads about it, as of now:
+/// [fixtureRevealed] against the draws watched this cycle.
+///
+/// What a suspension or a knock costs is read off the nation's fixture list,
+/// and that list holds a competition's games from the moment they are drawn,
+/// ceremony watched or not. "Misses: vs Bahamas (Mar 6)", filed while the
+/// North America Cup qualifying draw was still waiting in the inbox, gave the
+/// draw away (a tester, 2026-12). The ban news, the player's page, the squad
+/// and call-up badges and the match preview all ask this.
+Future<bool Function(Fixture f)> fixtureRevealer(
+  CompetitionRepository comp,
+  int careerId,
+  int cycle,
+) async {
+  final watched = await watchedFixtureDraws(comp, careerId, cycle);
+  return (Fixture f) => fixtureRevealed(f, watched);
+}
+
 /// The watched-draw key that unlocks a group table, from its competition
 /// [kind], or null for a competition with no ceremony.
 String? groupDrawKind(CompetitionKind kind) => switch (kind) {

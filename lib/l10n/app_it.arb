@@ -6032,5 +6032,7 @@
   "studioCardsViewGrid": "Griglia",
   "studioCardsMoreFaces": "Altri",
   "studioSupportBlurb": "Vuoi sostenere il gioco anche oltre Illimitato? Questo è uno studio simbolico: non cambia nulla nel gioco, aggiunge solo elementi visivi.",
-  "studioCardsAllCareers": "Tutte"
+  "studioCardsAllCareers": "Tutte",
+  "absenceUndrawnMatchIn": "{competition} (sorteggio da fare)",
+  "absenceUndrawnMatch": "una partita ancora da sorteggiare"
 }

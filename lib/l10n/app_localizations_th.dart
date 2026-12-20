@@ -23497,4 +23497,12 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get studioCardsAllCareers => 'ทั้งหมด';
+
+  @override
+  String absenceUndrawnMatchIn(String competition) {
+    return '$competition (รอการจับสลาก)';
+  }
+
+  @override
+  String get absenceUndrawnMatch => 'นัดที่ยังไม่ได้จับสลาก';
 }

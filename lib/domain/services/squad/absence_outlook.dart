@@ -10,12 +10,22 @@ import 'package:fnm/domain/services/player/discipline.dart';
 /// One scheduled match a player sits out, or comes back for: its date and
 /// who it is against, by id and as the [AbsenceOutlooks.forAbsence] caller's
 /// `nationNames` / `nationCodes` give them (null when not given).
+///
+/// [revealed] is false for a match whose draw the manager has not watched
+/// yet (see `fixtureRevealed`): the balls have not picked its opponent as
+/// far as he knows, so nothing may name him, nor say when it is played. Its
+/// opponent's name and code are then null and only its competition (the
+/// stored name, null when unknown, and its id) may be said: "Misses: North America Cup
+/// 2053 Qualifiers (draw to come)".
 typedef AbsenceMatch = ({
   DateTime date,
   int opponentId,
   String? opponentName,
   String? opponentCode,
   bool friendly,
+  bool revealed,
+  String? competition,
+  int competitionId,
 });
 
 /// How long a player is actually out for, in the terms a manager thinks in.
@@ -95,6 +105,7 @@ abstract final class AbsenceOutlooks {
     Map<int, String> nationNames = const {},
     Map<int, String> nationCodes = const {},
     Map<int, int> banFamilies = const {},
+    bool Function(Fixture f) revealed = shown,
   }) {
     if (absence == null || absence.isAvailable) return null;
     // A ban covers only its own competition's matches ([BanScopes]): a
@@ -124,12 +135,16 @@ abstract final class AbsenceOutlooks {
     final missed = <AbsenceMatch>[];
     AbsenceMatch at(Fixture f) {
       final opp = opponentOf(f, nationId);
+      final seen = revealed(f);
       return (
         date: f.date,
         opponentId: opp,
-        opponentName: nationNames[opp],
-        opponentCode: nationCodes[opp],
+        opponentName: seen ? nationNames[opp] : null,
+        opponentCode: seen ? nationCodes[opp] : null,
         friendly: f.round == Rounds.friendly,
+        revealed: seen,
+        competition: competitionNames[f.competitionId],
+        competitionId: f.competitionId,
       );
     }
 
@@ -218,6 +233,9 @@ abstract final class AbsenceOutlooks {
     final matches = competitive.take(banMatches.clamp(0, 99)).toList();
     return (matches: matches, unscheduled: banMatches - matches.length);
   }
+
+  /// The default `revealed` of [forAbsence]: every fixture may be named.
+  static bool shown(Fixture f) => true;
 
   /// The opponent of [f] from [nationId]'s point of view.
   static int opponentOf(Fixture f, int nationId) =>

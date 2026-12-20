@@ -23864,4 +23864,12 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get studioCardsAllCareers => 'Alle';
+
+  @override
+  String absenceUndrawnMatchIn(String competition) {
+    return '$competition (trekning gjenstår)';
+  }
+
+  @override
+  String get absenceUndrawnMatch => 'en kamp som ennå ikke er trukket';
 }

@@ -23777,4 +23777,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get studioCardsAllCareers => 'Semua';
+
+  @override
+  String absenceUndrawnMatchIn(String competition) {
+    return '$competition (undian menyusul)';
+  }
+
+  @override
+  String get absenceUndrawnMatch => 'laga yang belum diundi';
 }

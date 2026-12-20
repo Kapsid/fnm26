@@ -6032,5 +6032,7 @@
   "studioCardsViewGrid": "Mreža",
   "studioCardsMoreFaces": "Još",
   "studioSupportBlurb": "Želiš li podržati igru i nakon Unlimiteda? Ovo je simbolični studio: ništa ne mijenja u igri, samo dodaje vizuale.",
-  "studioCardsAllCareers": "Sve"
+  "studioCardsAllCareers": "Sve",
+  "absenceUndrawnMatchIn": "{competition} (ždrijeb tek slijedi)",
+  "absenceUndrawnMatch": "utakmica koja još nije izvučena"
 }

@@ -36506,6 +36506,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All'**
   String get studioCardsAllCareers;
+
+  /// In the list of matches a suspended or injured player misses (absenceMissesList) or comes back for (absenceBackForMatch): a match whose draw the manager has not watched yet, so its opponent and date are not named. {competition} is the competition's name, e.g. 'North America Cup 2053 Qualifiers'.
+  ///
+  /// In en, this message translates to:
+  /// **'{competition} (draw to come)'**
+  String absenceUndrawnMatchIn(String competition);
+
+  /// As absenceUndrawnMatchIn, when the competition is not known: a match whose draw the manager has not watched yet.
+  ///
+  /// In en, this message translates to:
+  /// **'a match still to be drawn'**
+  String get absenceUndrawnMatch;
 }
 
 class _AppLocalizationsDelegate

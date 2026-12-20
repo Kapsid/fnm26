@@ -6032,5 +6032,7 @@
   "studioCardsViewGrid": "Rutnät",
   "studioCardsMoreFaces": "Fler",
   "studioSupportBlurb": "Vill du stödja spelet utöver Unlimited? Det här är en symbolisk studio: den ändrar ingenting i spelet, den lägger bara till det visuella.",
-  "studioCardsAllCareers": "Alla"
+  "studioCardsAllCareers": "Alla",
+  "absenceUndrawnMatchIn": "{competition} (lottning återstår)",
+  "absenceUndrawnMatch": "en match som ännu inte är lottad"
 }

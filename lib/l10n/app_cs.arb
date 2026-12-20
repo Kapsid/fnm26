@@ -6032,5 +6032,7 @@
   "studioCardsViewGrid": "Mřížka",
   "studioCardsMoreFaces": "Další",
   "studioSupportBlurb": "Chcete hru podpořit i po Unlimited? Tohle je symbolické studio: hru nijak nemění, jen přidává vizuály.",
-  "studioCardsAllCareers": "Všechny"
+  "studioCardsAllCareers": "Všechny",
+  "absenceUndrawnMatchIn": "{competition} (los teprve proběhne)",
+  "absenceUndrawnMatch": "zápas, který ještě nebyl vylosován"
 }

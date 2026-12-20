@@ -6032,5 +6032,7 @@
   "studioCardsViewGrid": "Izgara",
   "studioCardsMoreFaces": "Daha fazla",
   "studioSupportBlurb": "Oyunu Unlimited'ın ötesinde de desteklemek ister misin? Bu sembolik bir stüdyo: oyunda hiçbir şeyi değiştirmez, yalnızca görsel öğeler ekler.",
-  "studioCardsAllCareers": "Tümü"
+  "studioCardsAllCareers": "Tümü",
+  "absenceUndrawnMatchIn": "{competition} (kura henüz çekilmedi)",
+  "absenceUndrawnMatch": "kurası henüz çekilmemiş bir maç"
 }

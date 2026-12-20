@@ -6032,5 +6032,7 @@
   "studioCardsViewGrid": "그리드",
   "studioCardsMoreFaces": "더 보기",
   "studioSupportBlurb": "무제한 이후에도 게임을 응원하고 싶으신가요? 이곳은 상징적인 스튜디오입니다. 게임에는 아무 영향이 없고 비주얼만 더해 줍니다.",
-  "studioCardsAllCareers": "전체"
+  "studioCardsAllCareers": "전체",
+  "absenceUndrawnMatchIn": "{competition} (추첨 예정)",
+  "absenceUndrawnMatch": "아직 추첨되지 않은 경기"
 }

@@ -24259,4 +24259,12 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studioCardsAllCareers => 'Všechny';
+
+  @override
+  String absenceUndrawnMatchIn(String competition) {
+    return '$competition (los teprve proběhne)';
+  }
+
+  @override
+  String get absenceUndrawnMatch => 'zápas, který ještě nebyl vylosován';
 }

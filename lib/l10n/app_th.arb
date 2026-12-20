@@ -6032,5 +6032,7 @@
   "studioCardsViewGrid": "ตาราง",
   "studioCardsMoreFaces": "เพิ่มเติม",
   "studioSupportBlurb": "อยากสนับสนุนเกมต่อจาก Unlimited ไหม? นี่คือสตูดิโอเชิงสัญลักษณ์: ไม่เปลี่ยนแปลงอะไรในเกม แค่เพิ่มงานภาพเท่านั้น",
-  "studioCardsAllCareers": "ทั้งหมด"
+  "studioCardsAllCareers": "ทั้งหมด",
+  "absenceUndrawnMatchIn": "{competition} (รอการจับสลาก)",
+  "absenceUndrawnMatch": "นัดที่ยังไม่ได้จับสลาก"
 }

@@ -6032,5 +6032,7 @@
   "studioCardsViewGrid": "Mreža",
   "studioCardsMoreFaces": "Još",
   "studioSupportBlurb": "Желиш ли да подржиш игру и после Unlimited? Ово је симболичан студио: ништа не мења у игри, само додаје визуелне елементе.",
-  "studioCardsAllCareers": "Све"
+  "studioCardsAllCareers": "Све",
+  "absenceUndrawnMatchIn": "{competition} (жреб тек следи)",
+  "absenceUndrawnMatch": "утакмица која још није извучена"
 }

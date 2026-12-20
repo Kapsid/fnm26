@@ -23785,4 +23785,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get studioCardsAllCareers => 'Tümü';
+
+  @override
+  String absenceUndrawnMatchIn(String competition) {
+    return '$competition (kura henüz çekilmedi)';
+  }
+
+  @override
+  String get absenceUndrawnMatch => 'kurası henüz çekilmemiş bir maç';
 }

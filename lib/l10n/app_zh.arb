@@ -6032,5 +6032,7 @@
   "studioCardsViewGrid": "网格",
   "studioCardsMoreFaces": "更多",
   "studioSupportBlurb": "想在无限版之外继续支持游戏吗？这是一个象征性的工作室：它不会改变游戏中的任何内容，只会增加视觉效果。",
-  "studioCardsAllCareers": "全部"
+  "studioCardsAllCareers": "全部",
+  "absenceUndrawnMatchIn": "{competition}（待抽签）",
+  "absenceUndrawnMatch": "尚未抽签的比赛"
 }

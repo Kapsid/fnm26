@@ -13,6 +13,7 @@ import 'package:fnm/domain/services/player/discipline.dart';
 import 'package:fnm/domain/services/squad/absence_outlook.dart';
 import 'package:fnm/domain/services/squad/squad_selection.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
+import 'package:fnm/features/hub/draw_reveal.dart';
 import 'package:fnm/features/tactics/absence_details.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
@@ -53,6 +54,12 @@ absenceOutlookProvider = FutureProvider.autoDispose
           .forCareer(careerId);
       final nationNames = {for (final n in nations) n.id: n.name};
       final nationCodes = {for (final n in nations) n.id: n.shortCode};
+      // A match whose draw he has not watched is counted but not named.
+      final revealed = await fixtureRevealer(
+        ref.watch(competitionRepositoryProvider),
+        careerId,
+        career.cyclePointer,
+      );
       final out = <int, AbsenceOutlook>{};
       for (final e in absences.entries) {
         final o = AbsenceOutlooks.forAbsence(
@@ -64,6 +71,7 @@ absenceOutlookProvider = FutureProvider.autoDispose
           nationNames: nationNames,
           nationCodes: nationCodes,
           banFamilies: families,
+          revealed: revealed,
         );
         if (o != null) out[e.key] = o;
       }

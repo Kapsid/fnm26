@@ -23952,4 +23952,12 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get studioCardsAllCareers => 'Всички';
+
+  @override
+  String absenceUndrawnMatchIn(String competition) {
+    return '$competition (жребият предстои)';
+  }
+
+  @override
+  String get absenceUndrawnMatch => 'мач, който още не е изтеглен';
 }

@@ -6032,5 +6032,7 @@
   "studioCardsViewGrid": "Grid",
   "studioCardsMoreFaces": "Lagi",
   "studioSupportBlurb": "Mahu menyokong permainan ini melebihi Tanpa Had? Ini studio simbolik: ia tidak mengubah apa-apa dalam permainan, hanya menambah visual.",
-  "studioCardsAllCareers": "Semua"
+  "studioCardsAllCareers": "Semua",
+  "absenceUndrawnMatchIn": "{competition} (cabutan akan datang)",
+  "absenceUndrawnMatch": "perlawanan yang belum dicabut undi"
 }

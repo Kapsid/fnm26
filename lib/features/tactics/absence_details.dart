@@ -79,7 +79,19 @@ class AbsenceCopy {
   ].join(' + ');
 
   /// "vs Norway (25 Mar)"; [short] names the nation by its code.
+  ///
+  /// A match whose draw the manager has not watched ([AbsenceMatch.revealed]
+  /// false) names neither: "North America Cup 2053 Qualifiers (draw to
+  /// come)". A ban listing the next qualifier before its draw was shown gave
+  /// the opponent away (a tester, 2026-12).
   String vs(AbsenceMatch m, {bool short = false}) {
+    if (!m.revealed) {
+      return undrawnMatchLabel(
+        l,
+        m.competition,
+        competitionId: m.competitionId,
+      );
+    }
     final name = short
         ? (m.opponentCode ?? m.opponentName)
         : (m.opponentName ?? m.opponentCode);
@@ -93,7 +105,9 @@ class AbsenceCopy {
     final back = o.back;
     if (back != null) {
       return o.injured && !o.banned
-          ? l.absenceBackAround(_day(back.date))
+          ? (back.revealed
+                ? l.absenceBackAround(_day(back.date))
+                : l.absenceOutMatches(o.matches))
           : l.absenceBackForMatch(vs(back, short: true));
     }
     if (o.banned && !o.injured) {
@@ -139,7 +153,7 @@ class AbsenceCopy {
       injuryTeam: o.injuryTeam,
     );
     final back = o.back;
-    final when = o.injured && back != null
+    final when = o.injured && back != null && back.revealed
         ? '~${_day(back.date)}'
         : l.absenceGames(o.matches);
     return '$why · $when';
@@ -164,11 +178,25 @@ class AbsenceCopy {
         o.banned && !o.injured
             ? l.absenceMissesNextCompetitive(o.unscheduled)
             : l.absenceOutMatches(o.unscheduled),
-      if (back != null && o.injured) l.absenceBackAround(_day(back.date)),
+      if (back != null && o.injured && back.revealed)
+        l.absenceBackAround(_day(back.date)),
       if (back != null) l.absenceBackForMatch(vs(back)),
     ];
   }
 }
+
+/// A match whose draw the manager has not watched, as a list of absences
+/// names it: by its competition ([stored], its stored name) alone, or as
+/// "a match still to be drawn" when that is not known.
+String undrawnMatchLabel(
+  AppLocalizations l,
+  String? stored, {
+  int? competitionId,
+}) => stored == null
+    ? l.absenceUndrawnMatch
+    : l.absenceUndrawnMatchIn(
+        competitionLabel(l, stored, competitionId: competitionId),
+      );
 
 /// The colour an absence is drawn in: amber for a knock, red for a ban.
 Color absenceColor({required bool injured}) =>
