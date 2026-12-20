@@ -133,9 +133,10 @@ Map<int, NcZoneMark>? roundNcMarks(RoundResultsView view) {
           NationsCupFormat.ladder) {
     return null;
   }
-  return NationsCup.zoneStatus([
-    for (final g in results.groups) (name: g.name, standings: g.standings),
-  ]);
+  return NationsCup.zoneStatus(
+    [for (final g in results.groups) (name: g.name, standings: g.standings)],
+    playoffs: NationsCups.hasPlayoffs(zone.confederation),
+  );
 }
 
 /// The key over a round's group tables: a line for each colour they show.

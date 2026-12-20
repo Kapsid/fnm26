@@ -164,6 +164,7 @@ nationsCupProvider = FutureProvider.autoDispose.family<NationsCupData?, NationsC
   ];
   final hasPlayoffs =
       cup.format == NationsCupFormat.ladder &&
+      (NationsCups.hasPlayoffs(conf) || playoffLegs.isNotEmpty) &&
       await comp.hasWatchedDraw(
         careerId,
         career.cyclePointer,

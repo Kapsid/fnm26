@@ -138,7 +138,13 @@ import '../../helpers/test_database.dart';
 // completed real history (older continental editions) moves the world's
 // pedigree and with it the draws.
 /// Before it, both were 104887_564d266db33a970.
-const String kSeniorCycleFingerprint = '106131_6174ecaff3cb8c25';
+///
+/// Both re-pinned again on 2026-12-20: North America's Nations Cup moves
+/// sides directly, as the real competition does, with no promotion/relegation
+/// play-offs (tester, `NationsCups.hasPlayoffs`), so its March ties go and
+/// every result after them moves. Before it, both were
+/// 106131_6174ecaff3cb8c25.
+const String kSeniorCycleFingerprint = '105972_19c353a8081b37d8';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -154,7 +160,7 @@ const String kSeniorCycleFingerprint = '106131_6174ecaff3cb8c25';
 /// man and below, who start no senior match and sit on no senior bench
 /// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '106131_6174ecaff3cb8c25';
+    '105972_19c353a8081b37d8';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each

@@ -524,13 +524,17 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
                   ),
               ];
         final drawn = NationsCup.tiesFromLegs(legs, (id) => tierOf[id]);
+        // North America has no play-offs (direct moves), unless an older
+        // save already drew its legs.
+        final marksPlayoffs =
+            hasPlayoffs && (NationsCups.hasPlayoffs(conf) || legs.isNotEmpty);
         groupNcMarksFor = (now) {
           final live = CrossGroup.withGroup([
             for (final t in siblings) t.standings,
           ], now);
           return NationsCup.zoneStatus(
             [for (final (i, t) in live.indexed) (name: names[i], standings: t)],
-            playoffs: hasPlayoffs,
+            playoffs: marksPlayoffs,
             drawn: drawn.isEmpty ? null : drawn,
           );
         };

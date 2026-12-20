@@ -114,8 +114,10 @@ void main() {
       // 2026-12-19 for 1.2.2: bans served per competition and the real
       // history filed into old saves (scores and who plays move; still 330
       // lines, and the World Championship's dates are checked unchanged in
-      // the test below).
-      expect(fnv(dump), '3e24ade740e314a0');
+      // the test below). Re-pinned 2026-12-20: North America's Nations Cup
+      // moves sides directly, without play-offs, so the results after its
+      // March window move.
+      expect(fnv(dump), '-5b07e99d61e0fc9c');
     },
     timeout: const Timeout(Duration(minutes: 20)),
   );

@@ -30,6 +30,12 @@ abstract final class NationsCups {
     Confederation.africa,
   ];
 
+  /// Whether [c]'s Nations Cup settles its league boundaries with
+  /// promotion/relegation play-offs, as the European one does. North
+  /// America's moves sides directly (group winners up, last sides down), as
+  /// the real competition does: it has no such play-offs (tester, 2026-12).
+  static bool hasPlayoffs(Confederation c) => c == Confederation.europe;
+
   static NationsCupInfo? forConfederation(Confederation c) {
     switch (c) {
       case Confederation.europe:

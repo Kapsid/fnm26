@@ -51,6 +51,9 @@ extension SeasonNcPlayoffs on SeasonService {
       edition: edition,
     );
     if (legOnes.isEmpty) {
+      // A cup without play-offs draws none; legs an older save already
+      // drew are still played out above and below.
+      if (!NationsCups.hasPlayoffs(conf)) return;
       final drawnKey = '${NationsCup.playoffsKind(conf, edition)}:drawn';
       if (await _comp.hasWatchedDraw(careerId, cycle, drawnKey)) return;
       if (!await _roundComplete(

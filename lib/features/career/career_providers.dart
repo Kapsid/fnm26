@@ -1186,7 +1186,8 @@ class CareerService {
       // Drawn with its promotion/relegation play-offs (see
       // `SeasonNcPlayoffs`): an edition drawn before them keeps the direct
       // rule.
-      if (info.format == NationsCupFormat.ladder) {
+      if (info.format == NationsCupFormat.ladder &&
+          NationsCups.hasPlayoffs(confederation)) {
         await comp.markDrawWatched(
           careerId,
           cycle,

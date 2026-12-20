@@ -79,6 +79,10 @@ void main() {
     // Re-pinned again on 2026-12-18 for North America's three-league
     // Nations Cup (1.2.2): its ladder is 16, 12 and 7, so its league groups
     // and fixtures (3536 to 3628 rows) and the results after them move.
+    // Re-pinned again on 2026-12-20: North America's Nations Cup has no
+    // promotion/relegation play-offs any more (direct moves, as the real
+    // competition), so its March ties go (3628 to 3624 rows) and the
+    // results after them move.
     // Since 1.1.4 a long step pauses a quarter in (stepStopBefore), which
     // adds steps without moving a single result: the walk now runs until as
     // many fixtures are played as the pinned world holds.
