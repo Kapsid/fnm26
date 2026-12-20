@@ -23931,4 +23931,25 @@ class AppLocalizationsBg extends AppLocalizations {
   String venueSiberiaTravel(int km) {
     return 'Пътуване на отбора $km км';
   }
+
+  @override
+  String get studioCardsMake => 'Създай карта на легенда';
+
+  @override
+  String get studioCardsEditorTitle => 'Карта на легенда';
+
+  @override
+  String get studioCardsCareer => 'Кариера';
+
+  @override
+  String get studioCardsTrophies => 'Трофеи';
+
+  @override
+  String get studioCardsNoTrophies => 'Все още без трофеи';
+
+  @override
+  String get studioCardsShareAlbum => 'Сподели албума';
+
+  @override
+  String get studioCardsCollectionTitle => 'Колекция легенди';
 }

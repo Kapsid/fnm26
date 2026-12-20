@@ -6024,5 +6024,12 @@
   "campaignVerdictSiberiaLost": "Tentokrát vyhrály vzdálenosti. Cesta tu zůstává pro toho, kdo přijde po tobě.",
   "msgSiberiaTripTitle": "{hours} hodin ve vzduchu před zápasem",
   "msgSiberiaTripBody": "Tým letí {km} km k zápasu s týmem {opponent}. Počítej s těžkýma nohama: tak dlouhá cesta hráčům ubere svěžest a svaz platí za každý kilometr.",
-  "venueSiberiaTravel": "Cesta týmu {km} km"
+  "venueSiberiaTravel": "Cesta týmu {km} km",
+  "studioCardsMake": "Vytvořit kartu legendy",
+  "studioCardsEditorTitle": "Karta legendy",
+  "studioCardsCareer": "Kariéra",
+  "studioCardsTrophies": "Trofeje",
+  "studioCardsNoTrophies": "Zatím žádné trofeje",
+  "studioCardsShareAlbum": "Sdílet album",
+  "studioCardsCollectionTitle": "Sbírka legend"
 }

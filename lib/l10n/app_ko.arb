@@ -6024,5 +6024,12 @@
   "campaignVerdictSiberiaLost": "이번에는 거리가 이겼습니다. 그 길은 당신 뒤에 올 이들을 위해 남아 있습니다.",
   "msgSiberiaTripTitle": "경기 전 {hours}시간 비행",
   "msgSiberiaTripBody": "팀은 {opponent}와 맞붙기 위해 {km}km를 날아갑니다. 무거운 다리를 각오하세요. 이렇게 긴 여정은 선수들의 컨디션을 깎아 먹고, 협회는 1킬로미터마다 비용을 냅니다.",
-  "venueSiberiaTravel": "팀 이동 {km}km"
+  "venueSiberiaTravel": "팀 이동 {km}km",
+  "studioCardsMake": "레전드 카드 만들기",
+  "studioCardsEditorTitle": "레전드 카드",
+  "studioCardsCareer": "커리어",
+  "studioCardsTrophies": "트로피",
+  "studioCardsNoTrophies": "아직 트로피 없음",
+  "studioCardsShareAlbum": "앨범 공유",
+  "studioCardsCollectionTitle": "레전드 컬렉션"
 }

@@ -6024,5 +6024,12 @@
   "campaignVerdictSiberiaLost": "Lần này khoảng cách đã thắng. Con đường vẫn còn đó cho những người đến sau bạn.",
   "msgSiberiaTripTitle": "{hours} giờ trên không trước trận đấu",
   "msgSiberiaTripBody": "Đội bay {km} km để gặp {opponent}. Hãy chờ những đôi chân nặng nề: chuyến đi dài như vậy lấy đi sự sung sức của cầu thủ, và liên đoàn trả tiền cho từng cây số.",
-  "venueSiberiaTravel": "Hành trình của đội {km} km"
+  "venueSiberiaTravel": "Hành trình của đội {km} km",
+  "studioCardsMake": "Tạo thẻ huyền thoại",
+  "studioCardsEditorTitle": "Thẻ huyền thoại",
+  "studioCardsCareer": "Sự nghiệp",
+  "studioCardsTrophies": "Danh hiệu",
+  "studioCardsNoTrophies": "Chưa có danh hiệu",
+  "studioCardsShareAlbum": "Chia sẻ album",
+  "studioCardsCollectionTitle": "Bộ sưu tập huyền thoại"
 }

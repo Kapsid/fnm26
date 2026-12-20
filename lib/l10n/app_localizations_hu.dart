@@ -23793,4 +23793,25 @@ class AppLocalizationsHu extends AppLocalizations {
   String venueSiberiaTravel(int km) {
     return 'A csapat útja $km km';
   }
+
+  @override
+  String get studioCardsMake => 'Legendakártya készítése';
+
+  @override
+  String get studioCardsEditorTitle => 'Legendakártya';
+
+  @override
+  String get studioCardsCareer => 'Karrier';
+
+  @override
+  String get studioCardsTrophies => 'Trófeák';
+
+  @override
+  String get studioCardsNoTrophies => 'Még nincs trófea';
+
+  @override
+  String get studioCardsShareAlbum => 'Album megosztása';
+
+  @override
+  String get studioCardsCollectionTitle => 'Legendagyűjtemény';
 }

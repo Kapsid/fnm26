@@ -6024,5 +6024,12 @@
   "campaignVerdictSiberiaLost": "Ang layo ang nanalo ngayon. Nariyan pa rin ang daan para sa mga susunod sa iyo.",
   "msgSiberiaTripTitle": "{hours} oras sa himpapawid bago ang laban",
   "msgSiberiaTripBody": "Lilipad ang koponan nang {km} km para harapin ang {opponent}. Asahan ang mabibigat na binti: ang ganito kahabang biyahe ay nagpapapagod sa mga manlalaro, at binabayaran ng federation ang bawat kilometro.",
-  "venueSiberiaTravel": "Biyahe ng koponan {km} km"
+  "venueSiberiaTravel": "Biyahe ng koponan {km} km",
+  "studioCardsMake": "Gumawa ng legend card",
+  "studioCardsEditorTitle": "Legend card",
+  "studioCardsCareer": "Karera",
+  "studioCardsTrophies": "Mga tropeo",
+  "studioCardsNoTrophies": "Wala pang tropeo",
+  "studioCardsShareAlbum": "Ibahagi ang album",
+  "studioCardsCollectionTitle": "Koleksiyon ng mga alamat"
 }

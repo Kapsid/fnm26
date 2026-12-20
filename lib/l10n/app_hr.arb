@@ -6024,5 +6024,12 @@
   "campaignVerdictSiberiaLost": "Ovaj put pobijedile su udaljenosti. Put ostaje za one koji dolaze poslije tebe.",
   "msgSiberiaTripTitle": "{hours} sati u zraku prije utakmice",
   "msgSiberiaTripBody": "Momčad leti {km} km na utakmicu protiv momčadi {opponent}. Očekuj teške noge: tako dugo putovanje igračima oduzima svježinu, a savez plaća svaki kilometar.",
-  "venueSiberiaTravel": "Put momčadi {km} km"
+  "venueSiberiaTravel": "Put momčadi {km} km",
+  "studioCardsMake": "Izradi kartu legende",
+  "studioCardsEditorTitle": "Karta legende",
+  "studioCardsCareer": "Karijera",
+  "studioCardsTrophies": "Trofeji",
+  "studioCardsNoTrophies": "Još nema trofeja",
+  "studioCardsShareAlbum": "Podijeli album",
+  "studioCardsCollectionTitle": "Zbirka legendi"
 }

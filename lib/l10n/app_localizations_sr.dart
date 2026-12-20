@@ -24220,4 +24220,25 @@ class AppLocalizationsSr extends AppLocalizations {
   String venueSiberiaTravel(int km) {
     return 'Пут тима $km км';
   }
+
+  @override
+  String get studioCardsMake => 'Napravi kartu legende';
+
+  @override
+  String get studioCardsEditorTitle => 'Karta legende';
+
+  @override
+  String get studioCardsCareer => 'Karijera';
+
+  @override
+  String get studioCardsTrophies => 'Trofeji';
+
+  @override
+  String get studioCardsNoTrophies => 'Još nema trofeja';
+
+  @override
+  String get studioCardsShareAlbum => 'Podeli album';
+
+  @override
+  String get studioCardsCollectionTitle => 'Kolekcija legendi';
 }

@@ -23828,4 +23828,25 @@ class AppLocalizationsFa extends AppLocalizations {
   String venueSiberiaTravel(int km) {
     return 'سفر تیم $km کیلومتر';
   }
+
+  @override
+  String get studioCardsMake => 'ساخت کارت اسطوره';
+
+  @override
+  String get studioCardsEditorTitle => 'کارت اسطوره';
+
+  @override
+  String get studioCardsCareer => 'دوران مربیگری';
+
+  @override
+  String get studioCardsTrophies => 'جام‌ها';
+
+  @override
+  String get studioCardsNoTrophies => 'هنوز جامی نیست';
+
+  @override
+  String get studioCardsShareAlbum => 'اشتراک‌گذاری آلبوم';
+
+  @override
+  String get studioCardsCollectionTitle => 'مجموعهٔ اسطوره‌ها';
 }

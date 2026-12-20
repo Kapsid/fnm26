@@ -6024,5 +6024,12 @@
   "campaignVerdictSiberiaLost": "Tällä kertaa etäisyydet voittivat. Tie odottaa niitä, jotka tulevat jälkeesi.",
   "msgSiberiaTripTitle": "{hours} tuntia ilmassa ennen ottelua",
   "msgSiberiaTripBody": "Joukkue lentää {km} km otteluun vastaan {opponent}. Varaudu raskaisiin jalkoihin: näin pitkä matka vie pelaajilta tuoreutta, ja liitto maksaa jokaisen kilometrin.",
-  "venueSiberiaTravel": "Joukkueen matka {km} km"
+  "venueSiberiaTravel": "Joukkueen matka {km} km",
+  "studioCardsMake": "Tee legendakortti",
+  "studioCardsEditorTitle": "Legendakortti",
+  "studioCardsCareer": "Ura",
+  "studioCardsTrophies": "Palkinnot",
+  "studioCardsNoTrophies": "Ei vielä palkintoja",
+  "studioCardsShareAlbum": "Jaa albumi",
+  "studioCardsCollectionTitle": "Legendakokoelma"
 }

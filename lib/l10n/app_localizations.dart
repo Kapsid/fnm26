@@ -36458,6 +36458,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Squad travel {km} km'**
   String venueSiberiaTravel(int km);
+
+  /// Player page: the button that opens the legend card editor for this player.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a legend card'**
+  String get studioCardsMake;
+
+  /// Title of the legend card editor opened from a player's page.
+  ///
+  /// In en, this message translates to:
+  /// **'Legend card'**
+  String get studioCardsEditorTitle;
+
+  /// Legend card: label before the career (save) the card comes from.
+  ///
+  /// In en, this message translates to:
+  /// **'Career'**
+  String get studioCardsCareer;
+
+  /// Legend card editor: heading over the player's trophies (titles and awards).
+  ///
+  /// In en, this message translates to:
+  /// **'Trophies'**
+  String get studioCardsTrophies;
+
+  /// Legend card editor: the player has no trophies.
+  ///
+  /// In en, this message translates to:
+  /// **'No trophies yet'**
+  String get studioCardsNoTrophies;
+
+  /// Studio, Cards: share the whole album of legend cards as one image.
+  ///
+  /// In en, this message translates to:
+  /// **'Share album'**
+  String get studioCardsShareAlbum;
+
+  /// Shared image of the whole album: its title.
+  ///
+  /// In en, this message translates to:
+  /// **'Legends collection'**
+  String get studioCardsCollectionTitle;
 }
 
 class _AppLocalizationsDelegate

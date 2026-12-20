@@ -24302,4 +24302,25 @@ class AppLocalizationsRo extends AppLocalizations {
   String venueSiberiaTravel(int km) {
     return 'Deplasarea echipei $km km';
   }
+
+  @override
+  String get studioCardsMake => 'Creează o carte de legendă';
+
+  @override
+  String get studioCardsEditorTitle => 'Carte de legendă';
+
+  @override
+  String get studioCardsCareer => 'Carieră';
+
+  @override
+  String get studioCardsTrophies => 'Trofee';
+
+  @override
+  String get studioCardsNoTrophies => 'Încă niciun trofeu';
+
+  @override
+  String get studioCardsShareAlbum => 'Distribuie albumul';
+
+  @override
+  String get studioCardsCollectionTitle => 'Colecția de legende';
 }

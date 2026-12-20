@@ -24237,4 +24237,25 @@ class AppLocalizationsCs extends AppLocalizations {
   String venueSiberiaTravel(int km) {
     return 'Cesta týmu $km km';
   }
+
+  @override
+  String get studioCardsMake => 'Vytvořit kartu legendy';
+
+  @override
+  String get studioCardsEditorTitle => 'Karta legendy';
+
+  @override
+  String get studioCardsCareer => 'Kariéra';
+
+  @override
+  String get studioCardsTrophies => 'Trofeje';
+
+  @override
+  String get studioCardsNoTrophies => 'Zatím žádné trofeje';
+
+  @override
+  String get studioCardsShareAlbum => 'Sdílet album';
+
+  @override
+  String get studioCardsCollectionTitle => 'Sbírka legend';
 }

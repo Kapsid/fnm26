@@ -23981,4 +23981,25 @@ class AppLocalizationsEl extends AppLocalizations {
   String venueSiberiaTravel(int km) {
     return 'Ταξίδι ομάδας $km χλμ.';
   }
+
+  @override
+  String get studioCardsMake => 'Φτιάξε κάρτα θρύλου';
+
+  @override
+  String get studioCardsEditorTitle => 'Κάρτα θρύλου';
+
+  @override
+  String get studioCardsCareer => 'Καριέρα';
+
+  @override
+  String get studioCardsTrophies => 'Τρόπαια';
+
+  @override
+  String get studioCardsNoTrophies => 'Κανένα τρόπαιο ακόμα';
+
+  @override
+  String get studioCardsShareAlbum => 'Κοινοποίηση άλμπουμ';
+
+  @override
+  String get studioCardsCollectionTitle => 'Συλλογή θρύλων';
 }

@@ -6024,5 +6024,12 @@
   "campaignVerdictSiberiaLost": "ครั้งนี้ระยะทางเป็นฝ่ายชนะ เส้นทางยังคงรอผู้ที่จะมาต่อจากคุณ",
   "msgSiberiaTripTitle": "{hours} ชั่วโมงบนเครื่องก่อนการแข่งขัน",
   "msgSiberiaTripBody": "ทีมบินไกล {km} กม. เพื่อพบกับ {opponent} เตรียมรับมือกับขาที่หนักอึ้ง การเดินทางยาวขนาดนี้ทำให้นักเตะเสียความสดชื่น และสหพันธ์ต้องจ่ายทุกกิโลเมตร",
-  "venueSiberiaTravel": "การเดินทางของทีม {km} กม."
+  "venueSiberiaTravel": "การเดินทางของทีม {km} กม.",
+  "studioCardsMake": "สร้างการ์ดตำนาน",
+  "studioCardsEditorTitle": "การ์ดตำนาน",
+  "studioCardsCareer": "อาชีพ",
+  "studioCardsTrophies": "ถ้วยรางวัล",
+  "studioCardsNoTrophies": "ยังไม่มีถ้วยรางวัล",
+  "studioCardsShareAlbum": "แชร์อัลบั้ม",
+  "studioCardsCollectionTitle": "คอลเลกชันตำนาน"
 }

@@ -6024,5 +6024,12 @@
   "campaignVerdictSiberiaLost": "Den här gången vann avstånden. Vägen finns kvar för dem som kommer efter dig.",
   "msgSiberiaTripTitle": "{hours} timmar i luften före matchen",
   "msgSiberiaTripBody": "Laget flyger {km} km till matchen mot {opponent}. Räkna med tunga ben: en så lång resa kostar spelarna fräschhet, och förbundet betalar varje kilometer.",
-  "venueSiberiaTravel": "Lagets resa {km} km"
+  "venueSiberiaTravel": "Lagets resa {km} km",
+  "studioCardsMake": "Skapa ett legendkort",
+  "studioCardsEditorTitle": "Legendkort",
+  "studioCardsCareer": "Karriär",
+  "studioCardsTrophies": "Troféer",
+  "studioCardsNoTrophies": "Inga troféer än",
+  "studioCardsShareAlbum": "Dela album",
+  "studioCardsCollectionTitle": "Legendsamling"
 }

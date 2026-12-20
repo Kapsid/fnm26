@@ -6024,5 +6024,12 @@
   "campaignVerdictSiberiaLost": "这一次，距离赢了。这条路仍在，留给后来的人。",
   "msgSiberiaTripTitle": "赛前在空中飞行{hours}小时",
   "msgSiberiaTripBody": "球队飞行{km}公里去迎战{opponent}。准备好双腿沉重吧：这样的长途旅行会消耗球员的体能，而足协要为每一公里买单。",
-  "venueSiberiaTravel": "球队行程 {km} 公里"
+  "venueSiberiaTravel": "球队行程 {km} 公里",
+  "studioCardsMake": "制作传奇卡",
+  "studioCardsEditorTitle": "传奇卡",
+  "studioCardsCareer": "生涯",
+  "studioCardsTrophies": "奖杯",
+  "studioCardsNoTrophies": "暂无奖杯",
+  "studioCardsShareAlbum": "分享卡册",
+  "studioCardsCollectionTitle": "传奇收藏"
 }
