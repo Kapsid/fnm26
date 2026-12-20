@@ -10,6 +10,7 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/domain/services/manager/manager_age.dart';
 import 'package:fnm/domain/services/manager/manager_nationality.dart';
 import 'package:fnm/domain/services/manager/manager_skills.dart';
@@ -140,22 +141,25 @@ class _NameCard extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      Flexible(
-                        child: Text(
-                          name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTypography.titleMedium,
-                        ),
-                      ),
-                      // The supporter badge lives here and on share cards
-                      // only (owner, 2026-12-06).
-                      const SizedBox(width: AppSpacing.sm),
-                      const OwnSupporterTag(dense: true),
-                    ],
+                  // The name gets the full width (two lines if need be):
+                  // the badge beside it cut long names short (tester,
+                  // 2026-12-20), so it sits on its own line below.
+                  Text(
+                    name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.titleMedium,
                   ),
+                  // The supporter badge lives here and on share cards
+                  // only (owner, 2026-12-06).
+                  if (ref.watch(supporterBadgeProvider) != null)
+                    const Padding(
+                      padding: EdgeInsets.only(top: AppSpacing.xs),
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: OwnSupporterTag(dense: true),
+                      ),
+                    ),
                   _NationalityRow(careerId: careerId),
                   if (age case final a?) ...[
                     Text(
