@@ -21728,10 +21728,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get studioTabCards => 'البطاقات';
 
   @override
-  String get studioSupportIntro =>
-      'لديك الإصدار غير المحدود بالفعل. إن كنت لا تزال ترغب في المساهمة، فهذه لك. تغيّر شكل اللعبة فقط، لا أكثر.';
-
-  @override
   String get studioSupportPersonal =>
       'أصنع هذه اللعبة وحدي. شكرًا لوجودك في المدرجات.';
 
@@ -24197,4 +24193,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studioCardsMoreFaces => 'المزيد';
+
+  @override
+  String get studioSupportBlurb =>
+      'هل تريد دعم اللعبة إلى ما بعد الإصدار غير المحدود؟ هذا استوديو رمزي: لا يغيّر شيئًا في اللعبة، بل يضيف لمسات بصرية فقط.';
+
+  @override
+  String get studioCardsAllCareers => 'الكل';
 }

@@ -570,10 +570,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(StudioCardsTab.shareAlbumKey), findsOneWidget);
     expect(find.byKey(StudioCardsTab.albumGalleryKey), findsOneWidget);
+    // The save it comes from, over the card.
+    final header = find.byKey(StudioCardsTab.careerKey(0));
     expect(
-      find.text('TESTLAND · A. TESTER · 26–38'),
+      find.descendant(of: header, matching: find.text('TESTLAND')),
       findsOneWidget,
-      reason: 'the save it comes from',
+    );
+    expect(
+      find.descendant(
+        of: header,
+        matching: find.text('A. TESTER · 2026–2038'),
+      ),
+      findsOneWidget,
     );
     // A card from another save opens in its own editor, as saved.
     await tester.tap(find.byKey(StudioCardsTab.editKey(0)));

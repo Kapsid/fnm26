@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "Sending",
   "studioTabKits": "Drakter",
   "studioTabCards": "Kort",
-  "studioSupportIntro": "Du har allerede Unlimited. Vil du likevel bidra, er disse for deg. De endrer bare hvordan spillet ser ut, ikke noe mer.",
   "studioSupportPersonal": "Det er bare meg som lager dette. Takk for at du står på tribunen.",
   "studioSignature": "Martin",
   "studioBadgeTitle": "Merket ditt",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "Rediger",
   "studioCardsViewGallery": "Galleri",
   "studioCardsViewGrid": "Rutenett",
-  "studioCardsMoreFaces": "Flere"
+  "studioCardsMoreFaces": "Flere",
+  "studioSupportBlurb": "Vil du støtte spillet utover Unlimited? Dette er et symbolsk studio: det endrer ingenting i spillet, det legger bare til det visuelle.",
+  "studioCardsAllCareers": "Alle"
 }

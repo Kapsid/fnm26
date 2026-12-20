@@ -21518,10 +21518,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get studioTabCards => 'Cartas';
 
   @override
-  String get studioSupportIntro =>
-      'Você já tem o modo sem limites. Se ainda quiser dar uma força, estes são para você. Mudam a aparência do jogo, nada mais.';
-
-  @override
   String get studioSupportPersonal =>
       'Faço tudo isto sozinho. Obrigado por estar na arquibancada.';
 
@@ -23998,4 +23994,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get studioCardsMoreFaces => 'Mais';
+
+  @override
+  String get studioSupportBlurb =>
+      'Quer apoiar o jogo além do modo sem limites? Este é um estúdio simbólico: não muda nada no jogo, só acrescenta visuais.';
+
+  @override
+  String get studioCardsAllCareers => 'Todas';
 }

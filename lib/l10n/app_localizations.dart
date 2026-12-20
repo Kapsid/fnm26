@@ -32637,12 +32637,6 @@ abstract class AppLocalizations {
   /// **'Cards'**
   String get studioTabCards;
 
-  /// Studio Support tab: the developer's personal note, first paragraph.
-  ///
-  /// In en, this message translates to:
-  /// **'You already have Unlimited. If you\'d still like to chip in, these are for you. They change how the game looks, nothing more.'**
-  String get studioSupportIntro;
-
   /// Studio Support tab: the developer's personal note, second paragraph.
   ///
   /// In en, this message translates to:
@@ -36500,6 +36494,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More'**
   String get studioCardsMoreFaces;
+
+  /// Studio, top of the Support tab: the first thing seen. Supporting the game past Unlimited is optional; the Studio is symbolic and only adds visuals, it changes nothing in play.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to support the game beyond Unlimited? This is a symbolic studio: it changes nothing in the game, it only adds visuals.'**
+  String get studioSupportBlurb;
+
+  /// Studio, card album: the filter chip that shows the cards of every career (save). One short word; shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get studioCardsAllCareers;
 }
 
 class _AppLocalizationsDelegate

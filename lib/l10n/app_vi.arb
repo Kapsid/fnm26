@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "Truyền hình",
   "studioTabKits": "Áo đấu",
   "studioTabCards": "Thẻ",
-  "studioSupportIntro": "Bạn đã có Unlimited. Nếu vẫn muốn góp thêm một chút, những tấm vé này dành cho bạn. Chúng chỉ thay đổi giao diện của game, không gì hơn.",
   "studioSupportPersonal": "Chỉ có mình tôi làm game này. Cảm ơn bạn đã có mặt trên khán đài.",
   "studioSignature": "Martin",
   "studioBadgeTitle": "Huy hiệu của bạn",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "Sửa",
   "studioCardsViewGallery": "Thư viện",
   "studioCardsViewGrid": "Lưới",
-  "studioCardsMoreFaces": "Thêm"
+  "studioCardsMoreFaces": "Thêm",
+  "studioSupportBlurb": "Bạn muốn ủng hộ trò chơi nhiều hơn cả Unlimited? Đây là một studio mang tính biểu tượng: không thay đổi gì trong trò chơi, chỉ thêm phần hình ảnh.",
+  "studioCardsAllCareers": "Tất cả"
 }

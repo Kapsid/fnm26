@@ -21431,10 +21431,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studioTabCards => 'Cards';
 
   @override
-  String get studioSupportIntro =>
-      'You already have Unlimited. If you\'d still like to chip in, these are for you. They change how the game looks, nothing more.';
-
-  @override
   String get studioSupportPersonal =>
       'It\'s just me making this. Thanks for being in the stands.';
 
@@ -23918,4 +23914,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studioCardsMoreFaces => 'More';
+
+  @override
+  String get studioSupportBlurb =>
+      'Want to support the game beyond Unlimited? This is a symbolic studio: it changes nothing in the game, it only adds visuals.';
+
+  @override
+  String get studioCardsAllCareers => 'All';
 }

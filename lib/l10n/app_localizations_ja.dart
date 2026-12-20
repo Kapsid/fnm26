@@ -20631,10 +20631,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get studioTabCards => 'カード';
 
   @override
-  String get studioSupportIntro =>
-      '無制限版はもうお持ちです。それでも応援したいという方へ、こちらをどうぞ。変わるのはゲームの見た目だけです。';
-
-  @override
   String get studioSupportPersonal => 'このゲームはひとりで作っています。スタンドにいてくれてありがとう。';
 
   @override
@@ -23050,4 +23046,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get studioCardsMoreFaces => 'もっと';
+
+  @override
+  String get studioSupportBlurb =>
+      '無制限版のほかにもゲームを応援したいですか？ここは象徴的なスタジオです。ゲームには一切影響せず、ビジュアルを追加するだけです。';
+
+  @override
+  String get studioCardsAllCareers => 'すべて';
 }

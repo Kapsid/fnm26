@@ -20637,9 +20637,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get studioTabCards => '卡片';
 
   @override
-  String get studioSupportIntro => '你已经拥有无限版。如果还想支持一下，这些是为你准备的。只改变游戏外观，别无其他。';
-
-  @override
   String get studioSupportPersonal => '这个游戏只有我一个人在做。感谢你来到看台。';
 
   @override
@@ -23036,4 +23033,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get studioCardsMoreFaces => '更多';
+
+  @override
+  String get studioSupportBlurb =>
+      '想在无限版之外继续支持游戏吗？这是一个象征性的工作室：它不会改变游戏中的任何内容，只会增加视觉效果。';
+
+  @override
+  String get studioCardsAllCareers => '全部';
 }

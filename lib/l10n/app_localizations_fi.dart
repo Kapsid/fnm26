@@ -21478,10 +21478,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get studioTabCards => 'Kortit';
 
   @override
-  String get studioSupportIntro =>
-      'Sinulla on jo Unlimited. Jos haluat silti tukea, nämä ovat sinulle. Ne muuttavat vain pelin ulkoasua, eivät mitään muuta.';
-
-  @override
   String get studioSupportPersonal =>
       'Teen tätä ihan yksin. Kiitos, että olet katsomossa.';
 
@@ -23954,4 +23950,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get studioCardsMoreFaces => 'Lisää';
+
+  @override
+  String get studioSupportBlurb =>
+      'Haluatko tukea peliä vielä Unlimitedin jälkeenkin? Tämä on symbolinen studio: se ei muuta pelissä mitään, se vain lisää visuaalista ilmettä.';
+
+  @override
+  String get studioCardsAllCareers => 'Kaikki';
 }

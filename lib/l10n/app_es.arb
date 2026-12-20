@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "Retransmisión",
   "studioTabKits": "Equipaciones",
   "studioTabCards": "Cartas",
-  "studioSupportIntro": "Ya tienes Ilimitado. Si aun así quieres echar una mano, estas son para ti. Cambian el aspecto del juego, nada más.",
   "studioSupportPersonal": "Lo hago todo yo solo. Gracias por estar en la grada.",
   "studioSignature": "Martin",
   "studioBadgeTitle": "Tu insignia",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "Editar",
   "studioCardsViewGallery": "Galería",
   "studioCardsViewGrid": "Cuadrícula",
-  "studioCardsMoreFaces": "Más"
+  "studioCardsMoreFaces": "Más",
+  "studioSupportBlurb": "¿Quieres apoyar el juego más allá de Ilimitado? Este es un estudio simbólico: no cambia nada del juego, solo añade elementos visuales.",
+  "studioCardsAllCareers": "Todas"
 }

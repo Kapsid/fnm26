@@ -16,6 +16,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
+import 'package:fnm/domain/services/entitlement/supporter_service.dart';
 import 'package:fnm/domain/services/player/player_traits.dart';
 import 'package:fnm/features/share/share_capture.dart';
 import 'package:fnm/features/share/share_card_kit.dart';
@@ -28,6 +29,8 @@ import 'package:fnm/features/studio/studio_kits.dart';
 import 'package:fnm/features/studio/studio_screen.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../helpers/fake_store.dart';
 
 /// Screenshots of the 3D legend cards: both layouts (A · Collector, C ·
 /// Pass) in both looks (metal, black), front and back; a card mid-turn with
@@ -118,6 +121,7 @@ void main() {
 
   const careerOne = CardCareer(
     nationName: 'Testland',
+    nationCode: 'CZE',
     manager: 'A. Tester',
     fromYear: 2026,
     toYear: 2042,
@@ -176,7 +180,8 @@ void main() {
     goals: 31,
     honours: const [],
     career: const CardCareer(
-      nationName: 'Testland',
+      nationName: 'Otherland',
+      nationCode: 'NED',
       manager: 'B. Example',
       fromYear: 2026,
       toYear: 2033,
@@ -373,6 +378,107 @@ void main() {
       ),
     );
     await write(tester, 'album_gallery', 2);
+  });
+
+  testWidgets('a card of the album full screen, turning', skip: !on, (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      const Size(430, 860),
+      Scaffold(
+        backgroundColor: const Color(0xFF121416),
+        body: SafeArea(
+          child: Consumer(
+            builder: (context, ref, _) => AlbumGallery(
+              album: ref.watch(cardAlbumProvider),
+              onEdit: (_) {},
+              onDelete: (_) {},
+              onOpenSupport: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(StudioCardsTab.galleryCardKey(2)));
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
+    await warm(tester);
+    // Held mid-turn, to show it is in the hand.
+    final g = await tester.startGesture(
+      tester.getCenter(find.byKey(AlbumCardViewer.cardKey)),
+    );
+    for (var i = 0; i < 6; i++) {
+      await g.moveBy(const Offset(14, -4));
+      await tester.pump();
+    }
+    await write(tester, 'album_viewer', 2);
+    await g.up();
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('the album, filtered by career', skip: !on, (tester) async {
+    await pump(
+      tester,
+      const Size(430, 900),
+      const StudioScreen(initialTab: StudioTab.cards),
+    );
+    await tester.scrollUntilVisible(
+      find.byKey(StudioCardsTab.seeAllKey),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(StudioCardsTab),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(StudioCardsTab.seeAllKey));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(StudioCardsTab.careerChipKey(3)));
+    await tester.pumpAndSettle();
+    await warm(tester);
+    await write(tester, 'album_filter', 2);
+  });
+
+  testWidgets('the Studio blurb, top of Support', skip: !on, (tester) async {
+    final store = FakeStore();
+    addTearDown(store.purchases.close);
+    tester.view
+      ..physicalSize = const Size(430, 900)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ...overrides(),
+          supporterServiceProvider.overrideWith((ref) {
+            final s = SupporterService(
+              ref,
+              iap: store,
+              storeEntitlements: () async => const {},
+              restoreTimeout: const Duration(milliseconds: 100),
+            );
+            ref.onDispose(s.dispose);
+            return s;
+          }),
+        ],
+        child: RepaintBoundary(
+          key: root,
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.theme,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const StudioScreen(),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await warm(tester);
+    await write(tester, 'studio_support_blurb', 2);
   });
 
   for (final format in ShareFormat.values) {

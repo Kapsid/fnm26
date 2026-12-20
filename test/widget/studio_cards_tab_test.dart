@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/layout/form_factor.dart';
@@ -23,6 +24,7 @@ import 'package:fnm/features/studio/studio_screen.dart';
 import 'package:fnm/features/studio/studio_theme.dart';
 import 'package:fnm/features/studio/support_tab.dart';
 import 'package:fnm/features/studio/supporter_tag.dart';
+import 'package:fnm/shared/widgets/country_flag.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/fake_store.dart';
@@ -126,6 +128,7 @@ void main() {
     bool save = true,
     int first = 1,
     List<Override> overrides = const [],
+    LegendCardData? Function(({int careerId, int playerId}) key)? dataFor,
   }) async {
     final store = FakeStore();
     addTearDown(store.purchases.close);
@@ -157,8 +160,11 @@ void main() {
               : null,
         ),
         legendCardDataProvider.overrideWith(
-          (ref, key) async =>
-              key.careerId == careerId ? cards[key.playerId] : null,
+          (ref, key) async => dataFor != null
+              ? dataFor(key)
+              : key.careerId == careerId
+              ? cards[key.playerId]
+              : null,
         ),
         supporterServiceProvider.overrideWith((ref) {
           final s = SupporterService(
@@ -314,7 +320,7 @@ void main() {
       expect(album, hasLength(1));
       expect(album.single.look, CardLook.metal);
       expect(album.single.playerId, 1);
-      expect(find.text('1 / 60'), findsOneWidget);
+      expect(find.text('1 / 100'), findsOneWidget);
       expect(find.text('IN ALBUM'), findsOneWidget);
       expect(
         (await readCardAlbum()).single.look,
@@ -346,62 +352,314 @@ void main() {
     });
   });
 
-  testWidgets('the album gallery: swiped beside the card it pages, on the '
-      'card it spins', (tester) async {
+  List<Override> threeCards() => [
+    cardAlbumProvider.overrideWith(
+      (ref) => [
+        for (final p in [1, 2, 3])
+          SavedCard(
+            careerId: careerId,
+            playerId: p,
+            look: p.isOdd ? CardLook.metal : CardLook.black,
+            ribbon: cards[p]!.ribbons.first,
+            layout: p == 2 ? CardLayout.pass : CardLayout.collector,
+          ),
+      ],
+    ),
+  ];
+
+  String? galleryIndex(WidgetTester tester) =>
+      tester.widget<Text>(find.byKey(StudioCardsTab.galleryIndexKey)).data;
+
+  testWidgets('the album gallery is a carousel: a swipe on the middle card '
+      'pages, as do the arrows and the arrow keys', (tester) async {
     final c = await pumpTab(
       tester,
       packs: cardsPack,
       size: const Size(390, 900),
-      overrides: [
-        cardAlbumProvider.overrideWith(
-          (ref) => [
-            for (final p in [1, 2, 3])
-              SavedCard(
-                careerId: careerId,
-                playerId: p,
-                look: p.isOdd ? CardLook.metal : CardLook.black,
-                ribbon: cards[p]!.ribbons.first,
-                layout: p == 2 ? CardLayout.pass : CardLayout.collector,
-              ),
-          ],
-        ),
-      ],
+      overrides: threeCards(),
     );
-    String? index() =>
-        tester.widget<Text>(find.byKey(StudioCardsTab.galleryIndexKey)).data;
     await tapKey(tester, StudioCardsTab.seeAllKey);
     expect(find.byKey(StudioCardsTab.albumGalleryKey), findsOneWidget);
-    expect(index(), '3 / 3');
-    // A swipe at the page's edge, beside the card, pages back.
-    final gallery = tester.getRect(find.byKey(StudioCardsTab.albumGalleryKey));
-    await tester.flingFrom(
-      Offset(gallery.left + 8, gallery.top + 150),
-      const Offset(300, 0),
-      1500,
-    );
+    expect(galleryIndex(tester), '3 / 3');
+    // One career: no filter.
+    expect(find.byKey(StudioCardsTab.careerFilterKey), findsNothing);
+
+    // A swipe right on the middle card itself pages back, like any
+    // carousel; the card does not turn.
+    final third = find.byKey(StudioCardsTab.galleryCardKey(2));
+    await tester.drag(third, const Offset(260, 0));
     await tester.pumpAndSettle();
-    expect(index(), '2 / 3');
-    // The middle card is the second, in its own layout; a drag on it spins
-    // it over (the page stays).
-    final card = find.byKey(StudioCardsTab.galleryCardKey(1));
-    final front = tester.widget<LegendCard3D>(card).front as LegendCard;
+    expect(galleryIndex(tester), '2 / 3');
+    expect(tester.state<LegendCard3DState>(third).turn, 0);
+    // The middle card is the second, in its own layout.
+    final second = find.byKey(StudioCardsTab.galleryCardKey(1));
+    final front = tester.widget<LegendCard3D>(second).front as LegendCard;
     expect(front.layout, CardLayout.pass);
-    final g = await tester.startGesture(tester.getCenter(card));
+    // A quick flick left on it pages on.
+    await tester.fling(second, const Offset(-160, 0), 1200);
+    await tester.pumpAndSettle();
+    expect(galleryIndex(tester), '3 / 3');
+    // A slow, short drag springs back.
+    await tester.drag(third, const Offset(40, 0));
+    await tester.pumpAndSettle();
+    expect(galleryIndex(tester), '3 / 3');
+
+    // The arrows under it.
+    await tester.tap(find.byKey(AlbumGallery.prevKey));
+    await tester.pumpAndSettle();
+    expect(galleryIndex(tester), '2 / 3');
+    await tester.tap(find.byKey(AlbumGallery.prevKey));
+    await tester.pumpAndSettle();
+    expect(galleryIndex(tester), '1 / 3');
+    expect(
+      tester.widget<IconButton>(find.byKey(AlbumGallery.prevKey)).onPressed,
+      isNull,
+      reason: 'nothing before the first',
+    );
+    await tester.tap(find.byKey(AlbumGallery.nextKey));
+    await tester.pumpAndSettle();
+    expect(galleryIndex(tester), '2 / 3');
+
+    // The arrow keys.
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pumpAndSettle();
+    expect(galleryIndex(tester), '3 / 3');
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.pumpAndSettle();
+    expect(galleryIndex(tester), '2 / 3');
+
+    // Neighbours stand smaller and turned away.
+    expect(find.byKey(StudioCardsTab.galleryCardKey(0)), findsOneWidget);
+    expect(c.read(cardAlbumProvider), hasLength(3));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the album gallery: a double tap flips the middle card where '
+      'it stands', (tester) async {
+    await pumpTab(
+      tester,
+      packs: cardsPack,
+      size: const Size(390, 900),
+      overrides: threeCards(),
+    );
+    await tapKey(tester, StudioCardsTab.seeAllKey);
+    final card = find.byKey(StudioCardsTab.galleryCardKey(2));
+    await tester.tap(card);
+    await tester.pump(const Duration(milliseconds: 60));
+    await tester.tap(card);
+    await tester.pumpAndSettle();
+    expect(tester.state<LegendCard3DState>(card).showingBack, isTrue);
+    expect(find.byKey(AlbumCardViewer.viewerKey), findsNothing);
+    expect(galleryIndex(tester), '3 / 3');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a tap opens the card full screen: there a drag spins it; '
+      'close, and edit', (tester) async {
+    await pumpTab(
+      tester,
+      packs: cardsPack,
+      size: const Size(390, 900),
+      overrides: threeCards(),
+    );
+    await tapKey(tester, StudioCardsTab.seeAllKey);
+    await tester.tap(find.byKey(StudioCardsTab.galleryCardKey(2)));
+    // The tap waits out a double tap.
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
+    expect(find.byKey(AlbumCardViewer.viewerKey), findsOneWidget);
+    expect(find.byKey(AlbumCardViewer.closeKey), findsOneWidget);
+    expect(find.byKey(AlbumCardViewer.shareKey), findsOneWidget);
+    expect(find.byKey(AlbumCardViewer.editKey), findsOneWidget);
+
+    final viewerCard = find.ancestor(
+      of: find.byKey(AlbumCardViewer.cardKey),
+      matching: find.byType(LegendCard3D),
+    );
+    expect(
+      (tester.widget<LegendCard3D>(viewerCard).front as LegendCard)
+          .data
+          .playerId,
+      3,
+    );
+    // A drag turns it, a long one over to its back.
+    final g = await tester.startGesture(
+      tester.getCenter(find.byKey(AlbumCardViewer.cardKey)),
+    );
     for (var i = 0; i < 10; i++) {
       await g.moveBy(const Offset(30, 0));
       await tester.pump();
     }
+    expect(tester.state<LegendCard3DState>(viewerCard).turn, isNot(0));
     await g.up();
     await tester.pumpAndSettle();
-    expect(index(), '2 / 3', reason: 'it did not page');
-    expect(
-      tester.state<LegendCard3DState>(card).showingBack,
-      isTrue,
-      reason: 'turned over',
+    expect(tester.state<LegendCard3DState>(viewerCard).showingBack, isTrue);
+    // The flip button turns it back.
+    await tester.tap(
+      find.descendant(
+        of: viewerCard,
+        matching: find.byKey(LegendCard3D.flipKey),
+      ),
     );
-    // Neighbours stand smaller and turned away.
-    expect(find.byKey(StudioCardsTab.galleryCardKey(0)), findsOneWidget);
-    expect(c.read(cardAlbumProvider), hasLength(3));
+    await tester.pumpAndSettle();
+    expect(tester.state<LegendCard3DState>(viewerCard).showingBack, isFalse);
+
+    await tester.tap(find.byKey(AlbumCardViewer.closeKey));
+    await tester.pumpAndSettle();
+    expect(find.byKey(AlbumCardViewer.viewerKey), findsNothing);
+    expect(galleryIndex(tester), '3 / 3');
+
+    // Edit, from the viewer: the card opens in the editor.
+    await tester.tap(find.byKey(StudioCardsTab.galleryCardKey(2)));
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(AlbumCardViewer.editKey));
+    await tester.pumpAndSettle();
+    expect(find.byKey(AlbumCardViewer.viewerKey), findsNothing);
+    expect(shown(tester).data.playerId, 3);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('which career a card is from: a header with the flag, the '
+      'nation and the manager; career chips filter the gallery and the '
+      'grid (360 px)', (tester) async {
+    const home = CardCareer(
+      nationName: 'Testland',
+      nationCode: 'CZE',
+      manager: 'A. Tester',
+      fromYear: 2026,
+      toYear: 2042,
+    );
+    const away = CardCareer(
+      nationName: 'Otherland',
+      nationCode: 'NED',
+      manager: 'B. Example',
+      fromYear: 2026,
+      toYear: 2033,
+    );
+    const otherCareer = 8;
+    LegendCardData withCareer(LegendCardData d, CardCareer c, int save) =>
+        legendCardFrom(
+          careerId: save,
+          playerId: d.playerId,
+          name: d.name,
+          position: d.position,
+          overall: d.overall,
+          nation: d.nation,
+          caps: d.caps,
+          goals: d.goals,
+          honours: const [],
+          fromYear: d.fromYear,
+          toYear: d.toYear,
+          trait: d.trait,
+          career: c,
+        );
+    SavedCard saved(int save, int p) => SavedCard(
+      careerId: save,
+      playerId: p,
+      look: p.isOdd ? CardLook.metal : CardLook.black,
+      ribbon: const CardRibbon(CardRibbonKind.prospect),
+      layout: p == 2 ? CardLayout.pass : CardLayout.collector,
+    );
+    await pumpTab(
+      tester,
+      packs: cardsPack,
+      size: const Size(360, 780),
+      dataFor: (key) => key.careerId == careerId
+          ? withCareer(cards[key.playerId]!, home, careerId)
+          : key.careerId == otherCareer
+          ? withCareer(cards[key.playerId]!, away, otherCareer)
+          : null,
+      overrides: [
+        cardAlbumProvider.overrideWith(
+          (ref) => [
+            saved(careerId, 1),
+            saved(careerId, 2),
+            saved(otherCareer, 4),
+          ],
+        ),
+      ],
+    );
+    await tapKey(tester, StudioCardsTab.seeAllKey);
+    // The newest card is from the other career: its header.
+    expect(galleryIndex(tester), '3 / 3');
+    final header = find.byKey(StudioCardsTab.careerKey(2));
+    expect(
+      find.descendant(of: header, matching: find.text('OTHERLAND')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: header,
+        matching: find.text('B. EXAMPLE · 2026–2033'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: header, matching: find.byType(CountryFlag)),
+      findsOneWidget,
+    );
+    // On the card itself, a career mark in the footer.
+    final mark = find.descendant(
+      of: find.byKey(StudioCardsTab.galleryCardKey(2)),
+      matching: find.byKey(LegendCard.careerMarkKey),
+    );
+    expect(mark, findsOneWidget);
+    expect(
+      find.descendant(of: mark, matching: find.text('CAREER · OTHERLAND')),
+      findsOneWidget,
+    );
+
+    // A chip per career, and All.
+    expect(find.byKey(StudioCardsTab.careerFilterKey), findsOneWidget);
+    expect(find.byKey(StudioCardsTab.careerChipKey(null)), findsOneWidget);
+    expect(find.byKey(StudioCardsTab.careerChipKey(careerId)), findsOneWidget);
+    expect(
+      find.byKey(StudioCardsTab.careerChipKey(otherCareer)),
+      findsOneWidget,
+    );
+    await tester.tap(find.byKey(StudioCardsTab.careerChipKey(careerId)));
+    await tester.pumpAndSettle();
+    expect(galleryIndex(tester), '2 / 2');
+    expect(
+      find.descendant(
+        of: find.byKey(StudioCardsTab.careerKey(1)),
+        matching: find.text('TESTLAND'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(StudioCardsTab.careerKey(1)),
+        matching: find.text('A. TESTER · 2026–2042'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.byKey(StudioCardsTab.galleryCardKey(2)), findsNothing);
+
+    // The grid keeps the filter.
+    await tester.tap(find.byKey(StudioCardsTab.albumViewToggleKey));
+    await tester.pumpAndSettle();
+    expect(find.byType(LegendCard), findsNWidgets(2));
+    await tester.tap(find.byKey(StudioCardsTab.careerChipKey(null)));
+    await tester.pumpAndSettle();
+    expect(find.byType(LegendCard), findsNWidgets(3));
+
+    // Nothing overflows at 360 px, in the gallery or full screen.
+    await tester.tap(find.byKey(StudioCardsTab.albumViewToggleKey));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byKey(StudioCardsTab.galleryCardKey(2)));
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
+    expect(find.byKey(AlbumCardViewer.viewerKey), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(AlbumCardViewer.viewerKey),
+        matching: find.text('OTHERLAND'),
+      ),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 

@@ -21378,10 +21378,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get studioTabCards => 'کارت‌ها';
 
   @override
-  String get studioSupportIntro =>
-      'شما از قبل نسخه نامحدود را دارید. اگر باز هم می‌خواهید کمکی کنید، این‌ها برای شماست. فقط ظاهر بازی را تغییر می‌دهند، نه چیز دیگری.';
-
-  @override
   String get studioSupportPersonal =>
       'این را فقط من می‌سازم. ممنون که روی سکوها هستید.';
 
@@ -23846,4 +23842,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get studioCardsMoreFaces => 'بیشتر';
+
+  @override
+  String get studioSupportBlurb =>
+      'می‌خواهید فراتر از نسخه نامحدود هم از بازی حمایت کنید؟ این یک استودیوی نمادین است: چیزی را در بازی تغییر نمی‌دهد و فقط جلوه‌های بصری اضافه می‌کند.';
+
+  @override
+  String get studioCardsAllCareers => 'همه';
 }

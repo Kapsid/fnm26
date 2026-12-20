@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "Přenos",
   "studioTabKits": "Dresy",
   "studioTabCards": "Karty",
-  "studioSupportIntro": "Neomezené FNM už máte. Pokud byste přesto chtěli přispět, tyhle jsou pro vás. Mění jen vzhled hry, nic víc.",
   "studioSupportPersonal": "Dělám to celé sám. Díky, že jste v hledišti.",
   "studioSignature": "Martin",
   "studioBadgeTitle": "Váš odznak",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "Upravit",
   "studioCardsViewGallery": "Galerie",
   "studioCardsViewGrid": "Mřížka",
-  "studioCardsMoreFaces": "Další"
+  "studioCardsMoreFaces": "Další",
+  "studioSupportBlurb": "Chcete hru podpořit i po Unlimited? Tohle je symbolické studio: hru nijak nemění, jen přidává vizuály.",
+  "studioCardsAllCareers": "Všechny"
 }

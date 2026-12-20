@@ -21034,10 +21034,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get studioTabCards => 'การ์ด';
 
   @override
-  String get studioSupportIntro =>
-      'คุณมี Unlimited อยู่แล้ว ถ้ายังอยากช่วยสนับสนุน ตั๋วเหล่านี้มีไว้ให้คุณ เปลี่ยนแค่หน้าตาของเกม ไม่มีอะไรมากกว่านั้น';
-
-  @override
   String get studioSupportPersonal =>
       'ผมทำเกมนี้คนเดียว ขอบคุณที่มาอยู่บนอัฒจันทร์';
 
@@ -23494,4 +23490,11 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get studioCardsMoreFaces => 'เพิ่มเติม';
+
+  @override
+  String get studioSupportBlurb =>
+      'อยากสนับสนุนเกมต่อจาก Unlimited ไหม? นี่คือสตูดิโอเชิงสัญลักษณ์: ไม่เปลี่ยนแปลงอะไรในเกม แค่เพิ่มงานภาพเท่านั้น';
+
+  @override
+  String get studioCardsAllCareers => 'ทั้งหมด';
 }

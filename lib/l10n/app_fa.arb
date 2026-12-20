@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "پخش",
   "studioTabKits": "لباس‌ها",
   "studioTabCards": "کارت‌ها",
-  "studioSupportIntro": "شما از قبل نسخه نامحدود را دارید. اگر باز هم می‌خواهید کمکی کنید، این‌ها برای شماست. فقط ظاهر بازی را تغییر می‌دهند، نه چیز دیگری.",
   "studioSupportPersonal": "این را فقط من می‌سازم. ممنون که روی سکوها هستید.",
   "studioSignature": "مارتین",
   "studioBadgeTitle": "نشان شما",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "ویرایش",
   "studioCardsViewGallery": "گالری",
   "studioCardsViewGrid": "شبکه",
-  "studioCardsMoreFaces": "بیشتر"
+  "studioCardsMoreFaces": "بیشتر",
+  "studioSupportBlurb": "می‌خواهید فراتر از نسخه نامحدود هم از بازی حمایت کنید؟ این یک استودیوی نمادین است: چیزی را در بازی تغییر نمی‌دهد و فقط جلوه‌های بصری اضافه می‌کند.",
+  "studioCardsAllCareers": "همه"
 }

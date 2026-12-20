@@ -21341,10 +21341,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get studioTabCards => 'Kártyák';
 
   @override
-  String get studioSupportIntro =>
-      'Már megvan az Unlimited. Ha ennek ellenére szeretnél még hozzájárulni, ezek neked szólnak. Csak a játék kinézetét változtatják meg, semmi mást.';
-
-  @override
   String get studioSupportPersonal =>
       'Egyedül készítem az egészet. Köszönöm, hogy ott vagy a lelátón.';
 
@@ -23811,4 +23807,11 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get studioCardsMoreFaces => 'Több';
+
+  @override
+  String get studioSupportBlurb =>
+      'Az Unlimiteden túl is támogatnád a játékot? Ez egy jelképes stúdió: semmit sem változtat a játékon, csak látványelemeket ad hozzá.';
+
+  @override
+  String get studioCardsAllCareers => 'Mind';
 }

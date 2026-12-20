@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "Diffusion",
   "studioTabKits": "Maillots",
   "studioTabCards": "Cartes",
-  "studioSupportIntro": "Vous avez déjà Illimité. Si vous souhaitez quand même donner un coup de pouce, ces billets sont pour vous. Ils changent l’apparence du jeu, rien de plus.",
   "studioSupportPersonal": "Je fais ce jeu tout seul. Merci d’être dans les tribunes.",
   "studioSignature": "Martin",
   "studioBadgeTitle": "Votre badge",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "Modifier",
   "studioCardsViewGallery": "Galerie",
   "studioCardsViewGrid": "Grille",
-  "studioCardsMoreFaces": "Plus"
+  "studioCardsMoreFaces": "Plus",
+  "studioSupportBlurb": "Vous voulez soutenir le jeu au-delà d’Illimité ? Ce studio est symbolique : il ne change rien au jeu, il ajoute seulement des visuels.",
+  "studioCardsAllCareers": "Toutes"
 }

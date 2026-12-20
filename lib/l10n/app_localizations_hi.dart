@@ -21296,10 +21296,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get studioTabCards => 'कार्ड';
 
   @override
-  String get studioSupportIntro =>
-      'आपके पास पहले से अनलिमिटेड है। अगर फिर भी आप थोड़ा योगदान देना चाहें, तो ये आपके लिए हैं। ये सिर्फ़ गेम का रूप बदलते हैं, और कुछ नहीं।';
-
-  @override
   String get studioSupportPersonal =>
       'इसे मैं अकेला बनाता हूँ। स्टैंड में होने के लिए शुक्रिया।';
 
@@ -23772,4 +23768,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get studioCardsMoreFaces => 'और';
+
+  @override
+  String get studioSupportBlurb =>
+      'क्या आप अनलिमिटेड के बाद भी गेम का समर्थन करना चाहते हैं? यह एक प्रतीकात्मक स्टूडियो है: यह गेम में कुछ नहीं बदलता, बस विज़ुअल जोड़ता है।';
+
+  @override
+  String get studioCardsAllCareers => 'सभी';
 }

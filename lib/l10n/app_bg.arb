@@ -5395,7 +5395,6 @@
   "studioTabBroadcast": "Предаване",
   "studioTabKits": "Екипи",
   "studioTabCards": "Карти",
-  "studioSupportIntro": "Вече имаш Unlimited. Ако все пак искаш да помогнеш, тези са за теб. Променят само как изглежда играта, нищо повече.",
   "studioSupportPersonal": "Правя всичко сам. Благодаря, че си на трибуните.",
   "studioSignature": "Martin",
   "studioBadgeTitle": "Твоята значка",
@@ -6031,5 +6030,7 @@
   "studioCardsEdit": "Редактирай",
   "studioCardsViewGallery": "Галерия",
   "studioCardsViewGrid": "Мрежа",
-  "studioCardsMoreFaces": "Още"
+  "studioCardsMoreFaces": "Още",
+  "studioSupportBlurb": "Искаш ли да подкрепиш играта и след Unlimited? Това е символично студио: не променя нищо в играта, само добавя визуални елементи.",
+  "studioCardsAllCareers": "Всички"
 }

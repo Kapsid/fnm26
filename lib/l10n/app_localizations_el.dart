@@ -21517,10 +21517,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get studioTabCards => 'Κάρτες';
 
   @override
-  String get studioSupportIntro =>
-      'Έχεις ήδη το Απεριόριστο. Αν θέλεις παρ\' όλα αυτά να βάλεις ένα χεράκι, αυτά είναι για σένα. Αλλάζουν μόνο την εμφάνιση του παιχνιδιού, τίποτα άλλο.';
-
-  @override
   String get studioSupportPersonal =>
       'Το φτιάχνω μόνος μου. Ευχαριστώ που είσαι στην κερκίδα.';
 
@@ -23999,4 +23995,11 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get studioCardsMoreFaces => 'Περισσότερα';
+
+  @override
+  String get studioSupportBlurb =>
+      'Θέλεις να στηρίξεις το παιχνίδι και πέρα από το Απεριόριστο; Αυτό είναι ένα συμβολικό στούντιο: δεν αλλάζει τίποτα στο παιχνίδι, προσθέτει μόνο οπτικά στοιχεία.';
+
+  @override
+  String get studioCardsAllCareers => 'Όλες';
 }

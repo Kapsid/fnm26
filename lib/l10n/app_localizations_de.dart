@@ -21560,10 +21560,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get studioTabCards => 'Karten';
 
   @override
-  String get studioSupportIntro =>
-      'Sie haben Unlimited bereits. Wenn Sie trotzdem etwas beitragen möchten, sind diese hier für Sie. Sie ändern nur das Aussehen des Spiels, sonst nichts.';
-
-  @override
   String get studioSupportPersonal =>
       'Ich mache das alles allein. Danke, dass Sie im Stadion sind.';
 
@@ -24042,4 +24038,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get studioCardsMoreFaces => 'Mehr';
+
+  @override
+  String get studioSupportBlurb =>
+      'Möchten Sie das Spiel über Unlimited hinaus unterstützen? Dies ist ein symbolisches Studio: Es ändert nichts am Spiel, es fügt nur Optik hinzu.';
+
+  @override
+  String get studioCardsAllCareers => 'Alle';
 }

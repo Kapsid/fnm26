@@ -6,6 +6,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -21,6 +22,7 @@ import 'package:fnm/features/studio/studio_cards.dart';
 import 'package:fnm/features/studio/studio_kits.dart';
 import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/widgets/country_flag.dart';
 
 String cardLookName(AppLocalizations l, CardLook look) => switch (look) {
   CardLook.metal => l.studioCardsLookMetal,
@@ -66,6 +68,9 @@ class StudioCardsTab extends ConsumerStatefulWidget {
   static const Key lockedHintKey = Key('studio.cards.lockedHint');
   static const Key shareAlbumKey = Key('studio.cards.shareAlbum');
   static Key careerKey(int i) => Key('studio.cards.career.$i');
+  static Key careerChipKey(int? careerId) =>
+      Key('studio.cards.careerChip.${careerId ?? 'all'}');
+  static const Key careerFilterKey = Key('studio.cards.careerFilter');
   static Key lookKey(CardLook l) => Key('studio.cards.look.${l.name}');
   static Key lookLockKey(CardLook l) => Key('studio.cards.lookLock.${l.name}');
   static Key resultKey(int playerId) => Key('studio.cards.result.$playerId');
@@ -86,6 +91,9 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
   bool _album = false;
   bool _grid = false;
   bool _full = false;
+
+  /// The career the album shows, or null for every one.
+  int? _career;
   final TextEditingController _query = TextEditingController();
 
   @override
@@ -432,6 +440,13 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
 
   Widget _albumView(AppLocalizations l) {
     final album = ref.watch(cardAlbumProvider);
+    final careers = CardCareerFilter.careersOf(album);
+    final career = careers.contains(_career) ? _career : null;
+    // The cards shown, by their place in the album.
+    final shown = [
+      for (final (i, c) in album.indexed)
+        if (career == null || c.careerId == career) i,
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -502,6 +517,16 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
             ],
           ),
         ),
+        if (careers.length > 1)
+          Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: CardCareerFilter(
+              key: StudioCardsTab.careerFilterKey,
+              album: album,
+              selected: career,
+              onPick: (id) => setState(() => _career = id),
+            ),
+          ),
         Expanded(
           child: album.isEmpty
               ? CardNote(
@@ -509,17 +534,22 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
                   text: l.studioCardsAlbumEmpty,
                 )
               : !_grid
-              ? AlbumGallery(
-                  key: StudioCardsTab.albumGalleryKey,
-                  album: album,
-                  onEdit: _load,
-                  onDelete: (i) => unawaited(
-                    deleteFromCardAlbum(
-                      ref.read(cardAlbumProvider.notifier),
-                      i,
+              ? KeyedSubtree(
+                  // Another career, another carousel, on its newest card.
+                  key: ValueKey(career),
+                  child: AlbumGallery(
+                    key: StudioCardsTab.albumGalleryKey,
+                    album: album,
+                    careerId: career,
+                    onEdit: _load,
+                    onDelete: (i) => unawaited(
+                      deleteFromCardAlbum(
+                        ref.read(cardAlbumProvider.notifier),
+                        i,
+                      ),
                     ),
+                    onOpenSupport: widget.onOpenSupport,
                   ),
-                  onOpenSupport: widget.onOpenSupport,
                 )
               : LayoutBuilder(
                   builder: (context, box) {
@@ -542,19 +572,22 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
                             AppSpacing.minHitArea +
                             4,
                       ),
-                      itemCount: album.length,
-                      itemBuilder: (context, i) => _AlbumCell(
-                        index: i,
-                        card: album[i],
-                        deleteTooltip: l.studioCardsDelete,
-                        onOpen: () => _load(album[i]),
-                        onDelete: () => unawaited(
-                          deleteFromCardAlbum(
-                            ref.read(cardAlbumProvider.notifier),
-                            i,
+                      itemCount: shown.length,
+                      itemBuilder: (context, j) {
+                        final i = shown[j];
+                        return _AlbumCell(
+                          index: i,
+                          card: album[i],
+                          deleteTooltip: l.studioCardsDelete,
+                          onOpen: () => _load(album[i]),
+                          onDelete: () => unawaited(
+                            deleteFromCardAlbum(
+                              ref.read(cardAlbumProvider.notifier),
+                              i,
+                            ),
                           ),
-                        ),
-                      ),
+                        );
+                      },
                     );
                   },
                 ),
@@ -650,26 +683,260 @@ class SavedCardView extends ConsumerWidget {
   }
 }
 
-/// The album as a gallery: one big card at a time, swiped sideways, its
-/// neighbours smaller and turned away; the one in the middle tilts and
-/// flips. Under it its place ("3 / 12"), the career it comes from, and Edit,
-/// Share and Delete.
+/// The career a card was made in, as [ref] reads it: the nation, the
+/// manager and the years. Null while unknown.
+CardCareer? savedCardCareer(WidgetRef ref, SavedCard card) => ref
+    .watch(
+      legendCardDataProvider((
+        careerId: card.careerId,
+        playerId: card.playerId,
+      )),
+    )
+    .valueOrNull
+    ?.career;
+
+/// Which career a card comes from, over it in the album: the nation's
+/// flag, its name in heavy capitals, and under it the manager and the
+/// years in a silver hairline band ("A. TESTER · 2026–2042").
+class CardCareerHeader extends StatelessWidget {
+  const CardCareerHeader({required this.career, super.key});
+
+  final CardCareer? career;
+
+  /// Its height, kept while the career is still being read.
+  static const double height = 58;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = career;
+    if (c == null) return const SizedBox(height: height);
+    final line = cardCareerManagerLine(c);
+    return SizedBox(
+      height: height,
+      child: Row(
+        children: [
+          if (c.nationCode.isNotEmpty) ...[
+            Container(
+              width: 42,
+              height: 28,
+              decoration: BoxDecoration(
+                border: Border.all(color: AppColors.ySilverMuted),
+              ),
+              child: CountryFlag(c.nationCode),
+            ),
+            const SizedBox(width: 12),
+          ],
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  c.nationName.toUpperCase(),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.headlineMedium.copyWith(
+                    fontSize: 20,
+                    height: 1.1,
+                    letterSpacing: 0.6,
+                    fontWeight: FontWeight.w900,
+                    color: AppColors.onSurface,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.surfaceContainerLow,
+                    border: Border.all(color: AppColors.ySilverMuted),
+                  ),
+                  child: Text(
+                    line.toUpperCase(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.labelSmall.copyWith(
+                      fontSize: 10,
+                      height: 1.2,
+                      letterSpacing: 0.9,
+                      color: AppColors.ySilver,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The careers an album holds, a chip each, with ALL first: picking one
+/// shows only its cards (in the gallery and the grid). Shown when the
+/// album holds more than one.
+class CardCareerFilter extends ConsumerWidget {
+  const CardCareerFilter({
+    required this.album,
+    required this.selected,
+    required this.onPick,
+    super.key,
+  });
+
+  final List<SavedCard> album;
+
+  /// The career shown, or null for all.
+  final int? selected;
+  final ValueChanged<int?> onPick;
+
+  /// The careers [album] holds, in the order their first cards were saved.
+  static List<int> careersOf(List<SavedCard> album) => [
+    for (final (i, c) in album.indexed)
+      if (album.indexWhere((o) => o.careerId == c.careerId) == i) c.careerId,
+  ];
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final ids = careersOf(album);
+    final careers = {
+      for (final id in ids)
+        id: savedCardCareer(ref, album.firstWhere((c) => c.careerId == id)),
+    };
+    // Two careers with one nation are told apart by the manager.
+    String label(int id) {
+      final c = careers[id];
+      if (c == null) return '${l.studioCardsCareer} $id';
+      final twin = careers.entries.any(
+        (e) => e.key != id && e.value?.nationName == c.nationName,
+      );
+      return twin && c.manager.trim().isNotEmpty
+          ? '${c.nationName} · ${c.manager.trim()}'
+          : c.nationName;
+    }
+
+    return SizedBox(
+      height: AppSpacing.minHitArea,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+        children: [
+          _CareerChip(
+            key: StudioCardsTab.careerChipKey(null),
+            label: l.studioCardsAllCareers,
+            selected: selected == null,
+            onTap: () => onPick(null),
+          ),
+          for (final id in ids) ...[
+            const SizedBox(width: 6),
+            _CareerChip(
+              key: StudioCardsTab.careerChipKey(id),
+              label: label(id),
+              flag: careers[id]?.nationCode,
+              selected: selected == id,
+              onTap: () => onPick(id),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _CareerChip extends StatelessWidget {
+  const _CareerChip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    this.flag,
+    super.key,
+  });
+
+  final String label;
+  final String? flag;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final code = flag;
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(maxWidth: 220),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          decoration: BoxDecoration(
+            color: selected ? AppColors.ySilver : null,
+            border: selected
+                ? null
+                : Border.all(color: AppColors.outlineVariant),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (code != null && code.isNotEmpty) ...[
+                SizedBox(width: 21, height: 14, child: CountryFlag(code)),
+                const SizedBox(width: 8),
+              ],
+              Flexible(
+                child: Text(
+                  label.toUpperCase(),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.labelSmall.copyWith(
+                    fontSize: 10,
+                    letterSpacing: 0.8,
+                    fontWeight: FontWeight.w700,
+                    color: selected
+                        ? AppColors.surfaceContainerLow
+                        : AppColors.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The album as a gallery: one big card at a time, its neighbours smaller
+/// and turned away. A sideways swipe anywhere pages, like any carousel:
+/// the cards here take no drags. A tap on the middle card opens it full
+/// screen to turn in the hand ([AlbumCardViewer]); a double tap flips it
+/// where it is. Over it the career it comes from; under it ‹ its place
+/// ("3 / 12") ›, then Edit, Share and Delete. The arrow keys page too.
+///
+/// [careerId], when set, shows only that career's cards.
 class AlbumGallery extends ConsumerStatefulWidget {
   const AlbumGallery({
     required this.album,
     required this.onEdit,
     required this.onDelete,
     required this.onOpenSupport,
+    this.careerId,
     super.key,
   });
 
   final List<SavedCard> album;
+  final int? careerId;
   final ValueChanged<SavedCard> onEdit;
+
+  /// Deletes the card at this place in [album] (the whole album's).
   final ValueChanged<int> onDelete;
   final VoidCallback onOpenSupport;
 
   /// How much of the width one page takes.
   static const double viewportFraction = 0.78;
+
+  static const Key prevKey = Key('albumGallery.prev');
+  static const Key nextKey = Key('albumGallery.next');
 
   @override
   ConsumerState<AlbumGallery> createState() => _AlbumGalleryState();
@@ -678,176 +945,456 @@ class AlbumGallery extends ConsumerStatefulWidget {
 class _AlbumGalleryState extends ConsumerState<AlbumGallery> {
   late final PageController _pages = PageController(
     viewportFraction: AlbumGallery.viewportFraction,
-    initialPage: widget.album.length - 1,
+    initialPage: math.max(0, _shown.length - 1),
   );
-  late int _at = widget.album.length - 1;
+  late int _at = math.max(0, _shown.length - 1);
+  final FocusNode _focus = FocusNode(debugLabel: 'albumGallery');
+
+  /// The places in the album of the cards shown.
+  List<int> get _shown => [
+    for (final (i, c) in widget.album.indexed)
+      if (widget.careerId == null || c.careerId == widget.careerId) i,
+  ];
 
   @override
   void dispose() {
     _pages.dispose();
+    _focus.dispose();
     super.dispose();
+  }
+
+  void _go(int page) {
+    final n = _shown.length;
+    if (n == 0) return;
+    final to = page.clamp(0, n - 1);
+    if (!_pages.hasClients) return;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _pages.jumpToPage(to);
+    } else {
+      _pages.animateToPage(
+        to,
+        duration: const Duration(milliseconds: 320),
+        curve: Curves.easeOutCubic,
+      );
+    }
+  }
+
+  KeyEventResult _key(FocusNode _, KeyEvent e) {
+    if (e is! KeyDownEvent && e is! KeyRepeatEvent) {
+      return KeyEventResult.ignored;
+    }
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final k = e.logicalKey;
+    if (k == LogicalKeyboardKey.arrowLeft) {
+      _go(_at + (rtl ? 1 : -1));
+      return KeyEventResult.handled;
+    }
+    if (k == LogicalKeyboardKey.arrowRight) {
+      _go(_at + (rtl ? -1 : 1));
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
+  }
+
+  void _open(int albumIndex) {
+    final card = widget.album[albumIndex];
+    unawaited(
+      AlbumCardViewer.open(
+        context,
+        card: card,
+        number: albumIndex + 1,
+        onEdit: () => widget.onEdit(card),
+        onOpenSupport: widget.onOpenSupport,
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final album = widget.album;
-    final at = _at.clamp(0, album.length - 1);
-    final current = album[at];
+    final shown = _shown;
+    if (shown.isEmpty) return const SizedBox.shrink();
+    final at = _at.clamp(0, shown.length - 1);
+    final atAlbum = shown[at];
+    final current = album[atAlbum];
     final still = MediaQuery.disableAnimationsOf(context);
-    final career = ref
-        .watch(
-          legendCardDataProvider((
-            careerId: current.careerId,
-            playerId: current.playerId,
-          )),
-        )
-        .valueOrNull
-        ?.career;
-    final small = AppTypography.labelSmall.copyWith(
-      fontSize: 10,
-      letterSpacing: 0.6,
-      color: AppColors.outline,
-    );
-    return LayoutBuilder(
-      builder: (context, box) {
-        // The card as big as the page and the room under it allow.
-        const under = 200.0;
-        const aspect = 352 / 252;
-        final page = box.maxWidth * AlbumGallery.viewportFraction;
-        final width = math.max(
-          80.0,
-          math.min(page - 20, (box.maxHeight - under) / aspect),
-        );
-        return Column(
-          children: [
-            SizedBox(
-              height: width * aspect * 1.09 + 56,
-              child: PageView.builder(
-                controller: _pages,
-                itemCount: album.length,
-                onPageChanged: (i) => setState(() => _at = i),
-                itemBuilder: (context, i) {
-                  final sides = savedCardSides(ref, album[i], i + 1);
-                  final Widget card = sides == null
-                      ? LegendCardView(
-                          card: _GoneCard(album[i].name),
-                          width: width,
-                        )
-                      : LegendCard3D(
-                          key: StudioCardsTab.galleryCardKey(i),
-                          front: sides.front,
-                          back: sides.back,
-                          look: sides.front.look,
-                          width: width,
-                          // The middle card's drag spins it; a drag on a
-                          // neighbour pages.
-                          eager: i == at,
-                        );
-                  return AnimatedBuilder(
-                    animation: _pages,
-                    child: Align(alignment: Alignment.topCenter, child: card),
-                    builder: (context, child) {
-                      final p =
-                          _pages.hasClients && _pages.position.haveDimensions
-                          ? (_pages.page ?? at.toDouble())
-                          : at.toDouble();
-                      final d = (i - p).clamp(-1.0, 1.0);
-                      if (still) {
-                        return Transform.scale(
-                          scale: 1 - 0.12 * d.abs(),
-                          child: child,
-                        );
-                      }
-                      return Transform(
-                        alignment: Alignment.topCenter,
-                        transform: Matrix4.identity()
-                          ..setEntry(3, 2, 0.0015)
-                          ..rotateY(-0.35 * d)
-                          ..scaleByDouble(
-                            1 - 0.14 * d.abs(),
-                            1 - 0.14 * d.abs(),
-                            1,
-                            1,
+    final career = savedCardCareer(ref, current);
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    Widget arrow(Key key, bool back) {
+      final enabled = back ? at > 0 : at < shown.length - 1;
+      final m = MaterialLocalizations.of(context);
+      return IconButton(
+        key: key,
+        tooltip: back ? m.previousPageTooltip : m.nextPageTooltip,
+        onPressed: enabled ? () => _go(at + (back ? -1 : 1)) : null,
+        icon: Icon(
+          back != rtl ? Icons.chevron_left : Icons.chevron_right,
+          size: 26,
+          color: enabled ? AppColors.onSurface : AppColors.outlineVariant,
+        ),
+      );
+    }
+
+    return Focus(
+      focusNode: _focus,
+      autofocus: true,
+      onKeyEvent: _key,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          // The card as big as the page and the room around it allow: the
+          // header over it, the arrows and actions under it.
+          const around = CardCareerHeader.height + 150.0;
+          const aspect = kCardHeight / kCardWidth;
+          final page = box.maxWidth * AlbumGallery.viewportFraction;
+          final width = math.max<double>(
+            80,
+            math.min<double>(
+              page - 24,
+              (box.maxHeight - around) / (aspect * 1.09),
+            ),
+          );
+          return SingleChildScrollView(
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.md,
+                    10,
+                    AppSpacing.md,
+                    6,
+                  ),
+                  child: CardCareerHeader(
+                    key: StudioCardsTab.careerKey(atAlbum),
+                    career: career,
+                  ),
+                ),
+                SizedBox(
+                  height: width * aspect * 1.09 + 12,
+                  child: PageView.builder(
+                    controller: _pages,
+                    physics: const PageScrollPhysics(),
+                    itemCount: shown.length,
+                    onPageChanged: (i) => setState(() => _at = i),
+                    itemBuilder: (context, i) {
+                      final ai = shown[i];
+                      final sides = savedCardSides(ref, album[ai], ai + 1);
+                      final card = sides == null
+                          ? GestureDetector(
+                              onTap: i == at ? null : () => _go(i),
+                              child: LegendCardView(
+                                card: _GoneCard(album[ai].name),
+                                width: width,
+                              ),
+                            )
+                          : LegendCard3D(
+                              key: StudioCardsTab.galleryCardKey(ai),
+                              front: sides.front,
+                              back: sides.back,
+                              look: sides.front.look,
+                              width: width,
+                              // A sideways drag pages; the card only
+                              // flips (a double tap) and opens (a tap).
+                              spinnable: false,
+                              flipButton: false,
+                              onTap: () => i == _at ? _open(ai) : _go(i),
+                            );
+                      return AnimatedBuilder(
+                        animation: _pages,
+                        child: Align(
+                          alignment: Alignment.topCenter,
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 6),
+                            child: card,
                           ),
-                        child: child,
+                        ),
+                        builder: (context, child) {
+                          final p =
+                              _pages.hasClients &&
+                                  _pages.position.haveDimensions
+                              ? (_pages.page ?? at.toDouble())
+                              : at.toDouble();
+                          final d = (i - p).clamp(-1.0, 1.0);
+                          if (still) {
+                            return Transform.scale(
+                              scale: 1 - 0.12 * d.abs(),
+                              child: child,
+                            );
+                          }
+                          // Turned away as it leaves the middle: a gentle
+                          // tilt that follows the finger.
+                          return Transform(
+                            alignment: Alignment.topCenter,
+                            transform: Matrix4.identity()
+                              ..setEntry(3, 2, 0.0015)
+                              ..rotateY(-0.38 * d)
+                              ..scaleByDouble(
+                                1 - 0.14 * d.abs(),
+                                1 - 0.14 * d.abs(),
+                                1,
+                                1,
+                              ),
+                            child: Opacity(
+                              opacity: 1 - 0.35 * d.abs(),
+                              child: child,
+                            ),
+                          );
+                        },
                       );
                     },
+                  ),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    arrow(AlbumGallery.prevKey, true),
+                    SizedBox(
+                      width: 92,
+                      child: Text(
+                        '${at + 1} / ${shown.length}',
+                        key: StudioCardsTab.galleryIndexKey,
+                        textAlign: TextAlign.center,
+                        style: AppTypography.labelMedium.copyWith(
+                          letterSpacing: 1,
+                          color: AppColors.onSurface,
+                        ),
+                      ),
+                    ),
+                    arrow(AlbumGallery.nextKey, false),
+                  ],
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CardTextLink(
+                      key: StudioCardsTab.editKey(atAlbum),
+                      label: l.studioCardsEdit,
+                      onTap: () => widget.onEdit(current),
+                    ),
+                    const SizedBox(width: AppSpacing.md),
+                    Builder(
+                      builder: (button) => CardTextLink(
+                        key: StudioCardsTab.cardShareKey(atAlbum),
+                        label: l.studioCardsShare,
+                        onTap: () {
+                          if (!ref.read(supporterPerksProvider).legendCards) {
+                            return widget.onOpenSupport();
+                          }
+                          unawaited(
+                            shareSavedCard(
+                              context,
+                              current,
+                              atAlbum + 1,
+                              origin: shareOriginOf(button),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.sm),
+                    IconButton(
+                      key: StudioCardsTab.deleteKey(atAlbum),
+                      tooltip: l.studioCardsDelete,
+                      onPressed: () {
+                        widget.onDelete(atAlbum);
+                        if (at > 0 && at >= shown.length - 1) {
+                          setState(() => _at = at - 1);
+                        }
+                      },
+                      icon: const Icon(
+                        Icons.delete_outline,
+                        size: 20,
+                        color: AppColors.outline,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.sm),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// One album card full screen, over the dimmed page: the career it comes
+/// from, and the card to turn in the hand (spin, fling, flip). Close,
+/// Share and Edit along the top.
+class AlbumCardViewer extends ConsumerWidget {
+  const AlbumCardViewer({
+    required this.card,
+    required this.number,
+    required this.onEdit,
+    required this.onOpenSupport,
+    super.key,
+  });
+
+  final SavedCard card;
+  final int number;
+  final VoidCallback onEdit;
+  final VoidCallback onOpenSupport;
+
+  static const Key viewerKey = Key('albumViewer');
+  static const Key cardKey = Key('albumViewer.card');
+  static const Key closeKey = Key('albumViewer.close');
+  static const Key shareKey = Key('albumViewer.share');
+  static const Key editKey = Key('albumViewer.edit');
+
+  /// Opens [card] over the page; it closes with the close button, the back
+  /// button, or Edit (which then opens the card in the editor).
+  static Future<void> open(
+    BuildContext context, {
+    required SavedCard card,
+    required int number,
+    required VoidCallback onEdit,
+    required VoidCallback onOpenSupport,
+  }) => Navigator.of(context).push<void>(
+    PageRouteBuilder<void>(
+      opaque: false,
+      barrierColor: const Color(0xFA0B0C0E),
+      transitionDuration: const Duration(milliseconds: 220),
+      reverseTransitionDuration: const Duration(milliseconds: 180),
+      pageBuilder: (context, _, _) => AlbumCardViewer(
+        card: card,
+        number: number,
+        onEdit: onEdit,
+        onOpenSupport: onOpenSupport,
+      ),
+      transitionsBuilder: (context, a, _, child) => FadeTransition(
+        opacity: CurvedAnimation(parent: a, curve: Curves.easeOut),
+        child: ScaleTransition(
+          scale: Tween<double>(begin: 0.94, end: 1).animate(
+            CurvedAnimation(parent: a, curve: Curves.easeOutCubic),
+          ),
+          child: child,
+        ),
+      ),
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final sides = savedCardSides(ref, card, number);
+    final career = savedCardCareer(ref, card);
+    final link = AppTypography.labelSmall.copyWith(
+      fontSize: 11,
+      letterSpacing: 0.9,
+      color: AppColors.onSurface,
+    );
+    Widget action(Key key, IconData icon, String label, VoidCallback onTap) =>
+        Builder(
+          builder: (button) => TextButton.icon(
+            key: key,
+            onPressed: onTap,
+            style: TextButton.styleFrom(
+              minimumSize: const Size(0, AppSpacing.minHitArea),
+              shape: const RoundedRectangleBorder(
+                side: BorderSide(color: AppColors.ySilverMuted),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+            ),
+            icon: Icon(icon, size: 16, color: AppColors.ySilver),
+            label: Text(label.toUpperCase(), style: link),
+          ),
+        );
+    return Material(
+      key: viewerKey,
+      type: MaterialType.transparency,
+      child: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                AppSpacing.xs,
+                4,
+                AppSpacing.md,
+                0,
+              ),
+              child: Row(
+                children: [
+                  IconButton(
+                    key: closeKey,
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).closeButtonTooltip,
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(Icons.close, color: AppColors.onSurface),
+                  ),
+                  const Spacer(),
+                  Builder(
+                    builder: (button) => action(
+                      shareKey,
+                      Icons.ios_share,
+                      l.studioCardsShare,
+                      () {
+                        if (!ref.read(supporterPerksProvider).legendCards) {
+                          Navigator.of(context).pop();
+                          return onOpenSupport();
+                        }
+                        unawaited(
+                          shareSavedCard(
+                            context,
+                            card,
+                            number,
+                            origin: shareOriginOf(button),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  action(editKey, Icons.edit_outlined, l.studioCardsEdit, () {
+                    Navigator.of(context).pop();
+                    onEdit();
+                  }),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.md,
+                8,
+                AppSpacing.md,
+                0,
+              ),
+              child: CardCareerHeader(career: career),
+            ),
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  const aspect = kCardHeight / kCardWidth;
+                  // Room for the shadow and the flip button under it.
+                  final width = math.max<double>(
+                    80,
+                    math.min(
+                      math.min<double>(box.maxWidth - 48, 420),
+                      (box.maxHeight - 90) / (aspect * 1.09),
+                    ),
+                  );
+                  return Center(
+                    child: sides == null
+                        ? LegendCardView(
+                            card: _GoneCard(card.name),
+                            width: width,
+                          )
+                        : LegendCard3D(
+                            cardKey: cardKey,
+                            front: sides.front,
+                            back: sides.back,
+                            look: sides.front.look,
+                            width: width,
+                          ),
                   );
                 },
               ),
             ),
-            const SizedBox(height: 4),
-            Text(
-              '${at + 1} / ${album.length}',
-              key: StudioCardsTab.galleryIndexKey,
-              style: AppTypography.labelMedium.copyWith(
-                letterSpacing: 1,
-                color: AppColors.onSurface,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-              child: Text(
-                career == null ? '' : cardCareerText(career).toUpperCase(),
-                key: StudioCardsTab.careerKey(at),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: small,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                CardTextLink(
-                  key: StudioCardsTab.editKey(at),
-                  label: l.studioCardsEdit,
-                  onTap: () => widget.onEdit(current),
-                ),
-                const SizedBox(width: AppSpacing.md),
-                Builder(
-                  builder: (button) => CardTextLink(
-                    key: StudioCardsTab.cardShareKey(at),
-                    label: l.studioCardsShare,
-                    onTap: () {
-                      if (!ref.read(supporterPerksProvider).legendCards) {
-                        return widget.onOpenSupport();
-                      }
-                      unawaited(
-                        shareSavedCard(
-                          context,
-                          current,
-                          at + 1,
-                          origin: shareOriginOf(button),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                IconButton(
-                  key: StudioCardsTab.deleteKey(at),
-                  tooltip: l.studioCardsDelete,
-                  onPressed: () {
-                    widget.onDelete(at);
-                    if (at > 0 && at >= album.length - 1) {
-                      setState(() => _at = at - 1);
-                    }
-                  },
-                  icon: const Icon(
-                    Icons.delete_outline,
-                    size: 20,
-                    color: AppColors.outline,
-                  ),
-                ),
-              ],
-            ),
           ],
-        );
-      },
+        ),
+      ),
     );
   }
 }
