@@ -22076,6 +22076,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get studioCardsFrameGold => 'Zlatni';
 
   @override
+  String get studioCardsFrameSilver => 'Srebrni';
+
+  @override
   String get studioCardsNoTitles => 'Još bez naslova';
 
   @override

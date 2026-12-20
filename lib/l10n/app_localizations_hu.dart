@@ -21674,6 +21674,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get studioCardsFrameGold => 'Arany';
 
   @override
+  String get studioCardsFrameSilver => 'Ezüst';
+
+  @override
   String get studioCardsNoTitles => 'Még nincs címe';
 
   @override

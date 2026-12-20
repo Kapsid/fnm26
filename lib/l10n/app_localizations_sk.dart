@@ -22156,6 +22156,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get studioCardsFrameGold => 'Zlatý';
 
   @override
+  String get studioCardsFrameSilver => 'Strieborný';
+
+  @override
   String get studioCardsNoTitles => 'Zatiaľ bez titulu';
 
   @override

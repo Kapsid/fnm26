@@ -21720,6 +21720,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get studioCardsFrameGold => 'Gull';
 
   @override
+  String get studioCardsFrameSilver => 'Sølv';
+
+  @override
   String get studioCardsNoTitles => 'Ingen titler ennå';
 
   @override

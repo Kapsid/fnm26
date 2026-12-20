@@ -31,6 +31,9 @@ const Color kCardPaper = Color(0xFFEFE8D6);
 const Color kCardInk = Color(0xFF1B1A17);
 const Color kCardRibbon = AppColors.medalGold;
 
+/// The silver frame's black: the house's own flat dark, not the paper's ink.
+const Color kCardSilverBody = Color(0xFF15171A);
+
 /// A frame's own colour, around the paper (classic has none).
 Color cardFrameColour(CardFrame f) => switch (f) {
   CardFrame.classic => kCardPaper,
@@ -38,6 +41,7 @@ Color cardFrameColour(CardFrame f) => switch (f) {
   CardFrame.records => kCardInk,
   CardFrame.foil => AppColors.medalSilver,
   CardFrame.gold => AppColors.medalGold,
+  CardFrame.silver => AppColors.ySilver,
 };
 
 /// The home kit a card's panel wears: the one the manager designed for the
@@ -106,8 +110,10 @@ class LegendCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final gold = frame == CardFrame.gold;
-    final body = gold ? kCardInk : kCardPaper;
-    final ink = gold ? kCardPaper : kCardInk;
+    final silver = frame == CardFrame.silver;
+    // Silver is the Studio's own look: flat black, silver rim, silver type.
+    final body = silver ? kCardSilverBody : (gold ? kCardInk : kCardPaper);
+    final ink = silver ? AppColors.ySilver : (gold ? kCardPaper : kCardInk);
     final rim = frame == CardFrame.classic ? 0.0 : 7.0;
     final pad = frame == CardFrame.classic ? 12.0 : 7.0;
     final mono = AppTypography.labelSmall.copyWith(
@@ -172,6 +178,7 @@ class LegendCard extends StatelessWidget {
                 overall: data.overall,
                 flagCode: data.nation.code,
                 ribbon: cardRibbonText(l, ribbon),
+                ribbonColour: silver ? AppColors.ySilver : kCardRibbon,
               ),
             ),
             const SizedBox(height: 9),
@@ -365,12 +372,14 @@ class _Panel extends StatelessWidget {
     required this.overall,
     required this.flagCode,
     required this.ribbon,
+    required this.ribbonColour,
   });
 
   final KitDesign kit;
   final int overall;
   final String flagCode;
   final String ribbon;
+  final Color ribbonColour;
 
   @override
   Widget build(BuildContext context) {
@@ -416,7 +425,7 @@ class _Panel extends StatelessWidget {
             child: Align(
               alignment: AlignmentDirectional.centerStart,
               child: Container(
-                color: kCardRibbon,
+                color: ribbonColour,
                 padding: const EdgeInsets.fromLTRB(8, 5, 8, 5),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,

@@ -33373,6 +33373,10 @@
   "@studioCardsFrameGold": {
     "description": "Studio, Cards tab: the gold frame."
   },
+  "studioCardsFrameSilver": "Silver",
+  "@studioCardsFrameSilver": {
+    "description": "Studio, Cards tab: the silver frame (black card, silver rim and type, the Studio's own look)."
+  },
   "studioCardsNoTitles": "No titles yet",
   "@studioCardsNoTitles": {
     "description": "Studio, Cards tab: under the titles frame when the player won no title. Short."

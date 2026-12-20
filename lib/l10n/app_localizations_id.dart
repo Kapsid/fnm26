@@ -21635,6 +21635,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get studioCardsFrameGold => 'Emas';
 
   @override
+  String get studioCardsFrameSilver => 'Perak';
+
+  @override
   String get studioCardsNoTitles => 'Belum ada gelar';
 
   @override

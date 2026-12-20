@@ -20955,6 +20955,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get studioCardsFrameGold => '金卡';
 
   @override
+  String get studioCardsFrameSilver => '银卡';
+
+  @override
   String get studioCardsNoTitles => '尚无冠军';
 
   @override

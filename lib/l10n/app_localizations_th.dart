@@ -21364,6 +21364,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get studioCardsFrameGold => 'ทอง';
 
   @override
+  String get studioCardsFrameSilver => 'เงิน';
+
+  @override
   String get studioCardsNoTitles => 'ยังไม่มีแชมป์';
 
   @override

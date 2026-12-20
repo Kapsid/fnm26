@@ -21711,6 +21711,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get studioCardsFrameGold => 'طلایی';
 
   @override
+  String get studioCardsFrameSilver => 'نقره‌ای';
+
+  @override
   String get studioCardsNoTitles => 'هنوز عنوانی ندارد';
 
   @override

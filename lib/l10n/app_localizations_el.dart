@@ -21850,6 +21850,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get studioCardsFrameGold => 'Χρυσό';
 
   @override
+  String get studioCardsFrameSilver => 'Ασημένιο';
+
+  @override
   String get studioCardsNoTitles => 'Χωρίς τίτλους ακόμα';
 
   @override

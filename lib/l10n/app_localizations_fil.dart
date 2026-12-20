@@ -21766,6 +21766,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get studioCardsFrameGold => 'Ginto';
 
   @override
+  String get studioCardsFrameSilver => 'Pilak';
+
+  @override
   String get studioCardsNoTitles => 'Wala pang titulo';
 
   @override

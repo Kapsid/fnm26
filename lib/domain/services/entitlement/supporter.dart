@@ -202,7 +202,7 @@ enum SupporterPerk {
 
 /// A legend card's frame. Every frame comes with the cards pack; titles and
 /// records still need the achievement on the card.
-enum CardFrame { classic, titles, records, foil, gold }
+enum CardFrame { classic, titles, records, foil, gold, silver }
 
 /// What a set of owned packs lets the player use. Immutable and pure, so a
 /// tab can test its gating without a store.

@@ -21725,6 +21725,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get studioCardsFrameGold => 'Guld';
 
   @override
+  String get studioCardsFrameSilver => 'Silver';
+
+  @override
   String get studioCardsNoTitles => 'Inga titlar än';
 
   @override

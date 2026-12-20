@@ -21571,6 +21571,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studioCardsFrameGold => 'Vàng';
 
   @override
+  String get studioCardsFrameSilver => 'Bạc';
+
+  @override
   String get studioCardsNoTitles => 'Chưa có danh hiệu';
 
   @override

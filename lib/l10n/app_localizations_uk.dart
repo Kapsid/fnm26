@@ -22069,6 +22069,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get studioCardsFrameGold => 'Золото';
 
   @override
+  String get studioCardsFrameSilver => 'Срібло';
+
+  @override
   String get studioCardsNoTitles => 'Поки без титулів';
 
   @override

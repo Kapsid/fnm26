@@ -21012,6 +21012,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get studioCardsFrameGold => '골드';
 
   @override
+  String get studioCardsFrameSilver => '실버';
+
+  @override
   String get studioCardsNoTitles => '아직 타이틀 없음';
 
   @override

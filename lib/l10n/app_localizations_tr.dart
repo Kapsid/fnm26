@@ -21637,6 +21637,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get studioCardsFrameGold => 'Altın';
 
   @override
+  String get studioCardsFrameSilver => 'Gümüş';
+
+  @override
   String get studioCardsNoTitles => 'Henüz kupa yok';
 
   @override

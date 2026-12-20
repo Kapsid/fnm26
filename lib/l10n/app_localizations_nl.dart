@@ -21836,6 +21836,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get studioCardsFrameGold => 'Goud';
 
   @override
+  String get studioCardsFrameSilver => 'Zilver';
+
+  @override
   String get studioCardsNoTitles => 'Nog geen titels';
 
   @override

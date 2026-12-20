@@ -21811,6 +21811,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get studioCardsFrameGold => 'Kulta';
 
   @override
+  String get studioCardsFrameSilver => 'Hopea';
+
+  @override
   String get studioCardsNoTitles => 'Ei vielä mestaruuksia';
 
   @override

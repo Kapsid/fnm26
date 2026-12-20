@@ -22058,6 +22058,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get studioCardsFrameGold => 'ذهبي';
 
   @override
+  String get studioCardsFrameSilver => 'فضي';
+
+  @override
   String get studioCardsNoTitles => 'لا ألقاب بعد';
 
   @override

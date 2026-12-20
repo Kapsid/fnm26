@@ -260,7 +260,7 @@ void main() {
       const LegendCardEditorScreen(
         careerId: 3,
         playerId: 41,
-        initialFrame: CardFrame.gold,
+        initialFrame: CardFrame.silver,
       ),
     );
     await write(tester, 'editor', 2);
@@ -296,7 +296,7 @@ void main() {
           for (final (i, d) in [rival, keeper, striker].indexed)
             LegendCard(
               data: d,
-              frame: [CardFrame.gold, CardFrame.titles, CardFrame.records][i],
+              frame: [CardFrame.silver, CardFrame.titles, CardFrame.gold][i],
               ribbon: d.ribbons.first,
               number: i + 1,
               kit: KitSet.defaultsFor(d.nation).home,

@@ -27,6 +27,7 @@ String cardFrameName(AppLocalizations l, CardFrame f) => switch (f) {
   CardFrame.records => l.studioCardsFrameRecords,
   CardFrame.foil => l.studioCardsFrameFoil,
   CardFrame.gold => l.studioCardsFrameGold,
+  CardFrame.silver => l.studioCardsFrameSilver,
 };
 
 /// The Studio's Cards tab: a legend card of any of the manager's players,
@@ -817,7 +818,11 @@ class _FrameSwatch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final inner = frame == CardFrame.gold ? kCardInk : kCardPaper;
+    final inner = switch (frame) {
+      CardFrame.gold => kCardInk,
+      CardFrame.silver => kCardSilverBody,
+      _ => kCardPaper,
+    };
     return Container(
       height: 76,
       width: double.infinity,

@@ -21809,6 +21809,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get studioCardsFrameGold => 'Златна';
 
   @override
+  String get studioCardsFrameSilver => 'Сребърна';
+
+  @override
   String get studioCardsNoTitles => 'Още няма титли';
 
   @override

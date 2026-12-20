@@ -22115,6 +22115,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get studioCardsFrameGold => 'Zlatý';
 
   @override
+  String get studioCardsFrameSilver => 'Stříbrný';
+
+  @override
   String get studioCardsNoTitles => 'Zatím bez titulu';
 
   @override

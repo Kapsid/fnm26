@@ -33243,6 +33243,12 @@ abstract class AppLocalizations {
   /// **'Gold'**
   String get studioCardsFrameGold;
 
+  /// Studio, Cards tab: the silver frame (black card, silver rim and type, the Studio's own look).
+  ///
+  /// In en, this message translates to:
+  /// **'Silver'**
+  String get studioCardsFrameSilver;
+
   /// Studio, Cards tab: under the titles frame when the player won no title. Short.
   ///
   /// In en, this message translates to:
