@@ -185,6 +185,8 @@ import 'package:fnm/features/tournaments/continental_clash_providers.dart';
 import 'package:fnm/features/tournaments/continental_detail_providers.dart';
 import 'package:fnm/features/tournaments/cup_detail_providers.dart';
 import 'package:fnm/features/tournaments/euro_playoff_providers.dart';
+import 'package:fnm/features/tournaments/host_draw_providers.dart'
+    show continentalHost2DrawKind;
 import 'package:fnm/features/tournaments/intercontinental_playoff_providers.dart';
 import 'package:fnm/features/tournaments/nations_cup_draw_providers.dart'
     show nationsCupDrawKind;

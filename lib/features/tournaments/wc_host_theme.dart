@@ -197,24 +197,26 @@ final continentalHostThemeProvider = FutureProvider.autoDispose
         return _inactive();
       }
 
-      final hostIds = WorldCupHosts.continentalHostsFor(
-        confederation: me.confederation,
-        cycle: cycle,
-        seed: career.rngSeed,
-        nations: nations,
-      );
-      if (hostIds.isEmpty || byId[hostIds.first] == null) return _inactive();
-
       // The finals sit two years before the World Championship; North
-      // America's and Africa's twice a cycle, the edition under way.
-      final year = (await ContinentalBiennial.current(
+      // America's and Africa's twice a cycle, the edition under way, each
+      // with its own hosts.
+      final current = await ContinentalBiennial.current(
         comp,
         careerId,
         cycle,
         CareerService.worldCupYear(cycle),
         me.confederation,
         cup.name,
-      )).year;
+      );
+      final year = current.year;
+      final hostIds = WorldCupHosts.continentalHostsFor(
+        confederation: me.confederation,
+        cycle: cycle,
+        seed: career.rngSeed,
+        nations: nations,
+        edition: current.edition,
+      );
+      if (hostIds.isEmpty || byId[hostIds.first] == null) return _inactive();
       return hostThemeOf(
             hostIds: hostIds,
             byId: byId,

@@ -136,6 +136,15 @@ extension SeasonRollover on SeasonService {
           next,
           HostBidding.rulesKind(next, moveTo ?? career.nationId),
         );
+        // And the second edition of North America's and Africa's
+        // championships (played twice a cycle from the cycle this opens)
+        // gets hosts of its own, never the first edition's again by
+        // default (1.2.2). Read by the bids decided below.
+        await _comp.markDrawWatched(
+          careerId,
+          next,
+          HostBidding.edition2Kind(next),
+        );
         // And under the stadium bars (host rules v2), unless the edition
         // already holds a bid or pledge of an older build (that one is
         // decided under the rules it was made under) or the save was made

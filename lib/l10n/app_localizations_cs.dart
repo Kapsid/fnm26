@@ -16664,6 +16664,11 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String editorNamesOtherStadium(int number, String city) {
+    return 'Stadion č. $number ve městě $city';
+  }
+
+  @override
   String get editorNamesChanged => 'Změněno';
 
   @override
@@ -16671,7 +16676,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get editorNamesStadiumsNote =>
-      'Přejmenovat lze jen národní stadiony uvedené zde: hlavní stadion každého města.';
+      'Přejmenovat lze jen národní stadiony uvedené zde: každý stadion každého města, i druhý a třetí ve stejném městě.';
 
   @override
   String get editorTrophiesIntro =>

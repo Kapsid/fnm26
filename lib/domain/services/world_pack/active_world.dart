@@ -366,9 +366,10 @@ class ActiveWorld {
   /// world gives none, and the club shows as it is.
   String? clubLabel(String club) => _clubLabels[club];
 
-  /// The world's name for the ground in [city], nation [nationId].
-  String? stadium(int nationId, String city) {
-    final key = '$nationId:$city';
+  /// The world's name for the ground in [city], nation [nationId]: the
+  /// city's first, or its [nth] (0 = the first; see [PackPaths.stadiumKey]).
+  String? stadium(int nationId, String city, {int nth = 0}) {
+    final key = PackPaths.stadiumKey(nationId, city, nth);
     return _named(PackPaths.stadium(key), pack?.stadiums[key]);
   }
 

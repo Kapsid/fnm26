@@ -16442,6 +16442,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String editorNamesOtherStadium(int number, String city) {
+    return 'Stade n° $number de $city';
+  }
+
+  @override
   String get editorNamesChanged => 'Modifié';
 
   @override
@@ -16449,7 +16454,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get editorNamesStadiumsNote =>
-      'Seuls les stades nationaux listés ici peuvent être renommés : le stade principal de chaque ville.';
+      'Seuls les stades nationaux listés ici peuvent être renommés : chaque stade de chaque ville, le deuxième et le troisième d\'une même ville aussi.';
 
   @override
   String get editorTrophiesIntro =>

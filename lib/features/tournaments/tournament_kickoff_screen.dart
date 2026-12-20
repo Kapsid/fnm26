@@ -163,11 +163,13 @@ tournamentKickoffProvider = FutureProvider.autoDispose
           ContinentalCups.byConfederation[conf]?.name ?? '',
         )).year;
         trophy = Trophies.forConfederation(conf);
+        // The edition under way's own hosts.
         hosts = WorldCupHosts.continentalHostsFor(
           confederation: conf,
           cycle: career.cyclePointer,
           seed: career.rngSeed,
           nations: allNations,
+          year: year,
         );
       }
 

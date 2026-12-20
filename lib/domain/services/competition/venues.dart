@@ -621,21 +621,22 @@ abstract final class VenueGenerator {
   /// ([GroundNames.name], or the one-pattern name in a career from before
   /// it), fixed by the city. The grounds of one city never share a name.
   ///
-  /// A custom world's name for the city's first ground
-  /// ([ActiveWorld.stadium]) replaces the generated one.
+  /// A custom world's name for the ground ([ActiveWorld.stadium]) replaces
+  /// the generated one: a city's first, and since 1.2.2 its second and third
+  /// too (a city with two grounds kept the game's name for the second, which
+  /// the editor never offered, so a world renaming every ground still showed
+  /// one generated name in a new career).
   static String _groundName(int hostId, String city, int nth) {
-    if (nth == 0) {
-      final renamed = ActiveWorld.current.stadium(hostId, city);
-      if (renamed != null) return renamed;
-    }
+    final renamed = ActiveWorld.current.stadium(hostId, city, nth: nth);
+    if (renamed != null) return renamed;
     return _gameGroundName(hostId, city, nth);
   }
 
-  /// The game's own name for the first ground in [city] of [hostId], whatever
-  /// world is on show: what a custom world's stadium name replaces (the
-  /// editor's Stadiums section shows it as the original).
-  static String gameGroundName(int hostId, String city) =>
-      _gameGroundName(hostId, city, 0);
+  /// The game's own name for the [nth] ground (0 = the first) in [city] of
+  /// [hostId], whatever world is on show: what a custom world's stadium name
+  /// replaces (the editor's Stadiums section shows it as the original).
+  static String gameGroundName(int hostId, String city, [int nth = 0]) =>
+      _gameGroundName(hostId, city, nth);
 
   static String _gameGroundName(int hostId, String city, int nth) =>
       GroundNames.legacy

@@ -185,17 +185,22 @@ MatchVenue venueForFixture({
         break;
       }
     }
+    // The edition the fixture is played in, by its year: a championship
+    // played twice a cycle has hosts for each (see
+    // `WorldCupHosts.hasSecondHosts`).
+    final year = fixture.date.year;
     List<int> contHosts(Confederation c) => WorldCupHosts.continentalHostsFor(
       confederation: c,
       cycle: cycle,
       seed: seed,
       nations: nations,
+      year: year,
     );
     hosts = conf == null
         ? const []
         : hostsMemo == null
         ? contHosts(conf)
-        : hostsMemo[('cont', conf, cycle)] ??= contHosts(conf);
+        : hostsMemo[('cont', conf, cycle, year)] ??= contHosts(conf);
   }
 
   final playingHost = hosts.contains(fixture.homeNationId)
@@ -233,6 +238,7 @@ HostGroundPlan? groundPlanForFixture({
         cycle: cycle,
         seed: seed,
         nations: nations,
+        year: fixture.date.year,
       );
     }
   }

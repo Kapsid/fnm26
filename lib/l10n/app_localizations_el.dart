@@ -16372,6 +16372,11 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String editorNamesOtherStadium(int number, String city) {
+    return 'Γήπεδο αρ. $number: $city';
+  }
+
+  @override
   String get editorNamesChanged => 'Αλλαγμένο';
 
   @override
@@ -16379,7 +16384,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get editorNamesStadiumsNote =>
-      'Μετονομάζονται μόνο τα εθνικά γήπεδα που βλέπεις εδώ: το κύριο γήπεδο κάθε πόλης.';
+      'Μετονομάζονται μόνο τα εθνικά γήπεδα που βλέπεις εδώ: κάθε γήπεδο κάθε πόλης, και το δεύτερο ή τρίτο της ίδιας πόλης.';
 
   @override
   String get editorTrophiesIntro =>

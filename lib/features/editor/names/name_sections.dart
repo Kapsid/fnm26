@@ -288,9 +288,11 @@ List<NameGroup> nameGroups(
               title: n.name,
               flagCode: n.code,
               entries: [
-                // Only a city's first ground can be renamed.
-                for (final city in {for (final g in grounds) g.$1})
-                  _stadium(l, n, city, fold),
+                // Every ground, a city's second and third too (keyed
+                // `city#2`, see `PackPaths.stadiumKey`): a world renaming
+                // every ground leaves none with the game's name.
+                for (final (city, nth) in _groundsByCity(grounds))
+                  _stadium(l, n, city, nth, fold),
               ],
             ),
       ];
@@ -361,17 +363,30 @@ List<NameGroup> nameGroups(
   }
 }
 
+/// Each of [grounds] (biggest first) as its city and its place among that
+/// city's grounds (0 = the first), in the list's order.
+List<(String, int)> _groundsByCity(List<(String, int)> grounds) {
+  final seen = <String, int>{};
+  return [
+    for (final g in grounds)
+      (g.$1, seen.update(g.$1, (n) => n + 1, ifAbsent: () => 0)),
+  ];
+}
+
 NameEntry _stadium(
   AppLocalizations l,
   Nation n,
   String city,
+  int nth,
   String Function(Iterable<String?>) fold,
 ) {
-  final name = VenueGenerator.gameGroundName(n.id, city);
+  final name = VenueGenerator.gameGroundName(n.id, city, nth);
   return NameEntry(
-    key: '${n.id}:$city',
+    key: PackPaths.stadiumKey(n.id, city, nth),
     original: name,
-    detail: l.editorNamesMainStadium(city),
+    detail: nth == 0
+        ? l.editorNamesMainStadium(city)
+        : l.editorNamesOtherStadium(nth + 1, city),
     nationId: n.id,
     fold: fold([name, city, n.name, n.englishName]),
   );

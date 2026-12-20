@@ -519,6 +519,12 @@ class CareerService {
           0,
           HostBidding.rulesKind(0, nationId),
         );
+        // North America's and Africa's championships played twice a cycle
+        // give their second edition hosts of its own (1.2.2): the first
+        // edition's hosts no longer stage both.
+        if (calendar2 && continentalBiennial) {
+          await comp.markDrawWatched(career.id, 0, HostBidding.edition2Kind(0));
+        }
         // The first cycle's hosts are the real ones (see `RealFirstHosts`),
         // never drawn.
         final world = await _ref
@@ -1441,11 +1447,14 @@ class CareerService {
     final cont = ContinentalCups.byConfederation[confederation];
     if (cont == null) return;
     int rankOf(Nation n) => rankById?[n.id] ?? n.ranking;
+    // This edition's hosts (the second's own, see
+    // `WorldCupHosts.hasSecondHosts`): they sit its qualifying out.
     final hosts = WorldCupHosts.continentalHostsFor(
       confederation: confederation,
       cycle: cycle,
       seed: rngSeed,
       nations: nations,
+      edition: edition,
     ).toSet();
     if (confederation == Confederation.africa) {
       final field = [

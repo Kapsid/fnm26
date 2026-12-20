@@ -10,6 +10,7 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
+import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
@@ -136,16 +137,29 @@ qualifyingDrawProvider = FutureProvider.autoDispose
         // The one shared definition of who is in the draw — see
         // [WorldCupHosts.continentalQualifiers]. Re-sorted by rank here because the
         // pot numbering below reads off this list's order.
+        final comp = ref.watch(competitionRepositoryProvider);
+        // Africa's second campaign of a cycle sits its own edition's hosts
+        // out (see `WorldCupHosts.hasSecondHosts`).
+        final qualEdition =
+            ContinentalBiennial.twoEditions(conf) &&
+                await comp.hasTournament(
+                  arg.careerId,
+                  CompetitionKind.continentalQualifying,
+                  confederation: conf,
+                  edition: 1,
+                )
+            ? 1
+            : 0;
         final field = {
           for (final n in WorldCupHosts.continentalQualifiers(
             confederation: conf,
             cycle: career.cyclePointer,
             seed: career.rngSeed,
             nations: allNations,
+            edition: qualEdition,
           ))
             n.id,
         };
-        final comp = ref.watch(competitionRepositoryProvider);
         final euro28 =
             conf == Confederation.europe &&
             await isCalendar2(comp, arg.careerId, career.cyclePointer) &&

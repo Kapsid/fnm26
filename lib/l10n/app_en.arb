@@ -24911,8 +24911,20 @@
   },
   "editorNamesMainStadium": "Main stadium in {city}",
   "@editorNamesMainStadium": {
-    "description": "A row in the editor Stadiums section: only the first ground of a city can be renamed.",
+    "description": "A row in the editor Stadiums section: the first ground of a city.",
     "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "editorNamesOtherStadium": "Stadium {number} in {city}",
+  "@editorNamesOtherStadium": {
+    "description": "A row in the editor Stadiums section: a city's second or third ground ({number} is 2 or 3).",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
       "city": {
         "type": "String"
       }
@@ -24926,7 +24938,7 @@
   "@editorNamesPick": {
     "description": "Tablet editor name section, before a row is picked."
   },
-  "editorNamesStadiumsNote": "Only the national grounds listed here can be renamed: the main stadium of each city.",
+  "editorNamesStadiumsNote": "Only the national grounds listed here can be renamed: every ground of each city, a city's second and third too.",
   "@editorNamesStadiumsNote": {
     "description": "Note at the top of the editor Stadiums section: which grounds a database can rename."
   },

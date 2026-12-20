@@ -16263,6 +16263,11 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String editorNamesOtherStadium(int number, String city) {
+    return 'ورزشگاه شماره $number در $city';
+  }
+
+  @override
   String get editorNamesChanged => 'تغییریافته';
 
   @override
@@ -16270,7 +16275,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get editorNamesStadiumsNote =>
-      'فقط ورزشگاه‌های ملی فهرست‌شده در اینجا قابل تغییر نام هستند: ورزشگاه اصلی هر شهر.';
+      'فقط ورزشگاه‌های ملی فهرست‌شده در اینجا قابل تغییر نام هستند: هر ورزشگاه هر شهر، دومی و سومی یک شهر هم.';
 
   @override
   String get editorTrophiesIntro =>

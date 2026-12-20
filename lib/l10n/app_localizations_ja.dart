@@ -15660,6 +15660,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String editorNamesOtherStadium(int number, String city) {
+    return '$cityの第$numberスタジアム';
+  }
+
+  @override
   String get editorNamesChanged => '変更済み';
 
   @override
@@ -15667,7 +15672,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get editorNamesStadiumsNote =>
-      '名前を変更できるのは、ここに表示される国内スタジアム（各都市のメインスタジアム）だけです。';
+      '名前を変更できるのは、ここに表示される国内スタジアムだけです（各都市のすべてのスタジアム、同じ都市の2つ目・3つ目も含む）。';
 
   @override
   String get editorTrophiesIntro =>

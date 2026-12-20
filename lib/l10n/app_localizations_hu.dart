@@ -16226,6 +16226,11 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String editorNamesOtherStadium(int number, String city) {
+    return '$number. stadion: $city';
+  }
+
+  @override
   String get editorNamesChanged => 'Módosítva';
 
   @override
@@ -16233,7 +16238,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get editorNamesStadiumsNote =>
-      'Csak az itt felsorolt nemzeti stadionok nevezhetők át: minden város fő stadionja.';
+      'Csak az itt felsorolt nemzeti stadionok nevezhetők át: minden város minden stadionja, egy város második és harmadik stadionja is.';
 
   @override
   String get editorTrophiesIntro =>

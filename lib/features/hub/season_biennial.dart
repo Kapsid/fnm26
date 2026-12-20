@@ -74,6 +74,8 @@ extension SeasonBiennial on SeasonService {
       edition: 1,
       rankById: rank.isEmpty ? null : rank,
     );
+    // The edition's hosts are news now (they sit its qualifying out).
+    await _announceLegacySecondHosts(career, africa, nations.values.toList());
     // The manager hears his group, as at any qualifying draw.
     final mine = (await _comp.tournamentGroupTables(
       careerId,
@@ -131,11 +133,14 @@ extension SeasonBiennial on SeasonService {
     final cycle = career.cyclePointer;
     final wcYear = SeasonService.finalsYear(cycle);
     final nations = await _nationsById(careerId);
+    // Each edition's own hosts (the second's, once the cycle chose them
+    // apart; see `WorldCupHosts.hasSecondHosts`).
     final hosts = WorldCupHosts.continentalHostsFor(
       confederation: conf,
       cycle: cycle,
       seed: career.rngSeed,
       nations: nations.values.toList(),
+      edition: edition,
     );
     const qual = CompetitionKind.continentalQualifying;
 
@@ -325,6 +330,10 @@ extension SeasonBiennial on SeasonService {
       edition: edition,
     );
 
+    if (isManagers && edition > 0) {
+      await _announceLegacySecondHosts(career, conf, nations.values.toList());
+    }
+
     // The second edition is a tournament of its own on the manager's hub:
     // its draw ceremony and opening ceremony come round again (the per-cycle
     // markers the first edition set are lifted).
@@ -356,5 +365,28 @@ extension SeasonBiennial on SeasonService {
         year: career.inGameDate.year,
       );
     }
+  }
+
+  /// A cycle whose second edition is played with the first edition's hosts
+  /// (decided by an older build, see `WorldCupHosts.hasSecondHosts`) names
+  /// them all the same once that edition is under way: its host selection
+  /// is marked shown, which files the "host" news for the edition (see
+  /// `messageProvider`) and puts them on the Hosting card. A cycle with a
+  /// race of its own shows its ceremony instead (`secondHostSelectionDue`).
+  Future<void> _announceLegacySecondHosts(
+    Career career,
+    Confederation conf,
+    List<Nation> nations,
+  ) async {
+    final cycle = career.cyclePointer;
+    if (nations
+                .where((n) => n.id == career.nationId)
+                .firstOrNull
+                ?.confederation !=
+            conf ||
+        WorldCupHosts.hasSecondHosts(cycle, nations)) {
+      return;
+    }
+    await _comp.markDrawWatched(career.id, cycle, continentalHost2DrawKind);
   }
 }

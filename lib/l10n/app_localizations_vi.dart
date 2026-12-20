@@ -16122,6 +16122,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String editorNamesOtherStadium(int number, String city) {
+    return 'Sân số $number ở $city';
+  }
+
+  @override
   String get editorNamesChanged => 'Đã đổi';
 
   @override
@@ -16129,7 +16134,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get editorNamesStadiumsNote =>
-      'Chỉ đổi tên được các sân quốc gia liệt kê ở đây: sân chính của mỗi thành phố.';
+      'Chỉ đổi tên được các sân quốc gia liệt kê ở đây: mọi sân của mỗi thành phố, kể cả sân thứ hai và thứ ba trong cùng thành phố.';
 
   @override
   String get editorTrophiesIntro =>

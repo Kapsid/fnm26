@@ -24724,11 +24724,17 @@ abstract class AppLocalizations {
   /// **'{first} first names, {sur} surnames'**
   String editorNamesListCounts(int first, int sur);
 
-  /// A row in the editor Stadiums section: only the first ground of a city can be renamed.
+  /// A row in the editor Stadiums section: the first ground of a city.
   ///
   /// In en, this message translates to:
   /// **'Main stadium in {city}'**
   String editorNamesMainStadium(String city);
+
+  /// A row in the editor Stadiums section: a city's second or third ground ({number} is 2 or 3).
+  ///
+  /// In en, this message translates to:
+  /// **'Stadium {number} in {city}'**
+  String editorNamesOtherStadium(int number, String city);
 
   /// Small mark on an editor row whose name differs from the game.
   ///
@@ -24745,7 +24751,7 @@ abstract class AppLocalizations {
   /// Note at the top of the editor Stadiums section: which grounds a database can rename.
   ///
   /// In en, this message translates to:
-  /// **'Only the national grounds listed here can be renamed: the main stadium of each city.'**
+  /// **'Only the national grounds listed here can be renamed: every ground of each city, a city\'s second and third too.'**
   String get editorNamesStadiumsNote;
 
   /// Line at the top of the editor Trophies section.

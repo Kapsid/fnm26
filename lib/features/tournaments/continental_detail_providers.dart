@@ -432,6 +432,18 @@ continentalDrawProvider = FutureProvider.autoDispose.family<ContinentalDrawData?
           cycle: career.cyclePointer,
           seed: career.rngSeed,
           nations: all,
+          // The edition whose finals are drawn: a championship played twice
+          // a cycle draws its second with that edition's own hosts.
+          edition:
+              ContinentalBiennial.twoEditions(key.confederation) &&
+                  await comp.hasTournament(
+                    key.careerId,
+                    CompetitionKind.continentalFinals,
+                    confederation: key.confederation,
+                    edition: 1,
+                  )
+              ? 1
+              : 0,
         )
       : const <int>[];
 
@@ -1017,12 +1029,20 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
   // Every host, primary first. The co-hosts used to be fetched only to be
   // counted for the berth maths and then thrown away, so a jointly-hosted
   // championship showed one country's grounds.
+  // The edition under way's own (see `WorldCupHosts.hasSecondHosts`).
   final allHosts = WorldCupHosts.continentalHostsFor(
     confederation: key.confederation,
     cycle: career.cyclePointer,
     seed: career.rngSeed,
     nations: nations.values.toList(),
+    edition: edition.edition,
   );
+  final secondHosts =
+      edition.edition == 1 &&
+      WorldCupHosts.hasSecondHosts(
+        career.cyclePointer,
+        nations.values.toList(),
+      );
   final hostCount = allHosts.length;
 
   // Only reveal the player's own groups/host once the relevant draw was watched.
@@ -1091,7 +1111,8 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
       await comp.hasWatchedDraw(
         key.careerId,
         career.cyclePointer,
-        continentalHostDrawKind,
+        // A second edition with hosts of its own: its own ceremony.
+        secondHosts ? continentalHost2DrawKind : continentalHostDrawKind,
       );
   // NOT gated on the finals groups existing. It used to be, which meant the
   // continental championship had no summary at all until its finals draw — the
@@ -1256,6 +1277,7 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
       cycle: career.cyclePointer,
       seed: career.rngSeed,
       nations: nations.values.toList(),
+      edition: edition.edition,
     ),
     hostEstates: await hostEstatesFor(ref, key.careerId, hostIds),
     qualDrawWatched: qualDrawWatched,

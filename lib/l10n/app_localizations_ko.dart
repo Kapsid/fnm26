@@ -15703,6 +15703,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String editorNamesOtherStadium(int number, String city) {
+    return '$city 제$number경기장';
+  }
+
+  @override
   String get editorNamesChanged => '변경됨';
 
   @override
@@ -15710,7 +15715,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get editorNamesStadiumsNote =>
-      '여기 나온 국가 경기장, 즉 도시별 메인 경기장만 이름을 바꿀 수 있습니다.';
+      '여기 나온 국가 경기장만 이름을 바꿀 수 있습니다. 도시별 모든 경기장이며, 같은 도시의 두 번째·세 번째 경기장도 포함됩니다.';
 
   @override
   String get editorTrophiesIntro =>

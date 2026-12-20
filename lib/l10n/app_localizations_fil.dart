@@ -16291,6 +16291,11 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
+  String editorNamesOtherStadium(int number, String city) {
+    return 'Stadium blg. $number sa $city';
+  }
+
+  @override
   String get editorNamesChanged => 'Binago';
 
   @override
@@ -16298,7 +16303,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get editorNamesStadiumsNote =>
-      'Ang mga pambansang stadium lang na nakalista rito ang puwedeng palitan ng pangalan: ang pangunahing stadium ng bawat lungsod.';
+      'Ang mga pambansang stadium lang na nakalista rito ang puwedeng palitan ng pangalan: bawat stadium ng bawat lungsod, pati ang ikalawa at ikatlo sa iisang lungsod.';
 
   @override
   String get editorTrophiesIntro =>

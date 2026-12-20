@@ -768,7 +768,8 @@ class HostBidStatusRow extends StatelessWidget {
         l,
         'World Championship',
       ),
-      HostBidComp.continental => continentalCupLabel(
+      HostBidComp.continental ||
+      HostBidComp.continental2 => continentalCupLabel(
         l,
         s.nation.confederation,
       ),

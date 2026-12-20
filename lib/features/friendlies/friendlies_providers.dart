@@ -396,6 +396,7 @@ Future<DateTime?> _hostedFinalsStart(
         cycle: career.cyclePointer,
         seed: career.rngSeed,
         nations: list,
+        year: contStart.year,
       ).contains(me)) {
     starts.add(DateTime(contStart.year, contStart.month));
   }

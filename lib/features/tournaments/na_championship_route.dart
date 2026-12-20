@@ -70,11 +70,13 @@ Future<NaChampionshipRoute> naChampionshipRoute(
         edition: 1,
       )).isEmpty;
   if (secondPending) {
+    // The second edition's own hosts (see `WorldCupHosts.hasSecondHosts`).
     final hosts = WorldCupHosts.continentalHostsFor(
       confederation: na,
       cycle: cycle,
       seed: rngSeed,
       nations: nations.values.toList(),
+      edition: 1,
     );
     final order = naFieldOrder(groups, (id) => nations[id]?.ranking ?? 999);
     final field = ContinentalBiennial.naSecondField(

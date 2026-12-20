@@ -13,6 +13,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/achievements/achievements.dart'
     show worldCupHonourName;
+import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/host_stadium_rules.dart';
@@ -34,7 +35,10 @@ import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/tournaments/finals_draw_providers.dart'
     show worldCupDrawKind;
 import 'package:fnm/features/tournaments/host_draw_providers.dart'
-    show continentalHostDrawKind, worldCupHostDrawKind;
+    show
+        continentalHost2DrawKind,
+        continentalHostDrawKind,
+        worldCupHostDrawKind;
 import 'package:fnm/l10n/app_localizations.dart';
 
 /// THE seam for a nation's stadiums in a career: every ground it could stage
@@ -380,6 +384,62 @@ Future<({bool worldCup, bool continental})> hostsShown(
       await comp.hasWatchedDraw(careerId, cycle, continentalFinalsDrawKind),
 );
 
+/// Whether [cycle]'s second-edition hosts (see
+/// `WorldCupHosts.hasSecondHosts`) have been shown to [careerId]'s manager:
+/// by their own ceremony ([continentalHost2DrawKind]) or by the cycle being
+/// over.
+Future<bool> secondHostsShown(
+  CompetitionRepository comp,
+  int careerId,
+  int cycle, {
+  required bool cycleOver,
+}) async =>
+    cycleOver ||
+    await comp.hasWatchedDraw(careerId, cycle, continentalHost2DrawKind);
+
+/// The year [comp]'s edition of [editionCycle] is filed under, for a nation
+/// of [confederation]: the World Championship's year; a continental
+/// championship's finals year, which for one played twice a cycle (North
+/// America's and Africa's, [biennial], see `ContinentalBiennial`) is each
+/// edition's own (North America's first in W-3, its second in W-1). The bid
+/// card used to name every continental bid W-2: "North America Cup 2056"
+/// for a cycle whose editions are 2055 and 2057.
+int hostBidYear(
+  HostBidComp comp,
+  Confederation confederation,
+  int editionCycle, {
+  required bool biennial,
+}) {
+  final wcYear = CareerService.worldCupYear(editionCycle);
+  return switch (comp) {
+    HostBidComp.worldChampionship => wcYear,
+    HostBidComp.continental => ContinentalBiennial.finalsYear(
+      confederation,
+      wcYear,
+      0,
+      biennial: biennial,
+    ),
+    HostBidComp.continental2 => ContinentalBiennial.finalsYear(
+      confederation,
+      wcYear,
+      1,
+      biennial: true,
+    ),
+  };
+}
+
+/// Whether [careerId]'s [editionCycle] plays North America's and Africa's
+/// championships twice: stamped, or a cycle still to open (every rollover
+/// stamps it, see `SeasonRollover`).
+Future<bool> biennialFor(
+  CompetitionRepository comp,
+  int careerId,
+  int editionCycle, {
+  required int currentCycle,
+}) async =>
+    editionCycle > currentCycle ||
+    await ContinentalBiennial.isOn(comp, careerId, editionCycle);
+
 /// Whether [nationId] turned [comp]'s [editionCycle] offer down (an old
 /// marker naming no nation counts for every nation).
 bool _declined(
@@ -677,8 +737,13 @@ hostBidStatusProvider = FutureProvider.autoDispose
         final short = HostingRequirements.shortfall(seats, req);
         final lodged = _lodged(kinds, c, edition, me.id);
         final settled = _settled(kinds, c, edition, me.id);
-        final other = HostBidComp.values.firstWhere((o) => o != c);
-        final otherLodged = !lodged && _lodged(kinds, other, edition, me.id);
+        // One bid a window, whichever tournament: no nation hosts two in a
+        // row (a championship's two editions of a cycle included).
+        final otherLodged =
+            !lodged &&
+            HostBidComp.values.any(
+              (o) => o != c && _lodged(kinds, o, edition, me.id),
+            );
         final check = barChecks[c];
         final below =
             check != null && !HostStadiumRules.meets(check.seats, check.bar);
@@ -751,43 +816,59 @@ hostBidStatusProvider = FutureProvider.autoDispose
       }
 
       if (ContinentalCups.byConfederation[me.confederation] != null) {
-        // Read as the rollover will decide it: under the current rules,
-        // with this nation as the manager's.
-        final standing = WorldCupHosts.continentalBidStanding(
-          confederation: me.confederation,
-          cycle: edition,
-          seed: career.rngSeed,
-          nations: nations,
-          nationId: me.id,
-          managerNationId: me.id,
+        // A championship played twice a cycle (North America's, Africa's):
+        // each edition is bid for on its own, named by its own year (the
+        // next cycle plays it twice: every rollover stamps it).
+        final editions = ContinentalBiennial.editionsOf(
+          me.confederation,
+          biennial: true,
         );
-        statuses.add(
-          await status(
-            c: HostBidComp.continental,
-            year: CareerService.continentalFinalsYear(edition),
-            standing: (eligible: standing.eligible, today: standing.today),
-            recent: standing.recentHostCycles.any(
-              (k) => shown(k, worldCup: false),
+        for (final e in editions) {
+          final c = e == 0 ? HostBidComp.continental : HostBidComp.continental2;
+          // Read as the rollover will decide it: under the current rules,
+          // with this nation as the manager's.
+          final standing = WorldCupHosts.continentalBidStanding(
+            confederation: me.confederation,
+            cycle: edition,
+            seed: career.rngSeed,
+            nations: nations,
+            nationId: me.id,
+            managerNationId: me.id,
+            edition: e,
+          );
+          statuses.add(
+            await status(
+              c: c,
+              year: hostBidYear(c, me.confederation, edition, biennial: true),
+              standing: (eligible: standing.eligible, today: standing.today),
+              recent: standing.recentHostCycles.any(
+                (k) => shown(k, worldCup: false),
+              ),
+              // The tournament before the first edition is this cycle's
+              // World Championship. The second's is the first edition of
+              // its own cycle, which the manager's nation hosts only through
+              // its own bid: always known to him.
+              backToBack: e == 0
+                  ? standing.previousSlotHost && shown(cycle, worldCup: true)
+                  : standing.previousSlotHost,
+              // Its rules read this cycle's continental and World
+              // Championship hosts.
+              pending: !contKnown || !wcKnown,
+              standingOf: (id) {
+                final st = WorldCupHosts.continentalBidStanding(
+                  confederation: me.confederation,
+                  cycle: edition,
+                  seed: career.rngSeed,
+                  nations: nations,
+                  nationId: id,
+                  managerNationId: me.id,
+                  edition: e,
+                );
+                return (eligible: st.eligible, today: st.today);
+              },
             ),
-            // The tournament before it is this cycle's World Championship.
-            backToBack:
-                standing.previousSlotHost && shown(cycle, worldCup: true),
-            // Its rules read this cycle's continental and World
-            // Championship hosts.
-            pending: !contKnown || !wcKnown,
-            standingOf: (id) {
-              final st = WorldCupHosts.continentalBidStanding(
-                confederation: me.confederation,
-                cycle: edition,
-                seed: career.rngSeed,
-                nations: nations,
-                nationId: id,
-                managerNationId: me.id,
-              );
-              return (eligible: st.eligible, today: st.today);
-            },
-          ),
-        );
+          );
+        }
       }
       final year = CareerService.worldCupYear(edition);
       final wc = WorldCupHosts.worldCupBidStanding(
@@ -997,34 +1078,58 @@ cycleHostingProvider = FutureProvider.autoDispose
       final byId = {for (final n in nations) n.id: n};
       final me = byId[career.nationId];
       if (me == null) return const [];
+      final cycleOver = await comp.worldChampion(careerId) != null;
       final known = await hostsShown(
         comp,
         careerId,
         cycle,
-        cycleOver: await comp.worldChampion(careerId) != null,
+        cycleOver: cycleOver,
       );
       List<Nation> named(List<int> ids) => [
         for (final id in ids) ?byId[id],
       ];
       final out = <CycleHosting>[];
       if (ContinentalCups.byConfederation[me.confederation] != null) {
-        out.add(
-          CycleHosting(
-            comp: HostBidComp.continental,
-            confederation: me.confederation,
-            year: CareerService.continentalFinalsYear(cycle),
-            hosts: known.continental
-                ? named(
-                    WorldCupHosts.continentalHostsFor(
-                      confederation: me.confederation,
-                      cycle: cycle,
-                      seed: career.rngSeed,
-                      nations: nations,
-                    ),
-                  )
-                : null,
-          ),
-        );
+        // A championship played twice this cycle: each edition its own row,
+        // the second's hosts once its own ceremony has named them.
+        final biennial = await ContinentalBiennial.isOn(comp, careerId, cycle);
+        for (final e in ContinentalBiennial.editionsOf(
+          me.confederation,
+          biennial: biennial,
+        )) {
+          final c = e == 0 ? HostBidComp.continental : HostBidComp.continental2;
+          final shown = e == 0
+              ? known.continental
+              : await secondHostsShown(
+                  comp,
+                  careerId,
+                  cycle,
+                  cycleOver: cycleOver,
+                );
+          out.add(
+            CycleHosting(
+              comp: c,
+              confederation: me.confederation,
+              year: hostBidYear(
+                c,
+                me.confederation,
+                cycle,
+                biennial: biennial,
+              ),
+              hosts: shown
+                  ? named(
+                      WorldCupHosts.continentalHostsFor(
+                        confederation: me.confederation,
+                        cycle: cycle,
+                        seed: career.rngSeed,
+                        nations: nations,
+                        edition: e,
+                      ),
+                    )
+                  : null,
+            ),
+          );
+        }
       }
       final year = CareerService.worldCupYear(cycle);
       out.add(
@@ -1087,7 +1192,8 @@ String hostBidCompLabel(AppLocalizations l, HostBidOffer offer) =>
         l,
         'World Championship',
       ),
-      HostBidComp.continental => continentalCupLabel(
+      HostBidComp.continental ||
+      HostBidComp.continental2 => continentalCupLabel(
         l,
         offer.nation.confederation,
       ),
@@ -1329,9 +1435,12 @@ class HostBidService {
             bidder?.confederation ?? Confederation.europe,
           ),
         );
-        final editionYear = p.comp == HostBidComp.worldChampionship
-            ? CareerService.worldCupYear(editionCycle)
-            : CareerService.continentalFinalsYear(editionCycle);
+        final editionYear = hostBidYear(
+          p.comp,
+          bidder?.confederation ?? Confederation.europe,
+          editionCycle,
+          biennial: true,
+        );
         await comp.addTextMessage(
           l: l,
           careerId: careerId,
@@ -1464,22 +1573,35 @@ class HostBidService {
     final career = await _ref.read(careerRepositoryProvider).byId(careerId);
     if (career == null) return;
     final List<int> hosts;
-    final int year;
+    // The edition's own year: a bid of an older save for a championship
+    // played twice a cycle was always for its first edition, and is named
+    // by that edition's year (North America's W-3, not W-2).
+    final year = hostBidYear(
+      bid.comp,
+      bidder.confederation,
+      bid.editionCycle,
+      biennial: await biennialFor(
+        comp,
+        careerId,
+        bid.editionCycle,
+        currentCycle: career.cyclePointer,
+      ),
+    );
     switch (bid.comp) {
       case HostBidComp.worldChampionship:
-        year = CareerService.worldCupYear(bid.editionCycle);
         hosts = WorldCupHosts.hostsFor(
           year: year,
           nations: nations,
           seed: career.rngSeed,
         );
       case HostBidComp.continental:
-        year = CareerService.continentalFinalsYear(bid.editionCycle);
+      case HostBidComp.continental2:
         hosts = WorldCupHosts.continentalHostsFor(
           confederation: bidder.confederation,
           cycle: bid.editionCycle,
           seed: career.rngSeed,
           nations: nations,
+          edition: bid.comp == HostBidComp.continental2 ? 1 : 0,
         );
     }
     final won = hosts.contains(bid.nationId);

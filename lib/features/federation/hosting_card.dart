@@ -153,7 +153,8 @@ class _HostsRow extends StatelessWidget {
         l,
         'World Championship',
       ),
-      HostBidComp.continental => continentalCupLabel(l, h.confederation),
+      HostBidComp.continental ||
+      HostBidComp.continental2 => continentalCupLabel(l, h.confederation),
     };
     final hosts = h.hosts;
     return Padding(

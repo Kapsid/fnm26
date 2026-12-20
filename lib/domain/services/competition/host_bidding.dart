@@ -15,8 +15,15 @@ enum HostBidComp {
   /// The World Championship.
   worldChampionship('wc'),
 
-  /// The manager's own continental championship.
-  continental('cont');
+  /// The manager's own continental championship: its first edition of a
+  /// cycle (the only one, outside North America and Africa).
+  continental('cont'),
+
+  /// The second edition of the manager's own continental championship, for
+  /// a championship played twice a cycle (North America's and Africa's, see
+  /// `ContinentalBiennial`): its hosts are chosen in a race of their own
+  /// (`HostBidding.edition2Kind`), so it is bid for on its own.
+  continental2('cont2');
 
   const HostBidComp(this.code);
 
@@ -383,6 +390,31 @@ abstract final class HostBidding {
   /// it names, its order plus one as the value. A nation belongs to one
   /// confederation, so the key needs none.
   static String forcedContKey(int cycle) => 'cof:$cycle';
+
+  /// Prefix of the second-edition host markers. It starts with none of the
+  /// other prefixes, so no other read sees one.
+  static const String edition2Prefix = 'hostEd2:';
+
+  /// Stamped (row cycle = [cycle]) when [cycle]'s hosts are decided under the
+  /// current rules (at a new save's creation and at every rollover after,
+  /// 1.2.2): the second edition of a championship played twice that cycle
+  /// (North America's and Africa's, see `ContinentalBiennial`) is then given
+  /// hosts of its own in a race of its own, never the first edition's again
+  /// unless nobody else can stage it (see `WorldCupHosts`). A cycle without
+  /// it, every cycle an older build decided, plays both editions with the
+  /// one set of hosts, as it was decided.
+  static String edition2Kind(int cycle) => '$edition2Prefix$cycle';
+
+  /// The cycle a second-edition marker names, or null for any other kind.
+  static int? decodeEdition2(String kind) {
+    if (!kind.startsWith(edition2Prefix)) return null;
+    return int.tryParse(kind.substring(edition2Prefix.length));
+  }
+
+  /// `Nation.hostBids` key carrying an [edition2Kind] marker (on one nation
+  /// of the world: the host draw only asks whether any carries it). Not a
+  /// bid key (`cont2:`), a partner key nor a rules key.
+  static String edition2Key(int cycle) => 'e2:$cycle';
 
   /// Whether [kinds] (a career's marker kinds) hold a bid or a pledge lodged
   /// by an older build for an edition of [editionCycle]: such an edition is

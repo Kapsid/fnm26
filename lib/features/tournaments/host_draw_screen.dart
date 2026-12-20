@@ -26,6 +26,7 @@ class HostDrawScreen extends ConsumerStatefulWidget {
     required this.careerId,
     required this.worldCup,
     this.saCup = false,
+    this.edition = 0,
     super.key,
   });
 
@@ -37,6 +38,11 @@ class HostDrawScreen extends ConsumerStatefulWidget {
   /// The South America Cup's host selection rather than the manager's own
   /// continental championship's (see [southAmericaCupHostDrawKind]).
   final bool saCup;
+
+  /// The edition of the manager's continental championship whose hosts are
+  /// chosen: 1 for the second of a championship played twice a cycle (see
+  /// [continentalHost2DrawKind]).
+  final int edition;
 
   @override
   ConsumerState<HostDrawScreen> createState() => _HostDrawScreenState();
@@ -212,6 +218,7 @@ class _HostDrawScreenState extends ConsumerState<HostDrawScreen> {
         careerId: widget.careerId,
         worldCup: widget.worldCup,
         saCup: widget.saCup,
+        edition: widget.edition,
       )),
     );
 

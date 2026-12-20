@@ -136,6 +136,9 @@ trainingCampPlanProvider = FutureProvider.autoDispose.family<TrainingCampPlan?, 
             cycle: career.cyclePointer,
             seed: career.rngSeed,
             nations: nations,
+            // The edition the camp is for, by its year: each has its own
+            // hosts where the championship is played twice a cycle.
+            year: mine.first.date.year,
           );
     if (hosts.isEmpty) continue;
     // The camp is set up in a country the tournament is played in — ANY of

@@ -291,6 +291,7 @@ scheduleFinalsProvider = FutureProvider.autoDispose
                     cycle: cycle,
                     seed: career.rngSeed,
                     nations: nations,
+                    edition: current.edition,
                   )
                 : const <int>[];
             out.add((

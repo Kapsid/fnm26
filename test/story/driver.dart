@@ -638,6 +638,8 @@ class StoryDriver {
             ? worldCupHostDrawKind
             : uri.queryParameters['saCup'] == 'true'
             ? southAmericaCupHostDrawKind
+            : uri.queryParameters['edition'] == '1'
+            ? continentalHost2DrawKind
             : continentalHostDrawKind,
       Routes.intercontinentalPlayoff => worldCupPlayoffKind,
       Routes.nationsCupDraw => nationsCupDrawKind,

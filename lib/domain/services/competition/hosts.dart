@@ -6,6 +6,7 @@ import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/core/util/text_variety.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/host_stadium_rules.dart';
 import 'package:fnm/domain/services/competition/venues.dart';
@@ -113,6 +114,10 @@ class _Bars {
 class _Chain {
   final List<Map<Confederation, _Draw>> cont = [];
   final List<_Draw> wc = [];
+
+  /// The second editions' races (see [WorldCupHosts.hasSecondHosts]): North
+  /// America's and Africa's, cycle by cycle; empty for a cycle without them.
+  final List<Map<Confederation, _Draw>> cont2 = [];
 }
 
 /// Decides World Cup hosts. Any nation may bid EXCEPT the previous edition's
@@ -177,6 +182,43 @@ abstract final class WorldCupHosts {
   static bool isV3(int cycle, List<Nation> nations) {
     final key = HostBidding.rules3Key(cycle);
     return nations.any((n) => n.hostBids.containsKey(key));
+  }
+
+  /// Whether [cycle]'s second editions (North America's and Africa's
+  /// championships, played twice a cycle; see `ContinentalBiennial`) have
+  /// hosts of their own (some nation carries `HostBidding.edition2Key`),
+  /// chosen in a race run after the World Championship's: none of the first
+  /// edition's hosts unless nobody else can stage it, none of the World
+  /// Championship's that follows, none of the last editions', and the
+  /// manager's nation only through its own bid (`HostBidComp.continental2`).
+  /// A cycle without it, every cycle an older build decided, plays both
+  /// editions with the first edition's hosts: the tester's "the second was
+  /// never elected, and the draw named the same host again".
+  static bool hasSecondHosts(int cycle, List<Nation> nations) {
+    final key = HostBidding.edition2Key(cycle);
+    return nations.any((n) => n.hostBids.containsKey(key));
+  }
+
+  /// The edition of [confederation]'s championship of [cycle] a caller
+  /// means: the one whose finals are filed under [year] when given (a
+  /// fixture's, an honour's), else [edition]. Only North America and Africa
+  /// have a second (see `ContinentalBiennial`); a year that is no second
+  /// edition's reads as the first.
+  static int editionOf(
+    Confederation confederation,
+    int cycle, {
+    int edition = 0,
+    int? year,
+  }) {
+    if (!ContinentalBiennial.twoEditions(confederation)) return 0;
+    if (year == null) return edition;
+    return ContinentalBiennial.editionOfYear(
+          confederation,
+          _firstWcYear + 4 * cycle,
+          year,
+          biennial: true,
+        ) ??
+        0;
   }
 
   /// The hosts a designed scenario hands [cycle]'s World Championship (see
@@ -316,6 +358,7 @@ abstract final class WorldCupHosts {
             hosts: _legacyHostsFor(year: year, nations: nations, seed: seed),
           ),
         );
+        chain.cont2.add(const {});
         continue;
       }
 
@@ -341,6 +384,17 @@ abstract final class WorldCupHosts {
             ...?chain.cont[c - k][conf]?.hosts,
         };
         final last = <int>{if (c > 0) ...?chain.cont[c - 1][conf]?.hosts};
+        // A championship played twice a cycle with hosts of its own for the
+        // second edition: the last cycle's second hosts are the edition
+        // right before this one, and the one before that recent too. Empty
+        // for every cycle without them, so nothing below moves there.
+        final lastSecond = <int>{
+          if (c > 0) ...?chain.cont2[c - 1][conf]?.hosts,
+        };
+        final recentSecond = <int>{
+          ...lastSecond,
+          if (c > 1) ...?chain.cont2[c - 2][conf]?.hosts,
+        };
         final broke = <int>{
           if (v2)
             for (var k = 1; k <= 2 && c - k >= 0; k++)
@@ -349,8 +403,8 @@ abstract final class WorldCupHosts {
         // A small confederation can run out of candidates: the older
         // editions are let go first, then everything but the manager rule.
         final tiers = [
-          {...perType, ...cross, ...mine, ...broke},
-          {...last, ...cross, ...mine, ...broke},
+          {...perType, ...recentSecond, ...cross, ...mine, ...broke},
+          {...last, ...lastSecond, ...cross, ...mine, ...broke},
           mine,
           <int>{},
         ];
@@ -541,8 +595,181 @@ abstract final class WorldCupHosts {
           broken: wcSettled?.broken ?? const {},
         ),
       );
+
+      // The second editions (see [hasSecondHosts]), once the World
+      // Championship that follows them is decided.
+      chain.cont2.add(
+        hasSecondHosts(c, nations)
+            ? {
+                for (final conf in confs)
+                  if (ContinentalBiennial.twoEditions(conf))
+                    conf: _secondDraw(
+                      chain: chain,
+                      cycle: c,
+                      confederation: conf,
+                      nations: nations,
+                      seed: seed,
+                      manager: m,
+                      v2: v2,
+                    ),
+              }
+            : const {},
+      );
     }
     return chain;
+  }
+
+  /// The nations barred from [confederation]'s second edition of [cycle],
+  /// tier by tier: the first tier the race is run on, then each let go in
+  /// turn when nobody is left to stand. The first edition's hosts (the same
+  /// championship, right before) are barred until only they could stage it;
+  /// the World Championship's that follows, the last cycle's second hosts
+  /// and the editions before that are let go first. [mine] is the manager's
+  /// nation unless it bid for this very edition.
+  static List<Set<int>> _secondTiers(
+    _Chain chain,
+    int cycle,
+    Confederation confederation, {
+    required Set<int> mine,
+    required bool v2,
+  }) {
+    final first = <int>{...?chain.cont[cycle][confederation]?.hosts};
+    final next = <int>{...chain.wc[cycle].hosts};
+    final lastSecond = <int>{
+      if (cycle > 0) ...?chain.cont2[cycle - 1][confederation]?.hosts,
+    };
+    final recent = <int>{
+      for (var k = 1; k <= 2 && cycle - k >= 0; k++) ...[
+        ...?chain.cont[cycle - k][confederation]?.hosts,
+        ...?chain.cont2[cycle - k][confederation]?.hosts,
+      ],
+    };
+    final broke = <int>{
+      if (v2) ...[
+        ...?chain.cont[cycle][confederation]?.broken,
+        if (cycle > 0) ...?chain.cont2[cycle - 1][confederation]?.broken,
+      ],
+    };
+    return [
+      {...first, ...lastSecond, ...recent, ...next, ...mine, ...broke},
+      {...first, ...lastSecond, ...next, ...mine, ...broke},
+      {...first, ...mine},
+      first,
+      <int>{},
+    ];
+  }
+
+  /// The seed stream of [confederation]'s second-edition race in [cycle]:
+  /// its own, so the first edition's draw never moves for it.
+  static int _secondSeed(Confederation confederation, int cycle, int seed) =>
+      _contSeed(confederation, cycle, seed) ^ 0xED2ED2;
+
+  /// [confederation]'s second-edition race of [cycle] (see
+  /// [hasSecondHosts]), run on the first of [_secondTiers] that leaves a
+  /// candidature, under the stadium bars when the cycle is ([v2]).
+  static _Draw _secondDraw({
+    required _Chain chain,
+    required int cycle,
+    required Confederation confederation,
+    required List<Nation> nations,
+    required int seed,
+    required int manager,
+    required bool v2,
+  }) {
+    final lodged = _lodged(nations, HostBidComp.continental2, cycle);
+    final mine = <int>{if (lodged?.nationId != manager) manager};
+    final tiers = _secondTiers(
+      chain,
+      cycle,
+      confederation,
+      mine: mine,
+      v2: v2,
+    );
+    var bids = const <HostBid>[];
+    var exclude = <int>{};
+    _Bars? bars;
+    for (final withBars in v2 ? const [true, false] : const [false]) {
+      for (final t in tiers) {
+        exclude = t;
+        bars = withBars
+            ? _Bars(HostBidComp.continental2, cycle, nations)
+            : null;
+        bids = _hostBids(
+          confederation: confederation,
+          nations: nations,
+          seed: _secondSeed(confederation, cycle, seed),
+          exclude: t,
+          bars: bars,
+        );
+        if (bids.isNotEmpty) break;
+      }
+      if (bids.isNotEmpty) break;
+    }
+    if (bids.isEmpty) {
+      // A confederation with no member at all: the first edition's hosts.
+      return _Draw(
+        bids: const [],
+        hosts: chain.cont[cycle][confederation]?.hosts ?? const [],
+      );
+    }
+    final eligible =
+        lodged != null &&
+        _contEligible(lodged.nationId, nations, confederation, exclude);
+    final jointOk =
+        eligible &&
+        _partnerEligible(
+          lodged,
+          nations,
+          (id) => _contEligible(id, nations, confederation, exclude),
+        );
+    final hosts = _decide(
+      bids,
+      _secondSeed(confederation, cycle, seed),
+      lodged,
+      eligible: eligible,
+      partnerEligible: jointOk,
+    );
+    final settled = bars == null
+        ? null
+        : _settle(
+            hosts,
+            bars,
+            HostStadiumRules.of(
+              HostBidComp.continental2,
+              confederation,
+              lighter: bars.lighter,
+            ),
+            seed,
+          );
+    return _Draw(
+      bids: _withLodged(
+        bids,
+        lodged,
+        eligible: eligible,
+        partnerEligible: jointOk,
+      ),
+      hosts: hosts,
+      plan: settled?.plan,
+      broken: settled?.broken ?? const {},
+    );
+  }
+
+  /// The chain draw of [confederation]'s second edition of [cycle], or null
+  /// when that edition has no race of its own (it is played with the first
+  /// edition's hosts, see [hasSecondHosts]).
+  static _Draw? _secondDrawOf(
+    Confederation confederation,
+    int cycle,
+    List<Nation> nations,
+    int seed,
+  ) {
+    if (cycle < 0 ||
+        !ContinentalBiennial.twoEditions(confederation) ||
+        !hasSecondHosts(cycle, nations) ||
+        _managerFor(_managers(nations), cycle) == null) {
+      return null;
+    }
+    return _chainTo(cycle, nations, seed).cont2[cycle][confederation];
   }
 
   /// The chance an AI host breaks its promise of new grounds.
@@ -641,13 +868,23 @@ abstract final class WorldCupHosts {
     required int seed,
   }) => _wcDraw(year, nations, seed)?.plan;
 
-  /// [worldCupGroundPlan] for [confederation]'s championship in [cycle].
+  /// [worldCupGroundPlan] for [confederation]'s championship in [cycle]: its
+  /// [edition] (or the one filed under [year], see [editionOf]).
   static HostGroundPlan? continentalGroundPlan({
     required Confederation confederation,
     required int cycle,
     required int seed,
     required List<Nation> nations,
-  }) => _contDraw(confederation, cycle, nations, seed)?.plan;
+    int edition = 0,
+    int? year,
+  }) {
+    if (editionOf(confederation, cycle, edition: edition, year: year) == 1) {
+      if (_secondDrawOf(confederation, cycle, nations, seed) case final d?) {
+        return d.plan;
+      }
+    }
+    return _contDraw(confederation, cycle, nations, seed)?.plan;
+  }
 
   /// Every host of the World Cup in [year] — the winning bid, which is usually
   /// one nation but is sometimes a joint candidature of two or three. Hosts all
@@ -664,35 +901,60 @@ abstract final class WorldCupHosts {
   /// recent hosts (the last three editions) so a country can't host again so
   /// soon (and, under the current rules, the last World Championship's hosts
   /// and the manager's nation unless it bid).
+  ///
+  /// [edition] (or [year], see [editionOf]) names a championship's second
+  /// edition of the cycle: its own race when it has one ([hasSecondHosts]),
+  /// else the first edition's.
   static List<HostBid> continentalBids({
     required Confederation confederation,
     required int cycle,
     required int seed,
     required List<Nation> nations,
-  }) =>
-      _contDraw(confederation, cycle, nations, seed)?.bids ??
-      _legacyContinentalBids(
-        confederation: confederation,
-        cycle: cycle,
-        seed: seed,
-        nations: nations,
-      );
+    int edition = 0,
+    int? year,
+  }) {
+    if (editionOf(confederation, cycle, edition: edition, year: year) == 1) {
+      if (_secondDrawOf(confederation, cycle, nations, seed) case final d?) {
+        return d.bids;
+      }
+    }
+    return _contDraw(confederation, cycle, nations, seed)?.bids ??
+        _legacyContinentalBids(
+          confederation: confederation,
+          cycle: cycle,
+          seed: seed,
+          nations: nations,
+        );
+  }
 
   /// Every host of a continental championship — the winning bid, occasionally a
   /// joint one (as at Euro 2000/2008/2012).
+  ///
+  /// [edition] (or [year], see [editionOf]) names a championship's second
+  /// edition of the cycle (North America's and Africa's): its own hosts when
+  /// the cycle chose them ([hasSecondHosts]), else the first edition's, as
+  /// an older save decided it.
   static List<int> continentalHostsFor({
     required Confederation confederation,
     required int cycle,
     required int seed,
     required List<Nation> nations,
-  }) =>
-      _contDraw(confederation, cycle, nations, seed)?.hosts ??
-      _legacyContinentalHostsFor(
-        confederation: confederation,
-        cycle: cycle,
-        seed: seed,
-        nations: nations,
-      );
+    int edition = 0,
+    int? year,
+  }) {
+    if (editionOf(confederation, cycle, edition: edition, year: year) == 1) {
+      if (_secondDrawOf(confederation, cycle, nations, seed) case final d?) {
+        return d.hosts;
+      }
+    }
+    return _contDraw(confederation, cycle, nations, seed)?.hosts ??
+        _legacyContinentalHostsFor(
+          confederation: confederation,
+          cycle: cycle,
+          seed: seed,
+          nations: nations,
+        );
+  }
 
   /// Where [nationId] stands in the World Cup host race of [year] before any
   /// bid: whether it may stand at all and its chance in the ordinary draw (0
@@ -784,6 +1046,10 @@ abstract final class WorldCupHosts {
   /// hosts, and under the current rules not a host of the World
   /// Championship just before) and its chance in the ordinary draw (0 when
   /// not on the ballot). [managerNationId] as in [worldCupBidStanding].
+  ///
+  /// [edition] 1 reads a championship's second edition of the cycle (see
+  /// [hasSecondHosts]; North America's and Africa's), assuming the race of
+  /// its own every cycle this build decides has.
   static ContBidStanding continentalBidStanding({
     required Confederation confederation,
     required int cycle,
@@ -791,10 +1057,20 @@ abstract final class WorldCupHosts {
     required List<Nation> nations,
     required int nationId,
     int? managerNationId,
+    int edition = 0,
   }) {
     final world = managerNationId != null && cycle >= 0
         ? _assuming(nations, cycle, managerNationId)
         : nations;
+    if (edition == 1 && ContinentalBiennial.twoEditions(confederation)) {
+      return _secondBidStanding(
+        confederation: confederation,
+        cycle: cycle,
+        seed: seed,
+        nations: world,
+        nationId: nationId,
+      );
+    }
     if (cycle < 0 || _managerFor(_managers(world), cycle) == null) {
       return _legacyContinentalBidStanding(
         confederation: confederation,
@@ -805,9 +1081,16 @@ abstract final class WorldCupHosts {
       );
     }
     final chain = _chainTo(cycle, world, seed);
+    // A second edition with hosts of its own counts as an edition of the
+    // championship: the last two cycles' (see [_buildChain]).
+    bool hostedSecond(int k) =>
+        k >= cycle - 2 &&
+        (chain.cont2[k][confederation]?.hosts.contains(nationId) ?? false);
     final recentCycles = [
       for (var k = cycle - 1; k >= 0 && k >= cycle - 3; k--)
-        if (chain.cont[k][confederation]?.hosts.contains(nationId) ?? false) k,
+        if ((chain.cont[k][confederation]?.hosts.contains(nationId) ?? false) ||
+            hostedSecond(k))
+          k,
     ];
     final cross = <int>{if (cycle > 0) ...chain.wc[cycle - 1].hosts};
     final previousSlot = cross.contains(nationId);
@@ -826,6 +1109,8 @@ abstract final class WorldCupHosts {
     final perType = <int>{
       for (var k = 1; k <= 3 && cycle - k >= 0; k++)
         ...?chain.cont[cycle - k][confederation]?.hosts,
+      for (var k = 1; k <= 2 && cycle - k >= 0; k++)
+        ...?chain.cont2[cycle - k][confederation]?.hosts,
     };
     final v2 = isV2(cycle, world);
     final bids = _continentalBids(
@@ -841,6 +1126,88 @@ abstract final class WorldCupHosts {
             ...?chain.cont[cycle - k][confederation]?.broken,
       },
       bars: v2 ? _Bars(HostBidComp.continental, cycle, world) : null,
+    );
+    return (
+      eligible: true,
+      today: _shareOf(bids, nationId),
+      recentHost: false,
+      recentHostCycles: const <int>[],
+      previousSlotHost: false,
+    );
+  }
+
+  /// [continentalBidStanding] for the second edition of [confederation]'s
+  /// championship in [cycle], read off its own race (see [hasSecondHosts]),
+  /// which a cycle the rollover has not yet decided is assumed to run.
+  /// `previousSlotHost` says the nation hosts the first edition (the same
+  /// championship, right before) or the World Championship right after.
+  static ContBidStanding _secondBidStanding({
+    required Confederation confederation,
+    required int cycle,
+    required int seed,
+    required List<Nation> nations,
+    required int nationId,
+  }) {
+    const none = (
+      eligible: false,
+      today: 0.0,
+      recentHost: false,
+      recentHostCycles: <int>[],
+      previousSlotHost: false,
+    );
+    if (cycle < 0 || _managerFor(_managers(nations), cycle) == null) {
+      return none;
+    }
+    final world = hasSecondHosts(cycle, nations) || nations.isEmpty
+        ? nations
+        : [
+            nations.first.copyWith(
+              hostBids: {
+                ...nations.first.hostBids,
+                HostBidding.edition2Key(cycle): 1,
+              },
+            ),
+            ...nations.skip(1),
+          ];
+    final chain = _chainTo(cycle, world, seed);
+    final member = world.any(
+      (n) => n.id == nationId && n.confederation == confederation,
+    );
+    final recentCycles = [
+      for (var k = cycle - 1; k >= 0 && k >= cycle - 2; k--)
+        if ((chain.cont[k][confederation]?.hosts.contains(nationId) ?? false) ||
+            (chain.cont2[k][confederation]?.hosts.contains(nationId) ?? false))
+          k,
+    ];
+    final around = <int>{
+      ...?chain.cont[cycle][confederation]?.hosts,
+      ...chain.wc[cycle].hosts,
+    };
+    final previousSlot = around.contains(nationId);
+    final v2 = isV2(cycle, world);
+    final exclude = _secondTiers(
+      chain,
+      cycle,
+      confederation,
+      mine: const {},
+      v2: v2,
+    ).first;
+    if (!member || recentCycles.isNotEmpty || previousSlot) {
+      return (
+        eligible: false,
+        today: 0,
+        recentHost: recentCycles.isNotEmpty,
+        recentHostCycles: recentCycles,
+        previousSlotHost: previousSlot,
+      );
+    }
+    if (exclude.contains(nationId)) return none;
+    final bids = _hostBids(
+      confederation: confederation,
+      nations: world,
+      seed: _secondSeed(confederation, cycle, seed),
+      exclude: exclude,
+      bars: v2 ? _Bars(HostBidComp.continental2, cycle, world) : null,
     );
     return (
       eligible: true,
@@ -1718,12 +2085,16 @@ abstract final class WorldCupHosts {
     required int cycle,
     required int seed,
     required List<Nation> nations,
+    int edition = 0,
+    int? year,
   }) {
     final hosts = continentalHostsFor(
       confederation: confederation,
       cycle: cycle,
       seed: seed,
       nations: nations,
+      edition: edition,
+      year: year,
     );
     return hosts.isEmpty ? 0 : hosts.first;
   }
@@ -1744,12 +2115,14 @@ abstract final class WorldCupHosts {
     required int cycle,
     required int seed,
     required List<Nation> nations,
+    int edition = 0,
   }) {
     final hosts = continentalHostsFor(
       confederation: confederation,
       cycle: cycle,
       seed: seed,
       nations: nations,
+      edition: edition,
     ).toSet();
     return [
       for (final n in nations)

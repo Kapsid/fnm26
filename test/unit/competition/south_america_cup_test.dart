@@ -448,7 +448,12 @@ void main() {
 
       // The ceremony: the South America Cup's host, as the cup decides it.
       final sub = c.listen(
-        hostDrawProvider((careerId: id, worldCup: false, saCup: true)).future,
+        hostDrawProvider((
+          careerId: id,
+          worldCup: false,
+          saCup: true,
+          edition: 0,
+        )).future,
         (_, _) {},
       );
       final data = (await sub.read())!;

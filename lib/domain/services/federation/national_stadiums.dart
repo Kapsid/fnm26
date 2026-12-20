@@ -766,9 +766,11 @@ abstract final class NationalStadiums {
       final n = seen.update(v.city, (n) => n + 1, ifAbsent: () => 1);
       return shaped(
         city: v.city,
-        // A custom world names a city's first ground its own way.
+        // A custom world names a city's grounds its own way: the first,
+        // and a second or third in the same city (see
+        // `PackPaths.stadiumKey`).
         name:
-            (n == 1 ? ActiveWorld.current.stadium(nationId, v.city) : null) ??
+            ActiveWorld.current.stadium(nationId, v.city, nth: n - 1) ??
             v.stadium,
         base: v.capacity,
         built: false,

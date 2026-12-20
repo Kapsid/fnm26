@@ -210,6 +210,21 @@ class MessageService {
     final contHostName = contHosts.isEmpty
         ? l.msgAHostNation
         : contHosts.map(nameOf).join(' & ');
+    // The second edition of a championship played twice a cycle: its own
+    // hosts (see `WorldCupHosts.hasSecondHosts`), named once they are shown.
+    final contSecond = await contEdition(edition: 1);
+    final contHosts2 = conf == null
+        ? const <int>[]
+        : WorldCupHosts.continentalHostsFor(
+            confederation: conf,
+            cycle: cycle,
+            seed: career.rngSeed,
+            nations: nationList,
+            edition: 1,
+          );
+    final contHostName2 = contHosts2.isEmpty
+        ? l.msgAHostNation
+        : contHosts2.map(nameOf).join(' & ');
 
     // Asia's first round is set by the ranking with the calendar, with no
     // ceremony: its tie is news from the day it is on the schedule. Filed by
@@ -374,6 +389,12 @@ class MessageService {
         MsgText(MsgKey.msgContHostTitle, [contFirst, contHostName]),
         MsgText(MsgKey.msgContHostBody, [contHostName, contFirst]),
         cycleStartYear,
+      ),
+      (
+        continentalHost2DrawKind,
+        MsgText(MsgKey.msgContHostTitle, [contSecond, contHostName2]),
+        MsgText(MsgKey.msgContHostBody, [contHostName2, contSecond]),
+        wcYear - 3,
       ),
       (
         continentalQualDrawKind,

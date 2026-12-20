@@ -16350,6 +16350,11 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String editorNamesOtherStadium(int number, String city) {
+    return 'Stadion nro $number, $city';
+  }
+
+  @override
   String get editorNamesChanged => 'Muutettu';
 
   @override
@@ -16357,7 +16362,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get editorNamesStadiumsNote =>
-      'Vain tässä luetellut kansallisstadionit voi nimetä uudelleen: kunkin kaupungin päästadion.';
+      'Vain tässä luetellut kansallisstadionit voi nimetä uudelleen: jokaisen kaupungin jokainen stadion, myös saman kaupungin toinen ja kolmas.';
 
   @override
   String get editorTrophiesIntro =>

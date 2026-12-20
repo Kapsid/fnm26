@@ -8,7 +8,9 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/competition/draw_news.dart';
+import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/features/hub/hub_event.dart';
+import 'package:fnm/features/tournaments/host_draw_providers.dart';
 
 import 'driver.dart';
 
@@ -57,6 +59,52 @@ void main() {
     // A host sits qualifying out; this seed's Nigeria plays it.
     expect(inIt, isTrue);
 
+    // The second edition's own host selection comes first (1.2.2): testers
+    // saw the first edition's host named again by the draw, never elected.
+    // Its hosts are not the first edition's, and sit its qualifying out.
+    final nations = await c.read(nationRepositoryProvider).forCareer(id);
+    final seed = (await c.read(careerRepositoryProvider).byId(id))!.rngSeed;
+    final first = WorldCupHosts.continentalHostsFor(
+      confederation: Confederation.africa,
+      cycle: 0,
+      seed: seed,
+      nations: nations,
+    );
+    final second = WorldCupHosts.continentalHostsFor(
+      confederation: Confederation.africa,
+      cycle: 0,
+      seed: seed,
+      nations: nations,
+      edition: 1,
+    );
+    expect(second, isNotEmpty);
+    expect(second.toSet().intersection(first.toSet()), isEmpty);
+    for (final h in second) {
+      expect(
+        tables.any((t) => t.standings.any((s) => s.nationId == h)),
+        isFalse,
+      );
+    }
+    final host = await d.nextEvent();
+    expect(host.kind, HubEventKind.draw);
+    expect(Uri.parse(host.route!).path, Routes.hostDraw);
+    expect(Uri.parse(host.route!).queryParameters['edition'], '1');
+    final sub = c.listen(
+      hostDrawProvider((
+        careerId: id,
+        worldCup: false,
+        saCup: false,
+        edition: 1,
+      )).future,
+      (_, _) {},
+    );
+    final data = (await sub.read())!;
+    sub.close();
+    expect(data.hostIds, second);
+    expect(data.year, 2030);
+    expect(data.watchedKind, continentalHost2DrawKind);
+    await d.step(); // watches the host selection
+    expect(await comp.hasWatchedDraw(id, 0, continentalHost2DrawKind), isTrue);
     // The ceremony is the hub's next stop, and its mark is lifted.
     expect(await comp.hasWatchedDraw(id, 0, continentalQualDrawKind), isFalse);
     final e = await d.nextEvent();

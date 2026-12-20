@@ -14,12 +14,14 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
+import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/campaign/campaigns.dart';
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
+import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
@@ -822,6 +824,27 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
   //     A non-qualifier following their continent's draw is the point, not an
   //     edge case.
   final playerConf = hub.nations[hub.career.nationId]?.confederation;
+  // 2a-2. The host selection of the second edition of a championship
+  //       played twice a cycle (North America's, Africa's), once the cycle
+  //       chose its hosts apart (see `WorldCupHosts.hasSecondHosts`): as
+  //       soon as that edition is under way (Africa's qualifying drawn) or
+  //       the first edition's final is played, and always before its draws.
+  //       It used to be named nowhere: the draw simply showed the first
+  //       edition's hosts again.
+  if (await secondHostSelectionDue(
+    comp,
+    careerId,
+    cycle,
+    playerConf,
+    hub.nations.values.toList(),
+  )) {
+    return HubEvent(
+      kind: HubEventKind.draw,
+      label: l.hubEventWatchHostSelection,
+      icon: Icons.casino,
+      route: '${Routes.hostDraw}?careerId=$careerId&edition=1',
+    );
+  }
   // 2a-s. The South America Cup's host selection (see [SouthAmericaCup]):
   //       its manager's confederation plays no continental qualifying, so
   //       the continental host ceremony (keyed off that campaign, step 3)
@@ -1840,4 +1863,46 @@ Future<({RegionalCup cup, int year})?> pendingRegionalKickoff(
     }
   }
   return null;
+}
+
+/// Whether career [careerId]'s manager, of [conf], is due the host selection
+/// of his championship's second edition of [cycle] (see
+/// [continentalHost2DrawKind]): a championship played twice a cycle whose
+/// second edition has hosts of its own, not yet shown, once that edition is
+/// under way (its qualifying or finals drawn) or the first edition's final
+/// is played.
+Future<bool> secondHostSelectionDue(
+  CompetitionRepository comp,
+  int careerId,
+  int cycle,
+  Confederation? conf,
+  List<Nation> nations,
+) async {
+  if (conf == null || !ContinentalBiennial.twoEditions(conf)) return false;
+  if (!WorldCupHosts.hasSecondHosts(cycle, nations)) return false;
+  if (!await ContinentalBiennial.isOn(comp, careerId, cycle)) return false;
+  if (await comp.hasWatchedDraw(careerId, cycle, continentalHost2DrawKind)) {
+    return false;
+  }
+  final cup = ContinentalCups.byConfederation[conf];
+  if (cup == null) return false;
+  final wcYear = CareerService.worldCupYear(cycle);
+  for (final kind in const [
+    CompetitionKind.continentalQualifying,
+    CompetitionKind.continentalFinals,
+  ]) {
+    if (await comp.hasTournament(
+      careerId,
+      kind,
+      confederation: conf,
+      edition: 1,
+    )) {
+      return true;
+    }
+  }
+  return comp.hasHonour(
+    careerId,
+    cup.name,
+    ContinentalBiennial.finalsYear(conf, wcYear, 0, biennial: true),
+  );
 }

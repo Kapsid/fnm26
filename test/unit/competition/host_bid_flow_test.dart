@@ -202,14 +202,15 @@ int _seedWhere(bool? Function(int seed) wanted, Object? value) {
 }
 
 /// [world] without the host-rules markers every new career carries (see
-/// `HostBidding.rulesKind`): they ride on the nations but are no part of
-/// the world itself.
+/// `HostBidding.rulesKind`, and `HostBidding.edition2Kind` since 1.2.2):
+/// they ride on the nations but are no part of the world itself.
 List<Nation> _bare(List<Nation> world) => [
   for (final n in world)
     n.copyWith(
       hostBids: {
         for (final e in n.hostBids.entries)
-          if (!e.key.startsWith('mgr:')) e.key: e.value,
+          if (!e.key.startsWith('mgr:') && !e.key.startsWith('e2:'))
+            e.key: e.value,
       },
     ),
 ];
@@ -863,6 +864,94 @@ void main() {
       contains(_bidder.id),
     );
   }, timeout: const Timeout(Duration(minutes: 4)));
+
+  test(
+    'North America: both editions of the next cycle, each by its own year',
+    () async {
+      final mexico = _nations.firstWhere((n) => n.code == 'MEX');
+      final w = await _world(seed: 41, nation: mexico);
+      // Cycle 0 ends with the World Championship of 2030: the next cycle's
+      // (2034) North America Cups are 2031 and 2033, never "2032".
+      final rows = await _statuses(w);
+      expect(
+        [for (final s in rows) (s.comp, s.year)],
+        [
+          (HostBidComp.continental, 2031),
+          (HostBidComp.continental2, 2033),
+          (HostBidComp.worldChampionship, 2034),
+        ],
+      );
+      await _finishCycle(w);
+      final offers = await _offers(w);
+      final second = offers.firstWhere(
+        (o) => o.comp == HostBidComp.continental2,
+      );
+      expect(second.year, 2033);
+      expect(second.editionCycle, 1);
+      final service = w.c.read(hostBidServiceProvider);
+      expect(await service.place(second, 1), isTrue);
+      // One bid a window: the first edition's offer is closed now.
+      final after = await _statuses(w);
+      final first = after.firstWhere((s) => s.comp == HostBidComp.continental);
+      expect(first.otherBidLodged, isTrue);
+      expect(first.offer, isNull);
+      final pledged = after.firstWhere(
+        (s) => s.comp == HostBidComp.continental2,
+      );
+      expect(pledged.lodged, isTrue);
+    },
+  );
+
+  test('an older save\'s bid for "2032" is the first edition: 2031', () {
+    // A bid stored before 1.2.2 names no year, only its comp and cycle: the
+    // continental one is the first edition, now named by its own year.
+    expect(
+      hostBidYear(
+        HostBidComp.continental,
+        Confederation.northAmerica,
+        1,
+        biennial: true,
+      ),
+      2031,
+    );
+    expect(
+      hostBidYear(
+        HostBidComp.continental,
+        Confederation.africa,
+        1,
+        biennial: true,
+      ),
+      2032,
+    );
+    expect(
+      hostBidYear(
+        HostBidComp.continental2,
+        Confederation.africa,
+        1,
+        biennial: true,
+      ),
+      2034,
+    );
+    // A cycle played once keeps W-2.
+    expect(
+      hostBidYear(
+        HostBidComp.continental,
+        Confederation.northAmerica,
+        1,
+        biennial: false,
+      ),
+      2032,
+    );
+    expect(
+      hostBidYear(
+        HostBidComp.continental,
+        Confederation.europe,
+        1,
+        biennial: true,
+      ),
+      2032,
+    );
+  });
 }
 
 /// A provider that hands the test a [Ref], for the helpers that take one.

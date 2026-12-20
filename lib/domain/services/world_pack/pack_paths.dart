@@ -33,8 +33,16 @@ abstract final class PackPaths {
   /// A renamed club, by its original name.
   static String club(String original) => 'clubs.$original';
 
-  /// A renamed stadium, by its `'$nationId:$city'` key.
+  /// A renamed stadium, by its `'$nationId:$city'` key (see [stadiumKey]).
   static String stadium(String key) => 'stadiums.$key';
+
+  /// The key of the [nth] ground (0 = the first) in [city] of [nationId]:
+  /// `'$nationId:$city'` for a city's first ground, as every pack has always
+  /// written it, and `'$nationId:$city#2'`, `#3` for a city's second and
+  /// third (London, Abidjan, Pyongyang hold more than one). The site key the
+  /// estate gives those grounds (`NationalStadium.site`) reads the same.
+  static String stadiumKey(int nationId, String city, [int nth = 0]) =>
+      nth == 0 ? '$nationId:$city' : '$nationId:$city#${nth + 1}';
 
   /// A renamed competition, by its canonical stored name.
   static String competition(String stored) => 'competitions.$stored';

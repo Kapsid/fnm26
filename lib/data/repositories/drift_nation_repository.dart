@@ -121,7 +121,8 @@ class DriftNationRepository implements NationRepository {
                       t.kind.like('${HostBidding.rules2Prefix}%') |
                       t.kind.like('${HostBidding.rules3Prefix}%') |
                       t.kind.like('${HostBidding.forcedWcPrefix}%') |
-                      t.kind.like('${HostBidding.forcedContPrefix}%')),
+                      t.kind.like('${HostBidding.forcedContPrefix}%') |
+                      t.kind.like('${HostBidding.edition2Prefix}%')),
             ))
             .get();
     if (rows.isEmpty) return world;
@@ -129,8 +130,13 @@ class DriftNationRepository implements NationRepository {
     final managers = <int, int>{};
     final rules2 = <int>[];
     final rules3 = <int>{};
+    final edition2 = <int>{};
     final partners = <HostBidPartnerMarker>[];
     for (final r in rows) {
+      if (HostBidding.decodeEdition2(r.kind) case final cycle?) {
+        edition2.add(cycle);
+        continue;
+      }
       if (HostBidding.decodeRules(r.kind) case final rule?) {
         (byNation[rule.nationId] ??= {})[HostBidding.managerKey(rule.cycle)] =
             1;
@@ -195,6 +201,14 @@ class DriftNationRepository implements NationRepository {
         if (rules3.contains(cycle)) {
           (byNation[id] ??= {})[HostBidding.rules3Key(cycle)] = 1;
         }
+      }
+    }
+    // The second-edition marker rides on the first nation: the host draw
+    // only asks whether any nation carries it.
+    if (edition2.isNotEmpty && world.isNotEmpty) {
+      final holder = byNation[world.first.id] ??= {};
+      for (final cycle in edition2) {
+        holder[HostBidding.edition2Key(cycle)] = 1;
       }
     }
     if (byNation.isEmpty) return world;

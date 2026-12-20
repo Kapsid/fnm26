@@ -16416,6 +16416,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String editorNamesOtherStadium(int number, String city) {
+    return 'Stadion Nr. $number in $city';
+  }
+
+  @override
   String get editorNamesChanged => 'Geändert';
 
   @override
@@ -16423,7 +16428,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get editorNamesStadiumsNote =>
-      'Nur die hier gelisteten Nationalstadien lassen sich umbenennen: das Hauptstadion jeder Stadt.';
+      'Nur die hier gelisteten Nationalstadien lassen sich umbenennen: jedes Stadion jeder Stadt, auch das zweite und dritte derselben Stadt.';
 
   @override
   String get editorTrophiesIntro =>

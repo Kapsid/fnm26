@@ -1312,10 +1312,13 @@ final routerProvider = Provider<GoRouter>((ref) {
             0;
         final worldCup = state.uri.queryParameters['worldCup'] == 'true';
         final saCup = state.uri.queryParameters['saCup'] == 'true';
+        final edition =
+            int.tryParse(state.uri.queryParameters['edition'] ?? '') ?? 0;
         return HostDrawScreen(
           careerId: id,
           worldCup: worldCup,
           saCup: saCup,
+          edition: edition,
         );
       },
     ),

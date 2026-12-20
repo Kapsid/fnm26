@@ -15672,13 +15672,19 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String editorNamesOtherStadium(int number, String city) {
+    return '$city的第$number座球场';
+  }
+
+  @override
   String get editorNamesChanged => '已修改';
 
   @override
   String get editorNamesPick => '选择一个名称进行编辑。';
 
   @override
-  String get editorNamesStadiumsNote => '只有这里列出的国家球场可以重命名：每个城市的主球场。';
+  String get editorNamesStadiumsNote =>
+      '只有这里列出的国家球场可以重命名：每个城市的每座球场，同一城市的第二、第三座球场也可以。';
 
   @override
   String get editorTrophiesIntro => '点击奖杯为其设置你自己的图片。透明背景的PNG效果最好。';

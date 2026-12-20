@@ -16186,6 +16186,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String editorNamesOtherStadium(int number, String city) {
+    return 'Stadion ke-$number di $city';
+  }
+
+  @override
   String get editorNamesChanged => 'Diubah';
 
   @override
@@ -16193,7 +16198,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get editorNamesStadiumsNote =>
-      'Hanya stadion nasional di daftar ini yang bisa diganti namanya: stadion utama tiap kota.';
+      'Hanya stadion nasional di daftar ini yang bisa diganti namanya: setiap stadion di tiap kota, termasuk stadion kedua dan ketiga di kota yang sama.';
 
   @override
   String get editorTrophiesIntro =>

@@ -2047,11 +2047,14 @@ extension SeasonCycle on SeasonService {
       runnerUpId: SeasonService._loser(f),
       thirdId: bronzes.isNotEmpty ? bronzes[0] : null,
       thirdId2: bronzes.length > 1 ? bronzes[1] : null,
+      // The edition the final was played in (a championship played twice
+      // a cycle has hosts for each, see `WorldCupHosts.hasSecondHosts`).
       hostIds: WorldCupHosts.continentalHostsFor(
         confederation: conf,
         cycle: career.cyclePointer,
         seed: career.rngSeed,
         nations: nations.values.toList(),
+        year: year,
       ),
       finalHomeScore: champIsHome ? f.shownHomeScore : f.shownAwayScore,
       finalAwayScore: champIsHome ? f.shownAwayScore : f.shownHomeScore,
@@ -2475,6 +2478,7 @@ extension SeasonCycle on SeasonService {
       cycle: cycle,
       seed: career.rngSeed,
       nations: allNations,
+      year: year,
     );
     await _comp.recordHonour(
       careerId: careerId,

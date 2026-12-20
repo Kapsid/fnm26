@@ -16363,6 +16363,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String editorNamesOtherStadium(int number, String city) {
+    return 'Stadio n. $number di $city';
+  }
+
+  @override
   String get editorNamesChanged => 'Modificato';
 
   @override
@@ -16370,7 +16375,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get editorNamesStadiumsNote =>
-      'Si possono rinominare solo gli stadi nazionali elencati qui: lo stadio principale di ogni città.';
+      'Si possono rinominare solo gli stadi nazionali elencati qui: ogni stadio di ogni città, anche il secondo e il terzo della stessa città.';
 
   @override
   String get editorTrophiesIntro =>
