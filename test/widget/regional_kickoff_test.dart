@@ -18,7 +18,9 @@ import '../helpers/seeded_save.dart';
 /// 2026-12-19: the Pan-Arab Cup opens with the finals' ceremony — its
 /// trophy, its host ringed first and the sixteen drawn into its groups
 /// around it — once per edition, after the group draw and before the first
-/// matchday, whoever the manager is.
+/// matchday, for a manager of one of its member nations.
+///
+/// 2026-12-21: no longer for everyone: a Costa Rica manager was shown it.
 void main() {
   const cup = RegionalCups.panArab;
   const year = 2029;
@@ -33,11 +35,15 @@ void main() {
         save.careerId,
       ))!;
 
-  Future<({RegionalCup cup, int year})?> pending(SeededSave save) async =>
-      pendingRegionalKickoff(
-        save.container.read(competitionRepositoryProvider),
-        await career(save),
-      );
+  /// The pending ceremony for a manager of [code] (a member, by default).
+  Future<({RegionalCup cup, int year})?> pending(
+    SeededSave save, {
+    String? code = 'KSA',
+  }) async => pendingRegionalKickoff(
+    save.container.read(competitionRepositoryProvider),
+    await career(save),
+    nationCode: code,
+  );
 
   /// A cal2 cycle (the cup's), the clock on its group-draw day and its
   /// sixteen drawn into four groups: the field and its host.
@@ -159,6 +165,18 @@ void main() {
       expect(await pending(save), isNull);
     });
     await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('not for a manager whose side is not a member', (tester) async {
+    final save = await seedSave(tester);
+    await tester.runAsync(() async {
+      await drawEdition(save);
+      expect(await pending(save), isNotNull);
+      expect(await pending(save, code: 'CRC'), isNull);
+      final own = save.nations.firstWhere((n) => n.id == save.nationId).code;
+      expect(cup.memberCodes, isNot(contains(own)));
+      expect(await pending(save, code: own), isNull);
+    });
   });
 
   testWidgets('never once its first matchday has gone', (tester) async {

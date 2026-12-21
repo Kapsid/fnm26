@@ -979,10 +979,15 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
 
   // 2a·6. A regional cup's opening ceremony (the Pan-Arab Cup's): the same
   //       trophy and ring of flags, once per edition, the day its groups
-  //       are drawn, before their first matchday. Like the World Cup's, for
-  //       every manager, in the cup or only watching it; a world without
-  //       the cup (no members to draw) never has an edition to open.
-  final regionalKickoff = await pendingRegionalKickoff(comp, hub.career);
+  //       are drawn, before their first matchday. For a manager of one of
+  //       its member nations, in the field or not; nobody else's (a Costa
+  //       Rica manager has no stake in it). A world without the cup (no
+  //       members to draw) never has an edition to open.
+  final regionalKickoff = await pendingRegionalKickoff(
+    comp,
+    hub.career,
+    nationCode: hub.nations[hub.career.nationId]?.code,
+  );
   if (regionalKickoff != null) {
     final (:cup, :year) = regionalKickoff;
     return HubEvent(
@@ -1836,13 +1841,17 @@ const List<RegionalCup> kickoffRegionalCups = [RegionalCups.panArab];
 /// The regional cup edition ([kickoffRegionalCups]) of [career]'s cycle whose
 /// opening ceremony is due: its groups drawn, none of their games played and
 /// the clock not past its first matchday, its ceremony not yet watched.
+/// Only for a manager whose side ([nationCode]) is one of the cup's members:
+/// a Costa Rica manager is not shown the Pan-Arab Cup opening.
 Future<({RegionalCup cup, int year})?> pendingRegionalKickoff(
   CompetitionRepository comp,
-  Career career,
-) async {
+  Career career, {
+  required String? nationCode,
+}) async {
   final cycle = career.cyclePointer;
   final today = career.inGameDate;
   for (final cup in kickoffRegionalCups) {
+    if (!cup.memberCodes.contains(nationCode)) continue;
     final years = await RegionalCups.yearsFor(
       comp,
       career.id,
