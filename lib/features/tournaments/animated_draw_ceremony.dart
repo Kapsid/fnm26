@@ -83,6 +83,9 @@ class AnimatedDrawCeremony extends StatefulWidget {
   /// The card of the group at [index].
   static Key groupKey(int index) => Key('animatedDraw.group.$index');
 
+  /// The flags of the sides still in the pot at [index].
+  static Key potFlagsKey(int index) => Key('animatedDraw.potFlags.$index');
+
   /// The counter of the pot at [index].
   static Key potKey(int index) => Key('animatedDraw.pot.$index');
 
@@ -532,9 +535,14 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
     final accent = widget.theme.accent;
     final left = _left();
     final current = _current?.pot;
+    final from = done ? _steps.length : _landed + 1;
     return Container(
-      height: 40,
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.marginMobile),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.marginMobile,
+        AppSpacing.xs,
+        AppSpacing.marginMobile,
+        AppSpacing.xs,
+      ),
       decoration: const BoxDecoration(
         border: Border(bottom: BorderSide(color: AppColors.outlineVariant)),
       ),
@@ -554,38 +562,51 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
                     ),
                   ),
                 ),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(text: l.tourPot(pot + 1).capsIn(lang)),
+                padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text.rich(
                         TextSpan(
-                          text: '  ${left[pot]}',
-                          style: TextStyle(
-                            color: pot == current
-                                ? accent
-                                : (left[pot] == 0
-                                      ? AppColors.outlineVariant
-                                      : AppColors.onSurface),
-                            fontWeight: FontWeight.w700,
-                          ),
+                          children: [
+                            TextSpan(text: l.tourPot(pot + 1).capsIn(lang)),
+                            TextSpan(
+                              text: '  ${left[pot]}',
+                              style: TextStyle(
+                                color: pot == current
+                                    ? accent
+                                    : (left[pot] == 0
+                                          ? AppColors.outlineVariant
+                                          : AppColors.onSurface),
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
+                        maxLines: 1,
+                        style: AppTypography.labelSmall.copyWith(
+                          fontSize: 10,
+                          letterSpacing: 1.2,
+                          color: pot == current
+                              ? accent
+                              : AppColors.onSurfaceVariant,
+                          fontWeight: pot == current
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                        ),
+                      ),
                     ),
-                    maxLines: 1,
-                    style: AppTypography.labelSmall.copyWith(
-                      fontSize: 10,
-                      letterSpacing: 1.2,
-                      color: pot == current
-                          ? accent
-                          : AppColors.onSurfaceVariant,
-                      fontWeight: pot == current
-                          ? FontWeight.w700
-                          : FontWeight.w500,
+                    const SizedBox(height: 4),
+                    _PotFlags(
+                      key: AnimatedDrawCeremony.potFlagsKey(pot),
+                      codes: [for (final id in _inPot(pot, from)) _code(id)],
+                      rows: _potFlagRows,
                     ),
-                  ),
+                  ],
                 ),
               ),
             ),
@@ -593,6 +614,16 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
         ],
       ),
     );
+  }
+
+  /// The rows of flags under each pot's counter: room for the biggest pot.
+  int get _potFlagRows {
+    var most = 0;
+    final per = List<int>.filled(_pots, 0);
+    for (final s in _steps) {
+      most = max(most, ++per[s.pot]);
+    }
+    return most > 6 ? 2 : 1;
   }
 
   /// The stage: an empty box the flight layer draws the bowl and the ball
@@ -1090,6 +1121,43 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
 
 /// Where the balls sit in a half-ellipse bowl: bottom row first, each row
 /// as wide as the bowl is at that height, centred.
+/// The flags of the sides still in a pot, smallest first to fit: up to
+/// [rows] rows across the pot's width, each flag shrinking (to a floor) so
+/// the whole pot shows; what still does not fit is clipped.
+class _PotFlags extends StatelessWidget {
+  const _PotFlags({required this.codes, required this.rows, super.key});
+
+  final List<String> codes;
+  final int rows;
+
+  static const double _gap = 2;
+  static const double _max = 14;
+  static const double _min = 8;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final perRow = max(1, (codes.length / rows).ceil());
+        final size = ((width + _gap) / perRow - _gap).clamp(_min, _max);
+        return SizedBox(
+          height: rows * size + (rows - 1) * _gap,
+          child: ClipRect(
+            child: Wrap(
+              spacing: _gap,
+              runSpacing: _gap,
+              children: [
+                for (final c in codes) DrawFlag(c, size: size.toDouble()),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
 class _BowlLayout {
   _BowlLayout(this.bowl, this.d);
 

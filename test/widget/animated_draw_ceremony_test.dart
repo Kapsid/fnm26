@@ -110,6 +110,36 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('each pot shows the flags of the sides still in it', (
+    tester,
+  ) async {
+    await pump(tester);
+    int flags(int pot) => tester
+        .widgetList(
+          find.descendant(
+            of: find.byKey(AnimatedDrawCeremony.potFlagsKey(pot)),
+            matching: find.byType(DrawFlag),
+          ),
+        )
+        .length;
+    // The first ball is already in flight: out of the pot's count.
+    expect([for (var p = 0; p < 4; p++) flags(p)], [3, 4, 4, 4]);
+    var sawPotTwoEmptying = false;
+    await runToEnd(
+      tester,
+      each: () {
+        if (state(tester).done) return;
+        final total = [
+          for (var p = 0; p < 4; p++) flags(p),
+        ].fold(0, (a, b) => a + b);
+        expect(total, 15 - state(tester).landed);
+        if (flags(1) < 4) sawPotTwoEmptying = true;
+      },
+    );
+    expect(sawPotTwoEmptying, isTrue);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a tap runs the draw faster', (tester) async {
     await pump(tester);
     await tester.tap(find.byKey(AnimatedDrawCeremony.speedKey));
