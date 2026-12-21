@@ -5637,6 +5637,8 @@
   "ftourHintRoundRobin": "Fiecare joacă o dată cu fiecare; decide clasamentul.",
   "ftourHintGroups": "Două grupe, apoi cele mai bune din fiecare merg în faza eliminatorie.",
   "ftourHintKnockout": "Cine pierde iese. La egalitate urmează prelungiri și lovituri de departajare.",
+  "ftourNameTaken": "Ai deja o cupă cu acest nume.",
+  "ftourTooLate": "Gri: ar începe pe {date} sau mai devreme, iar ziua a trecut. Turneele mai lungi încep mai devreme în fereastră.",
   "ftourSides": "Echipe",
   "ftourMatchDays": "Zile de meci: {days}",
   "standingsFriendlyCups": "Turnee amicale",

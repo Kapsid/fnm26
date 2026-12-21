@@ -34202,6 +34202,19 @@
   "@ftourHintKnockout": {
     "description": "Friendly tournament sheet: one line under the format chips explaining the knockout."
   },
+  "ftourNameTaken": "You already have a cup with this name.",
+  "@ftourNameTaken": {
+    "description": "Friendly tournament sheet: error under the name field when another of the save's cups already has that name."
+  },
+  "ftourTooLate": "Greyed out: those would start on {date} or earlier, and that day has passed. Longer cups start earlier in the window.",
+  "@ftourTooLate": {
+    "description": "Friendly tournament sheet: line under the format chips when some formats or sizes are greyed out because their first game day in the window has already passed. {date} is a day and month, e.g. '8 Nov'.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "ftourSides": "Sides",
   "@ftourSides": {
     "description": "Friendly tournament sheet: label of the choice of how many sides take part (the chips are bare numbers)."

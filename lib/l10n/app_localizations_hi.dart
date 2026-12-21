@@ -22166,6 +22166,14 @@ class AppLocalizationsHi extends AppLocalizations {
       'हारे तो बाहर। बराबरी पर अतिरिक्त समय और पेनल्टी।';
 
   @override
+  String get ftourNameTaken => 'इस नाम का कप आपके पास पहले से है।';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'धूसर विकल्प $date या उससे पहले शुरू होते, और वह दिन बीत चुका है। लंबे टूर्नामेंट विंडो में पहले शुरू होते हैं।';
+  }
+
+  @override
   String get ftourSides => 'टीमें';
 
   @override

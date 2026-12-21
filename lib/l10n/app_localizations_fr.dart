@@ -22467,6 +22467,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Qui perd est éliminé. Un match nul va en prolongation puis aux tirs au but.';
 
   @override
+  String get ftourNameTaken => 'Vous avez déjà une coupe portant ce nom.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'Grisé : ces formats commenceraient le $date ou plus tôt, et ce jour est passé. Les tournois plus longs commencent plus tôt dans la fenêtre.';
+  }
+
+  @override
   String get ftourSides => 'Équipes';
 
   @override

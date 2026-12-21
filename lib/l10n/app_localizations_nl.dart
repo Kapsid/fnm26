@@ -22375,6 +22375,14 @@ class AppLocalizationsNl extends AppLocalizations {
       'Wie verliest, ligt eruit. Een gelijkspel gaat naar verlenging en strafschoppen.';
 
   @override
+  String get ftourNameTaken => 'Je hebt al een beker met deze naam.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'Grijs: die zouden op $date of eerder beginnen, en die dag is voorbij. Langere toernooien beginnen eerder in het venster.';
+  }
+
+  @override
   String get ftourSides => 'Landen';
 
   @override

@@ -5637,6 +5637,8 @@
   "ftourHintRoundRobin": "Semua pasukan bertemu sekali; kedudukan liga menentukan.",
   "ftourHintGroups": "Dua kumpulan, kemudian yang terbaik dari setiap kumpulan ke peringkat kalah mati.",
   "ftourHintKnockout": "Kalah bermakna tersingkir. Perlawanan seri ke masa tambahan dan sepakan penalti.",
+  "ftourNameTaken": "Anda sudah mempunyai piala dengan nama ini.",
+  "ftourTooLate": "Kelabu: ia akan bermula pada {date} atau lebih awal, dan hari itu sudah berlalu. Kejohanan lebih panjang bermula lebih awal dalam jendela.",
   "ftourSides": "Pasukan",
   "ftourMatchDays": "Hari perlawanan: {days}",
   "standingsFriendlyCups": "Kejohanan persahabatan",

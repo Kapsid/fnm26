@@ -22175,6 +22175,14 @@ class AppLocalizationsTr extends AppLocalizations {
       'Kaybeden elenir. Beraberlikte uzatma ve penaltılar oynanır.';
 
   @override
+  String get ftourNameTaken => 'Bu adla zaten bir kupanız var.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'Gri olanlar $date veya daha önce başlardı ve o gün geçti. Daha uzun turnuvalar pencerede daha erken başlar.';
+  }
+
+  @override
   String get ftourSides => 'Takımlar';
 
   @override

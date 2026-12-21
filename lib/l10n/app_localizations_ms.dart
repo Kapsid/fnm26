@@ -22244,6 +22244,14 @@ class AppLocalizationsMs extends AppLocalizations {
       'Kalah bermakna tersingkir. Perlawanan seri ke masa tambahan dan sepakan penalti.';
 
   @override
+  String get ftourNameTaken => 'Anda sudah mempunyai piala dengan nama ini.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'Kelabu: ia akan bermula pada $date atau lebih awal, dan hari itu sudah berlalu. Kejohanan lebih panjang bermula lebih awal dalam jendela.';
+  }
+
+  @override
   String get ftourSides => 'Pasukan';
 
   @override

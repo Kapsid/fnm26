@@ -5637,6 +5637,8 @@
   "ftourHintRoundRobin": "Свако игра са сваким једном; одлучује табела.",
   "ftourHintGroups": "Две групе, затим најбољи из сваке иду у нокаут фазу.",
   "ftourHintKnockout": "Ко изгуби, испада. Нерешена утакмица иде у продужетке и пенале.",
+  "ftourNameTaken": "Već imate kup sa tim imenom.",
+  "ftourTooLate": "Sivo: počeli bi {date} ili ranije, a taj dan je prošao. Duži turniri počinju ranije u prozoru.",
   "ftourSides": "Репрезентације",
   "ftourMatchDays": "Дани утакмица: {days}",
   "standingsFriendlyCups": "Пријатељски турнири",

@@ -22390,6 +22390,14 @@ class AppLocalizationsPt extends AppLocalizations {
       'Perdeu, está fora. Um empate vai para a prorrogação e os pênaltis.';
 
   @override
+  String get ftourNameTaken => 'Já tens uma taça com este nome.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'A cinzento: começariam a $date ou antes, e esse dia já passou. Torneios mais longos começam mais cedo na janela.';
+  }
+
+  @override
   String get ftourSides => 'Seleções';
 
   @override

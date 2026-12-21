@@ -32,6 +32,9 @@ abstract final class FriendlyTournamentKeys {
   /// The line naming the days of the window the cup is played on.
   static const Key days = Key('ftour.days');
 
+  /// The line saying why greyed-out formats and sizes cannot be chosen.
+  static const tooLate = Key('ftour.tooLate');
+
   /// The window chip of [window].
   static Key window(DateTime window) =>
       Key('ftour.window.${window.year}-${window.month}');
@@ -440,7 +443,10 @@ class _FriendlyTournamentSheetState
       text:
           series?.name ??
           again?.name ??
-          FriendlyTournaments.defaultName(_host?.name ?? ''),
+          FriendlyTournaments.freeName(
+            FriendlyTournaments.defaultName(_host?.name ?? ''),
+            _otherNames,
+          ),
     );
     _window = widget.windows.first;
     _every = series?.every ?? 0;
@@ -462,6 +468,35 @@ class _FriendlyTournamentSheetState
 
   /// The cup as chosen.
   FriendlyCupPlan get _plan => FriendlyCupPlan(_format, _size);
+
+  /// The names of the save's other cups, which this one may not take: all
+  /// but the series being confirmed, and but a finished one-off hosted
+  /// again under its own name.
+  List<String> get _otherNames => [
+    for (final s in widget.data.series)
+      if (s.id != widget.series?.id &&
+          !(widget.again != null &&
+              FriendlyTournaments.nameTaken(s.name, [widget.again!.name])))
+        s.name,
+  ];
+
+  /// Whether the name written is another cup's.
+  bool get _nameTaken => FriendlyTournaments.nameTaken(_name.text, _otherNames);
+
+  /// The latest first game day of the formats and sizes the chosen window
+  /// no longer has room for; null when every one still fits.
+  DateTime? get _lateStart {
+    DateTime? latest;
+    for (final f in FriendlyCupFormat.values) {
+      for (final n in f.sizes) {
+        final plan = FriendlyCupPlan(f, n);
+        if (_fits(plan)) continue;
+        final d = plan.dateOf(_window, 1);
+        if (latest == null || d.isAfter(latest)) latest = d;
+      }
+    }
+    return latest;
+  }
 
   /// Whether [plan]'s first game day in the chosen window is still to come.
   bool _fits(FriendlyCupPlan plan) =>
@@ -624,7 +659,7 @@ class _FriendlyTournamentSheetState
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final field = _field();
-    final nameOk = FriendlyTournaments.validName(_name.text);
+    final nameOk = FriendlyTournaments.validName(_name.text) && !_nameTaken;
     final plan = _plan;
     final ready = nameOk && _fits(plan) && field.accepted.length == plan.guests;
     final heading = AppTypography.labelSmall.copyWith(
@@ -670,6 +705,8 @@ class _FriendlyTournamentSheetState
                   counterText: '',
                   errorText: ProfanityFilter.isOffensive(_name.text)
                       ? l.editorNameNotAllowed
+                      : _nameTaken
+                      ? l.ftourNameTaken
                       : null,
                   errorMaxLines: 2,
                   filled: true,
@@ -754,6 +791,19 @@ class _FriendlyTournamentSheetState
                     ),
                 ],
               ),
+              if (_lateStart case final late?)
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.xs),
+                  child: Text(
+                    l.ftourTooLate(
+                      '${late.day} ${_monthAbbr(l, late.month)}',
+                    ),
+                    key: FriendlyTournamentKeys.tooLate,
+                    style: AppTypography.bodySmall.copyWith(
+                      color: AppColors.onSurfaceVariant,
+                    ),
+                  ),
+                ),
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.xs),
                 child: Text(

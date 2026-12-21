@@ -5637,6 +5637,8 @@
   "ftourHintRoundRobin": "Maglalaro ang lahat laban sa lahat nang isang beses; ang talaan ang magpapasya.",
   "ftourHintGroups": "Dalawang grupo, saka papasok sa knockout ang pinakamahuhusay ng bawat isa.",
   "ftourHintKnockout": "Ang matalo ay laglag. Ang tablang laro ay mapupunta sa extra time at penalty.",
+  "ftourNameTaken": "Mayroon ka nang cup na ganito ang pangalan.",
+  "ftourTooLate": "Kulay abo: magsisimula ang mga ito sa {date} o mas maaga, at lumipas na ang araw na iyon. Mas maagang nagsisimula sa window ang mas mahahabang torneo.",
   "ftourSides": "Mga koponan",
   "ftourMatchDays": "Mga araw ng laro: {days}",
   "standingsFriendlyCups": "Mga friendly na torneo",

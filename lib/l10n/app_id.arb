@@ -5637,6 +5637,8 @@
   "ftourHintRoundRobin": "Semua tim saling bertemu sekali; klasemen yang menentukan.",
   "ftourHintGroups": "Dua grup, lalu tim terbaik dari masing-masing grup lanjut ke babak gugur.",
   "ftourHintKnockout": "Kalah berarti tersingkir. Laga imbang lanjut ke perpanjangan waktu dan adu penalti.",
+  "ftourNameTaken": "Anda sudah punya piala dengan nama ini.",
+  "ftourTooLate": "Abu-abu: dimulai pada {date} atau lebih awal, dan hari itu sudah lewat. Turnamen yang lebih panjang dimulai lebih awal di jendela.",
   "ftourSides": "Tim",
   "ftourMatchDays": "Hari pertandingan: {days}",
   "standingsFriendlyCups": "Turnamen persahabatan",

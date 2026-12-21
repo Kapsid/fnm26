@@ -5637,6 +5637,8 @@
   "ftourHintRoundRobin": "Herkes herkesle bir kez oynar; puan tablosu belirler.",
   "ftourHintGroups": "İki grup, ardından her grubun en iyileri eleme turlarına çıkar.",
   "ftourHintKnockout": "Kaybeden elenir. Beraberlikte uzatma ve penaltılar oynanır.",
+  "ftourNameTaken": "Bu adla zaten bir kupanız var.",
+  "ftourTooLate": "Gri olanlar {date} veya daha önce başlardı ve o gün geçti. Daha uzun turnuvalar pencerede daha erken başlar.",
   "ftourSides": "Takımlar",
   "ftourMatchDays": "Maç günleri: {days}",
   "standingsFriendlyCups": "Hazırlık turnuvaları",

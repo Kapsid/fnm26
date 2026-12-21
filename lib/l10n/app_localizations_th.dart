@@ -21899,6 +21899,14 @@ class AppLocalizationsTh extends AppLocalizations {
       'แพ้คือตกรอบ ถ้าเสมอจะต่อเวลาพิเศษและดวลจุดโทษ';
 
   @override
+  String get ftourNameTaken => 'คุณมีถ้วยชื่อนี้อยู่แล้ว';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'ตัวเลือกสีเทาจะเริ่มในวันที่ $date หรือก่อนหน้า และวันนั้นผ่านไปแล้ว ทัวร์นาเมนต์ที่ยาวกว่าจะเริ่มเร็วกว่าในช่วงนั้น';
+  }
+
+  @override
   String get ftourSides => 'ทีม';
 
   @override

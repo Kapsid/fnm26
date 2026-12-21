@@ -34093,6 +34093,18 @@ abstract class AppLocalizations {
   /// **'Lose and you are out. A level game goes to extra time and penalties.'**
   String get ftourHintKnockout;
 
+  /// Friendly tournament sheet: error under the name field when another of the save's cups already has that name.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a cup with this name.'**
+  String get ftourNameTaken;
+
+  /// Friendly tournament sheet: line under the format chips when some formats or sizes are greyed out because their first game day in the window has already passed. {date} is a day and month, e.g. '8 Nov'.
+  ///
+  /// In en, this message translates to:
+  /// **'Greyed out: those would start on {date} or earlier, and that day has passed. Longer cups start earlier in the window.'**
+  String ftourTooLate(String date);
+
   /// Friendly tournament sheet: label of the choice of how many sides take part (the chips are bare numbers).
   ///
   /// In en, this message translates to:

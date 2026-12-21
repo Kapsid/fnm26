@@ -5637,6 +5637,8 @@
   "ftourHintRoundRobin": "Alla möter alla en gång; tabellen avgör.",
   "ftourHintGroups": "Två grupper, sedan går de bästa från varje grupp vidare till utslagsspel.",
   "ftourHintKnockout": "Förlorar du är du ute. Oavgjort går till förlängning och straffar.",
+  "ftourNameTaken": "Du har redan en cup med det här namnet.",
+  "ftourTooLate": "Utgråade: de skulle börja {date} eller tidigare, och den dagen har passerat. Längre turneringar börjar tidigare i fönstret.",
   "ftourSides": "Lag",
   "ftourMatchDays": "Matchdagar: {days}",
   "standingsFriendlyCups": "Vänskapsturneringar",

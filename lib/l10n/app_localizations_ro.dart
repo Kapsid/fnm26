@@ -22711,6 +22711,14 @@ class AppLocalizationsRo extends AppLocalizations {
       'Cine pierde iese. La egalitate urmează prelungiri și lovituri de departajare.';
 
   @override
+  String get ftourNameTaken => 'Ai deja o cupă cu acest nume.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'Gri: ar începe pe $date sau mai devreme, iar ziua a trecut. Turneele mai lungi încep mai devreme în fereastră.';
+  }
+
+  @override
   String get ftourSides => 'Echipe';
 
   @override

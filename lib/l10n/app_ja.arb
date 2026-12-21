@@ -5637,6 +5637,8 @@
   "ftourHintRoundRobin": "全チームが1回ずつ対戦し、順位表で決まります。",
   "ftourHintGroups": "2つのグループの上位がノックアウトステージへ進みます。",
   "ftourHintKnockout": "負ければ敗退。同点なら延長戦とPK戦で決着します。",
+  "ftourNameTaken": "同じ名前のカップがすでにあります。",
+  "ftourTooLate": "グレーの項目は {date} 以前に開始する必要があり、その日はすでに過ぎています。長い大会ほど期間内の早い時期に始まります。",
   "ftourSides": "参加数",
   "ftourMatchDays": "試合日：{days}",
   "standingsFriendlyCups": "親善大会",

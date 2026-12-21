@@ -22112,6 +22112,14 @@ class AppLocalizationsVi extends AppLocalizations {
       'Thua là bị loại. Hòa thì đá hiệp phụ và luân lưu.';
 
   @override
+  String get ftourNameTaken => 'Bạn đã có một cúp mang tên này.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'Màu xám: các thể thức này sẽ bắt đầu vào $date hoặc sớm hơn, và ngày đó đã qua. Giải dài hơn bắt đầu sớm hơn trong đợt.';
+  }
+
+  @override
   String get ftourSides => 'Số đội';
 
   @override

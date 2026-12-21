@@ -278,6 +278,23 @@ abstract final class FriendlyTournaments {
   static String tidyName(String name) =>
       name.trim().replaceAll(RegExp(r'\s+'), ' ');
 
+  /// Whether [name] is already the name of one of [others] (compared as
+  /// stored, letter case aside), so two cups of a save never share one.
+  static bool nameTaken(String name, Iterable<String> others) {
+    final n = tidyName(name).toLowerCase();
+    return others.any((o) => tidyName(o).toLowerCase() == n);
+  }
+
+  /// [base], or the first of "[base] 2", "[base] 3"... none of [others] is
+  /// called: a default name that does not clash with a cup already made.
+  static String freeName(String base, Iterable<String> others) {
+    if (!nameTaken(base, others)) return base;
+    for (var i = 2; ; i++) {
+      final name = '$base $i';
+      if (!nameTaken(name, others)) return name;
+    }
+  }
+
   /// Whether [name] can be a cup's: not empty, not too long, nothing
   /// refused in it (the filter every name the manager writes goes through).
   static bool validName(String name) {

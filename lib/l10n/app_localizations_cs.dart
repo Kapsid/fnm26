@@ -22654,6 +22654,14 @@ class AppLocalizationsCs extends AppLocalizations {
       'Kdo prohraje, končí. Nerozhodný zápas jde do prodloužení a penalt.';
 
   @override
+  String get ftourNameTaken => 'Pohár s tímto názvem už máte.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'Šedé možnosti by začínaly $date nebo dřív a ten den už je pryč. Delší turnaje začínají v okně dřív.';
+  }
+
+  @override
   String get ftourSides => 'Týmy';
 
   @override

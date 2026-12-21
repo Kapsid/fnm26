@@ -22348,6 +22348,14 @@ class AppLocalizationsBg extends AppLocalizations {
       'Който загуби, отпада. При равенство следват продължения и дузпи.';
 
   @override
+  String get ftourNameTaken => 'Вече имате купа с това име.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'В сиво: те биха започнали на $date или по-рано, а този ден е минал. По-дългите турнири започват по-рано в прозореца.';
+  }
+
+  @override
   String get ftourSides => 'Отбори';
 
   @override

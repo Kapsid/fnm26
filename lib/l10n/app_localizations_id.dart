@@ -22176,6 +22176,14 @@ class AppLocalizationsId extends AppLocalizations {
       'Kalah berarti tersingkir. Laga imbang lanjut ke perpanjangan waktu dan adu penalti.';
 
   @override
+  String get ftourNameTaken => 'Anda sudah punya piala dengan nama ini.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'Abu-abu: dimulai pada $date atau lebih awal, dan hari itu sudah lewat. Turnamen yang lebih panjang dimulai lebih awal di jendela.';
+  }
+
+  @override
   String get ftourSides => 'Tim';
 
   @override

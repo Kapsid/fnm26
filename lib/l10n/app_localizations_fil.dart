@@ -22307,6 +22307,14 @@ class AppLocalizationsFil extends AppLocalizations {
       'Ang matalo ay laglag. Ang tablang laro ay mapupunta sa extra time at penalty.';
 
   @override
+  String get ftourNameTaken => 'Mayroon ka nang cup na ganito ang pangalan.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'Kulay abo: magsisimula ang mga ito sa $date o mas maaga, at lumipas na ang araw na iyon. Mas maagang nagsisimula sa window ang mas mahahabang torneo.';
+  }
+
+  @override
   String get ftourSides => 'Mga koponan';
 
   @override

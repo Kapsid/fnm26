@@ -22379,6 +22379,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Chi perde è fuori. In caso di pareggio si va ai supplementari e ai rigori.';
 
   @override
+  String get ftourNameTaken => 'Hai già una coppa con questo nome.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'In grigio: inizierebbero il $date o prima, e quel giorno è passato. I tornei più lunghi iniziano prima nella finestra.';
+  }
+
+  @override
   String get ftourSides => 'Squadre';
 
   @override

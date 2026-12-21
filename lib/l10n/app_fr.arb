@@ -5637,6 +5637,8 @@
   "ftourHintRoundRobin": "Chacun affronte tous les autres une fois, le classement décide.",
   "ftourHintGroups": "Deux groupes, puis les meilleurs de chacun en phase à élimination directe.",
   "ftourHintKnockout": "Qui perd est éliminé. Un match nul va en prolongation puis aux tirs au but.",
+  "ftourNameTaken": "Vous avez déjà une coupe portant ce nom.",
+  "ftourTooLate": "Grisé : ces formats commenceraient le {date} ou plus tôt, et ce jour est passé. Les tournois plus longs commencent plus tôt dans la fenêtre.",
   "ftourSides": "Équipes",
   "ftourMatchDays": "Jours de match : {days}",
   "standingsFriendlyCups": "Tournois amicaux",

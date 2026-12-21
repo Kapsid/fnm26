@@ -5637,6 +5637,8 @@
   "ftourHintRoundRobin": "Mindenki mindenkivel egyszer játszik; a tabella dönt.",
   "ftourHintGroups": "Két csoport, aztán mindkettő legjobbjai a kieséses szakaszba jutnak.",
   "ftourHintKnockout": "Aki kikap, kiesik. Döntetlennél hosszabbítás és tizenegyesek jönnek.",
+  "ftourNameTaken": "Már van ilyen nevű kupád.",
+  "ftourTooLate": "Szürkén: ezek {date} napon vagy korábban kezdődnének, és az a nap elmúlt. A hosszabb tornák korábban kezdődnek az ablakban.",
   "ftourSides": "Csapatok",
   "ftourMatchDays": "Játéknapok: {days}",
   "standingsFriendlyCups": "Barátságos tornák",

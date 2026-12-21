@@ -22301,6 +22301,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Lose and you are out. A level game goes to extra time and penalties.';
 
   @override
+  String get ftourNameTaken => 'You already have a cup with this name.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'Greyed out: those would start on $date or earlier, and that day has passed. Longer cups start earlier in the window.';
+  }
+
+  @override
   String get ftourSides => 'Sides';
 
   @override

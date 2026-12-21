@@ -22351,6 +22351,14 @@ class AppLocalizationsFi extends AppLocalizations {
       'Häviäjä putoaa. Tasapeli ratkaistaan jatkoajalla ja rangaistuspotkuilla.';
 
   @override
+  String get ftourNameTaken => 'Sinulla on jo tämänniminen cup.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'Harmaana: ne alkaisivat $date tai aiemmin, ja se päivä on mennyt. Pidemmät turnaukset alkavat ikkunassa aiemmin.';
+  }
+
+  @override
   String get ftourSides => 'Joukkueet';
 
   @override

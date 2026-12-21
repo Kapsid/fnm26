@@ -21476,6 +21476,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ftourHintKnockout => '負ければ敗退。同点なら延長戦とPK戦で決着します。';
 
   @override
+  String get ftourNameTaken => '同じ名前のカップがすでにあります。';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'グレーの項目は $date 以前に開始する必要があり、その日はすでに過ぎています。長い大会ほど期間内の早い時期に始まります。';
+  }
+
+  @override
   String get ftourSides => '参加数';
 
   @override

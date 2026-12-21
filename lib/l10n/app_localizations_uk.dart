@@ -22606,6 +22606,14 @@ class AppLocalizationsUk extends AppLocalizations {
       'Хто програв, вибуває. За нічиєї буде додатковий час і пенальті.';
 
   @override
+  String get ftourNameTaken => 'У вас уже є кубок із такою назвою.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'Сірим: вони почалися б $date або раніше, а цей день минув. Довші турніри починаються раніше у вікні.';
+  }
+
+  @override
   String get ftourSides => 'Збірні';
 
   @override

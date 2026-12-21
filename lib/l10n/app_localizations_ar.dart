@@ -22592,6 +22592,14 @@ class AppLocalizationsAr extends AppLocalizations {
       'الخاسر يودّع. المباراة المتعادلة تذهب إلى أشواط إضافية وركلات ترجيح.';
 
   @override
+  String get ftourNameTaken => 'لديك بالفعل كأس بهذا الاسم.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'الخيارات الرمادية كانت ستبدأ في $date أو قبله، وقد مضى ذلك اليوم. البطولات الأطول تبدأ مبكرًا في النافذة.';
+  }
+
+  @override
   String get ftourSides => 'المنتخبات';
 
   @override

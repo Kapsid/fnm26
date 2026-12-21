@@ -5637,6 +5637,8 @@
   "ftourHintRoundRobin": "Todos jogam contra todos uma vez; a tabela decide.",
   "ftourHintGroups": "Dois grupos, depois os melhores de cada um vão ao mata-mata.",
   "ftourHintKnockout": "Perdeu, está fora. Um empate vai para a prorrogação e os pênaltis.",
+  "ftourNameTaken": "Já tens uma taça com este nome.",
+  "ftourTooLate": "A cinzento: começariam a {date} ou antes, e esse dia já passou. Torneios mais longos começam mais cedo na janela.",
   "ftourSides": "Seleções",
   "ftourMatchDays": "Dias de jogo: {days}",
   "standingsFriendlyCups": "Torneios amistosos",

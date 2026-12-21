@@ -5637,6 +5637,8 @@
   "ftourHintRoundRobin": "Kaikki pelaavat kaikkia vastaan kerran; taulukko ratkaisee.",
   "ftourHintGroups": "Kaksi lohkoa, sitten kummankin parhaat jatkavat pudotuspeleihin.",
   "ftourHintKnockout": "Häviäjä putoaa. Tasapeli ratkaistaan jatkoajalla ja rangaistuspotkuilla.",
+  "ftourNameTaken": "Sinulla on jo tämänniminen cup.",
+  "ftourTooLate": "Harmaana: ne alkaisivat {date} tai aiemmin, ja se päivä on mennyt. Pidemmät turnaukset alkavat ikkunassa aiemmin.",
   "ftourSides": "Joukkueet",
   "ftourMatchDays": "Ottelupäivät: {days}",
   "standingsFriendlyCups": "Ystävyysturnaukset",

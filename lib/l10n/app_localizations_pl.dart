@@ -22474,6 +22474,14 @@ class AppLocalizationsPl extends AppLocalizations {
       'Przegrany odpada. Remis oznacza dogrywkę i rzuty karne.';
 
   @override
+  String get ftourNameTaken => 'Masz już puchar o tej nazwie.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'Wyszarzone: zaczynałyby się $date lub wcześniej, a ten dzień minął. Dłuższe turnieje zaczynają się wcześniej w oknie.';
+  }
+
+  @override
   String get ftourSides => 'Drużyny';
 
   @override

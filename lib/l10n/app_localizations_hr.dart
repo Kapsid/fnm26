@@ -22615,6 +22615,14 @@ class AppLocalizationsHr extends AppLocalizations {
       'Tko izgubi, ispada. Neriješena utakmica ide u produžetke i jedanaesterce.';
 
   @override
+  String get ftourNameTaken => 'Već imate kup s tim imenom.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'Sivo: počeli bi $date ili ranije, a taj je dan prošao. Dulji turniri počinju ranije u prozoru.';
+  }
+
+  @override
   String get ftourSides => 'Reprezentacije';
 
   @override

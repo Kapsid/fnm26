@@ -21538,6 +21538,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ftourHintKnockout => '지면 탈락입니다. 무승부면 연장전과 승부차기로 가립니다.';
 
   @override
+  String get ftourNameTaken => '이미 같은 이름의 컵이 있습니다.';
+
+  @override
+  String ftourTooLate(String date) {
+    return '회색 항목은 $date 또는 그 이전에 시작해야 하며, 그날은 이미 지났습니다. 긴 대회일수록 기간 안에서 더 일찍 시작합니다.';
+  }
+
+  @override
   String get ftourSides => '참가 팀';
 
   @override

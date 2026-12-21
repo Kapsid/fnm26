@@ -22211,6 +22211,14 @@ class AppLocalizationsHu extends AppLocalizations {
       'Aki kikap, kiesik. Döntetlennél hosszabbítás és tizenegyesek jönnek.';
 
   @override
+  String get ftourNameTaken => 'Már van ilyen nevű kupád.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'Szürkén: ezek $date napon vagy korábban kezdődnének, és az a nap elmúlt. A hosszabb tornák korábban kezdődnek az ablakban.';
+  }
+
+  @override
   String get ftourSides => 'Csapatok';
 
   @override

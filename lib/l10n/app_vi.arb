@@ -5637,6 +5637,8 @@
   "ftourHintRoundRobin": "Mỗi đội gặp nhau một lần; bảng xếp hạng quyết định.",
   "ftourHintGroups": "Hai bảng, rồi các đội tốt nhất mỗi bảng vào vòng loại trực tiếp.",
   "ftourHintKnockout": "Thua là bị loại. Hòa thì đá hiệp phụ và luân lưu.",
+  "ftourNameTaken": "Bạn đã có một cúp mang tên này.",
+  "ftourTooLate": "Màu xám: các thể thức này sẽ bắt đầu vào {date} hoặc sớm hơn, và ngày đó đã qua. Giải dài hơn bắt đầu sớm hơn trong đợt.",
   "ftourSides": "Số đội",
   "ftourMatchDays": "Ngày thi đấu: {days}",
   "standingsFriendlyCups": "Giải giao hữu",

@@ -5637,6 +5637,8 @@
   "ftourHintRoundRobin": "每队互相交手一次；积分榜决定名次。",
   "ftourHintGroups": "两个小组，每组最好的球队进入淘汰赛。",
   "ftourHintKnockout": "输了就出局。战平进入加时和点球。",
+  "ftourNameTaken": "已有同名杯赛。",
+  "ftourTooLate": "灰色选项需在 {date} 或更早开赛，而该日已过。赛程越长的杯赛在窗口期内开始得越早。",
   "ftourSides": "球队",
   "ftourMatchDays": "比赛日：{days}",
   "standingsFriendlyCups": "友谊杯赛",

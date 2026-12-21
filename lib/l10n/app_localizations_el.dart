@@ -22391,6 +22391,14 @@ class AppLocalizationsEl extends AppLocalizations {
       'Όποιος χάνει αποκλείεται. Η ισοπαλία οδηγεί σε παράταση και πέναλτι.';
 
   @override
+  String get ftourNameTaken => 'Έχετε ήδη κύπελλο με αυτό το όνομα.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'Με γκρι: θα ξεκινούσαν στις $date ή νωρίτερα, και η μέρα αυτή έχει περάσει. Τα μεγαλύτερα τουρνουά ξεκινούν νωρίτερα στο παράθυρο.';
+  }
+
+  @override
   String get ftourSides => 'Ομάδες';
 
   @override

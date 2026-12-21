@@ -5637,6 +5637,8 @@
   "ftourHintRoundRobin": "Alle møder alle én gang; tabellen afgør det.",
   "ftourHintGroups": "To grupper, derefter går de bedste fra hver videre til knockout.",
   "ftourHintKnockout": "Taber man, er man ude. Uafgjort går til forlænget spilletid og straffespark.",
+  "ftourNameTaken": "Du har allerede en pokal med dette navn.",
+  "ftourTooLate": "Gråtonet: de ville starte {date} eller tidligere, og den dag er gået. Længere turneringer starter tidligere i vinduet.",
   "ftourSides": "Hold",
   "ftourMatchDays": "Kampdage: {days}",
   "standingsFriendlyCups": "Venskabsturneringer",

@@ -5637,6 +5637,8 @@
   "ftourHintRoundRobin": "Každý hraje s každým jednou, rozhoduje tabulka.",
   "ftourHintGroups": "Dvě skupiny, nejlepší z každé postupují do vyřazovací fáze.",
   "ftourHintKnockout": "Kdo prohraje, končí. Nerozhodný zápas jde do prodloužení a penalt.",
+  "ftourNameTaken": "Pohár s tímto názvem už máte.",
+  "ftourTooLate": "Šedé možnosti by začínaly {date} nebo dřív a ten den už je pryč. Delší turnaje začínají v okně dřív.",
   "ftourSides": "Týmy",
   "ftourMatchDays": "Hrací dny: {days}",
   "standingsFriendlyCups": "Přátelské turnaje",

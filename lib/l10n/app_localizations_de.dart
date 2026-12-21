@@ -22431,6 +22431,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wer verliert, scheidet aus. Bei Unentschieden folgen Verlängerung und Elfmeterschießen.';
 
   @override
+  String get ftourNameTaken => 'Du hast schon einen Pokal mit diesem Namen.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'Ausgegraut: Diese würden am $date oder früher beginnen, und der Tag ist vorbei. Längere Turniere beginnen früher im Fenster.';
+  }
+
+  @override
   String get ftourSides => 'Teams';
 
   @override

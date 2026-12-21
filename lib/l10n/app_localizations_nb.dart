@@ -22256,6 +22256,14 @@ class AppLocalizationsNb extends AppLocalizations {
       'Taper du, er du ute. Uavgjort går til ekstraomganger og straffespark.';
 
   @override
+  String get ftourNameTaken => 'Du har allerede en cup med dette navnet.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'Grået ut: de ville startet $date eller tidligere, og den dagen er passert. Lengre turneringer starter tidligere i vinduet.';
+  }
+
+  @override
   String get ftourSides => 'Lag';
 
   @override

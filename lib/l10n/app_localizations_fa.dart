@@ -22248,6 +22248,14 @@ class AppLocalizationsFa extends AppLocalizations {
       'ببازید و حذف می‌شوید. بازی مساوی به وقت اضافه و پنالتی می‌کشد.';
 
   @override
+  String get ftourNameTaken => 'از قبل جامی با این نام دارید.';
+
+  @override
+  String ftourTooLate(String date) {
+    return 'گزینه‌های خاکستری در $date یا زودتر شروع می‌شدند و آن روز گذشته است. تورنمنت‌های طولانی‌تر زودتر در پنجره شروع می‌شوند.';
+  }
+
+  @override
   String get ftourSides => 'تیم‌ها';
 
   @override

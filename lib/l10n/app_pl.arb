@@ -5637,6 +5637,8 @@
   "ftourHintRoundRobin": "Każdy gra z każdym raz; decyduje tabela.",
   "ftourHintGroups": "Dwie grupy, potem najlepsze z każdej przechodzą do fazy pucharowej.",
   "ftourHintKnockout": "Przegrany odpada. Remis oznacza dogrywkę i rzuty karne.",
+  "ftourNameTaken": "Masz już puchar o tej nazwie.",
+  "ftourTooLate": "Wyszarzone: zaczynałyby się {date} lub wcześniej, a ten dzień minął. Dłuższe turnieje zaczynają się wcześniej w oknie.",
   "ftourSides": "Drużyny",
   "ftourMatchDays": "Dni meczowe: {days}",
   "standingsFriendlyCups": "Turnieje towarzyskie",

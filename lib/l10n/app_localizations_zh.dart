@@ -21467,6 +21467,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ftourHintKnockout => '输了就出局。战平进入加时和点球。';
 
   @override
+  String get ftourNameTaken => '已有同名杯赛。';
+
+  @override
+  String ftourTooLate(String date) {
+    return '灰色选项需在 $date 或更早开赛，而该日已过。赛程越长的杯赛在窗口期内开始得越早。';
+  }
+
+  @override
   String get ftourSides => '球队';
 
   @override

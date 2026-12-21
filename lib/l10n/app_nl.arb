@@ -5637,6 +5637,8 @@
   "ftourHintRoundRobin": "Iedereen speelt één keer tegen iedereen; de stand beslist.",
   "ftourHintGroups": "Twee groepen, daarna gaan de besten van elke groep door naar de knock-outfase.",
   "ftourHintKnockout": "Wie verliest, ligt eruit. Een gelijkspel gaat naar verlenging en strafschoppen.",
+  "ftourNameTaken": "Je hebt al een beker met deze naam.",
+  "ftourTooLate": "Grijs: die zouden op {date} of eerder beginnen, en die dag is voorbij. Langere toernooien beginnen eerder in het venster.",
   "ftourSides": "Landen",
   "ftourMatchDays": "Speeldagen: {days}",
   "standingsFriendlyCups": "Oefentoernooien",
