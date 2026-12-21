@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
@@ -49,8 +50,38 @@ class TitleWon {
   final bool wasHost;
 }
 
-/// How a nation placed at a finals it hosted.
-enum HostFinish { champion, runnerUp, third, other }
+/// How a nation placed at a finals it hosted: a medal, else the round it went
+/// out in, else [other] — a finals the save holds no matches for (the seeded
+/// real-world history records only the medallists).
+enum HostFinish {
+  champion,
+  runnerUp,
+  third,
+  fourth,
+  semiFinals,
+  quarterFinals,
+  roundOf16,
+  roundOf32,
+  groupStage,
+  other,
+}
+
+/// The finish a hosted finals' deepest [round] stands for, for a host that
+/// took no medal (a medal is read off the honour first). Null for a round
+/// that names no stage.
+HostFinish? _finishOfRound(String round) {
+  final core = round.startsWith('C') ? round.substring(1) : round;
+  return switch (core) {
+    'FINAL' => HostFinish.runnerUp,
+    'SF' => HostFinish.semiFinals,
+    '3RD' => HostFinish.fourth,
+    'QF' => HostFinish.quarterFinals,
+    'R16' => HostFinish.roundOf16,
+    'R32' => HostFinish.roundOf32,
+    'GROUP' => HostFinish.groupStage,
+    _ => null,
+  };
+}
 
 /// One finals the nation hosted (alone or with others), for the hosting
 /// record.
@@ -148,6 +179,31 @@ class NationVitrine {
 
 const _roundOrder = ['GROUP', 'R32', 'R16', 'QF', 'SF', '3RD', 'FINAL'];
 
+/// The round a host that took no medal went out in at the finals of [year]:
+/// its deepest finals-round fixture that year, World Championship rounds for
+/// [worldCup], the continental cup's ('C…') for [continental].
+/// [HostFinish.other] when neither, or when the save holds no matches for
+/// that finals (seeded history).
+HostFinish _hostStageReached(
+  List<Fixture> fixtures, {
+  required int year,
+  required bool worldCup,
+  required bool continental,
+}) {
+  if (!worldCup && !continental) return HostFinish.other;
+  var deepest = -1;
+  for (final f in fixtures) {
+    if (f.date.year != year || !_isFinalsRound(f.round)) continue;
+    final round = f.round!;
+    if (round.startsWith('C') != continental) continue;
+    final core = continental ? round.substring(1) : round;
+    final i = _roundOrder.indexOf(core);
+    if (i > deepest) deepest = i;
+  }
+  if (deepest < 0) return HostFinish.other;
+  return _finishOfRound(_roundOrder[deepest]) ?? HostFinish.other;
+}
+
 bool _isFinalsRound(String? round) {
   if (round == null) return false;
   final core = round.startsWith('C') ? round.substring(1) : round;
@@ -221,7 +277,12 @@ nationVitrineProvider = FutureProvider.autoDispose
                   ? HostFinish.runnerUp
                   : bronze
                   ? HostFinish.third
-                  : HostFinish.other,
+                  : _hostStageReached(
+                      fixtures,
+                      year: h.year,
+                      worldCup: isWc,
+                      continental: h.competition == ownCup,
+                    ),
               coHosted: h.hostIds.length > 1,
             ),
           );

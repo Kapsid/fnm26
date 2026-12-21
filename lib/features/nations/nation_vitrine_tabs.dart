@@ -860,48 +860,87 @@ class _HostingCard extends StatelessWidget {
         children: [
           for (var i = 0; i < v.hosted.length; i++) ...[
             if (i > 0) const Divider(height: AppSpacing.md),
-            _hostRow(l, v.hosted[i]),
+            HostingRecordRow(v.hosted[i]),
           ],
         ],
       ),
     );
   }
+}
 
-  Widget _hostRow(AppLocalizations l, HostedEdition h) {
+/// One finals in a nation's hosting record: the year, the competition and how
+/// the nation finished at home.
+///
+/// A co-hosted edition carries its CO-HOSTS badge on a line of its own under
+/// the name. It used to sit in the row beside the result, where it squeezed
+/// the name into two lines and — on a co-hosted edition the hosts left without
+/// a medal — read as the result itself, since the row showed nothing else.
+/// Every finish is named now (Quarter-finals, Group stage …), the medals in
+/// their metal; only a finals the save holds no matches for (seeded history)
+/// shows none.
+class HostingRecordRow extends StatelessWidget {
+  const HostingRecordRow(this.h, {super.key});
+
+  final HostedEdition h;
+
+  /// The finish text of a row.
+  static const finishKey = ValueKey('hostingRecordRow.finish');
+
+  /// The co-hosts badge of a row.
+  static const coHostKey = ValueKey('hostingRecordRow.coHost');
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    const muted = AppColors.onSurfaceVariant;
     final (finish, color) = switch (h.finish) {
       HostFinish.champion => (l.nationHostChampions, _gold),
       HostFinish.runnerUp => (l.nationHostRunnersUp, _silver),
       HostFinish.third => (l.nationHostThird, _bronze),
-      HostFinish.other => (null, AppColors.onSurfaceVariant),
+      HostFinish.fourth => (l.finishFourthPlace, muted),
+      HostFinish.semiFinals => (l.finishSemiFinals, muted),
+      HostFinish.quarterFinals => (l.finishQuarterFinals, muted),
+      HostFinish.roundOf16 => (l.finishRoundOf16, muted),
+      HostFinish.roundOf32 => (l.hubStageRoundOf32, muted),
+      HostFinish.groupStage => (l.finishGroupStage, muted),
+      HostFinish.other => (null, muted),
     };
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(
           width: 44,
           child: Text(
             '${h.year}',
-            style: AppTypography.labelMedium.copyWith(
-              color: AppColors.onSurfaceVariant,
-            ),
+            style: AppTypography.labelMedium.copyWith(color: muted),
           ),
         ),
         Expanded(
-          child: Text(
-            competitionLabel(l, h.competition),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: AppTypography.bodyLarge,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                competitionLabel(l, h.competition),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.bodyLarge,
+              ),
+              if (h.coHosted)
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.xs),
+                  child: TacticalChip(l.nationCoHosts, key: coHostKey),
+                ),
+            ],
           ),
         ),
-        if (h.coHosted) ...[
-          TacticalChip(l.nationCoHosts),
+        if (finish != null) ...[
           const SizedBox(width: AppSpacing.sm),
-        ],
-        if (finish != null)
           Text(
             finish,
+            key: finishKey,
             style: AppTypography.labelMedium.copyWith(color: color),
           ),
+        ],
       ],
     );
   }

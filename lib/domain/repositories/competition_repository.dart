@@ -34,28 +34,6 @@ typedef GroupTable = ({
 /// schema change) and carried by a career bundle with the rest of them.
 const capsFollowNationKind = 'capsFollowNation1';
 
-/// The competitions EVERY confederation contests, and so the only fair basis
-/// for a world-wide all-time chart.
-///
-/// This is everything on the calendar except the Nations Cup, which is a
-/// European competition. Continental qualifying used to be missing from it too
-/// — it was run only for the confederation the manager worked in, and the rest
-/// of the world had its finals field seeded straight off the ranking — but
-/// every confederation now plays its own campaign, so it counts.
-///
-/// The exclusion matters because a competition only one continent plays is a
-/// whole extra campaign of goals every cycle that nobody else gets: counting it
-/// made the "all-time world scorers" a list of whichever confederation you
-/// happened to be managing in.
-const globallyContestedKinds = <CompetitionKind>{
-  CompetitionKind.worldCupQualifying,
-  CompetitionKind.worldCupPlayoff,
-  CompetitionKind.worldCupFinals,
-  CompetitionKind.continentalQualifying,
-  CompetitionKind.continentalFinals,
-  CompetitionKind.finalissima,
-};
-
 /// One ball of a stored draw that holds placeholders (see `DrawSlots`):
 /// a known [nationId], or a [placeholderKey] ("EURO-B", a path's winner)
 /// that [resolvedNationId] fills once its tie is decided.
@@ -922,9 +900,7 @@ abstract interface class CompetitionRepository {
     CompetitionKind? kind,
     Confederation? confederation,
 
-    /// Restrict the tally to these competition kinds. Use for the WORLD chart,
-    /// which must only count competitions every confederation actually plays —
-    /// see [globallyContestedKinds].
+    /// Restrict the tally to these competition kinds.
     Set<CompetitionKind>? kinds,
     int limit,
   });
