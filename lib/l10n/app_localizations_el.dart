@@ -22278,6 +22278,13 @@ class AppLocalizationsEl extends AppLocalizations {
   String get ftourEnd => 'Τέλος σειράς';
 
   @override
+  String get ftourEndConfirmTitle => 'Τέλος της σειράς;';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Δεν θα προταθεί άλλη διοργάνωση. Το ιστορικό παραμένει.';
+
+  @override
   String get ftourYours => 'Τα τουρνουά σας';
 
   @override

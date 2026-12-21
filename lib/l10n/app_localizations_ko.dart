@@ -21429,6 +21429,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ftourEnd => '시리즈 종료';
 
   @override
+  String get ftourEndConfirmTitle => '시리즈를 종료할까요?';
+
+  @override
+  String get ftourEndConfirmBody => '다음 대회는 더 이상 제안되지 않습니다. 기록은 남습니다.';
+
+  @override
   String get ftourYours => '내 토너먼트';
 
   @override

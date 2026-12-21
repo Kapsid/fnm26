@@ -22145,6 +22145,13 @@ class AppLocalizationsNb extends AppLocalizations {
   String get ftourEnd => 'Avslutt serien';
 
   @override
+  String get ftourEndConfirmTitle => 'Avslutte serien?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Ingen flere utgaver blir tilbudt. Historikken blir værende.';
+
+  @override
   String get ftourYours => 'Dine turneringer';
 
   @override

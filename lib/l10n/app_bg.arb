@@ -5604,6 +5604,8 @@
   "ftourHold": "Организирай",
   "ftourSkip": "Пропусни изданието",
   "ftourEnd": "Прекрати поредицата",
+  "ftourEndConfirmTitle": "Да се прекрати ли серията?",
+  "ftourEndConfirmBody": "Нови издания няма да се предлагат. Историята остава.",
   "ftourYours": "Вашите турнири",
   "ftourOneOff": "Еднократен",
   "ftourEveryYears": "На всеки {years} години",

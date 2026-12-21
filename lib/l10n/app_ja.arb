@@ -5604,6 +5604,8 @@
   "ftourHold": "開催する",
   "ftourSkip": "今回を見送る",
   "ftourEnd": "シリーズを終了",
+  "ftourEndConfirmTitle": "シリーズを終了しますか？",
+  "ftourEndConfirmBody": "今後の大会は提案されません。履歴は残ります。",
   "ftourYours": "あなたの大会",
   "ftourOneOff": "単発",
   "ftourEveryYears": "{years}年ごと",

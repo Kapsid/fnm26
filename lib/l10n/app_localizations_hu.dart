@@ -22099,6 +22099,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get ftourEnd => 'Sorozat lezárása';
 
   @override
+  String get ftourEndConfirmTitle => 'Befejezed a sorozatot?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Több kiírást nem ajánl fel a játék. Az előzmények megmaradnak.';
+
+  @override
   String get ftourYours => 'Tornáid';
 
   @override

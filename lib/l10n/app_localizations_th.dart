@@ -21787,6 +21787,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get ftourEnd => 'ยุติรายการ';
 
   @override
+  String get ftourEndConfirmTitle => 'จบซีรีส์นี้หรือไม่';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'จะไม่มีการเสนอครั้งต่อไปอีก ประวัติยังคงอยู่';
+
+  @override
   String get ftourYours => 'ทัวร์นาเมนต์ของคุณ';
 
   @override

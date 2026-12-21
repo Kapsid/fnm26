@@ -22542,6 +22542,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get ftourEnd => 'Ukončit sérii';
 
   @override
+  String get ftourEndConfirmTitle => 'Ukončit sérii?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Další ročník už nebude nabídnut. Historie zůstane.';
+
+  @override
   String get ftourYours => 'Vaše turnaje';
 
   @override

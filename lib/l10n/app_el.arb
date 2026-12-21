@@ -5604,6 +5604,8 @@
   "ftourHold": "Διοργάνωση",
   "ftourSkip": "Παράλειψη διοργάνωσης",
   "ftourEnd": "Τέλος σειράς",
+  "ftourEndConfirmTitle": "Τέλος της σειράς;",
+  "ftourEndConfirmBody": "Δεν θα προταθεί άλλη διοργάνωση. Το ιστορικό παραμένει.",
   "ftourYours": "Τα τουρνουά σας",
   "ftourOneOff": "Μία φορά",
   "ftourEveryYears": "Κάθε {years} χρόνια",

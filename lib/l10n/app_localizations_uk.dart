@@ -22494,6 +22494,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ftourEnd => 'Завершити серію';
 
   @override
+  String get ftourEndConfirmTitle => 'Завершити серію?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Нові розіграші більше не пропонуватимуться. Історія залишиться.';
+
+  @override
   String get ftourYours => 'Ваші турніри';
 
   @override

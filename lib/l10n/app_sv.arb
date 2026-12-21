@@ -5604,6 +5604,8 @@
   "ftourHold": "Arrangera",
   "ftourSkip": "Hoppa över upplagan",
   "ftourEnd": "Avsluta serien",
+  "ftourEndConfirmTitle": "Avsluta serien?",
+  "ftourEndConfirmBody": "Inga fler upplagor erbjuds. Historiken finns kvar.",
   "ftourYours": "Dina turneringar",
   "ftourOneOff": "Engångs",
   "ftourEveryYears": "Vart {years}:e år",

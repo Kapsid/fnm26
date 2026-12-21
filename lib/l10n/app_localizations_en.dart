@@ -22189,6 +22189,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ftourEnd => 'End the series';
 
   @override
+  String get ftourEndConfirmTitle => 'End the series?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'No further edition will be offered. Its history stays.';
+
+  @override
   String get ftourYours => 'Your tournaments';
 
   @override

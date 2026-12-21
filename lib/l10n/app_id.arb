@@ -5604,6 +5604,8 @@
   "ftourHold": "Gelar",
   "ftourSkip": "Lewati edisi ini",
   "ftourEnd": "Akhiri seri",
+  "ftourEndConfirmTitle": "Akhiri seri?",
+  "ftourEndConfirmBody": "Tidak ada edisi berikutnya yang ditawarkan. Riwayatnya tetap ada.",
   "ftourYours": "Turnamen Anda",
   "ftourOneOff": "Sekali saja",
   "ftourEveryYears": "Setiap {years} tahun",

@@ -5604,6 +5604,8 @@
   "ftourHold": "Organizează",
   "ftourSkip": "Sari peste ediție",
   "ftourEnd": "Încheie seria",
+  "ftourEndConfirmTitle": "Închei seria?",
+  "ftourEndConfirmBody": "Nu se va mai oferi nicio ediție. Istoricul rămâne.",
   "ftourYours": "Turneele tale",
   "ftourOneOff": "Unic",
   "ftourEveryYears": "La fiecare {years} ani",

@@ -22238,6 +22238,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get ftourEnd => 'Lopeta sarja';
 
   @override
+  String get ftourEndConfirmTitle => 'Lopetetaanko sarja?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Uusia painoksia ei enää tarjota. Historia säilyy.';
+
+  @override
   String get ftourYours => 'Turnauksesi';
 
   @override

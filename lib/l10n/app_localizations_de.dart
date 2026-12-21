@@ -22319,6 +22319,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get ftourEnd => 'Reihe beenden';
 
   @override
+  String get ftourEndConfirmTitle => 'Serie beenden?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Es wird keine weitere Ausgabe angeboten. Die Historie bleibt.';
+
+  @override
   String get ftourYours => 'Ihre Turniere';
 
   @override

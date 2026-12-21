@@ -5604,6 +5604,8 @@
   "ftourHold": "Megrendezem",
   "ftourSkip": "Kiírás kihagyása",
   "ftourEnd": "Sorozat lezárása",
+  "ftourEndConfirmTitle": "Befejezed a sorozatot?",
+  "ftourEndConfirmBody": "Több kiírást nem ajánl fel a játék. Az előzmények megmaradnak.",
   "ftourYours": "Tornáid",
   "ftourOneOff": "Egyszeri",
   "ftourEveryYears": "{years} évente",

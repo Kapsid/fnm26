@@ -22598,6 +22598,13 @@ class AppLocalizationsRo extends AppLocalizations {
   String get ftourEnd => 'Încheie seria';
 
   @override
+  String get ftourEndConfirmTitle => 'Închei seria?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Nu se va mai oferi nicio ediție. Istoricul rămâne.';
+
+  @override
   String get ftourYours => 'Turneele tale';
 
   @override

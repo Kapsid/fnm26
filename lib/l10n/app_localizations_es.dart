@@ -22280,6 +22280,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ftourEnd => 'Poner fin a la serie';
 
   @override
+  String get ftourEndConfirmTitle => '¿Terminar la serie?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'No se ofrecerá ninguna edición más. Su historial se conserva.';
+
+  @override
   String get ftourYours => 'Tus torneos';
 
   @override

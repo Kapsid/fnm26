@@ -22063,6 +22063,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ftourEnd => 'Seriyi bitir';
 
   @override
+  String get ftourEndConfirmTitle => 'Seri sonlandırılsın mı?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Yeni bir düzenleme önerilmeyecek. Geçmişi kalır.';
+
+  @override
   String get ftourYours => 'Turnuvalarınız';
 
   @override

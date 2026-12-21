@@ -22195,6 +22195,13 @@ class AppLocalizationsFil extends AppLocalizations {
   String get ftourEnd => 'Tapusin ang serye';
 
   @override
+  String get ftourEndConfirmTitle => 'Tapusin ang serye?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Wala nang susunod na edisyong iaalok. Mananatili ang kasaysayan nito.';
+
+  @override
   String get ftourYours => 'Mga torneo mo';
 
   @override

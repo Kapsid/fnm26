@@ -5604,6 +5604,8 @@
   "ftourHold": "Düzenle",
   "ftourSkip": "Bu turnuvayı atla",
   "ftourEnd": "Seriyi bitir",
+  "ftourEndConfirmTitle": "Seri sonlandırılsın mı?",
+  "ftourEndConfirmBody": "Yeni bir düzenleme önerilmeyecek. Geçmişi kalır.",
   "ftourYours": "Turnuvalarınız",
   "ftourOneOff": "Tek seferlik",
   "ftourEveryYears": "{years} yılda bir",

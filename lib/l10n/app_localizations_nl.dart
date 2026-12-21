@@ -22263,6 +22263,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get ftourEnd => 'Reeks beëindigen';
 
   @override
+  String get ftourEndConfirmTitle => 'Reeks beëindigen?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Er wordt geen nieuwe editie meer aangeboden. De geschiedenis blijft.';
+
+  @override
   String get ftourYours => 'Jouw toernooien';
 
   @override

@@ -21358,6 +21358,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ftourEnd => '终止系列赛';
 
   @override
+  String get ftourEndConfirmTitle => '结束该系列？';
+
+  @override
+  String get ftourEndConfirmBody => '将不再提供后续届次。历史记录保留。';
+
+  @override
   String get ftourYours => '你的邀请赛';
 
   @override

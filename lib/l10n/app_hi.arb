@@ -5604,6 +5604,8 @@
   "ftourHold": "आयोजित करें",
   "ftourSkip": "यह संस्करण छोड़ें",
   "ftourEnd": "सीरीज़ ख़त्म करें",
+  "ftourEndConfirmTitle": "सीरीज़ समाप्त करें?",
+  "ftourEndConfirmBody": "आगे कोई संस्करण पेश नहीं किया जाएगा। इसका इतिहास बना रहेगा।",
   "ftourYours": "आपके टूर्नामेंट",
   "ftourOneOff": "एक बार",
   "ftourEveryYears": "हर {years} साल",

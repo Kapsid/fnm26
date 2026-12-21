@@ -5604,6 +5604,8 @@
   "ftourHold": "Organiseren",
   "ftourSkip": "Editie overslaan",
   "ftourEnd": "Reeks beëindigen",
+  "ftourEndConfirmTitle": "Reeks beëindigen?",
+  "ftourEndConfirmBody": "Er wordt geen nieuwe editie meer aangeboden. De geschiedenis blijft.",
   "ftourYours": "Jouw toernooien",
   "ftourOneOff": "Eenmalig",
   "ftourEveryYears": "Elke {years} jaar",

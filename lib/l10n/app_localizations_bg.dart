@@ -22236,6 +22236,13 @@ class AppLocalizationsBg extends AppLocalizations {
   String get ftourEnd => 'Прекрати поредицата';
 
   @override
+  String get ftourEndConfirmTitle => 'Да се прекрати ли серията?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Нови издания няма да се предлагат. Историята остава.';
+
+  @override
   String get ftourYours => 'Вашите турнири';
 
   @override

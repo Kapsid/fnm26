@@ -22355,6 +22355,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ftourEnd => 'Mettre fin à la série';
 
   @override
+  String get ftourEndConfirmTitle => 'Mettre fin à la série ?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Aucune autre édition ne sera proposée. Son palmarès reste.';
+
+  @override
   String get ftourYours => 'Vos tournois';
 
   @override

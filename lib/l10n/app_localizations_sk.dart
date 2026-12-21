@@ -22583,6 +22583,13 @@ class AppLocalizationsSk extends AppLocalizations {
   String get ftourEnd => 'Ukončiť sériu';
 
   @override
+  String get ftourEndConfirmTitle => 'Ukončiť sériu?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Ďalší ročník už nebude ponúknutý. História zostane.';
+
+  @override
   String get ftourYours => 'Vaše turnaje';
 
   @override

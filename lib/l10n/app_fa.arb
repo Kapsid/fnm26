@@ -5604,6 +5604,8 @@
   "ftourHold": "برگزار کن",
   "ftourSkip": "گذشتن از این دوره",
   "ftourEnd": "پایان مجموعه",
+  "ftourEndConfirmTitle": "مجموعه پایان یابد؟",
+  "ftourEndConfirmBody": "دوره دیگری پیشنهاد نمی‌شود. سابقه آن باقی می‌ماند.",
   "ftourYours": "تورنمنت‌های شما",
   "ftourOneOff": "یک‌باره",
   "ftourEveryYears": "هر {years} سال",

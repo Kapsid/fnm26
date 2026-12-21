@@ -5604,6 +5604,8 @@
   "ftourHold": "Usporiadať",
   "ftourSkip": "Vynechať ročník",
   "ftourEnd": "Ukončiť sériu",
+  "ftourEndConfirmTitle": "Ukončiť sériu?",
+  "ftourEndConfirmBody": "Ďalší ročník už nebude ponúknutý. História zostane.",
   "ftourYours": "Vaše turnaje",
   "ftourOneOff": "Jednorazový",
   "ftourEveryYears": "Každé {years} roky",

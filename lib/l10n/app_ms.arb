@@ -5604,6 +5604,8 @@
   "ftourHold": "Anjurkan",
   "ftourSkip": "Langkau edisi ini",
   "ftourEnd": "Tamatkan siri",
+  "ftourEndConfirmTitle": "Tamatkan siri?",
+  "ftourEndConfirmBody": "Tiada edisi lagi akan ditawarkan. Sejarahnya kekal.",
   "ftourYours": "Kejohanan anda",
   "ftourOneOff": "Sekali sahaja",
   "ftourEveryYears": "Setiap {years} tahun",

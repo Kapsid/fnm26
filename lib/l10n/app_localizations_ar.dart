@@ -22480,6 +22480,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ftourEnd => 'أنهِ السلسلة';
 
   @override
+  String get ftourEndConfirmTitle => 'إنهاء السلسلة؟';
+
+  @override
+  String get ftourEndConfirmBody => 'لن تُعرض أي نسخة أخرى. يبقى سجلها.';
+
+  @override
   String get ftourYours => 'بطولاتك';
 
   @override

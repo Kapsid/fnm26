@@ -5604,6 +5604,8 @@
   "ftourHold": "Tổ chức",
   "ftourSkip": "Bỏ qua kỳ này",
   "ftourEnd": "Kết thúc chuỗi giải",
+  "ftourEndConfirmTitle": "Kết thúc chuỗi giải?",
+  "ftourEndConfirmBody": "Sẽ không có thêm mùa giải nào được đề xuất. Lịch sử vẫn được giữ.",
   "ftourYours": "Giải của bạn",
   "ftourOneOff": "Một lần",
   "ftourEveryYears": "{years} năm một lần",

@@ -34039,6 +34039,14 @@
   "@ftourEnd": {
     "description": "Button: end a recurring friendly tournament series for good."
   },
+  "ftourEndConfirmTitle": "End the series?",
+  "@ftourEndConfirmTitle": {
+    "description": "Friendly tournament screen: title of the dialog confirming that a recurring cup series is ended."
+  },
+  "ftourEndConfirmBody": "No further edition will be offered. Its history stays.",
+  "@ftourEndConfirmBody": {
+    "description": "Friendly tournament screen: body of the dialog confirming that a recurring cup series is ended."
+  },
   "ftourYours": "Your tournaments",
   "@ftourYours": {
     "description": "Friendlies screen: heading of the list of the manager's friendly tournaments."

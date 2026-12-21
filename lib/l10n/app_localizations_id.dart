@@ -22064,6 +22064,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get ftourEnd => 'Akhiri seri';
 
   @override
+  String get ftourEndConfirmTitle => 'Akhiri seri?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Tidak ada edisi berikutnya yang ditawarkan. Riwayatnya tetap ada.';
+
+  @override
   String get ftourYours => 'Turnamen Anda';
 
   @override

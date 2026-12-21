@@ -22150,6 +22150,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get ftourEnd => 'Avsluta serien';
 
   @override
+  String get ftourEndConfirmTitle => 'Avsluta serien?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Inga fler upplagor erbjuds. Historiken finns kvar.';
+
+  @override
   String get ftourYours => 'Dina turneringar';
 
   @override

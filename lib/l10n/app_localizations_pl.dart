@@ -22363,6 +22363,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get ftourEnd => 'Zakończ cykl';
 
   @override
+  String get ftourEndConfirmTitle => 'Zakończyć serię?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Kolejna edycja nie zostanie już zaproponowana. Historia zostaje.';
+
+  @override
   String get ftourYours => 'Twoje turnieje';
 
   @override

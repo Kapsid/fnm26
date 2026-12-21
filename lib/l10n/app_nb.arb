@@ -5604,6 +5604,8 @@
   "ftourHold": "Arranger",
   "ftourSkip": "Hopp over utgaven",
   "ftourEnd": "Avslutt serien",
+  "ftourEndConfirmTitle": "Avslutte serien?",
+  "ftourEndConfirmBody": "Ingen flere utgaver blir tilbudt. Historikken blir værende.",
   "ftourYours": "Dine turneringer",
   "ftourOneOff": "Enkeltstående",
   "ftourEveryYears": "Hvert {years}. år",

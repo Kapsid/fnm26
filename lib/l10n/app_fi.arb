@@ -5604,6 +5604,8 @@
   "ftourHold": "Järjestä",
   "ftourSkip": "Ohita tämä kerta",
   "ftourEnd": "Lopeta sarja",
+  "ftourEndConfirmTitle": "Lopetetaanko sarja?",
+  "ftourEndConfirmBody": "Uusia painoksia ei enää tarjota. Historia säilyy.",
   "ftourYours": "Turnauksesi",
   "ftourOneOff": "Kertaluontoinen",
   "ftourEveryYears": "{years} vuoden välein",

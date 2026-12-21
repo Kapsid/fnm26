@@ -22000,6 +22000,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get ftourEnd => 'Kết thúc chuỗi giải';
 
   @override
+  String get ftourEndConfirmTitle => 'Kết thúc chuỗi giải?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Sẽ không có thêm mùa giải nào được đề xuất. Lịch sử vẫn được giữ.';
+
+  @override
   String get ftourYours => 'Giải của bạn';
 
   @override

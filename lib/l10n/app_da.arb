@@ -5604,6 +5604,8 @@
   "ftourHold": "Afhold",
   "ftourSkip": "Spring udgaven over",
   "ftourEnd": "Afslut serien",
+  "ftourEndConfirmTitle": "Afslut serien?",
+  "ftourEndConfirmBody": "Der tilbydes ikke flere udgaver. Historikken bevares.",
   "ftourYours": "Dine turneringer",
   "ftourOneOff": "Enkeltstående",
   "ftourEveryYears": "Hvert {years}. år",

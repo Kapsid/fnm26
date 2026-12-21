@@ -5604,6 +5604,8 @@
   "ftourHold": "Провести",
   "ftourSkip": "Пропустить розыгрыш",
   "ftourEnd": "Завершить серию",
+  "ftourEndConfirmTitle": "Завершить серию?",
+  "ftourEndConfirmBody": "Новые розыгрыши больше не будут предлагаться. История сохранится.",
   "ftourYours": "Ваши турниры",
   "ftourOneOff": "Разовый",
   "ftourEveryYears": "Раз в {years} года",

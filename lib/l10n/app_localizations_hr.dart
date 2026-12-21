@@ -22502,6 +22502,13 @@ class AppLocalizationsHr extends AppLocalizations {
   String get ftourEnd => 'Završi seriju';
 
   @override
+  String get ftourEndConfirmTitle => 'Završiti seriju?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Novo izdanje više se neće nuditi. Povijest ostaje.';
+
+  @override
   String get ftourYours => 'Vaši turniri';
 
   @override

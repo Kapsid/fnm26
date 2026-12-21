@@ -5604,6 +5604,8 @@
   "ftourHold": "Провести",
   "ftourSkip": "Пропустити розіграш",
   "ftourEnd": "Завершити серію",
+  "ftourEndConfirmTitle": "Завершити серію?",
+  "ftourEndConfirmBody": "Нові розіграші більше не пропонуватимуться. Історія залишиться.",
   "ftourYours": "Ваші турніри",
   "ftourOneOff": "Разовий",
   "ftourEveryYears": "Раз на {years} роки",

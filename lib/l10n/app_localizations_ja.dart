@@ -21367,6 +21367,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ftourEnd => 'シリーズを終了';
 
   @override
+  String get ftourEndConfirmTitle => 'シリーズを終了しますか？';
+
+  @override
+  String get ftourEndConfirmBody => '今後の大会は提案されません。履歴は残ります。';
+
+  @override
   String get ftourYours => 'あなたの大会';
 
   @override

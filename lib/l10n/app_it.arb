@@ -5604,6 +5604,8 @@
   "ftourHold": "Organizza",
   "ftourSkip": "Salta questa edizione",
   "ftourEnd": "Chiudi la serie",
+  "ftourEndConfirmTitle": "Terminare la serie?",
+  "ftourEndConfirmBody": "Non verrà proposta nessun'altra edizione. Lo storico resta.",
   "ftourYours": "I tuoi tornei",
   "ftourOneOff": "Una tantum",
   "ftourEveryYears": "Ogni {years} anni",

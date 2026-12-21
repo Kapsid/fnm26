@@ -22437,6 +22437,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ftourEnd => 'Завершить серию';
 
   @override
+  String get ftourEndConfirmTitle => 'Завершить серию?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Новые розыгрыши больше не будут предлагаться. История сохранится.';
+
+  @override
   String get ftourYours => 'Ваши турниры';
 
   @override

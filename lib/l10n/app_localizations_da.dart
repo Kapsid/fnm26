@@ -22158,6 +22158,13 @@ class AppLocalizationsDa extends AppLocalizations {
   String get ftourEnd => 'Afslut serien';
 
   @override
+  String get ftourEndConfirmTitle => 'Afslut serien?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Der tilbydes ikke flere udgaver. Historikken bevares.';
+
+  @override
   String get ftourYours => 'Dine turneringer';
 
   @override

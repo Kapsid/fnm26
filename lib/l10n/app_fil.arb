@@ -5604,6 +5604,8 @@
   "ftourHold": "I-host",
   "ftourSkip": "Laktawan ang edisyon",
   "ftourEnd": "Tapusin ang serye",
+  "ftourEndConfirmTitle": "Tapusin ang serye?",
+  "ftourEndConfirmBody": "Wala nang susunod na edisyong iaalok. Mananatili ang kasaysayan nito.",
   "ftourYours": "Mga torneo mo",
   "ftourOneOff": "Isang beses",
   "ftourEveryYears": "Tuwing {years} taon",

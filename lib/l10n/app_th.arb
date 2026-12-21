@@ -5604,6 +5604,8 @@
   "ftourHold": "จัด",
   "ftourSkip": "ข้ามครั้งนี้",
   "ftourEnd": "ยุติรายการ",
+  "ftourEndConfirmTitle": "จบซีรีส์นี้หรือไม่",
+  "ftourEndConfirmBody": "จะไม่มีการเสนอครั้งต่อไปอีก ประวัติยังคงอยู่",
   "ftourYours": "ทัวร์นาเมนต์ของคุณ",
   "ftourOneOff": "ครั้งเดียว",
   "ftourEveryYears": "ทุก {years} ปี",

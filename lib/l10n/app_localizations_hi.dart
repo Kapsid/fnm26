@@ -22054,6 +22054,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get ftourEnd => 'सीरीज़ ख़त्म करें';
 
   @override
+  String get ftourEndConfirmTitle => 'सीरीज़ समाप्त करें?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'आगे कोई संस्करण पेश नहीं किया जाएगा। इसका इतिहास बना रहेगा।';
+
+  @override
   String get ftourYours => 'आपके टूर्नामेंट';
 
   @override

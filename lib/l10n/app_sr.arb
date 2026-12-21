@@ -5604,6 +5604,8 @@
   "ftourHold": "Организуј",
   "ftourSkip": "Прескочи издање",
   "ftourEnd": "Заврши серију",
+  "ftourEndConfirmTitle": "Završiti seriju?",
+  "ftourEndConfirmBody": "Novo izdanje se više neće nuditi. Istorija ostaje.",
   "ftourYours": "Ваши турнири",
   "ftourOneOff": "Једнократни",
   "ftourEveryYears": "Сваке {years} године",

@@ -33895,6 +33895,18 @@ abstract class AppLocalizations {
   /// **'End the series'**
   String get ftourEnd;
 
+  /// Friendly tournament screen: title of the dialog confirming that a recurring cup series is ended.
+  ///
+  /// In en, this message translates to:
+  /// **'End the series?'**
+  String get ftourEndConfirmTitle;
+
+  /// Friendly tournament screen: body of the dialog confirming that a recurring cup series is ended.
+  ///
+  /// In en, this message translates to:
+  /// **'No further edition will be offered. Its history stays.'**
+  String get ftourEndConfirmBody;
+
   /// Friendlies screen: heading of the list of the manager's friendly tournaments.
   ///
   /// In en, this message translates to:

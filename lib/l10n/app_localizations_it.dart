@@ -22266,6 +22266,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get ftourEnd => 'Chiudi la serie';
 
   @override
+  String get ftourEndConfirmTitle => 'Terminare la serie?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Non verrà proposta nessun\'altra edizione. Lo storico resta.';
+
+  @override
   String get ftourYours => 'I tuoi tornei';
 
   @override

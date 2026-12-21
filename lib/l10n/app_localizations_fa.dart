@@ -22136,6 +22136,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get ftourEnd => 'پایان مجموعه';
 
   @override
+  String get ftourEndConfirmTitle => 'مجموعه پایان یابد؟';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'دوره دیگری پیشنهاد نمی‌شود. سابقه آن باقی می‌ماند.';
+
+  @override
   String get ftourYours => 'تورنمنت‌های شما';
 
   @override

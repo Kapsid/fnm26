@@ -22132,6 +22132,13 @@ class AppLocalizationsMs extends AppLocalizations {
   String get ftourEnd => 'Tamatkan siri';
 
   @override
+  String get ftourEndConfirmTitle => 'Tamatkan siri?';
+
+  @override
+  String get ftourEndConfirmBody =>
+      'Tiada edisi lagi akan ditawarkan. Sejarahnya kekal.';
+
+  @override
   String get ftourYours => 'Kejohanan anda';
 
   @override

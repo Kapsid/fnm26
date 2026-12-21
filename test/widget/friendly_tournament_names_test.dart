@@ -8,9 +8,11 @@ import 'package:fnm/domain/services/competition/friendly_cup_format.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/features/friendlies/friendlies_providers.dart';
 import 'package:fnm/features/friendlies/friendlies_screen.dart';
+import 'package:fnm/features/friendlies/friendly_tournament_providers.dart';
+import 'package:fnm/features/friendlies/friendly_tournament_screen.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 
-import '../helpers/history_fixtures.dart';
+import '../helpers/competition_fixtures.dart';
 import '../helpers/seeded_save.dart';
 import '../helpers/team_fixtures.dart';
 
@@ -135,5 +137,88 @@ void main() {
     expect(late, isNotNull);
     expect(line, findsOneWidget);
     expect(tester.widget<Text>(line).data, contains('${late!.day} Sep'));
+  });
+
+  testWidgets('phone: a recurring cup\'s next edition is skipped, then the '
+      'series ended, from its own screen', (tester) async {
+    final save = await seedSave(
+      tester,
+      overrides: [
+        friendliesPlanProvider(kSeededCareerId).overrideWith(
+          (ref) async => _plan([DateTime(2027, 3, 14)]),
+        ),
+      ],
+    );
+    await pumpRoute(
+      tester,
+      save,
+      '${Routes.friendlies}?careerId=${save.careerId}',
+      size: kPhoneSize,
+    );
+    final rival = fieldOf(seededNationId, 5).skip(1).map((n) => n.id).toList();
+    late int seriesId;
+    await tester.runAsync(() async {
+      seriesId = await save.container
+          .read(friendlyTournamentServiceProvider)
+          .host(save.careerId, (
+            window: DateTime(2027, 3, 14),
+            name: 'Harbour Trophy',
+            every: 2,
+            open: true,
+            confederation: null,
+            guests: rival.take(3).toList(),
+          ));
+    });
+    await settle(tester);
+    Future<FriendlyTournamentSeries> series() async {
+      late FriendlyTournamentSeries out;
+      await tester.runAsync(() async {
+        final rows = await save.container
+            .read(competitionRepositoryProvider)
+            .friendlyTournamentSeries(save.careerId);
+        out = FriendlyTournamentSeries.decode(
+          rows.single.id,
+          rows.single.stored,
+        )!;
+      });
+      return out;
+    }
+
+    expect((await series()).nextYear, 2029);
+    await pumpRoute(
+      tester,
+      save,
+      '${Routes.friendlyTournament}?careerId=${save.careerId}'
+      '&series=$seriesId',
+      size: kPhoneSize,
+    );
+    final panel = find.byKey(FriendlyTournamentScreen.seriesKey);
+    await tester.ensureVisible(panel);
+    expect(
+      find.descendant(of: panel, matching: find.textContaining('2029')),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.byKey(FriendlyTournamentScreen.skipKey));
+    await settle(tester);
+    final skipped = await series();
+    expect(skipped.nextYear, 2031);
+    expect(skipped.skipped, contains(2029));
+    expect(
+      find.descendant(of: panel, matching: find.textContaining('2031')),
+      findsOneWidget,
+    );
+
+    final end = find.byKey(FriendlyTournamentScreen.endKey);
+    await tester.ensureVisible(end);
+    await tester.tap(end);
+    await settle(tester);
+    await tester.tap(find.byKey(FriendlyTournamentScreen.endConfirmKey));
+    await settle(tester);
+    expect((await series()).ended, isTrue);
+    expect(find.byKey(FriendlyTournamentScreen.skipKey), findsNothing);
+    expect(find.textContaining(enL.ftourEnded.toUpperCase()), findsOneWidget);
+    // Let the reloads the end set off finish before the save is torn down.
+    await settle(tester);
   });
 }

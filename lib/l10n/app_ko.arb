@@ -5604,6 +5604,8 @@
   "ftourHold": "개최",
   "ftourSkip": "이번 대회 건너뛰기",
   "ftourEnd": "시리즈 종료",
+  "ftourEndConfirmTitle": "시리즈를 종료할까요?",
+  "ftourEndConfirmBody": "다음 대회는 더 이상 제안되지 않습니다. 기록은 남습니다.",
   "ftourYours": "내 토너먼트",
   "ftourOneOff": "단발",
   "ftourEveryYears": "{years}년마다",

@@ -5604,6 +5604,8 @@
   "ftourHold": "Ausrichten",
   "ftourSkip": "Ausgabe aussetzen",
   "ftourEnd": "Reihe beenden",
+  "ftourEndConfirmTitle": "Serie beenden?",
+  "ftourEndConfirmBody": "Es wird keine weitere Ausgabe angeboten. Die Historie bleibt.",
   "ftourYours": "Ihre Turniere",
   "ftourOneOff": "Einmalig",
   "ftourEveryYears": "Alle {years} Jahre",

@@ -5604,6 +5604,8 @@
   "ftourHold": "نظّمها",
   "ftourSkip": "تخطَّ هذه النسخة",
   "ftourEnd": "أنهِ السلسلة",
+  "ftourEndConfirmTitle": "إنهاء السلسلة؟",
+  "ftourEndConfirmBody": "لن تُعرض أي نسخة أخرى. يبقى سجلها.",
   "ftourYours": "بطولاتك",
   "ftourOneOff": "لمرة واحدة",
   "ftourEveryYears": "كل ⁨{years}⁩ سنوات",
