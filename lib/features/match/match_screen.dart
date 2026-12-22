@@ -69,6 +69,8 @@ import 'package:fnm/features/match/ground_card.dart';
 import 'package:fnm/features/match/live_group_table.dart';
 import 'package:fnm/features/match/live_match_season.dart';
 import 'package:fnm/features/match/live_momentum.dart';
+import 'package:fnm/features/match/match3d/match3d_button.dart';
+import 'package:fnm/features/match/match3d/match3d_launcher.dart';
 import 'package:fnm/features/match/match_feedback.dart';
 import 'package:fnm/features/match/match_flow_charts.dart';
 import 'package:fnm/features/match/match_providers.dart';
@@ -3284,6 +3286,21 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                         // picture's bottom corner, clear of the score and
                         // the caption.
                         const Positioned.fill(child: PitchViewButton()),
+                        // Desktop with a 3D renderer configured: open the
+                        // match in the 3D view (never on mobile).
+                        if (Match3dConfig.enabled)
+                          PositionedDirectional(
+                            top: AppSpacing.sm,
+                            end: AppSpacing.sm,
+                            child: Match3dButton(
+                              timeline: () => match3dTimelineFor(
+                                preview: preview,
+                                script: pb.script,
+                                stadium: stadium,
+                                names: _pc.names,
+                              ),
+                            ),
+                          ),
                         // A sending-off: its banner down from under the
                         // score, unless a goal's is out.
                         // (The tablet's TV has it on its header's strip.)

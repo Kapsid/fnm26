@@ -1,0 +1,5 @@
+# Godot's import cache and exports: never committed.
+.godot/
+/build/
+*.tmp
+export_credentials.cfg
