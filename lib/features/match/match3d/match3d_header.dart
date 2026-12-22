@@ -28,7 +28,8 @@ abstract final class Match3dHeaders {
   /// The header for a match at [stadium] (built by `PitchStadium.forMatch`
   /// or `pitchStadiumForPreview`) on [ground], between [home] and [away]
   /// as they run out. [names] are the 2D view's labels; [positions] each
-  /// man's position code; [competition] the caption the broadcast shows.
+  /// man's position code; [competition] the caption the broadcast shows;
+  /// [boards] the words on the advertising boards (see [boardsFor]).
   static Match3dHeader of({
     required PitchStadium stadium,
     required MatchGround ground,
@@ -37,6 +38,7 @@ abstract final class Match3dHeaders {
     required Map<int, String> names,
     Map<int, String> positions = const {},
     String competition = '',
+    List<String>? boards,
   }) {
     final kits = FigureLayer.dress(stadium.kits, stadium.designs);
     final spec = stadium.spec;
@@ -95,22 +97,29 @@ abstract final class Match3dHeaders {
         season: spec.season.name,
         awayShare: spec.awayShare,
         neutral: spec.neutral,
-        boards: boardsFor(home, away, competition),
+        boards: boards ?? boardsFor(home, away, competition, ground.city),
       ),
     );
   }
 
-  /// The words on the advertising boards: the game's own name and the
-  /// occasion's, never a brand.
-  static List<String> boardsFor(Nation home, Nation away, String competition) {
+  /// The words on the advertising boards when the caller gives none: the
+  /// game's mark, the occasion, the fixture and the two nations (data, not
+  /// copy: a caller with words to print passes them translated in
+  /// [Match3dHeaders.of]'s `boards`). Never a brand.
+  static List<String> boardsFor(
+    Nation home,
+    Nation away,
+    String competition,
+    String city,
+  ) {
     final upper = competition.trim().toUpperCase();
     return [
-      'FOOTBALL NATIONS',
+      'FNM',
       if (upper.isNotEmpty) upper,
       '${home.code} - ${away.code}',
-      'FNM',
-      'FAIR PLAY',
-      'RESPECT THE GAME',
+      home.name.toUpperCase(),
+      if (city.trim().isNotEmpty) city.trim().toUpperCase(),
+      away.name.toUpperCase(),
     ];
   }
 

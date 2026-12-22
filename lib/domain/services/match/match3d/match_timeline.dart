@@ -281,7 +281,8 @@ class Match3dHeader {
   /// Local kick-off, `HH:MM`.
   final String kickOff;
 
-  /// `clear`, `cloudy`, `rain`, `snow`... (the game's `WeatherKind` names).
+  /// `clear`, `cloudy`, `rain`, `snow`... (the 2D view's weather names;
+  /// cosmetic).
   final String weather;
 
   /// The sun through the match: (match minute, sun elevation in degrees,
