@@ -1,0 +1,90 @@
+# Desktop release builds (Windows, macOS, Linux) of the desktop branch.
+#
+# Only on pushes to claude/desktop-godot: the desktop game lives on that
+# branch alone, and main / the mobile branch never build it. No test suite
+# here (ci.yaml covers main); this only proves the three desktop builds
+# compile and hands them over as artifacts to try on a real machine.
+#
+# The macOS build is ad-hoc signed ("Sign to Run Locally"), not notarized:
+# right-click > Open the first time. See docs/desktop/README.md.
+name: desktop
+
+on:
+  push:
+    branches: [claude/desktop-godot]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.50.3'
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter config --enable-windows-desktop
+      - run: flutter pub get
+      - run: flutter build windows --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fnm-windows-x64
+          path: build/windows/x64/runner/Release/
+          if-no-files-found: error
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter config --enable-macos-desktop
+      - run: flutter pub get
+      - run: flutter build macos --release
+      - name: Zip the app
+        run: |
+          cd build/macos/Build/Products/Release
+          ditto -c -k --sequesterRsrc --keepParent \
+            "Football Nations Manager.app" "$GITHUB_WORKSPACE/fnm-macos.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fnm-macos
+          path: fnm-macos.zip
+          if-no-files-found: error
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config \
+            libgtk-3-dev libsqlite3-dev liblzma-dev libstdc++-12-dev
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter config --enable-linux-desktop
+      - run: flutter pub get
+      - run: flutter build linux --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fnm-linux-x64
+          path: build/linux/x64/release/bundle/
+          if-no-files-found: error
