@@ -47,7 +47,7 @@ func _process(_dt: float) -> void:
 		if not _was_open:
 			_was_open = true
 			_tries = 0
-			send({"type": "hello", "token": token, "protocol": 1, "renderer": "godot %s" % Engine.get_version_info()["string"]})
+			send({"type": "hello", "token": token, "protocol": 1, "renderer": "godot %s" % Engine.get_version_info()["string"], "features": ["follow", "reload", "shootout", "window"]})
 			connected.emit()
 		while ws.get_available_packet_count() > 0:
 			var text := ws.get_packet().get_string_from_utf8()

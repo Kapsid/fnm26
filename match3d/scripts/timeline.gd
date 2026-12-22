@@ -394,9 +394,14 @@ func append(other: Timeline) -> void:
 			ref.append(other.ref[k * 6 + q])
 			ars.append(other.ars[k * 6 + q])
 	t1 = times[n - 1]
+	# Events after the last one held; one at the very same instant only if
+	# it is not already held (a segment's window is closed at both ends).
 	var last_t := -INF if events.is_empty() else float(events[-1]["t"])
 	for e in other.events:
-		if float(e["t"]) > last_t:
+		var et := float(e["t"])
+		if et > last_t + 1e-6:
+			events.append(e)
+		elif et >= last_t - 1e-6 and not events.has(e):
 			events.append(e)
 	header["segment"] = other.header.get("segment", header.get("segment"))
 

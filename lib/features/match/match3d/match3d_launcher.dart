@@ -6,10 +6,10 @@
 /// a match and talks to it over a localhost WebSocket (see
 /// `match3d/BRIDGE.md`).
 ///
-/// Desktop only, and only when a renderer is configured (see
-/// [Match3dConfig]); everywhere else [Match3dConfig.enabled] is false and
-/// nothing here runs. The renderer only replays the timeline it is sent:
-/// it never changes a result, and nothing it sends back reaches the match.
+/// Desktop only, and only when a renderer is found (see
+/// `match3d_renderer.dart`); on a phone or tablet nothing here runs. The
+/// renderer only replays the timeline it is sent: it never changes a
+/// result, and nothing it sends back reaches the match.
 library;
 
 import 'dart:async';
@@ -18,17 +18,13 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
+import 'package:fnm/features/match/match3d/match3d_renderer.dart';
 
-/// Where the renderer is, for now from the environment (a settings entry
-/// can set [binaryOverride] later):
-///
-/// - `FNM_MATCH3D_BIN`: an exported renderer (`FNM Match 3D.app`'s
-///   binary, `FNM Match 3D.exe`, `fnm_match3d.x86_64`);
-/// - or `FNM_GODOT` (a Godot 4.5 editor binary) with `FNM_MATCH3D_PROJECT`
-///   (the `match3d/` folder), for development.
+/// Where the renderer is when nothing else says (tests, tools): the
+/// environment alone. The game itself asks [match3dRendererProvider], which
+/// also looks for a bundled renderer and the file chosen in Settings.
 abstract final class Match3dConfig {
-  /// Set by a settings screen to point at a renderer; wins over the
-  /// environment.
+  /// Set to point at a renderer; wins over the environment.
   static String? binaryOverride;
 
   static bool get _desktop =>
@@ -52,14 +48,53 @@ abstract final class Match3dConfig {
     return null;
   }
 
-  /// Whether the 3D view can be offered: a desktop build with a renderer
-  /// configured. Always false on phones, tablets and the web.
+  /// Whether a renderer is configured in the environment.
   static bool get enabled => command != null;
 }
 
+/// The game's end of the bridge to one running 3D view (see
+/// `match3d/BRIDGE.md`). An interface so the live match can be tested
+/// without a renderer.
+abstract interface class Match3dLink {
+  /// What the renderer sends after its hello (`ready`, `position`,
+  /// `control`, `closed`, ...). Done when the renderer has gone.
+  Stream<Map<String, Object?>> get messages;
+
+  /// Completes once the renderer has connected and said hello.
+  Future<void> get connected;
+
+  /// Sends one message.
+  void send(Map<String, Object?> msg);
+
+  /// Sends [timeline] by file (large documents), as a message of [type]
+  /// (`segment`, `reload`, `load`) with [extra] fields.
+  Future<void> sendTimeline(
+    String type,
+    Map<String, Object?> timeline, {
+    Map<String, Object?> extra = const {},
+  });
+
+  /// Closes the renderer and cleans up.
+  Future<void> close();
+}
+
+/// Starts a renderer on [timeline]; a provider stands one in for tests.
+typedef Match3dLauncher =
+    Future<Match3dLink> Function(
+      List<String> command,
+      Map<String, Object?> timeline, {
+      bool fullscreen,
+      bool follow,
+      double at,
+    });
+
 /// One running 3D view.
-class Match3dSession {
-  Match3dSession._(this._server, this._token, this._dir);
+class Match3dSession implements Match3dLink {
+  Match3dSession._(this._server, this._token, this._dir) {
+    // A renderer that never connects fails [connected]; nobody need be
+    // waiting on it.
+    _ready.future.ignore();
+  }
 
   final HttpServer _server;
   final String _token;
@@ -68,26 +103,33 @@ class Match3dSession {
   WebSocket? _socket;
   final _messages = StreamController<Map<String, Object?>>.broadcast();
   final _ready = Completer<void>();
-  int _segments = 0;
+  int _files = 0;
 
   /// Everything the renderer sends after its hello: `ready`, `position`,
-  /// `segmentFinished`, `paused`, `resumed`, `closed`, `error`.
+  /// `segmentFinished`, `paused`, `resumed`, `control`, `shootoutResult`,
+  /// `closed`, `error`.
+  @override
   Stream<Map<String, Object?>> get messages => _messages.stream;
 
-  /// Completes once the renderer has connected and said hello.
+  @override
   Future<void> get connected => _ready.future;
 
   bool get running => _process != null;
 
   /// Writes [timeline] (a `MatchTimelineExporter.export` document) to a
   /// temporary file and starts the renderer on it, [fullscreen] or in a
-  /// window. Throws [StateError] when no renderer is configured.
+  /// window. [command] is the renderer (default: [Match3dConfig.command]);
+  /// with [follow] the game's clock drives it (see BRIDGE.md) from screen
+  /// second [at]. Throws [StateError] when no renderer is configured.
   static Future<Match3dSession> launch(
     Map<String, Object?> timeline, {
+    List<String>? command,
     bool fullscreen = false,
+    bool follow = false,
+    double at = -1,
   }) async {
-    final command = Match3dConfig.command;
-    if (command == null) {
+    final cmd = command ?? Match3dConfig.command;
+    if (cmd == null || cmd.isEmpty) {
       throw StateError('No 3D renderer is configured');
     }
     final dir = await Directory.systemTemp.createTemp('fnm_match3d_');
@@ -102,7 +144,7 @@ class Match3dSession {
     final session = Match3dSession._(server, token, dir);
     server.listen(session._accept);
     final args = [
-      ...command.skip(1),
+      ...cmd.skip(1),
       '--',
       '--timeline',
       file.path,
@@ -111,8 +153,16 @@ class Match3dSession {
       '--bridge-token',
       token,
       if (fullscreen) '--fullscreen',
+      if (follow) '--follow',
+      if (at >= 0) ...['--start', at.toStringAsFixed(3)],
     ];
-    final process = await Process.start(command.first, args);
+    final Process process;
+    try {
+      process = await Process.start(cmd.first, args);
+    } on Object {
+      await session._closed();
+      rethrow;
+    }
     session._process = process;
     // The renderer's console is drained so it never blocks on a full pipe.
     unawaited(process.stdout.drain<void>());
@@ -120,6 +170,21 @@ class Match3dSession {
     unawaited(process.exitCode.then((_) => session._closed()));
     return session;
   }
+
+  /// [launch] as a [Match3dLauncher].
+  static Future<Match3dLink> launcher(
+    List<String> command,
+    Map<String, Object?> timeline, {
+    bool fullscreen = false,
+    bool follow = false,
+    double at = -1,
+  }) => launch(
+    timeline,
+    command: command,
+    fullscreen: fullscreen,
+    follow: follow,
+    at: at,
+  );
 
   Future<void> _accept(HttpRequest request) async {
     if (request.uri.path != '/match3d' ||
@@ -152,7 +217,7 @@ class Match3dSession {
           if (!_ready.isCompleted) _ready.complete();
           return;
         }
-        _messages.add(msg);
+        if (!_messages.isClosed) _messages.add(msg);
       },
       onDone: () {
         if (identical(_socket, socket)) _socket = null;
@@ -160,30 +225,37 @@ class Match3dSession {
     );
   }
 
-  void _send(Map<String, Object?> msg) => _socket?.add(jsonEncode(msg));
+  @override
+  void send(Map<String, Object?> msg) => _socket?.add(jsonEncode(msg));
+
+  @override
+  Future<void> sendTimeline(
+    String type,
+    Map<String, Object?> timeline, {
+    Map<String, Object?> extra = const {},
+  }) async {
+    final f = File(
+      '${_dir.path}${Platform.pathSeparator}${type}_${++_files}.json',
+    );
+    await f.writeAsString(jsonEncode(timeline));
+    send({'type': type, 'path': f.path, ...extra});
+  }
 
   /// Appends the next part of the match (an export of a later screen-time
   /// window of the same script).
-  Future<void> pushSegment(Map<String, Object?> segment) async {
-    final f = File(
-      '${_dir.path}${Platform.pathSeparator}segment_${++_segments}.json',
-    );
-    await f.writeAsString(jsonEncode(segment));
-    _send({'type': 'segment', 'path': f.path});
-  }
+  Future<void> pushSegment(Map<String, Object?> segment) =>
+      sendTimeline('segment', segment);
 
-  void play() => _send({'type': 'play'});
-  void pause() => _send({'type': 'pause'});
-  void seek(double screenSeconds) =>
-      _send({'type': 'seek', 't': screenSeconds});
-  void speed(int x) => _send({'type': 'speed', 'x': x});
-  void camera(String mode) => _send({'type': 'camera', 'mode': mode});
-  void fullscreen({required bool on}) =>
-      _send({'type': 'fullscreen', 'on': on});
+  void play() => send({'type': 'play'});
+  void pause() => send({'type': 'pause'});
+  void seek(double screenSeconds) => send({'type': 'seek', 't': screenSeconds});
+  void speed(num x) => send({'type': 'speed', 'x': x});
+  void camera(String mode) => send({'type': 'camera', 'mode': mode});
+  void fullscreen({required bool on}) => send({'type': 'fullscreen', 'on': on});
 
-  /// Closes the renderer and cleans up.
+  @override
   Future<void> close() async {
-    _send({'type': 'quit'});
+    send({'type': 'quit'});
     await Future<void>.delayed(const Duration(milliseconds: 300));
     _process?.kill();
     await _closed();
@@ -192,6 +264,11 @@ class Match3dSession {
   Future<void> _closed() async {
     if (_process == null && _messages.isClosed) return;
     _process = null;
+    if (!_ready.isCompleted) {
+      _ready.completeError(
+        StateError('The 3D renderer closed before connecting'),
+      );
+    }
     await _socket?.close();
     _socket = null;
     await _server.close(force: true);

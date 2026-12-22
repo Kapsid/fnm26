@@ -51,9 +51,27 @@ var position_sent_at := 0.0
 var shot := {}
 var shot_frames := 0
 
+# Follow mode (--follow, BRIDGE.md): the game's own match clock drives the
+# picture. The game sends where its clock is (`sync`), whether it runs and
+# how fast; this plays on smoothly between its messages and eases back onto
+# it, and jumps only when the game did.
+var follow := false
+var rate := 1.0                # screen seconds per real second (the game's)
+var speed_label := ""          # the game's own name for its speed ("2X")
+var target_t := 0.0            # where the game's clock is now
+var target_playing := false
+var fired_to := -INF           # events are told once, however t wobbles
+var replay_cut := -1.0         # a replay gives way when live play reaches this
+var bg_fullscreen := false     # left fullscreen to give the game the screen
+var pens: PenaltyStage         # the shoot-out, once the game sends it
+var pens_line: Array = []      # who waits in the centre circle
+
 
 func _ready() -> void:
 	args = _parse_args()
+	follow = args.has("follow")
+	if follow:
+		paused = true
 	world = Node3D.new()
 	world.name = "World"
 	add_child(world)
@@ -76,6 +94,7 @@ func _ready() -> void:
 		add_child(bridge)
 		bridge.message.connect(_on_bridge)
 		bridge.connected.connect(_on_bridge_connected)
+		bridge.disconnected.connect(_on_bridge_disconnected)
 		bridge.open(int(args["bridge-port"]), str(args.get("bridge-token", "")))
 	if args.has("shot"):
 		shot = {"path": str(args["shot"]), "cam": str(args.get("cam", "broadcast"))}
@@ -105,7 +124,7 @@ func _parse_args() -> Dictionary:
 
 # --- loading ------------------------------------------------------------------
 
-func _load(timeline: Timeline) -> void:
+func _load(timeline: Timeline, at := -1.0) -> void:
 	if timeline.error != "":
 		push_error("timeline: %s" % timeline.error)
 		hud.caption("ERROR", timeline.error.to_upper(), 0.0, 1e9)
@@ -148,7 +167,14 @@ func _load(timeline: Timeline) -> void:
 		t = clampf(float(args["start"]), tl.t0, tl.t1)
 	if args.has("at"):
 		t = _resolve_time(str(args["at"]))
+	if at >= 0.0:
+		t = clampf(at, tl.t0, tl.t1)
 	prev_t = t
+	target_t = t
+	fired_to = t
+	replay = {}
+	pending_replay = -1.0
+	pens = null
 	rig.set_mode(_mode_from_name(str(args.get("cam", "broadcast"))))
 	user_mode = rig.mode
 	segment_done_sent = false
@@ -311,16 +337,22 @@ func _mode_from_name(n: String) -> int:
 func _process(dt: float) -> void:
 	if tl == null:
 		return
+	if pens != null and pens.active:
+		_process_pens(dt)
+		return
 	var live := replay.is_empty()
-	if not paused:
-		var rate: float = SPEEDS[speed_i] * (0.6 if not live else 1.0)
-		t = minf(t + dt * rate, tl.t1)
+	if follow:
+		_advance_follow(dt, live)
+	elif not paused:
+		var r: float = SPEEDS[speed_i] * (0.6 if not live else 1.0)
+		t = minf(t + dt * r, tl.t1)
 	if live:
-		_fire_events(prev_t, t)
+		_fire_events(maxf(prev_t, fired_to), t)
+		fired_to = maxf(fired_to, t)
 		if pending_replay > 0.0 and t >= pending_replay and replays:
 			_start_replay(pending_goal)
 	else:
-		if t >= float(replay["to"]):
+		if t >= float(replay["to"]) or (follow and replay_cut > 0.0 and target_t >= replay_cut):
 			_end_replay()
 	prev_t = t
 	home_excite = maxf(0.0, home_excite - dt * 0.12)
@@ -329,7 +361,7 @@ func _process(dt: float) -> void:
 		stadium.crowd_material.set_shader_parameter("home_excite", home_excite)
 		stadium.crowd_material.set_shader_parameter("away_excite", away_excite)
 	_update_scene(dt if not paused else 0.0)
-	var status := "%s   %dX" % [rig.mode_name(), int(SPEEDS[speed_i])]
+	var status := "%s   %s" % [rig.mode_name(), _speed_text()]
 	if paused:
 		status += "   PAUSED"
 	hud.update(tl.score_at(t if live else float(replay.get("resume", t))), tl.clock_text(t), status, not live, t)
@@ -345,6 +377,39 @@ func _process(dt: float) -> void:
 		_shoot()
 	if args.has("trace") and Engine.get_process_frames() % 150 == 0:
 		print("t=%.1f clock=%s score=%s replay=%s cam=%s" % [t, tl.clock_text(t), tl.score_at(t), not replay.is_empty(), rig.mode_name()])
+
+
+func _speed_text() -> String:
+	if follow and speed_label != "":
+		return speed_label
+	if follow:
+		return "%.1fX" % rate
+	return "%dX" % int(SPEEDS[speed_i])
+
+
+## Follow mode: plays on at the game's rate and eases onto the game's
+## clock; a gap the game made itself (a seek, a reload, a skip) is jumped.
+func _advance_follow(dt: float, live: bool) -> void:
+	if target_playing:
+		target_t += dt * rate
+	target_t = clampf(target_t, tl.t0, tl.t1)
+	if not live:
+		# A goal's replay plays at its own pace while the game holds on the
+		# goal; live play takes over again at its restart.
+		t = minf(t + dt * rate * 0.6, tl.t1)
+		return
+	var nt := t + (dt * rate if target_playing else 0.0)
+	var err := target_t - nt
+	if absf(err) > 1.5:
+		if err < 0.0 or err > 6.0:
+			# Not play: nothing skipped over is told.
+			fired_to = target_t
+			pending_replay = -1.0
+		rig.snap = absf(err) > 6.0
+		nt = target_t
+	else:
+		nt += err * clampf(dt * 2.0, 0.0, 1.0)
+	t = clampf(nt, tl.t0, tl.t1)
 
 
 func _update_scene(dt: float) -> void:
@@ -490,6 +555,11 @@ func _start_replay(goal: Dictionary) -> void:
 	var g := float(goal["t"])
 	var b := tl.ball_at(g + 0.3)
 	replay = {"from": maxf(tl.t0, g - 6.0), "to": minf(tl.t1, g + 1.6), "resume": t, "mode": user_mode}
+	replay_cut = -1.0
+	for e in tl.events:
+		if str(e["type"]) == "kickOff" and float(e["t"]) > g:
+			replay_cut = float(e["t"]) - 1.0
+			break
 	rig.replay_goal_x = (b.x - 52.5)
 	rig.replay_goal_x = 52.5 * signf(rig.replay_goal_x if rig.replay_goal_x != 0.0 else 1.0)
 	t = float(replay["from"])
@@ -499,8 +569,9 @@ func _start_replay(goal: Dictionary) -> void:
 
 
 func _end_replay() -> void:
-	t = float(replay["resume"])
+	t = target_t if follow else float(replay["resume"])
 	prev_t = t
+	fired_to = maxf(fired_to, float(replay["resume"]))
 	rig.set_mode(int(replay["mode"]))
 	replay = {}
 
@@ -511,6 +582,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey) or not event.pressed or event.echo:
 		return
 	var k: int = event.keycode
+	if follow and bridge and _follow_key(k):
+		return
 	if k == KEY_SPACE:
 		paused = not paused
 		if bridge:
@@ -547,6 +620,26 @@ func _unhandled_input(event: InputEvent) -> void:
 		_quit()
 
 
+## Follow mode: the keys that steer the match ask the game, which owns the
+## clock (it answers with `sync`). Returns whether [k] was one of them.
+func _follow_key(k: int) -> bool:
+	var action := ""
+	if k == KEY_SPACE:
+		action = "pause" if target_playing else "play"
+	elif k == KEY_BRACKETRIGHT or k == KEY_EQUAL or k == KEY_KP_ADD:
+		action = "faster"
+	elif k == KEY_BRACKETLEFT or k == KEY_MINUS or k == KEY_KP_SUBTRACT:
+		action = "slower"
+	elif k == KEY_T:
+		action = "tactics"
+	elif k == KEY_LEFT or k == KEY_RIGHT:
+		return true  # the game's clock is not seekable from here
+	if action == "":
+		return false
+	bridge.send({"type": "control", "action": action, "t": t})
+	return true
+
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		_quit()
@@ -560,6 +653,13 @@ func _quit() -> void:
 
 # --- bridge -------------------------------------------------------------------
 
+func _on_bridge_disconnected() -> void:
+	# The game has gone: play on alone from where it was.
+	if follow:
+		follow = false
+		paused = not target_playing
+
+
 func _on_bridge_connected() -> void:
 	if tl != null:
 		bridge.send({"type": "ready", "t0": tl.t0, "t1": tl.t1, "frames": tl.frame_count})
@@ -567,7 +667,42 @@ func _on_bridge_connected() -> void:
 func _on_bridge(msg: Dictionary) -> void:
 	match str(msg.get("type", "")):
 		"load":
-			_load(Timeline.load_file(str(msg.get("path", ""))))
+			_load(Timeline.load_file(str(msg.get("path", ""))), float(msg.get("at", -1.0)))
+		"reload":
+			var nt := Timeline.new()
+			if msg.has("path"):
+				nt = Timeline.load_file(str(msg["path"]))
+			else:
+				nt.parse(msg.get("data", {}))
+			_reload(nt, float(msg.get("at", -1.0)), int(msg.get("generation", 0)))
+		"sync":
+			target_t = float(msg.get("t", target_t))
+			target_playing = bool(msg.get("playing", target_playing))
+			paused = not target_playing
+			if tl and not follow:
+				t = clampf(target_t, tl.t0, tl.t1)
+				prev_t = t
+		"shootout":
+			pens = PenaltyStage.new()
+			pens.setup(msg)
+			_line_up_for_pens()
+			if msg.has("start"):
+				_show_pen(int(msg["start"]), float(msg.get("seconds", 0.0)))
+		"shootoutKick":
+			if pens:
+				_show_pen(int(msg.get("index", 0)), float(msg.get("seconds", 0.0)))
+		"background":
+			var wm := DisplayServer.window_get_mode()
+			if wm == DisplayServer.WINDOW_MODE_FULLSCREEN or wm == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
+				bg_fullscreen = true
+				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		"foreground":
+			if bg_fullscreen:
+				bg_fullscreen = false
+				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+			elif DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_MINIMIZED:
+				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+			DisplayServer.window_move_to_foreground()
 		"timeline":
 			var nt := Timeline.new()
 			nt.parse(msg.get("data", {}))
@@ -588,16 +723,25 @@ func _on_bridge(msg: Dictionary) -> void:
 				bridge.send({"type": "ready", "t0": tl.t0, "t1": tl.t1, "frames": tl.frame_count})
 		"play":
 			paused = false
+			target_playing = true
 		"pause":
 			paused = true
+			target_playing = false
 			bridge.send({"type": "paused", "by": "bridge", "t": t})
 		"seek":
 			if tl:
 				t = clampf(float(msg.get("t", t)), tl.t0, tl.t1)
 				prev_t = t
+				target_t = t
+				fired_to = t
 				rig.snap = true
 		"speed":
-			speed_i = maxi(0, SPEEDS.find(float(msg.get("x", 1.0))))
+			var x := float(msg.get("x", 1.0))
+			if follow:
+				rate = maxf(0.05, x)
+				speed_label = str(msg.get("label", ""))
+			else:
+				speed_i = maxi(0, SPEEDS.find(x))
 		"camera":
 			user_mode = _mode_from_name(str(msg.get("mode", "broadcast")))
 			rig.set_mode(user_mode)
@@ -607,6 +751,177 @@ func _on_bridge(msg: Dictionary) -> void:
 			replays = bool(msg.get("on", true))
 		"quit":
 			_quit()
+
+
+## The same match told again from [at] (the manager changed something and
+## the game re-simulated the rest): the new timeline replaces the old one
+## without rebuilding the ground, the men keep their figures (matched by
+## player id) and the camera stays where it is, so the picture goes on
+## from the same instant.
+func _reload(nt: Timeline, at: float, generation: int) -> void:
+	if nt.error != "":
+		if bridge:
+			bridge.send({"type": "error", "message": nt.error})
+		return
+	if tl == null or not _same_match(nt):
+		_load(nt, at)
+		return
+	var by_id := {}
+	for i in men.size():
+		if men[i] != null:
+			by_id[int(tl.players[i]["id"])] = [men[i], men_keeper[i]]
+	tl = nt
+	men.clear()
+	men_keeper.clear()
+	for i in tl.actor_count:
+		var id := int(tl.players[i]["id"])
+		if by_id.has(id):
+			men.append(by_id[id][0])
+			men_keeper.append(by_id[id][1])
+			by_id.erase(id)
+		else:
+			men.append(null)
+			men_keeper.append(false)
+	for left in by_id.values():
+		left[0].queue_free()
+	var was := t
+	if at >= 0.0:
+		t = clampf(at, tl.t0, tl.t1)
+	else:
+		t = clampf(t, tl.t0, tl.t1)
+	prev_t = t
+	target_t = t
+	fired_to = maxf(fired_to, t) if absf(t - was) < 1.5 else t
+	if not replay.is_empty():
+		replay = {}
+		rig.set_mode(user_mode)
+	if pending_replay > tl.t1:
+		pending_replay = -1.0
+	rig.snap = absf(t - was) > 6.0
+	segment_done_sent = false
+	if bridge:
+		bridge.send({"type": "ready", "t0": tl.t0, "t1": tl.t1, "frames": tl.frame_count, "reload": true, "generation": generation, "t": t})
+
+
+func _same_match(nt: Timeline) -> bool:
+	var a: Dictionary = tl.header.get("teams", {})
+	var b: Dictionary = nt.header.get("teams", {})
+	for side in ["home", "away"]:
+		if a.get(side, {}).get("nationId") != b.get(side, {}).get("nationId"):
+			return false
+	return tl.header.get("stadium", {}).get("name") == nt.header.get("stadium", {}).get("name")
+
+
+# --- penalty shoot-out ------------------------------------------------------------
+
+## Who is on the pitch at the final whistle waits in the centre circle; the
+## keepers by their goal.
+func _line_up_for_pens() -> void:
+	pens_line.clear()
+	var k := tl.frame_count - 1
+	for i in tl.actor_count:
+		if tl.is_present(i, k):
+			pens_line.append(i)
+	replay = {}
+	pending_replay = -1.0
+	hud.clear_caption()
+	if user_mode == CameraRig.Mode.BROADCAST:
+		rig.set_mode(CameraRig.Mode.BEHIND_GOAL)
+
+
+func _show_pen(i: int, seconds: float) -> void:
+	pens.show_kick(i, seconds)
+	var k := pens.kick()
+	if seconds < 0.2 and not k.is_empty():
+		var so: Array = k.get("before", [0, 0])
+		hud.caption("PENALTIES  %s" % _code(str(k.get("side", "home"))), "%s   %d - %d" % [_name_of(k.get("player")), int(so[0]), int(so[1])], t, 2.6)
+
+
+func _process_pens(dt: float) -> void:
+	var landed := pens.advance(dt)
+	if not landed.is_empty():
+		var so: Array = landed.get("shootout", [0, 0])
+		var res := str(landed.get("result", ""))
+		var word: String = {"scored": "SCORED", "saved": "SAVED", "wide": "WIDE", "post": "OFF THE POST"}.get(res, res.to_upper())
+		hud.caption("PENALTIES  %s" % _code(str(landed.get("side", "home"))), "%s  %s   %d - %d" % [_name_of(landed.get("player")), word, int(so[0]), int(so[1])], t, 3.0)
+		if res == "scored":
+			if str(landed.get("side", "")) == "home":
+				home_excite = 1.0
+			else:
+				away_excite = 1.0
+		if bridge:
+			bridge.send({"type": "shootoutResult", "index": pens.index, "result": res, "shootout": so})
+	home_excite = maxf(0.0, home_excite - dt * 0.12)
+	away_excite = maxf(0.0, away_excite - dt * 0.12)
+	if stadium and stadium.crowd_material:
+		stadium.crowd_material.set_shader_parameter("home_excite", home_excite)
+		stadium.crowd_material.set_shader_parameter("away_excite", away_excite)
+	_update_pens_scene(dt)
+	var tally := pens.tally()
+	var status := "%s   PENALTIES %d - %d" % [rig.mode_name(), int(tally[0]), int(tally[1])]
+	hud.update(tl.score_at(tl.t1), "PENS", status, false, t)
+	if bridge and bridge.is_open():
+		var now := Time.get_ticks_msec() / 1000.0
+		if now - position_sent_at > 1.0:
+			position_sent_at = now
+			bridge.send({"type": "position", "t": t, "clock": "PENS", "paused": false, "kick": pens.index})
+
+
+func _update_pens_scene(dt: float) -> void:
+	var k := pens.kick()
+	var smp := pens.sample()
+	var taker := int(k.get("player", -1)) if k.get("player") != null else -1
+	var keeper := int(k.get("keeper", -1)) if k.get("keeper") != null else -1
+	var side := str(k.get("side", "home"))
+	var other_keeper := int(pens.keepers.get(side, -1))
+	var hi := 0
+	var ai := 0
+	for i in tl.actor_count:
+		if i == taker or i == keeper:
+			continue
+		if not pens_line.has(i):
+			if men[i] != null:
+				men[i].visible = false
+			continue
+		var p: Dictionary = tl.players[i]
+		var is_keeper := tl.pkeeper[i * tl.frame_count + tl.frame_count - 1] == 1
+		var h := _ensure_man(i, is_keeper)
+		h.visible = true
+		if i == other_keeper or is_keeper:
+			# The taker's own keeper waits at the edge of the area.
+			_place(h, 105.0 - 18.5, 34.0 - 14.0 if p["side"] == "home" else 34.0 + 14.0, 0.0)
+		elif p["side"] == "home":
+			_place(h, 52.5 - 0.8, 34.0 - 1.0 - hi * 0.75, 0.0)
+			hi += 1
+		else:
+			_place(h, 52.5 + 0.8, 34.0 + 1.0 + ai * 0.75, 0.0)
+			ai += 1
+		h.pose("idle", 0.0, 1, 0.0, dt, t)
+	if taker >= 0 and taker < tl.actor_count:
+		var h := _ensure_man(taker, false)
+		h.visible = true
+		var prev := h.position
+		_place(h, smp[0], smp[1], smp[2])
+		var sp := (h.position - prev).length() / maxf(dt, 1e-3)
+		var tp := pens.taker_pose(sp)
+		h.pose(tp[0], tp[1], 1, tp[2], dt, t)
+	if keeper >= 0 and keeper < tl.actor_count:
+		var h := _ensure_man(keeper, true)
+		h.visible = true
+		_place(h, smp[6], smp[7], PI)
+		h.position.y = maxf(0.0, smp[8] - 0.5) * 0.6
+		var kp := pens.keeper_pose(smp[7] - 34.0, smp[8])
+		h.pose(kp[0], kp[1], kp[2], 0.0, dt, t)
+	var bw := Vector3(smp[3] - 52.5, smp[5] + 0.11, smp[4] - 34.0)
+	ball.position = bw
+	ball_prev = bw
+	_place(referee, 105.0 - 9.0, 34.0 - 11.0, atan2(0.0, -1.0))
+	referee.pose("idle", 0.0, 1, 0.0, dt, t)
+	_place(assistants[0], 105.0, 34.0 + 9.2, PI)
+	assistants[0].pose("idle", 0.0, 1, 0.0, dt, t)
+	_place(assistants[1], 52.5, 34.0 + 12.0, 0.0)
+	assistants[1].pose("idle", 0.0, 1, 0.0, dt, t)
+	rig.follow(bw, dt if dt > 0.0 else 1.0 / 60.0, 52.5)
 
 
 # --- screenshots ----------------------------------------------------------------
