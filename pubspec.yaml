@@ -79,6 +79,11 @@ dependencies:
   # Saves a share card straight into the photo gallery (iOS Photos, Android
   # MediaStore).
   gal: ^2.3.1
+  # Desktop only: window title, minimum size, fullscreen, remembered bounds.
+  window_manager: ^0.5.2
+  # Desktop only: a remembered window position is used only while it is on a
+  # connected display.
+  screen_retriever: ^0.2.0
 
 dev_dependencies:
   flutter_test:

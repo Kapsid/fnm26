@@ -7,6 +7,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/platform/app_data_dir.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/db/career_bundle.dart';
 import 'package:fnm/domain/services/campaign/campaigns.dart';
@@ -73,7 +74,7 @@ class CareerTransferService {
   /// has a quota. It lives inside the app, so uninstalling removes it; a copy
   /// off the phone is the saves list's Back up button.
   Future<File> appFolderBackupFile(int careerId) async {
-    final dir = await getApplicationDocumentsDirectory();
+    final dir = await appDataDirectory();
     return File(
       p.join(dir.path, 'FNM', 'career-$careerId.${CareerBundle.extension}'),
     );

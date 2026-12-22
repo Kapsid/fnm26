@@ -7,10 +7,10 @@ import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
+import 'package:fnm/core/platform/app_data_dir.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/db/save_backup.dart';
 import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/sqlite3.dart' show Database;
 
 /// Opens the on-device SQLite database file lazily.
@@ -19,7 +19,7 @@ import 'package:sqlite3/sqlite3.dart' show Database;
 /// launches and is the artifact uploaded by the premium cloud-backup feature.
 LazyDatabase openConnection() {
   return LazyDatabase(() async {
-    final dir = await getApplicationDocumentsDirectory();
+    final dir = await appDataDirectory();
     final file = File(p.join(dir.path, 'fnm.sqlite'));
     // A restore cut short (the app killed mid-swap) is put right before the
     // database is opened, or drift would create an empty one in its place.

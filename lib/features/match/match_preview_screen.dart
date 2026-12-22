@@ -669,43 +669,48 @@ class _OpponentBriefingState extends State<OpponentBriefing> {
     required int index,
   }) {
     final active = _tab == index;
-    return GestureDetector(
-      onTap: () => setState(() => _tab = index),
-      behavior: HitTestBehavior.opaque,
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-        decoration: BoxDecoration(
-          color: active ? AppColors.secondaryContainer : Colors.transparent,
-          borderRadius: AppRadii.smAll,
-          border: Border.all(
-            color: active ? AppColors.primary : AppColors.outlineVariant,
-          ),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              icon,
-              size: 16,
-              color: active ? AppColors.primary : AppColors.onSurfaceVariant,
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: () => setState(() => _tab = index),
+        behavior: HitTestBehavior.opaque,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+          decoration: BoxDecoration(
+            color: active ? AppColors.secondaryContainer : Colors.transparent,
+            borderRadius: AppRadii.smAll,
+            border: Border.all(
+              color: active ? AppColors.primary : AppColors.outlineVariant,
             ),
-            const SizedBox(width: AppSpacing.xs),
-            Flexible(
-              child: Text(
-                widget.capitals
-                    ? label.capsIn(Localizations.localeOf(context).languageCode)
-                    : label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTypography.labelSmall.copyWith(
-                  color: active
-                      ? AppColors.primary
-                      : AppColors.onSurfaceVariant,
-                  fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                icon,
+                size: 16,
+                color: active ? AppColors.primary : AppColors.onSurfaceVariant,
+              ),
+              const SizedBox(width: AppSpacing.xs),
+              Flexible(
+                child: Text(
+                  widget.capitals
+                      ? label.capsIn(
+                          Localizations.localeOf(context).languageCode,
+                        )
+                      : label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.labelSmall.copyWith(
+                    color: active
+                        ? AppColors.primary
+                        : AppColors.onSurfaceVariant,
+                    fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

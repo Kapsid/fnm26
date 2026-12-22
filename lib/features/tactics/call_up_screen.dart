@@ -1556,12 +1556,15 @@ class _AbsenceBadge extends StatelessWidget {
     return Semantics(
       button: true,
       hint: AppLocalizations.of(context).absenceTapForDetails,
-      child: GestureDetector(
-        key: AbsenceBadge.tapKey,
-        behavior: HitTestBehavior.opaque,
-        onTap: open,
-        onLongPress: open,
-        child: chip,
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        child: GestureDetector(
+          key: AbsenceBadge.tapKey,
+          behavior: HitTestBehavior.opaque,
+          onTap: open,
+          onLongPress: open,
+          child: chip,
+        ),
       ),
     );
   }

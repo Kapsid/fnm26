@@ -200,6 +200,12 @@ class SystemBackHandler {
     unawaited(SystemNavigator.setFrameworkHandlesBack(handles));
   }
 
+  /// Esc on desktop: exactly what Android's back does (closes a dialog or
+  /// sheet, pops a pushed screen, else goes where the AppBar arrow leads),
+  /// except that where back would close the app it does nothing. Returns
+  /// whether anything happened.
+  Future<bool> escape() => _onBack();
+
   Future<bool> _onBack() async {
     final navigator = _router.routerDelegate.navigatorKey.currentState;
     if (navigator != null && await navigator.maybePop()) return true;

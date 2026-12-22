@@ -275,26 +275,31 @@ class _ConfederationTabs extends StatelessWidget {
         itemBuilder: (context, i) {
           final conf = Confederation.values[i];
           final active = conf == selected;
-          return GestureDetector(
-            onTap: () => onSelect(conf),
-            child: Container(
-              alignment: Alignment.center,
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-              decoration: BoxDecoration(
-                color: active
-                    ? AppColors.secondaryContainer
-                    : AppColors.surfaceContainer,
-                borderRadius: AppRadii.xlAll,
-                border: Border.all(
-                  color: active ? AppColors.primary : AppColors.outlineVariant,
-                ),
-              ),
-              child: Text(
-                confederationLabel(l, conf).capsIn(l.localeName),
-                style: AppTypography.labelSmall.copyWith(
+          return MouseRegion(
+            cursor: SystemMouseCursors.click,
+            child: GestureDetector(
+              onTap: () => onSelect(conf),
+              child: Container(
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                decoration: BoxDecoration(
                   color: active
-                      ? AppColors.onSecondaryContainer
-                      : AppColors.onSurfaceVariant,
+                      ? AppColors.secondaryContainer
+                      : AppColors.surfaceContainer,
+                  borderRadius: AppRadii.xlAll,
+                  border: Border.all(
+                    color: active
+                        ? AppColors.primary
+                        : AppColors.outlineVariant,
+                  ),
+                ),
+                child: Text(
+                  confederationLabel(l, conf).capsIn(l.localeName),
+                  style: AppTypography.labelSmall.copyWith(
+                    color: active
+                        ? AppColors.onSecondaryContainer
+                        : AppColors.onSurfaceVariant,
+                  ),
                 ),
               ),
             ),

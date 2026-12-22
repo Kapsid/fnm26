@@ -599,31 +599,34 @@ class _Fact extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => GestureDetector(
-    onTap: onTap,
-    behavior: HitTestBehavior.opaque,
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          _caps(context, label),
-          style: AppTypography.labelSmall.copyWith(
-            color: AppColors.onSurfaceVariant,
-          ),
-        ),
-        const SizedBox(width: 4),
-        // These carry NAMES (the captain, the most-capped, the top scorer),
-        // so they wrap rather than cut.
-        Flexible(
-          child: Text(
-            value,
-            style: AppTypography.bodySmall.copyWith(
-              color: alert ? AppColors.warning : AppColors.onSurface,
-              fontWeight: alert ? FontWeight.w700 : null,
+  Widget build(BuildContext context) => MouseRegion(
+    cursor: SystemMouseCursors.click,
+    child: GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            _caps(context, label),
+            style: AppTypography.labelSmall.copyWith(
+              color: AppColors.onSurfaceVariant,
             ),
           ),
-        ),
-      ],
+          const SizedBox(width: 4),
+          // These carry NAMES (the captain, the most-capped, the top scorer),
+          // so they wrap rather than cut.
+          Flexible(
+            child: Text(
+              value,
+              style: AppTypography.bodySmall.copyWith(
+                color: alert ? AppColors.warning : AppColors.onSurface,
+                fontWeight: alert ? FontWeight.w700 : null,
+              ),
+            ),
+          ),
+        ],
+      ),
     ),
   );
 }
@@ -1010,27 +1013,34 @@ class _Segment extends StatelessWidget {
       child: Semantics(
         button: true,
         selected: on,
-        child: GestureDetector(
-          onTap: onTap,
-          behavior: HitTestBehavior.opaque,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: on ? AppColors.primary : AppColors.surfaceContainerLowest,
-              borderRadius: AppRadii.smAll,
-              border: Border.all(
-                color: on ? AppColors.primary : AppColors.outlineVariant,
+        child: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          child: GestureDetector(
+            onTap: onTap,
+            behavior: HitTestBehavior.opaque,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: on
+                    ? AppColors.primary
+                    : AppColors.surfaceContainerLowest,
+                borderRadius: AppRadii.smAll,
+                border: Border.all(
+                  color: on ? AppColors.primary : AppColors.outlineVariant,
+                ),
               ),
-            ),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                _caps(context, label),
-                maxLines: 1,
-                style: AppTypography.labelSmall.copyWith(
-                  color: on ? AppColors.onPrimary : AppColors.onSurfaceVariant,
-                  fontWeight: on ? FontWeight.w800 : FontWeight.w600,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  _caps(context, label),
+                  maxLines: 1,
+                  style: AppTypography.labelSmall.copyWith(
+                    color: on
+                        ? AppColors.onPrimary
+                        : AppColors.onSurfaceVariant,
+                    fontWeight: on ? FontWeight.w800 : FontWeight.w600,
+                  ),
                 ),
               ),
             ),

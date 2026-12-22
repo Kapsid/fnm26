@@ -232,63 +232,66 @@ class FormationTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final accent = selected ? AppColors.primary : AppColors.outlineVariant;
-    return GestureDetector(
-      onTap: onTap,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Expanded(
-            child: Container(
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Expanded(
+              child: Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: selected
+                      ? AppColors.primary.withValues(alpha: 0.12)
+                      : AppColors.surfaceContainerLowest,
+                  borderRadius: AppRadii.smAll,
+                  border: Border.all(
+                    color: accent,
+                    width: selected ? 1.5 : 1,
+                  ),
+                ),
+                padding: const EdgeInsets.all(5),
+                child: CustomPaint(
+                  painter: _ShapePainter(
+                    layout: layoutOf(formation),
+                    color: selected
+                        ? AppColors.primary
+                        : AppColors.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 3),
+            // Scaled down rather than clipped. Four across on a narrow phone
+            // leaves about seventy points a tile, and the longest shapes
+            // ("4-1-2-1-2") are the ones a manager is least able to guess from
+            // half of themselves.
+            SizedBox(
               width: double.infinity,
-              decoration: BoxDecoration(
-                color: selected
-                    ? AppColors.primary.withValues(alpha: 0.12)
-                    : AppColors.surfaceContainerLowest,
-                borderRadius: AppRadii.smAll,
-                border: Border.all(
-                  color: accent,
-                  width: selected ? 1.5 : 1,
-                ),
-              ),
-              padding: const EdgeInsets.all(5),
-              child: CustomPaint(
-                painter: _ShapePainter(
-                  layout: layoutOf(formation),
-                  color: selected
-                      ? AppColors.primary
-                      : AppColors.onSurfaceVariant,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  formation.label,
+                  maxLines: 1,
+                  style: AppTypography.labelSmall.copyWith(
+                    color: selected
+                        ? AppColors.primary
+                        : AppColors.onSurfaceVariant,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(height: 3),
-          // Scaled down rather than clipped. Four across on a narrow phone
-          // leaves about seventy points a tile, and the longest shapes
-          // ("4-1-2-1-2") are the ones a manager is least able to guess from
-          // half of themselves.
-          SizedBox(
-            width: double.infinity,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                formation.label,
-                maxLines: 1,
-                style: AppTypography.labelSmall.copyWith(
-                  color: selected
-                      ? AppColors.primary
-                      : AppColors.onSurfaceVariant,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                ),
-              ),
-            ),
-          ),
-          if (showDrilling) ...[
-            const SizedBox(height: 4),
-            DrillingBar(familiarity: familiarity),
-            const SizedBox(height: 2),
-            DrillingLabel(familiarity: familiarity, align: TextAlign.center),
+            if (showDrilling) ...[
+              const SizedBox(height: 4),
+              DrillingBar(familiarity: familiarity),
+              const SizedBox(height: 2),
+              DrillingLabel(familiarity: familiarity, align: TextAlign.center),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

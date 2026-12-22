@@ -544,53 +544,56 @@ class _OppChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.sm,
-          vertical: 4,
-        ),
-        decoration: BoxDecoration(
-          color: selected
-              ? AppColors.secondaryContainer
-              : recommended
-              ? AppColors.primary.withValues(alpha: 0.10)
-              : AppColors.surfaceContainer,
-          borderRadius: AppRadii.smAll,
-          border: Border.all(
-            color: selected
-                ? AppColors.primary
-                : recommended
-                ? AppColors.primary.withValues(alpha: 0.55)
-                : AppColors.outlineVariant,
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.sm,
+            vertical: 4,
           ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            FlagDisc(code, size: 16, highlighted: selected || recommended),
-            const SizedBox(width: 4),
-            Text(
-              nationCodeLabel(code),
-              style: AppTypography.labelSmall.copyWith(
-                color: selected || recommended
-                    ? AppColors.primary
-                    : AppColors.onSurface,
-                fontWeight: selected || recommended
-                    ? FontWeight.w700
-                    : FontWeight.w400,
-              ),
+          decoration: BoxDecoration(
+            color: selected
+                ? AppColors.secondaryContainer
+                : recommended
+                ? AppColors.primary.withValues(alpha: 0.10)
+                : AppColors.surfaceContainer,
+            borderRadius: AppRadii.smAll,
+            border: Border.all(
+              color: selected
+                  ? AppColors.primary
+                  : recommended
+                  ? AppColors.primary.withValues(alpha: 0.55)
+                  : AppColors.outlineVariant,
             ),
-            if (recommended && !selected) ...[
-              const SizedBox(width: 3),
-              const Icon(
-                Icons.lightbulb_outline_rounded,
-                size: 11,
-                color: AppColors.primary,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              FlagDisc(code, size: 16, highlighted: selected || recommended),
+              const SizedBox(width: 4),
+              Text(
+                nationCodeLabel(code),
+                style: AppTypography.labelSmall.copyWith(
+                  color: selected || recommended
+                      ? AppColors.primary
+                      : AppColors.onSurface,
+                  fontWeight: selected || recommended
+                      ? FontWeight.w700
+                      : FontWeight.w400,
+                ),
               ),
+              if (recommended && !selected) ...[
+                const SizedBox(width: 3),
+                const Icon(
+                  Icons.lightbulb_outline_rounded,
+                  size: 11,
+                  color: AppColors.primary,
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

@@ -305,26 +305,29 @@ class _RegionFilter extends StatelessWidget {
     bool active,
     VoidCallback onTap,
   ) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        alignment: Alignment.center,
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-        decoration: BoxDecoration(
-          color: active
-              ? AppColors.secondaryContainer
-              : AppColors.surfaceContainer,
-          borderRadius: AppRadii.xlAll,
-          border: Border.all(
-            color: active ? AppColors.primary : AppColors.outlineVariant,
-          ),
-        ),
-        child: Text(
-          label,
-          style: AppTypography.labelSmall.copyWith(
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          alignment: Alignment.center,
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+          decoration: BoxDecoration(
             color: active
-                ? AppColors.onSecondaryContainer
-                : AppColors.onSurfaceVariant,
+                ? AppColors.secondaryContainer
+                : AppColors.surfaceContainer,
+            borderRadius: AppRadii.xlAll,
+            border: Border.all(
+              color: active ? AppColors.primary : AppColors.outlineVariant,
+            ),
+          ),
+          child: Text(
+            label,
+            style: AppTypography.labelSmall.copyWith(
+              color: active
+                  ? AppColors.onSecondaryContainer
+                  : AppColors.onSurfaceVariant,
+            ),
           ),
         ),
       ),
@@ -565,90 +568,93 @@ class RankRow extends StatelessWidget {
     final nameStyle = AppTypography.bodyMedium.copyWith(
       fontWeight: isPlayer ? FontWeight.w700 : null,
     );
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Container(
-        clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-          color: isPlayer
-              ? AppColors.surfaceContainerHigh
-              : AppColors.surfaceContainer,
-          borderRadius: radius,
-          border: border,
-        ),
-        child: Stack(
-          children: [
-            if (!first)
-              const PositionedDirectional(
-                start: 0,
-                end: 0,
-                top: 0,
-                height: 1,
-                child: ColoredBox(color: AppColors.surfaceContainerHighest),
-              ),
-            if (isPlayer)
-              const PositionedDirectional(
-                start: 0,
-                top: 0,
-                bottom: 0,
-                width: 3,
-                child: ColoredBox(color: AppColors.primary),
-              ),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 13,
-                vertical: _rowPadV,
-              ),
-              child: Row(
-                children: [
-                  // Room for three digits at the reader's text size; a
-                  // tighter fit shrinks the number rather than cut it (a
-                  // fixed 30 showed 194th as "19" under a larger text size).
-                  SizedBox(
-                    width: MediaQuery.textScalerOf(context).scale(30),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: AlignmentDirectional.centerStart,
-                      child: Text('$rank', maxLines: 1, style: nameStyle),
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: Container(
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            color: isPlayer
+                ? AppColors.surfaceContainerHigh
+                : AppColors.surfaceContainer,
+            borderRadius: radius,
+            border: border,
+          ),
+          child: Stack(
+            children: [
+              if (!first)
+                const PositionedDirectional(
+                  start: 0,
+                  end: 0,
+                  top: 0,
+                  height: 1,
+                  child: ColoredBox(color: AppColors.surfaceContainerHighest),
+                ),
+              if (isPlayer)
+                const PositionedDirectional(
+                  start: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: 3,
+                  child: ColoredBox(color: AppColors.primary),
+                ),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 13,
+                  vertical: _rowPadV,
+                ),
+                child: Row(
+                  children: [
+                    // Room for three digits at the reader's text size; a
+                    // tighter fit shrinks the number rather than cut it (a
+                    // fixed 30 showed 194th as "19" under a larger text size).
+                    SizedBox(
+                      width: MediaQuery.textScalerOf(context).scale(30),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text('$rank', maxLines: 1, style: nameStyle),
+                      ),
                     ),
-                  ),
-                  SizedBox(
-                    width: _movementWidth,
-                    child: RankMovement(movement),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  FlagDisc(nation.code, size: 22),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    // A name too long for the row gives way to its short
-                    // form ("Bosnia and Herzegovina" to "Bosnia"), or else
-                    // its code, rather than an ellipsis.
-                    child: WholeText(
-                      nation.name,
-                      shortText:
-                          NationShortNames.shortFor(
-                            nation.code,
-                            nation.name,
-                            Localizations.localeOf(context).languageCode,
-                          ) ??
-                          nation.shortCode,
-                      maxLines: 1,
-                      shrinkBeforeShortening: 1,
-                      breakWords: false,
-                      style: nameStyle,
+                    SizedBox(
+                      width: _movementWidth,
+                      child: RankMovement(movement),
                     ),
-                  ),
-                  if (isPlayer) ...[
                     const SizedBox(width: AppSpacing.sm),
-                    TacticalChip(l.rankingYourTeam),
+                    FlagDisc(nation.code, size: 22),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      // A name too long for the row gives way to its short
+                      // form ("Bosnia and Herzegovina" to "Bosnia"), or else
+                      // its code, rather than an ellipsis.
+                      child: WholeText(
+                        nation.name,
+                        shortText:
+                            NationShortNames.shortFor(
+                              nation.code,
+                              nation.name,
+                              Localizations.localeOf(context).languageCode,
+                            ) ??
+                            nation.shortCode,
+                        maxLines: 1,
+                        shrinkBeforeShortening: 1,
+                        breakWords: false,
+                        style: nameStyle,
+                      ),
+                    ),
+                    if (isPlayer) ...[
+                      const SizedBox(width: AppSpacing.sm),
+                      TacticalChip(l.rankingYourTeam),
+                    ],
+                    const SizedBox(width: 10),
+                    Text('$points', style: AppTypography.labelMedium),
                   ],
-                  const SizedBox(width: 10),
-                  Text('$points', style: AppTypography.labelMedium),
-                ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

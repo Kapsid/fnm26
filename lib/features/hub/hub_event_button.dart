@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
+import 'package:fnm/core/platform/desktop.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -35,6 +36,7 @@ import 'package:fnm/features/press/press_ticker.dart';
 import 'package:fnm/features/squad/grievance_providers.dart';
 import 'package:fnm/features/squad/grievance_sheet.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_app_frame.dart';
 import 'package:fnm/shared/tablet/adaptive_sheet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -119,6 +121,21 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
           ? null
           : () => _dispatch(context, ref, event),
     );
+    // Desktop: Enter is Continue on the hub. Only the button that carries
+    // the tour's key listens (one per screen), and only while the hub is
+    // the screen showing.
+    final enter = (widget.tourTarget ?? !widget.compact) && isDesktop;
+    final pressable = enter
+        ? DesktopEnterAction(
+            onEnter: busy ? null : button.onPressed,
+            active: () =>
+                GoRouter.of(
+                  context,
+                ).routerDelegate.currentConfiguration.uri.path ==
+                Routes.hub,
+            child: button,
+          )
+        : button;
     // A tournament he is out of, or never in, may be played out to its final
     // in one go instead of a round at a time.
     final simToFinal = !failed && event?.kind == HubEventKind.watchTournament;
@@ -136,7 +153,7 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
       if (assistant) {
         return Row(
           children: [
-            Expanded(child: button),
+            Expanded(child: pressable),
             IconButton(
               key: HubEventButton.assistantKey,
               tooltip: l.hubAssistantFriendly,
@@ -149,10 +166,10 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
           ],
         );
       }
-      if (!simToFinal) return button;
+      if (!simToFinal) return pressable;
       return Row(
         children: [
-          Expanded(child: button),
+          Expanded(child: pressable),
           IconButton(
             tooltip: l.hubSimToFinal,
             onPressed: busy ? null : simulate,
@@ -164,7 +181,7 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        button,
+        pressable,
         if (failed ? l.commonSomethingWentWrong : event?.subtitle
             case final subtitle?) ...[
           const SizedBox(height: AppSpacing.xs),

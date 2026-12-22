@@ -12,6 +12,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/app.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/layout/form_factor.dart';
+import 'package:fnm/core/platform/desktop.dart';
+import 'package:fnm/core/platform/desktop_window.dart';
 import 'package:fnm/core/theme/app_theme.dart';
 import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/shared/widgets/app_crash_box.dart';
@@ -37,6 +39,14 @@ void main() {
         AppLog.error('build', details.exception, details.stack);
         return const AppCrashBox();
       };
+      // The desktop game is always the tablet game: its window opens at a
+      // tablet size and cannot be made smaller than one (openDesktopWindow),
+      // so the shell and the tablet layouts are always there.
+      if (isDesktop) {
+        await openDesktopWindow();
+        runApp(const FnmRoot(formFactor: FormFactor.tablet));
+        return;
+      }
       // The form factor is read once, before anything is built: the router's
       // shape depends on it, and a tablet is held in landscape so it will not
       // change under us. It comes from the physical DISPLAY, not the window:

@@ -9,6 +9,8 @@ import 'dart:ui' show AppExitResponse;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/config/feature_flags.dart';
+import 'package:fnm/core/platform/desktop.dart';
+import 'package:fnm/core/platform/desktop_window.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/routing/back_navigation.dart';
 import 'package:fnm/core/theme/text_size.dart';
@@ -29,6 +31,7 @@ import 'package:fnm/features/studio/studio_theme.dart';
 import 'package:fnm/features/world_pack/incoming_file.dart';
 import 'package:fnm/features/world_pack/world_pack_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_app_frame.dart';
 import 'package:go_router/go_router.dart';
 
 /// Root application widget: wires theming and routing together.
@@ -48,6 +51,12 @@ class _FnmAppState extends ConsumerState<FnmApp> {
   /// Android's back button, heard ahead of the router.
   SystemBackHandler? _back;
 
+  /// The desktop window's fullscreen and bounds, kept in step (desktop only).
+  DesktopWindowSync? _window;
+
+  /// Read once: the desktop game or the mobile one.
+  late final bool _desktop = ref.read(isDesktopProvider);
+
   @override
   void initState() {
     super.initState();
@@ -60,6 +69,16 @@ class _FnmAppState extends ConsumerState<FnmApp> {
     }
     // Load persisted settings (sound & haptics) into their providers.
     unawaited(loadSettings(ref));
+    if (_desktop) {
+      // The window opened fullscreen or not from the same preference
+      // (openDesktopWindow); the Settings switch starts from it too.
+      unawaited(
+        readFullscreenPref().then((on) {
+          if (mounted) ref.read(fullscreenProvider.notifier).state = on;
+        }),
+      );
+      _window = DesktopWindowSync(ref.read)..attach();
+    }
     // The Studio's nation themes are gone: clear one an older version kept
     // (the app is drawn in its own look regardless; see [appThemeProvider]).
     unawaited(clearStoredStudioTheme());
@@ -131,6 +150,7 @@ class _FnmAppState extends ConsumerState<FnmApp> {
   @override
   void dispose() {
     _back?.dispose();
+    _window?.dispose();
     _routeListener?.call();
     _lifecycle?.dispose();
     super.dispose();
@@ -155,6 +175,9 @@ class _FnmAppState extends ConsumerState<FnmApp> {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: router,
+      // Desktop: mouse drag and the wheel on horizontal lists. Phones keep
+      // the default.
+      scrollBehavior: _desktop ? const DesktopScrollBehavior() : null,
       // Tells Android back goes somewhere on every screen but home: see
       // [SystemBackHandler].
       onNavigationNotification: _back!.onNavigationNotification,
@@ -167,14 +190,26 @@ class _FnmAppState extends ConsumerState<FnmApp> {
       //
       // So is a database edit that keeps failing to save: the editor's
       // screens come and go, and the save may fail after the last of them.
-      builder: (context, child) => PackSaveFailureListener(
-        child: IncomingFileListener(
-          child: AppTextScale(
-            size: textSize,
-            child: TourOverlay(child: child ?? const SizedBox.shrink()),
+      //
+      // On desktop the keyboard (Esc, fullscreen) and the width cap wrap it
+      // all.
+      builder: (context, child) {
+        final app = PackSaveFailureListener(
+          child: IncomingFileListener(
+            child: AppTextScale(
+              size: textSize,
+              child: TourOverlay(child: child ?? const SizedBox.shrink()),
+            ),
           ),
-        ),
-      ),
+        );
+        if (!_desktop) return app;
+        return DesktopKeyboard(
+          onEscape: _back!.escape,
+          onToggleFullscreen: () => unawaited(toggleFullscreen(ref.read)),
+          mac: isMacDesktop,
+          child: DesktopContentFrame(child: app),
+        );
+      },
     );
   }
 }

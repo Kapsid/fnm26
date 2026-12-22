@@ -5,11 +5,11 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:fnm/core/platform/app_data_dir.dart';
 import 'package:fnm/core/util/off_ui.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/db/raw_sqlite.dart';
 import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 
 /// Why a file offered for restore cannot be used.
 enum BackupRejection {
@@ -80,7 +80,7 @@ abstract final class SaveBackup {
 
   /// The safety copies' folder.
   static Future<Directory> safetyDirectory() async => Directory(
-    p.join((await getApplicationDocumentsDirectory()).path, safetyFolder),
+    p.join((await appDataDirectory()).path, safetyFolder),
   );
 
   /// When the save data was last written: the newer of the database file and
@@ -327,7 +327,7 @@ abstract final class SaveBackup {
 
   /// The database the app is actually running on.
   static Future<File> liveFile() async => File(
-    p.join((await getApplicationDocumentsDirectory()).path, liveFileName),
+    p.join((await appDataDirectory()).path, liveFileName),
   );
 
   /// Writes a consistent snapshot of [db] to [toPath].
