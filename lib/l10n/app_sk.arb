@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "Chcete hru podporiť aj po Unlimited? Toto je symbolické štúdio: hru nijako nemení, len pridáva vizuály.",
   "studioCardsAllCareers": "Všetky",
   "absenceUndrawnMatchIn": "{competition} (žreb ešte len bude)",
-  "absenceUndrawnMatch": "zápas, ktorý ešte nebol vyžrebovaný"
+  "absenceUndrawnMatch": "zápas, ktorý ešte nebol vyžrebovaný",
+  "settingsFullscreenTitle": "Celá obrazovka",
+  "settingsFullscreenBlurb": "Hra vyplní celú obrazovku. Skratka: F11 alebo Alt+Enter.",
+  "settingsFullscreenBlurbMac": "Hra vyplní celú obrazovku. Skratka: ⌃⌘F alebo zelené tlačidlo okna.",
+  "studioDesktopNote": "Balíčky podporovateľa sa v desktopovej hre zatiaľ nepredávajú.",
+  "shareSaveImage": "Uložiť obrázok",
+  "shareSavedImage": "Obrázok uložený",
+  "backupBlurbDesktop": "Všetky uložené hry sú v jednom súbore v tomto počítači a nič ich samo nezálohuje. Majte kópiu aj inde, aby vás pokazený disk alebo preinštalovanie nestáli kariéru.",
+  "backupExportDesktop": "ULOŽIŤ ZÁLOHU DO SÚBORU",
+  "backupShareHintDesktop": "Vytvorí jeden súbor so všetkými uloženými hrami a uloží ho, kam si vyberiete.",
+  "backupSafetySaveDesktop": "ULOŽIŤ KÓPIU",
+  "backupCrossPlatformHelpDesktop": "Prechádzate z telefónu alebo tabletu? Tam zálohujte do súboru a tu ho obnovte."
 }

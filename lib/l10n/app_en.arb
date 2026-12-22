@@ -37120,5 +37120,49 @@
   "absenceUndrawnMatch": "a match still to be drawn",
   "@absenceUndrawnMatch": {
     "description": "As absenceUndrawnMatchIn, when the competition is not known: a match whose draw the manager has not watched yet."
+  },
+  "settingsFullscreenTitle": "Fullscreen",
+  "@settingsFullscreenTitle": {
+    "description": "Desktop only: the Settings switch that puts the game window into fullscreen."
+  },
+  "settingsFullscreenBlurb": "Fill the whole screen. Shortcut: F11 or Alt+Enter.",
+  "@settingsFullscreenBlurb": {
+    "description": "Desktop (Windows, Linux) only: the fullscreen switch's description, with its keyboard shortcuts."
+  },
+  "settingsFullscreenBlurbMac": "Fill the whole screen. Shortcut: ⌃⌘F or the green window button.",
+  "@settingsFullscreenBlurbMac": {
+    "description": "Desktop (macOS) only: the fullscreen switch's description, with its keyboard shortcut and the window's green button."
+  },
+  "studioDesktopNote": "Supporter packs are not on sale in the desktop game yet.",
+  "@studioDesktopNote": {
+    "description": "Desktop only: shown on the Studio's Support tab in place of the buy buttons and Restore."
+  },
+  "shareSaveImage": "Save image",
+  "@shareSaveImage": {
+    "description": "Desktop only: the share sheet's one button, which saves the share image to a file the player picks."
+  },
+  "shareSavedImage": "Image saved",
+  "@shareSavedImage": {
+    "description": "Desktop only: snackbar after the share image was saved to a file."
+  },
+  "backupBlurbDesktop": "Every save lives in one file on this computer, and nothing backs it up on its own. Keep a copy somewhere else so a failed drive or a reinstall does not cost you a career.",
+  "@backupBlurbDesktop": {
+    "description": "Desktop only: the Backups card's intro (in place of backupBlurbNoAuto)."
+  },
+  "backupExportDesktop": "SAVE A BACKUP FILE",
+  "@backupExportDesktop": {
+    "description": "Desktop only: the Backups card's main button, which saves one backup file of every save where the player picks (uppercase, as backupExport)."
+  },
+  "backupShareHintDesktop": "Makes one backup file of every save and saves it wherever you choose.",
+  "@backupShareHintDesktop": {
+    "description": "Desktop only: the line under the main backup button (in place of backupShareHint)."
+  },
+  "backupSafetySaveDesktop": "SAVE A COPY",
+  "@backupSafetySaveDesktop": {
+    "description": "Desktop only: on a safety copy, the button that saves it to a file the player picks (uppercase, as backupSafetyShare)."
+  },
+  "backupCrossPlatformHelpDesktop": "Coming from a phone or tablet? Back up to a file there, then restore from that file here.",
+  "@backupCrossPlatformHelpDesktop": {
+    "description": "Desktop only: the Backups card's closing help line (in place of backupCrossPlatformHelp)."
   }
 }

@@ -23924,4 +23924,43 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'بازی‌ای که هنوز قرعه‌کشی نشده';
+
+  @override
+  String get settingsFullscreenTitle => 'تمام‌صفحه';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'بازی کل صفحه را پر می‌کند. میان‌بر: F11 یا Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'بازی کل صفحه را پر می‌کند. میان‌بر: ⌃⌘F یا دکمهٔ سبز پنجره.';
+
+  @override
+  String get studioDesktopNote =>
+      'بسته‌های هوادار هنوز در نسخهٔ رایانه فروخته نمی‌شوند.';
+
+  @override
+  String get shareSaveImage => 'ذخیرهٔ تصویر';
+
+  @override
+  String get shareSavedImage => 'تصویر ذخیره شد';
+
+  @override
+  String get backupBlurbDesktop =>
+      'همهٔ ذخیره‌ها در یک فایل روی این رایانه‌اند و هیچ چیز خودبه‌خود از آن‌ها پشتیبان نمی‌گیرد. یک نسخه جای دیگری نگه دارید تا خرابی دیسک یا نصب دوباره به قیمت یک دوران مربیگری تمام نشود.';
+
+  @override
+  String get backupExportDesktop => 'ذخیرهٔ فایل پشتیبان';
+
+  @override
+  String get backupShareHintDesktop =>
+      'یک فایل پشتیبان از همهٔ ذخیره‌ها می‌سازد و هر جا بخواهید ذخیره می‌کند.';
+
+  @override
+  String get backupSafetySaveDesktop => 'ذخیرهٔ یک نسخه';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'از گوشی یا تبلت می‌آیید؟ آنجا در یک فایل پشتیبان بگیرید و اینجا از همان فایل بازیابی کنید.';
 }

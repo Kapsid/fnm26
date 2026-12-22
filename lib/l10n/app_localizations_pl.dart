@@ -24162,4 +24162,43 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'mecz, który nie został jeszcze wylosowany';
+
+  @override
+  String get settingsFullscreenTitle => 'Pełny ekran';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'Gra wypełnia cały ekran. Skrót: F11 lub Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'Gra wypełnia cały ekran. Skrót: ⌃⌘F lub zielony przycisk okna.';
+
+  @override
+  String get studioDesktopNote =>
+      'Pakiety kibica nie są jeszcze w sprzedaży w grze na komputery.';
+
+  @override
+  String get shareSaveImage => 'Zapisz obraz';
+
+  @override
+  String get shareSavedImage => 'Obraz zapisany';
+
+  @override
+  String get backupBlurbDesktop =>
+      'Wszystkie zapisy są w jednym pliku na tym komputerze i nic samo ich nie kopiuje. Trzymaj kopię gdzie indziej, żeby awaria dysku czy ponowna instalacja nie kosztowały cię kariery.';
+
+  @override
+  String get backupExportDesktop => 'ZAPISZ PLIK KOPII';
+
+  @override
+  String get backupShareHintDesktop =>
+      'Tworzy jeden plik kopii wszystkich zapisów i zapisuje go, gdzie wybierzesz.';
+
+  @override
+  String get backupSafetySaveDesktop => 'ZAPISZ KOPIĘ';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'Przechodzisz z telefonu lub tabletu? Zrób tam kopię do pliku i przywróć ją tutaj.';
 }

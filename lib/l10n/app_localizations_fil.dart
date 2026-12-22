@@ -23994,4 +23994,43 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'isang laban na hindi pa nabubunot';
+
+  @override
+  String get settingsFullscreenTitle => 'Fullscreen';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'Pupunuin ang buong screen. Shortcut: F11 o Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'Pupunuin ang buong screen. Shortcut: ⌃⌘F o ang berdeng button ng window.';
+
+  @override
+  String get studioDesktopNote =>
+      'Hindi pa mabibili ang supporter packs sa desktop na laro.';
+
+  @override
+  String get shareSaveImage => 'I-save ang larawan';
+
+  @override
+  String get shareSavedImage => 'Na-save ang larawan';
+
+  @override
+  String get backupBlurbDesktop =>
+      'Nasa iisang file sa computer na ito ang lahat ng save, at walang kusang nagba-back up nito. Magtago ng kopya sa ibang lugar para hindi ka mawalan ng career dahil sa sirang drive o muling pag-install.';
+
+  @override
+  String get backupExportDesktop => 'I-SAVE ANG BACKUP FILE';
+
+  @override
+  String get backupShareHintDesktop =>
+      'Gumagawa ng isang backup file ng lahat ng save at sine-save ito kung saan mo gusto.';
+
+  @override
+  String get backupSafetySaveDesktop => 'I-SAVE ANG KOPYA';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'Galing sa phone o tablet? Mag-back up doon sa isang file, saka i-restore dito mula sa file na iyon.';
 }

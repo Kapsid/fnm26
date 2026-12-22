@@ -24378,4 +24378,43 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'zápas, ktorý ešte nebol vyžrebovaný';
+
+  @override
+  String get settingsFullscreenTitle => 'Celá obrazovka';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'Hra vyplní celú obrazovku. Skratka: F11 alebo Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'Hra vyplní celú obrazovku. Skratka: ⌃⌘F alebo zelené tlačidlo okna.';
+
+  @override
+  String get studioDesktopNote =>
+      'Balíčky podporovateľa sa v desktopovej hre zatiaľ nepredávajú.';
+
+  @override
+  String get shareSaveImage => 'Uložiť obrázok';
+
+  @override
+  String get shareSavedImage => 'Obrázok uložený';
+
+  @override
+  String get backupBlurbDesktop =>
+      'Všetky uložené hry sú v jednom súbore v tomto počítači a nič ich samo nezálohuje. Majte kópiu aj inde, aby vás pokazený disk alebo preinštalovanie nestáli kariéru.';
+
+  @override
+  String get backupExportDesktop => 'ULOŽIŤ ZÁLOHU DO SÚBORU';
+
+  @override
+  String get backupShareHintDesktop =>
+      'Vytvorí jeden súbor so všetkými uloženými hrami a uloží ho, kam si vyberiete.';
+
+  @override
+  String get backupSafetySaveDesktop => 'ULOŽIŤ KÓPIU';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'Prechádzate z telefónu alebo tabletu? Tam zálohujte do súboru a tu ho obnovte.';
 }

@@ -9,6 +9,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
+import 'package:fnm/core/platform/desktop.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
@@ -129,9 +130,10 @@ Future<void> shareCard(
       case ShareAction.save:
         switch (await saver(png, name)) {
           case ShareSaveResult.saved:
-            say(l.shareSavedToPhotos);
+            say(isDesktop ? l.shareSavedImage : l.shareSavedToPhotos);
+          // On desktop a cancelled save dialog: nothing to say.
           case ShareSaveResult.denied:
-            say(l.sharePhotosDenied);
+            if (!isDesktop) say(l.sharePhotosDenied);
           case ShareSaveResult.failed:
             say(l.shareFailed);
         }
@@ -259,47 +261,61 @@ class _FormatSheetState extends State<_FormatSheet> {
               ),
             ),
             const SizedBox(height: AppSpacing.md),
-            Row(
-              children: [
-                Expanded(
-                  child: SizedBox(
-                    height: 48,
-                    child: OutlinedButton.icon(
-                      key: ShareKeys.action(ShareAction.save),
-                      onPressed: () =>
-                          widget.onPick(_format, ShareAction.save, _variant),
-                      // The theme's outlined button reads as switched off
-                      // beside the filled one: give it the bright ink.
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.onSurface,
-                        side: const BorderSide(color: AppColors.primary),
-                      ),
-                      icon: const Icon(Icons.download_rounded, size: 18),
-                      label: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(l.shareSaveToPhotos, maxLines: 1),
+            // Desktop has neither a share sheet nor a photo gallery: one
+            // button saves the image where the player picks.
+            if (isDesktop)
+              SizedBox(
+                height: 48,
+                child: FilledButton.icon(
+                  key: ShareKeys.action(ShareAction.save),
+                  onPressed: () =>
+                      widget.onPick(_format, ShareAction.save, _variant),
+                  icon: const Icon(Icons.download_rounded, size: 18),
+                  label: Text(l.shareSaveImage, maxLines: 1),
+                ),
+              )
+            else
+              Row(
+                children: [
+                  Expanded(
+                    child: SizedBox(
+                      height: 48,
+                      child: OutlinedButton.icon(
+                        key: ShareKeys.action(ShareAction.save),
+                        onPressed: () =>
+                            widget.onPick(_format, ShareAction.save, _variant),
+                        // The theme's outlined button reads as switched off
+                        // beside the filled one: give it the bright ink.
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppColors.onSurface,
+                          side: const BorderSide(color: AppColors.primary),
+                        ),
+                        icon: const Icon(Icons.download_rounded, size: 18),
+                        label: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(l.shareSaveToPhotos, maxLines: 1),
+                        ),
                       ),
                     ),
                   ),
-                ),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: SizedBox(
-                    height: 48,
-                    child: FilledButton.icon(
-                      key: ShareKeys.action(ShareAction.share),
-                      onPressed: () =>
-                          widget.onPick(_format, ShareAction.share, _variant),
-                      icon: const Icon(Icons.ios_share, size: 18),
-                      label: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(l.shareButton, maxLines: 1),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: SizedBox(
+                      height: 48,
+                      child: FilledButton.icon(
+                        key: ShareKeys.action(ShareAction.share),
+                        onPressed: () =>
+                            widget.onPick(_format, ShareAction.share, _variant),
+                        icon: const Icon(Icons.ios_share, size: 18),
+                        label: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(l.shareButton, maxLines: 1),
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
-            ),
+                ],
+              ),
           ],
         ),
       ),

@@ -23889,4 +23889,43 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'egy még ki nem sorsolt mérkőzés';
+
+  @override
+  String get settingsFullscreenTitle => 'Teljes képernyő';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'Kitölti a teljes képernyőt. Billentyűparancs: F11 vagy Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'Kitölti a teljes képernyőt. Billentyűparancs: ⌃⌘F vagy az ablak zöld gombja.';
+
+  @override
+  String get studioDesktopNote =>
+      'A támogatói csomagok az asztali játékban még nem kaphatók.';
+
+  @override
+  String get shareSaveImage => 'Kép mentése';
+
+  @override
+  String get shareSavedImage => 'Kép mentve';
+
+  @override
+  String get backupBlurbDesktop =>
+      'Minden mentés egyetlen fájlban van ezen a számítógépen, és semmi sem menti magától. Tarts egy másolatot máshol is, hogy egy elromlott lemez vagy újratelepítés ne kerüljön egy karrierbe.';
+
+  @override
+  String get backupExportDesktop => 'BIZTONSÁGI FÁJL MENTÉSE';
+
+  @override
+  String get backupShareHintDesktop =>
+      'Egy biztonsági fájlt készít az összes mentésről, és oda menti, ahová választod.';
+
+  @override
+  String get backupSafetySaveDesktop => 'MÁSOLAT MENTÉSE';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'Telefonról vagy tabletről jössz? Ott ments fájlba, itt pedig állítsd vissza abból.';
 }

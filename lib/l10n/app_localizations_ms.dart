@@ -23929,4 +23929,43 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'perlawanan yang belum dicabut undi';
+
+  @override
+  String get settingsFullscreenTitle => 'Skrin penuh';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'Memenuhi seluruh skrin. Pintasan: F11 atau Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'Memenuhi seluruh skrin. Pintasan: ⌃⌘F atau butang hijau tetingkap.';
+
+  @override
+  String get studioDesktopNote =>
+      'Pek penyokong belum dijual dalam permainan desktop.';
+
+  @override
+  String get shareSaveImage => 'Simpan imej';
+
+  @override
+  String get shareSavedImage => 'Imej disimpan';
+
+  @override
+  String get backupBlurbDesktop =>
+      'Semua simpanan berada dalam satu fail pada komputer ini, dan tiada apa-apa yang menyandarkannya dengan sendiri. Simpan salinan di tempat lain supaya cakera rosak atau pemasangan semula tidak menyebabkan anda kehilangan kerjaya.';
+
+  @override
+  String get backupExportDesktop => 'SIMPAN FAIL SANDARAN';
+
+  @override
+  String get backupShareHintDesktop =>
+      'Membuat satu fail sandaran bagi semua simpanan dan menyimpannya di tempat pilihan anda.';
+
+  @override
+  String get backupSafetySaveDesktop => 'SIMPAN SALINAN';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'Beralih dari telefon atau tablet? Sandarkan ke fail di sana, kemudian pulihkan daripada fail itu di sini.';
 }

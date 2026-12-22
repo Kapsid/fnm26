@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "想在无限版之外继续支持游戏吗？这是一个象征性的工作室：它不会改变游戏中的任何内容，只会增加视觉效果。",
   "studioCardsAllCareers": "全部",
   "absenceUndrawnMatchIn": "{competition}（待抽签）",
-  "absenceUndrawnMatch": "尚未抽签的比赛"
+  "absenceUndrawnMatch": "尚未抽签的比赛",
+  "settingsFullscreenTitle": "全屏",
+  "settingsFullscreenBlurb": "填满整个屏幕。快捷键：F11 或 Alt+Enter。",
+  "settingsFullscreenBlurbMac": "填满整个屏幕。快捷键：⌃⌘F 或窗口的绿色按钮。",
+  "studioDesktopNote": "桌面版游戏暂不出售支持者礼包。",
+  "shareSaveImage": "保存图片",
+  "shareSavedImage": "图片已保存",
+  "backupBlurbDesktop": "所有存档都保存在这台电脑上的一个文件里，不会自动备份。请在别处保留一份副本，以免硬盘损坏或重装让你失去整段执教生涯。",
+  "backupExportDesktop": "保存备份文件",
+  "backupShareHintDesktop": "将所有存档生成一个备份文件，并保存到你选择的位置。",
+  "backupSafetySaveDesktop": "保存副本",
+  "backupCrossPlatformHelpDesktop": "从手机或平板转过来？先在那边备份到文件，再在这里用该文件恢复。"
 }

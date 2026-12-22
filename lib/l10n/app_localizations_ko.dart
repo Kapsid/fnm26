@@ -23193,4 +23193,40 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => '아직 추첨되지 않은 경기';
+
+  @override
+  String get settingsFullscreenTitle => '전체 화면';
+
+  @override
+  String get settingsFullscreenBlurb => '화면 전체를 채웁니다. 단축키: F11 또는 Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      '화면 전체를 채웁니다. 단축키: ⌃⌘F 또는 창의 초록색 버튼.';
+
+  @override
+  String get studioDesktopNote => '서포터 팩은 아직 데스크톱 게임에서 판매하지 않습니다.';
+
+  @override
+  String get shareSaveImage => '이미지 저장';
+
+  @override
+  String get shareSavedImage => '이미지를 저장했습니다';
+
+  @override
+  String get backupBlurbDesktop =>
+      '모든 저장 데이터는 이 컴퓨터의 파일 하나에 있으며, 자동으로 백업되지 않습니다. 드라이브 고장이나 재설치로 커리어를 잃지 않도록 다른 곳에 사본을 보관하세요.';
+
+  @override
+  String get backupExportDesktop => '백업 파일 저장';
+
+  @override
+  String get backupShareHintDesktop => '모든 저장 데이터를 백업 파일 하나로 만들어 원하는 곳에 저장합니다.';
+
+  @override
+  String get backupSafetySaveDesktop => '사본 저장';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      '휴대폰이나 태블릿에서 옮겨 오나요? 그쪽에서 파일로 백업한 뒤 여기서 그 파일로 복원하세요.';
 }

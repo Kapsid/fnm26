@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "Vuoi sostenere il gioco anche oltre Illimitato? Questo è uno studio simbolico: non cambia nulla nel gioco, aggiunge solo elementi visivi.",
   "studioCardsAllCareers": "Tutte",
   "absenceUndrawnMatchIn": "{competition} (sorteggio da fare)",
-  "absenceUndrawnMatch": "una partita ancora da sorteggiare"
+  "absenceUndrawnMatch": "una partita ancora da sorteggiare",
+  "settingsFullscreenTitle": "Schermo intero",
+  "settingsFullscreenBlurb": "Occupa tutto lo schermo. Scorciatoia: F11 o Alt+Invio.",
+  "settingsFullscreenBlurbMac": "Occupa tutto lo schermo. Scorciatoia: ⌃⌘F o il pulsante verde della finestra.",
+  "studioDesktopNote": "I pacchetti sostenitore non sono ancora in vendita nel gioco per desktop.",
+  "shareSaveImage": "Salva immagine",
+  "shareSavedImage": "Immagine salvata",
+  "backupBlurbDesktop": "Tutti i salvataggi stanno in un unico file su questo computer e niente li copia da solo. Tieni una copia altrove, così un disco guasto o una reinstallazione non ti costano una carriera.",
+  "backupExportDesktop": "SALVA UN FILE DI BACKUP",
+  "backupShareHintDesktop": "Crea un file di backup di tutti i salvataggi e lo salva dove vuoi.",
+  "backupSafetySaveDesktop": "SALVA UNA COPIA",
+  "backupCrossPlatformHelpDesktop": "Arrivi da un telefono o un tablet? Fai lì il backup su file, poi ripristinalo qui."
 }

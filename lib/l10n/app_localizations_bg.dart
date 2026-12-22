@@ -24027,4 +24027,43 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'мач, който още не е изтеглен';
+
+  @override
+  String get settingsFullscreenTitle => 'Цял екран';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'Играта заема целия екран. Клавишна комбинация: F11 или Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'Играта заема целия екран. Клавишна комбинация: ⌃⌘F или зеленият бутон на прозореца.';
+
+  @override
+  String get studioDesktopNote =>
+      'Пакетите за привърженици все още не се продават в компютърната версия.';
+
+  @override
+  String get shareSaveImage => 'Запази изображението';
+
+  @override
+  String get shareSavedImage => 'Изображението е запазено';
+
+  @override
+  String get backupBlurbDesktop =>
+      'Всички записи са в един файл на този компютър и нищо не ги архивира само. Пазете копие другаде, за да не ви струва кариера повреден диск или преинсталиране.';
+
+  @override
+  String get backupExportDesktop => 'ЗАПАЗИ ФАЙЛ С КОПИЕ';
+
+  @override
+  String get backupShareHintDesktop =>
+      'Създава един файл с копие на всички записи и го запазва, където изберете.';
+
+  @override
+  String get backupSafetySaveDesktop => 'ЗАПАЗИ КОПИЕ';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'Идвате от телефон или таблет? Архивирайте във файл там и го възстановете тук.';
 }

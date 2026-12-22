@@ -24076,4 +24076,43 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'um jogo ainda por sortear';
+
+  @override
+  String get settingsFullscreenTitle => 'Ecrã inteiro';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'Ocupa o ecrã todo. Atalho: F11 ou Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'Ocupa o ecrã todo. Atalho: ⌃⌘F ou o botão verde da janela.';
+
+  @override
+  String get studioDesktopNote =>
+      'Os pacotes de apoiante ainda não estão à venda no jogo para computador.';
+
+  @override
+  String get shareSaveImage => 'Guardar imagem';
+
+  @override
+  String get shareSavedImage => 'Imagem guardada';
+
+  @override
+  String get backupBlurbDesktop =>
+      'Todos os jogos gravados estão num único ficheiro neste computador e nada os copia sozinho. Guarda uma cópia noutro sítio para que um disco avariado ou uma reinstalação não te custem uma carreira.';
+
+  @override
+  String get backupExportDesktop => 'GUARDAR FICHEIRO DE CÓPIA';
+
+  @override
+  String get backupShareHintDesktop =>
+      'Cria um ficheiro de cópia de todos os jogos gravados e guarda-o onde escolheres.';
+
+  @override
+  String get backupSafetySaveDesktop => 'GUARDAR UMA CÓPIA';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'Vens de um telemóvel ou tablet? Faz lá a cópia para um ficheiro e restaura-o aqui.';
 }

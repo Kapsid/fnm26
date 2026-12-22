@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "Chcesz wesprzeć grę także poza Unlimited? To symboliczne studio: niczego nie zmienia w grze, dodaje tylko oprawę wizualną.",
   "studioCardsAllCareers": "Wszystkie",
   "absenceUndrawnMatchIn": "{competition} (losowanie wkrótce)",
-  "absenceUndrawnMatch": "mecz, który nie został jeszcze wylosowany"
+  "absenceUndrawnMatch": "mecz, który nie został jeszcze wylosowany",
+  "settingsFullscreenTitle": "Pełny ekran",
+  "settingsFullscreenBlurb": "Gra wypełnia cały ekran. Skrót: F11 lub Alt+Enter.",
+  "settingsFullscreenBlurbMac": "Gra wypełnia cały ekran. Skrót: ⌃⌘F lub zielony przycisk okna.",
+  "studioDesktopNote": "Pakiety kibica nie są jeszcze w sprzedaży w grze na komputery.",
+  "shareSaveImage": "Zapisz obraz",
+  "shareSavedImage": "Obraz zapisany",
+  "backupBlurbDesktop": "Wszystkie zapisy są w jednym pliku na tym komputerze i nic samo ich nie kopiuje. Trzymaj kopię gdzie indziej, żeby awaria dysku czy ponowna instalacja nie kosztowały cię kariery.",
+  "backupExportDesktop": "ZAPISZ PLIK KOPII",
+  "backupShareHintDesktop": "Tworzy jeden plik kopii wszystkich zapisów i zapisuje go, gdzie wybierzesz.",
+  "backupSafetySaveDesktop": "ZAPISZ KOPIĘ",
+  "backupCrossPlatformHelpDesktop": "Przechodzisz z telefonu lub tabletu? Zrób tam kopię do pliku i przywróć ją tutaj."
 }

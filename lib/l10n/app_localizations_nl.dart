@@ -24061,4 +24061,43 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'een wedstrijd die nog geloot moet worden';
+
+  @override
+  String get settingsFullscreenTitle => 'Volledig scherm';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'Vult het hele scherm. Sneltoets: F11 of Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'Vult het hele scherm. Sneltoets: ⌃⌘F of de groene vensterknop.';
+
+  @override
+  String get studioDesktopNote =>
+      'Supporterpakketten zijn in de desktopgame nog niet te koop.';
+
+  @override
+  String get shareSaveImage => 'Afbeelding opslaan';
+
+  @override
+  String get shareSavedImage => 'Afbeelding opgeslagen';
+
+  @override
+  String get backupBlurbDesktop =>
+      'Alle opgeslagen spellen staan in één bestand op deze computer, en niets maakt er vanzelf een back-up van. Bewaar ergens anders een kopie, zodat een kapotte schijf of herinstallatie je geen carrière kost.';
+
+  @override
+  String get backupExportDesktop => 'BACK-UPBESTAND OPSLAAN';
+
+  @override
+  String get backupShareHintDesktop =>
+      'Maakt één back-upbestand van alle spellen en slaat het op waar je wilt.';
+
+  @override
+  String get backupSafetySaveDesktop => 'KOPIE OPSLAAN';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'Kom je van een telefoon of tablet? Maak daar een back-up naar een bestand en zet dat bestand hier terug.';
 }

@@ -12,6 +12,8 @@ import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/config/contact.dart';
 import 'package:fnm/core/config/languages.dart';
 import 'package:fnm/core/layout/form_factor.dart';
+import 'package:fnm/core/platform/desktop.dart';
+import 'package:fnm/core/platform/desktop_window.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -179,6 +181,7 @@ class SettingsScreen extends ConsumerWidget {
           AppSpacing.marginMobile + MediaQuery.viewPaddingOf(context).bottom,
         ),
         children: const [
+          FullscreenCard(),
           _SoundHapticsCard(),
           SizedBox(height: AppSpacing.md),
           _LanguageCard(),
@@ -208,6 +211,50 @@ class SettingsScreen extends ConsumerWidget {
           SizedBox(height: AppSpacing.lg),
           _AboutFooter(),
         ],
+      ),
+    );
+  }
+}
+
+/// Fullscreen, on or off: the desktop game only (nothing at all on a phone
+/// or tablet). Remembered, and kept in step with F11, Alt+Enter, ⌃⌘F and the
+/// macOS green button. Carries its own gap below.
+class FullscreenCard extends ConsumerWidget {
+  const FullscreenCard({super.key});
+
+  static const Key switchKey = Key('settings.fullscreen');
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(isDesktopProvider)) return const SizedBox.shrink();
+    final l = AppLocalizations.of(context);
+    final on = ref.watch(fullscreenProvider);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.md),
+      child: AppCard(
+        padding: EdgeInsets.zero,
+        child: SwitchListTile(
+          key: switchKey,
+          value: on,
+          onChanged: (v) => unawaited(setFullscreen(ref.read, v)),
+          activeColor: AppColors.primary,
+          title: Text(
+            l.settingsFullscreenTitle,
+            style: AppTypography.bodyMedium,
+          ),
+          subtitle: Text(
+            isMacDesktop
+                ? l.settingsFullscreenBlurbMac
+                : l.settingsFullscreenBlurb,
+            style: AppTypography.labelSmall.copyWith(
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
+          secondary: const Icon(
+            Icons.fullscreen_rounded,
+            color: AppColors.primary,
+          ),
+        ),
       ),
     );
   }
@@ -1057,7 +1104,10 @@ class CommunityCard extends ConsumerWidget {
           ListTile(
             key: xKey,
             onTap: () => _open(context, ref, kXUrl),
-            leading: const Icon(Icons.alternate_email, color: AppColors.primary),
+            leading: const Icon(
+              Icons.alternate_email,
+              color: AppColors.primary,
+            ),
             title: const Text('X', style: AppTypography.bodyMedium),
             subtitle: Text(kXHandle, style: sub),
             trailing: const Icon(

@@ -23114,4 +23114,39 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => '尚未抽签的比赛';
+
+  @override
+  String get settingsFullscreenTitle => '全屏';
+
+  @override
+  String get settingsFullscreenBlurb => '填满整个屏幕。快捷键：F11 或 Alt+Enter。';
+
+  @override
+  String get settingsFullscreenBlurbMac => '填满整个屏幕。快捷键：⌃⌘F 或窗口的绿色按钮。';
+
+  @override
+  String get studioDesktopNote => '桌面版游戏暂不出售支持者礼包。';
+
+  @override
+  String get shareSaveImage => '保存图片';
+
+  @override
+  String get shareSavedImage => '图片已保存';
+
+  @override
+  String get backupBlurbDesktop =>
+      '所有存档都保存在这台电脑上的一个文件里，不会自动备份。请在别处保留一份副本，以免硬盘损坏或重装让你失去整段执教生涯。';
+
+  @override
+  String get backupExportDesktop => '保存备份文件';
+
+  @override
+  String get backupShareHintDesktop => '将所有存档生成一个备份文件，并保存到你选择的位置。';
+
+  @override
+  String get backupSafetySaveDesktop => '保存副本';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      '从手机或平板转过来？先在那边备份到文件，再在这里用该文件恢复。';
 }

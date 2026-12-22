@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "Wil je de game ook na Unlimited steunen? Dit is een symbolische studio: hij verandert niets aan het spel, hij voegt alleen visuals toe.",
   "studioCardsAllCareers": "Alle",
   "absenceUndrawnMatchIn": "{competition} (loting volgt)",
-  "absenceUndrawnMatch": "een wedstrijd die nog geloot moet worden"
+  "absenceUndrawnMatch": "een wedstrijd die nog geloot moet worden",
+  "settingsFullscreenTitle": "Volledig scherm",
+  "settingsFullscreenBlurb": "Vult het hele scherm. Sneltoets: F11 of Alt+Enter.",
+  "settingsFullscreenBlurbMac": "Vult het hele scherm. Sneltoets: ⌃⌘F of de groene vensterknop.",
+  "studioDesktopNote": "Supporterpakketten zijn in de desktopgame nog niet te koop.",
+  "shareSaveImage": "Afbeelding opslaan",
+  "shareSavedImage": "Afbeelding opgeslagen",
+  "backupBlurbDesktop": "Alle opgeslagen spellen staan in één bestand op deze computer, en niets maakt er vanzelf een back-up van. Bewaar ergens anders een kopie, zodat een kapotte schijf of herinstallatie je geen carrière kost.",
+  "backupExportDesktop": "BACK-UPBESTAND OPSLAAN",
+  "backupShareHintDesktop": "Maakt één back-upbestand van alle spellen en slaat het op waar je wilt.",
+  "backupSafetySaveDesktop": "KOPIE OPSLAAN",
+  "backupCrossPlatformHelpDesktop": "Kom je van een telefoon of tablet? Maak daar een back-up naar een bestand en zet dat bestand hier terug."
 }

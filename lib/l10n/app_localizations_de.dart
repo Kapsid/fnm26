@@ -24120,4 +24120,43 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'ein noch nicht ausgelostes Spiel';
+
+  @override
+  String get settingsFullscreenTitle => 'Vollbild';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'Füllt den ganzen Bildschirm. Tastenkürzel: F11 oder Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'Füllt den ganzen Bildschirm. Tastenkürzel: ⌃⌘F oder die grüne Fenstertaste.';
+
+  @override
+  String get studioDesktopNote =>
+      'Unterstützerpakete gibt es im Desktop-Spiel noch nicht zu kaufen.';
+
+  @override
+  String get shareSaveImage => 'Bild speichern';
+
+  @override
+  String get shareSavedImage => 'Bild gespeichert';
+
+  @override
+  String get backupBlurbDesktop =>
+      'Alle Spielstände liegen in einer Datei auf diesem Computer, und nichts sichert sie von selbst. Bewahre eine Kopie woanders auf, damit dich eine defekte Festplatte oder eine Neuinstallation keine Karriere kostet.';
+
+  @override
+  String get backupExportDesktop => 'SICHERUNGSDATEI SPEICHERN';
+
+  @override
+  String get backupShareHintDesktop =>
+      'Erstellt eine Sicherungsdatei aller Spielstände und speichert sie, wo du willst.';
+
+  @override
+  String get backupSafetySaveDesktop => 'KOPIE SPEICHERN';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'Du kommst vom Handy oder Tablet? Sichere dort in eine Datei und stelle sie hier wieder her.';
 }

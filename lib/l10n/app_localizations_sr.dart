@@ -24316,4 +24316,43 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'утакмица која још није извучена';
+
+  @override
+  String get settingsFullscreenTitle => 'Цео екран';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'Игра заузима цео екран. Пречица: F11 или Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'Игра заузима цео екран. Пречица: ⌃⌘F или зелено дугме прозора.';
+
+  @override
+  String get studioDesktopNote =>
+      'Пакети навијача се још не продају у верзији за рачунар.';
+
+  @override
+  String get shareSaveImage => 'Сачувај слику';
+
+  @override
+  String get shareSavedImage => 'Слика је сачувана';
+
+  @override
+  String get backupBlurbDesktop =>
+      'Све сачуване игре су у једној датотеци на овом рачунару и ништа их само не чува. Држите копију и негде другде да вас покварен диск или поновна инсталација не коштају каријере.';
+
+  @override
+  String get backupExportDesktop => 'САЧУВАЈ ДАТОТЕКУ КОПИЈЕ';
+
+  @override
+  String get backupShareHintDesktop =>
+      'Прави једну датотеку копије свих сачуваних игара и чува је где изаберете.';
+
+  @override
+  String get backupSafetySaveDesktop => 'САЧУВАЈ КОПИЈУ';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'Прелазите са телефона или таблета? Тамо направите копију у датотеку, а овде је вратите.';
 }

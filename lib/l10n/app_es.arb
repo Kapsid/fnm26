@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "¿Quieres apoyar el juego más allá de Ilimitado? Este es un estudio simbólico: no cambia nada del juego, solo añade elementos visuales.",
   "studioCardsAllCareers": "Todas",
   "absenceUndrawnMatchIn": "{competition} (sorteo pendiente)",
-  "absenceUndrawnMatch": "un partido aún por sortear"
+  "absenceUndrawnMatch": "un partido aún por sortear",
+  "settingsFullscreenTitle": "Pantalla completa",
+  "settingsFullscreenBlurb": "Ocupa toda la pantalla. Atajo: F11 o Alt+Intro.",
+  "settingsFullscreenBlurbMac": "Ocupa toda la pantalla. Atajo: ⌃⌘F o el botón verde de la ventana.",
+  "studioDesktopNote": "Los packs de apoyo aún no están a la venta en el juego de escritorio.",
+  "shareSaveImage": "Guardar imagen",
+  "shareSavedImage": "Imagen guardada",
+  "backupBlurbDesktop": "Todas las partidas están en un solo archivo en este ordenador y nada las respalda por sí solo. Guarda una copia en otro sitio para que un disco averiado o una reinstalación no te cuesten una carrera.",
+  "backupExportDesktop": "GUARDAR ARCHIVO DE COPIA",
+  "backupShareHintDesktop": "Crea un archivo de copia con todas las partidas y lo guarda donde elijas.",
+  "backupSafetySaveDesktop": "GUARDAR UNA COPIA",
+  "backupCrossPlatformHelpDesktop": "¿Vienes de un móvil o una tableta? Haz allí una copia en un archivo y restáurala aquí."
 }

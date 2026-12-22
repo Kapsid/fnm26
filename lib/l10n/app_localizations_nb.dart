@@ -23939,4 +23939,43 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'en kamp som ennå ikke er trukket';
+
+  @override
+  String get settingsFullscreenTitle => 'Fullskjerm';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'Fyller hele skjermen. Snarvei: F11 eller Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'Fyller hele skjermen. Snarvei: ⌃⌘F eller den grønne vindusknappen.';
+
+  @override
+  String get studioDesktopNote =>
+      'Supporterpakker kan ennå ikke kjøpes i dataspillet.';
+
+  @override
+  String get shareSaveImage => 'Lagre bilde';
+
+  @override
+  String get shareSavedImage => 'Bilde lagret';
+
+  @override
+  String get backupBlurbDesktop =>
+      'Alle lagrede spill ligger i én fil på denne datamaskinen, og ingenting tar sikkerhetskopi av dem av seg selv. Ha en kopi et annet sted, så en ødelagt disk eller en ny installasjon ikke koster deg en karriere.';
+
+  @override
+  String get backupExportDesktop => 'LAGRE SIKKERHETSKOPI';
+
+  @override
+  String get backupShareHintDesktop =>
+      'Lager én sikkerhetskopi av alle lagrede spill og lagrer den der du vil.';
+
+  @override
+  String get backupSafetySaveDesktop => 'LAGRE EN KOPI';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'Kommer du fra mobil eller nettbrett? Ta sikkerhetskopi til en fil der, og gjenopprett fra den her.';
 }

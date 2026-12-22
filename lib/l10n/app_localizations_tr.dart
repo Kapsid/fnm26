@@ -23860,4 +23860,43 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'kurası henüz çekilmemiş bir maç';
+
+  @override
+  String get settingsFullscreenTitle => 'Tam ekran';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'Tüm ekranı kaplar. Kısayol: F11 veya Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'Tüm ekranı kaplar. Kısayol: ⌃⌘F veya pencerenin yeşil düğmesi.';
+
+  @override
+  String get studioDesktopNote =>
+      'Destekçi paketleri masaüstü oyununda henüz satışta değil.';
+
+  @override
+  String get shareSaveImage => 'Görseli kaydet';
+
+  @override
+  String get shareSavedImage => 'Görsel kaydedildi';
+
+  @override
+  String get backupBlurbDesktop =>
+      'Tüm kayıtlar bu bilgisayarda tek bir dosyada durur ve hiçbir şey onları kendiliğinden yedeklemez. Bozulan bir disk ya da yeniden kurulum sana bir kariyere mal olmasın diye başka bir yerde de kopya tut.';
+
+  @override
+  String get backupExportDesktop => 'YEDEK DOSYASI KAYDET';
+
+  @override
+  String get backupShareHintDesktop =>
+      'Tüm kayıtların tek bir yedek dosyasını oluşturur ve seçtiğin yere kaydeder.';
+
+  @override
+  String get backupSafetySaveDesktop => 'KOPYA KAYDET';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'Telefondan ya da tabletten mi geliyorsun? Orada bir dosyaya yedekle, sonra burada o dosyadan geri yükle.';
 }

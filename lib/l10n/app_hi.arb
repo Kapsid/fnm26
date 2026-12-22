@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "क्या आप अनलिमिटेड के बाद भी गेम का समर्थन करना चाहते हैं? यह एक प्रतीकात्मक स्टूडियो है: यह गेम में कुछ नहीं बदलता, बस विज़ुअल जोड़ता है।",
   "studioCardsAllCareers": "सभी",
   "absenceUndrawnMatchIn": "{competition} (ड्रॉ अभी बाकी)",
-  "absenceUndrawnMatch": "एक मैच जिसका ड्रॉ अभी बाकी है"
+  "absenceUndrawnMatch": "एक मैच जिसका ड्रॉ अभी बाकी है",
+  "settingsFullscreenTitle": "फ़ुलस्क्रीन",
+  "settingsFullscreenBlurb": "पूरी स्क्रीन भर देता है। शॉर्टकट: F11 या Alt+Enter।",
+  "settingsFullscreenBlurbMac": "पूरी स्क्रीन भर देता है। शॉर्टकट: ⌃⌘F या विंडो का हरा बटन।",
+  "studioDesktopNote": "सपोर्टर पैक अभी डेस्कटॉप गेम में बिक्री पर नहीं हैं।",
+  "shareSaveImage": "इमेज सेव करें",
+  "shareSavedImage": "इमेज सेव हो गई",
+  "backupBlurbDesktop": "सभी सेव इस कंप्यूटर पर एक ही फ़ाइल में हैं, और कुछ भी अपने आप उनका बैकअप नहीं लेता। एक कॉपी कहीं और रखें, ताकि खराब ड्राइव या दोबारा इंस्टॉल करने से आपका करियर न जाए।",
+  "backupExportDesktop": "बैकअप फ़ाइल सेव करें",
+  "backupShareHintDesktop": "सभी सेव की एक बैकअप फ़ाइल बनाकर आपकी चुनी जगह पर सेव करता है।",
+  "backupSafetySaveDesktop": "एक कॉपी सेव करें",
+  "backupCrossPlatformHelpDesktop": "फ़ोन या टैबलेट से आ रहे हैं? वहाँ फ़ाइल में बैकअप लें, फिर यहाँ उसी फ़ाइल से रीस्टोर करें।"
 }

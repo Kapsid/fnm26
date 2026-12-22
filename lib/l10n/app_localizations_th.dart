@@ -23572,4 +23572,43 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'นัดที่ยังไม่ได้จับสลาก';
+
+  @override
+  String get settingsFullscreenTitle => 'เต็มหน้าจอ';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'แสดงเต็มทั้งหน้าจอ ปุ่มลัด: F11 หรือ Alt+Enter';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'แสดงเต็มทั้งหน้าจอ ปุ่มลัด: ⌃⌘F หรือปุ่มสีเขียวของหน้าต่าง';
+
+  @override
+  String get studioDesktopNote =>
+      'แพ็กผู้สนับสนุนยังไม่มีจำหน่ายในเกมเวอร์ชันคอมพิวเตอร์';
+
+  @override
+  String get shareSaveImage => 'บันทึกรูปภาพ';
+
+  @override
+  String get shareSavedImage => 'บันทึกรูปภาพแล้ว';
+
+  @override
+  String get backupBlurbDesktop =>
+      'เซฟทั้งหมดอยู่ในไฟล์เดียวบนคอมพิวเตอร์เครื่องนี้ และไม่มีอะไรสำรองให้เอง เก็บสำเนาไว้ที่อื่นด้วย เพื่อไม่ให้ดิสก์เสียหรือการติดตั้งใหม่ทำให้คุณเสียอาชีพการคุมทีม';
+
+  @override
+  String get backupExportDesktop => 'บันทึกไฟล์สำรอง';
+
+  @override
+  String get backupShareHintDesktop =>
+      'สร้างไฟล์สำรองหนึ่งไฟล์ของเซฟทั้งหมด แล้วบันทึกไว้ที่ที่คุณเลือก';
+
+  @override
+  String get backupSafetySaveDesktop => 'บันทึกสำเนา';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'ย้ายมาจากโทรศัพท์หรือแท็บเล็ต? สำรองเป็นไฟล์ที่เครื่องนั้น แล้วกู้คืนจากไฟล์นั้นที่นี่';
 }

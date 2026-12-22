@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "هل تريد دعم اللعبة إلى ما بعد الإصدار غير المحدود؟ هذا استوديو رمزي: لا يغيّر شيئًا في اللعبة، بل يضيف لمسات بصرية فقط.",
   "studioCardsAllCareers": "الكل",
   "absenceUndrawnMatchIn": "{competition} (القرعة قادمة)",
-  "absenceUndrawnMatch": "مباراة لم تُسحب قرعتها بعد"
+  "absenceUndrawnMatch": "مباراة لم تُسحب قرعتها بعد",
+  "settingsFullscreenTitle": "ملء الشاشة",
+  "settingsFullscreenBlurb": "تملأ اللعبة الشاشة كلها. الاختصار: F11 أو Alt+Enter.",
+  "settingsFullscreenBlurbMac": "تملأ اللعبة الشاشة كلها. الاختصار: ⌃⌘F أو زر النافذة الأخضر.",
+  "studioDesktopNote": "حزم المشجعين غير معروضة للبيع في نسخة الكمبيوتر بعد.",
+  "shareSaveImage": "حفظ الصورة",
+  "shareSavedImage": "تم حفظ الصورة",
+  "backupBlurbDesktop": "كل المحفوظات في ملف واحد على هذا الكمبيوتر، ولا شيء ينسخها احتياطيا من تلقاء نفسه. احتفظ بنسخة في مكان آخر حتى لا يكلفك قرص معطل أو إعادة تثبيت مسيرة كاملة.",
+  "backupExportDesktop": "حفظ ملف نسخة احتياطية",
+  "backupShareHintDesktop": "ينشئ ملف نسخة احتياطية واحدا لكل المحفوظات ويحفظه حيث تختار.",
+  "backupSafetySaveDesktop": "حفظ نسخة",
+  "backupCrossPlatformHelpDesktop": "قادم من هاتف أو جهاز لوحي؟ انسخ احتياطيا إلى ملف هناك، ثم استعده من الملف هنا."
 }

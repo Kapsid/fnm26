@@ -12,6 +12,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
+import 'package:fnm/core/platform/desktop.dart';
+import 'package:fnm/core/platform/desktop_files.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/features/share/share_card_kit.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -28,7 +30,18 @@ typedef ShareImageSink =
     Future<void> Function(Uint8List png, String fileName, Rect? origin);
 
 final Provider<ShareImageSink> shareImageSinkProvider =
-    Provider<ShareImageSink>((ref) => _shareToPlatform);
+    Provider<ShareImageSink>(
+      (ref) => isDesktop ? _saveImageToFile : _shareToPlatform,
+    );
+
+/// Desktop has no share sheet: the image is saved where the player picks.
+Future<void> _saveImageToFile(
+  Uint8List png,
+  String fileName,
+  Rect? origin,
+) async {
+  await saveBytesAs(png, fileName);
+}
 
 Future<void> _shareToPlatform(
   Uint8List png,
@@ -56,7 +69,21 @@ typedef ShareImageSaver =
     Future<ShareSaveResult> Function(Uint8List png, String name);
 
 final Provider<ShareImageSaver> shareImageSaverProvider =
-    Provider<ShareImageSaver>((ref) => _saveToGallery);
+    Provider<ShareImageSaver>(
+      (ref) => isDesktop ? _saveToChosenFile : _saveToGallery,
+    );
+
+/// Desktop has no photo gallery: a save dialog stands in for it. A
+/// cancelled dialog reads as denied, which says nothing was saved.
+Future<ShareSaveResult> _saveToChosenFile(Uint8List png, String name) async {
+  try {
+    final saved = await saveBytesAs(png, '$name.png');
+    return saved ? ShareSaveResult.saved : ShareSaveResult.denied;
+  } on Object catch (e, st) {
+    AppLog.error('share-save', e, st);
+    return ShareSaveResult.failed;
+  }
+}
 
 Future<ShareSaveResult> _saveToGallery(Uint8List png, String name) async {
   try {

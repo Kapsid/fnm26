@@ -23953,4 +23953,43 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'en kamp, der endnu ikke er trukket lod om';
+
+  @override
+  String get settingsFullscreenTitle => 'Fuld skærm';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'Fylder hele skærmen. Genvej: F11 eller Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'Fylder hele skærmen. Genvej: ⌃⌘F eller vinduets grønne knap.';
+
+  @override
+  String get studioDesktopNote =>
+      'Supporterpakker kan endnu ikke købes i computerspillet.';
+
+  @override
+  String get shareSaveImage => 'Gem billede';
+
+  @override
+  String get shareSavedImage => 'Billede gemt';
+
+  @override
+  String get backupBlurbDesktop =>
+      'Alle gemte spil ligger i én fil på denne computer, og intet tager backup af dem af sig selv. Gem en kopi et andet sted, så en defekt disk eller en geninstallation ikke koster dig en karriere.';
+
+  @override
+  String get backupExportDesktop => 'GEM BACKUPFIL';
+
+  @override
+  String get backupShareHintDesktop =>
+      'Laver én backupfil af alle gemte spil og gemmer den, hvor du vil.';
+
+  @override
+  String get backupSafetySaveDesktop => 'GEM EN KOPI';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'Kommer du fra en telefon eller tablet? Tag backup til en fil der, og gendan fra den her.';
 }

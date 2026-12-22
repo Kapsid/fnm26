@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/layout/form_factor.dart';
+import 'package:fnm/core/platform/desktop.dart';
+import 'package:fnm/core/platform/desktop_files.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -428,6 +430,11 @@ Future<void> _backupAll(
   final from = origin ?? shareOriginOf(context);
   try {
     final file = await ref.read(saveBackupServiceProvider).export();
+    // Desktop has no share sheet: the file goes where the manager saves it.
+    if (isDesktop) {
+      await saveFileAs(file);
+      return;
+    }
     await SharePlus.instance.share(
       ShareParams(
         files: [XFile(file.path)],
@@ -455,6 +462,10 @@ Future<void> _shareCareer(
   final from = origin ?? shareOriginOf(context);
   try {
     final file = await ref.read(careerTransferServiceProvider).export(careerId);
+    if (isDesktop) {
+      await saveFileAs(file);
+      return;
+    }
     await SharePlus.instance.share(
       ShareParams(
         files: [XFile(file.path)],

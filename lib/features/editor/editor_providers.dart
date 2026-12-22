@@ -12,6 +12,8 @@ import 'package:flutter/widgets.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
+import 'package:fnm/core/platform/desktop.dart';
+import 'package:fnm/core/platform/desktop_files.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/repositories/pack_history_repository.dart';
@@ -219,6 +221,10 @@ typedef EditorPackExporter =
 final Provider<EditorPackExporter> editorPackExporterProvider = Provider(
   (ref) => (packId, {required subject, origin}) async {
     final file = await ref.read(worldPackServiceProvider).export(packId);
+    if (isDesktop) {
+      await saveFileAs(file);
+      return;
+    }
     await SharePlus.instance.share(
       ShareParams(
         files: [XFile(file.path, mimeType: PackCodec.mimeType)],
@@ -243,6 +249,10 @@ typedef EditorFileExporter =
 
 final Provider<EditorFileExporter> editorFileExporterProvider = Provider(
   (ref) => (bytes, fileName, {required subject, origin}) async {
+    if (isDesktop) {
+      await saveBytesAs(bytes, fileName);
+      return;
+    }
     final dir = await getTemporaryDirectory();
     final file = File(p.join(dir.path, fileName));
     await file.writeAsBytes(bytes, flush: true);

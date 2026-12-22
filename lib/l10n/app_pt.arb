@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "Quer apoiar o jogo além do modo sem limites? Este é um estúdio simbólico: não muda nada no jogo, só acrescenta visuais.",
   "studioCardsAllCareers": "Todas",
   "absenceUndrawnMatchIn": "{competition} (sorteio por fazer)",
-  "absenceUndrawnMatch": "um jogo ainda por sortear"
+  "absenceUndrawnMatch": "um jogo ainda por sortear",
+  "settingsFullscreenTitle": "Ecrã inteiro",
+  "settingsFullscreenBlurb": "Ocupa o ecrã todo. Atalho: F11 ou Alt+Enter.",
+  "settingsFullscreenBlurbMac": "Ocupa o ecrã todo. Atalho: ⌃⌘F ou o botão verde da janela.",
+  "studioDesktopNote": "Os pacotes de apoiante ainda não estão à venda no jogo para computador.",
+  "shareSaveImage": "Guardar imagem",
+  "shareSavedImage": "Imagem guardada",
+  "backupBlurbDesktop": "Todos os jogos gravados estão num único ficheiro neste computador e nada os copia sozinho. Guarda uma cópia noutro sítio para que um disco avariado ou uma reinstalação não te custem uma carreira.",
+  "backupExportDesktop": "GUARDAR FICHEIRO DE CÓPIA",
+  "backupShareHintDesktop": "Cria um ficheiro de cópia de todos os jogos gravados e guarda-o onde escolheres.",
+  "backupSafetySaveDesktop": "GUARDAR UMA CÓPIA",
+  "backupCrossPlatformHelpDesktop": "Vens de um telemóvel ou tablet? Faz lá a cópia para um ficheiro e restaura-o aqui."
 }

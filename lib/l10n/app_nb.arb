@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "Vil du støtte spillet utover Unlimited? Dette er et symbolsk studio: det endrer ingenting i spillet, det legger bare til det visuelle.",
   "studioCardsAllCareers": "Alle",
   "absenceUndrawnMatchIn": "{competition} (trekning gjenstår)",
-  "absenceUndrawnMatch": "en kamp som ennå ikke er trukket"
+  "absenceUndrawnMatch": "en kamp som ennå ikke er trukket",
+  "settingsFullscreenTitle": "Fullskjerm",
+  "settingsFullscreenBlurb": "Fyller hele skjermen. Snarvei: F11 eller Alt+Enter.",
+  "settingsFullscreenBlurbMac": "Fyller hele skjermen. Snarvei: ⌃⌘F eller den grønne vindusknappen.",
+  "studioDesktopNote": "Supporterpakker kan ennå ikke kjøpes i dataspillet.",
+  "shareSaveImage": "Lagre bilde",
+  "shareSavedImage": "Bilde lagret",
+  "backupBlurbDesktop": "Alle lagrede spill ligger i én fil på denne datamaskinen, og ingenting tar sikkerhetskopi av dem av seg selv. Ha en kopi et annet sted, så en ødelagt disk eller en ny installasjon ikke koster deg en karriere.",
+  "backupExportDesktop": "LAGRE SIKKERHETSKOPI",
+  "backupShareHintDesktop": "Lager én sikkerhetskopi av alle lagrede spill og lagrer den der du vil.",
+  "backupSafetySaveDesktop": "LAGRE EN KOPI",
+  "backupCrossPlatformHelpDesktop": "Kommer du fra mobil eller nettbrett? Ta sikkerhetskopi til en fil der, og gjenopprett fra den her."
 }

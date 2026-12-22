@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "Gusto mo bang suportahan ang laro lampas pa sa Unlimited? Isa itong simbolikong studio: wala itong binabago sa laro, nagdadagdag lang ito ng mga biswal.",
   "studioCardsAllCareers": "Lahat",
   "absenceUndrawnMatchIn": "{competition} (darating pa ang draw)",
-  "absenceUndrawnMatch": "isang laban na hindi pa nabubunot"
+  "absenceUndrawnMatch": "isang laban na hindi pa nabubunot",
+  "settingsFullscreenTitle": "Fullscreen",
+  "settingsFullscreenBlurb": "Pupunuin ang buong screen. Shortcut: F11 o Alt+Enter.",
+  "settingsFullscreenBlurbMac": "Pupunuin ang buong screen. Shortcut: ⌃⌘F o ang berdeng button ng window.",
+  "studioDesktopNote": "Hindi pa mabibili ang supporter packs sa desktop na laro.",
+  "shareSaveImage": "I-save ang larawan",
+  "shareSavedImage": "Na-save ang larawan",
+  "backupBlurbDesktop": "Nasa iisang file sa computer na ito ang lahat ng save, at walang kusang nagba-back up nito. Magtago ng kopya sa ibang lugar para hindi ka mawalan ng career dahil sa sirang drive o muling pag-install.",
+  "backupExportDesktop": "I-SAVE ANG BACKUP FILE",
+  "backupShareHintDesktop": "Gumagawa ng isang backup file ng lahat ng save at sine-save ito kung saan mo gusto.",
+  "backupSafetySaveDesktop": "I-SAVE ANG KOPYA",
+  "backupCrossPlatformHelpDesktop": "Galing sa phone o tablet? Mag-back up doon sa isang file, saka i-restore dito mula sa file na iyon."
 }

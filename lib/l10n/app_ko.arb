@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "무제한 이후에도 게임을 응원하고 싶으신가요? 이곳은 상징적인 스튜디오입니다. 게임에는 아무 영향이 없고 비주얼만 더해 줍니다.",
   "studioCardsAllCareers": "전체",
   "absenceUndrawnMatchIn": "{competition} (추첨 예정)",
-  "absenceUndrawnMatch": "아직 추첨되지 않은 경기"
+  "absenceUndrawnMatch": "아직 추첨되지 않은 경기",
+  "settingsFullscreenTitle": "전체 화면",
+  "settingsFullscreenBlurb": "화면 전체를 채웁니다. 단축키: F11 또는 Alt+Enter.",
+  "settingsFullscreenBlurbMac": "화면 전체를 채웁니다. 단축키: ⌃⌘F 또는 창의 초록색 버튼.",
+  "studioDesktopNote": "서포터 팩은 아직 데스크톱 게임에서 판매하지 않습니다.",
+  "shareSaveImage": "이미지 저장",
+  "shareSavedImage": "이미지를 저장했습니다",
+  "backupBlurbDesktop": "모든 저장 데이터는 이 컴퓨터의 파일 하나에 있으며, 자동으로 백업되지 않습니다. 드라이브 고장이나 재설치로 커리어를 잃지 않도록 다른 곳에 사본을 보관하세요.",
+  "backupExportDesktop": "백업 파일 저장",
+  "backupShareHintDesktop": "모든 저장 데이터를 백업 파일 하나로 만들어 원하는 곳에 저장합니다.",
+  "backupSafetySaveDesktop": "사본 저장",
+  "backupCrossPlatformHelpDesktop": "휴대폰이나 태블릿에서 옮겨 오나요? 그쪽에서 파일로 백업한 뒤 여기서 그 파일로 복원하세요."
 }

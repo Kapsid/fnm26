@@ -23850,4 +23850,43 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'एक मैच जिसका ड्रॉ अभी बाकी है';
+
+  @override
+  String get settingsFullscreenTitle => 'फ़ुलस्क्रीन';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'पूरी स्क्रीन भर देता है। शॉर्टकट: F11 या Alt+Enter।';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'पूरी स्क्रीन भर देता है। शॉर्टकट: ⌃⌘F या विंडो का हरा बटन।';
+
+  @override
+  String get studioDesktopNote =>
+      'सपोर्टर पैक अभी डेस्कटॉप गेम में बिक्री पर नहीं हैं।';
+
+  @override
+  String get shareSaveImage => 'इमेज सेव करें';
+
+  @override
+  String get shareSavedImage => 'इमेज सेव हो गई';
+
+  @override
+  String get backupBlurbDesktop =>
+      'सभी सेव इस कंप्यूटर पर एक ही फ़ाइल में हैं, और कुछ भी अपने आप उनका बैकअप नहीं लेता। एक कॉपी कहीं और रखें, ताकि खराब ड्राइव या दोबारा इंस्टॉल करने से आपका करियर न जाए।';
+
+  @override
+  String get backupExportDesktop => 'बैकअप फ़ाइल सेव करें';
+
+  @override
+  String get backupShareHintDesktop =>
+      'सभी सेव की एक बैकअप फ़ाइल बनाकर आपकी चुनी जगह पर सेव करता है।';
+
+  @override
+  String get backupSafetySaveDesktop => 'एक कॉपी सेव करें';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'फ़ोन या टैबलेट से आ रहे हैं? वहाँ फ़ाइल में बैकअप लें, फिर यहाँ उसी फ़ाइल से रीस्टोर करें।';
 }

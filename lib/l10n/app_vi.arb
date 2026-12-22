@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "Bạn muốn ủng hộ trò chơi nhiều hơn cả Unlimited? Đây là một studio mang tính biểu tượng: không thay đổi gì trong trò chơi, chỉ thêm phần hình ảnh.",
   "studioCardsAllCareers": "Tất cả",
   "absenceUndrawnMatchIn": "{competition} (chưa bốc thăm)",
-  "absenceUndrawnMatch": "một trận đấu chưa được bốc thăm"
+  "absenceUndrawnMatch": "một trận đấu chưa được bốc thăm",
+  "settingsFullscreenTitle": "Toàn màn hình",
+  "settingsFullscreenBlurb": "Lấp đầy toàn bộ màn hình. Phím tắt: F11 hoặc Alt+Enter.",
+  "settingsFullscreenBlurbMac": "Lấp đầy toàn bộ màn hình. Phím tắt: ⌃⌘F hoặc nút xanh lá của cửa sổ.",
+  "studioDesktopNote": "Gói cổ động viên chưa được bán trong bản game máy tính.",
+  "shareSaveImage": "Lưu ảnh",
+  "shareSavedImage": "Đã lưu ảnh",
+  "backupBlurbDesktop": "Mọi bản lưu nằm trong một tệp trên máy tính này và không có gì tự sao lưu chúng. Hãy giữ một bản sao ở nơi khác để ổ đĩa hỏng hay cài lại máy không làm bạn mất cả sự nghiệp.",
+  "backupExportDesktop": "LƯU TỆP SAO LƯU",
+  "backupShareHintDesktop": "Tạo một tệp sao lưu của mọi bản lưu và lưu nó vào nơi bạn chọn.",
+  "backupSafetySaveDesktop": "LƯU MỘT BẢN SAO",
+  "backupCrossPlatformHelpDesktop": "Chuyển từ điện thoại hoặc máy tính bảng? Sao lưu ra tệp ở đó rồi khôi phục từ tệp đó ở đây."
 }

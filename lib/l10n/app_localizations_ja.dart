@@ -23126,4 +23126,40 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'まだ抽選されていない試合';
+
+  @override
+  String get settingsFullscreenTitle => 'フルスクリーン';
+
+  @override
+  String get settingsFullscreenBlurb => '画面全体に表示します。ショートカット：F11 または Alt+Enter。';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      '画面全体に表示します。ショートカット：⌃⌘F またはウインドウの緑のボタン。';
+
+  @override
+  String get studioDesktopNote => 'サポーターパックはデスクトップ版ではまだ販売していません。';
+
+  @override
+  String get shareSaveImage => '画像を保存';
+
+  @override
+  String get shareSavedImage => '画像を保存しました';
+
+  @override
+  String get backupBlurbDesktop =>
+      'すべてのセーブはこのコンピューター上の1つのファイルにあり、自動ではバックアップされません。ドライブの故障や再インストールでキャリアを失わないよう、別の場所にコピーを保管してください。';
+
+  @override
+  String get backupExportDesktop => 'バックアップファイルを保存';
+
+  @override
+  String get backupShareHintDesktop => 'すべてのセーブを1つのバックアップファイルにまとめ、選んだ場所に保存します。';
+
+  @override
+  String get backupSafetySaveDesktop => 'コピーを保存';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'スマートフォンやタブレットから移行しますか？そちらでファイルにバックアップし、ここでそのファイルから復元してください。';
 }

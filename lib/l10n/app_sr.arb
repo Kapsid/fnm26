@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "Желиш ли да подржиш игру и после Unlimited? Ово је симболичан студио: ништа не мења у игри, само додаје визуелне елементе.",
   "studioCardsAllCareers": "Све",
   "absenceUndrawnMatchIn": "{competition} (жреб тек следи)",
-  "absenceUndrawnMatch": "утакмица која још није извучена"
+  "absenceUndrawnMatch": "утакмица која још није извучена",
+  "settingsFullscreenTitle": "Цео екран",
+  "settingsFullscreenBlurb": "Игра заузима цео екран. Пречица: F11 или Alt+Enter.",
+  "settingsFullscreenBlurbMac": "Игра заузима цео екран. Пречица: ⌃⌘F или зелено дугме прозора.",
+  "studioDesktopNote": "Пакети навијача се још не продају у верзији за рачунар.",
+  "shareSaveImage": "Сачувај слику",
+  "shareSavedImage": "Слика је сачувана",
+  "backupBlurbDesktop": "Све сачуване игре су у једној датотеци на овом рачунару и ништа их само не чува. Држите копију и негде другде да вас покварен диск или поновна инсталација не коштају каријере.",
+  "backupExportDesktop": "САЧУВАЈ ДАТОТЕКУ КОПИЈЕ",
+  "backupShareHintDesktop": "Прави једну датотеку копије свих сачуваних игара и чува је где изаберете.",
+  "backupSafetySaveDesktop": "САЧУВАЈ КОПИЈУ",
+  "backupCrossPlatformHelpDesktop": "Прелазите са телефона или таблета? Тамо направите копију у датотеку, а овде је вратите."
 }

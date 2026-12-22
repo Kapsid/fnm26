@@ -24236,4 +24236,43 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'матч, который ещё не разыгран жеребьёвкой';
+
+  @override
+  String get settingsFullscreenTitle => 'Полный экран';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'Игра занимает весь экран. Сочетание клавиш: F11 или Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'Игра занимает весь экран. Сочетание клавиш: ⌃⌘F или зелёная кнопка окна.';
+
+  @override
+  String get studioDesktopNote =>
+      'Наборы болельщика пока не продаются в версии для компьютера.';
+
+  @override
+  String get shareSaveImage => 'Сохранить изображение';
+
+  @override
+  String get shareSavedImage => 'Изображение сохранено';
+
+  @override
+  String get backupBlurbDesktop =>
+      'Все сохранения хранятся в одном файле на этом компьютере, и сами по себе они не копируются. Держите копию в другом месте, чтобы сломанный диск или переустановка не стоили вам карьеры.';
+
+  @override
+  String get backupExportDesktop => 'СОХРАНИТЬ ФАЙЛ КОПИИ';
+
+  @override
+  String get backupShareHintDesktop =>
+      'Создаёт один файл копии всех сохранений и сохраняет его, куда вы выберете.';
+
+  @override
+  String get backupSafetySaveDesktop => 'СОХРАНИТЬ КОПИЮ';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'Переходите с телефона или планшета? Сделайте там копию в файл, а здесь восстановите из него.';
 }

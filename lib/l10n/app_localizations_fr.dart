@@ -24155,4 +24155,43 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'un match pas encore tiré au sort';
+
+  @override
+  String get settingsFullscreenTitle => 'Plein écran';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'Remplit tout l’écran. Raccourci : F11 ou Alt+Entrée.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'Remplit tout l’écran. Raccourci : ⌃⌘F ou le bouton vert de la fenêtre.';
+
+  @override
+  String get studioDesktopNote =>
+      'Les packs de soutien ne sont pas encore en vente dans le jeu sur ordinateur.';
+
+  @override
+  String get shareSaveImage => 'Enregistrer l’image';
+
+  @override
+  String get shareSavedImage => 'Image enregistrée';
+
+  @override
+  String get backupBlurbDesktop =>
+      'Toutes les sauvegardes tiennent dans un seul fichier sur cet ordinateur, et rien ne les sauvegarde tout seul. Gardez une copie ailleurs pour qu’un disque en panne ou une réinstallation ne vous coûte pas une carrière.';
+
+  @override
+  String get backupExportDesktop => 'ENREGISTRER UN FICHIER DE SAUVEGARDE';
+
+  @override
+  String get backupShareHintDesktop =>
+      'Crée un fichier de sauvegarde de toutes vos parties et l’enregistre où vous voulez.';
+
+  @override
+  String get backupSafetySaveDesktop => 'ENREGISTRER UNE COPIE';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'Vous venez d’un téléphone ou d’une tablette ? Sauvegardez dans un fichier là-bas, puis restaurez ce fichier ici.';
 }

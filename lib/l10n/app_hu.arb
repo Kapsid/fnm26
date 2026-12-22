@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "Az Unlimiteden túl is támogatnád a játékot? Ez egy jelképes stúdió: semmit sem változtat a játékon, csak látványelemeket ad hozzá.",
   "studioCardsAllCareers": "Mind",
   "absenceUndrawnMatchIn": "{competition} (a sorsolás még hátravan)",
-  "absenceUndrawnMatch": "egy még ki nem sorsolt mérkőzés"
+  "absenceUndrawnMatch": "egy még ki nem sorsolt mérkőzés",
+  "settingsFullscreenTitle": "Teljes képernyő",
+  "settingsFullscreenBlurb": "Kitölti a teljes képernyőt. Billentyűparancs: F11 vagy Alt+Enter.",
+  "settingsFullscreenBlurbMac": "Kitölti a teljes képernyőt. Billentyűparancs: ⌃⌘F vagy az ablak zöld gombja.",
+  "studioDesktopNote": "A támogatói csomagok az asztali játékban még nem kaphatók.",
+  "shareSaveImage": "Kép mentése",
+  "shareSavedImage": "Kép mentve",
+  "backupBlurbDesktop": "Minden mentés egyetlen fájlban van ezen a számítógépen, és semmi sem menti magától. Tarts egy másolatot máshol is, hogy egy elromlott lemez vagy újratelepítés ne kerüljön egy karrierbe.",
+  "backupExportDesktop": "BIZTONSÁGI FÁJL MENTÉSE",
+  "backupShareHintDesktop": "Egy biztonsági fájlt készít az összes mentésről, és oda menti, ahová választod.",
+  "backupSafetySaveDesktop": "MÁSOLAT MENTÉSE",
+  "backupCrossPlatformHelpDesktop": "Telefonról vagy tabletről jössz? Ott ments fájlba, itt pedig állítsd vissza abból."
 }

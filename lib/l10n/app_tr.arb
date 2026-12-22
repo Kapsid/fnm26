@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "Oyunu Unlimited'ın ötesinde de desteklemek ister misin? Bu sembolik bir stüdyo: oyunda hiçbir şeyi değiştirmez, yalnızca görsel öğeler ekler.",
   "studioCardsAllCareers": "Tümü",
   "absenceUndrawnMatchIn": "{competition} (kura henüz çekilmedi)",
-  "absenceUndrawnMatch": "kurası henüz çekilmemiş bir maç"
+  "absenceUndrawnMatch": "kurası henüz çekilmemiş bir maç",
+  "settingsFullscreenTitle": "Tam ekran",
+  "settingsFullscreenBlurb": "Tüm ekranı kaplar. Kısayol: F11 veya Alt+Enter.",
+  "settingsFullscreenBlurbMac": "Tüm ekranı kaplar. Kısayol: ⌃⌘F veya pencerenin yeşil düğmesi.",
+  "studioDesktopNote": "Destekçi paketleri masaüstü oyununda henüz satışta değil.",
+  "shareSaveImage": "Görseli kaydet",
+  "shareSavedImage": "Görsel kaydedildi",
+  "backupBlurbDesktop": "Tüm kayıtlar bu bilgisayarda tek bir dosyada durur ve hiçbir şey onları kendiliğinden yedeklemez. Bozulan bir disk ya da yeniden kurulum sana bir kariyere mal olmasın diye başka bir yerde de kopya tut.",
+  "backupExportDesktop": "YEDEK DOSYASI KAYDET",
+  "backupShareHintDesktop": "Tüm kayıtların tek bir yedek dosyasını oluşturur ve seçtiğin yere kaydeder.",
+  "backupSafetySaveDesktop": "KOPYA KAYDET",
+  "backupCrossPlatformHelpDesktop": "Telefondan ya da tabletten mi geliyorsun? Orada bir dosyaya yedekle, sonra burada o dosyadan geri yükle."
 }

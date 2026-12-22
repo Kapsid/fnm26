@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "Haluatko tukea peliä vielä Unlimitedin jälkeenkin? Tämä on symbolinen studio: se ei muuta pelissä mitään, se vain lisää visuaalista ilmettä.",
   "studioCardsAllCareers": "Kaikki",
   "absenceUndrawnMatchIn": "{competition} (arvonta tulossa)",
-  "absenceUndrawnMatch": "ottelu, jota ei ole vielä arvottu"
+  "absenceUndrawnMatch": "ottelu, jota ei ole vielä arvottu",
+  "settingsFullscreenTitle": "Koko näyttö",
+  "settingsFullscreenBlurb": "Täyttää koko näytön. Pikanäppäin: F11 tai Alt+Enter.",
+  "settingsFullscreenBlurbMac": "Täyttää koko näytön. Pikanäppäin: ⌃⌘F tai ikkunan vihreä painike.",
+  "studioDesktopNote": "Kannattajapaketteja ei vielä myydä tietokonepelissä.",
+  "shareSaveImage": "Tallenna kuva",
+  "shareSavedImage": "Kuva tallennettu",
+  "backupBlurbDesktop": "Kaikki tallennukset ovat yhdessä tiedostossa tällä tietokoneella, eikä mikään varmuuskopioi niitä itsestään. Pidä kopio muuallakin, ettei hajonnut levy tai uudelleenasennus maksa sinulle uraa.",
+  "backupExportDesktop": "TALLENNA VARMUUSKOPIO",
+  "backupShareHintDesktop": "Tekee kaikista tallennuksista yhden varmuuskopiotiedoston ja tallentaa sen valitsemaasi paikkaan.",
+  "backupSafetySaveDesktop": "TALLENNA KOPIO",
+  "backupCrossPlatformHelpDesktop": "Tuletko puhelimesta tai tabletista? Varmuuskopioi siellä tiedostoon ja palauta se täällä."
 }

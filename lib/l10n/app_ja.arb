@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "無制限版のほかにもゲームを応援したいですか？ここは象徴的なスタジオです。ゲームには一切影響せず、ビジュアルを追加するだけです。",
   "studioCardsAllCareers": "すべて",
   "absenceUndrawnMatchIn": "{competition}（抽選待ち）",
-  "absenceUndrawnMatch": "まだ抽選されていない試合"
+  "absenceUndrawnMatch": "まだ抽選されていない試合",
+  "settingsFullscreenTitle": "フルスクリーン",
+  "settingsFullscreenBlurb": "画面全体に表示します。ショートカット：F11 または Alt+Enter。",
+  "settingsFullscreenBlurbMac": "画面全体に表示します。ショートカット：⌃⌘F またはウインドウの緑のボタン。",
+  "studioDesktopNote": "サポーターパックはデスクトップ版ではまだ販売していません。",
+  "shareSaveImage": "画像を保存",
+  "shareSavedImage": "画像を保存しました",
+  "backupBlurbDesktop": "すべてのセーブはこのコンピューター上の1つのファイルにあり、自動ではバックアップされません。ドライブの故障や再インストールでキャリアを失わないよう、別の場所にコピーを保管してください。",
+  "backupExportDesktop": "バックアップファイルを保存",
+  "backupShareHintDesktop": "すべてのセーブを1つのバックアップファイルにまとめ、選んだ場所に保存します。",
+  "backupSafetySaveDesktop": "コピーを保存",
+  "backupCrossPlatformHelpDesktop": "スマートフォンやタブレットから移行しますか？そちらでファイルにバックアップし、ここでそのファイルから復元してください。"
 }

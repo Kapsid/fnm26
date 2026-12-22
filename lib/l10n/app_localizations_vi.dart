@@ -23795,4 +23795,43 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'một trận đấu chưa được bốc thăm';
+
+  @override
+  String get settingsFullscreenTitle => 'Toàn màn hình';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'Lấp đầy toàn bộ màn hình. Phím tắt: F11 hoặc Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'Lấp đầy toàn bộ màn hình. Phím tắt: ⌃⌘F hoặc nút xanh lá của cửa sổ.';
+
+  @override
+  String get studioDesktopNote =>
+      'Gói cổ động viên chưa được bán trong bản game máy tính.';
+
+  @override
+  String get shareSaveImage => 'Lưu ảnh';
+
+  @override
+  String get shareSavedImage => 'Đã lưu ảnh';
+
+  @override
+  String get backupBlurbDesktop =>
+      'Mọi bản lưu nằm trong một tệp trên máy tính này và không có gì tự sao lưu chúng. Hãy giữ một bản sao ở nơi khác để ổ đĩa hỏng hay cài lại máy không làm bạn mất cả sự nghiệp.';
+
+  @override
+  String get backupExportDesktop => 'LƯU TỆP SAO LƯU';
+
+  @override
+  String get backupShareHintDesktop =>
+      'Tạo một tệp sao lưu của mọi bản lưu và lưu nó vào nơi bạn chọn.';
+
+  @override
+  String get backupSafetySaveDesktop => 'LƯU MỘT BẢN SAO';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'Chuyển từ điện thoại hoặc máy tính bảng? Sao lưu ra tệp ở đó rồi khôi phục từ tệp đó ở đây.';
 }

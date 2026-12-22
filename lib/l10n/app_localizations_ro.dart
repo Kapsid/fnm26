@@ -24398,4 +24398,43 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'un meci încă netras la sorți';
+
+  @override
+  String get settingsFullscreenTitle => 'Ecran complet';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'Ocupă tot ecranul. Comandă rapidă: F11 sau Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'Ocupă tot ecranul. Comandă rapidă: ⌃⌘F sau butonul verde al ferestrei.';
+
+  @override
+  String get studioDesktopNote =>
+      'Pachetele de suporter nu sunt încă de vânzare în jocul pentru desktop.';
+
+  @override
+  String get shareSaveImage => 'Salvează imaginea';
+
+  @override
+  String get shareSavedImage => 'Imagine salvată';
+
+  @override
+  String get backupBlurbDesktop =>
+      'Toate salvările stau într-un singur fișier pe acest computer și nimic nu le copiază singur. Păstrează o copie și în altă parte, ca un disc defect sau o reinstalare să nu te coste o carieră.';
+
+  @override
+  String get backupExportDesktop => 'SALVEAZĂ UN FIȘIER DE BACKUP';
+
+  @override
+  String get backupShareHintDesktop =>
+      'Creează un fișier de backup cu toate salvările și îl salvează unde alegi.';
+
+  @override
+  String get backupSafetySaveDesktop => 'SALVEAZĂ O COPIE';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'Vii de pe telefon sau tabletă? Fă acolo backup într-un fișier, apoi restaurează-l aici.';
 }

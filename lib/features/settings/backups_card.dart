@@ -9,6 +9,8 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
+import 'package:fnm/core/platform/desktop.dart';
+import 'package:fnm/core/platform/desktop_files.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
@@ -74,6 +76,15 @@ class _BackupsCardState extends ConsumerState<BackupsCard> {
     try {
       final file = await ref.read(saveBackupServiceProvider).export();
       if (!mounted) return;
+      // Desktop has no share sheet: saved where the manager picks, and a
+      // cancelled dialog is no backup made.
+      if (isDesktop) {
+        if (await saveFileAs(file)) {
+          await settings.recordBackup(DateTime.now());
+          if (mounted) _say(l.backupExported);
+        }
+        return;
+      }
       final result = await SharePlus.instance.share(
         ShareParams(
           files: [XFile(file.path)],
@@ -164,6 +175,10 @@ class _BackupsCardState extends ConsumerState<BackupsCard> {
     if (_busy || _asking) return;
     final l = AppLocalizations.of(context);
     try {
+      if (isDesktop) {
+        await saveFileAs(copy);
+        return;
+      }
       await SharePlus.instance.share(
         ShareParams(
           files: [XFile(copy.path)],
@@ -253,7 +268,14 @@ class _BackupsCardState extends ConsumerState<BackupsCard> {
           const SizedBox(height: AppSpacing.xs),
           // No automatic backup on this device (Android): the intro must not
           // point at a switch below that isn't there.
-          Text(kind == null ? l.backupBlurbNoAuto : l.backupBlurb, style: sub),
+          Text(
+            isDesktop
+                ? l.backupBlurbDesktop
+                : kind == null
+                ? l.backupBlurbNoAuto
+                : l.backupBlurb,
+            style: sub,
+          ),
           const SizedBox(height: AppSpacing.sm),
           Text(
             last == null
@@ -265,13 +287,18 @@ class _BackupsCardState extends ConsumerState<BackupsCard> {
           const SizedBox(height: AppSpacing.md),
           Builder(
             builder: (button) => PrimaryButton(
-              label: l.backupExport,
-              icon: Icons.cloud_upload_outlined,
+              label: isDesktop ? l.backupExportDesktop : l.backupExport,
+              icon: isDesktop
+                  ? Icons.save_alt_rounded
+                  : Icons.cloud_upload_outlined,
               onPressed: _busy ? null : () => _export(shareOriginOf(button)),
             ),
           ),
           const SizedBox(height: AppSpacing.xs),
-          Text(l.backupShareHint, style: sub),
+          Text(
+            isDesktop ? l.backupShareHintDesktop : l.backupShareHint,
+            style: sub,
+          ),
           const SizedBox(height: AppSpacing.sm),
           _OutlinedRow(
             label: l.backupRestore,
@@ -329,7 +356,9 @@ class _BackupsCardState extends ConsumerState<BackupsCard> {
             subtitle: Text(l.backupRemindersBlurb, style: sub),
           ),
           Text(
-            l.backupCrossPlatformHelp,
+            isDesktop
+                ? l.backupCrossPlatformHelpDesktop
+                : l.backupCrossPlatformHelp,
             key: BackupsCard.helpKey,
             style: sub,
           ),
@@ -391,7 +420,11 @@ class _SafetyCopies extends ConsumerWidget {
                       onPressed: busy
                           ? null
                           : () => onShare(copy, shareOriginOf(button)),
-                      child: Text(l.backupSafetyShare),
+                      child: Text(
+                        isDesktop
+                            ? l.backupSafetySaveDesktop
+                            : l.backupSafetyShare,
+                      ),
                     ),
                   ),
                 ],

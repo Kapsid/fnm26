@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "อยากสนับสนุนเกมต่อจาก Unlimited ไหม? นี่คือสตูดิโอเชิงสัญลักษณ์: ไม่เปลี่ยนแปลงอะไรในเกม แค่เพิ่มงานภาพเท่านั้น",
   "studioCardsAllCareers": "ทั้งหมด",
   "absenceUndrawnMatchIn": "{competition} (รอการจับสลาก)",
-  "absenceUndrawnMatch": "นัดที่ยังไม่ได้จับสลาก"
+  "absenceUndrawnMatch": "นัดที่ยังไม่ได้จับสลาก",
+  "settingsFullscreenTitle": "เต็มหน้าจอ",
+  "settingsFullscreenBlurb": "แสดงเต็มทั้งหน้าจอ ปุ่มลัด: F11 หรือ Alt+Enter",
+  "settingsFullscreenBlurbMac": "แสดงเต็มทั้งหน้าจอ ปุ่มลัด: ⌃⌘F หรือปุ่มสีเขียวของหน้าต่าง",
+  "studioDesktopNote": "แพ็กผู้สนับสนุนยังไม่มีจำหน่ายในเกมเวอร์ชันคอมพิวเตอร์",
+  "shareSaveImage": "บันทึกรูปภาพ",
+  "shareSavedImage": "บันทึกรูปภาพแล้ว",
+  "backupBlurbDesktop": "เซฟทั้งหมดอยู่ในไฟล์เดียวบนคอมพิวเตอร์เครื่องนี้ และไม่มีอะไรสำรองให้เอง เก็บสำเนาไว้ที่อื่นด้วย เพื่อไม่ให้ดิสก์เสียหรือการติดตั้งใหม่ทำให้คุณเสียอาชีพการคุมทีม",
+  "backupExportDesktop": "บันทึกไฟล์สำรอง",
+  "backupShareHintDesktop": "สร้างไฟล์สำรองหนึ่งไฟล์ของเซฟทั้งหมด แล้วบันทึกไว้ที่ที่คุณเลือก",
+  "backupSafetySaveDesktop": "บันทึกสำเนา",
+  "backupCrossPlatformHelpDesktop": "ย้ายมาจากโทรศัพท์หรือแท็บเล็ต? สำรองเป็นไฟล์ที่เครื่องนั้น แล้วกู้คืนจากไฟล์นั้นที่นี่"
 }

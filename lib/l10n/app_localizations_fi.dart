@@ -24032,4 +24032,43 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'ottelu, jota ei ole vielä arvottu';
+
+  @override
+  String get settingsFullscreenTitle => 'Koko näyttö';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'Täyttää koko näytön. Pikanäppäin: F11 tai Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'Täyttää koko näytön. Pikanäppäin: ⌃⌘F tai ikkunan vihreä painike.';
+
+  @override
+  String get studioDesktopNote =>
+      'Kannattajapaketteja ei vielä myydä tietokonepelissä.';
+
+  @override
+  String get shareSaveImage => 'Tallenna kuva';
+
+  @override
+  String get shareSavedImage => 'Kuva tallennettu';
+
+  @override
+  String get backupBlurbDesktop =>
+      'Kaikki tallennukset ovat yhdessä tiedostossa tällä tietokoneella, eikä mikään varmuuskopioi niitä itsestään. Pidä kopio muuallakin, ettei hajonnut levy tai uudelleenasennus maksa sinulle uraa.';
+
+  @override
+  String get backupExportDesktop => 'TALLENNA VARMUUSKOPIO';
+
+  @override
+  String get backupShareHintDesktop =>
+      'Tekee kaikista tallennuksista yhden varmuuskopiotiedoston ja tallentaa sen valitsemaasi paikkaan.';
+
+  @override
+  String get backupSafetySaveDesktop => 'TALLENNA KOPIO';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'Tuletko puhelimesta tai tabletista? Varmuuskopioi siellä tiedostoon ja palauta se täällä.';
 }

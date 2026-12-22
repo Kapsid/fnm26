@@ -36608,6 +36608,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'a match still to be drawn'**
   String get absenceUndrawnMatch;
+
+  /// Desktop only: the Settings switch that puts the game window into fullscreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Fullscreen'**
+  String get settingsFullscreenTitle;
+
+  /// Desktop (Windows, Linux) only: the fullscreen switch's description, with its keyboard shortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill the whole screen. Shortcut: F11 or Alt+Enter.'**
+  String get settingsFullscreenBlurb;
+
+  /// Desktop (macOS) only: the fullscreen switch's description, with its keyboard shortcut and the window's green button.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill the whole screen. Shortcut: ⌃⌘F or the green window button.'**
+  String get settingsFullscreenBlurbMac;
+
+  /// Desktop only: shown on the Studio's Support tab in place of the buy buttons and Restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Supporter packs are not on sale in the desktop game yet.'**
+  String get studioDesktopNote;
+
+  /// Desktop only: the share sheet's one button, which saves the share image to a file the player picks.
+  ///
+  /// In en, this message translates to:
+  /// **'Save image'**
+  String get shareSaveImage;
+
+  /// Desktop only: snackbar after the share image was saved to a file.
+  ///
+  /// In en, this message translates to:
+  /// **'Image saved'**
+  String get shareSavedImage;
+
+  /// Desktop only: the Backups card's intro (in place of backupBlurbNoAuto).
+  ///
+  /// In en, this message translates to:
+  /// **'Every save lives in one file on this computer, and nothing backs it up on its own. Keep a copy somewhere else so a failed drive or a reinstall does not cost you a career.'**
+  String get backupBlurbDesktop;
+
+  /// Desktop only: the Backups card's main button, which saves one backup file of every save where the player picks (uppercase, as backupExport).
+  ///
+  /// In en, this message translates to:
+  /// **'SAVE A BACKUP FILE'**
+  String get backupExportDesktop;
+
+  /// Desktop only: the line under the main backup button (in place of backupShareHint).
+  ///
+  /// In en, this message translates to:
+  /// **'Makes one backup file of every save and saves it wherever you choose.'**
+  String get backupShareHintDesktop;
+
+  /// Desktop only: on a safety copy, the button that saves it to a file the player picks (uppercase, as backupSafetyShare).
+  ///
+  /// In en, this message translates to:
+  /// **'SAVE A COPY'**
+  String get backupSafetySaveDesktop;
+
+  /// Desktop only: the Backups card's closing help line (in place of backupCrossPlatformHelp).
+  ///
+  /// In en, this message translates to:
+  /// **'Coming from a phone or tablet? Back up to a file there, then restore from that file here.'**
+  String get backupCrossPlatformHelpDesktop;
 }
 
 class _AppLocalizationsDelegate

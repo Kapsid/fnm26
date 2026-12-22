@@ -23852,4 +23852,43 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'laga yang belum diundi';
+
+  @override
+  String get settingsFullscreenTitle => 'Layar penuh';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'Memenuhi seluruh layar. Pintasan: F11 atau Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'Memenuhi seluruh layar. Pintasan: ⌃⌘F atau tombol hijau jendela.';
+
+  @override
+  String get studioDesktopNote =>
+      'Paket pendukung belum dijual di game desktop.';
+
+  @override
+  String get shareSaveImage => 'Simpan gambar';
+
+  @override
+  String get shareSavedImage => 'Gambar disimpan';
+
+  @override
+  String get backupBlurbDesktop =>
+      'Semua simpanan ada di satu file di komputer ini, dan tidak ada yang mencadangkannya sendiri. Simpan salinan di tempat lain agar disk rusak atau instal ulang tidak membuatmu kehilangan karier.';
+
+  @override
+  String get backupExportDesktop => 'SIMPAN FILE CADANGAN';
+
+  @override
+  String get backupShareHintDesktop =>
+      'Membuat satu file cadangan dari semua simpanan dan menyimpannya di tempat pilihanmu.';
+
+  @override
+  String get backupSafetySaveDesktop => 'SIMPAN SALINAN';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'Pindah dari ponsel atau tablet? Cadangkan ke file di sana, lalu pulihkan dari file itu di sini.';
 }

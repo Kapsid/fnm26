@@ -23945,4 +23945,43 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'en match som ännu inte är lottad';
+
+  @override
+  String get settingsFullscreenTitle => 'Helskärm';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'Fyller hela skärmen. Kortkommando: F11 eller Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'Fyller hela skärmen. Kortkommando: ⌃⌘F eller fönstrets gröna knapp.';
+
+  @override
+  String get studioDesktopNote =>
+      'Supporterpaket går ännu inte att köpa i datorspelet.';
+
+  @override
+  String get shareSaveImage => 'Spara bild';
+
+  @override
+  String get shareSavedImage => 'Bilden sparad';
+
+  @override
+  String get backupBlurbDesktop =>
+      'Alla sparade spel ligger i en fil på den här datorn, och inget säkerhetskopierar dem av sig självt. Ha en kopia någon annanstans så att en trasig disk eller en ominstallation inte kostar dig en karriär.';
+
+  @override
+  String get backupExportDesktop => 'SPARA SÄKERHETSKOPIA';
+
+  @override
+  String get backupShareHintDesktop =>
+      'Gör en säkerhetskopia av alla sparade spel och sparar den där du väljer.';
+
+  @override
+  String get backupSafetySaveDesktop => 'SPARA EN KOPIA';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'Kommer du från en mobil eller surfplatta? Säkerhetskopiera till en fil där och återställ från den här.';
 }

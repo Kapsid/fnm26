@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "Mahu menyokong permainan ini melebihi Tanpa Had? Ini studio simbolik: ia tidak mengubah apa-apa dalam permainan, hanya menambah visual.",
   "studioCardsAllCareers": "Semua",
   "absenceUndrawnMatchIn": "{competition} (cabutan akan datang)",
-  "absenceUndrawnMatch": "perlawanan yang belum dicabut undi"
+  "absenceUndrawnMatch": "perlawanan yang belum dicabut undi",
+  "settingsFullscreenTitle": "Skrin penuh",
+  "settingsFullscreenBlurb": "Memenuhi seluruh skrin. Pintasan: F11 atau Alt+Enter.",
+  "settingsFullscreenBlurbMac": "Memenuhi seluruh skrin. Pintasan: ⌃⌘F atau butang hijau tetingkap.",
+  "studioDesktopNote": "Pek penyokong belum dijual dalam permainan desktop.",
+  "shareSaveImage": "Simpan imej",
+  "shareSavedImage": "Imej disimpan",
+  "backupBlurbDesktop": "Semua simpanan berada dalam satu fail pada komputer ini, dan tiada apa-apa yang menyandarkannya dengan sendiri. Simpan salinan di tempat lain supaya cakera rosak atau pemasangan semula tidak menyebabkan anda kehilangan kerjaya.",
+  "backupExportDesktop": "SIMPAN FAIL SANDARAN",
+  "backupShareHintDesktop": "Membuat satu fail sandaran bagi semua simpanan dan menyimpannya di tempat pilihan anda.",
+  "backupSafetySaveDesktop": "SIMPAN SALINAN",
+  "backupCrossPlatformHelpDesktop": "Beralih dari telefon atau tablet? Sandarkan ke fail di sana, kemudian pulihkan daripada fail itu di sini."
 }

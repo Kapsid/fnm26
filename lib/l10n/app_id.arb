@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "Ingin mendukung game ini lebih dari sekadar Unlimited? Ini studio simbolis: tidak mengubah apa pun dalam game, hanya menambahkan visual.",
   "studioCardsAllCareers": "Semua",
   "absenceUndrawnMatchIn": "{competition} (undian menyusul)",
-  "absenceUndrawnMatch": "laga yang belum diundi"
+  "absenceUndrawnMatch": "laga yang belum diundi",
+  "settingsFullscreenTitle": "Layar penuh",
+  "settingsFullscreenBlurb": "Memenuhi seluruh layar. Pintasan: F11 atau Alt+Enter.",
+  "settingsFullscreenBlurbMac": "Memenuhi seluruh layar. Pintasan: ⌃⌘F atau tombol hijau jendela.",
+  "studioDesktopNote": "Paket pendukung belum dijual di game desktop.",
+  "shareSaveImage": "Simpan gambar",
+  "shareSavedImage": "Gambar disimpan",
+  "backupBlurbDesktop": "Semua simpanan ada di satu file di komputer ini, dan tidak ada yang mencadangkannya sendiri. Simpan salinan di tempat lain agar disk rusak atau instal ulang tidak membuatmu kehilangan karier.",
+  "backupExportDesktop": "SIMPAN FILE CADANGAN",
+  "backupShareHintDesktop": "Membuat satu file cadangan dari semua simpanan dan menyimpannya di tempat pilihanmu.",
+  "backupSafetySaveDesktop": "SIMPAN SALINAN",
+  "backupCrossPlatformHelpDesktop": "Pindah dari ponsel atau tablet? Cadangkan ke file di sana, lalu pulihkan dari file itu di sini."
 }

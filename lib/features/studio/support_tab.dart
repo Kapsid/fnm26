@@ -10,6 +10,7 @@ import 'package:fnm/core/config/testing_flags.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/domain/services/entitlement/desktop_entitlement.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/domain/services/entitlement/supporter_service.dart';
 import 'package:fnm/features/studio/pack_emblem.dart';
@@ -42,6 +43,7 @@ class StudioSupportTab extends ConsumerStatefulWidget {
   static const Key badgePickerKey = Key('studio.badgePicker');
   static const Key testNoteKey = Key('studio.testNote');
   static const Key blurbKey = Key('studio.supportBlurb');
+  static const Key desktopNoteKey = Key('studio.desktopNote');
   static Key badgeKey(SupporterPack pack) => Key('studio.badge.${pack.name}');
 
   @override
@@ -55,8 +57,12 @@ class _StudioSupportTabState extends ConsumerState<StudioSupportTab> {
   @override
   void initState() {
     super.initState();
-    // The test switches stand in for the store: it is not asked at all.
-    if (!ref.read(supporterPackTestTogglesProvider)) unawaited(_load());
+    // The test switches stand in for the store: it is not asked at all. Nor
+    // on desktop, which has no supporter store yet.
+    if (!ref.read(supporterPackTestTogglesProvider) &&
+        ref.read(desktopEntitlementProvider).supporterPacksPurchasable) {
+      unawaited(_load());
+    }
   }
 
   Future<void> _load() async {
@@ -92,7 +98,12 @@ class _StudioSupportTabState extends ConsumerState<StudioSupportTab> {
         flow == SupporterFlowState.loading;
     final products = _products;
     final loaded = products != null;
-    final noPrices = !testing && loaded && products.isEmpty;
+    // Desktop: the tickets show what each pack is, unpriced, and one line
+    // says packs cannot be bought here yet, in place of the store's.
+    final storeless =
+        !testing &&
+        !ref.watch(desktopEntitlementProvider).supporterPacksPurchasable;
+    final noPrices = !testing && !storeless && loaded && products.isEmpty;
 
     final muted = AppTypography.labelSmall.copyWith(
       fontSize: 10,
@@ -203,6 +214,14 @@ class _StudioSupportTabState extends ConsumerState<StudioSupportTab> {
             ),
           ),
         ],
+        if (storeless)
+          Text(
+            l.studioDesktopNote,
+            key: StudioSupportTab.desktopNoteKey,
+            style: AppTypography.bodySmall.copyWith(
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
         if (busy)
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.xs),
@@ -221,7 +240,7 @@ class _StudioSupportTabState extends ConsumerState<StudioSupportTab> {
         const SizedBox(height: AppSpacing.sm),
         Row(
           children: [
-            if (!testing)
+            if (!testing && !storeless)
               TextButton(
                 key: StudioSupportTab.restoreKey,
                 onPressed: busy ? null : () => unawaited(service.restore()),

@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "می‌خواهید فراتر از نسخه نامحدود هم از بازی حمایت کنید؟ این یک استودیوی نمادین است: چیزی را در بازی تغییر نمی‌دهد و فقط جلوه‌های بصری اضافه می‌کند.",
   "studioCardsAllCareers": "همه",
   "absenceUndrawnMatchIn": "{competition} (قرعه‌کشی در راه است)",
-  "absenceUndrawnMatch": "بازی‌ای که هنوز قرعه‌کشی نشده"
+  "absenceUndrawnMatch": "بازی‌ای که هنوز قرعه‌کشی نشده",
+  "settingsFullscreenTitle": "تمام‌صفحه",
+  "settingsFullscreenBlurb": "بازی کل صفحه را پر می‌کند. میان‌بر: F11 یا Alt+Enter.",
+  "settingsFullscreenBlurbMac": "بازی کل صفحه را پر می‌کند. میان‌بر: ⌃⌘F یا دکمهٔ سبز پنجره.",
+  "studioDesktopNote": "بسته‌های هوادار هنوز در نسخهٔ رایانه فروخته نمی‌شوند.",
+  "shareSaveImage": "ذخیرهٔ تصویر",
+  "shareSavedImage": "تصویر ذخیره شد",
+  "backupBlurbDesktop": "همهٔ ذخیره‌ها در یک فایل روی این رایانه‌اند و هیچ چیز خودبه‌خود از آن‌ها پشتیبان نمی‌گیرد. یک نسخه جای دیگری نگه دارید تا خرابی دیسک یا نصب دوباره به قیمت یک دوران مربیگری تمام نشود.",
+  "backupExportDesktop": "ذخیرهٔ فایل پشتیبان",
+  "backupShareHintDesktop": "یک فایل پشتیبان از همهٔ ذخیره‌ها می‌سازد و هر جا بخواهید ذخیره می‌کند.",
+  "backupSafetySaveDesktop": "ذخیرهٔ یک نسخه",
+  "backupCrossPlatformHelpDesktop": "از گوشی یا تبلت می‌آیید؟ آنجا در یک فایل پشتیبان بگیرید و اینجا از همان فایل بازیابی کنید."
 }

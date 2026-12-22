@@ -24077,4 +24077,43 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'ένας αγώνας που δεν έχει κληρωθεί ακόμη';
+
+  @override
+  String get settingsFullscreenTitle => 'Πλήρης οθόνη';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'Γεμίζει όλη την οθόνη. Συντόμευση: F11 ή Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'Γεμίζει όλη την οθόνη. Συντόμευση: ⌃⌘F ή το πράσινο κουμπί του παραθύρου.';
+
+  @override
+  String get studioDesktopNote =>
+      'Τα πακέτα υποστηρικτή δεν πωλούνται ακόμη στο παιχνίδι για υπολογιστή.';
+
+  @override
+  String get shareSaveImage => 'Αποθήκευση εικόνας';
+
+  @override
+  String get shareSavedImage => 'Η εικόνα αποθηκεύτηκε';
+
+  @override
+  String get backupBlurbDesktop =>
+      'Όλες οι αποθηκεύσεις βρίσκονται σε ένα αρχείο σε αυτόν τον υπολογιστή και τίποτα δεν τις αντιγράφει μόνο του. Κράτα ένα αντίγραφο αλλού, ώστε ένας χαλασμένος δίσκος ή μια επανεγκατάσταση να μη σου κοστίσουν μια καριέρα.';
+
+  @override
+  String get backupExportDesktop => 'ΑΠΟΘΗΚΕΥΣΗ ΑΡΧΕΙΟΥ ΑΝΤΙΓΡΑΦΟΥ';
+
+  @override
+  String get backupShareHintDesktop =>
+      'Φτιάχνει ένα αρχείο αντιγράφου με όλες τις αποθηκεύσεις και το αποθηκεύει όπου διαλέξεις.';
+
+  @override
+  String get backupSafetySaveDesktop => 'ΑΠΟΘΗΚΕΥΣΗ ΑΝΤΙΓΡΑΦΟΥ';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'Έρχεσαι από κινητό ή tablet; Κάνε εκεί αντίγραφο σε αρχείο και επανάφερέ το εδώ.';
 }

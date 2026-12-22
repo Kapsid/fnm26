@@ -6049,5 +6049,16 @@
   "studioSupportBlurb": "Möchten Sie das Spiel über Unlimited hinaus unterstützen? Dies ist ein symbolisches Studio: Es ändert nichts am Spiel, es fügt nur Optik hinzu.",
   "studioCardsAllCareers": "Alle",
   "absenceUndrawnMatchIn": "{competition} (Auslosung folgt)",
-  "absenceUndrawnMatch": "ein noch nicht ausgelostes Spiel"
+  "absenceUndrawnMatch": "ein noch nicht ausgelostes Spiel",
+  "settingsFullscreenTitle": "Vollbild",
+  "settingsFullscreenBlurb": "Füllt den ganzen Bildschirm. Tastenkürzel: F11 oder Alt+Enter.",
+  "settingsFullscreenBlurbMac": "Füllt den ganzen Bildschirm. Tastenkürzel: ⌃⌘F oder die grüne Fenstertaste.",
+  "studioDesktopNote": "Unterstützerpakete gibt es im Desktop-Spiel noch nicht zu kaufen.",
+  "shareSaveImage": "Bild speichern",
+  "shareSavedImage": "Bild gespeichert",
+  "backupBlurbDesktop": "Alle Spielstände liegen in einer Datei auf diesem Computer, und nichts sichert sie von selbst. Bewahre eine Kopie woanders auf, damit dich eine defekte Festplatte oder eine Neuinstallation keine Karriere kostet.",
+  "backupExportDesktop": "SICHERUNGSDATEI SPEICHERN",
+  "backupShareHintDesktop": "Erstellt eine Sicherungsdatei aller Spielstände und speichert sie, wo du willst.",
+  "backupSafetySaveDesktop": "KOPIE SPEICHERN",
+  "backupCrossPlatformHelpDesktop": "Du kommst vom Handy oder Tablet? Sichere dort in eine Datei und stelle sie hier wieder her."
 }

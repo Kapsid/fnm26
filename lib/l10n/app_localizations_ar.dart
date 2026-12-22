@@ -24274,4 +24274,43 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'مباراة لم تُسحب قرعتها بعد';
+
+  @override
+  String get settingsFullscreenTitle => 'ملء الشاشة';
+
+  @override
+  String get settingsFullscreenBlurb =>
+      'تملأ اللعبة الشاشة كلها. الاختصار: F11 أو Alt+Enter.';
+
+  @override
+  String get settingsFullscreenBlurbMac =>
+      'تملأ اللعبة الشاشة كلها. الاختصار: ⌃⌘F أو زر النافذة الأخضر.';
+
+  @override
+  String get studioDesktopNote =>
+      'حزم المشجعين غير معروضة للبيع في نسخة الكمبيوتر بعد.';
+
+  @override
+  String get shareSaveImage => 'حفظ الصورة';
+
+  @override
+  String get shareSavedImage => 'تم حفظ الصورة';
+
+  @override
+  String get backupBlurbDesktop =>
+      'كل المحفوظات في ملف واحد على هذا الكمبيوتر، ولا شيء ينسخها احتياطيا من تلقاء نفسه. احتفظ بنسخة في مكان آخر حتى لا يكلفك قرص معطل أو إعادة تثبيت مسيرة كاملة.';
+
+  @override
+  String get backupExportDesktop => 'حفظ ملف نسخة احتياطية';
+
+  @override
+  String get backupShareHintDesktop =>
+      'ينشئ ملف نسخة احتياطية واحدا لكل المحفوظات ويحفظه حيث تختار.';
+
+  @override
+  String get backupSafetySaveDesktop => 'حفظ نسخة';
+
+  @override
+  String get backupCrossPlatformHelpDesktop =>
+      'قادم من هاتف أو جهاز لوحي؟ انسخ احتياطيا إلى ملف هناك، ثم استعده من الملف هنا.';
 }
