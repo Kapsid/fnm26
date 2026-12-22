@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "保存备份文件",
   "backupShareHintDesktop": "将所有存档生成一个备份文件，并保存到你选择的位置。",
   "backupSafetySaveDesktop": "保存副本",
-  "backupCrossPlatformHelpDesktop": "从手机或平板转过来？先在那边备份到文件，再在这里用该文件恢复。"
+  "backupCrossPlatformHelpDesktop": "从手机或平板转过来？先在那边备份到文件，再在这里用该文件恢复。",
+  "settingsMatch3dTitle": "比赛画面",
+  "settingsMatch3dBlurb": "本电脑上球场视图的显示方式：2D，或在单独的 3D 窗口中实时跟随。",
+  "settingsMatch3dRenderer": "3D 渲染器",
+  "settingsMatch3dFoundBundled": "已找到：随游戏附带",
+  "settingsMatch3dFoundEnv": "已找到：由环境变量设置",
+  "settingsMatch3dFoundManual": "已找到：你选择的文件",
+  "settingsMatch3dNotFound": "未找到。请选择渲染器文件以观看 3D。",
+  "settingsMatch3dChoose": "选择文件",
+  "settingsMatch3dAuto": "自动",
+  "match3dPictureTooltip": "比赛画面：2D 或 3D",
+  "match3dStarting": "正在启动 3D",
+  "match3dLive": "3D 直播",
+  "match3dCamera": "镜头",
+  "match3dFullscreen": "3D 全屏",
+  "match3dNotFound": "未找到 3D 渲染器。比赛以 2D 继续；请在设置中选择。",
+  "match3dFailed": "3D 窗口无法启动。比赛以 2D 继续。",
+  "match3dClosed": "3D 窗口已关闭。比赛以 2D 继续。"
 }

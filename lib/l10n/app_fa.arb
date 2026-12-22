@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "ذخیرهٔ فایل پشتیبان",
   "backupShareHintDesktop": "یک فایل پشتیبان از همهٔ ذخیره‌ها می‌سازد و هر جا بخواهید ذخیره می‌کند.",
   "backupSafetySaveDesktop": "ذخیرهٔ یک نسخه",
-  "backupCrossPlatformHelpDesktop": "از گوشی یا تبلت می‌آیید؟ آنجا در یک فایل پشتیبان بگیرید و اینجا از همان فایل بازیابی کنید."
+  "backupCrossPlatformHelpDesktop": "از گوشی یا تبلت می‌آیید؟ آنجا در یک فایل پشتیبان بگیرید و اینجا از همان فایل بازیابی کنید.",
+  "settingsMatch3dTitle": "تصویر مسابقه",
+  "settingsMatch3dBlurb": "نمای زمین در این رایانه چگونه نمایش داده شود: دوبعدی، یا زنده در یک پنجرهٔ سه‌بعدی جداگانه.",
+  "settingsMatch3dRenderer": "موتور نمایش 3D",
+  "settingsMatch3dFoundBundled": "پیدا شد: همراه بازی",
+  "settingsMatch3dFoundEnv": "پیدا شد: تنظیم‌شده از محیط",
+  "settingsMatch3dFoundManual": "پیدا شد: فایلی که انتخاب کردید",
+  "settingsMatch3dNotFound": "پیدا نشد. برای تماشای سه‌بعدی، فایل موتور نمایش را انتخاب کنید.",
+  "settingsMatch3dChoose": "انتخاب فایل",
+  "settingsMatch3dAuto": "خودکار",
+  "match3dPictureTooltip": "تصویر مسابقه: 2D یا 3D",
+  "match3dStarting": "در حال اجرای 3D",
+  "match3dLive": "3D زنده",
+  "match3dCamera": "دوربین",
+  "match3dFullscreen": "3D تمام‌صفحه",
+  "match3dNotFound": "موتور نمایش 3D پیدا نشد. مسابقه به‌صورت 2D ادامه دارد؛ از تنظیمات یکی انتخاب کنید.",
+  "match3dFailed": "پنجرهٔ 3D اجرا نشد. مسابقه به‌صورت 2D ادامه دارد.",
+  "match3dClosed": "پنجرهٔ 3D بسته شد. مسابقه به‌صورت 2D ادامه دارد."
 }

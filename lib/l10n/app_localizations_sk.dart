@@ -24417,4 +24417,59 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Prechádzate z telefónu alebo tabletu? Tam zálohujte do súboru a tu ho obnovte.';
+
+  @override
+  String get settingsMatch3dTitle => 'Obraz zápasu';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'Ako sa na tomto počítači zobrazuje pohľad na ihrisko: v 2D alebo naživo v samostatnom 3D okne.';
+
+  @override
+  String get settingsMatch3dRenderer => '3D renderer';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'Nájdený: súčasť hry';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'Nájdený: nastavený prostredím';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Nájdený: vybraný súbor';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Nenájdený. Vyberte súbor renderera a sledujte v 3D.';
+
+  @override
+  String get settingsMatch3dChoose => 'Vybrať súbor';
+
+  @override
+  String get settingsMatch3dAuto => 'Automaticky';
+
+  @override
+  String get match3dPictureTooltip => 'Obraz zápasu: 2D alebo 3D';
+
+  @override
+  String get match3dStarting => 'Spúšťam 3D';
+
+  @override
+  String get match3dLive => '3D naživo';
+
+  @override
+  String get match3dCamera => 'Kamera';
+
+  @override
+  String get match3dFullscreen => '3D na celú obrazovku';
+
+  @override
+  String get match3dNotFound =>
+      '3D renderer sa nenašiel. Zápas pokračuje v 2D; vyberte ho v Nastaveniach.';
+
+  @override
+  String get match3dFailed =>
+      '3D okno sa nepodarilo spustiť. Zápas pokračuje v 2D.';
+
+  @override
+  String get match3dClosed => '3D okno zatvorené. Zápas pokračuje v 2D.';
 }

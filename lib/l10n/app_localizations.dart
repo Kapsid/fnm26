@@ -36674,6 +36674,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coming from a phone or tablet? Back up to a file there, then restore from that file here.'**
   String get backupCrossPlatformHelpDesktop;
+
+  /// Desktop only: Settings card title for how the Pitch view's picture is shown (2D or the 3D window).
+  ///
+  /// In en, this message translates to:
+  /// **'Match picture'**
+  String get settingsMatch3dTitle;
+
+  /// Desktop only: the line under settingsMatch3dTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How the Pitch view is shown on this computer: in 2D, or followed live in a separate 3D window.'**
+  String get settingsMatch3dBlurb;
+
+  /// Desktop only: label of the 3D renderer row (the separate program that draws the 3D match).
+  ///
+  /// In en, this message translates to:
+  /// **'3D renderer'**
+  String get settingsMatch3dRenderer;
+
+  /// Desktop only: status when the 3D renderer ships inside the game.
+  ///
+  /// In en, this message translates to:
+  /// **'Found: included with the game'**
+  String get settingsMatch3dFoundBundled;
+
+  /// Desktop only: status when the 3D renderer is set by environment variables (developers).
+  ///
+  /// In en, this message translates to:
+  /// **'Found: set by the environment'**
+  String get settingsMatch3dFoundEnv;
+
+  /// Desktop only: status when the 3D renderer is a file the player picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Found: the file you chose'**
+  String get settingsMatch3dFoundManual;
+
+  /// Desktop only: status when no 3D renderer was found.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found. Choose the renderer file to watch in 3D.'**
+  String get settingsMatch3dNotFound;
+
+  /// Desktop only: button opening a file dialog to pick the 3D renderer.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get settingsMatch3dChoose;
+
+  /// Desktop only: button forgetting the picked renderer file and finding it automatically again.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get settingsMatch3dAuto;
+
+  /// Desktop only: tooltip of the 2D / 3D switch on the match picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Match picture: 2D or 3D'**
+  String get match3dPictureTooltip;
+
+  /// Desktop only: short status on the match picture while the 3D window opens (shown uppercase).
+  ///
+  /// In en, this message translates to:
+  /// **'Starting 3D'**
+  String get match3dStarting;
+
+  /// Desktop only: short status on the match picture while the 3D window follows the match (shown uppercase).
+  ///
+  /// In en, this message translates to:
+  /// **'3D live'**
+  String get match3dLive;
+
+  /// Desktop only: tooltip of the button that changes the 3D camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get match3dCamera;
+
+  /// Desktop only: tooltip of the button that puts the 3D window in or out of fullscreen.
+  ///
+  /// In en, this message translates to:
+  /// **'3D fullscreen'**
+  String get match3dFullscreen;
+
+  /// Desktop only: message when 3D was chosen but no 3D renderer exists.
+  ///
+  /// In en, this message translates to:
+  /// **'No 3D renderer found. The match goes on in 2D; choose one in Settings.'**
+  String get match3dNotFound;
+
+  /// Desktop only: message when the 3D window failed to start.
+  ///
+  /// In en, this message translates to:
+  /// **'The 3D window could not start. The match goes on in 2D.'**
+  String get match3dFailed;
+
+  /// Desktop only: message when the player closed the 3D window during a match.
+  ///
+  /// In en, this message translates to:
+  /// **'3D window closed. The match goes on in 2D.'**
+  String get match3dClosed;
 }
 
 class _AppLocalizationsDelegate

@@ -24116,4 +24116,61 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Έρχεσαι από κινητό ή tablet; Κάνε εκεί αντίγραφο σε αρχείο και επανάφερέ το εδώ.';
+
+  @override
+  String get settingsMatch3dTitle => 'Εικόνα αγώνα';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'Πώς εμφανίζεται η προβολή γηπέδου σε αυτόν τον υπολογιστή: σε 2D ή ζωντανά σε ξεχωριστό παράθυρο 3D.';
+
+  @override
+  String get settingsMatch3dRenderer => 'Μηχανή 3D';
+
+  @override
+  String get settingsMatch3dFoundBundled =>
+      'Βρέθηκε: περιλαμβάνεται στο παιχνίδι';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'Βρέθηκε: ορίστηκε από το περιβάλλον';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Βρέθηκε: το αρχείο που επέλεξες';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Δεν βρέθηκε. Επίλεξε το αρχείο της μηχανής για να δεις σε 3D.';
+
+  @override
+  String get settingsMatch3dChoose => 'Επιλογή αρχείου';
+
+  @override
+  String get settingsMatch3dAuto => 'Αυτόματα';
+
+  @override
+  String get match3dPictureTooltip => 'Εικόνα αγώνα: 2D ή 3D';
+
+  @override
+  String get match3dStarting => 'Εκκίνηση 3D';
+
+  @override
+  String get match3dLive => '3D ζωντανά';
+
+  @override
+  String get match3dCamera => 'Κάμερα';
+
+  @override
+  String get match3dFullscreen => '3D σε πλήρη οθόνη';
+
+  @override
+  String get match3dNotFound =>
+      'Δεν βρέθηκε μηχανή 3D. Ο αγώνας συνεχίζεται σε 2D· επίλεξε μία στις Ρυθμίσεις.';
+
+  @override
+  String get match3dFailed =>
+      'Το παράθυρο 3D δεν μπόρεσε να ξεκινήσει. Ο αγώνας συνεχίζεται σε 2D.';
+
+  @override
+  String get match3dClosed =>
+      'Το παράθυρο 3D έκλεισε. Ο αγώνας συνεχίζεται σε 2D.';
 }

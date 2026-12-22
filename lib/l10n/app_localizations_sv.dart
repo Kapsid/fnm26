@@ -23984,4 +23984,59 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Kommer du från en mobil eller surfplatta? Säkerhetskopiera till en fil där och återställ från den här.';
+
+  @override
+  String get settingsMatch3dTitle => 'Matchbild';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'Hur planvyn visas på den här datorn: i 2D eller följd live i ett separat 3D-fönster.';
+
+  @override
+  String get settingsMatch3dRenderer => '3D-renderare';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'Hittad: ingår i spelet';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'Hittad: angiven av miljön';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Hittad: filen du valde';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Hittades inte. Välj renderarfilen för att titta i 3D.';
+
+  @override
+  String get settingsMatch3dChoose => 'Välj fil';
+
+  @override
+  String get settingsMatch3dAuto => 'Automatiskt';
+
+  @override
+  String get match3dPictureTooltip => 'Matchbild: 2D eller 3D';
+
+  @override
+  String get match3dStarting => 'Startar 3D';
+
+  @override
+  String get match3dLive => '3D live';
+
+  @override
+  String get match3dCamera => 'Kamera';
+
+  @override
+  String get match3dFullscreen => '3D-helskärm';
+
+  @override
+  String get match3dNotFound =>
+      'Ingen 3D-renderare hittades. Matchen fortsätter i 2D; välj en i Inställningar.';
+
+  @override
+  String get match3dFailed =>
+      '3D-fönstret kunde inte starta. Matchen fortsätter i 2D.';
+
+  @override
+  String get match3dClosed => '3D-fönstret stängt. Matchen fortsätter i 2D.';
 }

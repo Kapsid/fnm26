@@ -23834,4 +23834,58 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Chuyển từ điện thoại hoặc máy tính bảng? Sao lưu ra tệp ở đó rồi khôi phục từ tệp đó ở đây.';
+
+  @override
+  String get settingsMatch3dTitle => 'Hình ảnh trận đấu';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'Cách hiển thị góc nhìn sân trên máy tính này: 2D, hoặc theo dõi trực tiếp trong một cửa sổ 3D riêng.';
+
+  @override
+  String get settingsMatch3dRenderer => 'Trình dựng 3D';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'Đã tìm thấy: đi kèm trò chơi';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'Đã tìm thấy: do môi trường thiết lập';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Đã tìm thấy: tệp bạn đã chọn';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Không tìm thấy. Chọn tệp trình dựng để xem 3D.';
+
+  @override
+  String get settingsMatch3dChoose => 'Chọn tệp';
+
+  @override
+  String get settingsMatch3dAuto => 'Tự động';
+
+  @override
+  String get match3dPictureTooltip => 'Hình ảnh trận đấu: 2D hoặc 3D';
+
+  @override
+  String get match3dStarting => 'Đang mở 3D';
+
+  @override
+  String get match3dLive => '3D trực tiếp';
+
+  @override
+  String get match3dCamera => 'Máy quay';
+
+  @override
+  String get match3dFullscreen => '3D toàn màn hình';
+
+  @override
+  String get match3dNotFound =>
+      'Không tìm thấy trình dựng 3D. Trận đấu tiếp tục ở 2D; hãy chọn một trình trong Cài đặt.';
+
+  @override
+  String get match3dFailed => 'Không thể mở cửa sổ 3D. Trận đấu tiếp tục ở 2D.';
+
+  @override
+  String get match3dClosed => 'Đã đóng cửa sổ 3D. Trận đấu tiếp tục ở 2D.';
 }

@@ -24066,4 +24066,60 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Идвате от телефон или таблет? Архивирайте във файл там и го възстановете тук.';
+
+  @override
+  String get settingsMatch3dTitle => 'Картина на мача';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'Как се показва изгледът на терена на този компютър: в 2D или на живо в отделен 3D прозорец.';
+
+  @override
+  String get settingsMatch3dRenderer => '3D рендерер';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'Намерен: включен в играта';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'Намерен: зададен от средата';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Намерен: избраният файл';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Не е намерен. Изберете файла на рендерера, за да гледате в 3D.';
+
+  @override
+  String get settingsMatch3dChoose => 'Избор на файл';
+
+  @override
+  String get settingsMatch3dAuto => 'Автоматично';
+
+  @override
+  String get match3dPictureTooltip => 'Картина на мача: 2D или 3D';
+
+  @override
+  String get match3dStarting => 'Стартиране на 3D';
+
+  @override
+  String get match3dLive => '3D на живо';
+
+  @override
+  String get match3dCamera => 'Камера';
+
+  @override
+  String get match3dFullscreen => '3D на цял екран';
+
+  @override
+  String get match3dNotFound =>
+      'Не е намерен 3D рендерер. Мачът продължава в 2D; изберете такъв в Настройки.';
+
+  @override
+  String get match3dFailed =>
+      '3D прозорецът не можа да стартира. Мачът продължава в 2D.';
+
+  @override
+  String get match3dClosed =>
+      '3D прозорецът е затворен. Мачът продължава в 2D.';
 }

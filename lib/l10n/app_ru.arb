@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "СОХРАНИТЬ ФАЙЛ КОПИИ",
   "backupShareHintDesktop": "Создаёт один файл копии всех сохранений и сохраняет его, куда вы выберете.",
   "backupSafetySaveDesktop": "СОХРАНИТЬ КОПИЮ",
-  "backupCrossPlatformHelpDesktop": "Переходите с телефона или планшета? Сделайте там копию в файл, а здесь восстановите из него."
+  "backupCrossPlatformHelpDesktop": "Переходите с телефона или планшета? Сделайте там копию в файл, а здесь восстановите из него.",
+  "settingsMatch3dTitle": "Картинка матча",
+  "settingsMatch3dBlurb": "Как вид поля показывается на этом компьютере: в 2D или вживую в отдельном 3D-окне.",
+  "settingsMatch3dRenderer": "3D-рендерер",
+  "settingsMatch3dFoundBundled": "Найден: входит в игру",
+  "settingsMatch3dFoundEnv": "Найден: задан окружением",
+  "settingsMatch3dFoundManual": "Найден: выбранный файл",
+  "settingsMatch3dNotFound": "Не найден. Выберите файл рендерера, чтобы смотреть в 3D.",
+  "settingsMatch3dChoose": "Выбрать файл",
+  "settingsMatch3dAuto": "Автоматически",
+  "match3dPictureTooltip": "Картинка матча: 2D или 3D",
+  "match3dStarting": "Запуск 3D",
+  "match3dLive": "3D в эфире",
+  "match3dCamera": "Камера",
+  "match3dFullscreen": "3D на весь экран",
+  "match3dNotFound": "3D-рендерер не найден. Матч идёт дальше в 2D; выберите его в Настройках.",
+  "match3dFailed": "Не удалось открыть 3D-окно. Матч идёт дальше в 2D.",
+  "match3dClosed": "3D-окно закрыто. Матч идёт дальше в 2D."
 }

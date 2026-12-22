@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "SALVEAZĂ UN FIȘIER DE BACKUP",
   "backupShareHintDesktop": "Creează un fișier de backup cu toate salvările și îl salvează unde alegi.",
   "backupSafetySaveDesktop": "SALVEAZĂ O COPIE",
-  "backupCrossPlatformHelpDesktop": "Vii de pe telefon sau tabletă? Fă acolo backup într-un fișier, apoi restaurează-l aici."
+  "backupCrossPlatformHelpDesktop": "Vii de pe telefon sau tabletă? Fă acolo backup într-un fișier, apoi restaurează-l aici.",
+  "settingsMatch3dTitle": "Imaginea meciului",
+  "settingsMatch3dBlurb": "Cum este afișată vederea terenului pe acest computer: în 2D sau urmărită live într-o fereastră 3D separată.",
+  "settingsMatch3dRenderer": "Motor 3D",
+  "settingsMatch3dFoundBundled": "Găsit: inclus în joc",
+  "settingsMatch3dFoundEnv": "Găsit: setat de mediu",
+  "settingsMatch3dFoundManual": "Găsit: fișierul ales",
+  "settingsMatch3dNotFound": "Negăsit. Alege fișierul motorului pentru a privi în 3D.",
+  "settingsMatch3dChoose": "Alege fișierul",
+  "settingsMatch3dAuto": "Automat",
+  "match3dPictureTooltip": "Imaginea meciului: 2D sau 3D",
+  "match3dStarting": "Se pornește 3D",
+  "match3dLive": "3D live",
+  "match3dCamera": "Cameră",
+  "match3dFullscreen": "Ecran complet 3D",
+  "match3dNotFound": "Niciun motor 3D găsit. Meciul continuă în 2D; alege unul în Setări.",
+  "match3dFailed": "Fereastra 3D nu a putut porni. Meciul continuă în 2D.",
+  "match3dClosed": "Fereastra 3D a fost închisă. Meciul continuă în 2D."
 }

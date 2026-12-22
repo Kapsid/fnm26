@@ -24313,4 +24313,58 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'قادم من هاتف أو جهاز لوحي؟ انسخ احتياطيا إلى ملف هناك، ثم استعده من الملف هنا.';
+
+  @override
+  String get settingsMatch3dTitle => 'صورة المباراة';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'كيف يُعرض منظر الملعب على هذا الحاسوب: ثنائي الأبعاد، أو مباشرةً في نافذة ثلاثية الأبعاد منفصلة.';
+
+  @override
+  String get settingsMatch3dRenderer => 'محرك العرض 3D';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'موجود: مرفق مع اللعبة';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'موجود: محدد من البيئة';
+
+  @override
+  String get settingsMatch3dFoundManual => 'موجود: الملف الذي اخترته';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'غير موجود. اختر ملف محرك العرض للمشاهدة بتقنية 3D.';
+
+  @override
+  String get settingsMatch3dChoose => 'اختيار ملف';
+
+  @override
+  String get settingsMatch3dAuto => 'تلقائي';
+
+  @override
+  String get match3dPictureTooltip => 'صورة المباراة: 2D أو 3D';
+
+  @override
+  String get match3dStarting => 'جارٍ تشغيل 3D';
+
+  @override
+  String get match3dLive => '3D مباشر';
+
+  @override
+  String get match3dCamera => 'الكاميرا';
+
+  @override
+  String get match3dFullscreen => '3D بملء الشاشة';
+
+  @override
+  String get match3dNotFound =>
+      'لم يُعثر على محرك عرض 3D. تستمر المباراة بتقنية 2D؛ اختر واحدًا من الإعدادات.';
+
+  @override
+  String get match3dFailed => 'تعذّر تشغيل نافذة 3D. تستمر المباراة بتقنية 2D.';
+
+  @override
+  String get match3dClosed => 'أُغلقت نافذة 3D. تستمر المباراة بتقنية 2D.';
 }

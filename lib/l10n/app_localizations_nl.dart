@@ -24100,4 +24100,61 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Kom je van een telefoon of tablet? Maak daar een back-up naar een bestand en zet dat bestand hier terug.';
+
+  @override
+  String get settingsMatch3dTitle => 'Wedstrijdbeeld';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'Hoe de veldweergave op deze computer wordt getoond: in 2D, of live gevolgd in een apart 3D-venster.';
+
+  @override
+  String get settingsMatch3dRenderer => '3D-renderer';
+
+  @override
+  String get settingsMatch3dFoundBundled =>
+      'Gevonden: meegeleverd met het spel';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'Gevonden: ingesteld via de omgeving';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Gevonden: het gekozen bestand';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Niet gevonden. Kies het rendererbestand om in 3D te kijken.';
+
+  @override
+  String get settingsMatch3dChoose => 'Bestand kiezen';
+
+  @override
+  String get settingsMatch3dAuto => 'Automatisch';
+
+  @override
+  String get match3dPictureTooltip => 'Wedstrijdbeeld: 2D of 3D';
+
+  @override
+  String get match3dStarting => '3D start';
+
+  @override
+  String get match3dLive => '3D live';
+
+  @override
+  String get match3dCamera => 'Camera';
+
+  @override
+  String get match3dFullscreen => '3D-volledig scherm';
+
+  @override
+  String get match3dNotFound =>
+      'Geen 3D-renderer gevonden. De wedstrijd gaat verder in 2D; kies er een in Instellingen.';
+
+  @override
+  String get match3dFailed =>
+      'Het 3D-venster kon niet starten. De wedstrijd gaat verder in 2D.';
+
+  @override
+  String get match3dClosed =>
+      '3D-venster gesloten. De wedstrijd gaat verder in 2D.';
 }

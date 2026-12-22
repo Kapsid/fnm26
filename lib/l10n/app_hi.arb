@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "बैकअप फ़ाइल सेव करें",
   "backupShareHintDesktop": "सभी सेव की एक बैकअप फ़ाइल बनाकर आपकी चुनी जगह पर सेव करता है।",
   "backupSafetySaveDesktop": "एक कॉपी सेव करें",
-  "backupCrossPlatformHelpDesktop": "फ़ोन या टैबलेट से आ रहे हैं? वहाँ फ़ाइल में बैकअप लें, फिर यहाँ उसी फ़ाइल से रीस्टोर करें।"
+  "backupCrossPlatformHelpDesktop": "फ़ोन या टैबलेट से आ रहे हैं? वहाँ फ़ाइल में बैकअप लें, फिर यहाँ उसी फ़ाइल से रीस्टोर करें।",
+  "settingsMatch3dTitle": "मैच का दृश्य",
+  "settingsMatch3dBlurb": "इस कंप्यूटर पर पिच दृश्य कैसे दिखे: 2D में, या एक अलग 3D विंडो में लाइव।",
+  "settingsMatch3dRenderer": "3D रेंडरर",
+  "settingsMatch3dFoundBundled": "मिला: गेम के साथ शामिल",
+  "settingsMatch3dFoundEnv": "मिला: एनवायरनमेंट से सेट",
+  "settingsMatch3dFoundManual": "मिला: आपकी चुनी फ़ाइल",
+  "settingsMatch3dNotFound": "नहीं मिला। 3D में देखने के लिए रेंडरर फ़ाइल चुनें।",
+  "settingsMatch3dChoose": "फ़ाइल चुनें",
+  "settingsMatch3dAuto": "स्वचालित",
+  "match3dPictureTooltip": "मैच का दृश्य: 2D या 3D",
+  "match3dStarting": "3D शुरू हो रहा है",
+  "match3dLive": "3D लाइव",
+  "match3dCamera": "कैमरा",
+  "match3dFullscreen": "3D फ़ुल स्क्रीन",
+  "match3dNotFound": "कोई 3D रेंडरर नहीं मिला। मैच 2D में जारी है; सेटिंग्स में एक चुनें।",
+  "match3dFailed": "3D विंडो शुरू नहीं हो सकी। मैच 2D में जारी है।",
+  "match3dClosed": "3D विंडो बंद हुई। मैच 2D में जारी है।"
 }

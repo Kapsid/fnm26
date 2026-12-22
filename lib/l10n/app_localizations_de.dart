@@ -24159,4 +24159,60 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Du kommst vom Handy oder Tablet? Sichere dort in eine Datei und stelle sie hier wieder her.';
+
+  @override
+  String get settingsMatch3dTitle => 'Spielbild';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'Wie die Spielfeldansicht auf diesem Computer gezeigt wird: in 2D oder live in einem eigenen 3D-Fenster.';
+
+  @override
+  String get settingsMatch3dRenderer => '3D-Renderer';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'Gefunden: im Spiel enthalten';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'Gefunden: über die Umgebung gesetzt';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Gefunden: die gewählte Datei';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Nicht gefunden. Wähle die Renderer-Datei, um in 3D zuzusehen.';
+
+  @override
+  String get settingsMatch3dChoose => 'Datei wählen';
+
+  @override
+  String get settingsMatch3dAuto => 'Automatisch';
+
+  @override
+  String get match3dPictureTooltip => 'Spielbild: 2D oder 3D';
+
+  @override
+  String get match3dStarting => '3D startet';
+
+  @override
+  String get match3dLive => '3D live';
+
+  @override
+  String get match3dCamera => 'Kamera';
+
+  @override
+  String get match3dFullscreen => '3D-Vollbild';
+
+  @override
+  String get match3dNotFound =>
+      'Kein 3D-Renderer gefunden. Das Spiel läuft in 2D weiter; wähle einen in den Einstellungen.';
+
+  @override
+  String get match3dFailed =>
+      'Das 3D-Fenster konnte nicht starten. Das Spiel läuft in 2D weiter.';
+
+  @override
+  String get match3dClosed =>
+      '3D-Fenster geschlossen. Das Spiel läuft in 2D weiter.';
 }

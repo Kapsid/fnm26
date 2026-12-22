@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "САЧУВАЈ ДАТОТЕКУ КОПИЈЕ",
   "backupShareHintDesktop": "Прави једну датотеку копије свих сачуваних игара и чува је где изаберете.",
   "backupSafetySaveDesktop": "САЧУВАЈ КОПИЈУ",
-  "backupCrossPlatformHelpDesktop": "Прелазите са телефона или таблета? Тамо направите копију у датотеку, а овде је вратите."
+  "backupCrossPlatformHelpDesktop": "Прелазите са телефона или таблета? Тамо направите копију у датотеку, а овде је вратите.",
+  "settingsMatch3dTitle": "Слика утакмице",
+  "settingsMatch3dBlurb": "Како се приказ терена приказује на овом рачунару: у 2D-у или уживо у засебном 3D прозору.",
+  "settingsMatch3dRenderer": "3D рендерер",
+  "settingsMatch3dFoundBundled": "Пронађен: део игре",
+  "settingsMatch3dFoundEnv": "Пронађен: подешен окружењем",
+  "settingsMatch3dFoundManual": "Пронађен: изабрана датотека",
+  "settingsMatch3dNotFound": "Није пронађен. Изаберите датотеку рендерера за гледање у 3D-у.",
+  "settingsMatch3dChoose": "Изабери датотеку",
+  "settingsMatch3dAuto": "Аутоматски",
+  "match3dPictureTooltip": "Слика утакмице: 2D или 3D",
+  "match3dStarting": "Покретање 3D-а",
+  "match3dLive": "3D уживо",
+  "match3dCamera": "Камера",
+  "match3dFullscreen": "3D преко целог екрана",
+  "match3dNotFound": "3D рендерер није пронађен. Утакмица се наставља у 2D-у; изаберите га у Подешавањима.",
+  "match3dFailed": "3D прозор није могао да се покрене. Утакмица се наставља у 2D-у.",
+  "match3dClosed": "3D прозор затворен. Утакмица се наставља у 2D-у."
 }

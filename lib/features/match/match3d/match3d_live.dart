@@ -53,8 +53,8 @@ class Match3dLiveFeed {
     required this.send,
     required this.sendTimeline,
     required this.export,
-    this.lookahead = 20,
-    this.chunk = 15,
+    this.lookahead = 12,
+    this.chunk = 6,
     this.backfill = 8,
   });
 
@@ -541,8 +541,8 @@ class Match3dLiveController extends ChangeNotifier {
   Future<void> stop() async {
     _attempt++;
     _stopping = true;
-    await _teardown();
     _set(Match3dState.off);
+    await _teardown();
   }
 
   void _onMessage(Map<String, Object?> msg) {
@@ -569,7 +569,9 @@ class Match3dLiveController extends ChangeNotifier {
     _link = null;
     _feed = null;
     _yielded = false;
-    await _sub?.cancel();
+    // Not awaited: a subscription's cancel may complete late, and the
+    // window must close now.
+    unawaited(_sub?.cancel());
     _sub = null;
     if (link != null) {
       try {

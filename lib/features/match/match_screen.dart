@@ -54,6 +54,10 @@ import 'package:fnm/domain/services/player/player_traits.dart';
 import 'package:fnm/domain/services/press/fan_mood.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart'
     show ActiveWorld;
+import 'package:fnm/core/platform/desktop.dart';
+import 'package:fnm/core/platform/desktop_window.dart' show fullscreenProvider;
+import 'package:fnm/domain/services/match/match3d/match_timeline.dart';
+import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/features/achievements/achievement_popup.dart';
 import 'package:fnm/features/achievements/achievement_providers.dart';
 import 'package:fnm/features/classic/classic_match_host.dart'
@@ -69,8 +73,11 @@ import 'package:fnm/features/match/ground_card.dart';
 import 'package:fnm/features/match/live_group_table.dart';
 import 'package:fnm/features/match/live_match_season.dart';
 import 'package:fnm/features/match/live_momentum.dart';
-import 'package:fnm/features/match/match3d/match3d_button.dart';
-import 'package:fnm/features/match/match3d/match3d_launcher.dart';
+import 'package:fnm/features/match/match3d/match3d_header.dart';
+import 'package:fnm/features/match/match3d/match3d_live.dart';
+import 'package:fnm/features/match/match3d/match3d_panel.dart';
+import 'package:fnm/features/match/match3d/match3d_poses.dart';
+import 'package:fnm/features/match/match3d/match3d_renderer.dart';
 import 'package:fnm/features/match/match_feedback.dart';
 import 'package:fnm/features/match/match_flow_charts.dart';
 import 'package:fnm/features/match/match_providers.dart';
@@ -470,6 +477,37 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   /// The final whistle has gone (the shootout's taker sheet).
   bool _whistled = false;
 
+  // --- The desktop's 3D window -------------------------------------------------
+  // Desktop only (never built, read or started on a phone or tablet): the
+  // Pitch view's picture may be followed live in the 3D window (see
+  // `match3d_live.dart`). The Pitch clock stays the match's one clock; the
+  // window follows it, and the match never waits on it.
+
+  /// The live 3D window (off unless the desktop's picture is 3D).
+  late final Match3dLiveController _m3d;
+
+  /// The 3D window failed or was closed this match: 2D for the rest of it,
+  /// whatever is remembered for the next.
+  bool _m3dOff = false;
+
+  /// The clock the 3D window follows (listened to while there is one).
+  PitchClock? _m3dClock;
+  bool _m3dTickQueued = false;
+  bool _m3dEnsureQueued = false;
+
+  /// The header and pose reader the 3D timeline is exported with.
+  Match3dHeader? _m3dHeader;
+  DirectorPoseSource? _m3dPoses;
+
+  /// The banner over the match (the competition caption the 3D window
+  /// shows), as the top bar has it.
+  String _m3dCaption = '';
+
+  /// The shoot-out stage the 3D window is following, and the kick it was
+  /// last told.
+  ShootoutStageController? _m3dStage;
+  int _m3dKick = -1;
+
   // --- MatchScreenProbe (tests) ---------------------------------------------
 
   @override
@@ -585,6 +623,12 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       inPlace: ref.read(pitchPlaybackInPlaceProvider),
       onTick: _onPitchClock,
     );
+    _m3d = Match3dLiveController(
+      launcher: ref.read(match3dLauncherProvider),
+      host: ref.read(match3dHostProvider),
+      onControl: _on3dControl,
+      onFallback: _on3dFallback,
+    )..addListener(_on3dState);
     _lifecycle = AppLifecycleListener(onStateChange: _onAppState);
     // Restore the playback speed chosen in a previous match this session...
     _speedIdx = ref.read(matchSpeedProvider);
@@ -635,6 +679,11 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     _penTimer?.cancel();
     _redTimer?.cancel();
     _elsewhereTimer?.cancel();
+    _m3dStage?.removeListener(_m3dOnStage);
+    _m3dClock?.removeListener(_on3dClock);
+    _m3d
+      ..removeListener(_on3dState)
+      ..dispose();
     _stage?.dispose();
     _pc.dispose();
     super.dispose();
@@ -685,6 +734,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       _penRevealed = 0;
       _penFelt = 0;
     });
+    // The takers are named: back to the 3D window for the kicks.
+    _m3d.reclaimFocus();
     _startShootout();
   }
 
@@ -734,8 +785,11 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
         onResult: _onShootoutResult,
         onDone: () {
           if (mounted) setState(() {});
+          // The shoot-out is over: the game's window for the result.
+          unawaited(_m3d.yieldFocus());
         },
       );
+      _m3dFollowShootout(script, stage);
       if (!stage.running) stage.start(r);
       return;
     }
@@ -870,6 +924,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   void _whistleFullTime() {
     _whistled = true;
     _playing = false;
+    // Full time (or the taker sheet before a shoot-out): the game's window.
+    unawaited(_m3d.yieldFocus());
     MatchFeedback.fullTime(ref.read(soundHapticsEnabledProvider));
     // A level knockout that reached the shootout: name the takers first,
     // then reveal the kicks. The order is asked once, and only of a
@@ -1113,6 +1169,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       _playing = false;
       _atHalfTime = true;
     });
+    unawaited(_m3d.yieldFocus());
     return true;
   }
 
@@ -1122,6 +1179,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       _atHalfTime = false;
       _playing = true;
     });
+    _m3d.reclaimFocus();
     _restartTimer();
   }
 
@@ -1140,6 +1198,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
         _playing = false;
         _atExtraTimeStart = true;
       });
+      unawaited(_m3d.yieldFocus());
       return true;
     }
     if (!_extraTimeHalfTaken && _minute >= 105 && _minute < _fullTimeMinute) {
@@ -1149,6 +1208,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
         _playing = false;
         _atExtraTimeHalf = true;
       });
+      unawaited(_m3d.yieldFocus());
       return true;
     }
     return false;
@@ -1161,6 +1221,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       _atExtraTimeHalf = false;
       _playing = true;
     });
+    _m3d.reclaimFocus();
     _restartTimer();
   }
 
@@ -1678,12 +1739,192 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
         !_pc.building &&
         _goalFlash == null &&
         !_atInterval &&
-        !_clockDone;
+        !_clockDone &&
+        // The 3D window is starting: the match waits for it (it falls
+        // back to 2D, never holds it for good).
+        !_m3d.holdsClock;
     if (go) {
       c.play();
     } else {
       c.pause();
     }
+  }
+
+  // --- The desktop's 3D window ----------------------------------------------
+
+  /// The picture this match is shown in: the remembered one, unless the 3D
+  /// window failed or was closed this match.
+  MatchPicture _m3dPicture(MatchPicture remembered) =>
+      remembered == MatchPicture.threeD && !_m3dOff
+      ? MatchPicture.threeD
+      : MatchPicture.flat;
+
+  /// The 2D / 3D switch on the picture: remembered (the same setting as
+  /// Settings), and applied now.
+  void _choosePicture(MatchPicture p) {
+    unawaited(ref.read(matchPictureProvider.notifier).choose(p));
+    setState(() => _m3dOff = false);
+    if (p == MatchPicture.flat) unawaited(_m3d.stop());
+  }
+
+  /// After this frame, starts or stops the 3D window as the picture says.
+  void _queueEnsure3d(MatchPicture remembered) {
+    if (_m3dEnsureQueued) return;
+    _m3dEnsureQueued = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _m3dEnsureQueued = false;
+      if (mounted) _ensure3d(remembered);
+    });
+  }
+
+  void _ensure3d(MatchPicture remembered) {
+    final want = _m3dPicture(remembered) == MatchPicture.threeD && _onPitch;
+    if (!want) {
+      if (_m3d.state != Match3dState.off) unawaited(_m3d.stop());
+      return;
+    }
+    if (_m3d.state != Match3dState.off) return;
+    final pb = _pitch;
+    final clock = _pitchClock;
+    final stadium = _pc.stadium;
+    final preview = _livePreview;
+    if (pb == null ||
+        clock == null ||
+        stadium == null ||
+        preview == null ||
+        _pc.buildingFresh) {
+      return;
+    }
+    if (!identical(_m3dClock, clock)) {
+      _m3dClock?.removeListener(_on3dClock);
+      _m3dClock = clock..addListener(_on3dClock);
+    }
+    _m3dHeader ??= match3dHeaderFor(
+      preview: preview,
+      stadium: stadium,
+      names: _pc.names,
+      competition: _m3dCaption,
+    );
+    final start = _m3d.start(
+      command: ref.read(match3dRendererProvider)?.command,
+      script: pb.script,
+      t: clock.value.inMicroseconds / 1e6,
+      export: _m3dExport,
+      fullscreen: ref.read(fullscreenProvider),
+    );
+    _syncPitchClock();
+    unawaited(
+      start.then((_) {
+        if (!mounted) return;
+        _syncPitchClock();
+        _on3dClock();
+      }),
+    );
+  }
+
+  /// The 3D timeline of [script] from [from] to [to] (screen s).
+  Map<String, Object?> _m3dExport(
+    PitchScript script, {
+    required double from,
+    required double to,
+    required int segment,
+  }) {
+    var poses = _m3dPoses;
+    if (poses == null || !identical(poses.script, script)) {
+      poses = _m3dPoses = DirectorPoseSource(script);
+    }
+    return MatchTimelineExporter.export(
+      script: script,
+      header: _m3dHeader!,
+      from: from,
+      to: to,
+      poses: poses,
+      segment: segment,
+    );
+  }
+
+  /// The Pitch clock moved, stopped, started or changed speed: the 3D
+  /// window is told once the change is complete (a new picture swaps its
+  /// pacing and its position in one go).
+  void _on3dClock() {
+    if (_m3dTickQueued || !_m3d.live) return;
+    _m3dTickQueued = true;
+    scheduleMicrotask(() {
+      _m3dTickQueued = false;
+      if (!mounted || !_m3d.live) return;
+      final pb = _pitch;
+      final c = _pitchClock;
+      if (pb == null || c == null || _pc.buildingFresh) return;
+      _m3d.update(
+        script: pb.script,
+        t: c.value.inMicroseconds / 1e6,
+        playing: c.playing,
+        rate: c.speed,
+        label: '${_speeds[_speedIdx]}X',
+      );
+    });
+  }
+
+  void _on3dState() {
+    if (!mounted) return;
+    setState(() {});
+    _syncPitchClock();
+  }
+
+  /// The 3D window's keys, asked of the match: it is the screen's clock.
+  void _on3dControl(String action) {
+    if (!mounted) return;
+    switch (action) {
+      case 'play':
+        if (!_playing && !_clockDone && !_atInterval) _togglePlay();
+      case 'pause':
+        if (_playing) _togglePlay();
+      case 'faster':
+        if (!_clockDone) {
+          _setSpeed(math.min(_speedIdx + 1, _speeds.length - 1));
+        }
+      case 'slower':
+        if (!_clockDone) _setSpeed(math.max(_speedIdx - 1, 0));
+      case 'tactics':
+        final preview = _livePreview;
+        if (preview != null && !_clockDone) unawaited(_openTactics(preview));
+    }
+  }
+
+  /// The 3D window is not there (none found, it failed, it was closed):
+  /// the match goes on in 2D, with a word why.
+  void _on3dFallback(Match3dFallback why) {
+    if (!mounted) return;
+    setState(() => _m3dOff = true);
+    _syncPitchClock();
+    final l = AppLocalizations.of(context);
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(
+        content: Text(switch (why) {
+          Match3dFallback.notFound => l.match3dNotFound,
+          Match3dFallback.failed => l.match3dFailed,
+          Match3dFallback.closed => l.match3dClosed,
+        }),
+      ),
+    );
+  }
+
+  /// The 3D window follows the shoot-out [stage] (made from [script]).
+  void _m3dFollowShootout(PitchScript script, ShootoutStageController stage) {
+    if (identical(_m3dStage, stage)) return;
+    _m3dStage?.removeListener(_m3dOnStage);
+    _m3dStage = stage..addListener(_m3dOnStage);
+    _m3dKick = -1;
+    _m3d.shootout(
+      Match3dShootoutExport.message(script, stage.kicks, cast: stage.cast),
+    );
+  }
+
+  void _m3dOnStage() {
+    final st = _m3dStage;
+    if (st == null || !st.active.value || st.index == _m3dKick) return;
+    _m3dKick = st.index;
+    _m3d.shootoutKick(st.index, seconds: st.seconds);
   }
 
   /// Every tick of the Pitch clock.
@@ -1881,8 +2122,11 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     });
   }
 
-  void _cycleSpeed() {
-    setState(() => _speedIdx = (_speedIdx + 1) % _speeds.length);
+  void _cycleSpeed() => _setSpeed((_speedIdx + 1) % _speeds.length);
+
+  void _setSpeed(int index) {
+    if (index == _speedIdx) return;
+    setState(() => _speedIdx = index);
     // The Pitch view paces the match for the speed: its picture is told
     // again from where it stands, at the new pace. Past the last minute
     // (the shootout) there is nothing left to pace, and a rebuild would hide
@@ -2206,6 +2450,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   Future<void> _openTactics(MatchPreview preview) async {
     final wasPlaying = _playing;
     if (_playing) _togglePlay();
+    // The editor is the game's: its window comes forward, the 3D one waits.
+    unawaited(_m3d.yieldFocus());
     final team = _playerTeam(preview);
     // So the manager can see who's tiring when choosing a substitution.
     final energyNow = _liveEnergy(_result ?? preview.result);
@@ -2267,6 +2513,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       tabletLayout: useTabletLayout(context, ref),
     );
     if (result != null && mounted) await _applyTactics(preview, result);
+    if (!mounted) return;
+    if (!_clockDone && !_atInterval) _m3d.reclaimFocus();
     if (wasPlaying && !_clockDone && !_atInterval && !_playing) _togglePlay();
   }
 
@@ -2706,19 +2954,19 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
               // matchEditionYearProvider).
               final editionYear = ref.watch(matchEditionYearProvider);
               final occasionOverride = ref.watch(matchOccasionLabelProvider);
-              final topBar = _TopBar(
-                theme: finalsTheme,
-                occasion: occasionOverride != null
-                    ? MatchStage.bannerWithYear(occasionOverride, editionYear)
-                    : MatchStage.label(
-                        l,
-                        preview.fixture,
-                        conf: preview
-                            .nations[preview.playerNationId]
-                            ?.confederation,
-                        year: editionYear,
-                      ),
-              );
+              final occasion = occasionOverride != null
+                  ? MatchStage.bannerWithYear(occasionOverride, editionYear)
+                  : MatchStage.label(
+                      l,
+                      preview.fixture,
+                      conf: preview
+                          .nations[preview.playerNationId]
+                          ?.confederation,
+                      year: editionYear,
+                    );
+              // The 3D window's caption: the same banner, in his language.
+              _m3dCaption = occasion;
+              final topBar = _TopBar(theme: finalsTheme, occasion: occasion);
               // The colours each side is WEARING on the pitch: the bar reads the
               // same clash decision the 2D view dresses the players from, so it
               // never shows one side blue while both run out in red.
@@ -3244,6 +3492,13 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
               final pb = _pitch;
               final clock = _pitchClock;
               final stadium = _pc.stadium;
+              // The desktop's picture, 2D or 3D (a phone never reads it).
+              final desktop = ref.watch(isDesktopProvider);
+              final picture3d = desktop
+                  ? ref.watch(matchPictureProvider).valueOrNull ??
+                        MatchPicture.flat
+                  : MatchPicture.flat;
+              if (desktop) _queueEnsure3d(picture3d);
               // While a picture told from kick-off is built (the first, or
               // back from the Timeline after a change), the old one belongs to
               // another moment: a spinner holds its place.
@@ -3286,19 +3541,21 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                         // picture's bottom corner, clear of the score and
                         // the caption.
                         const Positioned.fill(child: PitchViewButton()),
-                        // Desktop with a 3D renderer configured: open the
-                        // match in the 3D view (never on mobile).
-                        if (Match3dConfig.enabled)
+                        // The desktop: the picture in 2D or followed live
+                        // in the 3D window (never on a phone or tablet).
+                        if (desktop)
                           PositionedDirectional(
                             top: AppSpacing.sm,
                             end: AppSpacing.sm,
-                            child: Match3dButton(
-                              timeline: () => match3dTimelineFor(
-                                preview: preview,
-                                script: pb.script,
-                                stadium: stadium,
-                                names: _pc.names,
-                              ),
+                            child: Match3dPanel(
+                              picture: _m3dPicture(picture3d),
+                              state: _m3d.state,
+                              camera: _m3d.camera,
+                              fullscreen: _m3d.fullscreen,
+                              onPicture: _choosePicture,
+                              onCamera: _m3d.nextCamera,
+                              onFullscreen: () =>
+                                  _m3d.setFullscreen(!_m3d.fullscreen),
                             ),
                           ),
                         // A sending-off: its banner down from under the

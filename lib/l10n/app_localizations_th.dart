@@ -23611,4 +23611,59 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'ย้ายมาจากโทรศัพท์หรือแท็บเล็ต? สำรองเป็นไฟล์ที่เครื่องนั้น แล้วกู้คืนจากไฟล์นั้นที่นี่';
+
+  @override
+  String get settingsMatch3dTitle => 'ภาพการแข่งขัน';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'วิธีแสดงมุมมองสนามบนคอมพิวเตอร์เครื่องนี้: แบบ 2D หรือติดตามสดในหน้าต่าง 3D แยกต่างหาก';
+
+  @override
+  String get settingsMatch3dRenderer => 'ตัวเรนเดอร์ 3D';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'พบแล้ว: มาพร้อมเกม';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'พบแล้ว: ตั้งค่าโดยสภาพแวดล้อม';
+
+  @override
+  String get settingsMatch3dFoundManual => 'พบแล้ว: ไฟล์ที่คุณเลือก';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'ไม่พบ เลือกไฟล์ตัวเรนเดอร์เพื่อดูแบบ 3D';
+
+  @override
+  String get settingsMatch3dChoose => 'เลือกไฟล์';
+
+  @override
+  String get settingsMatch3dAuto => 'อัตโนมัติ';
+
+  @override
+  String get match3dPictureTooltip => 'ภาพการแข่งขัน: 2D หรือ 3D';
+
+  @override
+  String get match3dStarting => 'กำลังเปิด 3D';
+
+  @override
+  String get match3dLive => '3D สด';
+
+  @override
+  String get match3dCamera => 'กล้อง';
+
+  @override
+  String get match3dFullscreen => '3D เต็มจอ';
+
+  @override
+  String get match3dNotFound =>
+      'ไม่พบตัวเรนเดอร์ 3D การแข่งขันดำเนินต่อแบบ 2D เลือกได้ในการตั้งค่า';
+
+  @override
+  String get match3dFailed =>
+      'เปิดหน้าต่าง 3D ไม่สำเร็จ การแข่งขันดำเนินต่อแบบ 2D';
+
+  @override
+  String get match3dClosed => 'ปิดหน้าต่าง 3D แล้ว การแข่งขันดำเนินต่อแบบ 2D';
 }

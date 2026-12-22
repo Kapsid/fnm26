@@ -24035,4 +24035,59 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Coming from a phone or tablet? Back up to a file there, then restore from that file here.';
+
+  @override
+  String get settingsMatch3dTitle => 'Match picture';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'How the Pitch view is shown on this computer: in 2D, or followed live in a separate 3D window.';
+
+  @override
+  String get settingsMatch3dRenderer => '3D renderer';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'Found: included with the game';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'Found: set by the environment';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Found: the file you chose';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Not found. Choose the renderer file to watch in 3D.';
+
+  @override
+  String get settingsMatch3dChoose => 'Choose file';
+
+  @override
+  String get settingsMatch3dAuto => 'Automatic';
+
+  @override
+  String get match3dPictureTooltip => 'Match picture: 2D or 3D';
+
+  @override
+  String get match3dStarting => 'Starting 3D';
+
+  @override
+  String get match3dLive => '3D live';
+
+  @override
+  String get match3dCamera => 'Camera';
+
+  @override
+  String get match3dFullscreen => '3D fullscreen';
+
+  @override
+  String get match3dNotFound =>
+      'No 3D renderer found. The match goes on in 2D; choose one in Settings.';
+
+  @override
+  String get match3dFailed =>
+      'The 3D window could not start. The match goes on in 2D.';
+
+  @override
+  String get match3dClosed => '3D window closed. The match goes on in 2D.';
 }

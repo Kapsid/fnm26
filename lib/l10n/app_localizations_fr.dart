@@ -24194,4 +24194,59 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Vous venez d’un téléphone ou d’une tablette ? Sauvegardez dans un fichier là-bas, puis restaurez ce fichier ici.';
+
+  @override
+  String get settingsMatch3dTitle => 'Image du match';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'Comment la vue Terrain s’affiche sur cet ordinateur : en 2D, ou suivie en direct dans une fenêtre 3D séparée.';
+
+  @override
+  String get settingsMatch3dRenderer => 'Moteur 3D';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'Trouvé : fourni avec le jeu';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'Trouvé : défini par l’environnement';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Trouvé : le fichier choisi';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Introuvable. Choisissez le fichier du moteur pour regarder en 3D.';
+
+  @override
+  String get settingsMatch3dChoose => 'Choisir un fichier';
+
+  @override
+  String get settingsMatch3dAuto => 'Automatique';
+
+  @override
+  String get match3dPictureTooltip => 'Image du match : 2D ou 3D';
+
+  @override
+  String get match3dStarting => 'Lancement 3D';
+
+  @override
+  String get match3dLive => '3D en direct';
+
+  @override
+  String get match3dCamera => 'Caméra';
+
+  @override
+  String get match3dFullscreen => 'Plein écran 3D';
+
+  @override
+  String get match3dNotFound =>
+      'Aucun moteur 3D trouvé. Le match continue en 2D ; choisissez-en un dans les Réglages.';
+
+  @override
+  String get match3dFailed =>
+      'La fenêtre 3D n’a pas pu démarrer. Le match continue en 2D.';
+
+  @override
+  String get match3dClosed => 'Fenêtre 3D fermée. Le match continue en 2D.';
 }

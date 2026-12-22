@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "YEDEK DOSYASI KAYDET",
   "backupShareHintDesktop": "Tüm kayıtların tek bir yedek dosyasını oluşturur ve seçtiğin yere kaydeder.",
   "backupSafetySaveDesktop": "KOPYA KAYDET",
-  "backupCrossPlatformHelpDesktop": "Telefondan ya da tabletten mi geliyorsun? Orada bir dosyaya yedekle, sonra burada o dosyadan geri yükle."
+  "backupCrossPlatformHelpDesktop": "Telefondan ya da tabletten mi geliyorsun? Orada bir dosyaya yedekle, sonra burada o dosyadan geri yükle.",
+  "settingsMatch3dTitle": "Maç görüntüsü",
+  "settingsMatch3dBlurb": "Saha görünümünün bu bilgisayarda nasıl gösterileceği: 2D olarak ya da ayrı bir 3D penceresinde canlı.",
+  "settingsMatch3dRenderer": "3D işleyici",
+  "settingsMatch3dFoundBundled": "Bulundu: oyunla birlikte geliyor",
+  "settingsMatch3dFoundEnv": "Bulundu: ortam tarafından ayarlandı",
+  "settingsMatch3dFoundManual": "Bulundu: seçtiğiniz dosya",
+  "settingsMatch3dNotFound": "Bulunamadı. 3D izlemek için işleyici dosyasını seçin.",
+  "settingsMatch3dChoose": "Dosya seç",
+  "settingsMatch3dAuto": "Otomatik",
+  "match3dPictureTooltip": "Maç görüntüsü: 2D veya 3D",
+  "match3dStarting": "3D başlıyor",
+  "match3dLive": "3D canlı",
+  "match3dCamera": "Kamera",
+  "match3dFullscreen": "3D tam ekran",
+  "match3dNotFound": "3D işleyici bulunamadı. Maç 2D olarak sürüyor; Ayarlar'dan bir tane seçin.",
+  "match3dFailed": "3D penceresi başlatılamadı. Maç 2D olarak sürüyor.",
+  "match3dClosed": "3D penceresi kapatıldı. Maç 2D olarak sürüyor."
 }

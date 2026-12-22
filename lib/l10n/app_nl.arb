@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "BACK-UPBESTAND OPSLAAN",
   "backupShareHintDesktop": "Maakt één back-upbestand van alle spellen en slaat het op waar je wilt.",
   "backupSafetySaveDesktop": "KOPIE OPSLAAN",
-  "backupCrossPlatformHelpDesktop": "Kom je van een telefoon of tablet? Maak daar een back-up naar een bestand en zet dat bestand hier terug."
+  "backupCrossPlatformHelpDesktop": "Kom je van een telefoon of tablet? Maak daar een back-up naar een bestand en zet dat bestand hier terug.",
+  "settingsMatch3dTitle": "Wedstrijdbeeld",
+  "settingsMatch3dBlurb": "Hoe de veldweergave op deze computer wordt getoond: in 2D, of live gevolgd in een apart 3D-venster.",
+  "settingsMatch3dRenderer": "3D-renderer",
+  "settingsMatch3dFoundBundled": "Gevonden: meegeleverd met het spel",
+  "settingsMatch3dFoundEnv": "Gevonden: ingesteld via de omgeving",
+  "settingsMatch3dFoundManual": "Gevonden: het gekozen bestand",
+  "settingsMatch3dNotFound": "Niet gevonden. Kies het rendererbestand om in 3D te kijken.",
+  "settingsMatch3dChoose": "Bestand kiezen",
+  "settingsMatch3dAuto": "Automatisch",
+  "match3dPictureTooltip": "Wedstrijdbeeld: 2D of 3D",
+  "match3dStarting": "3D start",
+  "match3dLive": "3D live",
+  "match3dCamera": "Camera",
+  "match3dFullscreen": "3D-volledig scherm",
+  "match3dNotFound": "Geen 3D-renderer gevonden. De wedstrijd gaat verder in 2D; kies er een in Instellingen.",
+  "match3dFailed": "Het 3D-venster kon niet starten. De wedstrijd gaat verder in 2D.",
+  "match3dClosed": "3D-venster gesloten. De wedstrijd gaat verder in 2D."
 }

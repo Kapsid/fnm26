@@ -23963,4 +23963,60 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'از گوشی یا تبلت می‌آیید؟ آنجا در یک فایل پشتیبان بگیرید و اینجا از همان فایل بازیابی کنید.';
+
+  @override
+  String get settingsMatch3dTitle => 'تصویر مسابقه';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'نمای زمین در این رایانه چگونه نمایش داده شود: دوبعدی، یا زنده در یک پنجرهٔ سه‌بعدی جداگانه.';
+
+  @override
+  String get settingsMatch3dRenderer => 'موتور نمایش 3D';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'پیدا شد: همراه بازی';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'پیدا شد: تنظیم‌شده از محیط';
+
+  @override
+  String get settingsMatch3dFoundManual => 'پیدا شد: فایلی که انتخاب کردید';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'پیدا نشد. برای تماشای سه‌بعدی، فایل موتور نمایش را انتخاب کنید.';
+
+  @override
+  String get settingsMatch3dChoose => 'انتخاب فایل';
+
+  @override
+  String get settingsMatch3dAuto => 'خودکار';
+
+  @override
+  String get match3dPictureTooltip => 'تصویر مسابقه: 2D یا 3D';
+
+  @override
+  String get match3dStarting => 'در حال اجرای 3D';
+
+  @override
+  String get match3dLive => '3D زنده';
+
+  @override
+  String get match3dCamera => 'دوربین';
+
+  @override
+  String get match3dFullscreen => '3D تمام‌صفحه';
+
+  @override
+  String get match3dNotFound =>
+      'موتور نمایش 3D پیدا نشد. مسابقه به‌صورت 2D ادامه دارد؛ از تنظیمات یکی انتخاب کنید.';
+
+  @override
+  String get match3dFailed =>
+      'پنجرهٔ 3D اجرا نشد. مسابقه به‌صورت 2D ادامه دارد.';
+
+  @override
+  String get match3dClosed =>
+      'پنجرهٔ 3D بسته شد. مسابقه به‌صورت 2D ادامه دارد.';
 }

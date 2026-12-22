@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "حفظ ملف نسخة احتياطية",
   "backupShareHintDesktop": "ينشئ ملف نسخة احتياطية واحدا لكل المحفوظات ويحفظه حيث تختار.",
   "backupSafetySaveDesktop": "حفظ نسخة",
-  "backupCrossPlatformHelpDesktop": "قادم من هاتف أو جهاز لوحي؟ انسخ احتياطيا إلى ملف هناك، ثم استعده من الملف هنا."
+  "backupCrossPlatformHelpDesktop": "قادم من هاتف أو جهاز لوحي؟ انسخ احتياطيا إلى ملف هناك، ثم استعده من الملف هنا.",
+  "settingsMatch3dTitle": "صورة المباراة",
+  "settingsMatch3dBlurb": "كيف يُعرض منظر الملعب على هذا الحاسوب: ثنائي الأبعاد، أو مباشرةً في نافذة ثلاثية الأبعاد منفصلة.",
+  "settingsMatch3dRenderer": "محرك العرض 3D",
+  "settingsMatch3dFoundBundled": "موجود: مرفق مع اللعبة",
+  "settingsMatch3dFoundEnv": "موجود: محدد من البيئة",
+  "settingsMatch3dFoundManual": "موجود: الملف الذي اخترته",
+  "settingsMatch3dNotFound": "غير موجود. اختر ملف محرك العرض للمشاهدة بتقنية 3D.",
+  "settingsMatch3dChoose": "اختيار ملف",
+  "settingsMatch3dAuto": "تلقائي",
+  "match3dPictureTooltip": "صورة المباراة: 2D أو 3D",
+  "match3dStarting": "جارٍ تشغيل 3D",
+  "match3dLive": "3D مباشر",
+  "match3dCamera": "الكاميرا",
+  "match3dFullscreen": "3D بملء الشاشة",
+  "match3dNotFound": "لم يُعثر على محرك عرض 3D. تستمر المباراة بتقنية 2D؛ اختر واحدًا من الإعدادات.",
+  "match3dFailed": "تعذّر تشغيل نافذة 3D. تستمر المباراة بتقنية 2D.",
+  "match3dClosed": "أُغلقت نافذة 3D. تستمر المباراة بتقنية 2D."
 }

@@ -23889,4 +23889,58 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'फ़ोन या टैबलेट से आ रहे हैं? वहाँ फ़ाइल में बैकअप लें, फिर यहाँ उसी फ़ाइल से रीस्टोर करें।';
+
+  @override
+  String get settingsMatch3dTitle => 'मैच का दृश्य';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'इस कंप्यूटर पर पिच दृश्य कैसे दिखे: 2D में, या एक अलग 3D विंडो में लाइव।';
+
+  @override
+  String get settingsMatch3dRenderer => '3D रेंडरर';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'मिला: गेम के साथ शामिल';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'मिला: एनवायरनमेंट से सेट';
+
+  @override
+  String get settingsMatch3dFoundManual => 'मिला: आपकी चुनी फ़ाइल';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'नहीं मिला। 3D में देखने के लिए रेंडरर फ़ाइल चुनें।';
+
+  @override
+  String get settingsMatch3dChoose => 'फ़ाइल चुनें';
+
+  @override
+  String get settingsMatch3dAuto => 'स्वचालित';
+
+  @override
+  String get match3dPictureTooltip => 'मैच का दृश्य: 2D या 3D';
+
+  @override
+  String get match3dStarting => '3D शुरू हो रहा है';
+
+  @override
+  String get match3dLive => '3D लाइव';
+
+  @override
+  String get match3dCamera => 'कैमरा';
+
+  @override
+  String get match3dFullscreen => '3D फ़ुल स्क्रीन';
+
+  @override
+  String get match3dNotFound =>
+      'कोई 3D रेंडरर नहीं मिला। मैच 2D में जारी है; सेटिंग्स में एक चुनें।';
+
+  @override
+  String get match3dFailed => '3D विंडो शुरू नहीं हो सकी। मैच 2D में जारी है।';
+
+  @override
+  String get match3dClosed => '3D विंडो बंद हुई। मैच 2D में जारी है।';
 }

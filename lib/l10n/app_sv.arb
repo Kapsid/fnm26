@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "SPARA SÄKERHETSKOPIA",
   "backupShareHintDesktop": "Gör en säkerhetskopia av alla sparade spel och sparar den där du väljer.",
   "backupSafetySaveDesktop": "SPARA EN KOPIA",
-  "backupCrossPlatformHelpDesktop": "Kommer du från en mobil eller surfplatta? Säkerhetskopiera till en fil där och återställ från den här."
+  "backupCrossPlatformHelpDesktop": "Kommer du från en mobil eller surfplatta? Säkerhetskopiera till en fil där och återställ från den här.",
+  "settingsMatch3dTitle": "Matchbild",
+  "settingsMatch3dBlurb": "Hur planvyn visas på den här datorn: i 2D eller följd live i ett separat 3D-fönster.",
+  "settingsMatch3dRenderer": "3D-renderare",
+  "settingsMatch3dFoundBundled": "Hittad: ingår i spelet",
+  "settingsMatch3dFoundEnv": "Hittad: angiven av miljön",
+  "settingsMatch3dFoundManual": "Hittad: filen du valde",
+  "settingsMatch3dNotFound": "Hittades inte. Välj renderarfilen för att titta i 3D.",
+  "settingsMatch3dChoose": "Välj fil",
+  "settingsMatch3dAuto": "Automatiskt",
+  "match3dPictureTooltip": "Matchbild: 2D eller 3D",
+  "match3dStarting": "Startar 3D",
+  "match3dLive": "3D live",
+  "match3dCamera": "Kamera",
+  "match3dFullscreen": "3D-helskärm",
+  "match3dNotFound": "Ingen 3D-renderare hittades. Matchen fortsätter i 2D; välj en i Inställningar.",
+  "match3dFailed": "3D-fönstret kunde inte starta. Matchen fortsätter i 2D.",
+  "match3dClosed": "3D-fönstret stängt. Matchen fortsätter i 2D."
 }

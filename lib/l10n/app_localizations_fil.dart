@@ -24033,4 +24033,59 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Galing sa phone o tablet? Mag-back up doon sa isang file, saka i-restore dito mula sa file na iyon.';
+
+  @override
+  String get settingsMatch3dTitle => 'Larawan ng laban';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'Paano ipinapakita ang Pitch view sa computer na ito: sa 2D, o sinusundan nang live sa hiwalay na 3D window.';
+
+  @override
+  String get settingsMatch3dRenderer => '3D renderer';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'Nakita: kasama sa laro';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'Nakita: itinakda ng environment';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Nakita: ang file na pinili mo';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Hindi nakita. Piliin ang renderer file para manood sa 3D.';
+
+  @override
+  String get settingsMatch3dChoose => 'Pumili ng file';
+
+  @override
+  String get settingsMatch3dAuto => 'Awtomatiko';
+
+  @override
+  String get match3dPictureTooltip => 'Larawan ng laban: 2D o 3D';
+
+  @override
+  String get match3dStarting => 'Sinisimulan ang 3D';
+
+  @override
+  String get match3dLive => '3D live';
+
+  @override
+  String get match3dCamera => 'Camera';
+
+  @override
+  String get match3dFullscreen => '3D fullscreen';
+
+  @override
+  String get match3dNotFound =>
+      'Walang nakitang 3D renderer. Tuloy ang laban sa 2D; pumili ng isa sa Settings.';
+
+  @override
+  String get match3dFailed =>
+      'Hindi nabuksan ang 3D window. Tuloy ang laban sa 2D.';
+
+  @override
+  String get match3dClosed => 'Isinara ang 3D window. Tuloy ang laban sa 2D.';
 }

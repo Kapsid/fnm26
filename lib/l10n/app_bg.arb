@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "ЗАПАЗИ ФАЙЛ С КОПИЕ",
   "backupShareHintDesktop": "Създава един файл с копие на всички записи и го запазва, където изберете.",
   "backupSafetySaveDesktop": "ЗАПАЗИ КОПИЕ",
-  "backupCrossPlatformHelpDesktop": "Идвате от телефон или таблет? Архивирайте във файл там и го възстановете тук."
+  "backupCrossPlatformHelpDesktop": "Идвате от телефон или таблет? Архивирайте във файл там и го възстановете тук.",
+  "settingsMatch3dTitle": "Картина на мача",
+  "settingsMatch3dBlurb": "Как се показва изгледът на терена на този компютър: в 2D или на живо в отделен 3D прозорец.",
+  "settingsMatch3dRenderer": "3D рендерер",
+  "settingsMatch3dFoundBundled": "Намерен: включен в играта",
+  "settingsMatch3dFoundEnv": "Намерен: зададен от средата",
+  "settingsMatch3dFoundManual": "Намерен: избраният файл",
+  "settingsMatch3dNotFound": "Не е намерен. Изберете файла на рендерера, за да гледате в 3D.",
+  "settingsMatch3dChoose": "Избор на файл",
+  "settingsMatch3dAuto": "Автоматично",
+  "match3dPictureTooltip": "Картина на мача: 2D или 3D",
+  "match3dStarting": "Стартиране на 3D",
+  "match3dLive": "3D на живо",
+  "match3dCamera": "Камера",
+  "match3dFullscreen": "3D на цял екран",
+  "match3dNotFound": "Не е намерен 3D рендерер. Мачът продължава в 2D; изберете такъв в Настройки.",
+  "match3dFailed": "3D прозорецът не можа да стартира. Мачът продължава в 2D.",
+  "match3dClosed": "3D прозорецът е затворен. Мачът продължава в 2D."
 }

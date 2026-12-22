@@ -23229,4 +23229,56 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       '휴대폰이나 태블릿에서 옮겨 오나요? 그쪽에서 파일로 백업한 뒤 여기서 그 파일로 복원하세요.';
+
+  @override
+  String get settingsMatch3dTitle => '경기 화면';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      '이 컴퓨터에서 피치 뷰를 보여 주는 방식: 2D 또는 별도 3D 창에서 실시간으로.';
+
+  @override
+  String get settingsMatch3dRenderer => '3D 렌더러';
+
+  @override
+  String get settingsMatch3dFoundBundled => '찾음: 게임에 포함';
+
+  @override
+  String get settingsMatch3dFoundEnv => '찾음: 환경 변수로 지정';
+
+  @override
+  String get settingsMatch3dFoundManual => '찾음: 선택한 파일';
+
+  @override
+  String get settingsMatch3dNotFound => '찾을 수 없음. 3D로 보려면 렌더러 파일을 선택하세요.';
+
+  @override
+  String get settingsMatch3dChoose => '파일 선택';
+
+  @override
+  String get settingsMatch3dAuto => '자동';
+
+  @override
+  String get match3dPictureTooltip => '경기 화면: 2D 또는 3D';
+
+  @override
+  String get match3dStarting => '3D 시작 중';
+
+  @override
+  String get match3dLive => '3D 라이브';
+
+  @override
+  String get match3dCamera => '카메라';
+
+  @override
+  String get match3dFullscreen => '3D 전체 화면';
+
+  @override
+  String get match3dNotFound => '3D 렌더러를 찾을 수 없습니다. 경기는 2D로 계속됩니다. 설정에서 선택하세요.';
+
+  @override
+  String get match3dFailed => '3D 창을 시작하지 못했습니다. 경기는 2D로 계속됩니다.';
+
+  @override
+  String get match3dClosed => '3D 창을 닫았습니다. 경기는 2D로 계속됩니다.';
 }

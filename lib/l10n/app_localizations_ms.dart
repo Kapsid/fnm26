@@ -23968,4 +23968,61 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Beralih dari telefon atau tablet? Sandarkan ke fail di sana, kemudian pulihkan daripada fail itu di sini.';
+
+  @override
+  String get settingsMatch3dTitle => 'Gambar perlawanan';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'Cara paparan padang ditunjukkan pada komputer ini: dalam 2D, atau diikuti secara langsung dalam tetingkap 3D berasingan.';
+
+  @override
+  String get settingsMatch3dRenderer => 'Pemapar 3D';
+
+  @override
+  String get settingsMatch3dFoundBundled =>
+      'Ditemui: disertakan dengan permainan';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'Ditemui: ditetapkan oleh persekitaran';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Ditemui: fail yang anda pilih';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Tidak ditemui. Pilih fail pemapar untuk menonton dalam 3D.';
+
+  @override
+  String get settingsMatch3dChoose => 'Pilih fail';
+
+  @override
+  String get settingsMatch3dAuto => 'Automatik';
+
+  @override
+  String get match3dPictureTooltip => 'Gambar perlawanan: 2D atau 3D';
+
+  @override
+  String get match3dStarting => 'Memulakan 3D';
+
+  @override
+  String get match3dLive => '3D langsung';
+
+  @override
+  String get match3dCamera => 'Kamera';
+
+  @override
+  String get match3dFullscreen => 'Skrin penuh 3D';
+
+  @override
+  String get match3dNotFound =>
+      'Tiada pemapar 3D ditemui. Perlawanan diteruskan dalam 2D; pilih satu dalam Tetapan.';
+
+  @override
+  String get match3dFailed =>
+      'Tetingkap 3D gagal dimulakan. Perlawanan diteruskan dalam 2D.';
+
+  @override
+  String get match3dClosed =>
+      'Tetingkap 3D ditutup. Perlawanan diteruskan dalam 2D.';
 }

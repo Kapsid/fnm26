@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "SIMPAN FILE CADANGAN",
   "backupShareHintDesktop": "Membuat satu file cadangan dari semua simpanan dan menyimpannya di tempat pilihanmu.",
   "backupSafetySaveDesktop": "SIMPAN SALINAN",
-  "backupCrossPlatformHelpDesktop": "Pindah dari ponsel atau tablet? Cadangkan ke file di sana, lalu pulihkan dari file itu di sini."
+  "backupCrossPlatformHelpDesktop": "Pindah dari ponsel atau tablet? Cadangkan ke file di sana, lalu pulihkan dari file itu di sini.",
+  "settingsMatch3dTitle": "Gambar pertandingan",
+  "settingsMatch3dBlurb": "Cara tampilan lapangan ditampilkan di komputer ini: dalam 2D, atau diikuti langsung di jendela 3D terpisah.",
+  "settingsMatch3dRenderer": "Perender 3D",
+  "settingsMatch3dFoundBundled": "Ditemukan: disertakan dengan game",
+  "settingsMatch3dFoundEnv": "Ditemukan: diatur oleh lingkungan",
+  "settingsMatch3dFoundManual": "Ditemukan: file yang Anda pilih",
+  "settingsMatch3dNotFound": "Tidak ditemukan. Pilih file perender untuk menonton dalam 3D.",
+  "settingsMatch3dChoose": "Pilih file",
+  "settingsMatch3dAuto": "Otomatis",
+  "match3dPictureTooltip": "Gambar pertandingan: 2D atau 3D",
+  "match3dStarting": "Memulai 3D",
+  "match3dLive": "3D langsung",
+  "match3dCamera": "Kamera",
+  "match3dFullscreen": "Layar penuh 3D",
+  "match3dNotFound": "Perender 3D tidak ditemukan. Pertandingan berlanjut dalam 2D; pilih satu di Pengaturan.",
+  "match3dFailed": "Jendela 3D gagal dimulai. Pertandingan berlanjut dalam 2D.",
+  "match3dClosed": "Jendela 3D ditutup. Pertandingan berlanjut dalam 2D."
 }

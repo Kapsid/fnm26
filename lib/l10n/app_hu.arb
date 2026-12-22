@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "BIZTONSÁGI FÁJL MENTÉSE",
   "backupShareHintDesktop": "Egy biztonsági fájlt készít az összes mentésről, és oda menti, ahová választod.",
   "backupSafetySaveDesktop": "MÁSOLAT MENTÉSE",
-  "backupCrossPlatformHelpDesktop": "Telefonról vagy tabletről jössz? Ott ments fájlba, itt pedig állítsd vissza abból."
+  "backupCrossPlatformHelpDesktop": "Telefonról vagy tabletről jössz? Ott ments fájlba, itt pedig állítsd vissza abból.",
+  "settingsMatch3dTitle": "Meccskép",
+  "settingsMatch3dBlurb": "Hogyan jelenik meg a pályanézet ezen a számítógépen: 2D-ben, vagy élőben egy külön 3D-ablakban.",
+  "settingsMatch3dRenderer": "3D-megjelenítő",
+  "settingsMatch3dFoundBundled": "Megtalálva: a játék része",
+  "settingsMatch3dFoundEnv": "Megtalálva: a környezet állította be",
+  "settingsMatch3dFoundManual": "Megtalálva: a választott fájl",
+  "settingsMatch3dNotFound": "Nem található. Válaszd ki a megjelenítő fájlját a 3D-hez.",
+  "settingsMatch3dChoose": "Fájl választása",
+  "settingsMatch3dAuto": "Automatikus",
+  "match3dPictureTooltip": "Meccskép: 2D vagy 3D",
+  "match3dStarting": "3D indítása",
+  "match3dLive": "3D élőben",
+  "match3dCamera": "Kamera",
+  "match3dFullscreen": "3D teljes képernyő",
+  "match3dNotFound": "Nem található 3D-megjelenítő. A meccs 2D-ben folytatódik; válassz egyet a Beállításokban.",
+  "match3dFailed": "A 3D-ablak nem tudott elindulni. A meccs 2D-ben folytatódik.",
+  "match3dClosed": "3D-ablak bezárva. A meccs 2D-ben folytatódik."
 }

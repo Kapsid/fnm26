@@ -23162,4 +23162,56 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'スマートフォンやタブレットから移行しますか？そちらでファイルにバックアップし、ここでそのファイルから復元してください。';
+
+  @override
+  String get settingsMatch3dTitle => '試合の映像';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'このコンピューターでのピッチビューの表示方法：2D、または別の3Dウィンドウでライブ追従。';
+
+  @override
+  String get settingsMatch3dRenderer => '3Dレンダラー';
+
+  @override
+  String get settingsMatch3dFoundBundled => '検出：ゲームに同梱';
+
+  @override
+  String get settingsMatch3dFoundEnv => '検出：環境変数で指定';
+
+  @override
+  String get settingsMatch3dFoundManual => '検出：選択したファイル';
+
+  @override
+  String get settingsMatch3dNotFound => '見つかりません。3Dで観るにはレンダラーのファイルを選んでください。';
+
+  @override
+  String get settingsMatch3dChoose => 'ファイルを選択';
+
+  @override
+  String get settingsMatch3dAuto => '自動';
+
+  @override
+  String get match3dPictureTooltip => '試合の映像：2Dまたは3D';
+
+  @override
+  String get match3dStarting => '3Dを起動中';
+
+  @override
+  String get match3dLive => '3Dライブ';
+
+  @override
+  String get match3dCamera => 'カメラ';
+
+  @override
+  String get match3dFullscreen => '3D全画面';
+
+  @override
+  String get match3dNotFound => '3Dレンダラーが見つかりません。試合は2Dで続きます。設定で選んでください。';
+
+  @override
+  String get match3dFailed => '3Dウィンドウを起動できませんでした。試合は2Dで続きます。';
+
+  @override
+  String get match3dClosed => '3Dウィンドウを閉じました。試合は2Dで続きます。';
 }

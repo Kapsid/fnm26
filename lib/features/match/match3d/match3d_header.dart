@@ -11,8 +11,10 @@ library;
 import 'dart:ui' show Color;
 
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/services/match/attendance.dart';
 import 'package:fnm/domain/services/match/match3d/match_timeline.dart';
+import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/pitch/figure_layer.dart';
 import 'package:fnm/features/match/pitch/figure_painter.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
@@ -148,5 +150,35 @@ abstract final class Match3dHeaders {
     collar: k.neck.name,
     longSleeves: k.longSleeves,
     gloves: k.gloves == null ? null : match3dHex(k.gloves!),
+  );
+}
+
+/// The header for the match [preview] pins, at [stadium] (the 2D view's
+/// ground), with the 2D view's [names] and [competition] caption (the
+/// match screen's own banner, in the manager's language).
+Match3dHeader match3dHeaderFor({
+  required MatchPreview preview,
+  required PitchStadium stadium,
+  required Map<int, String> names,
+  String competition = '',
+}) {
+  final f = preview.fixture;
+  final positions = <int, String>{
+    for (final Player p in [
+      ...preview.homeTeam.xi,
+      ...preview.awayTeam.xi,
+      ...preview.bench,
+      ...preview.opponentBench,
+    ])
+      p.id: p.position.name.toUpperCase(),
+  };
+  return Match3dHeaders.of(
+    stadium: stadium,
+    ground: preview.ground,
+    home: preview.nations[f.homeNationId]!,
+    away: preview.nations[f.awayNationId]!,
+    names: names,
+    positions: positions,
+    competition: competition,
   );
 }

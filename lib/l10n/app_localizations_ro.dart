@@ -24437,4 +24437,60 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Vii de pe telefon sau tabletă? Fă acolo backup într-un fișier, apoi restaurează-l aici.';
+
+  @override
+  String get settingsMatch3dTitle => 'Imaginea meciului';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'Cum este afișată vederea terenului pe acest computer: în 2D sau urmărită live într-o fereastră 3D separată.';
+
+  @override
+  String get settingsMatch3dRenderer => 'Motor 3D';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'Găsit: inclus în joc';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'Găsit: setat de mediu';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Găsit: fișierul ales';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Negăsit. Alege fișierul motorului pentru a privi în 3D.';
+
+  @override
+  String get settingsMatch3dChoose => 'Alege fișierul';
+
+  @override
+  String get settingsMatch3dAuto => 'Automat';
+
+  @override
+  String get match3dPictureTooltip => 'Imaginea meciului: 2D sau 3D';
+
+  @override
+  String get match3dStarting => 'Se pornește 3D';
+
+  @override
+  String get match3dLive => '3D live';
+
+  @override
+  String get match3dCamera => 'Cameră';
+
+  @override
+  String get match3dFullscreen => 'Ecran complet 3D';
+
+  @override
+  String get match3dNotFound =>
+      'Niciun motor 3D găsit. Meciul continuă în 2D; alege unul în Setări.';
+
+  @override
+  String get match3dFailed =>
+      'Fereastra 3D nu a putut porni. Meciul continuă în 2D.';
+
+  @override
+  String get match3dClosed =>
+      'Fereastra 3D a fost închisă. Meciul continuă în 2D.';
 }

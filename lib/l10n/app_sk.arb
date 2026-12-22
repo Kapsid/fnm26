@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "ULOŽIŤ ZÁLOHU DO SÚBORU",
   "backupShareHintDesktop": "Vytvorí jeden súbor so všetkými uloženými hrami a uloží ho, kam si vyberiete.",
   "backupSafetySaveDesktop": "ULOŽIŤ KÓPIU",
-  "backupCrossPlatformHelpDesktop": "Prechádzate z telefónu alebo tabletu? Tam zálohujte do súboru a tu ho obnovte."
+  "backupCrossPlatformHelpDesktop": "Prechádzate z telefónu alebo tabletu? Tam zálohujte do súboru a tu ho obnovte.",
+  "settingsMatch3dTitle": "Obraz zápasu",
+  "settingsMatch3dBlurb": "Ako sa na tomto počítači zobrazuje pohľad na ihrisko: v 2D alebo naživo v samostatnom 3D okne.",
+  "settingsMatch3dRenderer": "3D renderer",
+  "settingsMatch3dFoundBundled": "Nájdený: súčasť hry",
+  "settingsMatch3dFoundEnv": "Nájdený: nastavený prostredím",
+  "settingsMatch3dFoundManual": "Nájdený: vybraný súbor",
+  "settingsMatch3dNotFound": "Nenájdený. Vyberte súbor renderera a sledujte v 3D.",
+  "settingsMatch3dChoose": "Vybrať súbor",
+  "settingsMatch3dAuto": "Automaticky",
+  "match3dPictureTooltip": "Obraz zápasu: 2D alebo 3D",
+  "match3dStarting": "Spúšťam 3D",
+  "match3dLive": "3D naživo",
+  "match3dCamera": "Kamera",
+  "match3dFullscreen": "3D na celú obrazovku",
+  "match3dNotFound": "3D renderer sa nenašiel. Zápas pokračuje v 2D; vyberte ho v Nastaveniach.",
+  "match3dFailed": "3D okno sa nepodarilo spustiť. Zápas pokračuje v 2D.",
+  "match3dClosed": "3D okno zatvorené. Zápas pokračuje v 2D."
 }

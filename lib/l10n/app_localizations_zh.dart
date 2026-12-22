@@ -23149,4 +23149,55 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       '从手机或平板转过来？先在那边备份到文件，再在这里用该文件恢复。';
+
+  @override
+  String get settingsMatch3dTitle => '比赛画面';
+
+  @override
+  String get settingsMatch3dBlurb => '本电脑上球场视图的显示方式：2D，或在单独的 3D 窗口中实时跟随。';
+
+  @override
+  String get settingsMatch3dRenderer => '3D 渲染器';
+
+  @override
+  String get settingsMatch3dFoundBundled => '已找到：随游戏附带';
+
+  @override
+  String get settingsMatch3dFoundEnv => '已找到：由环境变量设置';
+
+  @override
+  String get settingsMatch3dFoundManual => '已找到：你选择的文件';
+
+  @override
+  String get settingsMatch3dNotFound => '未找到。请选择渲染器文件以观看 3D。';
+
+  @override
+  String get settingsMatch3dChoose => '选择文件';
+
+  @override
+  String get settingsMatch3dAuto => '自动';
+
+  @override
+  String get match3dPictureTooltip => '比赛画面：2D 或 3D';
+
+  @override
+  String get match3dStarting => '正在启动 3D';
+
+  @override
+  String get match3dLive => '3D 直播';
+
+  @override
+  String get match3dCamera => '镜头';
+
+  @override
+  String get match3dFullscreen => '3D 全屏';
+
+  @override
+  String get match3dNotFound => '未找到 3D 渲染器。比赛以 2D 继续；请在设置中选择。';
+
+  @override
+  String get match3dFailed => '3D 窗口无法启动。比赛以 2D 继续。';
+
+  @override
+  String get match3dClosed => '3D 窗口已关闭。比赛以 2D 继续。';
 }

@@ -24103,4 +24103,59 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Arrivi da un telefono o un tablet? Fai lì il backup su file, poi ripristinalo qui.';
+
+  @override
+  String get settingsMatch3dTitle => 'Immagine della partita';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'Come viene mostrata la vista campo su questo computer: in 2D o seguita dal vivo in una finestra 3D separata.';
+
+  @override
+  String get settingsMatch3dRenderer => 'Motore 3D';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'Trovato: incluso nel gioco';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'Trovato: impostato dall’ambiente';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Trovato: il file scelto';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Non trovato. Scegli il file del motore per guardare in 3D.';
+
+  @override
+  String get settingsMatch3dChoose => 'Scegli file';
+
+  @override
+  String get settingsMatch3dAuto => 'Automatico';
+
+  @override
+  String get match3dPictureTooltip => 'Immagine della partita: 2D o 3D';
+
+  @override
+  String get match3dStarting => 'Avvio 3D';
+
+  @override
+  String get match3dLive => '3D dal vivo';
+
+  @override
+  String get match3dCamera => 'Telecamera';
+
+  @override
+  String get match3dFullscreen => 'Schermo intero 3D';
+
+  @override
+  String get match3dNotFound =>
+      'Nessun motore 3D trovato. La partita continua in 2D; scegline uno nelle Impostazioni.';
+
+  @override
+  String get match3dFailed =>
+      'Impossibile avviare la finestra 3D. La partita continua in 2D.';
+
+  @override
+  String get match3dClosed => 'Finestra 3D chiusa. La partita continua in 2D.';
 }

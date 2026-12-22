@@ -23891,4 +23891,60 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Pindah dari ponsel atau tablet? Cadangkan ke file di sana, lalu pulihkan dari file itu di sini.';
+
+  @override
+  String get settingsMatch3dTitle => 'Gambar pertandingan';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'Cara tampilan lapangan ditampilkan di komputer ini: dalam 2D, atau diikuti langsung di jendela 3D terpisah.';
+
+  @override
+  String get settingsMatch3dRenderer => 'Perender 3D';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'Ditemukan: disertakan dengan game';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'Ditemukan: diatur oleh lingkungan';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Ditemukan: file yang Anda pilih';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Tidak ditemukan. Pilih file perender untuk menonton dalam 3D.';
+
+  @override
+  String get settingsMatch3dChoose => 'Pilih file';
+
+  @override
+  String get settingsMatch3dAuto => 'Otomatis';
+
+  @override
+  String get match3dPictureTooltip => 'Gambar pertandingan: 2D atau 3D';
+
+  @override
+  String get match3dStarting => 'Memulai 3D';
+
+  @override
+  String get match3dLive => '3D langsung';
+
+  @override
+  String get match3dCamera => 'Kamera';
+
+  @override
+  String get match3dFullscreen => 'Layar penuh 3D';
+
+  @override
+  String get match3dNotFound =>
+      'Perender 3D tidak ditemukan. Pertandingan berlanjut dalam 2D; pilih satu di Pengaturan.';
+
+  @override
+  String get match3dFailed =>
+      'Jendela 3D gagal dimulai. Pertandingan berlanjut dalam 2D.';
+
+  @override
+  String get match3dClosed =>
+      'Jendela 3D ditutup. Pertandingan berlanjut dalam 2D.';
 }

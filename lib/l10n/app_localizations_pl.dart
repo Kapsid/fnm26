@@ -24201,4 +24201,60 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Przechodzisz z telefonu lub tabletu? Zrób tam kopię do pliku i przywróć ją tutaj.';
+
+  @override
+  String get settingsMatch3dTitle => 'Obraz meczu';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'Jak widok boiska jest pokazywany na tym komputerze: w 2D lub na żywo w osobnym oknie 3D.';
+
+  @override
+  String get settingsMatch3dRenderer => 'Renderer 3D';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'Znaleziono: dołączony do gry';
+
+  @override
+  String get settingsMatch3dFoundEnv =>
+      'Znaleziono: ustawiony przez środowisko';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Znaleziono: wybrany plik';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Nie znaleziono. Wybierz plik renderera, aby oglądać w 3D.';
+
+  @override
+  String get settingsMatch3dChoose => 'Wybierz plik';
+
+  @override
+  String get settingsMatch3dAuto => 'Automatycznie';
+
+  @override
+  String get match3dPictureTooltip => 'Obraz meczu: 2D lub 3D';
+
+  @override
+  String get match3dStarting => 'Uruchamianie 3D';
+
+  @override
+  String get match3dLive => '3D na żywo';
+
+  @override
+  String get match3dCamera => 'Kamera';
+
+  @override
+  String get match3dFullscreen => 'Pełny ekran 3D';
+
+  @override
+  String get match3dNotFound =>
+      'Nie znaleziono renderera 3D. Mecz trwa dalej w 2D; wybierz go w Ustawieniach.';
+
+  @override
+  String get match3dFailed =>
+      'Nie udało się uruchomić okna 3D. Mecz trwa dalej w 2D.';
+
+  @override
+  String get match3dClosed => 'Okno 3D zamknięte. Mecz trwa dalej w 2D.';
 }

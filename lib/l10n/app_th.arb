@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "บันทึกไฟล์สำรอง",
   "backupShareHintDesktop": "สร้างไฟล์สำรองหนึ่งไฟล์ของเซฟทั้งหมด แล้วบันทึกไว้ที่ที่คุณเลือก",
   "backupSafetySaveDesktop": "บันทึกสำเนา",
-  "backupCrossPlatformHelpDesktop": "ย้ายมาจากโทรศัพท์หรือแท็บเล็ต? สำรองเป็นไฟล์ที่เครื่องนั้น แล้วกู้คืนจากไฟล์นั้นที่นี่"
+  "backupCrossPlatformHelpDesktop": "ย้ายมาจากโทรศัพท์หรือแท็บเล็ต? สำรองเป็นไฟล์ที่เครื่องนั้น แล้วกู้คืนจากไฟล์นั้นที่นี่",
+  "settingsMatch3dTitle": "ภาพการแข่งขัน",
+  "settingsMatch3dBlurb": "วิธีแสดงมุมมองสนามบนคอมพิวเตอร์เครื่องนี้: แบบ 2D หรือติดตามสดในหน้าต่าง 3D แยกต่างหาก",
+  "settingsMatch3dRenderer": "ตัวเรนเดอร์ 3D",
+  "settingsMatch3dFoundBundled": "พบแล้ว: มาพร้อมเกม",
+  "settingsMatch3dFoundEnv": "พบแล้ว: ตั้งค่าโดยสภาพแวดล้อม",
+  "settingsMatch3dFoundManual": "พบแล้ว: ไฟล์ที่คุณเลือก",
+  "settingsMatch3dNotFound": "ไม่พบ เลือกไฟล์ตัวเรนเดอร์เพื่อดูแบบ 3D",
+  "settingsMatch3dChoose": "เลือกไฟล์",
+  "settingsMatch3dAuto": "อัตโนมัติ",
+  "match3dPictureTooltip": "ภาพการแข่งขัน: 2D หรือ 3D",
+  "match3dStarting": "กำลังเปิด 3D",
+  "match3dLive": "3D สด",
+  "match3dCamera": "กล้อง",
+  "match3dFullscreen": "3D เต็มจอ",
+  "match3dNotFound": "ไม่พบตัวเรนเดอร์ 3D การแข่งขันดำเนินต่อแบบ 2D เลือกได้ในการตั้งค่า",
+  "match3dFailed": "เปิดหน้าต่าง 3D ไม่สำเร็จ การแข่งขันดำเนินต่อแบบ 2D",
+  "match3dClosed": "ปิดหน้าต่าง 3D แล้ว การแข่งขันดำเนินต่อแบบ 2D"
 }

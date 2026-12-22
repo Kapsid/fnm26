@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "ENREGISTRER UN FICHIER DE SAUVEGARDE",
   "backupShareHintDesktop": "Crée un fichier de sauvegarde de toutes vos parties et l’enregistre où vous voulez.",
   "backupSafetySaveDesktop": "ENREGISTRER UNE COPIE",
-  "backupCrossPlatformHelpDesktop": "Vous venez d’un téléphone ou d’une tablette ? Sauvegardez dans un fichier là-bas, puis restaurez ce fichier ici."
+  "backupCrossPlatformHelpDesktop": "Vous venez d’un téléphone ou d’une tablette ? Sauvegardez dans un fichier là-bas, puis restaurez ce fichier ici.",
+  "settingsMatch3dTitle": "Image du match",
+  "settingsMatch3dBlurb": "Comment la vue Terrain s’affiche sur cet ordinateur : en 2D, ou suivie en direct dans une fenêtre 3D séparée.",
+  "settingsMatch3dRenderer": "Moteur 3D",
+  "settingsMatch3dFoundBundled": "Trouvé : fourni avec le jeu",
+  "settingsMatch3dFoundEnv": "Trouvé : défini par l’environnement",
+  "settingsMatch3dFoundManual": "Trouvé : le fichier choisi",
+  "settingsMatch3dNotFound": "Introuvable. Choisissez le fichier du moteur pour regarder en 3D.",
+  "settingsMatch3dChoose": "Choisir un fichier",
+  "settingsMatch3dAuto": "Automatique",
+  "match3dPictureTooltip": "Image du match : 2D ou 3D",
+  "match3dStarting": "Lancement 3D",
+  "match3dLive": "3D en direct",
+  "match3dCamera": "Caméra",
+  "match3dFullscreen": "Plein écran 3D",
+  "match3dNotFound": "Aucun moteur 3D trouvé. Le match continue en 2D ; choisissez-en un dans les Réglages.",
+  "match3dFailed": "La fenêtre 3D n’a pas pu démarrer. Le match continue en 2D.",
+  "match3dClosed": "Fenêtre 3D fermée. Le match continue en 2D."
 }

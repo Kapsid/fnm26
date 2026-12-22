@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "SICHERUNGSDATEI SPEICHERN",
   "backupShareHintDesktop": "Erstellt eine Sicherungsdatei aller Spielstände und speichert sie, wo du willst.",
   "backupSafetySaveDesktop": "KOPIE SPEICHERN",
-  "backupCrossPlatformHelpDesktop": "Du kommst vom Handy oder Tablet? Sichere dort in eine Datei und stelle sie hier wieder her."
+  "backupCrossPlatformHelpDesktop": "Du kommst vom Handy oder Tablet? Sichere dort in eine Datei und stelle sie hier wieder her.",
+  "settingsMatch3dTitle": "Spielbild",
+  "settingsMatch3dBlurb": "Wie die Spielfeldansicht auf diesem Computer gezeigt wird: in 2D oder live in einem eigenen 3D-Fenster.",
+  "settingsMatch3dRenderer": "3D-Renderer",
+  "settingsMatch3dFoundBundled": "Gefunden: im Spiel enthalten",
+  "settingsMatch3dFoundEnv": "Gefunden: über die Umgebung gesetzt",
+  "settingsMatch3dFoundManual": "Gefunden: die gewählte Datei",
+  "settingsMatch3dNotFound": "Nicht gefunden. Wähle die Renderer-Datei, um in 3D zuzusehen.",
+  "settingsMatch3dChoose": "Datei wählen",
+  "settingsMatch3dAuto": "Automatisch",
+  "match3dPictureTooltip": "Spielbild: 2D oder 3D",
+  "match3dStarting": "3D startet",
+  "match3dLive": "3D live",
+  "match3dCamera": "Kamera",
+  "match3dFullscreen": "3D-Vollbild",
+  "match3dNotFound": "Kein 3D-Renderer gefunden. Das Spiel läuft in 2D weiter; wähle einen in den Einstellungen.",
+  "match3dFailed": "Das 3D-Fenster konnte nicht starten. Das Spiel läuft in 2D weiter.",
+  "match3dClosed": "3D-Fenster geschlossen. Das Spiel läuft in 2D weiter."
 }

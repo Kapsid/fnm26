@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "ZAPISZ PLIK KOPII",
   "backupShareHintDesktop": "Tworzy jeden plik kopii wszystkich zapisów i zapisuje go, gdzie wybierzesz.",
   "backupSafetySaveDesktop": "ZAPISZ KOPIĘ",
-  "backupCrossPlatformHelpDesktop": "Przechodzisz z telefonu lub tabletu? Zrób tam kopię do pliku i przywróć ją tutaj."
+  "backupCrossPlatformHelpDesktop": "Przechodzisz z telefonu lub tabletu? Zrób tam kopię do pliku i przywróć ją tutaj.",
+  "settingsMatch3dTitle": "Obraz meczu",
+  "settingsMatch3dBlurb": "Jak widok boiska jest pokazywany na tym komputerze: w 2D lub na żywo w osobnym oknie 3D.",
+  "settingsMatch3dRenderer": "Renderer 3D",
+  "settingsMatch3dFoundBundled": "Znaleziono: dołączony do gry",
+  "settingsMatch3dFoundEnv": "Znaleziono: ustawiony przez środowisko",
+  "settingsMatch3dFoundManual": "Znaleziono: wybrany plik",
+  "settingsMatch3dNotFound": "Nie znaleziono. Wybierz plik renderera, aby oglądać w 3D.",
+  "settingsMatch3dChoose": "Wybierz plik",
+  "settingsMatch3dAuto": "Automatycznie",
+  "match3dPictureTooltip": "Obraz meczu: 2D lub 3D",
+  "match3dStarting": "Uruchamianie 3D",
+  "match3dLive": "3D na żywo",
+  "match3dCamera": "Kamera",
+  "match3dFullscreen": "Pełny ekran 3D",
+  "match3dNotFound": "Nie znaleziono renderera 3D. Mecz trwa dalej w 2D; wybierz go w Ustawieniach.",
+  "match3dFailed": "Nie udało się uruchomić okna 3D. Mecz trwa dalej w 2D.",
+  "match3dClosed": "Okno 3D zamknięte. Mecz trwa dalej w 2D."
 }

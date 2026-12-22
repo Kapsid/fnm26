@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "バックアップファイルを保存",
   "backupShareHintDesktop": "すべてのセーブを1つのバックアップファイルにまとめ、選んだ場所に保存します。",
   "backupSafetySaveDesktop": "コピーを保存",
-  "backupCrossPlatformHelpDesktop": "スマートフォンやタブレットから移行しますか？そちらでファイルにバックアップし、ここでそのファイルから復元してください。"
+  "backupCrossPlatformHelpDesktop": "スマートフォンやタブレットから移行しますか？そちらでファイルにバックアップし、ここでそのファイルから復元してください。",
+  "settingsMatch3dTitle": "試合の映像",
+  "settingsMatch3dBlurb": "このコンピューターでのピッチビューの表示方法：2D、または別の3Dウィンドウでライブ追従。",
+  "settingsMatch3dRenderer": "3Dレンダラー",
+  "settingsMatch3dFoundBundled": "検出：ゲームに同梱",
+  "settingsMatch3dFoundEnv": "検出：環境変数で指定",
+  "settingsMatch3dFoundManual": "検出：選択したファイル",
+  "settingsMatch3dNotFound": "見つかりません。3Dで観るにはレンダラーのファイルを選んでください。",
+  "settingsMatch3dChoose": "ファイルを選択",
+  "settingsMatch3dAuto": "自動",
+  "match3dPictureTooltip": "試合の映像：2Dまたは3D",
+  "match3dStarting": "3Dを起動中",
+  "match3dLive": "3Dライブ",
+  "match3dCamera": "カメラ",
+  "match3dFullscreen": "3D全画面",
+  "match3dNotFound": "3Dレンダラーが見つかりません。試合は2Dで続きます。設定で選んでください。",
+  "match3dFailed": "3Dウィンドウを起動できませんでした。試合は2Dで続きます。",
+  "match3dClosed": "3Dウィンドウを閉じました。試合は2Dで続きます。"
 }

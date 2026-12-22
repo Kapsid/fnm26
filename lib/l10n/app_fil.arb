@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "I-SAVE ANG BACKUP FILE",
   "backupShareHintDesktop": "Gumagawa ng isang backup file ng lahat ng save at sine-save ito kung saan mo gusto.",
   "backupSafetySaveDesktop": "I-SAVE ANG KOPYA",
-  "backupCrossPlatformHelpDesktop": "Galing sa phone o tablet? Mag-back up doon sa isang file, saka i-restore dito mula sa file na iyon."
+  "backupCrossPlatformHelpDesktop": "Galing sa phone o tablet? Mag-back up doon sa isang file, saka i-restore dito mula sa file na iyon.",
+  "settingsMatch3dTitle": "Larawan ng laban",
+  "settingsMatch3dBlurb": "Paano ipinapakita ang Pitch view sa computer na ito: sa 2D, o sinusundan nang live sa hiwalay na 3D window.",
+  "settingsMatch3dRenderer": "3D renderer",
+  "settingsMatch3dFoundBundled": "Nakita: kasama sa laro",
+  "settingsMatch3dFoundEnv": "Nakita: itinakda ng environment",
+  "settingsMatch3dFoundManual": "Nakita: ang file na pinili mo",
+  "settingsMatch3dNotFound": "Hindi nakita. Piliin ang renderer file para manood sa 3D.",
+  "settingsMatch3dChoose": "Pumili ng file",
+  "settingsMatch3dAuto": "Awtomatiko",
+  "match3dPictureTooltip": "Larawan ng laban: 2D o 3D",
+  "match3dStarting": "Sinisimulan ang 3D",
+  "match3dLive": "3D live",
+  "match3dCamera": "Camera",
+  "match3dFullscreen": "3D fullscreen",
+  "match3dNotFound": "Walang nakitang 3D renderer. Tuloy ang laban sa 2D; pumili ng isa sa Settings.",
+  "match3dFailed": "Hindi nabuksan ang 3D window. Tuloy ang laban sa 2D.",
+  "match3dClosed": "Isinara ang 3D window. Tuloy ang laban sa 2D."
 }

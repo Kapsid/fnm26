@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "SALVA UN FILE DI BACKUP",
   "backupShareHintDesktop": "Crea un file di backup di tutti i salvataggi e lo salva dove vuoi.",
   "backupSafetySaveDesktop": "SALVA UNA COPIA",
-  "backupCrossPlatformHelpDesktop": "Arrivi da un telefono o un tablet? Fai lì il backup su file, poi ripristinalo qui."
+  "backupCrossPlatformHelpDesktop": "Arrivi da un telefono o un tablet? Fai lì il backup su file, poi ripristinalo qui.",
+  "settingsMatch3dTitle": "Immagine della partita",
+  "settingsMatch3dBlurb": "Come viene mostrata la vista campo su questo computer: in 2D o seguita dal vivo in una finestra 3D separata.",
+  "settingsMatch3dRenderer": "Motore 3D",
+  "settingsMatch3dFoundBundled": "Trovato: incluso nel gioco",
+  "settingsMatch3dFoundEnv": "Trovato: impostato dall’ambiente",
+  "settingsMatch3dFoundManual": "Trovato: il file scelto",
+  "settingsMatch3dNotFound": "Non trovato. Scegli il file del motore per guardare in 3D.",
+  "settingsMatch3dChoose": "Scegli file",
+  "settingsMatch3dAuto": "Automatico",
+  "match3dPictureTooltip": "Immagine della partita: 2D o 3D",
+  "match3dStarting": "Avvio 3D",
+  "match3dLive": "3D dal vivo",
+  "match3dCamera": "Telecamera",
+  "match3dFullscreen": "Schermo intero 3D",
+  "match3dNotFound": "Nessun motore 3D trovato. La partita continua in 2D; scegline uno nelle Impostazioni.",
+  "match3dFailed": "Impossibile avviare la finestra 3D. La partita continua in 2D.",
+  "match3dClosed": "Finestra 3D chiusa. La partita continua in 2D."
 }

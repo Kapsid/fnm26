@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "GEM BACKUPFIL",
   "backupShareHintDesktop": "Laver én backupfil af alle gemte spil og gemmer den, hvor du vil.",
   "backupSafetySaveDesktop": "GEM EN KOPI",
-  "backupCrossPlatformHelpDesktop": "Kommer du fra en telefon eller tablet? Tag backup til en fil der, og gendan fra den her."
+  "backupCrossPlatformHelpDesktop": "Kommer du fra en telefon eller tablet? Tag backup til en fil der, og gendan fra den her.",
+  "settingsMatch3dTitle": "Kampbillede",
+  "settingsMatch3dBlurb": "Hvordan banevisningen vises på denne computer: i 2D eller fulgt live i et separat 3D-vindue.",
+  "settingsMatch3dRenderer": "3D-renderer",
+  "settingsMatch3dFoundBundled": "Fundet: følger med spillet",
+  "settingsMatch3dFoundEnv": "Fundet: angivet af miljøet",
+  "settingsMatch3dFoundManual": "Fundet: den valgte fil",
+  "settingsMatch3dNotFound": "Ikke fundet. Vælg renderer-filen for at se i 3D.",
+  "settingsMatch3dChoose": "Vælg fil",
+  "settingsMatch3dAuto": "Automatisk",
+  "match3dPictureTooltip": "Kampbillede: 2D eller 3D",
+  "match3dStarting": "Starter 3D",
+  "match3dLive": "3D live",
+  "match3dCamera": "Kamera",
+  "match3dFullscreen": "3D-fuldskærm",
+  "match3dNotFound": "Ingen 3D-renderer fundet. Kampen fortsætter i 2D; vælg en under Indstillinger.",
+  "match3dFailed": "3D-vinduet kunne ikke starte. Kampen fortsætter i 2D.",
+  "match3dClosed": "3D-vindue lukket. Kampen fortsætter i 2D."
 }

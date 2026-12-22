@@ -24331,4 +24331,58 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Переходите з телефона чи планшета? Зробіть там копію у файл, а тут відновіть із нього.';
+
+  @override
+  String get settingsMatch3dTitle => 'Картинка матчу';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'Як вигляд поля показується на цьому комп’ютері: у 2D або наживо в окремому 3D-вікні.';
+
+  @override
+  String get settingsMatch3dRenderer => '3D-рендерер';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'Знайдено: входить до гри';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'Знайдено: задано оточенням';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Знайдено: вибраний файл';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Не знайдено. Виберіть файл рендерера, щоб дивитися в 3D.';
+
+  @override
+  String get settingsMatch3dChoose => 'Вибрати файл';
+
+  @override
+  String get settingsMatch3dAuto => 'Автоматично';
+
+  @override
+  String get match3dPictureTooltip => 'Картинка матчу: 2D або 3D';
+
+  @override
+  String get match3dStarting => 'Запуск 3D';
+
+  @override
+  String get match3dLive => '3D наживо';
+
+  @override
+  String get match3dCamera => 'Камера';
+
+  @override
+  String get match3dFullscreen => '3D на весь екран';
+
+  @override
+  String get match3dNotFound =>
+      '3D-рендерер не знайдено. Матч триває в 2D; виберіть його в Налаштуваннях.';
+
+  @override
+  String get match3dFailed => 'Не вдалося відкрити 3D-вікно. Матч триває в 2D.';
+
+  @override
+  String get match3dClosed => '3D-вікно закрито. Матч триває в 2D.';
 }

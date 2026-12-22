@@ -37,6 +37,7 @@ class _SettingsTabletLayout extends StatelessWidget {
                       child: ListView(
                         children: const [
                           FullscreenCard(),
+                          Match3dSettingsCard(),
                           _SoundHapticsCard(),
                           SizedBox(height: AppSpacing.md),
                           MatchViewCard(),

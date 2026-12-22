@@ -37164,5 +37164,73 @@
   "backupCrossPlatformHelpDesktop": "Coming from a phone or tablet? Back up to a file there, then restore from that file here.",
   "@backupCrossPlatformHelpDesktop": {
     "description": "Desktop only: the Backups card's closing help line (in place of backupCrossPlatformHelp)."
+  },
+  "settingsMatch3dTitle": "Match picture",
+  "@settingsMatch3dTitle": {
+    "description": "Desktop only: Settings card title for how the Pitch view's picture is shown (2D or the 3D window)."
+  },
+  "settingsMatch3dBlurb": "How the Pitch view is shown on this computer: in 2D, or followed live in a separate 3D window.",
+  "@settingsMatch3dBlurb": {
+    "description": "Desktop only: the line under settingsMatch3dTitle."
+  },
+  "settingsMatch3dRenderer": "3D renderer",
+  "@settingsMatch3dRenderer": {
+    "description": "Desktop only: label of the 3D renderer row (the separate program that draws the 3D match)."
+  },
+  "settingsMatch3dFoundBundled": "Found: included with the game",
+  "@settingsMatch3dFoundBundled": {
+    "description": "Desktop only: status when the 3D renderer ships inside the game."
+  },
+  "settingsMatch3dFoundEnv": "Found: set by the environment",
+  "@settingsMatch3dFoundEnv": {
+    "description": "Desktop only: status when the 3D renderer is set by environment variables (developers)."
+  },
+  "settingsMatch3dFoundManual": "Found: the file you chose",
+  "@settingsMatch3dFoundManual": {
+    "description": "Desktop only: status when the 3D renderer is a file the player picked."
+  },
+  "settingsMatch3dNotFound": "Not found. Choose the renderer file to watch in 3D.",
+  "@settingsMatch3dNotFound": {
+    "description": "Desktop only: status when no 3D renderer was found."
+  },
+  "settingsMatch3dChoose": "Choose file",
+  "@settingsMatch3dChoose": {
+    "description": "Desktop only: button opening a file dialog to pick the 3D renderer."
+  },
+  "settingsMatch3dAuto": "Automatic",
+  "@settingsMatch3dAuto": {
+    "description": "Desktop only: button forgetting the picked renderer file and finding it automatically again."
+  },
+  "match3dPictureTooltip": "Match picture: 2D or 3D",
+  "@match3dPictureTooltip": {
+    "description": "Desktop only: tooltip of the 2D / 3D switch on the match picture."
+  },
+  "match3dStarting": "Starting 3D",
+  "@match3dStarting": {
+    "description": "Desktop only: short status on the match picture while the 3D window opens (shown uppercase)."
+  },
+  "match3dLive": "3D live",
+  "@match3dLive": {
+    "description": "Desktop only: short status on the match picture while the 3D window follows the match (shown uppercase)."
+  },
+  "match3dCamera": "Camera",
+  "@match3dCamera": {
+    "description": "Desktop only: tooltip of the button that changes the 3D camera."
+  },
+  "match3dFullscreen": "3D fullscreen",
+  "@match3dFullscreen": {
+    "description": "Desktop only: tooltip of the button that puts the 3D window in or out of fullscreen."
+  },
+  "match3dNotFound": "No 3D renderer found. The match goes on in 2D; choose one in Settings.",
+  "@match3dNotFound": {
+    "description": "Desktop only: message when 3D was chosen but no 3D renderer exists."
+  },
+  "match3dFailed": "The 3D window could not start. The match goes on in 2D.",
+  "@match3dFailed": {
+    "description": "Desktop only: message when the 3D window failed to start."
+  },
+  "match3dClosed": "3D window closed. The match goes on in 2D.",
+  "@match3dClosed": {
+    "description": "Desktop only: message when the player closed the 3D window during a match."
   }
 }

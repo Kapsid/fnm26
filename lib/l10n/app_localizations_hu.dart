@@ -23928,4 +23928,59 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Telefonról vagy tabletről jössz? Ott ments fájlba, itt pedig állítsd vissza abból.';
+
+  @override
+  String get settingsMatch3dTitle => 'Meccskép';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'Hogyan jelenik meg a pályanézet ezen a számítógépen: 2D-ben, vagy élőben egy külön 3D-ablakban.';
+
+  @override
+  String get settingsMatch3dRenderer => '3D-megjelenítő';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'Megtalálva: a játék része';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'Megtalálva: a környezet állította be';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Megtalálva: a választott fájl';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Nem található. Válaszd ki a megjelenítő fájlját a 3D-hez.';
+
+  @override
+  String get settingsMatch3dChoose => 'Fájl választása';
+
+  @override
+  String get settingsMatch3dAuto => 'Automatikus';
+
+  @override
+  String get match3dPictureTooltip => 'Meccskép: 2D vagy 3D';
+
+  @override
+  String get match3dStarting => '3D indítása';
+
+  @override
+  String get match3dLive => '3D élőben';
+
+  @override
+  String get match3dCamera => 'Kamera';
+
+  @override
+  String get match3dFullscreen => '3D teljes képernyő';
+
+  @override
+  String get match3dNotFound =>
+      'Nem található 3D-megjelenítő. A meccs 2D-ben folytatódik; válassz egyet a Beállításokban.';
+
+  @override
+  String get match3dFailed =>
+      'A 3D-ablak nem tudott elindulni. A meccs 2D-ben folytatódik.';
+
+  @override
+  String get match3dClosed => '3D-ablak bezárva. A meccs 2D-ben folytatódik.';
 }

@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "TALLENNA VARMUUSKOPIO",
   "backupShareHintDesktop": "Tekee kaikista tallennuksista yhden varmuuskopiotiedoston ja tallentaa sen valitsemaasi paikkaan.",
   "backupSafetySaveDesktop": "TALLENNA KOPIO",
-  "backupCrossPlatformHelpDesktop": "Tuletko puhelimesta tai tabletista? Varmuuskopioi siellä tiedostoon ja palauta se täällä."
+  "backupCrossPlatformHelpDesktop": "Tuletko puhelimesta tai tabletista? Varmuuskopioi siellä tiedostoon ja palauta se täällä.",
+  "settingsMatch3dTitle": "Otteluruutu",
+  "settingsMatch3dBlurb": "Miten kenttänäkymä näytetään tällä tietokoneella: 2D:nä tai suorana erillisessä 3D-ikkunassa.",
+  "settingsMatch3dRenderer": "3D-renderöijä",
+  "settingsMatch3dFoundBundled": "Löytyi: pelin mukana",
+  "settingsMatch3dFoundEnv": "Löytyi: ympäristön asettama",
+  "settingsMatch3dFoundManual": "Löytyi: valitsemasi tiedosto",
+  "settingsMatch3dNotFound": "Ei löytynyt. Valitse renderöijän tiedosto katsoaksesi 3D:nä.",
+  "settingsMatch3dChoose": "Valitse tiedosto",
+  "settingsMatch3dAuto": "Automaattinen",
+  "match3dPictureTooltip": "Otteluruutu: 2D tai 3D",
+  "match3dStarting": "3D käynnistyy",
+  "match3dLive": "3D suorana",
+  "match3dCamera": "Kamera",
+  "match3dFullscreen": "3D koko näytöllä",
+  "match3dNotFound": "3D-renderöijää ei löytynyt. Ottelu jatkuu 2D:nä; valitse se Asetuksista.",
+  "match3dFailed": "3D-ikkunaa ei voitu käynnistää. Ottelu jatkuu 2D:nä.",
+  "match3dClosed": "3D-ikkuna suljettu. Ottelu jatkuu 2D:nä."
 }

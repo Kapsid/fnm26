@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "SPREMI DATOTEKU KOPIJE",
   "backupShareHintDesktop": "Izrađuje jednu datoteku kopije svih spremljenih igara i sprema je gdje odaberete.",
   "backupSafetySaveDesktop": "SPREMI KOPIJU",
-  "backupCrossPlatformHelpDesktop": "Dolazite s mobitela ili tableta? Ondje napravite kopiju u datoteku, a ovdje je vratite."
+  "backupCrossPlatformHelpDesktop": "Dolazite s mobitela ili tableta? Ondje napravite kopiju u datoteku, a ovdje je vratite.",
+  "settingsMatch3dTitle": "Slika utakmice",
+  "settingsMatch3dBlurb": "Kako se prikaz terena prikazuje na ovom računalu: u 2D-u ili uživo u zasebnom 3D prozoru.",
+  "settingsMatch3dRenderer": "3D renderer",
+  "settingsMatch3dFoundBundled": "Pronađen: dio igre",
+  "settingsMatch3dFoundEnv": "Pronađen: postavljen okruženjem",
+  "settingsMatch3dFoundManual": "Pronađen: odabrana datoteka",
+  "settingsMatch3dNotFound": "Nije pronađen. Odaberite datoteku renderera za gledanje u 3D-u.",
+  "settingsMatch3dChoose": "Odaberi datoteku",
+  "settingsMatch3dAuto": "Automatski",
+  "match3dPictureTooltip": "Slika utakmice: 2D ili 3D",
+  "match3dStarting": "Pokretanje 3D-a",
+  "match3dLive": "3D uživo",
+  "match3dCamera": "Kamera",
+  "match3dFullscreen": "3D preko cijelog zaslona",
+  "match3dNotFound": "3D renderer nije pronađen. Utakmica se nastavlja u 2D-u; odaberite ga u Postavkama.",
+  "match3dFailed": "3D prozor se nije mogao pokrenuti. Utakmica se nastavlja u 2D-u.",
+  "match3dClosed": "3D prozor zatvoren. Utakmica se nastavlja u 2D-u."
 }

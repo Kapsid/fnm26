@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "GUARDAR FICHEIRO DE CÓPIA",
   "backupShareHintDesktop": "Cria um ficheiro de cópia de todos os jogos gravados e guarda-o onde escolheres.",
   "backupSafetySaveDesktop": "GUARDAR UMA CÓPIA",
-  "backupCrossPlatformHelpDesktop": "Vens de um telemóvel ou tablet? Faz lá a cópia para um ficheiro e restaura-o aqui."
+  "backupCrossPlatformHelpDesktop": "Vens de um telemóvel ou tablet? Faz lá a cópia para um ficheiro e restaura-o aqui.",
+  "settingsMatch3dTitle": "Imagem do jogo",
+  "settingsMatch3dBlurb": "Como a vista do relvado é mostrada neste computador: em 2D ou acompanhada em direto numa janela 3D à parte.",
+  "settingsMatch3dRenderer": "Motor 3D",
+  "settingsMatch3dFoundBundled": "Encontrado: incluído no jogo",
+  "settingsMatch3dFoundEnv": "Encontrado: definido pelo ambiente",
+  "settingsMatch3dFoundManual": "Encontrado: o ficheiro escolhido",
+  "settingsMatch3dNotFound": "Não encontrado. Escolha o ficheiro do motor para ver em 3D.",
+  "settingsMatch3dChoose": "Escolher ficheiro",
+  "settingsMatch3dAuto": "Automático",
+  "match3dPictureTooltip": "Imagem do jogo: 2D ou 3D",
+  "match3dStarting": "A iniciar 3D",
+  "match3dLive": "3D em direto",
+  "match3dCamera": "Câmara",
+  "match3dFullscreen": "Ecrã inteiro 3D",
+  "match3dNotFound": "Nenhum motor 3D encontrado. O jogo continua em 2D; escolha um nas Definições.",
+  "match3dFailed": "Não foi possível abrir a janela 3D. O jogo continua em 2D.",
+  "match3dClosed": "Janela 3D fechada. O jogo continua em 2D."
 }

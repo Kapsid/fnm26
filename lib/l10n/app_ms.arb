@@ -6060,5 +6060,22 @@
   "backupExportDesktop": "SIMPAN FAIL SANDARAN",
   "backupShareHintDesktop": "Membuat satu fail sandaran bagi semua simpanan dan menyimpannya di tempat pilihan anda.",
   "backupSafetySaveDesktop": "SIMPAN SALINAN",
-  "backupCrossPlatformHelpDesktop": "Beralih dari telefon atau tablet? Sandarkan ke fail di sana, kemudian pulihkan daripada fail itu di sini."
+  "backupCrossPlatformHelpDesktop": "Beralih dari telefon atau tablet? Sandarkan ke fail di sana, kemudian pulihkan daripada fail itu di sini.",
+  "settingsMatch3dTitle": "Gambar perlawanan",
+  "settingsMatch3dBlurb": "Cara paparan padang ditunjukkan pada komputer ini: dalam 2D, atau diikuti secara langsung dalam tetingkap 3D berasingan.",
+  "settingsMatch3dRenderer": "Pemapar 3D",
+  "settingsMatch3dFoundBundled": "Ditemui: disertakan dengan permainan",
+  "settingsMatch3dFoundEnv": "Ditemui: ditetapkan oleh persekitaran",
+  "settingsMatch3dFoundManual": "Ditemui: fail yang anda pilih",
+  "settingsMatch3dNotFound": "Tidak ditemui. Pilih fail pemapar untuk menonton dalam 3D.",
+  "settingsMatch3dChoose": "Pilih fail",
+  "settingsMatch3dAuto": "Automatik",
+  "match3dPictureTooltip": "Gambar perlawanan: 2D atau 3D",
+  "match3dStarting": "Memulakan 3D",
+  "match3dLive": "3D langsung",
+  "match3dCamera": "Kamera",
+  "match3dFullscreen": "Skrin penuh 3D",
+  "match3dNotFound": "Tiada pemapar 3D ditemui. Perlawanan diteruskan dalam 2D; pilih satu dalam Tetapan.",
+  "match3dFailed": "Tetingkap 3D gagal dimulakan. Perlawanan diteruskan dalam 2D.",
+  "match3dClosed": "Tetingkap 3D ditutup. Perlawanan diteruskan dalam 2D."
 }

@@ -23899,4 +23899,59 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Telefondan ya da tabletten mi geliyorsun? Orada bir dosyaya yedekle, sonra burada o dosyadan geri yükle.';
+
+  @override
+  String get settingsMatch3dTitle => 'Maç görüntüsü';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'Saha görünümünün bu bilgisayarda nasıl gösterileceği: 2D olarak ya da ayrı bir 3D penceresinde canlı.';
+
+  @override
+  String get settingsMatch3dRenderer => '3D işleyici';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'Bulundu: oyunla birlikte geliyor';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'Bulundu: ortam tarafından ayarlandı';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Bulundu: seçtiğiniz dosya';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Bulunamadı. 3D izlemek için işleyici dosyasını seçin.';
+
+  @override
+  String get settingsMatch3dChoose => 'Dosya seç';
+
+  @override
+  String get settingsMatch3dAuto => 'Otomatik';
+
+  @override
+  String get match3dPictureTooltip => 'Maç görüntüsü: 2D veya 3D';
+
+  @override
+  String get match3dStarting => '3D başlıyor';
+
+  @override
+  String get match3dLive => '3D canlı';
+
+  @override
+  String get match3dCamera => 'Kamera';
+
+  @override
+  String get match3dFullscreen => '3D tam ekran';
+
+  @override
+  String get match3dNotFound =>
+      '3D işleyici bulunamadı. Maç 2D olarak sürüyor; Ayarlar\'dan bir tane seçin.';
+
+  @override
+  String get match3dFailed =>
+      '3D penceresi başlatılamadı. Maç 2D olarak sürüyor.';
+
+  @override
+  String get match3dClosed => '3D penceresi kapatıldı. Maç 2D olarak sürüyor.';
 }

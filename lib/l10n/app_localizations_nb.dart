@@ -23978,4 +23978,59 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Kommer du fra mobil eller nettbrett? Ta sikkerhetskopi til en fil der, og gjenopprett fra den her.';
+
+  @override
+  String get settingsMatch3dTitle => 'Kampbilde';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'Hvordan banevisningen vises på denne datamaskinen: i 2D eller fulgt direkte i et eget 3D-vindu.';
+
+  @override
+  String get settingsMatch3dRenderer => '3D-renderer';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'Funnet: følger med spillet';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'Funnet: satt av miljøet';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Funnet: filen du valgte';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Ikke funnet. Velg renderer-filen for å se i 3D.';
+
+  @override
+  String get settingsMatch3dChoose => 'Velg fil';
+
+  @override
+  String get settingsMatch3dAuto => 'Automatisk';
+
+  @override
+  String get match3dPictureTooltip => 'Kampbilde: 2D eller 3D';
+
+  @override
+  String get match3dStarting => 'Starter 3D';
+
+  @override
+  String get match3dLive => '3D direkte';
+
+  @override
+  String get match3dCamera => 'Kamera';
+
+  @override
+  String get match3dFullscreen => '3D-fullskjerm';
+
+  @override
+  String get match3dNotFound =>
+      'Fant ingen 3D-renderer. Kampen fortsetter i 2D; velg en i Innstillinger.';
+
+  @override
+  String get match3dFailed =>
+      '3D-vinduet kunne ikke starte. Kampen fortsetter i 2D.';
+
+  @override
+  String get match3dClosed => '3D-vinduet er lukket. Kampen fortsetter i 2D.';
 }

@@ -24115,4 +24115,59 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Vens de um telemóvel ou tablet? Faz lá a cópia para um ficheiro e restaura-o aqui.';
+
+  @override
+  String get settingsMatch3dTitle => 'Imagem do jogo';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'Como a vista do relvado é mostrada neste computador: em 2D ou acompanhada em direto numa janela 3D à parte.';
+
+  @override
+  String get settingsMatch3dRenderer => 'Motor 3D';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'Encontrado: incluído no jogo';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'Encontrado: definido pelo ambiente';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Encontrado: o ficheiro escolhido';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Não encontrado. Escolha o ficheiro do motor para ver em 3D.';
+
+  @override
+  String get settingsMatch3dChoose => 'Escolher ficheiro';
+
+  @override
+  String get settingsMatch3dAuto => 'Automático';
+
+  @override
+  String get match3dPictureTooltip => 'Imagem do jogo: 2D ou 3D';
+
+  @override
+  String get match3dStarting => 'A iniciar 3D';
+
+  @override
+  String get match3dLive => '3D em direto';
+
+  @override
+  String get match3dCamera => 'Câmara';
+
+  @override
+  String get match3dFullscreen => 'Ecrã inteiro 3D';
+
+  @override
+  String get match3dNotFound =>
+      'Nenhum motor 3D encontrado. O jogo continua em 2D; escolha um nas Definições.';
+
+  @override
+  String get match3dFailed =>
+      'Não foi possível abrir a janela 3D. O jogo continua em 2D.';
+
+  @override
+  String get match3dClosed => 'Janela 3D fechada. O jogo continua em 2D.';
 }

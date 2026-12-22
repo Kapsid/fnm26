@@ -24071,4 +24071,59 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Tuletko puhelimesta tai tabletista? Varmuuskopioi siellä tiedostoon ja palauta se täällä.';
+
+  @override
+  String get settingsMatch3dTitle => 'Otteluruutu';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'Miten kenttänäkymä näytetään tällä tietokoneella: 2D:nä tai suorana erillisessä 3D-ikkunassa.';
+
+  @override
+  String get settingsMatch3dRenderer => '3D-renderöijä';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'Löytyi: pelin mukana';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'Löytyi: ympäristön asettama';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Löytyi: valitsemasi tiedosto';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Ei löytynyt. Valitse renderöijän tiedosto katsoaksesi 3D:nä.';
+
+  @override
+  String get settingsMatch3dChoose => 'Valitse tiedosto';
+
+  @override
+  String get settingsMatch3dAuto => 'Automaattinen';
+
+  @override
+  String get match3dPictureTooltip => 'Otteluruutu: 2D tai 3D';
+
+  @override
+  String get match3dStarting => '3D käynnistyy';
+
+  @override
+  String get match3dLive => '3D suorana';
+
+  @override
+  String get match3dCamera => 'Kamera';
+
+  @override
+  String get match3dFullscreen => '3D koko näytöllä';
+
+  @override
+  String get match3dNotFound =>
+      '3D-renderöijää ei löytynyt. Ottelu jatkuu 2D:nä; valitse se Asetuksista.';
+
+  @override
+  String get match3dFailed =>
+      '3D-ikkunaa ei voitu käynnistää. Ottelu jatkuu 2D:nä.';
+
+  @override
+  String get match3dClosed => '3D-ikkuna suljettu. Ottelu jatkuu 2D:nä.';
 }

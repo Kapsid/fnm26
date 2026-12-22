@@ -24336,4 +24336,60 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Dolazite s mobitela ili tableta? Ondje napravite kopiju u datoteku, a ovdje je vratite.';
+
+  @override
+  String get settingsMatch3dTitle => 'Slika utakmice';
+
+  @override
+  String get settingsMatch3dBlurb =>
+      'Kako se prikaz terena prikazuje na ovom računalu: u 2D-u ili uživo u zasebnom 3D prozoru.';
+
+  @override
+  String get settingsMatch3dRenderer => '3D renderer';
+
+  @override
+  String get settingsMatch3dFoundBundled => 'Pronađen: dio igre';
+
+  @override
+  String get settingsMatch3dFoundEnv => 'Pronađen: postavljen okruženjem';
+
+  @override
+  String get settingsMatch3dFoundManual => 'Pronađen: odabrana datoteka';
+
+  @override
+  String get settingsMatch3dNotFound =>
+      'Nije pronađen. Odaberite datoteku renderera za gledanje u 3D-u.';
+
+  @override
+  String get settingsMatch3dChoose => 'Odaberi datoteku';
+
+  @override
+  String get settingsMatch3dAuto => 'Automatski';
+
+  @override
+  String get match3dPictureTooltip => 'Slika utakmice: 2D ili 3D';
+
+  @override
+  String get match3dStarting => 'Pokretanje 3D-a';
+
+  @override
+  String get match3dLive => '3D uživo';
+
+  @override
+  String get match3dCamera => 'Kamera';
+
+  @override
+  String get match3dFullscreen => '3D preko cijelog zaslona';
+
+  @override
+  String get match3dNotFound =>
+      '3D renderer nije pronađen. Utakmica se nastavlja u 2D-u; odaberite ga u Postavkama.';
+
+  @override
+  String get match3dFailed =>
+      '3D prozor se nije mogao pokrenuti. Utakmica se nastavlja u 2D-u.';
+
+  @override
+  String get match3dClosed =>
+      '3D prozor zatvoren. Utakmica se nastavlja u 2D-u.';
 }
