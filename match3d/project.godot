@@ -1,0 +1,43 @@
+; Football Nations Manager (c) 2026 Martin Urbanczyk. All rights reserved.
+; Proprietary source code. See NOTICE.
+;
+; The desktop 3D match view. Godot 4.5, GDScript. Forward+ where the GPU
+; has Vulkan/Metal/D3D12, falling back to the Compatibility (OpenGL 3.3)
+; renderer elsewhere, so older Macs and integrated GPUs still run it.
+
+config_version=5
+
+[application]
+
+config/name="FNM Match 3D"
+config/description="Football Nations Manager - 3D match view"
+config/version="0.1.0"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.5", "Forward Plus")
+boot_splash/bg_color=Color(0.067, 0.075, 0.082, 1)
+boot_splash/show_image=false
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+window/size/resizable=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/vsync/vsync_mode=1
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="gl_compatibility"
+rendering_device/fallback_to_opengl3=true
+rendering_device/fallback_to_vulkan=true
+rendering_device/fallback_to_d3d12=true
+anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/screen_space_aa=1
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+lights_and_shadows/directional_shadow/16_bits=false
+textures/default_filters/anisotropic_filtering_level=4
+environment/defaults/default_clear_color=Color(0.067, 0.075, 0.082, 1)
