@@ -5,6 +5,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/domain/services/entitlement/desktop_entitlement.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/entitlement/integrity.dart';
 import 'package:fnm/domain/services/entitlement/store_entitlements.dart';
@@ -122,6 +123,14 @@ class EntitlementService {
   /// keeps premium locked whatever the store or the cache says, and leaves the
   /// cache as it found it.
   Future<void> init() async {
+    // The desktop game is the paid full game: owning it is owning Unlimited
+    // (see [DesktopEntitlement]). No store is asked and nothing is cached;
+    // on a phone or tablet this is false and the store decides as below.
+    if (_ref.read(desktopEntitlementProvider).entitled) {
+      _ref.read(premiumUnlockedProvider.notifier).state = true;
+      _ref.read(entitlementSettledProvider.notifier).state = true;
+      return;
+    }
     _certificateTrusted = await certificateTrusted(
       policy: _policy,
       integrity: _integrity,

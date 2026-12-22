@@ -6,6 +6,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/domain/services/entitlement/desktop_entitlement.dart';
 import 'package:fnm/domain/services/entitlement/entitlement_service.dart'
     show kEntitlementGrace;
 import 'package:fnm/domain/services/entitlement/integrity.dart';
@@ -116,6 +117,10 @@ class SupporterService {
     await _loadSerials();
     await _loadLocal();
     if (_ref.read(supporterPackTestTogglesProvider)) return;
+    // No supporter store on desktop yet: what is owned stays as loaded.
+    if (!_ref.read(desktopEntitlementProvider).supporterPacksPurchasable) {
+      return;
+    }
     // Listened to before the store is asked: the purchase stream is a
     // broadcast stream, and a purchase delivered while nobody listens is
     // neither granted nor acknowledged (see `EntitlementService.init`).
