@@ -1,0 +1,14 @@
+# Desktop app icons only (Windows .ico, macOS AppIcon set), so regenerating
+# them never touches the phone icons configured in pubspec.yaml:
+#   dart run flutter_launcher_icons -f tool/branding/flutter_launcher_icons_desktop.yaml
+flutter_launcher_icons:
+  android: false
+  ios: false
+  image_path: "tool/branding/fnm_icon.png"
+  windows:
+    generate: true
+    image_path: "tool/branding/fnm_icon.png"
+    icon_size: 256
+  macos:
+    generate: true
+    image_path: "tool/branding/fnm_icon.png"
