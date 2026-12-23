@@ -150,7 +150,8 @@ class PitchPacer {
     var turboChances = 0;
     // A double or treble change (the subs one after another in the same
     // minute) is one stoppage: the first change's window stages them all,
-    // the men going off together, each later one adding [_subFolded].
+    // the men going off together, each later one adding [_subFolded] to
+    // it (and the rest of its own length to the minute's open play).
     // Staged one by one, the same stoppage, the man walking off and the
     // cut were shown three times over (developer, 2026-12: "when a
     // substitution is made during an attack, part of it replays 3 times
@@ -167,7 +168,9 @@ class PitchPacer {
           _lengths[m] = 0;
           _subsFolded[m] = lead;
           _lengths[lead] = _lengths[lead]! + _subFolded;
-          staged[_slotOf(m.minute, m.stoppage, slotCount)] += _subFolded;
+          // The minute keeps the time the change had (the rest of it open
+          // play after the stoppage), so the match is paced as it was.
+          add(m.minute, m.stoppage, _seconds(m, speed, null));
           continue;
         }
       }
