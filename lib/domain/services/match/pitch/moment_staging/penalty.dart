@@ -102,6 +102,10 @@ class _PenaltyPlan extends _Plan {
   Offset2? blockAt;
   double? heldAt;
 
+  /// The taker's mark: this far behind the spot and to the side, a run-up
+  /// of some four and a half metres at an angle.
+  static const double _markBack = 4.2, _markSide = 2;
+
   /// The screen seconds a follow-up needs after the kick (the pacer gives
   /// the window as much more): the spill, the run in and the second shot.
   static const double _followUpTime = 3;
@@ -381,14 +385,46 @@ class _PenaltyPlan extends _Plan {
       return true;
     }
 
+    // Where they line up: along the edge of the area either side of the
+    // arc, a row staggered behind it, and so on back; far enough apart
+    // that they read as apart on the screen too.
+    final slots = <Offset2>[
+      for (var row = 0; row < 4; row++)
+        for (var l = row.isEven ? 8.6 : 10.7; l <= 30; l += 4.2) ...[
+          at(_boxEdge - 1.2 - 2.9 * row, l),
+          at(_boxEdge - 1.2 - 2.9 * row, -l),
+        ],
+    ];
+    final sides = <int, int>{1: 0, -1: 0};
     for (final id in order) {
-      // The men standing off the edge of the area come up to it, where
-      // they line up for a penalty, ready to follow it in.
+      // The men in the area and those standing off the edge of it come up
+      // to it, where they line up for a penalty, ready to follow it in;
+      // each takes the free place nearest him. Anybody further off stays
+      // where he is.
       final p0 = e.players[id]!;
       final d0 = depthOf(p0);
-      final p = d0 >= _boxEdge - 14 && d0 < _boxEdge - 2 && latOf(p0).abs() < 26
-          ? at(_boxEdge - 2, latOf(p0))
-          : p0;
+      final comes = d0 >= _boxEdge - 14 && latOf(p0).abs() < 26;
+      var p = p0;
+      if (comes) {
+        // Either side of the arc in turn, so they spread along the whole
+        // edge of the area rather than bunch on the side play came from.
+        final own = latOf(p0) >= 0 ? 1 : -1;
+        final want = sides[1]! == sides[-1]!
+            ? own
+            : (sides[1]! < sides[-1]! ? 1 : -1);
+        final free = [
+          for (final q in slots)
+            if (clear(q)) q,
+        ]..sort((a, b) => a.distanceTo(p0).compareTo(b.distanceTo(p0)));
+        final pick =
+            free.where((q) => latOf(q) * want > 0).firstOrNull ??
+            free.firstOrNull;
+        if (pick != null) {
+          p = pick;
+          sides[latOf(pick) >= 0 ? 1 : -1] =
+              sides[latOf(pick) >= 0 ? 1 : -1]! + 1;
+        }
+      }
       var q = p;
       if (!clear(q)) {
         // The nearest clear point: back to the edge of the area, out of
@@ -463,7 +499,10 @@ class _PenaltyPlan extends _Plan {
       cutDone = true;
       final positions = <int, Offset2>{
         ...targets,
-        taker: at(PitchDims.penaltySpotDepth - 2.8, -lane.sign * 1.4),
+        taker: at(
+          PitchDims.penaltySpotDepth - _markBack,
+          -lane.sign * _markSide,
+        ),
       };
       final k = keeperOf(now, opp, m.keeperId);
       if (k != null) positions[k] = at(_goalLine - 0.5, 0);
@@ -495,7 +534,10 @@ class _PenaltyPlan extends _Plan {
         cutDone = true;
         final positions = <int, Offset2>{
           ...targets,
-          taker: at(PitchDims.penaltySpotDepth - 2.8, -lane.sign * 1.4),
+          taker: at(
+            PitchDims.penaltySpotDepth - _markBack,
+            -lane.sign * _markSide,
+          ),
         };
         final k = keeperOf(now, opp, m.keeperId);
         if (k != null) positions[k] = at(_goalLine - 0.5, 0);
@@ -512,7 +554,7 @@ class _PenaltyPlan extends _Plan {
     final atBall = tp.distanceTo(spot) < 1.2;
     final clear = _areaClear(now);
     kickAt ??= clear && ((_ready(now) && t >= earliest) || t >= latest)
-        ? t + 0.75
+        ? t + 0.95
         : null;
     if (kickAt != null && t >= kickAt! && atBall && clear) {
       return shot.strike(
@@ -545,7 +587,15 @@ class _PenaltyPlan extends _Plan {
     if (celebrate != null) return celebrate;
     final k = keeperOf(now, opp, m.keeperId);
     if (id == k) {
-      if (shot.struck || (kickAt != null && t >= kickAt! - 0.12)) {
+      // On his line until the kick: he goes as the taker's foot comes
+      // through, never while he is still running in.
+      final tp = now.players[m.shooterId];
+      final striking =
+          kickAt != null &&
+          t >= kickAt! - 0.12 &&
+          tp != null &&
+          tp.distanceTo(spot) < 1.0;
+      if (shot.struck || striking) {
         if (shot.afterDone || now.carrierId == id) return null;
         return (target: at(_goalLine - 0.5, dive), maxSpeed: 8.8);
       }
@@ -553,11 +603,14 @@ class _PenaltyPlan extends _Plan {
     }
     if (id == m.shooterId) {
       if (shot.struck) return (target: now.players[id]!, maxSpeed: 2);
-      final runUp = at(PitchDims.penaltySpotDepth - 2.8, -lane.sign * 1.4);
-      if (kickAt != null && t >= kickAt! - 0.7) {
+      final runUp = at(
+        PitchDims.penaltySpotDepth - _markBack,
+        -lane.sign * _markSide,
+      );
+      if (kickAt != null && t >= kickAt! - 0.9) {
         return (
           target: at(PitchDims.penaltySpotDepth - 0.75, -lane.sign * 0.2),
-          maxSpeed: 5,
+          maxSpeed: 5.5,
         );
       }
       return (target: runUp, maxSpeed: 5);

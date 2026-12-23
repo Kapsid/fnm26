@@ -219,7 +219,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
   /// The view style now: the widget's, else the manager's.
   PitchViewStyle get _style =>
       widget.viewStyle ??
-      ref.read(pitchViewStyleProvider).value ??
+      ref.read(pitchViewStyleProvider).valueOrNull ??
       PitchViewStyle.classic;
 
   bool get _classic => _style == PitchViewStyle.classic;
@@ -228,7 +228,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
   /// widget's, else the manager's.
   PitchZoom get _zoom => _classic
       ? PitchZoom.x1
-      : widget.zoom ?? ref.read(pitchZoomProvider).value ?? PitchZoom.x1;
+      : widget.zoom ?? ref.read(pitchZoomProvider).valueOrNull ?? PitchZoom.x1;
 
   /// Whether the camera follows play by itself: never in the classic view;
   /// in the immersive one above 1x always, at 1x to push in on an attack
@@ -773,6 +773,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       lightAt: widget.stadium.lightAt,
       minute: m.minute,
       figures: _figures,
+      spec: widget.stadium.spec,
     );
   }
 
@@ -797,7 +798,8 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       lightAt: widget.stadium.lightAt,
       minute: m.minute,
       figures: figures,
-      bystanders: figures ? () => _penaltyBystanders(penalty) : null,
+      bystanders: () => _penaltyBystanders(penalty),
+      spec: widget.stadium.spec,
     );
   }
 

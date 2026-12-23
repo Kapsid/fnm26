@@ -3,6 +3,7 @@ import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
 import 'package:fnm/domain/services/match/pitch/moment_staging.dart';
+import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_pacer.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 
@@ -90,11 +91,83 @@ void main() {
     expect(before.struck, isFalse);
     expect(before.ball.x, ShootoutStaging.spotX);
     expect(before.taker.x, lessThan(ShootoutStaging.spotX));
+    // He starts over the ball he has placed, steps back to his mark (off
+    // his stronger foot's side) and the keeper stays on his line until
+    // the kick.
     final start = ShootoutStaging.frameAt(k, 0);
-    expect(start.taker.x, closeTo(52.5 + 9.15, 1e-6));
+    expect(start.taker.distanceTo(start.ball), lessThan(1));
+    for (final foot in [1, -1]) {
+      final set = ShootoutStaging.frameAt(
+        k,
+        ShootoutStaging.walkEnd,
+        foot: foot,
+      );
+      expect(
+        ShootoutStaging.spotX - set.taker.x,
+        closeTo(ShootoutStaging.markBack, 1e-6),
+      );
+      expect(
+        (set.taker.y - ShootoutStaging.goalY) * foot,
+        closeTo(-ShootoutStaging.markSide, 1e-6),
+      );
+    }
+    for (var s = 0.0; s < ShootoutStaging.strikeAt - 0.06; s += 0.1) {
+      final f = ShootoutStaging.frameAt(k, s);
+      expect(f.keeper.y, closeTo(ShootoutStaging.goalY, 1e-9));
+      expect(f.keeperHeight, 0);
+    }
     final after = ShootoutStaging.frameAt(k, ShootoutStaging.strikeAt + 0.1);
     expect(after.struck, isTrue);
     expect(after.ball.x, greaterThan(ShootoutStaging.spotX));
+  });
+
+  test('everybody else waits where the laws put him', () {
+    final cast = ShootoutCast(
+      homeNationId: 1,
+      homeKeeperId: 10,
+      awayKeeperId: 20,
+      shirts: const {},
+      teams: {
+        for (var i = 10; i < 21; i++) i: 1,
+        for (var i = 20; i < 31; i++) i: 2,
+      },
+      onPitch: [for (var i = 10; i < 31; i++) i],
+    );
+    const kick = StagedShootoutKick(
+      index: 0,
+      home: true,
+      sideIndex: 0,
+      kick: ShootoutKick(
+        takerId: 15,
+        result: KickResult.scored,
+        lane: 0,
+        diveLane: 2,
+      ),
+    );
+    final at = ShootoutStaging.waitingSpots(cast, kick);
+    // Not the taker nor the keeper he faces.
+    expect(at.keys, isNot(contains(15)));
+    expect(at.keys, isNot(contains(20)));
+    expect(at, hasLength(19));
+    // His own keeper by the edge of the area, outside it.
+    expect(at[10], ShootoutStaging.keeperWaitSpot);
+    expect(
+      (at[10]!.y - ShootoutStaging.goalY).abs(),
+      greaterThan(PitchDims.boxHalfWidth),
+    );
+    // The rest in the centre circle, apart.
+    final rest = [
+      for (final e in at.entries)
+        if (e.key != 10) e.value,
+    ];
+    for (final p in rest) {
+      expect(p.distanceTo(PitchDims.centre), lessThan(9.15));
+    }
+    for (var i = 0; i < rest.length; i++) {
+      for (var j = i + 1; j < rest.length; j++) {
+        expect(rest[i].distanceTo(rest[j]), greaterThan(0.8));
+      }
+    }
   });
 
   test('the tally matches the strip', () {

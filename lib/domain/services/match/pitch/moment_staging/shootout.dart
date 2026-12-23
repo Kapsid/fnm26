@@ -88,12 +88,14 @@ class ShootoutCast {
     required this.awayKeeperId,
     required this.shirts,
     required this.teams,
+    this.onPitch = const [],
   });
 
   /// From [script]: whoever kept goal for each side when the match ended.
   factory ShootoutCast.of(PitchScript script) {
     final end = Duration(microseconds: (script.totalSeconds * 1e6).round());
-    final keepers = script.sample(end).keepers;
+    final last = script.sample(end);
+    final keepers = last.keepers;
     var home = 0;
     var away = 0;
     for (final a in script.actorList) {
@@ -110,6 +112,10 @@ class ShootoutCast {
       awayKeeperId: away,
       shirts: {for (final a in script.actorList) a.playerId: a.shirt},
       teams: {for (final a in script.actorList) a.playerId: a.teamNationId},
+      onPitch: [
+        for (final a in script.actorList)
+          if (last.players.containsKey(a.playerId)) a.playerId,
+      ],
     );
   }
 
@@ -123,14 +129,22 @@ class ShootoutCast {
   /// Side (nation id) by player id.
   final Map<int, int> teams;
 
+  /// Everybody on the pitch at the final whistle, in the script's order
+  /// (keepers included): the men who wait in the centre circle while the
+  /// kicks are taken. Empty when the cast was built without a script.
+  final List<int> onPitch;
+
   /// The keeper who faces a kick by the [home] side.
   int keeperFacing({required bool home}) => home ? awayKeeperId : homeKeeperId;
 }
 
-/// Stages a penalty shootout kick by kick from its [KnockoutOutcome]: the
-/// camera on one goal, the taker walking from the centre circle, his
-/// run-up, the ball into the lane, the keeper's dive into `diveLane` and
-/// the result. Every kick is [kickSeconds] long at every speed.
+/// Stages a penalty shootout kick by kick from its [KnockoutOutcome], on
+/// the pitch at the goal at x = 105: the ball placed on the spot, the
+/// taker stepping back to his mark off his stronger foot's side, the
+/// referee's whistle, the run-up and the strike, the keeper on his line
+/// until the ball is struck and then into `diveLane`, the result and a
+/// moment's reaction. Everybody else waits where the laws put them (see
+/// [waitingSpots]). Every kick is [kickSeconds] long at every speed.
 ///
 /// The outcome is the record's: the taker, the lane, the dive and whether it
 /// went in are the ones [WorldCupFinals.decideShootout] drew. Nothing here
@@ -139,11 +153,19 @@ abstract final class ShootoutStaging {
   /// How long one kick takes on screen, at any speed.
   static const double kickSeconds = 4;
 
-  /// The taker walks in until [walkEnd], waits, runs up from [runUpAt],
-  /// strikes at [strikeAt]; the ball arrives (and the result is shown) at
-  /// [resultAt].
-  static const double walkEnd = 1.8, runUpAt = 2.3, strikeAt = 2.65;
+  /// The taker, the ball placed, steps back to his mark until [walkEnd],
+  /// waits for the whistle, runs up from [runUpAt] (some five metres in
+  /// a second, gathering pace) and strikes at [strikeAt]; the ball
+  /// arrives (and the result is shown) at [resultAt], some 28 m/s.
+  static const double walkEnd = 1.05, runUpAt = 1.6, strikeAt = 2.65;
   static const double flight = 0.4;
+
+  /// When the referee blows for the kick (just before the run-up).
+  static const double whistleAt = runUpAt - 0.3;
+
+  /// The taker's mark: this far behind the spot, and this far to the side
+  /// his stronger foot swings from (a right-footer's mark is to his left).
+  static const double markBack = 4.4, markSide = 2.1;
   static const double resultAt = strikeAt + flight;
 
   /// The one goal the camera is on.
@@ -291,14 +313,71 @@ abstract final class ShootoutStaging {
 
   static Offset2 _lerp(Offset2 a, Offset2 b, double u) => Offset2.lerp(a, b, u);
 
+  /// The referee's place for every kick: by the far corner of the goal
+  /// area, square to the spot.
+  static const Offset2 refereeSpot = Offset2(goalX - 7, goalY - 10.5);
+
+  /// The assistant's: on the goal line where the goal area meets it, on
+  /// the far side.
+  static const Offset2 assistantSpot = Offset2(goalX - 0.3, goalY - 9.16);
+
+  /// Where the shooting side's keeper waits while his team-mate takes a
+  /// kick: on the goal line where the area's line meets it, outside the
+  /// area, on the near side.
+  static const Offset2 keeperWaitSpot = Offset2(
+    goalX - 0.8,
+    goalY + PitchDims.boxHalfWidth + 0.8,
+  );
+
+  /// Everybody on the pitch who is not in [kick] (its taker and the keeper
+  /// facing it), and where he waits: the outfield men of both sides in the
+  /// centre circle, along its rim on the side of the goal, home on the far
+  /// half of it and away on the near; the shooting side's keeper by the
+  /// edge of the area ([keeperWaitSpot]).
+  static Map<int, Offset2> waitingSpots(
+    ShootoutCast cast,
+    StagedShootoutKick kick,
+  ) {
+    final taker = kick.kick.takerId;
+    final facing = cast.keeperFacing(home: kick.home);
+    final ownKeeper = kick.home ? cast.homeKeeperId : cast.awayKeeperId;
+    final home = <int>[];
+    final away = <int>[];
+    for (final id in cast.onPitch) {
+      if (id == taker || id == facing) continue;
+      if (id == cast.homeKeeperId || id == cast.awayKeeperId) continue;
+      (cast.teams[id] == cast.homeNationId ? home : away).add(id);
+    }
+    final out = <int, Offset2>{
+      if (cast.onPitch.contains(ownKeeper)) ownKeeper: keeperWaitSpot,
+    };
+    // Shoulder to shoulder round the rim, from the middle out.
+    const r = 7.2, first = 0.2, step = 0.13;
+    void lay(List<int> ids, double sign) {
+      for (var i = 0; i < ids.length; i++) {
+        final a = sign * (first + step * i);
+        out[ids[i]] = Offset2(
+          PitchDims.length / 2 + r * math.cos(a),
+          goalY + r * math.sin(a),
+        );
+      }
+    }
+
+    lay(home, -1);
+    lay(away, 1);
+    return out;
+  }
+
   /// The picture [seconds] into [kick] (0 to [kickSeconds], or to the end
   /// of [spill] when that is later). With a [spill] (a penalty in the match
   /// that stays live) the parried ball, or the one off the post, goes out
-  /// along it rather than to [restOf].
+  /// along it rather than to [restOf]. [foot] is the taker's stronger foot
+  /// (1 right, -1 left): his mark and his run-up come from the other side.
   static ShootoutFrame frameAt(
     StagedShootoutKick kick,
     double seconds, {
     ShootoutSpill? spill,
+    int foot = 1,
   }) {
     final k = kick.kick;
     final s = seconds.clamp(
@@ -306,30 +385,42 @@ abstract final class ShootoutStaging {
       spill == null ? kickSeconds : math.max(kickSeconds, spill.t1),
     );
     const spot = Offset2(spotX, goalY);
+    // A right-footer comes in from his left: the smaller y, as the lanes
+    // read it.
+    final f = foot >= 0 ? 1.0 : -1.0;
 
-    // The taker: from the centre circle to a few steps behind the ball,
-    // a pause, the run-up, the strike and a step through it.
-    const circle = Offset2(PitchDims.length / 2 + 9.15, goalY);
-    const behind = Offset2(spotX - 4.2, goalY + 2.2);
-    const plant = Offset2(spotX - 0.9, goalY + 1.1);
-    const through = Offset2(spotX + 0.4, goalY + 0.5);
+    // The taker: standing over the ball he has just placed, back to his
+    // mark (facing it all the way), a pause for the whistle, the run-up
+    // (gathering pace, the last stride to plant his standing foot beside
+    // the ball) and a step or two through it.
+    final placed = Offset2(spotX - 0.55, goalY - f * 0.15);
+    final mark = Offset2(spotX - markBack, goalY - f * markSide);
+    final plant = Offset2(spotX - 0.3, goalY - f * 0.35);
+    final through = Offset2(spotX + 1.3, goalY - f * 0.1);
     final Offset2 taker;
+    final double facing;
     if (s < walkEnd) {
-      taker = _lerp(circle, behind, _ease(s / walkEnd));
+      taker = _lerp(placed, mark, _ease(s / walkEnd));
+      facing = (spot - taker).angle;
     } else if (s < runUpAt) {
-      taker = behind;
+      taker = mark;
+      facing = (spot - mark).angle;
     } else if (s < strikeAt) {
-      taker = _lerp(behind, plant, (s - runUpAt) / (strikeAt - runUpAt));
+      final u = (s - runUpAt) / (strikeAt - runUpAt);
+      // From a standing start: slow, then quicker (no slowing at the end).
+      taker = _lerp(mark, plant, u * u * (1.6 - 0.6 * u));
+      facing = (spot - taker).angle;
     } else {
-      taker = _lerp(plant, through, _ease((s - strikeAt) / 0.5));
+      taker = _lerp(plant, through, _ease((s - strikeAt) / 0.7));
+      facing = 0;
     }
-    final facing = (spot - taker).angle;
 
-    // The keeper: on his line, then a dive that starts as the ball is
-    // struck.
+    // The keeper: on his line, still, until the ball is struck (he goes a
+    // touch before it, as keepers do), then a dive that reaches its lane
+    // as the ball does.
     const line = Offset2(goalX - 0.4, goalY);
     final dive = diveOf(k);
-    final diveU = _ease((s - (strikeAt - 0.03)) / (flight + 0.03));
+    final diveU = _ease((s - (strikeAt - 0.06)) / (flight + 0.06));
     final keeper = _lerp(line, dive.at, diveU);
     final keeperHeight = dive.height * diveU;
 
@@ -355,6 +446,14 @@ abstract final class ShootoutStaging {
           : ((s - from) / math.max(spill.t1 - from, 0.05)).clamp(0.0, 1.0);
       ball = _lerp(arrive.at, spill.to, u);
       height = arrive.height * (1 - u) + 4 * spill.peak * u * (1 - u);
+    } else if (k.result == KickResult.scored || k.result == KickResult.wide) {
+      // On at its pace into the back of the net (or past the post into
+      // the boards' way), then down.
+      final since = s - resultAt;
+      final u = (since / 0.09).clamp(0.0, 1.0);
+      ball = _lerp(arrive.at, rest.at, u);
+      final drop = _ease((since - 0.09) / 0.4);
+      height = arrive.height * (1 - 0.25 * u) * (1 - drop) + rest.height * drop;
     } else {
       final u = _ease((s - resultAt) / 0.45);
       ball = _lerp(arrive.at, rest.at, u);
