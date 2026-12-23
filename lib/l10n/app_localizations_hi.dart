@@ -17502,6 +17502,44 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mgrListEmptyCurrent => 'मैनेजर अगले सीज़न बदलाव के बाद दिखेंगे।';
 
   @override
+  String get mgrRankTab => 'सर्वकालिक';
+
+  @override
+  String get mgrRankActive => 'सक्रिय';
+
+  @override
+  String get mgrRankColManager => 'मैनेजर';
+
+  @override
+  String get mgrRankColPoints => 'अंक';
+
+  @override
+  String get mgrRankColPlayed => 'मै.';
+
+  @override
+  String get mgrRankColWinPct => 'जीत %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'आप #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'अभी रैंक करने के लिए कोई मैनेजर नहीं।';
+
+  @override
+  String get mgrRankNoMedals => 'अभी कोई पदक नहीं।';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'जीत $won · ड्रॉ $drawn · हार $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'टूर्नामेंट की प्रतिष्ठा से भारित पदक अंकों के अनुसार, फिर खिताब, जीत प्रतिशत और मैच।';
+
+  @override
   String get editorSectionManagers => 'मैनेजर';
 
   @override

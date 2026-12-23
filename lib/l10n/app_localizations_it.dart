@@ -17678,6 +17678,44 @@ class AppLocalizationsIt extends AppLocalizations {
       'I CT compariranno dopo il prossimo cambio di stagione.';
 
   @override
+  String get mgrRankTab => 'Di sempre';
+
+  @override
+  String get mgrRankActive => 'Attivi';
+
+  @override
+  String get mgrRankColManager => 'CT';
+
+  @override
+  String get mgrRankColPoints => 'Pti';
+
+  @override
+  String get mgrRankColPlayed => 'G';
+
+  @override
+  String get mgrRankColWinPct => '% vitt.';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'TU #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Ancora nessun CT da classificare.';
+
+  @override
+  String get mgrRankNoMedals => 'Ancora nessuna medaglia.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Vinte $won · Pareggiate $drawn · Perse $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Ordinati per punti medaglia pesati sul prestigio del torneo, poi titoli, percentuale di vittorie e partite.';
+
+  @override
   String get editorSectionManagers => 'Commissari tecnici';
 
   @override

@@ -17733,6 +17733,44 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Trainer erscheinen nach dem nächsten Saisonwechsel.';
 
   @override
+  String get mgrRankTab => 'Ewige Tabelle';
+
+  @override
+  String get mgrRankActive => 'Aktiv';
+
+  @override
+  String get mgrRankColManager => 'Trainer';
+
+  @override
+  String get mgrRankColPoints => 'Pkt.';
+
+  @override
+  String get mgrRankColPlayed => 'Sp.';
+
+  @override
+  String get mgrRankColWinPct => 'Siege %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'DU #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Noch keine Trainer in der Wertung.';
+
+  @override
+  String get mgrRankNoMedals => 'Noch keine Medaillen.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Siege $won · Remis $drawn · Niederlagen $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Sortiert nach Medaillenpunkten, gewichtet nach Turnierprestige, dann Titel, Siegquote und Spiele.';
+
+  @override
   String get editorSectionManagers => 'Nationaltrainer';
 
   @override

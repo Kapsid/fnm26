@@ -17554,6 +17554,44 @@ class AppLocalizationsMs extends AppLocalizations {
       'Jurulatih akan muncul selepas pertukaran musim seterusnya.';
 
   @override
+  String get mgrRankTab => 'Sepanjang zaman';
+
+  @override
+  String get mgrRankActive => 'Aktif';
+
+  @override
+  String get mgrRankColManager => 'Jurulatih';
+
+  @override
+  String get mgrRankColPoints => 'Mata';
+
+  @override
+  String get mgrRankColPlayed => 'Main';
+
+  @override
+  String get mgrRankColWinPct => 'Menang %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'ANDA #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Belum ada jurulatih untuk disenaraikan.';
+
+  @override
+  String get mgrRankNoMedals => 'Belum ada pingat.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Menang $won · Seri $drawn · Kalah $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Disusun mengikut mata pingat berwajaran prestij kejohanan, kemudian gelaran, peratus menang dan perlawanan.';
+
+  @override
   String get editorSectionManagers => 'Pengurus';
 
   @override

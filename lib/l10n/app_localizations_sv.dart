@@ -17586,6 +17586,44 @@ class AppLocalizationsSv extends AppLocalizations {
       'Förbundskaptener visas efter nästa säsongsbyte.';
 
   @override
+  String get mgrRankTab => 'Genom tiderna';
+
+  @override
+  String get mgrRankActive => 'Aktiva';
+
+  @override
+  String get mgrRankColManager => 'Förbundskapten';
+
+  @override
+  String get mgrRankColPoints => 'P';
+
+  @override
+  String get mgrRankColPlayed => 'M';
+
+  @override
+  String get mgrRankColWinPct => 'Vinst %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'DU #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Inga förbundskaptener att ranka än.';
+
+  @override
+  String get mgrRankNoMedals => 'Inga medaljer än.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Vinster $won · Oavgjorda $drawn · Förluster $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Rankade efter medaljpoäng viktade efter turneringens prestige, sedan titlar, vinstprocent och matcher.';
+
+  @override
   String get editorSectionManagers => 'Förbundskaptener';
 
   @override

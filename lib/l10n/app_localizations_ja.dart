@@ -16956,6 +16956,43 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mgrListEmptyCurrent => '監督は次のシーズン移行後に表示されます。';
 
   @override
+  String get mgrRankTab => '歴代';
+
+  @override
+  String get mgrRankActive => '現役';
+
+  @override
+  String get mgrRankColManager => '監督';
+
+  @override
+  String get mgrRankColPoints => 'Pt';
+
+  @override
+  String get mgrRankColPlayed => '試合';
+
+  @override
+  String get mgrRankColWinPct => '勝率';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'あなた #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'まだランキング対象の監督がいません。';
+
+  @override
+  String get mgrRankNoMedals => 'まだメダルはありません。';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return '$won勝 · $drawn分 · $lost敗';
+  }
+
+  @override
+  String get mgrRankNote => '大会の格で重み付けしたメダルポイント順、次にタイトル数、勝率、試合数。';
+
+  @override
   String get editorSectionManagers => '監督';
 
   @override

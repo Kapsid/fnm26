@@ -17617,6 +17617,44 @@ class AppLocalizationsEn extends AppLocalizations {
       'Managers appear after the next season rollover.';
 
   @override
+  String get mgrRankTab => 'All-time';
+
+  @override
+  String get mgrRankActive => 'Active';
+
+  @override
+  String get mgrRankColManager => 'Manager';
+
+  @override
+  String get mgrRankColPoints => 'Pts';
+
+  @override
+  String get mgrRankColPlayed => 'P';
+
+  @override
+  String get mgrRankColWinPct => 'Win %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'YOU #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'No managers to rank yet.';
+
+  @override
+  String get mgrRankNoMedals => 'No medals yet.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Won $won · Drawn $drawn · Lost $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Ranked by medal points weighted by each tournament\'s prestige, then titles, win rate and games.';
+
+  @override
   String get editorSectionManagers => 'Managers';
 
   @override

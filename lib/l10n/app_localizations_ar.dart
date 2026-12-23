@@ -17880,6 +17880,44 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mgrListEmptyCurrent => 'يظهر المدربون بعد انتقال الموسم التالي.';
 
   @override
+  String get mgrRankTab => 'كل العصور';
+
+  @override
+  String get mgrRankActive => 'نشطون';
+
+  @override
+  String get mgrRankColManager => 'المدرب';
+
+  @override
+  String get mgrRankColPoints => 'نقاط';
+
+  @override
+  String get mgrRankColPlayed => 'م';
+
+  @override
+  String get mgrRankColWinPct => 'فوز %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'أنت #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'لا يوجد مدربون للترتيب بعد.';
+
+  @override
+  String get mgrRankNoMedals => 'لا ميداليات بعد.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'فوز $won · تعادل $drawn · خسارة $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'الترتيب حسب نقاط الميداليات الموزونة بمكانة البطولة، ثم الألقاب ونسبة الفوز وعدد المباريات.';
+
+  @override
   String get editorSectionManagers => 'المدربون';
 
   @override

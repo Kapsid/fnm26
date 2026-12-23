@@ -17702,6 +17702,44 @@ class AppLocalizationsPt extends AppLocalizations {
       'Os selecionadores aparecem após a próxima mudança de época.';
 
   @override
+  String get mgrRankTab => 'Histórico';
+
+  @override
+  String get mgrRankActive => 'Ativos';
+
+  @override
+  String get mgrRankColManager => 'Selecionador';
+
+  @override
+  String get mgrRankColPoints => 'Pts';
+
+  @override
+  String get mgrRankColPlayed => 'J';
+
+  @override
+  String get mgrRankColWinPct => '% vit.';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'VOCÊ #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Ainda não há selecionadores para classificar.';
+
+  @override
+  String get mgrRankNoMedals => 'Ainda sem medalhas.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Vitórias $won · Empates $drawn · Derrotas $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Ordenados por pontos de medalhas ponderados pelo prestígio do torneio, depois títulos, percentagem de vitórias e jogos.';
+
+  @override
   String get editorSectionManagers => 'Selecionadores';
 
   @override

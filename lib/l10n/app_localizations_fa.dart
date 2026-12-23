@@ -17574,6 +17574,44 @@ class AppLocalizationsFa extends AppLocalizations {
       'سرمربیان پس از گذار فصل بعد نمایش داده می‌شوند.';
 
   @override
+  String get mgrRankTab => 'همه دوران';
+
+  @override
+  String get mgrRankActive => 'فعال';
+
+  @override
+  String get mgrRankColManager => 'سرمربی';
+
+  @override
+  String get mgrRankColPoints => 'امتیاز';
+
+  @override
+  String get mgrRankColPlayed => 'ب';
+
+  @override
+  String get mgrRankColWinPct => 'برد %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'شما #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'هنوز سرمربی‌ای برای رتبه‌بندی نیست.';
+
+  @override
+  String get mgrRankNoMedals => 'هنوز مدالی نیست.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'برد $won · مساوی $drawn · باخت $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'رتبه‌بندی بر اساس امتیاز مدال‌ها با وزن اعتبار تورنمنت، سپس عناوین، درصد برد و بازی‌ها.';
+
+  @override
   String get editorSectionManagers => 'سرمربیان';
 
   @override

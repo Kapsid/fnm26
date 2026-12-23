@@ -17500,6 +17500,44 @@ class AppLocalizationsTr extends AppLocalizations {
       'Teknik direktörler bir sonraki sezon geçişinden sonra görünür.';
 
   @override
+  String get mgrRankTab => 'Tüm zamanlar';
+
+  @override
+  String get mgrRankActive => 'Aktif';
+
+  @override
+  String get mgrRankColManager => 'Teknik direktör';
+
+  @override
+  String get mgrRankColPoints => 'Puan';
+
+  @override
+  String get mgrRankColPlayed => 'O';
+
+  @override
+  String get mgrRankColWinPct => 'Galibiyet %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'SEN #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Henüz sıralanacak teknik direktör yok.';
+
+  @override
+  String get mgrRankNoMedals => 'Henüz madalya yok.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Galibiyet $won · Beraberlik $drawn · Mağlubiyet $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Turnuva prestijine göre ağırlıklı madalya puanına, ardından kupalara, galibiyet oranına ve maçlara göre sıralanır.';
+
+  @override
   String get editorSectionManagers => 'Teknik direktörler';
 
   @override

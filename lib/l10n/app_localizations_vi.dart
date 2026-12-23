@@ -17438,6 +17438,44 @@ class AppLocalizationsVi extends AppLocalizations {
       'Huấn luyện viên sẽ xuất hiện sau lần chuyển mùa giải tới.';
 
   @override
+  String get mgrRankTab => 'Mọi thời đại';
+
+  @override
+  String get mgrRankActive => 'Đang dẫn dắt';
+
+  @override
+  String get mgrRankColManager => 'HLV';
+
+  @override
+  String get mgrRankColPoints => 'Điểm';
+
+  @override
+  String get mgrRankColPlayed => 'Trận';
+
+  @override
+  String get mgrRankColWinPct => 'Thắng %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'BẠN #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Chưa có HLV nào để xếp hạng.';
+
+  @override
+  String get mgrRankNoMedals => 'Chưa có huy chương.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Thắng $won · Hòa $drawn · Thua $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Xếp theo điểm huy chương tính theo uy tín giải đấu, rồi đến danh hiệu, tỷ lệ thắng và số trận.';
+
+  @override
   String get editorSectionManagers => 'Huấn luyện viên';
 
   @override

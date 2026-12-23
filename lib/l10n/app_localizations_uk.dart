@@ -17911,6 +17911,44 @@ class AppLocalizationsUk extends AppLocalizations {
       'Тренери з’являться після переходу до наступного сезону.';
 
   @override
+  String get mgrRankTab => 'За весь час';
+
+  @override
+  String get mgrRankActive => 'Активні';
+
+  @override
+  String get mgrRankColManager => 'Тренер';
+
+  @override
+  String get mgrRankColPoints => 'Оч.';
+
+  @override
+  String get mgrRankColPlayed => 'М';
+
+  @override
+  String get mgrRankColWinPct => 'Перемоги %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'ВИ #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Поки немає тренерів для рейтингу.';
+
+  @override
+  String get mgrRankNoMedals => 'Поки без медалей.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Перемоги $won · Нічиї $drawn · Поразки $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Порядок за очками медалей з урахуванням престижу турніру, далі титули, відсоток перемог і матчі.';
+
+  @override
   String get editorSectionManagers => 'Головні тренери';
 
   @override

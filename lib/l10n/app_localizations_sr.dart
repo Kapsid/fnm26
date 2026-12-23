@@ -17939,6 +17939,44 @@ class AppLocalizationsSr extends AppLocalizations {
       'Селектори се појављују после следећег преласка у нову сезону.';
 
   @override
+  String get mgrRankTab => 'Свих времена';
+
+  @override
+  String get mgrRankActive => 'Активни';
+
+  @override
+  String get mgrRankColManager => 'Селектор';
+
+  @override
+  String get mgrRankColPoints => 'Бод.';
+
+  @override
+  String get mgrRankColPlayed => 'У';
+
+  @override
+  String get mgrRankColWinPct => 'Победе %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'ТИ #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Још нема селектора за рангирање.';
+
+  @override
+  String get mgrRankNoMedals => 'Још нема медаља.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Победе $won · Нерешено $drawn · Порази $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Поредак по бодовима за медаље пондерисаним престижем турнира, затим титуле, проценат победа и утакмице.';
+
+  @override
   String get editorSectionManagers => 'Селектори';
 
   @override

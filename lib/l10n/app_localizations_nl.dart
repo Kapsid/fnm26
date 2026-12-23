@@ -17681,6 +17681,44 @@ class AppLocalizationsNl extends AppLocalizations {
       'Bondscoaches verschijnen na de volgende seizoenswissel.';
 
   @override
+  String get mgrRankTab => 'Aller tijden';
+
+  @override
+  String get mgrRankActive => 'Actief';
+
+  @override
+  String get mgrRankColManager => 'Bondscoach';
+
+  @override
+  String get mgrRankColPoints => 'Ptn';
+
+  @override
+  String get mgrRankColPlayed => 'W';
+
+  @override
+  String get mgrRankColWinPct => 'Winst %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'JIJ #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Nog geen bondscoaches om te rangschikken.';
+
+  @override
+  String get mgrRankNoMedals => 'Nog geen medailles.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Gewonnen $won · Gelijk $drawn · Verloren $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Gerangschikt op medaillepunten gewogen naar het prestige van het toernooi, dan titels, winstpercentage en wedstrijden.';
+
+  @override
   String get editorSectionManagers => 'Bondscoaches';
 
   @override

@@ -27224,6 +27224,52 @@
   "@mgrListEmptyCurrent": {
     "description": "Managers screen, Current tab: this season has no world managers yet."
   },
+  "mgrRankTab": "All-time",
+  "@mgrRankTab": {
+    "description": "Managers screen tab: the all-time ranking of every national-team manager by the medals won in this career."
+  },
+  "mgrRankActive": "Active",
+  "@mgrRankActive": {
+    "description": "Managers screen, All-time tab, filter chip: only managers in charge of a nation today."
+  },
+  "mgrRankColManager": "Manager",
+  "@mgrRankColManager": {
+    "description": "All-time manager ranking, column header (shown upper case)."
+  },
+  "mgrRankColPoints": "Pts",
+  "@mgrRankColPoints": {
+    "description": "All-time manager ranking, column header, short: ranking points from medals."
+  },
+  "mgrRankColPlayed": "P",
+  "@mgrRankColPlayed": {
+    "description": "All-time manager ranking, column header, very short: matches played."
+  },
+  "mgrRankColWinPct": "Win %",
+  "@mgrRankColWinPct": {
+    "description": "All-time manager ranking, column header, short: share of matches won."
+  },
+  "mgrRankYou": "YOU #{rank}",
+  "@mgrRankYou": {
+    "description": "All-time manager ranking: the player's own place, pinned at the bottom.",
+    "placeholders": {
+      "rank": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "mgrRankEmpty": "No managers to rank yet.",
+  "@mgrRankEmpty": {
+    "description": "All-time manager ranking: nobody to list."
+  },
+  "mgrRankNoMedals": "No medals yet.",
+  "@mgrRankNoMedals": {
+    "description": "All-time manager ranking, expanded row: the manager has no medal."
+  },
+  "mgrRankNote": "Ranked by medal points weighted by each tournament's prestige, then titles, win rate and games.",
+  "@mgrRankNote": {
+    "description": "All-time manager ranking: how the table is ordered."
+  },
   "editorSectionManagers": "Managers",
   "@editorSectionManagers": {
     "description": "Database section: the national team managers in charge on day one."
