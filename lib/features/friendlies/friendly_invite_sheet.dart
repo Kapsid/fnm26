@@ -16,6 +16,9 @@ abstract final class FriendlyInviteKeys {
 
   /// The heading over every other side (a cup's guest search).
   static const Key everyone = Key('friendlies.invite.everyone');
+
+  /// The line saying why the side just tapped cannot be chosen.
+  static const Key notice = Key('friendlies.invite.notice');
 }
 
 /// Searches every side for [window] and returns the id of the one chosen, or
@@ -99,16 +102,28 @@ class _InviteSearch extends StatefulWidget {
 class _InviteSearchState extends State<_InviteSearch> {
   String _query = '';
 
+  /// The side last tapped that cannot be chosen, said why under the search
+  /// (a tap on a greyed side used to do nothing at all, which read as the
+  /// search not answering).
+  Nation? _refused;
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final plan = widget.plan;
     final blocked = plan.unavailable[widget.window] ?? const {};
-    final found = FriendlyInvites.search(
-      plan.nations.values,
-      _query,
-      playerNationId: plan.playerNationId,
-    );
+    // The sides free to come first, the busy ones after them: in a window
+    // most of the world plays competitive matches in, the strongest sides
+    // heading the list are all greyed out otherwise.
+    final found = [
+      for (final free in [true, false])
+        for (final n in FriendlyInvites.search(
+          plan.nations.values,
+          _query,
+          playerNationId: plan.playerNationId,
+        ))
+          if (blocked.containsKey(n.id) != free) n,
+    ];
     // While nothing is typed, the suggestions head the list under their own
     // heading, and every other nation follows under its own.
     final suggested = _query.trim().isEmpty
@@ -144,7 +159,9 @@ class _InviteSearchState extends State<_InviteSearch> {
       block: blocked[n.id],
       picked: widget.selected == n.id || widget.taken.contains(n.id),
       taken: widget.taken.contains(n.id),
+      onRefused: () => setState(() => _refused = n),
     );
+    final refused = _refused;
     final items = <Widget Function()>[
       if (suggested.isNotEmpty) ...[
         () => head(FriendlyInviteKeys.suggested, l.ftourInviteSuggested),
@@ -192,7 +209,10 @@ class _InviteSearchState extends State<_InviteSearch> {
           child: TextField(
             key: FriendlyInviteKeys.field,
             autofocus: true,
-            onChanged: (v) => setState(() => _query = v),
+            onChanged: (v) => setState(() {
+              _query = v;
+              _refused = null;
+            }),
             style: AppTypography.bodyMedium,
             decoration: InputDecoration(
               isDense: true,
@@ -207,6 +227,16 @@ class _InviteSearchState extends State<_InviteSearch> {
             ),
           ),
         ),
+        if (refused != null)
+          _RefusedNotice(
+            key: FriendlyInviteKeys.notice,
+            nation: refused,
+            reason: _InviteRow.statusOf(
+              l,
+              blocked[refused.id],
+              picked: true,
+            ),
+          ),
         Expanded(
           child: found.isEmpty
               ? Padding(
@@ -229,14 +259,72 @@ class _InviteSearchState extends State<_InviteSearch> {
   }
 }
 
+/// Why the side just tapped cannot be chosen: its flag, its name and the
+/// reason, under the search.
+class _RefusedNotice extends StatelessWidget {
+  const _RefusedNotice({
+    required this.nation,
+    required this.reason,
+    super.key,
+  });
+
+  final Nation nation;
+  final String reason;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(
+      AppSpacing.md,
+      0,
+      AppSpacing.md,
+      AppSpacing.sm,
+    ),
+    child: Container(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceContainerHigh,
+        borderRadius: AppRadii.smAll,
+        border: Border.all(color: AppColors.warning),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.block_rounded, size: 18, color: AppColors.warning),
+          const SizedBox(width: AppSpacing.sm),
+          FlagDisc(nation.code, size: 20),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: nation.name,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  const TextSpan(text: '\n'),
+                  TextSpan(text: reason),
+                ],
+              ),
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.bodySmall,
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
 /// One side in the search: flag, name, world ranking and whether he can
-/// come. A busy side is greyed and says why; tapping him does nothing.
+/// come. A busy side is greyed and says why; tapping him says it again
+/// under the search ([onRefused]) rather than choosing him.
 class _InviteRow extends StatelessWidget {
   const _InviteRow({
     required this.nation,
     required this.block,
     required this.picked,
     this.taken = false,
+    this.onRefused,
   });
 
   final Nation nation;
@@ -246,15 +334,25 @@ class _InviteRow extends StatelessWidget {
   /// Already in the field being made: shown picked, not chosen again.
   final bool taken;
 
+  /// A tap on a side that cannot be chosen (busy, or already in the field).
+  final VoidCallback? onRefused;
+
+  /// The status line of a side [block]ed or not, [picked] or not.
+  static String statusOf(
+    AppLocalizations l,
+    FriendlyInviteBlock? block, {
+    required bool picked,
+  }) => switch (block) {
+    null => picked ? l.friendliesInvitePicked : l.friendliesInviteAvailable,
+    FriendlyInviteBlock.competitive => l.friendliesInviteBusyCompetitive,
+    FriendlyInviteBlock.friendly => l.friendliesInviteBusyFriendly,
+  };
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final free = block == null;
-    final status = switch (block) {
-      null => picked ? l.friendliesInvitePicked : l.friendliesInviteAvailable,
-      FriendlyInviteBlock.competitive => l.friendliesInviteBusyCompetitive,
-      FriendlyInviteBlock.friendly => l.friendliesInviteBusyFriendly,
-    };
+    final status = statusOf(l, block, picked: picked);
     final statusColor = free ? AppColors.primary : AppColors.onSurfaceVariant;
     return Opacity(
       opacity: free ? 1 : 0.45,
@@ -262,7 +360,7 @@ class _InviteRow extends StatelessWidget {
         key: FriendlyInviteKeys.row(nation.id),
         onTap: free && !taken
             ? () => Navigator.of(context).pop(nation.id)
-            : null,
+            : onRefused,
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.md,
