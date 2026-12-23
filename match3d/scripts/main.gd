@@ -621,6 +621,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if replay.is_empty() and tl:
 			t = clampf(t + (10.0 if k == KEY_RIGHT else -10.0), tl.t0, tl.t1)
 			prev_t = t
+			fired_to = t
 			pending_replay = -1.0
 			rig.snap = true
 	elif k == KEY_F or k == KEY_F11 or (k == KEY_ENTER and event.alt_pressed):
