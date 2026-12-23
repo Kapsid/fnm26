@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "می‌خواهید فراتر از نسخه نامحدود هم از بازی حمایت کنید؟ این یک استودیوی نمادین است: چیزی را در بازی تغییر نمی‌دهد و فقط جلوه‌های بصری اضافه می‌کند.",
   "studioCardsAllCareers": "همه",
   "absenceUndrawnMatchIn": "{competition} (قرعه‌کشی در راه است)",
-  "absenceUndrawnMatch": "بازی‌ای که هنوز قرعه‌کشی نشده"
+  "absenceUndrawnMatch": "بازی‌ای که هنوز قرعه‌کشی نشده",
+  "compSouthAsiaCup": "جام جنوب آسیا",
+  "matchTinySouthAsia": "ج.آسیا",
+  "tourZoneSouthAsia": "جنوب آسیا"
 }

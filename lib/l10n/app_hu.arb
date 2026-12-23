@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Az Unlimiteden túl is támogatnád a játékot? Ez egy jelképes stúdió: semmit sem változtat a játékon, csak látványelemeket ad hozzá.",
   "studioCardsAllCareers": "Mind",
   "absenceUndrawnMatchIn": "{competition} (a sorsolás még hátravan)",
-  "absenceUndrawnMatch": "egy még ki nem sorsolt mérkőzés"
+  "absenceUndrawnMatch": "egy még ki nem sorsolt mérkőzés",
+  "compSouthAsiaCup": "Dél-ázsiai Kupa",
+  "matchTinySouthAsia": "D-Ázsia",
+  "tourZoneSouthAsia": "DÉL-ÁZSIA"
 }

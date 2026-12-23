@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "無制限版のほかにもゲームを応援したいですか？ここは象徴的なスタジオです。ゲームには一切影響せず、ビジュアルを追加するだけです。",
   "studioCardsAllCareers": "すべて",
   "absenceUndrawnMatchIn": "{competition}（抽選待ち）",
-  "absenceUndrawnMatch": "まだ抽選されていない試合"
+  "absenceUndrawnMatch": "まだ抽選されていない試合",
+  "compSouthAsiaCup": "南アジア杯",
+  "matchTinySouthAsia": "南アジア",
+  "tourZoneSouthAsia": "南アジア"
 }

@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Желиш ли да подржиш игру и после Unlimited? Ово је симболичан студио: ништа не мења у игри, само додаје визуелне елементе.",
   "studioCardsAllCareers": "Све",
   "absenceUndrawnMatchIn": "{competition} (жреб тек следи)",
-  "absenceUndrawnMatch": "утакмица која још није извучена"
+  "absenceUndrawnMatch": "утакмица која још није извучена",
+  "compSouthAsiaCup": "Куп Јужне Азије",
+  "matchTinySouthAsia": "Ј. Азија",
+  "tourZoneSouthAsia": "ЈУЖНА АЗИЈА"
 }

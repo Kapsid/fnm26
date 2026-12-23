@@ -23795,4 +23795,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'một trận đấu chưa được bốc thăm';
+
+  @override
+  String get compSouthAsiaCup => 'Cúp Nam Á';
+
+  @override
+  String get matchTinySouthAsia => 'Nam Á';
+
+  @override
+  String get tourZoneSouthAsia => 'NAM Á';
 }

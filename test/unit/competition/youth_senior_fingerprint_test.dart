@@ -153,7 +153,15 @@ import '../../helpers/test_database.dart';
 /// rest), so the region's March fixtures, its fields and their hosts move,
 /// and every result after them. Before it, both were
 /// 105972_19c353a8081b37d8.
-const String kSeniorCycleFingerprint = '105416_5c469db9af71ebc1';
+///
+/// Both re-pinned again on 2026-12-23 for the South Asia Cup (1.2.3,
+/// `RegionalCups.southAsia`): its real roll of honour is filed into the new
+/// save and its December 2028 edition is drawn and played (2026's is real
+/// history), so its fixtures, its honour and the ranking moves after them
+/// are new rows. With the cup's editions and history left out the cycle
+/// gives the old value exactly. Before it, both were
+/// 105416_5c469db9af71ebc1.
+const String kSeniorCycleFingerprint = '105788_2af29b9d610c8fb3';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -169,7 +177,7 @@ const String kSeniorCycleFingerprint = '105416_5c469db9af71ebc1';
 /// man and below, who start no senior match and sit on no senior bench
 /// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '105416_5c469db9af71ebc1';
+    '105788_2af29b9d610c8fb3';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each

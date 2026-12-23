@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Vrei să sprijini jocul și dincolo de Unlimited? Acesta este un studio simbolic: nu schimbă nimic în joc, doar adaugă elemente vizuale.",
   "studioCardsAllCareers": "Toate",
   "absenceUndrawnMatchIn": "{competition} (tragerea la sorți urmează)",
-  "absenceUndrawnMatch": "un meci încă netras la sorți"
+  "absenceUndrawnMatch": "un meci încă netras la sorți",
+  "compSouthAsiaCup": "Cupa Asiei de Sud",
+  "matchTinySouthAsia": "Asia Sud",
+  "tourZoneSouthAsia": "ASIA DE SUD"
 }

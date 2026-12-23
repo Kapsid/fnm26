@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Haluatko tukea peliä vielä Unlimitedin jälkeenkin? Tämä on symbolinen studio: se ei muuta pelissä mitään, se vain lisää visuaalista ilmettä.",
   "studioCardsAllCareers": "Kaikki",
   "absenceUndrawnMatchIn": "{competition} (arvonta tulossa)",
-  "absenceUndrawnMatch": "ottelu, jota ei ole vielä arvottu"
+  "absenceUndrawnMatch": "ottelu, jota ei ole vielä arvottu",
+  "compSouthAsiaCup": "Etelä-Aasian cup",
+  "matchTinySouthAsia": "E-Aasia",
+  "tourZoneSouthAsia": "ETELÄ-AASIA"
 }

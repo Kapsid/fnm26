@@ -24032,4 +24032,13 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'ottelu, jota ei ole vielä arvottu';
+
+  @override
+  String get compSouthAsiaCup => 'Etelä-Aasian cup';
+
+  @override
+  String get matchTinySouthAsia => 'E-Aasia';
+
+  @override
+  String get tourZoneSouthAsia => 'ETELÄ-AASIA';
 }

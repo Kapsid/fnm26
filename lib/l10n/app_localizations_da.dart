@@ -23953,4 +23953,13 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'en kamp, der endnu ikke er trukket lod om';
+
+  @override
+  String get compSouthAsiaCup => 'Den sydasiatiske pokal';
+
+  @override
+  String get matchTinySouthAsia => 'Sydasien';
+
+  @override
+  String get tourZoneSouthAsia => 'SYDASIEN';
 }

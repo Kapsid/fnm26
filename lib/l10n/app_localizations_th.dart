@@ -23572,4 +23572,13 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'นัดที่ยังไม่ได้จับสลาก';
+
+  @override
+  String get compSouthAsiaCup => 'เซาท์เอเชียคัพ';
+
+  @override
+  String get matchTinySouthAsia => 'เอเชียใต้';
+
+  @override
+  String get tourZoneSouthAsia => 'เอเชียใต้';
 }

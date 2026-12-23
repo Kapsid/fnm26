@@ -150,7 +150,7 @@ void main() {
         finalHomeScore: 1,
         finalAwayScore: 0,
       );
-      expect(RealHistoryBackfill.marker, 'realHistory:v2');
+      expect(RealHistoryBackfill.marker, 'realHistory:v3');
 
       final filed = await RealHistoryBackfill.run(
         comp,
@@ -212,4 +212,69 @@ void main() {
       expect((await comp.honours(careerId)).length, count);
     },
   );
+
+  // 2026-12-23: a save that ran 1.2.2's pass (realHistory:v2) holds every
+  // regional cup but the South Asia Cup (1.2.3); v3 files it whole, once,
+  // and leaves every row the save held as it was.
+  test('v3 files the South Asia Cup for a save that ran v2', () async {
+    const southAsia = 'South Asia Cup';
+    await RealHistoryBackfill.fileMissing(
+      comp,
+      careerId,
+      idByName,
+      lastRealYear: 2026,
+    );
+    // As 1.2.2 left it: no South Asia Cup yet.
+    await db.customStatement(
+      "DELETE FROM honours WHERE competition = '$southAsia'",
+    );
+    await comp.markDrawWatched(careerId, 0, 'realHistory:v2');
+    final before = await comp.honours(careerId);
+    expect(before.where((h) => h.competition == southAsia), isEmpty);
+    expect(RealHistoryBackfill.marker, 'realHistory:v3');
+
+    final filed = await RealHistoryBackfill.run(
+      comp,
+      careerId,
+      idByName,
+      lastRealYear: 2026,
+    );
+    final real = [
+      for (final e in RegionalHistory.editions)
+        if (e.competition == southAsia) e,
+    ];
+    expect(filed, real.length);
+    final after = await comp.honours(careerId);
+    expect(after.length, before.length + real.length);
+    final mine = [
+      for (final h in after)
+        if (h.competition == southAsia) h,
+    ];
+    int id(String name) => idByName[name]!;
+    Honour of(int year) => mine.singleWhere((h) => h.year == year);
+    expect(of(2026).championId, id('India'));
+    expect(of(2026).runnerUpId, id('Pakistan'));
+    expect(of(2026).hostIds, [id('Bangladesh')]);
+    expect(
+      {of(2026).thirdId, of(2026).thirdId2},
+      {id('Bangladesh'), id('Bhutan')},
+    );
+    expect(of(2013).championId, id('Afghanistan'));
+    expect(of(2008).hostIds.toSet(), {id('Maldives'), id('Sri Lanka')});
+    expect((of(2003).finalHomeScore, of(2003).finalAwayScore), (1, 1));
+    expect(of(1993).finalHomeScore, isNull);
+    expect(of(1993).thirdId, id('Nepal'));
+
+    // Once only.
+    expect(
+      await RealHistoryBackfill.run(
+        comp,
+        careerId,
+        idByName,
+        lastRealYear: 2026,
+      ),
+      0,
+    );
+    expect((await comp.honours(careerId)).length, after.length);
+  });
 }

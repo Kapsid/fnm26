@@ -24316,4 +24316,13 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'утакмица која још није извучена';
+
+  @override
+  String get compSouthAsiaCup => 'Куп Јужне Азије';
+
+  @override
+  String get matchTinySouthAsia => 'Ј. Азија';
+
+  @override
+  String get tourZoneSouthAsia => 'ЈУЖНА АЗИЈА';
 }

@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Quer apoiar o jogo além do modo sem limites? Este é um estúdio simbólico: não muda nada no jogo, só acrescenta visuais.",
   "studioCardsAllCareers": "Todas",
   "absenceUndrawnMatchIn": "{competition} (sorteio por fazer)",
-  "absenceUndrawnMatch": "um jogo ainda por sortear"
+  "absenceUndrawnMatch": "um jogo ainda por sortear",
+  "compSouthAsiaCup": "Taça do Sul da Ásia",
+  "matchTinySouthAsia": "Sul Ásia",
+  "tourZoneSouthAsia": "SUL DA ÁSIA"
 }

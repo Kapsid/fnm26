@@ -116,8 +116,12 @@ void main() {
       // lines, and the World Championship's dates are checked unchanged in
       // the test below). Re-pinned 2026-12-20: North America's Nations Cup
       // moves sides directly, without play-offs, so the results after its
-      // March window move.
-      expect(fnv(dump), '-5b07e99d61e0fc9c');
+      // March window move. Re-pinned 2026-12-23 for the South Asia Cup
+      // (1.2.3): this old-calendar cycle plays it in December 2027 and 2029,
+      // so the World Championship's field and draw move (its 104 lines
+      // only); every round and date is unchanged, the continental lines are
+      // identical, and with the cup left out the old value comes back.
+      expect(fnv(dump), '70a0260e73e20b76');
     },
     timeout: const Timeout(Duration(minutes: 20)),
   );

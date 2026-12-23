@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Oyunu Unlimited'ın ötesinde de desteklemek ister misin? Bu sembolik bir stüdyo: oyunda hiçbir şeyi değiştirmez, yalnızca görsel öğeler ekler.",
   "studioCardsAllCareers": "Tümü",
   "absenceUndrawnMatchIn": "{competition} (kura henüz çekilmedi)",
-  "absenceUndrawnMatch": "kurası henüz çekilmemiş bir maç"
+  "absenceUndrawnMatch": "kurası henüz çekilmemiş bir maç",
+  "compSouthAsiaCup": "Güney Asya Kupası",
+  "matchTinySouthAsia": "G. Asya",
+  "tourZoneSouthAsia": "GÜNEY ASYA"
 }

@@ -24162,4 +24162,13 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'mecz, który nie został jeszcze wylosowany';
+
+  @override
+  String get compSouthAsiaCup => 'Puchar Azji Południowej';
+
+  @override
+  String get matchTinySouthAsia => 'Azja Płd.';
+
+  @override
+  String get tourZoneSouthAsia => 'AZJA POŁUDNIOWA';
 }

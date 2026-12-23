@@ -23850,4 +23850,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'एक मैच जिसका ड्रॉ अभी बाकी है';
+
+  @override
+  String get compSouthAsiaCup => 'दक्षिण एशिया कप';
+
+  @override
+  String get matchTinySouthAsia => 'द. एशिया';
+
+  @override
+  String get tourZoneSouthAsia => 'दक्षिण एशिया';
 }

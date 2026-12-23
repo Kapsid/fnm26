@@ -23939,4 +23939,13 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'en kamp som ennå ikke er trukket';
+
+  @override
+  String get compSouthAsiaCup => 'Den sørasiatiske cupen';
+
+  @override
+  String get matchTinySouthAsia => 'Sør-Asia';
+
+  @override
+  String get tourZoneSouthAsia => 'SØR-ASIA';
 }

@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Wil je de game ook na Unlimited steunen? Dit is een symbolische studio: hij verandert niets aan het spel, hij voegt alleen visuals toe.",
   "studioCardsAllCareers": "Alle",
   "absenceUndrawnMatchIn": "{competition} (loting volgt)",
-  "absenceUndrawnMatch": "een wedstrijd die nog geloot moet worden"
+  "absenceUndrawnMatch": "een wedstrijd die nog geloot moet worden",
+  "compSouthAsiaCup": "Zuid-Aziatische Beker",
+  "matchTinySouthAsia": "Zuid-Azië",
+  "tourZoneSouthAsia": "ZUID-AZIË"
 }

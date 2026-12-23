@@ -28,18 +28,23 @@ abstract final class Trophies {
   /// The Pan-Arab Cup's: placeholder art, the Gulf's cup in a green.
   static const panArab = '$_base/panarab.png';
 
+  /// The South Asia Cup's: placeholder art, the Asian cup in saffron.
+  static const southAsia = '$_base/southasia.png';
+
   /// A regional cup's trophy key, by its index in [RegionalCups.all].
   static const _regionalKeys = [
     'gulfcup',
     'southeastasia',
     'southernafrica',
     'panarab',
+    'southasia',
   ];
   static const _regionalAssets = [
     gulfCup,
     southeastAsia,
     southernAfrica,
     panArab,
+    southAsia,
   ];
 
   /// A confederation's continental-championship trophy.

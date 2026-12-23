@@ -24077,4 +24077,13 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'ένας αγώνας που δεν έχει κληρωθεί ακόμη';
+
+  @override
+  String get compSouthAsiaCup => 'Κύπελλο Νότιας Ασίας';
+
+  @override
+  String get matchTinySouthAsia => 'Ν. Ασία';
+
+  @override
+  String get tourZoneSouthAsia => 'ΝΟΤΙΑ ΑΣΙΑ';
 }

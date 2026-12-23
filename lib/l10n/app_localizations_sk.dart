@@ -24378,4 +24378,13 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'zápas, ktorý ešte nebol vyžrebovaný';
+
+  @override
+  String get compSouthAsiaCup => 'Pohár južnej Ázie';
+
+  @override
+  String get matchTinySouthAsia => 'J. Ázia';
+
+  @override
+  String get tourZoneSouthAsia => 'JUŽNÁ ÁZIA';
 }

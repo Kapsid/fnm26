@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Möchten Sie das Spiel über Unlimited hinaus unterstützen? Dies ist ein symbolisches Studio: Es ändert nichts am Spiel, es fügt nur Optik hinzu.",
   "studioCardsAllCareers": "Alle",
   "absenceUndrawnMatchIn": "{competition} (Auslosung folgt)",
-  "absenceUndrawnMatch": "ein noch nicht ausgelostes Spiel"
+  "absenceUndrawnMatch": "ein noch nicht ausgelostes Spiel",
+  "compSouthAsiaCup": "Südasienpokal",
+  "matchTinySouthAsia": "Südasien",
+  "tourZoneSouthAsia": "SÜDASIEN"
 }

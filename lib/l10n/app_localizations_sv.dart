@@ -23945,4 +23945,13 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'en match som ännu inte är lottad';
+
+  @override
+  String get compSouthAsiaCup => 'Sydasiatiska cupen';
+
+  @override
+  String get matchTinySouthAsia => 'Sydasien';
+
+  @override
+  String get tourZoneSouthAsia => 'SYDASIEN';
 }

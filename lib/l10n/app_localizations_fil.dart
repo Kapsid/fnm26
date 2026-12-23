@@ -23994,4 +23994,13 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'isang laban na hindi pa nabubunot';
+
+  @override
+  String get compSouthAsiaCup => 'Kopa ng Timog Asya';
+
+  @override
+  String get matchTinySouthAsia => 'T. Asya';
+
+  @override
+  String get tourZoneSouthAsia => 'TIMOG ASYA';
 }

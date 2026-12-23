@@ -9,8 +9,8 @@ import 'package:fnm/domain/services/competition/real_history.dart';
 /// The real regional cups' past editions, mapped onto the game's names
 /// (country-level facts only), so a regional cup has a roll of honour from
 /// the first day: every Gulf Cup from 1970, every Southeast Asian
-/// Championship from 1996, every Southern African Cup from 1997 and every
-/// Pan-Arab Cup from 1963.
+/// Championship from 1996, every Southern African Cup from 1997, every
+/// Pan-Arab Cup from 1963 and every South Asia Cup from 1993.
 ///
 /// As in [RealHistory], the champion leads the scoreline and an edition won
 /// on penalties is level. A two-legged final carries its aggregate. The
@@ -809,6 +809,161 @@ abstract final class RegionalHistory {
       finalHome: 3,
       finalAway: 0,
     ),
+    // --- South Asia Cup (the real championship of the South Asian nations,
+    // filed from its first edition in 1993, checked against the record on
+    // 2026-12-23; Afghanistan played it from 2005 until it left the region
+    // in 2015, Kuwait and Lebanon were invited in 2023). Every edition with
+    // no third-place match shares it (see [bronzes]).
+    (
+      year: 1993,
+      competition: 'South Asia Cup',
+      hosts: ['Pakistan'],
+      champion: 'India',
+      runnerUp: 'Sri Lanka',
+      third: 'Nepal',
+      finalHome: null, // a round-robin, no final
+      finalAway: null,
+    ),
+    (
+      year: 1995,
+      competition: 'South Asia Cup',
+      hosts: ['Sri Lanka'],
+      champion: 'Sri Lanka',
+      runnerUp: 'India',
+      third: null,
+      finalHome: 1, // after extra time
+      finalAway: 0,
+    ),
+    (
+      year: 1997,
+      competition: 'South Asia Cup',
+      hosts: ['Nepal'],
+      champion: 'India',
+      runnerUp: 'Maldives',
+      third: 'Pakistan',
+      finalHome: 5,
+      finalAway: 1,
+    ),
+    (
+      year: 1999,
+      competition: 'South Asia Cup',
+      hosts: ['India'],
+      champion: 'India',
+      runnerUp: 'Bangladesh',
+      third: 'Maldives',
+      finalHome: 2,
+      finalAway: 0,
+    ),
+    (
+      year: 2003,
+      competition: 'South Asia Cup',
+      hosts: ['Bangladesh'],
+      champion: 'Bangladesh',
+      runnerUp: 'Maldives',
+      third: 'India',
+      finalHome: 1, // won on penalties
+      finalAway: 1,
+    ),
+    (
+      year: 2005,
+      competition: 'South Asia Cup',
+      hosts: ['Pakistan'],
+      champion: 'India',
+      runnerUp: 'Bangladesh',
+      third: null,
+      finalHome: 2,
+      finalAway: 0,
+    ),
+    (
+      year: 2008,
+      competition: 'South Asia Cup',
+      hosts: ['Maldives', 'Sri Lanka'],
+      champion: 'Maldives',
+      runnerUp: 'India',
+      third: null,
+      finalHome: 1,
+      finalAway: 0,
+    ),
+    (
+      year: 2009,
+      competition: 'South Asia Cup',
+      hosts: ['Bangladesh'],
+      champion: 'India',
+      runnerUp: 'Maldives',
+      third: null,
+      finalHome: 0, // won on penalties
+      finalAway: 0,
+    ),
+    (
+      year: 2011,
+      competition: 'South Asia Cup',
+      hosts: ['India'],
+      champion: 'India',
+      runnerUp: 'Afghanistan',
+      third: null,
+      finalHome: 4,
+      finalAway: 0,
+    ),
+    (
+      year: 2013,
+      competition: 'South Asia Cup',
+      hosts: ['Nepal'],
+      champion: 'Afghanistan',
+      runnerUp: 'India',
+      third: null,
+      finalHome: 2,
+      finalAway: 0,
+    ),
+    (
+      year: 2015,
+      competition: 'South Asia Cup',
+      hosts: ['India'],
+      champion: 'India',
+      runnerUp: 'Afghanistan',
+      third: null,
+      finalHome: 2, // after extra time
+      finalAway: 1,
+    ),
+    (
+      year: 2018,
+      competition: 'South Asia Cup',
+      hosts: ['Bangladesh'],
+      champion: 'Maldives',
+      runnerUp: 'India',
+      third: null,
+      finalHome: 2,
+      finalAway: 1,
+    ),
+    (
+      year: 2021,
+      competition: 'South Asia Cup',
+      hosts: ['Maldives'],
+      champion: 'India',
+      runnerUp: 'Nepal',
+      third: 'Maldives',
+      finalHome: 3, // the round-robin's top two in a final
+      finalAway: 0,
+    ),
+    (
+      year: 2023,
+      competition: 'South Asia Cup',
+      hosts: ['India'],
+      champion: 'India',
+      runnerUp: 'Kuwait',
+      third: null,
+      finalHome: 1, // won on penalties
+      finalAway: 1,
+    ),
+    (
+      year: 2026,
+      competition: 'South Asia Cup',
+      hosts: ['Bangladesh'],
+      champion: 'India',
+      runnerUp: 'Pakistan',
+      third: null,
+      finalHome: 2,
+      finalAway: 1,
+    ),
   ];
 
   /// The two beaten semi-finalists of the editions that had no third place
@@ -835,6 +990,16 @@ abstract final class RegionalHistory {
     'Southeast Asian Championship|2026': ('Malaysia', 'Singapore'),
     'Pan-Arab Cup|2002': ('Jordan', 'Morocco'),
     'Pan-Arab Cup|2025': ('United Arab Emirates', 'Saudi Arabia'),
+    'South Asia Cup|1995': ('Bangladesh', 'Nepal'),
+    'South Asia Cup|2005': ('Maldives', 'Pakistan'),
+    'South Asia Cup|2008': ('Bhutan', 'Sri Lanka'),
+    'South Asia Cup|2009': ('Bangladesh', 'Sri Lanka'),
+    'South Asia Cup|2011': ('Maldives', 'Nepal'),
+    'South Asia Cup|2013': ('Maldives', 'Nepal'),
+    'South Asia Cup|2015': ('Maldives', 'Sri Lanka'),
+    'South Asia Cup|2018': ('Nepal', 'Pakistan'),
+    'South Asia Cup|2023': ('Bangladesh', 'Lebanon'),
+    'South Asia Cup|2026': ('Bangladesh', 'Bhutan'),
     'Southern African Cup|1999': ('Eswatini', 'Zambia'),
     'Southern African Cup|2000': ('South Africa', 'Angola'),
     'Southern African Cup|2001': ('Malawi', 'Zambia'),

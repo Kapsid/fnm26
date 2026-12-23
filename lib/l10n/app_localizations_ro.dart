@@ -24398,4 +24398,13 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'un meci încă netras la sorți';
+
+  @override
+  String get compSouthAsiaCup => 'Cupa Asiei de Sud';
+
+  @override
+  String get matchTinySouthAsia => 'Asia Sud';
+
+  @override
+  String get tourZoneSouthAsia => 'ASIA DE SUD';
 }

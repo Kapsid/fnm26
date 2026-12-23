@@ -23860,4 +23860,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'kurası henüz çekilmemiş bir maç';
+
+  @override
+  String get compSouthAsiaCup => 'Güney Asya Kupası';
+
+  @override
+  String get matchTinySouthAsia => 'G. Asya';
+
+  @override
+  String get tourZoneSouthAsia => 'GÜNEY ASYA';
 }

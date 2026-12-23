@@ -71,7 +71,8 @@ abstract final class MatchStage {
     0 => tiny ? l.matchTinyGulfCup : l.compGulfCup,
     1 => tiny ? l.matchTinySoutheastAsia : l.compSoutheastAsianChampionship,
     2 => tiny ? l.matchTinySouthernAfrica : l.compSouthernAfricanCup,
-    _ => tiny ? l.matchTinyPanArab : l.compPanArabCup,
+    3 => tiny ? l.matchTinyPanArab : l.compPanArabCup,
+    _ => tiny ? l.matchTinySouthAsia : l.compSouthAsiaCup,
   };
 
   /// The short column heading for a knockout round in a visual bracket

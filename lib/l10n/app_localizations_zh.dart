@@ -23114,4 +23114,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => '尚未抽签的比赛';
+
+  @override
+  String get compSouthAsiaCup => '南亚杯';
+
+  @override
+  String get matchTinySouthAsia => '南亚';
+
+  @override
+  String get tourZoneSouthAsia => '南亚';
 }

@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Θέλεις να στηρίξεις το παιχνίδι και πέρα από το Απεριόριστο; Αυτό είναι ένα συμβολικό στούντιο: δεν αλλάζει τίποτα στο παιχνίδι, προσθέτει μόνο οπτικά στοιχεία.",
   "studioCardsAllCareers": "Όλες",
   "absenceUndrawnMatchIn": "{competition} (η κλήρωση έπεται)",
-  "absenceUndrawnMatch": "ένας αγώνας που δεν έχει κληρωθεί ακόμη"
+  "absenceUndrawnMatch": "ένας αγώνας που δεν έχει κληρωθεί ακόμη",
+  "compSouthAsiaCup": "Κύπελλο Νότιας Ασίας",
+  "matchTinySouthAsia": "Ν. Ασία",
+  "tourZoneSouthAsia": "ΝΟΤΙΑ ΑΣΙΑ"
 }

@@ -24334,4 +24334,13 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'zápas, který ještě nebyl vylosován';
+
+  @override
+  String get compSouthAsiaCup => 'Pohár jižní Asie';
+
+  @override
+  String get matchTinySouthAsia => 'J. Asie';
+
+  @override
+  String get tourZoneSouthAsia => 'JIŽNÍ ASIE';
 }

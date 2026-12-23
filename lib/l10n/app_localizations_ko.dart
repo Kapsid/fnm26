@@ -23193,4 +23193,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => '아직 추첨되지 않은 경기';
+
+  @override
+  String get compSouthAsiaCup => '남아시아컵';
+
+  @override
+  String get matchTinySouthAsia => '남아시아';
+
+  @override
+  String get tourZoneSouthAsia => '남아시아';
 }

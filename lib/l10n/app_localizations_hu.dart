@@ -23889,4 +23889,13 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'egy még ki nem sorsolt mérkőzés';
+
+  @override
+  String get compSouthAsiaCup => 'Dél-ázsiai Kupa';
+
+  @override
+  String get matchTinySouthAsia => 'D-Ázsia';
+
+  @override
+  String get tourZoneSouthAsia => 'DÉL-ÁZSIA';
 }

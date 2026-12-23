@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Mahu menyokong permainan ini melebihi Tanpa Had? Ini studio simbolik: ia tidak mengubah apa-apa dalam permainan, hanya menambah visual.",
   "studioCardsAllCareers": "Semua",
   "absenceUndrawnMatchIn": "{competition} (cabutan akan datang)",
-  "absenceUndrawnMatch": "perlawanan yang belum dicabut undi"
+  "absenceUndrawnMatch": "perlawanan yang belum dicabut undi",
+  "compSouthAsiaCup": "Piala Asia Selatan",
+  "matchTinySouthAsia": "AS Sel.",
+  "tourZoneSouthAsia": "ASIA SELATAN"
 }

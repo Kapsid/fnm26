@@ -977,12 +977,13 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
     );
   }
 
-  // 2a·6. A regional cup's opening ceremony (the Pan-Arab Cup's): the same
-  //       trophy and ring of flags, once per edition, the day its groups
-  //       are drawn, before their first matchday. For a manager of one of
-  //       its member nations, in the field or not; nobody else's (a Costa
-  //       Rica manager has no stake in it). A world without the cup (no
-  //       members to draw) never has an edition to open.
+  // 2a·6. A regional cup's opening ceremony (the Pan-Arab Cup's, the South
+  //       Asia Cup's): the same trophy and ring of flags, once per
+  //       edition, the day its groups are drawn, before their first
+  //       matchday. For a manager of one of its member nations, in the
+  //       field or not; nobody else's (a Costa Rica manager has no stake in
+  //       it). A world without the cup (no members to draw) never has an
+  //       edition to open.
   final regionalKickoff = await pendingRegionalKickoff(
     comp,
     hub.career,
@@ -1836,7 +1837,10 @@ Future<String> continentalEditionCupLabel(
 }
 
 /// The regional cups that open with a kickoff ceremony.
-const List<RegionalCup> kickoffRegionalCups = [RegionalCups.panArab];
+const List<RegionalCup> kickoffRegionalCups = [
+  RegionalCups.panArab,
+  RegionalCups.southAsia,
+];
 
 /// The regional cup edition ([kickoffRegionalCups]) of [career]'s cycle whose
 /// opening ceremony is due: its groups drawn, none of their games played and

@@ -23929,4 +23929,13 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'perlawanan yang belum dicabut undi';
+
+  @override
+  String get compSouthAsiaCup => 'Piala Asia Selatan';
+
+  @override
+  String get matchTinySouthAsia => 'AS Sel.';
+
+  @override
+  String get tourZoneSouthAsia => 'ASIA SELATAN';
 }

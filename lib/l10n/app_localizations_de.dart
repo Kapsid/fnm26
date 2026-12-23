@@ -24120,4 +24120,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'ein noch nicht ausgelostes Spiel';
+
+  @override
+  String get compSouthAsiaCup => 'Südasienpokal';
+
+  @override
+  String get matchTinySouthAsia => 'Südasien';
+
+  @override
+  String get tourZoneSouthAsia => 'SÜDASIEN';
 }

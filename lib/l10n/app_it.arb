@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Vuoi sostenere il gioco anche oltre Illimitato? Questo è uno studio simbolico: non cambia nulla nel gioco, aggiunge solo elementi visivi.",
   "studioCardsAllCareers": "Tutte",
   "absenceUndrawnMatchIn": "{competition} (sorteggio da fare)",
-  "absenceUndrawnMatch": "una partita ancora da sorteggiare"
+  "absenceUndrawnMatch": "una partita ancora da sorteggiare",
+  "compSouthAsiaCup": "Coppa dell'Asia meridionale",
+  "matchTinySouthAsia": "Asia Sud",
+  "tourZoneSouthAsia": "ASIA MERIDIONALE"
 }

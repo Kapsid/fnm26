@@ -24064,4 +24064,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'una partita ancora da sorteggiare';
+
+  @override
+  String get compSouthAsiaCup => 'Coppa dell\'Asia meridionale';
+
+  @override
+  String get matchTinySouthAsia => 'Asia Sud';
+
+  @override
+  String get tourZoneSouthAsia => 'ASIA MERIDIONALE';
 }

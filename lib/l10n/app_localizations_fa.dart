@@ -23924,4 +23924,13 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'بازی‌ای که هنوز قرعه‌کشی نشده';
+
+  @override
+  String get compSouthAsiaCup => 'جام جنوب آسیا';
+
+  @override
+  String get matchTinySouthAsia => 'ج.آسیا';
+
+  @override
+  String get tourZoneSouthAsia => 'جنوب آسیا';
 }

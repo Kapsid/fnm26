@@ -58,6 +58,20 @@ extension SeasonRegionalCups on SeasonService {
             stop = groupDraw;
           }
         }
+        // The manager's side in the groups, its first knockout round not
+        // drawn yet: the step stops the day after the last matchday, so a
+        // side resting on that matchday (a group of three or five) is handed
+        // its tie to play, never has it played past (South Asia Cup, 1.2.3).
+        final afterGroups = RegionalCups.groupDays(
+          cup,
+          year,
+        ).last.add(const Duration(days: 1));
+        if (clock.isBefore(afterGroups) &&
+            target.isAfter(afterGroups) &&
+            (stop == null || afterGroups.isBefore(stop)) &&
+            await _regionalKnockoutDue(career, cup, slot)) {
+          stop = afterGroups;
+        }
         final day = RegionalCups.drawDay(cup, year);
         if (!clock.isBefore(day) || !target.isAfter(day)) continue;
         if (stop != null && !day.isBefore(stop)) continue;
@@ -72,6 +86,46 @@ extension SeasonRegionalCups on SeasonService {
       }
     }
     return stop;
+  }
+
+  /// Whether [career]'s side is drawn into the groups of [cup]'s edition
+  /// [slot] of the cycle, whose first knockout round (quarter- or
+  /// semi-finals) is not on the calendar yet.
+  Future<bool> _regionalKnockoutDue(
+    Career career,
+    RegionalCup cup,
+    int slot,
+  ) async {
+    if (!cup.memberCodes.contains(
+      (await _nationsById(career.id))[career.nationId]?.code,
+    )) {
+      return false;
+    }
+    final edition = RegionalCups.editionOf(cup, slot);
+    final tables = await _comp.tournamentGroupTables(
+      career.id,
+      RegionalCups.kind,
+      confederation: RegionalCups.confederation,
+      edition: edition,
+    );
+    if (!tables.any(
+      (t) => t.standings.any((s) => s.nationId == career.nationId),
+    )) {
+      return false;
+    }
+    final r = RegionalCups.roundsOf(cup);
+    for (final round in [r.quarter, r.semi, r.semiLeg1]) {
+      if ((await _comp.fixturesByRound(
+        career.id,
+        round,
+        kind: RegionalCups.kind,
+        confederation: RegionalCups.confederation,
+        edition: edition,
+      )).isNotEmpty) {
+        return false;
+      }
+    }
+    return true;
   }
 
   Future<void> _progressRegionalCups(int careerId) async {
