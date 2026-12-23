@@ -8,47 +8,73 @@ renders the timeline it is given and never changes a result.
 - `TIMELINE.md` — the match timeline format the game exports.
 - `BRIDGE.md` — the WebSocket control channel between the game and the view.
 - `samples/sample_match.json` — a whole seeded match (CZE–POR 3–1, night).
-- `screens/` — reference renders (1600×900, Compatibility renderer).
+- `screens/` — reference renders (1600×900, Forward+; `compat_*` on the Compatibility renderer).
 
 ## What is in the scene
 
 All of it is built at load time from the timeline's header
-(`scripts/stadium_builder.gd`, `scripts/humanoid.gd`):
+(`scripts/stadium_builder.gd`, `crowd_builder.gd`, `skyline_builder.gd`,
+`humanoid.gd`; the light and post-processing in `look.gd`):
 
 - **Pitch**: a shader draws the mowing (stripes, wide bands, checks,
   diagonal, circles) and IFAB markings (105 × 68: halfway line, centre circle
   9.15 m, penalty and goal areas 16.5/5.5 m, spots, arcs, corner arcs)
-  analytically, so lines stay crisp at any distance; goalmouth wear.
-- **Goals**: 12 cm posts and bar, 7.32 × 2.44 m, a net (cut-out cord shader)
-  on a sloped or box frame by the ground's goal style; corner flags.
+  analytically, so lines stay crisp at any distance. The stripes are the
+  blades' lean, so they turn over with the camera; blade grain, mottling,
+  worn goalmouths, spots, centre and the assistants' runs; slightly soft
+  paint.
+- **Goals**: 12 cm posts and bar, 7.32 × 2.44 m, a sagging net (cut-out cord
+  shader on a subdivided mesh) on curved stays or a box frame by the ground's
+  goal style; corner flags.
 - **Stands**: 1–3 tiers swept round the pitch, closed (curved) or open
   corners, an end wall or an open end by the bowl type, rows from the
-  capacity, seat colours (plain or banded) from the ground nation, a fascia
-  between tiers, back walls.
-- **Roof**: cantilever per stand, a ring all round, a translucent canopy on
-  ribs, or only the main stand's middle; an arch where the ground has one.
-- **Floodlights**: four corner masts with lamp banks, or a strip along the
-  roof edge.
-- **Crowd**: one MultiMesh of low-poly fans (one draw call), density by
-  attendance, home and away colours (the away block in one end, mixed on a
-  neutral ground), bouncing for their side's goals.
+  capacity. Aisle stairs every 13 m with nosings and handrails, vomitories,
+  rails on every tier front, raker ends with the steps showing and a stair
+  core at open corners, a concourse under each upper tier (lit at night),
+  the outer facade (glazed street-level concourse, accent line, cladding
+  fins) with columns carrying the roof; seat colours (plain, bands, halves,
+  mosaic) on the empty seats and the risers.
+- **Roof**: a slim sheet on exposed tapering trusses: cantilever per stand,
+  a ring with a clear polycarbonate inner band, a translucent membrane
+  canopy, or only the main stand's middle; an arch where the ground has one.
+- **Floodlights**: four masts with lamp banks, or a lamp strip along the roof
+  edge; at night real spot lights from the lamps (falloff over the pitch and
+  into the stands) on Forward+.
+- **Video screen**: under the roof at the west end (or on a frame), showing
+  the score and the clock.
+- **Crowd**: instanced in 20 m blocks with three levels of detail (a seated
+  low-poly fan with arms, hair and scarf; a few boxes; a card), varied
+  clothes, skin and hair, scarves, flags and banners in the sides' own
+  colours, the away block in one end, a mixed crowd on a neutral ground;
+  idle breathing and gestures, and for their side's goals standing,
+  jumping, arms up or clapping.
 - **Around the pitch**: advertising boards with the game's own generic words,
   dugouts, the fourth official's table, the tunnel.
-- **Outside**: a city skyline (lit windows at night) and hills, on their own
-  render layer so the floodlights do not light them.
-- **Players**: procedural low-poly footballers (shirt, sleeves, shorts,
-  socks, boots, skin and hair by a hash of the id, never the nationality),
-  shirt number and name on the back, keepers in long sleeves and gloves,
-  patterned shirts (stripes, hoops, halves, sash...). Posed from the
-  timeline's hints: gaits by speed (the stride counted by distance),
-  kicks, headers, throws, tackles, falls, keeper dives and catches,
-  celebrations and gestures.
+- **Outside**: a plaza and trees, a town by the city style (an old town of
+  pitched roofs under a spire and a dome, or set-back towers, a TV mast and
+  cranes), windows by floor and bay (lit at night), hills, all fogged into
+  the distance and on their own render layer so the floodlights do not
+  light them.
+- **Players**: procedural footballers baked into one skinned mesh each
+  (tapered torso, shorts, socks with calves and bands, boots of several
+  colours, six hair styles; skin and hair by a hash of the id, never the
+  nationality), kit fabric with a soft sheen, shirt number (outlined) and
+  name on the back and a small number on the shorts, keepers in long
+  sleeves and gloves, patterned shirts. Posed from the timeline's hints:
+  speed-driven gaits (walk to sprint, the stride counted by distance, knee
+  lift, lean into the run and into turns), kicks, headers, throws, tackles,
+  falls, keeper dives and catches, celebrations and gestures, every change
+  blended.
 - **Officials**: the referee in his kit with cards, two assistants with flags.
 - **Ball**: panelled, spinning with its travel.
 - **Light**: the sun from the timeline's elevation (day, dusk) or the
-  floodlights at night; sky, fog and weather tint.
-- **Cameras**: broadcast (main stand, panning with the ball), behind the
-  goal, tactical, wide; automatic goal replays from a low pitch-side camera.
+  floodlights at night; procedural sky, exponential fog with aerial
+  perspective, ACES tone mapping, subtle glow; SSAO and SSIL on Forward+.
+- **Cameras**: broadcast (main stand, leading the play by the ball's
+  velocity, spring-damped zoom), behind the goal, tactical, wide; goal
+  replays take turns between a low pitch-side, a reverse and a high angle
+  behind the goal, with a slight hand-held drift and depth of field
+  (Forward+, high).
 - **HUD**: score bug and clock, event captions, status line — flat dark
   panels, 1 px silver lines, mono uppercase.
 
@@ -79,7 +105,38 @@ godot --path match3d
 # Any timeline:
 godot --path match3d -- --timeline /path/to/timeline.json
 # Options: --fullscreen  --speed 2  --start 30  --cam wide  --no-replays
+#          --quality low|medium|high  --stats
 ```
+
+### Quality
+
+`--quality low|medium|high` (default: high on Forward+, medium on the
+Compatibility renderer):
+
+| | low | medium | high |
+|---|---|---|---|
+| anti-aliasing | FXAA | MSAA 2× | MSAA 4× |
+| sun shadows | 2 cascades, 2048 | 4 cascades, 4096 | 4 cascades, 4096, blended, softer |
+| night shadows | key only | key + fill | key + fill |
+| SSAO / SSIL (Forward+) | — | SSAO | SSAO + SSIL |
+| replay depth of field | — | — | Forward+ |
+| crowd detail | boxes to 70 m, cards beyond | full fans to 55 m, boxes to 120 m | full fans to 85 m, boxes to 150 m |
+| flags, banners | — | yes | yes |
+| town | 90 blocks | 150 | 210 |
+| mast spot lights (night) | Forward+ masts | Forward+ | Forward+; Compatibility masts |
+
+High is meant for 60 fps at 1440p on an M1-class GPU in Forward+; use
+medium on older integrated GPUs and low on the Compatibility renderer if
+it stutters. `--stats` prints frames per second, primitives and draw calls
+every 30 frames.
+
+What keeps it cheap: each player is one skinned mesh (one draw call, plus
+two for the number and name); the crowd, seats, flags and the town are
+MultiMeshes in blocks switched by visibility range; stand structure, rails,
+aisles and trusses are merged into a handful of meshes; thin members cast
+no shadows. The sample's broadcast picture at high is ~320 draw calls and
+~1.8 M primitives a frame including the shadow passes (~210 and ~0.37 M at
+low).
 
 ### On a Mac
 
@@ -131,13 +188,33 @@ A distributed Mac build needs a Developer ID signature and notarization
 
 `--shot <file.png|.jpg> --at <t> --cam <camera>` renders one frame and quits.
 `--at` takes screen seconds, `kickoff`, or `goal:N±s` (the N-th goal's
-instant plus or minus s seconds):
+instant plus or minus s seconds). `--variant day` turns the sample into an
+afternoon match in a closed three-tier bowl with a ring roof;
+`--view crowd|players|exterior` pins a close-up camera:
 
 ```sh
 xvfb-run -a -s "-screen 0 1600x900x24" godot --path match3d \
-  --rendering-driver opengl3 --resolution 1600x900 -- \
-  --shot screens/03_goal_broadcast.png --at goal:2+1.0 --cam broadcast
+  --rendering-driver vulkan --resolution 1600x900 -- \
+  --shot screens/03_goal_broadcast.jpg --at goal:2+1.0 --cam broadcast
 ```
+
+The renders in `screens/` (1600×900, Forward+, quality high; rendered on a
+headless Linux box with Mesa's software Vulkan) are:
+
+| file | `--at` | `--cam` | extra |
+|---|---|---|---|
+| 01_stadium_wide | kickoff | wide | |
+| 02_kickoff | kickoff | broadcast | |
+| 03_goal_broadcast | goal:2+1.0 | broadcast | |
+| 04_goal_replay | goal:1+0.3 | replay | |
+| 05_behind_goal | goal:2-2.0 | behind | |
+| 06_variant_day_bowl | kickoff | wide | `--variant day` |
+| 07_variant_day_broadcast | 20 | broadcast | `--variant day` |
+| 08_crowd_close | goal:1+2.0 | broadcast | `--view crowd` |
+| 09_players_close | kickoff | broadcast | `--view players` |
+| 10_exterior | kickoff | wide | `--view exterior` |
+| 11_day_exterior | kickoff | wide | `--variant day --view exterior` |
+| compat_* | | | the same on the Compatibility renderer (`--rendering-driver opengl3`) |
 
 ## Licence
 

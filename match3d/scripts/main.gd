@@ -72,6 +72,7 @@ func _ready() -> void:
 	follow = args.has("follow")
 	if follow:
 		paused = true
+	Look.configure(args, get_viewport())  # look: quality level (scripts/look.gd)
 	world = Node3D.new()
 	world.name = "World"
 	add_child(world)
@@ -146,6 +147,7 @@ func _load(timeline: Timeline, at := -1.0) -> void:
 	men_keeper.clear()
 	assistants.clear()
 	var header := tl.header
+	Look.override_header(header, args)  # look: --variant (reference renders)
 	var night := _flood(header) > 0.5
 	_lights(header)
 	stadium = StadiumBuilder.new()
@@ -229,81 +231,14 @@ func _sun_elevation(header: Dictionary) -> float:
 
 
 func _lights(header: Dictionary) -> void:
-	if env:
-		env.queue_free()
-	if sun:
-		sun.queue_free()
-	if fill_light:
-		fill_light.queue_free()
-	var elev := _sun_elevation(header)
-	var flood := _flood(header)
-	var weather := str(header.get("weather", "clear"))
-	var overcast := weather in ["rain", "heavyRain", "snow", "fog", "cloudy", "overcast", "storm"]
-	var e := Environment.new()
-	var sky := Sky.new()
-	var sm := ProceduralSkyMaterial.new()
-	var day := clampf((elev + 6.0) / 20.0, 0.0, 1.0)
-	sm.sky_top_color = Color(0.03, 0.05, 0.10).lerp(Color(0.30, 0.48, 0.78), day)
-	sm.sky_horizon_color = Color(0.10, 0.11, 0.15).lerp(Color(0.72, 0.78, 0.85), day)
-	if elev > -6.0 and elev < 8.0:
-		sm.sky_horizon_color = sm.sky_horizon_color.lerp(Color(0.95, 0.6, 0.38), 0.45)
-	sm.ground_bottom_color = Color(0.05, 0.05, 0.06).lerp(Color(0.25, 0.27, 0.25), day)
-	sm.ground_horizon_color = sm.sky_horizon_color
-	if overcast:
-		sm.sky_top_color = sm.sky_top_color.lerp(Color(0.5, 0.52, 0.55) * day, 0.7)
-		sm.sky_horizon_color = sm.sky_horizon_color.lerp(Color(0.6, 0.62, 0.64) * maxf(day, 0.15), 0.7)
-	sm.sun_angle_max = 30.0
-	sky.sky_material = sm
-	e.background_mode = Environment.BG_SKY
-	e.sky = sky
-	e.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	e.ambient_light_energy = lerpf(0.35, 0.5, day)
-	e.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
-	e.tonemap_mode = Environment.TONE_MAPPER_ACES
-	e.tonemap_exposure = 1.0
-	e.tonemap_white = 6.0
-	e.glow_enabled = true
-	e.glow_intensity = 0.35 if flood > 0.3 else 0.12
-	e.glow_bloom = 0.0
-	e.glow_hdr_threshold = 1.6
-	e.fog_enabled = true
-	e.fog_light_color = sm.sky_horizon_color
-	e.fog_density = 0.0009 if not overcast else 0.0022
-	e.fog_sky_affect = 0.0
-	env = WorldEnvironment.new()
-	env.environment = e
-	add_child(env)
-
-	sun = DirectionalLight3D.new()
-	sun.shadow_enabled = true
-	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-	sun.directional_shadow_max_distance = 260.0
-	sun.directional_shadow_blend_splits = true
-	sun.shadow_blur = 1.2
-	sun.shadow_bias = 0.04
-	sun.shadow_normal_bias = 1.2
-	if flood > 0.5:
-		# The floodlights: a key from high over the main stand's corner,
-		# a softer fill from the other side.
-		sun.rotation = Vector3(deg_to_rad(-58.0), deg_to_rad(205.0), 0)
-		sun.light_color = Color(1.0, 0.98, 0.94)
-		sun.light_energy = 1.25
-		fill_light = DirectionalLight3D.new()
-		fill_light.rotation = Vector3(deg_to_rad(-52.0), deg_to_rad(25.0), 0)
-		fill_light.light_energy = 0.7
-		fill_light.light_color = Color(0.94, 0.96, 1.0)
-		fill_light.shadow_enabled = false
-		fill_light.light_cull_mask = 1
-		add_child(fill_light)
-		sun.light_cull_mask = 1
-	else:
-		var el := clampf(elev, 8.0, 65.0)
-		sun.rotation = Vector3(deg_to_rad(-el), deg_to_rad(212.0), 0)
-		sun.light_color = Color(1.0, 0.93, 0.82).lerp(Color(1.0, 0.98, 0.95), clampf((elev - 10.0) / 30.0, 0.0, 1.0))
-		sun.light_energy = 0.9 if overcast else 1.25
-		if overcast:
-			sun.shadow_opacity = 0.45
-	add_child(sun)
+	# The look (sky, sun or floodlights, fog, post): scripts/look.gd.
+	for n in [env, sun, fill_light]:
+		if n:
+			n.queue_free()
+	var made := Look.lights(self, header)
+	env = made["env"]
+	sun = made["sun"]
+	fill_light = made.get("fill")
 
 
 # --- playback -----------------------------------------------------------------

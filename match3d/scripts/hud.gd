@@ -33,6 +33,7 @@ var caption_until := 0.0
 
 
 func _ready() -> void:
+	add_to_group("fnm_hud")
 	font = SystemFont.new()
 	font.font_names = PackedStringArray(["JetBrains Mono", "DejaVu Sans Mono", "Menlo", "SF Mono", "Consolas", "monospace"])
 	font.font_weight = 600
@@ -205,6 +206,11 @@ func caption(tag: String, text: String, now: float, hold := 4.0) -> void:
 	caption_until = now + hold
 	# Re-anchor after the size changes.
 	caption_panel.reset_size()
+
+
+## What the ground's video screen shows: "HOM 1 - 0 AWY" and the clock.
+func screen_text() -> String:
+	return "%s  %s  %s\n%s" % [bug_home.text, bug_score.text, bug_away.text, bug_clock.text]
 
 
 func clear_caption() -> void:
