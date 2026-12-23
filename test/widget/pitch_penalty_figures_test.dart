@@ -4,6 +4,8 @@ import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/match/pitch/moment_staging.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
+import 'package:fnm/features/match/pitch/actors_painter.dart';
+import 'package:fnm/features/match/pitch/figure_director.dart';
 import 'package:fnm/features/match/pitch/figure_painter.dart';
 import 'package:fnm/features/match/pitch/pitch_clock.dart';
 import 'package:fnm/features/match/pitch/pitch_match_view.dart';
@@ -13,13 +15,14 @@ import 'package:fnm/features/match/pitch/shootout_stage.dart';
 import '../helpers/pitch_view_fixture.dart';
 import '../helpers/pump_app.dart';
 
-/// The players' look follows the manager's setting into the penalty
-/// close-ups (owner 2026-12: "the penalty animation still shows shirts
-/// with Players set to Figures"): a penalty in the match and a shootout's
-/// kicks draw running figures (taker's run-up and strike, keeper set then
-/// diving) with the setting on Figures, and the shirts as before on
-/// Shirts. Read through the real setting (its store), not the view's
-/// override.
+/// The players' look follows the manager's setting into the penalties
+/// (owner 2026-12: "the penalty animation still shows shirts with Players
+/// set to Figures"): a penalty in the match is played on the pitch by the
+/// match's own painter, and a shootout's kicks, drawn on the pitch too,
+/// show running figures (the taker back to his mark, his run-up and
+/// strike, the keeper set then diving, the others waiting) with the
+/// setting on Figures, and the shirts on Shirts. Read through the real
+/// setting (its store), not the view's override.
 class _Store extends PitchPlayersStore {
   const _Store(this.players);
   final PitchPlayers players;
@@ -96,73 +99,32 @@ void main() {
               .painter!
           as ShootoutPainter;
 
-  const dives = {
-    FigureMotion.diveLow,
-    FigureMotion.diveHigh,
-    FigureMotion.catchLow,
-    FigureMotion.catchHigh,
-    FigureMotion.keeperSet,
-  };
-
   group('a penalty in the match', () {
-    // The figures belong to the immersive view alone: the classic view's
-    // close-up draws shirts even with figures chosen.
-    testWidgets('in the classic view, shirts with Players on figures', (
-      tester,
-    ) async {
-      final clock = PitchClock(
-        vsync: const TestVSync(),
-        pacer: m.script.pacer,
-      )..seek(at(pen.strike - ShootoutStaging.strikeAt + 2.4));
-      addTearDown(clock.dispose);
-      await pump(
+    for (final style in PitchViewStyle.values) {
+      testWidgets('is played on the pitch, ${style.name} view', (
         tester,
-        clock,
-        PitchPlayers.figures,
-        viewStyle: PitchViewStyle.classic,
-      );
-      await tester.pump();
-      final p = closeUp(tester);
-      expect(p.figures, isFalse);
-      expect(p.bystanders, isNull);
-      final taker = pen.kick.kick.takerId;
-      expect(p.lastDrawn.containsKey(taker), isTrue);
-      expect(p.lastDrawn.values, everyElement(isNull));
-      clock.seek(at(pen.strike + 0.25));
-      await tester.pump();
-      expect(p.lastDrawn.values, everyElement(isNull));
-    });
-
-    for (final setting in PitchPlayers.values) {
-      testWidgets('with Players on ${setting.name}', (tester) async {
+      ) async {
         final clock = PitchClock(
           vsync: const TestVSync(),
           pacer: m.script.pacer,
-        )..seek(at(pen.strike - ShootoutStaging.strikeAt + 2.4));
+        )..seek(at(pen.strike - 0.3));
         addTearDown(clock.dispose);
-        await pump(tester, clock, setting);
-        await tester.pump();
-        final p = closeUp(tester);
-        final figures = setting == PitchPlayers.figures;
-        expect(p.figures, figures);
-        expect(p.bystanders != null, figures);
-        final taker = pen.kick.kick.takerId;
-        final keeper = pen.cast.keeperFacing(home: pen.kick.home);
-        // The run-up.
-        expect(
-          p.lastDrawn[taker],
-          figures ? FigureMotion.runUp : isNull,
-        );
-        expect(p.lastDrawn[keeper], figures ? FigureMotion.keeperSet : isNull);
-        // The strike, the keeper on his way.
-        clock.seek(at(pen.strike + 0.25));
-        await tester.pump();
-        expect(p.lastDrawn[taker], figures ? FigureMotion.shot : isNull);
-        if (figures) {
-          expect(dives, contains(p.lastDrawn[keeper]));
-        } else {
-          expect(p.lastDrawn.containsKey(keeper), isTrue);
-          expect(p.lastDrawn.values, everyElement(isNull));
+        await pump(tester, clock, PitchPlayers.figures, viewStyle: style);
+        for (final t in [pen.strike - 0.3, pen.strike + 0.25, pen.to]) {
+          clock.seek(at(t));
+          await tester.pump();
+          expect(
+            find.byWidgetPredicate(
+              (w) => w is CustomPaint && w.painter is ShootoutPainter,
+            ),
+            findsNothing,
+          );
+          expect(
+            find.byWidgetPredicate(
+              (w) => w is CustomPaint && w.painter is ActorsPainter,
+            ),
+            findsOneWidget,
+          );
         }
       });
     }
@@ -250,10 +212,14 @@ void main() {
 
         var p = await show(0.8);
         expect(p.figures, figures);
-        // No bystanders: the sides wait in the centre circle, behind the
-        // camera.
-        expect(p.bystanders, isNull);
-        expect(p.lastDrawn[taker], figures ? FigureMotion.walk : isNull);
+        // Back to his mark from the ball he has placed; everybody else
+        // where he waits, the referee too.
+        expect(p.lastDrawn[taker], figures ? FigureMotion.backpedal : isNull);
+        expect(
+          p.lastDrawn.keys,
+          containsAll(ShootoutStaging.waitingSpots(stage.cast, kick).keys),
+        );
+        expect(p.lastDrawn.containsKey(FigureOfficial.referee), isTrue);
         p = await show(2.4);
         expect(p.lastDrawn[taker], figures ? FigureMotion.runUp : isNull);
         expect(p.lastDrawn[keeper], figures ? FigureMotion.keeperSet : isNull);

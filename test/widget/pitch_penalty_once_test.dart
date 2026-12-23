@@ -37,9 +37,9 @@ import '../helpers/pitch_view_fixture.dart' show pitchNation;
 import '../helpers/seeded_save.dart' show enL;
 
 /// A penalty in the match on the 2D TV (owner 2026-11: "penalty animation
-/// plays twice, the goal pops up after the 2D one only"): the close-up
-/// shows the kick once, its goal flashes during it, and the pitch never
-/// strikes it again. Harness as in `pitch_feedback_test.dart`.
+/// plays twice, the goal pops up after the 2D one only"): the pitch strikes
+/// the kick once, its goal flashes once as the ball goes in, and never
+/// again. Harness as in `pitch_feedback_test.dart`.
 
 /// Bakes every look as a copy of one small image, at once: the bake is not
 /// what is under test, and a real one needs real time.
@@ -295,8 +295,8 @@ void main() {
         .setMockMethodCallHandler(SystemChannels.platform, null);
   });
 
-  testWidgets('2D TV: a penalty goal plays once, in the close-up, and the '
-      'goal flashes and taps during it', (tester) async {
+  testWidgets('2D TV: a penalty goal plays once, on the pitch, and the '
+      'goal flashes and taps as it goes in', (tester) async {
     final preview = _preview();
     final salt = _salt(preview, (r) {
       for (final m in r.moments) {
@@ -323,49 +323,44 @@ void main() {
       prefs: {kMatchViewModePrefsKey: 'pitch'},
     );
     await _until(tester, () => _ready(tester) && _clock(tester).playing);
-    final view = tester.state<PitchMatchViewState>(find.byType(PitchMatchView));
-    final penalty = view.debugPenalty!;
-    final pen = penalty.penalties.first;
-    // The kick the close-up shows is the one the pitch strikes.
-    final shot = _pb(tester).script.windows
-        .expand((w) => w.cues)
-        .firstWhere(
-          (c) =>
-              c.kind == PitchCueKind.shot &&
-              c.playerId == pen.kick.kick.takerId &&
-              (c.t - pen.strike).abs() < 2,
-        );
-    expect(pen.strike, closeTo(shot.t, 1e-6));
-    await _seek(tester, _secs(pen.from - 2));
-    var closeUps = 0;
-    var wasUp = false;
-    var shoutInCloseUp = false;
-    var shoutOnPitch = false;
-    var tapsInCloseUp = 0;
+    final script = _pb(tester).script;
+    // The kick: the penalty's one shot cue.
+    final window = script.windows.firstWhere(
+      (w) => w.moments.any(
+        (m) => m is ShotMoment && m.origin == ShotOrigin.penalty,
+      ),
+    );
+    final pen =
+        window.moments.firstWhere(
+              (m) => m is ShotMoment && m.origin == ShotOrigin.penalty,
+            )
+            as ShotMoment;
+    final kicks = [
+      for (final c in window.cues)
+        if (c.kind == PitchCueKind.shot && c.playerId == pen.shooterId) c,
+    ];
+    expect(kicks, hasLength(1), reason: 'the pitch strikes it once');
+    final strike = kicks.single.t;
+    await _seek(tester, _secs(strike - 3));
+    var shouts = 0;
+    double? shoutAt;
     var wasShout = false;
     var t = 0.0;
-    for (var i = 0; i < 1200 && t < pen.to + 4; i++) {
+    for (var i = 0; i < 1200 && t < strike + 6; i++) {
       await tester.pump(const Duration(milliseconds: 16));
       t = _clock(tester).value.inMicroseconds / 1e6;
-      final up = penalty.active.value;
-      if (up && !wasUp) closeUps++;
-      wasUp = up;
       final shout = _shout(tester);
       if (shout && !wasShout) {
-        if (up) {
-          shoutInCloseUp = true;
-          tapsInCloseUp = _count(_medium) + _count(_heavy);
-        } else {
-          shoutOnPitch = true;
-        }
+        shouts++;
+        shoutAt ??= t;
       }
       wasShout = shout;
     }
-    expect(t, greaterThan(pen.to + 1), reason: 'played past the kick');
-    expect(closeUps, 1, reason: 'the close-up shows once');
-    expect(shoutInCloseUp, isTrue, reason: 'the goal flashes in the close-up');
-    expect(shoutOnPitch, isFalse, reason: 'no second goal on the pitch');
-    expect(tapsInCloseUp, greaterThanOrEqualTo(2), reason: 'kick-off + goal');
+    expect(t, greaterThan(strike + 4), reason: 'played past the kick');
+    expect(shouts, 1, reason: 'the goal flashes once');
+    expect(shoutAt, greaterThan(strike), reason: 'after the kick, not before');
+    expect(shoutAt, lessThan(strike + 2), reason: 'as the ball goes in');
+    expect(_count(_medium) + _count(_heavy), greaterThanOrEqualTo(2));
     expect(_count('SystemSound.play SystemSoundType.alert'), 1);
   });
 }

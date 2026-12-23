@@ -169,7 +169,7 @@ class FigureLayer {
   /// near touchline and 5.5 in the middle; a tablet's 1194 about 18 and
   /// 15. The zoom levels (`PitchZoom`) enlarge them with the picture, the
   /// same at every level; the number pills and the names keep their own
-  /// size on the screen. The shoot-out's close-up draws its men the same.
+  /// size on the screen. The shoot-out draws its men the same.
   static const double trueScale = 1.3;
 
   /// A man's height as drawn (metres, against the goals): [manHeight]

@@ -10,9 +10,10 @@ import 'package:fnm/features/match/pitch/shootout_stage.dart';
 import '../helpers/pitch_view_fixture.dart';
 import '../helpers/pump_app.dart';
 
-/// A penalty given in the match plays in the shootout's close-up (taker
-/// against keeper, the outcome the match decided), then the pitch comes
-/// back. Drawn by the real view over the real baked ground.
+/// A penalty given in the match plays on the pitch itself, as the rest of
+/// the match does: the men out of the area on its edge, the taker's run-up,
+/// the keeper on his line until the kick, the outcome the match decided.
+/// Drawn by the real view over the real baked ground.
 void main() {
   late PitchMatchFixture m;
   late InMatchPenalty pen;
@@ -95,31 +96,24 @@ void main() {
       .evaluate()
       .isNotEmpty;
 
-  testWidgets('the close-up takes over for the kick, then the pitch is back', (
-    tester,
-  ) async {
+  testWidgets('the pitch plays the kick: no close-up before, during or '
+      'after it', (tester) async {
     final clock = PitchClock(vsync: const TestVSync(), pacer: m.script.pacer)
-      ..seek(at(pen.from - 0.5));
+      ..seek(at(pen.strike - 3));
     addTearDown(clock.dispose);
-    final state = await pump(tester, clock);
-    await tester.pump();
-    expect((closeUp(tester), pitch(tester)), (false, true));
-    clock.seek(at(pen.strike));
-    await tester.pump();
-    expect((closeUp(tester), pitch(tester)), (true, false));
-    final p = state.debugPenalty!;
-    expect(p.kick!.kick.takerId, pen.kick.kick.takerId);
-    expect(p.seconds, closeTo(ShootoutStaging.strikeAt, 1e-6));
-    clock.seek(at(pen.to + 0.1));
-    await tester.pump();
-    expect((closeUp(tester), pitch(tester)), (false, true));
+    await pump(tester, clock);
+    for (final t in [pen.strike - 3, pen.strike, pen.strike + 1]) {
+      clock.seek(at(t));
+      await tester.pump();
+      expect((closeUp(tester), pitch(tester)), (false, true));
+    }
   });
 
   for (final players in PitchPlayers.values) {
     for (final (name, seconds) in [
-      ('run_up', 2.4),
-      ('strike', 2.85),
-      ('result', 3.5),
+      ('run_up', -0.5),
+      ('strike', 0.15),
+      ('result', 0.85),
     ]) {
       // The shirts keep the goldens they always had; the figures (the
       // players' look set to figures) have their own.
@@ -128,12 +122,12 @@ void main() {
         final clock = PitchClock(
           vsync: const TestVSync(),
           pacer: m.script.pacer,
-        )..seek(at(pen.strike - ShootoutStaging.strikeAt + seconds));
+        )..seek(at(pen.strike + seconds));
         addTearDown(clock.dispose);
         await pump(tester, clock, players: players);
         await tester.pump();
         await tester.pump(const Duration(seconds: 2));
-        expect(closeUp(tester), isTrue);
+        expect(closeUp(tester), isFalse);
         await expectLater(
           find.byKey(const ValueKey('penalty')),
           matchesGoldenFile('goldens/pitch_penalty_$file.png'),

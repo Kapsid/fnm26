@@ -12,7 +12,6 @@ import 'dart:math' as math;
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
 import 'package:fnm/domain/services/match/pitch/match_officials.dart';
-import 'package:fnm/domain/services/match/pitch/moment_staging.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_pacer.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/domain/services/match/pitch/story_layer.dart';
@@ -155,8 +154,7 @@ class PitchPlayback {
 
   /// How long play runs on after the ball goes in before the goal's hold:
   /// the net's whole ripple. Never past the cut to the kick-off (the hold
-  /// comes just before it), a penalty's close-up, nor out of the goal's
-  /// own minute.
+  /// comes just before it), nor out of the goal's own minute.
   static const double goalRunOn = NetRipples.duration;
 
   static Map<int, double> _goalHolds(
@@ -165,7 +163,6 @@ class PitchPlayback {
     Map<int, double> ballIn,
   ) {
     final cuts = [...s.cuts, ...s.resets]..sort();
-    final penalties = InMatchPenalty.of(s);
     final out = <int, double>{};
     final events = s.result.events;
     for (var i = 0; i < events.length; i++) {
@@ -185,13 +182,6 @@ class PitchPlayback {
         if (c > base + 1e-6) {
           hold = math.min(hold, c - 0.02);
           break;
-        }
-      }
-      // A penalty is watched in its close-up, net and all: held before
-      // the close-up hands back to the pitch.
-      for (final pen in penalties) {
-        if (base >= pen.strike - 1e-6 && base <= pen.to) {
-          hold = math.min(hold, pen.to - 0.05);
         }
       }
       final end = _secs(s.pacer.screenAt(e.minute, e.stoppage, within: 1));

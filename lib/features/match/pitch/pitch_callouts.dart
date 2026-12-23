@@ -167,8 +167,8 @@ class PitchCalloutPainter extends CustomPainter {
   final ZoomCamera camera;
   final PitchCalloutLabels labels;
 
-  /// Whether the picture is elsewhere (a penalty's or the shootout's
-  /// close-up): no callout then.
+  /// Whether the picture is elsewhere (a shootout is on the pitch): no
+  /// callout then.
   final bool Function() hidden;
 
   /// The label the last frame drew, or null (for tests).

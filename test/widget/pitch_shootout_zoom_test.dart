@@ -13,8 +13,9 @@ import '../helpers/pitch_view_fixture.dart';
 import '../helpers/pump_app.dart';
 
 /// The owner, 2026-12: "when there is a shootout and I am on 3x, Immersive
-/// figures, it's zoomed more; 2x is fine". The shootout's close-up frames
-/// its own picture: the same at every zoom level.
+/// figures, it's zoomed more; 2x is fine". The shootout, drawn on the
+/// pitch, has its own camera framing: in on its goal, the same at every
+/// zoom level.
 void main() {
   late PitchMatchFixture m;
   setUpAll(() => m = pitchMatch(seed: 3));
@@ -37,8 +38,8 @@ void main() {
   }
 
   for (final zoom in PitchZoom.values) {
-    testWidgets('a shootout at ${zoom.name}: the close-up at its own '
-        'framing, whatever the camera was at the final whistle', (
+    testWidgets('a shootout at ${zoom.name}: the camera at its own '
+        'framing, whatever it was at the final whistle', (
       tester,
     ) async {
       tester.view.devicePixelRatio = 3;
@@ -106,28 +107,36 @@ void main() {
       addTearDown(stage.dispose);
       stage.start(0);
       shootout.value = stage;
-      // Not a frame late: the close-up's first frame is at its framing.
+      // Not a frame late: the shootout's first frame is at its framing.
+      const framing = PitchMatchView.shootoutZoom;
       await tester.pump();
-      expect(state.debugCameraScale, 1.0, reason: 'camera at ${zoom.name}');
+      expect(state.debugCameraScale, framing, reason: 'camera at ${zoom.name}');
+      final focus = state.debugCamera.focus;
       for (var i = 0; i < 30; i++) {
         await tester.pump(const Duration(milliseconds: 50));
         expect(
           state.debugCameraScale,
-          1.0,
+          framing,
           reason: 'camera at ${zoom.name}',
         );
       }
-      // The level changed mid-shootout: still the close-up's own frame.
+      // The level changed mid-shootout: still the shootout's own frame.
       level.value = zoom.next;
       for (var i = 0; i < 20; i++) {
         await tester.pump(const Duration(milliseconds: 50));
-        expect(state.debugCameraScale, 1.0, reason: 'to ${zoom.next.name}');
+        expect(
+          state.debugCameraScale,
+          framing,
+          reason: 'to ${zoom.next.name}',
+        );
       }
-      final paint = find.byWidgetPredicate(
-        (w) => w is CustomPaint && w.painter is ShootoutPainter,
+      expect(state.debugCamera.focus, focus, reason: 'held on its goal');
+      expect(
+        find.byWidgetPredicate(
+          (w) => w is CustomPaint && w.painter is ShootoutPainter,
+        ),
+        findsOneWidget,
       );
-      // On the screen: the close-up fills the view, no camera between.
-      expect(tester.getRect(paint), Offset.zero & const Size(390, 280));
       stage.stop();
     });
   }
