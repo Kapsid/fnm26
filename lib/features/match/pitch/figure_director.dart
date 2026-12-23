@@ -1315,6 +1315,9 @@ class FigureDirector {
   /// A substitution: the two men's high five at the touchline; the man
   /// going off applauds the fans as he walks.
   void _readSubs() {
+    // A double or treble change: each man coming on with his own man going
+    // off, never all with the same one.
+    final paired = <int>{};
     for (final e in script.arrivals.entries) {
       final at = e.value;
       final team = _teamOf(e.key);
@@ -1322,13 +1325,14 @@ class FigureDirector {
       var best = 4.0;
       for (final d in script.departures.entries) {
         final gap = (d.value - at).abs();
-        if (_teamOf(d.key) == team && gap < best) {
+        if (_teamOf(d.key) == team && gap < best && !paired.contains(d.key)) {
           best = gap;
           off = d.key;
         }
       }
       _add(e.key, _Act(at - 0.1, at + 0.7, FigureMotion.highFive, prio: 3));
       if (off != null) {
+        paired.add(off);
         _add(
           off,
           _Act(at - 0.2, at + 0.6, FigureMotion.highFive, side: -1, prio: 3),

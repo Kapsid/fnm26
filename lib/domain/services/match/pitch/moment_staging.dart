@@ -154,7 +154,10 @@ class MomentStaging implements MomentStager {
       SetPieceMoment() => _FreeKickPlan(context, m, folded),
       FoulMoment() => _FoulPlan(context, m),
       OffsideMoment() => _OffsidePlan(context, m),
-      SubMoment() => _SubPlan(context, m),
+      SubMoment() => _SubPlan(context, [
+        for (final x in w.moments)
+          if (x is SubMoment) x,
+      ]),
     };
   }
 }

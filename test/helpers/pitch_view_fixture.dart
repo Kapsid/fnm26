@@ -49,9 +49,12 @@ typedef PitchMatchFixture = ({
 });
 
 /// A real engine match between [homeCode] and [awayCode], staged for the
-/// Pitch view at [speed], with a surname for everybody.
+/// Pitch view at [speed], with a surname for everybody. The home side
+/// makes [subs] changes at 62 minutes (a double or treble change past
+/// one).
 PitchMatchFixture pitchMatch({
   int seed = 3,
+  int subs = 1,
   String homeCode = 'CZE',
   String awayCode = 'POR',
   PitchSpeed speed = PitchSpeed.mid,
@@ -83,19 +86,26 @@ PitchMatchFixture pitchMatch({
 
   final h = team(home, Formation.f433, 78);
   final a = team(away, Formation.f4231, 76);
-  final sub = player(id: home.id * 100 + 50, nationId: home.id);
-  names[sub.id] = 'BARTOS';
+  final bench = [
+    for (var k = 0; k < subs; k++)
+      player(id: home.id * 100 + 50 + k, nationId: home.id),
+  ];
+  const benchNames = ['BARTOS', 'CERNY', 'ZEMAN'];
+  for (var k = 0; k < bench.length; k++) {
+    names[bench[k].id] = benchNames[k % benchNames.length];
+  }
   final result = const MatchEngine().play(
     home: h,
     away: a,
     rng: SeededRng.forFixture(0xC0DE, seed),
     subs: [
-      Substitution(
-        teamNationId: home.id,
-        minute: 62,
-        offId: home.id * 100 + 9,
-        on: sub,
-      ),
+      for (var k = 0; k < bench.length; k++)
+        Substitution(
+          teamNationId: home.id,
+          minute: 62,
+          offId: home.id * 100 + 9 - k,
+          on: bench[k],
+        ),
     ],
   );
   final script = StoryLayer.build(
@@ -103,7 +113,7 @@ PitchMatchFixture pitchMatch({
     lineups: matchLineupsOf(
       home: h,
       away: a,
-      homeBench: [sub.id],
+      homeBench: [for (final p in bench) p.id],
       awayBench: const [],
       result: result,
     ),

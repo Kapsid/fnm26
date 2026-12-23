@@ -5,26 +5,30 @@
 part of '../moment_staging.dart';
 
 /// A substitution: play stopped, the man going off on his way to the line.
+/// A double or treble change is one stoppage: every man going off at once.
 class _SubPlan extends _Plan {
-  _SubPlan(StagingContext c, this.m) : super(c, m.teamNationId);
+  _SubPlan(StagingContext c, this.subs) : super(c, subs.first.teamNationId);
 
-  final SubMoment m;
+  final List<SubMoment> subs;
+  late final Set<int> _off = {
+    for (final m in subs) ?m.offId,
+  };
   bool handed = false;
 
   @override
   BallAction? ball(double t, ScriptState now) {
-    final off = m.offId;
-    if (handed || off == null || now.carrierId != off) return null;
-    // The man going off gives the ball up first.
+    final carrier = now.carrierId;
+    if (handed || carrier == null || !_off.contains(carrier)) return null;
+    // The man going off gives the ball up first, to a mate staying on.
     handed = true;
-    final mates = available(now, side, except: {off});
+    final mates = available(now, now.teams[carrier] ?? side, except: _off);
     final to = nearest(now, mates, now.ball);
     return to == null ? null : fetch(to, t, now);
   }
 
   @override
   PlayerDrive? steer(int id, double t, ScriptState now) {
-    if (id != m.offId) return null;
+    if (!_off.contains(id)) return null;
     final p = now.players[id];
     if (p == null) return null;
     final edges = [
