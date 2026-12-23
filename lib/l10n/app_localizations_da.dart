@@ -23922,6 +23922,46 @@ class AppLocalizationsDa extends AppLocalizations {
   String get studioCardsResetFace => 'Nulstil';
 
   @override
+  String get studioCardsSignature => 'Underskrift';
+
+  @override
+  String get studioCardsSignatureNone => 'Ingen';
+
+  @override
+  String get studioCardsSignatureLeft => 'Venstre';
+
+  @override
+  String get studioCardsSignatureCentre => 'Midte';
+
+  @override
+  String get studioCardsSignatureRight => 'Højre';
+
+  @override
+  String get studioCardsTeamCard => 'Holdkort';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Din nation ved en slutrunde på et kort på tværs: værternes stadion, de elleve og vejen indtil nu.';
+
+  @override
+  String get studioCardsTeamOpen => 'Lav holdkort';
+
+  @override
+  String get studioCardsTeamChampionship => 'Slutrunde';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Startellever';
+
+  @override
+  String get studioCardsTeamStillIn => 'Stadig med';
+
+  @override
+  String get studioCardsTeamOut => 'Slået ud';
+
+  @override
+  String get studioCardsTeamCoach => 'Træner';
+
+  @override
   String get studioCardsFlip => 'Vend';
 
   @override

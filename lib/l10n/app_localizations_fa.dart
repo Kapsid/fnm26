@@ -23893,6 +23893,46 @@ class AppLocalizationsFa extends AppLocalizations {
   String get studioCardsResetFace => 'بازنشانی';
 
   @override
+  String get studioCardsSignature => 'امضا';
+
+  @override
+  String get studioCardsSignatureNone => 'هیچ';
+
+  @override
+  String get studioCardsSignatureLeft => 'چپ';
+
+  @override
+  String get studioCardsSignatureCentre => 'وسط';
+
+  @override
+  String get studioCardsSignatureRight => 'راست';
+
+  @override
+  String get studioCardsTeamCard => 'کارت تیم';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'تیم ملی تو در یک مسابقات، روی کارت افقی: ورزشگاه میزبان، یازده نفر اصلی و مسیر تا اینجا.';
+
+  @override
+  String get studioCardsTeamOpen => 'ساخت کارت تیم';
+
+  @override
+  String get studioCardsTeamChampionship => 'مسابقات';
+
+  @override
+  String get studioCardsTeamStartingXi => 'ترکیب اصلی';
+
+  @override
+  String get studioCardsTeamStillIn => 'هنوز در رقابت';
+
+  @override
+  String get studioCardsTeamOut => 'حذف شد';
+
+  @override
+  String get studioCardsTeamCoach => 'سرمربی';
+
+  @override
   String get studioCardsFlip => 'برگردان';
 
   @override

@@ -27,6 +27,7 @@ import 'package:fnm/features/studio/legend_card_editor.dart';
 import 'package:fnm/features/studio/studio_cards.dart';
 import 'package:fnm/features/studio/studio_kits.dart';
 import 'package:fnm/features/studio/studio_screen.dart';
+import 'package:fnm/features/studio/team_card_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -198,6 +199,8 @@ void main() {
   };
 
   List<Override> overrides() => [
+    // No championship in these saves: no team card.
+    teamCardEditionsProvider.overrideWith((ref) async => const []),
     studioCardPoolProvider.overrideWith(
       (ref) async => CardPool(
         careerId: 3,

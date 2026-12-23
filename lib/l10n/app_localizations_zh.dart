@@ -23083,6 +23083,45 @@ class AppLocalizationsZh extends AppLocalizations {
   String get studioCardsResetFace => '重置';
 
   @override
+  String get studioCardsSignature => '签名';
+
+  @override
+  String get studioCardsSignatureNone => '无';
+
+  @override
+  String get studioCardsSignatureLeft => '左';
+
+  @override
+  String get studioCardsSignatureCentre => '中';
+
+  @override
+  String get studioCardsSignatureRight => '右';
+
+  @override
+  String get studioCardsTeamCard => '球队卡';
+
+  @override
+  String get studioCardsTeamBlurb => '你的国家队出战大赛，印在横版卡片上：东道主球场、首发十一人和一路走来的战绩。';
+
+  @override
+  String get studioCardsTeamOpen => '制作球队卡';
+
+  @override
+  String get studioCardsTeamChampionship => '大赛';
+
+  @override
+  String get studioCardsTeamStartingXi => '首发阵容';
+
+  @override
+  String get studioCardsTeamStillIn => '仍在角逐';
+
+  @override
+  String get studioCardsTeamOut => '被淘汰';
+
+  @override
+  String get studioCardsTeamCoach => '主教练';
+
+  @override
   String get studioCardsFlip => '翻转';
 
   @override

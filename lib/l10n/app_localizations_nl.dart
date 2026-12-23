@@ -24030,6 +24030,46 @@ class AppLocalizationsNl extends AppLocalizations {
   String get studioCardsResetFace => 'Herstellen';
 
   @override
+  String get studioCardsSignature => 'Handtekening';
+
+  @override
+  String get studioCardsSignatureNone => 'Geen';
+
+  @override
+  String get studioCardsSignatureLeft => 'Links';
+
+  @override
+  String get studioCardsSignatureCentre => 'Midden';
+
+  @override
+  String get studioCardsSignatureRight => 'Rechts';
+
+  @override
+  String get studioCardsTeamCard => 'Teamkaart';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Je land op een toernooi, op een liggende kaart: het stadion van de gastheer, de elf en de weg tot nu toe.';
+
+  @override
+  String get studioCardsTeamOpen => 'Teamkaart maken';
+
+  @override
+  String get studioCardsTeamChampionship => 'Toernooi';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Basiself';
+
+  @override
+  String get studioCardsTeamStillIn => 'Nog in de race';
+
+  @override
+  String get studioCardsTeamOut => 'Uitgeschakeld';
+
+  @override
+  String get studioCardsTeamCoach => 'Bondscoach';
+
+  @override
   String get studioCardsFlip => 'Omdraaien';
 
   @override

@@ -36537,6 +36537,84 @@ abstract class AppLocalizations {
   /// **'Reset'**
   String get studioCardsResetFace;
 
+  /// Legend card editor heading: where the player's signature (his name in handwriting, generated) sits on the card's portrait.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature'**
+  String get studioCardsSignature;
+
+  /// Legend card signature option: no signature on the card.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get studioCardsSignatureNone;
+
+  /// Legend card signature option: the signature at the left (start) of the portrait's foot.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get studioCardsSignatureLeft;
+
+  /// Legend card signature option: the signature in the middle of the portrait's foot.
+  ///
+  /// In en, this message translates to:
+  /// **'Centre'**
+  String get studioCardsSignatureCentre;
+
+  /// Legend card signature option: the signature at the right (end) of the portrait's foot.
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get studioCardsSignatureRight;
+
+  /// Studio Cards heading and screen title: the team card, a landscape card of the manager's national team at a championship (a finals tournament).
+  ///
+  /// In en, this message translates to:
+  /// **'Team card'**
+  String get studioCardsTeamCard;
+
+  /// Studio Cards: what the team card is. The hosts' ground is a drawn stadium of the host country; the eleven is the starting line-up; the run is the results so far.
+  ///
+  /// In en, this message translates to:
+  /// **'Your nation at a championship, on a landscape card: the hosts\' ground, the eleven and the run so far.'**
+  String get studioCardsTeamBlurb;
+
+  /// Studio Cards button: opens the team card editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Make team card'**
+  String get studioCardsTeamOpen;
+
+  /// Team card editor heading: which championship (finals tournament edition) the card shows.
+  ///
+  /// In en, this message translates to:
+  /// **'Championship'**
+  String get studioCardsTeamChampionship;
+
+  /// Team card label over the starting eleven players.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting XI'**
+  String get studioCardsTeamStartingXi;
+
+  /// Team card: the nation is still in the tournament.
+  ///
+  /// In en, this message translates to:
+  /// **'Still in'**
+  String get studioCardsTeamStillIn;
+
+  /// Team card: the nation was knocked out of the tournament.
+  ///
+  /// In en, this message translates to:
+  /// **'Knocked out'**
+  String get studioCardsTeamOut;
+
+  /// Team card label before the manager's name: the national team's coach.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach'**
+  String get studioCardsTeamCoach;
+
   /// Button under a legend card: turn the card over to see its other side. One short word; shown in capitals.
   ///
   /// In en, this message translates to:

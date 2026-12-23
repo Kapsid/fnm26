@@ -22,6 +22,7 @@ import 'package:fnm/features/studio/studio_broadcast.dart';
 import 'package:fnm/features/studio/studio_cards.dart';
 import 'package:fnm/features/studio/studio_manager.dart';
 import 'package:fnm/features/studio/studio_screen.dart';
+import 'package:fnm/features/studio/team_card_providers.dart';
 import 'package:fnm/features/studio/studio_theme.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
@@ -321,6 +322,8 @@ void main() {
             supporterOwnedPacksProvider.overrideWithValue(packs),
             studioOwnNationProvider.overrideWith((ref) async => home.id),
             studioThemeNationsProvider.overrideWith((ref) async => nations),
+            // No championship in these saves: no team card.
+            teamCardEditionsProvider.overrideWith((ref) async => const []),
             studioCardPoolProvider.overrideWith(
               (ref) async => CardPool(
                 careerId: careerId,

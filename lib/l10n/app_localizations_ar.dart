@@ -24243,6 +24243,46 @@ class AppLocalizationsAr extends AppLocalizations {
   String get studioCardsResetFace => 'إعادة';
 
   @override
+  String get studioCardsSignature => 'التوقيع';
+
+  @override
+  String get studioCardsSignatureNone => 'بلا';
+
+  @override
+  String get studioCardsSignatureLeft => 'يسار';
+
+  @override
+  String get studioCardsSignatureCentre => 'وسط';
+
+  @override
+  String get studioCardsSignatureRight => 'يمين';
+
+  @override
+  String get studioCardsTeamCard => 'بطاقة المنتخب';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'منتخبك في بطولة، على بطاقة أفقية: ملعب البلد المضيف والتشكيلة الأساسية والمشوار حتى الآن.';
+
+  @override
+  String get studioCardsTeamOpen => 'إنشاء بطاقة المنتخب';
+
+  @override
+  String get studioCardsTeamChampionship => 'البطولة';
+
+  @override
+  String get studioCardsTeamStartingXi => 'التشكيلة الأساسية';
+
+  @override
+  String get studioCardsTeamStillIn => 'ما زال في المنافسة';
+
+  @override
+  String get studioCardsTeamOut => 'خرج من البطولة';
+
+  @override
+  String get studioCardsTeamCoach => 'المدرب';
+
+  @override
   String get studioCardsFlip => 'اقلب';
 
   @override

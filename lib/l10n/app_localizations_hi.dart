@@ -23819,6 +23819,46 @@ class AppLocalizationsHi extends AppLocalizations {
   String get studioCardsResetFace => 'रीसेट';
 
   @override
+  String get studioCardsSignature => 'हस्ताक्षर';
+
+  @override
+  String get studioCardsSignatureNone => 'कोई नहीं';
+
+  @override
+  String get studioCardsSignatureLeft => 'बाएँ';
+
+  @override
+  String get studioCardsSignatureCentre => 'बीच में';
+
+  @override
+  String get studioCardsSignatureRight => 'दाएँ';
+
+  @override
+  String get studioCardsTeamCard => 'टीम कार्ड';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'किसी चैंपियनशिप में आपका देश, एक आड़े कार्ड पर: मेज़बानों का स्टेडियम, शुरुआती एकादश और अब तक का सफ़र।';
+
+  @override
+  String get studioCardsTeamOpen => 'टीम कार्ड बनाएँ';
+
+  @override
+  String get studioCardsTeamChampionship => 'चैंपियनशिप';
+
+  @override
+  String get studioCardsTeamStartingXi => 'शुरुआती एकादश';
+
+  @override
+  String get studioCardsTeamStillIn => 'अब भी दौड़ में';
+
+  @override
+  String get studioCardsTeamOut => 'बाहर';
+
+  @override
+  String get studioCardsTeamCoach => 'कोच';
+
+  @override
   String get studioCardsFlip => 'पलटें';
 
   @override

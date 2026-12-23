@@ -40,6 +40,7 @@ class LegendCardEditorScreen extends ConsumerStatefulWidget {
     this.initialRibbon,
     this.initialFace = 0,
     this.initialLayout = CardLayout.collector,
+    this.initialSignature = CardSignature.none,
     this.onOpenSupport,
     super.key,
   });
@@ -50,6 +51,7 @@ class LegendCardEditorScreen extends ConsumerStatefulWidget {
   final CardRibbon? initialRibbon;
   final int initialFace;
   final CardLayout initialLayout;
+  final CardSignature initialSignature;
 
   /// Opens the Support tab. By default the editor closes and the Studio
   /// opens on it.
@@ -72,6 +74,7 @@ class LegendCardEditorScreen extends ConsumerStatefulWidget {
     CardRibbon? ribbon,
     int face = 0,
     CardLayout layout = CardLayout.collector,
+    CardSignature signature = CardSignature.none,
     VoidCallback? onOpenSupport,
   }) => Navigator.of(context, rootNavigator: true).push(
     MaterialPageRoute<void>(
@@ -82,6 +85,7 @@ class LegendCardEditorScreen extends ConsumerStatefulWidget {
         initialRibbon: ribbon,
         initialFace: face,
         initialLayout: layout,
+        initialSignature: signature,
         onOpenSupport: onOpenSupport,
       ),
     ),
@@ -98,6 +102,7 @@ class _LegendCardEditorScreenState
   late CardRibbon? _ribbon = widget.initialRibbon;
   late int _face = widget.initialFace;
   late CardLayout _layout = widget.initialLayout;
+  late CardSignature _signature = widget.initialSignature;
   bool _full = false;
 
   void _openSupport() {
@@ -203,6 +208,7 @@ class _LegendCardEditorScreenState
       ribbon: ribbon,
       face: _face,
       layout: _layout,
+      signature: _signature,
       name: data.name,
     );
     final at = album.indexWhere(saved.sameAs);
@@ -215,6 +221,7 @@ class _LegendCardEditorScreenState
       kit: cardKit(data, worn),
       face: _face,
       layout: _layout,
+      signature: _signature,
     );
     final back = LegendCardBack(
       data: data,
@@ -292,6 +299,11 @@ class _LegendCardEditorScreenState
                     enabled: perks.legendCards,
                     onLocked: _openSupport,
                     onPick: (seed) => setState(() => _face = seed),
+                  ),
+                  _heading(l.studioCardsSignature),
+                  CardSignatureRow(
+                    selected: _signature,
+                    onPick: (g) => gated(() => setState(() => _signature = g)),
                   ),
                   _heading(
                     l.studioCardsAlbum,
@@ -528,6 +540,7 @@ Future<void> shareSavedCard(
       kit: cardKit(data, worn),
       face: card.face,
       layout: card.layout,
+      signature: card.signature,
     ),
     back: LegendCardBack(
       data: data,
@@ -581,6 +594,7 @@ Future<void> shareLegendAlbum(BuildContext context, {Rect? origin}) async {
         kit: cardKit(data, worn),
         face: c.face,
         layout: c.layout,
+        signature: c.signature,
       ),
     );
     if (data.career case final k? when !careers.contains(k.nationName)) {

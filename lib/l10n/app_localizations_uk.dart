@@ -24261,6 +24261,46 @@ class AppLocalizationsUk extends AppLocalizations {
   String get studioCardsResetFace => 'Скинути';
 
   @override
+  String get studioCardsSignature => 'Підпис';
+
+  @override
+  String get studioCardsSignatureNone => 'Немає';
+
+  @override
+  String get studioCardsSignatureLeft => 'Ліворуч';
+
+  @override
+  String get studioCardsSignatureCentre => 'По центру';
+
+  @override
+  String get studioCardsSignatureRight => 'Праворуч';
+
+  @override
+  String get studioCardsTeamCard => 'Командна картка';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Твоя збірна на чемпіонаті, на горизонтальній картці: стадіон господарів, стартовий склад і шлях дотепер.';
+
+  @override
+  String get studioCardsTeamOpen => 'Створити командну картку';
+
+  @override
+  String get studioCardsTeamChampionship => 'Чемпіонат';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Стартовий склад';
+
+  @override
+  String get studioCardsTeamStillIn => 'Ще в боротьбі';
+
+  @override
+  String get studioCardsTeamOut => 'Вибули';
+
+  @override
+  String get studioCardsTeamCoach => 'Головний тренер';
+
+  @override
   String get studioCardsFlip => 'Перевернути';
 
   @override

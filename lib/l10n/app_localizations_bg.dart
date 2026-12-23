@@ -23996,6 +23996,46 @@ class AppLocalizationsBg extends AppLocalizations {
   String get studioCardsResetFace => 'Нулиране';
 
   @override
+  String get studioCardsSignature => 'Подпис';
+
+  @override
+  String get studioCardsSignatureNone => 'Без';
+
+  @override
+  String get studioCardsSignatureLeft => 'Ляво';
+
+  @override
+  String get studioCardsSignatureCentre => 'Център';
+
+  @override
+  String get studioCardsSignatureRight => 'Дясно';
+
+  @override
+  String get studioCardsTeamCard => 'Отборна карта';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Твоят национален отбор на първенство, на хоризонтална карта: стадионът на домакините, титулярите и пътят досега.';
+
+  @override
+  String get studioCardsTeamOpen => 'Създай отборна карта';
+
+  @override
+  String get studioCardsTeamChampionship => 'Първенство';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Титулярен състав';
+
+  @override
+  String get studioCardsTeamStillIn => 'Все още в турнира';
+
+  @override
+  String get studioCardsTeamOut => 'Отпаднали';
+
+  @override
+  String get studioCardsTeamCoach => 'Селекционер';
+
+  @override
   String get studioCardsFlip => 'Обърни';
 
   @override
