@@ -24027,4 +24027,70 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'мач, който още не е изтеглен';
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Треньор на годината $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) е избран за треньор на годината $year: никой национален селекционер не е имал по-добра година.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Избран сте за треньор на годината $year. Никой национален селекционер не е имал по-добра година.';
+  }
+
+  @override
+  String get galaCatManager => 'Треньор на годината';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count титли',
+      one: '1 титла',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return 'С $places места нагоре в ранглистата';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points т.';
+  }
+
+  @override
+  String get coachYourVote => 'Твоят глас';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Твоят глас: $points т.';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Твоята бюлетина за играч на годината $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Като един от националните селекционери в света имаш глас. Избери своята тройка: 5, 3 и 1 точка.';
+
+  @override
+  String get ballotCast => 'Гласувай';
+
+  @override
+  String get ballotSkip => 'Не гласувай';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Бъди избран за треньор на годината на галата в края на годината.';
 }

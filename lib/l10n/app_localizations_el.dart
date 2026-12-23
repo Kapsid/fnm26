@@ -24077,4 +24077,70 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'ένας αγώνας που δεν έχει κληρωθεί ακόμη';
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Προπονητής της χρονιάς $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return 'Ο $name ($nation) αναδείχθηκε προπονητής της χρονιάς $year: κανένας ομοσπονδιακός προπονητής δεν είχε καλύτερη χρονιά.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Αναδείχθηκες προπονητής της χρονιάς $year. Κανένας ομοσπονδιακός προπονητής δεν είχε καλύτερη χρονιά.';
+  }
+
+  @override
+  String get galaCatManager => 'Προπονητής της χρονιάς';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count τίτλοι',
+      one: '1 τίτλος',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return '$places θέσεις πάνω στην κατάταξη';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points βαθ.';
+  }
+
+  @override
+  String get coachYourVote => 'Η ψήφος σου';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Η ψήφος σου: $points βαθ.';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Το ψηφοδέλτιό σου για τον παίκτη της χρονιάς $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Ως ένας από τους ομοσπονδιακούς προπονητές του κόσμου, ψηφίζεις. Διάλεξε την τριάδα σου: 5, 3 και 1 βαθμός.';
+
+  @override
+  String get ballotCast => 'Ψήφισε';
+
+  @override
+  String get ballotSkip => 'Χωρίς ψήφο';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Αναδείξου προπονητής της χρονιάς στο γκαλά στο τέλος της χρονιάς.';
 }

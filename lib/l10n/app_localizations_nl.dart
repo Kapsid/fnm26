@@ -24061,4 +24061,70 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'een wedstrijd die nog geloot moet worden';
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Bondscoach van het jaar $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) is bondscoach van het jaar $year: geen enkele bondscoach had een beter jaar.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Je bent verkozen tot bondscoach van het jaar $year. Geen enkele bondscoach had een beter jaar.';
+  }
+
+  @override
+  String get galaCatManager => 'Bondscoach van het jaar';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titels',
+      one: '1 titel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return '$places plaatsen gestegen op de ranglijst';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points ptn';
+  }
+
+  @override
+  String get coachYourVote => 'Jouw stem';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Jouw stem: $points ptn';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Jouw stembiljet voor speler van het jaar $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Als een van de bondscoaches van de wereld mag je stemmen. Kies je top drie: 5, 3 en 1 punt.';
+
+  @override
+  String get ballotCast => 'Stem uitbrengen';
+
+  @override
+  String get ballotSkip => 'Niet stemmen';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Word bondscoach van het jaar op het gala aan het eind van het jaar.';
 }

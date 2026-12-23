@@ -486,6 +486,15 @@ class DriftCareerRepository implements CareerRepository {
   }
 
   @override
+  Future<void> deletePressAnswer(int careerId, String questionKey) async {
+    await (_db.delete(_db.pressAnswers)..where(
+          (t) =>
+              t.careerId.equals(careerId) & t.questionKey.equals(questionKey),
+        ))
+        .go();
+  }
+
+  @override
   Future<int> recordStatement({
     required int careerId,
     required int cycle,

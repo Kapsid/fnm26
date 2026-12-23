@@ -24378,4 +24378,71 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'zápas, ktorý ešte nebol vyžrebovaný';
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Tréner roka $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) bol vyhlásený za trénera roka $year za najlepší rok spomedzi všetkých reprezentačných trénerov.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Boli ste vyhlásený za trénera roka $year. Žiadny reprezentačný tréner nemal lepší rok.';
+  }
+
+  @override
+  String get galaCatManager => 'Tréner roka';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titulov',
+      few: '$count tituly',
+      one: '1 titul',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return 'O $places miest vyššie v rebríčku';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points b.';
+  }
+
+  @override
+  String get coachYourVote => 'Váš hlas';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Váš hlas: $points b.';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Váš hlasovací lístok na hráča roka $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Ako jeden z reprezentačných trénerov sveta máte hlas. Vyberte svoju prvú trojku: 5, 3 a 1 bod.';
+
+  @override
+  String get ballotCast => 'Odoslať hlas';
+
+  @override
+  String get ballotSkip => 'Nehlasovať';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Získajte ocenenie tréner roka na galavečere na konci roka.';
 }

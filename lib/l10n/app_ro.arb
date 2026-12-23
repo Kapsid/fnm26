@@ -6049,5 +6049,19 @@
   "studioSupportBlurb": "Vrei să sprijini jocul și dincolo de Unlimited? Acesta este un studio simbolic: nu schimbă nimic în joc, doar adaugă elemente vizuale.",
   "studioCardsAllCareers": "Toate",
   "absenceUndrawnMatchIn": "{competition} (tragerea la sorți urmează)",
-  "absenceUndrawnMatch": "un meci încă netras la sorți"
+  "absenceUndrawnMatch": "un meci încă netras la sorți",
+  "newsMoyTitle": "Selecționerul anului {year}",
+  "newsMoyBody": "{name} ({nation}) este selecționerul anului {year}: niciun selecționer nu a avut un an mai bun.",
+  "newsMoyOwnBody": "Ai fost desemnat selecționerul anului {year}. Niciun selecționer nu a avut un an mai bun.",
+  "galaCatManager": "Selecționerul anului",
+  "moyTitles": "{count, plural, =1{1 trofeu} few{{count} trofee} other{{count} de trofee}}",
+  "moyRise": "Urcat {places} locuri în clasament",
+  "coachPoints": "{points} pct.",
+  "coachYourVote": "Votul tău",
+  "coachYourPoints": "Votul tău: {points} pct.",
+  "ballotTitle": "Buletinul tău pentru jucătorul anului {year}",
+  "ballotSub": "Ca unul dintre selecționerii lumii, ai drept de vot. Alege primii trei: 5, 3 și 1 punct.",
+  "ballotCast": "Votează",
+  "ballotSkip": "Nu vota",
+  "achManagerOfYearDesc": "Fii desemnat selecționerul anului la gala de la final de an."
 }

@@ -24064,4 +24064,70 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'una partita ancora da sorteggiare';
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Commissario tecnico dell\'anno $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) è il commissario tecnico dell\'anno $year per la miglior stagione tra tutti i ct.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Sei stato eletto commissario tecnico dell\'anno $year. Nessun ct ha avuto un anno migliore.';
+  }
+
+  @override
+  String get galaCatManager => 'Commissario tecnico dell\'anno';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titoli',
+      one: '1 titolo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return 'Su di $places posti nel ranking';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points pt';
+  }
+
+  @override
+  String get coachYourVote => 'Il tuo voto';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Il tuo voto: $points pt';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'La tua scheda per il giocatore dell\'anno $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Come uno dei ct del mondo hai diritto di voto. Scegli i tuoi primi tre: 5, 3 e 1 punto.';
+
+  @override
+  String get ballotCast => 'Vota';
+
+  @override
+  String get ballotSkip => 'Non votare';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Vieni eletto commissario tecnico dell\'anno al galà di fine anno.';
 }

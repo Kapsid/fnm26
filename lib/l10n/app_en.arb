@@ -37120,5 +37120,107 @@
   "absenceUndrawnMatch": "a match still to be drawn",
   "@absenceUndrawnMatch": {
     "description": "As absenceUndrawnMatchIn, when the competition is not known: a match whose draw the manager has not watched yet."
+  },
+  "newsMoyTitle": "Manager of the Year {year}",
+  "@newsMoyTitle": {
+    "description": "Inbox title: the year's Manager of the Year award.",
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "newsMoyBody": "{name} ({nation}) has been named Manager of the Year {year} for the best year of any national team manager.",
+  "@newsMoyBody": {
+    "description": "Inbox body: a world manager won the Manager of the Year award; name, his nation, the year.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "nation": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "newsMoyOwnBody": "You have been named Manager of the Year {year}. No national team manager had a better year.",
+  "@newsMoyOwnBody": {
+    "description": "Inbox body: the player (the manager) won the Manager of the Year award.",
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "galaCatManager": "Manager of the Year",
+  "@galaCatManager": {
+    "description": "Year-end gala category and achievement title: the national team manager with the best year."
+  },
+  "moyTitles": "{count, plural, =1{1 title} other{{count} titles}}",
+  "@moyTitles": {
+    "description": "Manager of the Year card: how many titles the manager won this year.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moyRise": "Up {places} in the ranking",
+  "@moyRise": {
+    "description": "Manager of the Year card: places his nation climbed in the world ranking.",
+    "placeholders": {
+      "places": {
+        "type": "int"
+      }
+    }
+  },
+  "coachPoints": "{points} pts",
+  "@coachPoints": {
+    "description": "Player of the Year coaches' vote: a number of points (short).",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "coachYourVote": "Your vote",
+  "@coachYourVote": {
+    "description": "Player of the Year coaches' vote: heading of the manager's own ballot."
+  },
+  "coachYourPoints": "Your vote: {points} pts",
+  "@coachYourPoints": {
+    "description": "Player of the Year coaches' vote: the points the manager's own ballot gave this player.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "ballotTitle": "Your Player of the Year ballot {year}",
+  "@ballotTitle": {
+    "description": "Ballot sheet title: the manager votes for the Player of the Year.",
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "ballotSub": "As one of the world's national team coaches, you have a vote. Pick your top three: 5, 3 and 1 points.",
+  "@ballotSub": {
+    "description": "Ballot sheet explanation: pick three, 5/3/1 points, no players of your own nation."
+  },
+  "ballotCast": "Cast vote",
+  "@ballotCast": {
+    "description": "Ballot sheet button: submit the vote."
+  },
+  "ballotSkip": "Don't vote",
+  "@ballotSkip": {
+    "description": "Ballot sheet button: do not vote this year."
+  },
+  "achManagerOfYearDesc": "Be named Manager of the Year at the year-end gala.",
+  "@achManagerOfYearDesc": {
+    "description": "Achievement description: win the Manager of the Year award."
   }
 }

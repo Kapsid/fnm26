@@ -6049,5 +6049,19 @@
   "studioSupportBlurb": "Az Unlimiteden túl is támogatnád a játékot? Ez egy jelképes stúdió: semmit sem változtat a játékon, csak látványelemeket ad hozzá.",
   "studioCardsAllCareers": "Mind",
   "absenceUndrawnMatchIn": "{competition} (a sorsolás még hátravan)",
-  "absenceUndrawnMatch": "egy még ki nem sorsolt mérkőzés"
+  "absenceUndrawnMatch": "egy még ki nem sorsolt mérkőzés",
+  "newsMoyTitle": "Az év szövetségi kapitánya {year}",
+  "newsMoyBody": "{name} ({nation}) lett az év szövetségi kapitánya {year}: egyetlen kapitánynak sem volt jobb éve.",
+  "newsMoyOwnBody": "Téged választottak az év szövetségi kapitányának ({year}). Egyetlen kapitánynak sem volt jobb éve.",
+  "galaCatManager": "Az év szövetségi kapitánya",
+  "moyTitles": "{count, plural, =1{1 trófea} other{{count} trófea}}",
+  "moyRise": "{places} helyet javított a világranglistán",
+  "coachPoints": "{points} pont",
+  "coachYourVote": "A szavazatod",
+  "coachYourPoints": "A szavazatod: {points} pont",
+  "ballotTitle": "Szavazólapod az év játékosára ({year})",
+  "ballotSub": "A világ szövetségi kapitányainak egyikeként szavazhatsz. Válaszd ki a három legjobbadat: 5, 3 és 1 pont.",
+  "ballotCast": "Szavazok",
+  "ballotSkip": "Nem szavazok",
+  "achManagerOfYearDesc": "Légy az év szövetségi kapitánya az év végi gálán."
 }

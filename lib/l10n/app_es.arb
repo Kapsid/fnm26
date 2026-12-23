@@ -6049,5 +6049,19 @@
   "studioSupportBlurb": "¿Quieres apoyar el juego más allá de Ilimitado? Este es un estudio simbólico: no cambia nada del juego, solo añade elementos visuales.",
   "studioCardsAllCareers": "Todas",
   "absenceUndrawnMatchIn": "{competition} (sorteo pendiente)",
-  "absenceUndrawnMatch": "un partido aún por sortear"
+  "absenceUndrawnMatch": "un partido aún por sortear",
+  "newsMoyTitle": "Seleccionador del año {year}",
+  "newsMoyBody": "{name} ({nation}) es el seleccionador del año {year} por el mejor año de todos los seleccionadores.",
+  "newsMoyOwnBody": "Has sido elegido seleccionador del año {year}. Ningún seleccionador tuvo un año mejor.",
+  "galaCatManager": "Seleccionador del año",
+  "moyTitles": "{count, plural, =1{1 título} other{{count} títulos}}",
+  "moyRise": "{places} puestos arriba en el ranking",
+  "coachPoints": "{points} pts",
+  "coachYourVote": "Tu voto",
+  "coachYourPoints": "Tu voto: {points} pts",
+  "ballotTitle": "Tu papeleta del jugador del año {year}",
+  "ballotSub": "Como uno de los seleccionadores del mundo, tienes voto. Elige a tus tres primeros: 5, 3 y 1 punto.",
+  "ballotCast": "Votar",
+  "ballotSkip": "No votar",
+  "achManagerOfYearDesc": "Sé elegido seleccionador del año en la gala de fin de año."
 }

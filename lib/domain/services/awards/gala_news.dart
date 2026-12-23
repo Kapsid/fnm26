@@ -28,6 +28,9 @@ abstract final class GalaNews {
   /// message.
   static const String ownPrefix = 'galaOwn';
 
+  /// The dedup-key prefix of a year's Manager of the Year message (1.2.3).
+  static const String managerPrefix = 'galaManager';
+
   /// The mark (`draws_watched` kind, cycle 0) of a year whose ceremony is
   /// due: its vote was filed with a ceremony to watch.
   static String dueKind(int year) => 'potyDue:$year';
@@ -41,7 +44,11 @@ abstract final class GalaNews {
     final colon = dedupKey.indexOf(':');
     if (colon < 0) return null;
     final prefix = dedupKey.substring(0, colon);
-    if (prefix != votePrefix && prefix != ownPrefix) return null;
+    if (prefix != votePrefix &&
+        prefix != ownPrefix &&
+        prefix != managerPrefix) {
+      return null;
+    }
     return int.tryParse(dedupKey.substring(colon + 1));
   }
 

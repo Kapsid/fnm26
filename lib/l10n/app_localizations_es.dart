@@ -24080,4 +24080,70 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'un partido aún por sortear';
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Seleccionador del año $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) es el seleccionador del año $year por el mejor año de todos los seleccionadores.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Has sido elegido seleccionador del año $year. Ningún seleccionador tuvo un año mejor.';
+  }
+
+  @override
+  String get galaCatManager => 'Seleccionador del año';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count títulos',
+      one: '1 título',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return '$places puestos arriba en el ranking';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points pts';
+  }
+
+  @override
+  String get coachYourVote => 'Tu voto';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Tu voto: $points pts';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Tu papeleta del jugador del año $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Como uno de los seleccionadores del mundo, tienes voto. Elige a tus tres primeros: 5, 3 y 1 punto.';
+
+  @override
+  String get ballotCast => 'Votar';
+
+  @override
+  String get ballotSkip => 'No votar';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Sé elegido seleccionador del año en la gala de fin de año.';
 }

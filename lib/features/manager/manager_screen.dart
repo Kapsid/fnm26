@@ -10,11 +10,13 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/services/awards/manager_of_year.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/domain/services/manager/manager_age.dart';
 import 'package:fnm/domain/services/manager/manager_nationality.dart';
 import 'package:fnm/domain/services/manager/manager_skills.dart';
 import 'package:fnm/domain/services/profanity/profanity_filter.dart';
+import 'package:fnm/features/awards/manager_of_year_widgets.dart';
 import 'package:fnm/features/federation/staff_card.dart';
 import 'package:fnm/features/manager/manager_age_widgets.dart';
 import 'package:fnm/features/manager/manager_providers.dart';
@@ -85,6 +87,10 @@ class ManagerScreen extends ConsumerWidget {
                     careerId: careerId,
                     name: view.career.managerName,
                     age: managerAgeOf(view.career),
+                  ),
+                  ManagerOfYearAwards(
+                    careerId: careerId,
+                    managerKey: ManagerOfYear.userKey,
                   ),
                   const SizedBox(height: AppSpacing.md),
                   _SkillsCard(careerId: careerId, view: view),

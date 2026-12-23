@@ -24398,4 +24398,71 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'un meci încă netras la sorți';
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Selecționerul anului $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) este selecționerul anului $year: niciun selecționer nu a avut un an mai bun.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Ai fost desemnat selecționerul anului $year. Niciun selecționer nu a avut un an mai bun.';
+  }
+
+  @override
+  String get galaCatManager => 'Selecționerul anului';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de trofee',
+      few: '$count trofee',
+      one: '1 trofeu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return 'Urcat $places locuri în clasament';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points pct.';
+  }
+
+  @override
+  String get coachYourVote => 'Votul tău';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Votul tău: $points pct.';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Buletinul tău pentru jucătorul anului $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Ca unul dintre selecționerii lumii, ai drept de vot. Alege primii trei: 5, 3 și 1 punct.';
+
+  @override
+  String get ballotCast => 'Votează';
+
+  @override
+  String get ballotSkip => 'Nu vota';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Fii desemnat selecționerul anului la gala de la final de an.';
 }

@@ -6049,5 +6049,19 @@
   "studioSupportBlurb": "Vil du støtte spillet utover Unlimited? Dette er et symbolsk studio: det endrer ingenting i spillet, det legger bare til det visuelle.",
   "studioCardsAllCareers": "Alle",
   "absenceUndrawnMatchIn": "{competition} (trekning gjenstår)",
-  "absenceUndrawnMatch": "en kamp som ennå ikke er trukket"
+  "absenceUndrawnMatch": "en kamp som ennå ikke er trukket",
+  "newsMoyTitle": "Årets landslagstrener {year}",
+  "newsMoyBody": "{name} ({nation}) er kåret til årets landslagstrener {year}: ingen landslagstrener hadde et bedre år.",
+  "newsMoyOwnBody": "Du er kåret til årets landslagstrener {year}. Ingen landslagstrener hadde et bedre år.",
+  "galaCatManager": "Årets landslagstrener",
+  "moyTitles": "{count, plural, =1{1 tittel} other{{count} titler}}",
+  "moyRise": "{places} plasser opp på rankingen",
+  "coachPoints": "{points} p.",
+  "coachYourVote": "Din stemme",
+  "coachYourPoints": "Din stemme: {points} p.",
+  "ballotTitle": "Din stemmeseddel for årets spiller {year}",
+  "ballotSub": "Som en av verdens landslagstrenere har du en stemme. Velg din topp tre: 5, 3 og 1 poeng.",
+  "ballotCast": "Avgi stemme",
+  "ballotSkip": "Ikke stem",
+  "achManagerOfYearDesc": "Bli kåret til årets landslagstrener på gallaen ved årets slutt."
 }

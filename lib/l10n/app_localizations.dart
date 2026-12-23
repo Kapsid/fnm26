@@ -36608,6 +36608,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'a match still to be drawn'**
   String get absenceUndrawnMatch;
+
+  /// Inbox title: the year's Manager of the Year award.
+  ///
+  /// In en, this message translates to:
+  /// **'Manager of the Year {year}'**
+  String newsMoyTitle(int year);
+
+  /// Inbox body: a world manager won the Manager of the Year award; name, his nation, the year.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ({nation}) has been named Manager of the Year {year} for the best year of any national team manager.'**
+  String newsMoyBody(String name, String nation, int year);
+
+  /// Inbox body: the player (the manager) won the Manager of the Year award.
+  ///
+  /// In en, this message translates to:
+  /// **'You have been named Manager of the Year {year}. No national team manager had a better year.'**
+  String newsMoyOwnBody(int year);
+
+  /// Year-end gala category and achievement title: the national team manager with the best year.
+  ///
+  /// In en, this message translates to:
+  /// **'Manager of the Year'**
+  String get galaCatManager;
+
+  /// Manager of the Year card: how many titles the manager won this year.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 title} other{{count} titles}}'**
+  String moyTitles(int count);
+
+  /// Manager of the Year card: places his nation climbed in the world ranking.
+  ///
+  /// In en, this message translates to:
+  /// **'Up {places} in the ranking'**
+  String moyRise(int places);
+
+  /// Player of the Year coaches' vote: a number of points (short).
+  ///
+  /// In en, this message translates to:
+  /// **'{points} pts'**
+  String coachPoints(int points);
+
+  /// Player of the Year coaches' vote: heading of the manager's own ballot.
+  ///
+  /// In en, this message translates to:
+  /// **'Your vote'**
+  String get coachYourVote;
+
+  /// Player of the Year coaches' vote: the points the manager's own ballot gave this player.
+  ///
+  /// In en, this message translates to:
+  /// **'Your vote: {points} pts'**
+  String coachYourPoints(int points);
+
+  /// Ballot sheet title: the manager votes for the Player of the Year.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Player of the Year ballot {year}'**
+  String ballotTitle(int year);
+
+  /// Ballot sheet explanation: pick three, 5/3/1 points, no players of your own nation.
+  ///
+  /// In en, this message translates to:
+  /// **'As one of the world\'s national team coaches, you have a vote. Pick your top three: 5, 3 and 1 points.'**
+  String get ballotSub;
+
+  /// Ballot sheet button: submit the vote.
+  ///
+  /// In en, this message translates to:
+  /// **'Cast vote'**
+  String get ballotCast;
+
+  /// Ballot sheet button: do not vote this year.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t vote'**
+  String get ballotSkip;
+
+  /// Achievement description: win the Manager of the Year award.
+  ///
+  /// In en, this message translates to:
+  /// **'Be named Manager of the Year at the year-end gala.'**
+  String get achManagerOfYearDesc;
 }
 
 class _AppLocalizationsDelegate

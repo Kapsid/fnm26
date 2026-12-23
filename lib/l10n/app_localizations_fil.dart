@@ -23994,4 +23994,70 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'isang laban na hindi pa nabubunot';
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Coach ng Taon $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return 'Si $name ($nation) ang Coach ng Taon $year: walang coach ng pambansang koponan ang nagkaroon ng mas magandang taon.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Ikaw ang Coach ng Taon $year. Walang coach ng pambansang koponan ang nagkaroon ng mas magandang taon.';
+  }
+
+  @override
+  String get galaCatManager => 'Coach ng Taon';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titulo',
+      one: '1 titulo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return 'Umakyat ng $places puwesto sa ranking';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points pts';
+  }
+
+  @override
+  String get coachYourVote => 'Boto mo';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Boto mo: $points pts';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Ang balota mo para sa Manlalaro ng Taon $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Bilang isa sa mga coach ng pambansang koponan sa mundo, may boto ka. Piliin ang iyong top three: 5, 3 at 1 puntos.';
+
+  @override
+  String get ballotCast => 'Bumoto';
+
+  @override
+  String get ballotSkip => 'Huwag bumoto';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Mapangalanang Coach ng Taon sa gala sa pagtatapos ng taon.';
 }

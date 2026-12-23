@@ -23953,4 +23953,70 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'en kamp, der endnu ikke er trukket lod om';
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Årets landstræner $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) er kåret som årets landstræner $year: ingen landstræner havde et bedre år.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Du er kåret som årets landstræner $year. Ingen landstræner havde et bedre år.';
+  }
+
+  @override
+  String get galaCatManager => 'Årets landstræner';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titler',
+      one: '1 titel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return '$places pladser op på ranglisten';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points p.';
+  }
+
+  @override
+  String get coachYourVote => 'Din stemme';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Din stemme: $points p.';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Din stemmeseddel til årets spiller $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Som en af verdens landstrænere har du en stemme. Vælg din top tre: 5, 3 og 1 point.';
+
+  @override
+  String get ballotCast => 'Afgiv stemme';
+
+  @override
+  String get ballotSkip => 'Stem ikke';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Bliv kåret som årets landstræner ved gallaen ved årets afslutning.';
 }

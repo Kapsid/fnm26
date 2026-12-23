@@ -23795,4 +23795,70 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'một trận đấu chưa được bốc thăm';
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'HLV xuất sắc nhất năm $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) được bầu là HLV xuất sắc nhất năm $year: không HLV đội tuyển nào có một năm tốt hơn.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Bạn được bầu là HLV xuất sắc nhất năm $year. Không HLV đội tuyển nào có một năm tốt hơn.';
+  }
+
+  @override
+  String get galaCatManager => 'HLV xuất sắc nhất năm';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count danh hiệu',
+      one: '1 danh hiệu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return 'Tăng $places bậc trên bảng xếp hạng';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points điểm';
+  }
+
+  @override
+  String get coachYourVote => 'Phiếu của bạn';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Phiếu của bạn: $points điểm';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Phiếu bầu Cầu thủ xuất sắc nhất năm $year của bạn';
+  }
+
+  @override
+  String get ballotSub =>
+      'Là một trong các HLV đội tuyển quốc gia trên thế giới, bạn có quyền bầu chọn. Hãy chọn top 3: 5, 3 và 1 điểm.';
+
+  @override
+  String get ballotCast => 'Bỏ phiếu';
+
+  @override
+  String get ballotSkip => 'Không bầu';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Được bầu là HLV xuất sắc nhất năm tại lễ trao giải cuối năm.';
 }

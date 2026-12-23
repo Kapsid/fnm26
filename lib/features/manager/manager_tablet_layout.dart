@@ -54,6 +54,10 @@ class _ManagerTabletLayout extends ConsumerWidget {
                             name: view.career.managerName,
                             age: managerAgeOf(view.career),
                           ),
+                          ManagerOfYearAwards(
+                            careerId: careerId,
+                            managerKey: ManagerOfYear.userKey,
+                          ),
                           const SizedBox(height: AppSpacing.md),
                           // Read-only: hiring is on the budget screen, where
                           // the wages are weighed against the departments.

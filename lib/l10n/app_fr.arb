@@ -6049,5 +6049,19 @@
   "studioSupportBlurb": "Vous voulez soutenir le jeu au-delà d’Illimité ? Ce studio est symbolique : il ne change rien au jeu, il ajoute seulement des visuels.",
   "studioCardsAllCareers": "Toutes",
   "absenceUndrawnMatchIn": "{competition} (tirage à venir)",
-  "absenceUndrawnMatch": "un match pas encore tiré au sort"
+  "absenceUndrawnMatch": "un match pas encore tiré au sort",
+  "newsMoyTitle": "Sélectionneur de l'année {year}",
+  "newsMoyBody": "{name} ({nation}) est élu sélectionneur de l'année {year} pour la meilleure année de tous les sélectionneurs.",
+  "newsMoyOwnBody": "Vous êtes élu sélectionneur de l'année {year}. Aucun sélectionneur n'a connu meilleure année.",
+  "galaCatManager": "Sélectionneur de l'année",
+  "moyTitles": "{count, plural, =1{1 titre} other{{count} titres}}",
+  "moyRise": "+{places} places au classement",
+  "coachPoints": "{points} pts",
+  "coachYourVote": "Votre vote",
+  "coachYourPoints": "Votre vote : {points} pts",
+  "ballotTitle": "Votre bulletin pour le joueur de l'année {year}",
+  "ballotSub": "En tant que sélectionneur, vous faites partie des votants. Choisissez votre trio : 5, 3 et 1 point.",
+  "ballotCast": "Voter",
+  "ballotSkip": "Ne pas voter",
+  "achManagerOfYearDesc": "Être élu sélectionneur de l'année lors du gala de fin d'année."
 }

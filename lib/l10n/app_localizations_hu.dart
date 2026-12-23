@@ -23889,4 +23889,70 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'egy még ki nem sorsolt mérkőzés';
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Az év szövetségi kapitánya $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) lett az év szövetségi kapitánya $year: egyetlen kapitánynak sem volt jobb éve.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Téged választottak az év szövetségi kapitányának ($year). Egyetlen kapitánynak sem volt jobb éve.';
+  }
+
+  @override
+  String get galaCatManager => 'Az év szövetségi kapitánya';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trófea',
+      one: '1 trófea',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return '$places helyet javított a világranglistán';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points pont';
+  }
+
+  @override
+  String get coachYourVote => 'A szavazatod';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'A szavazatod: $points pont';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Szavazólapod az év játékosára ($year)';
+  }
+
+  @override
+  String get ballotSub =>
+      'A világ szövetségi kapitányainak egyikeként szavazhatsz. Válaszd ki a három legjobbadat: 5, 3 és 1 pont.';
+
+  @override
+  String get ballotCast => 'Szavazok';
+
+  @override
+  String get ballotSkip => 'Nem szavazok';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Légy az év szövetségi kapitánya az év végi gálán.';
 }

@@ -24316,4 +24316,71 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'утакмица која још није извучена';
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Selektor godine $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) proglašen je selektorom godine $year za najbolju godinu od svih selektora.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Proglašen si selektorom godine $year. Nijedan selektor nije imao bolju godinu.';
+  }
+
+  @override
+  String get galaCatManager => 'Selektor godine';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titula',
+      few: '$count titule',
+      one: '1 titula',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return '$places mesta više na rang-listi';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points bod.';
+  }
+
+  @override
+  String get coachYourVote => 'Tvoj glas';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Tvoj glas: $points bod.';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Tvoj glasački listić za igrača godine $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Kao jedan od selektora sveta imaš pravo glasa. Izaberi svoju prvu trojku: 5, 3 i 1 bod.';
+
+  @override
+  String get ballotCast => 'Glasaj';
+
+  @override
+  String get ballotSkip => 'Ne glasaj';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Budi proglašen selektorom godine na gali na kraju godine.';
 }

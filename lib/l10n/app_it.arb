@@ -6049,5 +6049,19 @@
   "studioSupportBlurb": "Vuoi sostenere il gioco anche oltre Illimitato? Questo è uno studio simbolico: non cambia nulla nel gioco, aggiunge solo elementi visivi.",
   "studioCardsAllCareers": "Tutte",
   "absenceUndrawnMatchIn": "{competition} (sorteggio da fare)",
-  "absenceUndrawnMatch": "una partita ancora da sorteggiare"
+  "absenceUndrawnMatch": "una partita ancora da sorteggiare",
+  "newsMoyTitle": "Commissario tecnico dell'anno {year}",
+  "newsMoyBody": "{name} ({nation}) è il commissario tecnico dell'anno {year} per la miglior stagione tra tutti i ct.",
+  "newsMoyOwnBody": "Sei stato eletto commissario tecnico dell'anno {year}. Nessun ct ha avuto un anno migliore.",
+  "galaCatManager": "Commissario tecnico dell'anno",
+  "moyTitles": "{count, plural, =1{1 titolo} other{{count} titoli}}",
+  "moyRise": "Su di {places} posti nel ranking",
+  "coachPoints": "{points} pt",
+  "coachYourVote": "Il tuo voto",
+  "coachYourPoints": "Il tuo voto: {points} pt",
+  "ballotTitle": "La tua scheda per il giocatore dell'anno {year}",
+  "ballotSub": "Come uno dei ct del mondo hai diritto di voto. Scegli i tuoi primi tre: 5, 3 e 1 punto.",
+  "ballotCast": "Vota",
+  "ballotSkip": "Non votare",
+  "achManagerOfYearDesc": "Vieni eletto commissario tecnico dell'anno al galà di fine anno."
 }

@@ -6049,5 +6049,19 @@
   "studioSupportBlurb": "Chcesz wesprzeć grę także poza Unlimited? To symboliczne studio: niczego nie zmienia w grze, dodaje tylko oprawę wizualną.",
   "studioCardsAllCareers": "Wszystkie",
   "absenceUndrawnMatchIn": "{competition} (losowanie wkrótce)",
-  "absenceUndrawnMatch": "mecz, który nie został jeszcze wylosowany"
+  "absenceUndrawnMatch": "mecz, który nie został jeszcze wylosowany",
+  "newsMoyTitle": "Trener roku {year}",
+  "newsMoyBody": "{name} ({nation}) został trenerem roku {year} za najlepszy rok spośród wszystkich selekcjonerów.",
+  "newsMoyOwnBody": "Zostałeś trenerem roku {year}. Żaden selekcjoner nie miał lepszego roku.",
+  "galaCatManager": "Trener roku",
+  "moyTitles": "{count, plural, =1{1 tytuł} few{{count} tytuły} many{{count} tytułów} other{{count} tytułu}}",
+  "moyRise": "{places} miejsc wyżej w rankingu",
+  "coachPoints": "{points} pkt",
+  "coachYourVote": "Twój głos",
+  "coachYourPoints": "Twój głos: {points} pkt",
+  "ballotTitle": "Twoja karta do głosowania na piłkarza roku {year}",
+  "ballotSub": "Jako jeden z selekcjonerów świata masz głos. Wybierz swoją trójkę: 5, 3 i 1 punkt.",
+  "ballotCast": "Oddaj głos",
+  "ballotSkip": "Nie głosuj",
+  "achManagerOfYearDesc": "Zostań trenerem roku na gali na koniec roku."
 }

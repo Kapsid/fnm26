@@ -6049,5 +6049,19 @@
   "studioSupportBlurb": "Möchten Sie das Spiel über Unlimited hinaus unterstützen? Dies ist ein symbolisches Studio: Es ändert nichts am Spiel, es fügt nur Optik hinzu.",
   "studioCardsAllCareers": "Alle",
   "absenceUndrawnMatchIn": "{competition} (Auslosung folgt)",
-  "absenceUndrawnMatch": "ein noch nicht ausgelostes Spiel"
+  "absenceUndrawnMatch": "ein noch nicht ausgelostes Spiel",
+  "newsMoyTitle": "Trainer des Jahres {year}",
+  "newsMoyBody": "{name} ({nation}) ist Trainer des Jahres {year}: Kein Nationaltrainer hatte ein besseres Jahr.",
+  "newsMoyOwnBody": "Sie sind Trainer des Jahres {year}. Kein Nationaltrainer hatte ein besseres Jahr.",
+  "galaCatManager": "Trainer des Jahres",
+  "moyTitles": "{count, plural, =1{1 Titel} other{{count} Titel}}",
+  "moyRise": "{places} Plätze höher in der Rangliste",
+  "coachPoints": "{points} Pkt.",
+  "coachYourVote": "Ihre Stimme",
+  "coachYourPoints": "Ihre Stimme: {points} Pkt.",
+  "ballotTitle": "Ihr Stimmzettel zum Spieler des Jahres {year}",
+  "ballotSub": "Als einer der Nationaltrainer der Welt haben Sie eine Stimme. Wählen Sie Ihre ersten drei: 5, 3 und 1 Punkt.",
+  "ballotCast": "Stimme abgeben",
+  "ballotSkip": "Nicht abstimmen",
+  "achManagerOfYearDesc": "Werden Sie bei der Gala zum Jahresende Trainer des Jahres."
 }

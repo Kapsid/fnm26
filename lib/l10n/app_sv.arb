@@ -6049,5 +6049,19 @@
   "studioSupportBlurb": "Vill du stödja spelet utöver Unlimited? Det här är en symbolisk studio: den ändrar ingenting i spelet, den lägger bara till det visuella.",
   "studioCardsAllCareers": "Alla",
   "absenceUndrawnMatchIn": "{competition} (lottning återstår)",
-  "absenceUndrawnMatch": "en match som ännu inte är lottad"
+  "absenceUndrawnMatch": "en match som ännu inte är lottad",
+  "newsMoyTitle": "Årets förbundskapten {year}",
+  "newsMoyBody": "{name} ({nation}) har utsetts till årets förbundskapten {year}: ingen förbundskapten hade ett bättre år.",
+  "newsMoyOwnBody": "Du har utsetts till årets förbundskapten {year}. Ingen förbundskapten hade ett bättre år.",
+  "galaCatManager": "Årets förbundskapten",
+  "moyTitles": "{count, plural, =1{1 titel} other{{count} titlar}}",
+  "moyRise": "{places} placeringar upp på rankingen",
+  "coachPoints": "{points} p",
+  "coachYourVote": "Din röst",
+  "coachYourPoints": "Din röst: {points} p",
+  "ballotTitle": "Din röstsedel för årets spelare {year}",
+  "ballotSub": "Som en av världens förbundskaptener har du en röst. Välj din topp tre: 5, 3 och 1 poäng.",
+  "ballotCast": "Rösta",
+  "ballotSkip": "Rösta inte",
+  "achManagerOfYearDesc": "Bli utsedd till årets förbundskapten på galan vid årets slut."
 }

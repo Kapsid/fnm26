@@ -23114,4 +23114,67 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => '尚未抽签的比赛';
+
+  @override
+  String newsMoyTitle(int year) {
+    return '年度最佳主帅 $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name（$nation）当选$year年度最佳主帅：没有哪位国家队主帅度过了更好的一年。';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return '你当选$year年度最佳主帅。没有哪位国家队主帅度过了更好的一年。';
+  }
+
+  @override
+  String get galaCatManager => '年度最佳主帅';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count座冠军',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return '排名上升$places位';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points分';
+  }
+
+  @override
+  String get coachYourVote => '你的投票';
+
+  @override
+  String coachYourPoints(int points) {
+    return '你的投票：$points分';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return '你的$year年度最佳球员选票';
+  }
+
+  @override
+  String get ballotSub => '作为世界各国国家队主帅之一，你拥有投票权。选出你的前三名：5、3、1分。';
+
+  @override
+  String get ballotCast => '投票';
+
+  @override
+  String get ballotSkip => '不投票';
+
+  @override
+  String get achManagerOfYearDesc => '在年终盛典上当选年度最佳主帅。';
 }

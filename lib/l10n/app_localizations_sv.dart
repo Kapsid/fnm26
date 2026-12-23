@@ -23945,4 +23945,70 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'en match som ännu inte är lottad';
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Årets förbundskapten $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) har utsetts till årets förbundskapten $year: ingen förbundskapten hade ett bättre år.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Du har utsetts till årets förbundskapten $year. Ingen förbundskapten hade ett bättre år.';
+  }
+
+  @override
+  String get galaCatManager => 'Årets förbundskapten';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titlar',
+      one: '1 titel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return '$places placeringar upp på rankingen';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points p';
+  }
+
+  @override
+  String get coachYourVote => 'Din röst';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Din röst: $points p';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Din röstsedel för årets spelare $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Som en av världens förbundskaptener har du en röst. Välj din topp tre: 5, 3 och 1 poäng.';
+
+  @override
+  String get ballotCast => 'Rösta';
+
+  @override
+  String get ballotSkip => 'Rösta inte';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Bli utsedd till årets förbundskapten på galan vid årets slut.';
 }

@@ -14,9 +14,12 @@ import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/awards/awards_night.dart';
+import 'package:fnm/domain/services/awards/coach_vote.dart';
+import 'package:fnm/domain/services/awards/manager_of_year.dart';
 import 'package:fnm/domain/services/awards/player_of_year.dart';
 import 'package:fnm/features/awards/award_providers.dart';
 import 'package:fnm/features/awards/awards_ceremony_screen.dart';
+import 'package:fnm/features/awards/manager_of_year_widgets.dart';
 import 'package:fnm/features/messages/poty_card.dart';
 import 'package:fnm/features/nations/career_nations_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -25,7 +28,7 @@ import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 /// The categories of the year-end gala, in the order they are revealed.
-enum GalaCategory { continents, young, keeper, team, best }
+enum GalaCategory { continents, young, keeper, team, manager, best }
 
 /// The year-end gala (Nations Gala): one event on 31 December with every
 /// individual award of the year, revealed category by category, then the
@@ -54,6 +57,11 @@ class GalaScreen extends ConsumerWidget {
     final vote = ref.watch(potyVoteProvider(arg));
     final gala = ref.watch(galaResultsProvider(arg));
     final nations = ref.watch(careerNationsByIdProvider(careerId));
+    // The Manager of the Year and the coaches' ballot (1.2.3): a year filed
+    // before them has neither, and the gala goes on without.
+    final managers =
+        ref.watch(managerOfYearProvider(arg)).valueOrNull ?? const [];
+    final ballot = ref.watch(coachBallotProvider(arg)).valueOrNull;
     // Opened from the awards history it goes back there; from the hub
     // event, to the hub.
     void leave() => context.canPop()
@@ -72,6 +80,8 @@ class GalaScreen extends ConsumerWidget {
           year: year,
           watch: watch && !MediaQuery.of(context).disableAnimations,
           onDone: leave,
+          managers: managers,
+          ballot: ballot,
         ),
       (AsyncData(value: null), _, _) ||
       (AsyncError(), _, _) ||
@@ -129,6 +139,8 @@ class GalaCeremony extends StatefulWidget {
     required this.year,
     required this.watch,
     required this.onDone,
+    this.managers = const [],
+    this.ballot,
     super.key,
   });
 
@@ -138,6 +150,13 @@ class GalaCeremony extends StatefulWidget {
   final int year;
   final bool watch;
   final VoidCallback onDone;
+
+  /// The Manager of the Year's places, best first (empty: no award).
+  final List<MoyPlace> managers;
+
+  /// The coaches' ballot: the manager's picks and every man's points, or
+  /// null when he cast none.
+  final CoachBallot? ballot;
 
   @override
   State<GalaCeremony> createState() => _GalaCeremonyState();
@@ -149,6 +168,7 @@ class _GalaCeremonyState extends State<GalaCeremony> {
     if (widget.vote.young.isNotEmpty) GalaCategory.young,
     if (widget.gala.keeper.isNotEmpty) GalaCategory.keeper,
     if (widget.gala.team.isNotEmpty) GalaCategory.team,
+    if (widget.managers.isNotEmpty) GalaCategory.manager,
     if (widget.vote.best.isNotEmpty) GalaCategory.best,
   ];
   var _index = 0;
@@ -174,13 +194,15 @@ class _GalaCeremonyState extends State<GalaCeremony> {
     GalaCategory.young => widget.vote.young.take(1).toList(),
     GalaCategory.keeper => _keeperPlaces(widget.gala).take(1).toList(),
     GalaCategory.team => [for (final g in widget.gala.team) g.place],
+    GalaCategory.manager => const [],
     GalaCategory.best => widget.vote.best.take(1).toList(),
   };
 
   void _reveal() {
     _revealed = true;
     // The manager's own man among the winners: felt, not only seen.
-    if (_winnersOf(_category).any((p) => p.own)) {
+    if (_winnersOf(_category).any((p) => p.own) ||
+        (_category == GalaCategory.manager && widget.managers.first.own)) {
       HapticFeedback.mediumImpact();
     }
   }
@@ -208,6 +230,7 @@ class _GalaCeremonyState extends State<GalaCeremony> {
     GalaCategory.young => l.potyLabelYoung,
     GalaCategory.keeper => l.galaCatKeeper,
     GalaCategory.team => l.awardTeamOfYear,
+    GalaCategory.manager => l.galaCatManager,
     GalaCategory.best => l.potyLabelBest,
   };
 
@@ -222,6 +245,8 @@ class _GalaCeremonyState extends State<GalaCeremony> {
         nations: widget.nations,
         year: widget.year,
         onContinue: widget.onDone,
+        managers: widget.managers,
+        ballot: widget.ballot,
       );
     }
     final cat = _category;
@@ -365,6 +390,27 @@ class _GalaCeremonyState extends State<GalaCeremony> {
       (GalaCategory.best, false) => [
         _Mono(l.galaNominees),
         for (final p in _shortlist(widget.vote.best)) card(p),
+        if (widget.ballot case final b?) ...[
+          const SizedBox(height: AppSpacing.sm),
+          CoachBallotSummary(picks: b.picks, places: widget.vote.best),
+        ],
+      ],
+      (GalaCategory.manager, false) => [
+        _Mono(l.galaNominees),
+        for (final m in _managerShortlist(widget.managers))
+          ManagerOfYearCard(
+            place: m,
+            nation: nations[m.nationId],
+            showRank: false,
+          ),
+      ],
+      (GalaCategory.manager, true) => [
+        _Mono(l.galaWinner),
+        ManagerOfYearCard(
+          place: widget.managers.first,
+          nation: nations[widget.managers.first.nationId],
+          showRank: false,
+        ),
       ],
       (GalaCategory.keeper, false) => [
         _Mono(l.galaNominees),
@@ -385,6 +431,9 @@ class _GalaCeremonyState extends State<GalaCeremony> {
           nation: nations[widget.vote.best.first.nationId],
           success: widget.gala.success,
         ),
+        if (widget.ballot?.points[widget.vote.best.first.playerId]
+            case final t?)
+          CoachPointsLine(tally: t),
       ],
       (GalaCategory.team, _) => [
         _Mono(l.galaWinner),
@@ -398,6 +447,12 @@ class _GalaCeremonyState extends State<GalaCeremony> {
     );
   }
 }
+
+/// The Manager of the Year's nominees before the reveal: the top
+/// [AwardsNight.nominees], by name.
+List<MoyPlace> _managerShortlist(List<MoyPlace> places) => [
+  ...places.take(AwardsNight.nominees),
+]..sort((a, b) => a.name.compareTo(b.name));
 
 /// A category's nominees before the reveal: the top [AwardsNight.nominees],
 /// unnumbered and by name, so the order gives nothing away.
@@ -564,6 +619,8 @@ class GalaResultsList extends StatelessWidget {
     required this.nations,
     required this.year,
     this.onContinue,
+    this.managers = const [],
+    this.ballot,
     super.key,
   });
 
@@ -573,11 +630,23 @@ class GalaResultsList extends StatelessWidget {
   final int year;
   final VoidCallback? onContinue;
 
+  /// The Manager of the Year's places, best first (empty: no award).
+  final List<MoyPlace> managers;
+
+  /// The coaches' ballot, or null when the manager cast none.
+  final CoachBallot? ballot;
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     Widget card(PotyPlace p) =>
         PotyPlaceCard(place: p, nation: nations[p.nationId]);
+    // The Player of the Year's places with the coaches' points under each,
+    // once the manager has cast his ballot.
+    List<Widget> pointed(PotyPlace p) => [
+      card(p),
+      if (ballot?.points[p.playerId] case final t?) CoachPointsLine(tally: t),
+    ];
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.marginMobile),
       children: [
@@ -599,10 +668,21 @@ class GalaResultsList extends StatelessWidget {
             nation: nations[vote.best.first.nationId],
             success: gala.success,
           ),
+          if (ballot?.points[vote.best.first.playerId] case final t?)
+            CoachPointsLine(tally: t),
           if (vote.best.length > 1) ...[
             _SubHeading(l.potyTop5Heading),
-            for (final p in vote.best.skip(1)) card(p),
+            for (final p in vote.best.skip(1)) ...pointed(p),
           ],
+          if (ballot case final b?) ...[
+            const SizedBox(height: AppSpacing.sm),
+            CoachBallotSummary(picks: b.picks, places: vote.best),
+          ],
+        ],
+        if (managers.isNotEmpty) ...[
+          _SubHeading(l.galaCatManager),
+          for (final m in managers.take(AwardsNight.nominees))
+            ManagerOfYearCard(place: m, nation: nations[m.nationId]),
         ],
         if (gala.team.isNotEmpty) ...[
           _SubHeading(l.awardTeamOfYear),

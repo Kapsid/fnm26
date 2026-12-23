@@ -6049,5 +6049,19 @@
   "studioSupportBlurb": "Mahu menyokong permainan ini melebihi Tanpa Had? Ini studio simbolik: ia tidak mengubah apa-apa dalam permainan, hanya menambah visual.",
   "studioCardsAllCareers": "Semua",
   "absenceUndrawnMatchIn": "{competition} (cabutan akan datang)",
-  "absenceUndrawnMatch": "perlawanan yang belum dicabut undi"
+  "absenceUndrawnMatch": "perlawanan yang belum dicabut undi",
+  "newsMoyTitle": "Jurulatih Terbaik {year}",
+  "newsMoyBody": "{name} ({nation}) dinamakan Jurulatih Terbaik {year}: tiada jurulatih pasukan kebangsaan yang mempunyai tahun lebih baik.",
+  "newsMoyOwnBody": "Anda dinamakan Jurulatih Terbaik {year}. Tiada jurulatih pasukan kebangsaan yang mempunyai tahun lebih baik.",
+  "galaCatManager": "Jurulatih Terbaik",
+  "moyTitles": "{count, plural, =1{1 gelaran} other{{count} gelaran}}",
+  "moyRise": "Naik {places} anak tangga dalam ranking",
+  "coachPoints": "{points} mata",
+  "coachYourVote": "Undian anda",
+  "coachYourPoints": "Undian anda: {points} mata",
+  "ballotTitle": "Kertas undi anda untuk Pemain Terbaik {year}",
+  "ballotSub": "Sebagai salah seorang jurulatih pasukan kebangsaan dunia, anda berhak mengundi. Pilih tiga teratas anda: 5, 3 dan 1 mata.",
+  "ballotCast": "Undi",
+  "ballotSkip": "Jangan undi",
+  "achManagerOfYearDesc": "Dinamakan Jurulatih Terbaik di gala akhir tahun."
 }

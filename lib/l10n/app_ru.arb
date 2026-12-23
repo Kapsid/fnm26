@@ -6049,5 +6049,19 @@
   "studioSupportBlurb": "Хочешь поддержать игру и после Unlimited? Это символическая студия: она ничего не меняет в игре, а только добавляет оформление.",
   "studioCardsAllCareers": "Все",
   "absenceUndrawnMatchIn": "{competition} (жеребьёвка впереди)",
-  "absenceUndrawnMatch": "матч, который ещё не разыгран жеребьёвкой"
+  "absenceUndrawnMatch": "матч, который ещё не разыгран жеребьёвкой",
+  "newsMoyTitle": "Тренер года {year}",
+  "newsMoyBody": "{name} ({nation}) признан тренером года {year}: ни у одного тренера сборной не было лучшего года.",
+  "newsMoyOwnBody": "Вы признаны тренером года {year}. Ни у одного тренера сборной не было лучшего года.",
+  "galaCatManager": "Тренер года",
+  "moyTitles": "{count, plural, one{{count} титул} few{{count} титула} many{{count} титулов} other{{count} титула}}",
+  "moyRise": "На {places} мест выше в рейтинге",
+  "coachPoints": "{points} очк.",
+  "coachYourVote": "Ваш голос",
+  "coachYourPoints": "Ваш голос: {points} очк.",
+  "ballotTitle": "Ваш бюллетень за игрока года {year}",
+  "ballotSub": "Как один из тренеров сборных мира, вы голосуете. Выберите свою тройку: 5, 3 и 1 очко.",
+  "ballotCast": "Проголосовать",
+  "ballotSkip": "Не голосовать",
+  "achManagerOfYearDesc": "Станьте тренером года на гала-вечере в конце года."
 }

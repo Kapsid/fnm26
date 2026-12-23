@@ -6049,5 +6049,19 @@
   "studioSupportBlurb": "無制限版のほかにもゲームを応援したいですか？ここは象徴的なスタジオです。ゲームには一切影響せず、ビジュアルを追加するだけです。",
   "studioCardsAllCareers": "すべて",
   "absenceUndrawnMatchIn": "{competition}（抽選待ち）",
-  "absenceUndrawnMatch": "まだ抽選されていない試合"
+  "absenceUndrawnMatch": "まだ抽選されていない試合",
+  "newsMoyTitle": "年間最優秀監督 {year}",
+  "newsMoyBody": "{name}（{nation}）が{year}年の年間最優秀監督に選ばれました。これ以上の一年を送った代表監督はいません。",
+  "newsMoyOwnBody": "あなたが{year}年の年間最優秀監督に選ばれました。これ以上の一年を送った代表監督はいません。",
+  "galaCatManager": "年間最優秀監督",
+  "moyTitles": "{count, plural, other{タイトル{count}個}}",
+  "moyRise": "ランキング{places}位上昇",
+  "coachPoints": "{points}pt",
+  "coachYourVote": "あなたの投票",
+  "coachYourPoints": "あなたの投票：{points}pt",
+  "ballotTitle": "{year}年 年間最優秀選手 あなたの投票用紙",
+  "ballotSub": "世界の代表監督の一人として、あなたにも投票権があります。上位3人を選んでください（5・3・1ポイント）。",
+  "ballotCast": "投票する",
+  "ballotSkip": "投票しない",
+  "achManagerOfYearDesc": "年末のガラで年間最優秀監督に選ばれる。"
 }

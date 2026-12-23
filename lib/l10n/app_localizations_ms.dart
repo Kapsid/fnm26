@@ -23929,4 +23929,70 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'perlawanan yang belum dicabut undi';
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Jurulatih Terbaik $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) dinamakan Jurulatih Terbaik $year: tiada jurulatih pasukan kebangsaan yang mempunyai tahun lebih baik.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Anda dinamakan Jurulatih Terbaik $year. Tiada jurulatih pasukan kebangsaan yang mempunyai tahun lebih baik.';
+  }
+
+  @override
+  String get galaCatManager => 'Jurulatih Terbaik';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gelaran',
+      one: '1 gelaran',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return 'Naik $places anak tangga dalam ranking';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points mata';
+  }
+
+  @override
+  String get coachYourVote => 'Undian anda';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Undian anda: $points mata';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Kertas undi anda untuk Pemain Terbaik $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Sebagai salah seorang jurulatih pasukan kebangsaan dunia, anda berhak mengundi. Pilih tiga teratas anda: 5, 3 dan 1 mata.';
+
+  @override
+  String get ballotCast => 'Undi';
+
+  @override
+  String get ballotSkip => 'Jangan undi';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Dinamakan Jurulatih Terbaik di gala akhir tahun.';
 }

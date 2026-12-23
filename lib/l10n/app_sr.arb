@@ -6049,5 +6049,19 @@
   "studioSupportBlurb": "Желиш ли да подржиш игру и после Unlimited? Ово је симболичан студио: ништа не мења у игри, само додаје визуелне елементе.",
   "studioCardsAllCareers": "Све",
   "absenceUndrawnMatchIn": "{competition} (жреб тек следи)",
-  "absenceUndrawnMatch": "утакмица која још није извучена"
+  "absenceUndrawnMatch": "утакмица која још није извучена",
+  "newsMoyTitle": "Selektor godine {year}",
+  "newsMoyBody": "{name} ({nation}) proglašen je selektorom godine {year} za najbolju godinu od svih selektora.",
+  "newsMoyOwnBody": "Proglašen si selektorom godine {year}. Nijedan selektor nije imao bolju godinu.",
+  "galaCatManager": "Selektor godine",
+  "moyTitles": "{count, plural, =1{1 titula} few{{count} titule} other{{count} titula}}",
+  "moyRise": "{places} mesta više na rang-listi",
+  "coachPoints": "{points} bod.",
+  "coachYourVote": "Tvoj glas",
+  "coachYourPoints": "Tvoj glas: {points} bod.",
+  "ballotTitle": "Tvoj glasački listić za igrača godine {year}",
+  "ballotSub": "Kao jedan od selektora sveta imaš pravo glasa. Izaberi svoju prvu trojku: 5, 3 i 1 bod.",
+  "ballotCast": "Glasaj",
+  "ballotSkip": "Ne glasaj",
+  "achManagerOfYearDesc": "Budi proglašen selektorom godine na gali na kraju godine."
 }
