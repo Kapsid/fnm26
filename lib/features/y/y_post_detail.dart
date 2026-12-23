@@ -105,6 +105,8 @@ class YPostThread extends StatelessWidget {
       post,
       nation: data?.nation ?? '',
       seed: data?.seed ?? 0,
+      // Not in words the page already shows above it.
+      shown: replies,
     );
     final lang = Localizations.localeOf(context).languageCode;
     Widget heading(String text, Key key) => Padding(

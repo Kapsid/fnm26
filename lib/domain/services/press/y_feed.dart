@@ -102,6 +102,33 @@ enum YMood {
   acceptance,
 }
 
+/// What a reply is answering, for the wordings that only make sense after
+/// one kind of thing (see [YFeed.replyFits]).
+///
+/// A mood is the temperature of a reply, not its subject: relief is a narrow
+/// win, a place at the finals booked and the nerves before a final alike,
+/// and "a final whistle has never sounded so good" only answers the first of
+/// them (a tester found replies that did not fit the post they were under).
+enum YReplyContext {
+  /// A match won.
+  win,
+
+  /// A match drawn.
+  draw,
+
+  /// A match lost.
+  defeat,
+
+  /// A place at the finals booked.
+  booked,
+
+  /// Something still to come: a final, a derby, a draw, a pundit's pick.
+  ahead,
+
+  /// Anything else: a scandal, an appointment, a retirement, a protest.
+  news,
+}
+
 /// What a post is ABOUT. The words themselves are chosen at render, because
 /// they are localised and Czech has seven cases — a sentence assembled from
 /// fragments in here would not survive translation.
@@ -1703,6 +1730,8 @@ abstract final class YFeed {
             : standing,
         history: memory.standings,
         heat: heat,
+        about: template,
+        points: pointsAtStake(m.stakes),
       ),
     ]);
     return pointsAtStake(m.stakes) ? thread : withoutPoints(thread);
@@ -1731,6 +1760,183 @@ abstract final class YFeed {
     YMood.relief: {2, 3, 14},
     YMood.shrug: {13},
   };
+
+  /// What a reply under a post of [template] is answering.
+  static YReplyContext replyContextOf(YTemplate template) => switch (template) {
+    YTemplate.winUpset ||
+    YTemplate.winRoutine ||
+    YTemplate.winTight ||
+    YTemplate.winRout ||
+    YTemplate.winShootout ||
+    YTemplate.knockoutWin ||
+    YTemplate.knockoutEuphoric ||
+    YTemplate.neutralWin ||
+    YTemplate.winEuphoric ||
+    YTemplate.turnedItRound ||
+    YTemplate.upsetGap ||
+    YTemplate.eatWords ||
+    YTemplate.awayFansWin ||
+    YTemplate.homelandWon ||
+    YTemplate.homelandWonAway => YReplyContext.win,
+    YTemplate.drew ||
+    YTemplate.drewHeroic ||
+    YTemplate.drewShame ||
+    YTemplate.drewGiant ||
+    YTemplate.homelandDrew ||
+    YTemplate.homelandDrewAway => YReplyContext.draw,
+    YTemplate.lost ||
+    YTemplate.lostBadly ||
+    YTemplate.lostShock ||
+    YTemplate.lostRout ||
+    YTemplate.lostShootout ||
+    YTemplate.knockoutLoss ||
+    YTemplate.neutralLoss ||
+    YTemplate.awayFansGloat ||
+    YTemplate.downGap ||
+    YTemplate.threwItAway ||
+    YTemplate.homelandLost ||
+    YTemplate.homelandLostAway => YReplyContext.defeat,
+    YTemplate.qualified || YTemplate.qualifiedEuphoric => YReplyContext.booked,
+    YTemplate.finalLooms ||
+    YTemplate.rivalryLooms ||
+    YTemplate.managerTieLooms ||
+    YTemplate.homelandLooms ||
+    YTemplate.homelandLoomsAway ||
+    YTemplate.punditPick ||
+    YTemplate.tournamentSoon ||
+    YTemplate.groupDrawn ||
+    YTemplate.playoffDrawn ||
+    YTemplate.hostNamed => YReplyContext.ahead,
+    _ => YReplyContext.news,
+  };
+
+  /// The wordings, by ARB slot, a reply in a mood may take in a context;
+  /// a mood or context not listed takes any of its wordings.
+  ///
+  /// Relief is mostly the morning after a narrow win ("three points", "a
+  /// final whistle has never sounded so good", "glad we won"); a draw held
+  /// loses the lines that need a win, a place booked keeps the ones about
+  /// getting over the line, and the nerves BEFORE something keep only the
+  /// two that are about waiting. Fury and the shrug have lines about ninety
+  /// minutes just watched, which answer a match and nothing else.
+  static const Map<YMood, Map<YReplyContext, Set<int>>> replyFitting = {
+    YMood.relief: {
+      YReplyContext.draw: {0, 1, 4, 5, 6, 7, 8, 9, 10, 12, 15, 17},
+      YReplyContext.booked: {0, 1, 4, 6, 9, 11, 12, 17},
+      YReplyContext.ahead: {5, 6},
+      YReplyContext.defeat: {1, 4, 6, 9},
+      YReplyContext.news: {1, 4, 6, 9},
+    },
+    YMood.fury: {
+      YReplyContext.win: _furyOffTheMatch,
+      YReplyContext.booked: _furyOffTheMatch,
+      YReplyContext.ahead: _furyOffTheMatch,
+      YReplyContext.news: _furyOffTheMatch,
+    },
+    YMood.shrug: {
+      YReplyContext.booked: _shrugOffTheMatch,
+      YReplyContext.ahead: _shrugOffTheMatch,
+      YReplyContext.news: _shrugOffTheMatch,
+    },
+  };
+
+  /// Fury that is not about a performance just watched.
+  static const Set<int> _furyOffTheMatch = {0, 1, 3, 4, 5, 6, 8, 11, 12, 16};
+
+  /// A shrug that is not about ninety minutes just watched.
+  static const Set<int> _shrugOffTheMatch = {
+    0, 1, 2, 3, 4, 7, 9, 11, 12, 14, 15, //
+  };
+
+  /// The ARB slot of reply [variant] in [mood].
+  static int replySlot(YMood mood, int variant) {
+    final total = reactionVariantsFor(mood);
+    return YCast.arbSlot(
+      variant: variant % total,
+      original: reactionVariantCount,
+      total: total,
+    );
+  }
+
+  /// Whether reply [variant] in [mood] makes sense answering [context]
+  /// (see [replyFitting]), and, unless [points], says nothing of league
+  /// points (see [pointsReplies]).
+  static bool replyFits(
+    YMood mood,
+    int variant,
+    YReplyContext context, {
+    bool points = false,
+  }) {
+    final slot = replySlot(mood, variant);
+    if (!points && (pointsReplies[mood]?.contains(slot) ?? false)) {
+      return false;
+    }
+    final slots = replyFitting[mood]?[context];
+    return slots == null || slots.contains(slot);
+  }
+
+  /// The variant reply [p] takes instead of its own when its own does not
+  /// [fits] or is [taken]: the nearest in its own tone band that does, then
+  /// the nearest anywhere. A wording in [avoid] (said elsewhere on the same
+  /// page or day) is passed over while there is another. Null when every
+  /// wording that fits is taken: a reply is better dropped than repeated.
+  static int? pickReplyVariant(
+    YPost p,
+    bool Function(int variant) fits,
+    Set<int> taken, {
+    Set<int> avoid = const {},
+  }) {
+    final mood = p.mood ?? YMood.shrug;
+    final total = reactionVariantsFor(mood);
+    final v = p.variant % total;
+    var (offset, size) = (0, total);
+    for (final tone in YTone.values) {
+      final (o, n) = YCast.band(tone, total);
+      if (v >= o && v < o + n) (offset, size) = (o, n);
+    }
+    final order = [
+      for (var i = 0; i < size; i++) offset + (v - offset + i) % size,
+      for (var i = 1; i < total; i++)
+        if ((v + i) % total case final c when c < offset || c >= offset + size)
+          c,
+    ];
+    int? fallback;
+    for (final c in order) {
+      if (taken.contains(c) || !fits(c)) continue;
+      if (!avoid.contains(c)) return c;
+      fallback ??= c;
+    }
+    return fallback;
+  }
+
+  /// [replies] (reactions to one thing) each in a wording that answers
+  /// [context] and that no other of them uses, a reply with nothing left
+  /// dropped (see [pickReplyVariant]).
+  static List<YPost> settleReplies(
+    List<YPost> replies,
+    YReplyContext context, {
+    bool points = false,
+  }) {
+    final taken = <YMood, Set<int>>{};
+    final out = <YPost>[];
+    for (final p in replies) {
+      final mood = p.mood;
+      if (p.template != YTemplate.reaction || mood == null) {
+        out.add(p);
+        continue;
+      }
+      final used = taken.putIfAbsent(mood, () => <int>{});
+      final pick = pickReplyVariant(
+        p,
+        (c) => replyFits(mood, c, context, points: points),
+        used,
+      );
+      if (pick == null) continue;
+      used.add(pick);
+      out.add(pick == p.variant ? p : _withVariant(p, pick));
+    }
+    return out;
+  }
 
   /// Whether [p], as it would be worded, talks about league points.
   static bool talksOfPoints(YPost p) {
@@ -2041,7 +2247,7 @@ abstract final class YFeed {
         historic == HistoricTier.earned) {
       return posts;
     }
-    return distinctWording([
+    final all = distinctWording([
       ...posts,
       ...forHistoricTitle(
         m,
@@ -2892,10 +3098,11 @@ abstract final class YFeed {
   /// widget guessing from a date gap would be wrong the moment two tournaments
   /// fell in the same month.
   static YTimeline timeline(
-    List<YPost> all, {
+    List<YPost> feed, {
     int cap = 60,
     int landmarkCap = 24,
   }) {
+    final all = variedByDay(feed);
     final repliesByParent = <String, List<YPost>>{};
     final roots = <YPost>[];
     for (final p in all) {
@@ -2934,6 +3141,80 @@ abstract final class YFeed {
         ..addAll(repliesByParent[root.key] ?? const []);
     }
     return (posts: posts, reserveFrom: reserveFrom);
+  }
+
+  /// [all] with the replies of one day each in words of their own.
+  ///
+  /// Every thread is settled on its own (see [settleReplies]), so two things
+  /// that happened on one day (a match and the place it booked, say) could
+  /// draw the same few replies one above the other, and the feed read as a
+  /// loop. Oldest first, each reply already said that day moves on to a
+  /// wording that fits its own post, that its own thread does not use and
+  /// that the day has not used; with none left it stays as it was, so no
+  /// reply is ever dropped here and a thread keeps its count.
+  static List<YPost> variedByDay(List<YPost> all) {
+    final roots = <String, YPost>{
+      for (final p in all)
+        if (p.replyTo == null) p.key: p,
+    };
+    final threads = <String, List<int>>{};
+    for (var i = 0; i < all.length; i++) {
+      final p = all[i];
+      if (p.template != YTemplate.reaction || p.mood == null) continue;
+      final parent = p.replyTo;
+      if (parent == null || !roots.containsKey(parent)) continue;
+      (threads[parent] ??= []).add(i);
+    }
+    if (threads.length < 2) return all;
+    final order = threads.keys.toList();
+    final firstIndex = {for (final k in order) k: threads[k]!.first};
+    order.sort((a, b) {
+      final byDate = roots[a]!.date.compareTo(roots[b]!.date);
+      return byDate != 0 ? byDate : firstIndex[a]!.compareTo(firstIndex[b]!);
+    });
+    final out = [...all];
+    final usedByDay = <(int, int, int, YMood), Set<int>>{};
+    for (final parent in order) {
+      final root = roots[parent]!;
+      final context = replyContextOf(root.template);
+      final indices = threads[parent]!;
+      final inThread = <YMood, Set<int>>{};
+      for (final i in indices) {
+        final p = out[i];
+        inThread
+            .putIfAbsent(p.mood!, () => <int>{})
+            .add(p.variant % reactionVariantsFor(p.mood!));
+      }
+      for (final i in indices) {
+        final p = out[i];
+        final mood = p.mood!;
+        final v = p.variant % reactionVariantsFor(mood);
+        final d = root.date;
+        final dayUsed = usedByDay.putIfAbsent(
+          (d.year, d.month, d.day, mood),
+          () => <int>{},
+        );
+        var kept = v;
+        if (dayUsed.contains(v)) {
+          final others = {...inThread[mood]!}..remove(v);
+          final pick = pickReplyVariant(
+            p,
+            (c) => replyFits(mood, c, context),
+            others,
+            avoid: dayUsed,
+          );
+          if (pick != null && !dayUsed.contains(pick)) {
+            kept = pick;
+            inThread[mood]!
+              ..remove(v)
+              ..add(pick);
+            out[i] = _withVariant(p, pick);
+          }
+        }
+        dayUsed.add(kept);
+      }
+    }
+    return out;
   }
 
   /// The nation's pundit: the same man all career, a different one next door.
@@ -3006,6 +3287,10 @@ abstract final class YFeed {
   ///
   /// Who piles in depends on the mood: good news brings the meme account and
   /// the fans, bad news brings the ex-pro and whoever is enjoying it.
+  ///
+  /// Each answers what [about] (the parent's own template by default) is,
+  /// in a wording no other of them uses (see [settleReplies]); league
+  /// points only come up when [points] are at stake.
   static List<YPost> repliesTo(
     YPost parent, {
     required YMood mood,
@@ -3014,6 +3299,8 @@ abstract final class YFeed {
     ResultStanding standing = ResultStanding.par,
     List<ResultStanding> history = const [],
     int heat = 0,
+    YTemplate? about,
+    bool points = false,
   }) {
     final voices = switch (mood) {
       YMood.elation => const [YVoice.meme, YVoice.fan],
@@ -3038,33 +3325,37 @@ abstract final class YFeed {
     // conversation by the part before the first `|`, so a reply keyed any
     // other way would land under an event of its own.
     final event = parent.key.split('|').first;
-    return [
-      for (final voice in voices.take(count))
-        () {
-          final persona = personaFor(voice, nation, seed, event);
-          // Our fury is the rival's fun: he answers it smug, never in the
-          // home fans' own words.
-          final rival = voice == YVoice.rival;
-          return _post(
-            voice: voice,
-            template: YTemplate.reaction,
-            args: const [],
-            date: parent.date,
-            key: '$event|re',
-            nation: nation,
-            seed: seed,
-            replyTo: parent.key,
-            mood: rival ? YMood.smugness : mood,
-            tone: rival
-                ? YTone.sour
-                : YCast.toneFor(
-                    persona,
-                    standing,
-                    YCast.stance(persona, history),
-                  ),
-          );
-        }(),
-    ];
+    return settleReplies(
+      [
+        for (final voice in voices.take(count))
+          () {
+            final persona = personaFor(voice, nation, seed, event);
+            // Our fury is the rival's fun: he answers it smug, never in the
+            // home fans' own words.
+            final rival = voice == YVoice.rival;
+            return _post(
+              voice: voice,
+              template: YTemplate.reaction,
+              args: const [],
+              date: parent.date,
+              key: '$event|re',
+              nation: nation,
+              seed: seed,
+              replyTo: parent.key,
+              mood: rival ? YMood.smugness : mood,
+              tone: rival
+                  ? YTone.sour
+                  : YCast.toneFor(
+                      persona,
+                      standing,
+                      YCast.stance(persona, history),
+                    ),
+            );
+          }(),
+      ],
+      replyContextOf(about ?? parent.template),
+      points: points,
+    );
   }
 
   /// The voices that answer a post when its thread is opened, in the order
@@ -3089,6 +3380,7 @@ abstract final class YFeed {
     YPost head, {
     required String nation,
     required int seed,
+    Iterable<YPost> shown = const [],
   }) {
     final event = head.key.split('|').first;
     final mood = head.template == YTemplate.reaction
@@ -3103,10 +3395,53 @@ abstract final class YFeed {
         : m == YMood.smugness
         ? YMood.fury
         : m;
+    // What the thread answers. A post of its own says (see [replyContextOf]);
+    // a reply does not know what it was answering, so the thread under it
+    // keeps to the wordings that fit wherever the reply's own does.
+    final contexts = head.template == YTemplate.reaction
+        ? [
+            for (final c in YReplyContext.values)
+              if (replyFits(mood, head.variant, c, points: true)) c,
+          ]
+        : [replyContextOf(head.template)];
+    bool fits(YMood m, int variant) =>
+        contexts.every((c) => replyFits(m, variant, c));
+    // Never the same words twice on one page: not within the thread, not
+    // the head's own, and, while there is another, not a reply the page
+    // already shows about the same event ([shown]).
+    final taken = <YMood, Set<int>>{};
+    if (head.template == YTemplate.reaction) {
+      taken[mood] = {head.variant % reactionVariantsFor(mood)};
+    }
+    final avoid = <YMood, Set<int>>{};
+    for (final p in shown) {
+      if (p.template != YTemplate.reaction || p.mood == null) continue;
+      avoid
+          .putIfAbsent(p.mood!, () => <int>{})
+          .add(p.variant % reactionVariantsFor(p.mood!));
+    }
+    YPost? settled(YPost p) {
+      final m = p.mood ?? YMood.shrug;
+      final used = taken.putIfAbsent(m, () => <int>{});
+      final pick = pickReplyVariant(
+        p,
+        (c) => fits(m, c),
+        used,
+        avoid: avoid[m] ?? const {},
+      );
+      if (pick == null) return null;
+      used.add(pick);
+      return pick == p.variant ? p : _withVariant(p, pick);
+    }
+
     for (var i = 0; i < count; i++) {
       final voice = threadVoices[(start + i) % threadVoices.length];
-      final key = '$event|th$i';
-      final reply = _post(
+      // Keyed off the HEAD, not only its event: two posts about one match
+      // opened on the very same conversation (a tester saw it), voice for
+      // voice and word for word. The head's key starts with the event, so
+      // the replies still file under it.
+      final key = '${head.key}|th$i';
+      final drawn = _post(
         voice: voice,
         template: YTemplate.reaction,
         args: const [],
@@ -3116,17 +3451,19 @@ abstract final class YFeed {
         seed: seed,
         replyTo: head.key,
         mood: moodFor(voice, mood),
-        as: personaFor(voice, nation, seed, key),
+        as: personaFor(voice, nation, seed, '$event|th$i|${head.key}'),
       );
-      if (reply.handle == head.handle) continue;
+      if (drawn.handle == head.handle) continue;
+      final reply = settled(drawn);
+      if (reply == null) continue;
       out.add((post: reply, depth: 0));
       // Somebody answers the answer, now and then: the rival's gloating
       // draws a home fan, anybody else draws the ex-pro or a fan.
       if (varietySeed('nest|${reply.key}') % 3 != 0) continue;
       final back = voice == YVoice.fan ? YVoice.expro : YVoice.fan;
-      final nestKey = '$event|th$i|n';
-      out.add((
-        post: _post(
+      final nestKey = '$key|n';
+      final nested = settled(
+        _post(
           voice: back,
           template: YTemplate.reaction,
           args: const [],
@@ -3136,10 +3473,10 @@ abstract final class YFeed {
           seed: seed,
           replyTo: reply.key,
           mood: voice == YVoice.rival ? YMood.fury : moodFor(back, mood),
-          as: personaFor(back, nation, seed, nestKey),
+          as: personaFor(back, nation, seed, '$event|th$i|n|${head.key}'),
         ),
-        depth: 1,
-      ));
+      );
+      if (nested != null) out.add((post: nested, depth: 1));
     }
     return out;
   }
