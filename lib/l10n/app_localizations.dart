@@ -26632,12 +26632,6 @@ abstract class AppLocalizations {
   /// **'No medals yet.'**
   String get mgrRankNoMedals;
 
-  /// All-time manager ranking, expanded row: the manager's results.
-  ///
-  /// In en, this message translates to:
-  /// **'Won {won} · Drawn {drawn} · Lost {lost}'**
-  String mgrRankRecord(int won, int drawn, int lost);
-
   /// All-time manager ranking: how the table is ordered.
   ///
   /// In en, this message translates to:

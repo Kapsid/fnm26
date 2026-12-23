@@ -17863,11 +17863,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mgrRankNoMedals => 'Пока без медалей.';
 
   @override
-  String mgrRankRecord(int won, int drawn, int lost) {
-    return 'Победы $won · Ничьи $drawn · Поражения $lost';
-  }
-
-  @override
   String get mgrRankNote =>
       'Порядок по очкам за медали с учётом престижа турнира, затем титулы, процент побед и матчи.';
 

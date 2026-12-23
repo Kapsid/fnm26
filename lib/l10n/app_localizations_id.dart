@@ -17531,11 +17531,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get mgrRankNoMedals => 'Belum ada medali.';
 
   @override
-  String mgrRankRecord(int won, int drawn, int lost) {
-    return 'Menang $won · Seri $drawn · Kalah $lost';
-  }
-
-  @override
   String get mgrRankNote =>
       'Diurutkan menurut poin medali yang ditimbang dengan gengsi turnamen, lalu gelar, persentase menang, dan jumlah laga.';
 

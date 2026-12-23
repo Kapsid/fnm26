@@ -17570,11 +17570,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mgrRankNoMedals => 'Még nincs érem.';
 
   @override
-  String mgrRankRecord(int won, int drawn, int lost) {
-    return 'Győzelem $won · Döntetlen $drawn · Vereség $lost';
-  }
-
-  @override
   String get mgrRankNote =>
       'Sorrend a torna presztízsével súlyozott érempontok alapján, majd címek, győzelmi arány és mérkőzések.';
 

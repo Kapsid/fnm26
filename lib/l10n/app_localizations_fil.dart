@@ -17638,11 +17638,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get mgrRankNoMedals => 'Wala pang medalya.';
 
   @override
-  String mgrRankRecord(int won, int drawn, int lost) {
-    return 'Panalo $won · Tabla $drawn · Talo $lost';
-  }
-
-  @override
   String get mgrRankNote =>
       'Niraranggo ayon sa puntos ng medalya batay sa prestihiyo ng torneo, saka titulo, porsiyento ng panalo at laro.';
 

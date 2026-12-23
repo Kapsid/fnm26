@@ -17951,11 +17951,6 @@ class AppLocalizationsHr extends AppLocalizations {
   String get mgrRankNoMedals => 'Još nema medalja.';
 
   @override
-  String mgrRankRecord(int won, int drawn, int lost) {
-    return 'Pobjede $won · Neriješeno $drawn · Porazi $lost';
-  }
-
-  @override
   String get mgrRankNote =>
       'Poredak po bodovima za medalje ponderiranima prestižem turnira, zatim naslovi, postotak pobjeda i utakmice.';
 

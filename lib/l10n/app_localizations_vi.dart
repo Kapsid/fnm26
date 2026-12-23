@@ -17467,11 +17467,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mgrRankNoMedals => 'Chưa có huy chương.';
 
   @override
-  String mgrRankRecord(int won, int drawn, int lost) {
-    return 'Thắng $won · Hòa $drawn · Thua $lost';
-  }
-
-  @override
   String get mgrRankNote =>
       'Xếp theo điểm huy chương tính theo uy tín giải đấu, rồi đến danh hiệu, tỷ lệ thắng và số trận.';
 

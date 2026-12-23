@@ -17909,11 +17909,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mgrRankNoMedals => 'لا ميداليات بعد.';
 
   @override
-  String mgrRankRecord(int won, int drawn, int lost) {
-    return 'فوز $won · تعادل $drawn · خسارة $lost';
-  }
-
-  @override
   String get mgrRankNote =>
       'الترتيب حسب نقاط الميداليات الموزونة بمكانة البطولة، ثم الألقاب ونسبة الفوز وعدد المباريات.';
 

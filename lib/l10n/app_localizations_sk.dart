@@ -18033,11 +18033,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get mgrRankNoMedals => 'Zatiaľ žiadne medaily.';
 
   @override
-  String mgrRankRecord(int won, int drawn, int lost) {
-    return 'Výhry $won · Remízy $drawn · Prehry $lost';
-  }
-
-  @override
   String get mgrRankNote =>
       'Poradie podľa bodov za medaily vážených prestížou turnaja, potom tituly, podiel výhier a zápasy.';
 

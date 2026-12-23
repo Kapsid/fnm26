@@ -17692,11 +17692,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get mgrRankNoMedals => 'Ei vielä mitaleja.';
 
   @override
-  String mgrRankRecord(int won, int drawn, int lost) {
-    return 'Voitot $won · Tasapelit $drawn · Tappiot $lost';
-  }
-
-  @override
   String get mgrRankNote =>
       'Järjestys mitalipisteiden mukaan turnauksen arvostuksella painotettuna, sitten mestaruudet, voittoprosentti ja ottelut.';
 

@@ -17719,11 +17719,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get mgrRankNoMedals => 'Κανένα μετάλλιο ακόμη.';
 
   @override
-  String mgrRankRecord(int won, int drawn, int lost) {
-    return 'Νίκες $won · Ισοπαλίες $drawn · Ήττες $lost';
-  }
-
-  @override
   String get mgrRankNote =>
       'Κατάταξη με βαθμούς μεταλλίων σταθμισμένους με το κύρος του τουρνουά, μετά τίτλοι, ποσοστό νικών και αγώνες.';
 

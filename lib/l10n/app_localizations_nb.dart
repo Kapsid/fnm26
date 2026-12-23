@@ -17621,11 +17621,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mgrRankNoMedals => 'Ingen medaljer ennå.';
 
   @override
-  String mgrRankRecord(int won, int drawn, int lost) {
-    return 'Seire $won · Uavgjort $drawn · Tap $lost';
-  }
-
-  @override
   String get mgrRankNote =>
       'Rangert etter medaljepoeng vektet etter turneringens prestisje, deretter titler, seiersprosent og kamper.';
 

@@ -17529,11 +17529,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mgrRankNoMedals => 'Henüz madalya yok.';
 
   @override
-  String mgrRankRecord(int won, int drawn, int lost) {
-    return 'Galibiyet $won · Beraberlik $drawn · Mağlubiyet $lost';
-  }
-
-  @override
   String get mgrRankNote =>
       'Turnuva prestijine göre ağırlıklı madalya puanına, ardından kupalara, galibiyet oranına ve maçlara göre sıralanır.';
 

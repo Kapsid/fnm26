@@ -17030,11 +17030,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mgrRankNoMedals => '아직 메달이 없습니다.';
 
   @override
-  String mgrRankRecord(int won, int drawn, int lost) {
-    return '$won승 · $drawn무 · $lost패';
-  }
-
-  @override
   String get mgrRankNote => '대회 위상으로 가중한 메달 점수 순, 그다음 우승 횟수, 승률, 경기 수.';
 
   @override

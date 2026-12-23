@@ -18038,11 +18038,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get mgrRankNoMedals => 'Încă nicio medalie.';
 
   @override
-  String mgrRankRecord(int won, int drawn, int lost) {
-    return 'Victorii $won · Egaluri $drawn · Înfrângeri $lost';
-  }
-
-  @override
   String get mgrRankNote =>
       'Ordonați după punctele pentru medalii ponderate cu prestigiul turneului, apoi titluri, procent de victorii și meciuri.';
 

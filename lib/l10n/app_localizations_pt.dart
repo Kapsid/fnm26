@@ -17731,11 +17731,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mgrRankNoMedals => 'Ainda sem medalhas.';
 
   @override
-  String mgrRankRecord(int won, int drawn, int lost) {
-    return 'Vitórias $won · Empates $drawn · Derrotas $lost';
-  }
-
-  @override
   String get mgrRankNote =>
       'Ordenados por pontos de medalhas ponderados pelo prestígio do torneio, depois títulos, percentagem de vitórias e jogos.';
 

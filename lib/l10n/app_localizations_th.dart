@@ -17302,11 +17302,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mgrRankNoMedals => 'ยังไม่มีเหรียญ';
 
   @override
-  String mgrRankRecord(int won, int drawn, int lost) {
-    return 'ชนะ $won · เสมอ $drawn · แพ้ $lost';
-  }
-
-  @override
   String get mgrRankNote =>
       'เรียงตามแต้มเหรียญที่ถ่วงด้วยศักดิ์ศรีของรายการ แล้วตามจำนวนแชมป์ อัตราชนะ และจำนวนนัด';
 

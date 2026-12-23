@@ -16993,11 +16993,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mgrRankNoMedals => '暂无奖牌。';
 
   @override
-  String mgrRankRecord(int won, int drawn, int lost) {
-    return '$won胜 · $drawn平 · $lost负';
-  }
-
-  @override
   String get mgrRankNote => '按经赛事声望加权的奖牌积分排名，其次为冠军数、胜率和场次。';
 
   @override

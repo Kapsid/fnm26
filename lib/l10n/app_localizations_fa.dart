@@ -17603,11 +17603,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mgrRankNoMedals => 'هنوز مدالی نیست.';
 
   @override
-  String mgrRankRecord(int won, int drawn, int lost) {
-    return 'برد $won · مساوی $drawn · باخت $lost';
-  }
-
-  @override
   String get mgrRankNote =>
       'رتبه‌بندی بر اساس امتیاز مدال‌ها با وزن اعتبار تورنمنت، سپس عناوین، درصد برد و بازی‌ها.';
 
