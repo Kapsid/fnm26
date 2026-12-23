@@ -74,6 +74,8 @@ class MatchDressing {
               switch (cup.index) {
                 0 => const Color(0xFFE8CB91),
                 1 => const Color(0xFFB9EBA6),
+                // The South Asia Cup's saffron.
+                4 => const Color(0xFFFFC98A),
                 _ => const Color(0xFFF6C27A),
               },
         );

@@ -6070,5 +6070,8 @@
   "ballotSub": "세계 대표팀 감독의 한 명으로서 당신도 투표권이 있습니다. 상위 3명을 고르세요: 5, 3, 1점.",
   "ballotCast": "투표하기",
   "ballotSkip": "투표 안 함",
-  "achManagerOfYearDesc": "연말 시상식에서 올해의 감독으로 선정되기."
+  "achManagerOfYearDesc": "연말 시상식에서 올해의 감독으로 선정되기.",
+  "compSouthAsiaCup": "남아시아컵",
+  "matchTinySouthAsia": "남아시아",
+  "tourZoneSouthAsia": "남아시아"
 }

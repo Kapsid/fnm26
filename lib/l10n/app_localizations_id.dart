@@ -23948,4 +23948,13 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get achManagerOfYearDesc =>
       'Terpilih sebagai Pelatih Terbaik di gala akhir tahun.';
+
+  @override
+  String get compSouthAsiaCup => 'Piala Asia Selatan';
+
+  @override
+  String get matchTinySouthAsia => 'AS Sel.';
+
+  @override
+  String get tourZoneSouthAsia => 'ASIA SELATAN';
 }

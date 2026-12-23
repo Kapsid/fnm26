@@ -24251,4 +24251,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get achManagerOfYearDesc =>
       'Être élu sélectionneur de l\'année lors du gala de fin d\'année.';
+
+  @override
+  String get compSouthAsiaCup => 'Coupe d\'Asie du Sud';
+
+  @override
+  String get matchTinySouthAsia => 'Asie Sud';
+
+  @override
+  String get tourZoneSouthAsia => 'ASIE DU SUD';
 }

@@ -23891,4 +23891,13 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get achManagerOfYearDesc =>
       'Được bầu là HLV xuất sắc nhất năm tại lễ trao giải cuối năm.';
+
+  @override
+  String get compSouthAsiaCup => 'Cúp Nam Á';
+
+  @override
+  String get matchTinySouthAsia => 'Nam Á';
+
+  @override
+  String get tourZoneSouthAsia => 'NAM Á';
 }

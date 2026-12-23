@@ -24090,4 +24090,13 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get achManagerOfYearDesc =>
       'Mapangalanang Coach ng Taon sa gala sa pagtatapos ng taon.';
+
+  @override
+  String get compSouthAsiaCup => 'Kopa ng Timog Asya';
+
+  @override
+  String get matchTinySouthAsia => 'T. Asya';
+
+  @override
+  String get tourZoneSouthAsia => 'TIMOG ASYA';
 }

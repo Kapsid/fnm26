@@ -222,6 +222,7 @@ Map<String, String> _byEnglishName(AppLocalizations l) => {
   RegionalCups.southeastAsia.name: l.compSoutheastAsianChampionship,
   RegionalCups.southernAfrica.name: l.compSouthernAfricanCup,
   RegionalCups.panArab.name: l.compPanArabCup,
+  RegionalCups.southAsia.name: l.compSouthAsiaCup,
   'Intercontinental Play-off': l.compIntercontinentalPlayoff,
   // Africa's, Asia's and Oceania's own qualifying play-off steps
   // (`ConfedPlayoffs.name`).
@@ -331,6 +332,7 @@ List<(String, String)> _gameNames(AppLocalizations l) => [
   (RegionalCups.southeastAsia.name, l.compSoutheastAsianChampionship),
   (RegionalCups.southernAfrica.name, l.compSouthernAfricanCup),
   (RegionalCups.panArab.name, l.compPanArabCup),
+  (RegionalCups.southAsia.name, l.compSouthAsiaCup),
 ];
 
 /// [withWorldNames] for copy written earlier in the active world's language

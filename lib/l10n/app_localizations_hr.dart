@@ -24394,4 +24394,13 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get achManagerOfYearDesc =>
       'Budi proglašen izbornikom godine na gali na kraju godine.';
+
+  @override
+  String get compSouthAsiaCup => 'Južnoazijski kup';
+
+  @override
+  String get matchTinySouthAsia => 'J. Azija';
+
+  @override
+  String get tourZoneSouthAsia => 'JUŽNA AZIJA';
 }

@@ -24495,4 +24495,13 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get achManagerOfYearDesc =>
       'Fii desemnat selecționerul anului la gala de la final de an.';
+
+  @override
+  String get compSouthAsiaCup => 'Cupa Asiei de Sud';
+
+  @override
+  String get matchTinySouthAsia => 'Asia Sud';
+
+  @override
+  String get tourZoneSouthAsia => 'ASIA DE SUD';
 }

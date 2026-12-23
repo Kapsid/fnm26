@@ -24049,4 +24049,13 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get achManagerOfYearDesc =>
       'Bliv kåret som årets landstræner ved gallaen ved årets afslutning.';
+
+  @override
+  String get compSouthAsiaCup => 'Den sydasiatiske pokal';
+
+  @override
+  String get matchTinySouthAsia => 'Sydasien';
+
+  @override
+  String get tourZoneSouthAsia => 'SYDASIEN';
 }

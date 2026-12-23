@@ -6070,5 +6070,8 @@
   "ballotSub": "Som en av världens förbundskaptener har du en röst. Välj din topp tre: 5, 3 och 1 poäng.",
   "ballotCast": "Rösta",
   "ballotSkip": "Rösta inte",
-  "achManagerOfYearDesc": "Bli utsedd till årets förbundskapten på galan vid årets slut."
+  "achManagerOfYearDesc": "Bli utsedd till årets förbundskapten på galan vid årets slut.",
+  "compSouthAsiaCup": "Sydasiatiska cupen",
+  "matchTinySouthAsia": "Sydasien",
+  "tourZoneSouthAsia": "SYDASIEN"
 }

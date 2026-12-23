@@ -23219,4 +23219,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get achManagerOfYearDesc => '年末のガラで年間最優秀監督に選ばれる。';
+
+  @override
+  String get compSouthAsiaCup => '南アジア杯';
+
+  @override
+  String get matchTinySouthAsia => '南アジア';
+
+  @override
+  String get tourZoneSouthAsia => '南アジア';
 }

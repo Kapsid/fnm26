@@ -6070,5 +6070,8 @@
   "ballotSub": "Jako jeden z selekcjonerów świata masz głos. Wybierz swoją trójkę: 5, 3 i 1 punkt.",
   "ballotCast": "Oddaj głos",
   "ballotSkip": "Nie głosuj",
-  "achManagerOfYearDesc": "Zostań trenerem roku na gali na koniec roku."
+  "achManagerOfYearDesc": "Zostań trenerem roku na gali na koniec roku.",
+  "compSouthAsiaCup": "Puchar Azji Południowej",
+  "matchTinySouthAsia": "Azja Płd.",
+  "tourZoneSouthAsia": "AZJA POŁUDNIOWA"
 }

@@ -24123,4 +24123,13 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get achManagerOfYearDesc =>
       'Бъди избран за треньор на годината на галата в края на годината.';
+
+  @override
+  String get compSouthAsiaCup => 'Купа на Южна Азия';
+
+  @override
+  String get matchTinySouthAsia => 'Ю. Азия';
+
+  @override
+  String get tourZoneSouthAsia => 'ЮЖНА АЗИЯ';
 }

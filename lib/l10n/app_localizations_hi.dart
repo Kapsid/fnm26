@@ -23946,4 +23946,13 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get achManagerOfYearDesc =>
       'साल के अंत के समारोह में वर्ष के सर्वश्रेष्ठ कोच चुने जाएँ।';
+
+  @override
+  String get compSouthAsiaCup => 'दक्षिण एशिया कप';
+
+  @override
+  String get matchTinySouthAsia => 'द. एशिया';
+
+  @override
+  String get tourZoneSouthAsia => 'दक्षिण एशिया';
 }

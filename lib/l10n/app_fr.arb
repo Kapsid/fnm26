@@ -6070,5 +6070,8 @@
   "ballotSub": "En tant que sélectionneur, vous faites partie des votants. Choisissez votre trio : 5, 3 et 1 point.",
   "ballotCast": "Voter",
   "ballotSkip": "Ne pas voter",
-  "achManagerOfYearDesc": "Être élu sélectionneur de l'année lors du gala de fin d'année."
+  "achManagerOfYearDesc": "Être élu sélectionneur de l'année lors du gala de fin d'année.",
+  "compSouthAsiaCup": "Coupe d'Asie du Sud",
+  "matchTinySouthAsia": "Asie Sud",
+  "tourZoneSouthAsia": "ASIE DU SUD"
 }

@@ -6070,5 +6070,8 @@
   "ballotSub": "به عنوان یکی از سرمربیان تیم‌های ملی جهان، حق رأی دارید. سه نفر برتر خود را انتخاب کنید: ۵، ۳ و ۱ امتیاز.",
   "ballotCast": "ثبت رأی",
   "ballotSkip": "رأی نمی‌دهم",
-  "achManagerOfYearDesc": "در جشن پایان سال مربی سال شوید."
+  "achManagerOfYearDesc": "در جشن پایان سال مربی سال شوید.",
+  "compSouthAsiaCup": "جام جنوب آسیا",
+  "matchTinySouthAsia": "ج.آسیا",
+  "tourZoneSouthAsia": "جنوب آسیا"
 }

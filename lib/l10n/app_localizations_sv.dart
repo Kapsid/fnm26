@@ -24041,4 +24041,13 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get achManagerOfYearDesc =>
       'Bli utsedd till årets förbundskapten på galan vid årets slut.';
+
+  @override
+  String get compSouthAsiaCup => 'Sydasiatiska cupen';
+
+  @override
+  String get matchTinySouthAsia => 'Sydasien';
+
+  @override
+  String get tourZoneSouthAsia => 'SYDASIEN';
 }

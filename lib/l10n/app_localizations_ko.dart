@@ -23286,4 +23286,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get achManagerOfYearDesc => '연말 시상식에서 올해의 감독으로 선정되기.';
+
+  @override
+  String get compSouthAsiaCup => '남아시아컵';
+
+  @override
+  String get matchTinySouthAsia => '남아시아';
+
+  @override
+  String get tourZoneSouthAsia => '남아시아';
 }

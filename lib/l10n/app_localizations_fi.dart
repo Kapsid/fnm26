@@ -24128,4 +24128,13 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get achManagerOfYearDesc =>
       'Tule valituksi vuoden päävalmentajaksi vuoden lopun gaalassa.';
+
+  @override
+  String get compSouthAsiaCup => 'Etelä-Aasian cup';
+
+  @override
+  String get matchTinySouthAsia => 'E-Aasia';
+
+  @override
+  String get tourZoneSouthAsia => 'ETELÄ-AASIA';
 }

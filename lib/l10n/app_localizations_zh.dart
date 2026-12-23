@@ -23206,4 +23206,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get achManagerOfYearDesc => '在年终盛典上当选年度最佳主帅。';
+
+  @override
+  String get compSouthAsiaCup => '南亚杯';
+
+  @override
+  String get matchTinySouthAsia => '南亚';
+
+  @override
+  String get tourZoneSouthAsia => '南亚';
 }

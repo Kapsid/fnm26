@@ -6070,5 +6070,8 @@
   "ballotSub": "Als einer der Nationaltrainer der Welt haben Sie eine Stimme. Wählen Sie Ihre ersten drei: 5, 3 und 1 Punkt.",
   "ballotCast": "Stimme abgeben",
   "ballotSkip": "Nicht abstimmen",
-  "achManagerOfYearDesc": "Werden Sie bei der Gala zum Jahresende Trainer des Jahres."
+  "achManagerOfYearDesc": "Werden Sie bei der Gala zum Jahresende Trainer des Jahres.",
+  "compSouthAsiaCup": "Südasienpokal",
+  "matchTinySouthAsia": "Südasien",
+  "tourZoneSouthAsia": "SÜDASIEN"
 }

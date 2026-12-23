@@ -36734,6 +36734,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Be named Manager of the Year at the year-end gala.'**
   String get achManagerOfYearDesc;
+
+  /// Competition name: the regional cup of the South Asian nations, an invented name (never the real tournament's).
+  ///
+  /// In en, this message translates to:
+  /// **'South Asia Cup'**
+  String get compSouthAsiaCup;
+
+  /// Very short tag for the South Asia Cup on small fixture tiles.
+  ///
+  /// In en, this message translates to:
+  /// **'S. Asia'**
+  String get matchTinySouthAsia;
+
+  /// Tournaments screen: the zone line of the South Asia Cup's tile (the nations of South Asia).
+  ///
+  /// In en, this message translates to:
+  /// **'SOUTH ASIA'**
+  String get tourZoneSouthAsia;
 }
 
 class _AppLocalizationsDelegate

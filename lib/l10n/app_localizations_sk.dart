@@ -24475,4 +24475,13 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get achManagerOfYearDesc =>
       'Získajte ocenenie tréner roka na galavečere na konci roka.';
+
+  @override
+  String get compSouthAsiaCup => 'Pohár južnej Ázie';
+
+  @override
+  String get matchTinySouthAsia => 'J. Ázia';
+
+  @override
+  String get tourZoneSouthAsia => 'JUŽNÁ ÁZIA';
 }

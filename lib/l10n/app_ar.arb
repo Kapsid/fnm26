@@ -6070,5 +6070,8 @@
   "ballotSub": "بصفتك أحد مدربي المنتخبات في العالم، لديك صوت. اختر أفضل ثلاثة: 5 و3 ونقطة واحدة.",
   "ballotCast": "صوّت",
   "ballotSkip": "لا تصوّت",
-  "achManagerOfYearDesc": "كن مدرب العام في حفل نهاية العام."
+  "achManagerOfYearDesc": "كن مدرب العام في حفل نهاية العام.",
+  "compSouthAsiaCup": "كأس جنوب آسيا",
+  "matchTinySouthAsia": "ج.آسيا",
+  "tourZoneSouthAsia": "جنوب آسيا"
 }

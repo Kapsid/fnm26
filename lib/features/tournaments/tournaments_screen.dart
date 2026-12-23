@@ -139,6 +139,7 @@ String _zoneGulf(AppLocalizations l) => l.tourZoneGulf;
 String _zoneSoutheastAsia(AppLocalizations l) => l.tourZoneSoutheastAsia;
 String _zoneSouthernAfrica(AppLocalizations l) => l.tourZoneSouthernAfrica;
 String _zoneArabWorld(AppLocalizations l) => l.tourZoneArabWorld;
+String _zoneSouthAsia(AppLocalizations l) => l.tourZoneSouthAsia;
 String _zoneFriendlyCup(AppLocalizations l) =>
     l.ftourHeading.capsIn(l.localeName);
 
@@ -566,13 +567,15 @@ class TournamentsScreen extends ConsumerWidget {
           0 => _zoneGulf,
           1 => _zoneSoutheastAsia,
           2 => _zoneSouthernAfrica,
-          _ => _zoneArabWorld,
+          3 => _zoneArabWorld,
+          _ => _zoneSouthAsia,
         },
         icon: switch (cup.index) {
           0 => Icons.waves_rounded,
           1 => Icons.forest_rounded,
           2 => Icons.wb_twilight_rounded,
-          _ => Icons.terrain_rounded,
+          3 => Icons.terrain_rounded,
+          _ => Icons.landscape_rounded,
         },
       ),
       status: status,

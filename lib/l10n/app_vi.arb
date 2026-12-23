@@ -6070,5 +6070,8 @@
   "ballotSub": "Là một trong các HLV đội tuyển quốc gia trên thế giới, bạn có quyền bầu chọn. Hãy chọn top 3: 5, 3 và 1 điểm.",
   "ballotCast": "Bỏ phiếu",
   "ballotSkip": "Không bầu",
-  "achManagerOfYearDesc": "Được bầu là HLV xuất sắc nhất năm tại lễ trao giải cuối năm."
+  "achManagerOfYearDesc": "Được bầu là HLV xuất sắc nhất năm tại lễ trao giải cuối năm.",
+  "compSouthAsiaCup": "Cúp Nam Á",
+  "matchTinySouthAsia": "Nam Á",
+  "tourZoneSouthAsia": "NAM Á"
 }

@@ -6070,5 +6070,8 @@
   "ballotSub": "Som en af verdens landstrænere har du en stemme. Vælg din top tre: 5, 3 og 1 point.",
   "ballotCast": "Afgiv stemme",
   "ballotSkip": "Stem ikke",
-  "achManagerOfYearDesc": "Bliv kåret som årets landstræner ved gallaen ved årets afslutning."
+  "achManagerOfYearDesc": "Bliv kåret som årets landstræner ved gallaen ved årets afslutning.",
+  "compSouthAsiaCup": "Den sydasiatiske pokal",
+  "matchTinySouthAsia": "Sydasien",
+  "tourZoneSouthAsia": "SYDASIEN"
 }

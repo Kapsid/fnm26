@@ -6070,5 +6070,8 @@
   "ballotSub": "Dünyanın milli takım hocalarından biri olarak oy hakkın var. İlk üçünü seç: 5, 3 ve 1 puan.",
   "ballotCast": "Oy ver",
   "ballotSkip": "Oy verme",
-  "achManagerOfYearDesc": "Yıl sonu galasında Yılın Teknik Direktörü seçil."
+  "achManagerOfYearDesc": "Yıl sonu galasında Yılın Teknik Direktörü seçil.",
+  "compSouthAsiaCup": "Güney Asya Kupası",
+  "matchTinySouthAsia": "G. Asya",
+  "tourZoneSouthAsia": "GÜNEY ASYA"
 }

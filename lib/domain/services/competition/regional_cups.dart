@@ -199,11 +199,31 @@ abstract final class RegionalCups {
     quadrennial: true,
   );
 
+  /// The South Asia Cup (release 1.2.3): the seven nations of South Asia
+  /// (Afghanistan left the region's federation in 2015 for Central Asia's).
+  /// Every second December, like the Gulf Cup, at one host: two groups (four
+  /// and three, one round), the top two of each to one-off semi-finals
+  /// (A1-B2, B1-A2), then the final; no third-place match.
+  static const RegionalCup southAsia = (
+    index: 4,
+    name: 'South Asia Cup',
+    letter: 'I',
+    memberCodes: ['IND', 'BAN', 'NEP', 'MDV', 'SRI', 'BHU', 'PAK'],
+    fieldSize: 7,
+    hosted: true,
+    twoLegged: false,
+    groups: 2,
+    midYear: false,
+    prelims: false,
+    quadrennial: false,
+  );
+
   static const List<RegionalCup> all = [
     gulf,
     southeastAsia,
     southernAfrica,
     panArab,
+    southAsia,
   ];
 
   /// The regional cups [code] is a member of, in [all]'s order (a Gulf side
@@ -336,9 +356,15 @@ abstract final class RegionalCups {
   /// The edition column of [cup]'s [slot] in a cycle: two per December cup
   /// (0-1 the Gulf's, 2-3 Southeast Asia's), three for the Southern African
   /// Cup (4-6), which comes after them.
-  /// The Pan-Arab Cup's single edition comes after them all (7).
+  /// The Pan-Arab Cup's single edition comes after them all (7), then the
+  /// South Asia Cup's two (8-9).
   static int editionOf(RegionalCup cup, int slot) =>
-      (cup.index < 3 ? cup.index * 2 : 7) + slot;
+      (switch (cup.index) {
+        < 3 => cup.index * 2,
+        3 => 7,
+        _ => 8,
+      }) +
+      slot;
 
   /// The day the field is drawn: 1 October of a December cup's year, 1 May
   /// of a mid-year cup's. An edition whose draw day was missed (a save that
@@ -576,7 +602,10 @@ abstract final class RegionalCups {
   ///
   /// The Pan-Arab Cup's rotation keeps to its usual hosts: the Gulf, Jordan,
   /// Iraq, Egypt and the Maghreb's three.
+  ///
+  /// Bhutan has never staged the South Asia Cup.
   static const Set<String> _neverHosts = {
+    'BHU',
     'YEM',
     'SYR',
     'LIB',

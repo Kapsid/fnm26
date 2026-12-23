@@ -24173,4 +24173,13 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get achManagerOfYearDesc =>
       'Αναδείξου προπονητής της χρονιάς στο γκαλά στο τέλος της χρονιάς.';
+
+  @override
+  String get compSouthAsiaCup => 'Κύπελλο Νότιας Ασίας';
+
+  @override
+  String get matchTinySouthAsia => 'Ν. Ασία';
+
+  @override
+  String get tourZoneSouthAsia => 'ΝΟΤΙΑ ΑΣΙΑ';
 }

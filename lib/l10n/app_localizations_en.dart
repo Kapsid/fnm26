@@ -24092,4 +24092,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get achManagerOfYearDesc =>
       'Be named Manager of the Year at the year-end gala.';
+
+  @override
+  String get compSouthAsiaCup => 'South Asia Cup';
+
+  @override
+  String get matchTinySouthAsia => 'S. Asia';
+
+  @override
+  String get tourZoneSouthAsia => 'SOUTH ASIA';
 }

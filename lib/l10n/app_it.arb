@@ -6070,5 +6070,8 @@
   "ballotSub": "Come uno dei ct del mondo hai diritto di voto. Scegli i tuoi primi tre: 5, 3 e 1 punto.",
   "ballotCast": "Vota",
   "ballotSkip": "Non votare",
-  "achManagerOfYearDesc": "Vieni eletto commissario tecnico dell'anno al galà di fine anno."
+  "achManagerOfYearDesc": "Vieni eletto commissario tecnico dell'anno al galà di fine anno.",
+  "compSouthAsiaCup": "Coppa dell'Asia meridionale",
+  "matchTinySouthAsia": "Asia Sud",
+  "tourZoneSouthAsia": "ASIA MERIDIONALE"
 }

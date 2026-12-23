@@ -23668,4 +23668,13 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get achManagerOfYearDesc =>
       'ได้รับเลือกเป็นโค้ชแห่งปีในงานกาล่าปลายปี';
+
+  @override
+  String get compSouthAsiaCup => 'เซาท์เอเชียคัพ';
+
+  @override
+  String get matchTinySouthAsia => 'เอเชียใต้';
+
+  @override
+  String get tourZoneSouthAsia => 'เอเชียใต้';
 }

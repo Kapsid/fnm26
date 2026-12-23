@@ -6070,5 +6070,8 @@
   "ballotSub": "Ako jeden z reprezentačných trénerov sveta máte hlas. Vyberte svoju prvú trojku: 5, 3 a 1 bod.",
   "ballotCast": "Odoslať hlas",
   "ballotSkip": "Nehlasovať",
-  "achManagerOfYearDesc": "Získajte ocenenie tréner roka na galavečere na konci roka."
+  "achManagerOfYearDesc": "Získajte ocenenie tréner roka na galavečere na konci roka.",
+  "compSouthAsiaCup": "Pohár južnej Ázie",
+  "matchTinySouthAsia": "J. Ázia",
+  "tourZoneSouthAsia": "JUŽNÁ ÁZIA"
 }

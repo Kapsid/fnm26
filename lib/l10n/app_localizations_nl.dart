@@ -24157,4 +24157,13 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get achManagerOfYearDesc =>
       'Word bondscoach van het jaar op het gala aan het eind van het jaar.';
+
+  @override
+  String get compSouthAsiaCup => 'Zuid-Aziatische Beker';
+
+  @override
+  String get matchTinySouthAsia => 'Zuid-Azië';
+
+  @override
+  String get tourZoneSouthAsia => 'ZUID-AZIË';
 }

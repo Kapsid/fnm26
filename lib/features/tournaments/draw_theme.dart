@@ -26,6 +26,9 @@ enum DrawMotif {
   /// A wide horizon of level contour lines: the Southern African Cup.
   contours,
 
+  /// Rows of gentle monsoon waves: the South Asia Cup.
+  waves,
+
   /// A fine square grid: the Nations Cup and the youth draws.
   grid,
 }
@@ -60,7 +63,8 @@ class DrawTheme {
 
   /// A regional cup's draw ([index] into `RegionalCups.all`): the Gulf
   /// Cup's dune lines, the Southeast Asian Championship's ripples, the
-  /// Southern African Cup's contours, the Pan-Arab Cup's dunes.
+  /// Southern African Cup's contours, the Pan-Arab Cup's dunes, the South
+  /// Asia Cup's waves.
   factory DrawTheme.regional(
     int index, {
     required String title,
@@ -70,7 +74,8 @@ class DrawTheme {
       0 => DrawMotif.dunes,
       1 => DrawMotif.ripples,
       2 => DrawMotif.contours,
-      _ => DrawMotif.dunes,
+      3 => DrawMotif.dunes,
+      _ => DrawMotif.waves,
     },
     title: title,
     subtitle: subtitle,
@@ -165,6 +170,15 @@ class DrawMotifPainter extends CustomPainter {
           final path = Path()..moveTo(0, y);
           for (var x = 0.0; x <= size.width; x += 8) {
             path.lineTo(x, y + sin(x / 140 + i) * 2);
+          }
+          canvas.drawPath(path, p);
+        }
+      case DrawMotif.waves:
+        for (var i = 0; i < 4; i++) {
+          final base = size.height * (0.4 + i * 0.17);
+          final path = Path()..moveTo(0, base);
+          for (var x = 0.0; x <= size.width; x += 4) {
+            path.lineTo(x, base + sin(x / 16 + i * 0.9) * 2.5);
           }
           canvas.drawPath(path, p);
         }

@@ -571,6 +571,7 @@ final List<(String, Locale, CabinetShareData)> _cabinetsLocalized = [
               'Mistrovství jihovýchodní Asie',
               'Pohár jižní Afriky',
               'Panarabský pohár',
+              'Pohár jižní Asie',
             ][i],
             asset: t.asset,
             wins: [

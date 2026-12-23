@@ -22,10 +22,14 @@ import 'package:fnm/domain/services/competition/regional_history.dart';
 /// a save already holds ([corrected]: the 1964 runner-up and every third
 /// place were filed wrong or missing).
 ///
+/// Version 3 (2026-12-23) files the South Asia Cup's real editions (release
+/// 1.2.3), so a save made before it shows the cup's roll of honour as soon
+/// as it is opened.
+///
 /// The youth championships need no pass: their real editions are read from
 /// the data on every view (`YouthRealHistory.withSaved`), never stored.
 abstract final class RealHistoryBackfill {
-  static const version = 2;
+  static const version = 3;
 
   /// The cups whose real editions a save already holds are rewritten to the
   /// record's placings by [run] (only years up to the last real one, which

@@ -24260,4 +24260,13 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get achManagerOfYearDesc =>
       'Zostań trenerem roku na gali na koniec roku.';
+
+  @override
+  String get compSouthAsiaCup => 'Puchar Azji Południowej';
+
+  @override
+  String get matchTinySouthAsia => 'Azja Płd.';
+
+  @override
+  String get tourZoneSouthAsia => 'AZJA POŁUDNIOWA';
 }

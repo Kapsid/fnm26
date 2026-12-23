@@ -6070,5 +6070,8 @@
   "ballotSub": "Yhtenä maailman maajoukkuevalmentajista sinulla on ääni. Valitse kolme parastasi: 5, 3 ja 1 piste.",
   "ballotCast": "Äänestä",
   "ballotSkip": "Älä äänestä",
-  "achManagerOfYearDesc": "Tule valituksi vuoden päävalmentajaksi vuoden lopun gaalassa."
+  "achManagerOfYearDesc": "Tule valituksi vuoden päävalmentajaksi vuoden lopun gaalassa.",
+  "compSouthAsiaCup": "Etelä-Aasian cup",
+  "matchTinySouthAsia": "E-Aasia",
+  "tourZoneSouthAsia": "ETELÄ-AASIA"
 }

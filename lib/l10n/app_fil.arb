@@ -6070,5 +6070,8 @@
   "ballotSub": "Bilang isa sa mga coach ng pambansang koponan sa mundo, may boto ka. Piliin ang iyong top three: 5, 3 at 1 puntos.",
   "ballotCast": "Bumoto",
   "ballotSkip": "Huwag bumoto",
-  "achManagerOfYearDesc": "Mapangalanang Coach ng Taon sa gala sa pagtatapos ng taon."
+  "achManagerOfYearDesc": "Mapangalanang Coach ng Taon sa gala sa pagtatapos ng taon.",
+  "compSouthAsiaCup": "Kopa ng Timog Asya",
+  "matchTinySouthAsia": "T. Asya",
+  "tourZoneSouthAsia": "TIMOG ASYA"
 }

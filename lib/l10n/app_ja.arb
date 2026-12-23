@@ -6070,5 +6070,8 @@
   "ballotSub": "世界の代表監督の一人として、あなたにも投票権があります。上位3人を選んでください（5・3・1ポイント）。",
   "ballotCast": "投票する",
   "ballotSkip": "投票しない",
-  "achManagerOfYearDesc": "年末のガラで年間最優秀監督に選ばれる。"
+  "achManagerOfYearDesc": "年末のガラで年間最優秀監督に選ばれる。",
+  "compSouthAsiaCup": "南アジア杯",
+  "matchTinySouthAsia": "南アジア",
+  "tourZoneSouthAsia": "南アジア"
 }

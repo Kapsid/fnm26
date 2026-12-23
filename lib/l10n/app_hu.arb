@@ -6070,5 +6070,8 @@
   "ballotSub": "A világ szövetségi kapitányainak egyikeként szavazhatsz. Válaszd ki a három legjobbadat: 5, 3 és 1 pont.",
   "ballotCast": "Szavazok",
   "ballotSkip": "Nem szavazok",
-  "achManagerOfYearDesc": "Légy az év szövetségi kapitánya az év végi gálán."
+  "achManagerOfYearDesc": "Légy az év szövetségi kapitánya az év végi gálán.",
+  "compSouthAsiaCup": "Dél-ázsiai Kupa",
+  "matchTinySouthAsia": "D-Ázsia",
+  "tourZoneSouthAsia": "DÉL-ÁZSIA"
 }

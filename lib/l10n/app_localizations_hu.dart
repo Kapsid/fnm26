@@ -23985,4 +23985,13 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get achManagerOfYearDesc =>
       'Légy az év szövetségi kapitánya az év végi gálán.';
+
+  @override
+  String get compSouthAsiaCup => 'Dél-ázsiai Kupa';
+
+  @override
+  String get matchTinySouthAsia => 'D-Ázsia';
+
+  @override
+  String get tourZoneSouthAsia => 'DÉL-ÁZSIA';
 }

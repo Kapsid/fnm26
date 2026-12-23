@@ -24176,4 +24176,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get achManagerOfYearDesc =>
       'Sé elegido seleccionador del año en la gala de fin de año.';
+
+  @override
+  String get compSouthAsiaCup => 'Copa del Sur de Asia';
+
+  @override
+  String get matchTinySouthAsia => 'Sur Asia';
+
+  @override
+  String get tourZoneSouthAsia => 'SUR DE ASIA';
 }

@@ -6070,5 +6070,8 @@
   "ballotSub": "ในฐานะหนึ่งในโค้ชทีมชาติทั่วโลก คุณมีสิทธิ์โหวต เลือกสามอันดับแรก: 5, 3 และ 1 คะแนน",
   "ballotCast": "ลงคะแนน",
   "ballotSkip": "ไม่ลงคะแนน",
-  "achManagerOfYearDesc": "ได้รับเลือกเป็นโค้ชแห่งปีในงานกาล่าปลายปี"
+  "achManagerOfYearDesc": "ได้รับเลือกเป็นโค้ชแห่งปีในงานกาล่าปลายปี",
+  "compSouthAsiaCup": "เซาท์เอเชียคัพ",
+  "matchTinySouthAsia": "เอเชียใต้",
+  "tourZoneSouthAsia": "เอเชียใต้"
 }

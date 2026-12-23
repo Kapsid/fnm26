@@ -197,6 +197,7 @@ abstract final class FederationFinance {
     'Gulf Cup': 1500000,
     'Southeast Asian Championship': 1500000,
     'Pan-Arab Cup': 1500000,
+    'South Asia Cup': 1500000,
   };
 
   /// Prize money for a finished cycle: the deepest World Cup and continental

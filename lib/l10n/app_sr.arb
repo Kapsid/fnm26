@@ -6070,5 +6070,8 @@
   "ballotSub": "Kao jedan od selektora sveta imaš pravo glasa. Izaberi svoju prvu trojku: 5, 3 i 1 bod.",
   "ballotCast": "Glasaj",
   "ballotSkip": "Ne glasaj",
-  "achManagerOfYearDesc": "Budi proglašen selektorom godine na gali na kraju godine."
+  "achManagerOfYearDesc": "Budi proglašen selektorom godine na gali na kraju godine.",
+  "compSouthAsiaCup": "Куп Јужне Азије",
+  "matchTinySouthAsia": "Ј. Азија",
+  "tourZoneSouthAsia": "ЈУЖНА АЗИЈА"
 }

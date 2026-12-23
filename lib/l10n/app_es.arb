@@ -6070,5 +6070,8 @@
   "ballotSub": "Como uno de los seleccionadores del mundo, tienes voto. Elige a tus tres primeros: 5, 3 y 1 punto.",
   "ballotCast": "Votar",
   "ballotSkip": "No votar",
-  "achManagerOfYearDesc": "Sé elegido seleccionador del año en la gala de fin de año."
+  "achManagerOfYearDesc": "Sé elegido seleccionador del año en la gala de fin de año.",
+  "compSouthAsiaCup": "Copa del Sur de Asia",
+  "matchTinySouthAsia": "Sur Asia",
+  "tourZoneSouthAsia": "SUR DE ASIA"
 }

@@ -6070,5 +6070,8 @@
   "ballotSub": "Ca unul dintre selecționerii lumii, ai drept de vot. Alege primii trei: 5, 3 și 1 punct.",
   "ballotCast": "Votează",
   "ballotSkip": "Nu vota",
-  "achManagerOfYearDesc": "Fii desemnat selecționerul anului la gala de la final de an."
+  "achManagerOfYearDesc": "Fii desemnat selecționerul anului la gala de la final de an.",
+  "compSouthAsiaCup": "Cupa Asiei de Sud",
+  "matchTinySouthAsia": "Asia Sud",
+  "tourZoneSouthAsia": "ASIA DE SUD"
 }
