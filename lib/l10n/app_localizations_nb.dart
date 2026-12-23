@@ -17582,6 +17582,44 @@ class AppLocalizationsNb extends AppLocalizations {
       'Landslagstrenere vises etter neste sesongskifte.';
 
   @override
+  String get mgrRankTab => 'Gjennom tidene';
+
+  @override
+  String get mgrRankActive => 'Aktive';
+
+  @override
+  String get mgrRankColManager => 'Landslagssjef';
+
+  @override
+  String get mgrRankColPoints => 'P';
+
+  @override
+  String get mgrRankColPlayed => 'K';
+
+  @override
+  String get mgrRankColWinPct => 'Seier %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'DU #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Ingen landslagssjefer å rangere ennå.';
+
+  @override
+  String get mgrRankNoMedals => 'Ingen medaljer ennå.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Seire $won · Uavgjort $drawn · Tap $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Rangert etter medaljepoeng vektet etter turneringens prestisje, deretter titler, seiersprosent og kamper.';
+
+  @override
   String get editorSectionManagers => 'Landslagstrenere';
 
   @override

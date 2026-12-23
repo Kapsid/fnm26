@@ -17653,6 +17653,44 @@ class AppLocalizationsFi extends AppLocalizations {
       'Valmentajat ilmestyvät seuraavan kauden vaihtuessa.';
 
   @override
+  String get mgrRankTab => 'Kaikkien aikojen';
+
+  @override
+  String get mgrRankActive => 'Aktiiviset';
+
+  @override
+  String get mgrRankColManager => 'Päävalmentaja';
+
+  @override
+  String get mgrRankColPoints => 'P';
+
+  @override
+  String get mgrRankColPlayed => 'O';
+
+  @override
+  String get mgrRankColWinPct => 'Voitto %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'SINÄ #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Ei vielä valmentajia sijoitettavaksi.';
+
+  @override
+  String get mgrRankNoMedals => 'Ei vielä mitaleja.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Voitot $won · Tasapelit $drawn · Tappiot $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Järjestys mitalipisteiden mukaan turnauksen arvostuksella painotettuna, sitten mestaruudet, voittoprosentti ja ottelut.';
+
+  @override
   String get editorSectionManagers => 'Päävalmentajat';
 
   @override

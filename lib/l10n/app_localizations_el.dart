@@ -17680,6 +17680,44 @@ class AppLocalizationsEl extends AppLocalizations {
       'Οι προπονητές εμφανίζονται μετά την επόμενη αλλαγή σεζόν.';
 
   @override
+  String get mgrRankTab => 'Όλων των εποχών';
+
+  @override
+  String get mgrRankActive => 'Ενεργοί';
+
+  @override
+  String get mgrRankColManager => 'Προπονητής';
+
+  @override
+  String get mgrRankColPoints => 'Βαθ.';
+
+  @override
+  String get mgrRankColPlayed => 'Αγ.';
+
+  @override
+  String get mgrRankColWinPct => 'Νίκες %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'ΕΣΥ #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Δεν υπάρχουν ακόμη προπονητές για κατάταξη.';
+
+  @override
+  String get mgrRankNoMedals => 'Κανένα μετάλλιο ακόμη.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Νίκες $won · Ισοπαλίες $drawn · Ήττες $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Κατάταξη με βαθμούς μεταλλίων σταθμισμένους με το κύρος του τουρνουά, μετά τίτλοι, ποσοστό νικών και αγώνες.';
+
+  @override
   String get editorSectionManagers => 'Ομοσπονδιακοί προπονητές';
 
   @override

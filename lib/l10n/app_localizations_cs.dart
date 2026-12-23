@@ -17964,6 +17964,44 @@ class AppLocalizationsCs extends AppLocalizations {
       'Trenéři se objeví po přechodu do další sezóny.';
 
   @override
+  String get mgrRankTab => 'Historické';
+
+  @override
+  String get mgrRankActive => 'Aktivní';
+
+  @override
+  String get mgrRankColManager => 'Trenér';
+
+  @override
+  String get mgrRankColPoints => 'Body';
+
+  @override
+  String get mgrRankColPlayed => 'Z';
+
+  @override
+  String get mgrRankColWinPct => 'Výhry %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'VY #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Zatím není koho seřadit.';
+
+  @override
+  String get mgrRankNoMedals => 'Zatím žádné medaile.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Výhry $won · Remízy $drawn · Prohry $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Pořadí podle bodů za medaile vážených prestiží turnaje, pak tituly, podíl výher a počet zápasů.';
+
+  @override
   String get editorSectionManagers => 'Trenéři';
 
   @override

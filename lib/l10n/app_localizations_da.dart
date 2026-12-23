@@ -17588,6 +17588,44 @@ class AppLocalizationsDa extends AppLocalizations {
       'Landstrænere vises efter næste sæsonskifte.';
 
   @override
+  String get mgrRankTab => 'Gennem tiden';
+
+  @override
+  String get mgrRankActive => 'Aktive';
+
+  @override
+  String get mgrRankColManager => 'Landstræner';
+
+  @override
+  String get mgrRankColPoints => 'P';
+
+  @override
+  String get mgrRankColPlayed => 'K';
+
+  @override
+  String get mgrRankColWinPct => 'Sejr %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'DIG #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Ingen landstrænere at rangere endnu.';
+
+  @override
+  String get mgrRankNoMedals => 'Ingen medaljer endnu.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Sejre $won · Uafgjorte $drawn · Nederlag $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Rangeret efter medaljepoint vægtet efter turneringens prestige, derefter titler, sejrsprocent og kampe.';
+
+  @override
   String get editorSectionManagers => 'Landstrænere';
 
   @override

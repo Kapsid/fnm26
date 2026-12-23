@@ -17999,6 +17999,44 @@ class AppLocalizationsRo extends AppLocalizations {
       'Selecționerii apar după următoarea trecere la sezonul nou.';
 
   @override
+  String get mgrRankTab => 'Din toate timpurile';
+
+  @override
+  String get mgrRankActive => 'Activi';
+
+  @override
+  String get mgrRankColManager => 'Selecționer';
+
+  @override
+  String get mgrRankColPoints => 'Pct';
+
+  @override
+  String get mgrRankColPlayed => 'M';
+
+  @override
+  String get mgrRankColWinPct => 'Victorii %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'TU #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Încă nu sunt selecționeri de clasat.';
+
+  @override
+  String get mgrRankNoMedals => 'Încă nicio medalie.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Victorii $won · Egaluri $drawn · Înfrângeri $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Ordonați după punctele pentru medalii ponderate cu prestigiul turneului, apoi titluri, procent de victorii și meciuri.';
+
+  @override
   String get editorSectionManagers => 'Selecționeri';
 
   @override

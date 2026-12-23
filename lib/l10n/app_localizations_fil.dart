@@ -17599,6 +17599,44 @@ class AppLocalizationsFil extends AppLocalizations {
       'Lalabas ang mga manager pagkatapos ng susunod na season rollover.';
 
   @override
+  String get mgrRankTab => 'Lahat ng panahon';
+
+  @override
+  String get mgrRankActive => 'Aktibo';
+
+  @override
+  String get mgrRankColManager => 'Manager';
+
+  @override
+  String get mgrRankColPoints => 'Pts';
+
+  @override
+  String get mgrRankColPlayed => 'L';
+
+  @override
+  String get mgrRankColWinPct => 'Panalo %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'IKAW #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Wala pang manager na mairaranggo.';
+
+  @override
+  String get mgrRankNoMedals => 'Wala pang medalya.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Panalo $won · Tabla $drawn · Talo $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Niraranggo ayon sa puntos ng medalya batay sa prestihiyo ng torneo, saka titulo, porsiyento ng panalo at laro.';
+
+  @override
   String get editorSectionManagers => 'Mga manager';
 
   @override

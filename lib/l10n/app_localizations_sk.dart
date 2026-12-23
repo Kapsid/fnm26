@@ -17994,6 +17994,44 @@ class AppLocalizationsSk extends AppLocalizations {
       'Tréneri sa objavia po prechode do ďalšej sezóny.';
 
   @override
+  String get mgrRankTab => 'Historické';
+
+  @override
+  String get mgrRankActive => 'Aktívni';
+
+  @override
+  String get mgrRankColManager => 'Tréner';
+
+  @override
+  String get mgrRankColPoints => 'Body';
+
+  @override
+  String get mgrRankColPlayed => 'Z';
+
+  @override
+  String get mgrRankColWinPct => 'Výhry %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'TY #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Zatiaľ nie je koho zoradiť.';
+
+  @override
+  String get mgrRankNoMedals => 'Zatiaľ žiadne medaily.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Výhry $won · Remízy $drawn · Prehry $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Poradie podľa bodov za medaily vážených prestížou turnaja, potom tituly, podiel výhier a zápasy.';
+
+  @override
   String get editorSectionManagers => 'Tréneri';
 
   @override

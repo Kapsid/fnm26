@@ -16991,6 +16991,43 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mgrListEmptyCurrent => '감독은 다음 시즌 전환 후에 표시됩니다.';
 
   @override
+  String get mgrRankTab => '역대';
+
+  @override
+  String get mgrRankActive => '현역';
+
+  @override
+  String get mgrRankColManager => '감독';
+
+  @override
+  String get mgrRankColPoints => '점수';
+
+  @override
+  String get mgrRankColPlayed => '경기';
+
+  @override
+  String get mgrRankColWinPct => '승률';
+
+  @override
+  String mgrRankYou(int rank) {
+    return '나 #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => '아직 순위에 오를 감독이 없습니다.';
+
+  @override
+  String get mgrRankNoMedals => '아직 메달이 없습니다.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return '$won승 · $drawn무 · $lost패';
+  }
+
+  @override
+  String get mgrRankNote => '대회 위상으로 가중한 메달 점수 순, 그다음 우승 횟수, 승률, 경기 수.';
+
+  @override
   String get editorSectionManagers => '감독';
 
   @override

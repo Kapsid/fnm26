@@ -17662,6 +17662,44 @@ class AppLocalizationsBg extends AppLocalizations {
       'Селекционерите се появяват след прехода към следващия сезон.';
 
   @override
+  String get mgrRankTab => 'За всички времена';
+
+  @override
+  String get mgrRankActive => 'Активни';
+
+  @override
+  String get mgrRankColManager => 'Селекционер';
+
+  @override
+  String get mgrRankColPoints => 'Т.';
+
+  @override
+  String get mgrRankColPlayed => 'М';
+
+  @override
+  String get mgrRankColWinPct => 'Победи %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'ВИЕ #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Все още няма селекционери за класиране.';
+
+  @override
+  String get mgrRankNoMedals => 'Все още няма медали.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Победи $won · Равни $drawn · Загуби $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Подредени по точки за медали според престижа на турнира, после титли, процент победи и мачове.';
+
+  @override
   String get editorSectionManagers => 'Селекционери';
 
   @override

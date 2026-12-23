@@ -4,7 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 part of 'managers_screen.dart';
 
-/// The managers on a tablet: the same two tabs under the tablet header; a
+/// The managers on a tablet: the same three tabs under the tablet header; a
 /// manager's profile opens as a dialog.
 class _ManagersTabletLayout extends StatelessWidget {
   const _ManagersTabletLayout({required this.careerId});

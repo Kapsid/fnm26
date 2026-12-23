@@ -16954,6 +16954,43 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mgrListEmptyCurrent => '下个赛季切换后会显示主帅。';
 
   @override
+  String get mgrRankTab => '历史';
+
+  @override
+  String get mgrRankActive => '在任';
+
+  @override
+  String get mgrRankColManager => '主教练';
+
+  @override
+  String get mgrRankColPoints => '积分';
+
+  @override
+  String get mgrRankColPlayed => '场';
+
+  @override
+  String get mgrRankColWinPct => '胜率';
+
+  @override
+  String mgrRankYou(int rank) {
+    return '你 #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => '暂无可排名的主教练。';
+
+  @override
+  String get mgrRankNoMedals => '暂无奖牌。';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return '$won胜 · $drawn平 · $lost负';
+  }
+
+  @override
+  String get mgrRankNote => '按经赛事声望加权的奖牌积分排名，其次为冠军数、胜率和场次。';
+
+  @override
   String get editorSectionManagers => '主帅';
 
   @override

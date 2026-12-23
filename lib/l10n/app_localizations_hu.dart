@@ -17531,6 +17531,44 @@ class AppLocalizationsHu extends AppLocalizations {
       'A kapitányok a következő szezonváltás után jelennek meg.';
 
   @override
+  String get mgrRankTab => 'Örökranglista';
+
+  @override
+  String get mgrRankActive => 'Aktív';
+
+  @override
+  String get mgrRankColManager => 'Szövetségi kapitány';
+
+  @override
+  String get mgrRankColPoints => 'Pont';
+
+  @override
+  String get mgrRankColPlayed => 'M';
+
+  @override
+  String get mgrRankColWinPct => 'Győzelem %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'TE #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Még nincs kit rangsorolni.';
+
+  @override
+  String get mgrRankNoMedals => 'Még nincs érem.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Győzelem $won · Döntetlen $drawn · Vereség $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Sorrend a torna presztízsével súlyozott érempontok alapján, majd címek, győzelmi arány és mérkőzések.';
+
+  @override
   String get editorSectionManagers => 'Szövetségi kapitányok';
 
   @override

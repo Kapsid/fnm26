@@ -17263,6 +17263,44 @@ class AppLocalizationsTh extends AppLocalizations {
       'ผู้จัดการทีมจะปรากฏหลังเปลี่ยนซีซันครั้งหน้า';
 
   @override
+  String get mgrRankTab => 'ตลอดกาล';
+
+  @override
+  String get mgrRankActive => 'ยังคุมทีม';
+
+  @override
+  String get mgrRankColManager => 'ผู้จัดการทีม';
+
+  @override
+  String get mgrRankColPoints => 'แต้ม';
+
+  @override
+  String get mgrRankColPlayed => 'นัด';
+
+  @override
+  String get mgrRankColWinPct => 'ชนะ %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'คุณ #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'ยังไม่มีผู้จัดการทีมให้จัดอันดับ';
+
+  @override
+  String get mgrRankNoMedals => 'ยังไม่มีเหรียญ';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'ชนะ $won · เสมอ $drawn · แพ้ $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'เรียงตามแต้มเหรียญที่ถ่วงด้วยศักดิ์ศรีของรายการ แล้วตามจำนวนแชมป์ อัตราชนะ และจำนวนนัด';
+
+  @override
   String get editorSectionManagers => 'ผู้จัดการทีม';
 
   @override

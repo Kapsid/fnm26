@@ -17912,6 +17912,44 @@ class AppLocalizationsHr extends AppLocalizations {
       'Izbornici se pojavljuju nakon sljedećeg prijelaza u novu sezonu.';
 
   @override
+  String get mgrRankTab => 'Svih vremena';
+
+  @override
+  String get mgrRankActive => 'Aktivni';
+
+  @override
+  String get mgrRankColManager => 'Izbornik';
+
+  @override
+  String get mgrRankColPoints => 'Bod.';
+
+  @override
+  String get mgrRankColPlayed => 'U';
+
+  @override
+  String get mgrRankColWinPct => 'Pobjede %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'TI #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Još nema izbornika za rangiranje.';
+
+  @override
+  String get mgrRankNoMedals => 'Još nema medalja.';
+
+  @override
+  String mgrRankRecord(int won, int drawn, int lost) {
+    return 'Pobjede $won · Neriješeno $drawn · Porazi $lost';
+  }
+
+  @override
+  String get mgrRankNote =>
+      'Poredak po bodovima za medalje ponderiranima prestižem turnira, zatim naslovi, postotak pobjeda i utakmice.';
+
+  @override
   String get editorSectionManagers => 'Izbornici';
 
   @override

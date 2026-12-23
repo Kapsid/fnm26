@@ -26566,6 +26566,72 @@ abstract class AppLocalizations {
   /// **'Managers appear after the next season rollover.'**
   String get mgrListEmptyCurrent;
 
+  /// Managers screen tab: the all-time ranking of every national-team manager by the medals won in this career.
+  ///
+  /// In en, this message translates to:
+  /// **'All-time'**
+  String get mgrRankTab;
+
+  /// Managers screen, All-time tab, filter chip: only managers in charge of a nation today.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get mgrRankActive;
+
+  /// All-time manager ranking, column header (shown upper case).
+  ///
+  /// In en, this message translates to:
+  /// **'Manager'**
+  String get mgrRankColManager;
+
+  /// All-time manager ranking, column header, short: ranking points from medals.
+  ///
+  /// In en, this message translates to:
+  /// **'Pts'**
+  String get mgrRankColPoints;
+
+  /// All-time manager ranking, column header, very short: matches played.
+  ///
+  /// In en, this message translates to:
+  /// **'P'**
+  String get mgrRankColPlayed;
+
+  /// All-time manager ranking, column header, short: share of matches won.
+  ///
+  /// In en, this message translates to:
+  /// **'Win %'**
+  String get mgrRankColWinPct;
+
+  /// All-time manager ranking: the player's own place, pinned at the bottom.
+  ///
+  /// In en, this message translates to:
+  /// **'YOU #{rank}'**
+  String mgrRankYou(int rank);
+
+  /// All-time manager ranking: nobody to list.
+  ///
+  /// In en, this message translates to:
+  /// **'No managers to rank yet.'**
+  String get mgrRankEmpty;
+
+  /// All-time manager ranking, expanded row: the manager has no medal.
+  ///
+  /// In en, this message translates to:
+  /// **'No medals yet.'**
+  String get mgrRankNoMedals;
+
+  /// All-time manager ranking, expanded row: the manager's results.
+  ///
+  /// In en, this message translates to:
+  /// **'Won {won} · Drawn {drawn} · Lost {lost}'**
+  String mgrRankRecord(int won, int drawn, int lost);
+
+  /// All-time manager ranking: how the table is ordered.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranked by medal points weighted by each tournament\'s prestige, then titles, win rate and games.'**
+  String get mgrRankNote;
+
   /// Database section: the national team managers in charge on day one.
   ///
   /// In en, this message translates to:
