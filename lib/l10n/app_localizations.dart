@@ -32871,6 +32871,12 @@ abstract class AppLocalizations {
   /// **'Seventies'**
   String get studioBroadcastSeventies;
 
+  /// Studio, Broadcast tab: a score bug style on a light, paper-like sheet with thin ink lines.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper'**
+  String get studioBroadcastPaper;
+
   /// Studio, Broadcast tab: short mark on the style currently applied.
   ///
   /// In en, this message translates to:
@@ -34420,7 +34426,7 @@ abstract class AppLocalizations {
   /// Studio ticket: what the manager pack unlocks, items separated by ' · '.
   ///
   /// In en, this message translates to:
-  /// **'Your manager\'s outfits · Card frames · Your signature'**
+  /// **'Hair styles · Your manager\'s outfits · Card frames · Your signature'**
   String get studioTicketPerksManager;
 
   /// Studio, Manager tab: caption over the preview of the manager card.
@@ -34434,6 +34440,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shown on your manager card and on shared images. Your nationality flag always stays.'**
   String get studioManagerBlurb;
+
+  /// Studio, Manager tab: section caption over the manager face builder.
+  ///
+  /// In en, this message translates to:
+  /// **'Face'**
+  String get studioManagerFace;
+
+  /// Studio, Manager tab, face: row caption over the skin tone swatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin tone'**
+  String get studioFaceSkin;
+
+  /// Studio, Manager tab, face: row caption over the hair styles.
+  ///
+  /// In en, this message translates to:
+  /// **'Hair style'**
+  String get studioFaceHair;
+
+  /// Studio, Manager tab, face: row caption over the hair colour swatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Hair colour'**
+  String get studioFaceHairColour;
+
+  /// Studio, Manager tab, face: row caption over the eyebrow shapes.
+  ///
+  /// In en, this message translates to:
+  /// **'Brows'**
+  String get studioFaceBrows;
+
+  /// Studio, Manager tab, face: row caption over the eye shapes.
+  ///
+  /// In en, this message translates to:
+  /// **'Eyes'**
+  String get studioFaceEyes;
+
+  /// Studio, Manager tab, face: row caption over the nose shapes.
+  ///
+  /// In en, this message translates to:
+  /// **'Nose'**
+  String get studioFaceNose;
+
+  /// Studio, Manager tab, face: row caption over the mouth shapes.
+  ///
+  /// In en, this message translates to:
+  /// **'Mouth'**
+  String get studioFaceMouth;
+
+  /// Studio, Manager tab, face: row caption over the beards and moustaches.
+  ///
+  /// In en, this message translates to:
+  /// **'Beard'**
+  String get studioFaceBeard;
+
+  /// Studio, Manager tab, face: row caption over the glasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Glasses'**
+  String get studioFaceGlasses;
+
+  /// Studio, Manager tab, face: row caption over freckles, laughter lines and forehead lines.
+  ///
+  /// In en, this message translates to:
+  /// **'Freckles and lines'**
+  String get studioFaceLines;
 
   /// Studio, Manager tab: section caption over the outfits.
   ///

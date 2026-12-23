@@ -21478,6 +21478,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get studioBroadcastSeventies => 'Hetvenes évek';
 
   @override
+  String get studioBroadcastPaper => 'Papír';
+
+  @override
   String get studioBroadcastApplied => 'Használatban';
 
   @override
@@ -22445,7 +22448,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'A kapitány öltözékei · Kártyakeretek · Az aláírásod';
+      'Frizurák · A kapitány öltözékei · Kártyakeretek · Az aláírásod';
 
   @override
   String get studioManagerCard => 'A kapitányi kártyád';
@@ -22453,6 +22456,39 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'A kapitányi kártyádon és a megosztott képeken. Az állampolgárságod zászlaja mindig látszik.';
+
+  @override
+  String get studioManagerFace => 'Arc';
+
+  @override
+  String get studioFaceSkin => 'Bőrszín';
+
+  @override
+  String get studioFaceHair => 'Frizura';
+
+  @override
+  String get studioFaceHairColour => 'Hajszín';
+
+  @override
+  String get studioFaceBrows => 'Szemöldök';
+
+  @override
+  String get studioFaceEyes => 'Szem';
+
+  @override
+  String get studioFaceNose => 'Orr';
+
+  @override
+  String get studioFaceMouth => 'Száj';
+
+  @override
+  String get studioFaceBeard => 'Szakáll';
+
+  @override
+  String get studioFaceGlasses => 'Szemüveg';
+
+  @override
+  String get studioFaceLines => 'Szeplők és ráncok';
 
   @override
   String get studioManagerOutfit => 'Öltözék';

@@ -21375,6 +21375,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studioBroadcastSeventies => 'Thập niên 70';
 
   @override
+  String get studioBroadcastPaper => 'Giấy';
+
+  @override
   String get studioBroadcastApplied => 'Đang dùng';
 
   @override
@@ -22346,7 +22349,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Trang phục HLV · Khung thẻ · Chữ ký của bạn';
+      'Kiểu tóc · Trang phục HLV · Khung thẻ · Chữ ký của bạn';
 
   @override
   String get studioManagerCard => 'Thẻ HLV của bạn';
@@ -22354,6 +22357,39 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'Hiển thị trên thẻ HLV và ảnh chia sẻ. Cờ quốc tịch của bạn luôn được giữ nguyên.';
+
+  @override
+  String get studioManagerFace => 'Khuôn mặt';
+
+  @override
+  String get studioFaceSkin => 'Màu da';
+
+  @override
+  String get studioFaceHair => 'Kiểu tóc';
+
+  @override
+  String get studioFaceHairColour => 'Màu tóc';
+
+  @override
+  String get studioFaceBrows => 'Lông mày';
+
+  @override
+  String get studioFaceEyes => 'Mắt';
+
+  @override
+  String get studioFaceNose => 'Mũi';
+
+  @override
+  String get studioFaceMouth => 'Miệng';
+
+  @override
+  String get studioFaceBeard => 'Râu';
+
+  @override
+  String get studioFaceGlasses => 'Kính';
+
+  @override
+  String get studioFaceLines => 'Tàn nhang và nếp nhăn';
 
   @override
   String get studioManagerOutfit => 'Trang phục';

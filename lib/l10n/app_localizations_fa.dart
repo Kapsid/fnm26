@@ -21515,6 +21515,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get studioBroadcastSeventies => 'دهه هفتاد';
 
   @override
+  String get studioBroadcastPaper => 'کاغذی';
+
+  @override
   String get studioBroadcastApplied => 'در حال استفاده';
 
   @override
@@ -22482,7 +22485,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'لباس‌های سرمربی شما · قاب‌های کارت · امضای شما';
+      'مدل‌های مو · لباس‌های سرمربی شما · قاب‌های کارت · امضای شما';
 
   @override
   String get studioManagerCard => 'کارت سرمربی شما';
@@ -22490,6 +22493,39 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'روی کارت سرمربی و تصاویر اشتراکی شما نمایش داده می‌شود. پرچم ملیت شما همیشه می‌ماند.';
+
+  @override
+  String get studioManagerFace => 'چهره';
+
+  @override
+  String get studioFaceSkin => 'رنگ پوست';
+
+  @override
+  String get studioFaceHair => 'مدل مو';
+
+  @override
+  String get studioFaceHairColour => 'رنگ مو';
+
+  @override
+  String get studioFaceBrows => 'ابرو';
+
+  @override
+  String get studioFaceEyes => 'چشم';
+
+  @override
+  String get studioFaceNose => 'بینی';
+
+  @override
+  String get studioFaceMouth => 'دهان';
+
+  @override
+  String get studioFaceBeard => 'ریش';
+
+  @override
+  String get studioFaceGlasses => 'عینک';
+
+  @override
+  String get studioFaceLines => 'کک‌ومک و چین';
 
   @override
   String get studioManagerOutfit => 'لباس';

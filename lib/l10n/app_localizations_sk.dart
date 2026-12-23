@@ -21960,6 +21960,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get studioBroadcastSeventies => 'Sedemdesiatky';
 
   @override
+  String get studioBroadcastPaper => 'Papier';
+
+  @override
   String get studioBroadcastApplied => 'Používa sa';
 
   @override
@@ -22929,7 +22932,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Oblečenie trénera · Rámčeky karty · Váš podpis';
+      'Účesy · Oblečenie trénera · Rámčeky karty · Váš podpis';
 
   @override
   String get studioManagerCard => 'Vaša trénerská karta';
@@ -22937,6 +22940,39 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'Na vašej trénerskej karte a na zdieľaných obrázkoch. Vlajka vašej národnosti zostáva vždy.';
+
+  @override
+  String get studioManagerFace => 'Tvár';
+
+  @override
+  String get studioFaceSkin => 'Farba pleti';
+
+  @override
+  String get studioFaceHair => 'Účes';
+
+  @override
+  String get studioFaceHairColour => 'Farba vlasov';
+
+  @override
+  String get studioFaceBrows => 'Obočie';
+
+  @override
+  String get studioFaceEyes => 'Oči';
+
+  @override
+  String get studioFaceNose => 'Nos';
+
+  @override
+  String get studioFaceMouth => 'Ústa';
+
+  @override
+  String get studioFaceBeard => 'Brada';
+
+  @override
+  String get studioFaceGlasses => 'Okuliare';
+
+  @override
+  String get studioFaceLines => 'Pehy a vrásky';
 
   @override
   String get studioManagerOutfit => 'Oblečenie';

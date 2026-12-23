@@ -21654,6 +21654,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get studioBroadcastSeventies => 'Δεκαετία του \'70';
 
   @override
+  String get studioBroadcastPaper => 'Χαρτί';
+
+  @override
   String get studioBroadcastApplied => 'Σε χρήση';
 
   @override
@@ -22625,7 +22628,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Ενδυμασίες προπονητή · Πλαίσια κάρτας · Η υπογραφή σου';
+      'Χτενίσματα · Ενδυμασίες προπονητή · Πλαίσια κάρτας · Η υπογραφή σου';
 
   @override
   String get studioManagerCard => 'Η κάρτα προπονητή σου';
@@ -22633,6 +22636,39 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'Στην κάρτα προπονητή σου και στις εικόνες που μοιράζεσαι. Η σημαία της εθνικότητάς σου μένει πάντα.';
+
+  @override
+  String get studioManagerFace => 'Πρόσωπο';
+
+  @override
+  String get studioFaceSkin => 'Τόνος δέρματος';
+
+  @override
+  String get studioFaceHair => 'Χτένισμα';
+
+  @override
+  String get studioFaceHairColour => 'Χρώμα μαλλιών';
+
+  @override
+  String get studioFaceBrows => 'Φρύδια';
+
+  @override
+  String get studioFaceEyes => 'Μάτια';
+
+  @override
+  String get studioFaceNose => 'Μύτη';
+
+  @override
+  String get studioFaceMouth => 'Στόμα';
+
+  @override
+  String get studioFaceBeard => 'Γένια';
+
+  @override
+  String get studioFaceGlasses => 'Γυαλιά';
+
+  @override
+  String get studioFaceLines => 'Φακίδες και ρυτίδες';
 
   @override
   String get studioManagerOutfit => 'Ενδυμασία';

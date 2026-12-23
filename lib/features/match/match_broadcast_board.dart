@@ -15,6 +15,9 @@ part of 'match_screen.dart';
 ///   name over a two-pixel line of its kit, the score in heavy figures.
 /// * The Seventies: the umber caption box in its cream rule, mono type
 ///   with the hard drop, the kit as a tick beside each flag.
+/// * Paper: the off-white sheet in its ink rule, each flag on a cell of
+///   its kit, the clock reversed out of ink in the right-hand corner, the
+///   score in heavy sans against the light mono of the rest.
 ///
 /// Every piece the Modern card shows is here too (the names written as it
 /// writes them, the scorers, the half-time score); square corners, flat
@@ -55,11 +58,17 @@ class _BroadcastBoard extends StatelessWidget {
             : clockStyle,
       ),
     );
-    final scoreType = d.text(
-      style == BroadcastBugStyle.minimal ? 40 : 36,
-      color: d.plateInk,
-      weight: FontWeight.w900,
-    );
+    final paper = style == BroadcastBugStyle.paper;
+    final scoreType = paper
+        // Paper's figures are the heavy sans against its light mono.
+        ? d
+              .text(40, weight: FontWeight.w900)
+              .copyWith(fontFamily: AppFonts.sans, letterSpacing: 0)
+        : d.text(
+            style == BroadcastBugStyle.minimal ? 40 : 36,
+            color: d.plateInk,
+            weight: FontWeight.w900,
+          );
     final scoreText = style == BroadcastBugStyle.seventies
         ? '${b.homeScore}-${b.awayScore}'
         : style == BroadcastBugStyle.minimal
@@ -105,6 +114,16 @@ class _BroadcastBoard extends StatelessWidget {
                 const SizedBox(width: 8),
                 flag,
               ],
+            )
+          else if (paper)
+            // The flag on a cell of the kit, in the sheet's ink rule.
+            Container(
+              padding: const EdgeInsets.all(5),
+              decoration: BoxDecoration(
+                color: kit,
+                border: Border.all(color: d.rule ?? d.ink),
+              ),
+              child: flag,
             )
           else
             flag,
@@ -255,14 +274,37 @@ class _BroadcastBoard extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // The clock in the corner, as the bug sets it first.
-            Align(
-              alignment: Alignment.centerLeft,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 200),
-                child: clock,
+            // The clock in the corner, as the bug sets it first (Paper's
+            // last, reversed out of ink, in the right-hand corner).
+            if (paper)
+              Align(
+                alignment: Alignment.centerRight,
+                child: Container(
+                  constraints: const BoxConstraints(maxWidth: 200),
+                  color: d.ink,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.sm,
+                    vertical: 5,
+                  ),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      b.clock.toUpperCase(),
+                      maxLines: 1,
+                      softWrap: false,
+                      style: d.text(13, color: d.body),
+                    ),
+                  ),
+                ),
+              )
+            else
+              Align(
+                alignment: Alignment.centerLeft,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 200),
+                  child: clock,
+                ),
               ),
-            ),
             const SizedBox(height: AppSpacing.sm),
             row,
             ...foot,

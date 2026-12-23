@@ -21440,6 +21440,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get studioBroadcastSeventies => 'Yetmişler';
 
   @override
+  String get studioBroadcastPaper => 'Kâğıt';
+
+  @override
   String get studioBroadcastApplied => 'Kullanımda';
 
   @override
@@ -22409,7 +22412,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Teknik direktörün kıyafetleri · Kart çerçeveleri · İmzan';
+      'Saç modelleri · Teknik direktörün kıyafetleri · Kart çerçeveleri · İmzan';
 
   @override
   String get studioManagerCard => 'Teknik direktör kartın';
@@ -22417,6 +22420,39 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'Teknik direktör kartında ve paylaşılan görsellerde. Uyruğunun bayrağı her zaman kalır.';
+
+  @override
+  String get studioManagerFace => 'Yüz';
+
+  @override
+  String get studioFaceSkin => 'Ten rengi';
+
+  @override
+  String get studioFaceHair => 'Saç modeli';
+
+  @override
+  String get studioFaceHairColour => 'Saç rengi';
+
+  @override
+  String get studioFaceBrows => 'Kaşlar';
+
+  @override
+  String get studioFaceEyes => 'Gözler';
+
+  @override
+  String get studioFaceNose => 'Burun';
+
+  @override
+  String get studioFaceMouth => 'Ağız';
+
+  @override
+  String get studioFaceBeard => 'Sakal';
+
+  @override
+  String get studioFaceGlasses => 'Gözlük';
+
+  @override
+  String get studioFaceLines => 'Çil ve kırışıklar';
 
   @override
   String get studioManagerOutfit => 'Kıyafet';

@@ -140,7 +140,11 @@ class _NameCard extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (studio) ...[
-              ManagerPortrait(outfit: look.outfit, accent: accent),
+              ManagerPortrait(
+                outfit: look.outfit,
+                accent: accent,
+                face: look.face,
+              ),
               const SizedBox(width: AppSpacing.md),
             ],
             Expanded(

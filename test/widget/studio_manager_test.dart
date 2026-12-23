@@ -313,6 +313,124 @@ void main() {
     });
   });
 
+  group('the face', () {
+    ManagerFigurePainter previewPainter(WidgetTester tester) {
+      final paint = tester.widget<CustomPaint>(
+        find.descendant(
+          of: find.descendant(
+            of: find.byKey(StudioManagerTab.previewKey),
+            matching: find.byType(ManagerFigure),
+          ),
+          matching: find.byType(CustomPaint),
+        ),
+      );
+      return paint.painter! as ManagerFigurePainter;
+    }
+
+    Future<void> toFace(WidgetTester tester, [Key? key]) async {
+      await tester.scrollUntilVisible(
+        find.byKey(key ?? StudioManagerTab.faceKey),
+        200,
+        scrollable: find
+            .descendant(
+              of: find.byType(StudioManagerTab),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.pumpAndSettle();
+    }
+
+    /// Scrolls the horizontal row holding [from] until [key] is shown.
+    Future<void> along(WidgetTester tester, Key from, Key key) async {
+      final row = find.byWidget(
+        tester.widget(
+          find
+              .ancestor(of: find.byKey(from), matching: find.byType(Scrollable))
+              .first,
+        ),
+      );
+      await tester.scrollUntilVisible(find.byKey(key), 80, scrollable: row);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('without the pack: any skin tone, the rest locked', (
+      tester,
+    ) async {
+      await pumpStudio(tester);
+      final c = containerOf(tester);
+      final dark = managerSkinOrder.last;
+      // The darkest tone: scrolled to in its row, free.
+      final skin = StudioManagerTab.faceOptionKey(ManagerFacePart.skin, dark);
+      final first = StudioManagerTab.faceOptionKey(
+        ManagerFacePart.skin,
+        managerSkinOrder.first,
+      );
+      await toFace(tester, first);
+      await along(tester, first, skin);
+      await tapKey(tester, skin);
+      expect(c.read(storedManagerFaceProvider), ManagerFace(skin: dark));
+      expect(c.read(managerLookProvider).face, ManagerFace(skin: dark));
+      expect(previewPainter(tester).face, ManagerFace(skin: dark));
+      final prefs = await SharedPreferences.getInstance();
+      expect(
+        prefs.getString(kStudioManagerFacePrefKey),
+        ManagerFace(skin: dark).encode(),
+      );
+      // A hair style is the pack's: badged, and a tap opens the tickets.
+      await tapKey(tester, StudioManagerTab.facePartKey(ManagerFacePart.hair));
+      final hair = StudioManagerTab.faceOptionKey(ManagerFacePart.hair, 1);
+      expect(
+        find.byKey(StudioManagerTab.faceLockKey(ManagerFacePart.hair, 1)),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(StudioManagerTab.faceLockKey(ManagerFacePart.hair, 0)),
+        findsNothing,
+      );
+      await tapKey(tester, hair);
+      expect(find.byType(StudioSupportTab), findsOneWidget);
+      expect(c.read(storedManagerFaceProvider), ManagerFace(skin: dark));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('with the pack: a hair style and a beard, kept', (
+      tester,
+    ) async {
+      await pumpStudio(tester, packs: ['manager']);
+      final c = containerOf(tester);
+      await toFace(tester);
+      await tapKey(tester, StudioManagerTab.facePartKey(ManagerFacePart.hair));
+      expect(
+        find.byKey(StudioManagerTab.faceLockKey(ManagerFacePart.hair, 1)),
+        findsNothing,
+      );
+      final hair = StudioManagerTab.faceOptionKey(ManagerFacePart.hair, 2);
+      await tapKey(tester, hair);
+      final beardTab = StudioManagerTab.facePartKey(ManagerFacePart.beard);
+      await toFace(tester, StudioManagerTab.facePartKey(ManagerFacePart.hair));
+      await along(
+        tester,
+        StudioManagerTab.facePartKey(ManagerFacePart.hair),
+        beardTab,
+      );
+      await tapKey(tester, beardTab);
+      await tapKey(
+        tester,
+        StudioManagerTab.faceOptionKey(ManagerFacePart.beard, 3),
+      );
+      const want = ManagerFace(hair: 2, beard: 3);
+      expect(c.read(managerLookProvider).face, want);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString(kStudioManagerFacePrefKey), want.encode());
+      // Read back at the next launch.
+      c.read(storedManagerFaceProvider.notifier).state = ManagerFace.classic;
+      await loadStudioManager(_RefOf(c));
+      expect(c.read(storedManagerFaceProvider), want);
+      expect(tester.takeException(), isNull);
+    });
+  });
+
   for (final size in kTabletSizes) {
     testWidgets('tablet $size: the Manager tab in the right column', (
       tester,

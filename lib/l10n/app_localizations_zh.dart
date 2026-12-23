@@ -20767,6 +20767,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get studioBroadcastSeventies => '七十年代';
 
   @override
+  String get studioBroadcastPaper => '纸面';
+
+  @override
   String get studioBroadcastApplied => '使用中';
 
   @override
@@ -21699,13 +21702,46 @@ class AppLocalizationsZh extends AppLocalizations {
   String get studioTicketSeatManager => '教练席 · 替补席';
 
   @override
-  String get studioTicketPerksManager => '主帅服装 · 卡片边框 · 你的签名';
+  String get studioTicketPerksManager => '发型 · 主帅服装 · 卡片边框 · 你的签名';
 
   @override
   String get studioManagerCard => '你的主帅卡';
 
   @override
   String get studioManagerBlurb => '显示在你的主帅卡和分享图片上。国籍旗帜始终保留。';
+
+  @override
+  String get studioManagerFace => '脸';
+
+  @override
+  String get studioFaceSkin => '肤色';
+
+  @override
+  String get studioFaceHair => '发型';
+
+  @override
+  String get studioFaceHairColour => '发色';
+
+  @override
+  String get studioFaceBrows => '眉毛';
+
+  @override
+  String get studioFaceEyes => '眼睛';
+
+  @override
+  String get studioFaceNose => '鼻子';
+
+  @override
+  String get studioFaceMouth => '嘴';
+
+  @override
+  String get studioFaceBeard => '胡子';
+
+  @override
+  String get studioFaceGlasses => '眼镜';
+
+  @override
+  String get studioFaceLines => '雀斑与皱纹';
 
   @override
   String get studioManagerOutfit => '服装';

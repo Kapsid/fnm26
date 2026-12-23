@@ -45,6 +45,37 @@ void main() {
     });
   });
 
+  test('Paper is appended: stored names and indices never move', () {
+    expect(BroadcastBugStyle.values.map((s) => s.name), [
+      'modern',
+      'nineties',
+      'minimal',
+      'seventies',
+      'paper',
+    ]);
+    expect(
+      broadcastStylePack(BroadcastBugStyle.paper),
+      SupporterPack.broadcast,
+    );
+    expect(BroadcastDress.of(BroadcastBugStyle.paper), isNotNull);
+  });
+
+  test('Paper, applied, holds only while the pack does', () {
+    for (final (packs, want) in [
+      (const [SupporterPack.broadcast], BroadcastBugStyle.paper),
+      (const <SupporterPack>[], BroadcastBugStyle.modern),
+      (const [SupporterPack.manager], BroadcastBugStyle.modern),
+    ]) {
+      final c = ProviderContainer(
+        overrides: [supporterOwnedPacksProvider.overrideWithValue(packs)],
+      );
+      addTearDown(c.dispose);
+      c.read(storedBroadcastBugStyleProvider.notifier).state =
+          BroadcastBugStyle.paper;
+      expect(c.read(broadcastBugStyleProvider), want);
+    }
+  });
+
   group('in force', () {
     ProviderContainer container(List<SupporterPack> packs) {
       final c = ProviderContainer(

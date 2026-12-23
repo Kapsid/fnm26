@@ -21433,6 +21433,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get studioBroadcastSeventies => 'सत्तर का दशक';
 
   @override
+  String get studioBroadcastPaper => 'काग़ज़';
+
+  @override
   String get studioBroadcastApplied => 'उपयोग में';
 
   @override
@@ -22400,7 +22403,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'मैनेजर के पहनावे · कार्ड फ़्रेम · आपके हस्ताक्षर';
+      'हेयरस्टाइल · मैनेजर के पहनावे · कार्ड फ़्रेम · आपके हस्ताक्षर';
 
   @override
   String get studioManagerCard => 'आपका मैनेजर कार्ड';
@@ -22408,6 +22411,39 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'आपके मैनेजर कार्ड और साझा की गई तस्वीरों पर। आपकी राष्ट्रीयता का झंडा हमेशा दिखता है।';
+
+  @override
+  String get studioManagerFace => 'चेहरा';
+
+  @override
+  String get studioFaceSkin => 'त्वचा का रंग';
+
+  @override
+  String get studioFaceHair => 'हेयरस्टाइल';
+
+  @override
+  String get studioFaceHairColour => 'बालों का रंग';
+
+  @override
+  String get studioFaceBrows => 'भौंहें';
+
+  @override
+  String get studioFaceEyes => 'आँखें';
+
+  @override
+  String get studioFaceNose => 'नाक';
+
+  @override
+  String get studioFaceMouth => 'मुँह';
+
+  @override
+  String get studioFaceBeard => 'दाढ़ी';
+
+  @override
+  String get studioFaceGlasses => 'चश्मा';
+
+  @override
+  String get studioFaceLines => 'झाइयाँ और झुर्रियाँ';
 
   @override
   String get studioManagerOutfit => 'पहनावा';

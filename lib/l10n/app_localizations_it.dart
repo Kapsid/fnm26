@@ -21643,6 +21643,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get studioBroadcastSeventies => 'Anni 70';
 
   @override
+  String get studioBroadcastPaper => 'Carta';
+
+  @override
   String get studioBroadcastApplied => 'In uso';
 
   @override
@@ -22613,7 +22616,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Look del CT · Cornici della carta · La tua firma';
+      'Acconciature · Look del CT · Cornici della carta · La tua firma';
 
   @override
   String get studioManagerCard => 'La tua carta del CT';
@@ -22621,6 +22624,39 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'Sulla tua carta del CT e sulle immagini condivise. La bandiera della tua nazionalità resta sempre.';
+
+  @override
+  String get studioManagerFace => 'Volto';
+
+  @override
+  String get studioFaceSkin => 'Carnagione';
+
+  @override
+  String get studioFaceHair => 'Acconciatura';
+
+  @override
+  String get studioFaceHairColour => 'Colore capelli';
+
+  @override
+  String get studioFaceBrows => 'Sopracciglia';
+
+  @override
+  String get studioFaceEyes => 'Occhi';
+
+  @override
+  String get studioFaceNose => 'Naso';
+
+  @override
+  String get studioFaceMouth => 'Bocca';
+
+  @override
+  String get studioFaceBeard => 'Barba';
+
+  @override
+  String get studioFaceGlasses => 'Occhiali';
+
+  @override
+  String get studioFaceLines => 'Lentiggini e rughe';
 
   @override
   String get studioManagerOutfit => 'Abito';
