@@ -37059,6 +37059,58 @@
   "@studioCardsResetFace": {
     "description": "Legend card editor button: back to the player's first generated face. One short word; shown in capitals."
   },
+  "studioCardsSignature": "Signature",
+  "@studioCardsSignature": {
+    "description": "Legend card editor heading: where the player's signature (his name in handwriting, generated) sits on the card's portrait."
+  },
+  "studioCardsSignatureNone": "None",
+  "@studioCardsSignatureNone": {
+    "description": "Legend card signature option: no signature on the card."
+  },
+  "studioCardsSignatureLeft": "Left",
+  "@studioCardsSignatureLeft": {
+    "description": "Legend card signature option: the signature at the left (start) of the portrait's foot."
+  },
+  "studioCardsSignatureCentre": "Centre",
+  "@studioCardsSignatureCentre": {
+    "description": "Legend card signature option: the signature in the middle of the portrait's foot."
+  },
+  "studioCardsSignatureRight": "Right",
+  "@studioCardsSignatureRight": {
+    "description": "Legend card signature option: the signature at the right (end) of the portrait's foot."
+  },
+  "studioCardsTeamCard": "Team card",
+  "@studioCardsTeamCard": {
+    "description": "Studio Cards heading and screen title: the team card, a landscape card of the manager's national team at a championship (a finals tournament)."
+  },
+  "studioCardsTeamBlurb": "Your nation at a championship, on a landscape card: the hosts' ground, the eleven and the run so far.",
+  "@studioCardsTeamBlurb": {
+    "description": "Studio Cards: what the team card is. The hosts' ground is a drawn stadium of the host country; the eleven is the starting line-up; the run is the results so far."
+  },
+  "studioCardsTeamOpen": "Make team card",
+  "@studioCardsTeamOpen": {
+    "description": "Studio Cards button: opens the team card editor."
+  },
+  "studioCardsTeamChampionship": "Championship",
+  "@studioCardsTeamChampionship": {
+    "description": "Team card editor heading: which championship (finals tournament edition) the card shows."
+  },
+  "studioCardsTeamStartingXi": "Starting XI",
+  "@studioCardsTeamStartingXi": {
+    "description": "Team card label over the starting eleven players."
+  },
+  "studioCardsTeamStillIn": "Still in",
+  "@studioCardsTeamStillIn": {
+    "description": "Team card: the nation is still in the tournament."
+  },
+  "studioCardsTeamOut": "Knocked out",
+  "@studioCardsTeamOut": {
+    "description": "Team card: the nation was knocked out of the tournament."
+  },
+  "studioCardsTeamCoach": "Coach",
+  "@studioCardsTeamCoach": {
+    "description": "Team card label before the manager's name: the national team's coach."
+  },
   "studioCardsFlip": "Flip",
   "@studioCardsFlip": {
     "description": "Button under a legend card: turn the card over to see its other side. One short word; shown in capitals."

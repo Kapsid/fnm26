@@ -23085,6 +23085,46 @@ class AppLocalizationsJa extends AppLocalizations {
   String get studioCardsResetFace => 'リセット';
 
   @override
+  String get studioCardsSignature => 'サイン';
+
+  @override
+  String get studioCardsSignatureNone => 'なし';
+
+  @override
+  String get studioCardsSignatureLeft => '左';
+
+  @override
+  String get studioCardsSignatureCentre => '中央';
+
+  @override
+  String get studioCardsSignatureRight => '右';
+
+  @override
+  String get studioCardsTeamCard => 'チームカード';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      '大会に挑む代表チームを横向きのカードに。開催国のスタジアム、先発メンバー、ここまでの戦い。';
+
+  @override
+  String get studioCardsTeamOpen => 'チームカードを作る';
+
+  @override
+  String get studioCardsTeamChampionship => '大会';
+
+  @override
+  String get studioCardsTeamStartingXi => '先発メンバー';
+
+  @override
+  String get studioCardsTeamStillIn => '勝ち残り';
+
+  @override
+  String get studioCardsTeamOut => '敗退';
+
+  @override
+  String get studioCardsTeamCoach => '監督';
+
+  @override
   String get studioCardsFlip => '裏返す';
 
   @override

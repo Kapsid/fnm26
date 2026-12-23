@@ -24036,6 +24036,46 @@ class AppLocalizationsEl extends AppLocalizations {
   String get studioCardsResetFace => 'Επαναφορά';
 
   @override
+  String get studioCardsSignature => 'Υπογραφή';
+
+  @override
+  String get studioCardsSignatureNone => 'Καμία';
+
+  @override
+  String get studioCardsSignatureLeft => 'Αριστερά';
+
+  @override
+  String get studioCardsSignatureCentre => 'Κέντρο';
+
+  @override
+  String get studioCardsSignatureRight => 'Δεξιά';
+
+  @override
+  String get studioCardsTeamCard => 'Κάρτα ομάδας';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Η εθνική σου σε μια διοργάνωση, σε οριζόντια κάρτα: το γήπεδο των διοργανωτών, η ενδεκάδα και η πορεία ως τώρα.';
+
+  @override
+  String get studioCardsTeamOpen => 'Δημιουργία κάρτας ομάδας';
+
+  @override
+  String get studioCardsTeamChampionship => 'Διοργάνωση';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Βασική ενδεκάδα';
+
+  @override
+  String get studioCardsTeamStillIn => 'Ακόμα μέσα';
+
+  @override
+  String get studioCardsTeamOut => 'Αποκλείστηκαν';
+
+  @override
+  String get studioCardsTeamCoach => 'Προπονητής';
+
+  @override
   String get studioCardsFlip => 'Γύρισμα';
 
   @override

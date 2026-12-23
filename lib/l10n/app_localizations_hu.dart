@@ -23848,6 +23848,46 @@ class AppLocalizationsHu extends AppLocalizations {
   String get studioCardsResetFace => 'Visszaállítás';
 
   @override
+  String get studioCardsSignature => 'Aláírás';
+
+  @override
+  String get studioCardsSignatureNone => 'Nincs';
+
+  @override
+  String get studioCardsSignatureLeft => 'Balra';
+
+  @override
+  String get studioCardsSignatureCentre => 'Középen';
+
+  @override
+  String get studioCardsSignatureRight => 'Jobbra';
+
+  @override
+  String get studioCardsTeamCard => 'Csapatkártya';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'A válogatottad egy tornán, fekvő kártyán: a házigazdák stadionja, a kezdőcsapat és az eddigi út.';
+
+  @override
+  String get studioCardsTeamOpen => 'Csapatkártya készítése';
+
+  @override
+  String get studioCardsTeamChampionship => 'Torna';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Kezdőcsapat';
+
+  @override
+  String get studioCardsTeamStillIn => 'Még versenyben';
+
+  @override
+  String get studioCardsTeamOut => 'Kiesett';
+
+  @override
+  String get studioCardsTeamCoach => 'Szövetségi kapitány';
+
+  @override
   String get studioCardsFlip => 'Megfordítás';
 
   @override

@@ -23811,6 +23811,46 @@ class AppLocalizationsId extends AppLocalizations {
   String get studioCardsResetFace => 'Atur ulang';
 
   @override
+  String get studioCardsSignature => 'Tanda tangan';
+
+  @override
+  String get studioCardsSignatureNone => 'Tidak ada';
+
+  @override
+  String get studioCardsSignatureLeft => 'Kiri';
+
+  @override
+  String get studioCardsSignatureCentre => 'Tengah';
+
+  @override
+  String get studioCardsSignatureRight => 'Kanan';
+
+  @override
+  String get studioCardsTeamCard => 'Kartu tim';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Negaramu di sebuah kejuaraan, pada kartu mendatar: stadion tuan rumah, sebelas pemain inti, dan perjalanan sejauh ini.';
+
+  @override
+  String get studioCardsTeamOpen => 'Buat kartu tim';
+
+  @override
+  String get studioCardsTeamChampionship => 'Kejuaraan';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Sebelas pertama';
+
+  @override
+  String get studioCardsTeamStillIn => 'Masih bertahan';
+
+  @override
+  String get studioCardsTeamOut => 'Tersingkir';
+
+  @override
+  String get studioCardsTeamCoach => 'Pelatih';
+
+  @override
   String get studioCardsFlip => 'Balik';
 
   @override

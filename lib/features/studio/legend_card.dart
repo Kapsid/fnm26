@@ -12,8 +12,11 @@ import 'package:fnm/domain/services/player/player_traits.dart';
 import 'package:fnm/features/share/share_card_kit.dart';
 import 'package:fnm/features/studio/legend_card_style.dart';
 import 'package:fnm/features/studio/legend_face.dart';
+import 'package:fnm/features/studio/manager_look_widgets.dart'
+    show SignatureView;
 import 'package:fnm/features/studio/studio_cards.dart';
 import 'package:fnm/features/studio/studio_kits.dart';
+import 'package:fnm/features/studio/studio_manager.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/country_flag.dart';
 
@@ -263,6 +266,7 @@ class LegendCard extends StatelessWidget {
     required this.kit,
     this.face = 0,
     this.layout = CardLayout.collector,
+    this.signature = CardSignature.none,
     super.key,
   });
 
@@ -271,6 +275,7 @@ class LegendCard extends StatelessWidget {
 
   static const Key faceKey = Key('legendCard.face');
   static const Key careerMarkKey = Key('legendCard.careerMark');
+  static const Key signatureKey = Key('legendCard.signature');
 
   final LegendCardData data;
 
@@ -285,6 +290,9 @@ class LegendCard extends StatelessWidget {
   /// The chosen face's seed; 0 for the player's own ([faceSeedFor]).
   final int face;
   final CardLayout layout;
+
+  /// Where his signature crosses the portrait, or none.
+  final CardSignature signature;
 
   /// The seed the face is drawn from.
   int get faceSeed => faceSeedFor(data.playerId, face);
@@ -366,6 +374,8 @@ class LegendCard extends StatelessWidget {
                 fit: StackFit.expand,
                 children: [
                   portrait,
+                  // Over the shirt, clear of the ribbon at the foot.
+                  ?_signed(look, bottom: cq(8.6)),
                   PositionedDirectional(
                     start: 0,
                     bottom: 0,
@@ -470,6 +480,7 @@ class LegendCard extends StatelessWidget {
                       fit: StackFit.expand,
                       children: [
                         portrait,
+                        ?_signed(look, bottom: cq(2.4)),
                         PositionedDirectional(
                           top: cq(4),
                           end: 0,
@@ -522,6 +533,80 @@ class LegendCard extends StatelessWidget {
     };
     return CardSheet(look: look, child: body);
   }
+
+  /// His signature across the portrait's foot, [bottom] above it, at its
+  /// [signature] place; null for none.
+  Widget? _signed(CardLook look, {required double bottom}) {
+    if (signature == CardSignature.none) return null;
+    final sig = playerSignatureFor(data.name, data.playerId);
+    if (!sig.isVisible) return null;
+    final st = CardLookStyle.of(look);
+    final inset = cq(3);
+    return PositionedDirectional(
+      start: inset,
+      end: inset,
+      bottom: bottom,
+      child: Align(
+        alignment: switch (signature) {
+          CardSignature.left => AlignmentDirectional.bottomStart,
+          CardSignature.right => AlignmentDirectional.bottomEnd,
+          _ => Alignment.bottomCenter,
+        },
+        child: IgnorePointer(
+          child: CardSignatureMark(
+            key: signatureKey,
+            signature: sig,
+            ink: st.ink,
+            under: st.plate.last,
+            height: cq(10),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A signature as a card prints it: in the look's [ink], edged with the
+/// sheet's colour ([under]), so it reads over a shirt of any colour.
+class CardSignatureMark extends StatelessWidget {
+  const CardSignatureMark({
+    required this.signature,
+    required this.ink,
+    required this.under,
+    required this.height,
+    super.key,
+  });
+
+  final ManagerSignature signature;
+  final Color ink;
+  final Color under;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: height * kSignatureAspect,
+    height: height,
+    child: Stack(
+      children: [
+        for (final o in const [
+          Offset(0.8, 0.8),
+          Offset(-0.6, 0.6),
+          Offset(0.6, -0.6),
+        ])
+          Transform.translate(
+            offset: o,
+            child: ExcludeSemantics(
+              child: SignatureView(
+                signature: signature,
+                height: height,
+                color: under,
+              ),
+            ),
+          ),
+        SignatureView(signature: signature, height: height, color: ink),
+      ],
+    ),
+  );
 }
 
 /// The back of a legend card: his achievements.

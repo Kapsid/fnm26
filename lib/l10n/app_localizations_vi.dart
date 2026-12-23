@@ -23754,6 +23754,46 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studioCardsResetFace => 'Đặt lại';
 
   @override
+  String get studioCardsSignature => 'Chữ ký';
+
+  @override
+  String get studioCardsSignatureNone => 'Không';
+
+  @override
+  String get studioCardsSignatureLeft => 'Trái';
+
+  @override
+  String get studioCardsSignatureCentre => 'Giữa';
+
+  @override
+  String get studioCardsSignatureRight => 'Phải';
+
+  @override
+  String get studioCardsTeamCard => 'Thẻ đội tuyển';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Đội tuyển của bạn tại một giải vô địch, trên thẻ nằm ngang: sân của chủ nhà, đội hình xuất phát và hành trình đến nay.';
+
+  @override
+  String get studioCardsTeamOpen => 'Tạo thẻ đội tuyển';
+
+  @override
+  String get studioCardsTeamChampionship => 'Giải vô địch';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Đội hình xuất phát';
+
+  @override
+  String get studioCardsTeamStillIn => 'Vẫn còn trong cuộc đua';
+
+  @override
+  String get studioCardsTeamOut => 'Bị loại';
+
+  @override
+  String get studioCardsTeamCoach => 'Huấn luyện viên';
+
+  @override
   String get studioCardsFlip => 'Lật';
 
   @override

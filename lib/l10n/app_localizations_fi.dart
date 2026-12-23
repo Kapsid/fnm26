@@ -23991,6 +23991,46 @@ class AppLocalizationsFi extends AppLocalizations {
   String get studioCardsResetFace => 'Palauta';
 
   @override
+  String get studioCardsSignature => 'Allekirjoitus';
+
+  @override
+  String get studioCardsSignatureNone => 'Ei mitään';
+
+  @override
+  String get studioCardsSignatureLeft => 'Vasen';
+
+  @override
+  String get studioCardsSignatureCentre => 'Keskellä';
+
+  @override
+  String get studioCardsSignatureRight => 'Oikea';
+
+  @override
+  String get studioCardsTeamCard => 'Joukkuekortti';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Maasi arvokisoissa vaakakortilla: isäntien stadion, avauskokoonpano ja tähänastinen taival.';
+
+  @override
+  String get studioCardsTeamOpen => 'Tee joukkuekortti';
+
+  @override
+  String get studioCardsTeamChampionship => 'Arvokisat';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Avauskokoonpano';
+
+  @override
+  String get studioCardsTeamStillIn => 'Yhä mukana';
+
+  @override
+  String get studioCardsTeamOut => 'Pudonnut';
+
+  @override
+  String get studioCardsTeamCoach => 'Päävalmentaja';
+
+  @override
   String get studioCardsFlip => 'Käännä';
 
   @override

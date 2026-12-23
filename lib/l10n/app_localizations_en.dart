@@ -23955,6 +23955,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studioCardsResetFace => 'Reset';
 
   @override
+  String get studioCardsSignature => 'Signature';
+
+  @override
+  String get studioCardsSignatureNone => 'None';
+
+  @override
+  String get studioCardsSignatureLeft => 'Left';
+
+  @override
+  String get studioCardsSignatureCentre => 'Centre';
+
+  @override
+  String get studioCardsSignatureRight => 'Right';
+
+  @override
+  String get studioCardsTeamCard => 'Team card';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Your nation at a championship, on a landscape card: the hosts\' ground, the eleven and the run so far.';
+
+  @override
+  String get studioCardsTeamOpen => 'Make team card';
+
+  @override
+  String get studioCardsTeamChampionship => 'Championship';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Starting XI';
+
+  @override
+  String get studioCardsTeamStillIn => 'Still in';
+
+  @override
+  String get studioCardsTeamOut => 'Knocked out';
+
+  @override
+  String get studioCardsTeamCoach => 'Coach';
+
+  @override
   String get studioCardsFlip => 'Flip';
 
   @override

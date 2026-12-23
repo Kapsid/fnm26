@@ -24357,6 +24357,46 @@ class AppLocalizationsRo extends AppLocalizations {
   String get studioCardsResetFace => 'Resetează';
 
   @override
+  String get studioCardsSignature => 'Semnătură';
+
+  @override
+  String get studioCardsSignatureNone => 'Niciuna';
+
+  @override
+  String get studioCardsSignatureLeft => 'Stânga';
+
+  @override
+  String get studioCardsSignatureCentre => 'Centru';
+
+  @override
+  String get studioCardsSignatureRight => 'Dreapta';
+
+  @override
+  String get studioCardsTeamCard => 'Card de echipă';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Naționala ta la un campionat, pe un card orizontal: stadionul gazdelor, primul unsprezece și drumul de până acum.';
+
+  @override
+  String get studioCardsTeamOpen => 'Creează cardul echipei';
+
+  @override
+  String get studioCardsTeamChampionship => 'Campionat';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Primul unsprezece';
+
+  @override
+  String get studioCardsTeamStillIn => 'Încă în cursă';
+
+  @override
+  String get studioCardsTeamOut => 'Eliminați';
+
+  @override
+  String get studioCardsTeamCoach => 'Selecționer';
+
+  @override
   String get studioCardsFlip => 'Întoarce';
 
   @override

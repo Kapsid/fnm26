@@ -23953,6 +23953,46 @@ class AppLocalizationsFil extends AppLocalizations {
   String get studioCardsResetFace => 'I-reset';
 
   @override
+  String get studioCardsSignature => 'Lagda';
+
+  @override
+  String get studioCardsSignatureNone => 'Wala';
+
+  @override
+  String get studioCardsSignatureLeft => 'Kaliwa';
+
+  @override
+  String get studioCardsSignatureCentre => 'Gitna';
+
+  @override
+  String get studioCardsSignatureRight => 'Kanan';
+
+  @override
+  String get studioCardsTeamCard => 'Team card';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Ang bansa mo sa isang kampeonato, sa pahigang card: ang istadyum ng host, ang starting eleven at ang lakbay hanggang ngayon.';
+
+  @override
+  String get studioCardsTeamOpen => 'Gumawa ng team card';
+
+  @override
+  String get studioCardsTeamChampionship => 'Kampeonato';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Starting XI';
+
+  @override
+  String get studioCardsTeamStillIn => 'Nasa laban pa';
+
+  @override
+  String get studioCardsTeamOut => 'Tanggal na';
+
+  @override
+  String get studioCardsTeamCoach => 'Coach';
+
+  @override
   String get studioCardsFlip => 'Baligtarin';
 
   @override

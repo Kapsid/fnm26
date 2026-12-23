@@ -24337,6 +24337,46 @@ class AppLocalizationsSk extends AppLocalizations {
   String get studioCardsResetFace => 'Obnoviť';
 
   @override
+  String get studioCardsSignature => 'Podpis';
+
+  @override
+  String get studioCardsSignatureNone => 'Žiadny';
+
+  @override
+  String get studioCardsSignatureLeft => 'Vľavo';
+
+  @override
+  String get studioCardsSignatureCentre => 'V strede';
+
+  @override
+  String get studioCardsSignatureRight => 'Vpravo';
+
+  @override
+  String get studioCardsTeamCard => 'Tímová karta';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Tvoj národ na šampionáte na karte na šírku: štadión usporiadateľa, jedenástka a doterajšia cesta turnajom.';
+
+  @override
+  String get studioCardsTeamOpen => 'Vytvoriť tímovú kartu';
+
+  @override
+  String get studioCardsTeamChampionship => 'Šampionát';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Základná zostava';
+
+  @override
+  String get studioCardsTeamStillIn => 'Stále v hre';
+
+  @override
+  String get studioCardsTeamOut => 'Vyradení';
+
+  @override
+  String get studioCardsTeamCoach => 'Tréner';
+
+  @override
   String get studioCardsFlip => 'Otočiť';
 
   @override

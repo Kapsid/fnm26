@@ -24114,6 +24114,46 @@ class AppLocalizationsFr extends AppLocalizations {
   String get studioCardsResetFace => 'Réinitialiser';
 
   @override
+  String get studioCardsSignature => 'Signature';
+
+  @override
+  String get studioCardsSignatureNone => 'Aucune';
+
+  @override
+  String get studioCardsSignatureLeft => 'Gauche';
+
+  @override
+  String get studioCardsSignatureCentre => 'Centre';
+
+  @override
+  String get studioCardsSignatureRight => 'Droite';
+
+  @override
+  String get studioCardsTeamCard => 'Carte d\'équipe';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Ta sélection dans un championnat, sur une carte à l\'italienne : le stade des hôtes, le onze et le parcours jusqu\'ici.';
+
+  @override
+  String get studioCardsTeamOpen => 'Créer la carte d\'équipe';
+
+  @override
+  String get studioCardsTeamChampionship => 'Championnat';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Onze de départ';
+
+  @override
+  String get studioCardsTeamStillIn => 'Toujours en lice';
+
+  @override
+  String get studioCardsTeamOut => 'Éliminés';
+
+  @override
+  String get studioCardsTeamCoach => 'Sélectionneur';
+
+  @override
   String get studioCardsFlip => 'Retourner';
 
   @override

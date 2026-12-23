@@ -23531,6 +23531,46 @@ class AppLocalizationsTh extends AppLocalizations {
   String get studioCardsResetFace => 'รีเซ็ต';
 
   @override
+  String get studioCardsSignature => 'ลายเซ็น';
+
+  @override
+  String get studioCardsSignatureNone => 'ไม่มี';
+
+  @override
+  String get studioCardsSignatureLeft => 'ซ้าย';
+
+  @override
+  String get studioCardsSignatureCentre => 'กลาง';
+
+  @override
+  String get studioCardsSignatureRight => 'ขวา';
+
+  @override
+  String get studioCardsTeamCard => 'การ์ดทีม';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'ทีมชาติของคุณในทัวร์นาเมนต์ บนการ์ดแนวนอน: สนามของเจ้าภาพ ตัวจริง 11 คน และเส้นทางจนถึงตอนนี้';
+
+  @override
+  String get studioCardsTeamOpen => 'สร้างการ์ดทีม';
+
+  @override
+  String get studioCardsTeamChampionship => 'ทัวร์นาเมนต์';
+
+  @override
+  String get studioCardsTeamStartingXi => 'ตัวจริง 11 คน';
+
+  @override
+  String get studioCardsTeamStillIn => 'ยังอยู่ในการแข่งขัน';
+
+  @override
+  String get studioCardsTeamOut => 'ตกรอบ';
+
+  @override
+  String get studioCardsTeamCoach => 'โค้ช';
+
+  @override
   String get studioCardsFlip => 'พลิก';
 
   @override

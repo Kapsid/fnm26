@@ -24275,6 +24275,46 @@ class AppLocalizationsSr extends AppLocalizations {
   String get studioCardsResetFace => 'Vrati';
 
   @override
+  String get studioCardsSignature => 'Potpis';
+
+  @override
+  String get studioCardsSignatureNone => 'Bez';
+
+  @override
+  String get studioCardsSignatureLeft => 'Levo';
+
+  @override
+  String get studioCardsSignatureCentre => 'Sredina';
+
+  @override
+  String get studioCardsSignatureRight => 'Desno';
+
+  @override
+  String get studioCardsTeamCard => 'Timska kartica';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Tvoja reprezentacija na prvenstvu, na položenoj kartici: stadion domaćina, prva postava i dosadašnji put.';
+
+  @override
+  String get studioCardsTeamOpen => 'Napravi timsku karticu';
+
+  @override
+  String get studioCardsTeamChampionship => 'Prvenstvo';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Prva postava';
+
+  @override
+  String get studioCardsTeamStillIn => 'Još u igri';
+
+  @override
+  String get studioCardsTeamOut => 'Ispali';
+
+  @override
+  String get studioCardsTeamCoach => 'Selektor';
+
+  @override
   String get studioCardsFlip => 'Okreni';
 
   @override

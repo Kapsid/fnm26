@@ -24195,6 +24195,46 @@ class AppLocalizationsRu extends AppLocalizations {
   String get studioCardsResetFace => 'Сбросить';
 
   @override
+  String get studioCardsSignature => 'Подпись';
+
+  @override
+  String get studioCardsSignatureNone => 'Нет';
+
+  @override
+  String get studioCardsSignatureLeft => 'Слева';
+
+  @override
+  String get studioCardsSignatureCentre => 'По центру';
+
+  @override
+  String get studioCardsSignatureRight => 'Справа';
+
+  @override
+  String get studioCardsTeamCard => 'Командная карточка';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Твоя сборная на чемпионате, на горизонтальной карточке: стадион хозяев, стартовый состав и путь до сих пор.';
+
+  @override
+  String get studioCardsTeamOpen => 'Создать командную карточку';
+
+  @override
+  String get studioCardsTeamChampionship => 'Чемпионат';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Стартовый состав';
+
+  @override
+  String get studioCardsTeamStillIn => 'Ещё в борьбе';
+
+  @override
+  String get studioCardsTeamOut => 'Выбыли';
+
+  @override
+  String get studioCardsTeamCoach => 'Главный тренер';
+
+  @override
   String get studioCardsFlip => 'Перевернуть';
 
   @override

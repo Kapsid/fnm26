@@ -20,7 +20,11 @@ import 'package:fnm/features/studio/legend_card_editor.dart';
 import 'package:fnm/features/studio/legend_face.dart';
 import 'package:fnm/features/studio/studio_cards.dart';
 import 'package:fnm/features/studio/studio_kits.dart';
+import 'package:fnm/features/studio/studio_manager.dart';
 import 'package:fnm/features/studio/supporter_tag.dart';
+import 'package:fnm/features/studio/team_card.dart';
+import 'package:fnm/features/studio/team_card_providers.dart';
+import 'package:fnm/features/studio/team_card_screen.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/country_flag.dart';
 
@@ -58,6 +62,9 @@ class StudioCardsTab extends ConsumerStatefulWidget {
   static const Key faceMoreKey = Key('studio.cards.faceMore');
   static Key facePickKey(int i) => Key('studio.cards.facePick.$i');
   static Key layoutKey(CardLayout f) => Key('studio.cards.layout.${f.name}');
+  static Key signatureKey(CardSignature g) =>
+      Key('studio.cards.signature.${g.name}');
+  static const Key teamCardKey = Key('studio.cards.teamCard');
   static Key galleryCardKey(int i) => Key('studio.cards.galleryCard.$i');
   static Key editKey(int i) => Key('studio.cards.edit.$i');
   static Key cardShareKey(int i) => Key('studio.cards.cardShare.$i');
@@ -88,6 +95,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
   CardRibbon? _ribbon;
   int _face = 0;
   CardLayout _layout = CardLayout.collector;
+  CardSignature _signature = CardSignature.none;
   bool _album = false;
   bool _grid = false;
   bool _full = false;
@@ -106,6 +114,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
     _playerId = playerId;
     _ribbon = null;
     _face = 0;
+    _signature = CardSignature.none;
     _full = false;
     _query.clear();
     FocusScope.of(context).unfocus();
@@ -125,6 +134,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
           ribbon: c.ribbon,
           face: c.face,
           layout: c.layout,
+          signature: c.signature,
           onOpenSupport: () {
             Navigator.of(context, rootNavigator: true).pop();
             widget.onOpenSupport();
@@ -139,6 +149,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
       _ribbon = c.ribbon;
       _face = c.face;
       _layout = c.layout;
+      _signature = c.signature;
       _album = false;
       _full = false;
     });
@@ -216,6 +227,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
             ribbon: ribbon,
             face: _face,
             layout: _layout,
+            signature: _signature,
             name: data.name,
           );
     final at = saved == null ? -1 : album.indexWhere(saved.sameAs);
@@ -230,6 +242,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
             kit: cardKit(data, worn),
             face: _face,
             layout: _layout,
+            signature: _signature,
           );
     final back = data == null
         ? null
@@ -342,6 +355,14 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
                   onPick: (seed) => setState(() => _face = seed),
                 ),
               ],
+              _heading(l.studioCardsSignature),
+              CardSignatureRow(
+                selected: _signature,
+                onPick: (g) => perks.legendCards
+                    ? setState(() => _signature = g)
+                    : widget.onOpenSupport(),
+              ),
+              ?_teamCardEntry(l, perks),
               _heading(
                 l.studioCardsAlbum,
                 trailing: Row(
@@ -433,6 +454,56 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
               : () => perks.legendCards
                     ? unawaited(_add(saved))
                     : widget.onOpenSupport(),
+        ),
+      ],
+    );
+  }
+
+  /// The team card, while the nation is at a championship (or has been at
+  /// one in the save): a small preview of it, and the button to its page.
+  /// Nothing before its first finals.
+  Widget? _teamCardEntry(AppLocalizations l, SupporterPerks perks) {
+    final editions = ref.watch(teamCardEditionsProvider).valueOrNull ?? [];
+    if (editions.isEmpty) return null;
+    final data = ref.watch(teamCardDataProvider(editions.first)).valueOrNull;
+    void open() => unawaited(
+      TeamCardScreen.open(
+        context,
+        onOpenSupport: widget.onOpenSupport,
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _heading(l.studioCardsTeamCard),
+        if (data != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: GestureDetector(
+              onTap: open,
+              child: Opacity(
+                opacity: perks.legendCards ? 1 : 0.6,
+                child: AspectRatio(
+                  aspectRatio: TeamCard.size.aspectRatio,
+                  child: FittedBox(
+                    child: SizedBox.fromSize(
+                      size: TeamCard.size,
+                      child: TeamCard(
+                        data: data,
+                        look: cardLookWorn(CardLook.black, perks),
+                        signature: ref.watch(managerLookProvider).signature,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        CardChip(
+          key: StudioCardsTab.teamCardKey,
+          label: l.studioCardsTeamOpen,
+          selected: false,
+          onTap: open,
         ),
       ],
     );
@@ -626,6 +697,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
       kit: cardKit(data, worn),
       face: card.face,
       layout: card.layout,
+      signature: card.signature,
     ),
     back: LegendCardBack(
       data: data,
@@ -1695,6 +1767,43 @@ class CardLayoutRow extends StatelessWidget {
             ),
           ),
         ],
+      ],
+    );
+  }
+}
+
+/// The player's signature: none, or across the portrait's foot at its
+/// start, middle or end.
+class CardSignatureRow extends StatelessWidget {
+  const CardSignatureRow({
+    required this.selected,
+    required this.onPick,
+    super.key,
+  });
+
+  final CardSignature selected;
+  final ValueChanged<CardSignature> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    String name(CardSignature g) => switch (g) {
+      CardSignature.none => l.studioCardsSignatureNone,
+      CardSignature.left => l.studioCardsSignatureLeft,
+      CardSignature.centre => l.studioCardsSignatureCentre,
+      CardSignature.right => l.studioCardsSignatureRight,
+    };
+    return Wrap(
+      spacing: 6,
+      runSpacing: 6,
+      children: [
+        for (final g in CardSignature.values)
+          CardChip(
+            key: StudioCardsTab.signatureKey(g),
+            label: name(g),
+            selected: g == selected,
+            onTap: () => onPick(g),
+          ),
       ],
     );
   }

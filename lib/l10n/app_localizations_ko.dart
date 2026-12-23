@@ -23152,6 +23152,46 @@ class AppLocalizationsKo extends AppLocalizations {
   String get studioCardsResetFace => '초기화';
 
   @override
+  String get studioCardsSignature => '서명';
+
+  @override
+  String get studioCardsSignatureNone => '없음';
+
+  @override
+  String get studioCardsSignatureLeft => '왼쪽';
+
+  @override
+  String get studioCardsSignatureCentre => '가운데';
+
+  @override
+  String get studioCardsSignatureRight => '오른쪽';
+
+  @override
+  String get studioCardsTeamCard => '팀 카드';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      '대회에 나선 대표팀을 가로 카드에: 개최국 경기장, 선발 11명, 지금까지의 여정.';
+
+  @override
+  String get studioCardsTeamOpen => '팀 카드 만들기';
+
+  @override
+  String get studioCardsTeamChampionship => '대회';
+
+  @override
+  String get studioCardsTeamStartingXi => '선발 라인업';
+
+  @override
+  String get studioCardsTeamStillIn => '생존';
+
+  @override
+  String get studioCardsTeamOut => '탈락';
+
+  @override
+  String get studioCardsTeamCoach => '감독';
+
+  @override
   String get studioCardsFlip => '뒤집기';
 
   @override

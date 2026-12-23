@@ -23819,6 +23819,46 @@ class AppLocalizationsTr extends AppLocalizations {
   String get studioCardsResetFace => 'Sıfırla';
 
   @override
+  String get studioCardsSignature => 'İmza';
+
+  @override
+  String get studioCardsSignatureNone => 'Yok';
+
+  @override
+  String get studioCardsSignatureLeft => 'Sol';
+
+  @override
+  String get studioCardsSignatureCentre => 'Orta';
+
+  @override
+  String get studioCardsSignatureRight => 'Sağ';
+
+  @override
+  String get studioCardsTeamCard => 'Takım kartı';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Milli takımın bir şampiyonada, yatay bir kartta: ev sahibinin stadı, ilk on bir ve şimdiye kadarki yol.';
+
+  @override
+  String get studioCardsTeamOpen => 'Takım kartı oluştur';
+
+  @override
+  String get studioCardsTeamChampionship => 'Şampiyona';
+
+  @override
+  String get studioCardsTeamStartingXi => 'İlk on bir';
+
+  @override
+  String get studioCardsTeamStillIn => 'Hâlâ yarışta';
+
+  @override
+  String get studioCardsTeamOut => 'Elendi';
+
+  @override
+  String get studioCardsTeamCoach => 'Teknik direktör';
+
+  @override
   String get studioCardsFlip => 'Çevir';
 
   @override
