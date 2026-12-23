@@ -11,11 +11,15 @@ import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/core/util/squad_label.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/services/manager/job_dossier.dart';
+import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/career_pool.dart';
+import 'package:fnm/features/federation/federation_providers.dart';
+import 'package:fnm/features/federation/naturalization_providers.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -50,13 +54,49 @@ jobDossierProvider = FutureProvider.autoDispose
       final ranking = await ref.watch(
         worldRankingProvider(key.careerId).future,
       );
-      final pool = await careerPoolOf(ref, career, key.nationId);
+      final pool = key.nationId == career.nationId
+          ? await _ownSquadPool(ref, career)
+          : await careerPoolOf(ref, career, key.nationId);
       return (
         nation: nation,
         worldRank: ranking?.position[key.nationId] ?? nation.ranking,
         squad: JobDossierRead.of(pool),
       );
     });
+
+/// The manager's own nation as his squad screens read it: the seeded pool
+/// with the academy's and the clubs' development folded in (the youth bonus
+/// and the career starts), minus the men naturalised away, plus those
+/// naturalised in.
+///
+/// The dossier on the job he already has used to take the world's read
+/// ([careerPoolOf]), which leaves out that development, so a full-back the
+/// lineup sheet showed at 78 was listed at 72 among the top players (a
+/// tester managing Trinidad and Tobago saw it). The same men read the same
+/// rating on every screen of his own side.
+Future<List<Player>> _ownSquadPool(Ref ref, Career career) async {
+  final seeded = await ref
+      .read(playerRepositoryProvider)
+      .byNation(
+        career.nationId,
+        agingYears: CareerService.agingYears(career),
+        saveSeed: career.rngSeed,
+        careerId: career.id,
+        youthBonusByCycle: await ref.watch(
+          youthBonusByCycleProvider(career.id).future,
+        ),
+        careerStartsByPlayer: await ref.watch(
+          careerDevBonusProvider(career.id).future,
+        ),
+      );
+  return [
+    ...await withoutNaturalizedAway(ref, career.id, seeded),
+    ...await naturalizedPlayersFor(ref, career),
+  ]..sort((a, b) {
+    final byOverall = b.overall.compareTo(a.overall);
+    return byOverall != 0 ? byOverall : a.id.compareTo(b.id);
+  });
+}
 
 /// The words for one line of the scout's read.
 String jobDossierNoteText(
