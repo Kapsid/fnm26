@@ -121,6 +121,11 @@ typedef TeamSide = ({
   Map<int, PlayerRole> roles,
   Map<int, MoveArrow> arrows,
   FullBackPushes fullBacks,
+
+  /// Shirt numbers by player id, the bench's included: the side's fixed
+  /// numbers when it has them (see `ShirtNumbering`), empty for the dealt
+  /// ones of [teamSideOf].
+  Map<int, int> numbers,
 });
 
 /// A live tactical change as the Pitch view needs it: from [minute] the side
@@ -143,13 +148,16 @@ typedef MatchLineups = ({
   List<LineupChange> changes,
 });
 
-/// [team] as the Pitch view lines it up. The game has no squad numbers, so
-/// shirts are dealt deterministically: the keeper wears 1, the rest of the
-/// eleven 2-11 in slot order, and the bench 12 upward in its order.
+/// [team] as the Pitch view lines it up. Each man wears his number in
+/// [numbers] (player id -> fixed shirt number, the bench's included); with
+/// none given, shirts are dealt deterministically: the keeper wears 1, the
+/// rest of the eleven 2-11 in slot order, and the bench 12 upward in its
+/// order. Display only: no shirt moves a man.
 TeamSide teamSideOf(
   MatchTeam team, {
   List<int> bench = const [],
   MatchPlan? plan,
+  Map<int, int> numbers = const {},
 }) {
   final positions = team.positions;
   final xi = <LineupPlayer>[];
@@ -167,7 +175,7 @@ TeamSide teamSideOf(
     xi.add((
       playerId: team.xi[i].id,
       slot: positions[i],
-      shirt: gk ? 1 : next++,
+      shirt: numbers[team.xi[i].id] ?? (gk ? 1 : next++),
     ));
   }
   return (
@@ -181,6 +189,7 @@ TeamSide teamSideOf(
     roles: roles,
     arrows: arrows,
     fullBacks: team.fullBacks,
+    numbers: numbers,
   );
 }
 
@@ -231,6 +240,8 @@ LineupChange lineupChangeOf(TacticalChange c) {
 /// Both sides' line-ups for a match between [home] and [away]: each side's
 /// [MatchPlan] is the one [result] says it fielded, when known, and
 /// [changes] are the live tactical changes the match was played with.
+/// [homeNumbers] and [awayNumbers] are the sides' shirt numbers (see
+/// [teamSideOf]).
 MatchLineups matchLineupsOf({
   required MatchTeam home,
   required MatchTeam away,
@@ -238,9 +249,21 @@ MatchLineups matchLineupsOf({
   List<int> awayBench = const [],
   MatchResult? result,
   List<TacticalChange> changes = const [],
+  Map<int, int> homeNumbers = const {},
+  Map<int, int> awayNumbers = const {},
 }) => (
-  home: teamSideOf(home, bench: homeBench, plan: result?.homePlan),
-  away: teamSideOf(away, bench: awayBench, plan: result?.awayPlan),
+  home: teamSideOf(
+    home,
+    bench: homeBench,
+    plan: result?.homePlan,
+    numbers: homeNumbers,
+  ),
+  away: teamSideOf(
+    away,
+    bench: awayBench,
+    plan: result?.awayPlan,
+    numbers: awayNumbers,
+  ),
   changes: [for (final c in changes) lineupChangeOf(c)],
 );
 
@@ -1713,6 +1736,7 @@ class _Builder {
       }
     }
     int benchShirt(int s, int id) {
+      if (sides[s].team.numbers[id] case final n?) return n;
       final bench = sides[s].team.bench;
       final b = bench.indexOf(id);
       return b >= 0 ? 12 + b : 12 + bench.length + agents.length;

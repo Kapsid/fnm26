@@ -24163,4 +24163,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'un match pas encore tiré au sort';
+
+  @override
+  String get shirtNumberTitle => 'Numéro de maillot';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Choisissez un numéro libre, ou un numéro pris pour l’échanger avec son titulaire.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Numéro de maillot $number';
+  }
 }

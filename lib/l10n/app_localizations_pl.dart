@@ -24170,4 +24170,16 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'mecz, który nie został jeszcze wylosowany';
+
+  @override
+  String get shirtNumberTitle => 'Numer na koszulce';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Wybierz wolny numer albo zajęty, by zamienić się z jego właścicielem.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Numer na koszulce $number';
+  }
 }

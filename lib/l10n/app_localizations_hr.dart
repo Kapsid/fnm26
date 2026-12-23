@@ -24305,4 +24305,16 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'utakmica koja još nije izvučena';
+
+  @override
+  String get shirtNumberTitle => 'Broj na dresu';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Odaberite slobodan broj ili zauzeti da ga zamijenite s njegovim nositeljem.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Broj na dresu $number';
+  }
 }

@@ -6051,5 +6051,8 @@
   "studioSupportBlurb": "Ingin mendukung game ini lebih dari sekadar Unlimited? Ini studio simbolis: tidak mengubah apa pun dalam game, hanya menambahkan visual.",
   "studioCardsAllCareers": "Semua",
   "absenceUndrawnMatchIn": "{competition} (undian menyusul)",
-  "absenceUndrawnMatch": "laga yang belum diundi"
+  "absenceUndrawnMatch": "laga yang belum diundi",
+  "shirtNumberTitle": "Nomor punggung",
+  "shirtNumberSwapHint": "Pilih nomor yang kosong, atau nomor terpakai untuk ditukar dengan pemiliknya.",
+  "shirtNumberSemantics": "Nomor punggung {number}"
 }

@@ -6051,5 +6051,8 @@
   "studioSupportBlurb": "¿Quieres apoyar el juego más allá de Ilimitado? Este es un estudio simbólico: no cambia nada del juego, solo añade elementos visuales.",
   "studioCardsAllCareers": "Todas",
   "absenceUndrawnMatchIn": "{competition} (sorteo pendiente)",
-  "absenceUndrawnMatch": "un partido aún por sortear"
+  "absenceUndrawnMatch": "un partido aún por sortear",
+  "shirtNumberTitle": "Dorsal",
+  "shirtNumberSwapHint": "Elige un dorsal libre, o uno ocupado para intercambiarlo con su dueño.",
+  "shirtNumberSemantics": "Dorsal {number}"
 }

@@ -23201,4 +23201,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => '아직 추첨되지 않은 경기';
+
+  @override
+  String get shirtNumberTitle => '등번호';
+
+  @override
+  String get shirtNumberSwapHint => '빈 번호를 고르거나, 사용 중인 번호를 골라 그 선수와 맞바꾸세요.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return '등번호 $number';
+  }
 }

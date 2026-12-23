@@ -23134,4 +23134,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'まだ抽選されていない試合';
+
+  @override
+  String get shirtNumberTitle => '背番号';
+
+  @override
+  String get shirtNumberSwapHint => '空いている番号を選ぶか、使用中の番号を選んでその選手と交換します。';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return '背番号 $number';
+  }
 }

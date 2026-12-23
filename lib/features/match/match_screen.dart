@@ -2912,6 +2912,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                 events: timelineEvents,
                 motmId: ft ? r.manOfTheMatch?.playerId : null,
                 live: !ft,
+                numbers: matchShirtNumbers(preview),
               );
               // After the whistle: each side on the pitch with its marks, the
               // list a toggle away.

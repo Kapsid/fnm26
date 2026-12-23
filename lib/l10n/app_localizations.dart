@@ -36620,6 +36620,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'a match still to be drawn'**
   String get absenceUndrawnMatch;
+
+  /// Heading of the shirt number picker on a player's line-up sheet: the fixed number he wears for the squad.
+  ///
+  /// In en, this message translates to:
+  /// **'Shirt number'**
+  String get shirtNumberTitle;
+
+  /// Line under the shirt number picker's heading: a free number is simply taken; picking a number another squad player wears swaps the two players' numbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a free number, or a taken one to swap with its holder.'**
+  String get shirtNumberSwapHint;
+
+  /// Screen-reader label of a player's shirt number on his line-up sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Shirt number {number}'**
+  String shirtNumberSemantics(int number);
 }
 
 class _AppLocalizationsDelegate

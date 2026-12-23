@@ -1497,3 +1497,24 @@ class GrowthBoosts extends Table {
   @override
   Set<Column> get primaryKey => {careerId, playerId, agingYear};
 }
+
+/// Each man's shirt number in one of the manager's sides (schema 68): the
+/// number he wears for it, 1-99. A number is held by at most one man per
+/// side, so a man dropped from the squad keeps his until somebody else is
+/// given it, and wears it again when he is called back. Written by the
+/// squad's numbering (`ShirtNumbering.assign`) and the player sheet's picker;
+/// display only, nothing the engine reads.
+@DataClassName('ShirtNumberRow')
+class ShirtNumbers extends Table {
+  IntColumn get careerId =>
+      integer().references(Careers, #id, onDelete: KeyAction.cascade)();
+
+  /// The side: 0 for the senior side, a youth team id for the U-21 or U-19
+  /// (as [CallUps.teamId]).
+  IntColumn get teamId => integer().withDefault(const Constant(0))();
+  IntColumn get playerId => integer()();
+  IntColumn get number => integer()();
+
+  @override
+  Set<Column> get primaryKey => {careerId, teamId, playerId};
+}

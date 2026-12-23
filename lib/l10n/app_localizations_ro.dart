@@ -24406,4 +24406,16 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'un meci încă netras la sorți';
+
+  @override
+  String get shirtNumberTitle => 'Număr pe tricou';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Alege un număr liber sau unul ocupat pentru a-l schimba cu deținătorul lui.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Număr pe tricou $number';
+  }
 }

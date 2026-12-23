@@ -6051,5 +6051,8 @@
   "studioSupportBlurb": "Quer apoiar o jogo além do modo sem limites? Este é um estúdio simbólico: não muda nada no jogo, só acrescenta visuais.",
   "studioCardsAllCareers": "Todas",
   "absenceUndrawnMatchIn": "{competition} (sorteio por fazer)",
-  "absenceUndrawnMatch": "um jogo ainda por sortear"
+  "absenceUndrawnMatch": "um jogo ainda por sortear",
+  "shirtNumberTitle": "Número da camisola",
+  "shirtNumberSwapHint": "Escolha um número livre, ou um ocupado para o trocar com quem o usa.",
+  "shirtNumberSemantics": "Número da camisola {number}"
 }

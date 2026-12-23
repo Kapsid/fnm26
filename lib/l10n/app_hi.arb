@@ -6051,5 +6051,8 @@
   "studioSupportBlurb": "क्या आप अनलिमिटेड के बाद भी गेम का समर्थन करना चाहते हैं? यह एक प्रतीकात्मक स्टूडियो है: यह गेम में कुछ नहीं बदलता, बस विज़ुअल जोड़ता है।",
   "studioCardsAllCareers": "सभी",
   "absenceUndrawnMatchIn": "{competition} (ड्रॉ अभी बाकी)",
-  "absenceUndrawnMatch": "एक मैच जिसका ड्रॉ अभी बाकी है"
+  "absenceUndrawnMatch": "एक मैच जिसका ड्रॉ अभी बाकी है",
+  "shirtNumberTitle": "जर्सी नंबर",
+  "shirtNumberSwapHint": "कोई खाली नंबर चुनें, या लिया हुआ नंबर चुनकर उसके धारक से अदला-बदली करें।",
+  "shirtNumberSemantics": "जर्सी नंबर {number}"
 }

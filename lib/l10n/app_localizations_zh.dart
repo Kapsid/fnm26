@@ -23122,4 +23122,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => '尚未抽签的比赛';
+
+  @override
+  String get shirtNumberTitle => '球衣号码';
+
+  @override
+  String get shirtNumberSwapHint => '选择一个空号，或选择已被占用的号码与其持有者互换。';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return '球衣号码 $number';
+  }
 }

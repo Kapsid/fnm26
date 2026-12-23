@@ -24244,4 +24244,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'матч, который ещё не разыгран жеребьёвкой';
+
+  @override
+  String get shirtNumberTitle => 'Игровой номер';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Выберите свободный номер или занятый, чтобы поменяться с его владельцем.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Игровой номер $number';
+  }
 }

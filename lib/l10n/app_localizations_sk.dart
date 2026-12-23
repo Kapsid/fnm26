@@ -24386,4 +24386,16 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'zápas, ktorý ešte nebol vyžrebovaný';
+
+  @override
+  String get shirtNumberTitle => 'Číslo dresu';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Vyberte voľné číslo alebo obsadené a vymeňte ho s jeho držiteľom.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Číslo dresu $number';
+  }
 }

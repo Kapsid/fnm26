@@ -6051,5 +6051,8 @@
   "studioSupportBlurb": "Vuoi sostenere il gioco anche oltre Illimitato? Questo è uno studio simbolico: non cambia nulla nel gioco, aggiunge solo elementi visivi.",
   "studioCardsAllCareers": "Tutte",
   "absenceUndrawnMatchIn": "{competition} (sorteggio da fare)",
-  "absenceUndrawnMatch": "una partita ancora da sorteggiare"
+  "absenceUndrawnMatch": "una partita ancora da sorteggiare",
+  "shirtNumberTitle": "Numero di maglia",
+  "shirtNumberSwapHint": "Scegli un numero libero, o uno già preso per scambiarlo con chi lo indossa.",
+  "shirtNumberSemantics": "Numero di maglia {number}"
 }

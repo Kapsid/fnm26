@@ -23961,4 +23961,16 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'en kamp, der endnu ikke er trukket lod om';
+
+  @override
+  String get shirtNumberTitle => 'Trøjenummer';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Vælg et ledigt nummer, eller et optaget for at bytte med spilleren, der har det.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Trøjenummer $number';
+  }
 }

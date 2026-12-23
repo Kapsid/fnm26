@@ -23937,4 +23937,16 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'perlawanan yang belum dicabut undi';
+
+  @override
+  String get shirtNumberTitle => 'Nombor jersi';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Pilih nombor yang kosong, atau nombor yang diambil untuk ditukar dengan pemiliknya.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Nombor jersi $number';
+  }
 }

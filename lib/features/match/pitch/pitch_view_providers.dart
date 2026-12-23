@@ -29,6 +29,7 @@ import 'package:fnm/domain/services/match/stadium/kick_off.dart';
 import 'package:fnm/domain/services/match/stadium/match_weather.dart';
 import 'package:fnm/domain/services/match/stadium/nation_latitudes.dart';
 import 'package:fnm/domain/services/match/stadium/stadium_spec.dart';
+import 'package:fnm/domain/services/squad/shirt_numbers.dart';
 import 'package:fnm/features/match/match_ground.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/pitch/match_dressing.dart';
@@ -61,6 +62,8 @@ MatchLineups matchLineupsFromPreview(
     if (!opponentBench.contains(s.on.id)) opponentBench.add(s.on.id);
   }
   final playerBench = ids(preview.bench);
+  // Keyed by player id, which no two sides share: one map serves both.
+  final numbers = matchShirtNumbers(preview);
   return matchLineupsOf(
     home: preview.homeTeam,
     away: preview.awayTeam,
@@ -68,7 +71,39 @@ MatchLineups matchLineupsFromPreview(
     awayBench: homeIsPlayer ? opponentBench : playerBench,
     result: result ?? preview.result,
     changes: changes,
+    homeNumbers: numbers,
+    awayNumbers: numbers,
   );
+}
+
+/// Every shirt number of the match [preview] pins, both sides' (player id
+/// -> number): the manager's men wear their squad's fixed numbers
+/// ([MatchPreview.shirtNumbers]; a man without one takes the lowest free),
+/// the opponent's are its matchday squad numbered by [ShirtNumbering.assign]
+/// (its best keeper 1, the rest by their positions), the same every time
+/// the same men are named. Nothing here touches a random stream.
+Map<int, int> matchShirtNumbers(MatchPreview preview) {
+  final homeIsPlayer = preview.playerNationId == preview.homeTeam.nationId;
+  final mine = homeIsPlayer ? preview.homeTeam : preview.awayTeam;
+  final theirs = homeIsPlayer ? preview.awayTeam : preview.homeTeam;
+  final opponent = <int, Player>{
+    for (final p in [
+      ...theirs.xi,
+      ...preview.opponentBench,
+      for (final s in preview.opponentSubs) s.on,
+    ])
+      p.id: p,
+  };
+  final squad = [...mine.xi, ...preview.bench];
+  return {
+    ...ShirtNumbering.assign(opponent.values),
+    if (preview.shirtNumbers.isEmpty)
+      ...ShirtNumbering.assign(squad)
+    else
+      ...ShirtNumbering.complete(preview.shirtNumbers, [
+        for (final p in squad) p.id,
+      ]),
+  };
 }
 
 /// Everything the Pitch view needs to know about the ground of one match:

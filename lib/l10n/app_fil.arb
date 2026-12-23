@@ -6051,5 +6051,8 @@
   "studioSupportBlurb": "Gusto mo bang suportahan ang laro lampas pa sa Unlimited? Isa itong simbolikong studio: wala itong binabago sa laro, nagdadagdag lang ito ng mga biswal.",
   "studioCardsAllCareers": "Lahat",
   "absenceUndrawnMatchIn": "{competition} (darating pa ang draw)",
-  "absenceUndrawnMatch": "isang laban na hindi pa nabubunot"
+  "absenceUndrawnMatch": "isang laban na hindi pa nabubunot",
+  "shirtNumberTitle": "Numero ng jersey",
+  "shirtNumberSwapHint": "Pumili ng bakanteng numero, o ng kinuha na para ipagpalit sa may-ari nito.",
+  "shirtNumberSemantics": "Numero ng jersey {number}"
 }

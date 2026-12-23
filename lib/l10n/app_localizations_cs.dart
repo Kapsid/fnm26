@@ -24342,4 +24342,16 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'zápas, který ještě nebyl vylosován';
+
+  @override
+  String get shirtNumberTitle => 'Číslo dresu';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Vyberte volné číslo, nebo obsazené a vyměňte ho s jeho držitelem.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Číslo dresu $number';
+  }
 }

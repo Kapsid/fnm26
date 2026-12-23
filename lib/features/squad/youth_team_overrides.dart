@@ -11,6 +11,7 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/repositories/drift_absence_repository.dart';
+import 'package:fnm/data/repositories/drift_shirt_number_repository.dart';
 import 'package:fnm/data/repositories/drift_squad_repository.dart';
 import 'package:fnm/data/repositories/drift_tactic_familiarity_repository.dart';
 import 'package:fnm/data/repositories/drift_tactics_repository.dart';
@@ -41,6 +42,7 @@ import 'package:fnm/features/tactics/familiarity_providers.dart';
 import 'package:fnm/features/tactics/nomination_providers.dart';
 import 'package:fnm/features/tactics/player_roles_providers.dart';
 import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
+import 'package:fnm/features/tactics/shirt_number_providers.dart';
 import 'package:fnm/features/tactics/tactic_preset_providers.dart';
 import 'package:fnm/features/tactics/tactics_host.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
@@ -382,6 +384,14 @@ List<Override> youthTeamOverrides({
       (ref) =>
           DriftAbsenceRepository(ref.watch(appDatabaseProvider), team: teamId),
     ),
+    shirtNumberRepositoryProvider.overrideWith((ref) {
+      final repo = DriftShirtNumberRepository(
+        ref.watch(appDatabaseProvider),
+        team: teamId,
+      );
+      return readOnly ? ReadOnlyShirtNumbers(repo) : repo;
+    }),
+    squadShirtNumbersProvider.overrideWith(squadShirtNumbersFor),
     tacticFamiliarityRepositoryProvider.overrideWith(
       (ref) => DriftTacticFamiliarityRepository(
         ref.watch(appDatabaseProvider),

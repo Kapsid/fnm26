@@ -24300,4 +24300,16 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'матч, який ще не визначило жеребкування';
+
+  @override
+  String get shirtNumberTitle => 'Ігровий номер';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Виберіть вільний номер або зайнятий, щоб помінятися з його власником.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Ігровий номер $number';
+  }
 }

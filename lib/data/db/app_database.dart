@@ -91,6 +91,7 @@ const int _newgenIdBase = 1000000000;
     YouthDevCredits,
     YouthWatchlist,
     GrowthBoosts,
+    ShirtNumbers,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -111,7 +112,7 @@ class AppDatabase extends _$AppDatabase {
   /// full set of upgrade paths from it — see `schema_migration_test.dart`.
   /// A hand-written list of paths is a step somebody forgets on the bump that
   /// matters.
-  static const int currentSchemaVersion = 67;
+  static const int currentSchemaVersion = 68;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -509,6 +510,13 @@ class AppDatabase extends _$AppDatabase {
           ]) {
             await m.addColumn(schema.playerAbsences, column);
           }
+        },
+        // 67 -> 68: fixed shirt numbers. The table starts empty: a squad is
+        // numbered the first time it is read (`ShirtNumbering.assign`, its
+        // keeper 1 and the rest by their positions), and keeps its numbers
+        // from then on.
+        from67To68: (m, schema) async {
+          await m.createTable(schema.shirtNumbers);
         },
       )(m, from, to);
     },

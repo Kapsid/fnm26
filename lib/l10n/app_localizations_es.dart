@@ -24088,4 +24088,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'un partido aún por sortear';
+
+  @override
+  String get shirtNumberTitle => 'Dorsal';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Elige un dorsal libre, o uno ocupado para intercambiarlo con su dueño.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Dorsal $number';
+  }
 }

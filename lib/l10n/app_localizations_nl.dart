@@ -24069,4 +24069,16 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'een wedstrijd die nog geloot moet worden';
+
+  @override
+  String get shirtNumberTitle => 'Rugnummer';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Kies een vrij nummer, of een bezet nummer om het met de drager te ruilen.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Rugnummer $number';
+  }
 }

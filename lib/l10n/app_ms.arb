@@ -6051,5 +6051,8 @@
   "studioSupportBlurb": "Mahu menyokong permainan ini melebihi Tanpa Had? Ini studio simbolik: ia tidak mengubah apa-apa dalam permainan, hanya menambah visual.",
   "studioCardsAllCareers": "Semua",
   "absenceUndrawnMatchIn": "{competition} (cabutan akan datang)",
-  "absenceUndrawnMatch": "perlawanan yang belum dicabut undi"
+  "absenceUndrawnMatch": "perlawanan yang belum dicabut undi",
+  "shirtNumberTitle": "Nombor jersi",
+  "shirtNumberSwapHint": "Pilih nombor yang kosong, atau nombor yang diambil untuk ditukar dengan pemiliknya.",
+  "shirtNumberSemantics": "Nombor jersi {number}"
 }

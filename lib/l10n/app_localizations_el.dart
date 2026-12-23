@@ -24085,4 +24085,16 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'ένας αγώνας που δεν έχει κληρωθεί ακόμη';
+
+  @override
+  String get shirtNumberTitle => 'Αριθμός φανέλας';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Διάλεξε έναν ελεύθερο αριθμό ή έναν πιασμένο για να τον ανταλλάξεις με τον κάτοχό του.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Αριθμός φανέλας $number';
+  }
 }

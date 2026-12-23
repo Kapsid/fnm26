@@ -23858,4 +23858,16 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'एक मैच जिसका ड्रॉ अभी बाकी है';
+
+  @override
+  String get shirtNumberTitle => 'जर्सी नंबर';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'कोई खाली नंबर चुनें, या लिया हुआ नंबर चुनकर उसके धारक से अदला-बदली करें।';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'जर्सी नंबर $number';
+  }
 }

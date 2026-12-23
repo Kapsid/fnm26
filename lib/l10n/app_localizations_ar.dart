@@ -24282,4 +24282,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'مباراة لم تُسحب قرعتها بعد';
+
+  @override
+  String get shirtNumberTitle => 'رقم القميص';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'اختر رقمًا شاغرًا، أو رقمًا محجوزًا لتبادله مع صاحبه.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'رقم القميص $number';
+  }
 }
