@@ -23982,6 +23982,50 @@
   "@editorPlayerClub": {
     "description": "Label of a player's club field."
   },
+  "editorPlayerHistory": "International history",
+  "@editorPlayerHistory": {
+    "description": "Label of the player editor's block for the international caps and goals a player already has when a career starts."
+  },
+  "editorPlayerHistoryHint": "The caps and goals he already has when a career starts. He goes on from there.",
+  "@editorPlayerHistoryHint": {
+    "description": "Help under the caps and goals fields of the player editor: what the numbers mean."
+  },
+  "editorPlayerCapsRange": "0 to {max}",
+  "@editorPlayerCapsRange": {
+    "description": "Error under the caps field of the player editor when the number is out of range.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "editorPlayerGoalsRange": "At most {max} for these caps",
+  "@editorPlayerGoalsRange": {
+    "description": "Error under the goals field of the player editor: more goals than the caps allow.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "editorIssueHistory": "{name}: caps must be 0 to {caps} and goals 0 to {goals}, at most {perCap} a cap",
+  "@editorIssueHistory": {
+    "description": "A player's day-one caps or goals in a database are out of range.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "caps": {
+        "type": "int"
+      },
+      "goals": {
+        "type": "int"
+      },
+      "perCap": {
+        "type": "int"
+      }
+    }
+  },
   "editorPlayerFreeAgent": "Free agent",
   "@editorPlayerFreeAgent": {
     "description": "A player with no club."

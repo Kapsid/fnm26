@@ -15840,6 +15840,28 @@ class AppLocalizationsRu extends AppLocalizations {
   String get editorPlayerClub => 'Клуб';
 
   @override
+  String get editorPlayerHistory => 'История в сборной';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'Матчи и голы, которые у него уже есть в начале карьеры. Дальше он продолжает с них.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return 'От 0 до $max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'Не больше $max при таком числе матчей';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: матчей должно быть от 0 до $caps, голов от 0 до $goals, не больше $perCap за матч';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'Свободный агент';
 
   @override

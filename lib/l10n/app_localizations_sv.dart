@@ -15602,6 +15602,28 @@ class AppLocalizationsSv extends AppLocalizations {
   String get editorPlayerClub => 'Klubb';
 
   @override
+  String get editorPlayerHistory => 'Landslagshistorik';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'Landskamperna och målen han redan har när en karriär börjar. Han fortsätter därifrån.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return '0 till $max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'Högst $max för dessa landskamper';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: landskamper måste vara 0 till $caps och mål 0 till $goals, högst $perCap per match';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'Klubblös';
 
   @override

@@ -15566,6 +15566,28 @@ class AppLocalizationsMs extends AppLocalizations {
   String get editorPlayerClub => 'Kelab';
 
   @override
+  String get editorPlayerHistory => 'Sejarah antarabangsa';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'Penampilan dan gol yang sudah dimilikinya apabila kerjaya bermula. Dia meneruskan dari situ.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return '0 hingga $max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'Paling banyak $max untuk penampilan ini';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: penampilan mesti 0 hingga $caps dan gol 0 hingga $goals, paling banyak $perCap setiap perlawanan';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'Ejen bebas';
 
   @override

@@ -15518,6 +15518,28 @@ class AppLocalizationsTr extends AppLocalizations {
   String get editorPlayerClub => 'Kulüp';
 
   @override
+  String get editorPlayerHistory => 'Milli takım geçmişi';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'Kariyer başladığında zaten sahip olduğu milli maçlar ve goller. Oradan devam eder.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return '0 ile $max arası';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'Bu maç sayısı için en fazla $max';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: milli maç 0 ile $caps, gol 0 ile $goals arasında olmalı, maç başına en fazla $perCap';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'Serbest oyuncu';
 
   @override

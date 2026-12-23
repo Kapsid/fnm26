@@ -15780,6 +15780,28 @@ class AppLocalizationsPl extends AppLocalizations {
   String get editorPlayerClub => 'Klub';
 
   @override
+  String get editorPlayerHistory => 'Historia w reprezentacji';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'Występy i gole, które ma już na starcie kariery. Od nich zaczyna dalej.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return 'Od 0 do $max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'Najwyżej $max przy tylu występach';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: występy muszą wynosić od 0 do $caps, a gole od 0 do $goals, najwyżej $perCap na występ';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'Bez klubu';
 
   @override

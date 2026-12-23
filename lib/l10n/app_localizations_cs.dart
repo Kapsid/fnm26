@@ -15982,6 +15982,28 @@ class AppLocalizationsCs extends AppLocalizations {
   String get editorPlayerClub => 'Klub';
 
   @override
+  String get editorPlayerHistory => 'Reprezentační historie';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'Starty a góly, které už má na začátku kariéry. Od nich pokračuje dál.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return '0 až $max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'Nejvýše $max na tyto starty';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: starty musí být 0 až $caps a góly 0 až $goals, nejvýše $perCap na start';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'Bez klubu';
 
   @override

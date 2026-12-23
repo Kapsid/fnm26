@@ -15549,6 +15549,28 @@ class AppLocalizationsHu extends AppLocalizations {
   String get editorPlayerClub => 'Klub';
 
   @override
+  String get editorPlayerHistory => 'Válogatott múlt';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'A válogatott meccsek és gólok, amelyekkel a karrier kezdetén már rendelkezik. Innen folytatja.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return '0 és $max között';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'Legfeljebb $max ennyi meccshez';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: a válogatott meccsek száma 0 és $caps, a gólok száma 0 és $goals között lehet, meccsenként legfeljebb $perCap';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'Klub nélkül';
 
   @override

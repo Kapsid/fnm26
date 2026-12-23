@@ -15035,6 +15035,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get editorPlayerClub => '俱乐部';
 
   @override
+  String get editorPlayerHistory => '国家队履历';
+
+  @override
+  String get editorPlayerHistoryHint => '生涯开始时他已有的出场和进球，之后在此基础上继续累计。';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return '0 至 $max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return '按此出场数最多 $max';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name：出场须为 0 至 $caps，进球须为 0 至 $goals，每场最多 $perCap';
+  }
+
+  @override
   String get editorPlayerFreeAgent => '自由球员';
 
   @override

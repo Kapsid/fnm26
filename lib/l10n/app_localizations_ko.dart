@@ -15061,6 +15061,28 @@ class AppLocalizationsKo extends AppLocalizations {
   String get editorPlayerClub => '클럽';
 
   @override
+  String get editorPlayerHistory => '국가대표 기록';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      '커리어 시작 시점에 이미 가진 출전 수와 골 수입니다. 거기서부터 이어갑니다.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return '0~$max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return '이 출전 수로는 최대 $max';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: 출전은 0~$caps, 골은 0~$goals이어야 하며 경기당 최대 $perCap입니다';
+  }
+
+  @override
   String get editorPlayerFreeAgent => '무소속';
 
   @override

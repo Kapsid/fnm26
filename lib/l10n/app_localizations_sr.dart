@@ -15957,6 +15957,28 @@ class AppLocalizationsSr extends AppLocalizations {
   String get editorPlayerClub => 'Клуб';
 
   @override
+  String get editorPlayerHistory => 'Репрезентативна историја';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'Наступи и голови које већ има на почетку каријере. Од њих наставља даље.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return 'Од 0 до $max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'Највише $max за ове наступе';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: наступи морају бити од 0 до $caps, а голови од 0 до $goals, највише $perCap по наступу';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'Без клуба';
 
   @override

@@ -991,6 +991,11 @@ class MessageService {
     const capTiers = [25, 50, 100, 150];
     const goalTiers = [10, 25, 50, 75, 100];
     final milestoneYear = career.inGameDate.year;
+    // A mark a man had already passed when the career began (the history
+    // his world gave him) is no news: only the ones he reaches in it.
+    final before = await _ref
+        .read(worldPackRepositoryProvider)
+        .startingHistory(careerId);
     final caps = await comp.nationTopAppearances(
       careerId,
       career.nationId,
@@ -998,7 +1003,7 @@ class MessageService {
     );
     for (final c in caps) {
       for (final t in capTiers) {
-        if (c.games < t) continue;
+        if (c.games < t || (before[c.playerId]?.caps ?? 0) >= t) continue;
         final key = 'mile:caps:${c.playerId}:$t';
         if (existing.contains(key)) continue;
         final name = await playerName(c.playerId);
@@ -1021,7 +1026,7 @@ class MessageService {
     );
     for (final s in scorers) {
       for (final t in goalTiers) {
-        if (s.goals < t) continue;
+        if (s.goals < t || (before[s.playerId]?.goals ?? 0) >= t) continue;
         final key = 'mile:goals:${s.playerId}:$t';
         if (existing.contains(key)) continue;
         final name = await playerName(s.playerId);
