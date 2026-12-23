@@ -21935,6 +21935,14 @@ class AppLocalizationsHu extends AppLocalizations {
       'Őszinte leszek, ezt nem láttam előre. Nálam a negyeddöntőben kiestek. Még sosem örültem ennyire, hogy tévedtem.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'Őszinte leszek, ezt nem láttam előre. Nálam az elődöntőben kiestek. Még sosem örültem ennyire, hogy tévedtem.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Őszinte leszek, ezt nem láttam előre. Nálam jóval a döntő előtt hazautaztak. Még sosem örültem ennyire, hogy tévedtem.';
+
+  @override
   String get historicPunditSurprise1 =>
       'Szervezettek, bátrak és könyörtelenek, amikor számított. Ez nem szerencse, ez csapat.';
 

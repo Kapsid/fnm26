@@ -21899,6 +21899,14 @@ class AppLocalizationsTr extends AppLocalizations {
       'Dürüst olacağım, bunu beklemiyordum. Bende çeyrek finalde elenmişlerdi. Yanıldığıma hiç bu kadar sevinmemiştim.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'Dürüst olacağım, bunu beklemiyordum. Bende yarı finalde elenmişlerdi. Yanıldığıma hiç bu kadar sevinmemiştim.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Dürüst olacağım, bunu beklemiyordum. Bende finalden çok önce evlerine dönmüşlerdi. Yanıldığıma hiç bu kadar sevinmemiştim.';
+
+  @override
   String get historicPunditSurprise1 =>
       'Organize, cesur ve gerektiğinde acımasız. Bu şans değil, bu bir takım.';
 

@@ -22102,6 +22102,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Sarò sincero, non me l’aspettavo. Li davo fuori ai quarti. Non sono mai stato così felice di sbagliarmi.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'Sarò sincero, non me l’aspettavo. Li davo fuori in semifinale. Non sono mai stato così felice di sbagliarmi.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Sarò sincero, non me l’aspettavo. Li davo a casa molto prima della finale. Non sono mai stato così felice di sbagliarmi.';
+
+  @override
   String get historicPunditSurprise1 =>
       'Organizzati, coraggiosi e spietati quando contava. Non è fortuna, è una squadra.';
 

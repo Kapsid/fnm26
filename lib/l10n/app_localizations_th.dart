@@ -21625,6 +21625,14 @@ class AppLocalizationsTh extends AppLocalizations {
       'พูดตรงๆ ผมไม่คิดว่าจะเป็นแบบนี้ ผมคิดว่าพวกเขาจะตกรอบแปดทีม ไม่เคยดีใจที่ทายผิดขนาดนี้มาก่อน';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'พูดตรงๆ ผมไม่คิดว่าจะเป็นแบบนี้ ผมคิดว่าพวกเขาจะตกรอบรองชนะเลิศ ไม่เคยดีใจที่ทายผิดขนาดนี้มาก่อน';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'พูดตรงๆ ผมไม่คิดว่าจะเป็นแบบนี้ ผมคิดว่าพวกเขาจะกลับบ้านก่อนนัดชิงอีกนาน ไม่เคยดีใจที่ทายผิดขนาดนี้มาก่อน';
+
+  @override
   String get historicPunditSurprise1 =>
       'มีระบบ กล้าหาญ และเด็ดขาดในจังหวะที่สำคัญ นั่นไม่ใช่โชค นั่นคือทีม';
 

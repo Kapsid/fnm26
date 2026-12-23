@@ -22419,6 +22419,14 @@ class AppLocalizationsSk extends AppLocalizations {
       'Úprimne, toto som nečakal. Tipoval som im koniec vo štvrťfinále. Nikdy som sa nemýlil radšej.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'Úprimne, toto som nečakal. Tipoval som im koniec v semifinále. Nikdy som sa nemýlil radšej.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Úprimne, toto som nečakal. Tipoval som, že pôjdu domov dlho pred finále. Nikdy som sa nemýlil radšej.';
+
+  @override
   String get historicPunditSurprise1 =>
       'Organizovaní, odvážni a nemilosrdní, keď na tom záležalo. To nie je šťastie, to je tím.';
 

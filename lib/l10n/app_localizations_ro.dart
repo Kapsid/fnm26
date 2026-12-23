@@ -22434,6 +22434,14 @@ class AppLocalizationsRo extends AppLocalizations {
       'Sincer, nu am văzut asta venind. Îi dădeam afară în sferturi. N-am fost niciodată mai fericit să greșesc.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'Sincer, nu am văzut asta venind. Îi dădeam afară în semifinale. N-am fost niciodată mai fericit să greșesc.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Sincer, nu am văzut asta venind. Îi vedeam acasă cu mult înainte de finală. N-am fost niciodată mai fericit să greșesc.';
+
+  @override
   String get historicPunditSurprise1 =>
       'Organizați, curajoși și necruțători când a contat. Nu e noroc, e o echipă.';
 

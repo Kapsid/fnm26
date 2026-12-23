@@ -22378,6 +22378,14 @@ class AppLocalizationsCs extends AppLocalizations {
       'Upřímně, tohle jsem nečekal. Tipoval jsem jim konec ve čtvrtfinále. Nikdy jsem se nemýlil raději.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'Upřímně, tohle jsem nečekal. Tipoval jsem jim konec v semifinále. Nikdy jsem se nemýlil raději.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Upřímně, tohle jsem nečekal. Tipoval jsem, že pojedou domů dlouho před finále. Nikdy jsem se nemýlil raději.';
+
+  @override
   String get historicPunditSurprise1 =>
       'Organizovaní, stateční a nemilosrdní, když na tom záleželo. To není štěstí, to je tým.';
 

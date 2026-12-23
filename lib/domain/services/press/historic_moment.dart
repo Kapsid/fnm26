@@ -73,6 +73,14 @@ class MiracleIndex {
 ///
 /// Pure, and read only after the fact: nothing here feeds back into a match,
 /// so the world plays out exactly as it did before the index existed.
+/// The stages a champion came through on its way to a title, read off the
+/// rounds it played there (see [HistoricMoment.runOf]): what a pundit may
+/// say he "had them out in", and whether a fan may say he said "group stage".
+typedef TitleRun = ({bool groups, bool quarterFinals, bool semiFinals});
+
+/// The stage a surprised pundit had the champion going out at.
+enum PunditStage { quarterFinals, semiFinals, early }
+
 abstract final class HistoricMoment {
   /// Prestige of a competition, by its stored name. Null for a competition
   /// the game does not crown anybody in (a friendly tournament).
@@ -86,6 +94,41 @@ abstract final class HistoricMoment {
     if (isContinental(competition)) return TournamentTier.continental;
     return null;
   }
+
+  /// The stages of [rounds] (the round codes of the matches a champion
+  /// played on its way to the title). A group stage is a finals one
+  /// (`GROUP`, `CGROUP`, `NGROUP`, a regional cup's): a qualifying group or
+  /// a league phase is not what a fan means by "I said group stage".
+  ///
+  /// Read off the round itself, not the competition's name: one name can
+  /// cover different shapes (a Nations Cup's Finals Four opens at the
+  /// semi-finals, a continental finals at a group stage). A two-legged tie
+  /// of a league phase (`NQF1`, `NQF2`) is a play-off for the finals, not
+  /// the finals' quarter-final, and does not count as one: a tester who won
+  /// the North America Nations Cup through its Finals Four read a pundit
+  /// who "had them out in the quarter-finals".
+  static TitleRun runOf(Iterable<String?> rounds) {
+    var (groups, quarters, semis) = (false, false, false);
+    for (final code in rounds) {
+      if (code == null) continue;
+      // By suffix, whatever the competition's prefix ('C', 'N', a regional
+      // cup's 'XA'); a two-legged semi-final ('XASFL1') is a semi-final all
+      // the same.
+      if (code.endsWith('GROUP')) groups = true;
+      if (code.endsWith('QF')) quarters = true;
+      if (code.endsWith('SF') || code.contains('SFL')) semis = true;
+    }
+    return (groups: groups, quarterFinals: quarters, semiFinals: semis);
+  }
+
+  /// Where a pundit surprised by a title had the champion going out: the
+  /// quarter-finals where [run] had them, else the semi-finals, else simply
+  /// long before the final.
+  static PunditStage punditStage(TitleRun run) => run.quarterFinals
+      ? PunditStage.quarterFinals
+      : run.semiFinals
+      ? PunditStage.semiFinals
+      : PunditStage.early;
 
   static const String worldChampionship = 'World Championship';
   static const String continentalClash = 'Continental Clash';

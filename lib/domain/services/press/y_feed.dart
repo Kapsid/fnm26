@@ -2180,6 +2180,11 @@ abstract final class YFeed {
     /// been read: a surprise brings more of the feed out, a fairytale all of
     /// it, louder. Null (or [HistoricTier.earned]) is the ordinary title.
     HistoricTier? historic,
+
+    /// Whether the title was won through a group stage (see
+    /// `HistoricMoment.runOf`): a fan who "said group stage" about a Finals
+    /// Four is talking about a stage it does not have.
+    bool groupStage = true,
   }) {
     // An exit at ([accepted], see `YTournaments.parExit`) or beyond
     // ([proud]) what was expected: the wire breaks it gently, and the fan
@@ -2257,6 +2262,46 @@ abstract final class YFeed {
         history: history,
       ),
     ]);
+    return groupStage ? all : withoutGroupStage(all);
+  }
+
+  /// The wordings, by variant, that name a group stage: "I said group
+  /// stage" (see [YFeed.forMilestone]'s `groupStage`).
+  static const Map<YTemplate, Set<int>> groupStageWordings = {
+    YTemplate.trophyFairytale: {4},
+  };
+
+  /// [posts] with every wording that names a group stage moved on to one
+  /// of its template's that does not and that no other post uses, the
+  /// nearest first.
+  static List<YPost> withoutGroupStage(List<YPost> posts) {
+    final used = <YTemplate, Set<int>>{};
+    for (final p in posts) {
+      if (p.mood == null) used.putIfAbsent(p.template, () => {}).add(p.variant);
+    }
+    return [
+      for (final p in posts)
+        if (p.mood != null ||
+            !(groupStageWordings[p.template]?.contains(p.variant) ?? false))
+          p
+        else
+          () {
+            final total = variantsFor(p.template);
+            final banned = groupStageWordings[p.template]!;
+            final taken = used[p.template]!;
+            int? fallback;
+            for (var i = 1; i < total; i++) {
+              final c = (p.variant + i) % total;
+              if (banned.contains(c)) continue;
+              fallback ??= c;
+              if (!taken.contains(c)) {
+                taken.add(c);
+                return _withVariant(p, c);
+              }
+            }
+            return fallback == null ? p : _withVariant(p, fallback);
+          }(),
+    ];
   }
 
   /// The rest of the feed on a title that was not supposed to happen (see

@@ -505,8 +505,15 @@ class _Pundits extends StatelessWidget {
 
   List<String> _quotes(AppLocalizations l) => switch (moment.tier) {
     HistoricTier.earned => [l.historicPunditEarned0, l.historicPunditEarned1],
+    // Only a stage the title was actually won through: the North America
+    // Nations Cup's Finals Four has no quarter-finals to have had them out
+    // in (a tester read that after winning it).
     HistoricTier.surprise => [
-      l.historicPunditSurprise0,
+      switch (HistoricMoment.punditStage(moment.run)) {
+        PunditStage.quarterFinals => l.historicPunditSurprise0,
+        PunditStage.semiFinals => l.historicPunditSurpriseSemis,
+        PunditStage.early => l.historicPunditSurpriseEarly,
+      },
       l.historicPunditSurprise1,
       l.historicPunditSurprise2,
     ],

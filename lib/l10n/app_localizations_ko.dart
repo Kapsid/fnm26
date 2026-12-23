@@ -21268,6 +21268,14 @@ class AppLocalizationsKo extends AppLocalizations {
       '솔직히 예상하지 못했다. 8강에서 탈락할 거라고 봤다. 틀려서 이렇게 기뻤던 적은 없다.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      '솔직히 예상하지 못했다. 4강에서 탈락할 거라고 봤다. 틀려서 이렇게 기뻤던 적은 없다.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      '솔직히 예상하지 못했다. 결승 훨씬 전에 짐을 쌀 거라고 봤다. 틀려서 이렇게 기뻤던 적은 없다.';
+
+  @override
   String get historicPunditSurprise1 =>
       '조직적이고, 용감하고, 중요한 순간엔 냉정했다. 이건 운이 아니라 팀이다.';
 

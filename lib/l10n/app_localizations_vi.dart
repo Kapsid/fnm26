@@ -21836,6 +21836,14 @@ class AppLocalizationsVi extends AppLocalizations {
       'Thành thật mà nói, tôi không lường trước được. Tôi đã nghĩ họ dừng bước ở tứ kết. Chưa bao giờ tôi vui đến thế khi đoán sai.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'Thành thật mà nói, tôi không lường trước được. Tôi đã nghĩ họ dừng bước ở bán kết. Chưa bao giờ tôi vui đến thế khi đoán sai.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Thành thật mà nói, tôi không lường trước được. Tôi đã nghĩ họ về nước từ lâu trước trận chung kết. Chưa bao giờ tôi vui đến thế khi đoán sai.';
+
+  @override
   String get historicPunditSurprise1 =>
       'Kỷ luật, dũng cảm và lạnh lùng khi cần. Đó không phải may mắn, đó là một tập thể.';
 

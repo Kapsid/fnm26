@@ -5559,6 +5559,8 @@
   "historicPunditEarned0": "He olivat turnauksen paras joukkue ja pelasivat sen mukaisesti. Ei draamaa, ei tuuria tarvittu. Mestarit.",
   "historicPunditEarned1": "Suosikkina oleminen painaa. Tämä porukka kantoi sen kuin se ei painaisi mitään.",
   "historicPunditSurprise0": "Rehellisesti sanottuna en nähnyt tätä tulevan. Ennustin heidät ulos puolivälierissä. En ole koskaan ollut iloisempi väärässä olemisesta.",
+  "historicPunditSurpriseSemis": "Rehellisesti sanottuna en nähnyt tätä tulevan. Ennustin heidät ulos välierissä. En ole koskaan ollut iloisempi väärässä olemisesta.",
+  "historicPunditSurpriseEarly": "Rehellisesti sanottuna en nähnyt tätä tulevan. Ennustin heidät kotimatkalle kauan ennen finaalia. En ole koskaan ollut iloisempi väärässä olemisesta.",
   "historicPunditSurprise1": "Järjestäytyneitä, rohkeita ja armottomia, kun sillä oli väliä. Se ei ole tuuria, se on joukkue.",
   "historicPunditSurprise2": "Isot nimet lähtevät kotiin ihmetellen, miten näin kävi. Vastaus on tuossa pukukopissa.",
   "historicPunditFairytale0": "Olen seurannut tätä lajia kolmekymmentä vuotta. En ole koskaan nähnyt mitään tällaista.",

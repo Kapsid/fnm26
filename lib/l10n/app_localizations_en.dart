@@ -22025,6 +22025,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'I\'ll be honest, I didn\'t see it coming. I had them out in the quarter-finals. I\'ve never been happier to be wrong.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'I\'ll be honest, I didn\'t see it coming. I had them out in the semi-finals. I\'ve never been happier to be wrong.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'I\'ll be honest, I didn\'t see it coming. I had them going home long before the final. I\'ve never been happier to be wrong.';
+
+  @override
   String get historicPunditSurprise1 =>
       'Organised, brave and ruthless when it mattered. That isn\'t luck, that\'s a team.';
 

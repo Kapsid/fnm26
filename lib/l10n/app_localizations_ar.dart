@@ -22317,6 +22317,14 @@ class AppLocalizationsAr extends AppLocalizations {
       'سأكون صريحًا، لم أتوقع ذلك. كنت أراهم خارجين في ربع النهائي. لم أسعد يومًا بخطئي كما الآن.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'سأكون صريحًا، لم أتوقع ذلك. كنت أراهم خارجين في نصف النهائي. لم أسعد يومًا بخطئي كما الآن.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'سأكون صريحًا، لم أتوقع ذلك. كنت أراهم عائدين إلى الديار قبل النهائي بكثير. لم أسعد يومًا بخطئي كما الآن.';
+
+  @override
   String get historicPunditSurprise1 =>
       'منظمون وشجعان وبلا رحمة حين كان الأمر مهمًا. هذا ليس حظًا، هذا فريق.';
 

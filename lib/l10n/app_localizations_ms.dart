@@ -21968,6 +21968,14 @@ class AppLocalizationsMs extends AppLocalizations {
       'Terus terang, saya tidak menjangkakannya. Saya fikir mereka tersingkir di suku akhir. Saya tidak pernah segembira ini kerana silap.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'Terus terang, saya tidak menjangkakannya. Saya fikir mereka tersingkir di separuh akhir. Saya tidak pernah segembira ini kerana silap.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Terus terang, saya tidak menjangkakannya. Saya fikir mereka pulang lama sebelum final. Saya tidak pernah segembira ini kerana silap.';
+
+  @override
   String get historicPunditSurprise1 =>
       'Tersusun, berani dan kejam apabila perlu. Itu bukan nasib, itu sebuah pasukan.';
 

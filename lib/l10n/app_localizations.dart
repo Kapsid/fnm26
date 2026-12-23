@@ -33619,11 +33619,23 @@ abstract class AppLocalizations {
   /// **'Being favourites is a weight. This group carried it as if it weighed nothing.'**
   String get historicPunditEarned1;
 
-  /// A pundit's verdict on a surprise title.
+  /// A pundit's verdict on a surprise title, shown only for a competition that has quarter-finals: they expected the side to go out in the quarter-finals.
   ///
   /// In en, this message translates to:
   /// **'I\'ll be honest, I didn\'t see it coming. I had them out in the quarter-finals. I\'ve never been happier to be wrong.'**
   String get historicPunditSurprise0;
+
+  /// A pundit's verdict on a surprise title won in a competition whose knockouts start at the semi-finals (no quarter-finals): they expected the side to go out in the semi-finals.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll be honest, I didn\'t see it coming. I had them out in the semi-finals. I\'ve never been happier to be wrong.'**
+  String get historicPunditSurpriseSemis;
+
+  /// A pundit's verdict on a surprise title won in a competition with neither quarter-finals nor semi-finals: they expected the side to go home long before the final. Names no stage.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll be honest, I didn\'t see it coming. I had them going home long before the final. I\'ve never been happier to be wrong.'**
+  String get historicPunditSurpriseEarly;
 
   /// A pundit's verdict on a surprise title.
   ///

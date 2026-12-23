@@ -21207,6 +21207,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get historicPunditSurprise0 => '说实话，我没想到。我原以为他们会在四分之一决赛出局。从没这么高兴自己错了。';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      '说实话，我没想到。我原以为他们会在半决赛出局。从没这么高兴自己错了。';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      '说实话，我没想到。我原以为他们早在决赛前很久就会回家。从没这么高兴自己错了。';
+
+  @override
   String get historicPunditSurprise1 => '组织严密、敢打敢拼，关键时刻冷酷无情。这不是运气，这是一支球队。';
 
   @override

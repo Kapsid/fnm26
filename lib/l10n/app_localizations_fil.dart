@@ -22031,6 +22031,14 @@ class AppLocalizationsFil extends AppLocalizations {
       'Totoo lang, hindi ko ito nakita. Sa tingin ko talo na sila sa quarter-finals. Hindi pa ako naging ganito kasaya na nagkamali.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'Totoo lang, hindi ko ito nakita. Sa tingin ko talo na sila sa semi-finals. Hindi pa ako naging ganito kasaya na nagkamali.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Totoo lang, hindi ko ito nakita. Sa tingin ko uuwi na sila bago pa ang final. Hindi pa ako naging ganito kasaya na nagkamali.';
+
+  @override
   String get historicPunditSurprise1 =>
       'Organisado, matapang at walang awa kapag kailangan. Hindi iyon swerte, iyon ay isang koponan.';
 

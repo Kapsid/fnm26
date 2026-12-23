@@ -22199,6 +22199,14 @@ class AppLocalizationsPl extends AppLocalizations {
       'Powiem szczerze, nie przewidziałem tego. Typowałem, że odpadną w ćwierćfinale. Nigdy nie cieszyłem się tak z pomyłki.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'Powiem szczerze, nie przewidziałem tego. Typowałem, że odpadną w półfinale. Nigdy nie cieszyłem się tak z pomyłki.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Powiem szczerze, nie przewidziałem tego. Typowałem, że wrócą do domu długo przed finałem. Nigdy nie cieszyłem się tak z pomyłki.';
+
+  @override
   String get historicPunditSurprise1 =>
       'Zorganizowani, odważni i bezwzględni, kiedy było trzeba. To nie szczęście, to drużyna.';
 

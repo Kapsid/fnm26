@@ -22358,6 +22358,14 @@ class AppLocalizationsSr extends AppLocalizations {
       'Искрено, ово нисам предвидео. Код мене су испали у четвртфиналу. Никад ми није било драже што сам погрешио.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'Искрено, ово нисам предвидео. Код мене су испали у полуфиналу. Никад ми није било драже што сам погрешио.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Искрено, ово нисам предвидео. Код мене су ишли кући дуго пре финала. Никад ми није било драже што сам погрешио.';
+
+  @override
   String get historicPunditSurprise1 =>
       'Организовани, храбри и немилосрдни кад је било важно. То није срећа, то је тим.';
 

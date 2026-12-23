@@ -21207,6 +21207,14 @@ class AppLocalizationsJa extends AppLocalizations {
       '正直に言うと、予想していなかった。準々決勝で敗退すると読んでいた。外れてこんなに嬉しかったことはない。';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      '正直に言うと、予想していなかった。準決勝で敗退すると読んでいた。外れてこんなに嬉しかったことはない。';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      '正直に言うと、予想していなかった。決勝のずっと前に姿を消すと読んでいた。外れてこんなに嬉しかったことはない。';
+
+  @override
   String get historicPunditSurprise1 =>
       '組織的で、勇敢で、大事な場面では容赦がなかった。運ではない、これがチームだ。';
 

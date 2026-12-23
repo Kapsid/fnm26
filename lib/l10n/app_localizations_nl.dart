@@ -22099,6 +22099,14 @@ class AppLocalizationsNl extends AppLocalizations {
       'Eerlijk is eerlijk, dit zag ik niet aankomen. Ik had ze in de kwartfinale uitgeschakeld. Ik had nog nooit zo graag ongelijk.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'Eerlijk is eerlijk, dit zag ik niet aankomen. Ik had ze in de halve finale uitgeschakeld. Ik had nog nooit zo graag ongelijk.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Eerlijk is eerlijk, dit zag ik niet aankomen. Ik had ze al lang voor de finale naar huis gestuurd. Ik had nog nooit zo graag ongelijk.';
+
+  @override
   String get historicPunditSurprise1 =>
       'Georganiseerd, moedig en meedogenloos toen het erop aankwam. Dat is geen geluk, dat is een team.';
 

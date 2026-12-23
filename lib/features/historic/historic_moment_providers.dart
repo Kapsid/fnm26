@@ -61,6 +61,7 @@ class HistoricMomentData {
     this.scoreAgainst,
     this.penalties = false,
     this.posts = const [],
+    this.run = (groups: true, quarterFinals: true, semiFinals: true),
   });
 
   /// The competition's stored name (translated at display).
@@ -84,6 +85,10 @@ class HistoricMomentData {
 
   /// What the country posted on Y (see [YFeed.forMilestone]).
   final List<YPost> posts;
+
+  /// The stages the side came through to win it (see [HistoricMoment.runOf]):
+  /// what the pundits may say they had it going out at.
+  final TitleRun run;
 
   HistoricTier get tier => index.tier;
 
@@ -231,6 +236,7 @@ class HistoricMomentService {
       );
 
       final home = last.homeNationId == nationId;
+      final run = HistoricMoment.runOf([for (final f in path) f.round]);
       final milestone = (
         template: YTemplate.trophy,
         args: [h.competition],
@@ -255,7 +261,9 @@ class HistoricMomentService {
             nation: nation.name,
             seed: career.rngSeed,
             historic: index.tier,
+            groupStage: run.groups,
           ),
+          run: run,
         ),
       );
     }

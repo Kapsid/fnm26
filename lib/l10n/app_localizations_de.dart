@@ -22155,6 +22155,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ehrlich gesagt habe ich das nicht kommen sehen. Bei mir waren sie im Viertelfinale raus. Ich lag noch nie so gern daneben.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'Ehrlich gesagt habe ich das nicht kommen sehen. Bei mir waren sie im Halbfinale raus. Ich lag noch nie so gern daneben.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Ehrlich gesagt habe ich das nicht kommen sehen. Bei mir waren sie lange vor dem Finale raus. Ich lag noch nie so gern daneben.';
+
+  @override
   String get historicPunditSurprise1 =>
       'Organisiert, mutig und eiskalt, als es darauf ankam. Das ist kein Glück, das ist eine Mannschaft.';
 

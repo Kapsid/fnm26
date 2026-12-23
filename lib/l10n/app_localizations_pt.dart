@@ -22114,6 +22114,14 @@ class AppLocalizationsPt extends AppLocalizations {
       'Vou ser sincero, não vi isso chegando. Eu os tinha fora nas quartas. Nunca fiquei tão feliz por errar.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'Vou ser sincero, não vi isso chegando. Eu os tinha fora nas semifinais. Nunca fiquei tão feliz por errar.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Vou ser sincero, não vi isso chegando. Eu os tinha voltando para casa muito antes da final. Nunca fiquei tão feliz por errar.';
+
+  @override
   String get historicPunditSurprise1 =>
       'Organizados, corajosos e implacáveis quando importava. Isso não é sorte, é um time.';
 

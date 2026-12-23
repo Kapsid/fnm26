@@ -22191,6 +22191,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Je vais être honnête, je ne l’ai pas vu venir. Je les voyais sortir en quarts. Je n’ai jamais été aussi heureux de me tromper.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'Je vais être honnête, je ne l’ai pas vu venir. Je les voyais sortir en demies. Je n’ai jamais été aussi heureux de me tromper.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Je vais être honnête, je ne l’ai pas vu venir. Je les voyais rentrer bien avant la finale. Je n’ai jamais été aussi heureux de me tromper.';
+
+  @override
   String get historicPunditSurprise1 =>
       'Organisés, courageux et impitoyables quand il le fallait. Ce n’est pas de la chance, c’est une équipe.';
 

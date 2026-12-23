@@ -1355,6 +1355,9 @@ List<YPost> _tournamentPosts(
           historic: m.template == YTemplate.trophy
               ? historic[int.tryParse(m.key.split(':').last)]
               : null,
+          groupStage: HistoricMoment.runOf([
+            for (final (f, _) in meetings) f.round,
+          ]).groups,
         );
       }(),
   ];

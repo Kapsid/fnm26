@@ -22330,6 +22330,14 @@ class AppLocalizationsUk extends AppLocalizations {
       'Буду чесним: я цього не очікував. У мене вони вилітали в чвертьфіналі. Ніколи ще так не радів своїй помилці.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'Буду чесним: я цього не очікував. У мене вони вилітали в півфіналі. Ніколи ще так не радів своїй помилці.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Буду чесним: я цього не очікував. У мене вони їхали додому задовго до фіналу. Ніколи ще так не радів своїй помилці.';
+
+  @override
   String get historicPunditSurprise1 =>
       'Організовані, сміливі й безжальні, коли це було важливо. Це не везіння, це команда.';
 

@@ -21994,6 +21994,14 @@ class AppLocalizationsDa extends AppLocalizations {
       'Jeg skal være ærlig, det så jeg ikke komme. Jeg havde dem ude i kvartfinalen. Jeg har aldrig været gladere for at tage fejl.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'Jeg skal være ærlig, det så jeg ikke komme. Jeg havde dem ude i semifinalen. Jeg har aldrig været gladere for at tage fejl.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Jeg skal være ærlig, det så jeg ikke komme. Jeg havde dem på vej hjem længe før finalen. Jeg har aldrig været gladere for at tage fejl.';
+
+  @override
   String get historicPunditSurprise1 =>
       'Organiserede, modige og kyniske, da det gjaldt. Det er ikke held, det er et hold.';
 

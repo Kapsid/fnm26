@@ -22074,6 +22074,14 @@ class AppLocalizationsFi extends AppLocalizations {
       'Rehellisesti sanottuna en nähnyt tätä tulevan. Ennustin heidät ulos puolivälierissä. En ole koskaan ollut iloisempi väärässä olemisesta.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'Rehellisesti sanottuna en nähnyt tätä tulevan. Ennustin heidät ulos välierissä. En ole koskaan ollut iloisempi väärässä olemisesta.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Rehellisesti sanottuna en nähnyt tätä tulevan. Ennustin heidät kotimatkalle kauan ennen finaalia. En ole koskaan ollut iloisempi väärässä olemisesta.';
+
+  @override
   String get historicPunditSurprise1 =>
       'Järjestäytyneitä, rohkeita ja armottomia, kun sillä oli väliä. Se ei ole tuuria, se on joukkue.';
 

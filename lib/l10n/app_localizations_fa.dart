@@ -21972,6 +21972,14 @@ class AppLocalizationsFa extends AppLocalizations {
       'صادق باشم، انتظارش را نداشتم. فکر می‌کردم در یک‌چهارم نهایی حذف می‌شوند. هیچ‌وقت از اشتباه کردن این‌قدر خوشحال نبودم.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'صادق باشم، انتظارش را نداشتم. فکر می‌کردم در نیمه‌نهایی حذف می‌شوند. هیچ‌وقت از اشتباه کردن این‌قدر خوشحال نبودم.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'صادق باشم، انتظارش را نداشتم. فکر می‌کردم خیلی پیش از فینال به خانه برمی‌گردند. هیچ‌وقت از اشتباه کردن این‌قدر خوشحال نبودم.';
+
+  @override
   String get historicPunditSurprise1 =>
       'منظم، شجاع و در لحظات حساس بی‌رحم. این شانس نیست، این یعنی تیم.';
 

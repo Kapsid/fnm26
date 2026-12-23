@@ -30,7 +30,10 @@ final String? _shots = Platform.environment['HISTORIC_SHOTS'];
 
 const _root = Key('historic.test.root');
 
-HistoricMomentData _moment(HistoricTier tier) {
+HistoricMomentData _moment(
+  HistoricTier tier, {
+  TitleRun run = (groups: true, quarterFinals: true, semiFinals: true),
+}) {
   final fairytale = tier == HistoricTier.fairytale;
   final index = fairytale
       ? HistoricMoment.evaluate(
@@ -115,7 +118,9 @@ HistoricMomentData _moment(HistoricTier tier) {
       nation: fairytale ? 'Iceland' : 'Spain',
       seed: 20260,
       historic: tier,
+      groupStage: run.groups,
     ),
+    run: run,
   );
 }
 
@@ -263,6 +268,44 @@ void main() {
       scrollable: scroll,
     );
     expect(find.text('“${enL.historicPunditSurprise0}”'), findsNothing);
+  });
+
+  testWidgets('a surprised pundit only names a stage the title had', (
+    tester,
+  ) async {
+    // A tester won the North America Nations Cup through its Finals Four
+    // and read a pundit who "had them out in the quarter-finals".
+    final m = _moment(
+      HistoricTier.surprise,
+      run: HistoricMoment.runOf(const ['NQF1', 'NQF2', 'NSF', 'NFINAL']),
+    );
+    await _pump(tester, m, size: kPhoneSize, tablet: false);
+    final scroll = find
+        .descendant(
+          of: find.byKey(HistoricMomentView.phoneLayoutKey),
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    await tester.scrollUntilVisible(
+      find.text('“${enL.historicPunditSurpriseSemis}”'),
+      300,
+      scrollable: scroll,
+    );
+    expect(find.text('“${enL.historicPunditSurprise0}”'), findsNothing);
+    expect(enL.historicPunditSurpriseSemis, isNot(contains('quarter')));
+
+    final withQuarters = _moment(HistoricTier.surprise);
+    await _pump(tester, withQuarters, size: kPhoneSize, tablet: false);
+    await tester.scrollUntilVisible(
+      find.text('“${enL.historicPunditSurprise0}”'),
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byKey(HistoricMomentView.phoneLayoutKey),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
   });
 
   for (final tier in HistoricTier.values) {

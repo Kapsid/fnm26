@@ -33807,7 +33807,15 @@
   },
   "historicPunditSurprise0": "I'll be honest, I didn't see it coming. I had them out in the quarter-finals. I've never been happier to be wrong.",
   "@historicPunditSurprise0": {
-    "description": "A pundit's verdict on a surprise title."
+    "description": "A pundit's verdict on a surprise title, shown only for a competition that has quarter-finals: they expected the side to go out in the quarter-finals."
+  },
+  "historicPunditSurpriseSemis": "I'll be honest, I didn't see it coming. I had them out in the semi-finals. I've never been happier to be wrong.",
+  "@historicPunditSurpriseSemis": {
+    "description": "A pundit's verdict on a surprise title won in a competition whose knockouts start at the semi-finals (no quarter-finals): they expected the side to go out in the semi-finals."
+  },
+  "historicPunditSurpriseEarly": "I'll be honest, I didn't see it coming. I had them going home long before the final. I've never been happier to be wrong.",
+  "@historicPunditSurpriseEarly": {
+    "description": "A pundit's verdict on a surprise title won in a competition with neither quarter-finals nor semi-finals: they expected the side to go home long before the final. Names no stage."
   },
   "historicPunditSurprise1": "Organised, brave and ruthless when it mattered. That isn't luck, that's a team.",
   "@historicPunditSurprise1": {

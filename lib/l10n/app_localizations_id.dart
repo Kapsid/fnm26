@@ -21900,6 +21900,14 @@ class AppLocalizationsId extends AppLocalizations {
       'Jujur saja, saya tidak melihat ini datang. Saya kira mereka tersingkir di perempat final. Saya tak pernah sesenang ini salah tebak.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'Jujur saja, saya tidak melihat ini datang. Saya kira mereka tersingkir di semifinal. Saya tak pernah sesenang ini salah tebak.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Jujur saja, saya tidak melihat ini datang. Saya kira mereka sudah pulang jauh sebelum final. Saya tak pernah sesenang ini salah tebak.';
+
+  @override
   String get historicPunditSurprise1 =>
       'Terorganisir, berani, dan kejam saat dibutuhkan. Itu bukan keberuntungan, itu sebuah tim.';
 

@@ -21986,6 +21986,14 @@ class AppLocalizationsSv extends AppLocalizations {
       'Jag ska vara ärlig, det här såg jag inte komma. Jag hade dem utslagna i kvartsfinalen. Jag har aldrig varit gladare över att ha fel.';
 
   @override
+  String get historicPunditSurpriseSemis =>
+      'Jag ska vara ärlig, det här såg jag inte komma. Jag hade dem utslagna i semifinalen. Jag har aldrig varit gladare över att ha fel.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Jag ska vara ärlig, det här såg jag inte komma. Jag hade dem på väg hem långt före finalen. Jag har aldrig varit gladare över att ha fel.';
+
+  @override
   String get historicPunditSurprise1 =>
       'Organiserade, modiga och skoningslösa när det gällde. Det är inte tur, det är ett lag.';
 
