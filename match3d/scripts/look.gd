@@ -130,7 +130,7 @@ static func lights(parent: Node, header: Dictionary) -> Dictionary:
 		e.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 		e.ambient_light_sky_contribution = 0.45
 		e.ambient_light_color = Color(0.58, 0.58, 0.55)
-		e.ambient_light_energy = lerpf(0.55, 0.85, day)
+		e.ambient_light_energy = lerpf(0.7, 1.15, day)
 	if night:
 		# The stands bounce the floodlights back: a neutral ambient, not the
 		# black sky's.

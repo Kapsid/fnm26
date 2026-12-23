@@ -19,6 +19,13 @@ varying vec3 ln;
 varying vec4 cust;
 varying vec3 wall;
 
+// Instance and vertex colours arrive as sRGB; uniforms marked source_color
+// are converted by the engine, these are not.
+vec3 to_linear(vec3 c) {
+	if (OUTPUT_IS_SRGB) return c;
+	return mix(pow((c + vec3(0.055)) * (1.0 / 1.055), vec3(2.4)), c * (1.0 / 12.92), lessThan(c, vec3(0.04045)));
+}
+
 float hash2(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
 	p += dot(p, p + 45.32);
@@ -36,7 +43,7 @@ void vertex() {
 void fragment() {
 	vec3 n = ln;
 	if (abs(n.y) > 0.5) {
-		ALBEDO = night ? vec3(0.05) : vec3(0.32, 0.32, 0.33);
+		ALBEDO = night ? vec3(0.04) : vec3(0.2, 0.2, 0.21) * (0.8 + 0.4 * cust.r);
 		ROUGHNESS = 0.9;
 	} else {
 		float u = abs(n.x) > 0.5 ? lp.z : lp.x;
@@ -56,7 +63,8 @@ void fragment() {
 		}
 		// The ground floor: shopfronts.
 		if (v < 4.0) win = step(0.08, fx) * step(fx, 0.92) * step(v, 3.2) * step(0.3, v);
-		vec3 wc = night ? wall * 0.08 : wall;
+		vec3 wl = to_linear(wall);
+		vec3 wc = night ? wl * 0.08 : wl;
 		vec3 gc = mix(vec3(0.16, 0.19, 0.23), vec3(0.42, 0.5, 0.58), 0.35 + 0.3 * hash2(vec2(bay_i, floor_i)));
 		if (glass > 0.5 && !night) gc = mix(gc, vec3(0.5, 0.6, 0.7), 0.3);
 		vec3 c = mix(wc, night ? vec3(0.03, 0.035, 0.04) : gc, win);

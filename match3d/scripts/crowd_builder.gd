@@ -37,8 +37,8 @@ func build(root: Node3D, slots: Dictionary, desc: Dictionary, teams: Dictionary,
 	var as_a := _c(acol[0])
 	var as_b := _c(acol[1] if acol.size() > 1 else "#FFFFFF")
 	# Muted everyday clothes: jackets, hoodies, shirts.
-	var neutrals := [Color(0.09, 0.10, 0.12), Color(0.16, 0.17, 0.20), Color(0.28, 0.27, 0.25), Color(0.55, 0.55, 0.53),
-			Color(0.13, 0.17, 0.25), Color(0.32, 0.30, 0.24), Color(0.72, 0.72, 0.70), Color(0.22, 0.12, 0.10)]
+	var neutrals := [Color(0.09, 0.10, 0.12), Color(0.16, 0.17, 0.20), Color(0.28, 0.27, 0.25), Color(0.42, 0.42, 0.41),
+			Color(0.13, 0.17, 0.25), Color(0.32, 0.30, 0.24), Color(0.52, 0.52, 0.5), Color(0.22, 0.12, 0.10)]
 
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://shaders/crowd.gdshader")
@@ -49,6 +49,7 @@ func build(root: Node3D, slots: Dictionary, desc: Dictionary, teams: Dictionary,
 	mat.set_shader_parameter("dim", 0.72 if night else 0.9)
 	var seat_mat := StandardMaterial3D.new()
 	seat_mat.vertex_color_use_as_albedo = true
+	seat_mat.vertex_color_is_srgb = true
 	seat_mat.roughness = 0.55
 	seat_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 

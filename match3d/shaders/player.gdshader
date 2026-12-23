@@ -9,8 +9,15 @@
 shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
 
+// Instance and vertex colours arrive as sRGB; uniforms marked source_color
+// are converted by the engine, these are not.
+vec3 to_linear(vec3 c) {
+	if (OUTPUT_IS_SRGB) return c;
+	return mix(pow((c + vec3(0.055)) * (1.0 / 1.055), vec3(2.4)), c * (1.0 / 12.92), lessThan(c, vec3(0.04045)));
+}
+
 void fragment() {
-	ALBEDO = COLOR.rgb;
+	ALBEDO = to_linear(COLOR.rgb);
 	ROUGHNESS = COLOR.a;
 	float fabric = step(0.68, COLOR.a);
 	RIM = mix(0.05, 0.12, fabric);

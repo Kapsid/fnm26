@@ -105,6 +105,7 @@ static func emissive(c: Color, energy: float = 1.0) -> StandardMaterial3D:
 static func vcol_mat(rough: float = 0.9, metal: float = 0.0) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.vertex_color_use_as_albedo = true
+	m.vertex_color_is_srgb = true
 	m.roughness = rough
 	m.metallic = metal
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED

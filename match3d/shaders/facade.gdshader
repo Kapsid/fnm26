@@ -59,8 +59,8 @@ void fragment() {
 			rough = mix(0.08, 0.5, clamp(mull, 0.0, 1.0));
 			metal = mix(0.7, 0.3, clamp(mull, 0.0, 1.0));
 			if (night && mull < 0.5 && lit > 0.62) {
-				emit = vec3(1.0, 0.86, 0.66) * (0.15 + 0.35 * lit) * (y < 3.2 ? 1.0 : 0.5);
-				col = vec3(0.12, 0.11, 0.1);
+				emit = vec3(1.0, 0.86, 0.66) * (0.08 + 0.2 * lit) * (y < 3.2 ? 1.0 : 0.5);
+				col = vec3(0.06, 0.055, 0.05);
 			}
 		} else if (y < 4.95) {
 			float line = step(abs(y - 4.68), 0.09);

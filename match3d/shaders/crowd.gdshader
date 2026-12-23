@@ -35,6 +35,13 @@ const vec3 SKINS[6] = vec3[](vec3(0.93, 0.76, 0.64), vec3(0.84, 0.64, 0.50), vec
 const vec3 HAIRS[6] = vec3[](vec3(0.06, 0.05, 0.04), vec3(0.18, 0.12, 0.07), vec3(0.36, 0.24, 0.13),
 		vec3(0.60, 0.46, 0.28), vec3(0.45, 0.45, 0.45), vec3(0.10, 0.08, 0.07));
 
+// Instance and vertex colours arrive as sRGB; uniforms marked source_color
+// are converted by the engine, these are not.
+vec3 to_linear(vec3 c) {
+	if (OUTPUT_IS_SRGB) return c;
+	return mix(pow((c + vec3(0.055)) * (1.0 / 1.055), vec3(2.4)), c * (1.0 / 12.92), lessThan(c, vec3(0.04045)));
+}
+
 vec3 rot_x(vec3 v, float a) {
 	float c = cos(a);
 	float s = sin(a);
@@ -128,7 +135,7 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 c = tint;
+	vec3 c = to_linear(tint);
 	int sk = int(rnd * 5.99);
 	int hr = int(fract(rnd * 7.31) * 5.99);
 	float rough = 0.9;
@@ -143,11 +150,11 @@ void fragment() {
 		float headc = step(length((q - vec2(0.0, 1.13)) / vec2(0.09, 0.115)), 1.0);
 		float arms = step(abs(abs(q.x) - 0.2), 0.045) * step(0.9, q.y) * step(q.y, 0.95 + 0.55 * e) * step(0.25, e);
 		if (torso + headc + arms < 0.5) discard;
-		c = tint;
-		if (headc > 0.5) c = (q.y > 1.17) ? HAIRS[hr] : SKINS[sk];
-		if (arms > 0.5 && q.y > 1.25) c = SKINS[sk];
+		c = to_linear(tint);
+		if (headc > 0.5) c = to_linear((q.y > 1.17) ? HAIRS[hr] : SKINS[sk]);
+		if (arms > 0.5 && q.y > 1.25) c = to_linear(SKINS[sk]);
 	} else if (part > 6.5) {
-		c = vec3(0.6, 0.6, 0.62);
+		c = to_linear(vec3(0.6, 0.6, 0.62));
 		rough = 0.5;
 	} else if (part > 5.5) {
 		bool second = uvy > 1.5;
@@ -156,9 +163,9 @@ void fragment() {
 		c = second ? cb : ca;
 		rough = 0.8;
 	} else if (part > 4.5) {
-		c = tint;
+		c = to_linear(tint);
 		// Short sleeves on a few, the forearm bare.
-		if (rnd > 0.7 && uvy > 0.55) c = SKINS[sk];
+		if (rnd > 0.7 && uvy > 0.55) c = to_linear(SKINS[sk]);
 	} else if (part > 3.5) {
 		bool away_scarf = scarf > 0.6;
 		bool alt = fract(scarf * 4.0 + 0.02) > 0.5;
@@ -168,12 +175,12 @@ void fragment() {
 		c = mix(alt ? b : a, alt ? a : b, band);
 	} else if (part > 2.5) {
 		const vec3 LEGS[4] = vec3[](vec3(0.07, 0.08, 0.1), vec3(0.12, 0.15, 0.22), vec3(0.2, 0.2, 0.21), vec3(0.28, 0.26, 0.22));
-		c = LEGS[int(fract(rnd * 3.7) * 3.99)];
+		c = to_linear(LEGS[int(fract(rnd * 3.7) * 3.99)]);
 	} else if (part > 1.75) {
-		c = HAIRS[hr];
+		c = to_linear(HAIRS[hr]);
 		rough = 0.7;
 	} else if (part > 0.75) {
-		c = SKINS[sk];
+		c = to_linear(SKINS[sk]);
 		rough = 0.6;
 	}
 	ALBEDO = c * dim;

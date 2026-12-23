@@ -165,6 +165,7 @@ func _commit_blocks() -> void:
 	_mm(blocks, _unit_box(), bm, true, "Blocks")
 	var roof_m := StandardMaterial3D.new()
 	roof_m.vertex_color_use_as_albedo = true
+	roof_m.vertex_color_is_srgb = true
 	roof_m.roughness = 0.85
 	roof_m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	if night:
@@ -174,6 +175,7 @@ func _commit_blocks() -> void:
 	if not plant.is_empty():
 		var pm := StandardMaterial3D.new()
 		pm.vertex_color_use_as_albedo = true
+		pm.vertex_color_is_srgb = true
 		pm.roughness = 0.7
 		pm.metallic = 0.3
 		if night:
@@ -357,6 +359,7 @@ func _trees(clear_r: float, q: int) -> void:
 		items.append([Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(sc, sc * rng.randf_range(0.9, 1.2), sc)), p), tint])
 	var m := StandardMaterial3D.new()
 	m.vertex_color_use_as_albedo = true
+	m.vertex_color_is_srgb = true
 	m.roughness = 0.95
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_mm(items, mesh, m, false, "Trees")
