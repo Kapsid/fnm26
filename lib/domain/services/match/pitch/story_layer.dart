@@ -1869,6 +1869,14 @@ class _Builder {
             (last.moments.first as ShotMoment).origin == ShotOrigin.penalty) {
           // A penalty's follow-up: staged in the penalty's own window.
           last.moments.add(m);
+        } else if (last != null &&
+            m is SubMoment &&
+            last.moments.any(
+              (x) => identical(x, pacer.subFoldedInto(m)),
+            )) {
+          // A double or treble change: one stoppage, the men going off
+          // together (see `PitchPacer.subFoldedInto`).
+          last.moments.add(m);
         }
       }
       final injuries = injuriesBySlot[key] ?? const [];
@@ -1936,8 +1944,11 @@ class _Builder {
           final atBreak = e.stoppage == 0 && breakMinutes.contains(e.minute);
           if (!atBreak) {
             for (final w in windows) {
-              final m = w.moments.isEmpty ? null : w.moments.first;
-              if (m is SubMoment && m.eventIndex == idx) at = w.end;
+              if (w.moments.any(
+                (m) => m is SubMoment && m.eventIndex == idx,
+              )) {
+                at = w.end;
+              }
             }
           }
           final off = e.secondaryPlayerId;

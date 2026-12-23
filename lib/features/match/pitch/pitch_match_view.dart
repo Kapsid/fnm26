@@ -30,6 +30,7 @@ import 'package:fnm/features/match/pitch/pitch_callouts.dart';
 import 'package:fnm/features/match/pitch/pitch_camera.dart';
 import 'package:fnm/features/match/pitch/pitch_clock.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
+import 'package:fnm/features/match/pitch/sub_board.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
 import 'package:fnm/features/match/pitch/referee_painter.dart';
 import 'package:fnm/features/match/pitch/scene_look.dart';
@@ -464,7 +465,9 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       // The ball itself never leaves the window, however close it is
       // (3x) and however fast play goes; not while the camera is on the
       // scorer after a goal.
-      if (widget.script.ballPhases.isNotEmpty && !director.celebrating(t)) {
+      if (widget.script.ballPhases.isNotEmpty &&
+          !director.celebrating(t) &&
+          !director.onSub(t)) {
         final (ball, height) = widget.script.ballAt(t);
         keep = projection.toScreenOpen(ball.x, ball.y, height);
       }
@@ -933,6 +936,47 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     );
   }
 
+  /// The substitutions' number boards in the script on show, and their
+  /// painter.
+  ({PitchScript script, List<SubBoardShow> boards})? _subBoards;
+  SubBoardPainter? _subBoardPainter;
+
+  /// The fourth official's board at a change: over the picture, outside
+  /// the camera, in both views; nothing while a close-up is on.
+  Widget _subBoardLayer(BuildContext context, Size drawSize) {
+    var b = _subBoards;
+    if (b == null || !identical(b.script, widget.script)) {
+      b = _subBoards = (
+        script: widget.script,
+        boards: SubBoards.of(widget.script),
+      );
+    }
+    final label = AppLocalizations.of(context).matchSubShout;
+    final p = _subBoardPainter;
+    final painter =
+        p != null &&
+            identical(p.boards, b.boards) &&
+            identical(p.clock, widget.clock) &&
+            p.projection.viewport == drawSize &&
+            p.label == label
+        ? p
+        : _subBoardPainter = SubBoardPainter(
+            boards: b.boards,
+            clock: widget.clock,
+            projection: PitchMatchView.projectionFor(drawSize),
+            camera: _camera,
+            label: label,
+            hidden: () => _closeUp,
+          );
+    return IgnorePointer(
+      child: RepaintBoundary(child: CustomPaint(painter: painter)),
+    );
+  }
+
+  /// The board the last frame drew ("7>14 3>15"), or null (for tests).
+  @visibleForTesting
+  String? get debugLastSubBoard => _subBoardPainter?.debugLastBoard;
+
   /// The callout the last frame drew ("POST", "YELLOW CARD"...), or null
   /// (for tests).
   @visibleForTesting
@@ -1077,6 +1121,8 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
                         ),
                       // The post, the bar, a card: named on the pitch.
                       _calloutLayer(context, drawSize),
+                      // A change: the fourth official's board.
+                      _subBoardLayer(context, drawSize),
                     ],
                   ),
                 ),

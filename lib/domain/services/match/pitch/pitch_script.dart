@@ -1051,7 +1051,9 @@ abstract final class PitchScriptValidator {
         final mine = switch (e.type) {
           MatchEventType.redCard => m is FoulMoment && m.cardEventIndex == idx,
           MatchEventType.injury => identical(w.injury, e),
-          MatchEventType.substitution => m is SubMoment && m.eventIndex == idx,
+          MatchEventType.substitution => w.moments.any(
+            (x) => x is SubMoment && x.eventIndex == idx,
+          ),
           _ => false,
         };
         if (mine) to = math.max(to, w.end);

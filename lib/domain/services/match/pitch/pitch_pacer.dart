@@ -148,12 +148,35 @@ class PitchPacer {
     var unstaged = 0;
     // The open-play chances at the quickest (see below).
     var turboChances = 0;
+    // A double or treble change (the subs one after another in the same
+    // minute) is one stoppage: the first change's window stages them all,
+    // the men going off together, each later one adding [_subFolded].
+    // Staged one by one, the same stoppage, the man walking off and the
+    // cut were shown three times over (developer, 2026-12: "when a
+    // substitution is made during an attack, part of it replays 3 times
+    // as if it got stuck").
+    SubMoment? leadSub;
     for (final m in r.moments) {
+      if (m is! SubMoment) {
+        leadSub = null;
+      } else {
+        final lead = leadSub;
+        if (lead != null &&
+            lead.minute == m.minute &&
+            lead.stoppage == m.stoppage) {
+          _lengths[m] = 0;
+          _subsFolded[m] = lead;
+          _lengths[lead] = _lengths[lead]! + _subFolded;
+          staged[_slotOf(m.minute, m.stoppage, slotCount)] += _subFolded;
+          continue;
+        }
+      }
       if (mergedInto.containsKey(m) || followed.contains(m)) {
         _lengths[m] = 0;
         continue;
       }
       final seconds = _seconds(m, speed, mergedShots[m]);
+      if (m is SubMoment && seconds > 0) leadSub = m;
       _lengths[m] = seconds;
       if (seconds > 0) {
         add(m.minute, m.stoppage, seconds);
@@ -322,6 +345,10 @@ class PitchPacer {
   /// the whistle, before the kick.
   static const double _penaltyFoul = 2.2;
   static const double _sub = 2.5;
+
+  /// What each further change of a double or treble change adds to the
+  /// first one's window (see the constructor), at any speed.
+  static const double _subFolded = 0.5;
   static const double _offside = 2.5;
   static const double _injurySeconds = 3;
   static const double _goalExtra = 2.5;
@@ -565,6 +592,14 @@ class PitchPacer {
   final PitchSpeed _speed;
   final List<MatchEvent> _events;
   final Map<MatchMoment, double> _lengths = Map.identity();
+
+  /// Each change staged in an earlier one's window (a double or treble
+  /// change), with that one.
+  final Map<SubMoment, SubMoment> _subsFolded = Map.identity();
+
+  /// The change whose window stages [m] with it (a double or treble
+  /// change), or null when [m] has its own window.
+  SubMoment? subFoldedInto(SubMoment m) => _subsFolded[m];
 
   /// The moments straight before or after a card (see the constructor).
   final Set<MatchMoment> _nearCard = Set.identity();

@@ -11,6 +11,7 @@ import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/features/match/pitch/net_ripple.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
+import 'package:fnm/features/match/pitch/sub_board.dart';
 
 /// How close the Pitch view's camera sits: 1x (the whole ground, the
 /// view's own framing), 2x or 3x, on a phone and on a tablet alike, as
@@ -305,6 +306,9 @@ class CameraDirector {
     : _celebrations = _celebrationsOf(script),
       _var = [
         for (final v in VarCheckShow.of(script)) (v.checkFrom, v.until),
+      ],
+      _subs = [
+        for (final b in SubBoards.of(script)) (b.from, b.to),
       ];
 
   final PitchScript script;
@@ -313,7 +317,21 @@ class CameraDirector {
   /// kick-off, and the scorer's actor index.
   final List<({double from, double to, int? scorer})> _celebrations;
   final List<(double, double)> _var;
+
+  /// A substitution's stoppage, while its board is up (see [SubBoards]).
+  final List<(double, double)> _subs;
   int _phase = 0;
+
+  /// How much of [maxPush] the camera keeps on the board at a change.
+  static const double subPush = 0.6;
+
+  /// Where the camera looks at a change: halfway, by the near touchline
+  /// the substitutes come on from, the fourth official's board and the
+  /// men crossing the line there.
+  static const Offset2 subAim = Offset2(
+    PitchDims.length / 2,
+    PitchDims.width - 8,
+  );
 
   /// The most the camera pushes in over the manager's level on a
   /// dangerous attack (added to the level's magnification).
@@ -406,6 +424,16 @@ class CameraDirector {
     return false;
   }
 
+  /// Whether play is stopped for a change at [t], its board up: the
+  /// camera is on the touchline, not the ball (developer, 2026-12: "focus
+  /// on the substitution at that moment").
+  bool onSub(double t) {
+    for (final (a, b) in _subs) {
+      if (t >= a && t < b) return true;
+    }
+    return false;
+  }
+
   bool _inVar(double t) {
     for (final (a, b) in _var) {
       if (t >= a && t < b) return true;
@@ -422,6 +450,9 @@ class CameraDirector {
       if (i == null) break;
       final (p, _) = script.actorAt(i, t);
       return (aim: _clamp(p), scale: level + maxPush * celebrationPush);
+    }
+    if (onSub(t)) {
+      return (aim: _clamp(subAim), scale: level + maxPush * subPush);
     }
     final phases = script.ballPhases;
     if (phases.isEmpty) return (aim: PitchDims.centre, scale: level);
