@@ -2712,6 +2712,22 @@ class _Builder {
     if (duelFor == c && _winDuel(t, a)) return;
     duelFor = null;
     duelBy = null;
+    // Clear in front of goal with no chance of his own to come: the keeper
+    // or a defender wins it off him (see `_smother`), never a pass back.
+    // (Looked at every step he has it, not only when he next looks for a
+    // pass: by then the time to get to him had often gone.)
+    // With a moment of his own just ahead (the picture cuts to it), he
+    // keeps it meanwhile: no ball played back from there either.
+    final ownSoon =
+        leadSide == a.side ||
+        (_nextSide(t) == a.side && stop - t < _ownMomentKeep);
+    if (!ownSoon && _smother(t, a, handover && !handoverDue ? latest : stop)) {
+      return;
+    }
+    if (ownSoon && activeWindow == null && _clearInFront(a, t)) {
+      nextAction = math.max(nextAction, t + 0.25);
+      return;
+    }
     if (t < nextAction - 1e-9 && !handoverDue) return;
     // The ball goes out, and the side the next moment belongs to restarts
     // it: the throw-in or goal kick that opens the build-up.
@@ -4075,8 +4091,10 @@ class _Builder {
       final left = math.max(0.15, f.t1 - t);
       return (spot, math.min(8, a.pos.distanceTo(spot) / left + 1), 2);
     }
-    if (isKeeper) return (anchor, 5.5, 2);
-    final role = _leadRole(a, t, minute);
+    // (A keeper coming off his line for a man clear in front of him: see
+    // `_smother`.)
+    if (isKeeper && a.index != _closerNow(t)) return (anchor, 5.5, 2);
+    final role = isKeeper ? null : _leadRole(a, t, minute);
     if (role != null) return role;
     if (a.index == _closerNow(t)) {
       // Closing the man on the ball down to win it: straight at the ball,

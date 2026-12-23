@@ -20,6 +20,19 @@ const double _closeDownOdds = 0.85;
 /// How far off the opponent who closes him down may start.
 const double _closeDownReach = 16;
 
+/// A man on the ball at least this deep (the edge of the box)...
+const double _clearDepth = 87;
+
+/// ...and no further than this off the middle...
+const double _clearLat = 17;
+
+/// ...with no outfield opponent this near him or the lane to goal is clear
+/// in front of it (see `_clearInFront`).
+const double _clearRoom = 3.5;
+
+/// How far off a keeper comes for a man clear in front of him.
+const double _smotherReach = 20;
+
 /// The odds that a spell ending in the other half, off the middle, ends
 /// with a cross that a defender in the box heads clear.
 ///
@@ -118,6 +131,94 @@ extension _OpenPlay on _Builder {
     final plan = _planFlight(t, a, presser, intercept: true, quick: true);
     if (t + plan.$2 > stop - 0.05) return false;
     _startFlight(t, a, presser, intercept: true, quick: true, pass: false);
+    return true;
+  }
+
+  /// Whether [a], on the ball, is clear in front of the other side's goal:
+  /// in their box, not out wide, and no outfield man of theirs between him
+  /// and the goal or on top of him. Only the keeper to beat: a chance, as a
+  /// viewer reads it.
+  bool _clearInFront(_Agent a, double t) {
+    final minute = pacer.matchAt(_Builder._dur(t)).minute;
+    final dir = _dir(a.side, minute);
+    final ball = _ballPoint(a);
+    final depth = xToDepth(ball.x, dir);
+    final lat = (ball.y - PitchDims.width / 2) * dir;
+    if (depth < _clearDepth || lat.abs() > _clearLat) return false;
+    final toGoal = PitchDims.length - depth;
+    for (final o in agents) {
+      if (!o.present || o.side == a.side || o.walkStart != null) continue;
+      if (o.slot == sides[o.side].gkSlot) continue;
+      if (o.pos.distanceTo(ball) < _clearRoom) return false;
+      final od = xToDepth(o.pos.x, dir);
+      if (od < depth - 1) continue;
+      // The lane from the ball to the middle of the goal, at his depth.
+      final ol = (o.pos.y - PitchDims.width / 2) * dir;
+      final laneLat = lat * (PitchDims.length - od) / math.max(1.0, toGoal);
+      if ((ol - laneLat).abs() < _clearRoom) return false;
+    }
+    return true;
+  }
+
+  /// Quiet play has brought a man clear in front of the other side's goal
+  /// (a ball off a save falling to him, a pass or a run into the box): no
+  /// chance the engine recorded, so it is no shot, and passing it back or
+  /// giving it away from there read as nonsense (player reports, 1.2.2:
+  /// "1 on 1 with the GK, and he passes"). The keeper comes off his line
+  /// and smothers it at his feet, or the nearest defender gets back and
+  /// wins it off him. True while it is under way: he keeps the ball
+  /// meanwhile, and does nothing else with it.
+  bool _smother(double t, _Agent a, double deadline) {
+    if (activeWindow != null) return false;
+    if (a.slot == sides[a.side].gkSlot) return false;
+    final ball = _ballPoint(a);
+    final closing = _closerNow(t);
+    if (closing != null && closeOn == a.index) {
+      final o = agents[closing];
+      if (o.pos.distanceTo(ball) <= _tackleReach) {
+        final plan = _planFlight(t, a, o, intercept: true, quick: true);
+        if (t + plan.$2 <= deadline - 0.05) {
+          closer = null;
+          _startFlight(t, a, o, intercept: true, quick: true, pass: false);
+          return true;
+        }
+      }
+      nextAction = t + 0.15;
+      return true;
+    }
+    if (!_clearInFront(a, t)) return false;
+    // His keeper when he is near enough to come for it, else the nearest
+    // defender.
+    _Agent? best;
+    var bestD = double.infinity;
+    for (final o in agents) {
+      if (!o.present || o.side == a.side || o.walkStart != null) continue;
+      if (_departsWithin(o, t, 6)) continue;
+      final keeper = o.slot == sides[o.side].gkSlot;
+      final d = o.pos.distanceTo(ball);
+      if (keeper && d > _smotherReach) continue;
+      final score = keeper ? d - 100 : d;
+      if (score < bestD) {
+        bestD = score;
+        best = o;
+      }
+    }
+    if (best == null) return false;
+    final d = best.pos.distanceTo(ball);
+    final until = t + 0.3 + d / 7;
+    if (until + 0.2 > deadline) {
+      // No time for him to get there: a heavy touch runs on into the
+      // keeper's hands (forward, at goal: never a pass back).
+      if (best.slot != sides[best.side].gkSlot) return false;
+      final plan = _planFlight(t, a, best, intercept: true, quick: true);
+      if (t + plan.$2 > deadline - 0.05) return false;
+      _startFlight(t, a, best, intercept: true, quick: true, pass: false);
+      return true;
+    }
+    closer = best.index;
+    closeOn = a.index;
+    closeUntil = until + 0.5;
+    nextAction = t + 0.15;
     return true;
   }
 
