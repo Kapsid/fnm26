@@ -21558,6 +21558,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studioBroadcastSeventies => 'Seventies';
 
   @override
+  String get studioBroadcastPaper => 'Paper';
+
+  @override
   String get studioBroadcastApplied => 'In use';
 
   @override
@@ -22525,7 +22528,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Your manager\'s outfits · Card frames · Your signature';
+      'Hair styles · Your manager\'s outfits · Card frames · Your signature';
 
   @override
   String get studioManagerCard => 'Your manager card';
@@ -22533,6 +22536,39 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'Shown on your manager card and on shared images. Your nationality flag always stays.';
+
+  @override
+  String get studioManagerFace => 'Face';
+
+  @override
+  String get studioFaceSkin => 'Skin tone';
+
+  @override
+  String get studioFaceHair => 'Hair style';
+
+  @override
+  String get studioFaceHairColour => 'Hair colour';
+
+  @override
+  String get studioFaceBrows => 'Brows';
+
+  @override
+  String get studioFaceEyes => 'Eyes';
+
+  @override
+  String get studioFaceNose => 'Nose';
+
+  @override
+  String get studioFaceMouth => 'Mouth';
+
+  @override
+  String get studioFaceBeard => 'Beard';
+
+  @override
+  String get studioFaceGlasses => 'Glasses';
+
+  @override
+  String get studioFaceLines => 'Freckles and lines';
 
   @override
   String get studioManagerOutfit => 'Outfit';

@@ -21645,6 +21645,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get studioBroadcastSeventies => 'Años 70';
 
   @override
+  String get studioBroadcastPaper => 'Papel';
+
+  @override
   String get studioBroadcastApplied => 'En uso';
 
   @override
@@ -22617,7 +22620,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Atuendos del seleccionador · Marcos de carta · Tu firma';
+      'Peinados · Atuendos del seleccionador · Marcos de carta · Tu firma';
 
   @override
   String get studioManagerCard => 'Tu carta de seleccionador';
@@ -22625,6 +22628,39 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'En tu carta de seleccionador y en las imágenes compartidas. La bandera de tu nacionalidad siempre se mantiene.';
+
+  @override
+  String get studioManagerFace => 'Cara';
+
+  @override
+  String get studioFaceSkin => 'Tono de piel';
+
+  @override
+  String get studioFaceHair => 'Peinado';
+
+  @override
+  String get studioFaceHairColour => 'Color de pelo';
+
+  @override
+  String get studioFaceBrows => 'Cejas';
+
+  @override
+  String get studioFaceEyes => 'Ojos';
+
+  @override
+  String get studioFaceNose => 'Nariz';
+
+  @override
+  String get studioFaceMouth => 'Boca';
+
+  @override
+  String get studioFaceBeard => 'Barba';
+
+  @override
+  String get studioFaceGlasses => 'Gafas';
+
+  @override
+  String get studioFaceLines => 'Pecas y arrugas';
 
   @override
   String get studioManagerOutfit => 'Atuendo';

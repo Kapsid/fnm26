@@ -21161,6 +21161,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get studioBroadcastSeventies => 'ยุค 70';
 
   @override
+  String get studioBroadcastPaper => 'กระดาษ';
+
+  @override
   String get studioBroadcastApplied => 'ใช้อยู่';
 
   @override
@@ -22123,7 +22126,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'ชุดของผู้จัดการทีม · กรอบการ์ด · ลายเซ็นของคุณ';
+      'ทรงผม · ชุดของผู้จัดการทีม · กรอบการ์ด · ลายเซ็นของคุณ';
 
   @override
   String get studioManagerCard => 'การ์ดผู้จัดการทีมของคุณ';
@@ -22131,6 +22134,39 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'แสดงบนการ์ดผู้จัดการทีมและภาพที่แชร์ ธงสัญชาติของคุณยังคงแสดงอยู่เสมอ';
+
+  @override
+  String get studioManagerFace => 'ใบหน้า';
+
+  @override
+  String get studioFaceSkin => 'สีผิว';
+
+  @override
+  String get studioFaceHair => 'ทรงผม';
+
+  @override
+  String get studioFaceHairColour => 'สีผม';
+
+  @override
+  String get studioFaceBrows => 'คิ้ว';
+
+  @override
+  String get studioFaceEyes => 'ตา';
+
+  @override
+  String get studioFaceNose => 'จมูก';
+
+  @override
+  String get studioFaceMouth => 'ปาก';
+
+  @override
+  String get studioFaceBeard => 'หนวดเครา';
+
+  @override
+  String get studioFaceGlasses => 'แว่นตา';
+
+  @override
+  String get studioFaceLines => 'กระและริ้วรอย';
 
   @override
   String get studioManagerOutfit => 'ชุด';

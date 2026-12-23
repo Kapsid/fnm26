@@ -61,8 +61,9 @@ enum SupporterPack {
   /// Legend cards, both looks, the album and sharing. EUR 0.99.
   cards(99),
 
-  /// The manager's own look: his outfits on the manager card, its frames
-  /// and his signature (drawn or typed), on the card and on shared images.
+  /// The manager's own look: his face (hair, its colour and the features;
+  /// skin tones are free), his outfits on the manager card, its frames and
+  /// his signature (drawn or typed), on the card and on shared images.
   /// EUR 0.99. It replaces the retired [kits] on sale with an id of its own
   /// (`...pack.manager`); the kits id is never reused.
   manager(99);
@@ -192,7 +193,12 @@ enum SupporterPerk {
   managerFrames(SupporterPack.manager),
 
   /// A signature on the manager card and the share cards.
-  managerSignature(SupporterPack.manager);
+  managerSignature(SupporterPack.manager),
+
+  /// The manager's face beyond its first options: hair styles and colours,
+  /// brows, eyes, nose, mouth, beard, glasses and marks. Every skin tone is
+  /// free for everyone (see `ManagerFace`).
+  managerFaces(SupporterPack.manager);
 
   const SupporterPerk(this.pack);
 
@@ -262,6 +268,7 @@ class SupporterPerks {
   bool get managerOutfits => allows(SupporterPerk.managerOutfits);
   bool get managerFrames => allows(SupporterPerk.managerFrames);
   bool get managerSignature => allows(SupporterPerk.managerSignature);
+  bool get managerFaces => allows(SupporterPerk.managerFaces);
 
   /// The card looks unlocked: both with the cards pack.
   Set<CardLook> get cardLooks =>

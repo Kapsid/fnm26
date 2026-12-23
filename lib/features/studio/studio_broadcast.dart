@@ -19,7 +19,8 @@ SupporterPerk? broadcastStylePerk(BroadcastBugStyle style) => switch (style) {
   BroadcastBugStyle.modern => null,
   BroadcastBugStyle.nineties ||
   BroadcastBugStyle.minimal ||
-  BroadcastBugStyle.seventies => SupporterPerk.broadcastStyles,
+  BroadcastBugStyle.seventies ||
+  BroadcastBugStyle.paper => SupporterPerk.broadcastStyles,
 };
 
 /// The pack that unlocks [style], or null when it is free.

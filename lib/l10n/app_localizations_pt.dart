@@ -21645,6 +21645,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get studioBroadcastSeventies => 'Anos 70';
 
   @override
+  String get studioBroadcastPaper => 'Papel';
+
+  @override
   String get studioBroadcastApplied => 'Em uso';
 
   @override
@@ -22614,7 +22617,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Visuais do treinador · Molduras da carta · Sua assinatura';
+      'Penteados · Visuais do treinador · Molduras da carta · Sua assinatura';
 
   @override
   String get studioManagerCard => 'Sua carta de treinador';
@@ -22622,6 +22625,39 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'Na sua carta de treinador e nas imagens compartilhadas. A bandeira da sua nacionalidade sempre fica.';
+
+  @override
+  String get studioManagerFace => 'Rosto';
+
+  @override
+  String get studioFaceSkin => 'Tom de pele';
+
+  @override
+  String get studioFaceHair => 'Penteado';
+
+  @override
+  String get studioFaceHairColour => 'Cor do cabelo';
+
+  @override
+  String get studioFaceBrows => 'Sobrancelhas';
+
+  @override
+  String get studioFaceEyes => 'Olhos';
+
+  @override
+  String get studioFaceNose => 'Nariz';
+
+  @override
+  String get studioFaceMouth => 'Boca';
+
+  @override
+  String get studioFaceBeard => 'Barba';
+
+  @override
+  String get studioFaceGlasses => 'Óculos';
+
+  @override
+  String get studioFaceLines => 'Sardas e rugas';
 
   @override
   String get studioManagerOutfit => 'Visual';

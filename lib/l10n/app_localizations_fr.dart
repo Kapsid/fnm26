@@ -21720,6 +21720,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get studioBroadcastSeventies => 'Années 70';
 
   @override
+  String get studioBroadcastPaper => 'Papier';
+
+  @override
   String get studioBroadcastApplied => 'Utilisé';
 
   @override
@@ -22691,7 +22694,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Tenues du sélectionneur · Cadres de carte · Votre signature';
+      'Coiffures · Tenues du sélectionneur · Cadres de carte · Votre signature';
 
   @override
   String get studioManagerCard => 'Votre carte de sélectionneur';
@@ -22699,6 +22702,39 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'Sur votre carte de sélectionneur et les images partagées. Le drapeau de votre nationalité reste toujours affiché.';
+
+  @override
+  String get studioManagerFace => 'Visage';
+
+  @override
+  String get studioFaceSkin => 'Teint';
+
+  @override
+  String get studioFaceHair => 'Coiffure';
+
+  @override
+  String get studioFaceHairColour => 'Couleur des cheveux';
+
+  @override
+  String get studioFaceBrows => 'Sourcils';
+
+  @override
+  String get studioFaceEyes => 'Yeux';
+
+  @override
+  String get studioFaceNose => 'Nez';
+
+  @override
+  String get studioFaceMouth => 'Bouche';
+
+  @override
+  String get studioFaceBeard => 'Barbe';
+
+  @override
+  String get studioFaceGlasses => 'Lunettes';
+
+  @override
+  String get studioFaceLines => 'Taches de rousseur et rides';
 
   @override
   String get studioManagerOutfit => 'Tenue';

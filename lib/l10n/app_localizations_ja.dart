@@ -20750,6 +20750,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get studioBroadcastSeventies => '70年代';
 
   @override
+  String get studioBroadcastPaper => 'ペーパー';
+
+  @override
   String get studioBroadcastApplied => '使用中';
 
   @override
@@ -21698,13 +21701,46 @@ class AppLocalizationsJa extends AppLocalizations {
   String get studioTicketSeatManager => 'ベンチ';
 
   @override
-  String get studioTicketPerksManager => '監督の服装 · カードのフレーム · あなたのサイン';
+  String get studioTicketPerksManager => '髪型 · 監督の服装 · カードのフレーム · あなたのサイン';
 
   @override
   String get studioManagerCard => 'あなたの監督カード';
 
   @override
   String get studioManagerBlurb => '監督カードと共有画像に表示されます。国籍の国旗はいつでも表示されたままです。';
+
+  @override
+  String get studioManagerFace => '顔';
+
+  @override
+  String get studioFaceSkin => '肌の色';
+
+  @override
+  String get studioFaceHair => '髪型';
+
+  @override
+  String get studioFaceHairColour => '髪の色';
+
+  @override
+  String get studioFaceBrows => '眉';
+
+  @override
+  String get studioFaceEyes => '目';
+
+  @override
+  String get studioFaceNose => '鼻';
+
+  @override
+  String get studioFaceMouth => '口';
+
+  @override
+  String get studioFaceBeard => 'ひげ';
+
+  @override
+  String get studioFaceGlasses => 'メガネ';
+
+  @override
+  String get studioFaceLines => 'そばかすとしわ';
 
   @override
   String get studioManagerOutfit => '服装';

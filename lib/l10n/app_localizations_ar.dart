@@ -21854,6 +21854,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get studioBroadcastSeventies => 'السبعينيات';
 
   @override
+  String get studioBroadcastPaper => 'ورق';
+
+  @override
   String get studioBroadcastApplied => 'المستخدم';
 
   @override
@@ -22815,7 +22818,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'أزياء المدرب · إطارات البطاقة · توقيعك';
+      'تسريحات الشعر · أزياء المدرب · إطارات البطاقة · توقيعك';
 
   @override
   String get studioManagerCard => 'بطاقة مدربك';
@@ -22823,6 +22826,39 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'على بطاقة مدربك وعلى الصور التي تشاركها. يبقى علم جنسيتك ظاهرًا دائمًا.';
+
+  @override
+  String get studioManagerFace => 'الوجه';
+
+  @override
+  String get studioFaceSkin => 'لون البشرة';
+
+  @override
+  String get studioFaceHair => 'تسريحة الشعر';
+
+  @override
+  String get studioFaceHairColour => 'لون الشعر';
+
+  @override
+  String get studioFaceBrows => 'الحاجبان';
+
+  @override
+  String get studioFaceEyes => 'العينان';
+
+  @override
+  String get studioFaceNose => 'الأنف';
+
+  @override
+  String get studioFaceMouth => 'الفم';
+
+  @override
+  String get studioFaceBeard => 'اللحية';
+
+  @override
+  String get studioFaceGlasses => 'النظارات';
+
+  @override
+  String get studioFaceLines => 'نمش وتجاعيد';
 
   @override
   String get studioManagerOutfit => 'الزي';

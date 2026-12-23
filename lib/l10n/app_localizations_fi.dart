@@ -21605,6 +21605,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get studioBroadcastSeventies => '70-luku';
 
   @override
+  String get studioBroadcastPaper => 'Paperi';
+
+  @override
   String get studioBroadcastApplied => 'Käytössä';
 
   @override
@@ -22575,7 +22578,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Valmentajan asut · Korttikehykset · Allekirjoituksesi';
+      'Kampaukset · Valmentajan asut · Korttikehykset · Allekirjoituksesi';
 
   @override
   String get studioManagerCard => 'Valmentajakorttisi';
@@ -22583,6 +22586,39 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'Valmentajakortissasi ja jaetuissa kuvissa. Kansallisuutesi lippu näkyy aina.';
+
+  @override
+  String get studioManagerFace => 'Kasvot';
+
+  @override
+  String get studioFaceSkin => 'Ihonsävy';
+
+  @override
+  String get studioFaceHair => 'Kampaus';
+
+  @override
+  String get studioFaceHairColour => 'Hiusten väri';
+
+  @override
+  String get studioFaceBrows => 'Kulmakarvat';
+
+  @override
+  String get studioFaceEyes => 'Silmät';
+
+  @override
+  String get studioFaceNose => 'Nenä';
+
+  @override
+  String get studioFaceMouth => 'Suu';
+
+  @override
+  String get studioFaceBeard => 'Parta';
+
+  @override
+  String get studioFaceGlasses => 'Silmälasit';
+
+  @override
+  String get studioFaceLines => 'Pisamat ja rypyt';
 
   @override
   String get studioManagerOutfit => 'Asu';

@@ -21514,6 +21514,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get studioBroadcastSeventies => 'Syttitallet';
 
   @override
+  String get studioBroadcastPaper => 'Papir';
+
+  @override
   String get studioBroadcastApplied => 'I bruk';
 
   @override
@@ -22480,7 +22483,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Trenerens antrekk · Kortrammer · Din signatur';
+      'Frisyrer · Trenerens antrekk · Kortrammer · Din signatur';
 
   @override
   String get studioManagerCard => 'Trenerkortet ditt';
@@ -22488,6 +22491,39 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'På trenerkortet ditt og på delte bilder. Flagget for nasjonaliteten din blir alltid stående.';
+
+  @override
+  String get studioManagerFace => 'Ansikt';
+
+  @override
+  String get studioFaceSkin => 'Hudfarge';
+
+  @override
+  String get studioFaceHair => 'Frisyre';
+
+  @override
+  String get studioFaceHairColour => 'Hårfarge';
+
+  @override
+  String get studioFaceBrows => 'Øyenbryn';
+
+  @override
+  String get studioFaceEyes => 'Øyne';
+
+  @override
+  String get studioFaceNose => 'Nese';
+
+  @override
+  String get studioFaceMouth => 'Munn';
+
+  @override
+  String get studioFaceBeard => 'Skjegg';
+
+  @override
+  String get studioFaceGlasses => 'Briller';
+
+  @override
+  String get studioFaceLines => 'Fregner og rynker';
 
   @override
   String get studioManagerOutfit => 'Antrekk';

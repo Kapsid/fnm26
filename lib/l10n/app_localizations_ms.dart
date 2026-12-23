@@ -21497,6 +21497,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get studioBroadcastSeventies => 'Era 70-an';
 
   @override
+  String get studioBroadcastPaper => 'Kertas';
+
+  @override
   String get studioBroadcastApplied => 'Digunakan';
 
   @override
@@ -22468,7 +22471,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Pakaian jurulatih · Bingkai kad · Tandatangan anda';
+      'Gaya rambut · Pakaian jurulatih · Bingkai kad · Tandatangan anda';
 
   @override
   String get studioManagerCard => 'Kad jurulatih anda';
@@ -22476,6 +22479,39 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'Pada kad jurulatih anda dan imej yang dikongsi. Bendera kewarganegaraan anda sentiasa kekal.';
+
+  @override
+  String get studioManagerFace => 'Wajah';
+
+  @override
+  String get studioFaceSkin => 'Warna kulit';
+
+  @override
+  String get studioFaceHair => 'Gaya rambut';
+
+  @override
+  String get studioFaceHairColour => 'Warna rambut';
+
+  @override
+  String get studioFaceBrows => 'Kening';
+
+  @override
+  String get studioFaceEyes => 'Mata';
+
+  @override
+  String get studioFaceNose => 'Hidung';
+
+  @override
+  String get studioFaceMouth => 'Mulut';
+
+  @override
+  String get studioFaceBeard => 'Janggut';
+
+  @override
+  String get studioFaceGlasses => 'Cermin mata';
+
+  @override
+  String get studioFaceLines => 'Jeragat dan kedutan';
 
   @override
   String get studioManagerOutfit => 'Pakaian';

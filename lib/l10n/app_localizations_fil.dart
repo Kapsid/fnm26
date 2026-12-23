@@ -21559,6 +21559,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get studioBroadcastSeventies => 'Dekada \'70';
 
   @override
+  String get studioBroadcastPaper => 'Papel';
+
+  @override
   String get studioBroadcastApplied => 'Gamit';
 
   @override
@@ -22531,7 +22534,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Mga suot ng manager · Mga frame ng card · Iyong pirma';
+      'Mga gupit · Mga suot ng manager · Mga frame ng card · Iyong pirma';
 
   @override
   String get studioManagerCard => 'Ang iyong manager card';
@@ -22539,6 +22542,39 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'Nasa iyong manager card at sa mga ibinahaging larawan. Laging nananatili ang watawat ng iyong nasyonalidad.';
+
+  @override
+  String get studioManagerFace => 'Mukha';
+
+  @override
+  String get studioFaceSkin => 'Kulay ng balat';
+
+  @override
+  String get studioFaceHair => 'Gupit';
+
+  @override
+  String get studioFaceHairColour => 'Kulay ng buhok';
+
+  @override
+  String get studioFaceBrows => 'Kilay';
+
+  @override
+  String get studioFaceEyes => 'Mata';
+
+  @override
+  String get studioFaceNose => 'Ilong';
+
+  @override
+  String get studioFaceMouth => 'Bibig';
+
+  @override
+  String get studioFaceBeard => 'Balbas';
+
+  @override
+  String get studioFaceGlasses => 'Salamin';
+
+  @override
+  String get studioFaceLines => 'Pekas at kulubot';
 
   @override
   String get studioManagerOutfit => 'Suot';

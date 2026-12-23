@@ -21731,6 +21731,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get studioBroadcastSeventies => 'Lata 70';
 
   @override
+  String get studioBroadcastPaper => 'Papier';
+
+  @override
   String get studioBroadcastApplied => 'W użyciu';
 
   @override
@@ -22698,7 +22701,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Stroje selekcjonera · Ramki karty · Twój podpis';
+      'Fryzury · Stroje selekcjonera · Ramki karty · Twój podpis';
 
   @override
   String get studioManagerCard => 'Twoja karta selekcjonera';
@@ -22706,6 +22709,39 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'Na twojej karcie selekcjonera i udostępnianych obrazach. Flaga twojej narodowości zostaje zawsze.';
+
+  @override
+  String get studioManagerFace => 'Twarz';
+
+  @override
+  String get studioFaceSkin => 'Odcień skóry';
+
+  @override
+  String get studioFaceHair => 'Fryzura';
+
+  @override
+  String get studioFaceHairColour => 'Kolor włosów';
+
+  @override
+  String get studioFaceBrows => 'Brwi';
+
+  @override
+  String get studioFaceEyes => 'Oczy';
+
+  @override
+  String get studioFaceNose => 'Nos';
+
+  @override
+  String get studioFaceMouth => 'Usta';
+
+  @override
+  String get studioFaceBeard => 'Zarost';
+
+  @override
+  String get studioFaceGlasses => 'Okulary';
+
+  @override
+  String get studioFaceLines => 'Piegi i zmarszczki';
 
   @override
   String get studioManagerOutfit => 'Strój';

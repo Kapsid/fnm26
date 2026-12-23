@@ -136,6 +136,7 @@ void main() {
           BroadcastBugStyle.nineties,
           BroadcastBugStyle.minimal,
           BroadcastBugStyle.seventies,
+          BroadcastBugStyle.paper,
         ]) {
           expect(find.byKey(StudioBroadcastTab.lockKey(s)), findsOneWidget);
           expect(
@@ -219,6 +220,44 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getString(kStudioBroadcastBugPrefKey), 'nineties');
       expect(prefs.getString(kStudioBroadcastFilterPrefKey), 'off');
+    });
+
+    testWidgets('Paper is offered, applies and is stored', (tester) async {
+      final c = await pumpTab(tester, packs: broadcast);
+      expect(
+        find.byKey(StudioBroadcastTab.lockKey(BroadcastBugStyle.paper)),
+        findsNothing,
+      );
+      await tapKey(
+        tester,
+        StudioBroadcastTab.styleKey(BroadcastBugStyle.paper),
+      );
+      // The preview draws it before it is applied.
+      expect(
+        find.descendant(
+          of: find.byKey(StudioBroadcastTab.previewKey),
+          matching: find.byKey(broadcastBugKey(BroadcastBugStyle.paper)),
+        ),
+        findsOneWidget,
+      );
+      await tapKey(tester, StudioBroadcastTab.applyKey);
+      expect(c.read(broadcastBugStyleProvider), BroadcastBugStyle.paper);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString(kStudioBroadcastBugPrefKey), 'paper');
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('Paper is locked without the broadcast pack', (tester) async {
+      final c = await pumpTab(tester, packs: otherPacks);
+      expect(
+        find.byKey(StudioBroadcastTab.lockKey(BroadcastBugStyle.paper)),
+        findsOneWidget,
+      );
+      await tapKey(
+        tester,
+        StudioBroadcastTab.styleKey(BroadcastBugStyle.paper),
+      );
+      expect(c.read(broadcastBugStyleProvider), BroadcastBugStyle.modern);
     });
 
     testWidgets('Seventies and Old set apply and are stored', (tester) async {

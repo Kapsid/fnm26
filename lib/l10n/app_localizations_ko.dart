@@ -20810,6 +20810,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get studioBroadcastSeventies => '70년대';
 
   @override
+  String get studioBroadcastPaper => '페이퍼';
+
+  @override
   String get studioBroadcastApplied => '사용 중';
 
   @override
@@ -21760,13 +21763,46 @@ class AppLocalizationsKo extends AppLocalizations {
   String get studioTicketSeatManager => '벤치';
 
   @override
-  String get studioTicketPerksManager => '감독 의상 · 카드 프레임 · 내 서명';
+  String get studioTicketPerksManager => '헤어스타일 · 감독 의상 · 카드 프레임 · 내 서명';
 
   @override
   String get studioManagerCard => '내 감독 카드';
 
   @override
   String get studioManagerBlurb => '감독 카드와 공유 이미지에 표시됩니다. 국적 국기는 항상 그대로 표시됩니다.';
+
+  @override
+  String get studioManagerFace => '얼굴';
+
+  @override
+  String get studioFaceSkin => '피부색';
+
+  @override
+  String get studioFaceHair => '헤어스타일';
+
+  @override
+  String get studioFaceHairColour => '머리 색';
+
+  @override
+  String get studioFaceBrows => '눈썹';
+
+  @override
+  String get studioFaceEyes => '눈';
+
+  @override
+  String get studioFaceNose => '코';
+
+  @override
+  String get studioFaceMouth => '입';
+
+  @override
+  String get studioFaceBeard => '수염';
+
+  @override
+  String get studioFaceGlasses => '안경';
+
+  @override
+  String get studioFaceLines => '주근깨와 주름';
 
   @override
   String get studioManagerOutfit => '의상';

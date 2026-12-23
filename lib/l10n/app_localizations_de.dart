@@ -21687,6 +21687,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get studioBroadcastSeventies => 'Siebziger';
 
   @override
+  String get studioBroadcastPaper => 'Papier';
+
+  @override
   String get studioBroadcastApplied => 'Aktiv';
 
   @override
@@ -22655,7 +22658,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Outfits des Trainers · Kartenrahmen · Ihre Unterschrift';
+      'Frisuren · Outfits des Trainers · Kartenrahmen · Ihre Unterschrift';
 
   @override
   String get studioManagerCard => 'Ihre Trainerkarte';
@@ -22663,6 +22666,39 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'Auf Ihrer Trainerkarte und auf geteilten Bildern. Die Flagge Ihrer Nationalität bleibt immer sichtbar.';
+
+  @override
+  String get studioManagerFace => 'Gesicht';
+
+  @override
+  String get studioFaceSkin => 'Hautton';
+
+  @override
+  String get studioFaceHair => 'Frisur';
+
+  @override
+  String get studioFaceHairColour => 'Haarfarbe';
+
+  @override
+  String get studioFaceBrows => 'Augenbrauen';
+
+  @override
+  String get studioFaceEyes => 'Augen';
+
+  @override
+  String get studioFaceNose => 'Nase';
+
+  @override
+  String get studioFaceMouth => 'Mund';
+
+  @override
+  String get studioFaceBeard => 'Bart';
+
+  @override
+  String get studioFaceGlasses => 'Brille';
+
+  @override
+  String get studioFaceLines => 'Sommersprossen und Falten';
 
   @override
   String get studioManagerOutfit => 'Outfit';

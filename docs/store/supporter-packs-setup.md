@@ -88,12 +88,15 @@ at all.
 All cosmetic. Nothing changes the simulation, the saves, the difficulty or
 any result.
 
-- **Broadcast**: the Broadcast tab: every score bug style and the retro TV
-  filter.
+- **Broadcast**: the Broadcast tab: every score bug style (Nineties,
+  Minimal, Seventies, Paper) and the retro TV filter.
 - **Cards**: the Cards tab: legend cards in both looks (metal and black),
   turning in the hand to their back of achievements, with a generated face;
   the album and sharing them (front, back or both).
-- **Manager**: the Manager tab: six outfits for the manager on his manager
+- **Manager**: the Manager tab: the manager's face (twenty hair styles,
+  thirteen hair colours, brows, eyes, noses, mouths, beards, glasses and
+  marks; all sixteen skin tones are free for everyone), six outfits for
+  the manager on his manager
   card (suit, suit and scarf, tracksuit, long coat, padded jacket,
   waistcoat), five card frames (double line, corners, captain's band,
   stitched, gold) and a signature, drawn with a finger or typed in one of

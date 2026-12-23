@@ -21966,6 +21966,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get studioBroadcastSeventies => 'Anii \'70';
 
   @override
+  String get studioBroadcastPaper => 'Hârtie';
+
+  @override
   String get studioBroadcastApplied => 'În uz';
 
   @override
@@ -22935,7 +22938,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Ținutele selecționerului · Rame de carte · Semnătura ta';
+      'Coafuri · Ținutele selecționerului · Rame de carte · Semnătura ta';
 
   @override
   String get studioManagerCard => 'Cartea ta de selecționer';
@@ -22943,6 +22946,39 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'Pe cartea ta de selecționer și pe imaginile distribuite. Steagul naționalității tale rămâne mereu.';
+
+  @override
+  String get studioManagerFace => 'Față';
+
+  @override
+  String get studioFaceSkin => 'Nuanța pielii';
+
+  @override
+  String get studioFaceHair => 'Coafură';
+
+  @override
+  String get studioFaceHairColour => 'Culoarea părului';
+
+  @override
+  String get studioFaceBrows => 'Sprâncene';
+
+  @override
+  String get studioFaceEyes => 'Ochi';
+
+  @override
+  String get studioFaceNose => 'Nas';
+
+  @override
+  String get studioFaceMouth => 'Gură';
+
+  @override
+  String get studioFaceBeard => 'Barbă';
+
+  @override
+  String get studioFaceGlasses => 'Ochelari';
+
+  @override
+  String get studioFaceLines => 'Pistrui și riduri';
 
   @override
   String get studioManagerOutfit => 'Ținută';

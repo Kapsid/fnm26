@@ -33099,6 +33099,10 @@
   "@studioBroadcastSeventies": {
     "description": "Studio, Broadcast tab: a vintage score bug style in the look of the 1970s."
   },
+  "studioBroadcastPaper": "Paper",
+  "@studioBroadcastPaper": {
+    "description": "Studio, Broadcast tab: a score bug style on a light, paper-like sheet with thin ink lines."
+  },
   "studioBroadcastApplied": "In use",
   "@studioBroadcastApplied": {
     "description": "Studio, Broadcast tab: short mark on the style currently applied."
@@ -34705,7 +34709,7 @@
   "@studioTicketSeatManager": {
     "description": "Studio ticket: the 'seat' printed on the manager pack's ticket (flavour: where the manager sits)."
   },
-  "studioTicketPerksManager": "Your manager's outfits · Card frames · Your signature",
+  "studioTicketPerksManager": "Hair styles · Your manager's outfits · Card frames · Your signature",
   "@studioTicketPerksManager": {
     "description": "Studio ticket: what the manager pack unlocks, items separated by ' · '."
   },
@@ -34716,6 +34720,50 @@
   "studioManagerBlurb": "Shown on your manager card and on shared images. Your nationality flag always stays.",
   "@studioManagerBlurb": {
     "description": "Studio, Manager tab: under the preview; where the look is shown, and that the nationality flag never goes."
+  },
+  "studioManagerFace": "Face",
+  "@studioManagerFace": {
+    "description": "Studio, Manager tab: section caption over the manager face builder."
+  },
+  "studioFaceSkin": "Skin tone",
+  "@studioFaceSkin": {
+    "description": "Studio, Manager tab, face: row caption over the skin tone swatches."
+  },
+  "studioFaceHair": "Hair style",
+  "@studioFaceHair": {
+    "description": "Studio, Manager tab, face: row caption over the hair styles."
+  },
+  "studioFaceHairColour": "Hair colour",
+  "@studioFaceHairColour": {
+    "description": "Studio, Manager tab, face: row caption over the hair colour swatches."
+  },
+  "studioFaceBrows": "Brows",
+  "@studioFaceBrows": {
+    "description": "Studio, Manager tab, face: row caption over the eyebrow shapes."
+  },
+  "studioFaceEyes": "Eyes",
+  "@studioFaceEyes": {
+    "description": "Studio, Manager tab, face: row caption over the eye shapes."
+  },
+  "studioFaceNose": "Nose",
+  "@studioFaceNose": {
+    "description": "Studio, Manager tab, face: row caption over the nose shapes."
+  },
+  "studioFaceMouth": "Mouth",
+  "@studioFaceMouth": {
+    "description": "Studio, Manager tab, face: row caption over the mouth shapes."
+  },
+  "studioFaceBeard": "Beard",
+  "@studioFaceBeard": {
+    "description": "Studio, Manager tab, face: row caption over the beards and moustaches."
+  },
+  "studioFaceGlasses": "Glasses",
+  "@studioFaceGlasses": {
+    "description": "Studio, Manager tab, face: row caption over the glasses."
+  },
+  "studioFaceLines": "Freckles and lines",
+  "@studioFaceLines": {
+    "description": "Studio, Manager tab, face: row caption over freckles, laughter lines and forehead lines."
   },
   "studioManagerOutfit": "Outfit",
   "@studioManagerOutfit": {

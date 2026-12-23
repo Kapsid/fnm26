@@ -21602,6 +21602,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get studioBroadcastSeventies => 'Седемдесетте';
 
   @override
+  String get studioBroadcastPaper => 'Хартия';
+
+  @override
   String get studioBroadcastApplied => 'Използва се';
 
   @override
@@ -22572,7 +22575,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Облекла на селекционера · Рамки на картата · Твоят подпис';
+      'Прически · Облекла на селекционера · Рамки на картата · Твоят подпис';
 
   @override
   String get studioManagerCard => 'Твоята карта на селекционер';
@@ -22580,6 +22583,39 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'На твоята карта на селекционер и в споделените изображения. Знамето на твоята националност остава винаги.';
+
+  @override
+  String get studioManagerFace => 'Лице';
+
+  @override
+  String get studioFaceSkin => 'Тен';
+
+  @override
+  String get studioFaceHair => 'Прическа';
+
+  @override
+  String get studioFaceHairColour => 'Цвят на косата';
+
+  @override
+  String get studioFaceBrows => 'Вежди';
+
+  @override
+  String get studioFaceEyes => 'Очи';
+
+  @override
+  String get studioFaceNose => 'Нос';
+
+  @override
+  String get studioFaceMouth => 'Уста';
+
+  @override
+  String get studioFaceBeard => 'Брада';
+
+  @override
+  String get studioFaceGlasses => 'Очила';
+
+  @override
+  String get studioFaceLines => 'Лунички и бръчки';
 
   @override
   String get studioManagerOutfit => 'Облекло';

@@ -21629,6 +21629,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get studioBroadcastSeventies => 'Jaren 70';
 
   @override
+  String get studioBroadcastPaper => 'Papier';
+
+  @override
   String get studioBroadcastApplied => 'In gebruik';
 
   @override
@@ -22599,7 +22602,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Outfits van de coach · Kaartranden · Je handtekening';
+      'Kapsels · Outfits van de coach · Kaartranden · Je handtekening';
 
   @override
   String get studioManagerCard => 'Je coachkaart';
@@ -22607,6 +22610,39 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'Op je coachkaart en op gedeelde afbeeldingen. De vlag van je nationaliteit blijft altijd staan.';
+
+  @override
+  String get studioManagerFace => 'Gezicht';
+
+  @override
+  String get studioFaceSkin => 'Huidskleur';
+
+  @override
+  String get studioFaceHair => 'Kapsel';
+
+  @override
+  String get studioFaceHairColour => 'Haarkleur';
+
+  @override
+  String get studioFaceBrows => 'Wenkbrauwen';
+
+  @override
+  String get studioFaceEyes => 'Ogen';
+
+  @override
+  String get studioFaceNose => 'Neus';
+
+  @override
+  String get studioFaceMouth => 'Mond';
+
+  @override
+  String get studioFaceBeard => 'Baard';
+
+  @override
+  String get studioFaceGlasses => 'Bril';
+
+  @override
+  String get studioFaceLines => 'Sproeten en rimpels';
 
   @override
   String get studioManagerOutfit => 'Outfit';
