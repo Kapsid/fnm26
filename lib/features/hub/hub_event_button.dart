@@ -17,6 +17,7 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/features/awards/award_providers.dart';
 import 'package:fnm/features/awards/awards_ceremony_screen.dart';
+import 'package:fnm/features/awards/manager_of_year_widgets.dart';
 import 'package:fnm/features/federation/youth_setup_marks.dart';
 import 'package:fnm/features/federation/sponsor_providers.dart'
     show sponsorRoundProvider;
@@ -437,8 +438,12 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
           Uri.parse(route ?? '').queryParameters['year'] ?? '',
         );
         if (route == null || year == null) return;
-        unawaited(
-          showAdaptiveSheet<void>(
+        unawaited(() async {
+          // The manager's own Player of the Year ballot first, asked once
+          // (1.2.3): he is one of the world's coaches who vote.
+          await askCoachBallot(context, ref, careerId, year);
+          if (!context.mounted) return;
+          await showAdaptiveSheet<void>(
             context: context,
             backgroundColor: AppColors.surfaceContainer,
             builder: (sheetContext) => AwardsCeremonyChoiceSheet(
@@ -459,8 +464,8 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
                 });
               },
             ),
-          ),
-        );
+          );
+        }());
       case HubEventKind.managerSkills:
         // Marked seen as it is TAKEN, not when the points are spent: a manager
         // who looks at his skills and decides to bank them has answered the

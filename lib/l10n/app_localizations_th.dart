@@ -23592,4 +23592,70 @@ class AppLocalizationsTh extends AppLocalizations {
   String shirtNumberSemantics(int number) {
     return 'หมายเลขเสื้อ $number';
   }
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'โค้ชแห่งปี $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) ได้รับเลือกเป็นโค้ชแห่งปี $year ไม่มีโค้ชทีมชาติคนใดมีปีที่ดีกว่านี้';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'คุณได้รับเลือกเป็นโค้ชแห่งปี $year ไม่มีโค้ชทีมชาติคนใดมีปีที่ดีกว่านี้';
+  }
+
+  @override
+  String get galaCatManager => 'โค้ชแห่งปี';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count แชมป์',
+      one: '1 แชมป์',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return 'ขึ้น $places อันดับในแรงกิ้ง';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points คะแนน';
+  }
+
+  @override
+  String get coachYourVote => 'คะแนนเสียงของคุณ';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'คะแนนเสียงของคุณ: $points คะแนน';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'บัตรลงคะแนนนักเตะแห่งปี $year ของคุณ';
+  }
+
+  @override
+  String get ballotSub =>
+      'ในฐานะหนึ่งในโค้ชทีมชาติทั่วโลก คุณมีสิทธิ์โหวต เลือกสามอันดับแรก: 5, 3 และ 1 คะแนน';
+
+  @override
+  String get ballotCast => 'ลงคะแนน';
+
+  @override
+  String get ballotSkip => 'ไม่ลงคะแนน';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'ได้รับเลือกเป็นโค้ชแห่งปีในงานกาล่าปลายปี';
 }

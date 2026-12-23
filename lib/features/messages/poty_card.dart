@@ -290,6 +290,30 @@ GalaResults decodeGala(String body) {
   );
 }
 
+/// [p] at place [rank].
+PotyPlace potyPlaceRanked(PotyPlace p, int rank) => (
+  rank: rank,
+  playerId: p.playerId,
+  nationId: p.nationId,
+  own: p.own,
+  name: p.name,
+  nationCode: p.nationCode,
+  nationName: p.nationName,
+  age: p.age,
+  overall: p.overall,
+  position: p.position,
+  apps: p.apps,
+  goals: p.goals,
+  assists: p.assists,
+  cleanSheets: p.cleanSheets,
+  meanRating: p.meanRating,
+  motms: p.motms,
+  score: p.score,
+  youthApps: p.youthApps,
+  youthGoals: p.youthGoals,
+  youthRating: p.youthRating,
+);
+
 /// Decodes a body written by [encodePotyVote], or null if it is not one.
 PotyVote? decodePotyVote(String body) {
   final lines = body.split('\n');

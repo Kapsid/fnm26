@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/util/message_text.dart';
@@ -17,7 +18,9 @@ import 'package:fnm/domain/services/achievements/achievements.dart'
     show worldCupHonourName;
 import 'package:fnm/domain/services/awards/award_year.dart';
 import 'package:fnm/domain/services/awards/awards_night.dart';
+import 'package:fnm/domain/services/awards/coach_vote.dart';
 import 'package:fnm/domain/services/awards/gala_news.dart';
+import 'package:fnm/domain/services/awards/manager_of_year.dart';
 import 'package:fnm/domain/services/awards/player_of_year.dart';
 import 'package:fnm/domain/services/awards/young_player_of_year.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
@@ -205,6 +208,86 @@ potyVoteProvider = FutureProvider.autoDispose
       return null;
     });
 
+/// Marks a year whose Player of the Year ballot the manager has answered
+/// (cast or passed on): he is asked once, before its gala (see
+/// [AwardService.castBallot]).
+String potyBallotKind(int year) => 'potyBallot:$year';
+
+/// Whether the manager is still to be asked for [year]'s ballot.
+Future<bool> ballotDue(
+  CompetitionRepository comp,
+  int careerId,
+  int year,
+) async => !await comp.hasWatchedDraw(careerId, 0, potyBallotKind(year));
+
+/// A year's coaches' ballot (the manager's picks and every man's points),
+/// or null when he cast none (passed on it, or a year before 1.2.3).
+final AutoDisposeFutureProviderFamily<CoachBallot?, ({int careerId, int year})>
+coachBallotProvider = FutureProvider.autoDispose
+    .family<CoachBallot?, ({int careerId, int year})>((ref, arg) async {
+      final messages = await ref
+          .watch(competitionRepositoryProvider)
+          .messages(arg.careerId, includeHeld: true);
+      for (final m in messages) {
+        if (m.category != 'award' || m.year != arg.year) continue;
+        if (decodePotyVote(m.body) != null) return CoachVote.decode(m.body);
+      }
+      return null;
+    });
+
+/// A year's Manager of the Year places, best first; empty for a year filed
+/// before the award (1.2.3) or without world managers.
+final AutoDisposeFutureProviderFamily<
+  List<MoyPlace>,
+  ({int careerId, int year})
+>
+managerOfYearProvider = FutureProvider.autoDispose
+    .family<List<MoyPlace>, ({int careerId, int year})>((ref, arg) async {
+      final messages = await ref
+          .watch(competitionRepositoryProvider)
+          .messages(arg.careerId, includeHeld: true);
+      for (final m in messages) {
+        if (m.category != 'award' || m.year != arg.year) continue;
+        if (decodePotyVote(m.body) != null) return MoyCodec.decode(m.body);
+      }
+      return const [];
+    });
+
+/// Every Manager of the Year of the career by year (the winner), newest
+/// first: a year whose gala is still to be watched is left out, as its news
+/// is.
+final AutoDisposeFutureProviderFamily<List<({int year, MoyPlace winner})>, int>
+managerOfYearHistoryProvider = FutureProvider.autoDispose
+    .family<List<({int year, MoyPlace winner})>, int>((ref, careerId) async {
+      final comp = ref.watch(competitionRepositoryProvider);
+      final career = await ref.watch(careerRepositoryProvider).byId(careerId);
+      if (career == null) return const [];
+      final waiting = await pendingCeremonyYears(comp, career);
+      return managerOfYearWinners(
+        await comp.messages(careerId, includeHeld: true),
+        waiting: waiting,
+      );
+    });
+
+/// The Manager of the Year winners in [messages], newest first, leaving out
+/// the [waiting] years.
+List<({int year, MoyPlace winner})> managerOfYearWinners(
+  Iterable<MessageItem> messages, {
+  Set<int> waiting = const {},
+}) {
+  final out = <int, MoyPlace>{};
+  for (final m in messages) {
+    if (m.category != 'award' || waiting.contains(m.year)) continue;
+    if (out.containsKey(m.year) || decodePotyVote(m.body) == null) continue;
+    final places = MoyCodec.decode(m.body);
+    if (places.isNotEmpty) out[m.year] = places.first;
+  }
+  return [
+    for (final y in out.keys.toList()..sort((a, b) => b.compareTo(a)))
+      (year: y, winner: out[y]!),
+  ];
+}
+
 /// A year's year-end gala categories (each continent's best, the Team of
 /// the Year), from its inbox message: [noGala] for a year filed before
 /// 1.2.1.
@@ -352,7 +435,16 @@ class AwardService {
   ///
   /// [latest] is the newest year due now: only that year's winner lifts the
   /// manager's dressing room. An older year caught up late is history.
-  Future<bool> _settle(Career career, int year, {required int latest}) async {
+  ///
+  /// [recount] is a year voted again after the manager's own ballot moved
+  /// its winner (see [castBallot]): the vote's order is that ballot's table
+  /// ([CoachVote.tally]), and the body carries it.
+  Future<bool> _settle(
+    Career career,
+    int year, {
+    required int latest,
+    ({List<int> picks, List<CoachTally> table})? recount,
+  }) async {
     final careerId = career.id;
     final comp = _ref.read(competitionRepositoryProvider);
     final l = _ref.read(appLocalizationsProvider);
@@ -509,6 +601,11 @@ class AwardService {
       young = youngVote(elite);
     }
     if (best.isEmpty) return false;
+    // A recount: the coaches' table is the order, the manager's ballot in
+    // it (see [castBallot]); the young award then leaves out its winner.
+    if (recount != null) {
+      best = _byTable(best, recount.table);
+    }
     // The young award: the senior field above, plus the boys of the youth
     // championships decided this year, each with his youth year, voted on
     // talent too, and never the Player of the Year himself.
@@ -549,16 +646,19 @@ class AwardService {
           );
     // The winner has played enough, and is not below every continent's best
     // on his marks unless his nation's title is why he won (1.2.1).
-    best = AwardsNight.checkedBallot(
-      best,
-      continentRatings: [
-        for (final list in galaOf(null).continents.values)
-          list.first.line.meanRating,
-      ],
-      hasSuccess: (e) =>
-          e.team > 0 &&
-          PlayerOfYear.success(e.line, awardYear.trophies) != PotySuccess.none,
-    );
+    best = recount != null
+        ? best
+        : AwardsNight.checkedBallot(
+            best,
+            continentRatings: [
+              for (final list in galaOf(null).continents.values)
+                list.first.line.meanRating,
+            ],
+            hasSuccess: (e) =>
+                e.team > 0 &&
+                PlayerOfYear.success(e.line, awardYear.trophies) !=
+                    PotySuccess.none,
+          );
     best = _winnerFirst(best, handedTo(AwardKind.playerOfYear));
     young = _winnerFirst(young, handedTo(AwardKind.youngPlayerOfYear));
     final (:continents, :team, :keeper) = galaOf(best.first);
@@ -628,6 +728,7 @@ class AwardService {
           (slot: XiSlot.gk.name, place: await placeOf(keeper[i], i + 1)),
       ],
     );
+    final managers = await _managerOfYear(career, year, raw.fixtures, nations);
     // The ceremony is due BEFORE its messages exist: the inbox, its unread
     // count and the hub's news popup hold back a gala message of a year
     // whose ceremony waits (see [GalaNews]), and with the message filed
@@ -641,9 +742,35 @@ class AwardService {
       dedupKey: '${GalaNews.votePrefix}:$year',
       category: 'award',
       title: MsgText(MsgKey.newsPotyTitle, [year]),
-      rawBody: encodePotyVote(vote, gala: galaResults),
+      rawBody: [
+        encodePotyVote(vote, gala: galaResults),
+        // The Manager of the Year's places, and the coaches' table of a
+        // recount: lines of their own, which an older reader skips.
+        for (final m in managers) MoyCodec.encode(m),
+        if (recount != null) ...CoachVote.encode(recount.picks, recount.table),
+      ].join('\n'),
       year: year,
     );
+    if (managers.isNotEmpty) {
+      final w = managers.first;
+      await comp.addTextMessage(
+        l: l,
+        careerId: careerId,
+        dedupKey: '${GalaNews.managerPrefix}:$year',
+        // Not 'award': that category is the vote's own message (one a
+        // year), which the gala and the history read.
+        category: 'milestone',
+        title: MsgText(MsgKey.newsMoyTitle, [year]),
+        body: w.own
+            ? MsgText(MsgKey.newsMoyOwnBody, [year])
+            : MsgText(MsgKey.newsMoyBody, [
+                w.name,
+                nations[w.nationId]?.name ?? '',
+                year,
+              ]),
+        year: year,
+      );
+    }
     // The manager's own men honoured at the gala, named in the inbox: a
     // continent's best or a place in the eleven (the Player of the Year
     // and the young award are the vote's own message above).
@@ -965,6 +1092,178 @@ class AwardService {
 
   /// How many of the senior young vote stand in the young award's field.
   static const int _youngSeniorField = 12;
+
+  /// [ballot] in the coaches' [table]'s order (a recount, see
+  /// [castBallot]); a man the table does not name keeps his place behind.
+  static List<PotyEntry> _byTable(
+    List<PotyEntry> ballot,
+    List<CoachTally> table,
+  ) {
+    final at = {for (final (i, t) in table.indexed) t.playerId: i};
+    final indexed = [...ballot.indexed]
+      ..sort((a, b) {
+        final x = at[a.$2.playerId] ?? table.length + a.$1;
+        final y = at[b.$2.playerId] ?? table.length + b.$1;
+        return x.compareTo(y);
+      });
+    return [for (final (_, e) in indexed) e];
+  }
+
+  /// The year's Manager of the Year places, best first (at most
+  /// [ManagerOfYear.field]): every national-team manager, the player's own
+  /// included, judged on [year]'s results (see [ManagerOfYear.rank]).
+  ///
+  /// Read only: a career whose world managers are not seeded yet has no
+  /// award (seeding here would move who the world's managers are).
+  Future<List<MoyPlace>> _managerOfYear(
+    Career career,
+    int year,
+    List<AwardFixture> fixtures,
+    Map<int, Nation> nations,
+  ) async {
+    final repo = _ref.read(worldManagerRepositoryProvider);
+    if (!await repo.hasManagers(career.id)) return const [];
+    final world = await repo.load(career.id);
+    final stints = await _ref.read(careerRepositoryProvider).stints(career.id);
+    final names = {for (final m in world.managers) m.managerId: m.name};
+    int? managerOf(int nationId, DateTime d) {
+      final own = stints[CareerService.cycleAt(d)] ?? career.nationId;
+      if (nationId == own) return ManagerOfYear.userKey;
+      final id = world.inChargeOn(nationId, d)?.managerId;
+      return id != null && names.containsKey(id) ? id : null;
+    }
+
+    final base = await _ref
+        .read(seedRankingRepositoryProvider)
+        .forCycle(career.id, CareerService.cycleAt(DateTime(year, 12, 31)));
+    final ranked = ManagerOfYear.rank(
+      year: year,
+      fixtures: fixtures,
+      managerOf: managerOf,
+      baseRank: base,
+      nowRank: {for (final n in nations.values) n.id: n.ranking},
+    );
+    return [
+      for (final (i, e) in ranked.take(ManagerOfYear.field).indexed)
+        (
+          rank: i + 1,
+          key: e.key,
+          nationId: e.nationId,
+          own: e.key == ManagerOfYear.userKey,
+          name: e.key == ManagerOfYear.userKey
+              ? career.managerName
+              : names[e.key] ?? '',
+          score: e.score,
+          won: e.won,
+          drawn: e.drawn,
+          lost: e.lost,
+          titles: e.titles,
+          bestTitle: e.bestTitle,
+          rise: e.rise,
+        ),
+    ];
+  }
+
+  /// The manager casts his own Player of the Year ballot for [year] ([picks],
+  /// his first place first), as one of the world's national-team coaches
+  /// (see [CoachVote]); asked once, before the gala (see [potyBallotKind]).
+  ///
+  /// The coaches' table is filed with the vote. A ballot that leaves the
+  /// winner standing reorders the places behind him; one that moves the
+  /// winner (a near tie) has the year voted again around the new order
+  /// (its trophies, the gala's categories and the news), before the
+  /// ceremony shows any of it.
+  ///
+  /// [coaches] is how many other coaches vote, every other nation's by
+  /// default (a test narrows it to make one ballot decide).
+  Future<void> castBallot(
+    int careerId,
+    int year,
+    List<int> picks, {
+    @visibleForTesting int? coaches,
+  }) async {
+    final comp = _ref.read(competitionRepositoryProvider);
+    await comp.markDrawWatched(careerId, 0, potyBallotKind(year));
+    final career = await _ref.read(careerRepositoryProvider).byId(careerId);
+    if (career == null) return;
+    String? body;
+    for (final m in await comp.messages(careerId, includeHeld: true)) {
+      if (m.category != 'award' || m.year != year) continue;
+      if (decodePotyVote(m.body) != null) {
+        body = m.body;
+        break;
+      }
+    }
+    if (body == null || CoachVote.decode(body) != null) return;
+    final vote = decodePotyVote(body)!;
+    if (vote.best.isEmpty) return;
+    final ballot = [
+      for (final p in vote.best)
+        (playerId: p.playerId, nationId: p.nationId, score: p.score),
+    ];
+    final valid = CoachVote.validPicks(ballot, picks);
+    if (valid.isEmpty) return;
+    final voters =
+        coaches ??
+        (await _ref.read(nationRepositoryProvider).forCareer(careerId)).length -
+            1;
+    final table = CoachVote.tally(
+      ballot,
+      valid,
+      coaches: voters,
+    );
+    final key = '${GalaNews.votePrefix}:$year';
+    if (table.first.playerId == vote.best.first.playerId) {
+      final byId = {for (final p in vote.best) p.playerId: p};
+      final best = [
+        for (final (i, t) in table.indexed)
+          potyPlaceRanked(byId[t.playerId]!, i + 1),
+      ];
+      await comp.replaceMessageBody(
+        careerId,
+        key,
+        [
+          encodePotyVote((
+            best: best,
+            young: vote.young,
+          ), gala: decodeGala(body)),
+          for (final m in MoyCodec.decode(body)) MoyCodec.encode(m),
+          ...CoachVote.encode(valid, table),
+        ].join('\n'),
+      );
+    } else {
+      // The winner moved: the year is voted again around the new order.
+      await comp.clearYearHonours(careerId, year, GalaNews.kinds);
+      await comp.deleteMessage(careerId, key);
+      await comp.deleteMessage(careerId, '${GalaNews.ownPrefix}:$year');
+      await _ref
+          .read(careerRepositoryProvider)
+          .deletePressAnswer(careerId, '$potyPressPrefix$year');
+      try {
+        await _settle(
+          career,
+          year,
+          latest: potyYearOn(career.inGameDate),
+          recount: (picks: valid, table: table),
+        );
+      } on Object catch (e, st) {
+        // The next step votes the year again, without the ballot.
+        AppLog.error('awards:recount $year', e, st);
+      }
+    }
+    _ref
+      ..invalidate(playerAwardsProvider)
+      ..invalidate(potyVoteProvider)
+      ..invalidate(galaResultsProvider)
+      ..invalidate(coachBallotProvider)
+      ..invalidate(managerOfYearProvider);
+  }
+
+  /// The manager passes on his ballot for [year]: not asked again, and no
+  /// ballot of his is counted.
+  Future<void> skipBallot(int careerId, int year) => _ref
+      .read(competitionRepositoryProvider)
+      .markDrawWatched(careerId, 0, potyBallotKind(year));
 
   /// [ballot] with [winner] moved to the top when he is on it.
   static List<PotyEntry> _winnerFirst(List<PotyEntry> ballot, int? winner) {

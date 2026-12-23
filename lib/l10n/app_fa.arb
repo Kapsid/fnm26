@@ -6054,5 +6054,19 @@
   "absenceUndrawnMatch": "بازی‌ای که هنوز قرعه‌کشی نشده",
   "shirtNumberTitle": "شماره پیراهن",
   "shirtNumberSwapHint": "یک شماره آزاد انتخاب کنید، یا شماره‌ای گرفته‌شده را تا با صاحبش جابه‌جا شود.",
-  "shirtNumberSemantics": "شماره پیراهن {number}"
+  "shirtNumberSemantics": "شماره پیراهن {number}",
+  "newsMoyTitle": "مربی سال {year}",
+  "newsMoyBody": "{name} ({nation}) مربی سال {year} شد؛ هیچ سرمربی تیم ملی سال بهتری نداشت.",
+  "newsMoyOwnBody": "شما مربی سال {year} شدید. هیچ سرمربی تیم ملی سال بهتری نداشت.",
+  "galaCatManager": "مربی سال",
+  "moyTitles": "{count, plural, =1{۱ عنوان} other{{count} عنوان}}",
+  "moyRise": "{places} پله صعود در رده‌بندی",
+  "coachPoints": "{points} امتیاز",
+  "coachYourVote": "رأی شما",
+  "coachYourPoints": "رأی شما: {points} امتیاز",
+  "ballotTitle": "برگه رأی شما برای بازیکن سال {year}",
+  "ballotSub": "به عنوان یکی از سرمربیان تیم‌های ملی جهان، حق رأی دارید. سه نفر برتر خود را انتخاب کنید: ۵، ۳ و ۱ امتیاز.",
+  "ballotCast": "ثبت رأی",
+  "ballotSkip": "رأی نمی‌دهم",
+  "achManagerOfYearDesc": "در جشن پایان سال مربی سال شوید."
 }

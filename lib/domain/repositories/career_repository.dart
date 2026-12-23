@@ -231,6 +231,10 @@ abstract interface class CareerRepository {
     required DateTime answeredAt,
   });
 
+  /// Takes back every press answer keyed [questionKey] (an effect whose
+  /// cause was recounted, the gala's winner after the manager's ballot).
+  Future<void> deletePressAnswer(int careerId, String questionKey);
+
   /// Everything said this career, newest first. [cycle] limits it to one
   /// cycle's answers — press effects expire with the cycle they were given in.
   Future<List<PressAnswerRow>> pressAnswers(int careerId, {int? cycle});

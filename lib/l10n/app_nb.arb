@@ -6054,5 +6054,19 @@
   "absenceUndrawnMatch": "en kamp som ennå ikke er trukket",
   "shirtNumberTitle": "Draktnummer",
   "shirtNumberSwapHint": "Velg et ledig nummer, eller et som er tatt for å bytte med spilleren som har det.",
-  "shirtNumberSemantics": "Draktnummer {number}"
+  "shirtNumberSemantics": "Draktnummer {number}",
+  "newsMoyTitle": "Årets landslagstrener {year}",
+  "newsMoyBody": "{name} ({nation}) er kåret til årets landslagstrener {year}: ingen landslagstrener hadde et bedre år.",
+  "newsMoyOwnBody": "Du er kåret til årets landslagstrener {year}. Ingen landslagstrener hadde et bedre år.",
+  "galaCatManager": "Årets landslagstrener",
+  "moyTitles": "{count, plural, =1{1 tittel} other{{count} titler}}",
+  "moyRise": "{places} plasser opp på rankingen",
+  "coachPoints": "{points} p.",
+  "coachYourVote": "Din stemme",
+  "coachYourPoints": "Din stemme: {points} p.",
+  "ballotTitle": "Din stemmeseddel for årets spiller {year}",
+  "ballotSub": "Som en av verdens landslagstrenere har du en stemme. Velg din topp tre: 5, 3 og 1 poeng.",
+  "ballotCast": "Avgi stemme",
+  "ballotSkip": "Ikke stem",
+  "achManagerOfYearDesc": "Bli kåret til årets landslagstrener på gallaen ved årets slutt."
 }

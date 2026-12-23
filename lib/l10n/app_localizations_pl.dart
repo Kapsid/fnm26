@@ -24182,4 +24182,72 @@ class AppLocalizationsPl extends AppLocalizations {
   String shirtNumberSemantics(int number) {
     return 'Numer na koszulce $number';
   }
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Trener roku $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) został trenerem roku $year za najlepszy rok spośród wszystkich selekcjonerów.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Zostałeś trenerem roku $year. Żaden selekcjoner nie miał lepszego roku.';
+  }
+
+  @override
+  String get galaCatManager => 'Trener roku';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tytułu',
+      many: '$count tytułów',
+      few: '$count tytuły',
+      one: '1 tytuł',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return '$places miejsc wyżej w rankingu';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points pkt';
+  }
+
+  @override
+  String get coachYourVote => 'Twój głos';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Twój głos: $points pkt';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Twoja karta do głosowania na piłkarza roku $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Jako jeden z selekcjonerów świata masz głos. Wybierz swoją trójkę: 5, 3 i 1 punkt.';
+
+  @override
+  String get ballotCast => 'Oddaj głos';
+
+  @override
+  String get ballotSkip => 'Nie głosuj';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Zostań trenerem roku na gali na koniec roku.';
 }

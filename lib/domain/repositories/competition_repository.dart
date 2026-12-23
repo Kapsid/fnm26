@@ -1211,6 +1211,15 @@ abstract interface class CompetitionRepository {
   /// Every individual trophy handed out for [year], all players.
   Future<List<PlayerAward>> playerHonoursForYear(int careerId, int year);
 
+  /// Takes back [year]'s yearly trophies of [kinds] (competition-less rows):
+  /// a year-end gala recounted after the manager's own ballot moved its
+  /// winner is handed out afresh.
+  Future<void> clearYearHonours(
+    int careerId,
+    int year,
+    Set<AwardKind> kinds,
+  );
+
   /// Every player's year across the WHOLE WORLD, for the yearly awards. Reads
   /// the per-match ratings the world simulation writes for every game played
   /// anywhere, not only the manager's own.
@@ -1239,6 +1248,13 @@ abstract interface class CompetitionRepository {
     required int year,
     String? spec,
   });
+
+  /// Rewrites the stored body of the message [dedupKey] (an encoded report
+  /// whose results changed, the gala's after the manager's ballot).
+  Future<void> replaceMessageBody(int careerId, String dedupKey, String body);
+
+  /// Removes the message [dedupKey] (no-op when there is none).
+  Future<void> deleteMessage(int careerId, String dedupKey);
 
   /// The inbox, newest first. News held behind a ceremony still to be
   /// watched (a draw's, the year-end gala's) is left out, unless

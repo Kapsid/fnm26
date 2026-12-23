@@ -6054,5 +6054,19 @@
   "absenceUndrawnMatch": "một trận đấu chưa được bốc thăm",
   "shirtNumberTitle": "Số áo",
   "shirtNumberSwapHint": "Chọn một số còn trống, hoặc một số đã có người để đổi với cầu thủ đó.",
-  "shirtNumberSemantics": "Số áo {number}"
+  "shirtNumberSemantics": "Số áo {number}",
+  "newsMoyTitle": "HLV xuất sắc nhất năm {year}",
+  "newsMoyBody": "{name} ({nation}) được bầu là HLV xuất sắc nhất năm {year}: không HLV đội tuyển nào có một năm tốt hơn.",
+  "newsMoyOwnBody": "Bạn được bầu là HLV xuất sắc nhất năm {year}. Không HLV đội tuyển nào có một năm tốt hơn.",
+  "galaCatManager": "HLV xuất sắc nhất năm",
+  "moyTitles": "{count, plural, =1{1 danh hiệu} other{{count} danh hiệu}}",
+  "moyRise": "Tăng {places} bậc trên bảng xếp hạng",
+  "coachPoints": "{points} điểm",
+  "coachYourVote": "Phiếu của bạn",
+  "coachYourPoints": "Phiếu của bạn: {points} điểm",
+  "ballotTitle": "Phiếu bầu Cầu thủ xuất sắc nhất năm {year} của bạn",
+  "ballotSub": "Là một trong các HLV đội tuyển quốc gia trên thế giới, bạn có quyền bầu chọn. Hãy chọn top 3: 5, 3 và 1 điểm.",
+  "ballotCast": "Bỏ phiếu",
+  "ballotSkip": "Không bầu",
+  "achManagerOfYearDesc": "Được bầu là HLV xuất sắc nhất năm tại lễ trao giải cuối năm."
 }

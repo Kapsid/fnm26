@@ -6054,5 +6054,19 @@
   "absenceUndrawnMatch": "مباراة لم تُسحب قرعتها بعد",
   "shirtNumberTitle": "رقم القميص",
   "shirtNumberSwapHint": "اختر رقمًا شاغرًا، أو رقمًا محجوزًا لتبادله مع صاحبه.",
-  "shirtNumberSemantics": "رقم القميص {number}"
+  "shirtNumberSemantics": "رقم القميص {number}",
+  "newsMoyTitle": "مدرب العام {year}",
+  "newsMoyBody": "اختير {name} ({nation}) مدرب العام {year}، فلم يحظَ أي مدرب منتخب بعام أفضل.",
+  "newsMoyOwnBody": "تم اختيارك مدرب العام {year}. لم يحظَ أي مدرب منتخب بعام أفضل.",
+  "galaCatManager": "مدرب العام",
+  "moyTitles": "{count, plural, =1{لقب واحد} other{{count} ألقاب}}",
+  "moyRise": "صعود {places} مراكز في التصنيف",
+  "coachPoints": "{points} نقطة",
+  "coachYourVote": "صوتك",
+  "coachYourPoints": "صوتك: {points} نقطة",
+  "ballotTitle": "بطاقة تصويتك لأفضل لاعب في العام {year}",
+  "ballotSub": "بصفتك أحد مدربي المنتخبات في العالم، لديك صوت. اختر أفضل ثلاثة: 5 و3 ونقطة واحدة.",
+  "ballotCast": "صوّت",
+  "ballotSkip": "لا تصوّت",
+  "achManagerOfYearDesc": "كن مدرب العام في حفل نهاية العام."
 }

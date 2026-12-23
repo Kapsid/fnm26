@@ -6054,5 +6054,19 @@
   "absenceUndrawnMatch": "kurası henüz çekilmemiş bir maç",
   "shirtNumberTitle": "Forma numarası",
   "shirtNumberSwapHint": "Boş bir numara seçin ya da sahibiyle değiştirmek için dolu bir numara seçin.",
-  "shirtNumberSemantics": "Forma numarası {number}"
+  "shirtNumberSemantics": "Forma numarası {number}",
+  "newsMoyTitle": "Yılın Teknik Direktörü {year}",
+  "newsMoyBody": "{name} ({nation}) {year} Yılın Teknik Direktörü seçildi: hiçbir milli takım hocası daha iyi bir yıl geçirmedi.",
+  "newsMoyOwnBody": "{year} Yılın Teknik Direktörü seçildin. Hiçbir milli takım hocası daha iyi bir yıl geçirmedi.",
+  "galaCatManager": "Yılın Teknik Direktörü",
+  "moyTitles": "{count, plural, =1{1 kupa} other{{count} kupa}}",
+  "moyRise": "Sıralamada {places} basamak yükseliş",
+  "coachPoints": "{points} puan",
+  "coachYourVote": "Verdiğin oy",
+  "coachYourPoints": "Verdiğin oy: {points} puan",
+  "ballotTitle": "{year} Yılın Oyuncusu oy pusulan",
+  "ballotSub": "Dünyanın milli takım hocalarından biri olarak oy hakkın var. İlk üçünü seç: 5, 3 ve 1 puan.",
+  "ballotCast": "Oy ver",
+  "ballotSkip": "Oy verme",
+  "achManagerOfYearDesc": "Yıl sonu galasında Yılın Teknik Direktörü seçil."
 }

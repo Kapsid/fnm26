@@ -23959,4 +23959,70 @@ class AppLocalizationsNb extends AppLocalizations {
   String shirtNumberSemantics(int number) {
     return 'Draktnummer $number';
   }
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Årets landslagstrener $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) er kåret til årets landslagstrener $year: ingen landslagstrener hadde et bedre år.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Du er kåret til årets landslagstrener $year. Ingen landslagstrener hadde et bedre år.';
+  }
+
+  @override
+  String get galaCatManager => 'Årets landslagstrener';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titler',
+      one: '1 tittel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return '$places plasser opp på rankingen';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points p.';
+  }
+
+  @override
+  String get coachYourVote => 'Din stemme';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Din stemme: $points p.';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Din stemmeseddel for årets spiller $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Som en av verdens landslagstrenere har du en stemme. Velg din topp tre: 5, 3 og 1 poeng.';
+
+  @override
+  String get ballotCast => 'Avgi stemme';
+
+  @override
+  String get ballotSkip => 'Ikke stem';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Bli kåret til årets landslagstrener på gallaen ved årets slutt.';
 }

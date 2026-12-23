@@ -6054,5 +6054,19 @@
   "absenceUndrawnMatch": "мач, който още не е изтеглен",
   "shirtNumberTitle": "Номер на фланелката",
   "shirtNumberSwapHint": "Изберете свободен номер или зает, за да го размените с притежателя му.",
-  "shirtNumberSemantics": "Номер на фланелката {number}"
+  "shirtNumberSemantics": "Номер на фланелката {number}",
+  "newsMoyTitle": "Треньор на годината {year}",
+  "newsMoyBody": "{name} ({nation}) е избран за треньор на годината {year}: никой национален селекционер не е имал по-добра година.",
+  "newsMoyOwnBody": "Избран сте за треньор на годината {year}. Никой национален селекционер не е имал по-добра година.",
+  "galaCatManager": "Треньор на годината",
+  "moyTitles": "{count, plural, =1{1 титла} other{{count} титли}}",
+  "moyRise": "С {places} места нагоре в ранглистата",
+  "coachPoints": "{points} т.",
+  "coachYourVote": "Твоят глас",
+  "coachYourPoints": "Твоят глас: {points} т.",
+  "ballotTitle": "Твоята бюлетина за играч на годината {year}",
+  "ballotSub": "Като един от националните селекционери в света имаш глас. Избери своята тройка: 5, 3 и 1 точка.",
+  "ballotCast": "Гласувай",
+  "ballotSkip": "Не гласувай",
+  "achManagerOfYearDesc": "Бъди избран за треньор на годината на галата в края на годината."
 }

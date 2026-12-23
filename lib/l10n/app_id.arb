@@ -6054,5 +6054,19 @@
   "absenceUndrawnMatch": "laga yang belum diundi",
   "shirtNumberTitle": "Nomor punggung",
   "shirtNumberSwapHint": "Pilih nomor yang kosong, atau nomor terpakai untuk ditukar dengan pemiliknya.",
-  "shirtNumberSemantics": "Nomor punggung {number}"
+  "shirtNumberSemantics": "Nomor punggung {number}",
+  "newsMoyTitle": "Pelatih Terbaik {year}",
+  "newsMoyBody": "{name} ({nation}) terpilih sebagai Pelatih Terbaik {year}: tak ada pelatih tim nasional yang punya tahun lebih baik.",
+  "newsMoyOwnBody": "Kamu terpilih sebagai Pelatih Terbaik {year}. Tak ada pelatih tim nasional yang punya tahun lebih baik.",
+  "galaCatManager": "Pelatih Terbaik",
+  "moyTitles": "{count, plural, =1{1 gelar} other{{count} gelar}}",
+  "moyRise": "Naik {places} peringkat",
+  "coachPoints": "{points} poin",
+  "coachYourVote": "Suaramu",
+  "coachYourPoints": "Suaramu: {points} poin",
+  "ballotTitle": "Surat suaramu untuk Pemain Terbaik {year}",
+  "ballotSub": "Sebagai salah satu pelatih tim nasional dunia, kamu punya hak suara. Pilih tiga teratasmu: 5, 3, dan 1 poin.",
+  "ballotCast": "Berikan suara",
+  "ballotSkip": "Tidak memilih",
+  "achManagerOfYearDesc": "Terpilih sebagai Pelatih Terbaik di gala akhir tahun."
 }

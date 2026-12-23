@@ -24052,4 +24052,70 @@ class AppLocalizationsFi extends AppLocalizations {
   String shirtNumberSemantics(int number) {
     return 'Pelinumero $number';
   }
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Vuoden päävalmentaja $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) on vuoden päävalmentaja $year: yhdelläkään maajoukkuevalmentajalla ei ollut parempaa vuotta.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Sinut on valittu vuoden päävalmentajaksi $year. Yhdelläkään maajoukkuevalmentajalla ei ollut parempaa vuotta.';
+  }
+
+  @override
+  String get galaCatManager => 'Vuoden päävalmentaja';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mestaruutta',
+      one: '1 mestaruus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return '$places sijaa ylös rankingissa';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points p';
+  }
+
+  @override
+  String get coachYourVote => 'Sinun äänesi';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Sinun äänesi: $points p';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Äänestyslippusi vuoden pelaajasta $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Yhtenä maailman maajoukkuevalmentajista sinulla on ääni. Valitse kolme parastasi: 5, 3 ja 1 piste.';
+
+  @override
+  String get ballotCast => 'Äänestä';
+
+  @override
+  String get ballotSkip => 'Älä äänestä';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Tule valituksi vuoden päävalmentajaksi vuoden lopun gaalassa.';
 }

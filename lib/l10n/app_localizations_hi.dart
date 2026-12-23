@@ -23870,4 +23870,70 @@ class AppLocalizationsHi extends AppLocalizations {
   String shirtNumberSemantics(int number) {
     return 'जर्सी नंबर $number';
   }
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'वर्ष के सर्वश्रेष्ठ कोच $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) को वर्ष $year का सर्वश्रेष्ठ कोच चुना गया: किसी भी राष्ट्रीय टीम कोच का साल इससे बेहतर नहीं रहा।';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'आपको वर्ष $year का सर्वश्रेष्ठ कोच चुना गया है। किसी भी राष्ट्रीय टीम कोच का साल इससे बेहतर नहीं रहा।';
+  }
+
+  @override
+  String get galaCatManager => 'वर्ष के सर्वश्रेष्ठ कोच';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count खिताब',
+      one: '1 खिताब',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return 'रैंकिंग में $places स्थान ऊपर';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points अंक';
+  }
+
+  @override
+  String get coachYourVote => 'आपका वोट';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'आपका वोट: $points अंक';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'वर्ष के सर्वश्रेष्ठ खिलाड़ी $year के लिए आपका मतपत्र';
+  }
+
+  @override
+  String get ballotSub =>
+      'दुनिया के राष्ट्रीय टीम कोचों में से एक होने के नाते आपको वोट का अधिकार है। अपने शीर्ष तीन चुनें: 5, 3 और 1 अंक।';
+
+  @override
+  String get ballotCast => 'वोट दें';
+
+  @override
+  String get ballotSkip => 'वोट न दें';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'साल के अंत के समारोह में वर्ष के सर्वश्रेष्ठ कोच चुने जाएँ।';
 }

@@ -23872,4 +23872,70 @@ class AppLocalizationsId extends AppLocalizations {
   String shirtNumberSemantics(int number) {
     return 'Nomor punggung $number';
   }
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Pelatih Terbaik $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) terpilih sebagai Pelatih Terbaik $year: tak ada pelatih tim nasional yang punya tahun lebih baik.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Kamu terpilih sebagai Pelatih Terbaik $year. Tak ada pelatih tim nasional yang punya tahun lebih baik.';
+  }
+
+  @override
+  String get galaCatManager => 'Pelatih Terbaik';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gelar',
+      one: '1 gelar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return 'Naik $places peringkat';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points poin';
+  }
+
+  @override
+  String get coachYourVote => 'Suaramu';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Suaramu: $points poin';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Surat suaramu untuk Pemain Terbaik $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Sebagai salah satu pelatih tim nasional dunia, kamu punya hak suara. Pilih tiga teratasmu: 5, 3, dan 1 poin.';
+
+  @override
+  String get ballotCast => 'Berikan suara';
+
+  @override
+  String get ballotSkip => 'Tidak memilih';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Terpilih sebagai Pelatih Terbaik di gala akhir tahun.';
 }

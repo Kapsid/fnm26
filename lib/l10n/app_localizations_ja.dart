@@ -23145,4 +23145,68 @@ class AppLocalizationsJa extends AppLocalizations {
   String shirtNumberSemantics(int number) {
     return '背番号 $number';
   }
+
+  @override
+  String newsMoyTitle(int year) {
+    return '年間最優秀監督 $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name（$nation）が$year年の年間最優秀監督に選ばれました。これ以上の一年を送った代表監督はいません。';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'あなたが$year年の年間最優秀監督に選ばれました。これ以上の一年を送った代表監督はいません。';
+  }
+
+  @override
+  String get galaCatManager => '年間最優秀監督';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'タイトル$count個',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return 'ランキング$places位上昇';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '${points}pt';
+  }
+
+  @override
+  String get coachYourVote => 'あなたの投票';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'あなたの投票：${points}pt';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return '$year年 年間最優秀選手 あなたの投票用紙';
+  }
+
+  @override
+  String get ballotSub =>
+      '世界の代表監督の一人として、あなたにも投票権があります。上位3人を選んでください（5・3・1ポイント）。';
+
+  @override
+  String get ballotCast => '投票する';
+
+  @override
+  String get ballotSkip => '投票しない';
+
+  @override
+  String get achManagerOfYearDesc => '年末のガラで年間最優秀監督に選ばれる。';
 }

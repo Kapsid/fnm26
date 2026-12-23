@@ -6054,5 +6054,19 @@
   "absenceUndrawnMatch": "zápas, ktorý ešte nebol vyžrebovaný",
   "shirtNumberTitle": "Číslo dresu",
   "shirtNumberSwapHint": "Vyberte voľné číslo alebo obsadené a vymeňte ho s jeho držiteľom.",
-  "shirtNumberSemantics": "Číslo dresu {number}"
+  "shirtNumberSemantics": "Číslo dresu {number}",
+  "newsMoyTitle": "Tréner roka {year}",
+  "newsMoyBody": "{name} ({nation}) bol vyhlásený za trénera roka {year} za najlepší rok spomedzi všetkých reprezentačných trénerov.",
+  "newsMoyOwnBody": "Boli ste vyhlásený za trénera roka {year}. Žiadny reprezentačný tréner nemal lepší rok.",
+  "galaCatManager": "Tréner roka",
+  "moyTitles": "{count, plural, =1{1 titul} few{{count} tituly} other{{count} titulov}}",
+  "moyRise": "O {places} miest vyššie v rebríčku",
+  "coachPoints": "{points} b.",
+  "coachYourVote": "Váš hlas",
+  "coachYourPoints": "Váš hlas: {points} b.",
+  "ballotTitle": "Váš hlasovací lístok na hráča roka {year}",
+  "ballotSub": "Ako jeden z reprezentačných trénerov sveta máte hlas. Vyberte svoju prvú trojku: 5, 3 a 1 bod.",
+  "ballotCast": "Odoslať hlas",
+  "ballotSkip": "Nehlasovať",
+  "achManagerOfYearDesc": "Získajte ocenenie tréner roka na galavečere na konci roka."
 }

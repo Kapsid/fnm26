@@ -23944,4 +23944,69 @@ class AppLocalizationsFa extends AppLocalizations {
   String shirtNumberSemantics(int number) {
     return 'شماره پیراهن $number';
   }
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'مربی سال $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) مربی سال $year شد؛ هیچ سرمربی تیم ملی سال بهتری نداشت.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'شما مربی سال $year شدید. هیچ سرمربی تیم ملی سال بهتری نداشت.';
+  }
+
+  @override
+  String get galaCatManager => 'مربی سال';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنوان',
+      one: '۱ عنوان',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return '$places پله صعود در رده‌بندی';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points امتیاز';
+  }
+
+  @override
+  String get coachYourVote => 'رأی شما';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'رأی شما: $points امتیاز';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'برگه رأی شما برای بازیکن سال $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'به عنوان یکی از سرمربیان تیم‌های ملی جهان، حق رأی دارید. سه نفر برتر خود را انتخاب کنید: ۵، ۳ و ۱ امتیاز.';
+
+  @override
+  String get ballotCast => 'ثبت رأی';
+
+  @override
+  String get ballotSkip => 'رأی نمی‌دهم';
+
+  @override
+  String get achManagerOfYearDesc => 'در جشن پایان سال مربی سال شوید.';
 }

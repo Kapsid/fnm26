@@ -6054,5 +6054,19 @@
   "absenceUndrawnMatch": "एक मैच जिसका ड्रॉ अभी बाकी है",
   "shirtNumberTitle": "जर्सी नंबर",
   "shirtNumberSwapHint": "कोई खाली नंबर चुनें, या लिया हुआ नंबर चुनकर उसके धारक से अदला-बदली करें।",
-  "shirtNumberSemantics": "जर्सी नंबर {number}"
+  "shirtNumberSemantics": "जर्सी नंबर {number}",
+  "newsMoyTitle": "वर्ष के सर्वश्रेष्ठ कोच {year}",
+  "newsMoyBody": "{name} ({nation}) को वर्ष {year} का सर्वश्रेष्ठ कोच चुना गया: किसी भी राष्ट्रीय टीम कोच का साल इससे बेहतर नहीं रहा।",
+  "newsMoyOwnBody": "आपको वर्ष {year} का सर्वश्रेष्ठ कोच चुना गया है। किसी भी राष्ट्रीय टीम कोच का साल इससे बेहतर नहीं रहा।",
+  "galaCatManager": "वर्ष के सर्वश्रेष्ठ कोच",
+  "moyTitles": "{count, plural, =1{1 खिताब} other{{count} खिताब}}",
+  "moyRise": "रैंकिंग में {places} स्थान ऊपर",
+  "coachPoints": "{points} अंक",
+  "coachYourVote": "आपका वोट",
+  "coachYourPoints": "आपका वोट: {points} अंक",
+  "ballotTitle": "वर्ष के सर्वश्रेष्ठ खिलाड़ी {year} के लिए आपका मतपत्र",
+  "ballotSub": "दुनिया के राष्ट्रीय टीम कोचों में से एक होने के नाते आपको वोट का अधिकार है। अपने शीर्ष तीन चुनें: 5, 3 और 1 अंक।",
+  "ballotCast": "वोट दें",
+  "ballotSkip": "वोट न दें",
+  "achManagerOfYearDesc": "साल के अंत के समारोह में वर्ष के सर्वश्रेष्ठ कोच चुने जाएँ।"
 }

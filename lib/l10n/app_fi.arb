@@ -6054,5 +6054,19 @@
   "absenceUndrawnMatch": "ottelu, jota ei ole vielä arvottu",
   "shirtNumberTitle": "Pelinumero",
   "shirtNumberSwapHint": "Valitse vapaa numero tai varattu, jolloin se vaihdetaan sen haltijan kanssa.",
-  "shirtNumberSemantics": "Pelinumero {number}"
+  "shirtNumberSemantics": "Pelinumero {number}",
+  "newsMoyTitle": "Vuoden päävalmentaja {year}",
+  "newsMoyBody": "{name} ({nation}) on vuoden päävalmentaja {year}: yhdelläkään maajoukkuevalmentajalla ei ollut parempaa vuotta.",
+  "newsMoyOwnBody": "Sinut on valittu vuoden päävalmentajaksi {year}. Yhdelläkään maajoukkuevalmentajalla ei ollut parempaa vuotta.",
+  "galaCatManager": "Vuoden päävalmentaja",
+  "moyTitles": "{count, plural, =1{1 mestaruus} other{{count} mestaruutta}}",
+  "moyRise": "{places} sijaa ylös rankingissa",
+  "coachPoints": "{points} p",
+  "coachYourVote": "Sinun äänesi",
+  "coachYourPoints": "Sinun äänesi: {points} p",
+  "ballotTitle": "Äänestyslippusi vuoden pelaajasta {year}",
+  "ballotSub": "Yhtenä maailman maajoukkuevalmentajista sinulla on ääni. Valitse kolme parastasi: 5, 3 ja 1 piste.",
+  "ballotCast": "Äänestä",
+  "ballotSkip": "Älä äänestä",
+  "achManagerOfYearDesc": "Tule valituksi vuoden päävalmentajaksi vuoden lopun gaalassa."
 }

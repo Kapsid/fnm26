@@ -15,6 +15,7 @@ import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/world_manager.dart';
+import 'package:fnm/features/awards/manager_of_year_widgets.dart';
 import 'package:fnm/features/world_managers/manager_row.dart';
 import 'package:fnm/features/world_managers/rivalry_widgets.dart';
 import 'package:fnm/features/world_managers/world_manager_providers.dart';
@@ -317,6 +318,7 @@ _Sections _sections(
           ],
         ),
       ),
+      ManagerOfYearAwards(careerId: careerId, managerKey: m.managerId),
       ProfileBlock(
         key: ManagerDetailScreen.styleKey,
         title: l.mgrProfileStyle,

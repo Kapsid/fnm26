@@ -6054,5 +6054,19 @@
   "absenceUndrawnMatch": "isang laban na hindi pa nabubunot",
   "shirtNumberTitle": "Numero ng jersey",
   "shirtNumberSwapHint": "Pumili ng bakanteng numero, o ng kinuha na para ipagpalit sa may-ari nito.",
-  "shirtNumberSemantics": "Numero ng jersey {number}"
+  "shirtNumberSemantics": "Numero ng jersey {number}",
+  "newsMoyTitle": "Coach ng Taon {year}",
+  "newsMoyBody": "Si {name} ({nation}) ang Coach ng Taon {year}: walang coach ng pambansang koponan ang nagkaroon ng mas magandang taon.",
+  "newsMoyOwnBody": "Ikaw ang Coach ng Taon {year}. Walang coach ng pambansang koponan ang nagkaroon ng mas magandang taon.",
+  "galaCatManager": "Coach ng Taon",
+  "moyTitles": "{count, plural, =1{1 titulo} other{{count} titulo}}",
+  "moyRise": "Umakyat ng {places} puwesto sa ranking",
+  "coachPoints": "{points} pts",
+  "coachYourVote": "Boto mo",
+  "coachYourPoints": "Boto mo: {points} pts",
+  "ballotTitle": "Ang balota mo para sa Manlalaro ng Taon {year}",
+  "ballotSub": "Bilang isa sa mga coach ng pambansang koponan sa mundo, may boto ka. Piliin ang iyong top three: 5, 3 at 1 puntos.",
+  "ballotCast": "Bumoto",
+  "ballotSkip": "Huwag bumoto",
+  "achManagerOfYearDesc": "Mapangalanang Coach ng Taon sa gala sa pagtatapos ng taon."
 }

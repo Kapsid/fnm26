@@ -3808,6 +3808,23 @@ class DriftCompetitionRepository implements CompetitionRepository {
   }
 
   @override
+  Future<void> clearYearHonours(
+    int careerId,
+    int year,
+    Set<AwardKind> kinds,
+  ) async {
+    if (kinds.isEmpty) return;
+    await (_db.delete(_db.playerHonours)..where(
+          (t) =>
+              t.careerId.equals(careerId) &
+              t.year.equals(year) &
+              t.competition.equals('') &
+              t.kind.isInValues(kinds),
+        ))
+        .go();
+  }
+
+  @override
   Future<List<PlayerAward>> playerHonours(int careerId, int playerId) async {
     final rows =
         await (_db.select(_db.playerHonours)
@@ -4022,6 +4039,26 @@ class DriftCompetitionRepository implements CompetitionRepository {
           ),
           mode: InsertMode.insertOrIgnore,
         );
+  }
+
+  @override
+  Future<void> replaceMessageBody(
+    int careerId,
+    String dedupKey,
+    String body,
+  ) async {
+    await (_db.update(_db.messages)..where(
+          (t) => t.careerId.equals(careerId) & t.dedupKey.equals(dedupKey),
+        ))
+        .write(MessagesCompanion(body: Value(body)));
+  }
+
+  @override
+  Future<void> deleteMessage(int careerId, String dedupKey) async {
+    await (_db.delete(_db.messages)..where(
+          (t) => t.careerId.equals(careerId) & t.dedupKey.equals(dedupKey),
+        ))
+        .go();
   }
 
   @override

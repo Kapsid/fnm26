@@ -6054,5 +6054,19 @@
   "absenceUndrawnMatch": "een wedstrijd die nog geloot moet worden",
   "shirtNumberTitle": "Rugnummer",
   "shirtNumberSwapHint": "Kies een vrij nummer, of een bezet nummer om het met de drager te ruilen.",
-  "shirtNumberSemantics": "Rugnummer {number}"
+  "shirtNumberSemantics": "Rugnummer {number}",
+  "newsMoyTitle": "Bondscoach van het jaar {year}",
+  "newsMoyBody": "{name} ({nation}) is bondscoach van het jaar {year}: geen enkele bondscoach had een beter jaar.",
+  "newsMoyOwnBody": "Je bent verkozen tot bondscoach van het jaar {year}. Geen enkele bondscoach had een beter jaar.",
+  "galaCatManager": "Bondscoach van het jaar",
+  "moyTitles": "{count, plural, =1{1 titel} other{{count} titels}}",
+  "moyRise": "{places} plaatsen gestegen op de ranglijst",
+  "coachPoints": "{points} ptn",
+  "coachYourVote": "Jouw stem",
+  "coachYourPoints": "Jouw stem: {points} ptn",
+  "ballotTitle": "Jouw stembiljet voor speler van het jaar {year}",
+  "ballotSub": "Als een van de bondscoaches van de wereld mag je stemmen. Kies je top drie: 5, 3 en 1 punt.",
+  "ballotCast": "Stem uitbrengen",
+  "ballotSkip": "Niet stemmen",
+  "achManagerOfYearDesc": "Word bondscoach van het jaar op het gala aan het eind van het jaar."
 }

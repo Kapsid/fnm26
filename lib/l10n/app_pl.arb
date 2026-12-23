@@ -6054,5 +6054,19 @@
   "absenceUndrawnMatch": "mecz, który nie został jeszcze wylosowany",
   "shirtNumberTitle": "Numer na koszulce",
   "shirtNumberSwapHint": "Wybierz wolny numer albo zajęty, by zamienić się z jego właścicielem.",
-  "shirtNumberSemantics": "Numer na koszulce {number}"
+  "shirtNumberSemantics": "Numer na koszulce {number}",
+  "newsMoyTitle": "Trener roku {year}",
+  "newsMoyBody": "{name} ({nation}) został trenerem roku {year} za najlepszy rok spośród wszystkich selekcjonerów.",
+  "newsMoyOwnBody": "Zostałeś trenerem roku {year}. Żaden selekcjoner nie miał lepszego roku.",
+  "galaCatManager": "Trener roku",
+  "moyTitles": "{count, plural, =1{1 tytuł} few{{count} tytuły} many{{count} tytułów} other{{count} tytułu}}",
+  "moyRise": "{places} miejsc wyżej w rankingu",
+  "coachPoints": "{points} pkt",
+  "coachYourVote": "Twój głos",
+  "coachYourPoints": "Twój głos: {points} pkt",
+  "ballotTitle": "Twoja karta do głosowania na piłkarza roku {year}",
+  "ballotSub": "Jako jeden z selekcjonerów świata masz głos. Wybierz swoją trójkę: 5, 3 i 1 punkt.",
+  "ballotCast": "Oddaj głos",
+  "ballotSkip": "Nie głosuj",
+  "achManagerOfYearDesc": "Zostań trenerem roku na gali na koniec roku."
 }

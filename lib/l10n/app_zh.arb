@@ -6054,5 +6054,19 @@
   "absenceUndrawnMatch": "尚未抽签的比赛",
   "shirtNumberTitle": "球衣号码",
   "shirtNumberSwapHint": "选择一个空号，或选择已被占用的号码与其持有者互换。",
-  "shirtNumberSemantics": "球衣号码 {number}"
+  "shirtNumberSemantics": "球衣号码 {number}",
+  "newsMoyTitle": "年度最佳主帅 {year}",
+  "newsMoyBody": "{name}（{nation}）当选{year}年度最佳主帅：没有哪位国家队主帅度过了更好的一年。",
+  "newsMoyOwnBody": "你当选{year}年度最佳主帅。没有哪位国家队主帅度过了更好的一年。",
+  "galaCatManager": "年度最佳主帅",
+  "moyTitles": "{count, plural, other{{count}座冠军}}",
+  "moyRise": "排名上升{places}位",
+  "coachPoints": "{points}分",
+  "coachYourVote": "你的投票",
+  "coachYourPoints": "你的投票：{points}分",
+  "ballotTitle": "你的{year}年度最佳球员选票",
+  "ballotSub": "作为世界各国国家队主帅之一，你拥有投票权。选出你的前三名：5、3、1分。",
+  "ballotCast": "投票",
+  "ballotSkip": "不投票",
+  "achManagerOfYearDesc": "在年终盛典上当选年度最佳主帅。"
 }

@@ -6054,5 +6054,19 @@
   "absenceUndrawnMatch": "матч, который ещё не разыгран жеребьёвкой",
   "shirtNumberTitle": "Игровой номер",
   "shirtNumberSwapHint": "Выберите свободный номер или занятый, чтобы поменяться с его владельцем.",
-  "shirtNumberSemantics": "Игровой номер {number}"
+  "shirtNumberSemantics": "Игровой номер {number}",
+  "newsMoyTitle": "Тренер года {year}",
+  "newsMoyBody": "{name} ({nation}) признан тренером года {year}: ни у одного тренера сборной не было лучшего года.",
+  "newsMoyOwnBody": "Вы признаны тренером года {year}. Ни у одного тренера сборной не было лучшего года.",
+  "galaCatManager": "Тренер года",
+  "moyTitles": "{count, plural, one{{count} титул} few{{count} титула} many{{count} титулов} other{{count} титула}}",
+  "moyRise": "На {places} мест выше в рейтинге",
+  "coachPoints": "{points} очк.",
+  "coachYourVote": "Ваш голос",
+  "coachYourPoints": "Ваш голос: {points} очк.",
+  "ballotTitle": "Ваш бюллетень за игрока года {year}",
+  "ballotSub": "Как один из тренеров сборных мира, вы голосуете. Выберите свою тройку: 5, 3 и 1 очко.",
+  "ballotCast": "Проголосовать",
+  "ballotSkip": "Не голосовать",
+  "achManagerOfYearDesc": "Станьте тренером года на гала-вечере в конце года."
 }

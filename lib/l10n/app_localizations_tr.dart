@@ -23880,4 +23880,70 @@ class AppLocalizationsTr extends AppLocalizations {
   String shirtNumberSemantics(int number) {
     return 'Forma numarası $number';
   }
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Yılın Teknik Direktörü $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) $year Yılın Teknik Direktörü seçildi: hiçbir milli takım hocası daha iyi bir yıl geçirmedi.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return '$year Yılın Teknik Direktörü seçildin. Hiçbir milli takım hocası daha iyi bir yıl geçirmedi.';
+  }
+
+  @override
+  String get galaCatManager => 'Yılın Teknik Direktörü';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kupa',
+      one: '1 kupa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return 'Sıralamada $places basamak yükseliş';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points puan';
+  }
+
+  @override
+  String get coachYourVote => 'Verdiğin oy';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Verdiğin oy: $points puan';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return '$year Yılın Oyuncusu oy pusulan';
+  }
+
+  @override
+  String get ballotSub =>
+      'Dünyanın milli takım hocalarından biri olarak oy hakkın var. İlk üçünü seç: 5, 3 ve 1 puan.';
+
+  @override
+  String get ballotCast => 'Oy ver';
+
+  @override
+  String get ballotSkip => 'Oy verme';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Yıl sonu galasında Yılın Teknik Direktörü seçil.';
 }

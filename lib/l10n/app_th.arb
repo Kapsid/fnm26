@@ -6054,5 +6054,19 @@
   "absenceUndrawnMatch": "นัดที่ยังไม่ได้จับสลาก",
   "shirtNumberTitle": "หมายเลขเสื้อ",
   "shirtNumberSwapHint": "เลือกหมายเลขที่ว่าง หรือหมายเลขที่มีคนใช้แล้วเพื่อสลับกับเจ้าของ",
-  "shirtNumberSemantics": "หมายเลขเสื้อ {number}"
+  "shirtNumberSemantics": "หมายเลขเสื้อ {number}",
+  "newsMoyTitle": "โค้ชแห่งปี {year}",
+  "newsMoyBody": "{name} ({nation}) ได้รับเลือกเป็นโค้ชแห่งปี {year} ไม่มีโค้ชทีมชาติคนใดมีปีที่ดีกว่านี้",
+  "newsMoyOwnBody": "คุณได้รับเลือกเป็นโค้ชแห่งปี {year} ไม่มีโค้ชทีมชาติคนใดมีปีที่ดีกว่านี้",
+  "galaCatManager": "โค้ชแห่งปี",
+  "moyTitles": "{count, plural, =1{1 แชมป์} other{{count} แชมป์}}",
+  "moyRise": "ขึ้น {places} อันดับในแรงกิ้ง",
+  "coachPoints": "{points} คะแนน",
+  "coachYourVote": "คะแนนเสียงของคุณ",
+  "coachYourPoints": "คะแนนเสียงของคุณ: {points} คะแนน",
+  "ballotTitle": "บัตรลงคะแนนนักเตะแห่งปี {year} ของคุณ",
+  "ballotSub": "ในฐานะหนึ่งในโค้ชทีมชาติทั่วโลก คุณมีสิทธิ์โหวต เลือกสามอันดับแรก: 5, 3 และ 1 คะแนน",
+  "ballotCast": "ลงคะแนน",
+  "ballotSkip": "ไม่ลงคะแนน",
+  "achManagerOfYearDesc": "ได้รับเลือกเป็นโค้ชแห่งปีในงานกาล่าปลายปี"
 }

@@ -6054,5 +6054,19 @@
   "absenceUndrawnMatch": "матч, який ще не визначило жеребкування",
   "shirtNumberTitle": "Ігровий номер",
   "shirtNumberSwapHint": "Виберіть вільний номер або зайнятий, щоб помінятися з його власником.",
-  "shirtNumberSemantics": "Ігровий номер {number}"
+  "shirtNumberSemantics": "Ігровий номер {number}",
+  "newsMoyTitle": "Тренер року {year}",
+  "newsMoyBody": "{name} ({nation}) визнаний тренером року {year}: жоден тренер збірної не мав кращого року.",
+  "newsMoyOwnBody": "Вас визнано тренером року {year}. Жоден тренер збірної не мав кращого року.",
+  "galaCatManager": "Тренер року",
+  "moyTitles": "{count, plural, one{{count} титул} few{{count} титули} many{{count} титулів} other{{count} титулу}}",
+  "moyRise": "На {places} місць вище в рейтингу",
+  "coachPoints": "{points} оч.",
+  "coachYourVote": "Ваш голос",
+  "coachYourPoints": "Ваш голос: {points} оч.",
+  "ballotTitle": "Ваш бюлетень за гравця року {year}",
+  "ballotSub": "Як один із тренерів збірних світу, ви голосуєте. Оберіть свою трійку: 5, 3 і 1 очко.",
+  "ballotCast": "Проголосувати",
+  "ballotSkip": "Не голосувати",
+  "achManagerOfYearDesc": "Станьте тренером року на гала-вечорі наприкінці року."
 }

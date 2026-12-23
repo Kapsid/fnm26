@@ -6054,5 +6054,19 @@
   "absenceUndrawnMatch": "아직 추첨되지 않은 경기",
   "shirtNumberTitle": "등번호",
   "shirtNumberSwapHint": "빈 번호를 고르거나, 사용 중인 번호를 골라 그 선수와 맞바꾸세요.",
-  "shirtNumberSemantics": "등번호 {number}"
+  "shirtNumberSemantics": "등번호 {number}",
+  "newsMoyTitle": "올해의 감독 {year}",
+  "newsMoyBody": "{name}({nation}) 감독이 {year} 올해의 감독으로 선정되었습니다. 이보다 나은 한 해를 보낸 대표팀 감독은 없었습니다.",
+  "newsMoyOwnBody": "당신이 {year} 올해의 감독으로 선정되었습니다. 이보다 나은 한 해를 보낸 대표팀 감독은 없었습니다.",
+  "galaCatManager": "올해의 감독",
+  "moyTitles": "{count, plural, other{우승 {count}회}}",
+  "moyRise": "랭킹 {places}계단 상승",
+  "coachPoints": "{points}점",
+  "coachYourVote": "나의 투표",
+  "coachYourPoints": "나의 투표: {points}점",
+  "ballotTitle": "{year} 올해의 선수 투표용지",
+  "ballotSub": "세계 대표팀 감독의 한 명으로서 당신도 투표권이 있습니다. 상위 3명을 고르세요: 5, 3, 1점.",
+  "ballotCast": "투표하기",
+  "ballotSkip": "투표 안 함",
+  "achManagerOfYearDesc": "연말 시상식에서 올해의 감독으로 선정되기."
 }

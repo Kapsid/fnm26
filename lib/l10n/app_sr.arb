@@ -6054,5 +6054,19 @@
   "absenceUndrawnMatch": "утакмица која још није извучена",
   "shirtNumberTitle": "Broj na dresu",
   "shirtNumberSwapHint": "Izaberite slobodan broj ili zauzet da ga zamenite sa njegovim nosiocem.",
-  "shirtNumberSemantics": "Broj na dresu {number}"
+  "shirtNumberSemantics": "Broj na dresu {number}",
+  "newsMoyTitle": "Selektor godine {year}",
+  "newsMoyBody": "{name} ({nation}) proglašen je selektorom godine {year} za najbolju godinu od svih selektora.",
+  "newsMoyOwnBody": "Proglašen si selektorom godine {year}. Nijedan selektor nije imao bolju godinu.",
+  "galaCatManager": "Selektor godine",
+  "moyTitles": "{count, plural, =1{1 titula} few{{count} titule} other{{count} titula}}",
+  "moyRise": "{places} mesta više na rang-listi",
+  "coachPoints": "{points} bod.",
+  "coachYourVote": "Tvoj glas",
+  "coachYourPoints": "Tvoj glas: {points} bod.",
+  "ballotTitle": "Tvoj glasački listić za igrača godine {year}",
+  "ballotSub": "Kao jedan od selektora sveta imaš pravo glasa. Izaberi svoju prvu trojku: 5, 3 i 1 bod.",
+  "ballotCast": "Glasaj",
+  "ballotSkip": "Ne glasaj",
+  "achManagerOfYearDesc": "Budi proglašen selektorom godine na gali na kraju godine."
 }

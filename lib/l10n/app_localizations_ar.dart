@@ -24294,4 +24294,69 @@ class AppLocalizationsAr extends AppLocalizations {
   String shirtNumberSemantics(int number) {
     return 'رقم القميص $number';
   }
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'مدرب العام $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return 'اختير $name ($nation) مدرب العام $year، فلم يحظَ أي مدرب منتخب بعام أفضل.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'تم اختيارك مدرب العام $year. لم يحظَ أي مدرب منتخب بعام أفضل.';
+  }
+
+  @override
+  String get galaCatManager => 'مدرب العام';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ألقاب',
+      one: 'لقب واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return 'صعود $places مراكز في التصنيف';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points نقطة';
+  }
+
+  @override
+  String get coachYourVote => 'صوتك';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'صوتك: $points نقطة';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'بطاقة تصويتك لأفضل لاعب في العام $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'بصفتك أحد مدربي المنتخبات في العالم، لديك صوت. اختر أفضل ثلاثة: 5 و3 ونقطة واحدة.';
+
+  @override
+  String get ballotCast => 'صوّت';
+
+  @override
+  String get ballotSkip => 'لا تصوّت';
+
+  @override
+  String get achManagerOfYearDesc => 'كن مدرب العام في حفل نهاية العام.';
 }

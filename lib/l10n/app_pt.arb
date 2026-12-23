@@ -6054,5 +6054,19 @@
   "absenceUndrawnMatch": "um jogo ainda por sortear",
   "shirtNumberTitle": "Número da camisola",
   "shirtNumberSwapHint": "Escolha um número livre, ou um ocupado para o trocar com quem o usa.",
-  "shirtNumberSemantics": "Número da camisola {number}"
+  "shirtNumberSemantics": "Número da camisola {number}",
+  "newsMoyTitle": "Selecionador do ano {year}",
+  "newsMoyBody": "{name} ({nation}) é o selecionador do ano {year} pelo melhor ano de todos os selecionadores.",
+  "newsMoyOwnBody": "Foste eleito selecionador do ano {year}. Nenhum selecionador teve um ano melhor.",
+  "galaCatManager": "Selecionador do ano",
+  "moyTitles": "{count, plural, =1{1 título} other{{count} títulos}}",
+  "moyRise": "Subiu {places} lugares no ranking",
+  "coachPoints": "{points} pts",
+  "coachYourVote": "O teu voto",
+  "coachYourPoints": "O teu voto: {points} pts",
+  "ballotTitle": "O teu boletim para o jogador do ano {year}",
+  "ballotSub": "Como um dos selecionadores do mundo, tens direito a voto. Escolhe os teus três primeiros: 5, 3 e 1 ponto.",
+  "ballotCast": "Votar",
+  "ballotSkip": "Não votar",
+  "achManagerOfYearDesc": "Ser eleito selecionador do ano na gala de fim de ano."
 }

@@ -24256,4 +24256,72 @@ class AppLocalizationsRu extends AppLocalizations {
   String shirtNumberSemantics(int number) {
     return 'Игровой номер $number';
   }
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Тренер года $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) признан тренером года $year: ни у одного тренера сборной не было лучшего года.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Вы признаны тренером года $year. Ни у одного тренера сборной не было лучшего года.';
+  }
+
+  @override
+  String get galaCatManager => 'Тренер года';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count титула',
+      many: '$count титулов',
+      few: '$count титула',
+      one: '$count титул',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return 'На $places мест выше в рейтинге';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points очк.';
+  }
+
+  @override
+  String get coachYourVote => 'Ваш голос';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Ваш голос: $points очк.';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Ваш бюллетень за игрока года $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Как один из тренеров сборных мира, вы голосуете. Выберите свою тройку: 5, 3 и 1 очко.';
+
+  @override
+  String get ballotCast => 'Проголосовать';
+
+  @override
+  String get ballotSkip => 'Не голосовать';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Станьте тренером года на гала-вечере в конце года.';
 }

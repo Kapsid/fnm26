@@ -6054,5 +6054,19 @@
   "absenceUndrawnMatch": "ein noch nicht ausgelostes Spiel",
   "shirtNumberTitle": "Rückennummer",
   "shirtNumberSwapHint": "Wähle eine freie Nummer oder eine vergebene, um sie mit ihrem Träger zu tauschen.",
-  "shirtNumberSemantics": "Rückennummer {number}"
+  "shirtNumberSemantics": "Rückennummer {number}",
+  "newsMoyTitle": "Trainer des Jahres {year}",
+  "newsMoyBody": "{name} ({nation}) ist Trainer des Jahres {year}: Kein Nationaltrainer hatte ein besseres Jahr.",
+  "newsMoyOwnBody": "Sie sind Trainer des Jahres {year}. Kein Nationaltrainer hatte ein besseres Jahr.",
+  "galaCatManager": "Trainer des Jahres",
+  "moyTitles": "{count, plural, =1{1 Titel} other{{count} Titel}}",
+  "moyRise": "{places} Plätze höher in der Rangliste",
+  "coachPoints": "{points} Pkt.",
+  "coachYourVote": "Ihre Stimme",
+  "coachYourPoints": "Ihre Stimme: {points} Pkt.",
+  "ballotTitle": "Ihr Stimmzettel zum Spieler des Jahres {year}",
+  "ballotSub": "Als einer der Nationaltrainer der Welt haben Sie eine Stimme. Wählen Sie Ihre ersten drei: 5, 3 und 1 Punkt.",
+  "ballotCast": "Stimme abgeben",
+  "ballotSkip": "Nicht abstimmen",
+  "achManagerOfYearDesc": "Werden Sie bei der Gala zum Jahresende Trainer des Jahres."
 }
