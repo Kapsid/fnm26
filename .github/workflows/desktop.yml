@@ -5,6 +5,14 @@
 # here (ci.yaml covers main); this only proves the three desktop builds
 # compile and hands them over as artifacts to try on a real machine.
 #
+# The 3D match view (the Godot project in match3d/) is exported once, for
+# all three systems, by the match3d job (Godot 4.5.1 and its export
+# templates, headless) and bundled inside each desktop build:
+#   Windows  Release/match3d/FNM Match 3D.exe        (next to fnm.exe)
+#   macOS    <app>/Contents/Helpers/FNM Match 3D.app (a nested helper app)
+#   Linux    bundle/match3d/fnm_match3d.x86_64       (beside the binary)
+# The game finds it there on its own (Settings shows it as found).
+#
 # The macOS build is ad-hoc signed ("Sign to Run Locally"), not notarized:
 # right-click > Open the first time. See docs/desktop/README.md.
 name: desktop
@@ -23,9 +31,83 @@ concurrency:
 
 env:
   FLUTTER_VERSION: '3.50.3'
+  GODOT_VERSION: '4.5.1'
 
 jobs:
+  match3d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Godot and its export templates
+        uses: actions/cache@v4
+        with:
+          path: ~/godot-cache
+          key: godot-${{ env.GODOT_VERSION }}-stable
+      - name: Godot ${{ env.GODOT_VERSION }} and export templates
+        run: |
+          set -euo pipefail
+          mkdir -p ~/godot-cache
+          cd ~/godot-cache
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          bin="Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          if [ ! -x "$bin" ]; then
+            curl -fsSLO "$base/$bin.zip"
+            unzip -q -o "$bin.zip"
+            rm "$bin.zip"
+          fi
+          if [ ! -f templates.tpz ]; then
+            curl -fsSL -o templates.tpz \
+              "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          fi
+          dest="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$dest" /tmp/tpl
+          unzip -q -o templates.tpz -d /tmp/tpl
+          cp -R /tmp/tpl/templates/. "$dest/"
+          echo "GODOT=$HOME/godot-cache/$bin" >> "$GITHUB_ENV"
+      - name: Export the 3D view for Windows, macOS and Linux
+        run: |
+          set -euo pipefail
+          # The macOS export is left unsigned here: the macos job signs it
+          # inside the game's app, inside out (see docs/desktop/README.md).
+          sed -i 's|^codesign/codesign=.*|codesign/codesign=0|' \
+            match3d/export_presets.cfg
+          out="$PWD/match3d-export"
+          mkdir -p "$out/windows" "$out/macos" "$out/linux"
+          "$GODOT" --headless --path match3d --import
+          "$GODOT" --headless --path match3d \
+            --export-release "Windows Desktop" "$out/windows/FNM Match 3D.exe"
+          "$GODOT" --headless --path match3d \
+            --export-release "macOS" "$out/macos/FNM Match 3D.zip"
+          "$GODOT" --headless --path match3d \
+            --export-release "Linux" "$out/linux/fnm_match3d.x86_64"
+          ls -la "$out"/*
+          test -s "$out/windows/FNM Match 3D.exe"
+          test -s "$out/macos/FNM Match 3D.zip"
+          test -s "$out/linux/fnm_match3d.x86_64"
+      - name: Smoke test the Linux export
+        run: |
+          set -euo pipefail
+          chmod +x match3d-export/linux/fnm_match3d.x86_64
+          timeout 60 match3d-export/linux/fnm_match3d.x86_64 --headless \
+            --quit-after 120
+      - uses: actions/upload-artifact@v4
+        with:
+          name: match3d-windows
+          path: match3d-export/windows/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: match3d-macos
+          path: match3d-export/macos/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: match3d-linux
+          path: match3d-export/linux/
+          if-no-files-found: error
+
   windows:
+    needs: match3d
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -37,6 +119,11 @@ jobs:
       - run: flutter config --enable-windows-desktop
       - run: flutter pub get
       - run: flutter build windows --release
+      - name: Bundle the 3D view next to fnm.exe
+        uses: actions/download-artifact@v4
+        with:
+          name: match3d-windows
+          path: build/windows/x64/runner/Release/match3d
       - uses: actions/upload-artifact@v4
         with:
           name: fnm-windows-x64
@@ -44,6 +131,7 @@ jobs:
           if-no-files-found: error
 
   macos:
+    needs: match3d
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -55,6 +143,27 @@ jobs:
       - run: flutter config --enable-macos-desktop
       - run: flutter pub get
       - run: flutter build macos --release
+      - uses: actions/download-artifact@v4
+        with:
+          name: match3d-macos
+          path: match3d-macos
+      - name: Bundle the 3D view as a helper app and sign inside out
+        run: |
+          set -euo pipefail
+          app="build/macos/Build/Products/Release/Football Nations Manager.app"
+          helpers="$app/Contents/Helpers"
+          mkdir -p "$helpers"
+          ditto -x -k "match3d-macos/FNM Match 3D.zip" "$helpers"
+          test -x "$helpers/FNM Match 3D.app/Contents/MacOS/FNM Match 3D"
+          # The helper runs in the game's sandbox (inherit); ad-hoc here, a
+          # Developer ID with the hardened runtime for a release.
+          codesign --force --deep --sign - \
+            --entitlements macos/Runner/Match3dHelper.entitlements \
+            "$helpers/FNM Match 3D.app"
+          # Adding it broke the app's seal: sign the app again, last.
+          codesign --force --sign - \
+            --entitlements macos/Runner/Release.entitlements "$app"
+          codesign --verify --deep --strict --verbose=2 "$app"
       - name: Zip the app
         run: |
           cd build/macos/Build/Products/Release
@@ -67,6 +176,7 @@ jobs:
           if-no-files-found: error
 
   linux:
+    needs: match3d
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -83,6 +193,12 @@ jobs:
       - run: flutter config --enable-linux-desktop
       - run: flutter pub get
       - run: flutter build linux --release
+      - name: Bundle the 3D view beside the binary
+        uses: actions/download-artifact@v4
+        with:
+          name: match3d-linux
+          path: build/linux/x64/release/bundle/match3d
+      - run: chmod +x build/linux/x64/release/bundle/match3d/fnm_match3d.x86_64
       - uses: actions/upload-artifact@v4
         with:
           name: fnm-linux-x64

@@ -65,6 +65,10 @@ All of it is built at load time from the timeline's header
 | H | key help |
 | Esc | close |
 
+Started by the game (follow mode), Space and `[` `]` ask the game to
+pause, resume or change its speed, T opens the game's tactics, and ← →
+do nothing: the game's clock runs the match (`BRIDGE.md`).
+
 ## Running it
 
 Install Godot **4.5.1** (standard, not .NET) from godotengine.org.
@@ -93,8 +97,11 @@ godot --path match3d -- --timeline /path/to/timeline.json
    To force it: add `--rendering-driver opengl3`.
 3. Fullscreen: F (or Ctrl+Cmd+F through the window's green button).
 
-To start it from the game (desktop builds only, behind a flag), point the
-game at the renderer before launching the game:
+The desktop game bundles the exported renderer (see
+`docs/desktop/README.md`) and starts it itself when the match picture is
+set to 3D (Settings, or the 2D / 3D switch on the match picture). For
+development, point the game at the editor and this folder instead, before
+launching the game (or choose the binary in Settings):
 
 ```sh
 export FNM_GODOT=/Applications/Godot.app/Contents/MacOS/Godot
@@ -103,8 +110,7 @@ export FNM_MATCH3D_PROJECT=$PWD/match3d
 export FNM_MATCH3D_BIN="/Applications/FNM Match 3D.app/Contents/MacOS/FNM Match 3D"
 ```
 
-A "3D" key then appears on the match picture; it writes the match's timeline
-and opens it in the 3D view.
+The 3D window then follows the match live (`BRIDGE.md`, follow mode).
 
 ### Exporting
 

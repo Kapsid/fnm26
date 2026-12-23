@@ -184,6 +184,18 @@ complete document for its own screen-time window `[from, to]` with the same
 header and cast. A reader appends a segment's frames after its last frame
 and its events after its last event (see `BRIDGE.md`).
 
+The live match (`Match3dLiveFeed`, `lib/features/match/match3d/
+match3d_live.dart`) streams one segment after another: each `from` is the
+last one's `to`, and the shared boundary frame and any event in both
+windows are sent once only (the windows are closed at both ends). When a
+re-simulation replaces the script, the new one starts again at
+`segment.index` 0 (a `reload`, see `BRIDGE.md`), from the clock's instant
+(or up to 8 s before it, where the new script reaches back that far).
+
+Exported `shootoutKick` events (a recorded match) sit after the final
+whistle and have no frames; the live match stages the shoot-out with its
+own message instead (`shootout`, `BRIDGE.md`).
+
 ## Producing one
 
 ```sh

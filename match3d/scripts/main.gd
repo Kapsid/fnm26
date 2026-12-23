@@ -96,6 +96,16 @@ func _ready() -> void:
 		bridge.connected.connect(_on_bridge_connected)
 		bridge.disconnected.connect(_on_bridge_disconnected)
 		bridge.open(int(args["bridge-port"]), str(args.get("bridge-token", "")))
+	if args.has("shootout") and tl != null:
+		# A shoot-out from a file (the `shootout` message, BRIDGE.md), for
+		# screenshots and checks: --shootout <file> [--kick N] [--kick-at s].
+		var f := FileAccess.open(str(args["shootout"]), FileAccess.READ)
+		var so = JSON.parse_string(f.get_as_text()) if f else null
+		if typeof(so) == TYPE_DICTIONARY:
+			pens = PenaltyStage.new()
+			pens.setup(so)
+			_line_up_for_pens()
+			_show_pen(int(args.get("kick", 0)), float(args.get("kick-at", 0.0)))
 	if args.has("shot"):
 		shot = {"path": str(args["shot"]), "cam": str(args.get("cam", "broadcast"))}
 		paused = true
@@ -339,6 +349,8 @@ func _process(dt: float) -> void:
 		return
 	if pens != null and pens.active:
 		_process_pens(dt)
+		if not shot.is_empty():
+			_shoot()
 		return
 	var live := replay.is_empty()
 	if follow:
@@ -838,7 +850,8 @@ func _show_pen(i: int, seconds: float) -> void:
 
 
 func _process_pens(dt: float) -> void:
-	var landed := pens.advance(dt)
+	# A screenshot holds the instant it was asked for.
+	var landed := pens.advance(0.0 if not shot.is_empty() else dt)
 	if not landed.is_empty():
 		var so: Array = landed.get("shootout", [0, 0])
 		var res := str(landed.get("result", ""))
@@ -908,9 +921,15 @@ func _update_pens_scene(dt: float) -> void:
 	if keeper >= 0 and keeper < tl.actor_count:
 		var h := _ensure_man(keeper, true)
 		h.visible = true
-		_place(h, smp[6], smp[7], PI)
-		h.position.y = maxf(0.0, smp[8] - 0.5) * 0.6
 		var kp := pens.keeper_pose(smp[7] - 34.0, smp[8])
+		var ky := smp[7]
+		if str(kp[0]).begins_with("dive"):
+			# The figure's dive carries its body sideways itself: its feet
+			# stay back so its hands are where the game puts them.
+			var u := clampf(float(kp[1]) * 1.6, 0.0, 1.0)
+			ky -= float(kp[2]) * 1.1 * u * u * (3.0 - 2.0 * u)
+		_place(h, smp[6], ky, PI)
+		h.position.y = maxf(0.0, smp[8] - 0.9) * 0.5
 		h.pose(kp[0], kp[1], kp[2], 0.0, dt, t)
 	var bw := Vector3(smp[3] - 52.5, smp[5] + 0.11, smp[4] - 34.0)
 	ball.position = bw
