@@ -65,6 +65,15 @@ var name_label: Label3D
 var stride := 0.0
 var lean_smooth := 0.0
 var look_id := 0
+var speed_s := 0.0
+var _last_yaw := 0.0
+var _first := true
+var _joints: Array[Node3D] = []
+
+## How fast a pose blends into the next (1/s): quick enough for a kick,
+## slow enough that a change of hint never snaps.
+const BLEND_RATE := 13.0
+const HAIR_STYLES := 6
 
 
 func setup(kit: Dictionary, shirt_number: int, id: int, display_name: String = "", official := false) -> void:
@@ -73,98 +82,305 @@ func setup(kit: Dictionary, shirt_number: int, id: int, display_name: String = "
 	stride = float(h % 1000) / 1000.0
 	var skin_c: Color = SKINS[h % SKINS.size()]
 	var hair_c: Color = HAIRS[(h / 7) % HAIRS.size()]
+	var hair_style := (h / 53) % HAIR_STYLES
+	var build := 0.96 + float((h / 311) % 9) * 0.01   # 0.96 .. 1.04 tall
 	var shirt := _c(kit.get("shirt", "#CCCCCC"))
 	var sleeves := _c(kit.get("sleeves", kit.get("shirt", "#CCCCCC")))
 	var shorts := _c(kit.get("shorts", "#FFFFFF"))
 	var socks := _c(kit.get("socks", kit.get("shirt", "#CCCCCC")))
 	var trim := _c(kit.get("trim", kit.get("shorts", "#FFFFFF")))
 	var long_sleeves := bool(kit.get("longSleeves", false))
-	var gloves_c := _c(kit.get("gloves", "")) if kit.has("gloves") else skin_c
-	var skin := _m(skin_c, 0.7)
+	var gloves := kit.has("gloves")
+	var gloves_c := _c(kit.get("gloves", "")) if gloves else skin_c
+	var skin := _skin_m(skin_c)
 	var shirt_m := _shirt_material(shirt, kit)
-	var sleeve_m := _m(sleeves, 0.8)
-	var shorts_m := _m(shorts, 0.8)
-	var socks_m := _m(socks, 0.8)
-	var boot_m := _m(Color(0.07, 0.07, 0.08) if not official else Color(0.05, 0.05, 0.05), 0.4)
-	var hair_m := _m(hair_c, 0.9)
-	var trim_m := _m(trim, 0.8)
+	var sleeve_m := _fabric(sleeves)
+	var shorts_m := _fabric(shorts)
+	var socks_m := _fabric(socks, 0.85)
+	var trim_m := _fabric(trim)
+	var boot_c := Color(0.06, 0.06, 0.07)
+	if not official:
+		boot_c = [Color(0.06, 0.06, 0.07), Color(0.92, 0.92, 0.9), Color(0.06, 0.06, 0.07), Color(0.85, 0.35, 0.12), Color(0.15, 0.35, 0.75), Color(0.06, 0.06, 0.07)][(h / 13) % 6]
+	var boot_m := _m(boot_c, 0.35)
+	var sole_m := _m(Color(0.1, 0.1, 0.1) if boot_c.v > 0.5 else Color(0.85, 0.85, 0.83), 0.6)
+	var hair_m := _m(hair_c, 0.75)
 
 	body = Node3D.new()
+	body.scale = Vector3(build, build, build)
 	add_child(body)
 	pelvis = _joint(body, Vector3(0, 0.98, 0))
-	# Shorts round the hips.
-	_part(pelvis, _cylinder(0.165, 0.175, 0.24), Vector3(0, -0.06, 0), shorts_m, Vector3(1, 1, 0.75))
-	spine = _joint(pelvis, Vector3(0, 0.04, 0))
-	_part(spine, _cylinder(0.205, 0.165, 0.56), Vector3(0, 0.28, 0), shirt_m, Vector3(1, 1, 0.62))
-	_part(spine, _cylinder(0.075, 0.08, 0.04), Vector3(0, 0.57, 0), trim_m)  # collar
-	head = _joint(spine, Vector3(0, 0.60, 0))
-	_part(head, _cylinder(0.05, 0.055, 0.09), Vector3(0, 0.03, 0), skin)  # neck
-	_part(head, _sphere(0.108), Vector3(0, 0.15, 0.01), skin, Vector3(0.92, 1.08, 1.0))
-	_part(head, _sphere(0.112), Vector3(0, 0.185, -0.012), hair_m, Vector3(0.95, 0.75, 1.0))
-	sh_l = _joint(spine, Vector3(0.215, 0.50, 0))
-	sh_r = _joint(spine, Vector3(-0.215, 0.50, 0))
+	# Shorts: the seat, and a leg each, cut wide.
+	_part(pelvis, _loft("hips", [[-0.17, 0.165, 0.115, 0.0], [-0.05, 0.17, 0.117, -0.005], [0.05, 0.148, 0.1, 0.0]], 10), Vector3.ZERO, shorts_m)
+	spine = _joint(pelvis, Vector3(0, 0.05, 0))
+	# The shirt: waist, chest, shoulders, as one tapered shape.
+	_part(spine, _loft("torso", [[-0.06, 0.178, 0.122, 0.0], [0.02, 0.17, 0.118, 0.004], [0.14, 0.158, 0.112, 0.008], [0.32, 0.185, 0.125, 0.012],
+			[0.44, 0.2, 0.118, 0.0], [0.52, 0.17, 0.1, -0.01], [0.565, 0.075, 0.065, -0.012]], 12), Vector3.ZERO, shirt_m)
+	var collar := _part(spine, _cylinder(0.066, 0.078, 0.035), Vector3(0, 0.56, -0.008), trim_m)
+	collar.scale = Vector3(1, 1, 0.92)
+	# Hem: a thin band of the trim at the waist of the sleeves later.
+	head = _joint(spine, Vector3(0, 0.575, -0.01))
+	_part(head, _cylinder(0.05, 0.056, 0.11), Vector3(0, 0.03, 0.0), skin)  # neck
+	_part(head, _sphere(0.1), Vector3(0, 0.17, 0.012), skin, Vector3(0.9, 1.08, 1.0))
+	_part(head, _sphere(0.06), Vector3(0, 0.105, 0.045), skin, Vector3(1.05, 0.8, 0.9))  # jaw
+	_part(head, _sphere(0.02), Vector3(0, 0.155, 0.11), skin, Vector3(0.8, 1.2, 1.0))   # nose
+	for ex: float in [-1.0, 1.0]:
+		_part(head, _sphere(0.022), Vector3(ex * 0.088, 0.165, 0.0), skin, Vector3(0.5, 1.0, 0.8))  # ears
+	_hair(hair_style, hair_m, skin)
+	sh_l = _joint(spine, Vector3(0.2, 0.47, -0.01))
+	sh_r = _joint(spine, Vector3(-0.2, 0.47, -0.01))
 	for sh: Node3D in [sh_l, sh_r]:
-		_part(sh, _capsule(0.058, 0.20), Vector3(0, -0.07, 0), sleeve_m)
-		_part(sh, _capsule(0.045, 0.30), Vector3(0, -0.15, 0), sleeve_m if long_sleeves else skin)
+		_part(sh, _sphere(0.068), Vector3(0, 0.0, 0), sleeve_m, Vector3(1.0, 0.95, 1.0))  # deltoid
+		if long_sleeves:
+			_part(sh, _capsule(0.056, 0.32), Vector3(0, -0.14, 0), sleeve_m)
+		else:
+			_part(sh, _cylinder(0.068, 0.064, 0.17), Vector3(0, -0.07, 0), sleeve_m)
+			_part(sh, _cylinder(0.066, 0.065, 0.018), Vector3(0, -0.155, 0), trim_m)  # cuff
+			_part(sh, _capsule(0.052, 0.3), Vector3(0, -0.15, 0), skin)
 	el_l = _joint(sh_l, Vector3(0, -0.29, 0))
 	el_r = _joint(sh_r, Vector3(0, -0.29, 0))
 	for el: Node3D in [el_l, el_r]:
-		_part(el, _capsule(0.04, 0.27), Vector3(0, -0.13, 0), sleeve_m if long_sleeves else skin)
-		_part(el, _sphere(0.048 if kit.has("gloves") else 0.042), Vector3(0, -0.29, 0), _m(gloves_c, 0.7))
-	hip_l = _joint(pelvis, Vector3(0.095, -0.06, 0))
-	hip_r = _joint(pelvis, Vector3(-0.095, -0.06, 0))
+		_part(el, _capsule(0.045, 0.27), Vector3(0, -0.12, 0), sleeve_m if long_sleeves else skin)
+		var hand := _part(el, _sphere(0.056 if gloves else 0.042), Vector3(0, -0.28, 0.005), _m(gloves_c, 0.6) if gloves else skin)
+		hand.scale = Vector3(0.75, 1.15, 1.0) if not gloves else Vector3(0.8, 1.1, 1.15)
+	hip_l = _joint(pelvis, Vector3(0.092, -0.07, 0))
+	hip_r = _joint(pelvis, Vector3(-0.092, -0.07, 0))
 	for hp: Node3D in [hip_l, hip_r]:
-		_part(hp, _cylinder(0.085, 0.078, 0.2), Vector3(0, -0.06, 0), shorts_m)
-		_part(hp, _capsule(0.072, 0.44), Vector3(0, -0.22, 0), skin)
-	kn_l = _joint(hip_l, Vector3(0, -0.44, 0))
-	kn_r = _joint(hip_r, Vector3(0, -0.44, 0))
+		_part(hp, _cylinder(0.088, 0.096, 0.2), Vector3(0.008 * signf(hp.position.x), -0.08, 0), shorts_m)
+		_part(hp, _capsule(0.07, 0.46), Vector3(0, -0.24, 0.005), skin)
+	kn_l = _joint(hip_l, Vector3(0, -0.45, 0))
+	kn_r = _joint(hip_r, Vector3(0, -0.45, 0))
 	for kn: Node3D in [kn_l, kn_r]:
-		_part(kn, _capsule(0.058, 0.42), Vector3(0, -0.21, 0), socks_m)
+		# Socks over the shin pads, the calf behind, a band at the top.
+		_part(kn, _cylinder(0.058, 0.04, 0.4), Vector3(0, -0.22, 0.005), socks_m)
+		_part(kn, _sphere(0.055), Vector3(0, -0.13, -0.022), socks_m, Vector3(0.95, 1.7, 0.9))
+		_part(kn, _cylinder(0.059, 0.059, 0.035), Vector3(0, -0.035, 0.005), trim_m)
 	ft_l = _joint(kn_l, Vector3(0, -0.43, 0))
 	ft_r = _joint(kn_r, Vector3(0, -0.43, 0))
 	for ft: Node3D in [ft_l, ft_r]:
-		_part(ft, _box(Vector3(0.09, 0.07, 0.25)), Vector3(0, -0.02, 0.05), boot_m)
+		var boot := _part(ft, _capsule(0.047, 0.27), Vector3(0, -0.035, 0.055), boot_m, Vector3(1.0, 0.72, 1.0))
+		boot.rotation.x = PI / 2.0
+		_part(ft, _box(Vector3(0.085, 0.015, 0.25)), Vector3(0, -0.068, 0.055), sole_m)
+	_joints = [body, pelvis, spine, head, sh_l, sh_r, el_l, el_r, hip_l, hip_r, kn_l, kn_r, ft_l, ft_r]
 
 	if shirt_number > 0:
 		var font := SystemFont.new()
-		font.font_names = PackedStringArray(["DejaVu Sans", "Helvetica Neue", "Arial"])
+		font.font_names = PackedStringArray(["DejaVu Sans Condensed", "DejaVu Sans", "Helvetica Neue", "Arial"])
 		font.font_weight = 800
+		var num_c := _c(kit.get("number", "#FFFFFF"))
 		number_label = Label3D.new()
 		number_label.text = str(shirt_number)
 		number_label.font = font
-		number_label.font_size = 72
-		number_label.pixel_size = 0.0028
-		number_label.modulate = _c(kit.get("number", "#FFFFFF"))
-		number_label.outline_size = 0
+		number_label.font_size = 96
+		number_label.pixel_size = 0.0021
+		number_label.modulate = num_c
+		number_label.outline_size = 6
+		number_label.outline_modulate = num_c.darkened(0.35) if num_c.v > 0.5 else num_c.lightened(0.2)
 		number_label.double_sided = false
 		number_label.shaded = true
-		number_label.position = Vector3(0, 0.33, -0.132)
+		number_label.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		number_label.position = Vector3(0, 0.25, -0.13)
 		number_label.rotation.y = PI
 		spine.add_child(number_label)
+		# The number small on the shorts, front left.
+		var short_num := number_label.duplicate() as Label3D
+		short_num.pixel_size = 0.0008
+		short_num.outline_size = 0
+		short_num.position = Vector3(0.07, -0.02, 0.119)
+		short_num.rotation.y = 0.0
+		pelvis.add_child(short_num)
 		if display_name != "":
 			name_label = Label3D.new()
 			name_label.text = display_name.to_upper()
 			name_label.font = font
-			name_label.font_size = 28
-			name_label.pixel_size = 0.0028
-			name_label.modulate = number_label.modulate
+			name_label.font_size = 40
+			name_label.pixel_size = 0.0015
+			name_label.width = 300
+			name_label.modulate = num_c
 			name_label.outline_size = 0
 			name_label.double_sided = false
 			name_label.shaded = true
-			name_label.position = Vector3(0, 0.47, -0.125)
-			name_label.rotation.y = PI
+			name_label.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+			name_label.position = Vector3(0, 0.395, -0.127)
+			name_label.rotation = Vector3(-0.08, PI, 0)
 			spine.add_child(name_label)
 	if official:
 		card = _part(el_r, _box(Vector3(0.07, 0.1, 0.01)), Vector3(0, -0.36, 0.02), _m(Color(1, 0.85, 0.1), 0.5))
 		card.visible = false
 		flag = _part(el_r, _box(Vector3(0.01, 0.3, 0.38)), Vector3(0, -0.4, 0.2), _m(Color(0.95, 0.85, 0.1), 0.6))
 		flag.visible = false
+	for l in [number_label, name_label]:
+		if l:
+			l.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_bake()
+
+
+# --- one skinned mesh ---------------------------------------------------------
+# The figure is built from primitives on a joint hierarchy (above), then
+# baked into a single skinned mesh: one draw call a player (two for a
+# patterned shirt) instead of forty. The joints stay as plain nodes; the
+# pose code moves them and [_sync] copies them onto the skeleton.
+
+var skel: Skeleton3D
+static var _player_shader: Shader
+
+
+func _rest_global(j: Node3D) -> Transform3D:
+	var t := j.transform
+	var p := j.get_parent()
+	while p != self and p != null:
+		t = (p as Node3D).transform * t
+		p = p.get_parent()
+	return t
+
+
+func _bake() -> void:
+	skel = Skeleton3D.new()
+	skel.name = "Skeleton"
+	add_child(skel)
+	var index := {}
+	for i in _joints.size():
+		var j := _joints[i]
+		skel.add_bone("b%d" % i)
+		index[j] = i
+		if i > 0:
+			skel.set_bone_parent(i, index[j.get_parent()])
+		skel.set_bone_rest(i, j.transform)
+	skel.reset_bone_poses()
+	var plain := {"v": PackedVector3Array(), "n": PackedVector3Array(), "c": PackedColorArray(), "b": PackedInt32Array(), "w": PackedFloat32Array(), "i": PackedInt32Array()}
+	var pattern := {"v": PackedVector3Array(), "n": PackedVector3Array(), "c": PackedColorArray(), "b": PackedInt32Array(), "w": PackedFloat32Array(), "i": PackedInt32Array()}
+	var pattern_m: Material = null
+	for i in _joints.size():
+		var j := _joints[i]
+		var jg := _rest_global(j)
+		for c in j.get_children():
+			if not (c is MeshInstance3D) or c == card or c == flag:
+				continue
+			var mi := c as MeshInstance3D
+			var m := mi.material_override as StandardMaterial3D
+			var col := m.albedo_color
+			col.a = m.roughness
+			var into := plain
+			if m.albedo_texture != null:
+				into = pattern
+				pattern_m = m
+			_append(into, mi.mesh, jg * mi.transform, col, i)
+			j.remove_child(mi)
+			mi.free()
+	if _player_shader == null:
+		_player_shader = load("res://shaders/player.gdshader")
+	var sm := ShaderMaterial.new()
+	sm.shader = _player_shader
+	var mesh := ArrayMesh.new()
+	for part in [plain, pattern]:
+		if (part["v"] as PackedVector3Array).is_empty():
+			continue
+		var arr := []
+		arr.resize(Mesh.ARRAY_MAX)
+		arr[Mesh.ARRAY_VERTEX] = part["v"]
+		arr[Mesh.ARRAY_NORMAL] = part["n"]
+		arr[Mesh.ARRAY_COLOR] = part["c"]
+		arr[Mesh.ARRAY_BONES] = part["b"]
+		arr[Mesh.ARRAY_WEIGHTS] = part["w"]
+		arr[Mesh.ARRAY_INDEX] = part["i"]
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		mesh.surface_set_material(mesh.get_surface_count() - 1, sm if part == plain else pattern_m)
+	var smi := MeshInstance3D.new()
+	smi.name = "Body"
+	smi.mesh = mesh
+	skel.add_child(smi)
+	smi.skeleton = NodePath("..")
+	smi.skin = skel.create_skin_from_rest_transforms()
+	_sync()
+
+
+static func _append(into: Dictionary, mesh: Mesh, xf: Transform3D, col: Color, bone: int) -> void:
+	var arr := mesh.surface_get_arrays(0)
+	var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var n: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+	var ind = arr[Mesh.ARRAY_INDEX]
+	var base: int = (into["v"] as PackedVector3Array).size()
+	var nb := xf.basis.inverse().transposed()
+	var pv: PackedVector3Array = into["v"]
+	var pn: PackedVector3Array = into["n"]
+	var pc: PackedColorArray = into["c"]
+	var pb: PackedInt32Array = into["b"]
+	var pw: PackedFloat32Array = into["w"]
+	var pi: PackedInt32Array = into["i"]
+	for k in v.size():
+		pv.append(xf * v[k])
+		pn.append((nb * n[k]).normalized())
+		pc.append(col)
+		pb.append_array([bone, 0, 0, 0])
+		pw.append_array([1.0, 0.0, 0.0, 0.0])
+	if ind == null or (ind as PackedInt32Array).is_empty():
+		for k in v.size():
+			pi.append(base + k)
+	else:
+		for k in (ind as PackedInt32Array):
+			pi.append(base + k)
+	into["v"] = pv
+	into["n"] = pn
+	into["c"] = pc
+	into["b"] = pb
+	into["w"] = pw
+	into["i"] = pi
+
+
+func _sync() -> void:
+	for i in _joints.size():
+		var j := _joints[i]
+		skel.set_bone_pose_position(i, j.position)
+		skel.set_bone_pose_rotation(i, j.quaternion)
+		skel.set_bone_pose_scale(i, j.scale)
+
+
+## Hair by style: 0 buzz, 1 short crop, 2 longer with volume, 3 shaved,
+## 4 tied back, 5 curls.
+func _hair(style: int, hair_m: Material, skin: Material) -> void:
+	match style:
+		0:
+			_part(head, _sphere(0.104), Vector3(0, 0.185, 0.0), hair_m, Vector3(0.9, 0.85, 1.0))
+		1:
+			_part(head, _sphere(0.108), Vector3(0, 0.195, -0.005), hair_m, Vector3(0.93, 0.85, 1.02))
+			_part(head, _sphere(0.05), Vector3(0, 0.25, 0.05), hair_m, Vector3(1.4, 0.7, 1.0))
+		2:
+			_part(head, _sphere(0.115), Vector3(0, 0.19, -0.015), hair_m, Vector3(0.98, 0.95, 1.05))
+			_part(head, _sphere(0.08), Vector3(0, 0.13, -0.06), hair_m, Vector3(1.2, 1.0, 0.8))
+		3:
+			pass
+		4:
+			_part(head, _sphere(0.107), Vector3(0, 0.19, -0.005), hair_m, Vector3(0.93, 0.86, 1.02))
+			_part(head, _sphere(0.04), Vector3(0, 0.22, -0.11), hair_m)
+		5:
+			_part(head, _sphere(0.122), Vector3(0, 0.205, -0.01), hair_m, Vector3(1.0, 0.92, 1.02))
+
+
+static func _fabric(c: Color, rough := 0.72) -> StandardMaterial3D:
+	# A kit's polyester: soft sheen at grazing angles (Forward+), no gloss.
+	var m := StandardMaterial3D.new()
+	m.albedo_color = c
+	m.roughness = rough
+	m.specular_mode = BaseMaterial3D.SPECULAR_SCHLICK_GGX
+	m.rim_enabled = true
+	m.rim = 0.25
+	m.rim_tint = 0.6
+	return m
+
+
+static func _skin_m(c: Color) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = c
+	m.roughness = 0.55
+	m.rim_enabled = true
+	m.rim = 0.15
+	m.rim_tint = 0.8
+	return m
 
 
 func _shirt_material(shirt: Color, kit: Dictionary) -> Material:
 	var pattern := str(kit.get("pattern", "plain"))
 	if pattern == "plain" or not kit.has("patternColour"):
-		return _m(shirt, 0.8)
+		return _fabric(shirt)
 	var band := _c(kit["patternColour"])
 	var img := Image.create(32, 32, false, Image.FORMAT_RGB8)
 	for y in 32:
@@ -178,12 +394,12 @@ func _shirt_material(shirt: Color, kit: Dictionary) -> Material:
 				"sash": on = absi(x - y) < 4
 				"chevron": on = absi((y + absi(x - 16)) % 16 - 8) < 3
 			img.set_pixel(x, y, band if on else shirt)
-	var m := StandardMaterial3D.new()
+	img.generate_mipmaps()
+	var m := _fabric(Color.WHITE)
 	m.albedo_texture = ImageTexture.create_from_image(img)
-	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	m.uv1_triplanar = true
 	m.uv1_scale = Vector3(2.4, 2.4, 2.4)
-	m.roughness = 0.8
 	return m
 
 
@@ -218,6 +434,44 @@ static func _part(parent: Node3D, mesh: Mesh, pos: Vector3, m: Material, scl := 
 static var _meshes := {}
 
 
+## A smooth body of elliptical sections: each ring [y, rx, rz, z offset],
+## capped at both ends. Cached by [key].
+static func _loft(key: String, rings: Array, seg: int) -> Mesh:
+	if _meshes.has(key):
+		return _meshes[key]
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var pts: Array = []
+	for r in rings:
+		var ring: Array = []
+		for i in seg:
+			var a := TAU * float(i) / seg
+			ring.append(Vector3(cos(a) * float(r[1]), float(r[0]), sin(a) * float(r[2]) + float(r[3])))
+		pts.append(ring)
+	for k in pts.size() - 1:
+		for i in seg:
+			var j := (i + 1) % seg
+			var a: Vector3 = pts[k][i]
+			var b: Vector3 = pts[k][j]
+			var c: Vector3 = pts[k + 1][j]
+			var d: Vector3 = pts[k + 1][i]
+			st.add_vertex(a); st.add_vertex(c); st.add_vertex(b)
+			st.add_vertex(a); st.add_vertex(d); st.add_vertex(c)
+	var lo: Array = pts[0]
+	var hi: Array = pts[pts.size() - 1]
+	var lc := Vector3(0, float(rings[0][0]), float(rings[0][3]))
+	var hc := Vector3(0, float(rings[rings.size() - 1][0]), float(rings[rings.size() - 1][3]))
+	for i in seg:
+		var j := (i + 1) % seg
+		st.add_vertex(lc); st.add_vertex(lo[i]); st.add_vertex(lo[j])
+		st.add_vertex(hc); st.add_vertex(hi[j]); st.add_vertex(hi[i])
+	st.index()
+	st.generate_normals()
+	var m := st.commit()
+	_meshes[key] = m
+	return m
+
+
 static func _cylinder(top: float, bottom: float, h: float) -> Mesh:
 	var key := "c%.3f_%.3f_%.3f" % [top, bottom, h]
 	if not _meshes.has(key):
@@ -225,7 +479,7 @@ static func _cylinder(top: float, bottom: float, h: float) -> Mesh:
 		c.top_radius = top
 		c.bottom_radius = bottom
 		c.height = h
-		c.radial_segments = 10
+		c.radial_segments = 12
 		c.rings = 1
 		_meshes[key] = c
 	return _meshes[key]
@@ -237,8 +491,8 @@ static func _capsule(r: float, h: float) -> Mesh:
 		var c := CapsuleMesh.new()
 		c.radius = r
 		c.height = h
-		c.radial_segments = 8
-		c.rings = 3
+		c.radial_segments = 10
+		c.rings = 4
 		_meshes[key] = c
 	return _meshes[key]
 
@@ -249,8 +503,8 @@ static func _sphere(r: float) -> Mesh:
 		var s := SphereMesh.new()
 		s.radius = r
 		s.height = 2.0 * r
-		s.radial_segments = 12
-		s.rings = 6
+		s.radial_segments = 14
+		s.rings = 8
 		_meshes[key] = s
 	return _meshes[key]
 
@@ -299,8 +553,44 @@ static func _ease(x: float) -> float:
 
 
 ## Poses the figure. [speed] in m/s along the ground, [dt] the frame's step,
-## [clock] the playback time (idle motion keyed to it).
+## [clock] the playback time (idle motion keyed to it). The new pose is
+## blended into the last (critically fast, so kicks still land on time);
+## a still frame (dt 0) snaps.
 func pose(name: String, phase: float, side: int, speed: float, dt: float, clock: float = 0.0) -> void:
+	var snap := dt <= 0.0 or _first
+	var k := 1.0 if snap else 1.0 - exp(-dt * BLEND_RATE)
+	speed_s = speed if snap else lerpf(speed_s, speed, 1.0 - exp(-dt * 6.0))
+	if absf(speed - speed_s) > 4.0:
+		speed_s = speed
+	var prev: Array = []
+	if not snap:
+		for j in _joints:
+			prev.append(j.rotation)
+		prev.append(body.position)
+		prev.append(pelvis.position)
+	_pose_target(name, phase, side, speed_s, dt, clock)
+	# Lean into a turn: the yaw rate times the speed.
+	var fam: String = FAMILY.get(name, "gait")
+	if dt > 0.0 and (fam == "gait" or fam == "celebrun"):
+		var turn := wrapf(rotation.y - _last_yaw, -PI, PI) / dt
+		var target := clampf(-turn * speed_s * 0.03, -0.3, 0.3)
+		lean_smooth = lerpf(lean_smooth, target, 1.0 - exp(-dt * 5.0))
+		body.rotation.z += lean_smooth
+	else:
+		lean_smooth = 0.0
+	_last_yaw = rotation.y
+	if not snap:
+		for i in _joints.size():
+			var r0: Vector3 = prev[i]
+			_joints[i].rotation = r0.lerp(_joints[i].rotation, k)
+		body.position = (prev[_joints.size()] as Vector3).lerp(body.position, k)
+		pelvis.position = (prev[_joints.size() + 1] as Vector3).lerp(pelvis.position, k)
+	_first = false
+	if skel:
+		_sync()
+
+
+func _pose_target(name: String, phase: float, side: int, speed: float, dt: float, clock: float = 0.0) -> void:
 	_reset()
 	var fam: String = FAMILY.get(name, "gait")
 	var stride_len := 1.1 + clampf(speed, 0.0, 9.0) * 0.17
@@ -461,6 +751,9 @@ func _gait(speed: float, a: float, t: float, name: String) -> void:
 		# Standing: breathing, the weight shifting.
 		var br := sin(t * 1.7) * 0.015
 		spine.rotation.x = 0.03 + br
+		# The weight shifting from foot to foot, the head looking about.
+		pelvis.rotation.z = sin(t * 0.45) * 0.035
+		head.rotation.y = sin(t * 0.31 + 1.0) * 0.25
 		_arm(sh_l, el_l, 0.05, 0.12, 0.25, true)
 		_arm(sh_r, el_r, 0.05, 0.12, 0.25, false)
 		_leg(hip_l, kn_l, ft_l, 0.03, 0.08)
@@ -469,17 +762,24 @@ func _gait(speed: float, a: float, t: float, name: String) -> void:
 		return
 	var ph := stride * TAU
 	var back := -1.0 if name == "backpedal" else 1.0
-	var swing := (0.32 + 0.62 * a) * back
+	# Walk to sprint: longer swing, a higher knee on the recovery, the
+	# heel kicked up behind, the body leaning in and bouncing twice a
+	# stride.
+	var swing := (0.3 + 0.6 * a) * back
 	var s := sin(ph)
-	_leg(hip_l, kn_l, ft_l, s * swing, (0.25 + 1.1 * a) * maxf(0.0, sin(ph + 1.6)) + 0.12)
-	_leg(hip_r, kn_r, ft_r, -s * swing, (0.25 + 1.1 * a) * maxf(0.0, sin(ph + PI + 1.6)) + 0.12)
-	var arm := 0.25 + 0.65 * a
-	_arm(sh_l, el_l, -s * arm, 0.1, 0.35 + 0.9 * a, true)
-	_arm(sh_r, el_r, s * arm, 0.1, 0.35 + 0.9 * a, false)
-	spine.rotation.x = (0.05 + 0.2 * a) * back
-	spine.rotation.y = s * 0.12 * a
-	pelvis.rotation.y = -s * 0.1 * a
-	pelvis.position.y = 0.97 - 0.05 * a + absf(cos(ph)) * 0.05 * a
+	var lift := 0.22 + 1.35 * a
+	_leg(hip_l, kn_l, ft_l, s * swing + 0.08 * a, lift * maxf(0.0, sin(ph + 1.7)) + 0.1 + 0.15 * a * maxf(0.0, -s))
+	_leg(hip_r, kn_r, ft_r, -s * swing + 0.08 * a, lift * maxf(0.0, sin(ph + PI + 1.7)) + 0.1 + 0.15 * a * maxf(0.0, s))
+	var arm := 0.22 + 0.7 * a
+	_arm(sh_l, el_l, -s * arm + 0.05, 0.1 + 0.05 * a, 0.3 + 1.05 * a, true)
+	_arm(sh_r, el_r, s * arm + 0.05, 0.1 + 0.05 * a, 0.3 + 1.05 * a, false)
+	spine.rotation.x = (0.04 + 0.14 * a) * back
+	spine.rotation.y = s * 0.14 * a
+	pelvis.rotation.y = -s * 0.12 * (0.3 + a)
+	pelvis.rotation.z = s * 0.04 * (1.0 - a)
+	body.rotation.x = 0.08 * a * back
+	head.rotation.x = -0.1 * a * back
+	pelvis.position.y = 0.97 - 0.06 * a + absf(cos(ph)) * (0.025 + 0.05 * a)
 	if name == "shuffle" or name == "keeperShuffle":
 		_leg(hip_l, kn_l, ft_l, 0.1, 0.4)
 		_leg(hip_r, kn_r, ft_r, 0.1, 0.4)
