@@ -23638,6 +23638,36 @@ abstract class AppLocalizations {
   /// **'Club'**
   String get editorPlayerClub;
 
+  /// Label of the player editor's block for the international caps and goals a player already has when a career starts.
+  ///
+  /// In en, this message translates to:
+  /// **'International history'**
+  String get editorPlayerHistory;
+
+  /// Help under the caps and goals fields of the player editor: what the numbers mean.
+  ///
+  /// In en, this message translates to:
+  /// **'The caps and goals he already has when a career starts. He goes on from there.'**
+  String get editorPlayerHistoryHint;
+
+  /// Error under the caps field of the player editor when the number is out of range.
+  ///
+  /// In en, this message translates to:
+  /// **'0 to {max}'**
+  String editorPlayerCapsRange(int max);
+
+  /// Error under the goals field of the player editor: more goals than the caps allow.
+  ///
+  /// In en, this message translates to:
+  /// **'At most {max} for these caps'**
+  String editorPlayerGoalsRange(int max);
+
+  /// A player's day-one caps or goals in a database are out of range.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: caps must be 0 to {caps} and goals 0 to {goals}, at most {perCap} a cap'**
+  String editorIssueHistory(String name, int caps, int goals, int perCap);
+
   /// A player with no club.
   ///
   /// In en, this message translates to:

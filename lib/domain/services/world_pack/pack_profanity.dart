@@ -50,6 +50,8 @@ WorldPack _mask(WorldPack p) {
           traits: pl.traits,
           unknownTraits: pl.unknownTraits,
           secondaries: pl.secondaries,
+          caps: pl.caps,
+          goals: pl.goals,
         ),
   ];
   List<String> names(List<String> list) {

@@ -15503,6 +15503,28 @@ class AppLocalizationsId extends AppLocalizations {
   String get editorPlayerClub => 'Klub';
 
   @override
+  String get editorPlayerHistory => 'Riwayat timnas';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'Caps dan gol yang sudah ia miliki saat karier dimulai. Ia melanjutkan dari situ.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return '0 sampai $max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'Paling banyak $max untuk caps ini';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: caps harus 0 sampai $caps dan gol 0 sampai $goals, paling banyak $perCap per laga';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'Tanpa klub';
 
   @override

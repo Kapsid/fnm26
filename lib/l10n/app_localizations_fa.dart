@@ -15583,6 +15583,28 @@ class AppLocalizationsFa extends AppLocalizations {
   String get editorPlayerClub => 'باشگاه';
 
   @override
+  String get editorPlayerHistory => 'سابقه ملی';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'بازی‌های ملی و گل‌هایی که در آغاز دوران دارد. از همان‌جا ادامه می‌دهد.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return '0 تا $max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'حداکثر $max برای این تعداد بازی';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: بازی‌های ملی باید 0 تا $caps و گل‌ها 0 تا $goals باشد، حداکثر $perCap در هر بازی';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'بازیکن آزاد';
 
   @override

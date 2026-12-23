@@ -15009,6 +15009,28 @@ class AppLocalizationsJa extends AppLocalizations {
   String get editorPlayerClub => 'クラブ';
 
   @override
+  String get editorPlayerHistory => '代表歴';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'キャリア開始時点ですでに持っているキャップ数とゴール数。そこから積み上げます。';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return '0〜$max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'このキャップ数では最大$max';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: キャップは0〜$caps、ゴールは0〜$goalsで、1試合あたり最大$perCapです';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'フリー';
 
   @override

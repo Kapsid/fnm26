@@ -15297,6 +15297,28 @@ class AppLocalizationsTh extends AppLocalizations {
   String get editorPlayerClub => 'สโมสร';
 
   @override
+  String get editorPlayerHistory => 'ประวัติทีมชาติ';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'จำนวนนัดและประตูที่เขามีอยู่แล้วเมื่อเริ่มอาชีพ แล้วนับต่อจากนั้น';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return '0 ถึง $max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'ไม่เกิน $max สำหรับจำนวนนัดนี้';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: จำนวนนัดต้องอยู่ระหว่าง 0 ถึง $caps และประตู 0 ถึง $goals ไม่เกิน $perCap ต่อนัด';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'ไม่มีสังกัด';
 
   @override

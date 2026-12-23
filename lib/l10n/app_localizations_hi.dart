@@ -15510,6 +15510,28 @@ class AppLocalizationsHi extends AppLocalizations {
   String get editorPlayerClub => 'क्लब';
 
   @override
+  String get editorPlayerHistory => 'अंतरराष्ट्रीय इतिहास';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'करियर शुरू होने पर उसके पास पहले से मौजूद कैप और गोल। वह वहीं से आगे बढ़ता है।';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return '0 से $max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'इन कैप के लिए अधिकतम $max';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: कैप 0 से $caps और गोल 0 से $goals होने चाहिए, प्रति कैप अधिकतम $perCap';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'फ़्री एजेंट';
 
   @override

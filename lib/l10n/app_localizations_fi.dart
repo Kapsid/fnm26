@@ -15669,6 +15669,28 @@ class AppLocalizationsFi extends AppLocalizations {
   String get editorPlayerClub => 'Seura';
 
   @override
+  String get editorPlayerHistory => 'Maajoukkuehistoria';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'Maaottelut ja maalit, jotka hänellä on jo uran alkaessa. Hän jatkaa niistä eteenpäin.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return '0–$max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'Enintään $max näillä maaotteluilla';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: maaotteluita on oltava 0–$caps ja maaleja 0–$goals, enintään $perCap ottelua kohden';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'Ei seuraa';
 
   @override

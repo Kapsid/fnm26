@@ -15439,6 +15439,28 @@ class AppLocalizationsVi extends AppLocalizations {
   String get editorPlayerClub => 'Câu lạc bộ';
 
   @override
+  String get editorPlayerHistory => 'Lịch sử đội tuyển';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'Số trận và bàn thắng cầu thủ đã có khi bắt đầu sự nghiệp. Anh ấy tiếp tục từ đó.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return 'Từ 0 đến $max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'Tối đa $max với số trận này';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: số trận phải từ 0 đến $caps và bàn thắng từ 0 đến $goals, tối đa $perCap mỗi trận';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'Tự do';
 
   @override

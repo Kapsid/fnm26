@@ -16012,6 +16012,28 @@ class AppLocalizationsRo extends AppLocalizations {
   String get editorPlayerClub => 'Club';
 
   @override
+  String get editorPlayerHistory => 'Istoric la națională';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'Selecțiile și golurile pe care le are deja la începutul unei cariere. Continuă de acolo.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return 'Între 0 și $max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'Cel mult $max pentru aceste selecții';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: selecțiile trebuie să fie între 0 și $caps, iar golurile între 0 și $goals, cel mult $perCap pe selecție';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'Liber de contract';
 
   @override

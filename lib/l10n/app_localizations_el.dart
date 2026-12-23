@@ -15682,6 +15682,28 @@ class AppLocalizationsEl extends AppLocalizations {
   String get editorPlayerClub => 'Σύλλογος';
 
   @override
+  String get editorPlayerHistory => 'Ιστορικό στην εθνική';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'Οι συμμετοχές και τα γκολ που έχει ήδη όταν ξεκινά μια καριέρα. Συνεχίζει από εκεί.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return 'Από 0 έως $max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'Έως $max για αυτές τις συμμετοχές';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: οι συμμετοχές πρέπει να είναι από 0 έως $caps και τα γκολ από 0 έως $goals, έως $perCap ανά συμμετοχή';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'Ελεύθερος';
 
   @override

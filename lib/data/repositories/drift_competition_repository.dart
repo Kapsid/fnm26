@@ -5,6 +5,7 @@
 import 'package:drift/drift.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/repositories/mappers.dart';
+import 'package:fnm/data/repositories/world_pack_repository.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
@@ -26,6 +27,8 @@ import 'package:fnm/domain/services/competition/schedule_generator.dart';
 import 'package:fnm/domain/services/competition/tournament_calendar.dart';
 import 'package:fnm/domain/services/match/big_game_difficulty.dart';
 import 'package:fnm/domain/services/player/growth_difficulty.dart';
+import 'package:fnm/domain/services/world_pack/world_pack.dart'
+    show PackHistory;
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/youth/youth_development.dart';
 
@@ -2320,11 +2323,53 @@ class DriftCompetitionRepository implements CompetitionRepository {
         .where((c) => kinds == null || kinds.contains(c.kind))
         .map((c) => c.id)
         .toSet();
-    if (compIds.isEmpty) return [];
+    // The whole chart (no competition named) counts the goals a player
+    // brought into the career from its world too; a competition's own chart
+    // only what was scored in it.
+    final whole = kind == null && confederation == null && kinds == null;
+    if (compIds.isEmpty && !whole) return [];
 
-    final list = await _scorerTally(careerId, compIds)
-      ..sort((a, b) => b.goals.compareTo(a.goals));
+    var list = compIds.isEmpty
+        ? <ScorerTally>[]
+        : await _scorerTally(careerId, compIds);
+    if (whole) list = await _withStartingGoals(careerId, list);
+    list.sort((a, b) => b.goals.compareTo(a.goals));
     return list.take(limit).toList();
+  }
+
+  /// [tally] with the goals each player brought into career [careerId] from
+  /// its world (`WorldPackRepository.startingHistory`) added, a man with
+  /// none since then after the rest; only those of [nationId] when given.
+  /// [tally] itself for a career that brought none (every default career).
+  Future<List<ScorerTally>> _withStartingGoals(
+    int careerId,
+    List<ScorerTally> tally, {
+    int? nationId,
+  }) async {
+    final history = await WorldPackRepository(_db).startingHistory(careerId);
+    if (history.isEmpty) return tally;
+    final extra = <int, PackHistory>{
+      for (final e in history.entries)
+        if (e.value.goals > 0 &&
+            (nationId == null || e.value.nationId == nationId))
+          e.key: e.value,
+    };
+    if (extra.isEmpty) return tally;
+    final out = [
+      for (final t in tally)
+        if (extra.remove(t.playerId) case final h?)
+          (playerId: t.playerId, nationId: t.nationId, goals: t.goals + h.goals)
+        else
+          t,
+    ];
+    for (final e in extra.entries) {
+      out.add((
+        playerId: e.key,
+        nationId: e.value.nationId,
+        goals: e.value.goals,
+      ));
+    }
+    return out;
   }
 
   @override
@@ -2359,11 +2404,14 @@ class DriftCompetitionRepository implements CompetitionRepository {
       tally[r.playerId] = (tally[r.playerId] ?? 0) + 1;
     }
 
-    final list =
-        tally.entries
-            .map((e) => (playerId: e.key, nationId: nationId, goals: e.value))
-            .toList()
-          ..sort((a, b) => b.goals.compareTo(a.goals));
+    var list = tally.entries
+        .map((e) => (playerId: e.key, nationId: nationId, goals: e.value))
+        .toList();
+    // Every competition: the goals his world gave him before day one too.
+    if (kind == null) {
+      list = await _withStartingGoals(careerId, list, nationId: nationId);
+    }
+    list.sort((a, b) => b.goals.compareTo(a.goals));
     return list.take(limit).toList();
   }
 

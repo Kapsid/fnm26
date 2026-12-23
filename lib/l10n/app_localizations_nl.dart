@@ -15678,6 +15678,28 @@ class AppLocalizationsNl extends AppLocalizations {
   String get editorPlayerClub => 'Club';
 
   @override
+  String get editorPlayerHistory => 'Interlandverleden';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'De interlands en doelpunten die hij al heeft als een carrière begint. Daar gaat hij op verder.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return '0 tot $max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'Hoogstens $max bij deze interlands';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: interlands moeten 0 tot $caps zijn en doelpunten 0 tot $goals, hoogstens $perCap per interland';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'Transfervrij';
 
   @override
