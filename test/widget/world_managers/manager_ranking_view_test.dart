@@ -17,6 +17,7 @@ ManagerRankEntry _e(
   bool active = true,
   List<RankMedal> medals = const [],
   int won = 0,
+  List<int> moyYears = const [],
 }) => ManagerRankEntry(
   managerId: id,
   isUser: user,
@@ -28,6 +29,7 @@ ManagerRankEntry _e(
   drawn: 1,
   lost: 1,
   nationalityCode: user ? null : 'GER',
+  moyYears: moyYears,
 );
 
 final List<ManagerRankEntry> _rows = [
@@ -44,6 +46,7 @@ final List<ManagerRankEntry> _rows = [
       ),
     ],
     won: 5,
+    moyYears: [2030, 2031],
   ),
   _e(4, 'Retired Coach', active: false, won: 2),
   _e(ManagerRanking.userId, 'Me Myself', user: true),
@@ -97,6 +100,35 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(enL.mgrRankNoMedals), findsOneWidget);
     expect(find.text('2030'), findsNothing);
+  });
+
+  testWidgets('Manager of the Year: a column and the record', (tester) async {
+    for (final size in [kPhoneSize, kTabletSize]) {
+      await _pump(tester, size: size);
+      expect(find.byKey(ManagerRankingView.moyHeadKey), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(ManagerRankingView.moyKey(3)),
+          matching: find.text('2'),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: find.byKey(ManagerRankingView.moyKey(4)),
+          matching: find.text('-'),
+        ),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    }
+    await tester.tap(find.byKey(ManagerRankingView.rowKey(3)));
+    await tester.pumpAndSettle();
+    expect(find.byKey(ManagerRankingView.moyDetailKey), findsOneWidget);
+    expect(find.textContaining('2030, 2031'), findsOneWidget);
+    await tester.tap(find.byKey(ManagerRankingView.rowKey(4)));
+    await tester.pumpAndSettle();
+    expect(find.byKey(ManagerRankingView.moyDetailKey), findsNothing);
   });
 
   testWidgets('games played show on a tablet, not a phone', (tester) async {

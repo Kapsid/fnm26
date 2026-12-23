@@ -35,6 +35,11 @@ class ManagerRankingView extends ConsumerStatefulWidget {
   static const Key allChipKey = Key('managers.ranking.all');
   static const Key youKey = Key('managers.ranking.you');
   static const Key profileKey = Key('managers.ranking.profile');
+  static const Key moyHeadKey = Key('managers.ranking.moy.head');
+  static const Key moyDetailKey = Key('managers.ranking.moy.detail');
+
+  /// A row's Manager of the Year count cell.
+  static Key moyKey(int managerId) => Key('managers.ranking.moy.$managerId');
 
   /// A row's key, by its manager ([ManagerRanking.userId] for the player).
   static Key rowKey(int managerId) => Key('managers.ranking.row.$managerId');
@@ -174,6 +179,7 @@ class _ManagerRankingViewState extends ConsumerState<ManagerRankingView> {
 
   static const double _rankW = 36;
   static const double _medalW = 28;
+  static const double _moyW = 30;
   static const double _ptsW = 44;
   static const double _numW = 40;
   static const double _pctW = 52;
@@ -206,6 +212,21 @@ class _ManagerRankingViewState extends ConsumerState<ManagerRankingView> {
           _medalHead(AppColors.medalGold),
           _medalHead(AppColors.medalSilver),
           _medalHead(AppColors.medalBronze),
+          SizedBox(
+            width: _moyW,
+            child: Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: Tooltip(
+                message: l.galaCatManager,
+                child: const Icon(
+                  Icons.emoji_events_outlined,
+                  key: ManagerRankingView.moyHeadKey,
+                  size: 14,
+                  color: AppColors.onSurfaceVariant,
+                ),
+              ),
+            ),
+          ),
           cell(l.mgrRankColPoints, _ptsW),
           if (wide) cell(l.mgrRankColPlayed, _numW),
           cell(l.mgrRankColWinPct, _pctW),
@@ -295,6 +316,17 @@ class _ManagerRankingViewState extends ConsumerState<ManagerRankingView> {
                   cell('${e.gold}', _medalW),
                   cell('${e.silver}', _medalW),
                   cell('${e.bronze}', _medalW),
+                  SizedBox(
+                    key: ManagerRankingView.moyKey(e.managerId),
+                    width: _moyW,
+                    child: Text(
+                      e.moy == 0 ? '-' : '${e.moy}',
+                      style: e.moy == 0
+                          ? num.copyWith(color: AppColors.onSurfaceVariant)
+                          : num.copyWith(color: AppColors.primary),
+                      textAlign: TextAlign.end,
+                    ),
+                  ),
                   cell(
                     '${e.points}',
                     _ptsW,
@@ -354,6 +386,29 @@ class _ManagerRankingViewState extends ConsumerState<ManagerRankingView> {
             '  ·  ${l.mgrRankColPoints} ${e.points}',
             style: muted,
           ),
+          if (e.moy > 0) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Row(
+              key: ManagerRankingView.moyDetailKey,
+              children: [
+                const Icon(
+                  Icons.emoji_events_outlined,
+                  size: 14,
+                  color: AppColors.primary,
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Text(
+                    '${l.galaCatManager}  ×${e.moy}'
+                    '  (${e.moyYears.join(', ')})',
+                    style: AppTypography.bodySmall,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
+          ],
           const SizedBox(height: AppSpacing.xs),
           if (e.medals.isEmpty)
             Text(l.mgrRankNoMedals, style: muted)

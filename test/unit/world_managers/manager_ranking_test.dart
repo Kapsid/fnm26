@@ -3,6 +3,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/world_manager.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/awards/manager_of_year.dart';
 import 'package:fnm/domain/services/world_managers/manager_ranking.dart';
 import 'package:fnm/features/world_managers/manager_ranking_providers.dart';
 
@@ -212,6 +213,55 @@ void main() {
       final byId = {for (final e in rows) e.managerId: e};
       expect(byId[10]!.gold, 1);
       expect(byId[12]!.silver, 1);
+    });
+    test('counts Manager of the Year awards, a tie-break after titles', () {
+      ({int year, MoyPlace winner}) won(int year, int key) => (
+        year: year,
+        winner: (
+          rank: 1,
+          key: key,
+          nationId: 0,
+          own: key == ManagerOfYear.userKey,
+          name: 'X',
+          score: 0,
+          won: 0,
+          drawn: 0,
+          lost: 0,
+          titles: 0,
+          bestTitle: MoyTitle.none,
+          rise: 0,
+        ),
+      );
+      final rows = buildManagerRanking(
+        honours: honours,
+        world: world,
+        fixtures: fixtures,
+        kindByCompetition: const {
+          100: CompetitionKind.worldCupFinals,
+          200: CompetitionKind.nationsLeague,
+          300: CompetitionKind.friendly,
+        },
+        stints: const {0: 1},
+        currentNationId: 1,
+        userName: 'Me',
+        userNationalityId: 1,
+        today: DateTime(2030, 8),
+        moyWinners: [
+          won(2030, 13),
+          won(2029, ManagerOfYear.userKey),
+          won(2027, 13),
+        ],
+      );
+      final byId = {for (final e in rows) e.managerId: e};
+      expect(byId[13]!.moy, 2);
+      expect(byId[13]!.moyYears, [2027, 2030]);
+      expect(byId[ManagerRanking.userId]!.moy, 1);
+      expect(byId[10]!.moy, 0);
+      // Level on points and titles: the awards put 13 ahead of 10's draw.
+      final ids = [for (final e in rows) e.managerId];
+      expect(ids.indexOf(13), lessThan(ids.indexOf(10)));
+      // Points still come first.
+      expect(ids.take(3), [11, ManagerRanking.userId, 12]);
     });
   });
 }

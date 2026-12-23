@@ -317,6 +317,11 @@ Future<List<TeamCardPlayer>> _lineup(
 ) async {
   final comp = ref.read(competitionRepositoryProvider);
   final repo = ref.read(playerRepositoryProvider);
+  // The fixed numbers the senior side holds (read only: the card numbers
+  // nobody).
+  final numbers = await ref
+      .read(shirtNumberRepositoryProvider)
+      .numbers(career.id);
   final players = <int, TeamCardPlayer>{};
   Future<void> resolve(int id) async {
     if (players.containsKey(id)) return;
@@ -326,6 +331,7 @@ Future<List<TeamCardPlayer>> _lineup(
       playerId: p.id,
       name: p.name,
       position: p.position,
+      number: numbers[p.id],
     );
   }
 
