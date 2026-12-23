@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Vous voulez soutenir le jeu au-delà d’Illimité ? Ce studio est symbolique : il ne change rien au jeu, il ajoute seulement des visuels.",
   "studioCardsAllCareers": "Toutes",
   "absenceUndrawnMatchIn": "{competition} (tirage à venir)",
-  "absenceUndrawnMatch": "un match pas encore tiré au sort"
+  "absenceUndrawnMatch": "un match pas encore tiré au sort",
+  "shirtNumberTitle": "Numéro de maillot",
+  "shirtNumberSwapHint": "Choisissez un numéro libre, ou un numéro pris pour l’échanger avec son titulaire.",
+  "shirtNumberSemantics": "Numéro de maillot {number}"
 }

@@ -23924,4 +23924,16 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'بازی‌ای که هنوز قرعه‌کشی نشده';
+
+  @override
+  String get shirtNumberTitle => 'شماره پیراهن';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'یک شماره آزاد انتخاب کنید، یا شماره‌ای گرفته‌شده را تا با صاحبش جابه‌جا شود.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'شماره پیراهن $number';
+  }
 }

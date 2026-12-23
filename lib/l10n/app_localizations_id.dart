@@ -23852,4 +23852,16 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'laga yang belum diundi';
+
+  @override
+  String get shirtNumberTitle => 'Nomor punggung';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Pilih nomor yang kosong, atau nomor terpakai untuk ditukar dengan pemiliknya.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Nomor punggung $number';
+  }
 }

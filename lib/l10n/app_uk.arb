@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Хочеш підтримати гру й після Unlimited? Це символічна студія: вона нічого не змінює в грі, лише додає оформлення.",
   "studioCardsAllCareers": "Усі",
   "absenceUndrawnMatchIn": "{competition} (жеребкування попереду)",
-  "absenceUndrawnMatch": "матч, який ще не визначило жеребкування"
+  "absenceUndrawnMatch": "матч, який ще не визначило жеребкування",
+  "shirtNumberTitle": "Ігровий номер",
+  "shirtNumberSwapHint": "Виберіть вільний номер або зайнятий, щоб помінятися з його власником.",
+  "shirtNumberSemantics": "Ігровий номер {number}"
 }

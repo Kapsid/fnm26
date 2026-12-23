@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Vil du støtte spillet utover Unlimited? Dette er et symbolsk studio: det endrer ingenting i spillet, det legger bare til det visuelle.",
   "studioCardsAllCareers": "Alle",
   "absenceUndrawnMatchIn": "{competition} (trekning gjenstår)",
-  "absenceUndrawnMatch": "en kamp som ennå ikke er trukket"
+  "absenceUndrawnMatch": "en kamp som ennå ikke er trukket",
+  "shirtNumberTitle": "Draktnummer",
+  "shirtNumberSwapHint": "Velg et ledig nummer, eller et som er tatt for å bytte med spilleren som har det.",
+  "shirtNumberSemantics": "Draktnummer {number}"
 }

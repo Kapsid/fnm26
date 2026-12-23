@@ -24027,4 +24027,16 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'мач, който още не е изтеглен';
+
+  @override
+  String get shirtNumberTitle => 'Номер на фланелката';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Изберете свободен номер или зает, за да го размените с притежателя му.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Номер на фланелката $number';
+  }
 }

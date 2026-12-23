@@ -23994,4 +23994,16 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'isang laban na hindi pa nabubunot';
+
+  @override
+  String get shirtNumberTitle => 'Numero ng jersey';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Pumili ng bakanteng numero, o ng kinuha na para ipagpalit sa may-ari nito.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Numero ng jersey $number';
+  }
 }

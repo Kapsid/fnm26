@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "هل تريد دعم اللعبة إلى ما بعد الإصدار غير المحدود؟ هذا استوديو رمزي: لا يغيّر شيئًا في اللعبة، بل يضيف لمسات بصرية فقط.",
   "studioCardsAllCareers": "الكل",
   "absenceUndrawnMatchIn": "{competition} (القرعة قادمة)",
-  "absenceUndrawnMatch": "مباراة لم تُسحب قرعتها بعد"
+  "absenceUndrawnMatch": "مباراة لم تُسحب قرعتها بعد",
+  "shirtNumberTitle": "رقم القميص",
+  "shirtNumberSwapHint": "اختر رقمًا شاغرًا، أو رقمًا محجوزًا لتبادله مع صاحبه.",
+  "shirtNumberSemantics": "رقم القميص {number}"
 }

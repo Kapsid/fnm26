@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Желиш ли да подржиш игру и после Unlimited? Ово је симболичан студио: ништа не мења у игри, само додаје визуелне елементе.",
   "studioCardsAllCareers": "Све",
   "absenceUndrawnMatchIn": "{competition} (жреб тек следи)",
-  "absenceUndrawnMatch": "утакмица која још није извучена"
+  "absenceUndrawnMatch": "утакмица која још није извучена",
+  "shirtNumberTitle": "Broj na dresu",
+  "shirtNumberSwapHint": "Izaberite slobodan broj ili zauzet da ga zamenite sa njegovim nosiocem.",
+  "shirtNumberSemantics": "Broj na dresu {number}"
 }

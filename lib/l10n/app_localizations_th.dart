@@ -23572,4 +23572,16 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'นัดที่ยังไม่ได้จับสลาก';
+
+  @override
+  String get shirtNumberTitle => 'หมายเลขเสื้อ';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'เลือกหมายเลขที่ว่าง หรือหมายเลขที่มีคนใช้แล้วเพื่อสลับกับเจ้าของ';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'หมายเลขเสื้อ $number';
+  }
 }

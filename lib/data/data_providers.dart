@@ -15,6 +15,7 @@ import 'package:fnm/data/repositories/drift_player_repository.dart';
 import 'package:fnm/data/repositories/drift_ranking_release_repository.dart';
 import 'package:fnm/data/repositories/drift_ranking_repository.dart';
 import 'package:fnm/data/repositories/drift_seed_ranking_repository.dart';
+import 'package:fnm/data/repositories/drift_shirt_number_repository.dart';
 import 'package:fnm/data/repositories/drift_squad_repository.dart';
 import 'package:fnm/data/repositories/drift_stadium_repository.dart';
 import 'package:fnm/data/repositories/drift_tactic_familiarity_repository.dart';
@@ -34,6 +35,7 @@ import 'package:fnm/domain/repositories/player_repository.dart';
 import 'package:fnm/domain/repositories/ranking_release_repository.dart';
 import 'package:fnm/domain/repositories/ranking_repository.dart';
 import 'package:fnm/domain/repositories/seed_ranking_repository.dart';
+import 'package:fnm/domain/repositories/shirt_number_repository.dart';
 import 'package:fnm/domain/repositories/squad_repository.dart';
 import 'package:fnm/domain/repositories/stadium_repository.dart';
 import 'package:fnm/domain/repositories/tactic_familiarity_repository.dart';
@@ -169,6 +171,12 @@ final tacticLibraryRepositoryProvider = Provider<TacticLibraryRepository>(
 
 final squadRepositoryProvider = Provider<SquadRepository>(
   (ref) => DriftSquadRepository(ref.watch(appDatabaseProvider)),
+);
+
+/// The shirt numbers of the manager's side (schema 68); the youth sides'
+/// scopes bind it to theirs.
+final shirtNumberRepositoryProvider = Provider<ShirtNumberRepository>(
+  (ref) => DriftShirtNumberRepository(ref.watch(appDatabaseProvider)),
 );
 
 final absenceRepositoryProvider = Provider<AbsenceRepository>(

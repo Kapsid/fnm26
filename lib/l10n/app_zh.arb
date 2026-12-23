@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "想在无限版之外继续支持游戏吗？这是一个象征性的工作室：它不会改变游戏中的任何内容，只会增加视觉效果。",
   "studioCardsAllCareers": "全部",
   "absenceUndrawnMatchIn": "{competition}（待抽签）",
-  "absenceUndrawnMatch": "尚未抽签的比赛"
+  "absenceUndrawnMatch": "尚未抽签的比赛",
+  "shirtNumberTitle": "球衣号码",
+  "shirtNumberSwapHint": "选择一个空号，或选择已被占用的号码与其持有者互换。",
+  "shirtNumberSemantics": "球衣号码 {number}"
 }

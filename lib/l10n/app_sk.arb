@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Chcete hru podporiť aj po Unlimited? Toto je symbolické štúdio: hru nijako nemení, len pridáva vizuály.",
   "studioCardsAllCareers": "Všetky",
   "absenceUndrawnMatchIn": "{competition} (žreb ešte len bude)",
-  "absenceUndrawnMatch": "zápas, ktorý ešte nebol vyžrebovaný"
+  "absenceUndrawnMatch": "zápas, ktorý ešte nebol vyžrebovaný",
+  "shirtNumberTitle": "Číslo dresu",
+  "shirtNumberSwapHint": "Vyberte voľné číslo alebo obsadené a vymeňte ho s jeho držiteľom.",
+  "shirtNumberSemantics": "Číslo dresu {number}"
 }

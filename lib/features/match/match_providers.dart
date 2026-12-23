@@ -41,6 +41,7 @@ import 'package:fnm/domain/services/player/player_traits.dart';
 import 'package:fnm/domain/services/press/fan_mood.dart';
 import 'package:fnm/domain/services/squad/condition.dart';
 import 'package:fnm/domain/services/squad/friendly_rotation.dart';
+import 'package:fnm/domain/services/squad/shirt_numbers.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/career_pool.dart';
@@ -247,7 +248,13 @@ class MatchPreview {
     this.crowdAtmosphere,
     this.pitch = 100,
     this.replayIfLevel = false,
+    this.shirtNumbers = const {},
   });
+
+  /// The manager's squad's fixed shirt numbers (player id -> number; see
+  /// `ShirtNumbering`), empty where his side has none (a Classic Cup). Display
+  /// only: the engine never reads them. See `matchShirtNumbers`.
+  final Map<int, int> shirtNumbers;
 
   /// The engine's balance for this match ([MatchBalance.v3] in a `balance3`
   /// cycle): every (re-)sim plays on it, so a change on the live screen
@@ -957,6 +964,12 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
     balance: balance,
     crowdAtmosphere: home?.atmosphere,
     pitch: home?.pitch ?? 100,
+    shirtNumbers: await numberSquad(
+      ref.read(shirtNumberRepositoryProvider),
+      careerId,
+      calledUp,
+      persist: callUps.isNotEmpty,
+    ),
   );
 });
 

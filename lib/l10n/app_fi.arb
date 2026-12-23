@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Haluatko tukea peliä vielä Unlimitedin jälkeenkin? Tämä on symbolinen studio: se ei muuta pelissä mitään, se vain lisää visuaalista ilmettä.",
   "studioCardsAllCareers": "Kaikki",
   "absenceUndrawnMatchIn": "{competition} (arvonta tulossa)",
-  "absenceUndrawnMatch": "ottelu, jota ei ole vielä arvottu"
+  "absenceUndrawnMatch": "ottelu, jota ei ole vielä arvottu",
+  "shirtNumberTitle": "Pelinumero",
+  "shirtNumberSwapHint": "Valitse vapaa numero tai varattu, jolloin se vaihdetaan sen haltijan kanssa.",
+  "shirtNumberSemantics": "Pelinumero {number}"
 }

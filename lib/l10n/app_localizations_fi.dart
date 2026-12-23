@@ -24032,4 +24032,16 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'ottelu, jota ei ole vielä arvottu';
+
+  @override
+  String get shirtNumberTitle => 'Pelinumero';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Valitse vapaa numero tai varattu, jolloin se vaihdetaan sen haltijan kanssa.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Pelinumero $number';
+  }
 }

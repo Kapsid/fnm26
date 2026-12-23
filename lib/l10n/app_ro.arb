@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Vrei să sprijini jocul și dincolo de Unlimited? Acesta este un studio simbolic: nu schimbă nimic în joc, doar adaugă elemente vizuale.",
   "studioCardsAllCareers": "Toate",
   "absenceUndrawnMatchIn": "{competition} (tragerea la sorți urmează)",
-  "absenceUndrawnMatch": "un meci încă netras la sorți"
+  "absenceUndrawnMatch": "un meci încă netras la sorți",
+  "shirtNumberTitle": "Număr pe tricou",
+  "shirtNumberSwapHint": "Alege un număr liber sau unul ocupat pentru a-l schimba cu deținătorul lui.",
+  "shirtNumberSemantics": "Număr pe tricou {number}"
 }

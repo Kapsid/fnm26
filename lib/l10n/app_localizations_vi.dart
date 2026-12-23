@@ -23795,4 +23795,16 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'một trận đấu chưa được bốc thăm';
+
+  @override
+  String get shirtNumberTitle => 'Số áo';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Chọn một số còn trống, hoặc một số đã có người để đổi với cầu thủ đó.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Số áo $number';
+  }
 }

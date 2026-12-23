@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Oyunu Unlimited'ın ötesinde de desteklemek ister misin? Bu sembolik bir stüdyo: oyunda hiçbir şeyi değiştirmez, yalnızca görsel öğeler ekler.",
   "studioCardsAllCareers": "Tümü",
   "absenceUndrawnMatchIn": "{competition} (kura henüz çekilmedi)",
-  "absenceUndrawnMatch": "kurası henüz çekilmemiş bir maç"
+  "absenceUndrawnMatch": "kurası henüz çekilmemiş bir maç",
+  "shirtNumberTitle": "Forma numarası",
+  "shirtNumberSwapHint": "Boş bir numara seçin ya da sahibiyle değiştirmek için dolu bir numara seçin.",
+  "shirtNumberSemantics": "Forma numarası {number}"
 }

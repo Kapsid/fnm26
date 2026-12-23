@@ -28107,6 +28107,321 @@ class GrowthBoostsCompanion extends UpdateCompanion<GrowthBoostRow> {
   }
 }
 
+class $ShirtNumbersTable extends ShirtNumbers
+    with TableInfo<$ShirtNumbersTable, ShirtNumberRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ShirtNumbersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _careerIdMeta = const VerificationMeta(
+    'careerId',
+  );
+  @override
+  late final GeneratedColumn<int> careerId = GeneratedColumn<int>(
+    'career_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES careers (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _teamIdMeta = const VerificationMeta('teamId');
+  @override
+  late final GeneratedColumn<int> teamId = GeneratedColumn<int>(
+    'team_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _playerIdMeta = const VerificationMeta(
+    'playerId',
+  );
+  @override
+  late final GeneratedColumn<int> playerId = GeneratedColumn<int>(
+    'player_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _numberMeta = const VerificationMeta('number');
+  @override
+  late final GeneratedColumn<int> number = GeneratedColumn<int>(
+    'number',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [careerId, teamId, playerId, number];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'shirt_numbers';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ShirtNumberRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('career_id')) {
+      context.handle(
+        _careerIdMeta,
+        careerId.isAcceptableOrUnknown(data['career_id']!, _careerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_careerIdMeta);
+    }
+    if (data.containsKey('team_id')) {
+      context.handle(
+        _teamIdMeta,
+        teamId.isAcceptableOrUnknown(data['team_id']!, _teamIdMeta),
+      );
+    }
+    if (data.containsKey('player_id')) {
+      context.handle(
+        _playerIdMeta,
+        playerId.isAcceptableOrUnknown(data['player_id']!, _playerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_playerIdMeta);
+    }
+    if (data.containsKey('number')) {
+      context.handle(
+        _numberMeta,
+        number.isAcceptableOrUnknown(data['number']!, _numberMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_numberMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {careerId, teamId, playerId};
+  @override
+  ShirtNumberRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ShirtNumberRow(
+      careerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}career_id'],
+      )!,
+      teamId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}team_id'],
+      )!,
+      playerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}player_id'],
+      )!,
+      number: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}number'],
+      )!,
+    );
+  }
+
+  @override
+  $ShirtNumbersTable createAlias(String alias) {
+    return $ShirtNumbersTable(attachedDatabase, alias);
+  }
+}
+
+class ShirtNumberRow extends DataClass implements Insertable<ShirtNumberRow> {
+  final int careerId;
+
+  /// The side: 0 for the senior side, a youth team id for the U-21 or U-19
+  /// (as [CallUps.teamId]).
+  final int teamId;
+  final int playerId;
+  final int number;
+  const ShirtNumberRow({
+    required this.careerId,
+    required this.teamId,
+    required this.playerId,
+    required this.number,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['career_id'] = Variable<int>(careerId);
+    map['team_id'] = Variable<int>(teamId);
+    map['player_id'] = Variable<int>(playerId);
+    map['number'] = Variable<int>(number);
+    return map;
+  }
+
+  ShirtNumbersCompanion toCompanion(bool nullToAbsent) {
+    return ShirtNumbersCompanion(
+      careerId: Value(careerId),
+      teamId: Value(teamId),
+      playerId: Value(playerId),
+      number: Value(number),
+    );
+  }
+
+  factory ShirtNumberRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ShirtNumberRow(
+      careerId: serializer.fromJson<int>(json['careerId']),
+      teamId: serializer.fromJson<int>(json['teamId']),
+      playerId: serializer.fromJson<int>(json['playerId']),
+      number: serializer.fromJson<int>(json['number']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'careerId': serializer.toJson<int>(careerId),
+      'teamId': serializer.toJson<int>(teamId),
+      'playerId': serializer.toJson<int>(playerId),
+      'number': serializer.toJson<int>(number),
+    };
+  }
+
+  ShirtNumberRow copyWith({
+    int? careerId,
+    int? teamId,
+    int? playerId,
+    int? number,
+  }) => ShirtNumberRow(
+    careerId: careerId ?? this.careerId,
+    teamId: teamId ?? this.teamId,
+    playerId: playerId ?? this.playerId,
+    number: number ?? this.number,
+  );
+  ShirtNumberRow copyWithCompanion(ShirtNumbersCompanion data) {
+    return ShirtNumberRow(
+      careerId: data.careerId.present ? data.careerId.value : this.careerId,
+      teamId: data.teamId.present ? data.teamId.value : this.teamId,
+      playerId: data.playerId.present ? data.playerId.value : this.playerId,
+      number: data.number.present ? data.number.value : this.number,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ShirtNumberRow(')
+          ..write('careerId: $careerId, ')
+          ..write('teamId: $teamId, ')
+          ..write('playerId: $playerId, ')
+          ..write('number: $number')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(careerId, teamId, playerId, number);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ShirtNumberRow &&
+          other.careerId == this.careerId &&
+          other.teamId == this.teamId &&
+          other.playerId == this.playerId &&
+          other.number == this.number);
+}
+
+class ShirtNumbersCompanion extends UpdateCompanion<ShirtNumberRow> {
+  final Value<int> careerId;
+  final Value<int> teamId;
+  final Value<int> playerId;
+  final Value<int> number;
+  final Value<int> rowid;
+  const ShirtNumbersCompanion({
+    this.careerId = const Value.absent(),
+    this.teamId = const Value.absent(),
+    this.playerId = const Value.absent(),
+    this.number = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ShirtNumbersCompanion.insert({
+    required int careerId,
+    this.teamId = const Value.absent(),
+    required int playerId,
+    required int number,
+    this.rowid = const Value.absent(),
+  }) : careerId = Value(careerId),
+       playerId = Value(playerId),
+       number = Value(number);
+  static Insertable<ShirtNumberRow> custom({
+    Expression<int>? careerId,
+    Expression<int>? teamId,
+    Expression<int>? playerId,
+    Expression<int>? number,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (careerId != null) 'career_id': careerId,
+      if (teamId != null) 'team_id': teamId,
+      if (playerId != null) 'player_id': playerId,
+      if (number != null) 'number': number,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ShirtNumbersCompanion copyWith({
+    Value<int>? careerId,
+    Value<int>? teamId,
+    Value<int>? playerId,
+    Value<int>? number,
+    Value<int>? rowid,
+  }) {
+    return ShirtNumbersCompanion(
+      careerId: careerId ?? this.careerId,
+      teamId: teamId ?? this.teamId,
+      playerId: playerId ?? this.playerId,
+      number: number ?? this.number,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (careerId.present) {
+      map['career_id'] = Variable<int>(careerId.value);
+    }
+    if (teamId.present) {
+      map['team_id'] = Variable<int>(teamId.value);
+    }
+    if (playerId.present) {
+      map['player_id'] = Variable<int>(playerId.value);
+    }
+    if (number.present) {
+      map['number'] = Variable<int>(number.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ShirtNumbersCompanion(')
+          ..write('careerId: $careerId, ')
+          ..write('teamId: $teamId, ')
+          ..write('playerId: $playerId, ')
+          ..write('number: $number, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -28194,6 +28509,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final $YouthWatchlistTable youthWatchlist = $YouthWatchlistTable(this);
   late final $GrowthBoostsTable growthBoosts = $GrowthBoostsTable(this);
+  late final $ShirtNumbersTable shirtNumbers = $ShirtNumbersTable(this);
   late final Index managerSpellsNation = Index(
     'manager_spells_nation',
     'CREATE INDEX manager_spells_nation ON manager_spells (career_id, nation_id)',
@@ -28260,6 +28576,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     youthDevCredits,
     youthWatchlist,
     growthBoosts,
+    shirtNumbers,
     managerSpellsNation,
   ];
   @override
@@ -28634,6 +28951,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('growth_boosts', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'careers',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('shirt_numbers', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -30456,6 +30780,24 @@ final class $$CareersTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$ShirtNumbersTable, List<ShirtNumberRow>>
+  _shirtNumbersRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.shirtNumbers,
+    aliasName: 'careers__id__shirt_numbers__career_id',
+  );
+
+  $$ShirtNumbersTableProcessedTableManager get shirtNumbersRefs {
+    final manager = $$ShirtNumbersTableTableManager(
+      $_db,
+      $_db.shirtNumbers,
+    ).filter((f) => f.careerId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_shirtNumbersRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$CareersTableFilterComposer
@@ -31788,6 +32130,31 @@ class $$CareersTableFilterComposer
           }) => $$GrowthBoostsTableFilterComposer(
             $db: $db,
             $table: $db.growthBoosts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> shirtNumbersRefs(
+    Expression<bool> Function($$ShirtNumbersTableFilterComposer f) f,
+  ) {
+    final $$ShirtNumbersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.shirtNumbers,
+      getReferencedColumn: (t) => t.careerId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ShirtNumbersTableFilterComposer(
+            $db: $db,
+            $table: $db.shirtNumbers,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -33294,6 +33661,31 @@ class $$CareersTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> shirtNumbersRefs<T extends Object>(
+    Expression<T> Function($$ShirtNumbersTableAnnotationComposer a) f,
+  ) {
+    final $$ShirtNumbersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.shirtNumbers,
+      getReferencedColumn: (t) => t.careerId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ShirtNumbersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.shirtNumbers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$CareersTableTableManager
@@ -33358,6 +33750,7 @@ class $$CareersTableTableManager
             bool youthDevCreditsRefs,
             bool youthWatchlistRefs,
             bool growthBoostsRefs,
+            bool shirtNumbersRefs,
           })
         > {
   $$CareersTableTableManager(_$AppDatabase db, $CareersTable table)
@@ -33545,6 +33938,7 @@ class $$CareersTableTableManager
                 youthDevCreditsRefs = false,
                 youthWatchlistRefs = false,
                 growthBoostsRefs = false,
+                shirtNumbersRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -33596,6 +33990,7 @@ class $$CareersTableTableManager
                     if (youthDevCreditsRefs) db.youthDevCredits,
                     if (youthWatchlistRefs) db.youthWatchlist,
                     if (growthBoostsRefs) db.growthBoosts,
+                    if (shirtNumbersRefs) db.shirtNumbers,
                   ],
                   addJoins:
                       <
@@ -34618,6 +35013,27 @@ class $$CareersTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (shirtNumbersRefs)
+                        await $_getPrefetchedData<
+                          CareerRow,
+                          $CareersTable,
+                          ShirtNumberRow
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CareersTableReferences
+                              ._shirtNumbersRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CareersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).shirtNumbersRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.careerId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -34687,6 +35103,7 @@ typedef $$CareersTableProcessedTableManager =
         bool youthDevCreditsRefs,
         bool youthWatchlistRefs,
         bool growthBoostsRefs,
+        bool shirtNumbersRefs,
       })
     >;
 typedef $$CompetitionsTableCreateCompanionBuilder =
@@ -55830,6 +56247,304 @@ typedef $$GrowthBoostsTableProcessedTableManager =
       GrowthBoostRow,
       PrefetchHooks Function({bool careerId})
     >;
+typedef $$ShirtNumbersTableCreateCompanionBuilder =
+    ShirtNumbersCompanion Function({
+      required int careerId,
+      Value<int> teamId,
+      required int playerId,
+      required int number,
+      Value<int> rowid,
+    });
+typedef $$ShirtNumbersTableUpdateCompanionBuilder =
+    ShirtNumbersCompanion Function({
+      Value<int> careerId,
+      Value<int> teamId,
+      Value<int> playerId,
+      Value<int> number,
+      Value<int> rowid,
+    });
+
+final class $$ShirtNumbersTableReferences
+    extends BaseReferences<_$AppDatabase, $ShirtNumbersTable, ShirtNumberRow> {
+  $$ShirtNumbersTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $CareersTable _careerIdTable(_$AppDatabase db) =>
+      db.careers.createAlias('shirt_numbers__career_id__careers__id');
+
+  $$CareersTableProcessedTableManager get careerId {
+    final $_column = $_itemColumn<int>('career_id')!;
+
+    final manager = $$CareersTableTableManager(
+      $_db,
+      $_db.careers,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_careerIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ShirtNumbersTableFilterComposer
+    extends Composer<_$AppDatabase, $ShirtNumbersTable> {
+  $$ShirtNumbersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get teamId => $composableBuilder(
+    column: $table.teamId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get playerId => $composableBuilder(
+    column: $table.playerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get number => $composableBuilder(
+    column: $table.number,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$CareersTableFilterComposer get careerId {
+    final $$CareersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.careerId,
+      referencedTable: $db.careers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CareersTableFilterComposer(
+            $db: $db,
+            $table: $db.careers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ShirtNumbersTableOrderingComposer
+    extends Composer<_$AppDatabase, $ShirtNumbersTable> {
+  $$ShirtNumbersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get teamId => $composableBuilder(
+    column: $table.teamId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get playerId => $composableBuilder(
+    column: $table.playerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get number => $composableBuilder(
+    column: $table.number,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CareersTableOrderingComposer get careerId {
+    final $$CareersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.careerId,
+      referencedTable: $db.careers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CareersTableOrderingComposer(
+            $db: $db,
+            $table: $db.careers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ShirtNumbersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ShirtNumbersTable> {
+  $$ShirtNumbersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get teamId =>
+      $composableBuilder(column: $table.teamId, builder: (column) => column);
+
+  GeneratedColumn<int> get playerId =>
+      $composableBuilder(column: $table.playerId, builder: (column) => column);
+
+  GeneratedColumn<int> get number =>
+      $composableBuilder(column: $table.number, builder: (column) => column);
+
+  $$CareersTableAnnotationComposer get careerId {
+    final $$CareersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.careerId,
+      referencedTable: $db.careers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CareersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.careers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ShirtNumbersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ShirtNumbersTable,
+          ShirtNumberRow,
+          $$ShirtNumbersTableFilterComposer,
+          $$ShirtNumbersTableOrderingComposer,
+          $$ShirtNumbersTableAnnotationComposer,
+          $$ShirtNumbersTableCreateCompanionBuilder,
+          $$ShirtNumbersTableUpdateCompanionBuilder,
+          (ShirtNumberRow, $$ShirtNumbersTableReferences),
+          ShirtNumberRow,
+          PrefetchHooks Function({bool careerId})
+        > {
+  $$ShirtNumbersTableTableManager(_$AppDatabase db, $ShirtNumbersTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ShirtNumbersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ShirtNumbersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ShirtNumbersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> careerId = const Value.absent(),
+                Value<int> teamId = const Value.absent(),
+                Value<int> playerId = const Value.absent(),
+                Value<int> number = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ShirtNumbersCompanion(
+                careerId: careerId,
+                teamId: teamId,
+                playerId: playerId,
+                number: number,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required int careerId,
+                Value<int> teamId = const Value.absent(),
+                required int playerId,
+                required int number,
+                Value<int> rowid = const Value.absent(),
+              }) => ShirtNumbersCompanion.insert(
+                careerId: careerId,
+                teamId: teamId,
+                playerId: playerId,
+                number: number,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$ShirtNumbersTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({careerId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (careerId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.careerId,
+                                referencedTable: $$ShirtNumbersTableReferences
+                                    ._careerIdTable(db),
+                                referencedColumn: $$ShirtNumbersTableReferences
+                                    ._careerIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ShirtNumbersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ShirtNumbersTable,
+      ShirtNumberRow,
+      $$ShirtNumbersTableFilterComposer,
+      $$ShirtNumbersTableOrderingComposer,
+      $$ShirtNumbersTableAnnotationComposer,
+      $$ShirtNumbersTableCreateCompanionBuilder,
+      $$ShirtNumbersTableUpdateCompanionBuilder,
+      (ShirtNumberRow, $$ShirtNumbersTableReferences),
+      ShirtNumberRow,
+      PrefetchHooks Function({bool careerId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -55948,4 +56663,6 @@ class $AppDatabaseManager {
       $$YouthWatchlistTableTableManager(_db, _db.youthWatchlist);
   $$GrowthBoostsTableTableManager get growthBoosts =>
       $$GrowthBoostsTableTableManager(_db, _db.growthBoosts);
+  $$ShirtNumbersTableTableManager get shirtNumbers =>
+      $$ShirtNumbersTableTableManager(_db, _db.shirtNumbers);
 }

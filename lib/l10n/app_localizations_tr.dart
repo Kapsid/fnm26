@@ -23860,4 +23860,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'kurası henüz çekilmemiş bir maç';
+
+  @override
+  String get shirtNumberTitle => 'Forma numarası';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Boş bir numara seçin ya da sahibiyle değiştirmek için dolu bir numara seçin.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Forma numarası $number';
+  }
 }

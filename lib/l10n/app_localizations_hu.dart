@@ -23889,4 +23889,16 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'egy még ki nem sorsolt mérkőzés';
+
+  @override
+  String get shirtNumberTitle => 'Mezszám';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Válassz szabad számot, vagy egy foglaltat, hogy elcseréld a viselőjével.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Mezszám: $number';
+  }
 }

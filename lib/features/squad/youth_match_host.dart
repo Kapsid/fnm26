@@ -10,6 +10,7 @@ import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/data/repositories/drift_shirt_number_repository.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/team_id.dart';
@@ -67,6 +68,7 @@ MatchPreview youthMatchPreview({
   required int mine,
   required Map<int, Nation> nations,
   required MatchGround ground,
+  Map<int, int> shirtNumbers = const {},
 }) {
   final f = setup.fixture;
   final fixture = Fixture(
@@ -107,6 +109,7 @@ MatchPreview youthMatchPreview({
     neutralVenue: setup.neutral,
     bigMatch: setup.knockout,
     ground: ground,
+    shirtNumbers: shirtNumbers,
   );
   const none = MatchResult(
     homeScore: 0,
@@ -280,12 +283,18 @@ Future<YouthMatchLoad?> loadYouthMatch(
         t: n.copyWith(id: t, name: '${n.name} ${youthTeamLabel(l, t)}'),
   };
   final cities = await read(countryCitiesProvider.future);
+  // The side's own numbers, as its line-up screen gave them.
+  final numbers = await DriftShirtNumberRepository(
+    read(appDatabaseProvider),
+    team: TeamId.stateKey(mine),
+  ).numbers(careerId);
   return (
     preview: youthMatchPreview(
       setup: setup,
       careerId: careerId,
       mine: mine,
       nations: nations,
+      shirtNumbers: numbers,
       ground: youthMatchGround(
         fixture: f,
         neutral: setup.neutral,

@@ -24120,4 +24120,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'ein noch nicht ausgelostes Spiel';
+
+  @override
+  String get shirtNumberTitle => 'Rückennummer';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Wähle eine freie Nummer oder eine vergebene, um sie mit ihrem Träger zu tauschen.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Rückennummer $number';
+  }
 }

@@ -23945,4 +23945,16 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'en match som ännu inte är lottad';
+
+  @override
+  String get shirtNumberTitle => 'Tröjnummer';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Välj ett ledigt nummer, eller ett upptaget för att byta med den som har det.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Tröjnummer $number';
+  }
 }

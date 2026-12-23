@@ -43,6 +43,8 @@ import 'package:fnm/features/tactics/pitch_plan.dart';
 import 'package:fnm/features/tactics/player_roles_providers.dart';
 import 'package:fnm/features/tactics/player_slot_sheet.dart';
 import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
+import 'package:fnm/features/tactics/shirt_number_picker.dart';
+import 'package:fnm/features/tactics/shirt_number_providers.dart';
 import 'package:fnm/features/tactics/squad_tablet_layout.dart';
 import 'package:fnm/features/tactics/tactic_library_sheet.dart';
 import 'package:fnm/features/tactics/tactic_preset_providers.dart';
@@ -554,6 +556,11 @@ class TacticsScreen extends ConsumerWidget {
     final legacy =
         ref.watch(playerRolesProvider(careerId)).valueOrNull ??
         const <int, PlayerRole>{};
+    // The squad's shirt numbers, read ahead for the men's sheets (and so
+    // numbered on first sight).
+    if (ref.watch(tacticsHostProvider).career) {
+      ref.watch(squadShirtNumbersProvider(careerId));
+    }
     return TacticsPitch(
       injuredIds: injuredIds,
       formation: tactic.formation,
@@ -649,6 +656,29 @@ class TacticsScreen extends ConsumerWidget {
               _openPlayer(context, player);
             },
       advanced: _dutyToggles(ref, l, data, player),
+      shirt: _shirtFor(ref, data, player),
+    );
+  }
+
+  /// His shirt number for his sheet, with who wears the squad's others: a
+  /// career's sides only (a Classic Cup's men have none). Null until the
+  /// numbers are read (the pitch watches them).
+  SlotSheetShirt? _shirtFor(WidgetRef ref, TacticData data, Player player) {
+    final host = ref.read(tacticsHostProvider);
+    if (!host.career) return null;
+    final numbers = ref.read(squadShirtNumbersProvider(careerId)).valueOrNull;
+    if (numbers == null) return null;
+    return SlotSheetShirt(
+      number: numbers[player.id],
+      takenBy: {
+        for (final e in numbers.entries)
+          if (e.key != player.id)
+            e.value: surnameOf(data.byId[e.key]?.name ?? ''),
+      },
+      onPick: host.readOnly
+          ? null
+          : (n) =>
+                setShirtNumber(ref, careerId, playerId: player.id, number: n),
     );
   }
 

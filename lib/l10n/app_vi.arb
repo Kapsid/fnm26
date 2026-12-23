@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Bạn muốn ủng hộ trò chơi nhiều hơn cả Unlimited? Đây là một studio mang tính biểu tượng: không thay đổi gì trong trò chơi, chỉ thêm phần hình ảnh.",
   "studioCardsAllCareers": "Tất cả",
   "absenceUndrawnMatchIn": "{competition} (chưa bốc thăm)",
-  "absenceUndrawnMatch": "một trận đấu chưa được bốc thăm"
+  "absenceUndrawnMatch": "một trận đấu chưa được bốc thăm",
+  "shirtNumberTitle": "Số áo",
+  "shirtNumberSwapHint": "Chọn một số còn trống, hoặc một số đã có người để đổi với cầu thủ đó.",
+  "shirtNumberSemantics": "Số áo {number}"
 }

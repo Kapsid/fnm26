@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Wil je de game ook na Unlimited steunen? Dit is een symbolische studio: hij verandert niets aan het spel, hij voegt alleen visuals toe.",
   "studioCardsAllCareers": "Alle",
   "absenceUndrawnMatchIn": "{competition} (loting volgt)",
-  "absenceUndrawnMatch": "een wedstrijd die nog geloot moet worden"
+  "absenceUndrawnMatch": "een wedstrijd die nog geloot moet worden",
+  "shirtNumberTitle": "Rugnummer",
+  "shirtNumberSwapHint": "Kies een vrij nummer, of een bezet nummer om het met de drager te ruilen.",
+  "shirtNumberSemantics": "Rugnummer {number}"
 }

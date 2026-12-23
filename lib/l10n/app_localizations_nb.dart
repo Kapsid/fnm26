@@ -23939,4 +23939,16 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'en kamp som ennå ikke er trukket';
+
+  @override
+  String get shirtNumberTitle => 'Draktnummer';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Velg et ledig nummer, eller et som er tatt for å bytte med spilleren som har det.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Draktnummer $number';
+  }
 }

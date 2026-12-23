@@ -24076,4 +24076,16 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'um jogo ainda por sortear';
+
+  @override
+  String get shirtNumberTitle => 'Número da camisola';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Escolha um número livre, ou um ocupado para o trocar com quem o usa.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Número da camisola $number';
+  }
 }

@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Vil du støtte spillet ud over Unlimited? Dette er et symbolsk studie: det ændrer intet i spillet, det tilføjer kun det visuelle.",
   "studioCardsAllCareers": "Alle",
   "absenceUndrawnMatchIn": "{competition} (lodtrækning følger)",
-  "absenceUndrawnMatch": "en kamp, der endnu ikke er trukket lod om"
+  "absenceUndrawnMatch": "en kamp, der endnu ikke er trukket lod om",
+  "shirtNumberTitle": "Trøjenummer",
+  "shirtNumberSwapHint": "Vælg et ledigt nummer, eller et optaget for at bytte med spilleren, der har det.",
+  "shirtNumberSemantics": "Trøjenummer {number}"
 }

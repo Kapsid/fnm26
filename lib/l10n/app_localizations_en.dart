@@ -23996,4 +23996,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'a match still to be drawn';
+
+  @override
+  String get shirtNumberTitle => 'Shirt number';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Pick a free number, or a taken one to swap with its holder.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Shirt number $number';
+  }
 }

@@ -6049,5 +6049,8 @@
   "studioSupportBlurb": "Chcesz wesprzeć grę także poza Unlimited? To symboliczne studio: niczego nie zmienia w grze, dodaje tylko oprawę wizualną.",
   "studioCardsAllCareers": "Wszystkie",
   "absenceUndrawnMatchIn": "{competition} (losowanie wkrótce)",
-  "absenceUndrawnMatch": "mecz, który nie został jeszcze wylosowany"
+  "absenceUndrawnMatch": "mecz, który nie został jeszcze wylosowany",
+  "shirtNumberTitle": "Numer na koszulce",
+  "shirtNumberSwapHint": "Wybierz wolny numer albo zajęty, by zamienić się z jego właścicielem.",
+  "shirtNumberSemantics": "Numer na koszulce {number}"
 }
