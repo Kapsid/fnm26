@@ -14,6 +14,7 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/util/text_variety.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
 import 'package:fnm/domain/services/match/pitch/match_officials.dart';
+import 'package:fnm/domain/services/match/pitch/moment_staging.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_view_geometry.dart';
@@ -124,21 +125,13 @@ class PitchMatchView extends ConsumerStatefulWidget {
   final VoidCallback? onReady;
 
   /// A penalty shootout staged on the pitch, once the match is over: while
-  /// its [ShootoutStageController.active] is up the kicks are drawn on the
-  /// pitch in place of the match's players, and the immersive view's
-  /// camera stands in on the goal they are taken at ([shootoutAim],
-  /// [shootoutZoom]).
+  /// its [ShootoutStageController.active] is up the camera moves in on one
+  /// goal and the kicks are drawn in place of the match's players.
   final ShootoutStageController? shootout;
 
   /// The score as the match screen's header reads it: the fans' moments
   /// (a goal's celebration, a wave, the torches) follow it.
   final PitchScore? score;
-
-  /// Where the immersive camera aims for a shootout, and how close it
-  /// stands: the goal and its penalty area, the centre circle's waiting
-  /// men at the edge of the picture.
-  static const Offset2 shootoutAim = Offset2(97, PitchDims.width / 2 + 0.5);
-  static const double shootoutZoom = 3.8;
 
   /// How far in the camera sits: a touch wide of the pitch, so the near
   /// corners and both end stands keep clear of the frame's edges.
@@ -242,27 +235,11 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
   /// (not with reduced motion).
   bool get _follows => !_classic && (_zoom != PitchZoom.x1 || !_still);
 
-  /// Whether a penalty shootout is on the pitch.
-  bool get _shootoutOn => widget.shootout?.active.value ?? false;
-
-  /// The camera's shot for a shootout: in on its goal in the immersive
-  /// view, whatever the manager's zoom; the classic view's whole picture.
-  ({Offset target, double scale}) _shootoutShot(Size size) {
-    if (_classic) return (target: size.center(Offset.zero), scale: 1);
-    const a = PitchMatchView.shootoutAim;
-    return (
-      target: PitchMatchView.projectionFor(size).toScreen(a.x, a.y),
-      scale: PitchMatchView.shootoutZoom,
-    );
-  }
-
-  /// Puts the camera on the shootout's shot at once (a cut to it).
-  void _snapToShootout() {
-    final size = _camera.viewport;
-    if (size.isEmpty) return;
-    final shot = _shootoutShot(size);
-    _camera.step(0, shot.target, shot.scale, snap: true);
-  }
+  /// A penalty shootout or a match penalty's close-up: framed by its own
+  /// painter, so the camera stands back to the whole picture.
+  bool get _closeUp =>
+      (widget.shootout?.active.value ?? false) ||
+      (_penalty?.active.value ?? false);
 
   /// Completes once all three looks are baked (for tests).
   @visibleForTesting
@@ -299,6 +276,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     });
     _cameraTicker = createTicker(_onCameraTick);
     widget.shootout?.active.addListener(_onCloseUp);
+    _penalty = _penaltyFor(widget.script);
     _live
       ..setScore(widget.score, at: _seconds)
       ..nets = NetRipples.of(widget.script)
@@ -320,6 +298,20 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
         if (m is ShotMoment && (m.origin == ShotOrigin.penalty || m.xg >= 0.2))
           (t: w.start, home: m.teamNationId == script.homeNationId),
   ]..sort((a, b) => a.t.compareTo(b.t));
+
+  /// The match's own penalties, shown in the shootout's close-up; null when
+  /// it has none.
+  PenaltyCloseUp? _penalty;
+  ShootoutPainter? _penaltyPainter;
+
+  static PenaltyCloseUp? _penaltyFor(PitchScript script) {
+    final all = InMatchPenalty.of(script);
+    return all.isEmpty ? null : PenaltyCloseUp(all);
+  }
+
+  /// The in-match penalty close-up (for tests).
+  @visibleForTesting
+  PenaltyCloseUp? get debugPenalty => _penalty;
 
   @override
   void didUpdateWidget(PitchMatchView oldWidget) {
@@ -346,6 +338,9 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
         ..nets = NetRipples.of(widget.script)
         ..frameHits = NetRipples.frameHitsOf(widget.script)
         ..chances = _chancesOf(widget.script);
+      _penalty?.dispose();
+      _penalty = _penaltyFor(widget.script);
+      _penaltyPainter = null;
     }
     if (old.score != widget.score) {
       _live.setScore(widget.score, at: _seconds);
@@ -377,6 +372,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     _show?.dispose();
     _showOpacity.dispose();
     _weather?.dispose();
+    _penalty?.dispose();
     _live.choreoFlag?.dispose();
     _live.dispose();
     super.dispose();
@@ -406,8 +402,12 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     final at = widget.script.confettiAt;
     final t = widget.clock.value.inMicroseconds / 1e6;
     _live.tick(t);
-    // A shootout: the camera cut to its goal, not a frame late.
-    if (_shootoutOn) _snapToShootout();
+    _penalty?.update(t);
+    // A close-up is framed by its own painter: straight back to the whole
+    // picture for it, not a frame late.
+    if (_closeUp && !_camera.isIdentity) {
+      _camera.step(0, Offset.zero, 1, snap: true);
+    }
     _kickCamera();
     if (at != null && t >= at - 1e-6) {
       if (_confetti.value == null && !_confettiTicker.isActive) {
@@ -421,12 +421,14 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     }
   }
 
-  /// A shootout came up (or went): the camera cuts to its goal at its own
-  /// framing, whatever the manager's zoom (owner, 2026-12: "a shootout at
-  /// 3x, Immersive figures, is zoomed in more"), then eases back to his
-  /// level after.
+  /// A close-up came up (or went): it is framed by its own painter, so the
+  /// camera goes straight to the whole picture for it, whatever the
+  /// manager's zoom (owner, 2026-12: "a shootout at 3x, Immersive figures,
+  /// is zoomed in more"), then eases back to his level after.
   void _onCloseUp() {
-    if (_shootoutOn) _snapToShootout();
+    if (_closeUp && !_camera.isIdentity) {
+      _camera.step(0, Offset.zero, 1, snap: true);
+    }
     _kickCamera();
   }
 
@@ -451,13 +453,9 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     var scale = 1.0;
     var target = size.center(Offset.zero);
     Offset? keep;
-    final shootoutOn = _shootoutOn;
+    final closeUp = _closeUp;
     final level = _zoom.magFor(size);
-    if (shootoutOn) {
-      final shot = _shootoutShot(size);
-      scale = shot.scale;
-      target = shot.target;
-    } else if (_follows || level > 1) {
+    if (!closeUp && (_follows || level > 1)) {
       final shot = director.shotAt(t, level: level);
       // Reduced motion: the level alone, never a push.
       scale = _still ? level : shot.scale;
@@ -481,7 +479,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       target,
       scale,
       snap: jump || last.isNaN,
-      instantZoom: _still || shootoutOn,
+      instantZoom: _still || closeUp,
       keep: keep,
     );
     if (!moving && !widget.clock.playing) _cameraTicker.stop();
@@ -497,8 +495,10 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       );
       _cameraClock = double.nan;
     }
-    // A shootout's frame is its own: never the manager's zoom.
-    if (_shootoutOn) _snapToShootout();
+    // A close-up's frame is its own: never through the zoom.
+    if (_closeUp && !_camera.isIdentity) {
+      _camera.step(0, Offset.zero, 1, snap: true);
+    }
     final level = _zoom.magFor(drawSize);
     if (!_cameraTicker.isActive &&
         (level != _camera.scale || (widget.clock.playing && _follows))) {
@@ -758,7 +758,6 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     final m = widget.script.pacer.matchAt(widget.clock.value);
     if (p != null &&
         identical(p.stage, stage) &&
-        p.projection.viewport == size &&
         mapEquals(p.names, widget.names) &&
         p.kits == widget.stadium.kits &&
         p.designs == widget.stadium.designs &&
@@ -768,28 +767,94 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     }
     return _shootoutPainter = ShootoutPainter(
       stage: stage,
-      projection: PitchMatchView.projectionFor(size),
-      camera: _camera,
       kits: widget.stadium.kits,
       designs: widget.stadium.designs,
       names: widget.names,
       lightAt: widget.stadium.lightAt,
       minute: m.minute,
       figures: _figures,
+      spec: widget.stadium.spec,
     );
   }
 
-  /// The players of the match, or a shootout's kicks after it.
+  ShootoutPainter _penaltyPainterFor(Size size, PenaltyCloseUp penalty) {
+    final p = _penaltyPainter;
+    final m = widget.script.pacer.matchAt(widget.clock.value);
+    if (p != null &&
+        identical(p.stage, penalty) &&
+        mapEquals(p.names, widget.names) &&
+        p.kits == widget.stadium.kits &&
+        p.designs == widget.stadium.designs &&
+        p.minute == m.minute &&
+        p.figures == _figures) {
+      return p;
+    }
+    final figures = _figures;
+    return _penaltyPainter = ShootoutPainter(
+      stage: penalty,
+      kits: widget.stadium.kits,
+      designs: widget.stadium.designs,
+      names: widget.names,
+      lightAt: widget.stadium.lightAt,
+      minute: m.minute,
+      figures: figures,
+      bystanders: () => _penaltyBystanders(penalty),
+      spec: widget.stadium.spec,
+    );
+  }
+
+  /// The men of the match around a penalty on show, in its close-up's
+  /// frame: where the script has them on the clock now, and how fast they
+  /// move.
+  List<CloseUpMan> _penaltyBystanders(PenaltyCloseUp penalty) {
+    final on = penalty.on;
+    if (on == null) return const [];
+    final script = widget.script;
+    final now = widget.clock.value;
+    final f = script.sample(now);
+    final b = script.sample(now - const Duration(milliseconds: 100));
+    return [
+      for (final e in f.players.entries)
+        if (script.actorIndexOf(e.key) case final i?)
+          (
+            id: e.key,
+            at: on.toCloseUp(e.value),
+            face: on.faceToCloseUp(f.facing[e.key] ?? 0),
+            speed: math.min(
+              9.0,
+              e.value.distanceTo(b.players[e.key] ?? e.value) * 10,
+            ),
+            home: script.actorList[i].teamNationId == script.homeNationId,
+            keeper: f.keepers.contains(e.key),
+          ),
+    ];
+  }
+
+  /// The players of the match, or the shootout's two men and the ball (a
+  /// shootout after the match, or a penalty in it).
   Widget _actorsLayer(Size drawSize) {
     final stage = widget.shootout;
-    if (stage == null) return _actorsPainted(drawSize);
+    final penalty = _penalty;
+    Widget match() => penalty == null
+        ? _actorsPainted(drawSize)
+        : ValueListenableBuilder<bool>(
+            valueListenable: penalty.active,
+            builder: (context, on, _) => on
+                ? RepaintBoundary(
+                    child: CustomPaint(
+                      painter: _penaltyPainterFor(drawSize, penalty),
+                    ),
+                  )
+                : _actorsPainted(drawSize),
+          );
+    if (stage == null) return match();
     return ValueListenableBuilder<bool>(
       valueListenable: stage.active,
       builder: (context, on, _) => on
           ? RepaintBoundary(
               child: CustomPaint(painter: _shootoutFor(drawSize, stage)),
             )
-          : _actorsPainted(drawSize),
+          : match(),
     );
   }
 
@@ -830,7 +895,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
   PitchCalloutPainter? _calloutPainter;
 
   /// The callout layer: over the picture, outside the camera (its own
-  /// size at any zoom), in both views; nothing while a shootout is on.
+  /// size at any zoom), in both views; nothing while a close-up is on.
   Widget _calloutLayer(BuildContext context, Size drawSize) {
     var c = _callouts;
     if (c == null || !identical(c.script, widget.script)) {
@@ -863,7 +928,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
             projection: projection,
             camera: _camera,
             labels: labels,
-            hidden: () => _shootoutOn,
+            hidden: () => _closeUp,
           );
     return IgnorePointer(
       child: RepaintBoundary(child: CustomPaint(painter: painter)),
