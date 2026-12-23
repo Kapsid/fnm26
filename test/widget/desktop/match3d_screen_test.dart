@@ -426,6 +426,30 @@ void main() {
     await _until(tester, () => _playing(tester));
   });
 
+  testWidgets('watching the 3D window, the game behind it plays on', (
+    tester,
+  ) async {
+    final rig = _Rig();
+    await _pump(
+      tester,
+      rig: rig,
+      desktop: true,
+      prefs: {kMatch3dViewPrefKey: '3d'},
+    );
+    await _until(tester, () => _panel(tester).state == Match3dState.live);
+    await _until(tester, () => _ready(tester) && _playing(tester));
+    // The 3D window takes the focus: the game's window is inactive, or
+    // hidden behind a fullscreen 3D window.
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(_playing(tester), isTrue);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+  });
+
   testWidgets("the 3D window's keys steer the match's own clock", (
     tester,
   ) async {

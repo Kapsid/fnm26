@@ -1735,7 +1735,9 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
         _playing &&
         ready &&
         _pitch != null &&
-        _inForeground &&
+        // Watching the 3D window, the game's own window is behind it (not
+        // focused, perhaps hidden): the manager is still watching.
+        (_inForeground || _m3d.live) &&
         !_pc.building &&
         _goalFlash == null &&
         !_atInterval &&
