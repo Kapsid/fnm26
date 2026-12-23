@@ -104,12 +104,16 @@ abstract final class Condition {
     // fortnight is just football, a third is a small cost, and tired takes
     // four (a man played straight through a three-day run). One match off in
     // a tournament clears it. See test/story/fatigue_lab_test.dart.
+    // The costs came down a notch in 2026-12 (owner: "players are tired a
+    // bit too often, nerf fatigue slightly"): ready -1, tired -2/-3 (was
+    // -2/-4), exhausted -5 (was -6). The steps themselves stay, so the
+    // same runs tire; they just cost less.
     final (state, delta) = switch (games) {
       <= 2 => (FatigueState.fresh, 0),
       3 => (FatigueState.ready, -1),
       4 => (FatigueState.tired, -2),
-      5 => (FatigueState.tired, -4),
-      _ => (FatigueState.exhausted, -6),
+      5 => (FatigueState.tired, -3),
+      _ => (FatigueState.exhausted, -5),
     };
     return (state: state, games: games, delta: delta);
   }
@@ -136,6 +140,17 @@ abstract final class Condition {
   /// and a window double-header (1.0) read fresh, a man played straight
   /// through a three-day run (1.6) tires, and one match off clears it.
   /// `games` carries the weighted load rounded to whole games, for display.
+  /// [asOf] is the day of the match the legs are read for (the line-up reads
+  /// it on the next fixture's date, see `squadConditionProvider`).
+  ///
+  /// Gentler since 2026-12 (owner: "players are tired a bit too often"):
+  /// fresh now runs to 1.3, so the third game of a three-day window and a
+  /// double-header with a short club week behind it read fresh rather than
+  /// "match legs"; ready is 1.4–1.5; tired still starts at 1.6 (the
+  /// three-day run) but the heavy tired step moved from 2.0 to 2.1 and
+  /// exhausted from 2.5 to 2.6. The costs fell too: tired -2/-3 (was
+  /// -2/-4), exhausted -5 (was -6). A road camp (1.12) no longer tips a
+  /// three-day window's 1.3 into tired.
   static ({FatigueState state, int games, int delta}) weightedFatigue(
     List<DateTime> appearanceDates,
     DateTime asOf, {
@@ -151,11 +166,11 @@ abstract final class Condition {
     }
     final load = (tenths * travelFatigue).round();
     final (state, delta) = switch (load) {
-      <= 10 => (FatigueState.fresh, 0),
-      < 15 => (FatigueState.ready, -1),
-      < 20 => (FatigueState.tired, -2),
-      < 25 => (FatigueState.tired, -4),
-      _ => (FatigueState.exhausted, -6),
+      <= 13 => (FatigueState.fresh, 0),
+      < 16 => (FatigueState.ready, -1),
+      < 21 => (FatigueState.tired, -2),
+      < 26 => (FatigueState.tired, -3),
+      _ => (FatigueState.exhausted, -5),
     };
     return (state: state, games: (load / 10).round(), delta: delta);
   }

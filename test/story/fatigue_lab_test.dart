@@ -17,6 +17,19 @@ import 'driver.dart';
 /// every match), so its numbers are the worst case. Beside it, the same match
 /// dates are replayed through [Condition.fatigue] for a manager who rests
 /// whoever the screen flags tired: what a sensibly rotated squad looks like.
+///
+/// The 2026-12 nerf (owner: "players are tired a bit too often"). Before it,
+/// the autopilot's squad read tired+ 11.0% of the time and carried some
+/// penalty 14.8% (XI tired+ 23.1%): the third game of every ordinary window
+/// flagged the eleven tired. Two causes. The line-up read legs as of the
+/// clock, which rests on the day of the LAST match, so a game played that
+/// day weighed in full and the rest before the next kick-off never counted
+/// (now read on the next fixture's day, `squadConditionProvider`); and the
+/// weighted steps were a notch tight (fresh now runs to 1.3, the costs are
+/// -1 / -2 / -3 / -5). After: tired+ 2.6%, any penalty 2.6%, XI tired+ 5.5%
+/// — only the fourth game of a four-in-nine-days window (a straight
+/// three-day run) tires a side that never rotates. Rotated: any penalty 9.7%
+/// → 3.7%, tired+ unchanged at 3.7%.
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -90,6 +103,11 @@ void main() {
     );
     // ignore: avoid_print
     print('FATIGUE LAB rotated: ${_rotated(dates)}');
+    // Guards on the nerf, with room for the calendar to move: a regular
+    // starter in normal windows and a normal tournament rhythm reads fresh,
+    // so even never rotating, few of the squad's readings are tired.
+    expect(squadDocked / squadSeen, lessThan(0.06), reason: 'any penalty');
+    expect(xiFlagged / xiSeen, lessThan(0.12), reason: 'XI tired+');
   }, timeout: const Timeout(Duration(minutes: 20)));
 }
 

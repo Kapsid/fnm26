@@ -140,13 +140,20 @@ void main() {
       expect(w(every(3, 1)).state, FatigueState.fresh);
     });
 
+    test('the third game of a three-day window still reads fresh', () {
+      // 1.0 + 0.3: under the 2026-12 nerf fresh runs to 1.3 (it was ready).
+      expect(w(every(3, 2)).state, FatigueState.fresh);
+      expect(w(every(3, 2)).delta, 0);
+    });
+
     test('a three-day run tires, and congestion exhausts', () {
-      // The third game of a three-day window: 1.0 + 0.3.
-      expect(w(every(3, 2)).state, FatigueState.ready);
       // Straight through a three-day run: 1.0 + 0.3 + 0.3.
       expect(w(every(3, 5)).state, FatigueState.tired);
-      // Every other day: 1.0 + 0.6 + 0.3 + 0.3.
-      expect(w(every(2, 6)).delta, lessThanOrEqualTo(-4));
+      expect(w(every(3, 5)).delta, -2);
+      // Every other day: 1.0 + 0.6 + 0.3 + 0.3 = 2.2, the heavy tired step
+      // (-3 since the nerf, -4 before).
+      expect(w(every(2, 6)).state, FatigueState.tired);
+      expect(w(every(2, 6)).delta, -3);
       expect(
         w([asOf, ...every(1, 3), ...every(2, 4)]).state,
         FatigueState.exhausted,
@@ -162,10 +169,10 @@ void main() {
     });
 
     test('the base camp scales the weighted load', () {
-      // 1.3 on the road (1.12) reads 1.5: tired rather than ready.
+      // 1.3 on the road (1.12) reads 1.5: match legs rather than fresh.
       final dates = every(3, 2);
-      expect(w(dates).state, FatigueState.ready);
-      expect(w(dates, travel: 1.12).state, FatigueState.tired);
+      expect(w(dates).state, FatigueState.fresh);
+      expect(w(dates, travel: 1.12).state, FatigueState.ready);
       // And a city camp (0.88) brings a 1.6 run back under 1.5.
       final run = every(3, 5);
       expect(w(run).state, FatigueState.tired);
