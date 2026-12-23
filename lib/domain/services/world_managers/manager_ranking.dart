@@ -38,6 +38,7 @@ class ManagerRankEntry {
     required this.lost,
     this.nationalityCode,
     this.nationalityId,
+    this.moyYears = const [],
   });
 
   /// The world manager's id; [ManagerRanking.userId] for the player.
@@ -62,6 +63,12 @@ class ManagerRankEntry {
   final int won;
   final int drawn;
   final int lost;
+
+  /// The years he was named Manager of the Year, oldest first.
+  final List<int> moyYears;
+
+  /// How many times he was named Manager of the Year.
+  int get moy => moyYears.length;
 
   int get played => won + drawn + lost;
   int get gold => medals.where((m) => m.place == 1).length;
@@ -168,7 +175,8 @@ abstract final class ManagerRanking {
   /// [honours] are the career's own editions only (the caller drops the real
   /// history). A medal goes to whoever led the nation on the day the title
   /// was decided: the player when [userNationOn] names that nation, else
-  /// the world manager whose spell covers the day.
+  /// the world manager whose spell covers the day. [moyYears] are the
+  /// Manager of the Year wins by ranking id ([userId] for the player).
   static List<ManagerRankEntry> build({
     required List<Honour> honours,
     required ManagerWorld world,
@@ -181,7 +189,9 @@ abstract final class ManagerRanking {
     required int? userNationalityId,
     required DateTime careerStart,
     required DateTime today,
+    Map<int, List<int>> moyYears = const {},
   }) {
+    List<int> moyOf(int id) => [...?moyYears[id]]..sort();
     final byNation = <int, List<Fixture>>{};
     for (final f in fixtures) {
       if (!f.hasResult || f.date.isBefore(careerStart)) continue;
@@ -274,6 +284,7 @@ abstract final class ManagerRanking {
         won: ur.won,
         drawn: ur.drawn,
         lost: ur.lost,
+        moyYears: moyOf(userId),
       ),
     );
 
@@ -319,6 +330,7 @@ abstract final class ManagerRanking {
           won: w,
           drawn: d,
           lost: l,
+          moyYears: moyOf(m.managerId),
         ),
       );
     }
@@ -334,11 +346,14 @@ abstract final class ManagerRanking {
     });
   }
 
-  /// Points, then titles, then share of games won, then games, then name.
+  /// Points, then titles, then Manager of the Year awards, then share of
+  /// games won, then games, then name.
   static int compare(ManagerRankEntry a, ManagerRankEntry b) {
     var c = b.points.compareTo(a.points);
     if (c != 0) return c;
     c = b.gold.compareTo(a.gold);
+    if (c != 0) return c;
+    c = b.moy.compareTo(a.moy);
     if (c != 0) return c;
     c = b.winRate.compareTo(a.winRate);
     if (c != 0) return c;

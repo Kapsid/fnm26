@@ -65,7 +65,7 @@ class TeamCardPlayer {
   final String name;
   final PlayerPosition position;
 
-  /// His squad number, where the game keeps one.
+  /// His fixed shirt number in the senior side, where he holds one.
   final int? number;
 
   /// His name as the card's list prints it: the initial and the surname.
@@ -386,6 +386,7 @@ class TeamCard extends StatelessWidget {
       ),
     );
 
+    final numbered = data.lineup.take(11).any((p) => p.number != null);
     final lineup = Column(
       key: lineupKey,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -404,10 +405,25 @@ class TeamCard extends StatelessWidget {
             padding: EdgeInsets.symmetric(vertical: cq(0.35)),
             child: Row(
               children: [
+                // The shirt number, then the position; the position alone
+                // when no man of the eleven has a number.
+                if (numbered)
+                  SizedBox(
+                    width: cq(4.5),
+                    child: Text(
+                      p.number?.toString() ?? '',
+                      maxLines: 1,
+                      style: st.mono(
+                        cq(2.8),
+                        colour: st.ink,
+                        weight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
                 SizedBox(
-                  width: cq(7.5),
+                  width: cq(numbered ? 6 : 7.5),
                   child: Text(
-                    p.number?.toString() ?? p.position.label,
+                    p.position.label,
                     maxLines: 1,
                     style: st.mono(cq(2.6), colour: st.muted),
                   ),

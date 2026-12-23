@@ -8,9 +8,12 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/world_manager.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/awards/manager_of_year.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/manager/manager_nationality.dart';
 import 'package:fnm/domain/services/world_managers/manager_ranking.dart';
+import 'package:fnm/features/awards/award_providers.dart'
+    show managerOfYearWinners, pendingCeremonyYears;
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/world_managers/world_manager_providers.dart';
 
@@ -38,6 +41,10 @@ managerRankingProvider = FutureProvider.autoDispose
         CompetitionKind.regionalCup,
       });
       final fixtures = await comp.allFixtures(careerId);
+      final moy = managerOfYearWinners(
+        await comp.messages(careerId, includeHeld: true),
+        waiting: await pendingCeremonyYears(comp, career),
+      );
       return buildManagerRanking(
         honours: honours,
         world: world,
@@ -48,6 +55,7 @@ managerRankingProvider = FutureProvider.autoDispose
         userName: career.managerName,
         userNationalityId: career.managerNationality,
         today: career.inGameDate,
+        moyWinners: moy,
       );
     });
 
@@ -64,7 +72,17 @@ List<ManagerRankEntry> buildManagerRanking({
   required String userName,
   required int? userNationalityId,
   required DateTime today,
+  List<({int year, MoyPlace winner})> moyWinners = const [],
 }) {
+  // The award keys the player as [ManagerOfYear.userKey]; the ranking as
+  // [ManagerRanking.userId].
+  final moyYears = <int, List<int>>{};
+  for (final w in moyWinners) {
+    final id = w.winner.key == ManagerOfYear.userKey
+        ? ManagerRanking.userId
+        : w.winner.key;
+    (moyYears[id] ??= []).add(w.year);
+  }
   final month = {
     'World Championship': 6,
     for (final cup in ContinentalCups.byConfederation.values)
@@ -93,5 +111,6 @@ List<ManagerRankEntry> buildManagerRanking({
     userNationalityId: userNationalityId,
     careerStart: CareerService.cycleStart,
     today: today,
+    moyYears: moyYears,
   );
 }
