@@ -657,7 +657,7 @@ Future<({int ordinal, bool over})> campaignNationsCupRun({
     if (f.round != 'NFINAL' || !f.hasResult) continue;
     return (ordinal: campaignNationWon(f, nationId) ? 7 : 6, over: true);
   }
-  const knockouts = {'NR16', 'NQF', 'NSF', 'NFINAL'};
+  const knockouts = {'NR16', 'NQF', 'NSF', 'N3RD', 'NFINAL'};
   final ties = [
     for (final f in fixtures)
       if (knockouts.contains(f.round)) f,

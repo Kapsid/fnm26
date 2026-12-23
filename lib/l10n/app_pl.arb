@@ -2552,6 +2552,8 @@
   "careerNationsCupWon": "Dywizja {league} · Zwycięzcy",
   "careerNationsCupRunnerUp": "Dywizja {league} · Finaliści",
   "careerNationsCupSemi": "Dywizja {league} · Półfinaliści",
+  "careerNationsCupThird": "Dywizja {league} · Trzecie miejsce",
+  "careerNationsCupFourth": "Dywizja {league} · Czwarte miejsce",
   "careerNationsCupPlaced": "Dywizja {league} · #{position}",
   "tourRunInto": "Następna runda: {round}",
   "tourRunIntoThirdPlace": "Awans do meczu o 3. miejsce",

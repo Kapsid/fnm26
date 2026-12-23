@@ -10044,6 +10044,16 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String careerNationsCupThird(String league) {
+    return '$league divízió · Harmadik hely';
+  }
+
+  @override
+  String careerNationsCupFourth(String league) {
+    return '$league divízió · Negyedik hely';
+  }
+
+  @override
   String careerNationsCupPlaced(String league, int position) {
     return '$league divízió · $position.';
   }

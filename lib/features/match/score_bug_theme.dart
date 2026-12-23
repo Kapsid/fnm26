@@ -298,7 +298,7 @@ class ScoreBugTheme {
 
   /// A Nations Cup's rounds before its final.
   static const Set<String> _nationsCup = {'NL', 'NGROUP', 'NR16', 'NQF', 'NSF'};
-  static const Set<String> _thirdPlace = {'3RD', 'C3RD'};
+  static const Set<String> _thirdPlace = {'3RD', 'C3RD', 'N3RD'};
 
   /// Which colours [round] wears, if its finals dress the bar.
   /// [confederation] is the continental championship's (the manager only

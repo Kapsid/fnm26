@@ -57,7 +57,15 @@ bool campaignRunCounts(CampaignGoal goal, String? round) {
   if (round == null) return false;
   const finals = {'GROUP', 'R32', 'R16', 'QF', 'SF', '3RD', 'FINAL'};
   if (goal == CampaignGoal.titleTreble) {
-    const nationsCup = {'NGROUP', 'NL', 'NR16', 'NQF', 'NSF', 'NFINAL'};
+    const nationsCup = {
+      'NGROUP',
+      'NL',
+      'NR16',
+      'NQF',
+      'NSF',
+      'N3RD',
+      'NFINAL',
+    };
     return finals.contains(round) ||
         nationsCup.contains(round) ||
         (round.startsWith('C') && finals.contains(round.substring(1)));

@@ -2552,6 +2552,8 @@
   "careerNationsCupWon": "Divisie {league} · Kampioen",
   "careerNationsCupRunnerUp": "Divisie {league} · Verliezend finalist",
   "careerNationsCupSemi": "Divisie {league} · Halve finalist",
+  "careerNationsCupThird": "Divisie {league} · Derde plaats",
+  "careerNationsCupFourth": "Divisie {league} · Vierde plaats",
   "careerNationsCupPlaced": "Divisie {league} · #{position}",
   "tourRunInto": "Naar de {round}",
   "tourRunIntoThirdPlace": "Naar de wedstrijd om de derde plaats",

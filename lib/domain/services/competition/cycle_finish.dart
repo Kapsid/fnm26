@@ -106,6 +106,13 @@ CycleFinish cycleFinishOf(
 enum NationsCupFinish {
   champions,
   runnersUp,
+
+  /// Won the third-place match of a Finals Four that plays one (North
+  /// America's, see `NationsCups.hasThirdPlace`).
+  thirdPlace,
+
+  /// Lost that third-place match.
+  fourthPlace,
   semiFinalist,
   quarterFinalist,
   roundOf16,

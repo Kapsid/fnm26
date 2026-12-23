@@ -2552,6 +2552,8 @@
   "careerNationsCupWon": "Division {league} · Mästare",
   "careerNationsCupRunnerUp": "Division {league} · Tvåa",
   "careerNationsCupSemi": "Division {league} · Semifinalist",
+  "careerNationsCupThird": "Division {league} · Trea",
+  "careerNationsCupFourth": "Division {league} · Fyra",
   "careerNationsCupPlaced": "Division {league} · #{position}",
   "tourRunInto": "Till {round}",
   "tourRunIntoThirdPlace": "Till bronsmatchen",

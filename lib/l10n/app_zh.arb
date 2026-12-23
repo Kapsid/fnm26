@@ -2568,6 +2568,8 @@
   "careerNationsCupWon": "{league}级联赛 · 冠军",
   "careerNationsCupRunnerUp": "{league}级联赛 · 亚军",
   "careerNationsCupSemi": "{league}级联赛 · 四强",
+  "careerNationsCupThird": "{league}级联赛 · 季军",
+  "careerNationsCupFourth": "{league}级联赛 · 第四名",
   "careerNationsCupPlaced": "{league}级联赛 · 第{position}名",
   "tourRunInto": "进入{round}",
   "tourRunIntoThirdPlace": "进入季军争夺战",

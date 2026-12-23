@@ -95,7 +95,7 @@ void main() {
       // Recorded on main (1f004335) before tournament spacing existed: the
       // same seed must still give the same finals, day for day and goal for
       // goal.
-      expect(dump.split('\n'), hasLength(330));
+      expect(dump.split('\n'), hasLength(331));
       // Re-pinned in 1.1.2: the match engine's own changes (keeper errors
       // among them) and the wonderkids no academy releases any more move the
       // scores; the schedule, day for day, is the same. Re-pinned again in
@@ -116,8 +116,13 @@ void main() {
       // lines, and the World Championship's dates are checked unchanged in
       // the test below). Re-pinned 2026-12-20: North America's Nations Cup
       // moves sides directly, without play-offs, so the results after its
-      // March window move.
-      expect(fnv(dump), '-5b07e99d61e0fc9c');
+      // March window move. Re-pinned 2026-12-23 (1.2.3): the North America
+      // Cup plays a third-place match (one C3RD line, 330 -> 331). Every
+      // other line's round, date and sides up to it are unchanged, every
+      // round's date after it too; the scores from its final on move (one
+      // more match played before them), and the World Championship draw
+      // with them.
+      expect(fnv(dump), '-675157b6012711d5');
     },
     timeout: const Timeout(Duration(minutes: 20)),
   );
@@ -199,7 +204,7 @@ void main() {
             expect(
               _days(mine[i - 1].date, mine[i].date),
               greaterThanOrEqualTo(
-                mine[i].round == '3RD'
+                mine[i].round!.endsWith('3RD')
                     ? TournamentCalendar.thirdPlaceRest
                     : TournamentCalendar.minRest,
               ),

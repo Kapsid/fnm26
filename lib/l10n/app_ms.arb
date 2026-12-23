@@ -2552,6 +2552,8 @@
   "careerNationsCupWon": "Liga {league} · Juara",
   "careerNationsCupRunnerUp": "Liga {league} · Naib juara",
   "careerNationsCupSemi": "Liga {league} · Separuh akhir",
+  "careerNationsCupThird": "Liga {league} · Tempat ketiga",
+  "careerNationsCupFourth": "Liga {league} · Tempat keempat",
   "careerNationsCupPlaced": "Liga {league} · #{position}",
   "tourRunInto": "Mara ke {round}",
   "tourRunIntoThirdPlace": "Mara ke perebutan tempat ketiga",

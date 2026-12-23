@@ -10108,6 +10108,16 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String careerNationsCupThird(String league) {
+    return 'لیگ $league · سوم';
+  }
+
+  @override
+  String careerNationsCupFourth(String league) {
+    return 'لیگ $league · چهارم';
+  }
+
+  @override
   String careerNationsCupPlaced(String league, int position) {
     return 'لیگ $league · رده $position';
   }

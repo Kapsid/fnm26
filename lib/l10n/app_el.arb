@@ -2552,6 +2552,8 @@
   "careerNationsCupWon": "Κατηγορία {league} · Πρωταθλητές",
   "careerNationsCupRunnerUp": "Κατηγορία {league} · Φιναλίστ",
   "careerNationsCupSemi": "Κατηγορία {league} · Ημιτελικός",
+  "careerNationsCupThird": "Κατηγορία {league} · Τρίτη θέση",
+  "careerNationsCupFourth": "Κατηγορία {league} · Τέταρτη θέση",
   "careerNationsCupPlaced": "Κατηγορία {league} · #{position}",
   "tourRunInto": "Επόμενη φάση: {round}",
   "tourRunIntoThirdPlace": "Στον αγώνα για την τρίτη θέση",

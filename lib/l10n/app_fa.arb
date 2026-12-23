@@ -2568,6 +2568,8 @@
   "careerNationsCupWon": "لیگ {league} · قهرمان",
   "careerNationsCupRunnerUp": "لیگ {league} · نایب‌قهرمان",
   "careerNationsCupSemi": "لیگ {league} · نیمه‌نهایی",
+  "careerNationsCupThird": "لیگ {league} · سوم",
+  "careerNationsCupFourth": "لیگ {league} · چهارم",
   "careerNationsCupPlaced": "لیگ {league} · رده {position}",
   "tourRunInto": "راه‌یافته به {round}",
   "tourRunIntoThirdPlace": "راه‌یافته به رده‌بندی",

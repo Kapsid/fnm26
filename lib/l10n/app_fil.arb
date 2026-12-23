@@ -2552,6 +2552,8 @@
   "careerNationsCupWon": "Liga {league} · Kampeon",
   "careerNationsCupRunnerUp": "Liga {league} · Runner-up",
   "careerNationsCupSemi": "Liga {league} · Semifinalist",
+  "careerNationsCupThird": "Liga {league} · Ikatlong puwesto",
+  "careerNationsCupFourth": "Liga {league} · Ikaapat na puwesto",
   "careerNationsCupPlaced": "Liga {league} · #{position}",
   "tourRunInto": "Papasok sa {round}",
   "tourRunIntoThirdPlace": "Papasok sa laro para sa ikatlong puwesto",

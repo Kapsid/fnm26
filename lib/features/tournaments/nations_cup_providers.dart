@@ -32,6 +32,10 @@ typedef NationsCupData = ({
   List<Fixture> roundOf16,
   List<Fixture> quarters,
   List<Fixture> semis,
+
+  /// The Finals Four's third-place match, where the cup plays one (North
+  /// America's, see `NationsCups.hasThirdPlace`); empty otherwise.
+  List<Fixture> thirdPlace,
   List<Fixture> finalFx,
   List<Honour> honours,
   List<ScorerTally> scorers,
@@ -163,6 +167,7 @@ nationsCupProvider = FutureProvider.autoDispose.family<NationsCupData?, NationsC
   final roundOf16 = await round('NR16');
   final quarters = await round('NQF');
   final semis = await round('NSF');
+  final thirdPlace = await round(NationsCups.thirdPlaceRound);
   final finalFx = await round('NFINAL');
   final playoffLegs = [
     ...await round(NationsCup.playoffLeg1),
@@ -228,6 +233,7 @@ nationsCupProvider = FutureProvider.autoDispose.family<NationsCupData?, NationsC
     roundOf16: roundOf16,
     quarters: quarters,
     semis: semis,
+    thirdPlace: thirdPlace,
     finalFx: finalFx,
     honours: honours,
     scorers: scorers,

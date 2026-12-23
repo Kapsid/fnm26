@@ -2546,6 +2546,8 @@
   "careerNationsCupWon": "الدوري {league} · البطل",
   "careerNationsCupRunnerUp": "الدوري {league} · الوصيف",
   "careerNationsCupSemi": "الدوري {league} · نصف النهائي",
+  "careerNationsCupThird": "الدوري {league} · المركز الثالث",
+  "careerNationsCupFourth": "الدوري {league} · المركز الرابع",
   "careerNationsCupPlaced": "الدوري {league} · #{position}",
   "tourRunInto": "إلى {round}",
   "tourRunIntoThirdPlace": "إلى مباراة المركز الثالث",

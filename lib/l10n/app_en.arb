@@ -15672,6 +15672,24 @@
       }
     }
   },
+  "careerNationsCupThird": "League {league} · Third place",
+  "@careerNationsCupThird": {
+    "description": "Career history: won the third-place match of the Nations Cup Finals Four from this league.",
+    "placeholders": {
+      "league": {
+        "type": "String"
+      }
+    }
+  },
+  "careerNationsCupFourth": "League {league} · Fourth place",
+  "@careerNationsCupFourth": {
+    "description": "Career history: lost the third-place match of the Nations Cup Finals Four from this league.",
+    "placeholders": {
+      "league": {
+        "type": "String"
+      }
+    }
+  },
   "careerNationsCupPlaced": "League {league} · #{position}",
   "@careerNationsCupPlaced": {
     "description": "Career history: where the nation came in its Nations Cup league group.",

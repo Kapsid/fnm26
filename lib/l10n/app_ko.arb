@@ -2552,6 +2552,8 @@
   "careerNationsCupWon": "리그 {league} · 우승",
   "careerNationsCupRunnerUp": "리그 {league} · 준우승",
   "careerNationsCupSemi": "리그 {league} · 4강",
+  "careerNationsCupThird": "리그 {league} · 3위",
+  "careerNationsCupFourth": "리그 {league} · 4위",
   "careerNationsCupPlaced": "리그 {league} · {position}위",
   "tourRunInto": "{round} 진출",
   "tourRunIntoThirdPlace": "3위 결정전 진출",

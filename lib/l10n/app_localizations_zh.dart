@@ -9820,6 +9820,16 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String careerNationsCupThird(String league) {
+    return '$league级联赛 · 季军';
+  }
+
+  @override
+  String careerNationsCupFourth(String league) {
+    return '$league级联赛 · 第四名';
+  }
+
+  @override
   String careerNationsCupPlaced(String league, int position) {
     return '$league级联赛 · 第$position名';
   }

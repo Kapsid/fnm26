@@ -2552,6 +2552,8 @@
   "careerNationsCupWon": "Дивизия {league} · Шампиони",
   "careerNationsCupRunnerUp": "Дивизия {league} · Вицешампиони",
   "careerNationsCupSemi": "Дивизия {league} · Полуфиналист",
+  "careerNationsCupThird": "Дивизия {league} · Трето място",
+  "careerNationsCupFourth": "Дивизия {league} · Четвърто място",
   "careerNationsCupPlaced": "Дивизия {league} · #{position}",
   "tourRunInto": "Следва: {round}",
   "tourRunIntoThirdPlace": "Следва мач за трето място",

@@ -90,6 +90,12 @@ void main() {
     // rows) and the second championship of a cycle has hosts of its own
     // (HostBidding.edition2Kind), so the region's fixtures and the results
     // after them move.
+    // Re-pinned again on 2026-12-23 (1.2.3, a player's request): North
+    // America's championship and its Nations Cup Finals Four play a
+    // third-place match, so two fixtures are added (3584 to 3586 rows:
+    // fixture 1568, the C3RD of 30 June 2028, and the N3RD of 20 June
+    // 2029). Every fixture before 1568 is unchanged and every day keeps its
+    // fixtures; the results after it move, and the draws with them.
     // Since 1.1.4 a long step pauses a quarter in (stepStopBefore), which
     // adds steps without moving a single result: the walk now runs until as
     // many fixtures are played as the pinned world holds.

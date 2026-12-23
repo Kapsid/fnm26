@@ -9783,6 +9783,16 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String careerNationsCupThird(String league) {
+    return '리그 $league · 3위';
+  }
+
+  @override
+  String careerNationsCupFourth(String league) {
+    return '리그 $league · 4위';
+  }
+
+  @override
   String careerNationsCupPlaced(String league, int position) {
     return '리그 $league · $position위';
   }

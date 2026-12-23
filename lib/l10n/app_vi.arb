@@ -2552,6 +2552,8 @@
   "careerNationsCupWon": "Hạng {league} · Nhà vô địch",
   "careerNationsCupRunnerUp": "Hạng {league} · Á quân",
   "careerNationsCupSemi": "Hạng {league} · Vào bán kết",
+  "careerNationsCupThird": "Hạng {league} · Hạng ba",
+  "careerNationsCupFourth": "Hạng {league} · Hạng tư",
   "careerNationsCupPlaced": "Hạng {league} · #{position}",
   "tourRunInto": "Sắp vào {round}",
   "tourRunIntoThirdPlace": "Sắp đá trận tranh hạng ba",

@@ -75,4 +75,10 @@ abstract final class ContinentalCups {
           qualifying: true,
         ),
       };
+
+  /// Whether [c]'s championship plays a third-place match between its two
+  /// beaten semi-finalists (`C3RD`), the day before the final: North
+  /// America's (a player's request, 1.2.3). The others crown no single
+  /// third: both beaten semi-finalists share the bronze.
+  static bool hasThirdPlace(Confederation c) => c == Confederation.northAmerica;
 }

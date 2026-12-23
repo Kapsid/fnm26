@@ -4765,8 +4765,10 @@ class SeasonService implements LiveMatchSeason {
       for (final f in played) {
         final round = f.round;
         if (!Rounds.isKnockout(round)) continue;
-        final core = round!.startsWith('C') ? round.substring(1) : round;
-        if (core == '3RD') continue;
+        // Any third-place match: the World Championship's, a continental
+        // championship's ('C3RD') or a Nations Cup Finals Four's ('N3RD').
+        if (round!.endsWith('3RD')) continue;
+        final core = round.startsWith('C') ? round.substring(1) : round;
         final home = f.homeNationId == me;
         final mineScore = home ? f.homeScore! : f.awayScore!;
         final theirs = home ? f.awayScore! : f.homeScore!;

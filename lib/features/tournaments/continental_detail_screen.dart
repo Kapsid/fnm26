@@ -60,6 +60,9 @@ class ContinentalDetailScreen extends ConsumerWidget {
     ('CR16', 'Round of 16'),
     ('CQF', 'Quarter-finals'),
     ('CSF', 'Semi-finals'),
+    // North America's only (see `ContinentalCups.hasThirdPlace`): a round
+    // with no ties is not shown.
+    ('C3RD', 'Third place'),
     ('CFINAL', 'Final'),
   ];
 

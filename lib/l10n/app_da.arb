@@ -2552,6 +2552,8 @@
   "careerNationsCupWon": "Division {league} · Mestre",
   "careerNationsCupRunnerUp": "Division {league} · Toer",
   "careerNationsCupSemi": "Division {league} · Semifinalist",
+  "careerNationsCupThird": "Division {league} · Tredjeplads",
+  "careerNationsCupFourth": "Division {league} · Fjerdeplads",
   "careerNationsCupPlaced": "Division {league} · #{position}",
   "tourRunInto": "Næste runde: {round}",
   "tourRunIntoThirdPlace": "Ind i bronzekampen",

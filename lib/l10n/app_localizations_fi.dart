@@ -10170,6 +10170,16 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String careerNationsCupThird(String league) {
+    return 'Divisioona $league · Kolmas sija';
+  }
+
+  @override
+  String careerNationsCupFourth(String league) {
+    return 'Divisioona $league · Neljäs sija';
+  }
+
+  @override
   String careerNationsCupPlaced(String league, int position) {
     return 'Divisioona $league · #$position';
   }
