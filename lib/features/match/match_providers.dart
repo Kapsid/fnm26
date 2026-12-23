@@ -1065,6 +1065,7 @@ bool _isKnockout(String? round) {
     'NR16',
     'NQF',
     'NSF',
+    'N3RD',
     'NFINAL',
     'NPOL1',
     'NPOL2',

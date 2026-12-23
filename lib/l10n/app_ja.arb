@@ -2552,6 +2552,8 @@
   "careerNationsCupWon": "リーグ{league} · 優勝",
   "careerNationsCupRunnerUp": "リーグ{league} · 準優勝",
   "careerNationsCupSemi": "リーグ{league} · ベスト4",
+  "careerNationsCupThird": "リーグ{league} · 3位",
+  "careerNationsCupFourth": "リーグ{league} · 4位",
   "careerNationsCupPlaced": "リーグ{league} · {position}位",
   "tourRunInto": "{round}へ",
   "tourRunIntoThirdPlace": "3位決定戦へ",

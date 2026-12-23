@@ -2568,6 +2568,8 @@
   "careerNationsCupWon": "Лига {league} · Победитель",
   "careerNationsCupRunnerUp": "Лига {league} · Финалист",
   "careerNationsCupSemi": "Лига {league} · Полуфиналист",
+  "careerNationsCupThird": "Лига {league} · Третье место",
+  "careerNationsCupFourth": "Лига {league} · Четвёртое место",
   "careerNationsCupPlaced": "Лига {league} · #{position}",
   "tourRunInto": "Вышли в стадию: {round}",
   "tourRunIntoThirdPlace": "Вышли в матч за третье место",

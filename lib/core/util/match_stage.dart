@@ -121,7 +121,7 @@ abstract final class MatchStage {
     'NPOL2' ||
     'NQF2' ||
     'NAP2' => l.matchTinySecondLeg,
-    '3RD' || 'C3RD' => l.matchTinyThirdPlace,
+    '3RD' || 'C3RD' || 'N3RD' => l.matchTinyThirdPlace,
     _ => round,
   };
 
@@ -135,6 +135,7 @@ abstract final class MatchStage {
     'NR16' => l.resultsStageRoundOf16,
     'NQF' => l.resultsStageQuarterFinal,
     'NSF' => l.resultsStageSemiFinal,
+    'N3RD' => l.resultsStageThirdPlace,
     'NFINAL' => l.resultsStageFinal,
     'FFINAL' => l.resultsStageContinentalClash,
     'GROUP' => l.resultsStageFinalsGroup,
@@ -478,7 +479,7 @@ abstract final class MatchStage {
       'AQ4' => l.matchTinyFourthRound,
       'AQ5L1' || 'EPL1' || 'NPOL1' || 'NQF1' || 'NAP1' => l.matchTinyFirstLeg,
       'AQ5L2' || 'EPL2' || 'NPOL2' || 'NQF2' || 'NAP2' => l.matchTinySecondLeg,
-      '3RD' || 'C3RD' => l.matchTinyThirdPlace,
+      '3RD' || 'C3RD' || 'N3RD' => l.matchTinyThirdPlace,
       _ => null,
     };
     final matchday = l.matchTinyMatchday(f.matchday);

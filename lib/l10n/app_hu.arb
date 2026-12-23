@@ -2552,6 +2552,8 @@
   "careerNationsCupWon": "{league} divízió · Bajnokok",
   "careerNationsCupRunnerUp": "{league} divízió · Ezüstérmesek",
   "careerNationsCupSemi": "{league} divízió · Elődöntős",
+  "careerNationsCupThird": "{league} divízió · Harmadik hely",
+  "careerNationsCupFourth": "{league} divízió · Negyedik hely",
   "careerNationsCupPlaced": "{league} divízió · {position}.",
   "tourRunInto": "Következik: {round}",
   "tourRunIntoThirdPlace": "Következik a bronzmérkőzés",

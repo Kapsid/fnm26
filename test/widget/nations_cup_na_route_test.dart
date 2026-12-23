@@ -34,6 +34,7 @@ void main() {
       roundOf16: b.roundOf16,
       quarters: b.quarters,
       semis: b.semis,
+      thirdPlace: b.thirdPlace,
       finalFx: b.finalFx,
       honours: b.honours,
       scorers: b.scorers,

@@ -2552,6 +2552,8 @@
   "careerNationsCupWon": "Divisioona {league} · Mestarit",
   "careerNationsCupRunnerUp": "Divisioona {league} · Hopealle jääneet",
   "careerNationsCupSemi": "Divisioona {league} · Välierissä",
+  "careerNationsCupThird": "Divisioona {league} · Kolmas sija",
+  "careerNationsCupFourth": "Divisioona {league} · Neljäs sija",
   "careerNationsCupPlaced": "Divisioona {league} · #{position}",
   "tourRunInto": "Seuraavana: {round}",
   "tourRunIntoThirdPlace": "Seuraavana: pronssiottelu",

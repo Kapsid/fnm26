@@ -2552,6 +2552,8 @@
   "careerNationsCupWon": "{league} Ligi · Şampiyon",
   "careerNationsCupRunnerUp": "{league} Ligi · İkinci",
   "careerNationsCupSemi": "{league} Ligi · Yarı finalist",
+  "careerNationsCupThird": "{league} Ligi · Üçüncülük",
+  "careerNationsCupFourth": "{league} Ligi · Dördüncülük",
   "careerNationsCupPlaced": "{league} Ligi · #{position}",
   "tourRunInto": "Sıradaki tur: {round}",
   "tourRunIntoThirdPlace": "Sırada üçüncülük maçı var",

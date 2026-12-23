@@ -2552,6 +2552,8 @@
   "careerNationsCupWon": "Divisjon {league} · Mestere",
   "careerNationsCupRunnerUp": "Divisjon {league} · Sølvvinnere",
   "careerNationsCupSemi": "Divisjon {league} · Semifinalist",
+  "careerNationsCupThird": "Divisjon {league} · Tredjeplass",
+  "careerNationsCupFourth": "Divisjon {league} · Fjerdeplass",
   "careerNationsCupPlaced": "Divisjon {league} · #{position}",
   "tourRunInto": "Inn i {round}",
   "tourRunIntoThirdPlace": "Inn i bronsefinalen",

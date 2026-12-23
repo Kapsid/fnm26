@@ -36,6 +36,15 @@ abstract final class NationsCups {
   /// the real competition does: it has no such play-offs (tester, 2026-12).
   static bool hasPlayoffs(Confederation c) => c == Confederation.europe;
 
+  /// The third-place match of a ladder cup's Finals Four (`N3RD`), between
+  /// the two beaten semi-finalists the day before the final. North
+  /// America's plays one (a player's request, 1.2.3); Europe's does not.
+  static const String thirdPlaceRound = 'N3RD';
+
+  /// Whether [c]'s Finals Four plays a third-place match
+  /// ([thirdPlaceRound]).
+  static bool hasThirdPlace(Confederation c) => c == Confederation.northAmerica;
+
   static NationsCupInfo? forConfederation(Confederation c) {
     switch (c) {
       case Confederation.europe:

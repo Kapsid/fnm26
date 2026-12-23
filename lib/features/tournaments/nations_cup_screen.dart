@@ -586,6 +586,7 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
             roundOf16: v.roundOf16,
             quarters: v.quarters,
             semis: v.semis,
+            thirdPlace: v.thirdPlace,
             finalFx: v.finalFx,
             playerNationId: v.playerNationId,
             name: name,
@@ -826,6 +827,7 @@ class _FinalsCard extends StatelessWidget {
     required this.roundOf16,
     required this.quarters,
     required this.semis,
+    required this.thirdPlace,
     required this.finalFx,
     required this.playerNationId,
     required this.name,
@@ -837,6 +839,10 @@ class _FinalsCard extends StatelessWidget {
   final List<Fixture> roundOf16;
   final List<Fixture> quarters;
   final List<Fixture> semis;
+
+  /// The third-place match, between the beaten semi-finalists (North
+  /// America's Finals Four); empty for a cup that plays none.
+  final List<Fixture> thirdPlace;
   final List<Fixture> finalFx;
   final int playerNationId;
   final String Function(int) name;
@@ -884,6 +890,12 @@ class _FinalsCard extends StatelessWidget {
             heading(l.tourContSemiFinals),
             const SizedBox(height: AppSpacing.xs),
             for (final f in semis) _tie(f, l),
+          ],
+          if (thirdPlace.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.sm),
+            heading(l.resultsStageThirdPlace),
+            const SizedBox(height: AppSpacing.xs),
+            for (final f in thirdPlace) _tie(f, l),
           ],
           if (finalFx.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.sm),

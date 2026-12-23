@@ -277,8 +277,9 @@ class ContinentalData {
   );
 }
 
-/// The continental knockout rounds in bracket order.
-const _rounds = ['CR16', 'CQF', 'CSF', 'CFINAL'];
+/// The continental knockout rounds in bracket order (the third-place match
+/// is North America's alone, see `ContinentalCups.hasThirdPlace`).
+const _rounds = ['CR16', 'CQF', 'CSF', 'C3RD', 'CFINAL'];
 
 /// The drawn continental group stage, for the pot-draw ceremony.
 class ContinentalDrawData {

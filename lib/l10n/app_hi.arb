@@ -2552,6 +2552,8 @@
   "careerNationsCupWon": "लीग {league} · चैंपियन",
   "careerNationsCupRunnerUp": "लीग {league} · उपविजेता",
   "careerNationsCupSemi": "लीग {league} · सेमीफ़ाइनलिस्ट",
+  "careerNationsCupThird": "लीग {league} · तीसरा स्थान",
+  "careerNationsCupFourth": "लीग {league} · चौथा स्थान",
   "careerNationsCupPlaced": "लीग {league} · #{position}",
   "tourRunInto": "{round} में प्रवेश",
   "tourRunIntoThirdPlace": "तीसरे स्थान के प्ले-ऑफ़ में",

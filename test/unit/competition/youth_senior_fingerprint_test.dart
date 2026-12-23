@@ -153,7 +153,16 @@ import '../../helpers/test_database.dart';
 /// rest), so the region's March fixtures, its fields and their hosts move,
 /// and every result after them. Before it, both were
 /// 105972_19c353a8081b37d8.
-const String kSeniorCycleFingerprint = '105416_5c469db9af71ebc1';
+///
+/// Both re-pinned again on 2026-12-23 (1.2.3, a player's request): North
+/// America's championship and its Nations Cup Finals Four play a
+/// third-place match (`ContinentalCups.hasThirdPlace`,
+/// `NationsCups.hasThirdPlace`): three more fixtures in this cycle (two
+/// C3RD, one N3RD). Every fixture up to the first of them (10 July 2027) is
+/// unchanged; the results from the next day on move, and two World
+/// Championship round-of-16 ties are dated a day apart with the pairings.
+/// Before it, both were 105416_5c469db9af71ebc1.
+const String kSeniorCycleFingerprint = '105478_6d95486403d0d1f0';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -169,7 +178,7 @@ const String kSeniorCycleFingerprint = '105416_5c469db9af71ebc1';
 /// man and below, who start no senior match and sit on no senior bench
 /// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '105416_5c469db9af71ebc1';
+    '105478_6d95486403d0d1f0';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each

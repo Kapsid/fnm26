@@ -2568,6 +2568,8 @@
   "careerNationsCupWon": "Лига {league} · Прваци",
   "careerNationsCupRunnerUp": "Лига {league} · Другопласирани",
   "careerNationsCupSemi": "Лига {league} · Полуфиналиста",
+  "careerNationsCupThird": "Лига {league} · Треће место",
+  "careerNationsCupFourth": "Лига {league} · Четврто место",
   "careerNationsCupPlaced": "Лига {league} · #{position}",
   "tourRunInto": "Следеће: {round}",
   "tourRunIntoThirdPlace": "Следеће: утакмица за треће место",

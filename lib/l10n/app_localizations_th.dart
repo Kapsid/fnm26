@@ -9905,6 +9905,16 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String careerNationsCupThird(String league) {
+    return 'ลีก $league · อันดับ 3';
+  }
+
+  @override
+  String careerNationsCupFourth(String league) {
+    return 'ลีก $league · อันดับ 4';
+  }
+
+  @override
   String careerNationsCupPlaced(String league, int position) {
     return 'ลีก $league · #$position';
   }

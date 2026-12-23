@@ -2552,6 +2552,8 @@
   "careerNationsCupWon": "Ліга {league} · Чемпіони",
   "careerNationsCupRunnerUp": "Ліга {league} · Срібні призери",
   "careerNationsCupSemi": "Ліга {league} · Півфіналіст",
+  "careerNationsCupThird": "Ліга {league} · Третє місце",
+  "careerNationsCupFourth": "Ліга {league} · Четверте місце",
   "careerNationsCupPlaced": "Ліга {league} · #{position}",
   "tourRunInto": "Далі: {round}",
   "tourRunIntoThirdPlace": "Далі: матч за третє місце",

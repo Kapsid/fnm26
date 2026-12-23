@@ -2552,6 +2552,8 @@
   "careerNationsCupWon": "Liga {league} · Sieger",
   "careerNationsCupRunnerUp": "Liga {league} · Finalist",
   "careerNationsCupSemi": "Liga {league} · Halbfinalist",
+  "careerNationsCupThird": "Liga {league} · Dritter Platz",
+  "careerNationsCupFourth": "Liga {league} · Vierter Platz",
   "careerNationsCupPlaced": "Liga {league} · Platz {position}",
   "tourRunInto": "Steht im {round}",
   "tourRunIntoThirdPlace": "Steht im Spiel um Platz drei",

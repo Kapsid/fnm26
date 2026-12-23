@@ -9766,6 +9766,16 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String careerNationsCupThird(String league) {
+    return 'リーグ$league · 3位';
+  }
+
+  @override
+  String careerNationsCupFourth(String league) {
+    return 'リーグ$league · 4位';
+  }
+
+  @override
   String careerNationsCupPlaced(String league, int position) {
     return 'リーグ$league · $position位';
   }

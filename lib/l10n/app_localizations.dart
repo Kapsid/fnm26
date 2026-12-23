@@ -15628,6 +15628,18 @@ abstract class AppLocalizations {
   /// **'League {league} · Semi-finalist'**
   String careerNationsCupSemi(String league);
 
+  /// Career history: won the third-place match of the Nations Cup Finals Four from this league.
+  ///
+  /// In en, this message translates to:
+  /// **'League {league} · Third place'**
+  String careerNationsCupThird(String league);
+
+  /// Career history: lost the third-place match of the Nations Cup Finals Four from this league.
+  ///
+  /// In en, this message translates to:
+  /// **'League {league} · Fourth place'**
+  String careerNationsCupFourth(String league);
+
   /// Career history: where the nation came in its Nations Cup league group.
   ///
   /// In en, this message translates to:

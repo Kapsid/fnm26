@@ -2552,6 +2552,8 @@
   "careerNationsCupWon": "Liga {league} · Campioni",
   "careerNationsCupRunnerUp": "Liga {league} · Locul doi",
   "careerNationsCupSemi": "Liga {league} · Semifinalistă",
+  "careerNationsCupThird": "Liga {league} · Locul trei",
+  "careerNationsCupFourth": "Liga {league} · Locul patru",
   "careerNationsCupPlaced": "Liga {league} · #{position}",
   "tourRunInto": "Urmează: {round}",
   "tourRunIntoThirdPlace": "Urmează: finala mică",

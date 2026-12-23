@@ -9966,6 +9966,16 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String careerNationsCupThird(String league) {
+    return 'Hạng $league · Hạng ba';
+  }
+
+  @override
+  String careerNationsCupFourth(String league) {
+    return 'Hạng $league · Hạng tư';
+  }
+
+  @override
   String careerNationsCupPlaced(String league, int position) {
     return 'Hạng $league · #$position';
   }

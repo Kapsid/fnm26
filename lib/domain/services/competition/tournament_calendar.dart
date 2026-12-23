@@ -81,10 +81,16 @@ abstract final class TournamentCalendar {
     },
   );
 
-  /// 16 teams in four groups (the North America Cup).
+  /// 16 teams in four groups (the North America Cup), its third-place match
+  /// the day before the final (see `ContinentalCups.hasThirdPlace`).
   static const TournamentTemplate sixteen = (
     gaps: [4, 4],
-    knockouts: {'QF': (12, 13), 'SF': (16, 17), 'FINAL': (21, 21)},
+    knockouts: {
+      'QF': (12, 13),
+      'SF': (16, 17),
+      '3RD': (20, 20),
+      'FINAL': (21, 21),
+    },
   );
 
   /// Ten teams in two groups of five (the South America Cup): one team rests

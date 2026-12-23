@@ -3321,6 +3321,11 @@ class DriftCompetitionRepository implements CompetitionRepository {
         final theFinal = ko
             .where((f) => f.round == 'NFINAL' && f.played)
             .firstOrNull;
+        // North America's third-place match (see
+        // NationsCups.hasThirdPlace), once played.
+        final theThird = ko
+            .where((f) => f.round == NationsCups.thirdPlaceRound && f.played)
+            .firstOrNull;
         if (theFinal != null) {
           final home = theFinal.homeNationId == nationId;
           final my = home ? theFinal.homeScore! : theFinal.awayScore!;
@@ -3328,6 +3333,13 @@ class DriftCompetitionRepository implements CompetitionRepository {
           finals = my >= other
               ? NationsCupFinish.champions
               : NationsCupFinish.runnersUp;
+        } else if (theThird != null) {
+          final home = theThird.homeNationId == nationId;
+          final my = home ? theThird.homeScore! : theThird.awayScore!;
+          final other = home ? theThird.awayScore! : theThird.homeScore!;
+          finals = my >= other
+              ? NationsCupFinish.thirdPlace
+              : NationsCupFinish.fourthPlace;
         } else if (ko.any((f) => f.round == 'NSF')) {
           finals = NationsCupFinish.semiFinalist;
         } else if (ko.any((f) => f.round == 'NQF')) {

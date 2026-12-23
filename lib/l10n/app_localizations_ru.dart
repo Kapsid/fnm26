@@ -10279,6 +10279,16 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String careerNationsCupThird(String league) {
+    return 'Лига $league · Третье место';
+  }
+
+  @override
+  String careerNationsCupFourth(String league) {
+    return 'Лига $league · Четвёртое место';
+  }
+
+  @override
   String careerNationsCupPlaced(String league, int position) {
     return 'Лига $league · #$position';
   }

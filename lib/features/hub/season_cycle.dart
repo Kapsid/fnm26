@@ -1129,9 +1129,33 @@ extension SeasonCycle on SeasonService {
       return;
     }
 
-    // Stage 2 — both semis played: the winners meet in the final.
+    // Stage 2 — both semis played: the winners meet in the final, and where
+    // the cup plays one (see [NationsCups.hasThirdPlace]) the beaten
+    // semi-finalists meet for third place the day before. Only an edition
+    // whose final is still to be drawn gains the match: one already drawn
+    // before this build plays on as it was.
     if (finalFx.isEmpty) {
       if (semiFx.length < 2 || !semiFx.every((f) => f.hasResult)) return;
+      final finalDay = (await _maxDate(
+        careerId,
+        'NSF',
+        kind: kind,
+        confederation: conf,
+        edition: edition,
+      )).add(const Duration(days: 3));
+      if (NationsCups.hasThirdPlace(conf)) {
+        await _comp.addKnockoutFixtures(
+          careerId: careerId,
+          round: NationsCups.thirdPlaceRound,
+          kind: kind,
+          confederation: conf,
+          edition: edition,
+          pairings: [
+            (SeasonService._loser(semiFx[0]), SeasonService._loser(semiFx[1])),
+          ],
+          date: finalDay.subtract(const Duration(days: 1)),
+        );
+      }
       await _comp.addKnockoutFixtures(
         careerId: careerId,
         round: 'NFINAL',
@@ -1141,22 +1165,27 @@ extension SeasonCycle on SeasonService {
         pairings: [
           (SeasonService._winner(semiFx[0]), SeasonService._winner(semiFx[1])),
         ],
-        date: (await _maxDate(
-          careerId,
-          'NSF',
-          kind: kind,
-          confederation: conf,
-          edition: edition,
-        )).add(const Duration(days: 3)),
+        date: finalDay,
       );
       return;
     }
 
+    final thirdFx = await _comp.fixturesByRound(
+      careerId,
+      NationsCups.thirdPlaceRound,
+      kind: kind,
+      confederation: conf,
+      edition: edition,
+    );
+    // The play-off is dated before the final, so it is in by now; should a
+    // catch-up have played the final first, the title waits for it.
+    if (thirdFx.isNotEmpty && !thirdFx.first.hasResult) return;
     await _crownNationsCupIfDecided(
       careerId,
       cupName,
       finalFx,
       year: honourYear,
+      thirdId: thirdFx.isEmpty ? null : SeasonService._winner(thirdFx.first),
     );
   }
 
@@ -1362,6 +1391,7 @@ extension SeasonCycle on SeasonService {
     String cupName,
     List<Fixture> finalFx, {
     int? year,
+    int? thirdId,
   }) async {
     final f = finalFx.first;
     if (!f.hasResult) return;
@@ -1372,11 +1402,13 @@ extension SeasonCycle on SeasonService {
       SeasonService._loser(f),
       finalFixture: f,
       year: year,
+      thirdId: thirdId,
     );
   }
 
   /// Files a Nations Cup's honour under [year] (its league phase's year),
-  /// by default the autumn after the continental finals.
+  /// by default the autumn after the continental finals; [thirdId] is the
+  /// winner of its third-place match, where it plays one.
   Future<void> _recordNationsLeagueHonour(
     int careerId,
     String cupName,
@@ -1384,6 +1416,7 @@ extension SeasonCycle on SeasonService {
     int? runnerUp, {
     Fixture? finalFixture,
     int? year,
+    int? thirdId,
   }) async {
     final career = await _careers.byId(careerId);
     if (career == null) return;
@@ -1400,6 +1433,7 @@ extension SeasonCycle on SeasonService {
       competition: cupName,
       championId: champion,
       runnerUpId: runnerUp ?? champion,
+      thirdId: thirdId,
       finalHomeScore: !scored
           ? null
           : (champIsHome ? f.shownHomeScore : f.shownAwayScore),
@@ -1719,7 +1753,10 @@ extension SeasonCycle on SeasonService {
       careerId,
       kind,
       prefix: 'C',
-      thirdPlace: false,
+      // North America's plays one (see [ContinentalCups.hasThirdPlace]):
+      // added with its final once the semi-finals are in, so an edition
+      // whose final was already drawn before this build plays on without.
+      thirdPlace: ContinentalCups.hasThirdPlace(conf),
       confederation: conf,
     );
     await _recordContinentalHonourIfDecided(careerId, conf);
@@ -1739,10 +1776,11 @@ extension SeasonCycle on SeasonService {
   /// [prefix] namespaces the round labels so the continental cup is distinct
   /// from the World Cup.
   ///
-  /// [thirdPlace] is true only for the World Cup: the continental championships
-  /// (like the real European Championship) have NO third-place play-off — the
-  /// two beaten semi-finalists share the bronze finish and no extra match is
-  /// scheduled.
+  /// [thirdPlace] is true for the World Cup and North America's championship
+  /// (see [ContinentalCups.hasThirdPlace]): the other continental
+  /// championships (like the real European Championship) have NO third-place
+  /// play-off — the two beaten semi-finalists share the bronze finish and no
+  /// extra match is scheduled.
   Future<void> _advanceTournamentKnockout(
     int careerId,
     CompetitionKind kind, {
@@ -2023,18 +2061,28 @@ extension SeasonCycle on SeasonService {
     if (name == null) return;
     if (await _comp.hasHonour(careerId, name, year)) return;
 
-    // No third-place play-off in the continental championships — the two beaten
-    // semi-finalists SHARE the bronze, so record both as third place.
+    // Most continental championships play no third-place match — the two
+    // beaten semi-finalists SHARE the bronze, so record both as third place.
+    // One that does (North America's) records its winner alone, once played.
+    final thirdFx = await _comp.fixturesByRound(
+      careerId,
+      'C3RD',
+      kind: kind,
+      confederation: conf,
+    );
+    if (thirdFx.isNotEmpty && !thirdFx.first.hasResult) return;
     final semis = await _comp.fixturesByRound(
       careerId,
       'CSF',
       kind: kind,
       confederation: conf,
     );
-    final bronzes = [
-      for (final s in semis)
-        if (s.hasResult) SeasonService._loser(s),
-    ];
+    final bronzes = thirdFx.isNotEmpty
+        ? [SeasonService._winner(thirdFx.first)]
+        : [
+            for (final s in semis)
+              if (s.hasResult) SeasonService._loser(s),
+          ];
     final boot = await _comp.topScorers(
       careerId,
       kind: kind,
@@ -2423,15 +2471,37 @@ extension SeasonCycle on SeasonService {
       ),
     );
     // Play each round, seeding the next from its winners — straight to the
-    // final. Continental championships have no third-place play-off.
+    // final. Most continental championships have no third-place play-off;
+    // one that does (see [ContinentalCups.hasThirdPlace]) pairs the beaten
+    // semi-finalists the day before the final.
+    final hasThird = ContinentalCups.hasThirdPlace(confederation);
     for (var i = 0; i < ladder.length; i++) {
       final round = ladder[i];
       await simRound(round);
-      final winners = (await byRound(
-        round,
-      )).map(SeasonService._winner).toList();
+      final played = await byRound(round);
+      final winners = played.map(SeasonService._winner).toList();
       final next = i + 1 < ladder.length ? ladder[i + 1] : 'CFINAL';
       final base = (await lastDate(round)).add(const Duration(days: 4));
+      if (next == 'CFINAL' && hasThird) {
+        final losers = WorldCupFinals.pairWinners(
+          played.map(SeasonService._loser).toList(),
+        );
+        await _comp.addKnockoutFixtures(
+          careerId: careerId,
+          round: 'C3RD',
+          kind: kind,
+          confederation: confederation,
+          pairings: losers,
+          date: base.subtract(const Duration(days: 1)),
+          dates: await _knockoutDates(
+            careerId,
+            'C3RD',
+            losers,
+            kind: kind,
+            confederation: confederation,
+          ),
+        );
+      }
       final pairings = WorldCupFinals.pairWinners(winners);
       await _comp.addKnockoutFixtures(
         careerId: careerId,
@@ -2449,18 +2519,26 @@ extension SeasonCycle on SeasonService {
         ),
       );
     }
+    await simRound('C3RD');
     await simRound('CFINAL');
 
-    // Record the honour from the real final + golden boot. The continental
+    // Record the honour from the real final + golden boot. Most continental
     // cups have no third-place play-off, so BOTH beaten semi-finalists share
-    // the bronze — record the two 'CSF' losers as third place.
+    // the bronze — record the two 'CSF' losers as third place; a cup that
+    // played one records its winner.
     final finals = await byRound('CFINAL');
     if (finals.isEmpty || !finals.first.hasResult) return;
     final f = finals.first;
-    final bronzes = [
-      for (final s in await byRound('CSF'))
-        if (s.hasResult) SeasonService._loser(s),
+    final third = [
+      for (final t in await byRound('C3RD'))
+        if (t.hasResult) t,
     ];
+    final bronzes = third.isNotEmpty
+        ? [SeasonService._winner(third.first)]
+        : [
+            for (final s in await byRound('CSF'))
+              if (s.hasResult) SeasonService._loser(s),
+          ];
     final boot = await _comp.topScorers(
       careerId,
       kind: kind,

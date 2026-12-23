@@ -2552,6 +2552,8 @@
   "careerNationsCupWon": "ลีก {league} · แชมป์",
   "careerNationsCupRunnerUp": "ลีก {league} · รองแชมป์",
   "careerNationsCupSemi": "ลีก {league} · รอบรองชนะเลิศ",
+  "careerNationsCupThird": "ลีก {league} · อันดับ 3",
+  "careerNationsCupFourth": "ลีก {league} · อันดับ 4",
   "careerNationsCupPlaced": "ลีก {league} · #{position}",
   "tourRunInto": "เข้าสู่{round}",
   "tourRunIntoThirdPlace": "เข้าสู่นัดชิงอันดับ 3",

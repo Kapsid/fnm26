@@ -1179,7 +1179,7 @@ MsgKey stageMsgKey(String round) => switch (round) {
   'UPSF' ||
   'ICSF' ||
   'AFSF' => MsgKey.finishSemiFinals,
-  '3RD' || 'C3RD' => MsgKey.hubStageThirdPlace,
+  '3RD' || 'C3RD' || 'N3RD' => MsgKey.hubStageThirdPlace,
   'FINAL' ||
   'CFINAL' ||
   'NFINAL' ||
