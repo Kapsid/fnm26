@@ -121,8 +121,12 @@ void main() {
       // other line's round, date and sides up to it are unchanged, every
       // round's date after it too; the scores from its final on move (one
       // more match played before them), and the World Championship draw
-      // with them.
-      expect(fnv(dump), '-675157b6012711d5');
+      // with them. Re-pinned again the same day with the South Asia Cup
+      // (December 2027 and 2029 on this old-calendar cycle): still 331
+      // lines, rounds and dates unchanged; who plays and the scores of the
+      // World Championship move (was -675157b6012711d5 with the third
+      // place alone, 70a0260e73e20b76 with the South Asia Cup alone).
+      expect(fnv(dump), '30594263e304d73');
     },
     timeout: const Timeout(Duration(minutes: 20)),
   );

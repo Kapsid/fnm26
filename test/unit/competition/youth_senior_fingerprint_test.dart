@@ -161,8 +161,11 @@ import '../../helpers/test_database.dart';
 /// C3RD, one N3RD). Every fixture up to the first of them (10 July 2027) is
 /// unchanged; the results from the next day on move, and two World
 /// Championship round-of-16 ties are dated a day apart with the pairings.
-/// Before it, both were 105416_5c469db9af71ebc1.
-const String kSeniorCycleFingerprint = '105478_6d95486403d0d1f0';
+/// Before it, both were 105416_5c469db9af71ebc1. With the South Asia Cup
+/// (`RegionalCups.southAsia`) added in the same release the cycle plays its
+/// editions too: 105478_6d95486403d0d1f0 (third place alone) and
+/// 105788_2af29b9d610c8fb3 (South Asia Cup alone) combine to the value below.
+const String kSeniorCycleFingerprint = '105841_415d18da00826b4b';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -178,7 +181,7 @@ const String kSeniorCycleFingerprint = '105478_6d95486403d0d1f0';
 /// man and below, who start no senior match and sit on no senior bench
 /// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '105478_6d95486403d0d1f0';
+    '105841_415d18da00826b4b';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each
