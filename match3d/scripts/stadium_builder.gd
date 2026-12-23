@@ -161,6 +161,10 @@ func _commit(st: SurfaceTool, m: Material, name: String, shadow := true, layer :
 	# once: the structure throws no hard shadow across the pitch then.
 	if night and name in ["Roof", "RoofSoffit", "RoofEdge", "Columns", "Arch", "Facade"]:
 		shadow = false
+	# At night the outside of the ground is lit only by its own uplighters
+	# and glazing, not by the floodlights' key and fill.
+	if night and name in ["Facade", "Columns"]:
+		layer = OUTSIDE_LAYER
 	# Thin members only alias in a shadow map: they throw none.
 	if name in ["Trusses", "Rails", "Aisles"]:
 		shadow = false
