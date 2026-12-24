@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "Ditaklukkan",
   "campaignVerdictLost": "Belum kali ini",
   "campaignVerdictContinue": "Lanjutkan",
+  "campaignVerdictKeepPlaying": "Terus bermain",
+  "campaignVerdictKeepPlayingNote": "Kampanye pindah ke simpanan dan berlanjut sebagai karier biasa. Target kampanye tidak dihitung lagi.",
   "campaignProgressQualifying": "Kualifikasi: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "Putaran final: {stage}",

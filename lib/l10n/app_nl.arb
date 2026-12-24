@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "Veroverd",
   "campaignVerdictLost": "Niet deze keer",
   "campaignVerdictContinue": "Doorgaan",
+  "campaignVerdictKeepPlaying": "Verder spelen",
+  "campaignVerdictKeepPlayingNote": "De run gaat naar je opgeslagen spellen en loopt door als een normale carrière. De campagnedoelen tellen niet meer.",
   "campaignProgressQualifying": "Kwalificatie: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "Eindronde: {stage}",

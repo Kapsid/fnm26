@@ -15,6 +15,7 @@ import 'package:fnm/domain/services/campaign/campaigns.dart';
 import 'package:fnm/features/campaign/campaign_providers.dart';
 import 'package:fnm/features/campaign/campaign_stamp.dart';
 import 'package:fnm/features/campaign/campaign_ui.dart';
+import 'package:fnm/features/paywall/save_lock.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -156,6 +157,7 @@ class CampaignVerdictScreen extends ConsumerStatefulWidget {
 
   static const Key tabletLayoutKey = Key('campaignVerdict.tabletLayout');
   static const Key continueKey = Key('campaignVerdict.continue');
+  static const Key keepPlayingKey = Key('campaignVerdict.keepPlaying');
   static const Key headlineKey = Key('campaignVerdict.headline');
   static const Key cannotContinueKey = Key('campaignVerdict.cannotContinue');
   static const Key meetingsKey = Key('campaignVerdict.meetings');
@@ -178,6 +180,33 @@ class _CampaignVerdictScreenState extends ConsumerState<CampaignVerdictScreen> {
           .read(campaignServiceProvider)
           .acknowledgeVerdict(widget.careerId);
       router.go('${Routes.hub}?careerId=${widget.careerId}');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  /// Keep playing: the verdict is filed like Continue, then the run moves to
+  /// the saves as a normal career (its goals no longer count) and opens.
+  Future<void> _keepPlaying() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    final router = GoRouter.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final l = AppLocalizations.of(context);
+    final service = ref.read(campaignServiceProvider);
+    try {
+      await service.acknowledgeVerdict(widget.careerId);
+      final result = await service.moveToSaves(widget.careerId);
+      switch (result) {
+        case CampaignMoveResult.needsPremium:
+          router.go(saveLockedLocation(widget.careerId));
+        case CampaignMoveResult.slotsFull:
+          messenger
+            ..hideCurrentSnackBar()
+            ..showSnackBar(SnackBar(content: Text(l.campaignMoveSlotsFull)));
+        case _:
+          router.go('${Routes.hub}?careerId=${widget.careerId}');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -310,13 +339,37 @@ class _CampaignVerdictScreenState extends ConsumerState<CampaignVerdictScreen> {
         .valueOrNull;
     final verdict = _verdict(l, progress);
     final stats = _numbers(l, progress, numbers);
-    final action = PrimaryButton(
+    final primary = PrimaryButton(
       key: CampaignVerdictScreen.continueKey,
       label: l.campaignVerdictContinue,
       icon: Icons.arrow_forward_rounded,
       isLoading: _busy,
       onPressed: _busy ? null : _continue,
     );
+    final canKeep = progress != null && progress.def.canContinue;
+    final action = !canKeep
+        ? primary
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              primary,
+              const SizedBox(height: AppSpacing.sm),
+              OutlinedButton(
+                key: CampaignVerdictScreen.keepPlayingKey,
+                onPressed: _busy ? null : _keepPlaying,
+                child: Text(l.campaignVerdictKeepPlaying),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                l.campaignVerdictKeepPlayingNote,
+                style: AppTypography.bodySmall.copyWith(
+                  color: AppColors.onSurfaceVariant,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ],
+          );
     if (useTabletLayout(context, ref)) {
       return _CampaignVerdictTabletLayout(
         title: progress == null

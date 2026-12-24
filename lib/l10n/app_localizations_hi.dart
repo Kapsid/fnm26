@@ -11615,6 +11615,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get campaignVerdictContinue => 'आगे बढ़ें';
 
   @override
+  String get campaignVerdictKeepPlaying => 'खेलते रहें';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'अभियान आपके सेव में चला जाता है और सामान्य करियर की तरह जारी रहता है। अभियान के लक्ष्य अब नहीं गिने जाते।';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'क्वालिफ़ाइंग: $position';
   }

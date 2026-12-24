@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "Підкорено",
   "campaignVerdictLost": "Не цього разу",
   "campaignVerdictContinue": "Продовжити",
+  "campaignVerdictKeepPlaying": "Грати далі",
+  "campaignVerdictKeepPlayingNote": "Кампанія переходить до збережень і триває як звичайна кар'єра. Цілі кампанії більше не враховуються.",
   "campaignProgressQualifying": "Кваліфікація: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "Фінальна частина: {stage}",

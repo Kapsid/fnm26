@@ -11694,6 +11694,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get campaignVerdictContinue => 'ادامه';
 
   @override
+  String get campaignVerdictKeepPlaying => 'ادامه بازی';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'کمپین به ذخیره‌ها منتقل می‌شود و مثل یک دوران حرفه‌ای عادی ادامه می‌یابد. اهداف کمپین دیگر حساب نمی‌شوند.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'مقدماتی: $position';
   }

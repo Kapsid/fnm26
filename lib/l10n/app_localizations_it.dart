@@ -11758,6 +11758,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get campaignVerdictContinue => 'Continua';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Continua a giocare';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'La partita passa ai tuoi salvataggi e prosegue come una carriera normale. Gli obiettivi della campagna non contano più.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Qualificazioni: $position';
   }

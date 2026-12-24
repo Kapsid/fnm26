@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "Zdobyte",
   "campaignVerdictLost": "Nie tym razem",
   "campaignVerdictContinue": "Dalej",
+  "campaignVerdictKeepPlaying": "Graj dalej",
+  "campaignVerdictKeepPlayingNote": "Kampania trafia do zapisów i trwa dalej jako zwykła kariera. Cele kampanii już się nie liczą.",
   "campaignProgressQualifying": "Eliminacje: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "Turniej finałowy: {stage}",

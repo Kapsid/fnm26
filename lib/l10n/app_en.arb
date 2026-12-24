@@ -18033,6 +18033,14 @@
   "@campaignVerdictContinue": {
     "description": "Verdict screen button: acknowledge and return to the hub."
   },
+  "campaignVerdictKeepPlaying": "Keep playing",
+  "@campaignVerdictKeepPlaying": {
+    "description": "Verdict screen button: move the finished campaign run into the saves and carry on playing it."
+  },
+  "campaignVerdictKeepPlayingNote": "The run moves to your saves and carries on as a normal career. The campaign goals no longer count.",
+  "@campaignVerdictKeepPlayingNote": {
+    "description": "Verdict screen note under Keep playing: the run continues but its goals no longer count."
+  },
   "campaignProgressQualifying": "Qualifying: {position}",
   "@campaignProgressQualifying": {
     "description": "Hub campaign card: the nation's place in its qualifying group.",

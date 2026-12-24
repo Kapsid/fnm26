@@ -2971,6 +2971,8 @@
   "campaignVerdictWon": "Покорено",
   "campaignVerdictLost": "Не в этот раз",
   "campaignVerdictContinue": "Продолжить",
+  "campaignVerdictKeepPlaying": "Играть дальше",
+  "campaignVerdictKeepPlayingNote": "Кампания переходит в сохранения и продолжается как обычная карьера. Цели кампании больше не учитываются.",
   "campaignProgressQualifying": "Отбор: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "Финальный турнир: {stage}",

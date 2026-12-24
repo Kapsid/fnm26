@@ -11325,6 +11325,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get campaignVerdictContinue => '계속';
 
   @override
+  String get campaignVerdictKeepPlaying => '계속 플레이';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      '캠페인이 저장 목록으로 옮겨져 일반 커리어로 이어집니다. 캠페인 목표는 더 이상 집계되지 않습니다.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return '예선: $position';
   }

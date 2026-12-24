@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "Chinh phục",
   "campaignVerdictLost": "Lần này chưa được",
   "campaignVerdictContinue": "Tiếp tục",
+  "campaignVerdictKeepPlaying": "Chơi tiếp",
+  "campaignVerdictKeepPlayingNote": "Chiến dịch chuyển vào bản lưu và tiếp tục như một sự nghiệp bình thường. Mục tiêu chiến dịch không còn được tính.",
   "campaignProgressQualifying": "Vòng loại: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "Vòng chung kết: {stage}",

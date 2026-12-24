@@ -11777,6 +11777,13 @@ class AppLocalizationsBg extends AppLocalizations {
   String get campaignVerdictContinue => 'Продължи';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Продължи да играеш';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Кампанията се премества в записите и продължава като обикновена кариера. Целите на кампанията вече не се броят.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Квалификации: $position';
   }

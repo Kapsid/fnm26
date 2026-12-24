@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "制覇",
   "campaignVerdictLost": "今回は届かず",
   "campaignVerdictContinue": "続ける",
+  "campaignVerdictKeepPlaying": "プレーを続ける",
+  "campaignVerdictKeepPlayingNote": "キャンペーンはセーブデータに移り、通常のキャリアとして続きます。キャンペーンの目標はもう数えられません。",
   "campaignProgressQualifying": "予選: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "本大会: {stage}",

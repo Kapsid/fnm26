@@ -11332,6 +11332,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get campaignVerdictContinue => '继续';
 
   @override
+  String get campaignVerdictKeepPlaying => '继续游戏';
+
+  @override
+  String get campaignVerdictKeepPlayingNote => '此战役将移入存档，并作为普通生涯继续。战役目标不再计入。';
+
+  @override
   String campaignProgressQualifying(String position) {
     return '预选赛：$position';
   }

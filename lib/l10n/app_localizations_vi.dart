@@ -11567,6 +11567,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get campaignVerdictContinue => 'Tiếp tục';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Chơi tiếp';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Chiến dịch chuyển vào bản lưu và tiếp tục như một sự nghiệp bình thường. Mục tiêu chiến dịch không còn được tính.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Vòng loại: $position';
   }

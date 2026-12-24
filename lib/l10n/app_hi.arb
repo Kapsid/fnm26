@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "फ़तह",
   "campaignVerdictLost": "इस बार नहीं",
   "campaignVerdictContinue": "आगे बढ़ें",
+  "campaignVerdictKeepPlaying": "खेलते रहें",
+  "campaignVerdictKeepPlayingNote": "अभियान आपके सेव में चला जाता है और सामान्य करियर की तरह जारी रहता है। अभियान के लक्ष्य अब नहीं गिने जाते।",
   "campaignProgressQualifying": "क्वालिफ़ाइंग: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "फ़ाइनल्स: {stage}",

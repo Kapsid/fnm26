@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "Erobret",
   "campaignVerdictLost": "Ikke denne gangen",
   "campaignVerdictContinue": "Fortsett",
+  "campaignVerdictKeepPlaying": "Spill videre",
+  "campaignVerdictKeepPlayingNote": "Kampanjen flyttes til lagrede spill og fortsetter som en vanlig karriere. Kampanjemålene teller ikke lenger.",
   "campaignProgressQualifying": "Kvalifisering: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "Sluttspill: {stage}",

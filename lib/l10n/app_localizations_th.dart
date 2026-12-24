@@ -11477,6 +11477,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get campaignVerdictContinue => 'ดำเนินการต่อ';
 
   @override
+  String get campaignVerdictKeepPlaying => 'เล่นต่อ';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'แคมเปญจะย้ายไปยังเซฟของคุณและดำเนินต่อเป็นอาชีพปกติ เป้าหมายของแคมเปญจะไม่นับอีกต่อไป';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'รอบคัดเลือก: $position';
   }

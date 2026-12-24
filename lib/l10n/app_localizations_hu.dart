@@ -11641,6 +11641,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get campaignVerdictContinue => 'Tovább';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Játék folytatása';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'A kampány a mentések közé kerül, és normál karrierként folytatódik. A kampánycélok már nem számítanak.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Selejtező: $position';
   }

@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "Fethedildi",
   "campaignVerdictLost": "Bu sefer olmadı",
   "campaignVerdictContinue": "Devam",
+  "campaignVerdictKeepPlaying": "Oynamaya devam et",
+  "campaignVerdictKeepPlayingNote": "Kampanya kayıtlarına taşınır ve normal bir kariyer olarak sürer. Kampanya hedefleri artık sayılmaz.",
   "campaignProgressQualifying": "Eleme: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "Final turnuvası: {stage}",

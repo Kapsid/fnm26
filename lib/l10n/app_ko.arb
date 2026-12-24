@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "정복",
   "campaignVerdictLost": "이번에는 아닙니다",
   "campaignVerdictContinue": "계속",
+  "campaignVerdictKeepPlaying": "계속 플레이",
+  "campaignVerdictKeepPlayingNote": "캠페인이 저장 목록으로 옮겨져 일반 커리어로 이어집니다. 캠페인 목표는 더 이상 집계되지 않습니다.",
   "campaignProgressQualifying": "예선: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "본선: {stage}",

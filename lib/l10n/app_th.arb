@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "พิชิตแล้ว",
   "campaignVerdictLost": "ไม่ใช่ครั้งนี้",
   "campaignVerdictContinue": "ดำเนินการต่อ",
+  "campaignVerdictKeepPlaying": "เล่นต่อ",
+  "campaignVerdictKeepPlayingNote": "แคมเปญจะย้ายไปยังเซฟของคุณและดำเนินต่อเป็นอาชีพปกติ เป้าหมายของแคมเปญจะไม่นับอีกต่อไป",
   "campaignProgressQualifying": "รอบคัดเลือก: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "รอบสุดท้าย: {stage}",

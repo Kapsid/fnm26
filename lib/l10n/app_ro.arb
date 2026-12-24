@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "Cucerită",
   "campaignVerdictLost": "Nu de data asta",
   "campaignVerdictContinue": "Continuați",
+  "campaignVerdictKeepPlaying": "Continuă să joci",
+  "campaignVerdictKeepPlayingNote": "Campania trece în salvări și continuă ca o carieră obișnuită. Obiectivele campaniei nu mai contează.",
   "campaignProgressQualifying": "Preliminarii: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "Turneu final: {stage}",

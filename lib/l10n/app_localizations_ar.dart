@@ -11919,6 +11919,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get campaignVerdictContinue => 'متابعة';
 
   @override
+  String get campaignVerdictKeepPlaying => 'واصل اللعب';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'تنتقل الحملة إلى حفظاتك وتستمر كمسيرة عادية. أهداف الحملة لم تعد تُحتسب.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'التصفيات: $position';
   }

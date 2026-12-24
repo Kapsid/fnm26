@@ -2971,6 +2971,8 @@
   "campaignVerdictWon": "Splnené",
   "campaignVerdictLost": "Tentoraz nie",
   "campaignVerdictContinue": "Pokračovať",
+  "campaignVerdictKeepPlaying": "Hrať ďalej",
+  "campaignVerdictKeepPlayingNote": "Kampaň sa presunie medzi uložené hry a pokračuje ako bežná kariéra. Ciele kampane sa už nepočítajú.",
   "campaignProgressQualifying": "Kvalifikácia: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "Finále: {stage}",

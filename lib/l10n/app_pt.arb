@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "Conquistada",
   "campaignVerdictLost": "Desta vez não",
   "campaignVerdictContinue": "Continuar",
+  "campaignVerdictKeepPlaying": "Continuar a jogar",
+  "campaignVerdictKeepPlayingNote": "O jogo passa para os teus saves e continua como uma carreira normal. Os objetivos da campanha deixam de contar.",
   "campaignProgressQualifying": "Eliminatórias: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "Fase final: {stage}",

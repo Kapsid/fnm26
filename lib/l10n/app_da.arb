@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "Erobret",
   "campaignVerdictLost": "Ikke denne gang",
   "campaignVerdictContinue": "Fortsæt",
+  "campaignVerdictKeepPlaying": "Spil videre",
+  "campaignVerdictKeepPlayingNote": "Forløbet flyttes til dine gemte spil og fortsætter som en normal karriere. Kampagnens mål tæller ikke længere.",
   "campaignProgressQualifying": "Kvalifikation: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "Slutrunde: {stage}",

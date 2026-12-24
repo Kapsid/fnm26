@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "Nasakop",
   "campaignVerdictLost": "Hindi sa pagkakataong ito",
   "campaignVerdictContinue": "Magpatuloy",
+  "campaignVerdictKeepPlaying": "Magpatuloy sa paglalaro",
+  "campaignVerdictKeepPlayingNote": "Lilipat ang kampanya sa iyong mga save at magpapatuloy bilang karaniwang karera. Hindi na binibilang ang mga layunin ng kampanya.",
   "campaignProgressQualifying": "Kwalipikasyon: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "Finals: {stage}",

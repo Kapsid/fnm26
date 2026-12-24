@@ -2949,6 +2949,8 @@
   "campaignVerdictWon": "منجزة",
   "campaignVerdictLost": "ليس هذه المرة",
   "campaignVerdictContinue": "متابعة",
+  "campaignVerdictKeepPlaying": "واصل اللعب",
+  "campaignVerdictKeepPlayingNote": "تنتقل الحملة إلى حفظاتك وتستمر كمسيرة عادية. أهداف الحملة لم تعد تُحتسب.",
   "campaignProgressQualifying": "التصفيات: {position}",
   "campaignProgressRival": "⁦{rival}: {position}⁩",
   "campaignProgressFinals": "النهائيات: {stage}",

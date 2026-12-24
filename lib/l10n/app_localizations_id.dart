@@ -11606,6 +11606,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get campaignVerdictContinue => 'Lanjutkan';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Terus bermain';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Kampanye pindah ke simpanan dan berlanjut sebagai karier biasa. Target kampanye tidak dihitung lagi.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Kualifikasi: $position';
   }

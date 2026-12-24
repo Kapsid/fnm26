@@ -11690,6 +11690,13 @@ class AppLocalizationsFil extends AppLocalizations {
   String get campaignVerdictContinue => 'Magpatuloy';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Magpatuloy sa paglalaro';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Lilipat ang kampanya sa iyong mga save at magpapatuloy bilang karaniwang karera. Hindi na binibilang ang mga layunin ng kampanya.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Kwalipikasyon: $position';
   }

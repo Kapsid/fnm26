@@ -11604,6 +11604,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get campaignVerdictContinue => 'Devam';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Oynamaya devam et';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Kampanya kayıtlarına taşınır ve normal bir kariyer olarak sürer. Kampanya hedefleri artık sayılmaz.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Eleme: $position';
   }

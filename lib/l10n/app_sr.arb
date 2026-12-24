@@ -2971,6 +2971,8 @@
   "campaignVerdictWon": "Освојено",
   "campaignVerdictLost": "Не овај пут",
   "campaignVerdictContinue": "Настави",
+  "campaignVerdictKeepPlaying": "Igraj dalje",
+  "campaignVerdictKeepPlayingNote": "Kampanja prelazi u sačuvane igre i nastavlja se kao obična karijera. Ciljevi kampanje se više ne računaju.",
   "campaignProgressQualifying": "Квалификације: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "Завршница: {stage}",

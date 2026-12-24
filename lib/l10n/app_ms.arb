@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "Ditakluki",
   "campaignVerdictLost": "Bukan kali ini",
   "campaignVerdictContinue": "Teruskan",
+  "campaignVerdictKeepPlaying": "Teruskan bermain",
+  "campaignVerdictKeepPlayingNote": "Kempen dipindahkan ke simpanan dan diteruskan sebagai kerjaya biasa. Matlamat kempen tidak dikira lagi.",
   "campaignProgressQualifying": "Kelayakan: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "Pusingan akhir: {stage}",

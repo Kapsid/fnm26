@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "Valloitettu",
   "campaignVerdictLost": "Ei tällä kertaa",
   "campaignVerdictContinue": "Jatka",
+  "campaignVerdictKeepPlaying": "Jatka pelaamista",
+  "campaignVerdictKeepPlayingNote": "Kampanja siirtyy tallennuksiin ja jatkuu tavallisena urana. Kampanjan tavoitteet eivät enää lasketa.",
   "campaignProgressQualifying": "Karsinta: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "Lopputurnaus: {stage}",

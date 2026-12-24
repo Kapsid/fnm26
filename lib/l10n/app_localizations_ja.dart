@@ -11302,6 +11302,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get campaignVerdictContinue => '続ける';
 
   @override
+  String get campaignVerdictKeepPlaying => 'プレーを続ける';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'キャンペーンはセーブデータに移り、通常のキャリアとして続きます。キャンペーンの目標はもう数えられません。';
+
+  @override
   String campaignProgressQualifying(String position) {
     return '予選: $position';
   }

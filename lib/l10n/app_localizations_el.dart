@@ -11764,6 +11764,13 @@ class AppLocalizationsEl extends AppLocalizations {
   String get campaignVerdictContinue => 'Συνέχεια';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Συνέχισε να παίζεις';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Η εκστρατεία μεταφέρεται στις αποθηκεύσεις και συνεχίζει ως κανονική καριέρα. Οι στόχοι της εκστρατείας δεν μετράνε πια.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Προκριματικά: $position';
   }

@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "Покорена",
   "campaignVerdictLost": "Не този път",
   "campaignVerdictContinue": "Продължи",
+  "campaignVerdictKeepPlaying": "Продължи да играеш",
+  "campaignVerdictKeepPlayingNote": "Кампанията се премества в записите и продължава като обикновена кариера. Целите на кампанията вече не се броят.",
   "campaignProgressQualifying": "Квалификации: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "Финали: {stage}",

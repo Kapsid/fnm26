@@ -11688,6 +11688,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get campaignVerdictContinue => 'Fortsätt';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Spela vidare';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Kampanjen flyttas till dina sparade spel och fortsätter som en vanlig karriär. Kampanjmålen räknas inte längre.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Kval: $position';
   }

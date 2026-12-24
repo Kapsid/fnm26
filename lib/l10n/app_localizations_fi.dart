@@ -11770,6 +11770,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get campaignVerdictContinue => 'Jatka';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Jatka pelaamista';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Kampanja siirtyy tallennuksiin ja jatkuu tavallisena urana. Kampanjan tavoitteet eivät enää lasketa.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Karsinta: $position';
   }

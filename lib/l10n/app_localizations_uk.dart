@@ -11971,6 +11971,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get campaignVerdictContinue => 'Продовжити';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Грати далі';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Кампанія переходить до збережень і триває як звичайна кар\'єра. Цілі кампанії більше не враховуються.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Кваліфікація: $position';
   }

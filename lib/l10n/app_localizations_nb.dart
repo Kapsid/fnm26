@@ -11693,6 +11693,13 @@ class AppLocalizationsNb extends AppLocalizations {
   String get campaignVerdictContinue => 'Fortsett';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Spill videre';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Kampanjen flyttes til lagrede spill og fortsetter som en vanlig karriere. Kampanjemålene teller ikke lenger.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Kvalifisering: $position';
   }

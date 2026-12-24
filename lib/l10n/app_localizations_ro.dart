@@ -12046,6 +12046,13 @@ class AppLocalizationsRo extends AppLocalizations {
   String get campaignVerdictContinue => 'Continuați';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Continuă să joci';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Campania trece în salvări și continuă ca o carieră obișnuită. Obiectivele campaniei nu mai contează.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Preliminarii: $position';
   }

@@ -12015,6 +12015,13 @@ class AppLocalizationsHr extends AppLocalizations {
   String get campaignVerdictContinue => 'Nastavi';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Igraj dalje';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Kampanja prelazi u spremljene igre i nastavlja se kao obična karijera. Ciljevi kampanje više se ne broje.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Kvalifikacije: $position';
   }

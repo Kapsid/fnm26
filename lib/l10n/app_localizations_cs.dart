@@ -12068,6 +12068,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get campaignVerdictContinue => 'Pokračovat';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Hrát dál';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Kampaň se přesune mezi uložené hry a pokračuje jako běžná kariéra. Cíle kampaně se už nepočítají.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Kvalifikace: $position';
   }

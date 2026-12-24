@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "Erövrad",
   "campaignVerdictLost": "Inte den här gången",
   "campaignVerdictContinue": "Fortsätt",
+  "campaignVerdictKeepPlaying": "Spela vidare",
+  "campaignVerdictKeepPlayingNote": "Kampanjen flyttas till dina sparade spel och fortsätter som en vanlig karriär. Kampanjmålen räknas inte längre.",
   "campaignProgressQualifying": "Kval: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "Slutspel: {stage}",

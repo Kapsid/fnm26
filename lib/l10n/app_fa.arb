@@ -2971,6 +2971,8 @@
   "campaignVerdictWon": "فتح شد",
   "campaignVerdictLost": "این بار نه",
   "campaignVerdictContinue": "ادامه",
+  "campaignVerdictKeepPlaying": "ادامه بازی",
+  "campaignVerdictKeepPlayingNote": "کمپین به ذخیره‌ها منتقل می‌شود و مثل یک دوران حرفه‌ای عادی ادامه می‌یابد. اهداف کمپین دیگر حساب نمی‌شوند.",
   "campaignProgressQualifying": "مقدماتی: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "مرحله نهایی: {stage}",

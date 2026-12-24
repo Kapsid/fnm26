@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "Teljesítve",
   "campaignVerdictLost": "Most nem sikerült",
   "campaignVerdictContinue": "Tovább",
+  "campaignVerdictKeepPlaying": "Játék folytatása",
+  "campaignVerdictKeepPlayingNote": "A kampány a mentések közé kerül, és normál karrierként folytatódik. A kampánycélok már nem számítanak.",
   "campaignProgressQualifying": "Selejtező: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "Döntő tornája: {stage}",

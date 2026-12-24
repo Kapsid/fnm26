@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "Κατακτήθηκε",
   "campaignVerdictLost": "Όχι αυτή τη φορά",
   "campaignVerdictContinue": "Συνέχεια",
+  "campaignVerdictKeepPlaying": "Συνέχισε να παίζεις",
+  "campaignVerdictKeepPlayingNote": "Η εκστρατεία μεταφέρεται στις αποθηκεύσεις και συνεχίζει ως κανονική καριέρα. Οι στόχοι της εκστρατείας δεν μετράνε πια.",
   "campaignProgressQualifying": "Προκριματικά: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "Τελική φάση: {stage}",

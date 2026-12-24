@@ -18046,6 +18046,18 @@ abstract class AppLocalizations {
   /// **'Continue'**
   String get campaignVerdictContinue;
 
+  /// Verdict screen button: move the finished campaign run into the saves and carry on playing it.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep playing'**
+  String get campaignVerdictKeepPlaying;
+
+  /// Verdict screen note under Keep playing: the run continues but its goals no longer count.
+  ///
+  /// In en, this message translates to:
+  /// **'The run moves to your saves and carries on as a normal career. The campaign goals no longer count.'**
+  String get campaignVerdictKeepPlayingNote;
+
   /// Hub campaign card: the nation's place in its qualifying group.
   ///
   /// In en, this message translates to:

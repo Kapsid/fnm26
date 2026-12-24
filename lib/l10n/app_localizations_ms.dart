@@ -11658,6 +11658,13 @@ class AppLocalizationsMs extends AppLocalizations {
   String get campaignVerdictContinue => 'Teruskan';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Teruskan bermain';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Kempen dipindahkan ke simpanan dan diteruskan sebagai kerjaya biasa. Matlamat kempen tidak dikira lagi.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Kelayakan: $position';
   }

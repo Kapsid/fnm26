@@ -2971,6 +2971,8 @@
   "campaignVerdictWon": "已征服",
   "campaignVerdictLost": "这次不行",
   "campaignVerdictContinue": "继续",
+  "campaignVerdictKeepPlaying": "继续游戏",
+  "campaignVerdictKeepPlayingNote": "此战役将移入存档，并作为普通生涯继续。战役目标不再计入。",
   "campaignProgressQualifying": "预选赛：{position}",
   "campaignProgressRival": "{rival}：{position}",
   "campaignProgressFinals": "决赛圈：{stage}",

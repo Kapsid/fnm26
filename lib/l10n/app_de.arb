@@ -2955,6 +2955,8 @@
   "campaignVerdictWon": "Erobert",
   "campaignVerdictLost": "Diesmal nicht",
   "campaignVerdictContinue": "Weiter",
+  "campaignVerdictKeepPlaying": "Weiterspielen",
+  "campaignVerdictKeepPlayingNote": "Der Lauf wandert in deine Spielstände und geht als normale Karriere weiter. Die Kampagnenziele zählen nicht mehr.",
   "campaignProgressQualifying": "Qualifikation: {position}",
   "campaignProgressRival": "{rival}: {position}",
   "campaignProgressFinals": "Endrunde: {stage}",
