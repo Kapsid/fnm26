@@ -115,6 +115,20 @@ squadConditionProvider = FutureProvider.autoDispose
       // Null, so nothing, in every other career.
       final trip = await ref.watch(siberiaNextTripProvider(careerId).future);
       final asOf = career.inGameDate;
+      // Legs are read for the NEXT match, not for today. Between matches the
+      // clock rests on the day of the last one (it moves to a fixture's date
+      // only as it is played), so read as of today a game played this
+      // morning weighed in full and the three days of rest before the next
+      // kick-off never counted: the third game of an ordinary window read
+      // tired (1.0 + 1.0) where the model means it to read 1.3. Fatigue is
+      // therefore measured on the day of his next fixture; with none ahead,
+      // today. Form, statements and club standing still read today.
+      final next = await ref
+          .watch(competitionRepositoryProvider)
+          .nextFixtureForNation(careerId, career.nationId);
+      final legsAsOf = next != null && next.date.isAfter(asOf)
+          ? next.date
+          : asOf;
       // A cycle whose finals are spaced (see TournamentCalendar) weighs each
       // appearance by how recent it is; an older cycle keeps the plain count.
       final weighted = await ref
@@ -159,7 +173,7 @@ squadConditionProvider = FutureProvider.autoDispose
             return Condition.of(
               [for (final r in entry.value) r.rating],
               [for (final r in entry.value) r.date],
-              asOf,
+              legsAsOf,
               mDelta,
               travelFatigue: camp?.travelFatigue ?? 1,
               campBonus: (camp?.conditionBonus ?? 0) + (trip?.penalty ?? 0),
