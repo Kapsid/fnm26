@@ -37100,6 +37100,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pots and seeds follow the North America ranking.'**
   String get tourNaRankingLine;
+
+  /// News: the manager's North America Nations Cup quarter-final tie (November, real 2026-27 shape).
+  ///
+  /// In en, this message translates to:
+  /// **'Two legs against {opponent} in November. The winner reaches the Finals Four in March and goes straight into the {finals}; the loser goes to its preliminary round.'**
+  String newsNaQfNovemberBody(String opponent, String finals);
+
+  /// News: the manager's North America Nations Cup Play-In tie.
+  ///
+  /// In en, this message translates to:
+  /// **'{cup} Play-In: {opponent}'**
+  String newsNaPlayInTitle(String cup, String opponent);
+
+  /// News: the manager's North America Nations Cup Play-In tie, body.
+  ///
+  /// In en, this message translates to:
+  /// **'Two legs against {opponent} in November. The winner goes to the {finals} preliminary round; the loser\'s road to it ends here.'**
+  String newsNaPlayInBody(String opponent, String finals);
 }
 
 class _AppLocalizationsDelegate

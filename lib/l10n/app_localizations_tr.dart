@@ -24160,4 +24160,19 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get tourNaRankingLine =>
       'Torbalar ve seribaşları Kuzey Amerika sıralamasına göre.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Kasımda $opponent ile iki maç. Kazanan martta Dörtlü Final\'e ve doğrudan $finals turnuvasına gider; kaybeden ön elemesine.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Kasımda $opponent ile iki maç. Kazanan $finals ön elemesine gider; kaybedenin yolu burada biter.';
+  }
 }

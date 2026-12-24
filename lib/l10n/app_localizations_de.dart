@@ -24420,4 +24420,19 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tourNaRankingLine =>
       'Töpfe und Setzliste folgen der Nordamerika-Rangliste.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Hin- und Rückspiel gegen $opponent im November. Der Sieger erreicht das Final Four im März und direkt die $finals, der Verlierer deren Vorrunde.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, Play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Hin- und Rückspiel gegen $opponent im November. Der Sieger erreicht die Vorrunde der $finals, für den Verlierer endet der Weg dorthin hier.';
+  }
 }

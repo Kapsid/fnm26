@@ -24594,4 +24594,19 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get tourNaRankingLine =>
       'Кошики й посів за рейтингом Північної Америки.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Два матчі з $opponent у листопаді. Переможець виходить до «Фіналу чотирьох» у березні й одразу на $finals, той, хто програв, до його попереднього раунду.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, плей-ін: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Два матчі з $opponent у листопаді. Переможець виходить до попереднього раунду турніру $finals, шлях того, хто програв, закінчується тут.';
+  }
 }

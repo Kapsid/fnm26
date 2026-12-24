@@ -24361,4 +24361,19 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get tourNaRankingLine =>
       'Potten en plaatsing volgen de ranglijst van Noord-Amerika.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Twee duels met $opponent in november. De winnaar gaat naar de Final Four in maart en rechtstreeks naar de $finals, de verliezer naar de voorronde.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Twee duels met $opponent in november. De winnaar gaat naar de voorronde van de $finals, voor de verliezer houdt de weg hier op.';
+  }
 }

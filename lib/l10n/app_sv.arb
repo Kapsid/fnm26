@@ -6131,5 +6131,8 @@
   "tourNaRankingNote": "Regionens egen rankning av alla medlemmar, associerade inräknade: fyra års resultat, viktade efter vad som stod på spel och hur färska de är. Den avgör Nations Cupens ligor, seedningsgrupper och Liga A:s fyra seedade lag samt mästerskapets inledande omgång.",
   "tourNaAssociate": "Associerad",
   "tourNaPlayInNote": "Femma och sexa i Liga A mot Liga C:s gruppvinnare och bästa tvåa. Vinnarna går till mästerskapets inledande omgång.",
-  "tourNaRankingLine": "Seedningen följer Nordamerikas rankning."
+  "tourNaRankingLine": "Seedningen följer Nordamerikas rankning.",
+  "newsNaQfNovemberBody": "Två matcher mot {opponent} i november. Vinnaren går till Final Four i mars och direkt till {finals}; förloraren till den inledande omgången.",
+  "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
+  "newsNaPlayInBody": "Två matcher mot {opponent} i november. Vinnaren går till den inledande omgången av {finals}; för förloraren tar vägen slut här."
 }

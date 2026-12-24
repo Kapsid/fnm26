@@ -24699,4 +24699,19 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get tourNaRankingLine =>
       'Urnele și capii de serie urmează clasamentul Americii de Nord.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Dublă cu $opponent în noiembrie. Câștigătoarea merge la Final Four în martie și direct la $finals, învinsa în turul preliminar.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Dublă cu $opponent în noiembrie. Câștigătoarea merge în turul preliminar al $finals, pentru învinsă drumul se oprește aici.';
+  }
 }

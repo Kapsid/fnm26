@@ -23488,4 +23488,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tourNaRankingLine => '포트와 시드는 북중미 랭킹을 따른다.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return '11월 $opponent와 홈 앤드 어웨이 2경기. 승자는 3월 파이널 포와 $finals에 직행하고, 패자는 그 예비 라운드로 간다.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup 플레이인: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return '11월 $opponent와 홈 앤드 어웨이 2경기. 승자는 $finals 예비 라운드로 가고, 패자의 길은 여기서 끝난다.';
+  }
 }

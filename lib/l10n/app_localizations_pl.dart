@@ -24464,4 +24464,19 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get tourNaRankingLine =>
       'Koszyki i rozstawienie według rankingu Ameryki Północnej.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Dwumecz z $opponent w listopadzie. Zwycięzca jedzie na marcowy turniej finałowy i prosto na $finals, przegrany do rundy wstępnej.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, baraże wstępne: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Dwumecz z $opponent w listopadzie. Zwycięzca trafia do rundy wstępnej $finals, dla przegranego droga kończy się tutaj.';
+  }
 }

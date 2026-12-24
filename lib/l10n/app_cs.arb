@@ -6131,5 +6131,8 @@
   "tourNaRankingNote": "Vlastní žebříček regionu pro všechny jeho členy včetně přidružených: výsledky čtyř let vážené podle toho, oč šlo a jak jsou čerstvé. Určuje ligy, koše a čtyři nasazené ligy A Ligy národů i předkolo mistrovství.",
   "tourNaAssociate": "Přidružený",
   "tourNaPlayInNote": "Pátý a šestý z ligy A proti vítězům ligy C a nejlepšímu druhému. Vítězové jdou do předkola mistrovství.",
-  "tourNaRankingLine": "Koše a nasazení podle žebříčku Severní Ameriky."
+  "tourNaRankingLine": "Koše a nasazení podle žebříčku Severní Ameriky.",
+  "newsNaQfNovemberBody": "Dva zápasy proti týmu {opponent} v listopadu. Vítěz postupuje do březnové finálové čtyřky a přímo na {finals}, poražený do jeho předkola.",
+  "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
+  "newsNaPlayInBody": "Dva zápasy proti týmu {opponent} v listopadu. Vítěz jde do předkola turnaje {finals}, poraženému tu cesta končí."
 }

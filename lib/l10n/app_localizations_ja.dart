@@ -23421,4 +23421,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tourNaRankingLine => 'ポットとシードは北米ランキングに基づく。';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return '11月に$opponentとのホーム・アンド・アウェー。勝者は3月のファイナル4と$finalsへ直行し、敗者はその予備予選へ回る。';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup プレーイン：$opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return '11月に$opponentとのホーム・アンド・アウェー。勝者は$finalsの予備予選へ進み、敗者の道はここで終わる。';
+  }
 }

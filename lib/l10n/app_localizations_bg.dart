@@ -24327,4 +24327,19 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get tourNaRankingLine =>
       'Урните и поставените следват ранглистата на Северна Америка.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Два мача срещу $opponent през ноември. Победителят отива на финалната четворка през март и директно на $finals, а загубилият в предварителния кръг.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, плейин: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Два мача срещу $opponent през ноември. Победителят отива в предварителния кръг на $finals, а за загубилия пътят дотам свършва тук.';
+  }
 }

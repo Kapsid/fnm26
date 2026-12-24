@@ -6131,5 +6131,8 @@
   "tourNaRankingNote": "Vlastita ljestvica regije za sve njezine članice, uključujući pridružene: rezultati četiri godine, ponderirani prema važnosti i svježini. Određuje lige, šešire i četiri nositelja Lige A te pretkolo prvenstva.",
   "tourNaAssociate": "Pridružena",
   "tourNaPlayInNote": "Peta i šesta iz Lige A protiv pobjednika i najbolje druge iz Lige C. Pobjednici idu u pretkolo prvenstva.",
-  "tourNaRankingLine": "Šeširi i nositelji prema ljestvici Sjeverne Amerike."
+  "tourNaRankingLine": "Šeširi i nositelji prema ljestvici Sjeverne Amerike.",
+  "newsNaQfNovemberBody": "Dvije utakmice protiv {opponent} u studenome. Pobjednik ide na završni turnir četvorice u ožujku i izravno na {finals}, poraženi u njegovo pretkolo.",
+  "newsNaPlayInTitle": "{cup}, doigravanje: {opponent}",
+  "newsNaPlayInBody": "Dvije utakmice protiv {opponent} u studenome. Pobjednik ide u pretkolo {finals}, poraženome put ondje završava ovdje."
 }

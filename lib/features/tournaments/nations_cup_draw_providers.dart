@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
 
@@ -95,7 +96,18 @@ nationsCupDrawProvider = FutureProvider.autoDispose
           cycle: career.cyclePointer,
         )).future,
       );
-      int rank(int id) => seedRank[id] ?? nations[id]?.ranking ?? 9999;
+      // North America on the real 2026-27 shape drew its pots off the
+      // region's own ranking (see NaNationsCup), stored with the draw.
+      final naRank = conf == Confederation.northAmerica
+          ? await NaNationsCup.drawRanking(
+              comp,
+              careerId,
+              career.cyclePointer,
+              0,
+            )
+          : const <int, int>{};
+      int rank(int id) =>
+          naRank[id] ?? seedRank[id] ?? nations[id]?.ranking ?? 9999;
 
       // Only the manager's own league (or zone), its groups in order.
       final leagueTables = [

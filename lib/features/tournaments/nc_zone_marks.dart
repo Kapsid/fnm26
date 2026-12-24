@@ -42,8 +42,13 @@ class NcZoneLegend extends StatelessWidget {
   const NcZoneLegend({
     required this.marks,
     this.topLeague = false,
+    this.topLabel,
     super.key,
   });
+
+  /// League A's green in words when it is not the Finals Four (North
+  /// America's quarter-finals on the real 2026-27 shape); null keeps it.
+  final String? topLabel;
 
   /// The marks the tables above show.
   final Iterable<NcZoneMark> marks;
@@ -79,7 +84,7 @@ class NcZoneLegend extends StatelessWidget {
           if (shown.contains(z))
             item(NcZoneColors.of(z), switch (z) {
               NcZone.promoted =>
-                topLeague ? l.ncZoneFinalsFour : l.ncZonePromoted,
+                topLeague ? topLabel ?? l.ncZoneFinalsFour : l.ncZonePromoted,
               NcZone.promotionPlayoff => l.ncZonePromotionPlayoff,
               NcZone.relegationPlayoff => l.ncZoneRelegationPlayoff,
               NcZone.relegated => l.ncZoneRelegated,

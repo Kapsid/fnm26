@@ -6131,5 +6131,8 @@
   "tourNaRankingNote": "Bölgenin tüm üyeleri için kendi sıralaması, ortak üyeler dahil: dört yılın sonuçları, maçın önemine ve yakınlığına göre ağırlıklı. Uluslar Kupası liglerini, torbalarını ve A Ligi'nin dört seribaşını, ayrıca şampiyonanın ön elemesini belirler.",
   "tourNaAssociate": "Ortak üye",
   "tourNaPlayInNote": "A Ligi'nin beşincisi ve altıncısı, C Ligi grup birincileri ve en iyi ikinciye karşı. Kazananlar şampiyonanın ön elemesine gider.",
-  "tourNaRankingLine": "Torbalar ve seribaşları Kuzey Amerika sıralamasına göre."
+  "tourNaRankingLine": "Torbalar ve seribaşları Kuzey Amerika sıralamasına göre.",
+  "newsNaQfNovemberBody": "Kasımda {opponent} ile iki maç. Kazanan martta Dörtlü Final'e ve doğrudan {finals} turnuvasına gider; kaybeden ön elemesine.",
+  "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
+  "newsNaPlayInBody": "Kasımda {opponent} ile iki maç. Kazanan {finals} ön elemesine gider; kaybedenin yolu burada biter."
 }

@@ -6131,5 +6131,8 @@
   "tourNaRankingNote": "Peringkat milik kawasan untuk seluruh anggotanya, termasuk anggota asosiasi: hasil empat tahun, ditimbang menurut taruhannya dan seberapa baru. Peringkat ini menentukan liga, pot, empat unggulan Liga A, serta babak pendahuluan kejuaraan.",
   "tourNaAssociate": "Asosiasi",
   "tourNaPlayInNote": "Peringkat kelima dan keenam Liga A melawan juara grup dan runner-up terbaik Liga C. Pemenangnya melaju ke babak pendahuluan kejuaraan.",
-  "tourNaRankingLine": "Pot dan unggulan mengikuti peringkat Amerika Utara."
+  "tourNaRankingLine": "Pot dan unggulan mengikuti peringkat Amerika Utara.",
+  "newsNaQfNovemberBody": "Dua laga melawan {opponent} pada November. Pemenang lolos ke Final Four bulan Maret dan langsung ke {finals}; yang kalah ke babak pendahuluannya.",
+  "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
+  "newsNaPlayInBody": "Dua laga melawan {opponent} pada November. Pemenang melaju ke babak pendahuluan {finals}; jalan yang kalah berakhir di sini."
 }

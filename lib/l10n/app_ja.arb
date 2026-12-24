@@ -6131,5 +6131,8 @@
   "tourNaRankingNote": "準会員を含む全加盟国を対象とした地域独自のランキング。4年間の結果を、試合の重要度と新しさで重み付けする。ネーションズカップのリーグ、ポット、リーグAの第1シード4チーム、選手権の予備予選を決める。",
   "tourNaAssociate": "準会員",
   "tourNaPlayInNote": "リーグAの5位と6位が、リーグCの各組1位と最も成績の良い2位と対戦。勝者は選手権の予備予選へ。",
-  "tourNaRankingLine": "ポットとシードは北米ランキングに基づく。"
+  "tourNaRankingLine": "ポットとシードは北米ランキングに基づく。",
+  "newsNaQfNovemberBody": "11月に{opponent}とのホーム・アンド・アウェー。勝者は3月のファイナル4と{finals}へ直行し、敗者はその予備予選へ回る。",
+  "newsNaPlayInTitle": "{cup} プレーイン：{opponent}",
+  "newsNaPlayInBody": "11月に{opponent}とのホーム・アンド・アウェー。勝者は{finals}の予備予選へ進み、敗者の道はここで終わる。"
 }

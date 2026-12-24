@@ -24149,4 +24149,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tourNaRankingLine => 'पॉट और सीडिंग उत्तर अमेरिका रैंकिंग से।';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'नवंबर में $opponent के ख़िलाफ़ दो मैच। विजेता मार्च के फ़ाइनल फ़ोर में और सीधे $finals में जाएगा; हारने वाला उसके प्रारंभिक दौर में।';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup प्ले-इन: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'नवंबर में $opponent के ख़िलाफ़ दो मैच। विजेता $finals के प्रारंभिक दौर में जाएगा; हारने वाले का रास्ता यहीं ख़त्म।';
+  }
 }

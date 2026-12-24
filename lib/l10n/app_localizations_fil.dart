@@ -24294,4 +24294,19 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get tourNaRankingLine =>
       'Ang mga pot at seed ay ayon sa ranggo ng Hilagang Amerika.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Dalawang laro laban sa $opponent sa Nobyembre. Ang mananalo ay papasok sa Finals Four sa Marso at diretso sa $finals; ang matatalo ay sa preliminary round nito.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup Play-In: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Dalawang laro laban sa $opponent sa Nobyembre. Ang mananalo ay papasok sa preliminary round ng $finals; dito na nagtatapos ang daan ng matatalo.';
+  }
 }

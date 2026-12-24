@@ -24380,4 +24380,19 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tourNaRankingLine =>
       'Bombos y cabezas de serie según la clasificación de Norteamérica.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Ida y vuelta contra $opponent en noviembre. El ganador llega a la Final Four de marzo y directo a la $finals; el perdedor, a su ronda preliminar.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, repesca: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Ida y vuelta contra $opponent en noviembre. El ganador va a la ronda preliminar de la $finals; para el perdedor, el camino termina aquí.';
+  }
 }

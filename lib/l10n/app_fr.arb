@@ -6131,5 +6131,8 @@
   "tourNaRankingNote": "Le classement propre à la région pour tous ses membres, associés compris : quatre ans de résultats, pondérés selon l'enjeu et l'ancienneté. Il fixe les ligues, les chapeaux et les quatre têtes de série de la Ligue A, ainsi que le tour préliminaire du championnat.",
   "tourNaAssociate": "Associé",
   "tourNaPlayInNote": "Le cinquième et le sixième de la Ligue A contre les vainqueurs de groupe et le meilleur deuxième de la Ligue C. Les vainqueurs vont au tour préliminaire du championnat.",
-  "tourNaRankingLine": "Chapeaux et têtes de série selon le classement de l'Amérique du Nord."
+  "tourNaRankingLine": "Chapeaux et têtes de série selon le classement de l'Amérique du Nord.",
+  "newsNaQfNovemberBody": "Aller-retour contre {opponent} en novembre. Le vainqueur rejoint le Final Four en mars et va directement à la {finals}, le perdant à son tour préliminaire.",
+  "newsNaPlayInTitle": "{cup}, barrages d'accession : {opponent}",
+  "newsNaPlayInBody": "Aller-retour contre {opponent} en novembre. Le vainqueur va au tour préliminaire de la {finals}, le perdant s'arrête là."
 }

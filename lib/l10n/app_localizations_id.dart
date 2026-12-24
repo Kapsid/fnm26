@@ -24152,4 +24152,19 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get tourNaRankingLine =>
       'Pot dan unggulan mengikuti peringkat Amerika Utara.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Dua laga melawan $opponent pada November. Pemenang lolos ke Final Four bulan Maret dan langsung ke $finals; yang kalah ke babak pendahuluannya.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Dua laga melawan $opponent pada November. Pemenang melaju ke babak pendahuluan $finals; jalan yang kalah berakhir di sini.';
+  }
 }

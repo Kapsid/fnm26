@@ -37561,5 +37561,41 @@
   "tourNaRankingLine": "Pots and seeds follow the North America ranking.",
   "@tourNaRankingLine": {
     "description": "North America Nations Cup, league tab: the draw follows the region's ranking."
+  },
+  "newsNaQfNovemberBody": "Two legs against {opponent} in November. The winner reaches the Finals Four in March and goes straight into the {finals}; the loser goes to its preliminary round.",
+  "@newsNaQfNovemberBody": {
+    "description": "News: the manager's North America Nations Cup quarter-final tie (November, real 2026-27 shape).",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      },
+      "finals": {
+        "type": "String"
+      }
+    }
+  },
+  "newsNaPlayInTitle": "{cup} Play-In: {opponent}",
+  "@newsNaPlayInTitle": {
+    "description": "News: the manager's North America Nations Cup Play-In tie.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "newsNaPlayInBody": "Two legs against {opponent} in November. The winner goes to the {finals} preliminary round; the loser's road to it ends here.",
+  "@newsNaPlayInBody": {
+    "description": "News: the manager's North America Nations Cup Play-In tie, body.",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      },
+      "finals": {
+        "type": "String"
+      }
+    }
   }
 }

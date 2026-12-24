@@ -24538,4 +24538,19 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get tourNaRankingLine =>
       'Корзины и посев по рейтингу Северной Америки.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Два матча с $opponent в ноябре. Победитель выходит в «Финал четырёх» в марте и сразу на $finals, проигравший в его предварительный раунд.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, плей-ин: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Два матча с $opponent в ноябре. Победитель выходит в предварительный раунд турнира $finals, путь проигравшего заканчивается здесь.';
+  }
 }

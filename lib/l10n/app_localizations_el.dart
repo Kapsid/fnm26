@@ -24377,4 +24377,19 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get tourNaRankingLine =>
       'Γκρουπ και επικεφαλής ακολουθούν την κατάταξη Βόρειας Αμερικής.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Δύο αγώνες με $opponent τον Νοέμβριο. Ο νικητής πάει στο Φάιναλ Φορ τον Μάρτιο και απευθείας στο $finals, ο ηττημένος στον προκαταρκτικό του γύρο.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, πλέι-ιν: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Δύο αγώνες με $opponent τον Νοέμβριο. Ο νικητής πάει στον προκαταρκτικό γύρο του $finals, για τον ηττημένο ο δρόμος τελειώνει εδώ.';
+  }
 }

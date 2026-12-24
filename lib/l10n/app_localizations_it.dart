@@ -24364,4 +24364,19 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get tourNaRankingLine =>
       'Fasce e teste di serie secondo il ranking del Nord America.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Andata e ritorno contro $opponent a novembre. La vincente va alle Final Four di marzo e direttamente alla $finals, la perdente al suo turno preliminare.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Andata e ritorno contro $opponent a novembre. La vincente va al turno preliminare della $finals, per la perdente la strada finisce qui.';
+  }
 }

@@ -24635,4 +24635,19 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get tourNaRankingLine =>
       'Koše a nasazení podle žebříčku Severní Ameriky.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Dva zápasy proti týmu $opponent v listopadu. Vítěz postupuje do březnové finálové čtyřky a přímo na $finals, poražený do jeho předkola.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Dva zápasy proti týmu $opponent v listopadu. Vítěz jde do předkola turnaje $finals, poraženému tu cesta končí.';
+  }
 }

@@ -371,7 +371,13 @@ nationVitrineProvider = FutureProvider.autoDispose
       final seedRepo = ref.watch(seedRankingRepositoryProvider);
       final baseYear = CareerService.cycleStart.year;
       final history = <RankPoint>[];
-      for (var c = 0; c <= career.cyclePointer; c++) {
+      // North America's associates are never on the world ranking (see
+      // Nation.isAssociate): no history to draw.
+      for (
+        var c = 0;
+        c <= (nation.isAssociate ? -1 : career.cyclePointer);
+        c++
+      ) {
         final snap = await seedRepo.forCycle(arg.careerId, c);
         final rank = snap[arg.nationId] ?? nation.ranking;
         history.add(

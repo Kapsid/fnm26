@@ -6131,5 +6131,8 @@
   "tourNaRankingNote": "A régió saját rangsora minden tagjáról, a társult tagokat is beleértve: négy év eredményei a tét és a frissesség szerint súlyozva. Ez dönti el a Nemzetek Kupája ligáit, kalapjait és az A liga négy kiemeltjét, valamint a bajnokság selejtezőkörét.",
   "tourNaAssociate": "Társult",
   "tourNaPlayInNote": "Az A liga ötödik és hatodik helyezettje a C liga csoportgyőztesei és legjobb második helyezettje ellen. A győztesek a bajnokság selejtezőkörébe jutnak.",
-  "tourNaRankingLine": "A kalapok és kiemeltek az Észak-Amerika-rangsort követik."
+  "tourNaRankingLine": "A kalapok és kiemeltek az Észak-Amerika-rangsort követik.",
+  "newsNaQfNovemberBody": "Két meccs a(z) {opponent} ellen novemberben. A győztes márciusban a négyes döntőbe és egyenesen a(z) {finals} tornára jut, a vesztes annak selejtezőkörébe.",
+  "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
+  "newsNaPlayInBody": "Két meccs a(z) {opponent} ellen novemberben. A győztes a(z) {finals} selejtezőkörébe jut, a vesztes útja itt véget ér."
 }

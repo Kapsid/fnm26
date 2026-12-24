@@ -6131,5 +6131,8 @@
   "tourNaRankingNote": "준회원을 포함한 모든 회원을 대상으로 한 지역 자체 랭킹. 4년간의 결과를 경기의 비중과 최근성에 따라 가중한다. 네이션스컵의 리그, 포트, 리그 A의 시드 4팀과 선수권 예비 라운드를 정한다.",
   "tourNaAssociate": "준회원",
   "tourNaPlayInNote": "리그 A 5위와 6위가 리그 C 조 1위 팀들과 최우수 2위 팀을 상대한다. 승자는 선수권 예비 라운드로 간다.",
-  "tourNaRankingLine": "포트와 시드는 북중미 랭킹을 따른다."
+  "tourNaRankingLine": "포트와 시드는 북중미 랭킹을 따른다.",
+  "newsNaQfNovemberBody": "11월 {opponent}와 홈 앤드 어웨이 2경기. 승자는 3월 파이널 포와 {finals}에 직행하고, 패자는 그 예비 라운드로 간다.",
+  "newsNaPlayInTitle": "{cup} 플레이인: {opponent}",
+  "newsNaPlayInBody": "11월 {opponent}와 홈 앤드 어웨이 2경기. 승자는 {finals} 예비 라운드로 가고, 패자의 길은 여기서 끝난다."
 }

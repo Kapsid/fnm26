@@ -24253,4 +24253,19 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get tourNaRankingLine =>
       'Lodtrækningens seedninger følger Nordamerikas rangliste.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'To kampe mod $opponent i november. Vinderen når Final Four i marts og går direkte til $finals; taberen går til den indledende runde.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'To kampe mod $opponent i november. Vinderen går til den indledende runde af $finals; for taberen slutter vejen her.';
+  }
 }

@@ -24617,4 +24617,19 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get tourNaRankingLine =>
       'Шешири и носиоци према ранг-листи Северне Америке.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Две утакмице против $opponent у новембру. Победник иде на завршни турнир четворице у марту и директно на $finals, поражени у његово претколо.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, плеј-ин: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Две утакмице против $opponent у новембру. Победник иде у претколо $finals, пораженом се пут тамо завршава овде.';
+  }
 }

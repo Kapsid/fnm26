@@ -24376,4 +24376,19 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get tourNaRankingLine =>
       'Potes e cabeças de chave seguem o ranking da América do Norte.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Ida e volta contra $opponent em novembro. O vencedor vai à Final Four em março e direto à $finals; o perdedor, à fase preliminar.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Ida e volta contra $opponent em novembro. O vencedor vai à fase preliminar da $finals; para o perdedor, o caminho termina aqui.';
+  }
 }

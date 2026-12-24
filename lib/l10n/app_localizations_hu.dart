@@ -24189,4 +24189,19 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get tourNaRankingLine =>
       'A kalapok és kiemeltek az Észak-Amerika-rangsort követik.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Két meccs a(z) $opponent ellen novemberben. A győztes márciusban a négyes döntőbe és egyenesen a(z) $finals tornára jut, a vesztes annak selejtezőkörébe.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Két meccs a(z) $opponent ellen novemberben. A győztes a(z) $finals selejtezőkörébe jut, a vesztes útja itt véget ér.';
+  }
 }

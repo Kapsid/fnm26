@@ -6131,5 +6131,8 @@
   "tourNaRankingNote": "Ranking rantau sendiri untuk semua ahlinya, termasuk ahli bersekutu: keputusan empat tahun, ditimbang mengikut kepentingan dan kebaharuan. Ia menentukan liga, pot dan empat pilihan Liga A, serta pusingan awal kejohanan.",
   "tourNaAssociate": "Bersekutu",
   "tourNaPlayInNote": "Tempat kelima dan keenam Liga A menentang juara kumpulan dan naib juara terbaik Liga C. Pemenang mara ke pusingan awal kejohanan.",
-  "tourNaRankingLine": "Pot dan pilihan mengikut ranking Amerika Utara."
+  "tourNaRankingLine": "Pot dan pilihan mengikut ranking Amerika Utara.",
+  "newsNaQfNovemberBody": "Dua perlawanan menentang {opponent} pada November. Pemenang mara ke Final Four pada Mac dan terus ke {finals}; yang kalah ke pusingan awalnya.",
+  "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
+  "newsNaPlayInBody": "Dua perlawanan menentang {opponent} pada November. Pemenang mara ke pusingan awal {finals}; perjalanan yang kalah berakhir di sini."
 }

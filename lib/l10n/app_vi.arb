@@ -6131,5 +6131,8 @@
   "tourNaRankingNote": "Bảng xếp hạng riêng của khu vực cho mọi thành viên, kể cả thành viên liên kết: kết quả bốn năm, có trọng số theo tầm quan trọng và độ gần đây. Nó quyết định các hạng đấu, nhóm hạt giống và bốn hạt giống của Hạng A, cùng vòng sơ loại của giải vô địch.",
   "tourNaAssociate": "Liên kết",
   "tourNaPlayInNote": "Đội thứ năm và thứ sáu của Hạng A gặp các đội nhất bảng và đội nhì xuất sắc nhất của Hạng C. Đội thắng vào vòng sơ loại của giải vô địch.",
-  "tourNaRankingLine": "Nhóm hạt giống theo bảng xếp hạng Bắc Mỹ."
+  "tourNaRankingLine": "Nhóm hạt giống theo bảng xếp hạng Bắc Mỹ.",
+  "newsNaQfNovemberBody": "Hai lượt trận với {opponent} vào tháng Mười một. Đội thắng vào Vòng chung kết bốn đội tháng Ba và thẳng tới {finals}; đội thua vào vòng sơ loại.",
+  "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
+  "newsNaPlayInBody": "Hai lượt trận với {opponent} vào tháng Mười một. Đội thắng vào vòng sơ loại của {finals}; con đường của đội thua kết thúc tại đây."
 }

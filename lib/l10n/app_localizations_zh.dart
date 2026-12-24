@@ -23404,4 +23404,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tourNaRankingLine => '分档和种子依据北美排名。';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return '十一月与$opponent进行两回合较量。胜者晋级三月的四强总决赛并直接进入$finals，负者进入其预选赛。';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup附加赛：$opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return '十一月与$opponent进行两回合较量。胜者进入$finals预选赛，负者的晋级之路到此为止。';
+  }
 }

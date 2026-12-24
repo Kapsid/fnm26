@@ -24223,4 +24223,19 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get tourNaRankingLine =>
       'سیدبندی بر پایهٔ رده‌بندی آمریکای شمالی است.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'دو بازی برابر $opponent در نوامبر. برنده به فینال چهارتیمی در مارس و مستقیم به $finals می‌رود و بازنده به دور مقدماتی آن.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return 'پلی‌این $cup: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'دو بازی برابر $opponent در نوامبر. برنده به دور مقدماتی $finals می‌رود و راه بازنده همین‌جا تمام می‌شود.';
+  }
 }

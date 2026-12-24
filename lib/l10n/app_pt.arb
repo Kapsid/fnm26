@@ -6131,5 +6131,8 @@
   "tourNaRankingNote": "O ranking próprio da região para todos os membros, associados incluídos: quatro anos de resultados, ponderados pelo que estava em jogo e pela atualidade. Define as ligas, os potes e os quatro cabeças de chave da Liga A, além da fase preliminar do campeonato.",
   "tourNaAssociate": "Associado",
   "tourNaPlayInNote": "Quinto e sexto da Liga A contra os vencedores e o melhor segundo da Liga C. Os vencedores vão à fase preliminar do campeonato.",
-  "tourNaRankingLine": "Potes e cabeças de chave seguem o ranking da América do Norte."
+  "tourNaRankingLine": "Potes e cabeças de chave seguem o ranking da América do Norte.",
+  "newsNaQfNovemberBody": "Ida e volta contra {opponent} em novembro. O vencedor vai à Final Four em março e direto à {finals}; o perdedor, à fase preliminar.",
+  "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
+  "newsNaPlayInBody": "Ida e volta contra {opponent} em novembro. O vencedor vai à fase preliminar da {finals}; para o perdedor, o caminho termina aqui."
 }

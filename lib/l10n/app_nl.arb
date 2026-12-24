@@ -6131,5 +6131,8 @@
   "tourNaRankingNote": "De eigen ranglijst van de regio voor al haar leden, geassocieerde inbegrepen: vier jaar resultaten, gewogen naar wat er op het spel stond en hoe recent ze zijn. Ze bepaalt de divisies, de potten en de vier geplaatste landen van Divisie A, en de voorronde van het kampioenschap.",
   "tourNaAssociate": "Geassocieerd",
   "tourNaPlayInNote": "De nummers vijf en zes van Divisie A tegen de groepswinnaars en de beste nummer twee van Divisie C. De winnaars gaan naar de voorronde van het kampioenschap.",
-  "tourNaRankingLine": "Potten en plaatsing volgen de ranglijst van Noord-Amerika."
+  "tourNaRankingLine": "Potten en plaatsing volgen de ranglijst van Noord-Amerika.",
+  "newsNaQfNovemberBody": "Twee duels met {opponent} in november. De winnaar gaat naar de Final Four in maart en rechtstreeks naar de {finals}, de verliezer naar de voorronde.",
+  "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
+  "newsNaPlayInBody": "Twee duels met {opponent} in november. De winnaar gaat naar de voorronde van de {finals}, voor de verliezer houdt de weg hier op."
 }

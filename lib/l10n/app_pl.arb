@@ -6131,5 +6131,8 @@
   "tourNaRankingNote": "Własny ranking regionu dla wszystkich członków, także stowarzyszonych: wyniki z czterech lat ważone stawką i tym, jak są świeże. Wyznacza ligi, koszyki i czterech rozstawionych Ligi A oraz rundę wstępną mistrzostw.",
   "tourNaAssociate": "Stowarzyszona",
   "tourNaPlayInNote": "Piąta i szósta drużyna Ligi A przeciwko zwycięzcom grup i najlepszej drugiej drużynie Ligi C. Zwycięzcy trafiają do rundy wstępnej mistrzostw.",
-  "tourNaRankingLine": "Koszyki i rozstawienie według rankingu Ameryki Północnej."
+  "tourNaRankingLine": "Koszyki i rozstawienie według rankingu Ameryki Północnej.",
+  "newsNaQfNovemberBody": "Dwumecz z {opponent} w listopadzie. Zwycięzca jedzie na marcowy turniej finałowy i prosto na {finals}, przegrany do rundy wstępnej.",
+  "newsNaPlayInTitle": "{cup}, baraże wstępne: {opponent}",
+  "newsNaPlayInBody": "Dwumecz z {opponent} w listopadzie. Zwycięzca trafia do rundy wstępnej {finals}, dla przegranego droga kończy się tutaj."
 }

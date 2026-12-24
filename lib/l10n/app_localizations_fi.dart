@@ -24332,4 +24332,19 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get tourNaRankingLine =>
       'Ruukut ja sijoitukset Pohjois-Amerikan rankingin mukaan.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Kaksi ottelua joukkuetta $opponent vastaan marraskuussa. Voittaja pääsee maaliskuun Final Fouriin ja suoraan turnaukseen $finals, häviäjä sen alkukierrokselle.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Kaksi ottelua joukkuetta $opponent vastaan marraskuussa. Voittaja pääsee turnauksen $finals alkukierrokselle, häviäjän tie päättyy tähän.';
+  }
 }

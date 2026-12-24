@@ -23871,4 +23871,19 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get tourNaRankingLine => 'โถและทีมวางเป็นไปตามอันดับอเมริกาเหนือ';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'สองนัดพบ $opponent ในเดือนพฤศจิกายน ผู้ชนะเข้าไฟนอลโฟร์ในเดือนมีนาคมและเข้า $finals โดยตรง ผู้แพ้ไปรอบเบื้องต้น';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup เพลย์อิน: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'สองนัดพบ $opponent ในเดือนพฤศจิกายน ผู้ชนะไปรอบเบื้องต้นของ $finals เส้นทางของผู้แพ้จบลงที่นี่';
+  }
 }

@@ -6131,5 +6131,8 @@
   "tourNaRankingNote": "Die eigene Rangliste der Region für alle Mitglieder, assoziierte eingeschlossen: vier Jahre Ergebnisse, gewichtet nach Bedeutung und Aktualität. Sie bestimmt Ligen, Töpfe und die vier gesetzten Teams der Liga A sowie die Vorrunde der Meisterschaft.",
   "tourNaAssociate": "Assoziiert",
   "tourNaPlayInNote": "Fünfter und Sechster der Liga A gegen die Gruppensieger und den besten Zweiten der Liga C. Die Sieger erreichen die Vorrunde der Meisterschaft.",
-  "tourNaRankingLine": "Töpfe und Setzliste folgen der Nordamerika-Rangliste."
+  "tourNaRankingLine": "Töpfe und Setzliste folgen der Nordamerika-Rangliste.",
+  "newsNaQfNovemberBody": "Hin- und Rückspiel gegen {opponent} im November. Der Sieger erreicht das Final Four im März und direkt die {finals}, der Verlierer deren Vorrunde.",
+  "newsNaPlayInTitle": "{cup}, Play-in: {opponent}",
+  "newsNaPlayInBody": "Hin- und Rückspiel gegen {opponent} im November. Der Sieger erreicht die Vorrunde der {finals}, für den Verlierer endet der Weg dorthin hier."
 }

@@ -6131,5 +6131,8 @@
   "tourNaRankingNote": "Clasamentul propriu al regiunii pentru toți membrii, inclusiv cei asociați: rezultatele a patru ani, ponderate după miză și prospețime. Stabilește ligile, urnele și cei patru capi de serie ai Ligii A, precum și turul preliminar al campionatului.",
   "tourNaAssociate": "Asociat",
   "tourNaPlayInNote": "A cincea și a șasea din Liga A împotriva câștigătoarelor de grupă și a celei mai bune ocupante a locului doi din Liga C. Câștigătoarele merg în turul preliminar al campionatului.",
-  "tourNaRankingLine": "Urnele și capii de serie urmează clasamentul Americii de Nord."
+  "tourNaRankingLine": "Urnele și capii de serie urmează clasamentul Americii de Nord.",
+  "newsNaQfNovemberBody": "Dublă cu {opponent} în noiembrie. Câștigătoarea merge la Final Four în martie și direct la {finals}, învinsa în turul preliminar.",
+  "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
+  "newsNaPlayInBody": "Dublă cu {opponent} în noiembrie. Câștigătoarea merge în turul preliminar al {finals}, pentru învinsă drumul se oprește aici."
 }

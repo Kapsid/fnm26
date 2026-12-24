@@ -666,7 +666,7 @@ void main() {
     expect(hosts, contains(big.id));
     await CareerService.buildWorldCupQualifying(
       comp: comp,
-      nations: world,
+      world: world,
       careerId: w.careerId,
       nationId: big.id,
       rngSeed: seed,

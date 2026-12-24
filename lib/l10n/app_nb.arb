@@ -6131,5 +6131,8 @@
   "tourNaRankingNote": "Regionens egen rangering av alle medlemmene, assosierte inkludert: fire års resultater, vektet etter hva som sto på spill og hvor ferske de er. Den avgjør Nations Cupens ligaer, seedingsgrupper og Liga A sine fire seedede lag, og mesterskapets innledende runde.",
   "tourNaAssociate": "Assosiert",
   "tourNaPlayInNote": "Femte- og sjetteplass i Liga A mot Liga C sine gruppevinnere og beste toer. Vinnerne går til mesterskapets innledende runde.",
-  "tourNaRankingLine": "Seedingen følger Nord-Amerikas rangering."
+  "tourNaRankingLine": "Seedingen følger Nord-Amerikas rangering.",
+  "newsNaQfNovemberBody": "To kamper mot {opponent} i november. Vinneren går til Final Four i mars og rett til {finals}; taperen til den innledende runden.",
+  "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
+  "newsNaPlayInBody": "To kamper mot {opponent} i november. Vinneren går til den innledende runden av {finals}; for taperen slutter veien her."
 }

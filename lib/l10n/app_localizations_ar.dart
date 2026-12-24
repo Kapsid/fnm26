@@ -24573,4 +24573,19 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get tourNaRankingLine =>
       'المستويات والمصنفون وفق تصنيف أمريكا الشمالية.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'مباراتان ضد $opponent في نوفمبر. يتأهل الفائز إلى المربع الذهبي في مارس ومباشرة إلى $finals، ويذهب الخاسر إلى دورها التمهيدي.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return 'الملحق التمهيدي في $cup: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'مباراتان ضد $opponent في نوفمبر. يتأهل الفائز إلى الدور التمهيدي لـ$finals، وينتهي طريق الخاسر إليها هنا.';
+  }
 }

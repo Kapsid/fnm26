@@ -24094,4 +24094,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get tourNaRankingLine => 'Nhóm hạt giống theo bảng xếp hạng Bắc Mỹ.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Hai lượt trận với $opponent vào tháng Mười một. Đội thắng vào Vòng chung kết bốn đội tháng Ba và thẳng tới $finals; đội thua vào vòng sơ loại.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Hai lượt trận với $opponent vào tháng Mười một. Đội thắng vào vòng sơ loại của $finals; con đường của đội thua kết thúc tại đây.';
+  }
 }
