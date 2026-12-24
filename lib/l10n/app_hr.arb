@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "Šeširi i nositelji prema ljestvici Sjeverne Amerike.",
   "newsNaQfNovemberBody": "Dvije utakmice protiv {opponent} u studenome. Pobjednik ide na završni turnir četvorice u ožujku i izravno na {finals}, poraženi u njegovo pretkolo.",
   "newsNaPlayInTitle": "{cup}, doigravanje: {opponent}",
-  "newsNaPlayInBody": "Dvije utakmice protiv {opponent} u studenome. Pobjednik ide u pretkolo {finals}, poraženome put ondje završava ovdje."
+  "newsNaPlayInBody": "Dvije utakmice protiv {opponent} u studenome. Pobjednik ide u pretkolo {finals}, poraženome put ondje završava ovdje.",
+  "youthPyramidSortPromise": "Perspektiva",
+  "youthPyramidFilters": "Filtri",
+  "youthPyramidAnyStars": "Bilo koji potencijal",
+  "youthPyramidMinStars": "Zvjezdice: {count}+",
+  "youthPyramidBreakouts": "Proboj godine",
+  "youthPyramidWatchedOnly": "Na mojem popisu praćenja",
+  "youthPyramidClearFilters": "Očisti filtre",
+  "youthPyramidNobodyMatches": "Na ovoj razini nitko ne odgovara tim filtrima.",
+  "youthPyramidAscending": "Uzlazno",
+  "youthPyramidDescending": "Silazno"
 }

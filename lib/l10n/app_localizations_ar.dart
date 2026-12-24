@@ -24626,4 +24626,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'مباراتان ضد $opponent في نوفمبر. يتأهل الفائز إلى الدور التمهيدي لـ$finals، وينتهي طريق الخاسر إليها هنا.';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'الوعد';
+
+  @override
+  String get youthPyramidFilters => 'عوامل التصفية';
+
+  @override
+  String get youthPyramidAnyStars => 'أي إمكانات';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'النجوم: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'المتألقون';
+
+  @override
+  String get youthPyramidWatchedOnly => 'في قائمة متابعتي';
+
+  @override
+  String get youthPyramidClearFilters => 'مسح عوامل التصفية';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'لا أحد في هذا المستوى يطابق عوامل التصفية هذه.';
+
+  @override
+  String get youthPyramidAscending => 'تصاعدي';
+
+  @override
+  String get youthPyramidDescending => 'تنازلي';
 }

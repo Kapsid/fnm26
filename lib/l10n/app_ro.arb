@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "Urnele și capii de serie urmează clasamentul Americii de Nord.",
   "newsNaQfNovemberBody": "Dublă cu {opponent} în noiembrie. Câștigătoarea merge la Final Four în martie și direct la {finals}, învinsa în turul preliminar.",
   "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
-  "newsNaPlayInBody": "Dublă cu {opponent} în noiembrie. Câștigătoarea merge în turul preliminar al {finals}, pentru învinsă drumul se oprește aici."
+  "newsNaPlayInBody": "Dublă cu {opponent} în noiembrie. Câștigătoarea merge în turul preliminar al {finals}, pentru învinsă drumul se oprește aici.",
+  "youthPyramidSortPromise": "Promisiune",
+  "youthPyramidFilters": "Filtre",
+  "youthPyramidAnyStars": "Orice potențial",
+  "youthPyramidMinStars": "Stele: {count}+",
+  "youthPyramidBreakouts": "Revelații",
+  "youthPyramidWatchedOnly": "Pe lista mea de urmărire",
+  "youthPyramidClearFilters": "Șterge filtrele",
+  "youthPyramidNobodyMatches": "Nimeni de la acest nivel nu corespunde filtrelor.",
+  "youthPyramidAscending": "Crescător",
+  "youthPyramidDescending": "Descrescător"
 }

@@ -24204,4 +24204,37 @@ class AppLocalizationsHi extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'नवंबर में $opponent के ख़िलाफ़ दो मैच। विजेता $finals के प्रारंभिक दौर में जाएगा; हारने वाले का रास्ता यहीं ख़त्म।';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'संभावना';
+
+  @override
+  String get youthPyramidFilters => 'फ़िल्टर';
+
+  @override
+  String get youthPyramidAnyStars => 'कोई भी क्षमता';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'सितारे: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'उभरते सितारे';
+
+  @override
+  String get youthPyramidWatchedOnly => 'मेरी निगरानी सूची में';
+
+  @override
+  String get youthPyramidClearFilters => 'फ़िल्टर हटाएँ';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'इस स्तर पर कोई भी इन फ़िल्टरों से मेल नहीं खाता।';
+
+  @override
+  String get youthPyramidAscending => 'आरोही';
+
+  @override
+  String get youthPyramidDescending => 'अवरोही';
 }

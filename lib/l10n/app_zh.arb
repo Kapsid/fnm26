@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "分档和种子依据北美排名。",
   "newsNaQfNovemberBody": "十一月与{opponent}进行两回合较量。胜者晋级三月的四强总决赛并直接进入{finals}，负者进入其预选赛。",
   "newsNaPlayInTitle": "{cup}附加赛：{opponent}",
-  "newsNaPlayInBody": "十一月与{opponent}进行两回合较量。胜者进入{finals}预选赛，负者的晋级之路到此为止。"
+  "newsNaPlayInBody": "十一月与{opponent}进行两回合较量。胜者进入{finals}预选赛，负者的晋级之路到此为止。",
+  "youthPyramidSortPromise": "潜力综合",
+  "youthPyramidFilters": "筛选",
+  "youthPyramidAnyStars": "任意潜力",
+  "youthPyramidMinStars": "星级：{count}+",
+  "youthPyramidBreakouts": "突破新星",
+  "youthPyramidWatchedOnly": "在我的关注名单中",
+  "youthPyramidClearFilters": "清除筛选",
+  "youthPyramidNobodyMatches": "此年龄段没有符合筛选条件的球员。",
+  "youthPyramidAscending": "升序",
+  "youthPyramidDescending": "降序"
 }

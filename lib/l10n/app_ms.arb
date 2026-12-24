@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "Pot dan pilihan mengikut ranking Amerika Utara.",
   "newsNaQfNovemberBody": "Dua perlawanan menentang {opponent} pada November. Pemenang mara ke Final Four pada Mac dan terus ke {finals}; yang kalah ke pusingan awalnya.",
   "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
-  "newsNaPlayInBody": "Dua perlawanan menentang {opponent} pada November. Pemenang mara ke pusingan awal {finals}; perjalanan yang kalah berakhir di sini."
+  "newsNaPlayInBody": "Dua perlawanan menentang {opponent} pada November. Pemenang mara ke pusingan awal {finals}; perjalanan yang kalah berakhir di sini.",
+  "youthPyramidSortPromise": "Prospek",
+  "youthPyramidFilters": "Penapis",
+  "youthPyramidAnyStars": "Sebarang potensi",
+  "youthPyramidMinStars": "Bintang: {count}+",
+  "youthPyramidBreakouts": "Pemain melonjak",
+  "youthPyramidWatchedOnly": "Dalam senarai pantauan saya",
+  "youthPyramidClearFilters": "Kosongkan penapis",
+  "youthPyramidNobodyMatches": "Tiada siapa di tahap ini sepadan dengan penapis itu.",
+  "youthPyramidAscending": "Menaik",
+  "youthPyramidDescending": "Menurun"
 }

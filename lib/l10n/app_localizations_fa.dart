@@ -24276,4 +24276,37 @@ class AppLocalizationsFa extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'دو بازی برابر $opponent در نوامبر. برنده به دور مقدماتی $finals می‌رود و راه بازنده همین‌جا تمام می‌شود.';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'آینده‌دار بودن';
+
+  @override
+  String get youthPyramidFilters => 'فیلترها';
+
+  @override
+  String get youthPyramidAnyStars => 'هر پتانسیلی';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'ستاره‌ها: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'جهش‌کرده‌ها';
+
+  @override
+  String get youthPyramidWatchedOnly => 'در فهرست زیر نظر من';
+
+  @override
+  String get youthPyramidClearFilters => 'پاک کردن فیلترها';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'هیچ‌کس در این سطح با این فیلترها جور نیست.';
+
+  @override
+  String get youthPyramidAscending => 'صعودی';
+
+  @override
+  String get youthPyramidDescending => 'نزولی';
 }

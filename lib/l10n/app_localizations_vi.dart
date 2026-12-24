@@ -24149,4 +24149,37 @@ class AppLocalizationsVi extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'Hai lượt trận với $opponent vào tháng Mười một. Đội thắng vào vòng sơ loại của $finals; con đường của đội thua kết thúc tại đây.';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'Triển vọng';
+
+  @override
+  String get youthPyramidFilters => 'Bộ lọc';
+
+  @override
+  String get youthPyramidAnyStars => 'Mọi tiềm năng';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Sao: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Bứt phá';
+
+  @override
+  String get youthPyramidWatchedOnly => 'Trong danh sách theo dõi của tôi';
+
+  @override
+  String get youthPyramidClearFilters => 'Xóa bộ lọc';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Không ai ở cấp này khớp với các bộ lọc đó.';
+
+  @override
+  String get youthPyramidAscending => 'Tăng dần';
+
+  @override
+  String get youthPyramidDescending => 'Giảm dần';
 }

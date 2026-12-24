@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "Γκρουπ και επικεφαλής ακολουθούν την κατάταξη Βόρειας Αμερικής.",
   "newsNaQfNovemberBody": "Δύο αγώνες με {opponent} τον Νοέμβριο. Ο νικητής πάει στο Φάιναλ Φορ τον Μάρτιο και απευθείας στο {finals}, ο ηττημένος στον προκαταρκτικό του γύρο.",
   "newsNaPlayInTitle": "{cup}, πλέι-ιν: {opponent}",
-  "newsNaPlayInBody": "Δύο αγώνες με {opponent} τον Νοέμβριο. Ο νικητής πάει στον προκαταρκτικό γύρο του {finals}, για τον ηττημένο ο δρόμος τελειώνει εδώ."
+  "newsNaPlayInBody": "Δύο αγώνες με {opponent} τον Νοέμβριο. Ο νικητής πάει στον προκαταρκτικό γύρο του {finals}, για τον ηττημένο ο δρόμος τελειώνει εδώ.",
+  "youthPyramidSortPromise": "Προοπτική",
+  "youthPyramidFilters": "Φίλτρα",
+  "youthPyramidAnyStars": "Οποιοδήποτε δυναμικό",
+  "youthPyramidMinStars": "Αστέρια: {count}+",
+  "youthPyramidBreakouts": "Αποκαλύψεις",
+  "youthPyramidWatchedOnly": "Στη λίστα παρακολούθησής μου",
+  "youthPyramidClearFilters": "Καθαρισμός φίλτρων",
+  "youthPyramidNobodyMatches": "Κανείς σε αυτό το επίπεδο δεν ταιριάζει με αυτά τα φίλτρα.",
+  "youthPyramidAscending": "Αύξουσα",
+  "youthPyramidDescending": "Φθίνουσα"
 }

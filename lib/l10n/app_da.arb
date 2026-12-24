@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "Lodtrækningens seedninger følger Nordamerikas rangliste.",
   "newsNaQfNovemberBody": "To kampe mod {opponent} i november. Vinderen når Final Four i marts og går direkte til {finals}; taberen går til den indledende runde.",
   "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
-  "newsNaPlayInBody": "To kampe mod {opponent} i november. Vinderen går til den indledende runde af {finals}; for taberen slutter vejen her."
+  "newsNaPlayInBody": "To kampe mod {opponent} i november. Vinderen går til den indledende runde af {finals}; for taberen slutter vejen her.",
+  "youthPyramidSortPromise": "Løfte",
+  "youthPyramidFilters": "Filtre",
+  "youthPyramidAnyStars": "Ethvert potentiale",
+  "youthPyramidMinStars": "Stjerner: {count}+",
+  "youthPyramidBreakouts": "Gennembrud",
+  "youthPyramidWatchedOnly": "På min overvågningsliste",
+  "youthPyramidClearFilters": "Ryd filtre",
+  "youthPyramidNobodyMatches": "Ingen på dette niveau matcher de filtre.",
+  "youthPyramidAscending": "Stigende",
+  "youthPyramidDescending": "Faldende"
 }

@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "Potes e cabeças de chave seguem o ranking da América do Norte.",
   "newsNaQfNovemberBody": "Ida e volta contra {opponent} em novembro. O vencedor vai à Final Four em março e direto à {finals}; o perdedor, à fase preliminar.",
   "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
-  "newsNaPlayInBody": "Ida e volta contra {opponent} em novembro. O vencedor vai à fase preliminar da {finals}; para o perdedor, o caminho termina aqui."
+  "newsNaPlayInBody": "Ida e volta contra {opponent} em novembro. O vencedor vai à fase preliminar da {finals}; para o perdedor, o caminho termina aqui.",
+  "youthPyramidSortPromise": "Promessa",
+  "youthPyramidFilters": "Filtros",
+  "youthPyramidAnyStars": "Qualquer potencial",
+  "youthPyramidMinStars": "Estrelas: {count}+",
+  "youthPyramidBreakouts": "Revelações",
+  "youthPyramidWatchedOnly": "Na minha lista de observação",
+  "youthPyramidClearFilters": "Limpar filtros",
+  "youthPyramidNobodyMatches": "Ninguém neste nível corresponde a esses filtros.",
+  "youthPyramidAscending": "Crescente",
+  "youthPyramidDescending": "Decrescente"
 }

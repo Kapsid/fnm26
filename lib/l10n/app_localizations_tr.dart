@@ -24215,4 +24215,37 @@ class AppLocalizationsTr extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'Kasımda $opponent ile iki maç. Kazanan $finals ön elemesine gider; kaybedenin yolu burada biter.';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'Gelecek vaadi';
+
+  @override
+  String get youthPyramidFilters => 'Filtreler';
+
+  @override
+  String get youthPyramidAnyStars => 'Her potansiyel';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Yıldız: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Patlama yapanlar';
+
+  @override
+  String get youthPyramidWatchedOnly => 'İzleme listemde';
+
+  @override
+  String get youthPyramidClearFilters => 'Filtreleri temizle';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Bu seviyede bu filtrelere uyan kimse yok.';
+
+  @override
+  String get youthPyramidAscending => 'Artan';
+
+  @override
+  String get youthPyramidDescending => 'Azalan';
 }

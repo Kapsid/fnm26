@@ -24244,4 +24244,37 @@ class AppLocalizationsHu extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'Két meccs a(z) $opponent ellen novemberben. A győztes a(z) $finals selejtezőkörébe jut, a vesztes útja itt véget ér.';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'Ígéret';
+
+  @override
+  String get youthPyramidFilters => 'Szűrők';
+
+  @override
+  String get youthPyramidAnyStars => 'Bármilyen potenciál';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Csillagok: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Kiugrók';
+
+  @override
+  String get youthPyramidWatchedOnly => 'A megfigyelési listámon';
+
+  @override
+  String get youthPyramidClearFilters => 'Szűrők törlése';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Ezen a szinten senki sem felel meg ezeknek a szűrőknek.';
+
+  @override
+  String get youthPyramidAscending => 'Növekvő';
+
+  @override
+  String get youthPyramidDescending => 'Csökkenő';
 }

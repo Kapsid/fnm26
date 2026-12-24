@@ -23474,4 +23474,36 @@ class AppLocalizationsJa extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return '11月に$opponentとのホーム・アンド・アウェー。勝者は$finalsの予備予選へ進み、敗者の道はここで終わる。';
   }
+
+  @override
+  String get youthPyramidSortPromise => '有望度';
+
+  @override
+  String get youthPyramidFilters => 'フィルター';
+
+  @override
+  String get youthPyramidAnyStars => 'ポテンシャル指定なし';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return '星: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => '急成長';
+
+  @override
+  String get youthPyramidWatchedOnly => 'ウォッチリスト入り';
+
+  @override
+  String get youthPyramidClearFilters => 'フィルターを解除';
+
+  @override
+  String get youthPyramidNobodyMatches => 'この年代にはフィルターに合う選手がいません。';
+
+  @override
+  String get youthPyramidAscending => '昇順';
+
+  @override
+  String get youthPyramidDescending => '降順';
 }

@@ -24205,4 +24205,37 @@ class AppLocalizationsId extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'Dua laga melawan $opponent pada November. Pemenang melaju ke babak pendahuluan $finals; jalan yang kalah berakhir di sini.';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'Prospek';
+
+  @override
+  String get youthPyramidFilters => 'Filter';
+
+  @override
+  String get youthPyramidAnyStars => 'Potensi apa pun';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Bintang: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Pemain melonjak';
+
+  @override
+  String get youthPyramidWatchedOnly => 'Di daftar pantauan saya';
+
+  @override
+  String get youthPyramidClearFilters => 'Hapus filter';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Tidak ada yang cocok dengan filter itu di level ini.';
+
+  @override
+  String get youthPyramidAscending => 'Naik';
+
+  @override
+  String get youthPyramidDescending => 'Turun';
 }

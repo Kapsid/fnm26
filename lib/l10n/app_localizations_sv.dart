@@ -24298,4 +24298,37 @@ class AppLocalizationsSv extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'Två matcher mot $opponent i november. Vinnaren går till den inledande omgången av $finals; för förloraren tar vägen slut här.';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'Löfte';
+
+  @override
+  String get youthPyramidFilters => 'Filter';
+
+  @override
+  String get youthPyramidAnyStars => 'Vilken potential som helst';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Stjärnor: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Genombrott';
+
+  @override
+  String get youthPyramidWatchedOnly => 'På min bevakningslista';
+
+  @override
+  String get youthPyramidClearFilters => 'Rensa filter';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Ingen på den här nivån matchar filtren.';
+
+  @override
+  String get youthPyramidAscending => 'Stigande';
+
+  @override
+  String get youthPyramidDescending => 'Fallande';
 }

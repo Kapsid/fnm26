@@ -37641,5 +37641,50 @@
         "type": "String"
       }
     }
+  },
+  "youthPyramidSortPromise": "Promise",
+  "@youthPyramidSortPromise": {
+    "description": "Youth pyramid sort: the default order, the scout's stars, rating and the year's gain together, best first."
+  },
+  "youthPyramidFilters": "Filters",
+  "@youthPyramidFilters": {
+    "description": "Youth pyramid toolbar: the filter menu button."
+  },
+  "youthPyramidAnyStars": "Any potential",
+  "@youthPyramidAnyStars": {
+    "description": "Youth pyramid filter menu: no minimum of potential stars."
+  },
+  "youthPyramidMinStars": "Stars: {count}+",
+  "@youthPyramidMinStars": {
+    "description": "Youth pyramid filter menu: show only boys with at least this many potential stars.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youthPyramidBreakouts": "Breakouts",
+  "@youthPyramidBreakouts": {
+    "description": "Youth pyramid filter menu: only the boys who gained 3 or more rating this year."
+  },
+  "youthPyramidWatchedOnly": "On my watchlist",
+  "@youthPyramidWatchedOnly": {
+    "description": "Youth pyramid filter menu: only the boys on the manager's watchlist."
+  },
+  "youthPyramidClearFilters": "Clear filters",
+  "@youthPyramidClearFilters": {
+    "description": "Youth pyramid: button that turns every filter off."
+  },
+  "youthPyramidNobodyMatches": "Nobody at this level matches those filters.",
+  "@youthPyramidNobodyMatches": {
+    "description": "Youth pyramid: empty state when the filters leave nobody at this age level."
+  },
+  "youthPyramidAscending": "Ascending",
+  "@youthPyramidAscending": {
+    "description": "Youth pyramid toolbar: sort direction button, low to high (tooltip)."
+  },
+  "youthPyramidDescending": "Descending",
+  "@youthPyramidDescending": {
+    "description": "Youth pyramid toolbar: sort direction button, high to low (tooltip)."
   }
 }

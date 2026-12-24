@@ -24349,4 +24349,37 @@ class AppLocalizationsFil extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'Dalawang laro laban sa $opponent sa Nobyembre. Ang mananalo ay papasok sa preliminary round ng $finals; dito na nagtatapos ang daan ng matatalo.';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'Pangako';
+
+  @override
+  String get youthPyramidFilters => 'Mga filter';
+
+  @override
+  String get youthPyramidAnyStars => 'Anumang potensyal';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Bituin: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Mga umangat';
+
+  @override
+  String get youthPyramidWatchedOnly => 'Nasa watchlist ko';
+
+  @override
+  String get youthPyramidClearFilters => 'I-clear ang mga filter';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Walang tumutugma sa mga filter na iyon sa antas na ito.';
+
+  @override
+  String get youthPyramidAscending => 'Pataas';
+
+  @override
+  String get youthPyramidDescending => 'Pababa';
 }

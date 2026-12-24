@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "โถและทีมวางเป็นไปตามอันดับอเมริกาเหนือ",
   "newsNaQfNovemberBody": "สองนัดพบ {opponent} ในเดือนพฤศจิกายน ผู้ชนะเข้าไฟนอลโฟร์ในเดือนมีนาคมและเข้า {finals} โดยตรง ผู้แพ้ไปรอบเบื้องต้น",
   "newsNaPlayInTitle": "{cup} เพลย์อิน: {opponent}",
-  "newsNaPlayInBody": "สองนัดพบ {opponent} ในเดือนพฤศจิกายน ผู้ชนะไปรอบเบื้องต้นของ {finals} เส้นทางของผู้แพ้จบลงที่นี่"
+  "newsNaPlayInBody": "สองนัดพบ {opponent} ในเดือนพฤศจิกายน ผู้ชนะไปรอบเบื้องต้นของ {finals} เส้นทางของผู้แพ้จบลงที่นี่",
+  "youthPyramidSortPromise": "ความหวัง",
+  "youthPyramidFilters": "ตัวกรอง",
+  "youthPyramidAnyStars": "ศักยภาพใดก็ได้",
+  "youthPyramidMinStars": "ดาว: {count}+",
+  "youthPyramidBreakouts": "ดาวรุ่งพุ่งแรง",
+  "youthPyramidWatchedOnly": "ในรายการเฝ้าดูของฉัน",
+  "youthPyramidClearFilters": "ล้างตัวกรอง",
+  "youthPyramidNobodyMatches": "ไม่มีใครในระดับนี้ตรงกับตัวกรองเหล่านั้น",
+  "youthPyramidAscending": "น้อยไปมาก",
+  "youthPyramidDescending": "มากไปน้อย"
 }

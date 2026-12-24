@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "Töpfe und Setzliste folgen der Nordamerika-Rangliste.",
   "newsNaQfNovemberBody": "Hin- und Rückspiel gegen {opponent} im November. Der Sieger erreicht das Final Four im März und direkt die {finals}, der Verlierer deren Vorrunde.",
   "newsNaPlayInTitle": "{cup}, Play-in: {opponent}",
-  "newsNaPlayInBody": "Hin- und Rückspiel gegen {opponent} im November. Der Sieger erreicht die Vorrunde der {finals}, für den Verlierer endet der Weg dorthin hier."
+  "newsNaPlayInBody": "Hin- und Rückspiel gegen {opponent} im November. Der Sieger erreicht die Vorrunde der {finals}, für den Verlierer endet der Weg dorthin hier.",
+  "youthPyramidSortPromise": "Versprechen",
+  "youthPyramidFilters": "Filter",
+  "youthPyramidAnyStars": "Jedes Potenzial",
+  "youthPyramidMinStars": "Sterne: {count}+",
+  "youthPyramidBreakouts": "Durchstarter",
+  "youthPyramidWatchedOnly": "Auf meiner Beobachtungsliste",
+  "youthPyramidClearFilters": "Filter zurücksetzen",
+  "youthPyramidNobodyMatches": "Auf dieser Stufe passt niemand zu diesen Filtern.",
+  "youthPyramidAscending": "Aufsteigend",
+  "youthPyramidDescending": "Absteigend"
 }

@@ -24435,4 +24435,37 @@ class AppLocalizationsEs extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'Ida y vuelta contra $opponent en noviembre. El ganador va a la ronda preliminar de la $finals; para el perdedor, el camino termina aquí.';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'Proyección';
+
+  @override
+  String get youthPyramidFilters => 'Filtros';
+
+  @override
+  String get youthPyramidAnyStars => 'Cualquier potencial';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Estrellas: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Revelaciones';
+
+  @override
+  String get youthPyramidWatchedOnly => 'En mi lista de seguimiento';
+
+  @override
+  String get youthPyramidClearFilters => 'Quitar filtros';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Nadie en este nivel cumple esos filtros.';
+
+  @override
+  String get youthPyramidAscending => 'Ascendente';
+
+  @override
+  String get youthPyramidDescending => 'Descendente';
 }

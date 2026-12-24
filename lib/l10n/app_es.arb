@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "Bombos y cabezas de serie según la clasificación de Norteamérica.",
   "newsNaQfNovemberBody": "Ida y vuelta contra {opponent} en noviembre. El ganador llega a la Final Four de marzo y directo a la {finals}; el perdedor, a su ronda preliminar.",
   "newsNaPlayInTitle": "{cup}, repesca: {opponent}",
-  "newsNaPlayInBody": "Ida y vuelta contra {opponent} en noviembre. El ganador va a la ronda preliminar de la {finals}; para el perdedor, el camino termina aquí."
+  "newsNaPlayInBody": "Ida y vuelta contra {opponent} en noviembre. El ganador va a la ronda preliminar de la {finals}; para el perdedor, el camino termina aquí.",
+  "youthPyramidSortPromise": "Proyección",
+  "youthPyramidFilters": "Filtros",
+  "youthPyramidAnyStars": "Cualquier potencial",
+  "youthPyramidMinStars": "Estrellas: {count}+",
+  "youthPyramidBreakouts": "Revelaciones",
+  "youthPyramidWatchedOnly": "En mi lista de seguimiento",
+  "youthPyramidClearFilters": "Quitar filtros",
+  "youthPyramidNobodyMatches": "Nadie en este nivel cumple esos filtros.",
+  "youthPyramidAscending": "Ascendente",
+  "youthPyramidDescending": "Descendente"
 }

@@ -37184,6 +37184,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Two legs against {opponent} in November. The winner goes to the {finals} preliminary round; the loser\'s road to it ends here.'**
   String newsNaPlayInBody(String opponent, String finals);
+
+  /// Youth pyramid sort: the default order, the scout's stars, rating and the year's gain together, best first.
+  ///
+  /// In en, this message translates to:
+  /// **'Promise'**
+  String get youthPyramidSortPromise;
+
+  /// Youth pyramid toolbar: the filter menu button.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get youthPyramidFilters;
+
+  /// Youth pyramid filter menu: no minimum of potential stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Any potential'**
+  String get youthPyramidAnyStars;
+
+  /// Youth pyramid filter menu: show only boys with at least this many potential stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Stars: {count}+'**
+  String youthPyramidMinStars(int count);
+
+  /// Youth pyramid filter menu: only the boys who gained 3 or more rating this year.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakouts'**
+  String get youthPyramidBreakouts;
+
+  /// Youth pyramid filter menu: only the boys on the manager's watchlist.
+  ///
+  /// In en, this message translates to:
+  /// **'On my watchlist'**
+  String get youthPyramidWatchedOnly;
+
+  /// Youth pyramid: button that turns every filter off.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get youthPyramidClearFilters;
+
+  /// Youth pyramid: empty state when the filters leave nobody at this age level.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody at this level matches those filters.'**
+  String get youthPyramidNobodyMatches;
+
+  /// Youth pyramid toolbar: sort direction button, low to high (tooltip).
+  ///
+  /// In en, this message translates to:
+  /// **'Ascending'**
+  String get youthPyramidAscending;
+
+  /// Youth pyramid toolbar: sort direction button, high to low (tooltip).
+  ///
+  /// In en, this message translates to:
+  /// **'Descending'**
+  String get youthPyramidDescending;
 }
 
 class _AppLocalizationsDelegate

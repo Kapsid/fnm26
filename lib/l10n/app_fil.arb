@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "Ang mga pot at seed ay ayon sa ranggo ng Hilagang Amerika.",
   "newsNaQfNovemberBody": "Dalawang laro laban sa {opponent} sa Nobyembre. Ang mananalo ay papasok sa Finals Four sa Marso at diretso sa {finals}; ang matatalo ay sa preliminary round nito.",
   "newsNaPlayInTitle": "{cup} Play-In: {opponent}",
-  "newsNaPlayInBody": "Dalawang laro laban sa {opponent} sa Nobyembre. Ang mananalo ay papasok sa preliminary round ng {finals}; dito na nagtatapos ang daan ng matatalo."
+  "newsNaPlayInBody": "Dalawang laro laban sa {opponent} sa Nobyembre. Ang mananalo ay papasok sa preliminary round ng {finals}; dito na nagtatapos ang daan ng matatalo.",
+  "youthPyramidSortPromise": "Pangako",
+  "youthPyramidFilters": "Mga filter",
+  "youthPyramidAnyStars": "Anumang potensyal",
+  "youthPyramidMinStars": "Bituin: {count}+",
+  "youthPyramidBreakouts": "Mga umangat",
+  "youthPyramidWatchedOnly": "Nasa watchlist ko",
+  "youthPyramidClearFilters": "I-clear ang mga filter",
+  "youthPyramidNobodyMatches": "Walang tumutugma sa mga filter na iyon sa antas na ito.",
+  "youthPyramidAscending": "Pataas",
+  "youthPyramidDescending": "Pababa"
 }

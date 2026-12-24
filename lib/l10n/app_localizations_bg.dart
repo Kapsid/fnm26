@@ -24381,4 +24381,37 @@ class AppLocalizationsBg extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'Два мача срещу $opponent през ноември. Победителят отива в предварителния кръг на $finals, а за загубилия пътят дотам свършва тук.';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'Перспектива';
+
+  @override
+  String get youthPyramidFilters => 'Филтри';
+
+  @override
+  String get youthPyramidAnyStars => 'Всякакъв потенциал';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Звезди: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Пробив на годината';
+
+  @override
+  String get youthPyramidWatchedOnly => 'В моя списък за наблюдение';
+
+  @override
+  String get youthPyramidClearFilters => 'Изчисти филтрите';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Никой на това ниво не отговаря на тези филтри.';
+
+  @override
+  String get youthPyramidAscending => 'Възходящо';
+
+  @override
+  String get youthPyramidDescending => 'Низходящо';
 }

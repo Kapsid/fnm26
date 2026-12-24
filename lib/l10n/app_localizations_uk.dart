@@ -24648,4 +24648,37 @@ class AppLocalizationsUk extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'Два матчі з $opponent у листопаді. Переможець виходить до попереднього раунду турніру $finals, шлях того, хто програв, закінчується тут.';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'Перспектива';
+
+  @override
+  String get youthPyramidFilters => 'Фільтри';
+
+  @override
+  String get youthPyramidAnyStars => 'Будь-який потенціал';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Зірки: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Прорив року';
+
+  @override
+  String get youthPyramidWatchedOnly => 'У моєму списку спостереження';
+
+  @override
+  String get youthPyramidClearFilters => 'Скинути фільтри';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'На цьому рівні ніхто не відповідає цим фільтрам.';
+
+  @override
+  String get youthPyramidAscending => 'За зростанням';
+
+  @override
+  String get youthPyramidDescending => 'За спаданням';
 }

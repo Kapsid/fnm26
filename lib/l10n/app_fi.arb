@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "Ruukut ja sijoitukset Pohjois-Amerikan rankingin mukaan.",
   "newsNaQfNovemberBody": "Kaksi ottelua joukkuetta {opponent} vastaan marraskuussa. Voittaja pääsee maaliskuun Final Fouriin ja suoraan turnaukseen {finals}, häviäjä sen alkukierrokselle.",
   "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
-  "newsNaPlayInBody": "Kaksi ottelua joukkuetta {opponent} vastaan marraskuussa. Voittaja pääsee turnauksen {finals} alkukierrokselle, häviäjän tie päättyy tähän."
+  "newsNaPlayInBody": "Kaksi ottelua joukkuetta {opponent} vastaan marraskuussa. Voittaja pääsee turnauksen {finals} alkukierrokselle, häviäjän tie päättyy tähän.",
+  "youthPyramidSortPromise": "Lupaavuus",
+  "youthPyramidFilters": "Suodattimet",
+  "youthPyramidAnyStars": "Mikä tahansa potentiaali",
+  "youthPyramidMinStars": "Tähdet: {count}+",
+  "youthPyramidBreakouts": "Läpimurrot",
+  "youthPyramidWatchedOnly": "Seurantalistallani",
+  "youthPyramidClearFilters": "Tyhjennä suodattimet",
+  "youthPyramidNobodyMatches": "Kukaan tällä tasolla ei vastaa suodattimia.",
+  "youthPyramidAscending": "Nouseva",
+  "youthPyramidDescending": "Laskeva"
 }

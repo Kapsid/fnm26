@@ -24670,4 +24670,37 @@ class AppLocalizationsSr extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'Две утакмице против $opponent у новембру. Победник иде у претколо $finals, пораженом се пут тамо завршава овде.';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'Перспектива';
+
+  @override
+  String get youthPyramidFilters => 'Филтери';
+
+  @override
+  String get youthPyramidAnyStars => 'Било који потенцијал';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Звездице: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Пробој године';
+
+  @override
+  String get youthPyramidWatchedOnly => 'На мојој листи праћења';
+
+  @override
+  String get youthPyramidClearFilters => 'Обриши филтере';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'На овом нивоу нико не одговара тим филтерима.';
+
+  @override
+  String get youthPyramidAscending => 'Растуће';
+
+  @override
+  String get youthPyramidDescending => 'Опадајуће';
 }

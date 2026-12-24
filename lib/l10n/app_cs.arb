@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "Koše a nasazení podle žebříčku Severní Ameriky.",
   "newsNaQfNovemberBody": "Dva zápasy proti týmu {opponent} v listopadu. Vítěz postupuje do březnové finálové čtyřky a přímo na {finals}, poražený do jeho předkola.",
   "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
-  "newsNaPlayInBody": "Dva zápasy proti týmu {opponent} v listopadu. Vítěz jde do předkola turnaje {finals}, poraženému tu cesta končí."
+  "newsNaPlayInBody": "Dva zápasy proti týmu {opponent} v listopadu. Vítěz jde do předkola turnaje {finals}, poraženému tu cesta končí.",
+  "youthPyramidSortPromise": "Příslib",
+  "youthPyramidFilters": "Filtry",
+  "youthPyramidAnyStars": "Jakýkoli potenciál",
+  "youthPyramidMinStars": "Hvězdy: {count}+",
+  "youthPyramidBreakouts": "Skokani",
+  "youthPyramidWatchedOnly": "Na mém seznamu sledovaných",
+  "youthPyramidClearFilters": "Zrušit filtry",
+  "youthPyramidNobodyMatches": "Na této úrovni filtrům nikdo neodpovídá.",
+  "youthPyramidAscending": "Vzestupně",
+  "youthPyramidDescending": "Sestupně"
 }

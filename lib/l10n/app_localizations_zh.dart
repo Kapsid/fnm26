@@ -23455,4 +23455,36 @@ class AppLocalizationsZh extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return '十一月与$opponent进行两回合较量。胜者进入$finals预选赛，负者的晋级之路到此为止。';
   }
+
+  @override
+  String get youthPyramidSortPromise => '潜力综合';
+
+  @override
+  String get youthPyramidFilters => '筛选';
+
+  @override
+  String get youthPyramidAnyStars => '任意潜力';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return '星级：$count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => '突破新星';
+
+  @override
+  String get youthPyramidWatchedOnly => '在我的关注名单中';
+
+  @override
+  String get youthPyramidClearFilters => '清除筛选';
+
+  @override
+  String get youthPyramidNobodyMatches => '此年龄段没有符合筛选条件的球员。';
+
+  @override
+  String get youthPyramidAscending => '升序';
+
+  @override
+  String get youthPyramidDescending => '降序';
 }

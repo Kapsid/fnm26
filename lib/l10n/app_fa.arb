@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "سیدبندی بر پایهٔ رده‌بندی آمریکای شمالی است.",
   "newsNaQfNovemberBody": "دو بازی برابر {opponent} در نوامبر. برنده به فینال چهارتیمی در مارس و مستقیم به {finals} می‌رود و بازنده به دور مقدماتی آن.",
   "newsNaPlayInTitle": "پلی‌این {cup}: {opponent}",
-  "newsNaPlayInBody": "دو بازی برابر {opponent} در نوامبر. برنده به دور مقدماتی {finals} می‌رود و راه بازنده همین‌جا تمام می‌شود."
+  "newsNaPlayInBody": "دو بازی برابر {opponent} در نوامبر. برنده به دور مقدماتی {finals} می‌رود و راه بازنده همین‌جا تمام می‌شود.",
+  "youthPyramidSortPromise": "آینده‌دار بودن",
+  "youthPyramidFilters": "فیلترها",
+  "youthPyramidAnyStars": "هر پتانسیلی",
+  "youthPyramidMinStars": "ستاره‌ها: {count}+",
+  "youthPyramidBreakouts": "جهش‌کرده‌ها",
+  "youthPyramidWatchedOnly": "در فهرست زیر نظر من",
+  "youthPyramidClearFilters": "پاک کردن فیلترها",
+  "youthPyramidNobodyMatches": "هیچ‌کس در این سطح با این فیلترها جور نیست.",
+  "youthPyramidAscending": "صعودی",
+  "youthPyramidDescending": "نزولی"
 }
