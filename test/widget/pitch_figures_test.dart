@@ -202,12 +202,12 @@ void main() {
   });
 
   group('the setting', () {
-    // Owner, 2026-12-09: a device that never chose sees shirts.
-    test('defaults to shirts and remembers the choice', () async {
+    // Owner, 2026-12-24: a device that never chose sees figures.
+    test('defaults to figures and remembers the choice', () async {
       SharedPreferences.setMockInitialValues({});
       final c = ProviderContainer();
       addTearDown(c.dispose);
-      expect(await c.read(pitchPlayersProvider.future), PitchPlayers.shirts);
+      expect(await c.read(pitchPlayersProvider.future), PitchPlayers.figures);
       await c.read(pitchPlayersProvider.notifier).choose(PitchPlayers.figures);
       final stored = await SharedPreferences.getInstance();
       expect(stored.getString(kPitchPlayersPrefsKey), 'figures');
@@ -238,7 +238,7 @@ void main() {
       SharedPreferences.setMockInitialValues({kPitchPlayersPrefsKey: 'blobs'});
       final c = ProviderContainer();
       addTearDown(c.dispose);
-      expect(await c.read(pitchPlayersProvider.future), PitchPlayers.shirts);
+      expect(await c.read(pitchPlayersProvider.future), PitchPlayers.figures);
     });
   });
 

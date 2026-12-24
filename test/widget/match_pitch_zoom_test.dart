@@ -18,10 +18,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues(<String, Object>{}));
 
-  test('1x until chosen otherwise', () async {
+  test('2x until chosen otherwise', () async {
     final c = ProviderContainer();
     addTearDown(c.dispose);
-    expect(await c.read(pitchZoomProvider.future), PitchZoom.x1);
+    expect(await c.read(pitchZoomProvider.future), PitchZoom.x2);
   });
 
   test('a choice is remembered, and the next launch reads it back', () async {
@@ -71,13 +71,13 @@ void main() {
   });
 
   for (final old in ['immersive', 'classic']) {
-    test('a remembered $old view moves to 1x, and the old key goes', () async {
+    test('a remembered $old view moves to 2x, and the old key goes', () async {
       SharedPreferences.setMockInitialValues(<String, Object>{
         kLegacyPitchViewStylePrefsKey: old,
       });
       final c = ProviderContainer();
       addTearDown(c.dispose);
-      expect(await c.read(pitchZoomProvider.future), PitchZoom.x1);
+      expect(await c.read(pitchZoomProvider.future), PitchZoom.x2);
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.containsKey(kLegacyPitchViewStylePrefsKey), isFalse);
     });
@@ -92,11 +92,11 @@ void main() {
   });
 
   for (final unknown in ['closer', 'x4', 'x25', '']) {
-    test('anything unknown stored ("$unknown") reads as 1x', () async {
+    test('anything unknown stored ("$unknown") reads as 2x', () async {
       SharedPreferences.setMockInitialValues(<String, Object>{
         kPitchZoomPrefsKey: unknown,
       });
-      expect(await const PitchZoomStore().load(), PitchZoom.x1);
+      expect(await const PitchZoomStore().load(), PitchZoom.x2);
     });
   }
 
@@ -119,17 +119,17 @@ void main() {
   });
 
   group('view style', () {
-    test('Classic until chosen otherwise', () async {
+    test('Immersive until chosen otherwise', () async {
       final c = ProviderContainer();
       addTearDown(c.dispose);
       expect(
         await c.read(pitchViewStyleProvider.future),
-        PitchViewStyle.classic,
+        PitchViewStyle.immersive,
       );
     });
 
     for (final old in ['immersive', 'classic']) {
-      test('a device that remembered the first $old view starts on Classic, '
+      test('a device that remembered the first $old view starts on Immersive, '
           'its zoom kept', () async {
         SharedPreferences.setMockInitialValues(<String, Object>{
           kLegacyPitchViewStylePrefsKey: old,
@@ -139,7 +139,7 @@ void main() {
         addTearDown(c.dispose);
         expect(
           await c.read(pitchViewStyleProvider.future),
-          PitchViewStyle.classic,
+          PitchViewStyle.immersive,
         );
         expect(await c.read(pitchZoomProvider.future), PitchZoom.x3);
       });
@@ -158,7 +158,7 @@ void main() {
       expect(kPitchViewStylePrefsKey, isNot(kLegacyPitchViewStylePrefsKey));
       expect(kPitchViewStylePrefsKey, isNot(kPitchZoomPrefsKey));
       // The zoom store's clean-up leaves it alone.
-      expect(await const PitchZoomStore().load(), PitchZoom.x1);
+      expect(await const PitchZoomStore().load(), PitchZoom.x2);
       final again = ProviderContainer();
       addTearDown(again.dispose);
       expect(
@@ -167,13 +167,13 @@ void main() {
       );
     });
 
-    test('anything unknown stored reads as Classic', () async {
+    test('anything unknown stored reads as Immersive', () async {
       SharedPreferences.setMockInitialValues(<String, Object>{
         kPitchViewStylePrefsKey: 'cinema',
       });
       expect(
         await const PitchViewStyleStore().load(),
-        PitchViewStyle.classic,
+        PitchViewStyle.immersive,
       );
     });
   });

@@ -29,6 +29,14 @@ Future<SeededSave> _open(
   await tester.runAsync(
     () => const MatchViewModeStore().save(MatchViewMode.pitch),
   );
+  // These tests start from the old picture (Classic, 1x, shirts): the
+  // first-run default (Immersive, 2x, figures) is pinned in
+  // match_pitch_zoom_test and pitch_mode_test.
+  await tester.runAsync(() async {
+    await const PitchViewStyleStore().save(PitchViewStyle.classic);
+    await const PitchZoomStore().save(PitchZoom.x1);
+    await const PitchPlayersStore().save(PitchPlayers.shirts);
+  });
   final warm = save.container.listen(
     matchPreviewProvider(save.careerId),
     (_, _) {},

@@ -334,8 +334,8 @@ void main() {
     await _pump(tester, preview: _preview(), salt: 7);
     await tester.pump();
     await tester.pump();
-    // Owner, 2026-12-09: the default is the 2D pitch, the classic view at
-    // 1x, in shirts; no question before kick-off, and nothing remembered
+    // Owner, 2026-12-24: the default is the 2D pitch, the immersive view
+    // at 2x, in figures; no question before kick-off, and nothing remembered
     // until he chooses.
     expect(find.byType(MatchViewChooser), findsNothing);
     expect(find.byType(PitchMatchView), findsOneWidget);
@@ -343,9 +343,9 @@ void main() {
     final c = ProviderScope.containerOf(
       tester.element(find.byType(PitchMatchView)),
     );
-    expect(c.read(pitchViewStyleProvider).value, PitchViewStyle.classic);
-    expect(c.read(pitchZoomProvider).value, PitchZoom.x1);
-    expect(c.read(pitchPlayersProvider).value, PitchPlayers.shirts);
+    expect(c.read(pitchViewStyleProvider).value, PitchViewStyle.immersive);
+    expect(c.read(pitchZoomProvider).value, PitchZoom.x2);
+    expect(c.read(pitchPlayersProvider).value, PitchPlayers.figures);
     final stored = await SharedPreferences.getInstance();
     expect(stored.getString(kMatchViewModePrefsKey), isNull);
     expect(stored.getString(kPitchPlayersPrefsKey), isNull);
@@ -532,26 +532,26 @@ void main() {
   // 2D pitch, classic, at 1x, in shirts, even on a device an earlier career
   // left on Immersive, 2x and figures. Nothing on that path picks figures
   // or Immersive.
-  testWidgets("a fresh career's first match is on the 2D pitch, classic, 1x, "
-      'in shirts', (tester) async {
+  testWidgets("a fresh career's first match is on the 2D pitch, immersive, 2x, "
+      'in figures', (tester) async {
     final c = await _pump(
       tester,
       preview: _preview(),
       salt: 7,
       prefs: {
         kMatchViewModePrefsKey: 'timeline',
-        kPitchViewStylePrefsKey: PitchViewStyle.immersive.name,
-        kPitchZoomPrefsKey: PitchZoom.x2.name,
-        kPitchPlayersPrefsKey: PitchPlayers.figures.name,
+        kPitchViewStylePrefsKey: PitchViewStyle.classic.name,
+        kPitchZoomPrefsKey: PitchZoom.x3.name,
+        kPitchPlayersPrefsKey: PitchPlayers.shirts.name,
         MatchViewModeStore.firstMatchAskKey(1): true,
       },
     );
     await tester.pump();
     // Asked, with the picture already set back to the default.
     expect(find.byType(MatchViewChooser), findsOneWidget);
-    expect(c.read(pitchViewStyleProvider).value, PitchViewStyle.classic);
-    expect(c.read(pitchZoomProvider).value, PitchZoom.x1);
-    expect(c.read(pitchPlayersProvider).value, PitchPlayers.shirts);
+    expect(c.read(pitchViewStyleProvider).value, PitchViewStyle.immersive);
+    expect(c.read(pitchZoomProvider).value, PitchZoom.x2);
+    expect(c.read(pitchPlayersProvider).value, PitchPlayers.figures);
     // The 2D TV is the first option, and picking it plays that picture.
     expect(
       tester.getTopLeft(find.byKey(MatchViewChooser.pitchKey)).dx,
@@ -564,9 +564,9 @@ void main() {
     expect(find.byType(PitchMatchView), findsOneWidget);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString(kMatchViewModePrefsKey), 'pitch');
-    expect(prefs.getString(kPitchViewStylePrefsKey), 'classic');
-    expect(prefs.getString(kPitchZoomPrefsKey), 'x1');
-    expect(prefs.getString(kPitchPlayersPrefsKey), 'shirts');
+    expect(prefs.getString(kPitchViewStylePrefsKey), 'immersive');
+    expect(prefs.getString(kPitchZoomPrefsKey), 'x2');
+    expect(prefs.getString(kPitchPlayersPrefsKey), 'figures');
   });
 
   // Any later match keeps what the manager chose.
@@ -577,13 +577,13 @@ void main() {
       salt: 7,
       prefs: {
         kMatchViewModePrefsKey: 'pitch',
-        kPitchViewStylePrefsKey: PitchViewStyle.immersive.name,
-        kPitchPlayersPrefsKey: PitchPlayers.figures.name,
+        kPitchViewStylePrefsKey: PitchViewStyle.classic.name,
+        kPitchPlayersPrefsKey: PitchPlayers.shirts.name,
       },
     );
     await tester.pump();
-    expect(c.read(pitchViewStyleProvider).value, PitchViewStyle.immersive);
-    expect(c.read(pitchPlayersProvider).value, PitchPlayers.figures);
+    expect(c.read(pitchViewStyleProvider).value, PitchViewStyle.classic);
+    expect(c.read(pitchPlayersProvider).value, PitchPlayers.shirts);
   });
 
   // Two goals in one minute: each is flashed and buzzed, on the Timeline as

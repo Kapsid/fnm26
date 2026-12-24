@@ -468,7 +468,7 @@ class PitchZoomStore {
     }
     // The retired 1.5x reads as 2x; anything else unknown as 1x.
     return PitchZoom.fromStored(prefs.getString(kPitchZoomPrefsKey)) ??
-        PitchZoom.x1;
+        kDefaultPitchZoom;
   }
 
   Future<void> save(PitchZoom zoom) async {
@@ -527,7 +527,7 @@ class PitchViewStyleStore {
     for (final s in PitchViewStyle.values) {
       if (s.name == saved) return s;
     }
-    return PitchViewStyle.classic;
+    return kDefaultPitchViewStyle;
   }
 
   Future<void> save(PitchViewStyle style) async {
@@ -566,9 +566,18 @@ pitchViewStyleProvider =
 /// kept for when Immersive is picked ([PitchViewStyle]).
 enum PitchPlayers { figures, shirts }
 
-/// The players' look on a device that has never chosen one (owner, 2026-12:
-/// the default view is in shirts). A stored choice always wins.
-const PitchPlayers kDefaultPitchPlayers = PitchPlayers.shirts;
+/// The players' look on a device that has never chosen one (owner,
+/// 2026-12-24: the first 2D match is Immersive at 2x with figures). A
+/// stored choice always wins.
+const PitchPlayers kDefaultPitchPlayers = PitchPlayers.figures;
+
+/// The Pitch view's style on a device that has never chosen one (owner,
+/// 2026-12-24). A stored choice always wins.
+const PitchViewStyle kDefaultPitchViewStyle = PitchViewStyle.immersive;
+
+/// The zoom level on a device that has never chosen one (owner,
+/// 2026-12-24). A stored choice always wins.
+const PitchZoom kDefaultPitchZoom = PitchZoom.x2;
 
 /// Prefs key for [PitchPlayersStore]: per device, beside
 /// [kPitchZoomPrefsKey].
@@ -615,8 +624,8 @@ pitchPlayersProvider =
       PitchPlayersNotifier.new,
     );
 
-/// Puts the Pitch view back on its defaults and remembers them: the
-/// classic picture ([PitchViewStyle.classic]) at [PitchZoom.x1], in
+/// Puts the Pitch view back on its defaults and remembers them:
+/// [kDefaultPitchViewStyle] at [kDefaultPitchZoom], in
 /// [kDefaultPitchPlayers]. A new career's first match starts here (owner,
 /// 2026-12), so a device left on figures or Immersive by an earlier career
 /// never opens a new one that way.
@@ -628,8 +637,8 @@ Future<void> startOnDefaultPitchView(WidgetRef ref) async {
     ref.read(pitchPlayersProvider.future),
   ]);
   await Future.wait([
-    ref.read(pitchViewStyleProvider.notifier).choose(PitchViewStyle.classic),
-    ref.read(pitchZoomProvider.notifier).choose(PitchZoom.x1),
+    ref.read(pitchViewStyleProvider.notifier).choose(kDefaultPitchViewStyle),
+    ref.read(pitchZoomProvider.notifier).choose(kDefaultPitchZoom),
     ref.read(pitchPlayersProvider.notifier).choose(kDefaultPitchPlayers),
   ]);
 }
