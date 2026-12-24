@@ -54,10 +54,12 @@ void main() {
       expect(DormantNations.additions, contains(id));
       expect(DormantNations.replaces.containsKey(id), isFalse);
       expect(DormantNations.forNewCareers, isNot(contains(id)));
+      expect(DormantNations.associates, isNot(contains(id)));
       expect(NaturalizationSuitors.microNations, contains(id));
-      // 220 to 225 stay free for North America's associates.
+      // 220 to 225 are North America's associates;
+      // Kiribati is not one of them.
       for (var i = 220; i <= 225; i++) {
-        expect(DormantNations.ids, isNot(contains(i)));
+        expect(DormantNations.associates, contains(i));
       }
     });
 
