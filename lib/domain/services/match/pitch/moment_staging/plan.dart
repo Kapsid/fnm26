@@ -278,6 +278,7 @@ abstract class _Plan implements StagedPlan {
     bool needOnside = false,
     bool cross = false,
     double toHeight = 0,
+    Offset2? leadTo,
   }) {
     if (now.flight != null || now.carrierId == to) return null;
     final tp = now.players[to];
@@ -299,18 +300,24 @@ abstract class _Plan implements StagedPlan {
       final out = _keeperOutlet(t, now, car, tp);
       if (out != null) return out;
     }
-    final d = now.ball.distanceTo(tp);
+    final d = now.ball.distanceTo(cross ? leadTo ?? tp : tp);
     final mates = car != null && now.teams[car] == now.teams[to];
     final v = cross
         ? (15 + 0.2 * d).clamp(15.0, 22.0)
         : (12 + 0.45 * d).clamp(12.0, d > 35 ? 31.0 : 26.0);
-    final arrive = t + math.max(d / v, 0.2);
+    // A cross into the space he meets it in hangs long enough for him to
+    // get there (on a run, never more than 2.2 s of it).
+    final run = cross && leadTo != null
+        ? math.min(tp.distanceTo(leadTo) / 7.2, 2.2)
+        : 0.0;
+    final arrive = t + math.max(math.max(d / v, run), 0.2);
     if (mates && !cross && toHeight == 0 && d >= 9) {
       return PassAction(toPlayerId: to, arriveAt: arrive);
     }
     return KickAction(
       toPlayerId: to,
       arriveAt: arrive,
+      leadTo: cross ? leadTo : null,
       peak: cross ? math.min(1.5 + 0.12 * d, 6).toDouble() : 0,
       toHeight: toHeight,
       pass: mates && d >= 9,

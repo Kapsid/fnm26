@@ -136,7 +136,11 @@ void main() {
   });
 
   test('the quiet play has tackles, crosses headed clear and dribbles', () {
-    const n = 20;
+    // (40 matches since 1.2.3: over 20 the crosses headed clear were a
+    // dozen or so, and a change to where the chances are drawn moved the
+    // rate across its floor and back, 0.55 to 0.75 per 100 s; over 40 it
+    // holds at about 0.65, as before the change.)
+    const n = 40;
     var tackles = 0;
     var crosses = 0;
     var dribbles = 0;

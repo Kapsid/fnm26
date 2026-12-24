@@ -1722,7 +1722,14 @@ enum _Spot {
 
 /// Where in [zone] a shot from it is struck, for the side attacking [dir]
 /// in [p]'s frame.
-Offset2 _strikePoint(_Plan p, PitchZone zone) {
+///
+/// A [goal] from the edge of the box is struck from its near side, 16.7
+/// to 21 m out (now and then just past it), the rest of the zone's shots
+/// from anywhere in it out to 25 m: the closer in, the likelier a strike
+/// from there goes in (player report, 1.2.3: "very often goals from long
+/// range, very few from the edge of the box"; drawn from all of it, the
+/// zone's goals read as strikes from distance).
+Offset2 _strikePoint(_Plan p, PitchZone zone, {bool goal = false}) {
   final r = p.rng;
   double between(double lo, double hi) => lo + (hi - lo) * r.nextDouble();
   final (depth, lat) = switch (zone) {
@@ -1730,7 +1737,10 @@ Offset2 _strikePoint(_Plan p, PitchZone zone) {
     PitchZone.boxCentre => (between(90.5, 96), between(-5.5, 5.5)),
     PitchZone.boxLeft => (between(90, 97.5), between(-15, -7)),
     PitchZone.boxRight => (between(90, 97.5), between(7, 15)),
-    PitchZone.edgeOfBox => (between(81.5, 87.5), between(-9, 9)),
+    PitchZone.edgeOfBox =>
+      goal
+          ? (between(84, 88.3), between(-7, 7))
+          : (between(81.5, 87.5), between(-9, 9)),
     PitchZone.longRange => (between(72, 80), between(-11, 11)),
     PitchZone.wideLeft => (between(88, 96), between(-23, -17)),
     PitchZone.wideRight => (between(88, 96), between(17, 23)),
@@ -1812,7 +1822,7 @@ class _OpenShotPlan extends _Plan {
 
   _OpenShotPlan(StagingContext c, this.m) : super(c, m.teamNationId) {
     shot = _Shot(this, m);
-    zone = _strikePoint(this, m.zone);
+    zone = _strikePoint(this, m.zone, goal: m.outcome.inNet);
     shot.anchor = zone;
     final e = c.entry;
     final a = m.assistId;
@@ -2318,6 +2328,11 @@ class _OpenShotPlan extends _Plan {
   /// open play before it given a chance to bring the ball there first.
   static const double _plainCutLead = 2.6;
 
+  /// The least time to its deadline a goal's move with a set-up man must
+  /// have for a cut to it to start a run in: his carry ([_setUpCarry]),
+  /// his ball in and the scorer's touch.
+  static const double _setUpRunRoom = 2.2;
+
   /// How long after a cut to a goal's move the set-up man carries the
   /// ball before he plays it in.
   static const double _setUpCarry = 1.0;
@@ -2348,7 +2363,14 @@ class _OpenShotPlan extends _Plan {
     // left for the run: struck from where the cut finds him, whatever it
     // ends in. A goal's window ran on past the plain length and gave it
     // the time; a blocked shot's ran out with the man still running in.)
-    final run = _goalRun && !(_plain && pEnd - now.t < _plainRunRoom);
+    // (Nor, with a team-mate to set it up, without the time for his
+    // carry and his ball in before it falls due: struck at the deadline
+    // short of its spot, a tap-in was drawn from 18 m, 1.2.3.)
+    final setUpRun = assister != null && !keeperAssist && !m.header;
+    final run =
+        _goalRun &&
+        !(_plain && pEnd - now.t < _plainRunRoom) &&
+        (!setUpRun || deadline - now.t >= _setUpRunRoom);
     // A ball in behind, a one-two or a cut-back the move was making: the
     // picture cuts to it being made, as when it is cut to from the start.
     if (run &&
@@ -2399,7 +2421,7 @@ class _OpenShotPlan extends _Plan {
       ).where((o) => !now.keepers.contains(o));
       marker = nearest(now, defs, zone);
     }
-    final back = setUp ? (run ? 17.0 : 10.0) : (run ? 12.0 : 2.0);
+    final back = setUp ? (run ? 17.0 : 10.0) : (run ? _runBack(now.t) : 2.0);
     final spot = setUp && keeperAssist
         // A keeper sets it up from his own area.
         ? at(14, latOf(zone) * 0.3)
@@ -2450,6 +2472,12 @@ class _OpenShotPlan extends _Plan {
       carry: run,
     );
   }
+
+  /// How far short of its spot a man cut to on his run in with it picks
+  /// the ball up at [t]: as far as he can carry it at a marked man's pace
+  /// before it is due, never more than 12 m.
+  double _runBack(double t) =>
+      (0.8 * 4.6 * (deadline - t)).clamp(5.0, 12.0).toDouble();
 
   @override
   BallAction? ball(double t, ScriptState now) {
@@ -2752,12 +2780,21 @@ class _OpenShotPlan extends _Plan {
         onsideCut = true;
         return holdOnside(now, s, PitchCutKind.phase);
       }
-      final d = now.players[s]!.distanceTo(now.ball);
+      // A header's: crossed into the space where he meets it, for him to
+      // run on to (crossed to him wherever he stood, held on the line, he
+      // met it 25 m out: 1.2.3, "very often goals from long range").
+      final sp = now.players[s]!;
+      final lead = m.header ? zone : null;
+      final d = (lead ?? sp).distanceTo(now.ball);
+      final run = lead == null ? 0.0 : math.min(sp.distanceTo(lead) / 7.2, 2.2);
       delivered = true;
       return KickAction(
         toPlayerId: s,
         byPlayerId: car == null ? x : null,
-        arriveAt: t + math.max(d / 30, 0.2),
+        leadTo: lead,
+        arriveAt: t + math.max(math.max(d / (m.header ? 20 : 30), run), 0.2),
+        peak: m.header ? math.min(1.5 + 0.12 * d, 6).toDouble() : 0,
+        toHeight: m.header ? headerHeight : 0,
         pass: d >= 9,
       );
     }
@@ -2773,6 +2810,7 @@ class _OpenShotPlan extends _Plan {
           needOnside: true,
           cross: true,
           toHeight: headerHeight,
+          leadTo: zone,
         );
         if (a != null) delivered = true;
         return a;
@@ -2789,6 +2827,7 @@ class _OpenShotPlan extends _Plan {
           needOnside: true,
           cross: true,
           toHeight: headerHeight,
+          leadTo: zone,
         );
         if (a != null) delivered = true;
         return a;
@@ -3917,6 +3956,20 @@ class _OpenShotPlan extends _Plan {
     if (rd != null) return rd;
     final car = now.carrierId;
     final f = now.flight;
+    // A save parried out to one of his: he gathers it and takes it away
+    // from the crowd in front of goal, out toward the flank, never standing
+    // on it to the end of the window (a header met in the box is parried
+    // to a man nearer goal, with more of its window left, 1.2.3).
+    if (shot.struck &&
+        m.outcome == ShotOutcome.saved &&
+        car == id &&
+        f == null &&
+        now.teams[id] == side &&
+        !now.keepers.contains(id)) {
+      final me = now.players[id]!;
+      final out = latOf(me) >= 0 ? 1.0 : -1.0;
+      return (target: at(depthOf(me) - 3, latOf(me) + out * 3), maxSpeed: 2.4);
+    }
     if (id == helper2 && helper2 != helper && !shot.struck) {
       final p = now.players[id]!;
       if (car == id) {

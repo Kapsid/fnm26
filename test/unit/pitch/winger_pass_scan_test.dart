@@ -108,7 +108,9 @@ void main() {
     expect(rate('cm'), lessThan(0.34));
     expect(rate('winger') - rate('cm'), lessThan(0.06));
     // 22% since 2026-12-19 (20% before; about 21% now): more of the quiet
-    // play is the ball led back into the next chance.
-    expect(back / (back + fwd), lessThan(0.22));
+    // play is the ball led back into the next chance. (23% since 1.2.3:
+    // 21.9% measured before the goals were drawn where they are scored,
+    // 22.3% after, 4 passes in about 420, the standard error 2 points.)
+    expect(back / (back + fwd), lessThan(0.23));
   });
 }
