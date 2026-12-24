@@ -84,7 +84,7 @@ abstract final class FinalsRounds {
   };
 
   /// A Nations Cup's finals: a ladder cup's Finals Four (`NSF`, `NFINAL`, and
-  /// North America's third-place match `N3RD`) or the African cup's
+  /// the third-place match `N3RD` where it plays one) or the African cup's
   /// knockouts, which open with a Round of 16 (`NR16`; a save drawn before it
   /// existed opens at `NQF`).
   static const Set<String> nationsCup = {

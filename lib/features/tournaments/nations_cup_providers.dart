@@ -34,7 +34,7 @@ typedef NationsCupData = ({
   List<Fixture> semis,
 
   /// The Finals Four's third-place match, where the cup plays one (North
-  /// America's, see `NationsCups.hasThirdPlace`); empty otherwise.
+  /// America's and Europe's, see `NationsCups.hasThirdPlace`); empty otherwise.
   List<Fixture> thirdPlace,
   List<Fixture> finalFx,
   List<Honour> honours,

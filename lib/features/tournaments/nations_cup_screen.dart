@@ -841,7 +841,7 @@ class _FinalsCard extends StatelessWidget {
   final List<Fixture> semis;
 
   /// The third-place match, between the beaten semi-finalists (North
-  /// America's Finals Four); empty for a cup that plays none.
+  /// America's and Europe's Finals Four); empty for a cup that plays none.
   final List<Fixture> thirdPlace;
   final List<Fixture> finalFx;
   final int playerNationId;

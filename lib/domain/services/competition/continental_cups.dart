@@ -77,8 +77,19 @@ abstract final class ContinentalCups {
       };
 
   /// Whether [c]'s championship plays a third-place match between its two
-  /// beaten semi-finalists (`C3RD`), the day before the final: North
-  /// America's (a player's request, 1.2.3). The others crown no single
-  /// third: both beaten semi-finalists share the bronze.
-  static bool hasThirdPlace(Confederation c) => c == Confederation.northAmerica;
+  /// beaten semi-finalists (`C3RD`), the day before the final, as the real
+  /// tournaments do: North America's (a player's request, 1.2.3), South
+  /// America's (2024: third place on 13 July, the final on the 14th),
+  /// Africa's (2025: 17 and 18 January 2026) and Oceania's (2024: played on
+  /// the day of the final, moved here to the day before so the final keeps
+  /// its own day). Europe's and Asia's crown no single third, as the real
+  /// ones (Asia's dropped its play-off after 2015): both beaten
+  /// semi-finalists share the bronze.
+  static bool hasThirdPlace(Confederation c) => switch (c) {
+    Confederation.northAmerica ||
+    Confederation.southAmerica ||
+    Confederation.africa ||
+    Confederation.oceania => true,
+    Confederation.europe || Confederation.asia => false,
+  };
 }

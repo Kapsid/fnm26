@@ -40,14 +40,9 @@ void main() {
         played: true,
       );
 
-  test('only North America plays for third', () {
-    for (final c in Confederation.values) {
-      expect(
-        ContinentalCups.hasThirdPlace(c),
-        c == Confederation.northAmerica,
-      );
-      expect(NationsCups.hasThirdPlace(c), c == Confederation.northAmerica);
-    }
+  test('North America plays for third (the others: third_place_reality)', () {
+    expect(ContinentalCups.hasThirdPlace(Confederation.northAmerica), isTrue);
+    expect(NationsCups.hasThirdPlace(Confederation.northAmerica), isTrue);
     expect(NationsCups.thirdPlaceRound, 'N3RD');
   });
 

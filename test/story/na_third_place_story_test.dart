@@ -21,7 +21,7 @@ import 'driver.dart';
 /// player's "should get a third place game"): the North America Cup and the
 /// North America Nations Cup's Finals Four. The beaten semi-finalists meet
 /// the day before the final, the winner is filed as third on the roll of
-/// honour, and nobody else's cup gains one.
+/// honour.
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   const mexico = 88;
@@ -136,9 +136,10 @@ void main() {
         contains(NationsCupFinish.fourthPlace),
       );
 
-      // Nobody else's cup gains one.
+      // No cup that plays none in reality gains one (Europe's and Asia's
+      // championships; see third_place_reality_story_test for the others).
       for (final conf in Confederation.values) {
-        if (conf == na) continue;
+        if (ContinentalCups.hasThirdPlace(conf)) continue;
         expect(
           await comp.fixturesByRound(
             id,
@@ -155,7 +156,7 @@ void main() {
           id,
           NationsCups.thirdPlaceRound,
           kind: CompetitionKind.nationsLeague,
-          confederation: Confederation.europe,
+          confederation: Confederation.africa,
         ),
         isEmpty,
       );
