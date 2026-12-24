@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "Werden Sie bei der Gala zum Jahresende Trainer des Jahres.",
   "compSouthAsiaCup": "Südasienpokal",
   "matchTinySouthAsia": "Südasien",
-  "tourZoneSouthAsia": "SÜDASIEN"
+  "tourZoneSouthAsia": "SÜDASIEN",
+  "compEastAsiaCup": "Ostasienpokal",
+  "compCentralAsiaCup": "Zentralasienpokal",
+  "matchTinyEastAsia": "Ostasien",
+  "matchTinyCentralAsia": "Zentralas.",
+  "tourZoneEastAsia": "OSTASIEN",
+  "tourZoneCentralAsia": "ZENTRALASIEN",
+  "newsRegionalWonTableBody": "Du hast den Wettbewerb {cup} gewonnen und die Finalrunde vor {opponent} beendet."
 }

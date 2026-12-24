@@ -24189,4 +24189,27 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get tourZoneSouthAsia => 'SYDASIEN';
+
+  @override
+  String get compEastAsiaCup => 'Den østasiatiske pokal';
+
+  @override
+  String get compCentralAsiaCup => 'Den centralasiatiske pokal';
+
+  @override
+  String get matchTinyEastAsia => 'Østasien';
+
+  @override
+  String get matchTinyCentralAsia => 'Centralas.';
+
+  @override
+  String get tourZoneEastAsia => 'ØSTASIEN';
+
+  @override
+  String get tourZoneCentralAsia => 'CENTRALASIEN';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return 'I har vundet turneringen $cup og sluttede øverst i slutrunden foran $opponent.';
+  }
 }

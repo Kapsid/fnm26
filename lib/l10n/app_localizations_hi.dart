@@ -24086,4 +24086,27 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tourZoneSouthAsia => 'दक्षिण एशिया';
+
+  @override
+  String get compEastAsiaCup => 'पूर्वी एशिया कप';
+
+  @override
+  String get compCentralAsiaCup => 'मध्य एशिया कप';
+
+  @override
+  String get matchTinyEastAsia => 'पू. एशिया';
+
+  @override
+  String get matchTinyCentralAsia => 'म. एशिया';
+
+  @override
+  String get tourZoneEastAsia => 'पूर्वी एशिया';
+
+  @override
+  String get tourZoneCentralAsia => 'मध्य एशिया';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return 'आपने $cup जीत लिया, अंतिम दौर में $opponent से आगे रहकर शीर्ष पर।';
+  }
 }

@@ -96,6 +96,8 @@ extension SeasonRegionalCups on SeasonService {
     RegionalCup cup,
     int slot,
   ) async {
+    // A single round-robin has no knockout to be handed.
+    if (cup.groups == 1) return false;
     if (!cup.memberCodes.contains(
       (await _nationsById(career.id))[career.nationId]?.code,
     )) {
@@ -114,7 +116,7 @@ extension SeasonRegionalCups on SeasonService {
       return false;
     }
     final r = RegionalCups.roundsOf(cup);
-    for (final round in [r.quarter, r.semi, r.semiLeg1]) {
+    for (final round in [r.quarter, r.semi, r.semiLeg1, r.finalRound]) {
       if ((await _comp.fixturesByRound(
         career.id,
         round,
@@ -237,6 +239,66 @@ extension SeasonRegionalCups on SeasonService {
     }
     final seeded = RegionalCups.isSeededLayout(cup, (await tablesOf()).length);
     final days = RegionalCups.knockoutDays(cup, year, seeded: seeded);
+
+    // A single round-robin (the East Asia Cup's final round): its table, once
+    // played out, is the honour.
+    if (cup.groups == 1) {
+      if (!await done(rounds.group)) return;
+      final tables = await tablesOf();
+      if (tables.isEmpty || tables.first.standings.length < 2) return;
+      final t = tables.first.standings;
+      await _fileRegionalHonour(
+        careerId,
+        career,
+        cup,
+        year,
+        champion: t[0].nationId,
+        runnerUp: t[1].nationId,
+        third: t.length > 2 ? t[2].nationId : null,
+      );
+      return;
+    }
+
+    // Two groups whose winners meet in the final and whose runners-up play
+    // for third place (the Central Asia Cup), the same day.
+    if (cup.winnersFinal) {
+      if ((await round(rounds.finalRound)).isEmpty) {
+        if (!await done(rounds.group)) return;
+        final tables = await tablesOf();
+        if (tables.length < 2 || tables.any((t) => t.standings.length < 2)) {
+          return;
+        }
+        final last = RegionalCups.finalOfWinners(
+          tables[0].standings,
+          tables[1].standings,
+        );
+        await add(rounds.finalRound, [last.fin], days.fin);
+        await add(rounds.third, [last.third], days.fin);
+        return;
+      }
+      final f = (await round(rounds.finalRound)).firstOrNull;
+      final third = (await round(rounds.third)).firstOrNull;
+      if (f == null) return;
+      final champion = RegionalCups.winnerOf(f);
+      if (champion == null) return;
+      final bronze = third == null ? null : RegionalCups.winnerOf(third);
+      if (third != null && bronze == null) return;
+      final champHome = champion == f.homeNationId;
+      final hs = f.shownHomeScore ?? f.homeScore!;
+      final as = f.shownAwayScore ?? f.awayScore!;
+      await _fileRegionalHonour(
+        careerId,
+        career,
+        cup,
+        year,
+        champion: champion,
+        runnerUp: champHome ? f.awayNationId : f.homeNationId,
+        third: bronze,
+        champGoals: champHome ? hs : as,
+        otherGoals: champHome ? as : hs,
+      );
+      return;
+    }
 
     // Four groups' quarter-finals, once the groups are played out: the top
     // two of each, crossed (A1-B2, B1-A2, C1-D2, D1-C2).
@@ -405,6 +467,35 @@ extension SeasonRegionalCups on SeasonService {
       champGoals = champHome ? hs : as;
       otherGoals = champHome ? as : hs;
     }
+    await _fileRegionalHonour(
+      careerId,
+      career,
+      cup,
+      year,
+      champion: champion,
+      runnerUp: runnerUp,
+      third: semiLosers.isNotEmpty ? semiLosers[0] : null,
+      third2: semiLosers.length > 1 ? semiLosers[1] : null,
+      champGoals: champGoals,
+      otherGoals: otherGoals,
+    );
+  }
+
+  /// Files [cup]'s honour of [year] and, when the manager's side won it,
+  /// tells him: the final's score ([champGoals]-[otherGoals], champion
+  /// first), or none for a cup decided by its round-robin's table.
+  Future<void> _fileRegionalHonour(
+    int careerId,
+    Career career,
+    RegionalCup cup,
+    int year, {
+    required int champion,
+    required int runnerUp,
+    int? third,
+    int? third2,
+    int? champGoals,
+    int? otherGoals,
+  }) async {
     final nations = await _nationsById(careerId);
     final host = RegionalCups.hostOf(
       cup,
@@ -418,8 +509,8 @@ extension SeasonRegionalCups on SeasonService {
       competition: cup.name,
       championId: champion,
       runnerUpId: runnerUp,
-      thirdId: semiLosers.isNotEmpty ? semiLosers[0] : null,
-      thirdId2: semiLosers.length > 1 ? semiLosers[1] : null,
+      thirdId: third,
+      thirdId2: third2,
       hostId: host == 0 ? null : host,
       hostIds: host == 0 ? const [] : [host],
       finalHomeScore: champGoals,
@@ -432,11 +523,16 @@ extension SeasonRegionalCups on SeasonService {
         dedupKey: 'regional:won:${cup.letter}:$year',
         category: 'news',
         title: MsgText(MsgKey.newsRegionalWonTitle, [MsgComp(cup.name)]),
-        body: MsgText(MsgKey.newsRegionalWonBody, [
-          MsgComp(cup.name),
-          nations[runnerUp]?.name ?? '',
-          '$champGoals-$otherGoals',
-        ]),
+        body: champGoals == null || otherGoals == null
+            ? MsgText(MsgKey.newsRegionalWonTableBody, [
+                MsgComp(cup.name),
+                nations[runnerUp]?.name ?? '',
+              ])
+            : MsgText(MsgKey.newsRegionalWonBody, [
+                MsgComp(cup.name),
+                nations[runnerUp]?.name ?? '',
+                '$champGoals-$otherGoals',
+              ]),
         year: year,
       );
     }

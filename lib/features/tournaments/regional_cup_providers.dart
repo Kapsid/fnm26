@@ -100,6 +100,7 @@ regionalCupProvider = FutureProvider.autoDispose
           r.finalRound,
           r.finalLeg1,
           r.finalLeg2,
+          r.third,
         ]) {
           knockout.addAll(
             await comp.fixturesByRound(

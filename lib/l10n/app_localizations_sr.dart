@@ -24553,4 +24553,27 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get tourZoneSouthAsia => 'ЈУЖНА АЗИЈА';
+
+  @override
+  String get compEastAsiaCup => 'Куп Источне Азије';
+
+  @override
+  String get compCentralAsiaCup => 'Куп Централне Азије';
+
+  @override
+  String get matchTinyEastAsia => 'И. Азија';
+
+  @override
+  String get matchTinyCentralAsia => 'Ц. Азија';
+
+  @override
+  String get tourZoneEastAsia => 'ИСТОЧНА АЗИЈА';
+
+  @override
+  String get tourZoneCentralAsia => 'ЦЕНТРАЛНА АЗИЈА';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return 'Освојио си турнир $cup, завршни круг си завршио на врху испред $opponent.';
+  }
 }

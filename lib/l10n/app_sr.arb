@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "Budi proglašen selektorom godine na gali na kraju godine.",
   "compSouthAsiaCup": "Куп Јужне Азије",
   "matchTinySouthAsia": "Ј. Азија",
-  "tourZoneSouthAsia": "ЈУЖНА АЗИЈА"
+  "tourZoneSouthAsia": "ЈУЖНА АЗИЈА",
+  "compEastAsiaCup": "Куп Источне Азије",
+  "compCentralAsiaCup": "Куп Централне Азије",
+  "matchTinyEastAsia": "И. Азија",
+  "matchTinyCentralAsia": "Ц. Азија",
+  "tourZoneEastAsia": "ИСТОЧНА АЗИЈА",
+  "tourZoneCentralAsia": "ЦЕНТРАЛНА АЗИЈА",
+  "newsRegionalWonTableBody": "Освојио си турнир {cup}, завршни круг си завршио на врху испред {opponent}."
 }

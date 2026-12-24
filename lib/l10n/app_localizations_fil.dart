@@ -24230,4 +24230,27 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get tourZoneSouthAsia => 'TIMOG ASYA';
+
+  @override
+  String get compEastAsiaCup => 'Kopa ng Silangang Asya';
+
+  @override
+  String get compCentralAsiaCup => 'Kopa ng Gitnang Asya';
+
+  @override
+  String get matchTinyEastAsia => 'S. Asya';
+
+  @override
+  String get matchTinyCentralAsia => 'G. Asya';
+
+  @override
+  String get tourZoneEastAsia => 'SILANGANG ASYA';
+
+  @override
+  String get tourZoneCentralAsia => 'GITNANG ASYA';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return 'Nanalo ka sa $cup, nangunguna sa huling yugto bago ang $opponent.';
+  }
 }

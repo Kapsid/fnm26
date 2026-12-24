@@ -24268,4 +24268,27 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get tourZoneSouthAsia => 'ETELÄ-AASIA';
+
+  @override
+  String get compEastAsiaCup => 'Itä-Aasian cup';
+
+  @override
+  String get compCentralAsiaCup => 'Keski-Aasian cup';
+
+  @override
+  String get matchTinyEastAsia => 'I-Aasia';
+
+  @override
+  String get matchTinyCentralAsia => 'K-Aasia';
+
+  @override
+  String get tourZoneEastAsia => 'ITÄ-AASIA';
+
+  @override
+  String get tourZoneCentralAsia => 'KESKI-AASIA';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return 'Voititte turnauksen $cup, loppusarjan kärjessä ennen joukkuetta $opponent.';
+  }
 }

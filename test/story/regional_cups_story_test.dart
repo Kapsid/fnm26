@@ -148,7 +148,8 @@ void main() {
     await db.customStatement(
       'DELETE FROM honours WHERE competition IN '
       "('Gulf Cup', 'Southeast Asian Championship', "
-      "'Southern African Cup', 'Pan-Arab Cup', 'South Asia Cup')",
+      "'Southern African Cup', 'Pan-Arab Cup', 'South Asia Cup', "
+      "'East Asia Cup', 'Central Asia Cup')",
     );
     expect(
       (await comp.honours(d.careerId)).where(

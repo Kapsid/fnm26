@@ -24530,4 +24530,27 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get tourZoneSouthAsia => 'ПІВДЕННА АЗІЯ';
+
+  @override
+  String get compEastAsiaCup => 'Кубок Східної Азії';
+
+  @override
+  String get compCentralAsiaCup => 'Кубок Центральної Азії';
+
+  @override
+  String get matchTinyEastAsia => 'Сх. Азія';
+
+  @override
+  String get matchTinyCentralAsia => 'Центр. Азія';
+
+  @override
+  String get tourZoneEastAsia => 'СХІДНА АЗІЯ';
+
+  @override
+  String get tourZoneCentralAsia => 'ЦЕНТРАЛЬНА АЗІЯ';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return 'Ви виграли турнір $cup, посівши перше місце у фінальному раунді попереду $opponent.';
+  }
 }

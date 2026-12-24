@@ -251,13 +251,13 @@ void main() {
         );
       }
       // Its editions sit after the Asian cups' in the edition column (the
-      // South Asia Cup's, 1.2.3, after them all).
+      // South, East and Central Asia Cups', 1.2.3, after them all).
       final editions = {
         for (final c in RegionalCups.all)
           for (var s = 0; s < RegionalCups.yearsOfCup(c, 2030).length; s++)
             RegionalCups.editionOf(c, s),
       };
-      expect(editions, {0, 1, 2, 3, 4, 5, 6, 8, 9});
+      expect(editions, {0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13});
     });
 
     test('a new host every year, never one that has never staged it', () {

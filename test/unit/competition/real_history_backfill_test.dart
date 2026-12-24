@@ -150,7 +150,7 @@ void main() {
         finalHomeScore: 1,
         finalAwayScore: 0,
       );
-      expect(RealHistoryBackfill.marker, 'realHistory:v3');
+      expect(RealHistoryBackfill.marker, 'realHistory:v4');
 
       final filed = await RealHistoryBackfill.run(
         comp,
@@ -231,7 +231,7 @@ void main() {
     await comp.markDrawWatched(careerId, 0, 'realHistory:v2');
     final before = await comp.honours(careerId);
     expect(before.where((h) => h.competition == southAsia), isEmpty);
-    expect(RealHistoryBackfill.marker, 'realHistory:v3');
+    expect(RealHistoryBackfill.marker, 'realHistory:v4');
 
     final filed = await RealHistoryBackfill.run(
       comp,
@@ -277,4 +277,82 @@ void main() {
     );
     expect((await comp.honours(careerId)).length, after.length);
   });
+
+  // 2026-12-24: a save that ran the South Asia Cup's pass (realHistory:v3)
+  // holds neither the East Asia Cup nor the Central Asia Cup (1.2.3); v4
+  // files both whole, once, and leaves every row the save held as it was.
+  test(
+    'v4 files the East and Central Asia Cups for a save that ran v3',
+    () async {
+      const eastAsia = 'East Asia Cup';
+      const centralAsia = 'Central Asia Cup';
+      await RealHistoryBackfill.fileMissing(
+        comp,
+        careerId,
+        idByName,
+        lastRealYear: 2026,
+      );
+      await db.customStatement(
+        "DELETE FROM honours WHERE competition IN ('$eastAsia', '$centralAsia')",
+      );
+      await comp.markDrawWatched(careerId, 0, 'realHistory:v3');
+      final before = await comp.honours(careerId);
+      expect(
+        before.where(
+          (h) => h.competition == eastAsia || h.competition == centralAsia,
+        ),
+        isEmpty,
+      );
+
+      final filed = await RealHistoryBackfill.run(
+        comp,
+        careerId,
+        idByName,
+        lastRealYear: 2026,
+      );
+      final real = [
+        for (final e in RegionalHistory.editions)
+          if (e.competition == eastAsia || e.competition == centralAsia) e,
+      ];
+      expect(real, hasLength(12));
+      expect(filed, real.length);
+      final after = await comp.honours(careerId);
+      expect(after.length, before.length + real.length);
+      int id(String name) => idByName[name]!;
+      Honour of(String cup, int year) =>
+          after.singleWhere((h) => h.competition == cup && h.year == year);
+      expect(of(eastAsia, 2025).championId, id('Japan'));
+      expect(of(eastAsia, 2025).runnerUpId, id('South Korea'));
+      expect(of(eastAsia, 2025).thirdId, id('China PR'));
+      expect(of(eastAsia, 2025).hostIds, [id('South Korea')]);
+      expect(of(eastAsia, 2025).finalHomeScore, isNull);
+      expect(of(eastAsia, 2005).thirdId, id('North Korea'));
+      expect(of(centralAsia, 2023).championId, id('Iran'));
+      expect(of(centralAsia, 2023).thirdId, id('Oman'));
+      expect(
+        of(centralAsia, 2023).hostIds.toSet(),
+        {id('Kyrgyzstan'), id('Uzbekistan')},
+      );
+      expect(of(centralAsia, 2025).championId, id('Uzbekistan'));
+      expect(
+        (
+          of(centralAsia, 2025).finalHomeScore,
+          of(centralAsia, 2025).finalAwayScore,
+        ),
+        (1, 0),
+      );
+
+      // Once only.
+      expect(
+        await RealHistoryBackfill.run(
+          comp,
+          careerId,
+          idByName,
+          lastRealYear: 2026,
+        ),
+        0,
+      );
+      expect((await comp.honours(careerId)).length, after.length);
+    },
+  );
 }

@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "Légy az év szövetségi kapitánya az év végi gálán.",
   "compSouthAsiaCup": "Dél-ázsiai Kupa",
   "matchTinySouthAsia": "D-Ázsia",
-  "tourZoneSouthAsia": "DÉL-ÁZSIA"
+  "tourZoneSouthAsia": "DÉL-ÁZSIA",
+  "compEastAsiaCup": "Kelet-ázsiai Kupa",
+  "compCentralAsiaCup": "Közép-ázsiai Kupa",
+  "matchTinyEastAsia": "K-Ázsia",
+  "matchTinyCentralAsia": "Közép-Á.",
+  "tourZoneEastAsia": "KELET-ÁZSIA",
+  "tourZoneCentralAsia": "KÖZÉP-ÁZSIA",
+  "newsRegionalWonTableBody": "Megnyertétek a tornát ({cup}), a döntő körben a(z) {opponent} előtt végeztetek az élen."
 }

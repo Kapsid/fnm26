@@ -23343,4 +23343,27 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tourZoneSouthAsia => '南亚';
+
+  @override
+  String get compEastAsiaCup => '东亚杯';
+
+  @override
+  String get compCentralAsiaCup => '中亚杯';
+
+  @override
+  String get matchTinyEastAsia => '东亚';
+
+  @override
+  String get matchTinyCentralAsia => '中亚';
+
+  @override
+  String get tourZoneEastAsia => '东亚';
+
+  @override
+  String get tourZoneCentralAsia => '中亚';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return '你赢得了$cup，在决赛阶段排名第一，力压$opponent。';
+  }
 }

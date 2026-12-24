@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "كن مدرب العام في حفل نهاية العام.",
   "compSouthAsiaCup": "كأس جنوب آسيا",
   "matchTinySouthAsia": "ج.آسيا",
-  "tourZoneSouthAsia": "جنوب آسيا"
+  "tourZoneSouthAsia": "جنوب آسيا",
+  "compEastAsiaCup": "كأس شرق آسيا",
+  "compCentralAsiaCup": "كأس آسيا الوسطى",
+  "matchTinyEastAsia": "ش.آسيا",
+  "matchTinyCentralAsia": "آ.الوسطى",
+  "tourZoneEastAsia": "شرق آسيا",
+  "tourZoneCentralAsia": "آسيا الوسطى",
+  "newsRegionalWonTableBody": "فزت بـ{cup} بعد تصدّر الدور النهائي متقدمًا على {opponent}."
 }

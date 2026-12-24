@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "Bli utsedd till årets förbundskapten på galan vid årets slut.",
   "compSouthAsiaCup": "Sydasiatiska cupen",
   "matchTinySouthAsia": "Sydasien",
-  "tourZoneSouthAsia": "SYDASIEN"
+  "tourZoneSouthAsia": "SYDASIEN",
+  "compEastAsiaCup": "Östasiatiska cupen",
+  "compCentralAsiaCup": "Centralasiatiska cupen",
+  "matchTinyEastAsia": "Östasien",
+  "matchTinyCentralAsia": "Centralas.",
+  "tourZoneEastAsia": "ÖSTASIEN",
+  "tourZoneCentralAsia": "CENTRALASIEN",
+  "newsRegionalWonTableBody": "Du har vunnit turneringen {cup} och slutade etta i slutomgången före {opponent}."
 }

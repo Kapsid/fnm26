@@ -24096,4 +24096,27 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tourZoneSouthAsia => 'GÜNEY ASYA';
+
+  @override
+  String get compEastAsiaCup => 'Doğu Asya Kupası';
+
+  @override
+  String get compCentralAsiaCup => 'Orta Asya Kupası';
+
+  @override
+  String get matchTinyEastAsia => 'D. Asya';
+
+  @override
+  String get matchTinyCentralAsia => 'O. Asya';
+
+  @override
+  String get tourZoneEastAsia => 'DOĞU ASYA';
+
+  @override
+  String get tourZoneCentralAsia => 'ORTA ASYA';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return '$cup şampiyonu oldun, final turunu $opponent önünde zirvede bitirdin.';
+  }
 }

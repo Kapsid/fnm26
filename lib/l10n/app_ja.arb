@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "年末のガラで年間最優秀監督に選ばれる。",
   "compSouthAsiaCup": "南アジア杯",
   "matchTinySouthAsia": "南アジア",
-  "tourZoneSouthAsia": "南アジア"
+  "tourZoneSouthAsia": "南アジア",
+  "compEastAsiaCup": "東アジア杯",
+  "compCentralAsiaCup": "中央アジア杯",
+  "matchTinyEastAsia": "東アジア",
+  "matchTinyCentralAsia": "中央アジア",
+  "tourZoneEastAsia": "東アジア",
+  "tourZoneCentralAsia": "中央アジア",
+  "newsRegionalWonTableBody": "{cup}で優勝した。決勝ラウンドで{opponent}を上回り首位。"
 }

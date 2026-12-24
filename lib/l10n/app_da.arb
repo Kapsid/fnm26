@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "Bliv kåret som årets landstræner ved gallaen ved årets afslutning.",
   "compSouthAsiaCup": "Den sydasiatiske pokal",
   "matchTinySouthAsia": "Sydasien",
-  "tourZoneSouthAsia": "SYDASIEN"
+  "tourZoneSouthAsia": "SYDASIEN",
+  "compEastAsiaCup": "Den østasiatiske pokal",
+  "compCentralAsiaCup": "Den centralasiatiske pokal",
+  "matchTinyEastAsia": "Østasien",
+  "matchTinyCentralAsia": "Centralas.",
+  "tourZoneEastAsia": "ØSTASIEN",
+  "tourZoneCentralAsia": "CENTRALASIEN",
+  "newsRegionalWonTableBody": "I har vundet turneringen {cup} og sluttede øverst i slutrunden foran {opponent}."
 }

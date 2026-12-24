@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "Yıl sonu galasında Yılın Teknik Direktörü seçil.",
   "compSouthAsiaCup": "Güney Asya Kupası",
   "matchTinySouthAsia": "G. Asya",
-  "tourZoneSouthAsia": "GÜNEY ASYA"
+  "tourZoneSouthAsia": "GÜNEY ASYA",
+  "compEastAsiaCup": "Doğu Asya Kupası",
+  "compCentralAsiaCup": "Orta Asya Kupası",
+  "matchTinyEastAsia": "D. Asya",
+  "matchTinyCentralAsia": "O. Asya",
+  "tourZoneEastAsia": "DOĞU ASYA",
+  "tourZoneCentralAsia": "ORTA ASYA",
+  "newsRegionalWonTableBody": "{cup} şampiyonu oldun, final turunu {opponent} önünde zirvede bitirdin."
 }

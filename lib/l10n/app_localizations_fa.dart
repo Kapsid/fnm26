@@ -24159,4 +24159,27 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get tourZoneSouthAsia => 'جنوب آسیا';
+
+  @override
+  String get compEastAsiaCup => 'جام شرق آسیا';
+
+  @override
+  String get compCentralAsiaCup => 'جام آسیای مرکزی';
+
+  @override
+  String get matchTinyEastAsia => 'ش.آسیا';
+
+  @override
+  String get matchTinyCentralAsia => 'آ.مرکزی';
+
+  @override
+  String get tourZoneEastAsia => 'شرق آسیا';
+
+  @override
+  String get tourZoneCentralAsia => 'آسیای مرکزی';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return 'با صدرنشینی در دور نهایی بالاتر از $opponent، قهرمان $cup شدید.';
+  }
 }

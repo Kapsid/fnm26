@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "Terpilih sebagai Pelatih Terbaik di gala akhir tahun.",
   "compSouthAsiaCup": "Piala Asia Selatan",
   "matchTinySouthAsia": "AS Sel.",
-  "tourZoneSouthAsia": "ASIA SELATAN"
+  "tourZoneSouthAsia": "ASIA SELATAN",
+  "compEastAsiaCup": "Piala Asia Timur",
+  "compCentralAsiaCup": "Piala Asia Tengah",
+  "matchTinyEastAsia": "AS Tim.",
+  "matchTinyCentralAsia": "AS Teng.",
+  "tourZoneEastAsia": "ASIA TIMUR",
+  "tourZoneCentralAsia": "ASIA TENGAH",
+  "newsRegionalWonTableBody": "Anda menjuarai {cup} sebagai pemuncak babak final di atas {opponent}."
 }

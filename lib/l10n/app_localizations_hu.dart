@@ -24125,4 +24125,27 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get tourZoneSouthAsia => 'DÉL-ÁZSIA';
+
+  @override
+  String get compEastAsiaCup => 'Kelet-ázsiai Kupa';
+
+  @override
+  String get compCentralAsiaCup => 'Közép-ázsiai Kupa';
+
+  @override
+  String get matchTinyEastAsia => 'K-Ázsia';
+
+  @override
+  String get matchTinyCentralAsia => 'Közép-Á.';
+
+  @override
+  String get tourZoneEastAsia => 'KELET-ÁZSIA';
+
+  @override
+  String get tourZoneCentralAsia => 'KÖZÉP-ÁZSIA';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return 'Megnyertétek a tornát ($cup), a döntő körben a(z) $opponent előtt végeztetek az élen.';
+  }
 }

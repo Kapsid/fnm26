@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "Zostań trenerem roku na gali na koniec roku.",
   "compSouthAsiaCup": "Puchar Azji Południowej",
   "matchTinySouthAsia": "Azja Płd.",
-  "tourZoneSouthAsia": "AZJA POŁUDNIOWA"
+  "tourZoneSouthAsia": "AZJA POŁUDNIOWA",
+  "compEastAsiaCup": "Puchar Azji Wschodniej",
+  "compCentralAsiaCup": "Puchar Azji Środkowej",
+  "matchTinyEastAsia": "Azja Wsch.",
+  "matchTinyCentralAsia": "Azja Śr.",
+  "tourZoneEastAsia": "AZJA WSCHODNIA",
+  "tourZoneCentralAsia": "AZJA ŚRODKOWA",
+  "newsRegionalWonTableBody": "Wygrałeś turniej {cup}, kończąc rundę finałową na czele przed {opponent}."
 }

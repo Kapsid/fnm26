@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "Tule valituksi vuoden päävalmentajaksi vuoden lopun gaalassa.",
   "compSouthAsiaCup": "Etelä-Aasian cup",
   "matchTinySouthAsia": "E-Aasia",
-  "tourZoneSouthAsia": "ETELÄ-AASIA"
+  "tourZoneSouthAsia": "ETELÄ-AASIA",
+  "compEastAsiaCup": "Itä-Aasian cup",
+  "compCentralAsiaCup": "Keski-Aasian cup",
+  "matchTinyEastAsia": "I-Aasia",
+  "matchTinyCentralAsia": "K-Aasia",
+  "tourZoneEastAsia": "ITÄ-AASIA",
+  "tourZoneCentralAsia": "KESKI-AASIA",
+  "newsRegionalWonTableBody": "Voititte turnauksen {cup}, loppusarjan kärjessä ennen joukkuetta {opponent}."
 }

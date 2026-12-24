@@ -31,6 +31,12 @@ abstract final class Trophies {
   /// The South Asia Cup's: placeholder art, the Asian cup in saffron.
   static const southAsia = '$_base/southasia.png';
 
+  /// The East Asia Cup's: placeholder art, the Asian cup in jade.
+  static const eastAsia = '$_base/eastasia.png';
+
+  /// The Central Asia Cup's: placeholder art, the Asian cup in lapis blue.
+  static const centralAsia = '$_base/centralasia.png';
+
   /// A regional cup's trophy key, by its index in [RegionalCups.all].
   static const _regionalKeys = [
     'gulfcup',
@@ -38,6 +44,8 @@ abstract final class Trophies {
     'southernafrica',
     'panarab',
     'southasia',
+    'eastasia',
+    'centralasia',
   ];
   static const _regionalAssets = [
     gulfCup,
@@ -45,6 +53,8 @@ abstract final class Trophies {
     southernAfrica,
     panArab,
     southAsia,
+    eastAsia,
+    centralAsia,
   ];
 
   /// A confederation's continental-championship trophy.

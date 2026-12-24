@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "Ser eleito selecionador do ano na gala de fim de ano.",
   "compSouthAsiaCup": "Taça do Sul da Ásia",
   "matchTinySouthAsia": "Sul Ásia",
-  "tourZoneSouthAsia": "SUL DA ÁSIA"
+  "tourZoneSouthAsia": "SUL DA ÁSIA",
+  "compEastAsiaCup": "Taça da Ásia Oriental",
+  "compCentralAsiaCup": "Taça da Ásia Central",
+  "matchTinyEastAsia": "Ásia Or.",
+  "matchTinyCentralAsia": "Ásia Cen.",
+  "tourZoneEastAsia": "ÁSIA ORIENTAL",
+  "tourZoneCentralAsia": "ÁSIA CENTRAL",
+  "newsRegionalWonTableBody": "Você venceu o torneio {cup}, terminando em primeiro na fase final à frente de {opponent}."
 }

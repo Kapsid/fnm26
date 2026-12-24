@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "Được bầu là HLV xuất sắc nhất năm tại lễ trao giải cuối năm.",
   "compSouthAsiaCup": "Cúp Nam Á",
   "matchTinySouthAsia": "Nam Á",
-  "tourZoneSouthAsia": "NAM Á"
+  "tourZoneSouthAsia": "NAM Á",
+  "compEastAsiaCup": "Cúp Đông Á",
+  "compCentralAsiaCup": "Cúp Trung Á",
+  "matchTinyEastAsia": "Đông Á",
+  "matchTinyCentralAsia": "Trung Á",
+  "tourZoneEastAsia": "ĐÔNG Á",
+  "tourZoneCentralAsia": "TRUNG Á",
+  "newsRegionalWonTableBody": "Bạn đã vô địch {cup}, đứng đầu vòng chung kết trên {opponent}."
 }

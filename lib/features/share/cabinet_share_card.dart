@@ -581,7 +581,8 @@ class _Shelf extends StatelessWidget {
     final n = trophies.length;
     // Never a third row: past eight (the regional cups made it ten) the
     // shelf takes five a row, past ten (the South Asia Cup made it
-    // thirteen) half of them a row.
+    // thirteen, the East and Central Asia Cups fifteen) half of them a row,
+    // the art smaller again at eight a row.
     final cols = n <= 4
         ? n
         : n > 10
@@ -603,10 +604,18 @@ class _Shelf extends StatelessWidget {
                     ? 112.0
                     : cols == 5
                     ? 96.0
-                    : 80.0)
+                    : cols < 8
+                    ? 80.0
+                    : 68.0)
               : (cols <= 3 ? 180.0 : 150.0))
         : (rows.length > 1
-              ? (cols == 4 ? 82.0 : (cols == 5 ? 72.0 : 58.0))
+              ? (cols == 4
+                    ? 82.0
+                    : cols == 5
+                    ? 72.0
+                    : cols < 8
+                    ? 58.0
+                    : 50.0)
               : 112.0);
     return LayoutBuilder(
       builder: (context, c) => Column(

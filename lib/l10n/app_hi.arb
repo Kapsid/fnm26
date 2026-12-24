@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "साल के अंत के समारोह में वर्ष के सर्वश्रेष्ठ कोच चुने जाएँ।",
   "compSouthAsiaCup": "दक्षिण एशिया कप",
   "matchTinySouthAsia": "द. एशिया",
-  "tourZoneSouthAsia": "दक्षिण एशिया"
+  "tourZoneSouthAsia": "दक्षिण एशिया",
+  "compEastAsiaCup": "पूर्वी एशिया कप",
+  "compCentralAsiaCup": "मध्य एशिया कप",
+  "matchTinyEastAsia": "पू. एशिया",
+  "matchTinyCentralAsia": "म. एशिया",
+  "tourZoneEastAsia": "पूर्वी एशिया",
+  "tourZoneCentralAsia": "मध्य एशिया",
+  "newsRegionalWonTableBody": "आपने {cup} जीत लिया, अंतिम दौर में {opponent} से आगे रहकर शीर्ष पर।"
 }

@@ -24297,4 +24297,27 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get tourZoneSouthAsia => 'ZUID-AZIË';
+
+  @override
+  String get compEastAsiaCup => 'Oost-Aziatische Beker';
+
+  @override
+  String get compCentralAsiaCup => 'Centraal-Aziatische Beker';
+
+  @override
+  String get matchTinyEastAsia => 'Oost-Azië';
+
+  @override
+  String get matchTinyCentralAsia => 'C.-Azië';
+
+  @override
+  String get tourZoneEastAsia => 'OOST-AZIË';
+
+  @override
+  String get tourZoneCentralAsia => 'CENTRAAL-AZIË';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return 'Je hebt het toernooi $cup gewonnen door de eindronde als eerste af te sluiten, voor $opponent.';
+  }
 }

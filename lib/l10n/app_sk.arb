@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "Získajte ocenenie tréner roka na galavečere na konci roka.",
   "compSouthAsiaCup": "Pohár južnej Ázie",
   "matchTinySouthAsia": "J. Ázia",
-  "tourZoneSouthAsia": "JUŽNÁ ÁZIA"
+  "tourZoneSouthAsia": "JUŽNÁ ÁZIA",
+  "compEastAsiaCup": "Pohár východnej Ázie",
+  "compCentralAsiaCup": "Pohár strednej Ázie",
+  "matchTinyEastAsia": "V. Ázia",
+  "matchTinyCentralAsia": "Str. Ázia",
+  "tourZoneEastAsia": "VÝCHODNÁ ÁZIA",
+  "tourZoneCentralAsia": "STREDNÁ ÁZIA",
+  "newsRegionalWonTableBody": "Vyhrali ste turnaj {cup}, finálovú skupinu ste ovládli pred tímom {opponent}."
 }

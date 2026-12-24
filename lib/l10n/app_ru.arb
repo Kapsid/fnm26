@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "Станьте тренером года на гала-вечере в конце года.",
   "compSouthAsiaCup": "Кубок Южной Азии",
   "matchTinySouthAsia": "Юж. Азия",
-  "tourZoneSouthAsia": "ЮЖНАЯ АЗИЯ"
+  "tourZoneSouthAsia": "ЮЖНАЯ АЗИЯ",
+  "compEastAsiaCup": "Кубок Восточной Азии",
+  "compCentralAsiaCup": "Кубок Центральной Азии",
+  "matchTinyEastAsia": "Вост. Азия",
+  "matchTinyCentralAsia": "Центр. Азия",
+  "tourZoneEastAsia": "ВОСТОЧНАЯ АЗИЯ",
+  "tourZoneCentralAsia": "ЦЕНТРАЛЬНАЯ АЗИЯ",
+  "newsRegionalWonTableBody": "Ты выиграл турнир ({cup}), заняв первое место в финальном раунде впереди соперника {opponent}."
 }

@@ -33,6 +33,16 @@ import 'package:fnm/domain/services/competition/round_robin.dart';
 ///   qualifying ties for the field's last places (see [RegionalCups.entrantsOf]).
 /// * `quadrennial`: played once a cycle, the December before the World
 ///   Championship, instead of twice.
+/// * `directPlaces`: with `prelims`, how many of the field go straight in
+///   (the rest of it decided by one qualifying tie a place); 0 for as many
+///   as the ties leave (see [RegionalCups.entrantsOf]).
+/// * `winnersFinal`: two groups whose winners meet in the final and whose
+///   runners-up play for third place, no semi-finals.
+/// * `biennial`: a mid-year cup played every second summer (three and one
+///   years before the World Championship) instead of three a cycle.
+///
+/// A cup of one group (`groups: 1`) is a single round-robin with no knockout
+/// at all: its table decides the medals.
 typedef RegionalCup = ({
   int index,
   String name,
@@ -45,6 +55,9 @@ typedef RegionalCup = ({
   bool midYear,
   bool prelims,
   bool quadrennial,
+  int directPlaces,
+  bool winnersFinal,
+  bool biennial,
 });
 
 /// A regional cup's round codes. Group games and first legs are ordinary
@@ -60,6 +73,7 @@ typedef RegionalRounds = ({
   String finalRound,
   String finalLeg1,
   String finalLeg2,
+  String third,
 });
 
 /// The registry and the pure rules of the regional cups.
@@ -83,6 +97,9 @@ abstract final class RegionalCups {
     midYear: false,
     prelims: false,
     quadrennial: false,
+    directPlaces: 0,
+    winnersFinal: false,
+    biennial: false,
   );
 
   /// The Southeast Asian Championship: the ten best of Southeast Asia, two
@@ -112,6 +129,9 @@ abstract final class RegionalCups {
     midYear: false,
     prelims: false,
     quadrennial: false,
+    directPlaces: 0,
+    winnersFinal: false,
+    biennial: false,
   );
 
   /// The Southern African Cup: the twelve best ranked of the fourteen
@@ -151,6 +171,9 @@ abstract final class RegionalCups {
     midYear: true,
     prelims: false,
     quadrennial: false,
+    directPlaces: 0,
+    winnersFinal: false,
+    biennial: false,
   );
 
   /// The Pan-Arab Cup (release 1.2.2): the Arab nations of Asia and Africa,
@@ -197,6 +220,9 @@ abstract final class RegionalCups {
     midYear: false,
     prelims: true,
     quadrennial: true,
+    directPlaces: 0,
+    winnersFinal: false,
+    biennial: false,
   );
 
   /// The South Asia Cup (release 1.2.3): the seven nations of South Asia
@@ -216,6 +242,65 @@ abstract final class RegionalCups {
     midYear: false,
     prelims: false,
     quadrennial: false,
+    directPlaces: 0,
+    winnersFinal: false,
+    biennial: false,
+  );
+
+  /// The East Asia Cup (release 1.2.3): the nine nations of East Asia.
+  /// Every second December at one host, which is always one of the region's
+  /// three powers (Japan, South Korea, China) in turn. The three best ranked
+  /// go straight into the final round of four; the fourth and fifth best
+  /// play one qualifying tie for the last place. The final round is a single
+  /// round-robin, its table the cup's medals: no semi-finals, no final.
+  static const RegionalCup eastAsia = (
+    index: 5,
+    name: 'East Asia Cup',
+    letter: 'E',
+    memberCodes: [
+      'JPN',
+      'KOR',
+      'CHN',
+      'PRK',
+      'HKG',
+      'TPE',
+      'MNG',
+      'MAC',
+      'GUM',
+    ],
+    fieldSize: 4,
+    hosted: true,
+    twoLegged: false,
+    groups: 1,
+    midYear: false,
+    prelims: true,
+    quadrennial: false,
+    directPlaces: 3,
+    winnersFinal: false,
+    biennial: false,
+  );
+
+  /// The Central Asia Cup (release 1.2.3): the six nations of Central Asia
+  /// (Afghanistan among them since it moved from South Asia's federation in
+  /// 2015). Every second summer (three and one years before the World
+  /// Championship, late June to early July) at one host: two groups of
+  /// three, the winners to the final and the runners-up to the third-place
+  /// match, played the same day.
+  static const RegionalCup centralAsia = (
+    index: 6,
+    name: 'Central Asia Cup',
+    letter: 'C',
+    memberCodes: ['IRN', 'UZB', 'TJK', 'KGZ', 'TKM', 'AFG'],
+    fieldSize: 6,
+    hosted: true,
+    twoLegged: false,
+    groups: 2,
+    midYear: true,
+    prelims: false,
+    quadrennial: false,
+    directPlaces: 0,
+    winnersFinal: true,
+    biennial: true,
   );
 
   static const List<RegionalCup> all = [
@@ -224,6 +309,8 @@ abstract final class RegionalCups {
     southernAfrica,
     panArab,
     southAsia,
+    eastAsia,
+    centralAsia,
   ];
 
   /// The regional cups [code] is a member of, in [all]'s order (a Gulf side
@@ -259,6 +346,9 @@ abstract final class RegionalCups {
       finalRound: '${p}FINAL',
       finalLeg1: '${p}FL1',
       finalLeg2: '${p}FL2',
+      // The third-place match of a cup whose group runners-up play for it
+      // (`winnersFinal`).
+      third: '${p}3RD',
     );
   }
 
@@ -301,7 +391,7 @@ abstract final class RegionalCups {
   static Set<String> hostedRounds(RegionalCup cup) {
     if (!cup.hosted) return const {};
     final r = roundsOf(cup);
-    return {r.group, r.qualifying, r.quarter, r.semi, r.finalRound};
+    return {r.group, r.qualifying, r.quarter, r.semi, r.finalRound, r.third};
   }
 
   /// A knockout round of any cup: its semi-finals and final, either leg.
@@ -332,6 +422,9 @@ abstract final class RegionalCups {
       // the 1.1.2 calendar, whose December cups leave that month free (the
       // older one plays the Gulf Cup in it).
       ? (cal2 ? [wcYear - 1] : const [])
+      : cup.midYear && cup.biennial
+      // Every second summer, the real cup's odd years (2023, 2025, 2027).
+      ? [wcYear - 3, wcYear - 1]
       : cup.midYear
       ? [wcYear - 3, wcYear - 2, wcYear - 1]
       : yearsOf(wcYear, cal2: cal2);
@@ -357,12 +450,13 @@ abstract final class RegionalCups {
   /// (0-1 the Gulf's, 2-3 Southeast Asia's), three for the Southern African
   /// Cup (4-6), which comes after them.
   /// The Pan-Arab Cup's single edition comes after them all (7), then the
-  /// South Asia Cup's two (8-9).
+  /// South Asia Cup's two (8-9), the East Asia Cup's (10-11) and the Central
+  /// Asia Cup's (12-13).
   static int editionOf(RegionalCup cup, int slot) =>
       (switch (cup.index) {
         < 3 => cup.index * 2,
         3 => 7,
-        _ => 8,
+        _ => 8 + (cup.index - 4) * 2,
       }) +
       slot;
 
@@ -396,10 +490,12 @@ abstract final class RegionalCups {
   /// The group stage's matchdays. Four a side in a group of four plays three
   /// matchdays; a group of five plays five (one side resting each). A
   /// mid-year cup's groups play from 24 June, clear of the June window
-  /// (never past the 12th) and the friendly day (the 14th).
+  /// (never past the 12th) and the friendly day (the 14th). A cup with
+  /// qualifying ties (four groups, or the East Asia Cup's final round of
+  /// one) starts its groups three days after them.
   static List<DateTime> groupDays(RegionalCup cup, int year) => cup.midYear
       ? [DateTime(year, 6, 24), DateTime(year, 6, 27), DateTime(year, 6, 30)]
-      : cup.groups == 4
+      : cup.groups == 4 || cup.groups == 1
       ? [DateTime(year, 12, 6), DateTime(year, 12, 9), DateTime(year, 12, 12)]
       : cup.twoLegged
       ? [
@@ -422,7 +518,26 @@ abstract final class RegionalCups {
     DateTime? fin2,
   })
   knockoutDays(RegionalCup cup, int year, {bool seeded = false}) =>
-      cup.midYear && seeded
+      // The group winners' final and the runners-up's third-place match,
+      // the same day, four days after the groups.
+      cup.midYear && cup.winnersFinal
+      ? (
+          quarter: null,
+          semi: DateTime(year, 7, 4),
+          semi2: null,
+          fin: DateTime(year, 7, 4),
+          fin2: null,
+        )
+      // A single round-robin has no knockout: its last matchday is its end.
+      : cup.groups == 1
+      ? (
+          quarter: null,
+          semi: groupDays(cup, year).last,
+          semi2: null,
+          fin: groupDays(cup, year).last,
+          fin2: null,
+        )
+      : cup.midYear && seeded
       ? (
           quarter: DateTime(year, 7, 4),
           semi: DateTime(year, 7, 8),
@@ -515,19 +630,26 @@ abstract final class RegionalCups {
   /// by the `2 * (n - fieldSize)` worst ranked of the field; the best of them
   /// meets the worst, the better ranked at home. A [host] always goes
   /// straight in, the lowest direct place dropping to the ties for it.
+  ///
+  /// A cup with `directPlaces` keeps that many places for the best ranked:
+  /// only the rest are played for (the East Asia Cup's three powers, then
+  /// one tie between the fourth and fifth best for the last place).
   static ({List<int> direct, List<(int home, int away)> ties}) entrantsOf(
     RegionalCup cup,
     Iterable<Nation> nations, {
     Map<int, int>? rankById,
     int host = 0,
   }) {
+    final open = cup.directPlaces > 0
+        ? cup.fieldSize - cup.directPlaces
+        : cup.fieldSize;
     final ranked = fieldOf(
       cup,
       nations,
       rankById: rankById,
-      size: cup.fieldSize * 2,
+      size: cup.fieldSize + open,
     );
-    final ties = (ranked.length - cup.fieldSize).clamp(0, cup.fieldSize);
+    final ties = (ranked.length - cup.fieldSize).clamp(0, open);
     final directCount = ranked.length - ties * 2;
     final direct = ranked.take(directCount).toList();
     final pool = ranked.skip(directCount).toList();
@@ -604,8 +726,22 @@ abstract final class RegionalCups {
   /// Iraq, Egypt and the Maghreb's three.
   ///
   /// Bhutan has never staged the South Asia Cup.
+  ///
+  /// The East Asia Cup's final round has only ever been staged by Japan,
+  /// South Korea and China, in turn; the region's others play their
+  /// qualifying at home but never host it.
+  ///
+  /// Afghanistan plays its home games abroad and has never staged the
+  /// Central Asia Cup.
   static const Set<String> _neverHosts = {
     'BHU',
+    'PRK',
+    'HKG',
+    'TPE',
+    'MNG',
+    'MAC',
+    'GUM',
+    'AFG',
     'YEM',
     'SYR',
     'LIB',
@@ -642,8 +778,11 @@ abstract final class RegionalCups {
       members,
     );
     // A December cup comes round every second year (the Pan-Arab Cup every
-    // fourth), a mid-year one every year.
-    final turn = cup.midYear
+    // fourth), a mid-year one every year (the Central Asia Cup every
+    // second).
+    final turn = cup.midYear && cup.biennial
+        ? year ~/ 2
+        : cup.midYear
         ? year
         : cup.quadrennial
         ? year ~/ 4
@@ -662,7 +801,9 @@ abstract final class RegionalCups {
     int host = 0,
   }) {
     final rng = SeededRng(seed ^ 0x2E61 ^ (cup.index * 0x5B));
-    if (cup.groups > 2) return _drawPots(cup, field, rng, host);
+    // Three groups or more, or one (the field in a single round-robin, the
+    // host heading it).
+    if (cup.groups != 2) return _drawPots(cup, field, rng, host);
     // The two best of the rest head a group each (the host, when it plays,
     // heads A and the best of the rest B), then each later pair of
     // neighbours is split in a drawn order, the first into the shorter
@@ -744,6 +885,15 @@ abstract final class RegionalCups {
     List<GroupStanding> a,
     List<GroupStanding> b,
   ) => [(a[0].nationId, b[1].nationId), (b[0].nationId, a[1].nationId)];
+
+  /// A `winnersFinal` cup's last day from the two group tables: the winners
+  /// in the final (A1-B1) and the runners-up in the third-place match
+  /// (A2-B2), group A's side listed first.
+  static ({(int home, int away) fin, (int home, int away) third})
+  finalOfWinners(List<GroupStanding> a, List<GroupStanding> b) => (
+    fin: (a[0].nationId, b[0].nationId),
+    third: (a[1].nationId, b[1].nationId),
+  );
 
   /// The best runner-up of three [tables] or more (points, goal difference,
   /// goals scored, then the lower id), or null while a table is short.

@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "ได้รับเลือกเป็นโค้ชแห่งปีในงานกาล่าปลายปี",
   "compSouthAsiaCup": "เซาท์เอเชียคัพ",
   "matchTinySouthAsia": "เอเชียใต้",
-  "tourZoneSouthAsia": "เอเชียใต้"
+  "tourZoneSouthAsia": "เอเชียใต้",
+  "compEastAsiaCup": "อีสต์เอเชียคัพ",
+  "compCentralAsiaCup": "เซ็นทรัลเอเชียคัพ",
+  "matchTinyEastAsia": "เอเชียตอ.",
+  "matchTinyCentralAsia": "เอเชียกลาง",
+  "tourZoneEastAsia": "เอเชียตะวันออก",
+  "tourZoneCentralAsia": "เอเชียกลาง",
+  "newsRegionalWonTableBody": "คุณคว้าแชมป์ {cup} โดยจบอันดับหนึ่งของรอบสุดท้ายเหนือ {opponent}"
 }

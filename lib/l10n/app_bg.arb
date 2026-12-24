@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "Бъди избран за треньор на годината на галата в края на годината.",
   "compSouthAsiaCup": "Купа на Южна Азия",
   "matchTinySouthAsia": "Ю. Азия",
-  "tourZoneSouthAsia": "ЮЖНА АЗИЯ"
+  "tourZoneSouthAsia": "ЮЖНА АЗИЯ",
+  "compEastAsiaCup": "Купа на Източна Азия",
+  "compCentralAsiaCup": "Купа на Централна Азия",
+  "matchTinyEastAsia": "Изт. Азия",
+  "matchTinyCentralAsia": "Ц. Азия",
+  "tourZoneEastAsia": "ИЗТОЧНА АЗИЯ",
+  "tourZoneCentralAsia": "ЦЕНТРАЛНА АЗИЯ",
+  "newsRegionalWonTableBody": "Спечелихте турнира {cup}, завършвайки първи във финалния кръг пред {opponent}."
 }

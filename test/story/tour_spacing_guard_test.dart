@@ -126,7 +126,11 @@ void main() {
       // lines, rounds and dates unchanged; who plays and the scores of the
       // World Championship move (was -675157b6012711d5 with the third
       // place alone, 70a0260e73e20b76 with the South Asia Cup alone).
-      expect(fnv(dump), '30594263e304d73');
+      // Re-pinned 2026-12-24 (1.2.3) for the East Asia Cup (December 2027
+      // and 2029 here) and the Central Asia Cup (summers 2027 and 2029): the
+      // World Championship's who plays and scores move (was
+      // 30594263e304d73; with both cups left out it still is).
+      expect(fnv(dump), '-37dae9b4bb86f34c');
     },
     timeout: const Timeout(Duration(minutes: 20)),
   );

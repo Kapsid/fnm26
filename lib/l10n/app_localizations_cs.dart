@@ -24571,4 +24571,27 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get tourZoneSouthAsia => 'JIŽNÍ ASIE';
+
+  @override
+  String get compEastAsiaCup => 'Pohár východní Asie';
+
+  @override
+  String get compCentralAsiaCup => 'Pohár střední Asie';
+
+  @override
+  String get matchTinyEastAsia => 'V. Asie';
+
+  @override
+  String get matchTinyCentralAsia => 'St. Asie';
+
+  @override
+  String get tourZoneEastAsia => 'VÝCHODNÍ ASIE';
+
+  @override
+  String get tourZoneCentralAsia => 'STŘEDNÍ ASIE';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return 'Vyhráli jste turnaj $cup, finálovou skupinu jste ovládli před týmem $opponent.';
+  }
 }

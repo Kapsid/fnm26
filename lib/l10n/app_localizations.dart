@@ -36992,6 +36992,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'SOUTH ASIA'**
   String get tourZoneSouthAsia;
+
+  /// Competition name: the regional cup of the East Asian nations, an invented name (never the real tournament's).
+  ///
+  /// In en, this message translates to:
+  /// **'East Asia Cup'**
+  String get compEastAsiaCup;
+
+  /// Competition name: the regional cup of the Central Asian nations, an invented name (never the real tournament's).
+  ///
+  /// In en, this message translates to:
+  /// **'Central Asia Cup'**
+  String get compCentralAsiaCup;
+
+  /// Very short tag for the East Asia Cup on small fixture tiles.
+  ///
+  /// In en, this message translates to:
+  /// **'E. Asia'**
+  String get matchTinyEastAsia;
+
+  /// Very short tag for the Central Asia Cup on small fixture tiles.
+  ///
+  /// In en, this message translates to:
+  /// **'C. Asia'**
+  String get matchTinyCentralAsia;
+
+  /// Tournaments screen: the zone line of the East Asia Cup's tile (the nations of East Asia).
+  ///
+  /// In en, this message translates to:
+  /// **'EAST ASIA'**
+  String get tourZoneEastAsia;
+
+  /// Tournaments screen: the zone line of the Central Asia Cup's tile (the nations of Central Asia).
+  ///
+  /// In en, this message translates to:
+  /// **'CENTRAL ASIA'**
+  String get tourZoneCentralAsia;
+
+  /// Inbox body: the manager's side won a regional cup decided by a final round-robin (no final match), finishing above the runner-up.
+  ///
+  /// In en, this message translates to:
+  /// **'You won the {cup}, finishing top of the final round ahead of {opponent}.'**
+  String newsRegionalWonTableBody(String cup, String opponent);
 }
 
 class _AppLocalizationsDelegate

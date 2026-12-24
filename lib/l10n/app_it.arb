@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "Vieni eletto commissario tecnico dell'anno al galà di fine anno.",
   "compSouthAsiaCup": "Coppa dell'Asia meridionale",
   "matchTinySouthAsia": "Asia Sud",
-  "tourZoneSouthAsia": "ASIA MERIDIONALE"
+  "tourZoneSouthAsia": "ASIA MERIDIONALE",
+  "compEastAsiaCup": "Coppa dell'Asia orientale",
+  "compCentralAsiaCup": "Coppa dell'Asia centrale",
+  "matchTinyEastAsia": "Asia Or.",
+  "matchTinyCentralAsia": "Asia Cen.",
+  "tourZoneEastAsia": "ASIA ORIENTALE",
+  "tourZoneCentralAsia": "ASIA CENTRALE",
+  "newsRegionalWonTableBody": "Hai vinto il torneo {cup} chiudendo in testa la fase finale davanti a {opponent}."
 }

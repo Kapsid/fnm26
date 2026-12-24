@@ -24635,4 +24635,27 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get tourZoneSouthAsia => 'ASIA DE SUD';
+
+  @override
+  String get compEastAsiaCup => 'Cupa Asiei de Est';
+
+  @override
+  String get compCentralAsiaCup => 'Cupa Asiei Centrale';
+
+  @override
+  String get matchTinyEastAsia => 'Asia Est';
+
+  @override
+  String get matchTinyCentralAsia => 'Asia Cen.';
+
+  @override
+  String get tourZoneEastAsia => 'ASIA DE EST';
+
+  @override
+  String get tourZoneCentralAsia => 'ASIA CENTRALĂ';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return 'Ai câștigat turneul $cup, terminând pe primul loc în turul final, înaintea echipei $opponent.';
+  }
 }

@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "Fii desemnat selecționerul anului la gala de la final de an.",
   "compSouthAsiaCup": "Cupa Asiei de Sud",
   "matchTinySouthAsia": "Asia Sud",
-  "tourZoneSouthAsia": "ASIA DE SUD"
+  "tourZoneSouthAsia": "ASIA DE SUD",
+  "compEastAsiaCup": "Cupa Asiei de Est",
+  "compCentralAsiaCup": "Cupa Asiei Centrale",
+  "matchTinyEastAsia": "Asia Est",
+  "matchTinyCentralAsia": "Asia Cen.",
+  "tourZoneEastAsia": "ASIA DE EST",
+  "tourZoneCentralAsia": "ASIA CENTRALĂ",
+  "newsRegionalWonTableBody": "Ai câștigat turneul {cup}, terminând pe primul loc în turul final, înaintea echipei {opponent}."
 }

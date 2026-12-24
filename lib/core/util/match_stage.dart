@@ -42,7 +42,8 @@ abstract final class MatchStage {
       conf ?? (ActiveWorld.current.isDefault ? null : careerConfederation);
 
   /// A regional cup's round as the stage it is: `G` group, `Q`
-  /// quarter-final, `S` semi-final, `F` final, with the leg (0 for a
+  /// quarter-final, `S` semi-final, `F` final, `T` third-place match, with
+  /// the leg (0 for a
   /// one-off), or null for any other round.
   static ({String stage, int leg})? _regional(String? round) {
     final cup = RegionalCups.ofRound(round);
@@ -58,6 +59,7 @@ abstract final class MatchStage {
       _ when round == r.finalRound => (stage: 'F', leg: 0),
       _ when round == r.finalLeg1 => (stage: 'F', leg: 1),
       _ when round == r.finalLeg2 => (stage: 'F', leg: 2),
+      _ when round == r.third => (stage: 'T', leg: 0),
       _ => null,
     };
   }
@@ -72,7 +74,9 @@ abstract final class MatchStage {
     1 => tiny ? l.matchTinySoutheastAsia : l.compSoutheastAsianChampionship,
     2 => tiny ? l.matchTinySouthernAfrica : l.compSouthernAfricanCup,
     3 => tiny ? l.matchTinyPanArab : l.compPanArabCup,
-    _ => tiny ? l.matchTinySouthAsia : l.compSouthAsiaCup,
+    4 => tiny ? l.matchTinySouthAsia : l.compSouthAsiaCup,
+    5 => tiny ? l.matchTinyEastAsia : l.compEastAsiaCup,
+    _ => tiny ? l.matchTinyCentralAsia : l.compCentralAsiaCup,
   };
 
   /// The short column heading for a knockout round in a visual bracket
@@ -83,6 +87,7 @@ abstract final class MatchStage {
   ) => switch (round) {
     _ when _regional(round) != null => switch (_regional(round)!.stage) {
       'F' => l.matchTinyFinal,
+      'T' => l.matchTinyThirdPlace,
       'Q' => l.matchTinyQuarterFinal,
       'P' => l.matchTinyPlayoff,
       _ => l.matchTinySemiFinal,
@@ -186,6 +191,7 @@ abstract final class MatchStage {
       'P' => l.resultsStageQualifier,
       'Q' => l.resultsStageQuarterFinal,
       'S' => l.resultsStageSemiFinal,
+      'T' => l.resultsStageThirdPlace,
       _ => l.resultsStageFinal,
     };
     return switch (r.leg) {
@@ -511,6 +517,7 @@ abstract final class MatchStage {
           (stage: 'S', leg: _) => l.matchTinySemiFinal,
           (stage: 'Q', leg: _) => l.matchTinyQuarterFinal,
           (stage: 'P', leg: _) => l.matchTinyPlayoff,
+          (stage: 'T', leg: _) => l.matchTinyThirdPlace,
           _ => l.matchTinyFinal,
         },
       );

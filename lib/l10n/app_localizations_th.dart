@@ -23808,4 +23808,27 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get tourZoneSouthAsia => 'เอเชียใต้';
+
+  @override
+  String get compEastAsiaCup => 'อีสต์เอเชียคัพ';
+
+  @override
+  String get compCentralAsiaCup => 'เซ็นทรัลเอเชียคัพ';
+
+  @override
+  String get matchTinyEastAsia => 'เอเชียตอ.';
+
+  @override
+  String get matchTinyCentralAsia => 'เอเชียกลาง';
+
+  @override
+  String get tourZoneEastAsia => 'เอเชียตะวันออก';
+
+  @override
+  String get tourZoneCentralAsia => 'เอเชียกลาง';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return 'คุณคว้าแชมป์ $cup โดยจบอันดับหนึ่งของรอบสุดท้ายเหนือ $opponent';
+  }
 }

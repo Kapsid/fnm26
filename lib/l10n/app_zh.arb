@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "在年终盛典上当选年度最佳主帅。",
   "compSouthAsiaCup": "南亚杯",
   "matchTinySouthAsia": "南亚",
-  "tourZoneSouthAsia": "南亚"
+  "tourZoneSouthAsia": "南亚",
+  "compEastAsiaCup": "东亚杯",
+  "compCentralAsiaCup": "中亚杯",
+  "matchTinyEastAsia": "东亚",
+  "matchTinyCentralAsia": "中亚",
+  "tourZoneEastAsia": "东亚",
+  "tourZoneCentralAsia": "中亚",
+  "newsRegionalWonTableBody": "你赢得了{cup}，在决赛阶段排名第一，力压{opponent}。"
 }

@@ -718,6 +718,8 @@ class DriftCompetitionRepository implements CompetitionRepository {
       final r = round.substring(2);
       return r == 'QF'
           ? 'Quarter-finals'
+          : r == '3RD'
+          ? 'Third-place play-off'
           : r.startsWith('SF')
           ? 'Semi-finals'
           : 'Final';

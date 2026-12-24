@@ -55,6 +55,12 @@ enum ScoreBugThemeKind {
   /// Every South Asia Cup match: saffron and a deep monsoon teal.
   southAsia,
 
+  /// Every East Asia Cup match: jade and a deep lacquer red.
+  eastAsia,
+
+  /// Every Central Asia Cup match: turquoise and a deep lapis blue.
+  centralAsia,
+
   /// Every Classic Cups match: its edition's own colours (`ClassicScene`
   /// builds one per edition); [ScoreBugTheme.all] holds the neutral one, for
   /// an edition with no scene of its own.
@@ -267,6 +273,28 @@ class ScoreBugTheme {
       accent: Color(0xFFFFC857),
       rim: Color(0xFF1F8A8A),
     ),
+    // The East Asia Cup: deep lacquer-red plates under a pale jade score
+    // block, a gold clock and a jade rim.
+    ScoreBugThemeKind.eastAsia: ScoreBugTheme(
+      kind: ScoreBugThemeKind.eastAsia,
+      plates: [Color(0xFF5C1016), Color(0xFF2A0609)],
+      score: [Color(0xFFF0FAF4), Color(0xFFA8DCC0), Color(0xFF5FAF8A)],
+      scoreText: Color(0xFF0E2A1D),
+      clockText: Color(0xFFF2C14E),
+      accent: Color(0xFFF2C14E),
+      rim: Color(0xFF3E9B74),
+    ),
+    // The Central Asia Cup: deep lapis plates under a turquoise score block,
+    // a sand-gold clock and a turquoise rim.
+    ScoreBugThemeKind.centralAsia: ScoreBugTheme(
+      kind: ScoreBugThemeKind.centralAsia,
+      plates: [Color(0xFF13285C), Color(0xFF07112B)],
+      score: [Color(0xFFEFFBFD), Color(0xFF8FD3E0), Color(0xFF3FA7BE)],
+      scoreText: Color(0xFF062029),
+      clockText: Color(0xFFE8C77A),
+      accent: Color(0xFFE8C77A),
+      rim: Color(0xFF2FA3B5),
+    ),
     // A Classic Cups edition with no scene of its own: slate plates under a
     // pale silver-blue score block.
     ScoreBugThemeKind.classicCup: ScoreBugTheme(
@@ -329,7 +357,9 @@ class ScoreBugTheme {
         1 => ScoreBugThemeKind.southeastAsia,
         2 => ScoreBugThemeKind.southernAfrica,
         3 => ScoreBugThemeKind.panArab,
-        _ => ScoreBugThemeKind.southAsia,
+        4 => ScoreBugThemeKind.southAsia,
+        5 => ScoreBugThemeKind.eastAsia,
+        _ => ScoreBugThemeKind.centralAsia,
       };
     }
     final continental = _continentalFinals.contains(round);

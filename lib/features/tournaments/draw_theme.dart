@@ -29,6 +29,12 @@ enum DrawMotif {
   /// Rows of gentle monsoon waves: the South Asia Cup.
   waves,
 
+  /// Layered mountain ridges: the East Asia Cup.
+  ridges,
+
+  /// A lattice of steppe diamonds: the Central Asia Cup.
+  lattice,
+
   /// A fine square grid: the Nations Cup and the youth draws.
   grid,
 }
@@ -64,7 +70,8 @@ class DrawTheme {
   /// A regional cup's draw ([index] into `RegionalCups.all`): the Gulf
   /// Cup's dune lines, the Southeast Asian Championship's ripples, the
   /// Southern African Cup's contours, the Pan-Arab Cup's dunes, the South
-  /// Asia Cup's waves.
+  /// Asia Cup's waves, the East Asia Cup's ridges, the Central Asia Cup's
+  /// lattice.
   factory DrawTheme.regional(
     int index, {
     required String title,
@@ -75,7 +82,9 @@ class DrawTheme {
       1 => DrawMotif.ripples,
       2 => DrawMotif.contours,
       3 => DrawMotif.dunes,
-      _ => DrawMotif.waves,
+      4 => DrawMotif.waves,
+      5 => DrawMotif.ridges,
+      _ => DrawMotif.lattice,
     },
     title: title,
     subtitle: subtitle,
@@ -181,6 +190,23 @@ class DrawMotifPainter extends CustomPainter {
             path.lineTo(x, base + sin(x / 16 + i * 0.9) * 2.5);
           }
           canvas.drawPath(path, p);
+        }
+      case DrawMotif.ridges:
+        for (var i = 0; i < 3; i++) {
+          final base = size.height * (0.5 + i * 0.18);
+          final path = Path()..moveTo(0, base);
+          for (var x = 0.0; x <= size.width; x += 6) {
+            final t = x / 40 + i * 1.7;
+            path.lineTo(x, base - (sin(t) + 0.5 * sin(t * 2.3)).abs() * 9);
+          }
+          canvas.drawPath(path, p);
+        }
+      case DrawMotif.lattice:
+        const step = 18.0;
+        for (var x = -size.height; x < size.width; x += step) {
+          canvas
+            ..drawLine(Offset(x, 0), Offset(x + size.height, size.height), p)
+            ..drawLine(Offset(x + size.height, 0), Offset(x, size.height), p);
         }
       case DrawMotif.grid:
         for (var x = 0.0; x < size.width; x += 12) {

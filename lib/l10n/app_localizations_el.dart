@@ -24313,4 +24313,27 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get tourZoneSouthAsia => 'ΝΟΤΙΑ ΑΣΙΑ';
+
+  @override
+  String get compEastAsiaCup => 'Κύπελλο Ανατολικής Ασίας';
+
+  @override
+  String get compCentralAsiaCup => 'Κύπελλο Κεντρικής Ασίας';
+
+  @override
+  String get matchTinyEastAsia => 'Α. Ασία';
+
+  @override
+  String get matchTinyCentralAsia => 'Κ. Ασία';
+
+  @override
+  String get tourZoneEastAsia => 'ΑΝΑΤΟΛΙΚΗ ΑΣΙΑ';
+
+  @override
+  String get tourZoneCentralAsia => 'ΚΕΝΤΡΙΚΗ ΑΣΙΑ';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return 'Κατέκτησες τη διοργάνωση $cup, τερματίζοντας πρώτος στην τελική φάση μπροστά από $opponent.';
+  }
 }

@@ -902,14 +902,14 @@ ObjectiveOutcome _regionalOutcome({
             ? 6
             : honour.thirdId == nationId || honour.thirdId2 == nationId
             ? 5
-            : reached({r.quarter})
+            : reached({r.quarter, r.third})
             ? 4
             : 2)
       : reached({r.finalRound, r.finalLeg1, r.finalLeg2})
       ? 6
       : reached({r.semi, r.semiLeg1, r.semiLeg2})
       ? 5
-      : reached({r.quarter})
+      : reached({r.quarter, r.third})
       ? 4
       : mine.any((f) => f.hasResult)
       ? 2

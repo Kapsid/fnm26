@@ -977,8 +977,8 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
     );
   }
 
-  // 2a·6. A regional cup's opening ceremony (the Pan-Arab Cup's, the South
-  //       Asia Cup's): the same trophy and ring of flags, once per
+  // 2a·6. A regional cup's opening ceremony (the Pan-Arab Cup's, the South,
+  //       East and Central Asia Cups'): the same trophy and ring of flags, once per
   //       edition, the day its groups are drawn, before their first
   //       matchday. For a manager of one of its member nations, in the
   //       field or not; nobody else's (a Costa Rica manager has no stake in
@@ -1840,6 +1840,8 @@ Future<String> continentalEditionCupLabel(
 const List<RegionalCup> kickoffRegionalCups = [
   RegionalCups.panArab,
   RegionalCups.southAsia,
+  RegionalCups.eastAsia,
+  RegionalCups.centralAsia,
 ];
 
 /// The regional cup edition ([kickoffRegionalCups]) of [career]'s cycle whose

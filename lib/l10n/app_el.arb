@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "Αναδείξου προπονητής της χρονιάς στο γκαλά στο τέλος της χρονιάς.",
   "compSouthAsiaCup": "Κύπελλο Νότιας Ασίας",
   "matchTinySouthAsia": "Ν. Ασία",
-  "tourZoneSouthAsia": "ΝΟΤΙΑ ΑΣΙΑ"
+  "tourZoneSouthAsia": "ΝΟΤΙΑ ΑΣΙΑ",
+  "compEastAsiaCup": "Κύπελλο Ανατολικής Ασίας",
+  "compCentralAsiaCup": "Κύπελλο Κεντρικής Ασίας",
+  "matchTinyEastAsia": "Α. Ασία",
+  "matchTinyCentralAsia": "Κ. Ασία",
+  "tourZoneEastAsia": "ΑΝΑΤΟΛΙΚΗ ΑΣΙΑ",
+  "tourZoneCentralAsia": "ΚΕΝΤΡΙΚΗ ΑΣΙΑ",
+  "newsRegionalWonTableBody": "Κατέκτησες τη διοργάνωση {cup}, τερματίζοντας πρώτος στην τελική φάση μπροστά από {opponent}."
 }

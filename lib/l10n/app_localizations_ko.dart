@@ -23425,4 +23425,27 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tourZoneSouthAsia => '남아시아';
+
+  @override
+  String get compEastAsiaCup => '동아시아컵';
+
+  @override
+  String get compCentralAsiaCup => '중앙아시아컵';
+
+  @override
+  String get matchTinyEastAsia => '동아시아';
+
+  @override
+  String get matchTinyCentralAsia => '중앙아시아';
+
+  @override
+  String get tourZoneEastAsia => '동아시아';
+
+  @override
+  String get tourZoneCentralAsia => '중앙아시아';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return '$cup에서 우승했습니다. 최종 라운드에서 $opponent를 제치고 1위를 차지했습니다.';
+  }
 }

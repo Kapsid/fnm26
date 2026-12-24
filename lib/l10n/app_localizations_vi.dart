@@ -24031,4 +24031,27 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get tourZoneSouthAsia => 'NAM Á';
+
+  @override
+  String get compEastAsiaCup => 'Cúp Đông Á';
+
+  @override
+  String get compCentralAsiaCup => 'Cúp Trung Á';
+
+  @override
+  String get matchTinyEastAsia => 'Đông Á';
+
+  @override
+  String get matchTinyCentralAsia => 'Trung Á';
+
+  @override
+  String get tourZoneEastAsia => 'ĐÔNG Á';
+
+  @override
+  String get tourZoneCentralAsia => 'TRUNG Á';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return 'Bạn đã vô địch $cup, đứng đầu vòng chung kết trên $opponent.';
+  }
 }

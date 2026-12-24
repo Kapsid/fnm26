@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "연말 시상식에서 올해의 감독으로 선정되기.",
   "compSouthAsiaCup": "남아시아컵",
   "matchTinySouthAsia": "남아시아",
-  "tourZoneSouthAsia": "남아시아"
+  "tourZoneSouthAsia": "남아시아",
+  "compEastAsiaCup": "동아시아컵",
+  "compCentralAsiaCup": "중앙아시아컵",
+  "matchTinyEastAsia": "동아시아",
+  "matchTinyCentralAsia": "중앙아시아",
+  "tourZoneEastAsia": "동아시아",
+  "tourZoneCentralAsia": "중앙아시아",
+  "newsRegionalWonTableBody": "{cup}에서 우승했습니다. 최종 라운드에서 {opponent}를 제치고 1위를 차지했습니다."
 }

@@ -10,7 +10,8 @@ import 'package:fnm/domain/services/competition/real_history.dart';
 /// (country-level facts only), so a regional cup has a roll of honour from
 /// the first day: every Gulf Cup from 1970, every Southeast Asian
 /// Championship from 1996, every Southern African Cup from 1997, every
-/// Pan-Arab Cup from 1963 and every South Asia Cup from 1993.
+/// Pan-Arab Cup from 1963, every South Asia Cup from 1993, every East Asia
+/// Cup from 2003 and every Central Asia Cup from 2023.
 ///
 /// As in [RealHistory], the champion leads the scoreline and an edition won
 /// on penalties is level. A two-legged final carries its aggregate. The
@@ -963,6 +964,134 @@ abstract final class RegionalHistory {
       third: null,
       finalHome: 2,
       finalAway: 1,
+    ),
+    // --- East Asia Cup (the real championship of the East Asian nations,
+    // filed from its first edition in 2003, checked against the record on
+    // 2026-12-24). Every edition's final round was a single round-robin of
+    // four, so none has a final score; Australia was invited in 2013 (fourth).
+    (
+      year: 2003,
+      competition: 'East Asia Cup',
+      hosts: ['Japan'],
+      champion: 'South Korea',
+      runnerUp: 'Japan',
+      third: 'China PR',
+      finalHome: null, // a round-robin, no final
+      finalAway: null,
+    ),
+    (
+      year: 2005,
+      competition: 'East Asia Cup',
+      hosts: ['South Korea'],
+      champion: 'China PR',
+      runnerUp: 'Japan',
+      third: 'North Korea',
+      finalHome: null, // a round-robin, no final
+      finalAway: null,
+    ),
+    (
+      year: 2008,
+      competition: 'East Asia Cup',
+      hosts: ['China PR'],
+      champion: 'South Korea',
+      runnerUp: 'Japan',
+      third: 'China PR',
+      finalHome: null, // a round-robin, no final
+      finalAway: null,
+    ),
+    (
+      year: 2010,
+      competition: 'East Asia Cup',
+      hosts: ['Japan'],
+      champion: 'China PR',
+      runnerUp: 'South Korea',
+      third: 'Japan',
+      finalHome: null, // a round-robin, no final
+      finalAway: null,
+    ),
+    (
+      year: 2013,
+      competition: 'East Asia Cup',
+      hosts: ['South Korea'],
+      champion: 'Japan',
+      runnerUp: 'China PR',
+      third: 'South Korea',
+      finalHome: null, // a round-robin, no final
+      finalAway: null,
+    ),
+    (
+      year: 2015,
+      competition: 'East Asia Cup',
+      hosts: ['China PR'],
+      champion: 'South Korea',
+      runnerUp: 'China PR',
+      third: 'North Korea',
+      finalHome: null, // a round-robin, no final
+      finalAway: null,
+    ),
+    (
+      year: 2017,
+      competition: 'East Asia Cup',
+      hosts: ['Japan'],
+      champion: 'South Korea',
+      runnerUp: 'Japan',
+      third: 'China PR',
+      finalHome: null, // a round-robin, no final
+      finalAway: null,
+    ),
+    (
+      year: 2019,
+      competition: 'East Asia Cup',
+      hosts: ['South Korea'],
+      champion: 'South Korea',
+      runnerUp: 'Japan',
+      third: 'China PR',
+      finalHome: null, // a round-robin, no final
+      finalAway: null,
+    ),
+    (
+      year: 2022,
+      competition: 'East Asia Cup',
+      hosts: ['Japan'],
+      champion: 'Japan',
+      runnerUp: 'South Korea',
+      third: 'China PR',
+      finalHome: null, // a round-robin, no final
+      finalAway: null,
+    ),
+    (
+      year: 2025,
+      competition: 'East Asia Cup',
+      hosts: ['South Korea'],
+      champion: 'Japan',
+      runnerUp: 'South Korea',
+      third: 'China PR',
+      finalHome: null, // a round-robin, no final
+      finalAway: null,
+    ),
+    // --- Central Asia Cup (the real cup of the Central Asian nations, filed
+    // from its first edition in 2023, checked against the record on
+    // 2026-12-24). Both editions were co-hosted and had invited guests (Oman
+    // in 2023, Oman and India in 2025), who took the third places.
+    (
+      year: 2023,
+      competition: 'Central Asia Cup',
+      hosts: ['Kyrgyzstan', 'Uzbekistan'],
+      champion: 'Iran',
+      runnerUp: 'Uzbekistan',
+      third: 'Oman',
+      finalHome: 1,
+      finalAway: 0,
+    ),
+    (
+      year: 2025,
+      competition: 'Central Asia Cup',
+      hosts: ['Tajikistan', 'Uzbekistan'],
+      champion: 'Uzbekistan',
+      runnerUp: 'Iran',
+      third: 'India',
+      finalHome: 1, // after extra time
+      finalAway: 0,
     ),
   ];
 

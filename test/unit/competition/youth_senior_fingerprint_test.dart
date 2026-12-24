@@ -164,8 +164,16 @@ import '../../helpers/test_database.dart';
 /// Before it, both were 105416_5c469db9af71ebc1. With the South Asia Cup
 /// (`RegionalCups.southAsia`) added in the same release the cycle plays its
 /// editions too: 105478_6d95486403d0d1f0 (third place alone) and
-/// 105788_2af29b9d610c8fb3 (South Asia Cup alone) combine to the value below.
-const String kSeniorCycleFingerprint = '105841_415d18da00826b4b';
+/// 105788_2af29b9d610c8fb3 (South Asia Cup alone) combine to
+/// 105841_415d18da00826b4b.
+///
+/// Re-pinned 2026-12-24 (1.2.3) for the East Asia Cup and the Central Asia
+/// Cup (`RegionalCups.eastAsia`, `RegionalCups.centralAsia`): the cycle plays
+/// their editions (their fixtures, goals, incidents, appearances and
+/// ratings) and the save files their twelve real editions as honours. With
+/// both cups and their history left out the cycle gives
+/// 105841_415d18da00826b4b exactly.
+const String kSeniorCycleFingerprint = '107065_7a8330bf6103c2f1';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -181,7 +189,7 @@ const String kSeniorCycleFingerprint = '105841_415d18da00826b4b';
 /// man and below, who start no senior match and sit on no senior bench
 /// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '105841_415d18da00826b4b';
+    '107065_7a8330bf6103c2f1';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each

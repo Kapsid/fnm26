@@ -62,9 +62,10 @@ void main() {
       }
       expect(RegionalCups.byName('South Asia Cup'), cup);
       expect(RegionalCups.ofLetter(cup.letter), cup);
-      expect(RegionalCups.all.last, cup);
-      expect(RegionalCups.all.map((c) => c.letter).toSet(), hasLength(5));
-      expect(RegionalCups.all.map((c) => c.index), [0, 1, 2, 3, 4]);
+      expect(RegionalCups.all[cup.index], cup);
+      // The East and Central Asia Cups (1.2.3) come after it.
+      expect(RegionalCups.all.map((c) => c.letter).toSet(), hasLength(7));
+      expect(RegionalCups.all.map((c) => c.index), [0, 1, 2, 3, 4, 5, 6]);
       expect(Trophies.forCompetitionName(cup.name), Trophies.southAsia);
       expect(Trophies.keyForCompetitionName(cup.name), 'southasia');
       expect(File(Trophies.southAsia).existsSync(), isTrue);

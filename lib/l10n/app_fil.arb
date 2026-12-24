@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "Mapangalanang Coach ng Taon sa gala sa pagtatapos ng taon.",
   "compSouthAsiaCup": "Kopa ng Timog Asya",
   "matchTinySouthAsia": "T. Asya",
-  "tourZoneSouthAsia": "TIMOG ASYA"
+  "tourZoneSouthAsia": "TIMOG ASYA",
+  "compEastAsiaCup": "Kopa ng Silangang Asya",
+  "compCentralAsiaCup": "Kopa ng Gitnang Asya",
+  "matchTinyEastAsia": "S. Asya",
+  "matchTinyCentralAsia": "G. Asya",
+  "tourZoneEastAsia": "SILANGANG ASYA",
+  "tourZoneCentralAsia": "GITNANG ASYA",
+  "newsRegionalWonTableBody": "Nanalo ka sa {cup}, nangunguna sa huling yugto bago ang {opponent}."
 }

@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "Bli kåret til årets landslagstrener på gallaen ved årets slutt.",
   "compSouthAsiaCup": "Den sørasiatiske cupen",
   "matchTinySouthAsia": "Sør-Asia",
-  "tourZoneSouthAsia": "SØR-ASIA"
+  "tourZoneSouthAsia": "SØR-ASIA",
+  "compEastAsiaCup": "Den østasiatiske cupen",
+  "compCentralAsiaCup": "Den sentralasiatiske cupen",
+  "matchTinyEastAsia": "Øst-Asia",
+  "matchTinyCentralAsia": "Sentr.-As.",
+  "tourZoneEastAsia": "ØST-ASIA",
+  "tourZoneCentralAsia": "SENTRAL-ASIA",
+  "newsRegionalWonTableBody": "Dere har vunnet turneringen {cup} og endte øverst i sluttrunden foran {opponent}."
 }

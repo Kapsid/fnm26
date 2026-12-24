@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "در جشن پایان سال مربی سال شوید.",
   "compSouthAsiaCup": "جام جنوب آسیا",
   "matchTinySouthAsia": "ج.آسیا",
-  "tourZoneSouthAsia": "جنوب آسیا"
+  "tourZoneSouthAsia": "جنوب آسیا",
+  "compEastAsiaCup": "جام شرق آسیا",
+  "compCentralAsiaCup": "جام آسیای مرکزی",
+  "matchTinyEastAsia": "ش.آسیا",
+  "matchTinyCentralAsia": "آ.مرکزی",
+  "tourZoneEastAsia": "شرق آسیا",
+  "tourZoneCentralAsia": "آسیای مرکزی",
+  "newsRegionalWonTableBody": "با صدرنشینی در دور نهایی بالاتر از {opponent}، قهرمان {cup} شدید."
 }

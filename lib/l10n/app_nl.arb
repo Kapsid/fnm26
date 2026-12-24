@@ -6113,5 +6113,12 @@
   "achManagerOfYearDesc": "Word bondscoach van het jaar op het gala aan het eind van het jaar.",
   "compSouthAsiaCup": "Zuid-Aziatische Beker",
   "matchTinySouthAsia": "Zuid-Azië",
-  "tourZoneSouthAsia": "ZUID-AZIË"
+  "tourZoneSouthAsia": "ZUID-AZIË",
+  "compEastAsiaCup": "Oost-Aziatische Beker",
+  "compCentralAsiaCup": "Centraal-Aziatische Beker",
+  "matchTinyEastAsia": "Oost-Azië",
+  "matchTinyCentralAsia": "C.-Azië",
+  "tourZoneEastAsia": "OOST-AZIË",
+  "tourZoneCentralAsia": "CENTRAAL-AZIË",
+  "newsRegionalWonTableBody": "Je hebt het toernooi {cup} gewonnen door de eindronde als eerste af te sluiten, voor {opponent}."
 }

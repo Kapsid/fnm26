@@ -37468,5 +37468,41 @@
   "tourZoneSouthAsia": "SOUTH ASIA",
   "@tourZoneSouthAsia": {
     "description": "Tournaments screen: the zone line of the South Asia Cup's tile (the nations of South Asia)."
+  },
+  "compEastAsiaCup": "East Asia Cup",
+  "@compEastAsiaCup": {
+    "description": "Competition name: the regional cup of the East Asian nations, an invented name (never the real tournament's)."
+  },
+  "compCentralAsiaCup": "Central Asia Cup",
+  "@compCentralAsiaCup": {
+    "description": "Competition name: the regional cup of the Central Asian nations, an invented name (never the real tournament's)."
+  },
+  "matchTinyEastAsia": "E. Asia",
+  "@matchTinyEastAsia": {
+    "description": "Very short tag for the East Asia Cup on small fixture tiles."
+  },
+  "matchTinyCentralAsia": "C. Asia",
+  "@matchTinyCentralAsia": {
+    "description": "Very short tag for the Central Asia Cup on small fixture tiles."
+  },
+  "tourZoneEastAsia": "EAST ASIA",
+  "@tourZoneEastAsia": {
+    "description": "Tournaments screen: the zone line of the East Asia Cup's tile (the nations of East Asia)."
+  },
+  "tourZoneCentralAsia": "CENTRAL ASIA",
+  "@tourZoneCentralAsia": {
+    "description": "Tournaments screen: the zone line of the Central Asia Cup's tile (the nations of Central Asia)."
+  },
+  "newsRegionalWonTableBody": "You won the {cup}, finishing top of the final round ahead of {opponent}.",
+  "@newsRegionalWonTableBody": {
+    "description": "Inbox body: the manager's side won a regional cup decided by a final round-robin (no final match), finishing above the runner-up.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "opponent": {
+        "type": "String"
+      }
+    }
   }
 }
