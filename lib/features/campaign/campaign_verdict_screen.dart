@@ -41,7 +41,8 @@ typedef CampaignRunNumbers = ({
 /// Young Finns counts both championships' finals, continental and world (the
 /// World Championship's rounds carry no prefix). Greenland, Zanzibar and
 /// Vatican City count every competitive match, qualifying included: anything
-/// but a friendly; so do the Fallen Giant's rebuild and Antarctica XI.
+/// but a friendly; so do the Fallen Giant's rebuild, Antarctica XI, the
+/// Long Road and the Frigatebirds.
 /// Finish
 /// the Legacy counts the three titles it is after: both championships' finals
 /// and the whole Nations Cup, groups and Finals Four. Home Soil counts the
@@ -51,7 +52,8 @@ bool campaignRunCounts(CampaignGoal goal, String? round) {
       goal == CampaignGoal.qualifyBothThenWorldTitle ||
       goal == CampaignGoal.qualifyWorldThenSemiThenTitle ||
       goal == CampaignGoal.pointThenWinThenFinalRound ||
-      goal == CampaignGoal.outOfGroupThenWorldThenKnockout) {
+      goal == CampaignGoal.outOfGroupThenWorldThenKnockout ||
+      goal == CampaignGoal.firstWinThenContinentalThenKnockout) {
     return round != 'FRIENDLY';
   }
   if (round == null) return false;

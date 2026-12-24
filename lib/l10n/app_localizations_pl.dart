@@ -24168,6 +24168,38 @@ class AppLocalizationsPl extends AppLocalizations {
       'Tym razem wygrały odległości. Droga czeka na tych, którzy przyjdą po tobie.';
 
   @override
+  String get campaignKiribatiTitle => 'Fregaty';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, nigdy nieprzyjęte przez światową federację, dołącza do Oceanii z kadrą amatorów z atoli, na dwadzieścia pięć cykli';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Trzydzieści trzy atole rozsiane wzdłuż równika, ledwie 800 kilometrów kwadratowych lądu i dookoła cały ocean. Kiribati gra w piłkę od dziesięcioleci, ale tylko na igrzyskach wysp Pacyfiku: światowa federacja nigdy go nie przyjęła. Teraz Oceania otwiera mu drzwi. W kadrze są rybacy, nauczyciele i marynarze na przepustce, a mecze u siebie rozgrywa się w Bairiki, rzut kamieniem od laguny. Dwadzieścia pięć cykli, by wygrać pierwszy oficjalny mecz, awansować do Pucharu Oceanii i kiedyś wyjść tam z grupy.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Wywalczyć dla Kiribati pierwsze oficjalne zwycięstwo';
+
+  @override
+  String get campaignStars1Kiribati => 'Wygrać pierwszy mecz o stawkę';
+
+  @override
+  String get campaignStars2Kiribati => 'Awansować do Pucharu Oceanii';
+
+  @override
+  String get campaignStars3Kiribati => 'Wyjść z grupy w Pucharze Oceanii';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Na każdym atolu, od Tarawy po Kiritimati, podkręcono radia na cały regulator. Fregaty wzbiły się w powietrze.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Ocean jest szeroki, a droga była długa. Następne pokolenie wypłynie stamtąd, gdzie skończyłeś.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours godzin w powietrzu przed meczem';
   }

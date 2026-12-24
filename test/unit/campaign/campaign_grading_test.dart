@@ -136,6 +136,7 @@ void main() {
         'vatican',
         'antarctica',
         'siberia',
+        'kiribati',
       ],
     );
   });
@@ -293,7 +294,7 @@ void main() {
     expect(def.goal, CampaignGoal.pointThenWinThenFinalRound);
     expect(def.difficulty, CampaignDifficulty.hard);
     expect(def.rngSeed, 218);
-    expect(Campaigns.all[Campaigns.all.length - 2], def);
+    expect(Campaigns.all[Campaigns.all.length - 3], def);
     expect(Campaigns.byId('antarctica'), def);
   });
 

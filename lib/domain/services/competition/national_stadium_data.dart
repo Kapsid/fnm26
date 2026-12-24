@@ -1426,4 +1426,7 @@ const Map<int, List<(String, int)>> nationalStadiumData = {
     ('Omsk', 15000),
     ('Yakutsk', 10000),
   ],
+  // Kiribati (dormant): the national stadium at Bairiki on South Tarawa,
+  // the islands' one ground with a stand, and the pitch at Bikenibeu.
+  226: [('Bairiki', 2500), ('Bikenibeu', 1000)],
 };

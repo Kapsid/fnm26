@@ -63,10 +63,11 @@ void main() {
     expect(find.text('4 cycles'), findsOneWidget);
     expect(find.text('5 cycles'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('The Three Legs'), 200);
-    expect(find.text('THE LONG HAUL · 6'), findsOneWidget);
+    expect(find.text('THE LONG HAUL · 7'), findsOneWidget);
     expect(find.text('A Greenland Century'), findsOneWidget);
     expect(find.text('Zanzibar Rising'), findsOneWidget);
-    expect(find.text('25 cycles'), findsNWidgets(3));
+    // Greenland, Zanzibar, the Isle of Man and the Frigatebirds.
+    expect(find.text('25 cycles'), findsNWidgets(4));
     // Fifty cycles, the longest run.
     // Fifty cycles, the longest runs (Hail Mary, Antarctica XI).
     expect(find.text('50 cycles'), findsWidgets);
@@ -75,6 +76,12 @@ void main() {
     // The Long Road (Siberia), thirty cycles, after it.
     await tester.scrollUntilVisible(find.text('The Long Road'), 200);
     expect(find.text('30 cycles'), findsOneWidget);
+    // The Frigatebirds (Kiribati), twenty-five cycles, last.
+    await tester.scrollUntilVisible(find.text('The Frigatebirds'), 200);
+    expect(
+      tester.getTopLeft(tile('kiribati')).dy,
+      greaterThan(tester.getTopLeft(tile('siberia')).dy),
+    );
     expect(find.text('No end'), findsNothing);
     expect(find.byKey(CampaignTile.starsKey), findsNothing);
     expect(find.byKey(CampaignTile.inProgressKey), findsNothing);
@@ -216,6 +223,20 @@ void main() {
     expect(find.text('The Long Road'), findsWidgets);
     expect(
       find.textContaining('eleven hours in the air', findRichText: true),
+      findsOneWidget,
+    );
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
+  });
+
+  testWidgets('The Frigatebirds: its tile opens its brief, the story of the '
+      'atolls', (tester) async {
+    final save = await seedSave(tester, overrides: free);
+    await pumpRoute(tester, save, Routes.campaigns);
+    await openBrief(tester, 'kiribati');
+    expect(find.text('The Frigatebirds'), findsWidgets);
+    expect(
+      find.textContaining('Thirty-three atolls', findRichText: true),
       findsOneWidget,
     );
     await tester.pumpWidget(const SizedBox());

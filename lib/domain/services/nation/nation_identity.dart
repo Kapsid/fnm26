@@ -475,6 +475,13 @@ abstract final class NationIdentity {
       style: NationStyle.defensive,
       pedigree: 4,
     ),
+    // Kiribati, a dormant nation: the atolls' amateurs, who sit deep and
+    // run the ball out on the break like a canoe on the swell.
+    'KIR': (
+      nickname: 'The Frigatebirds',
+      style: NationStyle.defensive,
+      pedigree: 5,
+    ),
     'PNG': (nickname: 'Kapuls', style: NationStyle.balanced, pedigree: 3),
     'SOL': (nickname: 'Bonitos', style: NationStyle.balanced, pedigree: 3),
     'TAH': (nickname: 'Toa Aito', style: NationStyle.balanced, pedigree: 3),

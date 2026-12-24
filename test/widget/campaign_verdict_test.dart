@@ -300,6 +300,7 @@ void main() {
           goal == CampaignGoal.qualifyWorldThenSemiThenTitle ||
           goal == CampaignGoal.pointThenWinThenFinalRound ||
           goal == CampaignGoal.outOfGroupThenWorldThenKnockout ||
+          goal == CampaignGoal.firstWinThenContinentalThenKnockout ||
           goal == CampaignGoal.titleTreble) {
         continue;
       }
@@ -361,10 +362,12 @@ void main() {
       campaignRunCounts(CampaignGoal.qualifyBothThenTitle, 'FRIENDLY'),
       isFalse,
     );
-    // The Fallen Giant and Antarctica XI: every competitive match too.
+    // The Fallen Giant, Antarctica XI and the Frigatebirds: every
+    // competitive match too.
     for (final goal in [
       CampaignGoal.qualifyWorldThenSemiThenTitle,
       CampaignGoal.pointThenWinThenFinalRound,
+      CampaignGoal.firstWinThenContinentalThenKnockout,
     ]) {
       for (final round in [null, 'CQ', 'NGROUP', 'OFINAL', 'ICSF', 'SF']) {
         expect(campaignRunCounts(goal, round), isTrue, reason: '$goal $round');

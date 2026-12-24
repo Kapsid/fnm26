@@ -178,6 +178,17 @@ CampaignWords campaignWords(AppLocalizations l, CampaignDef def) =>
           l.campaignStars3Siberia,
         ],
       ),
+      'kiribati' => (
+        title: l.campaignKiribatiTitle,
+        twist: l.campaignKiribatiTwist,
+        intro: l.campaignKiribatiIntro,
+        goal: l.campaignKiribatiGoal,
+        stars: [
+          l.campaignStars1Kiribati,
+          l.campaignStars2Kiribati,
+          l.campaignStars3Kiribati,
+        ],
+      ),
       _ => (
         title: l.campaignTransplantTitle,
         twist: l.campaignTransplantTwist,
@@ -202,7 +213,8 @@ String? campaignRuleText(AppLocalizations l, CampaignDef def) =>
 
 /// The board's and the press's word on a settled run of [def], under its
 /// stamp: [stars] above 0 is the success line. Null for a campaign with
-/// none (every one but the Fallen Giant and Antarctica XI).
+/// none (every one but the Fallen Giant, Antarctica XI, the Long Road and
+/// the Frigatebirds).
 String? campaignVerdictLine(AppLocalizations l, CampaignDef def, int stars) =>
     switch (def.id) {
       'fallenGiant' =>
@@ -215,6 +227,10 @@ String? campaignVerdictLine(AppLocalizations l, CampaignDef def, int stars) =>
             : l.campaignVerdictAntarcticaLost,
       'siberia' =>
         stars > 0 ? l.campaignVerdictSiberiaWon : l.campaignVerdictSiberiaLost,
+      'kiribati' =>
+        stars > 0
+            ? l.campaignVerdictKiribatiWon
+            : l.campaignVerdictKiribatiLost,
       _ => null,
     };
 
