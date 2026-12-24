@@ -219,10 +219,25 @@ void main() {
       'VAT': 'italyMalta',
       'ATA': 'antarctica',
       'SIB': 'northAsia',
+      // North America's associates (see AssociateNations).
+      'GLP': 'caribbean',
+      'MTQ': 'caribbean',
+      'GUF': 'northSouthAmerica',
+      'SMN': 'caribbean',
+      'SXM': 'caribbean',
+      'BOE': 'caribbean',
     };
     // Every one a minnow but Czechoslovakia, the 1976 European champions,
     // and Texas, a tier above.
-    const pedigree = {'TCH': 2, 'TEX': 4, 'SIB': 4};
+    // The three strongest associates a tier above too.
+    const pedigree = {
+      'TCH': 2,
+      'TEX': 4,
+      'SIB': 4,
+      'GLP': 4,
+      'MTQ': 4,
+      'GUF': 4,
+    };
     for (final n in DormantNations.all) {
       expect(NationNames.csByCode[n.code], isNotNull);
       expect(NationNames.csDativeByCode[n.code], isNotNull);

@@ -280,6 +280,12 @@ abstract final class NationNames {
     'VAT': 'Vatikán',
     'ATA': 'Antarktida',
     'SIB': 'Sibiř',
+    'GLP': 'Guadeloupe',
+    'MTQ': 'Martinik',
+    'GUF': 'Francouzská Guyana',
+    'SMN': 'Saint-Martin',
+    'SXM': 'Sint Maarten',
+    'BOE': 'Bonaire',
     'ZIM': 'Zimbabwe',
   };
 
@@ -521,6 +527,12 @@ abstract final class NationNames {
     'VAT': 'Vatikánu',
     'ATA': 'Antarktidě',
     'SIB': 'Sibiři',
+    'GLP': 'Guadeloupe',
+    'MTQ': 'Martiniku',
+    'GUF': 'Francouzské Guyaně',
+    'SMN': 'Saint-Martinu',
+    'SXM': 'Sint Maartenu',
+    'BOE': 'Bonairu',
     'ZIM': 'Zimbabwe',
   };
 
@@ -534,6 +546,7 @@ abstract final class NationNames {
   static const csIndeclinable = <String>{
     'BDI',
     'BLZ',
+    'GLP',
     'CHI',
     'CIV',
     'FIJ',

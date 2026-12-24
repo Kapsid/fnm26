@@ -56,6 +56,8 @@ abstract final class NationLatitudes {
     'PAN': 9.0, 'PUR': 18.5, 'SKN': 17.3, 'LCA': 14.0, 'VIN': 13.2,
     'SUR': 5.9, 'TRI': 10.7, 'TCA': 21.5, 'USA': 38.9, 'VIR': 18.3,
     'TEX': 30.3,
+    'GLP': 16.2, 'MTQ': 14.6, 'GUF': 4.9, 'SMN': 18.1, 'SXM': 18.0,
+    'BOE': 12.2,
     // Africa
     'ALG': 36.8, 'ANG': -8.8, 'BEN': 6.4, 'BOT': -24.7, 'BFA': 12.4,
     'BDI': -3.4, 'CMR': 3.9, 'CPV': 14.9, 'CTA': 4.4, 'CHA': 12.1,

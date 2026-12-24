@@ -863,6 +863,82 @@ const Set<String> realSiberiaNames = {
   'Yegor Sobolev',
 };
 
+/// Real internationals of Guadeloupe the associate's pools could spell:
+/// the namer steps over them.
+const Set<String> realGuadeloupeNames = {
+  'Brice Jovial',
+  'Dimitri Ramothe',
+  'Jordan Tell',
+  'Kévin Monlouis',
+  'Loïc Baal',
+  'Ludovic Gotin',
+  'Matthias Phaeton',
+  'Mickaël Alphonse',
+  'Raphaël Mirval',
+  'Steeve Gustan',
+  'Stéphane Auvray',
+  'Thomas Gamiette',
+};
+
+/// Real internationals of Martinique the associate's pools could spell:
+/// the namer steps over them.
+const Set<String> realMartiniqueNames = {
+  'Brighton Labeau',
+  'Daniel Hérelle',
+  'Enrick Reuperné',
+  'Grégory Pastel',
+  'Johan Audel',
+  'Jordy Delem',
+  'Karl Vitulin',
+  'Kévin Fortuné',
+  'Kévin Parsemain',
+  'Mathias Coureur',
+  'Patrick Burner',
+  'Steeve Elana',
+  'Stéphane Abaul',
+  'Sébastien Crétinoir',
+  'Wesley Jobello',
+  'Yordan Thimon',
+};
+
+/// Real internationals of French Guiana the associate's pools could spell:
+/// the namer steps over them.
+const Set<String> realFrenchGuianaNames = {
+  'Arnold Abelinti',
+  'Florent Malouda',
+  'Grégory Lescot',
+  'Jean-David Beauguel',
+  'Joël Sami',
+  'Kévin Doudou',
+  'Kévin Rimane',
+  'Loïc Baal',
+  'Ludovic Baal',
+  'Mickaël Néron',
+  'Rhudy Evens',
+  'Thierry Doudou',
+};
+
+/// Real internationals of Saint-Martin the associate's pools could spell:
+/// the namer steps over them.
+const Set<String> realSaintMartinNames = {
+  'Jamal Gumbs',
+  'Kevin Lewis',
+};
+
+/// Real internationals of Sint Maarten the associate's pools could spell:
+/// the namer steps over them.
+const Set<String> realSintMaartenNames = {
+  'Dwayne Richardson',
+  'Kevin Peterson',
+};
+
+/// Real internationals of Bonaire the associate's pools could spell:
+/// the namer steps over them.
+const Set<String> realBonaireNames = {
+  'Rilove Janga',
+  'Ruchendly Domacassé',
+};
+
 /// The real-name guard per nation, applied by the namer only to dormant
 /// nations (see `DormantNations`): widening it to an ordinary nation would
 /// rename players in that nation's existing saves.
@@ -876,6 +952,12 @@ const Map<int, Set<String>> guardedNamesByNation = {
   217: realVaticanNames,
   218: realAntarcticaNames,
   219: realSiberiaNames,
+  220: realGuadeloupeNames,
+  221: realMartiniqueNames,
+  222: realFrenchGuianaNames,
+  223: realSaintMartinNames,
+  224: realSintMaartenNames,
+  225: realBonaireNames,
 };
 
 /// The extra real-name guard per nation for careers on the full pools (see

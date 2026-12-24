@@ -71,6 +71,13 @@ const Map<int, int> nationalStadiumCapacity = {
   218: 1200,
   // Siberia (dormant): its national ground in Irkutsk, about 44,000.
   219: 44000,
+  // North America's associates: each side's national ground.
+  220: 7500,
+  221: 16300,
+  222: 7000,
+  223: 3000,
+  224: 3000,
+  225: 3000,
   // Belarus (dormant, in new careers from 1.0.9): the Dinamo Stadium in
   // Minsk, rebuilt in 2018 for about 22,000.
   6: 22000,

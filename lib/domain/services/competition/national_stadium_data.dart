@@ -1426,4 +1426,10 @@ const Map<int, List<(String, int)>> nationalStadiumData = {
     ('Omsk', 15000),
     ('Yakutsk', 10000),
   ],
+  220: [('Les Abymes', 7500), ('Baie-Mahault', 4000), ('Le Moule', 3000)],
+  221: [('Fort-de-France', 16300), ('Le Lamentin', 5000), ('Le Robert', 3000)],
+  222: [('Cayenne', 7000), ('Kourou', 3000), ('Saint-Laurent-du-Maroni', 2500)],
+  223: [('Marigot', 3000), ('Grand-Case', 1000)],
+  224: [('Philipsburg', 3000), ('Simpson Bay', 1000)],
+  225: [('Kralendijk', 3000), ('Rincon', 1500)],
 };

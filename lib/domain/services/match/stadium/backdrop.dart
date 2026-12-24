@@ -209,6 +209,8 @@ abstract final class NationBackdrops {
     'BER': (_st, _sea), 'VGB': (_st, _sea), 'CAN': (_gt, _plains),
     'CAY': (_st, _sea), 'CRC': (_la, _volc), 'CUB': (_la, _sea),
     'CUW': (_st, _sea), 'DMA': (_st, _volc), 'DOM': (_la, _sea),
+    'GLP': (_st, _volc), 'MTQ': (_st, _volc), 'GUF': (_la, _sea),
+    'SMN': (_st, _sea), 'SXM': (_st, _sea), 'BOE': (_st, _sea),
     'SLV': (_la, _volc), 'GRN': (_st, _sea), 'GUA': (_la, _volc),
     'GUY': (_la, _hills), 'HAI': (_la, _hills), 'HON': (_la, _hills),
     'JAM': (_la, _hills), 'MEX': (_la, _volc), 'MSR': (_st, _volc),

@@ -231,6 +231,21 @@ abstract final class NationIdentity {
       pedigree: 3,
     ),
     'CUW': (nickname: 'Blue Stars', style: NationStyle.balanced, pedigree: 3),
+    // North America's associates (see DormantNations.guadeloupeId).
+    'GLP': (nickname: 'Gwada Boys', style: NationStyle.balanced, pedigree: 4),
+    'MTQ': (nickname: 'Matinino', style: NationStyle.balanced, pedigree: 4),
+    'GUF': (nickname: 'Yana Dòkò', style: NationStyle.direct, pedigree: 4),
+    'SMN': (
+      nickname: 'Friendly Islanders',
+      style: NationStyle.defensive,
+      pedigree: 5,
+    ),
+    'SXM': (
+      nickname: 'The Soualigans',
+      style: NationStyle.defensive,
+      pedigree: 5,
+    ),
+    'BOE': (nickname: 'Flamingos', style: NationStyle.defensive, pedigree: 5),
     'SLV': (nickname: 'La Selecta', style: NationStyle.balanced, pedigree: 3),
     'GRN': (nickname: 'Spice Boyz', style: NationStyle.balanced, pedigree: 3),
     'GUA': (nickname: 'Los Chapines', style: NationStyle.balanced, pedigree: 3),

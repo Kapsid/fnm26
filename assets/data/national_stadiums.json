@@ -5262,5 +5262,77 @@
    "city": "Yakutsk",
    "seats": 10000
   }
+ ],
+ "220": [
+  {
+   "city": "Les Abymes",
+   "seats": 7500
+  },
+  {
+   "city": "Baie-Mahault",
+   "seats": 4000
+  },
+  {
+   "city": "Le Moule",
+   "seats": 3000
+  }
+ ],
+ "221": [
+  {
+   "city": "Fort-de-France",
+   "seats": 16300
+  },
+  {
+   "city": "Le Lamentin",
+   "seats": 5000
+  },
+  {
+   "city": "Le Robert",
+   "seats": 3000
+  }
+ ],
+ "222": [
+  {
+   "city": "Cayenne",
+   "seats": 7000
+  },
+  {
+   "city": "Kourou",
+   "seats": 3000
+  },
+  {
+   "city": "Saint-Laurent-du-Maroni",
+   "seats": 2500
+  }
+ ],
+ "223": [
+  {
+   "city": "Marigot",
+   "seats": 3000
+  },
+  {
+   "city": "Grand-Case",
+   "seats": 1000
+  }
+ ],
+ "224": [
+  {
+   "city": "Philipsburg",
+   "seats": 3000
+  },
+  {
+   "city": "Simpson Bay",
+   "seats": 1000
+  }
+ ],
+ "225": [
+  {
+   "city": "Kralendijk",
+   "seats": 3000
+  },
+  {
+   "city": "Rincon",
+   "seats": 1500
+  }
  ]
 }

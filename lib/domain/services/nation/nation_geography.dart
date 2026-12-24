@@ -121,6 +121,13 @@ abstract final class NationGeography {
     'USA': 'northAmericaMainland',
     // Texas, a dormant nation (see DormantNations).
     'TEX': 'northAmericaMainland',
+    // North America's associates (see DormantNations.guadeloupeId).
+    'GLP': 'caribbean',
+    'MTQ': 'caribbean',
+    'GUF': 'northSouthAmerica',
+    'SMN': 'caribbean',
+    'SXM': 'caribbean',
+    'BOE': 'caribbean',
     'VIR': 'caribbean',
 
     // --- Africa ---
