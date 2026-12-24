@@ -273,6 +273,29 @@ abstract final class DormantNations {
   /// Their ids: [associateNationIds], the one set every reader shares.
   static const Set<int> associates = associateNationIds;
 
+  /// Kiribati, the tenth: a real Pacific nation of atolls strung across the
+  /// equator, an associate of the region's confederation but no member of
+  /// the world body, so no ordinary world has it. Its id is 226, not the
+  /// next free one: 220 to 225 are kept for North America's associates
+  /// (1.2.4), so the two never share an id when both are in. It joins
+  /// Oceania as an [additions] nation, as Antarctica does (the 11 become
+  /// 12; the two are never in one world), and starts at the very bottom of
+  /// the starting ranking, 210th, below Tonga's 198th: it has never been
+  /// ranked, and its side is the weakest of the Pacific islands (see
+  /// `kiribatiAttributeFactor`). Its colours are the flag's: the red sky
+  /// and the blue of the ocean.
+  static const int kiribatiId = 226;
+
+  static const Nation kiribati = Nation(
+    id: kiribatiId,
+    name: 'Kiribati',
+    code: 'KIR',
+    confederation: Confederation.oceania,
+    ranking: 210,
+    primaryColor: '#CE1126',
+    secondaryColor: '#003F87',
+  );
+
   static const List<Nation> all = [
     greenland,
     zanzibar,
@@ -284,6 +307,7 @@ abstract final class DormantNations {
     antarctica,
     siberia,
     ...associateNations,
+    kiribati,
   ];
 
   static const Set<int> ids = {
@@ -297,6 +321,7 @@ abstract final class DormantNations {
     antarcticaId,
     siberiaId,
     ...associateNationIds,
+    kiribatiId,
   };
 
   /// Dormant nations that join a world without standing in for anyone: the
@@ -304,6 +329,7 @@ abstract final class DormantNations {
   static const Set<int> additions = {
     belarusId,
     antarcticaId,
+    kiribatiId,
     ...associateNationIds,
   };
 

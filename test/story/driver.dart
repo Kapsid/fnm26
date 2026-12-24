@@ -258,6 +258,7 @@ ProviderContainer _storyContainer(
             ...antarcticaSquad,
             ...siberiaSquad,
             ...associateSquads,
+            ...kiribatiSquad,
           ],
         ),
       ),

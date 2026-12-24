@@ -227,5 +227,6 @@ const Map<String, String> nationNamesJa = <String, String>{
   'SMN': 'サン・マルタン',
   'SXM': 'シント・マールテン',
   'BOE': 'ボネール',
+  'KIR': 'キリバス',
   'ZIM': 'ジンバブエ',
 };

@@ -92,6 +92,7 @@ class ShoreLook {
     'CPV', 'STP',
     // The Pacific.
     'FIJ', 'SAM', 'TGA', 'VAN', 'SOL', 'PNG', 'TAH', 'NCL', 'ASA', 'COK',
+    'KIR',
     // The Caribbean and its Atlantic edge.
     'JAM', 'TRI', 'BRB', 'BAH', 'CUB', 'DOM', 'HAI', 'PUR', 'ATG', 'LCA',
     'GRN', 'VIN', 'SKN', 'DMA', 'ARU', 'CUW', 'CAY', 'BER', 'VGB', 'VIR',

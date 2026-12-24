@@ -11606,6 +11606,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get campaignVerdictContinue => 'Lanjutkan';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Terus bermain';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Kampanye pindah ke simpanan dan berlanjut sebagai karier biasa. Target kampanye tidak dihitung lagi.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Kualifikasi: $position';
   }
@@ -23856,6 +23863,37 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get campaignVerdictSiberiaLost =>
       'Kali ini jarak yang menang. Jalannya masih ada untuk siapa pun yang datang sesudahmu.';
+
+  @override
+  String get campaignKiribatiTitle => 'Si Burung Frigat';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, yang tak pernah diterima badan dunia, bergabung dengan Oseania dengan skuad amatir dari atol-atolnya, selama dua puluh lima siklus';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Tiga puluh tiga atol berjajar di sepanjang khatulistiwa, daratan yang hanya 800 kilometer persegi dan seluruh samudra di sekelilingnya. Kiribati sudah bermain sepak bola selama puluhan tahun, tetapi hanya di pesta olahraga kepulauan Pasifik: badan dunia tak pernah menerimanya. Kini Oseania membuka pintunya. Skuadnya nelayan, guru, dan pelaut yang sedang cuti, dan laga kandang dimainkan di Bairiki, sepelemparan batu dari laguna. Dua puluh lima siklus untuk memenangi laga resmi pertama, tampil di Piala Oseania, dan suatu hari lolos dari fase grupnya.';
+
+  @override
+  String get campaignKiribatiGoal => 'Raih kemenangan resmi pertama Kiribati';
+
+  @override
+  String get campaignStars1Kiribati => 'Menangi laga resmi pertama';
+
+  @override
+  String get campaignStars2Kiribati => 'Lolos ke Piala Oseania';
+
+  @override
+  String get campaignStars3Kiribati => 'Lolos dari fase grup di Piala Oseania';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Di setiap atol dari Tarawa sampai Kiritimati, radio diputar keras-keras. Si Burung Frigat telah terbang.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Samudra itu luas dan jalannya panjang. Generasi berikutnya akan berlayar dari tempat kau berhenti.';
 
   @override
   String msgSiberiaTripTitle(int hours) {

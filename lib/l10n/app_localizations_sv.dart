@@ -11688,6 +11688,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get campaignVerdictContinue => 'Fortsätt';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Spela vidare';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Kampanjen flyttas till dina sparade spel och fortsätter som en vanlig karriär. Kampanjmålen räknas inte längre.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Kval: $position';
   }
@@ -23949,6 +23956,38 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get campaignVerdictSiberiaLost =>
       'Den här gången vann avstånden. Vägen finns kvar för dem som kommer efter dig.';
+
+  @override
+  String get campaignKiribatiTitle => 'Fregattfåglarna';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, som världsförbundet aldrig har släppt in, går med i Oceanien med en trupp av amatörer från atollerna, i tjugofem cykler';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Trettiotre atoller utspridda längs ekvatorn, knappt 800 kvadratkilometer land och ett helt hav runt omkring. Kiribati har spelat fotboll i årtionden, men bara vid Stillahavsöarnas egna spel: världsförbundet har aldrig släppt in landet. Nu öppnar Oceanien dörren. Truppen består av fiskare, lärare och sjömän hemma på permission, och hemmamatcherna spelas i Bairiki, ett stenkast från lagunen. Tjugofem cykler på dig att vinna en första tävlingsmatch, nå Oceaniencupen och en dag gå vidare från gruppen där.';
+
+  @override
+  String get campaignKiribatiGoal => 'Ge Kiribati dess första officiella seger';
+
+  @override
+  String get campaignStars1Kiribati => 'Vinn en första tävlingsmatch';
+
+  @override
+  String get campaignStars2Kiribati => 'Kvalificera dig till en Oceaniencup';
+
+  @override
+  String get campaignStars3Kiribati =>
+      'Gå vidare från gruppen i en Oceaniencup';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'På varje atoll från Tarawa till Kiritimati skruvades radion upp på högsta volym. Fregattfåglarna har lyft.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Havet är stort och vägen var lång. Nästa generation sätter segel där du slutade.';
 
   @override
   String msgSiberiaTripTitle(int hours) {

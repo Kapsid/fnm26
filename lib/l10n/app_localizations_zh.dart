@@ -11332,6 +11332,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get campaignVerdictContinue => '继续';
 
   @override
+  String get campaignVerdictKeepPlaying => '继续游戏';
+
+  @override
+  String get campaignVerdictKeepPlayingNote => '此战役将移入存档，并作为普通生涯继续。战役目标不再计入。';
+
+  @override
   String campaignProgressQualifying(String position) {
     return '预选赛：$position';
   }
@@ -23116,6 +23122,35 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get campaignVerdictSiberiaLost => '这一次，距离赢了。这条路仍在，留给后来的人。';
+
+  @override
+  String get campaignKiribatiTitle => '军舰鸟';
+
+  @override
+  String get campaignKiribatiTwist =>
+      '从未被世界组织接纳的基里巴斯，以环礁业余球员组成的阵容加入大洋洲，为期二十五个周期';
+
+  @override
+  String get campaignKiribatiIntro =>
+      '三十三座环礁沿赤道散布，陆地仅800平方公里，四周是整片大洋。基里巴斯踢球已有几十年，却只能参加太平洋岛屿自己的运动会：世界组织从未接纳它。如今大洋洲为它打开了大门。球员是渔民、教师和休假回家的海员，主场比赛在紧邻潟湖的拜里基进行。二十五个周期，赢下第一场正式比赛，打进大洋洲杯，并终有一天在那里小组出线。';
+
+  @override
+  String get campaignKiribatiGoal => '为基里巴斯赢得第一场正式胜利';
+
+  @override
+  String get campaignStars1Kiribati => '赢得第一场正式比赛';
+
+  @override
+  String get campaignStars2Kiribati => '获得大洋洲杯参赛资格';
+
+  @override
+  String get campaignStars3Kiribati => '在大洋洲杯小组出线';
+
+  @override
+  String get campaignVerdictKiribatiWon => '从塔拉瓦到圣诞岛，每座环礁上的收音机都开到了最大。军舰鸟起飞了。';
+
+  @override
+  String get campaignVerdictKiribatiLost => '大洋辽阔，路途漫长。下一代人会从你停下的地方扬帆再出发。';
 
   @override
   String msgSiberiaTripTitle(int hours) {

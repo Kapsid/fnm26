@@ -11604,6 +11604,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get campaignVerdictContinue => 'Devam';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Oynamaya devam et';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Kampanya kayıtlarına taşınır ve normal bir kariyer olarak sürer. Kampanya hedefleri artık sayılmaz.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Eleme: $position';
   }
@@ -23864,6 +23871,39 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get campaignVerdictSiberiaLost =>
       'Bu sefer mesafeler kazandı. Yol, senden sonra gelecekler için hâlâ orada.';
+
+  @override
+  String get campaignKiribatiTitle => 'Firkateynler';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Dünya kuruluşunun hiç kabul etmediği Kiribati, atollerin amatörlerinden bir kadroyla Okyanusya\'ya katılıyor, yirmi beş döngü boyunca';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Ekvator boyunca dizilmiş otuz üç atol, ancak 800 kilometrekare kara ve çevresinde koca bir okyanus. Kiribati onlarca yıldır futbol oynuyor, ama yalnızca Pasifik adalarının kendi oyunlarında: dünya kuruluşu onu hiç kabul etmedi. Şimdi Okyanusya kapıyı açıyor. Kadro balıkçılardan, öğretmenlerden ve izindeki denizcilerden oluşuyor; iç saha maçları lagüne bir taş atımı mesafedeki Bairiki\'de oynanıyor. Yirmi beş döngüde ilk resmi galibiyeti al, Okyanusya Kupası\'na katıl ve bir gün orada gruptan çık.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Kiribati\'ye ilk resmi galibiyetini kazandır';
+
+  @override
+  String get campaignStars1Kiribati => 'İlk resmi maçı kazan';
+
+  @override
+  String get campaignStars2Kiribati =>
+      'Bir Okyanusya Kupası\'na katılmaya hak kazan';
+
+  @override
+  String get campaignStars3Kiribati => 'Bir Okyanusya Kupası\'nda gruptan çık';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Tarawa\'dan Kiritimati\'ye her atolde radyoların sesi sonuna kadar açıldı. Firkateynler havalandı.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Okyanus geniş, yol uzundu. Yeni kuşak senin bıraktığın yerden yelken açacak.';
 
   @override
   String msgSiberiaTripTitle(int hours) {

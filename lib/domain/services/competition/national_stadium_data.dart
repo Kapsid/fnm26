@@ -1432,4 +1432,7 @@ const Map<int, List<(String, int)>> nationalStadiumData = {
   223: [('Marigot', 3000), ('Grand-Case', 1000)],
   224: [('Philipsburg', 3000), ('Simpson Bay', 1000)],
   225: [('Kralendijk', 3000), ('Rincon', 1500)],
+  // Kiribati (dormant): the national stadium at Bairiki on South Tarawa,
+  // the islands' one ground with a stand, and the pitch at Bikenibeu.
+  226: [('Bairiki', 2500), ('Bikenibeu', 1000)],
 };

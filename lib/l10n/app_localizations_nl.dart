@@ -11754,6 +11754,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get campaignVerdictContinue => 'Doorgaan';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Verder spelen';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'De run gaat naar je opgeslagen spellen en loopt door als een normale carrière. De campagnedoelen tellen niet meer.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Kwalificatie: $position';
   }
@@ -24065,6 +24072,39 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get campaignVerdictSiberiaLost =>
       'Deze keer wonnen de afstanden. De weg ligt er nog voor wie na jou komt.';
+
+  @override
+  String get campaignKiribatiTitle => 'De Fregatvogels';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, nooit toegelaten door de wereldbond, sluit zich aan bij Oceanië met een selectie van amateurs van de atollen, voor vijfentwintig cycli';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Drieëndertig atollen langs de evenaar, amper 800 vierkante kilometer land en een hele oceaan eromheen. Kiribati speelt al tientallen jaren voetbal, maar alleen op de eigen spelen van de eilanden in de Stille Oceaan: de wereldbond heeft het nooit toegelaten. Nu zet Oceanië de deur open. De selectie bestaat uit vissers, leraren en zeelieden met verlof, en de thuiswedstrijden worden gespeeld in Bairiki, op een steenworp van de lagune. Vijfentwintig cycli om een eerste officiële wedstrijd te winnen, de Oceanische Beker te halen en daar ooit door de groepsfase te komen.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Bezorg Kiribati zijn eerste officiële zege';
+
+  @override
+  String get campaignStars1Kiribati => 'Win een eerste officiële wedstrijd';
+
+  @override
+  String get campaignStars2Kiribati => 'Plaats je voor een Oceanische Beker';
+
+  @override
+  String get campaignStars3Kiribati =>
+      'Kom door de groepsfase van een Oceanische Beker';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Op elk atol, van Tarawa tot Kiritimati, ging de radio op volle sterkte. De Fregatvogels zijn uitgevlogen.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'De oceaan is wijd en de weg was lang. De volgende generatie vaart uit waar jij bent gebleven.';
 
   @override
   String msgSiberiaTripTitle(int hours) {

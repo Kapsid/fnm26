@@ -11690,6 +11690,13 @@ class AppLocalizationsFil extends AppLocalizations {
   String get campaignVerdictContinue => 'Magpatuloy';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Magpatuloy sa paglalaro';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Lilipat ang kampanya sa iyong mga save at magpapatuloy bilang karaniwang karera. Hindi na binibilang ang mga layunin ng kampanya.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Kwalipikasyon: $position';
   }
@@ -23998,6 +24005,39 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get campaignVerdictSiberiaLost =>
       'Ang layo ang nanalo ngayon. Nariyan pa rin ang daan para sa mga susunod sa iyo.';
+
+  @override
+  String get campaignKiribatiTitle => 'Ang mga Frigatebird';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Ang Kiribati, na hindi kailanman tinanggap ng pandaigdigang lupon, ay sumasali sa Oceania na may koponan ng mga amateur mula sa mga atoll, sa loob ng dalawampu\'t limang siklo';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Tatlumpu\'t tatlong atoll na nakahanay sa ekwador, halos 800 kilometro kuwadrado lang na lupa at isang buong karagatan sa paligid. Ilang dekada nang naglalaro ng football ang Kiribati, pero sa sariling palaro lang ng mga isla sa Pasipiko: hindi ito kailanman tinanggap ng pandaigdigang lupon. Ngayon, binubuksan ng Oceania ang pinto. Ang koponan ay mga mangingisda, guro at mandaragat na nakabakasyon, at ang mga laro sa home ay nilalaro sa Bairiki, ilang hakbang lang mula sa lagoon. Dalawampu\'t limang siklo para manalo sa unang opisyal na laro, makarating sa Copa ng Oceania at, balang araw, lumampas doon sa group stage.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Bigyan ang Kiribati ng una nitong opisyal na panalo';
+
+  @override
+  String get campaignStars1Kiribati => 'Manalo sa unang opisyal na laro';
+
+  @override
+  String get campaignStars2Kiribati => 'Makapasok sa isang Copa ng Oceania';
+
+  @override
+  String get campaignStars3Kiribati =>
+      'Lumampas sa group stage ng isang Copa ng Oceania';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Sa bawat atoll mula Tarawa hanggang Kiritimati, nilakasan nang todo ang mga radyo. Lumipad na ang mga Frigatebird.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Malawak ang karagatan at mahaba ang daan. Maglalayag ang susunod na henerasyon mula sa iyong pinagtapusan.';
 
   @override
   String msgSiberiaTripTitle(int hours) {

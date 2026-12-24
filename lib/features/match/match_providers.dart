@@ -806,11 +806,14 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
 
   // A finals match is played at a neutral host — only the host keeps a home
   // crowd. Qualifiers, friendlies and the Nations Cup are home-and-away.
+  // Its championship off its competition: a guest of the South America Cup
+  // listed first is not at home (see continentalConfederationOf).
   final venue = venueForFixture(
     fixture: fixture,
     nations: allNations,
     seed: career.rngSeed,
     cycle: career.cyclePointer,
+    confederation: await finalsConfederationOf(ref, fixture),
   );
 
   // A knockout tie is the occasion a big-game player rises to.

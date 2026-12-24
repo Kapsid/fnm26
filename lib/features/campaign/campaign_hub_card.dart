@@ -142,7 +142,10 @@ class _CampaignHubCardState extends ConsumerState<CampaignHubCard> {
         goal == CampaignGoal.outOfGroupThenWorldThenKnockout ||
         goal == CampaignGoal.titleTreble;
     // A goal judged across its cycles lists each cycle's championship.
-    final perCycle = titles || goal == CampaignGoal.beatRivalsThenContinental;
+    final perCycle =
+        titles ||
+        goal == CampaignGoal.beatRivalsThenContinental ||
+        goal == CampaignGoal.firstWinThenContinentalThenKnockout;
     // A host's World Championship is the whole of its goal: its one line.
     final host = goal == CampaignGoal.hostOutOfGroupThenQuarterThenSemi;
     final cups = perCycle ? _cupTexts(l, progress) : const <String>[];
@@ -160,20 +163,24 @@ class _CampaignHubCardState extends ConsumerState<CampaignHubCard> {
           )
         : null;
     // A side from nowhere's firsts, each with its tick; the summary is the
-    // next one still to come.
+    // next one still to come. The Frigatebirds' road runs on to the Oceania
+    // Cup, its lines below, not to the World Championship's final round.
+    final toCup = goal == CampaignGoal.firstWinThenContinentalThenKnockout;
     final firsts = switch (progress.milestones) {
       final m? => [
         ('goal', l.campaignFirstGoal, m.goal),
         ('point', l.campaignFirstPoint, m.point),
         ('win', l.campaignFirstWin, m.win),
-        ('finalRound', l.campaignFirstFinalRound, m.finalRound),
+        if (!toCup) ('finalRound', l.campaignFirstFinalRound, m.finalRound),
       ],
       null => const <(String, String, bool)>[],
     };
     // The championship of the moment: this cycle's continental one until it
     // is over for the nation, then its World Championship.
     final nextFirst = firsts.where((f) => !f.$3).firstOrNull;
-    final summary = firsts.isNotEmpty
+    final summary = toCup && nextFirst == null && cups.isNotEmpty
+        ? cups.last
+        : firsts.isNotEmpty
         ? (nextFirst == null
               ? firsts.last.$2
               : l.campaignFirstNext(nextFirst.$2))

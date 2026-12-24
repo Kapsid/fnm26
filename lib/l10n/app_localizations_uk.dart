@@ -11971,6 +11971,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get campaignVerdictContinue => 'Продовжити';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Грати далі';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Кампанія переходить до збережень і триває як звичайна кар\'єра. Цілі кампанії більше не враховуються.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Кваліфікація: $position';
   }
@@ -24296,6 +24303,38 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get campaignVerdictSiberiaLost =>
       'Цього разу перемогли відстані. Дорога лишається для тих, хто прийде після тебе.';
+
+  @override
+  String get campaignKiribatiTitle => 'Фрегати';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Кірибаті, яку світова федерація так і не прийняла, вступає до Океанії зі збірною з аматорів з атолів, на двадцять п’ять циклів';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Тридцять три атоли вздовж екватора, ледве 800 квадратних кілометрів суходолу і цілий океан довкола. Кірибаті грає у футбол десятиліттями, але лише на іграх тихоокеанських островів: світова федерація так її і не прийняла. Тепер Океанія відчиняє їй двері. У складі рибалки, вчителі й моряки у відпустці, а домашні матчі проходять у Баїрікі, за два кроки від лагуни. Двадцять п’ять циклів, щоб виграти перший офіційний матч, пробитися на Кубок Океанії та одного дня вийти там із групи.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Здобути для Кірибаті першу офіційну перемогу';
+
+  @override
+  String get campaignStars1Kiribati => 'Виграти перший офіційний матч';
+
+  @override
+  String get campaignStars2Kiribati => 'Пробитися на Кубок Океанії';
+
+  @override
+  String get campaignStars3Kiribati => 'Вийти з групи на Кубку Океанії';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'На кожному атолі, від Тарави до Кіритіматі, радіо викрутили на повну. Фрегати злетіли.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Океан широкий, а шлях був довгим. Наступне покоління підніме вітрила там, де зупинився ти.';
 
   @override
   String msgSiberiaTripTitle(int hours) {

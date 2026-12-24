@@ -11325,6 +11325,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get campaignVerdictContinue => '계속';
 
   @override
+  String get campaignVerdictKeepPlaying => '계속 플레이';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      '캠페인이 저장 목록으로 옮겨져 일반 커리어로 이어집니다. 캠페인 목표는 더 이상 집계되지 않습니다.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return '예선: $position';
   }
@@ -23196,6 +23203,37 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get campaignVerdictSiberiaLost =>
       '이번에는 거리가 이겼습니다. 그 길은 당신 뒤에 올 이들을 위해 남아 있습니다.';
+
+  @override
+  String get campaignKiribatiTitle => '군함조';
+
+  @override
+  String get campaignKiribatiTwist =>
+      '세계 기구가 한 번도 받아들이지 않은 키리바시가 환초의 아마추어들로 꾸린 팀으로 오세아니아에 가입, 25사이클';
+
+  @override
+  String get campaignKiribatiIntro =>
+      '적도를 따라 늘어선 서른세 개의 환초, 겨우 800제곱킬로미터의 땅과 그것을 둘러싼 대양. 키리바시는 수십 년 동안 축구를 해 왔지만 태평양 섬들의 대회에만 나갈 수 있었다. 세계 기구가 한 번도 받아들이지 않았기 때문이다. 이제 오세아니아가 문을 연다. 선수들은 어부와 교사, 휴가 중인 선원들이고, 홈 경기는 석호 바로 옆 바이리키에서 열린다. 25사이클 안에 공식 경기 첫 승을 거두고, 오세아니아컵에 나가고, 언젠가 그곳에서 조별리그를 통과하자.';
+
+  @override
+  String get campaignKiribatiGoal => '키리바시에 공식 경기 첫 승리 안기기';
+
+  @override
+  String get campaignStars1Kiribati => '공식 경기 첫 승리';
+
+  @override
+  String get campaignStars2Kiribati => '오세아니아컵 진출';
+
+  @override
+  String get campaignStars3Kiribati => '오세아니아컵 조별리그 통과';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      '타라와부터 키리티마티까지 모든 환초에서 라디오 볼륨이 최대로 올라갔다. 군함조가 날아올랐다.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      '바다는 넓고 길은 멀었다. 다음 세대가 당신이 멈춘 곳에서 다시 돛을 올릴 것이다.';
 
   @override
   String msgSiberiaTripTitle(int hours) {

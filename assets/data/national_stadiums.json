@@ -5334,5 +5334,15 @@
    "city": "Rincon",
    "seats": 1500
   }
+ ],
+ "226": [
+  {
+   "city": "Bairiki",
+   "seats": 2500
+  },
+  {
+   "city": "Bikenibeu",
+   "seats": 1000
+  }
  ]
 }

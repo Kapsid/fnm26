@@ -101,6 +101,68 @@ int _clashHost({
 bool isShowpieceRound(String? round) =>
     round != null && _showpieceRounds.contains(round);
 
+/// The confederation whose continental championship (or play-off) [fixture]
+/// belongs to: [known] when the caller read it off the fixture's
+/// competition, else worked out from the two sides.
+///
+/// It used to be the listed home side's confederation. The South America
+/// Cup invites guests from other confederations (see `SouthAmericaCup`), and
+/// a guest listed first put the match in ITS confederation's championship:
+/// at that one's host grounds (a guest from Asia played its South America
+/// Cup matches in the Asian Championship's host country), and, when the
+/// guest happened to host its own confederation's edition, at home, with
+/// its crowd and its home advantage; the cup's real host, playing it, lost
+/// its own. Read from the two sides:
+///
+/// * a South American side in it: the South America Cup (the only
+///   championship with guests, and never a South American guest);
+/// * two sides of different confederations: two guests, the same;
+/// * two of one confederation, played months away from that
+///   confederation's own championship but in the South America Cup's
+///   (two Asian or two African guests in June): the same;
+/// * else that one confederation's own.
+///
+/// The one case the sides cannot settle is two guests of a confederation
+/// whose own championship shares the cup's month (North America's in a save
+/// that plays it once a cycle, in June W-2, where its sides are never
+/// guests; twice a cycle, they may be): there the caller passes [known].
+Confederation? continentalConfederationOf({
+  required Fixture fixture,
+  required List<Nation> nations,
+  Confederation? known,
+}) {
+  if (known != null) return known;
+  Confederation? home;
+  Confederation? away;
+  for (final n in nations) {
+    if (n.id == fixture.homeNationId) home = n.confederation;
+    if (n.id == fixture.awayNationId) away = n.confederation;
+  }
+  const sa = Confederation.southAmerica;
+  if (home == sa || away == sa) return sa;
+  if (home != null && away != null && home != away) return sa;
+  final own = home ?? away;
+  if (own == null) return null;
+  if (_continentalFinalsRounds.contains(fixture.round)) {
+    final ownMonth = ContinentalCups.byConfederation[own]?.month;
+    final saMonth = ContinentalCups.byConfederation[sa]!.month;
+    final m = fixture.date.month;
+    if (ownMonth != null &&
+        _monthsApart(m, ownMonth) > 2 &&
+        _monthsApart(m, saMonth) <= 1) {
+      return sa;
+    }
+  }
+  return own;
+}
+
+/// How many months apart [a] and [b] are, round the year (December and
+/// January are one apart).
+int _monthsApart(int a, int b) {
+  final d = (a - b).abs() % 12;
+  return d > 6 ? 12 - d : d;
+}
+
 /// Decides where a fixture is played: a normal home-and-away game (the listed
 /// home side enjoys home advantage), or a neutral finals match at the host
 /// nation's grounds (nobody enjoys home advantage, unless the host is one of
@@ -109,12 +171,19 @@ bool isShowpieceRound(String? round) =>
 /// [hostsMemo], when given, keeps each tournament's host list across calls
 /// (a batch of background fixtures shares a handful of tournaments, and the
 /// host chain is walked from the first edition on every call).
+///
+/// [confederation], when given, is the confederation of the continental
+/// championship the fixture belongs to, read off its competition; without
+/// it the two sides settle it (see [continentalConfederationOf]). Only
+/// the hosts' nations are ever at home at a finals: a guest, or any side
+/// listed first, plays at the host's grounds like everyone else.
 MatchVenue venueForFixture({
   required Fixture fixture,
   required List<Nation> nations,
   required int seed,
   required int cycle,
   Map<Object, List<int>>? hostsMemo,
+  Confederation? confederation,
 }) {
   final round = fixture.round;
   const homeAndAway = (
@@ -177,14 +246,14 @@ MatchVenue venueForFixture({
         ? wcHosts()
         : hostsMemo[('wc', fixture.date.year)] ??= wcHosts();
   } else {
-    // A continental finals: both teams share the confederation.
-    Confederation? conf;
-    for (final n in nations) {
-      if (n.id == fixture.homeNationId) {
-        conf = n.confederation;
-        break;
-      }
-    }
+    // A continental finals: the championship's confederation, never simply
+    // the listed home side's (a guest of the South America Cup may be
+    // listed first; see [continentalConfederationOf]).
+    final conf = continentalConfederationOf(
+      fixture: fixture,
+      nations: nations,
+      known: confederation,
+    );
     // The edition the fixture is played in, by its year: a championship
     // played twice a cycle has hosts for each (see
     // `WorldCupHosts.hasSecondHosts`).
@@ -220,6 +289,7 @@ HostGroundPlan? groundPlanForFixture({
   required List<Nation> nations,
   required int seed,
   required int cycle,
+  Confederation? confederation,
 }) {
   final round = fixture.round;
   if (round == null) return null;
@@ -231,18 +301,19 @@ HostGroundPlan? groundPlanForFixture({
     );
   }
   if (!_continentalFinalsRounds.contains(round)) return null;
-  for (final n in nations) {
-    if (n.id == fixture.homeNationId) {
-      return WorldCupHosts.continentalGroundPlan(
-        confederation: n.confederation,
-        cycle: cycle,
-        seed: seed,
-        nations: nations,
-        year: fixture.date.year,
-      );
-    }
-  }
-  return null;
+  final conf = continentalConfederationOf(
+    fixture: fixture,
+    nations: nations,
+    known: confederation,
+  );
+  if (conf == null) return null;
+  return WorldCupHosts.continentalGroundPlan(
+    confederation: conf,
+    cycle: cycle,
+    seed: seed,
+    nations: nations,
+    year: fixture.date.year,
+  );
 }
 
 /// The finals field size of the tournament [fixture] belongs to: 48 for a
@@ -252,6 +323,7 @@ HostGroundPlan? groundPlanForFixture({
 int tournamentFieldSize({
   required Fixture fixture,
   required List<Nation> nations,
+  Confederation? confederation,
 }) {
   final round = fixture.round;
   if (round == null) return 0;
@@ -260,11 +332,12 @@ int tournamentFieldSize({
         QualificationFormat.playoffBerths;
   }
   if (_continentalFinalsRounds.contains(round)) {
-    for (final n in nations) {
-      if (n.id == fixture.homeNationId) {
-        return ContinentalCups.byConfederation[n.confederation]?.size ?? 0;
-      }
-    }
+    final conf = continentalConfederationOf(
+      fixture: fixture,
+      nations: nations,
+      known: confederation,
+    );
+    return ContinentalCups.byConfederation[conf]?.size ?? 0;
   }
   return 0;
 }

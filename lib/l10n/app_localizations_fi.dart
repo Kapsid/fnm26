@@ -11770,6 +11770,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get campaignVerdictContinue => 'Jatka';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Jatka pelaamista';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Kampanja siirtyy tallennuksiin ja jatkuu tavallisena urana. Kampanjan tavoitteet eivät enää lasketa.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Karsinta: $position';
   }
@@ -24036,6 +24043,38 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get campaignVerdictSiberiaLost =>
       'Tällä kertaa etäisyydet voittivat. Tie odottaa niitä, jotka tulevat jälkeesi.';
+
+  @override
+  String get campaignKiribatiTitle => 'Fregattilinnut';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, jota maailmanliitto ei ole koskaan hyväksynyt, liittyy Oseaniaan atollien amatööreistä kootulla joukkueella, kahdenkymmenenviiden syklin ajan';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Kolmekymmentäkolme atollia päiväntasaajan varrella, tuskin 800 neliökilometriä maata ja ympärillä koko valtameri. Kiribati on pelannut jalkapalloa vuosikymmeniä, mutta vain Tyynenmeren saarten omissa kisoissa: maailmanliitto ei ole koskaan hyväksynyt sitä. Nyt Oseania avaa oven. Joukkue koostuu kalastajista, opettajista ja lomalla olevista merimiehistä, ja kotiottelut pelataan Bairikissa, kivenheiton päässä laguunista. Kaksikymmentäviisi sykliä aikaa voittaa ensimmäinen virallinen ottelu, päästä Oseanian Cupiin ja jonain päivänä jatkoon sen lohkosta.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Hanki Kiribatille sen ensimmäinen virallinen voitto';
+
+  @override
+  String get campaignStars1Kiribati => 'Voita ensimmäinen kilpailuottelu';
+
+  @override
+  String get campaignStars2Kiribati => 'Selviydy Oseanian Cupiin';
+
+  @override
+  String get campaignStars3Kiribati => 'Jatkoon lohkosta Oseanian Cupissa';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Jokaisella atollilla Tarawalta Kiritimatille radiot käännettiin täysille. Fregattilinnut ovat lentoon lähteneet.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Valtameri on laaja ja tie oli pitkä. Seuraava sukupolvi lähtee purjehtimaan siitä, mihin sinä jäit.';
 
   @override
   String msgSiberiaTripTitle(int hours) {

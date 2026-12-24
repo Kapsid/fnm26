@@ -11302,6 +11302,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get campaignVerdictContinue => '続ける';
 
   @override
+  String get campaignVerdictKeepPlaying => 'プレーを続ける';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'キャンペーンはセーブデータに移り、通常のキャリアとして続きます。キャンペーンの目標はもう数えられません。';
+
+  @override
   String campaignProgressQualifying(String position) {
     return '予選: $position';
   }
@@ -23129,6 +23136,37 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get campaignVerdictSiberiaLost => '今回は距離が勝った。道は、あなたの後に続く者のために残っている。';
+
+  @override
+  String get campaignKiribatiTitle => 'グンカンドリ';
+
+  @override
+  String get campaignKiribatiTwist =>
+      '世界組織に一度も加盟を認められなかったキリバスが、環礁のアマチュアで構成されたチームでオセアニアに加盟、25サイクル';
+
+  @override
+  String get campaignKiribatiIntro =>
+      '赤道に沿って連なる33の環礁、陸地はわずか800平方キロメートル、周りは一面の大洋。キリバスは何十年もサッカーをしてきたが、出られたのは太平洋の島々の大会だけ。世界組織は一度も加盟を認めなかった。今、オセアニアがその扉を開く。選手は漁師、教師、休暇で帰郷した船乗りたち。ホームゲームはラグーンのすぐそば、バイリキで行われる。25サイクルで公式戦初勝利を挙げ、オセアニアカップに出場し、いつかそこでグループリーグを突破しよう。';
+
+  @override
+  String get campaignKiribatiGoal => 'キリバスに公式戦初勝利をもたらす';
+
+  @override
+  String get campaignStars1Kiribati => '公式戦で初勝利';
+
+  @override
+  String get campaignStars2Kiribati => 'オセアニアカップの出場権を獲得する';
+
+  @override
+  String get campaignStars3Kiribati => 'オセアニアカップでグループリーグを突破する';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'タラワからキリティマティまで、どの環礁でもラジオの音量が最大にされた。グンカンドリが飛び立った。';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      '海は広く、道のりは長かった。次の世代が、あなたの止まった場所から船出する。';
 
   @override
   String msgSiberiaTripTitle(int hours) {

@@ -252,6 +252,8 @@ abstract final class NationGeography {
     'ATA': 'antarctica',
     // Siberia, a dormant nation: the north of Asia.
     'SIB': 'northAsia',
+    // Kiribati, a dormant nation: the atolls of the central Pacific.
+    'KIR': 'micronesia',
   };
 
   /// The subregion for [code], falling back to [fallback] (e.g. the

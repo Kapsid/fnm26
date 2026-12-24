@@ -262,5 +262,8 @@ abstract final class NationBackdrops {
     'SAM': (_st, _sea), 'SOL': (_st, _sea), 'TAH': (_st, _volc),
     'TGA': (_st, _sea), 'VAN': (_st, _volc),
     'ATA': (_st, _sea),
+    // Kiribati (dormant): a low atoll, the lagoon on one side and the
+    // ocean on the other.
+    'KIR': (_st, _sea),
   };
 }

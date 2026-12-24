@@ -4954,4 +4954,29 @@ const Map<int, (String, List<String>, List<String>)> groundNameSeeds = {
       'Sherwin',
     ],
   ), // BOE
+  226: (
+    'oc',
+    [
+      'Teiwaki',
+      'Taoaba',
+      'Tekanene',
+      'Uriam',
+      'Tabane',
+      'Kirata',
+      'Tetoa',
+      'Mamara',
+      'Ietaake',
+      'Taburimai',
+    ],
+    [
+      'Teuea',
+      'Tekaai',
+      'Rimon',
+      'Tiaon',
+      'Kaburoro',
+      'Tebao',
+      'Tetabo',
+      'Kabuati',
+    ],
+  ), // KIR
 };
