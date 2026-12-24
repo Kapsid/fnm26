@@ -124,6 +124,7 @@ abstract final class CityGeography {
     'GRN', 'MSR', 'SKN', 'LCA', 'VIN', 'TCA', 'VIR', 'MLT', 'STP', 'SEY', //
     'COM', 'MDV', 'GUM', 'MAC', 'SGP', 'BHR', 'ASA', 'COK', 'FIJ', 'NCL', //
     'SAM', 'SOL', 'TAH', 'TGA', 'VAN', 'FRO', 'MRI', 'CPV', 'TLS',
+    'KIR',
   };
 
   static final Map<String, Map<String, String>> _index = {
@@ -1391,6 +1392,16 @@ abstract final class CityGeography {
       'Frostmere': 'm',
       'Bluefrost Base': 'c',
       'Snowpetrel Point': 'c',
+    },
+    // Kiribati (dormant): South Tarawa's villages on a strip of atoll no
+    // wider than a few hundred metres, the sea on every side.
+    'KIR': {
+      'Bairiki': 'c',
+      'Betio': 'c',
+      'Bikenibeu': 'c',
+      'Bonriki': 'c',
+      'Teaoraereke': 'c',
+      'Eita': 'c',
     },
     'NZL': {
       'Auckland': 'c',

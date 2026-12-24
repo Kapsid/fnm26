@@ -24009,6 +24009,37 @@ class AppLocalizationsEn extends AppLocalizations {
       'The distances won this time. The road is still there for whoever comes next.';
 
   @override
+  String get campaignKiribatiTitle => 'The Frigatebirds';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, never admitted by the world body, joins Oceania with a squad of atoll amateurs, for twenty-five cycles';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Thirty-three atolls strung across the equator, barely 800 square kilometres of land and a whole ocean around it. Kiribati has played football for decades, but only at the Pacific\'s own island games: the world body has never let it in. Now Oceania opens the door. The squad is fishermen, teachers and seafarers home on leave, and home games are played at Bairiki, a stone\'s throw from the lagoon. Twenty-five cycles to win a first official match, reach the Oceania Cup and, one day, get out of the group there.';
+
+  @override
+  String get campaignKiribatiGoal => 'Win Kiribati its first official match';
+
+  @override
+  String get campaignStars1Kiribati => 'Win a first competitive match';
+
+  @override
+  String get campaignStars2Kiribati => 'Qualify for an Oceania Cup';
+
+  @override
+  String get campaignStars3Kiribati => 'Get out of the group at an Oceania Cup';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'On every atoll from Tarawa to Kiritimati, the radios were turned up loud. The Frigatebirds have flown.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'The ocean is wide and the road was long. The next generation will set sail from where you left off.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours hours in the air before the match';
   }

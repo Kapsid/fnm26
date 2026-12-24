@@ -84,5 +84,6 @@ abstract final class NationLatitudes {
     'PNG': -9.4, 'SAM': -13.8, 'SOL': -9.4, 'TAH': -17.5, 'TGA': -21.1,
     'VAN': -17.7, 'ATA': -64.6,
     'SIB': 55.0,
+    'KIR': 1.3,
   };
 }

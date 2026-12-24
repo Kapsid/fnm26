@@ -24329,6 +24329,37 @@ class AppLocalizationsSr extends AppLocalizations {
       'Овај пут победиле су удаљености. Пут остаје за оне који долазе после тебе.';
 
   @override
+  String get campaignKiribatiTitle => 'Фрегате';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Кирибати, који светски савез никад није примио, улази у Океанију са тимом аматера са атола, на двадесет пет циклуса';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Тридесет три атола расута дуж екватора, једва 800 квадратних километара копна и око њих цео океан. Кирибати деценијама игра фудбал, али само на играма пацифичких острва: светски савез га никад није примио. Сада му Океанија отвара врата. У тиму су рибари, учитељи и морнари на одсуству, а домаће утакмице играју се у Баирикију, надомак лагуне. Двадесет пет циклуса да добијеш прву званичну утакмицу, стигнеш до Купа Океаније и једног дана тамо прођеш групу.';
+
+  @override
+  String get campaignKiribatiGoal => 'Освоји прву званичну победу за Кирибати';
+
+  @override
+  String get campaignStars1Kiribati => 'Добиј прву такмичарску утакмицу';
+
+  @override
+  String get campaignStars2Kiribati => 'Пласирај се на Куп Океаније';
+
+  @override
+  String get campaignStars3Kiribati => 'Прођи групу на Купу Океаније';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'На сваком атолу од Тараве до Киритиматија радио је био појачан до краја. Фрегате су полетеле.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Океан је широк, а пут је био дуг. Следећа генерација испловиће одатле где си ти стао.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours сати у ваздуху пре утакмице';
   }

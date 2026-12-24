@@ -24411,6 +24411,38 @@ class AppLocalizationsRo extends AppLocalizations {
       'De data asta au câștigat distanțele. Drumul rămâne pentru cei care vin după tine.';
 
   @override
+  String get campaignKiribatiTitle => 'Fregatele';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, niciodată primit de forul mondial, intră în Oceania cu un lot de amatori de pe atoli, pentru douăzeci și cinci de cicluri';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Treizeci și trei de atoli înșirați de-a lungul ecuatorului, abia 800 de kilometri pătrați de uscat și un ocean întreg în jur. Kiribati joacă fotbal de decenii, dar doar la jocurile insulelor din Pacific: forul mondial nu l-a primit niciodată. Acum Oceania îi deschide ușa. Lotul e format din pescari, profesori și marinari aflați în concediu, iar meciurile de acasă se joacă la Bairiki, la doi pași de lagună. Douăzeci și cinci de cicluri ca să câștigi un prim meci oficial, să ajungi la Cupa Oceaniei și, într-o zi, să treci acolo de faza grupelor.';
+
+  @override
+  String get campaignKiribatiGoal => 'Prima victorie oficială a Kiribatiului';
+
+  @override
+  String get campaignStars1Kiribati => 'O primă victorie într-un meci oficial';
+
+  @override
+  String get campaignStars2Kiribati => 'Calificare la o Cupă a Oceaniei';
+
+  @override
+  String get campaignStars3Kiribati =>
+      'Treci de faza grupelor la o Cupă a Oceaniei';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Pe fiecare atol, de la Tarawa la Kiritimati, radiourile au fost date la maximum. Fregatele și-au luat zborul.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Oceanul e larg, iar drumul a fost lung. Următoarea generație va ridica pânzele de unde ai rămas tu.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours ore în aer înaintea meciului';
   }

@@ -280,6 +280,7 @@ abstract final class NationNames {
     'VAT': 'Vatikán',
     'ATA': 'Antarktida',
     'SIB': 'Sibiř',
+    'KIR': 'Kiribati',
     'ZIM': 'Zimbabwe',
   };
 
@@ -301,7 +302,7 @@ abstract final class NationNames {
   /// Novému Zélandu; a plural-only name takes -ám or -ům, so Filipíny become
   /// Filipínám and the Kajmanské ostrovy Kajmanským ostrovům.
   ///
-  /// The sixteen names in [csIndeclinable] are deliberately IDENTICAL to
+  /// The seventeen names in [csIndeclinable] are deliberately IDENTICAL to
   /// their nominative. Anything else that matches its nominative is a hole.
   static const csDativeByCode = <String, String>{
     'AFG': 'Afghánistánu',
@@ -521,6 +522,7 @@ abstract final class NationNames {
     'VAT': 'Vatikánu',
     'ATA': 'Antarktidě',
     'SIB': 'Sibiři',
+    'KIR': 'Kiribati',
     'ZIM': 'Zimbabwe',
   };
 
@@ -529,8 +531,9 @@ abstract final class NationNames {
   ///
   /// Two kinds. Names Czech has never naturalised and leaves alone — Chile,
   /// Peru, Haiti, Fidži, Mali, Malawi, Burundi, Vanuatu, Tahiti, Eswatini,
-  /// Zimbabwe, Belize, Sierra Leone, Turks a Caicos, USA. And one whose head
-  /// noun happens to be the same in both cases: Pobřeží slonoviny.
+  /// Zimbabwe, Belize, Sierra Leone, Turks a Caicos, USA, Kiribati (a
+  /// dormant nation). And one whose head noun happens to be the same in both
+  /// cases: Pobřeží slonoviny.
   static const csIndeclinable = <String>{
     'BDI',
     'BLZ',
@@ -538,6 +541,7 @@ abstract final class NationNames {
     'CIV',
     'FIJ',
     'HAI',
+    'KIR',
     'MLI',
     'MWI',
     'PER',

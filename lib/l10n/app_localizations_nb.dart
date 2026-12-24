@@ -23952,6 +23952,38 @@ class AppLocalizationsNb extends AppLocalizations {
       'Denne gangen vant avstandene. Veien ligger der fortsatt for dem som kommer etter deg.';
 
   @override
+  String get campaignKiribatiTitle => 'Fregattfuglene';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, som verdensforbundet aldri har tatt opp, blir med i Oseania med en tropp av amatører fra atollene, i tjuefem sykluser';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Trettitre atoller spredt langs ekvator, knapt 800 kvadratkilometer land og et helt hav rundt dem. Kiribati har spilt fotball i flere tiår, men bare i Stillehavsøyenes egne leker: verdensforbundet har aldri tatt landet opp. Nå åpner Oseania døren. Troppen er fiskere, lærere og sjøfolk hjemme på perm, og hjemmekampene spilles i Bairiki, et steinkast fra lagunen. Tjuefem sykluser på å vinne en første tellende kamp, nå Oseania-cupen og en dag gå videre fra gruppen der.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Gi Kiribati landets første offisielle seier';
+
+  @override
+  String get campaignStars1Kiribati => 'Vinn en første tellende kamp';
+
+  @override
+  String get campaignStars2Kiribati => 'Kvalifiser deg til en Oseania-cup';
+
+  @override
+  String get campaignStars3Kiribati => 'Gå videre fra gruppen i en Oseania-cup';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'På hver atoll fra Tarawa til Kiritimati ble radioene skrudd helt opp. Fregattfuglene har lettet.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Havet er stort, og veien var lang. Neste generasjon setter seil der du slapp.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours timer i lufta før kampen';
   }

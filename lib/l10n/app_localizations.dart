@@ -36615,6 +36615,60 @@ abstract class AppLocalizations {
   /// **'The distances won this time. The road is still there for whoever comes next.'**
   String get campaignVerdictSiberiaLost;
 
+  /// Campaign title: Kiribati, a real Pacific nation never admitted by the world football body, joins the Oceania confederation. "Frigatebirds" is the side's nickname, after the bird on its flag. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'The Frigatebirds'**
+  String get campaignKiribatiTitle;
+
+  /// One-line twist of the Frigatebirds campaign: Kiribati, never admitted by the world body, joins Oceania with a squad of amateurs from its atolls, and the run lasts twenty-five cycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Kiribati, never admitted by the world body, joins Oceania with a squad of atoll amateurs, for twenty-five cycles'**
+  String get campaignKiribatiTwist;
+
+  /// Brief screen introduction of the Frigatebirds campaign: Kiribati's 33 atolls along the equator, barely 800 square kilometres of land; it has played only at the Pacific islands' own games because the world body never admitted it; now Oceania opens the door; a squad of fishermen, teachers and seafarers on leave; home games at Bairiki by the lagoon; twenty-five cycles to win a first official match, reach the Oceania Cup and get out of the group there.
+  ///
+  /// In en, this message translates to:
+  /// **'Thirty-three atolls strung across the equator, barely 800 square kilometres of land and a whole ocean around it. Kiribati has played football for decades, but only at the Pacific\'s own island games: the world body has never let it in. Now Oceania opens the door. The squad is fishermen, teachers and seafarers home on leave, and home games are played at Bairiki, a stone\'s throw from the lagoon. Twenty-five cycles to win a first official match, reach the Oceania Cup and, one day, get out of the group there.'**
+  String get campaignKiribatiIntro;
+
+  /// One-line goal of the Frigatebirds campaign (its first star): win Kiribati its first official (competitive) match.
+  ///
+  /// In en, this message translates to:
+  /// **'Win Kiribati its first official match'**
+  String get campaignKiribatiGoal;
+
+  /// What earns the first star in the Frigatebirds campaign: a first win in a competitive match.
+  ///
+  /// In en, this message translates to:
+  /// **'Win a first competitive match'**
+  String get campaignStars1Kiribati;
+
+  /// What earns the second star in the Frigatebirds campaign: qualify for an Oceania Cup (Oceania's continental championship).
+  ///
+  /// In en, this message translates to:
+  /// **'Qualify for an Oceania Cup'**
+  String get campaignStars2Kiribati;
+
+  /// What earns the third star in the Frigatebirds campaign: get out of the group stage at an Oceania Cup.
+  ///
+  /// In en, this message translates to:
+  /// **'Get out of the group at an Oceania Cup'**
+  String get campaignStars3Kiribati;
+
+  /// Campaign verdict, under the stamp, for a Frigatebirds run with a star: the atolls of Kiribati celebrate by the radio. One or two sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'On every atoll from Tarawa to Kiritimati, the radios were turned up loud. The Frigatebirds have flown.'**
+  String get campaignVerdictKiribatiWon;
+
+  /// Campaign verdict, under the stamp, for a Frigatebirds run with no star. One or two sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'The ocean is wide and the road was long. The next generation will set sail from where you left off.'**
+  String get campaignVerdictKiribatiLost;
+
   /// Inbox title, The Long Road campaign (Siberia): before a long trip, the hours the squad spends flying to the match.
   ///
   /// In en, this message translates to:

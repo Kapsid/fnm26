@@ -23902,6 +23902,39 @@ class AppLocalizationsHu extends AppLocalizations {
       'Ezúttal a távolságok győztek. Az út megvan még azoknak, akik utánad jönnek.';
 
   @override
+  String get campaignKiribatiTitle => 'A Fregattmadarak';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, amelyet a világszövetség sosem vett fel, csatlakozik Óceániához az atollok amatőrjeiből álló kerettel, huszonöt ciklusra';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Harminchárom atoll az Egyenlítő mentén, alig 800 négyzetkilométer szárazföld és körülötte egy egész óceán. Kiribati évtizedek óta focizik, de csak a csendes-óceáni szigetek saját játékain: a világszövetség sosem vette fel. Most Óceánia kinyitja előtte az ajtót. A keretben halászok, tanárok és szabadságon lévő tengerészek vannak, a hazai meccseket pedig Bairikiben játsszák, egy kőhajításnyira a lagúnától. Huszonöt ciklus arra, hogy megnyerd az első hivatalos meccset, kijuss az Óceániai Kupára, és egyszer ott továbbjuss a csoportból.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Megszerezni Kiribati első hivatalos győzelmét';
+
+  @override
+  String get campaignStars1Kiribati => 'Első tétmeccs megnyerése';
+
+  @override
+  String get campaignStars2Kiribati => 'Kijutás egy Óceániai Kupára';
+
+  @override
+  String get campaignStars3Kiribati =>
+      'Továbbjutás a csoportból egy Óceániai Kupán';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Tarawától Kiritimatiig minden atollon felhangosították a rádiót. A Fregattmadarak felszálltak.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Az óceán széles, az út hosszú volt. A következő nemzedék onnan fut ki, ahol te abbahagytad.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours óra a levegőben a meccs előtt';
   }

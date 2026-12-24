@@ -71,6 +71,8 @@ const Map<int, int> nationalStadiumCapacity = {
   218: 1200,
   // Siberia (dormant): its national ground in Irkutsk, about 44,000.
   219: 44000,
+  // Kiribati (dormant): the national stadium at Bairiki, about 2,500.
+  226: 2500,
   // Belarus (dormant, in new careers from 1.0.9): the Dinamo Stadium in
   // Minsk, rebuilt in 2018 for about 22,000.
   6: 22000,

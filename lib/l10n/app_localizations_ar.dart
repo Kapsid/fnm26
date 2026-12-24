@@ -24287,6 +24287,37 @@ class AppLocalizationsAr extends AppLocalizations {
       'انتصرت المسافات هذه المرة. يبقى الطريق لمن يأتي بعدك.';
 
   @override
+  String get campaignKiribatiTitle => 'طيور الفرقاطة';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'كيريباتي، التي لم تقبلها الهيئة العالمية قط، تنضم إلى أوقيانوسيا بفريق من هواة الجزر المرجانية، لخمس وعشرين دورة';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'ثلاث وثلاثون جزيرة مرجانية منثورة على امتداد خط الاستواء، وبالكاد 800 كيلومتر مربع من اليابسة ومحيط كامل من حولها. تلعب كيريباتي كرة القدم منذ عقود، لكن في دورات جزر المحيط الهادئ فقط: فالهيئة العالمية لم تقبلها قط. والآن تفتح أوقيانوسيا لها الباب. الفريق صيادون ومعلمون وبحارة في إجازة، والمباريات على أرضها تقام في بايريكي، على مرمى حجر من البحيرة. خمس وعشرون دورة لتحقيق أول فوز رسمي، وبلوغ كأس أوقيانوسيا، ويومًا ما تجاوز دور المجموعات فيها.';
+
+  @override
+  String get campaignKiribatiGoal => 'حقق لكيريباتي أول فوز رسمي';
+
+  @override
+  String get campaignStars1Kiribati => 'أول فوز في مباراة رسمية';
+
+  @override
+  String get campaignStars2Kiribati => 'التأهل إلى كأس أوقيانوسيا';
+
+  @override
+  String get campaignStars3Kiribati => 'تجاوز دور المجموعات في كأس أوقيانوسيا';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'في كل جزيرة مرجانية من تاراوا إلى كيريتيماتي، رُفع صوت المذياع إلى أقصاه. لقد حلّقت طيور الفرقاطة.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'المحيط واسع والطريق كان طويلًا. سيبحر الجيل القادم من حيث توقفت.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours ساعة في الجو قبل المباراة';
   }

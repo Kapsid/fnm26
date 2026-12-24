@@ -219,6 +219,7 @@ void main() {
       'VAT': 'italyMalta',
       'ATA': 'antarctica',
       'SIB': 'northAsia',
+      'KIR': 'micronesia',
     };
     // Every one a minnow but Czechoslovakia, the 1976 European champions,
     // and Texas, a tier above.
@@ -288,5 +289,9 @@ void main() {
     expect(NationNames.display('ATA', 'Antarctica', 'fi'), 'Etelämanner');
     expect(NationNames.display('ATA', 'Antarctica', 'ja'), '南極');
     expect(NationNames.display('ATA', 'Antarctica', 'en'), 'Antarctica');
+    expect(NationNames.display('KIR', 'Kiribati', 'cs'), 'Kiribati');
+    expect(NationNames.displayDative('KIR', 'Kiribati', 'cs'), 'Kiribati');
+    expect(NationNames.display('KIR', 'Kiribati', 'ja'), 'キリバス');
+    expect(NationNames.display('KIR', 'Kiribati', 'en'), 'Kiribati');
   });
 }

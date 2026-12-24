@@ -221,5 +221,6 @@ const Map<String, String> nationNamesVi = <String, String>{
   'VAT': 'Thành Vatican',
   'ATA': 'Châu Nam Cực',
   'SIB': 'Siberia',
+  'KIR': 'Kiribati',
   'ZIM': 'Zimbabwe',
 };

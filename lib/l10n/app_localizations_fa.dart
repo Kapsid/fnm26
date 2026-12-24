@@ -23937,6 +23937,37 @@ class AppLocalizationsFa extends AppLocalizations {
       'این بار فاصله‌ها بردند. راه برای کسانی که پس از تو می‌آیند باقی است.';
 
   @override
+  String get campaignKiribatiTitle => 'مرغان ناوی';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'کیریباتی که نهاد جهانی هرگز آن را نپذیرفت، با تیمی از آماتورهای آبسنگ‌ها به اقیانوسیه می‌پیوندد، برای بیست و پنج دوره';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'سی و سه آبسنگ مرجانی در امتداد خط استوا، به‌زحمت 800 کیلومتر مربع خشکی و یک اقیانوس کامل در اطرافش. کیریباتی ده‌ها سال است فوتبال بازی می‌کند، اما فقط در بازی‌های جزایر اقیانوس آرام: نهاد جهانی هرگز آن را نپذیرفت. حالا اقیانوسیه در را باز می‌کند. بازیکنان ماهیگیران، معلمان و دریانوردان در مرخصی‌اند و بازی‌های خانگی در بایریکی، یک قدمی تالاب، برگزار می‌شود. بیست و پنج دوره برای اولین برد رسمی، رسیدن به جام اقیانوسیه و روزی صعود از گروه در آن.';
+
+  @override
+  String get campaignKiribatiGoal => 'اولین برد رسمی را برای کیریباتی بگیرید';
+
+  @override
+  String get campaignStars1Kiribati => 'اولین برد در یک بازی رسمی';
+
+  @override
+  String get campaignStars2Kiribati => 'راهیابی به جام اقیانوسیه';
+
+  @override
+  String get campaignStars3Kiribati => 'صعود از گروه در جام اقیانوسیه';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'در هر آبسنگ از تاراوا تا کیریتیماتی، صدای رادیوها را تا آخر بلند کردند. مرغان ناوی پرواز کردند.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'اقیانوس پهناور است و راه طولانی بود. نسل بعد از همان جایی که تو ایستادی بادبان برمی‌افرازد.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours ساعت در هوا پیش از بازی';
   }

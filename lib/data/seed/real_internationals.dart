@@ -863,6 +863,13 @@ const Set<String> realSiberiaNames = {
   'Yegor Sobolev',
 };
 
+/// Real people whose names no Kiribati player may be given, in the two-name
+/// form the game prints: pairings the pools could spell that belong to a
+/// known public figure of the islands. The pools hold no former president's
+/// surname at all; the namer steps over every one for Kiribati (see
+/// [guardedNamesByNation]).
+const Set<String> realKiribatiNames = {'Taam Biribo', 'Teuea Toatu'};
+
 /// The real-name guard per nation, applied by the namer only to dormant
 /// nations (see `DormantNations`): widening it to an ordinary nation would
 /// rename players in that nation's existing saves.
@@ -876,6 +883,7 @@ const Map<int, Set<String>> guardedNamesByNation = {
   217: realVaticanNames,
   218: realAntarcticaNames,
   219: realSiberiaNames,
+  226: realKiribatiNames,
 };
 
 /// The extra real-name guard per nation for careers on the full pools (see

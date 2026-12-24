@@ -23808,6 +23808,39 @@ class AppLocalizationsVi extends AppLocalizations {
       'Lần này khoảng cách đã thắng. Con đường vẫn còn đó cho những người đến sau bạn.';
 
   @override
+  String get campaignKiribatiTitle => 'Chim Cốc Biển';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, chưa từng được cơ quan bóng đá thế giới chấp nhận, gia nhập châu Đại Dương với đội hình nghiệp dư từ các đảo san hô, trong hai mươi lăm chu kỳ';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Ba mươi ba đảo san hô trải dọc đường xích đạo, chưa đầy 800 cây số vuông đất liền và cả một đại dương bao quanh. Kiribati đã chơi bóng hàng chục năm, nhưng chỉ ở đại hội của các đảo Thái Bình Dương: cơ quan bóng đá thế giới chưa bao giờ chấp nhận họ. Giờ châu Đại Dương mở cửa. Đội hình là ngư dân, giáo viên và thủy thủ về phép, còn các trận sân nhà diễn ra ở Bairiki, sát bên đầm phá. Hai mươi lăm chu kỳ để thắng trận chính thức đầu tiên, dự Cúp châu Đại Dương và một ngày nào đó vượt qua vòng bảng ở đó.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Mang về chiến thắng chính thức đầu tiên cho Kiribati';
+
+  @override
+  String get campaignStars1Kiribati => 'Thắng trận chính thức đầu tiên';
+
+  @override
+  String get campaignStars2Kiribati => 'Giành vé dự một Cúp châu Đại Dương';
+
+  @override
+  String get campaignStars3Kiribati =>
+      'Vượt qua vòng bảng tại một Cúp châu Đại Dương';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Trên mọi đảo san hô từ Tarawa đến Kiritimati, đài được vặn to hết cỡ. Những chú chim cốc biển đã cất cánh.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Đại dương bao la và chặng đường thật dài. Thế hệ sau sẽ giương buồm từ nơi bạn dừng lại.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours giờ trên không trước trận đấu';
   }

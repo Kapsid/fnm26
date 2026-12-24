@@ -23942,6 +23942,38 @@ class AppLocalizationsMs extends AppLocalizations {
       'Kali ini jarak yang menang. Jalan itu masih ada untuk sesiapa yang datang selepasmu.';
 
   @override
+  String get campaignKiribatiTitle => 'Burung Frigat';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, yang tidak pernah diterima badan dunia, menyertai Oceania dengan skuad amatur dari atolnya, selama dua puluh lima kitaran';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Tiga puluh tiga atol berselerak di sepanjang khatulistiwa, daratan yang cuma 800 kilometer persegi dan seluruh lautan di sekelilingnya. Kiribati sudah bermain bola sepak berdekad lamanya, tetapi hanya di sukan kepulauan Pasifik: badan dunia tidak pernah menerimanya. Kini Oceania membuka pintu. Skuadnya nelayan, guru dan pelaut yang bercuti, dan perlawanan di laman sendiri dimainkan di Bairiki, sebaling batu dari lagun. Dua puluh lima kitaran untuk memenangi perlawanan rasmi pertama, layak ke Piala Oceania dan suatu hari mara dari peringkat kumpulannya.';
+
+  @override
+  String get campaignKiribatiGoal => 'Raih kemenangan rasmi pertama Kiribati';
+
+  @override
+  String get campaignStars1Kiribati => 'Menangi perlawanan rasmi pertama';
+
+  @override
+  String get campaignStars2Kiribati => 'Layak ke Piala Oceania';
+
+  @override
+  String get campaignStars3Kiribati =>
+      'Mara dari peringkat kumpulan di Piala Oceania';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Di setiap atol dari Tarawa hingga Kiritimati, radio dikuatkan habis. Burung Frigat sudah terbang.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Lautan itu luas dan jalannya panjang. Generasi seterusnya akan belayar dari tempat kau berhenti.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours jam di udara sebelum perlawanan';
   }

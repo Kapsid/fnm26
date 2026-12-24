@@ -5262,5 +5262,15 @@
    "city": "Yakutsk",
    "seats": 10000
   }
+ ],
+ "226": [
+  {
+   "city": "Bairiki",
+   "seats": 2500
+  },
+  {
+   "city": "Bikenibeu",
+   "seats": 1000
+  }
  ]
 }

@@ -24093,6 +24093,39 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta vez ganaron las distancias. El camino sigue ahí para quien venga después.';
 
   @override
+  String get campaignKiribatiTitle => 'Las Fragatas';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, nunca admitida por el organismo mundial, se une a Oceanía con una plantilla de aficionados de los atolones, durante veinticinco ciclos';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Treinta y tres atolones repartidos a lo largo del ecuador, apenas 800 kilómetros cuadrados de tierra y todo un océano alrededor. Kiribati lleva décadas jugando al fútbol, pero solo en los juegos de las islas del Pacífico: el organismo mundial nunca la ha admitido. Ahora Oceanía le abre la puerta. La plantilla son pescadores, maestros y marineros de permiso, y los partidos en casa se juegan en Bairiki, a un paso de la laguna. Veinticinco ciclos para ganar un primer partido oficial, llegar a la Copa de Oceanía y, algún día, superar allí la fase de grupos.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Dar a Kiribati su primera victoria oficial';
+
+  @override
+  String get campaignStars1Kiribati => 'Ganar un primer partido oficial';
+
+  @override
+  String get campaignStars2Kiribati => 'Clasificarse para una Copa de Oceanía';
+
+  @override
+  String get campaignStars3Kiribati =>
+      'Superar la fase de grupos de una Copa de Oceanía';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'En cada atolón, de Tarawa a Kiritimati, subieron el volumen de las radios. Las Fragatas han echado a volar.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'El océano es inmenso y el camino fue largo. La próxima generación zarpará desde donde lo dejaste.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours horas en el aire antes del partido';
   }
