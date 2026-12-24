@@ -3257,10 +3257,17 @@ class DriftCompetitionRepository implements CompetitionRepository {
     };
     if (compIds.isEmpty) return [];
     // One row per (edition, player): apps = matches played that edition, so a
-    // row means the player was in that edition's squad (attended it).
-    final rows = await (_db.select(
-      _db.tournamentAppearances,
-    )..where((t) => t.careerId.equals(careerId))).get();
+    // row means the player was in that edition's squad (attended it). Only
+    // those editions' rows are read (the table holds every competition of
+    // the world), in the same primary-key order the whole career's walk
+    // gives them.
+    final rows =
+        await (_db.select(_db.tournamentAppearances)..where(
+              (t) =>
+                  t.careerId.equals(careerId) &
+                  t.competitionId.isIn(compIds.toList()),
+            ))
+            .get();
     final games = <int, int>{};
     final finals = <int, int>{};
     final nation = <int, int>{};
@@ -3696,12 +3703,19 @@ class DriftCompetitionRepository implements CompetitionRepository {
   >
   careerPlayerLines(int careerId, Set<int> nationIds) async {
     if (nationIds.isEmpty) return const [];
+    // In primary-key order, as the career's own walk of the table gives it:
+    // a nation index would hand several nations back one after another.
     final rows =
-        await (_db.select(_db.playerRatings)..where(
-              (t) =>
-                  t.careerId.equals(careerId) &
-                  t.nationId.isIn(nationIds.toList()),
-            ))
+        await (_db.select(_db.playerRatings)
+              ..where(
+                (t) =>
+                    t.careerId.equals(careerId) &
+                    t.nationId.isIn(nationIds.toList()),
+              )
+              ..orderBy([
+                (t) => OrderingTerm(expression: t.fixtureId),
+                (t) => OrderingTerm(expression: t.playerId),
+              ]))
             .get();
     return [
       for (final r in rows)

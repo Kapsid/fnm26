@@ -22,6 +22,26 @@ class SeedLoader {
   final AppDatabase _db;
   final SeedSource _source;
 
+  /// How many times the seeder has written [AppDatabase.players] on [db]
+  /// (it is the only writer): a reader that keeps the stored rows (see
+  /// `DriftPlayerRepository`) drops them when this moves. Moved before each
+  /// write and again after it, so a read racing a write never keeps what it
+  /// read.
+  static int playersGeneration(AppDatabase db) => _playersGeneration[db] ?? 0;
+
+  static final Expando<int> _playersGeneration = Expando();
+
+  /// Runs [write] (a write to the players table) between two moves of
+  /// [playersGeneration].
+  Future<T> _writingPlayers<T>(Future<T> Function() write) async {
+    _playersGeneration[_db] = playersGeneration(_db) + 1;
+    try {
+      return await write();
+    } finally {
+      _playersGeneration[_db] = playersGeneration(_db) + 1;
+    }
+  }
+
   /// Seeds the database if it has not been seeded yet. Returns `true` if
   /// seeding was performed, `false` if it was already populated.
   ///
@@ -52,21 +72,24 @@ class SeedLoader {
     final nations = await _source.nations();
     final players = await _source.players();
 
-    await _db.batch((batch) {
-      batch
-        // insertOrIgnore: if a concurrent seeder landed the row first, skip it
-        // rather than throwing the whole batch away (see the doc comment).
-        ..insertAll(
-          _db.nations,
-          nations.map(_nationCompanion),
-          mode: InsertMode.insertOrIgnore,
-        )
-        ..insertAll(
-          _db.players,
-          players.map(_playerCompanion),
-          mode: InsertMode.insertOrIgnore,
-        );
-    });
+    await _writingPlayers(
+      () => _db.batch((batch) {
+        batch
+          // insertOrIgnore: if a concurrent seeder landed the row first,
+          // skip it rather than throwing the whole batch away (see the doc
+          // comment).
+          ..insertAll(
+            _db.nations,
+            nations.map(_nationCompanion),
+            mode: InsertMode.insertOrIgnore,
+          )
+          ..insertAll(
+            _db.players,
+            players.map(_playerCompanion),
+            mode: InsertMode.insertOrIgnore,
+          );
+      }),
+    );
     await _ensureDormant();
     return true;
   }
@@ -95,23 +118,25 @@ class SeedLoader {
       // Upserts by id, never a REPLACE (a delete and an insert): a career
       // references its nation, and nothing may see the row go missing.
       final keep = {for (final p in players) p.id};
-      await _db.transaction(() async {
-        await _db.batch((batch) {
-          batch
-            ..insertAllOnConflictUpdate(
-              _db.nations,
-              dormant.nations.map(_nationCompanion),
-            )
-            ..insertAllOnConflictUpdate(
-              _db.players,
-              players.map(_playerCompanion),
-            );
-        });
-        await (_db.delete(_db.players)..where(
-              (p) => p.nationId.isIn(ids) & p.id.isNotIn(keep),
-            ))
-            .go();
-      });
+      await _writingPlayers(
+        () => _db.transaction(() async {
+          await _db.batch((batch) {
+            batch
+              ..insertAllOnConflictUpdate(
+                _db.nations,
+                dormant.nations.map(_nationCompanion),
+              )
+              ..insertAllOnConflictUpdate(
+                _db.players,
+                players.map(_playerCompanion),
+              );
+          });
+          await (_db.delete(_db.players)..where(
+                (p) => p.nationId.isIn(ids) & p.id.isNotIn(keep),
+              ))
+              .go();
+        }),
+      );
       // The counts the deep-pool gate reads have moved: ask it again.
       _poolVerified[_db] = null;
     }
@@ -176,12 +201,14 @@ class SeedLoader {
         if (!keep.contains(n.id)) n.id,
     ];
     if (drop.isNotEmpty) {
-      await _db.transaction(() async {
-        await (_db.delete(
-          _db.players,
-        )..where((p) => p.nationId.isIn(drop))).go();
-        await (_db.delete(_db.nations)..where((n) => n.id.isIn(drop))).go();
-      });
+      await _writingPlayers(
+        () => _db.transaction(() async {
+          await (_db.delete(
+            _db.players,
+          )..where((p) => p.nationId.isIn(drop))).go();
+          await (_db.delete(_db.nations)..where((n) => n.id.isIn(drop))).go();
+        }),
+      );
       _poolVerified[_db] = null;
     }
     // Only the seeder writes nations, and every nation it adds afterwards
@@ -305,12 +332,15 @@ class SeedLoader {
 
     // Every player goes, the dormant ones too: check them again after.
     _dormantVerified[_db] = null;
-    await _db.transaction(() async {
-      await _db.delete(_db.players).go();
-      await _db.batch(
-        (batch) => batch.insertAll(_db.players, players.map(_playerCompanion)),
-      );
-    });
+    await _writingPlayers(
+      () => _db.transaction(() async {
+        await _db.delete(_db.players).go();
+        await _db.batch(
+          (batch) =>
+              batch.insertAll(_db.players, players.map(_playerCompanion)),
+        );
+      }),
+    );
   }
 
   Future<int> _count(

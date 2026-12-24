@@ -405,6 +405,19 @@ Future<YTimeline> _feedOf(
   final scorers = await comp.scorersByFixture(careerId, career.nationId);
   final playerRepo = ref.watch(playerRepositoryProvider);
   final aging = CareerService.agingYears(career);
+  // Each man read once: the same scorer heads result after result, and an
+  // identity read is several queries. Every read below asks with the same
+  // arguments, so a kept answer is the answer the next read would give.
+  final playersRead = <int, Player?>{};
+  Future<Player?> playerById(int id) async {
+    if (playersRead.containsKey(id)) return playersRead[id];
+    return playersRead[id] = await playerRepo.byId(
+      id,
+      agingYears: aging,
+      saveSeed: career.rngSeed,
+      careerId: career.id,
+    );
+  }
 
   // What happened on the pitch, match by match: the sendings-off the
   // press room can also see. Each belongs to the date it happened on, not
@@ -419,7 +432,12 @@ Future<YTimeline> _feedOf(
   // keeps only the end of the story, so without the goal minutes the feed
   // cannot tell a comfortable win from a match that was two down at the
   // break — which is the one afternoon the country talks about for years.
-  final timeline = await comp.goalTimeline(careerId);
+  // Only the nation's own matches are looked up (the results above are
+  // its fixtures), so only theirs are read, not every goal of the world.
+  final timeline = await comp.goalTimeline(
+    careerId,
+    forNations: {career.nationId},
+  );
 
   // Oldest first, so a streak counts the matches BEFORE it.
   final chronological = judged.reversed.toList();
@@ -452,12 +470,7 @@ Future<YTimeline> _feedOf(
       final best = byPlayer.entries.reduce(
         (a, b) => b.value > a.value ? b : a,
       );
-      final p = await playerRepo.byId(
-        best.key,
-        agingYears: aging,
-        saveSeed: career.rngSeed,
-        careerId: career.id,
-      );
+      final p = await playerById(best.key);
       if (p != null) {
         scorerName = p.name;
         scorerGoals = best.value;
@@ -490,12 +503,7 @@ Future<YTimeline> _feedOf(
     final hurt = <String>[];
     for (final i in incidents[fixtureId] ?? const <MatchIncident>[]) {
       if (i.type != MatchEventType.injury) continue;
-      final p = await playerRepo.byId(
-        i.playerId,
-        agingYears: aging,
-        saveSeed: career.rngSeed,
-        careerId: career.id,
-      );
+      final p = await playerById(i.playerId);
       if (p != null && p.name.trim().isNotEmpty && !hurt.contains(p.name)) {
         hurt.add(p.name);
       }
@@ -512,12 +520,7 @@ Future<YTimeline> _feedOf(
     var redsSoFar = 0;
     for (final i in reds) {
       redsSoFar++;
-      final p = await playerRepo.byId(
-        i.playerId,
-        agingYears: aging,
-        saveSeed: career.rngSeed,
-        careerId: career.id,
-      );
+      final p = await playerById(i.playerId);
       if (p == null) continue;
       incidentPosts.addAll(
         YFeed.forIncident(
@@ -980,14 +983,7 @@ Future<YTimeline> _feedOf(
     // like a statement (above). A job only changes as a cycle turns, so
     // the spell's first day is the line.
     if (window.isBefore(since)) continue;
-    final name =
-        pending?.playerName ??
-        (await playerRepo.byId(
-          playerId,
-          agingYears: aging,
-          saveSeed: career.rngSeed,
-          careerId: career.id,
-        ))?.name;
+    final name = pending?.playerName ?? (await playerById(playerId))?.name;
     if (name == null) continue;
     // The day it broke, or today if the manager is already answering it
     // before that day: the story is out once the decision is his.
