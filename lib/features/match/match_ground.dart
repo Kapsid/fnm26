@@ -9,6 +9,7 @@ import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/services/competition/finals_participation.dart';
 import 'package:fnm/domain/services/competition/venues.dart';
 import 'package:fnm/domain/services/federation/national_stadiums.dart';
 import 'package:fnm/domain/services/match/attendance.dart';
@@ -50,6 +51,10 @@ Future<MatchGround> resolveMatchGround(
   double moodFill = 0,
   MatchGroundMemo? memo,
 }) async {
+  // The championship a continental finals belongs to, off its competition:
+  // a guest listed first is still at the host's grounds (see
+  // [continentalConfederationOf]).
+  final conf = await finalsConfederationOf(ref, fixture, memo: memo);
   final v =
       venue ??
       venueForFixture(
@@ -58,6 +63,7 @@ Future<MatchGround> resolveMatchGround(
         seed: career.rngSeed,
         cycle: career.cyclePointer,
         hostsMemo: memo?._hosts,
+        confederation: conf,
       );
   // The stadiums of 1.2.0: his own home match is staged by its own rules
   // (the venue he chose, the crowd by form, price and novelty, a pitch too
@@ -117,6 +123,7 @@ Future<MatchGround> resolveMatchGround(
           nations: nations,
           seed: career.rngSeed,
           cycle: career.cyclePointer,
+          confederation: conf,
         );
   return Attendance.forFixture(
     venueRules: venueRules,
@@ -125,7 +132,11 @@ Future<MatchGround> resolveMatchGround(
     neutral: v.neutral,
     tournamentHostIds: v.tournamentHostIds,
     venueCount: VenueGenerator.countForField(
-      tournamentFieldSize(fixture: fixture, nations: nations),
+      tournamentFieldSize(
+        fixture: fixture,
+        nations: nations,
+        confederation: conf,
+      ),
     ),
     citiesByNation: cities,
     seed: career.rngSeed,
@@ -162,10 +173,41 @@ Future<MatchGround> resolveMatchGround(
 /// holds can change under it) and then dropped.
 class MatchGroundMemo {
   final Map<Object, List<int>> _hosts = {};
+  Future<Map<int, Confederation>>? _finalsConfs;
   final Map<String, Future<Map<int, List<Venue>>>> _estates = {};
   Future<ManagerHomeEstate?>? _home;
   Future<VenueRules>? _rules;
   Future<Map<int, List<AddedGround>>>? _added;
+}
+
+/// The confederation of the continental championship [fixture] is a finals
+/// match of, read off its competition; null for every other fixture (and
+/// for one whose competition is not found, which the two sides then
+/// settle: see [continentalConfederationOf]).
+///
+/// The sides alone cannot always tell: two guests of the South America Cup
+/// from one confederation that plays its own championship in the same
+/// month look like a match of that one. The competition can. Only a
+/// continental finals round asks the database; [memo] asks it once a
+/// batch.
+Future<Confederation?> finalsConfederationOf(
+  Ref ref,
+  Fixture fixture, {
+  MatchGroundMemo? memo,
+}) async {
+  if (!FinalsRounds.continental.contains(fixture.round)) return null;
+  Future<Map<int, Confederation>> load() async => {
+    for (final e
+        in await ref.read(competitionRepositoryProvider).continentalEditions(
+          fixture.careerId,
+          const {
+            CompetitionKind.continentalFinals,
+          },
+        ))
+      e.id: e.confederation,
+  };
+  final byId = await (memo == null ? load() : memo._finalsConfs ??= load());
+  return byId[fixture.competitionId];
 }
 
 int? _rankingOf(List<Nation> nations, int nationId) {
