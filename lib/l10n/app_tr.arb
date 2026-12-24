@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "Torbalar ve seribaşları Kuzey Amerika sıralamasına göre.",
   "newsNaQfNovemberBody": "Kasımda {opponent} ile iki maç. Kazanan martta Dörtlü Final'e ve doğrudan {finals} turnuvasına gider; kaybeden ön elemesine.",
   "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
-  "newsNaPlayInBody": "Kasımda {opponent} ile iki maç. Kazanan {finals} ön elemesine gider; kaybedenin yolu burada biter."
+  "newsNaPlayInBody": "Kasımda {opponent} ile iki maç. Kazanan {finals} ön elemesine gider; kaybedenin yolu burada biter.",
+  "youthPyramidSortPromise": "Gelecek vaadi",
+  "youthPyramidFilters": "Filtreler",
+  "youthPyramidAnyStars": "Her potansiyel",
+  "youthPyramidMinStars": "Yıldız: {count}+",
+  "youthPyramidBreakouts": "Patlama yapanlar",
+  "youthPyramidWatchedOnly": "İzleme listemde",
+  "youthPyramidClearFilters": "Filtreleri temizle",
+  "youthPyramidNobodyMatches": "Bu seviyede bu filtrelere uyan kimse yok.",
+  "youthPyramidAscending": "Artan",
+  "youthPyramidDescending": "Azalan"
 }

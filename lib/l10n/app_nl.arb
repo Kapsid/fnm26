@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "Potten en plaatsing volgen de ranglijst van Noord-Amerika.",
   "newsNaQfNovemberBody": "Twee duels met {opponent} in november. De winnaar gaat naar de Final Four in maart en rechtstreeks naar de {finals}, de verliezer naar de voorronde.",
   "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
-  "newsNaPlayInBody": "Twee duels met {opponent} in november. De winnaar gaat naar de voorronde van de {finals}, voor de verliezer houdt de weg hier op."
+  "newsNaPlayInBody": "Twee duels met {opponent} in november. De winnaar gaat naar de voorronde van de {finals}, voor de verliezer houdt de weg hier op.",
+  "youthPyramidSortPromise": "Belofte",
+  "youthPyramidFilters": "Filters",
+  "youthPyramidAnyStars": "Elk potentieel",
+  "youthPyramidMinStars": "Sterren: {count}+",
+  "youthPyramidBreakouts": "Uitblinkers",
+  "youthPyramidWatchedOnly": "Op mijn volglijst",
+  "youthPyramidClearFilters": "Filters wissen",
+  "youthPyramidNobodyMatches": "Niemand op dit niveau voldoet aan deze filters.",
+  "youthPyramidAscending": "Oplopend",
+  "youthPyramidDescending": "Aflopend"
 }

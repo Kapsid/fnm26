@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "पॉट और सीडिंग उत्तर अमेरिका रैंकिंग से।",
   "newsNaQfNovemberBody": "नवंबर में {opponent} के ख़िलाफ़ दो मैच। विजेता मार्च के फ़ाइनल फ़ोर में और सीधे {finals} में जाएगा; हारने वाला उसके प्रारंभिक दौर में।",
   "newsNaPlayInTitle": "{cup} प्ले-इन: {opponent}",
-  "newsNaPlayInBody": "नवंबर में {opponent} के ख़िलाफ़ दो मैच। विजेता {finals} के प्रारंभिक दौर में जाएगा; हारने वाले का रास्ता यहीं ख़त्म।"
+  "newsNaPlayInBody": "नवंबर में {opponent} के ख़िलाफ़ दो मैच। विजेता {finals} के प्रारंभिक दौर में जाएगा; हारने वाले का रास्ता यहीं ख़त्म।",
+  "youthPyramidSortPromise": "संभावना",
+  "youthPyramidFilters": "फ़िल्टर",
+  "youthPyramidAnyStars": "कोई भी क्षमता",
+  "youthPyramidMinStars": "सितारे: {count}+",
+  "youthPyramidBreakouts": "उभरते सितारे",
+  "youthPyramidWatchedOnly": "मेरी निगरानी सूची में",
+  "youthPyramidClearFilters": "फ़िल्टर हटाएँ",
+  "youthPyramidNobodyMatches": "इस स्तर पर कोई भी इन फ़िल्टरों से मेल नहीं खाता।",
+  "youthPyramidAscending": "आरोही",
+  "youthPyramidDescending": "अवरोही"
 }

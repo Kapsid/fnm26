@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "المستويات والمصنفون وفق تصنيف أمريكا الشمالية.",
   "newsNaQfNovemberBody": "مباراتان ضد {opponent} في نوفمبر. يتأهل الفائز إلى المربع الذهبي في مارس ومباشرة إلى {finals}، ويذهب الخاسر إلى دورها التمهيدي.",
   "newsNaPlayInTitle": "الملحق التمهيدي في {cup}: {opponent}",
-  "newsNaPlayInBody": "مباراتان ضد {opponent} في نوفمبر. يتأهل الفائز إلى الدور التمهيدي لـ{finals}، وينتهي طريق الخاسر إليها هنا."
+  "newsNaPlayInBody": "مباراتان ضد {opponent} في نوفمبر. يتأهل الفائز إلى الدور التمهيدي لـ{finals}، وينتهي طريق الخاسر إليها هنا.",
+  "youthPyramidSortPromise": "الوعد",
+  "youthPyramidFilters": "عوامل التصفية",
+  "youthPyramidAnyStars": "أي إمكانات",
+  "youthPyramidMinStars": "النجوم: {count}+",
+  "youthPyramidBreakouts": "المتألقون",
+  "youthPyramidWatchedOnly": "في قائمة متابعتي",
+  "youthPyramidClearFilters": "مسح عوامل التصفية",
+  "youthPyramidNobodyMatches": "لا أحد في هذا المستوى يطابق عوامل التصفية هذه.",
+  "youthPyramidAscending": "تصاعدي",
+  "youthPyramidDescending": "تنازلي"
 }

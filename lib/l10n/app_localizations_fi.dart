@@ -24386,4 +24386,37 @@ class AppLocalizationsFi extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'Kaksi ottelua joukkuetta $opponent vastaan marraskuussa. Voittaja pääsee turnauksen $finals alkukierrokselle, häviäjän tie päättyy tähän.';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'Lupaavuus';
+
+  @override
+  String get youthPyramidFilters => 'Suodattimet';
+
+  @override
+  String get youthPyramidAnyStars => 'Mikä tahansa potentiaali';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Tähdet: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Läpimurrot';
+
+  @override
+  String get youthPyramidWatchedOnly => 'Seurantalistallani';
+
+  @override
+  String get youthPyramidClearFilters => 'Tyhjennä suodattimet';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Kukaan tällä tasolla ei vastaa suodattimia.';
+
+  @override
+  String get youthPyramidAscending => 'Nouseva';
+
+  @override
+  String get youthPyramidDescending => 'Laskeva';
 }

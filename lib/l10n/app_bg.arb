@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "Урните и поставените следват ранглистата на Северна Америка.",
   "newsNaQfNovemberBody": "Два мача срещу {opponent} през ноември. Победителят отива на финалната четворка през март и директно на {finals}, а загубилият в предварителния кръг.",
   "newsNaPlayInTitle": "{cup}, плейин: {opponent}",
-  "newsNaPlayInBody": "Два мача срещу {opponent} през ноември. Победителят отива в предварителния кръг на {finals}, а за загубилия пътят дотам свършва тук."
+  "newsNaPlayInBody": "Два мача срещу {opponent} през ноември. Победителят отива в предварителния кръг на {finals}, а за загубилия пътят дотам свършва тук.",
+  "youthPyramidSortPromise": "Перспектива",
+  "youthPyramidFilters": "Филтри",
+  "youthPyramidAnyStars": "Всякакъв потенциал",
+  "youthPyramidMinStars": "Звезди: {count}+",
+  "youthPyramidBreakouts": "Пробив на годината",
+  "youthPyramidWatchedOnly": "В моя списък за наблюдение",
+  "youthPyramidClearFilters": "Изчисти филтрите",
+  "youthPyramidNobodyMatches": "Никой на това ниво не отговаря на тези филтри.",
+  "youthPyramidAscending": "Възходящо",
+  "youthPyramidDescending": "Низходящо"
 }

@@ -24307,4 +24307,37 @@ class AppLocalizationsDa extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'To kampe mod $opponent i november. Vinderen går til den indledende runde af $finals; for taberen slutter vejen her.';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'Løfte';
+
+  @override
+  String get youthPyramidFilters => 'Filtre';
+
+  @override
+  String get youthPyramidAnyStars => 'Ethvert potentiale';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Stjerner: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Gennembrud';
+
+  @override
+  String get youthPyramidWatchedOnly => 'På min overvågningsliste';
+
+  @override
+  String get youthPyramidClearFilters => 'Ryd filtre';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Ingen på dette niveau matcher de filtre.';
+
+  @override
+  String get youthPyramidAscending => 'Stigende';
+
+  @override
+  String get youthPyramidDescending => 'Faldende';
 }

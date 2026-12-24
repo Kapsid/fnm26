@@ -23924,4 +23924,37 @@ class AppLocalizationsTh extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'สองนัดพบ $opponent ในเดือนพฤศจิกายน ผู้ชนะไปรอบเบื้องต้นของ $finals เส้นทางของผู้แพ้จบลงที่นี่';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'ความหวัง';
+
+  @override
+  String get youthPyramidFilters => 'ตัวกรอง';
+
+  @override
+  String get youthPyramidAnyStars => 'ศักยภาพใดก็ได้';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'ดาว: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'ดาวรุ่งพุ่งแรง';
+
+  @override
+  String get youthPyramidWatchedOnly => 'ในรายการเฝ้าดูของฉัน';
+
+  @override
+  String get youthPyramidClearFilters => 'ล้างตัวกรอง';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'ไม่มีใครในระดับนี้ตรงกับตัวกรองเหล่านั้น';
+
+  @override
+  String get youthPyramidAscending => 'น้อยไปมาก';
+
+  @override
+  String get youthPyramidDescending => 'มากไปน้อย';
 }

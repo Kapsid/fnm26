@@ -24753,4 +24753,37 @@ class AppLocalizationsRo extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'Dublă cu $opponent în noiembrie. Câștigătoarea merge în turul preliminar al $finals, pentru învinsă drumul se oprește aici.';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'Promisiune';
+
+  @override
+  String get youthPyramidFilters => 'Filtre';
+
+  @override
+  String get youthPyramidAnyStars => 'Orice potențial';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Stele: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Revelații';
+
+  @override
+  String get youthPyramidWatchedOnly => 'Pe lista mea de urmărire';
+
+  @override
+  String get youthPyramidClearFilters => 'Șterge filtrele';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Nimeni de la acest nivel nu corespunde filtrelor.';
+
+  @override
+  String get youthPyramidAscending => 'Crescător';
+
+  @override
+  String get youthPyramidDescending => 'Descrescător';
 }

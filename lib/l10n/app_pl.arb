@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "Koszyki i rozstawienie według rankingu Ameryki Północnej.",
   "newsNaQfNovemberBody": "Dwumecz z {opponent} w listopadzie. Zwycięzca jedzie na marcowy turniej finałowy i prosto na {finals}, przegrany do rundy wstępnej.",
   "newsNaPlayInTitle": "{cup}, baraże wstępne: {opponent}",
-  "newsNaPlayInBody": "Dwumecz z {opponent} w listopadzie. Zwycięzca trafia do rundy wstępnej {finals}, dla przegranego droga kończy się tutaj."
+  "newsNaPlayInBody": "Dwumecz z {opponent} w listopadzie. Zwycięzca trafia do rundy wstępnej {finals}, dla przegranego droga kończy się tutaj.",
+  "youthPyramidSortPromise": "Obietnica",
+  "youthPyramidFilters": "Filtry",
+  "youthPyramidAnyStars": "Dowolny potencjał",
+  "youthPyramidMinStars": "Gwiazdki: {count}+",
+  "youthPyramidBreakouts": "Objawienia",
+  "youthPyramidWatchedOnly": "Na mojej liście obserwowanych",
+  "youthPyramidClearFilters": "Wyczyść filtry",
+  "youthPyramidNobodyMatches": "Nikt na tym poziomie nie spełnia tych filtrów.",
+  "youthPyramidAscending": "Rosnąco",
+  "youthPyramidDescending": "Malejąco"
 }

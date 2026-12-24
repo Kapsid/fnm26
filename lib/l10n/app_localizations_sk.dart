@@ -24733,4 +24733,37 @@ class AppLocalizationsSk extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'Dva zápasy proti tímu $opponent v novembri. Víťaz ide do predkola turnaja $finals, porazenému sa tu cesta končí.';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'Prísľub';
+
+  @override
+  String get youthPyramidFilters => 'Filtre';
+
+  @override
+  String get youthPyramidAnyStars => 'Akýkoľvek potenciál';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Hviezdy: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Skokani';
+
+  @override
+  String get youthPyramidWatchedOnly => 'Na mojom zozname sledovaných';
+
+  @override
+  String get youthPyramidClearFilters => 'Zrušiť filtre';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Na tejto úrovni filtrom nikto nezodpovedá.';
+
+  @override
+  String get youthPyramidAscending => 'Vzostupne';
+
+  @override
+  String get youthPyramidDescending => 'Zostupne';
 }

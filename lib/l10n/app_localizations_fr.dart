@@ -24510,4 +24510,37 @@ class AppLocalizationsFr extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'Aller-retour contre $opponent en novembre. Le vainqueur va au tour préliminaire de la $finals, le perdant s\'arrête là.';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'Promesse';
+
+  @override
+  String get youthPyramidFilters => 'Filtres';
+
+  @override
+  String get youthPyramidAnyStars => 'Tout potentiel';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Étoiles : $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Révélations';
+
+  @override
+  String get youthPyramidWatchedOnly => 'Dans ma liste de suivi';
+
+  @override
+  String get youthPyramidClearFilters => 'Effacer les filtres';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Personne à ce niveau ne correspond à ces filtres.';
+
+  @override
+  String get youthPyramidAscending => 'Croissant';
+
+  @override
+  String get youthPyramidDescending => 'Décroissant';
 }

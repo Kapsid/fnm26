@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "Seedingen følger Nord-Amerikas rangering.",
   "newsNaQfNovemberBody": "To kamper mot {opponent} i november. Vinneren går til Final Four i mars og rett til {finals}; taperen til den innledende runden.",
   "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
-  "newsNaPlayInBody": "To kamper mot {opponent} i november. Vinneren går til den innledende runden av {finals}; for taperen slutter veien her."
+  "newsNaPlayInBody": "To kamper mot {opponent} i november. Vinneren går til den innledende runden av {finals}; for taperen slutter veien her.",
+  "youthPyramidSortPromise": "Løfte",
+  "youthPyramidFilters": "Filtre",
+  "youthPyramidAnyStars": "Alt potensial",
+  "youthPyramidMinStars": "Stjerner: {count}+",
+  "youthPyramidBreakouts": "Gjennombrudd",
+  "youthPyramidWatchedOnly": "På overvåkingslisten min",
+  "youthPyramidClearFilters": "Fjern filtre",
+  "youthPyramidNobodyMatches": "Ingen på dette nivået passer disse filtrene.",
+  "youthPyramidAscending": "Stigende",
+  "youthPyramidDescending": "Synkende"
 }

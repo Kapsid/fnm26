@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "Корзины и посев по рейтингу Северной Америки.",
   "newsNaQfNovemberBody": "Два матча с {opponent} в ноябре. Победитель выходит в «Финал четырёх» в марте и сразу на {finals}, проигравший в его предварительный раунд.",
   "newsNaPlayInTitle": "{cup}, плей-ин: {opponent}",
-  "newsNaPlayInBody": "Два матча с {opponent} в ноябре. Победитель выходит в предварительный раунд турнира {finals}, путь проигравшего заканчивается здесь."
+  "newsNaPlayInBody": "Два матча с {opponent} в ноябре. Победитель выходит в предварительный раунд турнира {finals}, путь проигравшего заканчивается здесь.",
+  "youthPyramidSortPromise": "Перспектива",
+  "youthPyramidFilters": "Фильтры",
+  "youthPyramidAnyStars": "Любой потенциал",
+  "youthPyramidMinStars": "Звёзды: {count}+",
+  "youthPyramidBreakouts": "Прорыв года",
+  "youthPyramidWatchedOnly": "В моём списке наблюдения",
+  "youthPyramidClearFilters": "Сбросить фильтры",
+  "youthPyramidNobodyMatches": "На этом уровне никто не подходит под эти фильтры.",
+  "youthPyramidAscending": "По возрастанию",
+  "youthPyramidDescending": "По убыванию"
 }

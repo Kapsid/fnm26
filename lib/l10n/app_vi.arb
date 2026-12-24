@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "Nhóm hạt giống theo bảng xếp hạng Bắc Mỹ.",
   "newsNaQfNovemberBody": "Hai lượt trận với {opponent} vào tháng Mười một. Đội thắng vào Vòng chung kết bốn đội tháng Ba và thẳng tới {finals}; đội thua vào vòng sơ loại.",
   "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
-  "newsNaPlayInBody": "Hai lượt trận với {opponent} vào tháng Mười một. Đội thắng vào vòng sơ loại của {finals}; con đường của đội thua kết thúc tại đây."
+  "newsNaPlayInBody": "Hai lượt trận với {opponent} vào tháng Mười một. Đội thắng vào vòng sơ loại của {finals}; con đường của đội thua kết thúc tại đây.",
+  "youthPyramidSortPromise": "Triển vọng",
+  "youthPyramidFilters": "Bộ lọc",
+  "youthPyramidAnyStars": "Mọi tiềm năng",
+  "youthPyramidMinStars": "Sao: {count}+",
+  "youthPyramidBreakouts": "Bứt phá",
+  "youthPyramidWatchedOnly": "Trong danh sách theo dõi của tôi",
+  "youthPyramidClearFilters": "Xóa bộ lọc",
+  "youthPyramidNobodyMatches": "Không ai ở cấp này khớp với các bộ lọc đó.",
+  "youthPyramidAscending": "Tăng dần",
+  "youthPyramidDescending": "Giảm dần"
 }

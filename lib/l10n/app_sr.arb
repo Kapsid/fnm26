@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "Шешири и носиоци према ранг-листи Северне Америке.",
   "newsNaQfNovemberBody": "Две утакмице против {opponent} у новембру. Победник иде на завршни турнир четворице у марту и директно на {finals}, поражени у његово претколо.",
   "newsNaPlayInTitle": "{cup}, плеј-ин: {opponent}",
-  "newsNaPlayInBody": "Две утакмице против {opponent} у новембру. Победник иде у претколо {finals}, пораженом се пут тамо завршава овде."
+  "newsNaPlayInBody": "Две утакмице против {opponent} у новембру. Победник иде у претколо {finals}, пораженом се пут тамо завршава овде.",
+  "youthPyramidSortPromise": "Перспектива",
+  "youthPyramidFilters": "Филтери",
+  "youthPyramidAnyStars": "Било који потенцијал",
+  "youthPyramidMinStars": "Звездице: {count}+",
+  "youthPyramidBreakouts": "Пробој године",
+  "youthPyramidWatchedOnly": "На мојој листи праћења",
+  "youthPyramidClearFilters": "Обриши филтере",
+  "youthPyramidNobodyMatches": "На овом нивоу нико не одговара тим филтерима.",
+  "youthPyramidAscending": "Растуће",
+  "youthPyramidDescending": "Опадајуће"
 }

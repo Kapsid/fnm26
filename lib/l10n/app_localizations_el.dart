@@ -24431,4 +24431,37 @@ class AppLocalizationsEl extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'Δύο αγώνες με $opponent τον Νοέμβριο. Ο νικητής πάει στον προκαταρκτικό γύρο του $finals, για τον ηττημένο ο δρόμος τελειώνει εδώ.';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'Προοπτική';
+
+  @override
+  String get youthPyramidFilters => 'Φίλτρα';
+
+  @override
+  String get youthPyramidAnyStars => 'Οποιοδήποτε δυναμικό';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Αστέρια: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Αποκαλύψεις';
+
+  @override
+  String get youthPyramidWatchedOnly => 'Στη λίστα παρακολούθησής μου';
+
+  @override
+  String get youthPyramidClearFilters => 'Καθαρισμός φίλτρων';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Κανείς σε αυτό το επίπεδο δεν ταιριάζει με αυτά τα φίλτρα.';
+
+  @override
+  String get youthPyramidAscending => 'Αύξουσα';
+
+  @override
+  String get youthPyramidDescending => 'Φθίνουσα';
 }

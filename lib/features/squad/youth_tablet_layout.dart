@@ -127,7 +127,7 @@ class _YouthTabletLayoutState extends ConsumerState<_YouthTabletLayout> {
 
 /// One level's squad as a table, best prospect first until the manager
 /// sorts it, with the boys who left the level this year under it.
-class _LevelGrid extends StatelessWidget {
+class _LevelGrid extends ConsumerWidget {
   const _LevelGrid({
     required this.prospects,
     required this.released,
@@ -145,7 +145,7 @@ class _LevelGrid extends StatelessWidget {
   final int? selectedId;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     if (prospects.isEmpty && released.isEmpty) {
       return Center(
@@ -161,20 +161,51 @@ class _LevelGrid extends StatelessWidget {
         ),
       );
     }
-    final selected = prospects
-        .where((p) => p.player.id == selectedId)
-        .firstOrNull;
+    final view = ref.watch(youthPyramidViewProvider(careerId));
+    final shown = view.apply(prospects, marked);
+    final selected = shown.where((p) => p.player.id == selectedId).firstOrNull;
+    // The bar's order arrives as the grid's own sort, so its header shows
+    // the arrow and a header tap carries on from it.
+    final sortId = switch (view.sort) {
+      YouthPyramidSort.promise => null,
+      YouthPyramidSort.overall => 'ovr',
+      YouthPyramidSort.stars => 'ceiling',
+      YouthPyramidSort.age => 'age',
+      YouthPyramidSort.position => 'pos',
+      YouthPyramidSort.name => 'name',
+    };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        YouthPyramidFilterBar(
+          careerId: careerId,
+          shown: shown.length,
+          total: prospects.length,
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+        ),
         Expanded(
-          child: DataGrid<Prospect>(
-            rows: prospects,
-            columnSets: [_columns(l)],
-            selected: selected,
-            onSelect: (p) =>
-                openPlayer(context, careerId: careerId, playerId: p.player.id),
-          ),
+          child: shown.isEmpty && prospects.isNotEmpty
+              ? Center(
+                  child: SingleChildScrollView(
+                    child: YouthPyramidNoMatch(careerId: careerId),
+                  ),
+                )
+              : DataGrid<Prospect>(
+                  key: ValueKey(
+                    'youthPyramid.grid.${view.sort.name}.'
+                    '${view.descending}',
+                  ),
+                  rows: shown,
+                  columnSets: [_columns(l)],
+                  selected: selected,
+                  initialSortId: sortId,
+                  initialAscending: !view.descending,
+                  onSelect: (p) => openPlayer(
+                    context,
+                    careerId: careerId,
+                    playerId: p.player.id,
+                  ),
+                ),
         ),
         // Boys who were here last year and have been let go. Shown, because
         // a career that ends at fifteen still happened.

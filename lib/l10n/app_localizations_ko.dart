@@ -23541,4 +23541,36 @@ class AppLocalizationsKo extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return '11월 $opponent와 홈 앤드 어웨이 2경기. 승자는 $finals 예비 라운드로 가고, 패자의 길은 여기서 끝난다.';
   }
+
+  @override
+  String get youthPyramidSortPromise => '유망도';
+
+  @override
+  String get youthPyramidFilters => '필터';
+
+  @override
+  String get youthPyramidAnyStars => '모든 잠재력';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return '별: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => '급성장';
+
+  @override
+  String get youthPyramidWatchedOnly => '내 관심 목록';
+
+  @override
+  String get youthPyramidClearFilters => '필터 지우기';
+
+  @override
+  String get youthPyramidNobodyMatches => '이 단계에는 해당 필터에 맞는 선수가 없습니다.';
+
+  @override
+  String get youthPyramidAscending => '오름차순';
+
+  @override
+  String get youthPyramidDescending => '내림차순';
 }

@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "A kalapok és kiemeltek az Észak-Amerika-rangsort követik.",
   "newsNaQfNovemberBody": "Két meccs a(z) {opponent} ellen novemberben. A győztes márciusban a négyes döntőbe és egyenesen a(z) {finals} tornára jut, a vesztes annak selejtezőkörébe.",
   "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
-  "newsNaPlayInBody": "Két meccs a(z) {opponent} ellen novemberben. A győztes a(z) {finals} selejtezőkörébe jut, a vesztes útja itt véget ér."
+  "newsNaPlayInBody": "Két meccs a(z) {opponent} ellen novemberben. A győztes a(z) {finals} selejtezőkörébe jut, a vesztes útja itt véget ér.",
+  "youthPyramidSortPromise": "Ígéret",
+  "youthPyramidFilters": "Szűrők",
+  "youthPyramidAnyStars": "Bármilyen potenciál",
+  "youthPyramidMinStars": "Csillagok: {count}+",
+  "youthPyramidBreakouts": "Kiugrók",
+  "youthPyramidWatchedOnly": "A megfigyelési listámon",
+  "youthPyramidClearFilters": "Szűrők törlése",
+  "youthPyramidNobodyMatches": "Ezen a szinten senki sem felel meg ezeknek a szűrőknek.",
+  "youthPyramidAscending": "Növekvő",
+  "youthPyramidDescending": "Csökkenő"
 }

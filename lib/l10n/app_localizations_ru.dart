@@ -24592,4 +24592,37 @@ class AppLocalizationsRu extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'Два матча с $opponent в ноябре. Победитель выходит в предварительный раунд турнира $finals, путь проигравшего заканчивается здесь.';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'Перспектива';
+
+  @override
+  String get youthPyramidFilters => 'Фильтры';
+
+  @override
+  String get youthPyramidAnyStars => 'Любой потенциал';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Звёзды: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Прорыв года';
+
+  @override
+  String get youthPyramidWatchedOnly => 'В моём списке наблюдения';
+
+  @override
+  String get youthPyramidClearFilters => 'Сбросить фильтры';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'На этом уровне никто не подходит под эти фильтры.';
+
+  @override
+  String get youthPyramidAscending => 'По возрастанию';
+
+  @override
+  String get youthPyramidDescending => 'По убыванию';
 }

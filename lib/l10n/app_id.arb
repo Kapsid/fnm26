@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "Pot dan unggulan mengikuti peringkat Amerika Utara.",
   "newsNaQfNovemberBody": "Dua laga melawan {opponent} pada November. Pemenang lolos ke Final Four bulan Maret dan langsung ke {finals}; yang kalah ke babak pendahuluannya.",
   "newsNaPlayInTitle": "{cup}, play-in: {opponent}",
-  "newsNaPlayInBody": "Dua laga melawan {opponent} pada November. Pemenang melaju ke babak pendahuluan {finals}; jalan yang kalah berakhir di sini."
+  "newsNaPlayInBody": "Dua laga melawan {opponent} pada November. Pemenang melaju ke babak pendahuluan {finals}; jalan yang kalah berakhir di sini.",
+  "youthPyramidSortPromise": "Prospek",
+  "youthPyramidFilters": "Filter",
+  "youthPyramidAnyStars": "Potensi apa pun",
+  "youthPyramidMinStars": "Bintang: {count}+",
+  "youthPyramidBreakouts": "Pemain melonjak",
+  "youthPyramidWatchedOnly": "Di daftar pantauan saya",
+  "youthPyramidClearFilters": "Hapus filter",
+  "youthPyramidNobodyMatches": "Tidak ada yang cocok dengan filter itu di level ini.",
+  "youthPyramidAscending": "Naik",
+  "youthPyramidDescending": "Turun"
 }

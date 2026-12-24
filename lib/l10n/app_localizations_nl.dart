@@ -24416,4 +24416,37 @@ class AppLocalizationsNl extends AppLocalizations {
   String newsNaPlayInBody(String opponent, String finals) {
     return 'Twee duels met $opponent in november. De winnaar gaat naar de voorronde van de $finals, voor de verliezer houdt de weg hier op.';
   }
+
+  @override
+  String get youthPyramidSortPromise => 'Belofte';
+
+  @override
+  String get youthPyramidFilters => 'Filters';
+
+  @override
+  String get youthPyramidAnyStars => 'Elk potentieel';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Sterren: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Uitblinkers';
+
+  @override
+  String get youthPyramidWatchedOnly => 'Op mijn volglijst';
+
+  @override
+  String get youthPyramidClearFilters => 'Filters wissen';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Niemand op dit niveau voldoet aan deze filters.';
+
+  @override
+  String get youthPyramidAscending => 'Oplopend';
+
+  @override
+  String get youthPyramidDescending => 'Aflopend';
 }

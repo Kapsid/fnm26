@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "ポットとシードは北米ランキングに基づく。",
   "newsNaQfNovemberBody": "11月に{opponent}とのホーム・アンド・アウェー。勝者は3月のファイナル4と{finals}へ直行し、敗者はその予備予選へ回る。",
   "newsNaPlayInTitle": "{cup} プレーイン：{opponent}",
-  "newsNaPlayInBody": "11月に{opponent}とのホーム・アンド・アウェー。勝者は{finals}の予備予選へ進み、敗者の道はここで終わる。"
+  "newsNaPlayInBody": "11月に{opponent}とのホーム・アンド・アウェー。勝者は{finals}の予備予選へ進み、敗者の道はここで終わる。",
+  "youthPyramidSortPromise": "有望度",
+  "youthPyramidFilters": "フィルター",
+  "youthPyramidAnyStars": "ポテンシャル指定なし",
+  "youthPyramidMinStars": "星: {count}+",
+  "youthPyramidBreakouts": "急成長",
+  "youthPyramidWatchedOnly": "ウォッチリスト入り",
+  "youthPyramidClearFilters": "フィルターを解除",
+  "youthPyramidNobodyMatches": "この年代にはフィルターに合う選手がいません。",
+  "youthPyramidAscending": "昇順",
+  "youthPyramidDescending": "降順"
 }

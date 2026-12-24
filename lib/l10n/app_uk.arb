@@ -6145,5 +6145,15 @@
   "tourNaRankingLine": "Кошики й посів за рейтингом Північної Америки.",
   "newsNaQfNovemberBody": "Два матчі з {opponent} у листопаді. Переможець виходить до «Фіналу чотирьох» у березні й одразу на {finals}, той, хто програв, до його попереднього раунду.",
   "newsNaPlayInTitle": "{cup}, плей-ін: {opponent}",
-  "newsNaPlayInBody": "Два матчі з {opponent} у листопаді. Переможець виходить до попереднього раунду турніру {finals}, шлях того, хто програв, закінчується тут."
+  "newsNaPlayInBody": "Два матчі з {opponent} у листопаді. Переможець виходить до попереднього раунду турніру {finals}, шлях того, хто програв, закінчується тут.",
+  "youthPyramidSortPromise": "Перспектива",
+  "youthPyramidFilters": "Фільтри",
+  "youthPyramidAnyStars": "Будь-який потенціал",
+  "youthPyramidMinStars": "Зірки: {count}+",
+  "youthPyramidBreakouts": "Прорив року",
+  "youthPyramidWatchedOnly": "У моєму списку спостереження",
+  "youthPyramidClearFilters": "Скинути фільтри",
+  "youthPyramidNobodyMatches": "На цьому рівні ніхто не відповідає цим фільтрам.",
+  "youthPyramidAscending": "За зростанням",
+  "youthPyramidDescending": "За спаданням"
 }
