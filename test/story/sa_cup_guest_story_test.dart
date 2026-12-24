@@ -9,6 +9,8 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
+import 'package:fnm/domain/services/competition/finals_participation.dart';
+import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/messages/sa_cup_invite_actions.dart';
@@ -182,8 +184,33 @@ void main() {
     );
 
     var tagged = false;
+    // A guest is never at home: every match of its cup is at the hosts'
+    // grounds, neutral, the hosts alone keeping their crowd (player report,
+    // 1.2.3: its matches were staged in its own confederation's host
+    // country, and a guest that hosted that one played them at home).
+    final hosts = WorldCupHosts.continentalHostsFor(
+      confederation: sa,
+      cycle: 0,
+      seed: invitedSeed,
+      nations: storyNations,
+      year: 2028,
+    );
+    var cupGames = 0;
     d.beforeMatch = (p) async {
-      if (p.fixture.date.year != 2028 || p.fixture.round != 'CGROUP') return;
+      final f = p.fixture;
+      if (f.date.year != 2028 ||
+          f.date.month < 6 ||
+          !FinalsRounds.continental.contains(f.round)) {
+        return;
+      }
+      cupGames++;
+      final at = '${f.round} ${f.homeNationId} v ${f.awayNationId}';
+      expect(p.neutralVenue, isTrue, reason: at);
+      expect(p.venueHostId, isNot(japan), reason: at);
+      expect(hosts, contains(p.ground.groundNationId), reason: at);
+      final opp = f.homeNationId == japan ? f.awayNationId : f.homeNationId;
+      expect(p.neutralGround, !hosts.contains(opp), reason: at);
+      if (f.round != 'CGROUP') return;
       final hub = await c.read(hubDataProvider(id).future);
       if (hub!.groupGuests.contains(japan)) tagged = true;
     };
@@ -213,6 +240,7 @@ void main() {
     ];
     expect(others, isEmpty, reason: '${others.map(describe)}');
     expect(tagged, isTrue, reason: 'the hub tags his nation a guest');
+    expect(cupGames, mine.length, reason: 'every cup match was staged');
     expect(await comp.hasHonour(id, cup, 2028), isTrue);
     expect(
       (await comp.messages(id)).where(
