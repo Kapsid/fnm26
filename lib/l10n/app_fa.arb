@@ -6120,5 +6120,16 @@
   "matchTinyCentralAsia": "آ.مرکزی",
   "tourZoneEastAsia": "شرق آسیا",
   "tourZoneCentralAsia": "آسیای مرکزی",
-  "newsRegionalWonTableBody": "با صدرنشینی در دور نهایی بالاتر از {opponent}، قهرمان {cup} شدید."
+  "newsRegionalWonTableBody": "با صدرنشینی در دور نهایی بالاتر از {opponent}، قهرمان {cup} شدید.",
+  "resultsStagePlayIn": "پلی‌این",
+  "compNcLowerLeague": "{cup}، لیگ {letter}",
+  "tourNaSeedsTitle": "مستقیم به یک‌چهارم نهایی",
+  "tourNaSwissNote": "گروه‌های شش‌تیمی: هر تیم چهار بازی دارد، دو در خانه و دو در خانهٔ حریف. دو تیم اول به یک‌چهارم نهایی می‌روند و پنجم و ششم سقوط می‌کنند.",
+  "tourNaLeagueFinals": "فینال‌های لیگ {letter}",
+  "tourNaRankingTab": "رده‌بندی",
+  "tourNaRankingTitle": "رده‌بندی آمریکای شمالی",
+  "tourNaRankingNote": "رده‌بندی خود منطقه برای همهٔ اعضا، از جمله اعضای وابسته: نتایج چهار سال، وزن‌دهی‌شده بر پایهٔ اهمیت و تازگی. لیگ‌ها، سیدها و چهار تیم سرگروه لیگ A و دور مقدماتی قهرمانی را تعیین می‌کند.",
+  "tourNaAssociate": "وابسته",
+  "tourNaPlayInNote": "پنجم و ششم لیگ A برابر برندگان و بهترین دوم لیگ C. برندگان به دور مقدماتی قهرمانی می‌روند.",
+  "tourNaRankingLine": "سیدبندی بر پایهٔ رده‌بندی آمریکای شمالی است."
 }

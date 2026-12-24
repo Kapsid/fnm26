@@ -491,7 +491,9 @@ class YouthSeasonService {
     final nations = await _ref
         .read(nationRepositoryProvider)
         .forCareer(careerId);
-    return _World({for (final n in nations) n.id: n});
+    // The world body's members: North America's associates field no youth
+    // sides (see Nation.isAssociate).
+    return _World({for (final n in worldMembers(nations)) n.id: n});
   }
 
   static DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);

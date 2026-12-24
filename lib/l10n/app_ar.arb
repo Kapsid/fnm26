@@ -6120,5 +6120,16 @@
   "matchTinyCentralAsia": "آ.الوسطى",
   "tourZoneEastAsia": "شرق آسيا",
   "tourZoneCentralAsia": "آسيا الوسطى",
-  "newsRegionalWonTableBody": "فزت بـ{cup} بعد تصدّر الدور النهائي متقدمًا على {opponent}."
+  "newsRegionalWonTableBody": "فزت بـ{cup} بعد تصدّر الدور النهائي متقدمًا على {opponent}.",
+  "resultsStagePlayIn": "الملحق التمهيدي",
+  "compNcLowerLeague": "{cup}، الدرجة {letter}",
+  "tourNaSeedsTitle": "مباشرة إلى ربع النهائي",
+  "tourNaSwissNote": "مجموعات من ستة: يلعب كل منتخب أربع مباريات، اثنتان على أرضه واثنتان خارجها. يتأهل الأولان إلى ربع النهائي ويهبط الخامس والسادس.",
+  "tourNaLeagueFinals": "نهائيات الدرجة {letter}",
+  "tourNaRankingTab": "التصنيف",
+  "tourNaRankingTitle": "تصنيف أمريكا الشمالية",
+  "tourNaRankingNote": "تصنيف المنطقة الخاص لجميع أعضائها بمن فيهم المنتسبون: نتائج أربع سنوات مرجّحة بأهمية المباراة وحداثتها. يحدد درجات كأس الأمم ومستوياتها والمصنفين الأربعة في الدرجة A والدور التمهيدي للبطولة.",
+  "tourNaAssociate": "منتسب",
+  "tourNaPlayInNote": "الخامس والسادس في الدرجة A ضد متصدري الدرجة C وأفضل ثانٍ. يتأهل الفائزون إلى الدور التمهيدي للبطولة.",
+  "tourNaRankingLine": "المستويات والمصنفون وفق تصنيف أمريكا الشمالية."
 }

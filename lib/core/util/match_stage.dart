@@ -97,6 +97,8 @@ abstract final class MatchStage {
     'QF' || 'NQF' || 'CQF' => l.matchTinyQuarterFinal,
     'SF' ||
     'NSF' ||
+    'NBSF' ||
+    'NCSF' ||
     'CSF' ||
     'POSF' ||
     'EPSF' ||
@@ -105,6 +107,8 @@ abstract final class MatchStage {
     'AFSF' => l.matchTinySemiFinal,
     'FINAL' ||
     'NFINAL' ||
+    'NBFINAL' ||
+    'NCFINAL' ||
     'CFINAL' ||
     'POFINAL' ||
     'EPFINAL' ||
@@ -119,6 +123,7 @@ abstract final class MatchStage {
     'AQPL1' ||
     'NPOL1' ||
     'NQF1' ||
+    'NPI1' ||
     'NAP1' => l.matchTinyFirstLeg,
     'AQ5L2' ||
     'EPL2' ||
@@ -126,8 +131,9 @@ abstract final class MatchStage {
     'AQPL2' ||
     'NPOL2' ||
     'NQF2' ||
+    'NPI2' ||
     'NAP2' => l.matchTinySecondLeg,
-    '3RD' || 'C3RD' || 'N3RD' => l.matchTinyThirdPlace,
+    '3RD' || 'C3RD' || 'N3RD' || 'NB3RD' || 'NC3RD' => l.matchTinyThirdPlace,
     _ => round,
   };
 
@@ -179,6 +185,16 @@ abstract final class MatchStage {
     'NQF2' => '${l.resultsStageQuarterFinal}, ${l.matchTinySecondLeg}',
     'NAP1' => '${l.resultsStagePrelimRound}, ${l.matchTinyFirstLeg}',
     'NAP2' => '${l.resultsStagePrelimRound}, ${l.matchTinySecondLeg}',
+    // Its Play-In and its League B and League C Finals (see
+    // `NaNationsCup`).
+    'NPI1' => '${l.resultsStagePlayIn}, ${l.matchTinyFirstLeg}',
+    'NPI2' => '${l.resultsStagePlayIn}, ${l.matchTinySecondLeg}',
+    'NBSF' => '${l.tourContLeagueChip('B')}, ${l.resultsStageSemiFinal}',
+    'NB3RD' => '${l.tourContLeagueChip('B')}, ${l.resultsStageThirdPlace}',
+    'NBFINAL' => '${l.tourContLeagueChip('B')}, ${l.resultsStageFinal}',
+    'NCSF' => '${l.tourContLeagueChip('C')}, ${l.resultsStageSemiFinal}',
+    'NC3RD' => '${l.tourContLeagueChip('C')}, ${l.resultsStageThirdPlace}',
+    'NCFINAL' => '${l.tourContLeagueChip('C')}, ${l.resultsStageFinal}',
     _ => round,
   };
 
@@ -468,6 +484,8 @@ abstract final class MatchStage {
       'QF' || 'NQF' || 'CQF' => l.matchTinyQuarterFinal,
       'SF' ||
       'NSF' ||
+      'NBSF' ||
+      'NCSF' ||
       'CSF' ||
       'POSF' ||
       'EPSF' ||
@@ -476,6 +494,8 @@ abstract final class MatchStage {
       'AFSF' => l.matchTinySemiFinal,
       'FINAL' ||
       'NFINAL' ||
+      'NBFINAL' ||
+      'NCFINAL' ||
       'CFINAL' ||
       'POFINAL' ||
       'EPFINAL' ||
@@ -484,9 +504,19 @@ abstract final class MatchStage {
       'AFFINAL' ||
       'OFINAL' => l.matchTinyFinal,
       'AQ4' => l.matchTinyFourthRound,
-      'AQ5L1' || 'EPL1' || 'NPOL1' || 'NQF1' || 'NAP1' => l.matchTinyFirstLeg,
-      'AQ5L2' || 'EPL2' || 'NPOL2' || 'NQF2' || 'NAP2' => l.matchTinySecondLeg,
-      '3RD' || 'C3RD' || 'N3RD' => l.matchTinyThirdPlace,
+      'AQ5L1' ||
+      'EPL1' ||
+      'NPOL1' ||
+      'NQF1' ||
+      'NPI1' ||
+      'NAP1' => l.matchTinyFirstLeg,
+      'AQ5L2' ||
+      'EPL2' ||
+      'NPOL2' ||
+      'NQF2' ||
+      'NPI2' ||
+      'NAP2' => l.matchTinySecondLeg,
+      '3RD' || 'C3RD' || 'N3RD' || 'NB3RD' || 'NC3RD' => l.matchTinyThirdPlace,
       _ => null,
     };
     final matchday = l.matchTinyMatchday(f.matchday);

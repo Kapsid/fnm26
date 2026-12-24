@@ -6120,5 +6120,16 @@
   "matchTinyCentralAsia": "Zentralas.",
   "tourZoneEastAsia": "OSTASIEN",
   "tourZoneCentralAsia": "ZENTRALASIEN",
-  "newsRegionalWonTableBody": "Du hast den Wettbewerb {cup} gewonnen und die Finalrunde vor {opponent} beendet."
+  "newsRegionalWonTableBody": "Du hast den Wettbewerb {cup} gewonnen und die Finalrunde vor {opponent} beendet.",
+  "resultsStagePlayIn": "Play-in",
+  "compNcLowerLeague": "{cup}, Liga {letter}",
+  "tourNaSeedsTitle": "Direkt im Viertelfinale",
+  "tourNaSwissNote": "Sechsergruppen: Jedes Team bestreitet vier Spiele, zwei daheim und zwei auswärts. Die ersten zwei erreichen das Viertelfinale, Fünfter und Sechster steigen ab.",
+  "tourNaLeagueFinals": "Finalrunde Liga {letter}",
+  "tourNaRankingTab": "Rangliste",
+  "tourNaRankingTitle": "Nordamerika-Rangliste",
+  "tourNaRankingNote": "Die eigene Rangliste der Region für alle Mitglieder, assoziierte eingeschlossen: vier Jahre Ergebnisse, gewichtet nach Bedeutung und Aktualität. Sie bestimmt Ligen, Töpfe und die vier gesetzten Teams der Liga A sowie die Vorrunde der Meisterschaft.",
+  "tourNaAssociate": "Assoziiert",
+  "tourNaPlayInNote": "Fünfter und Sechster der Liga A gegen die Gruppensieger und den besten Zweiten der Liga C. Die Sieger erreichen die Vorrunde der Meisterschaft.",
+  "tourNaRankingLine": "Töpfe und Setzliste folgen der Nordamerika-Rangliste."
 }

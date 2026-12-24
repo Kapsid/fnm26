@@ -63,11 +63,12 @@ qualifyingDrawProvider = FutureProvider.autoDispose
           .byId(arg.careerId);
       if (career == null) return null;
       final l = ref.watch(appLocalizationsProvider);
+      // The world body's members, as every qualifying draw reads them
+      // (North America's associates play none, see Nation.isAssociate).
       final nations = {
-        for (final n
-            in await ref
-                .watch(nationRepositoryProvider)
-                .forCareer(arg.careerId))
+        for (final n in worldMembers(
+          await ref.watch(nationRepositoryProvider).forCareer(arg.careerId),
+        ))
           n.id: n,
       };
       final conf = nations[career.nationId]?.confederation;

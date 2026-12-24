@@ -6120,5 +6120,16 @@
   "matchTinyCentralAsia": "中亚",
   "tourZoneEastAsia": "东亚",
   "tourZoneCentralAsia": "中亚",
-  "newsRegionalWonTableBody": "你赢得了{cup}，在决赛阶段排名第一，力压{opponent}。"
+  "newsRegionalWonTableBody": "你赢得了{cup}，在决赛阶段排名第一，力压{opponent}。",
+  "resultsStagePlayIn": "附加赛",
+  "compNcLowerLeague": "{cup} {letter}级联赛",
+  "tourNaSeedsTitle": "直接晋级四分之一决赛",
+  "tourNaSwissNote": "六队一组：每队踢四场，两个主场、两个客场。前两名晋级四分之一决赛，第五、第六名降级。",
+  "tourNaLeagueFinals": "{letter}级联赛总决赛",
+  "tourNaRankingTab": "排名",
+  "tourNaRankingTitle": "北美排名",
+  "tourNaRankingNote": "本地区为全体成员（包括准会员）编制的排名：四年的战绩，按比赛的分量和时间远近加权。它决定国家杯的级别、档位和A级联赛的四个种子队，以及锦标赛的预选赛。",
+  "tourNaAssociate": "准会员",
+  "tourNaPlayInNote": "A级联赛第五、第六名对阵C级联赛各组头名和成绩最好的小组第二。胜者进入锦标赛预选赛。",
+  "tourNaRankingLine": "分档和种子依据北美排名。"
 }

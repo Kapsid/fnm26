@@ -24658,4 +24658,45 @@ class AppLocalizationsRo extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Ai câștigat turneul $cup, terminând pe primul loc în turul final, înaintea echipei $opponent.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Liga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Direct în sferturi';
+
+  @override
+  String get tourNaSwissNote =>
+      'Grupe de câte șase: fiecare echipă joacă patru meciuri, două acasă și două în deplasare. Primele două merg în sferturi, a cincea și a șasea retrogradează.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Turneul final al Ligii $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Clasament';
+
+  @override
+  String get tourNaRankingTitle => 'Clasamentul Americii de Nord';
+
+  @override
+  String get tourNaRankingNote =>
+      'Clasamentul propriu al regiunii pentru toți membrii, inclusiv cei asociați: rezultatele a patru ani, ponderate după miză și prospețime. Stabilește ligile, urnele și cei patru capi de serie ai Ligii A, precum și turul preliminar al campionatului.';
+
+  @override
+  String get tourNaAssociate => 'Asociat';
+
+  @override
+  String get tourNaPlayInNote =>
+      'A cincea și a șasea din Liga A împotriva câștigătoarelor de grupă și a celei mai bune ocupante a locului doi din Liga C. Câștigătoarele merg în turul preliminar al campionatului.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Urnele și capii de serie urmează clasamentul Americii de Nord.';
 }

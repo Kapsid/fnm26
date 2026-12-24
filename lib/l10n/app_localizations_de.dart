@@ -24379,4 +24379,45 @@ class AppLocalizationsDe extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Du hast den Wettbewerb $cup gewonnen und die Finalrunde vor $opponent beendet.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Liga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Direkt im Viertelfinale';
+
+  @override
+  String get tourNaSwissNote =>
+      'Sechsergruppen: Jedes Team bestreitet vier Spiele, zwei daheim und zwei auswärts. Die ersten zwei erreichen das Viertelfinale, Fünfter und Sechster steigen ab.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Finalrunde Liga $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Rangliste';
+
+  @override
+  String get tourNaRankingTitle => 'Nordamerika-Rangliste';
+
+  @override
+  String get tourNaRankingNote =>
+      'Die eigene Rangliste der Region für alle Mitglieder, assoziierte eingeschlossen: vier Jahre Ergebnisse, gewichtet nach Bedeutung und Aktualität. Sie bestimmt Ligen, Töpfe und die vier gesetzten Teams der Liga A sowie die Vorrunde der Meisterschaft.';
+
+  @override
+  String get tourNaAssociate => 'Assoziiert';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Fünfter und Sechster der Liga A gegen die Gruppensieger und den besten Zweiten der Liga C. Die Sieger erreichen die Vorrunde der Meisterschaft.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Töpfe und Setzliste folgen der Nordamerika-Rangliste.';
 }

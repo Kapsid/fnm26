@@ -6120,5 +6120,16 @@
   "matchTinyCentralAsia": "中央アジア",
   "tourZoneEastAsia": "東アジア",
   "tourZoneCentralAsia": "中央アジア",
-  "newsRegionalWonTableBody": "{cup}で優勝した。決勝ラウンドで{opponent}を上回り首位。"
+  "newsRegionalWonTableBody": "{cup}で優勝した。決勝ラウンドで{opponent}を上回り首位。",
+  "resultsStagePlayIn": "プレーイン",
+  "compNcLowerLeague": "{cup} リーグ{letter}",
+  "tourNaSeedsTitle": "準々決勝へ直行",
+  "tourNaSwissNote": "6チームのグループ：各チームが4試合、ホーム2試合とアウェー2試合を戦う。上位2チームが準々決勝へ進み、5位と6位は降格。",
+  "tourNaLeagueFinals": "リーグ{letter}ファイナルズ",
+  "tourNaRankingTab": "ランキング",
+  "tourNaRankingTitle": "北米ランキング",
+  "tourNaRankingNote": "準会員を含む全加盟国を対象とした地域独自のランキング。4年間の結果を、試合の重要度と新しさで重み付けする。ネーションズカップのリーグ、ポット、リーグAの第1シード4チーム、選手権の予備予選を決める。",
+  "tourNaAssociate": "準会員",
+  "tourNaPlayInNote": "リーグAの5位と6位が、リーグCの各組1位と最も成績の良い2位と対戦。勝者は選手権の予備予選へ。",
+  "tourNaRankingLine": "ポットとシードは北米ランキングに基づく。"
 }

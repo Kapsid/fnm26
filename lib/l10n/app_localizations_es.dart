@@ -24339,4 +24339,45 @@ class AppLocalizationsEs extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Has ganado el torneo $cup al terminar primero en la fase final por delante de $opponent.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Repesca';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Liga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Directos a cuartos de final';
+
+  @override
+  String get tourNaSwissNote =>
+      'Grupos de seis: cada selección juega cuatro partidos, dos en casa y dos fuera. Los dos primeros pasan a cuartos; quinto y sexto descienden.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Finales de la Liga $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Clasificación';
+
+  @override
+  String get tourNaRankingTitle => 'Clasificación de Norteamérica';
+
+  @override
+  String get tourNaRankingNote =>
+      'La clasificación propia de la región para todos sus miembros, asociados incluidos: cuatro años de resultados ponderados por lo que estaba en juego y por su actualidad. Fija las ligas, los bombos y los cuatro cabezas de serie de la Liga A, y la ronda preliminar del campeonato.';
+
+  @override
+  String get tourNaAssociate => 'Asociado';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Quinto y sexto de la Liga A contra los ganadores y el mejor segundo de la Liga C. Los ganadores van a la ronda preliminar del campeonato.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Bombos y cabezas de serie según la clasificación de Norteamérica.';
 }

@@ -24336,4 +24336,45 @@ class AppLocalizationsEl extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Κατέκτησες τη διοργάνωση $cup, τερματίζοντας πρώτος στην τελική φάση μπροστά από $opponent.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Πλέι-ιν';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Λίγκα $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Απευθείας στους προημιτελικούς';
+
+  @override
+  String get tourNaSwissNote =>
+      'Όμιλοι των έξι: κάθε ομάδα δίνει τέσσερα παιχνίδια, δύο εντός και δύο εκτός. Οι δύο πρώτοι πάνε στους προημιτελικούς, ο πέμπτος και ο έκτος υποβιβάζονται.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Τελική φάση Λίγκας $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Κατάταξη';
+
+  @override
+  String get tourNaRankingTitle => 'Κατάταξη Βόρειας Αμερικής';
+
+  @override
+  String get tourNaRankingNote =>
+      'Η δική της κατάταξη της περιοχής για όλα τα μέλη, και τα συνδεδεμένα: αποτελέσματα τεσσάρων ετών, σταθμισμένα με τη σημασία και το πόσο πρόσφατα είναι. Ορίζει λίγκες, γκρουπ δυναμικότητας, τους τέσσερις πρώτους της Λίγκας A και τον προκαταρκτικό γύρο του πρωταθλήματος.';
+
+  @override
+  String get tourNaAssociate => 'Συνδεδεμένο';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Ο πέμπτος και ο έκτος της Λίγκας A απέναντι στους νικητές και τον καλύτερο δεύτερο της Λίγκας C. Οι νικητές πάνε στον προκαταρκτικό γύρο του πρωταθλήματος.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Γκρουπ και επικεφαλής ακολουθούν την κατάταξη Βόρειας Αμερικής.';
 }

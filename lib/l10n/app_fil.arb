@@ -6120,5 +6120,16 @@
   "matchTinyCentralAsia": "G. Asya",
   "tourZoneEastAsia": "SILANGANG ASYA",
   "tourZoneCentralAsia": "GITNANG ASYA",
-  "newsRegionalWonTableBody": "Nanalo ka sa {cup}, nangunguna sa huling yugto bago ang {opponent}."
+  "newsRegionalWonTableBody": "Nanalo ka sa {cup}, nangunguna sa huling yugto bago ang {opponent}.",
+  "resultsStagePlayIn": "Play-In",
+  "compNcLowerLeague": "{cup}, Liga {letter}",
+  "tourNaSeedsTitle": "Diretso sa quarterfinals",
+  "tourNaSwissNote": "Grupo ng anim: apat na laro ang bawat koponan, dalawa sa sariling bayan at dalawa sa labas. Ang nangungunang dalawa ay papasok sa quarterfinals; bababa ang ikalima at ikaanim.",
+  "tourNaLeagueFinals": "Finals ng Liga {letter}",
+  "tourNaRankingTab": "Ranggo",
+  "tourNaRankingTitle": "Ranggo ng Hilagang Amerika",
+  "tourNaRankingNote": "Ang sariling ranggo ng rehiyon sa lahat ng miyembro nito, kasama ang mga associate: apat na taon ng resulta, tinimbang ayon sa halaga ng laro at kung gaano kabago. Ito ang nagtatakda ng mga liga, pot at apat na seed ng Liga A, at ng preliminary round ng kampeonato.",
+  "tourNaAssociate": "Associate",
+  "tourNaPlayInNote": "Ikalima at ikaanim ng Liga A laban sa mga nanalo at pinakamahusay na pangalawa ng Liga C. Ang mga nanalo ay papasok sa preliminary round ng kampeonato.",
+  "tourNaRankingLine": "Ang mga pot at seed ay ayon sa ranggo ng Hilagang Amerika."
 }

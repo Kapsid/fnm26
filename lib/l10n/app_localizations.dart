@@ -37034,6 +37034,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You won the {cup}, finishing top of the final round ahead of {opponent}.'**
   String newsRegionalWonTableBody(String cup, String opponent);
+
+  /// Results stage: North America Nations Cup Play-In (League A's bottom sides against League C's best).
+  ///
+  /// In en, this message translates to:
+  /// **'Play-In'**
+  String get resultsStagePlayIn;
+
+  /// Honour name of a lower league's Finals of the North America Nations Cup, e.g. 'North America Nations Cup, League B'.
+  ///
+  /// In en, this message translates to:
+  /// **'{cup}, League {letter}'**
+  String compNcLowerLeague(String cup, String letter);
+
+  /// North America Nations Cup, League A: heading over the four seeds who skip the groups.
+  ///
+  /// In en, this message translates to:
+  /// **'Straight into the quarter-finals'**
+  String get tourNaSeedsTitle;
+
+  /// North America Nations Cup, League A: how its groups of six work.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups of six: each side plays four matches, two at home and two away. The top two reach the quarter-finals; fifth and sixth go down.'**
+  String get tourNaSwissNote;
+
+  /// North America Nations Cup: the Finals of a league (A, B or C).
+  ///
+  /// In en, this message translates to:
+  /// **'League {letter} Finals'**
+  String tourNaLeagueFinals(String letter);
+
+  /// North America Nations Cup screen: tab showing the region's own ranking.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranking'**
+  String get tourNaRankingTab;
+
+  /// Heading: the North America region's own ranking.
+  ///
+  /// In en, this message translates to:
+  /// **'North America ranking'**
+  String get tourNaRankingTitle;
+
+  /// North America ranking: what it is and what it decides.
+  ///
+  /// In en, this message translates to:
+  /// **'The region\'s own ranking of all its members, associates included: four years of results, weighted by what was at stake and how recent. It sets the Nations Cup\'s leagues, pots and League A\'s four seeds, and the championship\'s preliminary round.'**
+  String get tourNaRankingNote;
+
+  /// Badge: an associate member of the region (not a member of the world body; plays only the region's own competitions).
+  ///
+  /// In en, this message translates to:
+  /// **'Associate'**
+  String get tourNaAssociate;
+
+  /// North America Nations Cup: what the Play-In is.
+  ///
+  /// In en, this message translates to:
+  /// **'League A\'s fifth and sixth against League C\'s winners and best runner-up. The winners go to the championship\'s preliminary round.'**
+  String get tourNaPlayInNote;
+
+  /// North America Nations Cup, league tab: the draw follows the region's ranking.
+  ///
+  /// In en, this message translates to:
+  /// **'Pots and seeds follow the North America ranking.'**
+  String get tourNaRankingLine;
 }
 
 class _AppLocalizationsDelegate

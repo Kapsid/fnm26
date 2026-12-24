@@ -24253,4 +24253,45 @@ class AppLocalizationsFil extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Nanalo ka sa $cup, nangunguna sa huling yugto bago ang $opponent.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Play-In';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Liga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Diretso sa quarterfinals';
+
+  @override
+  String get tourNaSwissNote =>
+      'Grupo ng anim: apat na laro ang bawat koponan, dalawa sa sariling bayan at dalawa sa labas. Ang nangungunang dalawa ay papasok sa quarterfinals; bababa ang ikalima at ikaanim.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Finals ng Liga $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Ranggo';
+
+  @override
+  String get tourNaRankingTitle => 'Ranggo ng Hilagang Amerika';
+
+  @override
+  String get tourNaRankingNote =>
+      'Ang sariling ranggo ng rehiyon sa lahat ng miyembro nito, kasama ang mga associate: apat na taon ng resulta, tinimbang ayon sa halaga ng laro at kung gaano kabago. Ito ang nagtatakda ng mga liga, pot at apat na seed ng Liga A, at ng preliminary round ng kampeonato.';
+
+  @override
+  String get tourNaAssociate => 'Associate';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Ikalima at ikaanim ng Liga A laban sa mga nanalo at pinakamahusay na pangalawa ng Liga C. Ang mga nanalo ay papasok sa preliminary round ng kampeonato.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Ang mga pot at seed ay ayon sa ranggo ng Hilagang Amerika.';
 }

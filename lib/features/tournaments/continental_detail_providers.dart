@@ -525,7 +525,11 @@ continentalDrawProvider = FutureProvider.autoDispose.family<ContinentalDrawData?
     );
   } else {
     final members =
-        all.where((n) => n.confederation == key.confederation).toList()
+        all
+            .where(
+              (n) => n.confederation == key.confederation && !n.isAssociate,
+            )
+            .toList()
           ..sort((a, b) => rankOf(a).compareTo(rankOf(b)));
     qualifierIds = members.take(berths).map((n) => n.id).toList();
   }

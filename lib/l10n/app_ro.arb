@@ -6120,5 +6120,16 @@
   "matchTinyCentralAsia": "Asia Cen.",
   "tourZoneEastAsia": "ASIA DE EST",
   "tourZoneCentralAsia": "ASIA CENTRALĂ",
-  "newsRegionalWonTableBody": "Ai câștigat turneul {cup}, terminând pe primul loc în turul final, înaintea echipei {opponent}."
+  "newsRegionalWonTableBody": "Ai câștigat turneul {cup}, terminând pe primul loc în turul final, înaintea echipei {opponent}.",
+  "resultsStagePlayIn": "Play-in",
+  "compNcLowerLeague": "{cup}, Liga {letter}",
+  "tourNaSeedsTitle": "Direct în sferturi",
+  "tourNaSwissNote": "Grupe de câte șase: fiecare echipă joacă patru meciuri, două acasă și două în deplasare. Primele două merg în sferturi, a cincea și a șasea retrogradează.",
+  "tourNaLeagueFinals": "Turneul final al Ligii {letter}",
+  "tourNaRankingTab": "Clasament",
+  "tourNaRankingTitle": "Clasamentul Americii de Nord",
+  "tourNaRankingNote": "Clasamentul propriu al regiunii pentru toți membrii, inclusiv cei asociați: rezultatele a patru ani, ponderate după miză și prospețime. Stabilește ligile, urnele și cei patru capi de serie ai Ligii A, precum și turul preliminar al campionatului.",
+  "tourNaAssociate": "Asociat",
+  "tourNaPlayInNote": "A cincea și a șasea din Liga A împotriva câștigătoarelor de grupă și a celei mai bune ocupante a locului doi din Liga C. Câștigătoarele merg în turul preliminar al campionatului.",
+  "tourNaRankingLine": "Urnele și capii de serie urmează clasamentul Americii de Nord."
 }

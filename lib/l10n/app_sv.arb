@@ -6120,5 +6120,16 @@
   "matchTinyCentralAsia": "Centralas.",
   "tourZoneEastAsia": "ÖSTASIEN",
   "tourZoneCentralAsia": "CENTRALASIEN",
-  "newsRegionalWonTableBody": "Du har vunnit turneringen {cup} och slutade etta i slutomgången före {opponent}."
+  "newsRegionalWonTableBody": "Du har vunnit turneringen {cup} och slutade etta i slutomgången före {opponent}.",
+  "resultsStagePlayIn": "Play-in",
+  "compNcLowerLeague": "{cup}, Liga {letter}",
+  "tourNaSeedsTitle": "Direkt till kvartsfinal",
+  "tourNaSwissNote": "Grupper om sex: varje lag spelar fyra matcher, två hemma och två borta. De två bästa går till kvartsfinal, femma och sexa åker ur.",
+  "tourNaLeagueFinals": "Liga {letter}:s slutspel",
+  "tourNaRankingTab": "Rankning",
+  "tourNaRankingTitle": "Nordamerikas rankning",
+  "tourNaRankingNote": "Regionens egen rankning av alla medlemmar, associerade inräknade: fyra års resultat, viktade efter vad som stod på spel och hur färska de är. Den avgör Nations Cupens ligor, seedningsgrupper och Liga A:s fyra seedade lag samt mästerskapets inledande omgång.",
+  "tourNaAssociate": "Associerad",
+  "tourNaPlayInNote": "Femma och sexa i Liga A mot Liga C:s gruppvinnare och bästa tvåa. Vinnarna går till mästerskapets inledande omgång.",
+  "tourNaRankingLine": "Seedningen följer Nordamerikas rankning."
 }

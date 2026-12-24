@@ -24198,4 +24198,44 @@ class AppLocalizationsNb extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Dere har vunnet turneringen $cup og endte øverst i sluttrunden foran $opponent.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Liga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Rett til kvartfinalen';
+
+  @override
+  String get tourNaSwissNote =>
+      'Grupper på seks: hvert lag spiller fire kamper, to hjemme og to borte. De to beste går til kvartfinalen, femte- og sjetteplass rykker ned.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Liga $letter-sluttspillet';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Rangering';
+
+  @override
+  String get tourNaRankingTitle => 'Nord-Amerikas rangering';
+
+  @override
+  String get tourNaRankingNote =>
+      'Regionens egen rangering av alle medlemmene, assosierte inkludert: fire års resultater, vektet etter hva som sto på spill og hvor ferske de er. Den avgjør Nations Cupens ligaer, seedingsgrupper og Liga A sine fire seedede lag, og mesterskapets innledende runde.';
+
+  @override
+  String get tourNaAssociate => 'Assosiert';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Femte- og sjetteplass i Liga A mot Liga C sine gruppevinnere og beste toer. Vinnerne går til mesterskapets innledende runde.';
+
+  @override
+  String get tourNaRankingLine => 'Seedingen følger Nord-Amerikas rangering.';
 }

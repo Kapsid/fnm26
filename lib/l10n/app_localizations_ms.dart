@@ -24188,4 +24188,45 @@ class AppLocalizationsMs extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Anda menjuarai $cup sebagai pendahulu pusingan akhir di atas $opponent.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Liga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Terus ke suku akhir';
+
+  @override
+  String get tourNaSwissNote =>
+      'Kumpulan enam: setiap pasukan bermain empat perlawanan, dua di tempat sendiri dan dua di tempat lawan. Dua teratas mara ke suku akhir, tempat kelima dan keenam tersingkir ke bawah.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Final Liga $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Ranking';
+
+  @override
+  String get tourNaRankingTitle => 'Ranking Amerika Utara';
+
+  @override
+  String get tourNaRankingNote =>
+      'Ranking rantau sendiri untuk semua ahlinya, termasuk ahli bersekutu: keputusan empat tahun, ditimbang mengikut kepentingan dan kebaharuan. Ia menentukan liga, pot dan empat pilihan Liga A, serta pusingan awal kejohanan.';
+
+  @override
+  String get tourNaAssociate => 'Bersekutu';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Tempat kelima dan keenam Liga A menentang juara kumpulan dan naib juara terbaik Liga C. Pemenang mara ke pusingan awal kejohanan.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Pot dan pilihan mengikut ranking Amerika Utara.';
 }

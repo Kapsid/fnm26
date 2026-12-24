@@ -6120,5 +6120,16 @@
   "matchTinyCentralAsia": "Közép-Á.",
   "tourZoneEastAsia": "KELET-ÁZSIA",
   "tourZoneCentralAsia": "KÖZÉP-ÁZSIA",
-  "newsRegionalWonTableBody": "Megnyertétek a tornát ({cup}), a döntő körben a(z) {opponent} előtt végeztetek az élen."
+  "newsRegionalWonTableBody": "Megnyertétek a tornát ({cup}), a döntő körben a(z) {opponent} előtt végeztetek az élen.",
+  "resultsStagePlayIn": "Play-in",
+  "compNcLowerLeague": "{cup}, {letter} liga",
+  "tourNaSeedsTitle": "Egyenesen a negyeddöntőbe",
+  "tourNaSwissNote": "Hatos csoportok: minden csapat négy meccset játszik, kettőt otthon és kettőt idegenben. Az első kettő a negyeddöntőbe jut, az ötödik és a hatodik kiesik.",
+  "tourNaLeagueFinals": "A(z) {letter} liga döntői",
+  "tourNaRankingTab": "Rangsor",
+  "tourNaRankingTitle": "Észak-Amerika-rangsor",
+  "tourNaRankingNote": "A régió saját rangsora minden tagjáról, a társult tagokat is beleértve: négy év eredményei a tét és a frissesség szerint súlyozva. Ez dönti el a Nemzetek Kupája ligáit, kalapjait és az A liga négy kiemeltjét, valamint a bajnokság selejtezőkörét.",
+  "tourNaAssociate": "Társult",
+  "tourNaPlayInNote": "Az A liga ötödik és hatodik helyezettje a C liga csoportgyőztesei és legjobb második helyezettje ellen. A győztesek a bajnokság selejtezőkörébe jutnak.",
+  "tourNaRankingLine": "A kalapok és kiemeltek az Észak-Amerika-rangsort követik."
 }

@@ -24576,4 +24576,45 @@ class AppLocalizationsSr extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Освојио си турнир $cup, завршни круг си завршио на врху испред $opponent.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Плеј-ин';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Лига $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Директно у четвртфинале';
+
+  @override
+  String get tourNaSwissNote =>
+      'Групе од шест: свака репрезентација игра четири утакмице, две код куће и две у гостима. Прве две иду у четвртфинале, пета и шеста испадају.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Завршни турнир Лиге $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Ранг-листа';
+
+  @override
+  String get tourNaRankingTitle => 'Ранг-листа Северне Америке';
+
+  @override
+  String get tourNaRankingNote =>
+      'Сопствена ранг-листа региона за све чланице, укључујући придружене: резултати четири године, пондерисани по значају и свежини. Одређује лиге, шешире и четири носиоца Лиге A, као и претколо првенства.';
+
+  @override
+  String get tourNaAssociate => 'Придружена';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Пета и шеста из Лиге A против победника и најбоље друге из Лиге C. Победници иду у претколо првенства.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Шешири и носиоци према ранг-листи Северне Америке.';
 }

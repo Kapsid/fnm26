@@ -24109,4 +24109,44 @@ class AppLocalizationsHi extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'आपने $cup जीत लिया, अंतिम दौर में $opponent से आगे रहकर शीर्ष पर।';
   }
+
+  @override
+  String get resultsStagePlayIn => 'प्ले-इन';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, लीग $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'सीधे क्वार्टर फ़ाइनल में';
+
+  @override
+  String get tourNaSwissNote =>
+      'छह-छह के समूह: हर टीम चार मैच खेलती है, दो घर पर और दो बाहर। शीर्ष दो क्वार्टर फ़ाइनल में जाते हैं, पाँचवीं और छठी टीम नीचे जाती है।';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'लीग $letter फ़ाइनल्स';
+  }
+
+  @override
+  String get tourNaRankingTab => 'रैंकिंग';
+
+  @override
+  String get tourNaRankingTitle => 'उत्तर अमेरिका रैंकिंग';
+
+  @override
+  String get tourNaRankingNote =>
+      'क्षेत्र की अपनी रैंकिंग, सभी सदस्यों की, सहयोगी सदस्य भी: चार साल के नतीजे, दांव और ताज़गी के हिसाब से भारित। यही नेशंस कप की लीग, पॉट और लीग A के चार सीडेड तय करती है, और चैंपियनशिप का प्रारंभिक दौर भी।';
+
+  @override
+  String get tourNaAssociate => 'सहयोगी';
+
+  @override
+  String get tourNaPlayInNote =>
+      'लीग A की पाँचवीं और छठी टीम बनाम लीग C के विजेता और सबसे अच्छी दूसरी टीम। विजेता चैंपियनशिप के प्रारंभिक दौर में जाते हैं।';
+
+  @override
+  String get tourNaRankingLine => 'पॉट और सीडिंग उत्तर अमेरिका रैंकिंग से।';
 }

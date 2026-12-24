@@ -24323,4 +24323,45 @@ class AppLocalizationsIt extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Hai vinto il torneo $cup chiudendo in testa la fase finale davanti a $opponent.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Lega $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Direttamente ai quarti di finale';
+
+  @override
+  String get tourNaSwissNote =>
+      'Gironi da sei: ogni squadra gioca quattro partite, due in casa e due in trasferta. Le prime due vanno ai quarti, quinta e sesta retrocedono.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Finali della Lega $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Ranking';
+
+  @override
+  String get tourNaRankingTitle => 'Ranking del Nord America';
+
+  @override
+  String get tourNaRankingNote =>
+      'Il ranking della regione per tutti i suoi membri, associati compresi: quattro anni di risultati, pesati secondo la posta in palio e la loro recenza. Decide leghe, fasce e le quattro teste di serie della Lega A, oltre al turno preliminare del campionato.';
+
+  @override
+  String get tourNaAssociate => 'Associata';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Quinta e sesta della Lega A contro le vincitrici e la migliore seconda della Lega C. Le vincitrici vanno al turno preliminare del campionato.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Fasce e teste di serie secondo il ranking del Nord America.';
 }

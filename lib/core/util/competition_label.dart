@@ -9,6 +9,8 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/continental_edition_years.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
+import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
@@ -216,6 +218,14 @@ Map<String, String> _byEnglishName(AppLocalizations l) => {
   'Friendlies': l.compFriendlies,
   'Nations Cup': l.compNationsCup,
   NationsCups.northAmerica: l.compNorthAmericaNationsCup,
+  // Its League B and League C Finals, honours of their own (see
+  // NaNationsCup.lowerHonourName).
+  for (final tier in const [1, 2])
+    NaNationsCup.lowerHonourName(NationsCups.northAmerica, tier): l
+        .compNcLowerLeague(
+          l.compNorthAmericaNationsCup,
+          NationsCup.leagueLetter(tier),
+        ),
   NationsCups.africa: l.compAfricanNationsCup,
   'Continental Clash': l.compContinentalClash,
   RegionalCups.gulf.name: l.compGulfCup,

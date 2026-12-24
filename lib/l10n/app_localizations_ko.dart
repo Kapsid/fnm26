@@ -23448,4 +23448,44 @@ class AppLocalizationsKo extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return '$cup에서 우승했습니다. 최종 라운드에서 $opponent를 제치고 1위를 차지했습니다.';
   }
+
+  @override
+  String get resultsStagePlayIn => '플레이인';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup 리그 $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => '8강 직행';
+
+  @override
+  String get tourNaSwissNote =>
+      '6개 팀 조: 각 팀이 홈 2경기, 원정 2경기 등 4경기를 치른다. 상위 2팀은 8강에 오르고 5위와 6위는 강등된다.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return '리그 $letter 파이널스';
+  }
+
+  @override
+  String get tourNaRankingTab => '랭킹';
+
+  @override
+  String get tourNaRankingTitle => '북중미 랭킹';
+
+  @override
+  String get tourNaRankingNote =>
+      '준회원을 포함한 모든 회원을 대상으로 한 지역 자체 랭킹. 4년간의 결과를 경기의 비중과 최근성에 따라 가중한다. 네이션스컵의 리그, 포트, 리그 A의 시드 4팀과 선수권 예비 라운드를 정한다.';
+
+  @override
+  String get tourNaAssociate => '준회원';
+
+  @override
+  String get tourNaPlayInNote =>
+      '리그 A 5위와 6위가 리그 C 조 1위 팀들과 최우수 2위 팀을 상대한다. 승자는 선수권 예비 라운드로 간다.';
+
+  @override
+  String get tourNaRankingLine => '포트와 시드는 북중미 랭킹을 따른다.';
 }

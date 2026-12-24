@@ -24148,4 +24148,45 @@ class AppLocalizationsHu extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Megnyertétek a tornát ($cup), a döntő körben a(z) $opponent előtt végeztetek az élen.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, $letter liga';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Egyenesen a negyeddöntőbe';
+
+  @override
+  String get tourNaSwissNote =>
+      'Hatos csoportok: minden csapat négy meccset játszik, kettőt otthon és kettőt idegenben. Az első kettő a negyeddöntőbe jut, az ötödik és a hatodik kiesik.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'A(z) $letter liga döntői';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Rangsor';
+
+  @override
+  String get tourNaRankingTitle => 'Észak-Amerika-rangsor';
+
+  @override
+  String get tourNaRankingNote =>
+      'A régió saját rangsora minden tagjáról, a társult tagokat is beleértve: négy év eredményei a tét és a frissesség szerint súlyozva. Ez dönti el a Nemzetek Kupája ligáit, kalapjait és az A liga négy kiemeltjét, valamint a bajnokság selejtezőkörét.';
+
+  @override
+  String get tourNaAssociate => 'Társult';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Az A liga ötödik és hatodik helyezettje a C liga csoportgyőztesei és legjobb második helyezettje ellen. A győztesek a bajnokság selejtezőkörébe jutnak.';
+
+  @override
+  String get tourNaRankingLine =>
+      'A kalapok és kiemeltek az Észak-Amerika-rangsort követik.';
 }

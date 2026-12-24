@@ -6120,5 +6120,16 @@
   "matchTinyCentralAsia": "Ásia Cen.",
   "tourZoneEastAsia": "ÁSIA ORIENTAL",
   "tourZoneCentralAsia": "ÁSIA CENTRAL",
-  "newsRegionalWonTableBody": "Você venceu o torneio {cup}, terminando em primeiro na fase final à frente de {opponent}."
+  "newsRegionalWonTableBody": "Você venceu o torneio {cup}, terminando em primeiro na fase final à frente de {opponent}.",
+  "resultsStagePlayIn": "Play-in",
+  "compNcLowerLeague": "{cup}, Liga {letter}",
+  "tourNaSeedsTitle": "Diretamente aos quartos de final",
+  "tourNaSwissNote": "Grupos de seis: cada seleção joga quatro partidas, duas em casa e duas fora. Os dois primeiros vão aos quartos de final; quinto e sexto são rebaixados.",
+  "tourNaLeagueFinals": "Finais da Liga {letter}",
+  "tourNaRankingTab": "Ranking",
+  "tourNaRankingTitle": "Ranking da América do Norte",
+  "tourNaRankingNote": "O ranking próprio da região para todos os membros, associados incluídos: quatro anos de resultados, ponderados pelo que estava em jogo e pela atualidade. Define as ligas, os potes e os quatro cabeças de chave da Liga A, além da fase preliminar do campeonato.",
+  "tourNaAssociate": "Associado",
+  "tourNaPlayInNote": "Quinto e sexto da Liga A contra os vencedores e o melhor segundo da Liga C. Os vencedores vão à fase preliminar do campeonato.",
+  "tourNaRankingLine": "Potes e cabeças de chave seguem o ranking da América do Norte."
 }

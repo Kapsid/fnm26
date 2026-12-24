@@ -24638,4 +24638,45 @@ class AppLocalizationsSk extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Vyhrali ste turnaj $cup, finálovú skupinu ste ovládli pred tímom $opponent.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, liga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Priamo do štvrťfinále';
+
+  @override
+  String get tourNaSwissNote =>
+      'Skupiny po šesť: každý tím odohrá štyri zápasy, dva doma a dva vonku. Prví dvaja postupujú do štvrťfinále, piaty a šiesty zostupujú.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Finále ligy $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Rebríček';
+
+  @override
+  String get tourNaRankingTitle => 'Rebríček Severnej Ameriky';
+
+  @override
+  String get tourNaRankingNote =>
+      'Vlastný rebríček regiónu pre všetkých jeho členov vrátane pridružených: výsledky štyroch rokov vážené podľa toho, o čo išlo a aké sú čerstvé. Určuje ligy, koše a štyroch nasadených ligy A, ako aj predkolo majstrovstiev.';
+
+  @override
+  String get tourNaAssociate => 'Pridružený';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Piaty a šiesty z ligy A proti víťazom ligy C a najlepšiemu druhému. Víťazi idú do predkola majstrovstiev.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Koše a nasadenie podľa rebríčka Severnej Ameriky.';
 }

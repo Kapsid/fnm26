@@ -18,6 +18,7 @@ import 'package:fnm/domain/services/player/discipline.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/federation/building_split.dart';
@@ -1049,7 +1050,7 @@ List<Player> _xiFrom(List<Player> pool, List<int?> ids) {
 /// ordinary nights.
 bool _isKnockout(String? round) {
   if (round == null) return false;
-  const knockouts = {
+  final knockouts = {
     'R32',
     'R16',
     'QF',
@@ -1069,6 +1070,8 @@ bool _isKnockout(String? round) {
     'NFINAL',
     'NPOL1',
     'NPOL2',
+    // North America's League B and League C Finals (see NaNationsCup).
+    ...NaNationsCup.lowerFinalsRounds,
   };
   return knockouts.contains(round);
 }

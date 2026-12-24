@@ -24119,4 +24119,45 @@ class AppLocalizationsTr extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return '$cup şampiyonu oldun, final turunu $opponent önünde zirvede bitirdin.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, $letter Ligi';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Doğrudan çeyrek finale';
+
+  @override
+  String get tourNaSwissNote =>
+      'Altılı gruplar: her takım biri içeride biri dışarıda olmak üzere ikişer, toplam dört maç oynar. İlk iki çeyrek finale çıkar, beşinci ve altıncı küme düşer.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return '$letter Ligi finalleri';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Sıralama';
+
+  @override
+  String get tourNaRankingTitle => 'Kuzey Amerika sıralaması';
+
+  @override
+  String get tourNaRankingNote =>
+      'Bölgenin tüm üyeleri için kendi sıralaması, ortak üyeler dahil: dört yılın sonuçları, maçın önemine ve yakınlığına göre ağırlıklı. Uluslar Kupası liglerini, torbalarını ve A Ligi\'nin dört seribaşını, ayrıca şampiyonanın ön elemesini belirler.';
+
+  @override
+  String get tourNaAssociate => 'Ortak üye';
+
+  @override
+  String get tourNaPlayInNote =>
+      'A Ligi\'nin beşincisi ve altıncısı, C Ligi grup birincileri ve en iyi ikinciye karşı. Kazananlar şampiyonanın ön elemesine gider.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Torbalar ve seribaşları Kuzey Amerika sıralamasına göre.';
 }

@@ -6120,5 +6120,16 @@
   "matchTinyCentralAsia": "K-Aasia",
   "tourZoneEastAsia": "ITÄ-AASIA",
   "tourZoneCentralAsia": "KESKI-AASIA",
-  "newsRegionalWonTableBody": "Voititte turnauksen {cup}, loppusarjan kärjessä ennen joukkuetta {opponent}."
+  "newsRegionalWonTableBody": "Voititte turnauksen {cup}, loppusarjan kärjessä ennen joukkuetta {opponent}.",
+  "resultsStagePlayIn": "Play-in",
+  "compNcLowerLeague": "{cup}, Liiga {letter}",
+  "tourNaSeedsTitle": "Suoraan puolivälieriin",
+  "tourNaSwissNote": "Kuuden joukkueen lohkot: jokainen pelaa neljä ottelua, kaksi kotona ja kaksi vieraissa. Kaksi parasta pääsee puolivälieriin, viides ja kuudes putoavat.",
+  "tourNaLeagueFinals": "Liiga {letter}:n loppuottelut",
+  "tourNaRankingTab": "Ranking",
+  "tourNaRankingTitle": "Pohjois-Amerikan ranking",
+  "tourNaRankingNote": "Alueen oma ranking kaikista jäsenistä liitännäisjäsenet mukaan lukien: neljän vuoden tulokset painotettuina panoksen ja tuoreuden mukaan. Se ratkaisee Nations Cupin liigat, ruukut ja Liiga A:n neljä siemenjoukkuetta sekä mestaruuden alkukierroksen.",
+  "tourNaAssociate": "Liitännäisjäsen",
+  "tourNaPlayInNote": "Liiga A:n viides ja kuudes vastaan Liiga C:n lohkovoittajat ja paras kakkonen. Voittajat pääsevät mestaruuden alkukierrokselle.",
+  "tourNaRankingLine": "Ruukut ja sijoitukset Pohjois-Amerikan rankingin mukaan."
 }

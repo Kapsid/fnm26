@@ -24557,4 +24557,45 @@ class AppLocalizationsHr extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Osvojili ste turnir $cup, završni krug ste završili na vrhu ispred $opponent.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Doigravanje';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Liga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Izravno u četvrtfinale';
+
+  @override
+  String get tourNaSwissNote =>
+      'Skupine od šest: svaka momčad igra četiri utakmice, dvije kod kuće i dvije u gostima. Prve dvije idu u četvrtfinale, peta i šesta ispadaju.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Završnica Lige $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Ljestvica';
+
+  @override
+  String get tourNaRankingTitle => 'Ljestvica Sjeverne Amerike';
+
+  @override
+  String get tourNaRankingNote =>
+      'Vlastita ljestvica regije za sve njezine članice, uključujući pridružene: rezultati četiri godine, ponderirani prema važnosti i svježini. Određuje lige, šešire i četiri nositelja Lige A te pretkolo prvenstva.';
+
+  @override
+  String get tourNaAssociate => 'Pridružena';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Peta i šesta iz Lige A protiv pobjednika i najbolje druge iz Lige C. Pobjednici idu u pretkolo prvenstva.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Šeširi i nositelji prema ljestvici Sjeverne Amerike.';
 }

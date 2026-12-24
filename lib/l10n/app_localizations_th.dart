@@ -23831,4 +23831,44 @@ class AppLocalizationsTh extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'คุณคว้าแชมป์ $cup โดยจบอันดับหนึ่งของรอบสุดท้ายเหนือ $opponent';
   }
+
+  @override
+  String get resultsStagePlayIn => 'เพลย์อิน';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup ลีก $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'เข้ารอบก่อนรองชนะเลิศโดยตรง';
+
+  @override
+  String get tourNaSwissNote =>
+      'กลุ่มละหกทีม: แต่ละทีมเตะสี่นัด เหย้าสองนัดและเยือนสองนัด สองอันดับแรกเข้ารอบก่อนรองชนะเลิศ อันดับห้าและหกตกชั้น';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'รอบสุดท้ายลีก $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'อันดับ';
+
+  @override
+  String get tourNaRankingTitle => 'อันดับอเมริกาเหนือ';
+
+  @override
+  String get tourNaRankingNote =>
+      'อันดับของภูมิภาคเองสำหรับสมาชิกทั้งหมด รวมสมาชิกสมทบ: ผลงานสี่ปี ถ่วงน้ำหนักตามความสำคัญและความใหม่ ใช้กำหนดลีก โถ และทีมวางสี่ทีมของลีก A รวมถึงรอบเบื้องต้นของการแข่งขันชิงแชมป์';
+
+  @override
+  String get tourNaAssociate => 'สมาชิกสมทบ';
+
+  @override
+  String get tourNaPlayInNote =>
+      'อันดับห้าและหกของลีก A พบแชมป์กลุ่มและรองแชมป์ที่ดีที่สุดของลีก C ผู้ชนะไปเล่นรอบเบื้องต้นของการแข่งขันชิงแชมป์';
+
+  @override
+  String get tourNaRankingLine => 'โถและทีมวางเป็นไปตามอันดับอเมริกาเหนือ';
 }

@@ -6120,5 +6120,16 @@
   "matchTinyCentralAsia": "AS Teng.",
   "tourZoneEastAsia": "ASIA TIMUR",
   "tourZoneCentralAsia": "ASIA TENGAH",
-  "newsRegionalWonTableBody": "Anda menjuarai {cup} sebagai pemuncak babak final di atas {opponent}."
+  "newsRegionalWonTableBody": "Anda menjuarai {cup} sebagai pemuncak babak final di atas {opponent}.",
+  "resultsStagePlayIn": "Play-in",
+  "compNcLowerLeague": "{cup}, Liga {letter}",
+  "tourNaSeedsTitle": "Langsung ke perempat final",
+  "tourNaSwissNote": "Grup berisi enam: setiap tim memainkan empat laga, dua kandang dan dua tandang. Dua teratas lolos ke perempat final, peringkat kelima dan keenam terdegradasi.",
+  "tourNaLeagueFinals": "Final Liga {letter}",
+  "tourNaRankingTab": "Peringkat",
+  "tourNaRankingTitle": "Peringkat Amerika Utara",
+  "tourNaRankingNote": "Peringkat milik kawasan untuk seluruh anggotanya, termasuk anggota asosiasi: hasil empat tahun, ditimbang menurut taruhannya dan seberapa baru. Peringkat ini menentukan liga, pot, empat unggulan Liga A, serta babak pendahuluan kejuaraan.",
+  "tourNaAssociate": "Asosiasi",
+  "tourNaPlayInNote": "Peringkat kelima dan keenam Liga A melawan juara grup dan runner-up terbaik Liga C. Pemenangnya melaju ke babak pendahuluan kejuaraan.",
+  "tourNaRankingLine": "Pot dan unggulan mengikuti peringkat Amerika Utara."
 }

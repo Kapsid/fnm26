@@ -24286,4 +24286,45 @@ class AppLocalizationsBg extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Спечелихте турнира $cup, завършвайки първи във финалния кръг пред $opponent.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Плейин';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Лига $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Директно на четвъртфинал';
+
+  @override
+  String get tourNaSwissNote =>
+      'Групи от шест: всеки отбор играе четири мача, два като домакин и два като гост. Първите двама продължават на четвъртфинал, петият и шестият изпадат.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Финали на Лига $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Ранглиста';
+
+  @override
+  String get tourNaRankingTitle => 'Ранглиста на Северна Америка';
+
+  @override
+  String get tourNaRankingNote =>
+      'Собствената ранглиста на региона за всички членове, включително асоциираните: резултати от четири години, претеглени според значението и давността. Тя определя лигите, урните и четиримата поставени в Лига A, както и предварителния кръг на първенството.';
+
+  @override
+  String get tourNaAssociate => 'Асоцииран';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Петият и шестият от Лига A срещу победителите и най-добрия втори от Лига C. Победителите отиват в предварителния кръг на първенството.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Урните и поставените следват ранглистата на Северна Америка.';
 }

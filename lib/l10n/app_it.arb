@@ -6120,5 +6120,16 @@
   "matchTinyCentralAsia": "Asia Cen.",
   "tourZoneEastAsia": "ASIA ORIENTALE",
   "tourZoneCentralAsia": "ASIA CENTRALE",
-  "newsRegionalWonTableBody": "Hai vinto il torneo {cup} chiudendo in testa la fase finale davanti a {opponent}."
+  "newsRegionalWonTableBody": "Hai vinto il torneo {cup} chiudendo in testa la fase finale davanti a {opponent}.",
+  "resultsStagePlayIn": "Play-in",
+  "compNcLowerLeague": "{cup}, Lega {letter}",
+  "tourNaSeedsTitle": "Direttamente ai quarti di finale",
+  "tourNaSwissNote": "Gironi da sei: ogni squadra gioca quattro partite, due in casa e due in trasferta. Le prime due vanno ai quarti, quinta e sesta retrocedono.",
+  "tourNaLeagueFinals": "Finali della Lega {letter}",
+  "tourNaRankingTab": "Ranking",
+  "tourNaRankingTitle": "Ranking del Nord America",
+  "tourNaRankingNote": "Il ranking della regione per tutti i suoi membri, associati compresi: quattro anni di risultati, pesati secondo la posta in palio e la loro recenza. Decide leghe, fasce e le quattro teste di serie della Lega A, oltre al turno preliminare del campionato.",
+  "tourNaAssociate": "Associata",
+  "tourNaPlayInNote": "Quinta e sesta della Lega A contro le vincitrici e la migliore seconda della Lega C. Le vincitrici vanno al turno preliminare del campionato.",
+  "tourNaRankingLine": "Fasce e teste di serie secondo il ranking del Nord America."
 }

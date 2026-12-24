@@ -6120,5 +6120,16 @@
   "matchTinyCentralAsia": "Asie cent.",
   "tourZoneEastAsia": "ASIE DE L'EST",
   "tourZoneCentralAsia": "ASIE CENTRALE",
-  "newsRegionalWonTableBody": "Vous remportez la compétition {cup} en terminant en tête de la phase finale devant {opponent}."
+  "newsRegionalWonTableBody": "Vous remportez la compétition {cup} en terminant en tête de la phase finale devant {opponent}.",
+  "resultsStagePlayIn": "Barrages d'accession",
+  "compNcLowerLeague": "{cup}, Ligue {letter}",
+  "tourNaSeedsTitle": "Directement en quarts de finale",
+  "tourNaSwissNote": "Groupes de six : chaque équipe joue quatre matchs, deux à domicile et deux à l'extérieur. Les deux premiers vont en quarts de finale, le cinquième et le sixième descendent.",
+  "tourNaLeagueFinals": "Finales de la Ligue {letter}",
+  "tourNaRankingTab": "Classement",
+  "tourNaRankingTitle": "Classement de l'Amérique du Nord",
+  "tourNaRankingNote": "Le classement propre à la région pour tous ses membres, associés compris : quatre ans de résultats, pondérés selon l'enjeu et l'ancienneté. Il fixe les ligues, les chapeaux et les quatre têtes de série de la Ligue A, ainsi que le tour préliminaire du championnat.",
+  "tourNaAssociate": "Associé",
+  "tourNaPlayInNote": "Le cinquième et le sixième de la Ligue A contre les vainqueurs de groupe et le meilleur deuxième de la Ligue C. Les vainqueurs vont au tour préliminaire du championnat.",
+  "tourNaRankingLine": "Chapeaux et têtes de série selon le classement de l'Amérique du Nord."
 }

@@ -9,6 +9,7 @@ import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/services/competition/cross_group.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/services/ranking/na_ranking.dart';
 
 /// One finished league group, as the ladder reads it: which league it belongs
 /// to, and the rows of the side that won it and the side that finished last.
@@ -111,7 +112,17 @@ abstract final class NationsCup {
     }
     final tiers = <int, int>{};
     for (final MapEntry(key: conf, value: list) in byConf.entries) {
-      final sorted = [...list]..sort((a, b) => rankOf(a).compareTo(rankOf(b)));
+      // North America holding its associates is seeded off its own ranking
+      // (see NaRanking), as the real region's leagues are; every other
+      // ladder, and the region's older world, off the world ranking.
+      final regional =
+          conf == Confederation.northAmerica && list.any((n) => n.isAssociate);
+      final sorted = [...list]
+        ..sort(
+          (a, b) => regional
+              ? NaRanking.seedOf(b).compareTo(NaRanking.seedOf(a))
+              : rankOf(a).compareTo(rankOf(b)),
+        );
       _slice(
         [for (final n in sorted) n.id],
         leagueSizes(conf, sorted.length),

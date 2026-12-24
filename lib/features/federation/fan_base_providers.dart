@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/federation/stadiums2/fan_base.dart';
 import 'package:fnm/domain/services/ranking/elo.dart';
@@ -63,9 +64,9 @@ Future<bool> updateFanBase(Ref ref, int careerId) async {
           s.rank!,
     ]);
     if (lagged == null) return false;
-    final nations = await ref
-        .read(nationRepositoryProvider)
-        .forCareer(careerId);
+    final nations = worldMembers(
+      await ref.read(nationRepositoryProvider).forCareer(careerId),
+    );
     final i = nations.indexWhere((n) => n.id == nationId);
     if (i < 0) return false;
     final seed = {

@@ -6120,5 +6120,16 @@
   "matchTinyCentralAsia": "St. Asie",
   "tourZoneEastAsia": "VÝCHODNÍ ASIE",
   "tourZoneCentralAsia": "STŘEDNÍ ASIE",
-  "newsRegionalWonTableBody": "Vyhráli jste turnaj {cup}, finálovou skupinu jste ovládli před týmem {opponent}."
+  "newsRegionalWonTableBody": "Vyhráli jste turnaj {cup}, finálovou skupinu jste ovládli před týmem {opponent}.",
+  "resultsStagePlayIn": "Play-in",
+  "compNcLowerLeague": "{cup}, liga {letter}",
+  "tourNaSeedsTitle": "Rovnou do čtvrtfinále",
+  "tourNaSwissNote": "Skupiny po šesti: každý tým odehraje čtyři zápasy, dva doma a dva venku. První dva postupují do čtvrtfinále, pátý a šestý sestupují.",
+  "tourNaLeagueFinals": "Finále ligy {letter}",
+  "tourNaRankingTab": "Žebříček",
+  "tourNaRankingTitle": "Žebříček Severní Ameriky",
+  "tourNaRankingNote": "Vlastní žebříček regionu pro všechny jeho členy včetně přidružených: výsledky čtyř let vážené podle toho, oč šlo a jak jsou čerstvé. Určuje ligy, koše a čtyři nasazené ligy A Ligy národů i předkolo mistrovství.",
+  "tourNaAssociate": "Přidružený",
+  "tourNaPlayInNote": "Pátý a šestý z ligy A proti vítězům ligy C a nejlepšímu druhému. Vítězové jdou do předkola mistrovství.",
+  "tourNaRankingLine": "Koše a nasazení podle žebříčku Severní Ameriky."
 }

@@ -24255,4 +24255,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'You won the $cup, finishing top of the final round ahead of $opponent.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Play-In';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, League $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Straight into the quarter-finals';
+
+  @override
+  String get tourNaSwissNote =>
+      'Groups of six: each side plays four matches, two at home and two away. The top two reach the quarter-finals; fifth and sixth go down.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'League $letter Finals';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Ranking';
+
+  @override
+  String get tourNaRankingTitle => 'North America ranking';
+
+  @override
+  String get tourNaRankingNote =>
+      'The region\'s own ranking of all its members, associates included: four years of results, weighted by what was at stake and how recent. It sets the Nations Cup\'s leagues, pots and League A\'s four seeds, and the championship\'s preliminary round.';
+
+  @override
+  String get tourNaAssociate => 'Associate';
+
+  @override
+  String get tourNaPlayInNote =>
+      'League A\'s fifth and sixth against League C\'s winners and best runner-up. The winners go to the championship\'s preliminary round.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Pots and seeds follow the North America ranking.';
 }

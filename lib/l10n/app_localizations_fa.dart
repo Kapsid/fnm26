@@ -24182,4 +24182,45 @@ class AppLocalizationsFa extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'با صدرنشینی در دور نهایی بالاتر از $opponent، قهرمان $cup شدید.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'پلی‌این';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup، لیگ $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'مستقیم به یک‌چهارم نهایی';
+
+  @override
+  String get tourNaSwissNote =>
+      'گروه‌های شش‌تیمی: هر تیم چهار بازی دارد، دو در خانه و دو در خانهٔ حریف. دو تیم اول به یک‌چهارم نهایی می‌روند و پنجم و ششم سقوط می‌کنند.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'فینال‌های لیگ $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'رده‌بندی';
+
+  @override
+  String get tourNaRankingTitle => 'رده‌بندی آمریکای شمالی';
+
+  @override
+  String get tourNaRankingNote =>
+      'رده‌بندی خود منطقه برای همهٔ اعضا، از جمله اعضای وابسته: نتایج چهار سال، وزن‌دهی‌شده بر پایهٔ اهمیت و تازگی. لیگ‌ها، سیدها و چهار تیم سرگروه لیگ A و دور مقدماتی قهرمانی را تعیین می‌کند.';
+
+  @override
+  String get tourNaAssociate => 'وابسته';
+
+  @override
+  String get tourNaPlayInNote =>
+      'پنجم و ششم لیگ A برابر برندگان و بهترین دوم لیگ C. برندگان به دور مقدماتی قهرمانی می‌روند.';
+
+  @override
+  String get tourNaRankingLine =>
+      'سیدبندی بر پایهٔ رده‌بندی آمریکای شمالی است.';
 }

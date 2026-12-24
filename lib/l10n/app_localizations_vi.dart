@@ -24054,4 +24054,44 @@ class AppLocalizationsVi extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Bạn đã vô địch $cup, đứng đầu vòng chung kết trên $opponent.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Hạng $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Vào thẳng tứ kết';
+
+  @override
+  String get tourNaSwissNote =>
+      'Bảng sáu đội: mỗi đội đá bốn trận, hai trên sân nhà và hai trên sân khách. Hai đội đầu vào tứ kết, đội thứ năm và thứ sáu xuống hạng.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Vòng chung kết Hạng $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Xếp hạng';
+
+  @override
+  String get tourNaRankingTitle => 'Bảng xếp hạng Bắc Mỹ';
+
+  @override
+  String get tourNaRankingNote =>
+      'Bảng xếp hạng riêng của khu vực cho mọi thành viên, kể cả thành viên liên kết: kết quả bốn năm, có trọng số theo tầm quan trọng và độ gần đây. Nó quyết định các hạng đấu, nhóm hạt giống và bốn hạt giống của Hạng A, cùng vòng sơ loại của giải vô địch.';
+
+  @override
+  String get tourNaAssociate => 'Liên kết';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Đội thứ năm và thứ sáu của Hạng A gặp các đội nhất bảng và đội nhì xuất sắc nhất của Hạng C. Đội thắng vào vòng sơ loại của giải vô địch.';
+
+  @override
+  String get tourNaRankingLine => 'Nhóm hạt giống theo bảng xếp hạng Bắc Mỹ.';
 }

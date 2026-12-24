@@ -24335,4 +24335,45 @@ class AppLocalizationsPt extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Você venceu o torneio $cup, terminando em primeiro na fase final à frente de $opponent.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Liga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Diretamente aos quartos de final';
+
+  @override
+  String get tourNaSwissNote =>
+      'Grupos de seis: cada seleção joga quatro partidas, duas em casa e duas fora. Os dois primeiros vão aos quartos de final; quinto e sexto são rebaixados.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Finais da Liga $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Ranking';
+
+  @override
+  String get tourNaRankingTitle => 'Ranking da América do Norte';
+
+  @override
+  String get tourNaRankingNote =>
+      'O ranking próprio da região para todos os membros, associados incluídos: quatro anos de resultados, ponderados pelo que estava em jogo e pela atualidade. Define as ligas, os potes e os quatro cabeças de chave da Liga A, além da fase preliminar do campeonato.';
+
+  @override
+  String get tourNaAssociate => 'Associado';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Quinto e sexto da Liga A contra os vencedores e o melhor segundo da Liga C. Os vencedores vão à fase preliminar do campeonato.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Potes e cabeças de chave seguem o ranking da América do Norte.';
 }

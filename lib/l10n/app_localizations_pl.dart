@@ -24423,4 +24423,45 @@ class AppLocalizationsPl extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Wygrałeś turniej $cup, kończąc rundę finałową na czele przed $opponent.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Baraże wstępne';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Liga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Prosto do ćwierćfinału';
+
+  @override
+  String get tourNaSwissNote =>
+      'Grupy sześciozespołowe: każda drużyna gra cztery mecze, dwa u siebie i dwa na wyjeździe. Dwie najlepsze awansują do ćwierćfinału, piąta i szósta spadają.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Turniej finałowy Ligi $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Ranking';
+
+  @override
+  String get tourNaRankingTitle => 'Ranking Ameryki Północnej';
+
+  @override
+  String get tourNaRankingNote =>
+      'Własny ranking regionu dla wszystkich członków, także stowarzyszonych: wyniki z czterech lat ważone stawką i tym, jak są świeże. Wyznacza ligi, koszyki i czterech rozstawionych Ligi A oraz rundę wstępną mistrzostw.';
+
+  @override
+  String get tourNaAssociate => 'Stowarzyszona';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Piąta i szósta drużyna Ligi A przeciwko zwycięzcom grup i najlepszej drugiej drużynie Ligi C. Zwycięzcy trafiają do rundy wstępnej mistrzostw.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Koszyki i rozstawienie według rankingu Ameryki Północnej.';
 }

@@ -23366,4 +23366,42 @@ class AppLocalizationsZh extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return '你赢得了$cup，在决赛阶段排名第一，力压$opponent。';
   }
+
+  @override
+  String get resultsStagePlayIn => '附加赛';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup $letter级联赛';
+  }
+
+  @override
+  String get tourNaSeedsTitle => '直接晋级四分之一决赛';
+
+  @override
+  String get tourNaSwissNote => '六队一组：每队踢四场，两个主场、两个客场。前两名晋级四分之一决赛，第五、第六名降级。';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return '$letter级联赛总决赛';
+  }
+
+  @override
+  String get tourNaRankingTab => '排名';
+
+  @override
+  String get tourNaRankingTitle => '北美排名';
+
+  @override
+  String get tourNaRankingNote =>
+      '本地区为全体成员（包括准会员）编制的排名：四年的战绩，按比赛的分量和时间远近加权。它决定国家杯的级别、档位和A级联赛的四个种子队，以及锦标赛的预选赛。';
+
+  @override
+  String get tourNaAssociate => '准会员';
+
+  @override
+  String get tourNaPlayInNote => 'A级联赛第五、第六名对阵C级联赛各组头名和成绩最好的小组第二。胜者进入锦标赛预选赛。';
+
+  @override
+  String get tourNaRankingLine => '分档和种子依据北美排名。';
 }

@@ -6120,5 +6120,16 @@
   "matchTinyCentralAsia": "O. Asya",
   "tourZoneEastAsia": "DOĞU ASYA",
   "tourZoneCentralAsia": "ORTA ASYA",
-  "newsRegionalWonTableBody": "{cup} şampiyonu oldun, final turunu {opponent} önünde zirvede bitirdin."
+  "newsRegionalWonTableBody": "{cup} şampiyonu oldun, final turunu {opponent} önünde zirvede bitirdin.",
+  "resultsStagePlayIn": "Play-in",
+  "compNcLowerLeague": "{cup}, {letter} Ligi",
+  "tourNaSeedsTitle": "Doğrudan çeyrek finale",
+  "tourNaSwissNote": "Altılı gruplar: her takım biri içeride biri dışarıda olmak üzere ikişer, toplam dört maç oynar. İlk iki çeyrek finale çıkar, beşinci ve altıncı küme düşer.",
+  "tourNaLeagueFinals": "{letter} Ligi finalleri",
+  "tourNaRankingTab": "Sıralama",
+  "tourNaRankingTitle": "Kuzey Amerika sıralaması",
+  "tourNaRankingNote": "Bölgenin tüm üyeleri için kendi sıralaması, ortak üyeler dahil: dört yılın sonuçları, maçın önemine ve yakınlığına göre ağırlıklı. Uluslar Kupası liglerini, torbalarını ve A Ligi'nin dört seribaşını, ayrıca şampiyonanın ön elemesini belirler.",
+  "tourNaAssociate": "Ortak üye",
+  "tourNaPlayInNote": "A Ligi'nin beşincisi ve altıncısı, C Ligi grup birincileri ve en iyi ikinciye karşı. Kazananlar şampiyonanın ön elemesine gider.",
+  "tourNaRankingLine": "Torbalar ve seribaşları Kuzey Amerika sıralamasına göre."
 }

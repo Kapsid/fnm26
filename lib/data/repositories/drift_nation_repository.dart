@@ -314,6 +314,11 @@ class DriftNationRepository implements NationRepository {
     );
   }
 
+  /// Forgets the dormant nations kept for [careerId]: its markers just
+  /// changed (North America's associates brought into an older save, see
+  /// `AssociateNations.addToSave`).
+  void forgetDormant(int careerId) => _dormantByCareer.remove(careerId);
+
   Future<Map<int, int?>> _dormantFor(int careerId) async {
     final cached = _dormantByCareer[careerId];
     if (cached != null) return cached;

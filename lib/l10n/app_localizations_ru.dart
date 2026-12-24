@@ -24497,4 +24497,45 @@ class AppLocalizationsRu extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Ты выиграл турнир ($cup), заняв первое место в финальном раунде впереди соперника $opponent.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Плей-ин';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Лига $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Сразу в четвертьфинал';
+
+  @override
+  String get tourNaSwissNote =>
+      'Группы по шесть: каждая команда проводит четыре матча, два дома и два в гостях. Первые две выходят в четвертьфинал, пятая и шестая вылетают.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Финалы Лиги $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Рейтинг';
+
+  @override
+  String get tourNaRankingTitle => 'Рейтинг Северной Америки';
+
+  @override
+  String get tourNaRankingNote =>
+      'Собственный рейтинг региона для всех его членов, включая ассоциированных: результаты четырёх лет, взвешенные по значимости и свежести. Он определяет лиги, корзины и четырёх сеяных Лиги A, а также предварительный раунд чемпионата.';
+
+  @override
+  String get tourNaAssociate => 'Ассоциированный';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Пятая и шестая команды Лиги A против победителей групп и лучшей второй команды Лиги C. Победители выходят в предварительный раунд чемпионата.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Корзины и посев по рейтингу Северной Америки.';
 }

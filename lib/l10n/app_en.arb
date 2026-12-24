@@ -37504,5 +37504,62 @@
         "type": "String"
       }
     }
+  },
+  "resultsStagePlayIn": "Play-In",
+  "@resultsStagePlayIn": {
+    "description": "Results stage: North America Nations Cup Play-In (League A's bottom sides against League C's best)."
+  },
+  "compNcLowerLeague": "{cup}, League {letter}",
+  "@compNcLowerLeague": {
+    "description": "Honour name of a lower league's Finals of the North America Nations Cup, e.g. 'North America Nations Cup, League B'.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "tourNaSeedsTitle": "Straight into the quarter-finals",
+  "@tourNaSeedsTitle": {
+    "description": "North America Nations Cup, League A: heading over the four seeds who skip the groups."
+  },
+  "tourNaSwissNote": "Groups of six: each side plays four matches, two at home and two away. The top two reach the quarter-finals; fifth and sixth go down.",
+  "@tourNaSwissNote": {
+    "description": "North America Nations Cup, League A: how its groups of six work."
+  },
+  "tourNaLeagueFinals": "League {letter} Finals",
+  "@tourNaLeagueFinals": {
+    "description": "North America Nations Cup: the Finals of a league (A, B or C).",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "tourNaRankingTab": "Ranking",
+  "@tourNaRankingTab": {
+    "description": "North America Nations Cup screen: tab showing the region's own ranking."
+  },
+  "tourNaRankingTitle": "North America ranking",
+  "@tourNaRankingTitle": {
+    "description": "Heading: the North America region's own ranking."
+  },
+  "tourNaRankingNote": "The region's own ranking of all its members, associates included: four years of results, weighted by what was at stake and how recent. It sets the Nations Cup's leagues, pots and League A's four seeds, and the championship's preliminary round.",
+  "@tourNaRankingNote": {
+    "description": "North America ranking: what it is and what it decides."
+  },
+  "tourNaAssociate": "Associate",
+  "@tourNaAssociate": {
+    "description": "Badge: an associate member of the region (not a member of the world body; plays only the region's own competitions)."
+  },
+  "tourNaPlayInNote": "League A's fifth and sixth against League C's winners and best runner-up. The winners go to the championship's preliminary round.",
+  "@tourNaPlayInNote": {
+    "description": "North America Nations Cup: what the Play-In is."
+  },
+  "tourNaRankingLine": "Pots and seeds follow the North America ranking.",
+  "@tourNaRankingLine": {
+    "description": "North America Nations Cup, league tab: the draw follows the region's ranking."
   }
 }

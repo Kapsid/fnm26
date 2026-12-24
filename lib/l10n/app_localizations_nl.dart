@@ -24320,4 +24320,45 @@ class AppLocalizationsNl extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Je hebt het toernooi $cup gewonnen door de eindronde als eerste af te sluiten, voor $opponent.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Divisie $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Direct naar de kwartfinales';
+
+  @override
+  String get tourNaSwissNote =>
+      'Groepen van zes: elk land speelt vier wedstrijden, twee thuis en twee uit. De nummers één en twee gaan naar de kwartfinales, vijf en zes degraderen.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Eindtoernooi Divisie $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Ranglijst';
+
+  @override
+  String get tourNaRankingTitle => 'Ranglijst van Noord-Amerika';
+
+  @override
+  String get tourNaRankingNote =>
+      'De eigen ranglijst van de regio voor al haar leden, geassocieerde inbegrepen: vier jaar resultaten, gewogen naar wat er op het spel stond en hoe recent ze zijn. Ze bepaalt de divisies, de potten en de vier geplaatste landen van Divisie A, en de voorronde van het kampioenschap.';
+
+  @override
+  String get tourNaAssociate => 'Geassocieerd';
+
+  @override
+  String get tourNaPlayInNote =>
+      'De nummers vijf en zes van Divisie A tegen de groepswinnaars en de beste nummer twee van Divisie C. De winnaars gaan naar de voorronde van het kampioenschap.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Potten en plaatsing volgen de ranglijst van Noord-Amerika.';
 }

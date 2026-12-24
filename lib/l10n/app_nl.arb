@@ -6120,5 +6120,16 @@
   "matchTinyCentralAsia": "C.-Azië",
   "tourZoneEastAsia": "OOST-AZIË",
   "tourZoneCentralAsia": "CENTRAAL-AZIË",
-  "newsRegionalWonTableBody": "Je hebt het toernooi {cup} gewonnen door de eindronde als eerste af te sluiten, voor {opponent}."
+  "newsRegionalWonTableBody": "Je hebt het toernooi {cup} gewonnen door de eindronde als eerste af te sluiten, voor {opponent}.",
+  "resultsStagePlayIn": "Play-in",
+  "compNcLowerLeague": "{cup}, Divisie {letter}",
+  "tourNaSeedsTitle": "Direct naar de kwartfinales",
+  "tourNaSwissNote": "Groepen van zes: elk land speelt vier wedstrijden, twee thuis en twee uit. De nummers één en twee gaan naar de kwartfinales, vijf en zes degraderen.",
+  "tourNaLeagueFinals": "Eindtoernooi Divisie {letter}",
+  "tourNaRankingTab": "Ranglijst",
+  "tourNaRankingTitle": "Ranglijst van Noord-Amerika",
+  "tourNaRankingNote": "De eigen ranglijst van de regio voor al haar leden, geassocieerde inbegrepen: vier jaar resultaten, gewogen naar wat er op het spel stond en hoe recent ze zijn. Ze bepaalt de divisies, de potten en de vier geplaatste landen van Divisie A, en de voorronde van het kampioenschap.",
+  "tourNaAssociate": "Geassocieerd",
+  "tourNaPlayInNote": "De nummers vijf en zes van Divisie A tegen de groepswinnaars en de beste nummer twee van Divisie C. De winnaars gaan naar de voorronde van het kampioenschap.",
+  "tourNaRankingLine": "Potten en plaatsing volgen de ranglijst van Noord-Amerika."
 }

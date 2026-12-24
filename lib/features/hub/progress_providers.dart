@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
@@ -180,7 +181,9 @@ Future<({int points, int rank})?> _liveStanding(
   int careerId,
   int nationId,
 ) async {
-  final nations = await ref.read(nationRepositoryProvider).forCareer(careerId);
+  final nations = worldMembers(
+    await ref.read(nationRepositoryProvider).forCareer(careerId),
+  );
   if (nations.isEmpty) return null;
   final seed = {for (final n in nations) n.id: Elo.seedFromRanking(n.ranking)};
   final points = await ref

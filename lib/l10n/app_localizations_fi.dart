@@ -24291,4 +24291,45 @@ class AppLocalizationsFi extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Voititte turnauksen $cup, loppusarjan kärjessä ennen joukkuetta $opponent.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Liiga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Suoraan puolivälieriin';
+
+  @override
+  String get tourNaSwissNote =>
+      'Kuuden joukkueen lohkot: jokainen pelaa neljä ottelua, kaksi kotona ja kaksi vieraissa. Kaksi parasta pääsee puolivälieriin, viides ja kuudes putoavat.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Liiga $letter:n loppuottelut';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Ranking';
+
+  @override
+  String get tourNaRankingTitle => 'Pohjois-Amerikan ranking';
+
+  @override
+  String get tourNaRankingNote =>
+      'Alueen oma ranking kaikista jäsenistä liitännäisjäsenet mukaan lukien: neljän vuoden tulokset painotettuina panoksen ja tuoreuden mukaan. Se ratkaisee Nations Cupin liigat, ruukut ja Liiga A:n neljä siemenjoukkuetta sekä mestaruuden alkukierroksen.';
+
+  @override
+  String get tourNaAssociate => 'Liitännäisjäsen';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Liiga A:n viides ja kuudes vastaan Liiga C:n lohkovoittajat ja paras kakkonen. Voittajat pääsevät mestaruuden alkukierrokselle.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Ruukut ja sijoitukset Pohjois-Amerikan rankingin mukaan.';
 }

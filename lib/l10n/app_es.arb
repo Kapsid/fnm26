@@ -6120,5 +6120,16 @@
   "matchTinyCentralAsia": "Asia Cen.",
   "tourZoneEastAsia": "ASIA ORIENTAL",
   "tourZoneCentralAsia": "ASIA CENTRAL",
-  "newsRegionalWonTableBody": "Has ganado el torneo {cup} al terminar primero en la fase final por delante de {opponent}."
+  "newsRegionalWonTableBody": "Has ganado el torneo {cup} al terminar primero en la fase final por delante de {opponent}.",
+  "resultsStagePlayIn": "Repesca",
+  "compNcLowerLeague": "{cup}, Liga {letter}",
+  "tourNaSeedsTitle": "Directos a cuartos de final",
+  "tourNaSwissNote": "Grupos de seis: cada selección juega cuatro partidos, dos en casa y dos fuera. Los dos primeros pasan a cuartos; quinto y sexto descienden.",
+  "tourNaLeagueFinals": "Finales de la Liga {letter}",
+  "tourNaRankingTab": "Clasificación",
+  "tourNaRankingTitle": "Clasificación de Norteamérica",
+  "tourNaRankingNote": "La clasificación propia de la región para todos sus miembros, asociados incluidos: cuatro años de resultados ponderados por lo que estaba en juego y por su actualidad. Fija las ligas, los bombos y los cuatro cabezas de serie de la Liga A, y la ronda preliminar del campeonato.",
+  "tourNaAssociate": "Asociado",
+  "tourNaPlayInNote": "Quinto y sexto de la Liga A contra los ganadores y el mejor segundo de la Liga C. Los ganadores van a la ronda preliminar del campeonato.",
+  "tourNaRankingLine": "Bombos y cabezas de serie según la clasificación de Norteamérica."
 }

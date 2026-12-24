@@ -10,6 +10,7 @@ import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/qualification.dart';
 import 'package:fnm/domain/services/competition/qualification_format.dart';
@@ -42,6 +43,7 @@ abstract final class TwoLegged {
     ...AfcQualifying.firstLegOf,
     ...RegionalCups.firstLegOf,
     ...NaCupQualifying.firstLegOf,
+    ...NaNationsCup.firstLegOf,
   };
 
   /// Whether [round] is the second leg of a two-legged tie.

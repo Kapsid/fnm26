@@ -24414,4 +24414,45 @@ class AppLocalizationsFr extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Vous remportez la compétition $cup en terminant en tête de la phase finale devant $opponent.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'Barrages d\'accession';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Ligue $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Directement en quarts de finale';
+
+  @override
+  String get tourNaSwissNote =>
+      'Groupes de six : chaque équipe joue quatre matchs, deux à domicile et deux à l\'extérieur. Les deux premiers vont en quarts de finale, le cinquième et le sixième descendent.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Finales de la Ligue $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Classement';
+
+  @override
+  String get tourNaRankingTitle => 'Classement de l\'Amérique du Nord';
+
+  @override
+  String get tourNaRankingNote =>
+      'Le classement propre à la région pour tous ses membres, associés compris : quatre ans de résultats, pondérés selon l\'enjeu et l\'ancienneté. Il fixe les ligues, les chapeaux et les quatre têtes de série de la Ligue A, ainsi que le tour préliminaire du championnat.';
+
+  @override
+  String get tourNaAssociate => 'Associé';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Le cinquième et le sixième de la Ligue A contre les vainqueurs de groupe et le meilleur deuxième de la Ligue C. Les vainqueurs vont au tour préliminaire du championnat.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Chapeaux et têtes de série selon le classement de l\'Amérique du Nord.';
 }

@@ -24532,4 +24532,45 @@ class AppLocalizationsAr extends AppLocalizations {
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'فزت بـ$cup بعد تصدّر الدور النهائي متقدمًا على $opponent.';
   }
+
+  @override
+  String get resultsStagePlayIn => 'الملحق التمهيدي';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup، الدرجة $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'مباشرة إلى ربع النهائي';
+
+  @override
+  String get tourNaSwissNote =>
+      'مجموعات من ستة: يلعب كل منتخب أربع مباريات، اثنتان على أرضه واثنتان خارجها. يتأهل الأولان إلى ربع النهائي ويهبط الخامس والسادس.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'نهائيات الدرجة $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'التصنيف';
+
+  @override
+  String get tourNaRankingTitle => 'تصنيف أمريكا الشمالية';
+
+  @override
+  String get tourNaRankingNote =>
+      'تصنيف المنطقة الخاص لجميع أعضائها بمن فيهم المنتسبون: نتائج أربع سنوات مرجّحة بأهمية المباراة وحداثتها. يحدد درجات كأس الأمم ومستوياتها والمصنفين الأربعة في الدرجة A والدور التمهيدي للبطولة.';
+
+  @override
+  String get tourNaAssociate => 'منتسب';
+
+  @override
+  String get tourNaPlayInNote =>
+      'الخامس والسادس في الدرجة A ضد متصدري الدرجة C وأفضل ثانٍ. يتأهل الفائزون إلى الدور التمهيدي للبطولة.';
+
+  @override
+  String get tourNaRankingLine =>
+      'المستويات والمصنفون وفق تصنيف أمريكا الشمالية.';
 }

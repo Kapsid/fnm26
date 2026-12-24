@@ -6120,5 +6120,16 @@
   "matchTinyCentralAsia": "S. Azija",
   "tourZoneEastAsia": "ISTOČNA AZIJA",
   "tourZoneCentralAsia": "SREDNJA AZIJA",
-  "newsRegionalWonTableBody": "Osvojili ste turnir {cup}, završni krug ste završili na vrhu ispred {opponent}."
+  "newsRegionalWonTableBody": "Osvojili ste turnir {cup}, završni krug ste završili na vrhu ispred {opponent}.",
+  "resultsStagePlayIn": "Doigravanje",
+  "compNcLowerLeague": "{cup}, Liga {letter}",
+  "tourNaSeedsTitle": "Izravno u četvrtfinale",
+  "tourNaSwissNote": "Skupine od šest: svaka momčad igra četiri utakmice, dvije kod kuće i dvije u gostima. Prve dvije idu u četvrtfinale, peta i šesta ispadaju.",
+  "tourNaLeagueFinals": "Završnica Lige {letter}",
+  "tourNaRankingTab": "Ljestvica",
+  "tourNaRankingTitle": "Ljestvica Sjeverne Amerike",
+  "tourNaRankingNote": "Vlastita ljestvica regije za sve njezine članice, uključujući pridružene: rezultati četiri godine, ponderirani prema važnosti i svježini. Određuje lige, šešire i četiri nositelja Lige A te pretkolo prvenstva.",
+  "tourNaAssociate": "Pridružena",
+  "tourNaPlayInNote": "Peta i šesta iz Lige A protiv pobjednika i najbolje druge iz Lige C. Pobjednici idu u pretkolo prvenstva.",
+  "tourNaRankingLine": "Šeširi i nositelji prema ljestvici Sjeverne Amerike."
 }

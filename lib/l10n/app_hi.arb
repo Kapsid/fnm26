@@ -6120,5 +6120,16 @@
   "matchTinyCentralAsia": "म. एशिया",
   "tourZoneEastAsia": "पूर्वी एशिया",
   "tourZoneCentralAsia": "मध्य एशिया",
-  "newsRegionalWonTableBody": "आपने {cup} जीत लिया, अंतिम दौर में {opponent} से आगे रहकर शीर्ष पर।"
+  "newsRegionalWonTableBody": "आपने {cup} जीत लिया, अंतिम दौर में {opponent} से आगे रहकर शीर्ष पर।",
+  "resultsStagePlayIn": "प्ले-इन",
+  "compNcLowerLeague": "{cup}, लीग {letter}",
+  "tourNaSeedsTitle": "सीधे क्वार्टर फ़ाइनल में",
+  "tourNaSwissNote": "छह-छह के समूह: हर टीम चार मैच खेलती है, दो घर पर और दो बाहर। शीर्ष दो क्वार्टर फ़ाइनल में जाते हैं, पाँचवीं और छठी टीम नीचे जाती है।",
+  "tourNaLeagueFinals": "लीग {letter} फ़ाइनल्स",
+  "tourNaRankingTab": "रैंकिंग",
+  "tourNaRankingTitle": "उत्तर अमेरिका रैंकिंग",
+  "tourNaRankingNote": "क्षेत्र की अपनी रैंकिंग, सभी सदस्यों की, सहयोगी सदस्य भी: चार साल के नतीजे, दांव और ताज़गी के हिसाब से भारित। यही नेशंस कप की लीग, पॉट और लीग A के चार सीडेड तय करती है, और चैंपियनशिप का प्रारंभिक दौर भी।",
+  "tourNaAssociate": "सहयोगी",
+  "tourNaPlayInNote": "लीग A की पाँचवीं और छठी टीम बनाम लीग C के विजेता और सबसे अच्छी दूसरी टीम। विजेता चैंपियनशिप के प्रारंभिक दौर में जाते हैं।",
+  "tourNaRankingLine": "पॉट और सीडिंग उत्तर अमेरिका रैंकिंग से।"
 }

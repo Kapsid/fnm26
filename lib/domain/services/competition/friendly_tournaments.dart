@@ -425,7 +425,9 @@ abstract final class FriendlyTournaments {
     required Map<int, FriendlyInviteBlock> blocked,
   }) => [
     for (final n in nations)
-      if (n.id != hostId && !blocked.containsKey(n.id)) n,
+      // North America's associates play no friendlies (see
+      // Nation.isAssociate).
+      if (n.id != hostId && !blocked.containsKey(n.id) && !n.isAssociate) n,
   ]..sort((a, b) => a.id.compareTo(b.id));
 
   /// An open field: the game asks the free sides ([available], restricted
