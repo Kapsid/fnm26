@@ -12,6 +12,7 @@ abstract final class FriendlyTournamentKeys {
   static const Key skip = Key('ftour.skip');
   static const Key end = Key('ftour.end');
   static const Key name = Key('ftour.name');
+  static const Key close = Key('ftour.close');
   static const Key create = Key('ftour.create');
   static const Key open = Key('ftour.open');
   static const Key manual = Key('ftour.manual');
@@ -385,7 +386,7 @@ Future<bool?> showFriendlyTournamentSheet(
               bottom: MediaQuery.of(context).viewInsets.bottom,
             ),
             child: SizedBox(
-              height: MediaQuery.of(context).size.height * 0.9,
+              height: MediaQuery.of(context).size.height * 0.82,
               child: sheet,
             ),
           ),
@@ -715,10 +716,27 @@ class _FriendlyTournamentSheetState
             AppSpacing.md,
             0,
           ),
-          child: Text(
-            (widget.series == null ? l.ftourSheetTitle : widget.series!.name)
-                .capsIn(l.localeName),
-            style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  (widget.series == null
+                          ? l.ftourSheetTitle
+                          : widget.series!.name)
+                      .capsIn(l.localeName),
+                  style: AppTypography.labelMedium.copyWith(
+                    color: AppColors.primary,
+                  ),
+                ),
+              ),
+              IconButton(
+                key: FriendlyTournamentKeys.close,
+                tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                visualDensity: VisualDensity.compact,
+                icon: const Icon(Icons.close, color: AppColors.primary),
+                onPressed: () => Navigator.of(context).pop(false),
+              ),
+            ],
           ),
         ),
         Expanded(
