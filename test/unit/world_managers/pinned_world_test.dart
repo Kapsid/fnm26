@@ -104,6 +104,15 @@ void main() {
     // Every fixture before 1539 is unchanged and every other day keeps its
     // number of fixtures; the results after it move, and the draws with
     // them. With only North America's switches on, the old golden passes.
+    // Re-pinned again on 2026-12-24 (1.2.4): the world holds North
+    // America's six associates (an ordinary career created now) and the
+    // region's Nations Cup is drawn on the real 2026-27 shape (16, 16 and
+    // 9: League A's four seeds straight into November's quarter-finals, two
+    // Swiss groups of six playing four, League B four groups of four, League
+    // C three of three, the Play-In), so its league phase has fewer
+    // fixtures (3590 to 3580 rows; 68 of them an associate's). Every
+    // fixture before 1013 (the first league matchday, 9 September 2028) is
+    // unchanged; the results from it on move, and the draws with them.
     // Since 1.1.4 a long step pauses a quarter in (stepStopBefore), which
     // adds steps without moving a single result: the walk now runs until as
     // many fixtures are played as the pinned world holds.

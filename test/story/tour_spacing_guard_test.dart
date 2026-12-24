@@ -138,7 +138,16 @@ void main() {
       // too; who plays and the scores after it move (was
       // -37dae9b4bb86f34c; with only North America's switches on it still
       // is).
-      expect(fnv(dump), '-c78cbabe631f0b1');
+      // Re-pinned 2026-12-24 (1.2.4) for North America's associates and
+      // its Nations Cup on the real 2026-27 shape: this career's world now
+      // holds the region's six associates, so its Nations Cup is drawn 16,
+      // 16 and 9 (Swiss groups, November quarter-finals and Play-In, the
+      // three Finals in March) and the North America Cup's road follows it.
+      // Still 334 lines (no finals round is added or lost); the region's
+      // background results, and so who plays and the scores after them,
+      // move (was -c78cbabe631f0b1; a world without the associates, an
+      // older save's, still plays it).
+      expect(fnv(dump), '-207ff4543839c46');
     },
     timeout: const Timeout(Duration(minutes: 20)),
   );
