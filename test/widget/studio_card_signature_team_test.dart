@@ -324,6 +324,84 @@ void main() {
       expect(editions.last.confederation, Confederation.europe);
     });
 
+    test('a guest at the South America Cup: its cup, not his own', () {
+      // Japan, a guest of the South America Cup (competition 8), and at its
+      // own Asian Championship (competition 11) a year later.
+      const asia = Confederation.asia;
+      Fixture f(int id, int comp, String round, int year) => Fixture(
+        id: id,
+        careerId: careerId,
+        competitionId: comp,
+        matchday: 1,
+        date: DateTime(year, 6, id),
+        homeNationId: 77,
+        awayNationId: 99,
+        round: round,
+      );
+      final fixtures = [
+        f(1, 8, 'CGROUP', 2031),
+        f(2, 8, 'CFINAL', 2031),
+        f(3, 11, 'CGROUP', 2032),
+      ];
+      const cups = {
+        8: Confederation.southAmerica,
+        11: Confederation.asia,
+      };
+      final editions = teamCardEditionsOf(
+        careerId: careerId,
+        own: asia,
+        fixtures: fixtures,
+        cups: cups,
+      );
+      expect([for (final e in editions) e.competitionId], [11, 8]);
+      final copa = editions.last;
+      expect(copa.competition, 'South America Cup');
+      expect(copa.confederation, Confederation.southAmerica);
+      expect(copa.year, 2031);
+      expect(editions.first.competition, 'Asian Championship');
+      expect(editions.first.confederation, asia);
+      expect(
+        teamCardCupOf(
+          'CFINAL',
+          teamCardCupConfederationOf(fixtures[1], own: asia, cups: cups),
+        )?.competition,
+        'South America Cup',
+      );
+
+      // Its trophy: the South America Cup's honour, never an Asian one.
+      Honour won(String competition, int champion) => (
+        year: 2031,
+        competition: competition,
+        championId: champion,
+        coChampionId: null,
+        runnerUpId: 98,
+        thirdId: null,
+        thirdId2: null,
+        hostId: null,
+        hostIds: const <int>[],
+        finalHomeScore: 1,
+        finalAwayScore: 0,
+        topScorerName: null,
+        topScorerGoals: null,
+      );
+      final honour = teamCardHonourOf(copa, [
+        won('Asian Championship', 55),
+        won('South America Cup', 77),
+      ]);
+      expect(honour?.competition, 'South America Cup');
+      expect(
+        teamCardFinishOf(
+          nationId: 77,
+          run: [
+            for (final x in fixtures)
+              if (x.competitionId == 8) x,
+          ],
+          honour: honour,
+        ).finish,
+        TeamCardFinish.champions,
+      );
+    });
+
     test('how far the run went', () {
       Fixture f(String round, int day, {int? us, int? them}) => Fixture(
         id: day,
