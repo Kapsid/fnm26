@@ -377,6 +377,17 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
           } on Object catch (e, st) {
             AppLog.error('press-groups', e, st);
           }
+          // The championship the fixture is played in names it: a guest of
+          // the South America Cup is not at his own continent's.
+          final pressFixture = hub.fixtures
+              .where((f) => f.id == conference!.row.fixtureId)
+              .firstOrNull;
+          final cupConf = pressFixture == null
+              ? null
+              : await continentalCupConfederationOf(
+                  ref.read(competitionRepositoryProvider),
+                  pressFixture,
+                );
           if (!context.mounted) return;
           unawaited(
             showAdaptiveSheet<void>(
@@ -413,11 +424,9 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
                       : previewCompetitionName(
                           l,
                           facts.campaign,
-                          hub.nations[hub.career.nationId]?.confederation,
-                          competitionId: hub.fixtures
-                              .where((f) => f.id == conference!.row.fixtureId)
-                              .firstOrNull
-                              ?.competitionId,
+                          cupConf ??
+                              hub.nations[hub.career.nationId]?.confederation,
+                          competitionId: pressFixture?.competitionId,
                         ),
                   rivalName: facts?.rivalNationId == null
                       ? ''

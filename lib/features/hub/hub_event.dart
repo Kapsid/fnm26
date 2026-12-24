@@ -225,10 +225,33 @@ const worldCupPlayoffKind = 'worldCupPlayoff';
 /// On a custom world a finals the world renamed is named by the world's own
 /// name ("Name your squad for the Taiga Cup"), never by the game's
 /// ("… World Championship squad") the editor replaced; [conf] is the
-/// manager's confederation, which says whose championship and Nations Cup
-/// it is.
+/// manager's confederation, which says whose Nations Cup it is, and whose
+/// championship unless [cup], the confederation of the championship [f] is
+/// played in, says otherwise (a guest of the South America Cup is called
+/// up for it, not for his own continent's).
+/// The confederation of the continental championship [f] is played in, read
+/// off its competition (a guest of the South America Cup plays South
+/// America's, not his own continent's); null for any other fixture.
+Future<Confederation?> continentalCupConfederationOf(
+  CompetitionRepository comp,
+  Fixture f,
+) async {
+  if (!FinalsRounds.continental.contains(f.round)) return null;
+  for (final e in await comp.continentalEditions(f.careerId, const {
+    CompetitionKind.continentalFinals,
+  })) {
+    if (e.id == f.competitionId) return e.confederation;
+  }
+  return null;
+}
+
 @visibleForTesting
-String callUpLabel(AppLocalizations l, Fixture f, Confederation? conf) {
+String callUpLabel(
+  AppLocalizations l,
+  Fixture f,
+  Confederation? conf, {
+  Confederation? cup,
+}) {
   if (f.round == 'FRIENDLY') return l.hubCallUpFriendlies;
   final regional = RegionalCups.ofRound(f.round);
   if (regional != null) {
@@ -239,8 +262,10 @@ String callUpLabel(AppLocalizations l, Fixture f, Confederation? conf) {
   }
   final stored = switch (f.round) {
     'GROUP' => 'World Championship',
-    'CGROUP' =>
-      conf == null ? null : ContinentalCups.byConfederation[conf]?.name,
+    'CGROUP' => switch (cup ?? conf) {
+      final c? => ContinentalCups.byConfederation[c]?.name,
+      null => null,
+    },
     'NGROUP' ||
     NationsCup.playoffLeg1 ||
     NationsCup.playoffLeg2 ||
@@ -1640,11 +1665,13 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
               icon: Icons.fast_forward_rounded,
             );
           }
+          final lead = Nomination.leadOf(period);
           return callUp(
             callUpLabel(
               l,
-              Nomination.leadOf(period),
+              lead,
               hub.nations[hub.career.nationId]?.confederation,
+              cup: await continentalCupConfederationOf(comp, lead),
             ),
             periodKey,
           );
@@ -1739,7 +1766,8 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
           previewCompetitionName(
             l,
             preview.campaign,
-            playerConf,
+            await continentalCupConfederationOf(comp, preview.fixture) ??
+                playerConf,
             competitionId: preview.fixture.competitionId,
           ),
         ),
