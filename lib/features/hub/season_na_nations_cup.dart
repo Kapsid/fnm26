@@ -177,8 +177,8 @@ extension SeasonNaNationsCup on SeasonService {
   }
 
   /// One Finals of the region's cup ([tier]'s, on [rounds]): its semi-finals
-  /// off [ranked] (1 v 4, 2 v 3) on their March day, then third place and
-  /// the final three days on, then its honour, filed as [honour] under
+  /// off [ranked] (1 v 4, 2 v 3) on their March day, then third place two
+  /// days on and the final the day after, then its honour, filed as [honour] under
   /// [honourYear] with the third-place winner.
   Future<void> _naFinals(
     int careerId, {
@@ -237,7 +237,8 @@ extension SeasonNaNationsCup on SeasonService {
         pairings: [
           (SeasonService._loser(semis[0]), SeasonService._loser(semis[1])),
         ],
-        date: day,
+        // The day before the final, as every Finals Four's.
+        date: day.subtract(const Duration(days: 1)),
       );
       await _comp.addKnockoutFixtures(
         careerId: careerId,

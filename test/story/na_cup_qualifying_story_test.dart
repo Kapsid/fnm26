@@ -44,6 +44,10 @@ void main() {
         7,
         nationId: mexico,
         continentalBiennial: true,
+        // The world before North America's associates (1.2.4): its Nations
+        // Cup keeps the shape this story covers (the 2026-27 one is
+        // na_nations_cup_27_story_test.dart's).
+        newCareerNations: false,
       );
       final id = d.careerId;
       final comp = c.read(competitionRepositoryProvider);

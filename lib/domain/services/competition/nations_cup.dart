@@ -8,6 +8,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/services/competition/cross_group.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/ranking/na_ranking.dart';
 
@@ -388,7 +389,9 @@ abstract final class NationsCup {
   /// single league has no play-offs.
   static List<NcPlayoffTie> playoffTies(
     Iterable<({String name, List<GroupStanding> standings})> tables,
-  ) => [for (final b in _boundaries(tables)) ...b.ties];
+  ) => NaNationsCup.isShape(tables)
+      ? const []
+      : [for (final b in _boundaries(tables)) ...b.ties];
 
   /// Every boundary between adjacent leagues of [tables], worked out once
   /// for the ladder, the play-offs and the tables' marks alike: who goes up
@@ -520,6 +523,8 @@ abstract final class NationsCup {
     bool playoffs = true,
     List<NcPlayoffTie>? drawn,
   }) {
+    // North America on the real 2026-27 shape marks its own way.
+    if (NaNationsCup.isShape(tables)) return NaNationsCup.zoneStatus(tables);
     final list = [
       for (final t in tables)
         if (t.standings.length >= 2) t,
@@ -603,6 +608,7 @@ abstract final class NationsCup {
     Iterable<({String name, List<GroupStanding> standings})> tables,
     int tier,
   ) {
+    if (NaNationsCup.isShape(tables)) return const [];
     for (final b in _boundaries(tables)) {
       if (b.tier == tier && b.crossGroup) {
         final upperGroups = tables
@@ -672,12 +678,16 @@ abstract final class NationsCup {
   /// two). A side last in its group but not in here stays up.
   static Set<int> relegatedOf(
     Iterable<({String name, List<GroupStanding> standings})> tables,
-  ) => {for (final b in _boundaries(tables)) ...b.relegated};
+  ) => NaNationsCup.isShape(tables)
+      ? NaNationsCup.relegated(tables)
+      : {for (final b in _boundaries(tables)) ...b.relegated};
 
   /// [ladderUndecided] straight from a confederation's group tables.
   static Set<int> ladderUndecidedOf(
     Iterable<({String name, List<GroupStanding> standings})> tables,
-  ) => ladderUndecided(ladderGroupsOf(tables));
+  ) => NaNationsCup.isShape(tables)
+      ? const {}
+      : ladderUndecided(ladderGroupsOf(tables));
 
   /// The [LadderGroup]s of a confederation's group [tables], as
   /// [promoteRelegate] and [ladderUndecided] compare them.

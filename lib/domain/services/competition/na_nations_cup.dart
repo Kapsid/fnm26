@@ -211,14 +211,15 @@ abstract final class NaNationsCup {
     ],
   ];
 
-  /// The quarter-finals' and the Play-In's legs: 13 and 16 November, after
-  /// League B's last matchday (the 9th).
+  /// The quarter-finals' and the Play-In's legs: 17 and 20 November (the
+  /// real ones ran 9 to 17 November 2026), after League B's last matchday
+  /// (the 9th) and clear of the month's friendly day (the 14th).
   static ({DateTime leg1, DateTime leg2}) novemberLegs(int leagueYear) =>
-      (leg1: DateTime(leagueYear, 11, 13), leg2: DateTime(leagueYear, 11, 16));
+      (leg1: DateTime(leagueYear, 11, 17), leg2: DateTime(leagueYear, 11, 20));
 
   /// The three Finals in March after the league phase: semi-finals on the
-  /// 18th (League A, League B) and the 19th (League C), third place and the
-  /// final three days on. Clear of the March qualifying matchdays (3rd to
+  /// 18th (League A, League B) and the 19th (League C), the final three
+  /// days on (third place the day before it). Clear of the March qualifying matchdays (3rd to
   /// 12th), the friendly day (14th) and the championship's preliminary round
   /// (26th and 29th).
   static ({DateTime semi, DateTime finalDay}) finalsDates(
@@ -655,6 +656,23 @@ abstract final class NaNationsCup {
     }
     return out;
   }
+
+  /// Whether [tables] are an edition drawn on this shape: League A in
+  /// Swiss groups of six (no other ladder's League A has a group of six).
+  /// Every shared reader of the ladder's marks ([NationsCup.zoneStatus] and
+  /// the rest) hands such tables over to this shape's own rules.
+  static bool isShape(Iterable<NaTable> tables) => tables.any(
+    (t) => isSwissGroup(t.name, t.standings.length),
+  );
+
+  /// The sides [tables] send down a league as things stand: League A's
+  /// fifth and sixth places and League B's fourth places.
+  static Set<int> relegated(Iterable<NaTable> tables) => {
+    for (final t in _league(tables, 0))
+      for (final s in t.standings.skip(4)) s.nationId,
+    for (final t in _league(tables, 1))
+      if (t.standings.length >= 4) t.standings[3].nationId,
+  };
 
   /// The championship's sides straight in off a finished edition: the
   /// quarter-final winners and League B's group winners.
