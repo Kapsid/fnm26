@@ -198,8 +198,9 @@ void main() {
       lessThanOrEqualTo((s.nations.length * ManagerDecisions.capShare).floor()),
     );
     // Every AI nation has a manager the day after.
+    // (North America's associates have none: see AssociateNations.)
     for (final n in s.nations) {
-      if (n.id == s.playerNationId) continue;
+      if (n.id == s.playerNationId || n.isAssociate) continue;
       expect(w.inChargeOn(n.id, _wcDate), isNotNull, reason: n.name);
     }
   }, timeout: const Timeout(Duration(minutes: 5)));
@@ -261,8 +262,9 @@ void main() {
         .markDrawWatched(s.careerId, 1, worldManagersKind);
 
     final ai = [
+      // North America's associates have no managers (AssociateNations).
       for (final n in s.nations)
-        if (n.id != s.playerNationId) n,
+        if (n.id != s.playerNationId && !n.isAssociate) n,
     ]..sort((a, b) => a.ranking.compareTo(b.ranking));
     final top = ai.first;
     final strong = ai.firstWhere((n) => n.ranking >= top.ranking + 25);
