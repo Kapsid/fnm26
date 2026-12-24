@@ -23458,7 +23458,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'O olheiro relata no ano 2 de cada ciclo e, de vez em quando, de novo no ano 4 se o Gabinete de Naturalização estiver bem financiado.';
+      'O olheiro relata uma vez no ano 1 ou 2 de cada ciclo e, de vez em quando, de novo no ano 3 ou 4 se o Gabinete de Naturalização estiver bem financiado.';
 
   @override
   String get natzScoutPotential => 'Potencial';

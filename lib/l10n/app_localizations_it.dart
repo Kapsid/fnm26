@@ -23447,7 +23447,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'L\'osservatore riferisce nell\'anno 2 di ogni ciclo e, ogni tanto, di nuovo nell\'anno 4 se l\'Ufficio naturalizzazioni è ben finanziato.';
+      'L\'osservatore riferisce una volta nell\'anno 1 o 2 di ogni ciclo e, ogni tanto, di nuovo nell\'anno 3 o 4 se l\'Ufficio naturalizzazioni è ben finanziato.';
 
   @override
   String get natzScoutPotential => 'Potenziale';

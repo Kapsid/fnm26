@@ -22966,7 +22966,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'แมวมองรายงานในปีที่ 2 ของทุกรอบ และบางครั้งอีกครั้งในปีที่ 4 หากสำนักงานแปลงสัญชาติได้รับงบประมาณดี';
+      'แมวมองรายงานหนึ่งครั้งในปีที่ 1 หรือ 2 ของทุกรอบ และบางครั้งอีกครั้งในปีที่ 3 หรือ 4 หากสำนักงานแปลงสัญชาติได้รับงบประมาณดี';
 
   @override
   String get natzScoutPotential => 'ศักยภาพ';

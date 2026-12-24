@@ -35671,7 +35671,7 @@ abstract class AppLocalizations {
   /// Shown when no report is open: when the scout reports (year 2 of each cycle; occasionally year 4 too).
   ///
   /// In en, this message translates to:
-  /// **'The scout reports in year 2 of each cycle, and now and then again in year 4 when the Naturalisation Office is well funded.'**
+  /// **'The scout reports once in year 1 or 2 of each cycle, and now and then again in year 3 or 4 when the Naturalisation Office is well funded.'**
   String get natzScoutBetween;
 
   /// Short stat label: the scout's read on the player's ceiling.

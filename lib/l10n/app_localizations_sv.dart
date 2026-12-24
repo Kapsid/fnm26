@@ -23330,7 +23330,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Scouten rapporterar år 2 i varje cykel och då och då igen år 4 om naturaliseringskontoret är välfinansierat.';
+      'Scouten rapporterar en gång år 1 eller 2 i varje cykel och då och då igen år 3 eller 4 om naturaliseringskontoret är välfinansierat.';
 
   @override
   String get natzScoutPotential => 'Potential';

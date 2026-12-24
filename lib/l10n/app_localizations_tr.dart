@@ -23244,7 +23244,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Gözlemci her döngünün 2. yılında, Vatandaşlık Ofisi iyi finanse edilirse ara sıra 4. yılında da yeniden rapor verir.';
+      'Gözlemci her döngünün 1. veya 2. yılında bir kez, Vatandaşlık Ofisi iyi finanse edilirse ara sıra 3. veya 4. yılında da yeniden rapor verir.';
 
   @override
   String get natzScoutPotential => 'Potansiyel';

@@ -5892,7 +5892,7 @@
   "natzScoutNobody": "Personne de nouveau cette fois.",
   "natzScoutNoWatch": "Personne n'est suivi.",
   "natzScoutWatchedCount": "Joueurs suivis : {count}",
-  "natzScoutBetween": "Le recruteur fait son rapport la 2e année de chaque cycle, et parfois à nouveau la 4e année si le bureau de naturalisation est bien financé.",
+  "natzScoutBetween": "Le recruteur fait son rapport une fois la 1re ou la 2e année de chaque cycle, et parfois à nouveau la 3e ou la 4e année si le bureau de naturalisation est bien financé.",
   "natzScoutPotential": "Potentiel",
   "natzScoutPeak": "Apogée",
   "natzScoutNationRank": "Rang du pays",

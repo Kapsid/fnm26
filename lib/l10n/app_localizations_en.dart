@@ -23369,7 +23369,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'The scout reports in year 2 of each cycle, and now and then again in year 4 when the Naturalisation Office is well funded.';
+      'The scout reports once in year 1 or 2 of each cycle, and now and then again in year 3 or 4 when the Naturalisation Office is well funded.';
 
   @override
   String get natzScoutPotential => 'Potential';

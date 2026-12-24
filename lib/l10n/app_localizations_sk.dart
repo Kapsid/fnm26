@@ -23767,7 +23767,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Skaut podáva správu v 2. roku každého cyklu a občas znova v 4. roku, ak je Oddelenie naturalizácie dobre financované.';
+      'Skaut podáva správu raz v 1. alebo 2. roku každého cyklu a občas znova v 3. alebo 4. roku, ak je Oddelenie naturalizácie dobre financované.';
 
   @override
   String get natzScoutPotential => 'Potenciál';

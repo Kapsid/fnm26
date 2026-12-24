@@ -5892,7 +5892,7 @@
   "natzScoutNobody": "Tym razem nikogo nowego.",
   "natzScoutNoWatch": "Nikogo nie obserwujesz.",
   "natzScoutWatchedCount": "Obserwowani: {count}",
-  "natzScoutBetween": "Skaut składa raport w 2. roku każdego cyklu i czasem ponownie w 4. roku, gdy Biuro Naturalizacji jest dobrze finansowane.",
+  "natzScoutBetween": "Skaut składa raport raz w 1. lub 2. roku każdego cyklu i czasem ponownie w 3. lub 4. roku, gdy Biuro Naturalizacji jest dobrze finansowane.",
   "natzScoutPotential": "Potencjał",
   "natzScoutPeak": "Szczyt",
   "natzScoutNationRank": "Ranking kraju",

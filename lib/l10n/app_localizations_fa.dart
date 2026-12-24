@@ -23315,7 +23315,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'استعدادیاب در سال دوم هر دوره گزارش می‌دهد و اگر دفتر تابعیت بودجه خوبی داشته باشد، گاهی دوباره در سال چهارم.';
+      'استعدادیاب در سال اول یا دوم هر دوره یک بار گزارش می‌دهد و اگر دفتر تابعیت بودجه خوبی داشته باشد، گاهی دوباره در سال سوم یا چهارم.';
 
   @override
   String get natzScoutPotential => 'پتانسیل';

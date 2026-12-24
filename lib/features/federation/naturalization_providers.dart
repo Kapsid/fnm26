@@ -282,6 +282,10 @@ typedef ScoutReport = ({
   /// list can be read and pruned but nobody approached.
   int? openWindow,
 
+  /// The cycle year the open report came in ([NaturalizationScout.openYear]),
+  /// or null between reports.
+  int? openYear,
+
   /// The scout's strength (per cent) the open report was drawn at; null
   /// between reports. Money or a building level added since shows only in
   /// the next report.
@@ -412,6 +416,13 @@ naturalizationScoutProvider = FutureProvider.autoDispose
         scouted: scouted..sort(byRating),
         watching: watching..sort(byRating),
         openWindow: window,
+        openYear: window == null
+            ? null
+            : NaturalizationScout.openYear(
+                window,
+                career.rngSeed,
+                career.cyclePointer,
+              ),
         strength: strength,
       );
     });

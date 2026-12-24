@@ -23681,7 +23681,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Скаут звітує в 2-й рік кожного циклу і часом знову в 4-й, якщо відділ натуралізації добре фінансується.';
+      'Скаут звітує один раз у 1-й або 2-й рік кожного циклу і часом знову в 3-й або 4-й, якщо відділ натуралізації добре фінансується.';
 
   @override
   String get natzScoutPotential => 'Потенціал';

@@ -5892,7 +5892,7 @@
   "natzScoutNobody": "این بار کسی تازه نیست.",
   "natzScoutNoWatch": "کسی زیر نظر نیست.",
   "natzScoutWatchedCount": "زیر نظر: {count}",
-  "natzScoutBetween": "استعدادیاب در سال دوم هر دوره گزارش می‌دهد و اگر دفتر تابعیت بودجه خوبی داشته باشد، گاهی دوباره در سال چهارم.",
+  "natzScoutBetween": "استعدادیاب در سال اول یا دوم هر دوره یک بار گزارش می‌دهد و اگر دفتر تابعیت بودجه خوبی داشته باشد، گاهی دوباره در سال سوم یا چهارم.",
   "natzScoutPotential": "پتانسیل",
   "natzScoutPeak": "اوج",
   "natzScoutNationRank": "رتبه کشور",

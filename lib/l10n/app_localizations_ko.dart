@@ -22594,7 +22594,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      '스카우트는 매 주기 2년차에 보고하고, 귀화 사무소 투자가 충분하면 가끔 4년차에도 보고합니다.';
+      '스카우트는 매 주기 1년차 또는 2년차에 한 번 보고하고, 귀화 사무소 투자가 충분하면 가끔 3년차 또는 4년차에도 보고합니다.';
 
   @override
   String get natzScoutPotential => '잠재력';

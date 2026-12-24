@@ -5892,7 +5892,7 @@
   "natzScoutNobody": "Bu kez yeni kimse yok.",
   "natzScoutNoWatch": "İzlenen kimse yok.",
   "natzScoutWatchedCount": "İzlenenler: {count}",
-  "natzScoutBetween": "Gözlemci her döngünün 2. yılında, Vatandaşlık Ofisi iyi finanse edilirse ara sıra 4. yılında da yeniden rapor verir.",
+  "natzScoutBetween": "Gözlemci her döngünün 1. veya 2. yılında bir kez, Vatandaşlık Ofisi iyi finanse edilirse ara sıra 3. veya 4. yılında da yeniden rapor verir.",
   "natzScoutPotential": "Potansiyel",
   "natzScoutPeak": "Zirve",
   "natzScoutNationRank": "Ülke sırası",

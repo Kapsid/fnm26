@@ -36122,7 +36122,7 @@
       }
     }
   },
-  "natzScoutBetween": "The scout reports in year 2 of each cycle, and now and then again in year 4 when the Naturalisation Office is well funded.",
+  "natzScoutBetween": "The scout reports once in year 1 or 2 of each cycle, and now and then again in year 3 or 4 when the Naturalisation Office is well funded.",
   "@natzScoutBetween": {
     "description": "Shown when no report is open: when the scout reports (year 2 of each cycle; occasionally year 4 too)."
   },

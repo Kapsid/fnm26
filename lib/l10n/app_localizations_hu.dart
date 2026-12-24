@@ -23278,7 +23278,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'A megfigyelő minden ciklus 2. évében jelent, és időnként a 4. évben újra, ha a Honosítási Iroda jól finanszírozott.';
+      'A megfigyelő minden ciklus 1. vagy 2. évében egyszer jelent, és időnként a 3. vagy 4. évben újra, ha a Honosítási Iroda jól finanszírozott.';
 
   @override
   String get natzScoutPotential => 'Potenciál';

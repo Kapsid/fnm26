@@ -23234,7 +23234,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'स्काउट हर चक्र के दूसरे वर्ष रिपोर्ट देता है, और नागरिकता कार्यालय को अच्छा बजट मिले तो कभी-कभी चौथे वर्ष फिर से।';
+      'स्काउट हर चक्र के पहले या दूसरे वर्ष में एक बार रिपोर्ट देता है, और नागरिकता कार्यालय को अच्छा धन मिलने पर कभी-कभी तीसरे या चौथे वर्ष में फिर से।';
 
   @override
   String get natzScoutPotential => 'क्षमता';

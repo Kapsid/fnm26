@@ -5892,7 +5892,7 @@
   "natzScoutNobody": "Ovaj put nitko novi.",
   "natzScoutNoWatch": "Nitko nije na popisu praćenih.",
   "natzScoutWatchedCount": "Praćeni: {count}",
-  "natzScoutBetween": "Skaut podnosi izvješće u 2. godini svakog ciklusa i povremeno ponovno u 4. godini ako je Ured za naturalizaciju dobro financiran.",
+  "natzScoutBetween": "Skaut podnosi izvješće jednom u 1. ili 2. godini svakog ciklusa i povremeno ponovno u 3. ili 4. godini ako je Ured za naturalizaciju dobro financiran.",
   "natzScoutPotential": "Potencijal",
   "natzScoutPeak": "Vrhunac",
   "natzScoutNationRank": "Rang zemlje",

@@ -23686,7 +23686,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Skaut podnosi izvješće u 2. godini svakog ciklusa i povremeno ponovno u 4. godini ako je Ured za naturalizaciju dobro financiran.';
+      'Skaut podnosi izvješće jednom u 1. ili 2. godini svakog ciklusa i povremeno ponovno u 3. ili 4. godini ako je Ured za naturalizaciju dobro financiran.';
 
   @override
   String get natzScoutPotential => 'Potencijal';

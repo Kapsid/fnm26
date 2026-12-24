@@ -23462,7 +23462,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'El ojeador informa el año 2 de cada ciclo, y de vez en cuando de nuevo el año 4 si la Oficina de Nacionalización está bien financiada.';
+      'El ojeador informa una vez el año 1 o 2 de cada ciclo, y de vez en cuando de nuevo el año 3 o 4 si la Oficina de Nacionalización está bien financiada.';
 
   @override
   String get natzScoutPotential => 'Potencial';

@@ -22517,7 +22517,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get natzScoutBetween => '球探在每个周期的第 2 年报告，归化办公室投入充足时偶尔会在第 4 年再报告一次。';
+  String get natzScoutBetween =>
+      '球探在每个周期的第 1 或第 2 年报告一次，归化办公室投入充足时偶尔会在第 3 或第 4 年再报告一次。';
 
   @override
   String get natzScoutPotential => '潜力';

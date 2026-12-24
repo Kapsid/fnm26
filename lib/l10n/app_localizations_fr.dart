@@ -23536,7 +23536,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Le recruteur fait son rapport la 2e année de chaque cycle, et parfois à nouveau la 4e année si le bureau de naturalisation est bien financé.';
+      'Le recruteur fait son rapport une fois la 1re ou la 2e année de chaque cycle, et parfois à nouveau la 3e ou la 4e année si le bureau de naturalisation est bien financé.';
 
   @override
   String get natzScoutPotential => 'Potentiel';

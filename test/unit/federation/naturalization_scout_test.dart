@@ -247,4 +247,40 @@ void main() {
       expect(NaturalizationScout.poolFloor(87), 62);
     });
   });
+
+  test('the main report opens in year 1 or 2, the extra in year 3 or 4, '
+      'both years drawn, and the same on every call', () {
+    final main = <int>{};
+    final extra = <int>{};
+    for (var seed = 1; seed <= 40; seed++) {
+      for (var cycle = 0; cycle < 4; cycle++) {
+        final m = NaturalizationScout.openYear(
+          NaturalizationScout.mainWindow,
+          seed,
+          cycle,
+        );
+        final e = NaturalizationScout.openYear(
+          NaturalizationScout.extraWindow,
+          seed,
+          cycle,
+        );
+        expect(m, inInclusiveRange(1, 2));
+        expect(e, inInclusiveRange(3, 4));
+        expect(
+          NaturalizationScout.openYear(
+            NaturalizationScout.mainWindow,
+            seed,
+            cycle,
+          ),
+          m,
+        );
+        main.add(m);
+        extra.add(e);
+      }
+    }
+    expect(main, {1, 2});
+    expect(extra, {3, 4});
+    // The old year-1 report stays in year 1.
+    expect(NaturalizationScout.openYear(1, 7, 0), 1);
+  });
 }

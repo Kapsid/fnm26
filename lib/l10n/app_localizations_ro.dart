@@ -23783,7 +23783,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Scoutul raportează în anul 2 al fiecărui ciclu și uneori din nou în anul 4 dacă Biroul de naturalizare este bine finanțat.';
+      'Scoutul raportează o dată în anul 1 sau 2 al fiecărui ciclu și uneori din nou în anul 3 sau 4 dacă Biroul de naturalizare este bine finanțat.';
 
   @override
   String get natzScoutPotential => 'Potențial';

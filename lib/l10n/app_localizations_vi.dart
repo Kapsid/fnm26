@@ -23180,7 +23180,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Tuyển trạch viên báo cáo vào năm 2 của mỗi chu kỳ, và thỉnh thoảng lại vào năm 4 nếu Văn phòng nhập tịch được đầu tư tốt.';
+      'Tuyển trạch viên báo cáo một lần vào năm 1 hoặc 2 của mỗi chu kỳ, và thỉnh thoảng lại vào năm 3 hoặc 4 nếu Văn phòng nhập tịch được đầu tư tốt.';
 
   @override
   String get natzScoutPotential => 'Tiềm năng';

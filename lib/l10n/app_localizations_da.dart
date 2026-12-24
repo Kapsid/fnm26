@@ -23338,7 +23338,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Spejderen rapporterer i år 2 af hver cyklus og nu og da igen i år 4, hvis naturaliseringskontoret er godt finansieret.';
+      'Spejderen rapporterer én gang i år 1 eller 2 af hver cyklus og nu og da igen i år 3 eller 4, hvis naturaliseringskontoret er godt finansieret.';
 
   @override
   String get natzScoutPotential => 'Potentiale';

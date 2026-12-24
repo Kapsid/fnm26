@@ -23550,7 +23550,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Skaut składa raport w 2. roku każdego cyklu i czasem ponownie w 4. roku, gdy Biuro Naturalizacji jest dobrze finansowane.';
+      'Skaut składa raport raz w 1. lub 2. roku każdego cyklu i czasem ponownie w 3. lub 4. roku, gdy Biuro Naturalizacji jest dobrze finansowane.';
 
   @override
   String get natzScoutPotential => 'Potencjał';

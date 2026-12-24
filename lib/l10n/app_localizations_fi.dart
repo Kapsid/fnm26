@@ -23418,7 +23418,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Kykyjenetsijä raportoi jokaisen syklin 2. vuonna ja silloin tällöin uudelleen 4. vuonna, jos kansalaistamistoimisto on hyvin rahoitettu.';
+      'Kykyjenetsijä raportoi kerran jokaisen syklin 1. tai 2. vuonna ja silloin tällöin uudelleen 3. tai 4. vuonna, jos kansalaistamistoimisto on hyvin rahoitettu.';
 
   @override
   String get natzScoutPotential => 'Potentiaali';

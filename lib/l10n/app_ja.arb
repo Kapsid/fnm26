@@ -5892,7 +5892,7 @@
   "natzScoutNobody": "今回は新しい選手はいません。",
   "natzScoutNoWatch": "注視中の選手はいません。",
   "natzScoutWatchedCount": "注視中: {count}",
-  "natzScoutBetween": "スカウトは各サイクルの2年目に報告し、帰化オフィスへの投資が十分なら4年目にも報告することがあります。",
+  "natzScoutBetween": "スカウトは各サイクルの1年目か2年目に一度報告し、帰化オフィスへの投資が十分なら3年目か4年目にも報告することがあります。",
   "natzScoutPotential": "ポテンシャル",
   "natzScoutPeak": "全盛期",
   "natzScoutNationRank": "国の順位",

@@ -1169,12 +1169,18 @@ extension SeasonRollover on SeasonService {
     await settleNaturalizationWatchList(careerId);
     final cycle = career.cyclePointer;
     final firstYear = CareerService.worldCupYear(cycle) - 3;
-    // Years 2 and 4 of the cycle (owner, 2026-12-17); February of year 4
-    // is before the World Cup. A cycle that already had the old year-1
-    // report keeps it as its main one.
+    // The main report in year 1 or 2, the extra one in year 3 or 4, drawn
+    // per cycle (owner, 2026-12-24; see [NaturalizationScout.openYear]);
+    // February of year 4 is before the World Cup. A cycle that already had
+    // the old year-1 report keeps it as its main one.
     for (final window in NaturalizationScout.windows) {
+      final year = NaturalizationScout.openYear(
+        window,
+        career.rngSeed,
+        cycle,
+      );
       final opens = DateTime(
-        firstYear + window - 1,
+        firstYear + year - 1,
         NaturalizationScout.openMonth,
       );
       if (career.inGameDate.isBefore(opens)) return;

@@ -22530,7 +22530,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'スカウトは各サイクルの2年目に報告し、帰化オフィスへの投資が十分なら4年目にも報告することがあります。';
+      'スカウトは各サイクルの1年目か2年目に一度報告し、帰化オフィスへの投資が十分なら3年目か4年目にも報告することがあります。';
 
   @override
   String get natzScoutPotential => 'ポテンシャル';

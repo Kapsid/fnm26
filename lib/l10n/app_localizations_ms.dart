@@ -23312,7 +23312,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Peninjau bakat melapor pada tahun 2 setiap kitaran, dan sekali-sekala lagi pada tahun 4 jika Pejabat Naturalisasi dibiayai dengan baik.';
+      'Peninjau bakat melapor sekali pada tahun 1 atau 2 setiap kitaran, dan sekali-sekala lagi pada tahun 3 atau 4 jika Pejabat Naturalisasi dibiayai dengan baik.';
 
   @override
   String get natzScoutPotential => 'Potensi';

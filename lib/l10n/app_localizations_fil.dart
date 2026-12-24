@@ -23377,7 +23377,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Nag-uulat ang scout sa taon 2 ng bawat cycle, at paminsan-minsan muli sa taon 4 kung maayos ang pondo ng Naturalization Office.';
+      'Nag-uulat ang scout nang isang beses sa taon 1 o 2 ng bawat cycle, at paminsan-minsan muli sa taon 3 o 4 kung maayos ang pondo ng Naturalization Office.';
 
   @override
   String get natzScoutPotential => 'Potensyal';

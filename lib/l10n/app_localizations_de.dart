@@ -23501,7 +23501,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Der Scout berichtet im 2. Jahr jedes Zyklus und hin und wieder erneut im 4. Jahr, wenn das Einbürgerungsbüro gut finanziert ist.';
+      'Der Scout berichtet einmal im 1. oder 2. Jahr jedes Zyklus und hin und wieder erneut im 3. oder 4. Jahr, wenn das Einbürgerungsbüro gut finanziert ist.';
 
   @override
   String get natzScoutPotential => 'Potenzial';
