@@ -433,6 +433,12 @@ class CareerService {
     /// test passes false to start a world as an older save has it.
     bool? newCareerNations,
 
+    /// Whether its world includes North America's associates (1.2.4, see
+    /// `AssociateNations`). Defaults to an ordinary career's world (with
+    /// [newCareerNations]); a campaign run never has them. A test passes
+    /// false to compare a world with a campaign run's.
+    bool? associates,
+
     /// The world pack (custom database) to start on, or null for the default
     /// world. One that is gone or cannot start a career (incomplete or
     /// incompatible) is refused with [worldPackMissingCode] or
@@ -520,7 +526,8 @@ class CareerService {
         // ordinary career's world has them from the start, so it is never
         // "upgraded". A campaign run keeps the world its seed was searched
         // on, as does a test opening a world as an older save has it.
-        if ((newCareerNations ?? countsTowardSlots) && countsTowardSlots)
+        if (associates ??
+            ((newCareerNations ?? countsTowardSlots) && countsTowardSlots))
           ...AssociateNations.markers(),
         AssociateNations.addedKind,
       };
@@ -588,8 +595,11 @@ class CareerService {
         // own: the shared one keeps what it learns of a career, and this
         // transaction may yet roll back and hand the id to the next career.
         final world = await DriftNationRepository(db).forCareer(career.id);
+        // The world body's members: North America's associates are never
+        // ranked (see Nation.isAssociate).
         final base = {
-          for (final n in world) n.id: startingRanks[n.id] ?? n.ranking,
+          for (final n in worldMembers(world))
+            n.id: startingRanks[n.id] ?? n.ranking,
         };
         await _ref
             .read(seedRankingRepositoryProvider)

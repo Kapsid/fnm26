@@ -53,6 +53,9 @@ void main() {
         // (CampaignDef.withBelarus), or the two calendars part ways and the
         // comparison means nothing.
         newCareerNations: Campaigns.grudge.withBelarus,
+        // And without North America's associates, as no campaign run has
+        // them (AssociateNations).
+        associates: false,
         // A campaign run's hosts follow the current rules and the stadium
         // bars, as an ordinary career's do.
         // And its Euro qualifying in the format before EURO 2028, as the
