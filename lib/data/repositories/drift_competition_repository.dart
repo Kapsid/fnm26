@@ -3371,7 +3371,7 @@ class DriftCompetitionRepository implements CompetitionRepository {
         final theFinal = ko
             .where((f) => f.round == 'NFINAL' && f.played)
             .firstOrNull;
-        // North America's third-place match (see
+        // The Finals Four's third-place match (see
         // NationsCups.hasThirdPlace), once played.
         final theThird = ko
             .where((f) => f.round == NationsCups.thirdPlaceRound && f.played)

@@ -70,19 +70,23 @@ abstract final class TournamentCalendar {
     },
   );
 
-  /// 24 teams in six groups (European, African and Asian championships).
+  /// 24 teams in six groups (European, African and Asian championships);
+  /// the African one plays its third-place match the day before the final
+  /// (see `ContinentalCups.hasThirdPlace`).
   static const TournamentTemplate twentyFour = (
     gaps: [5, 4],
     knockouts: {
       'R16': (15, 18),
       'QF': (21, 22),
       'SF': (25, 26),
+      '3RD': (29, 29),
       'FINAL': (30, 30),
     },
   );
 
-  /// 16 teams in four groups (the North America Cup), its third-place match
-  /// the day before the final (see `ContinentalCups.hasThirdPlace`).
+  /// 16 teams in four groups (the North America Cup, and the South America
+  /// Cup of a marked cycle), its third-place match the day before the final
+  /// (see `ContinentalCups.hasThirdPlace`).
   static const TournamentTemplate sixteen = (
     gaps: [4, 4],
     knockouts: {
@@ -94,16 +98,22 @@ abstract final class TournamentCalendar {
   );
 
   /// Ten teams in two groups of five (the South America Cup): one team rests
-  /// on each matchday.
+  /// on each matchday. Its third-place match is the day before the final.
   static const TournamentTemplate tenCopa = (
     gaps: [4, 4, 4, 4],
-    knockouts: {'QF': (21, 22), 'SF': (25, 26), 'FINAL': (30, 30)},
+    knockouts: {
+      'QF': (21, 22),
+      'SF': (25, 26),
+      '3RD': (29, 29),
+      'FINAL': (30, 30),
+    },
   );
 
-  /// Eight teams in two groups of four (the Oceania Cup).
+  /// Eight teams in two groups of four (the Oceania Cup), its third-place
+  /// match the day before the final.
   static const TournamentTemplate eight = (
     gaps: [4, 4],
-    knockouts: {'SF': (13, 14), 'FINAL': (18, 18)},
+    knockouts: {'SF': (13, 14), '3RD': (17, 17), 'FINAL': (18, 18)},
   );
 
   /// The template for a draw of [groups] groups of up to [groupSize]. A shape

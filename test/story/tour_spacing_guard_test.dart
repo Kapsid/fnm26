@@ -95,7 +95,7 @@ void main() {
       // Recorded on main (1f004335) before tournament spacing existed: the
       // same seed must still give the same finals, day for day and goal for
       // goal.
-      expect(dump.split('\n'), hasLength(331));
+      expect(dump.split('\n'), hasLength(334));
       // Re-pinned in 1.1.2: the match engine's own changes (keeper errors
       // among them) and the wonderkids no academy releases any more move the
       // scores; the schedule, day for day, is the same. Re-pinned again in
@@ -130,7 +130,15 @@ void main() {
       // and 2029 here) and the Central Asia Cup (summers 2027 and 2029): the
       // World Championship's who plays and scores move (was
       // 30594263e304d73; with both cups left out it still is).
-      expect(fnv(dump), '-37dae9b4bb86f34c');
+      // Re-pinned 2026-12-24 (1.2.3) for the real formats' third-place
+      // matches: the South American, African and Oceanian championships
+      // play one too (three C3RD lines, 331 -> 334: Africa's of 3 February
+      // 2028, Oceania's of 26 June, South America's of 6 July). Every line
+      // before the first is unchanged, every other line's round and date
+      // too; who plays and the scores after it move (was
+      // -37dae9b4bb86f34c; with only North America's switches on it still
+      // is).
+      expect(fnv(dump), '-c78cbabe631f0b1');
     },
     timeout: const Timeout(Duration(minutes: 20)),
   );

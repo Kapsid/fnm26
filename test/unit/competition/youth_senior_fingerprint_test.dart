@@ -173,7 +173,14 @@ import '../../helpers/test_database.dart';
 /// ratings) and the save files their twelve real editions as honours. With
 /// both cups and their history left out the cycle gives
 /// 105841_415d18da00826b4b exactly.
-const String kSeniorCycleFingerprint = '107065_7a8330bf6103c2f1';
+///
+/// Re-pinned 2026-12-24 (1.2.3) for the real formats' third-place matches
+/// (`ContinentalCups.hasThirdPlace`, `NationsCups.hasThirdPlace`): the South
+/// American, African and Oceanian championships and the European Nations
+/// Cup's Finals Four play one too. With only North America's switches on
+/// (the templates' new third-place days left in) the cycle gives
+/// 107065_7a8330bf6103c2f1 exactly.
+const String kSeniorCycleFingerprint = '107199_282cda16c6ab725f';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -189,7 +196,7 @@ const String kSeniorCycleFingerprint = '107065_7a8330bf6103c2f1';
 /// man and below, who start no senior match and sit on no senior bench
 /// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '107065_7a8330bf6103c2f1';
+    '107199_282cda16c6ab725f';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each

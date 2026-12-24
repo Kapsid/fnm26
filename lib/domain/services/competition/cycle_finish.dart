@@ -108,7 +108,7 @@ enum NationsCupFinish {
   runnersUp,
 
   /// Won the third-place match of a Finals Four that plays one (North
-  /// America's, see `NationsCups.hasThirdPlace`).
+  /// America's and Europe's, see `NationsCups.hasThirdPlace`).
   thirdPlace,
 
   /// Lost that third-place match.

@@ -96,6 +96,14 @@ void main() {
     // fixture 1568, the C3RD of 30 June 2028, and the N3RD of 20 June
     // 2029). Every fixture before 1568 is unchanged and every day keeps its
     // fixtures; the results after it move, and the draws with them.
+    // Re-pinned again on 2026-12-24 (1.2.3): the real formats' third-place
+    // matches, so the South American, African and Oceanian championships
+    // and the European Nations Cup's Finals Four play one too (3586 to 3590
+    // rows: fixture 1539, Africa's C3RD of 3 February 2028, Oceania's of
+    // 26 June, South America's of 6 July and Europe's N3RD of 20 June 2029).
+    // Every fixture before 1539 is unchanged and every other day keeps its
+    // number of fixtures; the results after it move, and the draws with
+    // them. With only North America's switches on, the old golden passes.
     // Since 1.1.4 a long step pauses a quarter in (stepStopBefore), which
     // adds steps without moving a single result: the walk now runs until as
     // many fixtures are played as the pinned world holds.

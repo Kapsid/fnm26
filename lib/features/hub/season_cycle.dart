@@ -1780,7 +1780,8 @@ extension SeasonCycle on SeasonService {
       careerId,
       kind,
       prefix: 'C',
-      // North America's plays one (see [ContinentalCups.hasThirdPlace]):
+      // North and South America's, Africa's and Oceania's play one (see
+      // [ContinentalCups.hasThirdPlace]):
       // added with its final once the semi-finals are in, so an edition
       // whose final was already drawn before this build plays on without.
       thirdPlace: ContinentalCups.hasThirdPlace(conf),
@@ -1803,9 +1804,9 @@ extension SeasonCycle on SeasonService {
   /// [prefix] namespaces the round labels so the continental cup is distinct
   /// from the World Cup.
   ///
-  /// [thirdPlace] is true for the World Cup and North America's championship
-  /// (see [ContinentalCups.hasThirdPlace]): the other continental
-  /// championships (like the real European Championship) have NO third-place
+  /// [thirdPlace] is true for the World Cup and the continental championships
+  /// that play one (see [ContinentalCups.hasThirdPlace]): the others (like
+  /// the real European Championship and Asian Cup) have NO third-place
   /// play-off — the two beaten semi-finalists share the bronze finish and no
   /// extra match is scheduled.
   Future<void> _advanceTournamentKnockout(
@@ -2090,7 +2091,8 @@ extension SeasonCycle on SeasonService {
 
     // Most continental championships play no third-place match — the two
     // beaten semi-finalists SHARE the bronze, so record both as third place.
-    // One that does (North America's) records its winner alone, once played.
+    // One that does (see [ContinentalCups.hasThirdPlace]) records its winner
+    // alone, once played.
     final thirdFx = await _comp.fixturesByRound(
       careerId,
       'C3RD',
