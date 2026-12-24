@@ -11641,6 +11641,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get campaignVerdictContinue => 'Tovább';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Játék folytatása';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'A kampány a mentések közé kerül, és normál karrierként folytatódik. A kampánycélok már nem számítanak.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Selejtező: $position';
   }
@@ -23895,6 +23902,39 @@ class AppLocalizationsHu extends AppLocalizations {
       'Ezúttal a távolságok győztek. Az út megvan még azoknak, akik utánad jönnek.';
 
   @override
+  String get campaignKiribatiTitle => 'A Fregattmadarak';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, amelyet a világszövetség sosem vett fel, csatlakozik Óceániához az atollok amatőrjeiből álló kerettel, huszonöt ciklusra';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Harminchárom atoll az Egyenlítő mentén, alig 800 négyzetkilométer szárazföld és körülötte egy egész óceán. Kiribati évtizedek óta focizik, de csak a csendes-óceáni szigetek saját játékain: a világszövetség sosem vette fel. Most Óceánia kinyitja előtte az ajtót. A keretben halászok, tanárok és szabadságon lévő tengerészek vannak, a hazai meccseket pedig Bairikiben játsszák, egy kőhajításnyira a lagúnától. Huszonöt ciklus arra, hogy megnyerd az első hivatalos meccset, kijuss az Óceániai Kupára, és egyszer ott továbbjuss a csoportból.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Megszerezni Kiribati első hivatalos győzelmét';
+
+  @override
+  String get campaignStars1Kiribati => 'Első tétmeccs megnyerése';
+
+  @override
+  String get campaignStars2Kiribati => 'Kijutás egy Óceániai Kupára';
+
+  @override
+  String get campaignStars3Kiribati =>
+      'Továbbjutás a csoportból egy Óceániai Kupán';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Tarawától Kiritimatiig minden atollon felhangosították a rádiót. A Fregattmadarak felszálltak.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Az óceán széles, az út hosszú volt. A következő nemzedék onnan fut ki, ahol te abbahagytad.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours óra a levegőben a meccs előtt';
   }
@@ -24147,5 +24187,61 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Megnyertétek a tornát ($cup), a döntő körben a(z) $opponent előtt végeztetek az élen.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, $letter liga';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Egyenesen a negyeddöntőbe';
+
+  @override
+  String get tourNaSwissNote =>
+      'Hatos csoportok: minden csapat négy meccset játszik, kettőt otthon és kettőt idegenben. Az első kettő a negyeddöntőbe jut, az ötödik és a hatodik kiesik.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'A(z) $letter liga döntői';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Rangsor';
+
+  @override
+  String get tourNaRankingTitle => 'Észak-Amerika-rangsor';
+
+  @override
+  String get tourNaRankingNote =>
+      'A régió saját rangsora minden tagjáról, a társult tagokat is beleértve: négy év eredményei a tét és a frissesség szerint súlyozva. Ez dönti el a Nemzetek Kupája ligáit, kalapjait és az A liga négy kiemeltjét, valamint a bajnokság selejtezőkörét.';
+
+  @override
+  String get tourNaAssociate => 'Társult';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Az A liga ötödik és hatodik helyezettje a C liga csoportgyőztesei és legjobb második helyezettje ellen. A győztesek a bajnokság selejtezőkörébe jutnak.';
+
+  @override
+  String get tourNaRankingLine =>
+      'A kalapok és kiemeltek az Észak-Amerika-rangsort követik.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Két meccs a(z) $opponent ellen novemberben. A győztes márciusban a négyes döntőbe és egyenesen a(z) $finals tornára jut, a vesztes annak selejtezőkörébe.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Két meccs a(z) $opponent ellen novemberben. A győztes a(z) $finals selejtezőkörébe jut, a vesztes útja itt véget ér.';
   }
 }

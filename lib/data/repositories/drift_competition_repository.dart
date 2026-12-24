@@ -19,6 +19,7 @@ import 'package:fnm/domain/services/competition/draw_news.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/real_history.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
@@ -3343,17 +3344,38 @@ class DriftCompetitionRepository implements CompetitionRepository {
           break;
         }
       }
-      if (myGroup == null) continue;
+      // A seed of North America's League A on the real 2026-27 shape (see
+      // NaNationsCup) plays no group: straight into the quarter-finals,
+      // filed as League A's first.
+      final seeded =
+          myGroup == null &&
+          await (_db.select(_db.drawsWatched)..where(
+                (t) =>
+                    t.careerId.equals(careerId) &
+                    t.kind.like(
+                      '${NaNationsCup.seedPrefix(comp.cycle)}'
+                      '${comp.edition}:%:$nationId',
+                    ),
+              ))
+              .get()
+              .then((r) => r.isNotEmpty);
+      if (myGroup == null && !seeded) continue;
 
-      final gfx = await (_db.select(
-        _db.fixtures,
-      )..where((t) => t.groupId.equals(myGroup!.id))).get();
+      final gfx = myGroup == null
+          ? const <FixtureRow>[]
+          : await (_db.select(
+              _db.fixtures,
+            )..where((t) => t.groupId.equals(myGroup!.id))).get();
       final standings = GroupStanding.table(
         members,
         gfx.map((r) => r.toDomain()).toList(),
       );
-      final position = standings.indexWhere((s) => s.nationId == nationId) + 1;
-      final league = myGroup.name.isEmpty ? 'A' : myGroup.name[0];
+      final position = seeded
+          ? 1
+          : standings.indexWhere((s) => s.nationId == nationId) + 1;
+      final league = myGroup == null || myGroup.name.isEmpty
+          ? 'A'
+          : myGroup.name[0];
 
       // How far it went in the finals: a ladder cup's Finals Four (NSF,
       // NFINAL) or the African knockouts, which open with a Round of 16.
@@ -3361,7 +3383,12 @@ class DriftCompetitionRepository implements CompetitionRepository {
           await (_db.select(_db.fixtures)..where(
                 (t) =>
                     t.competitionId.equals(comp.id) &
-                    t.round.isIn(FinalsRounds.nationsCup.toList()) &
+                    t.round.isIn([
+                      ...FinalsRounds.nationsCup,
+                      // North America's two-legged quarter-finals.
+                      NaNationsCup.qfLeg1,
+                      NaNationsCup.qfLeg2,
+                    ]) &
                     (t.homeNationId.equals(nationId) |
                         t.awayNationId.equals(nationId)),
               ))
@@ -3392,7 +3419,12 @@ class DriftCompetitionRepository implements CompetitionRepository {
               : NationsCupFinish.fourthPlace;
         } else if (ko.any((f) => f.round == 'NSF')) {
           finals = NationsCupFinish.semiFinalist;
-        } else if (ko.any((f) => f.round == 'NQF')) {
+        } else if (ko.any(
+          (f) =>
+              f.round == 'NQF' ||
+              f.round == NaNationsCup.qfLeg1 ||
+              f.round == NaNationsCup.qfLeg2,
+        )) {
           finals = NationsCupFinish.quarterFinalist;
         } else {
           finals = NationsCupFinish.roundOf16;
@@ -3402,9 +3434,11 @@ class DriftCompetitionRepository implements CompetitionRepository {
       out.add((
         cycle: comp.cycle,
         league: league,
-        zone: zones ? NationsCups.zoneOfGroupName(myGroup.name) : null,
+        zone: zones && myGroup != null
+            ? NationsCups.zoneOfGroupName(myGroup.name)
+            : null,
         position: position < 1 ? members.length : position,
-        groupSize: members.length,
+        groupSize: seeded ? 1 : members.length,
         finals: finals,
       ));
     }

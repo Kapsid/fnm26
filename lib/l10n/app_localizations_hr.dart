@@ -12015,6 +12015,13 @@ class AppLocalizationsHr extends AppLocalizations {
   String get campaignVerdictContinue => 'Nastavi';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Igraj dalje';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Kampanja prelazi u spremljene igre i nastavlja se kao obična karijera. Ciljevi kampanje više se ne broje.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Kvalifikacije: $position';
   }
@@ -24303,6 +24310,37 @@ class AppLocalizationsHr extends AppLocalizations {
       'Ovaj put pobijedile su udaljenosti. Put ostaje za one koji dolaze poslije tebe.';
 
   @override
+  String get campaignKiribatiTitle => 'Fregate';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, koji svjetski savez nikad nije primio, ulazi u Oceaniju s momčadi amatera s atola, na dvadeset pet ciklusa';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Trideset tri atola razasuta duž ekvatora, jedva 800 četvornih kilometara kopna i oko njih cijeli ocean. Kiribati desetljećima igra nogomet, ali samo na igrama pacifičkih otoka: svjetski savez ga nikad nije primio. Sada mu Oceanija otvara vrata. U momčadi su ribari, učitelji i pomorci na dopustu, a domaće utakmice igraju se u Bairikiju, nadomak lagune. Dvadeset pet ciklusa da dobiješ prvu službenu utakmicu, stigneš do Kupa Oceanije i jednog dana tamo prođeš skupinu.';
+
+  @override
+  String get campaignKiribatiGoal => 'Osvoji prvu službenu pobjedu za Kiribati';
+
+  @override
+  String get campaignStars1Kiribati => 'Dobij prvu natjecateljsku utakmicu';
+
+  @override
+  String get campaignStars2Kiribati => 'Plasiraj se na Kup Oceanije';
+
+  @override
+  String get campaignStars3Kiribati => 'Prođi skupinu na Kupu Oceanije';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Na svakom atolu od Tarawe do Kiritimatija radio je bio pojačan do kraja. Fregate su poletjele.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Ocean je širok, a put je bio dug. Sljedeća generacija isplovit će odande gdje si ti stao.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours sati u zraku prije utakmice';
   }
@@ -24556,5 +24594,61 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Osvojili ste turnir $cup, završni krug ste završili na vrhu ispred $opponent.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'Doigravanje';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Liga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Izravno u četvrtfinale';
+
+  @override
+  String get tourNaSwissNote =>
+      'Skupine od šest: svaka momčad igra četiri utakmice, dvije kod kuće i dvije u gostima. Prve dvije idu u četvrtfinale, peta i šesta ispadaju.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Završnica Lige $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Ljestvica';
+
+  @override
+  String get tourNaRankingTitle => 'Ljestvica Sjeverne Amerike';
+
+  @override
+  String get tourNaRankingNote =>
+      'Vlastita ljestvica regije za sve njezine članice, uključujući pridružene: rezultati četiri godine, ponderirani prema važnosti i svježini. Određuje lige, šešire i četiri nositelja Lige A te pretkolo prvenstva.';
+
+  @override
+  String get tourNaAssociate => 'Pridružena';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Peta i šesta iz Lige A protiv pobjednika i najbolje druge iz Lige C. Pobjednici idu u pretkolo prvenstva.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Šeširi i nositelji prema ljestvici Sjeverne Amerike.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Dvije utakmice protiv $opponent u studenome. Pobjednik ide na završni turnir četvorice u ožujku i izravno na $finals, poraženi u njegovo pretkolo.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, doigravanje: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Dvije utakmice protiv $opponent u studenome. Pobjednik ide u pretkolo $finals, poraženome put ondje završava ovdje.';
   }
 }

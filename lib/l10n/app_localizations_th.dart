@@ -11477,6 +11477,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get campaignVerdictContinue => 'ดำเนินการต่อ';
 
   @override
+  String get campaignVerdictKeepPlaying => 'เล่นต่อ';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'แคมเปญจะย้ายไปยังเซฟของคุณและดำเนินต่อเป็นอาชีพปกติ เป้าหมายของแคมเปญจะไม่นับอีกต่อไป';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'รอบคัดเลือก: $position';
   }
@@ -23578,6 +23585,37 @@ class AppLocalizationsTh extends AppLocalizations {
       'ครั้งนี้ระยะทางเป็นฝ่ายชนะ เส้นทางยังคงรอผู้ที่จะมาต่อจากคุณ';
 
   @override
+  String get campaignKiribatiTitle => 'นกโจรสลัด';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'คิริบาส ที่องค์กรฟุตบอลนานาชาติไม่เคยรับเป็นสมาชิก เข้าร่วมโอเชียเนียด้วยทีมนักเตะสมัครเล่นจากเกาะปะการัง เป็นเวลายี่สิบห้ารอบ';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'เกาะปะการังสามสิบสามแห่งเรียงรายตามเส้นศูนย์สูตร แผ่นดินเพียง 800 ตารางกิโลเมตร และมหาสมุทรทั้งผืนล้อมรอบ คิริบาสเล่นฟุตบอลมาหลายสิบปี แต่เล่นได้แค่ในมหกรรมกีฬาของหมู่เกาะแปซิฟิก เพราะองค์กรฟุตบอลนานาชาติไม่เคยรับเข้า ตอนนี้โอเชียเนียเปิดประตูให้แล้ว ทีมประกอบด้วยชาวประมง ครู และกะลาสีที่กลับบ้านช่วงลาพัก ส่วนเกมเหย้าเล่นที่ไบริกิ ห่างจากลากูนเพียงไม่กี่ก้าว ยี่สิบห้ารอบเพื่อคว้าชัยในเกมอย่างเป็นทางการนัดแรก ไปถึงถ้วยโอเชียเนีย และสักวันผ่านรอบแบ่งกลุ่มที่นั่น';
+
+  @override
+  String get campaignKiribatiGoal => 'พาคิริบาสคว้าชัยอย่างเป็นทางการครั้งแรก';
+
+  @override
+  String get campaignStars1Kiribati => 'ชนะเกมอย่างเป็นทางการนัดแรก';
+
+  @override
+  String get campaignStars2Kiribati => 'ผ่านเข้าไปเล่นถ้วยโอเชียเนีย';
+
+  @override
+  String get campaignStars3Kiribati => 'ผ่านรอบแบ่งกลุ่มในถ้วยโอเชียเนีย';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'ทุกเกาะปะการังตั้งแต่ตาระวาถึงคิริทิมาติ เปิดวิทยุดังสุดเสียง นกโจรสลัดโบยบินแล้ว';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'มหาสมุทรกว้างใหญ่และเส้นทางยาวไกล คนรุ่นต่อไปจะออกเรือต่อจากจุดที่คุณหยุดไว้';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours ชั่วโมงบนเครื่องก่อนการแข่งขัน';
   }
@@ -23830,5 +23868,60 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'คุณคว้าแชมป์ $cup โดยจบอันดับหนึ่งของรอบสุดท้ายเหนือ $opponent';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'เพลย์อิน';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup ลีก $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'เข้ารอบก่อนรองชนะเลิศโดยตรง';
+
+  @override
+  String get tourNaSwissNote =>
+      'กลุ่มละหกทีม: แต่ละทีมเตะสี่นัด เหย้าสองนัดและเยือนสองนัด สองอันดับแรกเข้ารอบก่อนรองชนะเลิศ อันดับห้าและหกตกชั้น';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'รอบสุดท้ายลีก $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'อันดับ';
+
+  @override
+  String get tourNaRankingTitle => 'อันดับอเมริกาเหนือ';
+
+  @override
+  String get tourNaRankingNote =>
+      'อันดับของภูมิภาคเองสำหรับสมาชิกทั้งหมด รวมสมาชิกสมทบ: ผลงานสี่ปี ถ่วงน้ำหนักตามความสำคัญและความใหม่ ใช้กำหนดลีก โถ และทีมวางสี่ทีมของลีก A รวมถึงรอบเบื้องต้นของการแข่งขันชิงแชมป์';
+
+  @override
+  String get tourNaAssociate => 'สมาชิกสมทบ';
+
+  @override
+  String get tourNaPlayInNote =>
+      'อันดับห้าและหกของลีก A พบแชมป์กลุ่มและรองแชมป์ที่ดีที่สุดของลีก C ผู้ชนะไปเล่นรอบเบื้องต้นของการแข่งขันชิงแชมป์';
+
+  @override
+  String get tourNaRankingLine => 'โถและทีมวางเป็นไปตามอันดับอเมริกาเหนือ';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'สองนัดพบ $opponent ในเดือนพฤศจิกายน ผู้ชนะเข้าไฟนอลโฟร์ในเดือนมีนาคมและเข้า $finals โดยตรง ผู้แพ้ไปรอบเบื้องต้น';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup เพลย์อิน: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'สองนัดพบ $opponent ในเดือนพฤศจิกายน ผู้ชนะไปรอบเบื้องต้นของ $finals เส้นทางของผู้แพ้จบลงที่นี่';
   }
 }

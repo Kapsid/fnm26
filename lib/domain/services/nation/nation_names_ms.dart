@@ -221,5 +221,12 @@ const Map<String, String> nationNamesMs = <String, String>{
   'VAT': 'Kota Vatican',
   'ATA': 'Antartika',
   'SIB': 'Siberia',
+  'GLP': 'Guadeloupe',
+  'MTQ': 'Martinique',
+  'GUF': 'Guiana Perancis',
+  'SMN': 'Saint-Martin',
+  'SXM': 'Sint Maarten',
+  'BOE': 'Bonaire',
+  'KIR': 'Kiribati',
   'ZIM': 'Zimbabwe',
 };

@@ -18046,6 +18046,18 @@ abstract class AppLocalizations {
   /// **'Continue'**
   String get campaignVerdictContinue;
 
+  /// Verdict screen button: move the finished campaign run into the saves and carry on playing it.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep playing'**
+  String get campaignVerdictKeepPlaying;
+
+  /// Verdict screen note under Keep playing: the run continues but its goals no longer count.
+  ///
+  /// In en, this message translates to:
+  /// **'The run moves to your saves and carries on as a normal career. The campaign goals no longer count.'**
+  String get campaignVerdictKeepPlayingNote;
+
   /// Hub campaign card: the nation's place in its qualifying group.
   ///
   /// In en, this message translates to:
@@ -36603,6 +36615,60 @@ abstract class AppLocalizations {
   /// **'The distances won this time. The road is still there for whoever comes next.'**
   String get campaignVerdictSiberiaLost;
 
+  /// Campaign title: Kiribati, a real Pacific nation never admitted by the world football body, joins the Oceania confederation. "Frigatebirds" is the side's nickname, after the bird on its flag. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'The Frigatebirds'**
+  String get campaignKiribatiTitle;
+
+  /// One-line twist of the Frigatebirds campaign: Kiribati, never admitted by the world body, joins Oceania with a squad of amateurs from its atolls, and the run lasts twenty-five cycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Kiribati, never admitted by the world body, joins Oceania with a squad of atoll amateurs, for twenty-five cycles'**
+  String get campaignKiribatiTwist;
+
+  /// Brief screen introduction of the Frigatebirds campaign: Kiribati's 33 atolls along the equator, barely 800 square kilometres of land; it has played only at the Pacific islands' own games because the world body never admitted it; now Oceania opens the door; a squad of fishermen, teachers and seafarers on leave; home games at Bairiki by the lagoon; twenty-five cycles to win a first official match, reach the Oceania Cup and get out of the group there.
+  ///
+  /// In en, this message translates to:
+  /// **'Thirty-three atolls strung across the equator, barely 800 square kilometres of land and a whole ocean around it. Kiribati has played football for decades, but only at the Pacific\'s own island games: the world body has never let it in. Now Oceania opens the door. The squad is fishermen, teachers and seafarers home on leave, and home games are played at Bairiki, a stone\'s throw from the lagoon. Twenty-five cycles to win a first official match, reach the Oceania Cup and, one day, get out of the group there.'**
+  String get campaignKiribatiIntro;
+
+  /// One-line goal of the Frigatebirds campaign (its first star): win Kiribati its first official (competitive) match.
+  ///
+  /// In en, this message translates to:
+  /// **'Win Kiribati its first official match'**
+  String get campaignKiribatiGoal;
+
+  /// What earns the first star in the Frigatebirds campaign: a first win in a competitive match.
+  ///
+  /// In en, this message translates to:
+  /// **'Win a first competitive match'**
+  String get campaignStars1Kiribati;
+
+  /// What earns the second star in the Frigatebirds campaign: qualify for an Oceania Cup (Oceania's continental championship).
+  ///
+  /// In en, this message translates to:
+  /// **'Qualify for an Oceania Cup'**
+  String get campaignStars2Kiribati;
+
+  /// What earns the third star in the Frigatebirds campaign: get out of the group stage at an Oceania Cup.
+  ///
+  /// In en, this message translates to:
+  /// **'Get out of the group at an Oceania Cup'**
+  String get campaignStars3Kiribati;
+
+  /// Campaign verdict, under the stamp, for a Frigatebirds run with a star: the atolls of Kiribati celebrate by the radio. One or two sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'On every atoll from Tarawa to Kiritimati, the radios were turned up loud. The Frigatebirds have flown.'**
+  String get campaignVerdictKiribatiWon;
+
+  /// Campaign verdict, under the stamp, for a Frigatebirds run with no star. One or two sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'The ocean is wide and the road was long. The next generation will set sail from where you left off.'**
+  String get campaignVerdictKiribatiLost;
+
   /// Inbox title, The Long Road campaign (Siberia): before a long trip, the hours the squad spends flying to the match.
   ///
   /// In en, this message translates to:
@@ -37034,6 +37100,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You won the {cup}, finishing top of the final round ahead of {opponent}.'**
   String newsRegionalWonTableBody(String cup, String opponent);
+
+  /// Results stage: North America Nations Cup Play-In (League A's bottom sides against League C's best).
+  ///
+  /// In en, this message translates to:
+  /// **'Play-In'**
+  String get resultsStagePlayIn;
+
+  /// Honour name of a lower league's Finals of the North America Nations Cup, e.g. 'North America Nations Cup, League B'.
+  ///
+  /// In en, this message translates to:
+  /// **'{cup}, League {letter}'**
+  String compNcLowerLeague(String cup, String letter);
+
+  /// North America Nations Cup, League A: heading over the four seeds who skip the groups.
+  ///
+  /// In en, this message translates to:
+  /// **'Straight into the quarter-finals'**
+  String get tourNaSeedsTitle;
+
+  /// North America Nations Cup, League A: how its groups of six work.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups of six: each side plays four matches, two at home and two away. The top two reach the quarter-finals; fifth and sixth go down.'**
+  String get tourNaSwissNote;
+
+  /// North America Nations Cup: the Finals of a league (A, B or C).
+  ///
+  /// In en, this message translates to:
+  /// **'League {letter} Finals'**
+  String tourNaLeagueFinals(String letter);
+
+  /// North America Nations Cup screen: tab showing the region's own ranking.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranking'**
+  String get tourNaRankingTab;
+
+  /// Heading: the North America region's own ranking.
+  ///
+  /// In en, this message translates to:
+  /// **'North America ranking'**
+  String get tourNaRankingTitle;
+
+  /// North America ranking: what it is and what it decides.
+  ///
+  /// In en, this message translates to:
+  /// **'The region\'s own ranking of all its members, associates included: four years of results, weighted by what was at stake and how recent. It sets the Nations Cup\'s leagues, pots and League A\'s four seeds, and the championship\'s preliminary round.'**
+  String get tourNaRankingNote;
+
+  /// Badge: an associate member of the region (not a member of the world body; plays only the region's own competitions).
+  ///
+  /// In en, this message translates to:
+  /// **'Associate'**
+  String get tourNaAssociate;
+
+  /// North America Nations Cup: what the Play-In is.
+  ///
+  /// In en, this message translates to:
+  /// **'League A\'s fifth and sixth against League C\'s winners and best runner-up. The winners go to the championship\'s preliminary round.'**
+  String get tourNaPlayInNote;
+
+  /// North America Nations Cup, league tab: the draw follows the region's ranking.
+  ///
+  /// In en, this message translates to:
+  /// **'Pots and seeds follow the North America ranking.'**
+  String get tourNaRankingLine;
+
+  /// News: the manager's North America Nations Cup quarter-final tie (November, real 2026-27 shape).
+  ///
+  /// In en, this message translates to:
+  /// **'Two legs against {opponent} in November. The winner reaches the Finals Four in March and goes straight into the {finals}; the loser goes to its preliminary round.'**
+  String newsNaQfNovemberBody(String opponent, String finals);
+
+  /// News: the manager's North America Nations Cup Play-In tie.
+  ///
+  /// In en, this message translates to:
+  /// **'{cup} Play-In: {opponent}'**
+  String newsNaPlayInTitle(String cup, String opponent);
+
+  /// News: the manager's North America Nations Cup Play-In tie, body.
+  ///
+  /// In en, this message translates to:
+  /// **'Two legs against {opponent} in November. The winner goes to the {finals} preliminary round; the loser\'s road to it ends here.'**
+  String newsNaPlayInBody(String opponent, String finals);
 }
 
 class _AppLocalizationsDelegate

@@ -222,6 +222,9 @@ enum MsgKey {
   newsNcPlayoffBody,
   newsNaQfTitle,
   newsNaQfBody,
+  newsNaQfNovemberBody,
+  newsNaPlayInTitle,
+  newsNaPlayInBody,
   newsNaPrelimTitle,
   newsNaPrelimBody,
   newsNcPlayoffWonTitle,
@@ -783,6 +786,9 @@ String _renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.newsNcPlayoffBody => l.newsNcPlayoffBody(s(0), s(1), s(2)),
     MsgKey.newsNaQfTitle => l.newsNaQfTitle(s(0), s(1)),
     MsgKey.newsNaQfBody => l.newsNaQfBody(s(0), s(1)),
+    MsgKey.newsNaQfNovemberBody => l.newsNaQfNovemberBody(s(0), s(1)),
+    MsgKey.newsNaPlayInTitle => l.newsNaPlayInTitle(s(0), s(1)),
+    MsgKey.newsNaPlayInBody => l.newsNaPlayInBody(s(0), s(1)),
     MsgKey.newsNaPrelimTitle => l.newsNaPrelimTitle(s(0)),
     MsgKey.newsNaPrelimBody => l.newsNaPrelimBody(s(0), s(1)),
     MsgKey.newsNcPlayoffWonTitle => l.newsNcPlayoffWonTitle(s(0)),
@@ -1177,14 +1183,18 @@ MsgKey stageMsgKey(String round) => switch (round) {
   'SF' ||
   'CSF' ||
   'NSF' ||
+  'NBSF' ||
+  'NCSF' ||
   'EPSF' ||
   'UPSF' ||
   'ICSF' ||
   'AFSF' => MsgKey.finishSemiFinals,
-  '3RD' || 'C3RD' || 'N3RD' => MsgKey.hubStageThirdPlace,
+  '3RD' || 'C3RD' || 'N3RD' || 'NB3RD' || 'NC3RD' => MsgKey.hubStageThirdPlace,
   'FINAL' ||
   'CFINAL' ||
   'NFINAL' ||
+  'NBFINAL' ||
+  'NCFINAL' ||
   'EPFINAL' ||
   'UPFINAL' ||
   'ICFINAL' ||

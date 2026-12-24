@@ -11777,6 +11777,13 @@ class AppLocalizationsBg extends AppLocalizations {
   String get campaignVerdictContinue => 'Продължи';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Продължи да играеш';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Кампанията се премества в записите и продължава като обикновена кариера. Целите на кампанията вече не се броят.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Квалификации: $position';
   }
@@ -24033,6 +24040,38 @@ class AppLocalizationsBg extends AppLocalizations {
       'Този път победиха разстоянията. Пътят остава за тези, които идват след теб.';
 
   @override
+  String get campaignKiribatiTitle => 'Фрегатите';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Кирибати, никога не приет от световната централа, се присъединява към Океания с отбор от аматьори от атолите, за двадесет и пет цикъла';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Трийсет и три атола, пръснати покрай екватора, едва 800 квадратни километра суша и цял океан наоколо. Кирибати играе футбол от десетилетия, но само на игрите на тихоокеанските острови: световната централа никога не го е приела. Сега Океания му отваря вратата. В отбора са рибари, учители и моряци в отпуск, а домакинските мачове се играят в Баирики, на хвърлей от лагуната. Двадесет и пет цикъла, за да спечелиш първи официален мач, да стигнеш до Купата на Океания и един ден да излезеш от групата там.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Спечели първата официална победа на Кирибати';
+
+  @override
+  String get campaignStars1Kiribati => 'Първа победа в официален мач';
+
+  @override
+  String get campaignStars2Kiribati => 'Класиране за Купа на Океания';
+
+  @override
+  String get campaignStars3Kiribati => 'Излизане от групата на Купа на Океания';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'На всеки атол от Тарава до Киритимати радиата бяха надути докрай. Фрегатите полетяха.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Океанът е широк, а пътят беше дълъг. Следващото поколение ще отплава оттам, докъдето стигна ти.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours часа във въздуха преди мача';
   }
@@ -24285,5 +24324,61 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Спечелихте турнира $cup, завършвайки първи във финалния кръг пред $opponent.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'Плейин';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Лига $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Директно на четвъртфинал';
+
+  @override
+  String get tourNaSwissNote =>
+      'Групи от шест: всеки отбор играе четири мача, два като домакин и два като гост. Първите двама продължават на четвъртфинал, петият и шестият изпадат.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Финали на Лига $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Ранглиста';
+
+  @override
+  String get tourNaRankingTitle => 'Ранглиста на Северна Америка';
+
+  @override
+  String get tourNaRankingNote =>
+      'Собствената ранглиста на региона за всички членове, включително асоциираните: резултати от четири години, претеглени според значението и давността. Тя определя лигите, урните и четиримата поставени в Лига A, както и предварителния кръг на първенството.';
+
+  @override
+  String get tourNaAssociate => 'Асоцииран';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Петият и шестият от Лига A срещу победителите и най-добрия втори от Лига C. Победителите отиват в предварителния кръг на първенството.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Урните и поставените следват ранглистата на Северна Америка.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Два мача срещу $opponent през ноември. Победителят отива на финалната четворка през март и директно на $finals, а загубилият в предварителния кръг.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, плейин: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Два мача срещу $opponent през ноември. Победителят отива в предварителния кръг на $finals, а за загубилия пътят дотам свършва тук.';
   }
 }

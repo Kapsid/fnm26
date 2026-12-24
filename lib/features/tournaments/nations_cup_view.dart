@@ -37,15 +37,18 @@ class _NationsCupViewState extends ConsumerState<NationsCupView>
     final view = async.valueOrNull;
     final liveTab = _ncLiveTab(view);
     final zones = view?.format == NationsCupFormat.zones;
+    final na = _hasNaRanking(view);
     return DefaultTabController(
       // See CupDetailScreen: initialIndex is read once, before the data lands.
-      key: ValueKey((liveTab, zones)),
-      length: 4,
+      key: ValueKey((liveTab, zones, na)),
+      length: na ? 5 : 4,
       initialIndex: liveTab,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TabletTabBar(tabs: _tabs(l, zones: zones)),
+          TabletTabBar(
+            tabs: _tabs(l, zones: zones, na: na),
+          ),
           Expanded(
             child: async.when(
               loading: () => const Center(child: CircularProgressIndicator()),

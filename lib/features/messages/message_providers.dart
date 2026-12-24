@@ -21,6 +21,7 @@ import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/continental_edition_years.dart';
@@ -399,7 +400,68 @@ class MessageService {
           .firstOrNull;
       int opponentOf(Fixture f) =>
           f.homeNationId == me ? f.awayNationId : f.homeNationId;
-      if (await NaCupQualifying.isOn(comp, careerId, cycle, 1)) {
+      // The cup on the real 2026-27 shape (see NaNationsCup): its
+      // quarter-finals and its Play-In, both in November.
+      final na27 = await NaNationsCup.isOn(comp, careerId, cycle, 0);
+      if (na27) {
+        final qf = mineOf(
+          await comp.fixturesByRound(
+            careerId,
+            NaNationsCup.qfLeg1,
+            kind: CompetitionKind.nationsLeague,
+            confederation: Confederation.northAmerica,
+          ),
+          NaNationsCup.qfLeg1,
+        );
+        final key = 'naqf:$cycle';
+        if (qf != null && !existing.contains(key)) {
+          drafts.add(
+            _Draft(
+              key,
+              'draw',
+              MsgText(MsgKey.newsNaQfTitle, [
+                const MsgComp(NationsCups.northAmerica),
+                nameOf(opponentOf(qf)),
+              ]),
+              MsgText(MsgKey.newsNaQfNovemberBody, [
+                nameOf(opponentOf(qf)),
+                await contEdition(edition: 1),
+              ]),
+              qf.date.year,
+              1,
+            ),
+          );
+        }
+        final playIn = mineOf(
+          await comp.fixturesByRound(
+            careerId,
+            NaNationsCup.playInLeg1,
+            kind: CompetitionKind.nationsLeague,
+            confederation: Confederation.northAmerica,
+          ),
+          NaNationsCup.playInLeg1,
+        );
+        final playInKey = 'napi:$cycle';
+        if (playIn != null && !existing.contains(playInKey)) {
+          drafts.add(
+            _Draft(
+              playInKey,
+              'draw',
+              MsgText(MsgKey.newsNaPlayInTitle, [
+                const MsgComp(NationsCups.northAmerica),
+                nameOf(opponentOf(playIn)),
+              ]),
+              MsgText(MsgKey.newsNaPlayInBody, [
+                nameOf(opponentOf(playIn)),
+                await contEdition(edition: 1),
+              ]),
+              playIn.date.year,
+              1,
+            ),
+          );
+        }
+      }
+      if (!na27 && await NaCupQualifying.isOn(comp, careerId, cycle, 1)) {
         final qf = mineOf(
           await comp.fixturesByRound(
             careerId,

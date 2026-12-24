@@ -18,6 +18,7 @@ import 'package:fnm/domain/services/player/discipline.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/federation/building_split.dart';
@@ -805,11 +806,14 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
 
   // A finals match is played at a neutral host — only the host keeps a home
   // crowd. Qualifiers, friendlies and the Nations Cup are home-and-away.
+  // Its championship off its competition: a guest of the South America Cup
+  // listed first is not at home (see continentalConfederationOf).
   final venue = venueForFixture(
     fixture: fixture,
     nations: allNations,
     seed: career.rngSeed,
     cycle: career.cyclePointer,
+    confederation: await finalsConfederationOf(ref, fixture),
   );
 
   // A knockout tie is the occasion a big-game player rises to.
@@ -1049,7 +1053,7 @@ List<Player> _xiFrom(List<Player> pool, List<int?> ids) {
 /// ordinary nights.
 bool _isKnockout(String? round) {
   if (round == null) return false;
-  const knockouts = {
+  final knockouts = {
     'R32',
     'R16',
     'QF',
@@ -1069,6 +1073,8 @@ bool _isKnockout(String? round) {
     'NFINAL',
     'NPOL1',
     'NPOL2',
+    // North America's League B and League C Finals (see NaNationsCup).
+    ...NaNationsCup.lowerFinalsRounds,
   };
   return knockouts.contains(round);
 }

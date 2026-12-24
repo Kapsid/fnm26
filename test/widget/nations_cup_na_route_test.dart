@@ -48,6 +48,10 @@ void main() {
       hasPlayoffs: false,
       playoffLegs: const [],
       quarterLegs: const [],
+      na27: false,
+      naSeeds: const [],
+      playInLegs: const [],
+      lowerFinals: const {},
     );
     return make(route(make(null)));
   }

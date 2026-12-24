@@ -11754,6 +11754,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get campaignVerdictContinue => 'Doorgaan';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Verder spelen';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'De run gaat naar je opgeslagen spellen en loopt door als een normale carrière. De campagnedoelen tellen niet meer.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Kwalificatie: $position';
   }
@@ -24067,6 +24074,39 @@ class AppLocalizationsNl extends AppLocalizations {
       'Deze keer wonnen de afstanden. De weg ligt er nog voor wie na jou komt.';
 
   @override
+  String get campaignKiribatiTitle => 'De Fregatvogels';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, nooit toegelaten door de wereldbond, sluit zich aan bij Oceanië met een selectie van amateurs van de atollen, voor vijfentwintig cycli';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Drieëndertig atollen langs de evenaar, amper 800 vierkante kilometer land en een hele oceaan eromheen. Kiribati speelt al tientallen jaren voetbal, maar alleen op de eigen spelen van de eilanden in de Stille Oceaan: de wereldbond heeft het nooit toegelaten. Nu zet Oceanië de deur open. De selectie bestaat uit vissers, leraren en zeelieden met verlof, en de thuiswedstrijden worden gespeeld in Bairiki, op een steenworp van de lagune. Vijfentwintig cycli om een eerste officiële wedstrijd te winnen, de Oceanische Beker te halen en daar ooit door de groepsfase te komen.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Bezorg Kiribati zijn eerste officiële zege';
+
+  @override
+  String get campaignStars1Kiribati => 'Win een eerste officiële wedstrijd';
+
+  @override
+  String get campaignStars2Kiribati => 'Plaats je voor een Oceanische Beker';
+
+  @override
+  String get campaignStars3Kiribati =>
+      'Kom door de groepsfase van een Oceanische Beker';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Op elk atol, van Tarawa tot Kiritimati, ging de radio op volle sterkte. De Fregatvogels zijn uitgevlogen.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'De oceaan is wijd en de weg was lang. De volgende generatie vaart uit waar jij bent gebleven.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours uur in de lucht voor de wedstrijd';
   }
@@ -24319,5 +24359,61 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Je hebt het toernooi $cup gewonnen door de eindronde als eerste af te sluiten, voor $opponent.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Divisie $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Direct naar de kwartfinales';
+
+  @override
+  String get tourNaSwissNote =>
+      'Groepen van zes: elk land speelt vier wedstrijden, twee thuis en twee uit. De nummers één en twee gaan naar de kwartfinales, vijf en zes degraderen.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Eindtoernooi Divisie $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Ranglijst';
+
+  @override
+  String get tourNaRankingTitle => 'Ranglijst van Noord-Amerika';
+
+  @override
+  String get tourNaRankingNote =>
+      'De eigen ranglijst van de regio voor al haar leden, geassocieerde inbegrepen: vier jaar resultaten, gewogen naar wat er op het spel stond en hoe recent ze zijn. Ze bepaalt de divisies, de potten en de vier geplaatste landen van Divisie A, en de voorronde van het kampioenschap.';
+
+  @override
+  String get tourNaAssociate => 'Geassocieerd';
+
+  @override
+  String get tourNaPlayInNote =>
+      'De nummers vijf en zes van Divisie A tegen de groepswinnaars en de beste nummer twee van Divisie C. De winnaars gaan naar de voorronde van het kampioenschap.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Potten en plaatsing volgen de ranglijst van Noord-Amerika.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Twee duels met $opponent in november. De winnaar gaat naar de Final Four in maart en rechtstreeks naar de $finals, de verliezer naar de voorronde.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Twee duels met $opponent in november. De winnaar gaat naar de voorronde van de $finals, voor de verliezer houdt de weg hier op.';
   }
 }

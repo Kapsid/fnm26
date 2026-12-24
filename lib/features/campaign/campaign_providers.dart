@@ -156,8 +156,9 @@ bool countsAsSave(CampaignTag? tag) => tag == null || tag.moved;
 /// read only for a [CampaignGoal.titleTreble] and null for every other goal.
 /// `reached` is the grade the run stands at now, settled or not; `stars` only
 /// takes it at the verdict. `milestones` are the firsts of a run graded by
-/// [CampaignGoal.pointThenWinThenFinalRound] (see [campaignMilestones]),
-/// null for every other goal.
+/// [CampaignGoal.pointThenWinThenFinalRound] or
+/// [CampaignGoal.firstWinThenContinentalThenKnockout] (see
+/// [campaignMilestones]), null for every other goal.
 typedef CampaignProgress = ({
   CampaignDef def,
   bool settled,
@@ -442,7 +443,9 @@ campaignProgressProvider = FutureProvider.autoDispose
 
       // A side from nowhere's firsts, across the campaign's cycles: read only
       // for the goal that asks them.
-      final milestones = def.goal == CampaignGoal.pointThenWinThenFinalRound
+      final milestones =
+          def.goal == CampaignGoal.pointThenWinThenFinalRound ||
+              def.goal == CampaignGoal.firstWinThenContinentalThenKnockout
           ? campaignMilestones(
               await campaignSpanFixtures(
                 comp,
@@ -515,6 +518,11 @@ campaignProgressProvider = FutureProvider.autoDispose
               .map((r) => r.ordinal)
               .reduce((a, b) => a > b ? a : b),
         ),
+        CampaignGoal.firstWinThenContinentalThenKnockout =>
+          firstWinThenContinentalThenKnockoutStars(
+            won: milestones!.win,
+            bestContinental: bestOrdinal,
+          ),
       };
       var settled = switch (def.goal) {
         CampaignGoal.qualifyContinental => run.over,
@@ -561,6 +569,8 @@ campaignProgressProvider = FutureProvider.autoDispose
         CampaignGoal.pointThenWinThenFinalRound => reached == 3,
         // The knockouts of a World Championship end the long road.
         CampaignGoal.outOfGroupThenWorldThenKnockout => reached == 3,
+        // Out of the group at the Oceania Cup ends the Frigatebirds' run.
+        CampaignGoal.firstWinThenContinentalThenKnockout => reached == 3,
       };
       // A cycle is over. At the end of the campaign's LAST cycle whatever is
       // still open is judged as it stands; at the end of any cycle a manager

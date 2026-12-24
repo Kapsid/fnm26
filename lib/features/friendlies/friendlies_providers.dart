@@ -201,10 +201,16 @@ friendliesPlanProvider = FutureProvider.autoDispose.family<FriendliesPlan?, int>
     // seeded shuffle so the suggested opponents vary cycle to cycle instead of
     // always being the same static nearest-neighbours list.
     final byProximity =
-        live.values.where((n) => n.id != career.nationId).toList()..sort(
-          (a, b) =>
-              (a.ranking - myRank).abs().compareTo((b.ranking - myRank).abs()),
-        );
+        live.values
+            // North America's associates play no friendlies (see
+            // Nation.isAssociate).
+            .where((n) => n.id != career.nationId && !n.isAssociate)
+            .toList()
+          ..sort(
+            (a, b) => (a.ranking - myRank).abs().compareTo(
+              (b.ranking - myRank).abs(),
+            ),
+          );
     final pool = byProximity.take(60).toList();
     final rng = SeededRng(
       career.rngSeed ^ (career.cyclePointer * 0x2F) ^ 0xF1E4,

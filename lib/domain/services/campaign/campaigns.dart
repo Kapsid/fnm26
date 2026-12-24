@@ -64,6 +64,13 @@ enum CampaignGoal {
   /// there. One star each, the highest reached counts, across all the
   /// campaign's cycles (see `longRoadStars`). Siberia's.
   outOfGroupThenWorldThenKnockout,
+
+  /// For a side that has never played an official match away from its own
+  /// region's games: a first win in a competitive match, then a place at its
+  /// continental championship, then out of the group there. One star each,
+  /// the highest reached counts, across all the campaign's cycles (see
+  /// `firstWinThenContinentalThenKnockoutStars`). Kiribati's.
+  firstWinThenContinentalThenKnockout,
 }
 
 /// How hard a campaign plays, from the calibration lab
@@ -621,6 +628,36 @@ abstract final class Campaigns {
     rngSeed: 219,
   );
 
+  /// The Frigatebirds: Kiribati, an associate of the region's confederation
+  /// that the world body has never admitted, joins Oceania as an addition
+  /// (as Antarctica XI does, in a world of its own: the confederation's 11
+  /// become 12, still two qualifying groups of six), for twenty-five cycles,
+  /// from the very bottom of the ranking (210th). In the game's world an
+  /// Oceanian side plays one qualifying road, for the Oceania Cup and the
+  /// World Championship both, so Kiribati's first official matches are
+  /// there. Built the way A Greenland Century was: its own stored pool
+  /// (American Samoa's slots at `kiribatiAttributeFactor`, Gilbertese names
+  /// invented, a real-name guard), the same youth pyramid, newgens and aging
+  /// as any nation's. Pro, hard, and a settled run may be moved into the
+  /// saves (the world is a fair one: one more minnow in Oceania). The stars
+  /// are a first win in a competitive match, a place at the Oceania Cup,
+  /// then out of the group there (its semi-final), the highest reached
+  /// across the cycles; the third settles the run. Seed 226 keeps Kiribati
+  /// from hosting either the World Championship or the Oceania Cup in all
+  /// twenty-five cycles (campaign_seeds_test.dart), so every place is won.
+  /// Its strength was not tuned on the lab (campaign_lab_test.dart); the
+  /// badge is the design's call.
+  static const kiribati = CampaignDef(
+    id: 'kiribati',
+    nationId: 226, // DormantNations.kiribatiId
+    dormantNationId: 226,
+    goal: CampaignGoal.firstWinThenContinentalThenKnockout,
+    cycles: 25,
+    needsPro: true,
+    difficulty: CampaignDifficulty.hard,
+    rngSeed: 226,
+  );
+
   static const List<CampaignDef> all = [
     transplant,
     grudge,
@@ -637,6 +674,7 @@ abstract final class Campaigns {
     vatican,
     antarctica,
     siberia,
+    kiribati,
   ];
 
   static CampaignDef? byId(String id) {

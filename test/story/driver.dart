@@ -10,6 +10,7 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/services/federation/naturalization_scout.dart';
 import 'package:fnm/features/federation/naturalization_providers.dart';
 import 'package:fnm/data/db/app_database.dart';
+import 'package:fnm/data/seed/associate_seed.dart';
 import 'package:fnm/data/seed/dormant_seed.dart';
 import 'package:fnm/data/seed/pool_generator.dart';
 import 'package:fnm/data/seed/seed_source.dart';
@@ -256,6 +257,8 @@ ProviderContainer _storyContainer(
             ...vaticanSquad,
             ...antarcticaSquad,
             ...siberiaSquad,
+            ...associateSquads,
+            ...kiribatiSquad,
           ],
         ),
       ),
@@ -318,6 +321,7 @@ class StoryDriver {
     Map<int, int> startingRanks = const {},
     bool currentHostRules = true,
     bool? newCareerNations,
+    bool? associates,
     bool stadiumHostRules = true,
     bool tournamentSpacing = true,
     bool calendar2 = true,
@@ -373,6 +377,7 @@ class StoryDriver {
                   startingRanks: startingRanks,
                   currentHostRules: currentHostRules,
                   newCareerNations: newCareerNations,
+                  associates: associates,
                   stadiumHostRules: stadiumHostRules,
                   realFirstHosts: realFirstHosts,
                   tournamentSpacing: tournamentSpacing,

@@ -18,7 +18,8 @@ import 'package:fnm/features/federation/federation_providers.dart';
 const _finalsRounds = {
   'GROUP', 'R32', 'R16', 'QF', 'SF', '3RD', 'FINAL', //
   'CGROUP', 'CR16', 'CQF', 'CSF', 'C3RD', 'CFINAL', //
-  'NGROUP', 'NR16', 'NQF', 'NSF', 'N3RD', 'NFINAL',
+  'NGROUP', 'NR16', 'NQF', 'NSF', 'N3RD', 'NFINAL', //
+  'NBSF', 'NB3RD', 'NBFINAL', 'NCSF', 'NC3RD', 'NCFINAL',
 };
 
 /// The manager's whole-career [CareerStatsSnapshot], built from every match he

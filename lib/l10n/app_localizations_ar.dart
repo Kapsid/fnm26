@@ -11919,6 +11919,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get campaignVerdictContinue => 'متابعة';
 
   @override
+  String get campaignVerdictKeepPlaying => 'واصل اللعب';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'تنتقل الحملة إلى حفظاتك وتستمر كمسيرة عادية. أهداف الحملة لم تعد تُحتسب.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'التصفيات: $position';
   }
@@ -24280,6 +24287,37 @@ class AppLocalizationsAr extends AppLocalizations {
       'انتصرت المسافات هذه المرة. يبقى الطريق لمن يأتي بعدك.';
 
   @override
+  String get campaignKiribatiTitle => 'طيور الفرقاطة';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'كيريباتي، التي لم تقبلها الهيئة العالمية قط، تنضم إلى أوقيانوسيا بفريق من هواة الجزر المرجانية، لخمس وعشرين دورة';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'ثلاث وثلاثون جزيرة مرجانية منثورة على امتداد خط الاستواء، وبالكاد 800 كيلومتر مربع من اليابسة ومحيط كامل من حولها. تلعب كيريباتي كرة القدم منذ عقود، لكن في دورات جزر المحيط الهادئ فقط: فالهيئة العالمية لم تقبلها قط. والآن تفتح أوقيانوسيا لها الباب. الفريق صيادون ومعلمون وبحارة في إجازة، والمباريات على أرضها تقام في بايريكي، على مرمى حجر من البحيرة. خمس وعشرون دورة لتحقيق أول فوز رسمي، وبلوغ كأس أوقيانوسيا، ويومًا ما تجاوز دور المجموعات فيها.';
+
+  @override
+  String get campaignKiribatiGoal => 'حقق لكيريباتي أول فوز رسمي';
+
+  @override
+  String get campaignStars1Kiribati => 'أول فوز في مباراة رسمية';
+
+  @override
+  String get campaignStars2Kiribati => 'التأهل إلى كأس أوقيانوسيا';
+
+  @override
+  String get campaignStars3Kiribati => 'تجاوز دور المجموعات في كأس أوقيانوسيا';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'في كل جزيرة مرجانية من تاراوا إلى كيريتيماتي، رُفع صوت المذياع إلى أقصاه. لقد حلّقت طيور الفرقاطة.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'المحيط واسع والطريق كان طويلًا. سيبحر الجيل القادم من حيث توقفت.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours ساعة في الجو قبل المباراة';
   }
@@ -24531,5 +24569,61 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'فزت بـ$cup بعد تصدّر الدور النهائي متقدمًا على $opponent.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'الملحق التمهيدي';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup، الدرجة $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'مباشرة إلى ربع النهائي';
+
+  @override
+  String get tourNaSwissNote =>
+      'مجموعات من ستة: يلعب كل منتخب أربع مباريات، اثنتان على أرضه واثنتان خارجها. يتأهل الأولان إلى ربع النهائي ويهبط الخامس والسادس.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'نهائيات الدرجة $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'التصنيف';
+
+  @override
+  String get tourNaRankingTitle => 'تصنيف أمريكا الشمالية';
+
+  @override
+  String get tourNaRankingNote =>
+      'تصنيف المنطقة الخاص لجميع أعضائها بمن فيهم المنتسبون: نتائج أربع سنوات مرجّحة بأهمية المباراة وحداثتها. يحدد درجات كأس الأمم ومستوياتها والمصنفين الأربعة في الدرجة A والدور التمهيدي للبطولة.';
+
+  @override
+  String get tourNaAssociate => 'منتسب';
+
+  @override
+  String get tourNaPlayInNote =>
+      'الخامس والسادس في الدرجة A ضد متصدري الدرجة C وأفضل ثانٍ. يتأهل الفائزون إلى الدور التمهيدي للبطولة.';
+
+  @override
+  String get tourNaRankingLine =>
+      'المستويات والمصنفون وفق تصنيف أمريكا الشمالية.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'مباراتان ضد $opponent في نوفمبر. يتأهل الفائز إلى المربع الذهبي في مارس ومباشرة إلى $finals، ويذهب الخاسر إلى دورها التمهيدي.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return 'الملحق التمهيدي في $cup: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'مباراتان ضد $opponent في نوفمبر. يتأهل الفائز إلى الدور التمهيدي لـ$finals، وينتهي طريق الخاسر إليها هنا.';
   }
 }

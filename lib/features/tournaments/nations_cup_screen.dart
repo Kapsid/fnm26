@@ -18,10 +18,12 @@ import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/cross_group.dart';
 import 'package:fnm/domain/services/competition/group_advancement.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/features/tournaments/best_thirds.dart';
 import 'package:fnm/features/tournaments/na_championship_route.dart';
+import 'package:fnm/features/tournaments/na_ranking_view.dart';
 import 'package:fnm/features/tournaments/afc_rounds_view.dart'
     show QualifyingSectionHeading, TwoLeggedTiesCard;
 import 'package:fnm/features/tournaments/nations_cup_providers.dart';
@@ -80,14 +82,15 @@ class _NationsCupScreenState extends ConsumerState<NationsCupScreen>
     final view = async.valueOrNull;
     final liveTab = _ncLiveTab(view);
     final zones = view?.format == NationsCupFormat.zones;
+    final na = _hasNaRanking(view);
     // Europe's cup keeps the title it always had; the others are named.
     final title = view == null || view.cupName == NationsCups.europe
         ? l.tourContNationsCup
         : competitionLabel(l, view.cupName).capsIn(l.localeName);
     return DefaultTabController(
       // See CupDetailScreen: initialIndex is read once, before the data lands.
-      key: ValueKey((liveTab, zones)),
-      length: 4,
+      key: ValueKey((liveTab, zones, na)),
+      length: na ? 5 : 4,
       initialIndex: liveTab,
       child: Scaffold(
         appBar: AppBar(
@@ -109,7 +112,9 @@ class _NationsCupScreenState extends ConsumerState<NationsCupScreen>
             style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
           ),
           centerTitle: true,
-          bottom: AppSegmentedTabBar(tabs: _tabs(l, zones: zones)),
+          bottom: AppSegmentedTabBar(
+            tabs: _tabs(l, zones: zones, na: na),
+          ),
         ),
         body: async.when(
           loading: () => const Center(child: CircularProgressIndicator()),
@@ -127,12 +132,18 @@ class _NationsCupScreenState extends ConsumerState<NationsCupScreen>
   }
 }
 
+/// Whether [v] is North America's cup, whose screen carries the region's
+/// ranking as a fifth tab (see [NaRankingView]).
+bool _hasNaRanking(NationsCupData? v) =>
+    v?.confederation == Confederation.northAmerica;
+
 /// The tab to land on: wherever the cup actually is.
 int _ncLiveTab(NationsCupData? v) {
   if (v == null) return 0;
   // The finals are the business end — go there once they're drawn.
   if (v.roundOf16.isNotEmpty ||
       v.quarters.isNotEmpty ||
+      v.quarterLegs.isNotEmpty ||
       v.semis.isNotEmpty ||
       v.finalFx.isNotEmpty) {
     return 1;
@@ -155,13 +166,19 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
   String _case(String label) =>
       grid ? label.capsIn(Localizations.localeOf(context).languageCode) : label;
 
-  List<SegmentTab> _tabs(AppLocalizations l, {required bool zones}) => [
+  List<SegmentTab> _tabs(
+    AppLocalizations l, {
+    required bool zones,
+    bool na = false,
+  }) => [
     SegmentTab(_case(zones ? l.tourContTabZones : l.tourContTabLeagues)),
     SegmentTab(
       _case(zones ? l.tourContTabFinalsEight : l.tourContTabFinalsFour),
     ),
     SegmentTab(_case(l.tourContTabScorers)),
     SegmentTab(_case(l.tourContTabHistory)),
+    // North America's own ranking, last so the others keep their places.
+    if (na) SegmentTab(_case(l.tourNaRankingTab)),
   ];
 
   List<Widget> _tabViews(NationsCupData v) {
@@ -194,6 +211,7 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
         emptyMessage: l.tourContNoNationsCupChampions,
         careerId: careerId,
       ),
+      if (_hasNaRanking(v)) NaRankingView(careerId: careerId),
     ];
   }
 
@@ -246,13 +264,19 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
         for (final s in g.standings)
           s.nationId: NationsCup.tierOfGroupName(g.name),
     };
-    final marks = NationsCup.zoneStatus(
-      v.groups,
-      playoffs: v.hasPlayoffs,
-      drawn: v.hasPlayoffs && v.playoffLegs.isNotEmpty
-          ? NationsCup.tiesFromLegs(v.playoffLegs, (id) => tierOf[id])
-          : null,
-    );
+    // North America on the real 2026-27 shape marks its own way (see
+    // NaNationsCup.zoneStatus).
+    final marks = v.na27
+        ? NaNationsCup.zoneStatus([
+            for (final g in v.groups) (name: g.name, standings: g.standings),
+          ])
+        : NationsCup.zoneStatus(
+            v.groups,
+            playoffs: v.hasPlayoffs,
+            drawn: v.hasPlayoffs && v.playoffLegs.isNotEmpty
+                ? NationsCup.tiesFromLegs(v.playoffLegs, (id) => tierOf[id])
+                : null,
+          );
     return _LeagueTabs(
       capitals: grid,
       leagues: leagues,
@@ -295,6 +319,33 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
               ),
             ),
             const SizedBox(height: AppSpacing.xs),
+            // North America on the real 2026-27 shape: the draw follows the
+            // region's ranking, and League A's seeds skip its groups.
+            if (v.na27) ...[
+              Text(
+                l.tourNaRankingLine,
+                style: AppTypography.bodySmall.copyWith(
+                  color: AppColors.onSurfaceVariant,
+                ),
+              ),
+              if (tier == 0 && v.naSeeds.isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.md),
+                _NaSeedsCard(
+                  careerId: careerId,
+                  seeds: v.naSeeds,
+                  playerNationId: v.playerNationId,
+                  name: name,
+                  code: code,
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  l.tourNaSwissNote,
+                  style: AppTypography.bodySmall.copyWith(
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ],
             const SizedBox(height: AppSpacing.md),
             if (grid) ...[
               ColumnFlow(children: [for (final g in shown) card(g)]),
@@ -307,6 +358,7 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
             // Under the tables, one line: what the colours mean.
             NcZoneLegend(
               topLeague: tier == 0,
+              topLabel: v.na27 ? l.tourContQuarterFinals : null,
               marks: [
                 for (final g in shown)
                   for (final s in g.standings) ?marks[s.nationId],
@@ -328,7 +380,7 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
             // Below the tables: the league's winners ranked against each
             // other, when fewer go up than there are groups (North
             // America's League B: five winners, four places).
-            ?_winnersLadder(l, v, shown, name, code),
+            if (!v.na27) ?_winnersLadder(l, v, shown, name, code),
             // The play-off ties this league plays in, with their legs and
             // aggregates, once drawn.
             ?_playoffTies(
@@ -338,7 +390,7 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
             ),
             // North America's: what these places mean for the next North
             // American championship, at the bottom.
-            if (v.naRoute case final route?) ...[
+            if (v.naRoute case final route? when !v.na27) ...[
               NaChampionshipLegend(route: route, shown: shown),
               const SizedBox(height: AppSpacing.xl),
             ],
@@ -552,9 +604,15 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
   ) {
     final l = AppLocalizations.of(context);
     final zones = v.format == NationsCupFormat.zones;
+    final lower = [
+      for (final e in v.lowerFinals.entries)
+        if (e.value.semis.isNotEmpty) e,
+    ];
     if (v.roundOf16.isEmpty &&
         v.quarters.isEmpty &&
         v.quarterLegs.isEmpty &&
+        v.playInLegs.isEmpty &&
+        lower.isEmpty &&
         v.semis.isEmpty &&
         v.finalFx.isEmpty) {
       return TournamentSoon(
@@ -582,7 +640,11 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
             v.finalFx.isNotEmpty)
           _FinalsCard(
             careerId: careerId,
-            title: zones ? l.tourContTabFinalsEight : l.tourContTabFinalsFour,
+            title: zones
+                ? l.tourContTabFinalsEight
+                : v.na27
+                ? l.tourNaLeagueFinals('A')
+                : l.tourContTabFinalsFour,
             roundOf16: v.roundOf16,
             quarters: v.quarters,
             semis: v.semis,
@@ -592,6 +654,42 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
             name: name,
             code: code,
           ),
+        // North America's League B and League C Finals.
+        for (final e in lower) ...[
+          const SizedBox(height: AppSpacing.md),
+          _FinalsCard(
+            key: ValueKey('nationsCup.naFinals${e.key}'),
+            careerId: careerId,
+            title: l.tourNaLeagueFinals(NationsCup.leagueLetter(e.key)),
+            roundOf16: const [],
+            quarters: const [],
+            semis: e.value.semis,
+            thirdPlace: e.value.third,
+            finalFx: e.value.finalFx,
+            playerNationId: v.playerNationId,
+            name: name,
+            code: code,
+          ),
+        ],
+        // And its Play-In (League A's bottom against League C's best).
+        if (v.playInLegs.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.md),
+          QualifyingSectionHeading(text: l.resultsStagePlayIn),
+          Text(
+            l.tourNaPlayInNote,
+            style: AppTypography.bodySmall.copyWith(
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          TwoLeggedTiesCard(
+            key: const ValueKey('nationsCup.naPlayIn'),
+            fixtures: v.playInLegs,
+            playerNationId: v.playerNationId,
+            code: code,
+            careerId: careerId,
+          ),
+        ],
         const SizedBox(height: AppSpacing.xl),
       ],
     );
@@ -823,6 +921,7 @@ class _GroupCard extends StatelessWidget {
 class _FinalsCard extends StatelessWidget {
   const _FinalsCard({
     required this.careerId,
+    super.key,
     required this.title,
     required this.roundOf16,
     required this.quarters,
@@ -1103,6 +1202,77 @@ class _PlayoffTiesCard extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.sm),
           side(lower),
+        ],
+      ),
+    );
+  }
+}
+
+/// League A's four seeds of North America's cup on the real 2026-27 shape:
+/// straight into the quarter-finals, best first on the region's ranking.
+class _NaSeedsCard extends StatelessWidget {
+  const _NaSeedsCard({
+    required this.careerId,
+    required this.seeds,
+    required this.playerNationId,
+    required this.name,
+    required this.code,
+  });
+
+  final int careerId;
+  final List<int> seeds;
+  final int playerNationId;
+  final String Function(int) name;
+  final String Function(int) code;
+
+  static const Key cardKey = Key('nationsCup.naSeeds');
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return AppCard(
+      key: cardKey,
+      border: Border.all(color: AppColors.positive.withValues(alpha: 0.6)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l.tourNaSeedsTitle, style: AppTypography.labelMedium),
+          const SizedBox(height: AppSpacing.xs),
+          for (final (i, id) in seeds.indexed)
+            NationTap(
+              careerId: careerId,
+              nationId: id,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: Row(
+                  children: [
+                    SizedBox(
+                      width: 22,
+                      child: Text(
+                        '${i + 1}',
+                        style: AppTypography.labelSmall.copyWith(
+                          color: AppColors.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                    FlagDisc(code(id), size: 18),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        name(id),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.bodySmall.copyWith(
+                          fontWeight: id == playerNationId
+                              ? FontWeight.w700
+                              : FontWeight.w400,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
         ],
       ),
     );

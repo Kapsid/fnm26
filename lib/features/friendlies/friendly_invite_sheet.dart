@@ -118,7 +118,7 @@ class _InviteSearchState extends State<_InviteSearch> {
     final found = [
       for (final free in [true, false])
         for (final n in FriendlyInvites.search(
-          plan.nations.values,
+          worldMembers(plan.nations.values),
           _query,
           playerNationId: plan.playerNationId,
         ))

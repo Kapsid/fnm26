@@ -12046,6 +12046,13 @@ class AppLocalizationsRo extends AppLocalizations {
   String get campaignVerdictContinue => 'Continuați';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Continuă să joci';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Campania trece în salvări și continuă ca o carieră obișnuită. Obiectivele campaniei nu mai contează.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Preliminarii: $position';
   }
@@ -24404,6 +24411,38 @@ class AppLocalizationsRo extends AppLocalizations {
       'De data asta au câștigat distanțele. Drumul rămâne pentru cei care vin după tine.';
 
   @override
+  String get campaignKiribatiTitle => 'Fregatele';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, niciodată primit de forul mondial, intră în Oceania cu un lot de amatori de pe atoli, pentru douăzeci și cinci de cicluri';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Treizeci și trei de atoli înșirați de-a lungul ecuatorului, abia 800 de kilometri pătrați de uscat și un ocean întreg în jur. Kiribati joacă fotbal de decenii, dar doar la jocurile insulelor din Pacific: forul mondial nu l-a primit niciodată. Acum Oceania îi deschide ușa. Lotul e format din pescari, profesori și marinari aflați în concediu, iar meciurile de acasă se joacă la Bairiki, la doi pași de lagună. Douăzeci și cinci de cicluri ca să câștigi un prim meci oficial, să ajungi la Cupa Oceaniei și, într-o zi, să treci acolo de faza grupelor.';
+
+  @override
+  String get campaignKiribatiGoal => 'Prima victorie oficială a Kiribatiului';
+
+  @override
+  String get campaignStars1Kiribati => 'O primă victorie într-un meci oficial';
+
+  @override
+  String get campaignStars2Kiribati => 'Calificare la o Cupă a Oceaniei';
+
+  @override
+  String get campaignStars3Kiribati =>
+      'Treci de faza grupelor la o Cupă a Oceaniei';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Pe fiecare atol, de la Tarawa la Kiritimati, radiourile au fost date la maximum. Fregatele și-au luat zborul.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Oceanul e larg, iar drumul a fost lung. Următoarea generație va ridica pânzele de unde ai rămas tu.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours ore în aer înaintea meciului';
   }
@@ -24657,5 +24696,61 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Ai câștigat turneul $cup, terminând pe primul loc în turul final, înaintea echipei $opponent.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Liga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Direct în sferturi';
+
+  @override
+  String get tourNaSwissNote =>
+      'Grupe de câte șase: fiecare echipă joacă patru meciuri, două acasă și două în deplasare. Primele două merg în sferturi, a cincea și a șasea retrogradează.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Turneul final al Ligii $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Clasament';
+
+  @override
+  String get tourNaRankingTitle => 'Clasamentul Americii de Nord';
+
+  @override
+  String get tourNaRankingNote =>
+      'Clasamentul propriu al regiunii pentru toți membrii, inclusiv cei asociați: rezultatele a patru ani, ponderate după miză și prospețime. Stabilește ligile, urnele și cei patru capi de serie ai Ligii A, precum și turul preliminar al campionatului.';
+
+  @override
+  String get tourNaAssociate => 'Asociat';
+
+  @override
+  String get tourNaPlayInNote =>
+      'A cincea și a șasea din Liga A împotriva câștigătoarelor de grupă și a celei mai bune ocupante a locului doi din Liga C. Câștigătoarele merg în turul preliminar al campionatului.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Urnele și capii de serie urmează clasamentul Americii de Nord.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Dublă cu $opponent în noiembrie. Câștigătoarea merge la Final Four în martie și direct la $finals, învinsa în turul preliminar.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Dublă cu $opponent în noiembrie. Câștigătoarea merge în turul preliminar al $finals, pentru învinsă drumul se oprește aici.';
   }
 }

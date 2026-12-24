@@ -123,7 +123,8 @@ abstract final class CityGeography {
     'AIA', 'ATG', 'ARU', 'BAH', 'BRB', 'BER', 'VGB', 'CAY', 'CUW', 'DMA', //
     'GRN', 'MSR', 'SKN', 'LCA', 'VIN', 'TCA', 'VIR', 'MLT', 'STP', 'SEY', //
     'COM', 'MDV', 'GUM', 'MAC', 'SGP', 'BHR', 'ASA', 'COK', 'FIJ', 'NCL', //
-    'SAM', 'SOL', 'TAH', 'TGA', 'VAN', 'FRO', 'MRI', 'CPV', 'TLS',
+    'SAM', 'SOL', 'TAH', 'TGA', 'VAN', 'FRO', 'MRI', 'CPV', 'TLS', //
+    'GLP', 'MTQ', 'SMN', 'SXM', 'BOE', 'KIR',
   };
 
   static final Map<String, Map<String, String>> _index = {
@@ -783,6 +784,58 @@ abstract final class CityGeography {
       'Lubbock': '-',
       'Frisco': '-',
     },
+    // North America's associates (see DormantNations.guadeloupeId).
+    'GLP': {
+      'Les Abymes': 'c',
+      'Pointe-à-Pitre': 'co',
+      'Baie-Mahault': 'c',
+      'Le Gosier': 'c',
+      'Petit-Bourg': 'cf',
+      'Sainte-Anne': 'c',
+      'Le Moule': 'c',
+      'Basse-Terre': 'cmo',
+    },
+    'MTQ': {
+      'Fort-de-France': 'co',
+      'Le Lamentin': 'ci',
+      'Le Robert': 'c',
+      'Schœlcher': 'c',
+      'Sainte-Marie': 'c',
+      'Le François': 'c',
+      'Ducos': 'c',
+      'Saint-Pierre': 'cmo',
+    },
+    'GUF': {
+      'Cayenne': 'co',
+      'Saint-Laurent-du-Maroni': 'rf',
+      'Matoury': 'f',
+      'Kourou': 'c',
+      'Rémire-Montjoly': 'c',
+      'Macouria': 'cf',
+      'Mana': 'rf',
+      'Maripasoula': 'rf',
+    },
+    'SMN': {
+      'Marigot': 'c',
+      'Grand-Case': 'c',
+      "Quartier-d'Orléans": 'c',
+      'Sandy Ground': 'c',
+      'Cul-de-Sac': 'c',
+    },
+    'SXM': {
+      'Philipsburg': 'co',
+      "Lower Prince's Quarter": 'c',
+      'Simpson Bay': 'c',
+      'Cole Bay': 'c',
+      'Dutch Quarter': 'c',
+    },
+    'BOE': {
+      'Kralendijk': 'co',
+      'Rincon': 'c',
+      'Antriol': 'c',
+      'Nikiboko': 'c',
+      'Sorobon': 'c',
+    },
 
     // --- Africa ------------------------------------------------------------
     'ALG': {
@@ -1391,6 +1444,16 @@ abstract final class CityGeography {
       'Frostmere': 'm',
       'Bluefrost Base': 'c',
       'Snowpetrel Point': 'c',
+    },
+    // Kiribati (dormant): South Tarawa's villages on a strip of atoll no
+    // wider than a few hundred metres, the sea on every side.
+    'KIR': {
+      'Bairiki': 'c',
+      'Betio': 'c',
+      'Bikenibeu': 'c',
+      'Bonriki': 'c',
+      'Teaoraereke': 'c',
+      'Eita': 'c',
     },
     'NZL': {
       'Auckland': 'c',

@@ -11971,6 +11971,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get campaignVerdictContinue => 'Продовжити';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Грати далі';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Кампанія переходить до збережень і триває як звичайна кар\'єра. Цілі кампанії більше не враховуються.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Кваліфікація: $position';
   }
@@ -24298,6 +24305,38 @@ class AppLocalizationsUk extends AppLocalizations {
       'Цього разу перемогли відстані. Дорога лишається для тих, хто прийде після тебе.';
 
   @override
+  String get campaignKiribatiTitle => 'Фрегати';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Кірибаті, яку світова федерація так і не прийняла, вступає до Океанії зі збірною з аматорів з атолів, на двадцять п’ять циклів';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Тридцять три атоли вздовж екватора, ледве 800 квадратних кілометрів суходолу і цілий океан довкола. Кірибаті грає у футбол десятиліттями, але лише на іграх тихоокеанських островів: світова федерація так її і не прийняла. Тепер Океанія відчиняє їй двері. У складі рибалки, вчителі й моряки у відпустці, а домашні матчі проходять у Баїрікі, за два кроки від лагуни. Двадцять п’ять циклів, щоб виграти перший офіційний матч, пробитися на Кубок Океанії та одного дня вийти там із групи.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Здобути для Кірибаті першу офіційну перемогу';
+
+  @override
+  String get campaignStars1Kiribati => 'Виграти перший офіційний матч';
+
+  @override
+  String get campaignStars2Kiribati => 'Пробитися на Кубок Океанії';
+
+  @override
+  String get campaignStars3Kiribati => 'Вийти з групи на Кубку Океанії';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'На кожному атолі, від Тарави до Кіритіматі, радіо викрутили на повну. Фрегати злетіли.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Океан широкий, а шлях був довгим. Наступне покоління підніме вітрила там, де зупинився ти.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours год у повітрі перед матчем';
   }
@@ -24552,5 +24591,61 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Ви виграли турнір $cup, посівши перше місце у фінальному раунді попереду $opponent.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'Плей-ін';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Ліга $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Одразу до чвертьфіналу';
+
+  @override
+  String get tourNaSwissNote =>
+      'Групи по шість: кожна команда грає чотири матчі, два вдома і два на виїзді. Перші дві виходять до чвертьфіналу, п\'ята і шоста вибувають.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Фінали Ліги $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Рейтинг';
+
+  @override
+  String get tourNaRankingTitle => 'Рейтинг Північної Америки';
+
+  @override
+  String get tourNaRankingNote =>
+      'Власний рейтинг регіону для всіх його членів, зокрема асоційованих: результати чотирьох років, зважені за значущістю та свіжістю. Він визначає ліги, кошики й чотирьох сіяних Ліги A, а також попередній раунд чемпіонату.';
+
+  @override
+  String get tourNaAssociate => 'Асоційований';
+
+  @override
+  String get tourNaPlayInNote =>
+      'П\'ята і шоста команди Ліги A проти переможців груп і найкращої другої команди Ліги C. Переможці виходять до попереднього раунду чемпіонату.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Кошики й посів за рейтингом Північної Америки.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Два матчі з $opponent у листопаді. Переможець виходить до «Фіналу чотирьох» у березні й одразу на $finals, той, хто програв, до його попереднього раунду.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, плей-ін: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Два матчі з $opponent у листопаді. Переможець виходить до попереднього раунду турніру $finals, шлях того, хто програв, закінчується тут.';
   }
 }

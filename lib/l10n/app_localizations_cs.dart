@@ -12068,6 +12068,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get campaignVerdictContinue => 'Pokračovat';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Hrát dál';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Kampaň se přesune mezi uložené hry a pokračuje jako běžná kariéra. Cíle kampaně se už nepočítají.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Kvalifikace: $position';
   }
@@ -24340,6 +24347,38 @@ class AppLocalizationsCs extends AppLocalizations {
       'Tentokrát vyhrály vzdálenosti. Cesta tu zůstává pro toho, kdo přijde po tobě.';
 
   @override
+  String get campaignKiribatiTitle => 'Fregatky';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, které světová federace nikdy nepřijala, vstupuje do Oceánie s týmem amatérů z atolů, na dvacet pět cyklů';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Třicet tři atolů roztroušených podél rovníku, sotva 800 kilometrů čtverečních pevniny a kolem nich celý oceán. Kiribati hraje fotbal desítky let, ale jen na vlastních hrách tichomořských ostrovů: světová federace ho nikdy nepřijala. Teď mu Oceánie otevírá dveře. V kádru jsou rybáři, učitelé a námořníci doma na dovolené a domácí zápasy se hrají v Bairiki, kousek od laguny. Dvacet pět cyklů na první oficiální výhru, postup na Pohár Oceánie a jednou i postup ze skupiny.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Vybojovat pro Kiribati první oficiální výhru';
+
+  @override
+  String get campaignStars1Kiribati => 'Vyhrát první soutěžní zápas';
+
+  @override
+  String get campaignStars2Kiribati => 'Postoupit na Pohár Oceánie';
+
+  @override
+  String get campaignStars3Kiribati => 'Postoupit ze skupiny na Poháru Oceánie';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Na každém atolu od Tarawy po Kiritimati se rádia vytočila naplno. Fregatky vzlétly.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Oceán je široký a cesta byla dlouhá. Další generace vypluje tam, kde jsi skončil.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours hodin ve vzduchu před zápasem';
   }
@@ -24593,5 +24632,61 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Vyhráli jste turnaj $cup, finálovou skupinu jste ovládli před týmem $opponent.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, liga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Rovnou do čtvrtfinále';
+
+  @override
+  String get tourNaSwissNote =>
+      'Skupiny po šesti: každý tým odehraje čtyři zápasy, dva doma a dva venku. První dva postupují do čtvrtfinále, pátý a šestý sestupují.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Finále ligy $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Žebříček';
+
+  @override
+  String get tourNaRankingTitle => 'Žebříček Severní Ameriky';
+
+  @override
+  String get tourNaRankingNote =>
+      'Vlastní žebříček regionu pro všechny jeho členy včetně přidružených: výsledky čtyř let vážené podle toho, oč šlo a jak jsou čerstvé. Určuje ligy, koše a čtyři nasazené ligy A Ligy národů i předkolo mistrovství.';
+
+  @override
+  String get tourNaAssociate => 'Přidružený';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Pátý a šestý z ligy A proti vítězům ligy C a nejlepšímu druhému. Vítězové jdou do předkola mistrovství.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Koše a nasazení podle žebříčku Severní Ameriky.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Dva zápasy proti týmu $opponent v listopadu. Vítěz postupuje do březnové finálové čtyřky a přímo na $finals, poražený do jeho předkola.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Dva zápasy proti týmu $opponent v listopadu. Vítěz jde do předkola turnaje $finals, poraženému tu cesta končí.';
   }
 }

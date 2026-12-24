@@ -246,6 +246,9 @@ extension SeasonCycle on SeasonService {
     final career = await _careers.byId(careerId);
     if (career == null) return;
     await _backfillRealHistory(careerId);
+    // North America's associates join a save from before them (see
+    // `AssociateNations`), before anything reads the world.
+    await addAssociatesToSave(_ref, careerId);
     // A cycle on the 1.1.2 rhythm draws its campaigns on its own dates (see
     // [_calendar2Draws]); one without the mark keeps today's.
     final cal2 = await isCalendar2(_comp, careerId, career.cyclePointer);
@@ -338,7 +341,7 @@ extension SeasonCycle on SeasonService {
         );
     await CareerService.buildWorldCupQualifying(
       comp: _comp,
-      nations: nations.values.toList(),
+      world: nations.values.toList(),
       careerId: careerId,
       nationId: career.nationId,
       rngSeed: career.rngSeed,
@@ -519,7 +522,7 @@ extension SeasonCycle on SeasonService {
       final live = _liveRankById(nations);
       await CareerService.buildWorldCupQualifying(
         comp: _comp,
-        nations: nations.values.toList(),
+        world: nations.values.toList(),
         careerId: careerId,
         nationId: career.nationId,
         rngSeed: career.rngSeed,
@@ -564,7 +567,7 @@ extension SeasonCycle on SeasonService {
             );
         await CareerService.buildWorldCupQualifying(
           comp: _comp,
-          nations: nations.values.toList(),
+          world: nations.values.toList(),
           careerId: careerId,
           nationId: career.nationId,
           rngSeed: career.rngSeed,
@@ -949,6 +952,30 @@ extension SeasonCycle on SeasonService {
       edition,
       calendar2: calendar2,
     );
+    // North America's cup on the real 2026-27 shape (see NaNationsCup): its
+    // League B and League C Finals are filed after the title, so it is
+    // progressed before the title's "already decided" check.
+    if (conf == Confederation.northAmerica &&
+        await NaNationsCup.isOn(
+          _comp,
+          careerId,
+          career.cyclePointer,
+          edition,
+        )) {
+      await _progressNaNationsCup(
+        careerId,
+        cup.name,
+        edition: edition,
+        honourYear: year,
+        leagueYear: Calendar2.nationsCupLeagueYear(
+          wcYear,
+          conf,
+          edition,
+          calendar2: calendar2,
+        ),
+      );
+      return;
+    }
     if (await _comp.hasHonour(careerId, cup.name, year)) return;
     // A save whose cycle was built before this cup existed simply has none,
     // and a calendar2 cycle's second edition is drawn only later.

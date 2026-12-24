@@ -11690,6 +11690,13 @@ class AppLocalizationsFil extends AppLocalizations {
   String get campaignVerdictContinue => 'Magpatuloy';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Magpatuloy sa paglalaro';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Lilipat ang kampanya sa iyong mga save at magpapatuloy bilang karaniwang karera. Hindi na binibilang ang mga layunin ng kampanya.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Kwalipikasyon: $position';
   }
@@ -24000,6 +24007,39 @@ class AppLocalizationsFil extends AppLocalizations {
       'Ang layo ang nanalo ngayon. Nariyan pa rin ang daan para sa mga susunod sa iyo.';
 
   @override
+  String get campaignKiribatiTitle => 'Ang mga Frigatebird';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Ang Kiribati, na hindi kailanman tinanggap ng pandaigdigang lupon, ay sumasali sa Oceania na may koponan ng mga amateur mula sa mga atoll, sa loob ng dalawampu\'t limang siklo';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Tatlumpu\'t tatlong atoll na nakahanay sa ekwador, halos 800 kilometro kuwadrado lang na lupa at isang buong karagatan sa paligid. Ilang dekada nang naglalaro ng football ang Kiribati, pero sa sariling palaro lang ng mga isla sa Pasipiko: hindi ito kailanman tinanggap ng pandaigdigang lupon. Ngayon, binubuksan ng Oceania ang pinto. Ang koponan ay mga mangingisda, guro at mandaragat na nakabakasyon, at ang mga laro sa home ay nilalaro sa Bairiki, ilang hakbang lang mula sa lagoon. Dalawampu\'t limang siklo para manalo sa unang opisyal na laro, makarating sa Copa ng Oceania at, balang araw, lumampas doon sa group stage.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Bigyan ang Kiribati ng una nitong opisyal na panalo';
+
+  @override
+  String get campaignStars1Kiribati => 'Manalo sa unang opisyal na laro';
+
+  @override
+  String get campaignStars2Kiribati => 'Makapasok sa isang Copa ng Oceania';
+
+  @override
+  String get campaignStars3Kiribati =>
+      'Lumampas sa group stage ng isang Copa ng Oceania';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Sa bawat atoll mula Tarawa hanggang Kiritimati, nilakasan nang todo ang mga radyo. Lumipad na ang mga Frigatebird.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Malawak ang karagatan at mahaba ang daan. Maglalayag ang susunod na henerasyon mula sa iyong pinagtapusan.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours oras sa himpapawid bago ang laban';
   }
@@ -24252,5 +24292,61 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Nanalo ka sa $cup, nangunguna sa huling yugto bago ang $opponent.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'Play-In';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Liga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Diretso sa quarterfinals';
+
+  @override
+  String get tourNaSwissNote =>
+      'Grupo ng anim: apat na laro ang bawat koponan, dalawa sa sariling bayan at dalawa sa labas. Ang nangungunang dalawa ay papasok sa quarterfinals; bababa ang ikalima at ikaanim.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Finals ng Liga $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Ranggo';
+
+  @override
+  String get tourNaRankingTitle => 'Ranggo ng Hilagang Amerika';
+
+  @override
+  String get tourNaRankingNote =>
+      'Ang sariling ranggo ng rehiyon sa lahat ng miyembro nito, kasama ang mga associate: apat na taon ng resulta, tinimbang ayon sa halaga ng laro at kung gaano kabago. Ito ang nagtatakda ng mga liga, pot at apat na seed ng Liga A, at ng preliminary round ng kampeonato.';
+
+  @override
+  String get tourNaAssociate => 'Associate';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Ikalima at ikaanim ng Liga A laban sa mga nanalo at pinakamahusay na pangalawa ng Liga C. Ang mga nanalo ay papasok sa preliminary round ng kampeonato.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Ang mga pot at seed ay ayon sa ranggo ng Hilagang Amerika.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Dalawang laro laban sa $opponent sa Nobyembre. Ang mananalo ay papasok sa Finals Four sa Marso at diretso sa $finals; ang matatalo ay sa preliminary round nito.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup Play-In: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Dalawang laro laban sa $opponent sa Nobyembre. Ang mananalo ay papasok sa preliminary round ng $finals; dito na nagtatapos ang daan ng matatalo.';
   }
 }

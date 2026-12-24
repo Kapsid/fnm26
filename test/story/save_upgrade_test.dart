@@ -38,6 +38,10 @@ final Set<int> _newDormant = {
   DormantNations.texasId,
   DormantNations.vaticanId,
   DormantNations.antarcticaId,
+  DormantNations.siberiaId,
+  // North America's associates (1.2.4): rows every database gains, in a
+  // save's world only once it is opened (AssociateNations.addToSave).
+  ...DormantNations.associates,
 };
 
 void main() {

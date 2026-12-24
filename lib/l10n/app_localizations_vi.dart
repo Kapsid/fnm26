@@ -11567,6 +11567,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get campaignVerdictContinue => 'Tiếp tục';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Chơi tiếp';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Chiến dịch chuyển vào bản lưu và tiếp tục như một sự nghiệp bình thường. Mục tiêu chiến dịch không còn được tính.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Vòng loại: $position';
   }
@@ -23801,6 +23808,39 @@ class AppLocalizationsVi extends AppLocalizations {
       'Lần này khoảng cách đã thắng. Con đường vẫn còn đó cho những người đến sau bạn.';
 
   @override
+  String get campaignKiribatiTitle => 'Chim Cốc Biển';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, chưa từng được cơ quan bóng đá thế giới chấp nhận, gia nhập châu Đại Dương với đội hình nghiệp dư từ các đảo san hô, trong hai mươi lăm chu kỳ';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Ba mươi ba đảo san hô trải dọc đường xích đạo, chưa đầy 800 cây số vuông đất liền và cả một đại dương bao quanh. Kiribati đã chơi bóng hàng chục năm, nhưng chỉ ở đại hội của các đảo Thái Bình Dương: cơ quan bóng đá thế giới chưa bao giờ chấp nhận họ. Giờ châu Đại Dương mở cửa. Đội hình là ngư dân, giáo viên và thủy thủ về phép, còn các trận sân nhà diễn ra ở Bairiki, sát bên đầm phá. Hai mươi lăm chu kỳ để thắng trận chính thức đầu tiên, dự Cúp châu Đại Dương và một ngày nào đó vượt qua vòng bảng ở đó.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Mang về chiến thắng chính thức đầu tiên cho Kiribati';
+
+  @override
+  String get campaignStars1Kiribati => 'Thắng trận chính thức đầu tiên';
+
+  @override
+  String get campaignStars2Kiribati => 'Giành vé dự một Cúp châu Đại Dương';
+
+  @override
+  String get campaignStars3Kiribati =>
+      'Vượt qua vòng bảng tại một Cúp châu Đại Dương';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Trên mọi đảo san hô từ Tarawa đến Kiritimati, đài được vặn to hết cỡ. Những chú chim cốc biển đã cất cánh.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Đại dương bao la và chặng đường thật dài. Thế hệ sau sẽ giương buồm từ nơi bạn dừng lại.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours giờ trên không trước trận đấu';
   }
@@ -24053,5 +24093,60 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Bạn đã vô địch $cup, đứng đầu vòng chung kết trên $opponent.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Hạng $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Vào thẳng tứ kết';
+
+  @override
+  String get tourNaSwissNote =>
+      'Bảng sáu đội: mỗi đội đá bốn trận, hai trên sân nhà và hai trên sân khách. Hai đội đầu vào tứ kết, đội thứ năm và thứ sáu xuống hạng.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Vòng chung kết Hạng $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Xếp hạng';
+
+  @override
+  String get tourNaRankingTitle => 'Bảng xếp hạng Bắc Mỹ';
+
+  @override
+  String get tourNaRankingNote =>
+      'Bảng xếp hạng riêng của khu vực cho mọi thành viên, kể cả thành viên liên kết: kết quả bốn năm, có trọng số theo tầm quan trọng và độ gần đây. Nó quyết định các hạng đấu, nhóm hạt giống và bốn hạt giống của Hạng A, cùng vòng sơ loại của giải vô địch.';
+
+  @override
+  String get tourNaAssociate => 'Liên kết';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Đội thứ năm và thứ sáu của Hạng A gặp các đội nhất bảng và đội nhì xuất sắc nhất của Hạng C. Đội thắng vào vòng sơ loại của giải vô địch.';
+
+  @override
+  String get tourNaRankingLine => 'Nhóm hạt giống theo bảng xếp hạng Bắc Mỹ.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Hai lượt trận với $opponent vào tháng Mười một. Đội thắng vào Vòng chung kết bốn đội tháng Ba và thẳng tới $finals; đội thua vào vòng sơ loại.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Hai lượt trận với $opponent vào tháng Mười một. Đội thắng vào vòng sơ loại của $finals; con đường của đội thua kết thúc tại đây.';
   }
 }

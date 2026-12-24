@@ -88,9 +88,11 @@ class WorldManagerService {
     if (career == null) return;
     final seedCycle = career.cyclePointer;
     final players = _ref.read(playerRepositoryProvider);
-    final nations = await _ref
-        .read(nationRepositoryProvider)
-        .forCareer(careerId);
+    // The world body's members: North America's associates have no place
+    // in the managers' world (no seat to fill, no job to offer).
+    final nations = worldMembers(
+      await _ref.read(nationRepositoryProvider).forCareer(careerId),
+    );
     final snapshot = await _ref
         .read(seedRankingRepositoryProvider)
         .forCycle(careerId, seedCycle);
@@ -467,9 +469,11 @@ class WorldManagerService {
             sp,
       ],
     );
-    final nations = await _ref
-        .read(nationRepositoryProvider)
-        .forCareer(careerId);
+    // The world body's members: North America's associates have no place
+    // in the managers' world (no seat to fill, no job to offer).
+    final nations = worldMembers(
+      await _ref.read(nationRepositoryProvider).forCareer(careerId),
+    );
     final rankings = _ref.read(seedRankingRepositoryProvider);
     Future<Map<int, int>> rankOf(int c) async {
       final snap = await rankings.forCycle(careerId, c);
@@ -479,7 +483,8 @@ class WorldManagerService {
     }
 
     final rankById = await rankOf(cycle);
-    final inScope = scope ?? {for (final n in nations) n.id};
+    final members = {for (final n in nations) n.id};
+    final inScope = scope?.where(members.contains).toSet() ?? members;
     final players = {move?.to ?? career.nationId};
 
     // The windows. A rollover judges only a cycle that was itself run by

@@ -11606,6 +11606,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get campaignVerdictContinue => 'Lanjutkan';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Terus bermain';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Kampanye pindah ke simpanan dan berlanjut sebagai karier biasa. Target kampanye tidak dihitung lagi.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Kualifikasi: $position';
   }
@@ -23858,6 +23865,37 @@ class AppLocalizationsId extends AppLocalizations {
       'Kali ini jarak yang menang. Jalannya masih ada untuk siapa pun yang datang sesudahmu.';
 
   @override
+  String get campaignKiribatiTitle => 'Si Burung Frigat';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, yang tak pernah diterima badan dunia, bergabung dengan Oseania dengan skuad amatir dari atol-atolnya, selama dua puluh lima siklus';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Tiga puluh tiga atol berjajar di sepanjang khatulistiwa, daratan yang hanya 800 kilometer persegi dan seluruh samudra di sekelilingnya. Kiribati sudah bermain sepak bola selama puluhan tahun, tetapi hanya di pesta olahraga kepulauan Pasifik: badan dunia tak pernah menerimanya. Kini Oseania membuka pintunya. Skuadnya nelayan, guru, dan pelaut yang sedang cuti, dan laga kandang dimainkan di Bairiki, sepelemparan batu dari laguna. Dua puluh lima siklus untuk memenangi laga resmi pertama, tampil di Piala Oseania, dan suatu hari lolos dari fase grupnya.';
+
+  @override
+  String get campaignKiribatiGoal => 'Raih kemenangan resmi pertama Kiribati';
+
+  @override
+  String get campaignStars1Kiribati => 'Menangi laga resmi pertama';
+
+  @override
+  String get campaignStars2Kiribati => 'Lolos ke Piala Oseania';
+
+  @override
+  String get campaignStars3Kiribati => 'Lolos dari fase grup di Piala Oseania';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Di setiap atol dari Tarawa sampai Kiritimati, radio diputar keras-keras. Si Burung Frigat telah terbang.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Samudra itu luas dan jalannya panjang. Generasi berikutnya akan berlayar dari tempat kau berhenti.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours jam di udara sebelum pertandingan';
   }
@@ -24110,5 +24148,61 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Anda menjuarai $cup sebagai pemuncak babak final di atas $opponent.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Liga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Langsung ke perempat final';
+
+  @override
+  String get tourNaSwissNote =>
+      'Grup berisi enam: setiap tim memainkan empat laga, dua kandang dan dua tandang. Dua teratas lolos ke perempat final, peringkat kelima dan keenam terdegradasi.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Final Liga $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Peringkat';
+
+  @override
+  String get tourNaRankingTitle => 'Peringkat Amerika Utara';
+
+  @override
+  String get tourNaRankingNote =>
+      'Peringkat milik kawasan untuk seluruh anggotanya, termasuk anggota asosiasi: hasil empat tahun, ditimbang menurut taruhannya dan seberapa baru. Peringkat ini menentukan liga, pot, empat unggulan Liga A, serta babak pendahuluan kejuaraan.';
+
+  @override
+  String get tourNaAssociate => 'Asosiasi';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Peringkat kelima dan keenam Liga A melawan juara grup dan runner-up terbaik Liga C. Pemenangnya melaju ke babak pendahuluan kejuaraan.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Pot dan unggulan mengikuti peringkat Amerika Utara.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Dua laga melawan $opponent pada November. Pemenang lolos ke Final Four bulan Maret dan langsung ke $finals; yang kalah ke babak pendahuluannya.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Dua laga melawan $opponent pada November. Pemenang melaju ke babak pendahuluan $finals; jalan yang kalah berakhir di sini.';
   }
 }

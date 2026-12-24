@@ -13,6 +13,8 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/services/ranking/na_ranking.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/repositories/career_repository.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
@@ -56,6 +58,7 @@ import 'package:fnm/domain/services/manager/manager_age.dart';
 import 'package:fnm/domain/services/manager/stints.dart';
 import 'package:fnm/domain/services/match/big_game_difficulty.dart';
 import 'package:fnm/domain/services/match/match_balance.dart';
+import 'package:fnm/domain/services/nation/associate_nations.dart';
 import 'package:fnm/domain/services/nation/dormant_nations.dart';
 import 'package:fnm/domain/services/player/growth_era.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
@@ -430,6 +433,12 @@ class CareerService {
     /// test passes false to start a world as an older save has it.
     bool? newCareerNations,
 
+    /// Whether its world includes North America's associates (1.2.4, see
+    /// `AssociateNations`). Defaults to an ordinary career's world (with
+    /// [newCareerNations]); a campaign run never has them. A test passes
+    /// false to compare a world with a campaign run's.
+    bool? associates,
+
     /// The world pack (custom database) to start on, or null for the default
     /// world. One that is gone or cannot start a career (incomplete or
     /// incompatible) is refused with [worldPackMissingCode] or
@@ -513,6 +522,14 @@ class CareerService {
         if (newCareerNations ?? countsTowardSlots)
           for (final d in DormantNations.forNewCareers)
             DormantNations.markerFor(d),
+        // And North America's associates (1.2.4, see AssociateNations): an
+        // ordinary career's world has them from the start, so it is never
+        // "upgraded". A campaign run keeps the world its seed was searched
+        // on, as does a test opening a world as an older save has it.
+        if (associates ??
+            ((newCareerNations ?? countsTowardSlots) && countsTowardSlots))
+          ...AssociateNations.markers(),
+        AssociateNations.addedKind,
       };
       for (final marker in markers) {
         await comp.markDrawWatched(career.id, 0, marker);
@@ -578,8 +595,11 @@ class CareerService {
         // own: the shared one keeps what it learns of a career, and this
         // transaction may yet roll back and hand the id to the next career.
         final world = await DriftNationRepository(db).forCareer(career.id);
+        // The world body's members: North America's associates are never
+        // ranked (see Nation.isAssociate).
         final base = {
-          for (final n in world) n.id: startingRanks[n.id] ?? n.ranking,
+          for (final n in worldMembers(world))
+            n.id: startingRanks[n.id] ?? n.ranking,
         };
         await _ref
             .read(seedRankingRepositoryProvider)
@@ -783,7 +803,7 @@ class CareerService {
     await repo.setNationsCupTiers(career.id, tiers);
     await buildCalendar(
       comp: _ref.read(competitionRepositoryProvider),
-      nations: nations,
+      world: nations,
       careerId: career.id,
       nationId: career.nationId,
       rngSeed: career.rngSeed,
@@ -814,7 +834,7 @@ class CareerService {
   /// filling every empty international window. Shared by creation + rollover.
   static Future<void> buildCalendar({
     required CompetitionRepository comp,
-    required List<Nation> nations,
+    required List<Nation> world,
     required int careerId,
     required int nationId,
     required int rngSeed,
@@ -830,7 +850,12 @@ class CareerService {
     /// falls back to a ranking seed (the first cup / an un-laddered nation).
     Map<int, int> nationsCupTiers = const {},
   }) async {
-    if (!nations.any((n) => n.id == nationId)) return; // nothing to schedule
+    if (!world.any((n) => n.id == nationId)) return; // nothing to schedule
+    // Every draw but North America's Nations Cup and its championship's
+    // qualifying reads the world without the region's associates (see
+    // Nation.isAssociate): they enter no other competition, host none and
+    // shape no other pot.
+    final nations = worldMembers(world);
     // A cycle on the 1.1.2 rhythm (see calendar2Kind); one without the mark
     // is built exactly as before.
     final cal2 = await isCalendar2(comp, careerId, cycle);
@@ -886,7 +911,7 @@ class CareerService {
       if (biennial && ContinentalBiennial.twoEditions(confederation)) {
         await buildBiennialQualifying(
           comp: comp,
-          nations: nations,
+          nations: world,
           careerId: careerId,
           rngSeed: rngSeed,
           cycle: cycle,
@@ -1004,7 +1029,7 @@ class CareerService {
     for (final confederation in NationsCups.confederations) {
       await buildNationsCup(
         comp: comp,
-        nations: nations,
+        nations: world,
         careerId: careerId,
         rngSeed: rngSeed,
         cycle: cycle,
@@ -1037,7 +1062,7 @@ class CareerService {
         )) {
       await buildWorldCupQualifying(
         comp: comp,
-        nations: nations,
+        world: nations,
         careerId: careerId,
         nationId: nationId,
         rngSeed: rngSeed,
@@ -1136,6 +1161,20 @@ class CareerService {
           );
         }
       }
+    } else if (confederation == Confederation.northAmerica &&
+        await _drawNaNationsCup(
+          comp: comp,
+          members: members,
+          careerId: careerId,
+          rngSeed: rngSeed,
+          cycle: cycle,
+          leagueYear: leagueYear,
+          edition: edition,
+          nationsCupTiers: nationsCupTiers,
+          rankOf: rankOf,
+          out: allGroups,
+        )) {
+      // North America on the real 2026-27 shape (see NaNationsCup): drawn.
     } else {
       // Effective ladder: the saved tiers, or a ranking seed for the first
       // cup.
@@ -1223,6 +1262,155 @@ class CareerService {
         );
       }
     }
+  }
+
+  /// North America's Nations Cup [edition] on the real 2026-27 shape (see
+  /// [NaNationsCup]), drawn into [out] when the region holds its associates
+  /// (the shape is the real region's: an older world without them keeps the
+  /// old one) and League A its sixteen. Every league's pots and League A's
+  /// four seeds are read off the North America ranking as it stands
+  /// ([NaRanking]), stored with the draw so the ceremony shows the pots the
+  /// draw used. The edition is stamped [NaNationsCup.kindFor]. False (and
+  /// nothing drawn) when the shape does not apply.
+  static Future<bool> _drawNaNationsCup({
+    required CompetitionRepository comp,
+    required List<Nation> members,
+    required int careerId,
+    required int rngSeed,
+    required int cycle,
+    required int leagueYear,
+    required int edition,
+    required Map<int, int> nationsCupTiers,
+    required int Function(Nation) rankOf,
+    required List<GeneratedGroup> out,
+  }) async {
+    if (!members.any((n) => n.isAssociate)) return false;
+    final sizes = NaNationsCup.leagueSizes(members.length);
+    if (sizes.isEmpty || sizes.first != NationsCup.leagueSize) return false;
+    // The region's ranking on the day of the draw.
+    final asOf = await _drawDay(comp, careerId, leagueYear);
+    final rows = await NaRanking.load(
+      comp,
+      careerId,
+      world: members,
+      asOf: asOf,
+      worldRankOf: (id) => {for (final n in members) n.id: rankOf(n)}[id],
+    );
+    final naRank = NaRanking.positions(rows);
+    int rank(int id) => naRank[id] ?? 9999;
+    final ladder = NaNationsCup.ladderFor(
+      {for (final n in members) n.id: ?nationsCupTiers[n.id]},
+      [for (final n in members) n.id],
+      rank,
+      sizes,
+    );
+    final byTier = <int, List<int>>{};
+    for (final n in members) {
+      (byTier[ladder[n.id]!] ??= []).add(n.id);
+    }
+    final rng = SeededRng(
+      rngSeed ^ (cycle * 0x71) ^ 0x5A17 ^ 0x27CF ^ (edition * 0xED17),
+    );
+    final groups = <GeneratedGroup>[];
+    void add(
+      String name,
+      List<int> ids,
+      List<List<(int, int)>> rounds,
+      List<DateTime> dates,
+    ) {
+      // A custom world's bigger group plays on past the window's last day.
+      DateTime dateOf(int r) => r < dates.length
+          ? dates[r]
+          : dates.last.add(Duration(days: 3 * (r - dates.length + 1)));
+      groups.add(
+        GeneratedGroup(
+          name: name,
+          nationIds: ids,
+          fixtures: [
+            for (var r = 0; r < rounds.length; r++)
+              for (final (h, a) in rounds[r])
+                GeneratedFixture(
+                  matchday: r + 1,
+                  date: dateOf(r),
+                  homeNationId: h,
+                  awayNationId: a,
+                ),
+          ],
+        ),
+      );
+    }
+
+    var seeds = const <int>[];
+    for (final tier in byTier.keys.toList()..sort()) {
+      final ranked = byTier[tier]!..sort((a, b) => rank(a).compareTo(rank(b)));
+      final letter = NationsCup.leagueLetter(tier);
+      if (tier == 0) {
+        final a = NaNationsCup.drawLeagueA(ranked, rng);
+        if (a == null) return false;
+        seeds = a.seeds;
+        for (final (i, g) in a.groups.indexed) {
+          add(
+            '$letter${i + 1}',
+            g,
+            NaNationsCup.swissFixtures(g),
+            NaNationsCup.leagueADates(leagueYear),
+          );
+        }
+        continue;
+      }
+      final perGroup = tier == 1 ? 4 : NaNationsCup.groupOfThree;
+      if (ranked.length < NaNationsCup.groupOfThree) continue;
+      final count = (ranked.length / perGroup).ceil();
+      final drawn = NaNationsCup.potDraw(ranked, count, rng);
+      for (final (i, g) in drawn.indexed) {
+        add(
+          '$letter${i + 1}',
+          g,
+          NaNationsCup.doubleRoundRobin(g, rng),
+          tier == 1
+              ? NaNationsCup.leagueBDates(leagueYear)
+              : NaNationsCup.leagueCDates(leagueYear),
+        );
+      }
+    }
+    out.addAll(groups);
+    await comp.markDrawWatched(careerId, cycle, NaNationsCup.kindFor(edition));
+    for (final (i, id) in seeds.indexed) {
+      await comp.markDrawWatched(
+        careerId,
+        cycle,
+        NaNationsCup.seedKind(cycle, edition, i, id),
+      );
+    }
+    for (final r in rows) {
+      await comp.markDrawWatched(
+        careerId,
+        cycle,
+        NaNationsCup.rankKind(cycle, edition, r.position, r.nationId),
+      );
+    }
+    return true;
+  }
+
+  /// The day North America's Nations Cup is drawn on, for its ranking: the
+  /// latest result in the career up to the league phase, else the save's
+  /// opening day.
+  static Future<DateTime> _drawDay(
+    CompetitionRepository comp,
+    int careerId,
+    int leagueYear,
+  ) async {
+    final played = await comp.fixturesBetween(
+      careerId,
+      DateTime(leagueYear - NaRanking.years),
+      DateTime(leagueYear, 9),
+    );
+    DateTime? last;
+    for (final f in played) {
+      if (!f.hasResult) continue;
+      if (last == null || f.date.isAfter(last)) last = f.date;
+    }
+    return last ?? cycleStart;
   }
 
   /// Saves one confederation's continental qualifying campaign: [field] drawn
@@ -1503,6 +1691,45 @@ class CareerService {
       return;
     }
     if (confederation != Confederation.northAmerica || edition != 0) return;
+    // The previous Nations Cup played on the real 2026-27 shape (see
+    // NaNationsCup): the places it decided, kept at the rollover, or (a new
+    // save's first cycle, its world holding the region's associates) the
+    // real 2026-27 edition's.
+    if (await NaCupQualifying.isOn(comp, careerId, cycle, 0)) {
+      final places = await naPreviousPlaces(
+        comp: comp,
+        careerId: careerId,
+        cycle: cycle,
+        nations: nations,
+      );
+      if (places != null) {
+        final naRank = NaRanking.positions(
+          await NaRanking.load(
+            comp,
+            careerId,
+            world: nations,
+            asOf: await _drawDay(comp, careerId, wcYear - 4),
+            worldRankOf: (id) => {for (final n in nations) n.id: rankOf(n)}[id],
+          ),
+        );
+        await buildNaCupPrelims(
+          comp: comp,
+          careerId: careerId,
+          cycle: cycle,
+          wcYear: wcYear,
+          edition: 0,
+          nations: nations,
+          hosts: hosts,
+          direct: places.direct,
+          qfLosers: places.prelim,
+          leagueA: const [],
+          leagueB: const [],
+          rankOf: (n) => naRank[n.id] ?? 9999,
+          nationsCupTiers: nationsCupTiers,
+        );
+        return;
+      }
+    }
     // The previous Nations Cup's League A: the last cycle's, kept at the
     // rollover, or (in a save's first cycle, or when none was kept) the
     // pre-start edition.
@@ -1582,6 +1809,47 @@ class CareerService {
       groupCount: groups,
       edition: edition,
     );
+  }
+
+  /// The places North America's edition 0 of [cycle] reads off a previous
+  /// Nations Cup played on the real 2026-27 shape (see [NaNationsCup]):
+  /// straight in, and the preliminary round's claims in order. The last
+  /// cycle's, kept at the rollover; in a save's first cycle whose world
+  /// holds the region's associates, the real 2026-27 edition's (a side the
+  /// world lacks left out), stored then. Null for any other (the older
+  /// shapes read their own markers).
+  static Future<({List<int> direct, List<int> prelim})?> naPreviousPlaces({
+    required CompetitionRepository comp,
+    required int careerId,
+    required int cycle,
+    required List<Nation> nations,
+  }) async {
+    final stored = NaNationsCup.prevDecode(cycle, [
+      for (final r in await comp.watchedKindsWithPrefix(
+        NaNationsCup.prevCyclePrefix(cycle),
+      ))
+        if (r.careerId == careerId) r.kind,
+    ]);
+    if (stored.direct.isNotEmpty) return stored;
+    if (cycle != 0 || !nations.any((n) => n.isAssociate)) return null;
+    final byCode = {
+      for (final n in nations)
+        if (n.confederation == Confederation.northAmerica) n.code: n.id,
+    };
+    final real = (
+      direct: [for (final c in NaNationsCup.realDirect) ?byCode[c]],
+      prelim: [for (final c in NaNationsCup.realPrelim) ?byCode[c]],
+    );
+    for (final (list, ids) in [('d', real.direct), ('p', real.prelim)]) {
+      for (final (i, id) in ids.indexed) {
+        await comp.markDrawWatched(
+          careerId,
+          cycle,
+          NaNationsCup.prevKind(cycle, list, i, id),
+        );
+      }
+    }
+    return real;
   }
 
   /// The previous Nations Cup's League A that North America's edition 0 of
@@ -1949,6 +2217,30 @@ class CareerService {
       nations: nations,
     ).toSet();
     if (hosts.contains(nationId)) return NaEntry.host;
+    // A previous Nations Cup on the real 2026-27 shape: its places as kept
+    // (see [naPreviousPlaces]); the preliminary round as drawn.
+    final stored = NaNationsCup.prevDecode(cycle, [
+      for (final r in await comp.watchedKindsWithPrefix(
+        NaNationsCup.prevCyclePrefix(cycle),
+      ))
+        if (r.careerId == careerId) r.kind,
+    ]);
+    if (stored.direct.isNotEmpty) {
+      if (stored.direct.contains(nationId)) return NaEntry.direct;
+      final legs = await naCupPrelimLegs(
+        comp,
+        careerId,
+        wcYear: worldCupYear(cycle),
+        edition: 0,
+      );
+      final drawnIn = {
+        for (final f in legs) ...[f.homeNationId, f.awayNationId],
+      };
+      final inPrelim = legs.isEmpty
+          ? stored.prelim.contains(nationId)
+          : drawnIn.contains(nationId);
+      return inPrelim ? NaEntry.prelim : NaEntry.none;
+    }
     final drawn = await comp.hasTournament(
       careerId,
       CompetitionKind.continentalQualifying,
@@ -2159,7 +2451,7 @@ class CareerService {
   /// The caller must check the competitions do not already exist.
   static Future<void> buildWorldCupQualifying({
     required CompetitionRepository comp,
-    required List<Nation> nations,
+    required List<Nation> world,
     required int careerId,
     required int nationId,
     required int rngSeed,
@@ -2175,6 +2467,9 @@ class CareerService {
     /// groups leave June free (calendar2 only).
     Set<int> noJuneNationIds = const {},
   }) async {
+    // North America's associates play no World Championship qualifying
+    // (see Nation.isAssociate): the draw reads the world without them.
+    final nations = worldMembers(world);
     if (!nations.any((n) => n.id == nationId)) return;
     final me = nations.firstWhere((n) => n.id == nationId);
     final cal2 = await isCalendar2(comp, careerId, cycle);

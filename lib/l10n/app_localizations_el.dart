@@ -11764,6 +11764,13 @@ class AppLocalizationsEl extends AppLocalizations {
   String get campaignVerdictContinue => 'Συνέχεια';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Συνέχισε να παίζεις';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Η εκστρατεία μεταφέρεται στις αποθηκεύσεις και συνεχίζει ως κανονική καριέρα. Οι στόχοι της εκστρατείας δεν μετράνε πια.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Προκριματικά: $position';
   }
@@ -24083,6 +24090,38 @@ class AppLocalizationsEl extends AppLocalizations {
       'Αυτή τη φορά νίκησαν οι αποστάσεις. Ο δρόμος μένει για όσους έρθουν μετά από σένα.';
 
   @override
+  String get campaignKiribatiTitle => 'Οι Φρεγάτες';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Το Κιριμπάτι, που η παγκόσμια ομοσπονδία δεν δέχτηκε ποτέ, μπαίνει στην Ωκεανία με ομάδα από ερασιτέχνες των ατολλών, για είκοσι πέντε κύκλους';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Τριάντα τρεις ατόλλες κατά μήκος του ισημερινού, μόλις 800 τετραγωνικά χιλιόμετρα στεριάς και ένας ολόκληρος ωκεανός γύρω τους. Το Κιριμπάτι παίζει ποδόσφαιρο εδώ και δεκαετίες, αλλά μόνο στους αγώνες των νησιών του Ειρηνικού: η παγκόσμια ομοσπονδία δεν το δέχτηκε ποτέ. Τώρα η Ωκεανία του ανοίγει την πόρτα. Το ρόστερ είναι ψαράδες, δάσκαλοι και ναυτικοί σε άδεια, και οι εντός έδρας αγώνες γίνονται στο Μπαϊρίκι, δυο βήματα από τη λιμνοθάλασσα. Είκοσι πέντε κύκλοι για μια πρώτη επίσημη νίκη, για το Κύπελλο Ωκεανίας και, κάποια μέρα, για πρόκριση από τους ομίλους του.';
+
+  @override
+  String get campaignKiribatiGoal => 'Η πρώτη επίσημη νίκη για το Κιριμπάτι';
+
+  @override
+  String get campaignStars1Kiribati => 'Πρώτη νίκη σε επίσημο αγώνα';
+
+  @override
+  String get campaignStars2Kiribati => 'Πρόκριση σε Κύπελλο Ωκεανίας';
+
+  @override
+  String get campaignStars3Kiribati =>
+      'Πρόκριση από τους ομίλους σε Κύπελλο Ωκεανίας';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Σε κάθε ατόλλη, από την Ταράουα ως το Κιριτιμάτι, τα ραδιόφωνα ακούστηκαν στη διαπασών. Οι Φρεγάτες πέταξαν.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Ο ωκεανός είναι απέραντος και ο δρόμος ήταν μακρύς. Η επόμενη γενιά θα σαλπάρει από εκεί που σταμάτησες.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours ώρες στον αέρα πριν από τον αγώνα';
   }
@@ -24335,5 +24374,61 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Κατέκτησες τη διοργάνωση $cup, τερματίζοντας πρώτος στην τελική φάση μπροστά από $opponent.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'Πλέι-ιν';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Λίγκα $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Απευθείας στους προημιτελικούς';
+
+  @override
+  String get tourNaSwissNote =>
+      'Όμιλοι των έξι: κάθε ομάδα δίνει τέσσερα παιχνίδια, δύο εντός και δύο εκτός. Οι δύο πρώτοι πάνε στους προημιτελικούς, ο πέμπτος και ο έκτος υποβιβάζονται.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Τελική φάση Λίγκας $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Κατάταξη';
+
+  @override
+  String get tourNaRankingTitle => 'Κατάταξη Βόρειας Αμερικής';
+
+  @override
+  String get tourNaRankingNote =>
+      'Η δική της κατάταξη της περιοχής για όλα τα μέλη, και τα συνδεδεμένα: αποτελέσματα τεσσάρων ετών, σταθμισμένα με τη σημασία και το πόσο πρόσφατα είναι. Ορίζει λίγκες, γκρουπ δυναμικότητας, τους τέσσερις πρώτους της Λίγκας A και τον προκαταρκτικό γύρο του πρωταθλήματος.';
+
+  @override
+  String get tourNaAssociate => 'Συνδεδεμένο';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Ο πέμπτος και ο έκτος της Λίγκας A απέναντι στους νικητές και τον καλύτερο δεύτερο της Λίγκας C. Οι νικητές πάνε στον προκαταρκτικό γύρο του πρωταθλήματος.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Γκρουπ και επικεφαλής ακολουθούν την κατάταξη Βόρειας Αμερικής.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Δύο αγώνες με $opponent τον Νοέμβριο. Ο νικητής πάει στο Φάιναλ Φορ τον Μάρτιο και απευθείας στο $finals, ο ηττημένος στον προκαταρκτικό του γύρο.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, πλέι-ιν: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Δύο αγώνες με $opponent τον Νοέμβριο. Ο νικητής πάει στον προκαταρκτικό γύρο του $finals, για τον ηττημένο ο δρόμος τελειώνει εδώ.';
   }
 }

@@ -11693,6 +11693,13 @@ class AppLocalizationsDa extends AppLocalizations {
   String get campaignVerdictContinue => 'Fortsæt';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Spil videre';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Forløbet flyttes til dine gemte spil og fortsætter som en normal karriere. Kampagnens mål tæller ikke længere.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Kvalifikation: $position';
   }
@@ -23959,6 +23966,38 @@ class AppLocalizationsDa extends AppLocalizations {
       'Denne gang vandt afstandene. Vejen ligger der stadig for dem, der kommer efter dig.';
 
   @override
+  String get campaignKiribatiTitle => 'Fregatfuglene';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, som verdensforbundet aldrig har optaget, bliver medlem af Oceanien med en trup af amatører fra atollerne, i femogtyve cyklusser';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Treogtredive atoller spredt langs ækvator, knap 800 kvadratkilometer land og et helt ocean omkring dem. Kiribati har spillet fodbold i årtier, men kun ved Stillehavsøernes egne lege: verdensforbundet har aldrig optaget landet. Nu åbner Oceanien døren. Truppen er fiskere, lærere og sømænd hjemme på orlov, og hjemmekampene spilles i Bairiki, et stenkast fra lagunen. Femogtyve cyklusser til at vinde en første officiel kamp, nå Oceanien Cup og en dag gå videre fra gruppen dér.';
+
+  @override
+  String get campaignKiribatiGoal => 'Giv Kiribati dets første officielle sejr';
+
+  @override
+  String get campaignStars1Kiribati => 'Vind en første officiel kamp';
+
+  @override
+  String get campaignStars2Kiribati => 'Kvalificer dig til en Oceanien Cup';
+
+  @override
+  String get campaignStars3Kiribati =>
+      'Gå videre fra gruppen ved en Oceanien Cup';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'På hver atol fra Tarawa til Kiritimati blev der skruet helt op for radioerne. Fregatfuglene har lettet.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Havet er stort, og vejen var lang. Den næste generation sætter sejl, hvor du slap.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours timer i luften før kampen';
   }
@@ -24211,5 +24250,61 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'I har vundet turneringen $cup og sluttede øverst i slutrunden foran $opponent.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Liga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Direkte i kvartfinalen';
+
+  @override
+  String get tourNaSwissNote =>
+      'Grupper på seks: hvert hold spiller fire kampe, to hjemme og to ude. De to bedste går i kvartfinalen, nummer fem og seks rykker ned.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Liga $letter-finalerne';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Rangliste';
+
+  @override
+  String get tourNaRankingTitle => 'Nordamerikas rangliste';
+
+  @override
+  String get tourNaRankingNote =>
+      'Regionens egen rangliste over alle medlemmer, associerede inklusive: fire års resultater, vægtet efter hvad der stod på spil og hvor nye de er. Den afgør Nations Cuppens ligaer, seedninger og Liga A\'s fire seedede hold samt mesterskabets indledende runde.';
+
+  @override
+  String get tourNaAssociate => 'Associeret';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Nummer fem og seks i Liga A mod Liga C\'s vindere og bedste toer. Vinderne går til mesterskabets indledende runde.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Lodtrækningens seedninger følger Nordamerikas rangliste.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'To kampe mod $opponent i november. Vinderen når Final Four i marts og går direkte til $finals; taberen går til den indledende runde.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'To kampe mod $opponent i november. Vinderen går til den indledende runde af $finals; for taberen slutter vejen her.';
   }
 }

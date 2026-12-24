@@ -5,7 +5,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/data/repositories/drift_nation_repository.dart';
 import 'package:fnm/domain/services/competition/real_history_backfill.dart';
+import 'package:fnm/domain/services/nation/associate_nations.dart';
 import 'package:fnm/features/career/career_providers.dart' show CareerService;
 
 /// The real-history top-up ([RealHistoryBackfill]) for a save, run when the
@@ -45,3 +47,28 @@ final FutureProviderFamily<int, int> historyTopUpProvider =
         return 0;
       }
     });
+
+/// North America's associates brought into a save from before 1.2.4 (see
+/// [AssociateNations.addToSave]) as it opens: the hub, and the first step of
+/// the clock, both run it before reading the world. Once per container and
+/// career, a single read after the save is stamped. The shared nation
+/// repository forgets the world it kept for the career when the markers
+/// land.
+final FutureProviderFamily<bool, int> associatesOnOpenProvider =
+    FutureProvider.family<bool, int>(
+      addAssociatesToSave,
+    );
+
+/// [associatesOnOpenProvider]'s work, for a caller holding a [Ref].
+Future<bool> addAssociatesToSave(Ref ref, int careerId) async {
+  final added = await AssociateNations.addToSave(
+    ref.read(competitionRepositoryProvider),
+    careerId,
+  );
+  if (added) {
+    if (ref.read(nationRepositoryProvider) case final DriftNationRepository n) {
+      n.forgetDormant(careerId);
+    }
+  }
+  return added;
+}

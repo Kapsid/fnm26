@@ -11325,6 +11325,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get campaignVerdictContinue => '계속';
 
   @override
+  String get campaignVerdictKeepPlaying => '계속 플레이';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      '캠페인이 저장 목록으로 옮겨져 일반 커리어로 이어집니다. 캠페인 목표는 더 이상 집계되지 않습니다.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return '예선: $position';
   }
@@ -23198,6 +23205,37 @@ class AppLocalizationsKo extends AppLocalizations {
       '이번에는 거리가 이겼습니다. 그 길은 당신 뒤에 올 이들을 위해 남아 있습니다.';
 
   @override
+  String get campaignKiribatiTitle => '군함조';
+
+  @override
+  String get campaignKiribatiTwist =>
+      '세계 기구가 한 번도 받아들이지 않은 키리바시가 환초의 아마추어들로 꾸린 팀으로 오세아니아에 가입, 25사이클';
+
+  @override
+  String get campaignKiribatiIntro =>
+      '적도를 따라 늘어선 서른세 개의 환초, 겨우 800제곱킬로미터의 땅과 그것을 둘러싼 대양. 키리바시는 수십 년 동안 축구를 해 왔지만 태평양 섬들의 대회에만 나갈 수 있었다. 세계 기구가 한 번도 받아들이지 않았기 때문이다. 이제 오세아니아가 문을 연다. 선수들은 어부와 교사, 휴가 중인 선원들이고, 홈 경기는 석호 바로 옆 바이리키에서 열린다. 25사이클 안에 공식 경기 첫 승을 거두고, 오세아니아컵에 나가고, 언젠가 그곳에서 조별리그를 통과하자.';
+
+  @override
+  String get campaignKiribatiGoal => '키리바시에 공식 경기 첫 승리 안기기';
+
+  @override
+  String get campaignStars1Kiribati => '공식 경기 첫 승리';
+
+  @override
+  String get campaignStars2Kiribati => '오세아니아컵 진출';
+
+  @override
+  String get campaignStars3Kiribati => '오세아니아컵 조별리그 통과';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      '타라와부터 키리티마티까지 모든 환초에서 라디오 볼륨이 최대로 올라갔다. 군함조가 날아올랐다.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      '바다는 넓고 길은 멀었다. 다음 세대가 당신이 멈춘 곳에서 다시 돛을 올릴 것이다.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '경기 전 $hours시간 비행';
   }
@@ -23447,5 +23485,60 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String newsRegionalWonTableBody(String cup, String opponent) {
     return '$cup에서 우승했습니다. 최종 라운드에서 $opponent를 제치고 1위를 차지했습니다.';
+  }
+
+  @override
+  String get resultsStagePlayIn => '플레이인';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup 리그 $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => '8강 직행';
+
+  @override
+  String get tourNaSwissNote =>
+      '6개 팀 조: 각 팀이 홈 2경기, 원정 2경기 등 4경기를 치른다. 상위 2팀은 8강에 오르고 5위와 6위는 강등된다.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return '리그 $letter 파이널스';
+  }
+
+  @override
+  String get tourNaRankingTab => '랭킹';
+
+  @override
+  String get tourNaRankingTitle => '북중미 랭킹';
+
+  @override
+  String get tourNaRankingNote =>
+      '준회원을 포함한 모든 회원을 대상으로 한 지역 자체 랭킹. 4년간의 결과를 경기의 비중과 최근성에 따라 가중한다. 네이션스컵의 리그, 포트, 리그 A의 시드 4팀과 선수권 예비 라운드를 정한다.';
+
+  @override
+  String get tourNaAssociate => '준회원';
+
+  @override
+  String get tourNaPlayInNote =>
+      '리그 A 5위와 6위가 리그 C 조 1위 팀들과 최우수 2위 팀을 상대한다. 승자는 선수권 예비 라운드로 간다.';
+
+  @override
+  String get tourNaRankingLine => '포트와 시드는 북중미 랭킹을 따른다.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return '11월 $opponent와 홈 앤드 어웨이 2경기. 승자는 3월 파이널 포와 $finals에 직행하고, 패자는 그 예비 라운드로 간다.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup 플레이인: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return '11월 $opponent와 홈 앤드 어웨이 2경기. 승자는 $finals 예비 라운드로 가고, 패자의 길은 여기서 끝난다.';
   }
 }

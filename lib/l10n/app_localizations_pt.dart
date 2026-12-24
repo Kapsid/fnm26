@@ -11780,6 +11780,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get campaignVerdictContinue => 'Continuar';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Continuar a jogar';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'O jogo passa para os teus saves e continua como uma carreira normal. Os objetivos da campanha deixam de contar.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Eliminatórias: $position';
   }
@@ -24082,6 +24089,39 @@ class AppLocalizationsPt extends AppLocalizations {
       'Desta vez ganharam as distâncias. A estrada continua lá para quem vier a seguir.';
 
   @override
+  String get campaignKiribatiTitle => 'As Fragatas';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, nunca admitido pelo organismo mundial, junta-se à Oceânia com um plantel de amadores dos atóis, durante vinte e cinco ciclos';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Trinta e três atóis espalhados ao longo do equador, mal 800 quilómetros quadrados de terra e um oceano inteiro à volta. Kiribati joga futebol há décadas, mas só nos jogos das ilhas do Pacífico: o organismo mundial nunca o admitiu. Agora a Oceânia abre-lhe a porta. O plantel são pescadores, professores e marinheiros de licença, e os jogos em casa disputam-se em Bairiki, a dois passos da lagoa. Vinte e cinco ciclos para vencer um primeiro jogo oficial, chegar à Copa da Oceania e, um dia, passar lá a fase de grupos.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Dar a Quiribáti a sua primeira vitória oficial';
+
+  @override
+  String get campaignStars1Kiribati => 'Vencer um primeiro jogo oficial';
+
+  @override
+  String get campaignStars2Kiribati => 'Apurar-se para uma Copa da Oceania';
+
+  @override
+  String get campaignStars3Kiribati =>
+      'Passar a fase de grupos de uma Copa da Oceania';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Em cada atol, de Tarawa a Kiritimati, os rádios foram postos no máximo. As Fragatas levantaram voo.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'O oceano é vasto e o caminho foi longo. A próxima geração zarpa de onde paraste.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours horas no ar antes do jogo';
   }
@@ -24334,5 +24374,61 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'Você venceu o torneio $cup, terminando em primeiro na fase final à frente de $opponent.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Liga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Diretamente aos quartos de final';
+
+  @override
+  String get tourNaSwissNote =>
+      'Grupos de seis: cada seleção joga quatro partidas, duas em casa e duas fora. Os dois primeiros vão aos quartos de final; quinto e sexto são rebaixados.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Finais da Liga $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Ranking';
+
+  @override
+  String get tourNaRankingTitle => 'Ranking da América do Norte';
+
+  @override
+  String get tourNaRankingNote =>
+      'O ranking próprio da região para todos os membros, associados incluídos: quatro anos de resultados, ponderados pelo que estava em jogo e pela atualidade. Define as ligas, os potes e os quatro cabeças de chave da Liga A, além da fase preliminar do campeonato.';
+
+  @override
+  String get tourNaAssociate => 'Associado';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Quinto e sexto da Liga A contra os vencedores e o melhor segundo da Liga C. Os vencedores vão à fase preliminar do campeonato.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Potes e cabeças de chave seguem o ranking da América do Norte.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Ida e volta contra $opponent em novembro. O vencedor vai à Final Four em março e direto à $finals; o perdedor, à fase preliminar.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Ida e volta contra $opponent em novembro. O vencedor vai à fase preliminar da $finals; para o perdedor, o caminho termina aqui.';
   }
 }

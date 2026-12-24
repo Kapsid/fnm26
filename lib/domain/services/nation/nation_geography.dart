@@ -121,6 +121,13 @@ abstract final class NationGeography {
     'USA': 'northAmericaMainland',
     // Texas, a dormant nation (see DormantNations).
     'TEX': 'northAmericaMainland',
+    // North America's associates (see DormantNations.guadeloupeId).
+    'GLP': 'caribbean',
+    'MTQ': 'caribbean',
+    'GUF': 'northSouthAmerica',
+    'SMN': 'caribbean',
+    'SXM': 'caribbean',
+    'BOE': 'caribbean',
     'VIR': 'caribbean',
 
     // --- Africa ---
@@ -245,6 +252,8 @@ abstract final class NationGeography {
     'ATA': 'antarctica',
     // Siberia, a dormant nation: the north of Asia.
     'SIB': 'northAsia',
+    // Kiribati, a dormant nation: the atolls of the central Pacific.
+    'KIR': 'micronesia',
   };
 
   /// The subregion for [code], falling back to [fallback] (e.g. the

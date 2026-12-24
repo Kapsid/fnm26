@@ -11694,6 +11694,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get campaignVerdictContinue => 'ادامه';
 
   @override
+  String get campaignVerdictKeepPlaying => 'ادامه بازی';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'کمپین به ذخیره‌ها منتقل می‌شود و مثل یک دوران حرفه‌ای عادی ادامه می‌یابد. اهداف کمپین دیگر حساب نمی‌شوند.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'مقدماتی: $position';
   }
@@ -23930,6 +23937,37 @@ class AppLocalizationsFa extends AppLocalizations {
       'این بار فاصله‌ها بردند. راه برای کسانی که پس از تو می‌آیند باقی است.';
 
   @override
+  String get campaignKiribatiTitle => 'مرغان ناوی';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'کیریباتی که نهاد جهانی هرگز آن را نپذیرفت، با تیمی از آماتورهای آبسنگ‌ها به اقیانوسیه می‌پیوندد، برای بیست و پنج دوره';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'سی و سه آبسنگ مرجانی در امتداد خط استوا، به‌زحمت 800 کیلومتر مربع خشکی و یک اقیانوس کامل در اطرافش. کیریباتی ده‌ها سال است فوتبال بازی می‌کند، اما فقط در بازی‌های جزایر اقیانوس آرام: نهاد جهانی هرگز آن را نپذیرفت. حالا اقیانوسیه در را باز می‌کند. بازیکنان ماهیگیران، معلمان و دریانوردان در مرخصی‌اند و بازی‌های خانگی در بایریکی، یک قدمی تالاب، برگزار می‌شود. بیست و پنج دوره برای اولین برد رسمی، رسیدن به جام اقیانوسیه و روزی صعود از گروه در آن.';
+
+  @override
+  String get campaignKiribatiGoal => 'اولین برد رسمی را برای کیریباتی بگیرید';
+
+  @override
+  String get campaignStars1Kiribati => 'اولین برد در یک بازی رسمی';
+
+  @override
+  String get campaignStars2Kiribati => 'راهیابی به جام اقیانوسیه';
+
+  @override
+  String get campaignStars3Kiribati => 'صعود از گروه در جام اقیانوسیه';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'در هر آبسنگ از تاراوا تا کیریتیماتی، صدای رادیوها را تا آخر بلند کردند. مرغان ناوی پرواز کردند.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'اقیانوس پهناور است و راه طولانی بود. نسل بعد از همان جایی که تو ایستادی بادبان برمی‌افرازد.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours ساعت در هوا پیش از بازی';
   }
@@ -24181,5 +24219,61 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'با صدرنشینی در دور نهایی بالاتر از $opponent، قهرمان $cup شدید.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'پلی‌این';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup، لیگ $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'مستقیم به یک‌چهارم نهایی';
+
+  @override
+  String get tourNaSwissNote =>
+      'گروه‌های شش‌تیمی: هر تیم چهار بازی دارد، دو در خانه و دو در خانهٔ حریف. دو تیم اول به یک‌چهارم نهایی می‌روند و پنجم و ششم سقوط می‌کنند.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'فینال‌های لیگ $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'رده‌بندی';
+
+  @override
+  String get tourNaRankingTitle => 'رده‌بندی آمریکای شمالی';
+
+  @override
+  String get tourNaRankingNote =>
+      'رده‌بندی خود منطقه برای همهٔ اعضا، از جمله اعضای وابسته: نتایج چهار سال، وزن‌دهی‌شده بر پایهٔ اهمیت و تازگی. لیگ‌ها، سیدها و چهار تیم سرگروه لیگ A و دور مقدماتی قهرمانی را تعیین می‌کند.';
+
+  @override
+  String get tourNaAssociate => 'وابسته';
+
+  @override
+  String get tourNaPlayInNote =>
+      'پنجم و ششم لیگ A برابر برندگان و بهترین دوم لیگ C. برندگان به دور مقدماتی قهرمانی می‌روند.';
+
+  @override
+  String get tourNaRankingLine =>
+      'سیدبندی بر پایهٔ رده‌بندی آمریکای شمالی است.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'دو بازی برابر $opponent در نوامبر. برنده به فینال چهارتیمی در مارس و مستقیم به $finals می‌رود و بازنده به دور مقدماتی آن.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return 'پلی‌این $cup: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'دو بازی برابر $opponent در نوامبر. برنده به دور مقدماتی $finals می‌رود و راه بازنده همین‌جا تمام می‌شود.';
   }
 }

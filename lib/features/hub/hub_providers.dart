@@ -52,6 +52,7 @@ import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/kickoff_keys.dart';
 import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/qualification.dart';
@@ -91,6 +92,7 @@ import 'package:fnm/domain/services/player/learned_positions.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/press/playoff_draw_note.dart';
 import 'package:fnm/domain/services/ranking/elo.dart';
+import 'package:fnm/domain/services/ranking/na_ranking.dart';
 import 'package:fnm/domain/services/ranking/world_position.dart';
 import 'package:fnm/domain/services/squad/absence_outlook.dart';
 import 'package:fnm/domain/services/squad/friendly_rotation.dart';
@@ -212,6 +214,7 @@ part 'season_euro_playoffs.dart';
 part 'season_finals.dart';
 part 'season_friendly_cups.dart';
 part 'season_na_cup.dart';
+part 'season_na_nations_cup.dart';
 part 'season_nc_playoffs.dart';
 part 'season_regional_cups.dart';
 part 'season_rollover.dart';
@@ -364,6 +367,9 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
   // A save updated to a release with new real editions files them as it
   // opens (see [historyTopUpProvider]).
   await ref.read(historyTopUpProvider(careerId).future);
+  // And North America's associates join a save from before them (see
+  // [associatesOnOpenProvider]).
+  await ref.read(associatesOnOpenProvider(careerId).future);
 
   // Independent reads, issued together (Future.wait rethrows the first
   // error as it is).
@@ -1627,8 +1633,11 @@ class SeasonService implements LiveMatchSeason {
   Future<void> _ensureRank(int careerId) async {
     if (_rankCareer == careerId && _rankPoints != null) return;
     final nations = await _nationsById(careerId);
+    // The world body's members only: North America's associates are never
+    // on the world ranking (see Nation.isAssociate).
     final seed = {
-      for (final n in nations.values) n.id: Elo.seedFromRanking(n.ranking),
+      for (final n in nations.values)
+        if (!n.isAssociate) n.id: Elo.seedFromRanking(n.ranking),
     };
     _rankPoints = await _ref
         .read(rankingRepositoryProvider)
@@ -1647,11 +1656,12 @@ class SeasonService implements LiveMatchSeason {
   ({int home, int away})? _kickoffRanks(Fixture f, Iterable<Nation> world) {
     final pts = _rankPoints;
     if (pts == null) return null;
+    final members = worldMembers(world);
     int at(int id) {
-      for (final n in world) {
-        if (n.id == id) return worldPositionOf(n, world, pts);
+      for (final n in members) {
+        if (n.id == id) return worldPositionOf(n, members, pts);
       }
-      return world.length;
+      return members.length;
     }
 
     return (home: at(f.homeNationId), away: at(f.awayNationId));
@@ -1674,6 +1684,12 @@ class SeasonService implements LiveMatchSeason {
     final pts = _rankPoints;
     if (pts == null) return;
     if (_isWcFinalsMatch(f)) return; // settled post-tournament, not live
+    // A match against one of North America's associates is no match for
+    // the world ranking: the world body counts its members' games only.
+    if (associateNationIds.contains(home) ||
+        associateNationIds.contains(away)) {
+      return;
+    }
     final hp = pts[home] ?? Elo.base;
     final ap = pts[away] ?? Elo.base;
     final weight = Elo.weightForRound(f.round);
@@ -1961,10 +1977,11 @@ class SeasonService implements LiveMatchSeason {
   /// World positions (1 = top) from the live points held in memory, tie-broken
   /// by the static seed order. Used to freeze a cycle's seeding ranking.
   Map<int, int> _liveRankById(Map<int, Nation> nations) {
+    final members = worldMembers(nations.values);
     final pts =
         _rankPoints ??
-        {for (final n in nations.values) n.id: Elo.seedFromRanking(n.ranking)};
-    final seedRank = {for (final n in nations.values) n.id: n.ranking};
+        {for (final n in members) n.id: Elo.seedFromRanking(n.ranking)};
+    final seedRank = {for (final n in members) n.id: n.ranking};
     return Elo.positions(pts, seedRankById: seedRank);
   }
 

@@ -11302,6 +11302,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get campaignVerdictContinue => '続ける';
 
   @override
+  String get campaignVerdictKeepPlaying => 'プレーを続ける';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'キャンペーンはセーブデータに移り、通常のキャリアとして続きます。キャンペーンの目標はもう数えられません。';
+
+  @override
   String campaignProgressQualifying(String position) {
     return '予選: $position';
   }
@@ -23131,6 +23138,37 @@ class AppLocalizationsJa extends AppLocalizations {
   String get campaignVerdictSiberiaLost => '今回は距離が勝った。道は、あなたの後に続く者のために残っている。';
 
   @override
+  String get campaignKiribatiTitle => 'グンカンドリ';
+
+  @override
+  String get campaignKiribatiTwist =>
+      '世界組織に一度も加盟を認められなかったキリバスが、環礁のアマチュアで構成されたチームでオセアニアに加盟、25サイクル';
+
+  @override
+  String get campaignKiribatiIntro =>
+      '赤道に沿って連なる33の環礁、陸地はわずか800平方キロメートル、周りは一面の大洋。キリバスは何十年もサッカーをしてきたが、出られたのは太平洋の島々の大会だけ。世界組織は一度も加盟を認めなかった。今、オセアニアがその扉を開く。選手は漁師、教師、休暇で帰郷した船乗りたち。ホームゲームはラグーンのすぐそば、バイリキで行われる。25サイクルで公式戦初勝利を挙げ、オセアニアカップに出場し、いつかそこでグループリーグを突破しよう。';
+
+  @override
+  String get campaignKiribatiGoal => 'キリバスに公式戦初勝利をもたらす';
+
+  @override
+  String get campaignStars1Kiribati => '公式戦で初勝利';
+
+  @override
+  String get campaignStars2Kiribati => 'オセアニアカップの出場権を獲得する';
+
+  @override
+  String get campaignStars3Kiribati => 'オセアニアカップでグループリーグを突破する';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'タラワからキリティマティまで、どの環礁でもラジオの音量が最大にされた。グンカンドリが飛び立った。';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      '海は広く、道のりは長かった。次の世代が、あなたの止まった場所から船出する。';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '試合前に$hours時間の空の旅';
   }
@@ -23380,5 +23418,60 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String newsRegionalWonTableBody(String cup, String opponent) {
     return '$cupで優勝した。決勝ラウンドで$opponentを上回り首位。';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'プレーイン';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup リーグ$letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => '準々決勝へ直行';
+
+  @override
+  String get tourNaSwissNote =>
+      '6チームのグループ：各チームが4試合、ホーム2試合とアウェー2試合を戦う。上位2チームが準々決勝へ進み、5位と6位は降格。';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'リーグ$letterファイナルズ';
+  }
+
+  @override
+  String get tourNaRankingTab => 'ランキング';
+
+  @override
+  String get tourNaRankingTitle => '北米ランキング';
+
+  @override
+  String get tourNaRankingNote =>
+      '準会員を含む全加盟国を対象とした地域独自のランキング。4年間の結果を、試合の重要度と新しさで重み付けする。ネーションズカップのリーグ、ポット、リーグAの第1シード4チーム、選手権の予備予選を決める。';
+
+  @override
+  String get tourNaAssociate => '準会員';
+
+  @override
+  String get tourNaPlayInNote =>
+      'リーグAの5位と6位が、リーグCの各組1位と最も成績の良い2位と対戦。勝者は選手権の予備予選へ。';
+
+  @override
+  String get tourNaRankingLine => 'ポットとシードは北米ランキングに基づく。';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return '11月に$opponentとのホーム・アンド・アウェー。勝者は3月のファイナル4と$finalsへ直行し、敗者はその予備予選へ回る。';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup プレーイン：$opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return '11月に$opponentとのホーム・アンド・アウェー。勝者は$finalsの予備予選へ進み、敗者の道はここで終わる。';
   }
 }

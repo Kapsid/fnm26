@@ -1491,6 +1491,18 @@ const List<_League> _moreLeagues = [
     'Barnaul Steppe',
     'Tyumen Riverside',
   ]),
+  // Kiribati (dormant): the island councils' sides of South Tarawa and
+  // the outer atolls, as the national games have them.
+  _League('kir', 5, destination: false, [
+    'Betio Town',
+    'Bairiki Lagoon',
+    'Bikenibeu Rovers',
+    'Teaoraereke United',
+    'Bonriki Airport',
+    'Abaiang Atoll',
+    'Butaritari Islanders',
+    'Kiritimati Frigatebirds',
+  ]),
   // Tonga
   _League('tga', 5, destination: false, [
     "Nuku'alofa Foxes",

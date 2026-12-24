@@ -11722,6 +11722,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get campaignVerdictContinue => 'Continue';
 
   @override
+  String get campaignVerdictKeepPlaying => 'Keep playing';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'The run moves to your saves and carries on as a normal career. The campaign goals no longer count.';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'Qualifying: $position';
   }
@@ -24002,6 +24009,37 @@ class AppLocalizationsEn extends AppLocalizations {
       'The distances won this time. The road is still there for whoever comes next.';
 
   @override
+  String get campaignKiribatiTitle => 'The Frigatebirds';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, never admitted by the world body, joins Oceania with a squad of atoll amateurs, for twenty-five cycles';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Thirty-three atolls strung across the equator, barely 800 square kilometres of land and a whole ocean around it. Kiribati has played football for decades, but only at the Pacific\'s own island games: the world body has never let it in. Now Oceania opens the door. The squad is fishermen, teachers and seafarers home on leave, and home games are played at Bairiki, a stone\'s throw from the lagoon. Twenty-five cycles to win a first official match, reach the Oceania Cup and, one day, get out of the group there.';
+
+  @override
+  String get campaignKiribatiGoal => 'Win Kiribati its first official match';
+
+  @override
+  String get campaignStars1Kiribati => 'Win a first competitive match';
+
+  @override
+  String get campaignStars2Kiribati => 'Qualify for an Oceania Cup';
+
+  @override
+  String get campaignStars3Kiribati => 'Get out of the group at an Oceania Cup';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'On every atoll from Tarawa to Kiritimati, the radios were turned up loud. The Frigatebirds have flown.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'The ocean is wide and the road was long. The next generation will set sail from where you left off.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours hours in the air before the match';
   }
@@ -24254,5 +24292,61 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'You won the $cup, finishing top of the final round ahead of $opponent.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'Play-In';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, League $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Straight into the quarter-finals';
+
+  @override
+  String get tourNaSwissNote =>
+      'Groups of six: each side plays four matches, two at home and two away. The top two reach the quarter-finals; fifth and sixth go down.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'League $letter Finals';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Ranking';
+
+  @override
+  String get tourNaRankingTitle => 'North America ranking';
+
+  @override
+  String get tourNaRankingNote =>
+      'The region\'s own ranking of all its members, associates included: four years of results, weighted by what was at stake and how recent. It sets the Nations Cup\'s leagues, pots and League A\'s four seeds, and the championship\'s preliminary round.';
+
+  @override
+  String get tourNaAssociate => 'Associate';
+
+  @override
+  String get tourNaPlayInNote =>
+      'League A\'s fifth and sixth against League C\'s winners and best runner-up. The winners go to the championship\'s preliminary round.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Pots and seeds follow the North America ranking.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Two legs against $opponent in November. The winner reaches the Finals Four in March and goes straight into the $finals; the loser goes to its preliminary round.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup Play-In: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Two legs against $opponent in November. The winner goes to the $finals preliminary round; the loser\'s road to it ends here.';
   }
 }

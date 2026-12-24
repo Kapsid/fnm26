@@ -92,10 +92,11 @@ class ShoreLook {
     'CPV', 'STP',
     // The Pacific.
     'FIJ', 'SAM', 'TGA', 'VAN', 'SOL', 'PNG', 'TAH', 'NCL', 'ASA', 'COK',
+    'KIR',
     // The Caribbean and its Atlantic edge.
     'JAM', 'TRI', 'BRB', 'BAH', 'CUB', 'DOM', 'HAI', 'PUR', 'ATG', 'LCA',
     'GRN', 'VIN', 'SKN', 'DMA', 'ARU', 'CUW', 'CAY', 'BER', 'VGB', 'VIR',
-    'TCA', 'MSR', 'AIA',
+    'TCA', 'MSR', 'AIA', 'GLP', 'MTQ', 'GUF', 'SMN', 'SXM', 'BOE',
   };
 
   /// Where the boats on the water are dhows: the Swahili coast and the

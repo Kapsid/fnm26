@@ -11615,6 +11615,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get campaignVerdictContinue => 'आगे बढ़ें';
 
   @override
+  String get campaignVerdictKeepPlaying => 'खेलते रहें';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'अभियान आपके सेव में चला जाता है और सामान्य करियर की तरह जारी रहता है। अभियान के लक्ष्य अब नहीं गिने जाते।';
+
+  @override
   String campaignProgressQualifying(String position) {
     return 'क्वालिफ़ाइंग: $position';
   }
@@ -23856,6 +23863,39 @@ class AppLocalizationsHi extends AppLocalizations {
       'इस बार दूरियाँ जीत गईं। रास्ता उनके लिए बाक़ी है जो तुम्हारे बाद आएँगे।';
 
   @override
+  String get campaignKiribatiTitle => 'फ्रिगेटबर्ड';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'किरिबाती, जिसे विश्व संस्था ने कभी सदस्य नहीं बनाया, एटॉल के शौकिया खिलाड़ियों की टीम के साथ ओशिनिया में शामिल होता है, पच्चीस चक्रों के लिए';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'भूमध्य रेखा के साथ बिखरे तैंतीस एटॉल, मुश्किल से 800 वर्ग किलोमीटर ज़मीन और चारों ओर पूरा महासागर। किरिबाती दशकों से फ़ुटबॉल खेलता आया है, पर सिर्फ़ प्रशांत द्वीपों के अपने खेलों में: विश्व संस्था ने उसे कभी सदस्य नहीं बनाया। अब ओशिनिया ने दरवाज़ा खोल दिया है। टीम में मछुआरे, शिक्षक और छुट्टी पर घर आए नाविक हैं, और घरेलू मैच लैगून से कुछ ही कदम दूर बैरिकी में खेले जाते हैं। पच्चीस चक्र, पहला आधिकारिक मैच जीतने, ओशिनिया कप तक पहुँचने और एक दिन वहाँ ग्रुप से आगे निकलने के लिए।';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'किरिबाती को उसकी पहली आधिकारिक जीत दिलाएँ';
+
+  @override
+  String get campaignStars1Kiribati => 'पहला प्रतिस्पर्धी मैच जीतें';
+
+  @override
+  String get campaignStars2Kiribati => 'किसी ओशिनिया कप के लिए क्वालिफ़ाई करें';
+
+  @override
+  String get campaignStars3Kiribati =>
+      'किसी ओशिनिया कप में ग्रुप से आगे निकलें';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'तरावा से किरीटीमाटी तक हर एटॉल पर रेडियो की आवाज़ पूरी तेज़ कर दी गई। फ्रिगेटबर्ड उड़ चले हैं।';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'महासागर विशाल है और रास्ता लंबा था। अगली पीढ़ी वहीं से पाल खोलेगी जहाँ आप रुके।';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return 'मैच से पहले $hours घंटे हवा में';
   }
@@ -24108,5 +24148,60 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String newsRegionalWonTableBody(String cup, String opponent) {
     return 'आपने $cup जीत लिया, अंतिम दौर में $opponent से आगे रहकर शीर्ष पर।';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'प्ले-इन';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, लीग $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'सीधे क्वार्टर फ़ाइनल में';
+
+  @override
+  String get tourNaSwissNote =>
+      'छह-छह के समूह: हर टीम चार मैच खेलती है, दो घर पर और दो बाहर। शीर्ष दो क्वार्टर फ़ाइनल में जाते हैं, पाँचवीं और छठी टीम नीचे जाती है।';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'लीग $letter फ़ाइनल्स';
+  }
+
+  @override
+  String get tourNaRankingTab => 'रैंकिंग';
+
+  @override
+  String get tourNaRankingTitle => 'उत्तर अमेरिका रैंकिंग';
+
+  @override
+  String get tourNaRankingNote =>
+      'क्षेत्र की अपनी रैंकिंग, सभी सदस्यों की, सहयोगी सदस्य भी: चार साल के नतीजे, दांव और ताज़गी के हिसाब से भारित। यही नेशंस कप की लीग, पॉट और लीग A के चार सीडेड तय करती है, और चैंपियनशिप का प्रारंभिक दौर भी।';
+
+  @override
+  String get tourNaAssociate => 'सहयोगी';
+
+  @override
+  String get tourNaPlayInNote =>
+      'लीग A की पाँचवीं और छठी टीम बनाम लीग C के विजेता और सबसे अच्छी दूसरी टीम। विजेता चैंपियनशिप के प्रारंभिक दौर में जाते हैं।';
+
+  @override
+  String get tourNaRankingLine => 'पॉट और सीडिंग उत्तर अमेरिका रैंकिंग से।';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'नवंबर में $opponent के ख़िलाफ़ दो मैच। विजेता मार्च के फ़ाइनल फ़ोर में और सीधे $finals में जाएगा; हारने वाला उसके प्रारंभिक दौर में।';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup प्ले-इन: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'नवंबर में $opponent के ख़िलाफ़ दो मैच। विजेता $finals के प्रारंभिक दौर में जाएगा; हारने वाले का रास्ता यहीं ख़त्म।';
   }
 }

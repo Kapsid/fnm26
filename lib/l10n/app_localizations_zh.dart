@@ -11332,6 +11332,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get campaignVerdictContinue => '继续';
 
   @override
+  String get campaignVerdictKeepPlaying => '继续游戏';
+
+  @override
+  String get campaignVerdictKeepPlayingNote => '此战役将移入存档，并作为普通生涯继续。战役目标不再计入。';
+
+  @override
   String campaignProgressQualifying(String position) {
     return '预选赛：$position';
   }
@@ -23118,6 +23124,35 @@ class AppLocalizationsZh extends AppLocalizations {
   String get campaignVerdictSiberiaLost => '这一次，距离赢了。这条路仍在，留给后来的人。';
 
   @override
+  String get campaignKiribatiTitle => '军舰鸟';
+
+  @override
+  String get campaignKiribatiTwist =>
+      '从未被世界组织接纳的基里巴斯，以环礁业余球员组成的阵容加入大洋洲，为期二十五个周期';
+
+  @override
+  String get campaignKiribatiIntro =>
+      '三十三座环礁沿赤道散布，陆地仅800平方公里，四周是整片大洋。基里巴斯踢球已有几十年，却只能参加太平洋岛屿自己的运动会：世界组织从未接纳它。如今大洋洲为它打开了大门。球员是渔民、教师和休假回家的海员，主场比赛在紧邻潟湖的拜里基进行。二十五个周期，赢下第一场正式比赛，打进大洋洲杯，并终有一天在那里小组出线。';
+
+  @override
+  String get campaignKiribatiGoal => '为基里巴斯赢得第一场正式胜利';
+
+  @override
+  String get campaignStars1Kiribati => '赢得第一场正式比赛';
+
+  @override
+  String get campaignStars2Kiribati => '获得大洋洲杯参赛资格';
+
+  @override
+  String get campaignStars3Kiribati => '在大洋洲杯小组出线';
+
+  @override
+  String get campaignVerdictKiribatiWon => '从塔拉瓦到圣诞岛，每座环礁上的收音机都开到了最大。军舰鸟起飞了。';
+
+  @override
+  String get campaignVerdictKiribatiLost => '大洋辽阔，路途漫长。下一代人会从你停下的地方扬帆再出发。';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '赛前在空中飞行$hours小时';
   }
@@ -23365,5 +23400,58 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String newsRegionalWonTableBody(String cup, String opponent) {
     return '你赢得了$cup，在决赛阶段排名第一，力压$opponent。';
+  }
+
+  @override
+  String get resultsStagePlayIn => '附加赛';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup $letter级联赛';
+  }
+
+  @override
+  String get tourNaSeedsTitle => '直接晋级四分之一决赛';
+
+  @override
+  String get tourNaSwissNote => '六队一组：每队踢四场，两个主场、两个客场。前两名晋级四分之一决赛，第五、第六名降级。';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return '$letter级联赛总决赛';
+  }
+
+  @override
+  String get tourNaRankingTab => '排名';
+
+  @override
+  String get tourNaRankingTitle => '北美排名';
+
+  @override
+  String get tourNaRankingNote =>
+      '本地区为全体成员（包括准会员）编制的排名：四年的战绩，按比赛的分量和时间远近加权。它决定国家杯的级别、档位和A级联赛的四个种子队，以及锦标赛的预选赛。';
+
+  @override
+  String get tourNaAssociate => '准会员';
+
+  @override
+  String get tourNaPlayInNote => 'A级联赛第五、第六名对阵C级联赛各组头名和成绩最好的小组第二。胜者进入锦标赛预选赛。';
+
+  @override
+  String get tourNaRankingLine => '分档和种子依据北美排名。';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return '十一月与$opponent进行两回合较量。胜者晋级三月的四强总决赛并直接进入$finals，负者进入其预选赛。';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup附加赛：$opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return '十一月与$opponent进行两回合较量。胜者进入$finals预选赛，负者的晋级之路到此为止。';
   }
 }
