@@ -2424,6 +2424,15 @@ class _Builder {
         if (a.present) _endWalk(a);
         continue;
       }
+      // Taken off at an interval this picture resumes on (its whistle, the
+      // old picture a hair short of the kick-off): he is gone by the
+      // restart, whatever the state still shows. Put back, he kept his
+      // slot, his substitute never found room to step on at the kick-off,
+      // and a moment of the substitute's was staged with nobody there: the
+      // moment shown plainly, a goal of his scored with no ball going in
+      // (1.2.3, a Classic Cup at 5x: "my opponent randomly scored a goal
+      // and there was no animation"; the AI's extra-time change at 91').
+      if (a.gone) continue;
       a
         ..present = true
         ..appeared = true
@@ -2452,9 +2461,17 @@ class _Builder {
         _aimOff(a);
         departures[a.id] ??= t0;
       } else if (a.walkStart != null) {
-        a
-          ..walkStart = null
-          ..walkTarget = null;
+        // Due off before the resume point by this picture's pacing (a
+        // change of speed, or a change of the manager's the old picture
+        // did not have yet), still on in the old one: he sets off now,
+        // from where the state has him. Called back instead, his departure
+        // was spent, he stayed on for good, his substitute never found
+        // room to step on, and a moment of the substitute's was staged
+        // with nobody there (shown plainly: a goal of his with no ball
+        // going in).
+        a.walkStart = t0;
+        _aimOff(a);
+        departures[a.id] = t0;
       }
     }
     // A substitute the old picture already had on (his man still walking
