@@ -262,6 +262,7 @@ extension SeasonCycle on SeasonService {
       await _drawWorldCupQualifyingIfDue(careerId);
     }
     await _revealQualifyingToHost(careerId);
+    await _revealNationsCupToUndrawn(careerId);
     await _progressWorldCup(careerId);
     await _progressBiennialQualifying(careerId);
     await _adoptNaCupQualifying(careerId);
@@ -897,6 +898,39 @@ extension SeasonCycle on SeasonService {
         ).contains(career.nationId)) {
       await _comp.markDrawWatched(careerId, cycle, continentalQualDrawKind);
     }
+  }
+
+  /// Opens the manager's Nations Cup when his nation is in none of its groups.
+  ///
+  /// The hub offers the Nations Cup ceremony before the manager's first group
+  /// game, so a side that plays none is never offered it: North America's
+  /// League A seeds (USA, Mexico, Panama, Canada on the 2026-27 shape) go
+  /// straight to the quarter-finals. The draw stayed unwatched, and the
+  /// cup's tables, the hub's objectives and every other read of the ceremony
+  /// sat behind "to be drawn" all season. As a qualifying host's campaign
+  /// does (see [_revealQualifyingToHost]), it opens the moment it is drawn:
+  /// there is nothing of his in it to reveal. Checked on every step, so a save
+  /// already stuck opens up on its next step.
+  Future<void> _revealNationsCupToUndrawn(int careerId) async {
+    final career = await _careers.byId(careerId);
+    if (career == null) return;
+    final cycle = career.cyclePointer;
+    if (await _comp.hasWatchedDraw(careerId, cycle, nationsCupDrawKind)) {
+      return;
+    }
+    final conf = NationsCups.ofManager(await _managerConfederation(careerId));
+    if (conf == null) return;
+    final tables = await _comp.tournamentGroupTables(
+      careerId,
+      CompetitionKind.nationsLeague,
+      confederation: conf,
+    );
+    if (tables.isEmpty) return;
+    final drawn = tables.any(
+      (t) => t.standings.any((s) => s.nationId == career.nationId),
+    );
+    if (drawn) return;
+    await _comp.markDrawWatched(careerId, cycle, nationsCupDrawKind);
   }
 
   /// Progresses EVERY confederation's Nations Cup, the manager's first (as
