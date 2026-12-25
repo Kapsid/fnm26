@@ -24275,6 +24275,11 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String st2NetToFederation(String amount) {
+    return 'महासंघ को $amount';
+  }
+
+  @override
   String campusFadingShort(int level, String amount) {
     return 'स्तर $level से फिसल रहा है: इसे बनाए रखने के लिए इस चक्र में विभाग के बजट में $amount कम है';
   }

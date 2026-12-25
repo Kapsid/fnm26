@@ -6164,6 +6164,7 @@
   "hubStadiumUpkeep": "Întreținerea stadioanelor",
   "hubStadiumCapped": "Limitat la {cap}, o cincime din finanțarea centrală",
   "st2GateNetNote": "Aproximativ {amount} pe meci ajung la federație; restul încasărilor plătește organizarea. Întreținerea stadioanelor se scade la finalul ciclului.",
+  "st2NetToFederation": "{amount} pentru federație",
   "campusFadingShort": "Coboară de la nivelul {level}: bugetului departamentului îi lipsesc {amount} în acest ciclu pentru a-l păstra",
   "hostBidAloneNeeds": "Pentru o candidatură individuală:"
 }

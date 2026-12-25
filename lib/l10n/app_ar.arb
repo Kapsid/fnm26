@@ -6164,6 +6164,7 @@
   "hubStadiumUpkeep": "صيانة الملاعب",
   "hubStadiumCapped": "بحد أقصى {cap}، أي خُمس التمويل المركزي",
   "st2GateNetNote": "يصل إلى الاتحاد نحو {amount} عن كل مباراة؛ ويغطي باقي إيرادات التذاكر تكاليف تنظيمها. وتُخصم صيانة الملاعب في نهاية الدورة.",
+  "st2NetToFederation": "{amount} للاتحاد",
   "campusFadingShort": "يتراجع من المستوى {level}: تنقص ميزانية القسم في هذه الدورة {amount} للحفاظ عليه",
   "hostBidAloneNeeds": "للترشح منفردًا:"
 }

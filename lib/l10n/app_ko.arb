@@ -6164,6 +6164,7 @@
   "hubStadiumUpkeep": "경기장 유지비",
   "hubStadiumCapped": "{cap}로 제한(중앙 지원금의 5분의 1)",
   "st2GateNetNote": "경기당 약 {amount}이(가) 협회에 들어옵니다. 나머지 입장 수입은 경기 운영에 쓰입니다. 경기장 유지비는 주기가 끝날 때 차감됩니다.",
+  "st2NetToFederation": "협회 몫 {amount}",
   "campusFadingShort": "레벨 {level}에서 하락 중: 유지하려면 이번 주기 부서 예산이 {amount} 부족합니다",
   "hostBidAloneNeeds": "단독 유치를 하려면:"
 }

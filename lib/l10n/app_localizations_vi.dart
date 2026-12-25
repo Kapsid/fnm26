@@ -24219,6 +24219,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String st2NetToFederation(String amount) {
+    return '$amount cho liên đoàn';
+  }
+
+  @override
   String campusFadingShort(int level, String amount) {
     return 'Đang tụt khỏi cấp $level: ngân sách bộ phận chu kỳ này còn thiếu $amount để giữ cấp';
   }

@@ -6164,6 +6164,7 @@
   "hubStadiumUpkeep": "Manutenzione degli stadi",
   "hubStadiumCapped": "Limitato a {cap}, un quinto dei fondi centrali",
   "st2GateNetNote": "Circa {amount} a partita arrivano alla federazione; il resto dell'incasso paga l'organizzazione. La manutenzione degli stadi si sottrae a fine ciclo.",
+  "st2NetToFederation": "{amount} alla federazione",
   "campusFadingShort": "Scende dal livello {level}: al budget del reparto mancano {amount} in questo ciclo per mantenerlo",
   "hostBidAloneNeeds": "Per candidarsi da soli:"
 }

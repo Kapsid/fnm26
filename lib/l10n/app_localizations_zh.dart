@@ -23524,6 +23524,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String st2NetToFederation(String amount) {
+    return '协会所得$amount';
+  }
+
+  @override
   String campusFadingShort(int level, String amount) {
     return '正从$level级下滑：本周期该部门预算还差$amount才能保住';
   }

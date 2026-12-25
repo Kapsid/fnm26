@@ -23994,6 +23994,11 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String st2NetToFederation(String amount) {
+    return '$amount เข้าสหพันธ์';
+  }
+
+  @override
   String campusFadingShort(int level, String amount) {
     return 'กำลังลดจากระดับ $level: งบของฝ่ายในรอบนี้ยังขาด $amount จึงจะรักษาระดับไว้ได้';
   }

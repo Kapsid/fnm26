@@ -24369,6 +24369,11 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String st2NetToFederation(String amount) {
+    return '$amount till förbundet';
+  }
+
+  @override
   String campusFadingShort(int level, String amount) {
     return 'Sjunker från nivå $level: avdelningens budget saknar $amount den här cykeln för att hålla den';
   }

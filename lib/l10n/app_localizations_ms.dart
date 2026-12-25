@@ -24353,6 +24353,11 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String st2NetToFederation(String amount) {
+    return '$amount untuk persekutuan';
+  }
+
+  @override
   String campusFadingShort(int level, String amount) {
     return 'Merosot dari tahap $level: bajet jabatan kurang $amount kitaran ini untuk mengekalkannya';
   }

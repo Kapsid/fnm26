@@ -6164,6 +6164,7 @@
   "hubStadiumUpkeep": "Údržba štadiónov",
   "hubStadiumCapped": "Obmedzené na {cap}, pätinu centrálnych dotácií",
   "st2GateNetNote": "Zväzu zostane zhruba {amount} na zápas; zvyšok vstupného pokryje náklady na jeho usporiadanie. Údržba štadiónov sa odpočíta na konci cyklu.",
+  "st2NetToFederation": "{amount} pre zväz",
   "campusFadingShort": "Klesá z úrovne {level}: na jej udržanie chýba rozpočtu oddelenia v tomto cykle {amount}",
   "hostBidAloneNeeds": "Na samostatnú kandidatúru:"
 }

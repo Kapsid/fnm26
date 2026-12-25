@@ -6164,6 +6164,7 @@
   "hubStadiumUpkeep": "Onderhoud van de stadions",
   "hubStadiumCapped": "Begrensd tot {cap}, een vijfde van de centrale financiering",
   "st2GateNetNote": "Ongeveer {amount} per wedstrijd gaat naar de bond; de rest van de recette betaalt de organisatie. Het onderhoud van de stadions gaat er aan het eind van de cyclus af.",
+  "st2NetToFederation": "{amount} voor de bond",
   "campusFadingShort": "Zakt van niveau {level}: het budget van de afdeling komt deze cyclus {amount} tekort om het te houden",
   "hostBidAloneNeeds": "Om alleen te bieden:"
 }

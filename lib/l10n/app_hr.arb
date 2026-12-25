@@ -6164,6 +6164,7 @@
   "hubStadiumUpkeep": "Održavanje stadiona",
   "hubStadiumCapped": "Ograničeno na {cap}, petinu središnjeg financiranja",
   "st2GateNetNote": "Savezu ostaje oko {amount} po utakmici; ostatak prihoda od ulaznica pokriva njezinu organizaciju. Održavanje stadiona odbija se na kraju ciklusa.",
+  "st2NetToFederation": "{amount} za savez",
   "campusFadingShort": "Pada s razine {level}: proračunu odjela ovog ciklusa nedostaje {amount} da je zadrži",
   "hostBidAloneNeeds": "Za samostalnu kandidaturu:"
 }

@@ -6164,6 +6164,7 @@
   "hubStadiumUpkeep": "Bảo trì các sân",
   "hubStadiumCapped": "Giới hạn ở {cap}, một phần năm tài trợ trung ương",
   "st2GateNetNote": "Khoảng {amount} mỗi trận về tới liên đoàn; phần còn lại của tiền vé chi cho việc tổ chức trận. Chi phí bảo trì sân bị trừ vào cuối chu kỳ.",
+  "st2NetToFederation": "{amount} cho liên đoàn",
   "campusFadingShort": "Đang tụt khỏi cấp {level}: ngân sách bộ phận chu kỳ này còn thiếu {amount} để giữ cấp",
   "hostBidAloneNeeds": "Để đăng cai một mình:"
 }

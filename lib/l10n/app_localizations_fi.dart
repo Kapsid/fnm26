@@ -24457,6 +24457,11 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String st2NetToFederation(String amount) {
+    return '$amount liitolle';
+  }
+
+  @override
   String campusFadingShort(int level, String amount) {
     return 'Putoaa tasolta $level: osaston budjetista puuttuu tällä kaudella $amount tason säilyttämiseen';
   }

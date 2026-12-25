@@ -23543,6 +23543,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String st2NetToFederation(String amount) {
+    return '連盟に$amount';
+  }
+
+  @override
   String campusFadingShort(int level, String amount) {
     return 'レベル$levelから低下中:維持するには今サイクルの部門予算が$amount不足しています';
   }

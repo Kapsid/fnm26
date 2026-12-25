@@ -189,7 +189,11 @@ class _Preview extends ConsumerWidget {
                     child: StadiumTile(
                       label: l.st2Gate,
                       value: formatEuros(next.gate),
-                      note: priceLabel(l, next.price),
+                      // What of it the federation keeps, marked (1.2.3).
+                      note: l.st2NetToFederation(
+                        formatEuros(StadiumEconomy.netOfGate(next.gate)),
+                      ),
+                      noteColor: StadiumColors.positive,
                     ),
                   ),
                 ],

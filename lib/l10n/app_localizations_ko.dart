@@ -23610,6 +23610,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String st2NetToFederation(String amount) {
+    return '협회 몫 $amount';
+  }
+
+  @override
   String campusFadingShort(int level, String amount) {
     return '레벨 $level에서 하락 중: 유지하려면 이번 주기 부서 예산이 $amount 부족합니다';
   }

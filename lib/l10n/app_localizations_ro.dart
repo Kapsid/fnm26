@@ -24824,6 +24824,11 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String st2NetToFederation(String amount) {
+    return '$amount pentru federație';
+  }
+
+  @override
   String campusFadingShort(int level, String amount) {
     return 'Coboară de la nivelul $level: bugetului departamentului îi lipsesc $amount în acest ciclu pentru a-l păstra';
   }

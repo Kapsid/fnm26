@@ -24502,6 +24502,11 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String st2NetToFederation(String amount) {
+    return '$amount para a federação';
+  }
+
+  @override
   String campusFadingShort(int level, String amount) {
     return 'Descendo do nível $level: faltam $amount ao orçamento do departamento neste ciclo para mantê-lo';
   }

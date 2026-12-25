@@ -24363,6 +24363,11 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String st2NetToFederation(String amount) {
+    return '$amount til forbundet';
+  }
+
+  @override
   String campusFadingShort(int level, String amount) {
     return 'Faller fra nivå $level: avdelingens budsjett mangler $amount denne syklusen for å holde det';
   }

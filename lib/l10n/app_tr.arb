@@ -6164,6 +6164,7 @@
   "hubStadiumUpkeep": "Stadyumların bakımı",
   "hubStadiumCapped": "Merkezi fonun beşte biri olan {cap} ile sınırlı",
   "st2GateNetNote": "Maç başına yaklaşık {amount} federasyona kalır; hasılatın geri kalanı maçın düzenlenmesine gider. Stadyumların bakımı dönem sonunda düşülür.",
+  "st2NetToFederation": "Federasyona {amount}",
   "campusFadingShort": "Seviye {level} düzeyinden düşüyor: korumak için departman bütçesine bu dönem {amount} eksik",
   "hostBidAloneNeeds": "Tek başına aday olmak için:"
 }

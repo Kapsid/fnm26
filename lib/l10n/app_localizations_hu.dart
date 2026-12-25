@@ -24315,6 +24315,11 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String st2NetToFederation(String amount) {
+    return '$amount a szövetségnek';
+  }
+
+  @override
   String campusFadingShort(int level, String amount) {
     return 'Visszaesik a(z) $level. szintről: a megtartásához ebben a ciklusban $amount hiányzik a részleg költségvetéséből';
   }

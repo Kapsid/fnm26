@@ -37293,6 +37293,12 @@ abstract class AppLocalizations {
   /// **'About {amount} a match reaches the federation; the rest of the gate pays for staging it. The grounds\' upkeep comes off at the end of the cycle.'**
   String st2GateNetNote(String amount);
 
+  /// Stadium tile note under the gate per match: what of it reaches the federation after match-day costs. {amount} is money like €175K.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to the federation'**
+  String st2NetToFederation(String amount);
+
   /// Campus building sheet, in amber under the level: the building drops a level although its department has money this cycle, because the money is less than the building loses. {level} is the level it is dropping from, {amount} a money amount like €0.5M.
   ///
   /// In en, this message translates to:

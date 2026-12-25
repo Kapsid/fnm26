@@ -6164,6 +6164,7 @@
   "hubStadiumUpkeep": "Vedligehold af stadionerne",
   "hubStadiumCapped": "Loftet ved {cap}, en femtedel af den centrale støtte",
   "st2GateNetNote": "Omkring {amount} pr. kamp går til forbundet; resten af billetindtægten betaler afviklingen. Vedligeholdet af stadionerne trækkes fra ved cyklussens slutning.",
+  "st2NetToFederation": "{amount} til forbundet",
   "campusFadingShort": "Falder fra niveau {level}: afdelingens budget mangler {amount} denne cyklus for at holde det",
   "hostBidAloneNeeds": "For at byde alene:"
 }

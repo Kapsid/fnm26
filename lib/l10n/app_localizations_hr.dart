@@ -24722,6 +24722,11 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
+  String st2NetToFederation(String amount) {
+    return '$amount za savez';
+  }
+
+  @override
   String campusFadingShort(int level, String amount) {
     return 'Pada s razine $level: proračunu odjela ovog ciklusa nedostaje $amount da je zadrži';
   }

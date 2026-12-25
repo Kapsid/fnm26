@@ -6164,6 +6164,7 @@
   "hubStadiumUpkeep": "Entretien des stades",
   "hubStadiumCapped": "Plafonné à {cap}, un cinquième de la dotation centrale",
   "st2GateNetNote": "Environ {amount} par match revient à la fédération ; le reste de la recette paie l’organisation du match. L’entretien des stades est déduit en fin de cycle.",
+  "st2NetToFederation": "{amount} pour la fédération",
   "campusFadingShort": "Recule du niveau {level} : il manque {amount} au budget du département ce cycle pour le conserver",
   "hostBidAloneNeeds": "Pour une candidature seule :"
 }

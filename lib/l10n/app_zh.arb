@@ -6164,6 +6164,7 @@
   "hubStadiumUpkeep": "球场维护费",
   "hubStadiumCapped": "上限为{cap}，即中央拨款的五分之一",
   "st2GateNetNote": "每场约有{amount}进入足协；其余门票收入用于承办比赛。球场维护费在周期结束时扣除。",
+  "st2NetToFederation": "协会所得{amount}",
   "campusFadingShort": "正从{level}级下滑：本周期该部门预算还差{amount}才能保住",
   "hostBidAloneNeeds": "若要单独申办："
 }

@@ -187,7 +187,18 @@ class StadiumsOverviewScreen extends ConsumerWidget {
                   value: v.gatePerMatch == null
                       ? '–'
                       : formatEuros(v.gatePerMatch!),
-                  note: priceLabel(l, v.price),
+                  // What of it the federation keeps, marked (1.2.3): the
+                  // gate alone read as the federation's income.
+                  note: v.gatePerMatch == null
+                      ? priceLabel(l, v.price)
+                      : l.st2NetToFederation(
+                          formatEuros(
+                            StadiumEconomy.netOfGate(v.gatePerMatch!),
+                          ),
+                        ),
+                  noteColor: v.gatePerMatch == null
+                      ? null
+                      : StadiumColors.positive,
                 ),
               ),
               const SizedBox(width: 8),

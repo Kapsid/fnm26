@@ -6164,6 +6164,7 @@
   "hubStadiumUpkeep": "Perawatan stadion",
   "hubStadiumCapped": "Dibatasi {cap}, seperlima dana pusat",
   "st2GateNetNote": "Sekitar {amount} per laga sampai ke federasi; sisa pendapatan tiket membiayai penyelenggaraannya. Perawatan stadion dipotong di akhir siklus.",
+  "st2NetToFederation": "{amount} untuk federasi",
   "campusFadingShort": "Turun dari tingkat {level}: anggaran departemen kurang {amount} siklus ini untuk mempertahankannya",
   "hostBidAloneNeeds": "Untuk mencalonkan diri sendiri:"
 }

@@ -6164,6 +6164,7 @@
   "hubStadiumUpkeep": "Unterhalt der Stadien",
   "hubStadiumCapped": "Begrenzt auf {cap}, ein Fünftel der zentralen Förderung",
   "st2GateNetNote": "Etwa {amount} pro Spiel bleiben dem Verband; der Rest der Einnahme deckt die Kosten des Spieltags. Der Unterhalt der Stadien wird am Ende des Zyklus abgezogen.",
+  "st2NetToFederation": "{amount} für den Verband",
   "campusFadingShort": "Fällt von Stufe {level}: Dem Budget der Abteilung fehlen in diesem Zyklus {amount}, um sie zu halten",
   "hostBidAloneNeeds": "Für eine Bewerbung allein:"
 }

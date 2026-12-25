@@ -24701,6 +24701,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String st2NetToFederation(String amount) {
+    return '$amount للاتحاد';
+  }
+
+  @override
   String campusFadingShort(int level, String amount) {
     return 'يتراجع من المستوى $level: تنقص ميزانية القسم في هذه الدورة $amount للحفاظ عليه';
   }

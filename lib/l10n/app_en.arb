@@ -37734,6 +37734,15 @@
       }
     }
   },
+  "st2NetToFederation": "{amount} to the federation",
+  "@st2NetToFederation": {
+    "description": "Stadium tile note under the gate per match: what of it reaches the federation after match-day costs. {amount} is money like €175K.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "campusFadingShort": "Slipping from level {level}: this cycle's money for the department is {amount} short of holding it",
   "@campusFadingShort": {
     "description": "Campus building sheet, in amber under the level: the building drops a level although its department has money this cycle, because the money is less than the building loses. {level} is the level it is dropping from, {amount} a money amount like €0.5M.",

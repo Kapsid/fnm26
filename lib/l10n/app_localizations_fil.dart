@@ -24420,6 +24420,11 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
+  String st2NetToFederation(String amount) {
+    return '$amount sa pederasyon';
+  }
+
+  @override
   String campusFadingShort(int level, String amount) {
     return 'Bumababa mula level $level: kulang ng $amount ang badyet ng departamento ngayong cycle para mapanatili ito';
   }

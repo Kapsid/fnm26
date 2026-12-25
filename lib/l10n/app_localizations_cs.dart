@@ -24760,6 +24760,11 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String st2NetToFederation(String amount) {
+    return '$amount pro svaz';
+  }
+
+  @override
   String campusFadingShort(int level, String amount) {
     return 'Klesá z úrovně $level: k jejímu udržení chybí rozpočtu oddělení v tomto cyklu $amount';
   }

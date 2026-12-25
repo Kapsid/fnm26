@@ -6164,6 +6164,7 @@
   "hubStadiumUpkeep": "Penyelenggaraan stadium",
   "hubStadiumCapped": "Dihadkan kepada {cap}, satu perlima dana pusat",
   "st2GateNetNote": "Kira-kira {amount} setiap perlawanan sampai kepada persekutuan; baki hasil tiket membiayai penganjurannya. Penyelenggaraan stadium ditolak pada akhir kitaran.",
+  "st2NetToFederation": "{amount} untuk persekutuan",
   "campusFadingShort": "Merosot dari tahap {level}: bajet jabatan kurang {amount} kitaran ini untuk mengekalkannya",
   "hostBidAloneNeeds": "Untuk membida sendirian:"
 }

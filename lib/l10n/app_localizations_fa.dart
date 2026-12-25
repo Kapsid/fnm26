@@ -24347,6 +24347,11 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String st2NetToFederation(String amount) {
+    return '$amount برای فدراسیون';
+  }
+
+  @override
   String campusFadingShort(int level, String amount) {
     return 'در حال افت از سطح $level: برای حفظ آن، بودجه این دپارتمان در این دوره $amount کم دارد';
   }
