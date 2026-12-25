@@ -18,6 +18,9 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/seed/seed_source.dart';
+import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/entities/player_role.dart';
+import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/features/awards/gala_screen.dart';
 import 'package:fnm/features/awards/manager_of_year_widgets.dart';
@@ -27,6 +30,7 @@ import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
 import 'package:fnm/features/studio/team_card_screen.dart';
 import 'package:fnm/features/tactics/player_slot_sheet.dart';
 import 'package:fnm/features/tactics/tactics_pitch.dart';
+import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -71,7 +75,7 @@ void main() {
         return first ? hits.first : hits.last;
       }
 
-      final tmp = Directory('$dir/tmp')..createSync(recursive: true);
+      final tmp = Directory('$dir/tmp_$pid')..createSync(recursive: true);
       AppDatabase? db;
       ProviderContainer? ui0;
       var tablet = false;
@@ -121,6 +125,10 @@ void main() {
             ),
           ],
         );
+        // PROMO_TACTIC=1: the manager's own tactic (roles, runs, a style).
+        if (Platform.environment['PROMO_TACTIC'] == '1') {
+          await tester.runAsync(() => dressTactics(ui0!, id));
+        }
       }
 
       Future<void> settleFor(int seconds) async {
@@ -231,6 +239,15 @@ void main() {
           () async {
             await open('${Routes.hub}?$q', seconds: 4);
             await shootAs('04_hub_big_match');
+          },
+        ),
+        (
+          '04b_hub_champions',
+          pick('_awards'),
+          () async {
+            // The hub as world champions (the gala's cycle).
+            await open('${Routes.hub}?$q', seconds: 4);
+            await shootAs('04b_hub_champions');
           },
         ),
         (
@@ -429,7 +446,9 @@ void main() {
           '25_continental_finals',
           pick(r'_end$'),
           () async {
-            await open('${Routes.continental}?$q&conf=northAmerica');
+            await open(
+              '${Routes.continental}?$q&conf=${Platform.environment['PROMO_CONF'] ?? 'northAmerica'}',
+            );
             await shootAs('25_continental_finals');
             for (final t in ['Bracket', 'Knockout', 'Knockouts']) {
               if (await tapText(t)) {
@@ -447,7 +466,9 @@ void main() {
             n,
             pick(pattern),
             () async {
-              await open('${Routes.nationsCup}?$q&conf=northAmerica');
+              await open(
+                '${Routes.nationsCup}?$q&conf=${Platform.environment['PROMO_CONF'] ?? 'northAmerica'}',
+              );
               await shootAs(n);
               if (await tapText('LEAGUES')) {
                 await settleFor(2);
@@ -461,7 +482,9 @@ void main() {
           '26_na_nations_cup',
           pick(r'_end$'),
           () async {
-            await open('${Routes.nationsCup}?$q&conf=northAmerica');
+            await open(
+              '${Routes.nationsCup}?$q&conf=${Platform.environment['PROMO_CONF'] ?? 'northAmerica'}',
+            );
             await shootAs('26_na_nations_cup');
             if (await tapText('LEAGUES')) {
               await settleFor(2);
@@ -682,6 +705,7 @@ void main() {
 
       final pad = <(String, Map<String, Object?>?, String)>[
         ('T1_tablet_hub', bigMatch, '${Routes.hub}?$q'),
+        ('T1b_tablet_hub_champions', pick('_awards'), '${Routes.hub}?$q'),
         ('T2_tablet_tactics', bigMatch, '${Routes.tactics}?$q'),
         ('T3_tablet_world_championship', pick(r'_end$'), '${Routes.cup}?$q'),
         ('T4_tablet_finances', bigMatch, '${Routes.finances}?$q'),
@@ -774,6 +798,52 @@ Future<void> dressSave(AppDatabase db) async {
   await db.customStatement(
     'INSERT OR IGNORE INTO draws_watched (career_id, cycle, kind) '
     "SELECT id, 0, 'youthSetupOffered' FROM careers",
+  );
+}
+
+/// Slots of [t]'s formation playing [pos], left to right as listed.
+List<int> slotsAt(Tactic t, PlayerPosition pos) => [
+  for (final (i, p) in t.switches.apply(t.formation).indexed)
+    if (p == pos) i,
+];
+
+/// A tactic a manager has clearly made his own: roles for the striker, a
+/// central midfielder and the right-back, the right-back overlapping, and
+/// (unless [partial], which leaves them for the capture to set on camera)
+/// the right winger cutting inside as an inverted winger. Gegenpress.
+Future<void> dressTactics(
+  ProviderContainer c,
+  int careerId, {
+  bool partial = false,
+}) async {
+  final t = await c.read(tacticsRepositoryProvider).tacticForCareer(careerId);
+  if (t == null) return;
+  final s = c.read(tacticServiceProvider);
+  int? first(List<PlayerPosition> ps) {
+    for (final p in ps) {
+      final at = slotsAt(t, p);
+      if (at.isNotEmpty) return at.first;
+    }
+    return null;
+  }
+
+  final st = first([PlayerPosition.st]);
+  final cm = first([PlayerPosition.cm, PlayerPosition.am]);
+  final rb = first([PlayerPosition.rb]);
+  final rw = first([PlayerPosition.rw, PlayerPosition.rm]);
+  if (st != null) await s.setSlotRole(careerId, st, PlayerRole.pressingForward);
+  if (cm != null) await s.setSlotRole(careerId, cm, PlayerRole.boxToBox);
+  if (rb != null) {
+    await s.setSlotRole(careerId, rb, PlayerRole.wingBack);
+    await s.setSlotArrow(careerId, rb, MoveArrow.forward);
+  }
+  if (!partial && rw != null) {
+    await s.setSlotRole(careerId, rw, PlayerRole.invertedWinger);
+    await s.setSlotArrow(careerId, rw, MoveArrow.inside);
+  }
+  await s.setPlaystyle(
+    careerId,
+    partial ? Playstyle.balanced : Playstyle.gegenpress,
   );
 }
 

@@ -318,6 +318,7 @@ class StoryDriver {
     ProviderContainer c,
     int seed, {
     int nationId = england,
+    String managerName = 'M. Urbanczyk',
     Map<int, int> startingRanks = const {},
     bool currentHostRules = true,
     bool? newCareerNations,
@@ -372,7 +373,7 @@ class StoryDriver {
                 .read(careerServiceProvider)
                 .create(
                   nationId: nationId,
-                  managerName: 'M. Urbanczyk',
+                  managerName: managerName,
                   rngSeed: seed,
                   startingRanks: startingRanks,
                   currentHostRules: currentHostRules,
