@@ -24,6 +24,7 @@ import 'package:fnm/features/tournaments/draw_theme.dart';
 import 'package:fnm/features/tournaments/finals_draw_ceremony.dart';
 import 'package:fnm/features/tournaments/summer_games_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:go_router/go_router.dart';
 
 /// The groups of a Summer Games edition as the draw ceremony shows them,
@@ -109,6 +110,38 @@ class _SummerGamesDrawScreenState extends ConsumerState<SummerGamesDrawScreen> {
         unawaited(_markWatched());
       });
     }
+    final title = l.hubEventSummerGamesDraw;
+    final content = async.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (e, _) =>
+          Center(child: Text(l.tourContCouldNotLoadDraw(e.toString()))),
+      data: (view) {
+        if (view == null || groups.isEmpty) {
+          return Center(child: Text(l.tourContDrawNotReady));
+        }
+        return FinalsDrawCeremony(
+          theme: DrawTheme.world(
+            title: '${l.compSummerGames} ${view.year}',
+            subtitle: l.tourContGroupDraw,
+          ),
+          groups: groups,
+          nations: view.nations,
+          highlightNationId: career?.nationId,
+          careerId: careerId,
+          onContinue: leave,
+          landscape: useTabletLayout(context, ref),
+        );
+      },
+    );
+    // A tablet carries the title and the way out in its own header.
+    if (useTabletLayout(context, ref)) {
+      return TabletPage(
+        scaffoldKey: const Key('summerGamesDraw.tabletLayout'),
+        title: title,
+        onBack: leave,
+        child: content,
+      );
+    }
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -116,33 +149,12 @@ class _SummerGamesDrawScreenState extends ConsumerState<SummerGamesDrawScreen> {
           onPressed: leave,
         ),
         title: Text(
-          l.hubEventSummerGamesDraw.capsIn(l.localeName),
+          title.capsIn(l.localeName),
           style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
         ),
         centerTitle: true,
       ),
-      body: async.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) =>
-            Center(child: Text(l.tourContCouldNotLoadDraw(e.toString()))),
-        data: (view) {
-          if (view == null || groups.isEmpty) {
-            return Center(child: Text(l.tourContDrawNotReady));
-          }
-          return FinalsDrawCeremony(
-            theme: DrawTheme.world(
-              title: '${l.compSummerGames} ${view.year}',
-              subtitle: l.tourContGroupDraw,
-            ),
-            groups: groups,
-            nations: view.nations,
-            highlightNationId: career?.nationId,
-            careerId: careerId,
-            onContinue: leave,
-            landscape: useTabletLayout(context, ref),
-          );
-        },
-      ),
+      body: content,
     );
   }
 }

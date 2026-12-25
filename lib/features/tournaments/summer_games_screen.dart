@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -20,6 +21,7 @@ import 'package:fnm/features/squad/youth_competition_cards.dart'
     show youthStageLabel;
 import 'package:fnm/features/tournaments/summer_games_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -36,6 +38,7 @@ class SummerGamesScreen extends ConsumerWidget {
   static const Key squadButtonKey = Key('summerGames.squad');
   static const Key honoursKey = Key('summerGames.honours');
   static const Key offNoteKey = Key('summerGames.offNote');
+  static const Key tabletLayoutKey = Key('summerGames.tabletLayout');
 
   /// A roll-of-honour row of [year].
   static Key honourRowKey(int year) => Key('summerGames.honour.$year');
@@ -43,13 +46,23 @@ class SummerGamesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    void back() => context.canPop()
+        ? context.pop()
+        : context.go('${Routes.tournaments}?careerId=$careerId');
+    // A tablet carries the title and back arrow in its own header.
+    if (useTabletLayout(context, ref)) {
+      return TabletPage(
+        scaffoldKey: tabletLayoutKey,
+        title: l.compSummerGames,
+        onBack: back,
+        child: SummerGamesBody(careerId: careerId),
+      );
+    }
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: AppColors.primary),
-          onPressed: () => context.canPop()
-              ? context.pop()
-              : context.go('${Routes.tournaments}?careerId=$careerId'),
+          onPressed: back,
         ),
         title: Text(
           l.compSummerGames.capsIn(l.localeName),
