@@ -24040,6 +24040,37 @@ class AppLocalizationsEn extends AppLocalizations {
       'The ocean is wide and the road was long. The next generation will set sail from where you left off.';
 
   @override
+  String get campaignBaliTitle => 'Island of the Gods';
+
+  @override
+  String get campaignBaliTwist =>
+      'Bali, an Indonesian province built up by foreign investors, joins Asia for ten cycles';
+
+  @override
+  String get campaignBaliIntro =>
+      'Temples, rice terraces and surf. Bali is Indonesia\'s best-known island, but it has never fielded a side of its own. Now it joins Asia beside Indonesia, a little weaker than the nation\'s selection, and foreign investors have poured money into its federation. The academy and the offices start at levels 3 and 4, where a side of its rank would start at 2. The gift is no endowment, though: a building left without funding fades like any other. Home games are played at Gianyar, under the volcanoes. Ten cycles to win the Southeast Asian Championship, reach a World Championship and win the Asian Championship.';
+
+  @override
+  String get campaignBaliGoal => 'Win Bali a Southeast Asian Championship';
+
+  @override
+  String get campaignStars1Bali => 'Win a Southeast Asian Championship';
+
+  @override
+  String get campaignStars2Bali => 'Reach a World Championship finals';
+
+  @override
+  String get campaignStars3Bali => 'Win an Asian Championship';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'From Denpasar to Singaraja the gamelan played into the night. The Island of the Gods has its heroes.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'The investors\' money is spent and the island\'s wait goes on. The next side will start from what you built.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours hours in the air before the match';
   }

@@ -265,5 +265,8 @@ abstract final class NationBackdrops {
     // Kiribati (dormant): a low atoll, the lagoon on one side and the
     // ocean on the other.
     'KIR': (_st, _sea),
+    // Bali (dormant): rice terraces and the volcanoes, Agung and Batur,
+    // over the island.
+    'BAL': (_gt, _volc),
   };
 }

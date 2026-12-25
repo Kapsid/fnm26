@@ -227,6 +227,7 @@ void main() {
       'SXM': 'caribbean',
       'BOE': 'caribbean',
       'KIR': 'micronesia',
+      'BAL': 'southeastAsia',
     };
     // Every one a minnow but Czechoslovakia, the 1976 European champions,
     // and Texas, a tier above.
@@ -238,6 +239,8 @@ void main() {
       'GLP': 4,
       'MTQ': 4,
       'GUF': 4,
+      // Bali, a little below Indonesia's 3.
+      'BAL': 4,
     };
     for (final n in DormantNations.all) {
       expect(NationNames.csByCode[n.code], isNotNull);
@@ -308,5 +311,10 @@ void main() {
     expect(NationNames.displayDative('KIR', 'Kiribati', 'cs'), 'Kiribati');
     expect(NationNames.display('KIR', 'Kiribati', 'ja'), 'キリバス');
     expect(NationNames.display('KIR', 'Kiribati', 'en'), 'Kiribati');
+    expect(NationNames.display('BAL', 'Bali', 'cs'), 'Bali');
+    expect(NationNames.displayDative('BAL', 'Bali', 'cs'), 'Bali');
+    expect(NationNames.display('BAL', 'Bali', 'ja'), 'バリ');
+    expect(NationNames.display('BAL', 'Bali', 'ru'), 'Бали');
+    expect(NationNames.display('BAL', 'Bali', 'en'), 'Bali');
   });
 }

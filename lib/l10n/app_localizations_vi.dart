@@ -23841,6 +23841,38 @@ class AppLocalizationsVi extends AppLocalizations {
       'Đại dương bao la và chặng đường thật dài. Thế hệ sau sẽ giương buồm từ nơi bạn dừng lại.';
 
   @override
+  String get campaignBaliTitle => 'Hòn đảo của các vị thần';
+
+  @override
+  String get campaignBaliTwist =>
+      'Bali, một tỉnh của Indonesia được nhà đầu tư nước ngoài rót vốn, gia nhập châu Á trong mười chu kỳ';
+
+  @override
+  String get campaignBaliIntro =>
+      'Đền thờ, ruộng bậc thang và lướt sóng. Bali là hòn đảo nổi tiếng nhất của Indonesia, nhưng chưa bao giờ có đội tuyển riêng. Giờ đây Bali gia nhập châu Á bên cạnh Indonesia, yếu hơn đội tuyển quốc gia một chút, và các nhà đầu tư nước ngoài đã rót tiền vào liên đoàn. Học viện và văn phòng khởi đầu ở cấp 3 và 4, trong khi một đội cùng thứ hạng chỉ bắt đầu ở cấp 2. Nhưng món quà không mãi mãi: tòa nhà không được cấp vốn sẽ xuống cấp như mọi tòa nhà khác. Các trận sân nhà diễn ra ở Gianyar, dưới chân núi lửa. Mười chu kỳ để vô địch Giải vô địch Đông Nam Á, góp mặt tại Giải vô địch thế giới và vô địch Giải vô địch châu Á.';
+
+  @override
+  String get campaignBaliGoal => 'Giúp Bali vô địch Giải vô địch Đông Nam Á';
+
+  @override
+  String get campaignStars1Bali => 'Vô địch một kỳ Giải vô địch Đông Nam Á';
+
+  @override
+  String get campaignStars2Bali =>
+      'Góp mặt tại vòng chung kết một kỳ Giải vô địch thế giới';
+
+  @override
+  String get campaignStars3Bali => 'Vô địch một kỳ Giải vô địch châu Á';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'Từ Denpasar đến Singaraja, tiếng gamelan vang đến tận khuya. Hòn đảo của các vị thần đã có những người hùng.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'Tiền của nhà đầu tư đã cạn và hòn đảo vẫn chờ đợi. Đội bóng tiếp theo sẽ bắt đầu từ những gì bạn đã xây dựng.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours giờ trên không trước trận đấu';
   }

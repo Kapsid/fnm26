@@ -938,12 +938,26 @@ const Set<String> realBonaireNames = {
   'Rilove Janga',
   'Ruchendly Domacassé',
 };
+
 /// Real people whose names no Kiribati player may be given, in the two-name
 /// form the game prints: pairings the pools could spell that belong to a
 /// known public figure of the islands. The pools hold no former president's
 /// surname at all; the namer steps over every one for Kiribati (see
 /// [guardedNamesByNation]).
 const Set<String> realKiribatiNames = {'Taam Biribo', 'Teuea Toatu'};
+
+/// Real Balinese footballers whose names no Bali player may be given, in
+/// the two-name form the game prints (a birth-order or given name, then the
+/// personal name): Balinese internationals and league players of Indonesia
+/// the pools could spell. The pools hold no surname of the island's
+/// governors at all; the namer steps over every one for Bali (see
+/// [guardedNamesByNation]).
+const Set<String> realBaliNames = {
+  'Made Wirawan',
+  'Gede Sukadana',
+  'Kadek Wardana',
+  'Putu Antara',
+};
 
 /// The real-name guard per nation, applied by the namer only to dormant
 /// nations (see `DormantNations`): widening it to an ordinary nation would
@@ -965,6 +979,7 @@ const Map<int, Set<String>> guardedNamesByNation = {
   224: realSintMaartenNames,
   225: realBonaireNames,
   226: realKiribatiNames,
+  227: realBaliNames,
 };
 
 /// The extra real-name guard per nation for careers on the full pools (see

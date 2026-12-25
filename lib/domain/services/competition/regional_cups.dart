@@ -104,7 +104,8 @@ abstract final class RegionalCups {
 
   /// The Southeast Asian Championship: the ten best of Southeast Asia, two
   /// groups of five played home and away, then two-legged semi-finals and
-  /// final.
+  /// final. Bali, a dormant nation, is a member in the one world that has it
+  /// (its campaign's).
   static const RegionalCup southeastAsia = (
     index: 1,
     name: 'Southeast Asian Championship',
@@ -121,6 +122,9 @@ abstract final class RegionalCups {
       'LAO',
       'BRU',
       'TLS',
+      // Bali, a dormant nation (Island of the Gods): only a campaign's
+      // world has it, so an ordinary world's field is unchanged.
+      'BAL',
     ],
     fieldSize: 10,
     hosted: false,

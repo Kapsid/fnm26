@@ -23236,6 +23236,37 @@ class AppLocalizationsKo extends AppLocalizations {
       '바다는 넓고 길은 멀었다. 다음 세대가 당신이 멈춘 곳에서 다시 돛을 올릴 것이다.';
 
   @override
+  String get campaignBaliTitle => '신들의 섬';
+
+  @override
+  String get campaignBaliTwist =>
+      '외국 투자자들이 자금을 쏟아부은 인도네시아의 주 발리가 10사이클 동안 아시아에 합류';
+
+  @override
+  String get campaignBaliIntro =>
+      '사원, 계단식 논, 그리고 서핑. 발리는 인도네시아에서 가장 유명한 섬이지만 자체 대표팀을 가진 적이 없다. 이제 인도네시아와 나란히 아시아에 합류한다. 국가대표보다 조금 약하지만, 외국 투자자들이 연맹에 자금을 쏟아부었다. 아카데미와 사무실은 레벨 3과 4에서 시작한다. 같은 순위의 팀이라면 레벨 2에서 시작했을 것이다. 하지만 이 선물은 영원하지 않다. 자금이 끊긴 건물은 다른 건물처럼 쇠퇴한다. 홈 경기는 화산 아래 기안야르에서 열린다. 10사이클 안에 동남아시아 선수권을 우승하고, 세계 선수권에 진출하고, 아시아 선수권을 우승하라.';
+
+  @override
+  String get campaignBaliGoal => '발리에 동남아시아 선수권 우승 안기기';
+
+  @override
+  String get campaignStars1Bali => '동남아시아 선수권 우승';
+
+  @override
+  String get campaignStars2Bali => '세계 선수권 본선 진출';
+
+  @override
+  String get campaignStars3Bali => '아시아 선수권 우승';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      '덴파사르에서 싱가라자까지 가믈란 소리가 밤늦도록 울렸다. 신들의 섬에 영웅이 탄생했다.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      '투자자들의 돈은 바닥났고 섬은 여전히 기다린다. 다음 팀은 당신이 쌓아 올린 곳에서 시작할 것이다.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '경기 전 $hours시간 비행';
   }

@@ -23990,6 +23990,37 @@ class AppLocalizationsSv extends AppLocalizations {
       'Havet är stort och vägen var lång. Nästa generation sätter segel där du slutade.';
 
   @override
+  String get campaignBaliTitle => 'Gudarnas ö';
+
+  @override
+  String get campaignBaliTwist =>
+      'Bali, en indonesisk provins som utländska investerare har pumpat in pengar i, går med i Asien i tio cykler';
+
+  @override
+  String get campaignBaliIntro =>
+      'Tempel, risterrasser och surf. Bali är Indonesiens mest kända ö, men har aldrig haft ett eget lag. Nu går den med i Asien bredvid Indonesien, lite svagare än landslaget, och utländska investerare har pumpat in pengar i förbundet. Akademin och kontoren börjar på nivå 3 och 4, där ett lag med dess placering skulle börja på 2. Gåvan varar ändå inte för evigt: en byggnad utan pengar förfaller som alla andra. Hemmamatcherna spelas i Gianyar, under vulkanerna. Tio cykler på att vinna Sydostasiatiska mästerskapet, nå ett VM och vinna Asienmästerskapet.';
+
+  @override
+  String get campaignBaliGoal => 'Ge Bali ett sydostasiatiskt mästerskap';
+
+  @override
+  String get campaignStars1Bali => 'Vinn ett sydostasiatiskt mästerskap';
+
+  @override
+  String get campaignStars2Bali => 'Nå en VM-slutturnering';
+
+  @override
+  String get campaignStars3Bali => 'Vinn ett asiatiskt mästerskap';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'Från Denpasar till Singaraja spelade gamelanen långt in på natten. Gudarnas ö har sina hjältar.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'Investerarnas pengar är slut och ön väntar vidare. Nästa lag börjar från det du byggde.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours timmar i luften före matchen';
   }

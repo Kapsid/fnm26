@@ -87,5 +87,6 @@ abstract final class NationLatitudes {
     'VAN': -17.7, 'ATA': -64.6,
     'SIB': 55.0,
     'KIR': 1.3,
+    'BAL': -8.6,
   };
 }

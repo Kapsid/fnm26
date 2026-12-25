@@ -18,6 +18,7 @@ import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
+import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/schedule_generator.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/nation/dormant_nations.dart';
@@ -996,6 +997,61 @@ void main() {
       final mine = groups.where((g) => g.contains(226)).toList();
       expect(mine, hasLength(1));
       expect(mine.single.length, greaterThanOrEqualTo(5));
+    });
+  });
+
+  group('Bali', () {
+    const def = Campaigns.bali;
+    // Its world: Asia's 46 and Bali, added, Indonesia kept (what forCareer
+    // gives the run).
+    final world = campaignWorld(def, nations);
+
+    test('its world adds Bali to Asia beside Indonesia and takes no one '
+        'out', () {
+      expect(world, hasLength(nations.length + 1));
+      expect(
+        world.where((n) => n.confederation == Confederation.asia),
+        hasLength(47),
+      );
+      expect(world.map((n) => n.id), contains(167));
+      expect(world.map((n) => n.id), contains(164));
+      expect(world.map((n) => n.id), isNot(contains(219)));
+      expect(world.firstWhere((n) => n.id == 227).ranking, 125);
+    });
+
+    test('Bali is in the Southeast Asian Championship field, Indonesia '
+        'too', () {
+      final field = RegionalCups.fieldOf(RegionalCups.southeastAsia, world);
+      expect(field, hasLength(10));
+      expect(field, containsAll([227, 167]));
+      // An ordinary world's field is the one it always was.
+      expect(
+        RegionalCups.fieldOf(RegionalCups.southeastAsia, nations),
+        isNot(contains(227)),
+      );
+      expect(def.regionalCup, RegionalCups.southeastAsia.name);
+    });
+
+    test('seed 227 keeps Bali from hosting either championship in all ten '
+        'cycles of its run', () {
+      expect(def.rngSeed, 227);
+      expect(def.cycles, 10);
+      expect(def.unlimited, isFalse);
+      for (var cycle = 0; cycle < def.cycles; cycle++) {
+        final world0 = WorldCupHosts.hostsFor(
+          year: CareerService.worldCupYear(cycle),
+          nations: world,
+          seed: def.rngSeed,
+        );
+        final asia = WorldCupHosts.continentalHostsFor(
+          confederation: Confederation.asia,
+          cycle: cycle,
+          seed: def.rngSeed,
+          nations: world,
+        );
+        expect(world0, isNot(contains(227)), reason: 'cycle $cycle');
+        expect(asia, isNot(contains(227)), reason: 'cycle $cycle');
+      }
     });
   });
 

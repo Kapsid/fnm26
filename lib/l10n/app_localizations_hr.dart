@@ -24341,6 +24341,38 @@ class AppLocalizationsHr extends AppLocalizations {
       'Ocean je širok, a put je bio dug. Sljedeća generacija isplovit će odande gdje si ti stao.';
 
   @override
+  String get campaignBaliTitle => 'Otok bogova';
+
+  @override
+  String get campaignBaliTwist =>
+      'Bali, indonezijska pokrajina u koju su strani investitori uložili novac, ulazi u Aziju na deset ciklusa';
+
+  @override
+  String get campaignBaliIntro =>
+      'Hramovi, terase riže i surf. Bali je najpoznatiji otok Indonezije, ali nikada nije imao svoju reprezentaciju. Sada ulazi u Aziju uz Indoneziju, nešto slabiji od reprezentacije zemlje, a strani investitori uložili su novac u njegov savez. Akademija i uredi kreću s razina 3 i 4, gdje bi momčad njegova ranga krenula s 2. No taj dar nije vječan: zgrada bez novca propada kao i svaka druga. Domaće utakmice igraju se u Gianyaru, pod vulkanima. Deset ciklusa da osvojiš Prvenstvo jugoistočne Azije, stigneš na Svjetsko prvenstvo i osvojiš Azijsko prvenstvo.';
+
+  @override
+  String get campaignBaliGoal => 'Osvoji Prvenstvo jugoistočne Azije s Balijem';
+
+  @override
+  String get campaignStars1Bali => 'Osvoji Prvenstvo jugoistočne Azije';
+
+  @override
+  String get campaignStars2Bali =>
+      'Plasman na završni turnir Svjetskog prvenstva';
+
+  @override
+  String get campaignStars3Bali => 'Osvoji Azijsko prvenstvo';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'Od Denpasara do Singaraje gamelan je svirao duboko u noć. Otok bogova ima svoje junake.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'Novac investitora je potrošen, a otok i dalje čeka. Sljedeća momčad krenut će od onoga što si izgradio.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours sati u zraku prije utakmice';
   }

@@ -80,6 +80,9 @@ const Map<int, int> nationalStadiumCapacity = {
   225: 3000,
   // Kiribati (dormant): the national stadium at Bairiki, about 2,500.
   226: 2500,
+  // Bali (dormant): the Kapten I Wayan Dipta Stadium in Gianyar, about
+  // 18,000 since its rebuild.
+  227: 18000,
   // Belarus (dormant, in new careers from 1.0.9): the Dinamo Stadium in
   // Minsk, rebuilt in 2018 for about 22,000.
   6: 22000,

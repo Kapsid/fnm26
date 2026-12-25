@@ -24077,6 +24077,37 @@ class AppLocalizationsFi extends AppLocalizations {
       'Valtameri on laaja ja tie oli pitkä. Seuraava sukupolvi lähtee purjehtimaan siitä, mihin sinä jäit.';
 
   @override
+  String get campaignBaliTitle => 'Jumalten saari';
+
+  @override
+  String get campaignBaliTwist =>
+      'Bali, Indonesian maakunta, johon ulkomaiset sijoittajat ovat pumpanneet rahaa, liittyy Aasiaan kymmeneksi sykliksi';
+
+  @override
+  String get campaignBaliIntro =>
+      'Temppeleitä, riisiterasseja ja surffia. Bali on Indonesian tunnetuin saari, mutta omaa joukkuetta sillä ei ole koskaan ollut. Nyt se liittyy Aasiaan Indonesian rinnalle, hieman maan maajoukkuetta heikompana, ja ulkomaiset sijoittajat ovat pumpanneet rahaa sen liittoon. Akatemia ja toimistot aloittavat tasoilta 3 ja 4, kun sen sijoituksen joukkue aloittaisi tasolta 2. Lahja ei silti ole ikuinen: rahoitusta vaille jäävä rakennus rapistuu kuten mikä tahansa muu. Kotiottelut pelataan Gianyarissa tulivuorten juurella. Kymmenen sykliä aikaa voittaa Kaakkois-Aasian mestaruusturnaus, päästä MM-kisoihin ja voittaa Aasian mestaruus.';
+
+  @override
+  String get campaignBaliGoal => 'Hanki Balille Kaakkois-Aasian mestaruus';
+
+  @override
+  String get campaignStars1Bali => 'Voita Kaakkois-Aasian mestaruusturnaus';
+
+  @override
+  String get campaignStars2Bali => 'Pääsy MM-lopputurnaukseen';
+
+  @override
+  String get campaignStars3Bali => 'Voita Aasian mestaruusturnaus';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'Denpasarista Singarajaan gamelan soi myöhään yöhön. Jumalten saarella on sankarinsa.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'Sijoittajien rahat on käytetty ja saari odottaa yhä. Seuraava joukkue jatkaa siitä, minkä sinä rakensit.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours tuntia ilmassa ennen ottelua';
   }

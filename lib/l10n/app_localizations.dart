@@ -36669,6 +36669,60 @@ abstract class AppLocalizations {
   /// **'The ocean is wide and the road was long. The next generation will set sail from where you left off.'**
   String get campaignVerdictKiribatiLost;
 
+  /// Campaign title: Bali, an island province of Indonesia and no member of the world football body, joins the Asian confederation. "Island of the Gods" is Bali's well-known epithet. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Island of the Gods'**
+  String get campaignBaliTitle;
+
+  /// One-line twist of the Island of the Gods campaign: Bali, an Indonesian province whose football federation foreign investors have built up, joins Asia for ten cycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Bali, an Indonesian province built up by foreign investors, joins Asia for ten cycles'**
+  String get campaignBaliTwist;
+
+  /// Brief screen introduction of the Island of the Gods campaign: temples, rice terraces and surf; Bali is Indonesia's best-known island but never had its own side; it joins Asia beside Indonesia, a little weaker than the national selection; foreign investors poured money into its federation, so its academy and offices start at building levels 3 and 4 where a side of its rank starts at 2; the gift fades like any building left without funding; home games at Gianyar under the volcanoes; ten cycles to win the Southeast Asian Championship, reach a World Championship and win the Asian Championship.
+  ///
+  /// In en, this message translates to:
+  /// **'Temples, rice terraces and surf. Bali is Indonesia\'s best-known island, but it has never fielded a side of its own. Now it joins Asia beside Indonesia, a little weaker than the nation\'s selection, and foreign investors have poured money into its federation. The academy and the offices start at levels 3 and 4, where a side of its rank would start at 2. The gift is no endowment, though: a building left without funding fades like any other. Home games are played at Gianyar, under the volcanoes. Ten cycles to win the Southeast Asian Championship, reach a World Championship and win the Asian Championship.'**
+  String get campaignBaliIntro;
+
+  /// One-line goal of the Island of the Gods campaign (its first star): win the Southeast Asian Championship (the game's regional cup of Southeast Asia) with Bali.
+  ///
+  /// In en, this message translates to:
+  /// **'Win Bali a Southeast Asian Championship'**
+  String get campaignBaliGoal;
+
+  /// First star of the Island of the Gods campaign: win a Southeast Asian Championship (the game's regional cup).
+  ///
+  /// In en, this message translates to:
+  /// **'Win a Southeast Asian Championship'**
+  String get campaignStars1Bali;
+
+  /// Second star of the Island of the Gods campaign: reach a World Championship finals.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a World Championship finals'**
+  String get campaignStars2Bali;
+
+  /// Third star of the Island of the Gods campaign: win an Asian Championship (the continental championship).
+  ///
+  /// In en, this message translates to:
+  /// **'Win an Asian Championship'**
+  String get campaignStars3Bali;
+
+  /// Campaign verdict, under the stamp, for an Island of the Gods run with a star: the island celebrates with gamelan music all night. One or two sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'From Denpasar to Singaraja the gamelan played into the night. The Island of the Gods has its heroes.'**
+  String get campaignVerdictBaliWon;
+
+  /// Campaign verdict, under the stamp, for an Island of the Gods run with no star: the investors' money is spent; the next side starts from what the manager built. One or two sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'The investors\' money is spent and the island\'s wait goes on. The next side will start from what you built.'**
+  String get campaignVerdictBaliLost;
+
   /// Inbox title, The Long Road campaign (Siberia): before a long trip, the hours the squad spends flying to the match.
   ///
   /// In en, this message translates to:

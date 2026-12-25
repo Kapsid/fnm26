@@ -19,6 +19,7 @@ import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
+import 'package:fnm/domain/services/federation/federation_finance.dart';
 import 'package:fnm/domain/services/nation/dormant_nations.dart';
 import 'package:fnm/domain/services/player/golden_generation.dart';
 import 'package:fnm/domain/services/player/selection_age_cap.dart';
@@ -158,7 +159,10 @@ bool countsAsSave(CampaignTag? tag) => tag == null || tag.moved;
 /// takes it at the verdict. `milestones` are the firsts of a run graded by
 /// [CampaignGoal.pointThenWinThenFinalRound] or
 /// [CampaignGoal.firstWinThenContinentalThenKnockout] (see
-/// [campaignMilestones]), null for every other goal.
+/// [campaignMilestones]), null for every other goal. `regionalTitles` are
+/// the years the nation won [CampaignDef.regionalCup] within the campaign's
+/// cycles (read only for a [CampaignGoal.regionalThenWorldThenContinental],
+/// empty for every other goal).
 typedef CampaignProgress = ({
   CampaignDef def,
   bool settled,
@@ -175,6 +179,7 @@ typedef CampaignProgress = ({
   List<({int ordinal, bool over})> worldRuns,
   ({int ordinal, bool over})? nationsCupRun,
   CampaignMilestones? milestones,
+  Set<int> regionalTitles,
 });
 
 /// A side from nowhere's firsts, across every cycle of its run so far, in
@@ -361,7 +366,8 @@ campaignProgressProvider = FutureProvider.autoDispose
           def.goal == CampaignGoal.titleTreble ||
           def.goal == CampaignGoal.hostOutOfGroupThenQuarterThenSemi ||
           def.goal == CampaignGoal.qualifyWorldThenSemiThenTitle ||
-          def.goal == CampaignGoal.outOfGroupThenWorldThenKnockout;
+          def.goal == CampaignGoal.outOfGroupThenWorldThenKnockout ||
+          def.goal == CampaignGoal.regionalThenWorldThenContinental;
       final cycleRuns = <({int ordinal, bool over})>[];
       final worldRuns = <({int ordinal, bool over})>[];
       // Read once: a century-long campaign has up to 24 past cycles.
@@ -458,6 +464,22 @@ campaignProgressProvider = FutureProvider.autoDispose
             )
           : null;
 
+      // The regional cup's titles within the campaign's cycles: read only for
+      // the goal that asks them. A December cup of a World Championship year
+      // is filed under the cycle after it, as every trophy reader files it.
+      final regionalTitles = <int>{};
+      if (def.goal == CampaignGoal.regionalThenWorldThenContinental &&
+          def.regionalCup != null) {
+        for (final h in await comp.honours(careerId)) {
+          if (h.competition == def.regionalCup &&
+              h.championId == def.nationId &&
+              CareerService.isOwnHonourYear(h.year) &&
+              CareerService.honourCycle(h.competition, h.year) < def.cycles) {
+            regionalTitles.add(h.year);
+          }
+        }
+      }
+
       final aboveRival =
           myPosition != null &&
           rivalPosition != null &&
@@ -523,6 +545,12 @@ campaignProgressProvider = FutureProvider.autoDispose
             won: milestones!.win,
             bestContinental: bestOrdinal,
           ),
+        CampaignGoal.regionalThenWorldThenContinental =>
+          regionalThenWorldThenContinentalStars(
+            wonRegional: regionalTitles.isNotEmpty,
+            qualifiedWorld: worldRuns.any((r) => r.ordinal >= 2),
+            wonContinental: cycleRuns.any((r) => r.ordinal >= 7),
+          ),
       };
       var settled = switch (def.goal) {
         CampaignGoal.qualifyContinental => run.over,
@@ -571,6 +599,8 @@ campaignProgressProvider = FutureProvider.autoDispose
         CampaignGoal.outOfGroupThenWorldThenKnockout => reached == 3,
         // Out of the group at the Oceania Cup ends the Frigatebirds' run.
         CampaignGoal.firstWinThenContinentalThenKnockout => reached == 3,
+        // The Asian title ends Island of the Gods' run.
+        CampaignGoal.regionalThenWorldThenContinental => reached == 3,
       };
       // A cycle is over. At the end of the campaign's LAST cycle whatever is
       // still open is judged as it stands; at the end of any cycle a manager
@@ -610,6 +640,7 @@ campaignProgressProvider = FutureProvider.autoDispose
         worldRuns: worldRuns,
         nationsCupRun: nationsCupRun,
         milestones: milestones,
+        regionalTitles: regionalTitles,
       );
     });
 
@@ -926,6 +957,31 @@ class CampaignService {
           .markDrawWatched(career.id, 0, campaignMarker(def.id));
       if (def.friendlyNationId case final opponent?) {
         await _bookOpeningFriendly(career, opponent);
+      }
+      // A designed start for the federation (Bali's investors): its
+      // buildings, as money kept up before the first cycle, so each fades
+      // like any other when left unfunded, and its opening balance.
+      if (def.startingBuildingLevels.isNotEmpty) {
+        final repo = _ref.read(careerRepositoryProvider);
+        final before = await repo.investment(
+          career.id,
+          FederationBuildings.startingCycle,
+        );
+        int at(Department d, int kept) =>
+            switch (def.startingBuildingLevels[d]) {
+              final level? => FederationBuildings.startingEurosAt(level),
+              null => kept,
+            };
+        await repo.setInvestment(career.id, FederationBuildings.startingCycle, (
+          youth: at(Department.youth, before.youth),
+          commercial: at(Department.commercial, before.commercial),
+          medical: at(Department.medical, before.medical),
+          naturalization: at(Department.naturalization, before.naturalization),
+          boardRelations: at(Department.boardRelations, before.boardRelations),
+        ));
+      }
+      if (def.startingBudget case final budget?) {
+        await _ref.read(careerRepositoryProvider).setBudget(career.id, budget);
       }
       if (def.goldenGeneration) {
         // From here every read of the nation's players in this run is the

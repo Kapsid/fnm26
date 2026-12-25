@@ -24318,6 +24318,37 @@ class AppLocalizationsAr extends AppLocalizations {
       'المحيط واسع والطريق كان طويلًا. سيبحر الجيل القادم من حيث توقفت.';
 
   @override
+  String get campaignBaliTitle => 'جزيرة الآلهة';
+
+  @override
+  String get campaignBaliTwist =>
+      'بالي، مقاطعة إندونيسية ضخ فيها مستثمرون أجانب أموالهم، تنضم إلى آسيا لعشر دورات';
+
+  @override
+  String get campaignBaliIntro =>
+      'معابد ومدرجات أرز وأمواج لركوب الأمواج. بالي أشهر جزر إندونيسيا، لكنها لم تملك قط منتخبًا خاصًا بها. الآن تنضم إلى آسيا إلى جانب إندونيسيا، أضعف قليلًا من منتخب البلاد، وقد ضخ مستثمرون أجانب أموالًا في اتحادها. تبدأ الأكاديمية والمكاتب من المستويين 3 و4، بينما يبدأ فريق في مرتبتها من المستوى 2. لكن الهدية ليست دائمة، فالمبنى الذي لا يُموَّل يتراجع كأي مبنى آخر. تُقام المباريات على أرضها في جيانيار، عند سفوح البراكين. عشر دورات للفوز ببطولة جنوب شرق آسيا والوصول إلى بطولة العالم والفوز ببطولة آسيا.';
+
+  @override
+  String get campaignBaliGoal => 'امنح بالي لقب بطولة جنوب شرق آسيا';
+
+  @override
+  String get campaignStars1Bali => 'الفوز ببطولة جنوب شرق آسيا';
+
+  @override
+  String get campaignStars2Bali => 'بلوغ النهائيات في بطولة العالم';
+
+  @override
+  String get campaignStars3Bali => 'الفوز ببطولة آسيا';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'من دنباسار إلى سينغاراجا عزفت فرق الغاميلان حتى ساعة متأخرة من الليل. لجزيرة الآلهة أبطالها.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'نفدت أموال المستثمرين وما زالت الجزيرة تنتظر. سيبدأ الفريق القادم مما بنيته.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours ساعة في الجو قبل المباراة';
   }

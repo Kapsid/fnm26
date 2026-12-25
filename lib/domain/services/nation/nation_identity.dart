@@ -497,6 +497,13 @@ abstract final class NationIdentity {
       style: NationStyle.defensive,
       pedigree: 5,
     ),
+    // Bali, a dormant nation: the island's quick, small footballers, who
+    // keep the ball on the ground and dance round a tackle like a barong.
+    'BAL': (
+      nickname: 'The Barongs',
+      style: NationStyle.flair,
+      pedigree: 4,
+    ),
     'PNG': (nickname: 'Kapuls', style: NationStyle.balanced, pedigree: 3),
     'SOL': (nickname: 'Bonitos', style: NationStyle.balanced, pedigree: 3),
     'TAH': (nickname: 'Toa Aito', style: NationStyle.balanced, pedigree: 3),

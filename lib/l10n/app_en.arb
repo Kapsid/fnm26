@@ -37177,6 +37177,42 @@
   "@campaignVerdictKiribatiLost": {
     "description": "Campaign verdict, under the stamp, for a Frigatebirds run with no star. One or two sentences."
   },
+  "campaignBaliTitle": "Island of the Gods",
+  "@campaignBaliTitle": {
+    "description": "Campaign title: Bali, an island province of Indonesia and no member of the world football body, joins the Asian confederation. \"Island of the Gods\" is Bali's well-known epithet. Short."
+  },
+  "campaignBaliTwist": "Bali, an Indonesian province built up by foreign investors, joins Asia for ten cycles",
+  "@campaignBaliTwist": {
+    "description": "One-line twist of the Island of the Gods campaign: Bali, an Indonesian province whose football federation foreign investors have built up, joins Asia for ten cycles."
+  },
+  "campaignBaliIntro": "Temples, rice terraces and surf. Bali is Indonesia's best-known island, but it has never fielded a side of its own. Now it joins Asia beside Indonesia, a little weaker than the nation's selection, and foreign investors have poured money into its federation. The academy and the offices start at levels 3 and 4, where a side of its rank would start at 2. The gift is no endowment, though: a building left without funding fades like any other. Home games are played at Gianyar, under the volcanoes. Ten cycles to win the Southeast Asian Championship, reach a World Championship and win the Asian Championship.",
+  "@campaignBaliIntro": {
+    "description": "Brief screen introduction of the Island of the Gods campaign: temples, rice terraces and surf; Bali is Indonesia's best-known island but never had its own side; it joins Asia beside Indonesia, a little weaker than the national selection; foreign investors poured money into its federation, so its academy and offices start at building levels 3 and 4 where a side of its rank starts at 2; the gift fades like any building left without funding; home games at Gianyar under the volcanoes; ten cycles to win the Southeast Asian Championship, reach a World Championship and win the Asian Championship."
+  },
+  "campaignBaliGoal": "Win Bali a Southeast Asian Championship",
+  "@campaignBaliGoal": {
+    "description": "One-line goal of the Island of the Gods campaign (its first star): win the Southeast Asian Championship (the game's regional cup of Southeast Asia) with Bali."
+  },
+  "campaignStars1Bali": "Win a Southeast Asian Championship",
+  "@campaignStars1Bali": {
+    "description": "First star of the Island of the Gods campaign: win a Southeast Asian Championship (the game's regional cup)."
+  },
+  "campaignStars2Bali": "Reach a World Championship finals",
+  "@campaignStars2Bali": {
+    "description": "Second star of the Island of the Gods campaign: reach a World Championship finals."
+  },
+  "campaignStars3Bali": "Win an Asian Championship",
+  "@campaignStars3Bali": {
+    "description": "Third star of the Island of the Gods campaign: win an Asian Championship (the continental championship)."
+  },
+  "campaignVerdictBaliWon": "From Denpasar to Singaraja the gamelan played into the night. The Island of the Gods has its heroes.",
+  "@campaignVerdictBaliWon": {
+    "description": "Campaign verdict, under the stamp, for an Island of the Gods run with a star: the island celebrates with gamelan music all night. One or two sentences."
+  },
+  "campaignVerdictBaliLost": "The investors' money is spent and the island's wait goes on. The next side will start from what you built.",
+  "@campaignVerdictBaliLost": {
+    "description": "Campaign verdict, under the stamp, for an Island of the Gods run with no star: the investors' money is spent; the next side starts from what the manager built. One or two sentences."
+  },
   "msgSiberiaTripTitle": "{hours} hours in the air before the match",
   "@msgSiberiaTripTitle": {
     "description": "Inbox title, The Long Road campaign (Siberia): before a long trip, the hours the squad spends flying to the match.",

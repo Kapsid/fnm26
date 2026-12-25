@@ -23974,6 +23974,37 @@ class AppLocalizationsMs extends AppLocalizations {
       'Lautan itu luas dan jalannya panjang. Generasi seterusnya akan belayar dari tempat kau berhenti.';
 
   @override
+  String get campaignBaliTitle => 'Pulau Dewata';
+
+  @override
+  String get campaignBaliTwist =>
+      'Bali, wilayah Indonesia yang dibangunkan oleh pelabur asing, menyertai Asia selama sepuluh kitaran';
+
+  @override
+  String get campaignBaliIntro =>
+      'Kuil, sawah bertingkat dan ombak. Bali ialah pulau paling terkenal di Indonesia, tetapi tidak pernah mempunyai pasukan sendiri. Kini ia menyertai Asia di samping Indonesia, sedikit lemah berbanding pasukan kebangsaan, dan pelabur asing telah mencurahkan wang ke dalam persekutuannya. Akademi dan pejabatnya bermula pada tahap 3 dan 4, sedangkan pasukan sedudukan dengannya bermula pada tahap 2. Namun hadiah ini tidak kekal: bangunan tanpa dana akan merosot seperti yang lain. Perlawanan di tempat sendiri dimainkan di Gianyar, di kaki gunung berapi. Sepuluh kitaran untuk menjuarai Kejohanan Asia Tenggara, layak ke Kejohanan Dunia dan menjuarai Kejohanan Asia.';
+
+  @override
+  String get campaignBaliGoal => 'Bawa Bali menjuarai Kejohanan Asia Tenggara';
+
+  @override
+  String get campaignStars1Bali => 'Juarai Kejohanan Asia Tenggara';
+
+  @override
+  String get campaignStars2Bali => 'Layak ke pusingan akhir Kejohanan Dunia';
+
+  @override
+  String get campaignStars3Bali => 'Juarai Kejohanan Asia';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'Dari Denpasar hingga Singaraja, gamelan dimainkan sehingga lewat malam. Pulau Dewata ada wira-wiranya.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'Wang pelabur sudah habis dan pulau ini masih menunggu. Pasukan seterusnya akan bermula daripada apa yang kau bina.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours jam di udara sebelum perlawanan';
   }

@@ -223,7 +223,7 @@ void main() {
 
   group('the campaign', () {
     test('The Frigatebirds: Kiribati added to Oceania, twenty-five cycles, '
-        'Pro, hard, last in the list', () {
+        'Pro, hard, after the Long Road', () {
       const def = Campaigns.kiribati;
       expect(def.id, 'kiribati');
       expect(def.nationId, id);
@@ -236,7 +236,8 @@ void main() {
       expect(def.goal, CampaignGoal.firstWinThenContinentalThenKnockout);
       expect(def.difficulty, CampaignDifficulty.hard);
       expect(def.rngSeed, 226);
-      expect(Campaigns.all.last, def);
+      // Last but one: Island of the Gods (Bali) came after it.
+      expect(Campaigns.all[Campaigns.all.length - 2], def);
       expect(Campaigns.byId('kiribati'), def);
     });
 

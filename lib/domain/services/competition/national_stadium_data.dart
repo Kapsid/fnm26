@@ -1435,4 +1435,7 @@ const Map<int, List<(String, int)>> nationalStadiumData = {
   // Kiribati (dormant): the national stadium at Bairiki on South Tarawa,
   // the islands' one ground with a stand, and the pitch at Bikenibeu.
   226: [('Bairiki', 2500), ('Bikenibeu', 1000)],
+  // Bali (dormant): the Kapten I Wayan Dipta Stadium in Gianyar, the
+  // island's big ground, then Denpasar's and Singaraja's.
+  227: [('Gianyar', 18000), ('Denpasar', 12000), ('Singaraja', 6000)],
 };

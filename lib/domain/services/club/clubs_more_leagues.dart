@@ -1503,6 +1503,17 @@ const List<_League> _moreLeagues = [
     'Butaritari Islanders',
     'Kiritimati Frigatebirds',
   ]),
+  // Bali (dormant): the island's sides, from the regencies' towns.
+  _League('bal', 5, destination: false, [
+    'Denpasar Temple Lions',
+    'Gianyar Rice Terraces',
+    'Singaraja Harbour',
+    'Tabanan Highlanders',
+    'Kuta Surfers',
+    'Ubud Monkey Forest',
+    'Negara Buffaloes',
+    'Amlapura Sunrise',
+  ]),
   // Tonga
   _League('tga', 5, destination: false, [
     "Nuku'alofa Foxes",

@@ -24167,6 +24167,37 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Ozean ist weit und der Weg war lang. Die nächste Generation segelt dort los, wo du aufgehört hast.';
 
   @override
+  String get campaignBaliTitle => 'Insel der Götter';
+
+  @override
+  String get campaignBaliTwist =>
+      'Bali, eine indonesische Provinz, in die ausländische Investoren Geld gesteckt haben, tritt Asien bei, für zehn Zyklen';
+
+  @override
+  String get campaignBaliIntro =>
+      'Tempel, Reisterrassen und Surf. Bali ist Indonesiens bekannteste Insel, hatte aber nie eine eigene Auswahl. Jetzt tritt es neben Indonesien Asien bei, etwas schwächer als die Landesauswahl, und ausländische Investoren haben Geld in seinen Verband gesteckt. Akademie und Geschäftsstelle starten auf Stufe 3 und 4, wo ein Team seines Rangs bei 2 anfinge. Ein Geschenk für immer ist das nicht: Ein Gebäude ohne Mittel verfällt wie jedes andere. Die Heimspiele finden in Gianyar statt, unter den Vulkanen. Zehn Zyklen, um die Südostasienmeisterschaft zu gewinnen, eine Weltmeisterschaft zu erreichen und die Asienmeisterschaft zu gewinnen.';
+
+  @override
+  String get campaignBaliGoal => 'Bali eine Südostasienmeisterschaft holen';
+
+  @override
+  String get campaignStars1Bali => 'Eine Südostasienmeisterschaft gewinnen';
+
+  @override
+  String get campaignStars2Bali => 'Eine Weltmeisterschaftsendrunde erreichen';
+
+  @override
+  String get campaignStars3Bali => 'Eine Asienmeisterschaft gewinnen';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'Von Denpasar bis Singaraja spielte das Gamelan bis tief in die Nacht. Die Insel der Götter hat ihre Helden.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'Das Geld der Investoren ist ausgegeben, und die Insel wartet weiter. Die nächste Mannschaft beginnt bei dem, was du aufgebaut hast.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours Stunden in der Luft vor dem Spiel';
   }

@@ -24040,6 +24040,40 @@ class AppLocalizationsFil extends AppLocalizations {
       'Malawak ang karagatan at mahaba ang daan. Maglalayag ang susunod na henerasyon mula sa iyong pinagtapusan.';
 
   @override
+  String get campaignBaliTitle => 'Isla ng mga Diyos';
+
+  @override
+  String get campaignBaliTwist =>
+      'Ang Bali, isang lalawigan ng Indonesia na pinuhunanan ng mga dayuhang investor, ay sasali sa Asya sa loob ng sampung cycle';
+
+  @override
+  String get campaignBaliIntro =>
+      'Mga templo, palayan na hagdan-hagdan at surf. Ang Bali ang pinakakilalang isla ng Indonesia, pero hindi pa ito nagkaroon ng sariling koponan. Ngayon, sasali ito sa Asya katabi ng Indonesia, bahagyang mas mahina kaysa sa pambansang koponan, at nagbuhos ng pera ang mga dayuhang investor sa pederasyon nito. Nagsisimula ang akademya at mga opisina sa level 3 at 4, samantalang sa 2 magsisimula ang isang koponang kapantay nito sa ranggo. Pero hindi panghabambuhay ang regalo: humihina ang gusaling walang pondo gaya ng iba. Sa Gianyar nilalaro ang mga home game, sa paanan ng mga bulkan. Sampung cycle para manalo sa Kampeonato ng Timog-Silangang Asya, makarating sa isang World Championship at manalo sa Asian Championship.';
+
+  @override
+  String get campaignBaliGoal =>
+      'Bigyan ang Bali ng Kampeonato ng Timog-Silangang Asya';
+
+  @override
+  String get campaignStars1Bali =>
+      'Manalo sa isang Kampeonato ng Timog-Silangang Asya';
+
+  @override
+  String get campaignStars2Bali =>
+      'Makarating sa finals ng isang World Championship';
+
+  @override
+  String get campaignStars3Bali => 'Manalo sa isang Asian Championship';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'Mula Denpasar hanggang Singaraja, tumugtog ang gamelan hanggang hatinggabi. May mga bayani na ang Isla ng mga Diyos.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'Ubos na ang pera ng mga investor at naghihintay pa rin ang isla. Magsisimula ang susunod na koponan sa iyong itinayo.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours oras sa himpapawid bago ang laban';
   }

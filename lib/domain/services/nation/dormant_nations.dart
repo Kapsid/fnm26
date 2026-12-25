@@ -296,6 +296,30 @@ abstract final class DormantNations {
     secondaryColor: '#003F87',
   );
 
+  /// Bali, the eleventh: an island province of Indonesia, no member of the
+  /// world body or of the region's confederation, so no ordinary world has
+  /// it. The next free id after Kiribati. It joins Asia as an [additions]
+  /// nation (the 46 become 47, as the real confederation's are: the first
+  /// round of its qualifying grows by two), in the Southeast Asian
+  /// subregion, so it plays the Southeast Asian Championship too.
+  /// Indonesia stays in its world, with its own squad, as Tanzania stays
+  /// beside Zanzibar's: Bali replaces no one. It starts 125th, just below
+  /// Indonesia's 116th: one province's footballers, a little weaker than
+  /// the whole nation's selection (see `baliAttributeFactor`), above
+  /// Malaysia and the Philippines. Its colours are its flag's: the saffron
+  /// of the temple cloths and the black of the checked poleng.
+  static const int baliId = 227;
+
+  static const Nation bali = Nation(
+    id: baliId,
+    name: 'Bali',
+    code: 'BAL',
+    confederation: Confederation.asia,
+    ranking: 125,
+    primaryColor: '#E8731A',
+    secondaryColor: '#1A1A1A',
+  );
+
   static const List<Nation> all = [
     greenland,
     zanzibar,
@@ -308,6 +332,7 @@ abstract final class DormantNations {
     siberia,
     ...associateNations,
     kiribati,
+    bali,
   ];
 
   static const Set<int> ids = {
@@ -322,14 +347,17 @@ abstract final class DormantNations {
     siberiaId,
     ...associateNationIds,
     kiribatiId,
+    baliId,
   };
 
   /// Dormant nations that join a world without standing in for anyone: the
-  /// world grows by one (Europe's 53 become 54, Oceania's 11 become 12).
+  /// world grows by one (Europe's 53 become 54, Oceania's 11 become 12,
+  /// Asia's 46 become 47).
   static const Set<int> additions = {
     belarusId,
     antarcticaId,
     kiribatiId,
+    baliId,
     ...associateNationIds,
   };
 

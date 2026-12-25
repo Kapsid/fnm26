@@ -234,5 +234,6 @@ const Map<String, String> nationNamesPt = <String, String>{
   'SXM': 'Sint Maarten',
   'BOE': 'Bonaire',
   'KIR': 'Quiribáti',
+  'BAL': 'Bali',
   'ZIM': 'Zimbábue',
 };

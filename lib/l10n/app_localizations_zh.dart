@@ -23154,6 +23154,34 @@ class AppLocalizationsZh extends AppLocalizations {
   String get campaignVerdictKiribatiLost => '大洋辽阔，路途漫长。下一代人会从你停下的地方扬帆再出发。';
 
   @override
+  String get campaignBaliTitle => '众神之岛';
+
+  @override
+  String get campaignBaliTwist => '外国投资者注资的印度尼西亚省份巴厘岛加入亚洲，为期十个周期';
+
+  @override
+  String get campaignBaliIntro =>
+      '寺庙、梯田和冲浪。巴厘岛是印度尼西亚最著名的岛屿，却从未拥有过自己的球队。如今它与印度尼西亚并肩加入亚洲，实力略逊于国家队，而外国投资者已向其足协注入资金。学院和办公楼从3级和4级起步，而同等排名的球队只能从2级开始。但这份礼物并非永久，没有资金投入的建筑会像其他建筑一样衰落。主场比赛在火山脚下的吉亚尼亚尔进行。十个周期内，赢得东南亚锦标赛、打进世界锦标赛并赢得亚洲锦标赛。';
+
+  @override
+  String get campaignBaliGoal => '带领巴厘岛赢得东南亚锦标赛';
+
+  @override
+  String get campaignStars1Bali => '赢得一届东南亚锦标赛';
+
+  @override
+  String get campaignStars2Bali => '打进世界锦标赛决赛圈';
+
+  @override
+  String get campaignStars3Bali => '赢得一届亚洲锦标赛';
+
+  @override
+  String get campaignVerdictBaliWon => '从登巴萨到新加拉惹，甘美兰的乐声一直响到深夜。众神之岛有了自己的英雄。';
+
+  @override
+  String get campaignVerdictBaliLost => '投资者的钱已经花完，这座岛仍在等待。下一支球队将从你打下的基础起步。';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '赛前在空中飞行$hours小时';
   }

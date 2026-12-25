@@ -23906,6 +23906,38 @@ class AppLocalizationsTr extends AppLocalizations {
       'Okyanus geniş, yol uzundu. Yeni kuşak senin bıraktığın yerden yelken açacak.';
 
   @override
+  String get campaignBaliTitle => 'Tanrılar Adası';
+
+  @override
+  String get campaignBaliTwist =>
+      'Yabancı yatırımcıların para akıttığı Endonezya eyaleti Bali, on döngü için Asya\'ya katılıyor';
+
+  @override
+  String get campaignBaliIntro =>
+      'Tapınaklar, pirinç terasları ve sörf. Bali, Endonezya\'nın en ünlü adası ama hiç kendi takımı olmadı. Şimdi Endonezya\'nın yanında Asya\'ya katılıyor, ülke milli takımından biraz daha zayıf, ve yabancı yatırımcılar federasyonuna para akıttı. Akademi ve ofisler 3 ve 4. seviyeden başlıyor, oysa onun sırasındaki bir takım 2\'den başlardı. Ama bu hediye sonsuz değil: fon verilmeyen bir bina diğerleri gibi çürür. İç saha maçları volkanların eteğindeki Gianyar\'da oynanıyor. Güneydoğu Asya Şampiyonası\'nı kazanmak, bir Dünya Şampiyonası\'na gitmek ve Asya Şampiyonası\'nı kazanmak için on döngü.';
+
+  @override
+  String get campaignBaliGoal =>
+      'Bali\'ye bir Güneydoğu Asya Şampiyonası kazandır';
+
+  @override
+  String get campaignStars1Bali => 'Bir Güneydoğu Asya Şampiyonası kazan';
+
+  @override
+  String get campaignStars2Bali => 'Bir Dünya Şampiyonası finallerine katılmak';
+
+  @override
+  String get campaignStars3Bali => 'Bir Asya Şampiyonası kazan';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'Denpasar\'dan Singaraja\'ya gamelan gece yarısına kadar çaldı. Tanrılar Adası\'nın kahramanları var artık.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'Yatırımcıların parası bitti ve ada beklemeyi sürdürüyor. Sonraki takım senin kurduğun yerden başlayacak.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return 'Maçtan önce havada $hours saat';
   }

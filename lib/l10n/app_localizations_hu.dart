@@ -23935,6 +23935,38 @@ class AppLocalizationsHu extends AppLocalizations {
       'Az óceán széles, az út hosszú volt. A következő nemzedék onnan fut ki, ahol te abbahagytad.';
 
   @override
+  String get campaignBaliTitle => 'Az istenek szigete';
+
+  @override
+  String get campaignBaliTwist =>
+      'Bali, az indonéz tartomány, amelybe külföldi befektetők pénzt fektettek, csatlakozik Ázsiához, tíz ciklusra';
+
+  @override
+  String get campaignBaliIntro =>
+      'Templomok, rizsteraszok és szörf. Bali Indonézia leghíresebb szigete, de saját válogatottja sosem volt. Most Indonézia mellett csatlakozik Ázsiához, kicsit gyengébben, mint az ország válogatottja, a szövetségébe pedig külföldi befektetők öntöttek pénzt. Az akadémia és az irodák 3-as és 4-es szinten indulnak, ahol egy hasonló helyezésű csapat 2-esen kezdene. Az ajándék azonban nem örök: a pénz nélkül hagyott épület ugyanúgy leromlik, mint bármelyik másik. A hazai meccseket Gianyarban játsszák, a vulkánok alatt. Tíz ciklus, hogy megnyerd a Délkelet-ázsiai bajnokságot, kijuss egy világbajnokságra és megnyerd az Ázsia-bajnokságot.';
+
+  @override
+  String get campaignBaliGoal =>
+      'Megnyerni Balival a Délkelet-ázsiai bajnokságot';
+
+  @override
+  String get campaignStars1Bali => 'Délkelet-ázsiai bajnokság megnyerése';
+
+  @override
+  String get campaignStars2Bali => 'Kijutás egy világbajnokság döntő tornájára';
+
+  @override
+  String get campaignStars3Bali => 'Ázsia-bajnokság megnyerése';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'Denpasartól Singarajáig késő éjjelig szólt a gamelán. Az istenek szigetének megvannak a hősei.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'A befektetők pénze elfogyott, a sziget pedig tovább vár. A következő csapat onnan indul, amit te felépítettél.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours óra a levegőben a meccs előtt';
   }

@@ -1447,6 +1447,16 @@ abstract final class CityGeography {
     },
     // Kiribati (dormant): South Tarawa's villages on a strip of atoll no
     // wider than a few hundred metres, the sea on every side.
+    // Bali (dormant): Denpasar and Singaraja on the coast, Gianyar's ground
+    // under the volcanoes, a few kilometres in from the sea.
+    'BAL': {
+      'Denpasar': 'c',
+      'Gianyar': 'm',
+      'Singaraja': 'c',
+      'Kuta': 'c',
+      'Ubud': 'mf',
+      'Tabanan': 'm',
+    },
     'KIR': {
       'Bairiki': 'c',
       'Betio': 'c',

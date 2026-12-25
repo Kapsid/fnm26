@@ -24107,6 +24107,38 @@ class AppLocalizationsNl extends AppLocalizations {
       'De oceaan is wijd en de weg was lang. De volgende generatie vaart uit waar jij bent gebleven.';
 
   @override
+  String get campaignBaliTitle => 'Eiland van de goden';
+
+  @override
+  String get campaignBaliTwist =>
+      'Bali, een Indonesische provincie waarin buitenlandse investeerders geld hebben gestoken, sluit zich aan bij Azië, voor tien cycli';
+
+  @override
+  String get campaignBaliIntro =>
+      'Tempels, rijstterrassen en surf. Bali is het bekendste eiland van Indonesië, maar had nooit een eigen elftal. Nu sluit het zich naast Indonesië aan bij Azië, iets zwakker dan de nationale selectie, en buitenlandse investeerders hebben geld in de bond gepompt. De academie en de kantoren beginnen op niveau 3 en 4, waar een team van zijn rang op 2 zou beginnen. Een blijvend geschenk is het niet: een gebouw zonder geld vervalt net als elk ander. De thuiswedstrijden worden in Gianyar gespeeld, onder de vulkanen. Tien cycli om het Zuidoost-Aziatisch kampioenschap te winnen, een WK te halen en het Aziatisch kampioenschap te winnen.';
+
+  @override
+  String get campaignBaliGoal =>
+      'Bezorg Bali een Zuidoost-Aziatisch kampioenschap';
+
+  @override
+  String get campaignStars1Bali => 'Win een Zuidoost-Aziatisch kampioenschap';
+
+  @override
+  String get campaignStars2Bali => 'Een WK-eindronde halen';
+
+  @override
+  String get campaignStars3Bali => 'Win een Aziatisch kampioenschap';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'Van Denpasar tot Singaraja speelde de gamelan tot diep in de nacht. Het eiland van de goden heeft zijn helden.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'Het geld van de investeerders is op en het eiland wacht verder. Het volgende elftal begint bij wat jij hebt opgebouwd.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours uur in de lucht voor de wedstrijd';
   }

@@ -35,6 +35,7 @@ void main() {
           worldRuns: const [(ordinal: 0, over: false)],
           nationsCupRun: (ordinal: 5, over: false),
           milestones: null,
+          regionalTitles: const <int>{},
         )
       : (
           def: def,
@@ -57,6 +58,7 @@ void main() {
               : const [],
           nationsCupRun: null,
           milestones: null,
+          regionalTitles: const <int>{},
         );
 
   Future<void> pumpCard(

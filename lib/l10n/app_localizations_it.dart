@@ -24110,6 +24110,38 @@ class AppLocalizationsIt extends AppLocalizations {
       'L’oceano è vasto e la strada è stata lunga. La prossima generazione salperà da dove hai lasciato.';
 
   @override
+  String get campaignBaliTitle => 'L’isola degli dei';
+
+  @override
+  String get campaignBaliTwist =>
+      'Bali, provincia indonesiana in cui hanno investito capitali stranieri, entra in Asia per dieci cicli';
+
+  @override
+  String get campaignBaliIntro =>
+      'Templi, risaie a terrazza e surf. Bali è l’isola più famosa dell’Indonesia, ma non ha mai avuto una nazionale tutta sua. Ora entra in Asia accanto all’Indonesia, un po’ più debole della selezione del paese, e investitori stranieri hanno riversato denaro nella sua federazione. L’accademia e gli uffici partono dai livelli 3 e 4, dove una squadra del suo rango partirebbe dal 2. Ma il regalo non è per sempre: un edificio senza fondi decade come qualsiasi altro. Le partite in casa si giocano a Gianyar, ai piedi dei vulcani. Dieci cicli per vincere il Campionato del Sud-est asiatico, arrivare a un Mondiale e vincere il Campionato asiatico.';
+
+  @override
+  String get campaignBaliGoal =>
+      'Regalare a Bali un Campionato del Sud-est asiatico';
+
+  @override
+  String get campaignStars1Bali => 'Vincere un Campionato del Sud-est asiatico';
+
+  @override
+  String get campaignStars2Bali => 'Raggiungere la fase finale di un Mondiale';
+
+  @override
+  String get campaignStars3Bali => 'Vincere un Campionato asiatico';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'Da Denpasar a Singaraja il gamelan ha suonato fino a notte fonda. L’isola degli dei ha i suoi eroi.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'I soldi degli investitori sono finiti e l’isola continua ad aspettare. La prossima squadra ripartirà da ciò che hai costruito.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours ore in volo prima della partita';
   }

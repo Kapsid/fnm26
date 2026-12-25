@@ -4979,4 +4979,29 @@ const Map<int, (String, List<String>, List<String>)> groundNameSeeds = {
       'Kabuati',
     ],
   ), // KIR
+  227: (
+    'ms',
+    [
+      'Suarta',
+      'Sudarsana',
+      'Adnyana',
+      'Arsana',
+      'Astawa',
+      'Sukerta',
+      'Suputra',
+      'Parwata',
+      'Merta',
+      'Wiguna',
+    ],
+    [
+      'Wayan',
+      'Made',
+      'Nyoman',
+      'Ketut',
+      'Putu',
+      'Kadek',
+      'Komang',
+      'Gede',
+    ],
+  ), // BAL
 };

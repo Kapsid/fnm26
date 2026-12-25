@@ -24201,6 +24201,39 @@ class AppLocalizationsFr extends AppLocalizations {
       'L’océan est vaste et la route était longue. La génération suivante reprendra la mer là où tu t’es arrêté.';
 
   @override
+  String get campaignBaliTitle => 'L’île des dieux';
+
+  @override
+  String get campaignBaliTwist =>
+      'Bali, province indonésienne où des investisseurs étrangers ont injecté des fonds, rejoint l’Asie pour dix cycles';
+
+  @override
+  String get campaignBaliIntro =>
+      'Des temples, des rizières en terrasses et du surf. Bali est l’île la plus célèbre d’Indonésie, mais elle n’a jamais aligné sa propre sélection. La voici qui rejoint l’Asie aux côtés de l’Indonésie, un peu moins forte que la sélection nationale, et des investisseurs étrangers ont injecté des fonds dans sa fédération. L’académie et les bureaux démarrent aux niveaux 3 et 4, là où une équipe de son rang commencerait au niveau 2. Ce cadeau n’est pas éternel pour autant, car un bâtiment privé de financement se dégrade comme les autres. Les matchs à domicile se jouent à Gianyar, au pied des volcans. Dix cycles pour gagner le Championnat d’Asie du Sud-Est, atteindre un Championnat du monde et remporter le Championnat d’Asie.';
+
+  @override
+  String get campaignBaliGoal =>
+      'Offrir à Bali un Championnat d’Asie du Sud-Est';
+
+  @override
+  String get campaignStars1Bali => 'Gagner un Championnat d’Asie du Sud-Est';
+
+  @override
+  String get campaignStars2Bali =>
+      'Atteindre la phase finale d’un Championnat du monde';
+
+  @override
+  String get campaignStars3Bali => 'Gagner un Championnat d’Asie';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'De Denpasar à Singaraja, le gamelan a joué jusque tard dans la nuit. L’île des dieux tient ses héros.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'L’argent des investisseurs est dépensé et l’île attend encore. La prochaine équipe partira de ce que tu as bâti.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours heures d\'avion avant le match';
   }

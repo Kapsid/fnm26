@@ -189,6 +189,17 @@ CampaignWords campaignWords(AppLocalizations l, CampaignDef def) =>
           l.campaignStars3Kiribati,
         ],
       ),
+      'bali' => (
+        title: l.campaignBaliTitle,
+        twist: l.campaignBaliTwist,
+        intro: l.campaignBaliIntro,
+        goal: l.campaignBaliGoal,
+        stars: [
+          l.campaignStars1Bali,
+          l.campaignStars2Bali,
+          l.campaignStars3Bali,
+        ],
+      ),
       _ => (
         title: l.campaignTransplantTitle,
         twist: l.campaignTransplantTwist,
@@ -213,26 +224,28 @@ String? campaignRuleText(AppLocalizations l, CampaignDef def) =>
 
 /// The board's and the press's word on a settled run of [def], under its
 /// stamp: [stars] above 0 is the success line. Null for a campaign with
-/// none (every one but the Fallen Giant, Antarctica XI, the Long Road and
-/// the Frigatebirds).
-String? campaignVerdictLine(AppLocalizations l, CampaignDef def, int stars) =>
-    switch (def.id) {
-      'fallenGiant' =>
-        stars > 0
-            ? l.campaignVerdictFallenGiantWon
-            : l.campaignVerdictFallenGiantLost,
-      'antarctica' =>
-        stars > 0
-            ? l.campaignVerdictAntarcticaWon
-            : l.campaignVerdictAntarcticaLost,
-      'siberia' =>
-        stars > 0 ? l.campaignVerdictSiberiaWon : l.campaignVerdictSiberiaLost,
-      'kiribati' =>
-        stars > 0
-            ? l.campaignVerdictKiribatiWon
-            : l.campaignVerdictKiribatiLost,
-      _ => null,
-    };
+/// none (every one but the Fallen Giant, Antarctica XI, the Long Road, the
+/// Frigatebirds and Island of the Gods).
+String? campaignVerdictLine(
+  AppLocalizations l,
+  CampaignDef def,
+  int stars,
+) => switch (def.id) {
+  'fallenGiant' =>
+    stars > 0
+        ? l.campaignVerdictFallenGiantWon
+        : l.campaignVerdictFallenGiantLost,
+  'antarctica' =>
+    stars > 0
+        ? l.campaignVerdictAntarcticaWon
+        : l.campaignVerdictAntarcticaLost,
+  'siberia' =>
+    stars > 0 ? l.campaignVerdictSiberiaWon : l.campaignVerdictSiberiaLost,
+  'kiribati' =>
+    stars > 0 ? l.campaignVerdictKiribatiWon : l.campaignVerdictKiribatiLost,
+  'bali' => stars > 0 ? l.campaignVerdictBaliWon : l.campaignVerdictBaliLost,
+  _ => null,
+};
 
 /// A campaign's rule (see [campaignRuleText]) as its brief shows it: an
 /// outlined note between the story and the goal, so it is read before the

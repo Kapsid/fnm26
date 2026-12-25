@@ -24207,6 +24207,40 @@ class AppLocalizationsPl extends AppLocalizations {
       'Ocean jest szeroki, a droga była długa. Następne pokolenie wypłynie stamtąd, gdzie skończyłeś.';
 
   @override
+  String get campaignBaliTitle => 'Wyspa bogów';
+
+  @override
+  String get campaignBaliTwist =>
+      'Bali, indonezyjska prowincja, w którą zagraniczni inwestorzy włożyli pieniądze, dołącza do Azji na dziesięć cykli';
+
+  @override
+  String get campaignBaliIntro =>
+      'Świątynie, tarasy ryżowe i surfing. Bali to najsłynniejsza wyspa Indonezji, ale nigdy nie miała własnej reprezentacji. Teraz dołącza do Azji obok Indonezji, nieco słabsza od kadry całego kraju, a zagraniczni inwestorzy wpompowali pieniądze w jej związek. Akademia i biura startują z poziomów 3 i 4, podczas gdy drużyna z jej miejsca w rankingu zaczynałaby od 2. To jednak nie jest dar na zawsze: budynek bez pieniędzy niszczeje jak każdy inny. Mecze u siebie rozgrywane są w Gianyar, u stóp wulkanów. Dziesięć cykli, by wygrać mistrzostwa Azji Południowo-Wschodniej, awansować na mistrzostwa świata i wygrać mistrzostwa Azji.';
+
+  @override
+  String get campaignBaliGoal =>
+      'Wywalczyć dla Bali mistrzostwo Azji Południowo-Wschodniej';
+
+  @override
+  String get campaignStars1Bali =>
+      'Wygrać mistrzostwa Azji Południowo-Wschodniej';
+
+  @override
+  String get campaignStars2Bali =>
+      'Awansować na turniej finałowy mistrzostw świata';
+
+  @override
+  String get campaignStars3Bali => 'Wygrać mistrzostwa Azji';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'Od Denpasaru po Singaraję gamelan grał do późnej nocy. Wyspa bogów ma swoich bohaterów.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'Pieniądze inwestorów się skończyły, a wyspa wciąż czeka. Następna drużyna zacznie od tego, co zbudowałeś.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours godzin w powietrzu przed meczem';
   }

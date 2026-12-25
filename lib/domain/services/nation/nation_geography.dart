@@ -254,6 +254,8 @@ abstract final class NationGeography {
     'SIB': 'northAsia',
     // Kiribati, a dormant nation: the atolls of the central Pacific.
     'KIR': 'micronesia',
+    // Bali, a dormant nation: an island province of Indonesia.
+    'BAL': 'southeastAsia',
   };
 
   /// The subregion for [code], falling back to [fallback] (e.g. the

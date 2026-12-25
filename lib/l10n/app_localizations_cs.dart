@@ -24379,6 +24379,39 @@ class AppLocalizationsCs extends AppLocalizations {
       'Oceán je široký a cesta byla dlouhá. Další generace vypluje tam, kde jsi skončil.';
 
   @override
+  String get campaignBaliTitle => 'Ostrov bohů';
+
+  @override
+  String get campaignBaliTwist =>
+      'Bali, indonéská provincie, do které vložili peníze zahraniční investoři, vstupuje do Asie, na deset cyklů';
+
+  @override
+  String get campaignBaliIntro =>
+      'Chrámy, rýžové terasy a surf. Bali je nejznámější ostrov Indonésie, ale vlastní tým nikdy nepostavilo. Teď vstupuje do Asie vedle Indonésie, o něco slabší než celostátní výběr, a zahraniční investoři nalili do jeho svazu peníze. Akademie a kanceláře začínají na úrovni 3 a 4, kde by tým jeho postavení začínal na 2. Dar to ale není navždy: budova, do které nejdou peníze, chátrá jako každá jiná. Domácí zápasy se hrají v Gianyaru pod sopkami. Deset cyklů na vítězství na mistrovství jihovýchodní Asie, postup na mistrovství světa a titul mistra Asie.';
+
+  @override
+  String get campaignBaliGoal =>
+      'Dovést Bali k titulu na mistrovství jihovýchodní Asie';
+
+  @override
+  String get campaignStars1Bali => 'Vyhrát mistrovství jihovýchodní Asie';
+
+  @override
+  String get campaignStars2Bali =>
+      'Účast na závěrečném turnaji mistrovství světa';
+
+  @override
+  String get campaignStars3Bali => 'Vyhrát mistrovství Asie';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'Od Denpasaru po Singaraju hrál gamelan do noci. Ostrov bohů má své hrdiny.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'Peníze investorů jsou utracené a ostrov čeká dál. Příští tým začne tam, co jsi postavil.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours hodin ve vzduchu před zápasem';
   }

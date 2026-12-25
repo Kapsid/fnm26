@@ -54,6 +54,7 @@ void main() {
         worldRuns: const <({int ordinal, bool over})>[],
         nationsCupRun: null,
         milestones: null,
+        regionalTitles: const <int>{},
       ),
     ),
   ];
@@ -277,6 +278,7 @@ void main() {
             worldRuns: const <({int ordinal, bool over})>[],
             nationsCupRun: null,
             milestones: null,
+            regionalTitles: const <int>{},
           ),
         ),
       ],
@@ -338,6 +340,7 @@ void main() {
           goal == CampaignGoal.pointThenWinThenFinalRound ||
           goal == CampaignGoal.outOfGroupThenWorldThenKnockout ||
           goal == CampaignGoal.firstWinThenContinentalThenKnockout ||
+          goal == CampaignGoal.regionalThenWorldThenContinental ||
           goal == CampaignGoal.titleTreble) {
         continue;
       }
@@ -399,14 +402,24 @@ void main() {
       campaignRunCounts(CampaignGoal.qualifyBothThenTitle, 'FRIENDLY'),
       isFalse,
     );
-    // The Fallen Giant, Antarctica XI and the Frigatebirds: every
-    // competitive match too.
+    // The Fallen Giant, Antarctica XI, the Frigatebirds and Island of the
+    // Gods: every competitive match too, a regional cup's included.
     for (final goal in [
       CampaignGoal.qualifyWorldThenSemiThenTitle,
       CampaignGoal.pointThenWinThenFinalRound,
       CampaignGoal.firstWinThenContinentalThenKnockout,
+      CampaignGoal.regionalThenWorldThenContinental,
     ]) {
-      for (final round in [null, 'CQ', 'NGROUP', 'OFINAL', 'ICSF', 'SF']) {
+      for (final round in [
+        null,
+        'CQ',
+        'NGROUP',
+        'OFINAL',
+        'ICSF',
+        'SF',
+        'XAGROUP',
+        'XAFL2',
+      ]) {
         expect(campaignRunCounts(goal, round), isTrue, reason: '$goal $round');
       }
       expect(campaignRunCounts(goal, 'FRIENDLY'), isFalse);

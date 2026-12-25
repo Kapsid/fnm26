@@ -177,3 +177,20 @@ int firstWinThenContinentalThenKnockoutStars({
     : won
     ? 1
     : 0;
+
+/// Stars for Island of the Gods (Bali's), each judged across all the
+/// campaign's cycles: the regional cup won ([wonRegional]) is one, a place
+/// at a World Championship finals ([qualifiedWorld]) two, the continental
+/// championship won ([wonContinental]) three. The highest tier reached
+/// counts on its own: an Asian title without a regional one is still three.
+int regionalThenWorldThenContinentalStars({
+  required bool wonRegional,
+  required bool qualifiedWorld,
+  required bool wonContinental,
+}) => wonContinental
+    ? 3
+    : qualifiedWorld
+    ? 2
+    : wonRegional
+    ? 1
+    : 0;

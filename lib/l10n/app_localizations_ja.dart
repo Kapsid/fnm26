@@ -23169,6 +23169,36 @@ class AppLocalizationsJa extends AppLocalizations {
       '海は広く、道のりは長かった。次の世代が、あなたの止まった場所から船出する。';
 
   @override
+  String get campaignBaliTitle => '神々の島';
+
+  @override
+  String get campaignBaliTwist => '外国の投資家が資金を注ぎ込んだインドネシアの州バリが、10サイクルの間アジアに加盟';
+
+  @override
+  String get campaignBaliIntro =>
+      '寺院、棚田、そしてサーフィン。バリはインドネシアで最も有名な島だが、自前の代表チームを持ったことは一度もない。今、インドネシアと並んでアジアに加盟する。国の代表よりわずかに弱いが、外国の投資家が連盟に資金を注ぎ込んだ。アカデミーと事務所はレベル3と4から始まる。同じ順位のチームならレベル2からだ。ただしこの贈り物は永遠ではない。資金のない施設は他と同じように衰えていく。ホームゲームは火山のふもと、ギャニャールで行われる。10サイクルで東南アジア選手権を制し、世界選手権に出場し、アジア選手権を制しよう。';
+
+  @override
+  String get campaignBaliGoal => 'バリに東南アジア選手権のタイトルをもたらす';
+
+  @override
+  String get campaignStars1Bali => '東南アジア選手権で優勝する';
+
+  @override
+  String get campaignStars2Bali => '世界選手権本大会に出場する';
+
+  @override
+  String get campaignStars3Bali => 'アジア選手権で優勝する';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'デンパサールからシンガラジャまで、ガムランは夜更けまで鳴り響いた。神々の島に英雄が生まれた。';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      '投資家の資金は尽き、島はまだ待ち続ける。次のチームは、あなたが築いたところから始まる。';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '試合前に$hours時間の空の旅';
   }
