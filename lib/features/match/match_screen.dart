@@ -31,6 +31,7 @@ import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
+import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/federation/sponsors.dart' show Sponsor;
 import 'package:fnm/domain/services/match/attendance.dart';
@@ -3052,6 +3053,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                           ncMarks:
                               hub.groupNcMarksFor?.call(t.now) ??
                               hub.groupNcMarks,
+                          ncTopLeague:
+                              NationsCup.tierOfGroupName(hubGroup.name) == 0,
                         )
                       : null,
                 );

@@ -1181,10 +1181,15 @@ class _GroupTable extends StatelessWidget {
           _standingRow(i + 1, group.standings[i]),
         if (ncMarks case final m?) ...[
           const SizedBox(height: AppSpacing.sm),
-          NcZoneLegend(
-            topLeague: NationsCup.tierOfGroupName(group.name) == 0,
-            marks: [for (final s in group.standings) ?m[s.nationId]],
-          ),
+          if (NationsCup.tierOfGroupName(group.name) == 0)
+            NcZoneLegend(
+              topMarks: [for (final s in group.standings) ?m[s.nationId]],
+              route: zone?.ncRoute ?? NcTopRoute.finalsFour,
+            )
+          else
+            NcZoneLegend(
+              marks: [for (final s in group.standings) ?m[s.nationId]],
+            ),
         ] else if (zone case final z?) ...[
           const SizedBox(height: AppSpacing.sm),
           ZoneLegend(

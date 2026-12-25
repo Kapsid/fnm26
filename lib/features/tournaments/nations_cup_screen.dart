@@ -266,6 +266,11 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
     };
     // North America on the real 2026-27 shape marks its own way (see
     // NaNationsCup.zoneStatus).
+    final route = v.na27
+        ? NcTopRoute.na27
+        : v.naRoute?.realShape ?? false
+        ? NcTopRoute.naQuarterFinals
+        : NcTopRoute.finalsFour;
     final marks = v.na27
         ? NaNationsCup.zoneStatus([
             for (final g in v.groups) (name: g.name, standings: g.standings),
@@ -276,6 +281,7 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
             drawn: v.hasPlayoffs && v.playoffLegs.isNotEmpty
                 ? NationsCup.tiesFromLegs(v.playoffLegs, (id) => tierOf[id])
                 : null,
+            topTwo: route == NcTopRoute.naQuarterFinals,
           );
     return _LeagueTabs(
       capitals: grid,
@@ -357,11 +363,16 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
               ],
             // Under the tables, one line: what the colours mean.
             NcZoneLegend(
-              topLeague: tier == 0,
-              topLabel: v.na27 ? l.tourContQuarterFinals : null,
+              route: route,
+              topMarks: [
+                if (tier == 0)
+                  for (final g in shown)
+                    for (final s in g.standings) ?marks[s.nationId],
+              ],
               marks: [
-                for (final g in shown)
-                  for (final s in g.standings) ?marks[s.nationId],
+                if (tier != 0)
+                  for (final g in shown)
+                    for (final s in g.standings) ?marks[s.nationId],
               ],
             ),
             const SizedBox(height: AppSpacing.md),

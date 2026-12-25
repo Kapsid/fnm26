@@ -151,12 +151,13 @@ void main() {
     final container = booted.container;
     final nations = booted.nations;
     await container.read(seedLoaderProvider).ensureSeeded();
-    const conf = Confederation.northAmerica;
-    // Outside the sixteen the Gold Cup takes but inside the pots a group's
-    // top half is drawn from, so the brief is the bottom rung: the qualifying
-    // campaign itself. (Further down there is no brief at all.)
+    const conf = Confederation.europe;
+    // Outside the twenty-four the European Championship takes but inside the
+    // pots a group's top half is drawn from, so the brief is the bottom rung:
+    // the qualifying campaign itself. (Further down there is no brief at
+    // all.)
     final player = (nations.where((n) => n.confederation == conf).toList()
-      ..sort((a, b) => a.ranking.compareTo(b.ranking)))[18];
+      ..sort((a, b) => a.ranking.compareTo(b.ranking)))[30];
     final career =
         (await container
                 .read(careerServiceProvider)
@@ -173,6 +174,20 @@ void main() {
     final season = container.read(seasonServiceProvider);
     await comp.markDrawWatched(career.id, career.cyclePointer, budgetSetupKind);
 
+    // Qualifying is drawn on the calendar, not with the career: step to it.
+    // (North America, which this used to play, has had no qualifying groups
+    // since its championship took its field from the Nations Cup's
+    // quarter-finals and a preliminary round in 1.2.2.)
+    for (var i = 0; i < 400; i++) {
+      final drawn = await comp.fixturesByRound(
+        career.id,
+        'CQ',
+        kind: CompetitionKind.continentalQualifying,
+        confederation: conf,
+      );
+      if (drawn.isNotEmpty) break;
+      await season.advance(career.id);
+    }
     final myGroup = (await comp.tournamentGroupTables(
       career.id,
       CompetitionKind.continentalQualifying,
