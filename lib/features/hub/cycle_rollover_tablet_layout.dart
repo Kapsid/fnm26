@@ -370,6 +370,7 @@ class _IncomeStepTablet extends ConsumerWidget {
                   nationId: state._selected,
                   interactive: true,
                 ),
+                RegionalBidStatusCard(careerId: careerId),
                 Text(
                   l.hubBudgetIntro,
                   style: AppTypography.bodySmall.copyWith(

@@ -6165,5 +6165,20 @@
   "hubStadiumCapped": "上限{cap}(中央分配金の5分の1)",
   "st2GateNetNote": "1試合あたり約{amount}が協会に入ります。残りの入場料は試合の運営に充てられます。スタジアム維持費はサイクル終了時に差し引かれます。",
   "campusFadingShort": "レベル{level}から低下中:維持するには今サイクルの部門予算が{amount}不足しています",
-  "hostBidAloneNeeds": "単独で招致するには:"
+  "hostBidAloneNeeds": "単独で招致するには:",
+  "regionalBidSectionTitle": "地域カップの開催",
+  "regionalBidOpensOn": "招致の受付開始は{date}です。",
+  "regionalBidOpenUntil": "招致の受付は{date}までです。",
+  "regionalBidDecidedOn": "開催国は{date}に発表されます。",
+  "regionalBidBlurb": "カップの加盟国は持ち回りで開催し、招致が権利を勝ち取らない限り、次の順番の国が開催します。スタジアムが初期の確率を与え、資金がそれを上げます。賭け金は当落にかかわらず今支払います。",
+  "regionalBidPrize": "当選すればカップはあなたのスタジアムで開催されます。自国の試合はホーム、すぐに{amount}の一時交付金、カップ終了後に全試合の入場料収入が入ります。",
+  "regionalBidPrizeJoint": "当選すれば{nation}と共同開催です。交付金のあなたの取り分{amount}をすぐに、カップ終了後に入場料収入の半分を受け取ります。",
+  "regionalBidPartnerBlurb": "このカップは隣国同士の共同開催の例があります。ほかの加盟国と共同で招致できます。両国のスタジアムが数えられ、当選すれば両国が開催国になります。",
+  "regionalBidWonNote": "招致成功。開催国: {hosts}。",
+  "regionalBidLostNote": "招致失敗。開催国: {hosts}。",
+  "regionalBidRotation": "開催の順番が回ってきました。この大会はあなたの国で開催されます。",
+  "regionalBidWonBody": "カップは我々のスタジアムで開催され、試合はホームで戦えます。開催の一時交付金{amount}はすでに協会の資金に入り、入場料収入はカップ終了後に入ります。",
+  "regionalBidWonJointBody": "{hosts}がカップを共同開催し、我々の試合はホームで戦えます。開催交付金の取り分{amount}はすでに協会の資金に入り、入場料収入の半分はカップ終了後に入ります。",
+  "regionalHostIncomeTitle": "開催収入: {competition} {year}",
+  "regionalHostIncomeBody": "開催試合数: {count}。協会への入場料収入: {amount}。"
 }

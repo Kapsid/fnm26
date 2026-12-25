@@ -29,6 +29,7 @@ import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/federation/host_bid_providers.dart';
 import 'package:fnm/features/federation/host_bid_screen.dart';
 import 'package:fnm/features/federation/investment_editor.dart';
+import 'package:fnm/features/federation/regional_bid_screen.dart';
 import 'package:fnm/features/federation/sponsor_card.dart';
 import 'package:fnm/features/hub/board_objectives_screen.dart';
 import 'package:fnm/features/hub/cycle_review_providers.dart';
@@ -609,6 +610,9 @@ class _CycleRolloverScreenState extends ConsumerState<CycleRolloverScreen> {
                       nationId: _selected,
                       interactive: true,
                     ),
+                    // The regional cups' bids: open through the cycle, on
+                    // their own dates, alongside the cycle's.
+                    RegionalBidStatusCard(careerId: widget.careerId),
                     Text(
                       l.hubBudgetIntro,
                       style: AppTypography.bodySmall.copyWith(

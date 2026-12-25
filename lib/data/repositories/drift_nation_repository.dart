@@ -9,6 +9,8 @@ import 'package:fnm/data/seed/seed_loader.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/nation_repository.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
+import 'package:fnm/domain/services/competition/regional_cups.dart';
+import 'package:fnm/domain/services/competition/regional_host_bids.dart';
 import 'package:fnm/domain/services/nation/dormant_nations.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
 
@@ -122,7 +124,8 @@ class DriftNationRepository implements NationRepository {
                       t.kind.like('${HostBidding.rules3Prefix}%') |
                       t.kind.like('${HostBidding.forcedWcPrefix}%') |
                       t.kind.like('${HostBidding.forcedContPrefix}%') |
-                      t.kind.like('${HostBidding.edition2Prefix}%')),
+                      t.kind.like('${HostBidding.edition2Prefix}%') |
+                      t.kind.like('${RegionalBidResult.prefix}%')),
             ))
             .get();
     if (rows.isEmpty) return world;
@@ -133,6 +136,26 @@ class DriftNationRepository implements NationRepository {
     final edition2 = <int>{};
     final partners = <HostBidPartnerMarker>[];
     for (final r in rows) {
+      // A won regional bid rides on its host (and co-host): the cup's host
+      // for that edition (see `RegionalCups.hostOf`).
+      if (RegionalBidResult.decode(r.kind) case final res?) {
+        final cup = res.cup;
+        if (res.won && cup != null) {
+          (byNation[res.nationId] ??= {})[RegionalCups.wonHostKey(
+                cup,
+                res.year,
+              )] =
+              1;
+          if (res.partnerId != 0) {
+            (byNation[res.partnerId] ??= {})[RegionalCups.coHostKey(
+                  cup,
+                  res.year,
+                )] =
+                1;
+          }
+        }
+        continue;
+      }
       if (HostBidding.decodeEdition2(r.kind) case final cycle?) {
         edition2.add(cycle);
         continue;

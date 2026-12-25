@@ -6165,5 +6165,20 @@
   "hubStadiumCapped": "Obmedzené na {cap}, pätinu centrálnych dotácií",
   "st2GateNetNote": "Zväzu zostane zhruba {amount} na zápas; zvyšok vstupného pokryje náklady na jeho usporiadanie. Údržba štadiónov sa odpočíta na konci cyklu.",
   "campusFadingShort": "Klesá z úrovne {level}: na jej udržanie chýba rozpočtu oddelenia v tomto cykle {amount}",
-  "hostBidAloneNeeds": "Na samostatnú kandidatúru:"
+  "hostBidAloneNeeds": "Na samostatnú kandidatúru:",
+  "regionalBidSectionTitle": "Usporiadanie regionálnych pohárov",
+  "regionalBidOpensOn": "Kandidatúry sa otvárajú {date}.",
+  "regionalBidOpenUntil": "Kandidatúry sú otvorené do {date}.",
+  "regionalBidDecidedOn": "Usporiadateľ bude oznámený {date}.",
+  "regionalBidBlurb": "Členovia pohára sa v usporadúvaní striedajú a usporadúva ten, kto je na rade, ak právo nezíska kandidatúra. Vaše štadióny vám dajú východiskovú šancu a peniaze ju zvýšia. Vklad sa platí hneď, či vyhráte, alebo nie.",
+  "regionalBidPrize": "Keď vyhráte, pohár sa hrá na vašich štadiónoch: svoje zápasy hráte doma, hneď dostanete jednorazový príspevok {amount} a po skončení pohára vstupné zo všetkých zápasov.",
+  "regionalBidPrizeJoint": "Keď vyhráte, usporadúvate spolu s krajinou {nation}: hneď dostanete svoj podiel príspevku, {amount}, a po skončení pohára polovicu vstupného.",
+  "regionalBidPartnerBlurb": "Tento pohár už usporiadali dvaja susedia spoločne. Kandidujte s ďalším členom: počítajú sa štadióny oboch krajín a pri výhre usporadúvajú obe.",
+  "regionalBidWonNote": "Kandidatúra vyšla. Usporiadatelia: {hosts}.",
+  "regionalBidLostNote": "Kandidatúra nevyšla. Usporiadatelia: {hosts}.",
+  "regionalBidRotation": "Ste na rade v rotácii usporiadateľov: tento ročník usporadúvate vy.",
+  "regionalBidWonBody": "Pohár sa bude hrať na našich štadiónoch a svoje zápasy odohráme doma. Jednorazový príspevok na usporiadanie {amount} je už v prostriedkoch zväzu a vstupné príde po skončení pohára.",
+  "regionalBidWonJointBody": "{hosts} usporiadajú pohár spoločne a svoje zápasy odohráme doma. Náš podiel príspevku na usporiadanie, {amount}, je už v prostriedkoch zväzu a naša polovica vstupného príde po skončení pohára.",
+  "regionalHostIncomeTitle": "Príjem z usporiadania: {competition} {year}",
+  "regionalHostIncomeBody": "Odohraných zápasov: {count}. Vstupné pre zväz: {amount}."
 }

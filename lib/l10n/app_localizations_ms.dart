@@ -24359,4 +24359,74 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'Untuk membida sendirian:';
+
+  @override
+  String get regionalBidSectionTitle => 'Tuan rumah piala serantau';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Bidaan dibuka pada $date.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Bidaan dibuka sehingga $date.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'Tuan rumah diumumkan pada $date.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'Ahli piala bergilir menjadi tuan rumah, dan yang seterusnya dalam giliran menjadi tuan rumah melainkan bidaan memenangi hak itu. Stadium anda memberi peluang permulaan dan wang menambahnya. Taruhan dibayar sekarang, menang atau tidak.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Jika menang, piala dimainkan di stadium anda: perlawanan anda di laman sendiri, geran sekali sahaja $amount serta-merta, dan hasil tiket setiap perlawanan selepas piala tamat.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Jika menang, anda menjadi tuan rumah bersama $nation: bahagian anda daripada geran, $amount, serta-merta, dan separuh hasil tiket selepas piala tamat.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Piala ini pernah dianjurkan oleh dua jiran bersama. Bida dengan ahli lain: stadium kedua-dua negara dikira, dan jika menang, kedua-duanya menjadi tuan rumah.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Bidaan menang. Tuan rumah: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Bidaan kalah. Tuan rumah: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'Giliran anda dalam putaran: anda menjadi tuan rumah edisi ini.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'Piala akan dimainkan di stadium kita dan kita bermain di laman sendiri. Geran tuan rumah sekali sahaja sebanyak $amount kini dalam dana persekutuan, dan hasil tiket menyusul selepas piala tamat.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts akan menganjurkan piala bersama dan kita bermain di laman sendiri. Bahagian kita daripada geran, $amount, kini dalam dana persekutuan, dan separuh hasil tiket kita menyusul selepas piala tamat.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Pendapatan tuan rumah: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Perlawanan dianjurkan: $count. Hasil tiket untuk persekutuan: $amount.';
+  }
 }

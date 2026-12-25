@@ -6165,5 +6165,20 @@
   "hubStadiumCapped": "Limitado a {cap}, um quinto do financiamento central",
   "st2GateNetNote": "Cerca de {amount} por jogo chegam à federação; o resto da bilheteira paga a organização. A manutenção dos estádios é descontada no fim do ciclo.",
   "campusFadingShort": "Descendo do nível {level}: faltam {amount} ao orçamento do departamento neste ciclo para mantê-lo",
-  "hostBidAloneNeeds": "Para se candidatar sozinho:"
+  "hostBidAloneNeeds": "Para se candidatar sozinho:",
+  "regionalBidSectionTitle": "Sede de taças regionais",
+  "regionalBidOpensOn": "As candidaturas abrem a {date}.",
+  "regionalBidOpenUntil": "As candidaturas estão abertas até {date}.",
+  "regionalBidDecidedOn": "A sede é anunciada a {date}.",
+  "regionalBidBlurb": "Os membros da taça revezam-se na organização, e organiza o próximo da lista, a não ser que uma candidatura ganhe o direito. Os seus estádios dão-lhe uma probabilidade inicial e o dinheiro aumenta-a. A aposta é paga já, ganhe ou não.",
+  "regionalBidPrize": "Se vencer, a taça joga-se nos seus estádios: os seus jogos em casa, um apoio único de {amount} de imediato e a bilheteira de todos os jogos no fim da taça.",
+  "regionalBidPrizeJoint": "Se vencer, organiza com {nation}: a sua parte do apoio, {amount}, de imediato, e metade da bilheteira no fim da taça.",
+  "regionalBidPartnerBlurb": "Esta taça já foi organizada por dois vizinhos em conjunto. Candidate-se com outro membro: contam os estádios dos dois países e, se vencerem, ambos organizam.",
+  "regionalBidWonNote": "Candidatura vencida. Sedes: {hosts}.",
+  "regionalBidLostNote": "Candidatura perdida. Sedes: {hosts}.",
+  "regionalBidRotation": "É a sua vez na rotação: organiza esta edição.",
+  "regionalBidWonBody": "A taça será jogada nos nossos estádios e jogaremos em casa. Um apoio único de {amount} pela organização já está nos fundos da federação, e a bilheteira chegará no fim da taça.",
+  "regionalBidWonJointBody": "{hosts} organizarão a taça em conjunto e jogaremos em casa. A nossa parte do apoio, {amount}, já está nos fundos da federação, e a nossa metade da bilheteira chegará no fim da taça.",
+  "regionalHostIncomeTitle": "Receitas como sede: {competition} {year}",
+  "regionalHostIncomeBody": "Jogos organizados: {count}. Bilheteira para a federação: {amount}."
 }

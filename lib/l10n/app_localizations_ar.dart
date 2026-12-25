@@ -24707,4 +24707,74 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'للترشح منفردًا:';
+
+  @override
+  String get regionalBidSectionTitle => 'استضافة الكؤوس الإقليمية';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'تُفتح الملفات في ⁦$date⁩.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'الملفات مفتوحة حتى ⁦$date⁩.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'يُعلن المستضيف في ⁦$date⁩.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'يتناوب أعضاء الكأس على استضافتها، ويستضيفها صاحب الدور التالي ما لم يفز ملف بالحق. ملاعبك تمنحك فرصة أولية والمال يزيدها. يُدفع المبلغ الآن، سواء فزت أم لا.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'افز، وتُقام الكأس على ملاعبك: مبارياتك على أرضك، ومنحة لمرة واحدة بقيمة ⁦$amount⁩ فورًا، وإيرادات التذاكر لكل المباريات بعد انتهاء الكأس.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'افز، وتستضيف مع $nation: حصتك من المنحة ⁦$amount⁩ فورًا، ونصف إيرادات التذاكر بعد انتهاء الكأس.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'استضاف جاران هذه الكأس معًا من قبل. تقدّم بملف مع عضو آخر: تُحتسب ملاعب البلدين، وإذا فزتما يستضيف كلاهما.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'فاز الملف. المستضيفون: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'خسر الملف. المستضيفون: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'حان دورك في التناوب: أنت تستضيف هذه النسخة.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'ستُقام الكأس على ملاعبنا ونلعب مبارياتنا على أرضنا. منحة استضافة لمرة واحدة بقيمة ⁦$amount⁩ أصبحت في أموال الاتحاد، وتأتي إيرادات التذاكر بعد انتهاء الكأس.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts سيستضيفون الكأس معًا ونلعب مبارياتنا على أرضنا. حصتنا من منحة الاستضافة ⁦$amount⁩ أصبحت في أموال الاتحاد، ويأتي نصفنا من إيرادات التذاكر بعد انتهاء الكأس.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'دخل الاستضافة: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'المباريات المستضافة: ⁦$count⁩. إيرادات التذاكر للاتحاد: ⁦$amount⁩.';
+  }
 }

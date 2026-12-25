@@ -6165,5 +6165,20 @@
   "hubStadiumCapped": "Limitato a {cap}, un quinto dei fondi centrali",
   "st2GateNetNote": "Circa {amount} a partita arrivano alla federazione; il resto dell'incasso paga l'organizzazione. La manutenzione degli stadi si sottrae a fine ciclo.",
   "campusFadingShort": "Scende dal livello {level}: al budget del reparto mancano {amount} in questo ciclo per mantenerlo",
-  "hostBidAloneNeeds": "Per candidarsi da soli:"
+  "hostBidAloneNeeds": "Per candidarsi da soli:",
+  "regionalBidSectionTitle": "Ospitare le coppe regionali",
+  "regionalBidOpensOn": "Le candidature si aprono il {date}.",
+  "regionalBidOpenUntil": "Le candidature sono aperte fino al {date}.",
+  "regionalBidDecidedOn": "Il paese ospitante viene annunciato il {date}.",
+  "regionalBidBlurb": "I membri della coppa la ospitano a turno, e ospita chi è il prossimo, a meno che una candidatura non vinca il diritto. I tuoi stadi ti danno una probabilità di partenza e il denaro la aumenta. La posta si paga subito, che tu vinca o no.",
+  "regionalBidPrize": "Se vinci, la coppa si gioca nei tuoi stadi: le tue partite in casa, un contributo unico di {amount} subito e gli incassi di tutte le partite a coppa finita.",
+  "regionalBidPrizeJoint": "Se vinci, ospiti insieme a {nation}: la tua quota del contributo, {amount}, subito, e metà degli incassi a coppa finita.",
+  "regionalBidPartnerBlurb": "Questa coppa è già stata ospitata da due vicini insieme. Candidati con un altro membro: contano gli stadi di entrambe le nazioni e, se vincete, ospitate entrambi.",
+  "regionalBidWonNote": "Candidatura vinta. Ospitanti: {hosts}.",
+  "regionalBidLostNote": "Candidatura persa. Ospitanti: {hosts}.",
+  "regionalBidRotation": "Tocca a te nella rotazione: ospiti questa edizione.",
+  "regionalBidWonBody": "La coppa si giocherà nei nostri stadi e giocheremo in casa. Un contributo unico di {amount} per l'organizzazione è ora nei fondi della federazione, e gli incassi arriveranno a coppa finita.",
+  "regionalBidWonJointBody": "{hosts} ospiteranno la coppa insieme e giocheremo in casa. La nostra quota del contributo, {amount}, è ora nei fondi della federazione, e la nostra metà degli incassi arriverà a coppa finita.",
+  "regionalHostIncomeTitle": "Incassi da paese ospitante: {competition} {year}",
+  "regionalHostIncomeBody": "Partite ospitate: {count}. Incassi per la federazione: {amount}."
 }

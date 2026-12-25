@@ -40,6 +40,7 @@ import 'package:fnm/features/editor/trophy_section_screen.dart';
 import 'package:fnm/features/federation/budget_setup_screen.dart';
 import 'package:fnm/features/federation/finances_screen.dart';
 import 'package:fnm/features/federation/host_bid_screen.dart';
+import 'package:fnm/features/federation/regional_bid_screen.dart';
 import 'package:fnm/features/federation/national_stadiums_screen.dart';
 import 'package:fnm/features/federation/naturalization_screen.dart';
 import 'package:fnm/features/federation/naturalization_scout_screen.dart';
@@ -362,6 +363,10 @@ abstract final class Routes {
   /// A bid to host the next cycle's championship. Expects
   /// `?careerId=&comp=` (`wc` or `cont`).
   static const hostBid = '/host-bid';
+
+  /// A bid to host a regional cup's next edition. Expects
+  /// `?careerId=&cup=` (the cup's round letter).
+  static const regionalBid = '/regional-bid';
 
   /// The nation's national stadiums: upgrades and new builds. Expects
   /// `?careerId=`.
@@ -1156,6 +1161,14 @@ final routerProvider = Provider<GoRouter>((ref) {
           nationId: int.tryParse(state.uri.queryParameters['nation'] ?? ''),
         );
       },
+    ),
+    GoRoute(
+      path: Routes.regionalBid,
+      builder: (context, state) => RegionalBidScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+        cupLetter: state.uri.queryParameters['cup'] ?? '',
+      ),
     ),
     GoRoute(
       path: Routes.stadiums,

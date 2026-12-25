@@ -23530,4 +23530,73 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => '若要单独申办：';
+
+  @override
+  String get regionalBidSectionTitle => '地区杯赛的主办';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return '申办将于$date开放。';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return '申办开放至$date。';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return '主办国将于$date公布。';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      '杯赛成员轮流主办，除非有申办赢得主办权，否则由下一个轮到的成员主办。你的球场带来起始概率，资金会提高它。投入现在就要支付，无论成功与否。';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return '申办成功，杯赛将在你的球场举行：你的比赛在主场进行，立即获得一笔$amount的一次性拨款，杯赛结束后再获得所有比赛的门票收入。';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return '申办成功，你将与$nation联合主办：立即获得你那一份拨款$amount，杯赛结束后获得一半门票收入。';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      '这项杯赛曾由两个邻国联合主办。与另一成员联合申办：两国的球场都会计入，成功后两国都是主办国。';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return '申办成功。主办国：$hosts。';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return '申办失败。主办国：$hosts。';
+  }
+
+  @override
+  String get regionalBidRotation => '轮到你了：本届由你主办。';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return '杯赛将在我们的球场举行，我们在主场作战。$amount的一次性主办拨款已进入足协资金，门票收入将在杯赛结束后到账。';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts将联合主办杯赛，我们在主场作战。我们那一份主办拨款$amount已进入足协资金，我们那一半门票收入将在杯赛结束后到账。';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return '主办收入：$competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return '主办场次：$count。足协门票收入：$amount。';
+  }
 }

@@ -24,6 +24,7 @@ import 'package:fnm/features/awards/award_providers.dart'
     show managerOfYearWinners, pendingCeremonyYears;
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/career_pool.dart';
+import 'package:fnm/features/federation/regional_bid_providers.dart';
 import 'package:fnm/features/historic/historic_moment_providers.dart'
     show historicTiersByHonour;
 import 'package:fnm/features/hub/objective_providers.dart';
@@ -441,6 +442,12 @@ satisfactionProvider = FutureProvider.autoDispose.family<int, int>((
   // after a bad run.
   final stadiums = await ref.watch(stadiumBoardTermProvider(careerId).future);
 
+  // A regional cup the federation won the bid to stage, this cycle or
+  // still ahead: a small credit (0 for a save that never won one).
+  final regionalHost = await ref.watch(
+    regionalHostBoardTermProvider(careerId).future,
+  );
+
   final base =
       (BoardSatisfaction.compute(
                 recent: const [],
@@ -469,6 +476,7 @@ satisfactionProvider = FutureProvider.autoDispose.family<int, int>((
               ) +
               press.board +
               stadiums +
+              regionalHost +
               historicBonus)
           .clamp(0, 100);
 

@@ -15,6 +15,7 @@ import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/features/federation/host_bid_providers.dart';
 import 'package:fnm/features/federation/investment_editor.dart'
     show formatEuros;
+import 'package:fnm/features/federation/regional_bid_screen.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
@@ -154,6 +155,8 @@ class _HostBidScreenState extends ConsumerState<HostBidScreen> {
                 careerId: widget.careerId,
                 nationId: widget.nationId,
               ),
+              // The regional cups' bids, open through the cycle.
+              RegionalBidStatusCard(careerId: widget.careerId),
               Text(
                 waiting ? l.hostingWindowLine : l.hostBidUnavailable,
                 textAlign: TextAlign.center,

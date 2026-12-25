@@ -6165,5 +6165,20 @@
   "hubStadiumCapped": "Begränsat till {cap}, en femtedel av det centrala stödet",
   "st2GateNetNote": "Omkring {amount} per match går till förbundet; resten av biljettintäkten betalar arrangemanget. Underhållet av arenorna dras av i slutet av cykeln.",
   "campusFadingShort": "Sjunker från nivå {level}: avdelningens budget saknar {amount} den här cykeln för att hålla den",
-  "hostBidAloneNeeds": "För att ansöka ensam:"
+  "hostBidAloneNeeds": "För att ansöka ensam:",
+  "regionalBidSectionTitle": "Värdskap för regionala cuper",
+  "regionalBidOpensOn": "Ansökningar öppnar {date}.",
+  "regionalBidOpenUntil": "Ansökningar är öppna till {date}.",
+  "regionalBidDecidedOn": "Värden tillkännages {date}.",
+  "regionalBidBlurb": "Cupens medlemmar turas om att vara värd, och den som står på tur är värd, om inte en ansökan vinner rätten. Dina arenor ger dig en startchans och pengar höjer den. Insatsen betalas nu, vare sig du vinner eller inte.",
+  "regionalBidPrize": "Vinner du spelas cupen på dina arenor: dina matcher på hemmaplan, ett engångsbidrag på {amount} direkt och biljettintäkterna från alla matcher när cupen är slut.",
+  "regionalBidPrizeJoint": "Vinner du är du värd tillsammans med {nation}: din del av bidraget, {amount}, direkt och hälften av biljettintäkterna när cupen är slut.",
+  "regionalBidPartnerBlurb": "Den här cupen har tidigare arrangerats av två grannar tillsammans. Ansök med en annan medlem: båda ländernas arenor räknas, och vinner ni är båda värdar.",
+  "regionalBidWonNote": "Ansökan vunnen. Värdar: {hosts}.",
+  "regionalBidLostNote": "Ansökan förlorad. Värdar: {hosts}.",
+  "regionalBidRotation": "Det är din tur i rotationen: du är värd för den här upplagan.",
+  "regionalBidWonBody": "Cupen spelas på våra arenor och vi spelar våra matcher på hemmaplan. Ett engångsbidrag för värdskapet på {amount} finns nu i förbundets medel, och biljettintäkterna följer när cupen är slut.",
+  "regionalBidWonJointBody": "{hosts} arrangerar cupen tillsammans och vi spelar våra matcher på hemmaplan. Vår del av värdbidraget, {amount}, finns nu i förbundets medel, och vår halva av biljettintäkterna följer när cupen är slut.",
+  "regionalHostIncomeTitle": "Värdintäkter: {competition} {year}",
+  "regionalHostIncomeBody": "Spelade matcher: {count}. Biljettintäkter till förbundet: {amount}."
 }

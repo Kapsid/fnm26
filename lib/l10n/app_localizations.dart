@@ -37304,6 +37304,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To bid alone:'**
   String get hostBidAloneNeeds;
+
+  /// Hosting card and rollover: heading of the regional cup host bids.
+  ///
+  /// In en, this message translates to:
+  /// **'Regional cup hosting'**
+  String get regionalBidSectionTitle;
+
+  /// Regional host bid: when the bid window opens. date is a formatted date.
+  ///
+  /// In en, this message translates to:
+  /// **'Bids open on {date}.'**
+  String regionalBidOpensOn(String date);
+
+  /// Regional host bid: the window is open until the decision date.
+  ///
+  /// In en, this message translates to:
+  /// **'Bids are open until {date}.'**
+  String regionalBidOpenUntil(String date);
+
+  /// Regional host bid: when the host is decided.
+  ///
+  /// In en, this message translates to:
+  /// **'The host is announced on {date}.'**
+  String regionalBidDecidedOn(String date);
+
+  /// Regional host bid screen: how a bid works.
+  ///
+  /// In en, this message translates to:
+  /// **'The cup\'s members take turns to host, and the next in line hosts unless a bid wins the right instead. Your stadiums give you a starting chance and money adds to it. The stake is paid now, whether you win or not.'**
+  String get regionalBidBlurb;
+
+  /// Regional host bid screen: what winning brings. amount is money like €750K.
+  ///
+  /// In en, this message translates to:
+  /// **'Win, and the cup is played in your stadiums: your matches at home, a one-off grant of {amount} straight away, and the gate money of every match once the cup is over.'**
+  String regionalBidPrize(String amount);
+
+  /// Regional host bid screen: what winning a joint bid brings.
+  ///
+  /// In en, this message translates to:
+  /// **'Win, and you host together with {nation}: your share of the grant, {amount}, straight away, and half the gate money once the cup is over.'**
+  String regionalBidPrizeJoint(String nation, String amount);
+
+  /// Regional host bid screen: the co-host choice, for a cup staged jointly before.
+  ///
+  /// In en, this message translates to:
+  /// **'This cup has been staged by two neighbours together. Bid with another member: both nations\' stadiums count, and if you win, both host.'**
+  String get regionalBidPartnerBlurb;
+
+  /// Regional host bid row: the bid won; hosts are nation names joined by &.
+  ///
+  /// In en, this message translates to:
+  /// **'Bid won. Hosts: {hosts}.'**
+  String regionalBidWonNote(String hosts);
+
+  /// Regional host bid row: the bid lost; hosts are the edition's hosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Bid lost. Hosts: {hosts}.'**
+  String regionalBidLostNote(String hosts);
+
+  /// Regional host bid row: the nation hosts this edition by rotation, no bid needed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn in the hosting rotation: you host this edition.'**
+  String get regionalBidRotation;
+
+  /// News: a regional host bid won.
+  ///
+  /// In en, this message translates to:
+  /// **'The cup will be played in our stadiums, and we play our matches at home. A one-off hosting grant of {amount} is now in the federation\'s funds, and the gate money follows once the cup is over.'**
+  String regionalBidWonBody(String amount);
+
+  /// News: a joint regional host bid won.
+  ///
+  /// In en, this message translates to:
+  /// **'{hosts} will stage the cup together, and we play our matches at home. Our share of the hosting grant, {amount}, is now in the federation\'s funds, and our half of the gate money follows once the cup is over.'**
+  String regionalBidWonJointBody(String hosts, String amount);
+
+  /// News title: gate money from a hosted regional cup.
+  ///
+  /// In en, this message translates to:
+  /// **'Hosting income: {competition} {year}'**
+  String regionalHostIncomeTitle(String competition, int year);
+
+  /// News body: gate money from a hosted regional cup.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches staged: {count}. Gate money for the federation: {amount}.'**
+  String regionalHostIncomeBody(int count, String amount);
 }
 
 class _AppLocalizationsDelegate

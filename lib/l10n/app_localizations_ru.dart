@@ -24671,4 +24671,74 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'Для самостоятельной заявки:';
+
+  @override
+  String get regionalBidSectionTitle => 'Проведение региональных кубков';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Заявки открываются $date.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Заявки принимаются до $date.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'Хозяина объявят $date.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'Члены кубка принимают его по очереди, и хозяином становится следующий по очереди, если право не выиграет заявка. Твои стадионы дают стартовый шанс, а деньги его повышают. Взнос платится сразу, выиграешь ты или нет.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Победишь, и кубок пройдёт на твоих стадионах: свои матчи ты играешь дома, сразу получаешь разовый грант $amount, а после кубка выручку от билетов со всех матчей.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Победишь, и ты примешь кубок вместе с $nation: сразу твоя доля гранта, $amount, а после кубка половина выручки от билетов.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Этот кубок уже проводили два соседа вместе. Подай заявку с другим членом: считаются стадионы обеих стран, и при победе хозяевами будут обе.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Заявка выиграла. Хозяева: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Заявка проиграла. Хозяева: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'Твоя очередь в ротации: ты принимаешь этот розыгрыш.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'Кубок пройдёт на наших стадионах, и свои матчи мы сыграем дома. Разовый грант за проведение, $amount, уже в средствах федерации, а выручка от билетов придёт после кубка.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts проведут кубок вместе, и свои матчи мы сыграем дома. Наша доля гранта, $amount, уже в средствах федерации, а наша половина выручки от билетов придёт после кубка.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Доход от проведения: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Проведено матчей: $count. Выручка от билетов для федерации: $amount.';
+  }
 }

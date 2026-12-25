@@ -24281,4 +24281,74 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'अकेले बोली लगाने के लिए:';
+
+  @override
+  String get regionalBidSectionTitle => 'क्षेत्रीय कप की मेज़बानी';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'बोलियाँ $date को खुलेंगी।';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'बोलियाँ $date तक खुली हैं।';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'मेज़बान की घोषणा $date को होगी।';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'कप के सदस्य बारी-बारी से मेज़बानी करते हैं, और अगली बारी वाला मेज़बान बनता है, जब तक कोई बोली यह अधिकार न जीत ले। आपके स्टेडियम आपको शुरुआती मौका देते हैं और पैसा उसे बढ़ाता है। दांव अभी चुकाया जाता है, आप जीतें या नहीं।';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'जीतने पर कप आपके स्टेडियमों में खेला जाएगा: आपके मैच घर पर, तुरंत $amount का एकमुश्त अनुदान, और कप ख़त्म होने पर हर मैच की टिकट आय।';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'जीतने पर आप $nation के साथ मिलकर मेज़बानी करेंगे: अनुदान में आपका हिस्सा, $amount, तुरंत, और कप ख़त्म होने पर टिकट आय का आधा।';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'इस कप की मेज़बानी पहले दो पड़ोसी मिलकर कर चुके हैं। किसी दूसरे सदस्य के साथ बोली लगाएँ: दोनों देशों के स्टेडियम गिने जाते हैं, और जीतने पर दोनों मेज़बान होंगे।';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'बोली जीती। मेज़बान: $hosts।';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'बोली हारी। मेज़बान: $hosts।';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'मेज़बानी की बारी आपकी है: इस संस्करण की मेज़बानी आप करेंगे।';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'कप हमारे स्टेडियमों में खेला जाएगा और हम अपने मैच घर पर खेलेंगे। $amount का एकमुश्त मेज़बानी अनुदान अब महासंघ के कोष में है, और टिकट आय कप ख़त्म होने पर आएगी।';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts मिलकर कप की मेज़बानी करेंगे और हम अपने मैच घर पर खेलेंगे। मेज़बानी अनुदान में हमारा हिस्सा, $amount, अब महासंघ के कोष में है, और टिकट आय का हमारा आधा हिस्सा कप ख़त्म होने पर आएगा।';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'मेज़बानी आय: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'आयोजित मैच: $count। महासंघ के लिए टिकट आय: $amount।';
+  }
 }

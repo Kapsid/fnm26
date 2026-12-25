@@ -24225,4 +24225,74 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'Để đăng cai một mình:';
+
+  @override
+  String get regionalBidSectionTitle => 'Đăng cai cúp khu vực';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Hồ sơ mở từ $date.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Hồ sơ mở đến $date.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'Chủ nhà được công bố vào $date.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'Các thành viên của cúp luân phiên đăng cai, và đội đến lượt sẽ là chủ nhà trừ khi một hồ sơ giành được quyền đó. Sân vận động cho bạn một cơ hội ban đầu và tiền sẽ tăng thêm. Khoản đặt cọc được trả ngay, dù thắng hay không.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Nếu thắng, cúp diễn ra trên các sân của bạn: các trận của bạn trên sân nhà, khoản hỗ trợ một lần $amount ngay lập tức, và tiền vé của mọi trận khi cúp kết thúc.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Nếu thắng, bạn đồng đăng cai với $nation: phần hỗ trợ của bạn, $amount, ngay lập tức, và một nửa tiền vé khi cúp kết thúc.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Cúp này từng được hai nước láng giềng cùng đăng cai. Nộp hồ sơ cùng một thành viên khác: sân của cả hai nước đều được tính, và nếu thắng thì cả hai cùng là chủ nhà.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Hồ sơ thắng. Chủ nhà: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Hồ sơ thua. Chủ nhà: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'Đến lượt bạn trong vòng luân phiên: bạn đăng cai kỳ này.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'Cúp sẽ diễn ra trên các sân của chúng ta và chúng ta thi đấu trên sân nhà. Khoản hỗ trợ đăng cai một lần $amount đã vào quỹ liên đoàn, và tiền vé sẽ đến khi cúp kết thúc.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts sẽ cùng đăng cai cúp và chúng ta thi đấu trên sân nhà. Phần hỗ trợ của chúng ta, $amount, đã vào quỹ liên đoàn, và một nửa tiền vé của chúng ta sẽ đến khi cúp kết thúc.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Thu nhập đăng cai: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Số trận đã tổ chức: $count. Tiền vé cho liên đoàn: $amount.';
+  }
 }

@@ -6165,5 +6165,20 @@
   "hubStadiumCapped": "{cap}로 제한(중앙 지원금의 5분의 1)",
   "st2GateNetNote": "경기당 약 {amount}이(가) 협회에 들어옵니다. 나머지 입장 수입은 경기 운영에 쓰입니다. 경기장 유지비는 주기가 끝날 때 차감됩니다.",
   "campusFadingShort": "레벨 {level}에서 하락 중: 유지하려면 이번 주기 부서 예산이 {amount} 부족합니다",
-  "hostBidAloneNeeds": "단독 유치를 하려면:"
+  "hostBidAloneNeeds": "단독 유치를 하려면:",
+  "regionalBidSectionTitle": "지역 컵 개최",
+  "regionalBidOpensOn": "유치 신청은 {date}에 열립니다.",
+  "regionalBidOpenUntil": "유치 신청은 {date}까지 받습니다.",
+  "regionalBidDecidedOn": "개최국은 {date}에 발표됩니다.",
+  "regionalBidBlurb": "컵 회원국은 돌아가며 개최하며, 유치 신청이 권리를 따내지 않는 한 다음 차례인 나라가 개최합니다. 경기장이 기본 확률을 주고 돈이 이를 높입니다. 판돈은 결과와 관계없이 지금 지불합니다.",
+  "regionalBidPrize": "유치에 성공하면 컵이 당신의 경기장에서 열립니다. 우리 경기는 홈에서, {amount}의 일회성 지원금은 즉시, 컵이 끝나면 모든 경기의 입장 수입을 받습니다.",
+  "regionalBidPrizeJoint": "유치에 성공하면 {nation}와 공동 개최합니다. 지원금 중 당신의 몫 {amount}는 즉시, 컵이 끝나면 입장 수입의 절반을 받습니다.",
+  "regionalBidPartnerBlurb": "이 컵은 이웃 두 나라가 함께 개최한 적이 있습니다. 다른 회원국과 함께 신청하세요. 두 나라의 경기장이 모두 계산되며, 성공하면 두 나라 모두 개최국이 됩니다.",
+  "regionalBidWonNote": "유치 성공. 개최국: {hosts}.",
+  "regionalBidLostNote": "유치 실패. 개최국: {hosts}.",
+  "regionalBidRotation": "개최 순번이 돌아왔습니다. 이번 대회는 당신이 개최합니다.",
+  "regionalBidWonBody": "컵은 우리 경기장에서 열리고 우리는 홈에서 경기합니다. {amount}의 일회성 개최 지원금이 협회 자금에 들어왔고, 입장 수입은 컵이 끝난 뒤 들어옵니다.",
+  "regionalBidWonJointBody": "{hosts}가 컵을 공동 개최하며 우리는 홈에서 경기합니다. 개최 지원금 중 우리 몫 {amount}가 협회 자금에 들어왔고, 입장 수입의 우리 몫 절반은 컵이 끝난 뒤 들어옵니다.",
+  "regionalHostIncomeTitle": "개최 수입: {competition} {year}",
+  "regionalHostIncomeBody": "개최 경기 수: {count}. 협회 입장 수입: {amount}."
 }

@@ -24553,4 +24553,74 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'Für eine Bewerbung allein:';
+
+  @override
+  String get regionalBidSectionTitle => 'Gastgeber regionaler Cups';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Bewerbungen ab $date.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Bewerbungen sind bis $date möglich.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'Der Gastgeber wird am $date bekanntgegeben.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'Die Mitglieder des Cups richten ihn abwechselnd aus, und wer an der Reihe ist, ist Gastgeber, sofern nicht eine Bewerbung den Zuschlag erhält. Ihre Stadien geben Ihnen eine Startchance, Geld erhöht sie. Der Einsatz wird sofort bezahlt, ob Sie gewinnen oder nicht.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Gewinnen Sie, wird der Cup in Ihren Stadien gespielt: Ihre Spiele daheim, sofort ein einmaliger Zuschuss von $amount und nach dem Cup die Zuschauereinnahmen aller Spiele.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Gewinnen Sie, sind Sie gemeinsam mit $nation Gastgeber: sofort Ihr Anteil am Zuschuss, $amount, und nach dem Cup die Hälfte der Zuschauereinnahmen.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Dieser Cup wurde schon von zwei Nachbarn gemeinsam ausgerichtet. Bewerben Sie sich mit einem anderen Mitglied: Die Stadien beider Nationen zählen, und bei einem Sieg sind beide Gastgeber.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Bewerbung gewonnen. Gastgeber: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Bewerbung verloren. Gastgeber: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'Sie sind in der Gastgeberreihenfolge dran: Sie richten diese Ausgabe aus.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'Der Cup wird in unseren Stadien gespielt, und wir bestreiten unsere Spiele daheim. Ein einmaliger Gastgeberzuschuss von $amount ist jetzt in den Mitteln des Verbands, die Zuschauereinnahmen folgen nach dem Cup.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts richten den Cup gemeinsam aus, und wir bestreiten unsere Spiele daheim. Unser Anteil am Gastgeberzuschuss, $amount, ist jetzt in den Mitteln des Verbands, unsere Hälfte der Zuschauereinnahmen folgt nach dem Cup.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Gastgebereinnahmen: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Ausgetragene Spiele: $count. Zuschauereinnahmen für den Verband: $amount.';
+  }
 }

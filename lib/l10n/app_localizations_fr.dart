@@ -24587,4 +24587,74 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'Pour une candidature seule :';
+
+  @override
+  String get regionalBidSectionTitle => 'Organisation des coupes régionales';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Candidatures ouvertes le $date.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Candidatures ouvertes jusqu\'au $date.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'L\'organisateur sera annoncé le $date.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'Les membres de la coupe l\'organisent à tour de rôle, et celui dont c\'est le tour l\'organise, sauf si une candidature l\'emporte. Vos stades vous donnent une chance de départ et l\'argent l\'augmente. La mise est payée tout de suite, que vous gagniez ou non.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Si vous gagnez, la coupe se joue dans vos stades : vos matchs à domicile, une aide unique de $amount tout de suite, et la recette de chaque match une fois la coupe terminée.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Si vous gagnez, vous organisez avec $nation : votre part de l\'aide, $amount, tout de suite, et la moitié de la recette une fois la coupe terminée.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Cette coupe a déjà été organisée par deux voisins ensemble. Candidatez avec un autre membre : les stades des deux nations comptent et, si vous gagnez, les deux organisent.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Candidature gagnée. Organisateurs : $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Candidature perdue. Organisateurs : $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'C\'est votre tour dans la rotation : vous organisez cette édition.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'La coupe se jouera dans nos stades et nous jouerons nos matchs à domicile. Une aide unique à l\'organisation de $amount est désormais dans les fonds de la fédération, et la recette suivra à la fin de la coupe.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts organiseront la coupe ensemble et nous jouerons nos matchs à domicile. Notre part de l\'aide à l\'organisation, $amount, est désormais dans les fonds de la fédération, et notre moitié de la recette suivra à la fin de la coupe.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Recettes d\'organisation : $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Matchs organisés : $count. Recette pour la fédération : $amount.';
+  }
 }

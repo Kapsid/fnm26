@@ -85,6 +85,7 @@ Future<void> _sweepShell(WidgetTester tester, Size size) async {
     Routes.naturalization: '',
     Routes.naturalizationScout: '',
     Routes.hostBid: '&comp=cont',
+    Routes.regionalBid: '&cup=I',
     Routes.stadiums: '',
     Routes.stadiumsMap: '',
     Routes.stadiumDetail: '',

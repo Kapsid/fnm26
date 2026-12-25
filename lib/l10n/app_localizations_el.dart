@@ -24508,4 +24508,74 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'Για υποψηφιότητα μόνη:';
+
+  @override
+  String get regionalBidSectionTitle => 'Διοργάνωση περιφερειακών κυπέλλων';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Οι υποψηφιότητες ανοίγουν στις $date.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Οι υποψηφιότητες είναι ανοιχτές έως τις $date.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'Ο διοργανωτής ανακοινώνεται στις $date.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'Τα μέλη του κυπέλλου το διοργανώνουν εκ περιτροπής, και διοργανώνει ο επόμενος στη σειρά, εκτός αν μια υποψηφιότητα κερδίσει το δικαίωμα. Τα γήπεδά σας δίνουν μια αρχική πιθανότητα και τα χρήματα την αυξάνουν. Το ποσό καταβάλλεται τώρα, είτε κερδίσετε είτε όχι.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Αν κερδίσετε, το κύπελλο γίνεται στα γήπεδά σας: τα παιχνίδια σας εντός έδρας, μια εφάπαξ ενίσχυση $amount αμέσως και τα έσοδα εισιτηρίων όλων των αγώνων μετά το κύπελλο.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Αν κερδίσετε, διοργανώνετε μαζί με $nation: το μερίδιό σας από την ενίσχυση, $amount, αμέσως και τα μισά έσοδα εισιτηρίων μετά το κύπελλο.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Αυτό το κύπελλο το έχουν διοργανώσει ήδη δύο γείτονες μαζί. Κάντε υποψηφιότητα με άλλο μέλος: μετρούν τα γήπεδα και των δύο χωρών και, αν κερδίσετε, διοργανώνουν και οι δύο.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Η υποψηφιότητα κέρδισε. Διοργανωτές: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Η υποψηφιότητα έχασε. Διοργανωτές: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'Είναι η σειρά σας στην εναλλαγή: διοργανώνετε αυτή τη διοργάνωση.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'Το κύπελλο θα γίνει στα γήπεδά μας και θα παίξουμε εντός έδρας. Μια εφάπαξ ενίσχυση διοργάνωσης $amount είναι πλέον στα κεφάλαια της ομοσπονδίας, και τα έσοδα εισιτηρίων έρχονται μετά το κύπελλο.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts θα διοργανώσουν μαζί το κύπελλο και θα παίξουμε εντός έδρας. Το μερίδιό μας από την ενίσχυση, $amount, είναι πλέον στα κεφάλαια της ομοσπονδίας, και τα μισά έσοδα εισιτηρίων έρχονται μετά το κύπελλο.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Έσοδα διοργάνωσης: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Αγώνες που φιλοξενήθηκαν: $count. Έσοδα εισιτηρίων για την ομοσπονδία: $amount.';
+  }
 }

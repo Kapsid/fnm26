@@ -207,21 +207,23 @@ MatchVenue venueForFixture({
   }
 
   // A hosted regional cup (the Gulf Cup): every match at the edition's host,
-  // which alone keeps its crowd. One played home and away falls through.
+  // which alone keeps its crowd (both hosts, for a won joint bid). One
+  // played home and away falls through.
   final regional = RegionalCups.ofRound(round);
   if (regional != null && regional.hosted) {
-    final host = RegionalCups.hostOf(
+    final hosts = RegionalCups.hostsOf(
       regional,
       fixture.date.year,
       seed,
       nations,
     );
-    if (host != 0) {
-      final playingHost =
-          host == fixture.homeNationId || host == fixture.awayNationId
-          ? host
+    if (hosts.isNotEmpty) {
+      final playingHost = hosts.contains(fixture.homeNationId)
+          ? fixture.homeNationId
+          : hosts.contains(fixture.awayNationId)
+          ? fixture.awayNationId
           : 0;
-      return (neutral: true, hostId: playingHost, tournamentHostIds: [host]);
+      return (neutral: true, hostId: playingHost, tournamentHostIds: hosts);
     }
   }
 

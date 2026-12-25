@@ -24728,4 +24728,74 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'Za samostalnu kandidaturu:';
+
+  @override
+  String get regionalBidSectionTitle => 'Domaćinstvo regionalnih kupova';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Kandidature se otvaraju $date.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Kandidature su otvorene do $date.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'Domaćin se objavljuje $date.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'Članovi kupa izmjenjuju se kao domaćini, a domaćin je sljedeći na redu, osim ako kandidatura ne osvoji to pravo. Vaši stadioni daju vam početnu šansu, a novac je povećava. Ulog se plaća odmah, bez obzira na ishod.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Ako pobijedite, kup se igra na vašim stadionima: svoje utakmice igrate kod kuće, odmah dobivate jednokratnu potporu od $amount, a nakon kupa prihod od ulaznica sa svih utakmica.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Ako pobijedite, domaćin ste zajedno s reprezentacijom $nation: odmah vaš dio potpore, $amount, a nakon kupa polovica prihoda od ulaznica.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Ovaj kup već su zajedno organizirala dva susjeda. Kandidirajte se s drugim članom: računaju se stadioni obiju zemalja, a ako pobijedite, obje su domaćini.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Kandidatura dobivena. Domaćini: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Kandidatura izgubljena. Domaćini: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'Na vas je red u rotaciji: domaćin ste ovog izdanja.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'Kup će se igrati na našim stadionima, a svoje utakmice igramo kod kuće. Jednokratna potpora za domaćinstvo od $amount sada je u sredstvima saveza, a prihod od ulaznica slijedi nakon kupa.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts zajedno organiziraju kup, a svoje utakmice igramo kod kuće. Naš dio potpore, $amount, sada je u sredstvima saveza, a naša polovica prihoda od ulaznica slijedi nakon kupa.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Prihod od domaćinstva: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Odigranih utakmica: $count. Prihod od ulaznica za savez: $amount.';
+  }
 }

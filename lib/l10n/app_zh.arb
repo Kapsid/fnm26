@@ -6165,5 +6165,20 @@
   "hubStadiumCapped": "上限为{cap}，即中央拨款的五分之一",
   "st2GateNetNote": "每场约有{amount}进入足协；其余门票收入用于承办比赛。球场维护费在周期结束时扣除。",
   "campusFadingShort": "正从{level}级下滑：本周期该部门预算还差{amount}才能保住",
-  "hostBidAloneNeeds": "若要单独申办："
+  "hostBidAloneNeeds": "若要单独申办：",
+  "regionalBidSectionTitle": "地区杯赛的主办",
+  "regionalBidOpensOn": "申办将于{date}开放。",
+  "regionalBidOpenUntil": "申办开放至{date}。",
+  "regionalBidDecidedOn": "主办国将于{date}公布。",
+  "regionalBidBlurb": "杯赛成员轮流主办，除非有申办赢得主办权，否则由下一个轮到的成员主办。你的球场带来起始概率，资金会提高它。投入现在就要支付，无论成功与否。",
+  "regionalBidPrize": "申办成功，杯赛将在你的球场举行：你的比赛在主场进行，立即获得一笔{amount}的一次性拨款，杯赛结束后再获得所有比赛的门票收入。",
+  "regionalBidPrizeJoint": "申办成功，你将与{nation}联合主办：立即获得你那一份拨款{amount}，杯赛结束后获得一半门票收入。",
+  "regionalBidPartnerBlurb": "这项杯赛曾由两个邻国联合主办。与另一成员联合申办：两国的球场都会计入，成功后两国都是主办国。",
+  "regionalBidWonNote": "申办成功。主办国：{hosts}。",
+  "regionalBidLostNote": "申办失败。主办国：{hosts}。",
+  "regionalBidRotation": "轮到你了：本届由你主办。",
+  "regionalBidWonBody": "杯赛将在我们的球场举行，我们在主场作战。{amount}的一次性主办拨款已进入足协资金，门票收入将在杯赛结束后到账。",
+  "regionalBidWonJointBody": "{hosts}将联合主办杯赛，我们在主场作战。我们那一份主办拨款{amount}已进入足协资金，我们那一半门票收入将在杯赛结束后到账。",
+  "regionalHostIncomeTitle": "主办收入：{competition} {year}",
+  "regionalHostIncomeBody": "主办场次：{count}。足协门票收入：{amount}。"
 }

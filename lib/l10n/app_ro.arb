@@ -6165,5 +6165,20 @@
   "hubStadiumCapped": "Limitat la {cap}, o cincime din finanțarea centrală",
   "st2GateNetNote": "Aproximativ {amount} pe meci ajung la federație; restul încasărilor plătește organizarea. Întreținerea stadioanelor se scade la finalul ciclului.",
   "campusFadingShort": "Coboară de la nivelul {level}: bugetului departamentului îi lipsesc {amount} în acest ciclu pentru a-l păstra",
-  "hostBidAloneNeeds": "Pentru o candidatură individuală:"
+  "hostBidAloneNeeds": "Pentru o candidatură individuală:",
+  "regionalBidSectionTitle": "Găzduirea cupelor regionale",
+  "regionalBidOpensOn": "Candidaturile se deschid pe {date}.",
+  "regionalBidOpenUntil": "Candidaturile sunt deschise până pe {date}.",
+  "regionalBidDecidedOn": "Gazda se anunță pe {date}.",
+  "regionalBidBlurb": "Membrii cupei o găzduiesc pe rând, iar gazdă este următorul la rând, dacă o candidatură nu câștigă dreptul. Stadioanele vă dau o șansă de pornire, iar banii o cresc. Miza se plătește acum, fie că ați câștigat, fie că nu.",
+  "regionalBidPrize": "Dacă câștigați, cupa se joacă pe stadioanele voastre: meciurile voastre acasă, o subvenție unică de {amount} imediat și încasările de la toate meciurile după cupă.",
+  "regionalBidPrizeJoint": "Dacă câștigați, găzduiți împreună cu {nation}: partea voastră din subvenție, {amount}, imediat, și jumătate din încasări după cupă.",
+  "regionalBidPartnerBlurb": "Această cupă a mai fost găzduită de doi vecini împreună. Candidați cu alt membru: contează stadioanele ambelor țări, iar dacă câștigați, găzduiesc amândouă.",
+  "regionalBidWonNote": "Candidatură câștigată. Gazde: {hosts}.",
+  "regionalBidLostNote": "Candidatură pierdută. Gazde: {hosts}.",
+  "regionalBidRotation": "Este rândul vostru în rotație: găzduiți această ediție.",
+  "regionalBidWonBody": "Cupa se va juca pe stadioanele noastre și ne vom juca meciurile acasă. O subvenție unică de găzduire de {amount} este acum în fondurile federației, iar încasările vin după cupă.",
+  "regionalBidWonJointBody": "{hosts} vor găzdui cupa împreună și ne vom juca meciurile acasă. Partea noastră din subvenție, {amount}, este acum în fondurile federației, iar jumătatea noastră din încasări vine după cupă.",
+  "regionalHostIncomeTitle": "Venituri din găzduire: {competition} {year}",
+  "regionalHostIncomeBody": "Meciuri găzduite: {count}. Încasări pentru federație: {amount}."
 }

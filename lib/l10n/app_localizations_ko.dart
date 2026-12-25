@@ -23616,4 +23616,73 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => '단독 유치를 하려면:';
+
+  @override
+  String get regionalBidSectionTitle => '지역 컵 개최';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return '유치 신청은 $date에 열립니다.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return '유치 신청은 $date까지 받습니다.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return '개최국은 $date에 발표됩니다.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      '컵 회원국은 돌아가며 개최하며, 유치 신청이 권리를 따내지 않는 한 다음 차례인 나라가 개최합니다. 경기장이 기본 확률을 주고 돈이 이를 높입니다. 판돈은 결과와 관계없이 지금 지불합니다.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return '유치에 성공하면 컵이 당신의 경기장에서 열립니다. 우리 경기는 홈에서, $amount의 일회성 지원금은 즉시, 컵이 끝나면 모든 경기의 입장 수입을 받습니다.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return '유치에 성공하면 $nation와 공동 개최합니다. 지원금 중 당신의 몫 $amount는 즉시, 컵이 끝나면 입장 수입의 절반을 받습니다.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      '이 컵은 이웃 두 나라가 함께 개최한 적이 있습니다. 다른 회원국과 함께 신청하세요. 두 나라의 경기장이 모두 계산되며, 성공하면 두 나라 모두 개최국이 됩니다.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return '유치 성공. 개최국: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return '유치 실패. 개최국: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation => '개최 순번이 돌아왔습니다. 이번 대회는 당신이 개최합니다.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return '컵은 우리 경기장에서 열리고 우리는 홈에서 경기합니다. $amount의 일회성 개최 지원금이 협회 자금에 들어왔고, 입장 수입은 컵이 끝난 뒤 들어옵니다.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts가 컵을 공동 개최하며 우리는 홈에서 경기합니다. 개최 지원금 중 우리 몫 $amount가 협회 자금에 들어왔고, 입장 수입의 우리 몫 절반은 컵이 끝난 뒤 들어옵니다.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return '개최 수입: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return '개최 경기 수: $count. 협회 입장 수입: $amount.';
+  }
 }

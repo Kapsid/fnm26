@@ -82,6 +82,8 @@ const Map<String, String> _inSaveParents = {
   Routes.headToHead: Routes.records,
   Routes.h2hMeetings: Routes.headToHead,
   Routes.hostBid: Routes.cycleRollover,
+  // Reached from the finances' Hosting card (or the rollover).
+  Routes.regionalBid: Routes.finances,
   // Reached from the budget and from the finances; the finances are always
   // there to land on.
   Routes.stadiums: Routes.finances,

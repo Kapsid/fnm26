@@ -6165,5 +6165,20 @@
   "hubStadiumCapped": "Giới hạn ở {cap}, một phần năm tài trợ trung ương",
   "st2GateNetNote": "Khoảng {amount} mỗi trận về tới liên đoàn; phần còn lại của tiền vé chi cho việc tổ chức trận. Chi phí bảo trì sân bị trừ vào cuối chu kỳ.",
   "campusFadingShort": "Đang tụt khỏi cấp {level}: ngân sách bộ phận chu kỳ này còn thiếu {amount} để giữ cấp",
-  "hostBidAloneNeeds": "Để đăng cai một mình:"
+  "hostBidAloneNeeds": "Để đăng cai một mình:",
+  "regionalBidSectionTitle": "Đăng cai cúp khu vực",
+  "regionalBidOpensOn": "Hồ sơ mở từ {date}.",
+  "regionalBidOpenUntil": "Hồ sơ mở đến {date}.",
+  "regionalBidDecidedOn": "Chủ nhà được công bố vào {date}.",
+  "regionalBidBlurb": "Các thành viên của cúp luân phiên đăng cai, và đội đến lượt sẽ là chủ nhà trừ khi một hồ sơ giành được quyền đó. Sân vận động cho bạn một cơ hội ban đầu và tiền sẽ tăng thêm. Khoản đặt cọc được trả ngay, dù thắng hay không.",
+  "regionalBidPrize": "Nếu thắng, cúp diễn ra trên các sân của bạn: các trận của bạn trên sân nhà, khoản hỗ trợ một lần {amount} ngay lập tức, và tiền vé của mọi trận khi cúp kết thúc.",
+  "regionalBidPrizeJoint": "Nếu thắng, bạn đồng đăng cai với {nation}: phần hỗ trợ của bạn, {amount}, ngay lập tức, và một nửa tiền vé khi cúp kết thúc.",
+  "regionalBidPartnerBlurb": "Cúp này từng được hai nước láng giềng cùng đăng cai. Nộp hồ sơ cùng một thành viên khác: sân của cả hai nước đều được tính, và nếu thắng thì cả hai cùng là chủ nhà.",
+  "regionalBidWonNote": "Hồ sơ thắng. Chủ nhà: {hosts}.",
+  "regionalBidLostNote": "Hồ sơ thua. Chủ nhà: {hosts}.",
+  "regionalBidRotation": "Đến lượt bạn trong vòng luân phiên: bạn đăng cai kỳ này.",
+  "regionalBidWonBody": "Cúp sẽ diễn ra trên các sân của chúng ta và chúng ta thi đấu trên sân nhà. Khoản hỗ trợ đăng cai một lần {amount} đã vào quỹ liên đoàn, và tiền vé sẽ đến khi cúp kết thúc.",
+  "regionalBidWonJointBody": "{hosts} sẽ cùng đăng cai cúp và chúng ta thi đấu trên sân nhà. Phần hỗ trợ của chúng ta, {amount}, đã vào quỹ liên đoàn, và một nửa tiền vé của chúng ta sẽ đến khi cúp kết thúc.",
+  "regionalHostIncomeTitle": "Thu nhập đăng cai: {competition} {year}",
+  "regionalHostIncomeBody": "Số trận đã tổ chức: {count}. Tiền vé cho liên đoàn: {amount}."
 }
