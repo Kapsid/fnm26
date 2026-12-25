@@ -24583,4 +24583,103 @@ class AppLocalizationsEl extends AppLocalizations {
   String regionalHostIncomeBody(int count, String amount) {
     return 'Αγώνες που φιλοξενήθηκαν: $count. Έσοδα εισιτηρίων για την ομοσπονδία: $amount.';
   }
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Θερινοί Αγώνες';
+
+  @override
+  String get summerGamesGold => 'Χρυσό';
+
+  @override
+  String get summerGamesSilver => 'Ασημένιο';
+
+  @override
+  String get summerGamesBronze => 'Χάλκινο';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Θερινοί Αγώνες $year: τα μετάλλια';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Θερινοί Αγώνες $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Χρυσό: $gold. Ασημένιο: $silver. Χάλκινο: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Κλήρωση Θερινών Αγώνων';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: δεκαέξι ομάδες U-23 σε τέσσερις ομίλους';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad =>
+      'Δήλωσε την αποστολή για τους Θερινούς Αγώνες';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'Παίκτες U-23 και έως $max μεγαλύτεροι, 18 συνολικά';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Μεγαλύτεροι παίκτες: $count από $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Πάνω από το όριο';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Έως $max μεγαλύτεροι παίκτες.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Το ποδοσφαιρικό τουρνουά των Θερινών Αγώνων: κάθε τέσσερα χρόνια, 16 ομάδες U-23 με έως $max μεγαλύτερους παίκτες η καθεμία. Δεν μετράει στην παγκόσμια κατάταξη.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Το ποδόσφαιρο των Θερινών Αγώνων είναι απενεργοποιημένο σε αυτή την καριέρα. Ενεργοποίησέ το στις Ρυθμίσεις: ξεκινά από τον επόμενο κύκλο.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Το ποδόσφαιρο των Θερινών Αγώνων ξεκινά από τον επόμενο κύκλο.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Προκρίνονται η διοργανώτρια και οι καλύτερες ομάδες των ηπειρωτικών πρωταθλημάτων U-21 του $year.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Δήλωσε την αποστολή';
+
+  @override
+  String get summerGamesNotQualified =>
+      'Η ομάδα σου δεν προκρίθηκε σε αυτή τη διοργάνωση.';
+
+  @override
+  String get summerGamesNoHistory =>
+      'Δεν έχει διεξαχθεί ακόμη καμία διοργάνωση.';
+
+  @override
+  String get settingsCareerHeading => 'Αυτή η καριέρα';
+
+  @override
+  String get settingsSummerGamesTitle => 'Ποδόσφαιρο Θερινών Αγώνων';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'Ένα τουρνουά U-23 κάθε τέσσερα χρόνια, δύο χρόνια μετά το Παγκόσμιο Πρωτάθλημα. Η αλλαγή ισχύει από τον επόμενο κύκλο.';
 }

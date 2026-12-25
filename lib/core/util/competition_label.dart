@@ -14,6 +14,7 @@ import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
+import 'package:fnm/domain/services/youth/summer_games.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
 /// Writing continents and competitions in the manager's own language.
@@ -228,6 +229,7 @@ Map<String, String> _byEnglishName(AppLocalizations l) => {
         ),
   NationsCups.africa: l.compAfricanNationsCup,
   'Continental Clash': l.compContinentalClash,
+  SummerGames.name: l.compSummerGames,
   RegionalCups.gulf.name: l.compGulfCup,
   RegionalCups.southeastAsia.name: l.compSoutheastAsianChampionship,
   RegionalCups.southernAfrica.name: l.compSouthernAfricanCup,

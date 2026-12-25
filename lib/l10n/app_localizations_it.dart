@@ -24571,4 +24571,101 @@ class AppLocalizationsIt extends AppLocalizations {
   String regionalHostIncomeBody(int count, String amount) {
     return 'Partite ospitate: $count. Incassi per la federazione: $amount.';
   }
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Giochi estivi';
+
+  @override
+  String get summerGamesGold => 'Oro';
+
+  @override
+  String get summerGamesSilver => 'Argento';
+
+  @override
+  String get summerGamesBronze => 'Bronzo';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Giochi estivi $year: le medaglie';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Giochi estivi $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Oro: $gold. Argento: $silver. Bronzo: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Sorteggio dei Giochi estivi';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: sedici nazionali U-23 in quattro gironi';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => 'Convoca la rosa per i Giochi estivi';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'Under 23 e fino a $max fuori quota, 18 in tutto';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Fuori quota: $count su $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Fuori quota';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Non più di $max fuori quota.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Il torneo di calcio dei Giochi estivi: ogni quattro anni, 16 nazionali U-23 con al massimo $max fuori quota ciascuna. Non conta per il ranking mondiale.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Il calcio dei Giochi estivi è disattivato in questa carriera. Attivalo nelle Impostazioni: partirà dal prossimo ciclo.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Il calcio dei Giochi estivi parte dal prossimo ciclo.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Si qualificano il paese ospitante e le migliori nazionali dei campionati continentali U-21 del $year.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Convoca la rosa';
+
+  @override
+  String get summerGamesNotQualified =>
+      'La tua nazionale non si è qualificata per questa edizione.';
+
+  @override
+  String get summerGamesNoHistory => 'Nessuna edizione ancora disputata.';
+
+  @override
+  String get settingsCareerHeading => 'Questa carriera';
+
+  @override
+  String get settingsSummerGamesTitle => 'Calcio ai Giochi estivi';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'Un torneo U-23 ogni quattro anni, due anni dopo il Campionato del mondo. La modifica vale dal prossimo ciclo.';
 }

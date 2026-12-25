@@ -42,8 +42,8 @@ import 'package:fnm/features/federation/finances_screen.dart';
 import 'package:fnm/features/federation/host_bid_screen.dart';
 import 'package:fnm/features/federation/regional_bid_screen.dart';
 import 'package:fnm/features/federation/national_stadiums_screen.dart';
-import 'package:fnm/features/federation/naturalization_screen.dart';
 import 'package:fnm/features/federation/naturalization_scout_screen.dart';
+import 'package:fnm/features/federation/naturalization_screen.dart';
 import 'package:fnm/features/federation/sponsor_screen.dart';
 import 'package:fnm/features/federation/stadiums2/stadium_attendance_screen.dart';
 import 'package:fnm/features/federation/stadiums2/stadium_detail_screen.dart';
@@ -109,6 +109,8 @@ import 'package:fnm/features/tournaments/nations_cup_screen.dart';
 import 'package:fnm/features/tournaments/qualifying_draw_screen.dart';
 import 'package:fnm/features/tournaments/regional_cup_screen.dart';
 import 'package:fnm/features/tournaments/standings_team.dart';
+import 'package:fnm/features/tournaments/summer_games_draw_screen.dart';
+import 'package:fnm/features/tournaments/summer_games_screen.dart';
 import 'package:fnm/features/tournaments/tournament_kickoff_screen.dart';
 import 'package:fnm/features/tournaments/tournaments_screen.dart';
 import 'package:fnm/features/tournaments/wc_playoff_draw_screen.dart';
@@ -311,6 +313,12 @@ abstract final class Routes {
   /// The youth sides' history: records, titles, best players, graduates
   /// and the roll of honour. Expects `?careerId=`.
   static const youthHistory = '/youth-history';
+
+  /// The Summer Games' page: this edition and the roll of honour (1.2.3).
+  static const summerGames = '/summer-games';
+
+  /// The Summer Games' group draw.
+  static const summerGamesDraw = '/summer-games-draw';
 
   /// The youth championships' past editions: winners, finals, the
   /// manager's sides' finishes and scorers. Expects `?careerId=`, and
@@ -649,7 +657,9 @@ final routerProvider = Provider<GoRouter>((ref) {
     ),
     GoRoute(
       path: Routes.settings,
-      builder: (context, state) => const SettingsScreen(),
+      builder: (context, state) => SettingsScreen(
+        careerId: int.tryParse(state.uri.queryParameters['careerId'] ?? ''),
+      ),
     ),
     GoRoute(
       path: Routes.studio,
@@ -988,6 +998,20 @@ final routerProvider = Provider<GoRouter>((ref) {
             int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
         initial: YouthCompKind.values
             .asNameMap()[state.uri.queryParameters[youthCompQueryParam]],
+      ),
+    ),
+    GoRoute(
+      path: Routes.summerGames,
+      builder: (context, state) => SummerGamesScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+      ),
+    ),
+    GoRoute(
+      path: Routes.summerGamesDraw,
+      builder: (context, state) => SummerGamesDrawScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
       ),
     ),
     GoRoute(

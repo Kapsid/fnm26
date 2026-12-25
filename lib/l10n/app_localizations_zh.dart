@@ -23604,4 +23604,97 @@ class AppLocalizationsZh extends AppLocalizations {
   String regionalHostIncomeBody(int count, String amount) {
     return '主办场次：$count。足协门票收入：$amount。';
   }
+
+  @override
+  String get teamU23Label => 'U23';
+
+  @override
+  String get compSummerGames => '夏季运动会';
+
+  @override
+  String get summerGamesGold => '金牌';
+
+  @override
+  String get summerGamesSilver => '银牌';
+
+  @override
+  String get summerGamesBronze => '铜牌';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return '$year年夏季运动会：奖牌';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation：$medal · $year年夏季运动会';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return '金牌：$gold。银牌：$silver。铜牌：$bronze。';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => '夏季运动会抽签';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year年：16支U23球队分为4个小组';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => '选定夏季运动会大名单';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'U23球员加最多$max名超龄球员，共18人';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return '超龄球员：$count/$max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => '超龄';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return '超龄球员最多$max名。';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return '夏季运动会足球比赛：每四年一届，16支U23球队参赛，每队最多$max名超龄球员。不计入世界排名。';
+  }
+
+  @override
+  String get summerGamesOffNote => '本生涯已关闭夏季运动会足球。可在设置中开启：将从下一周期开始。';
+
+  @override
+  String get summerGamesNextCycleNote => '夏季运动会足球将从下一周期开始。';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return '东道主和$year年各大洲U21锦标赛的最佳球队获得参赛资格。';
+  }
+
+  @override
+  String get summerGamesNameSquad => '选定大名单';
+
+  @override
+  String get summerGamesNotQualified => '你的球队未能获得本届参赛资格。';
+
+  @override
+  String get summerGamesNoHistory => '尚未举办过任何一届。';
+
+  @override
+  String get settingsCareerHeading => '本生涯';
+
+  @override
+  String get settingsSummerGamesTitle => '夏季运动会足球';
+
+  @override
+  String get settingsSummerGamesBlurb => '每四年一届的U23赛事，在世界锦标赛两年后举行。更改从下一周期起生效。';
 }

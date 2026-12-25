@@ -24803,4 +24803,101 @@ class AppLocalizationsHr extends AppLocalizations {
   String regionalHostIncomeBody(int count, String amount) {
     return 'Odigranih utakmica: $count. Prihod od ulaznica za savez: $amount.';
   }
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Ljetne igre';
+
+  @override
+  String get summerGamesGold => 'Zlato';
+
+  @override
+  String get summerGamesSilver => 'Srebro';
+
+  @override
+  String get summerGamesBronze => 'Bronca';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Ljetne igre $year: medalje';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Ljetne igre $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Zlato: $gold. Srebro: $silver. Bronca: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Ždrijeb Ljetnih igara';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: šesnaest momčadi do 23 godine u četiri skupine';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => 'Odaberi momčad za Ljetne igre';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'Igrači do 23 godine i najviše $max starija, ukupno 18';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Stariji igrači: $count od $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Iznad dobne granice';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Najviše $max starija igrača.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Nogometni turnir Ljetnih igara: svake četiri godine 16 momčadi do 23 godine, svaka s najviše $max starija igrača. Ne računa se za svjetsku ljestvicu.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Nogomet na Ljetnim igrama isključen je u ovoj karijeri. Uključi ga u Postavkama: počinje od sljedećeg ciklusa.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Nogomet na Ljetnim igrama počinje od sljedećeg ciklusa.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Kvalificiraju se domaćin i najbolje momčadi kontinentalnih prvenstava do 21 godine $year.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Odaberi momčad';
+
+  @override
+  String get summerGamesNotQualified =>
+      'Tvoja se momčad nije kvalificirala za ovo izdanje.';
+
+  @override
+  String get summerGamesNoHistory => 'Još nije odigrano nijedno izdanje.';
+
+  @override
+  String get settingsCareerHeading => 'Ova karijera';
+
+  @override
+  String get settingsSummerGamesTitle => 'Nogomet na Ljetnim igrama';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'Turnir do 23 godine svake četiri godine, dvije godine nakon Svjetskog prvenstva. Promjena vrijedi od sljedećeg ciklusa.';
 }

@@ -23,14 +23,14 @@ import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
-import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
 import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
-import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/kickoff_keys.dart';
+import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
+import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/south_america_cup.dart';
@@ -38,6 +38,8 @@ import 'package:fnm/domain/services/competition/tournament_calendar.dart';
 import 'package:fnm/domain/services/competition/wc_playoffs.dart';
 import 'package:fnm/domain/services/squad/nomination.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
+import 'package:fnm/domain/services/youth/summer_games.dart';
+import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/features/awards/award_providers.dart';
 import 'package:fnm/features/campaign/campaign_providers.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -52,24 +54,28 @@ import 'package:fnm/features/friendlies/friendlies_providers.dart';
 import 'package:fnm/features/friendlies/friendly_tournament_providers.dart';
 import 'package:fnm/features/friendlies/warm_up_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
+import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/manager/manager_providers.dart';
 import 'package:fnm/features/press/press_copy.dart';
 import 'package:fnm/features/press/press_providers.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
-import 'package:fnm/features/squad/youth_competition_cards.dart'
-    show youthEditionLabel;
-import 'package:fnm/features/squad/youth_competition_providers.dart'
-    show youthPendingMatchProvider;
 import 'package:fnm/features/squad/camp_scandal_providers.dart';
 import 'package:fnm/features/squad/grievance_providers.dart';
 import 'package:fnm/features/squad/injury_cover_providers.dart';
 import 'package:fnm/features/squad/training_camp_providers.dart';
+import 'package:fnm/features/squad/youth_competition_cards.dart'
+    show youthEditionLabel;
+import 'package:fnm/features/squad/youth_competition_providers.dart'
+    show youthPendingMatchProvider;
+import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/features/tournaments/finals_draw_providers.dart';
 import 'package:fnm/features/tournaments/host_draw_providers.dart';
 import 'package:fnm/features/tournaments/nations_cup_draw_providers.dart';
+import 'package:fnm/features/tournaments/summer_games_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/widgets/team_switcher.dart' show teamRoute;
 
 export 'package:fnm/domain/services/competition/kickoff_keys.dart'
     show continentalKickoffKind, regionalKickoffKind, worldCupKickoffKind;
@@ -659,6 +665,56 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
     );
   }
 
+  // 1b-ii'. The Summer Games (1.2.3), in a cycle that plays them: their
+  //         draw, once the groups are made and before a ball is kicked, and
+  //         then, from 1 July, the manager's squad for his side's first
+  //         match, until he names it (unnamed, his assistant's is taken).
+  if (ref.watch(youthTeamsEnabledProvider) &&
+      await ref
+          .read(youthSeasonServiceProvider)
+          .summerGamesOn(careerId, cycle)) {
+    final sg = await ref.watch(summerGamesViewProvider(careerId).future);
+    if (sg != null) {
+      final groups = [
+        for (final f in sg.fixtures)
+          if (f.stage == YouthStage.group) f,
+      ];
+      if (groups.isNotEmpty &&
+          groups.every((f) => !f.played) &&
+          !await comp.hasWatchedDraw(
+            careerId,
+            cycle,
+            SummerGames.drawWatchedKind,
+          )) {
+        return HubEvent(
+          kind: HubEventKind.draw,
+          label: l.hubEventSummerGamesDraw,
+          icon: Icons.grid_view_rounded,
+          route: '${Routes.summerGamesDraw}?careerId=$careerId',
+          subtitle: l.hubEventSummerGamesDrawSub('${sg.year}'),
+        );
+      }
+      final mine = groups.where((f) => f.involves(sg.myTeam) && !f.played);
+      if (mine.isNotEmpty &&
+          !sg.squadNamed &&
+          !hub.career.inGameDate.isBefore(SummerGames.callUpOpens(sg.year)) &&
+          !await comp.hasWatchedDraw(
+            careerId,
+            cycle,
+            SummerGames.squadNamedKind,
+          )) {
+        return HubEvent(
+          kind: HubEventKind.callUp,
+          label: l.hubEventSummerGamesSquad,
+          icon: Icons.groups_rounded,
+          route: teamRoute(Routes.callUps, careerId, TeamLevel.u23),
+          subtitle: l.hubEventSummerGamesSquadSub(SummerGames.maxOverAge),
+          youthLevel: TeamLevel.u23,
+        );
+      }
+    }
+  }
+
   // 1b-iii. A youth match waiting for the manager today (1.2.0): a side he
   //         runs and plays himself, or a match he took over. The clock
   //         stopped on its day for it, so it is the main action, not a card
@@ -682,7 +738,7 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
       return HubEvent(
         kind: HubEventKind.match,
         label: l.hubEventYouthMatch(
-          level == TeamLevel.u21 ? l.teamU21Label : l.teamU19Label,
+          teamLevelLabel(l, level),
           opponent?.name ?? '',
         ),
         icon: Icons.play_arrow_rounded,

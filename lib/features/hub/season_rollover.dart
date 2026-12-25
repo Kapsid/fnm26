@@ -518,6 +518,11 @@ extension SeasonRollover on SeasonService {
     // save upgraded mid-cycle starts them here, never in the cycle under
     // way (owner answer 3).
     await _ref.read(youthSeasonServiceProvider).stamp(careerId, nextCycle);
+    // And the Summer Games, while the career has them on (1.2.3): a setting
+    // turned on mid-cycle starts here, never in the cycle under way.
+    await _ref
+        .read(youthSeasonServiceProvider)
+        .stampSummerGames(careerId, nextCycle);
     // And Europe's World Championship qualifying in the real UEFA shape
     // (1.1.2): from the next cycle on, never the one under way.
     await _comp.markDrawWatched(careerId, nextCycle, UefaWcPlayoffs.kind2);

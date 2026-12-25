@@ -24538,4 +24538,101 @@ class AppLocalizationsFi extends AppLocalizations {
   String regionalHostIncomeBody(int count, String amount) {
     return 'Järjestettyjä otteluita: $count. Lipputulot liitolle: $amount.';
   }
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Kesäkisat';
+
+  @override
+  String get summerGamesGold => 'Kulta';
+
+  @override
+  String get summerGamesSilver => 'Hopea';
+
+  @override
+  String get summerGamesBronze => 'Pronssi';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Kesäkisat $year: mitalit';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Kesäkisat $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Kulta: $gold. Hopea: $silver. Pronssi: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Kesäkisojen arvonta';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: kuusitoista U23-joukkuetta neljässä lohkossa';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => 'Valitse joukkue Kesäkisoihin';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'U23-pelaajia ja enintään $max yli-ikäistä, yhteensä 18';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Yli-ikäiset: $count/$max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Yli-ikäinen';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Enintään $max yli-ikäistä pelaajaa.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Kesäkisojen jalkapalloturnaus: joka neljäs vuosi 16 U23-joukkuetta, kussakin enintään $max yli-ikäistä pelaajaa. Se ei vaikuta maailmanrankingiin.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Kesäkisojen jalkapallo on tässä urassa pois päältä. Kytke se päälle asetuksista: se alkaa seuraavasta syklistä.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Kesäkisojen jalkapallo alkaa seuraavasta syklistä.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Isäntämaa ja vuoden $year maanosien U21-mestaruuskilpailujen parhaat joukkueet pääsevät mukaan.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Valitse joukkue';
+
+  @override
+  String get summerGamesNotQualified =>
+      'Joukkueesi ei päässyt tähän turnaukseen.';
+
+  @override
+  String get summerGamesNoHistory => 'Yhtään turnausta ei ole vielä pelattu.';
+
+  @override
+  String get settingsCareerHeading => 'Tämä ura';
+
+  @override
+  String get settingsSummerGamesTitle => 'Kesäkisojen jalkapallo';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'U23-turnaus joka neljäs vuosi, kaksi vuotta maailmanmestaruuskilpailujen jälkeen. Muutos tulee voimaan seuraavasta syklistä.';
 }

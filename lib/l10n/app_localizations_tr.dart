@@ -24367,4 +24367,100 @@ class AppLocalizationsTr extends AppLocalizations {
   String regionalHostIncomeBody(int count, String amount) {
     return 'Oynanan maç: $count. Federasyona bilet geliri: $amount.';
   }
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Yaz Oyunları';
+
+  @override
+  String get summerGamesGold => 'Altın';
+
+  @override
+  String get summerGamesSilver => 'Gümüş';
+
+  @override
+  String get summerGamesBronze => 'Bronz';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Yaz Oyunları $year: madalyalar';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Yaz Oyunları $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Altın: $gold. Gümüş: $silver. Bronz: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Yaz Oyunları kurası';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: dört grupta on altı U-23 takımı';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => 'Yaz Oyunları kadronu belirle';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'U-23 oyuncular ve en fazla $max yaş üstü oyuncu, toplam 18';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Yaş üstü oyuncular: $count/$max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Yaş üstü';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'En fazla $max yaş üstü oyuncu.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Yaz Oyunları futbol turnuvası: dört yılda bir, her biri en fazla $max yaş üstü oyuncuyla 16 U-23 takımı. Dünya sıralamasına sayılmaz.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Yaz Oyunları futbolu bu kariyerde kapalı. Ayarlar\'dan aç: bir sonraki döngüden başlar.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Yaz Oyunları futbolu bir sonraki döngüden başlar.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Ev sahibi ve $year kıtasal U-21 şampiyonalarının en iyi takımları katılır.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Kadronu belirle';
+
+  @override
+  String get summerGamesNotQualified => 'Takımın bu turnuvaya katılamadı.';
+
+  @override
+  String get summerGamesNoHistory => 'Henüz hiçbir turnuva oynanmadı.';
+
+  @override
+  String get settingsCareerHeading => 'Bu kariyer';
+
+  @override
+  String get settingsSummerGamesTitle => 'Yaz Oyunları futbolu';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'Dört yılda bir, Dünya Şampiyonası\'ndan iki yıl sonra oynanan bir U-23 turnuvası. Değişiklik bir sonraki döngüden itibaren geçerlidir.';
 }

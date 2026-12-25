@@ -517,6 +517,8 @@ class UpcomingStrip extends ConsumerWidget {
         .inGameDate;
     final callUpOpen =
         next?.kind == HubEventKind.callUp &&
+        // The senior side's: the Summer Games' squad is no window's.
+        next?.youthLevel == null &&
         (next?.route?.startsWith(Routes.callUps) ?? false);
     final days = today == null
         ? null

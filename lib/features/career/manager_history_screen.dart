@@ -15,6 +15,7 @@ import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/core/util/nation_label.dart';
 import 'package:fnm/domain/services/competition/cycle_finish.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
+import 'package:fnm/domain/services/youth/summer_games.dart';
 import 'package:fnm/features/career/manager_history_providers.dart';
 import 'package:fnm/features/share/share_cabinet_button.dart';
 import 'package:fnm/features/stats/stats_providers.dart';
@@ -320,6 +321,16 @@ class _TrophyCabinet extends StatelessWidget {
               // still labelled in English.
               label: competitionLabel(AppLocalizations.of(context), t.label),
               count: counts[t.key] ?? 0,
+            ),
+          // The Summer Games' gold (1.2.3), beside the shelves once won.
+          if ((counts[Trophies.summerGamesKey] ?? 0) > 0)
+            _TrophySlot(
+              trophyKey: Trophies.summerGamesKey,
+              label: competitionLabel(
+                AppLocalizations.of(context),
+                SummerGames.name,
+              ),
+              count: counts[Trophies.summerGamesKey]!,
             ),
         ],
       ),

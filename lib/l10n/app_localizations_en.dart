@@ -24501,4 +24501,101 @@ class AppLocalizationsEn extends AppLocalizations {
   String regionalHostIncomeBody(int count, String amount) {
     return 'Matches staged: $count. Gate money for the federation: $amount.';
   }
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Summer Games';
+
+  @override
+  String get summerGamesGold => 'Gold';
+
+  @override
+  String get summerGamesSilver => 'Silver';
+
+  @override
+  String get summerGamesBronze => 'Bronze';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Summer Games $year: the medals';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Summer Games $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Gold: $gold. Silver: $silver. Bronze: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Summer Games draw';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: sixteen under-23 sides in four groups';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => 'Name your Summer Games squad';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'Under-23s and up to $max over-age players, 18 in all';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Over-age players: $count of $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Over-age';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'No more than $max over-age players.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'The football tournament of the Summer Games: every four years, 16 under-23 sides with up to $max over-age players each. It does not count toward the world ranking.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Summer Games football is off in this career. Turn it on in Settings: it starts from the next cycle.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Summer Games football starts from the next cycle.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'The host and the best sides of the $year continental U-21 championships qualify.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Name your squad';
+
+  @override
+  String get summerGamesNotQualified =>
+      'Your side did not qualify for this edition.';
+
+  @override
+  String get summerGamesNoHistory => 'No edition has been played yet.';
+
+  @override
+  String get settingsCareerHeading => 'This career';
+
+  @override
+  String get settingsSummerGamesTitle => 'Summer Games football';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'An under-23 tournament every four years, two years after the World Championship. A change takes effect from the next cycle.';
 }

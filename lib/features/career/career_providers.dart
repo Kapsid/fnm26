@@ -13,8 +13,6 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/nation.dart';
-import 'package:fnm/domain/services/ranking/na_ranking.dart';
-import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/repositories/career_repository.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
@@ -33,7 +31,6 @@ import 'package:fnm/domain/repositories/player_repository.dart'
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
-import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
@@ -41,6 +38,8 @@ import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/ground_names.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
+import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/real_first_hosts.dart';
@@ -61,9 +60,11 @@ import 'package:fnm/domain/services/match/match_balance.dart';
 import 'package:fnm/domain/services/nation/associate_nations.dart';
 import 'package:fnm/domain/services/nation/dormant_nations.dart';
 import 'package:fnm/domain/services/player/growth_era.dart';
+import 'package:fnm/domain/services/ranking/na_ranking.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
 import 'package:fnm/domain/services/world_pack/pack_ranking.dart';
 import 'package:fnm/domain/services/world_pack/pack_status.dart';
+import 'package:fnm/domain/services/youth/summer_games.dart';
 import 'package:fnm/features/campaign/campaign_providers.dart';
 import 'package:fnm/features/career/play_time.dart';
 import 'package:fnm/features/federation/youth_hand.dart';
@@ -360,6 +361,13 @@ class CareerService {
     /// `YouthCalendar.kind`), when the youth teams are on. Defaults to true;
     /// its rollovers stamp the mark as every save's do.
     bool youthCompetitions = true,
+
+    /// Whether the career has "Summer Games football" on (1.2.3, see
+    /// `SummerGames`): its setting, and its first cycle stamped to play
+    /// them. New Game passes true (on by default for a new career); off by
+    /// default here, so every test world pinned before them, and a
+    /// campaign's designed one, keep their world as it was.
+    bool summerGames = false,
 
     /// Whether its first cycle, on the 1.1.2 calendar, runs Europe's World
     /// Championship qualifying in the real UEFA shape
@@ -700,6 +708,13 @@ class CareerService {
     // youth teams are on; see `YouthCalendar.kind`).
     if (youthCompetitions) {
       await _ref.read(youthSeasonServiceProvider).stamp(career.id, 0);
+    }
+    // And the Summer Games, its setting on from the start (1.2.3).
+    if (summerGames) {
+      await comp.markDrawWatched(career.id, 0, SummerGames.settingKind);
+      await _ref
+          .read(youthSeasonServiceProvider)
+          .stampSummerGames(career.id, 0);
     }
     // And Europe's World Championship qualifying in the real UEFA shape.
     if (calendar2 && euroQuali2) {

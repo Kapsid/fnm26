@@ -24533,4 +24533,101 @@ class AppLocalizationsBg extends AppLocalizations {
   String regionalHostIncomeBody(int count, String amount) {
     return 'Изиграни мачове: $count. Приходи от билети за федерацията: $amount.';
   }
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Летни игри';
+
+  @override
+  String get summerGamesGold => 'Злато';
+
+  @override
+  String get summerGamesSilver => 'Сребро';
+
+  @override
+  String get summerGamesBronze => 'Бронз';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Летни игри $year: медалите';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Летни игри $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Злато: $gold. Сребро: $silver. Бронз: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Жребий за Летните игри';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: шестнайсет отбора до 23 г. в четири групи';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => 'Обяви състава за Летните игри';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'Играчи до 23 г. и най-много $max по-възрастни, общо 18';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'По-възрастни играчи: $count от $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Над възрастовата граница';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Най-много $max по-възрастни играчи.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Футболният турнир на Летните игри: на всеки четири години, 16 отбора до 23 г. с най-много $max по-възрастни играчи всеки. Не се брои за световната ранглиста.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Футболът на Летните игри е изключен в тази кариера. Включи го в Настройки: започва от следващия цикъл.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Футболът на Летните игри започва от следващия цикъл.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Класират се домакинът и най-добрите отбори от континенталните първенства до 21 г. през $year.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Обяви състава';
+
+  @override
+  String get summerGamesNotQualified =>
+      'Отборът ти не се класира за това издание.';
+
+  @override
+  String get summerGamesNoHistory => 'Все още няма изиграно издание.';
+
+  @override
+  String get settingsCareerHeading => 'Тази кариера';
+
+  @override
+  String get settingsSummerGamesTitle => 'Футбол на Летните игри';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'Турнир до 23 г. на всеки четири години, две години след Световното първенство. Промяната важи от следващия цикъл.';
 }

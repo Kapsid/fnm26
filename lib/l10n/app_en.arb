@@ -37885,5 +37885,165 @@
         "type": "String"
       }
     }
+  },
+  "teamU23Label": "U-23",
+  "@teamU23Label": {
+    "description": "The Summer Games side's short name (under 23)."
+  },
+  "compSummerGames": "Summer Games",
+  "@compSummerGames": {
+    "description": "The game's own name for the multi-sport summer event whose football tournament it plays. Never the real event's name or trademark."
+  },
+  "summerGamesGold": "Gold",
+  "@summerGamesGold": {
+    "description": "Summer Games: the gold medal (first place)."
+  },
+  "summerGamesSilver": "Silver",
+  "@summerGamesSilver": {
+    "description": "Summer Games: the silver medal (second place)."
+  },
+  "summerGamesBronze": "Bronze",
+  "@summerGamesBronze": {
+    "description": "Summer Games: the bronze medal (third place)."
+  },
+  "msgSummerGamesMedalsTitle": "Summer Games {year}: the medals",
+  "@msgSummerGamesMedalsTitle": {
+    "description": "Inbox title when a Summer Games tournament is over.",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "msgSummerGamesOwnMedalTitle": "{nation}: {medal} · Summer Games {year}",
+  "@msgSummerGamesOwnMedalTitle": {
+    "description": "Inbox title when the manager's nation won a Summer Games medal. {medal} is Gold, Silver or Bronze.",
+    "placeholders": {
+      "nation": {
+        "type": "String"
+      },
+      "medal": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "msgSummerGamesMedalsBody": "Gold: {gold}. Silver: {silver}. Bronze: {bronze}.",
+  "@msgSummerGamesMedalsBody": {
+    "description": "Inbox body: who won each medal.",
+    "placeholders": {
+      "gold": {
+        "type": "String"
+      },
+      "silver": {
+        "type": "String"
+      },
+      "bronze": {
+        "type": "String"
+      }
+    }
+  },
+  "hubEventSummerGamesDraw": "Summer Games draw",
+  "@hubEventSummerGamesDraw": {
+    "description": "Hub button: watch the Summer Games group draw."
+  },
+  "hubEventSummerGamesDrawSub": "{year}: sixteen under-23 sides in four groups",
+  "@hubEventSummerGamesDrawSub": {
+    "description": "Line under the draw button.",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "hubEventSummerGamesSquad": "Name your Summer Games squad",
+  "@hubEventSummerGamesSquad": {
+    "description": "Hub button: name the squad for the Summer Games."
+  },
+  "hubEventSummerGamesSquadSub": "Under-23s and up to {max} over-age players, 18 in all",
+  "@hubEventSummerGamesSquadSub": {
+    "description": "Line under the squad button: the squad rules.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "summerGamesOverAgeCount": "Over-age players: {count} of {max}",
+  "@summerGamesOverAgeCount": {
+    "description": "Call-ups: how many over-age players (older than the under-23 cut-off) are named.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "summerGamesOverAgeTag": "Over-age",
+  "@summerGamesOverAgeTag": {
+    "description": "Call-ups: tag on a player older than the under-23 cut-off."
+  },
+  "summerGamesTooManyOverAge": "No more than {max} over-age players.",
+  "@summerGamesTooManyOverAge": {
+    "description": "Call-ups: refused when one more over-age player is named.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "summerGamesAbout": "The football tournament of the Summer Games: every four years, 16 under-23 sides with up to {max} over-age players each. It does not count toward the world ranking.",
+  "@summerGamesAbout": {
+    "description": "Summer Games page: what the tournament is.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "summerGamesOffNote": "Summer Games football is off in this career. Turn it on in Settings: it starts from the next cycle.",
+  "@summerGamesOffNote": {
+    "description": "Summer Games page: the career has the setting off."
+  },
+  "summerGamesNextCycleNote": "Summer Games football starts from the next cycle.",
+  "@summerGamesNextCycleNote": {
+    "description": "Summer Games page: the setting is on but the current cycle has no tournament."
+  },
+  "summerGamesQualifyingNote": "The host and the best sides of the {year} continental U-21 championships qualify.",
+  "@summerGamesQualifyingNote": {
+    "description": "Summer Games page: how sides qualify.",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "summerGamesNameSquad": "Name your squad",
+  "@summerGamesNameSquad": {
+    "description": "Summer Games page: button to the call-up screen."
+  },
+  "summerGamesNotQualified": "Your side did not qualify for this edition.",
+  "@summerGamesNotQualified": {
+    "description": "Summer Games page: the manager's side is not in this edition."
+  },
+  "summerGamesNoHistory": "No edition has been played yet.",
+  "@summerGamesNoHistory": {
+    "description": "Summer Games page: no edition played yet."
+  },
+  "settingsCareerHeading": "This career",
+  "@settingsCareerHeading": {
+    "description": "Settings: heading over the open career's own settings."
+  },
+  "settingsSummerGamesTitle": "Summer Games football",
+  "@settingsSummerGamesTitle": {
+    "description": "Settings: switch for the Summer Games football tournament."
+  },
+  "settingsSummerGamesBlurb": "An under-23 tournament every four years, two years after the World Championship. A change takes effect from the next cycle.",
+  "@settingsSummerGamesBlurb": {
+    "description": "Settings: what the Summer Games switch does."
   }
 }

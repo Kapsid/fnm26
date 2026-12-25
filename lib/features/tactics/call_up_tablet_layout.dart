@@ -251,7 +251,7 @@ class _CallUpTabletLayout extends StatelessWidget {
   Widget _squadPanel(
     BuildContext context,
     AppLocalizations l,
-    ({int count, int fit, bool ok}) status,
+    ({int count, int fit, bool ok, int overAge}) status,
   ) {
     final named = [
       for (final p in data.pool)

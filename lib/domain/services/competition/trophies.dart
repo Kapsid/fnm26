@@ -6,6 +6,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
+import 'package:fnm/domain/services/youth/summer_games.dart';
 
 /// Maps competitions to their bundled trophy artwork (assets/trophies/*.png),
 /// so the World Cup, each continental championship, the Nations Cup, the
@@ -17,6 +18,14 @@ abstract final class Trophies {
   static const worldCup = '$_base/world.png';
   static const nationsCup = '$_base/nationscup.png';
   static const continentalClash = '$_base/continentalclash.png';
+
+  /// The Summer Games' medal (1.2.3): placeholder art, flat, the game's own
+  /// design (a sun on a gold disc), nothing of the real event's.
+  static const summerGames = '$_base/summergames.png';
+
+  /// The Summer Games' key in a trophy tally. Not one of [cabinet]'s
+  /// shelves: shown beside them once won.
+  static const summerGamesKey = 'summergames';
 
   /// The regional cups' trophies (see [RegionalCups]).
   static const gulfCup = '$_base/gulfcup.png';
@@ -76,6 +85,8 @@ abstract final class Trophies {
         return worldCup;
       case 'Continental Clash':
         return continentalClash;
+      case SummerGames.name:
+        return summerGames;
     }
     if (RegionalCups.byName(name) case final cup?) {
       return _regionalAssets[cup.index];
@@ -88,6 +99,9 @@ abstract final class Trophies {
 
   /// The bundled artwork for a trophy [key] (see [keyForCompetitionName]).
   static String? assetForKey(String key) {
+    // The Summer Games' medal is no shelf of the cabinet (a world's editor
+    // cannot replace it), shown only once won.
+    if (key == summerGamesKey) return summerGames;
     for (final t in cabinet) {
       if (t.key == key) return t.asset;
     }
@@ -111,6 +125,8 @@ abstract final class Trophies {
         return 'world';
       case 'Continental Clash':
         return 'continentalclash';
+      case SummerGames.name:
+        return summerGamesKey;
     }
     if (RegionalCups.byName(name) case final cup?) {
       return _regionalKeys[cup.index];

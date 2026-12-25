@@ -24075,4 +24075,100 @@ class AppLocalizationsTh extends AppLocalizations {
   String regionalHostIncomeBody(int count, String amount) {
     return 'จำนวนนัดที่จัด: $count รายได้ค่าตั๋วของสมาคม: $amount';
   }
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'มหกรรมกีฬาฤดูร้อน';
+
+  @override
+  String get summerGamesGold => 'ทอง';
+
+  @override
+  String get summerGamesSilver => 'เงิน';
+
+  @override
+  String get summerGamesBronze => 'ทองแดง';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'มหกรรมกีฬาฤดูร้อน $year: เหรียญรางวัล';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · มหกรรมกีฬาฤดูร้อน $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'ทอง: $gold เงิน: $silver ทองแดง: $bronze';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'จับสลากมหกรรมกีฬาฤดูร้อน';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: ทีม U-23 สิบหกทีม แบ่งสี่กลุ่ม';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => 'เลือกนักเตะชุดมหกรรมกีฬาฤดูร้อน';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'นักเตะ U-23 และนักเตะอายุเกินไม่เกิน $max คน รวม 18 คน';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'นักเตะอายุเกิน: $count จาก $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'อายุเกิน';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'นักเตะอายุเกินได้ไม่เกิน $max คน';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'การแข่งขันฟุตบอลของมหกรรมกีฬาฤดูร้อน: ทุกสี่ปี ทีม U-23 สิบหกทีม แต่ละทีมมีนักเตะอายุเกินได้ไม่เกิน $max คน ไม่นับรวมในอันดับโลก';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'ฟุตบอลมหกรรมกีฬาฤดูร้อนปิดอยู่ในอาชีพนี้ เปิดได้ในการตั้งค่า: จะเริ่มตั้งแต่รอบถัดไป';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'ฟุตบอลมหกรรมกีฬาฤดูร้อนจะเริ่มตั้งแต่รอบถัดไป';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'เจ้าภาพและทีมที่ดีที่สุดจากการชิงแชมป์ทวีป U-21 ปี $year ได้สิทธิ์เข้าร่วม';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'เลือกนักเตะ';
+
+  @override
+  String get summerGamesNotQualified => 'ทีมของคุณไม่ได้สิทธิ์เข้าร่วมครั้งนี้';
+
+  @override
+  String get summerGamesNoHistory => 'ยังไม่มีการแข่งขันครั้งใด';
+
+  @override
+  String get settingsCareerHeading => 'อาชีพนี้';
+
+  @override
+  String get settingsSummerGamesTitle => 'ฟุตบอลมหกรรมกีฬาฤดูร้อน';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'การแข่งขัน U-23 ทุกสี่ปี สองปีหลังชิงแชมป์โลก การเปลี่ยนแปลงมีผลตั้งแต่รอบถัดไป';
 }

@@ -24568,4 +24568,102 @@ class AppLocalizationsNl extends AppLocalizations {
   String regionalHostIncomeBody(int count, String amount) {
     return 'Georganiseerde wedstrijden: $count. Recette voor de bond: $amount.';
   }
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Zomerspelen';
+
+  @override
+  String get summerGamesGold => 'Goud';
+
+  @override
+  String get summerGamesSilver => 'Zilver';
+
+  @override
+  String get summerGamesBronze => 'Brons';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Zomerspelen $year: de medailles';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Zomerspelen $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Goud: $gold. Zilver: $silver. Brons: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Loting Zomerspelen';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: zestien U-23-teams in vier groepen';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad =>
+      'Selecteer je ploeg voor de Zomerspelen';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'U-23-spelers en maximaal $max dispensatiespelers, 18 in totaal';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Dispensatiespelers: $count van $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Dispensatie';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Niet meer dan $max dispensatiespelers.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Het voetbaltoernooi van de Zomerspelen: elke vier jaar 16 U-23-teams met elk maximaal $max dispensatiespelers. Het telt niet mee voor de wereldranglijst.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Voetbal op de Zomerspelen staat uit in deze carrière. Zet het aan bij Instellingen: het begint vanaf de volgende cyclus.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Voetbal op de Zomerspelen begint vanaf de volgende cyclus.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Het gastland en de beste teams van de continentale U-21-kampioenschappen van $year plaatsen zich.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Selecteer je ploeg';
+
+  @override
+  String get summerGamesNotQualified =>
+      'Je team heeft zich niet geplaatst voor deze editie.';
+
+  @override
+  String get summerGamesNoHistory => 'Er is nog geen editie gespeeld.';
+
+  @override
+  String get settingsCareerHeading => 'Deze carrière';
+
+  @override
+  String get settingsSummerGamesTitle => 'Voetbal op de Zomerspelen';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'Een U-23-toernooi elke vier jaar, twee jaar na het WK. Een wijziging geldt vanaf de volgende cyclus.';
 }

@@ -24450,4 +24450,101 @@ class AppLocalizationsSv extends AppLocalizations {
   String regionalHostIncomeBody(int count, String amount) {
     return 'Spelade matcher: $count. Biljettintäkter till förbundet: $amount.';
   }
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Sommarspelen';
+
+  @override
+  String get summerGamesGold => 'Guld';
+
+  @override
+  String get summerGamesSilver => 'Silver';
+
+  @override
+  String get summerGamesBronze => 'Brons';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Sommarspelen $year: medaljerna';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Sommarspelen $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Guld: $gold. Silver: $silver. Brons: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Lottning till Sommarspelen';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: sexton U23-lag i fyra grupper';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => 'Ta ut truppen till Sommarspelen';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'U23-spelare och högst $max överåriga, 18 totalt';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Överåriga: $count av $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Överårig';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Högst $max överåriga spelare.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Sommarspelens fotbollsturnering: vart fjärde år, 16 U23-lag med högst $max överåriga spelare var. Den räknas inte in i världsrankingen.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Fotboll i Sommarspelen är avstängt i den här karriären. Slå på det i Inställningar: det börjar från nästa cykel.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Fotboll i Sommarspelen börjar från nästa cykel.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Värdlandet och de bästa lagen från de kontinentala U21-mästerskapen $year kvalificerar sig.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Ta ut truppen';
+
+  @override
+  String get summerGamesNotQualified =>
+      'Ditt lag kvalificerade sig inte till den här upplagan.';
+
+  @override
+  String get summerGamesNoHistory => 'Ingen upplaga har spelats ännu.';
+
+  @override
+  String get settingsCareerHeading => 'Den här karriären';
+
+  @override
+  String get settingsSummerGamesTitle => 'Fotboll i Sommarspelen';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'En U23-turnering vart fjärde år, två år efter världsmästerskapet. En ändring gäller från nästa cykel.';
 }

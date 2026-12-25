@@ -24396,4 +24396,102 @@ class AppLocalizationsHu extends AppLocalizations {
   String regionalHostIncomeBody(int count, String amount) {
     return 'Rendezett meccsek: $count. Jegybevétel a szövetségnek: $amount.';
   }
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Nyári Játékok';
+
+  @override
+  String get summerGamesGold => 'Arany';
+
+  @override
+  String get summerGamesSilver => 'Ezüst';
+
+  @override
+  String get summerGamesBronze => 'Bronz';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Nyári Játékok $year: az érmek';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Nyári Játékok $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Arany: $gold. Ezüst: $silver. Bronz: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'A Nyári Játékok sorsolása';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: tizenhat U23-as csapat négy csoportban';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad =>
+      'Hirdesd ki a keretet a Nyári Játékokra';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'U23-as játékosok és legfeljebb $max korhatár feletti, összesen 18';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Korhatár felettiek: $count/$max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Korhatár feletti';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Legfeljebb $max korhatár feletti játékos.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'A Nyári Játékok labdarúgótornája: négyévente 16 U23-as csapat, mindegyikben legfeljebb $max korhatár feletti játékossal. Nem számít bele a világranglistába.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'A Nyári Játékok labdarúgása ebben a karrierben ki van kapcsolva. Kapcsold be a Beállításokban: a következő ciklustól indul.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'A Nyári Játékok labdarúgása a következő ciklustól indul.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'A rendező és a $year. évi kontinentális U21-es bajnokságok legjobb csapatai jutnak ki.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Keret kihirdetése';
+
+  @override
+  String get summerGamesNotQualified =>
+      'A csapatod nem jutott ki erre a tornára.';
+
+  @override
+  String get summerGamesNoHistory => 'Még egy torna sem zajlott le.';
+
+  @override
+  String get settingsCareerHeading => 'Ez a karrier';
+
+  @override
+  String get settingsSummerGamesTitle => 'Labdarúgás a Nyári Játékokon';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'Négyévente megrendezett U23-as torna, két évvel a világbajnokság után. A változás a következő ciklustól érvényes.';
 }

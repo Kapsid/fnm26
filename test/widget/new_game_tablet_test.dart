@@ -61,6 +61,7 @@ class _GatedCareers extends CareerService {
     bool youthCompetitions = true,
     bool southAmericaEarly = true,
     bool saCupLate = true,
+    bool summerGames = false,
   }) async {
     await gate?.future;
     if (throwOnce) {
@@ -96,6 +97,7 @@ class _GatedCareers extends CareerService {
       youthCompetitions: youthCompetitions,
       southAmericaEarly: southAmericaEarly,
       saCupLate: saCupLate,
+      summerGames: summerGames,
     );
   }
 }

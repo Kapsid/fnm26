@@ -17,10 +17,11 @@ import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
+import 'package:fnm/domain/services/youth/summer_games.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
-import 'package:fnm/features/onboarding/tour_keys.dart';
 import 'package:fnm/features/friendlies/friendly_cup_view.dart';
 import 'package:fnm/features/friendlies/friendly_tournament_providers.dart';
+import 'package:fnm/features/onboarding/tour_keys.dart';
 import 'package:fnm/features/squad/youth_competition_cards.dart';
 import 'package:fnm/features/squad/youth_competition_screen.dart';
 import 'package:fnm/features/squad/youth_side_providers.dart'
@@ -32,6 +33,8 @@ import 'package:fnm/features/tournaments/friendly_cups_section.dart';
 import 'package:fnm/features/tournaments/nations_cup_screen.dart';
 import 'package:fnm/features/tournaments/regional_cup_screen.dart';
 import 'package:fnm/features/tournaments/standings_team.dart';
+import 'package:fnm/features/tournaments/summer_games_providers.dart';
+import 'package:fnm/features/tournaments/summer_games_screen.dart';
 import 'package:fnm/features/tournaments/tournaments_providers.dart';
 import 'package:fnm/features/tournaments/youth_standings_providers.dart';
 import 'package:fnm/features/world_pack/trophy_image.dart';
@@ -156,6 +159,9 @@ enum _PickKind {
 
   /// A youth championship: [_Pick.letter] holds its competition key.
   youth,
+
+  /// The Summer Games (1.2.3).
+  summerGames,
 }
 
 /// One openable competition: its kind, and whose it is where that matters.
@@ -195,6 +201,11 @@ class TournamentsScreen extends ConsumerWidget {
       l,
       careerId,
       ref.watch(friendlyTournamentsProvider(careerId)).valueOrNull,
+    );
+    final summer = _summerSpec(
+      l,
+      careerId,
+      ref.watch(summerGamesViewProvider(careerId)).valueOrNull,
     );
 
     return Scaffold(
@@ -317,6 +328,7 @@ class TournamentsScreen extends ConsumerWidget {
                       _tileGrid(context, [
                         for (final s in _mineSpecs(careerId, overview))
                           _specTile(context, s),
+                        if (summer != null) _specTile(context, summer),
                       ]),
                       const SizedBox(height: AppSpacing.lg),
                       Text(
@@ -535,6 +547,53 @@ class TournamentsScreen extends ConsumerWidget {
         Confederation.asia => l.tourZoneAsia,
         Confederation.oceania => l.tourZoneOceania,
       };
+
+  /// The Summer Games' tile (1.2.3), among the manager's own competitions:
+  /// shown while the career plays them, or once any edition has been won.
+  /// Null otherwise.
+  static _Spec? _summerSpec(
+    AppLocalizations l,
+    int careerId,
+    SummerGamesView? v,
+  ) {
+    if (v == null || (!v.setting && v.honours.isEmpty)) return null;
+    final latest = v.honours.firstOrNull;
+    final edition = [
+      for (final f in v.fixtures)
+        if (f.stage != YouthStage.playoff) f,
+    ];
+    final started = edition.any((f) => f.played);
+    final decided = latest != null && latest.year == v.year;
+    final champ = latest?.championId;
+    return (
+      championship: const _Championship(
+        name: SummerGames.name,
+        zone: _zoneGlobal,
+        icon: Icons.wb_sunny_outlined,
+      ),
+      status: TournamentStatus(
+        phase: decided
+            ? TournamentPhase.decided
+            : started
+            ? TournamentPhase.live
+            : latest != null
+            ? TournamentPhase.history
+            : TournamentPhase.upcoming,
+        label: decided
+            ? l.tourStatusDecided
+            : started
+            ? '${l.compSummerGames} ${v.year}'.capsIn(l.localeName)
+            : l.tourStatusUpcoming,
+        championId: champ,
+        championYear: latest?.year,
+      ),
+      championName: champ == null ? null : v.nations[champ]?.name,
+      championCode: champ == null ? null : v.nations[champ]?.code,
+      championYear: latest?.year,
+      route: '${Routes.summerGames}?careerId=$careerId',
+      pick: (kind: _PickKind.summerGames, conf: null, letter: null),
+    );
+  }
 
   /// The Continental Clash, placed either among your competitions or the
   /// other competitions depending on whether you're an entrant.

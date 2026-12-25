@@ -24885,4 +24885,101 @@ class AppLocalizationsSk extends AppLocalizations {
   String regionalHostIncomeBody(int count, String amount) {
     return 'Odohraných zápasov: $count. Vstupné pre zväz: $amount.';
   }
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Letné hry';
+
+  @override
+  String get summerGamesGold => 'Zlato';
+
+  @override
+  String get summerGamesSilver => 'Striebro';
+
+  @override
+  String get summerGamesBronze => 'Bronz';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Letné hry $year: medaily';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Letné hry $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Zlato: $gold. Striebro: $silver. Bronz: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Žreb Letných hier';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: šestnásť tímov do 23 rokov v štyroch skupinách';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => 'Nominuj káder na Letné hry';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'Hráči do 23 rokov a najviac $max starší hráči, spolu 18';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Starší hráči: $count z $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Nad limit';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Najviac $max starší hráči.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Futbalový turnaj Letných hier: každé štyri roky 16 tímov do 23 rokov, každý s najviac $max staršími hráčmi. Do svetového rebríčka sa nezapočítava.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Futbal na Letných hrách je v tejto kariére vypnutý. Zapni ho v Nastaveniach: začne od budúceho cyklu.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Futbal na Letných hrách začne od budúceho cyklu.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Postupuje usporiadateľ a najlepšie tímy kontinentálnych šampionátov U-21 $year.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Nominuj káder';
+
+  @override
+  String get summerGamesNotQualified =>
+      'Tvoj tím sa na tento ročník nekvalifikoval.';
+
+  @override
+  String get summerGamesNoHistory => 'Zatiaľ sa nehral žiadny ročník.';
+
+  @override
+  String get settingsCareerHeading => 'Táto kariéra';
+
+  @override
+  String get settingsSummerGamesTitle => 'Futbal na Letných hrách';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'Turnaj do 23 rokov každé štyri roky, dva roky po majstrovstvách sveta. Zmena platí od budúceho cyklu.';
 }

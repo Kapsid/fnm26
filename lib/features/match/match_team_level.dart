@@ -28,7 +28,7 @@ class MatchTeamLevel extends InheritedWidget {
   /// The level of the side [teamId] (a youth match's sides carry their
   /// level in their ids, see [TeamId]); senior for any other id.
   static TeamLevel ofTeam(int teamId) =>
-      teamId >= TeamId.u21Base && teamId < TeamId.u19Base + TeamId.u21Base
+      teamId >= TeamId.u21Base && teamId < TeamId.u23Base + TeamId.u21Base
       ? TeamId.levelOf(teamId)
       : TeamLevel.senior;
 
