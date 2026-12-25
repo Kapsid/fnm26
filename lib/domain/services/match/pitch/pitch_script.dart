@@ -206,6 +206,30 @@ enum PitchCueKind {
 /// was parried for a rebound).
 typedef PitchCue = ({double t, PitchCueKind kind, int playerId});
 
+/// How an injury comes about on the pitch (player report, 1.2.3: "injuries
+/// seem to happen after the same animation"): a late tackle from behind
+/// after he has played the ball; an aerial challenge and an awkward
+/// landing; a hamstring, pulling up on a sprint with nobody near him; a
+/// collision going for a 50/50 ball, with the keeper or another player; a
+/// shot or clearance struck into him from close range; an ankle turned as
+/// he plants to turn. The stager moves the men for it and records it on the
+/// window ([StagedWindow.injuryStaging]); the figures act it out. Display
+/// only: the injury itself is the engine's.
+enum InjuryLeadIn {
+  lateTackle,
+  aerial,
+  hamstring,
+  collision,
+  struckByBall,
+  ankleTurn,
+}
+
+/// How a window's injury was staged: its [kind], the [otherId] man in it
+/// (the tackler, the man he went up with or ran into, the man whose ball
+/// struck him; null for a hamstring or a turned ankle) and the screen
+/// second [downAt] he goes down.
+typedef InjuryStaging = ({InjuryLeadIn kind, int? otherId, double downAt});
+
 /// How a scorer celebrates a goal on the pitch: off to the corner flag,
 /// to the fans by the touchline, an aeroplane run, a knee slide, a jump
 /// where he stands, or his team-mates converging on him where he is. The
@@ -337,6 +361,10 @@ class StagedWindow {
 
   /// The injury staged here, when this window is one.
   final MatchEvent? injury;
+
+  /// How the stager drew [injury] coming about; null until it is staged
+  /// (and for a window a resumed script never played).
+  InjuryStaging? injuryStaging;
 
   /// What the stager shows in this window beyond the players and the ball,
   /// in time order.

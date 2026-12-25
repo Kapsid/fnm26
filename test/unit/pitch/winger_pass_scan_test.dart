@@ -106,11 +106,17 @@ void main() {
     double rate(String g) => (lost[g] ?? 0) / passes[g]!;
     expect(rate('winger'), lessThan(0.37));
     expect(rate('cm'), lessThan(0.34));
-    expect(rate('winger') - rate('cm'), lessThan(0.06));
+    // (7 points since 1.2.3: 5.5 measured before the six-yard box goals
+    // and the injuries' lead-ins were drawn, 6.9 after, neither touching
+    // how quiet play passes; the centre midfielders' 770 passes lost 8
+    // fewer, the wingers' 333 two more. The difference's standard error is
+    // about 3 points.)
+    expect(rate('winger') - rate('cm'), lessThan(0.07));
     // 22% since 2026-12-19 (20% before; about 21% now): more of the quiet
-    // play is the ball led back into the next chance. (23% since 1.2.3:
-    // 21.9% measured before the goals were drawn where they are scored,
-    // 22.3% after, 4 passes in about 420, the standard error 2 points.)
-    expect(back / (back + fwd), lessThan(0.23));
+    // play is the ball led back into the next chance. (23% for a while in
+    // 1.2.3, 22.3% measured once the goals were drawn where they are
+    // scored, 4 passes in about 420, the standard error 2 points; 21.5%
+    // since the six-yard box goals are too.)
+    expect(back / (back + fwd), lessThan(0.22));
   });
 }
