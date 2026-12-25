@@ -14,7 +14,15 @@ abstract class _Plan implements StagedPlan {
     final homeSide = nation == c.lineups.home.nationId;
     opp = homeSide ? c.lineups.away.nationId : c.lineups.home.nationId;
     dir = homeSide ? c.homeDir : -c.homeDir;
-    resumed = c.resuming || c.entry.t > w.start + 1e-6;
+    // A window a resumed picture starts on the first frame of has shown
+    // nothing yet: it is staged whole, as any other (only its first frame,
+    // the one on show, is never cut: see [settledIn]). Staged as one picked
+    // up part-way, it read the moment before's ball as its own (a goal
+    // already in the net) and had no build-up or cut to its chance, and a
+    // goal of its went on the score with no ball going in (1.2.3, a Classic
+    // Cup at 5x: "my opponent randomly scored a goal and there was no
+    // animation").
+    resumed = c.entry.t > w.start + 1e-6;
   }
 
   final StagingContext c;
@@ -530,7 +538,7 @@ abstract class _Plan implements StagedPlan {
 
   /// Whether the plan may cut now: never on the very frame a resume
   /// starts from, which has to match what was shown.
-  bool settledIn(double t) => !resumed || t > c.entry.t + 0.2;
+  bool settledIn(double t) => !(resumed || c.resuming) || t > c.entry.t + 0.2;
 
   /// Whether [id] has the ball: at his feet, or lying there after a cut.
   bool holds(ScriptState now, int id) {
