@@ -201,6 +201,9 @@ class FigureDirector {
   final List<({double t, double to, int scorerId, int team, Offset2 net})>
   _goals = [];
 
+  /// The men an injury's window put on the grass: helped off limping.
+  final Set<int> _hurtOff = {};
+
   /// Keepers holding the ball in their hands: id -> stretches.
   final Map<int, List<(double, double)>> _holding = {};
 
@@ -861,6 +864,7 @@ class FigureDirector {
   /// Whether the picture staged [id] winning it with his shoulder near
 
   void _readWindow(StagedWindow w) {
+    if (w.injury != null) _readInjury(w);
     final first = w.moments.isEmpty ? null : w.moments.first;
     switch (first) {
       case FoulMoment():
@@ -873,6 +877,167 @@ class FigureDirector {
     for (final m in w.moments) {
       if (m is ShotMoment) _readShot(w, m);
     }
+  }
+
+  /// The men an injury's window was staged with (`InjuryStaging`): how it
+  /// came about, each way its own movement (a late tackle from behind and
+  /// the fall, the awkward landing from a header, the hamstring going on a
+  /// sprint, the collision, the ball struck into him, the ankle going as he
+  /// turns), then the man hurt on the grass, and up as he is helped off.
+  void _readInjury(StagedWindow w) {
+    final id = w.injury?.playerId;
+    if (id == null) return;
+    _hurtOff.add(id);
+    final st = w.injuryStaging;
+    // Up again in time to be helped off as the window closes.
+    final upAt = w.end - 0.5;
+    if (st == null) {
+      // Never staged (a window a resumed picture did not play): on the
+      // grass from the start.
+      final d = w.start + 0.1;
+      _add(id, _Act(d, d + 0.8, FigureMotion.fallRoll, prio: 6, fall: 0));
+      _hurt(id, d + 0.8, upAt);
+      return;
+    }
+    final d = st.downAt;
+    final o = st.otherId;
+    final side = hash(id, _ms(d), 61) < 0.5 ? 1 : -1;
+    final FigureMotion fall;
+    double from = d - 0.05;
+    double dur;
+    switch (st.kind) {
+      case InjuryLeadIn.lateTackle:
+        // Scythed down from behind, the ball long gone; the man who did it
+        // up and protesting.
+        fall = FigureMotion.fallRoll;
+        from = d - 0.02;
+        dur = 0.75;
+        if (o != null) {
+          _add(
+            o,
+            _Act(
+              d - 0.32,
+              d + 0.6,
+              FigureMotion.slideTackle,
+              dur: 0.7,
+              prio: 5,
+            ),
+          );
+          _add(o, _Act(d + 0.6, d + 1.2, FigureMotion.getUp, prio: 5, rise: 0));
+          _add(
+            o,
+            _Act(d + 1.25, d + 2.6, FigureMotion.protest, rate: 1.1, prio: 2),
+          );
+        }
+      case InjuryLeadIn.aerial:
+        // Both up for it, the other man winning it; he lands badly.
+        fall = FigureMotion.awkwardLanding;
+        from = d - 0.12;
+        dur = 0.85;
+        _add(
+          id,
+          _Act(d - 0.6, from, FigureMotion.jump, dur: 0.75, prio: 6, fall: 0),
+        );
+        if (o != null) {
+          _add(
+            o,
+            _Act(
+              d - 0.6,
+              d + 0.25,
+              FigureMotion.jumpHeader,
+              dur: 0.85,
+              prio: 5,
+            ),
+          );
+        }
+      case InjuryLeadIn.hamstring:
+        fall = FigureMotion.hamstring;
+        from = d - 0.1;
+        dur = 1.0;
+      case InjuryLeadIn.collision:
+        // Into each other going for it: the keeper down on it, or the
+        // other man knocked off his feet as well (and up again).
+        fall = FigureMotion.knockedDown;
+        from = d - 0.15;
+        dur = 0.8;
+        if (o != null) {
+          if (_keeperAt(o, d)) {
+            _add(
+              o,
+              _Act(d - 0.35, d + 0.7, FigureMotion.smother, dur: 0.6, prio: 5),
+            );
+            _add(
+              o,
+              _Act(d + 0.7, d + 1.3, FigureMotion.getUp, prio: 5, rise: 0),
+            );
+          } else {
+            _add(o, _Act(d - 0.3, d + 0.05, FigureMotion.barge, prio: 5));
+            _add(
+              o,
+              _Act(
+                d + 0.05,
+                d + 0.8,
+                FigureMotion.fallRoll,
+                side: -side,
+                prio: 5,
+                rise: 0.04,
+                fall: 0,
+              ),
+            );
+            _add(
+              o,
+              _Act(d + 0.8, d + 1.45, FigureMotion.getUp, prio: 5, rise: 0),
+            );
+          }
+        }
+      case InjuryLeadIn.struckByBall:
+        // Struck from close range (the kick is the ball's own).
+        fall = FigureMotion.struckDown;
+        from = d - 0.06;
+        dur = 0.9;
+      case InjuryLeadIn.ankleTurn:
+        // Plants to turn, and the ankle goes.
+        fall = FigureMotion.ankleTurn;
+        from = d - 0.05;
+        dur = 0.85;
+        _add(
+          id,
+          _Act(
+            d - 0.5,
+            from,
+            FigureMotion.cutInside,
+            side: side,
+            prio: 6,
+            fall: 0,
+          ),
+        );
+    }
+    _add(
+      id,
+      _Act(from, from + dur, fall, side: side, prio: 6, rise: 0.04, fall: 0),
+    );
+    _hurt(id, from + dur, upAt);
+  }
+
+  /// [id] on the grass hurt from [from] (`FigureMotion.injured`), up from
+  /// [upAt].
+  void _hurt(int id, double from, double upAt) {
+    if (upAt > from + 0.05) {
+      _add(
+        id,
+        _Act(
+          from,
+          upAt,
+          FigureMotion.injured,
+          rate: 1.2,
+          prio: 6,
+          rise: 0,
+          fall: 0,
+        ),
+      );
+    }
+    final up = math.max(upAt, from);
+    _add(id, _Act(up, up + 0.5, FigureMotion.getUp, prio: 6, rise: 0));
   }
 
   double _cueAt(StagedWindow w, PitchCueKind kind, {int? playerId}) {
@@ -1435,7 +1600,7 @@ class FigureDirector {
         : (v.x * math.cos(face) + v.y * math.sin(face)) / speed;
     final departing = script.departures[id];
     if (departing != null && t >= departing) {
-      base = FigureMotion.walkClap;
+      base = _hurtOff.contains(id) ? FigureMotion.limp : FigureMotion.walkClap;
       basePhase = stride;
       if (speed > 0.3) faceOver = math.atan2(v.y, v.x);
     } else if (speed < 0.45) {

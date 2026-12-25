@@ -116,7 +116,15 @@ class _Rebound {
     }
     if (!goal && first == s) return null;
     final Offset2 tap;
-    if (first == s) {
+    if (m.zone == PitchZone.sixYard) {
+      // From the six-yard box: the parry drops inside it and he turns it
+      // in (or not) from a few yards (followed up from the spot, the
+      // engine's tap-ins were drawn from ten metres out, 1.2.3).
+      tap = p.at(
+        _goalLine - 3.2 - 2 * p._mixed(137),
+        (lat * 0.3 + (p._mixed(139) - 0.5) * 4).clamp(-3.0, 3.0),
+      );
+    } else if (first == s) {
       // Back off the keeper into his path, a few strides on.
       final on = from + (p.goal - from).unit * (4 + 2 * p._mixed(131));
       tap = p.at(p.depthOf(on), p.latOf(on) * 0.7);
@@ -298,10 +306,13 @@ class _Rebound {
         final d = now.ball.distanceTo(tap);
         final run = sp.distanceTo(tap);
         stage = 2;
+        // (Into the six-yard box: timed for him to get right on to it at
+        // the pace he runs, not cut short of it.)
+        final pace = p.m.zone == PitchZone.sixYard ? (own ? 4.6 : 7.0) : 7.8;
         return KickAction(
           toPlayerId: scorer,
           leadTo: tap,
-          arriveAt: t + math.max(math.max(d / 13, run / 7.8), 0.35),
+          arriveAt: t + math.max(math.max(d / 13, run / pace), 0.35),
           peak: 0.6,
         );
       default:

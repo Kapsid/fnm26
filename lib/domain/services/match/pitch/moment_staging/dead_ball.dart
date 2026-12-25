@@ -1488,9 +1488,23 @@ class _FreeKickPlan extends _DeadBallPlan {
       first = f;
       final d = now.players[f]!.distanceTo(now.ball);
       if (f == s.shooterId) {
+        // A chance in the six-yard box: whipped in between the keeper and
+        // his line for the man to attack from behind it, met in the six
+        // (met where he stood onside, 12 m out, every one was drawn from
+        // the penalty spot, 1.2.3).
+        // (Not one to be blocked: its blocker has to be goal-side of him.)
+        final six =
+            s.zone == PitchZone.sixYard && s.outcome != ShotOutcome.blocked;
+        final sp = now.players[f]!;
         return KickAction(
           toPlayerId: f,
           byPlayerId: taker,
+          leadTo: six
+              ? at(
+                  _goalLine - 3.4 - 1.6 * _unit(c.seed, 157),
+                  (latOf(sp) * 0.5).clamp(-3.0, 3.0),
+                )
+              : null,
           arriveAt: arrival(t, d, 19),
           peak: math.min(2.5 + 0.08 * d, 6).toDouble(),
           toHeight: s.header ? headerHeight : 0.3,

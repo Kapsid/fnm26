@@ -337,6 +337,21 @@ class FigureLayer {
   /// What player [id] (actor [i]), where the declutter puts him at
   /// [drawn], is doing in this frame (see [beginFrame]), the way (pitch
   /// radians) he faces and where he is drawn.
+  /// The velocity a man's gait is chosen by: his own [run] with the
+  /// declutter's [nudge] (see `FigureMotionFilter.place`), the pace he is
+  /// drawn going. Barely moving, the way it takes him too; on a run, the
+  /// way he runs (he faces along it), unless the nudge has him going
+  /// backwards against it.
+  static Offset2 _legs(Offset2 run, Offset2 nudge) {
+    if (identical(nudge, Offset2.zero)) return run;
+    final drawn = run + nudge;
+    final speed = run.length;
+    if (speed <= 1.2) return drawn;
+    final along = run * (1 / speed);
+    final pace = drawn.x * along.x + drawn.y * along.y;
+    return pace < 0 ? drawn : along * drawn.length;
+  }
+
   ({FigureCast cast, double face, Offset2 at}) castFor(
     int id,
     int i,
@@ -347,14 +362,18 @@ class FigureLayer {
     final own = f.players[id];
     final at = own == null ? drawn : motion.place(id, t, own, drawn, cut: _cut);
     // A man standing, or barely moving, nudged off a neighbour steps
-    // aside on his legs rather than glide (a runner's own run carries it:
-    // he keeps facing the way he runs).
+    // aside on his legs rather than glide. A runner keeps facing the way
+    // he runs, his legs at the pace he is drawn going that way: held back
+    // by the nudge off a crowd (round a goal in a tight box, a
+    // celebration) he no longer runs on the spot, nor carried on by it
+    // walks at a run's pace (1.2.3: goals drawn from the six-yard box
+    // broke `choreography_scan_test`'s legs scan this way).
     final run = director.velocity(i, t);
     final nudge = own == null ? Offset2.zero : motion.nudgePace(id);
     final v = motion.velocityOf(
       id,
       t,
-      identical(nudge, Offset2.zero) || run.length > 1.2 ? run : run + nudge,
+      _legs(run, nudge),
       at,
       cut: _cut,
     );
