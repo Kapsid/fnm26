@@ -9783,6 +9783,16 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String careerNationsCupThird(String league) {
+    return '리그 $league · 3위';
+  }
+
+  @override
+  String careerNationsCupFourth(String league) {
+    return '리그 $league · 4위';
+  }
+
+  @override
   String careerNationsCupPlaced(String league, int position) {
     return '리그 $league · $position위';
   }
@@ -11313,6 +11323,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get campaignVerdictContinue => '계속';
+
+  @override
+  String get campaignVerdictKeepPlaying => '계속 플레이';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      '캠페인이 저장 목록으로 옮겨져 일반 커리어로 이어집니다. 캠페인 목표는 더 이상 집계되지 않습니다.';
 
   @override
   String campaignProgressQualifying(String position) {
@@ -15051,6 +15068,28 @@ class AppLocalizationsKo extends AppLocalizations {
   String get editorPlayerClub => '클럽';
 
   @override
+  String get editorPlayerHistory => '국가대표 기록';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      '커리어 시작 시점에 이미 가진 출전 수와 골 수입니다. 거기서부터 이어갑니다.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return '0~$max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return '이 출전 수로는 최대 $max';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: 출전은 0~$caps, 골은 0~$goals이어야 하며 경기당 최대 $perCap입니다';
+  }
+
+  @override
   String get editorPlayerFreeAgent => '무소속';
 
   @override
@@ -16991,6 +17030,38 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mgrListEmptyCurrent => '감독은 다음 시즌 전환 후에 표시됩니다.';
 
   @override
+  String get mgrRankTab => '역대';
+
+  @override
+  String get mgrRankActive => '현역';
+
+  @override
+  String get mgrRankColManager => '감독';
+
+  @override
+  String get mgrRankColPoints => '점수';
+
+  @override
+  String get mgrRankColPlayed => '경기';
+
+  @override
+  String get mgrRankColWinPct => '승률';
+
+  @override
+  String mgrRankYou(int rank) {
+    return '나 #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => '아직 순위에 오를 감독이 없습니다.';
+
+  @override
+  String get mgrRankNoMedals => '아직 메달이 없습니다.';
+
+  @override
+  String get mgrRankNote => '대회 위상으로 가중한 메달 점수 순, 그다음 우승 횟수, 승률, 경기 수.';
+
+  @override
   String get editorSectionManagers => '감독';
 
   @override
@@ -18648,6 +18719,76 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ncRouteLegendWaiting => '앞선 팀이 이 경로에서 빠지면 다음 차례';
+
+  @override
+  String get ncQueueProjection => '예측';
+
+  @override
+  String get ncQueueFinal => '추첨 완료';
+
+  @override
+  String get ncQueueProjectionNote => '현재 순위표 기준 예측: 예선이 끝날 때까지 라운드마다 바뀝니다.';
+
+  @override
+  String get ncQueueFinalNote => '예선이 끝나고 플레이오프 추첨이 끝났습니다: 참가팀은 다음과 같습니다.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return '네이션스컵 경유 자리: $count. 예선 조에서 1위도 2위도 하지 못한 네이션스컵 조 1위 팀부터, 그다음은 네이션스컵 순위대로 배정됩니다.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return '네이션스컵 경유 자리: $count, 직행을 놓친 조 2위 팀들 다음. 진출하지 못한 네이션스컵 조 1위 중 상위 팀부터, 그다음은 네이션스컵 순위대로 배정됩니다.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return '패스 $path는 리그 $league의 몫: 먼저 진출하지 못한 조 1위, 다음은 그 리그의 상위 팀, 그다음은 하위 리그의 상위 팀.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return '리그 $league에는 이번 주기에 플레이오프 패스가 없습니다.';
+  }
+
+  @override
+  String get ncQueueNone => '이번 주기에는 네이션스컵을 거치는 플레이오프 자리가 없습니다.';
+
+  @override
+  String get ncQueueNoTables => '이 플레이오프로 이어지는 네이션스컵에 아직 순위표가 없습니다.';
+
+  @override
+  String get ncQueueGroupWinner => '조 1위';
+
+  @override
+  String get ncQueueTagViaGroups => '예선 경유';
+
+  @override
+  String get ncQueueTagOut => '탈락권';
+
+  @override
+  String get ncQueueLegendHolds => '네이션스컵을 통해 플레이오프 자리 확보';
+
+  @override
+  String get ncQueueLegendQualified => '직행 또는 개최국: 건너뜀, 자리는 다음 팀에게';
+
+  @override
+  String get ncQueueLegendViaGroups => '예선 조를 통해 플레이오프 진출: 건너뜀';
+
+  @override
+  String get ncQueueLegendOtherPath => '다른 리그의 패스에 포함: 건너뜀';
+
+  @override
+  String get ncQueueLegendOut => '현재 기준 자리 밖';
+
+  @override
+  String get ncQueueLegendOutFinal => '탈락';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: 플레이오프 자리를 기다리는 팀과 당신의 대표팀 위치.';
+  }
 
   @override
   String get statsTabHistory => '역사';
@@ -20810,6 +20951,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get studioBroadcastSeventies => '70년대';
 
   @override
+  String get studioBroadcastPaper => '페이퍼';
+
+  @override
   String get studioBroadcastApplied => '사용 중';
 
   @override
@@ -21266,6 +21410,14 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get historicPunditSurprise0 =>
       '솔직히 예상하지 못했다. 8강에서 탈락할 거라고 봤다. 틀려서 이렇게 기뻤던 적은 없다.';
+
+  @override
+  String get historicPunditSurpriseSemis =>
+      '솔직히 예상하지 못했다. 4강에서 탈락할 거라고 봤다. 틀려서 이렇게 기뻤던 적은 없다.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      '솔직히 예상하지 못했다. 결승 훨씬 전에 짐을 쌀 거라고 봤다. 틀려서 이렇게 기뻤던 적은 없다.';
 
   @override
   String get historicPunditSurprise1 =>
@@ -21752,13 +21904,46 @@ class AppLocalizationsKo extends AppLocalizations {
   String get studioTicketSeatManager => '벤치';
 
   @override
-  String get studioTicketPerksManager => '감독 의상 · 카드 프레임 · 내 서명';
+  String get studioTicketPerksManager => '헤어스타일 · 감독 의상 · 카드 프레임 · 내 서명';
 
   @override
   String get studioManagerCard => '내 감독 카드';
 
   @override
   String get studioManagerBlurb => '감독 카드와 공유 이미지에 표시됩니다. 국적 국기는 항상 그대로 표시됩니다.';
+
+  @override
+  String get studioManagerFace => '얼굴';
+
+  @override
+  String get studioFaceSkin => '피부색';
+
+  @override
+  String get studioFaceHair => '헤어스타일';
+
+  @override
+  String get studioFaceHairColour => '머리 색';
+
+  @override
+  String get studioFaceBrows => '눈썹';
+
+  @override
+  String get studioFaceEyes => '눈';
+
+  @override
+  String get studioFaceNose => '코';
+
+  @override
+  String get studioFaceMouth => '입';
+
+  @override
+  String get studioFaceBeard => '수염';
+
+  @override
+  String get studioFaceGlasses => '안경';
+
+  @override
+  String get studioFaceLines => '주근깨와 주름';
 
   @override
   String get studioManagerOutfit => '의상';
@@ -22479,7 +22664,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      '스카우트는 매 주기 2년차에 보고하고, 귀화 사무소 투자가 충분하면 가끔 4년차에도 보고합니다.';
+      '스카우트는 매 주기 1년차 또는 2년차에 한 번 보고하고, 귀화 사무소 투자가 충분하면 가끔 3년차 또는 4년차에도 보고합니다.';
 
   @override
   String get natzScoutPotential => '잠재력';
@@ -23090,6 +23275,68 @@ class AppLocalizationsKo extends AppLocalizations {
       '이번에는 거리가 이겼습니다. 그 길은 당신 뒤에 올 이들을 위해 남아 있습니다.';
 
   @override
+  String get campaignKiribatiTitle => '군함조';
+
+  @override
+  String get campaignKiribatiTwist =>
+      '세계 기구가 한 번도 받아들이지 않은 키리바시가 환초의 아마추어들로 꾸린 팀으로 오세아니아에 가입, 25사이클';
+
+  @override
+  String get campaignKiribatiIntro =>
+      '적도를 따라 늘어선 서른세 개의 환초, 겨우 800제곱킬로미터의 땅과 그것을 둘러싼 대양. 키리바시는 수십 년 동안 축구를 해 왔지만 태평양 섬들의 대회에만 나갈 수 있었다. 세계 기구가 한 번도 받아들이지 않았기 때문이다. 이제 오세아니아가 문을 연다. 선수들은 어부와 교사, 휴가 중인 선원들이고, 홈 경기는 석호 바로 옆 바이리키에서 열린다. 25사이클 안에 공식 경기 첫 승을 거두고, 오세아니아컵에 나가고, 언젠가 그곳에서 조별리그를 통과하자.';
+
+  @override
+  String get campaignKiribatiGoal => '키리바시에 공식 경기 첫 승리 안기기';
+
+  @override
+  String get campaignStars1Kiribati => '공식 경기 첫 승리';
+
+  @override
+  String get campaignStars2Kiribati => '오세아니아컵 진출';
+
+  @override
+  String get campaignStars3Kiribati => '오세아니아컵 조별리그 통과';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      '타라와부터 키리티마티까지 모든 환초에서 라디오 볼륨이 최대로 올라갔다. 군함조가 날아올랐다.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      '바다는 넓고 길은 멀었다. 다음 세대가 당신이 멈춘 곳에서 다시 돛을 올릴 것이다.';
+
+  @override
+  String get campaignBaliTitle => '신들의 섬';
+
+  @override
+  String get campaignBaliTwist =>
+      '외국 투자자들이 자금을 쏟아부은 인도네시아의 주 발리가 10사이클 동안 아시아에 합류';
+
+  @override
+  String get campaignBaliIntro =>
+      '사원, 계단식 논, 그리고 서핑. 발리는 인도네시아에서 가장 유명한 섬이지만 자체 대표팀을 가진 적이 없다. 이제 인도네시아와 나란히 아시아에 합류한다. 국가대표보다 조금 약하지만, 외국 투자자들이 연맹에 자금을 쏟아부었다. 아카데미와 사무실은 레벨 3과 4에서 시작한다. 같은 순위의 팀이라면 레벨 2에서 시작했을 것이다. 하지만 이 선물은 영원하지 않다. 자금이 끊긴 건물은 다른 건물처럼 쇠퇴한다. 홈 경기는 화산 아래 기안야르에서 열린다. 10사이클 안에 동남아시아 선수권을 우승하고, 세계 선수권에 진출하고, 아시아 선수권을 우승하라.';
+
+  @override
+  String get campaignBaliGoal => '발리에 동남아시아 선수권 우승 안기기';
+
+  @override
+  String get campaignStars1Bali => '동남아시아 선수권 우승';
+
+  @override
+  String get campaignStars2Bali => '세계 선수권 본선 진출';
+
+  @override
+  String get campaignStars3Bali => '아시아 선수권 우승';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      '덴파사르에서 싱가라자까지 가믈란 소리가 밤늦도록 울렸다. 신들의 섬에 영웅이 탄생했다.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      '투자자들의 돈은 바닥났고 섬은 여전히 기다린다. 다음 팀은 당신이 쌓아 올린 곳에서 시작할 것이다.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '경기 전 $hours시간 비행';
   }
@@ -23144,6 +23391,46 @@ class AppLocalizationsKo extends AppLocalizations {
   String get studioCardsResetFace => '초기화';
 
   @override
+  String get studioCardsSignature => '서명';
+
+  @override
+  String get studioCardsSignatureNone => '없음';
+
+  @override
+  String get studioCardsSignatureLeft => '왼쪽';
+
+  @override
+  String get studioCardsSignatureCentre => '가운데';
+
+  @override
+  String get studioCardsSignatureRight => '오른쪽';
+
+  @override
+  String get studioCardsTeamCard => '팀 카드';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      '대회에 나선 대표팀을 가로 카드에: 개최국 경기장, 선발 11명, 지금까지의 여정.';
+
+  @override
+  String get studioCardsTeamOpen => '팀 카드 만들기';
+
+  @override
+  String get studioCardsTeamChampionship => '대회';
+
+  @override
+  String get studioCardsTeamStartingXi => '선발 라인업';
+
+  @override
+  String get studioCardsTeamStillIn => '생존';
+
+  @override
+  String get studioCardsTeamOut => '탈락';
+
+  @override
+  String get studioCardsTeamCoach => '감독';
+
+  @override
   String get studioCardsFlip => '뒤집기';
 
   @override
@@ -23193,4 +23480,441 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => '아직 추첨되지 않은 경기';
+
+  @override
+  String get shirtNumberTitle => '등번호';
+
+  @override
+  String get shirtNumberSwapHint => '빈 번호를 고르거나, 사용 중인 번호를 골라 그 선수와 맞바꾸세요.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return '등번호 $number';
+  }
+
+  @override
+  String newsMoyTitle(int year) {
+    return '올해의 감독 $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name($nation) 감독이 $year 올해의 감독으로 선정되었습니다. 이보다 나은 한 해를 보낸 대표팀 감독은 없었습니다.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return '당신이 $year 올해의 감독으로 선정되었습니다. 이보다 나은 한 해를 보낸 대표팀 감독은 없었습니다.';
+  }
+
+  @override
+  String get galaCatManager => '올해의 감독';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '우승 $count회',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return '랭킹 $places계단 상승';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points점';
+  }
+
+  @override
+  String get coachYourVote => '나의 투표';
+
+  @override
+  String coachYourPoints(int points) {
+    return '나의 투표: $points점';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return '$year 올해의 선수 투표용지';
+  }
+
+  @override
+  String get ballotSub =>
+      '세계 대표팀 감독의 한 명으로서 당신도 투표권이 있습니다. 상위 3명을 고르세요: 5, 3, 1점.';
+
+  @override
+  String get ballotCast => '투표하기';
+
+  @override
+  String get ballotSkip => '투표 안 함';
+
+  @override
+  String get achManagerOfYearDesc => '연말 시상식에서 올해의 감독으로 선정되기.';
+
+  @override
+  String get compSouthAsiaCup => '남아시아컵';
+
+  @override
+  String get matchTinySouthAsia => '남아시아';
+
+  @override
+  String get tourZoneSouthAsia => '남아시아';
+
+  @override
+  String get compEastAsiaCup => '동아시아컵';
+
+  @override
+  String get compCentralAsiaCup => '중앙아시아컵';
+
+  @override
+  String get matchTinyEastAsia => '동아시아';
+
+  @override
+  String get matchTinyCentralAsia => '중앙아시아';
+
+  @override
+  String get tourZoneEastAsia => '동아시아';
+
+  @override
+  String get tourZoneCentralAsia => '중앙아시아';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return '$cup에서 우승했습니다. 최종 라운드에서 $opponent를 제치고 1위를 차지했습니다.';
+  }
+
+  @override
+  String get resultsStagePlayIn => '플레이인';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup 리그 $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => '8강 직행';
+
+  @override
+  String get tourNaSwissNote =>
+      '6개 팀 조: 각 팀이 홈 2경기, 원정 2경기 등 4경기를 치른다. 상위 2팀은 8강에 오르고 5위와 6위는 강등된다.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return '리그 $letter 파이널스';
+  }
+
+  @override
+  String get tourNaRankingTab => '랭킹';
+
+  @override
+  String get tourNaRankingTitle => '북중미 랭킹';
+
+  @override
+  String get tourNaRankingNote =>
+      '준회원을 포함한 모든 회원을 대상으로 한 지역 자체 랭킹. 4년간의 결과를 경기의 비중과 최근성에 따라 가중한다. 네이션스컵의 리그, 포트, 리그 A의 시드 4팀과 선수권 예비 라운드를 정한다.';
+
+  @override
+  String get tourNaAssociate => '준회원';
+
+  @override
+  String get tourNaPlayInNote =>
+      '리그 A 5위와 6위가 리그 C 조 1위 팀들과 최우수 2위 팀을 상대한다. 승자는 선수권 예비 라운드로 간다.';
+
+  @override
+  String get tourNaRankingLine => '포트와 시드는 북중미 랭킹을 따른다.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return '11월 $opponent와 홈 앤드 어웨이 2경기. 승자는 3월 파이널 포와 $finals에 직행하고, 패자는 그 예비 라운드로 간다.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup 플레이인: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return '11월 $opponent와 홈 앤드 어웨이 2경기. 승자는 $finals 예비 라운드로 가고, 패자의 길은 여기서 끝난다.';
+  }
+
+  @override
+  String get youthPyramidSortPromise => '유망도';
+
+  @override
+  String get youthPyramidFilters => '필터';
+
+  @override
+  String get youthPyramidAnyStars => '모든 잠재력';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return '별: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => '급성장';
+
+  @override
+  String get youthPyramidWatchedOnly => '내 관심 목록';
+
+  @override
+  String get youthPyramidClearFilters => '필터 지우기';
+
+  @override
+  String get youthPyramidNobodyMatches => '이 단계에는 해당 필터에 맞는 선수가 없습니다.';
+
+  @override
+  String get youthPyramidAscending => '오름차순';
+
+  @override
+  String get youthPyramidDescending => '내림차순';
+
+  @override
+  String get scheduleYouthCompU21 => '대륙 U-21';
+
+  @override
+  String get scheduleYouthCompU19 => '대륙 U-19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'U-20 세계';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '홈 $count경기 입장 수입',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => '경기 운영비';
+
+  @override
+  String get hubStadiumUpkeep => '경기장 유지비';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return '$cap로 제한(중앙 지원금의 5분의 1)';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return '경기당 약 $amount이(가) 협회에 들어옵니다. 나머지 입장 수입은 경기 운영에 쓰입니다. 경기장 유지비는 주기가 끝날 때 차감됩니다.';
+  }
+
+  @override
+  String st2NetToFederation(String amount) {
+    return '협회 몫 $amount';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return '레벨 $level에서 하락 중: 유지하려면 이번 주기 부서 예산이 $amount 부족합니다';
+  }
+
+  @override
+  String get hostBidAloneNeeds => '단독 유치를 하려면:';
+
+  @override
+  String get regionalBidSectionTitle => '지역 컵 개최';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return '유치 신청은 $date에 열립니다.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return '유치 신청은 $date까지 받습니다.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return '개최국은 $date에 발표됩니다.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      '컵 회원국은 돌아가며 개최하며, 유치 신청이 권리를 따내지 않는 한 다음 차례인 나라가 개최합니다. 경기장이 기본 확률을 주고 돈이 이를 높입니다. 판돈은 결과와 관계없이 지금 지불합니다.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return '유치에 성공하면 컵이 당신의 경기장에서 열립니다. 우리 경기는 홈에서, $amount의 일회성 지원금은 즉시, 컵이 끝나면 모든 경기의 입장 수입을 받습니다.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return '유치에 성공하면 $nation와 공동 개최합니다. 지원금 중 당신의 몫 $amount는 즉시, 컵이 끝나면 입장 수입의 절반을 받습니다.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      '이 컵은 이웃 두 나라가 함께 개최한 적이 있습니다. 다른 회원국과 함께 신청하세요. 두 나라의 경기장이 모두 계산되며, 성공하면 두 나라 모두 개최국이 됩니다.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return '유치 성공. 개최국: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return '유치 실패. 개최국: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation => '개최 순번이 돌아왔습니다. 이번 대회는 당신이 개최합니다.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return '컵은 우리 경기장에서 열리고 우리는 홈에서 경기합니다. $amount의 일회성 개최 지원금이 협회 자금에 들어왔고, 입장 수입은 컵이 끝난 뒤 들어옵니다.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts가 컵을 공동 개최하며 우리는 홈에서 경기합니다. 개최 지원금 중 우리 몫 $amount가 협회 자금에 들어왔고, 입장 수입의 우리 몫 절반은 컵이 끝난 뒤 들어옵니다.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return '개최 수입: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return '개최 경기 수: $count. 협회 입장 수입: $amount.';
+  }
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => '하계 경기대회';
+
+  @override
+  String get summerGamesGold => '금';
+
+  @override
+  String get summerGamesSilver => '은';
+
+  @override
+  String get summerGamesBronze => '동';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return '하계 경기대회 $year: 메달';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · 하계 경기대회 $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return '금: $gold. 은: $silver. 동: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => '하계 경기대회 조 추첨';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: U-23 16개 팀, 4개 조';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => '하계 경기대회 명단 발표';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'U-23 선수와 최대 $max명의 와일드카드, 총 18명';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return '와일드카드: $count/$max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => '와일드카드';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return '와일드카드는 최대 $max명입니다.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return '하계 경기대회 축구: 4년마다 U-23 16개 팀이 팀당 최대 $max명의 와일드카드와 함께 출전한다. 세계 랭킹에는 반영되지 않는다.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      '이 커리어에서는 하계 경기대회 축구가 꺼져 있습니다. 설정에서 켜면 다음 사이클부터 시작합니다.';
+
+  @override
+  String get summerGamesNextCycleNote => '하계 경기대회 축구는 다음 사이클부터 시작합니다.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return '개최국과 $year년 대륙별 U-21 선수권 상위 팀이 본선에 오른다.';
+  }
+
+  @override
+  String get summerGamesNameSquad => '명단 발표';
+
+  @override
+  String get summerGamesNotQualified => '당신의 팀은 이번 대회 본선에 오르지 못했다.';
+
+  @override
+  String get summerGamesNoHistory => '아직 열린 대회가 없다.';
+
+  @override
+  String get settingsCareerHeading => '이 커리어';
+
+  @override
+  String get settingsSummerGamesTitle => '하계 경기대회 축구';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      '4년마다, 세계 선수권 2년 뒤에 열리는 U-23 대회. 변경은 다음 사이클부터 적용됩니다.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return '합계 $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => '합계';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return '1차전 $score';
+  }
+
+  @override
+  String get matchTieRule => '합계 동점: 연장전 후 승부차기';
+
+  @override
+  String matchTieThrough(String code) {
+    return '$code 진출';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return '$code 승부차기 $a–$b 진출';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return '$code 연장전 끝에 진출';
+  }
 }

@@ -12,6 +12,7 @@ abstract final class FriendlyTournamentKeys {
   static const Key skip = Key('ftour.skip');
   static const Key end = Key('ftour.end');
   static const Key name = Key('ftour.name');
+  static const Key close = Key('ftour.close');
   static const Key create = Key('ftour.create');
   static const Key open = Key('ftour.open');
   static const Key manual = Key('ftour.manual');
@@ -385,7 +386,7 @@ Future<bool?> showFriendlyTournamentSheet(
               bottom: MediaQuery.of(context).viewInsets.bottom,
             ),
             child: SizedBox(
-              height: MediaQuery.of(context).size.height * 0.9,
+              height: MediaQuery.of(context).size.height * 0.82,
               child: sheet,
             ),
           ),
@@ -629,6 +630,38 @@ class _FriendlyTournamentSheetState
     });
   }
 
+  /// The manager taps a side in the field to change it: the search, and
+  /// the side chosen takes [out]'s place, the others staying. From an open
+  /// field the field is his to pick from then on.
+  Future<void> _swap(AppLocalizations l, int out) async {
+    final field = _field().accepted;
+    final id = await _search(l, {...field});
+    if (id == null) return;
+    setState(() {
+      _open = false;
+      _picks
+        ..clear()
+        ..addAll(field.map((s) => s == out ? id : s));
+      _trimPicks();
+    });
+  }
+
+  /// The manager taps a side that declined the open field's invitation:
+  /// one he invites himself always comes, so it takes the place of the
+  /// last side the game found (as [_inviteIntoOpen]).
+  void _takeDeclined(int id) {
+    if (_blocked.containsKey(id) || id == _host?.id) return;
+    final found = _field().accepted;
+    setState(() {
+      _open = false;
+      _picks
+        ..clear()
+        ..add(id)
+        ..addAll(found.take(_plan.guests - 1));
+      _trimPicks();
+    });
+  }
+
   Future<void> _create(FriendlyTournamentField field) async {
     if (_saving) return;
     setState(() => _saving = true);
@@ -683,10 +716,27 @@ class _FriendlyTournamentSheetState
             AppSpacing.md,
             0,
           ),
-          child: Text(
-            (widget.series == null ? l.ftourSheetTitle : widget.series!.name)
-                .capsIn(l.localeName),
-            style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  (widget.series == null
+                          ? l.ftourSheetTitle
+                          : widget.series!.name)
+                      .capsIn(l.localeName),
+                  style: AppTypography.labelMedium.copyWith(
+                    color: AppColors.primary,
+                  ),
+                ),
+              ),
+              IconButton(
+                key: FriendlyTournamentKeys.close,
+                tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                visualDensity: VisualDensity.compact,
+                icon: const Icon(Icons.close, color: AppColors.primary),
+                onPressed: () => Navigator.of(context).pop(false),
+              ),
+            ],
           ),
         ),
         Expanded(
@@ -886,6 +936,7 @@ class _FriendlyTournamentSheetState
                     nation: n,
                     status: l.ftourAccepted,
                     tone: AppColors.positive,
+                    onTap: () => unawaited(_swap(l, id)),
                     onRemove: _open
                         ? null
                         : () => setState(() => _picks.remove(id)),
@@ -905,6 +956,7 @@ class _FriendlyTournamentSheetState
                     status: l.ftourDeclined,
                     tone: AppColors.onSurfaceVariant,
                     dimmed: true,
+                    onTap: () => _takeDeclined(id),
                     onRemove: _open
                         ? null
                         : () => setState(() => _picks.remove(id)),
@@ -1001,13 +1053,15 @@ class _TourChip extends StatelessWidget {
   }
 }
 
-/// One side of the field: flag, name, ranking and its answer.
+/// One side of the field: flag, name, ranking and its answer. A guest's
+/// row is tapped to change him ([onTap]).
 class _FieldRow extends StatelessWidget {
   const _FieldRow({
     required this.nation,
     required this.status,
     required this.tone,
     this.dimmed = false,
+    this.onTap,
     this.onRemove,
     super.key,
   });
@@ -1016,12 +1070,13 @@ class _FieldRow extends StatelessWidget {
   final String status;
   final Color tone;
   final bool dimmed;
+  final VoidCallback? onTap;
   final VoidCallback? onRemove;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return Opacity(
+    final row = Opacity(
       opacity: dimmed ? 0.5 : 1,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 6),
@@ -1068,6 +1123,7 @@ class _FieldRow extends StatelessWidget {
         ),
       ),
     );
+    return onTap == null ? row : InkWell(onTap: onTap, child: row);
   }
 }
 

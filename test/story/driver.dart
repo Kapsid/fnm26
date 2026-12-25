@@ -10,6 +10,8 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/services/federation/naturalization_scout.dart';
 import 'package:fnm/features/federation/naturalization_providers.dart';
 import 'package:fnm/data/db/app_database.dart';
+import 'package:fnm/data/seed/associate_seed.dart';
+import 'package:fnm/data/seed/bali_seed.dart';
 import 'package:fnm/data/seed/dormant_seed.dart';
 import 'package:fnm/data/seed/pool_generator.dart';
 import 'package:fnm/data/seed/seed_source.dart';
@@ -256,6 +258,9 @@ ProviderContainer _storyContainer(
             ...vaticanSquad,
             ...antarcticaSquad,
             ...siberiaSquad,
+            ...associateSquads,
+            ...kiribatiSquad,
+            ...baliSquad,
           ],
         ),
       ),
@@ -270,6 +275,12 @@ ProviderContainer _storyContainer(
 /// Plays a career one hub event at a time, completing each as its screen
 /// would. The hooks see each event before it is done and each match before
 /// and after it is committed.
+/// How many the story manager names for a window: twenty-three, the limit
+/// when the stories were found. The game allows up to `kMaxSquadSize` (26
+/// since 1.2.3); the manager keeps to 23 so every pinned world plays on
+/// exactly as it was found.
+const int storySquadSize = 23;
+
 class StoryDriver {
   StoryDriver(this.c, this.careerId);
 
@@ -315,9 +326,11 @@ class StoryDriver {
     ProviderContainer c,
     int seed, {
     int nationId = england,
+    String managerName = 'M. Urbanczyk',
     Map<int, int> startingRanks = const {},
     bool currentHostRules = true,
     bool? newCareerNations,
+    bool? associates,
     bool stadiumHostRules = true,
     bool tournamentSpacing = true,
     bool calendar2 = true,
@@ -368,11 +381,12 @@ class StoryDriver {
                 .read(careerServiceProvider)
                 .create(
                   nationId: nationId,
-                  managerName: 'M. Urbanczyk',
+                  managerName: managerName,
                   rngSeed: seed,
                   startingRanks: startingRanks,
                   currentHostRules: currentHostRules,
                   newCareerNations: newCareerNations,
+                  associates: associates,
                   stadiumHostRules: stadiumHostRules,
                   realFirstHosts: realFirstHosts,
                   tournamentSpacing: tournamentSpacing,
@@ -667,7 +681,7 @@ class StoryDriver {
       absences: data.absences,
       coverage: math.max(1, window.matches.length),
       formation: formation,
-      max: 23,
+      max: storySquadSize,
     );
     final xi =
         (await c

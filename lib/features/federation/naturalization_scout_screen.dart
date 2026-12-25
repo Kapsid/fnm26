@@ -365,7 +365,7 @@ class _Header extends StatelessWidget {
           if (window != null) ...[
             const SizedBox(height: AppSpacing.sm),
             Text(
-              l.natzScoutReportLabel(window).toUpperCase(),
+              l.natzScoutReportLabel(report.openYear ?? window).toUpperCase(),
               style: AppTypography.labelSmall.copyWith(
                 color: AppColors.primary,
               ),

@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/competition/warm_ups.dart';
 import 'package:fnm/domain/services/competition/window_friendlies.dart';
@@ -55,9 +56,11 @@ otherFriendliesProvider = FutureProvider.autoDispose
           ..add(f.awayNationId);
       }
 
-      final nations = await ref
-          .watch(nationRepositoryProvider)
-          .forCareer(careerId);
+      // The world body's members: North America's associates play no
+      // friendlies (see Nation.isAssociate).
+      final nations = worldMembers(
+        await ref.watch(nationRepositoryProvider).forCareer(careerId),
+      );
 
       // A finals warm-up (see [WarmUps]): the other sides playing send-offs
       // that week are the tournament's own field, not the free nations of a

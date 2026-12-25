@@ -30,8 +30,10 @@ import 'pack_classic.dart';
 /// format 10 (1.1.3) adds a player's picked secondary positions
 /// ([PackPlayer.secondaries]); format 11 adds the game's own Y accounts a
 /// pack deletes ([WorldPack.removedYAccounts]); format 12 adds the game's
-/// own sponsors a pack deletes ([WorldPack.removedSponsors]).
-/// [WorldPack.migrate] lifts a format-1 to 11 pack to it, step by step.
+/// own sponsors a pack deletes ([WorldPack.removedSponsors]); format 13 adds
+/// a player's international history on day one ([PackPlayer.caps],
+/// [PackPlayer.goals]).
+/// [WorldPack.migrate] lifts a format-1 to 12 pack to it, step by step.
 ///
 /// A pack is written in the oldest format that holds it ([WorldPack.asWritten]):
 /// format 3 when it names no managers, so a 1.1.x build without managers still
@@ -41,11 +43,12 @@ import 'pack_classic.dart';
 /// day-one manager an age, format 9 only when it adds more than
 /// [kLegacySponsorsMax] sponsors, format 10 only when it picks a player's
 /// secondary positions, format 11 only when it deletes one of the game's Y
-/// accounts, format 12 only when it deletes one of the game's sponsors. A
+/// accounts, format 12 only when it deletes one of the game's sponsors,
+/// format 13 only when it gives a player caps or goals. A
 /// build
 /// that reads only an older format says the file is from a newer version
 /// rather than calling it broken.
-const int kPackFormatVersion = 12;
+const int kPackFormatVersion = 13;
 
 /// The added-sponsor cap before format 9 (1.1.2 and older refuse more).
 const int kLegacySponsorsMax = 50;
@@ -70,6 +73,11 @@ const Set<YVoice> kPackYVoices = {
 
 const _eq = DeepCollectionEquality();
 
+/// A player's international history on a career's first day: the [caps]
+/// and [goals] he won for [nationId] before it (see
+/// [WorldPack.startingHistory]).
+typedef PackHistory = ({int nationId, int caps, int goals});
+
 /// A player in a pack's core squad. [potential] is the peak overall, 1..99.
 @immutable
 class PackPlayer {
@@ -85,6 +93,8 @@ class PackPlayer {
     this.traits,
     this.unknownTraits = const [],
     this.secondaries,
+    this.caps = 0,
+    this.goals = 0,
   });
 
   final int id;
@@ -113,6 +123,34 @@ class PackPlayer {
   /// every player (`SecondaryPositions`). An empty list is "none".
   final List<PlayerPosition>? secondaries;
 
+  /// The international caps he has already won when a career on the pack
+  /// starts (format 13), and the goals he scored in them: his history
+  /// before day one, logged as his own from the first match on. Both 0 for
+  /// a man the pack gives none (every pack before format 13), and only
+  /// written when he has some.
+  final int caps;
+  final int goals;
+
+  /// Whether he carries a history into a career ([caps] or [goals]).
+  bool get hasHistory => caps > 0 || goals > 0;
+
+  /// This player with [caps] and [goals] as his history on day one.
+  PackPlayer withHistory({required int caps, required int goals}) => PackPlayer(
+    id: id,
+    name: name,
+    age: age,
+    position: position,
+    attributes: attributes,
+    potential: potential,
+    club: club,
+    clubCountry: clubCountry,
+    traits: traits,
+    unknownTraits: unknownTraits,
+    secondaries: secondaries,
+    caps: caps,
+    goals: goals,
+  );
+
   /// This player with [unknownTraits] dropped.
   PackPlayer withoutUnknown() => PackPlayer(
     id: id,
@@ -125,6 +163,8 @@ class PackPlayer {
     clubCountry: clubCountry,
     traits: traits,
     secondaries: secondaries,
+    caps: caps,
+    goals: goals,
   );
 
   Map<String, Object?> toJson() => {
@@ -143,6 +183,8 @@ class PackPlayer {
     if (traits case final t?)
       'traits': [for (final x in t) x.name, ...unknownTraits],
     if (secondaries case final s?) 'secondaries': [for (final x in s) x.name],
+    if (caps > 0) 'caps': caps,
+    if (goals > 0) 'goals': goals,
   };
 
   static PackPlayer fromJson(Object? raw) {
@@ -158,6 +200,8 @@ class PackPlayer {
       'clubCountry',
       'traits',
       'secondaries',
+      'caps',
+      'goals',
     }, 'player');
     final a = _map(m['attributes'], 'attributes');
     _only(a, const {'physical', 'technical', 'stamina'}, 'attributes');
@@ -198,6 +242,8 @@ class PackPlayer {
           if (!known.containsKey(t)) t,
       ],
       secondaries: secondaries,
+      caps: m['caps'] == null ? 0 : _int(m['caps'], 'caps'),
+      goals: m['goals'] == null ? 0 : _int(m['goals'], 'goals'),
     );
   }
 
@@ -214,7 +260,9 @@ class PackPlayer {
       other.clubCountry == clubCountry &&
       _eq.equals(other.traits, traits) &&
       _eq.equals(other.unknownTraits, unknownTraits) &&
-      _eq.equals(other.secondaries, secondaries);
+      _eq.equals(other.secondaries, secondaries) &&
+      other.caps == caps &&
+      other.goals == goals;
 
   @override
   int get hashCode => Object.hash(
@@ -229,6 +277,8 @@ class PackPlayer {
     traits == null ? null : _eq.hash(traits),
     _eq.hash(unknownTraits),
     secondaries == null ? null : _eq.hash(secondaries),
+    caps,
+    goals,
   );
 }
 
@@ -760,6 +810,35 @@ class WorldPack {
   /// account.
   bool get _needsFormat11 => removedYAccounts.isNotEmpty;
 
+  /// The international history each squad and pool player of the pack
+  /// brings into a career ([PackPlayer.caps], [PackPlayer.goals]), by
+  /// player id, with the nation he won it for: only the players who have
+  /// one. A squad player wins should an unchecked world hold an id in both
+  /// a squad and a pool (as `WorldZoneData.of` does). Empty for a pack that
+  /// gives none, so a career on it starts every man on nothing, as before.
+  Map<int, PackHistory> get startingHistory {
+    final out = <int, PackHistory>{};
+    for (final lists in [pools, squads]) {
+      for (final e in lists.entries) {
+        for (final p in e.value) {
+          if (!p.hasHistory) {
+            out.remove(p.id);
+            continue;
+          }
+          out[p.id] = (nationId: e.key, caps: p.caps, goals: p.goals);
+        }
+      }
+    }
+    return out;
+  }
+
+  /// Whether the pack uses what only format 13 holds: a player's caps or
+  /// goals on day one.
+  bool get _needsFormat13 => [
+    ...squads.values,
+    ...pools.values,
+  ].any((list) => list.any((p) => p.hasHistory));
+
   /// Whether the pack uses what only format 12 holds: a deleted game
   /// sponsor.
   bool get _needsFormat12 => removedSponsors.isNotEmpty;
@@ -797,11 +876,14 @@ class WorldPack {
   /// it sets a starting ranking, 8 when it gives a day-one manager an age,
   /// 9 only when it adds more than [kLegacySponsorsMax] sponsors, 10 only
   /// when it picks a player's secondary positions, 11 only when it deletes
-  /// one of the game's Y accounts, and [kPackFormatVersion] (12) only when it
-  /// deletes one of the game's sponsors.
+  /// one of the game's Y accounts, 12 only when it deletes one of the game's
+  /// sponsors, and [kPackFormatVersion] (13) only when it gives a player
+  /// caps or goals.
   WorldPack get asWritten => copyWith(
-    formatVersion: _needsFormat12
+    formatVersion: _needsFormat13
         ? kPackFormatVersion
+        : _needsFormat12
+        ? 12
         : _needsFormat11
         ? 11
         : _needsFormat10
@@ -1136,7 +1218,7 @@ class WorldPack {
     );
   }
 
-  /// Upgrades older JSON step by step to [kPackFormatVersion]. Identity at v12
+  /// Upgrades older JSON step by step to [kPackFormatVersion]. Identity at v13
   /// for a pack naming no renamed club ([_retiredClubs]).
   /// Throws [FormatException] for a missing or newer version. Never changes
   /// [json] itself.
@@ -1165,6 +1247,7 @@ class WorldPack {
     if (v <= 9) out = _from9To10(out, v);
     if (v <= 10) out = _from10To11(out, v);
     if (v <= 11) out = _from11To12(out, v);
+    if (v <= 12) out = _from12To13(out, v);
     return _retiredClubs(out);
   }
 
@@ -1387,6 +1470,27 @@ class WorldPack {
       );
     }
     return {...json, 'formatVersion': 12};
+  }
+
+  /// Format 12 to 13: no player brings caps or goals, so every one starts
+  /// with none, as he did. A pack of format [from] whose players already
+  /// carry them is not a file of that format.
+  static Map<String, Object?> _from12To13(Map<String, Object?> json, int from) {
+    bool history(Object? lists) =>
+        lists is Map &&
+        lists.values.any(
+          (l) =>
+              l is List &&
+              l.any(
+                (p) =>
+                    p is Map &&
+                    (p.containsKey('caps') || p.containsKey('goals')),
+              ),
+        );
+    if (history(json['squads']) || history(json['pools'])) {
+      throw FormatException('Format $from pack has format 13 player history');
+    }
+    return {...json, 'formatVersion': 13};
   }
 
   static ({String name, String nationality, int? age}) _manager(Object? raw) {

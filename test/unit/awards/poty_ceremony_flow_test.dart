@@ -105,8 +105,15 @@ void main() {
       d.careerId,
       includeHeld: true,
     )).where((m) => !m.read).length;
-    final heldAward = (await awards())
-        .where((m) => m.year == year && !m.read)
+    // The gala's news: its award messages, and the Manager of the Year's
+    // (1.2.3, a 'milestone' of the year).
+    final heldAward = (await comp.messages(d.careerId, includeHeld: true))
+        .where(
+          (m) =>
+              m.year == year &&
+              !m.read &&
+              (m.category == 'award' || m.category == 'milestone'),
+        )
         .length;
     expect(heldAward, greaterThan(0));
     expect(

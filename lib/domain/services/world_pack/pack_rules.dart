@@ -175,6 +175,15 @@ abstract final class PackRules {
   /// The ages a pack player may have, both ends included.
   static const ageMin = 15, ageMax = 45;
   static const nameMax = 40, handleMax = 30, codeLength = 3;
+
+  /// The most caps a pack player may bring into a career, and the most
+  /// goals: never more than [goalsPerCapMax] a game ([goalsMaxFor]).
+  static const capsMax = 300, goalsMax = 250, goalsPerCapMax = 3;
+
+  /// The most goals a player with [caps] caps may bring: [goalsPerCapMax] a
+  /// game, at most [goalsMax]. None without a cap.
+  static int goalsMaxFor(int caps) =>
+      caps <= 0 ? 0 : (caps * goalsPerCapMax).clamp(0, goalsMax);
   static const nameListMin = 20;
 
   /// The most players a nation's fixed pool holds.
@@ -410,6 +419,14 @@ abstract final class PackRules {
     }
     if (pl.potential < overall || pl.potential > 99) {
       out.add(BadField('$base.potential', FieldReason.outOfRange));
+    }
+    // His history on day one: a cap count in range, and no more goals than
+    // those caps could hold.
+    if (pl.caps < 0 || pl.caps > capsMax) {
+      out.add(BadField('$base.caps', FieldReason.outOfRange));
+    }
+    if (pl.goals < 0 || pl.goals > goalsMaxFor(pl.caps.clamp(0, capsMax))) {
+      out.add(BadField('$base.goals', FieldReason.outOfRange));
     }
     // Picked traits, known or not (an unknown one is [compatibility]'s): at
     // most as many as a rolled player carries, each once.

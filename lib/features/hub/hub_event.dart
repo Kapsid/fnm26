@@ -23,14 +23,14 @@ import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
-import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
 import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
-import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/kickoff_keys.dart';
+import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
+import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/south_america_cup.dart';
@@ -38,6 +38,8 @@ import 'package:fnm/domain/services/competition/tournament_calendar.dart';
 import 'package:fnm/domain/services/competition/wc_playoffs.dart';
 import 'package:fnm/domain/services/squad/nomination.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
+import 'package:fnm/domain/services/youth/summer_games.dart';
+import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/features/awards/award_providers.dart';
 import 'package:fnm/features/campaign/campaign_providers.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -52,24 +54,28 @@ import 'package:fnm/features/friendlies/friendlies_providers.dart';
 import 'package:fnm/features/friendlies/friendly_tournament_providers.dart';
 import 'package:fnm/features/friendlies/warm_up_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
+import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/manager/manager_providers.dart';
 import 'package:fnm/features/press/press_copy.dart';
 import 'package:fnm/features/press/press_providers.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
-import 'package:fnm/features/squad/youth_competition_cards.dart'
-    show youthEditionLabel;
-import 'package:fnm/features/squad/youth_competition_providers.dart'
-    show youthPendingMatchProvider;
 import 'package:fnm/features/squad/camp_scandal_providers.dart';
 import 'package:fnm/features/squad/grievance_providers.dart';
 import 'package:fnm/features/squad/injury_cover_providers.dart';
 import 'package:fnm/features/squad/training_camp_providers.dart';
+import 'package:fnm/features/squad/youth_competition_cards.dart'
+    show youthEditionLabel;
+import 'package:fnm/features/squad/youth_competition_providers.dart'
+    show youthPendingMatchProvider;
+import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/features/tournaments/finals_draw_providers.dart';
 import 'package:fnm/features/tournaments/host_draw_providers.dart';
 import 'package:fnm/features/tournaments/nations_cup_draw_providers.dart';
+import 'package:fnm/features/tournaments/summer_games_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/widgets/team_switcher.dart' show teamRoute;
 
 export 'package:fnm/domain/services/competition/kickoff_keys.dart'
     show continentalKickoffKind, regionalKickoffKind, worldCupKickoffKind;
@@ -225,10 +231,33 @@ const worldCupPlayoffKind = 'worldCupPlayoff';
 /// On a custom world a finals the world renamed is named by the world's own
 /// name ("Name your squad for the Taiga Cup"), never by the game's
 /// ("… World Championship squad") the editor replaced; [conf] is the
-/// manager's confederation, which says whose championship and Nations Cup
-/// it is.
+/// manager's confederation, which says whose Nations Cup it is, and whose
+/// championship unless [cup], the confederation of the championship [f] is
+/// played in, says otherwise (a guest of the South America Cup is called
+/// up for it, not for his own continent's).
+/// The confederation of the continental championship [f] is played in, read
+/// off its competition (a guest of the South America Cup plays South
+/// America's, not his own continent's); null for any other fixture.
+Future<Confederation?> continentalCupConfederationOf(
+  CompetitionRepository comp,
+  Fixture f,
+) async {
+  if (!FinalsRounds.continental.contains(f.round)) return null;
+  for (final e in await comp.continentalEditions(f.careerId, const {
+    CompetitionKind.continentalFinals,
+  })) {
+    if (e.id == f.competitionId) return e.confederation;
+  }
+  return null;
+}
+
 @visibleForTesting
-String callUpLabel(AppLocalizations l, Fixture f, Confederation? conf) {
+String callUpLabel(
+  AppLocalizations l,
+  Fixture f,
+  Confederation? conf, {
+  Confederation? cup,
+}) {
   if (f.round == 'FRIENDLY') return l.hubCallUpFriendlies;
   final regional = RegionalCups.ofRound(f.round);
   if (regional != null) {
@@ -239,8 +268,10 @@ String callUpLabel(AppLocalizations l, Fixture f, Confederation? conf) {
   }
   final stored = switch (f.round) {
     'GROUP' => 'World Championship',
-    'CGROUP' =>
-      conf == null ? null : ContinentalCups.byConfederation[conf]?.name,
+    'CGROUP' => switch (cup ?? conf) {
+      final c? => ContinentalCups.byConfederation[c]?.name,
+      null => null,
+    },
     'NGROUP' ||
     NationsCup.playoffLeg1 ||
     NationsCup.playoffLeg2 ||
@@ -634,6 +665,56 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
     );
   }
 
+  // 1b-ii'. The Summer Games (1.2.3), in a cycle that plays them: their
+  //         draw, once the groups are made and before a ball is kicked, and
+  //         then, from 1 July, the manager's squad for his side's first
+  //         match, until he names it (unnamed, his assistant's is taken).
+  if (ref.watch(youthTeamsEnabledProvider) &&
+      await ref
+          .read(youthSeasonServiceProvider)
+          .summerGamesOn(careerId, cycle)) {
+    final sg = await ref.watch(summerGamesViewProvider(careerId).future);
+    if (sg != null) {
+      final groups = [
+        for (final f in sg.fixtures)
+          if (f.stage == YouthStage.group) f,
+      ];
+      if (groups.isNotEmpty &&
+          groups.every((f) => !f.played) &&
+          !await comp.hasWatchedDraw(
+            careerId,
+            cycle,
+            SummerGames.drawWatchedKind,
+          )) {
+        return HubEvent(
+          kind: HubEventKind.draw,
+          label: l.hubEventSummerGamesDraw,
+          icon: Icons.grid_view_rounded,
+          route: '${Routes.summerGamesDraw}?careerId=$careerId',
+          subtitle: l.hubEventSummerGamesDrawSub('${sg.year}'),
+        );
+      }
+      final mine = groups.where((f) => f.involves(sg.myTeam) && !f.played);
+      if (mine.isNotEmpty &&
+          !sg.squadNamed &&
+          !hub.career.inGameDate.isBefore(SummerGames.callUpOpens(sg.year)) &&
+          !await comp.hasWatchedDraw(
+            careerId,
+            cycle,
+            SummerGames.squadNamedKind,
+          )) {
+        return HubEvent(
+          kind: HubEventKind.callUp,
+          label: l.hubEventSummerGamesSquad,
+          icon: Icons.groups_rounded,
+          route: teamRoute(Routes.callUps, careerId, TeamLevel.u23),
+          subtitle: l.hubEventSummerGamesSquadSub(SummerGames.maxOverAge),
+          youthLevel: TeamLevel.u23,
+        );
+      }
+    }
+  }
+
   // 1b-iii. A youth match waiting for the manager today (1.2.0): a side he
   //         runs and plays himself, or a match he took over. The clock
   //         stopped on its day for it, so it is the main action, not a card
@@ -657,7 +738,7 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
       return HubEvent(
         kind: HubEventKind.match,
         label: l.hubEventYouthMatch(
-          level == TeamLevel.u21 ? l.teamU21Label : l.teamU19Label,
+          teamLevelLabel(l, level),
           opponent?.name ?? '',
         ),
         icon: Icons.play_arrow_rounded,
@@ -777,7 +858,16 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
         label: l.hubEventChooseCamp,
         icon: Icons.holiday_village_rounded,
         route: '${Routes.trainingCamp}?careerId=$careerId',
-        subtitle: l.hubEventChooseCampSub(campPlan.hostName),
+        // Every host it is played in, not only the first (a co-hosted
+        // championship camps in either).
+        subtitle: l.hubEventChooseCampSub(
+          switch (campPlan.hostNames) {
+            [final one] => one,
+            [...final rest, final last] when rest.isNotEmpty =>
+              l.classicHostsTwo(rest.join(', '), last),
+            _ => campPlan.hostName,
+          },
+        ),
       );
     }
   }
@@ -977,12 +1067,13 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
     );
   }
 
-  // 2a·6. A regional cup's opening ceremony (the Pan-Arab Cup's): the same
-  //       trophy and ring of flags, once per edition, the day its groups
-  //       are drawn, before their first matchday. For a manager of one of
-  //       its member nations, in the field or not; nobody else's (a Costa
-  //       Rica manager has no stake in it). A world without the cup (no
-  //       members to draw) never has an edition to open.
+  // 2a·6. A regional cup's opening ceremony (the Pan-Arab Cup's, the South,
+  //       East and Central Asia Cups'): the same trophy and ring of flags, once per
+  //       edition, the day its groups are drawn, before their first
+  //       matchday. For a manager of one of its member nations, in the
+  //       field or not; nobody else's (a Costa Rica manager has no stake in
+  //       it). A world without the cup (no members to draw) never has an
+  //       edition to open.
   final regionalKickoff = await pendingRegionalKickoff(
     comp,
     hub.career,
@@ -1639,11 +1730,13 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
               icon: Icons.fast_forward_rounded,
             );
           }
+          final lead = Nomination.leadOf(period);
           return callUp(
             callUpLabel(
               l,
-              Nomination.leadOf(period),
+              lead,
               hub.nations[hub.career.nationId]?.confederation,
+              cup: await continentalCupConfederationOf(comp, lead),
             ),
             periodKey,
           );
@@ -1738,7 +1831,8 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
           previewCompetitionName(
             l,
             preview.campaign,
-            playerConf,
+            await continentalCupConfederationOf(comp, preview.fixture) ??
+                playerConf,
             competitionId: preview.fixture.competitionId,
           ),
         ),
@@ -1836,7 +1930,12 @@ Future<String> continentalEditionCupLabel(
 }
 
 /// The regional cups that open with a kickoff ceremony.
-const List<RegionalCup> kickoffRegionalCups = [RegionalCups.panArab];
+const List<RegionalCup> kickoffRegionalCups = [
+  RegionalCups.panArab,
+  RegionalCups.southAsia,
+  RegionalCups.eastAsia,
+  RegionalCups.centralAsia,
+];
 
 /// The regional cup edition ([kickoffRegionalCups]) of [career]'s cycle whose
 /// opening ceremony is due: its groups drawn, none of their games played and

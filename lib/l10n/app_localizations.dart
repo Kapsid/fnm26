@@ -15628,6 +15628,18 @@ abstract class AppLocalizations {
   /// **'League {league} · Semi-finalist'**
   String careerNationsCupSemi(String league);
 
+  /// Career history: won the third-place match of the Nations Cup Finals Four from this league.
+  ///
+  /// In en, this message translates to:
+  /// **'League {league} · Third place'**
+  String careerNationsCupThird(String league);
+
+  /// Career history: lost the third-place match of the Nations Cup Finals Four from this league.
+  ///
+  /// In en, this message translates to:
+  /// **'League {league} · Fourth place'**
+  String careerNationsCupFourth(String league);
+
   /// Career history: where the nation came in its Nations Cup league group.
   ///
   /// In en, this message translates to:
@@ -18033,6 +18045,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue'**
   String get campaignVerdictContinue;
+
+  /// Verdict screen button: move the finished campaign run into the saves and carry on playing it.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep playing'**
+  String get campaignVerdictKeepPlaying;
+
+  /// Verdict screen note under Keep playing: the run continues but its goals no longer count.
+  ///
+  /// In en, this message translates to:
+  /// **'The run moves to your saves and carries on as a normal career. The campaign goals no longer count.'**
+  String get campaignVerdictKeepPlayingNote;
 
   /// Hub campaign card: the nation's place in its qualifying group.
   ///
@@ -23638,6 +23662,36 @@ abstract class AppLocalizations {
   /// **'Club'**
   String get editorPlayerClub;
 
+  /// Label of the player editor's block for the international caps and goals a player already has when a career starts.
+  ///
+  /// In en, this message translates to:
+  /// **'International history'**
+  String get editorPlayerHistory;
+
+  /// Help under the caps and goals fields of the player editor: what the numbers mean.
+  ///
+  /// In en, this message translates to:
+  /// **'The caps and goals he already has when a career starts. He goes on from there.'**
+  String get editorPlayerHistoryHint;
+
+  /// Error under the caps field of the player editor when the number is out of range.
+  ///
+  /// In en, this message translates to:
+  /// **'0 to {max}'**
+  String editorPlayerCapsRange(int max);
+
+  /// Error under the goals field of the player editor: more goals than the caps allow.
+  ///
+  /// In en, this message translates to:
+  /// **'At most {max} for these caps'**
+  String editorPlayerGoalsRange(int max);
+
+  /// A player's day-one caps or goals in a database are out of range.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: caps must be 0 to {caps} and goals 0 to {goals}, at most {perCap} a cap'**
+  String editorIssueHistory(String name, int caps, int goals, int perCap);
+
   /// A player with no club.
   ///
   /// In en, this message translates to:
@@ -26566,6 +26620,66 @@ abstract class AppLocalizations {
   /// **'Managers appear after the next season rollover.'**
   String get mgrListEmptyCurrent;
 
+  /// Managers screen tab: the all-time ranking of every national-team manager by the medals won in this career.
+  ///
+  /// In en, this message translates to:
+  /// **'All-time'**
+  String get mgrRankTab;
+
+  /// Managers screen, All-time tab, filter chip: only managers in charge of a nation today.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get mgrRankActive;
+
+  /// All-time manager ranking, column header (shown upper case).
+  ///
+  /// In en, this message translates to:
+  /// **'Manager'**
+  String get mgrRankColManager;
+
+  /// All-time manager ranking, column header, short: ranking points from medals.
+  ///
+  /// In en, this message translates to:
+  /// **'Pts'**
+  String get mgrRankColPoints;
+
+  /// All-time manager ranking, column header, very short: matches played.
+  ///
+  /// In en, this message translates to:
+  /// **'P'**
+  String get mgrRankColPlayed;
+
+  /// All-time manager ranking, column header, short: share of matches won.
+  ///
+  /// In en, this message translates to:
+  /// **'Win %'**
+  String get mgrRankColWinPct;
+
+  /// All-time manager ranking: the player's own place, pinned at the bottom.
+  ///
+  /// In en, this message translates to:
+  /// **'YOU #{rank}'**
+  String mgrRankYou(int rank);
+
+  /// All-time manager ranking: nobody to list.
+  ///
+  /// In en, this message translates to:
+  /// **'No managers to rank yet.'**
+  String get mgrRankEmpty;
+
+  /// All-time manager ranking, expanded row: the manager has no medal.
+  ///
+  /// In en, this message translates to:
+  /// **'No medals yet.'**
+  String get mgrRankNoMedals;
+
+  /// All-time manager ranking: how the table is ordered.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranked by medal points weighted by each tournament\'s prestige, then titles, win rate and games.'**
+  String get mgrRankNote;
+
   /// Database section: the national team managers in charge on day one.
   ///
   /// In en, this message translates to:
@@ -29229,6 +29343,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next in line, should a side above drop off the route'**
   String get ncRouteLegendWaiting;
+
+  /// Pill on the Nations Cup play-off queue: the queue is a projection off the tables as they stand, not yet decided.
+  ///
+  /// In en, this message translates to:
+  /// **'Projection'**
+  String get ncQueueProjection;
+
+  /// Pill on the Nations Cup play-off queue: qualifying is over and the play-off draw is made, so the queue is final.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawn'**
+  String get ncQueueFinal;
+
+  /// Note on the Nations Cup play-off queue while it is a projection.
+  ///
+  /// In en, this message translates to:
+  /// **'A projection off the tables as they stand: it changes after every round until qualifying ends.'**
+  String get ncQueueProjectionNote;
+
+  /// Note on the Nations Cup play-off queue once the play-off draw is made.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualifying is over and the play-off draw is made: these are the entrants.'**
+  String get ncQueueFinalNote;
+
+  /// World Championship play-off queue: how many play-off places go through the Nations Cup and who is offered them first.
+  ///
+  /// In en, this message translates to:
+  /// **'Places through the Nations Cup: {count}. They go first to its group winners who neither top their qualifying group nor finish runner-up, then down its ranking.'**
+  String ncQueueRuleWc(int count);
+
+  /// Continental championship play-off queue (2028 shape): how many play-off places go through the Nations Cup and who is offered them first.
+  ///
+  /// In en, this message translates to:
+  /// **'Places through the Nations Cup: {count}, after the runners-up who miss out. They go first to its best group winners not through, then down its ranking.'**
+  String ncQueueRule28(int count);
+
+  /// Continental championship play-off queue (one path per Nations Cup league): who the league's path is offered to. path and league are letters (A, B, C, D).
+  ///
+  /// In en, this message translates to:
+  /// **'Path {path} is League {league}\'s: its group winners not through come first, then its next best sides, then the best of the leagues below.'**
+  String ncQueueRulePath(String path, String league);
+
+  /// Continental championship play-off queue: this Nations Cup league gets no play-off path this cycle. league is a letter.
+  ///
+  /// In en, this message translates to:
+  /// **'League {league} has no play-off path this cycle.'**
+  String ncQueueNoPath(String league);
+
+  /// Nations Cup play-off queue: no place goes through the Nations Cup this cycle.
+  ///
+  /// In en, this message translates to:
+  /// **'No play-off place goes through the Nations Cup this cycle.'**
+  String get ncQueueNone;
+
+  /// Nations Cup route screen: the Nations Cup edition that feeds this play-off has not started yet.
+  ///
+  /// In en, this message translates to:
+  /// **'The Nations Cup that leads into this play-off has no tables yet.'**
+  String get ncQueueNoTables;
+
+  /// Under a side in the Nations Cup play-off queue, after its Nations Cup group (e.g. 'B2 · WINNER'): it won that group.
+  ///
+  /// In en, this message translates to:
+  /// **'Winner'**
+  String get ncQueueGroupWinner;
+
+  /// Short tag in the Nations Cup play-off queue: the side is in the play-off through its qualifying group anyway, so it is skipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Via groups'**
+  String get ncQueueTagViaGroups;
+
+  /// Short tag in the Nations Cup play-off queue: the side is behind the places.
+  ///
+  /// In en, this message translates to:
+  /// **'Out'**
+  String get ncQueueTagOut;
+
+  /// Legend line of the 'holds a place' tag in the Nations Cup play-off queue.
+  ///
+  /// In en, this message translates to:
+  /// **'Holds a play-off place through the Nations Cup'**
+  String get ncQueueLegendHolds;
+
+  /// Legend line of the 'through' tag in the Nations Cup play-off queue.
+  ///
+  /// In en, this message translates to:
+  /// **'Through directly, or a host: skipped, its place passes on'**
+  String get ncQueueLegendQualified;
+
+  /// Legend line of the 'via groups' tag in the Nations Cup play-off queue.
+  ///
+  /// In en, this message translates to:
+  /// **'In the play-off through its qualifying group: skipped'**
+  String get ncQueueLegendViaGroups;
+
+  /// Legend line of the 'Path X' tag in the Nations Cup play-off queue: the side was taken by another league's path.
+  ///
+  /// In en, this message translates to:
+  /// **'In another league\'s path: skipped'**
+  String get ncQueueLegendOtherPath;
+
+  /// Legend line of the 'out' tag in the Nations Cup play-off queue while it is a projection.
+  ///
+  /// In en, this message translates to:
+  /// **'Behind the places, as things stand'**
+  String get ncQueueLegendOut;
+
+  /// Legend line of the 'out' tag in the Nations Cup play-off queue once the draw is made.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed out'**
+  String get ncQueueLegendOutFinal;
+
+  /// Link on the Nations Cup screen to its play-off queue. worldChampionship and championship are the competitions' names.
+  ///
+  /// In en, this message translates to:
+  /// **'{worldChampionship} · {championship}: who is in line for the play-off places, and where your nation stands.'**
+  String ncQueueLinkNote(String worldChampionship, String championship);
 
   /// Team records, fifth tab: the side's overall over time and the way to the record book, legends and all-time world screens.
   ///
@@ -32859,6 +33093,12 @@ abstract class AppLocalizations {
   /// **'Seventies'**
   String get studioBroadcastSeventies;
 
+  /// Studio, Broadcast tab: a score bug style on a light, paper-like sheet with thin ink lines.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper'**
+  String get studioBroadcastPaper;
+
   /// Studio, Broadcast tab: short mark on the style currently applied.
   ///
   /// In en, this message translates to:
@@ -33619,11 +33859,23 @@ abstract class AppLocalizations {
   /// **'Being favourites is a weight. This group carried it as if it weighed nothing.'**
   String get historicPunditEarned1;
 
-  /// A pundit's verdict on a surprise title.
+  /// A pundit's verdict on a surprise title, shown only for a competition that has quarter-finals: they expected the side to go out in the quarter-finals.
   ///
   /// In en, this message translates to:
   /// **'I\'ll be honest, I didn\'t see it coming. I had them out in the quarter-finals. I\'ve never been happier to be wrong.'**
   String get historicPunditSurprise0;
+
+  /// A pundit's verdict on a surprise title won in a competition whose knockouts start at the semi-finals (no quarter-finals): they expected the side to go out in the semi-finals.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll be honest, I didn\'t see it coming. I had them out in the semi-finals. I\'ve never been happier to be wrong.'**
+  String get historicPunditSurpriseSemis;
+
+  /// A pundit's verdict on a surprise title won in a competition with neither quarter-finals nor semi-finals: they expected the side to go home long before the final. Names no stage.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll be honest, I didn\'t see it coming. I had them going home long before the final. I\'ve never been happier to be wrong.'**
+  String get historicPunditSurpriseEarly;
 
   /// A pundit's verdict on a surprise title.
   ///
@@ -34396,7 +34648,7 @@ abstract class AppLocalizations {
   /// Studio ticket: what the manager pack unlocks, items separated by ' · '.
   ///
   /// In en, this message translates to:
-  /// **'Your manager\'s outfits · Card frames · Your signature'**
+  /// **'Hair styles · Your manager\'s outfits · Card frames · Your signature'**
   String get studioTicketPerksManager;
 
   /// Studio, Manager tab: caption over the preview of the manager card.
@@ -34410,6 +34662,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shown on your manager card and on shared images. Your nationality flag always stays.'**
   String get studioManagerBlurb;
+
+  /// Studio, Manager tab: section caption over the manager face builder.
+  ///
+  /// In en, this message translates to:
+  /// **'Face'**
+  String get studioManagerFace;
+
+  /// Studio, Manager tab, face: row caption over the skin tone swatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin tone'**
+  String get studioFaceSkin;
+
+  /// Studio, Manager tab, face: row caption over the hair styles.
+  ///
+  /// In en, this message translates to:
+  /// **'Hair style'**
+  String get studioFaceHair;
+
+  /// Studio, Manager tab, face: row caption over the hair colour swatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Hair colour'**
+  String get studioFaceHairColour;
+
+  /// Studio, Manager tab, face: row caption over the eyebrow shapes.
+  ///
+  /// In en, this message translates to:
+  /// **'Brows'**
+  String get studioFaceBrows;
+
+  /// Studio, Manager tab, face: row caption over the eye shapes.
+  ///
+  /// In en, this message translates to:
+  /// **'Eyes'**
+  String get studioFaceEyes;
+
+  /// Studio, Manager tab, face: row caption over the nose shapes.
+  ///
+  /// In en, this message translates to:
+  /// **'Nose'**
+  String get studioFaceNose;
+
+  /// Studio, Manager tab, face: row caption over the mouth shapes.
+  ///
+  /// In en, this message translates to:
+  /// **'Mouth'**
+  String get studioFaceMouth;
+
+  /// Studio, Manager tab, face: row caption over the beards and moustaches.
+  ///
+  /// In en, this message translates to:
+  /// **'Beard'**
+  String get studioFaceBeard;
+
+  /// Studio, Manager tab, face: row caption over the glasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Glasses'**
+  String get studioFaceGlasses;
+
+  /// Studio, Manager tab, face: row caption over freckles, laughter lines and forehead lines.
+  ///
+  /// In en, this message translates to:
+  /// **'Freckles and lines'**
+  String get studioFaceLines;
 
   /// Studio, Manager tab: section caption over the outfits.
   ///
@@ -35473,7 +35791,7 @@ abstract class AppLocalizations {
   /// Shown when no report is open: when the scout reports (year 2 of each cycle; occasionally year 4 too).
   ///
   /// In en, this message translates to:
-  /// **'The scout reports in year 2 of each cycle, and now and then again in year 4 when the Naturalisation Office is well funded.'**
+  /// **'The scout reports once in year 1 or 2 of each cycle, and now and then again in year 3 or 4 when the Naturalisation Office is well funded.'**
   String get natzScoutBetween;
 
   /// Short stat label: the scout's read on the player's ceiling.
@@ -36417,6 +36735,114 @@ abstract class AppLocalizations {
   /// **'The distances won this time. The road is still there for whoever comes next.'**
   String get campaignVerdictSiberiaLost;
 
+  /// Campaign title: Kiribati, a real Pacific nation never admitted by the world football body, joins the Oceania confederation. "Frigatebirds" is the side's nickname, after the bird on its flag. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'The Frigatebirds'**
+  String get campaignKiribatiTitle;
+
+  /// One-line twist of the Frigatebirds campaign: Kiribati, never admitted by the world body, joins Oceania with a squad of amateurs from its atolls, and the run lasts twenty-five cycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Kiribati, never admitted by the world body, joins Oceania with a squad of atoll amateurs, for twenty-five cycles'**
+  String get campaignKiribatiTwist;
+
+  /// Brief screen introduction of the Frigatebirds campaign: Kiribati's 33 atolls along the equator, barely 800 square kilometres of land; it has played only at the Pacific islands' own games because the world body never admitted it; now Oceania opens the door; a squad of fishermen, teachers and seafarers on leave; home games at Bairiki by the lagoon; twenty-five cycles to win a first official match, reach the Oceania Cup and get out of the group there.
+  ///
+  /// In en, this message translates to:
+  /// **'Thirty-three atolls strung across the equator, barely 800 square kilometres of land and a whole ocean around it. Kiribati has played football for decades, but only at the Pacific\'s own island games: the world body has never let it in. Now Oceania opens the door. The squad is fishermen, teachers and seafarers home on leave, and home games are played at Bairiki, a stone\'s throw from the lagoon. Twenty-five cycles to win a first official match, reach the Oceania Cup and, one day, get out of the group there.'**
+  String get campaignKiribatiIntro;
+
+  /// One-line goal of the Frigatebirds campaign (its first star): win Kiribati its first official (competitive) match.
+  ///
+  /// In en, this message translates to:
+  /// **'Win Kiribati its first official match'**
+  String get campaignKiribatiGoal;
+
+  /// What earns the first star in the Frigatebirds campaign: a first win in a competitive match.
+  ///
+  /// In en, this message translates to:
+  /// **'Win a first competitive match'**
+  String get campaignStars1Kiribati;
+
+  /// What earns the second star in the Frigatebirds campaign: qualify for an Oceania Cup (Oceania's continental championship).
+  ///
+  /// In en, this message translates to:
+  /// **'Qualify for an Oceania Cup'**
+  String get campaignStars2Kiribati;
+
+  /// What earns the third star in the Frigatebirds campaign: get out of the group stage at an Oceania Cup.
+  ///
+  /// In en, this message translates to:
+  /// **'Get out of the group at an Oceania Cup'**
+  String get campaignStars3Kiribati;
+
+  /// Campaign verdict, under the stamp, for a Frigatebirds run with a star: the atolls of Kiribati celebrate by the radio. One or two sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'On every atoll from Tarawa to Kiritimati, the radios were turned up loud. The Frigatebirds have flown.'**
+  String get campaignVerdictKiribatiWon;
+
+  /// Campaign verdict, under the stamp, for a Frigatebirds run with no star. One or two sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'The ocean is wide and the road was long. The next generation will set sail from where you left off.'**
+  String get campaignVerdictKiribatiLost;
+
+  /// Campaign title: Bali, an island province of Indonesia and no member of the world football body, joins the Asian confederation. "Island of the Gods" is Bali's well-known epithet. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Island of the Gods'**
+  String get campaignBaliTitle;
+
+  /// One-line twist of the Island of the Gods campaign: Bali, an Indonesian province whose football federation foreign investors have built up, joins Asia for ten cycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Bali, an Indonesian province built up by foreign investors, joins Asia for ten cycles'**
+  String get campaignBaliTwist;
+
+  /// Brief screen introduction of the Island of the Gods campaign: temples, rice terraces and surf; Bali is Indonesia's best-known island but never had its own side; it joins Asia beside Indonesia, a little weaker than the national selection; foreign investors poured money into its federation, so its academy and offices start at building levels 3 and 4 where a side of its rank starts at 2; the gift fades like any building left without funding; home games at Gianyar under the volcanoes; ten cycles to win the Southeast Asian Championship, reach a World Championship and win the Asian Championship.
+  ///
+  /// In en, this message translates to:
+  /// **'Temples, rice terraces and surf. Bali is Indonesia\'s best-known island, but it has never fielded a side of its own. Now it joins Asia beside Indonesia, a little weaker than the nation\'s selection, and foreign investors have poured money into its federation. The academy and the offices start at levels 3 and 4, where a side of its rank would start at 2. The gift is no endowment, though: a building left without funding fades like any other. Home games are played at Gianyar, under the volcanoes. Ten cycles to win the Southeast Asian Championship, reach a World Championship and win the Asian Championship.'**
+  String get campaignBaliIntro;
+
+  /// One-line goal of the Island of the Gods campaign (its first star): win the Southeast Asian Championship (the game's regional cup of Southeast Asia) with Bali.
+  ///
+  /// In en, this message translates to:
+  /// **'Win Bali a Southeast Asian Championship'**
+  String get campaignBaliGoal;
+
+  /// First star of the Island of the Gods campaign: win a Southeast Asian Championship (the game's regional cup).
+  ///
+  /// In en, this message translates to:
+  /// **'Win a Southeast Asian Championship'**
+  String get campaignStars1Bali;
+
+  /// Second star of the Island of the Gods campaign: reach a World Championship finals.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a World Championship finals'**
+  String get campaignStars2Bali;
+
+  /// Third star of the Island of the Gods campaign: win an Asian Championship (the continental championship).
+  ///
+  /// In en, this message translates to:
+  /// **'Win an Asian Championship'**
+  String get campaignStars3Bali;
+
+  /// Campaign verdict, under the stamp, for an Island of the Gods run with a star: the island celebrates with gamelan music all night. One or two sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'From Denpasar to Singaraja the gamelan played into the night. The Island of the Gods has its heroes.'**
+  String get campaignVerdictBaliWon;
+
+  /// Campaign verdict, under the stamp, for an Island of the Gods run with no star: the investors' money is spent; the next side starts from what the manager built. One or two sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'The investors\' money is spent and the island\'s wait goes on. The next side will start from what you built.'**
+  String get campaignVerdictBaliLost;
+
   /// Inbox title, The Long Road campaign (Siberia): before a long trip, the hours the squad spends flying to the match.
   ///
   /// In en, this message translates to:
@@ -36513,6 +36939,84 @@ abstract class AppLocalizations {
   /// **'Reset'**
   String get studioCardsResetFace;
 
+  /// Legend card editor heading: where the player's signature (his name in handwriting, generated) sits on the card's portrait.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature'**
+  String get studioCardsSignature;
+
+  /// Legend card signature option: no signature on the card.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get studioCardsSignatureNone;
+
+  /// Legend card signature option: the signature at the left (start) of the portrait's foot.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get studioCardsSignatureLeft;
+
+  /// Legend card signature option: the signature in the middle of the portrait's foot.
+  ///
+  /// In en, this message translates to:
+  /// **'Centre'**
+  String get studioCardsSignatureCentre;
+
+  /// Legend card signature option: the signature at the right (end) of the portrait's foot.
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get studioCardsSignatureRight;
+
+  /// Studio Cards heading and screen title: the team card, a landscape card of the manager's national team at a championship (a finals tournament).
+  ///
+  /// In en, this message translates to:
+  /// **'Team card'**
+  String get studioCardsTeamCard;
+
+  /// Studio Cards: what the team card is. The hosts' ground is a drawn stadium of the host country; the eleven is the starting line-up; the run is the results so far.
+  ///
+  /// In en, this message translates to:
+  /// **'Your nation at a championship, on a landscape card: the hosts\' ground, the eleven and the run so far.'**
+  String get studioCardsTeamBlurb;
+
+  /// Studio Cards button: opens the team card editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Make team card'**
+  String get studioCardsTeamOpen;
+
+  /// Team card editor heading: which championship (finals tournament edition) the card shows.
+  ///
+  /// In en, this message translates to:
+  /// **'Championship'**
+  String get studioCardsTeamChampionship;
+
+  /// Team card label over the starting eleven players.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting XI'**
+  String get studioCardsTeamStartingXi;
+
+  /// Team card: the nation is still in the tournament.
+  ///
+  /// In en, this message translates to:
+  /// **'Still in'**
+  String get studioCardsTeamStillIn;
+
+  /// Team card: the nation was knocked out of the tournament.
+  ///
+  /// In en, this message translates to:
+  /// **'Knocked out'**
+  String get studioCardsTeamOut;
+
+  /// Team card label before the manager's name: the national team's coach.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach'**
+  String get studioCardsTeamCoach;
+
   /// Button under a legend card: turn the card over to see its other side. One short word; shown in capitals.
   ///
   /// In en, this message translates to:
@@ -36608,6 +37112,660 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'a match still to be drawn'**
   String get absenceUndrawnMatch;
+
+  /// Heading of the shirt number picker on a player's line-up sheet: the fixed number he wears for the squad.
+  ///
+  /// In en, this message translates to:
+  /// **'Shirt number'**
+  String get shirtNumberTitle;
+
+  /// Line under the shirt number picker's heading: a free number is simply taken; picking a number another squad player wears swaps the two players' numbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a free number, or a taken one to swap with its holder.'**
+  String get shirtNumberSwapHint;
+
+  /// Screen-reader label of a player's shirt number on his line-up sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Shirt number {number}'**
+  String shirtNumberSemantics(int number);
+
+  /// Inbox title: the year's Manager of the Year award.
+  ///
+  /// In en, this message translates to:
+  /// **'Manager of the Year {year}'**
+  String newsMoyTitle(int year);
+
+  /// Inbox body: a world manager won the Manager of the Year award; name, his nation, the year.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ({nation}) has been named Manager of the Year {year} for the best year of any national team manager.'**
+  String newsMoyBody(String name, String nation, int year);
+
+  /// Inbox body: the player (the manager) won the Manager of the Year award.
+  ///
+  /// In en, this message translates to:
+  /// **'You have been named Manager of the Year {year}. No national team manager had a better year.'**
+  String newsMoyOwnBody(int year);
+
+  /// Year-end gala category and achievement title: the national team manager with the best year.
+  ///
+  /// In en, this message translates to:
+  /// **'Manager of the Year'**
+  String get galaCatManager;
+
+  /// Manager of the Year card: how many titles the manager won this year.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 title} other{{count} titles}}'**
+  String moyTitles(int count);
+
+  /// Manager of the Year card: places his nation climbed in the world ranking.
+  ///
+  /// In en, this message translates to:
+  /// **'Up {places} in the ranking'**
+  String moyRise(int places);
+
+  /// Player of the Year coaches' vote: a number of points (short).
+  ///
+  /// In en, this message translates to:
+  /// **'{points} pts'**
+  String coachPoints(int points);
+
+  /// Player of the Year coaches' vote: heading of the manager's own ballot.
+  ///
+  /// In en, this message translates to:
+  /// **'Your vote'**
+  String get coachYourVote;
+
+  /// Player of the Year coaches' vote: the points the manager's own ballot gave this player.
+  ///
+  /// In en, this message translates to:
+  /// **'Your vote: {points} pts'**
+  String coachYourPoints(int points);
+
+  /// Ballot sheet title: the manager votes for the Player of the Year.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Player of the Year ballot {year}'**
+  String ballotTitle(int year);
+
+  /// Ballot sheet explanation: pick three, 5/3/1 points, no players of your own nation.
+  ///
+  /// In en, this message translates to:
+  /// **'As one of the world\'s national team coaches, you have a vote. Pick your top three: 5, 3 and 1 points.'**
+  String get ballotSub;
+
+  /// Ballot sheet button: submit the vote.
+  ///
+  /// In en, this message translates to:
+  /// **'Cast vote'**
+  String get ballotCast;
+
+  /// Ballot sheet button: do not vote this year.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t vote'**
+  String get ballotSkip;
+
+  /// Achievement description: win the Manager of the Year award.
+  ///
+  /// In en, this message translates to:
+  /// **'Be named Manager of the Year at the year-end gala.'**
+  String get achManagerOfYearDesc;
+
+  /// Competition name: the regional cup of the South Asian nations, an invented name (never the real tournament's).
+  ///
+  /// In en, this message translates to:
+  /// **'South Asia Cup'**
+  String get compSouthAsiaCup;
+
+  /// Very short tag for the South Asia Cup on small fixture tiles.
+  ///
+  /// In en, this message translates to:
+  /// **'S. Asia'**
+  String get matchTinySouthAsia;
+
+  /// Tournaments screen: the zone line of the South Asia Cup's tile (the nations of South Asia).
+  ///
+  /// In en, this message translates to:
+  /// **'SOUTH ASIA'**
+  String get tourZoneSouthAsia;
+
+  /// Competition name: the regional cup of the East Asian nations, an invented name (never the real tournament's).
+  ///
+  /// In en, this message translates to:
+  /// **'East Asia Cup'**
+  String get compEastAsiaCup;
+
+  /// Competition name: the regional cup of the Central Asian nations, an invented name (never the real tournament's).
+  ///
+  /// In en, this message translates to:
+  /// **'Central Asia Cup'**
+  String get compCentralAsiaCup;
+
+  /// Very short tag for the East Asia Cup on small fixture tiles.
+  ///
+  /// In en, this message translates to:
+  /// **'E. Asia'**
+  String get matchTinyEastAsia;
+
+  /// Very short tag for the Central Asia Cup on small fixture tiles.
+  ///
+  /// In en, this message translates to:
+  /// **'C. Asia'**
+  String get matchTinyCentralAsia;
+
+  /// Tournaments screen: the zone line of the East Asia Cup's tile (the nations of East Asia).
+  ///
+  /// In en, this message translates to:
+  /// **'EAST ASIA'**
+  String get tourZoneEastAsia;
+
+  /// Tournaments screen: the zone line of the Central Asia Cup's tile (the nations of Central Asia).
+  ///
+  /// In en, this message translates to:
+  /// **'CENTRAL ASIA'**
+  String get tourZoneCentralAsia;
+
+  /// Inbox body: the manager's side won a regional cup decided by a final round-robin (no final match), finishing above the runner-up.
+  ///
+  /// In en, this message translates to:
+  /// **'You won the {cup}, finishing top of the final round ahead of {opponent}.'**
+  String newsRegionalWonTableBody(String cup, String opponent);
+
+  /// Results stage: North America Nations Cup Play-In (League A's bottom sides against League C's best).
+  ///
+  /// In en, this message translates to:
+  /// **'Play-In'**
+  String get resultsStagePlayIn;
+
+  /// Honour name of a lower league's Finals of the North America Nations Cup, e.g. 'North America Nations Cup, League B'.
+  ///
+  /// In en, this message translates to:
+  /// **'{cup}, League {letter}'**
+  String compNcLowerLeague(String cup, String letter);
+
+  /// North America Nations Cup, League A: heading over the four seeds who skip the groups.
+  ///
+  /// In en, this message translates to:
+  /// **'Straight into the quarter-finals'**
+  String get tourNaSeedsTitle;
+
+  /// North America Nations Cup, League A: how its groups of six work.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups of six: each side plays four matches, two at home and two away. The top two reach the quarter-finals; fifth and sixth go down.'**
+  String get tourNaSwissNote;
+
+  /// North America Nations Cup: the Finals of a league (A, B or C).
+  ///
+  /// In en, this message translates to:
+  /// **'League {letter} Finals'**
+  String tourNaLeagueFinals(String letter);
+
+  /// North America Nations Cup screen: tab showing the region's own ranking.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranking'**
+  String get tourNaRankingTab;
+
+  /// Heading: the North America region's own ranking.
+  ///
+  /// In en, this message translates to:
+  /// **'North America ranking'**
+  String get tourNaRankingTitle;
+
+  /// North America ranking: what it is and what it decides.
+  ///
+  /// In en, this message translates to:
+  /// **'The region\'s own ranking of all its members, associates included: four years of results, weighted by what was at stake and how recent. It sets the Nations Cup\'s leagues, pots and League A\'s four seeds, and the championship\'s preliminary round.'**
+  String get tourNaRankingNote;
+
+  /// Badge: an associate member of the region (not a member of the world body; plays only the region's own competitions).
+  ///
+  /// In en, this message translates to:
+  /// **'Associate'**
+  String get tourNaAssociate;
+
+  /// North America Nations Cup: what the Play-In is.
+  ///
+  /// In en, this message translates to:
+  /// **'League A\'s fifth and sixth against League C\'s winners and best runner-up. The winners go to the championship\'s preliminary round.'**
+  String get tourNaPlayInNote;
+
+  /// North America Nations Cup, league tab: the draw follows the region's ranking.
+  ///
+  /// In en, this message translates to:
+  /// **'Pots and seeds follow the North America ranking.'**
+  String get tourNaRankingLine;
+
+  /// News: the manager's North America Nations Cup quarter-final tie (November, real 2026-27 shape).
+  ///
+  /// In en, this message translates to:
+  /// **'Two legs against {opponent} in November. The winner reaches the Finals Four in March and goes straight into the {finals}; the loser goes to its preliminary round.'**
+  String newsNaQfNovemberBody(String opponent, String finals);
+
+  /// News: the manager's North America Nations Cup Play-In tie.
+  ///
+  /// In en, this message translates to:
+  /// **'{cup} Play-In: {opponent}'**
+  String newsNaPlayInTitle(String cup, String opponent);
+
+  /// News: the manager's North America Nations Cup Play-In tie, body.
+  ///
+  /// In en, this message translates to:
+  /// **'Two legs against {opponent} in November. The winner goes to the {finals} preliminary round; the loser\'s road to it ends here.'**
+  String newsNaPlayInBody(String opponent, String finals);
+
+  /// Youth pyramid sort: the default order, the scout's stars, rating and the year's gain together, best first.
+  ///
+  /// In en, this message translates to:
+  /// **'Promise'**
+  String get youthPyramidSortPromise;
+
+  /// Youth pyramid toolbar: the filter menu button.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get youthPyramidFilters;
+
+  /// Youth pyramid filter menu: no minimum of potential stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Any potential'**
+  String get youthPyramidAnyStars;
+
+  /// Youth pyramid filter menu: show only boys with at least this many potential stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Stars: {count}+'**
+  String youthPyramidMinStars(int count);
+
+  /// Youth pyramid filter menu: only the boys who gained 3 or more rating this year.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakouts'**
+  String get youthPyramidBreakouts;
+
+  /// Youth pyramid filter menu: only the boys on the manager's watchlist.
+  ///
+  /// In en, this message translates to:
+  /// **'On my watchlist'**
+  String get youthPyramidWatchedOnly;
+
+  /// Youth pyramid: button that turns every filter off.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get youthPyramidClearFilters;
+
+  /// Youth pyramid: empty state when the filters leave nobody at this age level.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody at this level matches those filters.'**
+  String get youthPyramidNobodyMatches;
+
+  /// Youth pyramid toolbar: sort direction button, low to high (tooltip).
+  ///
+  /// In en, this message translates to:
+  /// **'Ascending'**
+  String get youthPyramidAscending;
+
+  /// Youth pyramid toolbar: sort direction button, high to low (tooltip).
+  ///
+  /// In en, this message translates to:
+  /// **'Descending'**
+  String get youthPyramidDescending;
+
+  /// Schedule row, short competition label of the continental under-21 championship (the row already shows the side's U-21 badge). Very short; shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Continental U-21'**
+  String get scheduleYouthCompU21;
+
+  /// Schedule row, short competition label of the continental under-19 championship (the row already shows the side's U-19 badge). Very short; shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Continental U-19'**
+  String get scheduleYouthCompU19;
+
+  /// Schedule row, short competition label of the world under-20 championship. Very short; shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'World U-20'**
+  String get scheduleYouthCompWorldU20;
+
+  /// Cycle rollover finances, an indented line under Stadium income: the total gate (ticket money) of the cycle's home matches, before costs. The amount is shown at the right.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Gate of 1 home match} other{Gates of {count} home matches}}'**
+  String hubStadiumGates(int count);
+
+  /// Cycle rollover finances, an indented line under Stadium income: what staging the home matches cost (stewards, policing, staff, the visitors' share), taken off the gates.
+  ///
+  /// In en, this message translates to:
+  /// **'Match-day costs'**
+  String get hubStadiumMatchdayCosts;
+
+  /// Cycle rollover finances, an indented line under Stadium income: what keeping the national stadiums cost through the cycle, taken off the gates.
+  ///
+  /// In en, this message translates to:
+  /// **'Upkeep of the grounds'**
+  String get hubStadiumUpkeep;
+
+  /// Cycle rollover finances, under Stadium income: the stadium income is capped at a fifth of the central funding. {cap} is a money amount like €1.4M.
+  ///
+  /// In en, this message translates to:
+  /// **'Held to {cap}, a fifth of the central funding'**
+  String hubStadiumCapped(String cap);
+
+  /// Stadiums overview and ticket prices screen, under the gate figure: how much of one match's gate the federation keeps after the match-day costs. {amount} is a money amount like €90K.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount} a match reaches the federation; the rest of the gate pays for staging it. The grounds\' upkeep comes off at the end of the cycle.'**
+  String st2GateNetNote(String amount);
+
+  /// Stadium tile note under the gate per match: what of it reaches the federation after match-day costs. {amount} is money like €175K.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to the federation'**
+  String st2NetToFederation(String amount);
+
+  /// Campus building sheet, in amber under the level: the building drops a level although its department has money this cycle, because the money is less than the building loses. {level} is the level it is dropping from, {amount} a money amount like €0.5M.
+  ///
+  /// In en, this message translates to:
+  /// **'Slipping from level {level}: this cycle\'s money for the department is {amount} short of holding it'**
+  String campusFadingShort(int level, String amount);
+
+  /// Hosting-bid card: heading before the stadium shortfall lines, shown when only a joint bid is open; the lines below say what a bid alone would still need.
+  ///
+  /// In en, this message translates to:
+  /// **'To bid alone:'**
+  String get hostBidAloneNeeds;
+
+  /// Hosting card and rollover: heading of the regional cup host bids.
+  ///
+  /// In en, this message translates to:
+  /// **'Regional cup hosting'**
+  String get regionalBidSectionTitle;
+
+  /// Regional host bid: when the bid window opens. date is a formatted date.
+  ///
+  /// In en, this message translates to:
+  /// **'Bids open on {date}.'**
+  String regionalBidOpensOn(String date);
+
+  /// Regional host bid: the window is open until the decision date.
+  ///
+  /// In en, this message translates to:
+  /// **'Bids are open until {date}.'**
+  String regionalBidOpenUntil(String date);
+
+  /// Regional host bid: when the host is decided.
+  ///
+  /// In en, this message translates to:
+  /// **'The host is announced on {date}.'**
+  String regionalBidDecidedOn(String date);
+
+  /// Regional host bid screen: how a bid works.
+  ///
+  /// In en, this message translates to:
+  /// **'The cup\'s members take turns to host, and the next in line hosts unless a bid wins the right instead. Your stadiums give you a starting chance and money adds to it. The stake is paid now, whether you win or not.'**
+  String get regionalBidBlurb;
+
+  /// Regional host bid screen: what winning brings. amount is money like €750K.
+  ///
+  /// In en, this message translates to:
+  /// **'Win, and the cup is played in your stadiums: your matches at home, a one-off grant of {amount} straight away, and the gate money of every match once the cup is over.'**
+  String regionalBidPrize(String amount);
+
+  /// Regional host bid screen: what winning a joint bid brings.
+  ///
+  /// In en, this message translates to:
+  /// **'Win, and you host together with {nation}: your share of the grant, {amount}, straight away, and half the gate money once the cup is over.'**
+  String regionalBidPrizeJoint(String nation, String amount);
+
+  /// Regional host bid screen: the co-host choice, for a cup staged jointly before.
+  ///
+  /// In en, this message translates to:
+  /// **'This cup has been staged by two neighbours together. Bid with another member: both nations\' stadiums count, and if you win, both host.'**
+  String get regionalBidPartnerBlurb;
+
+  /// Regional host bid row: the bid won; hosts are nation names joined by &.
+  ///
+  /// In en, this message translates to:
+  /// **'Bid won. Hosts: {hosts}.'**
+  String regionalBidWonNote(String hosts);
+
+  /// Regional host bid row: the bid lost; hosts are the edition's hosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Bid lost. Hosts: {hosts}.'**
+  String regionalBidLostNote(String hosts);
+
+  /// Regional host bid row: the nation hosts this edition by rotation, no bid needed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn in the hosting rotation: you host this edition.'**
+  String get regionalBidRotation;
+
+  /// News: a regional host bid won.
+  ///
+  /// In en, this message translates to:
+  /// **'The cup will be played in our stadiums, and we play our matches at home. A one-off hosting grant of {amount} is now in the federation\'s funds, and the gate money follows once the cup is over.'**
+  String regionalBidWonBody(String amount);
+
+  /// News: a joint regional host bid won.
+  ///
+  /// In en, this message translates to:
+  /// **'{hosts} will stage the cup together, and we play our matches at home. Our share of the hosting grant, {amount}, is now in the federation\'s funds, and our half of the gate money follows once the cup is over.'**
+  String regionalBidWonJointBody(String hosts, String amount);
+
+  /// News title: gate money from a hosted regional cup.
+  ///
+  /// In en, this message translates to:
+  /// **'Hosting income: {competition} {year}'**
+  String regionalHostIncomeTitle(String competition, int year);
+
+  /// News body: gate money from a hosted regional cup.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches staged: {count}. Gate money for the federation: {amount}.'**
+  String regionalHostIncomeBody(int count, String amount);
+
+  /// The Summer Games side's short name (under 23).
+  ///
+  /// In en, this message translates to:
+  /// **'U-23'**
+  String get teamU23Label;
+
+  /// The game's own name for the multi-sport summer event whose football tournament it plays. Never the real event's name or trademark.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer Games'**
+  String get compSummerGames;
+
+  /// Summer Games: the gold medal (first place).
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get summerGamesGold;
+
+  /// Summer Games: the silver medal (second place).
+  ///
+  /// In en, this message translates to:
+  /// **'Silver'**
+  String get summerGamesSilver;
+
+  /// Summer Games: the bronze medal (third place).
+  ///
+  /// In en, this message translates to:
+  /// **'Bronze'**
+  String get summerGamesBronze;
+
+  /// Inbox title when a Summer Games tournament is over.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer Games {year}: the medals'**
+  String msgSummerGamesMedalsTitle(String year);
+
+  /// Inbox title when the manager's nation won a Summer Games medal. {medal} is Gold, Silver or Bronze.
+  ///
+  /// In en, this message translates to:
+  /// **'{nation}: {medal} · Summer Games {year}'**
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year);
+
+  /// Inbox body: who won each medal.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold: {gold}. Silver: {silver}. Bronze: {bronze}.'**
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze);
+
+  /// Hub button: watch the Summer Games group draw.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer Games draw'**
+  String get hubEventSummerGamesDraw;
+
+  /// Line under the draw button.
+  ///
+  /// In en, this message translates to:
+  /// **'{year}: sixteen under-23 sides in four groups'**
+  String hubEventSummerGamesDrawSub(String year);
+
+  /// Hub button: name the squad for the Summer Games.
+  ///
+  /// In en, this message translates to:
+  /// **'Name your Summer Games squad'**
+  String get hubEventSummerGamesSquad;
+
+  /// Line under the squad button: the squad rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Under-23s and up to {max} over-age players, 18 in all'**
+  String hubEventSummerGamesSquadSub(int max);
+
+  /// Call-ups: how many over-age players (older than the under-23 cut-off) are named.
+  ///
+  /// In en, this message translates to:
+  /// **'Over-age players: {count} of {max}'**
+  String summerGamesOverAgeCount(int count, int max);
+
+  /// Call-ups: tag on a player older than the under-23 cut-off.
+  ///
+  /// In en, this message translates to:
+  /// **'Over-age'**
+  String get summerGamesOverAgeTag;
+
+  /// Call-ups: refused when one more over-age player is named.
+  ///
+  /// In en, this message translates to:
+  /// **'No more than {max} over-age players.'**
+  String summerGamesTooManyOverAge(int max);
+
+  /// Summer Games page: what the tournament is.
+  ///
+  /// In en, this message translates to:
+  /// **'The football tournament of the Summer Games: every four years, 16 under-23 sides with up to {max} over-age players each. It does not count toward the world ranking.'**
+  String summerGamesAbout(int max);
+
+  /// Summer Games page: the career has the setting off.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer Games football is off in this career. Turn it on in Settings: it starts from the next cycle.'**
+  String get summerGamesOffNote;
+
+  /// Summer Games page: the setting is on but the current cycle has no tournament.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer Games football starts from the next cycle.'**
+  String get summerGamesNextCycleNote;
+
+  /// Summer Games page: how sides qualify.
+  ///
+  /// In en, this message translates to:
+  /// **'The host and the best sides of the {year} continental U-21 championships qualify.'**
+  String summerGamesQualifyingNote(String year);
+
+  /// Summer Games page: button to the call-up screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Name your squad'**
+  String get summerGamesNameSquad;
+
+  /// Summer Games page: the manager's side is not in this edition.
+  ///
+  /// In en, this message translates to:
+  /// **'Your side did not qualify for this edition.'**
+  String get summerGamesNotQualified;
+
+  /// Summer Games page: no edition played yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No edition has been played yet.'**
+  String get summerGamesNoHistory;
+
+  /// Settings: heading over the open career's own settings.
+  ///
+  /// In en, this message translates to:
+  /// **'This career'**
+  String get settingsCareerHeading;
+
+  /// Settings: switch for the Summer Games football tournament.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer Games football'**
+  String get settingsSummerGamesTitle;
+
+  /// Settings: what the Summer Games switch does.
+  ///
+  /// In en, this message translates to:
+  /// **'An under-23 tournament every four years, two years after the World Championship. A change takes effect from the next cycle.'**
+  String get settingsSummerGamesBlurb;
+
+  /// A second leg's live score bar and schedule rows: the tie's aggregate (both legs), seen from this match's sides. Very short; the abbreviation of 'aggregate' as broadcasts write it.
+  ///
+  /// In en, this message translates to:
+  /// **'AGG {home}–{away}'**
+  String matchAggregateShort(int home, int away);
+
+  /// The full-time card of a second leg: the word before the tie's aggregate score ('AGGREGATE 3–2'). Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Aggregate'**
+  String get matchAggregateLabel;
+
+  /// Schedule rows and hub cards for a second leg still to play: the first leg's score, own side first ('1ST LEG 2–1'). Shown in capitals. Very short.
+  ///
+  /// In en, this message translates to:
+  /// **'1st leg {score}'**
+  String matchFirstLegScore(String score);
+
+  /// Match preview of a second leg: what happens when the tie is level on aggregate after the second leg (there is no away-goals rule). Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Level on aggregate: extra time, then penalties'**
+  String get matchTieRule;
+
+  /// The full-time card of a second leg: the side (3-letter code) that won the tie and goes to the next round. Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} go through'**
+  String matchTieThrough(String code);
+
+  /// The full-time card of a second leg: the side (3-letter code) that won the tie on a penalty shootout, with the shootout score (winner first). Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} through on pens {a}–{b}'**
+  String matchTieThroughPens(String code, int a, int b);
+
+  /// The full-time card of a second leg: the side (3-letter code) that won the tie in extra time. Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} through after extra time'**
+  String matchTieThroughAet(String code);
 }
 
 class _AppLocalizationsDelegate

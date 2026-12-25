@@ -91,10 +91,12 @@ class _MatchPreviewTabletLayout extends ConsumerWidget {
                             MatchStage.label(
                               l10n,
                               p.fixture,
-                              conf: p
-                                  .preview
-                                  .nations[p.preview.playerNationId]
-                                  ?.confederation,
+                              conf:
+                                  p.preview.cupConfederation ??
+                                  p
+                                      .preview
+                                      .nations[p.preview.playerNationId]
+                                      ?.confederation,
                             ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -119,6 +121,7 @@ class _MatchPreviewTabletLayout extends ConsumerWidget {
                           children: [
                             if (p.career) SquadSetupWarning(careerId: careerId),
                             p.headline(),
+                            ...p.firstLeg(),
                             const SizedBox(height: AppSpacing.lg),
                             if (p.career) p.strength(),
                             p.xiHeader(),

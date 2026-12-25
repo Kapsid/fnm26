@@ -197,6 +197,9 @@ abstract final class FederationFinance {
     'Gulf Cup': 1500000,
     'Southeast Asian Championship': 1500000,
     'Pan-Arab Cup': 1500000,
+    'South Asia Cup': 1500000,
+    'East Asia Cup': 1500000,
+    'Central Asia Cup': 1500000,
   };
 
   /// Prize money for a finished cycle: the deepest World Cup and continental
@@ -649,6 +652,17 @@ abstract final class FederationBuildings {
         : 4;
     final b = dept == Department.naturalization ? min(4, band + 1) : band;
     return byBand[b];
+  }
+
+  /// The money a building is started with to stand at [level] going into a
+  /// run's first cycle (a campaign's designed start, see
+  /// `CampaignDef.startingBuildingLevels`): a third of the way into the
+  /// level, as [startingEuros] puts a new career's (level 3 is EUR 17M,
+  /// level 4 EUR 30M), so it fades as theirs do when left unfunded.
+  static int startingEurosAt(int level) {
+    final l = level.clamp(1, maxLevel);
+    if (l <= 1) return 0;
+    return floorOf(l) + spanOf(l) ~/ 3;
   }
 
   /// The watched-draw kind marking a cycle whose departments split their

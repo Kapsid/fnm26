@@ -34,6 +34,7 @@ void main() {
       roundOf16: b.roundOf16,
       quarters: b.quarters,
       semis: b.semis,
+      thirdPlace: b.thirdPlace,
       finalFx: b.finalFx,
       honours: b.honours,
       scorers: b.scorers,
@@ -47,6 +48,10 @@ void main() {
       hasPlayoffs: false,
       playoffLegs: const [],
       quarterLegs: const [],
+      na27: false,
+      naSeeds: const [],
+      playInLegs: const [],
+      lowerFinals: const {},
     );
     return make(route(make(null)));
   }

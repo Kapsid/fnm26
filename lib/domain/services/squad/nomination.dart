@@ -10,7 +10,9 @@ import 'package:fnm/domain/services/competition/finals_participation.dart';
 /// the next period opens the next window. Periods begin:
 ///
 ///  * at the start of a qualifying campaign or Nations Cup (matchday 1), and
-///    again at every new international window, which is a new calendar month;
+///    again at every new international window: a new calendar month, or a
+///    match of another competition more than a week after the last one (a
+///    late-March play-off after the early-March qualifiers);
 ///  * before a friendly window;
 ///  * before a tournament (the group stage's first match — the squad is then
 ///    locked for the entire tournament, knockouts included, even when it runs
@@ -70,9 +72,28 @@ abstract final class Nomination {
         f.date.difference(previous.date).inDays <= warmUpCampDays) {
       return false;
     }
+    // Two windows in one month: a match of another competition more than a
+    // week after the last one is not the same camp. Europe's March holds the
+    // qualifying matchdays (3rd to 12th) and then the Nations Cup's
+    // promotion/relegation play-offs (20th and 23rd), and the World
+    // Championship's qualifying the edition-2 play-offs the same way; read
+    // as one month, Slovakia was asked for one squad for five matches over
+    // eighteen days (player report, 1.2.3). A real window is about ten days.
+    // A gap inside one competition (a bye in a five-team group: the 3rd and
+    // the 12th) stays one window, as it is on the real calendar.
+    if (f.competitionId != previous.competitionId &&
+        f.date.difference(previous.date).inDays > maxWindowGapDays) {
+      return true;
+    }
     return f.date.year != previous.date.year ||
         f.date.month != previous.date.month;
   }
+
+  /// The longest gap, in days, between two matches of different competitions
+  /// that still belong to one window. A FIFA window runs about nine or ten
+  /// days, Monday to the second Tuesday after; its matches are two to four
+  /// days apart.
+  static const maxWindowGapDays = 7;
 
   /// The index of the match the nation is actually ON, in a date-sorted list:
   /// the first unplayed fixture *after the last one that was played*. −1 when

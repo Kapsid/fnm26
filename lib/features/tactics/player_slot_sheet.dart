@@ -22,6 +22,7 @@ import 'package:fnm/domain/services/tactics/position_fit.dart';
 import 'package:fnm/features/tactics/condition_mark.dart';
 import 'package:fnm/features/tactics/pitch_plan.dart';
 import 'package:fnm/features/tactics/player_form_look.dart';
+import 'package:fnm/features/tactics/shirt_number_picker.dart';
 import 'package:fnm/features/tactics/tactics_pitch.dart'
     show energyColor, switchedAccent;
 import 'package:fnm/l10n/app_localizations.dart';
@@ -153,6 +154,7 @@ Future<void> showPlayerSlotSheet(
   Future<Player?> Function(BuildContext sheetContext)? onSwap,
   VoidCallback? onProfile,
   List<SlotSheetToggle> advanced = const [],
+  SlotSheetShirt? shirt,
 }) {
   Widget body({ScrollController? controller, bool panel = false}) =>
       PlayerSlotSheet(
@@ -170,6 +172,7 @@ Future<void> showPlayerSlotSheet(
         onSwap: onSwap,
         onProfile: onProfile,
         advanced: advanced,
+        shirt: shirt,
         scrollController: controller,
         panel: panel,
       );
@@ -257,10 +260,15 @@ class PlayerSlotSheet extends StatefulWidget {
     this.onSwap,
     this.onProfile,
     this.advanced = const [],
+    this.shirt,
     this.scrollController,
     this.panel = false,
     super.key,
   });
+
+  /// His shirt number and its picker; null hides it (a side without fixed
+  /// numbers).
+  final SlotSheetShirt? shirt;
 
   /// The scroll of the phone's draggable sheet, which the whole body scrolls
   /// with so a drag anywhere pulls the sheet up first.
@@ -297,6 +305,30 @@ class _PlayerSlotSheetState extends State<PlayerSlotSheet> {
   late final List<bool> _toggles = [for (final t in widget.advanced) t.value];
   late final List<bool> _autos = [for (final t in widget.advanced) t.auto];
   bool _advancedOpen = false;
+  late int? _shirt = widget.shirt?.number;
+  late Map<int, String> _takenBy = widget.shirt?.takenBy ?? const {};
+
+  /// The picker, then the pick stored: a taken number swaps, its holder
+  /// taking his old one.
+  Future<void> _pickShirt() async {
+    final pick = widget.shirt?.onPick;
+    if (pick == null) return;
+    final n = await showShirtNumberPicker(
+      context,
+      current: _shirt,
+      takenBy: _takenBy,
+    );
+    if (!mounted || n == null || n == _shirt) return;
+    final old = _shirt;
+    setState(() {
+      final taken = {..._takenBy};
+      final holder = taken.remove(n);
+      if (holder != null && old != null) taken[old] = holder;
+      _takenBy = taken;
+      _shirt = n;
+    });
+    await pick(n);
+  }
 
   int get _slot => widget.slot;
   PlayerPosition get _position => _t.positions[_slot];
@@ -371,6 +403,14 @@ class _PlayerSlotSheetState extends State<PlayerSlotSheet> {
           status: widget.status,
           onSwap: widget.onSwap == null ? null : _swap,
           onProfile: widget.onProfile,
+          shirt: widget.shirt == null
+              ? null
+              : ShirtNumberPill(
+                  number: _shirt,
+                  onTap: widget.shirt?.onPick == null
+                      ? null
+                      : () => unawaited(_pickShirt()),
+                ),
         ),
         const Divider(height: 1),
         Padding(
@@ -581,8 +621,11 @@ class _Header extends StatelessWidget {
     required this.status,
     required this.onSwap,
     required this.onProfile,
+    this.shirt,
   });
 
+  /// His shirt number, first of the line under his name.
+  final Widget? shirt;
   final Player player;
   final PlayerPosition position;
   final PlayerRole role;
@@ -608,6 +651,7 @@ class _Header extends StatelessWidget {
     final form = c == null ? null : formLook(c.form);
     final leans = role.leansOn.toSet();
     final metaBits = <Widget>[
+      ?shirt,
       TacticalChip(p.position.label),
       Text(l.tacticsAgeOnly(p.age), style: muted),
       if (e != null)

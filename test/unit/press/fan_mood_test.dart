@@ -230,7 +230,8 @@ void main() {
   });
 
   group('the mood before the cap, never after', () {
-    const grant = 16000000;
+    // The cap is a fifth of the grant (1.2.3).
+    const grant = 8000000;
     const cap = 1600000;
 
     test('a euphoric estate just under the cap is held at the cap', () {
@@ -298,7 +299,7 @@ void main() {
       expect(FanMood.moodIncome(1000000, FanMoodBand.euphoric), 1200000);
     });
 
-    test('a euphoric estate is still held to a tenth of the grant', () {
+    test('a euphoric estate is still held to a fifth of the grant', () {
       const grant = 16000000;
       final cap = NationalStadiums.cappedToGrant(1 << 40, grant);
       for (final band in FanMoodBand.values) {
@@ -308,7 +309,7 @@ void main() {
             grant,
           );
           expect(paid, lessThanOrEqualTo(cap));
-          expect(paid, lessThanOrEqualTo(grant ~/ 10));
+          expect(paid, lessThanOrEqualTo(grant ~/ 5));
         }
       }
     });

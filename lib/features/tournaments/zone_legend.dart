@@ -7,6 +7,7 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
@@ -36,6 +37,10 @@ typedef ZoneSpec = ({
 
   /// The Nations Cup's top league: its winners go to the Finals Four.
   bool topLeague,
+
+  /// Where the Nations Cup's League A places lead (North America's
+  /// quarter-finals, see [NcTopRoute]); [NcTopRoute.finalsFour] elsewhere.
+  NcTopRoute ncRoute,
 });
 
 ZoneSpec zoneSpec({
@@ -47,6 +52,7 @@ ZoneSpec zoneSpec({
   int runnersUpCut = 0,
   bool euro28 = false,
   bool topLeague = false,
+  NcTopRoute ncRoute = NcTopRoute.finalsFour,
 }) => (
   kind: kind,
   confederation: confederation,
@@ -56,6 +62,7 @@ ZoneSpec zoneSpec({
   runnersUpCut: runnersUpCut,
   euro28: euro28,
   topLeague: topLeague,
+  ncRoute: ncRoute,
 );
 
 /// The marks of a finals group stage: through (green), as a career's

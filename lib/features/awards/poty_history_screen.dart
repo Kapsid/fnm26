@@ -10,6 +10,9 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/squad_label.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/features/awards/award_providers.dart'
+    show managerOfYearHistoryProvider;
+import 'package:fnm/features/awards/manager_of_year_widgets.dart';
 import 'package:fnm/features/awards/poty_history.dart';
 import 'package:fnm/features/awards/poty_history_providers.dart';
 import 'package:fnm/features/nations/career_nations_providers.dart';
@@ -228,7 +231,13 @@ class PotyHistoryScreen extends ConsumerWidget {
                   padding: EdgeInsets.zero,
                   child: ListView(
                     padding: const EdgeInsets.all(12),
-                    children: _yourPlayers(l, h, nations),
+                    children: [
+                      ..._yourPlayers(l, h, nations),
+                      _ManagerOfYearSection(
+                        careerId: careerId,
+                        nations: nations,
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -269,6 +278,7 @@ class PotyHistoryScreen extends ConsumerWidget {
             ..._byNation(h, nations),
             _Heading(l.potyHistoryYourPlayers),
             ..._yourPlayers(l, h, nations, summary: false),
+            _ManagerOfYearSection(careerId: careerId, nations: nations),
             const SizedBox(height: AppSpacing.xl),
           ],
         ),
@@ -315,6 +325,50 @@ class PotyHistoryScreen extends ConsumerWidget {
     else
       for (final f in h.ownFinishes) _OwnRow(finish: f),
   ];
+}
+
+/// Every Manager of the Year (1.2.3), newest first: nothing at all for a
+/// career that has none yet.
+class _ManagerOfYearSection extends ConsumerWidget {
+  const _ManagerOfYearSection({required this.careerId, required this.nations});
+
+  static const Key sectionKey = Key('potyHistory.managers');
+
+  final int careerId;
+  final Map<int, Nation> nations;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final winners =
+        ref.watch(managerOfYearHistoryProvider(careerId)).valueOrNull ??
+        const [];
+    if (winners.isEmpty) return const SizedBox.shrink();
+    return Column(
+      key: sectionKey,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Heading(l.galaCatManager),
+        for (final w in winners)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                width: 48,
+                child: Text('${w.year}', style: AppTypography.labelMedium),
+              ),
+              Expanded(
+                child: ManagerOfYearCard(
+                  place: w.winner,
+                  nation: nations[w.winner.nationId],
+                  showRank: false,
+                ),
+              ),
+            ],
+          ),
+      ],
+    );
+  }
 }
 
 /// A section heading on the phone.

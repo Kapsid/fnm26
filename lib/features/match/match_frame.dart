@@ -187,7 +187,15 @@ class MatchScoreboard extends StatelessWidget {
     this.awayReds = 0,
     this.homeScorers = const [],
     this.awayScorers = const [],
+    this.aggregate,
   });
+
+  /// A second leg's aggregate so far ("AGG 3–2", both legs, this match's
+  /// goals included), or null for any other match. The [compact] bug hangs
+  /// it on a tab under its score plate; the board writes it on the
+  /// half-time line ("HT 1 : 0 · AGG 3–2"), alone before half-time, and on
+  /// a line of its own when the two do not fit on one.
+  final String? aggregate;
 
   /// Each side's goals so far ("Name 23'"), listed under the scoreline so
   /// who scored stays in view (not on the [compact] bug).
@@ -276,6 +284,7 @@ class MatchScoreboard extends StatelessWidget {
         noticeForHome: noticeForHome,
         homeReds: homeReds,
         awayReds: awayReds,
+        aggregate: aggregate,
       );
       return bug;
     }
@@ -434,14 +443,12 @@ class MatchScoreboard extends StatelessWidget {
                 ],
               ),
             ),
-          if (halfTime case final ht?)
+          if (halfTime != null || aggregate != null)
             Padding(
               padding: const EdgeInsets.only(top: 2),
-              child: Text(
-                ht,
-                textAlign: TextAlign.center,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+              child: MatchHalfTimeLine(
+                halfTime: halfTime,
+                aggregate: aggregate,
                 style: AppTypography.labelSmall.copyWith(
                   color: AppColors.onSurfaceVariant,
                   fontFeatures: const [FontFeature.tabularFigures()],
@@ -473,6 +480,70 @@ class MatchScoreboard extends StatelessWidget {
                 PositionedDirectional(top: 0, end: 0, child: viewSwitch),
               ],
             ),
+    );
+  }
+}
+
+/// The small line under the board's scoreline: the half-time score and a
+/// second leg's aggregate, "HT 1 : 0 · AGG 3–2" on one line, either alone
+/// when the other is not there yet. When the two do not fit on one line
+/// (a narrow phone at a large text size) the aggregate takes a line of its
+/// own under the half-time score, so neither is ever cut.
+///
+/// Public only so a widget test can pump it.
+@visibleForTesting
+class MatchHalfTimeLine extends StatelessWidget {
+  const MatchHalfTimeLine({
+    required this.style,
+    this.halfTime,
+    this.aggregate,
+    super.key,
+  });
+
+  final String? halfTime;
+  final String? aggregate;
+  final TextStyle style;
+
+  static const Key aggregateKey = Key('match.board.aggregate');
+
+  /// The two on one line.
+  static String joined(String halfTime, String aggregate) =>
+      '$halfTime · $aggregate';
+
+  @override
+  Widget build(BuildContext context) {
+    final ht = halfTime;
+    final agg = aggregate;
+    Widget line(String t, {Key? key}) => Text(
+      t,
+      key: key,
+      textAlign: TextAlign.center,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: style,
+    );
+    if (agg == null) return ht == null ? const SizedBox.shrink() : line(ht);
+    if (ht == null) return line(agg, key: aggregateKey);
+    final one = joined(ht, agg);
+    return LayoutBuilder(
+      builder: (context, c) {
+        final painter = TextPainter(
+          text: TextSpan(text: one, style: style),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+          maxLines: 1,
+        )..layout();
+        final fits = painter.width <= c.maxWidth;
+        painter.dispose();
+        if (fits) return line(one, key: aggregateKey);
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            line(ht),
+            line(agg, key: aggregateKey),
+          ],
+        );
+      },
     );
   }
 }

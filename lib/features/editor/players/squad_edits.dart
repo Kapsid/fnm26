@@ -388,6 +388,8 @@ abstract final class SquadEdits {
     traits: p.traits,
     unknownTraits: p.unknownTraits,
     secondaries: p.secondaries,
+    caps: p.caps,
+    goals: p.goals,
   );
 
   static WorldPack _withSquad(
@@ -450,6 +452,8 @@ abstract final class SquadEdits {
         traits: traits == null ? null : List.unmodifiable(traits),
         unknownTraits: traits == null ? const [] : p.unknownTraits,
         secondaries: p.secondaries,
+        caps: p.caps,
+        goals: p.goals,
       );
 
   /// [p] with his secondary positions picked: null is Derived (the game
@@ -473,6 +477,8 @@ abstract final class SquadEdits {
     secondaries: secondaries == null
         ? null
         : List.unmodifiable(_keptSecondaries(secondaries, p.position)),
+    caps: p.caps,
+    goals: p.goals,
   );
 
   /// [picked] kept to what a player of [position] may have: no repeats,
@@ -523,7 +529,19 @@ abstract final class SquadEdits {
         traits: p.traits,
         unknownTraits: p.unknownTraits,
         secondaries: p.secondaries,
+        caps: p.caps,
+        goals: p.goals,
       );
+
+  /// [p] with [caps] and [goals] as his international history on day one,
+  /// [caps] kept to 0..[PackRules.capsMax] and [goals] to what they allow
+  /// ([PackRules.goalsMaxFor]): fewer caps take the goals they cannot hold
+  /// with them.
+  static PackPlayer withHistory(PackPlayer p, {int? caps, int? goals}) {
+    final c = (caps ?? p.caps).clamp(0, PackRules.capsMax);
+    final g = (goals ?? p.goals).clamp(0, PackRules.goalsMaxFor(c));
+    return p.withHistory(caps: c, goals: g);
+  }
 
   /// [p] with some fields changed (his club stays: see [withClub]).
   static PackPlayer copy(
@@ -551,6 +569,8 @@ abstract final class SquadEdits {
         : List.unmodifiable(
             _keptSecondaries(p.secondaries!, position ?? p.position),
           ),
+    caps: p.caps,
+    goals: p.goals,
   );
 
   /// [squad] as the editor lists it: by position (keepers first), then the

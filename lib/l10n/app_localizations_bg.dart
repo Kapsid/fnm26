@@ -10189,6 +10189,16 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
+  String careerNationsCupThird(String league) {
+    return 'Дивизия $league · Трето място';
+  }
+
+  @override
+  String careerNationsCupFourth(String league) {
+    return 'Дивизия $league · Четвърто място';
+  }
+
+  @override
   String careerNationsCupPlaced(String league, int position) {
     return 'Дивизия $league · #$position';
   }
@@ -11765,6 +11775,13 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get campaignVerdictContinue => 'Продължи';
+
+  @override
+  String get campaignVerdictKeepPlaying => 'Продължи да играеш';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Кампанията се премества в записите и продължава като обикновена кариера. Целите на кампанията вече не се броят.';
 
   @override
   String campaignProgressQualifying(String position) {
@@ -15677,6 +15694,28 @@ class AppLocalizationsBg extends AppLocalizations {
   String get editorPlayerClub => 'Клуб';
 
   @override
+  String get editorPlayerHistory => 'История в националния отбор';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'Мачовете и головете, които вече има в началото на кариерата. Продължава оттам.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return 'От 0 до $max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'Най-много $max за тези мачове';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: мачовете трябва да са от 0 до $caps, а головете от 0 до $goals, най-много $perCap на мач';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'Свободен агент';
 
   @override
@@ -17662,6 +17701,39 @@ class AppLocalizationsBg extends AppLocalizations {
       'Селекционерите се появяват след прехода към следващия сезон.';
 
   @override
+  String get mgrRankTab => 'За всички времена';
+
+  @override
+  String get mgrRankActive => 'Активни';
+
+  @override
+  String get mgrRankColManager => 'Селекционер';
+
+  @override
+  String get mgrRankColPoints => 'Т.';
+
+  @override
+  String get mgrRankColPlayed => 'М';
+
+  @override
+  String get mgrRankColWinPct => 'Победи %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'ВИЕ #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Все още няма селекционери за класиране.';
+
+  @override
+  String get mgrRankNoMedals => 'Все още няма медали.';
+
+  @override
+  String get mgrRankNote =>
+      'Подредени по точки за медали според престижа на турнира, после титли, процент победи и мачове.';
+
+  @override
   String get editorSectionManagers => 'Селекционери';
 
   @override
@@ -19364,6 +19436,82 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get ncRouteLegendWaiting =>
       'Следващ на ред, ако някой пред него отпадне от този път';
+
+  @override
+  String get ncQueueProjection => 'Прогноза';
+
+  @override
+  String get ncQueueFinal => 'Изтеглено';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Прогноза по текущите класирания: променя се след всеки кръг до края на квалификациите.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Квалификациите приключиха и жребият за баражите е теглен: това са участниците.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Места през Nations Cup: $count. Получават ги първо победителите в групите му, които нито печелят квалификационната си група, нито завършват втори, а после следващите по класирането му.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Места през Nations Cup: $count, след вторите в групите, изпуснали директното класиране. Получават ги първо най-добрите му победители в групи без класиране, а после следващите по класирането му.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Път $path е на Дивизия $league: първо победителите ѝ в групи без класиране, после следващите ѝ най-добри отбори, после най-добрите от дивизиите под нея.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'Дивизия $league няма път за бараж в този цикъл.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'В този цикъл нито едно място за бараж не минава през Nations Cup.';
+
+  @override
+  String get ncQueueNoTables =>
+      'Nations Cup, който води до тези баражи, още няма класирания.';
+
+  @override
+  String get ncQueueGroupWinner => 'Победител';
+
+  @override
+  String get ncQueueTagViaGroups => 'През група';
+
+  @override
+  String get ncQueueTagOut => 'Вън';
+
+  @override
+  String get ncQueueLegendHolds => 'Има място за бараж през Nations Cup';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Класиран директно или домакин: пропуска се, мястото му отива нататък';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'На бараж чрез квалификационната си група: пропуска се';
+
+  @override
+  String get ncQueueLegendOtherPath => 'В пътя на друга дивизия: пропуска се';
+
+  @override
+  String get ncQueueLegendOut => 'Зад местата, към момента';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Отпадна';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: кой е на ред за местата за бараж и къде е твоят национален отбор.';
+  }
 
   @override
   String get statsTabHistory => 'История';
@@ -21602,6 +21750,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get studioBroadcastSeventies => 'Седемдесетте';
 
   @override
+  String get studioBroadcastPaper => 'Хартия';
+
+  @override
   String get studioBroadcastApplied => 'Използва се';
 
   @override
@@ -22070,6 +22221,14 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get historicPunditSurprise0 =>
       'Ще бъда честен, не го очаквах. При мен отпадаха на четвъртфиналите. Никога не съм се радвал толкова, че греша.';
+
+  @override
+  String get historicPunditSurpriseSemis =>
+      'Ще бъда честен, не го очаквах. При мен отпадаха на полуфиналите. Никога не съм се радвал толкова, че греша.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Ще бъда честен, не го очаквах. При мен си тръгваха за вкъщи много преди финала. Никога не съм се радвал толкова, че греша.';
 
   @override
   String get historicPunditSurprise1 =>
@@ -22564,7 +22723,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Облекла на селекционера · Рамки на картата · Твоят подпис';
+      'Прически · Облекла на селекционера · Рамки на картата · Твоят подпис';
 
   @override
   String get studioManagerCard => 'Твоята карта на селекционер';
@@ -22572,6 +22731,39 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'На твоята карта на селекционер и в споделените изображения. Знамето на твоята националност остава винаги.';
+
+  @override
+  String get studioManagerFace => 'Лице';
+
+  @override
+  String get studioFaceSkin => 'Тен';
+
+  @override
+  String get studioFaceHair => 'Прическа';
+
+  @override
+  String get studioFaceHairColour => 'Цвят на косата';
+
+  @override
+  String get studioFaceBrows => 'Вежди';
+
+  @override
+  String get studioFaceEyes => 'Очи';
+
+  @override
+  String get studioFaceNose => 'Нос';
+
+  @override
+  String get studioFaceMouth => 'Уста';
+
+  @override
+  String get studioFaceBeard => 'Брада';
+
+  @override
+  String get studioFaceGlasses => 'Очила';
+
+  @override
+  String get studioFaceLines => 'Лунички и бръчки';
 
   @override
   String get studioManagerOutfit => 'Облекло';
@@ -23299,7 +23491,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Скаутът докладва през 2-рата година на всеки цикъл и понякога отново през 4-тата, ако отделът по натурализация е добре финансиран.';
+      'Скаутът докладва веднъж през 1-вата или 2-рата година на всеки цикъл и понякога отново през 3-тата или 4-тата, ако отделът по натурализация е добре финансиран.';
 
   @override
   String get natzScoutPotential => 'Потенциал';
@@ -23924,6 +24116,71 @@ class AppLocalizationsBg extends AppLocalizations {
       'Този път победиха разстоянията. Пътят остава за тези, които идват след теб.';
 
   @override
+  String get campaignKiribatiTitle => 'Фрегатите';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Кирибати, никога не приет от световната централа, се присъединява към Океания с отбор от аматьори от атолите, за двадесет и пет цикъла';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Трийсет и три атола, пръснати покрай екватора, едва 800 квадратни километра суша и цял океан наоколо. Кирибати играе футбол от десетилетия, но само на игрите на тихоокеанските острови: световната централа никога не го е приела. Сега Океания му отваря вратата. В отбора са рибари, учители и моряци в отпуск, а домакинските мачове се играят в Баирики, на хвърлей от лагуната. Двадесет и пет цикъла, за да спечелиш първи официален мач, да стигнеш до Купата на Океания и един ден да излезеш от групата там.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Спечели първата официална победа на Кирибати';
+
+  @override
+  String get campaignStars1Kiribati => 'Първа победа в официален мач';
+
+  @override
+  String get campaignStars2Kiribati => 'Класиране за Купа на Океания';
+
+  @override
+  String get campaignStars3Kiribati => 'Излизане от групата на Купа на Океания';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'На всеки атол от Тарава до Киритимати радиата бяха надути докрай. Фрегатите полетяха.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Океанът е широк, а пътят беше дълъг. Следващото поколение ще отплава оттам, докъдето стигна ти.';
+
+  @override
+  String get campaignBaliTitle => 'Островът на боговете';
+
+  @override
+  String get campaignBaliTwist =>
+      'Бали, индонезийска провинция, в която чуждестранни инвеститори вложиха пари, влиза в Азия за десет цикъла';
+
+  @override
+  String get campaignBaliIntro =>
+      'Храмове, оризови тераси и сърф. Бали е най-известният остров на Индонезия, но никога не е имал свой отбор. Сега влиза в Азия редом с Индонезия, малко по-слаб от националния отбор на страната, а чуждестранни инвеститори наляха пари в неговата федерация. Академията и офисите започват от нива 3 и 4, докато отбор с неговото място в класацията би започнал от 2. Подаръкът обаче не е вечен: сграда без финансиране запада като всяка друга. Домакинските мачове се играят в Гянияр, под вулканите. Десет цикъла, за да спечелиш Първенството на Югоизточна Азия, да стигнеш до Световно първенство и да спечелиш Азиатското първенство.';
+
+  @override
+  String get campaignBaliGoal =>
+      'Спечели Първенството на Югоизточна Азия с Бали';
+
+  @override
+  String get campaignStars1Bali => 'Спечели Първенство на Югоизточна Азия';
+
+  @override
+  String get campaignStars2Bali =>
+      'Класиране за финалите на Световно първенство';
+
+  @override
+  String get campaignStars3Bali => 'Спечели Азиатско първенство';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'От Денпасар до Сингараджа гамеланът свири до късно през нощта. Островът на боговете има своите герои.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'Парите на инвеститорите свършиха, а островът продължава да чака. Следващият отбор ще започне от това, което ти построи.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours часа във въздуха преди мача';
   }
@@ -23978,6 +24235,46 @@ class AppLocalizationsBg extends AppLocalizations {
   String get studioCardsResetFace => 'Нулиране';
 
   @override
+  String get studioCardsSignature => 'Подпис';
+
+  @override
+  String get studioCardsSignatureNone => 'Без';
+
+  @override
+  String get studioCardsSignatureLeft => 'Ляво';
+
+  @override
+  String get studioCardsSignatureCentre => 'Център';
+
+  @override
+  String get studioCardsSignatureRight => 'Дясно';
+
+  @override
+  String get studioCardsTeamCard => 'Отборна карта';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Твоят национален отбор на първенство, на хоризонтална карта: стадионът на домакините, титулярите и пътят досега.';
+
+  @override
+  String get studioCardsTeamOpen => 'Създай отборна карта';
+
+  @override
+  String get studioCardsTeamChampionship => 'Първенство';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Титулярен състав';
+
+  @override
+  String get studioCardsTeamStillIn => 'Все още в турнира';
+
+  @override
+  String get studioCardsTeamOut => 'Отпаднали';
+
+  @override
+  String get studioCardsTeamCoach => 'Селекционер';
+
+  @override
   String get studioCardsFlip => 'Обърни';
 
   @override
@@ -24027,4 +24324,450 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'мач, който още не е изтеглен';
+
+  @override
+  String get shirtNumberTitle => 'Номер на фланелката';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Изберете свободен номер или зает, за да го размените с притежателя му.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Номер на фланелката $number';
+  }
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Треньор на годината $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) е избран за треньор на годината $year: никой национален селекционер не е имал по-добра година.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Избран сте за треньор на годината $year. Никой национален селекционер не е имал по-добра година.';
+  }
+
+  @override
+  String get galaCatManager => 'Треньор на годината';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count титли',
+      one: '1 титла',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return 'С $places места нагоре в ранглистата';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points т.';
+  }
+
+  @override
+  String get coachYourVote => 'Твоят глас';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Твоят глас: $points т.';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Твоята бюлетина за играч на годината $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Като един от националните селекционери в света имаш глас. Избери своята тройка: 5, 3 и 1 точка.';
+
+  @override
+  String get ballotCast => 'Гласувай';
+
+  @override
+  String get ballotSkip => 'Не гласувай';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Бъди избран за треньор на годината на галата в края на годината.';
+
+  @override
+  String get compSouthAsiaCup => 'Купа на Южна Азия';
+
+  @override
+  String get matchTinySouthAsia => 'Ю. Азия';
+
+  @override
+  String get tourZoneSouthAsia => 'ЮЖНА АЗИЯ';
+
+  @override
+  String get compEastAsiaCup => 'Купа на Източна Азия';
+
+  @override
+  String get compCentralAsiaCup => 'Купа на Централна Азия';
+
+  @override
+  String get matchTinyEastAsia => 'Изт. Азия';
+
+  @override
+  String get matchTinyCentralAsia => 'Ц. Азия';
+
+  @override
+  String get tourZoneEastAsia => 'ИЗТОЧНА АЗИЯ';
+
+  @override
+  String get tourZoneCentralAsia => 'ЦЕНТРАЛНА АЗИЯ';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return 'Спечелихте турнира $cup, завършвайки първи във финалния кръг пред $opponent.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'Плейин';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Лига $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Директно на четвъртфинал';
+
+  @override
+  String get tourNaSwissNote =>
+      'Групи от шест: всеки отбор играе четири мача, два като домакин и два като гост. Първите двама продължават на четвъртфинал, петият и шестият изпадат.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Финали на Лига $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Ранглиста';
+
+  @override
+  String get tourNaRankingTitle => 'Ранглиста на Северна Америка';
+
+  @override
+  String get tourNaRankingNote =>
+      'Собствената ранглиста на региона за всички членове, включително асоциираните: резултати от четири години, претеглени според значението и давността. Тя определя лигите, урните и четиримата поставени в Лига A, както и предварителния кръг на първенството.';
+
+  @override
+  String get tourNaAssociate => 'Асоцииран';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Петият и шестият от Лига A срещу победителите и най-добрия втори от Лига C. Победителите отиват в предварителния кръг на първенството.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Урните и поставените следват ранглистата на Северна Америка.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Два мача срещу $opponent през ноември. Победителят отива на финалната четворка през март и директно на $finals, а загубилият в предварителния кръг.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, плейин: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Два мача срещу $opponent през ноември. Победителят отива в предварителния кръг на $finals, а за загубилия пътят дотам свършва тук.';
+  }
+
+  @override
+  String get youthPyramidSortPromise => 'Перспектива';
+
+  @override
+  String get youthPyramidFilters => 'Филтри';
+
+  @override
+  String get youthPyramidAnyStars => 'Всякакъв потенциал';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Звезди: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Пробив на годината';
+
+  @override
+  String get youthPyramidWatchedOnly => 'В моя списък за наблюдение';
+
+  @override
+  String get youthPyramidClearFilters => 'Изчисти филтрите';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Никой на това ниво не отговаря на тези филтри.';
+
+  @override
+  String get youthPyramidAscending => 'Възходящо';
+
+  @override
+  String get youthPyramidDescending => 'Низходящо';
+
+  @override
+  String get scheduleYouthCompU21 => 'Континентално до 21 г.';
+
+  @override
+  String get scheduleYouthCompU19 => 'Континентално до 19 г.';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'Световно до 20 г.';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Приходи от билети от $count домакински мача',
+      one: 'Приходи от билети от 1 домакински мач',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Разходи по организацията на мачовете';
+
+  @override
+  String get hubStadiumUpkeep => 'Поддръжка на стадионите';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Ограничено до $cap, една пета от централното финансиране';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Към федерацията отиват около $amount на мач; останалото от приходите покрива организацията му. Поддръжката на стадионите се приспада в края на цикъла.';
+  }
+
+  @override
+  String st2NetToFederation(String amount) {
+    return '$amount за федерацията';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Слиза от ниво $level: за да го задържи, на бюджета на отдела този цикъл не достигат $amount';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'За самостоятелна кандидатура:';
+
+  @override
+  String get regionalBidSectionTitle => 'Домакинство на регионални купи';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Кандидатурите се откриват на $date.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Кандидатурите са отворени до $date.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'Домакинът се обявява на $date.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'Членовете на купата се редуват като домакини и домакин е следващият поред, освен ако кандидатура не спечели правото. Стадионите ви дават начален шанс, а парите го увеличават. Залогът се плаща сега, независимо дали печелите.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Ако спечелите, купата се играе на вашите стадиони: мачовете ви са у дома, веднага получавате еднократна субсидия от $amount, а след купата и приходите от билети от всички мачове.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Ако спечелите, домакинствате заедно с $nation: веднага вашият дял от субсидията, $amount, а след купата половината от приходите от билети.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Тази купа вече е била домакинствана от двама съседи заедно. Кандидатствайте с друг член: броят се стадионите и на двете страни и при победа и двете са домакини.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Кандидатурата спечели. Домакини: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Кандидатурата загуби. Домакини: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'Ваш ред е в ротацията: вие сте домакин на това издание.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'Купата ще се играе на нашите стадиони и ще играем мачовете си у дома. Еднократна субсидия за домакинството от $amount вече е в средствата на федерацията, а приходите от билети ще дойдат след купата.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts ще бъдат домакини заедно и ще играем мачовете си у дома. Нашият дял от субсидията, $amount, вече е в средствата на федерацията, а нашата половина от приходите от билети ще дойде след купата.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Приходи от домакинство: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Изиграни мачове: $count. Приходи от билети за федерацията: $amount.';
+  }
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Летни игри';
+
+  @override
+  String get summerGamesGold => 'Злато';
+
+  @override
+  String get summerGamesSilver => 'Сребро';
+
+  @override
+  String get summerGamesBronze => 'Бронз';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Летни игри $year: медалите';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Летни игри $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Злато: $gold. Сребро: $silver. Бронз: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Жребий за Летните игри';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: шестнайсет отбора до 23 г. в четири групи';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => 'Обяви състава за Летните игри';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'Играчи до 23 г. и най-много $max по-възрастни, общо 18';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'По-възрастни играчи: $count от $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Над възрастовата граница';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Най-много $max по-възрастни играчи.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Футболният турнир на Летните игри: на всеки четири години, 16 отбора до 23 г. с най-много $max по-възрастни играчи всеки. Не се брои за световната ранглиста.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Футболът на Летните игри е изключен в тази кариера. Включи го в Настройки: започва от следващия цикъл.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Футболът на Летните игри започва от следващия цикъл.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Класират се домакинът и най-добрите отбори от континенталните първенства до 21 г. през $year.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Обяви състава';
+
+  @override
+  String get summerGamesNotQualified =>
+      'Отборът ти не се класира за това издание.';
+
+  @override
+  String get summerGamesNoHistory => 'Все още няма изиграно издание.';
+
+  @override
+  String get settingsCareerHeading => 'Тази кариера';
+
+  @override
+  String get settingsSummerGamesTitle => 'Футбол на Летните игри';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'Турнир до 23 г. на всеки четири години, две години след Световното първенство. Промяната важи от следващия цикъл.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'Общо $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'Общ резултат';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return '1-ви мач $score';
+  }
+
+  @override
+  String get matchTieRule => 'При равенство: продължения, после дузпи';
+
+  @override
+  String matchTieThrough(String code) {
+    return '$code продължава';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return '$code продължава след дузпи $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return '$code продължава след продължения';
+  }
 }

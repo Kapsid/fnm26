@@ -251,7 +251,13 @@ class _Filters extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    const kinds = <YouthCompKind?>[null, ...YouthCompKind.values];
+    // The Summer Games have a history page of their own.
+    const kinds = <YouthCompKind?>[
+      null,
+      YouthCompKind.u21,
+      YouthCompKind.u19,
+      YouthCompKind.worldU20,
+    ];
     return AppSegmentedControl(
       tabs: [
         for (final k in kinds)

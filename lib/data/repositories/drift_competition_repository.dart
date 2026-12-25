@@ -5,6 +5,7 @@
 import 'package:drift/drift.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/repositories/mappers.dart';
+import 'package:fnm/data/repositories/world_pack_repository.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
@@ -18,6 +19,7 @@ import 'package:fnm/domain/services/competition/draw_news.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/real_history.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
@@ -26,6 +28,8 @@ import 'package:fnm/domain/services/competition/schedule_generator.dart';
 import 'package:fnm/domain/services/competition/tournament_calendar.dart';
 import 'package:fnm/domain/services/match/big_game_difficulty.dart';
 import 'package:fnm/domain/services/player/growth_difficulty.dart';
+import 'package:fnm/domain/services/world_pack/world_pack.dart'
+    show PackHistory;
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/youth/youth_development.dart';
 
@@ -715,6 +719,8 @@ class DriftCompetitionRepository implements CompetitionRepository {
       final r = round.substring(2);
       return r == 'QF'
           ? 'Quarter-finals'
+          : r == '3RD'
+          ? 'Third-place play-off'
           : r.startsWith('SF')
           ? 'Semi-finals'
           : 'Final';
@@ -2320,11 +2326,53 @@ class DriftCompetitionRepository implements CompetitionRepository {
         .where((c) => kinds == null || kinds.contains(c.kind))
         .map((c) => c.id)
         .toSet();
-    if (compIds.isEmpty) return [];
+    // The whole chart (no competition named) counts the goals a player
+    // brought into the career from its world too; a competition's own chart
+    // only what was scored in it.
+    final whole = kind == null && confederation == null && kinds == null;
+    if (compIds.isEmpty && !whole) return [];
 
-    final list = await _scorerTally(careerId, compIds)
-      ..sort((a, b) => b.goals.compareTo(a.goals));
+    var list = compIds.isEmpty
+        ? <ScorerTally>[]
+        : await _scorerTally(careerId, compIds);
+    if (whole) list = await _withStartingGoals(careerId, list);
+    list.sort((a, b) => b.goals.compareTo(a.goals));
     return list.take(limit).toList();
+  }
+
+  /// [tally] with the goals each player brought into career [careerId] from
+  /// its world (`WorldPackRepository.startingHistory`) added, a man with
+  /// none since then after the rest; only those of [nationId] when given.
+  /// [tally] itself for a career that brought none (every default career).
+  Future<List<ScorerTally>> _withStartingGoals(
+    int careerId,
+    List<ScorerTally> tally, {
+    int? nationId,
+  }) async {
+    final history = await WorldPackRepository(_db).startingHistory(careerId);
+    if (history.isEmpty) return tally;
+    final extra = <int, PackHistory>{
+      for (final e in history.entries)
+        if (e.value.goals > 0 &&
+            (nationId == null || e.value.nationId == nationId))
+          e.key: e.value,
+    };
+    if (extra.isEmpty) return tally;
+    final out = [
+      for (final t in tally)
+        if (extra.remove(t.playerId) case final h?)
+          (playerId: t.playerId, nationId: t.nationId, goals: t.goals + h.goals)
+        else
+          t,
+    ];
+    for (final e in extra.entries) {
+      out.add((
+        playerId: e.key,
+        nationId: e.value.nationId,
+        goals: e.value.goals,
+      ));
+    }
+    return out;
   }
 
   @override
@@ -2359,11 +2407,14 @@ class DriftCompetitionRepository implements CompetitionRepository {
       tally[r.playerId] = (tally[r.playerId] ?? 0) + 1;
     }
 
-    final list =
-        tally.entries
-            .map((e) => (playerId: e.key, nationId: nationId, goals: e.value))
-            .toList()
-          ..sort((a, b) => b.goals.compareTo(a.goals));
+    var list = tally.entries
+        .map((e) => (playerId: e.key, nationId: nationId, goals: e.value))
+        .toList();
+    // Every competition: the goals his world gave him before day one too.
+    if (kind == null) {
+      list = await _withStartingGoals(careerId, list, nationId: nationId);
+    }
+    list.sort((a, b) => b.goals.compareTo(a.goals));
     return list.take(limit).toList();
   }
 
@@ -3206,10 +3257,17 @@ class DriftCompetitionRepository implements CompetitionRepository {
     };
     if (compIds.isEmpty) return [];
     // One row per (edition, player): apps = matches played that edition, so a
-    // row means the player was in that edition's squad (attended it).
-    final rows = await (_db.select(
-      _db.tournamentAppearances,
-    )..where((t) => t.careerId.equals(careerId))).get();
+    // row means the player was in that edition's squad (attended it). Only
+    // those editions' rows are read (the table holds every competition of
+    // the world), in the same primary-key order the whole career's walk
+    // gives them.
+    final rows =
+        await (_db.select(_db.tournamentAppearances)..where(
+              (t) =>
+                  t.careerId.equals(careerId) &
+                  t.competitionId.isIn(compIds.toList()),
+            ))
+            .get();
     final games = <int, int>{};
     final finals = <int, int>{};
     final nation = <int, int>{};
@@ -3293,17 +3351,38 @@ class DriftCompetitionRepository implements CompetitionRepository {
           break;
         }
       }
-      if (myGroup == null) continue;
+      // A seed of North America's League A on the real 2026-27 shape (see
+      // NaNationsCup) plays no group: straight into the quarter-finals,
+      // filed as League A's first.
+      final seeded =
+          myGroup == null &&
+          await (_db.select(_db.drawsWatched)..where(
+                (t) =>
+                    t.careerId.equals(careerId) &
+                    t.kind.like(
+                      '${NaNationsCup.seedPrefix(comp.cycle)}'
+                      '${comp.edition}:%:$nationId',
+                    ),
+              ))
+              .get()
+              .then((r) => r.isNotEmpty);
+      if (myGroup == null && !seeded) continue;
 
-      final gfx = await (_db.select(
-        _db.fixtures,
-      )..where((t) => t.groupId.equals(myGroup!.id))).get();
+      final gfx = myGroup == null
+          ? const <FixtureRow>[]
+          : await (_db.select(
+              _db.fixtures,
+            )..where((t) => t.groupId.equals(myGroup!.id))).get();
       final standings = GroupStanding.table(
         members,
         gfx.map((r) => r.toDomain()).toList(),
       );
-      final position = standings.indexWhere((s) => s.nationId == nationId) + 1;
-      final league = myGroup.name.isEmpty ? 'A' : myGroup.name[0];
+      final position = seeded
+          ? 1
+          : standings.indexWhere((s) => s.nationId == nationId) + 1;
+      final league = myGroup == null || myGroup.name.isEmpty
+          ? 'A'
+          : myGroup.name[0];
 
       // How far it went in the finals: a ladder cup's Finals Four (NSF,
       // NFINAL) or the African knockouts, which open with a Round of 16.
@@ -3311,7 +3390,12 @@ class DriftCompetitionRepository implements CompetitionRepository {
           await (_db.select(_db.fixtures)..where(
                 (t) =>
                     t.competitionId.equals(comp.id) &
-                    t.round.isIn(FinalsRounds.nationsCup.toList()) &
+                    t.round.isIn([
+                      ...FinalsRounds.nationsCup,
+                      // North America's two-legged quarter-finals.
+                      NaNationsCup.qfLeg1,
+                      NaNationsCup.qfLeg2,
+                    ]) &
                     (t.homeNationId.equals(nationId) |
                         t.awayNationId.equals(nationId)),
               ))
@@ -3321,6 +3405,11 @@ class DriftCompetitionRepository implements CompetitionRepository {
         final theFinal = ko
             .where((f) => f.round == 'NFINAL' && f.played)
             .firstOrNull;
+        // The Finals Four's third-place match (see
+        // NationsCups.hasThirdPlace), once played.
+        final theThird = ko
+            .where((f) => f.round == NationsCups.thirdPlaceRound && f.played)
+            .firstOrNull;
         if (theFinal != null) {
           final home = theFinal.homeNationId == nationId;
           final my = home ? theFinal.homeScore! : theFinal.awayScore!;
@@ -3328,9 +3417,21 @@ class DriftCompetitionRepository implements CompetitionRepository {
           finals = my >= other
               ? NationsCupFinish.champions
               : NationsCupFinish.runnersUp;
+        } else if (theThird != null) {
+          final home = theThird.homeNationId == nationId;
+          final my = home ? theThird.homeScore! : theThird.awayScore!;
+          final other = home ? theThird.awayScore! : theThird.homeScore!;
+          finals = my >= other
+              ? NationsCupFinish.thirdPlace
+              : NationsCupFinish.fourthPlace;
         } else if (ko.any((f) => f.round == 'NSF')) {
           finals = NationsCupFinish.semiFinalist;
-        } else if (ko.any((f) => f.round == 'NQF')) {
+        } else if (ko.any(
+          (f) =>
+              f.round == 'NQF' ||
+              f.round == NaNationsCup.qfLeg1 ||
+              f.round == NaNationsCup.qfLeg2,
+        )) {
           finals = NationsCupFinish.quarterFinalist;
         } else {
           finals = NationsCupFinish.roundOf16;
@@ -3340,9 +3441,11 @@ class DriftCompetitionRepository implements CompetitionRepository {
       out.add((
         cycle: comp.cycle,
         league: league,
-        zone: zones ? NationsCups.zoneOfGroupName(myGroup.name) : null,
+        zone: zones && myGroup != null
+            ? NationsCups.zoneOfGroupName(myGroup.name)
+            : null,
         position: position < 1 ? members.length : position,
-        groupSize: members.length,
+        groupSize: seeded ? 1 : members.length,
         finals: finals,
       ));
     }
@@ -3600,12 +3703,19 @@ class DriftCompetitionRepository implements CompetitionRepository {
   >
   careerPlayerLines(int careerId, Set<int> nationIds) async {
     if (nationIds.isEmpty) return const [];
+    // In primary-key order, as the career's own walk of the table gives it:
+    // a nation index would hand several nations back one after another.
     final rows =
-        await (_db.select(_db.playerRatings)..where(
-              (t) =>
-                  t.careerId.equals(careerId) &
-                  t.nationId.isIn(nationIds.toList()),
-            ))
+        await (_db.select(_db.playerRatings)
+              ..where(
+                (t) =>
+                    t.careerId.equals(careerId) &
+                    t.nationId.isIn(nationIds.toList()),
+              )
+              ..orderBy([
+                (t) => OrderingTerm(expression: t.fixtureId),
+                (t) => OrderingTerm(expression: t.playerId),
+              ]))
             .get();
     return [
       for (final r in rows)
@@ -3805,6 +3915,23 @@ class DriftCompetitionRepository implements CompetitionRepository {
           year: r.year,
         ),
     ];
+  }
+
+  @override
+  Future<void> clearYearHonours(
+    int careerId,
+    int year,
+    Set<AwardKind> kinds,
+  ) async {
+    if (kinds.isEmpty) return;
+    await (_db.delete(_db.playerHonours)..where(
+          (t) =>
+              t.careerId.equals(careerId) &
+              t.year.equals(year) &
+              t.competition.equals('') &
+              t.kind.isInValues(kinds),
+        ))
+        .go();
   }
 
   @override
@@ -4022,6 +4149,26 @@ class DriftCompetitionRepository implements CompetitionRepository {
           ),
           mode: InsertMode.insertOrIgnore,
         );
+  }
+
+  @override
+  Future<void> replaceMessageBody(
+    int careerId,
+    String dedupKey,
+    String body,
+  ) async {
+    await (_db.update(_db.messages)..where(
+          (t) => t.careerId.equals(careerId) & t.dedupKey.equals(dedupKey),
+        ))
+        .write(MessagesCompanion(body: Value(body)));
+  }
+
+  @override
+  Future<void> deleteMessage(int careerId, String dedupKey) async {
+    await (_db.delete(_db.messages)..where(
+          (t) => t.careerId.equals(careerId) & t.dedupKey.equals(dedupKey),
+        ))
+        .go();
   }
 
   @override

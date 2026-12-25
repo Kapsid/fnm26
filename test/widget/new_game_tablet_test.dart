@@ -46,6 +46,7 @@ class _GatedCareers extends CareerService {
     bool freezeStartingRanks = false,
     bool? currentHostRules,
     bool? newCareerNations,
+    bool? associates,
     int? worldPackId,
     bool tournamentSpacing = true,
     bool calendar2 = true,
@@ -60,6 +61,7 @@ class _GatedCareers extends CareerService {
     bool youthCompetitions = true,
     bool southAmericaEarly = true,
     bool saCupLate = true,
+    bool summerGames = false,
   }) async {
     await gate?.future;
     if (throwOnce) {
@@ -80,6 +82,7 @@ class _GatedCareers extends CareerService {
       freezeStartingRanks: freezeStartingRanks,
       currentHostRules: currentHostRules,
       newCareerNations: newCareerNations,
+      associates: associates,
       worldPackId: worldPackId,
       tournamentSpacing: tournamentSpacing,
       calendar2: calendar2,
@@ -94,6 +97,7 @@ class _GatedCareers extends CareerService {
       youthCompetitions: youthCompetitions,
       southAmericaEarly: southAmericaEarly,
       saCupLate: saCupLate,
+      summerGames: summerGames,
     );
   }
 }

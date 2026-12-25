@@ -333,34 +333,6 @@ Future<List<int>> wcPlayoffCourse(
     ))?.course ??
     const [];
 
-/// The Nations Cup's route to the World Championship play-off paths for the
-/// panel under Europe's qualifying tables (see
-/// [UefaWcPlayoffs.nationsCupRoute]): empty when there is no route to show
-/// (an older calendar, no second-edition table yet, the paths drawn, or a
-/// European host's cycle of the real UEFA shape).
-Future<List<NcRouteEntry>> wcNationsCupRoute(
-  CompetitionRepository comp, {
-  required int careerId,
-  required int cycle,
-  required int rngSeed,
-  required Map<int, Nation> nations,
-}) async {
-  final state = await _wcNationsCupState(
-    comp,
-    careerId: careerId,
-    cycle: cycle,
-    rngSeed: rngSeed,
-    nations: nations,
-  );
-  if (state == null || state.drawn || state.course.isEmpty) return const [];
-  return UefaWcPlayoffs.nationsCupRoute(
-    groups: state.groups,
-    ncTables: state.tables,
-    hosts: state.hosts,
-    holding: state.course,
-  );
-}
-
 Future<
   ({
     List<int> course,

@@ -626,6 +626,23 @@ rolloverMoneyProvider = FutureProvider.autoDispose
       return rolloverMoney(ref, career);
     });
 
+/// How the stadium income on [careerId]'s rollover screen is made up
+/// ([NationalStadiumService.gateBreakdownAt]): the closing cycle's home
+/// gates, their costs and the upkeep. Null with the 1.2.0 stadiums off.
+final AutoDisposeFutureProviderFamily<StadiumGateBreakdown?, int>
+rolloverStadiumBreakdownProvider = FutureProvider.autoDispose
+    .family<StadiumGateBreakdown?, int>((ref, careerId) async {
+      final career = await ref.watch(careerRepositoryProvider).byId(careerId);
+      if (career == null) return null;
+      return ref
+          .read(nationalStadiumServiceProvider)
+          .gateBreakdownAt(
+            career.id,
+            career.nationId,
+            career.cyclePointer + 1,
+          );
+    });
+
 /// Which career, and which nation's bid: the nation the manager takes into
 /// the next cycle (an offer picked at the rollover), or null for the one he
 /// manages now.

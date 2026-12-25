@@ -190,6 +190,7 @@ enum MsgKey {
   newsRegionalSeededBody,
   newsRegionalWonTitle,
   newsRegionalWonBody,
+  newsRegionalWonTableBody,
   newsRegionalTieTitle,
   newsRegionalTieBody,
   newsEuroPlayoffPathTitle,
@@ -221,6 +222,9 @@ enum MsgKey {
   newsNcPlayoffBody,
   newsNaQfTitle,
   newsNaQfBody,
+  newsNaQfNovemberBody,
+  newsNaPlayInTitle,
+  newsNaPlayInBody,
   newsNaPrelimTitle,
   newsNaPrelimBody,
   newsNcPlayoffWonTitle,
@@ -239,6 +243,9 @@ enum MsgKey {
   newsPotyYoungSuffix,
   newsGalaOwnTitle,
   newsGalaOwnBody,
+  newsMoyTitle,
+  newsMoyBody,
+  newsMoyOwnBody,
   newsWatchTitle,
   newsWatchJump,
   newsWatchBand,
@@ -436,6 +443,13 @@ enum MsgKey {
   compYouthU21,
   compYouthU19,
   compWorldU20,
+  compSummerGames,
+  summerGamesGold,
+  summerGamesSilver,
+  summerGamesBronze,
+  msgSummerGamesMedalsTitle,
+  msgSummerGamesOwnMedalTitle,
+  msgSummerGamesMedalsBody,
   youthInjuryTitle,
   youthInjuryBody,
   warmUpOfferMsgTitle,
@@ -481,6 +495,10 @@ enum MsgKey {
   msgSaCupInviteWithdrawnBody,
   msgSiberiaTripTitle,
   msgSiberiaTripBody,
+  regionalBidWonBody,
+  regionalBidWonJointBody,
+  regionalHostIncomeTitle,
+  regionalHostIncomeBody,
 }
 
 /// The words for one [MsgText], in the language of [l].
@@ -747,6 +765,7 @@ String _renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.newsRegionalSeededBody => l.newsRegionalSeededBody(s(0), s(1)),
     MsgKey.newsRegionalWonTitle => l.newsRegionalWonTitle(s(0)),
     MsgKey.newsRegionalWonBody => l.newsRegionalWonBody(s(0), s(1), s(2)),
+    MsgKey.newsRegionalWonTableBody => l.newsRegionalWonTableBody(s(0), s(1)),
     MsgKey.newsRegionalTieTitle => l.newsRegionalTieTitle(s(0)),
     MsgKey.newsRegionalTieBody => l.newsRegionalTieBody(s(0), s(1)),
     MsgKey.newsEuroPlayoffPathTitle => l.newsEuroPlayoffPathTitle(s(0), s(1)),
@@ -778,6 +797,9 @@ String _renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.newsNcPlayoffBody => l.newsNcPlayoffBody(s(0), s(1), s(2)),
     MsgKey.newsNaQfTitle => l.newsNaQfTitle(s(0), s(1)),
     MsgKey.newsNaQfBody => l.newsNaQfBody(s(0), s(1)),
+    MsgKey.newsNaQfNovemberBody => l.newsNaQfNovemberBody(s(0), s(1)),
+    MsgKey.newsNaPlayInTitle => l.newsNaPlayInTitle(s(0), s(1)),
+    MsgKey.newsNaPlayInBody => l.newsNaPlayInBody(s(0), s(1)),
     MsgKey.newsNaPrelimTitle => l.newsNaPrelimTitle(s(0)),
     MsgKey.newsNaPrelimBody => l.newsNaPrelimBody(s(0), s(1)),
     MsgKey.newsNcPlayoffWonTitle => l.newsNcPlayoffWonTitle(s(0)),
@@ -796,6 +818,9 @@ String _renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.newsPotyYoungSuffix => l.newsPotyYoungSuffix(s(0)),
     MsgKey.newsGalaOwnTitle => l.newsGalaOwnTitle(n(0)),
     MsgKey.newsGalaOwnBody => l.newsGalaOwnBody(s(0)),
+    MsgKey.newsMoyTitle => l.newsMoyTitle(n(0)),
+    MsgKey.newsMoyBody => l.newsMoyBody(s(0), s(1), n(2)),
+    MsgKey.newsMoyOwnBody => l.newsMoyOwnBody(n(0)),
     MsgKey.newsWatchTitle => l.newsWatchTitle(n(0)),
     MsgKey.newsWatchJump => l.newsWatchJump(s(0), n(1), n(2)),
     MsgKey.newsYouthTitle1 => l.newsYouthTitle1(s(0), s(1)),
@@ -1049,6 +1074,21 @@ String _renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.compYouthU21 => l.compYouthU21,
     MsgKey.compYouthU19 => l.compYouthU19,
     MsgKey.compWorldU20 => l.compWorldU20,
+    MsgKey.compSummerGames => l.compSummerGames,
+    MsgKey.summerGamesGold => l.summerGamesGold,
+    MsgKey.summerGamesSilver => l.summerGamesSilver,
+    MsgKey.summerGamesBronze => l.summerGamesBronze,
+    MsgKey.msgSummerGamesMedalsTitle => l.msgSummerGamesMedalsTitle(s(0)),
+    MsgKey.msgSummerGamesOwnMedalTitle => l.msgSummerGamesOwnMedalTitle(
+      s(0),
+      s(1),
+      s(2),
+    ),
+    MsgKey.msgSummerGamesMedalsBody => l.msgSummerGamesMedalsBody(
+      s(0),
+      s(1),
+      s(2),
+    ),
     MsgKey.msgStadiumEmptyTitle => l.msgStadiumEmptyTitle(s(0)),
     MsgKey.msgStadiumEmptyBody => l.msgStadiumEmptyBody(s(0), n(1)),
     MsgKey.msgStadiumMovedTitle => l.msgStadiumMovedTitle(s(0)),
@@ -1057,6 +1097,10 @@ String _renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.youthInjuryBody => l.youthInjuryBody(s(0), s(1), n(2)),
     MsgKey.msgSiberiaTripTitle => l.msgSiberiaTripTitle(n(0)),
     MsgKey.msgSiberiaTripBody => l.msgSiberiaTripBody(s(0), n(1)),
+    MsgKey.regionalBidWonBody => l.regionalBidWonBody(s(0)),
+    MsgKey.regionalBidWonJointBody => l.regionalBidWonJointBody(s(0), s(1)),
+    MsgKey.regionalHostIncomeTitle => l.regionalHostIncomeTitle(s(0), n(1)),
+    MsgKey.regionalHostIncomeBody => l.regionalHostIncomeBody(n(0), s(1)),
   };
 }
 
@@ -1169,14 +1213,18 @@ MsgKey stageMsgKey(String round) => switch (round) {
   'SF' ||
   'CSF' ||
   'NSF' ||
+  'NBSF' ||
+  'NCSF' ||
   'EPSF' ||
   'UPSF' ||
   'ICSF' ||
   'AFSF' => MsgKey.finishSemiFinals,
-  '3RD' || 'C3RD' => MsgKey.hubStageThirdPlace,
+  '3RD' || 'C3RD' || 'N3RD' || 'NB3RD' || 'NC3RD' => MsgKey.hubStageThirdPlace,
   'FINAL' ||
   'CFINAL' ||
   'NFINAL' ||
+  'NBFINAL' ||
+  'NCFINAL' ||
   'EPFINAL' ||
   'UPFINAL' ||
   'ICFINAL' ||

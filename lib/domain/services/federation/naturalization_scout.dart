@@ -77,6 +77,19 @@ abstract final class NaturalizationScout {
   static const int mainWindow = 2;
   static const int extraWindow = 4;
 
+  /// The cycle year [window]'s report opens in for a cycle (owner,
+  /// 2026-12-24: less predictable): the main report in year 1 or 2, the
+  /// extra one in year 3 or 4, drawn from the save's seed and the cycle so
+  /// it never changes on reload. The old year-1 report ([window] 1) stays
+  /// in year 1.
+  static int openYear(int window, int rngSeed, int cycle) {
+    if (window != mainWindow && window != extraWindow) return window;
+    final late = SeededRng(
+      rngSeed ^ (cycle * 0x5F3B) ^ (window * 0x91E7) ^ 0x7A11,
+    ).nextInt(2);
+    return (window == mainWindow ? 1 : 3) + late;
+  }
+
   /// The chance an earned year-4 report comes at all.
   static const double extraWindowChance = 0.25;
 

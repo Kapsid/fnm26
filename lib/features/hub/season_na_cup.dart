@@ -211,50 +211,136 @@ extension SeasonNaCup on SeasonService {
             edition: ncEdition,
           ),
       ];
-      List<List<int>> league(int tier) => [
-        for (final t in _byName(tables, tier))
-          [for (final s in t.standings) s.nationId],
-      ];
-      final leagueA = league(0);
-      final hasTies = NaCupQualifying.qfTies(leagueA).isNotEmpty;
-      // The quarter-finals first (drawn with the league phase's end).
-      if (hasTies && !NaCupQualifying.allPlayed(legs)) return null;
-      direct = hasTies
-          ? NaCupQualifying.tieWinners(
+      // The real 2026-27 shape (see NaNationsCup): the quarter-final winners
+      // and League B's winners straight in; the quarter-final losers, League
+      // A's third and fourth places, League B's two best runners-up and the
+      // Play-In's winners in the preliminary round, seeded by the region's
+      // ranking as it stands.
+      if (await NaNationsCup.isOn(_comp, careerId, cycle, ncEdition)) {
+        final na27 = [
+          for (final t in tables) (name: t.name, standings: t.standings),
+        ];
+        final playIn = [
+          for (final r in const [
+            NaNationsCup.playInLeg1,
+            NaNationsCup.playInLeg2,
+          ])
+            ...await _comp.fixturesByRound(
+              careerId,
+              r,
+              kind: kind,
+              confederation: na,
+              edition: ncEdition,
+            ),
+        ];
+        final hasQf = NaNationsCup.quarterFinalTies(
+          await NaNationsCup.drawSeeds(_comp, careerId, cycle, ncEdition),
+          na27,
+        ).isNotEmpty;
+        final hasPlayIn = NaNationsCup.playInTies(na27).isNotEmpty;
+        if ((hasQf && !NaCupQualifying.allPlayed(legs)) ||
+            (hasPlayIn && !NaCupQualifying.allPlayed(playIn))) {
+          return null;
+        }
+        direct = NaNationsCup.direct(
+          qfWinners: NaCupQualifying.tieWinners(
+            legs,
+            NaNationsCup.qfLeg1,
+            NaNationsCup.qfLeg2,
+          ),
+          tables: na27,
+        );
+        if (prelims.isEmpty) {
+          final naRank = NaRanking.positions(
+            await NaRanking.load(
+              _comp,
+              careerId,
+              world: nations.values,
+              asOf: career.inGameDate,
+            ),
+          );
+          await CareerService.buildNaCupPrelims(
+            comp: _comp,
+            careerId: careerId,
+            cycle: cycle,
+            wcYear: wcYear,
+            edition: 1,
+            nations: nations.values.toList(),
+            hosts: hosts.toSet(),
+            direct: direct,
+            qfLosers: NaNationsCup.prelimClaims(
+              qfLosers: NaCupQualifying.tieLosers(
+                legs,
+                NaNationsCup.qfLeg1,
+                NaNationsCup.qfLeg2,
+              ),
+              tables: na27,
+              playInWinners: NaCupQualifying.tieWinners(
+                playIn,
+                NaNationsCup.playInLeg1,
+                NaNationsCup.playInLeg2,
+              ),
+            ),
+            leagueA: const [],
+            leagueB: const [],
+            rankOf: (n) => naRank[n.id] ?? 9999,
+            nationsCupTiers: tiers,
+            today: career.inGameDate,
+          );
+          prelims = await CareerService.naCupPrelimLegs(
+            _comp,
+            careerId,
+            wcYear: wcYear,
+            edition: 1,
+          );
+          if (prelims.isNotEmpty) return null;
+        }
+      } else {
+        List<List<int>> league(int tier) => [
+          for (final t in _byName(tables, tier))
+            [for (final s in t.standings) s.nationId],
+        ];
+        final leagueA = league(0);
+        final hasTies = NaCupQualifying.qfTies(leagueA).isNotEmpty;
+        // The quarter-finals first (drawn with the league phase's end).
+        if (hasTies && !NaCupQualifying.allPlayed(legs)) return null;
+        direct = hasTies
+            ? NaCupQualifying.tieWinners(
+                legs,
+                NaCupQualifying.qfLeg1,
+                NaCupQualifying.qfLeg2,
+              )
+            : [for (final g in leagueA) ?g.firstOrNull];
+        if (prelims.isEmpty) {
+          await CareerService.buildNaCupPrelims(
+            comp: _comp,
+            careerId: careerId,
+            cycle: cycle,
+            wcYear: wcYear,
+            edition: 1,
+            nations: nations.values.toList(),
+            hosts: hosts.toSet(),
+            direct: direct,
+            qfLosers: NaCupQualifying.tieLosers(
               legs,
               NaCupQualifying.qfLeg1,
               NaCupQualifying.qfLeg2,
-            )
-          : [for (final g in leagueA) ?g.firstOrNull];
-      if (prelims.isEmpty) {
-        await CareerService.buildNaCupPrelims(
-          comp: _comp,
-          careerId: careerId,
-          cycle: cycle,
-          wcYear: wcYear,
-          edition: 1,
-          nations: nations.values.toList(),
-          hosts: hosts.toSet(),
-          direct: direct,
-          qfLosers: NaCupQualifying.tieLosers(
-            legs,
-            NaCupQualifying.qfLeg1,
-            NaCupQualifying.qfLeg2,
-          ),
-          leagueA: leagueA,
-          leagueB: league(1),
-          rankOf: rankOf,
-          nationsCupTiers: tiers,
-          today: career.inGameDate,
-        );
-        prelims = await CareerService.naCupPrelimLegs(
-          _comp,
-          careerId,
-          wcYear: wcYear,
-          edition: 1,
-        );
-        // Drawn now: its winners are known only once it is played.
-        if (prelims.isNotEmpty) return null;
+            ),
+            leagueA: leagueA,
+            leagueB: league(1),
+            rankOf: rankOf,
+            nationsCupTiers: tiers,
+            today: career.inGameDate,
+          );
+          prelims = await CareerService.naCupPrelimLegs(
+            _comp,
+            careerId,
+            wcYear: wcYear,
+            edition: 1,
+          );
+          // Drawn now: its winners are known only once it is played.
+          if (prelims.isNotEmpty) return null;
+        }
       }
     }
     if (prelims.isNotEmpty && !NaCupQualifying.allPlayed(prelims)) {

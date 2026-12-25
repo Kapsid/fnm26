@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/domain/services/match/match_moments.dart';
 import 'package:fnm/domain/services/match/pitch/match_officials.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
@@ -174,8 +175,48 @@ void main() {
     test('at 1x it never goes wider than the whole ground', () {
       for (var t = script.start; t < script.totalSeconds; t += 2.9) {
         final s = d.shotAt(t);
-        expect(s.scale, inInclusiveRange(1, 1 + CameraDirector.maxPush));
+        expect(
+          s.scale,
+          anyOf(
+            inInclusiveRange(1, 1 + CameraDirector.maxPush),
+            // In on a penalty.
+            CameraDirector.penaltyLevel,
+          ),
+        );
       }
+    });
+
+    test('a penalty: in on the spot and the goal from before the kick to '
+        'just after it', () {
+      var seen = 0;
+      for (var seed = 0; seed < 200 && seen == 0; seed++) {
+        final s0 = pitchMatch(seed: seed).script;
+        final dd = CameraDirector(s0);
+        for (final w in s0.windows) {
+          for (final m in w.moments) {
+            if (m is! ShotMoment || m.origin != ShotOrigin.penalty) continue;
+            for (final c in w.cues) {
+              if (c.kind != PitchCueKind.shot || c.playerId != m.shooterId) {
+                continue;
+              }
+              seen++;
+              for (final dt in [-2.0, -0.5, 0.0, 0.4]) {
+                final s = dd.shotAt(c.t + dt);
+                expect(s.scale, CameraDirector.penaltyLevel);
+                final toGoal = math.min(s.aim.x, PitchDims.length - s.aim.x);
+                expect(toGoal, lessThan(11), reason: 'between spot and goal');
+                // Above 2x it stays at the level, pushed in a touch.
+                expect(
+                  dd.shotAt(c.t + dt, level: 3).scale,
+                  3 + CameraDirector.maxPush,
+                );
+              }
+              break;
+            }
+          }
+        }
+      }
+      expect(seen, greaterThan(0));
     });
 
     test('the push-in is gentle: it never jumps from one moment to the '

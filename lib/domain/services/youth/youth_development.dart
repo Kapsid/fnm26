@@ -43,8 +43,7 @@ abstract final class YouthDevelopment {
 
   /// The finished-tournament starts [creditHundredths] of banked youth
   /// credit are worth in the development bump.
-  static int equivalentStarts(int creditHundredths) =>
-      creditHundredths <= 0
+  static int equivalentStarts(int creditHundredths) => creditHundredths <= 0
       ? 0
       : (creditHundredths * youthStartWeight / 100).round();
 

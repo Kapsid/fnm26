@@ -8,7 +8,7 @@ import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/player_absence.dart';
 
 /// The squads the call-up screen offers when the manager would rather not pick
-/// twenty-three names by hand.
+/// twenty-six names by hand.
 ///
 /// Pure functions over a pool, kept out of the screen so what "the best squad"
 /// means is a thing that can be stated and tested rather than a private method
@@ -19,6 +19,15 @@ abstract final class SquadSelection {
   /// The one line the formation does not get a say over: every side fields
   /// exactly one goalkeeper, and every real squad still travels with three.
   static const int keepers = 3;
+
+  /// The most a senior squad may name for a window: twenty-six, the size
+  /// national sides have named since 2022 (the World Cup in Qatar and the
+  /// EURO 2024 both allowed it, and most qualifying windows now see it). It
+  /// was twenty-three; a player's report (1.2.3) asked for room to name a
+  /// bigger squad for a window of play-offs and qualifiers, without any rule
+  /// tied to how many matches the window holds. The finals use the same
+  /// call-up, and twenty-six is their modern rule as well.
+  static const int seniorMax = 26;
 
   /// Whether a player is worth naming for a squad covering [coverage] matches.
   ///

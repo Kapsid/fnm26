@@ -22,6 +22,7 @@ import 'package:fnm/shared/widgets/widgets.dart';
 Color youthAccent(TeamLevel level) => switch (level) {
   TeamLevel.u21 => AppColors.youthU21,
   TeamLevel.u19 => AppColors.youthU19,
+  TeamLevel.u23 => AppColors.youthU23,
   TeamLevel.senior => AppColors.primary,
 };
 
@@ -29,6 +30,7 @@ Color youthAccent(TeamLevel level) => switch (level) {
 String teamLevelLabel(AppLocalizations l, TeamLevel level) => switch (level) {
   TeamLevel.u21 => l.teamU21Label,
   TeamLevel.u19 => l.teamU19Label,
+  TeamLevel.u23 => l.teamU23Label,
   TeamLevel.senior => l.teamSeniorLabel,
 };
 

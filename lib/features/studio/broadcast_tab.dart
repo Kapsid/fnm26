@@ -26,6 +26,7 @@ String broadcastStyleName(AppLocalizations l, BroadcastBugStyle s) =>
       BroadcastBugStyle.nineties => l.studioBroadcastNineties,
       BroadcastBugStyle.minimal => l.studioBroadcastMinimal,
       BroadcastBugStyle.seventies => l.studioBroadcastSeventies,
+      BroadcastBugStyle.paper => l.studioBroadcastPaper,
     };
 
 String retroFilterName(AppLocalizations l, RetroFilterLevel f) => switch (f) {

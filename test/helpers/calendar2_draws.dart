@@ -98,7 +98,7 @@ Future<void> drawWcQualifyingNow(ProviderContainer c, int careerId) async {
   );
   await CareerService.buildWorldCupQualifying(
     comp: comp,
-    nations: await c.read(nationRepositoryProvider).forCareer(careerId),
+    world: await c.read(nationRepositoryProvider).forCareer(careerId),
     careerId: careerId,
     nationId: career.nationId,
     rngSeed: career.rngSeed,

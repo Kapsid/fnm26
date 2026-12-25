@@ -16,6 +16,7 @@ const String teamQueryParam = 'team';
 TeamLevel teamLevelFromQuery(String? value) => switch (value) {
   'u21' => TeamLevel.u21,
   'u19' => TeamLevel.u19,
+  'u23' => TeamLevel.u23,
   _ => TeamLevel.senior,
 };
 
@@ -52,9 +53,11 @@ class TeamSwitcher extends StatelessWidget {
       TeamLevel.senior => l.teamSeniorLabel,
       TeamLevel.u21 => l.teamU21Label,
       TeamLevel.u19 => l.teamU19Label,
+      TeamLevel.u23 => l.teamU23Label,
     };
-    // The app's one tab control, as every other Senior / youth switch.
-    const teams = TeamLevel.values;
+    // The app's one tab control, as every other Senior / youth switch. The
+    // Summer Games' side is reached from its own tournament, never here.
+    const teams = [TeamLevel.senior, TeamLevel.u21, TeamLevel.u19];
     return AppSegmentedControl(
       key: switcherKey,
       tabs: [

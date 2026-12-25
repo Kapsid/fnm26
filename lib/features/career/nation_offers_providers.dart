@@ -24,6 +24,7 @@ import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/career/career_summary_providers.dart';
 import 'package:fnm/features/federation/national_stadium_providers.dart'
     show stadiumWorks;
+import 'package:fnm/features/federation/regional_bid_providers.dart';
 import 'package:fnm/features/hub/objective_providers.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
 
@@ -185,7 +186,15 @@ rolloverVerdictProvider = FutureProvider.autoDispose.family<RolloverVerdict?, in
       career.cyclePointer,
     ),
   );
-  final rep = (_reputation(career, stints, honours) + stadiumRep).clamp(0, 100);
+  // A regional cup the federation won the right to stage and staged before
+  // this cycle opened: a point or two (none for a save that never bid).
+  final hostRep = await regionalHostReputation(
+    ref.watch(competitionRepositoryProvider),
+    careerId,
+    career.cyclePointer,
+  );
+  final rep = (_reputation(career, stints, honours) + stadiumRep + hostRep)
+      .clamp(0, 100);
   final cyclesAtNation = _cyclesAtNation(career, stints);
   final titlesAtNation = _titlesAtNation(
     career,

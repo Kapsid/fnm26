@@ -55,6 +55,7 @@ class AchievementStats {
     this.shootoutsWon = 0,
     this.bestPlayerRating = 0,
     this.fairytaleTitles = 0,
+    this.managerOfYearWins = 0,
   });
 
   /// Every match the player's nation has played (friendlies included).
@@ -106,6 +107,9 @@ class AchievementStats {
   /// Titles read as a fairytale (see `HistoricMoment`): won as an underdog,
   /// against the odds, all the way.
   final int fairytaleTitles;
+
+  /// Times the manager was named Manager of the Year at the year-end gala.
+  final int managerOfYearWins;
 }
 
 /// The exact honour competition-name string for the World Cup (stored, and
@@ -489,6 +493,14 @@ abstract final class AchievementCatalog {
       description: 'Have your nation finish as a championship top scorer.',
       isEarned: (s) => s.hasChampionshipGoldenBoot,
       tier: AchievementTier.gold,
+    ),
+    AchievementDef(
+      id: 'mega_manager_of_year',
+      category: AchievementCategory.mega,
+      title: 'Manager of the Year',
+      description: 'Be named Manager of the Year at the year-end gala.',
+      isEarned: (s) => s.managerOfYearWins >= 1,
+      tier: AchievementTier.platinum,
     ),
     AchievementDef(
       id: 'mega_demolition',

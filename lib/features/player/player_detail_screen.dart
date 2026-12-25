@@ -67,6 +67,10 @@ typedef _PlayerView = ({
   /// needs no nation spelled out on his card.
   int? careerNationId,
   int goals,
+
+  /// His caps as the save's caps log holds them for his nation: background
+  /// matches and what his world gave him before day one included.
+  int loggedCaps,
   PlayerCareerStats? stats,
 
   /// Penalties taken and scored; a keeper's saves and penalties saved.
@@ -127,6 +131,7 @@ _playerDetailProvider = FutureProvider.autoDispose
             );
       Nation? nation;
       var goals = 0;
+      var loggedCaps = 0;
       PlayerCareerStats? stats;
       SpotTotals? spot;
       var history = const <PlayerMatchStat>[];
@@ -162,6 +167,11 @@ _playerDetailProvider = FutureProvider.autoDispose
               .fold(0, (s, t) => s + t.goals);
         }
         stats = await comp.playerCareerStats(arg.careerId, player.id);
+        loggedCaps = await comp.capsFor(
+          arg.careerId,
+          player.nationId,
+          player.id,
+        );
         spot = await comp.playerSpotTotals(arg.careerId, player.id);
         history = await comp.playerMatchHistory(arg.careerId, player.id);
       }
@@ -183,6 +193,7 @@ _playerDetailProvider = FutureProvider.autoDispose
         nation: nation,
         careerNationId: career?.nationId,
         goals: goals,
+        loggedCaps: loggedCaps,
         stats: stats,
         spot: spot,
         history: history,
@@ -401,7 +412,8 @@ _playerSections(
   final a = p.attributes;
 
   // The numbers that identify a footballer, across the header.
-  final caps = view.stats?.caps ?? view.history.length;
+  final rated = view.stats?.caps ?? view.history.length;
+  final caps = view.loggedCaps > rated ? view.loggedCaps : rated;
   final goals = view.goals > (view.stats?.goals ?? 0)
       ? view.goals
       : (view.stats?.goals ?? 0);
@@ -589,6 +601,7 @@ _playerSections(
           title: l.playerCareerRecord,
           child: _CareerStatsCard(
             stats: s,
+            caps: caps,
             goals: view.goals,
             spot: view.spot,
             keeper: view.player?.category == PositionCategory.goalkeeper,
@@ -597,7 +610,12 @@ _playerSections(
       else
         ProfileBlock(
           title: l.playerCareerRecord,
-          child: _fact(l.playerInternationalGoals, '${view.goals}'),
+          child: Column(
+            children: [
+              if (caps > 0) _fact(l.playerStatCaps, '$caps'),
+              _fact(l.playerInternationalGoals, '${view.goals}'),
+            ],
+          ),
         ),
       // His youth football (youth teams stage 3): nothing for a player with
       // neither a youth past nor a youth future, or with the teams off.
@@ -1312,12 +1330,17 @@ String _potentialStars(
 class _CareerStatsCard extends StatelessWidget {
   const _CareerStatsCard({
     required this.stats,
+    required this.caps,
     required this.goals,
     this.spot,
     this.keeper = false,
   });
 
   final PlayerCareerStats stats;
+
+  /// All-time caps, from the caps log when it holds more than the rated
+  /// matches (quick-simmed games, a history from his world).
+  final int caps;
   final SpotTotals? spot;
   final bool keeper;
 
@@ -1330,7 +1353,7 @@ class _CareerStatsCard extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final totalGoals = goals > stats.goals ? goals : stats.goals;
     final tiles = <(String, String)>[
-      (l.playerStatCaps, '${stats.caps}'),
+      (l.playerStatCaps, '${caps > stats.caps ? caps : stats.caps}'),
       (l.playerStatGoals, '$totalGoals'),
       (l.playerStatAssists, '${stats.assists}'),
       (l.playerStatAvgRating, stats.avgRating.toStringAsFixed(2)),

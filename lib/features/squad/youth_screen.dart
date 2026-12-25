@@ -28,6 +28,7 @@ import 'package:fnm/features/squad/youth_competition_providers.dart';
 import 'package:fnm/features/squad/youth_focus_card.dart';
 import 'package:fnm/features/squad/youth_match_prompts.dart';
 import 'package:fnm/features/squad/youth_providers.dart';
+import 'package:fnm/features/squad/youth_pyramid_filter.dart';
 import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/features/squad/youth_side_hub_screen.dart';
 import 'package:fnm/features/squad/youth_team_page.dart';
@@ -162,8 +163,9 @@ class YouthScreen extends ConsumerWidget {
   }
 }
 
-/// One level's squad, best prospect first, with the boys who left it this year.
-class _LevelTab extends StatelessWidget {
+/// One level's squad, best prospect first until the manager filters or
+/// sorts it (the bar over the list), with the boys who left it this year.
+class _LevelTab extends ConsumerWidget {
   const _LevelTab({
     required this.prospects,
     required this.released,
@@ -179,7 +181,7 @@ class _LevelTab extends StatelessWidget {
   final Set<int> marked;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     if (prospects.isEmpty && released.isEmpty) {
       return Center(
@@ -195,10 +197,19 @@ class _LevelTab extends StatelessWidget {
         ),
       );
     }
-    return ListView(
-      padding: const EdgeInsets.all(AppSpacing.marginMobile),
+    final view = ref.watch(youthPyramidViewProvider(careerId));
+    final shown = view.apply(prospects, marked);
+    final list = ListView(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.marginMobile,
+        AppSpacing.xs,
+        AppSpacing.marginMobile,
+        AppSpacing.marginMobile,
+      ),
       children: [
-        for (final p in prospects) ...[
+        if (shown.isEmpty && prospects.isNotEmpty)
+          YouthPyramidNoMatch(careerId: careerId),
+        for (final p in shown) ...[
           _ProspectRow(
             prospect: p,
             careerId: careerId,
@@ -230,6 +241,17 @@ class _LevelTab extends StatelessWidget {
             ),
         ],
         const SizedBox(height: AppSpacing.xl),
+      ],
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        YouthPyramidFilterBar(
+          careerId: careerId,
+          shown: shown.length,
+          total: prospects.length,
+        ),
+        Expanded(child: list),
       ],
     );
   }

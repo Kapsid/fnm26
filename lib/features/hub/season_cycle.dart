@@ -246,6 +246,9 @@ extension SeasonCycle on SeasonService {
     final career = await _careers.byId(careerId);
     if (career == null) return;
     await _backfillRealHistory(careerId);
+    // North America's associates join a save from before them (see
+    // `AssociateNations`), before anything reads the world.
+    await addAssociatesToSave(_ref, careerId);
     // A cycle on the 1.1.2 rhythm draws its campaigns on its own dates (see
     // [_calendar2Draws]); one without the mark keeps today's.
     final cal2 = await isCalendar2(_comp, careerId, career.cyclePointer);
@@ -259,6 +262,7 @@ extension SeasonCycle on SeasonService {
       await _drawWorldCupQualifyingIfDue(careerId);
     }
     await _revealQualifyingToHost(careerId);
+    await _revealNationsCupToUndrawn(careerId);
     await _progressWorldCup(careerId);
     await _progressBiennialQualifying(careerId);
     await _adoptNaCupQualifying(careerId);
@@ -338,7 +342,7 @@ extension SeasonCycle on SeasonService {
         );
     await CareerService.buildWorldCupQualifying(
       comp: _comp,
-      nations: nations.values.toList(),
+      world: nations.values.toList(),
       careerId: careerId,
       nationId: career.nationId,
       rngSeed: career.rngSeed,
@@ -519,7 +523,7 @@ extension SeasonCycle on SeasonService {
       final live = _liveRankById(nations);
       await CareerService.buildWorldCupQualifying(
         comp: _comp,
-        nations: nations.values.toList(),
+        world: nations.values.toList(),
         careerId: careerId,
         nationId: career.nationId,
         rngSeed: career.rngSeed,
@@ -564,7 +568,7 @@ extension SeasonCycle on SeasonService {
             );
         await CareerService.buildWorldCupQualifying(
           comp: _comp,
-          nations: nations.values.toList(),
+          world: nations.values.toList(),
           careerId: careerId,
           nationId: career.nationId,
           rngSeed: career.rngSeed,
@@ -896,6 +900,39 @@ extension SeasonCycle on SeasonService {
     }
   }
 
+  /// Opens the manager's Nations Cup when his nation is in none of its groups.
+  ///
+  /// The hub offers the Nations Cup ceremony before the manager's first group
+  /// game, so a side that plays none is never offered it: North America's
+  /// League A seeds (USA, Mexico, Panama, Canada on the 2026-27 shape) go
+  /// straight to the quarter-finals. The draw stayed unwatched, and the
+  /// cup's tables, the hub's objectives and every other read of the ceremony
+  /// sat behind "to be drawn" all season. As a qualifying host's campaign
+  /// does (see [_revealQualifyingToHost]), it opens the moment it is drawn:
+  /// there is nothing of his in it to reveal. Checked on every step, so a save
+  /// already stuck opens up on its next step.
+  Future<void> _revealNationsCupToUndrawn(int careerId) async {
+    final career = await _careers.byId(careerId);
+    if (career == null) return;
+    final cycle = career.cyclePointer;
+    if (await _comp.hasWatchedDraw(careerId, cycle, nationsCupDrawKind)) {
+      return;
+    }
+    final conf = NationsCups.ofManager(await _managerConfederation(careerId));
+    if (conf == null) return;
+    final tables = await _comp.tournamentGroupTables(
+      careerId,
+      CompetitionKind.nationsLeague,
+      confederation: conf,
+    );
+    if (tables.isEmpty) return;
+    final drawn = tables.any(
+      (t) => t.standings.any((s) => s.nationId == career.nationId),
+    );
+    if (drawn) return;
+    await _comp.markDrawWatched(careerId, cycle, nationsCupDrawKind);
+  }
+
   /// Progresses EVERY confederation's Nations Cup, the manager's first (as
   /// [_progressContinental] does), so nothing about his season depends on the
   /// order the others resolve in.
@@ -949,6 +986,30 @@ extension SeasonCycle on SeasonService {
       edition,
       calendar2: calendar2,
     );
+    // North America's cup on the real 2026-27 shape (see NaNationsCup): its
+    // League B and League C Finals are filed after the title, so it is
+    // progressed before the title's "already decided" check.
+    if (conf == Confederation.northAmerica &&
+        await NaNationsCup.isOn(
+          _comp,
+          careerId,
+          career.cyclePointer,
+          edition,
+        )) {
+      await _progressNaNationsCup(
+        careerId,
+        cup.name,
+        edition: edition,
+        honourYear: year,
+        leagueYear: Calendar2.nationsCupLeagueYear(
+          wcYear,
+          conf,
+          edition,
+          calendar2: calendar2,
+        ),
+      );
+      return;
+    }
     if (await _comp.hasHonour(careerId, cup.name, year)) return;
     // A save whose cycle was built before this cup existed simply has none,
     // and a calendar2 cycle's second edition is drawn only later.
@@ -1129,9 +1190,33 @@ extension SeasonCycle on SeasonService {
       return;
     }
 
-    // Stage 2 — both semis played: the winners meet in the final.
+    // Stage 2 — both semis played: the winners meet in the final, and where
+    // the cup plays one (see [NationsCups.hasThirdPlace]) the beaten
+    // semi-finalists meet for third place the day before. Only an edition
+    // whose final is still to be drawn gains the match: one already drawn
+    // before this build plays on as it was.
     if (finalFx.isEmpty) {
       if (semiFx.length < 2 || !semiFx.every((f) => f.hasResult)) return;
+      final finalDay = (await _maxDate(
+        careerId,
+        'NSF',
+        kind: kind,
+        confederation: conf,
+        edition: edition,
+      )).add(const Duration(days: 3));
+      if (NationsCups.hasThirdPlace(conf)) {
+        await _comp.addKnockoutFixtures(
+          careerId: careerId,
+          round: NationsCups.thirdPlaceRound,
+          kind: kind,
+          confederation: conf,
+          edition: edition,
+          pairings: [
+            (SeasonService._loser(semiFx[0]), SeasonService._loser(semiFx[1])),
+          ],
+          date: finalDay.subtract(const Duration(days: 1)),
+        );
+      }
       await _comp.addKnockoutFixtures(
         careerId: careerId,
         round: 'NFINAL',
@@ -1141,22 +1226,27 @@ extension SeasonCycle on SeasonService {
         pairings: [
           (SeasonService._winner(semiFx[0]), SeasonService._winner(semiFx[1])),
         ],
-        date: (await _maxDate(
-          careerId,
-          'NSF',
-          kind: kind,
-          confederation: conf,
-          edition: edition,
-        )).add(const Duration(days: 3)),
+        date: finalDay,
       );
       return;
     }
 
+    final thirdFx = await _comp.fixturesByRound(
+      careerId,
+      NationsCups.thirdPlaceRound,
+      kind: kind,
+      confederation: conf,
+      edition: edition,
+    );
+    // The play-off is dated before the final, so it is in by now; should a
+    // catch-up have played the final first, the title waits for it.
+    if (thirdFx.isNotEmpty && !thirdFx.first.hasResult) return;
     await _crownNationsCupIfDecided(
       careerId,
       cupName,
       finalFx,
       year: honourYear,
+      thirdId: thirdFx.isEmpty ? null : SeasonService._winner(thirdFx.first),
     );
   }
 
@@ -1362,6 +1452,7 @@ extension SeasonCycle on SeasonService {
     String cupName,
     List<Fixture> finalFx, {
     int? year,
+    int? thirdId,
   }) async {
     final f = finalFx.first;
     if (!f.hasResult) return;
@@ -1372,11 +1463,13 @@ extension SeasonCycle on SeasonService {
       SeasonService._loser(f),
       finalFixture: f,
       year: year,
+      thirdId: thirdId,
     );
   }
 
   /// Files a Nations Cup's honour under [year] (its league phase's year),
-  /// by default the autumn after the continental finals.
+  /// by default the autumn after the continental finals; [thirdId] is the
+  /// winner of its third-place match, where it plays one.
   Future<void> _recordNationsLeagueHonour(
     int careerId,
     String cupName,
@@ -1384,6 +1477,7 @@ extension SeasonCycle on SeasonService {
     int? runnerUp, {
     Fixture? finalFixture,
     int? year,
+    int? thirdId,
   }) async {
     final career = await _careers.byId(careerId);
     if (career == null) return;
@@ -1400,6 +1494,7 @@ extension SeasonCycle on SeasonService {
       competition: cupName,
       championId: champion,
       runnerUpId: runnerUp ?? champion,
+      thirdId: thirdId,
       finalHomeScore: !scored
           ? null
           : (champIsHome ? f.shownHomeScore : f.shownAwayScore),
@@ -1719,7 +1814,11 @@ extension SeasonCycle on SeasonService {
       careerId,
       kind,
       prefix: 'C',
-      thirdPlace: false,
+      // North and South America's, Africa's and Oceania's play one (see
+      // [ContinentalCups.hasThirdPlace]):
+      // added with its final once the semi-finals are in, so an edition
+      // whose final was already drawn before this build plays on without.
+      thirdPlace: ContinentalCups.hasThirdPlace(conf),
       confederation: conf,
     );
     await _recordContinentalHonourIfDecided(careerId, conf);
@@ -1739,10 +1838,11 @@ extension SeasonCycle on SeasonService {
   /// [prefix] namespaces the round labels so the continental cup is distinct
   /// from the World Cup.
   ///
-  /// [thirdPlace] is true only for the World Cup: the continental championships
-  /// (like the real European Championship) have NO third-place play-off — the
-  /// two beaten semi-finalists share the bronze finish and no extra match is
-  /// scheduled.
+  /// [thirdPlace] is true for the World Cup and the continental championships
+  /// that play one (see [ContinentalCups.hasThirdPlace]): the others (like
+  /// the real European Championship and Asian Cup) have NO third-place
+  /// play-off — the two beaten semi-finalists share the bronze finish and no
+  /// extra match is scheduled.
   Future<void> _advanceTournamentKnockout(
     int careerId,
     CompetitionKind kind, {
@@ -2023,18 +2123,29 @@ extension SeasonCycle on SeasonService {
     if (name == null) return;
     if (await _comp.hasHonour(careerId, name, year)) return;
 
-    // No third-place play-off in the continental championships — the two beaten
-    // semi-finalists SHARE the bronze, so record both as third place.
+    // Most continental championships play no third-place match — the two
+    // beaten semi-finalists SHARE the bronze, so record both as third place.
+    // One that does (see [ContinentalCups.hasThirdPlace]) records its winner
+    // alone, once played.
+    final thirdFx = await _comp.fixturesByRound(
+      careerId,
+      'C3RD',
+      kind: kind,
+      confederation: conf,
+    );
+    if (thirdFx.isNotEmpty && !thirdFx.first.hasResult) return;
     final semis = await _comp.fixturesByRound(
       careerId,
       'CSF',
       kind: kind,
       confederation: conf,
     );
-    final bronzes = [
-      for (final s in semis)
-        if (s.hasResult) SeasonService._loser(s),
-    ];
+    final bronzes = thirdFx.isNotEmpty
+        ? [SeasonService._winner(thirdFx.first)]
+        : [
+            for (final s in semis)
+              if (s.hasResult) SeasonService._loser(s),
+          ];
     final boot = await _comp.topScorers(
       careerId,
       kind: kind,
@@ -2423,15 +2534,37 @@ extension SeasonCycle on SeasonService {
       ),
     );
     // Play each round, seeding the next from its winners — straight to the
-    // final. Continental championships have no third-place play-off.
+    // final. Most continental championships have no third-place play-off;
+    // one that does (see [ContinentalCups.hasThirdPlace]) pairs the beaten
+    // semi-finalists the day before the final.
+    final hasThird = ContinentalCups.hasThirdPlace(confederation);
     for (var i = 0; i < ladder.length; i++) {
       final round = ladder[i];
       await simRound(round);
-      final winners = (await byRound(
-        round,
-      )).map(SeasonService._winner).toList();
+      final played = await byRound(round);
+      final winners = played.map(SeasonService._winner).toList();
       final next = i + 1 < ladder.length ? ladder[i + 1] : 'CFINAL';
       final base = (await lastDate(round)).add(const Duration(days: 4));
+      if (next == 'CFINAL' && hasThird) {
+        final losers = WorldCupFinals.pairWinners(
+          played.map(SeasonService._loser).toList(),
+        );
+        await _comp.addKnockoutFixtures(
+          careerId: careerId,
+          round: 'C3RD',
+          kind: kind,
+          confederation: confederation,
+          pairings: losers,
+          date: base.subtract(const Duration(days: 1)),
+          dates: await _knockoutDates(
+            careerId,
+            'C3RD',
+            losers,
+            kind: kind,
+            confederation: confederation,
+          ),
+        );
+      }
       final pairings = WorldCupFinals.pairWinners(winners);
       await _comp.addKnockoutFixtures(
         careerId: careerId,
@@ -2449,18 +2582,26 @@ extension SeasonCycle on SeasonService {
         ),
       );
     }
+    await simRound('C3RD');
     await simRound('CFINAL');
 
-    // Record the honour from the real final + golden boot. The continental
+    // Record the honour from the real final + golden boot. Most continental
     // cups have no third-place play-off, so BOTH beaten semi-finalists share
-    // the bronze — record the two 'CSF' losers as third place.
+    // the bronze — record the two 'CSF' losers as third place; a cup that
+    // played one records its winner.
     final finals = await byRound('CFINAL');
     if (finals.isEmpty || !finals.first.hasResult) return;
     final f = finals.first;
-    final bronzes = [
-      for (final s in await byRound('CSF'))
-        if (s.hasResult) SeasonService._loser(s),
+    final third = [
+      for (final t in await byRound('C3RD'))
+        if (t.hasResult) t,
     ];
+    final bronzes = third.isNotEmpty
+        ? [SeasonService._winner(third.first)]
+        : [
+            for (final s in await byRound('CSF'))
+              if (s.hasResult) SeasonService._loser(s),
+          ];
     final boot = await _comp.topScorers(
       careerId,
       kind: kind,

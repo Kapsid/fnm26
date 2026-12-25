@@ -25,6 +25,7 @@ import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/friendly_cup_format.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/group_advancement.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
@@ -136,6 +137,7 @@ Map<int, NcZoneMark>? roundNcMarks(RoundResultsView view) {
   return NationsCup.zoneStatus(
     [for (final g in results.groups) (name: g.name, standings: g.standings)],
     playoffs: NationsCups.hasPlayoffs(zone.confederation),
+    topTwo: zone.ncRoute == NcTopRoute.naQuarterFinals,
   );
 }
 
@@ -150,10 +152,17 @@ Widget roundZoneLegend(AppLocalizations l, RoundResultsView view) {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: NcZoneLegend(
-        topLeague: results.groups.every(
-          (g) => NationsCup.tierOfGroupName(g.name) == 0,
-        ),
-        marks: m.values,
+        topMarks: [
+          for (final g in results.groups)
+            if (NationsCup.tierOfGroupName(g.name) == 0)
+              for (final s in g.standings) ?m[s.nationId],
+        ],
+        marks: [
+          for (final g in results.groups)
+            if (NationsCup.tierOfGroupName(g.name) != 0)
+              for (final s in g.standings) ?m[s.nationId],
+        ],
+        route: zone.ncRoute,
       ),
     );
   }
@@ -447,6 +456,15 @@ roundResultsViewProvider = FutureProvider.autoDispose
               results.kind == CompetitionKind.nationsLeague &&
               mine != null &&
               NationsCup.tierOfGroupName(mine.name) == 0,
+          // Where League A's places lead (North America's quarter-finals).
+          ncRoute: results.kind == CompetitionKind.nationsLeague
+              ? await NaNationsCup.topRoute(
+                  ref.watch(competitionRepositoryProvider),
+                  careerId,
+                  career.cyclePointer,
+                  conf,
+                )
+              : NcTopRoute.finalsFour,
         );
         if (results.kind == CompetitionKind.worldCupQualifying) {
           final tables = [for (final g in results.groups) g.standings];

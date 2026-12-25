@@ -36,6 +36,18 @@ abstract final class NationsCups {
   /// the real competition does: it has no such play-offs (tester, 2026-12).
   static bool hasPlayoffs(Confederation c) => c == Confederation.europe;
 
+  /// The third-place match of a ladder cup's Finals Four (`N3RD`), between
+  /// the two beaten semi-finalists the day before the final. North
+  /// America's plays one (a player's request, 1.2.3), and so does Europe's,
+  /// as the real Finals do (2025: third place and final both on 8 June; the
+  /// day before here, so the final keeps its own day).
+  static const String thirdPlaceRound = 'N3RD';
+
+  /// Whether [c]'s Finals Four plays a third-place match
+  /// ([thirdPlaceRound]). The African cup's zone knockouts play none.
+  static bool hasThirdPlace(Confederation c) =>
+      c == Confederation.northAmerica || c == Confederation.europe;
+
   static NationsCupInfo? forConfederation(Confederation c) {
     switch (c) {
       case Confederation.europe:

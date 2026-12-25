@@ -554,7 +554,8 @@ abstract final class NationalStadiums {
 
   /// The most a federation's whole estate earns in a cycle, as a share of
   /// its central grant for that cycle.
-  static const double maxGrantShare = 0.10;
+  // 1.2.3 (owner, 2026-12-25): 20% of the grant, was 10%.
+  static const double maxGrantShare = 0.20;
 
   /// [total] held to [maxGrantShare] of [grant] (to the thousand).
   static int cappedToGrant(int total, int grant) {

@@ -513,6 +513,18 @@ stadiumMoodEffectProvider = FutureProvider.autoDispose
       );
     });
 
+/// What the 1.2.0 stadiums pay at a rollover, line by line (see
+/// [NationalStadiumService.gateBreakdownAt]): [gates] less [matchday] less
+/// [upkeep], never below zero and held to [cap], is [income].
+typedef StadiumGateBreakdown = ({
+  int gates,
+  int matchday,
+  int upkeep,
+  int matches,
+  int cap,
+  int income,
+});
+
 /// The marker a cycle-start stadium payment leaves (row = the cycle it opened).
 String stadiumIncomeKind(int cycle, int euros) => 'stadiumIncome:$cycle:$euros';
 
@@ -748,27 +760,48 @@ class NationalStadiumService {
     // The stadiums of 1.2.0: the closing cycle's gates less the matchday
     // costs and the upkeep
     // (see `Stadiums2Service.cycleMoney`), held to the same cap.
-    if (_ref.read(stadiums2EnabledProvider)) {
-      final money = await _ref
-          .read(stadiums2ServiceProvider)
-          .cycleMoney(careerId, nationId, intoCycle - 1);
-      final grant =
-          (await _ref
-                  .read(federationServiceProvider)
-                  .incomeForCycle(careerId, intoCycle - 1))
-              .grant;
-      return StadiumEconomy.cycleIncome(
-        gates: money.gates,
-        matchday: money.matchday,
-        upkeep: money.upkeep,
-        grant: grant,
-      );
-    }
+    final gates = await gateBreakdownAt(careerId, nationId, intoCycle);
+    if (gates != null) return gates.income;
     final parts = await incomeParts(careerId, nationId, intoCycle);
     return FanMood.stadiumIncome(
       estate: parts.estate,
       grant: parts.grant,
       mood: parts.mood,
+    );
+  }
+
+  /// The stadiums of 1.2.0's income at the start of [intoCycle], laid out
+  /// as the rollover sums it: the closing cycle's home gates, what staging
+  /// those matches cost, the estate's upkeep, the cap (a tenth of the
+  /// closing cycle's central grant) and what is paid. Null with the flag
+  /// off. [incomeAt] pays [StadiumGateBreakdown.income], so the summary's
+  /// lines and the money always agree.
+  Future<StadiumGateBreakdown?> gateBreakdownAt(
+    int careerId,
+    int nationId,
+    int intoCycle,
+  ) async {
+    if (!_ref.read(stadiums2EnabledProvider)) return null;
+    final money = await _ref
+        .read(stadiums2ServiceProvider)
+        .cycleMoney(careerId, nationId, intoCycle - 1);
+    final grant =
+        (await _ref
+                .read(federationServiceProvider)
+                .incomeForCycle(careerId, intoCycle - 1))
+            .grant;
+    return (
+      gates: money.gates,
+      matchday: money.matchday,
+      upkeep: money.upkeep,
+      matches: money.matches,
+      cap: NationalStadiums.cappedToGrant(1 << 52, grant),
+      income: StadiumEconomy.cycleIncome(
+        gates: money.gates,
+        matchday: money.matchday,
+        upkeep: money.upkeep,
+        grant: grant,
+      ),
     );
   }
 

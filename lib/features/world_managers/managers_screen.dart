@@ -14,6 +14,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/world_manager.dart';
 import 'package:fnm/features/world_managers/manager_detail_screen.dart';
+import 'package:fnm/features/world_managers/manager_ranking_view.dart';
 import 'package:fnm/features/world_managers/manager_row.dart';
 import 'package:fnm/features/world_managers/managers_list_providers.dart';
 import 'package:fnm/features/world_managers/world_manager_providers.dart';
@@ -25,7 +26,7 @@ import 'package:go_router/go_router.dart';
 part 'managers_tablet_layout.dart';
 
 /// The world's national team managers: who is in charge of each nation now,
-/// and the moves of the last two years.
+/// the moves of the last two years and the all-time ranking.
 class ManagersScreen extends StatelessWidget {
   const ManagersScreen({required this.careerId, super.key});
 
@@ -36,6 +37,7 @@ class ManagersScreen extends StatelessWidget {
   static const Key movesListKey = Key('managers.moves');
   static const Key currentTabKey = Key('managers.tab.current');
   static const Key movesTabKey = Key('managers.tab.moves');
+  static const Key allTimeTabKey = Key('managers.tab.allTime');
   static const Key sortReputationKey = Key('managers.sort.reputation');
   static const Key sortNameKey = Key('managers.sort.name');
   static const Key rowKey = Key('managers.row');
@@ -74,7 +76,7 @@ class ManagersScreen extends StatelessWidget {
 
 enum _Sort { reputation, name }
 
-/// The two tabs with their filter and sort, shared by the phone and tablet
+/// The three tabs with their filters and sort, shared by the phone and tablet
 /// layouts.
 class ManagersBody extends ConsumerStatefulWidget {
   const ManagersBody({required this.careerId, super.key});
@@ -87,7 +89,7 @@ class ManagersBody extends ConsumerStatefulWidget {
 
 class _ManagersBodyState extends ConsumerState<ManagersBody>
     with SingleTickerProviderStateMixin {
-  late final TabController _tabs = TabController(length: 2, vsync: this);
+  late final TabController _tabs = TabController(length: 3, vsync: this);
   Confederation? _conf;
   _Sort _sort = _Sort.reputation;
 
@@ -109,6 +111,7 @@ class _ManagersBodyState extends ConsumerState<ManagersBody>
           tabs: [
             SegmentTab(l.mgrListCurrent, key: ManagersScreen.currentTabKey),
             SegmentTab(l.mgrListRecentMoves, key: ManagersScreen.movesTabKey),
+            SegmentTab(l.mgrRankTab, key: ManagersScreen.allTimeTabKey),
           ],
         ),
         Expanded(
@@ -117,6 +120,7 @@ class _ManagersBodyState extends ConsumerState<ManagersBody>
             children: [
               _current(context, l, nations ?? const {}),
               _moves(context, l, nations ?? const {}),
+              ManagerRankingView(careerId: careerId),
             ],
           ),
         ),

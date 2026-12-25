@@ -27,6 +27,7 @@ import 'package:fnm/data/seed/mononyms.dart';
 import 'package:fnm/data/seed/pool_generator.dart';
 import 'package:fnm/data/seed/real_internationals.dart';
 import 'package:fnm/data/seed/real_internationals_v7.dart';
+import 'package:fnm/data/seed/seed_loader.dart';
 import 'package:fnm/data/seed/seed_source.dart';
 import 'package:fnm/domain/entities/enums.dart'
     show Confederation, PlayerPosition;
@@ -1523,10 +1524,7 @@ class DriftPlayerRepository implements PlayerRepository {
     // edited one as edited, an added one (no stored row) at all.
     var p = world?.player(id);
     if (p == null) {
-      final row = await (_db.select(
-        _db.players,
-      )..where((t) => t.id.equals(id))).getSingleOrNull();
-      p = row?.toDomain();
+      p = await _storedRow(id);
       // A core player the world removed is not in it, by id or otherwise;
       // nor is a fringe player a nation's fixed pool no longer holds.
       if (p != null && world != null) {
@@ -1581,12 +1579,83 @@ class DriftPlayerRepository implements PlayerRepository {
   }
 
   /// The nation's base (cycle-0) seeded rows, unaged.
+  ///
+  /// Reference data: only the seeder writes the table, so the rows are kept
+  /// per nation until [SeedLoader.playersGeneration] moves, and a screen that
+  /// resolves a hundred players by id (each reads his nation's rows) asks the
+  /// database once per nation instead of once per player. A fresh list each
+  /// call, in the stored order, exactly as the read hands it back.
   Future<List<Player>> _seededRows(int nationId) async {
+    final gen = SeedLoader.playersGeneration(_db);
+    if (gen != _seededGen) {
+      _seededByNation.clear();
+      _storedById.clear();
+      _seededGen = gen;
+    }
+    final kept = _seededByNation.remove(nationId);
+    if (kept != null) {
+      // Most recently used last.
+      _seededByNation[nationId] = kept;
+      return List.of(kept);
+    }
     final rows = await (_db.select(
       _db.players,
     )..where((t) => t.nationId.equals(nationId))).get();
-    return rows.map((r) => r.toDomain()).toList();
+    final players = rows.map((r) => r.toDomain()).toList();
+    // Kept only when no write moved the table while it was read.
+    if (SeedLoader.playersGeneration(_db) == gen && _seededGen == gen) {
+      _seededByNation[nationId] = List.unmodifiable(players);
+      if (_seededByNation.length > _seededNationsKept) {
+        _seededByNation.remove(_seededByNation.keys.first);
+      }
+    }
+    return players;
   }
+
+  /// The stored row of player [id] (null when there is none), unaged: kept
+  /// like [_seededRows], since a record board resolves the same men again
+  /// and again and every identity read asks for its row twice (the man as
+  /// he is, then at his settled club season).
+  Future<Player?> _storedRow(int id) async {
+    final gen = SeedLoader.playersGeneration(_db);
+    if (gen != _seededGen) {
+      _seededByNation.clear();
+      _storedById.clear();
+      _seededGen = gen;
+    }
+    if (_storedById.containsKey(id)) {
+      final kept = _storedById.remove(id);
+      _storedById[id] = kept;
+      return kept;
+    }
+    final row = await (_db.select(
+      _db.players,
+    )..where((t) => t.id.equals(id))).getSingleOrNull();
+    final p = row?.toDomain();
+    if (SeedLoader.playersGeneration(_db) == gen && _seededGen == gen) {
+      _storedById[id] = p;
+      if (_storedById.length > _storedRowsKept) {
+        _storedById.remove(_storedById.keys.first);
+      }
+    }
+    return p;
+  }
+
+  /// [_storedRow] per player id, least recently used first.
+  final Map<int, Player?> _storedById = {};
+
+  /// How many rows [_storedRow] keeps (well under a MB).
+  static const int _storedRowsKept = 2048;
+
+  /// [_seededRows] per nation, least recently used first.
+  final Map<int, List<Player>> _seededByNation = {};
+
+  /// The [SeedLoader.playersGeneration] [_seededByNation] was read at.
+  int? _seededGen;
+
+  /// How many nations' rows [_seededRows] keeps: about a hundred players
+  /// each, so some 6,000 players (a couple of MB) at most.
+  static const int _seededNationsKept = 64;
 
   /// The base rows [careerId] reads for [nationId]: [_seededRows], except
   /// in a career on a custom world. There a squad the world has for the

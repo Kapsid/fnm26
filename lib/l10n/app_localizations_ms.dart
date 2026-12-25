@@ -10048,6 +10048,16 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String careerNationsCupThird(String league) {
+    return 'Liga $league · Tempat ketiga';
+  }
+
+  @override
+  String careerNationsCupFourth(String league) {
+    return 'Liga $league · Tempat keempat';
+  }
+
+  @override
   String careerNationsCupPlaced(String league, int position) {
     return 'Liga $league · #$position';
   }
@@ -11646,6 +11656,13 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get campaignVerdictContinue => 'Teruskan';
+
+  @override
+  String get campaignVerdictKeepPlaying => 'Teruskan bermain';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Kempen dipindahkan ke simpanan dan diteruskan sebagai kerjaya biasa. Matlamat kempen tidak dikira lagi.';
 
   @override
   String campaignProgressQualifying(String position) {
@@ -15556,6 +15573,28 @@ class AppLocalizationsMs extends AppLocalizations {
   String get editorPlayerClub => 'Kelab';
 
   @override
+  String get editorPlayerHistory => 'Sejarah antarabangsa';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'Penampilan dan gol yang sudah dimilikinya apabila kerjaya bermula. Dia meneruskan dari situ.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return '0 hingga $max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'Paling banyak $max untuk penampilan ini';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: penampilan mesti 0 hingga $caps dan gol 0 hingga $goals, paling banyak $perCap setiap perlawanan';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'Ejen bebas';
 
   @override
@@ -17544,6 +17583,39 @@ class AppLocalizationsMs extends AppLocalizations {
       'Jurulatih akan muncul selepas pertukaran musim seterusnya.';
 
   @override
+  String get mgrRankTab => 'Sepanjang zaman';
+
+  @override
+  String get mgrRankActive => 'Aktif';
+
+  @override
+  String get mgrRankColManager => 'Jurulatih';
+
+  @override
+  String get mgrRankColPoints => 'Mata';
+
+  @override
+  String get mgrRankColPlayed => 'Main';
+
+  @override
+  String get mgrRankColWinPct => 'Menang %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'ANDA #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Belum ada jurulatih untuk disenaraikan.';
+
+  @override
+  String get mgrRankNoMedals => 'Belum ada pingat.';
+
+  @override
+  String get mgrRankNote =>
+      'Disusun mengikut mata pingat berwajaran prestij kejohanan, kemudian gelaran, peratus menang dan perlawanan.';
+
+  @override
   String get editorSectionManagers => 'Pengurus';
 
   @override
@@ -19254,6 +19326,83 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get ncRouteLegendWaiting =>
       'Seterusnya, jika pasukan di hadapan terkeluar dari laluan ini';
+
+  @override
+  String get ncQueueProjection => 'Unjuran';
+
+  @override
+  String get ncQueueFinal => 'Sudah diundi';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Unjuran daripada kedudukan semasa: berubah selepas setiap pusingan sehingga kelayakan tamat.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Kelayakan sudah tamat dan undian play-off sudah dibuat: inilah pesertanya.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Tempat melalui Piala Negara-Negara: $count. Diberi dahulu kepada juara kumpulannya yang tidak menjuarai kumpulan kelayakan dan tidak menjadi naib juara, kemudian mengikut kedudukannya.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Tempat melalui Piala Negara-Negara: $count, selepas naib juara yang terlepas tempat terus. Diberi dahulu kepada juara kumpulan terbaiknya yang belum layak, kemudian mengikut kedudukannya.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Laluan $path milik Liga $league: dahulu juara kumpulannya yang belum layak, kemudian pasukan terbaik seterusnya, kemudian yang terbaik dari liga di bawah.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'Liga $league tiada laluan play-off pada kitaran ini.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'Tiada tempat play-off melalui Piala Negara-Negara pada kitaran ini.';
+
+  @override
+  String get ncQueueNoTables =>
+      'Piala Negara-Negara yang membawa ke play-off ini belum ada kedudukan.';
+
+  @override
+  String get ncQueueGroupWinner => 'Juara';
+
+  @override
+  String get ncQueueTagViaGroups => 'Melalui kumpulan';
+
+  @override
+  String get ncQueueTagOut => 'Keluar';
+
+  @override
+  String get ncQueueLegendHolds =>
+      'Ada tempat play-off melalui Piala Negara-Negara';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Layak terus atau tuan rumah: dilangkau, tempatnya beralih';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'Dalam play-off melalui kumpulan kelayakannya: dilangkau';
+
+  @override
+  String get ncQueueLegendOtherPath => 'Dalam laluan liga lain: dilangkau';
+
+  @override
+  String get ncQueueLegendOut => 'Di belakang tempat, mengikut keadaan semasa';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Terlepas';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: siapa yang beratur untuk tempat play-off, dan di mana pasukan kebangsaan anda.';
+  }
 
   @override
   String get statsTabHistory => 'Sejarah';
@@ -21497,6 +21646,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get studioBroadcastSeventies => 'Era 70-an';
 
   @override
+  String get studioBroadcastPaper => 'Kertas';
+
+  @override
   String get studioBroadcastApplied => 'Digunakan';
 
   @override
@@ -21966,6 +22118,14 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get historicPunditSurprise0 =>
       'Terus terang, saya tidak menjangkakannya. Saya fikir mereka tersingkir di suku akhir. Saya tidak pernah segembira ini kerana silap.';
+
+  @override
+  String get historicPunditSurpriseSemis =>
+      'Terus terang, saya tidak menjangkakannya. Saya fikir mereka tersingkir di separuh akhir. Saya tidak pernah segembira ini kerana silap.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Terus terang, saya tidak menjangkakannya. Saya fikir mereka pulang lama sebelum final. Saya tidak pernah segembira ini kerana silap.';
 
   @override
   String get historicPunditSurprise1 =>
@@ -22460,7 +22620,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Pakaian jurulatih · Bingkai kad · Tandatangan anda';
+      'Gaya rambut · Pakaian jurulatih · Bingkai kad · Tandatangan anda';
 
   @override
   String get studioManagerCard => 'Kad jurulatih anda';
@@ -22468,6 +22628,39 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'Pada kad jurulatih anda dan imej yang dikongsi. Bendera kewarganegaraan anda sentiasa kekal.';
+
+  @override
+  String get studioManagerFace => 'Wajah';
+
+  @override
+  String get studioFaceSkin => 'Warna kulit';
+
+  @override
+  String get studioFaceHair => 'Gaya rambut';
+
+  @override
+  String get studioFaceHairColour => 'Warna rambut';
+
+  @override
+  String get studioFaceBrows => 'Kening';
+
+  @override
+  String get studioFaceEyes => 'Mata';
+
+  @override
+  String get studioFaceNose => 'Hidung';
+
+  @override
+  String get studioFaceMouth => 'Mulut';
+
+  @override
+  String get studioFaceBeard => 'Janggut';
+
+  @override
+  String get studioFaceGlasses => 'Cermin mata';
+
+  @override
+  String get studioFaceLines => 'Jeragat dan kedutan';
 
   @override
   String get studioManagerOutfit => 'Pakaian';
@@ -23196,7 +23389,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Peninjau bakat melapor pada tahun 2 setiap kitaran, dan sekali-sekala lagi pada tahun 4 jika Pejabat Naturalisasi dibiayai dengan baik.';
+      'Peninjau bakat melapor sekali pada tahun 1 atau 2 setiap kitaran, dan sekali-sekala lagi pada tahun 3 atau 4 jika Pejabat Naturalisasi dibiayai dengan baik.';
 
   @override
   String get natzScoutPotential => 'Potensi';
@@ -23826,6 +24019,69 @@ class AppLocalizationsMs extends AppLocalizations {
       'Kali ini jarak yang menang. Jalan itu masih ada untuk sesiapa yang datang selepasmu.';
 
   @override
+  String get campaignKiribatiTitle => 'Burung Frigat';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, yang tidak pernah diterima badan dunia, menyertai Oceania dengan skuad amatur dari atolnya, selama dua puluh lima kitaran';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Tiga puluh tiga atol berselerak di sepanjang khatulistiwa, daratan yang cuma 800 kilometer persegi dan seluruh lautan di sekelilingnya. Kiribati sudah bermain bola sepak berdekad lamanya, tetapi hanya di sukan kepulauan Pasifik: badan dunia tidak pernah menerimanya. Kini Oceania membuka pintu. Skuadnya nelayan, guru dan pelaut yang bercuti, dan perlawanan di laman sendiri dimainkan di Bairiki, sebaling batu dari lagun. Dua puluh lima kitaran untuk memenangi perlawanan rasmi pertama, layak ke Piala Oceania dan suatu hari mara dari peringkat kumpulannya.';
+
+  @override
+  String get campaignKiribatiGoal => 'Raih kemenangan rasmi pertama Kiribati';
+
+  @override
+  String get campaignStars1Kiribati => 'Menangi perlawanan rasmi pertama';
+
+  @override
+  String get campaignStars2Kiribati => 'Layak ke Piala Oceania';
+
+  @override
+  String get campaignStars3Kiribati =>
+      'Mara dari peringkat kumpulan di Piala Oceania';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Di setiap atol dari Tarawa hingga Kiritimati, radio dikuatkan habis. Burung Frigat sudah terbang.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Lautan itu luas dan jalannya panjang. Generasi seterusnya akan belayar dari tempat kau berhenti.';
+
+  @override
+  String get campaignBaliTitle => 'Pulau Dewata';
+
+  @override
+  String get campaignBaliTwist =>
+      'Bali, wilayah Indonesia yang dibangunkan oleh pelabur asing, menyertai Asia selama sepuluh kitaran';
+
+  @override
+  String get campaignBaliIntro =>
+      'Kuil, sawah bertingkat dan ombak. Bali ialah pulau paling terkenal di Indonesia, tetapi tidak pernah mempunyai pasukan sendiri. Kini ia menyertai Asia di samping Indonesia, sedikit lemah berbanding pasukan kebangsaan, dan pelabur asing telah mencurahkan wang ke dalam persekutuannya. Akademi dan pejabatnya bermula pada tahap 3 dan 4, sedangkan pasukan sedudukan dengannya bermula pada tahap 2. Namun hadiah ini tidak kekal: bangunan tanpa dana akan merosot seperti yang lain. Perlawanan di tempat sendiri dimainkan di Gianyar, di kaki gunung berapi. Sepuluh kitaran untuk menjuarai Kejohanan Asia Tenggara, layak ke Kejohanan Dunia dan menjuarai Kejohanan Asia.';
+
+  @override
+  String get campaignBaliGoal => 'Bawa Bali menjuarai Kejohanan Asia Tenggara';
+
+  @override
+  String get campaignStars1Bali => 'Juarai Kejohanan Asia Tenggara';
+
+  @override
+  String get campaignStars2Bali => 'Layak ke pusingan akhir Kejohanan Dunia';
+
+  @override
+  String get campaignStars3Bali => 'Juarai Kejohanan Asia';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'Dari Denpasar hingga Singaraja, gamelan dimainkan sehingga lewat malam. Pulau Dewata ada wira-wiranya.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'Wang pelabur sudah habis dan pulau ini masih menunggu. Pasukan seterusnya akan bermula daripada apa yang kau bina.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours jam di udara sebelum perlawanan';
   }
@@ -23880,6 +24136,46 @@ class AppLocalizationsMs extends AppLocalizations {
   String get studioCardsResetFace => 'Set semula';
 
   @override
+  String get studioCardsSignature => 'Tandatangan';
+
+  @override
+  String get studioCardsSignatureNone => 'Tiada';
+
+  @override
+  String get studioCardsSignatureLeft => 'Kiri';
+
+  @override
+  String get studioCardsSignatureCentre => 'Tengah';
+
+  @override
+  String get studioCardsSignatureRight => 'Kanan';
+
+  @override
+  String get studioCardsTeamCard => 'Kad pasukan';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Negara anda di sebuah kejohanan, pada kad melintang: stadium tuan rumah, sebelas utama dan perjalanan setakat ini.';
+
+  @override
+  String get studioCardsTeamOpen => 'Buat kad pasukan';
+
+  @override
+  String get studioCardsTeamChampionship => 'Kejohanan';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Sebelas utama';
+
+  @override
+  String get studioCardsTeamStillIn => 'Masih bersaing';
+
+  @override
+  String get studioCardsTeamOut => 'Tersingkir';
+
+  @override
+  String get studioCardsTeamCoach => 'Jurulatih';
+
+  @override
   String get studioCardsFlip => 'Terbalikkan';
 
   @override
@@ -23929,4 +24225,449 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'perlawanan yang belum dicabut undi';
+
+  @override
+  String get shirtNumberTitle => 'Nombor jersi';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Pilih nombor yang kosong, atau nombor yang diambil untuk ditukar dengan pemiliknya.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Nombor jersi $number';
+  }
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Jurulatih Terbaik $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) dinamakan Jurulatih Terbaik $year: tiada jurulatih pasukan kebangsaan yang mempunyai tahun lebih baik.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Anda dinamakan Jurulatih Terbaik $year. Tiada jurulatih pasukan kebangsaan yang mempunyai tahun lebih baik.';
+  }
+
+  @override
+  String get galaCatManager => 'Jurulatih Terbaik';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gelaran',
+      one: '1 gelaran',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return 'Naik $places anak tangga dalam ranking';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points mata';
+  }
+
+  @override
+  String get coachYourVote => 'Undian anda';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Undian anda: $points mata';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Kertas undi anda untuk Pemain Terbaik $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Sebagai salah seorang jurulatih pasukan kebangsaan dunia, anda berhak mengundi. Pilih tiga teratas anda: 5, 3 dan 1 mata.';
+
+  @override
+  String get ballotCast => 'Undi';
+
+  @override
+  String get ballotSkip => 'Jangan undi';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Dinamakan Jurulatih Terbaik di gala akhir tahun.';
+
+  @override
+  String get compSouthAsiaCup => 'Piala Asia Selatan';
+
+  @override
+  String get matchTinySouthAsia => 'AS Sel.';
+
+  @override
+  String get tourZoneSouthAsia => 'ASIA SELATAN';
+
+  @override
+  String get compEastAsiaCup => 'Piala Asia Timur';
+
+  @override
+  String get compCentralAsiaCup => 'Piala Asia Tengah';
+
+  @override
+  String get matchTinyEastAsia => 'AS Tim.';
+
+  @override
+  String get matchTinyCentralAsia => 'AS Teng.';
+
+  @override
+  String get tourZoneEastAsia => 'ASIA TIMUR';
+
+  @override
+  String get tourZoneCentralAsia => 'ASIA TENGAH';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return 'Anda menjuarai $cup sebagai pendahulu pusingan akhir di atas $opponent.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Liga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Terus ke suku akhir';
+
+  @override
+  String get tourNaSwissNote =>
+      'Kumpulan enam: setiap pasukan bermain empat perlawanan, dua di tempat sendiri dan dua di tempat lawan. Dua teratas mara ke suku akhir, tempat kelima dan keenam tersingkir ke bawah.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Final Liga $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Ranking';
+
+  @override
+  String get tourNaRankingTitle => 'Ranking Amerika Utara';
+
+  @override
+  String get tourNaRankingNote =>
+      'Ranking rantau sendiri untuk semua ahlinya, termasuk ahli bersekutu: keputusan empat tahun, ditimbang mengikut kepentingan dan kebaharuan. Ia menentukan liga, pot dan empat pilihan Liga A, serta pusingan awal kejohanan.';
+
+  @override
+  String get tourNaAssociate => 'Bersekutu';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Tempat kelima dan keenam Liga A menentang juara kumpulan dan naib juara terbaik Liga C. Pemenang mara ke pusingan awal kejohanan.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Pot dan pilihan mengikut ranking Amerika Utara.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Dua perlawanan menentang $opponent pada November. Pemenang mara ke Final Four pada Mac dan terus ke $finals; yang kalah ke pusingan awalnya.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Dua perlawanan menentang $opponent pada November. Pemenang mara ke pusingan awal $finals; perjalanan yang kalah berakhir di sini.';
+  }
+
+  @override
+  String get youthPyramidSortPromise => 'Prospek';
+
+  @override
+  String get youthPyramidFilters => 'Penapis';
+
+  @override
+  String get youthPyramidAnyStars => 'Sebarang potensi';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Bintang: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Pemain melonjak';
+
+  @override
+  String get youthPyramidWatchedOnly => 'Dalam senarai pantauan saya';
+
+  @override
+  String get youthPyramidClearFilters => 'Kosongkan penapis';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Tiada siapa di tahap ini sepadan dengan penapis itu.';
+
+  @override
+  String get youthPyramidAscending => 'Menaik';
+
+  @override
+  String get youthPyramidDescending => 'Menurun';
+
+  @override
+  String get scheduleYouthCompU21 => 'Benua B-21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Benua B-19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'Dunia B-20';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tiket daripada $count perlawanan di tempat sendiri',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Kos penganjuran perlawanan';
+
+  @override
+  String get hubStadiumUpkeep => 'Penyelenggaraan stadium';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Dihadkan kepada $cap, satu perlima dana pusat';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Kira-kira $amount setiap perlawanan sampai kepada persekutuan; baki hasil tiket membiayai penganjurannya. Penyelenggaraan stadium ditolak pada akhir kitaran.';
+  }
+
+  @override
+  String st2NetToFederation(String amount) {
+    return '$amount untuk persekutuan';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Merosot dari tahap $level: bajet jabatan kurang $amount kitaran ini untuk mengekalkannya';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'Untuk membida sendirian:';
+
+  @override
+  String get regionalBidSectionTitle => 'Tuan rumah piala serantau';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Bidaan dibuka pada $date.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Bidaan dibuka sehingga $date.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'Tuan rumah diumumkan pada $date.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'Ahli piala bergilir menjadi tuan rumah, dan yang seterusnya dalam giliran menjadi tuan rumah melainkan bidaan memenangi hak itu. Stadium anda memberi peluang permulaan dan wang menambahnya. Taruhan dibayar sekarang, menang atau tidak.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Jika menang, piala dimainkan di stadium anda: perlawanan anda di laman sendiri, geran sekali sahaja $amount serta-merta, dan hasil tiket setiap perlawanan selepas piala tamat.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Jika menang, anda menjadi tuan rumah bersama $nation: bahagian anda daripada geran, $amount, serta-merta, dan separuh hasil tiket selepas piala tamat.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Piala ini pernah dianjurkan oleh dua jiran bersama. Bida dengan ahli lain: stadium kedua-dua negara dikira, dan jika menang, kedua-duanya menjadi tuan rumah.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Bidaan menang. Tuan rumah: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Bidaan kalah. Tuan rumah: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'Giliran anda dalam putaran: anda menjadi tuan rumah edisi ini.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'Piala akan dimainkan di stadium kita dan kita bermain di laman sendiri. Geran tuan rumah sekali sahaja sebanyak $amount kini dalam dana persekutuan, dan hasil tiket menyusul selepas piala tamat.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts akan menganjurkan piala bersama dan kita bermain di laman sendiri. Bahagian kita daripada geran, $amount, kini dalam dana persekutuan, dan separuh hasil tiket kita menyusul selepas piala tamat.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Pendapatan tuan rumah: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Perlawanan dianjurkan: $count. Hasil tiket untuk persekutuan: $amount.';
+  }
+
+  @override
+  String get teamU23Label => 'B-23';
+
+  @override
+  String get compSummerGames => 'Sukan Musim Panas';
+
+  @override
+  String get summerGamesGold => 'Emas';
+
+  @override
+  String get summerGamesSilver => 'Perak';
+
+  @override
+  String get summerGamesBronze => 'Gangsa';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Sukan Musim Panas $year: pingat';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Sukan Musim Panas $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Emas: $gold. Perak: $silver. Gangsa: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Cabutan Sukan Musim Panas';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: enam belas pasukan B-23 dalam empat kumpulan';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => 'Pilih skuad untuk Sukan Musim Panas';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'Pemain B-23 dan paling banyak $max pemain senior, jumlah 18';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Pemain senior: $count daripada $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Senior';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Paling banyak $max pemain senior.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Kejohanan bola sepak Sukan Musim Panas: setiap empat tahun, 16 pasukan B-23 dengan paling banyak $max pemain senior setiap satu. Tidak dikira dalam ranking dunia.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Bola sepak Sukan Musim Panas dimatikan dalam kerjaya ini. Hidupkan dalam Tetapan: ia bermula pada kitaran seterusnya.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Bola sepak Sukan Musim Panas bermula pada kitaran seterusnya.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Tuan rumah dan pasukan terbaik kejohanan benua B-21 $year layak.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Pilih skuad';
+
+  @override
+  String get summerGamesNotQualified =>
+      'Pasukan anda tidak layak ke edisi ini.';
+
+  @override
+  String get summerGamesNoHistory => 'Belum ada edisi dimainkan.';
+
+  @override
+  String get settingsCareerHeading => 'Kerjaya ini';
+
+  @override
+  String get settingsSummerGamesTitle => 'Bola sepak Sukan Musim Panas';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'Kejohanan B-23 setiap empat tahun, dua tahun selepas Kejohanan Dunia. Perubahan berkuat kuasa mulai kitaran seterusnya.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'Agregat $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'Agregat';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return 'Perlawanan 1 $score';
+  }
+
+  @override
+  String get matchTieRule => 'Agregat seri: masa tambahan, kemudian penalti';
+
+  @override
+  String matchTieThrough(String code) {
+    return '$code mara';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return '$code mara menerusi penalti $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return '$code mara selepas masa tambahan';
+  }
 }

@@ -229,6 +229,7 @@ NationsCupData fakeNationsCup(int playerNationId) {
     roundOf16: const [],
     quarters: const [],
     semis: const [],
+    thirdPlace: const [],
     finalFx: const [],
     honours: const [],
     scorers: const [],
@@ -242,6 +243,10 @@ NationsCupData fakeNationsCup(int playerNationId) {
     hasPlayoffs: false,
     playoffLegs: const [],
     quarterLegs: const [],
+    na27: false,
+    naSeeds: const [],
+    playInLegs: const [],
+    lowerFinals: const {},
   );
 }
 
@@ -387,6 +392,7 @@ NationsCupData fakeAfricanNationsCup(int playerNationId) {
     roundOf16: const [],
     quarters: const [],
     semis: const [],
+    thirdPlace: const [],
     finalFx: const [],
     honours: const [],
     scorers: const [],
@@ -400,5 +406,9 @@ NationsCupData fakeAfricanNationsCup(int playerNationId) {
     hasPlayoffs: false,
     playoffLegs: const [],
     quarterLegs: const [],
+    na27: false,
+    naSeeds: const [],
+    playInLegs: const [],
+    lowerFinals: const {},
   );
 }

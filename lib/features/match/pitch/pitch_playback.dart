@@ -232,9 +232,15 @@ class PitchPlayback {
       for (final m in w.moments) {
         switch (m) {
           case ShotMoment(:final goalEventIndex) when valid(goalEventIndex):
-            // As the ball goes in; a window played before a resumed
-            // script began has no cues, and its end is safe.
-            out[goalEventIndex!] = cue(w, {PitchCueKind.goal}) ?? w.end;
+            // As the ball goes in. A window played before a resumed
+            // script began has no cues: its goal went in on the old
+            // picture, so it is in from the start. (At its end, a window
+            // the new pacing has running on past the start, after a change
+            // of speed, took the goal off the score at the swap and put it
+            // back up to a second later, with no ball going in.)
+            out[goalEventIndex!] =
+                cue(w, {PitchCueKind.goal}) ??
+                (w.start < s.start - 1e-9 ? math.min(w.end, s.start) : w.end);
           case FoulMoment(:final cardEventIndex) when valid(cardEventIndex):
             out[cardEventIndex!] =
                 cue(w, {PitchCueKind.yellowCard, PitchCueKind.redCard}) ??

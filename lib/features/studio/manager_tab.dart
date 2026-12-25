@@ -14,6 +14,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/domain/services/profanity/profanity_filter.dart';
 import 'package:fnm/features/studio/manager_look_widgets.dart';
+import 'package:fnm/features/studio/pack_emblem.dart';
 import 'package:fnm/features/studio/studio_manager.dart';
 import 'package:fnm/features/studio/studio_theme.dart';
 import 'package:fnm/features/studio/supporter_tag.dart';
@@ -29,6 +30,20 @@ String managerOutfitName(AppLocalizations l, ManagerOutfit o) => switch (o) {
   ManagerOutfit.puffer => l.studioOutfitPuffer,
   ManagerOutfit.waistcoat => l.studioOutfitWaistcoat,
 };
+
+String managerFacePartName(AppLocalizations l, ManagerFacePart p) =>
+    switch (p) {
+      ManagerFacePart.skin => l.studioFaceSkin,
+      ManagerFacePart.hair => l.studioFaceHair,
+      ManagerFacePart.hairColour => l.studioFaceHairColour,
+      ManagerFacePart.brows => l.studioFaceBrows,
+      ManagerFacePart.eyes => l.studioFaceEyes,
+      ManagerFacePart.nose => l.studioFaceNose,
+      ManagerFacePart.mouth => l.studioFaceMouth,
+      ManagerFacePart.beard => l.studioFaceBeard,
+      ManagerFacePart.glasses => l.studioFaceGlasses,
+      ManagerFacePart.lines => l.studioFaceLines,
+    };
 
 String managerFrameName(AppLocalizations l, ManagerFrame f) => switch (f) {
   ManagerFrame.plain => l.studioFramePlain,
@@ -68,6 +83,13 @@ class StudioManagerTab extends ConsumerStatefulWidget {
   static const Key signatureLockKey = Key('studio.manager.signatureLock');
   static const Key textKey = Key('studio.manager.signatureText');
   static const Key clearKey = Key('studio.manager.signatureClear');
+  static const Key faceKey = Key('studio.manager.face');
+  static Key facePartKey(ManagerFacePart p) =>
+      Key('studio.manager.facePart.${p.name}');
+  static Key faceOptionKey(ManagerFacePart p, int i) =>
+      Key('studio.manager.face.${p.name}.$i');
+  static Key faceLockKey(ManagerFacePart p, int i) =>
+      Key('studio.manager.faceLock.${p.name}.$i');
   static Key outfitKey(ManagerOutfit o) =>
       Key('studio.manager.outfit.${o.name}');
   static Key outfitLockKey(ManagerOutfit o) =>
@@ -161,7 +183,12 @@ class _StudioManagerTabState extends ConsumerState<StudioManagerTab> {
                   }
                   unawaited(applyManagerOutfit(ref, o));
                 },
-                child: ManagerPortrait(outfit: o, accent: accent, size: 64),
+                child: ManagerPortrait(
+                  outfit: o,
+                  accent: accent,
+                  size: 64,
+                  face: look.face,
+                ),
               ),
           ],
         ),
@@ -340,6 +367,19 @@ class _StudioManagerTabState extends ConsumerState<StudioManagerTab> {
             ],
           ),
         ],
+        // The face last: the longest section, each part a row of its own.
+        const SizedBox(height: AppSpacing.md + 4),
+        Text(l.studioManagerFace.toUpperCase(), style: label),
+        const SizedBox(height: 10),
+        _FacePicker(
+          key: StudioManagerTab.faceKey,
+          stored: ref.watch(storedManagerFaceProvider),
+          shown: look.face,
+          perks: perks,
+          accent: accent,
+          onPick: (face) => unawaited(applyManagerFace(ref, face)),
+          onLocked: widget.onOpenSupport,
+        ),
       ],
     );
   }
@@ -374,7 +414,11 @@ class _CardPreview extends ConsumerWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ManagerPortrait(outfit: look.outfit, accent: accent),
+            ManagerPortrait(
+              outfit: look.outfit,
+              accent: accent,
+              face: look.face,
+            ),
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Column(
@@ -425,6 +469,207 @@ class _CardPreview extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// The face: a row of its parts (skin, hair, hair colour, brows...) and,
+/// under it, the picked part's options. Skin and hair colour are flat
+/// swatches; every other part shows the manager's head with that option
+/// in place. An option the pack does not cover is faded with the pack's
+/// badge, and tapping it opens the Support tab.
+class _FacePicker extends StatefulWidget {
+  const _FacePicker({
+    required this.stored,
+    required this.shown,
+    required this.perks,
+    required this.accent,
+    required this.onPick,
+    required this.onLocked,
+    super.key,
+  });
+
+  /// The face as made (what a pick changes).
+  final ManagerFace stored;
+
+  /// The face as the card shows it (what each option is drawn on, and
+  /// what is marked picked).
+  final ManagerFace shown;
+  final SupporterPerks perks;
+  final Color accent;
+  final ValueChanged<ManagerFace> onPick;
+  final VoidCallback onLocked;
+
+  @override
+  State<_FacePicker> createState() => _FacePickerState();
+}
+
+class _FacePickerState extends State<_FacePicker> {
+  ManagerFacePart _part = ManagerFacePart.skin;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final w = widget;
+    final part = _part;
+    final name = managerFacePartName(l, part);
+    final order = part == ManagerFacePart.skin
+        ? managerSkinOrder
+        : List<int>.generate(part.count, (i) => i);
+    Widget swatch(Color c) => Container(
+      width: 30,
+      height: 30,
+      decoration: BoxDecoration(
+        color: c,
+        border: Border.all(color: AppColors.outlineVariant),
+      ),
+    );
+    Widget of(int i) => switch (part) {
+      ManagerFacePart.skin => swatch(kManagerSkins[i]),
+      ManagerFacePart.hairColour => swatch(kManagerHairColours[i]),
+      _ => ManagerHead(
+        face: w.shown.withPart(part, i),
+        accent: w.accent,
+        size: 44,
+      ),
+    };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(
+          height: 36,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: ManagerFacePart.values.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 6),
+            itemBuilder: (context, k) {
+              final p = ManagerFacePart.values[k];
+              final on = p == part;
+              return Semantics(
+                button: true,
+                selected: on,
+                child: InkWell(
+                  key: StudioManagerTab.facePartKey(p),
+                  onTap: () => setState(() => _part = p),
+                  child: Container(
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    decoration: BoxDecoration(
+                      color: on ? AppColors.ySilver : null,
+                      border: on
+                          ? null
+                          : Border.all(color: AppColors.outlineVariant),
+                    ),
+                    child: Text(
+                      managerFacePartName(l, p).toUpperCase(),
+                      maxLines: 1,
+                      softWrap: false,
+                      style: AppTypography.labelSmall.copyWith(
+                        fontSize: 10,
+                        letterSpacing: 0.8,
+                        color: on
+                            ? AppColors.surfaceContainerLow
+                            : AppColors.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        SizedBox(
+          height: 52,
+          child: ListView.separated(
+            key: ValueKey(part),
+            scrollDirection: Axis.horizontal,
+            itemCount: order.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 6),
+            itemBuilder: (context, k) {
+              final i = order[k];
+              final allowed = managerFaceOptionAllowed(part, i, w.perks);
+              return _FaceOption(
+                key: StudioManagerTab.faceOptionKey(part, i),
+                lockKey: StudioManagerTab.faceLockKey(part, i),
+                label: '$name ${k + 1}',
+                selected: w.shown[part] == i,
+                locked: !allowed,
+                onTap: () {
+                  if (!allowed) {
+                    w.onLocked();
+                    return;
+                  }
+                  w.onPick(w.stored.withPart(part, i));
+                },
+                child: of(i),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// One option of a face part: a square tile, outlined, heavier when
+/// picked, faded with the pack's badge in its corner while locked.
+class _FaceOption extends StatelessWidget {
+  const _FaceOption({
+    required this.label,
+    required this.selected,
+    required this.locked,
+    required this.onTap,
+    required this.child,
+    required this.lockKey,
+    super.key,
+  });
+
+  final String label;
+  final bool selected;
+  final bool locked;
+  final VoidCallback onTap;
+  final Widget child;
+  final Key lockKey;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    selected: selected,
+    label: label,
+    child: InkWell(
+      onTap: onTap,
+      child: Container(
+        width: 52,
+        height: 52,
+        decoration: BoxDecoration(
+          color: AppColors.surfaceContainer,
+          border: Border.all(
+            width: selected ? 2 : 1,
+            color: selected ? AppColors.ySilver : AppColors.outlineVariant,
+          ),
+        ),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Opacity(opacity: locked ? 0.4 : 1, child: child),
+            if (locked)
+              Positioned(
+                right: 1,
+                bottom: 1,
+                // The pack's own emblem, small: the badge the other
+                // locked tiles carry, in a corner.
+                child: PackEmblem(
+                  SupporterPack.manager,
+                  key: lockKey,
+                  size: 16,
+                  showName: false,
+                  frame: false,
+                ),
+              ),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 /// Tiles laid out in as many equal columns as fit at [minTileWidth].

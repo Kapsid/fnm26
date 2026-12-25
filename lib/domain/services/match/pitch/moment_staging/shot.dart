@@ -4,6 +4,24 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 part of '../moment_staging.dart';
 
+/// A shot is blocked only by a man in its way: within this of the ball
+/// (a foot stuck out as it is struck) ...
+const double _blockNear = 1.5;
+
+/// ... or further off with the angle between him and the goal, seen from
+/// the ball, no wider than this cosine's (about 40 degrees) ...
+const double _blockInLine = 0.77;
+
+/// ... or, with nobody so square in its way, this one's (about 70).
+const double _blockRoughly = 0.34;
+
+/// The furthest from the ball a man in its line is struck into instead of
+/// the one picked first (the audits' open-play reach).
+const double _blockLineReach = 6.4;
+
+/// How fast a man off a shot's line lunges across into it to block it.
+const double _lungeSpeed = 7.5;
+
 /// A shot from the moment it is struck: where it goes for its outcome, what
 /// the keeper and a blocker do, and how its ending hands the ball on.
 class _Shot {
@@ -26,6 +44,10 @@ class _Shot {
   double struckAt = 0;
   int? keeper;
   int? blocker;
+
+  /// Where [blocker] lunges to, across into the shot's line, when he was
+  /// off it as it was struck.
+  Offset2? lungeTo;
 
   Offset2? keeperTo;
   double keeperSpeed = 8.8;
@@ -847,14 +869,37 @@ class _Shot {
         // Whoever is nearest in its path: the man sent to block it, or one
         // closer still.
         final cand = pickBlocker(now, b);
+        final ahead = (p.goal - b).unit;
+        // How far off the line to goal a man stands, seen from the ball:
+        // the cosine of the angle (1: dead in line).
+        double inLine(int? id) {
+          final q = id == null ? null : now.players[id];
+          if (q == null) return -1;
+          final rel = q - b;
+          final len = rel.length;
+          if (len < 1e-6) return 1;
+          return (rel.x * ahead.x + rel.y * ahead.y) / len;
+        }
+
         double away(int? id) {
           final q = id == null ? null : now.players[id];
           if (q == null) return double.infinity;
           final rel = q - b;
-          final ahead = (p.goal - b).unit;
           final along = rel.x * ahead.x + rel.y * ahead.y;
           return along < 0.3 ? double.infinity : q.distanceTo(b);
         }
+
+        // Never off a man further from goal than the ball.
+        bool goalSide(int id) =>
+            p.depthOf(now.players[id]!) >= p.depthOf(b) - 0.3;
+
+        // In the shot's way: a foot stuck out right by the ball, or a man
+        // in its line to goal. A block off a man out of its way sent the
+        // ball off sideways (player report, 1.2.2: "they shoot the ball in
+        // a totally different direction").
+        bool inWay(int? id, double cos) =>
+            away(id) < double.infinity &&
+            (away(id) <= _blockNear || inLine(id) >= cos);
 
         // (A chance timed to its plain length keeps the man it was struck
         // at: see `_OpenShotPlan._blockerAhead`.)
@@ -862,6 +907,26 @@ class _Shot {
         final kept = pl is _OpenShotPlan && pl._plain && blocker != null;
         if (!kept && (blocker == null || away(cand) < away(blocker))) {
           blocker = cand;
+        }
+        // The man in its way, the nearest in line first; else the nearest
+        // as before (never the keeper while a defender can block it).
+        final was = blocker;
+        if (was == null || !goalSide(was) || !inWay(was, _blockInLine)) {
+          for (final cos in [_blockInLine, _blockRoughly]) {
+            int? best;
+            for (final id in p.available(now, p.opp)) {
+              if (now.keepers.contains(id) ||
+                  !goalSide(id) ||
+                  !inWay(id, cos)) {
+                continue;
+              }
+              if (best == null || away(id) < away(best)) best = id;
+            }
+            if (best != null && away(best) <= _blockLineReach) {
+              blocker = best;
+              break;
+            }
+          }
         }
         final bk = blocker;
         if (bk == null) {
@@ -874,11 +939,32 @@ class _Shot {
             byPlayerId: by,
           );
         }
-        final d = b.distanceTo(now.players[bk]!);
+        final bp = now.players[bk]!;
+        final d = b.distanceTo(bp);
+        // Struck at goal, not at him: off its line (a free kick's wall
+        // apart), he lunges across into it, and it is charged down where
+        // he meets it.
+        Offset2? lunge;
+        var atLeast = 0.12;
+        if (wallDepth == null && d > _blockNear && inLine(bk) < _blockInLine) {
+          final rel = bp - b;
+          final along = math.max(rel.x * ahead.x + rel.y * ahead.y, 0.8);
+          final spot = b + ahead * along;
+          final across = spot.distanceTo(bp);
+          final to = bp + (spot - bp).unit * math.max(0.0, across - 0.35);
+          final need = across / _lungeSpeed + 0.08;
+          // (Only with the time for it: else struck at him as before.)
+          if (arr(b.distanceTo(to), v, atLeast: need) - t >= need - 1e-6) {
+            lunge = to;
+            atLeast = math.max(atLeast, need);
+            lungeTo = lunge;
+          }
+        }
         return KickAction(
           shot: true,
           toPlayerId: bk,
-          arriveAt: arr(d, v, atLeast: 0.12),
+          leadTo: lunge,
+          arriveAt: arr(b.distanceTo(lunge ?? bp), v, atLeast: atLeast),
           // A free kick is struck up into the wall as it jumps, not along
           // the grass at its feet.
           peak: fromHeight > 1 ? 0 : (wallDepth != null ? 0.3 : 0.2),
@@ -910,6 +996,9 @@ class _Shot {
       return (target: keeperTo!, maxSpeed: keeperSpeed);
     }
     if (id == blocker && now.flight != null) {
+      final to = lungeTo;
+      // Across into its line, or standing his ground in it.
+      if (to != null) return (target: to, maxSpeed: _lungeSpeed);
       return (target: now.players[id]!, maxSpeed: 0);
     }
     return null;
@@ -1061,13 +1150,33 @@ class _Shot {
         if (car == null || deflectDone) return null;
         deflectDone = true;
         if (p.owedSide(now) == p.opp) return _blockedAway(t, now, car);
-        // It breaks back to an attacker.
+        // It breaks back to an attacker: out of the box to a man arriving
+        // in support, never back to the one who struck it. (Player report,
+        // 1.2.2: "it randomly stops in a clear chance": broken back to the
+        // shooter 12 m out, he stood on it, alone in front of goal, until
+        // the moment ran out.)
         final cp = now.players[car]!;
-        final mates = p.available(now, p.side).where((id) {
+        bool near(int id, double from, double to) {
           final d = now.players[id]!.distanceTo(cp);
-          return d >= 3 && d <= 20;
-        }).toList();
-        final to = p.nearest(now, mates, cp);
+          return d >= from && d <= to;
+        }
+
+        final others = p
+            .available(now, p.side)
+            .where((id) => id != m.shooterId && !now.keepers.contains(id))
+            .toList();
+        final out = [
+          for (final id in others)
+            if (near(id, 4, 25) &&
+                p.depthOf(now.players[id]!) < p.depthOf(cp) - 2)
+              id,
+        ];
+        final to =
+            p.nearest(now, out, cp) ??
+            p.nearest(now, [
+              for (final id in others)
+                if (near(id, 3, 20)) id,
+            ], cp);
         if (to == null) return null;
         final d = now.players[to]!.distanceTo(cp);
         return KickAction(
@@ -1613,15 +1722,41 @@ enum _Spot {
 
 /// Where in [zone] a shot from it is struck, for the side attacking [dir]
 /// in [p]'s frame.
-Offset2 _strikePoint(_Plan p, PitchZone zone) {
+///
+/// A [goal] from the edge of the box is struck from its near side, 16.7
+/// to 21 m out (now and then just past it), the rest of the zone's shots
+/// from anywhere in it out to 25 m: the closer in, the likelier a strike
+/// from there goes in (player report, 1.2.3: "very often goals from long
+/// range, very few from the edge of the box"; drawn from all of it, the
+/// zone's goals read as strikes from distance).
+///
+/// In [openPlay] a shot from the six-yard box is struck from well inside
+/// it, 2.4 to 4.2 m out, goal or not (1.2.3: struck from its edge, a
+/// stride short put a quarter of the engine's six-yard goals on the
+/// penalty spot in the picture); one to be blocked from its edge, with
+/// room for the man who blocks it (and a goal ruled out, its celebration
+/// off the line, and a header, where its cross reaches him in time), and a
+/// set piece's man who meets it there is placed by its own stager.
+Offset2 _strikePoint(
+  _Plan p,
+  PitchZone zone, {
+  bool goal = false,
+  bool openPlay = false,
+}) {
   final r = p.rng;
   double between(double lo, double hi) => lo + (hi - lo) * r.nextDouble();
   final (depth, lat) = switch (zone) {
-    PitchZone.sixYard => (between(99.5, 101), between(-3.5, 3.5)),
+    PitchZone.sixYard =>
+      openPlay
+          ? (between(100.8, 102.6), between(-3, 3))
+          : (between(99.5, 101), between(-3.5, 3.5)),
     PitchZone.boxCentre => (between(90.5, 96), between(-5.5, 5.5)),
     PitchZone.boxLeft => (between(90, 97.5), between(-15, -7)),
     PitchZone.boxRight => (between(90, 97.5), between(7, 15)),
-    PitchZone.edgeOfBox => (between(81.5, 87.5), between(-9, 9)),
+    PitchZone.edgeOfBox =>
+      goal
+          ? (between(84, 88.3), between(-7, 7))
+          : (between(81.5, 87.5), between(-9, 9)),
     PitchZone.longRange => (between(72, 80), between(-11, 11)),
     PitchZone.wideLeft => (between(88, 96), between(-23, -17)),
     PitchZone.wideRight => (between(88, 96), between(17, 23)),
@@ -1703,7 +1838,19 @@ class _OpenShotPlan extends _Plan {
 
   _OpenShotPlan(StagingContext c, this.m) : super(c, m.teamNationId) {
     shot = _Shot(this, m);
-    zone = _strikePoint(this, m.zone);
+    zone = _strikePoint(
+      this,
+      m.zone,
+      goal: m.outcome.inNet,
+      // (A block needs a man goal-side of it: from the edge of the six. So
+      // does a goal the video referee rules out: its celebration, which
+      // is no goal's, stays off the goal line. A header is met where its
+      // cross can reach him in time.)
+      openPlay:
+          !m.header &&
+          m.outcome != ShotOutcome.blocked &&
+          m.outcome != ShotOutcome.disallowed,
+    );
     shot.anchor = zone;
     final e = c.entry;
     final a = m.assistId;
@@ -1996,6 +2143,21 @@ class _OpenShotPlan extends _Plan {
   /// On a run with the ball ([_Route.carry]): the defender who steps in to
   /// stop him and is taken on and left behind. Display only.
   int? beaten;
+
+  /// When a blocked chance's shot fell due with nobody yet in its way
+  /// (see [_blockWait]).
+  double? _blockWaitFrom;
+
+  /// The longest a blocked chance's shot waits, due, for its blocker to
+  /// get across into its line.
+  static const double _blockWait = 0.45;
+
+  /// On a lay-off ([_Route.layOff]): the defender tight on the back of the
+  /// man holding it up, goal-side of him, until he lays it back. Display
+  /// only. (Player report, 1.2.2: with nobody on him, the man laying it
+  /// off stood 14 m out in front of goal with only the keeper to beat, and
+  /// played it back for a shot from further out.)
+  int? layOffMarker;
   int stage = 0;
   double? routeFrom;
 
@@ -2194,6 +2356,11 @@ class _OpenShotPlan extends _Plan {
   /// open play before it given a chance to bring the ball there first.
   static const double _plainCutLead = 2.6;
 
+  /// The least time to its deadline a goal's move with a set-up man must
+  /// have for a cut to it to start a run in: his carry ([_setUpCarry]),
+  /// his ball in and the scorer's touch.
+  static const double _setUpRunRoom = 2.2;
+
   /// How long after a cut to a goal's move the set-up man carries the
   /// ball before he plays it in.
   static const double _setUpCarry = 1.0;
@@ -2224,7 +2391,14 @@ class _OpenShotPlan extends _Plan {
     // left for the run: struck from where the cut finds him, whatever it
     // ends in. A goal's window ran on past the plain length and gave it
     // the time; a blocked shot's ran out with the man still running in.)
-    final run = _goalRun && !(_plain && pEnd - now.t < _plainRunRoom);
+    // (Nor, with a team-mate to set it up, without the time for his
+    // carry and his ball in before it falls due: struck at the deadline
+    // short of its spot, a tap-in was drawn from 18 m, 1.2.3.)
+    final setUpRun = assister != null && !keeperAssist && !m.header;
+    final run =
+        _goalRun &&
+        !(_plain && pEnd - now.t < _plainRunRoom) &&
+        (!setUpRun || deadline - now.t >= _setUpRunRoom);
     // A ball in behind, a one-two or a cut-back the move was making: the
     // picture cuts to it being made, as when it is cut to from the start.
     if (run &&
@@ -2275,8 +2449,25 @@ class _OpenShotPlan extends _Plan {
       ).where((o) => !now.keepers.contains(o));
       marker = nearest(now, defs, zone);
     }
-    final back = setUp ? (run ? 17.0 : 10.0) : (run ? 12.0 : 2.0);
-    final spot = setUp && keeperAssist
+    final back = setUp ? (run ? 17.0 : 10.0) : (run ? _runBack(now.t) : 2.0);
+    // A chance in the six-yard box set up by a team-mate (a goal or not,
+    // so neither tells): pulled back to the scorer from by the byline, the
+    // ball behind him so he can stand inside the six onside and turn it in
+    // (set up from in front of him, the cut held him back onside, ten
+    // metres out: 1.2.3, "too few goals from the six-yard box"). On a run,
+    // he picks it up in the channel and takes it to the byline first (see
+    // [_pullBack]).
+    final pullBack = setUp && !keeperAssist && m.zone == PitchZone.sixYard;
+    _pullBack = pullBack;
+    final flank = latOf(zone) >= 0 ? 1.0 : -1.0;
+    final spot = pullBack
+        ? run
+              ? at(_goalLine - 9, flank * (14 + 3 * _mixed(167)))
+              : at(
+                  _goalLine - 1.4 - 1.2 * _mixed(163),
+                  flank * (11 + 4 * _mixed(167)),
+                )
+        : setUp && keeperAssist
         // A keeper sets it up from his own area.
         ? at(14, latOf(zone) * 0.3)
         : at(
@@ -2308,13 +2499,17 @@ class _OpenShotPlan extends _Plan {
     // The man on the shooter, goal-side of where the cut puts him.
     final mk = marker;
     if (mk != null && !extra.containsKey(mk)) {
-      extra[mk] = _markSpot(spot);
+      extra[mk] = pullBack && !run
+          ? _pullBackMarkSpot(zone, spot)
+          : _markSpot(spot);
     }
     // The scorer up toward the zone, held onside by the cut itself.
     // (After a cut to a goal's move he makes his run as it is carried on,
     // and meets the ball on it.)
     if (setUp) {
-      extra[m.shooterId] = at(depthOf(zone) - (run ? 6 : 1), latOf(zone));
+      extra[m.shooterId] = pullBack && !run
+          ? zone
+          : at(depthOf(zone) - (run ? 6 : 1), latOf(zone));
     }
     _ownGoalMan(now, extra);
     return cutToPhase(
@@ -2326,6 +2521,31 @@ class _OpenShotPlan extends _Plan {
       carry: run,
     );
   }
+
+  /// A six-yard box chance's set-up man pulling it back from by the
+  /// byline (see [_phaseCut]): he takes it there before he plays it in.
+  /// (Its marker stands off the scorer toward the ball: goal-side of a man
+  /// three metres out he would stand in the net, and sprinted round there,
+  /// legs everywhere.)
+  bool _pullBack = false;
+
+  /// Where the man on a [_pullBack]'s scorer at [sp] stands, the ball at
+  /// [ball]: a stride off him toward the ball, to cut the pull-back out
+  /// (goal-side of a man three metres out he would stand in the net).
+  static Offset2 _pullBackMarkSpot(Offset2 sp, Offset2 ball) {
+    final d = ball - sp;
+    return d.length < 1e-6 ? sp : sp + d.unit * 2.2;
+  }
+
+  /// Where a [_pullBack]'s set-up man plays it back from.
+  Offset2 get _bylineSpot =>
+      at(_goalLine - 1.6, (latOf(zone) >= 0 ? 1.0 : -1.0) * 12);
+
+  /// How far short of its spot a man cut to on his run in with it picks
+  /// the ball up at [t]: as far as he can carry it at a marked man's pace
+  /// before it is due, never more than 12 m.
+  double _runBack(double t) =>
+      (0.8 * 4.6 * (deadline - t)).clamp(5.0, 12.0).toDouble();
 
   @override
   BallAction? ball(double t, ScriptState now) {
@@ -2553,8 +2773,37 @@ class _OpenShotPlan extends _Plan {
           return shot.strike(t, now, by: by);
         }
         // Due with nobody of theirs near him: the man meant to block it
-        // gets across into its line.
-        if (_plain && due) blockerAcross = true;
+        // gets across into its line, for a beat; no longer, or the man on
+        // the ball stood still on it in front of goal while he came
+        // (player report, 1.2.2: "it randomly stops in a clear chance").
+        // Then it is struck, and the nearest man goal-side a few strides
+        // off lunges across into it, as soon as there is one.
+        if (_plain && due) {
+          blockerAcross = true;
+          final from = _blockWaitFrom ??= t;
+          if (t - from >= _blockWait) {
+            // The nearest of theirs goal-side of the ball a few strides
+            // off: he lunges across into it (see `_Shot.lungeTo`).
+            final b = now.ball;
+            final ahead = (goal - b).unit;
+            int? near;
+            var nearD = _blockReach;
+            for (final id in available(now, opp)) {
+              if (now.keepers.contains(id)) continue;
+              final rel = now.players[id]! - b;
+              if (rel.x * ahead.x + rel.y * ahead.y < 1.0) continue;
+              if (depthOf(now.players[id]!) < depthOf(b) + 0.5) continue;
+              if (rel.length <= nearD) {
+                nearD = rel.length;
+                near = id;
+              }
+            }
+            if (near != null) {
+              shot.blocker = near;
+              return shot.strike(t, now, by: by);
+            }
+          }
+        }
         return null;
       }
       if (due) return shot.strike(t, now, by: by);
@@ -2585,7 +2834,9 @@ class _OpenShotPlan extends _Plan {
         now.players[x] != null &&
         now.players[x]!.distanceTo(zone) <= _assistReach &&
         t >= earliest &&
-        (goalCutAt == null || t >= goalCutAt! + _setUpCarry);
+        (goalCutAt == null || t >= goalCutAt! + _setUpCarry) &&
+        // (Pulled back from the byline: once he is there.)
+        (!_pullBack || depthOf(now.players[x]!) >= _goalLine - 3.2);
     // Due a goal's cut, the set-up man in reach plays it in now instead.
     if ((late || inReach || (cutDue && lead > 0)) &&
         x != null &&
@@ -2599,12 +2850,21 @@ class _OpenShotPlan extends _Plan {
         onsideCut = true;
         return holdOnside(now, s, PitchCutKind.phase);
       }
-      final d = now.players[s]!.distanceTo(now.ball);
+      // A header's: crossed into the space where he meets it, for him to
+      // run on to (crossed to him wherever he stood, held on the line, he
+      // met it 25 m out: 1.2.3, "very often goals from long range").
+      final sp = now.players[s]!;
+      final lead = m.header ? zone : null;
+      final d = (lead ?? sp).distanceTo(now.ball);
+      final run = lead == null ? 0.0 : math.min(sp.distanceTo(lead) / 7.2, 2.2);
       delivered = true;
       return KickAction(
         toPlayerId: s,
         byPlayerId: car == null ? x : null,
-        arriveAt: t + math.max(d / 30, 0.2),
+        leadTo: lead,
+        arriveAt: t + math.max(math.max(d / (m.header ? 20 : 30), run), 0.2),
+        peak: m.header ? math.min(1.5 + 0.12 * d, 6).toDouble() : 0,
+        toHeight: m.header ? headerHeight : 0,
         pass: d >= 9,
       );
     }
@@ -2620,6 +2880,7 @@ class _OpenShotPlan extends _Plan {
           needOnside: true,
           cross: true,
           toHeight: headerHeight,
+          leadTo: zone,
         );
         if (a != null) delivered = true;
         return a;
@@ -2636,6 +2897,7 @@ class _OpenShotPlan extends _Plan {
           needOnside: true,
           cross: true,
           toHeight: headerHeight,
+          leadTo: zone,
         );
         if (a != null) delivered = true;
         return a;
@@ -3361,6 +3623,11 @@ class _OpenShotPlan extends _Plan {
     };
   }
 
+  /// Where the man on the back of a lay-off's target man at [p] stands:
+  /// tight behind him, between him and goal.
+  Offset2 _layOffMarkSpot(Offset2 p) =>
+      at(math.min(depthOf(p) + 1.3, _goalLine - 1), latOf(p) * 0.92);
+
   /// Where an overlap's or a switch's first man is cut to, on the ball.
   Offset2 _secondSpot(_Route r) {
     final zd = depthOf(zone);
@@ -3535,11 +3802,25 @@ class _OpenShotPlan extends _Plan {
           carry: true,
         );
       case _Route.layOff:
+        final hs = _helperSpot(route);
+        layOffMarker = nearest(
+          now,
+          available(
+            now,
+            opp,
+            except: {?shot.blocker, ?closer, ?shot.ownGoalBy, ?marker},
+          ).where((id) => !now.keepers.contains(id)),
+          hs,
+        );
+        final lm = layOffMarker;
         return cutToPhase(
           now,
           h!,
-          _helperSpot(route),
-          extra: _ownGoalMan(now, {s: _shooterSpot(route)}),
+          hs,
+          extra: _ownGoalMan(now, {
+            s: _shooterSpot(route),
+            if (lm != null) lm: _layOffMarkSpot(hs),
+          }),
           carry: lateRoute,
         );
       case _Route.cutInside:
@@ -3593,14 +3874,25 @@ class _OpenShotPlan extends _Plan {
     final s = m.shooterId;
     final h = helper!;
     final since = t - (routeFrom ?? t) - (lateRoute ? 0.6 : 0.0);
-    KickAction to(int from, int id, double speed, {Offset2? lead}) {
+    KickAction to(
+      int from,
+      int id,
+      double speed, {
+      Offset2? lead,
+      bool meet = false,
+    }) {
       final q = lead ?? now.players[id]!;
       final d = now.ball.distanceTo(q);
+      // [meet]: hung for him to get right on to it at a run (else it is
+      // met where he can reach in time, short of [lead]).
+      final run = meet && lead != null
+          ? now.players[id]!.distanceTo(lead) / 7.2
+          : 0.0;
       return KickAction(
         toPlayerId: id,
         byPlayerId: from,
         leadTo: lead,
-        arriveAt: t + math.max(d / speed, 0.35),
+        arriveAt: t + math.max(math.max(d / speed, run), 0.35),
         // A ball he runs to meet may end up short: only a real length
         // counts as a pass.
         pass: d >= 9,
@@ -3633,7 +3925,15 @@ class _OpenShotPlan extends _Plan {
         // Played into the space behind for him to run onto.
         if (!atFeet(h) || since < 0.35 || !clearlyOnside(now, s)) return null;
         delivered = true;
-        return to(h, s, 21, lead: _strikeFrom(now));
+        // (Into the six-yard box: slid in for him to reach it in there,
+        // not met ten metres out, 1.2.3.)
+        return to(
+          h,
+          s,
+          21,
+          lead: _strikeFrom(now),
+          meet: m.zone == PitchZone.sixYard,
+        );
       case _Route.cutBack:
         // Pulled back from the byline along the grass.
         if (!atFeet(h) || since < 0.45 || !clearlyOnside(now, s)) return null;
@@ -3745,6 +4045,20 @@ class _OpenShotPlan extends _Plan {
     if (rd != null) return rd;
     final car = now.carrierId;
     final f = now.flight;
+    // A save parried out to one of his: he gathers it and takes it away
+    // from the crowd in front of goal, out toward the flank, never standing
+    // on it to the end of the window (a header met in the box is parried
+    // to a man nearer goal, with more of its window left, 1.2.3).
+    if (shot.struck &&
+        m.outcome == ShotOutcome.saved &&
+        car == id &&
+        f == null &&
+        now.teams[id] == side &&
+        !now.keepers.contains(id)) {
+      final me = now.players[id]!;
+      final out = latOf(me) >= 0 ? 1.0 : -1.0;
+      return (target: at(depthOf(me) - 3, latOf(me) + out * 3), maxSpeed: 2.4);
+    }
     if (id == helper2 && helper2 != helper && !shot.struck) {
       final p = now.players[id]!;
       if (car == id) {
@@ -3955,6 +4269,18 @@ class _OpenShotPlan extends _Plan {
       final lane = from + (goal - from).unit * 2.0;
       return (target: lane, maxSpeed: 8.8);
     }
+    if (id == layOffMarker && route == _Route.layOff) {
+      final hp = helper == null ? null : now.players[helper!];
+      if (hp != null && !delivered) {
+        // Tight on his back, goal-side, as he holds it up.
+        return (target: _layOffMarkSpot(hp), maxSpeed: 3);
+      }
+      if (hp != null) {
+        // Laid off: he turns out to close the shot down.
+        final sp = now.players[s] ?? zone;
+        return (target: hp + (sp - hp).unit * 2.5, maxSpeed: 4);
+      }
+    }
     if (id == beaten && route == _Route.cutInside) {
       final me = now.players[s];
       final bp = now.players[id]!;
@@ -3980,6 +4306,12 @@ class _OpenShotPlan extends _Plan {
         target: me == null ? bp : bp + (me - bp).unit * 1.5,
         maxSpeed: 2.5,
       );
+    }
+    if (id == marker && _pullBack) {
+      final sp = now.players[s];
+      if (sp != null) {
+        return (target: _pullBackMarkSpot(sp, now.ball), maxSpeed: 3.5);
+      }
     }
     if (id == marker) {
       final sp = now.players[s];
@@ -4010,6 +4342,20 @@ class _OpenShotPlan extends _Plan {
       return (target: _closeSpot(car == s ? now.ball : zone), maxSpeed: 5);
     }
     if (id == assister || id == crosser) {
+      if (car == id && id == assister && !m.header && _pullBack) {
+        // Down the channel to the byline, to pull it back; there, on along
+        // it toward the near post until he plays it, never standing on it.
+        final p = now.players[id]!;
+        if (depthOf(p) < _goalLine - 2.6) {
+          return (target: _bylineSpot, maxSpeed: 6);
+        }
+        final lat = latOf(p);
+        final out = lat >= 0 ? 1.0 : -1.0;
+        return (
+          target: at(_goalLine - 1.6, out * math.max(7, lat.abs() - 4)),
+          maxSpeed: 2.5,
+        );
+      }
       if (car == id && id == assister && !m.header) {
         // The set-up man carries it on toward the chance until he can
         // play it in (a pass's length from it), never standing on it.

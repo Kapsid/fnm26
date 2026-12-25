@@ -9,6 +9,7 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/federation/stadiums2/stadium_economy.dart';
 import 'package:fnm/features/federation/investment_editor.dart'
     show formatEuros;
 import 'package:fnm/features/federation/stadiums2/stadium_widgets.dart';
@@ -40,6 +41,7 @@ class TicketPricingScreen extends ConsumerStatefulWidget {
   static const Key pageKey = Key('stadiums2.ticketPricing');
   static const Key previewKey = Key('stadiums2.ticketPricing.preview');
   static const Key confirmKey = Key('stadiums2.ticketPricing.confirm');
+  static const Key netKey = Key('stadiums2.ticketPricing.net');
 
   final int careerId;
 
@@ -187,10 +189,25 @@ class _Preview extends ConsumerWidget {
                     child: StadiumTile(
                       label: l.st2Gate,
                       value: formatEuros(next.gate),
-                      note: priceLabel(l, next.price),
+                      // What of it the federation keeps, marked (1.2.3).
+                      note: l.st2NetToFederation(
+                        formatEuros(StadiumEconomy.netOfGate(next.gate)),
+                      ),
+                      noteColor: StadiumColors.positive,
                     ),
                   ),
                 ],
+              ),
+            ),
+            const SizedBox(height: 6),
+            // The gate is the whole take; most of it pays for the match.
+            Text(
+              l.st2GateNetNote(
+                formatEuros(StadiumEconomy.netOfGate(next.gate)),
+              ),
+              key: TicketPricingScreen.netKey,
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.onSurfaceVariant,
               ),
             ),
           ],

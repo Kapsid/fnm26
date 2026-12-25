@@ -42,7 +42,8 @@ abstract final class MatchStage {
       conf ?? (ActiveWorld.current.isDefault ? null : careerConfederation);
 
   /// A regional cup's round as the stage it is: `G` group, `Q`
-  /// quarter-final, `S` semi-final, `F` final, with the leg (0 for a
+  /// quarter-final, `S` semi-final, `F` final, `T` third-place match, with
+  /// the leg (0 for a
   /// one-off), or null for any other round.
   static ({String stage, int leg})? _regional(String? round) {
     final cup = RegionalCups.ofRound(round);
@@ -58,6 +59,7 @@ abstract final class MatchStage {
       _ when round == r.finalRound => (stage: 'F', leg: 0),
       _ when round == r.finalLeg1 => (stage: 'F', leg: 1),
       _ when round == r.finalLeg2 => (stage: 'F', leg: 2),
+      _ when round == r.third => (stage: 'T', leg: 0),
       _ => null,
     };
   }
@@ -71,7 +73,10 @@ abstract final class MatchStage {
     0 => tiny ? l.matchTinyGulfCup : l.compGulfCup,
     1 => tiny ? l.matchTinySoutheastAsia : l.compSoutheastAsianChampionship,
     2 => tiny ? l.matchTinySouthernAfrica : l.compSouthernAfricanCup,
-    _ => tiny ? l.matchTinyPanArab : l.compPanArabCup,
+    3 => tiny ? l.matchTinyPanArab : l.compPanArabCup,
+    4 => tiny ? l.matchTinySouthAsia : l.compSouthAsiaCup,
+    5 => tiny ? l.matchTinyEastAsia : l.compEastAsiaCup,
+    _ => tiny ? l.matchTinyCentralAsia : l.compCentralAsiaCup,
   };
 
   /// The short column heading for a knockout round in a visual bracket
@@ -82,6 +87,7 @@ abstract final class MatchStage {
   ) => switch (round) {
     _ when _regional(round) != null => switch (_regional(round)!.stage) {
       'F' => l.matchTinyFinal,
+      'T' => l.matchTinyThirdPlace,
       'Q' => l.matchTinyQuarterFinal,
       'P' => l.matchTinyPlayoff,
       _ => l.matchTinySemiFinal,
@@ -91,6 +97,8 @@ abstract final class MatchStage {
     'QF' || 'NQF' || 'CQF' => l.matchTinyQuarterFinal,
     'SF' ||
     'NSF' ||
+    'NBSF' ||
+    'NCSF' ||
     'CSF' ||
     'POSF' ||
     'EPSF' ||
@@ -99,6 +107,8 @@ abstract final class MatchStage {
     'AFSF' => l.matchTinySemiFinal,
     'FINAL' ||
     'NFINAL' ||
+    'NBFINAL' ||
+    'NCFINAL' ||
     'CFINAL' ||
     'POFINAL' ||
     'EPFINAL' ||
@@ -113,6 +123,7 @@ abstract final class MatchStage {
     'AQPL1' ||
     'NPOL1' ||
     'NQF1' ||
+    'NPI1' ||
     'NAP1' => l.matchTinyFirstLeg,
     'AQ5L2' ||
     'EPL2' ||
@@ -120,8 +131,9 @@ abstract final class MatchStage {
     'AQPL2' ||
     'NPOL2' ||
     'NQF2' ||
+    'NPI2' ||
     'NAP2' => l.matchTinySecondLeg,
-    '3RD' || 'C3RD' => l.matchTinyThirdPlace,
+    '3RD' || 'C3RD' || 'N3RD' || 'NB3RD' || 'NC3RD' => l.matchTinyThirdPlace,
     _ => round,
   };
 
@@ -135,6 +147,7 @@ abstract final class MatchStage {
     'NR16' => l.resultsStageRoundOf16,
     'NQF' => l.resultsStageQuarterFinal,
     'NSF' => l.resultsStageSemiFinal,
+    'N3RD' => l.resultsStageThirdPlace,
     'NFINAL' => l.resultsStageFinal,
     'FFINAL' => l.resultsStageContinentalClash,
     'GROUP' => l.resultsStageFinalsGroup,
@@ -157,7 +170,9 @@ abstract final class MatchStage {
     'AFFINAL' ||
     'OFINAL' => l.resultsStageFinal,
     'AQ4' => l.resultsStageFourthRound,
-    'AQ5L1' || 'AQ5L2' => l.resultsStageFifthRound,
+    // Asia's fifth round is two-legged like its first: each leg says so.
+    'AQ5L1' => '${l.resultsStageFifthRound}, ${l.matchTinyFirstLeg}',
+    'AQ5L2' => '${l.resultsStageFifthRound}, ${l.matchTinySecondLeg}',
     'EPL1' ||
     'AQPL1' ||
     'NPOL1' => '${l.resultsStagePlayoff}, ${l.matchTinyFirstLeg}',
@@ -172,6 +187,16 @@ abstract final class MatchStage {
     'NQF2' => '${l.resultsStageQuarterFinal}, ${l.matchTinySecondLeg}',
     'NAP1' => '${l.resultsStagePrelimRound}, ${l.matchTinyFirstLeg}',
     'NAP2' => '${l.resultsStagePrelimRound}, ${l.matchTinySecondLeg}',
+    // Its Play-In and its League B and League C Finals (see
+    // `NaNationsCup`).
+    'NPI1' => '${l.resultsStagePlayIn}, ${l.matchTinyFirstLeg}',
+    'NPI2' => '${l.resultsStagePlayIn}, ${l.matchTinySecondLeg}',
+    'NBSF' => '${l.tourContLeagueChip('B')}, ${l.resultsStageSemiFinal}',
+    'NB3RD' => '${l.tourContLeagueChip('B')}, ${l.resultsStageThirdPlace}',
+    'NBFINAL' => '${l.tourContLeagueChip('B')}, ${l.resultsStageFinal}',
+    'NCSF' => '${l.tourContLeagueChip('C')}, ${l.resultsStageSemiFinal}',
+    'NC3RD' => '${l.tourContLeagueChip('C')}, ${l.resultsStageThirdPlace}',
+    'NCFINAL' => '${l.tourContLeagueChip('C')}, ${l.resultsStageFinal}',
     _ => round,
   };
 
@@ -184,6 +209,7 @@ abstract final class MatchStage {
       'P' => l.resultsStageQualifier,
       'Q' => l.resultsStageQuarterFinal,
       'S' => l.resultsStageSemiFinal,
+      'T' => l.resultsStageThirdPlace,
       _ => l.resultsStageFinal,
     };
     return switch (r.leg) {
@@ -460,6 +486,8 @@ abstract final class MatchStage {
       'QF' || 'NQF' || 'CQF' => l.matchTinyQuarterFinal,
       'SF' ||
       'NSF' ||
+      'NBSF' ||
+      'NCSF' ||
       'CSF' ||
       'POSF' ||
       'EPSF' ||
@@ -468,6 +496,8 @@ abstract final class MatchStage {
       'AFSF' => l.matchTinySemiFinal,
       'FINAL' ||
       'NFINAL' ||
+      'NBFINAL' ||
+      'NCFINAL' ||
       'CFINAL' ||
       'POFINAL' ||
       'EPFINAL' ||
@@ -476,9 +506,23 @@ abstract final class MatchStage {
       'AFFINAL' ||
       'OFINAL' => l.matchTinyFinal,
       'AQ4' => l.matchTinyFourthRound,
-      'AQ5L1' || 'EPL1' || 'NPOL1' || 'NQF1' || 'NAP1' => l.matchTinyFirstLeg,
-      'AQ5L2' || 'EPL2' || 'NPOL2' || 'NQF2' || 'NAP2' => l.matchTinySecondLeg,
-      '3RD' || 'C3RD' => l.matchTinyThirdPlace,
+      'AQ5L1' ||
+      'AQ1L1' ||
+      'AQPL1' ||
+      'EPL1' ||
+      'NPOL1' ||
+      'NQF1' ||
+      'NPI1' ||
+      'NAP1' => l.matchTinyFirstLeg,
+      'AQ5L2' ||
+      'AQ1L2' ||
+      'AQPL2' ||
+      'EPL2' ||
+      'NPOL2' ||
+      'NQF2' ||
+      'NPI2' ||
+      'NAP2' => l.matchTinySecondLeg,
+      '3RD' || 'C3RD' || 'N3RD' || 'NB3RD' || 'NC3RD' => l.matchTinyThirdPlace,
       _ => null,
     };
     final matchday = l.matchTinyMatchday(f.matchday);
@@ -509,6 +553,7 @@ abstract final class MatchStage {
           (stage: 'S', leg: _) => l.matchTinySemiFinal,
           (stage: 'Q', leg: _) => l.matchTinyQuarterFinal,
           (stage: 'P', leg: _) => l.matchTinyPlayoff,
+          (stage: 'T', leg: _) => l.matchTinyThirdPlace,
           _ => l.matchTinyFinal,
         },
       );
@@ -523,7 +568,7 @@ abstract final class MatchStage {
       'FFINAL' => (competition: l.matchTinyClash, stage: null),
       'POSF' ||
       'POFINAL' => (competition: l.matchTinyPlayoff, stage: knockout(round)),
-      'EPSF' || 'EPFINAL' || 'EPL1' || 'EPL2' => (
+      'EPSF' || 'EPFINAL' || 'EPL1' || 'EPL2' || 'AQPL1' || 'AQPL2' => (
         competition: l.matchTinyQualifying(cup),
         stage: knockout(round),
       ),
@@ -534,6 +579,8 @@ abstract final class MatchStage {
       'AQ4' ||
       'AQ5L1' ||
       'AQ5L2' ||
+      'AQ1L1' ||
+      'AQ1L2' ||
       'OFINAL' => (
         competition: l.matchTinyQualifying(l.matchTinyWorld),
         stage: knockout(round),

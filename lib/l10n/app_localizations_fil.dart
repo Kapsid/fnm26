@@ -10083,6 +10083,16 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
+  String careerNationsCupThird(String league) {
+    return 'Liga $league · Ikatlong puwesto';
+  }
+
+  @override
+  String careerNationsCupFourth(String league) {
+    return 'Liga $league · Ikaapat na puwesto';
+  }
+
+  @override
   String careerNationsCupPlaced(String league, int position) {
     return 'Liga $league · #$position';
   }
@@ -11678,6 +11688,13 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get campaignVerdictContinue => 'Magpatuloy';
+
+  @override
+  String get campaignVerdictKeepPlaying => 'Magpatuloy sa paglalaro';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Lilipat ang kampanya sa iyong mga save at magpapatuloy bilang karaniwang karera. Hindi na binibilang ang mga layunin ng kampanya.';
 
   @override
   String campaignProgressQualifying(String position) {
@@ -15605,6 +15622,28 @@ class AppLocalizationsFil extends AppLocalizations {
   String get editorPlayerClub => 'Club';
 
   @override
+  String get editorPlayerHistory => 'Kasaysayan sa pambansang koponan';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'Ang caps at goal na mayroon na siya pagsimula ng career. Doon siya magpapatuloy.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return '0 hanggang $max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'Hanggang $max lang para sa caps na ito';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: ang caps ay dapat 0 hanggang $caps at ang goal ay 0 hanggang $goals, hanggang $perCap bawat cap';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'Free agent';
 
   @override
@@ -17599,6 +17638,39 @@ class AppLocalizationsFil extends AppLocalizations {
       'Lalabas ang mga manager pagkatapos ng susunod na season rollover.';
 
   @override
+  String get mgrRankTab => 'Lahat ng panahon';
+
+  @override
+  String get mgrRankActive => 'Aktibo';
+
+  @override
+  String get mgrRankColManager => 'Manager';
+
+  @override
+  String get mgrRankColPoints => 'Pts';
+
+  @override
+  String get mgrRankColPlayed => 'L';
+
+  @override
+  String get mgrRankColWinPct => 'Panalo %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'IKAW #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Wala pang manager na mairaranggo.';
+
+  @override
+  String get mgrRankNoMedals => 'Wala pang medalya.';
+
+  @override
+  String get mgrRankNote =>
+      'Niraranggo ayon sa puntos ng medalya batay sa prestihiyo ng torneo, saka titulo, porsiyento ng panalo at laro.';
+
+  @override
   String get editorSectionManagers => 'Mga manager';
 
   @override
@@ -19310,6 +19382,84 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get ncRouteLegendWaiting =>
       'Susunod sa pila kung may koponang nauna na mawala sa landas na ito';
+
+  @override
+  String get ncQueueProjection => 'Projection';
+
+  @override
+  String get ncQueueFinal => 'Nabunot na';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Projection batay sa kasalukuyang mga talaan: nagbabago ito pagkatapos ng bawat round hanggang matapos ang qualifying.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Tapos na ang qualifying at nagawa na ang bunutan ng play-off: ito ang mga kalahok.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Mga puwesto sa pamamagitan ng Nations Cup: $count. Mauuna ang mga nanalo nito sa grupo na hindi nanguna o pumangalawa sa kanilang qualifying group, saka ang susunod ayon sa ranking nito.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Mga puwesto sa pamamagitan ng Nations Cup: $count, pagkatapos ng mga pumangalawa na hindi direktang nakapasok. Mauuna ang pinakamahusay nitong mga nanalo sa grupo na hindi pa pasok, saka ang susunod ayon sa ranking nito.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Ang Landas $path ay sa Liga $league: mauuna ang mga nanalo nito sa grupo na hindi pa pasok, saka ang susunod nitong pinakamahusay, saka ang pinakamahusay sa mga liga sa ibaba.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'Walang play-off na landas ang Liga $league sa cycle na ito.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'Walang puwesto sa play-off na dumadaan sa Nations Cup sa cycle na ito.';
+
+  @override
+  String get ncQueueNoTables =>
+      'Wala pang talaan ang Nations Cup na papunta sa play-off na ito.';
+
+  @override
+  String get ncQueueGroupWinner => 'Nanalo';
+
+  @override
+  String get ncQueueTagViaGroups => 'Sa grupo';
+
+  @override
+  String get ncQueueTagOut => 'Labas';
+
+  @override
+  String get ncQueueLegendHolds =>
+      'May puwesto sa play-off sa pamamagitan ng Nations Cup';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Direktang pasok o host: nilaktawan, mapupunta sa susunod ang puwesto';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'Nasa play-off sa pamamagitan ng qualifying group: nilaktawan';
+
+  @override
+  String get ncQueueLegendOtherPath => 'Nasa landas ng ibang liga: nilaktawan';
+
+  @override
+  String get ncQueueLegendOut =>
+      'Nasa likod ng mga puwesto, sa kasalukuyang lagay';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Hindi nakapasok';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: sino ang nakapila para sa mga puwesto sa play-off, at nasaan ang iyong bansa.';
+  }
 
   @override
   String get statsTabHistory => 'Kasaysayan';
@@ -21559,6 +21709,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get studioBroadcastSeventies => 'Dekada \'70';
 
   @override
+  String get studioBroadcastPaper => 'Papel';
+
+  @override
   String get studioBroadcastApplied => 'Gamit';
 
   @override
@@ -22029,6 +22182,14 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get historicPunditSurprise0 =>
       'Totoo lang, hindi ko ito nakita. Sa tingin ko talo na sila sa quarter-finals. Hindi pa ako naging ganito kasaya na nagkamali.';
+
+  @override
+  String get historicPunditSurpriseSemis =>
+      'Totoo lang, hindi ko ito nakita. Sa tingin ko talo na sila sa semi-finals. Hindi pa ako naging ganito kasaya na nagkamali.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Totoo lang, hindi ko ito nakita. Sa tingin ko uuwi na sila bago pa ang final. Hindi pa ako naging ganito kasaya na nagkamali.';
 
   @override
   String get historicPunditSurprise1 =>
@@ -22523,7 +22684,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Mga suot ng manager · Mga frame ng card · Iyong pirma';
+      'Mga gupit · Mga suot ng manager · Mga frame ng card · Iyong pirma';
 
   @override
   String get studioManagerCard => 'Ang iyong manager card';
@@ -22531,6 +22692,39 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'Nasa iyong manager card at sa mga ibinahaging larawan. Laging nananatili ang watawat ng iyong nasyonalidad.';
+
+  @override
+  String get studioManagerFace => 'Mukha';
+
+  @override
+  String get studioFaceSkin => 'Kulay ng balat';
+
+  @override
+  String get studioFaceHair => 'Gupit';
+
+  @override
+  String get studioFaceHairColour => 'Kulay ng buhok';
+
+  @override
+  String get studioFaceBrows => 'Kilay';
+
+  @override
+  String get studioFaceEyes => 'Mata';
+
+  @override
+  String get studioFaceNose => 'Ilong';
+
+  @override
+  String get studioFaceMouth => 'Bibig';
+
+  @override
+  String get studioFaceBeard => 'Balbas';
+
+  @override
+  String get studioFaceGlasses => 'Salamin';
+
+  @override
+  String get studioFaceLines => 'Pekas at kulubot';
 
   @override
   String get studioManagerOutfit => 'Suot';
@@ -23261,7 +23455,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Nag-uulat ang scout sa taon 2 ng bawat cycle, at paminsan-minsan muli sa taon 4 kung maayos ang pondo ng Naturalization Office.';
+      'Nag-uulat ang scout nang isang beses sa taon 1 o 2 ng bawat cycle, at paminsan-minsan muli sa taon 3 o 4 kung maayos ang pondo ng Naturalization Office.';
 
   @override
   String get natzScoutPotential => 'Potensyal';
@@ -23891,6 +24085,73 @@ class AppLocalizationsFil extends AppLocalizations {
       'Ang layo ang nanalo ngayon. Nariyan pa rin ang daan para sa mga susunod sa iyo.';
 
   @override
+  String get campaignKiribatiTitle => 'Ang mga Frigatebird';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Ang Kiribati, na hindi kailanman tinanggap ng pandaigdigang lupon, ay sumasali sa Oceania na may koponan ng mga amateur mula sa mga atoll, sa loob ng dalawampu\'t limang siklo';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Tatlumpu\'t tatlong atoll na nakahanay sa ekwador, halos 800 kilometro kuwadrado lang na lupa at isang buong karagatan sa paligid. Ilang dekada nang naglalaro ng football ang Kiribati, pero sa sariling palaro lang ng mga isla sa Pasipiko: hindi ito kailanman tinanggap ng pandaigdigang lupon. Ngayon, binubuksan ng Oceania ang pinto. Ang koponan ay mga mangingisda, guro at mandaragat na nakabakasyon, at ang mga laro sa home ay nilalaro sa Bairiki, ilang hakbang lang mula sa lagoon. Dalawampu\'t limang siklo para manalo sa unang opisyal na laro, makarating sa Copa ng Oceania at, balang araw, lumampas doon sa group stage.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Bigyan ang Kiribati ng una nitong opisyal na panalo';
+
+  @override
+  String get campaignStars1Kiribati => 'Manalo sa unang opisyal na laro';
+
+  @override
+  String get campaignStars2Kiribati => 'Makapasok sa isang Copa ng Oceania';
+
+  @override
+  String get campaignStars3Kiribati =>
+      'Lumampas sa group stage ng isang Copa ng Oceania';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Sa bawat atoll mula Tarawa hanggang Kiritimati, nilakasan nang todo ang mga radyo. Lumipad na ang mga Frigatebird.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Malawak ang karagatan at mahaba ang daan. Maglalayag ang susunod na henerasyon mula sa iyong pinagtapusan.';
+
+  @override
+  String get campaignBaliTitle => 'Isla ng mga Diyos';
+
+  @override
+  String get campaignBaliTwist =>
+      'Ang Bali, isang lalawigan ng Indonesia na pinuhunanan ng mga dayuhang investor, ay sasali sa Asya sa loob ng sampung cycle';
+
+  @override
+  String get campaignBaliIntro =>
+      'Mga templo, palayan na hagdan-hagdan at surf. Ang Bali ang pinakakilalang isla ng Indonesia, pero hindi pa ito nagkaroon ng sariling koponan. Ngayon, sasali ito sa Asya katabi ng Indonesia, bahagyang mas mahina kaysa sa pambansang koponan, at nagbuhos ng pera ang mga dayuhang investor sa pederasyon nito. Nagsisimula ang akademya at mga opisina sa level 3 at 4, samantalang sa 2 magsisimula ang isang koponang kapantay nito sa ranggo. Pero hindi panghabambuhay ang regalo: humihina ang gusaling walang pondo gaya ng iba. Sa Gianyar nilalaro ang mga home game, sa paanan ng mga bulkan. Sampung cycle para manalo sa Kampeonato ng Timog-Silangang Asya, makarating sa isang World Championship at manalo sa Asian Championship.';
+
+  @override
+  String get campaignBaliGoal =>
+      'Bigyan ang Bali ng Kampeonato ng Timog-Silangang Asya';
+
+  @override
+  String get campaignStars1Bali =>
+      'Manalo sa isang Kampeonato ng Timog-Silangang Asya';
+
+  @override
+  String get campaignStars2Bali =>
+      'Makarating sa finals ng isang World Championship';
+
+  @override
+  String get campaignStars3Bali => 'Manalo sa isang Asian Championship';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'Mula Denpasar hanggang Singaraja, tumugtog ang gamelan hanggang hatinggabi. May mga bayani na ang Isla ng mga Diyos.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'Ubos na ang pera ng mga investor at naghihintay pa rin ang isla. Magsisimula ang susunod na koponan sa iyong itinayo.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours oras sa himpapawid bago ang laban';
   }
@@ -23945,6 +24206,46 @@ class AppLocalizationsFil extends AppLocalizations {
   String get studioCardsResetFace => 'I-reset';
 
   @override
+  String get studioCardsSignature => 'Lagda';
+
+  @override
+  String get studioCardsSignatureNone => 'Wala';
+
+  @override
+  String get studioCardsSignatureLeft => 'Kaliwa';
+
+  @override
+  String get studioCardsSignatureCentre => 'Gitna';
+
+  @override
+  String get studioCardsSignatureRight => 'Kanan';
+
+  @override
+  String get studioCardsTeamCard => 'Team card';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Ang bansa mo sa isang kampeonato, sa pahigang card: ang istadyum ng host, ang starting eleven at ang lakbay hanggang ngayon.';
+
+  @override
+  String get studioCardsTeamOpen => 'Gumawa ng team card';
+
+  @override
+  String get studioCardsTeamChampionship => 'Kampeonato';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Starting XI';
+
+  @override
+  String get studioCardsTeamStillIn => 'Nasa laban pa';
+
+  @override
+  String get studioCardsTeamOut => 'Tanggal na';
+
+  @override
+  String get studioCardsTeamCoach => 'Coach';
+
+  @override
   String get studioCardsFlip => 'Baligtarin';
 
   @override
@@ -23994,4 +24295,451 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'isang laban na hindi pa nabubunot';
+
+  @override
+  String get shirtNumberTitle => 'Numero ng jersey';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Pumili ng bakanteng numero, o ng kinuha na para ipagpalit sa may-ari nito.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Numero ng jersey $number';
+  }
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Coach ng Taon $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return 'Si $name ($nation) ang Coach ng Taon $year: walang coach ng pambansang koponan ang nagkaroon ng mas magandang taon.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Ikaw ang Coach ng Taon $year. Walang coach ng pambansang koponan ang nagkaroon ng mas magandang taon.';
+  }
+
+  @override
+  String get galaCatManager => 'Coach ng Taon';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titulo',
+      one: '1 titulo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return 'Umakyat ng $places puwesto sa ranking';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points pts';
+  }
+
+  @override
+  String get coachYourVote => 'Boto mo';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Boto mo: $points pts';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Ang balota mo para sa Manlalaro ng Taon $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Bilang isa sa mga coach ng pambansang koponan sa mundo, may boto ka. Piliin ang iyong top three: 5, 3 at 1 puntos.';
+
+  @override
+  String get ballotCast => 'Bumoto';
+
+  @override
+  String get ballotSkip => 'Huwag bumoto';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Mapangalanang Coach ng Taon sa gala sa pagtatapos ng taon.';
+
+  @override
+  String get compSouthAsiaCup => 'Kopa ng Timog Asya';
+
+  @override
+  String get matchTinySouthAsia => 'T. Asya';
+
+  @override
+  String get tourZoneSouthAsia => 'TIMOG ASYA';
+
+  @override
+  String get compEastAsiaCup => 'Kopa ng Silangang Asya';
+
+  @override
+  String get compCentralAsiaCup => 'Kopa ng Gitnang Asya';
+
+  @override
+  String get matchTinyEastAsia => 'S. Asya';
+
+  @override
+  String get matchTinyCentralAsia => 'G. Asya';
+
+  @override
+  String get tourZoneEastAsia => 'SILANGANG ASYA';
+
+  @override
+  String get tourZoneCentralAsia => 'GITNANG ASYA';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return 'Nanalo ka sa $cup, nangunguna sa huling yugto bago ang $opponent.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'Play-In';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Liga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Diretso sa quarterfinals';
+
+  @override
+  String get tourNaSwissNote =>
+      'Grupo ng anim: apat na laro ang bawat koponan, dalawa sa sariling bayan at dalawa sa labas. Ang nangungunang dalawa ay papasok sa quarterfinals; bababa ang ikalima at ikaanim.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Finals ng Liga $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Ranggo';
+
+  @override
+  String get tourNaRankingTitle => 'Ranggo ng Hilagang Amerika';
+
+  @override
+  String get tourNaRankingNote =>
+      'Ang sariling ranggo ng rehiyon sa lahat ng miyembro nito, kasama ang mga associate: apat na taon ng resulta, tinimbang ayon sa halaga ng laro at kung gaano kabago. Ito ang nagtatakda ng mga liga, pot at apat na seed ng Liga A, at ng preliminary round ng kampeonato.';
+
+  @override
+  String get tourNaAssociate => 'Associate';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Ikalima at ikaanim ng Liga A laban sa mga nanalo at pinakamahusay na pangalawa ng Liga C. Ang mga nanalo ay papasok sa preliminary round ng kampeonato.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Ang mga pot at seed ay ayon sa ranggo ng Hilagang Amerika.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Dalawang laro laban sa $opponent sa Nobyembre. Ang mananalo ay papasok sa Finals Four sa Marso at diretso sa $finals; ang matatalo ay sa preliminary round nito.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup Play-In: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Dalawang laro laban sa $opponent sa Nobyembre. Ang mananalo ay papasok sa preliminary round ng $finals; dito na nagtatapos ang daan ng matatalo.';
+  }
+
+  @override
+  String get youthPyramidSortPromise => 'Pangako';
+
+  @override
+  String get youthPyramidFilters => 'Mga filter';
+
+  @override
+  String get youthPyramidAnyStars => 'Anumang potensyal';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Bituin: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Mga umangat';
+
+  @override
+  String get youthPyramidWatchedOnly => 'Nasa watchlist ko';
+
+  @override
+  String get youthPyramidClearFilters => 'I-clear ang mga filter';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Walang tumutugma sa mga filter na iyon sa antas na ito.';
+
+  @override
+  String get youthPyramidAscending => 'Pataas';
+
+  @override
+  String get youthPyramidDescending => 'Pababa';
+
+  @override
+  String get scheduleYouthCompU21 => 'Kontinental U-21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Kontinental U-19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'Pandaigdig U-20';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kita sa tiket ng $count home match',
+      one: 'Kita sa tiket ng 1 home match',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Gastos sa pagdaraos ng mga laro';
+
+  @override
+  String get hubStadiumUpkeep => 'Maintenance ng mga stadium';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Hanggang $cap lang, ikalimang bahagi ng sentral na pondo';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Mga $amount kada laro ang napupunta sa federasyon; ang natitira sa kita sa tiket ay pambayad sa pagdaraos nito. Ibinabawas ang maintenance ng mga stadium sa dulo ng cycle.';
+  }
+
+  @override
+  String st2NetToFederation(String amount) {
+    return '$amount sa pederasyon';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Bumababa mula level $level: kulang ng $amount ang badyet ng departamento ngayong cycle para mapanatili ito';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'Para mag-bid nang mag-isa:';
+
+  @override
+  String get regionalBidSectionTitle => 'Pag-host ng mga rehiyonal na cup';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Bubuksan ang mga bid sa $date.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Bukas ang mga bid hanggang $date.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'Iaanunsyo ang host sa $date.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'Nagsasalitan ang mga miyembro ng cup sa pag-host, at ang susunod sa pila ang host maliban kung manalo ang isang bid sa karapatan. Binibigyan ka ng iyong mga stadium ng panimulang tsansa at dinadagdagan ito ng pera. Babayaran ang taya ngayon, manalo ka man o hindi.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Kapag nanalo ka, lalaruin ang cup sa iyong mga stadium: ang iyong mga laban sa sariling bayan, isang beses na grant na $amount agad, at ang kita sa tiket ng bawat laban pagkatapos ng cup.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Kapag nanalo ka, magho-host ka kasama ang $nation: ang bahagi mo sa grant, $amount, agad, at kalahati ng kita sa tiket pagkatapos ng cup.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Na-host na ang cup na ito ng dalawang magkapitbahay nang magkasama. Mag-bid kasama ang isa pang miyembro: binibilang ang mga stadium ng dalawang bansa, at kapag nanalo kayo, pareho kayong host.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Nanalo ang bid. Mga host: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Natalo ang bid. Mga host: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'Ikaw na sa rotasyon ng pag-host: ikaw ang host ng edisyong ito.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'Lalaruin ang cup sa ating mga stadium at maglalaro tayo sa sariling bayan. Nasa pondo na ng pederasyon ang isang beses na grant sa pag-host na $amount, at susunod ang kita sa tiket pagkatapos ng cup.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return 'Magkasamang magho-host ng cup ang $hosts at maglalaro tayo sa sariling bayan. Nasa pondo na ng pederasyon ang ating bahagi ng grant, $amount, at susunod ang ating kalahati ng kita sa tiket pagkatapos ng cup.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Kita sa pag-host: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Mga laban na na-host: $count. Kita sa tiket para sa pederasyon: $amount.';
+  }
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Palarong Pantag-init';
+
+  @override
+  String get summerGamesGold => 'Ginto';
+
+  @override
+  String get summerGamesSilver => 'Pilak';
+
+  @override
+  String get summerGamesBronze => 'Tanso';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Palarong Pantag-init $year: ang mga medalya';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Palarong Pantag-init $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Ginto: $gold. Pilak: $silver. Tanso: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Bunutan ng Palarong Pantag-init';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: labing-anim na koponang U-23 sa apat na grupo';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad =>
+      'Piliin ang squad para sa Palarong Pantag-init';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'Mga U-23 at hanggang $max na lampas sa edad, 18 lahat';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Lampas sa edad: $count sa $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Lampas sa edad';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Hanggang $max na manlalarong lampas sa edad lang.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Ang paligsahan sa football ng Palarong Pantag-init: tuwing apat na taon, 16 na koponang U-23 na may hanggang $max na manlalarong lampas sa edad bawat isa. Hindi ito binibilang sa world ranking.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Naka-off ang football ng Palarong Pantag-init sa career na ito. I-on ito sa Settings: magsisimula ito sa susunod na cycle.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Magsisimula ang football ng Palarong Pantag-init sa susunod na cycle.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Pasok ang host at ang pinakamahuhusay na koponan ng mga kontinental na kampeonatong U-21 ng $year.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Piliin ang squad';
+
+  @override
+  String get summerGamesNotQualified =>
+      'Hindi nakapasok ang koponan mo sa edisyong ito.';
+
+  @override
+  String get summerGamesNoHistory => 'Wala pang edisyong nalaro.';
+
+  @override
+  String get settingsCareerHeading => 'Ang career na ito';
+
+  @override
+  String get settingsSummerGamesTitle => 'Football ng Palarong Pantag-init';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'Paligsahang U-23 tuwing apat na taon, dalawang taon pagkatapos ng World Championship. Ang pagbabago ay may bisa simula sa susunod na cycle.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'Agg $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'Aggregate';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return 'Unang leg $score';
+  }
+
+  @override
+  String get matchTieRule => 'Tabla sa aggregate: extra time, saka penalties';
+
+  @override
+  String matchTieThrough(String code) {
+    return 'Pasok ang $code';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return 'Pasok ang $code sa penalties $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return 'Pasok ang $code matapos ang extra time';
+  }
 }

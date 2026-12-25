@@ -14,7 +14,15 @@ abstract class _Plan implements StagedPlan {
     final homeSide = nation == c.lineups.home.nationId;
     opp = homeSide ? c.lineups.away.nationId : c.lineups.home.nationId;
     dir = homeSide ? c.homeDir : -c.homeDir;
-    resumed = c.resuming || c.entry.t > w.start + 1e-6;
+    // A window a resumed picture starts on the first frame of has shown
+    // nothing yet: it is staged whole, as any other (only its first frame,
+    // the one on show, is never cut: see [settledIn]). Staged as one picked
+    // up part-way, it read the moment before's ball as its own (a goal
+    // already in the net) and had no build-up or cut to its chance, and a
+    // goal of its went on the score with no ball going in (1.2.3, a Classic
+    // Cup at 5x: "my opponent randomly scored a goal and there was no
+    // animation").
+    resumed = c.entry.t > w.start + 1e-6;
   }
 
   final StagingContext c;
@@ -278,6 +286,7 @@ abstract class _Plan implements StagedPlan {
     bool needOnside = false,
     bool cross = false,
     double toHeight = 0,
+    Offset2? leadTo,
   }) {
     if (now.flight != null || now.carrierId == to) return null;
     final tp = now.players[to];
@@ -299,18 +308,24 @@ abstract class _Plan implements StagedPlan {
       final out = _keeperOutlet(t, now, car, tp);
       if (out != null) return out;
     }
-    final d = now.ball.distanceTo(tp);
+    final d = now.ball.distanceTo(cross ? leadTo ?? tp : tp);
     final mates = car != null && now.teams[car] == now.teams[to];
     final v = cross
         ? (15 + 0.2 * d).clamp(15.0, 22.0)
         : (12 + 0.45 * d).clamp(12.0, d > 35 ? 31.0 : 26.0);
-    final arrive = t + math.max(d / v, 0.2);
+    // A cross into the space he meets it in hangs long enough for him to
+    // get there (on a run, never more than 2.2 s of it).
+    final run = cross && leadTo != null
+        ? math.min(tp.distanceTo(leadTo) / 7.2, 2.2)
+        : 0.0;
+    final arrive = t + math.max(math.max(d / v, run), 0.2);
     if (mates && !cross && toHeight == 0 && d >= 9) {
       return PassAction(toPlayerId: to, arriveAt: arrive);
     }
     return KickAction(
       toPlayerId: to,
       arriveAt: arrive,
+      leadTo: cross ? leadTo : null,
       peak: cross ? math.min(1.5 + 0.12 * d, 6).toDouble() : 0,
       toHeight: toHeight,
       pass: mates && d >= 9,
@@ -523,7 +538,7 @@ abstract class _Plan implements StagedPlan {
 
   /// Whether the plan may cut now: never on the very frame a resume
   /// starts from, which has to match what was shown.
-  bool settledIn(double t) => !resumed || t > c.entry.t + 0.2;
+  bool settledIn(double t) => !(resumed || c.resuming) || t > c.entry.t + 0.2;
 
   /// Whether [id] has the ball: at his feet, or lying there after a cut.
   bool holds(ScriptState now, int id) {

@@ -888,10 +888,15 @@ class MatchLineups extends StatelessWidget {
     this.events = const [],
     this.motmId,
     this.live = false,
+    this.numbers = const {},
   });
 
   final List<Player> home;
   final List<Player> away;
+
+  /// Each man's shirt number (player id -> number), drawn before his
+  /// position; empty, no column.
+  final Map<int, int> numbers;
   final String homeCode;
   final String awayCode;
 
@@ -955,6 +960,29 @@ class MatchLineups extends StatelessWidget {
       ],
     );
   }
+
+  /// Key of [playerId]'s shirt number on his row, for tests.
+  static Key numberKey(int playerId) => ValueKey(('lineupNumber', playerId));
+
+  /// His shirt number, mono in a fixed column; null without one.
+  Widget? _number(int playerId) => switch (numbers[playerId]) {
+    final n? => Container(
+      key: numberKey(playerId),
+      width: 22,
+      margin: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+      child: Text(
+        '$n',
+        maxLines: 1,
+        textAlign: TextAlign.end,
+        style: AppTypography.labelMedium.copyWith(
+          fontFamily: AppFonts.mono,
+          fontWeight: FontWeight.w700,
+          color: AppColors.onSurfaceVariant,
+        ),
+      ),
+    ),
+    null => null,
+  };
 
   Widget? _badge(int playerId) => switch (ratings[playerId]) {
     final r? => RatingBadge(r, compact: true, motm: playerId == motmId),
@@ -1024,6 +1052,7 @@ class MatchLineups extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 3),
             child: Row(
               children: [
+                ?_number(p.id),
                 SizedBox(width: 36, child: TacticalChip(p.position.label)),
                 const SizedBox(width: AppSpacing.sm),
                 // The name and his markers share what the fixed columns
@@ -1092,6 +1121,7 @@ class MatchLineups extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 2),
               child: Row(
                 children: [
+                  ?_number(p.id),
                   SizedBox(width: 36, child: TacticalChip(p.position.label)),
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(

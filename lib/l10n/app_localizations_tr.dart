@@ -10010,6 +10010,16 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String careerNationsCupThird(String league) {
+    return '$league Ligi · Üçüncülük';
+  }
+
+  @override
+  String careerNationsCupFourth(String league) {
+    return '$league Ligi · Dördüncülük';
+  }
+
+  @override
   String careerNationsCupPlaced(String league, int position) {
     return '$league Ligi · #$position';
   }
@@ -11592,6 +11602,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get campaignVerdictContinue => 'Devam';
+
+  @override
+  String get campaignVerdictKeepPlaying => 'Oynamaya devam et';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Kampanya kayıtlarına taşınır ve normal bir kariyer olarak sürer. Kampanya hedefleri artık sayılmaz.';
 
   @override
   String campaignProgressQualifying(String position) {
@@ -15508,6 +15525,28 @@ class AppLocalizationsTr extends AppLocalizations {
   String get editorPlayerClub => 'Kulüp';
 
   @override
+  String get editorPlayerHistory => 'Milli takım geçmişi';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'Kariyer başladığında zaten sahip olduğu milli maçlar ve goller. Oradan devam eder.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return '0 ile $max arası';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'Bu maç sayısı için en fazla $max';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: milli maç 0 ile $caps, gol 0 ile $goals arasında olmalı, maç başına en fazla $perCap';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'Serbest oyuncu';
 
   @override
@@ -17490,6 +17529,39 @@ class AppLocalizationsTr extends AppLocalizations {
       'Teknik direktörler bir sonraki sezon geçişinden sonra görünür.';
 
   @override
+  String get mgrRankTab => 'Tüm zamanlar';
+
+  @override
+  String get mgrRankActive => 'Aktif';
+
+  @override
+  String get mgrRankColManager => 'Teknik direktör';
+
+  @override
+  String get mgrRankColPoints => 'Puan';
+
+  @override
+  String get mgrRankColPlayed => 'O';
+
+  @override
+  String get mgrRankColWinPct => 'Galibiyet %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'SEN #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Henüz sıralanacak teknik direktör yok.';
+
+  @override
+  String get mgrRankNoMedals => 'Henüz madalya yok.';
+
+  @override
+  String get mgrRankNote =>
+      'Turnuva prestijine göre ağırlıklı madalya puanına, ardından kupalara, galibiyet oranına ve maçlara göre sıralanır.';
+
+  @override
   String get editorSectionManagers => 'Teknik direktörler';
 
   @override
@@ -19199,6 +19271,82 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get ncRouteLegendWaiting =>
       'Öndeki bir takım bu yoldan düşerse sıradaki';
+
+  @override
+  String get ncQueueProjection => 'Tahmin';
+
+  @override
+  String get ncQueueFinal => 'Kura çekildi';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Şu anki tablolara göre bir tahmin: eleme bitene kadar her haftadan sonra değişir.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Eleme bitti ve play-off kurası çekildi: katılımcılar bunlar.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Uluslar Kupası üzerinden yer: $count. Bu yerler önce eleme grubunu kazanamayan ve ikinci de olamayan grup birincilerine, sonra sıralamasına göre diğerlerine gider.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Uluslar Kupası üzerinden yer: $count, doğrudan yeri kaçıran grup ikincilerinden sonra. Bu yerler önce katılım hakkı olmayan en iyi grup birincilerine, sonra sıralamasına göre diğerlerine gider.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return '$path Yolu $league Ligi\'nin: önce katılım hakkı olmayan grup birincileri, sonra en iyi diğer takımları, sonra alt liglerin en iyileri.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return '$league Ligi\'nin bu döngüde play-off yolu yok.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'Bu döngüde hiçbir play-off yeri Uluslar Kupası üzerinden gitmiyor.';
+
+  @override
+  String get ncQueueNoTables =>
+      'Bu play-off\'a götüren Uluslar Kupası\'nın henüz tablosu yok.';
+
+  @override
+  String get ncQueueGroupWinner => 'Birinci';
+
+  @override
+  String get ncQueueTagViaGroups => 'Gruptan';
+
+  @override
+  String get ncQueueTagOut => 'Dışarıda';
+
+  @override
+  String get ncQueueLegendHolds => 'Uluslar Kupası üzerinden play-off yeri var';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Doğrudan katılıyor ya da ev sahibi: atlanır, yeri bir sonrakine geçer';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'Eleme grubu sayesinde play-off\'ta: atlanır';
+
+  @override
+  String get ncQueueLegendOtherPath => 'Başka bir ligin yolunda: atlanır';
+
+  @override
+  String get ncQueueLegendOut => 'Yerlerin gerisinde, şu anki duruma göre';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Kaçırdı';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: play-off yerleri için sırada kimler var ve ülken nerede.';
+  }
 
   @override
   String get statsTabHistory => 'Geçmiş';
@@ -21430,6 +21578,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get studioBroadcastSeventies => 'Yetmişler';
 
   @override
+  String get studioBroadcastPaper => 'Kâğıt';
+
+  @override
   String get studioBroadcastApplied => 'Kullanımda';
 
   @override
@@ -21897,6 +22048,14 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get historicPunditSurprise0 =>
       'Dürüst olacağım, bunu beklemiyordum. Bende çeyrek finalde elenmişlerdi. Yanıldığıma hiç bu kadar sevinmemiştim.';
+
+  @override
+  String get historicPunditSurpriseSemis =>
+      'Dürüst olacağım, bunu beklemiyordum. Bende yarı finalde elenmişlerdi. Yanıldığıma hiç bu kadar sevinmemiştim.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Dürüst olacağım, bunu beklemiyordum. Bende finalden çok önce evlerine dönmüşlerdi. Yanıldığıma hiç bu kadar sevinmemiştim.';
 
   @override
   String get historicPunditSurprise1 =>
@@ -22391,7 +22550,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Teknik direktörün kıyafetleri · Kart çerçeveleri · İmzan';
+      'Saç modelleri · Teknik direktörün kıyafetleri · Kart çerçeveleri · İmzan';
 
   @override
   String get studioManagerCard => 'Teknik direktör kartın';
@@ -22399,6 +22558,39 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'Teknik direktör kartında ve paylaşılan görsellerde. Uyruğunun bayrağı her zaman kalır.';
+
+  @override
+  String get studioManagerFace => 'Yüz';
+
+  @override
+  String get studioFaceSkin => 'Ten rengi';
+
+  @override
+  String get studioFaceHair => 'Saç modeli';
+
+  @override
+  String get studioFaceHairColour => 'Saç rengi';
+
+  @override
+  String get studioFaceBrows => 'Kaşlar';
+
+  @override
+  String get studioFaceEyes => 'Gözler';
+
+  @override
+  String get studioFaceNose => 'Burun';
+
+  @override
+  String get studioFaceMouth => 'Ağız';
+
+  @override
+  String get studioFaceBeard => 'Sakal';
+
+  @override
+  String get studioFaceGlasses => 'Gözlük';
+
+  @override
+  String get studioFaceLines => 'Çil ve kırışıklar';
 
   @override
   String get studioManagerOutfit => 'Kıyafet';
@@ -23128,7 +23320,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Gözlemci her döngünün 2. yılında, Vatandaşlık Ofisi iyi finanse edilirse ara sıra 4. yılında da yeniden rapor verir.';
+      'Gözlemci her döngünün 1. veya 2. yılında bir kez, Vatandaşlık Ofisi iyi finanse edilirse ara sıra 3. veya 4. yılında da yeniden rapor verir.';
 
   @override
   String get natzScoutPotential => 'Potansiyel';
@@ -23757,6 +23949,71 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu sefer mesafeler kazandı. Yol, senden sonra gelecekler için hâlâ orada.';
 
   @override
+  String get campaignKiribatiTitle => 'Firkateynler';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Dünya kuruluşunun hiç kabul etmediği Kiribati, atollerin amatörlerinden bir kadroyla Okyanusya\'ya katılıyor, yirmi beş döngü boyunca';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Ekvator boyunca dizilmiş otuz üç atol, ancak 800 kilometrekare kara ve çevresinde koca bir okyanus. Kiribati onlarca yıldır futbol oynuyor, ama yalnızca Pasifik adalarının kendi oyunlarında: dünya kuruluşu onu hiç kabul etmedi. Şimdi Okyanusya kapıyı açıyor. Kadro balıkçılardan, öğretmenlerden ve izindeki denizcilerden oluşuyor; iç saha maçları lagüne bir taş atımı mesafedeki Bairiki\'de oynanıyor. Yirmi beş döngüde ilk resmi galibiyeti al, Okyanusya Kupası\'na katıl ve bir gün orada gruptan çık.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Kiribati\'ye ilk resmi galibiyetini kazandır';
+
+  @override
+  String get campaignStars1Kiribati => 'İlk resmi maçı kazan';
+
+  @override
+  String get campaignStars2Kiribati =>
+      'Bir Okyanusya Kupası\'na katılmaya hak kazan';
+
+  @override
+  String get campaignStars3Kiribati => 'Bir Okyanusya Kupası\'nda gruptan çık';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Tarawa\'dan Kiritimati\'ye her atolde radyoların sesi sonuna kadar açıldı. Firkateynler havalandı.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Okyanus geniş, yol uzundu. Yeni kuşak senin bıraktığın yerden yelken açacak.';
+
+  @override
+  String get campaignBaliTitle => 'Tanrılar Adası';
+
+  @override
+  String get campaignBaliTwist =>
+      'Yabancı yatırımcıların para akıttığı Endonezya eyaleti Bali, on döngü için Asya\'ya katılıyor';
+
+  @override
+  String get campaignBaliIntro =>
+      'Tapınaklar, pirinç terasları ve sörf. Bali, Endonezya\'nın en ünlü adası ama hiç kendi takımı olmadı. Şimdi Endonezya\'nın yanında Asya\'ya katılıyor, ülke milli takımından biraz daha zayıf, ve yabancı yatırımcılar federasyonuna para akıttı. Akademi ve ofisler 3 ve 4. seviyeden başlıyor, oysa onun sırasındaki bir takım 2\'den başlardı. Ama bu hediye sonsuz değil: fon verilmeyen bir bina diğerleri gibi çürür. İç saha maçları volkanların eteğindeki Gianyar\'da oynanıyor. Güneydoğu Asya Şampiyonası\'nı kazanmak, bir Dünya Şampiyonası\'na gitmek ve Asya Şampiyonası\'nı kazanmak için on döngü.';
+
+  @override
+  String get campaignBaliGoal =>
+      'Bali\'ye bir Güneydoğu Asya Şampiyonası kazandır';
+
+  @override
+  String get campaignStars1Bali => 'Bir Güneydoğu Asya Şampiyonası kazan';
+
+  @override
+  String get campaignStars2Bali => 'Bir Dünya Şampiyonası finallerine katılmak';
+
+  @override
+  String get campaignStars3Bali => 'Bir Asya Şampiyonası kazan';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'Denpasar\'dan Singaraja\'ya gamelan gece yarısına kadar çaldı. Tanrılar Adası\'nın kahramanları var artık.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'Yatırımcıların parası bitti ve ada beklemeyi sürdürüyor. Sonraki takım senin kurduğun yerden başlayacak.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return 'Maçtan önce havada $hours saat';
   }
@@ -23811,6 +24068,46 @@ class AppLocalizationsTr extends AppLocalizations {
   String get studioCardsResetFace => 'Sıfırla';
 
   @override
+  String get studioCardsSignature => 'İmza';
+
+  @override
+  String get studioCardsSignatureNone => 'Yok';
+
+  @override
+  String get studioCardsSignatureLeft => 'Sol';
+
+  @override
+  String get studioCardsSignatureCentre => 'Orta';
+
+  @override
+  String get studioCardsSignatureRight => 'Sağ';
+
+  @override
+  String get studioCardsTeamCard => 'Takım kartı';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Milli takımın bir şampiyonada, yatay bir kartta: ev sahibinin stadı, ilk on bir ve şimdiye kadarki yol.';
+
+  @override
+  String get studioCardsTeamOpen => 'Takım kartı oluştur';
+
+  @override
+  String get studioCardsTeamChampionship => 'Şampiyona';
+
+  @override
+  String get studioCardsTeamStartingXi => 'İlk on bir';
+
+  @override
+  String get studioCardsTeamStillIn => 'Hâlâ yarışta';
+
+  @override
+  String get studioCardsTeamOut => 'Elendi';
+
+  @override
+  String get studioCardsTeamCoach => 'Teknik direktör';
+
+  @override
   String get studioCardsFlip => 'Çevir';
 
   @override
@@ -23860,4 +24157,449 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'kurası henüz çekilmemiş bir maç';
+
+  @override
+  String get shirtNumberTitle => 'Forma numarası';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Boş bir numara seçin ya da sahibiyle değiştirmek için dolu bir numara seçin.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Forma numarası $number';
+  }
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Yılın Teknik Direktörü $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) $year Yılın Teknik Direktörü seçildi: hiçbir milli takım hocası daha iyi bir yıl geçirmedi.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return '$year Yılın Teknik Direktörü seçildin. Hiçbir milli takım hocası daha iyi bir yıl geçirmedi.';
+  }
+
+  @override
+  String get galaCatManager => 'Yılın Teknik Direktörü';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kupa',
+      one: '1 kupa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return 'Sıralamada $places basamak yükseliş';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points puan';
+  }
+
+  @override
+  String get coachYourVote => 'Verdiğin oy';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Verdiğin oy: $points puan';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return '$year Yılın Oyuncusu oy pusulan';
+  }
+
+  @override
+  String get ballotSub =>
+      'Dünyanın milli takım hocalarından biri olarak oy hakkın var. İlk üçünü seç: 5, 3 ve 1 puan.';
+
+  @override
+  String get ballotCast => 'Oy ver';
+
+  @override
+  String get ballotSkip => 'Oy verme';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Yıl sonu galasında Yılın Teknik Direktörü seçil.';
+
+  @override
+  String get compSouthAsiaCup => 'Güney Asya Kupası';
+
+  @override
+  String get matchTinySouthAsia => 'G. Asya';
+
+  @override
+  String get tourZoneSouthAsia => 'GÜNEY ASYA';
+
+  @override
+  String get compEastAsiaCup => 'Doğu Asya Kupası';
+
+  @override
+  String get compCentralAsiaCup => 'Orta Asya Kupası';
+
+  @override
+  String get matchTinyEastAsia => 'D. Asya';
+
+  @override
+  String get matchTinyCentralAsia => 'O. Asya';
+
+  @override
+  String get tourZoneEastAsia => 'DOĞU ASYA';
+
+  @override
+  String get tourZoneCentralAsia => 'ORTA ASYA';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return '$cup şampiyonu oldun, final turunu $opponent önünde zirvede bitirdin.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, $letter Ligi';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Doğrudan çeyrek finale';
+
+  @override
+  String get tourNaSwissNote =>
+      'Altılı gruplar: her takım biri içeride biri dışarıda olmak üzere ikişer, toplam dört maç oynar. İlk iki çeyrek finale çıkar, beşinci ve altıncı küme düşer.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return '$letter Ligi finalleri';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Sıralama';
+
+  @override
+  String get tourNaRankingTitle => 'Kuzey Amerika sıralaması';
+
+  @override
+  String get tourNaRankingNote =>
+      'Bölgenin tüm üyeleri için kendi sıralaması, ortak üyeler dahil: dört yılın sonuçları, maçın önemine ve yakınlığına göre ağırlıklı. Uluslar Kupası liglerini, torbalarını ve A Ligi\'nin dört seribaşını, ayrıca şampiyonanın ön elemesini belirler.';
+
+  @override
+  String get tourNaAssociate => 'Ortak üye';
+
+  @override
+  String get tourNaPlayInNote =>
+      'A Ligi\'nin beşincisi ve altıncısı, C Ligi grup birincileri ve en iyi ikinciye karşı. Kazananlar şampiyonanın ön elemesine gider.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Torbalar ve seribaşları Kuzey Amerika sıralamasına göre.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Kasımda $opponent ile iki maç. Kazanan martta Dörtlü Final\'e ve doğrudan $finals turnuvasına gider; kaybeden ön elemesine.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Kasımda $opponent ile iki maç. Kazanan $finals ön elemesine gider; kaybedenin yolu burada biter.';
+  }
+
+  @override
+  String get youthPyramidSortPromise => 'Gelecek vaadi';
+
+  @override
+  String get youthPyramidFilters => 'Filtreler';
+
+  @override
+  String get youthPyramidAnyStars => 'Her potansiyel';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Yıldız: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Patlama yapanlar';
+
+  @override
+  String get youthPyramidWatchedOnly => 'İzleme listemde';
+
+  @override
+  String get youthPyramidClearFilters => 'Filtreleri temizle';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Bu seviyede bu filtrelere uyan kimse yok.';
+
+  @override
+  String get youthPyramidAscending => 'Artan';
+
+  @override
+  String get youthPyramidDescending => 'Azalan';
+
+  @override
+  String get scheduleYouthCompU21 => 'Kıta U-21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Kıta U-19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'Dünya U-20';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count iç saha maçının hasılatı',
+      one: '1 iç saha maçının hasılatı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Maç günü giderleri';
+
+  @override
+  String get hubStadiumUpkeep => 'Stadyumların bakımı';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Merkezi fonun beşte biri olan $cap ile sınırlı';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Maç başına yaklaşık $amount federasyona kalır; hasılatın geri kalanı maçın düzenlenmesine gider. Stadyumların bakımı dönem sonunda düşülür.';
+  }
+
+  @override
+  String st2NetToFederation(String amount) {
+    return 'Federasyona $amount';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Seviye $level düzeyinden düşüyor: korumak için departman bütçesine bu dönem $amount eksik';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'Tek başına aday olmak için:';
+
+  @override
+  String get regionalBidSectionTitle => 'Bölgesel kupa ev sahipliği';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Başvurular $date tarihinde açılır.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Başvurular $date tarihine kadar açık.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'Ev sahibi $date tarihinde açıklanır.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'Kupanın üyeleri sırayla ev sahipliği yapar ve bir başvuru hakkı kazanmadıkça sıradaki ülke ev sahibi olur. Stadyumlarınız size bir başlangıç şansı verir, para bunu artırır. Katkı, kazansanız da kazanmasanız da şimdi ödenir.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Kazanırsanız kupa sizin stadyumlarınızda oynanır: maçlarınız evinizde, hemen $amount tutarında tek seferlik bir destek ve kupa bitince tüm maçların bilet geliri.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Kazanırsanız $nation ile birlikte ev sahibi olursunuz: desteğin sizin payınız olan $amount hemen, kupa bitince de bilet gelirinin yarısı.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Bu kupaya daha önce iki komşu birlikte ev sahipliği yaptı. Başka bir üyeyle başvurun: iki ülkenin stadyumları da sayılır ve kazanırsanız ikisi de ev sahibi olur.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Başvuru kazanıldı. Ev sahipleri: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Başvuru kaybedildi. Ev sahipleri: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'Ev sahipliği sırası sizde: bu turnuvaya siz ev sahipliği yapıyorsunuz.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'Kupa bizim stadyumlarımızda oynanacak ve maçlarımızı evimizde oynayacağız. $amount tutarındaki tek seferlik ev sahipliği desteği artık federasyonun kasasında, bilet geliri de kupa bitince gelecek.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts kupaya birlikte ev sahipliği yapacak ve maçlarımızı evimizde oynayacağız. Destekteki payımız $amount artık federasyonun kasasında, bilet gelirinin bize düşen yarısı da kupa bitince gelecek.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Ev sahipliği geliri: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Oynanan maç: $count. Federasyona bilet geliri: $amount.';
+  }
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Yaz Oyunları';
+
+  @override
+  String get summerGamesGold => 'Altın';
+
+  @override
+  String get summerGamesSilver => 'Gümüş';
+
+  @override
+  String get summerGamesBronze => 'Bronz';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Yaz Oyunları $year: madalyalar';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Yaz Oyunları $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Altın: $gold. Gümüş: $silver. Bronz: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Yaz Oyunları kurası';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: dört grupta on altı U-23 takımı';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => 'Yaz Oyunları kadronu belirle';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'U-23 oyuncular ve en fazla $max yaş üstü oyuncu, toplam 18';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Yaş üstü oyuncular: $count/$max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Yaş üstü';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'En fazla $max yaş üstü oyuncu.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Yaz Oyunları futbol turnuvası: dört yılda bir, her biri en fazla $max yaş üstü oyuncuyla 16 U-23 takımı. Dünya sıralamasına sayılmaz.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Yaz Oyunları futbolu bu kariyerde kapalı. Ayarlar\'dan aç: bir sonraki döngüden başlar.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Yaz Oyunları futbolu bir sonraki döngüden başlar.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Ev sahibi ve $year kıtasal U-21 şampiyonalarının en iyi takımları katılır.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Kadronu belirle';
+
+  @override
+  String get summerGamesNotQualified => 'Takımın bu turnuvaya katılamadı.';
+
+  @override
+  String get summerGamesNoHistory => 'Henüz hiçbir turnuva oynanmadı.';
+
+  @override
+  String get settingsCareerHeading => 'Bu kariyer';
+
+  @override
+  String get settingsSummerGamesTitle => 'Yaz Oyunları futbolu';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'Dört yılda bir, Dünya Şampiyonası\'ndan iki yıl sonra oynanan bir U-23 turnuvası. Değişiklik bir sonraki döngüden itibaren geçerlidir.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'Toplam $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'Toplam';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return 'İlk maç $score';
+  }
+
+  @override
+  String get matchTieRule => 'Toplamda eşitlik: uzatma, ardından penaltılar';
+
+  @override
+  String matchTieThrough(String code) {
+    return '$code tur atladı';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return '$code penaltılarla tur atladı $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return '$code uzatmada tur atladı';
+  }
 }

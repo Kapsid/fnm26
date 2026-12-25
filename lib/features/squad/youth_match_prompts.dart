@@ -29,7 +29,7 @@ import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 String _side(AppLocalizations l, int teamId) =>
-    TeamId.levelOf(teamId) == TeamLevel.u21 ? l.teamU21Label : l.teamU19Label;
+    teamLevelLabel(l, TeamId.levelOf(teamId));
 
 /// The youth match waiting for the manager (one he asked to take over, or
 /// any of a side he runs without his assistant playing): take it over on the
