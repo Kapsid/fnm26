@@ -66,6 +66,7 @@ void main() {
         c,
         seed,
         nationId: nation,
+        managerName: Platform.environment['PROMO_MANAGER'] ?? 'M. Urbanczyk',
         euro28: true,
         balance3: true,
         continentalBiennial: true,
@@ -182,6 +183,12 @@ void main() {
         for (final h in await c.read(competitionRepositoryProvider).honours(id))
           if (h.championId == nation && h.year >= 2026)
             '${h.year} ${h.competition}',
+      ];
+      // Every final of the run, whoever won it (champion v runner-up).
+      meta['finals'] = [
+        for (final h in await c.read(competitionRepositoryProvider).honours(id))
+          if (h.year >= 2026)
+            '${h.year} ${h.competition} ${h.championId} v ${h.runnerUpId}',
       ];
       meta['honours'] = honours;
       File(
