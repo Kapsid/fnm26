@@ -19460,6 +19460,84 @@ class AppLocalizationsNl extends AppLocalizations {
       'De volgende, als een ploeg erboven van deze route afvalt';
 
   @override
+  String get ncQueueProjection => 'Prognose';
+
+  @override
+  String get ncQueueFinal => 'Geloot';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Een prognose op de huidige standen: die verandert na elke speelronde tot de kwalificatie voorbij is.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'De kwalificatie is voorbij en de loting van de play-offs is verricht: dit zijn de deelnemers.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Plaatsen via de Nations Cup: $count. Ze gaan eerst naar de groepswinnaars die hun kwalificatiegroep niet winnen en ook geen tweede worden, daarna verder op de ranglijst.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Plaatsen via de Nations Cup: $count, na de nummers twee die de directe plaatsing missen. Ze gaan eerst naar de beste groepswinnaars die niet geplaatst zijn, daarna verder op de ranglijst.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Pad $path is van Divisie $league: eerst de groepswinnaars die niet geplaatst zijn, dan de volgende beste ploegen, dan de besten van de divisies eronder.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'Divisie $league heeft deze cyclus geen play-offpad.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'Deze cyclus gaat geen play-offplaats via de Nations Cup.';
+
+  @override
+  String get ncQueueNoTables =>
+      'De Nations Cup die naar deze play-offs leidt, heeft nog geen standen.';
+
+  @override
+  String get ncQueueGroupWinner => 'Winnaar';
+
+  @override
+  String get ncQueueTagViaGroups => 'Via groep';
+
+  @override
+  String get ncQueueTagOut => 'Uit';
+
+  @override
+  String get ncQueueLegendHolds =>
+      'Heeft een play-offplaats via de Nations Cup';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Direct geplaatst of gastland: overgeslagen, de plaats gaat door';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'Via de kwalificatiegroep in de play-offs: overgeslagen';
+
+  @override
+  String get ncQueueLegendOtherPath =>
+      'In het pad van een andere divisie: overgeslagen';
+
+  @override
+  String get ncQueueLegendOut => 'Achter de plaatsen, zoals het nu staat';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Uitgeschakeld';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: wie in de rij staat voor de play-offplaatsen en waar jouw land staat.';
+  }
+
+  @override
   String get statsTabHistory => 'Historie';
 
   @override

@@ -19557,6 +19557,82 @@ class AppLocalizationsPl extends AppLocalizations {
       'Następny w kolejce, gdyby ktoś przed nim wypadł z tej ścieżki';
 
   @override
+  String get ncQueueProjection => 'Prognoza';
+
+  @override
+  String get ncQueueFinal => 'Rozlosowane';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Prognoza według obecnych tabel: zmienia się po każdej kolejce aż do końca eliminacji.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Eliminacje się skończyły, a baraże są rozlosowane: oto uczestnicy.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Miejsca przez Puchar Narodów: $count. Dostają je najpierw jego zwycięzcy grup, którzy nie wygrywają swojej grupy eliminacyjnej ani nie kończą jej na drugim miejscu, a potem kolejni według jego rankingu.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Miejsca przez Puchar Narodów: $count, po wiceliderach grup bez bezpośredniego awansu. Dostają je najpierw jego najlepsi zwycięzcy grup bez awansu, a potem kolejni według jego rankingu.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Ścieżka $path należy do Dywizji $league: najpierw jej zwycięzcy grup bez awansu, potem kolejne najlepsze drużyny, potem najlepsze z niższych dywizji.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'Dywizja $league nie ma w tym cyklu ścieżki barażowej.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'W tym cyklu żadne miejsce w barażach nie prowadzi przez Puchar Narodów.';
+
+  @override
+  String get ncQueueNoTables =>
+      'Puchar Narodów, który prowadzi do tych baraży, nie ma jeszcze tabel.';
+
+  @override
+  String get ncQueueGroupWinner => 'Zwycięzca';
+
+  @override
+  String get ncQueueTagViaGroups => 'Przez grupę';
+
+  @override
+  String get ncQueueTagOut => 'Poza';
+
+  @override
+  String get ncQueueLegendHolds => 'Ma miejsce w barażach przez Puchar Narodów';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Awans bezpośredni lub gospodarz: pominięty, jego miejsce przechodzi dalej';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'W barażach dzięki grupie eliminacyjnej: pominięty';
+
+  @override
+  String get ncQueueLegendOtherPath => 'Na ścieżce innej dywizji: pominięty';
+
+  @override
+  String get ncQueueLegendOut => 'Za miejscami, według obecnego stanu';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Bez miejsca';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: kto czeka w kolejce po miejsca w barażach i gdzie jest twoja reprezentacja.';
+  }
+
+  @override
   String get statsTabHistory => 'Historia';
 
   @override

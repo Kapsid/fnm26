@@ -29344,6 +29344,126 @@ abstract class AppLocalizations {
   /// **'Next in line, should a side above drop off the route'**
   String get ncRouteLegendWaiting;
 
+  /// Pill on the Nations Cup play-off queue: the queue is a projection off the tables as they stand, not yet decided.
+  ///
+  /// In en, this message translates to:
+  /// **'Projection'**
+  String get ncQueueProjection;
+
+  /// Pill on the Nations Cup play-off queue: qualifying is over and the play-off draw is made, so the queue is final.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawn'**
+  String get ncQueueFinal;
+
+  /// Note on the Nations Cup play-off queue while it is a projection.
+  ///
+  /// In en, this message translates to:
+  /// **'A projection off the tables as they stand: it changes after every round until qualifying ends.'**
+  String get ncQueueProjectionNote;
+
+  /// Note on the Nations Cup play-off queue once the play-off draw is made.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualifying is over and the play-off draw is made: these are the entrants.'**
+  String get ncQueueFinalNote;
+
+  /// World Championship play-off queue: how many play-off places go through the Nations Cup and who is offered them first.
+  ///
+  /// In en, this message translates to:
+  /// **'Places through the Nations Cup: {count}. They go first to its group winners who neither top their qualifying group nor finish runner-up, then down its ranking.'**
+  String ncQueueRuleWc(int count);
+
+  /// Continental championship play-off queue (2028 shape): how many play-off places go through the Nations Cup and who is offered them first.
+  ///
+  /// In en, this message translates to:
+  /// **'Places through the Nations Cup: {count}, after the runners-up who miss out. They go first to its best group winners not through, then down its ranking.'**
+  String ncQueueRule28(int count);
+
+  /// Continental championship play-off queue (one path per Nations Cup league): who the league's path is offered to. path and league are letters (A, B, C, D).
+  ///
+  /// In en, this message translates to:
+  /// **'Path {path} is League {league}\'s: its group winners not through come first, then its next best sides, then the best of the leagues below.'**
+  String ncQueueRulePath(String path, String league);
+
+  /// Continental championship play-off queue: this Nations Cup league gets no play-off path this cycle. league is a letter.
+  ///
+  /// In en, this message translates to:
+  /// **'League {league} has no play-off path this cycle.'**
+  String ncQueueNoPath(String league);
+
+  /// Nations Cup play-off queue: no place goes through the Nations Cup this cycle.
+  ///
+  /// In en, this message translates to:
+  /// **'No play-off place goes through the Nations Cup this cycle.'**
+  String get ncQueueNone;
+
+  /// Nations Cup route screen: the Nations Cup edition that feeds this play-off has not started yet.
+  ///
+  /// In en, this message translates to:
+  /// **'The Nations Cup that leads into this play-off has no tables yet.'**
+  String get ncQueueNoTables;
+
+  /// Under a side in the Nations Cup play-off queue, after its Nations Cup group (e.g. 'B2 · WINNER'): it won that group.
+  ///
+  /// In en, this message translates to:
+  /// **'Winner'**
+  String get ncQueueGroupWinner;
+
+  /// Short tag in the Nations Cup play-off queue: the side is in the play-off through its qualifying group anyway, so it is skipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Via groups'**
+  String get ncQueueTagViaGroups;
+
+  /// Short tag in the Nations Cup play-off queue: the side is behind the places.
+  ///
+  /// In en, this message translates to:
+  /// **'Out'**
+  String get ncQueueTagOut;
+
+  /// Legend line of the 'holds a place' tag in the Nations Cup play-off queue.
+  ///
+  /// In en, this message translates to:
+  /// **'Holds a play-off place through the Nations Cup'**
+  String get ncQueueLegendHolds;
+
+  /// Legend line of the 'through' tag in the Nations Cup play-off queue.
+  ///
+  /// In en, this message translates to:
+  /// **'Through directly, or a host: skipped, its place passes on'**
+  String get ncQueueLegendQualified;
+
+  /// Legend line of the 'via groups' tag in the Nations Cup play-off queue.
+  ///
+  /// In en, this message translates to:
+  /// **'In the play-off through its qualifying group: skipped'**
+  String get ncQueueLegendViaGroups;
+
+  /// Legend line of the 'Path X' tag in the Nations Cup play-off queue: the side was taken by another league's path.
+  ///
+  /// In en, this message translates to:
+  /// **'In another league\'s path: skipped'**
+  String get ncQueueLegendOtherPath;
+
+  /// Legend line of the 'out' tag in the Nations Cup play-off queue while it is a projection.
+  ///
+  /// In en, this message translates to:
+  /// **'Behind the places, as things stand'**
+  String get ncQueueLegendOut;
+
+  /// Legend line of the 'out' tag in the Nations Cup play-off queue once the draw is made.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed out'**
+  String get ncQueueLegendOutFinal;
+
+  /// Link on the Nations Cup screen to its play-off queue. worldChampionship and championship are the competitions' names.
+  ///
+  /// In en, this message translates to:
+  /// **'{worldChampionship} · {championship}: who is in line for the play-off places, and where your nation stands.'**
+  String ncQueueLinkNote(String worldChampionship, String championship);
+
   /// Team records, fifth tab: the side's overall over time and the way to the record book, legends and all-time world screens.
   ///
   /// In en, this message translates to:

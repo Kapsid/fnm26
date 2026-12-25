@@ -18673,6 +18673,76 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ncRouteLegendWaiting => '上位のチームがこのルートから外れた場合の次点';
 
   @override
+  String get ncQueueProjection => '予測';
+
+  @override
+  String get ncQueueFinal => '抽選済み';
+
+  @override
+  String get ncQueueProjectionNote => '現在の順位表に基づく予測：予選が終わるまで節ごとに変わります。';
+
+  @override
+  String get ncQueueFinalNote => '予選が終わり、プレーオフの抽選が行われました：出場チームはこちらです。';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'ネーションズカップ経由の枠：$count。予選グループで1位にも2位にもならなかったネーションズカップのグループ首位チームから順に、その後はネーションズカップの順位で割り当てられます。';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'ネーションズカップ経由の枠：$count（直接出場を逃したグループ2位の後）。未出場のグループ首位チームの上位から順に、その後はネーションズカップの順位で割り当てられます。';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'パス$pathはリーグ$leagueの枠：まず未出場のグループ首位、次にその他の上位チーム、さらに下位リーグの上位チーム。';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'リーグ$leagueには今サイクルのプレーオフパスがありません。';
+  }
+
+  @override
+  String get ncQueueNone => '今サイクルはネーションズカップ経由のプレーオフ枠がありません。';
+
+  @override
+  String get ncQueueNoTables => 'このプレーオフにつながるネーションズカップにはまだ順位表がありません。';
+
+  @override
+  String get ncQueueGroupWinner => '首位';
+
+  @override
+  String get ncQueueTagViaGroups => '予選経由';
+
+  @override
+  String get ncQueueTagOut => '圏外';
+
+  @override
+  String get ncQueueLegendHolds => 'ネーションズカップ経由でプレーオフ枠あり';
+
+  @override
+  String get ncQueueLegendQualified => '直接出場または開催国：飛ばされ、枠は次へ回る';
+
+  @override
+  String get ncQueueLegendViaGroups => '予選グループ経由でプレーオフへ：飛ばされる';
+
+  @override
+  String get ncQueueLegendOtherPath => '別リーグのパスに入る：飛ばされる';
+
+  @override
+  String get ncQueueLegendOut => '枠の外（現時点）';
+
+  @override
+  String get ncQueueLegendOutFinal => '出場ならず';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship・$championship：プレーオフ枠の順番待ちと、あなたの代表の位置。';
+  }
+
+  @override
   String get statsTabHistory => '歴史';
 
   @override

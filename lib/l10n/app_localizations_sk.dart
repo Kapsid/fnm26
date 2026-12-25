@@ -19781,6 +19781,82 @@ class AppLocalizationsSk extends AppLocalizations {
       'Ďalší na rade, keby niekto pred ním z tejto cesty vypadol';
 
   @override
+  String get ncQueueProjection => 'Výhľad';
+
+  @override
+  String get ncQueueFinal => 'Vyžrebované';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Výhľad podľa aktuálnych tabuliek: mení sa po každom kole až do konca kvalifikácie.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Kvalifikácia sa skončila a baráž je vyžrebovaná: toto sú účastníci.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Miest cez Pohár národov: $count. Dostanú ich najprv jeho víťazi skupín, ktorí nevyhrajú svoju kvalifikačnú skupinu ani neskončia druhí, potom ďalší podľa jeho poradia.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Miest cez Pohár národov: $count, po tímoch z druhých miest, ktorým ušiel priamy postup. Dostanú ich najprv jeho najlepší víťazi skupín bez postupu, potom ďalší podľa jeho poradia.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Cesta $path je pre Ligu $league: najprv jej víťazi skupín bez postupu, potom jej ďalšie najlepšie tímy, potom najlepšie z nižších líg.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'Liga $league nemá v tomto cykle žiadnu cestu baráže.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'V tomto cykle nevedie cez Pohár národov žiadne miesto v baráži.';
+
+  @override
+  String get ncQueueNoTables =>
+      'Pohár národov, ktorý vedie do tejto baráže, zatiaľ nemá tabuľky.';
+
+  @override
+  String get ncQueueGroupWinner => 'Víťaz';
+
+  @override
+  String get ncQueueTagViaGroups => 'Cez skupinu';
+
+  @override
+  String get ncQueueTagOut => 'Mimo';
+
+  @override
+  String get ncQueueLegendHolds => 'Má miesto v baráži cez Pohár národov';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Postupuje priamo alebo usporiadateľ: preskočený, jeho miesto pripadne ďalšiemu';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'V baráži vďaka svojej kvalifikačnej skupine: preskočený';
+
+  @override
+  String get ncQueueLegendOtherPath => 'V ceste inej ligy: preskočený';
+
+  @override
+  String get ncQueueLegendOut => 'Za miestami, podľa aktuálneho stavu';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Neprešiel';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: kto je na rade o miesta v baráži a kde je tvoj národný tím.';
+  }
+
+  @override
   String get statsTabHistory => 'História';
 
   @override

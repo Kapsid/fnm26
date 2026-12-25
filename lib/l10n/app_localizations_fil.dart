@@ -19384,6 +19384,84 @@ class AppLocalizationsFil extends AppLocalizations {
       'Susunod sa pila kung may koponang nauna na mawala sa landas na ito';
 
   @override
+  String get ncQueueProjection => 'Projection';
+
+  @override
+  String get ncQueueFinal => 'Nabunot na';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Projection batay sa kasalukuyang mga talaan: nagbabago ito pagkatapos ng bawat round hanggang matapos ang qualifying.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Tapos na ang qualifying at nagawa na ang bunutan ng play-off: ito ang mga kalahok.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Mga puwesto sa pamamagitan ng Nations Cup: $count. Mauuna ang mga nanalo nito sa grupo na hindi nanguna o pumangalawa sa kanilang qualifying group, saka ang susunod ayon sa ranking nito.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Mga puwesto sa pamamagitan ng Nations Cup: $count, pagkatapos ng mga pumangalawa na hindi direktang nakapasok. Mauuna ang pinakamahusay nitong mga nanalo sa grupo na hindi pa pasok, saka ang susunod ayon sa ranking nito.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Ang Landas $path ay sa Liga $league: mauuna ang mga nanalo nito sa grupo na hindi pa pasok, saka ang susunod nitong pinakamahusay, saka ang pinakamahusay sa mga liga sa ibaba.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'Walang play-off na landas ang Liga $league sa cycle na ito.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'Walang puwesto sa play-off na dumadaan sa Nations Cup sa cycle na ito.';
+
+  @override
+  String get ncQueueNoTables =>
+      'Wala pang talaan ang Nations Cup na papunta sa play-off na ito.';
+
+  @override
+  String get ncQueueGroupWinner => 'Nanalo';
+
+  @override
+  String get ncQueueTagViaGroups => 'Sa grupo';
+
+  @override
+  String get ncQueueTagOut => 'Labas';
+
+  @override
+  String get ncQueueLegendHolds =>
+      'May puwesto sa play-off sa pamamagitan ng Nations Cup';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Direktang pasok o host: nilaktawan, mapupunta sa susunod ang puwesto';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'Nasa play-off sa pamamagitan ng qualifying group: nilaktawan';
+
+  @override
+  String get ncQueueLegendOtherPath => 'Nasa landas ng ibang liga: nilaktawan';
+
+  @override
+  String get ncQueueLegendOut =>
+      'Nasa likod ng mga puwesto, sa kasalukuyang lagay';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Hindi nakapasok';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: sino ang nakapila para sa mga puwesto sa play-off, at nasaan ang iyong bansa.';
+  }
+
+  @override
   String get statsTabHistory => 'Kasaysayan';
 
   @override

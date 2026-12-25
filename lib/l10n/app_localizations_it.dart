@@ -19455,6 +19455,84 @@ class AppLocalizationsIt extends AppLocalizations {
       'La prossima, se una squadra davanti esce da questa strada';
 
   @override
+  String get ncQueueProjection => 'Proiezione';
+
+  @override
+  String get ncQueueFinal => 'Sorteggiato';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Una proiezione sulle classifiche attuali: cambia dopo ogni giornata fino alla fine delle qualificazioni.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Le qualificazioni sono finite e il sorteggio degli spareggi è fatto: queste sono le partecipanti.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Posti tramite la Coppa delle Nazioni: $count. Vanno prima alle sue vincitrici di girone che non vincono il proprio girone di qualificazione né arrivano seconde, poi secondo la sua classifica.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Posti tramite la Coppa delle Nazioni: $count, dopo le seconde di girone rimaste fuori. Vanno prima alle sue migliori vincitrici di girone non qualificate, poi secondo la sua classifica.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Il percorso $path è della Lega $league: prima le sue vincitrici di girone non qualificate, poi le sue migliori successive, poi le migliori delle leghe inferiori.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'La Lega $league non ha un percorso di spareggio in questo ciclo.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'Nessun posto negli spareggi passa per la Coppa delle Nazioni in questo ciclo.';
+
+  @override
+  String get ncQueueNoTables =>
+      'La Coppa delle Nazioni che porta a questi spareggi non ha ancora classifiche.';
+
+  @override
+  String get ncQueueGroupWinner => 'Vincitrice';
+
+  @override
+  String get ncQueueTagViaGroups => 'Dai gironi';
+
+  @override
+  String get ncQueueTagOut => 'Fuori';
+
+  @override
+  String get ncQueueLegendHolds =>
+      'Ha un posto negli spareggi tramite la Coppa delle Nazioni';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Qualificata direttamente o paese ospitante: saltata, il suo posto passa avanti';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'Agli spareggi tramite il suo girone di qualificazione: saltata';
+
+  @override
+  String get ncQueueLegendOtherPath =>
+      'Nel percorso di un\'altra lega: saltata';
+
+  @override
+  String get ncQueueLegendOut => 'Dietro i posti, allo stato attuale';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Esclusa';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: chi è in coda per i posti negli spareggi e dove si trova la tua nazionale.';
+  }
+
+  @override
   String get statsTabHistory => 'Storia';
 
   @override

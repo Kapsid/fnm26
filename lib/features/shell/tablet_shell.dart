@@ -36,6 +36,7 @@ const Set<String> tabletReadyPaths = <String>{
   Routes.cup,
   Routes.continental,
   Routes.nationsCup,
+  Routes.ncRoute,
   Routes.continentalClash,
   Routes.summerGames,
   Routes.summerGamesDraw,

@@ -18685,6 +18685,76 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ncRouteLegendWaiting => '候补，若排名靠前的球队退出该路径则递补';
 
   @override
+  String get ncQueueProjection => '预测';
+
+  @override
+  String get ncQueueFinal => '已抽签';
+
+  @override
+  String get ncQueueProjectionNote => '按当前积分榜的预测：预选赛结束前每轮之后都会变化。';
+
+  @override
+  String get ncQueueFinalNote => '预选赛已结束，附加赛已抽签：以下为参赛队。';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return '经国家杯的名额：$count。优先分配给既非预选赛小组第一也非小组第二的国家杯小组第一，然后按其排名依次分配。';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return '经国家杯的名额：$count，排在错失直接晋级的小组第二之后。优先分配给尚未晋级的国家杯最佳小组第一，然后按其排名依次分配。';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return '路径$path属于$league级联赛：先是其尚未晋级的小组第一，然后是其次佳球队，再是下级联赛的最佳球队。';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return '$league级联赛本周期没有附加赛路径。';
+  }
+
+  @override
+  String get ncQueueNone => '本周期没有附加赛名额经国家杯产生。';
+
+  @override
+  String get ncQueueNoTables => '通往该附加赛的国家杯尚无积分榜。';
+
+  @override
+  String get ncQueueGroupWinner => '小组第一';
+
+  @override
+  String get ncQueueTagViaGroups => '经预选赛';
+
+  @override
+  String get ncQueueTagOut => '出局';
+
+  @override
+  String get ncQueueLegendHolds => '经国家杯占有附加赛名额';
+
+  @override
+  String get ncQueueLegendQualified => '直接晋级或东道主：跳过，名额顺延';
+
+  @override
+  String get ncQueueLegendViaGroups => '经预选赛小组进入附加赛：跳过';
+
+  @override
+  String get ncQueueLegendOtherPath => '进入其他联赛的路径：跳过';
+
+  @override
+  String get ncQueueLegendOut => '当前排在名额之外';
+
+  @override
+  String get ncQueueLegendOutFinal => '无缘';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship：谁在排队等候附加赛名额，以及你的国家队位置。';
+  }
+
+  @override
   String get statsTabHistory => '历史';
 
   @override

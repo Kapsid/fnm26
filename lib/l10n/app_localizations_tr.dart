@@ -19273,6 +19273,82 @@ class AppLocalizationsTr extends AppLocalizations {
       'Öndeki bir takım bu yoldan düşerse sıradaki';
 
   @override
+  String get ncQueueProjection => 'Tahmin';
+
+  @override
+  String get ncQueueFinal => 'Kura çekildi';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Şu anki tablolara göre bir tahmin: eleme bitene kadar her haftadan sonra değişir.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Eleme bitti ve play-off kurası çekildi: katılımcılar bunlar.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Uluslar Kupası üzerinden yer: $count. Bu yerler önce eleme grubunu kazanamayan ve ikinci de olamayan grup birincilerine, sonra sıralamasına göre diğerlerine gider.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Uluslar Kupası üzerinden yer: $count, doğrudan yeri kaçıran grup ikincilerinden sonra. Bu yerler önce katılım hakkı olmayan en iyi grup birincilerine, sonra sıralamasına göre diğerlerine gider.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return '$path Yolu $league Ligi\'nin: önce katılım hakkı olmayan grup birincileri, sonra en iyi diğer takımları, sonra alt liglerin en iyileri.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return '$league Ligi\'nin bu döngüde play-off yolu yok.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'Bu döngüde hiçbir play-off yeri Uluslar Kupası üzerinden gitmiyor.';
+
+  @override
+  String get ncQueueNoTables =>
+      'Bu play-off\'a götüren Uluslar Kupası\'nın henüz tablosu yok.';
+
+  @override
+  String get ncQueueGroupWinner => 'Birinci';
+
+  @override
+  String get ncQueueTagViaGroups => 'Gruptan';
+
+  @override
+  String get ncQueueTagOut => 'Dışarıda';
+
+  @override
+  String get ncQueueLegendHolds => 'Uluslar Kupası üzerinden play-off yeri var';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Doğrudan katılıyor ya da ev sahibi: atlanır, yeri bir sonrakine geçer';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'Eleme grubu sayesinde play-off\'ta: atlanır';
+
+  @override
+  String get ncQueueLegendOtherPath => 'Başka bir ligin yolunda: atlanır';
+
+  @override
+  String get ncQueueLegendOut => 'Yerlerin gerisinde, şu anki duruma göre';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Kaçırdı';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: play-off yerleri için sırada kimler var ve ülken nerede.';
+  }
+
+  @override
   String get statsTabHistory => 'Geçmiş';
 
   @override

@@ -19438,6 +19438,82 @@ class AppLocalizationsBg extends AppLocalizations {
       'Следващ на ред, ако някой пред него отпадне от този път';
 
   @override
+  String get ncQueueProjection => 'Прогноза';
+
+  @override
+  String get ncQueueFinal => 'Изтеглено';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Прогноза по текущите класирания: променя се след всеки кръг до края на квалификациите.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Квалификациите приключиха и жребият за баражите е теглен: това са участниците.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Места през Nations Cup: $count. Получават ги първо победителите в групите му, които нито печелят квалификационната си група, нито завършват втори, а после следващите по класирането му.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Места през Nations Cup: $count, след вторите в групите, изпуснали директното класиране. Получават ги първо най-добрите му победители в групи без класиране, а после следващите по класирането му.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Път $path е на Дивизия $league: първо победителите ѝ в групи без класиране, после следващите ѝ най-добри отбори, после най-добрите от дивизиите под нея.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'Дивизия $league няма път за бараж в този цикъл.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'В този цикъл нито едно място за бараж не минава през Nations Cup.';
+
+  @override
+  String get ncQueueNoTables =>
+      'Nations Cup, който води до тези баражи, още няма класирания.';
+
+  @override
+  String get ncQueueGroupWinner => 'Победител';
+
+  @override
+  String get ncQueueTagViaGroups => 'През група';
+
+  @override
+  String get ncQueueTagOut => 'Вън';
+
+  @override
+  String get ncQueueLegendHolds => 'Има място за бараж през Nations Cup';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Класиран директно или домакин: пропуска се, мястото му отива нататък';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'На бараж чрез квалификационната си група: пропуска се';
+
+  @override
+  String get ncQueueLegendOtherPath => 'В пътя на друга дивизия: пропуска се';
+
+  @override
+  String get ncQueueLegendOut => 'Зад местата, към момента';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Отпадна';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: кой е на ред за местата за бараж и къде е твоят национален отбор.';
+  }
+
+  @override
   String get statsTabHistory => 'История';
 
   @override

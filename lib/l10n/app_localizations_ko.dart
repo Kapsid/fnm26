@@ -18721,6 +18721,76 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ncRouteLegendWaiting => '앞선 팀이 이 경로에서 빠지면 다음 차례';
 
   @override
+  String get ncQueueProjection => '예측';
+
+  @override
+  String get ncQueueFinal => '추첨 완료';
+
+  @override
+  String get ncQueueProjectionNote => '현재 순위표 기준 예측: 예선이 끝날 때까지 라운드마다 바뀝니다.';
+
+  @override
+  String get ncQueueFinalNote => '예선이 끝나고 플레이오프 추첨이 끝났습니다: 참가팀은 다음과 같습니다.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return '네이션스컵 경유 자리: $count. 예선 조에서 1위도 2위도 하지 못한 네이션스컵 조 1위 팀부터, 그다음은 네이션스컵 순위대로 배정됩니다.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return '네이션스컵 경유 자리: $count, 직행을 놓친 조 2위 팀들 다음. 진출하지 못한 네이션스컵 조 1위 중 상위 팀부터, 그다음은 네이션스컵 순위대로 배정됩니다.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return '패스 $path는 리그 $league의 몫: 먼저 진출하지 못한 조 1위, 다음은 그 리그의 상위 팀, 그다음은 하위 리그의 상위 팀.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return '리그 $league에는 이번 주기에 플레이오프 패스가 없습니다.';
+  }
+
+  @override
+  String get ncQueueNone => '이번 주기에는 네이션스컵을 거치는 플레이오프 자리가 없습니다.';
+
+  @override
+  String get ncQueueNoTables => '이 플레이오프로 이어지는 네이션스컵에 아직 순위표가 없습니다.';
+
+  @override
+  String get ncQueueGroupWinner => '조 1위';
+
+  @override
+  String get ncQueueTagViaGroups => '예선 경유';
+
+  @override
+  String get ncQueueTagOut => '탈락권';
+
+  @override
+  String get ncQueueLegendHolds => '네이션스컵을 통해 플레이오프 자리 확보';
+
+  @override
+  String get ncQueueLegendQualified => '직행 또는 개최국: 건너뜀, 자리는 다음 팀에게';
+
+  @override
+  String get ncQueueLegendViaGroups => '예선 조를 통해 플레이오프 진출: 건너뜀';
+
+  @override
+  String get ncQueueLegendOtherPath => '다른 리그의 패스에 포함: 건너뜀';
+
+  @override
+  String get ncQueueLegendOut => '현재 기준 자리 밖';
+
+  @override
+  String get ncQueueLegendOutFinal => '탈락';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: 플레이오프 자리를 기다리는 팀과 당신의 대표팀 위치.';
+  }
+
+  @override
   String get statsTabHistory => '역사';
 
   @override

@@ -28,6 +28,7 @@ import 'package:fnm/features/tournaments/afc_rounds_view.dart'
     show QualifyingSectionHeading, TwoLeggedTiesCard;
 import 'package:fnm/features/tournaments/nations_cup_providers.dart';
 import 'package:fnm/features/tournaments/tournament_history.dart';
+import 'package:fnm/features/tournaments/nc_route_queue_view.dart';
 import 'package:fnm/features/tournaments/nc_zone_marks.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -376,6 +377,12 @@ mixin _NationsCupBodies<T extends StatefulWidget> on State<T> {
               ],
             ),
             const SizedBox(height: AppSpacing.md),
+            // Europe's cup leads into both play-offs: who is in line for
+            // them, on a screen of its own.
+            if (v.confederation == Confederation.europe) ...[
+              NcRouteLink(careerId: careerId),
+              const SizedBox(height: AppSpacing.md),
+            ],
             // League C over League D: its bottom sides ranked across the
             // groups, the worst down and the next into the play-offs.
             if (bottoms.isNotEmpty) ...[

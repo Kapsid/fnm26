@@ -106,6 +106,9 @@ import 'package:fnm/features/tournaments/host_draw_screen.dart';
 import 'package:fnm/features/tournaments/intercontinental_playoff_screen.dart';
 import 'package:fnm/features/tournaments/nations_cup_draw_screen.dart';
 import 'package:fnm/features/tournaments/nations_cup_screen.dart';
+import 'package:fnm/features/tournaments/nc_route_queue_providers.dart'
+    show NcQueueKind;
+import 'package:fnm/features/tournaments/nc_route_queue_view.dart';
 import 'package:fnm/features/tournaments/qualifying_draw_screen.dart';
 import 'package:fnm/features/tournaments/regional_cup_screen.dart';
 import 'package:fnm/features/tournaments/standings_team.dart';
@@ -363,6 +366,11 @@ abstract final class Routes {
   /// [Confederation] name) picks the cup, the manager's own when absent.
   static const nationsCup = '/nations-cup';
   static const nationsCupDraw = '/nations-cup-draw';
+
+  /// The Nations Cup's route into Europe's play-offs, as a queue (see
+  /// `NcRouteScreen`). Expects `?careerId=`; `&kind=continental` opens on
+  /// the continental championship's.
+  static const ncRoute = '/nc-route';
   static const naturalization = '/naturalization';
 
   /// The naturalisation scout's report and watch list. Expects `?careerId=`.
@@ -1133,6 +1141,18 @@ final routerProvider = Provider<GoRouter>((ref) {
             .where((c) => c.name == q['conf'])
             .firstOrNull;
         return NationsCupScreen(careerId: id, confederation: conf);
+      },
+    ),
+    GoRoute(
+      path: Routes.ncRoute,
+      builder: (context, state) {
+        final q = state.uri.queryParameters;
+        return NcRouteScreen(
+          careerId: int.tryParse(q['careerId'] ?? '') ?? 0,
+          initial: q['kind'] == NcQueueKind.continental.name
+              ? NcQueueKind.continental
+              : NcQueueKind.worldChampionship,
+        );
       },
     ),
     GoRoute(

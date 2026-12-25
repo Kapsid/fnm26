@@ -19462,6 +19462,84 @@ class AppLocalizationsEl extends AppLocalizations {
       'Η επόμενη, αν κάποια ομάδα μπροστά βγει από αυτή τη διαδρομή';
 
   @override
+  String get ncQueueProjection => 'Πρόβλεψη';
+
+  @override
+  String get ncQueueFinal => 'Κληρώθηκε';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Πρόβλεψη με βάση τις τρέχουσες βαθμολογίες: αλλάζει μετά από κάθε αγωνιστική μέχρι το τέλος των προκριματικών.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Τα προκριματικά τελείωσαν και η κλήρωση των μπαράζ έγινε: αυτοί είναι οι συμμετέχοντες.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Θέσεις μέσω του Κυπέλλου Εθνών: $count. Τις παίρνουν πρώτα οι νικητές ομίλων του που ούτε κερδίζουν τον προκριματικό τους όμιλο ούτε τερματίζουν δεύτεροι, και μετά οι επόμενοι με βάση την κατάταξή του.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Θέσεις μέσω του Κυπέλλου Εθνών: $count, μετά τους δεύτερους που χάνουν την απευθείας πρόκριση. Τις παίρνουν πρώτα οι καλύτεροι νικητές ομίλων του χωρίς πρόκριση, και μετά οι επόμενοι με βάση την κατάταξή του.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Η διαδρομή $path ανήκει στην Κατηγορία $league: πρώτα οι νικητές ομίλων της χωρίς πρόκριση, μετά οι επόμενες καλύτερες ομάδες της, μετά οι καλύτερες των κατηγοριών από κάτω.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'Η Κατηγορία $league δεν έχει διαδρομή μπαράζ σε αυτόν τον κύκλο.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'Σε αυτόν τον κύκλο καμία θέση μπαράζ δεν περνά από το Κύπελλο Εθνών.';
+
+  @override
+  String get ncQueueNoTables =>
+      'Το Κύπελλο Εθνών που οδηγεί σε αυτά τα μπαράζ δεν έχει ακόμη βαθμολογίες.';
+
+  @override
+  String get ncQueueGroupWinner => 'Νικητής';
+
+  @override
+  String get ncQueueTagViaGroups => 'Από όμιλο';
+
+  @override
+  String get ncQueueTagOut => 'Εκτός';
+
+  @override
+  String get ncQueueLegendHolds =>
+      'Έχει θέση στα μπαράζ μέσω του Κυπέλλου Εθνών';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Προκρίνεται απευθείας ή διοργανώτρια: παραλείπεται, η θέση της περνά παρακάτω';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'Στα μπαράζ μέσω του προκριματικού της ομίλου: παραλείπεται';
+
+  @override
+  String get ncQueueLegendOtherPath =>
+      'Στη διαδρομή άλλης κατηγορίας: παραλείπεται';
+
+  @override
+  String get ncQueueLegendOut => 'Πίσω από τις θέσεις, με τα σημερινά δεδομένα';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Έμεινε εκτός';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: ποιοι είναι στη σειρά για τις θέσεις των μπαράζ και πού βρίσκεται η εθνική σου.';
+  }
+
+  @override
   String get statsTabHistory => 'Ιστορικό';
 
   @override

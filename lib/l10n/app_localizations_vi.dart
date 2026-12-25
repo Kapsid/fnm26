@@ -19206,6 +19206,82 @@ class AppLocalizationsVi extends AppLocalizations {
       'Đội kế tiếp, nếu một đội phía trên rời con đường này';
 
   @override
+  String get ncQueueProjection => 'Dự đoán';
+
+  @override
+  String get ncQueueFinal => 'Đã bốc thăm';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Dự đoán theo bảng xếp hạng hiện tại: thay đổi sau mỗi lượt cho đến khi vòng loại kết thúc.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Vòng loại đã kết thúc và đã bốc thăm play-off: đây là các đội tham dự.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Suất qua Nations Cup: $count. Ưu tiên các đội nhất bảng Nations Cup không đứng nhất cũng không đứng nhì bảng vòng loại, sau đó theo thứ hạng Nations Cup.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Suất qua Nations Cup: $count, sau các đội nhì bảng lỡ suất trực tiếp. Ưu tiên các đội nhất bảng tốt nhất chưa giành vé, sau đó theo thứ hạng Nations Cup.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Nhánh $path thuộc Hạng $league: trước hết là các đội nhất bảng chưa giành vé, sau đó là các đội tốt nhất tiếp theo, rồi đến các đội tốt nhất của các hạng dưới.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'Hạng $league không có nhánh play-off trong chu kỳ này.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'Chu kỳ này không có suất play-off nào qua Nations Cup.';
+
+  @override
+  String get ncQueueNoTables =>
+      'Nations Cup dẫn tới vòng play-off này chưa có bảng xếp hạng.';
+
+  @override
+  String get ncQueueGroupWinner => 'Nhất bảng';
+
+  @override
+  String get ncQueueTagViaGroups => 'Qua bảng';
+
+  @override
+  String get ncQueueTagOut => 'Ngoài';
+
+  @override
+  String get ncQueueLegendHolds => 'Có suất play-off qua Nations Cup';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Đi tiếp trực tiếp hoặc chủ nhà: bỏ qua, suất chuyển tiếp';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'Vào play-off qua bảng vòng loại: bỏ qua';
+
+  @override
+  String get ncQueueLegendOtherPath => 'Ở nhánh của hạng khác: bỏ qua';
+
+  @override
+  String get ncQueueLegendOut => 'Sau các suất, theo tình hình hiện tại';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Lỡ vé';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: ai đang xếp hàng chờ suất play-off, và đội tuyển của bạn đứng ở đâu.';
+  }
+
+  @override
   String get statsTabHistory => 'Lịch sử';
 
   @override

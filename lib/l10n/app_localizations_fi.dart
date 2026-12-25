@@ -19432,6 +19432,82 @@ class AppLocalizationsFi extends AppLocalizations {
       'Seuraavana vuorossa, jos edellä oleva putoaa tältä reitiltä';
 
   @override
+  String get ncQueueProjection => 'Ennuste';
+
+  @override
+  String get ncQueueFinal => 'Arvottu';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Ennuste nykyisten taulukoiden mukaan: se muuttuu jokaisen kierroksen jälkeen karsinnan loppuun asti.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Karsinta on ohi ja jatkokarsinnan arvonta on tehty: nämä ovat osallistujat.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Paikkoja Nations Cupin kautta: $count. Ne menevät ensin sen lohkovoittajille, jotka eivät voita karsintalohkoaan eivätkä sijoitu toiseksi, sitten sen sijoitusten mukaan.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Paikkoja Nations Cupin kautta: $count, suoran paikan menettäneiden kakkosten jälkeen. Ne menevät ensin sen parhaille lohkovoittajille, jotka eivät ole jatkossa, sitten sen sijoitusten mukaan.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Polku $path kuuluu divisioonalle $league: ensin sen lohkovoittajat, jotka eivät ole jatkossa, sitten sen seuraavaksi parhaat, sitten alempien divisioonien parhaat.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'Divisioonalla $league ei ole jatkokarsintapolkua tässä syklissä.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'Yksikään jatkokarsintapaikka ei kulje Nations Cupin kautta tässä syklissä.';
+
+  @override
+  String get ncQueueNoTables =>
+      'Nations Cupilla, josta tie tähän jatkokarsintaan kulkee, ei ole vielä taulukoita.';
+
+  @override
+  String get ncQueueGroupWinner => 'Voittaja';
+
+  @override
+  String get ncQueueTagViaGroups => 'Lohkon kautta';
+
+  @override
+  String get ncQueueTagOut => 'Ulkona';
+
+  @override
+  String get ncQueueLegendHolds => 'Jatkokarsintapaikka Nations Cupin kautta';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Suoraan jatkoon tai isäntä: ohitetaan, paikka siirtyy eteenpäin';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'Jatkokarsinnassa karsintalohkonsa kautta: ohitetaan';
+
+  @override
+  String get ncQueueLegendOtherPath => 'Toisen divisioonan polulla: ohitetaan';
+
+  @override
+  String get ncQueueLegendOut => 'Paikkojen takana nykytilanteen mukaan';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Jäi ulos';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: ketkä ovat jonossa jatkokarsintapaikoille ja missä maasi on.';
+  }
+
+  @override
   String get statsTabHistory => 'Historia';
 
   @override

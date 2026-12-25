@@ -19354,6 +19354,82 @@ class AppLocalizationsNb extends AppLocalizations {
       'Neste i køen hvis et lag foran faller fra denne veien';
 
   @override
+  String get ncQueueProjection => 'Prognose';
+
+  @override
+  String get ncQueueFinal => 'Trukket';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'En prognose ut fra tabellene nå: den endrer seg etter hver runde til kvalifiseringen er ferdig.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Kvalifiseringen er over, og playoff-trekningen er gjort: dette er deltakerne.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Plasser via Nations Cup: $count. De går først til gruppevinnerne som verken vinner kvalifiseringsgruppen sin eller blir toer, deretter videre etter rankingen.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Plasser via Nations Cup: $count, etter toerne som går glipp av direkte plass. De går først til de beste gruppevinnerne som ikke er kvalifisert, deretter videre etter rankingen.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Sti $path tilhører Divisjon $league: først gruppevinnerne som ikke er kvalifisert, så de nest beste lagene, så de beste fra divisjonene under.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'Divisjon $league har ingen playoff-sti denne syklusen.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'Ingen playoff-plass går via Nations Cup denne syklusen.';
+
+  @override
+  String get ncQueueNoTables =>
+      'Nations Cup-utgaven som leder til denne playoffen, har ingen tabeller ennå.';
+
+  @override
+  String get ncQueueGroupWinner => 'Vinner';
+
+  @override
+  String get ncQueueTagViaGroups => 'Via gruppe';
+
+  @override
+  String get ncQueueTagOut => 'Ute';
+
+  @override
+  String get ncQueueLegendHolds => 'Har en playoff-plass via Nations Cup';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Direkte kvalifisert eller vertsnasjon: hoppes over, plassen går videre';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'I playoffen via kvalifiseringsgruppen sin: hoppes over';
+
+  @override
+  String get ncQueueLegendOtherPath => 'I en annen divisjons sti: hoppes over';
+
+  @override
+  String get ncQueueLegendOut => 'Bak plassene, slik det står nå';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Gikk glipp';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: hvem som står i kø til playoff-plassene, og hvor nasjonen din står.';
+  }
+
+  @override
   String get statsTabHistory => 'Historikk';
 
   @override

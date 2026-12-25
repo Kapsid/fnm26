@@ -82,6 +82,7 @@ Future<void> _sweepShell(WidgetTester tester, Size size) async {
     Routes.headToHead: '',
     Routes.h2hMeetings: '&a=${me.id}&b=${other.id}',
     Routes.nationsCup: '',
+    Routes.ncRoute: '',
     Routes.naturalization: '',
     Routes.naturalizationScout: '',
     Routes.hostBid: '&comp=cont',

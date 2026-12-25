@@ -19393,6 +19393,83 @@ class AppLocalizationsEn extends AppLocalizations {
       'Next in line, should a side above drop off the route';
 
   @override
+  String get ncQueueProjection => 'Projection';
+
+  @override
+  String get ncQueueFinal => 'Drawn';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'A projection off the tables as they stand: it changes after every round until qualifying ends.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Qualifying is over and the play-off draw is made: these are the entrants.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Places through the Nations Cup: $count. They go first to its group winners who neither top their qualifying group nor finish runner-up, then down its ranking.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Places through the Nations Cup: $count, after the runners-up who miss out. They go first to its best group winners not through, then down its ranking.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Path $path is League $league\'s: its group winners not through come first, then its next best sides, then the best of the leagues below.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'League $league has no play-off path this cycle.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'No play-off place goes through the Nations Cup this cycle.';
+
+  @override
+  String get ncQueueNoTables =>
+      'The Nations Cup that leads into this play-off has no tables yet.';
+
+  @override
+  String get ncQueueGroupWinner => 'Winner';
+
+  @override
+  String get ncQueueTagViaGroups => 'Via groups';
+
+  @override
+  String get ncQueueTagOut => 'Out';
+
+  @override
+  String get ncQueueLegendHolds =>
+      'Holds a play-off place through the Nations Cup';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Through directly, or a host: skipped, its place passes on';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'In the play-off through its qualifying group: skipped';
+
+  @override
+  String get ncQueueLegendOtherPath => 'In another league\'s path: skipped';
+
+  @override
+  String get ncQueueLegendOut => 'Behind the places, as things stand';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Missed out';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: who is in line for the play-off places, and where your nation stands.';
+  }
+
+  @override
   String get statsTabHistory => 'History';
 
   @override

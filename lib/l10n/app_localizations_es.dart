@@ -19466,6 +19466,84 @@ class AppLocalizationsEs extends AppLocalizations {
       'El siguiente, si un equipo por delante sale de esta vía';
 
   @override
+  String get ncQueueProjection => 'Proyección';
+
+  @override
+  String get ncQueueFinal => 'Sorteado';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Una proyección con las tablas actuales: cambia tras cada jornada hasta que termine la clasificación.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'La clasificación ha terminado y el sorteo de la repesca está hecho: estos son los participantes.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Plazas a través de la Copa de las Naciones: $count. Van primero a sus ganadores de grupo que no ganan su grupo de clasificación ni quedan segundos, y después según su clasificación.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Plazas a través de la Copa de las Naciones: $count, tras los segundos de grupo que se quedan fuera. Van primero a sus mejores ganadores de grupo no clasificados, y después según su clasificación.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'La ruta $path es de la Liga $league: primero sus ganadores de grupo no clasificados, después sus siguientes mejores equipos y luego los mejores de las ligas inferiores.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'La Liga $league no tiene ruta de repesca en este ciclo.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'Ninguna plaza de repesca pasa por la Copa de las Naciones en este ciclo.';
+
+  @override
+  String get ncQueueNoTables =>
+      'La Copa de las Naciones que lleva a esta repesca aún no tiene tablas.';
+
+  @override
+  String get ncQueueGroupWinner => 'Ganador';
+
+  @override
+  String get ncQueueTagViaGroups => 'Por grupos';
+
+  @override
+  String get ncQueueTagOut => 'Fuera';
+
+  @override
+  String get ncQueueLegendHolds =>
+      'Tiene plaza de repesca a través de la Copa de las Naciones';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Clasificado directamente o anfitrión: se salta, su plaza pasa al siguiente';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'En la repesca por su grupo de clasificación: se salta';
+
+  @override
+  String get ncQueueLegendOtherPath => 'En la ruta de otra liga: se salta';
+
+  @override
+  String get ncQueueLegendOut =>
+      'Por detrás de las plazas, según la situación actual';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Se quedó fuera';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: quién está en la cola para las plazas de repesca y dónde está tu selección.';
+  }
+
+  @override
   String get statsTabHistory => 'Historia';
 
   @override

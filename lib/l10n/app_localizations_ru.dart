@@ -19631,6 +19631,82 @@ class AppLocalizationsRu extends AppLocalizations {
       'Следующие в очереди, если кто-то выше выпадет';
 
   @override
+  String get ncQueueProjection => 'Прогноз';
+
+  @override
+  String get ncQueueFinal => 'Итог';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Прогноз по текущим таблицам: меняется после каждого тура до конца отбора.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Отбор окончен, жеребьёвка плей-офф проведена: вот участники.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Мест через Кубок наций: $count. Сначала они достаются его победителям групп, которые не выиграли свою отборочную группу и не заняли второе место, затем дальше по его рейтингу.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Мест через Кубок наций: $count, после вторых мест, упустивших прямую путёвку. Сначала они достаются его лучшим победителям групп без путёвки, затем дальше по его рейтингу.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Путь $path принадлежит Лиге $league: сначала её победители групп без путёвки, затем следующие лучшие команды, затем лучшие из лиг ниже.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'У Лиги $league в этом цикле нет пути плей-офф.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'В этом цикле ни одно место в плей-офф не идёт через Кубок наций.';
+
+  @override
+  String get ncQueueNoTables =>
+      'У Кубка наций, ведущего в этот плей-офф, ещё нет таблиц.';
+
+  @override
+  String get ncQueueGroupWinner => 'Победитель';
+
+  @override
+  String get ncQueueTagViaGroups => 'Через группу';
+
+  @override
+  String get ncQueueTagOut => 'За чертой';
+
+  @override
+  String get ncQueueLegendHolds => 'Держит место в плей-офф через Кубок наций';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Прошёл напрямую или хозяин: пропускается, место переходит дальше';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'В плей-офф через свою отборочную группу: пропускается';
+
+  @override
+  String get ncQueueLegendOtherPath => 'В пути другой лиги: пропускается';
+
+  @override
+  String get ncQueueLegendOut => 'За местами, на данный момент';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Не прошёл';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: кто в очереди за местами в плей-офф и где твоя сборная.';
+  }
+
+  @override
   String get statsTabHistory => 'История';
 
   @override

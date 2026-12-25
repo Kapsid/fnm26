@@ -16,6 +16,7 @@ import 'package:fnm/domain/services/achievements/achievements.dart'
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
+import 'package:fnm/domain/services/competition/nc_route_queue.dart';
 import 'package:fnm/domain/services/competition/qualification_format.dart';
 import 'package:fnm/domain/services/competition/tournament_holders.dart';
 import 'package:fnm/domain/services/competition/tournament_identity.dart';
@@ -33,9 +34,9 @@ import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/features/tournaments/city_providers.dart';
 import 'package:fnm/features/tournaments/continental_detail_providers.dart'
     show AfcEarlyRounds, readAfcEarlyRounds;
-import 'package:fnm/features/tournaments/euro_playoff_providers.dart';
 import 'package:fnm/features/tournaments/finals_draw_providers.dart';
 import 'package:fnm/features/tournaments/host_draw_providers.dart';
+import 'package:fnm/features/tournaments/nc_route_queue_providers.dart';
 import 'package:fnm/features/tournaments/tournament_stars_of.dart';
 import 'package:fnm/features/tournaments/wc_host_berths.dart';
 import 'package:fnm/features/tournaments/wc_playoff_providers.dart';
@@ -75,9 +76,8 @@ class CupData {
     this.wcHostBerths = const {},
     this.europePlayoffPaths = 0,
     this.confedSteps = false,
-    this.europeNationsCupCourse = const [],
     this.europeAllRunnersUp = false,
-    this.europeNationsCupRoute = const [],
+    this.europeNcQueue,
     this.playoffs,
     this.pendingDraw,
     this.pendingKeys = const {},
@@ -101,23 +101,17 @@ class CupData {
   /// the tables are coloured from those steps, as the hub's are.
   final bool confedSteps;
 
-  /// The second Nations Cup's sides on course for Europe's play-off paths
-  /// (pot 4) as the tables stand, before the paths are drawn (see
-  /// `wcPlayoffCourse`); shown under Europe's qualifying groups. Empty once
-  /// drawn (the Play-off tab has the paths) and on any older calendar.
-  final List<int> europeNationsCupCourse;
-
   /// Europe's qualifying runs in the real UEFA shape this cycle
   /// (`UefaWcPlayoffs.kind2`): EVERY runner-up goes to the paths, the
   /// tables mark them all, a runners-up table seeds them, and the Nations
-  /// Cup's route has a panel of its own ([europeNationsCupRoute]).
+  /// Cup's route has a panel of its own ([europeNcQueue]).
   final bool europeAllRunnersUp;
 
-  /// The Nations Cup's route to the paths' pot 4, side by side with where
-  /// each stands, while the paths are not drawn (see `wcNationsCupRoute`).
-  /// Only under [europeAllRunnersUp]; empty when there is no route (a
-  /// European host's cycle: every pot goes to the runners-up).
-  final List<NcRouteEntry> europeNationsCupRoute;
+  /// The Nations Cup's queue for the paths' pot 4 (see `readNcRouteQueue`):
+  /// a projection off the tables until the paths are drawn, then the drawn
+  /// entrants. Null on any older calendar or before the second Nations Cup
+  /// has a table.
+  final NcRouteQueue? europeNcQueue;
 
   /// The World Championship's calendar2 play-offs, once drawn, or null.
   final WcPlayoffData? playoffs;
@@ -600,30 +594,20 @@ cupDetailProvider = FutureProvider.autoDispose.family<CupData?, int>((
       .where((g) => g.confederation == Confederation.europe)
       .length;
 
-  final nationsCupCourse = !cal2 || playoffs != null
-      ? const <int>[]
-      : await wcPlayoffCourse(
-          comp,
-          careerId: careerId,
-          cycle: career.cyclePointer,
-          rngSeed: career.rngSeed,
-          nations: nations,
-        );
-
   final allRunnersUp =
       cal2 && await isEuroQuali2(comp, careerId, career.cyclePointer);
-  final ncRoute = !allRunnersUp || playoffs != null
-      ? const <NcRouteEntry>[]
-      : await wcNationsCupRoute(
+  final ncQueue = !cal2
+      ? null
+      : await readNcRouteQueue(
           comp,
           careerId: careerId,
           cycle: career.cyclePointer,
           rngSeed: career.rngSeed,
           nations: nations,
+          kind: NcQueueKind.worldChampionship,
         );
 
   return CupData(
-    europeNationsCupCourse: nationsCupCourse,
     europeAllRunnersUp: allRunnersUp,
     confedSteps: cal2,
     afc: await readAfcEarlyRounds(
@@ -632,7 +616,7 @@ cupDetailProvider = FutureProvider.autoDispose.family<CupData?, int>((
       cycle: career.cyclePointer,
       managerOfAsia: ownConf == Confederation.asia,
     ),
-    europeNationsCupRoute: ncRoute,
+    europeNcQueue: ncQueue,
     europePlayoffPaths: !cal2
         ? 0
         : UefaWcPlayoffs.pathCount(

@@ -19512,6 +19512,84 @@ class AppLocalizationsDe extends AppLocalizations {
       'Als Nächster dran, falls eine Mannschaft davor von diesem Weg fällt';
 
   @override
+  String get ncQueueProjection => 'Prognose';
+
+  @override
+  String get ncQueueFinal => 'Ausgelost';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Eine Prognose nach aktuellem Tabellenstand: Sie ändert sich nach jedem Spieltag, bis die Qualifikation endet.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Die Qualifikation ist vorbei und die Play-offs sind ausgelost: Das sind die Teilnehmer.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Plätze über den Nationenpokal: $count. Sie gehen zuerst an seine Gruppensieger, die ihre Qualifikationsgruppe weder gewinnen noch als Zweite beenden, dann weiter nach seiner Rangliste.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Plätze über den Nationenpokal: $count, nach den Gruppenzweiten, die den direkten Weg verpassen. Sie gehen zuerst an seine besten Gruppensieger, die nicht qualifiziert sind, dann weiter nach seiner Rangliste.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Weg $path gehört Liga $league: zuerst ihre Gruppensieger, die nicht qualifiziert sind, dann ihre nächstbesten Mannschaften, dann die besten der Ligen darunter.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'Liga $league hat in diesem Zyklus keinen Play-off-Weg.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'In diesem Zyklus führt kein Play-off-Platz über den Nationenpokal.';
+
+  @override
+  String get ncQueueNoTables =>
+      'Der Nationenpokal, der zu diesen Play-offs führt, hat noch keine Tabellen.';
+
+  @override
+  String get ncQueueGroupWinner => 'Sieger';
+
+  @override
+  String get ncQueueTagViaGroups => 'Über Gruppe';
+
+  @override
+  String get ncQueueTagOut => 'Raus';
+
+  @override
+  String get ncQueueLegendHolds =>
+      'Hat einen Play-off-Platz über den Nationenpokal';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Direkt qualifiziert oder Gastgeber: übersprungen, sein Platz geht weiter';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'Über seine Qualifikationsgruppe in den Play-offs: übersprungen';
+
+  @override
+  String get ncQueueLegendOtherPath =>
+      'Im Weg einer anderen Liga: übersprungen';
+
+  @override
+  String get ncQueueLegendOut => 'Hinter den Plätzen, nach aktuellem Stand';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Verpasst';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: wer für die Play-off-Plätze ansteht und wo deine Nation steht.';
+  }
+
+  @override
   String get statsTabHistory => 'Verlauf';
 
   @override

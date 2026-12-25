@@ -19682,6 +19682,81 @@ class AppLocalizationsAr extends AppLocalizations {
       'التالي في الدور، إن خرج فريق أعلى منه من المسار';
 
   @override
+  String get ncQueueProjection => 'توقّع';
+
+  @override
+  String get ncQueueFinal => 'بعد القرعة';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'توقّع بحسب الجداول الحالية: يتغيّر بعد كل جولة حتى نهاية التصفيات.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'انتهت التصفيات وأُجريت قرعة الملحق: هؤلاء هم المشاركون.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'المقاعد عبر كأس الأمم: $count. تذهب أولًا إلى متصدري مجموعاتها ممن لم يتصدروا مجموعة التصفيات ولم ينهوا وصفاء، ثم نزولًا في ترتيبها.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'المقاعد عبر كأس الأمم: $count، بعد الوصفاء الذين فاتهم التأهل المباشر. تذهب أولًا إلى أفضل متصدري مجموعاتها غير المتأهلين، ثم نزولًا في ترتيبها.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'المسار $path للدوري $league: أولًا متصدرو مجموعاته غير المتأهلين، ثم أفضل فرقه التالية، ثم أفضل فرق الدوريات الأدنى.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'لا مسار ملحق للدوري $league في هذه الدورة.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'لا يمر أي مقعد في الملحق عبر كأس الأمم في هذه الدورة.';
+
+  @override
+  String get ncQueueNoTables =>
+      'كأس الأمم التي تقود إلى هذا الملحق لا جداول لها بعد.';
+
+  @override
+  String get ncQueueGroupWinner => 'المتصدر';
+
+  @override
+  String get ncQueueTagViaGroups => 'عبر المجموعة';
+
+  @override
+  String get ncQueueTagOut => 'خارج';
+
+  @override
+  String get ncQueueLegendHolds => 'يحتل مقعدًا في الملحق عبر كأس الأمم';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'متأهل مباشرة أو مستضيف: يُتخطّى، وينتقل مقعده';
+
+  @override
+  String get ncQueueLegendViaGroups => 'في الملحق عبر مجموعة التصفيات: يُتخطّى';
+
+  @override
+  String get ncQueueLegendOtherPath => 'في مسار دوري آخر: يُتخطّى';
+
+  @override
+  String get ncQueueLegendOut => 'خلف المقاعد، كما هو الوضع الآن';
+
+  @override
+  String get ncQueueLegendOutFinal => 'خرج';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: من في الدور على مقاعد الملحق، وأين يقف منتخبك.';
+  }
+
+  @override
   String get statsTabHistory => 'التاريخ';
 
   @override

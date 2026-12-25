@@ -19695,6 +19695,83 @@ class AppLocalizationsHr extends AppLocalizations {
       'Sljedeći na redu ako netko ispred ispadne s ovog puta';
 
   @override
+  String get ncQueueProjection => 'Projekcija';
+
+  @override
+  String get ncQueueFinal => 'Ždrijebano';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Projekcija prema trenutačnim tablicama: mijenja se nakon svakog kola do kraja kvalifikacija.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Kvalifikacije su gotove i ždrijeb doigravanja je obavljen: ovo su sudionici.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Mjesta preko Nations Cupa: $count. Dobivaju ih najprije njegovi pobjednici skupina koji ne osvoje svoju kvalifikacijsku skupinu niti budu drugi, a zatim sljedeći prema njegovu poretku.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Mjesta preko Nations Cupa: $count, nakon drugoplasiranih koji ostanu bez izravnog plasmana. Dobivaju ih najprije njegovi najbolji pobjednici skupina bez plasmana, a zatim sljedeći prema njegovu poretku.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Put $path pripada Ligi $league: najprije njezini pobjednici skupina bez plasmana, zatim njezine sljedeće najbolje momčadi, zatim najbolje iz liga ispod.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'Liga $league u ovom ciklusu nema put doigravanja.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'U ovom ciklusu nijedno mjesto u doigravanju ne ide preko Nations Cupa.';
+
+  @override
+  String get ncQueueNoTables =>
+      'Nations Cup koji vodi u ovo doigravanje još nema tablice.';
+
+  @override
+  String get ncQueueGroupWinner => 'Pobjednik';
+
+  @override
+  String get ncQueueTagViaGroups => 'Preko skupine';
+
+  @override
+  String get ncQueueTagOut => 'Van';
+
+  @override
+  String get ncQueueLegendHolds =>
+      'Ima mjesto u doigravanju preko Nations Cupa';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Izravno prošao ili domaćin: preskočen, njegovo mjesto ide dalje';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'U doigravanju preko svoje kvalifikacijske skupine: preskočen';
+
+  @override
+  String get ncQueueLegendOtherPath => 'Na putu druge lige: preskočen';
+
+  @override
+  String get ncQueueLegendOut => 'Iza mjesta, prema trenutačnom stanju';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Ostao bez mjesta';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: tko je u redu za mjesta u doigravanju i gdje je tvoja reprezentacija.';
+  }
+
+  @override
   String get statsTabHistory => 'Povijest';
 
   @override

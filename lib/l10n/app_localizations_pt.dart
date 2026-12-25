@@ -19475,6 +19475,83 @@ class AppLocalizationsPt extends AppLocalizations {
       'O próximo, se uma equipa à frente sair deste caminho';
 
   @override
+  String get ncQueueProjection => 'Projeção';
+
+  @override
+  String get ncQueueFinal => 'Sorteado';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Uma projeção com as tabelas atuais: muda após cada jornada até ao fim da qualificação.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'A qualificação acabou e o sorteio do play-off está feito: estes são os participantes.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Vagas pela Copa das Nações: $count. Vão primeiro para os seus vencedores de grupo que não vencem o seu grupo de qualificação nem ficam em segundo, e depois pela sua classificação.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Vagas pela Copa das Nações: $count, depois dos segundos classificados que ficam de fora. Vão primeiro para os seus melhores vencedores de grupo não qualificados, e depois pela sua classificação.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'O caminho $path é da Liga $league: primeiro os seus vencedores de grupo não qualificados, depois as suas melhores equipas seguintes e então as melhores das ligas abaixo.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'A Liga $league não tem caminho de play-off neste ciclo.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'Nenhuma vaga de play-off passa pela Copa das Nações neste ciclo.';
+
+  @override
+  String get ncQueueNoTables =>
+      'A Copa das Nações que leva a este play-off ainda não tem tabelas.';
+
+  @override
+  String get ncQueueGroupWinner => 'Vencedor';
+
+  @override
+  String get ncQueueTagViaGroups => 'Pelos grupos';
+
+  @override
+  String get ncQueueTagOut => 'Fora';
+
+  @override
+  String get ncQueueLegendHolds =>
+      'Tem uma vaga de play-off pela Copa das Nações';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Qualificado diretamente ou anfitrião: saltado, a sua vaga passa ao seguinte';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'No play-off pelo seu grupo de qualificação: saltado';
+
+  @override
+  String get ncQueueLegendOtherPath => 'No caminho de outra liga: saltado';
+
+  @override
+  String get ncQueueLegendOut => 'Atrás das vagas, como as coisas estão';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Ficou de fora';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: quem está na fila para as vagas de play-off e onde está a tua seleção.';
+  }
+
+  @override
   String get statsTabHistory => 'História';
 
   @override

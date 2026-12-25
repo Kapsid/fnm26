@@ -19305,6 +19305,82 @@ class AppLocalizationsHu extends AppLocalizations {
       'Következik, ha egy előtte álló csapat kiesik erről az útról';
 
   @override
+  String get ncQueueProjection => 'Előrejelzés';
+
+  @override
+  String get ncQueueFinal => 'Kisorsolva';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Előrejelzés a jelenlegi tabellák alapján: minden forduló után változik, amíg a selejtező véget nem ér.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'A selejtező véget ért, a pótselejtező sorsolása megtörtént: ők a résztvevők.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Helyek a Nations Cupon át: $count. Először a csoportgyőztesei kapják, akik nem nyerik meg a selejtezőcsoportjukat és nem is lesznek másodikak, utána a rangsora szerint a következők.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Helyek a Nations Cupon át: $count, a közvetlen helyről lemaradó csoportmásodikak után. Először a legjobb, ki nem jutott csoportgyőztesei kapják, utána a rangsora szerint a következők.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'A(z) $path ág a(z) $league divízióé: előbb a ki nem jutott csoportgyőztesei, aztán a következő legjobb csapatai, aztán az alsóbb divíziók legjobbjai.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'A(z) $league divíziónak ebben a ciklusban nincs pótselejtező-ága.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'Ebben a ciklusban egyetlen pótselejtező-hely sem a Nations Cupon át jár.';
+
+  @override
+  String get ncQueueNoTables =>
+      'A pótselejtezőhöz vezető Nations Cupnak még nincs tabellája.';
+
+  @override
+  String get ncQueueGroupWinner => 'Győztes';
+
+  @override
+  String get ncQueueTagViaGroups => 'Csoportból';
+
+  @override
+  String get ncQueueTagOut => 'Kiesett';
+
+  @override
+  String get ncQueueLegendHolds => 'Pótselejtező-helye van a Nations Cupon át';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Egyenesen kijutott vagy rendező: kimarad, a helye továbbszáll';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'A selejtezőcsoportja révén pótselejtezőben: kimarad';
+
+  @override
+  String get ncQueueLegendOtherPath => 'Egy másik divízió ágában: kimarad';
+
+  @override
+  String get ncQueueLegendOut => 'A helyek mögött, a jelenlegi állás szerint';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Lemaradt';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: kik várnak sorra a pótselejtező-helyekért, és hol áll a nemzeted.';
+  }
+
+  @override
   String get statsTabHistory => 'Történet';
 
   @override

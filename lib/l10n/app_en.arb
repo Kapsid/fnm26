@@ -29852,6 +29852,117 @@
   "@ncRouteLegendWaiting": {
     "description": "Legend line of the 'next in line' tag on the Nations Cup route panel."
   },
+  "ncQueueProjection": "Projection",
+  "@ncQueueProjection": {
+    "description": "Pill on the Nations Cup play-off queue: the queue is a projection off the tables as they stand, not yet decided."
+  },
+  "ncQueueFinal": "Drawn",
+  "@ncQueueFinal": {
+    "description": "Pill on the Nations Cup play-off queue: qualifying is over and the play-off draw is made, so the queue is final."
+  },
+  "ncQueueProjectionNote": "A projection off the tables as they stand: it changes after every round until qualifying ends.",
+  "@ncQueueProjectionNote": {
+    "description": "Note on the Nations Cup play-off queue while it is a projection."
+  },
+  "ncQueueFinalNote": "Qualifying is over and the play-off draw is made: these are the entrants.",
+  "@ncQueueFinalNote": {
+    "description": "Note on the Nations Cup play-off queue once the play-off draw is made."
+  },
+  "ncQueueRuleWc": "Places through the Nations Cup: {count}. They go first to its group winners who neither top their qualifying group nor finish runner-up, then down its ranking.",
+  "@ncQueueRuleWc": {
+    "description": "World Championship play-off queue: how many play-off places go through the Nations Cup and who is offered them first.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ncQueueRule28": "Places through the Nations Cup: {count}, after the runners-up who miss out. They go first to its best group winners not through, then down its ranking.",
+  "@ncQueueRule28": {
+    "description": "Continental championship play-off queue (2028 shape): how many play-off places go through the Nations Cup and who is offered them first.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ncQueueRulePath": "Path {path} is League {league}'s: its group winners not through come first, then its next best sides, then the best of the leagues below.",
+  "@ncQueueRulePath": {
+    "description": "Continental championship play-off queue (one path per Nations Cup league): who the league's path is offered to. path and league are letters (A, B, C, D).",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "league": {
+        "type": "String"
+      }
+    }
+  },
+  "ncQueueNoPath": "League {league} has no play-off path this cycle.",
+  "@ncQueueNoPath": {
+    "description": "Continental championship play-off queue: this Nations Cup league gets no play-off path this cycle. league is a letter.",
+    "placeholders": {
+      "league": {
+        "type": "String"
+      }
+    }
+  },
+  "ncQueueNone": "No play-off place goes through the Nations Cup this cycle.",
+  "@ncQueueNone": {
+    "description": "Nations Cup play-off queue: no place goes through the Nations Cup this cycle."
+  },
+  "ncQueueNoTables": "The Nations Cup that leads into this play-off has no tables yet.",
+  "@ncQueueNoTables": {
+    "description": "Nations Cup route screen: the Nations Cup edition that feeds this play-off has not started yet."
+  },
+  "ncQueueGroupWinner": "Winner",
+  "@ncQueueGroupWinner": {
+    "description": "Under a side in the Nations Cup play-off queue, after its Nations Cup group (e.g. 'B2 · WINNER'): it won that group."
+  },
+  "ncQueueTagViaGroups": "Via groups",
+  "@ncQueueTagViaGroups": {
+    "description": "Short tag in the Nations Cup play-off queue: the side is in the play-off through its qualifying group anyway, so it is skipped."
+  },
+  "ncQueueTagOut": "Out",
+  "@ncQueueTagOut": {
+    "description": "Short tag in the Nations Cup play-off queue: the side is behind the places."
+  },
+  "ncQueueLegendHolds": "Holds a play-off place through the Nations Cup",
+  "@ncQueueLegendHolds": {
+    "description": "Legend line of the 'holds a place' tag in the Nations Cup play-off queue."
+  },
+  "ncQueueLegendQualified": "Through directly, or a host: skipped, its place passes on",
+  "@ncQueueLegendQualified": {
+    "description": "Legend line of the 'through' tag in the Nations Cup play-off queue."
+  },
+  "ncQueueLegendViaGroups": "In the play-off through its qualifying group: skipped",
+  "@ncQueueLegendViaGroups": {
+    "description": "Legend line of the 'via groups' tag in the Nations Cup play-off queue."
+  },
+  "ncQueueLegendOtherPath": "In another league's path: skipped",
+  "@ncQueueLegendOtherPath": {
+    "description": "Legend line of the 'Path X' tag in the Nations Cup play-off queue: the side was taken by another league's path."
+  },
+  "ncQueueLegendOut": "Behind the places, as things stand",
+  "@ncQueueLegendOut": {
+    "description": "Legend line of the 'out' tag in the Nations Cup play-off queue while it is a projection."
+  },
+  "ncQueueLegendOutFinal": "Missed out",
+  "@ncQueueLegendOutFinal": {
+    "description": "Legend line of the 'out' tag in the Nations Cup play-off queue once the draw is made."
+  },
+  "ncQueueLinkNote": "{worldChampionship} · {championship}: who is in line for the play-off places, and where your nation stands.",
+  "@ncQueueLinkNote": {
+    "description": "Link on the Nations Cup screen to its play-off queue. worldChampionship and championship are the competitions' names.",
+    "placeholders": {
+      "worldChampionship": {
+        "type": "String"
+      },
+      "championship": {
+        "type": "String"
+      }
+    }
+  },
   "statsTabHistory": "History",
   "@statsTabHistory": {
     "description": "Team records, fifth tab: the side's overall over time and the way to the record book, legends and all-time world screens."

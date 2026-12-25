@@ -19023,6 +19023,80 @@ class AppLocalizationsTh extends AppLocalizations {
   String get ncRouteLegendWaiting => 'ทีมถัดไป หากทีมข้างหน้าหลุดจากเส้นทางนี้';
 
   @override
+  String get ncQueueProjection => 'คาดการณ์';
+
+  @override
+  String get ncQueueFinal => 'จับสลากแล้ว';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'การคาดการณ์จากตารางคะแนนปัจจุบัน: เปลี่ยนไปหลังทุกนัดจนกว่ารอบคัดเลือกจะจบ';
+
+  @override
+  String get ncQueueFinalNote =>
+      'รอบคัดเลือกจบแล้วและจับสลากเพลย์ออฟแล้ว: นี่คือทีมที่เข้าร่วม';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'ที่นั่งผ่านเนชันส์คัพ: $count ที่ มอบให้ทีมแชมป์กลุ่มของเนชันส์คัพที่ไม่ได้เป็นที่หนึ่งหรือที่สองของกลุ่มคัดเลือกก่อน จากนั้นไล่ตามอันดับของเนชันส์คัพ';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'ที่นั่งผ่านเนชันส์คัพ: $count ที่ ต่อจากทีมอันดับสองที่พลาดการผ่านเข้ารอบโดยตรง มอบให้ทีมแชมป์กลุ่มที่ดีที่สุดที่ยังไม่ผ่านเข้ารอบก่อน จากนั้นไล่ตามอันดับของเนชันส์คัพ';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'สาย $path เป็นของลีก $league: ก่อนอื่นคือแชมป์กลุ่มที่ยังไม่ผ่านเข้ารอบ ต่อด้วยทีมที่ดีที่สุดถัดไป แล้วจึงทีมที่ดีที่สุดจากลีกที่ต่ำกว่า';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'ลีก $league ไม่มีสายเพลย์ออฟในรอบนี้';
+  }
+
+  @override
+  String get ncQueueNone => 'รอบนี้ไม่มีที่นั่งเพลย์ออฟใดผ่านเนชันส์คัพ';
+
+  @override
+  String get ncQueueNoTables =>
+      'เนชันส์คัพที่นำไปสู่เพลย์ออฟนี้ยังไม่มีตารางคะแนน';
+
+  @override
+  String get ncQueueGroupWinner => 'แชมป์กลุ่ม';
+
+  @override
+  String get ncQueueTagViaGroups => 'ผ่านกลุ่ม';
+
+  @override
+  String get ncQueueTagOut => 'หลุด';
+
+  @override
+  String get ncQueueLegendHolds => 'มีที่นั่งเพลย์ออฟผ่านเนชันส์คัพ';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'ผ่านเข้ารอบโดยตรงหรือเจ้าภาพ: ข้ามไป ที่นั่งตกไปยังทีมถัดไป';
+
+  @override
+  String get ncQueueLegendViaGroups => 'เข้าเพลย์ออฟผ่านกลุ่มคัดเลือก: ข้ามไป';
+
+  @override
+  String get ncQueueLegendOtherPath => 'อยู่ในสายของลีกอื่น: ข้ามไป';
+
+  @override
+  String get ncQueueLegendOut => 'อยู่หลังที่นั่ง ตามสถานการณ์ปัจจุบัน';
+
+  @override
+  String get ncQueueLegendOutFinal => 'พลาด';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: ใครรอคิวที่นั่งเพลย์ออฟอยู่ และทีมชาติของคุณอยู่ตรงไหน';
+  }
+
+  @override
   String get statsTabHistory => 'ประวัติ';
 
   @override

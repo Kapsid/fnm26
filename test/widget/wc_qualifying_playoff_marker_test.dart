@@ -5,9 +5,10 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/competition/group_advancement.dart';
-import 'package:fnm/domain/services/competition/wc_playoffs.dart';
+import 'package:fnm/domain/services/competition/nc_route_queue.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/tournaments/cup_detail_providers.dart';
+import 'package:fnm/features/tournaments/nc_route_queue_view.dart';
 
 import '../helpers/competition_fixtures.dart';
 import '../helpers/seeded_save.dart';
@@ -220,12 +221,9 @@ void main() {
   });
 
   // The real UEFA shape (1.1.2): 1st green, EVERY 2nd yellow, a runners-up
-  // table under the groups (all twelve yellow), and the Nations Cup route
-  // panel, or in a European host's cycle a note that there is none.
-  CupData realShape({
-    required int hosts,
-    List<NcRouteEntry> route = const [],
-  }) {
+  // table under the groups (all twelve yellow), and the Nations Cup's queue
+  // for pot 4, or in a European host's cycle a note that there is none.
+  CupData realShape({required int hosts, NcRouteQueue? queue}) {
     final d = _data(Confederation.europe, 12, 4);
     return CupData(
       groups: d.groups,
@@ -243,7 +241,7 @@ void main() {
       wcHostBerths: {Confederation.europe: hosts},
       europePlayoffPaths: 4 - hosts,
       europeAllRunnersUp: true,
-      europeNationsCupRoute: route,
+      europeNcQueue: queue,
     );
   }
 
@@ -268,24 +266,43 @@ void main() {
       for (final n in realNations)
         if (n.confederation == Confederation.europe) n.id,
     ];
-    final route = <NcRouteEntry>[
-      (nationId: ids[48], status: NcRouteStatus.holds, groupWinner: true),
-      (nationId: ids[0], status: NcRouteStatus.qualified, groupWinner: true),
-      (nationId: ids[49], status: NcRouteStatus.waiting, groupWinner: false),
-    ];
-    await pumpCup(t, realShape(hosts: 0, route: route));
+    NcQueueRow row(int id, NcQueueStatus status, int place) => (
+      nationId: id,
+      status: status,
+      ncGroup: 'C1',
+      ncPlace: place,
+      otherPath: null,
+    );
+    final queue = NcRouteQueue(
+      model: NcQueueModel.worldChampionship,
+      settled: false,
+      lanes: [
+        (
+          league: null,
+          path: null,
+          places: 1,
+          rows: [
+            row(ids[0], NcQueueStatus.qualified, 0),
+            row(ids[48], NcQueueStatus.holds, 0),
+            row(ids[49], NcQueueStatus.next, 1),
+          ],
+        ),
+      ],
+    );
+    await pumpCup(t, realShape(hosts: 0, queue: queue));
     expect(t.takeException(), isNull);
-    // Twelve winners, and the route's "through" tag (row and legend).
-    expect(_greenRows(t), 14);
-    // Twelve in the groups, twelve in the runners-up table, and the route's
-    // "holds a place" tag (row and legend).
-    expect(_yellowRows(t), 26);
+    // Twelve winners green, and twelve runners-up yellow in the groups and
+    // twelve in their own table: the queue's marks are faded (a
+    // projection), never counted as either.
+    expect(_greenRows(t), 12);
+    expect(_yellowRows(t), 24);
     expect(find.text(enL.playoffCourseLegendAll), findsOneWidget);
     expect(find.text(enL.wcRunnersUpTableTitle), findsOneWidget);
-    expect(find.text(enL.ncRouteTagHolds), findsNWidgets(2));
-    expect(find.text(enL.ncRouteLegendQualified), findsOneWidget);
-    expect(find.text(enL.ncRouteLegendRunnerUp), findsNothing);
-    expect(find.byKey(ValueKey('ncRoute${ids[48]}')), findsOneWidget);
+    expect(find.byType(NcRouteQueueCard), findsOneWidget);
+    expect(find.text(enL.ncQueueRuleWc(1)), findsOneWidget);
+    expect(find.text(enL.ncQueueLegendQualified), findsOneWidget);
+    expect(find.text(enL.ncQueueLegendViaGroups), findsNothing);
+    expect(find.byKey(NcRouteQueueCard.rowKey(ids[48])), findsOneWidget);
   });
 
   testWidgets('the real shape with a European host: all twelve runners-up, '
@@ -294,7 +311,7 @@ void main() {
     expect(t.takeException(), isNull);
     expect(_yellowRows(t), 24);
     expect(find.text(enL.ncRouteHostCycle(3, 12)), findsOneWidget);
-    expect(find.text(enL.ncRouteTagHolds), findsNothing);
+    expect(find.byType(NcRouteQueueCard), findsNothing);
   });
 
   testWidgets('the real shape fits a tablet', (t) async {

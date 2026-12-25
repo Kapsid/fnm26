@@ -19268,6 +19268,82 @@ class AppLocalizationsHi extends AppLocalizations {
       'अगर आगे की कोई टीम इस रास्ते से हटे तो अगली बारी';
 
   @override
+  String get ncQueueProjection => 'अनुमान';
+
+  @override
+  String get ncQueueFinal => 'ड्रॉ हो चुका';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'मौजूदा तालिकाओं पर आधारित अनुमान: क्वालीफ़ाइंग खत्म होने तक हर राउंड के बाद बदलता है।';
+
+  @override
+  String get ncQueueFinalNote =>
+      'क्वालीफ़ाइंग खत्म हो गया और प्ले-ऑफ़ का ड्रॉ हो चुका है: ये हैं प्रतिभागी।';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'नेशंस कप के ज़रिए जगहें: $count। ये पहले उसके उन ग्रुप विजेताओं को मिलती हैं जो अपने क्वालीफ़ाइंग ग्रुप में न पहले हैं न दूसरे, फिर उसकी रैंकिंग के अनुसार।';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'नेशंस कप के ज़रिए जगहें: $count, सीधी जगह से चूकी उपविजेता टीमों के बाद। ये पहले उसके उन सबसे अच्छे ग्रुप विजेताओं को मिलती हैं जो क्वालीफ़ाई नहीं हुए, फिर उसकी रैंकिंग के अनुसार।';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'पाथ $path लीग $league का है: पहले उसके वे ग्रुप विजेता जो क्वालीफ़ाई नहीं हुए, फिर उसकी अगली सबसे अच्छी टीमें, फिर नीचे की लीगों की सबसे अच्छी टीमें।';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'इस चक्र में लीग $league का कोई प्ले-ऑफ़ पाथ नहीं है।';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'इस चक्र में कोई भी प्ले-ऑफ़ जगह नेशंस कप के ज़रिए नहीं जाती।';
+
+  @override
+  String get ncQueueNoTables =>
+      'इस प्ले-ऑफ़ तक ले जाने वाले नेशंस कप की अभी कोई तालिका नहीं है।';
+
+  @override
+  String get ncQueueGroupWinner => 'विजेता';
+
+  @override
+  String get ncQueueTagViaGroups => 'ग्रुप से';
+
+  @override
+  String get ncQueueTagOut => 'बाहर';
+
+  @override
+  String get ncQueueLegendHolds => 'नेशंस कप के ज़रिए प्ले-ऑफ़ में जगह है';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'सीधे क्वालीफ़ाई या मेज़बान: छोड़ा गया, उसकी जगह आगे जाती है';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'अपने क्वालीफ़ाइंग ग्रुप से प्ले-ऑफ़ में: छोड़ा गया';
+
+  @override
+  String get ncQueueLegendOtherPath => 'किसी दूसरी लीग के पाथ में: छोड़ा गया';
+
+  @override
+  String get ncQueueLegendOut => 'जगहों के पीछे, मौजूदा स्थिति के अनुसार';
+
+  @override
+  String get ncQueueLegendOutFinal => 'चूक गया';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: प्ले-ऑफ़ की जगहों के लिए कतार में कौन है, और आपका देश कहाँ है।';
+  }
+
+  @override
   String get statsTabHistory => 'इतिहास';
 
   @override

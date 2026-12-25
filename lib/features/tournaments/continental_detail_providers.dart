@@ -17,6 +17,7 @@ import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
+import 'package:fnm/domain/services/competition/nc_route_queue.dart';
 import 'package:fnm/domain/services/competition/qualification.dart';
 import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/domain/services/competition/schedule_generator.dart';
@@ -38,6 +39,7 @@ import 'package:fnm/features/tournaments/cup_detail_providers.dart'
 import 'package:fnm/features/tournaments/drawn_groups.dart';
 import 'package:fnm/features/tournaments/euro_playoff_providers.dart';
 import 'package:fnm/features/tournaments/host_draw_providers.dart';
+import 'package:fnm/features/tournaments/nc_route_queue_providers.dart';
 import 'package:fnm/features/tournaments/tournament_stars_of.dart';
 
 /// Identifies one continental championship within a save.
@@ -92,6 +94,7 @@ class ContinentalData {
     this.playoffRoute = false,
     this.euro28 = false,
     this.playoffCourse = const [],
+    this.ncQueue,
     this.pendingDraw,
     this.pendingLetters = const {},
     this.afc,
@@ -168,6 +171,11 @@ class ContinentalData {
   /// listed under the qualifying tables: their sides are read off the first
   /// Nations Cup, not off a qualifying group's places.
   final List<PlayoffPath> playoffCourse;
+
+  /// Europe's Nations Cup queue for the play-offs (see `readNcRouteQueue`):
+  /// a projection off the tables until the play-offs are drawn, then the
+  /// drawn entrants. Null for any other confederation or calendar.
+  final NcRouteQueue? ncQueue;
 
   /// The finals' groups as drawn before the play-offs, a placeholder's slot
   /// by a pseudo id (see [pendingLetters]), while the finals do not exist.
@@ -1220,6 +1228,16 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
           nations: nations,
         )).paths
       : const <PlayoffPath>[];
+  final ncQueue = key.confederation == Confederation.europe
+      ? await readNcRouteQueue(
+          comp,
+          careerId: key.careerId,
+          cycle: career.cyclePointer,
+          rngSeed: career.rngSeed,
+          nations: nations,
+          kind: NcQueueKind.continental,
+        )
+      : null;
 
   // Each tab's edition, where there are two a cycle: in January W-2 Africa
   // plays one edition's finals during the next one's qualifying.
@@ -1298,6 +1316,7 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
       calendar2: true,
     ),
     playoffCourse: playoffCourse,
+    ncQueue: ncQueue,
     playoffs: playoffsWatched ? playoffs : null,
     playoffRoute:
         key.confederation == Confederation.europe &&

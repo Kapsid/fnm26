@@ -19268,6 +19268,83 @@ class AppLocalizationsId extends AppLocalizations {
       'Berikutnya, jika tim di depannya keluar dari jalur ini';
 
   @override
+  String get ncQueueProjection => 'Proyeksi';
+
+  @override
+  String get ncQueueFinal => 'Sudah diundi';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Proyeksi dari klasemen saat ini: berubah setiap putaran sampai kualifikasi selesai.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Kualifikasi sudah selesai dan undian play-off sudah dilakukan: inilah pesertanya.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Jatah lewat Piala Bangsa-Bangsa: $count. Diberikan lebih dulu kepada juara grupnya yang tidak menjuarai grup kualifikasi dan tidak menjadi runner-up, lalu menurut peringkatnya.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Jatah lewat Piala Bangsa-Bangsa: $count, setelah runner-up yang gagal lolos langsung. Diberikan lebih dulu kepada juara grup terbaiknya yang belum lolos, lalu menurut peringkatnya.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Jalur $path milik Liga $league: lebih dulu juara grupnya yang belum lolos, lalu tim terbaik berikutnya, lalu yang terbaik dari liga di bawahnya.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'Liga $league tidak punya jalur play-off pada siklus ini.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'Tidak ada tempat play-off yang lewat Piala Bangsa-Bangsa pada siklus ini.';
+
+  @override
+  String get ncQueueNoTables =>
+      'Piala Bangsa-Bangsa yang menuju play-off ini belum punya klasemen.';
+
+  @override
+  String get ncQueueGroupWinner => 'Juara';
+
+  @override
+  String get ncQueueTagViaGroups => 'Lewat grup';
+
+  @override
+  String get ncQueueTagOut => 'Keluar';
+
+  @override
+  String get ncQueueLegendHolds =>
+      'Punya tempat play-off lewat Piala Bangsa-Bangsa';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Lolos langsung atau tuan rumah: dilewati, tempatnya beralih';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'Masuk play-off lewat grup kualifikasinya: dilewati';
+
+  @override
+  String get ncQueueLegendOtherPath => 'Di jalur liga lain: dilewati';
+
+  @override
+  String get ncQueueLegendOut => 'Di belakang jatah, sesuai keadaan saat ini';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Tersingkir';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: siapa yang mengantre untuk tempat play-off, dan di mana posisi tim nasionalmu.';
+  }
+
+  @override
   String get statsTabHistory => 'Riwayat';
 
   @override

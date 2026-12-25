@@ -19543,6 +19543,84 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le suivant, si une équipe devant lui quitte cette voie';
 
   @override
+  String get ncQueueProjection => 'Projection';
+
+  @override
+  String get ncQueueFinal => 'Tiré';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Une projection d\'après les classements actuels : elle change après chaque journée jusqu\'à la fin des qualifications.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Les qualifications sont terminées et le tirage des barrages est fait : voici les participants.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Places via la Coupe des nations : $count. Elles vont d\'abord à ses vainqueurs de groupe qui ne terminent ni premiers ni deuxièmes de leur groupe de qualification, puis selon son classement.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Places via la Coupe des nations : $count, après les deuxièmes de groupe qui manquent la qualification directe. Elles vont d\'abord à ses meilleurs vainqueurs de groupe non qualifiés, puis selon son classement.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'La voie $path revient à la Ligue $league : d\'abord ses vainqueurs de groupe non qualifiés, puis ses meilleures équipes suivantes, puis les meilleures des ligues inférieures.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'La Ligue $league n\'a pas de voie de barrage ce cycle.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'Aucune place de barrage ne passe par la Coupe des nations ce cycle.';
+
+  @override
+  String get ncQueueNoTables =>
+      'La Coupe des nations qui mène à ces barrages n\'a pas encore de classement.';
+
+  @override
+  String get ncQueueGroupWinner => 'Vainqueur';
+
+  @override
+  String get ncQueueTagViaGroups => 'Par les groupes';
+
+  @override
+  String get ncQueueTagOut => 'Éliminé';
+
+  @override
+  String get ncQueueLegendHolds =>
+      'A une place de barrage via la Coupe des nations';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Qualifié directement ou pays hôte : ignoré, sa place passe au suivant';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'En barrage via son groupe de qualification : ignoré';
+
+  @override
+  String get ncQueueLegendOtherPath =>
+      'Dans la voie d\'une autre ligue : ignoré';
+
+  @override
+  String get ncQueueLegendOut => 'Derrière les places, en l\'état actuel';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Éliminé';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship : qui est dans la file pour les places de barrage, et où se situe ta sélection.';
+  }
+
+  @override
   String get statsTabHistory => 'Historique';
 
   @override

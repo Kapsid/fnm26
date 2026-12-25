@@ -22,6 +22,7 @@ import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/group_advancement.dart';
+import 'package:fnm/domain/services/competition/nc_route_queue.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/features/tournaments/afc_rounds_view.dart';
 import 'package:fnm/features/tournaments/best_thirds.dart';
@@ -29,6 +30,8 @@ import 'package:fnm/features/tournaments/continental_detail_providers.dart';
 import 'package:fnm/features/tournaments/euro28_runners_up.dart';
 import 'package:fnm/features/tournaments/euro_playoff_draw_screen.dart';
 import 'package:fnm/features/tournaments/euro_playoff_providers.dart';
+import 'package:fnm/features/tournaments/nc_route_queue_providers.dart';
+import 'package:fnm/features/tournaments/nc_route_queue_view.dart';
 import 'package:fnm/features/tournaments/tournament_awards.dart';
 import 'package:fnm/features/tournaments/tournament_bracket.dart';
 import 'package:fnm/features/tournaments/tournament_history.dart';
@@ -379,6 +382,7 @@ List<Widget> _continentalTabViews(
       contentionPos: adv.contention,
       contentionQualify: adv.contentionQualify,
       playoffCourse: data.playoffRoute ? data.playoffCourse : const [],
+      ncQueue: data.playoffRoute ? data.ncQueue : null,
       playoffs: data.playoffs,
       euro28: data.euro28,
       hostIds: data.hostIds,
@@ -579,6 +583,7 @@ class _Groups extends StatelessWidget {
     this.contentionDestination,
     this.grid = false,
     this.playoffCourse = const [],
+    this.ncQueue,
     this.playoffs,
     this.euro28 = false,
     this.hostIds = const [],
@@ -623,6 +628,10 @@ class _Groups extends StatelessWidget {
   /// fourth place only puzzled (owner, 1.1.2). The tables' colours read off
   /// the tables alone.
   final List<PlayoffPath> playoffCourse;
+
+  /// The Nations Cup's queue for the play-offs (see `NcRouteQueueCard`),
+  /// after them.
+  final NcRouteQueue? ncQueue;
 
   /// Positions that advance/qualify outright (green).
   final int directCount;
@@ -781,6 +790,16 @@ class _Groups extends StatelessWidget {
             for (final t in tables)
               if (t.length > 1) t[1].nationId,
           },
+        ),
+        const SizedBox(height: AppSpacing.sm),
+      ],
+      if (ncQueue case final q?) ...[
+        NcRouteQueueCard(
+          queue: q,
+          kind: NcQueueKind.continental,
+          playerNationId: playerNationId,
+          code: code,
+          name: name,
         ),
         const SizedBox(height: AppSpacing.sm),
       ],

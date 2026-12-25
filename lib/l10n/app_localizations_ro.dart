@@ -19790,6 +19790,83 @@ class AppLocalizationsRo extends AppLocalizations {
       'Următoarea, dacă o echipă din față iese de pe acest drum';
 
   @override
+  String get ncQueueProjection => 'Proiecție';
+
+  @override
+  String get ncQueueFinal => 'Tras la sorți';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'O proiecție după clasamentele actuale: se schimbă după fiecare etapă până la finalul preliminariilor.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Preliminariile s-au încheiat și tragerea la sorți a barajului e făcută: aceștia sunt participanții.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Locuri prin Cupa Națiunilor: $count. Le primesc mai întâi câștigătoarele de grupă ale ei care nu își câștigă grupa preliminară și nici nu termină pe locul doi, apoi următoarele din clasamentul ei.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Locuri prin Cupa Națiunilor: $count, după ocupantele locului doi care ratează calificarea directă. Le primesc mai întâi cele mai bune câștigătoare de grupă ale ei necalificate, apoi următoarele din clasamentul ei.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Traseul $path este al Ligii $league: mai întâi câștigătoarele ei de grupă necalificate, apoi următoarele ei cele mai bune echipe, apoi cele mai bune din ligile de dedesubt.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'Liga $league nu are traseu de baraj în acest ciclu.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'Niciun loc de baraj nu trece prin Cupa Națiunilor în acest ciclu.';
+
+  @override
+  String get ncQueueNoTables =>
+      'Cupa Națiunilor care duce la acest baraj nu are încă clasamente.';
+
+  @override
+  String get ncQueueGroupWinner => 'Câștigătoare';
+
+  @override
+  String get ncQueueTagViaGroups => 'Prin grupă';
+
+  @override
+  String get ncQueueTagOut => 'Afară';
+
+  @override
+  String get ncQueueLegendHolds => 'Are un loc la baraj prin Cupa Națiunilor';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Calificată direct sau gazdă: sărită, locul ei trece mai departe';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'La baraj prin grupa preliminară: sărită';
+
+  @override
+  String get ncQueueLegendOtherPath => 'Pe traseul altei ligi: sărită';
+
+  @override
+  String get ncQueueLegendOut =>
+      'În spatele locurilor, conform situației actuale';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Ratat';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: cine e la rând pentru locurile de baraj și unde se află națiunea ta.';
+  }
+
+  @override
   String get statsTabHistory => 'Istoric';
 
   @override

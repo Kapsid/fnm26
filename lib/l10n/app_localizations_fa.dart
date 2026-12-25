@@ -19347,6 +19347,82 @@ class AppLocalizationsFa extends AppLocalizations {
       'نفر بعدی، اگر یکی از تیم‌های بالاتر از این مسیر کنار برود';
 
   @override
+  String get ncQueueProjection => 'پیش‌بینی';
+
+  @override
+  String get ncQueueFinal => 'قرعه‌کشی شد';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'پیش‌بینی بر اساس جدول‌های فعلی: تا پایان مقدماتی بعد از هر دور تغییر می‌کند.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'مقدماتی تمام شده و قرعه‌کشی پلی‌آف انجام شده: این‌ها شرکت‌کنندگان هستند.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'سهمیه‌ها از مسیر جام ملت‌ها: $count. اول به تیم‌های اول گروه‌هایش می‌رسد که نه صدرنشین گروه مقدماتی‌شان هستند و نه تیم دوم، سپس به ترتیب رده‌بندی پایین می‌رود.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'سهمیه‌ها از مسیر جام ملت‌ها: $count، بعد از تیم‌های دومی که صعود مستقیم را از دست داده‌اند. اول به بهترین تیم‌های اول گروه‌هایش که صعود نکرده‌اند می‌رسد، سپس به ترتیب رده‌بندی پایین می‌رود.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'مسیر $path مال لیگ $league است: اول تیم‌های اول گروه‌هایش که صعود نکرده‌اند، سپس بهترین تیم‌های بعدی‌اش، سپس بهترین‌های لیگ‌های پایین‌تر.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'لیگ $league در این دوره مسیر پلی‌آف ندارد.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'در این دوره هیچ سهمیه پلی‌آفی از مسیر جام ملت‌ها نمی‌گذرد.';
+
+  @override
+  String get ncQueueNoTables =>
+      'جام ملت‌هایی که به این پلی‌آف می‌رسد هنوز جدولی ندارد.';
+
+  @override
+  String get ncQueueGroupWinner => 'اول گروه';
+
+  @override
+  String get ncQueueTagViaGroups => 'از گروه';
+
+  @override
+  String get ncQueueTagOut => 'بیرون';
+
+  @override
+  String get ncQueueLegendHolds => 'سهمیه پلی‌آف از مسیر جام ملت‌ها دارد';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'مستقیم صعود کرده یا میزبان: رد می‌شود، سهمیه‌اش به بعدی می‌رسد';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'از مسیر گروه مقدماتی‌اش در پلی‌آف: رد می‌شود';
+
+  @override
+  String get ncQueueLegendOtherPath => 'در مسیر لیگی دیگر: رد می‌شود';
+
+  @override
+  String get ncQueueLegendOut => 'پشت سهمیه‌ها، با وضعیت فعلی';
+
+  @override
+  String get ncQueueLegendOutFinal => 'جا ماند';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: چه کسانی در صف سهمیه‌های پلی‌آف هستند و تیم ملی تو کجاست.';
+  }
+
+  @override
   String get statsTabHistory => 'تاریخچه';
 
   @override
