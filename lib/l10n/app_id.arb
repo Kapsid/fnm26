@@ -6166,5 +6166,20 @@
   "st2GateNetNote": "Sekitar {amount} per laga sampai ke federasi; sisa pendapatan tiket membiayai penyelenggaraannya. Perawatan stadion dipotong di akhir siklus.",
   "st2NetToFederation": "{amount} untuk federasi",
   "campusFadingShort": "Turun dari tingkat {level}: anggaran departemen kurang {amount} siklus ini untuk mempertahankannya",
-  "hostBidAloneNeeds": "Untuk mencalonkan diri sendiri:"
+  "hostBidAloneNeeds": "Untuk mencalonkan diri sendiri:",
+  "regionalBidSectionTitle": "Tuan rumah piala regional",
+  "regionalBidOpensOn": "Pengajuan dibuka pada {date}.",
+  "regionalBidOpenUntil": "Pengajuan dibuka sampai {date}.",
+  "regionalBidDecidedOn": "Tuan rumah diumumkan pada {date}.",
+  "regionalBidBlurb": "Anggota piala bergiliran menjadi tuan rumah, dan yang mendapat giliran berikutnya menjadi tuan rumah kecuali sebuah pengajuan memenangkan hak itu. Stadion Anda memberi peluang awal dan uang menambahnya. Taruhan dibayar sekarang, menang atau tidak.",
+  "regionalBidPrize": "Jika menang, piala dimainkan di stadion Anda: pertandingan Anda di kandang, dana sekali bayar {amount} langsung, dan pendapatan tiket semua pertandingan setelah piala selesai.",
+  "regionalBidPrizeJoint": "Jika menang, Anda menjadi tuan rumah bersama {nation}: bagian Anda dari dana, {amount}, langsung, dan setengah pendapatan tiket setelah piala selesai.",
+  "regionalBidPartnerBlurb": "Piala ini pernah digelar dua tetangga bersama. Ajukan bersama anggota lain: stadion kedua negara dihitung, dan jika menang, keduanya menjadi tuan rumah.",
+  "regionalBidWonNote": "Pengajuan menang. Tuan rumah: {hosts}.",
+  "regionalBidLostNote": "Pengajuan kalah. Tuan rumah: {hosts}.",
+  "regionalBidRotation": "Giliran Anda dalam rotasi: Anda menjadi tuan rumah edisi ini.",
+  "regionalBidWonBody": "Piala akan dimainkan di stadion kita dan kita bermain di kandang. Dana tuan rumah sekali bayar sebesar {amount} kini ada di kas federasi, dan pendapatan tiket menyusul setelah piala selesai.",
+  "regionalBidWonJointBody": "{hosts} akan menggelar piala bersama dan kita bermain di kandang. Bagian kita dari dana tuan rumah, {amount}, kini ada di kas federasi, dan setengah pendapatan tiket kita menyusul setelah piala selesai.",
+  "regionalHostIncomeTitle": "Pendapatan tuan rumah: {competition} {year}",
+  "regionalHostIncomeBody": "Pertandingan digelar: {count}. Pendapatan tiket untuk federasi: {amount}."
 }

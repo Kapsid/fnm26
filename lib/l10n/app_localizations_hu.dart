@@ -24326,4 +24326,74 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'Önálló pályázathoz:';
+
+  @override
+  String get regionalBidSectionTitle => 'Regionális kupák rendezése';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'A pályázatok $date nyílnak.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'A pályázatok $date napjáig nyitottak.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'A rendezőt $date hirdetik ki.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'A kupa tagjai felváltva rendezik, és a soron következő rendez, hacsak egy pályázat el nem nyeri a jogot. A stadionjaid adnak egy kiinduló esélyt, a pénz pedig növeli. A tétet most fizeted, akár nyersz, akár nem.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Ha nyersz, a kupát a stadionjaidban játsszák: a meccseid hazai pályán, azonnal egyszeri $amount támogatás, a kupa után pedig minden meccs jegybevétele.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Ha nyersz, $nation csapatával közösen rendezel: azonnal a támogatás rád eső része, $amount, a kupa után pedig a jegybevétel fele.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Ezt a kupát már két szomszéd közösen rendezte. Pályázz egy másik taggal: mindkét ország stadionjai számítanak, és ha nyertek, mindkettő rendez.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Pályázat megnyerve. Rendezők: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Pályázat elvesztve. Rendezők: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'Rád kerül a sor a rendezői körforgásban: ezt a kiírást te rendezed.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'A kupát a mi stadionjainkban játsszák, és hazai pályán játszunk. Az egyszeri $amount rendezési támogatás már a szövetség keretében van, a jegybevétel a kupa után érkezik.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts közösen rendezik a kupát, és hazai pályán játszunk. A rendezési támogatás ránk eső része, $amount, már a szövetség keretében van, a jegybevétel ránk eső fele a kupa után érkezik.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Rendezési bevétel: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Rendezett meccsek: $count. Jegybevétel a szövetségnek: $amount.';
+  }
 }

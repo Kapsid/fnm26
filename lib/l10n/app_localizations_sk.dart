@@ -24815,4 +24815,74 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'Na samostatnú kandidatúru:';
+
+  @override
+  String get regionalBidSectionTitle => 'Usporiadanie regionálnych pohárov';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Kandidatúry sa otvárajú $date.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Kandidatúry sú otvorené do $date.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'Usporiadateľ bude oznámený $date.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'Členovia pohára sa v usporadúvaní striedajú a usporadúva ten, kto je na rade, ak právo nezíska kandidatúra. Vaše štadióny vám dajú východiskovú šancu a peniaze ju zvýšia. Vklad sa platí hneď, či vyhráte, alebo nie.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Keď vyhráte, pohár sa hrá na vašich štadiónoch: svoje zápasy hráte doma, hneď dostanete jednorazový príspevok $amount a po skončení pohára vstupné zo všetkých zápasov.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Keď vyhráte, usporadúvate spolu s krajinou $nation: hneď dostanete svoj podiel príspevku, $amount, a po skončení pohára polovicu vstupného.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Tento pohár už usporiadali dvaja susedia spoločne. Kandidujte s ďalším členom: počítajú sa štadióny oboch krajín a pri výhre usporadúvajú obe.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Kandidatúra vyšla. Usporiadatelia: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Kandidatúra nevyšla. Usporiadatelia: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'Ste na rade v rotácii usporiadateľov: tento ročník usporadúvate vy.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'Pohár sa bude hrať na našich štadiónoch a svoje zápasy odohráme doma. Jednorazový príspevok na usporiadanie $amount je už v prostriedkoch zväzu a vstupné príde po skončení pohára.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts usporiadajú pohár spoločne a svoje zápasy odohráme doma. Náš podiel príspevku na usporiadanie, $amount, je už v prostriedkoch zväzu a naša polovica vstupného príde po skončení pohára.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Príjem z usporiadania: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Odohraných zápasov: $count. Vstupné pre zväz: $amount.';
+  }
 }

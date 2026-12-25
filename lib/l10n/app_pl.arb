@@ -6166,5 +6166,20 @@
   "st2GateNetNote": "Do federacji trafia około {amount} na mecz; reszta wpływów pokrywa koszty jego organizacji. Utrzymanie stadionów jest odliczane na koniec cyklu.",
   "st2NetToFederation": "{amount} dla związku",
   "campusFadingShort": "Spada z poziomu {level}: do jego utrzymania brakuje w tym cyklu {amount} w budżecie działu",
-  "hostBidAloneNeeds": "Aby kandydować samodzielnie:"
+  "hostBidAloneNeeds": "Aby kandydować samodzielnie:",
+  "regionalBidSectionTitle": "Organizacja pucharów regionalnych",
+  "regionalBidOpensOn": "Zgłoszenia otwierają się {date}.",
+  "regionalBidOpenUntil": "Zgłoszenia są otwarte do {date}.",
+  "regionalBidDecidedOn": "Gospodarz zostanie ogłoszony {date}.",
+  "regionalBidBlurb": "Członkowie pucharu organizują go na zmianę i gospodarzem jest kolejny w kolejce, chyba że prawo wygra kandydatura. Twoje stadiony dają ci szansę początkową, a pieniądze ją zwiększają. Stawkę płacisz od razu, niezależnie od wyniku.",
+  "regionalBidPrize": "Jeśli wygrasz, puchar zostanie rozegrany na twoich stadionach: swoje mecze grasz u siebie, od razu dostajesz jednorazową dotację {amount}, a po pucharze wpływy z biletów ze wszystkich meczów.",
+  "regionalBidPrizeJoint": "Jeśli wygrasz, organizujesz razem z krajem {nation}: od razu twoja część dotacji, {amount}, a po pucharze połowa wpływów z biletów.",
+  "regionalBidPartnerBlurb": "Ten puchar organizowało już dwóch sąsiadów wspólnie. Startuj z innym członkiem: liczą się stadiony obu krajów, a po wygranej oba są gospodarzami.",
+  "regionalBidWonNote": "Kandydatura wygrana. Gospodarze: {hosts}.",
+  "regionalBidLostNote": "Kandydatura przegrana. Gospodarze: {hosts}.",
+  "regionalBidRotation": "Twoja kolej w rotacji gospodarzy: organizujesz tę edycję.",
+  "regionalBidWonBody": "Puchar zostanie rozegrany na naszych stadionach, a swoje mecze zagramy u siebie. Jednorazowa dotacja za organizację, {amount}, jest już w środkach związku, a wpływy z biletów przyjdą po pucharze.",
+  "regionalBidWonJointBody": "{hosts} zorganizują puchar wspólnie, a swoje mecze zagramy u siebie. Nasza część dotacji, {amount}, jest już w środkach związku, a nasza połowa wpływów z biletów przyjdzie po pucharze.",
+  "regionalHostIncomeTitle": "Wpływy z organizacji: {competition} {year}",
+  "regionalHostIncomeBody": "Rozegrane mecze: {count}. Wpływy z biletów dla związku: {amount}."
 }

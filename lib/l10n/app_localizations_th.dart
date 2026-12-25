@@ -24005,4 +24005,74 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'หากเสนอตัวเพียงลำพัง:';
+
+  @override
+  String get regionalBidSectionTitle => 'การเป็นเจ้าภาพถ้วยระดับภูมิภาค';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'เปิดรับการเสนอตัววันที่ $date';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'เปิดรับการเสนอตัวถึงวันที่ $date';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'ประกาศเจ้าภาพวันที่ $date';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'สมาชิกของถ้วยผลัดกันเป็นเจ้าภาพ และผู้ที่ถึงคิวถัดไปจะเป็นเจ้าภาพ เว้นแต่การเสนอตัวจะชนะสิทธิ์นั้นไป สนามของคุณให้โอกาสเริ่มต้น และเงินช่วยเพิ่มโอกาส เงินเดิมพันจ่ายทันที ไม่ว่าจะชนะหรือไม่';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'หากชนะ ถ้วยจะแข่งที่สนามของคุณ: เกมของคุณเล่นในบ้าน ได้เงินสนับสนุนครั้งเดียว $amount ทันที และรายได้ค่าตั๋วทุกนัดหลังจบถ้วย';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'หากชนะ คุณจะเป็นเจ้าภาพร่วมกับ $nation: ส่วนแบ่งเงินสนับสนุนของคุณ $amount ทันที และรายได้ค่าตั๋วครึ่งหนึ่งหลังจบถ้วย';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'ถ้วยนี้เคยมีเพื่อนบ้านสองชาติเป็นเจ้าภาพร่วมกัน เสนอตัวร่วมกับสมาชิกอื่น: นับสนามของทั้งสองชาติ และหากชนะทั้งคู่จะเป็นเจ้าภาพ';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'ชนะการเสนอตัว เจ้าภาพ: $hosts';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'แพ้การเสนอตัว เจ้าภาพ: $hosts';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'ถึงคิวของคุณในการหมุนเวียน: คุณเป็นเจ้าภาพครั้งนี้';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'ถ้วยจะแข่งที่สนามของเรา และเราเล่นในบ้าน เงินสนับสนุนการเป็นเจ้าภาพครั้งเดียว $amount อยู่ในกองทุนของสมาคมแล้ว และรายได้ค่าตั๋วจะตามมาหลังจบถ้วย';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts จะเป็นเจ้าภาพถ้วยร่วมกัน และเราเล่นในบ้าน ส่วนแบ่งเงินสนับสนุนของเรา $amount อยู่ในกองทุนของสมาคมแล้ว และรายได้ค่าตั๋วครึ่งหนึ่งของเราจะตามมาหลังจบถ้วย';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'รายได้จากการเป็นเจ้าภาพ: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'จำนวนนัดที่จัด: $count รายได้ค่าตั๋วของสมาคม: $amount';
+  }
 }

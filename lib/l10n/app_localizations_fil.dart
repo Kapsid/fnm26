@@ -24431,4 +24431,74 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'Para mag-bid nang mag-isa:';
+
+  @override
+  String get regionalBidSectionTitle => 'Pag-host ng mga rehiyonal na cup';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Bubuksan ang mga bid sa $date.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Bukas ang mga bid hanggang $date.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'Iaanunsyo ang host sa $date.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'Nagsasalitan ang mga miyembro ng cup sa pag-host, at ang susunod sa pila ang host maliban kung manalo ang isang bid sa karapatan. Binibigyan ka ng iyong mga stadium ng panimulang tsansa at dinadagdagan ito ng pera. Babayaran ang taya ngayon, manalo ka man o hindi.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Kapag nanalo ka, lalaruin ang cup sa iyong mga stadium: ang iyong mga laban sa sariling bayan, isang beses na grant na $amount agad, at ang kita sa tiket ng bawat laban pagkatapos ng cup.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Kapag nanalo ka, magho-host ka kasama ang $nation: ang bahagi mo sa grant, $amount, agad, at kalahati ng kita sa tiket pagkatapos ng cup.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Na-host na ang cup na ito ng dalawang magkapitbahay nang magkasama. Mag-bid kasama ang isa pang miyembro: binibilang ang mga stadium ng dalawang bansa, at kapag nanalo kayo, pareho kayong host.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Nanalo ang bid. Mga host: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Natalo ang bid. Mga host: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'Ikaw na sa rotasyon ng pag-host: ikaw ang host ng edisyong ito.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'Lalaruin ang cup sa ating mga stadium at maglalaro tayo sa sariling bayan. Nasa pondo na ng pederasyon ang isang beses na grant sa pag-host na $amount, at susunod ang kita sa tiket pagkatapos ng cup.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return 'Magkasamang magho-host ng cup ang $hosts at maglalaro tayo sa sariling bayan. Nasa pondo na ng pederasyon ang ating bahagi ng grant, $amount, at susunod ang ating kalahati ng kita sa tiket pagkatapos ng cup.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Kita sa pag-host: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Mga laban na na-host: $count. Kita sa tiket para sa pederasyon: $amount.';
+  }
 }

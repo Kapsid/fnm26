@@ -6166,5 +6166,20 @@
   "st2GateNetNote": "Unos {amount} por partido llegan a la federación; el resto de la taquilla paga la organización. El mantenimiento de los estadios se descuenta al final del ciclo.",
   "st2NetToFederation": "{amount} para la federación",
   "campusFadingShort": "Bajando del nivel {level}: al presupuesto del departamento le faltan {amount} este ciclo para mantenerlo",
-  "hostBidAloneNeeds": "Para presentarse en solitario:"
+  "hostBidAloneNeeds": "Para presentarse en solitario:",
+  "regionalBidSectionTitle": "Sede de copas regionales",
+  "regionalBidOpensOn": "Las candidaturas se abren el {date}.",
+  "regionalBidOpenUntil": "Las candidaturas están abiertas hasta el {date}.",
+  "regionalBidDecidedOn": "La sede se anuncia el {date}.",
+  "regionalBidBlurb": "Los miembros de la copa se turnan para organizarla, y organiza el siguiente en la lista salvo que una candidatura gane el derecho. Tus estadios te dan una probabilidad inicial y el dinero la aumenta. La apuesta se paga ahora, ganes o no.",
+  "regionalBidPrize": "Si ganas, la copa se juega en tus estadios: tus partidos en casa, una ayuda única de {amount} al instante y la taquilla de todos los partidos al terminar la copa.",
+  "regionalBidPrizeJoint": "Si ganas, organizas junto a {nation}: tu parte de la ayuda, {amount}, al instante, y la mitad de la taquilla al terminar la copa.",
+  "regionalBidPartnerBlurb": "Esta copa ya la han organizado dos vecinos juntos. Preséntate con otro miembro: cuentan los estadios de ambos países y, si ganáis, organizáis los dos.",
+  "regionalBidWonNote": "Candidatura ganada. Sedes: {hosts}.",
+  "regionalBidLostNote": "Candidatura perdida. Sedes: {hosts}.",
+  "regionalBidRotation": "Te toca en la rotación: organizas esta edición.",
+  "regionalBidWonBody": "La copa se jugará en nuestros estadios y jugaremos en casa. Una ayuda única de {amount} por la organización ya está en los fondos de la federación, y la taquilla llegará al terminar la copa.",
+  "regionalBidWonJointBody": "{hosts} organizarán la copa juntos y jugaremos en casa. Nuestra parte de la ayuda, {amount}, ya está en los fondos de la federación, y nuestra mitad de la taquilla llegará al terminar la copa.",
+  "regionalHostIncomeTitle": "Ingresos como sede: {competition} {year}",
+  "regionalHostIncomeBody": "Partidos organizados: {count}. Taquilla para la federación: {amount}."
 }

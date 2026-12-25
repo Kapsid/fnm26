@@ -6166,5 +6166,20 @@
   "st2GateNetNote": "Etwa {amount} pro Spiel bleiben dem Verband; der Rest der Einnahme deckt die Kosten des Spieltags. Der Unterhalt der Stadien wird am Ende des Zyklus abgezogen.",
   "st2NetToFederation": "{amount} für den Verband",
   "campusFadingShort": "Fällt von Stufe {level}: Dem Budget der Abteilung fehlen in diesem Zyklus {amount}, um sie zu halten",
-  "hostBidAloneNeeds": "Für eine Bewerbung allein:"
+  "hostBidAloneNeeds": "Für eine Bewerbung allein:",
+  "regionalBidSectionTitle": "Gastgeber regionaler Cups",
+  "regionalBidOpensOn": "Bewerbungen ab {date}.",
+  "regionalBidOpenUntil": "Bewerbungen sind bis {date} möglich.",
+  "regionalBidDecidedOn": "Der Gastgeber wird am {date} bekanntgegeben.",
+  "regionalBidBlurb": "Die Mitglieder des Cups richten ihn abwechselnd aus, und wer an der Reihe ist, ist Gastgeber, sofern nicht eine Bewerbung den Zuschlag erhält. Ihre Stadien geben Ihnen eine Startchance, Geld erhöht sie. Der Einsatz wird sofort bezahlt, ob Sie gewinnen oder nicht.",
+  "regionalBidPrize": "Gewinnen Sie, wird der Cup in Ihren Stadien gespielt: Ihre Spiele daheim, sofort ein einmaliger Zuschuss von {amount} und nach dem Cup die Zuschauereinnahmen aller Spiele.",
+  "regionalBidPrizeJoint": "Gewinnen Sie, sind Sie gemeinsam mit {nation} Gastgeber: sofort Ihr Anteil am Zuschuss, {amount}, und nach dem Cup die Hälfte der Zuschauereinnahmen.",
+  "regionalBidPartnerBlurb": "Dieser Cup wurde schon von zwei Nachbarn gemeinsam ausgerichtet. Bewerben Sie sich mit einem anderen Mitglied: Die Stadien beider Nationen zählen, und bei einem Sieg sind beide Gastgeber.",
+  "regionalBidWonNote": "Bewerbung gewonnen. Gastgeber: {hosts}.",
+  "regionalBidLostNote": "Bewerbung verloren. Gastgeber: {hosts}.",
+  "regionalBidRotation": "Sie sind in der Gastgeberreihenfolge dran: Sie richten diese Ausgabe aus.",
+  "regionalBidWonBody": "Der Cup wird in unseren Stadien gespielt, und wir bestreiten unsere Spiele daheim. Ein einmaliger Gastgeberzuschuss von {amount} ist jetzt in den Mitteln des Verbands, die Zuschauereinnahmen folgen nach dem Cup.",
+  "regionalBidWonJointBody": "{hosts} richten den Cup gemeinsam aus, und wir bestreiten unsere Spiele daheim. Unser Anteil am Gastgeberzuschuss, {amount}, ist jetzt in den Mitteln des Verbands, unsere Hälfte der Zuschauereinnahmen folgt nach dem Cup.",
+  "regionalHostIncomeTitle": "Gastgebereinnahmen: {competition} {year}",
+  "regionalHostIncomeBody": "Ausgetragene Spiele: {count}. Zuschauereinnahmen für den Verband: {amount}."
 }

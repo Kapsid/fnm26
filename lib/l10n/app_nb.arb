@@ -6166,5 +6166,20 @@
   "st2GateNetNote": "Rundt {amount} per kamp går til forbundet; resten av billettinntekten betaler avviklingen. Vedlikeholdet av arenaene trekkes fra ved slutten av syklusen.",
   "st2NetToFederation": "{amount} til forbundet",
   "campusFadingShort": "Faller fra nivå {level}: avdelingens budsjett mangler {amount} denne syklusen for å holde det",
-  "hostBidAloneNeeds": "For å søke alene:"
+  "hostBidAloneNeeds": "For å søke alene:",
+  "regionalBidSectionTitle": "Vertskap for regionale cuper",
+  "regionalBidOpensOn": "Søknader åpner {date}.",
+  "regionalBidOpenUntil": "Søknader er åpne til {date}.",
+  "regionalBidDecidedOn": "Verten kunngjøres {date}.",
+  "regionalBidBlurb": "Cupens medlemmer bytter på å være vert, og den neste i rekken er vert, med mindre en søknad vinner retten. Stadionene dine gir deg en startsjanse, og penger øker den. Innsatsen betales nå, enten du vinner eller ikke.",
+  "regionalBidPrize": "Vinner du, spilles cupen på dine stadioner: kampene dine på hjemmebane, et engangstilskudd på {amount} med en gang og billettinntektene fra alle kamper når cupen er over.",
+  "regionalBidPrizeJoint": "Vinner du, er du vert sammen med {nation}: din del av tilskuddet, {amount}, med en gang og halvparten av billettinntektene når cupen er over.",
+  "regionalBidPartnerBlurb": "Denne cupen har før blitt arrangert av to naboer sammen. Søk med et annet medlem: begge landenes stadioner teller, og vinner dere, er begge verter.",
+  "regionalBidWonNote": "Søknad vunnet. Verter: {hosts}.",
+  "regionalBidLostNote": "Søknad tapt. Verter: {hosts}.",
+  "regionalBidRotation": "Det er din tur i rotasjonen: du er vert for denne utgaven.",
+  "regionalBidWonBody": "Cupen spilles på våre stadioner, og vi spiller kampene våre på hjemmebane. Et engangstilskudd for vertskapet på {amount} er nå i forbundets midler, og billettinntektene følger når cupen er over.",
+  "regionalBidWonJointBody": "{hosts} arrangerer cupen sammen, og vi spiller kampene våre på hjemmebane. Vår del av vertstilskuddet, {amount}, er nå i forbundets midler, og vår halvdel av billettinntektene følger når cupen er over.",
+  "regionalHostIncomeTitle": "Vertsinntekter: {competition} {year}",
+  "regionalHostIncomeBody": "Kamper arrangert: {count}. Billettinntekter til forbundet: {amount}."
 }

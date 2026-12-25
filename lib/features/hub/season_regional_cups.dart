@@ -150,6 +150,10 @@ extension SeasonRegionalCups on SeasonService {
         (await _nationsById(careerId)).values,
       );
     }
+    // The manager's host bids whose decision day has come, decided before
+    // any edition is drawn: a won bid names the host the draw reads. A save
+    // that never bid has nothing to decide.
+    await _ref.read(regionalBidServiceProvider).decideDue(careerId);
     final wcYear = SeasonService.finalsYear(career.cyclePointer);
     final today = career.inGameDate;
     for (final cup in RegionalCups.all) {
@@ -497,7 +501,7 @@ extension SeasonRegionalCups on SeasonService {
     int? otherGoals,
   }) async {
     final nations = await _nationsById(careerId);
-    final host = RegionalCups.hostOf(
+    final hosts = RegionalCups.hostsOf(
       cup,
       year,
       career.rngSeed,
@@ -511,11 +515,14 @@ extension SeasonRegionalCups on SeasonService {
       runnerUpId: runnerUp,
       thirdId: third,
       thirdId2: third2,
-      hostId: host == 0 ? null : host,
-      hostIds: host == 0 ? const [] : [host],
+      hostId: hosts.isEmpty ? null : hosts.first,
+      hostIds: hosts,
       finalHomeScore: champGoals,
       finalAwayScore: otherGoals,
     );
+    // An edition the manager's federation won the bid to stage: its gates
+    // (nothing for one it hosted by the rotation, or never bid for).
+    await _ref.read(regionalBidServiceProvider).payGates(careerId, cup, year);
     if (champion == career.nationId) {
       await _comp.addTextMessage(
         l: _l,

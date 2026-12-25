@@ -6166,5 +6166,20 @@
   "st2GateNetNote": "Mga {amount} kada laro ang napupunta sa federasyon; ang natitira sa kita sa tiket ay pambayad sa pagdaraos nito. Ibinabawas ang maintenance ng mga stadium sa dulo ng cycle.",
   "st2NetToFederation": "{amount} sa pederasyon",
   "campusFadingShort": "Bumababa mula level {level}: kulang ng {amount} ang badyet ng departamento ngayong cycle para mapanatili ito",
-  "hostBidAloneNeeds": "Para mag-bid nang mag-isa:"
+  "hostBidAloneNeeds": "Para mag-bid nang mag-isa:",
+  "regionalBidSectionTitle": "Pag-host ng mga rehiyonal na cup",
+  "regionalBidOpensOn": "Bubuksan ang mga bid sa {date}.",
+  "regionalBidOpenUntil": "Bukas ang mga bid hanggang {date}.",
+  "regionalBidDecidedOn": "Iaanunsyo ang host sa {date}.",
+  "regionalBidBlurb": "Nagsasalitan ang mga miyembro ng cup sa pag-host, at ang susunod sa pila ang host maliban kung manalo ang isang bid sa karapatan. Binibigyan ka ng iyong mga stadium ng panimulang tsansa at dinadagdagan ito ng pera. Babayaran ang taya ngayon, manalo ka man o hindi.",
+  "regionalBidPrize": "Kapag nanalo ka, lalaruin ang cup sa iyong mga stadium: ang iyong mga laban sa sariling bayan, isang beses na grant na {amount} agad, at ang kita sa tiket ng bawat laban pagkatapos ng cup.",
+  "regionalBidPrizeJoint": "Kapag nanalo ka, magho-host ka kasama ang {nation}: ang bahagi mo sa grant, {amount}, agad, at kalahati ng kita sa tiket pagkatapos ng cup.",
+  "regionalBidPartnerBlurb": "Na-host na ang cup na ito ng dalawang magkapitbahay nang magkasama. Mag-bid kasama ang isa pang miyembro: binibilang ang mga stadium ng dalawang bansa, at kapag nanalo kayo, pareho kayong host.",
+  "regionalBidWonNote": "Nanalo ang bid. Mga host: {hosts}.",
+  "regionalBidLostNote": "Natalo ang bid. Mga host: {hosts}.",
+  "regionalBidRotation": "Ikaw na sa rotasyon ng pag-host: ikaw ang host ng edisyong ito.",
+  "regionalBidWonBody": "Lalaruin ang cup sa ating mga stadium at maglalaro tayo sa sariling bayan. Nasa pondo na ng pederasyon ang isang beses na grant sa pag-host na {amount}, at susunod ang kita sa tiket pagkatapos ng cup.",
+  "regionalBidWonJointBody": "Magkasamang magho-host ng cup ang {hosts} at maglalaro tayo sa sariling bayan. Nasa pondo na ng pederasyon ang ating bahagi ng grant, {amount}, at susunod ang ating kalahati ng kita sa tiket pagkatapos ng cup.",
+  "regionalHostIncomeTitle": "Kita sa pag-host: {competition} {year}",
+  "regionalHostIncomeBody": "Mga laban na na-host: {count}. Kita sa tiket para sa pederasyon: {amount}."
 }

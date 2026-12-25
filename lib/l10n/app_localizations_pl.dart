@@ -24600,4 +24600,74 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'Aby kandydować samodzielnie:';
+
+  @override
+  String get regionalBidSectionTitle => 'Organizacja pucharów regionalnych';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Zgłoszenia otwierają się $date.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Zgłoszenia są otwarte do $date.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'Gospodarz zostanie ogłoszony $date.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'Członkowie pucharu organizują go na zmianę i gospodarzem jest kolejny w kolejce, chyba że prawo wygra kandydatura. Twoje stadiony dają ci szansę początkową, a pieniądze ją zwiększają. Stawkę płacisz od razu, niezależnie od wyniku.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Jeśli wygrasz, puchar zostanie rozegrany na twoich stadionach: swoje mecze grasz u siebie, od razu dostajesz jednorazową dotację $amount, a po pucharze wpływy z biletów ze wszystkich meczów.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Jeśli wygrasz, organizujesz razem z krajem $nation: od razu twoja część dotacji, $amount, a po pucharze połowa wpływów z biletów.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Ten puchar organizowało już dwóch sąsiadów wspólnie. Startuj z innym członkiem: liczą się stadiony obu krajów, a po wygranej oba są gospodarzami.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Kandydatura wygrana. Gospodarze: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Kandydatura przegrana. Gospodarze: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'Twoja kolej w rotacji gospodarzy: organizujesz tę edycję.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'Puchar zostanie rozegrany na naszych stadionach, a swoje mecze zagramy u siebie. Jednorazowa dotacja za organizację, $amount, jest już w środkach związku, a wpływy z biletów przyjdą po pucharze.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts zorganizują puchar wspólnie, a swoje mecze zagramy u siebie. Nasza część dotacji, $amount, jest już w środkach związku, a nasza połowa wpływów z biletów przyjdzie po pucharze.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Wpływy z organizacji: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Rozegrane mecze: $count. Wpływy z biletów dla związku: $amount.';
+  }
 }

@@ -24297,4 +24297,74 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'Tek başına aday olmak için:';
+
+  @override
+  String get regionalBidSectionTitle => 'Bölgesel kupa ev sahipliği';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Başvurular $date tarihinde açılır.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Başvurular $date tarihine kadar açık.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'Ev sahibi $date tarihinde açıklanır.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'Kupanın üyeleri sırayla ev sahipliği yapar ve bir başvuru hakkı kazanmadıkça sıradaki ülke ev sahibi olur. Stadyumlarınız size bir başlangıç şansı verir, para bunu artırır. Katkı, kazansanız da kazanmasanız da şimdi ödenir.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Kazanırsanız kupa sizin stadyumlarınızda oynanır: maçlarınız evinizde, hemen $amount tutarında tek seferlik bir destek ve kupa bitince tüm maçların bilet geliri.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Kazanırsanız $nation ile birlikte ev sahibi olursunuz: desteğin sizin payınız olan $amount hemen, kupa bitince de bilet gelirinin yarısı.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Bu kupaya daha önce iki komşu birlikte ev sahipliği yaptı. Başka bir üyeyle başvurun: iki ülkenin stadyumları da sayılır ve kazanırsanız ikisi de ev sahibi olur.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Başvuru kazanıldı. Ev sahipleri: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Başvuru kaybedildi. Ev sahipleri: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'Ev sahipliği sırası sizde: bu turnuvaya siz ev sahipliği yapıyorsunuz.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'Kupa bizim stadyumlarımızda oynanacak ve maçlarımızı evimizde oynayacağız. $amount tutarındaki tek seferlik ev sahipliği desteği artık federasyonun kasasında, bilet geliri de kupa bitince gelecek.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts kupaya birlikte ev sahipliği yapacak ve maçlarımızı evimizde oynayacağız. Destekteki payımız $amount artık federasyonun kasasında, bilet gelirinin bize düşen yarısı da kupa bitince gelecek.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Ev sahipliği geliri: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Oynanan maç: $count. Federasyona bilet geliri: $amount.';
+  }
 }

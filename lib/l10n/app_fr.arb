@@ -6166,5 +6166,20 @@
   "st2GateNetNote": "Environ {amount} par match revient à la fédération ; le reste de la recette paie l’organisation du match. L’entretien des stades est déduit en fin de cycle.",
   "st2NetToFederation": "{amount} pour la fédération",
   "campusFadingShort": "Recule du niveau {level} : il manque {amount} au budget du département ce cycle pour le conserver",
-  "hostBidAloneNeeds": "Pour une candidature seule :"
+  "hostBidAloneNeeds": "Pour une candidature seule :",
+  "regionalBidSectionTitle": "Organisation des coupes régionales",
+  "regionalBidOpensOn": "Candidatures ouvertes le {date}.",
+  "regionalBidOpenUntil": "Candidatures ouvertes jusqu'au {date}.",
+  "regionalBidDecidedOn": "L'organisateur sera annoncé le {date}.",
+  "regionalBidBlurb": "Les membres de la coupe l'organisent à tour de rôle, et celui dont c'est le tour l'organise, sauf si une candidature l'emporte. Vos stades vous donnent une chance de départ et l'argent l'augmente. La mise est payée tout de suite, que vous gagniez ou non.",
+  "regionalBidPrize": "Si vous gagnez, la coupe se joue dans vos stades : vos matchs à domicile, une aide unique de {amount} tout de suite, et la recette de chaque match une fois la coupe terminée.",
+  "regionalBidPrizeJoint": "Si vous gagnez, vous organisez avec {nation} : votre part de l'aide, {amount}, tout de suite, et la moitié de la recette une fois la coupe terminée.",
+  "regionalBidPartnerBlurb": "Cette coupe a déjà été organisée par deux voisins ensemble. Candidatez avec un autre membre : les stades des deux nations comptent et, si vous gagnez, les deux organisent.",
+  "regionalBidWonNote": "Candidature gagnée. Organisateurs : {hosts}.",
+  "regionalBidLostNote": "Candidature perdue. Organisateurs : {hosts}.",
+  "regionalBidRotation": "C'est votre tour dans la rotation : vous organisez cette édition.",
+  "regionalBidWonBody": "La coupe se jouera dans nos stades et nous jouerons nos matchs à domicile. Une aide unique à l'organisation de {amount} est désormais dans les fonds de la fédération, et la recette suivra à la fin de la coupe.",
+  "regionalBidWonJointBody": "{hosts} organiseront la coupe ensemble et nous jouerons nos matchs à domicile. Notre part de l'aide à l'organisation, {amount}, est désormais dans les fonds de la fédération, et notre moitié de la recette suivra à la fin de la coupe.",
+  "regionalHostIncomeTitle": "Recettes d'organisation : {competition} {year}",
+  "regionalHostIncomeBody": "Matchs organisés : {count}. Recette pour la fédération : {amount}."
 }

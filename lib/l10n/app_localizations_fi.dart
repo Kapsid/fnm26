@@ -24468,4 +24468,74 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'Yksin hakemiseen:';
+
+  @override
+  String get regionalBidSectionTitle => 'Alueellisten cupien isännöinti';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Haku avautuu $date.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Haku on auki $date asti.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'Isäntä julkistetaan $date.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'Cupin jäsenet isännöivät vuorotellen, ja vuorossa oleva isännöi, ellei hakemus voita oikeutta. Stadionisi antavat lähtötodennäköisyyden, ja raha kasvattaa sitä. Panos maksetaan nyt, voitit tai et.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Jos voitat, cup pelataan stadioneillasi: ottelusi kotona, kertaluonteinen $amount tuki heti ja kaikkien otteluiden lipputulot cupin päätyttyä.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Jos voitat, isännöit yhdessä maan $nation kanssa: osuutesi tuesta, $amount, heti ja puolet lipputuloista cupin päätyttyä.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Tämän cupin ovat ennenkin järjestäneet kaksi naapuria yhdessä. Hae toisen jäsenen kanssa: molempien maiden stadionit lasketaan, ja jos voitatte, molemmat isännöivät.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Hakemus voitettu. Isännät: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Hakemus hävitty. Isännät: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'On vuorosi isäntäkierrossa: isännöit tämän turnauksen.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'Cup pelataan stadioneillamme ja pelaamme ottelumme kotona. Kertaluonteinen isännöintituki $amount on nyt liiton varoissa, ja lipputulot seuraavat cupin päätyttyä.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts järjestävät cupin yhdessä ja pelaamme ottelumme kotona. Osuutemme isännöintituesta, $amount, on nyt liiton varoissa, ja puolikkaamme lipputuloista seuraa cupin päätyttyä.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Isännöintitulot: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Järjestettyjä otteluita: $count. Lipputulot liitolle: $amount.';
+  }
 }

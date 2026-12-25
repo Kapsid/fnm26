@@ -6166,5 +6166,20 @@
   "st2GateNetNote": "Liitolle jää noin {amount} ottelua kohden; loput lipputuloista kuluu ottelun järjestämiseen. Stadionien ylläpito vähennetään syklin lopussa.",
   "st2NetToFederation": "{amount} liitolle",
   "campusFadingShort": "Putoaa tasolta {level}: osaston budjetista puuttuu tällä kaudella {amount} tason säilyttämiseen",
-  "hostBidAloneNeeds": "Yksin hakemiseen:"
+  "hostBidAloneNeeds": "Yksin hakemiseen:",
+  "regionalBidSectionTitle": "Alueellisten cupien isännöinti",
+  "regionalBidOpensOn": "Haku avautuu {date}.",
+  "regionalBidOpenUntil": "Haku on auki {date} asti.",
+  "regionalBidDecidedOn": "Isäntä julkistetaan {date}.",
+  "regionalBidBlurb": "Cupin jäsenet isännöivät vuorotellen, ja vuorossa oleva isännöi, ellei hakemus voita oikeutta. Stadionisi antavat lähtötodennäköisyyden, ja raha kasvattaa sitä. Panos maksetaan nyt, voitit tai et.",
+  "regionalBidPrize": "Jos voitat, cup pelataan stadioneillasi: ottelusi kotona, kertaluonteinen {amount} tuki heti ja kaikkien otteluiden lipputulot cupin päätyttyä.",
+  "regionalBidPrizeJoint": "Jos voitat, isännöit yhdessä maan {nation} kanssa: osuutesi tuesta, {amount}, heti ja puolet lipputuloista cupin päätyttyä.",
+  "regionalBidPartnerBlurb": "Tämän cupin ovat ennenkin järjestäneet kaksi naapuria yhdessä. Hae toisen jäsenen kanssa: molempien maiden stadionit lasketaan, ja jos voitatte, molemmat isännöivät.",
+  "regionalBidWonNote": "Hakemus voitettu. Isännät: {hosts}.",
+  "regionalBidLostNote": "Hakemus hävitty. Isännät: {hosts}.",
+  "regionalBidRotation": "On vuorosi isäntäkierrossa: isännöit tämän turnauksen.",
+  "regionalBidWonBody": "Cup pelataan stadioneillamme ja pelaamme ottelumme kotona. Kertaluonteinen isännöintituki {amount} on nyt liiton varoissa, ja lipputulot seuraavat cupin päätyttyä.",
+  "regionalBidWonJointBody": "{hosts} järjestävät cupin yhdessä ja pelaamme ottelumme kotona. Osuutemme isännöintituesta, {amount}, on nyt liiton varoissa, ja puolikkaamme lipputuloista seuraa cupin päätyttyä.",
+  "regionalHostIncomeTitle": "Isännöintitulot: {competition} {year}",
+  "regionalHostIncomeBody": "Järjestettyjä otteluita: {count}. Lipputulot liitolle: {amount}."
 }

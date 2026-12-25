@@ -6166,5 +6166,20 @@
   "st2GateNetNote": "Meccsenként nagyjából {amount} jut a szövetségnek; a bevétel többi része a rendezés költségeit fedezi. A stadionok fenntartását a ciklus végén vonjuk le.",
   "st2NetToFederation": "{amount} a szövetségnek",
   "campusFadingShort": "Visszaesik a(z) {level}. szintről: a megtartásához ebben a ciklusban {amount} hiányzik a részleg költségvetéséből",
-  "hostBidAloneNeeds": "Önálló pályázathoz:"
+  "hostBidAloneNeeds": "Önálló pályázathoz:",
+  "regionalBidSectionTitle": "Regionális kupák rendezése",
+  "regionalBidOpensOn": "A pályázatok {date} nyílnak.",
+  "regionalBidOpenUntil": "A pályázatok {date} napjáig nyitottak.",
+  "regionalBidDecidedOn": "A rendezőt {date} hirdetik ki.",
+  "regionalBidBlurb": "A kupa tagjai felváltva rendezik, és a soron következő rendez, hacsak egy pályázat el nem nyeri a jogot. A stadionjaid adnak egy kiinduló esélyt, a pénz pedig növeli. A tétet most fizeted, akár nyersz, akár nem.",
+  "regionalBidPrize": "Ha nyersz, a kupát a stadionjaidban játsszák: a meccseid hazai pályán, azonnal egyszeri {amount} támogatás, a kupa után pedig minden meccs jegybevétele.",
+  "regionalBidPrizeJoint": "Ha nyersz, {nation} csapatával közösen rendezel: azonnal a támogatás rád eső része, {amount}, a kupa után pedig a jegybevétel fele.",
+  "regionalBidPartnerBlurb": "Ezt a kupát már két szomszéd közösen rendezte. Pályázz egy másik taggal: mindkét ország stadionjai számítanak, és ha nyertek, mindkettő rendez.",
+  "regionalBidWonNote": "Pályázat megnyerve. Rendezők: {hosts}.",
+  "regionalBidLostNote": "Pályázat elvesztve. Rendezők: {hosts}.",
+  "regionalBidRotation": "Rád kerül a sor a rendezői körforgásban: ezt a kiírást te rendezed.",
+  "regionalBidWonBody": "A kupát a mi stadionjainkban játsszák, és hazai pályán játszunk. Az egyszeri {amount} rendezési támogatás már a szövetség keretében van, a jegybevétel a kupa után érkezik.",
+  "regionalBidWonJointBody": "{hosts} közösen rendezik a kupát, és hazai pályán játszunk. A rendezési támogatás ránk eső része, {amount}, már a szövetség keretében van, a jegybevétel ránk eső fele a kupa után érkezik.",
+  "regionalHostIncomeTitle": "Rendezési bevétel: {competition} {year}",
+  "regionalHostIncomeBody": "Rendezett meccsek: {count}. Jegybevétel a szövetségnek: {amount}."
 }

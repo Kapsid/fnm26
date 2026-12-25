@@ -488,6 +488,10 @@ enum MsgKey {
   msgSaCupInviteWithdrawnBody,
   msgSiberiaTripTitle,
   msgSiberiaTripBody,
+  regionalBidWonBody,
+  regionalBidWonJointBody,
+  regionalHostIncomeTitle,
+  regionalHostIncomeBody,
 }
 
 /// The words for one [MsgText], in the language of [l].
@@ -1071,6 +1075,10 @@ String _renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.youthInjuryBody => l.youthInjuryBody(s(0), s(1), n(2)),
     MsgKey.msgSiberiaTripTitle => l.msgSiberiaTripTitle(n(0)),
     MsgKey.msgSiberiaTripBody => l.msgSiberiaTripBody(s(0), n(1)),
+    MsgKey.regionalBidWonBody => l.regionalBidWonBody(s(0)),
+    MsgKey.regionalBidWonJointBody => l.regionalBidWonJointBody(s(0), s(1)),
+    MsgKey.regionalHostIncomeTitle => l.regionalHostIncomeTitle(s(0), n(1)),
+    MsgKey.regionalHostIncomeBody => l.regionalHostIncomeBody(n(0), s(1)),
   };
 }
 

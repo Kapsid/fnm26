@@ -6166,5 +6166,20 @@
   "st2GateNetNote": "Ongeveer {amount} per wedstrijd gaat naar de bond; de rest van de recette betaalt de organisatie. Het onderhoud van de stadions gaat er aan het eind van de cyclus af.",
   "st2NetToFederation": "{amount} voor de bond",
   "campusFadingShort": "Zakt van niveau {level}: het budget van de afdeling komt deze cyclus {amount} tekort om het te houden",
-  "hostBidAloneNeeds": "Om alleen te bieden:"
+  "hostBidAloneNeeds": "Om alleen te bieden:",
+  "regionalBidSectionTitle": "Gastland regionale cups",
+  "regionalBidOpensOn": "Kandidaturen openen op {date}.",
+  "regionalBidOpenUntil": "Kandidaturen staan open tot {date}.",
+  "regionalBidDecidedOn": "Het gastland wordt op {date} bekendgemaakt.",
+  "regionalBidBlurb": "De leden van de cup organiseren hem om de beurt, en wie aan de beurt is, is gastland, tenzij een kandidatuur het recht wint. Je stadions geven je een startkans en geld verhoogt die. De inzet betaal je nu, of je wint of niet.",
+  "regionalBidPrize": "Win je, dan wordt de cup in jouw stadions gespeeld: je wedstrijden thuis, meteen een eenmalige bijdrage van {amount} en na de cup de recette van elke wedstrijd.",
+  "regionalBidPrizeJoint": "Win je, dan ben je samen met {nation} gastland: meteen jouw deel van de bijdrage, {amount}, en na de cup de helft van de recette.",
+  "regionalBidPartnerBlurb": "Deze cup is al eens door twee buren samen georganiseerd. Doe mee met een ander lid: de stadions van beide landen tellen en als jullie winnen, zijn beide gastland.",
+  "regionalBidWonNote": "Kandidatuur gewonnen. Gastlanden: {hosts}.",
+  "regionalBidLostNote": "Kandidatuur verloren. Gastlanden: {hosts}.",
+  "regionalBidRotation": "Je bent aan de beurt in de rotatie: jij organiseert deze editie.",
+  "regionalBidWonBody": "De cup wordt in onze stadions gespeeld en we spelen thuis. Een eenmalige gastlandbijdrage van {amount} staat nu in de middelen van de bond, en de recette volgt na de cup.",
+  "regionalBidWonJointBody": "{hosts} organiseren de cup samen en we spelen thuis. Ons deel van de gastlandbijdrage, {amount}, staat nu in de middelen van de bond, en onze helft van de recette volgt na de cup.",
+  "regionalHostIncomeTitle": "Inkomsten als gastland: {competition} {year}",
+  "regionalHostIncomeBody": "Georganiseerde wedstrijden: {count}. Recette voor de bond: {amount}."
 }

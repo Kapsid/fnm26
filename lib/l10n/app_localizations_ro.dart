@@ -24835,4 +24835,74 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'Pentru o candidatură individuală:';
+
+  @override
+  String get regionalBidSectionTitle => 'Găzduirea cupelor regionale';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Candidaturile se deschid pe $date.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Candidaturile sunt deschise până pe $date.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'Gazda se anunță pe $date.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'Membrii cupei o găzduiesc pe rând, iar gazdă este următorul la rând, dacă o candidatură nu câștigă dreptul. Stadioanele vă dau o șansă de pornire, iar banii o cresc. Miza se plătește acum, fie că ați câștigat, fie că nu.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Dacă câștigați, cupa se joacă pe stadioanele voastre: meciurile voastre acasă, o subvenție unică de $amount imediat și încasările de la toate meciurile după cupă.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Dacă câștigați, găzduiți împreună cu $nation: partea voastră din subvenție, $amount, imediat, și jumătate din încasări după cupă.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Această cupă a mai fost găzduită de doi vecini împreună. Candidați cu alt membru: contează stadioanele ambelor țări, iar dacă câștigați, găzduiesc amândouă.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Candidatură câștigată. Gazde: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Candidatură pierdută. Gazde: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'Este rândul vostru în rotație: găzduiți această ediție.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'Cupa se va juca pe stadioanele noastre și ne vom juca meciurile acasă. O subvenție unică de găzduire de $amount este acum în fondurile federației, iar încasările vin după cupă.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts vor găzdui cupa împreună și ne vom juca meciurile acasă. Partea noastră din subvenție, $amount, este acum în fondurile federației, iar jumătatea noastră din încasări vine după cupă.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Venituri din găzduire: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Meciuri găzduite: $count. Încasări pentru federație: $amount.';
+  }
 }

@@ -37758,5 +37758,132 @@
   "hostBidAloneNeeds": "To bid alone:",
   "@hostBidAloneNeeds": {
     "description": "Hosting-bid card: heading before the stadium shortfall lines, shown when only a joint bid is open; the lines below say what a bid alone would still need."
+  },
+  "regionalBidSectionTitle": "Regional cup hosting",
+  "@regionalBidSectionTitle": {
+    "description": "Hosting card and rollover: heading of the regional cup host bids."
+  },
+  "regionalBidOpensOn": "Bids open on {date}.",
+  "@regionalBidOpensOn": {
+    "description": "Regional host bid: when the bid window opens. date is a formatted date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "regionalBidOpenUntil": "Bids are open until {date}.",
+  "@regionalBidOpenUntil": {
+    "description": "Regional host bid: the window is open until the decision date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "regionalBidDecidedOn": "The host is announced on {date}.",
+  "@regionalBidDecidedOn": {
+    "description": "Regional host bid: when the host is decided.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "regionalBidBlurb": "The cup's members take turns to host, and the next in line hosts unless a bid wins the right instead. Your stadiums give you a starting chance and money adds to it. The stake is paid now, whether you win or not.",
+  "@regionalBidBlurb": {
+    "description": "Regional host bid screen: how a bid works."
+  },
+  "regionalBidPrize": "Win, and the cup is played in your stadiums: your matches at home, a one-off grant of {amount} straight away, and the gate money of every match once the cup is over.",
+  "@regionalBidPrize": {
+    "description": "Regional host bid screen: what winning brings. amount is money like €750K.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "regionalBidPrizeJoint": "Win, and you host together with {nation}: your share of the grant, {amount}, straight away, and half the gate money once the cup is over.",
+  "@regionalBidPrizeJoint": {
+    "description": "Regional host bid screen: what winning a joint bid brings.",
+    "placeholders": {
+      "nation": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "regionalBidPartnerBlurb": "This cup has been staged by two neighbours together. Bid with another member: both nations' stadiums count, and if you win, both host.",
+  "@regionalBidPartnerBlurb": {
+    "description": "Regional host bid screen: the co-host choice, for a cup staged jointly before."
+  },
+  "regionalBidWonNote": "Bid won. Hosts: {hosts}.",
+  "@regionalBidWonNote": {
+    "description": "Regional host bid row: the bid won; hosts are nation names joined by &.",
+    "placeholders": {
+      "hosts": {
+        "type": "String"
+      }
+    }
+  },
+  "regionalBidLostNote": "Bid lost. Hosts: {hosts}.",
+  "@regionalBidLostNote": {
+    "description": "Regional host bid row: the bid lost; hosts are the edition's hosts.",
+    "placeholders": {
+      "hosts": {
+        "type": "String"
+      }
+    }
+  },
+  "regionalBidRotation": "Your turn in the hosting rotation: you host this edition.",
+  "@regionalBidRotation": {
+    "description": "Regional host bid row: the nation hosts this edition by rotation, no bid needed."
+  },
+  "regionalBidWonBody": "The cup will be played in our stadiums, and we play our matches at home. A one-off hosting grant of {amount} is now in the federation's funds, and the gate money follows once the cup is over.",
+  "@regionalBidWonBody": {
+    "description": "News: a regional host bid won.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "regionalBidWonJointBody": "{hosts} will stage the cup together, and we play our matches at home. Our share of the hosting grant, {amount}, is now in the federation's funds, and our half of the gate money follows once the cup is over.",
+  "@regionalBidWonJointBody": {
+    "description": "News: a joint regional host bid won.",
+    "placeholders": {
+      "hosts": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "regionalHostIncomeTitle": "Hosting income: {competition} {year}",
+  "@regionalHostIncomeTitle": {
+    "description": "News title: gate money from a hosted regional cup.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "regionalHostIncomeBody": "Matches staged: {count}. Gate money for the federation: {amount}.",
+  "@regionalHostIncomeBody": {
+    "description": "News body: gate money from a hosted regional cup.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

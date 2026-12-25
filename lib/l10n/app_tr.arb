@@ -6166,5 +6166,20 @@
   "st2GateNetNote": "Maç başına yaklaşık {amount} federasyona kalır; hasılatın geri kalanı maçın düzenlenmesine gider. Stadyumların bakımı dönem sonunda düşülür.",
   "st2NetToFederation": "Federasyona {amount}",
   "campusFadingShort": "Seviye {level} düzeyinden düşüyor: korumak için departman bütçesine bu dönem {amount} eksik",
-  "hostBidAloneNeeds": "Tek başına aday olmak için:"
+  "hostBidAloneNeeds": "Tek başına aday olmak için:",
+  "regionalBidSectionTitle": "Bölgesel kupa ev sahipliği",
+  "regionalBidOpensOn": "Başvurular {date} tarihinde açılır.",
+  "regionalBidOpenUntil": "Başvurular {date} tarihine kadar açık.",
+  "regionalBidDecidedOn": "Ev sahibi {date} tarihinde açıklanır.",
+  "regionalBidBlurb": "Kupanın üyeleri sırayla ev sahipliği yapar ve bir başvuru hakkı kazanmadıkça sıradaki ülke ev sahibi olur. Stadyumlarınız size bir başlangıç şansı verir, para bunu artırır. Katkı, kazansanız da kazanmasanız da şimdi ödenir.",
+  "regionalBidPrize": "Kazanırsanız kupa sizin stadyumlarınızda oynanır: maçlarınız evinizde, hemen {amount} tutarında tek seferlik bir destek ve kupa bitince tüm maçların bilet geliri.",
+  "regionalBidPrizeJoint": "Kazanırsanız {nation} ile birlikte ev sahibi olursunuz: desteğin sizin payınız olan {amount} hemen, kupa bitince de bilet gelirinin yarısı.",
+  "regionalBidPartnerBlurb": "Bu kupaya daha önce iki komşu birlikte ev sahipliği yaptı. Başka bir üyeyle başvurun: iki ülkenin stadyumları da sayılır ve kazanırsanız ikisi de ev sahibi olur.",
+  "regionalBidWonNote": "Başvuru kazanıldı. Ev sahipleri: {hosts}.",
+  "regionalBidLostNote": "Başvuru kaybedildi. Ev sahipleri: {hosts}.",
+  "regionalBidRotation": "Ev sahipliği sırası sizde: bu turnuvaya siz ev sahipliği yapıyorsunuz.",
+  "regionalBidWonBody": "Kupa bizim stadyumlarımızda oynanacak ve maçlarımızı evimizde oynayacağız. {amount} tutarındaki tek seferlik ev sahipliği desteği artık federasyonun kasasında, bilet geliri de kupa bitince gelecek.",
+  "regionalBidWonJointBody": "{hosts} kupaya birlikte ev sahipliği yapacak ve maçlarımızı evimizde oynayacağız. Destekteki payımız {amount} artık federasyonun kasasında, bilet gelirinin bize düşen yarısı da kupa bitince gelecek.",
+  "regionalHostIncomeTitle": "Ev sahipliği geliri: {competition} {year}",
+  "regionalHostIncomeBody": "Oynanan maç: {count}. Federasyona bilet geliri: {amount}."
 }

@@ -761,6 +761,10 @@ abstract final class RegionalCups {
   /// The host of [cup]'s edition in [year], or 0 for a cup without one.
   /// Every member that can host does so in turn, in an order drawn once per
   /// save [seed], so no side hosts twice running.
+  ///
+  /// A manager's won bid (release 1.2.3, see `RegionalHostBids`) overrides
+  /// the rotation for that edition only: the nation carrying [wonHostKey]
+  /// hosts it. A save that never bid carries none and keeps the rotation.
   static int hostOf(
     RegionalCup cup,
     int year,
@@ -768,6 +772,14 @@ abstract final class RegionalCups {
     Iterable<Nation> nations,
   ) {
     if (!cup.hosted) return 0;
+    final won = wonHostKey(cup, year);
+    for (final n in nations) {
+      if (n.hostBids.isNotEmpty &&
+          n.hostBids.containsKey(won) &&
+          cup.memberCodes.contains(n.code)) {
+        return n.id;
+      }
+    }
     final members = [
       for (final n in nations)
         if (cup.memberCodes.contains(n.code) && !_neverHosts.contains(n.code))
@@ -788,6 +800,38 @@ abstract final class RegionalCups {
         ? year ~/ 4
         : year ~/ 2;
     return order[turn % order.length];
+  }
+
+  /// `Nation.hostBids` key a won regional bid rides on, on the nation that
+  /// hosts [cup]'s edition of [year] (attached by the nation read from the
+  /// bid's result marker, see `RegionalHostBids`).
+  static String wonHostKey(RegionalCup cup, int year) =>
+      'rg${cup.letter}:$year';
+
+  /// `Nation.hostBids` key on the co-host of a won joint regional bid.
+  static String coHostKey(RegionalCup cup, int year) =>
+      'rg${cup.letter}c:$year';
+
+  /// Every host of [cup]'s edition of [year]: [hostOf], then the co-host of a
+  /// won joint bid. Empty for a cup without a host.
+  static List<int> hostsOf(
+    RegionalCup cup,
+    int year,
+    int seed,
+    Iterable<Nation> nations,
+  ) {
+    final host = hostOf(cup, year, seed, nations);
+    if (host == 0) return const [];
+    final co = coHostKey(cup, year);
+    for (final n in nations) {
+      if (n.id != host &&
+          n.hostBids.isNotEmpty &&
+          n.hostBids.containsKey(co) &&
+          cup.memberCodes.contains(n.code)) {
+        return [host, n.id];
+      }
+    }
+    return [host];
   }
 
   /// The draw: [field] (best ranked first) into the cup's groups, the best

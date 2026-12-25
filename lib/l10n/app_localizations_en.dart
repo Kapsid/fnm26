@@ -24431,4 +24431,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'To bid alone:';
+
+  @override
+  String get regionalBidSectionTitle => 'Regional cup hosting';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Bids open on $date.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Bids are open until $date.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'The host is announced on $date.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'The cup\'s members take turns to host, and the next in line hosts unless a bid wins the right instead. Your stadiums give you a starting chance and money adds to it. The stake is paid now, whether you win or not.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Win, and the cup is played in your stadiums: your matches at home, a one-off grant of $amount straight away, and the gate money of every match once the cup is over.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Win, and you host together with $nation: your share of the grant, $amount, straight away, and half the gate money once the cup is over.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'This cup has been staged by two neighbours together. Bid with another member: both nations\' stadiums count, and if you win, both host.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Bid won. Hosts: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Bid lost. Hosts: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'Your turn in the hosting rotation: you host this edition.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'The cup will be played in our stadiums, and we play our matches at home. A one-off hosting grant of $amount is now in the federation\'s funds, and the gate money follows once the cup is over.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts will stage the cup together, and we play our matches at home. Our share of the hosting grant, $amount, is now in the federation\'s funds, and our half of the gate money follows once the cup is over.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Hosting income: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Matches staged: $count. Gate money for the federation: $amount.';
+  }
 }

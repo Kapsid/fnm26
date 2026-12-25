@@ -23554,4 +23554,73 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => '単独で招致するには:';
+
+  @override
+  String get regionalBidSectionTitle => '地域カップの開催';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return '招致の受付開始は$dateです。';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return '招致の受付は$dateまでです。';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return '開催国は$dateに発表されます。';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'カップの加盟国は持ち回りで開催し、招致が権利を勝ち取らない限り、次の順番の国が開催します。スタジアムが初期の確率を与え、資金がそれを上げます。賭け金は当落にかかわらず今支払います。';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return '当選すればカップはあなたのスタジアムで開催されます。自国の試合はホーム、すぐに$amountの一時交付金、カップ終了後に全試合の入場料収入が入ります。';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return '当選すれば$nationと共同開催です。交付金のあなたの取り分$amountをすぐに、カップ終了後に入場料収入の半分を受け取ります。';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'このカップは隣国同士の共同開催の例があります。ほかの加盟国と共同で招致できます。両国のスタジアムが数えられ、当選すれば両国が開催国になります。';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return '招致成功。開催国: $hosts。';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return '招致失敗。開催国: $hosts。';
+  }
+
+  @override
+  String get regionalBidRotation => '開催の順番が回ってきました。この大会はあなたの国で開催されます。';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'カップは我々のスタジアムで開催され、試合はホームで戦えます。開催の一時交付金$amountはすでに協会の資金に入り、入場料収入はカップ終了後に入ります。';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hostsがカップを共同開催し、我々の試合はホームで戦えます。開催交付金の取り分$amountはすでに協会の資金に入り、入場料収入の半分はカップ終了後に入ります。';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return '開催収入: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return '開催試合数: $count。協会への入場料収入: $amount。';
+  }
 }

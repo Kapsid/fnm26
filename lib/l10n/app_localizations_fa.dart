@@ -24358,4 +24358,74 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'برای میزبانی انفرادی:';
+
+  @override
+  String get regionalBidSectionTitle => 'میزبانی جام‌های منطقه‌ای';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'پیشنهادها از $date باز می‌شوند.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'پیشنهادها تا $date باز هستند.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'میزبان در $date اعلام می‌شود.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'اعضای جام به نوبت میزبانی می‌کنند و نفر بعدی در نوبت میزبان می‌شود، مگر اینکه یک پیشنهاد این حق را ببرد. ورزشگاه‌های شما یک شانس اولیه می‌دهند و پول آن را بیشتر می‌کند. مبلغ همین حالا پرداخت می‌شود، چه ببرید چه نه.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'اگر ببرید، جام در ورزشگاه‌های شما برگزار می‌شود: بازی‌هایتان در خانه، یک کمک‌هزینه یک‌باره $amount همین حالا و درآمد بلیت همه بازی‌ها پس از پایان جام.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'اگر ببرید، همراه با $nation میزبان می‌شوید: سهم شما از کمک‌هزینه، $amount، همین حالا و نیمی از درآمد بلیت پس از پایان جام.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'این جام پیش‌تر به‌طور مشترک به دست دو همسایه برگزار شده است. با عضو دیگری پیشنهاد بدهید: ورزشگاه‌های هر دو کشور حساب می‌شوند و اگر ببرید هر دو میزبان می‌شوید.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'پیشنهاد برنده شد. میزبانان: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'پیشنهاد باخت. میزبانان: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'نوبت شما در چرخه میزبانی است: این دوره را شما میزبانی می‌کنید.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'جام در ورزشگاه‌های ما برگزار می‌شود و بازی‌هایمان را در خانه انجام می‌دهیم. کمک‌هزینه یک‌باره میزبانی به مبلغ $amount اکنون در بودجه فدراسیون است و درآمد بلیت پس از پایان جام می‌رسد.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts جام را به‌طور مشترک برگزار می‌کنند و بازی‌هایمان را در خانه انجام می‌دهیم. سهم ما از کمک‌هزینه میزبانی، $amount، اکنون در بودجه فدراسیون است و نیمه ما از درآمد بلیت پس از پایان جام می‌رسد.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'درآمد میزبانی: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'بازی‌های برگزارشده: $count. درآمد بلیت برای فدراسیون: $amount.';
+  }
 }

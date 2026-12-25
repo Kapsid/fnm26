@@ -24389,4 +24389,74 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'For at byde alene:';
+
+  @override
+  String get regionalBidSectionTitle => 'Værtskab for regionale cups';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Ansøgninger åbner $date.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Ansøgninger er åbne til $date.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'Værten offentliggøres $date.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'Cuppens medlemmer skiftes til at være vært, og den næste i rækken er vært, medmindre en ansøgning vinder retten. Dine stadioner giver dig en startchance, og penge øger den. Indsatsen betales nu, uanset om du vinder.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Vinder du, spilles cuppen på dine stadioner: dine kampe på hjemmebane, et engangstilskud på $amount med det samme og billetindtægterne fra alle kampe, når cuppen er slut.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Vinder du, er du vært sammen med $nation: din del af tilskuddet, $amount, med det samme og halvdelen af billetindtægterne, når cuppen er slut.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Denne cup har før været afholdt af to naboer sammen. Søg med et andet medlem: begge landes stadioner tæller, og vinder I, er begge værter.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Ansøgning vundet. Værter: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Ansøgning tabt. Værter: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'Det er din tur i rotationen: du er vært for denne udgave.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'Cuppen spilles på vores stadioner, og vi spiller vores kampe på hjemmebane. Et engangstilskud for værtskabet på $amount er nu i forbundets midler, og billetindtægterne følger, når cuppen er slut.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts afholder cuppen sammen, og vi spiller vores kampe på hjemmebane. Vores del af værtstilskuddet, $amount, er nu i forbundets midler, og vores halvdel af billetindtægterne følger, når cuppen er slut.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Værtsindtægter: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Afviklede kampe: $count. Billetindtægter til forbundet: $amount.';
+  }
 }
