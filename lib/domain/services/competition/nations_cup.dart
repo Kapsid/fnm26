@@ -49,6 +49,28 @@ enum NcZone {
 /// tables draw it faded until it is decided).
 typedef NcZoneMark = ({NcZone zone, bool provisional});
 
+/// Where League A's green places lead, for the words under the tables (the
+/// marks themselves come from [NationsCup.zoneStatus]).
+enum NcTopRoute {
+  /// Group winners straight into the Finals Four: every cup but North
+  /// America's, and North America's before its quarter-finals (1.2.2).
+  finalsFour,
+
+  /// North America's older shape with quarter-finals (`NaCupQualifying`):
+  /// groups of four, the top two of each into two-legged quarter-finals,
+  /// their winners on to the Finals Four.
+  naQuarterFinals,
+
+  /// North America on the real 2026-27 shape (`NaNationsCup`): the top two
+  /// of each Swiss group into the quarter-finals, fifth and sixth down and
+  /// into the Play-In.
+  na27;
+
+  /// Whether League A's green places lead to the quarter-finals rather than
+  /// straight to the Finals Four.
+  bool get quarterFinals => this != finalsFour;
+}
+
 /// The Nations Cup league ladder: a confederation's nations split into leagues
 /// of [leagueSize] (League A = tier 0, League B = tier 1, …). The ladder is
 /// seeded from the world ranking for the very first cup, then persisted and
@@ -518,10 +540,15 @@ abstract final class NationsCup {
   /// group has matches left, or it hangs on a ranking across groups (a
   /// short boundary such as League C over League D) and a group of either
   /// league has matches left. Sides that stay are left out.
+  ///
+  /// [topTwo] is North America's older shape with quarter-finals
+  /// ([NcTopRoute.naQuarterFinals]): League A's runners-up go through too,
+  /// when it has the two groups the quarter-finals need.
   static Map<int, NcZoneMark> zoneStatus(
     Iterable<({String name, List<GroupStanding> standings})> tables, {
     bool playoffs = true,
     List<NcPlayoffTie>? drawn,
+    bool topTwo = false,
   }) {
     // North America on the real 2026-27 shape marks its own way.
     if (NaNationsCup.isShape(tables)) return NaNationsCup.zoneStatus(tables);
@@ -553,15 +580,16 @@ abstract final class NationsCup {
       );
     }
 
-    // League A: its group winners to the Finals Four.
-    for (final t in list) {
-      if (tierOfGroupName(t.name) == 0) {
-        mark(
-          t.standings.first.nationId,
-          NcZone.promoted,
-          cross: false,
-          tier: 0,
-        );
+    // League A: its group winners to the Finals Four (North America's
+    // older shape with quarter-finals: its top two to those).
+    final leagueA = [
+      for (final t in list)
+        if (tierOfGroupName(t.name) == 0) t,
+    ];
+    final through = topTwo && leagueA.length >= 2 ? 2 : 1;
+    for (final t in leagueA) {
+      for (final s in t.standings.take(through)) {
+        mark(s.nationId, NcZone.promoted, cross: false, tier: 0);
       }
     }
     final bounds = _boundaries(list);

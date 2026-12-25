@@ -6,7 +6,9 @@ import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
+import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/round_robin.dart';
 
@@ -60,6 +62,27 @@ abstract final class NaNationsCup {
     int cycle,
     int edition,
   ) => comp.hasWatchedDraw(careerId, cycle, kindFor(edition));
+
+  /// Where League A's green places of [conf]'s Nations Cup [edition] in
+  /// career [careerId]'s [cycle] lead (see [NcTopRoute]): the words the
+  /// tables put under them, and whether the board waits on the
+  /// quarter-finals.
+  static Future<NcTopRoute> topRoute(
+    CompetitionRepository comp,
+    int careerId,
+    int cycle,
+    Confederation conf, {
+    int edition = 0,
+  }) async {
+    if (conf != Confederation.northAmerica) return NcTopRoute.finalsFour;
+    if (await isOn(comp, careerId, cycle, edition)) return NcTopRoute.na27;
+    // The cycle's Nations Cup plays the quarter-finals when the second North
+    // America Cup is filled from them (see `SeasonCycle`'s Finals Four).
+    if (await NaCupQualifying.isOn(comp, careerId, cycle, 1)) {
+      return NcTopRoute.naQuarterFinals;
+    }
+    return NcTopRoute.finalsFour;
+  }
 
   /// The league sizes, top first, of a region of [count] sides: 16, 16, 9
   /// for the real 41. A smaller region fills League A, then League B up to

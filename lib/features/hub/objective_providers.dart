@@ -20,6 +20,8 @@ import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
+import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/qualification_format.dart';
@@ -625,6 +627,46 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
           actual = 1;
         }
       }
+    }
+    // North America's League A on a shape with quarter-finals (its older
+    // groups of four with them, or the real 2026-27 shape): the top two of
+    // each group are not done when the group is. They play two-legged
+    // quarter-finals, drawn once the league phase is over and played weeks
+    // later, for the Finals Four. A group winner with the Finals Four for a
+    // brief was told "a round short" before a quarter-final was played
+    // (tester, 1.2.3): the board waits for the tie, and a side through it
+    // has reached the Finals Four.
+    if (!zones && NationsCup.tierOfGroupName(myNcGroup.name) == 0) {
+      final ncRoute = await NaNationsCup.topRoute(
+        comp,
+        careerId,
+        career.cyclePointer,
+        ncConf,
+        edition: ncEdition!,
+      );
+      if (ncRoute.quarterFinals && ncStarted) {
+        final qf = await naQuarterFinalRun(
+          comp: comp,
+          careerId: careerId,
+          nationId: career.nationId,
+          edition: ncEdition,
+          route: ncRoute,
+          tables: ncTables,
+          fixtures: ncReadFixtures,
+        );
+        if (qf.pending) decided = false;
+        if (qf.through && actual < 5) actual = 5;
+      }
+    }
+    // North America's 2026-27 League A sends its fifth AND sixth down: a
+    // fifth place is no "stayed up" once the league phase is over.
+    if (decided &&
+        !noDrop &&
+        actual == 2 &&
+        NaNationsCup.isShape(ncTables) &&
+        NaNationsCup.isComplete(myNcGroup.name, myNcGroup.standings) &&
+        NationsCup.relegatedOf(ncTables).contains(career.nationId)) {
+      actual = 1;
     }
     out.add((
       tier: TournamentTier.nationsCup,
@@ -1289,6 +1331,7 @@ Future<({int actual, bool decided})> _biennialEditionBrief({
         prefix: 'C',
         kind: CompetitionKind.continentalFinals,
         confederation: conf,
+        edition: edition,
       );
   return (actual: actual, decided: filed || missed || out);
 }
@@ -1472,6 +1515,11 @@ Future<bool> _runIsOver({
   required String prefix,
   required CompetitionKind kind,
   Confederation? confederation,
+
+  /// A championship played twice a cycle (see [ContinentalBiennial]): the
+  /// edition whose draw is read. Without it, the other edition's knockout
+  /// ties answered for this one's.
+  int? edition,
 }) async {
   final mine = [
     for (final f in fixtures)
@@ -1492,6 +1540,7 @@ Future<bool> _runIsOver({
       '${prefix}GROUP',
       kind: kind,
       confederation: confederation,
+      edition: edition,
     );
     return groups.isNotEmpty;
   }
@@ -1521,6 +1570,7 @@ Future<bool> _runIsOver({
       round,
       kind: kind,
       confederation: confederation,
+      edition: edition,
     );
     if (ties.isEmpty) continue;
     return !ties.any(
@@ -1908,6 +1958,83 @@ int _nationsCupOrdinal({
   if (pos == 1) return 4;
   if (pos <= (standings.length + 1) ~/ 2) return 3;
   return pos < standings.length ? 2 : 1;
+}
+
+/// A North American League A side's quarter-final (see [NcTopRoute]): whether
+/// the board must still wait on it ([pending]: the side is in it, or in a
+/// quarter-final place of a finished group, and the tie is not drawn, not
+/// played, or won with the Finals Four not drawn yet), and whether the side
+/// came through it to the Finals Four ([through]).
+///
+/// Before the quarter-finals are drawn the side's own finished group says
+/// who is in them: the top two (on the older shape, only when League A has
+/// the two groups they need; a smaller League A sends its winners straight
+/// to the Finals Four). Once drawn, the ties do.
+Future<({bool pending, bool through})> naQuarterFinalRun({
+  required CompetitionRepository comp,
+  required int careerId,
+  required int nationId,
+  required int edition,
+  required NcTopRoute route,
+  required List<FinalsGroupTable> tables,
+  required List<Fixture> fixtures,
+}) async {
+  const none = (pending: false, through: false);
+  if (!route.quarterFinals) return none;
+  bool mine(Fixture f) =>
+      f.homeNationId == nationId || f.awayNationId == nationId;
+  final legs = [
+    for (final r in const [NaCupQualifying.qfLeg1, NaCupQualifying.qfLeg2])
+      ...await comp.fixturesByRound(
+        careerId,
+        r,
+        kind: CompetitionKind.nationsLeague,
+        confederation: Confederation.northAmerica,
+        edition: edition,
+      ),
+  ];
+  final myLegs = [
+    for (final f in legs)
+      if (mine(f)) f,
+  ];
+  if (legs.isEmpty) {
+    final group = tables
+        .where((t) => t.standings.any((s) => s.nationId == nationId))
+        .firstOrNull;
+    if (group == null || NationsCup.tierOfGroupName(group.name) != 0) {
+      return none;
+    }
+    final leagueA = [
+      for (final t in tables)
+        if (NationsCup.tierOfGroupName(t.name) == 0 && t.standings.length >= 2)
+          t,
+    ];
+    if (route == NcTopRoute.naQuarterFinals && leagueA.length < 2) {
+      return none;
+    }
+    // The side's own games played but not its group's: its place can still
+    // move into (or out of) the top two.
+    if (!NaNationsCup.isComplete(group.name, group.standings)) {
+      return (pending: true, through: false);
+    }
+    final pos = group.standings.indexWhere((s) => s.nationId == nationId);
+    return (pending: pos >= 0 && pos < 2, through: false);
+  }
+  if (myLegs.isEmpty) return none;
+  if (!myLegs.every((f) => f.hasResult)) {
+    return (pending: true, through: false);
+  }
+  final through = NaCupQualifying.tieWinners(
+    myLegs,
+    NaCupQualifying.qfLeg1,
+    NaCupQualifying.qfLeg2,
+  ).contains(nationId);
+  // Through, and the Finals Four still to be drawn: its semi-final is the
+  // next thing the board grades.
+  final semiDrawn = fixtures.any(
+    (f) => f.round == 'NSF' && mine(f),
+  );
+  return (pending: through && !semiDrawn, through: through);
 }
 
 /// How the nation's QUALIFYING campaign went, for a side that never reached the

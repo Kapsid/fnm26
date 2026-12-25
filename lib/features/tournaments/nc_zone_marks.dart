@@ -14,7 +14,7 @@ import 'package:fnm/shared/widgets/widgets.dart';
 
 /// The Nations Cup's one colour scheme, for every league and every table
 /// (the cup's own screen, the hub, round results, the live table): green up
-/// (League A: the Finals Four), light green a promotion play-off, amber a
+/// (League A: the Finals Four or North America's quarter-finals), light green a promotion play-off, amber a
 /// relegation play-off, red down, nothing for a side that stays. The marks
 /// themselves come from [NationsCup.zoneStatus] alone.
 abstract final class NcZoneColors {
@@ -38,32 +38,57 @@ abstract final class NcZoneColors {
 
 /// The one-line key under Nations Cup tables: a stripe and a word for each
 /// mark the tables show, and the faded-bar note while any is provisional.
+///
+/// League A's marks ([topMarks]) are worded for what the place gives there
+/// ([route]): the Finals Four, or North America's quarter-finals, and on
+/// North America's 2026-27 shape its fifth and sixth go down into the
+/// Play-In. "Promoted" is only ever said of a lower league's ([marks]).
 class NcZoneLegend extends StatelessWidget {
   const NcZoneLegend({
-    required this.marks,
-    this.topLeague = false,
-    this.topLabel,
+    this.marks = const [],
+    this.topMarks = const [],
+    this.route = NcTopRoute.finalsFour,
     super.key,
   });
 
-  /// League A's green in words when it is not the Finals Four (North
-  /// America's quarter-finals on the real 2026-27 shape); null keeps it.
-  final String? topLabel;
-
-  /// The marks the tables above show.
+  /// The marks of the lower leagues' sides the tables above show.
   final Iterable<NcZoneMark> marks;
 
-  /// League A: green is the Finals Four, not promotion.
-  final bool topLeague;
+  /// The marks of League A's sides the tables above show.
+  final Iterable<NcZoneMark> topMarks;
+
+  /// Where League A's places lead.
+  final NcTopRoute route;
 
   static const Key legendKey = Key('nationsCup.zoneLegend');
+
+  /// The words for [zone] held by a side of League A ([top]) or of a lower
+  /// league, on [route].
+  static String label(
+    AppLocalizations l,
+    NcZone zone, {
+    required bool top,
+    NcTopRoute route = NcTopRoute.finalsFour,
+  }) => switch (zone) {
+    NcZone.promoted when top =>
+      route.quarterFinals ? l.finishQuarterFinals : l.ncZoneFinalsFour,
+    NcZone.promoted => l.ncZonePromoted,
+    NcZone.promotionPlayoff => l.ncZonePromotionPlayoff,
+    NcZone.relegationPlayoff => l.ncZoneRelegationPlayoff,
+    NcZone.relegated when top && route == NcTopRoute.na27 =>
+      '${l.ncZoneRelegated} · ${l.resultsStagePlayIn}',
+    NcZone.relegated => l.ncZoneRelegated,
+  };
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final shown = {for (final m in marks) m.zone};
-    final faded = marks.any((m) => m.provisional);
-    if (shown.isEmpty) return const SizedBox.shrink(key: legendKey);
+    final shownTop = {for (final m in topMarks) m.zone};
+    final shownLow = {for (final m in marks) m.zone};
+    final faded = [...topMarks, ...marks].any((m) => m.provisional);
+    if (shownTop.isEmpty && shownLow.isEmpty) {
+      return const SizedBox.shrink(key: legendKey);
+    }
     final style = AppTypography.labelSmall.copyWith(
       color: AppColors.onSurfaceVariant,
     );
@@ -75,20 +100,22 @@ class NcZoneLegend extends StatelessWidget {
         Text(text, style: style),
       ],
     );
+    // One line per wording: a play-off reads the same in any league.
+    final lines = <String, Color>{};
+    for (final z in NcZone.values) {
+      if (shownTop.contains(z)) {
+        lines[label(l, z, top: true, route: route)] = NcZoneColors.of(z);
+      }
+      if (shownLow.contains(z)) {
+        lines[label(l, z, top: false, route: route)] = NcZoneColors.of(z);
+      }
+    }
     return Wrap(
       key: legendKey,
       spacing: AppSpacing.md,
       runSpacing: 2,
       children: [
-        for (final z in NcZone.values)
-          if (shown.contains(z))
-            item(NcZoneColors.of(z), switch (z) {
-              NcZone.promoted =>
-                topLeague ? topLabel ?? l.ncZoneFinalsFour : l.ncZonePromoted,
-              NcZone.promotionPlayoff => l.ncZonePromotionPlayoff,
-              NcZone.relegationPlayoff => l.ncZoneRelegationPlayoff,
-              NcZone.relegated => l.ncZoneRelegated,
-            }),
+        for (final e in lines.entries) item(e.value, e.key),
         if (faded)
           item(
             AppColors.onSurfaceVariant.withValues(

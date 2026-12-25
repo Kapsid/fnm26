@@ -470,6 +470,7 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
   GroupLiveMarks Function(List<GroupStanding> now)? groupMarksFor;
   Map<int, NcZoneMark> Function(List<GroupStanding> now)? groupNcMarksFor;
   var groupDrawWatched = true;
+  var groupNcRoute = NcTopRoute.finalsFour;
   if (group != null) {
     final conf =
         nations[career.nationId]?.confederation ?? Confederation.europe;
@@ -489,6 +490,13 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
       );
       final siblings = await compRepo.siblingGroupTables(group.groupId);
       final names = [for (final t in siblings) t.name];
+      // Where League A's places lead: North America's quarter-finals.
+      groupNcRoute = await NaNationsCup.topRoute(
+        compRepo,
+        careerId,
+        career.cyclePointer,
+        conf,
+      );
       groupMarksFor = (now) {
         final live = CrossGroup.withGroup([
           for (final t in siblings) t.standings,
@@ -547,6 +555,7 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
             [for (final (i, t) in live.indexed) (name: names[i], standings: t)],
             playoffs: marksPlayoffs,
             drawn: drawn.isEmpty ? null : drawn,
+            topTwo: groupNcRoute == NcTopRoute.naQuarterFinals,
           );
         };
       }
@@ -627,6 +636,7 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
       topLeague:
           group.kind == CompetitionKind.nationsLeague &&
           NationsCup.tierOfGroupName(group.name) == 0,
+      ncRoute: groupNcRoute,
     );
     groupRelegate = adv.relegate;
     if (group.kind == CompetitionKind.worldCupQualifying) {
