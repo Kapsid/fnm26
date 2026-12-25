@@ -23985,7 +23985,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return 'สูงสุด $cap หรือหนึ่งในสิบของเงินสนับสนุนส่วนกลาง';
+    return 'สูงสุด $cap หรือหนึ่งในห้าของเงินสนับสนุนส่วนกลาง';
   }
 
   @override

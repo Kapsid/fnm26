@@ -156,7 +156,7 @@ void main() {
   test('netOfGate is the gate less its match-day costs, never negative', () {
     expect(StadiumEconomy.netOfGate(0), 0);
     expect(StadiumEconomy.netOfGate(-5), 0);
-    expect(StadiumEconomy.netOfGate(700000), 700000 - 612500);
+    expect(StadiumEconomy.netOfGate(700000), 700000 - 490000);
     expect(
       StadiumEconomy.netOfGate(700000) + StadiumEconomy.matchdayCost(700000),
       700000,

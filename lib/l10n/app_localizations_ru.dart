@@ -24656,7 +24656,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return 'Не больше $cap, десятой части центрального финансирования';
+    return 'Не больше $cap, пятой части центрального финансирования';
   }
 
   @override

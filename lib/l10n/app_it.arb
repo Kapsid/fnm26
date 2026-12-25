@@ -6162,7 +6162,7 @@
   "hubStadiumGates": "{count, plural, =1{Incasso di 1 partita in casa} other{Incassi di {count} partite in casa}}",
   "hubStadiumMatchdayCosts": "Costi di organizzazione delle partite",
   "hubStadiumUpkeep": "Manutenzione degli stadi",
-  "hubStadiumCapped": "Limitato a {cap}, un decimo dei fondi centrali",
+  "hubStadiumCapped": "Limitato a {cap}, un quinto dei fondi centrali",
   "st2GateNetNote": "Circa {amount} a partita arrivano alla federazione; il resto dell'incasso paga l'organizzazione. La manutenzione degli stadi si sottrae a fine ciclo.",
   "campusFadingShort": "Scende dal livello {level}: al budget del reparto mancano {amount} in questo ciclo per mantenerlo",
   "hostBidAloneNeeds": "Per candidarsi da soli:"

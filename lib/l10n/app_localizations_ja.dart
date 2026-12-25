@@ -23534,7 +23534,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return '上限$cap(中央分配金の10分の1)';
+    return '上限$cap(中央分配金の5分の1)';
   }
 
   @override

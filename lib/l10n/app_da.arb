@@ -6162,7 +6162,7 @@
   "hubStadiumGates": "{count, plural, =1{Billetindtægt fra 1 hjemmekamp} other{Billetindtægter fra {count} hjemmekampe}}",
   "hubStadiumMatchdayCosts": "Udgifter til kampdage",
   "hubStadiumUpkeep": "Vedligehold af stadionerne",
-  "hubStadiumCapped": "Loftet ved {cap}, en tiendedel af den centrale støtte",
+  "hubStadiumCapped": "Loftet ved {cap}, en femtedel af den centrale støtte",
   "st2GateNetNote": "Omkring {amount} pr. kamp går til forbundet; resten af billetindtægten betaler afviklingen. Vedligeholdet af stadionerne trækkes fra ved cyklussens slutning.",
   "campusFadingShort": "Falder fra niveau {level}: afdelingens budget mangler {amount} denne cyklus for at holde det",
   "hostBidAloneNeeds": "For at byde alene:"

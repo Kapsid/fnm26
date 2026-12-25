@@ -24360,7 +24360,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return 'Begränsat till $cap, en tiondel av det centrala stödet';
+    return 'Begränsat till $cap, en femtedel av det centrala stödet';
   }
 
   @override

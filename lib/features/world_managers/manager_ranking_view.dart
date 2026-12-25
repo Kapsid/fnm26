@@ -177,12 +177,12 @@ class _ManagerRankingViewState extends ConsumerState<ManagerRankingView> {
     color: AppColors.onSurfaceVariant,
   );
 
-  static const double _rankW = 36;
+  static const double _rankW = 28;
   static const double _medalW = 28;
   static const double _moyW = 30;
   static const double _ptsW = 44;
   static const double _numW = 40;
-  static const double _pctW = 52;
+  static const double _pctW = 40;
 
   Widget _header(AppLocalizations l, bool wide) {
     Widget cell(String t, double w) => SizedBox(
@@ -295,20 +295,32 @@ class _ManagerRankingViewState extends ConsumerState<ManagerRankingView> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        // The whole name, on two lines if it needs them
+                        // (it was cut on a phone); the nationality code
+                        // sits with the flags below.
                         Text(
-                          homeCode == null ? e.name : '${e.name}  $homeCode',
-                          style: AppTypography.bodyLarge.copyWith(
+                          e.name,
+                          style: AppTypography.bodyMedium.copyWith(
                             fontWeight: e.isUser ? FontWeight.w700 : null,
                             color: e.active
                                 ? AppColors.onSurface
                                 : AppColors.onSurfaceVariant,
                           ),
-                          maxLines: 1,
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        if (flags.isNotEmpty) ...[
+                        if (homeCode != null || flags.isNotEmpty) ...[
                           const SizedBox(height: 2),
-                          Row(children: flags),
+                          Row(
+                            children: [
+                              if (homeCode != null) ...[
+                                Text(homeCode, style: _label),
+                                if (flags.isNotEmpty)
+                                  const SizedBox(width: AppSpacing.xs),
+                              ],
+                              ...flags,
+                            ],
+                          ),
                         ],
                       ],
                     ),

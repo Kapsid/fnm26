@@ -24751,7 +24751,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return 'Omezeno na $cap, desetinu centrální dotace';
+    return 'Omezeno na $cap, pětinu centrální dotace';
   }
 
   @override

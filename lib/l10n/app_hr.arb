@@ -6162,7 +6162,7 @@
   "hubStadiumGates": "{count, plural, =1{Ulaznice s 1 domaće utakmice} other{Ulaznice s domaćih utakmica: {count}}}",
   "hubStadiumMatchdayCosts": "Troškovi organizacije utakmica",
   "hubStadiumUpkeep": "Održavanje stadiona",
-  "hubStadiumCapped": "Ograničeno na {cap}, desetinu središnjeg financiranja",
+  "hubStadiumCapped": "Ograničeno na {cap}, petinu središnjeg financiranja",
   "st2GateNetNote": "Savezu ostaje oko {amount} po utakmici; ostatak prihoda od ulaznica pokriva njezinu organizaciju. Održavanje stadiona odbija se na kraju ciklusa.",
   "campusFadingShort": "Pada s razine {level}: proračunu odjela ovog ciklusa nedostaje {amount} da je zadrži",
   "hostBidAloneNeeds": "Za samostalnu kandidaturu:"

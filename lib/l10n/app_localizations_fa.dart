@@ -24338,7 +24338,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return 'حداکثر $cap، یعنی یک‌دهم بودجه مرکزی';
+    return 'حداکثر $cap، یعنی یک‌پنجم بودجه مرکزی';
   }
 
   @override

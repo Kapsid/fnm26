@@ -24493,7 +24493,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return 'Περιορίζεται σε $cap, το ένα δέκατο της κεντρικής χρηματοδότησης';
+    return 'Περιορίζεται σε $cap, το ένα πέμπτο της κεντρικής χρηματοδότησης';
   }
 
   @override

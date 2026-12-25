@@ -24580,7 +24580,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return 'Ograniczone do $cap, jednej dziesiątej środków centralnych';
+    return 'Ograniczone do $cap, jednej piątej środków centralnych';
   }
 
   @override

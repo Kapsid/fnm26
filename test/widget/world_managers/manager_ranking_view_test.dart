@@ -69,7 +69,7 @@ Future<void> _pump(WidgetTester tester, {Size size = kPhoneSize}) async {
 void main() {
   testWidgets('ranks every manager and pins the player', (tester) async {
     await _pump(tester);
-    expect(find.text('Alpha Coach  GER'), findsOneWidget);
+    expect(find.text('Alpha Coach'), findsOneWidget);
     expect(find.text('Me Myself'), findsWidgets);
     expect(find.byKey(ManagerRankingView.youKey), findsOneWidget);
     expect(find.text(enL.mgrRankYou(3)), findsOneWidget);
@@ -78,15 +78,15 @@ void main() {
 
   testWidgets('active only hides a man out of work', (tester) async {
     await _pump(tester);
-    expect(find.text('Retired Coach  GER'), findsOneWidget);
+    expect(find.text('Retired Coach'), findsOneWidget);
     await tester.tap(find.byKey(ManagerRankingView.activeChipKey));
     await tester.pumpAndSettle();
-    expect(find.text('Retired Coach  GER'), findsNothing);
+    expect(find.text('Retired Coach'), findsNothing);
     // The player keeps his place among the active ones.
     expect(find.text(enL.mgrRankYou(2)), findsOneWidget);
     await tester.tap(find.byKey(ManagerRankingView.allChipKey));
     await tester.pumpAndSettle();
-    expect(find.text('Retired Coach  GER'), findsOneWidget);
+    expect(find.text('Retired Coach'), findsOneWidget);
   });
 
   testWidgets('a row opens to its medals', (tester) async {

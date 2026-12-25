@@ -24478,7 +24478,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return 'Begrensd tot $cap, een tiende van de centrale financiering';
+    return 'Begrensd tot $cap, een vijfde van de centrale financiering';
   }
 
   @override

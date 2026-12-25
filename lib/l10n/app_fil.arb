@@ -6162,7 +6162,7 @@
   "hubStadiumGates": "{count, plural, =1{Kita sa tiket ng 1 home match} other{Kita sa tiket ng {count} home match}}",
   "hubStadiumMatchdayCosts": "Gastos sa pagdaraos ng mga laro",
   "hubStadiumUpkeep": "Maintenance ng mga stadium",
-  "hubStadiumCapped": "Hanggang {cap} lang, ikasampung bahagi ng sentral na pondo",
+  "hubStadiumCapped": "Hanggang {cap} lang, ikalimang bahagi ng sentral na pondo",
   "st2GateNetNote": "Mga {amount} kada laro ang napupunta sa federasyon; ang natitira sa kita sa tiket ay pambayad sa pagdaraos nito. Ibinabawas ang maintenance ng mga stadium sa dulo ng cycle.",
   "campusFadingShort": "Bumababa mula level {level}: kulang ng {amount} ang badyet ng departamento ngayong cycle para mapanatili ito",
   "hostBidAloneNeeds": "Para mag-bid nang mag-isa:"

@@ -24277,7 +24277,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return 'Merkezi fonun onda biri olan $cap ile sınırlı';
+    return 'Merkezi fonun beşte biri olan $cap ile sınırlı';
   }
 
   @override

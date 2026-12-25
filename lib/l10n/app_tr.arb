@@ -6162,7 +6162,7 @@
   "hubStadiumGates": "{count, plural, =1{1 iç saha maçının hasılatı} other{{count} iç saha maçının hasılatı}}",
   "hubStadiumMatchdayCosts": "Maç günü giderleri",
   "hubStadiumUpkeep": "Stadyumların bakımı",
-  "hubStadiumCapped": "Merkezi fonun onda biri olan {cap} ile sınırlı",
+  "hubStadiumCapped": "Merkezi fonun beşte biri olan {cap} ile sınırlı",
   "st2GateNetNote": "Maç başına yaklaşık {amount} federasyona kalır; hasılatın geri kalanı maçın düzenlenmesine gider. Stadyumların bakımı dönem sonunda düşülür.",
   "campusFadingShort": "Seviye {level} düzeyinden düşüyor: korumak için departman bütçesine bu dönem {amount} eksik",
   "hostBidAloneNeeds": "Tek başına aday olmak için:"

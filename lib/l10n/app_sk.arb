@@ -6162,7 +6162,7 @@
   "hubStadiumGates": "{count, plural, =1{Vstupné z 1 domáceho zápasu} other{Vstupné z domácich zápasov ({count})}}",
   "hubStadiumMatchdayCosts": "Náklady na usporiadanie zápasov",
   "hubStadiumUpkeep": "Údržba štadiónov",
-  "hubStadiumCapped": "Obmedzené na {cap}, desatinu centrálnych dotácií",
+  "hubStadiumCapped": "Obmedzené na {cap}, pätinu centrálnych dotácií",
   "st2GateNetNote": "Zväzu zostane zhruba {amount} na zápas; zvyšok vstupného pokryje náklady na jeho usporiadanie. Údržba štadiónov sa odpočíta na konci cyklu.",
   "campusFadingShort": "Klesá z úrovne {level}: na jej udržanie chýba rozpočtu oddelenia v tomto cykle {amount}",
   "hostBidAloneNeeds": "Na samostatnú kandidatúru:"

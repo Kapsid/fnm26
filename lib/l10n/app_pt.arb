@@ -6162,7 +6162,7 @@
   "hubStadiumGates": "{count, plural, =1{Bilheteira de 1 jogo em casa} other{Bilheteira de {count} jogos em casa}}",
   "hubStadiumMatchdayCosts": "Custos de organização dos jogos",
   "hubStadiumUpkeep": "Manutenção dos estádios",
-  "hubStadiumCapped": "Limitado a {cap}, um décimo do financiamento central",
+  "hubStadiumCapped": "Limitado a {cap}, um quinto do financiamento central",
   "st2GateNetNote": "Cerca de {amount} por jogo chegam à federação; o resto da bilheteira paga a organização. A manutenção dos estádios é descontada no fim do ciclo.",
   "campusFadingShort": "Descendo do nível {level}: faltam {amount} ao orçamento do departamento neste ciclo para mantê-lo",
   "hostBidAloneNeeds": "Para se candidatar sozinho:"

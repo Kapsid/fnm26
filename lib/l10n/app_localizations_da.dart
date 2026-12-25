@@ -24369,7 +24369,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return 'Loftet ved $cap, en tiendedel af den centrale støtte';
+    return 'Loftet ved $cap, en femtedel af den centrale støtte';
   }
 
   @override

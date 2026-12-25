@@ -22,9 +22,10 @@ abstract final class StadiumEconomy {
   /// the screens show; only what is left after these, less the estate's
   /// [upkeep], reaches the federation. A share rather than a sum per seat,
   /// so a slightly emptier ground earns slightly less instead of falling
-  /// into a loss: calibrated so a typical cycle earns about what
-  /// `NationalStadiums.incomeOf` paid (see `stadium_income_parity_test`).
-  static const double matchdayCostShare = 0.875;
+  /// into a loss. 1.2.3 (owner, 2026-12-25): 70%, so 30% of a gate reaches
+  /// the federation (was 87.5%, an eighth: players found the stadium
+  /// barely paid).
+  static const double matchdayCostShare = 0.70;
 
   /// What the match that took [gate] cost to stage ([matchdayCostShare]).
   static int matchdayCost(int gate) =>

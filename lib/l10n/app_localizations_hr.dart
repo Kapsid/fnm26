@@ -24713,7 +24713,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return 'Ograničeno na $cap, desetinu središnjeg financiranja';
+    return 'Ograničeno na $cap, petinu središnjeg financiranja';
   }
 
   @override

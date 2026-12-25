@@ -6162,7 +6162,7 @@
   "hubStadiumGates": "{count, plural, =1{1 hazai meccs bevétele} other{{count} hazai meccs bevétele}}",
   "hubStadiumMatchdayCosts": "A meccsnapok költségei",
   "hubStadiumUpkeep": "A stadionok fenntartása",
-  "hubStadiumCapped": "Legfeljebb {cap}, a központi támogatás tizede",
+  "hubStadiumCapped": "Legfeljebb {cap}, a központi támogatás ötöde",
   "st2GateNetNote": "Meccsenként nagyjából {amount} jut a szövetségnek; a bevétel többi része a rendezés költségeit fedezi. A stadionok fenntartását a ciklus végén vonjuk le.",
   "campusFadingShort": "Visszaesik a(z) {level}. szintről: a megtartásához ebben a ciklusban {amount} hiányzik a részleg költségvetéséből",
   "hostBidAloneNeeds": "Önálló pályázathoz:"

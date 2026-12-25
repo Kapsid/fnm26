@@ -24572,7 +24572,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return 'Plafonné à $cap, un dixième de la dotation centrale';
+    return 'Plafonné à $cap, un cinquième de la dotation centrale';
   }
 
   @override

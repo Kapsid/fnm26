@@ -24354,7 +24354,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return 'Begrenset til $cap, en tidel av den sentrale støtten';
+    return 'Begrenset til $cap, en femdel av den sentrale støtten';
   }
 
   @override

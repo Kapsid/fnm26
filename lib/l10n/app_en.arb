@@ -37716,9 +37716,9 @@
   "@hubStadiumUpkeep": {
     "description": "Cycle rollover finances, an indented line under Stadium income: what keeping the national stadiums cost through the cycle, taken off the gates."
   },
-  "hubStadiumCapped": "Held to {cap}, a tenth of the central funding",
+  "hubStadiumCapped": "Held to {cap}, a fifth of the central funding",
   "@hubStadiumCapped": {
-    "description": "Cycle rollover finances, under Stadium income: the stadium income is capped at a tenth of the central funding. {cap} is a money amount like €1.4M.",
+    "description": "Cycle rollover finances, under Stadium income: the stadium income is capped at a fifth of the central funding. {cap} is a money amount like €1.4M.",
     "placeholders": {
       "cap": {
         "type": "String"

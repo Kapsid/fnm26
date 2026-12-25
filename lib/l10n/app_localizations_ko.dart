@@ -23601,7 +23601,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return '$cap로 제한(중앙 지원금의 10분의 1)';
+    return '$cap로 제한(중앙 지원금의 5분의 1)';
   }
 
   @override

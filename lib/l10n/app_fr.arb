@@ -6162,7 +6162,7 @@
   "hubStadiumGates": "{count, plural, =1{Recette d’1 match à domicile} other{Recettes de {count} matchs à domicile}}",
   "hubStadiumMatchdayCosts": "Frais des jours de match",
   "hubStadiumUpkeep": "Entretien des stades",
-  "hubStadiumCapped": "Plafonné à {cap}, un dixième de la dotation centrale",
+  "hubStadiumCapped": "Plafonné à {cap}, un cinquième de la dotation centrale",
   "st2GateNetNote": "Environ {amount} par match revient à la fédération ; le reste de la recette paie l’organisation du match. L’entretien des stades est déduit en fin de cycle.",
   "campusFadingShort": "Recule du niveau {level} : il manque {amount} au budget du département ce cycle pour le conserver",
   "hostBidAloneNeeds": "Pour une candidature seule :"

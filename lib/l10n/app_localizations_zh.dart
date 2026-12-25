@@ -23515,7 +23515,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return '上限为$cap，即中央拨款的十分之一';
+    return '上限为$cap，即中央拨款的五分之一';
   }
 
   @override

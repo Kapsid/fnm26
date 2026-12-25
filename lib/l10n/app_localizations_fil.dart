@@ -24411,7 +24411,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return 'Hanggang $cap lang, ikasampung bahagi ng sentral na pondo';
+    return 'Hanggang $cap lang, ikalimang bahagi ng sentral na pondo';
   }
 
   @override

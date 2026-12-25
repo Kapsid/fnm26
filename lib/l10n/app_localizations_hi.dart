@@ -24266,7 +24266,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return '$cap तक सीमित, केंद्रीय फ़ंडिंग का दसवाँ हिस्सा';
+    return '$cap तक सीमित, केंद्रीय फ़ंडिंग का पाँचवाँ हिस्सा';
   }
 
   @override

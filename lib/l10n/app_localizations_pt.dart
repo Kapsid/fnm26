@@ -24493,7 +24493,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return 'Limitado a $cap, um décimo do financiamento central';
+    return 'Limitado a $cap, um quinto do financiamento central';
   }
 
   @override

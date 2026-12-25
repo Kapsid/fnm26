@@ -24795,7 +24795,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return 'Obmedzené na $cap, desatinu centrálnych dotácií';
+    return 'Obmedzené na $cap, pätinu centrálnych dotácií';
   }
 
   @override

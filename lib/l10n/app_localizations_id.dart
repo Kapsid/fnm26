@@ -24266,7 +24266,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return 'Dibatasi $cap, sepersepuluh dana pusat';
+    return 'Dibatasi $cap, seperlima dana pusat';
   }
 
   @override

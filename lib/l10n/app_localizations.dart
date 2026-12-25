@@ -37281,10 +37281,10 @@ abstract class AppLocalizations {
   /// **'Upkeep of the grounds'**
   String get hubStadiumUpkeep;
 
-  /// Cycle rollover finances, under Stadium income: the stadium income is capped at a tenth of the central funding. {cap} is a money amount like €1.4M.
+  /// Cycle rollover finances, under Stadium income: the stadium income is capped at a fifth of the central funding. {cap} is a money amount like €1.4M.
   ///
   /// In en, this message translates to:
-  /// **'Held to {cap}, a tenth of the central funding'**
+  /// **'Held to {cap}, a fifth of the central funding'**
   String hubStadiumCapped(String cap);
 
   /// Stadiums overview and ticket prices screen, under the gate figure: how much of one match's gate the federation keeps after the match-day costs. {amount} is a money amount like €90K.

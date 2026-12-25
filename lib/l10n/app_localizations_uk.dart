@@ -24712,7 +24712,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return 'Не більше $cap, десятої частини центрального фінансування';
+    return 'Не більше $cap, п\'ятої частини центрального фінансування';
   }
 
   @override

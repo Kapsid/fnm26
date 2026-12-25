@@ -24210,7 +24210,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return 'Giới hạn ở $cap, một phần mười tài trợ trung ương';
+    return 'Giới hạn ở $cap, một phần năm tài trợ trung ương';
   }
 
   @override

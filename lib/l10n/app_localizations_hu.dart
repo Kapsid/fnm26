@@ -24306,7 +24306,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return 'Legfeljebb $cap, a központi támogatás tizede';
+    return 'Legfeljebb $cap, a központi támogatás ötöde';
   }
 
   @override

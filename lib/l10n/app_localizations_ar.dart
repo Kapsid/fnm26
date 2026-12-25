@@ -24692,7 +24692,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String hubStadiumCapped(String cap) {
-    return 'بحد أقصى $cap، أي عُشر التمويل المركزي';
+    return 'بحد أقصى $cap، أي خُمس التمويل المركزي';
   }
 
   @override
