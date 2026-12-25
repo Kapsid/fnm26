@@ -24458,4 +24458,39 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get scheduleYouthCompWorldU20 => 'WK O20';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Recettes van $count thuiswedstrijden',
+      one: 'Recette van 1 thuiswedstrijd',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Kosten van de wedstrijddagen';
+
+  @override
+  String get hubStadiumUpkeep => 'Onderhoud van de stadions';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Begrensd tot $cap, een tiende van de centrale financiering';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Ongeveer $amount per wedstrijd gaat naar de bond; de rest van de recette betaalt de organisatie. Het onderhoud van de stadions gaat er aan het eind van de cyclus af.';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Zakt van niveau $level: het budget van de afdeling komt deze cyclus $amount tekort om het te houden';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'Om alleen te bieden:';
 }

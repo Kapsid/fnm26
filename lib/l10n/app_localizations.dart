@@ -37262,6 +37262,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'World U-20'**
   String get scheduleYouthCompWorldU20;
+
+  /// Cycle rollover finances, an indented line under Stadium income: the total gate (ticket money) of the cycle's home matches, before costs. The amount is shown at the right.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Gate of 1 home match} other{Gates of {count} home matches}}'**
+  String hubStadiumGates(int count);
+
+  /// Cycle rollover finances, an indented line under Stadium income: what staging the home matches cost (stewards, policing, staff, the visitors' share), taken off the gates.
+  ///
+  /// In en, this message translates to:
+  /// **'Match-day costs'**
+  String get hubStadiumMatchdayCosts;
+
+  /// Cycle rollover finances, an indented line under Stadium income: what keeping the national stadiums cost through the cycle, taken off the gates.
+  ///
+  /// In en, this message translates to:
+  /// **'Upkeep of the grounds'**
+  String get hubStadiumUpkeep;
+
+  /// Cycle rollover finances, under Stadium income: the stadium income is capped at a tenth of the central funding. {cap} is a money amount like €1.4M.
+  ///
+  /// In en, this message translates to:
+  /// **'Held to {cap}, a tenth of the central funding'**
+  String hubStadiumCapped(String cap);
+
+  /// Stadiums overview and ticket prices screen, under the gate figure: how much of one match's gate the federation keeps after the match-day costs. {amount} is a money amount like €90K.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount} a match reaches the federation; the rest of the gate pays for staging it. The grounds\' upkeep comes off at the end of the cycle.'**
+  String st2GateNetNote(String amount);
+
+  /// Campus building sheet, in amber under the level: the building drops a level although its department has money this cycle, because the money is less than the building loses. {level} is the level it is dropping from, {amount} a money amount like €0.5M.
+  ///
+  /// In en, this message translates to:
+  /// **'Slipping from level {level}: this cycle\'s money for the department is {amount} short of holding it'**
+  String campusFadingShort(int level, String amount);
+
+  /// Hosting-bid card: heading before the stadium shortfall lines, shown when only a joint bid is open; the lines below say what a bid alone would still need.
+  ///
+  /// In en, this message translates to:
+  /// **'To bid alone:'**
+  String get hostBidAloneNeeds;
 }
 
 class _AppLocalizationsDelegate

@@ -9,6 +9,7 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/services/federation/national_stadiums.dart';
 import 'package:fnm/domain/services/federation/stadiums2/stadium_condition.dart';
+import 'package:fnm/domain/services/federation/stadiums2/stadium_economy.dart';
 import 'package:fnm/features/federation/investment_editor.dart';
 import 'package:fnm/features/federation/stadiums2/stadium_illustration.dart';
 import 'package:fnm/features/federation/stadiums2/stadium_widgets.dart';
@@ -28,6 +29,7 @@ class StadiumsOverviewScreen extends ConsumerWidget {
   static const Key attendanceKey = Key('stadiums2.attendance');
   static const Key nationalKey = Key('stadiums2.national');
   static const Key buildKey = Key('stadiums2.build');
+  static const Key netKey = Key('stadiums2.gateNet');
   static Key groundKey(String key) => Key('stadiums2.ground.$key');
 
   final int careerId;
@@ -199,6 +201,17 @@ class StadiumsOverviewScreen extends ConsumerWidget {
             ],
           ),
         ),
+        if (v.gatePerMatch case final gate?) ...[
+          const SizedBox(height: 6),
+          // The tile is the whole take; most of it pays for the match.
+          Text(
+            l.st2GateNetNote(formatEuros(StadiumEconomy.netOfGate(gate))),
+            key: netKey,
+            style: AppTypography.labelSmall.copyWith(
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
+        ],
         const SizedBox(height: 12),
         // The way to the venue planner, with the next home match's ground,
         // and the ticket price: the venue is decided there, not on the hub.

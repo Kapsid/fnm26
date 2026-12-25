@@ -24191,4 +24191,38 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get scheduleYouthCompWorldU20 => 'U-20 thế giới';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tiền vé từ $count trận sân nhà',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Chi phí tổ chức trận đấu';
+
+  @override
+  String get hubStadiumUpkeep => 'Bảo trì các sân';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Giới hạn ở $cap, một phần mười tài trợ trung ương';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Khoảng $amount mỗi trận về tới liên đoàn; phần còn lại của tiền vé chi cho việc tổ chức trận. Chi phí bảo trì sân bị trừ vào cuối chu kỳ.';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Đang tụt khỏi cấp $level: ngân sách bộ phận chu kỳ này còn thiếu $amount để giữ cấp';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'Để đăng cai một mình:';
 }

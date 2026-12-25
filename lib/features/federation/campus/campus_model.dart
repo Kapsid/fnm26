@@ -100,6 +100,20 @@ class CampusBuilding {
   /// to lose and nothing is going into it this cycle.
   bool get decaying => level < levelBefore || (spend == 0 && levelBefore > 1);
 
+  /// What more this cycle's money would need to keep the level the
+  /// building went into the cycle with: zero unless it slips. The building
+  /// has no fund of its own: it is kept up by its department's budget, and
+  /// each cycle keeps only [FederationBuildings.carryOver] of what it had,
+  /// so a funded building can still slip when the money falls.
+  int get shortOfHolding {
+    if (level >= levelBefore) return 0;
+    final need =
+        FederationBuildings.floorOf(levelBefore) -
+        (eurosBefore * FederationBuildings.carryOver).round() -
+        spend;
+    return need > 0 ? need : 0;
+  }
+
   /// Scaffolding: the next level is more than half paid for, and the
   /// building is not fading.
   bool get scaffolding => !decaying && !maxed && progress > 0.5;

@@ -6158,5 +6158,12 @@
   "youthPyramidDescending": "내림차순",
   "scheduleYouthCompU21": "대륙 U-21",
   "scheduleYouthCompU19": "대륙 U-19",
-  "scheduleYouthCompWorldU20": "U-20 세계"
+  "scheduleYouthCompWorldU20": "U-20 세계",
+  "hubStadiumGates": "{count, plural, other{홈 {count}경기 입장 수입}}",
+  "hubStadiumMatchdayCosts": "경기 운영비",
+  "hubStadiumUpkeep": "경기장 유지비",
+  "hubStadiumCapped": "{cap}로 제한(중앙 지원금의 10분의 1)",
+  "st2GateNetNote": "경기당 약 {amount}이(가) 협회에 들어옵니다. 나머지 입장 수입은 경기 운영에 쓰입니다. 경기장 유지비는 주기가 끝날 때 차감됩니다.",
+  "campusFadingShort": "레벨 {level}에서 하락 중: 유지하려면 이번 주기 부서 예산이 {amount} 부족합니다",
+  "hostBidAloneNeeds": "단독 유치를 하려면:"
 }

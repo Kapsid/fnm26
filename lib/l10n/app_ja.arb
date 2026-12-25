@@ -6158,5 +6158,12 @@
   "youthPyramidDescending": "降順",
   "scheduleYouthCompU21": "大陸U-21",
   "scheduleYouthCompU19": "大陸U-19",
-  "scheduleYouthCompWorldU20": "U-20世界"
+  "scheduleYouthCompWorldU20": "U-20世界",
+  "hubStadiumGates": "{count, plural, other{ホーム{count}試合の入場料}}",
+  "hubStadiumMatchdayCosts": "試合運営費",
+  "hubStadiumUpkeep": "スタジアム維持費",
+  "hubStadiumCapped": "上限{cap}(中央分配金の10分の1)",
+  "st2GateNetNote": "1試合あたり約{amount}が協会に入ります。残りの入場料は試合の運営に充てられます。スタジアム維持費はサイクル終了時に差し引かれます。",
+  "campusFadingShort": "レベル{level}から低下中:維持するには今サイクルの部門予算が{amount}不足しています",
+  "hostBidAloneNeeds": "単独で招致するには:"
 }

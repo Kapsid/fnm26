@@ -361,6 +361,7 @@ class _IncomeStepTablet extends ConsumerWidget {
                           .valueOrNull
                           ?.stadiumIncome ??
                       0,
+                  careerId: careerId,
                 ),
                 SponsorSummaryLine(careerId: careerId),
                 const SizedBox(height: AppSpacing.md),

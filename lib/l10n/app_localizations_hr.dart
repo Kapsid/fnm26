@@ -24693,4 +24693,39 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get scheduleYouthCompWorldU20 => 'SP U-20';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ulaznice s domaćih utakmica: $count',
+      one: 'Ulaznice s 1 domaće utakmice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Troškovi organizacije utakmica';
+
+  @override
+  String get hubStadiumUpkeep => 'Održavanje stadiona';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Ograničeno na $cap, desetinu središnjeg financiranja';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Savezu ostaje oko $amount po utakmici; ostatak prihoda od ulaznica pokriva njezinu organizaciju. Održavanje stadiona odbija se na kraju ciklusa.';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Pada s razine $level: proračunu odjela ovog ciklusa nedostaje $amount da je zadrži';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'Za samostalnu kandidaturu:';
 }

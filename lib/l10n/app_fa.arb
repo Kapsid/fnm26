@@ -6158,5 +6158,12 @@
   "youthPyramidDescending": "نزولی",
   "scheduleYouthCompU21": "امیدهای قاره",
   "scheduleYouthCompU19": "جوانان قاره",
-  "scheduleYouthCompWorldU20": "جوانان جهان"
+  "scheduleYouthCompWorldU20": "جوانان جهان",
+  "hubStadiumGates": "{count, plural, =1{درآمد بلیت ۱ بازی خانگی} other{درآمد بلیت {count} بازی خانگی}}",
+  "hubStadiumMatchdayCosts": "هزینه‌های برگزاری بازی‌ها",
+  "hubStadiumUpkeep": "نگهداری ورزشگاه‌ها",
+  "hubStadiumCapped": "حداکثر {cap}، یعنی یک‌دهم بودجه مرکزی",
+  "st2GateNetNote": "حدود {amount} از هر بازی به فدراسیون می‌رسد؛ باقی درآمد بلیت صرف برگزاری آن می‌شود. هزینه نگهداری ورزشگاه‌ها در پایان دوره کسر می‌شود.",
+  "campusFadingShort": "در حال افت از سطح {level}: برای حفظ آن، بودجه این دپارتمان در این دوره {amount} کم دارد",
+  "hostBidAloneNeeds": "برای میزبانی انفرادی:"
 }

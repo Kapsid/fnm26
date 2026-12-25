@@ -6158,5 +6158,12 @@
   "youthPyramidDescending": "Laskeva",
   "scheduleYouthCompU21": "Mantereen U21",
   "scheduleYouthCompU19": "Mantereen U19",
-  "scheduleYouthCompWorldU20": "U20-MM"
+  "scheduleYouthCompWorldU20": "U20-MM",
+  "hubStadiumGates": "{count, plural, =1{Lipputulot 1 kotiottelusta} other{Lipputulot {count} kotiottelusta}}",
+  "hubStadiumMatchdayCosts": "Otteluiden järjestelykulut",
+  "hubStadiumUpkeep": "Stadionien ylläpito",
+  "hubStadiumCapped": "Enintään {cap}, kymmenesosa keskitetystä rahoituksesta",
+  "st2GateNetNote": "Liitolle jää noin {amount} ottelua kohden; loput lipputuloista kuluu ottelun järjestämiseen. Stadionien ylläpito vähennetään syklin lopussa.",
+  "campusFadingShort": "Putoaa tasolta {level}: osaston budjetista puuttuu tällä kaudella {amount} tason säilyttämiseen",
+  "hostBidAloneNeeds": "Yksin hakemiseen:"
 }

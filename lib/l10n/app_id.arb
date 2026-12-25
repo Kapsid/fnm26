@@ -6158,5 +6158,12 @@
   "youthPyramidDescending": "Turun",
   "scheduleYouthCompU21": "Kontinental U-21",
   "scheduleYouthCompU19": "Kontinental U-19",
-  "scheduleYouthCompWorldU20": "Dunia U-20"
+  "scheduleYouthCompWorldU20": "Dunia U-20",
+  "hubStadiumGates": "{count, plural, other{Tiket dari {count} laga kandang}}",
+  "hubStadiumMatchdayCosts": "Biaya penyelenggaraan laga",
+  "hubStadiumUpkeep": "Perawatan stadion",
+  "hubStadiumCapped": "Dibatasi {cap}, sepersepuluh dana pusat",
+  "st2GateNetNote": "Sekitar {amount} per laga sampai ke federasi; sisa pendapatan tiket membiayai penyelenggaraannya. Perawatan stadion dipotong di akhir siklus.",
+  "campusFadingShort": "Turun dari tingkat {level}: anggaran departemen kurang {amount} siklus ini untuk mempertahankannya",
+  "hostBidAloneNeeds": "Untuk mencalonkan diri sendiri:"
 }

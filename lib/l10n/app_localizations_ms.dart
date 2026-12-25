@@ -24325,4 +24325,38 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get scheduleYouthCompWorldU20 => 'Dunia B-20';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tiket daripada $count perlawanan di tempat sendiri',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Kos penganjuran perlawanan';
+
+  @override
+  String get hubStadiumUpkeep => 'Penyelenggaraan stadium';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Dihadkan kepada $cap, sepersepuluh dana pusat';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Kira-kira $amount setiap perlawanan sampai kepada persekutuan; baki hasil tiket membiayai penganjurannya. Penyelenggaraan stadium ditolak pada akhir kitaran.';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Merosot dari tahap $level: bajet jabatan kurang $amount kitaran ini untuk mengekalkannya';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'Untuk membida sendirian:';
 }

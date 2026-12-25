@@ -6158,5 +6158,12 @@
   "youthPyramidDescending": "Malejąco",
   "scheduleYouthCompU21": "Kontynent U-21",
   "scheduleYouthCompU19": "Kontynent U-19",
-  "scheduleYouthCompWorldU20": "MŚ U-20"
+  "scheduleYouthCompWorldU20": "MŚ U-20",
+  "hubStadiumGates": "{count, plural, =1{Wpływy z 1 meczu u siebie} other{Wpływy z meczów u siebie ({count})}}",
+  "hubStadiumMatchdayCosts": "Koszty organizacji meczów",
+  "hubStadiumUpkeep": "Utrzymanie stadionów",
+  "hubStadiumCapped": "Ograniczone do {cap}, jednej dziesiątej środków centralnych",
+  "st2GateNetNote": "Do federacji trafia około {amount} na mecz; reszta wpływów pokrywa koszty jego organizacji. Utrzymanie stadionów jest odliczane na koniec cyklu.",
+  "campusFadingShort": "Spada z poziomu {level}: do jego utrzymania brakuje w tym cyklu {amount} w budżecie działu",
+  "hostBidAloneNeeds": "Aby kandydować samodzielnie:"
 }

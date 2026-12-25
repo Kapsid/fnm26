@@ -23966,4 +23966,38 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get scheduleYouthCompWorldU20 => 'โลก U-20';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ค่าตั๋วจาก $count นัดในบ้าน',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'ค่าใช้จ่ายจัดการแข่งขัน';
+
+  @override
+  String get hubStadiumUpkeep => 'ค่าบำรุงสนาม';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'สูงสุด $cap หรือหนึ่งในสิบของเงินสนับสนุนส่วนกลาง';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'ราว $amount ต่อนัดเข้าสู่สมาคม ส่วนที่เหลือของค่าตั๋วใช้จัดการแข่งขัน ค่าบำรุงสนามจะหักเมื่อจบรอบ';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'กำลังลดจากระดับ $level: งบของฝ่ายในรอบนี้ยังขาด $amount จึงจะรักษาระดับไว้ได้';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'หากเสนอตัวเพียงลำพัง:';
 }

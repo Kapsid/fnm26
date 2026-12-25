@@ -24334,4 +24334,39 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get scheduleYouthCompWorldU20 => 'U20-VM';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Billettinntekter fra $count hjemmekamper',
+      one: 'Billettinntekt fra 1 hjemmekamp',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Kostnader til kampdager';
+
+  @override
+  String get hubStadiumUpkeep => 'Vedlikehold av arenaene';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Begrenset til $cap, en tidel av den sentrale støtten';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Rundt $amount per kamp går til forbundet; resten av billettinntekten betaler avviklingen. Vedlikeholdet av arenaene trekkes fra ved slutten av syklusen.';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Faller fra nivå $level: avdelingens budsjett mangler $amount denne syklusen for å holde det';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'For å søke alene:';
 }

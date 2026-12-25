@@ -6158,5 +6158,12 @@
   "youthPyramidDescending": "Giảm dần",
   "scheduleYouthCompU21": "U-21 châu lục",
   "scheduleYouthCompU19": "U-19 châu lục",
-  "scheduleYouthCompWorldU20": "U-20 thế giới"
+  "scheduleYouthCompWorldU20": "U-20 thế giới",
+  "hubStadiumGates": "{count, plural, other{Tiền vé từ {count} trận sân nhà}}",
+  "hubStadiumMatchdayCosts": "Chi phí tổ chức trận đấu",
+  "hubStadiumUpkeep": "Bảo trì các sân",
+  "hubStadiumCapped": "Giới hạn ở {cap}, một phần mười tài trợ trung ương",
+  "st2GateNetNote": "Khoảng {amount} mỗi trận về tới liên đoàn; phần còn lại của tiền vé chi cho việc tổ chức trận. Chi phí bảo trì sân bị trừ vào cuối chu kỳ.",
+  "campusFadingShort": "Đang tụt khỏi cấp {level}: ngân sách bộ phận chu kỳ này còn thiếu {amount} để giữ cấp",
+  "hostBidAloneNeeds": "Để đăng cai một mình:"
 }

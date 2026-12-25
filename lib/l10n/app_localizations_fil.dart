@@ -24391,4 +24391,39 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get scheduleYouthCompWorldU20 => 'Pandaigdig U-20';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kita sa tiket ng $count home match',
+      one: 'Kita sa tiket ng 1 home match',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Gastos sa pagdaraos ng mga laro';
+
+  @override
+  String get hubStadiumUpkeep => 'Maintenance ng mga stadium';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Hanggang $cap lang, ikasampung bahagi ng sentral na pondo';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Mga $amount kada laro ang napupunta sa federasyon; ang natitira sa kita sa tiket ay pambayad sa pagdaraos nito. Ibinabawas ang maintenance ng mga stadium sa dulo ng cycle.';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Bumababa mula level $level: kulang ng $amount ang badyet ng departamento ngayong cycle para mapanatili ito';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'Para mag-bid nang mag-isa:';
 }

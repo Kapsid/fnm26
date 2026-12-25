@@ -6158,5 +6158,12 @@
   "youthPyramidDescending": "Fallande",
   "scheduleYouthCompU21": "Kontinentala U21",
   "scheduleYouthCompU19": "Kontinentala U19",
-  "scheduleYouthCompWorldU20": "U20-VM"
+  "scheduleYouthCompWorldU20": "U20-VM",
+  "hubStadiumGates": "{count, plural, =1{Biljettintäkt från 1 hemmamatch} other{Biljettintäkter från {count} hemmamatcher}}",
+  "hubStadiumMatchdayCosts": "Kostnader för matchdagar",
+  "hubStadiumUpkeep": "Underhåll av arenorna",
+  "hubStadiumCapped": "Begränsat till {cap}, en tiondel av det centrala stödet",
+  "st2GateNetNote": "Omkring {amount} per match går till förbundet; resten av biljettintäkten betalar arrangemanget. Underhållet av arenorna dras av i slutet av cykeln.",
+  "campusFadingShort": "Sjunker från nivå {level}: avdelningens budget saknar {amount} den här cykeln för att hålla den",
+  "hostBidAloneNeeds": "För att ansöka ensam:"
 }

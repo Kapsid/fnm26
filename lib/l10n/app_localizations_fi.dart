@@ -24428,4 +24428,39 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get scheduleYouthCompWorldU20 => 'U20-MM';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Lipputulot $count kotiottelusta',
+      one: 'Lipputulot 1 kotiottelusta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Otteluiden järjestelykulut';
+
+  @override
+  String get hubStadiumUpkeep => 'Stadionien ylläpito';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Enintään $cap, kymmenesosa keskitetystä rahoituksesta';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Liitolle jää noin $amount ottelua kohden; loput lipputuloista kuluu ottelun järjestämiseen. Stadionien ylläpito vähennetään syklin lopussa.';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Putoaa tasolta $level: osaston budjetista puuttuu tällä kaudella $amount tason säilyttämiseen';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'Yksin hakemiseen:';
 }

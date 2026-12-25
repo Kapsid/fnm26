@@ -24340,4 +24340,39 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get scheduleYouthCompWorldU20 => 'U20-VM';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Biljettintäkter från $count hemmamatcher',
+      one: 'Biljettintäkt från 1 hemmamatch',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Kostnader för matchdagar';
+
+  @override
+  String get hubStadiumUpkeep => 'Underhåll av arenorna';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Begränsat till $cap, en tiondel av det centrala stödet';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Omkring $amount per match går till förbundet; resten av biljettintäkten betalar arrangemanget. Underhållet av arenorna dras av i slutet av cykeln.';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Sjunker från nivå $level: avdelningens budget saknar $amount den här cykeln för att hålla den';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'För att ansöka ensam:';
 }

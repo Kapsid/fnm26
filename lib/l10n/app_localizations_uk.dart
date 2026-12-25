@@ -24690,4 +24690,41 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get scheduleYouthCompWorldU20 => 'ЧС U-20';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Збори з $count домашнього матчу',
+      many: 'Збори з $count домашніх матчів',
+      few: 'Збори з $count домашніх матчів',
+      one: 'Збори з $count домашнього матчу',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Витрати на проведення матчів';
+
+  @override
+  String get hubStadiumUpkeep => 'Утримання стадіонів';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Не більше $cap, десятої частини центрального фінансування';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Федерації лишається близько $amount за матч; решта йде на його проведення. Утримання стадіонів віднімається наприкінці циклу.';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Опускається з рівня $level: для його збереження бюджету відділу цього циклу бракує $amount';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'Для самостійної заявки:';
 }

@@ -24391,4 +24391,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduleYouthCompWorldU20 => 'World U-20';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Gates of $count home matches',
+      one: 'Gate of 1 home match',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Match-day costs';
+
+  @override
+  String get hubStadiumUpkeep => 'Upkeep of the grounds';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Held to $cap, a tenth of the central funding';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'About $amount a match reaches the federation; the rest of the gate pays for staging it. The grounds\' upkeep comes off at the end of the cycle.';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Slipping from level $level: this cycle\'s money for the department is $amount short of holding it';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'To bid alone:';
 }

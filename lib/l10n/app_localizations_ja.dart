@@ -23515,4 +23515,38 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get scheduleYouthCompWorldU20 => 'U-20世界';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ホーム$count試合の入場料',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => '試合運営費';
+
+  @override
+  String get hubStadiumUpkeep => 'スタジアム維持費';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return '上限$cap(中央分配金の10分の1)';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return '1試合あたり約$amountが協会に入ります。残りの入場料は試合の運営に充てられます。スタジアム維持費はサイクル終了時に差し引かれます。';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'レベル$levelから低下中:維持するには今サイクルの部門予算が$amount不足しています';
+  }
+
+  @override
+  String get hostBidAloneNeeds => '単独で招致するには:';
 }

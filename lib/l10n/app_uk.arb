@@ -6158,5 +6158,12 @@
   "youthPyramidDescending": "За спаданням",
   "scheduleYouthCompU21": "Континентальний U-21",
   "scheduleYouthCompU19": "Континентальний U-19",
-  "scheduleYouthCompWorldU20": "ЧС U-20"
+  "scheduleYouthCompWorldU20": "ЧС U-20",
+  "hubStadiumGates": "{count, plural, one{Збори з {count} домашнього матчу} few{Збори з {count} домашніх матчів} many{Збори з {count} домашніх матчів} other{Збори з {count} домашнього матчу}}",
+  "hubStadiumMatchdayCosts": "Витрати на проведення матчів",
+  "hubStadiumUpkeep": "Утримання стадіонів",
+  "hubStadiumCapped": "Не більше {cap}, десятої частини центрального фінансування",
+  "st2GateNetNote": "Федерації лишається близько {amount} за матч; решта йде на його проведення. Утримання стадіонів віднімається наприкінці циклу.",
+  "campusFadingShort": "Опускається з рівня {level}: для його збереження бюджету відділу цього циклу бракує {amount}",
+  "hostBidAloneNeeds": "Для самостійної заявки:"
 }

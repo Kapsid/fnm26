@@ -24731,4 +24731,39 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get scheduleYouthCompWorldU20 => 'MS U-20';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vstupné z domácích zápasů ($count)',
+      one: 'Vstupné z 1 domácího zápasu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Náklady na pořádání zápasů';
+
+  @override
+  String get hubStadiumUpkeep => 'Údržba stadionů';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Omezeno na $cap, desetinu centrální dotace';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Svazu zůstane zhruba $amount na zápas; zbytek vstupného pokryje náklady na jeho pořádání. Údržba stadionů se odečte na konci cyklu.';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Klesá z úrovně $level: k jejímu udržení chybí rozpočtu oddělení v tomto cyklu $amount';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'Pro samostatnou kandidaturu:';
 }

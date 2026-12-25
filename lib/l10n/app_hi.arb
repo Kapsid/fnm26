@@ -6158,5 +6158,12 @@
   "youthPyramidDescending": "अवरोही",
   "scheduleYouthCompU21": "महाद्वीपीय U-21",
   "scheduleYouthCompU19": "महाद्वीपीय U-19",
-  "scheduleYouthCompWorldU20": "विश्व U-20"
+  "scheduleYouthCompWorldU20": "विश्व U-20",
+  "hubStadiumGates": "{count, plural, =1{1 घरेलू मैच की टिकट आय} other{{count} घरेलू मैचों की टिकट आय}}",
+  "hubStadiumMatchdayCosts": "मैच आयोजन की लागत",
+  "hubStadiumUpkeep": "स्टेडियमों का रखरखाव",
+  "hubStadiumCapped": "{cap} तक सीमित, केंद्रीय फ़ंडिंग का दसवाँ हिस्सा",
+  "st2GateNetNote": "हर मैच से लगभग {amount} महासंघ तक पहुँचता है; बाकी टिकट आय मैच के आयोजन में जाती है। स्टेडियमों का रखरखाव चक्र के अंत में घटाया जाता है।",
+  "campusFadingShort": "स्तर {level} से फिसल रहा है: इसे बनाए रखने के लिए इस चक्र में विभाग के बजट में {amount} कम है",
+  "hostBidAloneNeeds": "अकेले बोली लगाने के लिए:"
 }

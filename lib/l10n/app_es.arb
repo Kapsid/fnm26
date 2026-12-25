@@ -6158,5 +6158,12 @@
   "youthPyramidDescending": "Descendente",
   "scheduleYouthCompU21": "Continental Sub-21",
   "scheduleYouthCompU19": "Continental Sub-19",
-  "scheduleYouthCompWorldU20": "Mundial Sub-20"
+  "scheduleYouthCompWorldU20": "Mundial Sub-20",
+  "hubStadiumGates": "{count, plural, =1{Taquilla de 1 partido en casa} other{Taquilla de {count} partidos en casa}}",
+  "hubStadiumMatchdayCosts": "Gastos de organización de los partidos",
+  "hubStadiumUpkeep": "Mantenimiento de los estadios",
+  "hubStadiumCapped": "Limitado a {cap}, una décima parte de la financiación central",
+  "st2GateNetNote": "Unos {amount} por partido llegan a la federación; el resto de la taquilla paga la organización. El mantenimiento de los estadios se descuenta al final del ciclo.",
+  "campusFadingShort": "Bajando del nivel {level}: al presupuesto del departamento le faltan {amount} este ciclo para mantenerlo",
+  "hostBidAloneNeeds": "Para presentarse en solitario:"
 }

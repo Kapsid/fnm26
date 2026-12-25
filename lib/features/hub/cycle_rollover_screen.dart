@@ -597,6 +597,7 @@ class _CycleRolloverScreenState extends ConsumerState<CycleRolloverScreen> {
                       income: income,
                       openingBalance: view?.budget ?? 0,
                       stadiumIncome: stadiumIncome,
+                      careerId: widget.careerId,
                     ),
                     // The cycle's general sponsor, if it had one.
                     SponsorSummaryLine(careerId: widget.careerId),
@@ -758,11 +759,12 @@ class _ObjectiveLine extends StatelessWidget {
 }
 
 /// A breakdown of the income banked at a cycle's close.
-class _IncomeCard extends StatelessWidget {
+class _IncomeCard extends ConsumerWidget {
   const _IncomeCard({
     required this.income,
     required this.openingBalance,
     this.stadiumIncome = 0,
+    this.careerId,
   });
 
   final IncomeBreakdown income;
@@ -771,11 +773,30 @@ class _IncomeCard extends StatelessWidget {
   /// What the national stadiums earn at the new cycle's start.
   final int stadiumIncome;
 
+  /// The career whose stadium gates are laid out under [stadiumIncome]
+  /// ([rolloverStadiumBreakdownProvider]); none, and only the sum shows.
+  final int? careerId;
+
+  static const Key stadiumGatesKey = Key('rollover.stadium.gates');
+  static const Key stadiumCappedKey = Key('rollover.stadium.capped');
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final earned =
         income.grant + income.prize + income.commercial + stadiumIncome;
+    final id = careerId;
+    final gates = id == null
+        ? null
+        : ref.watch(rolloverStadiumBreakdownProvider(id)).valueOrNull;
+    // The home gates of the cycle, what staging them cost and the upkeep:
+    // the stadium screens show a match's whole gate, and only what is left
+    // of it reaches the federation, so the summary says where it went.
+    final showGates = gates != null && (gates.matches > 0 || gates.upkeep > 0);
+    final capped =
+        gates != null &&
+        gates.income == gates.cap &&
+        gates.gates - gates.matchday - gates.upkeep > gates.cap;
     return AppCard(
       child: Column(
         children: [
@@ -784,13 +805,56 @@ class _IncomeCard extends StatelessWidget {
           _row(l.hubPrizeMoney, income.prize),
           if (income.commercial > 0)
             _row(l.hubCommercialReturn, income.commercial),
-          if (stadiumIncome > 0) _row(l.hubStadiumIncome, stadiumIncome),
+          if (stadiumIncome > 0 || showGates)
+            _row(l.hubStadiumIncome, stadiumIncome),
+          if (showGates) ...[
+            _sub(
+              l.hubStadiumGates(gates.matches),
+              formatEuros(gates.gates),
+              key: stadiumGatesKey,
+            ),
+            _sub(l.hubStadiumMatchdayCosts, '−${formatEuros(gates.matchday)}'),
+            _sub(l.hubStadiumUpkeep, '−${formatEuros(gates.upkeep)}'),
+            if (capped)
+              _sub(
+                l.hubStadiumCapped(formatEuros(gates.cap)),
+                '',
+                key: stadiumCappedKey,
+              ),
+          ],
           const Divider(),
           _row(l.hubAvailableToInvest, openingBalance + earned, bold: true),
         ],
       ),
     );
   }
+
+  /// A muted, indented line under the stadium income: one part of it.
+  Widget _sub(String label, String value, {Key? key}) => Padding(
+    key: key,
+    padding: const EdgeInsetsDirectional.only(start: 12, bottom: 2),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(
+            label,
+            style: AppTypography.labelSmall.copyWith(
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
+        ),
+        if (value.isNotEmpty) ...[
+          const SizedBox(width: AppSpacing.sm),
+          Text(
+            value,
+            style: AppTypography.labelSmall.copyWith(
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ],
+    ),
+  );
 
   Widget _row(String label, int euros, {bool bold = false}) {
     return Padding(

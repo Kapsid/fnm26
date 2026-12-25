@@ -6158,5 +6158,12 @@
   "youthPyramidDescending": "تنازلي",
   "scheduleYouthCompU21": "القارية تحت 21",
   "scheduleYouthCompU19": "القارية تحت 19",
-  "scheduleYouthCompWorldU20": "العالم تحت 20"
+  "scheduleYouthCompWorldU20": "العالم تحت 20",
+  "hubStadiumGates": "{count, plural, zero{إيرادات التذاكر} one{إيرادات تذاكر مباراة واحدة على أرضنا} two{إيرادات تذاكر مباراتين على أرضنا} few{إيرادات تذاكر {count} مباريات على أرضنا} many{إيرادات تذاكر {count} مباراة على أرضنا} other{إيرادات تذاكر {count} مباراة على أرضنا}}",
+  "hubStadiumMatchdayCosts": "تكاليف تنظيم المباريات",
+  "hubStadiumUpkeep": "صيانة الملاعب",
+  "hubStadiumCapped": "بحد أقصى {cap}، أي عُشر التمويل المركزي",
+  "st2GateNetNote": "يصل إلى الاتحاد نحو {amount} عن كل مباراة؛ ويغطي باقي إيرادات التذاكر تكاليف تنظيمها. وتُخصم صيانة الملاعب في نهاية الدورة.",
+  "campusFadingShort": "يتراجع من المستوى {level}: تنقص ميزانية القسم في هذه الدورة {amount} للحفاظ عليه",
+  "hostBidAloneNeeds": "للترشح منفردًا:"
 }

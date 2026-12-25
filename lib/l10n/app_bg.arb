@@ -6158,5 +6158,12 @@
   "youthPyramidDescending": "Низходящо",
   "scheduleYouthCompU21": "Континентално до 21 г.",
   "scheduleYouthCompU19": "Континентално до 19 г.",
-  "scheduleYouthCompWorldU20": "Световно до 20 г."
+  "scheduleYouthCompWorldU20": "Световно до 20 г.",
+  "hubStadiumGates": "{count, plural, =1{Приходи от билети от 1 домакински мач} other{Приходи от билети от {count} домакински мача}}",
+  "hubStadiumMatchdayCosts": "Разходи по организацията на мачовете",
+  "hubStadiumUpkeep": "Поддръжка на стадионите",
+  "hubStadiumCapped": "Ограничено до {cap}, една десета от централното финансиране",
+  "st2GateNetNote": "Към федерацията отиват около {amount} на мач; останалото от приходите покрива организацията му. Поддръжката на стадионите се приспада в края на цикъла.",
+  "campusFadingShort": "Слиза от ниво {level}: за да го задържи, на бюджета на отдела този цикъл не достигат {amount}",
+  "hostBidAloneNeeds": "За самостоятелна кандидатура:"
 }

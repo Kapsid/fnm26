@@ -24712,4 +24712,39 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get scheduleYouthCompWorldU20 => 'СП U-20';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Улазнице са домаћих утакмица: $count',
+      one: 'Улазнице са 1 домаће утакмице',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Трошкови организације утакмица';
+
+  @override
+  String get hubStadiumUpkeep => 'Одржавање стадиона';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Ограничено на $cap, десетину централног финансирања';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Савезу остаје око $amount по утакмици; остатак прихода од улазница покрива њену организацију. Одржавање стадиона одбија се на крају циклуса.';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Пада са нивоа $level: буџету одељења овог циклуса недостаје $amount да га задржи';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'За самосталну кандидатуру:';
 }

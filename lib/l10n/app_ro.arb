@@ -6158,5 +6158,12 @@
   "youthPyramidDescending": "Descrescător",
   "scheduleYouthCompU21": "Continental U-21",
   "scheduleYouthCompU19": "Continental U-19",
-  "scheduleYouthCompWorldU20": "Mondial U-20"
+  "scheduleYouthCompWorldU20": "Mondial U-20",
+  "hubStadiumGates": "{count, plural, =1{Încasări din 1 meci acasă} other{Încasări din {count} meciuri acasă}}",
+  "hubStadiumMatchdayCosts": "Costurile de organizare a meciurilor",
+  "hubStadiumUpkeep": "Întreținerea stadioanelor",
+  "hubStadiumCapped": "Limitat la {cap}, o zecime din finanțarea centrală",
+  "st2GateNetNote": "Aproximativ {amount} pe meci ajung la federație; restul încasărilor plătește organizarea. Întreținerea stadioanelor se scade la finalul ciclului.",
+  "campusFadingShort": "Coboară de la nivelul {level}: bugetului departamentului îi lipsesc {amount} în acest ciclu pentru a-l păstra",
+  "hostBidAloneNeeds": "Pentru o candidatură individuală:"
 }

@@ -24257,4 +24257,39 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get scheduleYouthCompWorldU20 => 'Dünya U-20';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count iç saha maçının hasılatı',
+      one: '1 iç saha maçının hasılatı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Maç günü giderleri';
+
+  @override
+  String get hubStadiumUpkeep => 'Stadyumların bakımı';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Merkezi fonun onda biri olan $cap ile sınırlı';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Maç başına yaklaşık $amount federasyona kalır; hasılatın geri kalanı maçın düzenlenmesine gider. Stadyumların bakımı dönem sonunda düşülür.';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Seviye $level düzeyinden düşüyor: korumak için departman bütçesine bu dönem $amount eksik';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'Tek başına aday olmak için:';
 }

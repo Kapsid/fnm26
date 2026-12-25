@@ -24286,4 +24286,39 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get scheduleYouthCompWorldU20 => 'U20-as vb';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hazai meccs bevétele',
+      one: '1 hazai meccs bevétele',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'A meccsnapok költségei';
+
+  @override
+  String get hubStadiumUpkeep => 'A stadionok fenntartása';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Legfeljebb $cap, a központi támogatás tizede';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Meccsenként nagyjából $amount jut a szövetségnek; a bevétel többi része a rendezés költségeit fedezi. A stadionok fenntartását a ciklus végén vonjuk le.';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Visszaesik a(z) $level. szintről: a megtartásához ebben a ciklusban $amount hiányzik a részleg költségvetéséből';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'Önálló pályázathoz:';
 }

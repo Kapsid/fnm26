@@ -23496,4 +23496,38 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get scheduleYouthCompWorldU20 => '世界U20';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count场主场比赛的门票收入',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => '比赛日开支';
+
+  @override
+  String get hubStadiumUpkeep => '球场维护费';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return '上限为$cap，即中央拨款的十分之一';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return '每场约有$amount进入足协；其余门票收入用于承办比赛。球场维护费在周期结束时扣除。';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return '正从$level级下滑：本周期该部门预算还差$amount才能保住';
+  }
+
+  @override
+  String get hostBidAloneNeeds => '若要单独申办：';
 }

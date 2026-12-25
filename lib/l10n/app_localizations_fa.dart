@@ -24318,4 +24318,39 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get scheduleYouthCompWorldU20 => 'جوانان جهان';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'درآمد بلیت $count بازی خانگی',
+      one: 'درآمد بلیت ۱ بازی خانگی',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'هزینه‌های برگزاری بازی‌ها';
+
+  @override
+  String get hubStadiumUpkeep => 'نگهداری ورزشگاه‌ها';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'حداکثر $cap، یعنی یک‌دهم بودجه مرکزی';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'حدود $amount از هر بازی به فدراسیون می‌رسد؛ باقی درآمد بلیت صرف برگزاری آن می‌شود. هزینه نگهداری ورزشگاه‌ها در پایان دوره کسر می‌شود.';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'در حال افت از سطح $level: برای حفظ آن، بودجه این دپارتمان در این دوره $amount کم دارد';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'برای میزبانی انفرادی:';
 }

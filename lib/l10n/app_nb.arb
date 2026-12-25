@@ -6158,5 +6158,12 @@
   "youthPyramidDescending": "Synkende",
   "scheduleYouthCompU21": "Kontinentalt U21",
   "scheduleYouthCompU19": "Kontinentalt U19",
-  "scheduleYouthCompWorldU20": "U20-VM"
+  "scheduleYouthCompWorldU20": "U20-VM",
+  "hubStadiumGates": "{count, plural, =1{Billettinntekt fra 1 hjemmekamp} other{Billettinntekter fra {count} hjemmekamper}}",
+  "hubStadiumMatchdayCosts": "Kostnader til kampdager",
+  "hubStadiumUpkeep": "Vedlikehold av arenaene",
+  "hubStadiumCapped": "Begrenset til {cap}, en tidel av den sentrale støtten",
+  "st2GateNetNote": "Rundt {amount} per kamp går til forbundet; resten av billettinntekten betaler avviklingen. Vedlikeholdet av arenaene trekkes fra ved slutten av syklusen.",
+  "campusFadingShort": "Faller fra nivå {level}: avdelingens budsjett mangler {amount} denne syklusen for å holde det",
+  "hostBidAloneNeeds": "For å søke alene:"
 }

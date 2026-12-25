@@ -24423,4 +24423,39 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get scheduleYouthCompWorldU20 => 'Световно до 20 г.';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Приходи от билети от $count домакински мача',
+      one: 'Приходи от билети от 1 домакински мач',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Разходи по организацията на мачовете';
+
+  @override
+  String get hubStadiumUpkeep => 'Поддръжка на стадионите';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Ограничено до $cap, една десета от централното финансиране';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Към федерацията отиват около $amount на мач; останалото от приходите покрива организацията му. Поддръжката на стадионите се приспада в края на цикъла.';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Слиза от ниво $level: за да го задържи, на бюджета на отдела този цикъл не достигат $amount';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'За самостоятелна кандидатура:';
 }

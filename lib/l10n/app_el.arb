@@ -6158,5 +6158,12 @@
   "youthPyramidDescending": "Φθίνουσα",
   "scheduleYouthCompU21": "Ηπειρωτικό U-21",
   "scheduleYouthCompU19": "Ηπειρωτικό U-19",
-  "scheduleYouthCompWorldU20": "Παγκόσμιο U-20"
+  "scheduleYouthCompWorldU20": "Παγκόσμιο U-20",
+  "hubStadiumGates": "{count, plural, =1{Εισπράξεις από 1 εντός έδρας αγώνα} other{Εισπράξεις από {count} εντός έδρας αγώνες}}",
+  "hubStadiumMatchdayCosts": "Κόστος διοργάνωσης αγώνων",
+  "hubStadiumUpkeep": "Συντήρηση των γηπέδων",
+  "hubStadiumCapped": "Περιορίζεται σε {cap}, το ένα δέκατο της κεντρικής χρηματοδότησης",
+  "st2GateNetNote": "Περίπου {amount} ανά αγώνα φτάνουν στην ομοσπονδία· τα υπόλοιπα των εισπράξεων καλύπτουν τη διοργάνωση. Η συντήρηση των γηπέδων αφαιρείται στο τέλος του κύκλου.",
+  "campusFadingShort": "Πέφτει από το επίπεδο {level}: στον προϋπολογισμό του τμήματος λείπουν {amount} αυτόν τον κύκλο για να το κρατήσει",
+  "hostBidAloneNeeds": "Για υποψηφιότητα μόνη:"
 }

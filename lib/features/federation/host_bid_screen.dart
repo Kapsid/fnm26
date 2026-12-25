@@ -808,8 +808,12 @@ class HostBidStatusRow extends StatelessWidget {
         lines.add((l.hostBidOpensLater, AppColors.positive));
       }
     } else {
-      // Too small alone, but open jointly: said first, the shortfall after.
-      if (s.offer case final offer? when !offer.soloAllowed) {
+      // Too small alone, but open jointly: said first, then what a bid
+      // alone would still need, under its own heading and muted (it is not
+      // what stops the bid).
+      final joint = s.offer != null && !s.offer!.soloAllowed;
+      final need = joint ? muted : AppColors.warning;
+      if (joint) {
         lines.add((l.hostBidJointOnlyOpen, AppColors.positive));
       }
       if (s.barredConfederation != null) {
@@ -819,54 +823,46 @@ class HostBidStatusRow extends StatelessWidget {
         ));
       }
       if (s.recentHost) lines.add((l.hostBidRecentHost, AppColors.warning));
-      if (s.belowBar) lines.add((l.hostBidBelowBar, AppColors.warning));
       if (s.backToBack) lines.add((l.hostBidBackToBack, AppColors.warning));
+      final shortLines = <String>[];
       // Under the stadium bar, exactly what is missing against it (the bar
       // the bid is held to), before the older requirement's shortfall.
+      final stadiums = <({int count, int seats})>[];
       if (s.bar case final bar? when s.belowBar) {
         final short = s.barShortfall!;
         if (short.finalGround) {
-          lines.add((
+          shortLines.add(
             l.hostBidNeedFinalGround(seats.format(bar.finalSeats)),
-            AppColors.warning,
-          ));
+          );
         }
         if (short.semiGrounds > 0) {
-          lines.add((
+          shortLines.add(
             l.hostBidNeedSemiGrounds(
               short.semiGrounds,
               seats.format(bar.semiSeats),
             ),
-            AppColors.warning,
-          ));
+          );
         }
         if (short.grounds > 0) {
-          lines.add((
-            l.hostBidNeedStadiums(
-              short.grounds,
-              seats.format(bar.otherSeats),
-            ),
-            AppColors.warning,
-          ));
+          stadiums.add((count: short.grounds, seats: bar.otherSeats));
         }
       }
       if (s.shortfall.bigGrounds > 0) {
-        lines.add((
-          l.hostBidNeedStadiums(
-            s.shortfall.bigGrounds,
-            seats.format(req.bigSeats),
-          ),
-          AppColors.warning,
-        ));
+        stadiums.add((count: s.shortfall.bigGrounds, seats: req.bigSeats));
       }
       if (s.shortfall.grounds > 0) {
-        lines.add((
-          l.hostBidNeedStadiums(
-            s.shortfall.grounds,
-            seats.format(req.minSeats),
-          ),
-          AppColors.warning,
-        ));
+        stadiums.add((count: s.shortfall.grounds, seats: req.minSeats));
+      }
+      for (final n in hostBidStadiumNeeds(stadiums)) {
+        shortLines.add(l.hostBidNeedStadiums(n.count, seats.format(n.seats)));
+      }
+      // The general line only when nothing more exact says it.
+      if (s.belowBar && shortLines.isEmpty) shortLines.add(l.hostBidBelowBar);
+      if (joint && shortLines.isNotEmpty) {
+        lines.add((l.hostBidAloneNeeds, muted));
+      }
+      for (final t in shortLines) {
+        lines.add((t, need));
       }
       if (s.rulesPending) lines.add((l.hostBidRulesPending, muted));
     }
@@ -935,4 +931,29 @@ class HostBidStatusRow extends StatelessWidget {
       child: body,
     );
   }
+}
+
+/// The "N more stadiums of X+ seats" a bid is short of, tidied: one line a
+/// size (the larger count where two rules ask the same size), and none for
+/// a smaller size whose count a larger one already covers (every stadium of
+/// 25,000 seats is also one of 15,000). Largest size first.
+List<({int count, int seats})> hostBidStadiumNeeds(
+  List<({int count, int seats})> needs,
+) {
+  final bySeats = <int, int>{};
+  for (final n in needs) {
+    if (n.count <= 0) continue;
+    final had = bySeats[n.seats];
+    if (had == null || n.count > had) bySeats[n.seats] = n.count;
+  }
+  final sizes = bySeats.keys.toList()..sort((a, b) => b.compareTo(a));
+  final out = <({int count, int seats})>[];
+  var most = 0;
+  for (final size in sizes) {
+    final count = bySeats[size]!;
+    if (count <= most) continue;
+    out.add((count: count, seats: size));
+    most = count;
+  }
+  return out;
 }

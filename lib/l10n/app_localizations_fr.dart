@@ -24552,4 +24552,39 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get scheduleYouthCompWorldU20 => 'Mondial U-20';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Recettes de $count matchs à domicile',
+      one: 'Recette d’1 match à domicile',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Frais des jours de match';
+
+  @override
+  String get hubStadiumUpkeep => 'Entretien des stades';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Plafonné à $cap, un dixième de la dotation centrale';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Environ $amount par match revient à la fédération ; le reste de la recette paie l’organisation du match. L’entretien des stades est déduit en fin de cycle.';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Recule du niveau $level : il manque $amount au budget du département ce cycle pour le conserver';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'Pour une candidature seule :';
 }

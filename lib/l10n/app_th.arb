@@ -6158,5 +6158,12 @@
   "youthPyramidDescending": "มากไปน้อย",
   "scheduleYouthCompU21": "ทวีป U-21",
   "scheduleYouthCompU19": "ทวีป U-19",
-  "scheduleYouthCompWorldU20": "โลก U-20"
+  "scheduleYouthCompWorldU20": "โลก U-20",
+  "hubStadiumGates": "{count, plural, other{ค่าตั๋วจาก {count} นัดในบ้าน}}",
+  "hubStadiumMatchdayCosts": "ค่าใช้จ่ายจัดการแข่งขัน",
+  "hubStadiumUpkeep": "ค่าบำรุงสนาม",
+  "hubStadiumCapped": "สูงสุด {cap} หรือหนึ่งในสิบของเงินสนับสนุนส่วนกลาง",
+  "st2GateNetNote": "ราว {amount} ต่อนัดเข้าสู่สมาคม ส่วนที่เหลือของค่าตั๋วใช้จัดการแข่งขัน ค่าบำรุงสนามจะหักเมื่อจบรอบ",
+  "campusFadingShort": "กำลังลดจากระดับ {level}: งบของฝ่ายในรอบนี้ยังขาด {amount} จึงจะรักษาระดับไว้ได้",
+  "hostBidAloneNeeds": "หากเสนอตัวเพียงลำพัง:"
 }

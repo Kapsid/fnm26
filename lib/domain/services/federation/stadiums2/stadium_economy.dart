@@ -30,6 +30,12 @@ abstract final class StadiumEconomy {
   static int matchdayCost(int gate) =>
       gate <= 0 ? 0 : (gate * matchdayCostShare / 100).round() * 100;
 
+  /// What of a match's [gate] is left for the federation once the match
+  /// has paid for itself ([matchdayCost]), before the estate's upkeep: the
+  /// part of the gate the screens can promise per match. The rollover
+  /// counts the same sum ([cycleIncome]).
+  static int netOfGate(int gate) => gate <= 0 ? 0 : gate - matchdayCost(gate);
+
   /// What construction, modules, repairs and upkeep rise by each cycle
   /// from the second (cycle pointer 1); what the ticket base rises by.
   static const double costInflation = 0.04;
