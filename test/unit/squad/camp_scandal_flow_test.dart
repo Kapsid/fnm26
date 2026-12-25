@@ -509,6 +509,13 @@ void main() {
         .read(playerRepositoryProvider)
         .byNation(nationId, saveSeed: 1, careerId: careerId);
     final incoming = pool.firstWhere((p) => !squad.contains(p.id)).id;
+    // A full squad: every place the senior limit allows is named.
+    final full = {...squad};
+    for (final p in pool) {
+      if (full.length >= kMaxSquadSize) break;
+      if (p.id != incoming) full.add(p.id);
+    }
+    await c.read(squadRepositoryProvider).setCallUps(careerId, full);
     await c
         .read(campScandalServiceProvider)
         .sendHome(careerId, s, replacement: incoming);
@@ -524,7 +531,7 @@ void main() {
     }
     await c.read(campScandalServiceProvider).restoreSentHome(careerId);
     final callUps = await c.read(squadRepositoryProvider).callUps(careerId);
-    expect(callUps, hasLength(23));
+    expect(callUps, hasLength(kMaxSquadSize));
     expect(callUps, contains(incoming));
     expect(callUps, isNot(contains(s.playerId)));
   });

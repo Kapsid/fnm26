@@ -47,14 +47,14 @@ abstract final class YouthSquadSelection {
 
   /// The players the senior side takes first in a window: the squad the
   /// manager named, or, with nobody named (where every senior counts as
-  /// called up), the 23 [SquadSelection.bestQuality] would name, so the youth
-  /// sides are never stripped bare by "everyone".
+  /// called up), the [SquadSelection.seniorMax] [SquadSelection.bestQuality]
+  /// would name, so the youth sides are never stripped bare by "everyone".
   static Set<int> seniorClaims({
     required Set<int> namedSenior,
     required List<Player> seniorPool,
     required Formation formation,
     required Map<int, PlayerAbsence> absences,
-    int max = 23,
+    int max = SquadSelection.seniorMax,
   }) {
     if (namedSenior.isNotEmpty) return namedSenior;
     return SquadSelection.bestQuality(

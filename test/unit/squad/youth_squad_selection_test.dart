@@ -81,7 +81,7 @@ void main() {
     expect(u19.ids.intersection(u21.ids), isEmpty);
   });
 
-  test('senior claims: the named squad, or the best 23 when none named', () {
+  test('senior claims: the named squad, or the best 26 when none named', () {
     final named = YouthSquadSelection.seniorClaims(
       namedSenior: {1, 2},
       seniorPool: pool,
@@ -95,7 +95,7 @@ void main() {
       formation: Formation.f433,
       absences: const {},
     );
-    expect(none, hasLength(23));
+    expect(none, hasLength(SquadSelection.seniorMax));
   });
 
   test('priority players are always in when eligible and fit', () {

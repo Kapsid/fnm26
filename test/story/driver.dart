@@ -275,6 +275,12 @@ ProviderContainer _storyContainer(
 /// Plays a career one hub event at a time, completing each as its screen
 /// would. The hooks see each event before it is done and each match before
 /// and after it is committed.
+/// How many the story manager names for a window: twenty-three, the limit
+/// when the stories were found. The game allows up to `kMaxSquadSize` (26
+/// since 1.2.3); the manager keeps to 23 so every pinned world plays on
+/// exactly as it was found.
+const int storySquadSize = 23;
+
 class StoryDriver {
   StoryDriver(this.c, this.careerId);
 
@@ -675,7 +681,7 @@ class StoryDriver {
       absences: data.absences,
       coverage: math.max(1, window.matches.length),
       formation: formation,
-      max: 23,
+      max: storySquadSize,
     );
     final xi =
         (await c

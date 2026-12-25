@@ -109,8 +109,10 @@ class MatchSpeedStore {
 final Provider<MatchSpeedStore> matchSpeedStoreProvider =
     Provider<MatchSpeedStore>((ref) => const MatchSpeedStore());
 
-/// How many substitutes are named on a teamsheet — the rest of a twenty-three
-/// man squad once the eleven are picked.
+/// How many substitutes are named on a teamsheet: a matchday sheet of
+/// twenty-three, the eleven and twelve more. A squad of up to twenty-six is
+/// called up for the window; those left off the sheet watch from the stand,
+/// as qualifying's rules have it.
 const int kBenchSize = 12;
 
 /// Plays a live fixture through [play] and, when it goes to extra time, plays

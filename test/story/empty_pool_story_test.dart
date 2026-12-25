@@ -92,7 +92,11 @@ void main() {
         'smallest squad $smallest, ${clock.elapsed.inSeconds}s',
       );
       expect(matches, greaterThan(0));
-      expect(smallest, kMaxSquadSize, reason: 'a full squad every match');
+      expect(
+        smallest,
+        storySquadSize,
+        reason: 'the squad the manager names, every match',
+      );
       expect(finalsMatches, greaterThan(0), reason: 'France reached finals');
     },
   );

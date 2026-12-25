@@ -25,6 +25,7 @@ import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/player/youth_depth.dart';
+import 'package:fnm/domain/services/squad/squad_selection.dart';
 import 'package:fnm/domain/services/squad/youth_eligibility.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
@@ -1801,6 +1802,8 @@ class YouthSeasonService {
     return _readSenior(career);
   }
 
+  static int _byOverall(Player a, Player b) => b.overall.compareTo(a.overall);
+
   Future<_SeniorSide?> _readSenior(Career career) async {
     final senior = await _read(squadDataProvider(career.id).future);
     if (senior == null) return null;
@@ -1813,7 +1816,7 @@ class YouthSeasonService {
         : {
             for (final p in ([
               ...pool,
-            ]..sort((a, b) => b.overall.compareTo(a.overall))).take(23))
+            ]..sort(_byOverall)).take(SquadSelection.seniorMax))
               p.id,
           };
     return (pool: pool, squad: squad);
