@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/team_id.dart';
+import 'package:fnm/domain/services/youth/summer_games.dart';
 
 /// The three youth competitions of 1.2.0 (no trademarks: the copy names
 /// them "Continental U-21 Championship", "Continental U-19 Championship" and
@@ -20,12 +21,21 @@ enum YouthCompKind {
   /// The World U-20 Championship: September-October of the odd years, the
   /// U-19 sides of that summer's continental finals.
   worldU20,
+
+  /// The football tournament of the Summer Games (1.2.3): every four years,
+  /// late July and early August two years after the World Championship, 16
+  /// under-23 sides with up to three over-age men each (see `SummerGames`).
+  /// Played only in a career that has it on (`SummerGames.kind`).
+  summerGames,
 }
 
 extension YouthCompKindX on YouthCompKind {
   /// The side that plays it: the U-19 side plays the World U-20 too.
-  TeamLevel get level =>
-      this == YouthCompKind.u21 ? TeamLevel.u21 : TeamLevel.u19;
+  TeamLevel get level => switch (this) {
+    YouthCompKind.u21 => TeamLevel.u21,
+    YouthCompKind.u19 || YouthCompKind.worldU20 => TeamLevel.u19,
+    YouthCompKind.summerGames => TeamLevel.u23,
+  };
 }
 
 /// One edition of a youth competition: what, where (null for the world) and
@@ -130,7 +140,7 @@ abstract final class YouthCalendar {
           DateTime(year - 1, 11, 16),
           DateTime(year, 3, 25),
         ],
-        YouthCompKind.worldU20 => const [],
+        YouthCompKind.worldU20 || YouthCompKind.summerGames => const [],
       };
 
   /// [rounds] of qualifying spread over [dates], first and last kept.
@@ -162,11 +172,15 @@ abstract final class YouthCalendar {
           DateTime(year, 9, 23),
           DateTime(year, 9, 26),
         ],
+        YouthCompKind.summerGames => SummerGames.groupDates(year),
       };
 
   /// The day a knockout [stage] of an edition with finals in [year] is
   /// played.
   static DateTime knockoutDate(YouthCompKind kind, int year, String stage) {
+    if (kind == YouthCompKind.summerGames) {
+      return SummerGames.knockoutDate(year, stage);
+    }
     final days = switch (kind) {
       YouthCompKind.u21 => {
         YouthStage.quarterFinal: DateTime(year, 6, 21),
@@ -183,6 +197,7 @@ abstract final class YouthCalendar {
         YouthStage.semiFinal: DateTime(year, 10, 4),
         YouthStage.finalMatch: DateTime(year, 10, 8),
       },
+      YouthCompKind.summerGames => const <String, DateTime>{},
     };
     return days[stage]!;
   }
@@ -199,9 +214,18 @@ abstract final class YouthStage {
   static const String semiFinal = 'SF';
   static const String finalMatch = 'F';
 
+  /// The Summer Games' bronze match, between the beaten semi-finalists.
+  static const String bronze = '3P';
+
+  /// The Summer Games' intercontinental play-off, one match.
+  static const String playoff = 'PO';
+
   static const List<String> knockout = [quarterFinal, semiFinal, finalMatch];
 
-  static bool isKnockout(String stage) => knockout.contains(stage);
+  /// Whether a level score goes to penalties: every knockout round, the
+  /// bronze match and the play-off.
+  static bool isKnockout(String stage) =>
+      knockout.contains(stage) || stage == bronze || stage == playoff;
 }
 
 /// The shape of each youth competition.
@@ -211,6 +235,7 @@ abstract final class YouthFormat {
   static int finalsSize(YouthCompKind kind, Confederation? conf) =>
       switch ((kind, conf)) {
         (YouthCompKind.worldU20, _) => 16,
+        (YouthCompKind.summerGames, _) => SummerGames.finalsSize,
         (_, Confederation.oceania) => 4,
         (YouthCompKind.u21, Confederation.europe) => 16,
         (YouthCompKind.u21, Confederation.asia) => 16,

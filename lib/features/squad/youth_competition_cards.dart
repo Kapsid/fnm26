@@ -17,6 +17,7 @@ import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/squad/youth_competition_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
+import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 
@@ -41,6 +42,7 @@ String youthKindLabel(AppLocalizations l, YouthCompKind kind) => switch (kind) {
   YouthCompKind.u21 => l.compYouthU21,
   YouthCompKind.u19 => l.compYouthU19,
   YouthCompKind.worldU20 => l.compWorldU20,
+  YouthCompKind.summerGames => l.compSummerGames,
 };
 
 /// A youth championship's short name, for a place that already shows the
@@ -52,6 +54,7 @@ String youthKindShortLabel(AppLocalizations l, YouthCompKind kind) =>
     switch (kind) {
       YouthCompKind.u21 || YouthCompKind.u19 => l.compContinentalChampionship,
       YouthCompKind.worldU20 => l.compWorldCup,
+      YouthCompKind.summerGames => l.compSummerGames,
     };
 
 /// [youthKindShortLabel] with the edition's year: "Continental
@@ -66,6 +69,8 @@ String youthStageLabel(AppLocalizations l, YouthMatch f) => switch (f.stage) {
   YouthStage.group => l.tourGroupNamed(f.group ?? ''),
   YouthStage.quarterFinal => l.finishQuarterFinals,
   YouthStage.semiFinal => l.finishSemiFinals,
+  YouthStage.bronze => l.hubStageThirdPlace,
+  YouthStage.playoff => l.tourCupIntercontPlayoff,
   _ => l.hubFinal,
 };
 
@@ -76,6 +81,7 @@ String youthScheduleCompetitionLabel(AppLocalizations l, YouthCompKind kind) =>
       YouthCompKind.u21 => l.scheduleYouthCompU21,
       YouthCompKind.u19 => l.scheduleYouthCompU19,
       YouthCompKind.worldU20 => l.scheduleYouthCompWorldU20,
+      YouthCompKind.summerGames => l.compSummerGames,
     };
 
 /// The mono line under a youth match on the schedule, set like the senior
@@ -114,7 +120,7 @@ String youthScheduleMetaLine(
 }
 
 String _side(AppLocalizations l, int teamId) =>
-    TeamId.levelOf(teamId) == TeamLevel.u21 ? l.teamU21Label : l.teamU19Label;
+    teamLevelLabel(l, TeamId.levelOf(teamId));
 
 /// The youth hub's "Next matches": each side's next youth matches, with the
 /// competition and the opponent; the stage-1 empty line until the first

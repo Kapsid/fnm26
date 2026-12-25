@@ -190,6 +190,8 @@ class _NewGameScreenState extends ConsumerState<NewGameScreen> {
         worldPackId: worldPackId,
         // The first cycle's hosts are the real ones, never drawn.
         realFirstHosts: true,
+        // "Summer Games football", on by default for a new career.
+        summerGames: true,
       );
     } finally {
       // A create that throws must give Start back, not leave it spinning.
@@ -331,75 +333,81 @@ class _NewGameScreenState extends ConsumerState<NewGameScreen> {
                   else
                     Expanded(
                       child: LayoutBuilder(
-                        builder: (context, constraints) => SingleChildScrollView(
-                          child: ConstrainedBox(
-                            constraints: BoxConstraints(
-                              minHeight: constraints.maxHeight,
-                            ),
-                            child: IntrinsicHeight(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  const SizedBox(height: AppSpacing.lg),
-                                  Center(
-                                    child: FlagDisc(nation.code, size: 96),
-                                  ),
-                                  const SizedBox(height: AppSpacing.md),
-                                  Center(
-                                    child: Text(
-                                      nation.name,
-                                      style: AppTypography.headlineMedium,
-                                    ),
-                                  ),
-                                  if (NationIdentity.nicknameFor(
-                                        nation,
-                                        l.localeName,
-                                      )
-                                      case final nick?)
-                                    Center(
-                                      child: Text(
-                                        '“$nick”',
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: AppTypography.bodyMedium
-                                            .copyWith(
-                                              color: AppColors.primary,
-                                              fontStyle: FontStyle.italic,
-                                            ),
+                        builder: (context, constraints) =>
+                            SingleChildScrollView(
+                              child: ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  minHeight: constraints.maxHeight,
+                                ),
+                                child: IntrinsicHeight(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      const SizedBox(height: AppSpacing.lg),
+                                      Center(
+                                        child: FlagDisc(nation.code, size: 96),
                                       ),
-                                    ),
-                                  Center(
-                                    child: Text(
-                                      l.careerWorldRankNum(nation.ranking),
-                                      style: AppTypography.labelMedium.copyWith(
-                                        color: AppColors.onSurfaceVariant,
+                                      const SizedBox(height: AppSpacing.md),
+                                      Center(
+                                        child: Text(
+                                          nation.name,
+                                          style: AppTypography.headlineMedium,
+                                        ),
                                       ),
-                                    ),
+                                      if (NationIdentity.nicknameFor(
+                                            nation,
+                                            l.localeName,
+                                          )
+                                          case final nick?)
+                                        Center(
+                                          child: Text(
+                                            '“$nick”',
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: AppTypography.bodyMedium
+                                                .copyWith(
+                                                  color: AppColors.primary,
+                                                  fontStyle: FontStyle.italic,
+                                                ),
+                                          ),
+                                        ),
+                                      Center(
+                                        child: Text(
+                                          l.careerWorldRankNum(nation.ranking),
+                                          style: AppTypography.labelMedium
+                                              .copyWith(
+                                                color:
+                                                    AppColors.onSurfaceVariant,
+                                              ),
+                                        ),
+                                      ),
+                                      const SizedBox(height: AppSpacing.xl),
+                                      _phoneForm(l),
+                                      const SizedBox(height: AppSpacing.md),
+                                      Text(
+                                        l.careerBeginsBlurb,
+                                        style: AppTypography.bodySmall.copyWith(
+                                          color: AppColors.onSurfaceVariant,
+                                        ),
+                                      ),
+                                      const Spacer(),
+                                      // What the manager is about to get for
+                                      // nothing, and what the one payment is
+                                      // for. Said HERE, before the save exists,
+                                      // rather than only at the wall four years
+                                      // later: a player who finds out what is
+                                      // paid for at the moment he is asked to
+                                      // pay reads it as a trap, even when the
+                                      // free part was the whole game.
+                                      const _FreeCycleNote(
+                                        gapBelow: AppSpacing.md,
+                                      ),
+                                    ],
                                   ),
-                                  const SizedBox(height: AppSpacing.xl),
-                                  _phoneForm(l),
-                                  const SizedBox(height: AppSpacing.md),
-                                  Text(
-                                    l.careerBeginsBlurb,
-                                    style: AppTypography.bodySmall.copyWith(
-                                      color: AppColors.onSurfaceVariant,
-                                    ),
-                                  ),
-                                  const Spacer(),
-                                  // What the manager is about to get for
-                                  // nothing, and what the one payment is
-                                  // for. Said HERE, before the save exists,
-                                  // rather than only at the wall four years
-                                  // later: a player who finds out what is
-                                  // paid for at the moment he is asked to
-                                  // pay reads it as a trap, even when the
-                                  // free part was the whole game.
-                                  const _FreeCycleNote(gapBelow: AppSpacing.md),
-                                ],
+                                ),
                               ),
                             ),
-                          ),
-                        ),
                       ),
                     ),
                   const SizedBox(height: AppSpacing.sm),

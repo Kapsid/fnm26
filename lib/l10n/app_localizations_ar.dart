@@ -24707,4 +24707,100 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'للترشح منفردًا:';
+
+  @override
+  String get teamU23Label => 'تحت 23';
+
+  @override
+  String get compSummerGames => 'الألعاب الصيفية';
+
+  @override
+  String get summerGamesGold => 'ذهبية';
+
+  @override
+  String get summerGamesSilver => 'فضية';
+
+  @override
+  String get summerGamesBronze => 'برونزية';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'الألعاب الصيفية $year: الميداليات';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · الألعاب الصيفية $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'الذهبية: $gold. الفضية: $silver. البرونزية: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'قرعة الألعاب الصيفية';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: ستة عشر منتخبًا تحت 23 سنة في أربع مجموعات';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => 'اختر تشكيلتك للألعاب الصيفية';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'لاعبون تحت 23 سنة وما يصل إلى $max لاعبين فوق السن، 18 إجمالًا';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'اللاعبون فوق السن: $count من $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'فوق السن';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'لا يزيد عدد اللاعبين فوق السن على $max.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'بطولة كرة القدم في الألعاب الصيفية: كل أربع سنوات، 16 منتخبًا تحت 23 سنة، لكل منها ما يصل إلى $max لاعبين فوق السن. لا تُحتسب في التصنيف العالمي.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'كرة القدم في الألعاب الصيفية متوقفة في هذه المسيرة. فعّلها من الإعدادات: تبدأ من الدورة التالية.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'كرة القدم في الألعاب الصيفية تبدأ من الدورة التالية.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'يتأهل البلد المضيف وأفضل المنتخبات في البطولات القارية تحت 21 سنة لعام $year.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'اختر تشكيلتك';
+
+  @override
+  String get summerGamesNotQualified => 'لم يتأهل منتخبك إلى هذه النسخة.';
+
+  @override
+  String get summerGamesNoHistory => 'لم تُلعب أي نسخة بعد.';
+
+  @override
+  String get settingsCareerHeading => 'هذه المسيرة';
+
+  @override
+  String get settingsSummerGamesTitle => 'كرة القدم في الألعاب الصيفية';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'بطولة تحت 23 سنة كل أربع سنوات، بعد عامين من بطولة العالم. يسري التغيير من الدورة التالية.';
 }

@@ -32,11 +32,11 @@ import 'package:fnm/features/classic/classic_match_host.dart'
     show classicLivePlay;
 import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/match/live_match_season.dart';
+import 'package:fnm/features/match/match_preview_host.dart';
+import 'package:fnm/features/match/match_preview_screen.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/match_screen.dart';
 import 'package:fnm/features/match/same_day_providers.dart';
-import 'package:fnm/features/match/match_preview_host.dart';
-import 'package:fnm/features/match/match_preview_screen.dart';
 import 'package:fnm/features/records/head_to_head_providers.dart';
 import 'package:fnm/features/squad/youth_competition_cards.dart'
     show youthEditionLabel, youthStageLabel;
@@ -55,6 +55,7 @@ String youthMatchRound(String stage) => switch (stage) {
   YouthStage.quarterFinal => 'YQF',
   YouthStage.semiFinal => 'YSF',
   YouthStage.finalMatch => 'YFINAL',
+  YouthStage.bronze => 'Y3RD',
   _ => 'YGROUP',
 };
 
@@ -320,6 +321,7 @@ String youthTeamLabel(AppLocalizations l, int teamId) =>
     switch (TeamId.levelOf(teamId)) {
       TeamLevel.u21 => l.teamU21Label,
       TeamLevel.u19 => l.teamU19Label,
+      TeamLevel.u23 => l.teamU23Label,
       TeamLevel.senior => '',
     };
 

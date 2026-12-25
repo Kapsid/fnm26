@@ -176,4 +176,61 @@ void main() {
       expect(flags(fine), isFalse, reason: fine);
     }
   });
+
+  // The Summer Games (1.2.3) are the game's OWN name for the multi-sport
+  // event whose football tournament it plays: never the real event's name,
+  // its adjective, its body or its city-games branding, in any language and
+  // in any of its local spellings (Olympic, olympijský, olympique, olímpico,
+  // olimpijski, олимпийский, ολυμπιακός, 奥运, 五輪, 올림픽 ...).
+  final olympic = RegExp(
+    r'olymp|olimp|olímp|olýmp|olümp|олимп|олімп|ολυμπ|奥运|奥林匹克|五輪|オリンピック|올림픽|'
+    r'โอลิมปิก|ओलंपिक|ओलिंपिक|أولمب|الأولمبي|المپیک|اولمپیک',
+    caseSensitive: false,
+    unicode: true,
+  );
+  // Its governing body's initials, in capitals only (a Danish "kok" is a
+  // cook).
+  final olympicBody = RegExp(r'\bIOC\b|\bМОК\b|\bCIO\b');
+  bool namesOlympic(String s) =>
+      olympic.hasMatch(s) || olympicBody.hasMatch(s);
+
+  for (final file in Directory('lib/l10n').listSync().whereType<File>().where(
+    (f) => f.path.endsWith('.arb'),
+  )) {
+    final arb = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+    test('${file.uri.pathSegments.last} never names the real summer event', () {
+      final offenders = [
+        for (final e in arb.entries)
+          if (!e.key.startsWith('@') &&
+              e.value is String &&
+              namesOlympic(e.value as String))
+            '${e.key}: "${e.value}"',
+      ];
+      expect(offenders, isEmpty, reason: offenders.join('\n'));
+    });
+  }
+
+  test('the summer event guard catches every local spelling', () {
+    for (final bad in [
+      'Olympic Games',
+      'olympijský turnaj',
+      'Jeux olympiques',
+      'Juegos Olímpicos',
+      'Igrzyska Olimpijskie',
+      'Олимпийские игры',
+      'Олімпійські ігри',
+      'Ολυμπιακοί Αγώνες',
+      '奥运会',
+      '東京五輪',
+      'オリンピック',
+      '올림픽',
+      'Olimpiyat',
+      'the IOC',
+    ]) {
+      expect(namesOlympic(bad), isTrue, reason: bad);
+    }
+    for (final fine in ['Summer Games', 'Letní hry', 'Sommerspiele']) {
+      expect(namesOlympic(fine), isFalse, reason: fine);
+    }
+  });
 }

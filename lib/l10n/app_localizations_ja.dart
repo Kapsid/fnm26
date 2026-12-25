@@ -23549,4 +23549,99 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => '単独で招致するには:';
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => '夏季競技大会';
+
+  @override
+  String get summerGamesGold => '金';
+
+  @override
+  String get summerGamesSilver => '銀';
+
+  @override
+  String get summerGamesBronze => '銅';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return '夏季競技大会$year：メダル';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation：$medal・夏季競技大会$year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return '金：$gold。銀：$silver。銅：$bronze。';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => '夏季競技大会の組み合わせ抽選';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year：U-23の16チームを4組に';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => '夏季競技大会のメンバーを選ぶ';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'U-23の選手と最大$max人のオーバーエイジ、計18人';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'オーバーエイジ：$count/$max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'オーバーエイジ';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'オーバーエイジは最大$max人までです。';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return '夏季競技大会のサッカー競技：4年に一度、U-23の16チームが出場し、各チーム最大$max人のオーバーエイジを登録できる。世界ランキングには反映されない。';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'このキャリアでは夏季競技大会のサッカーがオフです。設定でオンにすると、次のサイクルから始まります。';
+
+  @override
+  String get summerGamesNextCycleNote => '夏季競技大会のサッカーは次のサイクルから始まります。';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return '開催国と、$year年の大陸別U-21選手権の上位チームが出場権を得る。';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'メンバーを選ぶ';
+
+  @override
+  String get summerGamesNotQualified => 'あなたのチームは今大会の出場権を得られなかった。';
+
+  @override
+  String get summerGamesNoHistory => 'まだ大会は開催されていない。';
+
+  @override
+  String get settingsCareerHeading => 'このキャリア';
+
+  @override
+  String get settingsSummerGamesTitle => '夏季競技大会のサッカー';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      '4年に一度、世界選手権の2年後に行われるU-23の大会。変更は次のサイクルから反映されます。';
 }

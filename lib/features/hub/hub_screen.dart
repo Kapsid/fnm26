@@ -23,6 +23,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
@@ -55,10 +56,9 @@ import 'package:fnm/features/tactics/condition_providers.dart';
 import 'package:fnm/features/tournaments/friendly_cups_section.dart'
     show openFriendlyCup;
 import 'package:fnm/features/tournaments/group_standing_row.dart';
+import 'package:fnm/features/tournaments/nc_zone_marks.dart';
 import 'package:fnm/features/tournaments/wc_host_theme.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
-import 'package:fnm/domain/services/competition/nations_cup.dart';
-import 'package:fnm/features/tournaments/nc_zone_marks.dart';
 import 'package:fnm/features/y/y_providers.dart';
 import 'package:fnm/features/y/y_screen.dart' show yPostBody;
 import 'package:fnm/l10n/app_localizations.dart';
@@ -345,7 +345,9 @@ class _HubScreenState extends ConsumerState<HubScreen> {
             tooltip: l.homeSettings,
             icon: Icon(Icons.settings_outlined, color: accent),
             // push (not go) so Settings' back button returns to the hub.
-            onPressed: () => context.push(Routes.settings),
+            // The career's own settings come first there.
+            onPressed: () =>
+                context.push('${Routes.settings}?careerId=$careerId'),
           ),
         ],
       ),

@@ -24587,4 +24587,102 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'Pour une candidature seule :';
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Jeux d\'été';
+
+  @override
+  String get summerGamesGold => 'Or';
+
+  @override
+  String get summerGamesSilver => 'Argent';
+
+  @override
+  String get summerGamesBronze => 'Bronze';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Jeux d\'été $year : les médailles';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation : $medal · Jeux d\'été $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Or : $gold. Argent : $silver. Bronze : $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Tirage des Jeux d\'été';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year : seize sélections U-23 en quatre groupes';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad =>
+      'Convoque ton groupe pour les Jeux d\'été';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'Des U-23 et jusqu\'à $max joueurs plus âgés, 18 au total';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Joueurs plus âgés : $count sur $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Hors limite d\'âge';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Pas plus de $max joueurs plus âgés.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Le tournoi de football des Jeux d\'été : tous les quatre ans, 16 sélections U-23 avec jusqu\'à $max joueurs plus âgés chacune. Il ne compte pas pour le classement mondial.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Le football des Jeux d\'été est désactivé dans cette carrière. Active-le dans les Réglages : il commencera au prochain cycle.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Le football des Jeux d\'été commence au prochain cycle.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Se qualifient le pays hôte et les meilleures sélections des championnats continentaux U-21 de $year.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Convoque ton groupe';
+
+  @override
+  String get summerGamesNotQualified =>
+      'Ta sélection ne s\'est pas qualifiée pour cette édition.';
+
+  @override
+  String get summerGamesNoHistory => 'Aucune édition n\'a encore été jouée.';
+
+  @override
+  String get settingsCareerHeading => 'Cette carrière';
+
+  @override
+  String get settingsSummerGamesTitle => 'Football des Jeux d\'été';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'Un tournoi U-23 tous les quatre ans, deux ans après le Championnat du monde. Un changement s\'applique à partir du prochain cycle.';
 }

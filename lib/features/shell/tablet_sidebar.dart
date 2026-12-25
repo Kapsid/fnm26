@@ -102,7 +102,8 @@ class TabletSidebar extends StatelessWidget {
                   label: l.homeSettings,
                   active: false,
                   // Pushed, as from the hub, so its back arrow returns here.
-                  onTap: () => context.push(Routes.settings),
+                  onTap: () =>
+                      context.push('${Routes.settings}?careerId=$careerId'),
                 ),
                 // The way out of the career, as the phone hub's back arrow:
                 // gone to, not pushed, so nothing of the shell stays behind.

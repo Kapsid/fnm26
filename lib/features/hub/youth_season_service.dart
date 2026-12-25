@@ -9,6 +9,7 @@ import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/core/util/message_text.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/repositories/drift_absence_repository.dart';
+import 'package:fnm/data/repositories/drift_squad_repository.dart';
 import 'package:fnm/data/repositories/drift_tactics_repository.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/enums.dart';
@@ -24,9 +25,11 @@ import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/player/youth_depth.dart';
+import 'package:fnm/domain/services/squad/youth_eligibility.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
 import 'package:fnm/domain/services/tactics/youth_tactic_resolver.dart';
+import 'package:fnm/domain/services/youth/summer_games.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/domain/services/youth/youth_development.dart';
@@ -39,6 +42,7 @@ import 'package:fnm/features/squad/youth_focus_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
+import 'package:fnm/features/tournaments/summer_games_providers.dart';
 import 'package:meta/meta.dart' show visibleForTesting;
 
 /// The youth championships as the save plays them (1.2.0 stage 2): draws
@@ -160,12 +164,20 @@ class YouthSeasonService {
       () => readYouthFocus(_ref.read(competitionRepositoryProvider), career),
       YouthFocus.balanced,
     );
+    // The Summer Games' pool, only in a cycle that plays them.
+    final summerPool = await safe<List<Player>?>(
+      () async => await summerGamesOn(id, career.cyclePointer)
+          ? await _read(summerGamesPoolProvider(id).future)
+          : null,
+      null,
+    );
     return _Reads(
       pools: pools,
       squads: squads,
       coachTier: coachTier,
       senior: senior,
       focus: focus,
+      summerPool: summerPool,
     );
   }
 
@@ -434,6 +446,9 @@ class YouthSeasonService {
           maxAge: PlayerLifecycle.depthMaxAge,
         );
     final level = TeamId.levelOf(teamId);
+    if (level == TeamLevel.u23) {
+      return _summerOpponentXi(career, nationId, f.edition.year, players);
+    }
     // Every line covered (1.2.1): an opponent short of keepers or a line is
     // topped up with cover boys like the manager's own pools.
     final lines = YouthPools.ensureLines(
@@ -507,6 +522,11 @@ class YouthSeasonService {
   Future<bool> _waitsForManager(Career career, YouthMatch f) async {
     final mine = _mineOf(career, f);
     if (mine == null) return false;
+    // The Summer Games' side is the manager's own: he plays every one of
+    // its finals matches (the March play-off is his assistant's).
+    if (f.edition.kind == YouthCompKind.summerGames) {
+      return f.stage != YouthStage.playoff;
+    }
     if (f.takeOver) return true;
     final setup = await _ref
         .read(youthTeamRepositoryProvider)
@@ -628,8 +648,15 @@ class YouthSeasonService {
       (byEdition[f.edition] ??= []).add(f);
     }
     for (final entry in byEdition.entries) {
+      if (entry.key.kind == YouthCompKind.summerGames) {
+        await _progressSummerGames(career, world, c, entry.key, entry.value);
+        continue;
+      }
       await _progressEdition(career, world, c, entry.key, entry.value);
     }
+    // The Summer Games of the cycle (1.2.3), in a cycle stamped for them,
+    // once the U-21 championships of the summer before are played.
+    await _spawnSummerGames(career, world, c, byEdition);
     // The World U-20 of each odd year, from that summer's U-19 finals.
     final w = YouthCalendar.wcYear(c);
     for (final year in [w - 3, w - 1]) {
@@ -809,6 +836,409 @@ class YouthSeasonService {
       ),
   ]);
 
+  // --------------------------------------------------------- summer games
+
+  /// "U-21", "U-19" or "U-23" for a youth team id, as the inbox's youth
+  /// lines name the side.
+  static String _levelText(int teamId) => switch (TeamId.levelOf(teamId)) {
+    TeamLevel.u21 => 'U-21',
+    TeamLevel.u23 => 'U-23',
+    _ => 'U-19',
+  };
+
+  /// Whether [cycle] of [careerId] plays the Summer Games (1.2.3): stamped
+  /// [SummerGames.kind] at its start, the career's setting on then.
+  Future<bool> summerGamesOn(int careerId, int cycle) => _ref
+      .read(competitionRepositoryProvider)
+      .hasWatchedDraw(careerId, cycle, SummerGames.kind);
+
+  /// Stamps [cycle] as playing the Summer Games when the career's setting
+  /// ([SummerGames.settingKind]) is on: at career creation and every
+  /// rollover, never in a cycle under way, so turning the setting on in an
+  /// old save takes effect from its next cycle.
+  Future<void> stampSummerGames(int careerId, int cycle) async {
+    final comp = _ref.read(competitionRepositoryProvider);
+    if (!await comp.hasWatchedDraw(careerId, 0, SummerGames.settingKind)) {
+      return;
+    }
+    await comp.markDrawWatched(careerId, cycle, SummerGames.kind);
+  }
+
+  /// The field of [year]'s tournament as it was settled when the U-21
+  /// championships qualified it: the host and the direct places (the
+  /// play-off's winner joins them). Null before then.
+  Future<SummerGamesField?> summerField(int careerId, int year) async {
+    final rows = await _ref
+        .read(competitionRepositoryProvider)
+        .watchedKindsWithPrefix(SummerGamesField.prefixOf(year));
+    for (final r in rows) {
+      if (r.careerId != careerId) continue;
+      final field = SummerGamesField.decode(r.kind);
+      if (field != null) return field;
+    }
+    return null;
+  }
+
+  /// Qualifies [cycle]'s tournament once the U-21 championships of the
+  /// summer before are over (or, in a world that played none, from the New
+  /// Year of the tournament): the host, each confederation's places from
+  /// its championship's finishing order, and the intercontinental play-off,
+  /// drawn as a fixture of its own in March. Without a play-off the groups
+  /// are drawn at once.
+  Future<void> _spawnSummerGames(
+    Career career,
+    _World world,
+    int cycle,
+    Map<YouthEdition, List<YouthMatch>> byEdition,
+  ) async {
+    final year = SummerGames.yearOf(cycle);
+    final e = SummerGames.edition(year);
+    if (byEdition.containsKey(e)) return;
+    if (!await summerGamesOn(career.id, cycle)) return;
+    final feederYear = SummerGames.feederYearOf(cycle);
+    final feeders = <Confederation, List<YouthMatch>>{
+      for (final entry in byEdition.entries)
+        if (entry.key.kind == YouthCompKind.u21 &&
+            entry.key.year == feederYear &&
+            entry.key.confederation != null)
+          entry.key.confederation!: entry.value,
+    };
+    final done =
+        feeders.isNotEmpty &&
+        feeders.values.every(
+          (fs) => fs.any((f) => f.stage == YouthStage.finalMatch && f.played),
+        );
+    if (!done && career.inGameDate.isBefore(DateTime(year))) return;
+    final seed = career.rngSeed;
+    final strength = _entrants(world, YouthCompKind.summerGames, year, seed);
+    final worldByStrength =
+        [
+          for (final list in strength.values) ...list,
+        ]..sort((a, b) {
+          final x = _strength(world, b, e, seed);
+          final y = _strength(world, a, e, seed);
+          return x != y ? x.compareTo(y) : a.compareTo(b);
+        });
+    final host = SummerGames.hostFor(year, world.byId.values, seed);
+    if (host == null) return;
+    final field = SummerGames.allocate(
+      host: host,
+      finishing: {
+        for (final entry in feeders.entries)
+          entry.key: [
+            for (final t in YouthCompetitions.finishingOrder([
+              for (final f in entry.value)
+                if (f.stage != YouthStage.qualifying) f,
+            ]))
+              TeamId.nationOf(t),
+          ],
+      },
+      byStrength: {
+        for (final entry in strength.entries)
+          entry.key: [for (final t in entry.value) TeamId.nationOf(t)],
+      },
+      worldByStrength: [for (final t in worldByStrength) TeamId.nationOf(t)],
+    );
+    await _ref
+        .read(competitionRepositoryProvider)
+        .markDrawWatched(
+          career.id,
+          cycle,
+          SummerGamesField(
+            year: year,
+            host: host,
+            direct: field.direct,
+          ).encode(),
+        );
+    if (field.playoff case final po?) {
+      await _repo.addFixtures(career.id, cycle, e, [
+        (
+          stage: YouthStage.playoff,
+          group: null,
+          matchday: 1,
+          date: SummerGames.playoffDate(year),
+          home: TeamId.of(po.$1, TeamLevel.u23),
+          away: TeamId.of(po.$2, TeamLevel.u23),
+        ),
+      ]);
+      return;
+    }
+    await _drawSummerGames(career, world, cycle, e, host, field.direct);
+  }
+
+  /// The finals' four groups of [nations] (the host heading group A, the
+  /// rest by pots on their strength), three matchdays in late July.
+  Future<void> _drawSummerGames(
+    Career career,
+    _World world,
+    int cycle,
+    YouthEdition e,
+    int host,
+    List<int> nations,
+  ) async {
+    final seed = career.rngSeed;
+    final teams =
+        [
+          for (final n in nations)
+            if (n >= 1 && n <= TeamId.maxNationId) TeamId.of(n, TeamLevel.u23),
+        ]..sort((a, b) {
+          final x = _strength(world, b, e, seed);
+          final y = _strength(world, a, e, seed);
+          return x != y ? x.compareTo(y) : a.compareTo(b);
+        });
+    final rng = YouthMatchSim.rngFor(seed, e.key.hashCode).fork(7);
+    final groups = SummerGames.drawGroups(
+      teams,
+      TeamId.of(host, TeamLevel.u23),
+      rng,
+    );
+    await _repo.addFixtures(
+      career.id,
+      cycle,
+      e,
+      YouthCompetitions.groupFixtures(
+        groups: groups,
+        dates: SummerGames.groupDates(e.year),
+        twice: false,
+        stage: YouthStage.group,
+        rng: rng.fork(3),
+      ),
+    );
+  }
+
+  /// The Summer Games after the play-off: the draw, the groups, the
+  /// quarter-finals (A1-B2, C1-D2, B1-A2, D1-C2), the semi-finals, then the
+  /// bronze match and the final together, and the medals.
+  Future<void> _progressSummerGames(
+    Career career,
+    _World world,
+    int cycle,
+    YouthEdition e,
+    List<YouthMatch> fs,
+  ) async {
+    List<YouthMatch> stage(String s) => [
+      for (final f in fs)
+        if (f.stage == s) f,
+    ]..sort((a, b) => a.matchday.compareTo(b.matchday));
+    final group = stage(YouthStage.group);
+    if (group.isEmpty) {
+      final po = stage(YouthStage.playoff);
+      if (po.any((f) => !f.played)) return;
+      final field = await summerField(career.id, e.year);
+      if (field == null) return;
+      await _drawSummerGames(career, world, cycle, e, field.host, [
+        ...field.direct,
+        for (final f in po) TeamId.nationOf(f.winner ?? f.home),
+      ]);
+      return;
+    }
+    if (group.any((f) => !f.played)) return;
+    final qf = stage(YouthStage.quarterFinal);
+    if (qf.isEmpty) {
+      await _addKnockout(
+        career,
+        cycle,
+        e,
+        YouthStage.quarterFinal,
+        YouthCompetitions.firstKnockoutPairs(_groupTables(group)),
+      );
+      return;
+    }
+    final sf = stage(YouthStage.semiFinal);
+    if (sf.isEmpty) {
+      if (qf.any((f) => !f.played)) return;
+      await _addKnockout(
+        career,
+        cycle,
+        e,
+        YouthStage.semiFinal,
+        YouthCompetitions.nextPairs([for (final f in qf) f.winner ?? f.home]),
+      );
+      return;
+    }
+    final fin = stage(YouthStage.finalMatch);
+    final bronze = stage(YouthStage.bronze);
+    if (fin.isEmpty) {
+      if (sf.any((f) => !f.played)) return;
+      await _addKnockout(career, cycle, e, YouthStage.bronze, [
+        if (sf.length == 2)
+          (sf[0].loser ?? sf[0].away, sf[1].loser ?? sf[1].away),
+      ]);
+      await _addKnockout(
+        career,
+        cycle,
+        e,
+        YouthStage.finalMatch,
+        YouthCompetitions.nextPairs([for (final f in sf) f.winner ?? f.home]),
+      );
+      return;
+    }
+    if (fin.any((f) => !f.played) || bronze.any((f) => !f.played)) return;
+    await _fileSummerMedals(career, world, e, fin.first, bronze.firstOrNull);
+  }
+
+  /// The medals of [e]: on the senior roll of honour ([SummerGames.name],
+  /// so every trophy cabinet and honours list reads them, by nation), and
+  /// in the news, once.
+  Future<void> _fileSummerMedals(
+    Career career,
+    _World world,
+    YouthEdition e,
+    YouthMatch fin,
+    YouthMatch? bronze,
+  ) async {
+    final comp = _ref.read(competitionRepositoryProvider);
+    if (await comp.hasHonour(career.id, SummerGames.name, e.year)) return;
+    final goldTeam = fin.winner ?? fin.home;
+    final gold = TeamId.nationOf(goldTeam);
+    final silver = TeamId.nationOf(fin.loser ?? fin.away);
+    final third = bronze == null
+        ? null
+        : TeamId.nationOf(bronze.winner ?? bronze.home);
+    final field = await summerField(career.id, e.year);
+    final champIsHome = fin.home == goldTeam;
+    await comp.recordHonour(
+      careerId: career.id,
+      year: e.year,
+      competition: SummerGames.name,
+      championId: gold,
+      runnerUpId: silver,
+      thirdId: third,
+      hostId: field?.host,
+      hostIds: [?field?.host],
+      finalHomeScore: champIsHome ? fin.homeScore : fin.awayScore,
+      finalAwayScore: champIsHome ? fin.awayScore : fin.homeScore,
+    );
+    String name(int? id) => id == null ? '' : (world.byId[id]?.name ?? '');
+    final mine = career.nationId;
+    final medal = mine == gold
+        ? MsgKey.summerGamesGold
+        : mine == silver
+        ? MsgKey.summerGamesSilver
+        : mine == third
+        ? MsgKey.summerGamesBronze
+        : null;
+    final key = 'summerGames:medals:${e.year}';
+    if ((await comp.messageKeys(career.id)).contains(key)) return;
+    await comp.addTextMessage(
+      l: _ref.read(appLocalizationsProvider),
+      careerId: career.id,
+      dedupKey: key,
+      category: medal == null ? 'champion' : 'triumph',
+      title: medal == null
+          ? MsgText(MsgKey.msgSummerGamesMedalsTitle, ['${e.year}'])
+          : MsgText(MsgKey.msgSummerGamesOwnMedalTitle, [
+              name(mine),
+              MsgText(medal),
+              '${e.year}',
+            ]),
+      body: MsgText(MsgKey.msgSummerGamesMedalsBody, [
+        name(gold),
+        name(silver),
+        name(third),
+      ]),
+      year: e.year,
+    );
+  }
+
+  /// The manager's Summer Games side for [f]: the squad he named (else the
+  /// one his assistant would, [SummerGames.autoSquad]), less its own banned
+  /// and the men hurt anywhere, in its own tactic or the senior side's.
+  Future<_Side> _summerSide(Career career, int teamId, YouthMatch f) async {
+    final year = f.edition.year;
+    final years = CareerService.agingYears(career);
+    int born(Player p) => YouthEligibility.birthYear(p, years);
+    var pool = const <Player>[];
+    try {
+      pool =
+          _batch?.summerPool ??
+          await _read(summerGamesPoolProvider(career.id).future);
+    } on Object catch (e, st) {
+      AppLog.error('summer games side', e, st);
+    }
+    final db = _ref.read(appDatabaseProvider);
+    final named = await DriftSquadRepository(
+      db,
+      team: teamId,
+    ).callUps(career.id);
+    final squad = named.isNotEmpty
+        ? [
+            for (final p in pool)
+              if (named.contains(p.id)) p,
+          ]
+        : SummerGames.autoSquad(pool, year, born);
+    final absent =
+        await DriftAbsenceRepository(
+          db,
+          team: teamId,
+        ).withInjuriesElsewhere(
+          career.id,
+          carry: _ref.read(youthInjuriesCarryOverProvider),
+        );
+    final available = [
+      for (final p in squad)
+        if (absent[p.id]?.isAvailable ?? true) p,
+    ];
+    final own = await DriftTacticsRepository(
+      db,
+      team: teamId,
+    ).tacticForCareer(career.id);
+    final senior =
+        await _ref.read(tacticsRepositoryProvider).tacticForCareer(career.id) ??
+        Tactic(formation: Formation.f433, lineup: List<int?>.filled(11, null));
+    final plan =
+        own ??
+        YouthTacticResolver.resolve(
+          senior: senior,
+          own: null,
+          source: YouthTacticSource.senior,
+          youthLineup: List<int?>.filled(11, null),
+        );
+    return _Side(
+      plan: plan,
+      xi: youthEleven(plan: plan, available: available, useLineup: own != null),
+      available: available,
+      bestXi: youthEleven(
+        plan: plan,
+        available: SummerGames.autoSquad(pool, year, born),
+      ),
+      bonus: 0,
+      devMultiplier: 1,
+      playedBy: YouthPlayedBy.assistant,
+      promoteBars: const {},
+      seniorSquad: const {},
+    );
+  }
+
+  /// A world Summer Games side's eleven: its under-23s (the youth pyramid's
+  /// [young] and the senior pool's) and its three best over-age men.
+  Future<List<Player>> _summerOpponentXi(
+    Career career,
+    int nationId,
+    int year,
+    List<Player> young,
+  ) async {
+    final years = CareerService.agingYears(career);
+    int born(Player p) => YouthEligibility.birthYear(p, years);
+    final seniors = await _ref
+        .read(playerRepositoryProvider)
+        .byNation(
+          nationId,
+          agingYears: years,
+          saveSeed: career.rngSeed,
+          careerId: career.id,
+        );
+    final seen = <int>{};
+    final pool = <Player>[
+      for (final p in [...young, ...seniors])
+        if (seen.add(p.id)) p,
+    ];
+    return _eleven(
+      Formation.f433,
+      SummerGames.autoSquad(pool, year, born),
+    );
+  }
+
   // ----------------------------------------------------------------- play
 
   Future<void> _play(
@@ -920,6 +1350,9 @@ class YouthSeasonService {
     double multiplier,
   ) async {
     if (!_ref.read(youthDevelopmentProvider) || r.lineup.isEmpty) return;
+    // The Summer Games' side is no academy side: its men grow with their
+    // own sides.
+    if (TeamId.levelOf(r.teamId) == TeamLevel.u23) return;
     final focusOf = await _focusMultiplier(career);
     await _repo.addDevCredits(
       career.id,
@@ -1130,7 +1563,7 @@ class YouthSeasonService {
     ];
     if (hurt.isEmpty) return;
     final names = {for (final p in senior.pool) p.id: p.name};
-    final level = TeamId.levelOf(r.teamId) == TeamLevel.u21 ? 'U-21' : 'U-19';
+    final level = _levelText(r.teamId);
     final l = _ref.read(appLocalizationsProvider);
     final f = await _repo.byId(r.fixtureId);
     final comp = _ref.read(competitionRepositoryProvider);
@@ -1172,6 +1605,12 @@ class YouthSeasonService {
     required String playedBy,
   }) async {
     final teams = _ref.read(youthTeamRepositoryProvider);
+    // The Summer Games' side is the manager's: its matches are his news, on
+    // the tournament's own page, never a coach's report.
+    if (TeamId.levelOf(r.teamId) == TeamLevel.u23) {
+      await _repo.markReportSeen(f.id);
+      return;
+    }
     final setup = await teams.setup(career.id, r.teamId);
     if (setup.mutesReportOf(playedBy)) {
       await _repo.markReportSeen(f.id);
@@ -1183,7 +1622,7 @@ class YouthSeasonService {
     final names = await _names(career, r);
     String name(int? id) => id == null ? '' : (names[id] ?? '');
     final opponent = world.byId[TeamId.nationOf(r.opponentId)]?.name ?? '';
-    final level = TeamId.levelOf(r.teamId) == TeamLevel.u21 ? 'U-21' : 'U-19';
+    final level = _levelText(r.teamId);
     final scorers = [for (final id in r.scorers) name(id)].join(', ');
     final hurt = [for (final id in r.injuries.keys) name(id)].join(', ');
     final comp = _ref.read(competitionRepositoryProvider);
@@ -1272,6 +1711,9 @@ class YouthSeasonService {
     YouthMatch f,
     bool forceAssistant,
   ) async {
+    if (TeamId.levelOf(teamId) == TeamLevel.u23) {
+      return _summerSide(career, teamId, f);
+    }
     final teamRepo = _ref.read(youthTeamRepositoryProvider);
     final setup = await teamRepo.setup(career.id, teamId);
     final coachRuns = setup.runBy == YouthRunBy.coach;
@@ -1466,7 +1908,12 @@ class _Reads {
     required this.coachTier,
     required this.senior,
     this.focus = YouthFocus.balanced,
+    this.summerPool,
   });
+
+  /// The Summer Games' pool (`summerGamesPoolProvider`); null in a cycle
+  /// without them.
+  final List<Player>? summerPool;
 
   final YouthPoolsState? pools;
   final List<YouthSquad> squads;
@@ -1547,6 +1994,7 @@ MsgKey youthCompetitionMsgKey(YouthCompKind kind) => switch (kind) {
   YouthCompKind.u21 => MsgKey.compYouthU21,
   YouthCompKind.u19 => MsgKey.compYouthU19,
   YouthCompKind.worldU20 => MsgKey.compWorldU20,
+  YouthCompKind.summerGames => MsgKey.compSummerGames,
 };
 
 /// The youth championships' service (see [YouthSeasonService]).

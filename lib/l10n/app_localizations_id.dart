@@ -24281,4 +24281,102 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'Untuk mencalonkan diri sendiri:';
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Pesta Olahraga Musim Panas';
+
+  @override
+  String get summerGamesGold => 'Emas';
+
+  @override
+  String get summerGamesSilver => 'Perak';
+
+  @override
+  String get summerGamesBronze => 'Perunggu';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Pesta Olahraga Musim Panas $year: medali';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Pesta Olahraga Musim Panas $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Emas: $gold. Perak: $silver. Perunggu: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Undian Pesta Olahraga Musim Panas';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: enam belas tim U-23 dalam empat grup';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad =>
+      'Pilih skuad untuk Pesta Olahraga Musim Panas';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'Pemain U-23 dan paling banyak $max pemain senior, total 18';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Pemain senior: $count dari $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Senior';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Paling banyak $max pemain senior.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Turnamen sepak bola Pesta Olahraga Musim Panas: setiap empat tahun, 16 tim U-23 dengan paling banyak $max pemain senior per tim. Tidak dihitung untuk peringkat dunia.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Sepak bola Pesta Olahraga Musim Panas nonaktif di karier ini. Aktifkan di Pengaturan: dimulai pada siklus berikutnya.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Sepak bola Pesta Olahraga Musim Panas dimulai pada siklus berikutnya.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Tuan rumah dan tim terbaik kejuaraan kontinental U-21 $year lolos.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Pilih skuad';
+
+  @override
+  String get summerGamesNotQualified => 'Timmu tidak lolos ke edisi ini.';
+
+  @override
+  String get summerGamesNoHistory => 'Belum ada edisi yang dimainkan.';
+
+  @override
+  String get settingsCareerHeading => 'Karier ini';
+
+  @override
+  String get settingsSummerGamesTitle =>
+      'Sepak bola Pesta Olahraga Musim Panas';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'Turnamen U-23 setiap empat tahun, dua tahun setelah Kejuaraan Dunia. Perubahan berlaku mulai siklus berikutnya.';
 }

@@ -24595,4 +24595,101 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'Aby kandydować samodzielnie:';
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Igrzyska Letnie';
+
+  @override
+  String get summerGamesGold => 'Złoto';
+
+  @override
+  String get summerGamesSilver => 'Srebro';
+
+  @override
+  String get summerGamesBronze => 'Brąz';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Igrzyska Letnie $year: medale';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Igrzyska Letnie $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Złoto: $gold. Srebro: $silver. Brąz: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Losowanie Igrzysk Letnich';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: szesnaście drużyn U-23 w czterech grupach';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => 'Powołaj kadrę na Igrzyska Letnie';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'Zawodnicy U-23 i najwyżej $max starszych, razem 18';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Starsi zawodnicy: $count z $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Ponad limit wieku';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Najwyżej $max starszych zawodników.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Turniej piłkarski Igrzysk Letnich: co cztery lata 16 drużyn U-23, każda z najwyżej $max starszymi zawodnikami. Nie liczy się do rankingu światowego.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Piłka nożna na Igrzyskach Letnich jest w tej karierze wyłączona. Włącz ją w Ustawieniach: zacznie się od następnego cyklu.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Piłka nożna na Igrzyskach Letnich zacznie się od następnego cyklu.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Awansują gospodarz i najlepsze drużyny kontynentalnych mistrzostw U-21 $year.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Powołaj kadrę';
+
+  @override
+  String get summerGamesNotQualified =>
+      'Twoja drużyna nie zakwalifikowała się do tej edycji.';
+
+  @override
+  String get summerGamesNoHistory => 'Nie rozegrano jeszcze żadnej edycji.';
+
+  @override
+  String get settingsCareerHeading => 'Ta kariera';
+
+  @override
+  String get settingsSummerGamesTitle => 'Piłka nożna na Igrzyskach Letnich';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'Turniej U-23 co cztery lata, dwa lata po mistrzostwach świata. Zmiana obowiązuje od następnego cyklu.';
 }

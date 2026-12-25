@@ -24426,4 +24426,102 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'Para mag-bid nang mag-isa:';
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Palarong Pantag-init';
+
+  @override
+  String get summerGamesGold => 'Ginto';
+
+  @override
+  String get summerGamesSilver => 'Pilak';
+
+  @override
+  String get summerGamesBronze => 'Tanso';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Palarong Pantag-init $year: ang mga medalya';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Palarong Pantag-init $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Ginto: $gold. Pilak: $silver. Tanso: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Bunutan ng Palarong Pantag-init';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: labing-anim na koponang U-23 sa apat na grupo';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad =>
+      'Piliin ang squad para sa Palarong Pantag-init';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'Mga U-23 at hanggang $max na lampas sa edad, 18 lahat';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Lampas sa edad: $count sa $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Lampas sa edad';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Hanggang $max na manlalarong lampas sa edad lang.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Ang paligsahan sa football ng Palarong Pantag-init: tuwing apat na taon, 16 na koponang U-23 na may hanggang $max na manlalarong lampas sa edad bawat isa. Hindi ito binibilang sa world ranking.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Naka-off ang football ng Palarong Pantag-init sa career na ito. I-on ito sa Settings: magsisimula ito sa susunod na cycle.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Magsisimula ang football ng Palarong Pantag-init sa susunod na cycle.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Pasok ang host at ang pinakamahuhusay na koponan ng mga kontinental na kampeonatong U-21 ng $year.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Piliin ang squad';
+
+  @override
+  String get summerGamesNotQualified =>
+      'Hindi nakapasok ang koponan mo sa edisyong ito.';
+
+  @override
+  String get summerGamesNoHistory => 'Wala pang edisyong nalaro.';
+
+  @override
+  String get settingsCareerHeading => 'Ang career na ito';
+
+  @override
+  String get settingsSummerGamesTitle => 'Football ng Palarong Pantag-init';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'Paligsahang U-23 tuwing apat na taon, dalawang taon pagkatapos ng World Championship. Ang pagbabago ay may bisa simula sa susunod na cycle.';
 }

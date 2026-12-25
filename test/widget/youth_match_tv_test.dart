@@ -66,6 +66,7 @@ MatchPreview youthPreview(TeamLevel level) {
   final suffix = switch (level) {
     TeamLevel.u21 => ' U-21',
     TeamLevel.u19 => ' U-19',
+    TeamLevel.u23 => ' U-23',
     TeamLevel.senior => '',
   };
   Nation side(String code) {

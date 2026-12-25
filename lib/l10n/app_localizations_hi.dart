@@ -24281,4 +24281,101 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'अकेले बोली लगाने के लिए:';
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'ग्रीष्मकालीन खेल';
+
+  @override
+  String get summerGamesGold => 'स्वर्ण';
+
+  @override
+  String get summerGamesSilver => 'रजत';
+
+  @override
+  String get summerGamesBronze => 'कांस्य';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'ग्रीष्मकालीन खेल $year: पदक';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · ग्रीष्मकालीन खेल $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'स्वर्ण: $gold। रजत: $silver। कांस्य: $bronze।';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'ग्रीष्मकालीन खेलों का ड्रॉ';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: चार ग्रुप में सोलह U-23 टीमें';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => 'ग्रीष्मकालीन खेलों के लिए टीम चुनें';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'U-23 खिलाड़ी और अधिकतम $max अधिक उम्र वाले, कुल 18';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'अधिक उम्र वाले खिलाड़ी: $max में से $count';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'अधिक उम्र';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'अधिकतम $max अधिक उम्र वाले खिलाड़ी।';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'ग्रीष्मकालीन खेलों का फ़ुटबॉल टूर्नामेंट: हर चार साल में 16 U-23 टीमें, हर टीम में अधिकतम $max अधिक उम्र वाले खिलाड़ी। यह विश्व रैंकिंग में नहीं गिना जाता।';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'इस करियर में ग्रीष्मकालीन खेलों का फ़ुटबॉल बंद है। इसे सेटिंग्स में चालू करें: यह अगले चक्र से शुरू होगा।';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'ग्रीष्मकालीन खेलों का फ़ुटबॉल अगले चक्र से शुरू होगा।';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'मेज़बान और $year की महाद्वीपीय U-21 चैंपियनशिप की सबसे अच्छी टीमें क्वालिफ़ाई करती हैं।';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'टीम चुनें';
+
+  @override
+  String get summerGamesNotQualified =>
+      'आपकी टीम इस संस्करण के लिए क्वालिफ़ाई नहीं कर पाई।';
+
+  @override
+  String get summerGamesNoHistory => 'अभी तक कोई संस्करण नहीं खेला गया।';
+
+  @override
+  String get settingsCareerHeading => 'यह करियर';
+
+  @override
+  String get settingsSummerGamesTitle => 'ग्रीष्मकालीन खेलों का फ़ुटबॉल';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'हर चार साल में होने वाला U-23 टूर्नामेंट, विश्व चैंपियनशिप के दो साल बाद। बदलाव अगले चक्र से लागू होता है।';
 }

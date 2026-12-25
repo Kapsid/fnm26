@@ -33,6 +33,7 @@ class TacticsHost {
     this.maxSquad,
     this.youthCutYear,
     this.youthSeasonYear,
+    this.maxOverAge,
     bool? squadTab,
   }) : _squadTab = squadTab;
 
@@ -81,6 +82,20 @@ class TacticsHost {
   /// off his age. Null for the senior side.
   final int? youthSeasonYear;
 
+  /// The most over-age men the squad may name (the Summer Games' side,
+  /// 1.2.3: born before [youthCutYear]); null for every other side, which
+  /// names nobody past its cut-off.
+  final int? maxOverAge;
+
+  /// Whether [p] is one of the Summer Games side's over-age men: born
+  /// before the cut-off. Always false for any other side.
+  bool isOverAge(Player p) {
+    final cut = youthCutYear;
+    final season = youthSeasonYear;
+    if (maxOverAge == null || cut == null || season == null) return false;
+    return season - p.age < cut;
+  }
+
   /// The birth year of [p] when he is older than the youth side's name
   /// says (21 and up for the U-21, 19 and up for the U-19) yet eligible:
   /// the cut-off is a birth year fixed for the whole two-year cycle, as in
@@ -92,7 +107,9 @@ class TacticsHost {
     final nominal = switch (team) {
       TeamLevel.u21 => 21,
       TeamLevel.u19 => 19,
-      TeamLevel.senior => null,
+      // The Summer Games' side marks its over-age men itself (see
+      // [summerGamesYear]).
+      TeamLevel.senior || TeamLevel.u23 => null,
     };
     if (nominal == null || p.age < nominal) return null;
     return season - p.age;
@@ -173,6 +190,8 @@ Widget? teamSwitcherFor(
 }) {
   final host = ref.watch(tacticsHostProvider);
   if (!host.career || !ref.watch(youthTeamsEnabledProvider)) return null;
+  // The Summer Games' side is reached from its tournament, not switched to.
+  if (host.team == TeamLevel.u23) return null;
   // The hub's call-up event (`event`, `cycle`) rides along to every side
   // and back, so the senior squad confirmed after a look at a youth side
   // still retires the event and returns to the hub.

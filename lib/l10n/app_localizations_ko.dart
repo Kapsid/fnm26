@@ -23616,4 +23616,99 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => '단독 유치를 하려면:';
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => '하계 경기대회';
+
+  @override
+  String get summerGamesGold => '금';
+
+  @override
+  String get summerGamesSilver => '은';
+
+  @override
+  String get summerGamesBronze => '동';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return '하계 경기대회 $year: 메달';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · 하계 경기대회 $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return '금: $gold. 은: $silver. 동: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => '하계 경기대회 조 추첨';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: U-23 16개 팀, 4개 조';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => '하계 경기대회 명단 발표';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'U-23 선수와 최대 $max명의 와일드카드, 총 18명';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return '와일드카드: $count/$max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => '와일드카드';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return '와일드카드는 최대 $max명입니다.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return '하계 경기대회 축구: 4년마다 U-23 16개 팀이 팀당 최대 $max명의 와일드카드와 함께 출전한다. 세계 랭킹에는 반영되지 않는다.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      '이 커리어에서는 하계 경기대회 축구가 꺼져 있습니다. 설정에서 켜면 다음 사이클부터 시작합니다.';
+
+  @override
+  String get summerGamesNextCycleNote => '하계 경기대회 축구는 다음 사이클부터 시작합니다.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return '개최국과 $year년 대륙별 U-21 선수권 상위 팀이 본선에 오른다.';
+  }
+
+  @override
+  String get summerGamesNameSquad => '명단 발표';
+
+  @override
+  String get summerGamesNotQualified => '당신의 팀은 이번 대회 본선에 오르지 못했다.';
+
+  @override
+  String get summerGamesNoHistory => '아직 열린 대회가 없다.';
+
+  @override
+  String get settingsCareerHeading => '이 커리어';
+
+  @override
+  String get settingsSummerGamesTitle => '하계 경기대회 축구';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      '4년마다, 세계 선수권 2년 뒤에 열리는 U-23 대회. 변경은 다음 사이클부터 적용됩니다.';
 }

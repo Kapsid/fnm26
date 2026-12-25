@@ -24225,4 +24225,101 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'Để đăng cai một mình:';
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Đại hội Thể thao Mùa hè';
+
+  @override
+  String get summerGamesGold => 'Vàng';
+
+  @override
+  String get summerGamesSilver => 'Bạc';
+
+  @override
+  String get summerGamesBronze => 'Đồng';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Đại hội Thể thao Mùa hè $year: các tấm huy chương';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Đại hội Thể thao Mùa hè $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Vàng: $gold. Bạc: $silver. Đồng: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Bốc thăm Đại hội Thể thao Mùa hè';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: mười sáu đội U-23 chia bốn bảng';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad =>
+      'Chọn đội hình dự Đại hội Thể thao Mùa hè';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'Cầu thủ U-23 và tối đa $max cầu thủ quá tuổi, tổng cộng 18';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Cầu thủ quá tuổi: $count/$max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Quá tuổi';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Tối đa $max cầu thủ quá tuổi.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Giải bóng đá của Đại hội Thể thao Mùa hè: bốn năm một lần, 16 đội U-23, mỗi đội tối đa $max cầu thủ quá tuổi. Không tính vào bảng xếp hạng thế giới.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Bóng đá Đại hội Thể thao Mùa hè đang tắt trong sự nghiệp này. Bật trong Cài đặt: bắt đầu từ chu kỳ tiếp theo.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Bóng đá Đại hội Thể thao Mùa hè bắt đầu từ chu kỳ tiếp theo.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Đội chủ nhà và các đội mạnh nhất của các giải vô địch châu lục U-21 năm $year giành vé.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Chọn đội hình';
+
+  @override
+  String get summerGamesNotQualified => 'Đội của bạn không giành vé dự kỳ này.';
+
+  @override
+  String get summerGamesNoHistory => 'Chưa có kỳ nào được tổ chức.';
+
+  @override
+  String get settingsCareerHeading => 'Sự nghiệp này';
+
+  @override
+  String get settingsSummerGamesTitle => 'Bóng đá Đại hội Thể thao Mùa hè';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'Giải U-23 bốn năm một lần, hai năm sau Giải vô địch thế giới. Thay đổi có hiệu lực từ chu kỳ tiếp theo.';
 }

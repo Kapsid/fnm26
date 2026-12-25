@@ -24359,4 +24359,101 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'Untuk membida sendirian:';
+
+  @override
+  String get teamU23Label => 'B-23';
+
+  @override
+  String get compSummerGames => 'Sukan Musim Panas';
+
+  @override
+  String get summerGamesGold => 'Emas';
+
+  @override
+  String get summerGamesSilver => 'Perak';
+
+  @override
+  String get summerGamesBronze => 'Gangsa';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Sukan Musim Panas $year: pingat';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Sukan Musim Panas $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Emas: $gold. Perak: $silver. Gangsa: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Cabutan Sukan Musim Panas';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: enam belas pasukan B-23 dalam empat kumpulan';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => 'Pilih skuad untuk Sukan Musim Panas';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'Pemain B-23 dan paling banyak $max pemain senior, jumlah 18';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Pemain senior: $count daripada $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Senior';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Paling banyak $max pemain senior.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Kejohanan bola sepak Sukan Musim Panas: setiap empat tahun, 16 pasukan B-23 dengan paling banyak $max pemain senior setiap satu. Tidak dikira dalam ranking dunia.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Bola sepak Sukan Musim Panas dimatikan dalam kerjaya ini. Hidupkan dalam Tetapan: ia bermula pada kitaran seterusnya.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Bola sepak Sukan Musim Panas bermula pada kitaran seterusnya.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Tuan rumah dan pasukan terbaik kejohanan benua B-21 $year layak.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Pilih skuad';
+
+  @override
+  String get summerGamesNotQualified =>
+      'Pasukan anda tidak layak ke edisi ini.';
+
+  @override
+  String get summerGamesNoHistory => 'Belum ada edisi dimainkan.';
+
+  @override
+  String get settingsCareerHeading => 'Kerjaya ini';
+
+  @override
+  String get settingsSummerGamesTitle => 'Bola sepak Sukan Musim Panas';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'Kejohanan B-23 setiap empat tahun, dua tahun selepas Kejohanan Dunia. Perubahan berkuat kuasa mulai kitaran seterusnya.';
 }

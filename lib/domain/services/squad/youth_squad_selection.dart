@@ -14,6 +14,7 @@ import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/squad/squad_selection.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
+import 'package:fnm/domain/services/youth/summer_games.dart';
 
 /// A youth side's squad for a window.
 typedef YouthSquadPick = ({
@@ -40,6 +41,7 @@ abstract final class YouthSquadSelection {
   static int squadSize(TeamLevel level) => switch (level) {
     TeamLevel.u21 => 23,
     TeamLevel.u19 => 20,
+    TeamLevel.u23 => SummerGames.squadSize,
     TeamLevel.senior => throw ArgumentError.value(level, 'level'),
   };
 

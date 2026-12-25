@@ -37304,6 +37304,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To bid alone:'**
   String get hostBidAloneNeeds;
+
+  /// The Summer Games side's short name (under 23).
+  ///
+  /// In en, this message translates to:
+  /// **'U-23'**
+  String get teamU23Label;
+
+  /// The game's own name for the multi-sport summer event whose football tournament it plays. Never the real event's name or trademark.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer Games'**
+  String get compSummerGames;
+
+  /// Summer Games: the gold medal (first place).
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get summerGamesGold;
+
+  /// Summer Games: the silver medal (second place).
+  ///
+  /// In en, this message translates to:
+  /// **'Silver'**
+  String get summerGamesSilver;
+
+  /// Summer Games: the bronze medal (third place).
+  ///
+  /// In en, this message translates to:
+  /// **'Bronze'**
+  String get summerGamesBronze;
+
+  /// Inbox title when a Summer Games tournament is over.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer Games {year}: the medals'**
+  String msgSummerGamesMedalsTitle(String year);
+
+  /// Inbox title when the manager's nation won a Summer Games medal. {medal} is Gold, Silver or Bronze.
+  ///
+  /// In en, this message translates to:
+  /// **'{nation}: {medal} · Summer Games {year}'**
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year);
+
+  /// Inbox body: who won each medal.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold: {gold}. Silver: {silver}. Bronze: {bronze}.'**
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze);
+
+  /// Hub button: watch the Summer Games group draw.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer Games draw'**
+  String get hubEventSummerGamesDraw;
+
+  /// Line under the draw button.
+  ///
+  /// In en, this message translates to:
+  /// **'{year}: sixteen under-23 sides in four groups'**
+  String hubEventSummerGamesDrawSub(String year);
+
+  /// Hub button: name the squad for the Summer Games.
+  ///
+  /// In en, this message translates to:
+  /// **'Name your Summer Games squad'**
+  String get hubEventSummerGamesSquad;
+
+  /// Line under the squad button: the squad rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Under-23s and up to {max} over-age players, 18 in all'**
+  String hubEventSummerGamesSquadSub(int max);
+
+  /// Call-ups: how many over-age players (older than the under-23 cut-off) are named.
+  ///
+  /// In en, this message translates to:
+  /// **'Over-age players: {count} of {max}'**
+  String summerGamesOverAgeCount(int count, int max);
+
+  /// Call-ups: tag on a player older than the under-23 cut-off.
+  ///
+  /// In en, this message translates to:
+  /// **'Over-age'**
+  String get summerGamesOverAgeTag;
+
+  /// Call-ups: refused when one more over-age player is named.
+  ///
+  /// In en, this message translates to:
+  /// **'No more than {max} over-age players.'**
+  String summerGamesTooManyOverAge(int max);
+
+  /// Summer Games page: what the tournament is.
+  ///
+  /// In en, this message translates to:
+  /// **'The football tournament of the Summer Games: every four years, 16 under-23 sides with up to {max} over-age players each. It does not count toward the world ranking.'**
+  String summerGamesAbout(int max);
+
+  /// Summer Games page: the career has the setting off.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer Games football is off in this career. Turn it on in Settings: it starts from the next cycle.'**
+  String get summerGamesOffNote;
+
+  /// Summer Games page: the setting is on but the current cycle has no tournament.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer Games football starts from the next cycle.'**
+  String get summerGamesNextCycleNote;
+
+  /// Summer Games page: how sides qualify.
+  ///
+  /// In en, this message translates to:
+  /// **'The host and the best sides of the {year} continental U-21 championships qualify.'**
+  String summerGamesQualifyingNote(String year);
+
+  /// Summer Games page: button to the call-up screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Name your squad'**
+  String get summerGamesNameSquad;
+
+  /// Summer Games page: the manager's side is not in this edition.
+  ///
+  /// In en, this message translates to:
+  /// **'Your side did not qualify for this edition.'**
+  String get summerGamesNotQualified;
+
+  /// Summer Games page: no edition played yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No edition has been played yet.'**
+  String get summerGamesNoHistory;
+
+  /// Settings: heading over the open career's own settings.
+  ///
+  /// In en, this message translates to:
+  /// **'This career'**
+  String get settingsCareerHeading;
+
+  /// Settings: switch for the Summer Games football tournament.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer Games football'**
+  String get settingsSummerGamesTitle;
+
+  /// Settings: what the Summer Games switch does.
+  ///
+  /// In en, this message translates to:
+  /// **'An under-23 tournament every four years, two years after the World Championship. A change takes effect from the next cycle.'**
+  String get settingsSummerGamesBlurb;
 }
 
 class _AppLocalizationsDelegate

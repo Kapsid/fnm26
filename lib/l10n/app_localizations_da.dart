@@ -24384,4 +24384,101 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'For at byde alene:';
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Sommerlegene';
+
+  @override
+  String get summerGamesGold => 'Guld';
+
+  @override
+  String get summerGamesSilver => 'Sølv';
+
+  @override
+  String get summerGamesBronze => 'Bronze';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Sommerlegene $year: medaljerne';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Sommerlegene $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Guld: $gold. Sølv: $silver. Bronze: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Lodtrækning til Sommerlegene';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: seksten U23-hold i fire grupper';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => 'Udtag truppen til Sommerlegene';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'U23-spillere og højst $max overårige, 18 i alt';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Overårige: $count af $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Overårig';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Højst $max overårige spillere.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Sommerlegenes fodboldturnering: hvert fjerde år, 16 U23-hold med højst $max overårige spillere hver. Den tæller ikke med på verdensranglisten.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Fodbold ved Sommerlegene er slået fra i denne karriere. Slå det til under Indstillinger: det starter fra næste cyklus.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Fodbold ved Sommerlegene starter fra næste cyklus.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Værtslandet og de bedste hold fra de kontinentale U21-mesterskaber $year kvalificerer sig.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Udtag truppen';
+
+  @override
+  String get summerGamesNotQualified =>
+      'Dit hold kvalificerede sig ikke til denne udgave.';
+
+  @override
+  String get summerGamesNoHistory => 'Der er endnu ikke spillet nogen udgave.';
+
+  @override
+  String get settingsCareerHeading => 'Denne karriere';
+
+  @override
+  String get settingsSummerGamesTitle => 'Fodbold ved Sommerlegene';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'En U23-turnering hvert fjerde år, to år efter verdensmesterskabet. En ændring gælder fra næste cyklus.';
 }

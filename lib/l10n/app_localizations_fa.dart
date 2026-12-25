@@ -24353,4 +24353,101 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'برای میزبانی انفرادی:';
+
+  @override
+  String get teamU23Label => 'زیر ۲۳';
+
+  @override
+  String get compSummerGames => 'بازی‌های تابستانی';
+
+  @override
+  String get summerGamesGold => 'طلا';
+
+  @override
+  String get summerGamesSilver => 'نقره';
+
+  @override
+  String get summerGamesBronze => 'برنز';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'بازی‌های تابستانی $year: مدال‌ها';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · بازی‌های تابستانی $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'طلا: $gold. نقره: $silver. برنز: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'قرعه‌کشی بازی‌های تابستانی';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: شانزده تیم زیر ۲۳ سال در چهار گروه';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad =>
+      'فهرست تیم برای بازی‌های تابستانی را اعلام کن';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'بازیکنان زیر ۲۳ سال و حداکثر $max بازیکن بزرگسال، در مجموع ۱۸ نفر';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'بازیکنان بزرگسال: $count از $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'بزرگسال';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'حداکثر $max بازیکن بزرگسال.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'مسابقات فوتبال بازی‌های تابستانی: هر چهار سال، ۱۶ تیم زیر ۲۳ سال که هر کدام حداکثر $max بازیکن بزرگسال دارند. در رده‌بندی جهانی حساب نمی‌شود.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'فوتبال بازی‌های تابستانی در این دوران مربیگری خاموش است. آن را در تنظیمات روشن کن: از دوره بعد شروع می‌شود.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'فوتبال بازی‌های تابستانی از دوره بعد شروع می‌شود.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'میزبان و بهترین تیم‌های قهرمانی‌های قاره‌ای امیدهای سال $year راه پیدا می‌کنند.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'اعلام فهرست';
+
+  @override
+  String get summerGamesNotQualified => 'تیم تو به این دوره راه پیدا نکرد.';
+
+  @override
+  String get summerGamesNoHistory => 'هنوز هیچ دوره‌ای برگزار نشده است.';
+
+  @override
+  String get settingsCareerHeading => 'این دوران مربیگری';
+
+  @override
+  String get settingsSummerGamesTitle => 'فوتبال بازی‌های تابستانی';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'مسابقاتی زیر ۲۳ سال هر چهار سال، دو سال پس از قهرمانی جهان. تغییر از دوره بعد اعمال می‌شود.';
 }

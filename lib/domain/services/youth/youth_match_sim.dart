@@ -30,8 +30,13 @@ abstract final class YouthMatchSim {
   static SeededRng rngFor(int saveSeed, int fixtureId) =>
       SeededRng.forFixture(saveSeed ^ salt, fixtureId);
 
-  /// How far below its senior anchor a nation's youth side plays.
-  static int youthGap(TeamLevel level) => level == TeamLevel.u21 ? 8 : 12;
+  /// How far below its senior anchor a nation's youth side plays: the
+  /// Summer Games' under-23s, with their three over-age men, the closest.
+  static int youthGap(TeamLevel level) => switch (level) {
+    TeamLevel.u23 => 5,
+    TeamLevel.u21 => 8,
+    _ => 12,
+  };
 
   /// The size of a generation's swing either way, in points.
   static const int generationSwing = 5;
@@ -374,8 +379,7 @@ class YouthMatchReport {
   }
 
   /// [r] as a stored rating: one decimal, between 1 and 10.
-  static double roundRating(double r) =>
-      (r.clamp(1.0, 10.0) * 10).round() / 10;
+  static double roundRating(double r) => (r.clamp(1.0, 10.0) * 10).round() / 10;
 
   final int fixtureId;
 

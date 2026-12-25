@@ -24830,4 +24830,102 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get hostBidAloneNeeds => 'Pentru o candidatură individuală:';
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Jocurile de Vară';
+
+  @override
+  String get summerGamesGold => 'Aur';
+
+  @override
+  String get summerGamesSilver => 'Argint';
+
+  @override
+  String get summerGamesBronze => 'Bronz';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Jocurile de Vară $year: medaliile';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Jocurile de Vară $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Aur: $gold. Argint: $silver. Bronz: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Tragerea la sorți a Jocurilor de Vară';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: șaisprezece echipe U-23 în patru grupe';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad =>
+      'Convoacă lotul pentru Jocurile de Vară';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'Jucători U-23 și cel mult $max peste limita de vârstă, 18 în total';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Peste limita de vârstă: $count din $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Peste limita de vârstă';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Cel mult $max jucători peste limita de vârstă.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Turneul de fotbal al Jocurilor de Vară: la fiecare patru ani, 16 echipe U-23 cu cel mult $max jucători peste limita de vârstă fiecare. Nu contează pentru clasamentul mondial.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Fotbalul la Jocurile de Vară este oprit în această carieră. Pornește-l din Setări: începe din ciclul următor.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Fotbalul la Jocurile de Vară începe din ciclul următor.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Se califică gazda și cele mai bune echipe ale campionatelor continentale U-21 din $year.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Convoacă lotul';
+
+  @override
+  String get summerGamesNotQualified =>
+      'Echipa ta nu s-a calificat la această ediție.';
+
+  @override
+  String get summerGamesNoHistory => 'Încă nu s-a disputat nicio ediție.';
+
+  @override
+  String get settingsCareerHeading => 'Această carieră';
+
+  @override
+  String get settingsSummerGamesTitle => 'Fotbal la Jocurile de Vară';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'Un turneu U-23 la fiecare patru ani, la doi ani după Campionatul Mondial. Schimbarea se aplică din ciclul următor.';
 }
