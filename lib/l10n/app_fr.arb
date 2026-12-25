@@ -6206,5 +6206,12 @@
   "summerGamesNoHistory": "Aucune édition n'a encore été jouée.",
   "settingsCareerHeading": "Cette carrière",
   "settingsSummerGamesTitle": "Football des Jeux d'été",
-  "settingsSummerGamesBlurb": "Un tournoi U-23 tous les quatre ans, deux ans après le Championnat du monde. Un changement s'applique à partir du prochain cycle."
+  "settingsSummerGamesBlurb": "Un tournoi U-23 tous les quatre ans, deux ans après le Championnat du monde. Un changement s'applique à partir du prochain cycle.",
+  "matchAggregateShort": "Cumul {home}–{away}",
+  "matchAggregateLabel": "Cumul",
+  "matchFirstLegScore": "Match aller {score}",
+  "matchTieRule": "À égalité au cumul : prolongation, puis tirs au but",
+  "matchTieThrough": "{code} se qualifie",
+  "matchTieThroughPens": "{code} se qualifie aux tirs au but {a}–{b}",
+  "matchTieThroughAet": "{code} se qualifie après prolongation"
 }

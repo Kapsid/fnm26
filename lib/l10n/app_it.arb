@@ -6206,5 +6206,12 @@
   "summerGamesNoHistory": "Nessuna edizione ancora disputata.",
   "settingsCareerHeading": "Questa carriera",
   "settingsSummerGamesTitle": "Calcio ai Giochi estivi",
-  "settingsSummerGamesBlurb": "Un torneo U-23 ogni quattro anni, due anni dopo il Campionato del mondo. La modifica vale dal prossimo ciclo."
+  "settingsSummerGamesBlurb": "Un torneo U-23 ogni quattro anni, due anni dopo il Campionato del mondo. La modifica vale dal prossimo ciclo.",
+  "matchAggregateShort": "Tot. {home}–{away}",
+  "matchAggregateLabel": "Totale",
+  "matchFirstLegScore": "Andata {score}",
+  "matchTieRule": "In parità nel totale: supplementari, poi rigori",
+  "matchTieThrough": "{code} passa il turno",
+  "matchTieThroughPens": "{code} passa ai rigori {a}–{b}",
+  "matchTieThroughAet": "{code} passa dopo i supplementari"
 }

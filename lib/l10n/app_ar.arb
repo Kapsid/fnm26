@@ -6206,5 +6206,12 @@
   "summerGamesNoHistory": "لم تُلعب أي نسخة بعد.",
   "settingsCareerHeading": "هذه المسيرة",
   "settingsSummerGamesTitle": "كرة القدم في الألعاب الصيفية",
-  "settingsSummerGamesBlurb": "بطولة تحت 23 سنة كل أربع سنوات، بعد عامين من بطولة العالم. يسري التغيير من الدورة التالية."
+  "settingsSummerGamesBlurb": "بطولة تحت 23 سنة كل أربع سنوات، بعد عامين من بطولة العالم. يسري التغيير من الدورة التالية.",
+  "matchAggregateShort": "مجموع ⁦{home}–{away}⁩",
+  "matchAggregateLabel": "المجموع",
+  "matchFirstLegScore": "الذهاب ⁦{score}⁩",
+  "matchTieRule": "عند التعادل في المجموع: وقت إضافي ثم ركلات الترجيح",
+  "matchTieThrough": "تأهل {code}",
+  "matchTieThroughPens": "تأهل {code} بركلات الترجيح ⁦{a}–{b}⁩",
+  "matchTieThroughAet": "تأهل {code} بعد الوقت الإضافي"
 }

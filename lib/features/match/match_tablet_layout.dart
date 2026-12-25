@@ -217,7 +217,8 @@ class _MatchTabletLayout extends StatelessWidget {
   /// its own aspect; the room it does not need is left below.
   Widget _tv() => LayoutBuilder(
     builder: (context, c) {
-      const header = MatchTvHeader.height;
+      final tv = tvHeader;
+      final header = tv is MatchTvHeader ? tv.heightNow : MatchTvHeader.height;
       final band = momentum == null ? 0.0 : _momentumBand;
       final w = math.max<double>(
         0,

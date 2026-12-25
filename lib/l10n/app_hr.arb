@@ -6206,5 +6206,12 @@
   "summerGamesNoHistory": "Još nije odigrano nijedno izdanje.",
   "settingsCareerHeading": "Ova karijera",
   "settingsSummerGamesTitle": "Nogomet na Ljetnim igrama",
-  "settingsSummerGamesBlurb": "Turnir do 23 godine svake četiri godine, dvije godine nakon Svjetskog prvenstva. Promjena vrijedi od sljedećeg ciklusa."
+  "settingsSummerGamesBlurb": "Turnir do 23 godine svake četiri godine, dvije godine nakon Svjetskog prvenstva. Promjena vrijedi od sljedećeg ciklusa.",
+  "matchAggregateShort": "Ukupno {home}–{away}",
+  "matchAggregateLabel": "Ukupno",
+  "matchFirstLegScore": "1. utakmica {score}",
+  "matchTieRule": "Neriješeno ukupno: produžeci, zatim jedanaesterci",
+  "matchTieThrough": "Prolazi {code}",
+  "matchTieThroughPens": "Prolazi {code} nakon jedanaesteraca {a}–{b}",
+  "matchTieThroughAet": "Prolazi {code} nakon produžetaka"
 }

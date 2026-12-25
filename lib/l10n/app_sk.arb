@@ -6206,5 +6206,12 @@
   "summerGamesNoHistory": "Zatiaľ sa nehral žiadny ročník.",
   "settingsCareerHeading": "Táto kariéra",
   "settingsSummerGamesTitle": "Futbal na Letných hrách",
-  "settingsSummerGamesBlurb": "Turnaj do 23 rokov každé štyri roky, dva roky po majstrovstvách sveta. Zmena platí od budúceho cyklu."
+  "settingsSummerGamesBlurb": "Turnaj do 23 rokov každé štyri roky, dva roky po majstrovstvách sveta. Zmena platí od budúceho cyklu.",
+  "matchAggregateShort": "Spolu {home}–{away}",
+  "matchAggregateLabel": "Spolu",
+  "matchFirstLegScore": "1. zápas {score}",
+  "matchTieRule": "Pri rovnosti skóre: predĺženie, potom penalty",
+  "matchTieThrough": "Postupuje {code}",
+  "matchTieThroughPens": "Postupuje {code} po penaltách {a}–{b}",
+  "matchTieThroughAet": "Postupuje {code} po predĺžení"
 }

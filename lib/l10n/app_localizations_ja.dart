@@ -23718,4 +23718,35 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get settingsSummerGamesBlurb =>
       '4年に一度、世界選手権の2年後に行われるU-23の大会。変更は次のサイクルから反映されます。';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return '合計 $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => '2試合合計';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return '第1戦 $score';
+  }
+
+  @override
+  String get matchTieRule => '合計同点なら延長戦、その後PK戦';
+
+  @override
+  String matchTieThrough(String code) {
+    return '$codeが勝ち抜け';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return '$codeがPK戦$a–$bで勝ち抜け';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return '$codeが延長戦で勝ち抜け';
+  }
 }

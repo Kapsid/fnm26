@@ -24900,4 +24900,36 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get settingsSummerGamesBlurb =>
       'Turnir do 23 godine svake četiri godine, dvije godine nakon Svjetskog prvenstva. Promjena vrijedi od sljedećeg ciklusa.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'Ukupno $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'Ukupno';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return '1. utakmica $score';
+  }
+
+  @override
+  String get matchTieRule =>
+      'Neriješeno ukupno: produžeci, zatim jedanaesterci';
+
+  @override
+  String matchTieThrough(String code) {
+    return 'Prolazi $code';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return 'Prolazi $code nakon jedanaesteraca $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return 'Prolazi $code nakon produžetaka';
+  }
 }

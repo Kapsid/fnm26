@@ -38045,5 +38045,67 @@
   "settingsSummerGamesBlurb": "An under-23 tournament every four years, two years after the World Championship. A change takes effect from the next cycle.",
   "@settingsSummerGamesBlurb": {
     "description": "Settings: what the Summer Games switch does."
+  },
+  "matchAggregateShort": "AGG {home}–{away}",
+  "@matchAggregateShort": {
+    "description": "A second leg's live score bar and schedule rows: the tie's aggregate (both legs), seen from this match's sides. Very short; the abbreviation of 'aggregate' as broadcasts write it.",
+    "placeholders": {
+      "home": {
+        "type": "int"
+      },
+      "away": {
+        "type": "int"
+      }
+    }
+  },
+  "matchAggregateLabel": "Aggregate",
+  "@matchAggregateLabel": {
+    "description": "The full-time card of a second leg: the word before the tie's aggregate score ('AGGREGATE 3–2'). Shown in capitals."
+  },
+  "matchFirstLegScore": "1st leg {score}",
+  "@matchFirstLegScore": {
+    "description": "Schedule rows and hub cards for a second leg still to play: the first leg's score, own side first ('1ST LEG 2–1'). Shown in capitals. Very short.",
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "matchTieRule": "Level on aggregate: extra time, then penalties",
+  "@matchTieRule": {
+    "description": "Match preview of a second leg: what happens when the tie is level on aggregate after the second leg (there is no away-goals rule). Shown in capitals."
+  },
+  "matchTieThrough": "{code} go through",
+  "@matchTieThrough": {
+    "description": "The full-time card of a second leg: the side (3-letter code) that won the tie and goes to the next round. Shown in capitals.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "matchTieThroughPens": "{code} through on pens {a}–{b}",
+  "@matchTieThroughPens": {
+    "description": "The full-time card of a second leg: the side (3-letter code) that won the tie on a penalty shootout, with the shootout score (winner first). Shown in capitals.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "matchTieThroughAet": "{code} through after extra time",
+  "@matchTieThroughAet": {
+    "description": "The full-time card of a second leg: the side (3-letter code) that won the tie in extra time. Shown in capitals.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
   }
 }

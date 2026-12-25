@@ -6206,5 +6206,12 @@
   "summerGamesNoHistory": "ยังไม่มีการแข่งขันครั้งใด",
   "settingsCareerHeading": "อาชีพนี้",
   "settingsSummerGamesTitle": "ฟุตบอลมหกรรมกีฬาฤดูร้อน",
-  "settingsSummerGamesBlurb": "การแข่งขัน U-23 ทุกสี่ปี สองปีหลังชิงแชมป์โลก การเปลี่ยนแปลงมีผลตั้งแต่รอบถัดไป"
+  "settingsSummerGamesBlurb": "การแข่งขัน U-23 ทุกสี่ปี สองปีหลังชิงแชมป์โลก การเปลี่ยนแปลงมีผลตั้งแต่รอบถัดไป",
+  "matchAggregateShort": "รวม {home}–{away}",
+  "matchAggregateLabel": "สกอร์รวม",
+  "matchFirstLegScore": "นัดแรก {score}",
+  "matchTieRule": "สกอร์รวมเสมอ: ต่อเวลาพิเศษ แล้วดวลจุดโทษ",
+  "matchTieThrough": "{code} ผ่านเข้ารอบ",
+  "matchTieThroughPens": "{code} ผ่านเข้ารอบด้วยการดวลจุดโทษ {a}–{b}",
+  "matchTieThroughAet": "{code} ผ่านเข้ารอบหลังต่อเวลาพิเศษ"
 }

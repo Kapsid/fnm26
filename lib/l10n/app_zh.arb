@@ -6206,5 +6206,12 @@
   "summerGamesNoHistory": "尚未举办过任何一届。",
   "settingsCareerHeading": "本生涯",
   "settingsSummerGamesTitle": "夏季运动会足球",
-  "settingsSummerGamesBlurb": "每四年一届的U23赛事，在世界锦标赛两年后举行。更改从下一周期起生效。"
+  "settingsSummerGamesBlurb": "每四年一届的U23赛事，在世界锦标赛两年后举行。更改从下一周期起生效。",
+  "matchAggregateShort": "总比分 {home}–{away}",
+  "matchAggregateLabel": "总比分",
+  "matchFirstLegScore": "首回合 {score}",
+  "matchTieRule": "总比分持平：加时赛，然后点球大战",
+  "matchTieThrough": "{code} 晋级",
+  "matchTieThroughPens": "{code} 点球 {a}–{b} 晋级",
+  "matchTieThroughAet": "{code} 加时晋级"
 }

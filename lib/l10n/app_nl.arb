@@ -6206,5 +6206,12 @@
   "summerGamesNoHistory": "Er is nog geen editie gespeeld.",
   "settingsCareerHeading": "Deze carrière",
   "settingsSummerGamesTitle": "Voetbal op de Zomerspelen",
-  "settingsSummerGamesBlurb": "Een U-23-toernooi elke vier jaar, twee jaar na het WK. Een wijziging geldt vanaf de volgende cyclus."
+  "settingsSummerGamesBlurb": "Een U-23-toernooi elke vier jaar, twee jaar na het WK. Een wijziging geldt vanaf de volgende cyclus.",
+  "matchAggregateShort": "Tot. {home}–{away}",
+  "matchAggregateLabel": "Totaal",
+  "matchFirstLegScore": "Heenduel {score}",
+  "matchTieRule": "Gelijk over twee duels: verlenging, dan strafschoppen",
+  "matchTieThrough": "{code} gaat door",
+  "matchTieThroughPens": "{code} gaat door na strafschoppen {a}–{b}",
+  "matchTieThroughAet": "{code} gaat door na verlenging"
 }

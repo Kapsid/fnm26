@@ -24599,4 +24599,35 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get settingsSummerGamesBlurb =>
       'Paligsahang U-23 tuwing apat na taon, dalawang taon pagkatapos ng World Championship. Ang pagbabago ay may bisa simula sa susunod na cycle.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'Agg $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'Aggregate';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return 'Unang leg $score';
+  }
+
+  @override
+  String get matchTieRule => 'Tabla sa aggregate: extra time, saka penalties';
+
+  @override
+  String matchTieThrough(String code) {
+    return 'Pasok ang $code';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return 'Pasok ang $code sa penalties $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return 'Pasok ang $code matapos ang extra time';
+  }
 }

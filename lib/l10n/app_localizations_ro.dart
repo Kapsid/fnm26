@@ -25003,4 +25003,36 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get settingsSummerGamesBlurb =>
       'Un turneu U-23 la fiecare patru ani, la doi ani după Campionatul Mondial. Schimbarea se aplică din ciclul următor.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'Total $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'Total';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return 'Tur $score';
+  }
+
+  @override
+  String get matchTieRule =>
+      'Egalitate la general: prelungiri, apoi penalty-uri';
+
+  @override
+  String matchTieThrough(String code) {
+    return '$code se califică';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return '$code se califică la penalty-uri $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return '$code se califică după prelungiri';
+  }
 }

@@ -24598,4 +24598,35 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsSummerGamesBlurb =>
       'An under-23 tournament every four years, two years after the World Championship. A change takes effect from the next cycle.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'AGG $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'Aggregate';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return '1st leg $score';
+  }
+
+  @override
+  String get matchTieRule => 'Level on aggregate: extra time, then penalties';
+
+  @override
+  String matchTieThrough(String code) {
+    return '$code go through';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return '$code through on pens $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return '$code through after extra time';
+  }
 }

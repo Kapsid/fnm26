@@ -6206,5 +6206,12 @@
   "summerGamesNoHistory": "Nie rozegrano jeszcze żadnej edycji.",
   "settingsCareerHeading": "Ta kariera",
   "settingsSummerGamesTitle": "Piłka nożna na Igrzyskach Letnich",
-  "settingsSummerGamesBlurb": "Turniej U-23 co cztery lata, dwa lata po mistrzostwach świata. Zmiana obowiązuje od następnego cyklu."
+  "settingsSummerGamesBlurb": "Turniej U-23 co cztery lata, dwa lata po mistrzostwach świata. Zmiana obowiązuje od następnego cyklu.",
+  "matchAggregateShort": "Dwumecz {home}–{away}",
+  "matchAggregateLabel": "Dwumecz",
+  "matchFirstLegScore": "1. mecz {score}",
+  "matchTieRule": "Remis w dwumeczu: dogrywka, potem rzuty karne",
+  "matchTieThrough": "Awans: {code}",
+  "matchTieThroughPens": "Awans: {code}, karne {a}–{b}",
+  "matchTieThroughAet": "Awans: {code} po dogrywce"
 }

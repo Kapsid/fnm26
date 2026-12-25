@@ -24171,4 +24171,35 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get settingsSummerGamesBlurb =>
       'การแข่งขัน U-23 ทุกสี่ปี สองปีหลังชิงแชมป์โลก การเปลี่ยนแปลงมีผลตั้งแต่รอบถัดไป';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'รวม $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'สกอร์รวม';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return 'นัดแรก $score';
+  }
+
+  @override
+  String get matchTieRule => 'สกอร์รวมเสมอ: ต่อเวลาพิเศษ แล้วดวลจุดโทษ';
+
+  @override
+  String matchTieThrough(String code) {
+    return '$code ผ่านเข้ารอบ';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return '$code ผ่านเข้ารอบด้วยการดวลจุดโทษ $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return '$code ผ่านเข้ารอบหลังต่อเวลาพิเศษ';
+  }
 }

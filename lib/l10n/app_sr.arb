@@ -6206,5 +6206,12 @@
   "summerGamesNoHistory": "Још није одиграно ниједно издање.",
   "settingsCareerHeading": "Ова каријера",
   "settingsSummerGamesTitle": "Фудбал на Летњим играма",
-  "settingsSummerGamesBlurb": "Турнир до 23 године на сваке четири године, две године после Светског првенства. Промена важи од следећег циклуса."
+  "settingsSummerGamesBlurb": "Турнир до 23 године на сваке четири године, две године после Светског првенства. Промена важи од следећег циклуса.",
+  "matchAggregateShort": "Укупно {home}–{away}",
+  "matchAggregateLabel": "Укупно",
+  "matchFirstLegScore": "1. утакмица {score}",
+  "matchTieRule": "Нерешено укупно: продужеци, па пенали",
+  "matchTieThrough": "Пролази {code}",
+  "matchTieThroughPens": "Пролази {code} после пенала {a}–{b}",
+  "matchTieThroughAet": "Пролази {code} после продужетака"
 }

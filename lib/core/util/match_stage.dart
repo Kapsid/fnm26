@@ -170,7 +170,9 @@ abstract final class MatchStage {
     'AFFINAL' ||
     'OFINAL' => l.resultsStageFinal,
     'AQ4' => l.resultsStageFourthRound,
-    'AQ5L1' || 'AQ5L2' => l.resultsStageFifthRound,
+    // Asia's fifth round is two-legged like its first: each leg says so.
+    'AQ5L1' => '${l.resultsStageFifthRound}, ${l.matchTinyFirstLeg}',
+    'AQ5L2' => '${l.resultsStageFifthRound}, ${l.matchTinySecondLeg}',
     'EPL1' ||
     'AQPL1' ||
     'NPOL1' => '${l.resultsStagePlayoff}, ${l.matchTinyFirstLeg}',
@@ -505,12 +507,16 @@ abstract final class MatchStage {
       'OFINAL' => l.matchTinyFinal,
       'AQ4' => l.matchTinyFourthRound,
       'AQ5L1' ||
+      'AQ1L1' ||
+      'AQPL1' ||
       'EPL1' ||
       'NPOL1' ||
       'NQF1' ||
       'NPI1' ||
       'NAP1' => l.matchTinyFirstLeg,
       'AQ5L2' ||
+      'AQ1L2' ||
+      'AQPL2' ||
       'EPL2' ||
       'NPOL2' ||
       'NQF2' ||
@@ -562,7 +568,7 @@ abstract final class MatchStage {
       'FFINAL' => (competition: l.matchTinyClash, stage: null),
       'POSF' ||
       'POFINAL' => (competition: l.matchTinyPlayoff, stage: knockout(round)),
-      'EPSF' || 'EPFINAL' || 'EPL1' || 'EPL2' => (
+      'EPSF' || 'EPFINAL' || 'EPL1' || 'EPL2' || 'AQPL1' || 'AQPL2' => (
         competition: l.matchTinyQualifying(cup),
         stage: knockout(round),
       ),
@@ -573,6 +579,8 @@ abstract final class MatchStage {
       'AQ4' ||
       'AQ5L1' ||
       'AQ5L2' ||
+      'AQ1L1' ||
+      'AQ1L2' ||
       'OFINAL' => (
         competition: l.matchTinyQualifying(l.matchTinyWorld),
         stage: knockout(round),

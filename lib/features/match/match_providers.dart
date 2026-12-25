@@ -240,6 +240,7 @@ class MatchPreview {
     required this.ground,
     this.homeFans,
     this.secondLegMargin,
+    this.firstLeg,
     this.talkScaleByNation = const {},
     this.atmosphereScale = 1.0,
     this.shootoutWeights,
@@ -424,6 +425,22 @@ class MatchPreview {
   /// The first leg's margin a second leg ends level on (see [TwoLegged]),
   /// when this is a second leg whose first leg is in; else null.
   final int? secondLegMargin;
+
+  /// The first leg's score, when this is a second leg whose first leg is in;
+  /// else null. Turned round to THIS match's sides: [home] is what this
+  /// match's home side scored in the first leg (where it was the away side),
+  /// [away] what this match's away side scored. Display only: the engine
+  /// reads [secondLegMargin].
+  final ({int home, int away})? firstLeg;
+
+  /// The tie's aggregate with [home] and [away] scored in this match, seen
+  /// from this match's sides; null when this is no second leg with its first
+  /// leg in.
+  ({int home, int away})? aggregateWith(int home, int away) =>
+      switch (firstLeg) {
+        final f? => (home: f.home + home, away: f.away + away),
+        null => null,
+      };
 
   /// The ninety-minute margin (home less away) at which this match goes to
   /// extra time and penalties: level for a knockout, [secondLegMargin] for a
@@ -830,6 +847,7 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
   // A second leg goes to extra time when it leaves the tie level on
   // aggregate, so the engine is told the first leg's margin.
   int? secondLegMargin;
+  ({int home, int away})? firstLegScore;
   if (TwoLegged.isSecondLeg(fixture.round)) {
     final first = TwoLegged.firstLegAmong(fixture, [
       for (final c
@@ -843,6 +861,8 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
     ]);
     if (first != null && first.hasResult) {
       secondLegMargin = TwoLegged.levelMargin(first);
+      // The first leg was played the other way round.
+      firstLegScore = (home: first.awayScore!, away: first.homeScore!);
     }
   }
 
@@ -970,6 +990,7 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
     ground: ground,
     homeFans: fans?.band,
     secondLegMargin: secondLegMargin,
+    firstLeg: firstLegScore,
     talkScaleByNation: talkScaleByNation,
     atmosphereScale: atmosphereScale,
     shootoutWeights: shootoutWeights,

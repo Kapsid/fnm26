@@ -24899,4 +24899,35 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get settingsSummerGamesBlurb =>
       'Турнір U-23 раз на чотири роки, через два роки після чемпіонату світу. Зміна діє з наступного циклу.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'Сума $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'Сума';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return '1-й матч $score';
+  }
+
+  @override
+  String get matchTieRule => 'Нічия за сумою: додатковий час, потім пенальті';
+
+  @override
+  String matchTieThrough(String code) {
+    return 'Проходить $code';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return 'Проходить $code у серії пенальті $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return 'Проходить $code після додаткового часу';
+  }
 }

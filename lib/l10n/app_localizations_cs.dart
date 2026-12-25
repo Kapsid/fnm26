@@ -24938,4 +24938,35 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get settingsSummerGamesBlurb =>
       'Turnaj do 23 let každé čtyři roky, dva roky po mistrovství světa. Změna platí od příštího cyklu.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'Celkem $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'Celkem';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return '1. zápas $score';
+  }
+
+  @override
+  String get matchTieRule => 'Při rovnosti skóre: prodloužení, pak penalty';
+
+  @override
+  String matchTieThrough(String code) {
+    return 'Postupuje $code';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return 'Postupuje $code po penaltách $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return 'Postupuje $code po prodloužení';
+  }
 }

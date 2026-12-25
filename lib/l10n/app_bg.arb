@@ -6206,5 +6206,12 @@
   "summerGamesNoHistory": "Все още няма изиграно издание.",
   "settingsCareerHeading": "Тази кариера",
   "settingsSummerGamesTitle": "Футбол на Летните игри",
-  "settingsSummerGamesBlurb": "Турнир до 23 г. на всеки четири години, две години след Световното първенство. Промяната важи от следващия цикъл."
+  "settingsSummerGamesBlurb": "Турнир до 23 г. на всеки четири години, две години след Световното първенство. Промяната важи от следващия цикъл.",
+  "matchAggregateShort": "Общо {home}–{away}",
+  "matchAggregateLabel": "Общ резултат",
+  "matchFirstLegScore": "1-ви мач {score}",
+  "matchTieRule": "При равенство: продължения, после дузпи",
+  "matchTieThrough": "{code} продължава",
+  "matchTieThroughPens": "{code} продължава след дузпи {a}–{b}",
+  "matchTieThroughAet": "{code} продължава след продължения"
 }

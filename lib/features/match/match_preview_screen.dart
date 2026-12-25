@@ -214,6 +214,7 @@ class MatchPreviewScreen extends ConsumerWidget {
               // never be told about.
               if (p.career) SquadSetupWarning(careerId: careerId),
               p.headline(),
+              ...p.firstLeg(),
               const SizedBox(height: AppSpacing.lg),
               ...p.venue(),
               if (p.career) p.briefing() else p.opponent(),
@@ -357,6 +358,22 @@ class _PreviewParts {
     homeNationId: fixture.homeNationId,
     awayNationId: fixture.awayNationId,
   );
+
+  /// A second leg's first leg and the tie's rule, under the headline (see
+  /// [MatchFirstLegPanel]); nothing for any other match.
+  List<Widget> firstLeg() => switch (preview.firstLeg) {
+    final f? => [
+      const SizedBox(height: AppSpacing.md),
+      MatchFirstLegPanel(
+        // Played the other way round: this match's away side at home.
+        homeCode: code(fixture.awayNationId),
+        awayCode: code(fixture.homeNationId),
+        homeGoals: f.away,
+        awayGoals: f.home,
+      ),
+    ],
+    null => const [],
+  };
 
   // Head-to-head and the scouting report share one card as two tabs: they
   // were stacked, which pushed the starting XI (the thing the manager is
@@ -1147,6 +1164,109 @@ class _Tally extends StatelessWidget {
 /// for more of that width than English at every point: a longer word for the
 /// squad's overall, and a date that carries a full stop the English one does
 /// not.
+/// The preview of a second leg: a flat panel under the headline with the
+/// first leg as it was played ("1ST LEG [flag] NED 2–1 ENG [flag]", its home
+/// side first) over a 1 px rule, and under it the rule for a level tie
+/// ("LEVEL ON AGGREGATE: EXTRA TIME, THEN PENALTIES": no away goals).
+///
+/// Where the score does not fit beside its label (a narrow phone at a large
+/// text size) it takes a line of its own rather than be cut.
+class MatchFirstLegPanel extends StatelessWidget {
+  const MatchFirstLegPanel({
+    required this.homeCode,
+    required this.awayCode,
+    required this.homeGoals,
+    required this.awayGoals,
+    super.key,
+  });
+
+  /// The first leg's home and away side, and what each scored in it.
+  final String homeCode;
+  final String awayCode;
+  final int homeGoals;
+  final int awayGoals;
+
+  static const Key panelKey = Key('preview.firstLeg');
+  static const Key scoreKey = Key('preview.firstLeg.score');
+
+  static const Color _silver = Color(0xFFC9CDD2);
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final mono = AppTypography.labelSmall.copyWith(
+      fontFamily: AppFonts.mono,
+      fontSize: 10,
+      letterSpacing: 0.5,
+      height: 1.4,
+      color: AppColors.onSurfaceVariant,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
+    // A scoreline reads home left, away right in every language, its codes
+    // saying which side is which.
+    final score = Directionality(
+      textDirection: TextDirection.ltr,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FlagDisc(homeCode, size: 14),
+          const SizedBox(width: 4),
+          Flexible(
+            child: Text(
+              '$homeCode $homeGoals–$awayGoals $awayCode',
+              key: scoreKey,
+              maxLines: 1,
+              softWrap: false,
+              overflow: TextOverflow.ellipsis,
+              style: mono.copyWith(fontSize: 12, color: AppColors.onSurface),
+            ),
+          ),
+          const SizedBox(width: 4),
+          FlagDisc(awayCode, size: 14),
+        ],
+      ),
+    );
+    return Container(
+      key: panelKey,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.sm,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceContainerLow,
+        border: Border.all(color: AppColors.outlineVariant),
+        borderRadius: AppRadii.smAll,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: 2,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                l.matchTinyFirstLeg.capsIn(l.localeName),
+                style: mono.copyWith(color: AppColors.outline),
+              ),
+              score,
+            ],
+          ),
+          Container(
+            height: 1,
+            margin: const EdgeInsets.symmetric(vertical: 6),
+            color: AppColors.outlineVariant,
+          ),
+          Text(
+            l.matchTieRule.capsIn(l.localeName),
+            style: mono.copyWith(color: _silver),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class MatchHeadline extends StatelessWidget {
   const MatchHeadline({
     required this.homeCode,

@@ -6206,5 +6206,12 @@
   "summerGamesNoHistory": "Aún no se ha jugado ninguna edición.",
   "settingsCareerHeading": "Esta carrera",
   "settingsSummerGamesTitle": "Fútbol de los Juegos de Verano",
-  "settingsSummerGamesBlurb": "Un torneo sub-23 cada cuatro años, dos años después del Campeonato del Mundo. El cambio se aplica desde el próximo ciclo."
+  "settingsSummerGamesBlurb": "Un torneo sub-23 cada cuatro años, dos años después del Campeonato del Mundo. El cambio se aplica desde el próximo ciclo.",
+  "matchAggregateShort": "Global {home}–{away}",
+  "matchAggregateLabel": "Global",
+  "matchFirstLegScore": "Ida {score}",
+  "matchTieRule": "Empate en el global: prórroga y luego penaltis",
+  "matchTieThrough": "{code} se clasifica",
+  "matchTieThroughPens": "{code} se clasifica en los penaltis {a}–{b}",
+  "matchTieThroughAet": "{code} se clasifica en la prórroga"
 }
