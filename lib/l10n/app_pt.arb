@@ -6158,7 +6158,7 @@
   "youthPyramidDescending": "Decrescente",
   "scheduleYouthCompU21": "Continental Sub-21",
   "scheduleYouthCompU19": "Continental Sub-19",
-  "scheduleYouthCompWorldU20": "Mundial Sub-20",
+  "scheduleYouthCompWorldU20": "Campeonato Mundial Sub-20",
   "hubStadiumGates": "{count, plural, =1{Bilheteira de 1 jogo em casa} other{Bilheteira de {count} jogos em casa}}",
   "hubStadiumMatchdayCosts": "Custos de organização dos jogos",
   "hubStadiumUpkeep": "Manutenção dos estádios",

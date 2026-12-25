@@ -24472,7 +24472,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get scheduleYouthCompU19 => 'Continental Sub-19';
 
   @override
-  String get scheduleYouthCompWorldU20 => 'Mundial Sub-20';
+  String get scheduleYouthCompWorldU20 => 'Campeonato Mundial Sub-20';
 
   @override
   String hubStadiumGates(int count) {
