@@ -9,6 +9,8 @@ import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
+import 'package:fnm/domain/services/competition/confed_playoffs.dart'
+    show TwoLegged;
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
 import 'package:fnm/domain/services/competition/finals_placeholder.dart';
@@ -104,6 +106,15 @@ Future<Set<String>> _knockoutsDrawn(
   }
   return out;
 }
+
+/// The first leg of [f], when [f] is a second leg whose first leg is on the
+/// schedule (both legs fall in one cycle); else null.
+Fixture? scheduleFirstLeg(ScheduleData d, Fixture f) =>
+    TwoLegged.isSecondLeg(f.round)
+    ? TwoLegged.firstLegAmong(f, [
+        for (final b in d.blocks) ...b.fixtures,
+      ])
+    : null;
 
 /// False while the draw that decides [f]'s opponent is unwatched.
 bool opponentKnown(ScheduleData d, Fixture f) =>

@@ -24562,4 +24562,35 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get settingsSummerGamesBlurb =>
       'Kejohanan B-23 setiap empat tahun, dua tahun selepas Kejohanan Dunia. Perubahan berkuat kuasa mulai kitaran seterusnya.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'Agregat $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'Agregat';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return 'Perlawanan 1 $score';
+  }
+
+  @override
+  String get matchTieRule => 'Agregat seri: masa tambahan, kemudian penalti';
+
+  @override
+  String matchTieThrough(String code) {
+    return '$code mara';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return '$code mara menerusi penalti $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return '$code mara selepas masa tambahan';
+  }
 }

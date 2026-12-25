@@ -24429,4 +24429,35 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get settingsSummerGamesBlurb =>
       'Giải U-23 bốn năm một lần, hai năm sau Giải vô địch thế giới. Thay đổi có hiệu lực từ chu kỳ tiếp theo.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'Tổng $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'Tổng tỉ số';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return 'Lượt đi $score';
+  }
+
+  @override
+  String get matchTieRule => 'Hòa tổng tỉ số: hiệp phụ, rồi luân lưu';
+
+  @override
+  String matchTieThrough(String code) {
+    return '$code đi tiếp';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return '$code đi tiếp sau luân lưu $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return '$code đi tiếp sau hiệp phụ';
+  }
 }

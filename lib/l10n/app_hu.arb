@@ -6215,5 +6215,12 @@
   "summerGamesNoHistory": "Még egy torna sem zajlott le.",
   "settingsCareerHeading": "Ez a karrier",
   "settingsSummerGamesTitle": "Labdarúgás a Nyári Játékokon",
-  "settingsSummerGamesBlurb": "Négyévente megrendezett U23-as torna, két évvel a világbajnokság után. A változás a következő ciklustól érvényes."
+  "settingsSummerGamesBlurb": "Négyévente megrendezett U23-as torna, két évvel a világbajnokság után. A változás a következő ciklustól érvényes.",
+  "matchAggregateShort": "Össz. {home}–{away}",
+  "matchAggregateLabel": "Összesítés",
+  "matchFirstLegScore": "1. meccs {score}",
+  "matchTieRule": "Összesítésben döntetlen: hosszabbítás, majd tizenegyesek",
+  "matchTieThrough": "{code} továbbjut",
+  "matchTieThroughPens": "{code} tizenegyesekkel továbbjut {a}–{b}",
+  "matchTieThroughAet": "{code} hosszabbítás után továbbjut"
 }

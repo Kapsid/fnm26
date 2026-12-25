@@ -6215,5 +6215,12 @@
   "summerGamesNoHistory": "Belum ada edisi dimainkan.",
   "settingsCareerHeading": "Kerjaya ini",
   "settingsSummerGamesTitle": "Bola sepak Sukan Musim Panas",
-  "settingsSummerGamesBlurb": "Kejohanan B-23 setiap empat tahun, dua tahun selepas Kejohanan Dunia. Perubahan berkuat kuasa mulai kitaran seterusnya."
+  "settingsSummerGamesBlurb": "Kejohanan B-23 setiap empat tahun, dua tahun selepas Kejohanan Dunia. Perubahan berkuat kuasa mulai kitaran seterusnya.",
+  "matchAggregateShort": "Agregat {home}–{away}",
+  "matchAggregateLabel": "Agregat",
+  "matchFirstLegScore": "Perlawanan 1 {score}",
+  "matchTieRule": "Agregat seri: masa tambahan, kemudian penalti",
+  "matchTieThrough": "{code} mara",
+  "matchTieThroughPens": "{code} mara menerusi penalti {a}–{b}",
+  "matchTieThroughAet": "{code} mara selepas masa tambahan"
 }

@@ -2783,7 +2783,14 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                 for (final e in goalsSoFar)
                   if (e.teamNationId != homeId) goalLine(e),
               ];
+              // A second leg's aggregate, this match's goals as they go in
+              // (the score's own tally: a goal under review is not in it).
+              final aggregate = preview.aggregateWith(homeScore, awayScore);
+              final aggregateLabel = aggregate == null
+                  ? null
+                  : l.matchAggregateShort(aggregate.home, aggregate.away);
               final scoreboard = MatchScoreboard(
+                aggregate: aggregateLabel,
                 homeCode: code(homeId),
                 awayCode: code(awayId),
                 homeName: name(homeId),
@@ -3125,6 +3132,16 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                     : null,
                 codeOf: code,
                 nameOf: name,
+                tieLine: ft && aggregate != null
+                    ? matchTieLine(
+                        l,
+                        aggregate: aggregate,
+                        homeCode: code(homeId),
+                        awayCode: code(awayId),
+                        outcome: knockout,
+                        rtl: Directionality.of(context) == TextDirection.rtl,
+                      )
+                    : null,
                 // The tablet's centre column already carries the score, so
                 // only the phone's Summary gets the scoreboard card.
                 homeId: tablet ? null : homeId,
@@ -3419,6 +3436,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                           homeNationId: homeId,
                           homeReds: homeReds,
                           awayReds: awayReds,
+                          aggregate: aggregateLabel,
                           ground: GroundStrip(
                             ground: preview.ground,
                             neutral: preview.neutralGround,
@@ -3693,6 +3711,51 @@ class _PitchFailed extends StatelessWidget {
 /// given the extra goal the stored result carries (see
 /// [Fixture.shownHomeScore]); the kicks are shown beside the score instead.
 @visibleForTesting
+/// The full-time card's footer for a second leg: the tie's aggregate and
+/// who goes through ("AGGREGATE 3–2 · ENG GO THROUGH", "AGGREGATE 3–3 · BIH
+/// THROUGH ON PENS 5–4", "... AFTER EXTRA TIME"). [outcome] is the second
+/// leg's extra time and shootout, when it had them.
+///
+/// The card mirrors in a right-to-left language (the home side on the
+/// right), so there the aggregate is written with both codes, in the card's
+/// own visual order: the away side's figure stands on the away side's side.
+/// No away-goals rule: a tie level after the second leg was settled in extra
+/// time or on penalties.
+String matchTieLine(
+  AppLocalizations l, {
+  required ({int home, int away}) aggregate,
+  required String homeCode,
+  required String awayCode,
+  required KnockoutOutcome? outcome,
+  required bool rtl,
+}) {
+  final (h, a) = (aggregate.home, aggregate.away);
+  final score = rtl ? '\u2066$awayCode $a–$h $homeCode\u2069' : '$h–$a';
+  final o = outcome;
+  final String? verdict;
+  if (o != null && o.wentToShootout) {
+    final home = o.homeWon;
+    verdict = l.matchTieThroughPens(
+      home ? homeCode : awayCode,
+      home ? o.homePens : o.awayPens,
+      home ? o.awayPens : o.homePens,
+    );
+  } else if (h != a) {
+    final winner = h > a ? homeCode : awayCode;
+    verdict = o != null && o.afterExtraTime
+        ? l.matchTieThroughAet(winner)
+        : l.matchTieThrough(winner);
+  } else {
+    // Level with no shootout: a replayed tie (no such two-legged round in
+    // this build); the aggregate alone.
+    verdict = null;
+  }
+  return [
+    '${l.matchAggregateLabel} $score',
+    ?verdict,
+  ].join(' · ').capsIn(l.localeName);
+}
+
 (int, int) fullTimeShownScore(MatchResult r, KnockoutOutcome? o) =>
     o == null ? (r.homeScore, r.awayScore) : (o.homeScore, o.awayScore);
 

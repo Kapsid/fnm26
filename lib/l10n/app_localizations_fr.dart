@@ -24793,4 +24793,36 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingsSummerGamesBlurb =>
       'Un tournoi U-23 tous les quatre ans, deux ans après le Championnat du monde. Un changement s\'applique à partir du prochain cycle.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'Cumul $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'Cumul';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return 'Match aller $score';
+  }
+
+  @override
+  String get matchTieRule =>
+      'À égalité au cumul : prolongation, puis tirs au but';
+
+  @override
+  String matchTieThrough(String code) {
+    return '$code se qualifie';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return '$code se qualifie aux tirs au but $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return '$code se qualifie après prolongation';
+  }
 }

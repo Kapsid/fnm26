@@ -217,20 +217,19 @@ class _BroadcastBoard extends StatelessWidget {
           )
         : null;
     final halfTime = b.halfTime;
+    final aggregate = b.aggregate;
     final foot = [
       if (scorers != null)
         Padding(
           padding: const EdgeInsets.only(top: AppSpacing.xs),
           child: scorers,
         ),
-      if (halfTime != null)
+      if (halfTime != null || aggregate != null)
         Padding(
           padding: const EdgeInsets.only(top: AppSpacing.xs),
-          child: Text(
-            halfTime,
-            textAlign: TextAlign.center,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          child: MatchHalfTimeLine(
+            halfTime: halfTime,
+            aggregate: aggregate,
             style: small,
           ),
         ),

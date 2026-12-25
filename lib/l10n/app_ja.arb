@@ -6215,5 +6215,12 @@
   "summerGamesNoHistory": "まだ大会は開催されていない。",
   "settingsCareerHeading": "このキャリア",
   "settingsSummerGamesTitle": "夏季競技大会のサッカー",
-  "settingsSummerGamesBlurb": "4年に一度、世界選手権の2年後に行われるU-23の大会。変更は次のサイクルから反映されます。"
+  "settingsSummerGamesBlurb": "4年に一度、世界選手権の2年後に行われるU-23の大会。変更は次のサイクルから反映されます。",
+  "matchAggregateShort": "合計 {home}–{away}",
+  "matchAggregateLabel": "2試合合計",
+  "matchFirstLegScore": "第1戦 {score}",
+  "matchTieRule": "合計同点なら延長戦、その後PK戦",
+  "matchTieThrough": "{code}が勝ち抜け",
+  "matchTieThroughPens": "{code}がPK戦{a}–{b}で勝ち抜け",
+  "matchTieThroughAet": "{code}が延長戦で勝ち抜け"
 }

@@ -6215,5 +6215,12 @@
   "summerGamesNoHistory": "Henüz hiçbir turnuva oynanmadı.",
   "settingsCareerHeading": "Bu kariyer",
   "settingsSummerGamesTitle": "Yaz Oyunları futbolu",
-  "settingsSummerGamesBlurb": "Dört yılda bir, Dünya Şampiyonası'ndan iki yıl sonra oynanan bir U-23 turnuvası. Değişiklik bir sonraki döngüden itibaren geçerlidir."
+  "settingsSummerGamesBlurb": "Dört yılda bir, Dünya Şampiyonası'ndan iki yıl sonra oynanan bir U-23 turnuvası. Değişiklik bir sonraki döngüden itibaren geçerlidir.",
+  "matchAggregateShort": "Toplam {home}–{away}",
+  "matchAggregateLabel": "Toplam",
+  "matchFirstLegScore": "İlk maç {score}",
+  "matchTieRule": "Toplamda eşitlik: uzatma, ardından penaltılar",
+  "matchTieThrough": "{code} tur atladı",
+  "matchTieThroughPens": "{code} penaltılarla tur atladı {a}–{b}",
+  "matchTieThroughAet": "{code} uzatmada tur atladı"
 }

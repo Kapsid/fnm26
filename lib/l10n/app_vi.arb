@@ -6215,5 +6215,12 @@
   "summerGamesNoHistory": "Chưa có kỳ nào được tổ chức.",
   "settingsCareerHeading": "Sự nghiệp này",
   "settingsSummerGamesTitle": "Bóng đá Đại hội Thể thao Mùa hè",
-  "settingsSummerGamesBlurb": "Giải U-23 bốn năm một lần, hai năm sau Giải vô địch thế giới. Thay đổi có hiệu lực từ chu kỳ tiếp theo."
+  "settingsSummerGamesBlurb": "Giải U-23 bốn năm một lần, hai năm sau Giải vô địch thế giới. Thay đổi có hiệu lực từ chu kỳ tiếp theo.",
+  "matchAggregateShort": "Tổng {home}–{away}",
+  "matchAggregateLabel": "Tổng tỉ số",
+  "matchFirstLegScore": "Lượt đi {score}",
+  "matchTieRule": "Hòa tổng tỉ số: hiệp phụ, rồi luân lưu",
+  "matchTieThrough": "{code} đi tiếp",
+  "matchTieThroughPens": "{code} đi tiếp sau luân lưu {a}–{b}",
+  "matchTieThroughAet": "{code} đi tiếp sau hiệp phụ"
 }

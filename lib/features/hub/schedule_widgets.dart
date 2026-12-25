@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
@@ -13,6 +14,8 @@ import 'package:fnm/core/util/bidi.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/core/util/match_stage.dart';
+import 'package:fnm/domain/services/competition/confed_playoffs.dart'
+    show TwoLegged;
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/entities/enums.dart';
@@ -51,6 +54,7 @@ String scheduleMetaLine(
   required String competition,
   String? groupName,
   bool withVenue = true,
+  Fixture? firstLeg,
 }) {
   final parts = <String>[
     competition,
@@ -58,9 +62,197 @@ String scheduleMetaLine(
       l.scheduleGroupTag(groupName),
     if (withVenue && !_neutral(f.round))
       if (f.homeNationId == nationId) l.scheduleHome else l.scheduleAway,
+    ?scheduleTieTag(l, f, firstLeg: firstLeg, nationId: nationId),
   ];
   return parts.join(' · ').capsIn(l.localeName);
 }
+
+/// A second leg's tie on its schedule line, the player's own side first like
+/// the row's score: "1st leg 2–1" while it is still to play, "AGG 3–2"
+/// once it is played. Null for any other match, or a second leg whose first
+/// leg is not in.
+///
+/// Held together as one piece (no break inside it), so on a narrow phone it
+/// moves to the next line whole rather than split from its score.
+String? scheduleTieTag(
+  AppLocalizations l,
+  Fixture f, {
+  required Fixture? firstLeg,
+  required int nationId,
+}) {
+  final first = firstLeg;
+  if (first == null || !first.hasResult || !TwoLegged.isSecondLeg(f.round)) {
+    return null;
+  }
+  final home = f.homeNationId == nationId;
+  final String tag;
+  if (f.hasResult) {
+    // A shootout's level score (the stored one credits the winner a goal),
+    // so a tie settled on penalties reads level, as it was.
+    final h = f.shownHomeScore! + first.awayScore!;
+    final a = f.shownAwayScore! + first.homeScore!;
+    tag = home ? l.matchAggregateShort(h, a) : l.matchAggregateShort(a, h);
+  } else {
+    // The first leg was played the other way round.
+    final mine = home ? first.awayScore! : first.homeScore!;
+    final theirs = home ? first.homeScore! : first.awayScore!;
+    tag = l.matchFirstLegScore('$mine–$theirs');
+  }
+  return _unbroken(tag);
+}
+
+/// A schedule row's or hub card's mono line, three lines at most (the rule
+/// both always had), with a second leg's tie on the end ([full], see
+/// [scheduleTieTag]) where the whole line still fits in those three. Where
+/// it does not (a long banner on a narrow phone at a large text size) the
+/// line is [bare], as it always was: the tie is left out whole rather than
+/// cut, and nothing else on the line gives way for it.
+///
+/// No `LayoutBuilder`: the hub's cards sit in an `IntrinsicHeight`, so the
+/// choice is made in layout and answers the intrinsic sizes the same way.
+class ScheduleMetaText extends StatelessWidget {
+  const ScheduleMetaText({required this.bare, this.full, super.key});
+
+  final String bare;
+  final String? full;
+
+  static const Key fullKey = Key('schedule.meta.full');
+  static const Key bareKey = Key('schedule.meta.bare');
+
+  @override
+  Widget build(BuildContext context) {
+    final bareText = Text(
+      bare,
+      key: bareKey,
+      maxLines: RenderScheduleMetaChoice.maxLines,
+      overflow: TextOverflow.ellipsis,
+      style: scheduleMetaStyle,
+    );
+    final full = this.full;
+    if (full == null) return bareText;
+    return _MetaChoice(
+      children: [
+        // Never capped: it is only shown when it fits.
+        Text(full, key: fullKey, style: scheduleMetaStyle),
+        bareText,
+      ],
+    );
+  }
+}
+
+class _MetaChoice extends MultiChildRenderObjectWidget {
+  const _MetaChoice({required super.children});
+
+  @override
+  RenderScheduleMetaChoice createRenderObject(BuildContext context) =>
+      RenderScheduleMetaChoice();
+}
+
+class _MetaChoiceData extends ContainerBoxParentData<RenderBox> {}
+
+/// Lays out [ScheduleMetaText]'s two lines and shows the one with the tie
+/// when it keeps to the line's rule ([showsTag]).
+@visibleForTesting
+class RenderScheduleMetaChoice extends RenderBox
+    with
+        ContainerRenderObjectMixin<RenderBox, _MetaChoiceData>,
+        RenderBoxContainerDefaultsMixin<RenderBox, _MetaChoiceData> {
+  /// Whether the line on show carries the tie.
+  bool get showsTag => _full;
+  bool _full = false;
+
+  @override
+  void setupParentData(RenderBox child) {
+    if (child.parentData is! _MetaChoiceData) {
+      child.parentData = _MetaChoiceData();
+    }
+  }
+
+  RenderBox get _withTag => firstChild!;
+  RenderBox get _without => lastChild!;
+
+  RenderParagraph? _paragraphOf(RenderObject o) {
+    if (o is RenderParagraph) return o;
+    RenderParagraph? found;
+    o.visitChildren((c) => found ??= _paragraphOf(c));
+    return found;
+  }
+
+  /// The most lines the line may take, as [ScheduleMetaText]'s bare line.
+  static const int maxLines = 3;
+
+  /// Whether the line with the tie, set as it will be, keeps to [maxLines]
+  /// at [width].
+  bool _fits(double width) {
+    final p = _paragraphOf(_withTag);
+    if (p == null) return false;
+    final painter = TextPainter(
+      text: p.text,
+      textAlign: p.textAlign,
+      textDirection: p.textDirection,
+      textScaler: p.textScaler,
+      locale: p.locale,
+      strutStyle: p.strutStyle,
+      textWidthBasis: p.textWidthBasis,
+      textHeightBehavior: p.textHeightBehavior,
+      maxLines: maxLines,
+    )..layout(maxWidth: width);
+    final fits = !painter.didExceedMaxLines;
+    painter.dispose();
+    return fits;
+  }
+
+  RenderBox _shown(double width) => _fits(width) ? _withTag : _without;
+
+  @override
+  double computeMinIntrinsicWidth(double height) =>
+      _without.getMinIntrinsicWidth(height);
+
+  @override
+  double computeMaxIntrinsicWidth(double height) =>
+      _withTag.getMaxIntrinsicWidth(height);
+
+  @override
+  double computeMinIntrinsicHeight(double width) =>
+      _shown(width).getMinIntrinsicHeight(width);
+
+  @override
+  double computeMaxIntrinsicHeight(double width) =>
+      _shown(width).getMaxIntrinsicHeight(width);
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) =>
+      _shown(constraints.maxWidth).getDryLayout(constraints);
+
+  @override
+  void performLayout() {
+    // Both laid out, so either can be read; the one on show sets the size.
+    final loose = constraints.loosen();
+    _withTag.layout(loose, parentUsesSize: true);
+    _without.layout(loose, parentUsesSize: true);
+    _full = _fits(constraints.maxWidth);
+    size = constraints.constrain((_full ? _withTag : _without).size);
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) =>
+      context.paintChild(_full ? _withTag : _without, offset);
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) =>
+      (_full ? _withTag : _without).hitTest(result, position: position);
+
+  @override
+  void visitChildrenForSemantics(RenderObjectVisitor visitor) =>
+      visitor(_full ? _withTag : _without);
+}
+
+/// [s] with no break opportunity inside it: no-break spaces, and a word
+/// joiner either side of a dash.
+String _unbroken(String s) => s
+    .replaceAll(' ', '\u00A0')
+    .replaceAll('–', '\u2060–\u2060')
+    .replaceAll('-', '\u2060-\u2060');
 
 /// The name of the group [f] is played in, or null when it has none or its
 /// draw is still unwatched.
@@ -89,10 +281,16 @@ class ScheduleFixtureRow extends StatelessWidget {
     required this.opponentKnown,
     this.groupName,
     this.onTap,
+    this.firstLeg,
     super.key,
   });
 
   final Fixture fixture;
+
+  /// [fixture]'s first leg, when it is a second leg (see
+  /// [scheduleFirstLeg]): the line then carries the tie (see
+  /// [scheduleTieTag]).
+  final Fixture? firstLeg;
 
   /// The player's nation, to tell home from away.
   final int nationId;
@@ -159,17 +357,31 @@ class ScheduleFixtureRow extends StatelessWidget {
                   ),
                   // Up to three lines: the longest qualifying banner with a
                   // group and an H/A after it takes three on a 320 phone.
-                  Text(
-                    scheduleMetaLine(
+                  ScheduleMetaText(
+                    bare: scheduleMetaLine(
                       l,
                       f,
                       nationId: nationId,
                       competition: _rowCompetition(l, f, groupName),
                       groupName: groupName,
                     ),
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: scheduleMetaStyle,
+                    full:
+                        scheduleTieTag(
+                              l,
+                              f,
+                              firstLeg: firstLeg,
+                              nationId: nationId,
+                            ) ==
+                            null
+                        ? null
+                        : scheduleMetaLine(
+                            l,
+                            f,
+                            nationId: nationId,
+                            competition: _rowCompetition(l, f, groupName),
+                            groupName: groupName,
+                            firstLeg: firstLeg,
+                          ),
                   ),
                 ],
               ),
@@ -555,6 +767,7 @@ class UpcomingStrip extends ConsumerWidget {
                             groups,
                           ),
                           highlighted: i == 0,
+                          firstLeg: scheduleFirstLeg(data, shown[i]),
                           onTap: scheduleRowTap(
                             context,
                             careerId: careerId,
@@ -626,11 +839,16 @@ class UpcomingFixtureCard extends StatelessWidget {
     this.groupName,
     this.highlighted = false,
     this.onTap,
+    this.firstLeg,
     super.key,
   });
 
   final Fixture fixture;
   final int nationId;
+
+  /// [fixture]'s first leg, when it is a second leg (see
+  /// [scheduleFirstLeg]).
+  final Fixture? firstLeg;
 
   /// The manager's confederation, which names his continental cup in the
   /// short competition tag. Null falls back to the compact label.
@@ -656,6 +874,23 @@ class UpcomingFixtureCard extends StatelessWidget {
         '${AppDate.weekdayCaps(context, f.date)} '
         '${AppDate.dayMonthNumeric(context, f.date)}';
     final date = [day, ?venue?.capsIn(l.localeName)].join(' · ');
+    String meta(Fixture? first) => scheduleMetaLine(
+      l,
+      f,
+      nationId: nationId,
+      // A group game names its group in place of the matchday, as the
+      // mockup's "NATIONS CUP · A2": the card has no room for both on a
+      // narrow phone.
+      competition: conf == null
+          ? MatchStage.labelCompact(l, f)
+          : groupName != null
+          ? MatchStage.tinyParts(l, f, conf, edition: true).competition
+          : MatchStage.labelTiny(l, f, conf, edition: true),
+      groupName: groupName,
+      // The date line above already says home or away.
+      withVenue: false,
+      firstLeg: first,
+    );
     return AppCard(
       onTap: onTap,
       padding: const EdgeInsets.all(AppSpacing.sm + 4),
@@ -703,26 +938,13 @@ class UpcomingFixtureCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
-          Text(
-            scheduleMetaLine(
-              l,
-              f,
-              nationId: nationId,
-              // A group game names its group in place of the matchday, as
-              // the mockup's "NATIONS CUP · A2": the card has no room for
-              // both on a narrow phone.
-              competition: conf == null
-                  ? MatchStage.labelCompact(l, f)
-                  : groupName != null
-                  ? MatchStage.tinyParts(l, f, conf, edition: true).competition
-                  : MatchStage.labelTiny(l, f, conf, edition: true),
-              groupName: groupName,
-              // The date line above already says home or away.
-              withVenue: false,
-            ),
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
-            style: scheduleMetaStyle,
+          ScheduleMetaText(
+            bare: meta(null),
+            full:
+                scheduleTieTag(l, f, firstLeg: firstLeg, nationId: nationId) ==
+                    null
+                ? null
+                : meta(firstLeg),
           ),
         ],
       ),

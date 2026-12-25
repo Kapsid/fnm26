@@ -6215,5 +6215,12 @@
   "summerGamesNoHistory": "هنوز هیچ دوره‌ای برگزار نشده است.",
   "settingsCareerHeading": "این دوران مربیگری",
   "settingsSummerGamesTitle": "فوتبال بازی‌های تابستانی",
-  "settingsSummerGamesBlurb": "مسابقاتی زیر ۲۳ سال هر چهار سال، دو سال پس از قهرمانی جهان. تغییر از دوره بعد اعمال می‌شود."
+  "settingsSummerGamesBlurb": "مسابقاتی زیر ۲۳ سال هر چهار سال، دو سال پس از قهرمانی جهان. تغییر از دوره بعد اعمال می‌شود.",
+  "matchAggregateShort": "مجموع {home}–{away}",
+  "matchAggregateLabel": "مجموع",
+  "matchFirstLegScore": "رفت {score}",
+  "matchTieRule": "تساوی در مجموع: وقت اضافه، سپس پنالتی",
+  "matchTieThrough": "صعود {code}",
+  "matchTieThroughPens": "صعود {code} در پنالتی {a}–{b}",
+  "matchTieThroughAet": "صعود {code} پس از وقت اضافه"
 }

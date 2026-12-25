@@ -6215,5 +6215,12 @@
   "summerGamesNoHistory": "Wala pang edisyong nalaro.",
   "settingsCareerHeading": "Ang career na ito",
   "settingsSummerGamesTitle": "Football ng Palarong Pantag-init",
-  "settingsSummerGamesBlurb": "Paligsahang U-23 tuwing apat na taon, dalawang taon pagkatapos ng World Championship. Ang pagbabago ay may bisa simula sa susunod na cycle."
+  "settingsSummerGamesBlurb": "Paligsahang U-23 tuwing apat na taon, dalawang taon pagkatapos ng World Championship. Ang pagbabago ay may bisa simula sa susunod na cycle.",
+  "matchAggregateShort": "Agg {home}–{away}",
+  "matchAggregateLabel": "Aggregate",
+  "matchFirstLegScore": "Unang leg {score}",
+  "matchTieRule": "Tabla sa aggregate: extra time, saka penalties",
+  "matchTieThrough": "Pasok ang {code}",
+  "matchTieThroughPens": "Pasok ang {code} sa penalties {a}–{b}",
+  "matchTieThroughAet": "Pasok ang {code} matapos ang extra time"
 }

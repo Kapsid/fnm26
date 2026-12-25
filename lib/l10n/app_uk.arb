@@ -6215,5 +6215,12 @@
   "summerGamesNoHistory": "Жоден турнір ще не зіграно.",
   "settingsCareerHeading": "Ця кар'єра",
   "settingsSummerGamesTitle": "Футбол на Літніх іграх",
-  "settingsSummerGamesBlurb": "Турнір U-23 раз на чотири роки, через два роки після чемпіонату світу. Зміна діє з наступного циклу."
+  "settingsSummerGamesBlurb": "Турнір U-23 раз на чотири роки, через два роки після чемпіонату світу. Зміна діє з наступного циклу.",
+  "matchAggregateShort": "Сума {home}–{away}",
+  "matchAggregateLabel": "Сума",
+  "matchFirstLegScore": "1-й матч {score}",
+  "matchTieRule": "Нічия за сумою: додатковий час, потім пенальті",
+  "matchTieThrough": "Проходить {code}",
+  "matchTieThroughPens": "Проходить {code} у серії пенальті {a}–{b}",
+  "matchTieThroughAet": "Проходить {code} після додаткового часу"
 }

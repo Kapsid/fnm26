@@ -24909,4 +24909,36 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get settingsSummerGamesBlurb =>
       'بطولة تحت 23 سنة كل أربع سنوات، بعد عامين من بطولة العالم. يسري التغيير من الدورة التالية.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'مجموع ⁦$home–$away⁩';
+  }
+
+  @override
+  String get matchAggregateLabel => 'المجموع';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return 'الذهاب ⁦$score⁩';
+  }
+
+  @override
+  String get matchTieRule =>
+      'عند التعادل في المجموع: وقت إضافي ثم ركلات الترجيح';
+
+  @override
+  String matchTieThrough(String code) {
+    return 'تأهل $code';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return 'تأهل $code بركلات الترجيح ⁦$a–$b⁩';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return 'تأهل $code بعد الوقت الإضافي';
+  }
 }

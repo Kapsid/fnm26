@@ -37604,6 +37604,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An under-23 tournament every four years, two years after the World Championship. A change takes effect from the next cycle.'**
   String get settingsSummerGamesBlurb;
+
+  /// A second leg's live score bar and schedule rows: the tie's aggregate (both legs), seen from this match's sides. Very short; the abbreviation of 'aggregate' as broadcasts write it.
+  ///
+  /// In en, this message translates to:
+  /// **'AGG {home}–{away}'**
+  String matchAggregateShort(int home, int away);
+
+  /// The full-time card of a second leg: the word before the tie's aggregate score ('AGGREGATE 3–2'). Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Aggregate'**
+  String get matchAggregateLabel;
+
+  /// Schedule rows and hub cards for a second leg still to play: the first leg's score, own side first ('1ST LEG 2–1'). Shown in capitals. Very short.
+  ///
+  /// In en, this message translates to:
+  /// **'1st leg {score}'**
+  String matchFirstLegScore(String score);
+
+  /// Match preview of a second leg: what happens when the tie is level on aggregate after the second leg (there is no away-goals rule). Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Level on aggregate: extra time, then penalties'**
+  String get matchTieRule;
+
+  /// The full-time card of a second leg: the side (3-letter code) that won the tie and goes to the next round. Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} go through'**
+  String matchTieThrough(String code);
+
+  /// The full-time card of a second leg: the side (3-letter code) that won the tie on a penalty shootout, with the shootout score (winner first). Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} through on pens {a}–{b}'**
+  String matchTieThroughPens(String code, int a, int b);
+
+  /// The full-time card of a second leg: the side (3-letter code) that won the tie in extra time. Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} through after extra time'**
+  String matchTieThroughAet(String code);
 }
 
 class _AppLocalizationsDelegate

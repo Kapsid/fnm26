@@ -121,6 +121,7 @@ class _MatchPreviewTabletLayout extends ConsumerWidget {
                           children: [
                             if (p.career) SquadSetupWarning(careerId: careerId),
                             p.headline(),
+                            ...p.firstLeg(),
                             const SizedBox(height: AppSpacing.lg),
                             if (p.career) p.strength(),
                             p.xiHeader(),

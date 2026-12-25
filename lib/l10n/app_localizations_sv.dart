@@ -24578,4 +24578,35 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get settingsSummerGamesBlurb =>
       'En U23-turnering vart fjärde år, två år efter världsmästerskapet. En ändring gäller från nästa cykel.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'Tot. $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'Totalt';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return 'Första mötet $score';
+  }
+
+  @override
+  String get matchTieRule => 'Lika totalt: förlängning, sedan straffar';
+
+  @override
+  String matchTieThrough(String code) {
+    return '$code går vidare';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return '$code går vidare på straffar $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return '$code går vidare efter förlängning';
+  }
 }

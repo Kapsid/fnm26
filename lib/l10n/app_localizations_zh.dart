@@ -23725,4 +23725,35 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsSummerGamesBlurb => '每四年一届的U23赛事，在世界锦标赛两年后举行。更改从下一周期起生效。';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return '总比分 $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => '总比分';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return '首回合 $score';
+  }
+
+  @override
+  String get matchTieRule => '总比分持平：加时赛，然后点球大战';
+
+  @override
+  String matchTieThrough(String code) {
+    return '$code 晋级';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return '$code 点球 $a–$b 晋级';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return '$code 加时晋级';
+  }
 }

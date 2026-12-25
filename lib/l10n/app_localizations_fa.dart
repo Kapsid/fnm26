@@ -24556,4 +24556,35 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get settingsSummerGamesBlurb =>
       'مسابقاتی زیر ۲۳ سال هر چهار سال، دو سال پس از قهرمانی جهان. تغییر از دوره بعد اعمال می‌شود.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'مجموع $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'مجموع';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return 'رفت $score';
+  }
+
+  @override
+  String get matchTieRule => 'تساوی در مجموع: وقت اضافه، سپس پنالتی';
+
+  @override
+  String matchTieThrough(String code) {
+    return 'صعود $code';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return 'صعود $code در پنالتی $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return 'صعود $code پس از وقت اضافه';
+  }
 }

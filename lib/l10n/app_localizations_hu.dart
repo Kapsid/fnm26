@@ -24526,4 +24526,36 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get settingsSummerGamesBlurb =>
       'Négyévente megrendezett U23-as torna, két évvel a világbajnokság után. A változás a következő ciklustól érvényes.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'Össz. $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'Összesítés';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return '1. meccs $score';
+  }
+
+  @override
+  String get matchTieRule =>
+      'Összesítésben döntetlen: hosszabbítás, majd tizenegyesek';
+
+  @override
+  String matchTieThrough(String code) {
+    return '$code továbbjut';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return '$code tizenegyesekkel továbbjut $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return '$code hosszabbítás után továbbjut';
+  }
 }

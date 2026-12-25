@@ -6215,5 +6215,12 @@
   "summerGamesNoHistory": "Belum ada edisi yang dimainkan.",
   "settingsCareerHeading": "Karier ini",
   "settingsSummerGamesTitle": "Sepak bola Pesta Olahraga Musim Panas",
-  "settingsSummerGamesBlurb": "Turnamen U-23 setiap empat tahun, dua tahun setelah Kejuaraan Dunia. Perubahan berlaku mulai siklus berikutnya."
+  "settingsSummerGamesBlurb": "Turnamen U-23 setiap empat tahun, dua tahun setelah Kejuaraan Dunia. Perubahan berlaku mulai siklus berikutnya.",
+  "matchAggregateShort": "Agregat {home}–{away}",
+  "matchAggregateLabel": "Agregat",
+  "matchFirstLegScore": "Leg 1 {score}",
+  "matchTieRule": "Agregat imbang: perpanjangan waktu, lalu adu penalti",
+  "matchTieThrough": "{code} lolos",
+  "matchTieThroughPens": "{code} lolos lewat adu penalti {a}–{b}",
+  "matchTieThroughAet": "{code} lolos lewat perpanjangan waktu"
 }

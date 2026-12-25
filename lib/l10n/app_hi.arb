@@ -6215,5 +6215,12 @@
   "summerGamesNoHistory": "अभी तक कोई संस्करण नहीं खेला गया।",
   "settingsCareerHeading": "यह करियर",
   "settingsSummerGamesTitle": "ग्रीष्मकालीन खेलों का फ़ुटबॉल",
-  "settingsSummerGamesBlurb": "हर चार साल में होने वाला U-23 टूर्नामेंट, विश्व चैंपियनशिप के दो साल बाद। बदलाव अगले चक्र से लागू होता है।"
+  "settingsSummerGamesBlurb": "हर चार साल में होने वाला U-23 टूर्नामेंट, विश्व चैंपियनशिप के दो साल बाद। बदलाव अगले चक्र से लागू होता है।",
+  "matchAggregateShort": "कुल {home}–{away}",
+  "matchAggregateLabel": "कुल स्कोर",
+  "matchFirstLegScore": "पहला चरण {score}",
+  "matchTieRule": "कुल स्कोर बराबर: अतिरिक्त समय, फिर पेनल्टी",
+  "matchTieThrough": "{code} आगे बढ़ा",
+  "matchTieThroughPens": "{code} पेनल्टी में {a}–{b} से आगे बढ़ा",
+  "matchTieThroughAet": "{code} अतिरिक्त समय के बाद आगे बढ़ा"
 }

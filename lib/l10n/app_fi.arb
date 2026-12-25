@@ -6215,5 +6215,12 @@
   "summerGamesNoHistory": "Yhtään turnausta ei ole vielä pelattu.",
   "settingsCareerHeading": "Tämä ura",
   "settingsSummerGamesTitle": "Kesäkisojen jalkapallo",
-  "settingsSummerGamesBlurb": "U23-turnaus joka neljäs vuosi, kaksi vuotta maailmanmestaruuskilpailujen jälkeen. Muutos tulee voimaan seuraavasta syklistä."
+  "settingsSummerGamesBlurb": "U23-turnaus joka neljäs vuosi, kaksi vuotta maailmanmestaruuskilpailujen jälkeen. Muutos tulee voimaan seuraavasta syklistä.",
+  "matchAggregateShort": "Yht. {home}–{away}",
+  "matchAggregateLabel": "Yhteistulos",
+  "matchFirstLegScore": "1. ottelu {score}",
+  "matchTieRule": "Tasan yhteismaaleissa: jatkoaika, sitten rangaistuspotkut",
+  "matchTieThrough": "{code} jatkaa",
+  "matchTieThroughPens": "{code} jatkaa rangaistuspotkuilla {a}–{b}",
+  "matchTieThroughAet": "{code} jatkaa jatkoajalla"
 }

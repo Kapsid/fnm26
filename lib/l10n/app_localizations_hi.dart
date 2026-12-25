@@ -24486,4 +24486,35 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get settingsSummerGamesBlurb =>
       'हर चार साल में होने वाला U-23 टूर्नामेंट, विश्व चैंपियनशिप के दो साल बाद। बदलाव अगले चक्र से लागू होता है।';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'कुल $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'कुल स्कोर';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return 'पहला चरण $score';
+  }
+
+  @override
+  String get matchTieRule => 'कुल स्कोर बराबर: अतिरिक्त समय, फिर पेनल्टी';
+
+  @override
+  String matchTieThrough(String code) {
+    return '$code आगे बढ़ा';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return '$code पेनल्टी में $a–$b से आगे बढ़ा';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return '$code अतिरिक्त समय के बाद आगे बढ़ा';
+  }
 }

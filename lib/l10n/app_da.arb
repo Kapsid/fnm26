@@ -6215,5 +6215,12 @@
   "summerGamesNoHistory": "Der er endnu ikke spillet nogen udgave.",
   "settingsCareerHeading": "Denne karriere",
   "settingsSummerGamesTitle": "Fodbold ved Sommerlegene",
-  "settingsSummerGamesBlurb": "En U23-turnering hvert fjerde år, to år efter verdensmesterskabet. En ændring gælder fra næste cyklus."
+  "settingsSummerGamesBlurb": "En U23-turnering hvert fjerde år, to år efter verdensmesterskabet. En ændring gælder fra næste cyklus.",
+  "matchAggregateShort": "Samlet {home}–{away}",
+  "matchAggregateLabel": "Samlet",
+  "matchFirstLegScore": "1. kamp {score}",
+  "matchTieRule": "Lige samlet: forlænget spilletid, så straffespark",
+  "matchTieThrough": "{code} går videre",
+  "matchTieThroughPens": "{code} går videre på straffe {a}–{b}",
+  "matchTieThroughAet": "{code} går videre efter forlænget spilletid"
 }

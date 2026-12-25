@@ -24495,4 +24495,35 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get settingsSummerGamesBlurb =>
       'Dört yılda bir, Dünya Şampiyonası\'ndan iki yıl sonra oynanan bir U-23 turnuvası. Değişiklik bir sonraki döngüden itibaren geçerlidir.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'Toplam $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'Toplam';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return 'İlk maç $score';
+  }
+
+  @override
+  String get matchTieRule => 'Toplamda eşitlik: uzatma, ardından penaltılar';
+
+  @override
+  String matchTieThrough(String code) {
+    return '$code tur atladı';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return '$code penaltılarla tur atladı $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return '$code uzatmada tur atladı';
+  }
 }

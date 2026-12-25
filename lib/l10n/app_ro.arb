@@ -6215,5 +6215,12 @@
   "summerGamesNoHistory": "Încă nu s-a disputat nicio ediție.",
   "settingsCareerHeading": "Această carieră",
   "settingsSummerGamesTitle": "Fotbal la Jocurile de Vară",
-  "settingsSummerGamesBlurb": "Un turneu U-23 la fiecare patru ani, la doi ani după Campionatul Mondial. Schimbarea se aplică din ciclul următor."
+  "settingsSummerGamesBlurb": "Un turneu U-23 la fiecare patru ani, la doi ani după Campionatul Mondial. Schimbarea se aplică din ciclul următor.",
+  "matchAggregateShort": "Total {home}–{away}",
+  "matchAggregateLabel": "Total",
+  "matchFirstLegScore": "Tur {score}",
+  "matchTieRule": "Egalitate la general: prelungiri, apoi penalty-uri",
+  "matchTieThrough": "{code} se califică",
+  "matchTieThroughPens": "{code} se califică la penalty-uri {a}–{b}",
+  "matchTieThroughAet": "{code} se califică după prelungiri"
 }

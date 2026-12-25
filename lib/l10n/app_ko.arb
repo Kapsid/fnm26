@@ -6215,5 +6215,12 @@
   "summerGamesNoHistory": "아직 열린 대회가 없다.",
   "settingsCareerHeading": "이 커리어",
   "settingsSummerGamesTitle": "하계 경기대회 축구",
-  "settingsSummerGamesBlurb": "4년마다, 세계 선수권 2년 뒤에 열리는 U-23 대회. 변경은 다음 사이클부터 적용됩니다."
+  "settingsSummerGamesBlurb": "4년마다, 세계 선수권 2년 뒤에 열리는 U-23 대회. 변경은 다음 사이클부터 적용됩니다.",
+  "matchAggregateShort": "합계 {home}–{away}",
+  "matchAggregateLabel": "합계",
+  "matchFirstLegScore": "1차전 {score}",
+  "matchTieRule": "합계 동점: 연장전 후 승부차기",
+  "matchTieThrough": "{code} 진출",
+  "matchTieThroughPens": "{code} 승부차기 {a}–{b} 진출",
+  "matchTieThroughAet": "{code} 연장전 끝에 진출"
 }

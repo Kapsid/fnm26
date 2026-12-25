@@ -23816,4 +23816,35 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get settingsSummerGamesBlurb =>
       '4년마다, 세계 선수권 2년 뒤에 열리는 U-23 대회. 변경은 다음 사이클부터 적용됩니다.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return '합계 $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => '합계';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return '1차전 $score';
+  }
+
+  @override
+  String get matchTieRule => '합계 동점: 연장전 후 승부차기';
+
+  @override
+  String matchTieThrough(String code) {
+    return '$code 진출';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return '$code 승부차기 $a–$b 진출';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return '$code 연장전 끝에 진출';
+  }
 }

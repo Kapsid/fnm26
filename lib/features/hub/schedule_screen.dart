@@ -557,6 +557,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
               : f.homeNationId],
       opponentKnown: known,
       groupName: known && f.groupId != null ? (groups?[f.groupId]) : null,
+      firstLeg: scheduleFirstLeg(data, f),
       onTap: scheduleRowTap(
         context,
         careerId: careerId,

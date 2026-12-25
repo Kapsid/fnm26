@@ -24666,4 +24666,36 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get settingsSummerGamesBlurb =>
       'U23-turnaus joka neljäs vuosi, kaksi vuotta maailmanmestaruuskilpailujen jälkeen. Muutos tulee voimaan seuraavasta syklistä.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'Yht. $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'Yhteistulos';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return '1. ottelu $score';
+  }
+
+  @override
+  String get matchTieRule =>
+      'Tasan yhteismaaleissa: jatkoaika, sitten rangaistuspotkut';
+
+  @override
+  String matchTieThrough(String code) {
+    return '$code jatkaa';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return '$code jatkaa rangaistuspotkuilla $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return '$code jatkaa jatkoajalla';
+  }
 }
