@@ -154,6 +154,19 @@ nationsCupProvider = FutureProvider.autoDispose.family<NationsCupData?, NationsC
       break;
     }
   }
+  // The ceremony only ever hides the manager's OWN draw. A side that is not
+  // in any group (North America's League A seeds go straight to the
+  // quarter-finals) is never offered it, so the tables stayed behind
+  // "groups are drawn at the ceremony" all season: there is nothing of his to
+  // keep a surprise. And once a group game has been played the draw is
+  // history whatever the ceremony's state. Read here rather than migrated,
+  // so a save already stuck opens at once.
+  if (!drawWatched &&
+      groups.isNotEmpty &&
+      (playerGroup == null ||
+          groups.any((g) => g.standings.any((s) => s.played > 0)))) {
+    drawWatched = true;
+  }
   // His league is the one his group is drawn in ('B3' -> 'B'); the stored
   // ladder only stands in before the draw. A save seeded before CONCACAF's
   // remainder was folded into League B stores its last three as League C.
