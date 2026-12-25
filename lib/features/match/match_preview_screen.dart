@@ -196,10 +196,12 @@ class MatchPreviewScreen extends ConsumerWidget {
                       MatchStage.label(
                         l10n,
                         p.fixture,
-                        conf: p
-                            .preview
-                            .nations[p.preview.playerNationId]
-                            ?.confederation,
+                        conf:
+                            p.preview.cupConfederation ??
+                            p
+                                .preview
+                                .nations[p.preview.playerNationId]
+                                ?.confederation,
                       ),
                   style: AppTypography.labelSmall.copyWith(
                     color: p.hosted ? accent : AppColors.primary,

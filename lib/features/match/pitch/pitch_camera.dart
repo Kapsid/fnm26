@@ -363,6 +363,7 @@ class CameraDirector {
     }
     return out;
   }
+
   /// A substitution's stoppage, while its board is up (see [SubBoards]).
   final List<(double, double)> _subs;
 

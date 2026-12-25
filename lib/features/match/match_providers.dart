@@ -9,6 +9,7 @@ import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/repositories/drift_absence_repository.dart';
+import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/nation.dart';
@@ -250,12 +251,18 @@ class MatchPreview {
     this.pitch = 100,
     this.replayIfLevel = false,
     this.shirtNumbers = const {},
+    this.cupConfederation,
   });
 
   /// The manager's squad's fixed shirt numbers (player id -> number; see
   /// `ShirtNumbering`), empty where his side has none (a Classic Cup). Display
   /// only: the engine never reads them. See `matchShirtNumbers`.
   final Map<int, int> shirtNumbers;
+
+  /// The confederation whose continental finals this fixture belongs to,
+  /// read from its competition; null for anything else. Names the cup: a
+  /// guest of the South America Cup is not at its own championship.
+  final Confederation? cupConfederation;
 
   /// The engine's balance for this match ([MatchBalance.v3] in a `balance3`
   /// cycle): every (re-)sim plays on it, so a change on the live screen
@@ -808,12 +815,13 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
   // crowd. Qualifiers, friendlies and the Nations Cup are home-and-away.
   // Its championship off its competition: a guest of the South America Cup
   // listed first is not at home (see continentalConfederationOf).
+  final cupConfederation = await finalsConfederationOf(ref, fixture);
   final venue = venueForFixture(
     fixture: fixture,
     nations: allNations,
     seed: career.rngSeed,
     cycle: career.cyclePointer,
-    confederation: await finalsConfederationOf(ref, fixture),
+    confederation: cupConfederation,
   );
 
   // A knockout tie is the occasion a big-game player rises to.
@@ -941,6 +949,7 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
 
   final nations = {for (final n in allNations) n.id: n};
   return MatchPreview(
+    cupConfederation: cupConfederation,
     fixture: fixture,
     result: result,
     nations: nations,

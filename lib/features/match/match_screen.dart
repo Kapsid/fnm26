@@ -2697,7 +2697,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                   ref.watch(matchScoreBugThemeProvider) ??
                   ScoreBugTheme.forRound(
                     preview.fixture.round,
-                    preview.nations[preview.playerNationId]?.confederation,
+                    preview.cupConfederation ??
+                        preview.nations[preview.playerNationId]?.confederation,
                   );
               // A Classic Cups match names its historical edition's year
               // ("WORLD CHAMPIONSHIP 1970 · FINAL"), never twice; a career's
@@ -2712,9 +2713,11 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                     : MatchStage.label(
                         l,
                         preview.fixture,
-                        conf: preview
-                            .nations[preview.playerNationId]
-                            ?.confederation,
+                        conf:
+                            preview.cupConfederation ??
+                            preview
+                                .nations[preview.playerNationId]
+                                ?.confederation,
                         year: editionYear,
                       ),
               );
