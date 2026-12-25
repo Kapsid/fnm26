@@ -24551,4 +24551,13 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'Malejąco';
+
+  @override
+  String get scheduleYouthCompU21 => 'Kontynent U-21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Kontynent U-19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'MŚ U-20';
 }

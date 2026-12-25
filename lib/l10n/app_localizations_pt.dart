@@ -24464,4 +24464,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'Decrescente';
+
+  @override
+  String get scheduleYouthCompU21 => 'Continental Sub-21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Continental Sub-19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'Mundial Sub-20';
 }

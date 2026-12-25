@@ -24237,4 +24237,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'अवरोही';
+
+  @override
+  String get scheduleYouthCompU21 => 'महाद्वीपीय U-21';
+
+  @override
+  String get scheduleYouthCompU19 => 'महाद्वीपीय U-19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'विश्व U-20';
 }

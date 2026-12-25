@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "필터 지우기",
   "youthPyramidNobodyMatches": "이 단계에는 해당 필터에 맞는 선수가 없습니다.",
   "youthPyramidAscending": "오름차순",
-  "youthPyramidDescending": "내림차순"
+  "youthPyramidDescending": "내림차순",
+  "scheduleYouthCompU21": "대륙 U-21",
+  "scheduleYouthCompU19": "대륙 U-19",
+  "scheduleYouthCompWorldU20": "U-20 세계"
 }

@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "ล้างตัวกรอง",
   "youthPyramidNobodyMatches": "ไม่มีใครในระดับนี้ตรงกับตัวกรองเหล่านั้น",
   "youthPyramidAscending": "น้อยไปมาก",
-  "youthPyramidDescending": "มากไปน้อย"
+  "youthPyramidDescending": "มากไปน้อย",
+  "scheduleYouthCompU21": "ทวีป U-21",
+  "scheduleYouthCompU19": "ทวีป U-19",
+  "scheduleYouthCompWorldU20": "โลก U-20"
 }

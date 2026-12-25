@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "Filters wissen",
   "youthPyramidNobodyMatches": "Niemand op dit niveau voldoet aan deze filters.",
   "youthPyramidAscending": "Oplopend",
-  "youthPyramidDescending": "Aflopend"
+  "youthPyramidDescending": "Aflopend",
+  "scheduleYouthCompU21": "Continentaal O21",
+  "scheduleYouthCompU19": "Continentaal O19",
+  "scheduleYouthCompWorldU20": "WK O20"
 }

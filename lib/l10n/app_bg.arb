@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "Изчисти филтрите",
   "youthPyramidNobodyMatches": "Никой на това ниво не отговаря на тези филтри.",
   "youthPyramidAscending": "Възходящо",
-  "youthPyramidDescending": "Низходящо"
+  "youthPyramidDescending": "Низходящо",
+  "scheduleYouthCompU21": "Континентално до 21 г.",
+  "scheduleYouthCompU19": "Континентално до 19 г.",
+  "scheduleYouthCompWorldU20": "Световно до 20 г."
 }

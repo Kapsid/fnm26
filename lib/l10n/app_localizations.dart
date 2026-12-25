@@ -37244,6 +37244,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Descending'**
   String get youthPyramidDescending;
+
+  /// Schedule row, short competition label of the continental under-21 championship (the row already shows the side's U-21 badge). Very short; shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Continental U-21'**
+  String get scheduleYouthCompU21;
+
+  /// Schedule row, short competition label of the continental under-19 championship (the row already shows the side's U-19 badge). Very short; shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Continental U-19'**
+  String get scheduleYouthCompU19;
+
+  /// Schedule row, short competition label of the world under-20 championship. Very short; shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'World U-20'**
+  String get scheduleYouthCompWorldU20;
 }
 
 class _AppLocalizationsDelegate

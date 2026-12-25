@@ -23957,4 +23957,13 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'มากไปน้อย';
+
+  @override
+  String get scheduleYouthCompU21 => 'ทวีป U-21';
+
+  @override
+  String get scheduleYouthCompU19 => 'ทวีป U-19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'โลก U-20';
 }

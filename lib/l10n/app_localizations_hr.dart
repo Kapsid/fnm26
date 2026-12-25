@@ -24684,4 +24684,13 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'Silazno';
+
+  @override
+  String get scheduleYouthCompU21 => 'Kontinentalno U-21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Kontinentalno U-19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'SP U-20';
 }

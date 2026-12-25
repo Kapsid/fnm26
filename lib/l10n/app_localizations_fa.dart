@@ -24309,4 +24309,13 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'نزولی';
+
+  @override
+  String get scheduleYouthCompU21 => 'امیدهای قاره';
+
+  @override
+  String get scheduleYouthCompU19 => 'جوانان قاره';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'جوانان جهان';
 }

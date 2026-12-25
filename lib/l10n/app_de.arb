@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "Filter zurücksetzen",
   "youthPyramidNobodyMatches": "Auf dieser Stufe passt niemand zu diesen Filtern.",
   "youthPyramidAscending": "Aufsteigend",
-  "youthPyramidDescending": "Absteigend"
+  "youthPyramidDescending": "Absteigend",
+  "scheduleYouthCompU21": "Kontinental U-21",
+  "scheduleYouthCompU19": "Kontinental U-19",
+  "scheduleYouthCompWorldU20": "U-20-WM"
 }

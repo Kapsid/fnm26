@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "Скинути фільтри",
   "youthPyramidNobodyMatches": "На цьому рівні ніхто не відповідає цим фільтрам.",
   "youthPyramidAscending": "За зростанням",
-  "youthPyramidDescending": "За спаданням"
+  "youthPyramidDescending": "За спаданням",
+  "scheduleYouthCompU21": "Континентальний U-21",
+  "scheduleYouthCompU19": "Континентальний U-19",
+  "scheduleYouthCompWorldU20": "ЧС U-20"
 }

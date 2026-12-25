@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "Καθαρισμός φίλτρων",
   "youthPyramidNobodyMatches": "Κανείς σε αυτό το επίπεδο δεν ταιριάζει με αυτά τα φίλτρα.",
   "youthPyramidAscending": "Αύξουσα",
-  "youthPyramidDescending": "Φθίνουσα"
+  "youthPyramidDescending": "Φθίνουσα",
+  "scheduleYouthCompU21": "Ηπειρωτικό U-21",
+  "scheduleYouthCompU19": "Ηπειρωτικό U-19",
+  "scheduleYouthCompWorldU20": "Παγκόσμιο U-20"
 }

@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "Zrušit filtry",
   "youthPyramidNobodyMatches": "Na této úrovni filtrům nikdo neodpovídá.",
   "youthPyramidAscending": "Vzestupně",
-  "youthPyramidDescending": "Sestupně"
+  "youthPyramidDescending": "Sestupně",
+  "scheduleYouthCompU21": "Kontinentální U-21",
+  "scheduleYouthCompU19": "Kontinentální U-19",
+  "scheduleYouthCompWorldU20": "MS U-20"
 }

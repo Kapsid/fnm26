@@ -24766,4 +24766,13 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'Zostupne';
+
+  @override
+  String get scheduleYouthCompU21 => 'Kontinentálne U-21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Kontinentálne U-19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'MS U-20';
 }

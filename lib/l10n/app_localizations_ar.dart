@@ -24659,4 +24659,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'تنازلي';
+
+  @override
+  String get scheduleYouthCompU21 => 'القارية تحت 21';
+
+  @override
+  String get scheduleYouthCompU19 => 'القارية تحت 19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'العالم تحت 20';
 }

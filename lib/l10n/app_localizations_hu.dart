@@ -24277,4 +24277,13 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'Csökkenő';
+
+  @override
+  String get scheduleYouthCompU21 => 'Kontinentális U21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Kontinentális U19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'U20-as vb';
 }

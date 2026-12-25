@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "مسح عوامل التصفية",
   "youthPyramidNobodyMatches": "لا أحد في هذا المستوى يطابق عوامل التصفية هذه.",
   "youthPyramidAscending": "تصاعدي",
-  "youthPyramidDescending": "تنازلي"
+  "youthPyramidDescending": "تنازلي",
+  "scheduleYouthCompU21": "القارية تحت 21",
+  "scheduleYouthCompU19": "القارية تحت 19",
+  "scheduleYouthCompWorldU20": "العالم تحت 20"
 }

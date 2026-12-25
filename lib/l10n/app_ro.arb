@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "Șterge filtrele",
   "youthPyramidNobodyMatches": "Nimeni de la acest nivel nu corespunde filtrelor.",
   "youthPyramidAscending": "Crescător",
-  "youthPyramidDescending": "Descrescător"
+  "youthPyramidDescending": "Descrescător",
+  "scheduleYouthCompU21": "Continental U-21",
+  "scheduleYouthCompU19": "Continental U-19",
+  "scheduleYouthCompWorldU20": "Mondial U-20"
 }

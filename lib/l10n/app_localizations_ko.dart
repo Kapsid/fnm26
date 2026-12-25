@@ -23573,4 +23573,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => '내림차순';
+
+  @override
+  String get scheduleYouthCompU21 => '대륙 U-21';
+
+  @override
+  String get scheduleYouthCompU19 => '대륙 U-19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'U-20 세계';
 }

@@ -24449,4 +24449,13 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'Aflopend';
+
+  @override
+  String get scheduleYouthCompU21 => 'Continentaal O21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Continentaal O19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'WK O20';
 }

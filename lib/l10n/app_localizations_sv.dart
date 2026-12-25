@@ -24331,4 +24331,13 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'Fallande';
+
+  @override
+  String get scheduleYouthCompU21 => 'Kontinentala U21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Kontinentala U19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'U20-VM';
 }

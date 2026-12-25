@@ -24419,4 +24419,13 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'Laskeva';
+
+  @override
+  String get scheduleYouthCompU21 => 'Mantereen U21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Mantereen U19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'U20-MM';
 }

@@ -24722,4 +24722,13 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'Sestupně';
+
+  @override
+  String get scheduleYouthCompU21 => 'Kontinentální U-21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Kontinentální U-19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'MS U-20';
 }

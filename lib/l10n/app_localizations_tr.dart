@@ -24248,4 +24248,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'Azalan';
+
+  @override
+  String get scheduleYouthCompU21 => 'Kıta U-21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Kıta U-19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'Dünya U-20';
 }

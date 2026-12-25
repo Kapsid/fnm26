@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "Szűrők törlése",
   "youthPyramidNobodyMatches": "Ezen a szinten senki sem felel meg ezeknek a szűrőknek.",
   "youthPyramidAscending": "Növekvő",
-  "youthPyramidDescending": "Csökkenő"
+  "youthPyramidDescending": "Csökkenő",
+  "scheduleYouthCompU21": "Kontinentális U21",
+  "scheduleYouthCompU19": "Kontinentális U19",
+  "scheduleYouthCompWorldU20": "U20-as vb"
 }

@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "Hapus filter",
   "youthPyramidNobodyMatches": "Tidak ada yang cocok dengan filter itu di level ini.",
   "youthPyramidAscending": "Naik",
-  "youthPyramidDescending": "Turun"
+  "youthPyramidDescending": "Turun",
+  "scheduleYouthCompU21": "Kontinental U-21",
+  "scheduleYouthCompU19": "Kontinental U-19",
+  "scheduleYouthCompWorldU20": "Dunia U-20"
 }

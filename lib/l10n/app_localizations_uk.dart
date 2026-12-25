@@ -24681,4 +24681,13 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'За спаданням';
+
+  @override
+  String get scheduleYouthCompU21 => 'Континентальний U-21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Континентальний U-19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'ЧС U-20';
 }

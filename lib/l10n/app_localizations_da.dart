@@ -24340,4 +24340,13 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'Faldende';
+
+  @override
+  String get scheduleYouthCompU21 => 'Kontinentalt U21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Kontinentalt U19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'U20-VM';
 }

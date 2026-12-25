@@ -24182,4 +24182,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'Giảm dần';
+
+  @override
+  String get scheduleYouthCompU21 => 'U-21 châu lục';
+
+  @override
+  String get scheduleYouthCompU19 => 'U-19 châu lục';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'U-20 thế giới';
 }

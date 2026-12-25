@@ -24625,4 +24625,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'По убыванию';
+
+  @override
+  String get scheduleYouthCompU21 => 'Континентальный U-21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Континентальный U-19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'ЧМ U-20';
 }

@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "Filtreleri temizle",
   "youthPyramidNobodyMatches": "Bu seviyede bu filtrelere uyan kimse yok.",
   "youthPyramidAscending": "Artan",
-  "youthPyramidDescending": "Azalan"
+  "youthPyramidDescending": "Azalan",
+  "scheduleYouthCompU21": "Kıta U-21",
+  "scheduleYouthCompU19": "Kıta U-19",
+  "scheduleYouthCompWorldU20": "Dünya U-20"
 }

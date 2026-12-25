@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart' show confederationLabel;
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
@@ -67,6 +68,50 @@ String youthStageLabel(AppLocalizations l, YouthMatch f) => switch (f.stage) {
   YouthStage.semiFinal => l.finishSemiFinals,
   _ => l.hubFinal,
 };
+
+/// A youth championship's name for a schedule row, which shows the side's
+/// level badge beside it: "Continental U-19", "World U-20".
+String youthScheduleCompetitionLabel(AppLocalizations l, YouthCompKind kind) =>
+    switch (kind) {
+      YouthCompKind.u21 => l.scheduleYouthCompU21,
+      YouthCompKind.u19 => l.scheduleYouthCompU19,
+      YouthCompKind.worldU20 => l.scheduleYouthCompWorldU20,
+    };
+
+/// The mono line under a youth match on the schedule, set like the senior
+/// side's ("TRINIDAD CUP · MD 1 · HOME", "CONTINENTAL CUP Q · MD 1 ·
+/// HOME"): the championship's short name, the stage, the matchday of a
+/// group game and, in qualifying, whether it is at home ("CONTINENTAL U-19
+/// Q · MD 2 · HOME", "CONTINENTAL U-21 · GROUP B · MD 3"). The qualifying
+/// group's letter and the edition's year are left to the side's own hub,
+/// so the line fits two lines on a 320 phone beside a score.
+String youthScheduleMetaLine(
+  AppLocalizations l,
+  YouthMatch f, {
+  required bool home,
+}) {
+  final name = youthScheduleCompetitionLabel(l, f.edition.kind);
+  final parts = <String>[
+    // A qualifier reads like the senior side's ("CONTINENTAL CUP Q").
+    if (f.stage == YouthStage.qualifying)
+      l.matchTinyQualifying(name)
+    else ...[
+      name,
+      switch (f.stage) {
+        YouthStage.group => l.tourGroupNamed(f.group ?? ''),
+        YouthStage.quarterFinal => l.finishQuarterFinals,
+        YouthStage.semiFinal => l.finishSemiFinals,
+        _ => l.hubFinal,
+      },
+    ],
+    if (!YouthStage.isKnockout(f.stage)) l.matchTinyMatchday(f.matchday),
+    if (f.stage == YouthStage.qualifying && home)
+      l.scheduleHome
+    else if (f.stage == YouthStage.qualifying)
+      l.scheduleAway,
+  ];
+  return parts.join(' · ').capsIn(l.localeName);
+}
 
 String _side(AppLocalizations l, int teamId) =>
     TeamId.levelOf(teamId) == TeamLevel.u21 ? l.teamU21Label : l.teamU19Label;

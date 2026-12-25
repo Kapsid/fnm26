@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "フィルターを解除",
   "youthPyramidNobodyMatches": "この年代にはフィルターに合う選手がいません。",
   "youthPyramidAscending": "昇順",
-  "youthPyramidDescending": "降順"
+  "youthPyramidDescending": "降順",
+  "scheduleYouthCompU21": "大陸U-21",
+  "scheduleYouthCompU19": "大陸U-19",
+  "scheduleYouthCompWorldU20": "U-20世界"
 }

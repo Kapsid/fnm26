@@ -24414,4 +24414,13 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'Низходящо';
+
+  @override
+  String get scheduleYouthCompU21 => 'Континентално до 21 г.';
+
+  @override
+  String get scheduleYouthCompU19 => 'Континентално до 19 г.';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'Световно до 20 г.';
 }

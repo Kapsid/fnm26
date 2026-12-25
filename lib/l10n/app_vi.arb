@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "Xóa bộ lọc",
   "youthPyramidNobodyMatches": "Không ai ở cấp này khớp với các bộ lọc đó.",
   "youthPyramidAscending": "Tăng dần",
-  "youthPyramidDescending": "Giảm dần"
+  "youthPyramidDescending": "Giảm dần",
+  "scheduleYouthCompU21": "U-21 châu lục",
+  "scheduleYouthCompU19": "U-19 châu lục",
+  "scheduleYouthCompWorldU20": "U-20 thế giới"
 }

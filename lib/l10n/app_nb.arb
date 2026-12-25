@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "Fjern filtre",
   "youthPyramidNobodyMatches": "Ingen på dette nivået passer disse filtrene.",
   "youthPyramidAscending": "Stigende",
-  "youthPyramidDescending": "Synkende"
+  "youthPyramidDescending": "Synkende",
+  "scheduleYouthCompU21": "Kontinentalt U21",
+  "scheduleYouthCompU19": "Kontinentalt U19",
+  "scheduleYouthCompWorldU20": "U20-VM"
 }

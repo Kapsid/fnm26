@@ -24382,4 +24382,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'Descending';
+
+  @override
+  String get scheduleYouthCompU21 => 'Continental U-21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Continental U-19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'World U-20';
 }

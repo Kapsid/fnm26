@@ -12,10 +12,10 @@ import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/match_stage.dart';
 import 'package:fnm/domain/entities/fixture.dart';
+import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/competition/match_schedule.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
-import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/features/hub/draw_reveal.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/schedule_providers.dart';
@@ -567,14 +567,46 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
     );
   }
 
-  /// A youth side's match: the date, its U-21 / U-19 badge, the opponent,
-  /// the championship and stage, the score once played; an accent stripe
-  /// down its edge. Opens the side's own hub.
   Widget _youthRow(BuildContext context, YouthCalendarEntry e) {
+    final f = e.match;
+    final home = f.home == e.teamId;
+    return ScheduleYouthRow(
+      key: ScheduleScreen.youthRowKey(f.id),
+      entry: e,
+      opponent: _youth?.nations[TeamId.nationOf(home ? f.away : f.home)],
+      onTap: () => context.push(youthSideRoute(careerId, e.level)),
+    );
+  }
+
+  Widget _emptyLine(String text) => Text(
+    text,
+    style: AppTypography.bodySmall.copyWith(color: AppColors.onSurfaceVariant),
+  );
+}
+
+/// A youth side's match on the schedule: the date, its U-21 / U-19 badge,
+/// the opponent, the championship and stage, the score once played; an
+/// accent stripe down its edge. Laid out like [ScheduleFixtureRow], so the
+/// dates of both sit in one column down a month card.
+class ScheduleYouthRow extends StatelessWidget {
+  const ScheduleYouthRow({
+    required this.entry,
+    required this.opponent,
+    this.onTap,
+    super.key,
+  });
+
+  final YouthCalendarEntry entry;
+  final Nation? opponent;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final e = entry;
     final l = AppLocalizations.of(context);
     final f = e.match;
     final home = f.home == e.teamId;
-    final opp = _youth?.nations[TeamId.nationOf(home ? f.away : f.home)];
+    final opp = opponent;
     final accent = youthAccent(e.level);
     final dateStyle = AppTypography.labelSmall.copyWith(
       color: AppColors.onSurfaceVariant,
@@ -582,8 +614,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
     final mine = home ? f.homeScore : f.awayScore;
     final theirs = home ? f.awayScore : f.homeScore;
     return InkWell(
-      key: ScheduleScreen.youthRowKey(f.id),
-      onTap: () => context.push(youthSideRoute(careerId, e.level)),
+      onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
           border: BorderDirectional(start: BorderSide(color: accent, width: 3)),
@@ -596,8 +627,10 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
         ),
         child: Row(
           children: [
+            // The senior rows' measured column: a fixed 44 pt cut the day
+            // number of a wide weekday ("MON 13") onto a hidden second line.
             SizedBox(
-              width: MediaQuery.textScalerOf(context).scale(44),
+              width: scheduleDateColumnWidth(context, dateStyle),
               child: Text(
                 '${AppDate.weekdayCaps(context, f.date)} ${f.date.day}',
                 maxLines: 1,
@@ -628,18 +661,13 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
                       ),
                     ],
                   ),
+                  // Up to two lines, like the senior side's: a short name,
+                  // the stage, the matchday and H/A.
                   Text(
-                    [
-                      youthEditionLabel(l, f.edition),
-                      youthStageLabel(l, f),
-                      if (f.stage == YouthStage.qualifying)
-                        home ? l.scheduleHome : l.scheduleAway,
-                    ].join(' · '),
-                    maxLines: 3,
+                    youthScheduleMetaLine(l, f, home: home),
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTypography.labelSmall.copyWith(
-                      color: AppColors.onSurfaceVariant,
-                    ),
+                    style: scheduleMetaStyle,
                   ),
                 ],
               ),
@@ -657,9 +685,4 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
       ),
     );
   }
-
-  Widget _emptyLine(String text) => Text(
-    text,
-    style: AppTypography.bodySmall.copyWith(color: AppColors.onSurfaceVariant),
-  );
 }

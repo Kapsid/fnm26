@@ -24464,4 +24464,13 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'Φθίνουσα';
+
+  @override
+  String get scheduleYouthCompU21 => 'Ηπειρωτικό U-21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Ηπειρωτικό U-19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'Παγκόσμιο U-20';
 }

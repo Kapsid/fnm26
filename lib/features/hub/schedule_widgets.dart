@@ -68,7 +68,7 @@ String? _groupFor(Fixture f, bool opponentKnown, Map<int, String>? names) =>
     opponentKnown && f.groupId != null ? (names?[f.groupId]) : null;
 
 /// The meta line's own style: the smallest mono the app sets.
-final TextStyle _metaStyle = AppTypography.labelSmall.copyWith(
+final TextStyle scheduleMetaStyle = AppTypography.labelSmall.copyWith(
   fontSize: 11,
   letterSpacing: 0,
   color: AppColors.onSurfaceVariant,
@@ -130,7 +130,7 @@ class ScheduleFixtureRow extends StatelessWidget {
         child: Row(
           children: [
             SizedBox(
-              width: _dateColumnWidth(context, dateStyle),
+              width: scheduleDateColumnWidth(context, dateStyle),
               child: Text(
                 '${AppDate.weekdayCaps(context, f.date)} ${f.date.day}',
                 maxLines: 1,
@@ -169,7 +169,7 @@ class ScheduleFixtureRow extends StatelessWidget {
                     ),
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
-                    style: _metaStyle,
+                    style: scheduleMetaStyle,
                   ),
                 ],
               ),
@@ -253,8 +253,9 @@ const double _scoreColumnMax = 72;
 /// The width of the date column: the widest "weekday day" this locale can
 /// print ("ČT 28", "THU 28"), so the discs stay in one column down a card.
 /// Measured, not guessed, so a new language or a larger text scale cannot
-/// push a date onto a second line.
-double _dateColumnWidth(BuildContext context, TextStyle style) {
+/// push a date onto a second line. Shared by the youth sides' rows, so
+/// their dates sit in the same column as the senior side's.
+double scheduleDateColumnWidth(BuildContext context, TextStyle style) {
   final scaler = MediaQuery.textScalerOf(context);
   final locale = Localizations.localeOf(context).languageCode;
   return _dateWidths.putIfAbsent('$locale@${scaler.scale(100)}', () {
@@ -318,7 +319,9 @@ class ScheduleDrawRow extends StatelessWidget {
                   Text(title, style: AppTypography.bodyMedium),
                   Text(
                     subtitle.capsIn(lang),
-                    style: _metaStyle.copyWith(color: AppColors.medalGold),
+                    style: scheduleMetaStyle.copyWith(
+                      color: AppColors.medalGold,
+                    ),
                   ),
                 ],
               ),
@@ -717,7 +720,7 @@ class UpcomingFixtureCard extends StatelessWidget {
             ),
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
-            style: _metaStyle,
+            style: scheduleMetaStyle,
           ),
         ],
       ),
@@ -760,7 +763,7 @@ class _NextWindowCard extends StatelessWidget {
               FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: AlignmentDirectional.centerStart,
-                child: Text(name, maxLines: 1, style: _metaStyle),
+                child: Text(name, maxLines: 1, style: scheduleMetaStyle),
               ),
               const SizedBox(height: AppSpacing.xs),
               if (n == null)

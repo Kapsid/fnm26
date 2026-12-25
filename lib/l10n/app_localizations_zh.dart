@@ -23487,4 +23487,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => '降序';
+
+  @override
+  String get scheduleYouthCompU21 => '洲U21';
+
+  @override
+  String get scheduleYouthCompU19 => '洲U19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => '世界U20';
 }

@@ -37686,5 +37686,17 @@
   "youthPyramidDescending": "Descending",
   "@youthPyramidDescending": {
     "description": "Youth pyramid toolbar: sort direction button, high to low (tooltip)."
+  },
+  "scheduleYouthCompU21": "Continental U-21",
+  "@scheduleYouthCompU21": {
+    "description": "Schedule row, short competition label of the continental under-21 championship (the row already shows the side's U-21 badge). Very short; shown in capitals."
+  },
+  "scheduleYouthCompU19": "Continental U-19",
+  "@scheduleYouthCompU19": {
+    "description": "Schedule row, short competition label of the continental under-19 championship (the row already shows the side's U-19 badge). Very short; shown in capitals."
+  },
+  "scheduleYouthCompWorldU20": "World U-20",
+  "@scheduleYouthCompWorldU20": {
+    "description": "Schedule row, short competition label of the world under-20 championship. Very short; shown in capitals."
   }
 }

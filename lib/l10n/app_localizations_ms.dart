@@ -24316,4 +24316,13 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'Menurun';
+
+  @override
+  String get scheduleYouthCompU21 => 'Benua B-21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Benua B-19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'Dunia B-20';
 }

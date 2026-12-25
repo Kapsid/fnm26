@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "Обриши филтере",
   "youthPyramidNobodyMatches": "На овом нивоу нико не одговара тим филтерима.",
   "youthPyramidAscending": "Растуће",
-  "youthPyramidDescending": "Опадајуће"
+  "youthPyramidDescending": "Опадајуће",
+  "scheduleYouthCompU21": "Континентално U-21",
+  "scheduleYouthCompU19": "Континентално U-19",
+  "scheduleYouthCompWorldU20": "СП U-20"
 }

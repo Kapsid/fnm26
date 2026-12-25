@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "清除筛选",
   "youthPyramidNobodyMatches": "此年龄段没有符合筛选条件的球员。",
   "youthPyramidAscending": "升序",
-  "youthPyramidDescending": "降序"
+  "youthPyramidDescending": "降序",
+  "scheduleYouthCompU21": "洲U21",
+  "scheduleYouthCompU19": "洲U19",
+  "scheduleYouthCompWorldU20": "世界U20"
 }

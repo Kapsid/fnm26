@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "I-clear ang mga filter",
   "youthPyramidNobodyMatches": "Walang tumutugma sa mga filter na iyon sa antas na ito.",
   "youthPyramidAscending": "Pataas",
-  "youthPyramidDescending": "Pababa"
+  "youthPyramidDescending": "Pababa",
+  "scheduleYouthCompU21": "Kontinental U-21",
+  "scheduleYouthCompU19": "Kontinental U-19",
+  "scheduleYouthCompWorldU20": "Pandaigdig U-20"
 }

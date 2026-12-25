@@ -24703,4 +24703,13 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get youthPyramidDescending => 'Опадајуће';
+
+  @override
+  String get scheduleYouthCompU21 => 'Континентално U-21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Континентално U-19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'СП U-20';
 }

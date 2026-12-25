@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "پاک کردن فیلترها",
   "youthPyramidNobodyMatches": "هیچ‌کس در این سطح با این فیلترها جور نیست.",
   "youthPyramidAscending": "صعودی",
-  "youthPyramidDescending": "نزولی"
+  "youthPyramidDescending": "نزولی",
+  "scheduleYouthCompU21": "امیدهای قاره",
+  "scheduleYouthCompU19": "جوانان قاره",
+  "scheduleYouthCompWorldU20": "جوانان جهان"
 }

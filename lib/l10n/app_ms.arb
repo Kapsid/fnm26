@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "Kosongkan penapis",
   "youthPyramidNobodyMatches": "Tiada siapa di tahap ini sepadan dengan penapis itu.",
   "youthPyramidAscending": "Menaik",
-  "youthPyramidDescending": "Menurun"
+  "youthPyramidDescending": "Menurun",
+  "scheduleYouthCompU21": "Benua B-21",
+  "scheduleYouthCompU19": "Benua B-19",
+  "scheduleYouthCompWorldU20": "Dunia B-20"
 }

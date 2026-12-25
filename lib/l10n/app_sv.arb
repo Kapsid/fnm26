@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "Rensa filter",
   "youthPyramidNobodyMatches": "Ingen på den här nivån matchar filtren.",
   "youthPyramidAscending": "Stigande",
-  "youthPyramidDescending": "Fallande"
+  "youthPyramidDescending": "Fallande",
+  "scheduleYouthCompU21": "Kontinentala U21",
+  "scheduleYouthCompU19": "Kontinentala U19",
+  "scheduleYouthCompWorldU20": "U20-VM"
 }

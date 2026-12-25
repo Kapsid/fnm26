@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "Tyhjennä suodattimet",
   "youthPyramidNobodyMatches": "Kukaan tällä tasolla ei vastaa suodattimia.",
   "youthPyramidAscending": "Nouseva",
-  "youthPyramidDescending": "Laskeva"
+  "youthPyramidDescending": "Laskeva",
+  "scheduleYouthCompU21": "Mantereen U21",
+  "scheduleYouthCompU19": "Mantereen U19",
+  "scheduleYouthCompWorldU20": "U20-MM"
 }

@@ -6155,5 +6155,8 @@
   "youthPyramidClearFilters": "फ़िल्टर हटाएँ",
   "youthPyramidNobodyMatches": "इस स्तर पर कोई भी इन फ़िल्टरों से मेल नहीं खाता।",
   "youthPyramidAscending": "आरोही",
-  "youthPyramidDescending": "अवरोही"
+  "youthPyramidDescending": "अवरोही",
+  "scheduleYouthCompU21": "महाद्वीपीय U-21",
+  "scheduleYouthCompU19": "महाद्वीपीय U-19",
+  "scheduleYouthCompWorldU20": "विश्व U-20"
 }
