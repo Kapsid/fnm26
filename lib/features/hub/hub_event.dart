@@ -858,7 +858,16 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
         label: l.hubEventChooseCamp,
         icon: Icons.holiday_village_rounded,
         route: '${Routes.trainingCamp}?careerId=$careerId',
-        subtitle: l.hubEventChooseCampSub(campPlan.hostName),
+        // Every host it is played in, not only the first (a co-hosted
+        // championship camps in either).
+        subtitle: l.hubEventChooseCampSub(
+          switch (campPlan.hostNames) {
+            [final one] => one,
+            [...final rest, final last] when rest.isNotEmpty =>
+              l.classicHostsTwo(rest.join(', '), last),
+            _ => campPlan.hostName,
+          },
+        ),
       );
     }
   }
