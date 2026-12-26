@@ -24717,4 +24717,51 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'جایگاه';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'ارتقا: از $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return 'از $min تا $max صندلی';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats صندلی';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'مدت ساخت';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: شرط $seats+ برای فینال را دارد';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: شرط $seats+ برای نیمه‌نهایی را دارد';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: شرط $seats+ برای ورزشگاه میزبان را دارد';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: کمتر از $seats صندلی لازم برای ورزشگاه میزبان';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'یک بازی مقدماتی معمولی حدود $crowd تماشاگر می‌آورد: حدود $percent% پر';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'برای تماشاگران بیش از حد بزرگ است: با پر شدن کمتر از سه‌چهارم، سکوها کمتر از تیم پشتیبانی می‌کنند و صندلی‌های خالی هم هزینهٔ نگهداری دارند.';
 }

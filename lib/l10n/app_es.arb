@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "Jugador del torneo",
   "studioCardsTourCount": "{count, plural, one{1 torneo} other{{count} torneos}}",
   "studioCardsTourLegendHint": "Toda su carrera internacional en una carta.",
-  "studioCardsTourFinish": "Resultado"
+  "studioCardsTourFinish": "Resultado",
+  "stadiumsUpgradeFrom": "Mejorar: desde {cost}",
+  "stadiumsEnlargeRange": "De {min} a {max} asientos",
+  "stadiumsEnlargeAdded": "+{seats} asientos",
+  "stadiumsEnlargeBuildTime": "Tiempo de obra",
+  "stadiumsHostFinal": "{competition}: cumple el requisito de {seats}+ para la final",
+  "stadiumsHostSemi": "{competition}: cumple el requisito de {seats}+ para una semifinal",
+  "stadiumsHostGroup": "{competition}: cumple el requisito de {seats}+ para una sede",
+  "stadiumsHostBelow": "{competition}: por debajo de los {seats} que necesita una sede",
+  "stadiumsFillHint": "Un partido de clasificación típico atrae a unos {crowd}: lleno en torno al {percent}%",
+  "stadiumsFillWarn": "Demasiado grande para la afición: por debajo de tres cuartos de aforo, la grada empuja menos al equipo y los asientos vacíos siguen costando mantenimiento."
 }

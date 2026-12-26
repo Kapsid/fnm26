@@ -24657,4 +24657,51 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Derece';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Geliştir: $cost itibarıyla';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min ile $max koltuk arası';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats koltuk';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'İnşaat süresi';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: final için $seats+ şartını karşılıyor';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: yarı final için $seats+ şartını karşılıyor';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: ev sahibi stat için $seats+ şartını karşılıyor';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: ev sahibi stadın gereken $seats koltuğunun altında';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Sıradan bir eleme maçı yaklaşık $crowd kişi çeker: yaklaşık %$percent dolu';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Seyirciye göre fazla büyük: dörtte üçün altında dolulukta tribünler takımı daha az destekler, boş koltuklar yine de bakım masrafı çıkarır.';
 }

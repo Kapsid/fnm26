@@ -24965,4 +24965,51 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Wynik';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Rozbuduj: od $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return 'Od $min do $max miejsc';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats miejsc';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Czas budowy';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: spełnia wymóg $seats+ dla finału';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: spełnia wymóg $seats+ dla półfinału';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: spełnia wymóg $seats+ dla stadionu gospodarza';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: poniżej $seats wymaganych od stadionu gospodarza';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Typowy mecz eliminacji przyciąga około $crowd: wypełnienie około $percent%';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Za duży na tę publiczność: poniżej trzech czwartych wypełnienia trybuny mniej niosą drużynę, a puste miejsca i tak kosztują utrzymanie.';
 }

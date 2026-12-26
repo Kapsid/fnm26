@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "A torna játékosa",
   "studioCardsTourCount": "{count, plural, one{1 torna} other{{count} torna}}",
   "studioCardsTourLegendHint": "A teljes válogatott pályafutása egy kártyán.",
-  "studioCardsTourFinish": "Helyezés"
+  "studioCardsTourFinish": "Helyezés",
+  "stadiumsUpgradeFrom": "Fejlesztés: {cost}-tól",
+  "stadiumsEnlargeRange": "{min}–{max} férőhely",
+  "stadiumsEnlargeAdded": "+{seats} férőhely",
+  "stadiumsEnlargeBuildTime": "Építési idő",
+  "stadiumsHostFinal": "{competition}: megfelel a döntő {seats}+ követelményének",
+  "stadiumsHostSemi": "{competition}: megfelel az elődöntő {seats}+ követelményének",
+  "stadiumsHostGroup": "{competition}: megfelel a rendező stadion {seats}+ követelményének",
+  "stadiumsHostBelow": "{competition}: kevesebb a rendező stadiontól elvárt {seats} helynél",
+  "stadiumsFillHint": "Egy átlagos selejtező kb. {crowd} nézőt vonz: kb. {percent}%-os telítettség",
+  "stadiumsFillWarn": "Túl nagy a közönséghez: háromnegyedes telítettség alatt a lelátó kevésbé hajtja a csapatot, az üres helyek fenntartása pedig így is pénzbe kerül."
 }

@@ -24922,4 +24922,51 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Abschneiden';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Ausbauen: ab $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min bis $max Plätze';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats Plätze';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Bauzeit';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: erfüllt die Vorgabe für das Finale ($seats+)';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: erfüllt die Vorgabe für ein Halbfinale ($seats+)';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: erfüllt die Vorgabe für einen Spielort ($seats+)';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: unter den $seats, die ein Spielort braucht';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Ein übliches Qualifikationsspiel zieht etwa $crowd: rund $percent % voll';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Zu groß für das Publikum: Unter drei Vierteln Auslastung tragen die Ränge die Mannschaft weniger, und leere Plätze kosten trotzdem Unterhalt.';
 }

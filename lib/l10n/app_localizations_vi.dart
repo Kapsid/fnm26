@@ -24590,4 +24590,51 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Thành tích';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Nâng cấp: từ $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return 'Từ $min đến $max chỗ';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats chỗ';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Thời gian xây';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: đạt yêu cầu $seats+ cho trận chung kết';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: đạt yêu cầu $seats+ cho trận bán kết';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: đạt yêu cầu $seats+ cho sân tổ chức';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: dưới mức $seats chỗ mà một sân tổ chức cần';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Một trận vòng loại thông thường thu hút khoảng $crowd: lấp đầy khoảng $percent%';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Quá lớn so với lượng khán giả: dưới ba phần tư chỗ ngồi, khán đài cổ vũ đội yếu hơn, và ghế trống vẫn tốn phí bảo trì.';
 }

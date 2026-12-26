@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "大会最優秀選手",
   "studioCardsTourCount": "{count, plural, other{{count}大会}}",
   "studioCardsTourLegendHint": "代表でのキャリアすべてを1枚のカードに。",
-  "studioCardsTourFinish": "成績"
+  "studioCardsTourFinish": "成績",
+  "stadiumsUpgradeFrom": "改修: {cost}から",
+  "stadiumsEnlargeRange": "{min}〜{max}席",
+  "stadiumsEnlargeAdded": "+{seats}席",
+  "stadiumsEnlargeBuildTime": "工期",
+  "stadiumsHostFinal": "{competition}: 決勝会場の基準（{seats}席以上）を満たす",
+  "stadiumsHostSemi": "{competition}: 準決勝会場の基準（{seats}席以上）を満たす",
+  "stadiumsHostGroup": "{competition}: 開催会場の基準（{seats}席以上）を満たす",
+  "stadiumsHostBelow": "{competition}: 開催会場に必要な{seats}席に届かない",
+  "stadiumsFillHint": "通常の予選で約{crowd}人を集める見込み：収容率は約{percent}%",
+  "stadiumsFillWarn": "観客数に対して大きすぎます。収容率が4分の3を下回るとスタンドの後押しが弱まり、空席にも維持費がかかります。"
 }

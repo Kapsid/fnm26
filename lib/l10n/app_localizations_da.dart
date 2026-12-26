@@ -24751,4 +24751,51 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Placering';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Udbyg: fra $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min til $max pladser';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats pladser';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Byggetid';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: opfylder kravet om $seats+ til finalen';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: opfylder kravet om $seats+ til en semifinale';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: opfylder kravet om $seats+ til et værtsstadion';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: under de $seats, et værtsstadion skal have';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'En almindelig kvalifikationskamp trækker omkring $crowd: cirka $percent % fyldt';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'For stort til publikum: under tre fjerdedele fyldt løfter tribunerne holdet mindre, og tomme pladser koster stadig vedligehold.';
 }

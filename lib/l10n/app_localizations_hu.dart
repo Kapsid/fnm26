@@ -24689,4 +24689,51 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Helyezés';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Fejlesztés: $cost-tól';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min–$max férőhely';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats férőhely';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Építési idő';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: megfelel a döntő $seats+ követelményének';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: megfelel az elődöntő $seats+ követelményének';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: megfelel a rendező stadion $seats+ követelményének';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: kevesebb a rendező stadiontól elvárt $seats helynél';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Egy átlagos selejtező kb. $crowd nézőt vonz: kb. $percent%-os telítettség';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Túl nagy a közönséghez: háromnegyedes telítettség alatt a lelátó kevésbé hajtja a csapatot, az üres helyek fenntartása pedig így is pénzbe kerül.';
 }

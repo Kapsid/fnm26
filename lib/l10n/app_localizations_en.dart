@@ -24792,4 +24792,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Finish';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Upgrade: from $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min to $max seats';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats seats';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Build time';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: meets the $seats+ final requirement';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: meets the $seats+ semi-final requirement';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: meets the $seats+ host-ground requirement';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: below the $seats a host ground needs';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'A typical qualifier draws about $crowd: about $percent% full';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Too big for the crowds: under three quarters full, the stands lift the side less, and empty seats still cost upkeep.';
 }

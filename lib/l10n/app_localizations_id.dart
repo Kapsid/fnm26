@@ -24648,4 +24648,51 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Hasil';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Tingkatkan: mulai $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min sampai $max kursi';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats kursi';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Waktu pembangunan';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: memenuhi syarat $seats+ untuk final';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: memenuhi syarat $seats+ untuk semifinal';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: memenuhi syarat $seats+ untuk stadion tuan rumah';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: di bawah $seats yang dibutuhkan stadion tuan rumah';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Laga kualifikasi biasa menarik sekitar $crowd: terisi sekitar $percent%';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Terlalu besar untuk penontonnya: di bawah tiga perempat terisi, tribun kurang mendorong tim, dan kursi kosong tetap butuh biaya perawatan.';
 }

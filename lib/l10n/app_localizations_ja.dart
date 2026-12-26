@@ -23901,4 +23901,51 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => '成績';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return '改修: $costから';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min〜$max席';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats席';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => '工期';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: 決勝会場の基準（$seats席以上）を満たす';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: 準決勝会場の基準（$seats席以上）を満たす';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: 開催会場の基準（$seats席以上）を満たす';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: 開催会場に必要な$seats席に届かない';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return '通常の予選で約$crowd人を集める見込み：収容率は約$percent%';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      '観客数に対して大きすぎます。収容率が4分の3を下回るとスタンドの後押しが弱まり、空席にも維持費がかかります。';
 }

@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "Zawodnik turnieju",
   "studioCardsTourCount": "{count, plural, one{1 turniej} few{{count} turnieje} many{{count} turniejów} other{{count} turnieju}}",
   "studioCardsTourLegendHint": "Cała jego kariera reprezentacyjna na jednej karcie.",
-  "studioCardsTourFinish": "Wynik"
+  "studioCardsTourFinish": "Wynik",
+  "stadiumsUpgradeFrom": "Rozbuduj: od {cost}",
+  "stadiumsEnlargeRange": "Od {min} do {max} miejsc",
+  "stadiumsEnlargeAdded": "+{seats} miejsc",
+  "stadiumsEnlargeBuildTime": "Czas budowy",
+  "stadiumsHostFinal": "{competition}: spełnia wymóg {seats}+ dla finału",
+  "stadiumsHostSemi": "{competition}: spełnia wymóg {seats}+ dla półfinału",
+  "stadiumsHostGroup": "{competition}: spełnia wymóg {seats}+ dla stadionu gospodarza",
+  "stadiumsHostBelow": "{competition}: poniżej {seats} wymaganych od stadionu gospodarza",
+  "stadiumsFillHint": "Typowy mecz eliminacji przyciąga około {crowd}: wypełnienie około {percent}%",
+  "stadiumsFillWarn": "Za duży na tę publiczność: poniżej trzech czwartych wypełnienia trybuny mniej niosą drużynę, a puste miejsca i tak kosztują utrzymanie."
 }

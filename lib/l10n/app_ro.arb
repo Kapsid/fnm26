@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "Jucătorul turneului",
   "studioCardsTourCount": "{count, plural, one{1 turneu} few{{count} turnee} other{{count} de turnee}}",
   "studioCardsTourLegendHint": "Toată cariera lui internațională pe un card.",
-  "studioCardsTourFinish": "Clasare"
+  "studioCardsTourFinish": "Clasare",
+  "stadiumsUpgradeFrom": "Modernizare: de la {cost}",
+  "stadiumsEnlargeRange": "De la {min} la {max} locuri",
+  "stadiumsEnlargeAdded": "+{seats} locuri",
+  "stadiumsEnlargeBuildTime": "Durata lucrărilor",
+  "stadiumsHostFinal": "{competition}: îndeplinește cerința de {seats}+ pentru finală",
+  "stadiumsHostSemi": "{competition}: îndeplinește cerința de {seats}+ pentru o semifinală",
+  "stadiumsHostGroup": "{competition}: îndeplinește cerința de {seats}+ pentru un stadion gazdă",
+  "stadiumsHostBelow": "{competition}: sub cele {seats} de care are nevoie un stadion gazdă",
+  "stadiumsFillHint": "Un meci de calificare obișnuit atrage circa {crowd}: plin în proporție de circa {percent}%",
+  "stadiumsFillWarn": "Prea mare pentru public: sub trei sferturi plin, tribunele împing echipa mai puțin, iar locurile goale costă în continuare întreținere."
 }

@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "Гравець турніру",
   "studioCardsTourCount": "{count, plural, one{{count} турнір} few{{count} турніри} many{{count} турнірів} other{{count} турніру}}",
   "studioCardsTourLegendHint": "Уся його кар'єра у збірній на одній картці.",
-  "studioCardsTourFinish": "Підсумок"
+  "studioCardsTourFinish": "Підсумок",
+  "stadiumsUpgradeFrom": "Модернізувати: від {cost}",
+  "stadiumsEnlargeRange": "Від {min} до {max} місць",
+  "stadiumsEnlargeAdded": "+{seats} місць",
+  "stadiumsEnlargeBuildTime": "Термін будівництва",
+  "stadiumsHostFinal": "{competition}: відповідає вимозі {seats}+ для фіналу",
+  "stadiumsHostSemi": "{competition}: відповідає вимозі {seats}+ для півфіналу",
+  "stadiumsHostGroup": "{competition}: відповідає вимозі {seats}+ для стадіону турніру",
+  "stadiumsHostBelow": "{competition}: менше {seats}, потрібних стадіону турніру",
+  "stadiumsFillHint": "Звичайний відбірковий матч збирає близько {crowd}: заповнений приблизно на {percent}%",
+  "stadiumsFillWarn": "Завеликий для публіки: при заповненні менше трьох чвертей трибуни слабше підтримують команду, а порожні місця все одно потребують утримання."
 }

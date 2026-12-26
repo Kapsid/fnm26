@@ -193,6 +193,55 @@ void main() {
     expect(await _budget(w), 20000000 - cost);
   });
 
+  test('an enlargement to a chosen size: charged its price, the seats kept '
+      'as chosen, read by the hosting check; off the step or out of range is '
+      'refused', () async {
+    final w = await _world();
+    await _setBudget(w, 40000000);
+    final service = w.c.read(nationalStadiumServiceProvider);
+    final v0 = await _view(w);
+    final first = v0.stadiums[2];
+    final range = StadiumLevels.enlargeRange(first.capacity)!;
+    final chosen = range.max - StadiumLevels.enlargeStep;
+    final cost = NationalStadiums.enlargeCostTo(first.capacity, chosen)!;
+    expect(cost, greaterThan(NationalStadiums.enlargeCost(first.capacity)!));
+    expect(v0.enlargeCostOf(first, to: chosen), cost);
+
+    expect(
+      await service.upgrade(w.careerId, first.ref, seats: range.min + 1),
+      isFalse,
+    );
+    expect(
+      await service.upgrade(w.careerId, first.ref, seats: range.max + 500),
+      isFalse,
+    );
+    expect(await _budget(w), 40000000);
+
+    expect(
+      await service.upgrade(w.careerId, first.ref, seats: chosen),
+      isTrue,
+    );
+    expect(await _budget(w), 40000000 - cost);
+    final v = await _view(w);
+    final up = v.stadiums.firstWhere((s) => s.ref == first.ref);
+    expect(up.capacity, chosen);
+    expect(up.level, first.level + 1);
+    expect(up.upgrades, 1);
+    expect((await _grounds(w)).any((g) => g.capacity == chosen), isTrue);
+    final check = await w.c.read(
+      FutureProvider(
+        (ref) => hostBarCheck(
+          ref,
+          w.careerId,
+          _nation,
+          HostBidComp.continental,
+          1,
+        ),
+      ).future,
+    );
+    expect(check.seats, contains(chosen));
+  });
+
   test('a downsize: fewer seats, a lower level, nothing charged or '
       'refunded, and never below level 1', () async {
     final w = await _world();

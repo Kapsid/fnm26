@@ -24880,4 +24880,51 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Πορεία';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Αναβάθμιση: από $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min έως $max θέσεις';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats θέσεις';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Χρόνος κατασκευής';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: καλύπτει την απαίτηση $seats+ για τον τελικό';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: καλύπτει την απαίτηση $seats+ για ημιτελικό';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: καλύπτει την απαίτηση $seats+ για γήπεδο διοργάνωσης';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: κάτω από τις $seats που χρειάζεται ένα γήπεδο διοργάνωσης';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Ένας συνηθισμένος προκριματικός φέρνει περίπου $crowd: γεμάτο περίπου κατά $percent%';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Πολύ μεγάλο για το κοινό: κάτω από τα τρία τέταρτα πληρότητας οι κερκίδες στηρίζουν λιγότερο την ομάδα, και οι άδειες θέσεις κοστίζουν ακόμα συντήρηση.';
 }

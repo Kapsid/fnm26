@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "Turnauksen pelaaja",
   "studioCardsTourCount": "{count, plural, one{1 turnaus} other{{count} turnausta}}",
   "studioCardsTourLegendHint": "Koko hänen maajoukkueuransa yhdellä kortilla.",
-  "studioCardsTourFinish": "Sijoitus"
+  "studioCardsTourFinish": "Sijoitus",
+  "stadiumsUpgradeFrom": "Paranna: alkaen {cost}",
+  "stadiumsEnlargeRange": "{min}–{max} paikkaa",
+  "stadiumsEnlargeAdded": "+{seats} paikkaa",
+  "stadiumsEnlargeBuildTime": "Rakennusaika",
+  "stadiumsHostFinal": "{competition}: täyttää loppuottelun vaatimuksen ({seats}+)",
+  "stadiumsHostSemi": "{competition}: täyttää välierän vaatimuksen ({seats}+)",
+  "stadiumsHostGroup": "{competition}: täyttää isäntästadionin vaatimuksen ({seats}+)",
+  "stadiumsHostBelow": "{competition}: alle isäntästadionilta vaadittavan {seats}",
+  "stadiumsFillHint": "Tavallinen karsintaottelu vetää noin {crowd}: noin {percent} % täynnä",
+  "stadiumsFillWarn": "Liian suuri yleisölle: alle kolmen neljäsosan täyttöasteella katsomot kannustavat joukkuetta vähemmän, ja tyhjät paikat maksavat silti ylläpitoa."
 }

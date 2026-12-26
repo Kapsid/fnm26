@@ -24797,4 +24797,51 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Tinapos';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Pagandahin: mula $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min hanggang $max upuan';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats upuan';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Tagal ng pagtatayo';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: pasok sa $seats+ na hinihingi para sa final';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: pasok sa $seats+ na hinihingi para sa semi-final';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: pasok sa $seats+ na hinihingi para sa host na stadium';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: kulang sa $seats na kailangan ng host na stadium';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Ang karaniwang qualifier ay umaakit ng mga $crowd: mga $percent% puno';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Masyadong malaki para sa mga manonood: kapag kulang sa tatlong-kapat ang puno, mas mahina ang tulak ng mga stand sa koponan, at may gastos pa rin sa pagpapanatili ang mga bakanteng upuan.';
 }

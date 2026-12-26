@@ -24883,4 +24883,51 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Resultado';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Mejorar: desde $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return 'De $min a $max asientos';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats asientos';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Tiempo de obra';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: cumple el requisito de $seats+ para la final';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: cumple el requisito de $seats+ para una semifinal';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: cumple el requisito de $seats+ para una sede';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: por debajo de los $seats que necesita una sede';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Un partido de clasificación típico atrae a unos $crowd: lleno en torno al $percent%';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Demasiado grande para la afición: por debajo de tres cuartos de aforo, la grada empuja menos al equipo y los asientos vacíos siguen costando mantenimiento.';
 }

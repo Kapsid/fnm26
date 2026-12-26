@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "Turneringens spiller",
   "studioCardsTourCount": "{count, plural, one{1 turnering} other{{count} turneringer}}",
   "studioCardsTourLegendHint": "Hele hans landsholdskarriere på ét kort.",
-  "studioCardsTourFinish": "Placering"
+  "studioCardsTourFinish": "Placering",
+  "stadiumsUpgradeFrom": "Udbyg: fra {cost}",
+  "stadiumsEnlargeRange": "{min} til {max} pladser",
+  "stadiumsEnlargeAdded": "+{seats} pladser",
+  "stadiumsEnlargeBuildTime": "Byggetid",
+  "stadiumsHostFinal": "{competition}: opfylder kravet om {seats}+ til finalen",
+  "stadiumsHostSemi": "{competition}: opfylder kravet om {seats}+ til en semifinale",
+  "stadiumsHostGroup": "{competition}: opfylder kravet om {seats}+ til et værtsstadion",
+  "stadiumsHostBelow": "{competition}: under de {seats}, et værtsstadion skal have",
+  "stadiumsFillHint": "En almindelig kvalifikationskamp trækker omkring {crowd}: cirka {percent} % fyldt",
+  "stadiumsFillWarn": "For stort til publikum: under tre fjerdedele fyldt løfter tribunerne holdet mindre, og tomme pladser koster stadig vedligehold."
 }

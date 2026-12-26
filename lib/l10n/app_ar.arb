@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "لاعب البطولة",
   "studioCardsTourCount": "{count, plural, zero{لا بطولات} one{بطولة واحدة} two{بطولتان} few{{count} بطولات} many{{count} بطولة} other{{count} بطولة}}",
   "studioCardsTourLegendHint": "مسيرته الدولية كاملة على بطاقة واحدة.",
-  "studioCardsTourFinish": "المركز"
+  "studioCardsTourFinish": "المركز",
+  "stadiumsUpgradeFrom": "تطوير: ابتداءً من {cost}",
+  "stadiumsEnlargeRange": "من {min} إلى {max} مقعد",
+  "stadiumsEnlargeAdded": "+{seats} مقعد",
+  "stadiumsEnlargeBuildTime": "مدة البناء",
+  "stadiumsHostFinal": "{competition}: يستوفي شرط {seats}+ للنهائي",
+  "stadiumsHostSemi": "{competition}: يستوفي شرط {seats}+ لنصف النهائي",
+  "stadiumsHostGroup": "{competition}: يستوفي شرط {seats}+ لملعب مضيف",
+  "stadiumsHostBelow": "{competition}: أقل من {seats} التي يحتاجها الملعب المضيف",
+  "stadiumsFillHint": "تجذب مباراة تصفيات عادية نحو {crowd} متفرج: ممتلئ بنحو {percent}%",
+  "stadiumsFillWarn": "أكبر من الجمهور: عندما يمتلئ أقل من ثلاثة أرباعه تقل مساندة المدرجات للفريق، وتبقى المقاعد الفارغة تكلّف صيانة."
 }

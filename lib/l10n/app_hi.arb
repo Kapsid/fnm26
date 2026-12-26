@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "टूर्नामेंट का खिलाड़ी",
   "studioCardsTourCount": "{count, plural, one{1 टूर्नामेंट} other{{count} टूर्नामेंट}}",
   "studioCardsTourLegendHint": "उसका पूरा अंतरराष्ट्रीय करियर एक कार्ड पर।",
-  "studioCardsTourFinish": "स्थान"
+  "studioCardsTourFinish": "स्थान",
+  "stadiumsUpgradeFrom": "सुधारें: {cost} से",
+  "stadiumsEnlargeRange": "{min} से {max} सीटें",
+  "stadiumsEnlargeAdded": "+{seats} सीटें",
+  "stadiumsEnlargeBuildTime": "निर्माण समय",
+  "stadiumsHostFinal": "{competition}: फ़ाइनल के लिए {seats}+ की शर्त पूरी",
+  "stadiumsHostSemi": "{competition}: सेमीफ़ाइनल के लिए {seats}+ की शर्त पूरी",
+  "stadiumsHostGroup": "{competition}: मेज़बान स्टेडियम के लिए {seats}+ की शर्त पूरी",
+  "stadiumsHostBelow": "{competition}: मेज़बान स्टेडियम के लिए ज़रूरी {seats} से कम",
+  "stadiumsFillHint": "एक आम क्वालिफ़ायर में लगभग {crowd} दर्शक आते हैं: लगभग {percent}% भरा",
+  "stadiumsFillWarn": "दर्शकों के हिसाब से बहुत बड़ा: तीन-चौथाई से कम भरे होने पर स्टैंड टीम का कम साथ देते हैं, और ख़ाली सीटों का रखरखाव फिर भी लगता है।"
 }

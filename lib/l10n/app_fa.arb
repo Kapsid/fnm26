@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "بازیکن تورنمنت",
   "studioCardsTourCount": "{count, plural, one{۱ تورنمنت} other{{count} تورنمنت}}",
   "studioCardsTourLegendHint": "تمام دوران ملی‌اش روی یک کارت.",
-  "studioCardsTourFinish": "جایگاه"
+  "studioCardsTourFinish": "جایگاه",
+  "stadiumsUpgradeFrom": "ارتقا: از {cost}",
+  "stadiumsEnlargeRange": "از {min} تا {max} صندلی",
+  "stadiumsEnlargeAdded": "+{seats} صندلی",
+  "stadiumsEnlargeBuildTime": "مدت ساخت",
+  "stadiumsHostFinal": "{competition}: شرط {seats}+ برای فینال را دارد",
+  "stadiumsHostSemi": "{competition}: شرط {seats}+ برای نیمه‌نهایی را دارد",
+  "stadiumsHostGroup": "{competition}: شرط {seats}+ برای ورزشگاه میزبان را دارد",
+  "stadiumsHostBelow": "{competition}: کمتر از {seats} صندلی لازم برای ورزشگاه میزبان",
+  "stadiumsFillHint": "یک بازی مقدماتی معمولی حدود {crowd} تماشاگر می‌آورد: حدود {percent}% پر",
+  "stadiumsFillWarn": "برای تماشاگران بیش از حد بزرگ است: با پر شدن کمتر از سه‌چهارم، سکوها کمتر از تیم پشتیبانی می‌کنند و صندلی‌های خالی هم هزینهٔ نگهداری دارند."
 }

@@ -23970,4 +23970,51 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => '성적';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return '개보수: $cost부터';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min~$max석';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats석';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => '공사 기간';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: 결승 경기장 기준($seats석 이상) 충족';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: 준결승 경기장 기준($seats석 이상) 충족';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: 개최 경기장 기준($seats석 이상) 충족';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: 개최 경기장에 필요한 $seats석 미만';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return '일반 예선 경기 관중 약 $crowd명: 약 $percent% 채움';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      '관중 규모에 비해 너무 큽니다. 4분의 3 미만으로 차면 관중석의 응원 효과가 줄고, 빈 좌석에도 유지비가 듭니다.';
 }

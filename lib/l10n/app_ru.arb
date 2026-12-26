@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "Игрок турнира",
   "studioCardsTourCount": "{count, plural, one{{count} турнир} few{{count} турнира} many{{count} турниров} other{{count} турнира}}",
   "studioCardsTourLegendHint": "Вся его карьера в сборной на одной карточке.",
-  "studioCardsTourFinish": "Итог"
+  "studioCardsTourFinish": "Итог",
+  "stadiumsUpgradeFrom": "Улучшить: от {cost}",
+  "stadiumsEnlargeRange": "От {min} до {max} мест",
+  "stadiumsEnlargeAdded": "+{seats} мест",
+  "stadiumsEnlargeBuildTime": "Срок строительства",
+  "stadiumsHostFinal": "{competition}: соответствует требованию {seats}+ для финала",
+  "stadiumsHostSemi": "{competition}: соответствует требованию {seats}+ для полуфинала",
+  "stadiumsHostGroup": "{competition}: соответствует требованию {seats}+ для стадиона турнира",
+  "stadiumsHostBelow": "{competition}: меньше {seats}, нужных стадиону турнира",
+  "stadiumsFillHint": "Обычный отборочный матч собирает около {crowd}: заполнен примерно на {percent}%",
+  "stadiumsFillWarn": "Слишком велик для публики: при заполнении меньше трёх четвертей трибуны слабее поддерживают команду, а пустые места всё равно требуют содержания."
 }

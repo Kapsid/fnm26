@@ -38319,5 +38319,103 @@
   "studioCardsTourFinish": "Finish",
   "@studioCardsTourFinish": {
     "description": "Tournament edition card back: how far the nation went (label)."
+  },
+  "stadiumsUpgradeFrom": "Upgrade: from {cost}",
+  "@stadiumsUpgradeFrom": {
+    "description": "Stadium card: the enlarge button when the usual size is beyond the free funds but a smaller one is not (the size is chosen in the dialog).",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "stadiumsEnlargeRange": "{min} to {max} seats",
+  "@stadiumsEnlargeRange": {
+    "description": "Enlarge dialog: the smallest and biggest capacity the slider offers.",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "stadiumsEnlargeAdded": "+{seats} seats",
+  "@stadiumsEnlargeAdded": {
+    "description": "Enlarge dialog: the seats the chosen size adds (a number with its thousands separator).",
+    "placeholders": {
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "stadiumsEnlargeBuildTime": "Build time",
+  "@stadiumsEnlargeBuildTime": {
+    "description": "Enlarge dialog: label of how long the work takes (the value is e.g. \"ready at once\"). Short."
+  },
+  "stadiumsHostFinal": "{competition}: meets the {seats}+ final requirement",
+  "@stadiumsHostFinal": {
+    "description": "Enlarge dialog: at the chosen size the ground can stage a final of the named tournament, which needs the seats shown.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "stadiumsHostSemi": "{competition}: meets the {seats}+ semi-final requirement",
+  "@stadiumsHostSemi": {
+    "description": "Enlarge dialog: at the chosen size the ground can stage a semi-final of the named tournament, which needs the seats shown.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "stadiumsHostGroup": "{competition}: meets the {seats}+ host-ground requirement",
+  "@stadiumsHostGroup": {
+    "description": "Enlarge dialog: at the chosen size the ground counts as a host ground of the named tournament, which needs the seats shown.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "stadiumsHostBelow": "{competition}: below the {seats} a host ground needs",
+  "@stadiumsHostBelow": {
+    "description": "Enlarge dialog: at the chosen size the ground is still too small to be a host ground of the named tournament (the seats shown are needed).",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "stadiumsFillHint": "A typical qualifier draws about {crowd}: about {percent}% full",
+  "@stadiumsFillHint": {
+    "description": "Enlarge dialog: about how many an ordinary home qualifier draws, and how full that leaves the ground at the chosen size.",
+    "placeholders": {
+      "crowd": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "stadiumsFillWarn": "Too big for the crowds: under three quarters full, the stands lift the side less, and empty seats still cost upkeep.",
+  "@stadiumsFillWarn": {
+    "description": "Enlarge dialog: warning when the chosen size is too big for the nation's crowds (under three quarters full)."
   }
 }

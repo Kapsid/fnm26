@@ -24864,4 +24864,51 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Piazzamento';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Migliora: da $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return 'Da $min a $max posti';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats posti';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Durata dei lavori';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: soddisfa il requisito di $seats+ per la finale';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: soddisfa il requisito di $seats+ per una semifinale';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: soddisfa il requisito di $seats+ per uno stadio ospitante';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: sotto i $seats richiesti a uno stadio ospitante';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Una tipica partita di qualificazione richiama circa $crowd spettatori: pieno al $percent% circa';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Troppo grande per il pubblico: sotto i tre quarti di riempimento gli spalti spingono meno la squadra, e i posti vuoti costano comunque manutenzione.';
 }

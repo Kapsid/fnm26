@@ -37856,6 +37856,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Finish'**
   String get studioCardsTourFinish;
+
+  /// Stadium card: the enlarge button when the usual size is beyond the free funds but a smaller one is not (the size is chosen in the dialog).
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade: from {cost}'**
+  String stadiumsUpgradeFrom(String cost);
+
+  /// Enlarge dialog: the smallest and biggest capacity the slider offers.
+  ///
+  /// In en, this message translates to:
+  /// **'{min} to {max} seats'**
+  String stadiumsEnlargeRange(String min, String max);
+
+  /// Enlarge dialog: the seats the chosen size adds (a number with its thousands separator).
+  ///
+  /// In en, this message translates to:
+  /// **'+{seats} seats'**
+  String stadiumsEnlargeAdded(String seats);
+
+  /// Enlarge dialog: label of how long the work takes (the value is e.g. "ready at once"). Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Build time'**
+  String get stadiumsEnlargeBuildTime;
+
+  /// Enlarge dialog: at the chosen size the ground can stage a final of the named tournament, which needs the seats shown.
+  ///
+  /// In en, this message translates to:
+  /// **'{competition}: meets the {seats}+ final requirement'**
+  String stadiumsHostFinal(String competition, String seats);
+
+  /// Enlarge dialog: at the chosen size the ground can stage a semi-final of the named tournament, which needs the seats shown.
+  ///
+  /// In en, this message translates to:
+  /// **'{competition}: meets the {seats}+ semi-final requirement'**
+  String stadiumsHostSemi(String competition, String seats);
+
+  /// Enlarge dialog: at the chosen size the ground counts as a host ground of the named tournament, which needs the seats shown.
+  ///
+  /// In en, this message translates to:
+  /// **'{competition}: meets the {seats}+ host-ground requirement'**
+  String stadiumsHostGroup(String competition, String seats);
+
+  /// Enlarge dialog: at the chosen size the ground is still too small to be a host ground of the named tournament (the seats shown are needed).
+  ///
+  /// In en, this message translates to:
+  /// **'{competition}: below the {seats} a host ground needs'**
+  String stadiumsHostBelow(String competition, String seats);
+
+  /// Enlarge dialog: about how many an ordinary home qualifier draws, and how full that leaves the ground at the chosen size.
+  ///
+  /// In en, this message translates to:
+  /// **'A typical qualifier draws about {crowd}: about {percent}% full'**
+  String stadiumsFillHint(String crowd, String percent);
+
+  /// Enlarge dialog: warning when the chosen size is too big for the nation's crowds (under three quarters full).
+  ///
+  /// In en, this message translates to:
+  /// **'Too big for the crowds: under three quarters full, the stands lift the side less, and empty seats still cost upkeep.'**
+  String get stadiumsFillWarn;
 }
 
 class _AppLocalizationsDelegate

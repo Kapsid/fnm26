@@ -25096,4 +25096,51 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Підсумок';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Модернізувати: від $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return 'Від $min до $max місць';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats місць';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Термін будівництва';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: відповідає вимозі $seats+ для фіналу';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: відповідає вимозі $seats+ для півфіналу';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: відповідає вимозі $seats+ для стадіону турніру';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: менше $seats, потрібних стадіону турніру';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Звичайний відбірковий матч збирає близько $crowd: заповнений приблизно на $percent%';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Завеликий для публіки: при заповненні менше трьох чвертей трибуни слабше підтримують команду, а порожні місця все одно потребують утримання.';
 }

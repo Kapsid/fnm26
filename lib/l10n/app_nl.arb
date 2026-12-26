@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "Speler van het toernooi",
   "studioCardsTourCount": "{count, plural, one{1 toernooi} other{{count} toernooien}}",
   "studioCardsTourLegendHint": "Zijn hele interlandloopbaan op één kaart.",
-  "studioCardsTourFinish": "Eindklassering"
+  "studioCardsTourFinish": "Eindklassering",
+  "stadiumsUpgradeFrom": "Uitbreiden: vanaf {cost}",
+  "stadiumsEnlargeRange": "{min} tot {max} plaatsen",
+  "stadiumsEnlargeAdded": "+{seats} plaatsen",
+  "stadiumsEnlargeBuildTime": "Bouwtijd",
+  "stadiumsHostFinal": "{competition}: voldoet aan de eis van {seats}+ voor de finale",
+  "stadiumsHostSemi": "{competition}: voldoet aan de eis van {seats}+ voor een halve finale",
+  "stadiumsHostGroup": "{competition}: voldoet aan de eis van {seats}+ voor een speelstadion",
+  "stadiumsHostBelow": "{competition}: onder de {seats} die een speelstadion nodig heeft",
+  "stadiumsFillHint": "Een gewone kwalificatiewedstrijd trekt zo'n {crowd}: ongeveer {percent}% vol",
+  "stadiumsFillWarn": "Te groot voor het publiek: onder driekwart bezetting stuwen de tribunes het team minder, en lege stoelen kosten nog steeds onderhoud."
 }

@@ -25200,4 +25200,51 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Clasare';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Modernizare: de la $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return 'De la $min la $max locuri';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats locuri';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Durata lucrărilor';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: îndeplinește cerința de $seats+ pentru finală';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: îndeplinește cerința de $seats+ pentru o semifinală';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: îndeplinește cerința de $seats+ pentru un stadion gazdă';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: sub cele $seats de care are nevoie un stadion gazdă';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Un meci de calificare obișnuit atrage circa $crowd: plin în proporție de circa $percent%';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Prea mare pentru public: sub trei sferturi plin, tribunele împing echipa mai puțin, iar locurile goale costă în continuare întreținere.';
 }

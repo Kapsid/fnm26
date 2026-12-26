@@ -24877,4 +24877,51 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Classificação';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Melhorar: a partir de $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return 'De $min a $max lugares';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats lugares';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Tempo de obra';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: cumpre o requisito de $seats+ para a final';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: cumpre o requisito de $seats+ para uma semifinal';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: cumpre o requisito de $seats+ para um estádio-sede';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: abaixo dos $seats que um estádio-sede exige';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Um jogo de qualificação típico atrai cerca de $crowd: cerca de $percent% cheio';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Grande demais para o público: abaixo de três quartos de lotação, a arquibancada apoia menos a seleção, e os lugares vazios continuam a custar manutenção.';
 }

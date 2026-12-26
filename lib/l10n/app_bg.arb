@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "Играч на турнира",
   "studioCardsTourCount": "{count, plural, one{1 турнир} other{{count} турнира}}",
   "studioCardsTourLegendHint": "Цялата му кариера в националния отбор на една карта.",
-  "studioCardsTourFinish": "Класиране"
+  "studioCardsTourFinish": "Класиране",
+  "stadiumsUpgradeFrom": "Модернизирай: от {cost}",
+  "stadiumsEnlargeRange": "От {min} до {max} места",
+  "stadiumsEnlargeAdded": "+{seats} места",
+  "stadiumsEnlargeBuildTime": "Срок на строежа",
+  "stadiumsHostFinal": "{competition}: отговаря на изискването от {seats}+ за финал",
+  "stadiumsHostSemi": "{competition}: отговаря на изискването от {seats}+ за полуфинал",
+  "stadiumsHostGroup": "{competition}: отговаря на изискването от {seats}+ за стадион домакин",
+  "stadiumsHostBelow": "{competition}: под {seats}, колкото са нужни на стадион домакин",
+  "stadiumsFillHint": "Обикновен квалификационен мач привлича около {crowd}: запълнен около {percent}%",
+  "stadiumsFillWarn": "Твърде голям за публиката: под три четвърти запълване трибуните подкрепят отбора по-слабо, а празните места пак струват поддръжка."
 }

@@ -25115,4 +25115,51 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Plasman';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Надогради: од $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return 'Од $min до $max места';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats места';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Трајање градње';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: испуњава услов од $seats+ за финале';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: испуњава услов од $seats+ за полуфинале';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: испуњава услов од $seats+ за стадион домаћина';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: испод $seats колико треба стадиону домаћину';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Уобичајена квалификациона утакмица привуче око $crowd: попуњен око $percent %';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Превелик за публику: испод три четвртине попуњености трибине мање носе тим, а празна места и даље коштају одржавања.';
 }

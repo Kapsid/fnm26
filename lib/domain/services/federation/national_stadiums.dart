@@ -126,6 +126,43 @@ abstract final class StadiumLevels {
     return math.max(seats, standard[level]);
   }
 
+  /// The step a chosen enlargement moves in: the seats always land on a
+  /// round number.
+  static const int enlargeStep = 500;
+
+  /// The most seats an enlargement into the top level may reach: the size
+  /// of the biggest ground a federation may build.
+  static const int maxEnlargedSeats = 90000;
+
+  /// The seats the manager may enlarge a ground of [seats] to (1.2.3, the
+  /// capacity picker), or null at the top level: from the next level's
+  /// floor to the last [enlargeStep] below the level after it (to
+  /// [maxEnlargedSeats] into the top level). One level a work, as before;
+  /// [enlargedTo] (the old fixed target) always lies inside, and is what
+  /// the picker starts at.
+  static ({int min, int max, int standard})? enlargeRange(int seats) {
+    final to = enlargedTo(seats);
+    if (to == null) return null;
+    final next = levelOf(to);
+    final min = math.max(floorOf(next), _stepUp(seats + 1));
+    final max = next >= maxLevel
+        ? math.max(maxEnlargedSeats, to)
+        : floorOf(next + 1) - enlargeStep;
+    return (min: math.min(min, to), max: max, standard: to);
+  }
+
+  /// [wanted] as an enlargement of a ground of [seats] may take it: on the
+  /// [enlargeStep], inside [enlargeRange]. Null at the top level.
+  static int? enlargeTarget(int seats, int wanted) {
+    final range = enlargeRange(seats);
+    if (range == null) return null;
+    final stepped = (wanted / enlargeStep).round() * enlargeStep;
+    return stepped.clamp(range.min, range.max);
+  }
+
+  static int _stepUp(int seats) =>
+      (seats + enlargeStep - 1) ~/ enlargeStep * enlargeStep;
+
   /// The seats a downsizing of a ground of [seats] leaves it with, or null at
   /// the bottom level.
   static int? downsizedTo(int seats) {
@@ -503,7 +540,26 @@ abstract final class NationalStadiums {
   static int? enlargeCost(int seats) {
     final to = StadiumLevels.enlargedTo(seats);
     if (to == null) return null;
-    final extra = ((to - seats) * pricePerThousandSeats / 1000).ceil();
+    return enlargeCostTo(seats, to);
+  }
+
+  /// What enlarging a ground of [seats] to [to] seats costs (1.2.3, the
+  /// capacity picker): [enlargeCost]'s sum with the seats the manager chose.
+  /// Each seat up to the target level's standard figure
+  /// ([StadiumLevels.standard]) costs [pricePerThousandSeats] a thousand, as
+  /// it always has; each seat past it costs more, by as much again for
+  /// every standard figure's worth of seats past it (a stand built higher
+  /// and steeper: the marginal seat at 90,000 costs 1.4 times one at
+  /// 64,000). So the old fixed target costs exactly what it did. Null at the
+  /// top level, or when [to] is outside [StadiumLevels.enlargeRange].
+  static int? enlargeCostTo(int seats, int to) {
+    final range = StadiumLevels.enlargeRange(seats);
+    if (range == null || to < range.min || to > range.max) return null;
+    final standard = range.standard;
+    final over = math.max(0, to - standard);
+    const perSeat = pricePerThousandSeats / 1000;
+    final steeper = perSeat * over * over / (2 * standard);
+    final extra = ((to - seats) * perSeat + steeper).ceil();
     final base =
         resizeBaseLevels + (extra / FederationFinance.investLevelPrice).ceil();
     final tenths = levelCostTenths[StadiumLevels.levelOf(to) - 1];
