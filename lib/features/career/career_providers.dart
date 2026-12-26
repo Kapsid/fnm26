@@ -27,7 +27,8 @@ import 'package:fnm/domain/repositories/player_repository.dart'
         namePoolsV4Kind,
         namePoolsV5Kind,
         namePoolsV6Kind,
-        namePoolsV7Kind;
+        namePoolsV7Kind,
+        namePoolsV8Kind;
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
@@ -659,6 +660,10 @@ class CareerService {
     // And from the 1.1.4 pools (see namePoolsV7Kind), before
     // briefRulesV2Kind for the same reason.
     await comp.markDrawWatched(career.id, 0, namePoolsV7Kind);
+    // And from the pools that keep the small nations' real internationals
+    // out (see namePoolsV8Kind), before briefRulesV2Kind for the same
+    // reason.
+    await comp.markDrawWatched(career.id, 0, namePoolsV8Kind);
     // Its clubs are drawn by strength over every country's league (see
     // clubStrengthKind), before briefRulesV2Kind for the same reason: the
     // repository settles a career's club rule on that mark.

@@ -5,11 +5,13 @@ import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/data/seed/frozen_name_pools_v7.dart';
+import 'package:fnm/data/seed/real_name_guard.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/player_attributes.dart';
 import 'package:fnm/domain/repositories/player_repository.dart'
-    show clubExportsKind, clubSettledKind, clubStrengthKind;
+    show clubExportsKind, clubSettledKind, clubStrengthKind, namePoolsV8Kind;
 import 'package:fnm/domain/services/club/clubs.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/world_pack/world_pack.dart';
@@ -162,7 +164,8 @@ void main() {
       // the save opened and so have already grown their seasons at 15 and 16
       // by their own growth profile; every year-8 row, since every player now
       // develops by his profile; and boys under 17, read through the child
-      // view.
+      // view. Nor the real-name guard's pools (namePoolsV8Kind), which
+      // came later still: such a career reads the names it always had.
       await (db.delete(db.drawsWatched)..where(
             (t) =>
                 t.careerId.equals(career.id) &
@@ -170,6 +173,7 @@ void main() {
                   clubStrengthKind,
                   clubExportsKind,
                   clubSettledKind,
+                  namePoolsV8Kind,
                 ]),
           ))
           .go();
@@ -223,6 +227,29 @@ void main() {
               as Map<String, Object?>;
       var moved = 0;
       var andorrans = 0;
+      var swapped = 0;
+      // The surnames the guard's lists replaced (Andorra's Sonejee...).
+      final names =
+          jsonDecode(File('assets/data/country_names.json').readAsStringSync())
+              as Map<String, Object?>;
+      final more =
+          jsonDecode(
+                File('assets/data/country_names_more.json').readAsStringSync(),
+              )
+              as Map<String, Object?>;
+      Set<String> replaced(int nation) {
+        final now = {
+          for (final f in [names, more])
+            for (final k in ['sur', 'surMore'])
+              ...(((f['$nation'] as Map?)?[k] as List?) ?? const [])
+                  .cast<String>(),
+        };
+        return {
+          ...?namePoolsV7Classic[nation]?.sur,
+          ...?namePoolsV7Extras[nation]?.surMore,
+        }.difference(now);
+      }
+
       final andorra = ClubService.leagueClubs('and').toSet();
       for (final key in old.keys) {
         final was = old[key]! as Map<String, Object?>;
@@ -231,8 +258,21 @@ void main() {
         for (final id in was.keys) {
           final a = was[id]! as List;
           final b = now[id]! as List;
-          // Name, age and attributes: untouched.
-          expect(b.sublist(0, 5), a.sublist(0, 5), reason: '$key/$id');
+          // Name, age and attributes: untouched, but for a name that
+          // would be a real international's (see RealNameGuard), which a
+          // new career swaps for one that is not.
+          final nation = int.parse(key.split('/')[0]);
+          final guard = RealNameGuard.forNation(nation);
+          final was0 = a[0]! as String;
+          if ((guard != null && guard.blocks(was0)) ||
+              replaced(nation).any((r) => was0.endsWith(' $r'))) {
+            swapped++;
+            expect(b[0], isNot(a[0]), reason: '$key/$id');
+            expect(guard!.blocks(b[0]! as String), isFalse, reason: '$key/$id');
+            expect(b.sublist(1, 5), a.sublist(1, 5), reason: '$key/$id');
+          } else {
+            expect(b.sublist(0, 5), a.sublist(0, 5), reason: '$key/$id');
+          }
           if (a[5] != b[5]) moved++;
           // Andorra's own clubs now come from its league.
           if (key.startsWith('2/') && b[6] == 'and') {
@@ -243,6 +283,8 @@ void main() {
       }
       expect(moved, greaterThan(0));
       expect(andorrans, greaterThan(0));
+      // Albania and Andorra are guarded; their golden had real names.
+      expect(swapped, greaterThan(0));
       // And every player read carries his club's stars.
       final squad = await c
           .read(playerRepositoryProvider)
