@@ -8335,6 +8335,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String get tourDrawHostReveal => 'Och värd blir…';
 
   @override
+  String get hostDrawBidWon => 'Vår ansökan vann.';
+
+  @override
+  String get hostDrawBidLost => 'Vår ansökan räckte inte.';
+
+  @override
   String get tourDrawHostCandidates => 'Kandidaterna i startfältet:';
 
   @override

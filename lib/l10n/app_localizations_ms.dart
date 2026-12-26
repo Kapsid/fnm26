@@ -8283,6 +8283,12 @@ class AppLocalizationsMs extends AppLocalizations {
   String get tourDrawHostReveal => 'Dan tuan rumahnya ialah…';
 
   @override
+  String get hostDrawBidWon => 'Bidaan kita menang.';
+
+  @override
+  String get hostDrawBidLost => 'Bidaan kita tidak mencukupi.';
+
+  @override
   String get tourDrawHostCandidates => 'Calon-calon yang bersaing:';
 
   @override

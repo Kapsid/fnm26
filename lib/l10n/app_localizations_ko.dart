@@ -8098,6 +8098,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tourDrawHostReveal => '그리고 개최국은…';
 
   @override
+  String get hostDrawBidWon => '유치 신청이 선정되었습니다.';
+
+  @override
+  String get hostDrawBidLost => '유치 신청이 선정되지 못했습니다.';
+
+  @override
   String get tourDrawHostCandidates => '유치 후보:';
 
   @override

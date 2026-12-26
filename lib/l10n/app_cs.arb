@@ -2091,6 +2091,8 @@
   "tourDrawContHost": "POŘADATEL: {cup}",
   "tourDrawHostsReveal": "A pořadateli budou…",
   "tourDrawHostReveal": "A pořadatelem bude…",
+  "hostDrawBidWon": "Naše kandidatura uspěla.",
+  "hostDrawBidLost": "Naše kandidatura neuspěla.",
   "tourDrawHostCandidates": "Kandidáti ve hře:",
   "tourKickoffContinentalCup": "KONTINENTÁLNÍ POHÁR",
   "tourHostCompetitionYear": "{competition} {year}",

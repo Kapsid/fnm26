@@ -8313,6 +8313,12 @@ class AppLocalizationsFil extends AppLocalizations {
   String get tourDrawHostReveal => 'At ang host ay…';
 
   @override
+  String get hostDrawBidWon => 'Nanalo ang ating bid.';
+
+  @override
+  String get hostDrawBidLost => 'Hindi sapat ang ating bid.';
+
+  @override
   String get tourDrawHostCandidates => 'Ang mga kandidatong nasa laban:';
 
   @override

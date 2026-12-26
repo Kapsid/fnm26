@@ -13287,6 +13287,14 @@
   "@tourDrawHostReveal": {
     "description": "Host-draw ceremony line, a single host."
   },
+  "hostDrawBidWon": "Your bid won.",
+  "@hostDrawBidWon": {
+    "description": "Host-selection ceremony, after the envelope is opened: the manager's own hosting bid for this edition won."
+  },
+  "hostDrawBidLost": "Your bid fell short.",
+  "@hostDrawBidLost": {
+    "description": "Host-selection ceremony, after the envelope is opened: the manager's own hosting bid for this edition lost."
+  },
   "tourDrawHostCandidates": "The candidates in the running:",
   "@tourDrawHostCandidates": {
     "description": "Host-draw ceremony line, before the reveal."

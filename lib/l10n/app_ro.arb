@@ -2091,6 +2091,8 @@
   "tourDrawContHost": "{cup}: GAZDA",
   "tourDrawHostsReveal": "Iar gazdele vor fi…",
   "tourDrawHostReveal": "Iar gazda va fi…",
+  "hostDrawBidWon": "Candidatura noastră a câștigat.",
+  "hostDrawBidLost": "Candidatura noastră nu a fost suficientă.",
   "tourDrawHostCandidates": "Candidatele rămase în cursă:",
   "tourKickoffContinentalCup": "CUPA CONTINENTALĂ",
   "tourHostCompetitionYear": "{competition} {year}",

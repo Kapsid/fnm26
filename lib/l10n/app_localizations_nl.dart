@@ -8388,6 +8388,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get tourDrawHostReveal => 'En de gastheer wordt…';
 
   @override
+  String get hostDrawBidWon => 'Onze kandidatuur heeft gewonnen.';
+
+  @override
+  String get hostDrawBidLost => 'Onze kandidatuur schoot tekort.';
+
+  @override
   String get tourDrawHostCandidates => 'De kandidaten in de running:';
 
   @override

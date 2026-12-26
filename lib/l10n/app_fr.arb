@@ -2091,6 +2091,8 @@
   "tourDrawContHost": "{cup} : PAYS HÔTE",
   "tourDrawHostsReveal": "Et les pays hôtes seront…",
   "tourDrawHostReveal": "Et le pays hôte sera…",
+  "hostDrawBidWon": "Notre candidature l’emporte.",
+  "hostDrawBidLost": "Notre candidature n’a pas suffi.",
   "tourDrawHostCandidates": "Les candidats en lice :",
   "tourKickoffContinentalCup": "COUPE CONTINENTALE",
   "tourHostCompetitionYear": "{competition} {year}",

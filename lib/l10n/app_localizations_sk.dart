@@ -8639,6 +8639,12 @@ class AppLocalizationsSk extends AppLocalizations {
   String get tourDrawHostReveal => 'A usporiadateľom bude…';
 
   @override
+  String get hostDrawBidWon => 'Naša kandidatúra uspela.';
+
+  @override
+  String get hostDrawBidLost => 'Naša kandidatúra neuspela.';
+
+  @override
   String get tourDrawHostCandidates => 'Kandidáti v hre:';
 
   @override

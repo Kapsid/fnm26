@@ -2091,6 +2091,8 @@
   "tourDrawContHost": "เจ้าภาพ {cup}",
   "tourDrawHostsReveal": "และเจ้าภาพได้แก่…",
   "tourDrawHostReveal": "และเจ้าภาพคือ…",
+  "hostDrawBidWon": "การเสนอตัวของเราชนะ",
+  "hostDrawBidLost": "การเสนอตัวของเรายังไม่พอ",
   "tourDrawHostCandidates": "ผู้สมัครที่อยู่ในการแข่งขัน:",
   "tourKickoffContinentalCup": "ชิงแชมป์ทวีป",
   "tourHostCompetitionYear": "{competition} {year}",

@@ -2072,6 +2072,8 @@
   "tourDrawContHost": "مستضيف {cup}",
   "tourDrawHostsReveal": "والمستضيفون هم…",
   "tourDrawHostReveal": "والمستضيف هو…",
+  "hostDrawBidWon": "فاز ملفّنا.",
+  "hostDrawBidLost": "لم يكفِ ملفّنا هذه المرة.",
   "tourDrawHostCandidates": "المرشحون في السباق:",
   "tourKickoffContinentalCup": "الكأس القارية",
   "tourHostCompetitionYear": "{competition} {year}",

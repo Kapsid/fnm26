@@ -25,6 +25,8 @@ import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/continental_edition_years.dart';
+import 'package:fnm/domain/services/competition/host_bid_news.dart';
+import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
@@ -1712,6 +1714,11 @@ class MessageService {
         year: d.year,
       );
     }
+    // A hosting bid's result held behind its host reveal (see
+    // [HostBidNews]) is filed again once the reveal has come, as news of
+    // the day: newest in the inbox, after the host news it follows, and
+    // popped like it.
+    await _releaseHostBidNews(comp, careerId, cycle, career.inGameDate.year);
   }
 
   /// Where [nationId] stood once the [cycle] World Championship was over.
@@ -1862,6 +1869,30 @@ String? _newcomerReport(
   ];
   if (rows.isEmpty) return null;
   return encodeSquadDevReport(rows, note: note);
+}
+
+/// Files again each of [cycle]'s hosting bid results whose host reveal has
+/// come (see [HostBidNews.releasable]), dated [year], and marks it shown. A
+/// cycle with no result held reads one mark per tournament.
+Future<void> _releaseHostBidNews(
+  CompetitionRepository comp,
+  int careerId,
+  int cycle,
+  int year,
+) async {
+  for (final c in HostBidComp.values) {
+    if (!await comp.hasWatchedDraw(careerId, cycle, HostBidNews.dueKind(c))) {
+      continue;
+    }
+    final marks = {
+      HostBidNews.dueKind(c),
+      for (final k in [HostBidNews.shownKind(c), ...HostBidNews.releasedBy(c)])
+        if (await comp.hasWatchedDraw(careerId, cycle, k)) k,
+    };
+    if (!HostBidNews.releasable(marks).contains(c)) continue;
+    await comp.refileMessage(careerId, HostBidNews.key(c, cycle), year);
+    await comp.markDrawWatched(careerId, cycle, HostBidNews.shownKind(c));
+  }
 }
 
 final Provider<MessageService> messageServiceProvider =

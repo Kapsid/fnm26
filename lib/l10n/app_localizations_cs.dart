@@ -8627,6 +8627,12 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tourDrawHostReveal => 'A pořadatelem bude…';
 
   @override
+  String get hostDrawBidWon => 'Naše kandidatura uspěla.';
+
+  @override
+  String get hostDrawBidLost => 'Naše kandidatura neuspěla.';
+
+  @override
   String get tourDrawHostCandidates => 'Kandidáti ve hře:';
 
   @override

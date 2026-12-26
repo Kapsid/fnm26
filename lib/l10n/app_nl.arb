@@ -2091,6 +2091,8 @@
   "tourDrawContHost": "GASTHEER {cup}",
   "tourDrawHostsReveal": "En de gastheren worden…",
   "tourDrawHostReveal": "En de gastheer wordt…",
+  "hostDrawBidWon": "Onze kandidatuur heeft gewonnen.",
+  "hostDrawBidLost": "Onze kandidatuur schoot tekort.",
   "tourDrawHostCandidates": "De kandidaten in de running:",
   "tourKickoffContinentalCup": "CONTINENTALE BEKER",
   "tourHostCompetitionYear": "{competition} {year}",

@@ -2091,6 +2091,8 @@
   "tourDrawContHost": "{cup}開催国",
   "tourDrawHostsReveal": "開催国は…",
   "tourDrawHostReveal": "開催国は…",
+  "hostDrawBidWon": "招致に成功しました。",
+  "hostDrawBidLost": "招致は実りませんでした。",
   "tourDrawHostCandidates": "立候補国:",
   "tourKickoffContinentalCup": "大陸選手権",
   "tourHostCompetitionYear": "{competition} {year}",

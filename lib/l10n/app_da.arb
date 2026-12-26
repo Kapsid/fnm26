@@ -2091,6 +2091,8 @@
   "tourDrawContHost": "{cup}: VÆRTSLAND",
   "tourDrawHostsReveal": "Og værterne bliver…",
   "tourDrawHostReveal": "Og værten bliver…",
+  "hostDrawBidWon": "Vores ansøgning vandt.",
+  "hostDrawBidLost": "Vores ansøgning slog ikke til.",
   "tourDrawHostCandidates": "Kandidaterne i opløbet:",
   "tourKickoffContinentalCup": "KONTINENTAL CUP",
   "tourHostCompetitionYear": "{competition} {year}",

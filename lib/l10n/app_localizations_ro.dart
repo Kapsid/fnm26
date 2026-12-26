@@ -8617,6 +8617,12 @@ class AppLocalizationsRo extends AppLocalizations {
   String get tourDrawHostReveal => 'Iar gazda va fi…';
 
   @override
+  String get hostDrawBidWon => 'Candidatura noastră a câștigat.';
+
+  @override
+  String get hostDrawBidLost => 'Candidatura noastră nu a fost suficientă.';
+
+  @override
   String get tourDrawHostCandidates => 'Candidatele rămase în cursă:';
 
   @override

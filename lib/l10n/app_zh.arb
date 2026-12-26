@@ -2094,6 +2094,8 @@
   "tourDrawContHost": "{cup}东道主",
   "tourDrawHostsReveal": "东道主将是……",
   "tourDrawHostReveal": "东道主将是……",
+  "hostDrawBidWon": "我们的申办成功了。",
+  "hostDrawBidLost": "我们的申办未能成功。",
   "tourDrawHostCandidates": "候选者：",
   "tourKickoffContinentalCup": "洲际杯",
   "tourHostCompetitionYear": "{year} {competition}",

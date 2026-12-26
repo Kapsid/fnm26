@@ -2091,6 +2091,8 @@
   "tourDrawContHost": "ΟΙΚΟΔΕΣΠΟΤΗΣ: {cup}",
   "tourDrawHostsReveal": "Και οι οικοδεσπότες θα είναι…",
   "tourDrawHostReveal": "Και ο οικοδεσπότης θα είναι…",
+  "hostDrawBidWon": "Η υποψηφιότητά μας κέρδισε.",
+  "hostDrawBidLost": "Η υποψηφιότητά μας δεν τα κατάφερε.",
   "tourDrawHostCandidates": "Οι υποψήφιοι που διεκδικούν τη διοργάνωση:",
   "tourKickoffContinentalCup": "ΗΠΕΙΡΩΤΙΚΟ ΚΥΠΕΛΛΟ",
   "tourHostCompetitionYear": "{competition} {year}",

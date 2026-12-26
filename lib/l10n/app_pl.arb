@@ -2091,6 +2091,8 @@
   "tourDrawContHost": "{cup}: GOSPODARZ",
   "tourDrawHostsReveal": "A gospodarzami będą…",
   "tourDrawHostReveal": "A gospodarzem będzie…",
+  "hostDrawBidWon": "Nasza kandydatura wygrała.",
+  "hostDrawBidLost": "Nasza kandydatura przegrała.",
   "tourDrawHostCandidates": "Kandydaci w grze:",
   "tourKickoffContinentalCup": "MISTRZOSTWA KONTYNENTU",
   "tourHostCompetitionYear": "{competition} {year}",

@@ -2091,6 +2091,8 @@
   "tourDrawContHost": "TUAN RUMAH {cup}",
   "tourDrawHostsReveal": "Dan tuan rumahnya adalah…",
   "tourDrawHostReveal": "Dan tuan rumahnya adalah…",
+  "hostDrawBidWon": "Tawaran kita menang.",
+  "hostDrawBidLost": "Tawaran kita belum cukup.",
   "tourDrawHostCandidates": "Kandidat yang bersaing:",
   "tourKickoffContinentalCup": "KEJUARAAN BENUA",
   "tourHostCompetitionYear": "{competition} {year}",

@@ -2091,6 +2091,8 @@
   "tourDrawContHost": "CHỦ NHÀ {cup}",
   "tourDrawHostsReveal": "Và các chủ nhà sẽ là…",
   "tourDrawHostReveal": "Và chủ nhà sẽ là…",
+  "hostDrawBidWon": "Hồ sơ của chúng ta đã thắng.",
+  "hostDrawBidLost": "Hồ sơ của chúng ta chưa đủ.",
   "tourDrawHostCandidates": "Các ứng viên đang cạnh tranh:",
   "tourKickoffContinentalCup": "CÚP CHÂU LỤC",
   "tourHostCompetitionYear": "{competition} {year}",

@@ -2091,6 +2091,8 @@
   "tourDrawContHost": "{cup}: GASTGEBER",
   "tourDrawHostsReveal": "Und die Gastgeber sind…",
   "tourDrawHostReveal": "Und der Gastgeber ist…",
+  "hostDrawBidWon": "Unsere Bewerbung hat gewonnen.",
+  "hostDrawBidLost": "Unsere Bewerbung hat nicht gereicht.",
   "tourDrawHostCandidates": "Die Kandidaten im Rennen:",
   "tourKickoffContinentalCup": "KONTINENTALPOKAL",
   "tourHostCompetitionYear": "{competition} {year}",

@@ -2094,6 +2094,8 @@
   "tourDrawContHost": "{cup}: ХОЗЯИН",
   "tourDrawHostsReveal": "И хозяевами станут…",
   "tourDrawHostReveal": "И хозяином станет…",
+  "hostDrawBidWon": "Наша заявка победила.",
+  "hostDrawBidLost": "Наша заявка не прошла.",
   "tourDrawHostCandidates": "Кандидаты в борьбе:",
   "tourKickoffContinentalCup": "КОНТИНЕНТАЛЬНЫЙ КУБОК",
   "tourHostCompetitionYear": "{competition} {year}",

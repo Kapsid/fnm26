@@ -16,6 +16,7 @@ import 'package:fnm/domain/services/awards/gala_news.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/cycle_finish.dart';
 import 'package:fnm/domain/services/competition/draw_news.dart';
+import 'package:fnm/domain/services/competition/host_bid_news.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
@@ -4164,6 +4165,34 @@ class DriftCompetitionRepository implements CompetitionRepository {
   }
 
   @override
+  Future<void> refileMessage(int careerId, String dedupKey, int year) async {
+    await _db.transaction(() async {
+      final row =
+          await (_db.select(_db.messages)..where(
+                (t) =>
+                    t.careerId.equals(careerId) & t.dedupKey.equals(dedupKey),
+              ))
+              .getSingleOrNull();
+      if (row == null) return;
+      await deleteMessage(careerId, dedupKey);
+      await _db
+          .into(_db.messages)
+          .insert(
+            MessagesCompanion.insert(
+              careerId: careerId,
+              dedupKey: dedupKey,
+              category: row.category,
+              title: row.title,
+              body: row.body,
+              year: year,
+              spec: Value(row.spec),
+              read: Value(row.read),
+            ),
+          );
+    });
+  }
+
+  @override
   Future<void> deleteMessage(int careerId, String dedupKey) async {
     await (_db.delete(_db.messages)..where(
           (t) => t.careerId.equals(careerId) & t.dedupKey.equals(dedupKey),
@@ -4212,7 +4241,8 @@ class DriftCompetitionRepository implements CompetitionRepository {
 
   /// Whether a message (by its dedup key) is a draw's news still held behind
   /// its ceremony (see [DrawNews]), or the year-end gala's held behind its
-  /// own (see [GalaNews]): hidden from the inbox, its count and its popups,
+  /// own (see [GalaNews]), or a hosting bid's result held behind its host
+  /// reveal (see [HostBidNews]): hidden from the inbox, its count and its popups,
   /// and never marked read unseen.
   Future<bool Function(String dedupKey)> _drawNewsHeld(int careerId) async {
     final cycle = await _cycle(careerId);
@@ -4220,12 +4250,21 @@ class DriftCompetitionRepository implements CompetitionRepository {
         await (_db.select(_db.drawsWatched)..where(
               (t) =>
                   t.careerId.equals(careerId) &
-                  (t.cycle.equals(cycle) | t.cycle.equals(0)),
+                  (t.cycle.equals(cycle) |
+                      t.cycle.equals(cycle + 1) |
+                      t.cycle.equals(0)),
             ))
             .get();
     final watched = {
       for (final r in rows)
         if (r.cycle == cycle) r.kind,
+    };
+    // A hosting bid's result waits for its host reveal (see [HostBidNews]):
+    // its marks are in its edition's cycle, this one or (a rollover still
+    // under way) the next.
+    final next = {
+      for (final r in rows)
+        if (r.cycle == cycle + 1) r.kind,
     };
     // The gala's marks are kept at cycle 0, with the year in the kind.
     final gala = {
@@ -4235,7 +4274,12 @@ class DriftCompetitionRepository implements CompetitionRepository {
     final wcYear = YouthCalendar.wcYear(cycle);
     return (String key) =>
         DrawNews.held(key, wcYear: wcYear, watched: watched) ||
-        GalaNews.held(key, gala);
+        GalaNews.held(key, gala) ||
+        HostBidNews.held(
+          key,
+          cycle: cycle,
+          marksOf: (c) => c == cycle ? watched : next,
+        );
   }
 
   @override

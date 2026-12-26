@@ -2091,6 +2091,8 @@
   "tourDrawContHost": "{cup} मेज़बानी",
   "tourDrawHostsReveal": "और मेज़बान होंगे…",
   "tourDrawHostReveal": "और मेज़बान होंगे…",
+  "hostDrawBidWon": "हमारी दावेदारी जीत गई।",
+  "hostDrawBidLost": "हमारी दावेदारी पीछे रह गई।",
   "tourDrawHostCandidates": "दौड़ में शामिल दावेदार:",
   "tourKickoffContinentalCup": "महाद्वीपीय कप",
   "tourHostCompetitionYear": "{competition} {year}",

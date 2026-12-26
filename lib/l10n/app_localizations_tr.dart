@@ -8263,6 +8263,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tourDrawHostReveal => 'Ve ev sahibi…';
 
   @override
+  String get hostDrawBidWon => 'Adaylığımız kazandı.';
+
+  @override
+  String get hostDrawBidLost => 'Adaylığımız yetmedi.';
+
+  @override
   String get tourDrawHostCandidates => 'Yarıştaki adaylar:';
 
   @override

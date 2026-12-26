@@ -2091,6 +2091,8 @@
   "tourDrawContHost": "{cup} 개최국",
   "tourDrawHostsReveal": "그리고 개최국은…",
   "tourDrawHostReveal": "그리고 개최국은…",
+  "hostDrawBidWon": "유치 신청이 선정되었습니다.",
+  "hostDrawBidLost": "유치 신청이 선정되지 못했습니다.",
   "tourDrawHostCandidates": "유치 후보:",
   "tourKickoffContinentalCup": "대륙컵",
   "tourHostCompetitionYear": "{year} {competition}",
