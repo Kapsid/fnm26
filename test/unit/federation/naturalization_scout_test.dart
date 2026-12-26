@@ -29,7 +29,8 @@ void main() {
       total += n;
       if (n == 0) empty++;
     }
-    expect(empty, greaterThan(0), reason: 'a report can always be empty');
+    // Rarely empty, whatever the spend (owner, 2026-12-26: 98% find one).
+    expect(empty, lessThan(2000 * 0.03), reason: 'rarely an empty report');
     return total / 2000;
   }
 
@@ -38,7 +39,7 @@ void main() {
     final some = meanCount(10000000, 1);
     final full = meanCount(40000000, 1);
     final fullBuilt = meanCount(40000000, 7);
-    expect(none, lessThan(0.5), reason: 'nothing spent: mostly nobody');
+    expect(none, inInclusiveRange(0.95, 1.0), reason: 'nothing spent: one');
     expect(some, greaterThan(none));
     expect(full, greaterThan(some));
     expect(fullBuilt, greaterThan(full));

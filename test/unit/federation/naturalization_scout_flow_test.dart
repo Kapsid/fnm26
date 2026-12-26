@@ -134,12 +134,13 @@ void main() {
   test('a report that finds nobody says so, and promises no window', () async {
     // Tester's report (2026-12-19): "a message said there would be a
     // naturalisation report, but no window opened. Did he find nobody?"
-    // With nothing spent the scout has one slot at 35%: a save whose roll
-    // misses it gets the honest message and no report to open.
+    // With nothing spent the scout's one slot fills 98% of the time
+    // (2026-12-26): a save whose roll misses it gets the honest message and
+    // no report to open.
     final careers = c.read(careerRepositoryProvider);
     final comp = c.read(competitionRepositoryProvider);
     Career? empty;
-    for (var seed = 1; seed <= 40 && empty == null; seed++) {
+    for (var seed = 1; seed <= 300 && empty == null; seed++) {
       final other =
           (await c
                   .read(careerServiceProvider)
