@@ -8145,6 +8145,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tourDrawHostReveal => '东道主将是……';
 
   @override
+  String get hostDrawBidWon => '我们的申办成功了。';
+
+  @override
+  String get hostDrawBidLost => '我们的申办未能成功。';
+
+  @override
   String get tourDrawHostCandidates => '候选者：';
 
   @override

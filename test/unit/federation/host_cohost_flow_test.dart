@@ -16,6 +16,7 @@ import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/host_bid_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/tournaments/city_providers.dart';
+import 'package:fnm/features/tournaments/host_draw_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/test_database.dart';
@@ -291,6 +292,14 @@ void main() {
           levels * HostBidOdds.levelPrice +
           HostBidOdds.jointBonusFor(levels),
     );
+    // The news waits for the host reveal (see HostBidNews).
+    expect(
+      (await comp.messages(
+        w.careerId,
+      )).where((m) => m.title.startsWith('Bid won')),
+      isEmpty,
+    );
+    await comp.markDrawWatched(w.careerId, 1, continentalHostDrawKind);
     final messages = await comp.messages(w.careerId);
     final news = messages.where((m) => m.title.startsWith('Bid won'));
     expect(news, hasLength(1));

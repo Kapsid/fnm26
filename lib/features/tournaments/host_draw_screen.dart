@@ -31,6 +31,7 @@ class HostDrawScreen extends ConsumerStatefulWidget {
   });
 
   static const Key landscapeKey = Key('hostDraw.landscape');
+  static const Key bidVerdictKey = Key('hostDraw.bidVerdict');
 
   final int careerId;
   final bool worldCup;
@@ -78,6 +79,36 @@ class _HostDrawScreenState extends ConsumerState<HostDrawScreen> {
       ),
     ),
   ];
+
+  /// Once the envelope is open, how the manager's own bid went (none when he
+  /// did not bid): its news is held until now (see `HostBidNews`).
+  List<Widget> _bidVerdict(AppLocalizations l, HostDrawData data) {
+    final won = data.bidWon;
+    if (!_revealed || won == null) return const [];
+    return [
+      const SizedBox(height: AppSpacing.md),
+      Row(
+        key: HostDrawScreen.bidVerdictKey,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            won ? Icons.check_circle_rounded : Icons.cancel_outlined,
+            size: 20,
+            color: won ? AppColors.primary : AppColors.onSurfaceVariant,
+          ),
+          const SizedBox(width: AppSpacing.xs),
+          Flexible(
+            child: Text(
+              won ? l.hostDrawBidWon : l.hostDrawBidLost,
+              style: AppTypography.titleMedium.copyWith(
+                color: won ? AppColors.primary : AppColors.onSurface,
+              ),
+            ),
+          ),
+        ],
+      ),
+    ];
+  }
 
   /// A bid wins as a whole, so it's chosen only when it IS the winning bid,
   /// not merely overlapping it.
@@ -143,6 +174,7 @@ class _HostDrawScreenState extends ConsumerState<HostDrawScreen> {
               child: _Envelope(revealed: _revealed, hosts: hosts, large: true),
             ),
           ),
+          ..._bidVerdict(l, data),
           const SizedBox(height: AppSpacing.lg),
           Text(
             l.tourCandidates,
@@ -264,6 +296,7 @@ class _HostDrawScreenState extends ConsumerState<HostDrawScreen> {
                     ..._heading(l, data, hosts.length),
                     const SizedBox(height: AppSpacing.lg),
                     _Envelope(revealed: _revealed, hosts: hosts),
+                    ..._bidVerdict(l, data),
                     const SizedBox(height: AppSpacing.lg),
                     Text(
                       l.tourCandidates,

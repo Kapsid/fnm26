@@ -2094,6 +2094,8 @@
   "tourDrawContHost": "ДОМАЋИН: {cup}",
   "tourDrawHostsReveal": "А домаћини ће бити…",
   "tourDrawHostReveal": "А домаћин ће бити…",
+  "hostDrawBidWon": "Наша кандидатура је победила.",
+  "hostDrawBidLost": "Наша кандидатура није успела.",
   "tourDrawHostCandidates": "Кандидати у трци:",
   "tourKickoffContinentalCup": "КОНТИНЕНТАЛНИ КУП",
   "tourHostCompetitionYear": "{competition} {year}",

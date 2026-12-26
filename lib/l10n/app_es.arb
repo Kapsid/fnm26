@@ -2091,6 +2091,8 @@
   "tourDrawContHost": "SEDE: {cup}",
   "tourDrawHostsReveal": "Y los anfitriones serán…",
   "tourDrawHostReveal": "Y el anfitrión será…",
+  "hostDrawBidWon": "Nuestra candidatura ha ganado.",
+  "hostDrawBidLost": "Nuestra candidatura se ha quedado corta.",
   "tourDrawHostCandidates": "Las candidaturas en liza:",
   "tourKickoffContinentalCup": "COPA CONTINENTAL",
   "tourHostCompetitionYear": "{competition} {year}",

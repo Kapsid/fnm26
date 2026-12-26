@@ -2094,6 +2094,8 @@
   "tourDrawContHost": "میزبان {cup}",
   "tourDrawHostsReveal": "و میزبانان عبارت‌اند از…",
   "tourDrawHostReveal": "و میزبان عبارت است از…",
+  "hostDrawBidWon": "پیشنهاد میزبانی ما برنده شد.",
+  "hostDrawBidLost": "پیشنهاد میزبانی ما کافی نبود.",
   "tourDrawHostCandidates": "نامزدهای رقابت:",
   "tourKickoffContinentalCup": "جام قاره‌ای",
   "tourHostCompetitionYear": "{competition} {year}",

@@ -8446,6 +8446,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tourDrawHostReveal => 'A gospodarzem będzie…';
 
   @override
+  String get hostDrawBidWon => 'Nasza kandydatura wygrała.';
+
+  @override
+  String get hostDrawBidLost => 'Nasza kandydatura przegrała.';
+
+  @override
   String get tourDrawHostCandidates => 'Kandydaci w grze:';
 
   @override

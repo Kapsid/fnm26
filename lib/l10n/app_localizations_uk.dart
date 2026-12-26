@@ -8492,6 +8492,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tourDrawHostReveal => 'А господарем стане…';
 
   @override
+  String get hostDrawBidWon => 'Наша заявка перемогла.';
+
+  @override
+  String get hostDrawBidLost => 'Наша заявка не пройшла.';
+
+  @override
   String get tourDrawHostCandidates => 'Претенденти:';
 
   @override

@@ -8212,6 +8212,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tourDrawHostReveal => 'Và chủ nhà sẽ là…';
 
   @override
+  String get hostDrawBidWon => 'Hồ sơ của chúng ta đã thắng.';
+
+  @override
+  String get hostDrawBidLost => 'Hồ sơ của chúng ta chưa đủ.';
+
+  @override
   String get tourDrawHostCandidates => 'Các ứng viên đang cạnh tranh:';
 
   @override

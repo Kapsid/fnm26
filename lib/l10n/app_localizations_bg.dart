@@ -8432,6 +8432,12 @@ class AppLocalizationsBg extends AppLocalizations {
   String get tourDrawHostReveal => 'А домакин ще бъде…';
 
   @override
+  String get hostDrawBidWon => 'Кандидатурата ни спечели.';
+
+  @override
+  String get hostDrawBidLost => 'Кандидатурата ни не стигна.';
+
+  @override
   String get tourDrawHostCandidates => 'Кандидатите в надпреварата:';
 
   @override

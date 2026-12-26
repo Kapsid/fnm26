@@ -2091,6 +2091,8 @@
   "tourDrawContHost": "{cup} EV SAHİBİ",
   "tourDrawHostsReveal": "Ve ev sahipleri…",
   "tourDrawHostReveal": "Ve ev sahibi…",
+  "hostDrawBidWon": "Adaylığımız kazandı.",
+  "hostDrawBidLost": "Adaylığımız yetmedi.",
   "tourDrawHostCandidates": "Yarıştaki adaylar:",
   "tourKickoffContinentalCup": "KITA KUPASI",
   "tourHostCompetitionYear": "{competition} {year}",

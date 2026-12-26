@@ -8082,6 +8082,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tourDrawHostReveal => '開催国は…';
 
   @override
+  String get hostDrawBidWon => '招致に成功しました。';
+
+  @override
+  String get hostDrawBidLost => '招致は実りませんでした。';
+
+  @override
   String get tourDrawHostCandidates => '立候補国:';
 
   @override

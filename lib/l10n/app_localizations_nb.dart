@@ -8343,6 +8343,12 @@ class AppLocalizationsNb extends AppLocalizations {
   String get tourDrawHostReveal => 'Og verten blir …';
 
   @override
+  String get hostDrawBidWon => 'Søknaden vår vant.';
+
+  @override
+  String get hostDrawBidLost => 'Søknaden vår strakk ikke til.';
+
+  @override
   String get tourDrawHostCandidates => 'Kandidatene som er med i kampen:';
 
   @override

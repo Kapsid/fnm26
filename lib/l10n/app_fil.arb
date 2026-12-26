@@ -2091,6 +2091,8 @@
   "tourDrawContHost": "HOST: {cup}",
   "tourDrawHostsReveal": "At ang mga host ay…",
   "tourDrawHostReveal": "At ang host ay…",
+  "hostDrawBidWon": "Nanalo ang ating bid.",
+  "hostDrawBidLost": "Hindi sapat ang ating bid.",
   "tourDrawHostCandidates": "Ang mga kandidatong nasa laban:",
   "tourKickoffContinentalCup": "KONTINENTAL NA COPA",
   "tourHostCompetitionYear": "{competition} {year}",

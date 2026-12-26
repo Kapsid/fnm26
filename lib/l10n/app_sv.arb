@@ -2091,6 +2091,8 @@
   "tourDrawContHost": "VÄRD FÖR {cup}",
   "tourDrawHostsReveal": "Och värdarna blir…",
   "tourDrawHostReveal": "Och värd blir…",
+  "hostDrawBidWon": "Vår ansökan vann.",
+  "hostDrawBidLost": "Vår ansökan räckte inte.",
   "tourDrawHostCandidates": "Kandidaterna i startfältet:",
   "tourKickoffContinentalCup": "KONTINENTALCUP",
   "tourHostCompetitionYear": "{competition} {year}",

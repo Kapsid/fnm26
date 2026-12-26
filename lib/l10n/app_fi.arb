@@ -2091,6 +2091,8 @@
   "tourDrawContHost": "ISÄNTÄ: {cup}",
   "tourDrawHostsReveal": "Ja isännät ovat…",
   "tourDrawHostReveal": "Ja isäntä on…",
+  "hostDrawBidWon": "Hakemuksemme voitti.",
+  "hostDrawBidLost": "Hakemuksemme jäi vajaaksi.",
   "tourDrawHostCandidates": "Ehdokkaat:",
   "tourKickoffContinentalCup": "MANNERTURNAUS",
   "tourHostCompetitionYear": "{competition} {year}",

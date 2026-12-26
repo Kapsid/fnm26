@@ -8354,6 +8354,12 @@ class AppLocalizationsFa extends AppLocalizations {
   String get tourDrawHostReveal => 'و میزبان عبارت است از…';
 
   @override
+  String get hostDrawBidWon => 'پیشنهاد میزبانی ما برنده شد.';
+
+  @override
+  String get hostDrawBidLost => 'پیشنهاد میزبانی ما کافی نبود.';
+
+  @override
   String get tourDrawHostCandidates => 'نامزدهای رقابت:';
 
   @override

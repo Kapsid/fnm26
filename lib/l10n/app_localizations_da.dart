@@ -8337,6 +8337,12 @@ class AppLocalizationsDa extends AppLocalizations {
   String get tourDrawHostReveal => 'Og værten bliver…';
 
   @override
+  String get hostDrawBidWon => 'Vores ansøgning vandt.';
+
+  @override
+  String get hostDrawBidLost => 'Vores ansøgning slog ikke til.';
+
+  @override
   String get tourDrawHostCandidates => 'Kandidaterne i opløbet:';
 
   @override

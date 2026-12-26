@@ -9,6 +9,7 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/continental_edition_years.dart';
+import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -53,6 +54,7 @@ class HostDrawData {
     required this.cycle,
     required this.watchedKind,
     this.alsoWatchedKinds = const [],
+    this.bidWon,
   });
 
   final String title;
@@ -74,6 +76,11 @@ class HostDrawData {
   /// also its member's continental host ceremony ([continentalHostDrawKind]),
   /// which everything that hides the host until it is shown reads.
   final List<String> alsoWatchedKinds;
+
+  /// How the manager's own bid for this edition went, said once the envelope
+  /// is open (its news waits for this moment, see `HostBidNews`); null when
+  /// he did not bid.
+  final bool? bidWon;
 }
 
 final AutoDisposeFutureProviderFamily<HostDrawData?, HostDrawArg>
@@ -164,6 +171,30 @@ hostDrawProvider = FutureProvider.autoDispose.family<HostDrawData?, HostDrawArg>
     year = editionYear ?? wcYear - 2;
   }
 
+  // The manager's own bid for this edition, if he made one.
+  final bidComp = arg.worldCup
+      ? HostBidComp.worldChampionship
+      : arg.saCup
+      ? (alsoWatched.isEmpty ? null : HostBidComp.continental)
+      : arg.edition == 1
+      ? HostBidComp.continental2
+      : HostBidComp.continental;
+  bool? bidWon;
+  if (bidComp != null) {
+    for (final r
+        in await ref
+            .watch(competitionRepositoryProvider)
+            .watchedKindsWithPrefix(HostBidding.resultPrefix)) {
+      if (r.careerId != arg.careerId) continue;
+      final result = HostBidding.decodeResult(r.kind);
+      if (result != null &&
+          result.comp == bidComp &&
+          result.editionCycle == career.cyclePointer) {
+        bidWon = result.won;
+      }
+    }
+  }
+
   return HostDrawData(
     title: title,
     // The winner is drawn from exactly these bids, so it is always among them —
@@ -175,5 +206,6 @@ hostDrawProvider = FutureProvider.autoDispose.family<HostDrawData?, HostDrawArg>
     cycle: career.cyclePointer,
     watchedKind: watchedKind,
     alsoWatchedKinds: alsoWatched,
+    bidWon: bidWon,
   );
 });

@@ -8289,6 +8289,12 @@ class AppLocalizationsHu extends AppLocalizations {
   String get tourDrawHostReveal => 'És a rendező…';
 
   @override
+  String get hostDrawBidWon => 'A pályázatunk nyert.';
+
+  @override
+  String get hostDrawBidLost => 'A pályázatunk alulmaradt.';
+
+  @override
   String get tourDrawHostCandidates => 'A jelöltek:';
 
   @override

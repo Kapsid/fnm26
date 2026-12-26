@@ -12784,6 +12784,18 @@ abstract class AppLocalizations {
   /// **'And the host will be…'**
   String get tourDrawHostReveal;
 
+  /// Host-selection ceremony, after the envelope is opened: the manager's own hosting bid for this edition won.
+  ///
+  /// In en, this message translates to:
+  /// **'Your bid won.'**
+  String get hostDrawBidWon;
+
+  /// Host-selection ceremony, after the envelope is opened: the manager's own hosting bid for this edition lost.
+  ///
+  /// In en, this message translates to:
+  /// **'Your bid fell short.'**
+  String get hostDrawBidLost;
+
   /// Host-draw ceremony line, before the reveal.
   ///
   /// In en, this message translates to:

@@ -8409,6 +8409,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tourDrawHostReveal => 'Und der Gastgeber ist…';
 
   @override
+  String get hostDrawBidWon => 'Unsere Bewerbung hat gewonnen.';
+
+  @override
+  String get hostDrawBidLost => 'Unsere Bewerbung hat nicht gereicht.';
+
+  @override
   String get tourDrawHostCandidates => 'Die Kandidaten im Rennen:';
 
   @override

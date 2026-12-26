@@ -8408,6 +8408,12 @@ class AppLocalizationsFi extends AppLocalizations {
   String get tourDrawHostReveal => 'Ja isäntä on…';
 
   @override
+  String get hostDrawBidWon => 'Hakemuksemme voitti.';
+
+  @override
+  String get hostDrawBidLost => 'Hakemuksemme jäi vajaaksi.';
+
+  @override
   String get tourDrawHostCandidates => 'Ehdokkaat:';
 
   @override

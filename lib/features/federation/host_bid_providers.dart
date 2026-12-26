@@ -15,6 +15,7 @@ import 'package:fnm/domain/services/achievements/achievements.dart'
     show worldCupHonourName;
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
+import 'package:fnm/domain/services/competition/host_bid_news.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/host_stadium_rules.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
@@ -1645,6 +1646,16 @@ class HostBidService {
         return;
       }
       await comp.markDrawWatched(careerId, bid.editionCycle, resultKind);
+      // Decided as the cycle opens, the result is news only once the
+      // edition's host is revealed (see [HostBidNews]): the message below
+      // waits for it, out of the inbox.
+      if (atRollover) {
+        await comp.markDrawWatched(
+          careerId,
+          bid.editionCycle,
+          HostBidNews.dueKind(bid.comp),
+        );
+      }
       if (bonus > 0) {
         final careers = _ref.read(careerRepositoryProvider);
         final fresh = await careers.byId(careerId);
@@ -1667,7 +1678,7 @@ class HostBidService {
     await comp.addTextMessage(
       l: l,
       careerId: careerId,
-      dedupKey: 'hostBid:${bid.comp.code}:${bid.editionCycle}',
+      dedupKey: HostBidNews.key(bid.comp, bid.editionCycle),
       category: 'draw',
       title: won
           ? MsgText(MsgKey.hostBidWonTitle, [compPart, year])

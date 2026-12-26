@@ -8248,6 +8248,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get tourDrawHostReveal => 'Dan tuan rumahnya adalah…';
 
   @override
+  String get hostDrawBidWon => 'Tawaran kita menang.';
+
+  @override
+  String get hostDrawBidLost => 'Tawaran kita belum cukup.';
+
+  @override
   String get tourDrawHostCandidates => 'Kandidat yang bersaing:';
 
   @override

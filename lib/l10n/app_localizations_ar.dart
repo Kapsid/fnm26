@@ -8574,6 +8574,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tourDrawHostReveal => 'والمستضيف هو…';
 
   @override
+  String get hostDrawBidWon => 'فاز ملفّنا.';
+
+  @override
+  String get hostDrawBidLost => 'لم يكفِ ملفّنا هذه المرة.';
+
+  @override
   String get tourDrawHostCandidates => 'المرشحون في السباق:';
 
   @override
