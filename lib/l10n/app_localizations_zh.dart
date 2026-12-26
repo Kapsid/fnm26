@@ -412,6 +412,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsTextSizeLarger => '特大';
 
   @override
+  String get settingsDateFormatTitle => '日期格式';
+
+  @override
+  String get settingsDateFormatBlurb => '日期中先写日还是先写月。';
+
+  @override
+  String get settingsDateFormatAutomatic => '自动';
+
+  @override
+  String get settingsDateFormatDayMonth => '日/月';
+
+  @override
+  String get settingsDateFormatMonthDay => '月/日';
+
+  @override
   String get settingsDrawStyleTitle => '抽签样式';
 
   @override

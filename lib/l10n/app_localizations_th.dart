@@ -437,6 +437,21 @@ class AppLocalizationsTh extends AppLocalizations {
   String get settingsTextSizeLarger => 'ใหญ่ขึ้น';
 
   @override
+  String get settingsDateFormatTitle => 'รูปแบบวันที่';
+
+  @override
+  String get settingsDateFormatBlurb => 'ให้วันหรือเดือนขึ้นก่อนในวันที่';
+
+  @override
+  String get settingsDateFormatAutomatic => 'อัตโนมัติ';
+
+  @override
+  String get settingsDateFormatDayMonth => 'วัน/เดือน';
+
+  @override
+  String get settingsDateFormatMonthDay => 'เดือน/วัน';
+
+  @override
   String get settingsDrawStyleTitle => 'รูปแบบการจับสลาก';
 
   @override

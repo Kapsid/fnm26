@@ -17,7 +17,9 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/text_size.dart';
+import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/core/util/date_order.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -205,6 +207,8 @@ class SettingsScreen extends ConsumerWidget {
           const MatchViewCard(),
           const SizedBox(height: AppSpacing.md),
           const _DrawStyleCard(),
+          const SizedBox(height: AppSpacing.md),
+          const DateFormatCard(),
           const SizedBox(height: AppSpacing.md),
           const _FromDeveloperCard(),
           const SizedBox(height: AppSpacing.md),
@@ -653,6 +657,81 @@ class _TextSizeCard extends ConsumerWidget {
                     label: Text(label(t)),
                     selected: current == t,
                     onSelected: (_) => setTextSize(ref, t),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Which comes first in a date, the day or the month (Settings → Date
+/// format): Automatic (the language's own order), Day/Month or Month/Day.
+/// Each chip carries the same day written its way, so the choice is seen
+/// rather than described.
+class DateFormatCard extends ConsumerWidget {
+  const DateFormatCard({super.key});
+
+  static const Key tileKey = Key('settings-date-format-tile');
+  static Key chipKey(DateOrder o) => Key('settings-date-format-${o.name}');
+
+  /// The day every chip shows: 6 March, as in the request ("DD/MM to MM/DD").
+  static final DateTime _example = DateTime(2030, 3, 6);
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final current = ref.watch(dateOrderProvider);
+    String label(DateOrder o) {
+      final name = switch (o) {
+        DateOrder.automatic => l.settingsDateFormatAutomatic,
+        DateOrder.dayMonth => l.settingsDateFormatDayMonth,
+        DateOrder.monthDay => l.settingsDateFormatMonthDay,
+      };
+      return '$name (${AppDate.dayMonthNumericAs(context, _example, o)})';
+    }
+
+    return AppCard(
+      padding: EdgeInsets.zero,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ListTile(
+            key: tileKey,
+            leading: const Icon(
+              Icons.calendar_month_rounded,
+              color: AppColors.primary,
+            ),
+            title: Text(
+              l.settingsDateFormatTitle,
+              style: AppTypography.bodyMedium,
+            ),
+            subtitle: Text(
+              l.settingsDateFormatBlurb,
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.onSurfaceVariant,
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.md,
+              0,
+              AppSpacing.md,
+              AppSpacing.md,
+            ),
+            child: Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.xs,
+              children: [
+                for (final o in DateOrder.values)
+                  ChoiceChip(
+                    key: chipKey(o),
+                    label: Text(label(o)),
+                    selected: current == o,
+                    onSelected: (_) => setDateOrder(ref, o),
                   ),
               ],
             ),

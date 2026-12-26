@@ -584,6 +584,26 @@
   "@settingsTextSizeLarger": {
     "description": "Text size option: the biggest text."
   },
+  "settingsDateFormatTitle": "Date format",
+  "@settingsDateFormatTitle": {
+    "description": "Date format selector label in Settings."
+  },
+  "settingsDateFormatBlurb": "Day or month first in dates.",
+  "@settingsDateFormatBlurb": {
+    "description": "Date format selector description: the setting decides whether the day or the month comes first in dates."
+  },
+  "settingsDateFormatAutomatic": "Automatic",
+  "@settingsDateFormatAutomatic": {
+    "description": "Date format option: follow the language's own order (the default). Shown with an example date in figures after it."
+  },
+  "settingsDateFormatDayMonth": "Day/Month",
+  "@settingsDateFormatDayMonth": {
+    "description": "Date format option: the day first, as in 6/3 for 6 March. Shown with an example date after it."
+  },
+  "settingsDateFormatMonthDay": "Month/Day",
+  "@settingsDateFormatMonthDay": {
+    "description": "Date format option: the month first, as in 3/6 for 6 March. Shown with an example date after it."
+  },
   "settingsDrawStyleTitle": "Draw style",
   "@settingsDrawStyleTitle": {
     "description": "Settings: title of the choice of how finals draws (group draws of a finals tournament) are presented."

@@ -450,6 +450,22 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settingsTextSizeLarger => 'Nagyobb';
 
   @override
+  String get settingsDateFormatTitle => 'Dátumformátum';
+
+  @override
+  String get settingsDateFormatBlurb =>
+      'A nap vagy a hónap álljon elöl a dátumokban.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Automatikus';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Nap/Hónap';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Hónap/Nap';
+
+  @override
   String get settingsDrawStyleTitle => 'Sorsolás stílusa';
 
   @override

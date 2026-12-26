@@ -453,6 +453,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsTextSizeLarger => 'Más grande';
 
   @override
+  String get settingsDateFormatTitle => 'Formato de fecha';
+
+  @override
+  String get settingsDateFormatBlurb =>
+      'El día o el mes primero en las fechas.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Automático';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Día/Mes';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Mes/Día';
+
+  @override
   String get settingsDrawStyleTitle => 'Estilo del sorteo';
 
   @override

@@ -449,6 +449,22 @@ class AppLocalizationsCs extends AppLocalizations {
   String get settingsTextSizeLarger => 'Větší';
 
   @override
+  String get settingsDateFormatTitle => 'Formát data';
+
+  @override
+  String get settingsDateFormatBlurb =>
+      'Zda je v datech první den, nebo měsíc.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Automaticky';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Den/Měsíc';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Měsíc/Den';
+
+  @override
   String get settingsDrawStyleTitle => 'Styl losování';
 
   @override

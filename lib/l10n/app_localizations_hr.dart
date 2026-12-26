@@ -451,6 +451,21 @@ class AppLocalizationsHr extends AppLocalizations {
   String get settingsTextSizeLarger => 'Veća';
 
   @override
+  String get settingsDateFormatTitle => 'Format datuma';
+
+  @override
+  String get settingsDateFormatBlurb => 'Dan ili mjesec prvi u datumima.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Automatski';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Dan/Mjesec';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Mjesec/Dan';
+
+  @override
   String get settingsDrawStyleTitle => 'Stil ždrijeba';
 
   @override

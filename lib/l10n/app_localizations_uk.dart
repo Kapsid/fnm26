@@ -446,6 +446,21 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settingsTextSizeLarger => 'Більший';
 
   @override
+  String get settingsDateFormatTitle => 'Формат дати';
+
+  @override
+  String get settingsDateFormatBlurb => 'День чи місяць першим у датах.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Автоматично';
+
+  @override
+  String get settingsDateFormatDayMonth => 'День/Місяць';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Місяць/День';
+
+  @override
   String get settingsDrawStyleTitle => 'Стиль жеребкування';
 
   @override

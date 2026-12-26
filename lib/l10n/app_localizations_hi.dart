@@ -444,6 +444,21 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsTextSizeLarger => 'और बड़ा';
 
   @override
+  String get settingsDateFormatTitle => 'तारीख़ का प्रारूप';
+
+  @override
+  String get settingsDateFormatBlurb => 'तारीख़ों में पहले दिन या महीना।';
+
+  @override
+  String get settingsDateFormatAutomatic => 'स्वचालित';
+
+  @override
+  String get settingsDateFormatDayMonth => 'दिन/महीना';
+
+  @override
+  String get settingsDateFormatMonthDay => 'महीना/दिन';
+
+  @override
   String get settingsDrawStyleTitle => 'ड्रॉ की शैली';
 
   @override

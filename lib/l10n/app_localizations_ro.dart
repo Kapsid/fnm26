@@ -442,6 +442,21 @@ class AppLocalizationsRo extends AppLocalizations {
   String get settingsTextSizeLarger => 'Foarte mare';
 
   @override
+  String get settingsDateFormatTitle => 'Formatul datei';
+
+  @override
+  String get settingsDateFormatBlurb => 'Ziua sau luna mai întâi în date.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Automat';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Zi/Lună';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Lună/Zi';
+
+  @override
   String get settingsDrawStyleTitle => 'Stilul tragerii la sorți';
 
   @override

@@ -455,6 +455,22 @@ class AppLocalizationsFi extends AppLocalizations {
   String get settingsTextSizeLarger => 'Suurempi';
 
   @override
+  String get settingsDateFormatTitle => 'Päivämäärän muoto';
+
+  @override
+  String get settingsDateFormatBlurb =>
+      'Päivä vai kuukausi ensin päivämäärissä.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Automaattinen';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Päivä/Kuukausi';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Kuukausi/Päivä';
+
+  @override
   String get settingsDrawStyleTitle => 'Arvonnan tyyli';
 
   @override

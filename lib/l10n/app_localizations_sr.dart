@@ -451,6 +451,21 @@ class AppLocalizationsSr extends AppLocalizations {
   String get settingsTextSizeLarger => 'Већа';
 
   @override
+  String get settingsDateFormatTitle => 'Формат датума';
+
+  @override
+  String get settingsDateFormatBlurb => 'Дан или месец први у датумима.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Аутоматски';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Дан/Месец';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Месец/Дан';
+
+  @override
   String get settingsDrawStyleTitle => 'Стил жреба';
 
   @override

@@ -449,6 +449,22 @@ class AppLocalizationsSk extends AppLocalizations {
   String get settingsTextSizeLarger => 'Väčšia';
 
   @override
+  String get settingsDateFormatTitle => 'Formát dátumu';
+
+  @override
+  String get settingsDateFormatBlurb =>
+      'Či je v dátumoch prvý deň, alebo mesiac.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Automaticky';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Deň/Mesiac';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Mesiac/Deň';
+
+  @override
   String get settingsDrawStyleTitle => 'Štýl žrebu';
 
   @override
