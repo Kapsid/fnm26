@@ -100,6 +100,24 @@ const int potyMaxFailures = 3;
 /// simulated past.
 String potySeenKind(int year) => GalaNews.seenKind(year);
 
+/// Whether [m] is the year-end gala's news, held with its ceremony (see
+/// [GalaNews]): the vote (the Player of the Year, the young award, every
+/// continent's best, the Team of the Year), the manager's own men honoured
+/// at the gala, and the Manager of the Year's message an earlier 1.2.3 build
+/// filed. Read from what the message IS (its vote body, its title's key),
+/// not from its category: an 'award' message of the same year can be a
+/// tournament's.
+bool isGalaNews(MessageItem m) {
+  if (decodePotyVote(m.body) != null) return true;
+  final title = decodeMessageSpec(m.spec)?.title;
+  return title is MsgText &&
+      const {
+        MsgKey.newsPotyTitle,
+        MsgKey.newsGalaOwnTitle,
+        MsgKey.newsMoyTitle,
+      }.contains(title.key);
+}
+
 /// The day of a year's vote: 31 December, once the whole year's football
 /// is in (the owner's rule: "2030 on 31/12/2030").
 DateTime potyVoteDay(int year) => DateTime(year, 12, 31);
@@ -378,6 +396,14 @@ class AwardService {
       }
       if (ok) {
         filed.add(year);
+      } else if ((await comp.messageKeys(
+        careerId,
+      )).contains('${GalaNews.votePrefix}:$year')) {
+        // Not "cannot be voted": voted already, by a settle that ran
+        // alongside this one (a recount of the manager's ballot). Voiding
+        // it here marked its ceremony seen, which released the gala's news
+        // while the gala was still waiting in the hub.
+        continue;
       } else {
         await comp.markDrawWatched(careerId, 0, potyVoidKind(year));
         await comp.markDrawWatched(careerId, 0, potyVoidCheckedKind(year));
@@ -1018,19 +1044,25 @@ class AwardService {
   }
 
   /// The manager has taken [year]'s ceremony (watched or skipped to the
-  /// list): it is seen, and its inbox message has been read.
+  /// list): it is seen, and every message of its news has been read.
+  ///
+  /// EVERY one, read BEFORE the ceremony is marked seen (player report,
+  /// 1.2.3: "this showed up before I clicked the Nations Gala"). Only the
+  /// vote's message used to be read here, after the seen mark. The manager's
+  /// own men honoured at the gala ("Nations Gala 2027: your players
+  /// honoured") was released by that mark still unread, and the hub, still
+  /// on screen while the ceremony's route replaced it, popped it as news on
+  /// top of the ceremony before a single award had been revealed. Read
+  /// first, nothing of the gala is ever unread news once it is released: the
+  /// ceremony is how it is told.
   Future<void> takeCeremony(int careerId, int year) async {
     final comp = _ref.read(competitionRepositoryProvider);
-    await comp.markDrawWatched(careerId, 0, potySeenKind(year));
     final ids = [
-      for (final m in await comp.messages(careerId))
-        if (!m.read &&
-            m.category == 'award' &&
-            m.year == year &&
-            decodePotyVote(m.body) != null)
-          m.id,
+      for (final m in await comp.messages(careerId, includeHeld: true))
+        if (!m.read && m.year == year && isGalaNews(m)) m.id,
     ];
     if (ids.isNotEmpty) await comp.markMessagesRead(careerId, ids: ids);
+    await comp.markDrawWatched(careerId, 0, potySeenKind(year));
   }
 
   /// The best men of the world's [eliteNations] best-ranked nations, for a
