@@ -277,7 +277,7 @@ void main() {
       }
       expect(await addToCardAlbum(album, saved(999)), AlbumAddResult.full);
       expect(c.read(cardAlbumProvider), hasLength(kCardAlbumCap));
-      expect(kCardAlbumCap, 60);
+      expect(kCardAlbumCap, 100);
     });
 
     test('an unreadable album is empty; unreadable cards are skipped', () {
