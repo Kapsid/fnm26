@@ -24958,4 +24958,51 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Parcours';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Améliorer : dès $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return 'De $min à $max places';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats places';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Durée des travaux';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition : répond à l\'exigence de $seats+ pour la finale';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition : répond à l\'exigence de $seats+ pour une demi-finale';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition : répond à l\'exigence de $seats+ pour un stade hôte';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition : sous les $seats qu\'exige un stade hôte';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Un match de qualification attire environ $crowd spectateurs : rempli à environ $percent %';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Trop grand pour le public : rempli à moins des trois quarts, il porte moins l\'équipe, et les places vides coûtent toujours en entretien.';
 }

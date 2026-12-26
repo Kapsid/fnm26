@@ -24740,4 +24740,51 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Placering';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Bygg ut: från $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min till $max platser';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats platser';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Byggtid';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: uppfyller kravet på $seats+ för finalen';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: uppfyller kravet på $seats+ för en semifinal';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: uppfyller kravet på $seats+ för en värdarena';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: under de $seats en värdarena behöver';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'En vanlig kvalmatch lockar omkring $crowd: ungefär $percent % full';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'För stor för publiken: under tre fjärdedelar full lyfter läktarna laget mindre, och tomma platser kostar ändå underhåll.';
 }

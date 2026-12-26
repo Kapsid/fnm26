@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "Pemain Terbaik Kejohanan",
   "studioCardsTourCount": "{count, plural, other{{count} kejohanan}}",
   "studioCardsTourLegendHint": "Seluruh kerjaya antarabangsanya dalam satu kad.",
-  "studioCardsTourFinish": "Kedudukan"
+  "studioCardsTourFinish": "Kedudukan",
+  "stadiumsUpgradeFrom": "Naik taraf: dari {cost}",
+  "stadiumsEnlargeRange": "{min} hingga {max} tempat duduk",
+  "stadiumsEnlargeAdded": "+{seats} tempat duduk",
+  "stadiumsEnlargeBuildTime": "Tempoh pembinaan",
+  "stadiumsHostFinal": "{competition}: memenuhi syarat {seats}+ untuk final",
+  "stadiumsHostSemi": "{competition}: memenuhi syarat {seats}+ untuk separuh akhir",
+  "stadiumsHostGroup": "{competition}: memenuhi syarat {seats}+ untuk stadium tuan rumah",
+  "stadiumsHostBelow": "{competition}: di bawah {seats} yang diperlukan stadium tuan rumah",
+  "stadiumsFillHint": "Perlawanan kelayakan biasa menarik kira-kira {crowd}: kira-kira {percent}% penuh",
+  "stadiumsFillWarn": "Terlalu besar untuk penonton: di bawah tiga suku penuh, penyokong kurang menyuntik semangat pasukan, dan tempat duduk kosong tetap memerlukan kos penyelenggaraan."
 }

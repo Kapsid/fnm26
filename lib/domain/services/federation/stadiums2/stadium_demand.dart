@@ -190,6 +190,15 @@ abstract final class StadiumDemand {
     return r.clamp(0.0, 1.0);
   }
 
+  /// About how many a typical home qualifier draws to a ground: the
+  /// occasion's share of the nation's [market], at a [regional] ground the
+  /// share of the country it reaches against an ordinary visitor. Before
+  /// form, mood, condition, modules and the price move it: the capacity
+  /// picker's "how full would it be" hint, never a match's crowd.
+  static int typicalCrowd({required int market, required bool regional}) =>
+      (Attendance.occasionFill(null) * market * reach(regional: regional))
+          .round();
+
   static bool badWeather(WeatherKind w) =>
       w == WeatherKind.heavyRain ||
       w == WeatherKind.thunderstorm ||

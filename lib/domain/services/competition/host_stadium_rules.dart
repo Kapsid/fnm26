@@ -28,6 +28,10 @@ typedef HostBar = ({
 /// true when it is), and how many semi grounds are missing.
 typedef HostShortfall = ({int grounds, bool finalGround, int semiGrounds});
 
+/// The biggest part a ground can play in a tournament's hosting
+/// ([HostStadiumRules.roleOf]).
+enum HostRole { finalGround, semiGround, hostGround, none }
+
 /// The stadium bars of the host rules v2 (editions carrying
 /// `HostBidding.rules2Kind`). Pure: the selection, the bid screen and the
 /// tests all read the same numbers.
@@ -168,6 +172,22 @@ abstract final class HostStadiumRules {
       finalGround: finalMissing,
       semiGrounds: bar.semiGrounds - semis,
     );
+  }
+
+  /// The biggest part one ground of [seats] can play in [bar]: what the
+  /// capacity picker says a size is good for. The bar's seats it needs come
+  /// with it ([HostRole.none] carries the smallest host ground's).
+  static ({HostRole role, int seats}) roleOf(int seats, HostBar bar) {
+    if (seats >= bar.finalSeats) {
+      return (role: HostRole.finalGround, seats: bar.finalSeats);
+    }
+    if (bar.semiGrounds > 0 && seats >= bar.semiSeats) {
+      return (role: HostRole.semiGround, seats: bar.semiSeats);
+    }
+    if (seats >= bar.otherSeats) {
+      return (role: HostRole.hostGround, seats: bar.otherSeats);
+    }
+    return (role: HostRole.none, seats: bar.otherSeats);
   }
 
   /// Whether [seats] reach [bar].

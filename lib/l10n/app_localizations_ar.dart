@@ -25075,4 +25075,51 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'المركز';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'تطوير: ابتداءً من $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return 'من $min إلى $max مقعد';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats مقعد';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'مدة البناء';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: يستوفي شرط $seats+ للنهائي';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: يستوفي شرط $seats+ لنصف النهائي';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: يستوفي شرط $seats+ لملعب مضيف';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: أقل من $seats التي يحتاجها الملعب المضيف';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'تجذب مباراة تصفيات عادية نحو $crowd متفرج: ممتلئ بنحو $percent%';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'أكبر من الجمهور: عندما يمتلئ أقل من ثلاثة أرباعه تقل مساندة المدرجات للفريق، وتبقى المقاعد الفارغة تكلّف صيانة.';
 }

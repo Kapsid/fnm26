@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "赛事最佳球员",
   "studioCardsTourCount": "{count, plural, other{{count} 届赛事}}",
   "studioCardsTourLegendHint": "他的整个国家队生涯，尽在一张卡片。",
-  "studioCardsTourFinish": "成绩"
+  "studioCardsTourFinish": "成绩",
+  "stadiumsUpgradeFrom": "升级：{cost}起",
+  "stadiumsEnlargeRange": "{min}至{max}个座位",
+  "stadiumsEnlargeAdded": "+{seats}个座位",
+  "stadiumsEnlargeBuildTime": "工期",
+  "stadiumsHostFinal": "{competition}：满足决赛场馆{seats}+座位要求",
+  "stadiumsHostSemi": "{competition}：满足半决赛场馆{seats}+座位要求",
+  "stadiumsHostGroup": "{competition}：满足赛事场馆{seats}+座位要求",
+  "stadiumsHostBelow": "{competition}：低于赛事场馆所需的{seats}个座位",
+  "stadiumsFillHint": "一场普通预选赛约吸引{crowd}名观众：上座率约{percent}%",
+  "stadiumsFillWarn": "相对观众规模过大：上座率低于四分之三时，看台对球队的助威减弱，空座位仍需维护费用。"
 }

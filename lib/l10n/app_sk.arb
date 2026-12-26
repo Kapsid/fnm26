@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "Hráč turnaja",
   "studioCardsTourCount": "{count, plural, one{1 turnaj} few{{count} turnaje} other{{count} turnajov}}",
   "studioCardsTourLegendHint": "Celá jeho reprezentačná kariéra na jednej karte.",
-  "studioCardsTourFinish": "Umiestnenie"
+  "studioCardsTourFinish": "Umiestnenie",
+  "stadiumsUpgradeFrom": "Vylepšiť: od {cost}",
+  "stadiumsEnlargeRange": "{min} až {max} miest",
+  "stadiumsEnlargeAdded": "+{seats} miest",
+  "stadiumsEnlargeBuildTime": "Čas výstavby",
+  "stadiumsHostFinal": "{competition}: spĺňa požiadavku {seats}+ pre finále",
+  "stadiumsHostSemi": "{competition}: spĺňa požiadavku {seats}+ pre semifinále",
+  "stadiumsHostGroup": "{competition}: spĺňa požiadavku {seats}+ pre hostiteľský štadión",
+  "stadiumsHostBelow": "{competition}: pod {seats}, ktoré hostiteľský štadión potrebuje",
+  "stadiumsFillHint": "Bežný kvalifikačný zápas pritiahne asi {crowd}: zaplnený asi na {percent} %",
+  "stadiumsFillWarn": "Na divákov príliš veľký: pod tromi štvrtinami zaplnenia tribúny ženú tím menej a prázdne miesta stále stoja údržbu."
 }

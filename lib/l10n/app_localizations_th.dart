@@ -24363,4 +24363,51 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'ผลงาน';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'ปรับปรุง: เริ่มต้น $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min ถึง $max ที่นั่ง';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats ที่นั่ง';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'ระยะเวลาก่อสร้าง';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: ผ่านเกณฑ์ $seats+ สำหรับนัดชิงชนะเลิศ';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: ผ่านเกณฑ์ $seats+ สำหรับรอบรองชนะเลิศ';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: ผ่านเกณฑ์ $seats+ สำหรับสนามเจ้าภาพ';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: ต่ำกว่า $seats ที่สนามเจ้าภาพต้องมี';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'นัดคัดเลือกทั่วไปมีผู้ชมราว $crowd: เต็มราว $percent%';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'ใหญ่เกินกว่าจำนวนผู้ชม: หากเต็มไม่ถึงสามในสี่ อัฒจันทร์จะช่วยหนุนทีมได้น้อยลง และที่นั่งว่างยังมีค่าบำรุงรักษา';
 }

@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "Igrač turnira",
   "studioCardsTourCount": "{count, plural, one{{count} turnir} few{{count} turnira} other{{count} turnira}}",
   "studioCardsTourLegendHint": "Cijela njegova reprezentativna karijera na jednoj kartici.",
-  "studioCardsTourFinish": "Plasman"
+  "studioCardsTourFinish": "Plasman",
+  "stadiumsUpgradeFrom": "Nadogradi: od {cost}",
+  "stadiumsEnlargeRange": "Od {min} do {max} mjesta",
+  "stadiumsEnlargeAdded": "+{seats} mjesta",
+  "stadiumsEnlargeBuildTime": "Trajanje gradnje",
+  "stadiumsHostFinal": "{competition}: ispunjava uvjet od {seats}+ za finale",
+  "stadiumsHostSemi": "{competition}: ispunjava uvjet od {seats}+ za polufinale",
+  "stadiumsHostGroup": "{competition}: ispunjava uvjet od {seats}+ za stadion domaćina",
+  "stadiumsHostBelow": "{competition}: ispod {seats} koliko treba stadionu domaćinu",
+  "stadiumsFillHint": "Uobičajena kvalifikacijska utakmica privuče oko {crowd}: popunjen oko {percent} %",
+  "stadiumsFillWarn": "Prevelik za publiku: ispod tri četvrtine popunjenosti tribine manje nose momčad, a prazna mjesta i dalje stoje održavanja."
 }

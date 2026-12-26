@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "Jogador do torneio",
   "studioCardsTourCount": "{count, plural, one{1 torneio} other{{count} torneios}}",
   "studioCardsTourLegendHint": "Toda a sua carreira internacional numa carta.",
-  "studioCardsTourFinish": "Classificação"
+  "studioCardsTourFinish": "Classificação",
+  "stadiumsUpgradeFrom": "Melhorar: a partir de {cost}",
+  "stadiumsEnlargeRange": "De {min} a {max} lugares",
+  "stadiumsEnlargeAdded": "+{seats} lugares",
+  "stadiumsEnlargeBuildTime": "Tempo de obra",
+  "stadiumsHostFinal": "{competition}: cumpre o requisito de {seats}+ para a final",
+  "stadiumsHostSemi": "{competition}: cumpre o requisito de {seats}+ para uma semifinal",
+  "stadiumsHostGroup": "{competition}: cumpre o requisito de {seats}+ para um estádio-sede",
+  "stadiumsHostBelow": "{competition}: abaixo dos {seats} que um estádio-sede exige",
+  "stadiumsFillHint": "Um jogo de qualificação típico atrai cerca de {crowd}: cerca de {percent}% cheio",
+  "stadiumsFillWarn": "Grande demais para o público: abaixo de três quartos de lotação, a arquibancada apoia menos a seleção, e os lugares vazios continuam a custar manutenção."
 }

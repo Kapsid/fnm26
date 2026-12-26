@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "Manlalaro ng Torneo",
   "studioCardsTourCount": "{count, plural, one{1 torneo} other{{count} torneo}}",
   "studioCardsTourLegendHint": "Ang buong international career niya sa isang card.",
-  "studioCardsTourFinish": "Tinapos"
+  "studioCardsTourFinish": "Tinapos",
+  "stadiumsUpgradeFrom": "Pagandahin: mula {cost}",
+  "stadiumsEnlargeRange": "{min} hanggang {max} upuan",
+  "stadiumsEnlargeAdded": "+{seats} upuan",
+  "stadiumsEnlargeBuildTime": "Tagal ng pagtatayo",
+  "stadiumsHostFinal": "{competition}: pasok sa {seats}+ na hinihingi para sa final",
+  "stadiumsHostSemi": "{competition}: pasok sa {seats}+ na hinihingi para sa semi-final",
+  "stadiumsHostGroup": "{competition}: pasok sa {seats}+ na hinihingi para sa host na stadium",
+  "stadiumsHostBelow": "{competition}: kulang sa {seats} na kailangan ng host na stadium",
+  "stadiumsFillHint": "Ang karaniwang qualifier ay umaakit ng mga {crowd}: mga {percent}% puno",
+  "stadiumsFillWarn": "Masyadong malaki para sa mga manonood: kapag kulang sa tatlong-kapat ang puno, mas mahina ang tulak ng mga stand sa koponan, at may gastos pa rin sa pagpapanatili ang mga bakanteng upuan."
 }

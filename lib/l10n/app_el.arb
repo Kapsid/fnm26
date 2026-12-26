@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "Παίκτης του τουρνουά",
   "studioCardsTourCount": "{count, plural, one{1 τουρνουά} other{{count} τουρνουά}}",
   "studioCardsTourLegendHint": "Όλη η διεθνής καριέρα του σε μία κάρτα.",
-  "studioCardsTourFinish": "Πορεία"
+  "studioCardsTourFinish": "Πορεία",
+  "stadiumsUpgradeFrom": "Αναβάθμιση: από {cost}",
+  "stadiumsEnlargeRange": "{min} έως {max} θέσεις",
+  "stadiumsEnlargeAdded": "+{seats} θέσεις",
+  "stadiumsEnlargeBuildTime": "Χρόνος κατασκευής",
+  "stadiumsHostFinal": "{competition}: καλύπτει την απαίτηση {seats}+ για τον τελικό",
+  "stadiumsHostSemi": "{competition}: καλύπτει την απαίτηση {seats}+ για ημιτελικό",
+  "stadiumsHostGroup": "{competition}: καλύπτει την απαίτηση {seats}+ για γήπεδο διοργάνωσης",
+  "stadiumsHostBelow": "{competition}: κάτω από τις {seats} που χρειάζεται ένα γήπεδο διοργάνωσης",
+  "stadiumsFillHint": "Ένας συνηθισμένος προκριματικός φέρνει περίπου {crowd}: γεμάτο περίπου κατά {percent}%",
+  "stadiumsFillWarn": "Πολύ μεγάλο για το κοινό: κάτω από τα τρία τέταρτα πληρότητας οι κερκίδες στηρίζουν λιγότερο την ομάδα, και οι άδειες θέσεις κοστίζουν ακόμα συντήρηση."
 }

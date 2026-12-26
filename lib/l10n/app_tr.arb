@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "Turnuvanın oyuncusu",
   "studioCardsTourCount": "{count, plural, one{1 turnuva} other{{count} turnuva}}",
   "studioCardsTourLegendHint": "Tüm milli takım kariyeri tek kartta.",
-  "studioCardsTourFinish": "Derece"
+  "studioCardsTourFinish": "Derece",
+  "stadiumsUpgradeFrom": "Geliştir: {cost} itibarıyla",
+  "stadiumsEnlargeRange": "{min} ile {max} koltuk arası",
+  "stadiumsEnlargeAdded": "+{seats} koltuk",
+  "stadiumsEnlargeBuildTime": "İnşaat süresi",
+  "stadiumsHostFinal": "{competition}: final için {seats}+ şartını karşılıyor",
+  "stadiumsHostSemi": "{competition}: yarı final için {seats}+ şartını karşılıyor",
+  "stadiumsHostGroup": "{competition}: ev sahibi stat için {seats}+ şartını karşılıyor",
+  "stadiumsHostBelow": "{competition}: ev sahibi stadın gereken {seats} koltuğunun altında",
+  "stadiumsFillHint": "Sıradan bir eleme maçı yaklaşık {crowd} kişi çeker: yaklaşık %{percent} dolu",
+  "stadiumsFillWarn": "Seyirciye göre fazla büyük: dörtte üçün altında dolulukta tribünler takımı daha az destekler, boş koltuklar yine de bakım masrafı çıkarır."
 }

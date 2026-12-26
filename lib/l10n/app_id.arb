@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "Pemain Terbaik Turnamen",
   "studioCardsTourCount": "{count, plural, other{{count} turnamen}}",
   "studioCardsTourLegendHint": "Seluruh karier internasionalnya dalam satu kartu.",
-  "studioCardsTourFinish": "Hasil"
+  "studioCardsTourFinish": "Hasil",
+  "stadiumsUpgradeFrom": "Tingkatkan: mulai {cost}",
+  "stadiumsEnlargeRange": "{min} sampai {max} kursi",
+  "stadiumsEnlargeAdded": "+{seats} kursi",
+  "stadiumsEnlargeBuildTime": "Waktu pembangunan",
+  "stadiumsHostFinal": "{competition}: memenuhi syarat {seats}+ untuk final",
+  "stadiumsHostSemi": "{competition}: memenuhi syarat {seats}+ untuk semifinal",
+  "stadiumsHostGroup": "{competition}: memenuhi syarat {seats}+ untuk stadion tuan rumah",
+  "stadiumsHostBelow": "{competition}: di bawah {seats} yang dibutuhkan stadion tuan rumah",
+  "stadiumsFillHint": "Laga kualifikasi biasa menarik sekitar {crowd}: terisi sekitar {percent}%",
+  "stadiumsFillWarn": "Terlalu besar untuk penontonnya: di bawah tiga perempat terisi, tribun kurang mendorong tim, dan kursi kosong tetap butuh biaya perawatan."
 }

@@ -23878,4 +23878,50 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => '成绩';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return '升级：$cost起';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min至$max个座位';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats个座位';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => '工期';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition：满足决赛场馆$seats+座位要求';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition：满足半决赛场馆$seats+座位要求';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition：满足赛事场馆$seats+座位要求';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition：低于赛事场馆所需的$seats个座位';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return '一场普通预选赛约吸引$crowd名观众：上座率约$percent%';
+  }
+
+  @override
+  String get stadiumsFillWarn => '相对观众规模过大：上座率低于四分之三时，看台对球队的助威减弱，空座位仍需维护费用。';
 }

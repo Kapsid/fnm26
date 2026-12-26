@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "Cầu thủ của giải",
   "studioCardsTourCount": "{count, plural, other{{count} giải đấu}}",
   "studioCardsTourLegendHint": "Toàn bộ sự nghiệp quốc tế của anh trên một thẻ.",
-  "studioCardsTourFinish": "Thành tích"
+  "studioCardsTourFinish": "Thành tích",
+  "stadiumsUpgradeFrom": "Nâng cấp: từ {cost}",
+  "stadiumsEnlargeRange": "Từ {min} đến {max} chỗ",
+  "stadiumsEnlargeAdded": "+{seats} chỗ",
+  "stadiumsEnlargeBuildTime": "Thời gian xây",
+  "stadiumsHostFinal": "{competition}: đạt yêu cầu {seats}+ cho trận chung kết",
+  "stadiumsHostSemi": "{competition}: đạt yêu cầu {seats}+ cho trận bán kết",
+  "stadiumsHostGroup": "{competition}: đạt yêu cầu {seats}+ cho sân tổ chức",
+  "stadiumsHostBelow": "{competition}: dưới mức {seats} chỗ mà một sân tổ chức cần",
+  "stadiumsFillHint": "Một trận vòng loại thông thường thu hút khoảng {crowd}: lấp đầy khoảng {percent}%",
+  "stadiumsFillWarn": "Quá lớn so với lượng khán giả: dưới ba phần tư chỗ ngồi, khán đài cổ vũ đội yếu hơn, và ghế trống vẫn tốn phí bảo trì."
 }

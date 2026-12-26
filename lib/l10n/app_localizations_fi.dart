@@ -24829,4 +24829,51 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Sijoitus';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Paranna: alkaen $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min–$max paikkaa';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats paikkaa';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Rakennusaika';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: täyttää loppuottelun vaatimuksen ($seats+)';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: täyttää välierän vaatimuksen ($seats+)';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: täyttää isäntästadionin vaatimuksen ($seats+)';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: alle isäntästadionilta vaadittavan $seats';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Tavallinen karsintaottelu vetää noin $crowd: noin $percent % täynnä';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Liian suuri yleisölle: alle kolmen neljäsosan täyttöasteella katsomot kannustavat joukkuetta vähemmän, ja tyhjät paikat maksavat silti ylläpitoa.';
 }

@@ -24648,4 +24648,51 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'स्थान';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'सुधारें: $cost से';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min से $max सीटें';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats सीटें';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'निर्माण समय';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: फ़ाइनल के लिए $seats+ की शर्त पूरी';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: सेमीफ़ाइनल के लिए $seats+ की शर्त पूरी';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: मेज़बान स्टेडियम के लिए $seats+ की शर्त पूरी';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: मेज़बान स्टेडियम के लिए ज़रूरी $seats से कम';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'एक आम क्वालिफ़ायर में लगभग $crowd दर्शक आते हैं: लगभग $percent% भरा';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'दर्शकों के हिसाब से बहुत बड़ा: तीन-चौथाई से कम भरे होने पर स्टैंड टीम का कम साथ देते हैं, और ख़ाली सीटों का रखरखाव फिर भी लगता है।';
 }

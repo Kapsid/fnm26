@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "대회 최우수 선수",
   "studioCardsTourCount": "{count, plural, other{대회 {count}개}}",
   "studioCardsTourLegendHint": "대표팀 경력 전체를 한 장의 카드에.",
-  "studioCardsTourFinish": "성적"
+  "studioCardsTourFinish": "성적",
+  "stadiumsUpgradeFrom": "개보수: {cost}부터",
+  "stadiumsEnlargeRange": "{min}~{max}석",
+  "stadiumsEnlargeAdded": "+{seats}석",
+  "stadiumsEnlargeBuildTime": "공사 기간",
+  "stadiumsHostFinal": "{competition}: 결승 경기장 기준({seats}석 이상) 충족",
+  "stadiumsHostSemi": "{competition}: 준결승 경기장 기준({seats}석 이상) 충족",
+  "stadiumsHostGroup": "{competition}: 개최 경기장 기준({seats}석 이상) 충족",
+  "stadiumsHostBelow": "{competition}: 개최 경기장에 필요한 {seats}석 미만",
+  "stadiumsFillHint": "일반 예선 경기 관중 약 {crowd}명: 약 {percent}% 채움",
+  "stadiumsFillWarn": "관중 규모에 비해 너무 큽니다. 4분의 3 미만으로 차면 관중석의 응원 효과가 줄고, 빈 좌석에도 유지비가 듭니다."
 }

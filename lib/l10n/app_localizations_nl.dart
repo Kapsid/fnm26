@@ -24863,4 +24863,51 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Eindklassering';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Uitbreiden: vanaf $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min tot $max plaatsen';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats plaatsen';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Bouwtijd';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: voldoet aan de eis van $seats+ voor de finale';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: voldoet aan de eis van $seats+ voor een halve finale';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: voldoet aan de eis van $seats+ voor een speelstadion';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: onder de $seats die een speelstadion nodig heeft';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Een gewone kwalificatiewedstrijd trekt zo\'n $crowd: ongeveer $percent% vol';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Te groot voor het publiek: onder driekwart bezetting stuwen de tribunes het team minder, en lege stoelen kosten nog steeds onderhoud.';
 }

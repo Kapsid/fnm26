@@ -6257,5 +6257,15 @@
   "studioCardsTourPlayerOfTournament": "Spieler des Turniers",
   "studioCardsTourCount": "{count, plural, one{1 Turnier} other{{count} Turniere}}",
   "studioCardsTourLegendHint": "Seine ganze Länderspielkarriere auf einer Karte.",
-  "studioCardsTourFinish": "Abschneiden"
+  "studioCardsTourFinish": "Abschneiden",
+  "stadiumsUpgradeFrom": "Ausbauen: ab {cost}",
+  "stadiumsEnlargeRange": "{min} bis {max} Plätze",
+  "stadiumsEnlargeAdded": "+{seats} Plätze",
+  "stadiumsEnlargeBuildTime": "Bauzeit",
+  "stadiumsHostFinal": "{competition}: erfüllt die Vorgabe für das Finale ({seats}+)",
+  "stadiumsHostSemi": "{competition}: erfüllt die Vorgabe für ein Halbfinale ({seats}+)",
+  "stadiumsHostGroup": "{competition}: erfüllt die Vorgabe für einen Spielort ({seats}+)",
+  "stadiumsHostBelow": "{competition}: unter den {seats}, die ein Spielort braucht",
+  "stadiumsFillHint": "Ein übliches Qualifikationsspiel zieht etwa {crowd}: rund {percent} % voll",
+  "stadiumsFillWarn": "Zu groß für das Publikum: Unter drei Vierteln Auslastung tragen die Ränge die Mannschaft weniger, und leere Plätze kosten trotzdem Unterhalt."
 }

@@ -25178,4 +25178,51 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Umiestnenie';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Vylepšiť: od $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min až $max miest';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats miest';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Čas výstavby';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: spĺňa požiadavku $seats+ pre finále';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: spĺňa požiadavku $seats+ pre semifinále';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: spĺňa požiadavku $seats+ pre hostiteľský štadión';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: pod $seats, ktoré hostiteľský štadión potrebuje';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Bežný kvalifikačný zápas pritiahne asi $crowd: zaplnený asi na $percent %';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Na divákov príliš veľký: pod tromi štvrtinami zaplnenia tribúny ženú tím menej a prázdne miesta stále stoja údržbu.';
 }
