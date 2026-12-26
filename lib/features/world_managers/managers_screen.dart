@@ -13,7 +13,9 @@ import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/world_manager.dart';
+import 'package:fnm/domain/services/world_managers/manager_ranking.dart';
 import 'package:fnm/features/world_managers/manager_detail_screen.dart';
+import 'package:fnm/features/world_managers/manager_ranking_providers.dart';
 import 'package:fnm/features/world_managers/manager_ranking_view.dart';
 import 'package:fnm/features/world_managers/manager_row.dart';
 import 'package:fnm/features/world_managers/managers_list_providers.dart';
@@ -38,6 +40,7 @@ class ManagersScreen extends StatelessWidget {
   static const Key currentTabKey = Key('managers.tab.current');
   static const Key movesTabKey = Key('managers.tab.moves');
   static const Key allTimeTabKey = Key('managers.tab.allTime');
+  static const Key sortTrophiesKey = Key('managers.sort.trophies');
   static const Key sortReputationKey = Key('managers.sort.reputation');
   static const Key sortNameKey = Key('managers.sort.name');
   static const Key rowKey = Key('managers.row');
@@ -74,7 +77,7 @@ class ManagersScreen extends StatelessWidget {
   }
 }
 
-enum _Sort { reputation, name }
+enum _Sort { trophies, reputation, name }
 
 /// The three tabs with their filters and sort, shared by the phone and tablet
 /// layouts.
@@ -91,7 +94,9 @@ class _ManagersBodyState extends ConsumerState<ManagersBody>
     with SingleTickerProviderStateMixin {
   late final TabController _tabs = TabController(length: 3, vsync: this);
   Confederation? _conf;
-  _Sort _sort = _Sort.reputation;
+  // Trophies first (owner, 2026-12-26): the ranking's points, then
+  // reputation.
+  _Sort _sort = _Sort.trophies;
 
   @override
   void dispose() {
@@ -134,6 +139,21 @@ class _ManagersBodyState extends ConsumerState<ManagersBody>
     Map<int, Nation> nations,
   ) {
     final async = ref.watch(managersListProvider(widget.careerId));
+    // What each man has won, weighed as the all-time ranking weighs it.
+    final ranking =
+        ref.watch(managerRankingProvider(widget.careerId)).valueOrNull ??
+        const <ManagerRankEntry>[];
+    final won = {for (final e in ranking) e.managerId: e};
+    int trophyCmp(ManagerListRow a, ManagerListRow b) {
+      final ea = won[a.m.managerId], eb = won[b.m.managerId];
+      var c = (eb?.points ?? 0).compareTo(ea?.points ?? 0);
+      if (c != 0) return c;
+      c = (eb?.gold ?? 0).compareTo(ea?.gold ?? 0);
+      if (c != 0) return c;
+      c = b.reputation.compareTo(a.reputation);
+      return c != 0 ? c : a.m.name.compareTo(b.m.name);
+    }
+
     return async.when(
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (e, _) => Center(child: Text(l.commonSomethingWentWrong)),
@@ -144,7 +164,9 @@ class _ManagersBodyState extends ConsumerState<ManagersBody>
               for (final r in all)
                 if (_conf == null || r.conf == _conf) r,
             ]..sort(
-              (a, b) => _sort == _Sort.name
+              (a, b) => _sort == _Sort.trophies
+                  ? trophyCmp(a, b)
+                  : _sort == _Sort.name
                   ? a.m.name.compareTo(b.m.name)
                   : b.reputation != a.reputation
                   ? b.reputation.compareTo(a.reputation)
@@ -195,6 +217,12 @@ class _ManagersBodyState extends ConsumerState<ManagersBody>
             ),
         ]),
         row([
+          _chip(
+            l.mgrDetailTrophies,
+            _sort == _Sort.trophies,
+            () => setState(() => _sort = _Sort.trophies),
+            key: ManagersScreen.sortTrophiesKey,
+          ),
           _chip(
             l.mgrListSortReputation,
             _sort == _Sort.reputation,

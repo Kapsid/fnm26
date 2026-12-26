@@ -2091,6 +2091,8 @@
   "tourDrawContHost": "TUAN RUMAH {cup}",
   "tourDrawHostsReveal": "Dan tuan rumahnya ialah…",
   "tourDrawHostReveal": "Dan tuan rumahnya ialah…",
+  "hostDrawBidWon": "Bidaan kita menang.",
+  "hostDrawBidLost": "Bidaan kita tidak mencukupi.",
   "tourDrawHostCandidates": "Calon-calon yang bersaing:",
   "tourKickoffContinentalCup": "PIALA BENUA",
   "tourHostCompetitionYear": "{competition} {year}",
@@ -6242,5 +6244,18 @@
   "matchTieRule": "Agregat seri: masa tambahan, kemudian penalti",
   "matchTieThrough": "{code} mara",
   "matchTieThroughPens": "{code} mara menerusi penalti {a}–{b}",
-  "matchTieThroughAet": "{code} mara selepas masa tambahan"
+  "matchTieThroughAet": "{code} mara selepas masa tambahan",
+  "studioCardsTourEdition": "Edisi kejohanan",
+  "studioCardsTourBlurb": "Seorang pemain di satu kejohanan akhir: perlawanannya, golnya dan sejauh mana pasukan negara mara.",
+  "studioCardsMakeCard": "Buat kad",
+  "studioCardsTourNone": "Belum ada kejohanan akhir",
+  "studioCardsTourTournament": "Kejohanan",
+  "studioCardsTourApps": "Main",
+  "studioCardsTourRating": "Nilai",
+  "studioCardsTourBestMatch": "Perlawanan terbaik",
+  "studioCardsTourAtTournament": "Di kejohanan",
+  "studioCardsTourPlayerOfTournament": "Pemain Terbaik Kejohanan",
+  "studioCardsTourCount": "{count, plural, other{{count} kejohanan}}",
+  "studioCardsTourLegendHint": "Seluruh kerjaya antarabangsanya dalam satu kad.",
+  "studioCardsTourFinish": "Kedudukan"
 }

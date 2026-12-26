@@ -1028,8 +1028,11 @@ class LegendBothShareCard extends StatelessWidget {
   static const Key backKey = Key('legendBothShare.back');
 
   final ShareFormat format;
-  final LegendCard front;
-  final LegendCardBack back;
+
+  /// The two sides: a [LegendCard] and its [LegendCardBack], or a tournament
+  /// edition card's.
+  final Widget front;
+  final Widget back;
 
   @override
   Widget build(BuildContext context) {
@@ -1109,7 +1112,9 @@ class LegendCollectionShareCard extends StatelessWidget {
 
   /// The careers the cards come from ("TESTLAND · OTHERLAND").
   final String subtitle;
-  final List<LegendCard> cards;
+
+  /// Every card's front ([LegendCard]s, tournament edition cards).
+  final List<Widget> cards;
 
   @override
   Widget build(BuildContext context) {

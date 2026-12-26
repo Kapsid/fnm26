@@ -20,6 +20,9 @@ import 'package:fnm/features/studio/studio_cards.dart';
 import 'package:fnm/features/studio/studio_kits.dart';
 import 'package:fnm/features/studio/studio_screen.dart';
 import 'package:fnm/features/studio/supporter_tag.dart';
+import 'package:fnm/features/studio/tournament_card.dart';
+import 'package:fnm/features/studio/tournament_card_data.dart';
+import 'package:fnm/features/studio/tournament_card_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
@@ -474,13 +477,33 @@ Future<void> shareLegendCard(
   required LegendCard front,
   required LegendCardBack back,
   Rect? origin,
+}) => shareCardSides(
+  context,
+  front: front,
+  back: back,
+  flagCode: front.data.nation.code,
+  fileStem: 'fnm-legend-card',
+  origin: origin,
+);
+
+/// Shares one card of the album's size (a legend card, a tournament
+/// edition card): its [front], its [back], or both side by side, as the
+/// manager picks on the share sheet. [flagCode] is the flag it draws, warmed
+/// before the capture; [fileStem] names the files.
+Future<void> shareCardSides(
+  BuildContext context, {
+  required Widget front,
+  required Widget back,
+  required String flagCode,
+  required String fileStem,
+  Rect? origin,
 }) {
   final l = AppLocalizations.of(context);
   return shareCard(
     context,
     card: (f) => LegendShareCard(format: f, card: front),
-    fileStem: 'fnm-legend-card',
-    flagCodes: [front.data.nation.code],
+    fileStem: fileStem,
+    flagCodes: [flagCode],
     // The back draws the trophy cabinet's artwork, which the share capture
     // warms with every card.
     variants: [
@@ -488,19 +511,19 @@ Future<void> shareLegendCard(
         id: 'front',
         label: l.studioCardsSideFront,
         card: (f) => LegendShareCard(format: f, card: front),
-        fileStem: 'fnm-legend-card',
+        fileStem: fileStem,
       ),
       ShareVariant(
         id: 'back',
         label: l.studioCardsSideBack,
         card: (f) => LegendShareCard(format: f, card: back),
-        fileStem: 'fnm-legend-card-back',
+        fileStem: '$fileStem-back',
       ),
       ShareVariant(
         id: 'both',
         label: l.studioCardsSideBoth,
         card: (f) => LegendBothShareCard(format: f, front: front, back: back),
-        fileStem: 'fnm-legend-card-both',
+        fileStem: '$fileStem-both',
       ),
     ],
     origin: origin,
@@ -518,6 +541,24 @@ Future<void> shareSavedCard(
   final container = ProviderScope.containerOf(context, listen: false);
   final perks = container.read(supporterPerksProvider);
   final worn = container.read(studioWornKitsProvider);
+  if (card.edition case final e?) {
+    final t = await readTournamentCard(container, card, e);
+    if (t == null || !context.mounted) return;
+    final look = cardLookWorn(card.look, perks);
+    return shareTournamentCard(
+      context,
+      front: TournamentCard(
+        data: t,
+        look: look,
+        number: number,
+        kit: tournamentCardKit(t, worn),
+        face: card.face,
+        signature: card.signature,
+      ),
+      back: TournamentCardBack(data: t, look: look, number: number),
+      origin: origin,
+    );
+  }
   final key = (careerId: card.careerId, playerId: card.playerId);
   final sub = container.listen(legendCardDataProvider(key), (_, _) {});
   LegendCardData? data;
@@ -563,10 +604,30 @@ Future<void> shareLegendAlbum(BuildContext context, {Rect? origin}) async {
   final album = container.read(cardAlbumProvider);
   final perks = container.read(supporterPerksProvider);
   final worn = container.read(studioWornKitsProvider);
-  final cards = <LegendCard>[];
+  final cards = <Widget>[];
+  final flags = <String>{};
   final careers = <String>[];
   for (var i = 0; i < album.length; i++) {
     final c = album[i];
+    if (c.edition case final e?) {
+      final t = await readTournamentCard(container, c, e);
+      if (t == null) continue;
+      cards.add(
+        TournamentCard(
+          data: t,
+          look: cardLookWorn(c.look, perks),
+          number: i + 1,
+          kit: tournamentCardKit(t, worn),
+          face: c.face,
+          signature: c.signature,
+        ),
+      );
+      flags.add(t.nation.code);
+      if (t.career case final k? when !careers.contains(k.nationName)) {
+        careers.add(k.nationName);
+      }
+      continue;
+    }
     final sub = container.listen(
       legendCardDataProvider((careerId: c.careerId, playerId: c.playerId)),
       (_, _) {},
@@ -597,6 +658,7 @@ Future<void> shareLegendAlbum(BuildContext context, {Rect? origin}) async {
         signature: c.signature,
       ),
     );
+    flags.add(data.nation.code);
     if (data.career case final k? when !careers.contains(k.nationName)) {
       careers.add(k.nationName);
     }
@@ -611,7 +673,44 @@ Future<void> shareLegendAlbum(BuildContext context, {Rect? origin}) async {
       cards: cards,
     ),
     fileStem: 'fnm-legends-collection',
-    flagCodes: {for (final c in cards) c.data.nation.code},
+    flagCodes: flags,
     origin: origin,
   );
+}
+
+/// Shares a tournament edition card: its front, its back, or both.
+Future<void> shareTournamentCard(
+  BuildContext context, {
+  required TournamentCard front,
+  required TournamentCardBack back,
+  Rect? origin,
+}) => shareCardSides(
+  context,
+  front: front,
+  back: back,
+  flagCode: front.data.nation.code,
+  fileStem: 'fnm-tournament-card',
+  origin: origin,
+);
+
+/// The album card [card]'s tournament [edition], read from its save as it
+/// stands; null when the save, the player or the tournament is gone.
+Future<TournamentCardData?> readTournamentCard(
+  ProviderContainer container,
+  SavedCard card,
+  CardEditionRef edition,
+) async {
+  final key = (
+    careerId: card.careerId,
+    playerId: card.playerId,
+    competitionId: edition.competitionId,
+  );
+  final sub = container.listen(tournamentCardDataProvider(key), (_, _) {});
+  try {
+    return await container.read(tournamentCardDataProvider(key).future);
+  } on Object {
+    return null;
+  } finally {
+    sub.close();
+  }
 }

@@ -11,8 +11,10 @@ import 'package:fnm/core/util/sponsor_label.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/repositories/world_pack_repository.dart';
 import 'package:fnm/data/seed/frozen_name_pools_v6.dart';
+import 'package:fnm/data/seed/frozen_name_pools_v7.dart';
 import 'package:fnm/data/seed/real_internationals.dart';
 import 'package:fnm/data/seed/real_internationals_v7.dart';
+import 'package:fnm/data/seed/real_internationals_v8.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
@@ -21,7 +23,7 @@ import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/repositories/player_repository.dart'
-    show namePoolsV7Kind;
+    show namePoolsV7Kind, namePoolsV8Kind;
 import 'package:fnm/domain/services/achievements/board_satisfaction.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/continental_edition_years.dart';
@@ -1186,9 +1188,11 @@ Future<List<YPersona>> _localFans(
   final YNamePool pool;
   // A career created before the 1.1.4 pools (see namePoolsV7Kind) keeps the
   // fans it met: they are named from the lists as they stood then.
-  final v7 = await ref
-      .watch(competitionRepositoryProvider)
-      .hasWatchedDraw(career.id, 0, namePoolsV7Kind);
+  final comp = ref.watch(competitionRepositoryProvider);
+  final v7 = await comp.hasWatchedDraw(career.id, 0, namePoolsV7Kind);
+  // And one created before the small nations' lists changed (see
+  // namePoolsV8Kind) keeps them in the same way.
+  final v8 = v7 && await comp.hasWatchedDraw(career.id, 0, namePoolsV8Kind);
   if (world.pack?.nameLists[career.nationId] case final packLists?) {
     pool = YLocals.poolFromPack(packLists);
   } else {
@@ -1196,8 +1200,12 @@ Future<List<YPersona>> _localFans(
         .watch(seedSourceProvider)
         .nameLists())[career.nationId];
     if (lists == null) return const [];
-    final classic = v7 ? null : namePoolsV6Classic[career.nationId];
-    final extras = v7 ? null : namePoolsV6Extras[career.nationId];
+    final classic =
+        (v7 ? null : namePoolsV6Classic[career.nationId]) ??
+        (v8 ? null : namePoolsV7Classic[career.nationId]);
+    final extras =
+        (v7 ? null : namePoolsV6Extras[career.nationId]) ??
+        (v8 ? null : namePoolsV7Extras[career.nationId]);
     pool = YLocals.poolFrom(
       first: classic?.first ?? lists.first,
       firstMore: extras?.firstMore ?? lists.firstMore,
@@ -1213,6 +1221,7 @@ Future<List<YPersona>> _localFans(
     avoid: {
       ...realInternationalNames,
       if (v7) ...?guardedNamesPoolsV7ByNation[career.nationId],
+      if (v8) ...?realInternationalsV8ByNation[career.nationId],
       for (final p in squad?.pool ?? const <Player>[]) p.name,
       career.managerName,
     },

@@ -1256,6 +1256,11 @@ abstract interface class CompetitionRepository {
   /// Removes the message [dedupKey] (no-op when there is none).
   Future<void> deleteMessage(int careerId, String dedupKey);
 
+  /// Files the message [dedupKey] again as news of [year]: the same message,
+  /// newest in the inbox (a result held behind its reveal, see
+  /// `HostBidNews`). No-op when there is none.
+  Future<void> refileMessage(int careerId, String dedupKey, int year);
+
   /// The inbox, newest first. News held behind a ceremony still to be
   /// watched (a draw's, the year-end gala's) is left out, unless
   /// [includeHeld]: the ceremony itself reads its results from it.

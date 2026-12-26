@@ -8504,6 +8504,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tourDrawHostReveal => 'И хозяином станет…';
 
   @override
+  String get hostDrawBidWon => 'Наша заявка победила.';
+
+  @override
+  String get hostDrawBidLost => 'Наша заявка не прошла.';
+
+  @override
   String get tourDrawHostCandidates => 'Кандидаты в борьбе:';
 
   @override
@@ -24982,4 +24988,55 @@ class AppLocalizationsRu extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return 'Проходит $code после дополнительного времени';
   }
+
+  @override
+  String get studioCardsTourEdition => 'Турнирное издание';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'Один игрок на одном финальном турнире: его матчи, голы и как далеко прошла сборная.';
+
+  @override
+  String get studioCardsMakeCard => 'Создать карточку';
+
+  @override
+  String get studioCardsTourNone => 'Финальных турниров пока нет';
+
+  @override
+  String get studioCardsTourTournament => 'Турнир';
+
+  @override
+  String get studioCardsTourApps => 'Матчи';
+
+  @override
+  String get studioCardsTourRating => 'Оценка';
+
+  @override
+  String get studioCardsTourBestMatch => 'Лучший матч';
+
+  @override
+  String get studioCardsTourAtTournament => 'На турнире';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'Игрок турнира';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count турнира',
+      many: '$count турниров',
+      few: '$count турнира',
+      one: '$count турнир',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'Вся его карьера в сборной на одной карточке.';
+
+  @override
+  String get studioCardsTourFinish => 'Итог';
 }

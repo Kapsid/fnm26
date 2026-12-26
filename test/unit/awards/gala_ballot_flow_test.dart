@@ -75,20 +75,13 @@ void main() {
       ),
       places,
     );
-    // Its news waits for the ceremony, as the gala's does.
+    // No message of its own: the gala reveals it (owner, 2026-12-26).
     expect(
       (await comp.messageKeys(
         d.careerId,
       )).contains('${GalaNews.managerPrefix}:$year'),
-      isTrue,
+      isFalse,
     );
-    bool inInbox(List<({int year, String category})> ms) =>
-        ms.any((m) => m.category == 'milestone' && m.year == year);
-    Future<List<({int year, String category})>> inbox() async => [
-      for (final m in await comp.messages(d.careerId))
-        (year: m.year, category: m.category),
-    ];
-    expect(inInbox(await inbox()), isFalse);
     expect(
       (await c.read(
         managerOfYearHistoryProvider(d.careerId).future,
@@ -97,7 +90,6 @@ void main() {
     );
     await c.read(awardServiceProvider).takeCeremony(d.careerId, year);
     c.invalidate(managerOfYearHistoryProvider);
-    expect(inInbox(await inbox()), isTrue);
     final history = await c.read(
       managerOfYearHistoryProvider(d.careerId).future,
     );

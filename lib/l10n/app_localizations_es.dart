@@ -8399,6 +8399,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tourDrawHostReveal => 'Y el anfitrión será…';
 
   @override
+  String get hostDrawBidWon => 'Nuestra candidatura ha ganado.';
+
+  @override
+  String get hostDrawBidLost => 'Nuestra candidatura se ha quedado corta.';
+
+  @override
   String get tourDrawHostCandidates => 'Las candidaturas en liza:';
 
   @override
@@ -24828,4 +24834,53 @@ class AppLocalizationsEs extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return '$code se clasifica en la prórroga';
   }
+
+  @override
+  String get studioCardsTourEdition => 'Edición torneo';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'Un jugador en una fase final: sus partidos, sus goles y hasta dónde llegó la selección.';
+
+  @override
+  String get studioCardsMakeCard => 'Crear una carta';
+
+  @override
+  String get studioCardsTourNone => 'Aún sin fase final';
+
+  @override
+  String get studioCardsTourTournament => 'Torneo';
+
+  @override
+  String get studioCardsTourApps => 'PJ';
+
+  @override
+  String get studioCardsTourRating => 'Nota';
+
+  @override
+  String get studioCardsTourBestMatch => 'Mejor partido';
+
+  @override
+  String get studioCardsTourAtTournament => 'En el torneo';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'Jugador del torneo';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count torneos',
+      one: '1 torneo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'Toda su carrera internacional en una carta.';
+
+  @override
+  String get studioCardsTourFinish => 'Resultado';
 }

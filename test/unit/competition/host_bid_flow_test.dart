@@ -3,12 +3,14 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/core/util/message_text.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/seed/seed_source.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/campaign/campaigns.dart';
+import 'package:fnm/domain/services/competition/host_bid_news.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/venues.dart';
@@ -16,6 +18,9 @@ import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/host_bid_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
+import 'package:fnm/features/messages/message_providers.dart';
+import 'package:fnm/features/settings/settings_providers.dart';
+import 'package:fnm/features/tournaments/host_draw_providers.dart';
 import 'package:fnm/features/tournaments/city_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -952,6 +957,192 @@ void main() {
       2032,
     );
   });
+
+  // Player (1.2.3): "the game shouldn't tell you whether you lost until the
+  // draw". The rollover decides the bid and files its news, which waits,
+  // out of the inbox, until the edition's host selection ceremony.
+  for (final wanted in [true, false]) {
+    test('the bid\'s news waits for the host reveal, then opens the inbox: '
+        'a ${wanted ? 'win' : 'loss'}', () async {
+      final seed = _seedWhere((s) => _wouldWin(s, 10), wanted);
+      final w = await _world(seed: seed);
+      // The inbox's sync leaves providers of its own loading, which Riverpod
+      // trips over when the container goes ("Future already completed"); not
+      // this test's concern.
+      addTearDown(() {
+        try {
+          w.c.dispose();
+        } on StateError catch (_) {}
+      });
+      final careers = w.c.read(careerRepositoryProvider);
+      final comp = w.c.read(competitionRepositoryProvider);
+      await careers.setBudget(w.careerId, 30000000);
+      await _finishCycle(w);
+      final offer = (await _offers(
+        w,
+      )).firstWhere((o) => o.comp == HostBidComp.continental);
+      expect(
+        await w.c.read(hostBidServiceProvider).place(offer, offer.maxLevels),
+        isTrue,
+      );
+      await w.c.read(seasonServiceProvider).startNextCycle(w.careerId);
+      final rolled = (await careers.byId(w.careerId))!;
+      expect(rolled.cyclePointer, 1);
+      final key = HostBidNews.key(HostBidComp.continental, 1);
+
+      // Filed, and held: not in the inbox, its count or what pops.
+      expect(await comp.messageKeys(w.careerId), contains(key));
+      Future<List<String>> inboxKeys() async {
+        final all = await comp.messages(w.careerId, includeHeld: true);
+        final shown = {for (final m in await comp.messages(w.careerId)) m.id};
+        return [
+          for (final m in all)
+            if (shown.contains(m.id)) m.title,
+        ];
+      }
+
+      final held = (await comp.messages(
+        w.careerId,
+        includeHeld: true,
+      )).firstWhere((m) => m.title.startsWith('Bid '));
+      expect(held.read, isFalse);
+      expect(
+        (await comp.messages(w.careerId)).map((m) => m.id),
+        isNot(contains(held.id)),
+      );
+      final unreadAll = (await comp.messages(
+        w.careerId,
+        includeHeld: true,
+      )).where((m) => !m.read).length;
+      expect(await comp.unreadMessageCount(w.careerId), unreadAll - 1);
+
+      // The inbox's own sync keeps it held, and nothing else names the
+      // edition's hosts: no host news, the Hosting card's row to be
+      // announced.
+      await w.c.read(messageServiceProvider).sync(w.careerId);
+      final hosts = WorldCupHosts.continentalHostsFor(
+        confederation: Confederation.europe,
+        cycle: 1,
+        seed: seed,
+        nations: await w.c.read(nationRepositoryProvider).forCareer(w.careerId),
+      );
+      expect(hosts.contains(_bidder.id), wanted);
+      final before = await inboxKeys();
+      expect(before.where((t) => t.startsWith('Bid ')), isEmpty);
+      expect(before.where((t) => t.contains('host:')), isEmpty);
+      final hosting = await _listenRead(w, cycleHostingProvider(w.careerId));
+      expect(
+        hosting.firstWhere((h) => h.comp == HostBidComp.continental).hosts,
+        isNull,
+      );
+      // The ceremony says how the bid went.
+      final data = await _listenRead(
+        w,
+        hostDrawProvider((
+          careerId: w.careerId,
+          worldCup: false,
+          saCup: false,
+          edition: 0,
+        )),
+      );
+      expect(data!.bidWon, wanted);
+      expect(data.hostIds, hosts);
+      // No ceremony of any other edition speaks of it.
+      final wc = await _listenRead(
+        w,
+        hostDrawProvider((
+          careerId: w.careerId,
+          worldCup: true,
+          saCup: false,
+          edition: 0,
+        )),
+      );
+      expect(wc!.bidWon, isNull);
+
+      // The envelope is opened: the news is released, filed again as the
+      // newest message, still unread.
+      await comp.markDrawWatched(w.careerId, 1, continentalHostDrawKind);
+      expect(
+        (await comp.messages(w.careerId)).map((m) => m.id),
+        contains(held.id),
+      );
+      await w.c.read(messageServiceProvider).sync(w.careerId);
+      final after = await comp.messages(w.careerId);
+      final news = after.firstWhere((m) => m.title.startsWith('Bid '));
+      expect(news.title, startsWith(wanted ? 'Bid won' : 'Bid lost'));
+      expect(news.id, greaterThan(held.id));
+      expect(news.read, isFalse);
+      expect(news.body, held.body);
+      expect(news.year, rolled.inGameDate.year);
+      expect(
+        after.where((m) => m.id > news.id && m.category == 'draw'),
+        isEmpty,
+      );
+      expect(
+        await comp.hasWatchedDraw(
+          w.careerId,
+          1,
+          HostBidNews.shownKind(HostBidComp.continental),
+        ),
+        isTrue,
+      );
+      // Once only.
+      await w.c.read(messageServiceProvider).sync(w.careerId);
+      expect(
+        (await comp.messages(
+          w.careerId,
+        )).firstWhere((m) => m.title.startsWith('Bid ')).id,
+        news.id,
+      );
+    });
+  }
+
+  test('a bid\'s news filed by an older build (no due mark) stays in the '
+      'inbox', () async {
+    final w = await _world(seed: 7);
+    addTearDown(() {
+      try {
+        w.c.dispose();
+      } on StateError catch (_) {}
+    });
+    final comp = w.c.read(competitionRepositoryProvider);
+    final careers = w.c.read(careerRepositoryProvider);
+    final career = (await careers.byId(w.careerId))!;
+    final key = HostBidNews.key(HostBidComp.continental, career.cyclePointer);
+    await comp.addTextMessage(
+      l: w.c.read(appLocalizationsProvider),
+      careerId: w.careerId,
+      dedupKey: key,
+      category: 'draw',
+      title: const MsgText(MsgKey.hostBidLostTitle, [
+        MsgComp('European Championship'),
+        2032,
+      ]),
+      body: const MsgText(MsgKey.hostBidLostBody, ['Somewhere']),
+      year: 2030,
+    );
+    expect(
+      (await comp.messages(w.careerId)).where((m) => m.title.startsWith('Bid')),
+      hasLength(1),
+    );
+    expect(await comp.unreadMessageCount(w.careerId), greaterThan(0));
+    await w.c.read(messageServiceProvider).sync(w.careerId);
+    expect(
+      (await comp.messages(w.careerId)).where((m) => m.title.startsWith('Bid')),
+      hasLength(1),
+    );
+  });
+}
+
+/// [p]'s value, read through a listener that is closed once it is in, so
+/// the provider is let go only after it has loaded.
+Future<T> _listenRead<T>(_World w, AutoDisposeFutureProvider<T> p) async {
+  final sub = w.c.listen(p.future, (_, _) {});
+  try {
+    return await sub.read();
+  } finally {
+    sub.close();
+  }
 }
 
 /// A provider that hands the test a [Ref], for the helpers that take one.

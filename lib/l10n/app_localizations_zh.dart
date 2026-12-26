@@ -8145,6 +8145,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tourDrawHostReveal => '东道主将是……';
 
   @override
+  String get hostDrawBidWon => '我们的申办成功了。';
+
+  @override
+  String get hostDrawBidLost => '我们的申办未能成功。';
+
+  @override
   String get tourDrawHostCandidates => '候选者：';
 
   @override
@@ -23826,4 +23832,50 @@ class AppLocalizationsZh extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return '$code 加时晋级';
   }
+
+  @override
+  String get studioCardsTourEdition => '赛事版';
+
+  @override
+  String get studioCardsTourBlurb => '一名球员在一届决赛圈赛事中：他的比赛、进球，以及国家队走了多远。';
+
+  @override
+  String get studioCardsMakeCard => '制作卡片';
+
+  @override
+  String get studioCardsTourNone => '尚无决赛圈赛事';
+
+  @override
+  String get studioCardsTourTournament => '赛事';
+
+  @override
+  String get studioCardsTourApps => '出场';
+
+  @override
+  String get studioCardsTourRating => '评分';
+
+  @override
+  String get studioCardsTourBestMatch => '最佳比赛';
+
+  @override
+  String get studioCardsTourAtTournament => '赛事表现';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => '赛事最佳球员';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 届赛事',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint => '他的整个国家队生涯，尽在一张卡片。';
+
+  @override
+  String get studioCardsTourFinish => '成绩';
 }

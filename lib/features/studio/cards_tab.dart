@@ -25,6 +25,9 @@ import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/features/studio/team_card.dart';
 import 'package:fnm/features/studio/team_card_providers.dart';
 import 'package:fnm/features/studio/team_card_screen.dart';
+import 'package:fnm/features/studio/tournament_card.dart';
+import 'package:fnm/features/studio/tournament_card_providers.dart';
+import 'package:fnm/features/studio/tournament_card_screen.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/country_flag.dart';
 
@@ -65,6 +68,9 @@ class StudioCardsTab extends ConsumerStatefulWidget {
   static Key signatureKey(CardSignature g) =>
       Key('studio.cards.signature.${g.name}');
   static const Key teamCardKey = Key('studio.cards.teamCard');
+  static const Key tournamentKey = Key('studio.cards.tournament');
+  static Key tournamentPlayerKey(int playerId) =>
+      Key('studio.cards.tournament.$playerId');
   static Key galleryCardKey(int i) => Key('studio.cards.galleryCard.$i');
   static Key editKey(int i) => Key('studio.cards.edit.$i');
   static Key cardShareKey(int i) => Key('studio.cards.cardShare.$i');
@@ -121,6 +127,22 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
   });
 
   void _load(SavedCard c) {
+    // A tournament edition card opens on its own page.
+    if (c.edition case final e?) {
+      unawaited(
+        TournamentCardScreen.open(
+          context,
+          careerId: c.careerId,
+          playerId: c.playerId,
+          competitionId: e.competitionId,
+          look: c.look,
+          face: c.face,
+          signature: c.signature,
+          onOpenSupport: _supportFromPage,
+        ),
+      );
+      return;
+    }
     // A card from another save opens in its own editor: this page draws
     // the save played last.
     final pool = ref.read(studioCardPoolProvider).valueOrNull;
@@ -153,6 +175,12 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
       _album = false;
       _full = false;
     });
+  }
+
+  /// Closes a page pushed over the Studio and opens the Support tab.
+  void _supportFromPage() {
+    Navigator.of(context, rootNavigator: true).pop();
+    widget.onOpenSupport();
   }
 
   Future<void> _add(SavedCard card) async {
@@ -363,6 +391,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
                     : widget.onOpenSupport(),
               ),
               ?_teamCardEntry(l, perks),
+              ?_tournamentEntry(l, perks),
               _heading(
                 l.studioCardsAlbum,
                 trailing: Row(
@@ -504,6 +533,118 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
           label: l.studioCardsTeamOpen,
           selected: false,
           onTap: open,
+        ),
+      ],
+    );
+  }
+
+  /// The tournament edition section: the latest finals squad, a row a man,
+  /// each opening his card. Nothing before the nation's first finals match.
+  Widget? _tournamentEntry(AppLocalizations l, SupporterPerks perks) {
+    final squad = ref.watch(tournamentSquadProvider).valueOrNull;
+    if (squad == null || squad.players.isEmpty) return null;
+    final mono = AppTypography.labelSmall.copyWith(
+      fontSize: 11,
+      letterSpacing: 0.6,
+      color: AppColors.onSurfaceVariant,
+    );
+    return Column(
+      key: StudioCardsTab.tournamentKey,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _heading(l.studioCardsTourEdition),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text(
+            tournamentCardTitle(l, squad.edition).toUpperCase(),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: mono.copyWith(color: AppColors.onSurface),
+          ),
+        ),
+        Opacity(
+          opacity: perks.legendCards ? 1 : 0.6,
+          child: Container(
+            decoration: BoxDecoration(
+              color: AppColors.surfaceContainerLow,
+              border: Border.all(color: AppColors.surfaceContainerHigh),
+            ),
+            child: Column(
+              children: [
+                for (final (i, p) in squad.players.indexed)
+                  InkWell(
+                    key: StudioCardsTab.tournamentPlayerKey(p.playerId),
+                    onTap: () => unawaited(
+                      TournamentCardScreen.open(
+                        context,
+                        careerId: squad.edition.careerId,
+                        playerId: p.playerId,
+                        competitionId: squad.edition.competitionId,
+                        onOpenSupport: _supportFromPage,
+                      ),
+                    ),
+                    child: Container(
+                      constraints: const BoxConstraints(
+                        minHeight: AppSpacing.minHitArea,
+                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      decoration: BoxDecoration(
+                        border: i == 0
+                            ? null
+                            : const Border(
+                                top: BorderSide(
+                                  color: AppColors.surfaceContainerHigh,
+                                ),
+                              ),
+                      ),
+                      child: Row(
+                        children: [
+                          SizedBox(
+                            width: 34,
+                            child: Text(p.position.label, style: mono),
+                          ),
+                          Expanded(
+                            child: Text(
+                              p.name.toUpperCase(),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: mono.copyWith(
+                                color: AppColors.onSurface,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            '${p.apps} ${l.studioCardsTourApps} · '
+                                    '${p.goals} ${l.studioCardsGoals}'
+                                .toUpperCase(),
+                            maxLines: 1,
+                            style: mono,
+                          ),
+                          const SizedBox(width: 4),
+                          const Icon(
+                            Icons.chevron_right,
+                            size: 18,
+                            color: AppColors.ySilverMuted,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text(
+            l.studioCardsTourBlurb,
+            style: AppTypography.bodySmall.copyWith(
+              color: AppColors.outline,
+              height: 1.5,
+            ),
+          ),
         ),
       ],
     );
@@ -671,13 +812,41 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
 /// A saved card's sides drawn from today's save: its look as the cards
 /// pack covers it now, its ribbon while the player still holds it, its
 /// face. Null while the save or the player cannot be read.
-({LegendCard front, LegendCardBack back})? savedCardSides(
+///
+/// A tournament edition card ([SavedCard.edition]) draws its
+/// [TournamentCard] and [TournamentCardBack].
+({Widget front, Widget back, CardLook look})? savedCardSides(
   WidgetRef ref,
   SavedCard card,
   int number,
 ) {
   final perks = ref.watch(supporterPerksProvider);
   final worn = ref.watch(studioWornKitsProvider);
+  if (card.edition case final e?) {
+    final t = ref
+        .watch(
+          tournamentCardDataProvider((
+            careerId: card.careerId,
+            playerId: card.playerId,
+            competitionId: e.competitionId,
+          )),
+        )
+        .valueOrNull;
+    if (t == null) return null;
+    final look = cardLookWorn(card.look, perks);
+    return (
+      front: TournamentCard(
+        data: t,
+        look: look,
+        number: number,
+        kit: tournamentCardKit(t, worn),
+        face: card.face,
+        signature: card.signature,
+      ),
+      back: TournamentCardBack(data: t, look: look, number: number),
+      look: look,
+    );
+  }
   final data = ref
       .watch(
         legendCardDataProvider((
@@ -705,6 +874,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
       number: number,
       layout: card.layout,
     ),
+    look: look,
   );
 }
 
@@ -1163,7 +1333,7 @@ class _AlbumGalleryState extends ConsumerState<AlbumGallery> {
                               key: StudioCardsTab.galleryCardKey(ai),
                               front: sides.front,
                               back: sides.back,
-                              look: sides.front.look,
+                              look: sides.look,
                               width: width,
                               // A sideways drag pages; the card only
                               // flips (a double tap) and opens (a tap).
@@ -1457,7 +1627,7 @@ class AlbumCardViewer extends ConsumerWidget {
                             cardKey: cardKey,
                             front: sides.front,
                             back: sides.back,
-                            look: sides.front.look,
+                            look: sides.look,
                             width: width,
                           ),
                   );

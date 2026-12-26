@@ -31,6 +31,7 @@ import 'package:fnm/features/studio/studio_screen.dart';
 import 'package:fnm/features/studio/studio_theme.dart';
 import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/features/studio/team_card_providers.dart';
+import 'package:fnm/features/studio/tournament_card_screen.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -625,6 +626,9 @@ void main() {
       await tester.pump();
       await tester.tap(find.byKey(PlayerDetailScreen.makeCardKey));
       await settle(tester);
+      // The choice of card: his legend card.
+      await tester.tap(find.byKey(CardChoiceScreen.legendKey));
+      await settle(tester);
     }
 
     testWidgets('the page header has the card action too', (tester) async {
@@ -662,6 +666,9 @@ void main() {
       await settle(tester);
       expect(find.byKey(PlayerDetailScreen.makeCardActionKey), findsOneWidget);
       await tester.tap(find.byKey(PlayerDetailScreen.makeCardActionKey));
+      await settle(tester);
+      expect(find.byType(CardChoiceScreen), findsOneWidget);
+      await tester.tap(find.byKey(CardChoiceScreen.legendKey));
       await settle(tester);
       expect(find.byType(LegendCardEditorScreen), findsOneWidget);
       expect(shown(tester).data.playerId, playerId);

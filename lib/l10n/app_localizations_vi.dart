@@ -8212,6 +8212,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tourDrawHostReveal => 'Và chủ nhà sẽ là…';
 
   @override
+  String get hostDrawBidWon => 'Hồ sơ của chúng ta đã thắng.';
+
+  @override
+  String get hostDrawBidLost => 'Hồ sơ của chúng ta chưa đủ.';
+
+  @override
   String get tourDrawHostCandidates => 'Các ứng viên đang cạnh tranh:';
 
   @override
@@ -24536,4 +24542,52 @@ class AppLocalizationsVi extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return '$code đi tiếp sau hiệp phụ';
   }
+
+  @override
+  String get studioCardsTourEdition => 'Phiên bản giải đấu';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'Một cầu thủ tại một vòng chung kết: các trận đấu, bàn thắng và đội tuyển đã đi xa đến đâu.';
+
+  @override
+  String get studioCardsMakeCard => 'Tạo thẻ';
+
+  @override
+  String get studioCardsTourNone => 'Chưa có vòng chung kết';
+
+  @override
+  String get studioCardsTourTournament => 'Giải đấu';
+
+  @override
+  String get studioCardsTourApps => 'Trận';
+
+  @override
+  String get studioCardsTourRating => 'Điểm';
+
+  @override
+  String get studioCardsTourBestMatch => 'Trận hay nhất';
+
+  @override
+  String get studioCardsTourAtTournament => 'Tại giải';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'Cầu thủ của giải';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giải đấu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'Toàn bộ sự nghiệp quốc tế của anh trên một thẻ.';
+
+  @override
+  String get studioCardsTourFinish => 'Thành tích';
 }

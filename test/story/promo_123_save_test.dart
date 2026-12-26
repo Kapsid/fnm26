@@ -18,8 +18,10 @@ import 'package:fnm/domain/services/competition/finals_participation.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/match/match_providers.dart';
+import 'package:fnm/domain/services/match/stadium/match_weather.dart'
+    show WeatherKind;
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart'
-    show kMatchViewModePrefsKey;
+    show kMatchViewModePrefsKey, matchConditionsShown;
 import 'package:fnm/features/messages/message_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -41,6 +43,9 @@ void main() {
   final cycles = int.parse(Platform.environment['CYCLES'] ?? '3');
   // The cycle from which the hub events are kept (earlier ones are thin).
   final from = int.parse(Platform.environment['PROMO_FROM'] ?? '2');
+  // PROMO_SNOW=1: only the matches of ours played in snow are kept (any
+  // cycle, any competition), and no hub events.
+  final snowOnly = Platform.environment['PROMO_SNOW'] == '1';
 
   test(
     'build the 1.2.3 promo save',
@@ -109,7 +114,7 @@ void main() {
       }
 
       d.beforeEvent = (e) async {
-        if (cycle < from) return;
+        if (snowOnly || cycle < from) return;
         final route = e.route;
         final path = route == null ? '-' : Uri.parse(route).path;
         // One save per kind and screen a cycle (the first), plus every
@@ -126,8 +131,32 @@ void main() {
       };
 
       d.beforeMatch = (p) async {
-        if (cycle < from) return;
         final f = p.fixture;
+        if (snowOnly) {
+          final shown = matchConditionsShown(p);
+          // ignore: avoid_print
+          print(
+            'MATCH c$cycle ${f.round} ${f.date.toIso8601String().substring(0, 10)} '
+            '${p.nations[f.homeNationId]?.name} v '
+            '${p.nations[f.awayNationId]?.name} ${shown.weather.name}',
+          );
+          if (shown.weather != WeatherKind.snow) return;
+          final home = f.homeNationId == nation;
+          await save(
+            'c${cycle}_${(++n).toString().padLeft(3, '0')}_snow_${f.round}',
+            {
+              'kind': 'snowMatch',
+              'round': f.round,
+              'date': f.date.toIso8601String(),
+              'gf': home ? p.result.homeScore : p.result.awayScore,
+              'ga': home ? p.result.awayScore : p.result.homeScore,
+              'home': home,
+              'opponent': home ? f.awayNationId : f.homeNationId,
+            },
+          );
+          return;
+        }
+        if (cycle < from) return;
         final wc = FinalsRounds.worldChampionship.contains(f.round);
         if (!wc && !FinalsRounds.continental.contains(f.round)) return;
         final home = f.homeNationId == nation;
