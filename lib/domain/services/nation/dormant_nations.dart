@@ -306,8 +306,8 @@ abstract final class DormantNations {
   /// beside Zanzibar's: Bali replaces no one. It starts 125th, just below
   /// Indonesia's 116th: one province's footballers, a little weaker than
   /// the whole nation's selection (see `baliAttributeFactor`), above
-  /// Malaysia and the Philippines. Its colours are its flag's: the saffron
-  /// of the temple cloths and the black of the checked poleng.
+  /// Malaysia and the Philippines. Its colours are its provincial flag's:
+  /// the orange field and the blue of the emblem's pentagon.
   static const int baliId = 227;
 
   static const Nation bali = Nation(
@@ -316,8 +316,8 @@ abstract final class DormantNations {
     code: 'BAL',
     confederation: Confederation.asia,
     ranking: 125,
-    primaryColor: '#E8731A',
-    secondaryColor: '#1A1A1A',
+    primaryColor: '#FF9955',
+    secondaryColor: '#4F86C6',
   );
 
   static const List<Nation> all = [
