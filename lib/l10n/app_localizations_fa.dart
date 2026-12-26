@@ -444,6 +444,21 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsTextSizeLarger => 'بزرگ‌تر';
 
   @override
+  String get settingsDateFormatTitle => 'قالب تاریخ';
+
+  @override
+  String get settingsDateFormatBlurb => 'روز یا ماه، کدام اول بیاید.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'خودکار';
+
+  @override
+  String get settingsDateFormatDayMonth => 'روز/ماه';
+
+  @override
+  String get settingsDateFormatMonthDay => 'ماه/روز';
+
+  @override
   String get settingsDrawStyleTitle => 'سبک قرعه‌کشی';
 
   @override

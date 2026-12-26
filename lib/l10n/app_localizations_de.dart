@@ -457,6 +457,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsTextSizeLarger => 'Größer';
 
   @override
+  String get settingsDateFormatTitle => 'Datumsformat';
+
+  @override
+  String get settingsDateFormatBlurb =>
+      'Tag oder Monat zuerst in Datumsangaben.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Automatisch';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Tag/Monat';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Monat/Tag';
+
+  @override
   String get settingsDrawStyleTitle => 'Auslosungsstil';
 
   @override

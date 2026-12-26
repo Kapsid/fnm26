@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/config/ui_language.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/theme/text_size.dart';
+import 'package:fnm/core/util/date_order.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -23,6 +24,10 @@ const String _kSoundHapticsKey = 'settings.soundHaptics';
 /// Prefs key for the chosen text size (the option's name; absent = normal).
 const String _kTextSizeKey = 'settings.textSize';
 const String _kDrawStyleKey = 'settings.drawStyle';
+
+/// Prefs key for the chosen date format (the [DateOrder]'s name; absent =
+/// automatic).
+const String kDateOrderPrefKey = 'settings.dateOrder';
 
 /// Prefs key for the chosen UI language ('en', 'cs', 'fr', 'it', 'pl', 'es', 'de', 'pt', 'tr', 'nl', 'id', 'el', 'sv', 'nb', 'vi', 'bg', 'da', 'fi', 'hu', 'hr', 'uk', 'fil', 'hi', 'ja', 'ko', 'ro', 'th', 'ms', 'sr', 'ru', 'ar', 'sk', 'zh', 'fa', or absent = follow device).
 const String _kLocaleKey = 'settings.locale';
@@ -77,6 +82,14 @@ final soundHapticsEnabledProvider = StateProvider<bool>((ref) => true);
 /// The manager's chosen text size (default normal), applied app-wide on top of
 /// the phone's own text scale. Persisted; loaded at startup via [loadSettings].
 final textSizeProvider = StateProvider<TextSize>((ref) => TextSize.normal);
+
+/// The order of the day and the month in every date the app writes
+/// ([DateOrder], default automatic: the language's own). Persisted per
+/// device; loaded at startup via [loadSettings], and handed to the whole app
+/// by the root's [AppDateOrder].
+final dateOrderProvider = StateProvider<DateOrder>(
+  (ref) => DateOrder.automatic,
+);
 
 /// How a finals draw is presented: the animated bowl-and-ball ceremony, or
 /// the classic one. Qualifying draws are always classic.
@@ -211,6 +224,10 @@ Future<void> loadSettings(WidgetRef ref) async {
   if (size != null) {
     ref.read(textSizeProvider.notifier).state = TextSize.fromName(size);
   }
+  final order = prefs.getString(kDateOrderPrefKey);
+  if (order != null) {
+    ref.read(dateOrderProvider.notifier).state = DateOrder.fromName(order);
+  }
   final style = prefs.getString(_kDrawStyleKey);
   if (style != null) {
     ref.read(drawStyleProvider.notifier).state = DrawStyle.fromName(style);
@@ -222,6 +239,18 @@ Future<void> setDrawStyle(WidgetRef ref, DrawStyle style) async {
   ref.read(drawStyleProvider.notifier).state = style;
   final prefs = await SharedPreferences.getInstance();
   await prefs.setString(_kDrawStyleKey, style.name);
+}
+
+/// Sets and persists the date format. Automatic is stored as no key at all,
+/// as a phone that never chose one has.
+Future<void> setDateOrder(WidgetRef ref, DateOrder order) async {
+  ref.read(dateOrderProvider.notifier).state = order;
+  final prefs = await SharedPreferences.getInstance();
+  if (order == DateOrder.automatic) {
+    await prefs.remove(kDateOrderPrefKey);
+  } else {
+    await prefs.setString(kDateOrderPrefKey, order.name);
+  }
 }
 
 /// Sets and persists the text size.

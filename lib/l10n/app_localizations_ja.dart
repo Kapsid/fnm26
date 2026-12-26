@@ -412,6 +412,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsTextSizeLarger => '特大';
 
   @override
+  String get settingsDateFormatTitle => '日付の形式';
+
+  @override
+  String get settingsDateFormatBlurb => '日付で日と月のどちらを先にするか。';
+
+  @override
+  String get settingsDateFormatAutomatic => '自動';
+
+  @override
+  String get settingsDateFormatDayMonth => '日/月';
+
+  @override
+  String get settingsDateFormatMonthDay => '月/日';
+
+  @override
   String get settingsDrawStyleTitle => '抽選の表示';
 
   @override

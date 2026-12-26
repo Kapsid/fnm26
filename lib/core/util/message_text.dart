@@ -27,7 +27,6 @@ import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/l10n/app_localizations.dart';
-import 'package:intl/intl.dart';
 
 /// Every string a stored message can be made of.
 ///
@@ -1187,15 +1186,14 @@ String renderMsgPart(AppLocalizations l, MsgPart part) => switch (part) {
 /// [date] as a short day and month in [l]'s language, as `AppDate.dayMonth`
 /// writes it on the screens (a message is read without a `BuildContext`).
 String _msgDay(AppLocalizations l, DateTime date) {
-  AppDate.westernDigits();
   // The date symbols are loaded with the app's localizations
   // (`GlobalMaterialLocalizations.delegate`); a message written before they
   // are (a background step, a test) falls back to the day and month in
-  // figures, which every reader reads.
+  // figures, which every reader reads. Both follow the Date format setting.
   try {
-    return DateFormat.MMMd(l.localeName).format(date);
+    return AppDate.dayMonthIn(l.localeName, date);
   } on Object {
-    return '${date.day}/${date.month}';
+    return AppDate.dayMonthNumericIn(l.localeName, date);
   }
 }
 

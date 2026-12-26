@@ -412,6 +412,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsTextSizeLarger => '더 크게';
 
   @override
+  String get settingsDateFormatTitle => '날짜 형식';
+
+  @override
+  String get settingsDateFormatBlurb => '날짜에서 일과 월 중 무엇을 먼저 쓸지 정합니다.';
+
+  @override
+  String get settingsDateFormatAutomatic => '자동';
+
+  @override
+  String get settingsDateFormatDayMonth => '일/월';
+
+  @override
+  String get settingsDateFormatMonthDay => '월/일';
+
+  @override
   String get settingsDrawStyleTitle => '추첨 방식';
 
   @override

@@ -593,7 +593,7 @@ class _FriendlyTournamentSheetState
       context,
       plan: widget.plan,
       window: _window,
-      windowLabel: _label(l, _window),
+      windowLabel: _label(context, l, _window),
       selected: null,
       suggested: _suggested(taken),
       taken: taken,
@@ -772,7 +772,7 @@ class _FriendlyTournamentSheetState
                   for (final w in widget.windows)
                     _TourChip(
                       key: FriendlyTournamentKeys.window(w),
-                      label: _label(l, w),
+                      label: _label(context, l, w),
                       selected: w == _window,
                       onTap: () => setState(() {
                         _window = w;
@@ -846,7 +846,11 @@ class _FriendlyTournamentSheetState
                   padding: const EdgeInsets.only(top: AppSpacing.xs),
                   child: Text(
                     l.ftourTooLate(
-                      '${late.day} ${_monthAbbr(l, late.month)}',
+                      AppDate.joinDayMonth(
+                        context,
+                        '${late.day}',
+                        _monthAbbr(l, late.month),
+                      ),
                     ),
                     key: FriendlyTournamentKeys.tooLate,
                     style: AppTypography.bodySmall.copyWith(

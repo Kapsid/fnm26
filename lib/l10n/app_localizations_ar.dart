@@ -432,6 +432,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsTextSizeLarger => 'أكبر';
 
   @override
+  String get settingsDateFormatTitle => 'تنسيق التاريخ';
+
+  @override
+  String get settingsDateFormatBlurb => 'اليوم أو الشهر أولًا في التواريخ.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'تلقائي';
+
+  @override
+  String get settingsDateFormatDayMonth => 'يوم/شهر';
+
+  @override
+  String get settingsDateFormatMonthDay => 'شهر/يوم';
+
+  @override
   String get settingsDrawStyleTitle => 'نمط القرعة';
 
   @override

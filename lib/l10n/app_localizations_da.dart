@@ -445,6 +445,21 @@ class AppLocalizationsDa extends AppLocalizations {
   String get settingsTextSizeLarger => 'Større';
 
   @override
+  String get settingsDateFormatTitle => 'Datoformat';
+
+  @override
+  String get settingsDateFormatBlurb => 'Dag eller måned først i datoer.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Automatisk';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Dag/Måned';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Måned/Dag';
+
+  @override
   String get settingsDrawStyleTitle => 'Lodtrækningsstil';
 
   @override

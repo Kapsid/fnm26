@@ -909,6 +909,36 @@ abstract class AppLocalizations {
   /// **'Larger'**
   String get settingsTextSizeLarger;
 
+  /// Date format selector label in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Date format'**
+  String get settingsDateFormatTitle;
+
+  /// Date format selector description: the setting decides whether the day or the month comes first in dates.
+  ///
+  /// In en, this message translates to:
+  /// **'Day or month first in dates.'**
+  String get settingsDateFormatBlurb;
+
+  /// Date format option: follow the language's own order (the default). Shown with an example date in figures after it.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get settingsDateFormatAutomatic;
+
+  /// Date format option: the day first, as in 6/3 for 6 March. Shown with an example date after it.
+  ///
+  /// In en, this message translates to:
+  /// **'Day/Month'**
+  String get settingsDateFormatDayMonth;
+
+  /// Date format option: the month first, as in 3/6 for 6 March. Shown with an example date after it.
+  ///
+  /// In en, this message translates to:
+  /// **'Month/Day'**
+  String get settingsDateFormatMonthDay;
+
   /// Settings: title of the choice of how finals draws (group draws of a finals tournament) are presented.
   ///
   /// In en, this message translates to:

@@ -451,6 +451,21 @@ class AppLocalizationsSv extends AppLocalizations {
   String get settingsTextSizeLarger => 'Större';
 
   @override
+  String get settingsDateFormatTitle => 'Datumformat';
+
+  @override
+  String get settingsDateFormatBlurb => 'Dag eller månad först i datum.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Automatiskt';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Dag/Månad';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Månad/Dag';
+
+  @override
   String get settingsDrawStyleTitle => 'Lottningsstil';
 
   @override

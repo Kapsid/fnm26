@@ -449,6 +449,21 @@ class AppLocalizationsNl extends AppLocalizations {
   String get settingsTextSizeLarger => 'Groter';
 
   @override
+  String get settingsDateFormatTitle => 'Datumnotatie';
+
+  @override
+  String get settingsDateFormatBlurb => 'Dag of maand eerst in datums.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Automatisch';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Dag/Maand';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Maand/Dag';
+
+  @override
   String get settingsDrawStyleTitle => 'Lotingsstijl';
 
   @override

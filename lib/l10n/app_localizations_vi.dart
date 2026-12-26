@@ -445,6 +445,22 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsTextSizeLarger => 'Lớn hơn';
 
   @override
+  String get settingsDateFormatTitle => 'Định dạng ngày';
+
+  @override
+  String get settingsDateFormatBlurb =>
+      'Ngày hay tháng đứng trước trong ngày tháng.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Tự động';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Ngày/Tháng';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Tháng/Ngày';
+
+  @override
   String get settingsDrawStyleTitle => 'Kiểu bốc thăm';
 
   @override

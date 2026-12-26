@@ -460,6 +460,22 @@ class AppLocalizationsEl extends AppLocalizations {
   String get settingsTextSizeLarger => 'Μεγαλύτερο';
 
   @override
+  String get settingsDateFormatTitle => 'Μορφή ημερομηνίας';
+
+  @override
+  String get settingsDateFormatBlurb =>
+      'Πρώτα η ημέρα ή ο μήνας στις ημερομηνίες.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Αυτόματα';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Ημέρα/Μήνας';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Μήνας/Ημέρα';
+
+  @override
   String get settingsDrawStyleTitle => 'Στυλ κλήρωσης';
 
   @override

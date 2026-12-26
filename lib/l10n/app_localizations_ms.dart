@@ -449,6 +449,21 @@ class AppLocalizationsMs extends AppLocalizations {
   String get settingsTextSizeLarger => 'Lebih besar';
 
   @override
+  String get settingsDateFormatTitle => 'Format tarikh';
+
+  @override
+  String get settingsDateFormatBlurb => 'Hari atau bulan dahulu dalam tarikh.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Automatik';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Hari/Bulan';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Bulan/Hari';
+
+  @override
   String get settingsDrawStyleTitle => 'Gaya cabutan';
 
   @override

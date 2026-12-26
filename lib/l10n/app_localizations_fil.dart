@@ -451,6 +451,21 @@ class AppLocalizationsFil extends AppLocalizations {
   String get settingsTextSizeLarger => 'Mas malaki';
 
   @override
+  String get settingsDateFormatTitle => 'Format ng petsa';
+
+  @override
+  String get settingsDateFormatBlurb => 'Araw o buwan ang nauuna sa mga petsa.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Awtomatiko';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Araw/Buwan';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Buwan/Araw';
+
+  @override
   String get settingsDrawStyleTitle => 'Estilo ng bunutan';
 
   @override

@@ -56,6 +56,8 @@ class _SettingsTabletLayout extends StatelessWidget {
                           const StudioSettingsRow(),
                           const SizedBox(height: AppSpacing.md),
                           const _DrawStyleCard(),
+                          const SizedBox(height: AppSpacing.md),
+                          const DateFormatCard(),
                         ],
                       ),
                     ),

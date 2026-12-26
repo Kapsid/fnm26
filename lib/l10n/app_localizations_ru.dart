@@ -445,6 +445,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsTextSizeLarger => 'Крупнее';
 
   @override
+  String get settingsDateFormatTitle => 'Формат даты';
+
+  @override
+  String get settingsDateFormatBlurb => 'День или месяц первым в датах.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Автоматически';
+
+  @override
+  String get settingsDateFormatDayMonth => 'День/Месяц';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Месяц/День';
+
+  @override
   String get settingsDrawStyleTitle => 'Стиль жеребьёвки';
 
   @override

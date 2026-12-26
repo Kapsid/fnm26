@@ -445,6 +445,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsTextSizeLarger => 'Daha büyük';
 
   @override
+  String get settingsDateFormatTitle => 'Tarih biçimi';
+
+  @override
+  String get settingsDateFormatBlurb =>
+      'Tarihlerde önce gün mü, ay mı yazılsın.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Otomatik';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Gün/Ay';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Ay/Gün';
+
+  @override
   String get settingsDrawStyleTitle => 'Kura stili';
 
   @override

@@ -449,6 +449,21 @@ class AppLocalizationsBg extends AppLocalizations {
   String get settingsTextSizeLarger => 'По-голям';
 
   @override
+  String get settingsDateFormatTitle => 'Формат на датата';
+
+  @override
+  String get settingsDateFormatBlurb => 'Първо денят или месецът в датите.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Автоматично';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Ден/Месец';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Месец/Ден';
+
+  @override
   String get settingsDrawStyleTitle => 'Стил на тегленето';
 
   @override
