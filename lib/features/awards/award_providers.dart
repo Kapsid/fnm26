@@ -751,26 +751,10 @@ class AwardService {
       ].join('\n'),
       year: year,
     );
-    if (managers.isNotEmpty) {
-      final w = managers.first;
-      await comp.addTextMessage(
-        l: l,
-        careerId: careerId,
-        dedupKey: '${GalaNews.managerPrefix}:$year',
-        // Not 'award': that category is the vote's own message (one a
-        // year), which the gala and the history read.
-        category: 'milestone',
-        title: MsgText(MsgKey.newsMoyTitle, [year]),
-        body: w.own
-            ? MsgText(MsgKey.newsMoyOwnBody, [year])
-            : MsgText(MsgKey.newsMoyBody, [
-                w.name,
-                nations[w.nationId]?.name ?? '',
-                year,
-              ]),
-        year: year,
-      );
-    }
+    // The Manager of the Year is revealed at the gala itself (its own
+    // category, read from the vote message above): no message of its own,
+    // which popped as a second piece of news after the ceremony (owner,
+    // 2026-12-26).
     // The manager's own men honoured at the gala, named in the inbox: a
     // continent's best or a place in the eleven (the Player of the Year
     // and the young award are the vote's own message above).
