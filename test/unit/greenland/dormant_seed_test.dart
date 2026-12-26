@@ -8,6 +8,7 @@ import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/seed/dormant_seed.dart';
 import 'package:fnm/data/seed/frozen_name_pools.dart';
 import 'package:fnm/data/seed/frozen_name_pools_v6.dart';
+import 'package:fnm/data/seed/frozen_name_pools_v7.dart';
 import 'package:fnm/data/seed/pool_generator.dart';
 import 'package:fnm/data/seed/seed_loader.dart';
 import 'package:fnm/data/seed/seed_source.dart';
@@ -95,9 +96,11 @@ void main() {
       // moved in 1.0.9,
       // and older careers read the frozen copy (frozen_name_pools.dart).
       // And the 1.1.4 lists, which replaced names pointing at real
-      // internationals (frozen_name_pools_v6.dart).
+      // internationals (frozen_name_pools_v6.dart), and the small nations'
+      // lists the real-name guard changed (frozen_name_pools_v7.dart).
       final namesV4 = {
         ..._names,
+        ...namePoolsV7Classic,
         ...namePoolsV6Classic,
         10: (first: croatiaFirstNamesV4, sur: croatiaSurnamesV4),
         196: (first: turkmenistanFirstNamesV4, sur: turkmenistanSurnamesV4),
@@ -111,12 +114,17 @@ void main() {
       expect(
         _fingerprint(PoolGenerator.expand(_base, namesByNation: namesV4)),
         // 1.1.4: the Faroe Islands' squad raised (`balance3` lab).
-        '21527:-5906a340cf803736',
+        // Then the seed players who carried a real international's name,
+        // in full or as "J. Surname", renamed (real_internationals_v8):
+        // names only, every id, attribute and club as it was.
+        '21527:-5006a5b33c0ecd13',
       );
       expect(
         _fingerprint(PoolGenerator.expand(_base)),
         // 1.1.4: the Faroe Islands' squad raised (`balance3` lab).
-        '21527:471b346b455bf8e0',
+        // Then the real-name renames above (names only; the fringe's
+        // names are recombined from the squad's here, so they move too).
+        '21527:-618b3661d2f51cc9',
       );
     });
   });

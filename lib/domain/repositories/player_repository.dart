@@ -68,6 +68,18 @@ const namePoolsV6Kind = 'namePools6';
 /// it is renamed.
 const namePoolsV7Kind = 'namePools7';
 
+/// Marks a career created once the small nations' real-name guard shipped
+/// (after 1.2.3), which reads the pools as they stand since: the small
+/// nations' surnames that only pointed at one of their own real
+/// internationals (the Faroe Islands' Bjartalíð, Gibraltar's Styche) gave
+/// way to ordinary ones, and no player of a small or mid nation is given a
+/// real international's name, in full or in the "J. Bjartalíð" form the
+/// squad lists print (`realInternationalsV8ByNation`). For the same reason
+/// as [namePoolsV2Kind]: a career without this mark reads the changed
+/// nations' lists as they stood (frozen in `frozen_name_pools_v7.dart`) and
+/// steps over nothing new, so nobody in it is renamed.
+const namePoolsV8Kind = 'namePools8';
+
 /// Marks a career created from 1.1.x on, whose players' clubs are drawn by
 /// strength: every country has a league of named clubs, each club has 1 to
 /// 5 stars, and a player is drawn toward the clubs of his level

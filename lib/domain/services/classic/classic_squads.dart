@@ -166,13 +166,16 @@ abstract final class ClassicSquads {
       (year * 1000003) ^ (nationId * 0x9E3779B1) ^ 0xC1A55;
 
   /// The squad of [team] at the [year] edition. [pool] is the nation's name
-  /// pool; [guard] the names no player may be given; [mononyms] an optional
-  /// list of single names, one man in [mononymEvery] taking one (Brazil).
+  /// pool; [guard] the names no player may be given, and [blocked] (when
+  /// given) a test for more of them, such as a real international's in the
+  /// "J. Surname" form; [mononyms] an optional list of single names, one
+  /// man in [mononymEvery] taking one (Brazil).
   static List<Player> generate({
     required int year,
     required ClassicTeam team,
     required NamePool pool,
     Set<String> guard = const {},
+    bool Function(String name)? blocked,
     List<String> mononyms = const [],
     int mononymEvery = 4,
   }) {
@@ -183,6 +186,7 @@ abstract final class ClassicSquads {
       count: positions.length,
       pool: pool,
       guard: guard,
+      blocked: blocked,
       mononyms: mononyms,
       every: mononymEvery,
       rng: SeededRng(_seed(year, team.nationId) ^ 0x5EED),
@@ -283,11 +287,12 @@ abstract final class ClassicSquads {
     return (base + keeper).clamp(19, 35);
   }
 
-  /// [count] distinct names off [pool], none in [guard].
+  /// [count] distinct names off [pool], none in [guard] nor [blocked].
   static List<String> _names({
     required int count,
     required NamePool pool,
     required Set<String> guard,
+    required bool Function(String name)? blocked,
     required List<String> mononyms,
     required int every,
     required SeededRng rng,
@@ -315,6 +320,7 @@ abstract final class ClassicSquads {
         final candidate = '$first $sur'.trim();
         if (candidate.isEmpty) break;
         if (guard.contains(candidate) || used.contains(candidate)) continue;
+        if (blocked != null && blocked(candidate)) continue;
         name = candidate;
         break;
       }

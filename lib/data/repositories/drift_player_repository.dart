@@ -23,10 +23,13 @@ import 'package:fnm/data/repositories/world_pack_repository.dart';
 import 'package:fnm/data/seed/dormant_seed.dart';
 import 'package:fnm/data/seed/frozen_name_pools.dart';
 import 'package:fnm/data/seed/frozen_name_pools_v6.dart';
+import 'package:fnm/data/seed/frozen_name_pools_v7.dart';
 import 'package:fnm/data/seed/mononyms.dart';
 import 'package:fnm/data/seed/pool_generator.dart';
 import 'package:fnm/data/seed/real_internationals.dart';
 import 'package:fnm/data/seed/real_internationals_v7.dart';
+import 'package:fnm/data/seed/real_internationals_v8.dart';
+import 'package:fnm/data/seed/real_name_guard.dart';
 import 'package:fnm/data/seed/seed_loader.dart';
 import 'package:fnm/data/seed/seed_source.dart';
 import 'package:fnm/domain/entities/enums.dart'
@@ -71,7 +74,8 @@ typedef _NamePool = ({
 /// created on: [legacy] without `namePoolsV3Kind`, [v3] with it but without
 /// `namePoolsV4Kind`, [v4] with both but without `namePoolsV5Kind`, [v5]
 /// with all three but without `namePoolsV6Kind`, [v6] with all four but
-/// without `namePoolsV7Kind`, [v7] with all five.
+/// without `namePoolsV7Kind`, [v7] with all five but without
+/// `namePoolsV8Kind`, [v8] with all six.
 enum _PoolEra {
   /// Every pool cut to the lengths it first shipped with.
   legacy,
@@ -91,11 +95,17 @@ enum _PoolEra {
   /// Japanese block.
   v6,
 
-  /// The current lists: given names and surnames that pointed at real
+  /// The 1.1.4 lists: given names and surnames that pointed at real
   /// internationals replaced, Argentina's split compound surnames whole
   /// again, and a guard against real full names
   /// (`guardedNamesPoolsV7ByNation`).
-  v7;
+  v7,
+
+  /// The current lists: the small nations' surnames that only pointed at
+  /// one of their own internationals replaced, and a guard against their
+  /// real players' names in full and as "J. Bjartalíð"
+  /// (`realInternationalsV8ByNation`, see [RealNameGuard]).
+  v8;
 
   bool atLeast(_PoolEra other) => index >= other.index;
 }
@@ -212,6 +222,18 @@ class DriftPlayerRepository implements PlayerRepository {
   static const Map<int, ({List<String> firstMore, List<String> surMore})>
   _v6Extras = namePoolsV6Extras;
 
+  /// Classic lists a career without [namePoolsV8Kind] reads in place of the
+  /// asset's: the small nations' lists as they stood before surnames that
+  /// pointed at one of their own internationals were replaced. Frozen.
+  static const Map<int, ({List<String> first, List<String> sur})> _v7Pools =
+      namePoolsV7Classic;
+
+  /// The `country_names_more.json` extras a career without
+  /// [namePoolsV8Kind] reads in place of the file's, for the reason
+  /// [_v7Pools] gives. Frozen.
+  static const Map<int, ({List<String> firstMore, List<String> surMore})>
+  _v7Extras = namePoolsV7Extras;
+
   /// How many first names and surnames a nation's classic pool held before
   /// names were appended to it. A career without [namePoolsV3Kind] reads
   /// only these, so a save that already had the nation renames nobody. Add a
@@ -260,6 +282,10 @@ class DriftPlayerRepository implements PlayerRepository {
   /// Per (nation, save, rich pools, pool era): the indices of the
   /// combinations a guarded dormant nation may use (see `_namerFor`).
   final Map<(int, int, bool, _PoolEra), List<int>> _allowedCache = {};
+
+  /// Per (nation, save, rich pools, pool era): the real-name swaps of a
+  /// nation with a [RealNameGuard] (see [_realNameSwaps]).
+  final Map<(int, int, bool, _PoolEra), _Swaps> _swapCache = {};
 
   @override
   Future<List<Player>> byNation(
@@ -1710,19 +1736,22 @@ class DriftPlayerRepository implements PlayerRepository {
   /// Loads the per-nation name pools from the bundled asset (once). Falls back
   /// to an empty map when the asset isn't available (e.g. pure unit tests).
   ///
-  /// Before [_PoolEra.v7], a nation in [_v6Pools] reads its frozen lists;
-  /// before [_PoolEra.v5], a nation in [_v4Pools] does too; before
-  /// [_PoolEra.v4], one in [_v3Pools]; before [_PoolEra.v3], a nation in
-  /// [legacyPoolLengths] is also cut to the lengths it first shipped with.
-  Future<Map<int, _NamePool>> _pools({_PoolEra era = _PoolEra.v7}) async {
-    if (!era.atLeast(_PoolEra.v7)) {
+  /// Before [_PoolEra.v8], a nation in [_v7Pools] reads its frozen lists;
+  /// before [_PoolEra.v7], a nation in [_v6Pools] does too; before
+  /// [_PoolEra.v5], a nation in [_v4Pools]; before [_PoolEra.v4], one in
+  /// [_v3Pools]; before [_PoolEra.v3], a nation in [legacyPoolLengths] is
+  /// also cut to the lengths it first shipped with.
+  Future<Map<int, _NamePool>> _pools({_PoolEra era = _PoolEra.v8}) async {
+    if (!era.atLeast(_PoolEra.v8)) {
       if (_olderNamePools[era] case final cached?) return cached;
+      final v7 = _olderNamePools[_PoolEra.v7] ??= _frozen(
+        await _pools(),
+        _v7Pools,
+      );
+      if (era == _PoolEra.v7) return v7;
       // The classic lists were the same from v5 to v6 (only extras changed
       // in between).
-      final v6 = _olderNamePools[_PoolEra.v6] ??= _frozen(
-        await _pools(),
-        _v6Pools,
-      );
+      final v6 = _olderNamePools[_PoolEra.v6] ??= _frozen(v7, _v6Pools);
       if (era.atLeast(_PoolEra.v5)) return _olderNamePools[era] = v6;
       final v4 = _olderNamePools[_PoolEra.v4] ??= _frozen(v6, _v4Pools);
       if (era == _PoolEra.v4) return v4;
@@ -1785,8 +1814,9 @@ class DriftPlayerRepository implements PlayerRepository {
   ///
   /// Before [_PoolEra.v4], a nation in [_v3Extras] reads its frozen extras;
   /// before [_PoolEra.v5], one in [_v4Extras] does; before [_PoolEra.v6],
-  /// one in [_v5Extras]; before [_PoolEra.v7], one in [_v6Extras].
-  Future<Map<int, _NamePool>> _richPools({_PoolEra era = _PoolEra.v7}) async {
+  /// one in [_v5Extras]; before [_PoolEra.v7], one in [_v6Extras]; before
+  /// [_PoolEra.v8], one in [_v7Extras].
+  Future<Map<int, _NamePool>> _richPools({_PoolEra era = _PoolEra.v8}) async {
     if (_richNamePools[era] case final cached?) return cached;
     final base = await _pools(era: era);
     var more = _moreNames ?? const <String, Object?>{};
@@ -1819,6 +1849,11 @@ class DriftPlayerRepository implements PlayerRepository {
       if (!era.atLeast(_PoolEra.v7)) {
         if (_v6Extras[nationId] case final v6?) {
           return key == 'firstMore' ? v6.firstMore : v6.surMore;
+        }
+      }
+      if (!era.atLeast(_PoolEra.v8)) {
+        if (_v7Extras[nationId] case final v7?) {
+          return key == 'firstMore' ? v7.firstMore : v7.surMore;
         }
       }
       return (((more['$nationId'] as Map?)?[key] as List?) ?? const [])
@@ -1914,15 +1949,18 @@ class DriftPlayerRepository implements PlayerRepository {
                       namePoolsV5Kind,
                       namePoolsV6Kind,
                       namePoolsV7Kind,
+                      namePoolsV8Kind,
                       fullPoolsSettledKind,
                     ]),
               ))
             .map((r) => r.read(_db.drawsWatched.kind))
             .get();
-    if (kinds.contains(namePoolsV7Kind)) {
-      return _careerEras[careerId] = _PoolEra.v7;
+    if (kinds.contains(namePoolsV8Kind)) {
+      return _careerEras[careerId] = _PoolEra.v8;
     }
-    final era = kinds.contains(namePoolsV6Kind)
+    final era = kinds.contains(namePoolsV7Kind)
+        ? _PoolEra.v7
+        : kinds.contains(namePoolsV6Kind)
         ? _PoolEra.v6
         : kinds.contains(namePoolsV5Kind)
         ? _PoolEra.v5
@@ -1945,6 +1983,9 @@ class DriftPlayerRepository implements PlayerRepository {
       _v5Extras.containsKey(nationId) ||
       _v6Pools.containsKey(nationId) ||
       _v6Extras.containsKey(nationId) ||
+      _v7Pools.containsKey(nationId) ||
+      _v7Extras.containsKey(nationId) ||
+      realInternationalsV8ByNation.containsKey(nationId) ||
       guardedNamesPoolsV7ByNation.containsKey(nationId) ||
       guardedNamesPoolsV5ByNation.containsKey(nationId) ||
       mononymsByNation.containsKey(nationId) ||
@@ -2085,6 +2126,58 @@ class DriftPlayerRepository implements PlayerRepository {
   /// first-team-adjacent player rather than the deepest reserve.
   static const int _lateSlotSpan = 96;
 
+  /// The swaps that keep [guard]'s real names out of a nation's [length]
+  /// names ([raw] gives the k-th).
+  ///
+  /// The blocked positions are found from the pool, not by reading every
+  /// name: only a surname the guard knows can be blocked, so the pairs are
+  /// few, and [permuted] (the richer pools' shuffle, when [raw] is still
+  /// its own) tells where each pair sits. Otherwise every name is read.
+  ///
+  /// With `b` names blocked the nation has `length - b`; a blocked one
+  /// below that reads, in order, the unblocked ones counted down from the
+  /// end, which is a bijection onto the unblocked names, leaves every
+  /// unblocked slot below the line as it was, and touches nothing a save
+  /// reaches (a career uses a few hundred of some ten thousand).
+  static _Swaps _realNameSwaps(
+    RealNameGuard guard,
+    _NamePool pool,
+    String Function(int) raw,
+    int length,
+    _PermutedNames? permuted,
+  ) {
+    final blocked = <int>{};
+    if (permuted != null) {
+      for (var s = 0; s < pool.sur.length; s++) {
+        if (!guard.touchesSurname(pool.sur[s])) continue;
+        for (var f = 0; f < pool.first.length; f++) {
+          if (guard.blocksPair(pool.first[f], pool.sur[s])) {
+            blocked.add(permuted.indexOf(f, s));
+          }
+        }
+      }
+    } else {
+      for (var k = 0; k < length; k++) {
+        if (guard.blocks(raw(k))) blocked.add(k);
+      }
+    }
+    if (blocked.isEmpty) return (blocked: 0, to: const {});
+    final keep = length - blocked.length;
+    final low = [
+      for (final k in blocked)
+        if (k < keep) k,
+    ]..sort();
+    final to = <int, int>{};
+    var donor = length - 1;
+    for (final k in low) {
+      while (blocked.contains(donor)) {
+        donor--;
+      }
+      to[k] = donor--;
+    }
+    return (blocked: blocked.length, to: to);
+  }
+
   /// Where a golden generation's names start, past the nation's stored rows:
   /// beyond the newgen sequence of any save shorter than a century.
   static const int _goldenNameOffset = 1000;
@@ -2169,7 +2262,7 @@ class DriftPlayerRepository implements PlayerRepository {
     final era = !_poolEraMatters(nationId)
         ? _PoolEra.legacy
         : current
-        ? _PoolEra.v7
+        ? _PoolEra.v8
         : await _poolEra(careerId);
     final pool = (await (rich
         ? _richPools(era: era)
@@ -2184,12 +2277,14 @@ class DriftPlayerRepository implements PlayerRepository {
     // all: see [_PermutedNames].
     String Function(int) nameAt;
     int length;
+    _PermutedNames? permuted;
     if (rich) {
-      final names = _richCache[(nationId, saveSeed, era)] ??= _PermutedNames(
-        pool.first,
-        pool.sur,
-        saveSeed ^ (nationId * 0x9E3779B1) ^ 0x5F5E,
-      );
+      final names = permuted = _richCache[(nationId, saveSeed, era)] ??=
+          _PermutedNames(
+            pool.first,
+            pool.sur,
+            saveSeed ^ (nationId * 0x9E3779B1) ^ 0x5F5E,
+          );
       nameAt = names.call;
       length = names.length;
     } else {
@@ -2270,6 +2365,29 @@ class DriftPlayerRepository implements PlayerRepository {
       if (allowed.isEmpty) return _identity;
       nameAt = (i) => raw(allowed[i % allowed.length]);
       length = allowed.length;
+      // The positions below are no longer the permutation's own.
+      permuted = null;
+    }
+
+    // On the current pools, a small or mid nation never names a player
+    // after one of its real internationals, in full or as the "J.
+    // Bjartalíð" the squad lists print (see RealNameGuard). Unlike the
+    // guards above, a blocked name is swapped, not skipped: its slot takes
+    // a name from the far end of the shuffle, which no save reaches, so
+    // every other player keeps the name the same seed gave him before.
+    final realGuard = era.atLeast(_PoolEra.v8)
+        ? RealNameGuard.forNation(nationId)
+        : null;
+    if (realGuard != null) {
+      final raw = nameAt;
+      final swaps = _swapCache[(nationId, saveSeed, rich, era)] ??=
+          _realNameSwaps(realGuard, pool, raw, length, permuted);
+      if (swaps.blocked > 0) {
+        if (swaps.blocked >= length) return _identity;
+        final to = swaps.to;
+        nameAt = (i) => raw(to[i] ?? i);
+        length -= swaps.blocked;
+      }
     }
 
     // A stable, distinct index for every player: stored rows (base + fringe)
@@ -2332,6 +2450,11 @@ class DriftPlayerRepository implements PlayerRepository {
   }
 }
 
+/// A nation's real-name swaps (see `DriftPlayerRepository._realNameSwaps`):
+/// how many of its names are blocked, and the slot each blocked one below
+/// the shortened length reads instead.
+typedef _Swaps = ({int blocked, Map<int, int> to});
+
 /// A save-seeded shuffle of a nation's first x surname cross product that is
 /// never written out.
 ///
@@ -2373,6 +2496,28 @@ class _PermutedNames {
       x = _permute(x);
     } while (x >= length);
     return '${_first[x ~/ _sur.length]} ${_sur[x % _sur.length]}';
+  }
+
+  /// Where the name of first name [first] and surname [sur] (indices into
+  /// the lists) sits: the inverse of [call].
+  int indexOf(int first, int sur) {
+    var x = first * _sur.length + sur;
+    do {
+      x = _unpermute(x);
+    } while (x >= length);
+    return x;
+  }
+
+  int _unpermute(int x) {
+    var left = x >> _half;
+    var right = x & _halfMask;
+    for (final key in _keys.reversed) {
+      final prev = left;
+      final mixed = (((prev ^ key) * 0x9E3779B1) & 0xFFFFFFFF) >> 7;
+      left = right ^ (mixed & _halfMask);
+      right = prev;
+    }
+    return (left << _half) | right;
   }
 
   int _permute(int x) {
