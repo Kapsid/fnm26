@@ -118,7 +118,12 @@ void main() {
 
       Future<void> open(int salt, WeatherKind? weather) async {
         await close();
-        SharedPreferences.setMockInitialValues(promoPrefs);
+        // ZOOM=x2: the camera's zoom (the promo's is 3x).
+        final zoom = Platform.environment['ZOOM'];
+        SharedPreferences.setMockInitialValues({
+          ...promoPrefs,
+          kPitchZoomPrefsKey: ?zoom,
+        });
         // A copy of its own each time: the last one may still be closing.
         final copy = '${tmp.path}/clip_${++opened}.db';
         File('$dir/${save['db']}').copySync(copy);
@@ -277,6 +282,14 @@ void main() {
             '-movflags',
             '+faststart',
             path,
+            // LOSSLESS=1: every frame kept losslessly too, for stills.
+            if (Platform.environment['LOSSLESS'] == '1') ...[
+              '-c:v',
+              'ffv1',
+              '-pix_fmt',
+              'rgb24',
+              '$outDir/$name.lossless.mkv',
+            ],
           ]),
         ))!;
         final pitch = find.byType(PitchMatchView);
@@ -460,6 +473,16 @@ void main() {
           break;
         }
         final r = replay(preview, salt);
+        // SCAN_LIST=1: each salt's goals, ours first, minute by minute.
+        if (Platform.environment['SCAN_LIST'] == '1') {
+          final g = goalsOf(r);
+          // ignore: avoid_print
+          print(
+            'CLIP salt $salt ${g.gf}-${g.ga} '
+            '${[for (final e in r.events)
+              if (e.type == MatchEventType.goal) "${e.minute}'${e.teamNationId == ours ? 'US' : 'them'}${e.ownGoal ? '(og)' : ''}"].join(' ')}',
+          );
+        }
         if (sameScore && !sameAsSaved(r)) continue;
         for (final k in kinds) {
           if (found.containsKey(k) && !k.startsWith('shoot')) continue;
