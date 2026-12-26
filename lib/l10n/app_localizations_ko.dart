@@ -2581,6 +2581,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get statsLongestWinless => '최장 무승';
 
   @override
+  String get statsCurrentWinRun => '현재 연승';
+
+  @override
   String get statsCurrentRun => '현재 무패 행진';
 
   @override
@@ -5409,7 +5412,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return '$count경기 무패. 감독 해 본 사람한테 물어봐라, 그게 어려운 거다.';
+    return '$count연승. 감독 해 본 사람한테 물어봐라, 그게 어려운 거다.';
   }
 
   @override
@@ -5434,42 +5437,62 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '벌써 $count경기 무승. 언젠가는 변명도 바닥난다.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return '$count경기 연속으로 날렸다. 더 이상 일시적인 부진이 아니다.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count연패. 누군가 책임져야 한다.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return '$count경기 무승. 경기하는 모습에서 다 보인다.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count경기 무승, 매주 같은 실수.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count경기 연속. 뭘 시도하든 안 통하고 있다.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count경기 연속. 이건 일시적 하락이 아니라 방향이다.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '벌써 $count경기 무승. 언젠가는 변명도 바닥난다.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return '$count경기 무승. 경기하는 모습에서 다 보인다.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count경기 무승, 매주 같은 실수.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return '$count경기 무승인데, 윗선에서는 한마디도 없다.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return '이제 $count경기 무패. 지지 않는 팀이 결국 우승한다.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return '$count경기 무패. 감독 해 본 사람한테 물어봐라, 그게 어려운 거다.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count경기 무패지만, 들뜨기엔 무승부가 너무 많다.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return '$count경기 무패. 지지 않는 것과 이기는 것은 다르다.';
   }
 
   @override

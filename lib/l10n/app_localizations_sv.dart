@@ -2694,6 +2694,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get statsLongestWinless => 'Längsta svit utan vinst';
 
   @override
+  String get statsCurrentWinRun => 'Nuvarande vinstsvit';
+
+  @override
   String get statsCurrentRun => 'Nuvarande obesegrade svit';
 
   @override
@@ -5556,7 +5559,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Obesegrade på $count. Fråga vem som helst som varit tränare: det är det svåra.';
+    return '$count raka segrar. Fråga vem som helst som varit tränare: det är det svåra.';
   }
 
   @override
@@ -5581,42 +5584,62 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '$count matcher utan vinst nu. Någon gång tar ursäkterna slut.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'Det är $count i rad borta. Det här är inte en tillfällighet längre.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count raka förluster. Någon måste stå till svars.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'Ingen vinst på $count. Man ser det på hur de spelar.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count utan vinst och samma misstag varje vecka.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count i rad. Vad som än prövas, så fungerar det inte.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count raka. Det här är en riktning, inte en svacka.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '$count matcher utan vinst nu. Någon gång tar ursäkterna slut.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'Ingen vinst på $count. Man ser det på hur de spelar.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count utan vinst och samma misstag varje vecka.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'Ingen vinst på $count, och ingen däruppe har sagt ett ord.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Obesegrade på $count matcher nu. Lag som är svåra att slå är de som vinner titlar.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Obesegrade på $count. Fråga vem som helst som varit tränare: det är det svåra.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count utan förlust, men alldeles för många oavgjorda för att lyfta.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Obesegrade på $count. Att inte förlora är inte samma sak som att vinna.';
   }
 
   @override

@@ -2737,6 +2737,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get statsLongestWinless => 'Najduži niz bez pobjede';
 
   @override
+  String get statsCurrentWinRun => 'Trenutni niz pobjeda';
+
+  @override
   String get statsCurrentRun => 'Trenutni niz bez poraza';
 
   @override
@@ -5694,7 +5697,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Bez poraza u $count. Pitaj bilo koga tko je vodio momčad: to je najteži dio.';
+    return 'Pobjede zaredom: $count. Pitaj bilo koga tko je vodio momčad: to je najteži dio.';
   }
 
   @override
@@ -5719,16 +5722,11 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '$count bez pobjede. U nekom trenutku isprike ponestane.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'Propalo je $count zaredom. Ovo više nije kiks.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -5740,28 +5738,53 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'Bez pobjede u $count. Vidi se po tome kako igraju.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count bez pobjede i iste greške svaki tjedan.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count zaredom. Što god se pokušava, ne radi.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count zaredom. Ovo je smjer, a ne pad.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '$count bez pobjede. U nekom trenutku isprike ponestane.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'Bez pobjede u $count. Vidi se po tome kako igraju.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count bez pobjede i iste greške svaki tjedan.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'Bez pobjede u $count, a gore nitko nije ni riječ rekao.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Utakmice bez poraza: $count. Momčadi koje je teško pobijediti osvajaju trofeje.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Bez poraza u $count. Pitaj bilo koga tko je vodio momčad: to je najteži dio.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return 'Bez poraza u $count, ali previše je tu remija da bismo se zanijeli.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Bez poraza u $count. Ne izgubiti nije isto što i pobijediti.';
   }
 
   @override

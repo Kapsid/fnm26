@@ -2694,6 +2694,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get statsLongestWinless => 'Cea mai lungă serie fără victorie';
 
   @override
+  String get statsCurrentWinRun => 'Seria actuală de victorii';
+
+  @override
   String get statsCurrentRun => 'Seria actuală fără înfrângere';
 
   @override
@@ -5704,7 +5707,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Nicio înfrângere în ultimele $count. Întrebați orice antrenor: asta e partea grea.';
+    return 'Victorii la rând: $count. Întrebați orice antrenor: asta e partea grea.';
   }
 
   @override
@@ -5729,6 +5732,26 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
+    return 'Asta înseamnă $count la rând pierdute. Nu mai e un accident.';
+  }
+
+  @override
+  String yLossStreak1(int count) {
+    return '$count înfrângeri la rând. Cineva trebuie să dea socoteală.';
+  }
+
+  @override
+  String yLossStreak2(int count) {
+    return '$count la rând. Orice se încearcă, nu merge.';
+  }
+
+  @override
+  String yLossStreak3(int count) {
+    return '$count consecutive. E o direcție, nu o pasă proastă.';
+  }
+
+  @override
+  String yWinlessRun0(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -5740,38 +5763,38 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String yLossStreak1(int count) {
-    return 'Asta înseamnă $count la rând pierdute. Nu mai e un accident.';
-  }
-
-  @override
-  String yLossStreak2(int count) {
-    return '$count înfrângeri la rând. Cineva trebuie să dea socoteală.';
-  }
-
-  @override
-  String yLossStreak3(int count) {
+  String yWinlessRun1(int count) {
     return 'Nicio victorie în ultimele $count. Se vede în felul în care joacă.';
   }
 
   @override
-  String yLossStreak4(int count) {
+  String yWinlessRun2(int count) {
     return '$count fără victorie și aceleași greșeli în fiecare săptămână.';
   }
 
   @override
-  String yLossStreak5(int count) {
-    return '$count la rând. Orice se încearcă, nu merge.';
-  }
-
-  @override
-  String yLossStreak6(int count) {
-    return '$count consecutive. E o direcție, nu o pasă proastă.';
-  }
-
-  @override
-  String yLossStreak7(int count) {
+  String yWinlessRun3(int count) {
     return 'Nicio victorie în ultimele $count, și nimeni de sus n-a zis un cuvânt.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Fără înfrângere în ultimele $count. Echipele greu de învins sunt cele care câștigă trofee.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Nicio înfrângere în ultimele $count. Întrebați orice antrenor: asta e partea grea.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return 'Neînvinși în ultimele $count, dar prea multe egaluri ca să ne entuziasmăm.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Fără înfrângere în ultimele $count. A nu pierde nu e totuna cu a câștiga.';
   }
 
   @override

@@ -29,6 +29,8 @@ void main() {
     scorerGoals: 2,
     winStreak: 4,
     lossStreak: 0,
+    unbeatenRun: 0,
+    winlessRun: 0,
     isRivalry: false,
     injuredNames: const ['Jan Sobota'],
     boardMood: 20,

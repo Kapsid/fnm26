@@ -2573,6 +2573,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get statsLongestWinless => '最長未勝利';
 
   @override
+  String get statsCurrentWinRun => '現在の連勝';
+
+  @override
   String get statsCurrentRun => '現在の無敗記録';
 
   @override
@@ -5399,7 +5402,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return '$count試合負けなし。監督経験者なら誰でも言う、それが一番難しい。';
+    return '$count連勝。監督経験者なら誰でも言う、それが一番難しい。';
   }
 
   @override
@@ -5424,42 +5427,62 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return 'これで$count試合勝ちなし。いずれ言い訳も尽きる。';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return '$count試合連続でダメ。もう一時的な不調じゃない。';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count連敗。誰かが責任を取るべきだ。';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return '$count試合勝ちなし。プレーを見ればわかる。';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count試合勝ちなし、毎週同じミス。';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count試合連続。何を試してるにせよ、うまくいってない。';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count試合連続。これは落ち込みじゃない、方向性だ。';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return 'これで$count試合勝ちなし。いずれ言い訳も尽きる。';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return '$count試合勝ちなし。プレーを見ればわかる。';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count試合勝ちなし、毎週同じミス。';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return '$count試合勝ちなし、なのに上層部は一言もない。';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'これで$count試合負けなし。負けにくいチームこそがタイトルを取る。';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return '$count試合負けなし。監督経験者なら誰でも言う、それが一番難しい。';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count試合負けなし、でも引き分けが多すぎて浮かれてはいられない。';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return '$count試合負けなし。負けないことと勝つことは別物だ。';
   }
 
   @override

@@ -2748,6 +2748,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get statsLongestWinless => 'Najdlhšia séria bez výhry';
 
   @override
+  String get statsCurrentWinRun => 'Aktuálna séria výhier';
+
+  @override
   String get statsCurrentRun => 'Aktuálna séria bez prehry';
 
   @override
@@ -5715,7 +5718,14 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Ani jedna prehra v posledných $count zápasoch. Opýtajte sa kohokoľvek, kto kedy trénoval: toto je tá najťažšia časť.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count výhier',
+      few: '$count výhry',
+      one: '1 výhra',
+    );
+    return '$_temp0 za sebou. Opýtajte sa kohokoľvek, kto kedy trénoval: toto je tá najťažšia časť.';
   }
 
   @override
@@ -5764,18 +5774,6 @@ class AppLocalizationsSk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count zápasov',
-      few: '$count zápasy',
-      one: '1 zápas',
-    );
-    return 'Už $_temp0 bez výhry. Výhovorky raz dôjdu.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
       other: 'To je $count prehier za sebou.',
       few: 'To sú $count prehry za sebou.',
       one: 'To je 1 prehra za sebou.',
@@ -5784,7 +5782,7 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -5796,24 +5794,7 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'Žiadna výhra v posledných $count zápasoch. A je to na nich vidieť.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count zápasov',
-      few: '$count zápasy',
-      one: '1 zápas',
-    );
-    return '$_temp0 bez výhry a stále tie isté chyby.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -5825,7 +5806,7 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -5837,8 +5818,71 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zápasov',
+      few: '$count zápasy',
+      one: '1 zápas',
+    );
+    return 'Už $_temp0 bez výhry. Výhovorky raz dôjdu.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'Žiadna výhra v posledných $count zápasoch. A je to na nich vidieť.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zápasov',
+      few: '$count zápasy',
+      one: '1 zápas',
+    );
+    return '$_temp0 bez výhry a stále tie isté chyby.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'Žiadna výhra v posledných $count zápasoch a zo zväzu ani slovo.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zápasov',
+      few: '$count zápasy',
+      one: '1 zápas',
+    );
+    return 'Už $_temp0 bez prehry. Kto sa ťažko poráža, ten vyhráva trofeje.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Ani jedna prehra v posledných $count zápasoch. Opýtajte sa kohokoľvek, kto kedy trénoval: toto je tá najťažšia časť.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zápasov',
+      few: '$count zápasy',
+      one: '1 zápas',
+    );
+    return '$_temp0 bez prehry, ale na nadšenie je v tom priveľa remíz.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Bez prehry v posledných $count zápasoch. Neprehrať ešte neznamená vyhrať.';
   }
 
   @override

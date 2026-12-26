@@ -2654,6 +2654,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get statsLongestWinless => 'Kazanamadan en uzun seri';
 
   @override
+  String get statsCurrentWinRun => 'Güncel galibiyet serisi';
+
+  @override
   String get statsCurrentRun => 'Güncel yenilgisiz seri';
 
   @override
@@ -5508,7 +5511,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return '$count maçtır yenilgi yok. Teknik direktörlük yapan herkese sor: zor olan bu.';
+    return 'Üst üste $count galibiyet. Teknik direktörlük yapan herkese sor: zor olan bu.';
   }
 
   @override
@@ -5533,42 +5536,62 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '$count maçtır galibiyet yok. Bir noktada bahaneler biter.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'Üst üste $count maç gitti. Bu artık bir aksama değil.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return 'Üst üste $count yenilgi. Birinin bunun hesabını vermesi gerek.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return '$count maçtır galibiyet yok. Oyunlarından belli oluyor.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count maçtır galibiyet yok ve her hafta aynı hatalar.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return 'Üst üste $count. Ne deneniyorsa, işe yaramıyor.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return 'Üst üste $count. Bu bir düşüş değil, bir yön.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '$count maçtır galibiyet yok. Bir noktada bahaneler biter.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return '$count maçtır galibiyet yok. Oyunlarından belli oluyor.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count maçtır galibiyet yok ve her hafta aynı hatalar.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return '$count maçtır galibiyet yok ve yukarıdaki kimse tek kelime etmedi.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return '$count maçtır yenilmiyoruz. Yenilmesi zor takımlar kupa kazanır.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return '$count maçtır yenilgi yok. Teknik direktörlük yapan herkese sor: zor olan bu.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count maçtır yenilgi yok ama heyecanlanmak için fazla beraberlik var.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return '$count maçtır yenilgi yok. Kaybetmemek kazanmakla aynı şey değil.';
   }
 
   @override

@@ -726,6 +726,11 @@ class _CareerRecord extends ConsumerWidget {
               (l.statsLongestUnbeaten, '${s.longestUnbeatenRun}'),
               (l.statsLongestCleanSheets, '${s.longestCleanSheetStreak}'),
               (l.statsLongestWinless, '${s.longestWinlessRun}'),
+              // The run the side is on now, of both kinds: a side on
+              // three straight wins after a draw is on a winning run of
+              // three and an unbeaten run of four, and the Y feed tells
+              // whichever it is (see `YFeed.runOf`).
+              (l.statsCurrentWinRun, '${s.currentWinStreak}'),
               (l.statsCurrentRun, '${s.currentUnbeatenRun}'),
             ]),
             _group(l.statsGroupExtremes, [

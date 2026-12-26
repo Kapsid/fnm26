@@ -110,7 +110,7 @@ class BoardObjectivesScreen extends ConsumerWidget {
 /// answered (the board credits it then, see [BoardSatisfaction.lockedIn]), so
 /// it reads green or gold too rather than the grey of an open one.
 Color objectiveStatusColor(CycleObjective o) {
-  final gap = o.actual - o.target;
+  final gap = o.rounds;
   final answered = o.decided
       ? o.met
       : BoardSatisfaction.lockedIn((
@@ -130,7 +130,10 @@ String objectiveStatusLabel(AppLocalizations l, CycleObjective o) => !o.decided
     ? (o.actual >= 2
           ? l.boardObjectiveSoFar(o.resultLabel)
           : l.boardObjectivesPending)
-    : switch (o.actual - o.target) {
+    // Counted in the tournament's own rounds (see [CycleObjective.rounds]):
+    // Oceania's championship has no round of 16 or quarter-finals, so a
+    // group exit is two rounds short of its final, not four.
+    : switch (o.rounds) {
         0 => l.hubObjectiveMet(o.resultLabel),
         final gap when gap > 0 => l.boardObjectiveBeatenBy(o.resultLabel, gap),
         final gap => l.boardObjectiveShortBy(o.resultLabel, -gap),

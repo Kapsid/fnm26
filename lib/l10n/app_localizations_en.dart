@@ -2697,6 +2697,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsLongestWinless => 'Longest winless run';
 
   @override
+  String get statsCurrentWinRun => 'Current winning run';
+
+  @override
   String get statsCurrentRun => 'Current unbeaten run';
 
   @override
@@ -5560,7 +5563,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'No defeats in $count. Ask anyone who has managed: that is the hard part.';
+    return '$count wins in a row. Ask anyone who has managed: that is the hard part.';
   }
 
   @override
@@ -5585,42 +5588,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '$count without a win now. At some point the excuses run out.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'That is $count in a row gone. This is not a blip any more.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count straight defeats. Somebody has to answer for it.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'No wins in $count. You can see it in how they play.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count without a win and the same mistakes every week.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count in a row. Whatever is being tried, it is not working.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count straight. This is a direction, not a dip.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '$count without a win now. At some point the excuses run out.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'No wins in $count. You can see it in how they play.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count without a win and the same mistakes every week.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'No wins in $count, and nobody upstairs has said a word.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Unbeaten in $count now. Sides that are hard to beat are the ones that win things.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'No defeats in $count. Ask anyone who has managed: that is the hard part.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count without a defeat, and too many of them draws to get carried away.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Unbeaten in $count. Not losing is not the same as winning.';
   }
 
   @override

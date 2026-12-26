@@ -2690,6 +2690,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get statsLongestWinless => 'Lengste rekke uten seier';
 
   @override
+  String get statsCurrentWinRun => 'Nåværende seiersrekke';
+
+  @override
   String get statsCurrentRun => 'Nåværende ubeseirede rekke';
 
   @override
@@ -5552,7 +5555,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Ubeseiret i $count. Spør hvem som helst som har vært trener: det er det vanskelige.';
+    return '$count seiere på rad. Spør hvem som helst som har vært trener: det er det vanskelige.';
   }
 
   @override
@@ -5577,42 +5580,62 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '$count uten seier nå. Til slutt går unnskyldningene tomme.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'Det er $count tap på rad. Dette er ikke et blaff lenger.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count strake tap. Noen må stå til ansvar.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'Ingen seier på $count. Du ser det på måten de spiller.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count uten seier og de samme feilene hver uke.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count på rad. Uansett hva som prøves, virker det ikke.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count strake. Dette er en retning, ikke en nedtur.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '$count uten seier nå. Til slutt går unnskyldningene tomme.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'Ingen seier på $count. Du ser det på måten de spiller.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count uten seier og de samme feilene hver uke.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'Ingen seier på $count, og ingen i toppen har sagt et ord.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Ubeseiret i $count kamper nå. Lag som er vanskelige å slå, er lagene som vinner noe.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Ubeseiret i $count. Spør hvem som helst som har vært trener: det er det vanskelige.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count uten tap, men altfor mange uavgjorte til å la seg rive med.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Ubeseiret i $count. Å ikke tape er ikke det samme som å vinne.';
   }
 
   @override

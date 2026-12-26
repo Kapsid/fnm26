@@ -13,6 +13,7 @@ import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/achievements/board_satisfaction.dart';
+import 'package:fnm/domain/services/achievements/objective_ladder.dart';
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
@@ -72,6 +73,15 @@ typedef CycleObjective = ({
 
   /// A weak side's graded qualifying brief (see [ObjectiveOutcome.graded]).
   bool graded,
+
+  /// How many rounds the run went past (+) or fell short of (−) the brief,
+  /// in the rounds its tournament actually plays (see [ObjectiveLadder.gap]):
+  /// what "a round short" and "beaten by two rounds" say.
+  int rounds,
+
+  /// The same on the board's own ladder, for its mood (see
+  /// [objectiveRungs]).
+  int rungs,
 });
 
 /// The same expectation, WITHOUT any localised wording: the tournament, the
@@ -110,7 +120,35 @@ typedef ObjectiveOutcome = ({
   /// group, with qualifying itself beating it. Worded as a challenge for a
   /// place rather than as the plain qualifying-campaign brief.
   bool graded,
+
+  /// The knockout rounds the tournament plays (see [KnockoutLadder]), so the
+  /// distance between [actual] and [target] is counted in its own rounds.
+  KnockoutLadder ladder,
+
+  /// Whether the run reached the second round of a rung that is two (see
+  /// [ObjectiveLadder.spansTwoRounds]).
+  bool deeper,
 });
+
+/// How many rounds [o] went past (+) or fell short of (−) its brief, in the
+/// rounds its tournament plays.
+int objectiveRounds(ObjectiveOutcome o) => ObjectiveLadder.gap(
+  target: o.target,
+  actual: o.actual,
+  ladder: o.ladder,
+  deeper: o.deeper,
+);
+
+/// [objectiveRounds] as the board grades it: one step a rung the tournament
+/// plays (a 48-team World Championship's round of 32 and round of 16 are its
+/// one knockout rung), none for a rung it does not (Oceania's championship
+/// has no round of 16 or quarter-finals to fall short in).
+int objectiveRungs(ObjectiveOutcome o) => ObjectiveLadder.gap(
+  target: o.target,
+  actual: o.actual,
+  ladder: o.ladder,
+  lumped: true,
+);
 
 /// The board's demand for a target ordinal in [tier], worded for the manager.
 ///
@@ -171,6 +209,15 @@ MsgKey objectiveDemandKey(
     };
   }
   if (graded && target == 1) return MsgKey.objectiveQualifyingChallenge;
+  // A championship with no quarter-finals (Oceania's goes from its groups
+  // into the semi-finals): the rung of a quarter-final is its semi-final,
+  // and the brief says so rather than naming a round it never plays.
+  if (target == 4 &&
+      (tier == TournamentTier.continental ||
+          tier == TournamentTier.continentalSecond) &&
+      _continentalLadderOf(competition) == KnockoutLadder.semiFinals) {
+    return MsgKey.objectiveReachSemis;
+  }
   return switch (target) {
     7 => MsgKey.objectiveWinTournament,
     6 => MsgKey.objectiveReachFinal,
@@ -295,6 +342,17 @@ MsgKey _ncChampions(String? competition) => switch (competition?.trim()) {
   NationsCups.africa => MsgKey.finishNcChampionsAfrica,
   _ => MsgKey.finishNcChampions,
 };
+
+/// The knockout shape of the continental championship stored as
+/// [competition], or null when it is none.
+KnockoutLadder? _continentalLadderOf(String? competition) {
+  for (final e in ContinentalCups.byConfederation.entries) {
+    if (e.value.name == competition?.trim()) {
+      return ObjectiveLadder.continental(e.key);
+    }
+  }
+  return null;
+}
 
 /// Whether [competition] is a zones-format Nations Cup (Africa's).
 bool _isZonesCup(String? competition) =>
@@ -432,6 +490,8 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
           actual: o.actual,
           offTheBottom: false,
           graded: brief.graded,
+          ladder: ObjectiveLadder.continental(conf),
+          deeper: false,
         ));
       }
     }
@@ -467,6 +527,8 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
         actual: actual,
         offTheBottom: false,
         graded: brief.graded,
+        ladder: ObjectiveLadder.continental(conf),
+        deeper: false,
       ));
     }
   }
@@ -677,6 +739,9 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
       actual: actual,
       offTheBottom: noDrop && target == 2 && target < usual,
       graded: false,
+      ladder: zones ? KnockoutLadder.zonesNationsCup : KnockoutLadder.roundOf16,
+      deeper:
+          zones && actual == 5 && ncReadFixtures.any((f) => f.round == 'NSF'),
     ));
   }
 
@@ -796,6 +861,18 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
         prefix: '',
         kind: CompetitionKind.worldCupFinals,
       );
+  // The World Championship's own rounds: a round of 32 at 48 teams; a run
+  // through a round of 16 that had no round of 32 before it was a 32-team
+  // edition's.
+  bool wcFixturesReached(String round) => fixtures.any(
+    (f) =>
+        f.round == round &&
+        (f.homeNationId == career.nationId ||
+            f.awayNationId == career.nationId),
+  );
+  final wcLadder = ObjectiveLadder.world(
+    roundOf16Only: wcFixturesReached('R16') && !wcFixturesReached('R32'),
+  );
   if (wcTarget > 0) {
     out.add((
       tier: TournamentTier.world,
@@ -806,6 +883,8 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
       actual: wcActual,
       offTheBottom: false,
       graded: wcBrief.graded && !handedHost,
+      ladder: wcLadder,
+      deeper: wcActual == 3 && wcFixturesReached('R16'),
     ));
   }
 
@@ -966,6 +1045,11 @@ ObjectiveOutcome _regionalOutcome({
     actual: actual,
     offTheBottom: false,
     graded: false,
+    ladder: ObjectiveLadder.regional(
+      cup,
+      playedQuarter: mine.any((f) => f.round == r.quarter),
+    ),
+    deeper: false,
   );
 }
 
@@ -1059,6 +1143,8 @@ cycleObjectivesProvider = FutureProvider.autoDispose
             ),
             offTheBottom: o.offTheBottom,
             graded: o.graded,
+            rounds: objectiveRounds(o),
+            rungs: objectiveRungs(o),
           ),
       ];
     });

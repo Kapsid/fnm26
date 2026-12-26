@@ -2653,6 +2653,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get statsLongestWinless => 'Chuỗi không thắng dài nhất';
 
   @override
+  String get statsCurrentWinRun => 'Chuỗi thắng hiện tại';
+
+  @override
   String get statsCurrentRun => 'Chuỗi bất bại hiện tại';
 
   @override
@@ -5512,7 +5515,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Không thua trong $count trận. Hỏi bất kỳ ai từng cầm quân: đó mới là phần khó.';
+    return '$count trận thắng liên tiếp. Hỏi bất kỳ ai từng cầm quân: đó mới là phần khó.';
   }
 
   @override
@@ -5537,42 +5540,62 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return 'Đã $count trận không thắng. Đến lúc nào đó, lời bào chữa cũng cạn.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'Vậy là $count trận liền mất trắng. Đây không còn là sự cố nhất thời.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count trận thua liên tiếp. Phải có người chịu trách nhiệm.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'Không thắng trong $count trận. Nhìn cách họ chơi là thấy.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count trận không thắng và tuần nào cũng những sai lầm cũ.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count trận liên tiếp. Thử cách gì thì cũng không hiệu quả.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count trận liền. Đây là một xu hướng, không phải một cú sa sút.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return 'Đã $count trận không thắng. Đến lúc nào đó, lời bào chữa cũng cạn.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'Không thắng trong $count trận. Nhìn cách họ chơi là thấy.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count trận không thắng và tuần nào cũng những sai lầm cũ.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'Không thắng trong $count trận, và trên kia không ai nói một lời.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Đã $count trận bất bại. Đội khó bị đánh bại mới là đội giành danh hiệu.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Không thua trong $count trận. Hỏi bất kỳ ai từng cầm quân: đó mới là phần khó.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count trận bất bại, nhưng hòa quá nhiều để mà phấn khích.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Bất bại $count trận. Không thua chưa phải là thắng.';
   }
 
   @override

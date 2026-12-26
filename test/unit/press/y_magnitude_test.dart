@@ -39,6 +39,8 @@ void main() {
     scorerGoals: scorer == null ? null : 2,
     winStreak: 0,
     lossStreak: 0,
+    unbeatenRun: 0,
+    winlessRun: 0,
     isRivalry: false,
     injuredNames: const [],
     boardMood: 50,
