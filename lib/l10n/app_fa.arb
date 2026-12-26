@@ -6244,5 +6244,18 @@
   "matchTieRule": "تساوی در مجموع: وقت اضافه، سپس پنالتی",
   "matchTieThrough": "صعود {code}",
   "matchTieThroughPens": "صعود {code} در پنالتی {a}–{b}",
-  "matchTieThroughAet": "صعود {code} پس از وقت اضافه"
+  "matchTieThroughAet": "صعود {code} پس از وقت اضافه",
+  "studioCardsTourEdition": "نسخه تورنمنت",
+  "studioCardsTourBlurb": "یک بازیکن در یک تورنمنت نهایی: بازی‌هایش، گل‌هایش و اینکه تیم ملی تا کجا رفت.",
+  "studioCardsMakeCard": "ساخت کارت",
+  "studioCardsTourNone": "هنوز تورنمنت نهایی نبوده",
+  "studioCardsTourTournament": "تورنمنت",
+  "studioCardsTourApps": "بازی",
+  "studioCardsTourRating": "نمره",
+  "studioCardsTourBestMatch": "بهترین بازی",
+  "studioCardsTourAtTournament": "در تورنمنت",
+  "studioCardsTourPlayerOfTournament": "بازیکن تورنمنت",
+  "studioCardsTourCount": "{count, plural, one{۱ تورنمنت} other{{count} تورنمنت}}",
+  "studioCardsTourLegendHint": "تمام دوران ملی‌اش روی یک کارت.",
+  "studioCardsTourFinish": "جایگاه"
 }

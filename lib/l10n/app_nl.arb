@@ -6244,5 +6244,18 @@
   "matchTieRule": "Gelijk over twee duels: verlenging, dan strafschoppen",
   "matchTieThrough": "{code} gaat door",
   "matchTieThroughPens": "{code} gaat door na strafschoppen {a}–{b}",
-  "matchTieThroughAet": "{code} gaat door na verlenging"
+  "matchTieThroughAet": "{code} gaat door na verlenging",
+  "studioCardsTourEdition": "Toernooi-editie",
+  "studioCardsTourBlurb": "Eén speler op één eindtoernooi: zijn wedstrijden, zijn goals en hoe ver het land kwam.",
+  "studioCardsMakeCard": "Kaart maken",
+  "studioCardsTourNone": "Nog geen eindtoernooi",
+  "studioCardsTourTournament": "Toernooi",
+  "studioCardsTourApps": "Duels",
+  "studioCardsTourRating": "Cijfer",
+  "studioCardsTourBestMatch": "Beste wedstrijd",
+  "studioCardsTourAtTournament": "Op het toernooi",
+  "studioCardsTourPlayerOfTournament": "Speler van het toernooi",
+  "studioCardsTourCount": "{count, plural, one{1 toernooi} other{{count} toernooien}}",
+  "studioCardsTourLegendHint": "Zijn hele interlandloopbaan op één kaart.",
+  "studioCardsTourFinish": "Eindklassering"
 }

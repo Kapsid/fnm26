@@ -24608,4 +24608,53 @@ class AppLocalizationsTr extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return '$code uzatmada tur atladı';
   }
+
+  @override
+  String get studioCardsTourEdition => 'Turnuva baskısı';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'Bir oyuncu, bir final turnuvasında: maçları, golleri ve milli takımın ne kadar ilerlediği.';
+
+  @override
+  String get studioCardsMakeCard => 'Kart oluştur';
+
+  @override
+  String get studioCardsTourNone => 'Henüz final turnuvası yok';
+
+  @override
+  String get studioCardsTourTournament => 'Turnuva';
+
+  @override
+  String get studioCardsTourApps => 'Maç';
+
+  @override
+  String get studioCardsTourRating => 'Not';
+
+  @override
+  String get studioCardsTourBestMatch => 'En iyi maç';
+
+  @override
+  String get studioCardsTourAtTournament => 'Turnuvada';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'Turnuvanın oyuncusu';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count turnuva',
+      one: '1 turnuva',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'Tüm milli takım kariyeri tek kartta.';
+
+  @override
+  String get studioCardsTourFinish => 'Derece';
 }

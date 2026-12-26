@@ -6244,5 +6244,18 @@
   "matchTieRule": "Neriješeno ukupno: produžeci, zatim jedanaesterci",
   "matchTieThrough": "Prolazi {code}",
   "matchTieThroughPens": "Prolazi {code} nakon jedanaesteraca {a}–{b}",
-  "matchTieThroughAet": "Prolazi {code} nakon produžetaka"
+  "matchTieThroughAet": "Prolazi {code} nakon produžetaka",
+  "studioCardsTourEdition": "Turnirsko izdanje",
+  "studioCardsTourBlurb": "Jedan igrač na jednom završnom turniru: njegove utakmice, golovi i dokle je reprezentacija stigla.",
+  "studioCardsMakeCard": "Izradi karticu",
+  "studioCardsTourNone": "Još nema završnog turnira",
+  "studioCardsTourTournament": "Turnir",
+  "studioCardsTourApps": "Nastupi",
+  "studioCardsTourRating": "Ocjena",
+  "studioCardsTourBestMatch": "Najbolja utakmica",
+  "studioCardsTourAtTournament": "Na turniru",
+  "studioCardsTourPlayerOfTournament": "Igrač turnira",
+  "studioCardsTourCount": "{count, plural, one{{count} turnir} few{{count} turnira} other{{count} turnira}}",
+  "studioCardsTourLegendHint": "Cijela njegova reprezentativna karijera na jednoj kartici.",
+  "studioCardsTourFinish": "Plasman"
 }

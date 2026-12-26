@@ -43,7 +43,7 @@ import 'package:fnm/features/player/current_player.dart';
 import 'package:fnm/features/player/growth_history.dart';
 import 'package:fnm/features/player/growth_read.dart';
 import 'package:fnm/features/squad/youth_development_card.dart';
-import 'package:fnm/features/studio/legend_card_editor.dart';
+import 'package:fnm/features/studio/tournament_card_screen.dart';
 import 'package:fnm/features/tactics/absence_details.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/call_up_screen.dart'
@@ -649,8 +649,9 @@ _playerSections(
   );
 }
 
-/// The way into his legend card from the page's header: a card icon, shown
-/// once the page knows he can have one (a man of a save with a nation).
+/// The way into his cards (legend, tournament edition) from the page's
+/// header: a card icon, shown once the page knows he can have one (a man of
+/// a save with a nation).
 class _MakeCardAction extends ConsumerWidget {
   const _MakeCardAction({required this.careerId, required this.playerId});
 
@@ -669,21 +670,17 @@ class _MakeCardAction extends ConsumerWidget {
     }
     return IconButton(
       key: PlayerDetailScreen.makeCardActionKey,
-      tooltip: AppLocalizations.of(context).studioCardsMake,
+      tooltip: AppLocalizations.of(context).studioCardsMakeCard,
       icon: const Icon(Icons.style_outlined, color: AppColors.ySilver),
       onPressed: () => unawaited(
-        LegendCardEditorScreen.open(
-          context,
-          careerId: careerId,
-          playerId: playerId,
-        ),
+        CardChoiceScreen.open(context, careerId: careerId, playerId: playerId),
       ),
     );
   }
 }
 
-/// The way into his legend card: a flat row with a silver hairline, the
-/// label in mono capitals.
+/// The way into his cards (legend, tournament edition): a flat row with a
+/// silver hairline, the label in mono capitals.
 class _MakeCardButton extends StatelessWidget {
   const _MakeCardButton({required this.careerId, required this.playerId});
 
@@ -698,7 +695,7 @@ class _MakeCardButton extends StatelessWidget {
       child: InkWell(
         key: PlayerDetailScreen.makeCardKey,
         onTap: () => unawaited(
-          LegendCardEditorScreen.open(
+          CardChoiceScreen.open(
             context,
             careerId: careerId,
             playerId: playerId,
@@ -721,7 +718,7 @@ class _MakeCardButton extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
-                  l.studioCardsMake.toUpperCase(),
+                  l.studioCardsMakeCard.toUpperCase(),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.labelMedium.copyWith(

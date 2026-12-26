@@ -24780,4 +24780,53 @@ class AppLocalizationsFi extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return '$code jatkaa jatkoajalla';
   }
+
+  @override
+  String get studioCardsTourEdition => 'Turnausversio';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'Yksi pelaaja yhdessä lopputurnauksessa: hänen ottelunsa, maalinsa ja kuinka pitkälle maa eteni.';
+
+  @override
+  String get studioCardsMakeCard => 'Tee kortti';
+
+  @override
+  String get studioCardsTourNone => 'Ei vielä lopputurnausta';
+
+  @override
+  String get studioCardsTourTournament => 'Turnaus';
+
+  @override
+  String get studioCardsTourApps => 'Ottelut';
+
+  @override
+  String get studioCardsTourRating => 'Arvosana';
+
+  @override
+  String get studioCardsTourBestMatch => 'Paras ottelu';
+
+  @override
+  String get studioCardsTourAtTournament => 'Turnauksessa';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'Turnauksen pelaaja';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count turnausta',
+      one: '1 turnaus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'Koko hänen maajoukkueuransa yhdellä kortilla.';
+
+  @override
+  String get studioCardsTourFinish => 'Sijoitus';
 }

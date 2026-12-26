@@ -6244,5 +6244,18 @@
   "matchTieRule": "Při rovnosti skóre: prodloužení, pak penalty",
   "matchTieThrough": "Postupuje {code}",
   "matchTieThroughPens": "Postupuje {code} po penaltách {a}–{b}",
-  "matchTieThroughAet": "Postupuje {code} po prodloužení"
+  "matchTieThroughAet": "Postupuje {code} po prodloužení",
+  "studioCardsTourEdition": "Turnajová edice",
+  "studioCardsTourBlurb": "Jeden hráč na jednom závěrečném turnaji: jeho zápasy, góly a jak daleko národ došel.",
+  "studioCardsMakeCard": "Vytvořit kartu",
+  "studioCardsTourNone": "Zatím žádný závěrečný turnaj",
+  "studioCardsTourTournament": "Turnaj",
+  "studioCardsTourApps": "Zápasy",
+  "studioCardsTourRating": "Známka",
+  "studioCardsTourBestMatch": "Nejlepší zápas",
+  "studioCardsTourAtTournament": "Na turnaji",
+  "studioCardsTourPlayerOfTournament": "Hráč turnaje",
+  "studioCardsTourCount": "{count, plural, one{1 turnaj} few{{count} turnaje} other{{count} turnajů}}",
+  "studioCardsTourLegendHint": "Celá jeho reprezentační kariéra na jedné kartě.",
+  "studioCardsTourFinish": "Umístění"
 }

@@ -25047,4 +25047,54 @@ class AppLocalizationsHr extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return 'Prolazi $code nakon produžetaka';
   }
+
+  @override
+  String get studioCardsTourEdition => 'Turnirsko izdanje';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'Jedan igrač na jednom završnom turniru: njegove utakmice, golovi i dokle je reprezentacija stigla.';
+
+  @override
+  String get studioCardsMakeCard => 'Izradi karticu';
+
+  @override
+  String get studioCardsTourNone => 'Još nema završnog turnira';
+
+  @override
+  String get studioCardsTourTournament => 'Turnir';
+
+  @override
+  String get studioCardsTourApps => 'Nastupi';
+
+  @override
+  String get studioCardsTourRating => 'Ocjena';
+
+  @override
+  String get studioCardsTourBestMatch => 'Najbolja utakmica';
+
+  @override
+  String get studioCardsTourAtTournament => 'Na turniru';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'Igrač turnira';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count turnira',
+      few: '$count turnira',
+      one: '$count turnir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'Cijela njegova reprezentativna karijera na jednoj kartici.';
+
+  @override
+  String get studioCardsTourFinish => 'Plasman';
 }

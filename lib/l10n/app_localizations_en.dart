@@ -24743,4 +24743,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return '$code through after extra time';
   }
+
+  @override
+  String get studioCardsTourEdition => 'Tournament edition';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'One player at one finals tournament: his matches, his goals and how far the nation went.';
+
+  @override
+  String get studioCardsMakeCard => 'Make a card';
+
+  @override
+  String get studioCardsTourNone => 'No finals tournament yet';
+
+  @override
+  String get studioCardsTourTournament => 'Tournament';
+
+  @override
+  String get studioCardsTourApps => 'Apps';
+
+  @override
+  String get studioCardsTourRating => 'Rating';
+
+  @override
+  String get studioCardsTourBestMatch => 'Best match';
+
+  @override
+  String get studioCardsTourAtTournament => 'At the tournament';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'Player of the Tournament';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tournaments',
+      one: '1 tournament',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'His whole international career on one card.';
+
+  @override
+  String get studioCardsTourFinish => 'Finish';
 }

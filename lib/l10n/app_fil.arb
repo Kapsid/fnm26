@@ -6244,5 +6244,18 @@
   "matchTieRule": "Tabla sa aggregate: extra time, saka penalties",
   "matchTieThrough": "Pasok ang {code}",
   "matchTieThroughPens": "Pasok ang {code} sa penalties {a}–{b}",
-  "matchTieThroughAet": "Pasok ang {code} matapos ang extra time"
+  "matchTieThroughAet": "Pasok ang {code} matapos ang extra time",
+  "studioCardsTourEdition": "Tournament edition",
+  "studioCardsTourBlurb": "Isang manlalaro sa isang finals tournament: ang kanyang mga laro, mga gol at gaano kalayo ang narating ng bansa.",
+  "studioCardsMakeCard": "Gumawa ng card",
+  "studioCardsTourNone": "Wala pang finals tournament",
+  "studioCardsTourTournament": "Torneo",
+  "studioCardsTourApps": "Laro",
+  "studioCardsTourRating": "Rating",
+  "studioCardsTourBestMatch": "Pinakamahusay na laro",
+  "studioCardsTourAtTournament": "Sa torneo",
+  "studioCardsTourPlayerOfTournament": "Manlalaro ng Torneo",
+  "studioCardsTourCount": "{count, plural, one{1 torneo} other{{count} torneo}}",
+  "studioCardsTourLegendHint": "Ang buong international career niya sa isang card.",
+  "studioCardsTourFinish": "Tinapos"
 }

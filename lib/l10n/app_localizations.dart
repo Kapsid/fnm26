@@ -37778,6 +37778,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{code} through after extra time'**
   String matchTieThroughAet(String code);
+
+  /// Studio, Cards: the tournament edition card (one player at one finals tournament): its section, its choice and its screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tournament edition'**
+  String get studioCardsTourEdition;
+
+  /// Studio, Cards: under the tournament edition section, what the card is.
+  ///
+  /// In en, this message translates to:
+  /// **'One player at one finals tournament: his matches, his goals and how far the nation went.'**
+  String get studioCardsTourBlurb;
+
+  /// Player page: the button that opens the choice of card (legend card or tournament edition).
+  ///
+  /// In en, this message translates to:
+  /// **'Make a card'**
+  String get studioCardsMakeCard;
+
+  /// Card choice: the tournament edition option for a player who has not played at a finals tournament.
+  ///
+  /// In en, this message translates to:
+  /// **'No finals tournament yet'**
+  String get studioCardsTourNone;
+
+  /// Tournament edition screen: heading over the picker of his tournaments.
+  ///
+  /// In en, this message translates to:
+  /// **'Tournament'**
+  String get studioCardsTourTournament;
+
+  /// Tournament edition card: matches played (short stat label, mono capitals).
+  ///
+  /// In en, this message translates to:
+  /// **'Apps'**
+  String get studioCardsTourApps;
+
+  /// Tournament edition card: his average match rating (short stat label).
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get studioCardsTourRating;
+
+  /// Tournament edition card back: his best match at the tournament.
+  ///
+  /// In en, this message translates to:
+  /// **'Best match'**
+  String get studioCardsTourBestMatch;
+
+  /// Tournament edition card back: the label beside his name (his numbers at the tournament).
+  ///
+  /// In en, this message translates to:
+  /// **'At the tournament'**
+  String get studioCardsTourAtTournament;
+
+  /// Tournament edition card: badge for the best player of the tournament.
+  ///
+  /// In en, this message translates to:
+  /// **'Player of the Tournament'**
+  String get studioCardsTourPlayerOfTournament;
+
+  /// Card choice: how many finals tournaments he played.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 tournament} other{{count} tournaments}}'**
+  String studioCardsTourCount(int count);
+
+  /// Card choice: under the legend card option.
+  ///
+  /// In en, this message translates to:
+  /// **'His whole international career on one card.'**
+  String get studioCardsTourLegendHint;
+
+  /// Tournament edition card back: how far the nation went (label).
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get studioCardsTourFinish;
 }
 
 class _AppLocalizationsDelegate

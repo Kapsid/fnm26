@@ -24814,4 +24814,53 @@ class AppLocalizationsNl extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return '$code gaat door na verlenging';
   }
+
+  @override
+  String get studioCardsTourEdition => 'Toernooi-editie';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'Eén speler op één eindtoernooi: zijn wedstrijden, zijn goals en hoe ver het land kwam.';
+
+  @override
+  String get studioCardsMakeCard => 'Kaart maken';
+
+  @override
+  String get studioCardsTourNone => 'Nog geen eindtoernooi';
+
+  @override
+  String get studioCardsTourTournament => 'Toernooi';
+
+  @override
+  String get studioCardsTourApps => 'Duels';
+
+  @override
+  String get studioCardsTourRating => 'Cijfer';
+
+  @override
+  String get studioCardsTourBestMatch => 'Beste wedstrijd';
+
+  @override
+  String get studioCardsTourAtTournament => 'Op het toernooi';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'Speler van het toernooi';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count toernooien',
+      one: '1 toernooi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'Zijn hele interlandloopbaan op één kaart.';
+
+  @override
+  String get studioCardsTourFinish => 'Eindklassering';
 }

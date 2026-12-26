@@ -25128,4 +25128,54 @@ class AppLocalizationsSk extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return 'Postupuje $code po predĺžení';
   }
+
+  @override
+  String get studioCardsTourEdition => 'Turnajová edícia';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'Jeden hráč na jednom záverečnom turnaji: jeho zápasy, góly a ako ďaleko národ došiel.';
+
+  @override
+  String get studioCardsMakeCard => 'Vytvoriť kartu';
+
+  @override
+  String get studioCardsTourNone => 'Zatiaľ žiadny záverečný turnaj';
+
+  @override
+  String get studioCardsTourTournament => 'Turnaj';
+
+  @override
+  String get studioCardsTourApps => 'Zápasy';
+
+  @override
+  String get studioCardsTourRating => 'Známka';
+
+  @override
+  String get studioCardsTourBestMatch => 'Najlepší zápas';
+
+  @override
+  String get studioCardsTourAtTournament => 'Na turnaji';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'Hráč turnaja';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count turnajov',
+      few: '$count turnaje',
+      one: '1 turnaj',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'Celá jeho reprezentačná kariéra na jednej karte.';
+
+  @override
+  String get studioCardsTourFinish => 'Umiestnenie';
 }

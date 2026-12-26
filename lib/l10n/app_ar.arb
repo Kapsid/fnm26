@@ -6244,5 +6244,18 @@
   "matchTieRule": "عند التعادل في المجموع: وقت إضافي ثم ركلات الترجيح",
   "matchTieThrough": "تأهل {code}",
   "matchTieThroughPens": "تأهل {code} بركلات الترجيح ⁦{a}–{b}⁩",
-  "matchTieThroughAet": "تأهل {code} بعد الوقت الإضافي"
+  "matchTieThroughAet": "تأهل {code} بعد الوقت الإضافي",
+  "studioCardsTourEdition": "إصدار البطولة",
+  "studioCardsTourBlurb": "لاعب واحد في نهائيات بطولة واحدة: مبارياته وأهدافه وإلى أين وصل المنتخب.",
+  "studioCardsMakeCard": "اصنع بطاقة",
+  "studioCardsTourNone": "لا توجد نهائيات بعد",
+  "studioCardsTourTournament": "البطولة",
+  "studioCardsTourApps": "مباريات",
+  "studioCardsTourRating": "التقييم",
+  "studioCardsTourBestMatch": "أفضل مباراة",
+  "studioCardsTourAtTournament": "في البطولة",
+  "studioCardsTourPlayerOfTournament": "لاعب البطولة",
+  "studioCardsTourCount": "{count, plural, zero{لا بطولات} one{بطولة واحدة} two{بطولتان} few{{count} بطولات} many{{count} بطولة} other{{count} بطولة}}",
+  "studioCardsTourLegendHint": "مسيرته الدولية كاملة على بطاقة واحدة.",
+  "studioCardsTourFinish": "المركز"
 }

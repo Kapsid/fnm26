@@ -6244,5 +6244,18 @@
   "matchTieRule": "À égalité au cumul : prolongation, puis tirs au but",
   "matchTieThrough": "{code} se qualifie",
   "matchTieThroughPens": "{code} se qualifie aux tirs au but {a}–{b}",
-  "matchTieThroughAet": "{code} se qualifie après prolongation"
+  "matchTieThroughAet": "{code} se qualifie après prolongation",
+  "studioCardsTourEdition": "Édition tournoi",
+  "studioCardsTourBlurb": "Un joueur lors d'une phase finale : ses matchs, ses buts et le parcours de la sélection.",
+  "studioCardsMakeCard": "Créer une carte",
+  "studioCardsTourNone": "Aucune phase finale pour l'instant",
+  "studioCardsTourTournament": "Tournoi",
+  "studioCardsTourApps": "Matchs",
+  "studioCardsTourRating": "Note",
+  "studioCardsTourBestMatch": "Meilleur match",
+  "studioCardsTourAtTournament": "Au tournoi",
+  "studioCardsTourPlayerOfTournament": "Joueur du tournoi",
+  "studioCardsTourCount": "{count, plural, one{1 tournoi} other{{count} tournois}}",
+  "studioCardsTourLegendHint": "Toute sa carrière internationale sur une carte.",
+  "studioCardsTourFinish": "Parcours"
 }

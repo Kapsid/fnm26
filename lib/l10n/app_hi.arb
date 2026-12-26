@@ -6244,5 +6244,18 @@
   "matchTieRule": "कुल स्कोर बराबर: अतिरिक्त समय, फिर पेनल्टी",
   "matchTieThrough": "{code} आगे बढ़ा",
   "matchTieThroughPens": "{code} पेनल्टी में {a}–{b} से आगे बढ़ा",
-  "matchTieThroughAet": "{code} अतिरिक्त समय के बाद आगे बढ़ा"
+  "matchTieThroughAet": "{code} अतिरिक्त समय के बाद आगे बढ़ा",
+  "studioCardsTourEdition": "टूर्नामेंट संस्करण",
+  "studioCardsTourBlurb": "एक फ़ाइनल टूर्नामेंट में एक खिलाड़ी: उसके मैच, उसके गोल और देश कितनी दूर गया।",
+  "studioCardsMakeCard": "कार्ड बनाएँ",
+  "studioCardsTourNone": "अभी कोई फ़ाइनल टूर्नामेंट नहीं",
+  "studioCardsTourTournament": "टूर्नामेंट",
+  "studioCardsTourApps": "मैच",
+  "studioCardsTourRating": "रेटिंग",
+  "studioCardsTourBestMatch": "सबसे अच्छा मैच",
+  "studioCardsTourAtTournament": "टूर्नामेंट में",
+  "studioCardsTourPlayerOfTournament": "टूर्नामेंट का खिलाड़ी",
+  "studioCardsTourCount": "{count, plural, one{1 टूर्नामेंट} other{{count} टूर्नामेंट}}",
+  "studioCardsTourLegendHint": "उसका पूरा अंतरराष्ट्रीय करियर एक कार्ड पर।",
+  "studioCardsTourFinish": "स्थान"
 }

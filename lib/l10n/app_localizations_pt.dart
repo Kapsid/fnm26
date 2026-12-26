@@ -24828,4 +24828,53 @@ class AppLocalizationsPt extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return '$code se classifica na prorrogação';
   }
+
+  @override
+  String get studioCardsTourEdition => 'Edição torneio';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'Um jogador numa fase final: os seus jogos, os seus golos e até onde chegou a seleção.';
+
+  @override
+  String get studioCardsMakeCard => 'Criar uma carta';
+
+  @override
+  String get studioCardsTourNone => 'Ainda sem fase final';
+
+  @override
+  String get studioCardsTourTournament => 'Torneio';
+
+  @override
+  String get studioCardsTourApps => 'Jogos';
+
+  @override
+  String get studioCardsTourRating => 'Nota';
+
+  @override
+  String get studioCardsTourBestMatch => 'Melhor jogo';
+
+  @override
+  String get studioCardsTourAtTournament => 'No torneio';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'Jogador do torneio';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count torneios',
+      one: '1 torneio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'Toda a sua carreira internacional numa carta.';
+
+  @override
+  String get studioCardsTourFinish => 'Classificação';
 }

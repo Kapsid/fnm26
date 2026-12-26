@@ -24669,4 +24669,52 @@ class AppLocalizationsFa extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return 'صعود $code پس از وقت اضافه';
   }
+
+  @override
+  String get studioCardsTourEdition => 'نسخه تورنمنت';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'یک بازیکن در یک تورنمنت نهایی: بازی‌هایش، گل‌هایش و اینکه تیم ملی تا کجا رفت.';
+
+  @override
+  String get studioCardsMakeCard => 'ساخت کارت';
+
+  @override
+  String get studioCardsTourNone => 'هنوز تورنمنت نهایی نبوده';
+
+  @override
+  String get studioCardsTourTournament => 'تورنمنت';
+
+  @override
+  String get studioCardsTourApps => 'بازی';
+
+  @override
+  String get studioCardsTourRating => 'نمره';
+
+  @override
+  String get studioCardsTourBestMatch => 'بهترین بازی';
+
+  @override
+  String get studioCardsTourAtTournament => 'در تورنمنت';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'بازیکن تورنمنت';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تورنمنت',
+      one: '۱ تورنمنت',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint => 'تمام دوران ملی‌اش روی یک کارت.';
+
+  @override
+  String get studioCardsTourFinish => 'جایگاه';
 }

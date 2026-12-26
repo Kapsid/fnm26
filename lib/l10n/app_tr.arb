@@ -6244,5 +6244,18 @@
   "matchTieRule": "Toplamda eşitlik: uzatma, ardından penaltılar",
   "matchTieThrough": "{code} tur atladı",
   "matchTieThroughPens": "{code} penaltılarla tur atladı {a}–{b}",
-  "matchTieThroughAet": "{code} uzatmada tur atladı"
+  "matchTieThroughAet": "{code} uzatmada tur atladı",
+  "studioCardsTourEdition": "Turnuva baskısı",
+  "studioCardsTourBlurb": "Bir oyuncu, bir final turnuvasında: maçları, golleri ve milli takımın ne kadar ilerlediği.",
+  "studioCardsMakeCard": "Kart oluştur",
+  "studioCardsTourNone": "Henüz final turnuvası yok",
+  "studioCardsTourTournament": "Turnuva",
+  "studioCardsTourApps": "Maç",
+  "studioCardsTourRating": "Not",
+  "studioCardsTourBestMatch": "En iyi maç",
+  "studioCardsTourAtTournament": "Turnuvada",
+  "studioCardsTourPlayerOfTournament": "Turnuvanın oyuncusu",
+  "studioCardsTourCount": "{count, plural, one{1 turnuva} other{{count} turnuva}}",
+  "studioCardsTourLegendHint": "Tüm milli takım kariyeri tek kartta.",
+  "studioCardsTourFinish": "Derece"
 }

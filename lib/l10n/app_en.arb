@@ -38262,5 +38262,62 @@
         "type": "String"
       }
     }
+  },
+  "studioCardsTourEdition": "Tournament edition",
+  "@studioCardsTourEdition": {
+    "description": "Studio, Cards: the tournament edition card (one player at one finals tournament): its section, its choice and its screen title."
+  },
+  "studioCardsTourBlurb": "One player at one finals tournament: his matches, his goals and how far the nation went.",
+  "@studioCardsTourBlurb": {
+    "description": "Studio, Cards: under the tournament edition section, what the card is."
+  },
+  "studioCardsMakeCard": "Make a card",
+  "@studioCardsMakeCard": {
+    "description": "Player page: the button that opens the choice of card (legend card or tournament edition)."
+  },
+  "studioCardsTourNone": "No finals tournament yet",
+  "@studioCardsTourNone": {
+    "description": "Card choice: the tournament edition option for a player who has not played at a finals tournament."
+  },
+  "studioCardsTourTournament": "Tournament",
+  "@studioCardsTourTournament": {
+    "description": "Tournament edition screen: heading over the picker of his tournaments."
+  },
+  "studioCardsTourApps": "Apps",
+  "@studioCardsTourApps": {
+    "description": "Tournament edition card: matches played (short stat label, mono capitals)."
+  },
+  "studioCardsTourRating": "Rating",
+  "@studioCardsTourRating": {
+    "description": "Tournament edition card: his average match rating (short stat label)."
+  },
+  "studioCardsTourBestMatch": "Best match",
+  "@studioCardsTourBestMatch": {
+    "description": "Tournament edition card back: his best match at the tournament."
+  },
+  "studioCardsTourAtTournament": "At the tournament",
+  "@studioCardsTourAtTournament": {
+    "description": "Tournament edition card back: the label beside his name (his numbers at the tournament)."
+  },
+  "studioCardsTourPlayerOfTournament": "Player of the Tournament",
+  "@studioCardsTourPlayerOfTournament": {
+    "description": "Tournament edition card: badge for the best player of the tournament."
+  },
+  "studioCardsTourCount": "{count, plural, one{1 tournament} other{{count} tournaments}}",
+  "@studioCardsTourCount": {
+    "description": "Card choice: how many finals tournaments he played.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "studioCardsTourLegendHint": "His whole international career on one card.",
+  "@studioCardsTourLegendHint": {
+    "description": "Card choice: under the legend card option."
+  },
+  "studioCardsTourFinish": "Finish",
+  "@studioCardsTourFinish": {
+    "description": "Tournament edition card back: how far the nation went (label)."
   }
 }

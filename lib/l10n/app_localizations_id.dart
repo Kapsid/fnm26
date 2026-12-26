@@ -24600,4 +24600,52 @@ class AppLocalizationsId extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return '$code lolos lewat perpanjangan waktu';
   }
+
+  @override
+  String get studioCardsTourEdition => 'Edisi turnamen';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'Satu pemain di satu putaran final: pertandingannya, golnya, dan sejauh mana timnas melaju.';
+
+  @override
+  String get studioCardsMakeCard => 'Buat kartu';
+
+  @override
+  String get studioCardsTourNone => 'Belum ada putaran final';
+
+  @override
+  String get studioCardsTourTournament => 'Turnamen';
+
+  @override
+  String get studioCardsTourApps => 'Main';
+
+  @override
+  String get studioCardsTourRating => 'Nilai';
+
+  @override
+  String get studioCardsTourBestMatch => 'Laga terbaik';
+
+  @override
+  String get studioCardsTourAtTournament => 'Di turnamen';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'Pemain Terbaik Turnamen';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count turnamen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'Seluruh karier internasionalnya dalam satu kartu.';
+
+  @override
+  String get studioCardsTourFinish => 'Hasil';
 }

@@ -6244,5 +6244,18 @@
   "matchTieRule": "Bei Gleichstand: Verlängerung, dann Elfmeterschießen",
   "matchTieThrough": "{code} zieht weiter",
   "matchTieThroughPens": "{code} zieht im Elfmeterschießen {a}–{b} weiter",
-  "matchTieThroughAet": "{code} zieht nach Verlängerung weiter"
+  "matchTieThroughAet": "{code} zieht nach Verlängerung weiter",
+  "studioCardsTourEdition": "Turnier-Edition",
+  "studioCardsTourBlurb": "Ein Spieler bei einem Endrundenturnier: seine Spiele, seine Tore und wie weit die Nation kam.",
+  "studioCardsMakeCard": "Karte erstellen",
+  "studioCardsTourNone": "Noch kein Endrundenturnier",
+  "studioCardsTourTournament": "Turnier",
+  "studioCardsTourApps": "Spiele",
+  "studioCardsTourRating": "Note",
+  "studioCardsTourBestMatch": "Bestes Spiel",
+  "studioCardsTourAtTournament": "Beim Turnier",
+  "studioCardsTourPlayerOfTournament": "Spieler des Turniers",
+  "studioCardsTourCount": "{count, plural, one{1 Turnier} other{{count} Turniere}}",
+  "studioCardsTourLegendHint": "Seine ganze Länderspielkarriere auf einer Karte.",
+  "studioCardsTourFinish": "Abschneiden"
 }

@@ -24599,4 +24599,53 @@ class AppLocalizationsHi extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return '$code अतिरिक्त समय के बाद आगे बढ़ा';
   }
+
+  @override
+  String get studioCardsTourEdition => 'टूर्नामेंट संस्करण';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'एक फ़ाइनल टूर्नामेंट में एक खिलाड़ी: उसके मैच, उसके गोल और देश कितनी दूर गया।';
+
+  @override
+  String get studioCardsMakeCard => 'कार्ड बनाएँ';
+
+  @override
+  String get studioCardsTourNone => 'अभी कोई फ़ाइनल टूर्नामेंट नहीं';
+
+  @override
+  String get studioCardsTourTournament => 'टूर्नामेंट';
+
+  @override
+  String get studioCardsTourApps => 'मैच';
+
+  @override
+  String get studioCardsTourRating => 'रेटिंग';
+
+  @override
+  String get studioCardsTourBestMatch => 'सबसे अच्छा मैच';
+
+  @override
+  String get studioCardsTourAtTournament => 'टूर्नामेंट में';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'टूर्नामेंट का खिलाड़ी';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count टूर्नामेंट',
+      one: '1 टूर्नामेंट',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'उसका पूरा अंतरराष्ट्रीय करियर एक कार्ड पर।';
+
+  @override
+  String get studioCardsTourFinish => 'स्थान';
 }

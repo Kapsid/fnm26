@@ -6244,5 +6244,18 @@
   "matchTieRule": "Agregat imbang: perpanjangan waktu, lalu adu penalti",
   "matchTieThrough": "{code} lolos",
   "matchTieThroughPens": "{code} lolos lewat adu penalti {a}–{b}",
-  "matchTieThroughAet": "{code} lolos lewat perpanjangan waktu"
+  "matchTieThroughAet": "{code} lolos lewat perpanjangan waktu",
+  "studioCardsTourEdition": "Edisi turnamen",
+  "studioCardsTourBlurb": "Satu pemain di satu putaran final: pertandingannya, golnya, dan sejauh mana timnas melaju.",
+  "studioCardsMakeCard": "Buat kartu",
+  "studioCardsTourNone": "Belum ada putaran final",
+  "studioCardsTourTournament": "Turnamen",
+  "studioCardsTourApps": "Main",
+  "studioCardsTourRating": "Nilai",
+  "studioCardsTourBestMatch": "Laga terbaik",
+  "studioCardsTourAtTournament": "Di turnamen",
+  "studioCardsTourPlayerOfTournament": "Pemain Terbaik Turnamen",
+  "studioCardsTourCount": "{count, plural, other{{count} turnamen}}",
+  "studioCardsTourLegendHint": "Seluruh karier internasionalnya dalam satu kartu.",
+  "studioCardsTourFinish": "Hasil"
 }

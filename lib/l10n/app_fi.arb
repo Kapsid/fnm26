@@ -6244,5 +6244,18 @@
   "matchTieRule": "Tasan yhteismaaleissa: jatkoaika, sitten rangaistuspotkut",
   "matchTieThrough": "{code} jatkaa",
   "matchTieThroughPens": "{code} jatkaa rangaistuspotkuilla {a}–{b}",
-  "matchTieThroughAet": "{code} jatkaa jatkoajalla"
+  "matchTieThroughAet": "{code} jatkaa jatkoajalla",
+  "studioCardsTourEdition": "Turnausversio",
+  "studioCardsTourBlurb": "Yksi pelaaja yhdessä lopputurnauksessa: hänen ottelunsa, maalinsa ja kuinka pitkälle maa eteni.",
+  "studioCardsMakeCard": "Tee kortti",
+  "studioCardsTourNone": "Ei vielä lopputurnausta",
+  "studioCardsTourTournament": "Turnaus",
+  "studioCardsTourApps": "Ottelut",
+  "studioCardsTourRating": "Arvosana",
+  "studioCardsTourBestMatch": "Paras ottelu",
+  "studioCardsTourAtTournament": "Turnauksessa",
+  "studioCardsTourPlayerOfTournament": "Turnauksen pelaaja",
+  "studioCardsTourCount": "{count, plural, one{1 turnaus} other{{count} turnausta}}",
+  "studioCardsTourLegendHint": "Koko hänen maajoukkueuransa yhdellä kortilla.",
+  "studioCardsTourFinish": "Sijoitus"
 }

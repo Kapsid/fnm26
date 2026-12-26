@@ -24776,4 +24776,53 @@ class AppLocalizationsBg extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return '$code продължава след продължения';
   }
+
+  @override
+  String get studioCardsTourEdition => 'Турнирно издание';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'Един играч на един финален турнир: мачовете му, головете му и докъде стигна отборът.';
+
+  @override
+  String get studioCardsMakeCard => 'Създай карта';
+
+  @override
+  String get studioCardsTourNone => 'Още няма финален турнир';
+
+  @override
+  String get studioCardsTourTournament => 'Турнир';
+
+  @override
+  String get studioCardsTourApps => 'Мачове';
+
+  @override
+  String get studioCardsTourRating => 'Оценка';
+
+  @override
+  String get studioCardsTourBestMatch => 'Най-добър мач';
+
+  @override
+  String get studioCardsTourAtTournament => 'На турнира';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'Играч на турнира';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count турнира',
+      one: '1 турнир',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'Цялата му кариера в националния отбор на една карта.';
+
+  @override
+  String get studioCardsTourFinish => 'Класиране';
 }

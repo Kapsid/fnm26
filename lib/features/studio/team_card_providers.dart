@@ -94,7 +94,7 @@ Confederation teamCardCupConfederationOf(
 
 /// Every continental championship in the save, its competition id to its
 /// confederation.
-Future<Map<int, Confederation>> _continentalCupsOf(
+Future<Map<int, Confederation>> teamCardContinentalCupsOf(
   CompetitionRepository comp,
   int careerId,
 ) async => {
@@ -115,6 +115,33 @@ Honour? teamCardHonourOf(TeamCardEdition edition, Iterable<Honour> honours) {
     if (same && h.year == edition.year) found = h;
   }
   return found;
+}
+
+/// The hosts of the championship [run] (one nation's matches there) is
+/// played in, the lead host first: where its first hosted match is played.
+/// Empty when not known.
+List<Nation> teamCardHostsOf(
+  List<Fixture> run, {
+  required List<Nation> nations,
+  required int seed,
+  Map<int, Confederation> cups = const {},
+}) {
+  final byId = {for (final n in nations) n.id: n};
+  for (final f in run) {
+    final v = venueForFixture(
+      fixture: f,
+      nations: nations,
+      seed: seed,
+      cycle: CareerService.cycleAt(f.date),
+      confederation: FinalsRounds.continental.contains(f.round)
+          ? cups[f.competitionId]
+          : null,
+    );
+    if (v.tournamentHostIds.isNotEmpty) {
+      return [for (final id in v.tournamentHostIds) ?byId[id]];
+    }
+  }
+  return const [];
 }
 
 /// Whether [round] is played in a finals' group.
@@ -225,7 +252,7 @@ teamCardEditionsProvider = FutureProvider.autoDispose<List<TeamCardEdition>>((
     careerId: pool.careerId,
     fixtures: fixtures,
     own: pool.nation.confederation,
-    cups: await _continentalCupsOf(comp, pool.careerId),
+    cups: await teamCardContinentalCupsOf(comp, pool.careerId),
   );
 });
 
@@ -268,7 +295,7 @@ teamCardDataProvider = FutureProvider.autoDispose
       final comp = ref.watch(competitionRepositoryProvider);
       // The championship's own confederation, never the manager's: a guest
       // of the South America Cup is not at his own continent's.
-      final cups = await _continentalCupsOf(comp, career.id);
+      final cups = await teamCardContinentalCupsOf(comp, career.id);
       final run = [
         for (final f in await comp.fixturesForNation(career.id, me.id))
           if (f.competitionId == edition.competitionId &&
@@ -285,25 +312,12 @@ teamCardDataProvider = FutureProvider.autoDispose
       ]..sort((a, b) => a.date.compareTo(b.date));
       if (run.isEmpty) return null;
 
-      // The hosts: where its first match is played.
-      var hosts = const <Nation>[];
-      for (final f in run) {
-        final v = venueForFixture(
-          fixture: f,
-          nations: nations,
-          seed: career.rngSeed,
-          cycle: CareerService.cycleAt(f.date),
-          confederation: FinalsRounds.continental.contains(f.round)
-              ? cups[f.competitionId]
-              : null,
-        );
-        if (v.tournamentHostIds.isNotEmpty) {
-          hosts = [
-            for (final id in v.tournamentHostIds) ?byId[id],
-          ];
-          break;
-        }
-      }
+      final hosts = teamCardHostsOf(
+        run,
+        nations: nations,
+        seed: career.rngSeed,
+        cups: cups,
+      );
 
       final honour = teamCardHonourOf(edition, await comp.honours(career.id));
       final finish = teamCardFinishOf(

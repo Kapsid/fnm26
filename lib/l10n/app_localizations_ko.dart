@@ -23923,4 +23923,51 @@ class AppLocalizationsKo extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return '$code 연장전 끝에 진출';
   }
+
+  @override
+  String get studioCardsTourEdition => '토너먼트 에디션';
+
+  @override
+  String get studioCardsTourBlurb =>
+      '한 본선 대회의 한 선수: 출전 경기, 골, 그리고 대표팀이 어디까지 갔는지.';
+
+  @override
+  String get studioCardsMakeCard => '카드 만들기';
+
+  @override
+  String get studioCardsTourNone => '아직 본선 대회가 없습니다';
+
+  @override
+  String get studioCardsTourTournament => '대회';
+
+  @override
+  String get studioCardsTourApps => '출전';
+
+  @override
+  String get studioCardsTourRating => '평점';
+
+  @override
+  String get studioCardsTourBestMatch => '베스트 매치';
+
+  @override
+  String get studioCardsTourAtTournament => '대회 기록';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => '대회 최우수 선수';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '대회 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint => '대표팀 경력 전체를 한 장의 카드에.';
+
+  @override
+  String get studioCardsTourFinish => '성적';
 }

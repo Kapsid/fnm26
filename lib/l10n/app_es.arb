@@ -6244,5 +6244,18 @@
   "matchTieRule": "Empate en el global: prórroga y luego penaltis",
   "matchTieThrough": "{code} se clasifica",
   "matchTieThroughPens": "{code} se clasifica en los penaltis {a}–{b}",
-  "matchTieThroughAet": "{code} se clasifica en la prórroga"
+  "matchTieThroughAet": "{code} se clasifica en la prórroga",
+  "studioCardsTourEdition": "Edición torneo",
+  "studioCardsTourBlurb": "Un jugador en una fase final: sus partidos, sus goles y hasta dónde llegó la selección.",
+  "studioCardsMakeCard": "Crear una carta",
+  "studioCardsTourNone": "Aún sin fase final",
+  "studioCardsTourTournament": "Torneo",
+  "studioCardsTourApps": "PJ",
+  "studioCardsTourRating": "Nota",
+  "studioCardsTourBestMatch": "Mejor partido",
+  "studioCardsTourAtTournament": "En el torneo",
+  "studioCardsTourPlayerOfTournament": "Jugador del torneo",
+  "studioCardsTourCount": "{count, plural, one{1 torneo} other{{count} torneos}}",
+  "studioCardsTourLegendHint": "Toda su carrera internacional en una carta.",
+  "studioCardsTourFinish": "Resultado"
 }
