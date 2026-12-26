@@ -444,8 +444,7 @@ Future<YTimeline> _feedOf(
   // Oldest first, so a streak counts the matches BEFORE it.
   final chronological = judged.reversed.toList();
   final meetings = <String, int>{};
-  var wins = 0;
-  var losses = 0;
+  var runs = noRuns;
   final contexts = <YContext>[];
   final incidentPosts = <YPost>[];
   final standingsSoFar = <ResultStanding>[];
@@ -453,10 +452,13 @@ Future<YTimeline> _feedOf(
   // can be toned by what was known on its own day.
   final datedStandings = <({DateTime date, ResultStanding standing})>[];
   for (final j in chronological) {
-    final won = j.scored > j.conceded;
-    final lost = j.scored < j.conceded;
-    wins = won ? wins + 1 : 0;
-    losses = lost ? losses + 1 : 0;
+    // The runs, read as the stats screen reads them: a tie settled on
+    // penalties is won or lost there, not drawn (see [nextRuns]).
+    runs = nextRuns(
+      runs,
+      won: j.shootoutWon ?? j.scored > j.conceded,
+      lost: j.shootoutWon == null ? j.scored < j.conceded : !j.shootoutWon!,
+    );
     final met = meetings.update(
       j.opponent,
       (v) => v + 1,
@@ -574,8 +576,10 @@ Future<YTimeline> _feedOf(
       match: match,
       scorerName: scorerName,
       scorerGoals: scorerGoals,
-      winStreak: wins,
-      lossStreak: losses,
+      winStreak: runs.wins,
+      lossStreak: runs.losses,
+      unbeatenRun: runs.unbeaten,
+      winlessRun: runs.winless,
       // A fixture the two have played several times over is not just
       // another game — the save's own history is what makes it a rivalry,
       // rather than a list of grudges written in advance.
@@ -595,6 +599,8 @@ Future<YTimeline> _feedOf(
       scorerGoals: last.scorerGoals,
       winStreak: last.winStreak,
       lossStreak: last.lossStreak,
+      unbeatenRun: last.unbeatenRun,
+      winlessRun: last.winlessRun,
       isRivalry: last.isRivalry,
       injuredNames: last.injuredNames,
       boardMood: await ref.watch(satisfactionProvider(careerId).future),

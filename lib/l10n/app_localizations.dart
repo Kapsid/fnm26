@@ -4581,6 +4581,12 @@ abstract class AppLocalizations {
   /// **'Longest winless run'**
   String get statsLongestWinless;
 
+  /// Stats screen label: the winning run the side is on now (its matches won in a row, up to the latest).
+  ///
+  /// In en, this message translates to:
+  /// **'Current winning run'**
+  String get statsCurrentWinRun;
+
   /// Stats screen label: Current unbeaten run
   ///
   /// In en, this message translates to:
@@ -8617,101 +8623,125 @@ abstract class AppLocalizations {
   /// **'Take {name} out of that and it is {goals} fewer and a very different afternoon.'**
   String yScorerStar7(String name, int goals);
 
-  /// Y post remarking on a run of wins. Variant 0.
+  /// Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 0.
   ///
   /// In en, this message translates to:
   /// **'{count} on the bounce. Whatever is being said in that dressing room, it is landing.'**
   String yWinStreak0(int count);
 
-  /// Y post remarking on a run of wins. Variant 1.
+  /// Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 1.
   ///
   /// In en, this message translates to:
   /// **'That is {count} straight. Sides do not stumble into runs like this.'**
   String yWinStreak1(int count);
 
-  /// Y post remarking on a run of wins. Variant 2.
+  /// Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 2.
   ///
   /// In en, this message translates to:
   /// **'{count} in a row and counting. The confidence is visible from the stands.'**
   String yWinStreak2(int count);
 
-  /// Y post remarking on a run of wins. Variant 3.
+  /// Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 3.
   ///
   /// In en, this message translates to:
-  /// **'No defeats in {count}. Ask anyone who has managed: that is the hard part.'**
+  /// **'{count} wins in a row. Ask anyone who has managed: that is the hard part.'**
   String yWinStreak3(int count);
 
-  /// Y post: winStreak, variant 4.
+  /// Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 4.
   ///
   /// In en, this message translates to:
   /// **'{count} in a row. Enjoy it while the fixtures are kind.'**
   String yWinStreak4(int count);
 
-  /// Y post: winStreak, variant 5.
+  /// Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 5.
   ///
   /// In en, this message translates to:
   /// **'{count} straight, and we have beaten nobody of consequence.'**
   String yWinStreak5(int count);
 
-  /// Y post: winStreak, variant 6.
+  /// Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 6.
   ///
   /// In en, this message translates to:
   /// **'A run of {count}. Ask me again when it is tested.'**
   String yWinStreak6(int count);
 
-  /// Y post: winStreak, variant 7.
+  /// Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 7.
   ///
   /// In en, this message translates to:
   /// **'{count} on the trot. Every side has one of these in them once.'**
   String yWinStreak7(int count);
 
-  /// Y post remarking on a run without a win. Variant 0.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} without a win now. At some point the excuses run out.'**
-  String yLossStreak0(int count);
-
-  /// Y post remarking on a run without a win. Variant 1.
+  /// Y post remarking on a run of straight defeats; {count} is the defeats in a row. Variant 0.
   ///
   /// In en, this message translates to:
   /// **'That is {count} in a row gone. This is not a blip any more.'**
-  String yLossStreak1(int count);
+  String yLossStreak0(int count);
 
-  /// Y post remarking on a run without a win. Variant 2.
+  /// Y post remarking on a run of straight defeats; {count} is the defeats in a row. Variant 1.
   ///
   /// In en, this message translates to:
   /// **'{count} straight defeats. Somebody has to answer for it.'**
-  String yLossStreak2(int count);
+  String yLossStreak1(int count);
 
-  /// Y post remarking on a run without a win. Variant 3.
-  ///
-  /// In en, this message translates to:
-  /// **'No wins in {count}. You can see it in how they play.'**
-  String yLossStreak3(int count);
-
-  /// Y post: lossStreak, variant 4.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} without a win and the same mistakes every week.'**
-  String yLossStreak4(int count);
-
-  /// Y post: lossStreak, variant 5.
+  /// Y post remarking on a run of straight defeats; {count} is the defeats in a row. Variant 2.
   ///
   /// In en, this message translates to:
   /// **'{count} in a row. Whatever is being tried, it is not working.'**
-  String yLossStreak5(int count);
+  String yLossStreak2(int count);
 
-  /// Y post: lossStreak, variant 6.
+  /// Y post remarking on a run of straight defeats; {count} is the defeats in a row. Variant 3.
   ///
   /// In en, this message translates to:
   /// **'{count} straight. This is a direction, not a dip.'**
-  String yLossStreak6(int count);
+  String yLossStreak3(int count);
 
-  /// Y post: lossStreak, variant 7.
+  /// Y post remarking on a run without a win that has draws in it; {count} is the matches without a win. Variant 0.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} without a win now. At some point the excuses run out.'**
+  String yWinlessRun0(int count);
+
+  /// Y post remarking on a run without a win that has draws in it; {count} is the matches without a win. Variant 1.
+  ///
+  /// In en, this message translates to:
+  /// **'No wins in {count}. You can see it in how they play.'**
+  String yWinlessRun1(int count);
+
+  /// Y post remarking on a run without a win that has draws in it; {count} is the matches without a win. Variant 2.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} without a win and the same mistakes every week.'**
+  String yWinlessRun2(int count);
+
+  /// Y post remarking on a run without a win that has draws in it; {count} is the matches without a win. Variant 3.
   ///
   /// In en, this message translates to:
   /// **'No wins in {count}, and nobody upstairs has said a word.'**
-  String yLossStreak7(int count);
+  String yWinlessRun3(int count);
+
+  /// Y post remarking on a run without a defeat that has draws in it; {count} is the matches unbeaten. Variant 0.
+  ///
+  /// In en, this message translates to:
+  /// **'Unbeaten in {count} now. Sides that are hard to beat are the ones that win things.'**
+  String yUnbeatenRun0(int count);
+
+  /// Y post remarking on a run without a defeat that has draws in it; {count} is the matches unbeaten. Variant 1.
+  ///
+  /// In en, this message translates to:
+  /// **'No defeats in {count}. Ask anyone who has managed: that is the hard part.'**
+  String yUnbeatenRun1(int count);
+
+  /// Y post remarking on a run without a defeat that has draws in it; {count} is the matches unbeaten. Variant 2.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} without a defeat, and too many of them draws to get carried away.'**
+  String yUnbeatenRun2(int count);
+
+  /// Y post remarking on a run without a defeat that has draws in it; {count} is the matches unbeaten. Variant 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Unbeaten in {count}. Not losing is not the same as winning.'**
+  String yUnbeatenRun3(int count);
 
   /// Y post about a result against a rival nation. Variant 0.
   ///

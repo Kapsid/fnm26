@@ -2668,6 +2668,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get statsLongestWinless => 'Leghosszabb győzelem nélküli sorozat';
 
   @override
+  String get statsCurrentWinRun => 'Jelenlegi győzelmi sorozat';
+
+  @override
   String get statsCurrentRun => 'Jelenlegi veretlenségi sorozat';
 
   @override
@@ -5526,7 +5529,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return '$count meccse veretlenek vagyunk. Kérdezd meg bármelyik edzőt: ez a nehéz rész.';
+    return '$count győzelem egymás után. Kérdezd meg bármelyik edzőt: ez a nehéz rész.';
   }
 
   @override
@@ -5551,42 +5554,62 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return 'Már $count meccse nyeretlenek vagyunk. Egyszer elfogynak a kifogások.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'Ez $count egymás után elúszott. Ez már nem kisiklás.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count vereség egymás után. Valakinek felelnie kell érte.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return '$count meccse nyeretlenek. Látszik a játékukon.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count meccse nyeretlenek, és minden héten ugyanazok a hibák.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count egymás után. Bármit próbálnak, nem működik.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count egymás után. Ez irány, nem hullámvölgy.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return 'Már $count meccse nyeretlenek vagyunk. Egyszer elfogynak a kifogások.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return '$count meccse nyeretlenek. Látszik a játékukon.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count meccse nyeretlenek, és minden héten ugyanazok a hibák.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return '$count meccse nincs győzelem, és fent senki nem szólt egy szót sem.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Már $count meccse veretlenek vagyunk. A nehezen legyőzhető csapatok nyernek trófeát.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return '$count meccse veretlenek vagyunk. Kérdezd meg bármelyik edzőt: ez a nehéz rész.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count meccse veretlenül, de túl sok a döntetlen ahhoz, hogy elszálljunk.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return '$count meccse veretlenek vagyunk. Nem kikapni nem ugyanaz, mint nyerni.';
   }
 
   @override

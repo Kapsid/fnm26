@@ -2671,6 +2671,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get statsLongestWinless => 'Pinakamahabang larong walang panalo';
 
   @override
+  String get statsCurrentWinRun => 'Kasalukuyang sunod na panalo';
+
+  @override
   String get statsCurrentRun => 'Kasalukuyang larong walang talo';
 
   @override
@@ -5539,7 +5542,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Walang talo sa $count. Itanong mo sa sinumang naging coach: iyan ang mahirap.';
+    return '$count sunod-sunod na panalo. Itanong mo sa sinumang naging coach: iyan ang mahirap.';
   }
 
   @override
@@ -5564,42 +5567,62 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '$count nang walang panalo. Darating ang oras na mauubusan ng dahilan.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return '$count sunod-sunod nang talo. Hindi na ito aberya lang.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count sunod-sunod na talo. May dapat sumagot dito.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'Walang panalo sa $count. Makikita mo sa laro nila.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count nang walang panalo at pare-parehong mali linggu-linggo.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count sunod-sunod. Anuman ang sinusubukan, hindi ito gumagana.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count magkakasunod. Direksyon ito, hindi lang pagbaba.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '$count nang walang panalo. Darating ang oras na mauubusan ng dahilan.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'Walang panalo sa $count. Makikita mo sa laro nila.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count nang walang panalo at pare-parehong mali linggu-linggo.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'Walang panalo sa $count, at walang nagsasalita sa itaas.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Walang talo sa $count na ngayon. Ang mga koponang mahirap talunin ang nag-uuwi ng tropeo.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Walang talo sa $count. Itanong mo sa sinumang naging coach: iyan ang mahirap.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count nang walang talo, pero sobrang dami ng tabla para magpakasaya.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Walang talo sa $count. Hindi pareho ang hindi matalo at ang manalo.';
   }
 
   @override

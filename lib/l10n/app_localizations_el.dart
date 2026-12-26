@@ -2715,6 +2715,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get statsLongestWinless => 'Μεγαλύτερο σερί χωρίς νίκη';
 
   @override
+  String get statsCurrentWinRun => 'Τρέχον σερί νικών';
+
+  @override
   String get statsCurrentRun => 'Τρέχον αήττητο σερί';
 
   @override
@@ -5584,7 +5587,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Αήττητοι σε $count. Ρώτα όποιον έχει προπονήσει: αυτό είναι το δύσκολο.';
+    return '$count νίκες στη σειρά. Ρώτα όποιον έχει προπονήσει: αυτό είναι το δύσκολο.';
   }
 
   @override
@@ -5609,42 +5612,62 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '$count χωρίς νίκη πλέον. Κάποια στιγμή οι δικαιολογίες τελειώνουν.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'Πάνε $count στη σειρά. Δεν είναι πια τυχαίο.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count συνεχόμενες ήττες. Κάποιος πρέπει να λογοδοτήσει.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'Καμία νίκη σε $count. Φαίνεται στον τρόπο που παίζουν.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count χωρίς νίκη και τα ίδια λάθη κάθε εβδομάδα.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count στη σειρά. Ό,τι κι αν δοκιμάζεται, δεν δουλεύει.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count συνεχόμενες. Αυτό είναι κατεύθυνση, όχι κάμψη.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '$count χωρίς νίκη πλέον. Κάποια στιγμή οι δικαιολογίες τελειώνουν.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'Καμία νίκη σε $count. Φαίνεται στον τρόπο που παίζουν.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count χωρίς νίκη και τα ίδια λάθη κάθε εβδομάδα.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'Καμία νίκη σε $count, και κανείς στον επάνω όροφο δεν είπε λέξη.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Αήττητοι σε $count πλέον. Οι ομάδες που δύσκολα χάνουν είναι αυτές που κερδίζουν τίτλους.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Αήττητοι σε $count. Ρώτα όποιον έχει προπονήσει: αυτό είναι το δύσκολο.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count χωρίς ήττα, αλλά με πάρα πολλές ισοπαλίες για να ενθουσιαζόμαστε.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Αήττητοι σε $count. Το να μη χάνεις δεν είναι το ίδιο με το να κερδίζεις.';
   }
 
   @override

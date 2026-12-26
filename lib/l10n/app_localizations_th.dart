@@ -2625,6 +2625,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get statsLongestWinless => 'ไม่ชนะติดต่อกันนานที่สุด';
 
   @override
+  String get statsCurrentWinRun => 'ชนะติดต่อกันขณะนี้';
+
+  @override
   String get statsCurrentRun => 'ไม่แพ้ติดต่อกันขณะนี้';
 
   @override
@@ -5465,7 +5468,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'ไม่แพ้ $count นัด ถามใครที่เคยคุมทีมก็ได้ นั่นคือส่วนที่ยาก';
+    return 'ชนะรวด $count นัด ถามใครที่เคยคุมทีมก็ได้ นั่นคือส่วนที่ยาก';
   }
 
   @override
@@ -5490,42 +5493,62 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return 'ไม่ชนะมา $count นัดแล้ว ถึงจุดหนึ่งข้ออ้างก็หมด';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'นั่นคือพังติดกัน $count นัด นี่ไม่ใช่แค่สะดุดแล้ว';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return 'แพ้รวด $count นัด ต้องมีใครรับผิดชอบ';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'ไม่ชนะ $count นัด ดูได้จากวิธีที่พวกเขาเล่น';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return 'ไม่ชนะ $count นัด และพลาดซ้ำเดิมทุกสัปดาห์';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count นัดติด อะไรที่ลองอยู่ มันไม่ได้ผล';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count นัดติด นี่คือทิศทาง ไม่ใช่แค่ช่วงขาลง';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return 'ไม่ชนะมา $count นัดแล้ว ถึงจุดหนึ่งข้ออ้างก็หมด';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'ไม่ชนะ $count นัด ดูได้จากวิธีที่พวกเขาเล่น';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return 'ไม่ชนะ $count นัด และพลาดซ้ำเดิมทุกสัปดาห์';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'ไม่ชนะ $count นัด และไม่มีใครข้างบนพูดอะไรสักคำ';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'ไม่แพ้มา $count นัดแล้ว ทีมที่เอาชนะยากคือทีมที่ได้แชมป์';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'ไม่แพ้ $count นัด ถามใครที่เคยคุมทีมก็ได้ นั่นคือส่วนที่ยาก';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return 'ไม่แพ้ $count นัด แต่เสมอเยอะเกินกว่าจะดีใจ';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'ไม่แพ้ $count นัด การไม่แพ้ไม่เหมือนกับการชนะ';
   }
 
   @override

@@ -2721,6 +2721,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statsLongestWinless => 'Plus longue série sans victoire';
 
   @override
+  String get statsCurrentWinRun => 'Série de victoires en cours';
+
+  @override
   String get statsCurrentRun => 'Série en cours sans défaite';
 
   @override
@@ -5608,7 +5611,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Invaincus depuis $count matchs. Demandez à n’importe quel entraîneur : c’est le plus dur.';
+    return '$count victoires d’affilée. Demandez à n’importe quel entraîneur : c’est le plus dur.';
   }
 
   @override
@@ -5633,42 +5636,62 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '$count matchs sans victoire. À un moment, les excuses s’épuisent.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'Ça fait $count de suite. Ce n’est plus un accident de parcours.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count défaites d’affilée. Quelqu’un doit rendre des comptes.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'Aucune victoire en $count matchs. Ça se voit dans leur jeu.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count matchs sans victoire et les mêmes erreurs chaque semaine.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count d’affilée. Quoi qu’on essaie, ça ne marche pas.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count de suite. C’est une tendance, pas un creux.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '$count matchs sans victoire. À un moment, les excuses s’épuisent.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'Aucune victoire en $count matchs. Ça se voit dans leur jeu.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count matchs sans victoire et les mêmes erreurs chaque semaine.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'Aucune victoire en $count matchs, et personne là-haut n’a dit un mot.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Invaincus depuis $count matchs. Les équipes difficiles à battre sont celles qui gagnent des titres.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Invaincus depuis $count matchs. Demandez à n’importe quel entraîneur : c’est le plus dur.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count matchs sans défaite, mais trop de nuls pour s’emballer.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Invaincus depuis $count matchs. Ne pas perdre, ce n’est pas gagner.';
   }
 
   @override

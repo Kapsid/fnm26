@@ -2720,6 +2720,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get statsLongestWinless => 'Най-дълга серия без победа';
 
   @override
+  String get statsCurrentWinRun => 'Текуща серия победи';
+
+  @override
   String get statsCurrentRun => 'Текуща серия без загуба';
 
   @override
@@ -5582,7 +5585,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Без загуба в $count. Питай всеки, който е треньор: това е трудната част.';
+    return 'Победи подред: $count. Питай всеки, който е треньор: това е трудната част.';
   }
 
   @override
@@ -5607,42 +5610,62 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '$count мача без победа. В един момент оправданията свършват.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'Това са $count подред, които отидоха. Вече не е случайност.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count поредни загуби. Някой трябва да отговаря за това.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'Няма победи в $count. Личи си как играят.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count без победа и същите грешки всяка седмица.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count подред. Каквото и да опитват, не работи.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count поредни. Това е посока, не спад.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '$count мача без победа. В един момент оправданията свършват.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'Няма победи в $count. Личи си как играят.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count без победа и същите грешки всяка седмица.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'Няма победи в $count, а горе никой не е казал дума.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Вече $count мача без загуба. Отборите, които трудно се побеждават, печелят трофеи.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Без загуба в $count. Питай всеки, който е треньор: това е трудната част.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count мача без загуба, но твърде много равенства, за да се въодушевяваме.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Без загуба в $count. Да не губиш не е същото като да печелиш.';
   }
 
   @override

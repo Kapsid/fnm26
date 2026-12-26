@@ -2651,6 +2651,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get statsLongestWinless => 'सबसे लंबा बिना जीत का सिलसिला';
 
   @override
+  String get statsCurrentWinRun => 'मौजूदा जीत का सिलसिला';
+
+  @override
   String get statsCurrentRun => 'मौजूदा अजेय सिलसिला';
 
   @override
@@ -5504,7 +5507,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return '$count मैचों में कोई हार नहीं। किसी भी कोच से पूछ लीजिए: यही सबसे मुश्किल है।';
+    return 'लगातार $count जीत। किसी भी कोच से पूछ लीजिए: यही सबसे मुश्किल है।';
   }
 
   @override
@@ -5529,42 +5532,62 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return 'अब $count मैचों से जीत नहीं। कभी तो बहाने ख़त्म होंगे।';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'लगातार $count हार गईं। अब यह एक चूक नहीं रही।';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return 'लगातार $count हार। इसका जवाब किसी को देना होगा।';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return '$count मैचों में जीत नहीं। उनके खेल में यह साफ़ दिखता है।';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count मैचों से जीत नहीं और हर हफ़्ते वही गलतियाँ।';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return 'लगातार $count। जो भी आज़माया जा रहा है, काम नहीं कर रहा।';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return 'लगातार $count। यह एक दिशा है, गिरावट का दौर नहीं।';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return 'अब $count मैचों से जीत नहीं। कभी तो बहाने ख़त्म होंगे।';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return '$count मैचों में जीत नहीं। उनके खेल में यह साफ़ दिखता है।';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count मैचों से जीत नहीं और हर हफ़्ते वही गलतियाँ।';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return '$count मैचों में जीत नहीं, और ऊपर किसी ने एक शब्द नहीं कहा।';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'अब $count मैचों से अजेय। जिन टीमों को हराना मुश्किल हो, वही ट्रॉफ़ी जीतती हैं।';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return '$count मैचों में कोई हार नहीं। किसी भी कोच से पूछ लीजिए: यही सबसे मुश्किल है।';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count मैचों में कोई हार नहीं, पर ड्रॉ इतने हैं कि बहुत ख़ुश होने की बात नहीं।';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return '$count मैचों से अजेय। न हारना और जीतना एक बात नहीं।';
   }
 
   @override

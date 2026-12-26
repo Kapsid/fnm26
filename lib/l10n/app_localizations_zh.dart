@@ -2607,6 +2607,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get statsLongestWinless => '最长不胜';
 
   @override
+  String get statsCurrentWinRun => '当前连胜';
+
+  @override
   String get statsCurrentRun => '当前不败场次';
 
   @override
@@ -5432,7 +5435,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return '连续$count场不败。问问任何当过主帅的人：这才是最难的。';
+    return '$count连胜。问问任何当过主帅的人：这才是最难的。';
   }
 
   @override
@@ -5457,42 +5460,62 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '已经$count场不胜了。借口总有用完的时候。';
+    return '连续$count场输球。这已经不是偶然了。';
   }
 
   @override
   String yLossStreak1(int count) {
-    return '连续$count场没赢。这已经不是偶然了。';
-  }
-
-  @override
-  String yLossStreak2(int count) {
     return '$count连败。必须有人为此负责。';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return '$count场不胜。从他们的踢法里就能看出来。';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count场不胜，每周都犯同样的错误。';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '连续$count场。不管在尝试什么，都没用。';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '连续$count场。这是趋势，不是低谷。';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '已经$count场不胜了。借口总有用完的时候。';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return '$count场不胜。从他们的踢法里就能看出来。';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count场不胜，每周都犯同样的错误。';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return '$count场不胜，高层一句话都没说。';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return '已经$count场不败了。难被击败的球队，才是拿冠军的球队。';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return '连续$count场不败。问问任何当过主帅的人：这才是最难的。';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count场不败，但平局太多，没什么好得意的。';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return '$count场不败。不输球不等于赢球。';
   }
 
   @override

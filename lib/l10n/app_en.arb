@@ -3902,6 +3902,10 @@
   "@statsLongestWinless": {
     "description": "Stats screen label: Longest winless run"
   },
+  "statsCurrentWinRun": "Current winning run",
+  "@statsCurrentWinRun": {
+    "description": "Stats screen label: the winning run the side is on now (its matches won in a row, up to the latest)."
+  },
   "statsCurrentRun": "Current unbeaten run",
   "@statsCurrentRun": {
     "description": "Stats screen label: Current unbeaten run"
@@ -9033,7 +9037,7 @@
   },
   "yWinStreak0": "{count} on the bounce. Whatever is being said in that dressing room, it is landing.",
   "@yWinStreak0": {
-    "description": "Y post remarking on a run of wins. Variant 0.",
+    "description": "Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 0.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -9042,7 +9046,7 @@
   },
   "yWinStreak1": "That is {count} straight. Sides do not stumble into runs like this.",
   "@yWinStreak1": {
-    "description": "Y post remarking on a run of wins. Variant 1.",
+    "description": "Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 1.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -9051,16 +9055,16 @@
   },
   "yWinStreak2": "{count} in a row and counting. The confidence is visible from the stands.",
   "@yWinStreak2": {
-    "description": "Y post remarking on a run of wins. Variant 2.",
+    "description": "Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 2.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "yWinStreak3": "No defeats in {count}. Ask anyone who has managed: that is the hard part.",
+  "yWinStreak3": "{count} wins in a row. Ask anyone who has managed: that is the hard part.",
   "@yWinStreak3": {
-    "description": "Y post remarking on a run of wins. Variant 3.",
+    "description": "Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 3.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -9069,7 +9073,7 @@
   },
   "yWinStreak4": "{count} in a row. Enjoy it while the fixtures are kind.",
   "@yWinStreak4": {
-    "description": "Y post: winStreak, variant 4.",
+    "description": "Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 4.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -9078,7 +9082,7 @@
   },
   "yWinStreak5": "{count} straight, and we have beaten nobody of consequence.",
   "@yWinStreak5": {
-    "description": "Y post: winStreak, variant 5.",
+    "description": "Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 5.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -9087,7 +9091,7 @@
   },
   "yWinStreak6": "A run of {count}. Ask me again when it is tested.",
   "@yWinStreak6": {
-    "description": "Y post: winStreak, variant 6.",
+    "description": "Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 6.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -9096,79 +9100,115 @@
   },
   "yWinStreak7": "{count} on the trot. Every side has one of these in them once.",
   "@yWinStreak7": {
-    "description": "Y post: winStreak, variant 7.",
+    "description": "Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 7.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "yLossStreak0": "{count} without a win now. At some point the excuses run out.",
+  "yLossStreak0": "That is {count} in a row gone. This is not a blip any more.",
   "@yLossStreak0": {
-    "description": "Y post remarking on a run without a win. Variant 0.",
+    "description": "Y post remarking on a run of straight defeats; {count} is the defeats in a row. Variant 0.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "yLossStreak1": "That is {count} in a row gone. This is not a blip any more.",
+  "yLossStreak1": "{count} straight defeats. Somebody has to answer for it.",
   "@yLossStreak1": {
-    "description": "Y post remarking on a run without a win. Variant 1.",
+    "description": "Y post remarking on a run of straight defeats; {count} is the defeats in a row. Variant 1.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "yLossStreak2": "{count} straight defeats. Somebody has to answer for it.",
+  "yLossStreak2": "{count} in a row. Whatever is being tried, it is not working.",
   "@yLossStreak2": {
-    "description": "Y post remarking on a run without a win. Variant 2.",
+    "description": "Y post remarking on a run of straight defeats; {count} is the defeats in a row. Variant 2.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "yLossStreak3": "No wins in {count}. You can see it in how they play.",
+  "yLossStreak3": "{count} straight. This is a direction, not a dip.",
   "@yLossStreak3": {
-    "description": "Y post remarking on a run without a win. Variant 3.",
+    "description": "Y post remarking on a run of straight defeats; {count} is the defeats in a row. Variant 3.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "yLossStreak4": "{count} without a win and the same mistakes every week.",
-  "@yLossStreak4": {
-    "description": "Y post: lossStreak, variant 4.",
+  "yWinlessRun0": "{count} without a win now. At some point the excuses run out.",
+  "@yWinlessRun0": {
+    "description": "Y post remarking on a run without a win that has draws in it; {count} is the matches without a win. Variant 0.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "yLossStreak5": "{count} in a row. Whatever is being tried, it is not working.",
-  "@yLossStreak5": {
-    "description": "Y post: lossStreak, variant 5.",
+  "yWinlessRun1": "No wins in {count}. You can see it in how they play.",
+  "@yWinlessRun1": {
+    "description": "Y post remarking on a run without a win that has draws in it; {count} is the matches without a win. Variant 1.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "yLossStreak6": "{count} straight. This is a direction, not a dip.",
-  "@yLossStreak6": {
-    "description": "Y post: lossStreak, variant 6.",
+  "yWinlessRun2": "{count} without a win and the same mistakes every week.",
+  "@yWinlessRun2": {
+    "description": "Y post remarking on a run without a win that has draws in it; {count} is the matches without a win. Variant 2.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "yLossStreak7": "No wins in {count}, and nobody upstairs has said a word.",
-  "@yLossStreak7": {
-    "description": "Y post: lossStreak, variant 7.",
+  "yWinlessRun3": "No wins in {count}, and nobody upstairs has said a word.",
+  "@yWinlessRun3": {
+    "description": "Y post remarking on a run without a win that has draws in it; {count} is the matches without a win. Variant 3.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yUnbeatenRun0": "Unbeaten in {count} now. Sides that are hard to beat are the ones that win things.",
+  "@yUnbeatenRun0": {
+    "description": "Y post remarking on a run without a defeat that has draws in it; {count} is the matches unbeaten. Variant 0.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yUnbeatenRun1": "No defeats in {count}. Ask anyone who has managed: that is the hard part.",
+  "@yUnbeatenRun1": {
+    "description": "Y post remarking on a run without a defeat that has draws in it; {count} is the matches unbeaten. Variant 1.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yUnbeatenRun2": "{count} without a defeat, and too many of them draws to get carried away.",
+  "@yUnbeatenRun2": {
+    "description": "Y post remarking on a run without a defeat that has draws in it; {count} is the matches unbeaten. Variant 2.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yUnbeatenRun3": "Unbeaten in {count}. Not losing is not the same as winning.",
+  "@yUnbeatenRun3": {
+    "description": "Y post remarking on a run without a defeat that has draws in it; {count} is the matches unbeaten. Variant 3.",
     "placeholders": {
       "count": {
         "type": "int"

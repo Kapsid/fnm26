@@ -2715,6 +2715,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get statsLongestWinless => 'Pisin voitoton putki';
 
   @override
+  String get statsCurrentWinRun => 'Nykyinen voittoputki';
+
+  @override
   String get statsCurrentRun => 'Nykyinen tappioton putki';
 
   @override
@@ -5597,7 +5600,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Ei tappiota $count ottelussa. Kysy keneltä tahansa valmentajalta: se on vaikein osa.';
+    return '$count voittoa putkeen. Kysy keneltä tahansa valmentajalta: se on vaikein osa.';
   }
 
   @override
@@ -5622,42 +5625,62 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '$count ottelua ilman voittoa. Jossain vaiheessa tekosyyt loppuvat.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return '$count peräkkäin menetetty. Tämä ei ole enää notkahdus.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count tappiota peräkkäin. Jonkun on vastattava tästä.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'Ei voittoa $count ottelussa. Sen näkee siitä, miten he pelaavat.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count ottelua ilman voittoa ja samat virheet joka viikko.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count putkeen. Mitä tahansa kokeillaankin, se ei toimi.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count peräkkäin. Tämä on suunta, ei notkahdus.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '$count ottelua ilman voittoa. Jossain vaiheessa tekosyyt loppuvat.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'Ei voittoa $count ottelussa. Sen näkee siitä, miten he pelaavat.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count ottelua ilman voittoa ja samat virheet joka viikko.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'Ei voittoa $count ottelussa, eikä kukaan ylhäällä ole sanonut sanaakaan.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Nyt $count ottelua ilman tappiota. Vaikeasti voitettavat joukkueet ne pokaaleja voittavat.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Ei tappiota $count ottelussa. Kysy keneltä tahansa valmentajalta: se on vaikein osa.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count ottelua ilman tappiota, mutta liikaa tasapelejä innostumiseen.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Ei tappiota $count ottelussa. Häviämättömyys ei ole sama asia kuin voittaminen.';
   }
 
   @override

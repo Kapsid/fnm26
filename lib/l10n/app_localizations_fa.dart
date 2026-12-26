@@ -2700,6 +2700,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get statsLongestWinless => 'طولانی‌ترین روند بدون برد';
 
   @override
+  String get statsCurrentWinRun => 'روند فعلی برد';
+
+  @override
   String get statsCurrentRun => 'روند فعلی بدون شکست';
 
   @override
@@ -5552,7 +5555,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return '$count بازی بدون شکست. از هر مربی‌ای بپرسید: سخت‌ترین بخش همین است.';
+    return '$count برد پیاپی. از هر مربی‌ای بپرسید: سخت‌ترین بخش همین است.';
   }
 
   @override
@@ -5577,42 +5580,62 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '$count بازی بدون برد. یک جایی بهانه‌ها تمام می‌شود.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return '$count بازی پیاپی از دست رفت. دیگر یک لغزش ساده نیست.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count شکست متوالی. یک نفر باید جواب بدهد.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return '$count بازی بدون برد. در بازی‌شان پیداست.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count بازی بدون برد و هر هفته همان اشتباه‌ها.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count پشت سر هم. هر چه امتحان می‌شود، جواب نمی‌دهد.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count پیاپی. این یک مسیر است، نه یک افت.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '$count بازی بدون برد. یک جایی بهانه‌ها تمام می‌شود.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return '$count بازی بدون برد. در بازی‌شان پیداست.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count بازی بدون برد و هر هفته همان اشتباه‌ها.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return '$count بازی بدون برد، و هیچ‌کس آن بالا حرفی نزده.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'حالا $count بازی بدون شکست. تیم‌هایی که سخت شکست می‌خورند، جام می‌برند.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return '$count بازی بدون شکست. از هر مربی‌ای بپرسید: سخت‌ترین بخش همین است.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count بازی بدون شکست، اما تساوی‌ها بیشتر از آن است که هیجان‌زده شویم.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return '$count بازی بدون شکست. نباختن با بردن یکی نیست.';
   }
 
   @override

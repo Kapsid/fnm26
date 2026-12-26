@@ -154,7 +154,8 @@ rolloverVerdictProvider = FutureProvider.autoDispose.family<RolloverVerdict?, in
   var beatenBy = 0;
   for (final o in outcomes) {
     if (!o.decided) continue;
-    final gap = o.actual - o.target;
+    // On the board's own ladder (see [objectiveRungs]), as its mood reads it.
+    final gap = objectiveRungs(o);
     if (gap > 0) beatenBy += gap;
   }
 

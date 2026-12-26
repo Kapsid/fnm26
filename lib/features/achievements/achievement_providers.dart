@@ -323,11 +323,16 @@ satisfactionProvider = FutureProvider.autoDispose.family<int, int>((
         result: (tier: o.tier, target: o.target, actual: o.actual),
         decided: o.decided,
         met: o.met,
+        rungs: o.rungs,
       ),
   ];
+  // Each with its distance from the brief on the rungs its tournament plays
+  // (see [objectiveRungs]): Oceania's championship has no round of 16 or
+  // quarter-finals to be charged for.
   final settled = [
     for (final o in graded)
-      if (o.decided || BoardSatisfaction.lockedIn(o.result)) o.result,
+      if (o.decided || BoardSatisfaction.lockedIn(o.result))
+        (result: o.result, rungs: o.rungs),
   ];
 
   // This cycle's games at finals whose brief is already locked in: they come
@@ -458,7 +463,7 @@ satisfactionProvider = FutureProvider.autoDispose.family<int, int>((
                 ),
                 honours: honours,
                 worldRank: ranking?.position[career.nationId],
-                objectives: settled,
+                gradedObjectives: settled,
                 // The board reads the room. A neutral public contributes
                 // exactly nothing, so the gauge only moves once the country
                 // has an opinion.

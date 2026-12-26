@@ -2664,6 +2664,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get statsLongestWinless => 'Rentetan tanpa menang terpanjang';
 
   @override
+  String get statsCurrentWinRun => 'Rentetan menang semasa';
+
+  @override
   String get statsCurrentRun => 'Rentetan tanpa kalah semasa';
 
   @override
@@ -5530,7 +5533,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Tanpa kalah dalam $count. Tanya sesiapa yang pernah menjadi jurulatih: itulah bahagian paling sukar.';
+    return '$count kemenangan berturut-turut. Tanya sesiapa yang pernah menjadi jurulatih: itulah bahagian paling sukar.';
   }
 
   @override
@@ -5555,42 +5558,62 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '$count tanpa kemenangan sekarang. Pada satu tahap alasan akan habis.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'Itu $count berturut-turut hilang. Ini bukan lagi kebetulan.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count kekalahan berturut-turut. Seseorang perlu bertanggungjawab.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'Tiada kemenangan dalam $count. Anda boleh nampak pada cara mereka bermain.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count tanpa kemenangan dan kesilapan yang sama setiap minggu.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count berturut-turut. Apa pun yang dicuba, ia tidak berkesan.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count berturut-turut. Ini satu hala tuju, bukan sekadar kemerosotan.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '$count tanpa kemenangan sekarang. Pada satu tahap alasan akan habis.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'Tiada kemenangan dalam $count. Anda boleh nampak pada cara mereka bermain.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count tanpa kemenangan dan kesilapan yang sama setiap minggu.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'Tiada kemenangan dalam $count, dan tiada siapa di atas berkata sepatah pun.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Kini tanpa kalah dalam $count perlawanan. Pasukan yang sukar ditewaskan ialah pasukan yang menjulang trofi.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Tanpa kalah dalam $count. Tanya sesiapa yang pernah menjadi jurulatih: itulah bahagian paling sukar.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count perlawanan tanpa kalah, tetapi terlalu banyak seri untuk terlalu gembira.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Tanpa kalah dalam $count. Tidak kalah tidak sama dengan menang.';
   }
 
   @override

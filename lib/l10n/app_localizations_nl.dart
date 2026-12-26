@@ -2714,6 +2714,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get statsLongestWinless => 'Langste reeks zonder winst';
 
   @override
+  String get statsCurrentWinRun => 'Huidige reeks zeges';
+
+  @override
   String get statsCurrentRun => 'Huidige reeks zonder nederlaag';
 
   @override
@@ -5577,7 +5580,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return '$count zonder nederlaag. Vraag het elke trainer: dat is het moeilijkste.';
+    return '$count zeges op rij. Vraag het elke trainer: dat is het moeilijkste.';
   }
 
   @override
@@ -5602,42 +5605,62 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return 'Nu $count zonder winst. Op een gegeven moment zijn de smoesjes op.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'Dat zijn er $count op rij weg. Dit is geen uitschieter meer.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count nederlagen achter elkaar. Iemand moet daar antwoord op geven.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return '$count zonder winst. Je ziet het aan hoe ze spelen.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count zonder winst en elke week dezelfde fouten.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count op rij. Wat er ook geprobeerd wordt, het werkt niet.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count achter elkaar. Dit is een richting, geen dipje.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return 'Nu $count zonder winst. Op een gegeven moment zijn de smoesjes op.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return '$count zonder winst. Je ziet het aan hoe ze spelen.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count zonder winst en elke week dezelfde fouten.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return '$count zonder winst, en niemand boven heeft een woord gezegd.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Nu $count duels zonder nederlaag. Teams die moeilijk te verslaan zijn, winnen prijzen.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return '$count zonder nederlaag. Vraag het elke trainer: dat is het moeilijkste.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count zonder nederlaag, maar te veel gelijke spelen om te gaan zweven.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return '$count zonder nederlaag. Niet verliezen is iets anders dan winnen.';
   }
 
   @override
