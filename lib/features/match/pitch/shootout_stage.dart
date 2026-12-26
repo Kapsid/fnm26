@@ -32,6 +32,8 @@ import 'package:fnm/features/match/pitch/crowd_painter.dart';
 import 'package:fnm/features/match/pitch/figure_director.dart';
 import 'package:fnm/features/match/pitch/figure_layer.dart';
 import 'package:fnm/features/match/pitch/figure_painter.dart';
+import 'package:fnm/features/match/pitch/net_ripple.dart';
+import 'package:fnm/features/match/pitch/penalty_net.dart';
 import 'package:fnm/features/match/pitch/referee_painter.dart';
 import 'package:fnm/features/match/pitch/token_painter.dart';
 
@@ -322,6 +324,10 @@ class ShootoutPainter extends CustomPainter {
   /// figure's motion.
   final Map<int, FigureMotion?> lastDrawn = {};
 
+  /// How far the last frame drew the net's mesh off its rest, at most, in
+  /// pixels (for tests): 0 when it hangs still.
+  double lastNetShift = 0;
+
   /// The camera stands this far behind the penalty spot, raised (see
   /// [_horizon] and [_goalBase]); the goal is then 33 m from it.
   static const double _back = 22;
@@ -354,13 +360,14 @@ class ShootoutPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     lastName = null;
     lastDrawn.clear();
+    lastNetShift = 0;
     final kick = stage.kick;
     if (kick == null) return;
     final k = kick.kick;
     final s = stage.seconds;
     final takerId = k.takerId;
     final foot = FigureDirector.footOf(takerId);
-    final f = ShootoutStaging.frameAt(
+    var f = ShootoutStaging.frameAt(
       kick,
       s,
       spill: stage.spill,
@@ -376,13 +383,28 @@ class ShootoutPainter extends CustomPainter {
 
     // The goal, back to front: the net (bulging on a goal), a ball in it,
     // then the frame.
-    final scored = k.result == KickResult.scored;
-    final since = s - ShootoutStaging.resultAt;
-    final hit = (
-      lat: ShootoutStaging.laneY(k.lane) - ShootoutStaging.goalY,
-      z: ShootoutStaging.laneHeight(k.lane),
-    );
-    _net(canvas, cam, scored && since > 0 ? hit : null, since, night);
+    // A goal dents the back netting (and the side netting, into a
+    // corner); its ball rides the bulge, then drops (see [PenaltyNet]).
+    final dent = PenaltyNet.dentOf(kick);
+    if (dent != null && stage.spill == null) {
+      final b = PenaltyNet.ballAt(dent, s);
+      if (b != null) {
+        f = ShootoutFrame(
+          taker: f.taker,
+          takerFacing: f.takerFacing,
+          ball: Offset2(
+            ShootoutStaging.goalX + b.back,
+            ShootoutStaging.goalY + b.lat,
+          ),
+          ballHeight: b.z,
+          keeper: f.keeper,
+          keeperHeight: f.keeperHeight,
+          struck: f.struck,
+          resultShown: f.resultShown,
+        );
+      }
+    }
+    _net(canvas, cam, dent, s, night);
     final ballD = f.ball.x - _camX;
     if (ballD > _goalDist) _ball(canvas, cam, f, night);
     _frame(canvas, cam);
@@ -923,31 +945,31 @@ class ShootoutPainter extends CustomPainter {
   }
 
   /// The net: the back, the two sides and the roof as a mesh in
-  /// perspective, the back pushed out where a goal [hit] it, a wave that
-  /// settles over a second and a half.
+  /// perspective. A goal's [dent] moves it [seconds] into the kick: the
+  /// back netting pushed out and drawn in round the ball, a ripple running
+  /// out through the mesh and settling within a second, the side netting
+  /// thrown out by a ball into its corner (see [PenaltyNet]).
   void _net(
     Canvas canvas,
     _Cam cam,
-    ({double lat, double z})? hit,
-    double since,
+    NetDent? dent,
+    double seconds,
     double night,
   ) {
     const g = _goalDist;
     const half = PitchDims.goalHalfWidth, bar = PitchDims.crossbarHeight;
-    final amp = hit == null ? 0.0 : 0.9 * math.exp(-since * 2.4);
-    // How far back a point of the back netting is pushed.
-    double bulge(double lat, double z) {
-      if (hit == null || amp < 0.01) return 0;
-      final dl = lat - hit.lat, dz = z - hit.z;
-      final r2 = dl * dl + dz * dz;
-      return amp *
-          math.exp(-r2 / 2.2) *
-          (0.65 + 0.35 * math.cos(since * 14 - math.sqrt(r2) * 2.5));
-    }
+    final moving =
+        dent != null &&
+        seconds > dent.impactAt &&
+        seconds < dent.impactAt + NetRipples.duration;
 
     double topAt(double u) => bar + (_netBackTop - bar) * u;
-    Offset back(double lat, double z) =>
-        cam.at(lat, z, g + _netDepth + bulge(lat, z));
+    Offset back(double lat, double z) {
+      if (!moving) return cam.at(lat, z, g + _netDepth);
+      final m = PenaltyNet.backAt(dent, lat, z, seconds);
+      return cam.at(lat + m.lat, z + m.z, g + _netDepth + m.back);
+    }
+
     // The back of the goal, a shade darker, so the mesh reads over it.
     final shade = Path()
       ..moveTo(back(-half, 0).dx, back(-half, 0).dy)
@@ -959,17 +981,38 @@ class ShootoutPainter extends CustomPainter {
       shade,
       Paint()..color = Colors.black.withValues(alpha: 0.16 + 0.12 * night),
     );
+    // The pocket the ball pushes in, a touch darker (flat, no glow).
+    final dark = PenaltyNet.shadeAt(dent, seconds);
+    if (dent != null && dark > 0.02) {
+      final c = back(dent.lat, dent.z);
+      final rad = (0.45 + 0.35 * dent.power) * cam.px(g + _netDepth);
+      canvas.drawOval(
+        Rect.fromCenter(center: c, width: rad * 2, height: rad * 1.7),
+        Paint()..color = Colors.black.withValues(alpha: 0.14 * dark),
+      );
+    }
     final mesh = Paint()
       ..color = Colors.white.withValues(alpha: 0.42)
       ..strokeWidth = 0.7
       ..style = PaintingStyle.stroke;
     const cols = 16, rows = 7, deep = 4;
+    // Moving, each line is drawn finely enough for the ripple to bend it.
+    final steps = moving ? 4 : 1;
+    if (moving) {
+      for (var j = 0; j <= rows; j++) {
+        for (var i = 0; i <= cols; i++) {
+          final l = -half + 2 * half * i / cols, z = _netBackTop * j / rows;
+          final off = (back(l, z) - cam.at(l, z, g + _netDepth)).distance;
+          lastNetShift = math.max(lastNetShift, off);
+        }
+      }
+    }
     // The back.
     for (var j = 0; j <= rows; j++) {
       final z = _netBackTop * j / rows;
       final path = Path();
-      for (var i = 0; i <= cols; i++) {
-        final q = back(-half + 2 * half * i / cols, z);
+      for (var i = 0; i <= cols * steps; i++) {
+        final q = back(-half + 2 * half * i / (cols * steps), z);
         i == 0 ? path.moveTo(q.dx, q.dy) : path.lineTo(q.dx, q.dy);
       }
       canvas.drawPath(path, mesh);
@@ -977,26 +1020,48 @@ class ShootoutPainter extends CustomPainter {
     for (var i = 0; i <= cols; i++) {
       final l = -half + 2 * half * i / cols;
       final path = Path();
-      for (var j = 0; j <= rows; j++) {
-        final q = back(l, _netBackTop * j / rows);
+      for (var j = 0; j <= rows * steps; j++) {
+        final q = back(l, _netBackTop * j / (rows * steps));
         j == 0 ? path.moveTo(q.dx, q.dy) : path.lineTo(q.dx, q.dy);
       }
       canvas.drawPath(path, mesh);
     }
-    // The sides and the roof, from the frame back to the back netting.
+    // The sides and the roof, from the frame back to the back netting. A
+    // side thrown out by a ball into its corner is drawn bent.
     for (final side in [-half, half]) {
+      final sign = side < 0 ? -1.0 : 1.0;
+      Offset at(double u, double z) {
+        final out = moving ? PenaltyNet.sideAt(dent, sign, u, z, seconds) : 0.0;
+        return cam.at(side + sign * out, z, g + _netDepth * u);
+      }
+
+      final bent = moving && dent.lat * sign > 0 && dent.sideShare > 0;
+      final n = bent ? 6 : 1;
+      if (bent) {
+        for (var k = 0; k <= 8; k++) {
+          final u = k / 8, z = topAt(u) * 0.5;
+          final off = (at(u, z) - cam.at(side, z, g + _netDepth * u)).distance;
+          lastNetShift = math.max(lastNetShift, off);
+        }
+      }
       for (var i = 0; i <= deep; i++) {
         final u = i / deep;
-        final d = g + _netDepth * u;
-        canvas.drawLine(cam.at(side, 0, d), cam.at(side, topAt(u), d), mesh);
+        final path = Path();
+        for (var k = 0; k <= n; k++) {
+          final q = at(u, topAt(u) * k / n);
+          k == 0 ? path.moveTo(q.dx, q.dy) : path.lineTo(q.dx, q.dy);
+        }
+        canvas.drawPath(path, mesh);
       }
       for (var j = 0; j <= rows; j++) {
         final v = j / rows;
-        canvas.drawLine(
-          cam.at(side, bar * v, g),
-          cam.at(side, _netBackTop * v, g + _netDepth),
-          mesh,
-        );
+        final path = Path();
+        for (var k = 0; k <= n; k++) {
+          final u = k / n;
+          final q = at(u, (bar + (_netBackTop - bar) * u) * v);
+          k == 0 ? path.moveTo(q.dx, q.dy) : path.lineTo(q.dx, q.dy);
+        }
+        canvas.drawPath(path, mesh);
       }
     }
     for (var i = 0; i <= deep; i++) {
