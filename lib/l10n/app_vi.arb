@@ -6244,5 +6244,18 @@
   "matchTieRule": "Hòa tổng tỉ số: hiệp phụ, rồi luân lưu",
   "matchTieThrough": "{code} đi tiếp",
   "matchTieThroughPens": "{code} đi tiếp sau luân lưu {a}–{b}",
-  "matchTieThroughAet": "{code} đi tiếp sau hiệp phụ"
+  "matchTieThroughAet": "{code} đi tiếp sau hiệp phụ",
+  "studioCardsTourEdition": "Phiên bản giải đấu",
+  "studioCardsTourBlurb": "Một cầu thủ tại một vòng chung kết: các trận đấu, bàn thắng và đội tuyển đã đi xa đến đâu.",
+  "studioCardsMakeCard": "Tạo thẻ",
+  "studioCardsTourNone": "Chưa có vòng chung kết",
+  "studioCardsTourTournament": "Giải đấu",
+  "studioCardsTourApps": "Trận",
+  "studioCardsTourRating": "Điểm",
+  "studioCardsTourBestMatch": "Trận hay nhất",
+  "studioCardsTourAtTournament": "Tại giải",
+  "studioCardsTourPlayerOfTournament": "Cầu thủ của giải",
+  "studioCardsTourCount": "{count, plural, other{{count} giải đấu}}",
+  "studioCardsTourLegendHint": "Toàn bộ sự nghiệp quốc tế của anh trên một thẻ.",
+  "studioCardsTourFinish": "Thành tích"
 }

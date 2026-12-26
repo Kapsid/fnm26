@@ -6244,5 +6244,18 @@
   "matchTieRule": "Likt sammenlagt: ekstraomganger, så straffespark",
   "matchTieThrough": "{code} går videre",
   "matchTieThroughPens": "{code} går videre på straffer {a}–{b}",
-  "matchTieThroughAet": "{code} går videre etter ekstraomganger"
+  "matchTieThroughAet": "{code} går videre etter ekstraomganger",
+  "studioCardsTourEdition": "Turneringsutgave",
+  "studioCardsTourBlurb": "Én spiller i ett sluttspill: kampene hans, målene hans og hvor langt landet kom.",
+  "studioCardsMakeCard": "Lag et kort",
+  "studioCardsTourNone": "Ingen sluttspill ennå",
+  "studioCardsTourTournament": "Turnering",
+  "studioCardsTourApps": "Kamper",
+  "studioCardsTourRating": "Karakter",
+  "studioCardsTourBestMatch": "Beste kamp",
+  "studioCardsTourAtTournament": "I turneringen",
+  "studioCardsTourPlayerOfTournament": "Turneringens spiller",
+  "studioCardsTourCount": "{count, plural, one{1 turnering} other{{count} turneringer}}",
+  "studioCardsTourLegendHint": "Hele landslagskarrieren hans på ett kort.",
+  "studioCardsTourFinish": "Plassering"
 }

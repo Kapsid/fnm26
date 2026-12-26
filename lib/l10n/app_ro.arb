@@ -6244,5 +6244,18 @@
   "matchTieRule": "Egalitate la general: prelungiri, apoi penalty-uri",
   "matchTieThrough": "{code} se califică",
   "matchTieThroughPens": "{code} se califică la penalty-uri {a}–{b}",
-  "matchTieThroughAet": "{code} se califică după prelungiri"
+  "matchTieThroughAet": "{code} se califică după prelungiri",
+  "studioCardsTourEdition": "Ediție turneu",
+  "studioCardsTourBlurb": "Un jucător la un turneu final: meciurile lui, golurile lui și până unde a ajuns naționala.",
+  "studioCardsMakeCard": "Creează un card",
+  "studioCardsTourNone": "Încă niciun turneu final",
+  "studioCardsTourTournament": "Turneu",
+  "studioCardsTourApps": "Meciuri",
+  "studioCardsTourRating": "Notă",
+  "studioCardsTourBestMatch": "Cel mai bun meci",
+  "studioCardsTourAtTournament": "La turneu",
+  "studioCardsTourPlayerOfTournament": "Jucătorul turneului",
+  "studioCardsTourCount": "{count, plural, one{1 turneu} few{{count} turnee} other{{count} de turnee}}",
+  "studioCardsTourLegendHint": "Toată cariera lui internațională pe un card.",
+  "studioCardsTourFinish": "Clasare"
 }

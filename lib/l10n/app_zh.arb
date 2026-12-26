@@ -6244,5 +6244,18 @@
   "matchTieRule": "总比分持平：加时赛，然后点球大战",
   "matchTieThrough": "{code} 晋级",
   "matchTieThroughPens": "{code} 点球 {a}–{b} 晋级",
-  "matchTieThroughAet": "{code} 加时晋级"
+  "matchTieThroughAet": "{code} 加时晋级",
+  "studioCardsTourEdition": "赛事版",
+  "studioCardsTourBlurb": "一名球员在一届决赛圈赛事中：他的比赛、进球，以及国家队走了多远。",
+  "studioCardsMakeCard": "制作卡片",
+  "studioCardsTourNone": "尚无决赛圈赛事",
+  "studioCardsTourTournament": "赛事",
+  "studioCardsTourApps": "出场",
+  "studioCardsTourRating": "评分",
+  "studioCardsTourBestMatch": "最佳比赛",
+  "studioCardsTourAtTournament": "赛事表现",
+  "studioCardsTourPlayerOfTournament": "赛事最佳球员",
+  "studioCardsTourCount": "{count, plural, other{{count} 届赛事}}",
+  "studioCardsTourLegendHint": "他的整个国家队生涯，尽在一张卡片。",
+  "studioCardsTourFinish": "成绩"
 }

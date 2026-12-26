@@ -6244,5 +6244,18 @@
   "matchTieRule": "In parità nel totale: supplementari, poi rigori",
   "matchTieThrough": "{code} passa il turno",
   "matchTieThroughPens": "{code} passa ai rigori {a}–{b}",
-  "matchTieThroughAet": "{code} passa dopo i supplementari"
+  "matchTieThroughAet": "{code} passa dopo i supplementari",
+  "studioCardsTourEdition": "Edizione torneo",
+  "studioCardsTourBlurb": "Un giocatore in una fase finale: le sue partite, i suoi gol e fin dove è arrivata la nazionale.",
+  "studioCardsMakeCard": "Crea una carta",
+  "studioCardsTourNone": "Nessuna fase finale ancora",
+  "studioCardsTourTournament": "Torneo",
+  "studioCardsTourApps": "Presenze",
+  "studioCardsTourRating": "Voto",
+  "studioCardsTourBestMatch": "Miglior partita",
+  "studioCardsTourAtTournament": "Al torneo",
+  "studioCardsTourPlayerOfTournament": "Giocatore del torneo",
+  "studioCardsTourCount": "{count, plural, one{1 torneo} other{{count} tornei}}",
+  "studioCardsTourLegendHint": "Tutta la sua carriera in nazionale su una carta.",
+  "studioCardsTourFinish": "Piazzamento"
 }

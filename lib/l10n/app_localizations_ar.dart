@@ -25022,4 +25022,57 @@ class AppLocalizationsAr extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return 'تأهل $code بعد الوقت الإضافي';
   }
+
+  @override
+  String get studioCardsTourEdition => 'إصدار البطولة';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'لاعب واحد في نهائيات بطولة واحدة: مبارياته وأهدافه وإلى أين وصل المنتخب.';
+
+  @override
+  String get studioCardsMakeCard => 'اصنع بطاقة';
+
+  @override
+  String get studioCardsTourNone => 'لا توجد نهائيات بعد';
+
+  @override
+  String get studioCardsTourTournament => 'البطولة';
+
+  @override
+  String get studioCardsTourApps => 'مباريات';
+
+  @override
+  String get studioCardsTourRating => 'التقييم';
+
+  @override
+  String get studioCardsTourBestMatch => 'أفضل مباراة';
+
+  @override
+  String get studioCardsTourAtTournament => 'في البطولة';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'لاعب البطولة';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count بطولة',
+      many: '$count بطولة',
+      few: '$count بطولات',
+      two: 'بطولتان',
+      one: 'بطولة واحدة',
+      zero: 'لا بطولات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'مسيرته الدولية كاملة على بطاقة واحدة.';
+
+  @override
+  String get studioCardsTourFinish => 'المركز';
 }

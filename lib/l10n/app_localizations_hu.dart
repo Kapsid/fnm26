@@ -24640,4 +24640,53 @@ class AppLocalizationsHu extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return '$code hosszabbítás után továbbjut';
   }
+
+  @override
+  String get studioCardsTourEdition => 'Tornakiadás';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'Egy játékos egy zárótornán: a meccsei, a góljai és hogy meddig jutott a válogatott.';
+
+  @override
+  String get studioCardsMakeCard => 'Kártya készítése';
+
+  @override
+  String get studioCardsTourNone => 'Még nincs zárótorna';
+
+  @override
+  String get studioCardsTourTournament => 'Torna';
+
+  @override
+  String get studioCardsTourApps => 'Meccsek';
+
+  @override
+  String get studioCardsTourRating => 'Osztályzat';
+
+  @override
+  String get studioCardsTourBestMatch => 'Legjobb meccs';
+
+  @override
+  String get studioCardsTourAtTournament => 'A tornán';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'A torna játékosa';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count torna',
+      one: '1 torna',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'A teljes válogatott pályafutása egy kártyán.';
+
+  @override
+  String get studioCardsTourFinish => 'Helyezés';
 }

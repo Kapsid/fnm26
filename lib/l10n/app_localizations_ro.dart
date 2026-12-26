@@ -25150,4 +25150,54 @@ class AppLocalizationsRo extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return '$code se califică după prelungiri';
   }
+
+  @override
+  String get studioCardsTourEdition => 'Ediție turneu';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'Un jucător la un turneu final: meciurile lui, golurile lui și până unde a ajuns naționala.';
+
+  @override
+  String get studioCardsMakeCard => 'Creează un card';
+
+  @override
+  String get studioCardsTourNone => 'Încă niciun turneu final';
+
+  @override
+  String get studioCardsTourTournament => 'Turneu';
+
+  @override
+  String get studioCardsTourApps => 'Meciuri';
+
+  @override
+  String get studioCardsTourRating => 'Notă';
+
+  @override
+  String get studioCardsTourBestMatch => 'Cel mai bun meci';
+
+  @override
+  String get studioCardsTourAtTournament => 'La turneu';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'Jucătorul turneului';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de turnee',
+      few: '$count turnee',
+      one: '1 turneu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'Toată cariera lui internațională pe un card.';
+
+  @override
+  String get studioCardsTourFinish => 'Clasare';
 }

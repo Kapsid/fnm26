@@ -24831,4 +24831,53 @@ class AppLocalizationsEl extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return 'Προκρίνεται η $code στην παράταση';
   }
+
+  @override
+  String get studioCardsTourEdition => 'Έκδοση τουρνουά';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'Ένας παίκτης σε μία τελική φάση: οι αγώνες του, τα γκολ του και πόσο μακριά έφτασε η εθνική.';
+
+  @override
+  String get studioCardsMakeCard => 'Φτιάξε κάρτα';
+
+  @override
+  String get studioCardsTourNone => 'Καμία τελική φάση ακόμη';
+
+  @override
+  String get studioCardsTourTournament => 'Τουρνουά';
+
+  @override
+  String get studioCardsTourApps => 'Συμμ.';
+
+  @override
+  String get studioCardsTourRating => 'Βαθμός';
+
+  @override
+  String get studioCardsTourBestMatch => 'Καλύτερος αγώνας';
+
+  @override
+  String get studioCardsTourAtTournament => 'Στο τουρνουά';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'Παίκτης του τουρνουά';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count τουρνουά',
+      one: '1 τουρνουά',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'Όλη η διεθνής καριέρα του σε μία κάρτα.';
+
+  @override
+  String get studioCardsTourFinish => 'Πορεία';
 }

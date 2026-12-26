@@ -6244,5 +6244,18 @@
   "matchTieRule": "Нічия за сумою: додатковий час, потім пенальті",
   "matchTieThrough": "Проходить {code}",
   "matchTieThroughPens": "Проходить {code} у серії пенальті {a}–{b}",
-  "matchTieThroughAet": "Проходить {code} після додаткового часу"
+  "matchTieThroughAet": "Проходить {code} після додаткового часу",
+  "studioCardsTourEdition": "Турнірне видання",
+  "studioCardsTourBlurb": "Один гравець на одному фінальному турнірі: його матчі, голи і як далеко пройшла збірна.",
+  "studioCardsMakeCard": "Створити картку",
+  "studioCardsTourNone": "Фінальних турнірів поки немає",
+  "studioCardsTourTournament": "Турнір",
+  "studioCardsTourApps": "Матчі",
+  "studioCardsTourRating": "Оцінка",
+  "studioCardsTourBestMatch": "Найкращий матч",
+  "studioCardsTourAtTournament": "На турнірі",
+  "studioCardsTourPlayerOfTournament": "Гравець турніру",
+  "studioCardsTourCount": "{count, plural, one{{count} турнір} few{{count} турніри} many{{count} турнірів} other{{count} турніру}}",
+  "studioCardsTourLegendHint": "Уся його кар'єра у збірній на одній картці.",
+  "studioCardsTourFinish": "Підсумок"
 }

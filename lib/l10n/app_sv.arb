@@ -6244,5 +6244,18 @@
   "matchTieRule": "Lika totalt: förlängning, sedan straffar",
   "matchTieThrough": "{code} går vidare",
   "matchTieThroughPens": "{code} går vidare på straffar {a}–{b}",
-  "matchTieThroughAet": "{code} går vidare efter förlängning"
+  "matchTieThroughAet": "{code} går vidare efter förlängning",
+  "studioCardsTourEdition": "Turneringsutgåva",
+  "studioCardsTourBlurb": "En spelare i ett slutspel: hans matcher, hans mål och hur långt landet nådde.",
+  "studioCardsMakeCard": "Skapa ett kort",
+  "studioCardsTourNone": "Inget slutspel än",
+  "studioCardsTourTournament": "Turnering",
+  "studioCardsTourApps": "Matcher",
+  "studioCardsTourRating": "Betyg",
+  "studioCardsTourBestMatch": "Bästa match",
+  "studioCardsTourAtTournament": "I turneringen",
+  "studioCardsTourPlayerOfTournament": "Turneringens spelare",
+  "studioCardsTourCount": "{count, plural, one{1 turnering} other{{count} turneringar}}",
+  "studioCardsTourLegendHint": "Hela hans landslagskarriär på ett kort.",
+  "studioCardsTourFinish": "Placering"
 }

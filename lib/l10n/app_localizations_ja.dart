@@ -23855,4 +23855,50 @@ class AppLocalizationsJa extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return '$codeが延長戦で勝ち抜け';
   }
+
+  @override
+  String get studioCardsTourEdition => '大会エディション';
+
+  @override
+  String get studioCardsTourBlurb => 'ひとつの本大会でのひとりの選手：出場試合、ゴール、代表の到達ラウンド。';
+
+  @override
+  String get studioCardsMakeCard => 'カードを作る';
+
+  @override
+  String get studioCardsTourNone => '本大会出場はまだありません';
+
+  @override
+  String get studioCardsTourTournament => '大会';
+
+  @override
+  String get studioCardsTourApps => '出場';
+
+  @override
+  String get studioCardsTourRating => '評価';
+
+  @override
+  String get studioCardsTourBestMatch => 'ベストマッチ';
+
+  @override
+  String get studioCardsTourAtTournament => '大会での成績';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => '大会最優秀選手';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count大会',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint => '代表でのキャリアすべてを1枚のカードに。';
+
+  @override
+  String get studioCardsTourFinish => '成績';
 }

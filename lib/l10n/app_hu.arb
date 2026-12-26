@@ -6244,5 +6244,18 @@
   "matchTieRule": "Összesítésben döntetlen: hosszabbítás, majd tizenegyesek",
   "matchTieThrough": "{code} továbbjut",
   "matchTieThroughPens": "{code} tizenegyesekkel továbbjut {a}–{b}",
-  "matchTieThroughAet": "{code} hosszabbítás után továbbjut"
+  "matchTieThroughAet": "{code} hosszabbítás után továbbjut",
+  "studioCardsTourEdition": "Tornakiadás",
+  "studioCardsTourBlurb": "Egy játékos egy zárótornán: a meccsei, a góljai és hogy meddig jutott a válogatott.",
+  "studioCardsMakeCard": "Kártya készítése",
+  "studioCardsTourNone": "Még nincs zárótorna",
+  "studioCardsTourTournament": "Torna",
+  "studioCardsTourApps": "Meccsek",
+  "studioCardsTourRating": "Osztályzat",
+  "studioCardsTourBestMatch": "Legjobb meccs",
+  "studioCardsTourAtTournament": "A tornán",
+  "studioCardsTourPlayerOfTournament": "A torna játékosa",
+  "studioCardsTourCount": "{count, plural, one{1 torna} other{{count} torna}}",
+  "studioCardsTourLegendHint": "A teljes válogatott pályafutása egy kártyán.",
+  "studioCardsTourFinish": "Helyezés"
 }

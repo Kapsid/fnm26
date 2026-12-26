@@ -24314,4 +24314,53 @@ class AppLocalizationsTh extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return '$code ผ่านเข้ารอบหลังต่อเวลาพิเศษ';
   }
+
+  @override
+  String get studioCardsTourEdition => 'รุ่นทัวร์นาเมนต์';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'ผู้เล่นหนึ่งคนในทัวร์นาเมนต์รอบสุดท้ายหนึ่งรายการ: นัดที่ลงเล่น ประตู และทีมชาติไปได้ไกลแค่ไหน';
+
+  @override
+  String get studioCardsMakeCard => 'สร้างการ์ด';
+
+  @override
+  String get studioCardsTourNone => 'ยังไม่มีทัวร์นาเมนต์รอบสุดท้าย';
+
+  @override
+  String get studioCardsTourTournament => 'ทัวร์นาเมนต์';
+
+  @override
+  String get studioCardsTourApps => 'นัด';
+
+  @override
+  String get studioCardsTourRating => 'คะแนน';
+
+  @override
+  String get studioCardsTourBestMatch => 'นัดที่ดีที่สุด';
+
+  @override
+  String get studioCardsTourAtTournament => 'ในทัวร์นาเมนต์';
+
+  @override
+  String get studioCardsTourPlayerOfTournament =>
+      'ผู้เล่นยอดเยี่ยมของทัวร์นาเมนต์';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ทัวร์นาเมนต์',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'อาชีพทีมชาติทั้งหมดของเขาบนการ์ดใบเดียว';
+
+  @override
+  String get studioCardsTourFinish => 'ผลงาน';
 }

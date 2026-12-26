@@ -6244,5 +6244,18 @@
   "matchTieRule": "合計同点なら延長戦、その後PK戦",
   "matchTieThrough": "{code}が勝ち抜け",
   "matchTieThroughPens": "{code}がPK戦{a}–{b}で勝ち抜け",
-  "matchTieThroughAet": "{code}が延長戦で勝ち抜け"
+  "matchTieThroughAet": "{code}が延長戦で勝ち抜け",
+  "studioCardsTourEdition": "大会エディション",
+  "studioCardsTourBlurb": "ひとつの本大会でのひとりの選手：出場試合、ゴール、代表の到達ラウンド。",
+  "studioCardsMakeCard": "カードを作る",
+  "studioCardsTourNone": "本大会出場はまだありません",
+  "studioCardsTourTournament": "大会",
+  "studioCardsTourApps": "出場",
+  "studioCardsTourRating": "評価",
+  "studioCardsTourBestMatch": "ベストマッチ",
+  "studioCardsTourAtTournament": "大会での成績",
+  "studioCardsTourPlayerOfTournament": "大会最優秀選手",
+  "studioCardsTourCount": "{count, plural, other{{count}大会}}",
+  "studioCardsTourLegendHint": "代表でのキャリアすべてを1枚のカードに。",
+  "studioCardsTourFinish": "成績"
 }

@@ -25045,4 +25045,55 @@ class AppLocalizationsUk extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return 'Проходить $code після додаткового часу';
   }
+
+  @override
+  String get studioCardsTourEdition => 'Турнірне видання';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'Один гравець на одному фінальному турнірі: його матчі, голи і як далеко пройшла збірна.';
+
+  @override
+  String get studioCardsMakeCard => 'Створити картку';
+
+  @override
+  String get studioCardsTourNone => 'Фінальних турнірів поки немає';
+
+  @override
+  String get studioCardsTourTournament => 'Турнір';
+
+  @override
+  String get studioCardsTourApps => 'Матчі';
+
+  @override
+  String get studioCardsTourRating => 'Оцінка';
+
+  @override
+  String get studioCardsTourBestMatch => 'Найкращий матч';
+
+  @override
+  String get studioCardsTourAtTournament => 'На турнірі';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'Гравець турніру';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count турніру',
+      many: '$count турнірів',
+      few: '$count турніри',
+      one: '$count турнір',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'Уся його кар\'єра у збірній на одній картці.';
+
+  @override
+  String get studioCardsTourFinish => 'Підсумок';
 }

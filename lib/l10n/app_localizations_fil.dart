@@ -24748,4 +24748,53 @@ class AppLocalizationsFil extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return 'Pasok ang $code matapos ang extra time';
   }
+
+  @override
+  String get studioCardsTourEdition => 'Tournament edition';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'Isang manlalaro sa isang finals tournament: ang kanyang mga laro, mga gol at gaano kalayo ang narating ng bansa.';
+
+  @override
+  String get studioCardsMakeCard => 'Gumawa ng card';
+
+  @override
+  String get studioCardsTourNone => 'Wala pang finals tournament';
+
+  @override
+  String get studioCardsTourTournament => 'Torneo';
+
+  @override
+  String get studioCardsTourApps => 'Laro';
+
+  @override
+  String get studioCardsTourRating => 'Rating';
+
+  @override
+  String get studioCardsTourBestMatch => 'Pinakamahusay na laro';
+
+  @override
+  String get studioCardsTourAtTournament => 'Sa torneo';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'Manlalaro ng Torneo';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count torneo',
+      one: '1 torneo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'Ang buong international career niya sa isang card.';
+
+  @override
+  String get studioCardsTourFinish => 'Tinapos';
 }

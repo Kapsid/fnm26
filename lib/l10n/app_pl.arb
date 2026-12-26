@@ -6244,5 +6244,18 @@
   "matchTieRule": "Remis w dwumeczu: dogrywka, potem rzuty karne",
   "matchTieThrough": "Awans: {code}",
   "matchTieThroughPens": "Awans: {code}, karne {a}–{b}",
-  "matchTieThroughAet": "Awans: {code} po dogrywce"
+  "matchTieThroughAet": "Awans: {code} po dogrywce",
+  "studioCardsTourEdition": "Edycja turniejowa",
+  "studioCardsTourBlurb": "Jeden zawodnik na jednym turnieju finałowym: jego mecze, gole i jak daleko zaszła reprezentacja.",
+  "studioCardsMakeCard": "Stwórz kartę",
+  "studioCardsTourNone": "Jeszcze bez turnieju finałowego",
+  "studioCardsTourTournament": "Turniej",
+  "studioCardsTourApps": "Mecze",
+  "studioCardsTourRating": "Ocena",
+  "studioCardsTourBestMatch": "Najlepszy mecz",
+  "studioCardsTourAtTournament": "Na turnieju",
+  "studioCardsTourPlayerOfTournament": "Zawodnik turnieju",
+  "studioCardsTourCount": "{count, plural, one{1 turniej} few{{count} turnieje} many{{count} turniejów} other{{count} turnieju}}",
+  "studioCardsTourLegendHint": "Cała jego kariera reprezentacyjna na jednej karcie.",
+  "studioCardsTourFinish": "Wynik"
 }

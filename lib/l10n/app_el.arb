@@ -6244,5 +6244,18 @@
   "matchTieRule": "Ισοπαλία στο σύνολο: παράταση, μετά πέναλτι",
   "matchTieThrough": "Προκρίνεται η {code}",
   "matchTieThroughPens": "Προκρίνεται η {code} στα πέναλτι {a}–{b}",
-  "matchTieThroughAet": "Προκρίνεται η {code} στην παράταση"
+  "matchTieThroughAet": "Προκρίνεται η {code} στην παράταση",
+  "studioCardsTourEdition": "Έκδοση τουρνουά",
+  "studioCardsTourBlurb": "Ένας παίκτης σε μία τελική φάση: οι αγώνες του, τα γκολ του και πόσο μακριά έφτασε η εθνική.",
+  "studioCardsMakeCard": "Φτιάξε κάρτα",
+  "studioCardsTourNone": "Καμία τελική φάση ακόμη",
+  "studioCardsTourTournament": "Τουρνουά",
+  "studioCardsTourApps": "Συμμ.",
+  "studioCardsTourRating": "Βαθμός",
+  "studioCardsTourBestMatch": "Καλύτερος αγώνας",
+  "studioCardsTourAtTournament": "Στο τουρνουά",
+  "studioCardsTourPlayerOfTournament": "Παίκτης του τουρνουά",
+  "studioCardsTourCount": "{count, plural, one{1 τουρνουά} other{{count} τουρνουά}}",
+  "studioCardsTourLegendHint": "Όλη η διεθνής καριέρα του σε μία κάρτα.",
+  "studioCardsTourFinish": "Πορεία"
 }

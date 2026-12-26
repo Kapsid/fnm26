@@ -6244,5 +6244,18 @@
   "matchTieRule": "Empate no agregado: prorrogação e depois pênaltis",
   "matchTieThrough": "{code} se classifica",
   "matchTieThroughPens": "{code} se classifica nos pênaltis {a}–{b}",
-  "matchTieThroughAet": "{code} se classifica na prorrogação"
+  "matchTieThroughAet": "{code} se classifica na prorrogação",
+  "studioCardsTourEdition": "Edição torneio",
+  "studioCardsTourBlurb": "Um jogador numa fase final: os seus jogos, os seus golos e até onde chegou a seleção.",
+  "studioCardsMakeCard": "Criar uma carta",
+  "studioCardsTourNone": "Ainda sem fase final",
+  "studioCardsTourTournament": "Torneio",
+  "studioCardsTourApps": "Jogos",
+  "studioCardsTourRating": "Nota",
+  "studioCardsTourBestMatch": "Melhor jogo",
+  "studioCardsTourAtTournament": "No torneio",
+  "studioCardsTourPlayerOfTournament": "Jogador do torneio",
+  "studioCardsTourCount": "{count, plural, one{1 torneio} other{{count} torneios}}",
+  "studioCardsTourLegendHint": "Toda a sua carreira internacional numa carta.",
+  "studioCardsTourFinish": "Classificação"
 }

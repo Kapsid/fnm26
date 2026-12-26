@@ -6244,5 +6244,18 @@
   "matchTieRule": "สกอร์รวมเสมอ: ต่อเวลาพิเศษ แล้วดวลจุดโทษ",
   "matchTieThrough": "{code} ผ่านเข้ารอบ",
   "matchTieThroughPens": "{code} ผ่านเข้ารอบด้วยการดวลจุดโทษ {a}–{b}",
-  "matchTieThroughAet": "{code} ผ่านเข้ารอบหลังต่อเวลาพิเศษ"
+  "matchTieThroughAet": "{code} ผ่านเข้ารอบหลังต่อเวลาพิเศษ",
+  "studioCardsTourEdition": "รุ่นทัวร์นาเมนต์",
+  "studioCardsTourBlurb": "ผู้เล่นหนึ่งคนในทัวร์นาเมนต์รอบสุดท้ายหนึ่งรายการ: นัดที่ลงเล่น ประตู และทีมชาติไปได้ไกลแค่ไหน",
+  "studioCardsMakeCard": "สร้างการ์ด",
+  "studioCardsTourNone": "ยังไม่มีทัวร์นาเมนต์รอบสุดท้าย",
+  "studioCardsTourTournament": "ทัวร์นาเมนต์",
+  "studioCardsTourApps": "นัด",
+  "studioCardsTourRating": "คะแนน",
+  "studioCardsTourBestMatch": "นัดที่ดีที่สุด",
+  "studioCardsTourAtTournament": "ในทัวร์นาเมนต์",
+  "studioCardsTourPlayerOfTournament": "ผู้เล่นยอดเยี่ยมของทัวร์นาเมนต์",
+  "studioCardsTourCount": "{count, plural, other{{count} ทัวร์นาเมนต์}}",
+  "studioCardsTourLegendHint": "อาชีพทีมชาติทั้งหมดของเขาบนการ์ดใบเดียว",
+  "studioCardsTourFinish": "ผลงาน"
 }

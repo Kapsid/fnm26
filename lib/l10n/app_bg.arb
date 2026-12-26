@@ -6244,5 +6244,18 @@
   "matchTieRule": "При равенство: продължения, после дузпи",
   "matchTieThrough": "{code} продължава",
   "matchTieThroughPens": "{code} продължава след дузпи {a}–{b}",
-  "matchTieThroughAet": "{code} продължава след продължения"
+  "matchTieThroughAet": "{code} продължава след продължения",
+  "studioCardsTourEdition": "Турнирно издание",
+  "studioCardsTourBlurb": "Един играч на един финален турнир: мачовете му, головете му и докъде стигна отборът.",
+  "studioCardsMakeCard": "Създай карта",
+  "studioCardsTourNone": "Още няма финален турнир",
+  "studioCardsTourTournament": "Турнир",
+  "studioCardsTourApps": "Мачове",
+  "studioCardsTourRating": "Оценка",
+  "studioCardsTourBestMatch": "Най-добър мач",
+  "studioCardsTourAtTournament": "На турнира",
+  "studioCardsTourPlayerOfTournament": "Играч на турнира",
+  "studioCardsTourCount": "{count, plural, one{1 турнир} other{{count} турнира}}",
+  "studioCardsTourLegendHint": "Цялата му кариера в националния отбор на една карта.",
+  "studioCardsTourFinish": "Класиране"
 }

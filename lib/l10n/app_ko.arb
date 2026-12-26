@@ -6244,5 +6244,18 @@
   "matchTieRule": "합계 동점: 연장전 후 승부차기",
   "matchTieThrough": "{code} 진출",
   "matchTieThroughPens": "{code} 승부차기 {a}–{b} 진출",
-  "matchTieThroughAet": "{code} 연장전 끝에 진출"
+  "matchTieThroughAet": "{code} 연장전 끝에 진출",
+  "studioCardsTourEdition": "토너먼트 에디션",
+  "studioCardsTourBlurb": "한 본선 대회의 한 선수: 출전 경기, 골, 그리고 대표팀이 어디까지 갔는지.",
+  "studioCardsMakeCard": "카드 만들기",
+  "studioCardsTourNone": "아직 본선 대회가 없습니다",
+  "studioCardsTourTournament": "대회",
+  "studioCardsTourApps": "출전",
+  "studioCardsTourRating": "평점",
+  "studioCardsTourBestMatch": "베스트 매치",
+  "studioCardsTourAtTournament": "대회 기록",
+  "studioCardsTourPlayerOfTournament": "대회 최우수 선수",
+  "studioCardsTourCount": "{count, plural, other{대회 {count}개}}",
+  "studioCardsTourLegendHint": "대표팀 경력 전체를 한 장의 카드에.",
+  "studioCardsTourFinish": "성적"
 }

@@ -24909,4 +24909,53 @@ class AppLocalizationsFr extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return '$code se qualifie après prolongation';
   }
+
+  @override
+  String get studioCardsTourEdition => 'Édition tournoi';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'Un joueur lors d\'une phase finale : ses matchs, ses buts et le parcours de la sélection.';
+
+  @override
+  String get studioCardsMakeCard => 'Créer une carte';
+
+  @override
+  String get studioCardsTourNone => 'Aucune phase finale pour l\'instant';
+
+  @override
+  String get studioCardsTourTournament => 'Tournoi';
+
+  @override
+  String get studioCardsTourApps => 'Matchs';
+
+  @override
+  String get studioCardsTourRating => 'Note';
+
+  @override
+  String get studioCardsTourBestMatch => 'Meilleur match';
+
+  @override
+  String get studioCardsTourAtTournament => 'Au tournoi';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'Joueur du tournoi';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tournois',
+      one: '1 tournoi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'Toute sa carrière internationale sur une carte.';
+
+  @override
+  String get studioCardsTourFinish => 'Parcours';
 }

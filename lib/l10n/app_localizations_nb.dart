@@ -24685,4 +24685,53 @@ class AppLocalizationsNb extends AppLocalizations {
   String matchTieThroughAet(String code) {
     return '$code går videre etter ekstraomganger';
   }
+
+  @override
+  String get studioCardsTourEdition => 'Turneringsutgave';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'Én spiller i ett sluttspill: kampene hans, målene hans og hvor langt landet kom.';
+
+  @override
+  String get studioCardsMakeCard => 'Lag et kort';
+
+  @override
+  String get studioCardsTourNone => 'Ingen sluttspill ennå';
+
+  @override
+  String get studioCardsTourTournament => 'Turnering';
+
+  @override
+  String get studioCardsTourApps => 'Kamper';
+
+  @override
+  String get studioCardsTourRating => 'Karakter';
+
+  @override
+  String get studioCardsTourBestMatch => 'Beste kamp';
+
+  @override
+  String get studioCardsTourAtTournament => 'I turneringen';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'Turneringens spiller';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count turneringer',
+      one: '1 turnering',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'Hele landslagskarrieren hans på ett kort.';
+
+  @override
+  String get studioCardsTourFinish => 'Plassering';
 }
