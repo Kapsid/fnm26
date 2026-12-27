@@ -6277,5 +6277,11 @@
   "stadiumsHostGroup": "{competition}: memenuhi syarat {seats}+ untuk stadium tuan rumah",
   "stadiumsHostBelow": "{competition}: di bawah {seats} yang diperlukan stadium tuan rumah",
   "stadiumsFillHint": "Perlawanan kelayakan biasa menarik kira-kira {crowd}: kira-kira {percent}% penuh",
-  "stadiumsFillWarn": "Terlalu besar untuk penonton: di bawah tiga suku penuh, penyokong kurang menyuntik semangat pasukan, dan tempat duduk kosong tetap memerlukan kos penyelenggaraan."
+  "stadiumsFillWarn": "Terlalu besar untuk penonton: di bawah tiga suku penuh, penyokong kurang menyuntik semangat pasukan, dan tempat duduk kosong tetap memerlukan kos penyelenggaraan.",
+  "yLossStreak4": "{count} tanpa kemenangan dan kesilapan yang sama setiap minggu.",
+  "yLossStreak5": "{count} berturut-turut. Apa pun yang dicuba, ia tidak berkesan.",
+  "yLossStreak6": "{count} berturut-turut. Ini satu hala tuju, bukan sekadar kemerosotan.",
+  "yLossStreak7": "Tiada kemenangan dalam {count}, dan tiada siapa di atas berkata sepatah pun.",
+  "tourContBandsDrawNote": "Empat peringkat: pot 1 dan 2, 3 dan 4, 5 dan 6, 7 dan 8. Setiap pasukan menentang seorang lawan dari setiap peringkat.",
+  "tourContBandsGroupsNote": "Dua kumpulan lapan dalam empat peringkat (pot 1 dan 2, 3 dan 4, 5 dan 6, 7 dan 8): setiap pasukan menentang seorang lawan dari setiap peringkat, empat perlawanan. Empat teratas setiap kumpulan mara ke suku akhir; tiada perlawanan tempat ketiga."
 }

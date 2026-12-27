@@ -24733,4 +24733,32 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'दर्शकों के हिसाब से बहुत बड़ा: तीन-चौथाई से कम भरे होने पर स्टैंड टीम का कम साथ देते हैं, और ख़ाली सीटों का रखरखाव फिर भी लगता है।';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count मैचों से जीत नहीं और हर हफ़्ते वही गलतियाँ।';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return 'लगातार $count। जो भी आज़माया जा रहा है, काम नहीं कर रहा।';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return 'लगातार $count। यह एक दिशा है, गिरावट का दौर नहीं।';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return '$count मैचों में जीत नहीं, और ऊपर किसी ने एक शब्द नहीं कहा।';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'चार स्तर: पॉट 1 और 2, 3 और 4, 5 और 6, 7 और 8। हर टीम हर स्तर से एक प्रतिद्वंद्वी से खेलती है।';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'चार स्तरों में आठ-आठ टीमों के दो ग्रुप (पॉट 1 और 2, 3 और 4, 5 और 6, 7 और 8): हर टीम हर स्तर से एक प्रतिद्वंद्वी से खेलती है, कुल चार मैच। हर ग्रुप की शीर्ष चार टीमें क्वार्टर-फ़ाइनल में पहुँचती हैं; तीसरे स्थान का मैच नहीं होता।';
 }

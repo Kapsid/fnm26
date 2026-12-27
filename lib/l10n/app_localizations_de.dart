@@ -25008,4 +25008,32 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'Zu groß für das Publikum: Unter drei Vierteln Auslastung tragen die Ränge die Mannschaft weniger, und leere Plätze kosten trotzdem Unterhalt.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count ohne Sieg und jede Woche dieselben Fehler.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count in Folge. Was auch immer versucht wird, es funktioniert nicht.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count am Stück. Das ist eine Richtung, keine Delle.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Kein Sieg in $count, und oben hat keiner ein Wort gesagt.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Vier Stufen: Töpfe 1 und 2, 3 und 4, 5 und 6, 7 und 8. Jedes Team spielt gegen einen Gegner aus jeder Stufe.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Zwei Achtergruppen in vier Stufen (Töpfe 1 und 2, 3 und 4, 5 und 6, 7 und 8): Jedes Team spielt gegen einen Gegner aus jeder Stufe, also vier Spiele. Die ersten vier jeder Gruppe erreichen das Viertelfinale; ein Spiel um Platz drei gibt es nicht.';
 }

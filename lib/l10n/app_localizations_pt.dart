@@ -24962,4 +24962,32 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'Grande demais para o público: abaixo de três quartos de lotação, a arquibancada apoia menos a seleção, e os lugares vazios continuam a custar manutenção.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count sem vencer e os mesmos erros toda semana.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count seguidas. Seja o que for que estão tentando, não funciona.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count seguidas. Isso é uma direção, não uma queda passageira.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Sem vitórias em $count, e ninguém lá em cima disse uma palavra.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Quatro níveis: potes 1 e 2, 3 e 4, 5 e 6, 7 e 8. Cada seleção enfrenta um adversário de cada nível.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Dois grupos de oito em quatro níveis (potes 1 e 2, 3 e 4, 5 e 6, 7 e 8): cada seleção enfrenta um adversário de cada nível, quatro jogos. Os quatro primeiros de cada grupo vão às quartas de final; não há disputa de terceiro lugar.';
 }

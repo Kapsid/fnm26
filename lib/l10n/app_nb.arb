@@ -6277,5 +6277,11 @@
   "stadiumsHostGroup": "{competition}: oppfyller kravet om {seats}+ for en vertsarena",
   "stadiumsHostBelow": "{competition}: under de {seats} en vertsarena trenger",
   "stadiumsFillHint": "En vanlig kvalifiseringskamp trekker rundt {crowd}: omtrent {percent} % full",
-  "stadiumsFillWarn": "For stor for publikum: under tre firedeler full løfter tribunene laget mindre, og tomme plasser koster fortsatt vedlikehold."
+  "stadiumsFillWarn": "For stor for publikum: under tre firedeler full løfter tribunene laget mindre, og tomme plasser koster fortsatt vedlikehold.",
+  "yLossStreak4": "{count} uten seier og de samme feilene hver uke.",
+  "yLossStreak5": "{count} på rad. Uansett hva som prøves, virker det ikke.",
+  "yLossStreak6": "{count} strake. Dette er en retning, ikke en nedtur.",
+  "yLossStreak7": "Ingen seier på {count}, og ingen i toppen har sagt et ord.",
+  "tourContBandsDrawNote": "Fire nivåer: seedingpotte 1 og 2, 3 og 4, 5 og 6, 7 og 8. Hvert lag møter én motstander fra hvert nivå.",
+  "tourContBandsGroupsNote": "To grupper på åtte i fire nivåer (seedingpotte 1 og 2, 3 og 4, 5 og 6, 7 og 8): hvert lag møter én motstander fra hvert nivå, fire kamper. De fire beste i hver gruppe går til kvartfinale; det spilles ingen bronsefinale."
 }

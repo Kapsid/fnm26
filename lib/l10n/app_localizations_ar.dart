@@ -25160,4 +25160,32 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'أكبر من الجمهور: عندما يمتلئ أقل من ثلاثة أرباعه تقل مساندة المدرجات للفريق، وتبقى المقاعد الفارغة تكلّف صيانة.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count دون فوز والأخطاء نفسها كل أسبوع.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count على التوالي. أيًا كان ما يُجرَّب، فهو لا ينجح.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count متتالية. هذا اتجاه، لا انخفاض عابر.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'بلا فوز في $count، ولم يقل أحد في الإدارة كلمة.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'أربعة مستويات: الوعاءان 1 و2، و3 و4، و5 و6، و7 و8. يلعب كل منتخب مع منافس واحد من كل مستوى.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'مجموعتان من ثمانية منتخبات في أربعة مستويات (الوعاءان 1 و2، و3 و4، و5 و6، و7 و8): يلعب كل منتخب مع منافس واحد من كل مستوى، أي أربع مباريات. يتأهل أول أربعة من كل مجموعة إلى ربع النهائي، ولا توجد مباراة على المركز الثالث.';
 }

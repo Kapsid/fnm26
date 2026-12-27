@@ -6277,5 +6277,11 @@
   "stadiumsHostGroup": "{competition}: 開催会場の基準（{seats}席以上）を満たす",
   "stadiumsHostBelow": "{competition}: 開催会場に必要な{seats}席に届かない",
   "stadiumsFillHint": "通常の予選で約{crowd}人を集める見込み：収容率は約{percent}%",
-  "stadiumsFillWarn": "観客数に対して大きすぎます。収容率が4分の3を下回るとスタンドの後押しが弱まり、空席にも維持費がかかります。"
+  "stadiumsFillWarn": "観客数に対して大きすぎます。収容率が4分の3を下回るとスタンドの後押しが弱まり、空席にも維持費がかかります。",
+  "yLossStreak4": "{count}試合勝ちなし、毎週同じミス。",
+  "yLossStreak5": "{count}試合連続。何を試してるにせよ、うまくいってない。",
+  "yLossStreak6": "{count}試合連続。これは落ち込みじゃない、方向性だ。",
+  "yLossStreak7": "{count}試合勝ちなし、なのに上層部は一言もない。",
+  "tourContBandsDrawNote": "4つのバンド：ポット1と2、3と4、5と6、7と8。各チームは各バンドから1チームずつと対戦します。",
+  "tourContBandsGroupsNote": "8チームずつ2グループ、4つのバンド（ポット1と2、3と4、5と6、7と8）：各チームは各バンドから1チームずつと対戦し、計4試合。各グループ上位4チームが準々決勝へ進みます。3位決定戦はありません。"
 }

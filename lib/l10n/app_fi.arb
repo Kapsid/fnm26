@@ -6277,5 +6277,11 @@
   "stadiumsHostGroup": "{competition}: täyttää isäntästadionin vaatimuksen ({seats}+)",
   "stadiumsHostBelow": "{competition}: alle isäntästadionilta vaadittavan {seats}",
   "stadiumsFillHint": "Tavallinen karsintaottelu vetää noin {crowd}: noin {percent} % täynnä",
-  "stadiumsFillWarn": "Liian suuri yleisölle: alle kolmen neljäsosan täyttöasteella katsomot kannustavat joukkuetta vähemmän, ja tyhjät paikat maksavat silti ylläpitoa."
+  "stadiumsFillWarn": "Liian suuri yleisölle: alle kolmen neljäsosan täyttöasteella katsomot kannustavat joukkuetta vähemmän, ja tyhjät paikat maksavat silti ylläpitoa.",
+  "yLossStreak4": "{count} ottelua ilman voittoa ja samat virheet joka viikko.",
+  "yLossStreak5": "{count} putkeen. Mitä tahansa kokeillaankin, se ei toimi.",
+  "yLossStreak6": "{count} peräkkäin. Tämä on suunta, ei notkahdus.",
+  "yLossStreak7": "Ei voittoa {count} ottelussa, eikä kukaan ylhäällä ole sanonut sanaakaan.",
+  "tourContBandsDrawNote": "Neljä tasoa: korit 1 ja 2, 3 ja 4, 5 ja 6, 7 ja 8. Jokainen joukkue kohtaa yhden vastustajan kultakin tasolta.",
+  "tourContBandsGroupsNote": "Kaksi kahdeksan joukkueen lohkoa neljällä tasolla (korit 1 ja 2, 3 ja 4, 5 ja 6, 7 ja 8): jokainen joukkue kohtaa yhden vastustajan kultakin tasolta, neljä ottelua. Kunkin lohkon neljä parasta etenee puolivälieriin; pronssiottelua ei pelata."
 }

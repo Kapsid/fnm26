@@ -24949,4 +24949,32 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'Troppo grande per il pubblico: sotto i tre quarti di riempimento gli spalti spingono meno la squadra, e i posti vuoti costano comunque manutenzione.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count senza vittorie e gli stessi errori ogni settimana.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count di fila. Qualunque cosa stiano provando, non funziona.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count di fila. Questa è una direzione, non un calo.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Nessuna vittoria in $count, e ai piani alti nessuno ha detto una parola.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Quattro fasce: urne 1 e 2, 3 e 4, 5 e 6, 7 e 8. Ogni squadra affronta un avversario per fascia.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Due gironi da otto in quattro fasce (urne 1 e 2, 3 e 4, 5 e 6, 7 e 8): ogni squadra affronta un avversario per fascia, quattro partite. Le prime quattro di ogni girone vanno ai quarti di finale; non c’è la finale per il terzo posto.';
 }

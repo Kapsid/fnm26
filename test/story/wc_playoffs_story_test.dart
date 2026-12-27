@@ -28,7 +28,7 @@ import 'driver.dart';
 /// change to the world moves the sides below, re-find them: the first
 /// expectation of each story says which half broke).
 ///
-/// * Türkiye (seed 62) finishes second in its qualifying group, is drawn into a
+/// * Türkiye (seed 65) finishes second in its qualifying group, is drawn into a
 ///   European path, plays its semi-final and final in late March and lands
 ///   in the exact December slot its placeholder was drawn into. (Poland,
 ///   then Belgium, did until Africa's, Asia's and Oceania's own steps and
@@ -67,8 +67,9 @@ void main() {
   // secondary positions moved background elevens, 55 since fewer red
   // cards: on 41 it lost its path final; 59 since the 1.1.5 pace of the
   // match: on 55 it is not a runner-up; 62 since the 1.2.0 world, before
-  // the player growth: on 59 it is in no path).
-  const turkiyeSeed = 62;
+  // the player growth: on 59 it is in no path; 65 since the North America
+  // Cup's 2027 shape: on 62 it loses its path semi-final).
+  const turkiyeSeed = 65;
   final wcYear = CareerService.worldCupYear(0);
   final dates = Calendar2.wcPlayoffs(wcYear);
 

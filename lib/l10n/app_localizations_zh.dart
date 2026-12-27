@@ -23962,4 +23962,32 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get stadiumsFillWarn => '相对观众规模过大：上座率低于四分之三时，看台对球队的助威减弱，空座位仍需维护费用。';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count场不胜，每周都犯同样的错误。';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '连续$count场。不管在尝试什么，都没用。';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '连续$count场。这是趋势，不是低谷。';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return '$count场不胜，高层一句话都没说。';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      '四个档次：第1和第2档、第3和第4档、第5和第6档、第7和第8档。每队与每个档次的一支球队交手。';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      '两个八队小组，分为四个档次（第1和第2档、第3和第4档、第5和第6档、第7和第8档）：每队与每个档次的一支球队交手，共四场。各组前四名进入四分之一决赛；不设三四名决赛。';
 }

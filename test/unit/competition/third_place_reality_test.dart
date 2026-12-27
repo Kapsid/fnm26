@@ -20,7 +20,7 @@ void main() {
       Confederation.southAmerica: true,
       Confederation.africa: true,
       Confederation.asia: false,
-      Confederation.northAmerica: true,
+      Confederation.northAmerica: false, // its 2027 shape (NaCupFormat)
       Confederation.oceania: true,
     };
     const nationsCup = {

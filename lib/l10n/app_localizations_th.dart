@@ -24448,4 +24448,32 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'ใหญ่เกินกว่าจำนวนผู้ชม: หากเต็มไม่ถึงสามในสี่ อัฒจันทร์จะช่วยหนุนทีมได้น้อยลง และที่นั่งว่างยังมีค่าบำรุงรักษา';
+
+  @override
+  String yLossStreak4(int count) {
+    return 'ไม่ชนะ $count นัด และพลาดซ้ำเดิมทุกสัปดาห์';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count นัดติด อะไรที่ลองอยู่ มันไม่ได้ผล';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count นัดติด นี่คือทิศทาง ไม่ใช่แค่ช่วงขาลง';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'ไม่ชนะ $count นัด และไม่มีใครข้างบนพูดอะไรสักคำ';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'สี่ระดับ: โถ 1 และ 2, 3 และ 4, 5 และ 6, 7 และ 8 แต่ละทีมพบคู่แข่งหนึ่งทีมจากทุกระดับ';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'สองกลุ่ม กลุ่มละแปดทีม แบ่งเป็นสี่ระดับ (โถ 1 และ 2, 3 และ 4, 5 และ 6, 7 และ 8): แต่ละทีมพบคู่แข่งหนึ่งทีมจากทุกระดับ รวมสี่นัด สี่อันดับแรกของแต่ละกลุ่มเข้ารอบก่อนรองชนะเลิศ ไม่มีนัดชิงอันดับสาม';
 }

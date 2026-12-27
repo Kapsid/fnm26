@@ -25285,4 +25285,53 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'Na divákov príliš veľký: pod tromi štvrtinami zaplnenia tribúny ženú tím menej a prázdne miesta stále stoja údržbu.';
+
+  @override
+  String yLossStreak4(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zápasov',
+      few: '$count zápasy',
+      one: '1 zápas',
+    );
+    return '$_temp0 bez výhry a stále tie isté chyby.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prehier',
+      few: '$count prehry',
+      one: '1 prehra',
+    );
+    return '$_temp0 za sebou. Nech sa skúša čokoľvek, nefunguje to.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prehier',
+      few: '$count prehry',
+      one: '1 prehra',
+    );
+    return '$_temp0 za sebou. Toto nie je prepad, toto je smer.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Žiadna výhra v posledných $count zápasoch a zo zväzu ani slovo.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Štyri úrovne: koše 1 a 2, 3 a 4, 5 a 6, 7 a 8. Každý tím hrá s jedným súperom z každej úrovne.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Dve osemčlenné skupiny v štyroch úrovniach (koše 1 a 2, 3 a 4, 5 a 6, 7 a 8): každý tím hrá s jedným súperom z každej úrovne, štyri zápasy. Prvé štyri tímy z každej skupiny postupujú do štvrťfinále; zápas o tretie miesto sa nehrá.';
 }

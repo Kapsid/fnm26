@@ -6277,5 +6277,11 @@
   "stadiumsHostGroup": "{competition}: cumpre o requisito de {seats}+ para um estádio-sede",
   "stadiumsHostBelow": "{competition}: abaixo dos {seats} que um estádio-sede exige",
   "stadiumsFillHint": "Um jogo de qualificação típico atrai cerca de {crowd}: cerca de {percent}% cheio",
-  "stadiumsFillWarn": "Grande demais para o público: abaixo de três quartos de lotação, a arquibancada apoia menos a seleção, e os lugares vazios continuam a custar manutenção."
+  "stadiumsFillWarn": "Grande demais para o público: abaixo de três quartos de lotação, a arquibancada apoia menos a seleção, e os lugares vazios continuam a custar manutenção.",
+  "yLossStreak4": "{count} sem vencer e os mesmos erros toda semana.",
+  "yLossStreak5": "{count} seguidas. Seja o que for que estão tentando, não funciona.",
+  "yLossStreak6": "{count} seguidas. Isso é uma direção, não uma queda passageira.",
+  "yLossStreak7": "Sem vitórias em {count}, e ninguém lá em cima disse uma palavra.",
+  "tourContBandsDrawNote": "Quatro níveis: potes 1 e 2, 3 e 4, 5 e 6, 7 e 8. Cada seleção enfrenta um adversário de cada nível.",
+  "tourContBandsGroupsNote": "Dois grupos de oito em quatro níveis (potes 1 e 2, 3 e 4, 5 e 6, 7 e 8): cada seleção enfrenta um adversário de cada nível, quatro jogos. Os quatro primeiros de cada grupo vão às quartas de final; não há disputa de terceiro lugar."
 }

@@ -24882,4 +24882,32 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'Masyadong malaki para sa mga manonood: kapag kulang sa tatlong-kapat ang puno, mas mahina ang tulak ng mga stand sa koponan, at may gastos pa rin sa pagpapanatili ang mga bakanteng upuan.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count nang walang panalo at pare-parehong mali linggu-linggo.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count sunod-sunod. Anuman ang sinusubukan, hindi ito gumagana.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count magkakasunod. Direksyon ito, hindi lang pagbaba.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Walang panalo sa $count, at walang nagsasalita sa itaas.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Apat na antas: pot 1 at 2, 3 at 4, 5 at 6, 7 at 8. Bawat koponan ay may isang kalaban mula sa bawat antas.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Dalawang grupo ng walo sa apat na antas (pot 1 at 2, 3 at 4, 5 at 6, 7 at 8): bawat koponan ay may isang kalaban mula sa bawat antas, apat na laro. Ang nangungunang apat ng bawat grupo ay papasok sa quarter-finals; walang laban para sa ikatlong puwesto.';
 }

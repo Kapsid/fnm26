@@ -6277,5 +6277,11 @@
   "stadiumsHostGroup": "{competition}: voldoet aan de eis van {seats}+ voor een speelstadion",
   "stadiumsHostBelow": "{competition}: onder de {seats} die een speelstadion nodig heeft",
   "stadiumsFillHint": "Een gewone kwalificatiewedstrijd trekt zo'n {crowd}: ongeveer {percent}% vol",
-  "stadiumsFillWarn": "Te groot voor het publiek: onder driekwart bezetting stuwen de tribunes het team minder, en lege stoelen kosten nog steeds onderhoud."
+  "stadiumsFillWarn": "Te groot voor het publiek: onder driekwart bezetting stuwen de tribunes het team minder, en lege stoelen kosten nog steeds onderhoud.",
+  "yLossStreak4": "{count} zonder winst en elke week dezelfde fouten.",
+  "yLossStreak5": "{count} op rij. Wat er ook geprobeerd wordt, het werkt niet.",
+  "yLossStreak6": "{count} achter elkaar. Dit is een richting, geen dipje.",
+  "yLossStreak7": "{count} zonder winst, en niemand boven heeft een woord gezegd.",
+  "tourContBandsDrawNote": "Vier niveaus: potten 1 en 2, 3 en 4, 5 en 6, 7 en 8. Elk land speelt tegen één tegenstander uit elk niveau.",
+  "tourContBandsGroupsNote": "Twee groepen van acht in vier niveaus (potten 1 en 2, 3 en 4, 5 en 6, 7 en 8): elk land speelt tegen één tegenstander uit elk niveau, vier wedstrijden. De beste vier van elke groep gaan naar de kwartfinales; er is geen wedstrijd om de derde plaats."
 }

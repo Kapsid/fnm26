@@ -6277,5 +6277,11 @@
   "stadiumsHostGroup": "{competition}: ispunjava uvjet od {seats}+ za stadion domaćina",
   "stadiumsHostBelow": "{competition}: ispod {seats} koliko treba stadionu domaćinu",
   "stadiumsFillHint": "Uobičajena kvalifikacijska utakmica privuče oko {crowd}: popunjen oko {percent} %",
-  "stadiumsFillWarn": "Prevelik za publiku: ispod tri četvrtine popunjenosti tribine manje nose momčad, a prazna mjesta i dalje stoje održavanja."
+  "stadiumsFillWarn": "Prevelik za publiku: ispod tri četvrtine popunjenosti tribine manje nose momčad, a prazna mjesta i dalje stoje održavanja.",
+  "yLossStreak4": "{count} bez pobjede i iste greške svaki tjedan.",
+  "yLossStreak5": "{count} zaredom. Što god se pokušava, ne radi.",
+  "yLossStreak6": "{count} zaredom. Ovo je smjer, a ne pad.",
+  "yLossStreak7": "Bez pobjede u {count}, a gore nitko nije ni riječ rekao.",
+  "tourContBandsDrawNote": "Četiri razine: šeširi 1 i 2, 3 i 4, 5 i 6, 7 i 8. Svaka momčad igra protiv jednog suparnika iz svake razine.",
+  "tourContBandsGroupsNote": "Dvije skupine po osam u četiri razine (šeširi 1 i 2, 3 i 4, 5 i 6, 7 i 8): svaka momčad igra protiv jednog suparnika iz svake razine, četiri utakmice. Prve četiri iz svake skupine idu u četvrtfinale; nema utakmice za treće mjesto."
 }

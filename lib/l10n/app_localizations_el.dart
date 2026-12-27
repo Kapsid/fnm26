@@ -24966,4 +24966,32 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'Πολύ μεγάλο για το κοινό: κάτω από τα τρία τέταρτα πληρότητας οι κερκίδες στηρίζουν λιγότερο την ομάδα, και οι άδειες θέσεις κοστίζουν ακόμα συντήρηση.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count χωρίς νίκη και τα ίδια λάθη κάθε εβδομάδα.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count στη σειρά. Ό,τι κι αν δοκιμάζεται, δεν δουλεύει.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count συνεχόμενες. Αυτό είναι κατεύθυνση, όχι κάμψη.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Καμία νίκη σε $count, και κανείς στον επάνω όροφο δεν είπε λέξη.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Τέσσερα επίπεδα: γκρουπ δυναμικότητας 1 και 2, 3 και 4, 5 και 6, 7 και 8. Κάθε ομάδα παίζει με έναν αντίπαλο από κάθε επίπεδο.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Δύο όμιλοι των οκτώ σε τέσσερα επίπεδα (γκρουπ δυναμικότητας 1 και 2, 3 και 4, 5 και 6, 7 και 8): κάθε ομάδα παίζει με έναν αντίπαλο από κάθε επίπεδο, τέσσερα παιχνίδια. Οι τέσσερις πρώτοι κάθε ομίλου περνούν στους προημιτελικούς· δεν υπάρχει μικρός τελικός.';
 }

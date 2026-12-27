@@ -24743,4 +24743,32 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'Seyirciye göre fazla büyük: dörtte üçün altında dolulukta tribünler takımı daha az destekler, boş koltuklar yine de bakım masrafı çıkarır.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count maçtır galibiyet yok ve her hafta aynı hatalar.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return 'Üst üste $count. Ne deneniyorsa, işe yaramıyor.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return 'Üst üste $count. Bu bir düşüş değil, bir yön.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return '$count maçtır galibiyet yok ve yukarıdaki kimse tek kelime etmedi.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Dört seviye: torba 1 ve 2, 3 ve 4, 5 ve 6, 7 ve 8. Her takım her seviyeden bir rakiple oynar.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Dört seviyeli ikişer sekizli grup (torba 1 ve 2, 3 ve 4, 5 ve 6, 7 ve 8): her takım her seviyeden bir rakiple oynar, toplam dört maç. Her grubun ilk dördü çeyrek finale çıkar; üçüncülük maçı yoktur.';
 }

@@ -41,8 +41,14 @@ void main() {
       );
 
   test('North America plays for third (the others: third_place_reality)', () {
-    expect(ContinentalCups.hasThirdPlace(Confederation.northAmerica), isTrue);
-    expect(NationsCups.hasThirdPlace(Confederation.northAmerica), isTrue);
+    // The North America Cup on its 2027 shape plays none, as the real one
+    // (see NaCupFormat); an edition drawn in the older four groups of four
+    // keeps its match. The Nations Cup's Finals Four plays one.
+    const na = Confederation.northAmerica;
+    expect(ContinentalCups.hasThirdPlace(na), isFalse);
+    expect(ContinentalCups.playsThirdPlace(na, groupCount: 2), isFalse);
+    expect(ContinentalCups.playsThirdPlace(na, groupCount: 4), isTrue);
+    expect(NationsCups.hasThirdPlace(na), isTrue);
     expect(NationsCups.thirdPlaceRound, 'N3RD');
   });
 

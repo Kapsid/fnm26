@@ -24877,4 +24877,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'Too big for the crowds: under three quarters full, the stands lift the side less, and empty seats still cost upkeep.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count without a win and the same mistakes every week.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count in a row. Whatever is being tried, it is not working.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count straight. This is a direction, not a dip.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'No wins in $count, and nobody upstairs has said a word.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Four bands: pots 1 and 2, 3 and 4, 5 and 6, 7 and 8. Each side plays one opponent from each band.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Two groups of eight in four bands (pots 1 and 2, 3 and 4, 5 and 6, 7 and 8): each side plays one opponent from each band, four games. The top four of each group reach the quarter-finals; there is no third-place match.';
 }

@@ -24676,4 +24676,32 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'Quá lớn so với lượng khán giả: dưới ba phần tư chỗ ngồi, khán đài cổ vũ đội yếu hơn, và ghế trống vẫn tốn phí bảo trì.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count trận không thắng và tuần nào cũng những sai lầm cũ.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count trận liên tiếp. Thử cách gì thì cũng không hiệu quả.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count trận liền. Đây là một xu hướng, không phải một cú sa sút.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Không thắng trong $count trận, và trên kia không ai nói một lời.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Bốn nhóm hạt giống: nhóm 1 và 2, 3 và 4, 5 và 6, 7 và 8. Mỗi đội gặp một đối thủ từ mỗi nhóm.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Hai bảng tám đội chia thành bốn nhóm hạt giống (nhóm 1 và 2, 3 và 4, 5 và 6, 7 và 8): mỗi đội gặp một đối thủ từ mỗi nhóm, tổng cộng bốn trận. Bốn đội đứng đầu mỗi bảng vào tứ kết; không có trận tranh hạng ba.';
 }

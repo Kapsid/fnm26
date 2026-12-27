@@ -25285,4 +25285,32 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'Prea mare pentru public: sub trei sferturi plin, tribunele împing echipa mai puțin, iar locurile goale costă în continuare întreținere.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count fără victorie și aceleași greșeli în fiecare săptămână.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count la rând. Orice se încearcă, nu merge.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count consecutive. E o direcție, nu o pasă proastă.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Nicio victorie în ultimele $count, și nimeni de sus n-a zis un cuvânt.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Patru niveluri: urnele 1 și 2, 3 și 4, 5 și 6, 7 și 8. Fiecare echipă joacă cu un adversar din fiecare nivel.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Două grupe de opt în patru niveluri (urnele 1 și 2, 3 și 4, 5 și 6, 7 și 8): fiecare echipă joacă cu un adversar din fiecare nivel, patru meciuri. Primele patru din fiecare grupă merg în sferturi; nu există finală mică.';
 }

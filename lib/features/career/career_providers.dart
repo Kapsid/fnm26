@@ -39,6 +39,7 @@ import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/ground_names.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
+import 'package:fnm/domain/services/competition/na_cup_format.dart';
 import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
 import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
@@ -1018,12 +1019,19 @@ class CareerService {
           for (final n in members)
             if (!contHosts.contains(n.id)) n,
         ];
-        final draw = WorldCupFinals.drawGroups(
-          qualifierIds: seeded.take(cont.size).map((n) => n.id).toList(),
-          rankingById: {for (final n in nations) n.id: rankOf(n)},
-          rngSeed:
-              rngSeed ^ (cycle * 0x71) ^ 0xC0FF ^ (confederation.index * 7),
-          perGroup: cont.groupSize,
+        final finalsField = seeded.take(cont.size).map((n) => n.id).toList();
+        final draw = NaCupFormat.shaped(
+          confederation,
+          WorldCupFinals.drawGroups(
+            qualifierIds: finalsField,
+            rankingById: {for (final n in nations) n.id: rankOf(n)},
+            rngSeed:
+                rngSeed ^ (cycle * 0x71) ^ 0xC0FF ^ (confederation.index * 7),
+            perGroup: ContinentalCups.perGroupFor(
+              confederation,
+              finalsField.length,
+            ),
+          ),
         );
         await comp.saveTournamentGroups(
           careerId: careerId,

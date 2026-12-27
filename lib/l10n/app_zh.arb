@@ -6277,5 +6277,11 @@
   "stadiumsHostGroup": "{competition}：满足赛事场馆{seats}+座位要求",
   "stadiumsHostBelow": "{competition}：低于赛事场馆所需的{seats}个座位",
   "stadiumsFillHint": "一场普通预选赛约吸引{crowd}名观众：上座率约{percent}%",
-  "stadiumsFillWarn": "相对观众规模过大：上座率低于四分之三时，看台对球队的助威减弱，空座位仍需维护费用。"
+  "stadiumsFillWarn": "相对观众规模过大：上座率低于四分之三时，看台对球队的助威减弱，空座位仍需维护费用。",
+  "yLossStreak4": "{count}场不胜，每周都犯同样的错误。",
+  "yLossStreak5": "连续{count}场。不管在尝试什么，都没用。",
+  "yLossStreak6": "连续{count}场。这是趋势，不是低谷。",
+  "yLossStreak7": "{count}场不胜，高层一句话都没说。",
+  "tourContBandsDrawNote": "四个档次：第1和第2档、第3和第4档、第5和第6档、第7和第8档。每队与每个档次的一支球队交手。",
+  "tourContBandsGroupsNote": "两个八队小组，分为四个档次（第1和第2档、第3和第4档、第5和第6档、第7和第8档）：每队与每个档次的一支球队交手，共四场。各组前四名进入四分之一决赛；不设三四名决赛。"
 }

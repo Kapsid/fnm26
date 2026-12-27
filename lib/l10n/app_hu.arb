@@ -6277,5 +6277,11 @@
   "stadiumsHostGroup": "{competition}: megfelel a rendező stadion {seats}+ követelményének",
   "stadiumsHostBelow": "{competition}: kevesebb a rendező stadiontól elvárt {seats} helynél",
   "stadiumsFillHint": "Egy átlagos selejtező kb. {crowd} nézőt vonz: kb. {percent}%-os telítettség",
-  "stadiumsFillWarn": "Túl nagy a közönséghez: háromnegyedes telítettség alatt a lelátó kevésbé hajtja a csapatot, az üres helyek fenntartása pedig így is pénzbe kerül."
+  "stadiumsFillWarn": "Túl nagy a közönséghez: háromnegyedes telítettség alatt a lelátó kevésbé hajtja a csapatot, az üres helyek fenntartása pedig így is pénzbe kerül.",
+  "yLossStreak4": "{count} meccse nyeretlenek, és minden héten ugyanazok a hibák.",
+  "yLossStreak5": "{count} egymás után. Bármit próbálnak, nem működik.",
+  "yLossStreak6": "{count} egymás után. Ez irány, nem hullámvölgy.",
+  "yLossStreak7": "{count} meccse nincs győzelem, és fent senki nem szólt egy szót sem.",
+  "tourContBandsDrawNote": "Négy szint: 1. és 2., 3. és 4., 5. és 6., 7. és 8. kalap. Minden csapat minden szintről egy ellenféllel játszik.",
+  "tourContBandsGroupsNote": "Két nyolcas csoport négy szinten (1. és 2., 3. és 4., 5. és 6., 7. és 8. kalap): minden csapat minden szintről egy ellenféllel játszik, négy meccset. Csoportonként az első négy jut a negyeddöntőbe; bronzmérkőzés nincs."
 }

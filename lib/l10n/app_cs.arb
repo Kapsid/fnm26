@@ -6277,5 +6277,11 @@
   "stadiumsHostGroup": "{competition}: splňuje požadavek {seats}+ pro hostitelský stadion",
   "stadiumsHostBelow": "{competition}: pod {seats}, které hostitelský stadion potřebuje",
   "stadiumsFillHint": "Běžný kvalifikační zápas přiláká asi {crowd}: zaplněno asi z {percent} %",
-  "stadiumsFillWarn": "Na diváky příliš velký: pod třemi čtvrtinami zaplnění tribuny táhnou tým méně a prázdná místa stále stojí údržbu."
+  "stadiumsFillWarn": "Na diváky příliš velký: pod třemi čtvrtinami zaplnění tribuny táhnou tým méně a prázdná místa stále stojí údržbu.",
+  "yLossStreak4": "{count, plural, one{1 zápas} few{{count} zápasy} other{{count} zápasů}} bez výhry a pořád ty samé chyby.",
+  "yLossStreak5": "{count, plural, one{1 porážka} few{{count} porážky} other{{count} porážek}} v řadě. Ať se zkouší cokoli, nefunguje to.",
+  "yLossStreak6": "{count, plural, one{1 porážka} few{{count} porážky} other{{count} porážek}} za sebou. Tohle není propad, tohle je směr.",
+  "yLossStreak7": "Žádná výhra v posledních {count} zápasech a ze svazu ani slovo.",
+  "tourContBandsDrawNote": "Čtyři úrovně: koše 1 a 2, 3 a 4, 5 a 6, 7 a 8. Každý tým hraje s jedním soupeřem z každé úrovně.",
+  "tourContBandsGroupsNote": "Dvě osmičlenné skupiny ve čtyřech úrovních (koše 1 a 2, 3 a 4, 5 a 6, 7 a 8): každý tým hraje s jedním soupeřem z každé úrovně, čtyři zápasy. První čtyři z každé skupiny postupují do čtvrtfinále; zápas o třetí místo se nehraje."
 }

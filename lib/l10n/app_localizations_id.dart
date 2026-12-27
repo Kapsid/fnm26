@@ -24734,4 +24734,32 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'Terlalu besar untuk penontonnya: di bawah tiga perempat terisi, tribun kurang mendorong tim, dan kursi kosong tetap butuh biaya perawatan.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count laga tanpa menang dan kesalahan yang sama tiap pekan.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count beruntun. Apa pun yang dicoba, tidak berhasil.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count beruntun. Ini arah, bukan penurunan sesaat.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Tanpa kemenangan dalam $count laga, dan tak ada yang di atas bersuara.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Empat tingkat: pot 1 dan 2, 3 dan 4, 5 dan 6, 7 dan 8. Setiap tim melawan satu lawan dari setiap tingkat.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Dua grup berisi delapan dalam empat tingkat (pot 1 dan 2, 3 dan 4, 5 dan 6, 7 dan 8): setiap tim melawan satu lawan dari setiap tingkat, empat laga. Empat teratas tiap grup lolos ke perempat final; tidak ada laga perebutan tempat ketiga.';
 }

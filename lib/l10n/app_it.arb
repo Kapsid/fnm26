@@ -6277,5 +6277,11 @@
   "stadiumsHostGroup": "{competition}: soddisfa il requisito di {seats}+ per uno stadio ospitante",
   "stadiumsHostBelow": "{competition}: sotto i {seats} richiesti a uno stadio ospitante",
   "stadiumsFillHint": "Una tipica partita di qualificazione richiama circa {crowd} spettatori: pieno al {percent}% circa",
-  "stadiumsFillWarn": "Troppo grande per il pubblico: sotto i tre quarti di riempimento gli spalti spingono meno la squadra, e i posti vuoti costano comunque manutenzione."
+  "stadiumsFillWarn": "Troppo grande per il pubblico: sotto i tre quarti di riempimento gli spalti spingono meno la squadra, e i posti vuoti costano comunque manutenzione.",
+  "yLossStreak4": "{count} senza vittorie e gli stessi errori ogni settimana.",
+  "yLossStreak5": "{count} di fila. Qualunque cosa stiano provando, non funziona.",
+  "yLossStreak6": "{count} di fila. Questa è una direzione, non un calo.",
+  "yLossStreak7": "Nessuna vittoria in {count}, e ai piani alti nessuno ha detto una parola.",
+  "tourContBandsDrawNote": "Quattro fasce: urne 1 e 2, 3 e 4, 5 e 6, 7 e 8. Ogni squadra affronta un avversario per fascia.",
+  "tourContBandsGroupsNote": "Due gironi da otto in quattro fasce (urne 1 e 2, 3 e 4, 5 e 6, 7 e 8): ogni squadra affronta un avversario per fascia, quattro partite. Le prime quattro di ogni girone vanno ai quarti di finale; non c’è la finale per il terzo posto."
 }

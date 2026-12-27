@@ -38477,5 +38477,49 @@
   "stadiumsFillWarn": "Too big for the crowds: under three quarters full, the stands lift the side less, and empty seats still cost upkeep.",
   "@stadiumsFillWarn": {
     "description": "Enlarge dialog: warning when the chosen size is too big for the nation's crowds (under three quarters full)."
+  },
+  "yLossStreak4": "{count} without a win and the same mistakes every week.",
+  "@yLossStreak4": {
+    "description": "Y post: lossStreak, variant 4.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yLossStreak5": "{count} in a row. Whatever is being tried, it is not working.",
+  "@yLossStreak5": {
+    "description": "Y post: lossStreak, variant 5.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yLossStreak6": "{count} straight. This is a direction, not a dip.",
+  "@yLossStreak6": {
+    "description": "Y post: lossStreak, variant 6.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yLossStreak7": "No wins in {count}, and nobody upstairs has said a word.",
+  "@yLossStreak7": {
+    "description": "Y post: lossStreak, variant 7.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tourContBandsDrawNote": "Four bands: pots 1 and 2, 3 and 4, 5 and 6, 7 and 8. Each side plays one opponent from each band.",
+  "@tourContBandsDrawNote": {
+    "description": "Draw ceremony note for the North America Cup's 2027 shape: the eight pots pair into four bands, and each side plays one opponent of each band."
+  },
+  "tourContBandsGroupsNote": "Two groups of eight in four bands (pots 1 and 2, 3 and 4, 5 and 6, 7 and 8): each side plays one opponent from each band, four games. The top four of each group reach the quarter-finals; there is no third-place match.",
+  "@tourContBandsGroupsNote": {
+    "description": "Cup screen group stage note for the North America Cup's 2027 shape: two groups of eight, four bands, four games, top four to the quarter-finals, no third-place match."
   }
 }

@@ -25124,4 +25124,32 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'Слишком велик для публики: при заполнении меньше трёх четвертей трибуны слабее поддерживают команду, а пустые места всё равно требуют содержания.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count без побед и одни и те же ошибки каждую неделю.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count подряд. Что бы ни пробовали, это не работает.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count подряд. Это тенденция, а не спад.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Без побед: $count, и наверху никто не сказал ни слова.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Четыре уровня: корзины 1 и 2, 3 и 4, 5 и 6, 7 и 8. Каждая команда играет с одним соперником из каждого уровня.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Две группы по восемь команд в четырёх уровнях (корзины 1 и 2, 3 и 4, 5 и 6, 7 и 8): каждая команда играет с одним соперником из каждого уровня, всего четыре матча. Первые четыре команды каждой группы выходят в четвертьфинал; матча за третье место нет.';
 }

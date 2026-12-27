@@ -6277,5 +6277,11 @@
   "stadiumsHostGroup": "{competition}: uppfyller kravet på {seats}+ för en värdarena",
   "stadiumsHostBelow": "{competition}: under de {seats} en värdarena behöver",
   "stadiumsFillHint": "En vanlig kvalmatch lockar omkring {crowd}: ungefär {percent} % full",
-  "stadiumsFillWarn": "För stor för publiken: under tre fjärdedelar full lyfter läktarna laget mindre, och tomma platser kostar ändå underhåll."
+  "stadiumsFillWarn": "För stor för publiken: under tre fjärdedelar full lyfter läktarna laget mindre, och tomma platser kostar ändå underhåll.",
+  "yLossStreak4": "{count} utan vinst och samma misstag varje vecka.",
+  "yLossStreak5": "{count} i rad. Vad som än prövas, så fungerar det inte.",
+  "yLossStreak6": "{count} raka. Det här är en riktning, inte en svacka.",
+  "yLossStreak7": "Ingen vinst på {count}, och ingen däruppe har sagt ett ord.",
+  "tourContBandsDrawNote": "Fyra nivåer: seedningsgrupp 1 och 2, 3 och 4, 5 och 6, 7 och 8. Varje lag möter en motståndare från varje nivå.",
+  "tourContBandsGroupsNote": "Två grupper om åtta i fyra nivåer (seedningsgrupp 1 och 2, 3 och 4, 5 och 6, 7 och 8): varje lag möter en motståndare från varje nivå, fyra matcher. De fyra bästa i varje grupp går till kvartsfinal; ingen bronsmatch spelas."
 }

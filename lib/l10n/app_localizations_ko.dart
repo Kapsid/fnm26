@@ -24055,4 +24055,32 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       '관중 규모에 비해 너무 큽니다. 4분의 3 미만으로 차면 관중석의 응원 효과가 줄고, 빈 좌석에도 유지비가 듭니다.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count경기 무승, 매주 같은 실수.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count경기 연속. 뭘 시도하든 안 통하고 있다.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count경기 연속. 이건 일시적 하락이 아니라 방향이다.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return '$count경기 무승인데, 윗선에서는 한마디도 없다.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      '네 개의 밴드: 포트 1과 2, 3과 4, 5와 6, 7과 8. 각 팀은 밴드마다 한 팀씩 상대합니다.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      '8개 팀씩 두 조, 네 개의 밴드(포트 1과 2, 3과 4, 5와 6, 7과 8): 각 팀은 밴드마다 한 팀씩 상대해 모두 네 경기를 치릅니다. 각 조 상위 네 팀이 8강에 오르며, 3위 결정전은 없습니다.';
 }

@@ -25051,4 +25051,32 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'Za duży na tę publiczność: poniżej trzech czwartych wypełnienia trybuny mniej niosą drużynę, a puste miejsca i tak kosztują utrzymanie.';
+
+  @override
+  String yLossStreak4(int count) {
+    return 'Mecze bez zwycięstwa: $count, i co tydzień te same błędy.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count z rzędu. Cokolwiek próbują, nie działa.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count z rzędu. To kierunek, a nie dołek.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Bez zwycięstwa od $count meczów, a na górze nikt nie powiedział ani słowa.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Cztery poziomy: koszyki 1 i 2, 3 i 4, 5 i 6, 7 i 8. Każda drużyna gra z jednym rywalem z każdego poziomu.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Dwie grupy po osiem w czterech poziomach (koszyki 1 i 2, 3 i 4, 5 i 6, 7 i 8): każda drużyna gra z jednym rywalem z każdego poziomu, cztery mecze. Cztery najlepsze drużyny każdej grupy awansują do ćwierćfinałów; nie ma meczu o trzecie miejsce.';
 }

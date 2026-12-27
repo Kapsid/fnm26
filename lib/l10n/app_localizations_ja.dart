@@ -23986,4 +23986,32 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       '観客数に対して大きすぎます。収容率が4分の3を下回るとスタンドの後押しが弱まり、空席にも維持費がかかります。';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count試合勝ちなし、毎週同じミス。';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count試合連続。何を試してるにせよ、うまくいってない。';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count試合連続。これは落ち込みじゃない、方向性だ。';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return '$count試合勝ちなし、なのに上層部は一言もない。';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      '4つのバンド：ポット1と2、3と4、5と6、7と8。各チームは各バンドから1チームずつと対戦します。';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      '8チームずつ2グループ、4つのバンド（ポット1と2、3と4、5と6、7と8）：各チームは各バンドから1チームずつと対戦し、計4試合。各グループ上位4チームが準々決勝へ進みます。3位決定戦はありません。';
 }

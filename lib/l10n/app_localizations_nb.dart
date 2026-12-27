@@ -24819,4 +24819,32 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'For stor for publikum: under tre firedeler full løfter tribunene laget mindre, og tomme plasser koster fortsatt vedlikehold.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count uten seier og de samme feilene hver uke.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count på rad. Uansett hva som prøves, virker det ikke.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count strake. Dette er en retning, ikke en nedtur.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Ingen seier på $count, og ingen i toppen har sagt et ord.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Fire nivåer: seedingpotte 1 og 2, 3 og 4, 5 og 6, 7 og 8. Hvert lag møter én motstander fra hvert nivå.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'To grupper på åtte i fire nivåer (seedingpotte 1 og 2, 3 og 4, 5 og 6, 7 og 8): hvert lag møter én motstander fra hvert nivå, fire kamper. De fire beste i hver gruppe går til kvartfinale; det spilles ingen bronsefinale.';
 }

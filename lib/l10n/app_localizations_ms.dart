@@ -24809,4 +24809,32 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'Terlalu besar untuk penonton: di bawah tiga suku penuh, penyokong kurang menyuntik semangat pasukan, dan tempat duduk kosong tetap memerlukan kos penyelenggaraan.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count tanpa kemenangan dan kesilapan yang sama setiap minggu.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count berturut-turut. Apa pun yang dicuba, ia tidak berkesan.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count berturut-turut. Ini satu hala tuju, bukan sekadar kemerosotan.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Tiada kemenangan dalam $count, dan tiada siapa di atas berkata sepatah pun.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Empat peringkat: pot 1 dan 2, 3 dan 4, 5 dan 6, 7 dan 8. Setiap pasukan menentang seorang lawan dari setiap peringkat.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Dua kumpulan lapan dalam empat peringkat (pot 1 dan 2, 3 dan 4, 5 dan 6, 7 dan 8): setiap pasukan menentang seorang lawan dari setiap peringkat, empat perlawanan. Empat teratas setiap kumpulan mara ke suku akhir; tiada perlawanan tempat ketiga.';
 }

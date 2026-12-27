@@ -14,6 +14,7 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/services/competition/na_cup_format.dart';
 import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/tournaments/continental_detail_providers.dart';
@@ -44,6 +45,10 @@ class ContinentalDrawScreen extends ConsumerStatefulWidget {
   /// was drawn. Shown only once that ball is out (or on a re-watch of a
   /// finals draw already seen): before then it would give the group away.
   static const Key pathNoteKey = Key('continentalDraw.pathNote');
+
+  /// The note on North America's four bands (its 2027 shape, see
+  /// [NaCupFormat]).
+  static const Key bandsNoteKey = Key('continentalDraw.bandsNote');
 
   @override
   ConsumerState<ContinentalDrawScreen> createState() =>
@@ -190,7 +195,16 @@ class _ContinentalDrawScreenState extends ConsumerState<ContinentalDrawScreen> {
                   guestIds: guests,
                   onHighlightDrawn: onPathDrawn,
                 );
-          final ceremony = guests.isEmpty
+          // North America's 2027 shape (see NaCupFormat): its eight pots
+          // pair into the four bands each side meets one of.
+          final bands =
+              !widget.qualifying &&
+              confederation == NaCupFormat.confederation &&
+              groups.isNotEmpty &&
+              groups.every(
+                (g) => g.nationIds.length == NaCupFormat.groupSize,
+              );
+          final ceremony = guests.isEmpty && !bands
               ? drawn
               : Column(
                   children: [
@@ -201,7 +215,13 @@ class _ContinentalDrawScreenState extends ConsumerState<ContinentalDrawScreen> {
                         AppSpacing.marginMobile,
                         0,
                       ),
-                      child: ZoneLegend(lines: [(null, l.tourLegendGuests)]),
+                      child: ZoneLegend(
+                        key: bands ? ContinentalDrawScreen.bandsNoteKey : null,
+                        lines: [
+                          if (bands) (null, l.tourContBandsDrawNote),
+                          if (guests.isNotEmpty) (null, l.tourLegendGuests),
+                        ],
+                      ),
                     ),
                     Expanded(child: drawn),
                   ],

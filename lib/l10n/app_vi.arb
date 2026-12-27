@@ -6277,5 +6277,11 @@
   "stadiumsHostGroup": "{competition}: đạt yêu cầu {seats}+ cho sân tổ chức",
   "stadiumsHostBelow": "{competition}: dưới mức {seats} chỗ mà một sân tổ chức cần",
   "stadiumsFillHint": "Một trận vòng loại thông thường thu hút khoảng {crowd}: lấp đầy khoảng {percent}%",
-  "stadiumsFillWarn": "Quá lớn so với lượng khán giả: dưới ba phần tư chỗ ngồi, khán đài cổ vũ đội yếu hơn, và ghế trống vẫn tốn phí bảo trì."
+  "stadiumsFillWarn": "Quá lớn so với lượng khán giả: dưới ba phần tư chỗ ngồi, khán đài cổ vũ đội yếu hơn, và ghế trống vẫn tốn phí bảo trì.",
+  "yLossStreak4": "{count} trận không thắng và tuần nào cũng những sai lầm cũ.",
+  "yLossStreak5": "{count} trận liên tiếp. Thử cách gì thì cũng không hiệu quả.",
+  "yLossStreak6": "{count} trận liền. Đây là một xu hướng, không phải một cú sa sút.",
+  "yLossStreak7": "Không thắng trong {count} trận, và trên kia không ai nói một lời.",
+  "tourContBandsDrawNote": "Bốn nhóm hạt giống: nhóm 1 và 2, 3 và 4, 5 và 6, 7 và 8. Mỗi đội gặp một đối thủ từ mỗi nhóm.",
+  "tourContBandsGroupsNote": "Hai bảng tám đội chia thành bốn nhóm hạt giống (nhóm 1 và 2, 3 và 4, 5 và 6, 7 và 8): mỗi đội gặp một đối thủ từ mỗi nhóm, tổng cộng bốn trận. Bốn đội đứng đầu mỗi bảng vào tứ kết; không có trận tranh hạng ba."
 }

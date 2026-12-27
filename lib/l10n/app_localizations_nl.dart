@@ -24948,4 +24948,32 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'Te groot voor het publiek: onder driekwart bezetting stuwen de tribunes het team minder, en lege stoelen kosten nog steeds onderhoud.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count zonder winst en elke week dezelfde fouten.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count op rij. Wat er ook geprobeerd wordt, het werkt niet.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count achter elkaar. Dit is een richting, geen dipje.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return '$count zonder winst, en niemand boven heeft een woord gezegd.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Vier niveaus: potten 1 en 2, 3 en 4, 5 en 6, 7 en 8. Elk land speelt tegen één tegenstander uit elk niveau.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Twee groepen van acht in vier niveaus (potten 1 en 2, 3 en 4, 5 en 6, 7 en 8): elk land speelt tegen één tegenstander uit elk niveau, vier wedstrijden. De beste vier van elke groep gaan naar de kwartfinales; er is geen wedstrijd om de derde plaats.';
 }

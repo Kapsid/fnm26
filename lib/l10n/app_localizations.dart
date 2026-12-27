@@ -37976,6 +37976,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Too big for the crowds: under three quarters full, the stands lift the side less, and empty seats still cost upkeep.'**
   String get stadiumsFillWarn;
+
+  /// Y post: lossStreak, variant 4.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} without a win and the same mistakes every week.'**
+  String yLossStreak4(int count);
+
+  /// Y post: lossStreak, variant 5.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} in a row. Whatever is being tried, it is not working.'**
+  String yLossStreak5(int count);
+
+  /// Y post: lossStreak, variant 6.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} straight. This is a direction, not a dip.'**
+  String yLossStreak6(int count);
+
+  /// Y post: lossStreak, variant 7.
+  ///
+  /// In en, this message translates to:
+  /// **'No wins in {count}, and nobody upstairs has said a word.'**
+  String yLossStreak7(int count);
+
+  /// Draw ceremony note for the North America Cup's 2027 shape: the eight pots pair into four bands, and each side plays one opponent of each band.
+  ///
+  /// In en, this message translates to:
+  /// **'Four bands: pots 1 and 2, 3 and 4, 5 and 6, 7 and 8. Each side plays one opponent from each band.'**
+  String get tourContBandsDrawNote;
+
+  /// Cup screen group stage note for the North America Cup's 2027 shape: two groups of eight, four bands, four games, top four to the quarter-finals, no third-place match.
+  ///
+  /// In en, this message translates to:
+  /// **'Two groups of eight in four bands (pots 1 and 2, 3 and 4, 5 and 6, 7 and 8): each side plays one opponent from each band, four games. The top four of each group reach the quarter-finals; there is no third-place match.'**
+  String get tourContBandsGroupsNote;
 }
 
 class _AppLocalizationsDelegate

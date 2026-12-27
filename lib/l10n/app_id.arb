@@ -6277,5 +6277,11 @@
   "stadiumsHostGroup": "{competition}: memenuhi syarat {seats}+ untuk stadion tuan rumah",
   "stadiumsHostBelow": "{competition}: di bawah {seats} yang dibutuhkan stadion tuan rumah",
   "stadiumsFillHint": "Laga kualifikasi biasa menarik sekitar {crowd}: terisi sekitar {percent}%",
-  "stadiumsFillWarn": "Terlalu besar untuk penontonnya: di bawah tiga perempat terisi, tribun kurang mendorong tim, dan kursi kosong tetap butuh biaya perawatan."
+  "stadiumsFillWarn": "Terlalu besar untuk penontonnya: di bawah tiga perempat terisi, tribun kurang mendorong tim, dan kursi kosong tetap butuh biaya perawatan.",
+  "yLossStreak4": "{count} laga tanpa menang dan kesalahan yang sama tiap pekan.",
+  "yLossStreak5": "{count} beruntun. Apa pun yang dicoba, tidak berhasil.",
+  "yLossStreak6": "{count} beruntun. Ini arah, bukan penurunan sesaat.",
+  "yLossStreak7": "Tanpa kemenangan dalam {count} laga, dan tak ada yang di atas bersuara.",
+  "tourContBandsDrawNote": "Empat tingkat: pot 1 dan 2, 3 dan 4, 5 dan 6, 7 dan 8. Setiap tim melawan satu lawan dari setiap tingkat.",
+  "tourContBandsGroupsNote": "Dua grup berisi delapan dalam empat tingkat (pot 1 dan 2, 3 dan 4, 5 dan 6, 7 dan 8): setiap tim melawan satu lawan dari setiap tingkat, empat laga. Empat teratas tiap grup lolos ke perempat final; tidak ada laga perebutan tempat ketiga."
 }

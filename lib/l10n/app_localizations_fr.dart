@@ -25044,4 +25044,32 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'Trop grand pour le public : rempli à moins des trois quarts, il porte moins l\'équipe, et les places vides coûtent toujours en entretien.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count matchs sans victoire et les mêmes erreurs chaque semaine.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count d’affilée. Quoi qu’on essaie, ça ne marche pas.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count de suite. C’est une tendance, pas un creux.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Aucune victoire en $count matchs, et personne là-haut n’a dit un mot.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Quatre niveaux : chapeaux 1 et 2, 3 et 4, 5 et 6, 7 et 8. Chaque équipe affronte un adversaire de chaque niveau.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Deux groupes de huit en quatre niveaux (chapeaux 1 et 2, 3 et 4, 5 et 6, 7 et 8) : chaque équipe affronte un adversaire de chaque niveau, soit quatre matchs. Les quatre premiers de chaque groupe vont en quarts de finale ; il n’y a pas de match pour la troisième place.';
 }

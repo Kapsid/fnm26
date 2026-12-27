@@ -24915,4 +24915,32 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'Liian suuri yleisölle: alle kolmen neljäsosan täyttöasteella katsomot kannustavat joukkuetta vähemmän, ja tyhjät paikat maksavat silti ylläpitoa.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count ottelua ilman voittoa ja samat virheet joka viikko.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count putkeen. Mitä tahansa kokeillaankin, se ei toimi.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count peräkkäin. Tämä on suunta, ei notkahdus.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Ei voittoa $count ottelussa, eikä kukaan ylhäällä ole sanonut sanaakaan.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Neljä tasoa: korit 1 ja 2, 3 ja 4, 5 ja 6, 7 ja 8. Jokainen joukkue kohtaa yhden vastustajan kultakin tasolta.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Kaksi kahdeksan joukkueen lohkoa neljällä tasolla (korit 1 ja 2, 3 ja 4, 5 ja 6, 7 ja 8): jokainen joukkue kohtaa yhden vastustajan kultakin tasolta, neljä ottelua. Kunkin lohkon neljä parasta etenee puolivälieriin; pronssiottelua ei pelata.';
 }

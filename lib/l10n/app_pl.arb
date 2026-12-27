@@ -6277,5 +6277,11 @@
   "stadiumsHostGroup": "{competition}: spełnia wymóg {seats}+ dla stadionu gospodarza",
   "stadiumsHostBelow": "{competition}: poniżej {seats} wymaganych od stadionu gospodarza",
   "stadiumsFillHint": "Typowy mecz eliminacji przyciąga około {crowd}: wypełnienie około {percent}%",
-  "stadiumsFillWarn": "Za duży na tę publiczność: poniżej trzech czwartych wypełnienia trybuny mniej niosą drużynę, a puste miejsca i tak kosztują utrzymanie."
+  "stadiumsFillWarn": "Za duży na tę publiczność: poniżej trzech czwartych wypełnienia trybuny mniej niosą drużynę, a puste miejsca i tak kosztują utrzymanie.",
+  "yLossStreak4": "Mecze bez zwycięstwa: {count}, i co tydzień te same błędy.",
+  "yLossStreak5": "{count} z rzędu. Cokolwiek próbują, nie działa.",
+  "yLossStreak6": "{count} z rzędu. To kierunek, a nie dołek.",
+  "yLossStreak7": "Bez zwycięstwa od {count} meczów, a na górze nikt nie powiedział ani słowa.",
+  "tourContBandsDrawNote": "Cztery poziomy: koszyki 1 i 2, 3 i 4, 5 i 6, 7 i 8. Każda drużyna gra z jednym rywalem z każdego poziomu.",
+  "tourContBandsGroupsNote": "Dwie grupy po osiem w czterech poziomach (koszyki 1 i 2, 3 i 4, 5 i 6, 7 i 8): każda drużyna gra z jednym rywalem z każdego poziomu, cztery mecze. Cztery najlepsze drużyny każdej grupy awansują do ćwierćfinałów; nie ma meczu o trzecie miejsce."
 }

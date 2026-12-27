@@ -24775,4 +24775,32 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'Túl nagy a közönséghez: háromnegyedes telítettség alatt a lelátó kevésbé hajtja a csapatot, az üres helyek fenntartása pedig így is pénzbe kerül.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count meccse nyeretlenek, és minden héten ugyanazok a hibák.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count egymás után. Bármit próbálnak, nem működik.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count egymás után. Ez irány, nem hullámvölgy.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return '$count meccse nincs győzelem, és fent senki nem szólt egy szót sem.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Négy szint: 1. és 2., 3. és 4., 5. és 6., 7. és 8. kalap. Minden csapat minden szintről egy ellenféllel játszik.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Két nyolcas csoport négy szinten (1. és 2., 3. és 4., 5. és 6., 7. és 8. kalap): minden csapat minden szintről egy ellenféllel játszik, négy meccset. Csoportonként az első négy jut a negyeddöntőbe; bronzmérkőzés nincs.';
 }

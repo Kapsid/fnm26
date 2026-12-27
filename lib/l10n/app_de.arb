@@ -6277,5 +6277,11 @@
   "stadiumsHostGroup": "{competition}: erfüllt die Vorgabe für einen Spielort ({seats}+)",
   "stadiumsHostBelow": "{competition}: unter den {seats}, die ein Spielort braucht",
   "stadiumsFillHint": "Ein übliches Qualifikationsspiel zieht etwa {crowd}: rund {percent} % voll",
-  "stadiumsFillWarn": "Zu groß für das Publikum: Unter drei Vierteln Auslastung tragen die Ränge die Mannschaft weniger, und leere Plätze kosten trotzdem Unterhalt."
+  "stadiumsFillWarn": "Zu groß für das Publikum: Unter drei Vierteln Auslastung tragen die Ränge die Mannschaft weniger, und leere Plätze kosten trotzdem Unterhalt.",
+  "yLossStreak4": "{count} ohne Sieg und jede Woche dieselben Fehler.",
+  "yLossStreak5": "{count} in Folge. Was auch immer versucht wird, es funktioniert nicht.",
+  "yLossStreak6": "{count} am Stück. Das ist eine Richtung, keine Delle.",
+  "yLossStreak7": "Kein Sieg in {count}, und oben hat keiner ein Wort gesagt.",
+  "tourContBandsDrawNote": "Vier Stufen: Töpfe 1 und 2, 3 und 4, 5 und 6, 7 und 8. Jedes Team spielt gegen einen Gegner aus jeder Stufe.",
+  "tourContBandsGroupsNote": "Zwei Achtergruppen in vier Stufen (Töpfe 1 und 2, 3 und 4, 5 und 6, 7 und 8): Jedes Team spielt gegen einen Gegner aus jeder Stufe, also vier Spiele. Die ersten vier jeder Gruppe erreichen das Viertelfinale; ein Spiel um Platz drei gibt es nicht."
 }

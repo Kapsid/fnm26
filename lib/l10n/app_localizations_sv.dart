@@ -24825,4 +24825,32 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'För stor för publiken: under tre fjärdedelar full lyfter läktarna laget mindre, och tomma platser kostar ändå underhåll.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count utan vinst och samma misstag varje vecka.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count i rad. Vad som än prövas, så fungerar det inte.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count raka. Det här är en riktning, inte en svacka.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Ingen vinst på $count, och ingen däruppe har sagt ett ord.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Fyra nivåer: seedningsgrupp 1 och 2, 3 och 4, 5 och 6, 7 och 8. Varje lag möter en motståndare från varje nivå.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Två grupper om åtta i fyra nivåer (seedningsgrupp 1 och 2, 3 och 4, 5 och 6, 7 och 8): varje lag möter en motståndare från varje nivå, fyra matcher. De fyra bästa i varje grupp går till kvartsfinal; ingen bronsmatch spelas.';
 }

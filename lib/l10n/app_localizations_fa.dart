@@ -24802,4 +24802,32 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'برای تماشاگران بیش از حد بزرگ است: با پر شدن کمتر از سه‌چهارم، سکوها کمتر از تیم پشتیبانی می‌کنند و صندلی‌های خالی هم هزینهٔ نگهداری دارند.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count بازی بدون برد و هر هفته همان اشتباه‌ها.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count پشت سر هم. هر چه امتحان می‌شود، جواب نمی‌دهد.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count پیاپی. این یک مسیر است، نه یک افت.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return '$count بازی بدون برد، و هیچ‌کس آن بالا حرفی نزده.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'چهار سطح: سیدهای ۱ و ۲، ۳ و ۴، ۵ و ۶، ۷ و ۸. هر تیم با یک حریف از هر سطح بازی می‌کند.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'دو گروه هشت‌تیمی در چهار سطح (سیدهای ۱ و ۲، ۳ و ۴، ۵ و ۶، ۷ و ۸): هر تیم با یک حریف از هر سطح بازی می‌کند، در مجموع چهار بازی. چهار تیم اول هر گروه به یک‌چهارم نهایی می‌روند؛ دیدار رده‌بندی برگزار نمی‌شود.';
 }

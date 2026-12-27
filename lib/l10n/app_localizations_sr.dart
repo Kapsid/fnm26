@@ -25200,4 +25200,32 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get stadiumsFillWarn =>
       'Превелик за публику: испод три четвртине попуњености трибине мање носе тим, а празна места и даље коштају одржавања.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count без победе и исте грешке сваке недеље.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count заредом. Шта год да се покушава, не ради.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count заредом. Ово је смер, а не пад.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Без победе у $count, а горе нико није ни реч рекао.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Četiri nivoa: šeširi 1 i 2, 3 i 4, 5 i 6, 7 i 8. Svaka reprezentacija igra protiv jednog rivala iz svakog nivoa.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Dve grupe po osam u četiri nivoa (šeširi 1 i 2, 3 i 4, 5 i 6, 7 i 8): svaka reprezentacija igra protiv jednog rivala iz svakog nivoa, četiri utakmice. Prve četiri iz svake grupe idu u četvrtfinale; nema utakmice za treće mesto.';
 }
