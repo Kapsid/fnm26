@@ -113,6 +113,16 @@ void main() {
     // fixtures (3590 to 3580 rows; 68 of them an associate's). Every
     // fixture before 1013 (the first league matchday, 9 September 2028) is
     // unchanged; the results from it on move, and the draws with them.
+    // Re-pinned again on 2026-12-26 (1.2.3, a player's request): the North
+    // America Cup on the real 2027 shape (NaCupFormat). This world's
+    // edition (June 2028, one a cycle here) is drawn in two groups of eight
+    // playing four games a side, the top four into the quarter-finals, and
+    // no third-place match: 39 fixtures, was 32 (fixtures 1389 on, its
+    // group stage, then every fixture stored after it, so their ids
+    // shift). Nothing dated before its opener (8 June 2028) moves; the
+    // results from that day on do, and the draws with them. 3580 to 3589
+    // rows: the cup's seven, and two more of 2030 (14 March and 2 June)
+    // on the calendar as the results after the cup move.
     // Since 1.1.4 a long step pauses a quarter in (stepStopBefore), which
     // adds steps without moving a single result: the walk now runs until as
     // many fixtures are played as the pinned world holds.

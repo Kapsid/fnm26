@@ -24958,4 +24958,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Parcours';
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Quatre niveaux : chapeaux 1 et 2, 3 et 4, 5 et 6, 7 et 8. Chaque équipe affronte un adversaire de chaque niveau.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Deux groupes de huit en quatre niveaux (chapeaux 1 et 2, 3 et 4, 5 et 6, 7 et 8) : chaque équipe affronte un adversaire de chaque niveau, soit quatre matchs. Les quatre premiers de chaque groupe vont en quarts de finale ; il n’y a pas de match pour la troisième place.';
 }

@@ -6257,5 +6257,7 @@
   "studioCardsTourPlayerOfTournament": "Giocatore del torneo",
   "studioCardsTourCount": "{count, plural, one{1 torneo} other{{count} tornei}}",
   "studioCardsTourLegendHint": "Tutta la sua carriera in nazionale su una carta.",
-  "studioCardsTourFinish": "Piazzamento"
+  "studioCardsTourFinish": "Piazzamento",
+  "tourContBandsDrawNote": "Quattro fasce: urne 1 e 2, 3 e 4, 5 e 6, 7 e 8. Ogni squadra affronta un avversario per fascia.",
+  "tourContBandsGroupsNote": "Due gironi da otto in quattro fasce (urne 1 e 2, 3 e 4, 5 e 6, 7 e 8): ogni squadra affronta un avversario per fascia, quattro partite. Le prime quattro di ogni girone vanno ai quarti di finale; non c’è la finale per il terzo posto."
 }

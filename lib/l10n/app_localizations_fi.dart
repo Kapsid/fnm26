@@ -24829,4 +24829,12 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Sijoitus';
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Neljä tasoa: korit 1 ja 2, 3 ja 4, 5 ja 6, 7 ja 8. Jokainen joukkue kohtaa yhden vastustajan kultakin tasolta.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Kaksi kahdeksan joukkueen lohkoa neljällä tasolla (korit 1 ja 2, 3 ja 4, 5 ja 6, 7 ja 8): jokainen joukkue kohtaa yhden vastustajan kultakin tasolta, neljä ottelua. Kunkin lohkon neljä parasta etenee puolivälieriin; pronssiottelua ei pelata.';
 }

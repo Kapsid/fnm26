@@ -24590,4 +24590,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Thành tích';
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Bốn nhóm hạt giống: nhóm 1 và 2, 3 và 4, 5 và 6, 7 và 8. Mỗi đội gặp một đối thủ từ mỗi nhóm.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Hai bảng tám đội chia thành bốn nhóm hạt giống (nhóm 1 và 2, 3 và 4, 5 và 6, 7 và 8): mỗi đội gặp một đối thủ từ mỗi nhóm, tổng cộng bốn trận. Bốn đội đứng đầu mỗi bảng vào tứ kết; không có trận tranh hạng ba.';
 }

@@ -24863,4 +24863,12 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Eindklassering';
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Vier niveaus: potten 1 en 2, 3 en 4, 5 en 6, 7 en 8. Elk land speelt tegen één tegenstander uit elk niveau.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Twee groepen van acht in vier niveaus (potten 1 en 2, 3 en 4, 5 en 6, 7 en 8): elk land speelt tegen één tegenstander uit elk niveau, vier wedstrijden. De beste vier van elke groep gaan naar de kwartfinales; er is geen wedstrijd om de derde plaats.';
 }

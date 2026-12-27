@@ -24922,4 +24922,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Abschneiden';
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Vier Stufen: Töpfe 1 und 2, 3 und 4, 5 und 6, 7 und 8. Jedes Team spielt gegen einen Gegner aus jeder Stufe.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Zwei Achtergruppen in vier Stufen (Töpfe 1 und 2, 3 und 4, 5 und 6, 7 und 8): Jedes Team spielt gegen einen Gegner aus jeder Stufe, also vier Spiele. Die ersten vier jeder Gruppe erreichen das Viertelfinale; ein Spiel um Platz drei gibt es nicht.';
 }

@@ -24689,4 +24689,12 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Helyezés';
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Négy szint: 1. és 2., 3. és 4., 5. és 6., 7. és 8. kalap. Minden csapat minden szintről egy ellenféllel játszik.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Két nyolcas csoport négy szinten (1. és 2., 3. és 4., 5. és 6., 7. és 8. kalap): minden csapat minden szintről egy ellenféllel játszik, négy meccset. Csoportonként az első négy jut a negyeddöntőbe; bronzmérkőzés nincs.';
 }

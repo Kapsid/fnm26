@@ -24724,4 +24724,12 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Kedudukan';
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Empat peringkat: pot 1 dan 2, 3 dan 4, 5 dan 6, 7 dan 8. Setiap pasukan menentang seorang lawan dari setiap peringkat.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Dua kumpulan lapan dalam empat peringkat (pot 1 dan 2, 3 dan 4, 5 dan 6, 7 dan 8): setiap pasukan menentang seorang lawan dari setiap peringkat, empat perlawanan. Empat teratas setiap kumpulan mara ke suku akhir; tiada perlawanan tempat ketiga.';
 }

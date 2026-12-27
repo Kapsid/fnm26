@@ -6257,5 +6257,7 @@
   "studioCardsTourPlayerOfTournament": "Turnuvanın oyuncusu",
   "studioCardsTourCount": "{count, plural, one{1 turnuva} other{{count} turnuva}}",
   "studioCardsTourLegendHint": "Tüm milli takım kariyeri tek kartta.",
-  "studioCardsTourFinish": "Derece"
+  "studioCardsTourFinish": "Derece",
+  "tourContBandsDrawNote": "Dört seviye: torba 1 ve 2, 3 ve 4, 5 ve 6, 7 ve 8. Her takım her seviyeden bir rakiple oynar.",
+  "tourContBandsGroupsNote": "Dört seviyeli ikişer sekizli grup (torba 1 ve 2, 3 ve 4, 5 ve 6, 7 ve 8): her takım her seviyeden bir rakiple oynar, toplam dört maç. Her grubun ilk dördü çeyrek finale çıkar; üçüncülük maçı yoktur."
 }

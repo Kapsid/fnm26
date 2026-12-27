@@ -6257,5 +6257,7 @@
   "studioCardsTourPlayerOfTournament": "大会最優秀選手",
   "studioCardsTourCount": "{count, plural, other{{count}大会}}",
   "studioCardsTourLegendHint": "代表でのキャリアすべてを1枚のカードに。",
-  "studioCardsTourFinish": "成績"
+  "studioCardsTourFinish": "成績",
+  "tourContBandsDrawNote": "4つのバンド：ポット1と2、3と4、5と6、7と8。各チームは各バンドから1チームずつと対戦します。",
+  "tourContBandsGroupsNote": "8チームずつ2グループ、4つのバンド（ポット1と2、3と4、5と6、7と8）：各チームは各バンドから1チームずつと対戦し、計4試合。各グループ上位4チームが準々決勝へ進みます。3位決定戦はありません。"
 }

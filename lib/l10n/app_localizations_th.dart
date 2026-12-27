@@ -24363,4 +24363,12 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'ผลงาน';
+
+  @override
+  String get tourContBandsDrawNote =>
+      'สี่ระดับ: โถ 1 และ 2, 3 และ 4, 5 และ 6, 7 และ 8 แต่ละทีมพบคู่แข่งหนึ่งทีมจากทุกระดับ';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'สองกลุ่ม กลุ่มละแปดทีม แบ่งเป็นสี่ระดับ (โถ 1 และ 2, 3 และ 4, 5 และ 6, 7 และ 8): แต่ละทีมพบคู่แข่งหนึ่งทีมจากทุกระดับ รวมสี่นัด สี่อันดับแรกของแต่ละกลุ่มเข้ารอบก่อนรองชนะเลิศ ไม่มีนัดชิงอันดับสาม';
 }

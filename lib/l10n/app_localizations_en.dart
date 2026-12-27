@@ -24792,4 +24792,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Finish';
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Four bands: pots 1 and 2, 3 and 4, 5 and 6, 7 and 8. Each side plays one opponent from each band.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Two groups of eight in four bands (pots 1 and 2, 3 and 4, 5 and 6, 7 and 8): each side plays one opponent from each band, four games. The top four of each group reach the quarter-finals; there is no third-place match.';
 }

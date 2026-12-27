@@ -24648,4 +24648,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Hasil';
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Empat tingkat: pot 1 dan 2, 3 dan 4, 5 dan 6, 7 dan 8. Setiap tim melawan satu lawan dari setiap tingkat.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Dua grup berisi delapan dalam empat tingkat (pot 1 dan 2, 3 dan 4, 5 dan 6, 7 dan 8): setiap tim melawan satu lawan dari setiap tingkat, empat laga. Empat teratas tiap grup lolos ke perempat final; tidak ada laga perebutan tempat ketiga.';
 }

@@ -6257,5 +6257,7 @@
   "studioCardsTourPlayerOfTournament": "Pemain Terbaik Turnamen",
   "studioCardsTourCount": "{count, plural, other{{count} turnamen}}",
   "studioCardsTourLegendHint": "Seluruh karier internasionalnya dalam satu kartu.",
-  "studioCardsTourFinish": "Hasil"
+  "studioCardsTourFinish": "Hasil",
+  "tourContBandsDrawNote": "Empat tingkat: pot 1 dan 2, 3 dan 4, 5 dan 6, 7 dan 8. Setiap tim melawan satu lawan dari setiap tingkat.",
+  "tourContBandsGroupsNote": "Dua grup berisi delapan dalam empat tingkat (pot 1 dan 2, 3 dan 4, 5 dan 6, 7 dan 8): setiap tim melawan satu lawan dari setiap tingkat, empat laga. Empat teratas tiap grup lolos ke perempat final; tidak ada laga perebutan tempat ketiga."
 }

@@ -6257,5 +6257,7 @@
   "studioCardsTourPlayerOfTournament": "Turnauksen pelaaja",
   "studioCardsTourCount": "{count, plural, one{1 turnaus} other{{count} turnausta}}",
   "studioCardsTourLegendHint": "Koko hänen maajoukkueuransa yhdellä kortilla.",
-  "studioCardsTourFinish": "Sijoitus"
+  "studioCardsTourFinish": "Sijoitus",
+  "tourContBandsDrawNote": "Neljä tasoa: korit 1 ja 2, 3 ja 4, 5 ja 6, 7 ja 8. Jokainen joukkue kohtaa yhden vastustajan kultakin tasolta.",
+  "tourContBandsGroupsNote": "Kaksi kahdeksan joukkueen lohkoa neljällä tasolla (korit 1 ja 2, 3 ja 4, 5 ja 6, 7 ja 8): jokainen joukkue kohtaa yhden vastustajan kultakin tasolta, neljä ottelua. Kunkin lohkon neljä parasta etenee puolivälieriin; pronssiottelua ei pelata."
 }

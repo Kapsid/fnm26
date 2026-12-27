@@ -24864,4 +24864,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Piazzamento';
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Quattro fasce: urne 1 e 2, 3 e 4, 5 e 6, 7 e 8. Ogni squadra affronta un avversario per fascia.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Due gironi da otto in quattro fasce (urne 1 e 2, 3 e 4, 5 e 6, 7 e 8): ogni squadra affronta un avversario per fascia, quattro partite. Le prime quattro di ogni girone vanno ai quarti di finale; non c’è la finale per il terzo posto.';
 }

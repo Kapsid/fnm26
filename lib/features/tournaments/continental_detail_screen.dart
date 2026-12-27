@@ -22,6 +22,7 @@ import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/group_advancement.dart';
+import 'package:fnm/domain/services/competition/na_cup_format.dart';
 import 'package:fnm/domain/services/competition/nc_route_queue.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/features/tournaments/afc_rounds_view.dart';
@@ -79,6 +80,10 @@ class ContinentalDetailScreen extends ConsumerWidget {
   ];
 
   static const Key tabletLayoutKey = Key('continentalDetail.tabletLayout');
+
+  /// The note over a group stage on North America's 2027 shape (see
+  /// [NaCupFormat]).
+  static const Key bandsNoteKey = Key('continentalDetail.bandsNote');
 
   /// Whether this cup is reached through a qualifying campaign at all.
   ///
@@ -461,6 +466,11 @@ List<Widget> _continentalTabViews(
               ? 0
               : WorldCupFinals.bestThirdsFor(data.groups.length),
           guestIds: data.guestIds,
+          // North America's 2027 shape (see NaCupFormat): how two groups
+          // of eight play four games a side.
+          bands:
+              data.confederation == NaCupFormat.confederation &&
+              NaCupFormat.isBandShape(data.groups),
           code: code,
           name: name,
           grid: grid,
@@ -937,7 +947,12 @@ class _ContFinalsGroups extends StatefulWidget {
     required this.name,
     this.grid = false,
     this.guestIds = const {},
+    this.bands = false,
   });
+
+  /// A group stage on North America's 2027 shape (see [NaCupFormat]): a
+  /// note over the tables says how it is played.
+  final bool bands;
 
   final int careerId;
   final List<FinalsGroupTable> groups;
@@ -1035,6 +1050,11 @@ class _ContFinalsGroupsState extends State<_ContFinalsGroups> {
             note: widget.guestIds.isEmpty ? null : l.tourLegendGuests,
           ),
         ),
+        if (widget.bands)
+          QualifyingNoteCard(
+            key: ContinentalDetailScreen.bandsNoteKey,
+            text: l.tourContBandsGroupsNote,
+          ),
         if (widget.grid) ...[
           ColumnFlow(children: [for (final g in ordered) card(g)]),
           const SizedBox(height: AppSpacing.md),

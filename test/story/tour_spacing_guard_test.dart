@@ -95,7 +95,7 @@ void main() {
       // Recorded on main (1f004335) before tournament spacing existed: the
       // same seed must still give the same finals, day for day and goal for
       // goal.
-      expect(dump.split('\n'), hasLength(334));
+      expect(dump.split('\n'), hasLength(341));
       // Re-pinned in 1.1.2: the match engine's own changes (keeper errors
       // among them) and the wonderkids no academy releases any more move the
       // scores; the schedule, day for day, is the same. Re-pinned again in
@@ -147,7 +147,19 @@ void main() {
       // background results, and so who plays and the scores after them,
       // move (was -c78cbabe631f0b1; a world without the associates, an
       // older save's, still plays it).
-      expect(fnv(dump), '-207ff4543839c46');
+      // Re-pinned 2026-12-26 (1.2.3, a player's request) for the North
+      // America Cup on the real 2027 shape (NaCupFormat): this unmarked
+      // cycle's edition (June 2028, competition 14) is drawn in two groups
+      // of eight playing four games a side (32 group games, four matchdays
+      // to 17 June), the top four into the quarter-finals, and no
+      // third-place match: 24 + 4 + 2 + 1 + 1 = 32 lines become
+      // 32 + 4 + 2 + 1 = 39, 334 -> 341. Every other competition's lines
+      // keep their round, matchday and date, and every line before the
+      // first after its draw is unchanged; from there the fixture ids
+      // shift with the eight more group rows stored, and with them the
+      // results (who plays and the scores) of the cups drawn after it (was
+      // -207ff4543839c46).
+      expect(fnv(dump), '37607f7f89c53b03');
     },
     timeout: const Timeout(Duration(minutes: 20)),
   );

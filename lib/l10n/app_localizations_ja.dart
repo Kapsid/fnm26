@@ -23901,4 +23901,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => '成績';
+
+  @override
+  String get tourContBandsDrawNote =>
+      '4つのバンド：ポット1と2、3と4、5と6、7と8。各チームは各バンドから1チームずつと対戦します。';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      '8チームずつ2グループ、4つのバンド（ポット1と2、3と4、5と6、7と8）：各チームは各バンドから1チームずつと対戦し、計4試合。各グループ上位4チームが準々決勝へ進みます。3位決定戦はありません。';
 }

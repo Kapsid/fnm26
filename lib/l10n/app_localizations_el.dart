@@ -24880,4 +24880,12 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Πορεία';
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Τέσσερα επίπεδα: γκρουπ δυναμικότητας 1 και 2, 3 και 4, 5 και 6, 7 και 8. Κάθε ομάδα παίζει με έναν αντίπαλο από κάθε επίπεδο.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Δύο όμιλοι των οκτώ σε τέσσερα επίπεδα (γκρουπ δυναμικότητας 1 και 2, 3 και 4, 5 και 6, 7 και 8): κάθε ομάδα παίζει με έναν αντίπαλο από κάθε επίπεδο, τέσσερα παιχνίδια. Οι τέσσερις πρώτοι κάθε ομίλου περνούν στους προημιτελικούς· δεν υπάρχει μικρός τελικός.';
 }

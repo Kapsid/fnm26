@@ -6257,5 +6257,7 @@
   "studioCardsTourPlayerOfTournament": "Jucătorul turneului",
   "studioCardsTourCount": "{count, plural, one{1 turneu} few{{count} turnee} other{{count} de turnee}}",
   "studioCardsTourLegendHint": "Toată cariera lui internațională pe un card.",
-  "studioCardsTourFinish": "Clasare"
+  "studioCardsTourFinish": "Clasare",
+  "tourContBandsDrawNote": "Patru niveluri: urnele 1 și 2, 3 și 4, 5 și 6, 7 și 8. Fiecare echipă joacă cu un adversar din fiecare nivel.",
+  "tourContBandsGroupsNote": "Două grupe de opt în patru niveluri (urnele 1 și 2, 3 și 4, 5 și 6, 7 și 8): fiecare echipă joacă cu un adversar din fiecare nivel, patru meciuri. Primele patru din fiecare grupă merg în sferturi; nu există finală mică."
 }

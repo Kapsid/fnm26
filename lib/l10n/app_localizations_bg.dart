@@ -24825,4 +24825,12 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Класиране';
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Четири нива: урни 1 и 2, 3 и 4, 5 и 6, 7 и 8. Всеки отбор играе с по един съперник от всяко ниво.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Две групи по осем в четири нива (урни 1 и 2, 3 и 4, 5 и 6, 7 и 8): всеки отбор играе с по един съперник от всяко ниво, четири мача. Първите четири от всяка група отиват на четвъртфинал; мач за третото място няма.';
 }

@@ -25097,4 +25097,12 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Plasman';
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Četiri razine: šeširi 1 i 2, 3 i 4, 5 i 6, 7 i 8. Svaka momčad igra protiv jednog suparnika iz svake razine.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Dvije skupine po osam u četiri razine (šeširi 1 i 2, 3 i 4, 5 i 6, 7 i 8): svaka momčad igra protiv jednog suparnika iz svake razine, četiri utakmice. Prve četiri iz svake skupine idu u četvrtfinale; nema utakmice za treće mjesto.';
 }

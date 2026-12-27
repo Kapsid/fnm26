@@ -37856,6 +37856,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Finish'**
   String get studioCardsTourFinish;
+
+  /// Draw ceremony note for the North America Cup's 2027 shape: the eight pots pair into four bands, and each side plays one opponent of each band.
+  ///
+  /// In en, this message translates to:
+  /// **'Four bands: pots 1 and 2, 3 and 4, 5 and 6, 7 and 8. Each side plays one opponent from each band.'**
+  String get tourContBandsDrawNote;
+
+  /// Cup screen group stage note for the North America Cup's 2027 shape: two groups of eight, four bands, four games, top four to the quarter-finals, no third-place match.
+  ///
+  /// In en, this message translates to:
+  /// **'Two groups of eight in four bands (pots 1 and 2, 3 and 4, 5 and 6, 7 and 8): each side plays one opponent from each band, four games. The top four of each group reach the quarter-finals; there is no third-place match.'**
+  String get tourContBandsGroupsNote;
 }
 
 class _AppLocalizationsDelegate

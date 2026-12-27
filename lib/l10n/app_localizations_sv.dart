@@ -24740,4 +24740,12 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Placering';
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Fyra nivåer: seedningsgrupp 1 och 2, 3 och 4, 5 och 6, 7 och 8. Varje lag möter en motståndare från varje nivå.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Två grupper om åtta i fyra nivåer (seedningsgrupp 1 och 2, 3 och 4, 5 och 6, 7 och 8): varje lag möter en motståndare från varje nivå, fyra matcher. De fyra bästa i varje grupp går till kvartsfinal; ingen bronsmatch spelas.';
 }

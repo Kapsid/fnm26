@@ -24965,4 +24965,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Wynik';
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Cztery poziomy: koszyki 1 i 2, 3 i 4, 5 i 6, 7 i 8. Każda drużyna gra z jednym rywalem z każdego poziomu.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Dwie grupy po osiem w czterech poziomach (koszyki 1 i 2, 3 i 4, 5 i 6, 7 i 8): każda drużyna gra z jednym rywalem z każdego poziomu, cztery mecze. Cztery najlepsze drużyny każdej grupy awansują do ćwierćfinałów; nie ma meczu o trzecie miejsce.';
 }

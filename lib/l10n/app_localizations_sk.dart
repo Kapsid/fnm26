@@ -25178,4 +25178,12 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Umiestnenie';
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Štyri úrovne: koše 1 a 2, 3 a 4, 5 a 6, 7 a 8. Každý tím hrá s jedným súperom z každej úrovne.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Dve osemčlenné skupiny v štyroch úrovniach (koše 1 a 2, 3 a 4, 5 a 6, 7 a 8): každý tím hrá s jedným súperom z každej úrovne, štyri zápasy. Prvé štyri tímy z každej skupiny postupujú do štvrťfinále; zápas o tretie miesto sa nehrá.';
 }

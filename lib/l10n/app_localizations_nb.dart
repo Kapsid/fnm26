@@ -24734,4 +24734,12 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Plassering';
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Fire nivåer: seedingpotte 1 og 2, 3 og 4, 5 og 6, 7 og 8. Hvert lag møter én motstander fra hvert nivå.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'To grupper på åtte i fire nivåer (seedingpotte 1 og 2, 3 og 4, 5 og 6, 7 og 8): hvert lag møter én motstander fra hvert nivå, fire kamper. De fire beste i hver gruppe går til kvartfinale; det spilles ingen bronsefinale.';
 }

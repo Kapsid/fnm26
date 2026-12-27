@@ -6257,5 +6257,7 @@
   "studioCardsTourPlayerOfTournament": "Jogador do torneio",
   "studioCardsTourCount": "{count, plural, one{1 torneio} other{{count} torneios}}",
   "studioCardsTourLegendHint": "Toda a sua carreira internacional numa carta.",
-  "studioCardsTourFinish": "Classificação"
+  "studioCardsTourFinish": "Classificação",
+  "tourContBandsDrawNote": "Quatro níveis: potes 1 e 2, 3 e 4, 5 e 6, 7 e 8. Cada seleção enfrenta um adversário de cada nível.",
+  "tourContBandsGroupsNote": "Dois grupos de oito em quatro níveis (potes 1 e 2, 3 e 4, 5 e 6, 7 e 8): cada seleção enfrenta um adversário de cada nível, quatro jogos. Os quatro primeiros de cada grupo vão às quartas de final; não há disputa de terceiro lugar."
 }

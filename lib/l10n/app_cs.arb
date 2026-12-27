@@ -6257,5 +6257,7 @@
   "studioCardsTourPlayerOfTournament": "Hráč turnaje",
   "studioCardsTourCount": "{count, plural, one{1 turnaj} few{{count} turnaje} other{{count} turnajů}}",
   "studioCardsTourLegendHint": "Celá jeho reprezentační kariéra na jedné kartě.",
-  "studioCardsTourFinish": "Umístění"
+  "studioCardsTourFinish": "Umístění",
+  "tourContBandsDrawNote": "Čtyři úrovně: koše 1 a 2, 3 a 4, 5 a 6, 7 a 8. Každý tým hraje s jedním soupeřem z každé úrovně.",
+  "tourContBandsGroupsNote": "Dvě osmičlenné skupiny ve čtyřech úrovních (koše 1 a 2, 3 a 4, 5 a 6, 7 a 8): každý tým hraje s jedním soupeřem z každé úrovně, čtyři zápasy. První čtyři z každé skupiny postupují do čtvrtfinále; zápas o třetí místo se nehraje."
 }
