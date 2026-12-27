@@ -180,6 +180,18 @@ void _expectButtonsLive(WidgetTester tester) {
   );
 }
 
+/// The language tile, below the fold of the middle column's list.
+Future<void> _tapLanguage(WidgetTester tester) async {
+  final tile = find.byKey(const Key('settings-language-tile'));
+  await tester.dragUntilVisible(
+    tile,
+    find.byKey(MatchViewCard.cardKey),
+    const Offset(0, -120),
+  );
+  await settle(tester);
+  await tester.tap(tile);
+}
+
 void main() {
   for (final size in kTabletSizes) {
     testWidgets('the game left, the data right, $size', (tester) async {
@@ -258,7 +270,7 @@ void main() {
     final save = await _open(tester, kTabletSize);
     expect((await _prefs(tester)).getString('settings.locale'), isNull);
     expect(save.container.read(localeProvider), isNull);
-    await tester.tap(find.byKey(const Key('settings-language-tile')));
+    await _tapLanguage(tester);
     await settle(tester);
     // On a tablet the picker is a root dialog.
     expect(find.byType(Dialog), findsOneWidget);
@@ -278,7 +290,7 @@ void main() {
     expect(save.container.read(localeProvider), isNull);
     expect(find.byKey(SettingsScreen.tabletLayoutKey), findsOneWidget);
     expect(find.text(enL.homeSettings), findsOneWidget);
-    await tester.tap(find.byKey(const Key('settings-language-tile')));
+    await _tapLanguage(tester);
     await settle(tester);
     await tester.tap(find.byKey(const Key('language-option-cs')));
     await settle(tester);
@@ -289,6 +301,17 @@ void main() {
     expect(find.byKey(SettingsScreen.tabletLayoutKey), findsOneWidget);
     expect(find.byType(FullScreenPhoneFrame), findsNothing);
     expect(find.text(cs.homeSettings), findsOneWidget);
+    // Back up to the top of the middle column.
+    await tester.dragUntilVisible(
+      find.text(cs.settingsSoundHapticsTitle),
+      find
+          .ancestor(
+            of: find.byKey(const Key('settings-language-tile')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+      const Offset(0, 120),
+    );
     expect(find.text(cs.settingsSoundHapticsTitle), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });

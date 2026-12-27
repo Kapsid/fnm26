@@ -445,8 +445,10 @@ class PitchReplayController extends ChangeNotifier {
       _take(pb, s);
       return null;
     }
-    final played = s - _seen <= _jump;
+    final played = (s - _seen).abs() <= _jump;
     _seen = s;
+    // Another moment of the match: what was offered is long gone.
+    if (!played) _offer(null);
     // The clock put back (never in play): what lies ahead comes again.
     while (_next > 0 && _moments[_next - 1].offerAt > s) {
       _next--;

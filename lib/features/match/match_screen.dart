@@ -3353,12 +3353,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                           ),
                         ),
                         // A goal or a big chance played again.
-                        Positioned.fill(
-                          child: ReplayOverlay(
-                            replays: _replays,
-                            onReplay: _replay,
-                          ),
-                        ),
+                        ReplayOverlay(replays: _replays, onReplay: _replay),
                         // The view's own settings (Classic or Immersive,
                         // zoom, figures or shirts): a small key in the
                         // picture's bottom corner, clear of the score and

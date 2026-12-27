@@ -37,7 +37,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/fixtures.dart';
 import '../helpers/pitch_view_fixture.dart' show pitchNation;
-import '../helpers/seeded_save.dart' show enL;
 
 /// Replays on the live Pitch view: a goal played again on a clock of its
 /// own, by its key, by itself, or from the tablet's list of goals, with the

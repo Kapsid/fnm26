@@ -33,6 +33,7 @@ class ReplayOverlay extends StatelessWidget {
     listenable: replays,
     builder: (context, _) {
       final offered = replays.offered;
+      if (offered == null && !replays.replaying) return const SizedBox.shrink();
       return Stack(
         children: [
           if (replays.replaying) ...[
