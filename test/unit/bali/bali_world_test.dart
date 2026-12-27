@@ -19,7 +19,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../story/driver.dart';
 
 /// Island of the Gods' world: Bali added to Asia beside Indonesia (no one
-/// replaced), its own players, the investors' buildings at levels 3 and 4
+/// replaced), its own players, the investors' buildings at level 3
 /// and its opening balance; and the stars (the Southeast Asian
 /// Championship, a World Championship, the Asian Championship). Mirrors
 /// kiribati_world_test.dart.
@@ -104,8 +104,8 @@ void main() {
       FederationBuildings.startingCycle,
     );
     expect(start, (
-      youth: 30000000,
-      commercial: 30000000,
+      youth: 17000000,
+      commercial: 17000000,
       medical: 17000000,
       naturalization: 17000000,
       boardRelations: 17000000,
@@ -127,13 +127,13 @@ void main() {
     ) => FederationBuildings.levelBefore({
       for (final e in all.entries) e.key: part(e.value),
     }, cycle);
-    expect(levelOf((i) => i.youth, 0), 4);
-    expect(levelOf((i) => i.commercial, 0), 4);
+    expect(levelOf((i) => i.youth, 0), 3);
+    expect(levelOf((i) => i.commercial, 0), 3);
     expect(levelOf((i) => i.medical, 0), 3);
     expect(levelOf((i) => i.naturalization, 0), 3);
     expect(levelOf((i) => i.boardRelations, 0), 3);
     // Unfunded through the first cycle, the gift fades a level.
-    expect(levelOf((i) => i.youth, 1), 3);
+    expect(levelOf((i) => i.youth, 1), 2);
     expect(levelOf((i) => i.medical, 1), 2);
     // And the opening balance.
     expect((await careers.byId(id))!.budget, 12000000);

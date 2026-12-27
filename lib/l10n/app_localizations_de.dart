@@ -24433,7 +24433,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get campaignBaliIntro =>
-      'Tempel, Reisterrassen und Surf. Bali ist Indonesiens bekannteste Insel, hatte aber nie eine eigene Auswahl. Jetzt tritt es neben Indonesien Asien bei, etwas schwächer als die Landesauswahl, und ausländische Investoren haben Geld in seinen Verband gesteckt. Akademie und Geschäftsstelle starten auf Stufe 3 und 4, wo ein Team seines Rangs bei 2 anfinge. Ein Geschenk für immer ist das nicht: Ein Gebäude ohne Mittel verfällt wie jedes andere. Die Heimspiele finden in Gianyar statt, unter den Vulkanen. Zehn Zyklen, um die Südostasienmeisterschaft zu gewinnen, eine Weltmeisterschaft zu erreichen und die Asienmeisterschaft zu gewinnen.';
+      'Tempel, Reisterrassen und Surf. Bali ist Indonesiens bekannteste Insel, hatte aber nie eine eigene Auswahl. Jetzt tritt es neben Indonesien Asien bei, etwas schwächer als die Landesauswahl, und ausländische Investoren haben Geld in seinen Verband gesteckt. Akademie und Geschäftsstelle starten auf Stufe 3, wo ein Team seines Rangs bei 2 anfinge. Ein Geschenk für immer ist das nicht: Ein Gebäude ohne Mittel verfällt wie jedes andere. Die Heimspiele finden in Gianyar statt, unter den Vulkanen. Zehn Zyklen, um die Südostasienmeisterschaft zu gewinnen, eine Weltmeisterschaft zu erreichen und die Asienmeisterschaft zu gewinnen.';
 
   @override
   String get campaignBaliGoal => 'Bali eine Südostasienmeisterschaft holen';

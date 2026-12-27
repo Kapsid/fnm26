@@ -24253,7 +24253,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get campaignBaliIntro =>
-      'Tempel, risterrasser och surf. Bali är Indonesiens mest kända ö, men har aldrig haft ett eget lag. Nu går den med i Asien bredvid Indonesien, lite svagare än landslaget, och utländska investerare har pumpat in pengar i förbundet. Akademin och kontoren börjar på nivå 3 och 4, där ett lag med dess placering skulle börja på 2. Gåvan varar ändå inte för evigt: en byggnad utan pengar förfaller som alla andra. Hemmamatcherna spelas i Gianyar, under vulkanerna. Tio cykler på att vinna Sydostasiatiska mästerskapet, nå ett VM och vinna Asienmästerskapet.';
+      'Tempel, risterrasser och surf. Bali är Indonesiens mest kända ö, men har aldrig haft ett eget lag. Nu går den med i Asien bredvid Indonesien, lite svagare än landslaget, och utländska investerare har pumpat in pengar i förbundet. Akademin och kontoren börjar på nivå 3, där ett lag med dess placering skulle börja på 2. Gåvan varar ändå inte för evigt: en byggnad utan pengar förfaller som alla andra. Hemmamatcherna spelas i Gianyar, under vulkanerna. Tio cykler på att vinna Sydostasiatiska mästerskapet, nå ett VM och vinna Asienmästerskapet.';
 
   @override
   String get campaignBaliGoal => 'Ge Bali ett sydostasiatiskt mästerskap';

@@ -24341,7 +24341,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get campaignBaliIntro =>
-      'Temppeleitä, riisiterasseja ja surffia. Bali on Indonesian tunnetuin saari, mutta omaa joukkuetta sillä ei ole koskaan ollut. Nyt se liittyy Aasiaan Indonesian rinnalle, hieman maan maajoukkuetta heikompana, ja ulkomaiset sijoittajat ovat pumpanneet rahaa sen liittoon. Akatemia ja toimistot aloittavat tasoilta 3 ja 4, kun sen sijoituksen joukkue aloittaisi tasolta 2. Lahja ei silti ole ikuinen: rahoitusta vaille jäävä rakennus rapistuu kuten mikä tahansa muu. Kotiottelut pelataan Gianyarissa tulivuorten juurella. Kymmenen sykliä aikaa voittaa Kaakkois-Aasian mestaruusturnaus, päästä MM-kisoihin ja voittaa Aasian mestaruus.';
+      'Temppeleitä, riisiterasseja ja surffia. Bali on Indonesian tunnetuin saari, mutta omaa joukkuetta sillä ei ole koskaan ollut. Nyt se liittyy Aasiaan Indonesian rinnalle, hieman maan maajoukkuetta heikompana, ja ulkomaiset sijoittajat ovat pumpanneet rahaa sen liittoon. Akatemia ja toimistot aloittavat tasolta 3, kun sen sijoituksen joukkue aloittaisi tasolta 2. Lahja ei silti ole ikuinen: rahoitusta vaille jäävä rakennus rapistuu kuten mikä tahansa muu. Kotiottelut pelataan Gianyarissa tulivuorten juurella. Kymmenen sykliä aikaa voittaa Kaakkois-Aasian mestaruusturnaus, päästä MM-kisoihin ja voittaa Aasian mestaruus.';
 
   @override
   String get campaignBaliGoal => 'Hanki Balille Kaakkois-Aasian mestaruus';

@@ -24373,7 +24373,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get campaignBaliIntro =>
-      'Tempels, rijstterrassen en surf. Bali is het bekendste eiland van Indonesië, maar had nooit een eigen elftal. Nu sluit het zich naast Indonesië aan bij Azië, iets zwakker dan de nationale selectie, en buitenlandse investeerders hebben geld in de bond gepompt. De academie en de kantoren beginnen op niveau 3 en 4, waar een team van zijn rang op 2 zou beginnen. Een blijvend geschenk is het niet: een gebouw zonder geld vervalt net als elk ander. De thuiswedstrijden worden in Gianyar gespeeld, onder de vulkanen. Tien cycli om het Zuidoost-Aziatisch kampioenschap te winnen, een WK te halen en het Aziatisch kampioenschap te winnen.';
+      'Tempels, rijstterrassen en surf. Bali is het bekendste eiland van Indonesië, maar had nooit een eigen elftal. Nu sluit het zich naast Indonesië aan bij Azië, iets zwakker dan de nationale selectie, en buitenlandse investeerders hebben geld in de bond gepompt. De academie en de kantoren beginnen op niveau 3, waar een team van zijn rang op 2 zou beginnen. Een blijvend geschenk is het niet: een gebouw zonder geld vervalt net als elk ander. De thuiswedstrijden worden in Gianyar gespeeld, onder de vulkanen. Tien cycli om het Zuidoost-Aziatisch kampioenschap te winnen, een WK te halen en het Aziatisch kampioenschap te winnen.';
 
   @override
   String get campaignBaliGoal =>

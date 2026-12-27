@@ -24393,7 +24393,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get campaignBaliIntro =>
-      'Templos, terrazas de arroz y surf. Bali es la isla más conocida de Indonesia, pero nunca ha tenido selección propia. Ahora se une a Asia junto a Indonesia, algo más débil que la selección del país, y los inversores extranjeros han volcado dinero en su federación. La academia y las oficinas arrancan en los niveles 3 y 4, cuando un equipo de su posición empezaría en el 2. Pero el regalo no es eterno: un edificio sin financiación se deteriora como cualquier otro. Los partidos en casa se juegan en Gianyar, a los pies de los volcanes. Diez ciclos para ganar el Campeonato del Sudeste Asiático, llegar a un Campeonato del Mundo y ganar el Campeonato de Asia.';
+      'Templos, terrazas de arroz y surf. Bali es la isla más conocida de Indonesia, pero nunca ha tenido selección propia. Ahora se une a Asia junto a Indonesia, algo más débil que la selección del país, y los inversores extranjeros han volcado dinero en su federación. La academia y las oficinas arrancan en el nivel 3, cuando un equipo de su posición empezaría en el 2. Pero el regalo no es eterno: un edificio sin financiación se deteriora como cualquier otro. Los partidos en casa se juegan en Gianyar, a los pies de los volcanes. Diez ciclos para ganar el Campeonato del Sudeste Asiático, llegar a un Campeonato del Mundo y ganar el Campeonato de Asia.';
 
   @override
   String get campaignBaliGoal =>

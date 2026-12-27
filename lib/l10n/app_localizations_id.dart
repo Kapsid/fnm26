@@ -24158,7 +24158,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get campaignBaliIntro =>
-      'Pura, sawah terasering, dan ombak. Bali adalah pulau paling terkenal di Indonesia, tetapi belum pernah punya tim sendiri. Kini Bali bergabung dengan Asia di samping Indonesia, sedikit lebih lemah daripada timnas, dan investor asing telah menggelontorkan dana ke federasinya. Akademi dan kantornya mulai dari level 3 dan 4, padahal tim seperingkatnya mulai dari level 2. Namun hadiah ini tidak abadi: gedung yang tidak didanai akan merosot seperti gedung lain. Laga kandang dimainkan di Gianyar, di kaki gunung berapi. Sepuluh siklus untuk menjuarai Kejuaraan Asia Tenggara, tampil di Kejuaraan Dunia, dan menjuarai Kejuaraan Asia.';
+      'Pura, sawah terasering, dan ombak. Bali adalah pulau paling terkenal di Indonesia, tetapi belum pernah punya tim sendiri. Kini Bali bergabung dengan Asia di samping Indonesia, sedikit lebih lemah daripada timnas, dan investor asing telah menggelontorkan dana ke federasinya. Akademi dan kantornya mulai dari level 3, padahal tim seperingkatnya mulai dari level 2. Namun hadiah ini tidak abadi: gedung yang tidak didanai akan merosot seperti gedung lain. Laga kandang dimainkan di Gianyar, di kaki gunung berapi. Sepuluh siklus untuk menjuarai Kejuaraan Asia Tenggara, tampil di Kejuaraan Dunia, dan menjuarai Kejuaraan Asia.';
 
   @override
   String get campaignBaliGoal => 'Bawa Bali menjuarai Kejuaraan Asia Tenggara';

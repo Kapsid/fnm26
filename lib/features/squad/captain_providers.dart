@@ -158,8 +158,9 @@ Future<void> setArmband(
     vice1: next.vice1,
     vice2: next.vice2,
   );
+  // The squad is not read again: it does not hold the armband, and reading
+  // the whole pool back kept the old captain on screen until it was done.
   invalidateArmband(ref.invalidate);
-  ref.invalidate(squadDataProvider);
 }
 
 /// Takes [playerId] off whichever post of the leadership group he held, for
