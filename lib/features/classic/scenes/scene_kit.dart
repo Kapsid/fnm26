@@ -3,7 +3,6 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
 
@@ -61,51 +60,232 @@ Path ridge(List<Offset> pts, {double bottom = kSceneHeight}) {
     ..close();
 }
 
-/// [path] filled with [c], a little hazier at its top and a little deeper at
-/// its foot: the air between a layer and the eye.
+/// How much a lit face is lightened: the light comes from the upper left,
+/// the same in every scene.
+const double kLit = 0.1;
+
+/// How much a face turned away from the light is darkened.
+const double kShade = -0.24;
+
+/// The flat colour of a face turned to the light.
+Color lit(Color c) => shade(c, kLit);
+
+/// The flat colour of a face turned away from the light.
+Color shadowed(Color c) => shade(c, kShade);
+
+/// The translucent black of a shadow cast on the ground.
+const Color kCastShadow = Color(0x2E000000);
+
+/// [path] (a hill, a ridge, a landmass) in two flat values: lit by the
+/// light from the upper left, and darker on every right-hand flank, split
+/// at its peak. [lift] is kept for the old call sites: a gentler layer
+/// (a lower [lift]) is lit a little less.
 void layer(Canvas c, Path path, Color color, {double lift = 0.1}) {
+  c.drawPath(path, fill(shade(color, math.min(lift, 0.1) * 0.8)));
+  final turned = flanks(path);
+  if (turned != null) {
+    c.drawPath(
+      Path.combine(PathOperation.intersect, path, turned),
+      fill(shade(color, kShade * 0.8)),
+    );
+  }
+}
+
+/// The right-hand flanks of [path]'s skyline: from each peak a wedge down
+/// to the next valley, its left edge slanting away from the light. Null
+/// when the skyline is too flat for any.
+Path? flanks(Path path) {
   final b = path.getBounds();
+  if (b.width < 4 || b.height < 4) return null;
+  // The skyline: the topmost point of the outline in each 3px column.
+  const step = 3.0;
+  final n = (b.width / step).ceil() + 1;
+  final top = List<double>.filled(n, double.infinity);
+  for (final m in path.computeMetrics()) {
+    for (var d = 0.0; d <= m.length; d += 1.5) {
+      final t = m.getTangentForOffset(d);
+      if (t == null) continue;
+      final i = ((t.position.dx - b.left) / step).round().clamp(0, n - 1);
+      if (t.position.dy < top[i]) top[i] = t.position.dy;
+    }
+  }
+  for (var i = 0; i < n; i++) {
+    if (top[i].isInfinite) top[i] = i > 0 ? top[i - 1] : b.top;
+  }
+  double x(int i) => b.left + i * step;
+  final out = Path();
+  var any = false;
+  var i = 0;
+  while (i < n - 1) {
+    // Climb to a peak.
+    while (i < n - 1 && top[i + 1] <= top[i] + 0.01) {
+      i++;
+    }
+    final peak = i;
+    // Fall to the valley.
+    while (i < n - 1 && top[i + 1] >= top[i] - 0.01) {
+      i++;
+    }
+    final valley = i;
+    final drop = top[valley] - top[peak];
+    final run = x(valley) - x(peak);
+    if (drop < 5 || run <= 0 || drop / run < 0.06) continue;
+    final px = x(peak);
+    final py = top[peak];
+    final vx = valley == n - 1 ? b.right + 2 : x(valley);
+    // The slant of the split: steeper flanks get a narrower wedge.
+    final k = (run / drop).clamp(0.25, 1.2) * 0.55;
+    final foot = b.bottom + 4;
+    final slantX = px + (foot - py) * k;
+    if (valley == n - 1) {
+      out.addPolygon([
+        Offset(px, py - 4),
+        Offset(vx, py - 4),
+        if (slantX < vx) ...[
+          Offset(vx, foot),
+          Offset(slantX, foot),
+        ] else
+          Offset(vx, py + (vx - px) / k),
+        Offset(px, py),
+      ], true);
+    } else {
+      // The flank ends in a fold parallel to the one at the peak, running
+      // down from the valley.
+      final vy = top[valley];
+      out.addPolygon([
+        Offset(px, py - 4),
+        Offset(vx, py - 4),
+        Offset(vx, vy),
+        Offset(vx + (foot - vy) * k, foot),
+        Offset(slantX, foot),
+        Offset(px, py),
+      ], true);
+    }
+    any = true;
+  }
+  return any ? out : null;
+}
+
+/// A solid box (a house, a tower, a wall) in two flat values: the lit
+/// face, and the shadowed right [side] of it.
+void litBox(Canvas c, Rect r, Color color, {double side = 0.38}) {
+  c
+    ..drawRect(r, fill(lit(color)))
+    ..drawRect(
+      Rect.fromLTRB(r.right - r.width * side, r.top, r.right, r.bottom),
+      fill(shadowed(color)),
+    );
+}
+
+/// A pointed or round solid ([path]) split down [splitX]: lit to the left,
+/// shadowed to the right.
+void litPath(Canvas c, Path path, Color color, double splitX) {
+  final b = path.getBounds();
+  c
+    ..drawPath(path, fill(lit(color)))
+    ..save()
+    ..clipRect(Rect.fromLTRB(splitX, b.top - 1, b.right + 1, b.bottom + 1))
+    ..drawPath(path, fill(shadowed(color)))
+    ..restore();
+}
+
+/// The short shadow a standing thing from [x0] to [x1] casts on the ground
+/// at [base], falling to the lower right, [length] long and [depth] deep.
+void castShadow(
+  Canvas c,
+  double x0,
+  double x1,
+  double base, {
+  double length = 14,
+  double depth = 5,
+  Color color = kCastShadow,
+}) {
   c.drawPath(
-    path,
-    Paint()
-      ..shader = ui.Gradient.linear(
-        b.topCenter,
-        b.bottomCenter,
-        [
-          shade(color, lift),
-          color,
-          shade(color, -lift * 0.8),
-        ],
-        const [0, 0.45, 1],
-      ),
+    poly([
+      x0,
+      base,
+      x1,
+      base,
+      x1 + length,
+      base + depth,
+      x0 + length,
+      base + depth,
+    ]),
+    fill(color),
   );
 }
 
-/// A vertical gradient over [rect] (the whole scene by default), [stops]
-/// top to bottom, evenly spaced.
+/// The shadow polygon of [castShadow], to gather many into one path so
+/// they do not darken each other where they overlap.
+Path shadowShape(
+  double x0,
+  double x1,
+  double base, {
+  double length = 14,
+  double depth = 5,
+}) => poly([
+  x0,
+  base,
+  x1,
+  base,
+  x1 + length,
+  base + depth,
+  x0 + length,
+  base + depth,
+]);
+
+/// The sky (or a band of water) in flat horizontal bands of [stops] over
+/// [rect] (the whole scene by default), top to bottom, or left to right
+/// when [horizontal]: the first and the last stop at the ends, and the
+/// middle of the run between them.
 void gradientRect(
   Canvas c,
   List<Color> stops, {
   Rect rect = kSceneRect,
   bool horizontal = false,
 }) {
-  final positions = [
-    for (var i = 0; i < stops.length; i++) i / (stops.length - 1),
-  ];
-  c.drawRect(
-    rect,
-    Paint()
-      ..shader = ui.Gradient.linear(
-        horizontal ? rect.centerLeft : rect.topCenter,
-        horizontal ? rect.centerRight : rect.bottomCenter,
-        stops,
-        positions,
-      ),
-  );
+  final List<Color> bands;
+  final List<double> edges;
+  if (stops.length <= 2) {
+    bands = stops;
+    edges = stops.length == 1 ? const [0, 1] : const [0, 0.42, 1];
+  } else {
+    bands = [stops.first, sampleStops(stops, 0.5), stops.last];
+    // Side by side, the bands split the width in thirds.
+    edges = horizontal ? const [0, 0.335, 0.665, 1] : const [0, 0.27, 0.5, 1];
+  }
+  for (var i = 0; i < bands.length; i++) {
+    final a = edges[i];
+    final z = edges[i + 1];
+    c.drawRect(
+      horizontal
+          ? Rect.fromLTRB(
+              rect.left + rect.width * a,
+              rect.top,
+              rect.left + rect.width * z + (i < bands.length - 1 ? 0.5 : 0),
+              rect.bottom,
+            )
+          : Rect.fromLTRB(
+              rect.left,
+              rect.top + rect.height * a,
+              rect.right,
+              rect.top + rect.height * z + (i < bands.length - 1 ? 0.5 : 0),
+            ),
+      fill(bands[i]),
+    );
+  }
 }
 
-/// A sun (or a moon) at [o]: a soft halo [glow] times its radius, then the
-/// disc, its edge a touch warmer than its middle.
+/// The colour [t] (0 to 1) of the way along [stops], evenly spaced.
+Color sampleStops(List<Color> stops, double t) {
+  if (stops.length == 1) return stops.first;
+  final f = t.clamp(0.0, 1.0) * (stops.length - 1);
+  final i = f.floor().clamp(0, stops.length - 2);
+  return mix(stops[i], stops[i + 1], f - i);
+}
+
+/// A sun (or a moon) at [o]: a flat disc. [glow] and [haloOpacity] are no
+/// longer drawn; there is no halo.
 void orb(
   Canvas c,
   Offset o,
@@ -114,48 +294,11 @@ void orb(
   double glow = 3.2,
   double haloOpacity = 0.45,
 }) {
-  c
-    ..drawCircle(
-      o,
-      r * glow,
-      Paint()
-        ..shader = ui.Gradient.radial(
-          o,
-          r * glow,
-          [
-            fade(color, haloOpacity),
-            fade(color, haloOpacity * 0.35),
-            fade(color, 0),
-          ],
-          const [0, 0.35, 1],
-        ),
-    )
-    ..drawCircle(
-      o,
-      r,
-      Paint()
-        ..shader = ui.Gradient.radial(
-          o.translate(-r * 0.2, -r * 0.2),
-          r * 1.1,
-          [
-            shade(color, 0.35),
-            color,
-          ],
-        ),
-    );
+  c.drawCircle(o, r, fill(color));
 }
 
-/// A crescent moon at [o], lit from the left, with its halo.
+/// A crescent moon at [o], lit from the left: flat, no halo.
 void crescent(Canvas c, Offset o, double r, Color color) {
-  c.drawCircle(
-    o,
-    r * 3.4,
-    Paint()
-      ..shader = ui.Gradient.radial(o, r * 3.4, [
-        fade(color, 0.28),
-        fade(color, 0),
-      ]),
-  );
   final disc = Path()..addOval(Rect.fromCircle(center: o, radius: r));
   final bite = Path()
     ..addOval(
@@ -165,6 +308,27 @@ void crescent(Canvas c, Offset o, double r, Color color) {
     Path.combine(PathOperation.difference, disc, bite),
     fill(color),
   );
+}
+
+/// A flat cloud: two stacked rounded capsules, [w] wide, its base at [o].
+void cloud(Canvas c, Offset o, double w, Color color) {
+  final h = math.max<double>(w * 0.16, 8);
+  final p = fill(color);
+  c
+    ..drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(o.dx, o.dy - h, w, h),
+        Radius.circular(h / 2),
+      ),
+      p,
+    )
+    ..drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(o.dx + w * 0.18, o.dy - h * 1.85, w * 0.52, h),
+        Radius.circular(h / 2),
+      ),
+      p,
+    );
 }
 
 /// Stars over the top [depth] of the sky, seeded by [seed]: most faint
@@ -355,15 +519,8 @@ class _Light {
       return;
     }
     c
-      ..drawCircle(
-        at,
-        glow,
-        Paint()
-          ..shader = ui.Gradient.radial(at, glow, [
-            fade(color, 0.55),
-            fade(color, 0),
-          ]),
-      )
+      ..drawCircle(at, glow * 0.7, fill(fade(color, 0.16)))
+      ..drawCircle(at, glow * 0.38, fill(fade(color, 0.26)))
       ..drawCircle(at, radius, fill(shade(color, 0.5)));
   }
 }
@@ -396,20 +553,6 @@ ColorFilter nightGrade(double strength) {
     0,
   ]);
 }
-
-/// A linear gradient from [a] to [b] through [colors], evenly spaced unless
-/// [stops] are given.
-ui.Gradient lin(
-  Offset a,
-  Offset b,
-  List<Color> colors, [
-  List<double>? stops,
-]) => ui.Gradient.linear(
-  a,
-  b,
-  colors,
-  stops ?? [for (var i = 0; i < colors.length; i++) i / (colors.length - 1)],
-);
 
 /// The WCAG contrast ratio of [a] against [b], 1 to 21.
 double contrastRatio(Color a, Color b) {
