@@ -24089,6 +24089,11 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count A';
+  }
+
+  @override
   String get ncZonePromoted => 'Promocija';
 
   @override
@@ -25084,6 +25089,17 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get settingsCareerHeading => 'Ova karijera';
+
+  @override
+  String get settingsGameHeading => 'Postavke igre';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Prikaži statistiku na glasačkim listićima za nagrade';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Nastupi, golovi, asistencije i čiste mreže iz godine nagrade uz svakog nominiranog.';
 
   @override
   String get settingsSummerGamesTitle => 'Nogomet na Ljetnim igrama';

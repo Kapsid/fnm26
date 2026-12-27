@@ -23585,6 +23585,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count KT';
+  }
+
+  @override
   String get ncZonePromoted => 'Thăng hạng';
 
   @override
@@ -24582,6 +24587,17 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsCareerHeading => 'Sự nghiệp này';
+
+  @override
+  String get settingsGameHeading => 'Cài đặt trò chơi';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Hiện thống kê trên phiếu bầu giải thưởng';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Số trận, bàn thắng, kiến tạo và trận giữ sạch lưới của năm trao giải bên cạnh mỗi ứng viên.';
 
   @override
   String get settingsSummerGamesTitle => 'Bóng đá Đại hội Thể thao Mùa hè';

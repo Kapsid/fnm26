@@ -23682,6 +23682,11 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count GP';
+  }
+
+  @override
   String get ncZonePromoted => 'Feljut';
 
   @override
@@ -24679,6 +24684,16 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get settingsCareerHeading => 'Ez a karrier';
+
+  @override
+  String get settingsGameHeading => 'Játékbeállítások';
+
+  @override
+  String get settingsBallotStatsTitle => 'Statisztikák a díjszavazáson';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'A díj évének meccsei, góljai, gólpasszai és kapott gól nélküli meccsei minden jelölt mellett.';
 
   @override
   String get settingsSummerGamesTitle => 'Labdarúgás a Nyári Játékokon';

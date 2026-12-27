@@ -23718,6 +23718,11 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count پاس گل';
+  }
+
+  @override
   String get ncZonePromoted => 'صعود';
 
   @override
@@ -24708,6 +24713,16 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get settingsCareerHeading => 'این دوران مربیگری';
+
+  @override
+  String get settingsGameHeading => 'تنظیمات بازی';
+
+  @override
+  String get settingsBallotStatsTitle => 'نمایش آمار در برگه‌های رأی جوایز';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'بازی‌ها، گل‌ها، پاس گل‌ها و کلین‌شیت‌های سال جایزه کنار هر نامزد.';
 
   @override
   String get settingsSummerGamesTitle => 'فوتبال بازی‌های تابستانی';

@@ -210,6 +210,8 @@ class SettingsScreen extends ConsumerWidget {
           const SizedBox(height: AppSpacing.md),
           const DateFormatCard(),
           const SizedBox(height: AppSpacing.md),
+          const GameSettingsCard(),
+          const SizedBox(height: AppSpacing.md),
           const _FromDeveloperCard(),
           const SizedBox(height: AppSpacing.md),
           const _TourCard(),
@@ -272,6 +274,57 @@ class CareerSettingsCard extends ConsumerWidget {
             ),
             secondary: const Icon(
               Icons.wb_sunny_outlined,
+              color: AppColors.primary,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The Game settings subsection: how the game presents things, on this
+/// device. For now the award ballot's figures ([ballotStatsProvider]): each
+/// nominee's caps, goals, assists and clean sheets of the award year under
+/// his name on the Player of the Year ballot, on by default.
+class GameSettingsCard extends ConsumerWidget {
+  const GameSettingsCard({super.key});
+
+  static const Key headingKey = Key('settings.gameHeading');
+  static const Key ballotStatsKey = Key('settings.ballotStats');
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final on = ref.watch(ballotStatsProvider);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l.settingsGameHeading.capsIn(l.localeName),
+          key: headingKey,
+          style: AppTypography.labelSmall.copyWith(color: AppColors.primary),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        AppCard(
+          padding: EdgeInsets.zero,
+          child: SwitchListTile(
+            key: ballotStatsKey,
+            value: on,
+            onChanged: (v) => setBallotStats(ref, v),
+            activeColor: AppColors.primary,
+            title: Text(
+              l.settingsBallotStatsTitle,
+              style: AppTypography.bodyMedium,
+            ),
+            subtitle: Text(
+              l.settingsBallotStatsBlurb,
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.onSurfaceVariant,
+              ),
+            ),
+            secondary: const Icon(
+              Icons.how_to_vote_outlined,
               color: AppColors.primary,
             ),
           ),

@@ -25,6 +25,9 @@ const String _kSoundHapticsKey = 'settings.soundHaptics';
 const String _kTextSizeKey = 'settings.textSize';
 const String _kDrawStyleKey = 'settings.drawStyle';
 
+/// Prefs key for the award ballot stats toggle (absent = on).
+const String kBallotStatsPrefKey = 'settings.ballotStats';
+
 /// Prefs key for the chosen date format (the [DateOrder]'s name; absent =
 /// automatic).
 const String kDateOrderPrefKey = 'settings.dateOrder';
@@ -90,6 +93,13 @@ final textSizeProvider = StateProvider<TextSize>((ref) => TextSize.normal);
 final dateOrderProvider = StateProvider<DateOrder>(
   (ref) => DateOrder.automatic,
 );
+
+/// Whether the Player of the Year ballot shows each nominee's figures of the
+/// award year (caps, goals, assists, clean sheets) under his name. On by
+/// default; a game setting, per device. Display only: the figures are the
+/// ones the vote already stored. Persisted; loaded at startup via
+/// [loadSettings].
+final ballotStatsProvider = StateProvider<bool>((ref) => true);
 
 /// How a finals draw is presented: the animated bowl-and-ball ceremony, or
 /// the classic one. Qualifying draws are always classic.
@@ -228,10 +238,21 @@ Future<void> loadSettings(WidgetRef ref) async {
   if (order != null) {
     ref.read(dateOrderProvider.notifier).state = DateOrder.fromName(order);
   }
+  final ballotStats = prefs.getBool(kBallotStatsPrefKey);
+  if (ballotStats != null) {
+    ref.read(ballotStatsProvider.notifier).state = ballotStats;
+  }
   final style = prefs.getString(_kDrawStyleKey);
   if (style != null) {
     ref.read(drawStyleProvider.notifier).state = DrawStyle.fromName(style);
   }
+}
+
+/// Sets and persists the award ballot stats toggle.
+Future<void> setBallotStats(WidgetRef ref, bool enabled) async {
+  ref.read(ballotStatsProvider.notifier).state = enabled;
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setBool(kBallotStatsPrefKey, enabled);
 }
 
 /// Sets and persists the draw style.

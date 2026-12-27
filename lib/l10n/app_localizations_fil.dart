@@ -23782,6 +23782,11 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count A';
+  }
+
+  @override
   String get ncZonePromoted => 'Promoted';
 
   @override
@@ -24787,6 +24792,17 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get settingsCareerHeading => 'Ang career na ito';
+
+  @override
+  String get settingsGameHeading => 'Mga setting ng laro';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Ipakita ang stats sa mga balota ng parangal';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Mga laro, gol, assist at clean sheet ng taon ng parangal sa tabi ng bawat nominado.';
 
   @override
   String get settingsSummerGamesTitle => 'Football ng Palarong Pantag-init';

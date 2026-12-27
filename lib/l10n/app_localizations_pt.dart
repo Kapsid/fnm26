@@ -23864,6 +23864,11 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count A';
+  }
+
+  @override
   String get ncZonePromoted => 'Promovida';
 
   @override
@@ -24867,6 +24872,17 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsCareerHeading => 'Esta carreira';
+
+  @override
+  String get settingsGameHeading => 'Definições do jogo';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Mostrar estatísticas nos boletins de voto dos prémios';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Jogos, golos, assistências e jogos sem sofrer golos do ano do prémio ao lado de cada nomeado.';
 
   @override
   String get settingsSummerGamesTitle => 'Futebol dos Jogos de Verão';

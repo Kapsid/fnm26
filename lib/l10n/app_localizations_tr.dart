@@ -23647,6 +23647,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count A';
+  }
+
+  @override
   String get ncZonePromoted => 'Üst lige çıkar';
 
   @override
@@ -24648,6 +24653,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsCareerHeading => 'Bu kariyer';
+
+  @override
+  String get settingsGameHeading => 'Oyun ayarları';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Ödül oy pusulalarında istatistikleri göster';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Ödül yılının maç, gol, asist ve gol yemeden biten maç sayıları her adayın yanında.';
 
   @override
   String get settingsSummerGamesTitle => 'Yaz Oyunları futbolu';

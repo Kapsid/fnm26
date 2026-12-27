@@ -24188,6 +24188,11 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count PD';
+  }
+
+  @override
   String get ncZonePromoted => 'Promovată';
 
   @override
@@ -25188,6 +25193,17 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get settingsCareerHeading => 'Această carieră';
+
+  @override
+  String get settingsGameHeading => 'Setări joc';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Arată statisticile pe buletinele de vot ale premiilor';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Selecții, goluri, pase decisive și meciuri fără gol primit din anul premiului lângă fiecare nominalizat.';
 
   @override
   String get settingsSummerGamesTitle => 'Fotbal la Jocurile de Vară';

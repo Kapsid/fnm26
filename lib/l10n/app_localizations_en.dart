@@ -23780,6 +23780,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count A';
+  }
+
+  @override
   String get ncZonePromoted => 'Promoted';
 
   @override
@@ -24783,6 +24788,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsCareerHeading => 'This career';
+
+  @override
+  String get settingsGameHeading => 'Game settings';
+
+  @override
+  String get settingsBallotStatsTitle => 'Show stats on award ballots';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Caps, goals, assists and clean sheets of the award year beside each nominee.';
 
   @override
   String get settingsSummerGamesTitle => 'Summer Games football';

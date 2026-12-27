@@ -24073,6 +24073,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count ت.ح';
+  }
+
+  @override
   String get ncZonePromoted => 'صعود';
 
   @override
@@ -25059,6 +25064,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsCareerHeading => 'هذه المسيرة';
+
+  @override
+  String get settingsGameHeading => 'إعدادات اللعبة';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'إظهار الإحصاءات في بطاقات التصويت على الجوائز';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'المباريات والأهداف والتمريرات الحاسمة والشباك النظيفة في عام الجائزة بجانب كل مرشح.';
 
   @override
   String get settingsSummerGamesTitle => 'كرة القدم في الألعاب الصيفية';

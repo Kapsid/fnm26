@@ -24150,6 +24150,11 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count AS';
+  }
+
+  @override
   String get ncZonePromoted => 'Postup';
 
   @override
@@ -25145,6 +25150,17 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get settingsCareerHeading => 'Tato kariéra';
+
+  @override
+  String get settingsGameHeading => 'Nastavení hry';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Zobrazit statistiky při hlasování o ceny';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Zápasy, góly, asistence a čistá konta za rok ocenění u každého nominovaného.';
 
   @override
   String get settingsSummerGamesTitle => 'Fotbal na Letních hrách';

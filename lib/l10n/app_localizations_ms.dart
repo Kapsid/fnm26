@@ -23717,6 +23717,11 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count B';
+  }
+
+  @override
   String get ncZonePromoted => 'Naik liga';
 
   @override
@@ -24715,6 +24720,17 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get settingsCareerHeading => 'Kerjaya ini';
+
+  @override
+  String get settingsGameHeading => 'Tetapan permainan';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Tunjukkan statistik pada kertas undi anugerah';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Perlawanan, gol, bantuan dan clean sheet tahun anugerah di sebelah setiap calon.';
 
   @override
   String get settingsSummerGamesTitle => 'Bola sepak Sukan Musim Panas';
