@@ -24468,7 +24468,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get campaignBaliIntro =>
-      'Des temples, des rizières en terrasses et du surf. Bali est l’île la plus célèbre d’Indonésie, mais elle n’a jamais aligné sa propre sélection. La voici qui rejoint l’Asie aux côtés de l’Indonésie, un peu moins forte que la sélection nationale, et des investisseurs étrangers ont injecté des fonds dans sa fédération. L’académie et les bureaux démarrent aux niveaux 3 et 4, là où une équipe de son rang commencerait au niveau 2. Ce cadeau n’est pas éternel pour autant, car un bâtiment privé de financement se dégrade comme les autres. Les matchs à domicile se jouent à Gianyar, au pied des volcans. Dix cycles pour gagner le Championnat d’Asie du Sud-Est, atteindre un Championnat du monde et remporter le Championnat d’Asie.';
+      'Des temples, des rizières en terrasses et du surf. Bali est l’île la plus célèbre d’Indonésie, mais elle n’a jamais aligné sa propre sélection. La voici qui rejoint l’Asie aux côtés de l’Indonésie, un peu moins forte que la sélection nationale, et des investisseurs étrangers ont injecté des fonds dans sa fédération. L’académie et les bureaux démarrent au niveau 3, là où une équipe de son rang commencerait au niveau 2. Ce cadeau n’est pas éternel pour autant, car un bâtiment privé de financement se dégrade comme les autres. Les matchs à domicile se jouent à Gianyar, au pied des volcans. Dix cycles pour gagner le Championnat d’Asie du Sud-Est, atteindre un Championnat du monde et remporter le Championnat d’Asie.';
 
   @override
   String get campaignBaliGoal =>

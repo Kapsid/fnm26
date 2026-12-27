@@ -34,7 +34,7 @@
 - **Manažer roku** na galavečeru s achievementem; hlasování o Hráči roku jako jeden ze světových trenérů.
 - **Celokariérní žebříček manažerů.**
 - **Pevná čísla dresů** pro kádry manažera.
-- **Kampaně:** Kiribati (The Frigatebirds) a Bali (Island of the Gods, budovy od investorů na úrovni 3–4); po konci kampaně „Hrát dál" jako běžná kariéra.
+- **Kampaně:** Kiribati (The Frigatebirds) a Bali (Island of the Gods, budovy od investorů na úrovni 3); po konci kampaně „Hrát dál" jako běžná kariéra.
 - **Mládež:** filtry a řazení v pyramidě.
 - **Naturalizace:** první report v 1. nebo 2. roce cyklu, druhý ve 3. nebo 4.
 - **Editor:** starty a góly hráčů v jejich historii na startu hry.

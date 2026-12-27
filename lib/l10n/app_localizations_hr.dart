@@ -24607,7 +24607,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get campaignBaliIntro =>
-      'Hramovi, terase riže i surf. Bali je najpoznatiji otok Indonezije, ali nikada nije imao svoju reprezentaciju. Sada ulazi u Aziju uz Indoneziju, nešto slabiji od reprezentacije zemlje, a strani investitori uložili su novac u njegov savez. Akademija i uredi kreću s razina 3 i 4, gdje bi momčad njegova ranga krenula s 2. No taj dar nije vječan: zgrada bez novca propada kao i svaka druga. Domaće utakmice igraju se u Gianyaru, pod vulkanima. Deset ciklusa da osvojiš Prvenstvo jugoistočne Azije, stigneš na Svjetsko prvenstvo i osvojiš Azijsko prvenstvo.';
+      'Hramovi, terase riže i surf. Bali je najpoznatiji otok Indonezije, ali nikada nije imao svoju reprezentaciju. Sada ulazi u Aziju uz Indoneziju, nešto slabiji od reprezentacije zemlje, a strani investitori uložili su novac u njegov savez. Akademija i uredi kreću s razine 3, gdje bi momčad njegova ranga krenula s 2. No taj dar nije vječan: zgrada bez novca propada kao i svaka druga. Domaće utakmice igraju se u Gianyaru, pod vulkanima. Deset ciklusa da osvojiš Prvenstvo jugoistočne Azije, stigneš na Svjetsko prvenstvo i osvojiš Azijsko prvenstvo.';
 
   @override
   String get campaignBaliGoal => 'Osvoji Prvenstvo jugoistočne Azije s Balijem';

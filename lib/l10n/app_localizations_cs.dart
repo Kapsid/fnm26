@@ -24667,7 +24667,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get campaignBaliIntro =>
-      'Chrámy, rýžové terasy a surf. Bali je nejznámější ostrov Indonésie, ale vlastní tým nikdy nepostavilo. Teď vstupuje do Asie vedle Indonésie, o něco slabší než celostátní výběr, a zahraniční investoři nalili do jeho svazu peníze. Akademie a kanceláře začínají na úrovni 3 a 4, kde by tým jeho postavení začínal na 2. Dar to ale není navždy: budova, do které nejdou peníze, chátrá jako každá jiná. Domácí zápasy se hrají v Gianyaru pod sopkami. Deset cyklů na vítězství na mistrovství jihovýchodní Asie, postup na mistrovství světa a titul mistra Asie.';
+      'Chrámy, rýžové terasy a surf. Bali je nejznámější ostrov Indonésie, ale vlastní tým nikdy nepostavilo. Teď vstupuje do Asie vedle Indonésie, o něco slabší než celostátní výběr, a zahraniční investoři nalili do jeho svazu peníze. Akademie a kanceláře začínají na úrovni 3, kde by tým jeho postavení začínal na 2. Dar to ale není navždy: budova, do které nejdou peníze, chátrá jako každá jiná. Domácí zápasy se hrají v Gianyaru pod sopkami. Deset cyklů na vítězství na mistrovství jihovýchodní Asie, postup na mistrovství světa a titul mistra Asie.';
 
   @override
   String get campaignBaliGoal =>
