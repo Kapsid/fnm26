@@ -54,4 +54,18 @@ void main() {
       expect(await container.read(campaignBestProvider('grudge').future), 1);
     },
   );
+
+  test('the campaigns started: none, then each marked, kept apart from the '
+      'best results', () async {
+    expect(await store.started(), isEmpty);
+    await store.markStarted('bali');
+    await store.markStarted('kiribati');
+    await store.markStarted('bali');
+    await store.record('grudge', 2);
+    expect(await store.started(), {'bali', 'kiribati'});
+    expect(
+      await container.read(campaignStartedProvider.future),
+      {'bali', 'kiribati'},
+    );
+  });
 }

@@ -11999,9 +11999,6 @@ class AppLocalizationsHr extends AppLocalizations {
   String get campaignStars3Grudge => 'I pobijedi ih dvaput';
 
   @override
-  String get campaignFree => 'Besplatno';
-
-  @override
   String get campaignStart => 'Start';
 
   @override
@@ -13340,15 +13337,6 @@ class AppLocalizationsHr extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Stigni do polufinala';
 
   @override
-  String get campaignSectionOneCycle => 'Jedan ciklus';
-
-  @override
-  String get campaignSectionShort => 'Nekoliko ciklusa';
-
-  @override
-  String get campaignSectionLong => 'Duga staza';
-
-  @override
   String get campaignFilterAll => 'Sve';
 
   @override
@@ -13362,6 +13350,89 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Ovdje još nema kampanja.';
+
+  @override
+  String get campaignNew => 'Novo';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Nepriznate nacije';
+
+  @override
+  String get campaignCategoryStory => 'Prave nacije, posebna priča';
+
+  @override
+  String get campaignFilterCategory => 'Kategorija';
+
+  @override
+  String get campaignFilterLength => 'Trajanje';
+
+  @override
+  String get campaignFilterDifficulty => 'Težina';
+
+  @override
+  String get campaignFilterContinent => 'Kontinent';
+
+  @override
+  String get campaignFilterStatus => 'Status';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to ciklusa',
+      few: '$from–$to ciklusa',
+      one: '$from–$to ciklus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ ciklusa',
+      few: '$count+ ciklusa',
+      one: '$count+ ciklus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kampanja',
+      few: '$count kampanje',
+      one: '$count kampanja',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Poredak: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Najnovije';
+
+  @override
+  String get campaignSortTitle => 'Naziv';
+
+  @override
+  String get campaignSortLength => 'Najkraće prvo';
+
+  @override
+  String get campaignContinueRun => 'Nastavi';
+
+  @override
+  String get campaignFiltersClear => 'Poništi filtre';
+
+  @override
+  String get campaignsAbout => 'O kampanjama';
 
   @override
   String campaignStarsEarned(int count) {

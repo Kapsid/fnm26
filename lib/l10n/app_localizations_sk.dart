@@ -12091,9 +12091,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get campaignStars3Grudge => 'A dvakrát ich poraziť';
 
   @override
-  String get campaignFree => 'Zadarmo';
-
-  @override
   String get campaignStart => 'Začať';
 
   @override
@@ -13433,15 +13430,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Dostať sa do semifinále';
 
   @override
-  String get campaignSectionOneCycle => 'Jeden cyklus';
-
-  @override
-  String get campaignSectionShort => 'Pár cyklov';
-
-  @override
-  String get campaignSectionLong => 'Na dlhú trať';
-
-  @override
   String get campaignFilterAll => 'Všetko';
 
   @override
@@ -13455,6 +13443,89 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Tu zatiaľ nie sú žiadne kampane.';
+
+  @override
+  String get campaignNew => 'Nové';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Neuznané národy';
+
+  @override
+  String get campaignCategoryStory => 'Skutočné národy, zvláštny príbeh';
+
+  @override
+  String get campaignFilterCategory => 'Kategória';
+
+  @override
+  String get campaignFilterLength => 'Dĺžka';
+
+  @override
+  String get campaignFilterDifficulty => 'Obtiažnosť';
+
+  @override
+  String get campaignFilterContinent => 'Kontinent';
+
+  @override
+  String get campaignFilterStatus => 'Stav';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to cyklov',
+      few: '$from–$to cykly',
+      one: '$from–$to cyklus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ cyklov',
+      few: '$count+ cykly',
+      one: '$count+ cyklus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kampaní',
+      few: '$count kampane',
+      one: '1 kampaň',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Zoradiť: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Najnovšie';
+
+  @override
+  String get campaignSortTitle => 'Názov';
+
+  @override
+  String get campaignSortLength => 'Najkratšie';
+
+  @override
+  String get campaignContinueRun => 'Pokračovať';
+
+  @override
+  String get campaignFiltersClear => 'Zrušiť filtre';
+
+  @override
+  String get campaignsAbout => 'O kampaniach';
 
   @override
   String campaignStarsEarned(int count) {

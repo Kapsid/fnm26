@@ -11904,9 +11904,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get campaignStars3Grudge => 'والفوز عليهم مرتين';
 
   @override
-  String get campaignFree => 'مجانية';
-
-  @override
   String get campaignStart => 'ابدأ';
 
   @override
@@ -13257,15 +13254,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get campaignStars3HomeSoil => 'بلوغ نصف النهائي';
 
   @override
-  String get campaignSectionOneCycle => 'دورة واحدة';
-
-  @override
-  String get campaignSectionShort => 'بضع دورات';
-
-  @override
-  String get campaignSectionLong => 'المشوار الطويل';
-
-  @override
   String get campaignFilterAll => 'الكل';
 
   @override
@@ -13279,6 +13267,98 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'لا حملات هنا بعد.';
+
+  @override
+  String get campaignNew => 'جديد';
+
+  @override
+  String get campaignCategoryUnrecognised => 'أمم غير معترف بها';
+
+  @override
+  String get campaignCategoryStory => 'أمم حقيقية وقصة خاصة';
+
+  @override
+  String get campaignFilterCategory => 'الفئة';
+
+  @override
+  String get campaignFilterLength => 'المدة';
+
+  @override
+  String get campaignFilterDifficulty => 'الصعوبة';
+
+  @override
+  String get campaignFilterContinent => 'القارة';
+
+  @override
+  String get campaignFilterStatus => 'الحالة';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to دورة',
+      many: '$from–$to دورة',
+      few: '$from–$to دورات',
+      two: '$from–$to دورة',
+      one: '$from–$to دورة',
+      zero: '$from–$to دورة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ دورة',
+      many: '$count+ دورة',
+      few: '$count+ دورات',
+      two: '$count+ دورة',
+      one: '$count+ دورة',
+      zero: '$count+ دورة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count حملة',
+      many: '$count حملة',
+      few: '$count حملات',
+      two: 'حملتان',
+      one: 'حملة واحدة',
+      zero: '$count حملة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'الترتيب: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'الأحدث';
+
+  @override
+  String get campaignSortTitle => 'الاسم';
+
+  @override
+  String get campaignSortLength => 'الأقصر أولاً';
+
+  @override
+  String get campaignContinueRun => 'متابعة';
+
+  @override
+  String get campaignFiltersClear => 'مسح عوامل التصفية';
+
+  @override
+  String get campaignsAbout => 'عن الحملات';
 
   @override
   String campaignStarsEarned(int count) {

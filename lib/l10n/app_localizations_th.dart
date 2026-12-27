@@ -11462,9 +11462,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get campaignStars3Grudge => 'และชนะพวกเขาสองครั้ง';
 
   @override
-  String get campaignFree => 'ฟรี';
-
-  @override
   String get campaignStart => 'เริ่ม';
 
   @override
@@ -12771,15 +12768,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get campaignStars3HomeSoil => 'เข้ารอบรองชนะเลิศ';
 
   @override
-  String get campaignSectionOneCycle => 'หนึ่งรอบ';
-
-  @override
-  String get campaignSectionShort => 'ไม่กี่รอบ';
-
-  @override
-  String get campaignSectionLong => 'ระยะยาว';
-
-  @override
   String get campaignFilterAll => 'ทั้งหมด';
 
   @override
@@ -12793,6 +12781,83 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'ยังไม่มีแคมเปญในหมวดนี้';
+
+  @override
+  String get campaignNew => 'ใหม่';
+
+  @override
+  String get campaignCategoryUnrecognised => 'ชาติที่ไม่ได้รับการรับรอง';
+
+  @override
+  String get campaignCategoryStory => 'ชาติจริง เรื่องราวพิเศษ';
+
+  @override
+  String get campaignFilterCategory => 'หมวดหมู่';
+
+  @override
+  String get campaignFilterLength => 'ความยาว';
+
+  @override
+  String get campaignFilterDifficulty => 'ความยาก';
+
+  @override
+  String get campaignFilterContinent => 'ทวีป';
+
+  @override
+  String get campaignFilterStatus => 'สถานะ';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to รอบ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ รอบ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count แคมเปญ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'เรียง: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'ใหม่ล่าสุด';
+
+  @override
+  String get campaignSortTitle => 'ชื่อ';
+
+  @override
+  String get campaignSortLength => 'สั้นสุดก่อน';
+
+  @override
+  String get campaignContinueRun => 'เล่นต่อ';
+
+  @override
+  String get campaignFiltersClear => 'ล้างตัวกรอง';
+
+  @override
+  String get campaignsAbout => 'เกี่ยวกับแคมเปญ';
 
   @override
   String campaignStarsEarned(int count) {

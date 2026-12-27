@@ -127,6 +127,7 @@ class CampaignDef {
     this.regionalCup,
     this.startingBuildingLevels = const {},
     this.startingBudget,
+    this.addedIn = '1.2.0',
   });
 
   final String id;
@@ -237,6 +238,12 @@ class CampaignDef {
   /// The federation's opening balance, in place of the one its world rank
   /// gives (`FederationFinance.initialBudget`). Null keeps that one.
   final int? startingBudget;
+
+  /// The app version the campaign arrived in (`major.minor.patch`). The
+  /// campaigns list pins a campaign added in the running version under New
+  /// until the manager first starts it. Flavour for the list only: no run
+  /// reads it. The first batch predates the changelogs and says 1.2.0.
+  final String addedIn;
 
   /// The [cycles] of a campaign with no end. Not a number anyone reaches (a
   /// cycle is four years: this is four thousand), so a run of it only ends
@@ -649,6 +656,7 @@ abstract final class Campaigns {
   /// either championship in all thirty cycles (campaign_seeds_test.dart).
   static const siberia = CampaignDef(
     id: 'siberia',
+    addedIn: '1.2.2',
     nationId: 219, // DormantNations.siberiaId
     dormantNationId: 219,
     goal: CampaignGoal.outOfGroupThenWorldThenKnockout,
@@ -684,6 +692,7 @@ abstract final class Campaigns {
   /// badge is the design's call.
   static const kiribati = CampaignDef(
     id: 'kiribati',
+    addedIn: '1.2.3',
     nationId: 226, // DormantNations.kiribatiId
     dormantNationId: 226,
     goal: CampaignGoal.firstWinThenContinentalThenKnockout,
@@ -716,6 +725,7 @@ abstract final class Campaigns {
   /// (campaign_lab_test.dart); the badge is the design's call.
   static const bali = CampaignDef(
     id: 'bali',
+    addedIn: '1.2.3',
     nationId: 227, // DormantNations.baliId
     dormantNationId: 227,
     goal: CampaignGoal.regionalThenWorldThenContinental,

@@ -11588,9 +11588,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get campaignStars3Grudge => 'Ve onları iki kez yen';
 
   @override
-  String get campaignFree => 'Ücretsiz';
-
-  @override
   String get campaignStart => 'Başlat';
 
   @override
@@ -12933,15 +12930,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Yarı finale çık';
 
   @override
-  String get campaignSectionOneCycle => 'Tek dönem';
-
-  @override
-  String get campaignSectionShort => 'Birkaç dönem';
-
-  @override
-  String get campaignSectionLong => 'Uzun soluklu';
-
-  @override
   String get campaignFilterAll => 'Tümü';
 
   @override
@@ -12955,6 +12943,86 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Burada henüz kampanya yok.';
+
+  @override
+  String get campaignNew => 'Yeni';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Tanınmayan uluslar';
+
+  @override
+  String get campaignCategoryStory => 'Gerçek uluslar, özel hikâye';
+
+  @override
+  String get campaignFilterCategory => 'Kategori';
+
+  @override
+  String get campaignFilterLength => 'Süre';
+
+  @override
+  String get campaignFilterDifficulty => 'Zorluk';
+
+  @override
+  String get campaignFilterContinent => 'Kıta';
+
+  @override
+  String get campaignFilterStatus => 'Durum';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to dönem',
+      one: '$from–$to dönem',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ dönem',
+      one: '$count+ dönem',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kampanya',
+      one: '1 kampanya',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Sırala: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'En yeni';
+
+  @override
+  String get campaignSortTitle => 'Ad';
+
+  @override
+  String get campaignSortLength => 'Önce en kısa';
+
+  @override
+  String get campaignContinueRun => 'Devam et';
+
+  @override
+  String get campaignFiltersClear => 'Filtreleri temizle';
+
+  @override
+  String get campaignsAbout => 'Kampanyalar hakkında';
 
   @override
   String campaignStarsEarned(int count) {
