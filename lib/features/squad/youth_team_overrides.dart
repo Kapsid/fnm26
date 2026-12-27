@@ -99,7 +99,7 @@ Future<Map<int, PlayerAbsence>> _youthAbsences(
 }
 
 /// Who a youth side can name: the U-21 its own pool and the U-19's beneath
-/// it, the U-19 its own; the senior side's named squad left out (it comes
+/// it, the U-19 its own; the senior side's claim left out (it comes
 /// first).
 Future<List<Player>> _eligible(
   ProviderContainer root,
@@ -108,11 +108,13 @@ Future<List<Player>> _eligible(
 ) async {
   final pools = await _get(root, youthPoolsProvider(careerId).future);
   if (pools == null) return const [];
-  // The senior side's named squad, read from its own rows: inside the
-  // scope `squadDataProvider` is this side's.
-  final named = await DriftSquadRepository(
-    root.read(appDatabaseProvider),
-  ).callUps(careerId);
+  // The senior side's claim, read from the app's container (inside the
+  // scope `squadDataProvider` is this side's): its named squad or, with
+  // none named, the best 23 it takes, as the youth squads read it
+  // ([youthSeniorClaimsProvider]). Until 2026-12-27 only a named senior
+  // squad was left out here, so with none named the screen let him name
+  // boys the senior side then took, and his youth squad came up short.
+  final named = await _get(root, youthSeniorClaimsProvider(careerId).future);
   return [
       if (level == TeamLevel.u21) ...pools.split.u21,
       ...pools.split.u19,

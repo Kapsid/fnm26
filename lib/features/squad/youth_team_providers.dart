@@ -7,6 +7,7 @@ import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/repositories/drift_squad_repository.dart';
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/youth_team_repository.dart';
@@ -258,6 +259,34 @@ typedef YouthSquad = ({
   bool namedByManager,
 });
 
+/// The players the senior side claims before either youth side names
+/// anyone ([YouthSquadSelection.seniorClaims]): its named squad or, with
+/// none named, the best 23 of its pool. One reading for the youth squads
+/// and the youth call-up screens, so a boy the senior side takes is never
+/// offered for a youth squad he cannot then join.
+final AutoDisposeFutureProviderFamily<Set<int>, int> youthSeniorClaimsProvider =
+    FutureProvider.autoDispose.family<Set<int>, int>((ref, careerId) async {
+      final squad = await ref.watch(squadDataProvider(careerId).future);
+      if (squad == null) return const {};
+      final formation = await ref.watch(
+        currentFormationProvider(careerId).future,
+      );
+      return youthSeniorClaims(squad, formation);
+    });
+
+/// [youthSeniorClaimsProvider]'s reading of the senior side's [squad] with
+/// its [formation].
+Set<int> youthSeniorClaims(SquadData squad, Formation formation) =>
+    YouthSquadSelection.seniorClaims(
+      namedSenior: squad.hasPreviousSquad ? squad.callUps : const {},
+      seniorPool: [
+        for (final p in squad.pool)
+          if (p.age >= PlayerLifecycle.seniorMinAge) p,
+      ],
+      formation: formation,
+      absences: squad.absences,
+    );
+
 /// Both youth squads of the manager's nation, U-21 first: the senior side
 /// first, then the U-21, then the U-19; a player is in one squad at most.
 final AutoDisposeFutureProviderFamily<List<YouthSquad>, int>
@@ -271,19 +300,23 @@ youthSquadsProvider = FutureProvider.autoDispose.family<List<YouthSquad>, int>((
   if (career == null || pools == null || squad == null) return const [];
   final teams = await ref.watch(youthTeamsProvider(careerId).future);
   final formation = await ref.watch(currentFormationProvider(careerId).future);
-  final senior = YouthSquadSelection.seniorClaims(
-    namedSenior: squad.hasPreviousSquad ? squad.callUps : const {},
-    seniorPool: [
-      for (final p in squad.pool)
-        if (p.age >= PlayerLifecycle.seniorMinAge) p,
-    ],
-    formation: formation,
-    absences: squad.absences,
-  );
+  final senior = youthSeniorClaims(squad, formation);
   final db = ref.watch(appDatabaseProvider);
   final coachTier = await ref.watch(youthCoachTierProvider(careerId).future);
   final claimed = {...senior};
   final out = <YouthSquad>[];
+  // Each manager-run side's own naming, read up front: a squad he named
+  // for one side is his word on those boys, so the other side's pick
+  // leaves them alone (below).
+  final namedBy = <int, Set<int>>{
+    for (final team in teams)
+      team.teamId: team.setup.hasCoach
+          ? const <int>{}
+          : await DriftSquadRepository(
+              db,
+              team: team.teamId,
+            ).callUps(careerId),
+  };
   for (final team in teams) {
     final level = team.level;
     final eligible = [
@@ -298,37 +331,81 @@ youthSquadsProvider = FutureProvider.autoDispose.family<List<YouthSquad>, int>((
                   const <int>{})
               .difference(priority)
         : const <int>{};
-    final stored = team.setup.hasCoach
-        ? const <int>{}
-        : await DriftSquadRepository(db, team: team.teamId).callUps(careerId);
+    final stored = namedBy[team.teamId] ?? const <int>{};
+    // The boys the manager named for the OTHER youth side: never this
+    // side's pick. Until 2026-12-27 the U-21 (read first) picked and
+    // borrowed from the U-19 pool as though the U-19 had named nobody, and
+    // the U-19's own naming then lost every boy it took: a U-19 he named
+    // himself came to its match a handful short, with gaps up front and an
+    // empty bench (player report, 2026-12-27).
+    final namedElsewhere = {
+      for (final e in namedBy.entries)
+        if (e.key != team.teamId) ...e.value,
+    };
+    YouthSquadPick pickFrom(Set<int> taken) => YouthSquadSelection.pick(
+      level: level,
+      eligible: level == TeamLevel.u21 ? pools.split.u21 : pools.split.u19,
+      lowerPool: level == TeamLevel.u21 ? pools.split.u19 : const [],
+      claimed: taken,
+      priority: priority,
+      philosophy: team.setup.philosophy,
+      // A coach reads with his own eye; the manager's default is the
+      // straight read, no noise.
+      eye: team.setup.hasCoach ? coachTier : StaffTier.elite,
+      formation: formation,
+      absences: squad.absences,
+      seed: career.rngSeed ^ team.teamId ^ pools.agingYears,
+      reserveKeepers: pools.reserveKeepers,
+    );
     final Set<int> ids;
     var shortFilled = false;
     final releasedToSenior = stored.intersection(senior);
     if (stored.isNotEmpty) {
       final known = {for (final p in eligible) p.id};
-      ids = {
+      final kept = {
         for (final id in stored)
           if (!claimed.contains(id) && known.contains(id)) id,
       };
+      // His naming, less whoever has since gone (to the senior side, or
+      // out of the age group as the years turn): when that leaves it
+      // short of a squad, the side's own pick of who is left makes it up
+      // to [YouthSquadSelection.minSquad], as a squad he names must be,
+      // a keeper first if none of his is left.
+      if (kept.length < YouthSquadSelection.minSquad) {
+        final taken = {...claimed, ...namedElsewhere, ...kept};
+        final byId = {for (final p in eligible) p.id: p};
+        final extra =
+            [
+              for (final id in pickFrom(taken).ids)
+                if (byId[id] case final p?)
+                  if (!taken.contains(id)) p,
+            ]..sort((a, b) {
+              final c = b.overall.compareTo(a.overall);
+              return c != 0 ? c : a.id.compareTo(b.id);
+            });
+        bool keeper(Player p) =>
+            p.position.category == PositionCategory.goalkeeper;
+        if (!kept.any((id) => byId[id] != null && keeper(byId[id]!))) {
+          final gk = extra.where(keeper).firstOrNull;
+          if (gk != null) {
+            extra
+              ..remove(gk)
+              ..insert(0, gk);
+          }
+        }
+        kept.addAll([
+          for (final p in extra.take(
+            YouthSquadSelection.minSquad - kept.length,
+          ))
+            p.id,
+        ]);
+      }
+      ids = kept;
     } else {
       // The U-21 picks from its own pool and borrows from the U-19 pool
       // only within YouthSquadSelection.maxBorrow, leaving the U-19 its own
       // squad (a player plays for one youth side a window).
-      final pick = YouthSquadSelection.pick(
-        level: level,
-        eligible: level == TeamLevel.u21 ? pools.split.u21 : pools.split.u19,
-        lowerPool: level == TeamLevel.u21 ? pools.split.u19 : const [],
-        claimed: {...claimed, ...otherPriority},
-        priority: priority,
-        philosophy: team.setup.philosophy,
-        // A coach reads with his own eye; the manager's default is the
-        // straight read, no noise.
-        eye: team.setup.hasCoach ? coachTier : StaffTier.elite,
-        formation: formation,
-        absences: squad.absences,
-        seed: career.rngSeed ^ team.teamId ^ pools.agingYears,
-        reserveKeepers: pools.reserveKeepers,
-      );
+      final pick = pickFrom({...claimed, ...otherPriority, ...namedElsewhere});
       ids = pick.ids;
       shortFilled = pick.shortFilled;
     }
