@@ -21193,6 +21193,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get youthPromoteAction => 'Pindahkan ke skuad senior';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Pemain akademi: tidak ada di panggilan senior sampai kamu memindahkannya ke skuad senior (Statistik › Perkembangan muda).';
+
+  @override
   String get youthPromoteDone => 'Di skuad senior';
 
   @override

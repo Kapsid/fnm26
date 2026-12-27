@@ -21358,6 +21358,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get youthPromoteAction => 'Siirrä aikuisten joukkoon';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Akatemiapelaaja: ei ole aikuisten kutsuissa ennen kuin siirrät hänet aikuisten joukkoon (Tilastot › Nuorisokehitys).';
+
+  @override
   String get youthPromoteDone => 'Aikuisten joukossa';
 
   @override

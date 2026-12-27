@@ -21383,6 +21383,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get youthPromoteAction => 'Naar de seniorenselectie';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Academiespeler: niet oproepbaar voor de senioren tot je hem naar de seniorenselectie haalt (Stats › Jeugdontwikkeling).';
+
+  @override
   String get youthPromoteDone => 'In de seniorenselectie';
 
   @override

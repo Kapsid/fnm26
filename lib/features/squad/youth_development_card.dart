@@ -383,12 +383,66 @@ class YouthDevelopmentCard extends ConsumerWidget {
   }
 }
 
+/// One line on the player page's overview for an academy depth boy who can
+/// be moved to the senior pool but has not been: he is not in the senior
+/// call-up until he is, and the button for it sits on the Stats tab's youth
+/// development card. Players asked why a U-21 man was missing from the
+/// senior call-up with no youth match anywhere near: this answers it where
+/// they look. Nothing for anyone else.
+class AcademyCallUpNote extends ConsumerWidget {
+  const AcademyCallUpNote({
+    required this.careerId,
+    required this.playerId,
+    super.key,
+  });
+
+  final int careerId;
+  final int playerId;
+
+  static const Key noteKey = Key('youthDev.academyNote');
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final view = ref
+        .watch(
+          youthDevelopmentViewProvider((
+            careerId: careerId,
+            playerId: playerId,
+          )),
+        )
+        .valueOrNull;
+    if (view == null || !view.canPromote) return const SizedBox.shrink();
+    return Padding(
+      key: noteKey,
+      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(
+            Icons.school_outlined,
+            size: 16,
+            color: AppColors.onSurfaceVariant,
+          ),
+          const SizedBox(width: AppSpacing.xs),
+          Expanded(
+            child: Text(
+              AppLocalizations.of(context).youthAcademyNotInSenior,
+              style: AppTypography.bodySmall.copyWith(
+                color: AppColors.onSurfaceVariant,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// The calendar year a development reading at [agingYear] belongs to: an
 /// aging year is applied each December ([CareerService.developmentMonth])
 /// and stands through the following year, so aging year y is the season
 /// `cycleStart.year + y` (the first, from July 2026, is 2026).
-int youthTrendYear(int agingYear) =>
-    CareerService.cycleStart.year + agingYear;
+int youthTrendYear(int agingYear) => CareerService.cycleStart.year + agingYear;
 
 /// His rating by age, as a row of bars, each with its year underneath.
 class _Trend extends StatelessWidget {

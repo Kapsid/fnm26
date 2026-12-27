@@ -21127,6 +21127,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get youthPromoteAction => 'Đưa lên đội tuyển chính';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Cầu thủ học viện: chưa có trong danh sách triệu tập đội tuyển chính cho đến khi bạn đưa anh ấy lên (Thống kê › Phát triển trẻ).';
+
+  @override
   String get youthPromoteDone => 'Trong đội tuyển chính';
 
   @override

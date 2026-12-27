@@ -5368,6 +5368,7 @@
   "youthDevInjuries": "Altyapı sakatlıkları: {count} ({matches} maç kaçırdı)",
   "youthDevUnbanked": "Bu yılki altyapı maçları: {count}, gelecek aralıktan itibaren gelişimine sayılır",
   "youthPromoteAction": "A takım havuzuna al",
+  "youthAcademyNotInSenior": "Akademi oyuncusu: A takım havuzuna alana kadar A takım kadrosuna çağrılamaz (İstatistik › Altyapı gelişimi).",
   "youthPromoteDone": "A takım havuzunda",
   "youthPromoteConfirm": "{name} kalıcı olarak A takım havuzuna katılır. Uygun olduğu sürece altyapı takımlarında da oynayabilir.",
   "msgYouthGraduatesTitle": "Akademi mezunları A takım havuzunda",

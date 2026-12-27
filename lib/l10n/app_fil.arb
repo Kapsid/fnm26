@@ -5368,6 +5368,7 @@
   "youthDevInjuries": "Pinsala sa kabataan: {count} ({matches} larong hindi nalaro)",
   "youthDevUnbanked": "Mga laban sa kabataan ngayong taon: {count}, bibilangin sa pag-unlad niya mula sa susunod na Disyembre",
   "youthPromoteAction": "Ilipat sa senior pool",
+  "youthAcademyNotInSenior": "Manlalaro ng akademya: wala siya sa senior call-up hangga't hindi mo siya inililipat sa senior pool (Stats › Pag-unlad sa kabataan).",
   "youthPromoteDone": "Nasa senior pool",
   "youthPromoteConfirm": "Si {name} ay permanente nang sasali sa senior pool. Puwede pa rin siyang maglaro sa kabataan habang kwalipikado.",
   "msgYouthGraduatesTitle": "Mga nagtapos sa akademya, pasok sa senior pool",

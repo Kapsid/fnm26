@@ -20520,6 +20520,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get youthPromoteAction => 'A代表候補に加える';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'アカデミー選手: A代表候補に加えるまでA代表の招集リストには出ません（スタッツ › ユース育成）。';
+
+  @override
   String get youthPromoteDone => 'A代表候補';
 
   @override

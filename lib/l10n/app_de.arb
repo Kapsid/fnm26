@@ -5368,6 +5368,7 @@
   "youthDevInjuries": "Verletzungen im Nachwuchs: {count} ({matches} Spiele verpasst)",
   "youthDevUnbanked": "Nachwuchsspiele in diesem Jahr: {count}, zählen ab nächstem Dezember für seine Entwicklung",
   "youthPromoteAction": "In den A-Kader-Pool aufnehmen",
+  "youthAcademyNotInSenior": "Akademiespieler: erst nominierbar, wenn Sie ihn in den A-Kader-Pool aufnehmen (Statistik › Nachwuchsentwicklung).",
   "youthPromoteDone": "Im A-Kader-Pool",
   "youthPromoteConfirm": "{name} gehört dauerhaft zum A-Kader-Pool. Für die Nachwuchsteams darf er spielen, solange er spielberechtigt ist.",
   "msgYouthGraduatesTitle": "Akademie-Absolventen rücken in den A-Kader-Pool",

@@ -5368,6 +5368,7 @@
   "youthDevInjuries": "Utánpótlássérülések: {count} ({matches} kihagyott meccs)",
   "youthDevUnbanked": "Idei utánpótlásmeccsek: {count}, jövő decembertől számítanak a fejlődésébe",
   "youthPromoteAction": "Felnőtt keretbe emelés",
+  "youthAcademyNotInSenior": "Akadémiai játékos: addig nem hívható be a felnőttekhez, amíg fel nem emeled a felnőtt keretbe (Statisztika › Utánpótlás-fejlődés).",
   "youthPromoteDone": "A felnőtt keretben",
   "youthPromoteConfirm": "{name} végleg a felnőtt keretbe kerül. Amíg jogosult, az utánpótláscsapatokban is játszhat.",
   "msgYouthGraduatesTitle": "Akadémiai végzősök a felnőtt keretben",

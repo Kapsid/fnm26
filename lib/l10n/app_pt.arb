@@ -5368,6 +5368,7 @@
   "youthDevInjuries": "Lesões na formação: {count} ({matches} jogos falhados)",
   "youthDevUnbanked": "Jogos na formação este ano: {count}, contam para a evolução a partir do próximo dezembro",
   "youthPromoteAction": "Passar ao grupo sénior",
+  "youthAcademyNotInSenior": "Jogador da academia: não aparece na convocatória sénior até o passar ao grupo sénior (Estatísticas › Desenvolvimento na formação).",
   "youthPromoteDone": "No grupo sénior",
   "youthPromoteConfirm": "{name} junta-se ao grupo sénior de vez. Pode continuar a jogar pelas seleções jovens enquanto for elegível.",
   "msgYouthGraduatesTitle": "Formados da academia juntam-se ao grupo sénior",

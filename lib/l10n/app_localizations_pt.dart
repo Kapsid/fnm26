@@ -21399,6 +21399,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get youthPromoteAction => 'Passar ao grupo sénior';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Jogador da academia: não aparece na convocatória sénior até o passar ao grupo sénior (Estatísticas › Desenvolvimento na formação).';
+
+  @override
   String get youthPromoteDone => 'No grupo sénior';
 
   @override

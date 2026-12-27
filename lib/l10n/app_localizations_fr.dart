@@ -21482,6 +21482,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get youthPromoteAction => 'Intégrer le groupe senior';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Joueur du centre de formation : absent des convocations senior tant que vous ne l\'intégrez pas au groupe senior (Stats › Formation chez les jeunes).';
+
+  @override
   String get youthPromoteDone => 'Dans le groupe senior';
 
   @override

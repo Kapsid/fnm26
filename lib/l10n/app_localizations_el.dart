@@ -21399,6 +21399,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get youthPromoteAction => 'Μεταφορά στο ρόστερ της εθνικής ανδρών';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Παίκτης ακαδημίας: δεν εμφανίζεται στις κλήσεις της εθνικής ανδρών μέχρι να τον μεταφέρεις στο ρόστερ (Στατιστικά › Εξέλιξη στις μικρές ομάδες).';
+
+  @override
   String get youthPromoteDone => 'Στο ρόστερ της εθνικής ανδρών';
 
   @override

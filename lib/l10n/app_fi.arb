@@ -5368,6 +5368,7 @@
   "youthDevInjuries": "Nuorisotason loukkaantumiset: {count} ({matches} ottelua väliin)",
   "youthDevUnbanked": "Nuorisotason otteluita tänä vuonna: {count}, lasketaan kehitykseen ensi joulukuusta",
   "youthPromoteAction": "Siirrä aikuisten joukkoon",
+  "youthAcademyNotInSenior": "Akatemiapelaaja: ei ole aikuisten kutsuissa ennen kuin siirrät hänet aikuisten joukkoon (Tilastot › Nuorisokehitys).",
   "youthPromoteDone": "Aikuisten joukossa",
   "youthPromoteConfirm": "{name} liittyy aikuisten joukkoon pysyvästi. Hän voi pelata nuorisojoukkueissa niin kauan kuin on pelikelpoinen.",
   "msgYouthGraduatesTitle": "Akatemian kasvatit siirtyvät aikuisten joukkoon",

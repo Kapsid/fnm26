@@ -20522,6 +20522,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get youthPromoteAction => '升入成年队人才库';
 
   @override
+  String get youthAcademyNotInSenior =>
+      '青训球员：移入成年队人才库前，不会出现在成年队征召名单中（数据 › 青训成长）。';
+
+  @override
   String get youthPromoteDone => '已在成年队人才库';
 
   @override

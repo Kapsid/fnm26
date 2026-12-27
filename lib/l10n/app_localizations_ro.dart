@@ -21715,6 +21715,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get youthPromoteAction => 'Mută în lotul de seniori';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Jucător de academie: nu apare la convocările seniorilor până nu îl mutați în lotul de seniori (Statistici › Dezvoltare la tineret).';
+
+  @override
   String get youthPromoteDone => 'În lotul de seniori';
 
   @override

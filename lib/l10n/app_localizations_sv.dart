@@ -21271,6 +21271,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get youthPromoteAction => 'Flytta till seniortruppen';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Akademispelare: finns inte i seniortruppens uttagning förrän du flyttar honom till seniortruppen (Statistik › Ungdomsutveckling).';
+
+  @override
   String get youthPromoteDone => 'I seniortruppen';
 
   @override

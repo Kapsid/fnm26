@@ -5368,6 +5368,7 @@
   "youthDevInjuries": "Ungdomsskader: {count} ({matches} kampe misset)",
   "youthDevUnbanked": "Ungdomskampe i år: {count}, tæller med i hans udvikling fra næste december",
   "youthPromoteAction": "Flyt til seniortruppen",
+  "youthAcademyNotInSenior": "Akademispiller: er ikke med i seniorudtagelsen, før du flytter ham til seniortruppen (Statistik › Ungdomsudvikling).",
   "youthPromoteDone": "I seniortruppen",
   "youthPromoteConfirm": "{name} kommer med i seniortruppen for altid. Han kan stadig spille for ungdomsholdene, så længe han er spilleberettiget.",
   "msgYouthGraduatesTitle": "Akademiets dimittender kommer med i seniortruppen",

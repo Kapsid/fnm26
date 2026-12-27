@@ -5368,6 +5368,7 @@
   "youthDevInjuries": "Kontuzje w młodzieżówce: {count} (opuszczone mecze: {matches})",
   "youthDevUnbanked": "Mecze w młodzieżówce w tym roku: {count}, liczą się do rozwoju od przyszłego grudnia",
   "youthPromoteAction": "Przenieś do kadry seniorów",
+  "youthAcademyNotInSenior": "Zawodnik akademii: nie ma go w powołaniach seniorów, dopóki nie przeniesiesz go do kadry seniorów (Statystyki › Rozwój w młodzieżówce).",
   "youthPromoteDone": "W kadrze seniorów",
   "youthPromoteConfirm": "{name} na stałe dołącza do kadry seniorów. Dopóki spełnia warunki, może grać w młodzieżówkach.",
   "msgYouthGraduatesTitle": "Absolwenci akademii dołączają do kadry seniorów",

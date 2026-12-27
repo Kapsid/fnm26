@@ -32745,6 +32745,10 @@
   "@youthPromoteAction": {
     "description": "Youth teams stage 3: button that moves an academy squad player into the senior pool."
   },
+  "youthAcademyNotInSenior": "Academy player: not in the senior call-up until you move him to the senior pool (Stats › Youth development).",
+  "@youthAcademyNotInSenior": {
+    "description": "Player page, overview: an academy (depth) player who is not in the senior call-up pool until promoted; names the Stats tab and the Youth development card where the button is."
+  },
   "youthPromoteDone": "In the senior pool",
   "@youthPromoteDone": {
     "description": "Youth teams stage 3: an academy squad player already in the senior pool."

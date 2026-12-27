@@ -5368,6 +5368,7 @@
   "youthDevInjuries": "Lesiones juveniles: {count} ({matches} partidos perdidos)",
   "youthDevUnbanked": "Partidos juveniles este año: {count}, cuentan para su desarrollo desde el próximo diciembre",
   "youthPromoteAction": "Pasar al grupo absoluto",
+  "youthAcademyNotInSenior": "Jugador de la academia: no aparece en la convocatoria absoluta hasta que lo pases al grupo absoluto (Estadísticas › Desarrollo juvenil).",
   "youthPromoteDone": "En el grupo absoluto",
   "youthPromoteConfirm": "{name} se une al grupo absoluto para siempre. Puede seguir jugando con las categorías inferiores mientras sea elegible.",
   "msgYouthGraduatesTitle": "Graduados de la academia se unen al grupo absoluto",
