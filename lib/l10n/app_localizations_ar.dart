@@ -21018,6 +21018,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'قمصان';
 
   @override
+  String get pitchReplay => 'إعادة';
+
+  @override
+  String get settingsAutoReplayLabel => 'الإعادات التلقائية';
+
+  @override
+  String get settingsAutoReplayOff => 'إيقاف';
+
+  @override
+  String get settingsAutoReplayGoals => 'الأهداف فقط';
+
+  @override
+  String get settingsAutoReplayChances => 'الأهداف والفرص الكبيرة';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'بعد كل هدف أو فرصة كبيرة يظهر زر الإعادة دائمًا لبضع ثوانٍ.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'مقاعد فارغة في $stadium';
   }

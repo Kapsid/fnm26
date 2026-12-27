@@ -19996,6 +19996,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsPitchPlayersShirts => '유니폼';
 
   @override
+  String get pitchReplay => '리플레이';
+
+  @override
+  String get settingsAutoReplayLabel => '자동 리플레이';
+
+  @override
+  String get settingsAutoReplayOff => '끔';
+
+  @override
+  String get settingsAutoReplayGoals => '골만';
+
+  @override
+  String get settingsAutoReplayChances => '골과 결정적 기회';
+
+  @override
+  String get settingsAutoReplayHint =>
+      '골이나 결정적 기회 뒤에는 항상 몇 초 동안 리플레이 버튼이 표시됩니다.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return '$stadium의 빈자리';
   }

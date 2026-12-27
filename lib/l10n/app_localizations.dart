@@ -31473,6 +31473,42 @@ abstract class AppLocalizations {
   /// **'Shirts'**
   String get settingsPitchPlayersShirts;
 
+  /// On a small button over the 2D match, and in capitals as the caption while it runs: a TV replay of a goal or a big chance.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay'**
+  String get pitchReplay;
+
+  /// Label in Settings over the choice of which moments of the 2D match are replayed by themselves.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic replays'**
+  String get settingsAutoReplayLabel;
+
+  /// Automatic replays choice: none.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get settingsAutoReplayOff;
+
+  /// Automatic replays choice: after every goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals only'**
+  String get settingsAutoReplayGoals;
+
+  /// Automatic replays choice: after every goal and every big chance.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals and big chances'**
+  String get settingsAutoReplayChances;
+
+  /// Settings hint under the automatic replays choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Off or on, a replay button shows for a few seconds after a goal or a big chance.'**
+  String get settingsAutoReplayHint;
+
   /// Inbox title: the press after a home match played in a ground less than three quarters full.
   ///
   /// In en, this message translates to:

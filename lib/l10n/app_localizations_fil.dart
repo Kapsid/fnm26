@@ -20727,6 +20727,25 @@ class AppLocalizationsFil extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Jersey';
 
   @override
+  String get pitchReplay => 'Replay';
+
+  @override
+  String get settingsAutoReplayLabel => 'Awtomatikong replay';
+
+  @override
+  String get settingsAutoReplayOff => 'Naka-off';
+
+  @override
+  String get settingsAutoReplayGoals => 'Mga gol lang';
+
+  @override
+  String get settingsAutoReplayChances => 'Mga gol at malalaking tsansa';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Pagkatapos ng gol o malaking tsansa, laging lumalabas nang ilang segundo ang button ng replay.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Mga bakanteng upuan sa $stadium';
   }

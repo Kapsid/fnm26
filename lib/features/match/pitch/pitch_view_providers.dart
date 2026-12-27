@@ -624,6 +624,65 @@ pitchPlayersProvider =
       PitchPlayersNotifier.new,
     );
 
+/// Which moments the Pitch view replays by itself: none ([off], the
+/// default; the replay key is offered all the same), every goal, or every
+/// goal and every big chance (a good chance saved, the woodwork, a penalty
+/// missed).
+enum AutoReplay {
+  off,
+  goals,
+  chances;
+
+  /// Whether a [goal], or else a big chance, is replayed by itself.
+  bool plays({required bool goal}) => switch (this) {
+    off => false,
+    goals => goal,
+    chances => true,
+  };
+}
+
+/// Prefs key for [AutoReplayStore]: per device, beside
+/// [kPitchZoomPrefsKey].
+const String kAutoReplayPrefsKey = 'match_auto_replay_v1';
+
+/// Remembers the manager's [AutoReplay] choice on this device.
+class AutoReplayStore {
+  const AutoReplayStore();
+
+  Future<AutoReplay> load() async {
+    final prefs = await SharedPreferences.getInstance();
+    return AutoReplay.values.asNameMap()[prefs.getString(
+          kAutoReplayPrefsKey,
+        )] ??
+        AutoReplay.off;
+  }
+
+  Future<void> save(AutoReplay auto) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(kAutoReplayPrefsKey, auto.name);
+  }
+}
+
+final Provider<AutoReplayStore> autoReplayStoreProvider =
+    Provider<AutoReplayStore>((ref) => const AutoReplayStore());
+
+/// Which moments are replayed by themselves (see [AutoReplay]), loaded from
+/// [AutoReplayStore]; [choose] sets it and remembers it.
+class AutoReplayNotifier extends AsyncNotifier<AutoReplay> {
+  @override
+  Future<AutoReplay> build() => ref.read(autoReplayStoreProvider).load();
+
+  Future<void> choose(AutoReplay auto) async {
+    state = AsyncData(auto);
+    await ref.read(autoReplayStoreProvider).save(auto);
+  }
+}
+
+final AsyncNotifierProvider<AutoReplayNotifier, AutoReplay> autoReplayProvider =
+    AsyncNotifierProvider<AutoReplayNotifier, AutoReplay>(
+      AutoReplayNotifier.new,
+    );
+
 /// Puts the Pitch view back on its defaults and remembers them:
 /// [kDefaultPitchViewStyle] at [kDefaultPitchZoom], in
 /// [kDefaultPitchPlayers]. A new career's first match starts here (owner,

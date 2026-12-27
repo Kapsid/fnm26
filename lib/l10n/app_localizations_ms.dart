@@ -20662,6 +20662,25 @@ class AppLocalizationsMs extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Jersi';
 
   @override
+  String get pitchReplay => 'Ulang tayang';
+
+  @override
+  String get settingsAutoReplayLabel => 'Ulang tayang automatik';
+
+  @override
+  String get settingsAutoReplayOff => 'Mati';
+
+  @override
+  String get settingsAutoReplayGoals => 'Gol sahaja';
+
+  @override
+  String get settingsAutoReplayChances => 'Gol dan peluang besar';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Selepas gol atau peluang besar, butang ulang tayang sentiasa muncul selama beberapa saat.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Kerusi kosong di $stadium';
   }

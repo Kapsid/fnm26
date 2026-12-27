@@ -394,6 +394,10 @@ class MatchViewCard extends ConsumerWidget {
   static Key playersKey(PitchPlayers p) =>
       Key('settings.pitchPlayers.${p.name}');
 
+  /// The automatic replays' choices, by [AutoReplay].
+  static Key autoReplayKey(AutoReplay a) =>
+      Key('settings.autoReplay.${a.name}');
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
@@ -403,6 +407,7 @@ class MatchViewCard extends ConsumerWidget {
     final lang = Localizations.localeOf(context).languageCode;
     final players =
         ref.watch(pitchPlayersProvider).value ?? kDefaultPitchPlayers;
+    final autoReplay = ref.watch(autoReplayProvider).value ?? AutoReplay.off;
     final caption = AppTypography.labelSmall.copyWith(
       color: AppColors.onSurfaceVariant,
     );
@@ -517,6 +522,33 @@ class MatchViewCard extends ConsumerWidget {
                     ],
                   ),
                 ],
+                const SizedBox(height: AppSpacing.md),
+                label(l.settingsAutoReplayLabel),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.xs,
+                  children: [
+                    for (final a in AutoReplay.values)
+                      chip(
+                        key: autoReplayKey(a),
+                        icon: switch (a) {
+                          AutoReplay.off => Icons.block_rounded,
+                          AutoReplay.goals => Icons.replay_rounded,
+                          AutoReplay.chances => Icons.replay_circle_filled,
+                        },
+                        text: switch (a) {
+                          AutoReplay.off => l.settingsAutoReplayOff,
+                          AutoReplay.goals => l.settingsAutoReplayGoals,
+                          AutoReplay.chances => l.settingsAutoReplayChances,
+                        },
+                        selected: autoReplay == a,
+                        onSelected: () =>
+                            ref.read(autoReplayProvider.notifier).choose(a),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(l.settingsAutoReplayHint, style: caption),
               ],
             ),
           ),

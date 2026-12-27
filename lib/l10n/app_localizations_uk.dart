@@ -21030,6 +21030,25 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Футболки';
 
   @override
+  String get pitchReplay => 'Повтор';
+
+  @override
+  String get settingsAutoReplayLabel => 'Автоматичні повтори';
+
+  @override
+  String get settingsAutoReplayOff => 'Вимкнено';
+
+  @override
+  String get settingsAutoReplayGoals => 'Лише голи';
+
+  @override
+  String get settingsAutoReplayChances => 'Голи й великі моменти';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Після гола чи великого моменту кнопка повтору завжди з’являється на кілька секунд.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Порожні місця на стадіоні $stadium';
   }

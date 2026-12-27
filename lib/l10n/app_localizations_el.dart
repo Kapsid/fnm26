@@ -20805,6 +20805,25 @@ class AppLocalizationsEl extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Φανέλες';
 
   @override
+  String get pitchReplay => 'Ριπλέι';
+
+  @override
+  String get settingsAutoReplayLabel => 'Αυτόματα ριπλέι';
+
+  @override
+  String get settingsAutoReplayOff => 'Ανενεργά';
+
+  @override
+  String get settingsAutoReplayGoals => 'Μόνο γκολ';
+
+  @override
+  String get settingsAutoReplayChances => 'Γκολ και μεγάλες ευκαιρίες';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Μετά από γκολ ή μεγάλη ευκαιρία εμφανίζεται πάντα για λίγα δευτερόλεπτα ένα κουμπί ριπλέι.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Άδειες θέσεις στο $stadium';
   }

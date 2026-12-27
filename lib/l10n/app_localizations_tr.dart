@@ -20605,6 +20605,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Formalar';
 
   @override
+  String get pitchReplay => 'Tekrar';
+
+  @override
+  String get settingsAutoReplayLabel => 'Otomatik tekrarlar';
+
+  @override
+  String get settingsAutoReplayOff => 'Kapalı';
+
+  @override
+  String get settingsAutoReplayGoals => 'Yalnızca goller';
+
+  @override
+  String get settingsAutoReplayChances => 'Goller ve net fırsatlar';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Bir golden veya net fırsattan sonra tekrar düğmesi her durumda birkaç saniye görünür.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return '$stadium içinde boş koltuklar';
   }

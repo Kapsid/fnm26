@@ -20594,6 +20594,25 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'शर्ट';
 
   @override
+  String get pitchReplay => 'रीप्ले';
+
+  @override
+  String get settingsAutoReplayLabel => 'स्वचालित रीप्ले';
+
+  @override
+  String get settingsAutoReplayOff => 'बंद';
+
+  @override
+  String get settingsAutoReplayGoals => 'सिर्फ़ गोल';
+
+  @override
+  String get settingsAutoReplayChances => 'गोल और बड़े मौके';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'गोल या बड़े मौके के बाद रीप्ले बटन हमेशा कुछ सेकंड के लिए दिखता है।';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return '$stadium में खाली सीटें';
   }

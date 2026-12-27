@@ -21049,6 +21049,25 @@ class AppLocalizationsSr extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Дресови';
 
   @override
+  String get pitchReplay => 'Поновљени снимак';
+
+  @override
+  String get settingsAutoReplayLabel => 'Аутоматски поновљени снимци';
+
+  @override
+  String get settingsAutoReplayOff => 'Искључено';
+
+  @override
+  String get settingsAutoReplayGoals => 'Само голови';
+
+  @override
+  String get settingsAutoReplayChances => 'Голови и велике шансе';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'После гола или велике шансе дугме за поновљени снимак увек се појави на неколико секунди.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Празна места на стадиону $stadium';
   }

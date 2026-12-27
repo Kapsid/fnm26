@@ -31784,6 +31784,30 @@
   "@settingsPitchPlayersShirts": {
     "description": "Settings choice: draw the players on the 2D match pitch as shirt tokens."
   },
+  "pitchReplay": "Replay",
+  "@pitchReplay": {
+    "description": "On a small button over the 2D match, and in capitals as the caption while it runs: a TV replay of a goal or a big chance."
+  },
+  "settingsAutoReplayLabel": "Automatic replays",
+  "@settingsAutoReplayLabel": {
+    "description": "Label in Settings over the choice of which moments of the 2D match are replayed by themselves."
+  },
+  "settingsAutoReplayOff": "Off",
+  "@settingsAutoReplayOff": {
+    "description": "Automatic replays choice: none."
+  },
+  "settingsAutoReplayGoals": "Goals only",
+  "@settingsAutoReplayGoals": {
+    "description": "Automatic replays choice: after every goal."
+  },
+  "settingsAutoReplayChances": "Goals and big chances",
+  "@settingsAutoReplayChances": {
+    "description": "Automatic replays choice: after every goal and every big chance."
+  },
+  "settingsAutoReplayHint": "Off or on, a replay button shows for a few seconds after a goal or a big chance.",
+  "@settingsAutoReplayHint": {
+    "description": "Settings hint under the automatic replays choice."
+  },
   "msgStadiumEmptyTitle": "Empty seats at {stadium}",
   "@msgStadiumEmptyTitle": {
     "description": "Inbox title: the press after a home match played in a ground less than three quarters full.",

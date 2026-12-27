@@ -30,6 +30,7 @@ import 'package:fnm/features/match/pitch/pitch_callouts.dart';
 import 'package:fnm/features/match/pitch/pitch_camera.dart';
 import 'package:fnm/features/match/pitch/pitch_clock.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
+import 'package:fnm/features/match/pitch/pitch_replay.dart';
 import 'package:fnm/features/match/pitch/sub_board.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
 import 'package:fnm/features/match/pitch/referee_painter.dart';
@@ -92,8 +93,14 @@ class PitchMatchView extends ConsumerStatefulWidget {
     this.players,
     this.viewStyle,
     this.atmosphere,
+    this.replay,
     super.key,
   });
+
+  /// The replay on show, when [clock] and [script] are a replay's: the
+  /// camera goes in closer, in either view (with reduced motion it stays as
+  /// it is), and the video referee's caption, long read, stays off.
+  final ReplayShow? replay;
 
   /// The match's atmosphere as of the minute shown, 0..1 (see
   /// `MatchAtmosphere`): how many flags wave, how often cameras flash and
@@ -234,7 +241,11 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
   /// Whether the camera follows play by itself: never in the classic view;
   /// in the immersive one above 1x always, at 1x to push in on an attack
   /// (not with reduced motion).
-  bool get _follows => !_classic && (_zoom != PitchZoom.x1 || !_still);
+  bool get _follows =>
+      _reframes || !_classic && (_zoom != PitchZoom.x1 || !_still);
+
+  /// Whether a replay's own camera is on.
+  bool get _reframes => widget.replay != null && !_still;
 
   /// A penalty shootout or a match penalty's close-up: framed by its own
   /// painter, so the camera stands back to the whole picture.
@@ -322,6 +333,10 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       old.clock.removeListener(_onClock);
       widget.clock.addListener(_onClock);
     }
+    if (!identical(old.clock, widget.clock) || old.replay != widget.replay) {
+      // Into a replay, its next look, or back to live play: a cut.
+      _cameraClock = double.nan;
+    }
     if (!identical(old.shootout, widget.shootout)) {
       old.shootout?.active.removeListener(_onCloseUp);
       widget.shootout?.active.addListener(_onCloseUp);
@@ -351,6 +366,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       ..kits = widget.stadium.kits
       ..sponsors = widget.stadium.sponsors;
     if (!identical(old.script, widget.script) ||
+        !identical(old.clock, widget.clock) ||
         !identical(old.stadium, widget.stadium)) {
       _lightKey = null;
       _onClock();
@@ -457,7 +473,15 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     final closeUp = _closeUp;
     final level = _zoom.magFor(size);
     if (!closeUp && (_follows || level > 1)) {
-      final shot = director.shotAt(t, level: level);
+      final replay = _reframes ? widget.replay : null;
+      final shot = replay == null
+          ? director.shotAt(t, level: level)
+          : replay.plan.shotAt(
+              replay.pass,
+              t,
+              live: (at) => director.shotAt(at, level: level),
+              level: level,
+            );
       // Reduced motion: the level alone, never a push.
       scale = _still ? level : shot.scale;
       final projection = PitchMatchView.projectionFor(size);
@@ -465,9 +489,10 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       // The ball itself never leaves the window, however close it is
       // (3x) and however fast play goes; not while the camera is on the
       // scorer after a goal.
-      if (widget.script.ballPhases.isNotEmpty &&
-          !director.celebrating(t) &&
-          !director.onSub(t)) {
+      final onBall = replay == null
+          ? !director.celebrating(t) && !director.onSub(t)
+          : replay.pass.focus == ReplayFocus.ball;
+      if (widget.script.ballPhases.isNotEmpty && onBall) {
         final (ball, height) = widget.script.ballAt(t);
         keep = projection.toScreenOpen(ball.x, ball.y, height);
       }
@@ -481,11 +506,11 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       dt,
       target,
       scale,
-      snap: jump || last.isNaN,
+      snap: jump || last.isNaN || (_reframes && !closeUp),
       instantZoom: _still || closeUp,
       keep: keep,
     );
-    if (!moving && !widget.clock.playing) _cameraTicker.stop();
+    if (!moving && !(widget.clock.playing && _follows)) _cameraTicker.stop();
   }
 
   /// The camera, framed for [drawSize] (the ticker kicked after the frame
@@ -1129,7 +1154,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
                   ),
                 ),
               // The video referee's caption, over the top of the pitch.
-              if (looks != null && !looks.isEmpty)
+              if (looks != null && !looks.isEmpty && widget.replay == null)
                 VarCheckOverlay(checks: _varChecksNow(), clock: widget.clock),
               ValueListenableBuilder<double?>(
                 valueListenable: _confetti,

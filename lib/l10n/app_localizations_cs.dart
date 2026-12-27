@@ -21093,6 +21093,25 @@ class AppLocalizationsCs extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Dresy';
 
   @override
+  String get pitchReplay => 'Opakovačka';
+
+  @override
+  String get settingsAutoReplayLabel => 'Automatické opakovačky';
+
+  @override
+  String get settingsAutoReplayOff => 'Vypnuto';
+
+  @override
+  String get settingsAutoReplayGoals => 'Jen góly';
+
+  @override
+  String get settingsAutoReplayChances => 'Góly a velké šance';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Po gólu nebo velké šanci se na pár sekund vždy ukáže tlačítko opakovačky.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Prázdná místa na stadionu $stadium';
   }
