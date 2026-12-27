@@ -226,6 +226,43 @@ void main() {
     }
     expect(find.byKey(MatchAggregateTab.tabKey), findsOneWidget);
     expect(find.text('AGG 1–2'), findsOneWidget);
+    // The picture starts right under the bug, as in any other match: the tab
+    // hangs over its top edge and leaves no band between them.
+    final bug = tester.getRect(find.byType(MatchScoreboard));
+    final page = tester.getRect(find.byKey(PitchModeColumn.scrollKey));
+    final tab = tester.getRect(find.byKey(MatchAggregateTab.tabKey));
+    expect(bug.height, 32);
+    expect(page.top, bug.bottom);
+    // (The plate it hangs from ends inside the bar's 1 px edge.)
+    expect(
+      tab.bottom,
+      moreOrLessEquals(page.top + MatchAggregateTab.overhang, epsilon: 1),
+    );
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Pitch mode scrolled up: the pinned tabs clear the tab', (
+    tester,
+  ) async {
+    await _pumpMatch(tester, _leg('EPL2'), mode: 'pitch');
+    tester.view.physicalSize = const Size(390, 700);
+    await tester.pump();
+    for (
+      var i = 0;
+      i < 200 && find.byKey(MatchAggregateTab.tabKey).evaluate().isEmpty;
+      i++
+    ) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await tester.drag(
+      find.byKey(PitchModeColumn.scrollKey),
+      const Offset(0, -600),
+    );
+    await tester.pump();
+    await tester.pump();
+    final tab = tester.getRect(find.byKey(MatchAggregateTab.tabKey));
+    final tabs = tester.getRect(find.byType(MatchDetailTabs));
+    expect(tabs.top, moreOrLessEquals(tab.bottom, epsilon: 1));
     await tester.pumpWidget(const SizedBox());
   });
 
