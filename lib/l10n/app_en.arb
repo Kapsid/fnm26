@@ -29191,6 +29191,56 @@
   "@newsOfcFinalBody": {
     "description": "Inbox body: Oceania's qualifying final."
   },
+  "newsOfcPrelimTitle": "Oceania preliminary round: {opponent}",
+  "@newsOfcPrelimTitle": {
+    "description": "Inbox title: the manager's nation plays Oceania's World Championship qualifying preliminary round (semi-final or final).",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "newsOfcPrelimBody": "The four lowest-ranked sides of Oceania meet at one venue in March: semi-finals, then the final three days later. Only the winner goes on to the qualifying groups.",
+  "@newsOfcPrelimBody": {
+    "description": "Inbox body: Oceania's preliminary round (the four lowest-ranked sides, one venue, semi-finals and a final)."
+  },
+  "newsOfcPrelimFinalBody": "The preliminary round's final, at the same venue. The winner goes on to the qualifying groups.",
+  "@newsOfcPrelimFinalBody": {
+    "description": "Inbox body: the manager's nation plays the preliminary round's final."
+  },
+  "newsOfcSemiTitle": "Oceania semi-final: {opponent}",
+  "@newsOfcSemiTitle": {
+    "description": "Inbox title: the manager's nation plays an Oceania qualifying semi-final (November).",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "newsOfcSemiBody": "One match in November at the Oceania Cup's host, then the final four days later. The final's winner goes to the finals; its loser to the intercontinental play-off.",
+  "@newsOfcSemiBody": {
+    "description": "Inbox body: Oceania's qualifying semi-finals and final."
+  },
+  "qualLegendOfcSemis": "Yellow: on course for the Oceania semi-finals",
+  "@qualLegendOfcSemis": {
+    "description": "Legend line over Oceania's qualifying tables (three-round shape): the yellow stripe marks sides headed for Oceania's semi-finals."
+  },
+  "tourCupDestOfcSemis": "the Oceania semi-finals",
+  "@tourCupDestOfcSemis": {
+    "description": "World Championship qualifying ladder: where Oceania's top two of each group go (its own semi-finals), written for the slot in tourThirdsAdvance / tourThirdsNextAdvance."
+  },
+  "tourOfcShapeNote": "Oceania qualifies in three rounds. The four lowest-ranked sides play a preliminary round; its winner joins the rest in two groups, each side meeting the others once. The top two of each group play one-off semi-finals and a final: the winner goes to the finals, the loser to the intercontinental play-off.",
+  "@tourOfcShapeNote": {
+    "description": "World Championship qualifying tab, Oceania: how its three-round qualifying works."
+  },
+  "tourOfcGroupsSoon": "The groups are drawn once the preliminary round is won.",
+  "@tourOfcGroupsSoon": {
+    "description": "World Championship qualifying tab, Oceania: the groups are drawn after the preliminary round."
+  },
+  "tourOfcFinalRound": "Semi-finals and final",
+  "@tourOfcFinalRound": {
+    "description": "World Championship qualifying tab, Oceania: heading over its semi-finals and final."
+  },
   "matchTinyFirstLeg": "1st leg",
   "@matchTinyFirstLeg": {
     "description": "Very short label: the first leg of a two-legged tie."

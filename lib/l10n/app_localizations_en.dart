@@ -18966,6 +18966,46 @@ class AppLocalizationsEn extends AppLocalizations {
       'One match in November, at the Oceania Cup\'s host, for Oceania\'s place at the finals. The loser goes to the intercontinental play-off.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Oceania preliminary round: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'The four lowest-ranked sides of Oceania meet at one venue in March: semi-finals, then the final three days later. Only the winner goes on to the qualifying groups.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'The preliminary round\'s final, at the same venue. The winner goes on to the qualifying groups.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Oceania semi-final: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'One match in November at the Oceania Cup\'s host, then the final four days later. The final\'s winner goes to the finals; its loser to the intercontinental play-off.';
+
+  @override
+  String get qualLegendOfcSemis =>
+      'Yellow: on course for the Oceania semi-finals';
+
+  @override
+  String get tourCupDestOfcSemis => 'the Oceania semi-finals';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Oceania qualifies in three rounds. The four lowest-ranked sides play a preliminary round; its winner joins the rest in two groups, each side meeting the others once. The top two of each group play one-off semi-finals and a final: the winner goes to the finals, the loser to the intercontinental play-off.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'The groups are drawn once the preliminary round is won.';
+
+  @override
+  String get tourOfcFinalRound => 'Semi-finals and final';
+
+  @override
   String get matchTinyFirstLeg => '1st leg';
 
   @override

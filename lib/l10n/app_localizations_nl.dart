@@ -19028,6 +19028,46 @@ class AppLocalizationsNl extends AppLocalizations {
       'Eén wedstrijd in november, bij het gastland van de Oceania Cup, om de plek van Oceanië op het eindtoernooi. De verliezer gaat naar de intercontinentale play-off.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Voorronde van Oceanië: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'De vier laagst geklasseerde landen van Oceanië treffen elkaar in maart op één locatie: halve finales en drie dagen later de finale. Alleen de winnaar gaat door naar de kwalificatiegroepen.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'De finale van de voorronde, op dezelfde locatie. De winnaar gaat door naar de kwalificatiegroepen.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Halve finale van Oceanië: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Eén wedstrijd in november bij het gastland van de Oceania Cup, vier dagen later de finale. De winnaar van de finale gaat naar het eindtoernooi, de verliezer naar de intercontinentale play-off.';
+
+  @override
+  String get qualLegendOfcSemis =>
+      'Geel: op weg naar de halve finales van Oceanië';
+
+  @override
+  String get tourCupDestOfcSemis => 'de halve finales van Oceanië';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Oceanië kwalificeert zich in drie rondes. De vier laagst geklasseerde landen spelen een voorronde; de winnaar komt met de rest in twee groepen waarin iedereen één keer tegen elkaar speelt. De nummers een en twee van elke groep spelen halve finales en een finale over één wedstrijd: de winnaar gaat naar het eindtoernooi, de verliezer naar de intercontinentale play-off.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'De groepen worden geloot zodra de voorronde is gewonnen.';
+
+  @override
+  String get tourOfcFinalRound => 'Halve finales en finale';
+
+  @override
   String get matchTinyFirstLeg => 'Heen';
 
   @override

@@ -28666,6 +28666,66 @@ abstract class AppLocalizations {
   /// **'One match in November, at the Oceania Cup\'s host, for Oceania\'s place at the finals. The loser goes to the intercontinental play-off.'**
   String get newsOfcFinalBody;
 
+  /// Inbox title: the manager's nation plays Oceania's World Championship qualifying preliminary round (semi-final or final).
+  ///
+  /// In en, this message translates to:
+  /// **'Oceania preliminary round: {opponent}'**
+  String newsOfcPrelimTitle(String opponent);
+
+  /// Inbox body: Oceania's preliminary round (the four lowest-ranked sides, one venue, semi-finals and a final).
+  ///
+  /// In en, this message translates to:
+  /// **'The four lowest-ranked sides of Oceania meet at one venue in March: semi-finals, then the final three days later. Only the winner goes on to the qualifying groups.'**
+  String get newsOfcPrelimBody;
+
+  /// Inbox body: the manager's nation plays the preliminary round's final.
+  ///
+  /// In en, this message translates to:
+  /// **'The preliminary round\'s final, at the same venue. The winner goes on to the qualifying groups.'**
+  String get newsOfcPrelimFinalBody;
+
+  /// Inbox title: the manager's nation plays an Oceania qualifying semi-final (November).
+  ///
+  /// In en, this message translates to:
+  /// **'Oceania semi-final: {opponent}'**
+  String newsOfcSemiTitle(String opponent);
+
+  /// Inbox body: Oceania's qualifying semi-finals and final.
+  ///
+  /// In en, this message translates to:
+  /// **'One match in November at the Oceania Cup\'s host, then the final four days later. The final\'s winner goes to the finals; its loser to the intercontinental play-off.'**
+  String get newsOfcSemiBody;
+
+  /// Legend line over Oceania's qualifying tables (three-round shape): the yellow stripe marks sides headed for Oceania's semi-finals.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow: on course for the Oceania semi-finals'**
+  String get qualLegendOfcSemis;
+
+  /// World Championship qualifying ladder: where Oceania's top two of each group go (its own semi-finals), written for the slot in tourThirdsAdvance / tourThirdsNextAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'the Oceania semi-finals'**
+  String get tourCupDestOfcSemis;
+
+  /// World Championship qualifying tab, Oceania: how its three-round qualifying works.
+  ///
+  /// In en, this message translates to:
+  /// **'Oceania qualifies in three rounds. The four lowest-ranked sides play a preliminary round; its winner joins the rest in two groups, each side meeting the others once. The top two of each group play one-off semi-finals and a final: the winner goes to the finals, the loser to the intercontinental play-off.'**
+  String get tourOfcShapeNote;
+
+  /// World Championship qualifying tab, Oceania: the groups are drawn after the preliminary round.
+  ///
+  /// In en, this message translates to:
+  /// **'The groups are drawn once the preliminary round is won.'**
+  String get tourOfcGroupsSoon;
+
+  /// World Championship qualifying tab, Oceania: heading over its semi-finals and final.
+  ///
+  /// In en, this message translates to:
+  /// **'Semi-finals and final'**
+  String get tourOfcFinalRound;
+
   /// Very short label: the first leg of a two-legged tie.
   ///
   /// In en, this message translates to:

@@ -19006,6 +19006,45 @@ class AppLocalizationsFi extends AppLocalizations {
       'Yksi ottelu marraskuussa Oseanian cupin isäntämaassa Oseanian paikasta lopputurnauksessa. Häviäjä pääsee mannertenvälisiin karsintapudotuspeleihin.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Oseanian alkukierros: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Oseanian neljä alimmaksi rankattua joukkuetta kohtaavat maaliskuussa yhdellä stadionilla: välierät ja kolme päivää myöhemmin finaali. Vain voittaja jatkaa karsintalohkoihin.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Alkukierroksen finaali samalla stadionilla. Voittaja jatkaa karsintalohkoihin.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Oseanian välierä: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Yksi ottelu marraskuussa Oseanian cupin isäntämaassa ja neljä päivää myöhemmin finaali. Finaalin voittaja pääsee lopputurnaukseen, häviäjä mannertenvälisiin karsintapudotuspeleihin.';
+
+  @override
+  String get qualLegendOfcSemis => 'Keltainen: matkalla Oseanian välieriin';
+
+  @override
+  String get tourCupDestOfcSemis => 'Oseanian välieriin';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Oseania karsii kolmessa kierroksessa. Neljä alimmaksi rankattua joukkuetta pelaa alkukierroksen; sen voittaja liittyy muihin kahteen lohkoon, joissa jokainen kohtaa muut kerran. Kunkin lohkon kaksi parasta pelaa välierät ja finaalin yhden ottelun ratkaisuina: voittaja pääsee lopputurnaukseen, häviäjä mannertenvälisiin karsintapudotuspeleihin.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Lohkot arvotaan, kun alkukierros on ratkennut.';
+
+  @override
+  String get tourOfcFinalRound => 'Välierät ja finaali';
+
+  @override
   String get matchTinyFirstLeg => '1. ott.';
 
   @override

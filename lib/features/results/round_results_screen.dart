@@ -28,6 +28,7 @@ import 'package:fnm/domain/services/competition/group_advancement.dart';
 import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
+import 'package:fnm/domain/services/competition/ofc_qualifying.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/domain/services/competition/wc_playoffs.dart';
@@ -392,6 +393,15 @@ roundResultsViewProvider = FutureProvider.autoDispose
               careerId,
               career.cyclePointer,
             );
+        // Oceania on the three-round shape (see OfcQualifying).
+        final wcOfcSemis =
+            wcCal2 &&
+            conf == OfcQualifying.confederation &&
+            await OfcQualifying.isOn(
+              ref.watch(competitionRepositoryProvider),
+              careerId,
+              career.cyclePointer,
+            );
         final wcPaths = results.kind != CompetitionKind.worldCupQualifying
             ? 0
             : UefaWcPlayoffs.pathsFor(
@@ -424,6 +434,7 @@ roundResultsViewProvider = FutureProvider.autoDispose
           continentalPlayoffRoute: contShape?.playoffRoute ?? false,
           continentalEuro28: contShape?.euro28 ?? false,
           worldCupConfedSteps: wcCal2,
+          worldCupOfcSemis: wcOfcSemis,
         );
         direct = adv.direct;
         // Europe's real UEFA shape sends EVERY runner-up to the paths, exactly
@@ -443,6 +454,7 @@ roundResultsViewProvider = FutureProvider.autoDispose
           kind: results.kind,
           confederation: conf,
           wcStep: wcCal2 && conf != Confederation.europe,
+          ofcSemis: wcOfcSemis,
           wcPaths: wcPaths > 0,
           allRunnersUp: wcAllRunnersUp,
           runnersUpCut: wcAllRunnersUp
@@ -474,6 +486,7 @@ roundResultsViewProvider = FutureProvider.autoDispose
             hosts: wcHosts,
             playoffPaths: wcPaths,
             confedSteps: wcCal2,
+            ofcSemis: wcOfcSemis,
             allRunnersUp: wcAllRunnersUp,
           );
           directNations = GroupAdvancement.worldCupDirectNations(
@@ -482,6 +495,7 @@ roundResultsViewProvider = FutureProvider.autoDispose
             hosts: wcHosts,
             playoffPaths: wcPaths,
             confedSteps: wcCal2,
+            ofcSemis: wcOfcSemis,
           );
         } else {
           // Best thirds and the like: the sides holding the ladder's places now

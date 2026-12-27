@@ -199,6 +199,9 @@ typedef CampaignMilestones = ({
 /// play-off. A World Championship finals place counts too (see
 /// [campaignMilestones]).
 const Set<String> campaignFinalRoundRounds = {
+  // The three-round shape's last round opens with its semi-finals (see
+  // `OfcQualifying`).
+  ConfedPlayoffs.ofcSemi,
   ConfedPlayoffs.ofcFinal,
   'ICSF',
   'ICFINAL',

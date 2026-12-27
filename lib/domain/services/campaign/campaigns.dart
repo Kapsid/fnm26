@@ -553,12 +553,15 @@ abstract final class Campaigns {
   /// Antarctica XI: the research stations' staff, a nation the world does
   /// not have, join Oceania (an addition, not a replacement: no Pacific
   /// island loses its football for them, and the confederation's 11 become
-  /// 12, still two qualifying groups of six). They start at the very bottom
+  /// 12: its World Championship qualifying keeps the three rounds of
+  /// `OfcQualifying`, the four lowest-ranked in the preliminary round and
+  /// nine in two groups). They start at the very bottom
   /// of the ranking (210th) with a squad of meteorologists, mechanics and
   /// cooks, American Samoa's slots at 0.90 (see `antarcticaAttributeFactor`):
   /// the weakest side in Oceania. Fifty cycles (owner, 2026-12-03), Pro, hard. Every point counts: the
   /// stars are a first point, a first win and a first place in Oceania's
-  /// final round (its play-off final for the World Championship place, the
+  /// final round (its semi-finals and final for the World Championship place
+  /// on the three-round shape, its final on the shape before; the
   /// intercontinental play-off, or the finals themselves), the highest
   /// reached; the third settles the run. Seed 218 keeps Antarctica from
   /// hosting either the World Championship or the Oceania Cup in all fifty
@@ -661,7 +664,9 @@ abstract final class Campaigns {
   /// The Frigatebirds: Kiribati, an associate of the region's confederation
   /// that the world body has never admitted, joins Oceania as an addition
   /// (as Antarctica XI does, in a world of its own: the confederation's 11
-  /// become 12, still two qualifying groups of six), for twenty-five cycles,
+  /// become 12, and Kiribati, last on the ranking, opens its World
+  /// Championship qualifying in the preliminary round of `OfcQualifying`;
+  /// nine play the groups), for twenty-five cycles,
   /// from the very bottom of the ranking (210th). In the game's world an
   /// Oceanian side plays one qualifying road, for the Oceania Cup and the
   /// World Championship both, so Kiribati's first official matches are

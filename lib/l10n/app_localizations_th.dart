@@ -18603,6 +18603,45 @@ class AppLocalizationsTh extends AppLocalizations {
       'หนึ่งนัดในเดือนพฤศจิกายนที่เจ้าภาพโอเชียเนียคัพ ชิงโควตาของโอเชียเนียในรอบสุดท้าย ผู้แพ้ได้ไปเพลย์ออฟข้ามทวีป';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'รอบคัดเลือกเบื้องต้นโอเชียเนีย: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'สี่ทีมอันดับต่ำสุดของโอเชียเนียพบกันที่สนามเดียวในเดือนมีนาคม: รอบรองชนะเลิศ แล้วนัดชิงอีกสามวันต่อมา เฉพาะผู้ชนะได้ไปกลุ่มคัดเลือก';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'นัดชิงของรอบคัดเลือกเบื้องต้น ที่สนามเดิม ผู้ชนะได้ไปกลุ่มคัดเลือก';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'รอบรองชนะเลิศโอเชียเนีย: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'หนึ่งนัดในเดือนพฤศจิกายนที่เจ้าภาพโอเชียเนียคัพ แล้วนัดชิงอีกสี่วันต่อมา ผู้ชนะนัดชิงได้ไปรอบสุดท้าย ผู้แพ้ได้ไปเพลย์ออฟข้ามทวีป';
+
+  @override
+  String get qualLegendOfcSemis => 'เหลือง: มุ่งสู่รอบรองชนะเลิศโอเชียเนีย';
+
+  @override
+  String get tourCupDestOfcSemis => 'รอบรองชนะเลิศโอเชียเนีย';
+
+  @override
+  String get tourOfcShapeNote =>
+      'โอเชียเนียคัดเลือกสามรอบ สี่ทีมอันดับต่ำสุดเล่นรอบคัดเลือกเบื้องต้น ผู้ชนะไปรวมกับทีมอื่นในสองกลุ่ม แต่ละทีมพบกันครั้งเดียว สองอันดับแรกของแต่ละกลุ่มเล่นรอบรองชนะเลิศและนัดชิงแบบนัดเดียว ผู้ชนะได้ไปรอบสุดท้าย ผู้แพ้ได้ไปเพลย์ออฟข้ามทวีป';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'จับสลากแบ่งกลุ่มเมื่อรอบคัดเลือกเบื้องต้นได้ผู้ชนะแล้ว';
+
+  @override
+  String get tourOfcFinalRound => 'รอบรองชนะเลิศและนัดชิง';
+
+  @override
   String get matchTinyFirstLeg => 'นัดแรก';
 
   @override

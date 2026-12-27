@@ -18309,6 +18309,44 @@ class AppLocalizationsKo extends AppLocalizations {
       '11월 오세아니아컵 개최국에서 오세아니아의 본선 티켓을 놓고 단판 승부를 벌입니다. 패자는 대륙 간 플레이오프에 나갑니다.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return '오세아니아 예비 라운드: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      '오세아니아 랭킹 하위 4개 팀이 3월에 한 경기장에 모여 준결승을 치르고, 3일 뒤 결승을 치릅니다. 승자만 예선 조별리그에 오릅니다.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      '예비 라운드 결승, 같은 경기장에서. 승자가 예선 조별리그에 오릅니다.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return '오세아니아 준결승: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      '11월 오세아니아컵 개최국에서 단판 승부를 치르고, 4일 뒤 결승을 치릅니다. 결승 승자는 본선으로, 패자는 대륙 간 플레이오프로 갑니다.';
+
+  @override
+  String get qualLegendOfcSemis => '노랑: 오세아니아 준결승 진출';
+
+  @override
+  String get tourCupDestOfcSemis => '오세아니아 준결승';
+
+  @override
+  String get tourOfcShapeNote =>
+      '오세아니아 예선은 세 라운드로 치러집니다. 랭킹 하위 4개 팀이 예비 라운드를 치르고, 승자는 나머지 팀과 함께 두 조로 나뉘어 서로 한 번씩 맞붙습니다. 각 조 상위 2개 팀이 단판 준결승과 결승을 치러 승자는 본선으로, 패자는 대륙 간 플레이오프로 갑니다.';
+
+  @override
+  String get tourOfcGroupsSoon => '조 추첨은 예비 라운드 승자가 가려진 뒤 진행됩니다.';
+
+  @override
+  String get tourOfcFinalRound => '준결승과 결승';
+
+  @override
   String get matchTinyFirstLeg => '1차전';
 
   @override

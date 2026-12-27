@@ -19269,6 +19269,44 @@ class AppLocalizationsHr extends AppLocalizations {
       'Jedna utakmica u studenom kod domaćina Kupa Oceanije za mjesto Oceanije na završnom turniru. Poraženi ide u interkontinentalne dodatne kvalifikacije.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Pretkolo Oceanije: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Četiri najslabije rangirane reprezentacije Oceanije sastaju se u ožujku na jednom mjestu: polufinala, a tri dana kasnije finale. Samo pobjednik ide dalje u kvalifikacijske skupine.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Finale pretkola, na istom mjestu. Pobjednik ide dalje u kvalifikacijske skupine.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Polufinale Oceanije: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Jedna utakmica u studenom kod domaćina Kupa Oceanije, a četiri dana kasnije finale. Pobjednik finala ide na završni turnir, poraženi u interkontinentalne dodatne kvalifikacije.';
+
+  @override
+  String get qualLegendOfcSemis => 'Žuto: ide u polufinale Oceanije';
+
+  @override
+  String get tourCupDestOfcSemis => 'polufinale Oceanije';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Oceanija igra kvalifikacije u tri kruga. Četiri najslabije rangirane reprezentacije igraju pretkolo; pobjednik se pridružuje ostalima u dvije skupine u kojima svatko sa svakim igra jednom. Prve dvije iz svake skupine igraju polufinala i finale na jednu utakmicu: pobjednik ide na završni turnir, poraženi u interkontinentalne dodatne kvalifikacije.';
+
+  @override
+  String get tourOfcGroupsSoon => 'Skupine se izvlače kad se pretkolo odigra.';
+
+  @override
+  String get tourOfcFinalRound => 'Polufinala i finale';
+
+  @override
   String get matchTinyFirstLeg => '1. utakm.';
 
   @override

@@ -25,6 +25,7 @@ import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
 import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
+import 'package:fnm/domain/services/competition/ofc_qualifying.dart';
 import 'package:fnm/domain/services/competition/qualification_format.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
@@ -834,13 +835,24 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
         career.cyclePointer,
         career.nationId,
       );
-  if (afcOut) wcActual = 0;
+  // Out in Oceania's preliminary round (see [OfcQualifying]): no group to
+  // be judged on, the campaign over there and then.
+  final ofcOut =
+      conf == OfcQualifying.confederation &&
+      wcDrawn == null &&
+      await OfcQualifying.outEarly(
+        comp,
+        careerId,
+        career.cyclePointer,
+        career.nationId,
+      );
+  if (afcOut || ofcOut) wcActual = 0;
   // Not in the finals, whether or not a draw is stored: the campaign is
   // judged on its qualifying group. A side that won its group and still
   // missed out (a host took a place, and the play-off went against it)
   // met a "top half" brief; reading the missing draw as a bottom half
   // told it otherwise.
-  if (wcActual == 0 && !afcOut) {
+  if (wcActual == 0 && !afcOut && !ofcOut) {
     wcActual = await _qualifyingOrdinal(
       comp: comp,
       careerId: careerId,
@@ -851,6 +863,7 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
   }
   final wcDecided =
       afcOut ||
+      ofcOut ||
       champion != null ||
       (wcDrawn?.over ?? false) ||
       await _runIsOver(

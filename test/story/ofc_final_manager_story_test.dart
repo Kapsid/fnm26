@@ -11,10 +11,12 @@ import 'package:fnm/features/hub/hub_event.dart';
 
 import 'driver.dart';
 
-/// Oceania's World Championship qualifying final (calendar2, see
-/// [ConfedPlayoffs]) for a manager whose side won its group: it is HIS
-/// match, offered by the hub (the play-offs call-up, then the match and its
-/// preview) and played by him, in every cycle.
+/// Oceania's World Championship qualifying semi-finals and final
+/// (calendar2, see [ConfedPlayoffs]; the three-round shape of
+/// `OfcQualifying` since 1.2.3) for a manager whose side finished in its
+/// group's top two: they are HIS matches, offered by the hub (the
+/// play-offs call-up, then each match and its preview) and played by him,
+/// in every cycle.
 ///
 /// Oceania's groups are played out in October, weeks before the other
 /// confederations'; the manager has nothing on his calendar and the hub
@@ -26,8 +28,8 @@ void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
   /// Drives [nationId]'s career on [seed] through [cycles] cycles, up to
-  /// each cycle's finals draw, and checks Oceania's final in each.
-  /// Returns how many of those finals the manager was in.
+  /// each cycle's finals draw, and checks Oceania's semi-finals and final
+  /// in each. Returns in how many of those cycles the manager was in them.
   Future<int> run(int nationId, int seed, {required int cycles}) async {
     final db = storyDb();
     final c = storyContainer(db);
@@ -36,15 +38,16 @@ void main() {
     final id = d.careerId;
     final comp = c.read(competitionRepositoryProvider);
     final careers = c.read(careerRepositoryProvider);
+    const steps = {ConfedPlayoffs.ofcSemi, ConfedPlayoffs.ofcFinal};
     final playedByHim = <int>{};
     final offered = <int, Set<HubEventKind>>{};
     d
       ..afterMatch = (f) async {
-        if (f.round == ConfedPlayoffs.ofcFinal) playedByHim.add(f.id);
+        if (steps.contains(f.round)) playedByHim.add(f.id);
       }
       ..beforeEvent = (e) async {
         final next = await comp.nextFixtureForNation(id, nationId);
-        if (next != null && next.round == ConfedPlayoffs.ofcFinal) {
+        if (next != null && steps.contains(next.round)) {
           (offered[next.id] ??= {}).add(e.kind);
           // Never the world stepped past it.
           expect(e.kind, isNot(HubEventKind.watchTournament));
@@ -54,45 +57,50 @@ void main() {
       };
     var inFinal = 0;
     for (var cycle = 0; cycle < cycles; cycle++) {
-      var steps = 0;
+      var n = 0;
       while ((await comp.drawSlots(
         id,
         cycle,
         CompetitionKind.worldCupFinals,
       )).isEmpty) {
-        if (++steps > 8000) fail('no finals draw in cycle $cycle');
+        if (++n > 8000) fail('no finals draw in cycle $cycle');
         await d.step();
       }
-      final finals = await comp.fixturesByRound(
-        id,
-        ConfedPlayoffs.ofcFinal,
-        kind: ConfedPlayoffs.kind,
-        confederation: Confederation.oceania,
-      );
       final career = (await careers.byId(id))!;
       expect(career.cyclePointer, cycle);
-      final f = finals.singleWhere(
-        (f) => f.date.year == CareerService.worldCupYear(cycle) - 1,
-      );
-      expect(f.hasResult, isTrue);
-      if (f.homeNationId != nationId && f.awayNationId != nationId) continue;
+      final year = CareerService.worldCupYear(cycle) - 1;
+      final mine = [
+        for (final round in steps)
+          for (final f in await comp.fixturesByRound(
+            id,
+            round,
+            kind: ConfedPlayoffs.kind,
+            confederation: Confederation.oceania,
+          ))
+            if (f.date.year == year &&
+                (f.homeNationId == nationId || f.awayNationId == nationId))
+              f,
+      ];
+      if (mine.isEmpty) continue;
       inFinal++;
-      expect(
-        playedByHim,
-        contains(f.id),
-        reason: 'cycle $cycle: the final was played without him',
-      );
-      expect(
-        offered[f.id],
-        containsAll([HubEventKind.callUp, HubEventKind.match]),
-        reason: 'cycle $cycle',
-      );
+      for (final f in mine) {
+        expect(f.hasResult, isTrue);
+        expect(
+          playedByHim,
+          contains(f.id),
+          reason: 'cycle $cycle: ${f.round} was played without him',
+        );
+        expect(offered[f.id], contains(HubEventKind.match));
+        if (f.round == ConfedPlayoffs.ofcSemi) {
+          expect(offered[f.id], contains(HubEventKind.callUp));
+        }
+      }
     }
     return inFinal;
   }
 
   test(
-    'New Zealand plays its final itself, two cycles running',
+    'New Zealand plays its semi-final and final itself, two cycles running',
     () async {
       expect(await run(205, 31, cycles: 2), 2);
     },
@@ -100,7 +108,7 @@ void main() {
   );
 
   test(
-    'Tahiti, top of its group, plays its final (the report)',
+    'Tahiti, top two of its group, plays its semi-final (the report)',
     () async {
       expect(await run(209, 109, cycles: 1), 1);
     },

@@ -19079,6 +19079,45 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Spiel im November beim Gastgeber des Ozeanien-Pokals um Ozeaniens Platz bei der Endrunde. Der Verlierer geht ins interkontinentale Play-off.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Ozeanien-Vorrunde: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Die vier am schlechtesten platzierten Teams Ozeaniens treffen sich im März an einem Spielort: Halbfinals, drei Tage später das Finale. Nur der Sieger zieht in die Qualifikationsgruppen ein.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Das Finale der Vorrunde, am selben Spielort. Der Sieger zieht in die Qualifikationsgruppen ein.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Ozeanien-Halbfinale: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Ein Spiel im November beim Gastgeber des Ozeanien-Pokals, vier Tage später das Finale. Der Finalsieger fährt zur Endrunde, der Verlierer ins interkontinentale Play-off.';
+
+  @override
+  String get qualLegendOfcSemis => 'Gelb: auf Kurs zum Ozeanien-Halbfinale';
+
+  @override
+  String get tourCupDestOfcSemis => 'das Ozeanien-Halbfinale';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Ozeanien spielt die Qualifikation in drei Runden. Die vier am schlechtesten platzierten Teams bestreiten eine Vorrunde; ihr Sieger kommt mit den übrigen in zwei Gruppen, in denen jeder einmal gegen jeden spielt. Die ersten zwei jeder Gruppe spielen Halbfinals und Finale in je einem Spiel: Der Sieger fährt zur Endrunde, der Verlierer ins interkontinentale Play-off.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Die Gruppen werden ausgelost, sobald die Vorrunde entschieden ist.';
+
+  @override
+  String get tourOfcFinalRound => 'Halbfinals und Finale';
+
+  @override
   String get matchTinyFirstLeg => 'Hinspiel';
 
   @override

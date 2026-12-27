@@ -180,7 +180,19 @@ import '../../helpers/test_database.dart';
 /// Cup's Finals Four play one too. With only North America's switches on
 /// (the templates' new third-place days left in) the cycle gives
 /// 107065_7a8330bf6103c2f1 exactly.
-const String kSeniorCycleFingerprint = '107199_282cda16c6ab725f';
+///
+/// Re-pinned 2026-12-26 (1.2.3, a player's request) for Oceania's World
+/// Championship qualifying on the real three-round shape (`OfcQualifying`):
+/// the four lowest-ranked at the draw play a one-venue preliminary round in
+/// March of the qualifying year, its winner and the seven above it play two
+/// groups of four once each (not two groups of six and five, home and
+/// away), and the top two of each meet in November's semi-finals before
+/// the final. Oceania plays 18 qualifying matches instead of 51, on other
+/// days, so its results, the ranking and every result after them move.
+/// Youth on, off, with coaches and reports, and with youth injuries
+/// carrying over still agree on the new value. Before it, both were
+/// 107199_282cda16c6ab725f.
+const String kSeniorCycleFingerprint = '106031_65c416dc5dedfcc8';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -196,7 +208,7 @@ const String kSeniorCycleFingerprint = '107199_282cda16c6ab725f';
 /// man and below, who start no senior match and sit on no senior bench
 /// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '107199_282cda16c6ab725f';
+    '106031_65c416dc5dedfcc8';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each

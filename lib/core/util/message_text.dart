@@ -212,6 +212,11 @@ enum MsgKey {
   newsAfcFifthRoundBody,
   newsOfcFinalTitle,
   newsOfcFinalBody,
+  newsOfcPrelimTitle,
+  newsOfcPrelimBody,
+  newsOfcPrelimFinalBody,
+  newsOfcSemiTitle,
+  newsOfcSemiBody,
   newsNcPromotedTitle,
   newsNcPromotedBody,
   newsNcRelegatedTitle,
@@ -787,6 +792,11 @@ String _renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.newsAfcFifthRoundBody => l.newsAfcFifthRoundBody,
     MsgKey.newsOfcFinalTitle => l.newsOfcFinalTitle(s(0)),
     MsgKey.newsOfcFinalBody => l.newsOfcFinalBody,
+    MsgKey.newsOfcPrelimTitle => l.newsOfcPrelimTitle(s(0)),
+    MsgKey.newsOfcPrelimBody => l.newsOfcPrelimBody,
+    MsgKey.newsOfcPrelimFinalBody => l.newsOfcPrelimFinalBody,
+    MsgKey.newsOfcSemiTitle => l.newsOfcSemiTitle(s(0)),
+    MsgKey.newsOfcSemiBody => l.newsOfcSemiBody,
     MsgKey.newsNcPromotedTitle => l.newsNcPromotedTitle(s(0)),
     MsgKey.newsNcPromotedBody => l.newsNcPromotedBody(s(0)),
     MsgKey.newsNcRelegatedTitle => l.newsNcRelegatedTitle(s(0)),
@@ -1218,7 +1228,8 @@ MsgKey stageMsgKey(String round) => switch (round) {
   'EPSF' ||
   'UPSF' ||
   'ICSF' ||
-  'AFSF' => MsgKey.finishSemiFinals,
+  'AFSF' ||
+  'OSF' => MsgKey.finishSemiFinals,
   '3RD' || 'C3RD' || 'N3RD' || 'NB3RD' || 'NC3RD' => MsgKey.hubStageThirdPlace,
   'FINAL' ||
   'CFINAL' ||

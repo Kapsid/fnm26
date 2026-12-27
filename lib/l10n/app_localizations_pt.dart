@@ -19043,6 +19043,46 @@ class AppLocalizationsPt extends AppLocalizations {
       'Um jogo em novembro, na sede da Copa da Oceania, pela vaga da Oceania na fase final. O perdedor vai para a repescagem intercontinental.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Fase preliminar da Oceania: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'As quatro seleções da Oceania pior classificadas encontram-se numa única sede em março: semifinais e, três dias depois, a final. Só o vencedor segue para os grupos de qualificação.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'A final da fase preliminar, na mesma sede. O vencedor segue para os grupos de qualificação.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Semifinal da Oceania: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Um jogo em novembro na sede da Copa da Oceania e, quatro dias depois, a final. O vencedor da final vai para a fase final; o perdedor, para a repescagem intercontinental.';
+
+  @override
+  String get qualLegendOfcSemis =>
+      'Amarelo: a caminho das semifinais da Oceânia';
+
+  @override
+  String get tourCupDestOfcSemis => 'as semifinais da Oceânia';
+
+  @override
+  String get tourOfcShapeNote =>
+      'A Oceania qualifica-se em três fases. As quatro seleções pior classificadas jogam uma fase preliminar; o vencedor junta-se às restantes em dois grupos em que cada uma defronta as outras uma vez. As duas primeiras de cada grupo jogam semifinais e final em jogo único: o vencedor vai para a fase final e o perdedor para a repescagem intercontinental.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Os grupos são sorteados depois de vencida a fase preliminar.';
+
+  @override
+  String get tourOfcFinalRound => 'Semifinais e final';
+
+  @override
   String get matchTinyFirstLeg => 'Ida';
 
   @override

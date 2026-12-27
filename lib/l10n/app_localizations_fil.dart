@@ -18954,6 +18954,45 @@ class AppLocalizationsFil extends AppLocalizations {
       'Isang laro sa Nobyembre, sa host ng Oceania Cup, para sa puwesto ng Oceania sa finals. Ang matatalo ay papasok sa intercontinental play-off.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Paunang round ng Oceania: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Magtatagpo sa iisang venue sa Marso ang apat na pinakamababang ranggo ng Oceania: semifinal, saka ang final pagkaraan ng tatlong araw. Ang nanalo lang ang papasok sa mga qualifying group.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Ang final ng paunang round, sa parehong venue. Ang nanalo ay papasok sa mga qualifying group.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Semifinal ng Oceania: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Isang laro sa Nobyembre sa host ng Oceania Cup, saka ang final pagkaraan ng apat na araw. Ang nanalo sa final ay papasok sa finals; ang natalo, sa intercontinental play-off.';
+
+  @override
+  String get qualLegendOfcSemis => 'Dilaw: papunta sa semifinal ng Oceania';
+
+  @override
+  String get tourCupDestOfcSemis => 'semifinal ng Oceania';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Tatlong round ang qualifying ng Oceania. Naglalaro ng paunang round ang apat na pinakamababang ranggo; sasama ang nanalo sa iba sa dalawang grupo, kung saan minsang maghaharap ang bawat isa. Ang nangungunang dalawa sa bawat grupo ay maglalaro ng isang larong semifinal at final: ang nanalo ay papasok sa finals, ang natalo sa intercontinental play-off.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Bubunutin ang mga grupo kapag napanalunan na ang paunang round.';
+
+  @override
+  String get tourOfcFinalRound => 'Semifinal at final';
+
+  @override
   String get matchTinyFirstLeg => '1st leg';
 
   @override

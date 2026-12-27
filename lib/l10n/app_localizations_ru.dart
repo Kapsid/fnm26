@@ -19201,6 +19201,45 @@ class AppLocalizationsRu extends AppLocalizations {
       'Один матч в ноябре у хозяина Кубка Океании за место Океании в финальном турнире. Проигравший выходит в межконтинентальный плей-офф.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Предварительный раунд Океании: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Четыре сборные Океании с самым низким рейтингом встречаются в марте на одном стадионе: полуфиналы, а через три дня финал. Только победитель выходит в отборочные группы.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Финал предварительного раунда, на том же стадионе. Победитель выходит в отборочные группы.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Полуфинал Океании: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Один матч в ноябре у хозяина Кубка Океании, а через четыре дня финал. Победитель финала едет на финальный турнир, проигравший выходит в межконтинентальный плей-офф.';
+
+  @override
+  String get qualLegendOfcSemis => 'Жёлтый: идёт в полуфинал Океании';
+
+  @override
+  String get tourCupDestOfcSemis => 'полуфинал Океании';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Океания проводит отбор в три раунда. Четыре сборные с самым низким рейтингом играют предварительный раунд; его победитель присоединяется к остальным в двух группах, где каждая команда встречается с каждой по одному разу. Две лучшие команды каждой группы играют полуфиналы и финал в один матч: победитель едет на финальный турнир, проигравший выходит в межконтинентальный плей-офф.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Группы разыгрываются после того, как сыгран предварительный раунд.';
+
+  @override
+  String get tourOfcFinalRound => 'Полуфиналы и финал';
+
+  @override
   String get matchTinyFirstLeg => '1-й матч';
 
   @override

@@ -19014,6 +19014,46 @@ class AppLocalizationsBg extends AppLocalizations {
       'Един мач през ноември при домакина на Купата на Океания за мястото на Океания на финалите. Загубилият отива на междуконтиненталния бараж.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Предварителен кръг на Океания: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Четирите най-ниско класирани отбора на Океания се срещат през март на едно място: полуфинали, а три дни по-късно финал. Само победителят продължава в квалификационните групи.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Финалът на предварителния кръг, на същото място. Победителят продължава в квалификационните групи.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Полуфинал на Океания: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Един мач през ноември при домакина на Купата на Океания, а четири дни по-късно финал. Победителят във финала отива на финалите, загубилият на междуконтиненталния бараж.';
+
+  @override
+  String get qualLegendOfcSemis =>
+      'Жълто: насочва се към полуфиналите на Океания';
+
+  @override
+  String get tourCupDestOfcSemis => 'полуфиналите на Океания';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Океания играе квалификациите в три кръга. Четирите най-ниско класирани отбора играят предварителен кръг; победителят се присъединява към останалите в две групи, в които всеки играе с всеки по веднъж. Първите два от всяка група играят полуфинали и финал в един мач: победителят отива на финалите, загубилият на междуконтиненталния бараж.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Групите се теглят, след като предварителният кръг е спечелен.';
+
+  @override
+  String get tourOfcFinalRound => 'Полуфинали и финал';
+
+  @override
   String get matchTinyFirstLeg => '1-ви мач';
 
   @override

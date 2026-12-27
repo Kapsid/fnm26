@@ -31,6 +31,7 @@ import 'package:fnm/domain/repositories/player_repository.dart'
         namePoolsV8Kind;
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
+import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
@@ -43,6 +44,8 @@ import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
 import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
+import 'package:fnm/domain/services/competition/ofc_qualifying.dart';
+import 'package:fnm/domain/services/competition/qualification_format.dart';
 import 'package:fnm/domain/services/competition/real_first_hosts.dart';
 import 'package:fnm/domain/services/competition/real_history.dart';
 import 'package:fnm/domain/services/competition/real_history_backfill.dart';
@@ -2486,6 +2489,10 @@ class CareerService {
     /// Sides of a Finals Four played in June of the qualifying year: their
     /// groups leave June free (calendar2 only).
     Set<int> noJuneNationIds = const {},
+
+    /// The day Oceania's groups on the three-round shape are drawn (see
+    /// [OfcQualifying]): none is played before the day after it.
+    DateTime? today,
   }) async {
     // North America's associates play no World Championship qualifying
     // (see Nation.isAssociate): the draw reads the world without them.
@@ -2536,6 +2543,83 @@ class CareerService {
           afcThird = true;
         }
       }
+      // Oceania on the three-round shape (see [OfcQualifying]): the
+      // preliminary round is drawn here and the groups wait for its winner,
+      // the day it is won (`SeasonOfc`). A cycle whose Oceania qualifying
+      // is drawn before this build stays as it is.
+      var ofcGroups = false;
+      if (cal2 && entry.key == OfcQualifying.confederation) {
+        const ofc = OfcQualifying.confederation;
+        // Drawn already (the groups, on either shape): never drawn twice.
+        if (await comp.hasTournament(
+          careerId,
+          CompetitionKind.worldCupQualifying,
+          confederation: ofc,
+        )) {
+          continue;
+        }
+        if (await OfcQualifying.isOn(comp, careerId, cycle)) {
+          final four =
+              ConfedPlayoffs.fromSlots(
+                await comp.drawSlots(
+                  careerId,
+                  cycle,
+                  ConfedPlayoffs.kind,
+                  confederation: ofc,
+                ),
+              )[OfcQualifying.prelimGroup] ??
+              const <int>[];
+          final winner = OfcQualifying.prelimWinner([
+            for (final r in ConfedPlayoffs.prelimRounds)
+              ...await comp.fixturesByRound(
+                careerId,
+                r,
+                kind: ConfedPlayoffs.kind,
+                confederation: ofc,
+              ),
+          ]);
+          if (winner == null) continue;
+          quals = [
+            for (final n in quals)
+              if (!four.contains(n.id) || n.id == winner) n,
+          ];
+          ofcGroups = true;
+        } else {
+          final berths = QualificationFormat.forConfederation(
+            ofc,
+          ).qualifyingBerths(entry.value.length - quals.length);
+          if (OfcQualifying.applies(quals.length, berths)) {
+            int rankOf(Nation n) => rankById?[n.id] ?? n.ranking;
+            final ranked = [...quals]
+              ..sort((a, b) {
+                final r = rankOf(a).compareTo(rankOf(b));
+                return r != 0 ? r : a.id.compareTo(b.id);
+              });
+            final split = OfcQualifying.split([for (final n in ranked) n.id]);
+            await comp.saveDrawSlots(
+              careerId: careerId,
+              cycle: cycle,
+              kind: ConfedPlayoffs.kind,
+              confederation: ofc,
+              slots: ConfedPlayoffs.toSlots({
+                OfcQualifying.prelimGroup: split.prelim,
+              }),
+            );
+            await comp.createKnockout(
+              careerId: careerId,
+              cycle: cycle,
+              confederation: ofc,
+              kind: ConfedPlayoffs.kind,
+              name: ConfedPlayoffs.name,
+              pairings: OfcQualifying.prelimSemis(split.prelim),
+              date: OfcQualifying.prelimDays(wcYear).semis,
+              firstRound: OfcQualifying.prelimSemi,
+            );
+            await comp.markDrawWatched(careerId, cycle, OfcQualifying.kind);
+            continue;
+          }
+        }
+      }
       if (quals.length < 2) continue;
       // A calendar2 cycle: CONMEBOL from September after the Copa, everyone
       // else March to November, all done by November (see Calendar2). A
@@ -2554,12 +2638,16 @@ class CareerService {
                   ),
             )
           : null;
+      final ofcSpan = ofcGroups
+          ? OfcQualifying.groupSpan(wcYear, today ?? DateTime(wcYear - 1, 3))
+          : null;
       final schedule = const ScheduleGenerator().generate(
         balancedHomeAway: balanced,
         confederation: entry.key,
         nations: quals,
         rngSeed: rngSeed ^ (cycle * 0x1B3D) ^ (entry.key.index * 0x9E37),
-        start: span2?.start ?? wcQualStart,
+        singleRound: ofcGroups,
+        start: ofcSpan?.start ?? span2?.start ?? wcQualStart,
         rankById: rankById,
         // A calendar2 cycle draws Europe into twelve groups, every winner
         // through and the runners-up to the play-off paths (see
@@ -2568,6 +2656,8 @@ class CareerService {
             ? UefaWcPlayoffs.groupCount(quals.length)
             : afcThird
             ? AfcQualifying.r3Groups
+            : ofcGroups
+            ? OfcQualifying.groupCount
             : null,
         noJuneNationIds: span2 == null ? const {} : noJuneNationIds,
         skipWindows: span2?.skip ?? const {},
@@ -2576,8 +2666,8 @@ class CareerService {
         // every window up to March, where the play-off follows as before.
         windows: span2 != null
             ? (
-                start: span2.start,
-                deadline: span2.deadline,
+                start: ofcSpan?.start ?? span2.start,
+                deadline: ofcSpan?.deadline ?? span2.deadline,
                 seed:
                     rngSeed ^
                     (cycle * 0x1B3D) ^

@@ -18839,6 +18839,45 @@ class AppLocalizationsHi extends AppLocalizations {
       'नवंबर में ओशिनिया कप के मेज़बान के यहाँ ओशिनिया की फ़ाइनल्स वाली जगह के लिए एक मैच। हारने वाला अंतरमहाद्वीपीय प्ले-ऑफ़ में जाता है।';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'ओशिनिया प्रारंभिक दौर: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'ओशिनिया की सबसे निचली रैंक वाली चार टीमें मार्च में एक ही स्थल पर मिलती हैं: सेमीफ़ाइनल, फिर तीन दिन बाद फ़ाइनल। सिर्फ़ विजेता क्वालिफ़ाइंग समूहों में जाता है।';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'प्रारंभिक दौर का फ़ाइनल, उसी स्थल पर। विजेता क्वालिफ़ाइंग समूहों में जाता है।';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'ओशिनिया सेमीफ़ाइनल: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'नवंबर में ओशिनिया कप के मेज़बान के यहाँ एक मैच, फिर चार दिन बाद फ़ाइनल। फ़ाइनल का विजेता फ़ाइनल्स में जाता है, हारने वाला अंतरमहाद्वीपीय प्ले-ऑफ़ में।';
+
+  @override
+  String get qualLegendOfcSemis => 'पीला: ओशिनिया सेमीफ़ाइनल की ओर';
+
+  @override
+  String get tourCupDestOfcSemis => 'ओशिनिया सेमीफ़ाइनल';
+
+  @override
+  String get tourOfcShapeNote =>
+      'ओशिनिया तीन दौर में क्वालिफ़ाई करता है। सबसे निचली रैंक वाली चार टीमें प्रारंभिक दौर खेलती हैं; उसका विजेता बाकी टीमों के साथ दो समूहों में जाता है, जहाँ हर टीम बाकियों से एक बार भिड़ती है। हर समूह की शीर्ष दो टीमें एक-एक मैच के सेमीफ़ाइनल और फ़ाइनल खेलती हैं: विजेता फ़ाइनल्स में जाता है, हारने वाला अंतरमहाद्वीपीय प्ले-ऑफ़ में।';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'प्रारंभिक दौर जीते जाने के बाद समूहों का ड्रॉ होता है।';
+
+  @override
+  String get tourOfcFinalRound => 'सेमीफ़ाइनल और फ़ाइनल';
+
+  @override
   String get matchTinyFirstLeg => 'पहला चरण';
 
   @override

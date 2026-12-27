@@ -18777,6 +18777,45 @@ class AppLocalizationsVi extends AppLocalizations {
       'Một trận vào tháng 11, tại nước chủ nhà Cúp châu Đại Dương, tranh suất của châu Đại Dương ở vòng chung kết. Đội thua vào play-off liên lục địa.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Vòng sơ loại châu Đại Dương: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Bốn đội châu Đại Dương có thứ hạng thấp nhất gặp nhau tại một địa điểm vào tháng 3: bán kết, rồi chung kết ba ngày sau. Chỉ đội thắng vào các bảng vòng loại.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Chung kết vòng sơ loại, tại cùng địa điểm. Đội thắng vào các bảng vòng loại.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Bán kết châu Đại Dương: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Một trận vào tháng 11 tại nước chủ nhà Cúp châu Đại Dương, rồi chung kết bốn ngày sau. Đội thắng chung kết vào vòng chung kết; đội thua vào play-off liên lục địa.';
+
+  @override
+  String get qualLegendOfcSemis => 'Vàng: hướng tới bán kết châu Đại Dương';
+
+  @override
+  String get tourCupDestOfcSemis => 'bán kết châu Đại Dương';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Châu Đại Dương thi đấu vòng loại qua ba vòng. Bốn đội có thứ hạng thấp nhất đá vòng sơ loại; đội thắng cùng các đội còn lại chia vào hai bảng, mỗi đội gặp các đội khác một lần. Hai đội đầu mỗi bảng đá bán kết và chung kết một trận: đội thắng vào vòng chung kết, đội thua vào play-off liên lục địa.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Các bảng được bốc thăm khi vòng sơ loại có đội thắng.';
+
+  @override
+  String get tourOfcFinalRound => 'Bán kết và chung kết';
+
+  @override
   String get matchTinyFirstLeg => 'Lượt đi';
 
   @override
