@@ -471,7 +471,8 @@ void main() {
       // 104 before every background XI kept to its lines, 110 before the
       // 1.1.5 pace of the match, 113 before the 1.2.0 world: on 113 it
       // is in no path.
-      () => entrantStory(118, 24, euro28: false),
+      // Seed 10 since the world of 2026-12-27 (118 until then).
+      () => entrantStory(10, 24, euro28: false),
       timeout: const Timeout(Duration(minutes: 30)),
     );
     test(
@@ -492,7 +493,8 @@ void main() {
       // Faroe Islands squad; the 24th since the 1.2.0 world: the 22nd loses
       // its path final; seed 91 since the 2026-12 fatigue nerf: on 45 the
       // 24th loses its path final.)
-      () => entrantStory(91, 24, euro28: true, ties: false),
+      // Seed 45 since the world of 2026-12-27 (91 until then).
+      () => entrantStory(45, 24, euro28: true, ties: false),
       timeout: const Timeout(Duration(minutes: 30)),
     );
     test(
@@ -503,7 +505,8 @@ void main() {
       // the match; seed 42 before the 1.1.4 Faroe Islands squad; seed 25
       // since the 1.2.0 world: on 23 the 18th loses its tie; seed 35 since
       // the 2026-12 fatigue nerf: on 25 the 18th loses its tie.)
-      () => entrantStory(35, 18, euro28: true, ties: true),
+      // Seed 1 since the world of 2026-12-27 (35 until then).
+      () => entrantStory(1, 18, euro28: true, ties: true),
       timeout: const Timeout(Duration(minutes: 30)),
     );
     test(

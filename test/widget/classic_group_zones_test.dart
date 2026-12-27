@@ -107,7 +107,9 @@ void main() {
     expect(find.byKey(ZoneLegend.legendKey), findsOneWidget);
     expect(find.text(enL.legendThrough), findsOneWidget);
     expect(find.byKey(ClassicRunScreen.bestThirdsKey), findsNothing);
-    final tables = ClassicFormat.tables(t.edition, t.run.fixtures);
+    // As the screen shows them: the games of his next match day are played,
+    // but stay hidden until his is.
+    final tables = t.onScreen.tables();
     expect(tables, hasLength(8));
     for (final table in tables) {
       for (final (i, s) in table.indexed) {

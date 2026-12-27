@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:drift/drift.dart' hide Column, isNotNull, isNull;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
@@ -18,6 +19,8 @@ import 'package:fnm/data/seed/seed_source.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/player_attributes.dart';
+import 'package:fnm/domain/repositories/player_repository.dart'
+    show namePoolsV7Kind, namePoolsV8Kind;
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/nation/dormant_nations.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
@@ -112,6 +115,20 @@ Future<Map<String, Object>> _goldenSnapshot(
   return out;
 }
 
+/// Takes the marks of the newer name pools and of the 1.2.1 growth rules off
+/// [careers], before [c] has read their players: a repository keeps the lists
+/// it first read, so they are created in a container of their own.
+Future<void> _asBeforeNewPools(ProviderContainer c, List<int> careers) async {
+  final db = c.read(appDatabaseProvider);
+  await (db.delete(db.drawsWatched)..where(
+        (t) =>
+            t.careerId.isIn(careers) &
+            (t.kind.isIn(const [namePoolsV7Kind, namePoolsV8Kind]) |
+                t.kind.like('growth2%')),
+      ))
+      .go();
+}
+
 /// [reads] with the club and its country taken out of every player row
 /// ([cols]: their places in a row). The pins were written before club
 /// strength, when every career drew its clubs the old way; a career created
@@ -196,7 +213,17 @@ void main() {
     (tester) async {
       setPhone(tester);
       final c = _container();
-      addTearDown(c.dispose);
+      addTearDown(() {
+        // Riverpod throws "Future already completed" disposing a provider the
+        // driver left loading (see nc_playoffs_story_test.dart); not this
+        // story's concern.
+        try {
+          c.dispose();
+          // ignore: avoid_catching_errors, the one known error, named above.
+        } on StateError catch (e) {
+          if (!e.message.contains('Future already completed')) rethrow;
+        }
+      });
       final cze = storyNations.firstWhere((n) => n.code == 'CZE').id;
 
       late int packId;
@@ -320,12 +347,18 @@ void main() {
                 .valueOrNull!
                 .id;
         // The default career alongside, with both packs in the database.
+        final creator = greenlandContainer(c.read(appDatabaseProvider));
         defaultCareerId =
-            (await c
+            (await creator
                     .read(careerServiceProvider)
                     .create(nationId: 1, managerName: 'M', rngSeed: _seed))
                 .valueOrNull!
                 .id;
+        creator.dispose();
+        // The pin's names were drawn from the lists before the 1.1.4 and
+        // real-name pools (and grew by the rules before 1.2.1): the default
+        // career reads those here, as in `v1_world_pin_test.dart`.
+        await _asBeforeNewPools(c, [defaultCareerId]);
       });
 
       final golden = _withoutClubs(

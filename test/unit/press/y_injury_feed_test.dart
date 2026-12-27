@@ -35,6 +35,7 @@ void main() {
 
   const czechia = 12;
   const japan = 170;
+  const france = 18;
 
   ProviderContainer open({String language = 'en'}) {
     final c = ProviderContainer(
@@ -166,7 +167,7 @@ void main() {
         : hurtIn.homeNationId;
     final own = (await squadOf(c, career, czechia)).first;
     final theirs = (await squadOf(c, career, opponent)).first;
-    final faraway = (await squadOf(c, career, japan)).first;
+    final faraway = (await squadOf(c, career, france)).first;
     IncidentRecord knock(int fixtureId, int nationId, int playerId) => (
       careerId: career.id,
       fixtureId: fixtureId,
@@ -180,10 +181,16 @@ void main() {
       knock(hurtIn.id, czechia, own.id),
       knock(hurtIn.id, opponent, theirs.id),
     ]);
-    // A Japanese man hurt somewhere in the world simulation.
-    final elsewhere = (await comp.fixturesForNation(career.id, japan)).first;
+    // A Frenchman hurt somewhere in the world simulation.
+    final elsewhere =
+        (await comp.fixturesForNation(
+          career.id,
+          france,
+        )).firstWhere(
+          (f) => f.homeNationId != czechia && f.awayNationId != czechia,
+        );
     await comp.recordIncidents(career.id, elsewhere.id, [
-      knock(elsewhere.id, japan, faraway.id),
+      knock(elsewhere.id, france, faraway.id),
     ]);
     // And still out, months on: the absence table must not re-post him.
     await c.read(absenceRepositoryProvider).replace(career.id, [

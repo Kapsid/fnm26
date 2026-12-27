@@ -9,6 +9,8 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/awards/awards.dart';
 import 'package:fnm/domain/services/awards/awards_night.dart';
+import 'package:fnm/domain/services/awards/player_of_year.dart';
+import 'package:fnm/features/awards/award_providers.dart';
 import 'package:fnm/features/messages/poty_card.dart';
 
 import 'driver.dart';
@@ -75,11 +77,23 @@ void main() {
             final gala = decodeGala(m.body);
             final honours = await comp.playerHonoursForYear(d.careerId, year);
             final data = await comp.awardYearData(d.careerId, year);
+            // The year's appearance floor, as the vote has it.
+            final apps = <int, int>{};
+            for (final a in data.appearances) {
+              apps[a.playerId] = (apps[a.playerId] ?? 0) + 1;
+            }
+            final floor = PlayerOfYear.floors.firstWhere(
+              (f) =>
+                  apps.values.where((n) => n >= f).length >=
+                  PlayerOfYear.bestField,
+              orElse: () => PlayerOfYear.floors.last,
+            );
             final found = galaProblems(
               vote,
               gala,
               [for (final h in honours) (kind: h.kind, playerId: h.playerId)],
               nationOf: (id) => nationById[id]?.confederation,
+              floor: floor,
               played: {
                 for (final a in data.appearances)
                   ?nationById[a.nationId]?.confederation,
@@ -114,6 +128,7 @@ List<String> galaProblems(
   GalaResults gala,
   List<({AwardKind kind, int playerId})> honours, {
   required Confederation? Function(int nationId) nationOf,
+  required int floor,
   Set<Confederation> played = const {},
 }) {
   final out = <String>[];
@@ -234,10 +249,14 @@ List<String> galaProblems(
     final cap = AwardsNight.xiNationCap + (n == poty.nationId ? 1 : 0);
     if (count > cap) out.add('nation $n has $count in the XI');
   }
-  // A continent's winner left out for a lesser man of his own position.
+  // A continent's winner left out for a lesser man of his own position. Not
+  // one from a continent with nobody at the full bar: its winner is judged
+  // on a looser one (`AwardsNight.tieredContinentShortlists`), the eleven
+  // never is.
   for (final list in byConf.values) {
     final w = list.firstWhere((p) => p.rank == 1);
     if (ids.contains(w.playerId)) continue;
+    if (w.apps < floor || w.overall < AwardService.galaMinOverall) continue;
     if ((perNation[w.nationId] ?? 0) >= AwardsNight.xiNationCap) continue;
     for (final g in gala.team) {
       final slot = XiSlot.values.byName(g.slot);
