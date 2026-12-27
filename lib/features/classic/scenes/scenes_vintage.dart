@@ -11,20 +11,11 @@ import 'package:fnm/features/classic/scenes/scene_kit.dart';
 // The editions from 1930 to 1978: landscapes and moods of each host and
 // its era, drawn in code: landscape and mood only (see [SceneArt]).
 
-/// A soft cloud of overlapping puffs, [w] wide, its base at [o].
-void _cloud(Canvas c, Offset o, double w, Color color) {
-  final p = fill(color);
-  final h = w * 0.32;
-  c
-    ..drawOval(Rect.fromLTWH(o.dx, o.dy - h * 0.6, w, h * 0.6), p)
-    ..drawCircle(Offset(o.dx + w * 0.32, o.dy - h * 0.55), h * 0.5, p)
-    ..drawCircle(Offset(o.dx + w * 0.58, o.dy - h * 0.7), h * 0.62, p)
-    ..drawCircle(Offset(o.dx + w * 0.8, o.dy - h * 0.45), h * 0.4, p);
-}
-
 /// A row of town houses along [base] from [x0] to [x1]: walls from
-/// [walls], [roof] on top and windows lit at night.
-void _town(
+/// [walls], [roof] on top and windows lit at night. Each house is lit from
+/// the left and shadowed on its right; the shadows they cast on the ground
+/// come back as one path, for the caller to lay over the ground it draws.
+Path _town(
   Canvas c,
   SceneLights lights,
   math.Random r, {
@@ -38,52 +29,72 @@ void _town(
   bool pitched = true,
   Color glass = const Color(0xFF3E4652),
 }) {
+  final shadows = Path();
   var x = x0;
   while (x < x1) {
     final w = 14 + r.nextDouble() * 16;
     final h = minH + r.nextDouble() * (maxH - minH);
     final wall = walls[r.nextInt(walls.length)];
     final top = base - h;
-    c.drawRect(Rect.fromLTWH(x, top, w, h), fill(wall));
+    litBox(c, Rect.fromLTWH(x, top, w, h), wall, side: 0.34);
     if (pitched) {
-      c.drawPath(
+      litPath(
+        c,
         poly([x - 1, top, x + w / 2, top - w * 0.38, x + w + 1, top]),
-        fill(roof),
+        roof,
+        x + w / 2,
       );
     } else {
-      c.drawRect(Rect.fromLTWH(x - 1, top - 2, w + 2, 2.5), fill(roof));
+      litBox(c, Rect.fromLTWH(x - 1, top - 2, w + 2, 2.5), roof, side: 0.34);
     }
     for (var wy = top + 4; wy < base - 5; wy += 7) {
       for (var wx = x + 3; wx < x + w - 4; wx += 6) {
         lights.window(c, Rect.fromLTWH(wx, wy, 2.6, 3.6), glass, lit: 0.45);
       }
     }
+    shadows.addPath(
+      shadowShape(x, x + w, base, length: h * 0.35, depth: 3),
+      Offset.zero,
+    );
     x += w + 1;
   }
+  return shadows;
 }
 
-/// A conifer, its tip at [o], [h] tall.
-void _pine(Canvas c, Offset o, double h, Color color) {
-  c
-    ..drawRect(
-      Rect.fromLTWH(o.dx - 1, o.dy + h * 0.85, 2, h * 0.2),
-      fill(shade(color, -0.4)),
-    )
-    ..drawPath(
-      poly([
-        o.dx,
-        o.dy,
-        o.dx + h * 0.26,
-        o.dy + h * 0.9,
-        o.dx - h * 0.26,
-        o.dy + h * 0.9,
-      ]),
-      fill(color),
+/// A conifer, its tip at [o], [h] tall: lit on its left half, shadowed on
+/// its right, with a short shadow on the ground when [cast].
+void _pine(Canvas c, Offset o, double h, Color color, {bool cast = false}) {
+  if (cast) {
+    castShadow(
+      c,
+      o.dx - h * 0.2,
+      o.dx + h * 0.2,
+      o.dy + h * 1.05,
+      length: h * 0.3,
+      depth: 3,
     );
+  }
+  c.drawRect(
+    Rect.fromLTWH(o.dx - 1, o.dy + h * 0.85, 2, h * 0.2),
+    fill(shade(color, -0.4)),
+  );
+  litPath(
+    c,
+    poly([
+      o.dx,
+      o.dy,
+      o.dx + h * 0.26,
+      o.dy + h * 0.9,
+      o.dx - h * 0.26,
+      o.dy + h * 0.9,
+    ]),
+    color,
+    o.dx,
+  );
 }
 
 /// 1930, Montevideo: an art-deco evening on the river. Stepped towers in
-/// cream and gold, the sun's fan of rays, a lone hill over the water.
+/// cream and gold, the low sun, a lone hill over the water.
 class Montevideo1930 extends SceneArt {
   const Montevideo1930();
 
@@ -108,22 +119,6 @@ class Montevideo1930 extends SceneArt {
   @override
   void land(Canvas c, SceneLights lights) {
     final r = math.Random(seed);
-    // The deco fan of rays behind the sun.
-    for (var k = 0; k < 9; k++) {
-      final a = math.pi + (k + 0.5) * math.pi / 9;
-      final b = a + math.pi / 30;
-      c.drawPath(
-        poly([
-          250,
-          178,
-          250 + math.cos(a) * 420,
-          178 + math.sin(a) * 420,
-          250 + math.cos(b) * 420,
-          178 + math.sin(b) * 420,
-        ]),
-        fill(const Color(0x22FFF0C8)),
-      );
-    }
     // The hill across the water.
     layer(
       c,
@@ -137,7 +132,7 @@ class Montevideo1930 extends SceneArt {
       const Color(0xFF4F7A72),
       lift: 0.05,
     );
-    lights.lamp(const Offset(130, 166), radius: 1.6, glow: 9);
+    lights.lamp(const Offset(130, 166), glow: 9);
     // The river, wide as a sea.
     gradientRect(c, const [
       Color(0xFFB89A72),
@@ -163,18 +158,15 @@ class Montevideo1930 extends SceneArt {
     ];
     const base = 214.0;
     for (final (x, w, h, color) in towers) {
-      final side = shade(color, -0.16);
       for (var s = 0; s < 3; s++) {
         final inset = s * w * 0.16;
         final top = base - h * (1 - s * 0.16) - s * 12;
+        final step = Rect.fromLTRB(x + inset, top, x + w - inset, base);
         c
+          ..drawRect(step, fill(lit(color)))
           ..drawRect(
-            Rect.fromLTRB(x + inset, top, x + w - inset, base),
-            fill(color),
-          )
-          ..drawRect(
-            Rect.fromLTRB(x + w * 0.62, top, x + w - inset, base),
-            fill(side),
+            Rect.fromLTRB(x + w * 0.62, top, step.right, base),
+            fill(shadowed(color)),
           );
       }
       final crown = base - h * 0.68 - 24;
@@ -200,7 +192,7 @@ class Montevideo1930 extends SceneArt {
       }
     }
     // The rambla along the shore, its lamps and the low town behind.
-    _town(
+    final townShadows = _town(
       c,
       lights,
       r,
@@ -221,7 +213,8 @@ class Montevideo1930 extends SceneArt {
       ..drawRect(
         const Rect.fromLTWH(280, 240, 520, 60),
         fill(const Color(0xFF8A9A7A)),
-      );
+      )
+      ..drawPath(townShadows, fill(kCastShadow));
     for (var x = 296.0; x < 800; x += 34) {
       c.drawRect(
         Rect.fromLTWH(x, 220, 1.4, 14),
@@ -231,7 +224,8 @@ class Montevideo1930 extends SceneArt {
     }
     // Palms along the promenade.
     for (final x in [320.0, 420.0, 560.0, 700.0]) {
-      c.drawRect(Rect.fromLTWH(x, 196, 3, 44), fill(const Color(0xFF6A5236)));
+      castShadow(c, x - 4, x + 7, 240, length: 16, depth: 5);
+      litBox(c, Rect.fromLTWH(x, 196, 3, 44), const Color(0xFF6A5236));
       for (var k = 0; k < 6; k++) {
         final a = -math.pi / 2 + (k - 2.5) * 0.55;
         leaf(
@@ -269,8 +263,8 @@ class Italy1934 extends SceneArt {
   @override
   void land(Canvas c, SceneLights lights) {
     final r = math.Random(seed);
-    _cloud(c, const Offset(90, 70), 120, const Color(0xCCFFFFFF));
-    _cloud(c, const Offset(440, 48), 90, const Color(0xAAFFFFFF));
+    cloud(c, const Offset(90, 70), 120, const Color(0xCCFFFFFF));
+    cloud(c, const Offset(440, 48), 90, const Color(0xAAFFFFFF));
     layer(
       c,
       ridge(const [
@@ -296,11 +290,13 @@ class Italy1934 extends SceneArt {
       const Color(0xFF9AA86A),
     );
     // The walled town on its hill.
-    c.drawRect(
+    litBox(
+      c,
       const Rect.fromLTWH(160, 140, 180, 12),
-      fill(const Color(0xFFC9A87A)),
+      const Color(0xFFC9A87A),
+      side: 0.2,
     );
-    _town(
+    final townShadows = _town(
       c,
       lights,
       r,
@@ -313,20 +309,11 @@ class Italy1934 extends SceneArt {
       maxH: 22,
       glass: const Color(0xFF6A4A32),
     );
+    c.drawPath(townShadows, fill(kCastShadow));
     // The bell tower.
-    c
-      ..drawRect(
-        const Rect.fromLTWH(238, 76, 18, 66),
-        fill(const Color(0xFFD8B484)),
-      )
-      ..drawRect(
-        const Rect.fromLTWH(249, 76, 7, 66),
-        fill(const Color(0xFFC09C6C)),
-      )
-      ..drawRect(
-        const Rect.fromLTWH(234, 72, 26, 6),
-        fill(const Color(0xFFB8583A)),
-      );
+    castShadow(c, 238, 256, 142, length: 20, depth: 6);
+    litBox(c, const Rect.fromLTWH(238, 76, 18, 66), const Color(0xFFD0AC7C));
+    litBox(c, const Rect.fromLTWH(234, 72, 26, 6), const Color(0xFFB8583A));
     lights.window(
       c,
       const Rect.fromLTWH(243, 84, 8, 10),
@@ -363,9 +350,13 @@ class Italy1934 extends SceneArt {
       final x = 600 - t * 190;
       final y = 196 + t * 90;
       final h = 26 + t * 44;
-      c.drawOval(
-        Rect.fromLTWH(x - 30 - h * 0.11, y - h, h * 0.22, h),
-        fill(const Color(0xFF2F4A2E)),
+      final cx = x - 30;
+      castShadow(c, cx - h * 0.08, cx + h * 0.08, y, length: h * 0.3, depth: 3);
+      litPath(
+        c,
+        Path()..addOval(Rect.fromLTWH(cx - h * 0.11, y - h, h * 0.22, h)),
+        const Color(0xFF2F4A2E),
+        cx + h * 0.02,
       );
     }
   }
@@ -396,10 +387,10 @@ class France1938 extends SceneArt {
   @override
   void land(Canvas c, SceneLights lights) {
     final r = math.Random(seed);
-    _cloud(c, const Offset(300, 90), 160, const Color(0x55F4D8D0));
-    _cloud(c, const Offset(560, 70), 120, const Color(0x44F4D8D0));
+    cloud(c, const Offset(300, 90), 160, const Color(0x55F4D8D0));
+    cloud(c, const Offset(560, 70), 120, const Color(0x44F4D8D0));
     // The far rooftops.
-    _town(
+    final farShadows = _town(
       c,
       lights,
       r,
@@ -413,6 +404,7 @@ class France1938 extends SceneArt {
       pitched: false,
       glass: const Color(0xFF6A6080),
     );
+    c.drawPath(farShadows, fill(kCastShadow));
     // The near blocks: pale stone, mansard roofs, chimney pots.
     var x = 0.0;
     while (x < 800) {
@@ -420,12 +412,9 @@ class France1938 extends SceneArt {
       final top = 150 + r.nextDouble() * 18;
       const stone = Color(0xFFE2D2BC);
       const slate = Color(0xFF5E6478);
+      litBox(c, Rect.fromLTRB(x, top, x + w, 214), stone, side: 0.3);
+      // The mansard: its steep right slope turned from the light.
       c
-        ..drawRect(Rect.fromLTRB(x, top, x + w, 214), fill(stone))
-        ..drawRect(
-          Rect.fromLTRB(x + w - 6, top, x + w, 214),
-          fill(shade(stone, -0.12)),
-        )
         ..drawPath(
           poly([
             x - 1,
@@ -437,12 +426,27 @@ class France1938 extends SceneArt {
             x + w + 1,
             top,
           ]),
-          fill(slate),
+          fill(lit(slate)),
+        )
+        ..drawPath(
+          poly([
+            x + w - 5,
+            top - 16,
+            x + w + 1,
+            top,
+            x + w * 0.7,
+            top,
+            x + w * 0.7,
+            top - 16,
+          ]),
+          fill(shadowed(slate)),
         );
       for (var k = 0; k < 2; k++) {
-        c.drawRect(
+        litBox(
+          c,
           Rect.fromLTWH(x + 8 + k * (w - 22), top - 24, 6, 9),
-          fill(const Color(0xFF8A6A5A)),
+          const Color(0xFF8A6A5A),
+          side: 0.45,
         );
       }
       for (var wx = x + 9; wx < x + w - 6; wx += 10) {
@@ -459,10 +463,15 @@ class France1938 extends SceneArt {
       x += w + 2;
     }
     // The quay and the river.
-    c.drawRect(
-      const Rect.fromLTWH(0, 214, 800, 10),
-      fill(const Color(0xFFB8A890)),
-    );
+    c
+      ..drawRect(
+        const Rect.fromLTWH(0, 214, 800, 10),
+        fill(const Color(0xFFB8A890)),
+      )
+      ..drawRect(
+        const Rect.fromLTWH(0, 221, 800, 3),
+        fill(shadowed(const Color(0xFFB8A890))),
+      );
     gradientRect(c, const [
       Color(0xFF6A7894),
       Color(0xFF3E4A66),
@@ -480,11 +489,20 @@ class France1938 extends SceneArt {
       Path()..addRect(const Rect.fromLTWH(380, 214, 420, 58)),
       arches,
     );
+    // The underside of each arch, seen through it, is in shadow.
+    final archShade = Path();
+    for (var k = 0; k < 5; k++) {
+      archShade.addOval(Rect.fromLTWH(397 + k * 84.0, 232, 72, 76));
+    }
     c
-      ..drawPath(span, fill(bridge))
+      ..drawPath(span, fill(lit(bridge)))
+      ..drawPath(
+        Path.combine(PathOperation.intersect, span, archShade),
+        fill(shadowed(bridge)),
+      )
       ..drawRect(
         const Rect.fromLTWH(380, 214, 420, 3),
-        fill(shade(bridge, 0.2)),
+        fill(shade(bridge, 0.25)),
       );
     for (var k = 0; k < 5; k++) {
       final lx = 392 + k * 84.0;
@@ -530,7 +548,7 @@ class Rio1950 extends SceneArt {
   @override
   void land(Canvas c, SceneLights lights) {
     final r = math.Random(seed);
-    _cloud(c, const Offset(300, 66), 110, const Color(0xDDFFFFFF));
+    cloud(c, const Offset(300, 66), 110, const Color(0xDDFFFFFF));
     // The far range.
     layer(
       c,
@@ -582,7 +600,7 @@ class Rio1950 extends SceneArt {
       );
     }
     // The town along the beach.
-    _town(
+    final townShadows = _town(
       c,
       lights,
       r,
@@ -601,19 +619,21 @@ class Rio1950 extends SceneArt {
       pitched: false,
     );
     // The sand.
-    c.drawRect(
-      const Rect.fromLTWH(0, 236, 800, 18),
-      fill(const Color(0xFFF2E2B8)),
-    );
-    c.drawRect(
-      const Rect.fromLTWH(460, 230, 340, 8),
-      fill(const Color(0xFFF2E2B8)),
-    );
-    // The promenade's black-and-white waves.
-    c.drawRect(
-      const Rect.fromLTWH(0, 254, 800, 46),
-      fill(const Color(0xFFF4F2EC)),
-    );
+    c
+      ..drawRect(
+        const Rect.fromLTWH(0, 236, 800, 18),
+        fill(const Color(0xFFF2E2B8)),
+      )
+      ..drawRect(
+        const Rect.fromLTWH(460, 230, 340, 8),
+        fill(const Color(0xFFF2E2B8)),
+      )
+      ..drawPath(townShadows, fill(kCastShadow))
+      // The promenade's black-and-white waves.
+      ..drawRect(
+        const Rect.fromLTWH(0, 254, 800, 46),
+        fill(const Color(0xFFF4F2EC)),
+      );
     final wave = Paint()
       ..color = const Color(0xFF2A2A2A)
       ..style = PaintingStyle.stroke
@@ -631,9 +651,12 @@ class Rio1950 extends SceneArt {
     // Palms.
     for (final x in [40.0, 180.0, 330.0, 480.0, 720.0]) {
       final top = Offset(x + 8, 196);
-      c.drawPath(
+      castShadow(c, x - 6, x + 10, 256, length: 18, depth: 5);
+      litPath(
+        c,
         poly([x, 256, x + 4, 256, top.dx + 1.5, top.dy, top.dx - 1.5, top.dy]),
-        fill(const Color(0xFF7A5A3A)),
+        const Color(0xFF7A5A3A),
+        x + 3,
       );
       lights.lamp(Offset(x + 2, 248), glow: 6);
       for (var k = 0; k < 7; k++) {
@@ -673,7 +696,7 @@ class Swiss1954 extends SceneArt {
   @override
   void land(Canvas c, SceneLights lights) {
     final r = math.Random(seed);
-    _cloud(c, const Offset(560, 60), 100, const Color(0xCCFFFFFF));
+    cloud(c, const Offset(560, 60), 100, const Color(0xCCFFFFFF));
     // The peaks, their snow and their shaded flanks.
     const peaks = [
       (150.0, 70.0, 150.0),
@@ -682,31 +705,31 @@ class Swiss1954 extends SceneArt {
       (700.0, 46.0, 180.0),
     ];
     for (final (x, top, half) in peaks) {
+      final snow = poly([
+        x - half * 0.32,
+        top + 48,
+        x,
+        top,
+        x + half * 0.32,
+        top + 48,
+        x + half * 0.12,
+        top + 40,
+        x - 4,
+        top + 52,
+        x - half * 0.14,
+        top + 38,
+      ]);
+      final flank = poly([x, top, x + half, 200, x + half * 0.2, 200]);
       c
         ..drawPath(
           poly([x - half, 200, x, top, x + half, 200]),
-          fill(const Color(0xFF7A8AA4)),
+          fill(lit(const Color(0xFF7A8AA4))),
         )
+        ..drawPath(flank, fill(shadowed(const Color(0xFF7A8AA4))))
+        ..drawPath(snow, fill(const Color(0xFFF6F8FC)))
         ..drawPath(
-          poly([x, top, x + half, 200, x + half * 0.2, 200]),
-          fill(const Color(0xFF5E6E88)),
-        )
-        ..drawPath(
-          poly([
-            x - half * 0.32,
-            top + 48,
-            x,
-            top,
-            x + half * 0.32,
-            top + 48,
-            x + half * 0.12,
-            top + 40,
-            x - 4,
-            top + 52,
-            x - half * 0.14,
-            top + 38,
-          ]),
-          fill(const Color(0xFFF6F8FC)),
+          Path.combine(PathOperation.intersect, snow, flank),
+          fill(const Color(0xFFC4CEDE)),
         );
     }
     // The lake.
@@ -732,7 +755,13 @@ class Swiss1954 extends SceneArt {
     for (var i = 0; i < 26; i++) {
       final x = r.nextDouble() * 800;
       final y = 186 + r.nextDouble() * 22 + (x < 400 ? 22 : 6);
-      _pine(c, Offset(x, y), 22 + r.nextDouble() * 18, const Color(0xFF2E4E36));
+      _pine(
+        c,
+        Offset(x, y),
+        22 + r.nextDouble() * 18,
+        const Color(0xFF2E4E36),
+        cast: true,
+      );
     }
     // Chalets: dark wood, white trim, wide low roofs.
     for (final (x, y, w) in [
@@ -742,16 +771,18 @@ class Swiss1954 extends SceneArt {
       (660.0, 222.0, 34.0),
     ]) {
       final h = w * 0.5;
-      c
-        ..drawRect(Rect.fromLTWH(x, y - h, w, h), fill(const Color(0xFF7A4A2A)))
-        ..drawRect(
-          Rect.fromLTWH(x, y - h * 0.45, w, 2),
-          fill(const Color(0xFFF2EDE2)),
-        )
-        ..drawPath(
-          poly([x - 8, y - h, x + w / 2, y - h - w * 0.34, x + w + 8, y - h]),
-          fill(const Color(0xFF5A3420)),
-        );
+      castShadow(c, x, x + w, y, length: 16, depth: 5);
+      litBox(c, Rect.fromLTWH(x, y - h, w, h), const Color(0xFF7A4A2A));
+      c.drawRect(
+        Rect.fromLTWH(x, y - h * 0.45, w, 2),
+        fill(const Color(0xFFF2EDE2)),
+      );
+      litPath(
+        c,
+        poly([x - 8, y - h, x + w / 2, y - h - w * 0.34, x + w + 8, y - h]),
+        const Color(0xFF5A3420),
+        x + w / 2,
+      );
       for (var k = 0; k < 3; k++) {
         lights.window(
           c,
@@ -859,17 +890,20 @@ class Sweden1958 extends SceneArt {
     ]) {
       final h = w * 0.55;
       const red = Color(0xFFA0362A);
+      castShadow(c, x, x + w, y, length: 16, depth: 5);
+      litBox(c, Rect.fromLTWH(x, y - h, w, h), red);
       c
-        ..drawRect(Rect.fromLTWH(x, y - h, w, h), fill(red))
         ..drawRect(Rect.fromLTWH(x, y - h, 2, h), fill(const Color(0xFFF4F0E8)))
         ..drawRect(
           Rect.fromLTWH(x + w - 2, y - h, 2, h),
-          fill(const Color(0xFFF4F0E8)),
-        )
-        ..drawPath(
-          poly([x - 3, y - h, x + w / 2, y - h - w * 0.36, x + w + 3, y - h]),
-          fill(const Color(0xFF3A3A3E)),
+          fill(const Color(0xFFC4C0B8)),
         );
+      litPath(
+        c,
+        poly([x - 3, y - h, x + w / 2, y - h - w * 0.36, x + w + 3, y - h]),
+        const Color(0xFF3A3A3E),
+        x + w / 2,
+      );
       for (var k = 0; k < 2; k++) {
         final wx = x + 7 + k * (w - 20);
         c.drawRect(
@@ -887,35 +921,40 @@ class Sweden1958 extends SceneArt {
     // Birches, white trunks and light leaves.
     for (final x in [20.0, 120.0, 220.0, 330.0, 390.0]) {
       final top = 160 + r.nextDouble() * 20;
-      c.drawRect(
-        Rect.fromLTWH(x, top, 3, 290 - top),
-        fill(const Color(0xFFF2F0EA)),
-      );
+      castShadow(c, x - 2, x + 5, 290, length: 18, depth: 5);
+      litBox(c, Rect.fromLTWH(x, top, 3, 290 - top), const Color(0xFFF2F0EA));
       for (var k = 0; k < 4; k++) {
         c.drawRect(
           Rect.fromLTWH(x, top + 20 + k * 22, 3, 2),
           fill(const Color(0xFF3A3A3A)),
         );
       }
-      c.drawOval(
-        Rect.fromCenter(
-          center: Offset(x + 1.5, top + 4),
-          width: 30,
-          height: 40,
+      litPath(
+        c,
+        Path()..addOval(
+          Rect.fromCenter(
+            center: Offset(x + 1.5, top + 4),
+            width: 30,
+            height: 40,
+          ),
         ),
-        fill(const Color(0xCC8AB05A)),
+        const Color(0xFF8AB05A),
+        x + 5,
       );
     }
     // A jetty and a rowing boat.
-    c
-      ..drawRect(
-        const Rect.fromLTWH(430, 252, 90, 4),
-        fill(const Color(0xFF6A5040)),
-      )
-      ..drawPath(
-        poly([540, 262, 580, 262, 574, 270, 546, 270]),
-        fill(const Color(0xFF8A3A2E)),
-      );
+    litBox(
+      c,
+      const Rect.fromLTWH(430, 252, 90, 4),
+      const Color(0xFF6A5040),
+      side: 0.5,
+    );
+    litPath(
+      c,
+      poly([540, 262, 580, 262, 574, 270, 546, 270]),
+      const Color(0xFF8A3A2E),
+      566,
+    );
   }
 }
 
@@ -955,11 +994,13 @@ class Chile1962 extends SceneArt {
       }
     }
     range.addAll([800, 200]);
-    c.drawPath(poly(range), fill(const Color(0xFF8A8CA8)));
-    // Snow over its upper half.
+    final wall = poly(range);
+    layer(c, wall, const Color(0xFF8A8CA8));
+    // Snow over its upper half, greyer on the flanks turned from the light.
+    final turned = flanks(wall);
     c
       ..save()
-      ..clipPath(poly(range))
+      ..clipPath(wall)
       ..drawRect(
         const Rect.fromLTWH(0, 0, 800, 118),
         fill(const Color(0xFFF4F6FA)),
@@ -967,8 +1008,16 @@ class Chile1962 extends SceneArt {
       ..drawRect(
         const Rect.fromLTWH(0, 118, 800, 10),
         fill(const Color(0xFFCDD2E0)),
-      )
-      ..restore();
+      );
+    if (turned != null) {
+      c
+        ..clipPath(turned)
+        ..drawRect(
+          const Rect.fromLTWH(0, 0, 800, 128),
+          fill(const Color(0xFFC2CADC)),
+        );
+    }
+    c.restore();
     // The foothills, brown and dry.
     layer(
       c,
@@ -990,7 +1039,7 @@ class Chile1962 extends SceneArt {
       const Color(0xFFB8A070),
       lift: 0.04,
     );
-    _town(
+    final townShadows = _town(
       c,
       lights,
       r,
@@ -1002,11 +1051,13 @@ class Chile1962 extends SceneArt {
       minH: 8,
       maxH: 18,
     );
-    // Vineyard rows running away to the hills.
-    c.drawRect(
-      const Rect.fromLTWH(0, 222, 800, 78),
-      fill(const Color(0xFF9A8A52)),
-    );
+    c
+      ..drawPath(townShadows, fill(kCastShadow))
+      // Vineyard rows running away to the hills.
+      ..drawRect(
+        const Rect.fromLTWH(0, 222, 800, 78),
+        fill(const Color(0xFF9A8A52)),
+      );
     for (var k = 0; k < 18; k++) {
       final x = -200 + k * 64.0;
       c.drawPath(
@@ -1027,9 +1078,12 @@ class Chile1962 extends SceneArt {
     for (var k = 0; k < 9; k++) {
       final x = 30 + k * 46.0;
       final h = 50 + r.nextDouble() * 16;
-      c.drawOval(
-        Rect.fromLTWH(x, 218 - h, 12, h),
-        fill(k.isEven ? const Color(0xFFD9A84A) : const Color(0xFFC8943A)),
+      castShadow(c, x + 2, x + 10, 218, length: 16, depth: 4);
+      litPath(
+        c,
+        Path()..addOval(Rect.fromLTWH(x, 218 - h, 12, h)),
+        k.isEven ? const Color(0xFFD9A84A) : const Color(0xFFC8943A),
+        x + 7,
       );
     }
   }
@@ -1058,9 +1112,9 @@ class England1966 extends SceneArt {
   @override
   void land(Canvas c, SceneLights lights) {
     final r = math.Random(seed);
-    _cloud(c, const Offset(80, 80), 150, const Color(0xEEFFFFFF));
-    _cloud(c, const Offset(330, 60), 120, const Color(0xDDF4F6F8));
-    _cloud(c, const Offset(520, 96), 170, const Color(0xCCFFFFFF));
+    cloud(c, const Offset(80, 80), 150, const Color(0xEEFFFFFF));
+    cloud(c, const Offset(330, 60), 120, const Color(0xDDF4F6F8));
+    cloud(c, const Offset(520, 96), 170, const Color(0xCCFFFFFF));
     // Rolling fields, trees dotted along each crest.
     const greens = [
       Color(0xFF8AB06A),
@@ -1077,26 +1131,33 @@ class England1966 extends SceneArt {
       layer(c, ridge(pts), greens[i], lift: 0.05);
       for (var k = 0; k < 5; k++) {
         final x = r.nextDouble() * 800;
-        c.drawCircle(
-          Offset(x, y + math.sin(x / 160 * 1.3 + i) * 12 - 4),
-          5 + r.nextDouble() * 4,
-          fill(shade(greens[i], -0.4)),
+        final o = Offset(x, y + math.sin(x / 160 * 1.3 + i) * 12 - 4);
+        final rad = 5 + r.nextDouble() * 4;
+        litPath(
+          c,
+          Path()..addOval(Rect.fromCircle(center: o, radius: rad)),
+          shade(greens[i], -0.4),
+          o.dx + rad * 0.25,
         );
       }
     }
     // The church and its spire.
     const stone = Color(0xFFC8BCA4);
-    c
-      ..drawRect(const Rect.fromLTWH(140, 160, 46, 26), fill(stone))
-      ..drawPath(
-        poly([136, 160, 163, 146, 190, 160]),
-        fill(const Color(0xFF6A6A70)),
-      )
-      ..drawRect(const Rect.fromLTWH(186, 132, 16, 54), fill(stone))
-      ..drawPath(
-        poly([184, 132, 194, 86, 204, 132]),
-        fill(const Color(0xFF8A8A90)),
-      );
+    castShadow(c, 140, 202, 186, length: 18, depth: 5);
+    litBox(c, const Rect.fromLTWH(140, 160, 46, 26), stone, side: 0.2);
+    litPath(
+      c,
+      poly([136, 160, 163, 146, 190, 160]),
+      const Color(0xFF6A6A70),
+      163,
+    );
+    litBox(c, const Rect.fromLTWH(186, 132, 16, 54), stone);
+    litPath(
+      c,
+      poly([184, 132, 194, 86, 204, 132]),
+      const Color(0xFF8A8A90),
+      194,
+    );
     lights.window(
       c,
       const Rect.fromLTWH(191, 140, 6, 9),
@@ -1105,16 +1166,17 @@ class England1966 extends SceneArt {
     // Brick terraces with chimney pots in the near street.
     var x = 330.0;
     const base = 266.0;
+    final terraceShadows = Path();
     while (x < 800) {
       const brick = Color(0xFFA0503A);
       const h = 44.0;
       final w = 26.0 + r.nextInt(2) * 4;
+      litBox(c, Rect.fromLTWH(x, base - h, w, h), brick, side: 0.3);
+      terraceShadows.addPath(
+        shadowShape(x, x + w, base, length: 10, depth: 5),
+        Offset.zero,
+      );
       c
-        ..drawRect(Rect.fromLTWH(x, base - h, w, h), fill(brick))
-        ..drawRect(
-          Rect.fromLTWH(x + w - 1, base - h, 1, h),
-          fill(shade(brick, -0.25)),
-        )
         ..drawPath(
           poly([
             x - 1,
@@ -1126,12 +1188,27 @@ class England1966 extends SceneArt {
             x + w + 1,
             base - h,
           ]),
-          fill(const Color(0xFF4A4A52)),
+          fill(lit(const Color(0xFF4A4A52))),
         )
-        ..drawRect(
-          Rect.fromLTWH(x + w - 9, base - h - 20, 7, 10),
-          fill(const Color(0xFF8A4A36)),
+        ..drawPath(
+          poly([
+            x + w - 4,
+            base - h - 12,
+            x + w + 1,
+            base - h,
+            x + w * 0.7,
+            base - h,
+            x + w * 0.7,
+            base - h - 12,
+          ]),
+          fill(shadowed(const Color(0xFF4A4A52))),
         );
+      litBox(
+        c,
+        Rect.fromLTWH(x + w - 9, base - h - 20, 7, 10),
+        const Color(0xFF8A4A36),
+        side: 0.45,
+      );
       lights
         ..window(
           c,
@@ -1164,19 +1241,19 @@ class England1966 extends SceneArt {
         const Rect.fromLTWH(0, 274, 800, 26),
         fill(const Color(0xFF5A5A5E)),
       )
-      ..drawRect(
-        const Rect.fromLTWH(310, 248, 8, 18),
-        fill(const Color(0xFFC8302A)),
-      );
+      ..drawPath(terraceShadows, fill(kCastShadow));
+    castShadow(c, 310, 318, 266, length: 7, depth: 4);
+    litBox(c, const Rect.fromLTWH(310, 248, 8, 18), const Color(0xFFC8302A));
     for (var lx = 340.0; lx < 800; lx += 90) {
+      castShadow(c, lx, lx + 2, 266, length: 12, depth: 5);
       c.drawRect(Rect.fromLTWH(lx, 236, 2, 30), fill(const Color(0xFF2A2A30)));
       lights.lamp(Offset(lx + 1, 235), glow: 8);
     }
   }
 }
 
-/// 1970, Mexico: a blazing noon in the highlands. A great sun's rays over
-/// a stepped pyramid, saguaro and the red-ochre desert.
+/// 1970, Mexico: a blazing noon in the highlands. A great sun over a
+/// stepped pyramid, saguaro and the red-ochre desert.
 class Mexico1970 extends SceneArt {
   const Mexico1970();
 
@@ -1200,22 +1277,6 @@ class Mexico1970 extends SceneArt {
   @override
   void land(Canvas c, SceneLights lights) {
     final r = math.Random(seed);
-    // The sun's rays: broad alternating bands.
-    for (var k = 0; k < 24; k += 2) {
-      final a = k * math.pi / 12;
-      final b = a + math.pi / 12;
-      c.drawPath(
-        poly([
-          400,
-          120,
-          400 + math.cos(a) * 700,
-          120 + math.sin(a) * 700,
-          400 + math.cos(b) * 700,
-          120 + math.sin(b) * 700,
-        ]),
-        fill(const Color(0x1FFFF2B8)),
-      );
-    }
     // The distant mesas.
     layer(
       c,
@@ -1255,21 +1316,18 @@ class Mexico1970 extends SceneArt {
       c
         ..drawRect(
           Rect.fromLTRB(400 - half, top, 400 + half, top + 18),
-          fill(const Color(0xFFB8825A)),
+          fill(lit(const Color(0xFFB8825A))),
         )
         ..drawRect(
           Rect.fromLTRB(400 + half * 0.3, top, 400 + half, top + 18),
-          fill(const Color(0xFF9A6A48)),
+          fill(shadowed(const Color(0xFFB8825A))),
         )
         ..drawRect(
           Rect.fromLTRB(400 - half, top, 400 + half, top + 2),
           fill(const Color(0xFFD8A47A)),
         );
     }
-    c.drawRect(
-      const Rect.fromLTWH(386, 104, 28, 16),
-      fill(const Color(0xFF9A6A48)),
-    );
+    litBox(c, const Rect.fromLTWH(386, 104, 28, 16), const Color(0xFF9A6A48));
     c.drawPath(
       poly([388, 210, 412, 210, 406, 120, 394, 120]),
       fill(const Color(0xFFC8946A)),
@@ -1281,6 +1339,11 @@ class Mexico1970 extends SceneArt {
       ridge(const [Offset(0, 212), Offset(400, 206), Offset(800, 214)]),
       const Color(0xFFD08A4E),
       lift: 0.05,
+    );
+    // The pyramid's shadow on the desert, to the lower right.
+    c.drawPath(
+      poly([430, 210, 550, 210, 640, 222, 500, 222]),
+      fill(kCastShadow),
     );
     for (var k = 0; k < 60; k++) {
       c.drawCircle(
@@ -1298,30 +1361,29 @@ class Mexico1970 extends SceneArt {
     ]) {
       const green = Color(0xFF3E6A3A);
       final base = 286 - (x % 3) * 6;
+      castShadow(c, x, x + 10, base, length: h * 0.3, depth: 4);
+      // Each limb lit on its left, shadowed on its right.
+      for (final (rect, rad) in [
+        (Rect.fromLTWH(x, base - h, 10, h), 5.0),
+        (Rect.fromLTWH(x - 12, base - h * 0.7, 7, h * 0.36), 3.5),
+        (Rect.fromLTWH(x + 15, base - h * 0.8, 7, h * 0.34), 3.5),
+      ]) {
+        litPath(
+          c,
+          Path()..addRRect(RRect.fromRectAndRadius(rect, Radius.circular(rad))),
+          green,
+          rect.left + rect.width * 0.6,
+        );
+      }
       c
-        ..drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(x, base - h, 10, h),
-            const Radius.circular(5),
-          ),
-          fill(green),
+        ..drawRect(
+          Rect.fromLTWH(x - 12, base - h * 0.4, 14, 6),
+          fill(shadowed(green)),
         )
-        ..drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(x - 12, base - h * 0.7, 7, h * 0.36),
-            const Radius.circular(3.5),
-          ),
-          fill(green),
-        )
-        ..drawRect(Rect.fromLTWH(x - 12, base - h * 0.4, 14, 6), fill(green))
-        ..drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(x + 15, base - h * 0.8, 7, h * 0.34),
-            const Radius.circular(3.5),
-          ),
-          fill(green),
-        )
-        ..drawRect(Rect.fromLTWH(x + 8, base - h * 0.5, 14, 6), fill(green));
+        ..drawRect(
+          Rect.fromLTWH(x + 8, base - h * 0.5, 14, 6),
+          fill(shadowed(green)),
+        );
     }
     for (final x in [300.0, 480.0, 540.0]) {
       for (var k = 0; k < 7; k++) {
@@ -1390,7 +1452,8 @@ class WestGermany1974 extends SceneArt {
     ];
     for (var i = 0; i < 3; i++) {
       final y = 176.0 + i * 16;
-      c.drawPath(
+      layer(
+        c,
         Path()
           ..moveTo(0, y + 10)
           ..cubicTo(200, y - 30, 360, y + 30, 520, y)
@@ -1398,7 +1461,7 @@ class WestGermany1974 extends SceneArt {
           ..lineTo(800, 300)
           ..lineTo(0, 300)
           ..close(),
-        fill(hills[i]),
+        hills[i],
       );
     }
     // The river, flat and bright.
@@ -1418,13 +1481,9 @@ class WestGermany1974 extends SceneArt {
       final w = 20 + r.nextDouble() * 22;
       final h = 26 + r.nextDouble() * 50;
       final top = 222 - h;
-      const slab = Color(0xFFE8E2D2);
-      c
-        ..drawRect(Rect.fromLTWH(x, top, w, h), fill(slab))
-        ..drawRect(
-          Rect.fromLTWH(x + w * 0.7, top, w * 0.3, h),
-          fill(shade(slab, -0.12)),
-        );
+      const slab = Color(0xFFE2DCCC);
+      castShadow(c, x, x + w, 222, length: h * 0.25, depth: 4);
+      litBox(c, Rect.fromLTWH(x, top, w, h), slab, side: 0.3);
       for (var wy = top + 4; wy < 218; wy += 6) {
         lights.window(
           c,
@@ -1436,22 +1495,22 @@ class WestGermany1974 extends SceneArt {
       x += w + 6;
     }
     // A slim telecom mast on the hill: shaft, pod and aerial.
-    c
-      ..drawRect(
-        const Rect.fromLTWH(658, 84, 6, 120),
-        fill(const Color(0xFFDCD6C6)),
-      )
-      ..drawRRect(
+    litBox(c, const Rect.fromLTWH(658, 84, 6, 120), const Color(0xFFD6D0C0));
+    litPath(
+      c,
+      Path()..addRRect(
         RRect.fromRectAndRadius(
           const Rect.fromLTWH(648, 98, 26, 14),
           const Radius.circular(7),
         ),
-        fill(const Color(0xFFE8E2D2)),
-      )
-      ..drawRect(
-        const Rect.fromLTWH(660, 60, 2, 26),
-        fill(const Color(0xFFB04A2A)),
-      );
+      ),
+      const Color(0xFFE2DCCC),
+      665,
+    );
+    c.drawRect(
+      const Rect.fromLTWH(660, 60, 2, 26),
+      fill(const Color(0xFFB04A2A)),
+    );
     lights.lamp(
       const Offset(661, 60),
       radius: 1.8,
@@ -1494,10 +1553,10 @@ class Argentina1978 extends SceneArt {
   @override
   void land(Canvas c, SceneLights lights) {
     final r = math.Random(seed);
-    _cloud(c, const Offset(120, 76), 180, const Color(0xEEFFFFFF));
-    _cloud(c, const Offset(380, 52), 130, const Color(0xCCFFFFFF));
+    cloud(c, const Offset(120, 76), 180, const Color(0xEEFFFFFF));
+    cloud(c, const Offset(380, 52), 130, const Color(0xCCFFFFFF));
     // The city far off on the horizon.
-    _town(
+    final cityShadows = _town(
       c,
       lights,
       r,
@@ -1511,9 +1570,11 @@ class Argentina1978 extends SceneArt {
       pitched: false,
       glass: const Color(0xFF8A98A8),
     );
-    c.drawPath(
+    litPath(
+      c,
       poly([424, 192, 430, 192, 428.6, 140, 427, 134, 425.4, 140]),
-      fill(const Color(0xFFF4F2EC)),
+      const Color(0xFFF0EEE6),
+      427.6,
     );
     // The pampa, flat and endless.
     gradientRect(c, const [
@@ -1521,6 +1582,7 @@ class Argentina1978 extends SceneArt {
       Color(0xFF9AAE5A),
       Color(0xFF7A9A44),
     ], rect: const Rect.fromLTWH(0, 190, 800, 110));
+    c.drawPath(cityShadows, fill(const Color(0x14000000)));
     final grass = Paint()
       ..strokeWidth = 1.2
       ..strokeCap = StrokeCap.round;
@@ -1535,23 +1597,15 @@ class Argentina1978 extends SceneArt {
       );
     }
     // The broad lone tree.
-    c
-      ..drawRect(
-        const Rect.fromLTWH(160, 196, 10, 50),
-        fill(const Color(0xFF5A4030)),
-      )
-      ..drawOval(
-        const Rect.fromLTWH(104, 150, 120, 60),
-        fill(const Color(0xFF3E6A32)),
-      )
-      ..drawOval(
-        const Rect.fromLTWH(120, 140, 80, 40),
-        fill(const Color(0xFF4E7A3E)),
-      )
-      ..drawOval(
-        const Rect.fromLTWH(106, 238, 130, 12),
-        fill(const Color(0x33304020)),
-      );
+    c.drawOval(
+      const Rect.fromLTWH(150, 238, 140, 14),
+      fill(kCastShadow),
+    );
+    litBox(c, const Rect.fromLTWH(160, 196, 10, 50), const Color(0xFF5A4030));
+    final crown = Path()
+      ..addOval(const Rect.fromLTWH(104, 150, 120, 60))
+      ..addOval(const Rect.fromLTWH(120, 140, 80, 40));
+    litPath(c, crown, const Color(0xFF446E38), 184);
     // The wind pump.
     final steel = Paint()
       ..color = const Color(0xFF4A4A52)
@@ -1580,6 +1634,7 @@ class Argentina1978 extends SceneArt {
     ]) {
       final s = 0.8 + (y - 228) / 30;
       final body = fill(const Color(0xFF4A3426));
+      castShadow(c, x + 2 * s, x + 22 * s, y + 6 * s, length: 8, depth: 3);
       c
         ..drawOval(Rect.fromLTWH(x, y - 9 * s, 24 * s, 10 * s), body)
         ..drawOval(Rect.fromLTWH(x + 20 * s, y - 8 * s, 8 * s, 6 * s), body)
@@ -1594,6 +1649,7 @@ class Argentina1978 extends SceneArt {
       ..drawLine(const Offset(0, 272), const Offset(800, 266), wire)
       ..drawLine(const Offset(0, 282), const Offset(800, 276), wire);
     for (var fx = 10.0; fx < 800; fx += 60) {
+      castShadow(c, fx, fx + 3, 292 - fx * 0.0075, length: 9, depth: 4);
       c.drawRect(
         Rect.fromLTWH(fx, 262 - fx * 0.0075, 3, 30),
         fill(const Color(0xFF6A5440)),
