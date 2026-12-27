@@ -24199,7 +24199,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get campaignBaliIntro =>
-      'Templomok, rizsteraszok és szörf. Bali Indonézia leghíresebb szigete, de saját válogatottja sosem volt. Most Indonézia mellett csatlakozik Ázsiához, kicsit gyengébben, mint az ország válogatottja, a szövetségébe pedig külföldi befektetők öntöttek pénzt. Az akadémia és az irodák 3-as és 4-es szinten indulnak, ahol egy hasonló helyezésű csapat 2-esen kezdene. Az ajándék azonban nem örök: a pénz nélkül hagyott épület ugyanúgy leromlik, mint bármelyik másik. A hazai meccseket Gianyarban játsszák, a vulkánok alatt. Tíz ciklus, hogy megnyerd a Délkelet-ázsiai bajnokságot, kijuss egy világbajnokságra és megnyerd az Ázsia-bajnokságot.';
+      'Templomok, rizsteraszok és szörf. Bali Indonézia leghíresebb szigete, de saját válogatottja sosem volt. Most Indonézia mellett csatlakozik Ázsiához, kicsit gyengébben, mint az ország válogatottja, a szövetségébe pedig külföldi befektetők öntöttek pénzt. Az akadémia és az irodák 3-as szinten indulnak, ahol egy hasonló helyezésű csapat 2-esen kezdene. Az ajándék azonban nem örök: a pénz nélkül hagyott épület ugyanúgy leromlik, mint bármelyik másik. A hazai meccseket Gianyarban játsszák, a vulkánok alatt. Tíz ciklus, hogy megnyerd a Délkelet-ázsiai bajnokságot, kijuss egy világbajnokságra és megnyerd az Ázsia-bajnokságot.';
 
   @override
   String get campaignBaliGoal =>

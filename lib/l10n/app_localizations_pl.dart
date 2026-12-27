@@ -24477,7 +24477,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get campaignBaliIntro =>
-      'Świątynie, tarasy ryżowe i surfing. Bali to najsłynniejsza wyspa Indonezji, ale nigdy nie miała własnej reprezentacji. Teraz dołącza do Azji obok Indonezji, nieco słabsza od kadry całego kraju, a zagraniczni inwestorzy wpompowali pieniądze w jej związek. Akademia i biura startują z poziomów 3 i 4, podczas gdy drużyna z jej miejsca w rankingu zaczynałaby od 2. To jednak nie jest dar na zawsze: budynek bez pieniędzy niszczeje jak każdy inny. Mecze u siebie rozgrywane są w Gianyar, u stóp wulkanów. Dziesięć cykli, by wygrać mistrzostwa Azji Południowo-Wschodniej, awansować na mistrzostwa świata i wygrać mistrzostwa Azji.';
+      'Świątynie, tarasy ryżowe i surfing. Bali to najsłynniejsza wyspa Indonezji, ale nigdy nie miała własnej reprezentacji. Teraz dołącza do Azji obok Indonezji, nieco słabsza od kadry całego kraju, a zagraniczni inwestorzy wpompowali pieniądze w jej związek. Akademia i biura startują z poziomu 3, podczas gdy drużyna z jej miejsca w rankingu zaczynałaby od 2. To jednak nie jest dar na zawsze: budynek bez pieniędzy niszczeje jak każdy inny. Mecze u siebie rozgrywane są w Gianyar, u stóp wulkanów. Dziesięć cykli, by wygrać mistrzostwa Azji Południowo-Wschodniej, awansować na mistrzostwa świata i wygrać mistrzostwa Azji.';
 
   @override
   String get campaignBaliGoal =>

@@ -291,12 +291,12 @@ void main() {
       }
     });
 
-    test("the investors' campus: every building at level 3 or 4, mixed, "
+    test("the investors' campus: every building at level 3, "
         'where its rank would give 2', () {
       const def = Campaigns.bali;
       expect(def.startingBuildingLevels, {
-        Department.youth: 4,
-        Department.commercial: 4,
+        Department.youth: 3,
+        Department.commercial: 3,
         Department.medical: 3,
         Department.naturalization: 3,
         Department.boardRelations: 3,
@@ -305,7 +305,7 @@ void main() {
         final level = def.startingBuildingLevels[d]!;
         final euros = FederationBuildings.startingEurosAt(level);
         expect(FederationBuildings.levelFor(euros), level, reason: '$d');
-        // Far above what a side of its rank starts with.
+        // Above what a side of its rank starts with.
         final ranked = FederationBuildings.startingEuros(125, d);
         expect(FederationBuildings.levelFor(ranked), lessThan(level));
       }

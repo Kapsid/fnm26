@@ -24710,7 +24710,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get campaignBaliIntro =>
-      'Temple, terase de orez și surf. Bali este cea mai cunoscută insulă a Indoneziei, dar n-a avut niciodată o echipă proprie. Acum intră în Asia alături de Indonezia, puțin mai slabă decât selecționata țării, iar investitori străini au turnat bani în federația ei. Academia și birourile pornesc de la nivelurile 3 și 4, unde o echipă de rangul ei ar începe de la 2. Darul nu e însă veșnic: o clădire fără finanțare se degradează ca oricare alta. Meciurile de acasă se joacă la Gianyar, sub vulcani. Zece cicluri pentru a câștiga Campionatul Asiei de Sud-Est, a ajunge la un Campionat Mondial și a câștiga Campionatul Asiatic.';
+      'Temple, terase de orez și surf. Bali este cea mai cunoscută insulă a Indoneziei, dar n-a avut niciodată o echipă proprie. Acum intră în Asia alături de Indonezia, puțin mai slabă decât selecționata țării, iar investitori străini au turnat bani în federația ei. Academia și birourile pornesc de la nivelul 3, unde o echipă de rangul ei ar începe de la 2. Darul nu e însă veșnic: o clădire fără finanțare se degradează ca oricare alta. Meciurile de acasă se joacă la Gianyar, sub vulcani. Zece cicluri pentru a câștiga Campionatul Asiei de Sud-Est, a ajunge la un Campionat Mondial și a câștiga Campionatul Asiatic.';
 
   @override
   String get campaignBaliGoal => 'Un Campionat al Asiei de Sud-Est pentru Bali';

@@ -24170,7 +24170,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get campaignBaliIntro =>
-      'Tapınaklar, pirinç terasları ve sörf. Bali, Endonezya\'nın en ünlü adası ama hiç kendi takımı olmadı. Şimdi Endonezya\'nın yanında Asya\'ya katılıyor, ülke milli takımından biraz daha zayıf, ve yabancı yatırımcılar federasyonuna para akıttı. Akademi ve ofisler 3 ve 4. seviyeden başlıyor, oysa onun sırasındaki bir takım 2\'den başlardı. Ama bu hediye sonsuz değil: fon verilmeyen bir bina diğerleri gibi çürür. İç saha maçları volkanların eteğindeki Gianyar\'da oynanıyor. Güneydoğu Asya Şampiyonası\'nı kazanmak, bir Dünya Şampiyonası\'na gitmek ve Asya Şampiyonası\'nı kazanmak için on döngü.';
+      'Tapınaklar, pirinç terasları ve sörf. Bali, Endonezya\'nın en ünlü adası ama hiç kendi takımı olmadı. Şimdi Endonezya\'nın yanında Asya\'ya katılıyor, ülke milli takımından biraz daha zayıf, ve yabancı yatırımcılar federasyonuna para akıttı. Akademi ve ofisler 3. seviyeden başlıyor, oysa onun sırasındaki bir takım 2\'den başlardı. Ama bu hediye sonsuz değil: fon verilmeyen bir bina diğerleri gibi çürür. İç saha maçları volkanların eteğindeki Gianyar\'da oynanıyor. Güneydoğu Asya Şampiyonası\'nı kazanmak, bir Dünya Şampiyonası\'na gitmek ve Asya Şampiyonası\'nı kazanmak için on döngü.';
 
   @override
   String get campaignBaliGoal =>

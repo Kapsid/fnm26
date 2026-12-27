@@ -710,10 +710,9 @@ abstract final class Campaigns {
   /// `baliAttributeFactor`, Balinese names invented, a real-name guard), the
   /// same youth pyramid, newgens and aging as any nation's. The twist is the
   /// money: foreign investors have built the federation a campus, so its
-  /// buildings start at levels 3 and 4 ([CampaignDef.startingBuildingLevels]:
-  /// the Academy and the Commercial HQ at 4, the rest at 3), far above what
-  /// a side of its rank finds (level 2), and the federation opens with
-  /// EUR 12M, not 8M. The gift is kept-up money like any other: left
+  /// buildings all start at level 3 ([CampaignDef.startingBuildingLevels]),
+  /// above what a side of its rank finds (level 2), and the federation opens
+  /// with EUR 12M, not 8M. The gift is kept-up money like any other: left
   /// unfunded it fades a quarter a cycle. Pro, medium, and a settled run
   /// may be moved into the saves (one more side in Asia's world). The stars
   /// are a Southeast Asian Championship won, a World Championship finals,
@@ -731,8 +730,8 @@ abstract final class Campaigns {
     goal: CampaignGoal.regionalThenWorldThenContinental,
     regionalCup: 'Southeast Asian Championship', // RegionalCups.southeastAsia
     startingBuildingLevels: {
-      Department.youth: 4,
-      Department.commercial: 4,
+      Department.youth: 3,
+      Department.commercial: 3,
       Department.medical: 3,
       Department.naturalization: 3,
       Department.boardRelations: 3,
