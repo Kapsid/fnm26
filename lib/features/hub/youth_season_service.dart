@@ -42,6 +42,7 @@ import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/squad/youth_focus_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
+import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/features/tournaments/summer_games_providers.dart';
 import 'package:meta/meta.dart' show visibleForTesting;
@@ -383,8 +384,14 @@ class YouthSeasonService {
   /// can no more come on than start. Each
   /// [MatchTeam.nationId] is the youth TEAM id (`TeamId.nationOf` names the
   /// nation for kit and flag). Null when the match is not his or is played.
-  /// The screen records the result with [recordPlayed].
-  Future<YouthMatchSetup?> matchSetup(int careerId, int fixtureId) async {
+  /// The screen records the result with [recordPlayed]. [takers] are the
+  /// side's named set-piece takers (`loadSetPieceTakers` for its team id:
+  /// they live in the preferences, read by the caller).
+  Future<YouthMatchSetup?> matchSetup(
+    int careerId,
+    int fixtureId, {
+    SetPieceTakers takers = noSetPieceTakers,
+  }) async {
     final career = await _ref.read(careerRepositoryProvider).byId(careerId);
     final f = await _repo.byId(fixtureId);
     if (career == null || f == null || f.played) return null;
@@ -398,6 +405,17 @@ class YouthSeasonService {
     // slot roles and arrows, as the senior match reads its tactic: the
     // engine and the Pitch view place each man by his slot.
     final full = side.xi.length == 11;
+    // The side's own set-piece and throw-in takers, as its Tactics screen
+    // names them (bound to its team id, never the senior side's), each only
+    // while he is in this eleven; else the engine's own pick. Until
+    // 2026-12-27 none was handed over, so the live screen's takers read
+    // "automatic" whatever the side had named.
+    final onPitch = {for (final p in side.xi) p.id};
+    int? inXi(int? id) => id != null && onPitch.contains(id) ? id : null;
+    final throwIn = await DriftTacticsRepository(
+      _ref.read(appDatabaseProvider),
+      team: mine,
+    ).throwInTaker(careerId);
     final his = MatchTeam(
       nationId: mine,
       xi: side.xi,
@@ -407,6 +425,11 @@ class YouthSeasonService {
       switches: full ? tactic.switches : SlotSwitches.none,
       slotRoles: full ? tactic.roles : SlotRoles.none,
       arrows: full ? tactic.arrows : SlotArrows.none,
+      penaltyTakerId: inXi(takers.penalty),
+      cornerTakerId: inXi(takers.corner),
+      freeKickTakerId: inXi(takers.freeKick),
+      throwInStyle: tactic.throwInStyle,
+      throwInTakerId: inXi(throwIn),
     );
     final them = MatchTeam(
       nationId: opponentTeam,
