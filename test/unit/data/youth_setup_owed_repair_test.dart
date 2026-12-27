@@ -23,12 +23,13 @@ void main() {
   );
 
   Future<Set<int>> owed(AppDatabase db) async => {
-    for (final r in await db
-        .customSelect(
-          'SELECT career_id FROM draws_watched '
-          "WHERE cycle = 0 AND kind = 'youthSetupDue'",
-        )
-        .get())
+    for (final r
+        in await db
+            .customSelect(
+              'SELECT career_id FROM draws_watched '
+              "WHERE cycle = 0 AND kind = 'youthSetupDue'",
+            )
+            .get())
       r.read<int>('career_id'),
   };
 

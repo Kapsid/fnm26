@@ -83,7 +83,9 @@ void main() {
     expect(find.byType(HostTag), findsOneWidget);
     expect(
       find.descendant(
-        of: find.ancestor(of: find.text('N2'), matching: find.byType(Row)).first,
+        of: find
+            .ancestor(of: find.text('N2'), matching: find.byType(Row))
+            .first,
         matching: find.byType(HostTag),
       ),
       findsOneWidget,

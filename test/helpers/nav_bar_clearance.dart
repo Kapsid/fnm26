@@ -85,8 +85,8 @@ List<String> controlsUnderNavBar(WidgetTester tester, double bar) {
     if (rect.right <= 0 || rect.left >= screen.width) continue;
     // The visible part of it, and whether a tap there reaches it.
     final x = rect.center.dx.clamp(1.0, screen.width - 1);
-    final y = (math.max(rect.top, 0) + math.min(rect.bottom, screen.height)) /
-        2;
+    final y =
+        (math.max(rect.top, 0) + math.min(rect.bottom, screen.height)) / 2;
     final hit = HitTestResult();
     tester.binding.hitTestInView(hit, Offset(x, y), view.viewId);
     if (!hit.path.any((e) => identical(e.target, box))) continue;

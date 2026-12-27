@@ -447,11 +447,10 @@ void main() {
       final cycle = await comp.cycleFixtures(id, 0);
       final lastQualifier = [
         for (final f in cycle.fixtures)
-          if (cycle.competitions[f.competitionId]
-              case (
-                kind: CompetitionKind.continentalQualifying,
-                confederation: europe,
-              ))
+          if (cycle.competitions[f.competitionId] case (
+            kind: CompetitionKind.continentalQualifying,
+            confederation: europe,
+          ))
             f.date,
       ].reduce((a, b) => a.isAfter(b) ? a : b);
       expect(drawnOn, lastQualifier);

@@ -191,8 +191,7 @@ void main() {
   // Its governing body's initials, in capitals only (a Danish "kok" is a
   // cook).
   final olympicBody = RegExp(r'\bIOC\b|\bМОК\b|\bCIO\b');
-  bool namesOlympic(String s) =>
-      olympic.hasMatch(s) || olympicBody.hasMatch(s);
+  bool namesOlympic(String s) => olympic.hasMatch(s) || olympicBody.hasMatch(s);
 
   for (final file in Directory('lib/l10n').listSync().whereType<File>().where(
     (f) => f.path.endsWith('.arb'),

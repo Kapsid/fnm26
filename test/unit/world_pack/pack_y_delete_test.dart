@@ -82,10 +82,13 @@ void main() {
         yAccounts: const {fan: 'Harry Elsewhere'},
       );
       expect(p.asWritten.formatVersion, 11);
-      expect(p.asWritten.toJson()['removedYAccounts'], [
-        fan,
-        YFeed.theWire.displayName,
-      ]..sort());
+      expect(
+        p.asWritten.toJson()['removedYAccounts'],
+        [
+          fan,
+          YFeed.theWire.displayName,
+        ]..sort(),
+      );
       final back = roundTrip(p);
       expect(back, p);
       expect(back.removedYAccounts, {fan, YFeed.theWire.displayName});
@@ -239,10 +242,13 @@ void main() {
     });
 
     test('a player sharing a deleted name still posts', () {
-      final out = YFeed.withoutRemoved((
-        posts: [post(fan, voice: YVoice.player)],
-        reserveFrom: null,
-      ), {fan});
+      final out = YFeed.withoutRemoved(
+        (
+          posts: [post(fan, voice: YVoice.player)],
+          reserveFrom: null,
+        ),
+        {fan},
+      );
       expect(out.posts, hasLength(1));
     });
   });

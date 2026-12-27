@@ -171,7 +171,6 @@ class _Screen {
   }
 }
 
-
 /// A lab match with extra time.
 LabMatch _extraTimeMatch() {
   for (var seed = 0; seed < 300; seed += 3) {
