@@ -11955,9 +11955,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get campaignStars3Grudge => 'І двічі її обіграти';
 
   @override
-  String get campaignFree => 'Безкоштовно';
-
-  @override
   String get campaignStart => 'Почати';
 
   @override
@@ -13302,15 +13299,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Дійти до півфіналу';
 
   @override
-  String get campaignSectionOneCycle => 'Один цикл';
-
-  @override
-  String get campaignSectionShort => 'Кілька циклів';
-
-  @override
-  String get campaignSectionLong => 'Довга дистанція';
-
-  @override
   String get campaignFilterAll => 'Усі';
 
   @override
@@ -13324,6 +13312,92 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Тут поки немає кампаній.';
+
+  @override
+  String get campaignNew => 'Нове';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Невизнані нації';
+
+  @override
+  String get campaignCategoryStory => 'Справжні країни, особлива історія';
+
+  @override
+  String get campaignFilterCategory => 'Категорія';
+
+  @override
+  String get campaignFilterLength => 'Тривалість';
+
+  @override
+  String get campaignFilterDifficulty => 'Складність';
+
+  @override
+  String get campaignFilterContinent => 'Континент';
+
+  @override
+  String get campaignFilterStatus => 'Статус';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to циклу',
+      many: '$from–$to циклів',
+      few: '$from–$to цикли',
+      one: '$from–$to цикл',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ циклу',
+      many: '$count+ циклів',
+      few: '$count+ цикли',
+      one: '$count+ цикл',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count кампанії',
+      many: '$count кампаній',
+      few: '$count кампанії',
+      one: '$count кампанія',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Сортування: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Спершу нові';
+
+  @override
+  String get campaignSortTitle => 'Назва';
+
+  @override
+  String get campaignSortLength => 'Спершу короткі';
+
+  @override
+  String get campaignContinueRun => 'Продовжити';
+
+  @override
+  String get campaignFiltersClear => 'Скинути фільтри';
+
+  @override
+  String get campaignsAbout => 'Про кампанії';
 
   @override
   String campaignStarsEarned(int count) {

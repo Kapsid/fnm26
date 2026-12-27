@@ -11590,9 +11590,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get campaignStars3Grudge => 'Dan kalahkan mereka dua kali';
 
   @override
-  String get campaignFree => 'Gratis';
-
-  @override
   String get campaignStart => 'Mulai';
 
   @override
@@ -12927,15 +12924,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Capai semifinal';
 
   @override
-  String get campaignSectionOneCycle => 'Satu siklus';
-
-  @override
-  String get campaignSectionShort => 'Beberapa siklus';
-
-  @override
-  String get campaignSectionLong => 'Jangka panjang';
-
-  @override
   String get campaignFilterAll => 'Semua';
 
   @override
@@ -12949,6 +12937,83 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Belum ada kampanye di sini.';
+
+  @override
+  String get campaignNew => 'Baru';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Bangsa tak diakui';
+
+  @override
+  String get campaignCategoryStory => 'Negara nyata, kisah istimewa';
+
+  @override
+  String get campaignFilterCategory => 'Kategori';
+
+  @override
+  String get campaignFilterLength => 'Durasi';
+
+  @override
+  String get campaignFilterDifficulty => 'Kesulitan';
+
+  @override
+  String get campaignFilterContinent => 'Benua';
+
+  @override
+  String get campaignFilterStatus => 'Status';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to siklus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ siklus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kampanye',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Urutkan: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Terbaru';
+
+  @override
+  String get campaignSortTitle => 'Nama';
+
+  @override
+  String get campaignSortLength => 'Terpendek dulu';
+
+  @override
+  String get campaignContinueRun => 'Lanjutkan';
+
+  @override
+  String get campaignFiltersClear => 'Hapus filter';
+
+  @override
+  String get campaignsAbout => 'Tentang kampanye';
 
   @override
   String campaignStarsEarned(int count) {

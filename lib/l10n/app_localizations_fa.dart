@@ -11677,9 +11677,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get campaignStars3Grudge => 'و دو بار شکستشان دهید';
 
   @override
-  String get campaignFree => 'رایگان';
-
-  @override
   String get campaignStart => 'شروع';
 
   @override
@@ -13012,15 +13009,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get campaignStars3HomeSoil => 'رسیدن به نیمه‌نهایی';
 
   @override
-  String get campaignSectionOneCycle => 'یک دوره';
-
-  @override
-  String get campaignSectionShort => 'چند دوره';
-
-  @override
-  String get campaignSectionLong => 'مسیر طولانی';
-
-  @override
   String get campaignFilterAll => 'همه';
 
   @override
@@ -13034,6 +13022,86 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'هنوز ماموریتی اینجا نیست.';
+
+  @override
+  String get campaignNew => 'جدید';
+
+  @override
+  String get campaignCategoryUnrecognised => 'ملت‌های به‌رسمیت‌شناخته‌نشده';
+
+  @override
+  String get campaignCategoryStory => 'ملت‌های واقعی، داستان ویژه';
+
+  @override
+  String get campaignFilterCategory => 'دسته';
+
+  @override
+  String get campaignFilterLength => 'مدت';
+
+  @override
+  String get campaignFilterDifficulty => 'سختی';
+
+  @override
+  String get campaignFilterContinent => 'قاره';
+
+  @override
+  String get campaignFilterStatus => 'وضعیت';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to دوره',
+      one: '$from–$to دوره',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ دوره',
+      one: '$count+ دوره',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ماموریت',
+      one: '1 ماموریت',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'مرتب‌سازی: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'جدیدترین';
+
+  @override
+  String get campaignSortTitle => 'نام';
+
+  @override
+  String get campaignSortLength => 'کوتاه‌ترین اول';
+
+  @override
+  String get campaignContinueRun => 'ادامه';
+
+  @override
+  String get campaignFiltersClear => 'پاک کردن فیلترها';
+
+  @override
+  String get campaignsAbout => 'درباره ماموریت‌ها';
 
   @override
   String campaignStarsEarned(int count) {

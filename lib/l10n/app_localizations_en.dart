@@ -11705,9 +11705,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get campaignStars3Grudge => 'And beat them twice';
 
   @override
-  String get campaignFree => 'Free';
-
-  @override
   String get campaignStart => 'Start';
 
   @override
@@ -13045,15 +13042,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Reach the semi-final';
 
   @override
-  String get campaignSectionOneCycle => 'One cycle';
-
-  @override
-  String get campaignSectionShort => 'A few cycles';
-
-  @override
-  String get campaignSectionLong => 'The long haul';
-
-  @override
   String get campaignFilterAll => 'All';
 
   @override
@@ -13067,6 +13055,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'No campaigns here yet.';
+
+  @override
+  String get campaignNew => 'New';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Unrecognised nations';
+
+  @override
+  String get campaignCategoryStory => 'Real nations, special story';
+
+  @override
+  String get campaignFilterCategory => 'Category';
+
+  @override
+  String get campaignFilterLength => 'Length';
+
+  @override
+  String get campaignFilterDifficulty => 'Difficulty';
+
+  @override
+  String get campaignFilterContinent => 'Continent';
+
+  @override
+  String get campaignFilterStatus => 'Status';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to cycles',
+      one: '$from–$to cycle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ cycles',
+      one: '$count+ cycle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count campaigns',
+      one: '1 campaign',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Sort: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Newest';
+
+  @override
+  String get campaignSortTitle => 'Name';
+
+  @override
+  String get campaignSortLength => 'Shortest first';
+
+  @override
+  String get campaignContinueRun => 'Continue';
+
+  @override
+  String get campaignFiltersClear => 'Clear filters';
+
+  @override
+  String get campaignsAbout => 'About campaigns';
 
   @override
   String campaignStarsEarned(int count) {

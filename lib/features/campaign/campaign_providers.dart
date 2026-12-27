@@ -1044,6 +1044,8 @@ class CampaignService {
       await _ref.read(careerServiceProvider).delete(career.id);
       rethrow;
     }
+    // The list's New badge goes once the campaign has been started.
+    await _ref.read(campaignRecordStoreProvider).markStarted(def.id);
     _ref
       ..invalidate(savesProvider)
       ..invalidate(campaignRunsProvider);

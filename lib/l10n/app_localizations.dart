@@ -18004,12 +18004,6 @@ abstract class AppLocalizations {
   /// **'And beat them twice'**
   String get campaignStars3Grudge;
 
-  /// Badge on a campaign that costs nothing.
-  ///
-  /// In en, this message translates to:
-  /// **'Free'**
-  String get campaignFree;
-
   /// Button starting a campaign.
   ///
   /// In en, this message translates to:
@@ -19923,24 +19917,6 @@ abstract class AppLocalizations {
   /// **'Reach the semi-final'**
   String get campaignStars3HomeSoil;
 
-  /// Campaigns list: section heading for the campaigns that last one cycle. Short.
-  ///
-  /// In en, this message translates to:
-  /// **'One cycle'**
-  String get campaignSectionOneCycle;
-
-  /// Campaigns list: section heading for the campaigns of two to four cycles. Short.
-  ///
-  /// In en, this message translates to:
-  /// **'A few cycles'**
-  String get campaignSectionShort;
-
-  /// Campaigns list: section heading for the long campaigns (five cycles or more). Short.
-  ///
-  /// In en, this message translates to:
-  /// **'The long haul'**
-  String get campaignSectionLong;
-
   /// Campaigns list: filter chip showing every campaign. Very short.
   ///
   /// In en, this message translates to:
@@ -19970,6 +19946,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No campaigns here yet.'**
   String get campaignFilterEmpty;
+
+  /// Campaigns list: the badge on a campaign added in this version and not started yet, the heading of their section, and the Category filter's choice of them. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get campaignNew;
+
+  /// Campaigns list: section heading and Category filter choice for the campaigns played with a nation the real world's football leaves out (historic, hypothetical or not recognised). Never name a governing body.
+  ///
+  /// In en, this message translates to:
+  /// **'Unrecognised nations'**
+  String get campaignCategoryUnrecognised;
+
+  /// Campaigns list: section heading and Category filter choice for the campaigns played with a real nation, in a story of their own.
+  ///
+  /// In en, this message translates to:
+  /// **'Real nations, special story'**
+  String get campaignCategoryStory;
+
+  /// Campaigns list: the filter by kind of campaign (New, unrecognised nations, real nations). Chip label, short.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get campaignFilterCategory;
+
+  /// Campaigns list: the filter by how many cycles a campaign lasts. Chip label, short.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get campaignFilterLength;
+
+  /// Campaigns list: the filter by difficulty. Chip label, short.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty'**
+  String get campaignFilterDifficulty;
+
+  /// Campaigns list: the filter by the continent the campaign's nation plays on. Chip label, short.
+  ///
+  /// In en, this message translates to:
+  /// **'Continent'**
+  String get campaignFilterContinent;
+
+  /// Campaigns list: the filter by the manager's progress (not played, in progress, completed). Chip label, short.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get campaignFilterStatus;
+
+  /// Campaigns list: a Length filter choice, the campaigns lasting from {from} to {to} cycles (one cycle is four years).
+  ///
+  /// In en, this message translates to:
+  /// **'{to, plural, one{{from}–{to} cycle} other{{from}–{to} cycles}}'**
+  String campaignLengthBetween(int from, int to);
+
+  /// Campaigns list: a Length filter choice, the campaigns lasting {count} cycles or more.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count}+ cycle} other{{count}+ cycles}}'**
+  String campaignLengthAtLeast(int count);
+
+  /// Campaigns list: how many campaigns the filters let through, above the list.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 campaign} other{{count} campaigns}}'**
+  String campaignCount(int count);
+
+  /// Campaigns list: the order control, with the current order ({order}, e.g. Newest).
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: {order}'**
+  String campaignSortBy(String order);
+
+  /// Campaigns list order: the most recently added campaigns first.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get campaignSortNewest;
+
+  /// Campaigns list order: alphabetical by campaign name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get campaignSortTitle;
+
+  /// Campaigns list order: the campaigns with the fewest cycles first.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortest first'**
+  String get campaignSortLength;
+
+  /// Campaigns list: the row on top that resumes the campaign run played last. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get campaignContinueRun;
+
+  /// Campaigns list: button that resets every filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get campaignFiltersClear;
+
+  /// Campaigns list: tooltip of the info button, and the title of the dialog that explains what campaigns are.
+  ///
+  /// In en, this message translates to:
+  /// **'About campaigns'**
+  String get campaignsAbout;
 
   /// Campaigns list tile, read by a screen reader: how many stars the best finished run earned.
   ///

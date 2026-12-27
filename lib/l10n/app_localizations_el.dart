@@ -11748,9 +11748,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get campaignStars3Grudge => 'Και νίκη δύο φορές επί της Αλβανίας';
 
   @override
-  String get campaignFree => 'Δωρεάν';
-
-  @override
   String get campaignStart => 'Έναρξη';
 
   @override
@@ -13094,15 +13091,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Πρόκριση στους ημιτελικούς';
 
   @override
-  String get campaignSectionOneCycle => 'Ένας κύκλος';
-
-  @override
-  String get campaignSectionShort => 'Λίγοι κύκλοι';
-
-  @override
-  String get campaignSectionLong => 'Μακρύς δρόμος';
-
-  @override
   String get campaignFilterAll => 'Όλες';
 
   @override
@@ -13116,6 +13104,86 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Δεν υπάρχουν ακόμη εκστρατείες εδώ.';
+
+  @override
+  String get campaignNew => 'Νέο';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Μη αναγνωρισμένα έθνη';
+
+  @override
+  String get campaignCategoryStory => 'Πραγματικά έθνη, ξεχωριστή ιστορία';
+
+  @override
+  String get campaignFilterCategory => 'Κατηγορία';
+
+  @override
+  String get campaignFilterLength => 'Διάρκεια';
+
+  @override
+  String get campaignFilterDifficulty => 'Δυσκολία';
+
+  @override
+  String get campaignFilterContinent => 'Ήπειρος';
+
+  @override
+  String get campaignFilterStatus => 'Κατάσταση';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to κύκλοι',
+      one: '$from–$to κύκλος',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ κύκλοι',
+      one: '$count+ κύκλος',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count εκστρατείες',
+      one: '1 εκστρατεία',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Ταξινόμηση: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Νεότερες';
+
+  @override
+  String get campaignSortTitle => 'Όνομα';
+
+  @override
+  String get campaignSortLength => 'Πρώτα οι συντομότερες';
+
+  @override
+  String get campaignContinueRun => 'Συνέχεια';
+
+  @override
+  String get campaignFiltersClear => 'Καθαρισμός φίλτρων';
+
+  @override
+  String get campaignsAbout => 'Σχετικά με τις εκστρατείες';
 
   @override
   String campaignStarsEarned(int count) {

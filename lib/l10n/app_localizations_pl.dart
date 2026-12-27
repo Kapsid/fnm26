@@ -11803,9 +11803,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get campaignStars3Grudge => 'I pokonać ją dwa razy';
 
   @override
-  String get campaignFree => 'Za darmo';
-
-  @override
   String get campaignStart => 'Zacznij';
 
   @override
@@ -13150,15 +13147,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Dojść do półfinału';
 
   @override
-  String get campaignSectionOneCycle => 'Jeden cykl';
-
-  @override
-  String get campaignSectionShort => 'Kilka cykli';
-
-  @override
-  String get campaignSectionLong => 'Na długi dystans';
-
-  @override
   String get campaignFilterAll => 'Wszystkie';
 
   @override
@@ -13172,6 +13160,92 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Na razie nie ma tu kampanii.';
+
+  @override
+  String get campaignNew => 'Nowe';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Nieuznawane narody';
+
+  @override
+  String get campaignCategoryStory => 'Prawdziwe narody, wyjątkowa historia';
+
+  @override
+  String get campaignFilterCategory => 'Kategoria';
+
+  @override
+  String get campaignFilterLength => 'Długość';
+
+  @override
+  String get campaignFilterDifficulty => 'Trudność';
+
+  @override
+  String get campaignFilterContinent => 'Kontynent';
+
+  @override
+  String get campaignFilterStatus => 'Status';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to cyklu',
+      many: '$from–$to cykli',
+      few: '$from–$to cykle',
+      one: '$from–$to cykl',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ cyklu',
+      many: '$count+ cykli',
+      few: '$count+ cykle',
+      one: '$count+ cykl',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kampanii',
+      many: '$count kampanii',
+      few: '$count kampanie',
+      one: '1 kampania',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Sortuj: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Najnowsze';
+
+  @override
+  String get campaignSortTitle => 'Nazwa';
+
+  @override
+  String get campaignSortLength => 'Najkrótsze najpierw';
+
+  @override
+  String get campaignContinueRun => 'Kontynuuj';
+
+  @override
+  String get campaignFiltersClear => 'Wyczyść filtry';
+
+  @override
+  String get campaignsAbout => 'O kampaniach';
 
   @override
   String campaignStarsEarned(int count) {
