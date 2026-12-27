@@ -20600,6 +20600,25 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'پیراهن';
 
   @override
+  String get pitchReplay => 'بازپخش';
+
+  @override
+  String get settingsAutoReplayLabel => 'بازپخش خودکار';
+
+  @override
+  String get settingsAutoReplayOff => 'خاموش';
+
+  @override
+  String get settingsAutoReplayGoals => 'فقط گل‌ها';
+
+  @override
+  String get settingsAutoReplayChances => 'گل‌ها و موقعیت‌های بزرگ';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'پس از گل یا موقعیت بزرگ، دکمهٔ بازپخش همیشه چند ثانیه نمایش داده می‌شود.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'صندلی‌های خالی در $stadium';
   }

@@ -20783,6 +20783,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Trikots';
 
   @override
+  String get pitchReplay => 'Wiederholung';
+
+  @override
+  String get settingsAutoReplayLabel => 'Automatische Wiederholungen';
+
+  @override
+  String get settingsAutoReplayOff => 'Aus';
+
+  @override
+  String get settingsAutoReplayGoals => 'Nur Tore';
+
+  @override
+  String get settingsAutoReplayChances => 'Tore und Großchancen';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Nach einem Tor oder einer Großchance erscheint immer für ein paar Sekunden eine Wiederholungstaste.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Leere Plätze in $stadium';
   }

@@ -20701,6 +20701,25 @@ class AppLocalizationsFi extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Paidat';
 
   @override
+  String get pitchReplay => 'Uusinta';
+
+  @override
+  String get settingsAutoReplayLabel => 'Automaattiset uusinnat';
+
+  @override
+  String get settingsAutoReplayOff => 'Pois';
+
+  @override
+  String get settingsAutoReplayGoals => 'Vain maalit';
+
+  @override
+  String get settingsAutoReplayChances => 'Maalit ja isot paikat';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Maalin tai ison paikan jälkeen uusintapainike näkyy aina muutaman sekunnin.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Tyhjiä paikkoja: $stadium';
   }

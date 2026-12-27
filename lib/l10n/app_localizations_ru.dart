@@ -20891,6 +20891,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Футболки';
 
   @override
+  String get pitchReplay => 'Повтор';
+
+  @override
+  String get settingsAutoReplayLabel => 'Автоматические повторы';
+
+  @override
+  String get settingsAutoReplayOff => 'Выключены';
+
+  @override
+  String get settingsAutoReplayGoals => 'Только голы';
+
+  @override
+  String get settingsAutoReplayChances => 'Голы и опасные моменты';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'После гола или опасного момента кнопка повтора всегда появляется на несколько секунд.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Пустые места на стадионе $stadium';
   }

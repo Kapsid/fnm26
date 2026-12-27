@@ -20470,6 +20470,25 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Áo đấu';
 
   @override
+  String get pitchReplay => 'Phát lại';
+
+  @override
+  String get settingsAutoReplayLabel => 'Tự động phát lại';
+
+  @override
+  String get settingsAutoReplayOff => 'Tắt';
+
+  @override
+  String get settingsAutoReplayGoals => 'Chỉ bàn thắng';
+
+  @override
+  String get settingsAutoReplayChances => 'Bàn thắng và cơ hội lớn';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Sau bàn thắng hoặc cơ hội lớn, nút phát lại luôn hiện trong vài giây.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Ghế trống tại $stadium';
   }

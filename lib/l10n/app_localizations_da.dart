@@ -20623,6 +20623,25 @@ class AppLocalizationsDa extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Trøjer';
 
   @override
+  String get pitchReplay => 'Gentagelse';
+
+  @override
+  String get settingsAutoReplayLabel => 'Automatiske gentagelser';
+
+  @override
+  String get settingsAutoReplayOff => 'Fra';
+
+  @override
+  String get settingsAutoReplayGoals => 'Kun mål';
+
+  @override
+  String get settingsAutoReplayChances => 'Mål og store chancer';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Efter et mål eller en stor chance vises der altid en gentagelsesknap i nogle sekunder.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Tomme pladser på $stadium';
   }

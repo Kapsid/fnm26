@@ -80,8 +80,10 @@ import 'package:fnm/features/match/pitch/pitch_commentary.dart';
 import 'package:fnm/features/match/pitch/pitch_match_view.dart';
 import 'package:fnm/features/match/pitch/pitch_mode_controller.dart';
 import 'package:fnm/features/match/pitch/pitch_playback.dart';
+import 'package:fnm/features/match/pitch/pitch_replay.dart';
 import 'package:fnm/features/match/pitch/pitch_view_button.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
+import 'package:fnm/features/match/pitch/replay_overlay.dart';
 import 'package:fnm/features/match/pitch/shootout_stage.dart';
 import 'package:fnm/features/match/same_day_providers.dart';
 import 'package:fnm/features/match/score_bug_theme.dart';
@@ -201,6 +203,7 @@ class MatchScreen extends ConsumerStatefulWidget {
 @visibleForTesting
 abstract interface class MatchScreenProbe {
   PitchModeController get pitchMode;
+  PitchReplayController get replays;
   MatchResult? get result;
   MatchViewMode? get mode;
 
@@ -420,6 +423,10 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   /// Made in [initState], so [dispose] never has to reach for `ref`.
   late final PitchModeController _pc;
 
+  /// The Pitch view's replays (see [PitchReplayController]): while one is
+  /// on, the match's own clock is held.
+  late final PitchReplayController _replays;
+
   /// Watches the app going to the background and back (see [_inForeground]).
   late final AppLifecycleListener _lifecycle;
 
@@ -473,6 +480,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
 
   @override
   PitchModeController get pitchMode => _pc;
+  @override
+  PitchReplayController get replays => _replays;
   @override
   MatchResult? get result => _result;
   @override
@@ -584,6 +593,10 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       inPlace: ref.read(pitchPlaybackInPlaceProvider),
       onTick: _onPitchClock,
     );
+    _replays = PitchReplayController(vsync: this, onEnded: _syncPitchClock)
+      ..addListener(() {
+        if (mounted) setState(() {});
+      });
     _lifecycle = AppLifecycleListener(onStateChange: _onAppState);
     // Restore the playback speed chosen in a previous match this session...
     _speedIdx = ref.read(matchSpeedProvider);
@@ -606,6 +619,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     final front = state == AppLifecycleState.resumed;
     if (front == _inForeground) return;
     _inForeground = front;
+    _replays.hold(away: !front);
     _syncPitchClock();
   }
 
@@ -635,6 +649,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     _redTimer?.cancel();
     _elsewhereTimer?.cancel();
     _stage?.dispose();
+    _replays.dispose();
     _pc.dispose();
     super.dispose();
   }
@@ -808,6 +823,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   /// Stops whichever clock is running.
   void _stopClock() {
     _timer?.cancel();
+    _replays.clear();
     _pitchClock?.pause();
   }
 
@@ -869,6 +885,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   void _whistleFullTime() {
     _whistled = true;
     _playing = false;
+    _replays.clear();
     MatchFeedback.fullTime(ref.read(soundHapticsEnabledProvider));
     // A level knockout that reached the shootout: name the takers first,
     // then reveal the kicks. The order is asked once, and only of a
@@ -1463,6 +1480,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
 
   void _togglePlay() {
     setState(() => _playing = !_playing);
+    if (_replays.replaying) _replays.hold(paused: !_playing);
     _restartTimer();
   }
 
@@ -1540,6 +1558,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   }) async {
     final r = _result;
     if (r == null || _pc.isCurrentFor(r, _speedIdx)) return;
+    _replays.clear();
     final stadium = _pc.stadium ??= pitchStadiumForPreview(
       preview,
       weather: ref.read(pitchForcedWeatherProvider),
@@ -1676,6 +1695,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
         _inForeground &&
         !_pc.building &&
         _goalFlash == null &&
+        !_replays.replaying &&
         !_atInterval &&
         !_clockDone;
     if (go) {
@@ -1683,6 +1703,21 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     } else {
       c.pause();
     }
+  }
+
+  /// Plays [m] again on the pitch, the match held meanwhile.
+  void _replay(ReplayMoment m) {
+    final ready = _pitchViewKey.currentState?.ready.value ?? false;
+    if (!_onPitch || !ready || _whistled || _pc.building) return;
+    final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    if (_replays.start(m, secondLook: !still)) _syncPitchClock();
+  }
+
+  /// Plays goal [e] again, or null when the pitch has no replay of it now.
+  VoidCallback? _replayOf(MatchEvent e) {
+    if (!_onPitch || _whistled || _atInterval) return null;
+    final m = _replays.goalOf(_keyOf(e));
+    return m == null ? null : () => _replay(m);
   }
 
   /// Every tick of the Pitch clock.
@@ -1722,6 +1757,16 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     _syncPitchState(announce: true);
     if (whistle != null && !_checkHalfTime()) _checkExtraTimeBreaks();
     if (clock.finished && !_whistled) setState(_whistleFullTime);
+    if (_whistled) return;
+    final again = _replays.onLive(
+      pb,
+      clock.value,
+      ref.read(autoReplayProvider).valueOrNull ?? AutoReplay.off,
+    );
+    // Not over a goal flash, an interval or the squad opened on an injury.
+    if (again != null && _playing && !_atInterval && _goalFlash == null) {
+      _replay(again);
+    }
   }
 
   /// Reads the minute, the added minute and what is still to show off the
@@ -2204,6 +2249,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
 
   Future<void> _openTactics(MatchPreview preview) async {
     final wasPlaying = _playing;
+    _replays.clear();
     if (_playing) _togglePlay();
     final team = _playerTeam(preview);
     // So the manager can see who's tiring when choosing a substitution.
@@ -3287,9 +3333,12 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                           level: ref.watch(retroFilterProvider),
                           child: PitchMatchView(
                             key: _pitchViewKey,
-                            script: pb.script,
+                            // A replay draws earlier seconds on its own
+                            // clock, the live one standing still.
+                            script: _replays.script ?? pb.script,
                             stadium: stadium,
-                            clock: clock,
+                            clock: _replays.clock ?? clock,
+                            replay: _replays.show,
                             names: _pc.names,
                             onReady: _syncPitchClock,
                             shootout: _stage,
@@ -3301,6 +3350,13 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                               away: awayScore + reviewedAway,
                             ),
                             atmosphere: atmosphere,
+                          ),
+                        ),
+                        // A goal or a big chance played again.
+                        Positioned.fill(
+                          child: ReplayOverlay(
+                            replays: _replays,
+                            onReplay: _replay,
                           ),
                         ),
                         // The view's own settings (Classic or Immersive,
@@ -3399,8 +3455,16 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                       : _GoalsPanel(
                           homeCode: code(homeId),
                           awayCode: code(awayId),
-                          home: homeScorers,
-                          away: awayScorers,
+                          home: [
+                            for (final e in goalsSoFar)
+                              if (e.teamNationId == homeId)
+                                (text: goalLine(e), replay: _replayOf(e)),
+                          ],
+                          away: [
+                            for (final e in goalsSoFar)
+                              if (e.teamNationId != homeId)
+                                (text: goalLine(e), replay: _replayOf(e)),
+                          ],
                         ),
                   pitch: _livePitch(preview, r),
                   pitchView: _onPitch ? pitchSurface : null,

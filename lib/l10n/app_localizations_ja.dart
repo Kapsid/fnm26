@@ -19878,6 +19878,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'ユニフォーム';
 
   @override
+  String get pitchReplay => 'リプレイ';
+
+  @override
+  String get settingsAutoReplayLabel => '自動リプレイ';
+
+  @override
+  String get settingsAutoReplayOff => 'オフ';
+
+  @override
+  String get settingsAutoReplayGoals => 'ゴールのみ';
+
+  @override
+  String get settingsAutoReplayChances => 'ゴールと決定機';
+
+  @override
+  String get settingsAutoReplayHint => 'ゴールや決定機のあとは、設定にかかわらずリプレイボタンが数秒間表示されます。';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return '$stadiumに空席';
   }

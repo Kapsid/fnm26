@@ -20821,6 +20821,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Maillots';
 
   @override
+  String get pitchReplay => 'Ralenti';
+
+  @override
+  String get settingsAutoReplayLabel => 'Ralentis automatiques';
+
+  @override
+  String get settingsAutoReplayOff => 'Désactivés';
+
+  @override
+  String get settingsAutoReplayGoals => 'Buts seulement';
+
+  @override
+  String get settingsAutoReplayChances => 'Buts et grosses occasions';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Après un but ou une grosse occasion, un bouton de ralenti s\'affiche toujours quelques secondes.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Des places vides à $stadium';
   }

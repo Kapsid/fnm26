@@ -20613,6 +20613,25 @@ class AppLocalizationsSv extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Tröjor';
 
   @override
+  String get pitchReplay => 'Repris';
+
+  @override
+  String get settingsAutoReplayLabel => 'Automatiska repriser';
+
+  @override
+  String get settingsAutoReplayOff => 'Av';
+
+  @override
+  String get settingsAutoReplayGoals => 'Bara mål';
+
+  @override
+  String get settingsAutoReplayChances => 'Mål och stora chanser';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Efter ett mål eller en stor chans visas alltid en reprisknapp i några sekunder.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Tomma platser på $stadium';
   }

@@ -20570,6 +20570,25 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Mezek';
 
   @override
+  String get pitchReplay => 'Visszajátszás';
+
+  @override
+  String get settingsAutoReplayLabel => 'Automatikus visszajátszás';
+
+  @override
+  String get settingsAutoReplayOff => 'Ki';
+
+  @override
+  String get settingsAutoReplayGoals => 'Csak gólok';
+
+  @override
+  String get settingsAutoReplayChances => 'Gólok és nagy helyzetek';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Gól vagy nagy helyzet után mindig megjelenik néhány másodpercre a visszajátszás gomb.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Üres helyek: $stadium';
   }

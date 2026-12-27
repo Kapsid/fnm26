@@ -21055,6 +21055,25 @@ class AppLocalizationsRo extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Tricouri';
 
   @override
+  String get pitchReplay => 'Reluare';
+
+  @override
+  String get settingsAutoReplayLabel => 'Reluări automate';
+
+  @override
+  String get settingsAutoReplayOff => 'Dezactivate';
+
+  @override
+  String get settingsAutoReplayGoals => 'Doar goluri';
+
+  @override
+  String get settingsAutoReplayChances => 'Goluri și ocazii mari';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'După un gol sau o ocazie mare apare întotdeauna, pentru câteva secunde, un buton de reluare.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Locuri goale pe $stadium';
   }

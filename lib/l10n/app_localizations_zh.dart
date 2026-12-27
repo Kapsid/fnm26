@@ -19881,6 +19881,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsPitchPlayersShirts => '球衣';
 
   @override
+  String get pitchReplay => '回放';
+
+  @override
+  String get settingsAutoReplayLabel => '自动回放';
+
+  @override
+  String get settingsAutoReplayOff => '关闭';
+
+  @override
+  String get settingsAutoReplayGoals => '仅进球';
+
+  @override
+  String get settingsAutoReplayChances => '进球和绝佳机会';
+
+  @override
+  String get settingsAutoReplayHint => '进球或绝佳机会之后，回放按钮总会显示几秒钟。';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return '$stadium空座多';
   }

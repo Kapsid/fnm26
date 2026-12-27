@@ -20728,6 +20728,25 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Maglie';
 
   @override
+  String get pitchReplay => 'Replay';
+
+  @override
+  String get settingsAutoReplayLabel => 'Replay automatici';
+
+  @override
+  String get settingsAutoReplayOff => 'Disattivati';
+
+  @override
+  String get settingsAutoReplayGoals => 'Solo gol';
+
+  @override
+  String get settingsAutoReplayChances => 'Gol e grandi occasioni';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Dopo un gol o una grande occasione compare sempre per qualche secondo il pulsante del replay.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Posti vuoti a $stadium';
   }

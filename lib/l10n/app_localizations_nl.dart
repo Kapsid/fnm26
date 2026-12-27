@@ -20727,6 +20727,25 @@ class AppLocalizationsNl extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Shirts';
 
   @override
+  String get pitchReplay => 'Herhaling';
+
+  @override
+  String get settingsAutoReplayLabel => 'Automatische herhalingen';
+
+  @override
+  String get settingsAutoReplayOff => 'Uit';
+
+  @override
+  String get settingsAutoReplayGoals => 'Alleen doelpunten';
+
+  @override
+  String get settingsAutoReplayChances => 'Doelpunten en grote kansen';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Na een doelpunt of grote kans verschijnt altijd een paar seconden een herhalingsknop.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Lege stoelen in $stadium';
   }

@@ -20266,6 +20266,25 @@ class AppLocalizationsTh extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'เสื้อ';
 
   @override
+  String get pitchReplay => 'รีเพลย์';
+
+  @override
+  String get settingsAutoReplayLabel => 'รีเพลย์อัตโนมัติ';
+
+  @override
+  String get settingsAutoReplayOff => 'ปิด';
+
+  @override
+  String get settingsAutoReplayGoals => 'เฉพาะประตู';
+
+  @override
+  String get settingsAutoReplayChances => 'ประตูและโอกาสทอง';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'หลังได้ประตูหรือมีโอกาสทอง ปุ่มรีเพลย์จะแสดงสองสามวินาทีเสมอ';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'ที่นั่งว่างที่ $stadium';
   }

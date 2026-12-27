@@ -20609,6 +20609,25 @@ class AppLocalizationsNb extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Drakter';
 
   @override
+  String get pitchReplay => 'Reprise';
+
+  @override
+  String get settingsAutoReplayLabel => 'Automatiske repriser';
+
+  @override
+  String get settingsAutoReplayOff => 'Av';
+
+  @override
+  String get settingsAutoReplayGoals => 'Bare mål';
+
+  @override
+  String get settingsAutoReplayChances => 'Mål og store sjanser';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Etter et mål eller en stor sjanse vises alltid en repriseknapp i noen sekunder.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Tomme seter på $stadium';
   }
