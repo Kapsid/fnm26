@@ -2521,8 +2521,7 @@ class SeasonService implements LiveMatchSeason {
   /// Queued behind any running step like one ([_exclusive]): it reads the
   /// caches a step fills.
   /// [ours]'s group as it stood before its day: its sides and every group
-  /// match already played on an earlier day (both from the sides' own
-  /// fixtures, a group being a round robin). Null outside a group.
+  /// match already played on an earlier day. Null outside a group.
   @override
   Future<({List<int> members, List<Fixture> before})?> groupBefore(
     int careerId,
@@ -2536,40 +2535,24 @@ class SeasonService implements LiveMatchSeason {
     final group = ours.groupId;
     if (group == null || ours.round == Rounds.friendly) return null;
     final day = DateTime(ours.date.year, ours.date.month, ours.date.day);
-    bool inGroup(Fixture f) =>
-        f.groupId == group && f.competitionId == ours.competitionId;
-    final mine = [
-      for (final f in await _comp.cycleFixturesForNation(
-        careerId,
-        ours.homeNationId,
-      ))
-        if (inGroup(f)) f,
-    ];
-    final members = <int>{
-      for (final f in mine) ...[f.homeNationId, f.awayNationId],
-    };
+    // The group as the hub's table reads it: a side need not meet every
+    // other (the North America Cup's groups of eight are played in four
+    // rounds), so neither the members nor their results can be told from
+    // one side's own fixtures.
+    final (:members, :fixtures) = await _comp.groupContents(group);
     if (members.length < 3) return null;
-    // One read for every side (oldest first, as each side's own read was),
-    // then taken side by side in the same order as before.
-    final all = await _comp.fixturesForNations(careerId, members);
-    final byId = <int, Fixture>{};
-    for (final n in members) {
-      for (final f in all) {
-        if (f.homeNationId != n && f.awayNationId != n) continue;
-        // Every result the group's table holds but the day's own (those
-        // come in live, from [sameDayResults]): by DAY, not by order, so a
-        // result stored for a fixture dated after ours (a group of five's
-        // bye moves a side's games around the window; a rescheduled game)
-        // is still in the table the hub shows, as here.
-        if (inGroup(f) &&
-            f.hasResult &&
-            f.id != ours.id &&
-            !_sameDay(f.date, day)) {
-          byId[f.id] = f;
-        }
-      }
-    }
-    return (members: members.toList()..sort(), before: byId.values.toList());
+    return (
+      members: members,
+      before: [
+        for (final f in fixtures)
+          // Every result the group's table holds but the day's own (those
+          // come in live, from [sameDayResults]): by DAY, not by order, so a
+          // result stored for a fixture dated after ours (a group of five's
+          // bye moves a side's games around the window; a rescheduled game)
+          // is still in the table the hub shows, as here.
+          if (f.hasResult && f.id != ours.id && !_sameDay(f.date, day)) f,
+      ],
+    );
   }
 
   static bool _sameDay(DateTime a, DateTime b) =>

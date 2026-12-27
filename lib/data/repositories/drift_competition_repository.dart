@@ -1712,6 +1712,11 @@ class DriftCompetitionRepository implements CompetitionRepository {
   );
 
   @override
+  Future<({List<int> members, List<Fixture> fixtures})> groupContents(
+    int groupId,
+  ) async => (await _groupContents([groupId]))[groupId]!;
+
+  @override
   Future<List<FinalsGroupTable>> siblingGroupTables(int groupId) async {
     final group = await (_db.select(
       _db.qualifyingGroups,
