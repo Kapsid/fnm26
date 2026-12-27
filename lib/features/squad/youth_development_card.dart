@@ -34,8 +34,9 @@ typedef YouthDevelopmentView = ({
   Player player,
 
   /// His overall each aging year, oldest first, from his first youth year
-  /// (fifteen) or the save's first year, whichever is later: by age.
-  List<({int age, int overall})> trend,
+  /// (fifteen) or the save's first year, whichever is later: by age, with
+  /// the calendar year each reading belongs to (see [youthTrendYear]).
+  List<({int age, int year, int overall})> trend,
   List<YouthSideLine> sides,
 
   /// His most recent youth match ratings, oldest first (at most five).
@@ -126,15 +127,23 @@ youthDevelopmentViewProvider = FutureProvider.autoDispose
         if (!promoted) return null;
       }
       // The trend: his rating each year as it stood then, and now.
-      final trend = <({int age, int overall})>[];
+      final trend = <({int age, int year, int overall})>[];
       final first = (years - (player.age - YouthPools.minAge)).clamp(0, years);
       for (var y = (years - 6).clamp(first, years); y < years; y++) {
         final then = await at(y);
         if (then != null && then.age >= YouthPools.minAge) {
-          trend.add((age: then.age, overall: then.overall));
+          trend.add((
+            age: then.age,
+            year: youthTrendYear(y),
+            overall: then.overall,
+          ));
         }
       }
-      trend.add((age: player.age, overall: player.overall));
+      trend.add((
+        age: player.age,
+        year: youthTrendYear(years),
+        overall: player.overall,
+      ));
       // Form and knocks: the reports of his nation's youth sides.
       final ratings = <double>[];
       var injuries = 0;
@@ -374,11 +383,20 @@ class YouthDevelopmentCard extends ConsumerWidget {
   }
 }
 
-/// His rating by age, as a row of bars.
+/// The calendar year a development reading at [agingYear] belongs to: an
+/// aging year is applied each December ([CareerService.developmentMonth])
+/// and stands through the following year, so aging year y is the season
+/// `cycleStart.year + y` (the first, from July 2026, is 2026).
+int youthTrendYear(int agingYear) =>
+    CareerService.cycleStart.year + agingYear;
+
+/// His rating by age, as a row of bars, each with its year underneath.
 class _Trend extends StatelessWidget {
   const _Trend({required this.points});
 
-  final List<({int age, int overall})> points;
+  static Key yearKey(int i) => Key('youthDev.trend.year.$i');
+
+  final List<({int age, int year, int overall})> points;
 
   @override
   Widget build(BuildContext context) {
@@ -387,7 +405,7 @@ class _Trend extends StatelessWidget {
     final hi = points.map((p) => p.overall).reduce((a, b) => a > b ? a : b);
     double height(int v) => hi == lo ? 24 : 8 + 24 * (v - lo) / (hi - lo);
     return SizedBox(
-      height: 52,
+      height: 70,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
@@ -403,6 +421,16 @@ class _Trend extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: AppColors.primary.withValues(alpha: 0.6),
                       borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '${p.year}',
+                    key: yearKey(points.indexOf(p)),
+                    maxLines: 1,
+                    style: AppTypography.labelSmall.copyWith(
+                      color: AppColors.outline,
+                      fontSize: 10,
                     ),
                   ),
                 ],
