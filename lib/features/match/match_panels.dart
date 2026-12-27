@@ -2274,17 +2274,23 @@ const double kPitchCommentaryHeight = 44;
 /// that starts on the pitch scrolls the page (the pitch has no drags of its
 /// own). The pitch scrolled out of view is only not painted: it is still
 /// built, so its clock, pauses and goal flash run on exactly as before.
-class PitchModeColumn extends StatelessWidget {
+class PitchModeColumn extends StatefulWidget {
   const PitchModeColumn({
     required this.head,
     required this.pitch,
     required this.under,
     required this.tabBar,
     required this.tabs,
+    this.headOverhang = 0,
     super.key,
   });
 
   final Widget head;
+
+  /// How far something hung under the [head] (a second leg's aggregate tab)
+  /// reaches over the page. The picture runs on beneath it; the tab bar, once
+  /// pinned under the head, stops that much lower.
+  final double headOverhang;
   final Widget pitch;
   final Widget under;
   final Widget tabBar;
@@ -2294,6 +2300,26 @@ class PitchModeColumn extends StatelessWidget {
   static const Key scrollKey = Key('match.pitchModeScroll');
 
   @override
+  State<PitchModeColumn> createState() => _PitchModeColumnState();
+}
+
+class _PitchModeColumnState extends State<PitchModeColumn> {
+  /// How far the page still has to scroll before the tab bar is pinned.
+  final ValueNotifier<double> _toPinned = ValueNotifier(double.infinity);
+
+  @override
+  void dispose() {
+    _toPinned.dispose();
+    super.dispose();
+  }
+
+  /// The page's own scroll only (depth 0), never a list's inside a tab.
+  bool _track(int depth, ScrollMetrics m) {
+    if (depth == 0 && m.axis == Axis.vertical) _toPinned.value = m.extentAfter;
+    return false;
+  }
+
+  @override
   Widget build(BuildContext context) => CustomMultiChildLayout(
     delegate: _PitchModeLayout(),
     // The head is painted last: the score bug's goal banner slides out
@@ -2301,26 +2327,48 @@ class PitchModeColumn extends StatelessWidget {
     children: [
       LayoutId(
         id: _PitchModePart.page,
-        child: NestedScrollView(
-          key: scrollKey,
-          headerSliverBuilder: (context, _) => [
-            SliverToBoxAdapter(
-              child: AspectRatio(aspectRatio: kPitchModeAspect, child: pitch),
+        child: NotificationListener<ScrollMetricsNotification>(
+          onNotification: (n) => _track(n.depth, n.metrics),
+          child: NotificationListener<ScrollUpdateNotification>(
+            onNotification: (n) => _track(n.depth, n.metrics),
+            child: NestedScrollView(
+              key: PitchModeColumn.scrollKey,
+              headerSliverBuilder: (context, _) => [
+                SliverToBoxAdapter(
+                  child: AspectRatio(
+                    aspectRatio: kPitchModeAspect,
+                    child: widget.pitch,
+                  ),
+                ),
+                SliverToBoxAdapter(child: widget.under),
+              ],
+              // The tab bar heads the body, so once the page has scrolled the
+              // pitch away it sits pinned at the top and the lists scroll
+              // under it (each picks up the page's inner controller as its
+              // primary).
+              body: Column(
+                children: [
+                  ColoredBox(
+                    color: AppColors.surface,
+                    child: ValueListenableBuilder<double>(
+                      valueListenable: _toPinned,
+                      builder: (context, left, child) => Padding(
+                        padding: EdgeInsets.only(
+                          top: math.max(0, widget.headOverhang - left),
+                        ),
+                        child: child,
+                      ),
+                      child: widget.tabBar,
+                    ),
+                  ),
+                  Expanded(child: widget.tabs),
+                ],
+              ),
             ),
-            SliverToBoxAdapter(child: under),
-          ],
-          // The tab bar heads the body, so once the page has scrolled the
-          // pitch away it sits pinned at the top and the lists scroll under
-          // it (each picks up the page's inner controller as its primary).
-          body: Column(
-            children: [
-              ColoredBox(color: AppColors.surface, child: tabBar),
-              Expanded(child: tabs),
-            ],
           ),
         ),
       ),
-      LayoutId(id: _PitchModePart.head, child: head),
+      LayoutId(id: _PitchModePart.head, child: widget.head),
     ],
   );
 }

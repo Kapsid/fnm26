@@ -3362,9 +3362,12 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                         // A sending-off: its banner down from under the
                         // score, unless a goal's is out.
                         // (The tablet's TV has it on its header's strip.)
+                        // A second leg's tab hangs there too: under that.
                         if (red != null && _goalFlash == null && !tablet)
                           PositionedDirectional(
-                            top: 0,
+                            top: aggregateLabel == null
+                                ? 0
+                                : MatchAggregateTab.overhang,
                             start: AppSpacing.marginMobile + AppSpacing.sm,
                             end: AppSpacing.marginMobile + AppSpacing.sm,
                             child: _RedCardBanner(
@@ -3566,6 +3569,9 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                             mainAxisSize: MainAxisSize.min,
                             children: [topBar, scoreboard],
                           ),
+                          headOverhang: aggregateLabel == null
+                              ? 0
+                              : MatchAggregateTab.overhang,
                           pitch: pitchSurface,
                           under: Column(
                             mainAxisSize: MainAxisSize.min,
