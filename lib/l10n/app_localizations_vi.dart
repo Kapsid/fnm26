@@ -11551,9 +11551,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get campaignStars3Grudge => 'Và thắng họ hai lần';
 
   @override
-  String get campaignFree => 'Miễn phí';
-
-  @override
   String get campaignStart => 'Bắt đầu';
 
   @override
@@ -12888,15 +12885,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Vào bán kết';
 
   @override
-  String get campaignSectionOneCycle => 'Một chu kỳ';
-
-  @override
-  String get campaignSectionShort => 'Vài chu kỳ';
-
-  @override
-  String get campaignSectionLong => 'Đường dài';
-
-  @override
   String get campaignFilterAll => 'Tất cả';
 
   @override
@@ -12910,6 +12898,83 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Chưa có chiến dịch nào ở đây.';
+
+  @override
+  String get campaignNew => 'Mới';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Quốc gia chưa được công nhận';
+
+  @override
+  String get campaignCategoryStory => 'Quốc gia thật, câu chuyện đặc biệt';
+
+  @override
+  String get campaignFilterCategory => 'Danh mục';
+
+  @override
+  String get campaignFilterLength => 'Độ dài';
+
+  @override
+  String get campaignFilterDifficulty => 'Độ khó';
+
+  @override
+  String get campaignFilterContinent => 'Châu lục';
+
+  @override
+  String get campaignFilterStatus => 'Trạng thái';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to chu kỳ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ chu kỳ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chiến dịch',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Sắp xếp: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Mới nhất';
+
+  @override
+  String get campaignSortTitle => 'Tên';
+
+  @override
+  String get campaignSortLength => 'Ngắn nhất trước';
+
+  @override
+  String get campaignContinueRun => 'Tiếp tục';
+
+  @override
+  String get campaignFiltersClear => 'Xóa bộ lọc';
+
+  @override
+  String get campaignsAbout => 'Về chiến dịch';
 
   @override
   String campaignStarsEarned(int count) {

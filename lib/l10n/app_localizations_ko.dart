@@ -11311,9 +11311,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get campaignStars3Grudge => '그리고 두 번 모두 승리';
 
   @override
-  String get campaignFree => '무료';
-
-  @override
   String get campaignStart => '시작';
 
   @override
@@ -12576,15 +12573,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get campaignStars3HomeSoil => '4강 진출';
 
   @override
-  String get campaignSectionOneCycle => '한 주기';
-
-  @override
-  String get campaignSectionShort => '몇 주기';
-
-  @override
-  String get campaignSectionLong => '장기전';
-
-  @override
   String get campaignFilterAll => '전체';
 
   @override
@@ -12598,6 +12586,83 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => '아직 캠페인이 없습니다.';
+
+  @override
+  String get campaignNew => '신규';
+
+  @override
+  String get campaignCategoryUnrecognised => '미승인 국가';
+
+  @override
+  String get campaignCategoryStory => '실제 국가, 특별한 이야기';
+
+  @override
+  String get campaignFilterCategory => '카테고리';
+
+  @override
+  String get campaignFilterLength => '길이';
+
+  @override
+  String get campaignFilterDifficulty => '난이도';
+
+  @override
+  String get campaignFilterContinent => '대륙';
+
+  @override
+  String get campaignFilterStatus => '상태';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from~$to개 대회 주기',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개 대회 주기 이상',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '캠페인 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return '정렬: $order';
+  }
+
+  @override
+  String get campaignSortNewest => '최신순';
+
+  @override
+  String get campaignSortTitle => '이름순';
+
+  @override
+  String get campaignSortLength => '짧은 순';
+
+  @override
+  String get campaignContinueRun => '계속하기';
+
+  @override
+  String get campaignFiltersClear => '필터 지우기';
+
+  @override
+  String get campaignsAbout => '캠페인 소개';
 
   @override
   String campaignStarsEarned(int count) {

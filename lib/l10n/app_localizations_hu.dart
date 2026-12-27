@@ -11625,9 +11625,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get campaignStars3Grudge => 'És kétszer legyőzni őket';
 
   @override
-  String get campaignFree => 'Ingyenes';
-
-  @override
   String get campaignStart => 'Indítás';
 
   @override
@@ -12963,15 +12960,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Bejutni az elődöntőbe';
 
   @override
-  String get campaignSectionOneCycle => 'Egy ciklus';
-
-  @override
-  String get campaignSectionShort => 'Néhány ciklus';
-
-  @override
-  String get campaignSectionLong => 'Hosszú táv';
-
-  @override
   String get campaignFilterAll => 'Mind';
 
   @override
@@ -12985,6 +12973,86 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Itt még nincsenek kampányok.';
+
+  @override
+  String get campaignNew => 'Új';
+
+  @override
+  String get campaignCategoryUnrecognised => 'El nem ismert nemzetek';
+
+  @override
+  String get campaignCategoryStory => 'Valódi nemzetek, különleges történet';
+
+  @override
+  String get campaignFilterCategory => 'Kategória';
+
+  @override
+  String get campaignFilterLength => 'Hossz';
+
+  @override
+  String get campaignFilterDifficulty => 'Nehézség';
+
+  @override
+  String get campaignFilterContinent => 'Kontinens';
+
+  @override
+  String get campaignFilterStatus => 'Állapot';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to ciklus',
+      one: '$from–$to ciklus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ ciklus',
+      one: '$count+ ciklus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kampány',
+      one: '1 kampány',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Rendezés: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Legújabbak';
+
+  @override
+  String get campaignSortTitle => 'Név';
+
+  @override
+  String get campaignSortLength => 'Legrövidebbek elöl';
+
+  @override
+  String get campaignContinueRun => 'Folytatás';
+
+  @override
+  String get campaignFiltersClear => 'Szűrők törlése';
+
+  @override
+  String get campaignsAbout => 'A kampányokról';
 
   @override
   String campaignStarsEarned(int count) {

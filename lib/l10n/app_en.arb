@@ -18025,10 +18025,6 @@
   "@campaignStars3Grudge": {
     "description": "What earns the third star in the Grudge campaign."
   },
-  "campaignFree": "Free",
-  "@campaignFree": {
-    "description": "Badge on a campaign that costs nothing."
-  },
   "campaignStart": "Start",
   "campaignPartOfUnlimited": "Part of Unlimited",
   "@campaignStart": {
@@ -20003,18 +19999,6 @@
   "@campaignStars3HomeSoil": {
     "description": "What earns the third star in the Home Soil campaign: reach the World Championship semi-final."
   },
-  "campaignSectionOneCycle": "One cycle",
-  "@campaignSectionOneCycle": {
-    "description": "Campaigns list: section heading for the campaigns that last one cycle. Short."
-  },
-  "campaignSectionShort": "A few cycles",
-  "@campaignSectionShort": {
-    "description": "Campaigns list: section heading for the campaigns of two to four cycles. Short."
-  },
-  "campaignSectionLong": "The long haul",
-  "@campaignSectionLong": {
-    "description": "Campaigns list: section heading for the long campaigns (five cycles or more). Short."
-  },
   "campaignFilterAll": "All",
   "@campaignFilterAll": {
     "description": "Campaigns list: filter chip showing every campaign. Very short."
@@ -20034,6 +20018,102 @@
   "campaignFilterEmpty": "No campaigns here yet.",
   "@campaignFilterEmpty": {
     "description": "Campaigns list: shown when the chosen filter matches no campaign."
+  },
+  "campaignNew": "New",
+  "@campaignNew": {
+    "description": "Campaigns list: the badge on a campaign added in this version and not started yet, the heading of their section, and the Category filter's choice of them. Short."
+  },
+  "campaignCategoryUnrecognised": "Unrecognised nations",
+  "@campaignCategoryUnrecognised": {
+    "description": "Campaigns list: section heading and Category filter choice for the campaigns played with a nation the real world's football leaves out (historic, hypothetical or not recognised). Never name a governing body."
+  },
+  "campaignCategoryStory": "Real nations, special story",
+  "@campaignCategoryStory": {
+    "description": "Campaigns list: section heading and Category filter choice for the campaigns played with a real nation, in a story of their own."
+  },
+  "campaignFilterCategory": "Category",
+  "@campaignFilterCategory": {
+    "description": "Campaigns list: the filter by kind of campaign (New, unrecognised nations, real nations). Chip label, short."
+  },
+  "campaignFilterLength": "Length",
+  "@campaignFilterLength": {
+    "description": "Campaigns list: the filter by how many cycles a campaign lasts. Chip label, short."
+  },
+  "campaignFilterDifficulty": "Difficulty",
+  "@campaignFilterDifficulty": {
+    "description": "Campaigns list: the filter by difficulty. Chip label, short."
+  },
+  "campaignFilterContinent": "Continent",
+  "@campaignFilterContinent": {
+    "description": "Campaigns list: the filter by the continent the campaign's nation plays on. Chip label, short."
+  },
+  "campaignFilterStatus": "Status",
+  "@campaignFilterStatus": {
+    "description": "Campaigns list: the filter by the manager's progress (not played, in progress, completed). Chip label, short."
+  },
+  "campaignLengthBetween": "{to, plural, one{{from}–{to} cycle} other{{from}–{to} cycles}}",
+  "@campaignLengthBetween": {
+    "description": "Campaigns list: a Length filter choice, the campaigns lasting from {from} to {to} cycles (one cycle is four years).",
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignLengthAtLeast": "{count, plural, one{{count}+ cycle} other{{count}+ cycles}}",
+  "@campaignLengthAtLeast": {
+    "description": "Campaigns list: a Length filter choice, the campaigns lasting {count} cycles or more.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignCount": "{count, plural, one{1 campaign} other{{count} campaigns}}",
+  "@campaignCount": {
+    "description": "Campaigns list: how many campaigns the filters let through, above the list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignSortBy": "Sort: {order}",
+  "@campaignSortBy": {
+    "description": "Campaigns list: the order control, with the current order ({order}, e.g. Newest).",
+    "placeholders": {
+      "order": {
+        "type": "String",
+        "example": "Newest"
+      }
+    }
+  },
+  "campaignSortNewest": "Newest",
+  "@campaignSortNewest": {
+    "description": "Campaigns list order: the most recently added campaigns first."
+  },
+  "campaignSortTitle": "Name",
+  "@campaignSortTitle": {
+    "description": "Campaigns list order: alphabetical by campaign name."
+  },
+  "campaignSortLength": "Shortest first",
+  "@campaignSortLength": {
+    "description": "Campaigns list order: the campaigns with the fewest cycles first."
+  },
+  "campaignContinueRun": "Continue",
+  "@campaignContinueRun": {
+    "description": "Campaigns list: the row on top that resumes the campaign run played last. Short."
+  },
+  "campaignFiltersClear": "Clear filters",
+  "@campaignFiltersClear": {
+    "description": "Campaigns list: button that resets every filter."
+  },
+  "campaignsAbout": "About campaigns",
+  "@campaignsAbout": {
+    "description": "Campaigns list: tooltip of the info button, and the title of the dialog that explains what campaigns are."
   },
   "campaignStarsEarned": "{count, plural, =0{No stars} =1{1 star} other{{count} stars}}",
   "@campaignStarsEarned": {

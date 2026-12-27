@@ -11288,9 +11288,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get campaignStars3Grudge => 'さらに2回勝利';
 
   @override
-  String get campaignFree => '無料';
-
-  @override
   String get campaignStart => '開始';
 
   @override
@@ -12543,15 +12540,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get campaignStars3HomeSoil => '準決勝進出';
 
   @override
-  String get campaignSectionOneCycle => '1サイクル';
-
-  @override
-  String get campaignSectionShort => '数サイクル';
-
-  @override
-  String get campaignSectionLong => '長期戦';
-
-  @override
   String get campaignFilterAll => 'すべて';
 
   @override
@@ -12565,6 +12553,83 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'ここにはまだキャンペーンがありません。';
+
+  @override
+  String get campaignNew => '新着';
+
+  @override
+  String get campaignCategoryUnrecognised => '未承認の国々';
+
+  @override
+  String get campaignCategoryStory => '実在の国、特別な物語';
+
+  @override
+  String get campaignFilterCategory => 'カテゴリー';
+
+  @override
+  String get campaignFilterLength => '長さ';
+
+  @override
+  String get campaignFilterDifficulty => '難易度';
+
+  @override
+  String get campaignFilterContinent => '大陸';
+
+  @override
+  String get campaignFilterStatus => '状況';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from〜$toサイクル',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countサイクル以上',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件のキャンペーン',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return '並べ替え：$order';
+  }
+
+  @override
+  String get campaignSortNewest => '新しい順';
+
+  @override
+  String get campaignSortTitle => '名前順';
+
+  @override
+  String get campaignSortLength => '短い順';
+
+  @override
+  String get campaignContinueRun => '続ける';
+
+  @override
+  String get campaignFiltersClear => 'フィルターをクリア';
+
+  @override
+  String get campaignsAbout => 'キャンペーンについて';
 
   @override
   String campaignStarsEarned(int count) {

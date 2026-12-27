@@ -12074,9 +12074,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get campaignStars3Grudge => 'A dvakrát je porazit';
 
   @override
-  String get campaignFree => 'Zdarma';
-
-  @override
   String get campaignStart => 'Začít';
 
   @override
@@ -13412,15 +13409,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Dostat se do semifinále';
 
   @override
-  String get campaignSectionOneCycle => 'Jeden cyklus';
-
-  @override
-  String get campaignSectionShort => 'Pár cyklů';
-
-  @override
-  String get campaignSectionLong => 'Na dlouhou trať';
-
-  @override
   String get campaignFilterAll => 'Vše';
 
   @override
@@ -13434,6 +13422,89 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Tady zatím žádné kampaně nejsou.';
+
+  @override
+  String get campaignNew => 'Nové';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Neuznané národy';
+
+  @override
+  String get campaignCategoryStory => 'Skutečné národy, zvláštní příběh';
+
+  @override
+  String get campaignFilterCategory => 'Kategorie';
+
+  @override
+  String get campaignFilterLength => 'Délka';
+
+  @override
+  String get campaignFilterDifficulty => 'Obtížnost';
+
+  @override
+  String get campaignFilterContinent => 'Kontinent';
+
+  @override
+  String get campaignFilterStatus => 'Stav';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to cyklů',
+      few: '$from–$to cykly',
+      one: '$from–$to cyklus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ cyklů',
+      few: '$count+ cykly',
+      one: '$count+ cyklus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kampaní',
+      few: '$count kampaně',
+      one: '1 kampaň',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Řadit: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Nejnovější';
+
+  @override
+  String get campaignSortTitle => 'Název';
+
+  @override
+  String get campaignSortLength => 'Nejkratší';
+
+  @override
+  String get campaignContinueRun => 'Pokračovat';
+
+  @override
+  String get campaignFiltersClear => 'Zrušit filtry';
+
+  @override
+  String get campaignsAbout => 'O kampaních';
 
   @override
   String campaignStarsEarned(int count) {

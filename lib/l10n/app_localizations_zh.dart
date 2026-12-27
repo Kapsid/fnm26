@@ -11319,9 +11319,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get campaignStars3Grudge => '并且两次击败他们';
 
   @override
-  String get campaignFree => '免费';
-
-  @override
   String get campaignStart => '开始';
 
   @override
@@ -12565,15 +12562,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get campaignStars3HomeSoil => '打进四强';
 
   @override
-  String get campaignSectionOneCycle => '一个周期';
-
-  @override
-  String get campaignSectionShort => '数个周期';
-
-  @override
-  String get campaignSectionLong => '长期挑战';
-
-  @override
   String get campaignFilterAll => '全部';
 
   @override
@@ -12587,6 +12575,83 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => '这里还没有征程。';
+
+  @override
+  String get campaignNew => '新增';
+
+  @override
+  String get campaignCategoryUnrecognised => '未获承认的国家';
+
+  @override
+  String get campaignCategoryStory => '真实国家，特别故事';
+
+  @override
+  String get campaignFilterCategory => '类别';
+
+  @override
+  String get campaignFilterLength => '长度';
+
+  @override
+  String get campaignFilterDifficulty => '难度';
+
+  @override
+  String get campaignFilterContinent => '大洲';
+
+  @override
+  String get campaignFilterStatus => '状态';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to个周期',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count个周期以上',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count个挑战征程',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return '排序：$order';
+  }
+
+  @override
+  String get campaignSortNewest => '最新';
+
+  @override
+  String get campaignSortTitle => '名称';
+
+  @override
+  String get campaignSortLength => '最短优先';
+
+  @override
+  String get campaignContinueRun => '继续';
+
+  @override
+  String get campaignFiltersClear => '清除筛选';
+
+  @override
+  String get campaignsAbout => '关于挑战征程';
 
   @override
   String campaignStarsEarned(int count) {
