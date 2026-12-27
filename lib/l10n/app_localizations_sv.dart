@@ -18942,6 +18942,45 @@ class AppLocalizationsSv extends AppLocalizations {
       'En match i november, hos värdlandet för Oceaniska cupen, om Oceaniens plats i slutspelet. Förloraren går vidare till det interkontinentala playoffet.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Oceaniens inledande omgång: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Oceaniens fyra lägst rankade lag möts i mars på en och samma arena: semifinaler och tre dagar senare finalen. Bara vinnaren går vidare till kvalgrupperna.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Finalen i den inledande omgången, på samma arena. Vinnaren går vidare till kvalgrupperna.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Oceaniens semifinal: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'En match i november hos värdlandet för Oceaniska cupen och fyra dagar senare finalen. Finalvinnaren går till slutspelet, förloraren till det interkontinentala playoffet.';
+
+  @override
+  String get qualLegendOfcSemis => 'Gul: på väg till Oceaniens semifinaler';
+
+  @override
+  String get tourCupDestOfcSemis => 'Oceaniens semifinaler';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Oceanien kvalar i tre omgångar. De fyra lägst rankade lagen spelar en inledande omgång; vinnaren ansluter till de övriga i två grupper där alla möts en gång. De två bästa i varje grupp spelar semifinaler och final över en match: vinnaren går till slutspelet, förloraren till det interkontinentala playoffet.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Grupperna lottas när den inledande omgången är vunnen.';
+
+  @override
+  String get tourOfcFinalRound => 'Semifinaler och final';
+
+  @override
   String get matchTinyFirstLeg => '1:a match';
 
   @override

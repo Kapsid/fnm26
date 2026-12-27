@@ -18897,6 +18897,45 @@ class AppLocalizationsHu extends AppLocalizations {
       'Egy mérkőzés novemberben az Óceánia-kupa rendezőjénél Óceánia világtorna-helyéért. A vesztes az interkontinentális pótselejtezőbe jut.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Óceániai előselejtező: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Óceánia négy legrosszabb helyen rangsorolt csapata márciusban egy helyszínen találkozik: elődöntők, majd három nappal később a döntő. Csak a győztes jut a selejtezőcsoportokba.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Az előselejtező döntője, ugyanazon a helyszínen. A győztes a selejtezőcsoportokba jut.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Óceániai elődöntő: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Egy mérkőzés novemberben az Óceánia-kupa rendezőjénél, majd négy nappal később a döntő. A döntő győztese a világtornára jut, a vesztes az interkontinentális pótselejtezőbe.';
+
+  @override
+  String get qualLegendOfcSemis => 'Sárga: az óceániai elődöntőbe tart';
+
+  @override
+  String get tourCupDestOfcSemis => 'az óceániai elődöntőbe';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Óceánia három fordulóban selejtez. A négy legrosszabbul rangsorolt csapat előselejtezőt játszik; a győztes a többiekkel két csoportba kerül, ahol mindenki egyszer játszik mindenkivel. Minden csoport első két helyezettje egymérkőzéses elődöntőt és döntőt játszik: a győztes a világtornára jut, a vesztes az interkontinentális pótselejtezőbe.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'A csoportokat az előselejtező eldőlte után sorsolják.';
+
+  @override
+  String get tourOfcFinalRound => 'Elődöntők és döntő';
+
+  @override
   String get matchTinyFirstLeg => '1. mérk.';
 
   @override

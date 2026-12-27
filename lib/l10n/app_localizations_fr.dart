@@ -19125,6 +19125,46 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un match en novembre, chez l\'hôte de la Coupe d\'Océanie, pour la place de l\'Océanie en phase finale. Le perdant va au barrage intercontinental.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Tour préliminaire de l\'Océanie : $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Les quatre équipes d\'Océanie les moins bien classées se retrouvent sur un seul site en mars : demi-finales, puis la finale trois jours plus tard. Seul le vainqueur rejoint les groupes de qualification.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'La finale du tour préliminaire, sur le même site. Le vainqueur rejoint les groupes de qualification.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Demi-finale d\'Océanie : $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Un match en novembre chez l\'hôte de la Coupe d\'Océanie, puis la finale quatre jours plus tard. Le vainqueur de la finale va en phase finale, le perdant au barrage intercontinental.';
+
+  @override
+  String get qualLegendOfcSemis =>
+      'Jaune : en route pour les demi-finales de l\'Océanie';
+
+  @override
+  String get tourCupDestOfcSemis => 'les demi-finales de l\'Océanie';
+
+  @override
+  String get tourOfcShapeNote =>
+      'L\'Océanie se qualifie en trois tours. Les quatre équipes les moins bien classées jouent un tour préliminaire ; son vainqueur rejoint les autres dans deux groupes où chacun affronte les autres une fois. Les deux premiers de chaque groupe jouent des demi-finales et une finale sur un match : le vainqueur va en phase finale, le perdant au barrage intercontinental.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Les groupes sont tirés une fois le tour préliminaire remporté.';
+
+  @override
+  String get tourOfcFinalRound => 'Demi-finales et finale';
+
+  @override
   String get matchTinyFirstLeg => 'Aller';
 
   @override

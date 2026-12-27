@@ -19038,6 +19038,46 @@ class AppLocalizationsIt extends AppLocalizations {
       'Una partita a novembre, presso il paese ospitante della Coppa d\'Oceania, per il posto dell\'Oceania alla fase finale. La perdente va allo spareggio intercontinentale.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Turno preliminare d\'Oceania: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Le quattro nazionali d\'Oceania peggio classificate si ritrovano in un\'unica sede a marzo: semifinali e, tre giorni dopo, la finale. Solo la vincente accede ai gironi di qualificazione.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'La finale del turno preliminare, nella stessa sede. La vincente accede ai gironi di qualificazione.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Semifinale d\'Oceania: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Una partita a novembre presso il paese ospitante della Coppa d\'Oceania e, quattro giorni dopo, la finale. La vincente della finale va alla fase finale, la perdente allo spareggio intercontinentale.';
+
+  @override
+  String get qualLegendOfcSemis =>
+      'Giallo: diretta alle semifinali dell\'Oceania';
+
+  @override
+  String get tourCupDestOfcSemis => 'le semifinali dell\'Oceania';
+
+  @override
+  String get tourOfcShapeNote =>
+      'L\'Oceania si qualifica in tre turni. Le quattro nazionali peggio classificate giocano un turno preliminare; la vincente raggiunge le altre in due gironi in cui ognuna affronta le altre una volta. Le prime due di ogni girone giocano semifinali e finale in gara unica: la vincente va alla fase finale, la perdente allo spareggio intercontinentale.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'I gironi vengono sorteggiati quando il turno preliminare è vinto.';
+
+  @override
+  String get tourOfcFinalRound => 'Semifinali e finale';
+
+  @override
   String get matchTinyFirstLeg => 'Andata';
 
   @override

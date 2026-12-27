@@ -19358,6 +19358,45 @@ class AppLocalizationsCs extends AppLocalizations {
       'Jeden zápas v listopadu u pořadatele Poháru Oceánie o místo Oceánie na závěrečném turnaji. Poražený jde do mezikontinentální baráže.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Předkolo Oceánie: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Čtyři nejníže postavené týmy Oceánie se v březnu sejdou na jednom místě: semifinále a o tři dny později finále. Do kvalifikačních skupin postupuje jen vítěz.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Finále předkola, na stejném místě. Vítěz postupuje do kvalifikačních skupin.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Semifinále Oceánie: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Jeden zápas v listopadu u pořadatele Poháru Oceánie a o čtyři dny později finále. Vítěz finále jde na závěrečný turnaj, poražený do mezikontinentální baráže.';
+
+  @override
+  String get qualLegendOfcSemis => 'Žlutě: míří do semifinále Oceánie';
+
+  @override
+  String get tourCupDestOfcSemis => 'semifinále Oceánie';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Oceánie hraje kvalifikaci ve třech kolech. Čtyři nejníže postavené týmy hrají předkolo; jeho vítěz se připojí k ostatním ve dvou skupinách, kde se každý s každým utká jednou. První dva z každé skupiny hrají semifinále a finále na jeden zápas: vítěz jde na závěrečný turnaj, poražený do mezikontinentální baráže.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Skupiny se losují, jakmile je předkolo dohráno.';
+
+  @override
+  String get tourOfcFinalRound => 'Semifinále a finále';
+
+  @override
   String get matchTinyFirstLeg => '1. zápas';
 
   @override

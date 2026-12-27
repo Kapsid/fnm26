@@ -18278,6 +18278,43 @@ class AppLocalizationsJa extends AppLocalizations {
       '11月、オセアニア・カップの開催国で一発勝負。オセアニアの本大会出場枠をかけた試合で、敗者は大陸間プレーオフへ進みます。';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'オセアニア予備予選：$opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'オセアニアのランキング下位4チームが3月に1会場に集まり、準決勝、3日後に決勝を戦います。勝者だけが予選グループへ進みます。';
+
+  @override
+  String get newsOfcPrelimFinalBody => '予備予選の決勝、同じ会場で。勝者が予選グループへ進みます。';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'オセアニア準決勝：$opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      '11月、オセアニア・カップの開催国で一発勝負、4日後に決勝。決勝の勝者は本大会へ、敗者は大陸間プレーオフへ進みます。';
+
+  @override
+  String get qualLegendOfcSemis => '黄：オセアニア準決勝へ';
+
+  @override
+  String get tourCupDestOfcSemis => 'オセアニア準決勝';
+
+  @override
+  String get tourOfcShapeNote =>
+      'オセアニアの予選は3ラウンド制です。ランキング下位4チームが予備予選を戦い、勝者が残りのチームと2つのグループに入り、各チームが他と1回ずつ対戦します。各グループ上位2チームが一発勝負の準決勝と決勝を戦い、勝者は本大会へ、敗者は大陸間プレーオフへ進みます。';
+
+  @override
+  String get tourOfcGroupsSoon => 'グループの組み分けは予備予選の勝者が決まってから抽選されます。';
+
+  @override
+  String get tourOfcFinalRound => '準決勝と決勝';
+
+  @override
   String get matchTinyFirstLeg => '第1戦';
 
   @override

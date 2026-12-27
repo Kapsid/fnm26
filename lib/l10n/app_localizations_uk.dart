@@ -19284,6 +19284,45 @@ class AppLocalizationsUk extends AppLocalizations {
       'Один матч у листопаді в господаря Кубка Океанії за місце Океанії у фінальному турнірі. Переможений їде на міжконтинентальні плей-оф.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Попередній раунд Океанії: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Чотири збірні Океанії з найнижчим рейтингом зустрічаються в березні на одному стадіоні: півфінали, а через три дні фінал. Лише переможець виходить до відбіркових груп.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Фінал попереднього раунду, на тому ж стадіоні. Переможець виходить до відбіркових груп.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Півфінал Океанії: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Один матч у листопаді в господаря Кубка Океанії, а через чотири дні фінал. Переможець фіналу їде на фінальний турнір, переможений на міжконтинентальні плей-оф.';
+
+  @override
+  String get qualLegendOfcSemis => 'Жовтий: шлях до півфіналу Океанії';
+
+  @override
+  String get tourCupDestOfcSemis => 'півфіналу Океанії';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Океанія проводить відбір у три раунди. Чотири збірні з найнижчим рейтингом грають попередній раунд; його переможець приєднується до решти у двох групах, де кожна команда зустрічається з кожною по одному разу. Дві найкращі команди кожної групи грають півфінали й фінал в один матч: переможець їде на фінальний турнір, переможений на міжконтинентальні плей-оф.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Групи розігруються після того, як зіграно попередній раунд.';
+
+  @override
+  String get tourOfcFinalRound => 'Півфінали й фінал';
+
+  @override
   String get matchTinyFirstLeg => '1-й матч';
 
   @override

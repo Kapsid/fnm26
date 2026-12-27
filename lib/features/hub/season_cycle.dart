@@ -257,6 +257,8 @@ extension SeasonCycle on SeasonService {
     await _announceSouthAmericaCup(careerId);
     if (cal2) {
       await _calendar2Draws(careerId);
+      // Oceania's preliminary round and its groups (see [OfcQualifying]).
+      await _progressOfcQualifying(careerId);
       await _fileNcPlayoffSafetyNets(careerId);
     } else {
       await _drawWorldCupQualifyingIfDue(careerId);
@@ -1572,6 +1574,10 @@ extension SeasonCycle on SeasonService {
         final career = await _careers.byId(careerId);
         if (career != null &&
             await isCalendar2(_comp, careerId, career.cyclePointer)) {
+          // Oceania's groups not drawn yet (its preliminary round still
+          // being played): its qualifying is not over, whatever the rest
+          // say.
+          if (await _ofcGroupsPending(career)) return;
           await _progressWcPlayoffs(careerId);
         } else {
           await _progressPlayoff(careerId);

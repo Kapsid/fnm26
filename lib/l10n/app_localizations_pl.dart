@@ -19146,6 +19146,45 @@ class AppLocalizationsPl extends AppLocalizations {
       'Jeden mecz w listopadzie, u gospodarza Pucharu Oceanii, o miejsce Oceanii w turnieju finałowym. Przegrany trafia do baraży interkontynentalnych.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Runda wstępna Oceanii: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Cztery najniżej sklasyfikowane drużyny Oceanii spotykają się w marcu w jednym miejscu: półfinały, a trzy dni później finał. Do grup eliminacyjnych awansuje tylko zwycięzca.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Finał rundy wstępnej, w tym samym miejscu. Zwycięzca awansuje do grup eliminacyjnych.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Półfinał Oceanii: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Jeden mecz w listopadzie u gospodarza Pucharu Oceanii, a cztery dni później finał. Zwycięzca finału jedzie na turniej finałowy, przegrany do baraży interkontynentalnych.';
+
+  @override
+  String get qualLegendOfcSemis => 'Żółty: w drodze do półfinałów Oceanii';
+
+  @override
+  String get tourCupDestOfcSemis => 'półfinałów Oceanii';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Oceania gra eliminacje w trzech rundach. Cztery najniżej sklasyfikowane drużyny grają rundę wstępną; jej zwycięzca dołącza do pozostałych w dwóch grupach, w których każdy gra z każdym raz. Dwie najlepsze drużyny z każdej grupy grają półfinały i finał w jednym meczu: zwycięzca jedzie na turniej finałowy, przegrany do baraży interkontynentalnych.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Grupy zostaną rozlosowane po rozstrzygnięciu rundy wstępnej.';
+
+  @override
+  String get tourOfcFinalRound => 'Półfinały i finał';
+
+  @override
   String get matchTinyFirstLeg => '1. mecz';
 
   @override

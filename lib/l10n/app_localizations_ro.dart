@@ -19376,6 +19376,45 @@ class AppLocalizationsRo extends AppLocalizations {
       'Un meci în noiembrie, la gazda Cupei Oceaniei, pentru locul Oceaniei la turneul final. Învinsa merge la barajul intercontinental.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Turul preliminar al Oceaniei: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Cele patru echipe ale Oceaniei cel mai slab clasate se întâlnesc în martie într-un singur loc: semifinale, apoi finala trei zile mai târziu. Doar câștigătoarea merge în grupele de calificare.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Finala turului preliminar, în același loc. Câștigătoarea merge în grupele de calificare.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Semifinala Oceaniei: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Un meci în noiembrie la gazda Cupei Oceaniei, apoi finala patru zile mai târziu. Câștigătoarea finalei merge la turneul final, învinsa la barajul intercontinental.';
+
+  @override
+  String get qualLegendOfcSemis => 'Galben: spre semifinalele Oceaniei';
+
+  @override
+  String get tourCupDestOfcSemis => 'semifinalele Oceaniei';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Oceania se califică în trei tururi. Cele patru echipe cel mai slab clasate joacă un tur preliminar; câștigătoarea se alătură celorlalte în două grupe în care fiecare le întâlnește pe celelalte o dată. Primele două din fiecare grupă joacă semifinale și finală într-un singur meci: câștigătoarea merge la turneul final, învinsa la barajul intercontinental.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Grupele se trag la sorți după ce turul preliminar este câștigat.';
+
+  @override
+  String get tourOfcFinalRound => 'Semifinale și finală';
+
+  @override
   String get matchTinyFirstLeg => 'Tur';
 
   @override

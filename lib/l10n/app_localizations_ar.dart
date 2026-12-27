@@ -19267,6 +19267,44 @@ class AppLocalizationsAr extends AppLocalizations {
       'مباراة واحدة في نوفمبر، لدى مستضيف كأس أوقيانوسيا، على مقعد أوقيانوسيا في النهائيات. الخاسر يذهب إلى الملحق العابر للقارات.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'الدور التمهيدي لأوقيانوسيا: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'تلتقي أدنى أربعة منتخبات تصنيفًا في أوقيانوسيا في مارس في ملعب واحد: نصف النهائي، ثم النهائي بعد ثلاثة أيام. الفائز وحده يتأهل إلى مجموعات التصفيات.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'نهائي الدور التمهيدي، في الملعب نفسه. الفائز يتأهل إلى مجموعات التصفيات.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'نصف نهائي أوقيانوسيا: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'مباراة واحدة في نوفمبر لدى مستضيف كأس أوقيانوسيا، ثم النهائي بعد أربعة أيام. الفائز بالنهائي يذهب إلى النهائيات، والخاسر إلى الملحق العابر للقارات.';
+
+  @override
+  String get qualLegendOfcSemis => 'الأصفر: في الطريق إلى نصف نهائي أوقيانوسيا';
+
+  @override
+  String get tourCupDestOfcSemis => 'نصف نهائي أوقيانوسيا';
+
+  @override
+  String get tourOfcShapeNote =>
+      'تخوض أوقيانوسيا التصفيات على ثلاثة أدوار. تلعب أدنى أربعة منتخبات تصنيفًا دورًا تمهيديًا، وينضم الفائز إلى البقية في مجموعتين يلتقي فيهما كل منتخب بالآخرين مرة واحدة. يلعب الأول والثاني من كل مجموعة نصف النهائي والنهائي من مباراة واحدة: الفائز يذهب إلى النهائيات، والخاسر إلى الملحق العابر للقارات.';
+
+  @override
+  String get tourOfcGroupsSoon => 'تُسحب المجموعات بعد حسم الدور التمهيدي.';
+
+  @override
+  String get tourOfcFinalRound => 'نصف النهائي والنهائي';
+
+  @override
   String get matchTinyFirstLeg => 'ذهاب';
 
   @override

@@ -19050,6 +19050,46 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un partido en noviembre, en la sede de la Copa de Oceanía, por la plaza de Oceanía en la fase final. El perdedor va a la repesca intercontinental.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Ronda preliminar de Oceanía: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Las cuatro selecciones de Oceanía peor clasificadas se reúnen en una sola sede en marzo: semifinales y, tres días después, la final. Solo el ganador pasa a los grupos de clasificación.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'La final de la ronda preliminar, en la misma sede. El ganador pasa a los grupos de clasificación.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Semifinal de Oceanía: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Un partido en noviembre en la sede de la Copa de Oceanía y, cuatro días después, la final. El ganador de la final va a la fase final; el perdedor, a la repesca intercontinental.';
+
+  @override
+  String get qualLegendOfcSemis =>
+      'Amarillo: rumbo a las semifinales de Oceanía';
+
+  @override
+  String get tourCupDestOfcSemis => 'las semifinales de Oceanía';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Oceanía se clasifica en tres rondas. Las cuatro selecciones peor clasificadas juegan una ronda preliminar; su ganador se une al resto en dos grupos en los que cada uno se enfrenta una vez a los demás. Los dos primeros de cada grupo juegan semifinales y final a partido único: el ganador va a la fase final y el perdedor, a la repesca intercontinental.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Los grupos se sortean cuando se gane la ronda preliminar.';
+
+  @override
+  String get tourOfcFinalRound => 'Semifinales y final';
+
+  @override
   String get matchTinyFirstLeg => 'Ida';
 
   @override

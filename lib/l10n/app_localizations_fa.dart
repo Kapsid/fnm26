@@ -18936,6 +18936,45 @@ class AppLocalizationsFa extends AppLocalizations {
       'یک بازی در ماه نوامبر، در کشور میزبان جام اقیانوسیه، برای سهمیه اقیانوسیه در مرحله نهایی. بازنده به پلی‌آف بین‌قاره‌ای می‌رود.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'دور مقدماتی اقیانوسیه: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'چهار تیم اقیانوسیه با پایین‌ترین رده در ماه مارس در یک ورزشگاه روبه‌رو می‌شوند: نیمه‌نهایی و سه روز بعد فینال. فقط برنده به گروه‌های مقدماتی می‌رود.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'فینال دور مقدماتی، در همان ورزشگاه. برنده به گروه‌های مقدماتی می‌رود.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'نیمه‌نهایی اقیانوسیه: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'یک بازی در ماه نوامبر در کشور میزبان جام اقیانوسیه و چهار روز بعد فینال. برنده فینال به مرحله نهایی می‌رود و بازنده به پلی‌آف بین‌قاره‌ای.';
+
+  @override
+  String get qualLegendOfcSemis => 'زرد: در مسیر نیمه‌نهایی اقیانوسیه';
+
+  @override
+  String get tourCupDestOfcSemis => 'نیمه‌نهایی اقیانوسیه';
+
+  @override
+  String get tourOfcShapeNote =>
+      'اقیانوسیه در سه دور مقدماتی بازی می‌کند. چهار تیم با پایین‌ترین رده یک دور مقدماتی بازی می‌کنند؛ برنده آن در دو گروه به بقیه می‌پیوندد و هر تیم یک بار با دیگران روبه‌رو می‌شود. دو تیم اول هر گروه نیمه‌نهایی و فینال تک‌بازی انجام می‌دهند: برنده به مرحله نهایی می‌رود و بازنده به پلی‌آف بین‌قاره‌ای.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'گروه‌ها پس از مشخص شدن برنده دور مقدماتی قرعه‌کشی می‌شوند.';
+
+  @override
+  String get tourOfcFinalRound => 'نیمه‌نهایی و فینال';
+
+  @override
   String get matchTinyFirstLeg => 'رفت';
 
   @override

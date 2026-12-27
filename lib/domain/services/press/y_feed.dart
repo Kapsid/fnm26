@@ -1024,7 +1024,11 @@ abstract final class YFeed {
     if (round == 'UPFINAL' || round == 'ICFINAL') return YStakes.knockout;
     // And Africa's and Oceania's qualifying play-off finals: a place, not a
     // trophy. Asia's fifth round is a knockout over two legs.
-    if (round == 'AFFINAL' || round == 'OFINAL') return YStakes.knockout;
+    // Oceania's preliminary final too (`OfcQualifying`): a way on, no
+    // trophy.
+    if (round == 'AFFINAL' || round == 'OFINAL' || round == 'OPFINAL') {
+      return YStakes.knockout;
+    }
     if (round == 'AQ5L1' || round == 'AQ5L2') return YStakes.knockout;
     if (round.endsWith('FINAL')) return YStakes.trophyFinal;
     // A two-legged regional final (`RegionalCups`, the Southeast Asian

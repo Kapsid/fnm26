@@ -18286,6 +18286,43 @@ class AppLocalizationsZh extends AppLocalizations {
   String get newsOfcFinalBody => '11月在大洋洲杯东道主进行的单场比赛，争夺大洋洲的决赛圈席位。输家进入洲际附加赛。';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return '大洋洲预选赛：$opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      '大洋洲排名最低的四支球队3月在同一场地交锋：先打半决赛，三天后进行决赛。只有胜者进入预选赛小组。';
+
+  @override
+  String get newsOfcPrelimFinalBody => '预选赛决赛，在同一场地进行。胜者进入预选赛小组。';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return '大洋洲半决赛：$opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      '11月在大洋洲杯东道主进行单场比赛，四天后进行决赛。决赛胜者进入决赛圈，负者进入洲际附加赛。';
+
+  @override
+  String get qualLegendOfcSemis => '黄色：有望进入大洋洲半决赛';
+
+  @override
+  String get tourCupDestOfcSemis => '大洋洲半决赛';
+
+  @override
+  String get tourOfcShapeNote =>
+      '大洋洲预选赛分三轮进行。排名最低的四支球队先打预选赛，胜者与其余球队分入两个小组，每队与其他球队各交手一次。每组前两名进行单场半决赛和决赛：胜者进入决赛圈，负者进入洲际附加赛。';
+
+  @override
+  String get tourOfcGroupsSoon => '预选赛决出胜者后进行小组抽签。';
+
+  @override
+  String get tourOfcFinalRound => '半决赛和决赛';
+
+  @override
   String get matchTinyFirstLeg => '首回合';
 
   @override

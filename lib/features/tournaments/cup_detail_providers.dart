@@ -17,6 +17,7 @@ import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/nc_route_queue.dart';
+import 'package:fnm/domain/services/competition/ofc_qualifying.dart';
 import 'package:fnm/domain/services/competition/qualification_format.dart';
 import 'package:fnm/domain/services/competition/tournament_holders.dart';
 import 'package:fnm/domain/services/competition/tournament_identity.dart';
@@ -76,6 +77,7 @@ class CupData {
     this.wcHostBerths = const {},
     this.europePlayoffPaths = 0,
     this.confedSteps = false,
+    this.ofcSemis = false,
     this.europeAllRunnersUp = false,
     this.europeNcQueue,
     this.playoffs,
@@ -100,6 +102,11 @@ class CupData {
   /// Oceania's groups feed their own play-off steps (see `ConfedPlayoffs`):
   /// the tables are coloured from those steps, as the hub's are.
   final bool confedSteps;
+
+  /// Oceania on the three-round shape this cycle (see `OfcQualifying`): its
+  /// groups' top two go to its semi-finals, and its qualifying shows the
+  /// preliminary round before them.
+  final bool ofcSemis;
 
   /// Europe's qualifying runs in the real UEFA shape this cycle
   /// (`UefaWcPlayoffs.kind2`): EVERY runner-up goes to the paths, the
@@ -610,6 +617,8 @@ cupDetailProvider = FutureProvider.autoDispose.family<CupData?, int>((
   return CupData(
     europeAllRunnersUp: allRunnersUp,
     confedSteps: cal2,
+    ofcSemis:
+        cal2 && await OfcQualifying.isOn(comp, careerId, career.cyclePointer),
     afc: await readAfcEarlyRounds(
       comp,
       careerId: careerId,

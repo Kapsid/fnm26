@@ -18917,6 +18917,45 @@ class AppLocalizationsMs extends AppLocalizations {
       'Satu perlawanan pada November, di tuan rumah Piala Oceania, untuk tempat Oceania di pusingan akhir. Yang tewas ke play-off antara benua.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Pusingan awal Oceania: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Empat pasukan Oceania yang paling rendah kedudukannya bertemu di satu venue pada Mac: separuh akhir, kemudian final tiga hari selepasnya. Hanya pemenang mara ke kumpulan kelayakan.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Final pusingan awal, di venue yang sama. Pemenang mara ke kumpulan kelayakan.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Separuh akhir Oceania: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Satu perlawanan pada November di tuan rumah Piala Oceania, kemudian final empat hari selepasnya. Pemenang final ke pusingan akhir; yang tewas ke play-off antara benua.';
+
+  @override
+  String get qualLegendOfcSemis => 'Kuning: menuju separuh akhir Oceania';
+
+  @override
+  String get tourCupDestOfcSemis => 'separuh akhir Oceania';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Oceania melalui kelayakan dalam tiga pusingan. Empat pasukan paling rendah kedudukannya bermain pusingan awal; pemenangnya menyertai yang lain dalam dua kumpulan, setiap pasukan bertemu yang lain sekali. Dua teratas setiap kumpulan bermain separuh akhir dan final satu perlawanan: pemenang ke pusingan akhir, yang tewas ke play-off antara benua.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Kumpulan diundi selepas pusingan awal dimenangi.';
+
+  @override
+  String get tourOfcFinalRound => 'Separuh akhir dan final';
+
+  @override
   String get matchTinyFirstLeg => 'Pertemuan 1';
 
   @override

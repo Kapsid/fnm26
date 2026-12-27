@@ -56,6 +56,7 @@ import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
 import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
+import 'package:fnm/domain/services/competition/ofc_qualifying.dart';
 import 'package:fnm/domain/services/competition/qualification.dart';
 import 'package:fnm/domain/services/competition/qualification_format.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
@@ -218,6 +219,7 @@ part 'season_friendly_cups.dart';
 part 'season_na_cup.dart';
 part 'season_na_nations_cup.dart';
 part 'season_nc_playoffs.dart';
+part 'season_ofc.dart';
 part 'season_regional_cups.dart';
 part 'season_rollover.dart';
 part 'season_sa_cup.dart';
@@ -572,6 +574,12 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
     final wcCal2 =
         group.kind == CompetitionKind.worldCupQualifying &&
         await isCalendar2(compRepo, careerId, career.cyclePointer);
+    // Oceania on the three-round shape: the top two of each group to its
+    // semi-finals (see OfcQualifying).
+    final wcOfcSemis =
+        wcCal2 &&
+        conf == OfcQualifying.confederation &&
+        await OfcQualifying.isOn(compRepo, careerId, career.cyclePointer);
     final wcPaths = group.kind != CompetitionKind.worldCupQualifying
         ? 0
         : UefaWcPlayoffs.pathsFor(
@@ -605,6 +613,7 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
       continentalPlayoffRoute: contShape?.playoffRoute ?? false,
       continentalEuro28: contShape?.euro28 ?? false,
       worldCupConfedSteps: wcCal2,
+      worldCupOfcSemis: wcOfcSemis,
     );
     groupDirect = adv.direct;
     // Europe's real shape sends EVERY runner-up to the paths, exactly
@@ -631,6 +640,7 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
       kind: group.kind,
       confederation: conf,
       wcStep: wcCal2 && conf != Confederation.europe,
+      ofcSemis: wcOfcSemis,
       wcPaths: wcPaths > 0,
       allRunnersUp: wcAllRunnersUp,
       runnersUpCut: wcRunnersUpCut,
@@ -658,6 +668,7 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
             hosts: wcHosts,
             playoffPaths: wcPaths,
             confedSteps: wcCal2,
+            ofcSemis: wcOfcSemis,
           ),
           playoff: GroupAdvancement.worldCupPlayoffNations(
             conf,
@@ -665,6 +676,7 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
             hosts: wcHosts,
             playoffPaths: wcPaths,
             confedSteps: wcCal2,
+            ofcSemis: wcOfcSemis,
             allRunnersUp: wcAllRunnersUp,
           ),
           undecided: groupUndecided,

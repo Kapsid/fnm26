@@ -211,6 +211,7 @@ List<Widget> _cupTabViews(
         europePlayoffPaths: data.europePlayoffPaths,
         allRunnersUp: data.europeAllRunnersUp,
         confedSteps: data.confedSteps,
+        ofcSemis: data.ofcSemis,
         ncQueue: data.europeNcQueue,
         afc: data.afc,
       ),
@@ -483,6 +484,7 @@ class _Qualifying extends ConsumerStatefulWidget {
     this.europePlayoffPaths = 0,
     this.allRunnersUp = false,
     this.confedSteps = false,
+    this.ofcSemis = false,
     this.ncQueue,
     this.afc,
   });
@@ -504,6 +506,9 @@ class _Qualifying extends ConsumerStatefulWidget {
 
   /// Calendar2's confederation steps (see `CupData.confedSteps`).
   final bool confedSteps;
+
+  /// Oceania on the three-round shape (see `CupData.ofcSemis`).
+  final bool ofcSemis;
 
   /// The Nations Cup's queue for Europe's paths (see
   /// `CupData.europeNcQueue`).
@@ -543,7 +548,16 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    if (widget.groups.isEmpty && !widget._afcShown) {
+    // Oceania's preliminary round (the three-round shape) is its
+    // qualifying before its groups exist.
+    final ofcShown =
+        widget.ofcSemis &&
+        (ref
+                    .watch(confedStepFixturesProvider(widget.careerId))
+                    .valueOrNull?[Confederation.oceania] ??
+                const <Fixture>[])
+            .isNotEmpty;
+    if (widget.groups.isEmpty && !widget._afcShown && !ofcShown) {
       return Center(child: Text(l.tourCupNoGroups));
     }
     final byConf = <Confederation, List<ConfederationGroupTable>>{};
@@ -552,6 +566,7 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
     }
     // Asia's early rounds count as its qualifying before its groups exist.
     if (widget._afcShown) byConf.putIfAbsent(Confederation.asia, () => []);
+    if (ofcShown) byConf.putIfAbsent(Confederation.oceania, () => []);
     final regions = byConf.keys.toList()
       ..sort((a, b) => a.index.compareTo(b.index));
     // Default to the manager's own confederation the first time.
@@ -638,12 +653,14 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
     // calendar2 (only for Asia's eight groups does that leave more than one
     // position live): coloured exactly as the hub colours them.
     final steps = widget.confedSteps && conf != Confederation.europe;
+    final ofcSemis = widget.ofcSemis && conf == Confederation.oceania;
     final adv = GroupAdvancement.worldCupQualifying(
       conf,
       byConf[conf]!.length,
       hosts: hosts,
       playoffPaths: paths,
       confedSteps: steps,
+      ofcSemis: ofcSemis,
     );
     // Who is on course for the intercontinental play-off (yellow), from the
     // real format and the live cross-group ladder, never a fixed position.
@@ -657,6 +674,7 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
         hosts: hosts,
         playoffPaths: paths,
         confedSteps: steps,
+        ofcSemis: ofcSemis,
         allRunnersUp: widget.allRunnersUp,
       ),
     };
@@ -669,6 +687,7 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
       hosts: hosts,
       playoffPaths: paths,
       confedSteps: steps,
+      ofcSemis: ofcSemis,
     );
     return (
       directCount: adv.direct,
@@ -704,6 +723,7 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
           kind: CompetitionKind.worldCupQualifying,
           confederation: conf,
           wcStep: m.steps,
+          ofcSemis: widget.ofcSemis && conf == Confederation.oceania,
           wcPaths: m.paths > 0,
           allRunnersUp: widget.allRunnersUp,
           runnersUpCut: widget.allRunnersUp
@@ -897,6 +917,56 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
     ];
   }
 
+  /// Oceania's qualifying on the three-round shape (see `OfcQualifying`):
+  /// the preliminary round, the groups (once drawn, the day it is won), and
+  /// the semi-finals and final under them, each round under its heading.
+  List<Widget> _ofcRounds(
+    AppLocalizations l,
+    Map<Confederation, List<ConfederationGroupTable>> byConf,
+  ) {
+    const ofc = Confederation.oceania;
+    final steps =
+        ref
+            .watch(confedStepFixturesProvider(widget.careerId))
+            .valueOrNull?[ofc] ??
+        const <Fixture>[];
+    final prelim = [
+      for (final f in steps)
+        if (ConfedPlayoffs.prelimRounds.contains(f.round)) f,
+    ];
+    final last = [
+      for (final f in steps)
+        if (!ConfedPlayoffs.prelimRounds.contains(f.round)) f,
+    ];
+    Widget fixtures(List<Fixture> list) => ConfedPlayoffSteps(
+      steps: {ofc: list},
+      code: widget.code,
+      playerNationId: widget.playerNationId,
+      careerId: widget.careerId,
+      name: widget.name,
+      headings: false,
+    );
+    return [
+      QualifyingNoteCard(text: l.tourOfcShapeNote),
+      if (prelim.isNotEmpty) ...[
+        QualifyingSectionHeading(text: l.resultsStagePrelimRound),
+        fixtures(prelim),
+      ],
+      QualifyingSectionHeading(text: l.resultsStageGroupStage),
+      if (byConf[ofc]!.isEmpty)
+        QualifyingNoteCard(text: l.tourOfcGroupsSoon)
+      else ...[
+        _legend(ofc, byConf, l),
+        ..._groupCards(ofc, byConf),
+        _ladders(ofc, byConf, l),
+      ],
+      if (last.isNotEmpty) ...[
+        QualifyingSectionHeading(text: l.tourOfcFinalRound),
+        fixtures(last),
+      ],
+    ];
+  }
+
   // The cross-group ladder for the CONTESTED position — usually the
   // second-placed teams ranked against each other, but the group
   // WINNERS in a confederation with fewer berths than groups (Oceania
@@ -945,6 +1015,7 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
       l,
       hosts: widget.hostBerths[conf] ?? 0,
       confedSteps: widget.confedSteps && conf != Confederation.europe,
+      ofcSemis: widget.ofcSemis && conf == Confederation.oceania,
     );
     if (ladders.isEmpty) return const SizedBox.shrink();
     return Column(
@@ -995,6 +1066,8 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
           ),
           if (conf == Confederation.asia && widget._afcShown)
             ..._afcRounds(l, byConf)
+          else if (conf == Confederation.oceania && widget.ofcSemis)
+            ..._ofcRounds(l, byConf)
           else ...[
             if (byConf[conf]!.isNotEmpty) ...[
               _legend(conf, byConf, l),
@@ -1075,13 +1148,17 @@ typedef _Ladder = ({
 
 /// Where the sides [conf]'s own play-off step takes go, written for the
 /// ladder card's sentences.
-String _stepDestination(AppLocalizations l, Confederation conf) =>
-    switch (conf) {
-      Confederation.asia => l.tourCupDestAfcFourthRound,
-      Confederation.africa => l.tourCupDestCafPlayoff,
-      Confederation.oceania => l.tourCupDestOfcFinal,
-      _ => l.tourCupDestIntercontPlayoff,
-    };
+String _stepDestination(
+  AppLocalizations l,
+  Confederation conf, {
+  bool ofcSemis = false,
+}) => switch (conf) {
+  Confederation.asia => l.tourCupDestAfcFourthRound,
+  Confederation.africa => l.tourCupDestCafPlayoff,
+  Confederation.oceania =>
+    ofcSemis ? l.tourCupDestOfcSemis : l.tourCupDestOfcFinal,
+  _ => l.tourCupDestIntercontPlayoff,
+};
 
 /// The ladder cards under [conf]'s tables. With its own play-off step
 /// (calendar2: Africa, Asia, Oceania) one card per live position, so Asia
@@ -1097,12 +1174,14 @@ List<_Ladder> _contentionLadders(
   AppLocalizations l, {
   required int hosts,
   bool confedSteps = false,
+  bool ofcSemis = false,
 }) {
   if (groups.length < 2) return const [];
   if (!GroupAdvancement.worldCupHasStep(
     conf,
     hosts: hosts,
     confedSteps: confedSteps,
+    ofcSemis: ofcSemis,
   )) {
     final one = _contentionLadder(
       conf,
@@ -1119,6 +1198,7 @@ List<_Ladder> _contentionLadders(
     groups.length,
     hosts: hosts,
     confedSteps: true,
+    ofcSemis: ofcSemis,
   );
   final from = adv.contention;
   if (from == null) return const [];
@@ -1128,6 +1208,7 @@ List<_Ladder> _contentionLadders(
         groups.length,
         hosts: hosts,
         confedSteps: true,
+        ofcSemis: ofcSemis,
       ) ??
       from;
   final direct = GroupAdvancement.worldCupDirectNations(
@@ -1135,9 +1216,15 @@ List<_Ladder> _contentionLadders(
     tables,
     hosts: hosts,
     confedSteps: true,
+    ofcSemis: ofcSemis,
   );
-  final step = ConfedPlayoffs.entrants(conf, tables, hosts: hosts).toSet();
-  final stepDest = _stepDestination(l, conf);
+  final step = ConfedPlayoffs.entrants(
+    conf,
+    tables,
+    hosts: hosts,
+    ofcSemis: ofcSemis,
+  ).toSet();
+  final stepDest = _stepDestination(l, conf, ofcSemis: ofcSemis);
   final uneven = CrossGroup.isUneven(tables);
   return [
     for (var pos = from; pos <= through; pos++)

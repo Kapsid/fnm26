@@ -18946,6 +18946,45 @@ class AppLocalizationsNb extends AppLocalizations {
       'Én kamp i november hos vertslandet for Oseania-cupen om Oseanias plass i sluttspillet. Taperen går videre til det interkontinentale playoffet.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Oseanias innledende runde: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Oseanias fire lavest rangerte lag møtes i mars på én arena: semifinaler og tre dager senere finalen. Bare vinneren går videre til kvalifiseringsgruppene.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Finalen i den innledende runden, på samme arena. Vinneren går videre til kvalifiseringsgruppene.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Oseanias semifinale: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Én kamp i november hos vertslandet for Oseania-cupen og fire dager senere finalen. Finalevinneren går til sluttspillet, taperen til det interkontinentale playoffet.';
+
+  @override
+  String get qualLegendOfcSemis => 'Gul: på vei til Oseanias semifinaler';
+
+  @override
+  String get tourCupDestOfcSemis => 'Oseanias semifinaler';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Oseania kvalifiserer seg i tre runder. De fire lavest rangerte lagene spiller en innledende runde; vinneren blir med de øvrige i to grupper der alle møter hverandre én gang. De to beste i hver gruppe spiller semifinaler og finale over én kamp: vinneren går til sluttspillet, taperen til det interkontinentale playoffet.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Gruppene trekkes når den innledende runden er vunnet.';
+
+  @override
+  String get tourOfcFinalRound => 'Semifinaler og finale';
+
+  @override
   String get matchTinyFirstLeg => '1. kamp';
 
   @override

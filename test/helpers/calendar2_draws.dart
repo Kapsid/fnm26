@@ -3,6 +3,7 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
+import 'package:fnm/domain/services/competition/ofc_qualifying.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/tournaments/nations_cup_draw_providers.dart';
@@ -78,8 +79,15 @@ Future<void> drawSecondNationsCupNow(ProviderContainer c, int careerId) async {
 
 /// Every confederation's World Championship qualifying, drawn now on the
 /// career's seed and the static ranking, and marked as made so the season
-/// does not draw it again.
-Future<void> drawWcQualifyingNow(ProviderContainer c, int careerId) async {
+/// does not draw it again. Oceania's on the three-round shape (see
+/// `OfcQualifying`) draws its groups only once its preliminary round is
+/// won: that round is played here by hand (the better-ranked side winning
+/// 2-0) and the groups drawn, unless [oceaniaPrelim] is false.
+Future<void> drawWcQualifyingNow(
+  ProviderContainer c,
+  int careerId, {
+  bool oceaniaPrelim = true,
+}) async {
   final career = (await c.read(careerRepositoryProvider).byId(careerId))!;
   final comp = c.read(competitionRepositoryProvider);
   if (await comp.hasTournament(
@@ -114,6 +122,42 @@ Future<void> drawWcQualifyingNow(ProviderContainer c, int careerId) async {
   for (final kind in const ['cal2:wcqSouthAmerica', 'cal2:wcq']) {
     await comp.markDrawWatched(careerId, career.cyclePointer, kind);
   }
+  if (oceaniaPrelim) await playOceaniaPrelimNow(c, careerId);
+}
+
+/// Oceania's preliminary round on the three-round shape (see
+/// `OfcQualifying`), played by hand (the better-ranked side winning 2-0),
+/// and its groups drawn. Nothing on a cycle without it.
+Future<void> playOceaniaPrelimNow(ProviderContainer c, int careerId) async {
+  final career = (await c.read(careerRepositoryProvider).byId(careerId))!;
+  final comp = c.read(competitionRepositoryProvider);
+  const ofc = OfcQualifying.confederation;
+  if (!await OfcQualifying.isOn(comp, careerId, career.cyclePointer)) return;
+  final rank = {
+    for (final n in await c.read(nationRepositoryProvider).forCareer(careerId))
+      n.id: n.ranking,
+  };
+  Future<void> play(String round) async {
+    for (final f in await comp.fixturesByRound(
+      careerId,
+      round,
+      kind: ConfedPlayoffs.kind,
+      confederation: ofc,
+    )) {
+      if (f.played) continue;
+      final homeWins = rank[f.homeNationId]! < rank[f.awayNationId]!;
+      await comp.recordResult(
+        fixtureId: f.id,
+        homeScore: homeWins ? 2 : 0,
+        awayScore: homeWins ? 0 : 2,
+      );
+    }
+  }
+
+  await play(OfcQualifying.prelimSemi);
+  await c.read(seasonServiceProvider).progressForTest(careerId);
+  await play(OfcQualifying.prelimFinal);
+  await c.read(seasonServiceProvider).progressForTest(careerId);
 }
 
 /// Plays Africa's, Asia's and Oceania's World Championship qualifying

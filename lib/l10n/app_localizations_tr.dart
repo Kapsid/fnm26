@@ -18857,6 +18857,45 @@ class AppLocalizationsTr extends AppLocalizations {
       'Kasımda Okyanusya Kupası\'nın ev sahibinde, Okyanusya\'nın finallerdeki yeri için tek maç. Kaybeden kıtalararası play-off\'a gider.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Okyanusya ön eleme turu: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Okyanusya\'nın en düşük sıralamadaki dört takımı martta tek bir sahada buluşur: yarı finaller ve üç gün sonra final. Yalnızca kazanan eleme gruplarına yükselir.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Ön eleme turunun finali, aynı sahada. Kazanan eleme gruplarına yükselir.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Okyanusya yarı finali: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Kasımda Okyanusya Kupası\'nın ev sahibinde tek maç, dört gün sonra final. Finali kazanan finallere, kaybeden kıtalararası play-off\'a gider.';
+
+  @override
+  String get qualLegendOfcSemis => 'Sarı: Okyanusya yarı finallerine gidiyor';
+
+  @override
+  String get tourCupDestOfcSemis => 'Okyanusya yarı finallerine';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Okyanusya elemeleri üç turda oynar. En düşük sıralamadaki dört takım bir ön eleme turu oynar; kazanan, herkesin birbiriyle bir kez karşılaştığı iki grupta diğerlerine katılır. Her grubun ilk ikisi tek maçlık yarı final ve final oynar: kazanan finallere, kaybeden kıtalararası play-off\'a gider.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Gruplar ön eleme turu kazanıldıktan sonra çekilir.';
+
+  @override
+  String get tourOfcFinalRound => 'Yarı finaller ve final';
+
+  @override
   String get matchTinyFirstLeg => '1. maç';
 
   @override

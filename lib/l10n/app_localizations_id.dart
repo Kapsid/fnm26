@@ -18861,6 +18861,45 @@ class AppLocalizationsId extends AppLocalizations {
       'Satu laga pada November, di tuan rumah Piala Oseania, untuk jatah Oseania di putaran final. Yang kalah masuk play-off antarbenua.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Babak pendahuluan Oseania: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Empat tim Oseania dengan peringkat terendah bertemu di satu tempat pada Maret: semifinal, lalu final tiga hari kemudian. Hanya pemenangnya yang lanjut ke grup kualifikasi.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Final babak pendahuluan, di tempat yang sama. Pemenangnya lanjut ke grup kualifikasi.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Semifinal Oseania: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Satu laga pada November di tuan rumah Piala Oseania, lalu final empat hari kemudian. Pemenang final ke putaran final; yang kalah ke play-off antarbenua.';
+
+  @override
+  String get qualLegendOfcSemis => 'Kuning: menuju semifinal Oseania';
+
+  @override
+  String get tourCupDestOfcSemis => 'semifinal Oseania';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Oseania menjalani kualifikasi dalam tiga babak. Empat tim berperingkat terendah memainkan babak pendahuluan; pemenangnya bergabung dengan tim lain di dua grup, setiap tim bertemu tim lain sekali. Dua teratas tiap grup memainkan semifinal dan final satu laga: pemenang ke putaran final, yang kalah ke play-off antarbenua.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Grup diundi setelah babak pendahuluan dimenangi.';
+
+  @override
+  String get tourOfcFinalRound => 'Semifinal dan final';
+
+  @override
   String get matchTinyFirstLeg => 'Leg 1';
 
   @override
