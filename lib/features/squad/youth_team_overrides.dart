@@ -301,6 +301,42 @@ class _YouthSquadService extends SquadService {
       ? eligibleOf!(careerId)
       : _eligible(_root, careerId, level);
 
+  /// The latest naming wins: a boy just named for this youth side leaves the
+  /// other's named squad and eleven, for he plays for one of them at most.
+  /// A naming never lapses, so without this a boy once named for the U-21
+  /// was offered and counted for the U-19 and then missing from its line-up
+  /// (player report, 2026-12-27). The Summer Games' side shares its men with
+  /// both, so it takes nobody from them.
+  Future<void> _releaseFromOtherSide(int careerId, Set<int> ids) async {
+    final other = switch (level) {
+      TeamLevel.u21 => TeamLevel.u19,
+      TeamLevel.u19 => TeamLevel.u21,
+      TeamLevel.senior || TeamLevel.u23 => null,
+    };
+    if (other == null) return;
+    final career = await _r.read(careerRepositoryProvider).byId(careerId);
+    if (career == null) return;
+    final db = _r.read(appDatabaseProvider);
+    final team = TeamId.of(career.nationId, other);
+    final squad = DriftSquadRepository(db, team: team);
+    final named = await squad.callUps(careerId);
+    if (named.any(ids.contains)) {
+      await squad.setCallUps(careerId, named.difference(ids));
+    }
+    final tactics = DriftTacticsRepository(db, team: team);
+    final tactic = await tactics.tacticForCareer(careerId);
+    if (tactic != null && tactic.lineup.any(ids.contains)) {
+      await tactics.saveTactic(
+        careerId,
+        tactic.copyWith(
+          lineup: [
+            for (final id in tactic.lineup) ids.contains(id) ? null : id,
+          ],
+        ),
+      );
+    }
+  }
+
   @override
   Future<bool> setCallUps(int careerId, Set<int> ids) async {
     if (ids.length < YouthSquadSelection.minSquad ||
@@ -317,6 +353,7 @@ class _YouthSquadService extends SquadService {
       }
     }
     await _r.read(squadRepositoryProvider).setCallUps(careerId, ids);
+    await _releaseFromOtherSide(careerId, ids);
     final repo = _r.read(tacticsRepositoryProvider);
     final tactic = await repo.tacticForCareer(careerId);
     if (tactic != null &&

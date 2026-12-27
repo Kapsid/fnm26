@@ -190,7 +190,7 @@ void main() {
       expect([for (final p in side.mostApps) p.playerId], [a.id, b.id, c.id]);
       expect([for (final p in side.topScorers) p.playerId], [b.id, c.id]);
       // Named as the save names him (a new career's own names).
-    expect(side.mostApps.first.name, isNotEmpty);
+      expect(side.mostApps.first.name, isNotEmpty);
       expect(view.honours.map((h) => h.championId), [u21]);
       expect(view.graduates.single.playerId, b.id);
       expect(view.graduates.single.caps, 2);

@@ -317,6 +317,16 @@ youthSquadsProvider = FutureProvider.autoDispose.family<List<YouthSquad>, int>((
               team: team.teamId,
             ).callUps(careerId),
   };
+  // A boy named for both is the U-19's. Naming him for one side now takes
+  // him out of the other's squad (`_YouthSquadService`), so only a save from
+  // before that holds such a boy, and there the U-21 (built first) took him
+  // from under the U-19's line-up without a word (player report,
+  // 2026-12-27). The U-21 has the wider pool to replace him from.
+  final u21Team = TeamId.of(pools.nationId, TeamLevel.u21);
+  final u19Team = TeamId.of(pools.nationId, TeamLevel.u19);
+  namedBy[u21Team] = (namedBy[u21Team] ?? const <int>{}).difference(
+    namedBy[u19Team] ?? const <int>{},
+  );
   for (final team in teams) {
     final level = team.level;
     final eligible = [

@@ -285,7 +285,9 @@ class PoachingService {
             home,
             nations,
             rng,
-            excluded: DormantNations.ids.difference(DormantNations.forNewCareers),
+            excluded: DormantNations.ids.difference(
+              DormantNations.forNewCareers,
+            ),
           );
     if (home == null ||
         rival == null ||
