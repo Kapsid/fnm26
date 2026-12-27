@@ -442,6 +442,21 @@ class AppLocalizationsRo extends AppLocalizations {
   String get settingsTextSizeLarger => 'Foarte mare';
 
   @override
+  String get settingsDateFormatTitle => 'Formatul datei';
+
+  @override
+  String get settingsDateFormatBlurb => 'Ziua sau luna mai întâi în date.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Automat';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Zi/Lună';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Lună/Zi';
+
+  @override
   String get settingsDrawStyleTitle => 'Stilul tragerii la sorți';
 
   @override
@@ -2692,6 +2707,9 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get statsLongestWinless => 'Cea mai lungă serie fără victorie';
+
+  @override
+  String get statsCurrentWinRun => 'Seria actuală de victorii';
 
   @override
   String get statsCurrentRun => 'Seria actuală fără înfrângere';
@@ -5704,7 +5722,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Nicio înfrângere în ultimele $count. Întrebați orice antrenor: asta e partea grea.';
+    return 'Victorii la rând: $count. Întrebați orice antrenor: asta e partea grea.';
   }
 
   @override
@@ -5729,6 +5747,26 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
+    return 'Asta înseamnă $count la rând pierdute. Nu mai e un accident.';
+  }
+
+  @override
+  String yLossStreak1(int count) {
+    return '$count înfrângeri la rând. Cineva trebuie să dea socoteală.';
+  }
+
+  @override
+  String yLossStreak2(int count) {
+    return '$count la rând. Orice se încearcă, nu merge.';
+  }
+
+  @override
+  String yLossStreak3(int count) {
+    return '$count consecutive. E o direcție, nu o pasă proastă.';
+  }
+
+  @override
+  String yWinlessRun0(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -5740,38 +5778,38 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String yLossStreak1(int count) {
-    return 'Asta înseamnă $count la rând pierdute. Nu mai e un accident.';
-  }
-
-  @override
-  String yLossStreak2(int count) {
-    return '$count înfrângeri la rând. Cineva trebuie să dea socoteală.';
-  }
-
-  @override
-  String yLossStreak3(int count) {
+  String yWinlessRun1(int count) {
     return 'Nicio victorie în ultimele $count. Se vede în felul în care joacă.';
   }
 
   @override
-  String yLossStreak4(int count) {
+  String yWinlessRun2(int count) {
     return '$count fără victorie și aceleași greșeli în fiecare săptămână.';
   }
 
   @override
-  String yLossStreak5(int count) {
-    return '$count la rând. Orice se încearcă, nu merge.';
-  }
-
-  @override
-  String yLossStreak6(int count) {
-    return '$count consecutive. E o direcție, nu o pasă proastă.';
-  }
-
-  @override
-  String yLossStreak7(int count) {
+  String yWinlessRun3(int count) {
     return 'Nicio victorie în ultimele $count, și nimeni de sus n-a zis un cuvânt.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Fără înfrângere în ultimele $count. Echipele greu de învins sunt cele care câștigă trofee.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Nicio înfrângere în ultimele $count. Întrebați orice antrenor: asta e partea grea.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return 'Neînvinși în ultimele $count, dar prea multe egaluri ca să ne entuziasmăm.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Fără înfrângere în ultimele $count. A nu pierde nu e totuna cu a câștiga.';
   }
 
   @override
@@ -11991,9 +12029,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get campaignStars3Grudge => 'Și două victorii cu ea';
 
   @override
-  String get campaignFree => 'Gratuit';
-
-  @override
   String get campaignStart => 'Start';
 
   @override
@@ -13341,15 +13376,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Atingerea semifinalelor';
 
   @override
-  String get campaignSectionOneCycle => 'Un ciclu';
-
-  @override
-  String get campaignSectionShort => 'Câteva cicluri';
-
-  @override
-  String get campaignSectionLong => 'Pe termen lung';
-
-  @override
   String get campaignFilterAll => 'Toate';
 
   @override
@@ -13363,6 +13389,89 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Încă nu există campanii aici.';
+
+  @override
+  String get campaignNew => 'Nou';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Națiuni nerecunoscute';
+
+  @override
+  String get campaignCategoryStory => 'Națiuni reale, poveste specială';
+
+  @override
+  String get campaignFilterCategory => 'Categorie';
+
+  @override
+  String get campaignFilterLength => 'Durată';
+
+  @override
+  String get campaignFilterDifficulty => 'Dificultate';
+
+  @override
+  String get campaignFilterContinent => 'Continent';
+
+  @override
+  String get campaignFilterStatus => 'Stare';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to de cicluri',
+      few: '$from–$to cicluri',
+      one: '$from–$to ciclu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ de cicluri',
+      few: '$count+ cicluri',
+      one: '$count+ ciclu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de campanii',
+      few: '$count campanii',
+      one: '1 campanie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Sortare: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Cele mai noi';
+
+  @override
+  String get campaignSortTitle => 'Nume';
+
+  @override
+  String get campaignSortLength => 'Cele mai scurte întâi';
+
+  @override
+  String get campaignContinueRun => 'Continuă';
+
+  @override
+  String get campaignFiltersClear => 'Șterge filtrele';
+
+  @override
+  String get campaignsAbout => 'Despre campanii';
 
   @override
   String campaignStarsEarned(int count) {
@@ -19338,6 +19447,45 @@ class AppLocalizationsRo extends AppLocalizations {
       'Un meci în noiembrie, la gazda Cupei Oceaniei, pentru locul Oceaniei la turneul final. Învinsa merge la barajul intercontinental.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Turul preliminar al Oceaniei: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Cele patru echipe ale Oceaniei cel mai slab clasate se întâlnesc în martie într-un singur loc: semifinale, apoi finala trei zile mai târziu. Doar câștigătoarea merge în grupele de calificare.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Finala turului preliminar, în același loc. Câștigătoarea merge în grupele de calificare.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Semifinala Oceaniei: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Un meci în noiembrie la gazda Cupei Oceaniei, apoi finala patru zile mai târziu. Câștigătoarea finalei merge la turneul final, învinsa la barajul intercontinental.';
+
+  @override
+  String get qualLegendOfcSemis => 'Galben: spre semifinalele Oceaniei';
+
+  @override
+  String get tourCupDestOfcSemis => 'semifinalele Oceaniei';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Oceania se califică în trei tururi. Cele patru echipe cel mai slab clasate joacă un tur preliminar; câștigătoarea se alătură celorlalte în două grupe în care fiecare le întâlnește pe celelalte o dată. Primele două din fiecare grupă joacă semifinale și finală într-un singur meci: câștigătoarea merge la turneul final, învinsa la barajul intercontinental.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Grupele se trag la sorți după ce turul preliminar este câștigat.';
+
+  @override
+  String get tourOfcFinalRound => 'Semifinale și finală';
+
+  @override
   String get matchTinyFirstLeg => 'Tur';
 
   @override
@@ -20978,6 +21126,25 @@ class AppLocalizationsRo extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Tricouri';
 
   @override
+  String get pitchReplay => 'Reluare';
+
+  @override
+  String get settingsAutoReplayLabel => 'Reluări automate';
+
+  @override
+  String get settingsAutoReplayOff => 'Dezactivate';
+
+  @override
+  String get settingsAutoReplayGoals => 'Doar goluri';
+
+  @override
+  String get settingsAutoReplayChances => 'Goluri și ocazii mari';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'După un gol sau o ocazie mare apare întotdeauna, pentru câteva secunde, un buton de reluare.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Locuri goale pe $stadium';
   }
@@ -21636,6 +21803,10 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get youthPromoteAction => 'Mută în lotul de seniori';
+
+  @override
+  String get youthAcademyNotInSenior =>
+      'Jucător de academie: nu apare la convocările seniorilor până nu îl mutați în lotul de seniori (Statistici › Dezvoltare la tineret).';
 
   @override
   String get youthPromoteDone => 'În lotul de seniori';
@@ -24111,6 +24282,11 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count PD';
+  }
+
+  @override
   String get ncZonePromoted => 'Promovată';
 
   @override
@@ -25113,6 +25289,17 @@ class AppLocalizationsRo extends AppLocalizations {
   String get settingsCareerHeading => 'Această carieră';
 
   @override
+  String get settingsGameHeading => 'Setări joc';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Arată statisticile pe buletinele de vot ale premiilor';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Selecții, goluri, pase decisive și meciuri fără gol primit din anul premiului lângă fiecare nominalizat.';
+
+  @override
   String get settingsSummerGamesTitle => 'Fotbal la Jocurile de Vară';
 
   @override
@@ -25200,4 +25387,79 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Clasare';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Modernizare: de la $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return 'De la $min la $max locuri';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats locuri';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Durata lucrărilor';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: îndeplinește cerința de $seats+ pentru finală';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: îndeplinește cerința de $seats+ pentru o semifinală';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: îndeplinește cerința de $seats+ pentru un stadion gazdă';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: sub cele $seats de care are nevoie un stadion gazdă';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Un meci de calificare obișnuit atrage circa $crowd: plin în proporție de circa $percent%';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Prea mare pentru public: sub trei sferturi plin, tribunele împing echipa mai puțin, iar locurile goale costă în continuare întreținere.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count fără victorie și aceleași greșeli în fiecare săptămână.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count la rând. Orice se încearcă, nu merge.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count consecutive. E o direcție, nu o pasă proastă.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Nicio victorie în ultimele $count, și nimeni de sus n-a zis un cuvânt.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Patru niveluri: urnele 1 și 2, 3 și 4, 5 și 6, 7 și 8. Fiecare echipă joacă cu un adversar din fiecare nivel.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Două grupe de opt în patru niveluri (urnele 1 și 2, 3 și 4, 5 și 6, 7 și 8): fiecare echipă joacă cu un adversar din fiecare nivel, patru meciuri. Primele patru din fiecare grupă merg în sferturi; nu există finală mică.';
 }

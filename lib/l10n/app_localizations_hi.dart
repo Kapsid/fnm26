@@ -444,6 +444,21 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsTextSizeLarger => 'और बड़ा';
 
   @override
+  String get settingsDateFormatTitle => 'तारीख़ का प्रारूप';
+
+  @override
+  String get settingsDateFormatBlurb => 'तारीख़ों में पहले दिन या महीना।';
+
+  @override
+  String get settingsDateFormatAutomatic => 'स्वचालित';
+
+  @override
+  String get settingsDateFormatDayMonth => 'दिन/महीना';
+
+  @override
+  String get settingsDateFormatMonthDay => 'महीना/दिन';
+
+  @override
   String get settingsDrawStyleTitle => 'ड्रॉ की शैली';
 
   @override
@@ -2649,6 +2664,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get statsLongestWinless => 'सबसे लंबा बिना जीत का सिलसिला';
+
+  @override
+  String get statsCurrentWinRun => 'मौजूदा जीत का सिलसिला';
 
   @override
   String get statsCurrentRun => 'मौजूदा अजेय सिलसिला';
@@ -5504,7 +5522,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return '$count मैचों में कोई हार नहीं। किसी भी कोच से पूछ लीजिए: यही सबसे मुश्किल है।';
+    return 'लगातार $count जीत। किसी भी कोच से पूछ लीजिए: यही सबसे मुश्किल है।';
   }
 
   @override
@@ -5529,42 +5547,62 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return 'अब $count मैचों से जीत नहीं। कभी तो बहाने ख़त्म होंगे।';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'लगातार $count हार गईं। अब यह एक चूक नहीं रही।';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return 'लगातार $count हार। इसका जवाब किसी को देना होगा।';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return '$count मैचों में जीत नहीं। उनके खेल में यह साफ़ दिखता है।';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count मैचों से जीत नहीं और हर हफ़्ते वही गलतियाँ।';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return 'लगातार $count। जो भी आज़माया जा रहा है, काम नहीं कर रहा।';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return 'लगातार $count। यह एक दिशा है, गिरावट का दौर नहीं।';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return 'अब $count मैचों से जीत नहीं। कभी तो बहाने ख़त्म होंगे।';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return '$count मैचों में जीत नहीं। उनके खेल में यह साफ़ दिखता है।';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count मैचों से जीत नहीं और हर हफ़्ते वही गलतियाँ।';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return '$count मैचों में जीत नहीं, और ऊपर किसी ने एक शब्द नहीं कहा।';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'अब $count मैचों से अजेय। जिन टीमों को हराना मुश्किल हो, वही ट्रॉफ़ी जीतती हैं।';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return '$count मैचों में कोई हार नहीं। किसी भी कोच से पूछ लीजिए: यही सबसे मुश्किल है।';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count मैचों में कोई हार नहीं, पर ड्रॉ इतने हैं कि बहुत ख़ुश होने की बात नहीं।';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return '$count मैचों से अजेय। न हारना और जीतना एक बात नहीं।';
   }
 
   @override
@@ -11561,9 +11599,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get campaignStars3Grudge => 'और उन्हें दो बार हराएँ';
 
   @override
-  String get campaignFree => 'मुफ़्त';
-
-  @override
   String get campaignStart => 'शुरू करें';
 
   @override
@@ -12905,15 +12940,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get campaignStars3HomeSoil => 'सेमीफ़ाइनल में पहुँचें';
 
   @override
-  String get campaignSectionOneCycle => 'एक चक्र';
-
-  @override
-  String get campaignSectionShort => 'कुछ चक्र';
-
-  @override
-  String get campaignSectionLong => 'लंबा सफ़र';
-
-  @override
   String get campaignFilterAll => 'सभी';
 
   @override
@@ -12927,6 +12953,86 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'यहाँ अभी कोई अभियान नहीं है।';
+
+  @override
+  String get campaignNew => 'नया';
+
+  @override
+  String get campaignCategoryUnrecognised => 'गैर-मान्यता प्राप्त राष्ट्र';
+
+  @override
+  String get campaignCategoryStory => 'असली राष्ट्र, खास कहानी';
+
+  @override
+  String get campaignFilterCategory => 'श्रेणी';
+
+  @override
+  String get campaignFilterLength => 'अवधि';
+
+  @override
+  String get campaignFilterDifficulty => 'कठिनाई';
+
+  @override
+  String get campaignFilterContinent => 'महाद्वीप';
+
+  @override
+  String get campaignFilterStatus => 'स्थिति';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to चक्र',
+      one: '$from–$to चक्र',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ चक्र',
+      one: '$count+ चक्र',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count अभियान',
+      one: '1 अभियान',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'क्रम: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'सबसे नए';
+
+  @override
+  String get campaignSortTitle => 'नाम';
+
+  @override
+  String get campaignSortLength => 'सबसे छोटे पहले';
+
+  @override
+  String get campaignContinueRun => 'जारी रखें';
+
+  @override
+  String get campaignFiltersClear => 'फ़िल्टर हटाएँ';
+
+  @override
+  String get campaignsAbout => 'अभियानों के बारे में';
 
   @override
   String campaignStarsEarned(int count) {
@@ -18816,6 +18922,45 @@ class AppLocalizationsHi extends AppLocalizations {
       'नवंबर में ओशिनिया कप के मेज़बान के यहाँ ओशिनिया की फ़ाइनल्स वाली जगह के लिए एक मैच। हारने वाला अंतरमहाद्वीपीय प्ले-ऑफ़ में जाता है।';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'ओशिनिया प्रारंभिक दौर: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'ओशिनिया की सबसे निचली रैंक वाली चार टीमें मार्च में एक ही स्थल पर मिलती हैं: सेमीफ़ाइनल, फिर तीन दिन बाद फ़ाइनल। सिर्फ़ विजेता क्वालिफ़ाइंग समूहों में जाता है।';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'प्रारंभिक दौर का फ़ाइनल, उसी स्थल पर। विजेता क्वालिफ़ाइंग समूहों में जाता है।';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'ओशिनिया सेमीफ़ाइनल: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'नवंबर में ओशिनिया कप के मेज़बान के यहाँ एक मैच, फिर चार दिन बाद फ़ाइनल। फ़ाइनल का विजेता फ़ाइनल्स में जाता है, हारने वाला अंतरमहाद्वीपीय प्ले-ऑफ़ में।';
+
+  @override
+  String get qualLegendOfcSemis => 'पीला: ओशिनिया सेमीफ़ाइनल की ओर';
+
+  @override
+  String get tourCupDestOfcSemis => 'ओशिनिया सेमीफ़ाइनल';
+
+  @override
+  String get tourOfcShapeNote =>
+      'ओशिनिया तीन दौर में क्वालिफ़ाई करता है। सबसे निचली रैंक वाली चार टीमें प्रारंभिक दौर खेलती हैं; उसका विजेता बाकी टीमों के साथ दो समूहों में जाता है, जहाँ हर टीम बाकियों से एक बार भिड़ती है। हर समूह की शीर्ष दो टीमें एक-एक मैच के सेमीफ़ाइनल और फ़ाइनल खेलती हैं: विजेता फ़ाइनल्स में जाता है, हारने वाला अंतरमहाद्वीपीय प्ले-ऑफ़ में।';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'प्रारंभिक दौर जीते जाने के बाद समूहों का ड्रॉ होता है।';
+
+  @override
+  String get tourOfcFinalRound => 'सेमीफ़ाइनल और फ़ाइनल';
+
+  @override
   String get matchTinyFirstLeg => 'पहला चरण';
 
   @override
@@ -20449,6 +20594,25 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'शर्ट';
 
   @override
+  String get pitchReplay => 'रीप्ले';
+
+  @override
+  String get settingsAutoReplayLabel => 'स्वचालित रीप्ले';
+
+  @override
+  String get settingsAutoReplayOff => 'बंद';
+
+  @override
+  String get settingsAutoReplayGoals => 'सिर्फ़ गोल';
+
+  @override
+  String get settingsAutoReplayChances => 'गोल और बड़े मौके';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'गोल या बड़े मौके के बाद रीप्ले बटन हमेशा कुछ सेकंड के लिए दिखता है।';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return '$stadium में खाली सीटें';
   }
@@ -21103,6 +21267,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get youthPromoteAction => 'सीनियर पूल में भेजें';
+
+  @override
+  String get youthAcademyNotInSenior =>
+      'अकादमी खिलाड़ी: जब तक आप उसे सीनियर पूल में नहीं भेजते, वह सीनियर कॉल-अप में नहीं दिखेगा (आँकड़े › युवा विकास)।';
 
   @override
   String get youthPromoteDone => 'सीनियर पूल में';
@@ -23560,6 +23728,11 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count असिस्ट';
+  }
+
+  @override
   String get ncZonePromoted => 'पदोन्नति';
 
   @override
@@ -24563,6 +24736,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsCareerHeading => 'यह करियर';
 
   @override
+  String get settingsGameHeading => 'गेम सेटिंग्स';
+
+  @override
+  String get settingsBallotStatsTitle => 'पुरस्कार मतपत्रों पर आँकड़े दिखाएँ';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'हर नामांकित के साथ पुरस्कार वर्ष के मैच, गोल, असिस्ट और क्लीन शीट।';
+
+  @override
   String get settingsSummerGamesTitle => 'ग्रीष्मकालीन खेलों का फ़ुटबॉल';
 
   @override
@@ -24648,4 +24831,79 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'स्थान';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'सुधारें: $cost से';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min से $max सीटें';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats सीटें';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'निर्माण समय';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: फ़ाइनल के लिए $seats+ की शर्त पूरी';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: सेमीफ़ाइनल के लिए $seats+ की शर्त पूरी';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: मेज़बान स्टेडियम के लिए $seats+ की शर्त पूरी';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: मेज़बान स्टेडियम के लिए ज़रूरी $seats से कम';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'एक आम क्वालिफ़ायर में लगभग $crowd दर्शक आते हैं: लगभग $percent% भरा';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'दर्शकों के हिसाब से बहुत बड़ा: तीन-चौथाई से कम भरे होने पर स्टैंड टीम का कम साथ देते हैं, और ख़ाली सीटों का रखरखाव फिर भी लगता है।';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count मैचों से जीत नहीं और हर हफ़्ते वही गलतियाँ।';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return 'लगातार $count। जो भी आज़माया जा रहा है, काम नहीं कर रहा।';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return 'लगातार $count। यह एक दिशा है, गिरावट का दौर नहीं।';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return '$count मैचों में जीत नहीं, और ऊपर किसी ने एक शब्द नहीं कहा।';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'चार स्तर: पॉट 1 और 2, 3 और 4, 5 और 6, 7 और 8। हर टीम हर स्तर से एक प्रतिद्वंद्वी से खेलती है।';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'चार स्तरों में आठ-आठ टीमों के दो ग्रुप (पॉट 1 और 2, 3 और 4, 5 और 6, 7 और 8): हर टीम हर स्तर से एक प्रतिद्वंद्वी से खेलती है, कुल चार मैच। हर ग्रुप की शीर्ष चार टीमें क्वार्टर-फ़ाइनल में पहुँचती हैं; तीसरे स्थान का मैच नहीं होता।';
 }

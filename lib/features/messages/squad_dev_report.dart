@@ -346,50 +346,57 @@ class _SquadDevTableState extends State<SquadDevTable> {
           tabStrip,
           const SizedBox(height: AppSpacing.xs),
         ],
-        Padding(
-          padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-          child: Row(
-            children: [
-              Expanded(
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: _head(l.squadDevPlayer),
-                ),
-              ),
-              SizedBox(
-                width: _SquadDevLine.ageWidth,
-                child: _head(l.squadDevAge),
-              ),
-              SizedBox(
-                width: _SquadDevLine.positionWidth,
-                child: _head(l.squadDevPosition),
-              ),
-              // The newcomers' stars had a column of their own and no heading,
-              // so on an intake every value sat one column to the right of its
-              // label. A star says what the column is without a word to
-              // translate.
-              if (rows.any((r) => r.stars != null))
-                const SizedBox(
-                  width: _SquadDevLine.starsWidth,
-                  child: Icon(
-                    Icons.star_rounded,
-                    size: 12,
-                    color: AppColors.onSurfaceVariant,
+        // The columns are measured, not fixed: sized to their own heading and
+        // values in the language and text size being read, so the name keeps
+        // every pixel the numbers do not need. Fixed widths left an intake's
+        // name ninety pixels on a phone, and the name (scaled to fit) came
+        // out at six (player report, 1.2.3).
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final cols = _SquadDevColumns.measure(
+              context,
+              l,
+              rows: rows,
+              width: constraints.maxWidth,
+            );
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                  child: _SquadDevLine.layout(
+                    cols: cols,
+                    name: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: _head(l.squadDevPlayer),
+                    ),
+                    cells: _SquadDevCells(
+                      cols: cols,
+                      age: _head(l.squadDevAge),
+                      position: _head(l.squadDevPosition),
+                      // The newcomers' stars had a column of their own and no
+                      // heading, so on an intake every value sat one column
+                      // to the right of its label. A star says what the
+                      // column is without a word to translate.
+                      stars: const Icon(
+                        Icons.star_rounded,
+                        size: 12,
+                        color: AppColors.onSurfaceVariant,
+                      ),
+                      rating: _head(l.squadDevChange),
+                    ),
                   ),
                 ),
-              SizedBox(
-                width: _SquadDevLine.ratingWidth,
-                child: _head(l.squadDevChange),
-              ),
-            ],
-          ),
+                const Divider(height: 1, color: AppColors.outlineVariant),
+                for (final row in shown) _SquadDevLine(row: row, cols: cols),
+                // Every page holds the same number of lines, so paging never
+                // resizes the sheet under the reader's thumb.
+                for (var i = shown.length; i < _pageSize; i++)
+                  _SquadDevLine(row: null, cols: cols),
+              ],
+            );
+          },
         ),
-        const Divider(height: 1, color: AppColors.outlineVariant),
-        for (final row in shown) _SquadDevLine(row: row),
-        // Every page holds the same number of lines, so paging never resizes
-        // the sheet under the reader's thumb.
-        for (var i = shown.length; i < _pageSize; i++)
-          const _SquadDevLine(row: null),
         if (pageCount > 1) ...[
           const Divider(height: 1, color: AppColors.outlineVariant),
           Row(
@@ -527,143 +534,302 @@ class _TierChip extends StatelessWidget {
   );
 }
 
-class _SquadDevLine extends StatelessWidget {
-  const _SquadDevLine({required this.row});
+/// The widths of a table's value columns, and whether its rows are laid out
+/// on one line or two.
+///
+/// Each column is as wide as the widest of its heading and its values, in the
+/// language and the text size being read, plus a gutter. Whatever is left is
+/// the name's. When that is too little for a name to be read at body size (a
+/// 320-point phone, large text, a long heading), each row goes on two lines
+/// instead: the name with the whole width on top, the values under it, still
+/// in their columns. The name is never scaled down to make room, and a tag is
+/// never laid over it.
+@immutable
+class _SquadDevColumns {
+  const _SquadDevColumns({
+    required this.age,
+    required this.position,
+    required this.stars,
+    required this.rating,
+    required this.stacked,
+  });
 
-  /// Column widths, sized to the WORD above them rather than to the two or
-  /// three characters below it: a header that reads "POS…" is a cut label, and
-  /// a cut label is the bug this batch keeps finding.
-  static const double ageWidth = 40;
-  static const double positionWidth = 52;
+  /// Measures [rows]' columns for a table [width] wide.
+  factory _SquadDevColumns.measure(
+    BuildContext context,
+    AppLocalizations l, {
+    required List<SquadDevRow> rows,
+    required double width,
+  }) {
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    double w(String text, TextStyle style) {
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: style),
+        textDirection: direction,
+        textScaler: scaler,
+        maxLines: 1,
+      )..layout();
+      final width = painter.width;
+      painter.dispose();
+      return width;
+    }
 
-  /// The scouts' stars, on a newcomer's line only.
-  static const double starsWidth = 46;
+    double widest(Iterable<double> widths) =>
+        widths.fold(0, (a, b) => a > b ? a : b);
+    final head = _headStyle;
+    const value = AppTypography.bodySmall;
+    final strong = value.copyWith(fontWeight: FontWeight.w700);
+    final small = AppTypography.labelSmall.copyWith(
+      fontWeight: FontWeight.w700,
+    );
+    const gutter = AppSpacing.sm;
+    final age = widest([
+      w(l.squadDevAge, head),
+      for (final r in rows) w('${r.age}', value),
+    ]);
+    final position = widest([
+      w(l.squadDevPosition, head),
+      for (final r in rows) w(r.position, value),
+    ]);
+    final hasStars = rows.any((r) => r.stars != null);
+    final stars = hasStars
+        ? widest([
+            12,
+            for (final r in rows)
+              if (r.stars case final n?) 12 + w('$n', small),
+          ])
+        : 0.0;
+    final rating = widest([
+      w(l.squadDevChange, head),
+      for (final r in rows)
+        switch (r.change) {
+          final c? when c != 0 =>
+            w('${r.rating - c}', value) + 14 + w('${r.rating}', strong),
+          _ => w('${r.rating}', strong),
+        },
+    ]);
+    final cols = _SquadDevColumns(
+      age: age + gutter,
+      position: position + gutter,
+      stars: hasStars ? stars + gutter : null,
+      rating: rating + gutter,
+      stacked: false,
+    );
+    // Room for every name on the page on one line at body size, at least
+    // initialled ("M. Abcdefghij" at the least, and no more than fourteen
+    // em is asked: a longer one wraps): below it, two lines a row.
+    final em = scaler.scale(AppTypography.bodyMedium.fontSize!);
+    final nameRoom = widest([
+      for (final r in rows) w(initialledName(r.name), AppTypography.bodyMedium),
+    ]).clamp(em * 7.5, em * 14);
+    return width - cols.total >= nameRoom ? cols : cols._stacked;
+  }
+
+  static final TextStyle _headStyle = AppTypography.labelSmall.copyWith(
+    fontWeight: FontWeight.w700,
+  );
+
+  final double age;
+  final double position;
+
+  /// The scouts' stars, on a newcomer's line only; null when no row has any.
+  final double? stars;
 
   /// Wide enough for a rating, an arrow and a rating: the line's whole point
   /// is where a player came FROM, so 84 on its own will not do.
-  static const double ratingWidth = 78;
+  final double rating;
+
+  /// Each row on two lines: the name, then the values.
+  final bool stacked;
+
+  double get total => age + position + (stars ?? 0) + rating;
+
+  _SquadDevColumns get _stacked => _SquadDevColumns(
+    age: age,
+    position: position,
+    stars: stars,
+    rating: rating,
+    stacked: true,
+  );
+}
+
+/// The value cells of one line (or of the heading), in their columns.
+class _SquadDevCells extends StatelessWidget {
+  const _SquadDevCells({
+    required this.cols,
+    required this.age,
+    required this.position,
+    required this.stars,
+    required this.rating,
+  });
+
+  final _SquadDevColumns cols;
+  final Widget age;
+  final Widget position;
+  final Widget? stars;
+  final Widget rating;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      SizedBox(
+        width: cols.age,
+        child: Center(child: age),
+      ),
+      SizedBox(
+        width: cols.position,
+        child: Center(child: position),
+      ),
+      if (cols.stars case final width?)
+        SizedBox(
+          width: width,
+          child: Center(child: stars),
+        ),
+      SizedBox(
+        width: cols.rating,
+        child: Center(child: rating),
+      ),
+    ],
+  );
+}
+
+class _SquadDevLine extends StatelessWidget {
+  const _SquadDevLine({required this.row, required this.cols});
 
   /// The player on this line, or null for a blank line that keeps a short last
   /// page the same height as a full one.
   final SquadDevRow? row;
+
+  final _SquadDevColumns cols;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final row = this.row;
     if (row == null) {
-      return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 3),
-        child: Row(children: [SizedBox(height: 18)]),
+      // As tall as a line with a name on it.
+      final line = MediaQuery.textScalerOf(
+        context,
+      ).scale(AppTypography.bodyMedium.fontSize!);
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 3),
+        child: SizedBox(
+          height:
+              line * AppTypography.bodyMedium.height! * (cols.stacked ? 2 : 1),
+        ),
       );
     }
     final gone = row.status == SquadDevStatus.gone;
     final change = row.change;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 3),
-      child: Row(
-        children: [
-          Expanded(
-            child: Row(
+    final tag = row.wonderkid
+        ? (label: l.squadDevWonderkid, color: AppColors.primary)
+        : gone
+        ? (label: l.squadDevRetired, color: AppColors.onSurfaceVariant)
+        : row.status == SquadDevStatus.arrived
+        ? (label: l.squadDevNew, color: AppColors.positive)
+        : null;
+    final name = _SquadDevName(
+      name: row.name,
+      gone: gone,
+      tag: tag == null ? null : _Tag(label: tag.label, color: tag.color),
+    );
+    final cells = _SquadDevCells(
+      cols: cols,
+      age: _cell('${row.age}'),
+      position: _cell(row.position),
+      // The scouts' ceiling, for a face nobody has seen play yet. It is an
+      // estimate, which is exactly why it belongs next to the name.
+      stars: row.stars == null
+          ? null
+          : Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Flexible(
-                  child: WholeText(
-                    row.name,
-                    shortText: initialledName(row.name),
-                    maxLines: 1,
-                    textAlign: TextAlign.start,
-                    style: AppTypography.bodySmall.copyWith(
-                      color: gone
-                          ? AppColors.onSurfaceVariant
-                          : AppColors.onSurface,
-                    ),
-                  ),
+                Icon(
+                  Icons.star_rounded,
+                  size: 12,
+                  color: row.wonderkid
+                      ? AppColors.primary
+                      : AppColors.onSurfaceVariant,
                 ),
-                if (row.wonderkid) ...[
-                  const SizedBox(width: AppSpacing.xs),
-                  _Tag(label: l.squadDevWonderkid, color: AppColors.primary),
-                ] else if (row.status == SquadDevStatus.arrived) ...[
-                  const SizedBox(width: AppSpacing.xs),
-                  _Tag(label: l.squadDevNew, color: AppColors.positive),
-                ],
-                if (gone) ...[
-                  const SizedBox(width: AppSpacing.xs),
-                  _Tag(
-                    label: l.squadDevRetired,
-                    color: AppColors.onSurfaceVariant,
-                  ),
-                ],
-              ],
-            ),
-          ),
-          SizedBox(width: ageWidth, child: _cell('${row.age}')),
-          SizedBox(width: positionWidth, child: _cell(row.position)),
-          // The scouts' ceiling, for a face nobody has seen play yet. It is an
-          // estimate, which is exactly why it belongs next to the name.
-          if (row.stars != null)
-            SizedBox(
-              width: starsWidth,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.star_rounded,
-                    size: 12,
+                Text(
+                  '${row.stars}',
+                  maxLines: 1,
+                  style: AppTypography.labelSmall.copyWith(
                     color: row.wonderkid
                         ? AppColors.primary
                         : AppColors.onSurfaceVariant,
-                  ),
-                  Text(
-                    '${row.stars}',
-                    style: AppTypography.labelSmall.copyWith(
-                      color: row.wonderkid
-                          ? AppColors.primary
-                          : AppColors.onSurfaceVariant,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          // Where he came from, and where he got to. "+3" beside a rating made
-          // the reader do the subtraction; "81 → 84" is the sentence the
-          // manager was trying to read in the first place.
-          SizedBox(
-            width: ratingWidth,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (change != null && change != 0) ...[
-                  Text(
-                    '${row.rating - change}',
-                    maxLines: 1,
-                    style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.onSurfaceVariant,
-                    ),
-                  ),
-                  Icon(
-                    Icons.arrow_right_alt_rounded,
-                    size: 14,
-                    color: change > 0 ? AppColors.positive : AppColors.error,
-                  ),
-                ],
-                Text(
-                  '${row.rating}',
-                  maxLines: 1,
-                  style: AppTypography.bodySmall.copyWith(
-                    color: change == null || change == 0
-                        ? AppColors.onSurface
-                        : (change > 0 ? AppColors.positive : AppColors.error),
                     fontWeight: FontWeight.w700,
                   ),
                 ),
               ],
             ),
+      // Where he came from, and where he got to. "+3" beside a rating made
+      // the reader do the subtraction; "81 → 84" is the sentence the manager
+      // was trying to read in the first place.
+      rating: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (change != null && change != 0) ...[
+            Text(
+              '${row.rating - change}',
+              maxLines: 1,
+              style: AppTypography.bodySmall.copyWith(
+                color: AppColors.onSurfaceVariant,
+              ),
+            ),
+            Icon(
+              Icons.arrow_right_alt_rounded,
+              size: 14,
+              color: change > 0 ? AppColors.positive : AppColors.error,
+            ),
+          ],
+          Text(
+            '${row.rating}',
+            maxLines: 1,
+            style: AppTypography.bodySmall.copyWith(
+              color: change == null || change == 0
+                  ? AppColors.onSurface
+                  : (change > 0 ? AppColors.positive : AppColors.error),
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ],
       ),
     );
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 3),
+      child: layout(cols: cols, name: name, cells: cells),
+    );
   }
+
+  /// A line of the table, or its heading: [name] and then [cells] on one
+  /// line, or (when [cols] are stacked) [name] with the whole width and the
+  /// cells under it, in their columns at the end of the line.
+  static Widget layout({
+    required _SquadDevColumns cols,
+    required Widget name,
+    required Widget cells,
+  }) => cols.stacked
+      ? Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            name,
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              // Never wider than the line, whatever the text size: the
+              // columns were measured to fit, this is the backstop.
+              child: FittedBox(fit: BoxFit.scaleDown, child: cells),
+            ),
+          ],
+        )
+      : Row(
+          children: [
+            Expanded(child: name),
+            cells,
+          ],
+        );
 
   Widget _cell(String text) => Text(
     text,
@@ -675,26 +841,120 @@ class _SquadDevLine extends StatelessWidget {
   );
 }
 
+/// A player's name at body size, and his tag (new, wonderkid, retired).
+///
+/// The NAME has priority. The tag follows it on the same line when both fit,
+/// and goes on a line of its own under the name when they do not; it is never
+/// laid over the name, and the name is never shrunk to make room for it. In a
+/// line too narrow even for the name alone, the name is written with its
+/// forename initialled, then wrapped (see [WholeText]).
+class _SquadDevName extends StatelessWidget {
+  const _SquadDevName({
+    required this.name,
+    required this.gone,
+    required this.tag,
+  });
+
+  final String name;
+  final bool gone;
+  final _Tag? tag;
+
+  static const double _gap = AppSpacing.xs;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = AppTypography.bodyMedium.copyWith(
+      color: gone ? AppColors.onSurfaceVariant : AppColors.onSurface,
+    );
+    final text = WholeText(
+      name,
+      shortText: initialledName(name),
+      // A name that will not go on one line is initialled before it is
+      // wrapped: one line a name keeps the table a table.
+      shrinkBeforeShortening: 1,
+      textAlign: TextAlign.start,
+      style: style,
+    );
+    final tag = this.tag;
+    if (tag == null) return text;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final scaler = MediaQuery.textScalerOf(context);
+        final direction = Directionality.of(context);
+        double w(String s, TextStyle st) {
+          final painter = TextPainter(
+            text: TextSpan(text: s, style: st),
+            textDirection: direction,
+            textScaler: scaler,
+            maxLines: 1,
+          )..layout();
+          final width = painter.width;
+          painter.dispose();
+          return width;
+        }
+
+        final inline =
+            w(name, style) +
+                _gap +
+                w(tag.label, _Tag.style) +
+                _Tag.padding * 2 <=
+            constraints.maxWidth;
+        if (inline) {
+          // It fits as it is, so it is drawn as it is: the tag right after
+          // the name, not pushed to the end of the cell.
+          return Row(
+            children: [
+              Flexible(
+                child: Text(
+                  name,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: style,
+                ),
+              ),
+              const SizedBox(width: _gap),
+              tag,
+            ],
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [text, tag],
+        );
+      },
+    );
+  }
+}
+
+/// A compact, flat tag: a word in capitals on a faint tint of its colour,
+/// square-cornered, one line.
 class _Tag extends StatelessWidget {
   const _Tag({required this.label, required this.color});
 
   final String label;
   final Color color;
 
+  static const double padding = 4;
+
+  static final TextStyle style = AppTypography.labelSmall.copyWith(
+    fontWeight: FontWeight.w800,
+    fontSize: 10,
+    height: 14 / 10,
+    letterSpacing: 0.4,
+  );
+
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+    padding: const EdgeInsets.symmetric(horizontal: padding),
     decoration: BoxDecoration(
-      color: color.withValues(alpha: 0.15),
-      borderRadius: AppRadii.smAll,
+      color: color.withValues(alpha: 0.12),
+      borderRadius: BorderRadius.circular(2),
     ),
     child: Text(
       label,
-      style: AppTypography.labelSmall.copyWith(
-        color: color,
-        fontWeight: FontWeight.w700,
-        fontSize: 9,
-      ),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: style.copyWith(color: color),
     ),
   );
 }

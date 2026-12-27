@@ -10,6 +10,7 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/core/util/nation_label.dart';
@@ -73,7 +74,7 @@ class _FriendliesScreenState extends ConsumerState<FriendliesScreen> {
       context,
       plan: plan,
       window: window,
-      windowLabel: _label(l, window),
+      windowLabel: _label(context, l, window),
       selected: _picks[window],
     );
     if (id == null || !mounted) return;
@@ -233,7 +234,7 @@ class _FriendliesScreenState extends ConsumerState<FriendliesScreen> {
                         ),
                     ])
                       _WindowCard(
-                        label: _label(l, plan.windows[i]),
+                        label: _label(context, l, plan.windows[i]),
                         home: friendlyIsHome(plan.windows[i]),
                         opponents: offered,
                         // The head of this window's own deal: the sides the
@@ -304,10 +305,17 @@ String _monthAbbr(AppLocalizations l, int m) {
 }
 
 /// A window by its month; a finals warm-up, two of which share a month, by
-/// its day as well.
-String _label(AppLocalizations l, DateTime d) => d.day == friendlyWindowDay
+/// its day as well, the day and the month in the order of the Date format
+/// setting.
+String _label(BuildContext context, AppLocalizations l, DateTime d) =>
+    d.day == friendlyWindowDay
     ? '${_monthAbbr(l, d.month)} ${d.year}'
-    : '${d.day} ${_monthAbbr(l, d.month)} ${d.year}';
+    : AppDate.joinDayMonth(
+        context,
+        '${d.day}',
+        _monthAbbr(l, d.month),
+        year: d.year,
+      );
 
 /// A distinct block of suggested opponents for window [index], so each window
 /// offers a different set rather than the same list.

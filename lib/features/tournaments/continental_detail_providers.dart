@@ -554,7 +554,7 @@ continentalDrawProvider = FutureProvider.autoDispose.family<ContinentalDrawData?
     rankingById: {for (final n in all) n.id: rankOf(n)},
     rngSeed: career.rngSeed ^ (career.cyclePointer * 0x71) ^ 0xC0FF,
     hosts: hosts,
-    perGroup: config.groupSize,
+    perGroup: ContinentalCups.perGroupFor(key.confederation, field.length),
   );
   return ContinentalDrawData(
     draw: draw,

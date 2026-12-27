@@ -242,8 +242,7 @@ Future<List<RegionalBidStatus>> regionalBidStatuses(
       for (final y in RegionalHostBids.yearsAround(cup, wcYear, cal2: cal2))
         if (!await comp.hasHonour(careerId, cup.name, y)) y,
     ];
-    final year =
-        shown?.year ?? RegionalHostBids.nextEdition(cup, ahead, today);
+    final year = shown?.year ?? RegionalHostBids.nextEdition(cup, ahead, today);
     if (year == null) continue;
     RegionalBidMarker? bid;
     for (final b in bids) {

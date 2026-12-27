@@ -450,6 +450,22 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settingsTextSizeLarger => 'Nagyobb';
 
   @override
+  String get settingsDateFormatTitle => 'Dátumformátum';
+
+  @override
+  String get settingsDateFormatBlurb =>
+      'A nap vagy a hónap álljon elöl a dátumokban.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Automatikus';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Nap/Hónap';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Hónap/Nap';
+
+  @override
   String get settingsDrawStyleTitle => 'Sorsolás stílusa';
 
   @override
@@ -2666,6 +2682,9 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get statsLongestWinless => 'Leghosszabb győzelem nélküli sorozat';
+
+  @override
+  String get statsCurrentWinRun => 'Jelenlegi győzelmi sorozat';
 
   @override
   String get statsCurrentRun => 'Jelenlegi veretlenségi sorozat';
@@ -5526,7 +5545,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return '$count meccse veretlenek vagyunk. Kérdezd meg bármelyik edzőt: ez a nehéz rész.';
+    return '$count győzelem egymás után. Kérdezd meg bármelyik edzőt: ez a nehéz rész.';
   }
 
   @override
@@ -5551,42 +5570,62 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return 'Már $count meccse nyeretlenek vagyunk. Egyszer elfogynak a kifogások.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'Ez $count egymás után elúszott. Ez már nem kisiklás.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count vereség egymás után. Valakinek felelnie kell érte.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return '$count meccse nyeretlenek. Látszik a játékukon.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count meccse nyeretlenek, és minden héten ugyanazok a hibák.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count egymás után. Bármit próbálnak, nem működik.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count egymás után. Ez irány, nem hullámvölgy.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return 'Már $count meccse nyeretlenek vagyunk. Egyszer elfogynak a kifogások.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return '$count meccse nyeretlenek. Látszik a játékukon.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count meccse nyeretlenek, és minden héten ugyanazok a hibák.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return '$count meccse nincs győzelem, és fent senki nem szólt egy szót sem.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Már $count meccse veretlenek vagyunk. A nehezen legyőzhető csapatok nyernek trófeát.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return '$count meccse veretlenek vagyunk. Kérdezd meg bármelyik edzőt: ez a nehéz rész.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count meccse veretlenül, de túl sok a döntetlen ahhoz, hogy elszálljunk.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return '$count meccse veretlenek vagyunk. Nem kikapni nem ugyanaz, mint nyerni.';
   }
 
   @override
@@ -11586,9 +11625,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get campaignStars3Grudge => 'És kétszer legyőzni őket';
 
   @override
-  String get campaignFree => 'Ingyenes';
-
-  @override
   String get campaignStart => 'Indítás';
 
   @override
@@ -12924,15 +12960,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Bejutni az elődöntőbe';
 
   @override
-  String get campaignSectionOneCycle => 'Egy ciklus';
-
-  @override
-  String get campaignSectionShort => 'Néhány ciklus';
-
-  @override
-  String get campaignSectionLong => 'Hosszú táv';
-
-  @override
   String get campaignFilterAll => 'Mind';
 
   @override
@@ -12946,6 +12973,86 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Itt még nincsenek kampányok.';
+
+  @override
+  String get campaignNew => 'Új';
+
+  @override
+  String get campaignCategoryUnrecognised => 'El nem ismert nemzetek';
+
+  @override
+  String get campaignCategoryStory => 'Valódi nemzetek, különleges történet';
+
+  @override
+  String get campaignFilterCategory => 'Kategória';
+
+  @override
+  String get campaignFilterLength => 'Hossz';
+
+  @override
+  String get campaignFilterDifficulty => 'Nehézség';
+
+  @override
+  String get campaignFilterContinent => 'Kontinens';
+
+  @override
+  String get campaignFilterStatus => 'Állapot';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to ciklus',
+      one: '$from–$to ciklus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ ciklus',
+      one: '$count+ ciklus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kampány',
+      one: '1 kampány',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Rendezés: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Legújabbak';
+
+  @override
+  String get campaignSortTitle => 'Név';
+
+  @override
+  String get campaignSortLength => 'Legrövidebbek elöl';
+
+  @override
+  String get campaignContinueRun => 'Folytatás';
+
+  @override
+  String get campaignFiltersClear => 'Szűrők törlése';
+
+  @override
+  String get campaignsAbout => 'A kampányokról';
 
   @override
   String campaignStarsEarned(int count) {
@@ -18858,6 +18965,45 @@ class AppLocalizationsHu extends AppLocalizations {
       'Egy mérkőzés novemberben az Óceánia-kupa rendezőjénél Óceánia világtorna-helyéért. A vesztes az interkontinentális pótselejtezőbe jut.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Óceániai előselejtező: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Óceánia négy legrosszabb helyen rangsorolt csapata márciusban egy helyszínen találkozik: elődöntők, majd három nappal később a döntő. Csak a győztes jut a selejtezőcsoportokba.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Az előselejtező döntője, ugyanazon a helyszínen. A győztes a selejtezőcsoportokba jut.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Óceániai elődöntő: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Egy mérkőzés novemberben az Óceánia-kupa rendezőjénél, majd négy nappal később a döntő. A döntő győztese a világtornára jut, a vesztes az interkontinentális pótselejtezőbe.';
+
+  @override
+  String get qualLegendOfcSemis => 'Sárga: az óceániai elődöntőbe tart';
+
+  @override
+  String get tourCupDestOfcSemis => 'az óceániai elődöntőbe';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Óceánia három fordulóban selejtez. A négy legrosszabbul rangsorolt csapat előselejtezőt játszik; a győztes a többiekkel két csoportba kerül, ahol mindenki egyszer játszik mindenkivel. Minden csoport első két helyezettje egymérkőzéses elődöntőt és döntőt játszik: a győztes a világtornára jut, a vesztes az interkontinentális pótselejtezőbe.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'A csoportokat az előselejtező eldőlte után sorsolják.';
+
+  @override
+  String get tourOfcFinalRound => 'Elődöntők és döntő';
+
+  @override
   String get matchTinyFirstLeg => '1. mérk.';
 
   @override
@@ -20492,6 +20638,25 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Mezek';
 
   @override
+  String get pitchReplay => 'Visszajátszás';
+
+  @override
+  String get settingsAutoReplayLabel => 'Automatikus visszajátszás';
+
+  @override
+  String get settingsAutoReplayOff => 'Ki';
+
+  @override
+  String get settingsAutoReplayGoals => 'Csak gólok';
+
+  @override
+  String get settingsAutoReplayChances => 'Gólok és nagy helyzetek';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Gól vagy nagy helyzet után mindig megjelenik néhány másodpercre a visszajátszás gomb.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Üres helyek: $stadium';
   }
@@ -21148,6 +21313,10 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get youthPromoteAction => 'Felnőtt keretbe emelés';
+
+  @override
+  String get youthAcademyNotInSenior =>
+      'Akadémiai játékos: addig nem hívható be a felnőttekhez, amíg fel nem emeled a felnőtt keretbe (Statisztika › Utánpótlás-fejlődés).';
 
   @override
   String get youthPromoteDone => 'A felnőtt keretben';
@@ -23604,6 +23773,11 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count GP';
+  }
+
+  @override
   String get ncZonePromoted => 'Feljut';
 
   @override
@@ -24603,6 +24777,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settingsCareerHeading => 'Ez a karrier';
 
   @override
+  String get settingsGameHeading => 'Játékbeállítások';
+
+  @override
+  String get settingsBallotStatsTitle => 'Statisztikák a díjszavazáson';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'A díj évének meccsei, góljai, gólpasszai és kapott gól nélküli meccsei minden jelölt mellett.';
+
+  @override
   String get settingsSummerGamesTitle => 'Labdarúgás a Nyári Játékokon';
 
   @override
@@ -24689,4 +24873,79 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Helyezés';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Fejlesztés: $cost-tól';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min–$max férőhely';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats férőhely';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Építési idő';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: megfelel a döntő $seats+ követelményének';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: megfelel az elődöntő $seats+ követelményének';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: megfelel a rendező stadion $seats+ követelményének';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: kevesebb a rendező stadiontól elvárt $seats helynél';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Egy átlagos selejtező kb. $crowd nézőt vonz: kb. $percent%-os telítettség';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Túl nagy a közönséghez: háromnegyedes telítettség alatt a lelátó kevésbé hajtja a csapatot, az üres helyek fenntartása pedig így is pénzbe kerül.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count meccse nyeretlenek, és minden héten ugyanazok a hibák.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count egymás után. Bármit próbálnak, nem működik.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count egymás után. Ez irány, nem hullámvölgy.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return '$count meccse nincs győzelem, és fent senki nem szólt egy szót sem.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Négy szint: 1. és 2., 3. és 4., 5. és 6., 7. és 8. kalap. Minden csapat minden szintről egy ellenféllel játszik.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Két nyolcas csoport négy szinten (1. és 2., 3. és 4., 5. és 6., 7. és 8. kalap): minden csapat minden szintről egy ellenféllel játszik, négy meccset. Csoportonként az első négy jut a negyeddöntőbe; bronzmérkőzés nincs.';
 }

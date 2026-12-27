@@ -451,6 +451,21 @@ class AppLocalizationsFil extends AppLocalizations {
   String get settingsTextSizeLarger => 'Mas malaki';
 
   @override
+  String get settingsDateFormatTitle => 'Format ng petsa';
+
+  @override
+  String get settingsDateFormatBlurb => 'Araw o buwan ang nauuna sa mga petsa.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Awtomatiko';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Araw/Buwan';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Buwan/Araw';
+
+  @override
   String get settingsDrawStyleTitle => 'Estilo ng bunutan';
 
   @override
@@ -2669,6 +2684,9 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get statsLongestWinless => 'Pinakamahabang larong walang panalo';
+
+  @override
+  String get statsCurrentWinRun => 'Kasalukuyang sunod na panalo';
 
   @override
   String get statsCurrentRun => 'Kasalukuyang larong walang talo';
@@ -5539,7 +5557,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Walang talo sa $count. Itanong mo sa sinumang naging coach: iyan ang mahirap.';
+    return '$count sunod-sunod na panalo. Itanong mo sa sinumang naging coach: iyan ang mahirap.';
   }
 
   @override
@@ -5564,42 +5582,62 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '$count nang walang panalo. Darating ang oras na mauubusan ng dahilan.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return '$count sunod-sunod nang talo. Hindi na ito aberya lang.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count sunod-sunod na talo. May dapat sumagot dito.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'Walang panalo sa $count. Makikita mo sa laro nila.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count nang walang panalo at pare-parehong mali linggu-linggo.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count sunod-sunod. Anuman ang sinusubukan, hindi ito gumagana.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count magkakasunod. Direksyon ito, hindi lang pagbaba.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '$count nang walang panalo. Darating ang oras na mauubusan ng dahilan.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'Walang panalo sa $count. Makikita mo sa laro nila.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count nang walang panalo at pare-parehong mali linggu-linggo.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'Walang panalo sa $count, at walang nagsasalita sa itaas.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Walang talo sa $count na ngayon. Ang mga koponang mahirap talunin ang nag-uuwi ng tropeo.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Walang talo sa $count. Itanong mo sa sinumang naging coach: iyan ang mahirap.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count nang walang talo, pero sobrang dami ng tabla para magpakasaya.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Walang talo sa $count. Hindi pareho ang hindi matalo at ang manalo.';
   }
 
   @override
@@ -11635,9 +11673,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get campaignStars3Grudge => 'At talunin sila nang dalawang beses';
 
   @override
-  String get campaignFree => 'Libre';
-
-  @override
   String get campaignStart => 'Simulan';
 
   @override
@@ -12980,15 +13015,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Umabot sa semifinal';
 
   @override
-  String get campaignSectionOneCycle => 'Isang cycle';
-
-  @override
-  String get campaignSectionShort => 'Ilang cycle';
-
-  @override
-  String get campaignSectionLong => 'Pangmatagalan';
-
-  @override
   String get campaignFilterAll => 'Lahat';
 
   @override
@@ -13002,6 +13028,86 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Wala pang kampanya rito.';
+
+  @override
+  String get campaignNew => 'Bago';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Mga bansang hindi kinikilala';
+
+  @override
+  String get campaignCategoryStory => 'Tunay na bansa, espesyal na kuwento';
+
+  @override
+  String get campaignFilterCategory => 'Kategorya';
+
+  @override
+  String get campaignFilterLength => 'Haba';
+
+  @override
+  String get campaignFilterDifficulty => 'Hirap';
+
+  @override
+  String get campaignFilterContinent => 'Kontinente';
+
+  @override
+  String get campaignFilterStatus => 'Status';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to cycle',
+      one: '$from–$to cycle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ cycle',
+      one: '$count+ cycle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kampanya',
+      one: '1 kampanya',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Ayusin: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Pinakabago';
+
+  @override
+  String get campaignSortTitle => 'Pangalan';
+
+  @override
+  String get campaignSortLength => 'Pinakamaikli muna';
+
+  @override
+  String get campaignContinueRun => 'Ituloy';
+
+  @override
+  String get campaignFiltersClear => 'I-clear ang mga filter';
+
+  @override
+  String get campaignsAbout => 'Tungkol sa mga kampanya';
 
   @override
   String campaignStarsEarned(int count) {
@@ -18931,6 +19037,45 @@ class AppLocalizationsFil extends AppLocalizations {
       'Isang laro sa Nobyembre, sa host ng Oceania Cup, para sa puwesto ng Oceania sa finals. Ang matatalo ay papasok sa intercontinental play-off.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Paunang round ng Oceania: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Magtatagpo sa iisang venue sa Marso ang apat na pinakamababang ranggo ng Oceania: semifinal, saka ang final pagkaraan ng tatlong araw. Ang nanalo lang ang papasok sa mga qualifying group.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Ang final ng paunang round, sa parehong venue. Ang nanalo ay papasok sa mga qualifying group.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Semifinal ng Oceania: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Isang laro sa Nobyembre sa host ng Oceania Cup, saka ang final pagkaraan ng apat na araw. Ang nanalo sa final ay papasok sa finals; ang natalo, sa intercontinental play-off.';
+
+  @override
+  String get qualLegendOfcSemis => 'Dilaw: papunta sa semifinal ng Oceania';
+
+  @override
+  String get tourCupDestOfcSemis => 'semifinal ng Oceania';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Tatlong round ang qualifying ng Oceania. Naglalaro ng paunang round ang apat na pinakamababang ranggo; sasama ang nanalo sa iba sa dalawang grupo, kung saan minsang maghaharap ang bawat isa. Ang nangungunang dalawa sa bawat grupo ay maglalaro ng isang larong semifinal at final: ang nanalo ay papasok sa finals, ang natalo sa intercontinental play-off.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Bubunutin ang mga grupo kapag napanalunan na ang paunang round.';
+
+  @override
+  String get tourOfcFinalRound => 'Semifinal at final';
+
+  @override
   String get matchTinyFirstLeg => '1st leg';
 
   @override
@@ -20582,6 +20727,25 @@ class AppLocalizationsFil extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Jersey';
 
   @override
+  String get pitchReplay => 'Replay';
+
+  @override
+  String get settingsAutoReplayLabel => 'Awtomatikong replay';
+
+  @override
+  String get settingsAutoReplayOff => 'Naka-off';
+
+  @override
+  String get settingsAutoReplayGoals => 'Mga gol lang';
+
+  @override
+  String get settingsAutoReplayChances => 'Mga gol at malalaking tsansa';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Pagkatapos ng gol o malaking tsansa, laging lumalabas nang ilang segundo ang button ng replay.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Mga bakanteng upuan sa $stadium';
   }
@@ -21239,6 +21403,10 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get youthPromoteAction => 'Ilipat sa senior pool';
+
+  @override
+  String get youthAcademyNotInSenior =>
+      'Manlalaro ng akademya: wala siya sa senior call-up hangga\'t hindi mo siya inililipat sa senior pool (Stats › Pag-unlad sa kabataan).';
 
   @override
   String get youthPromoteDone => 'Nasa senior pool';
@@ -23705,6 +23873,11 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count A';
+  }
+
+  @override
   String get ncZonePromoted => 'Promoted';
 
   @override
@@ -24712,6 +24885,17 @@ class AppLocalizationsFil extends AppLocalizations {
   String get settingsCareerHeading => 'Ang career na ito';
 
   @override
+  String get settingsGameHeading => 'Mga setting ng laro';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Ipakita ang stats sa mga balota ng parangal';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Mga laro, gol, assist at clean sheet ng taon ng parangal sa tabi ng bawat nominado.';
+
+  @override
   String get settingsSummerGamesTitle => 'Football ng Palarong Pantag-init';
 
   @override
@@ -24797,4 +24981,79 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Tinapos';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Pagandahin: mula $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min hanggang $max upuan';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats upuan';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Tagal ng pagtatayo';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: pasok sa $seats+ na hinihingi para sa final';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: pasok sa $seats+ na hinihingi para sa semi-final';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: pasok sa $seats+ na hinihingi para sa host na stadium';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: kulang sa $seats na kailangan ng host na stadium';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Ang karaniwang qualifier ay umaakit ng mga $crowd: mga $percent% puno';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Masyadong malaki para sa mga manonood: kapag kulang sa tatlong-kapat ang puno, mas mahina ang tulak ng mga stand sa koponan, at may gastos pa rin sa pagpapanatili ang mga bakanteng upuan.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count nang walang panalo at pare-parehong mali linggu-linggo.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count sunod-sunod. Anuman ang sinusubukan, hindi ito gumagana.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count magkakasunod. Direksyon ito, hindi lang pagbaba.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Walang panalo sa $count, at walang nagsasalita sa itaas.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Apat na antas: pot 1 at 2, 3 at 4, 5 at 6, 7 at 8. Bawat koponan ay may isang kalaban mula sa bawat antas.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Dalawang grupo ng walo sa apat na antas (pot 1 at 2, 3 at 4, 5 at 6, 7 at 8): bawat koponan ay may isang kalaban mula sa bawat antas, apat na laro. Ang nangungunang apat ng bawat grupo ay papasok sa quarter-finals; walang laban para sa ikatlong puwesto.';
 }

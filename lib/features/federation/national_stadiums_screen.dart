@@ -10,6 +10,9 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/util/competition_label.dart';
+import 'package:fnm/domain/entities/enums.dart' show Confederation;
+import 'package:fnm/domain/services/competition/host_stadium_rules.dart';
 import 'package:fnm/domain/services/federation/national_stadiums.dart';
 import 'package:fnm/domain/services/profanity/profanity_filter.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -131,17 +134,38 @@ class _NationalStadiumsScreenState
     return true;
   }
 
-  void _upgrade(AppLocalizations l, NationalStadiumsView view, int i) {
+  /// Asks for the new size on a slider (cost, upkeep, build time, hosting
+  /// and fill follow it), then orders it.
+  Future<void> _upgrade(
+    AppLocalizations l,
+    NationalStadiumsView view,
+    int i,
+  ) async {
+    if (_busy) return;
     final s = view.stadiums[i];
-    final cost = view.enlargeCostOf(s);
-    if (cost == null) return;
-    unawaited(
-      _order(
-        l.stadiumsConfirmUpgrade(s.name, s.level + 1, formatEuros(cost)),
-        () => ref
-            .read(nationalStadiumServiceProvider)
-            .upgrade(widget.careerId, s.ref),
+    final range = view.enlargeRangeOf(s);
+    final top = view.maxAffordableEnlargeOf(s);
+    if (range == null || top == null) return;
+    final seats = await showDialog<int>(
+      context: context,
+      builder: (context) => EnlargeStadiumDialog(
+        stadium: s,
+        min: range.min,
+        max: range.max,
+        start: range.standard.clamp(range.min, top),
+        freeFunds: view.freeFunds,
+        costOf: (to) => view.enlargeCostOf(s, to: to)!,
+        upkeepOf: view.upkeepAt,
+        crowdOf: (to) => view.typicalCrowdAt(s, to),
+        confederation: view.confederation,
       ),
+    );
+    if (seats == null || !mounted) return;
+    await _order(
+      null,
+      () => ref
+          .read(nationalStadiumServiceProvider)
+          .upgrade(widget.careerId, s.ref, seats: seats),
     );
   }
 
@@ -556,12 +580,13 @@ class _NationalStadiumsScreenState
               downsizeBlock: view.downsizeBlock(s),
               income: view.incomeOf(s),
               enlargeCost: view.enlargeCostOf(s),
+              cheapestEnlarge: view.cheapestEnlargeOf(s),
               freeFunds: view.freeFunds,
               sayClosed: true,
               busy: _busy,
               onUpgrade: () {
                 Navigator.of(sheetContext).pop();
-                _upgrade(l, view, i);
+                unawaited(_upgrade(l, view, i));
               },
               onDownsize: () {
                 Navigator.of(sheetContext).pop();
@@ -641,9 +666,10 @@ class _NationalStadiumsScreenState
             downsizeBlock: view.downsizeBlock(view.stadiums[i]),
             income: view.incomeOf(view.stadiums[i]),
             enlargeCost: view.enlargeCostOf(view.stadiums[i]),
+            cheapestEnlarge: view.cheapestEnlargeOf(view.stadiums[i]),
             freeFunds: view.freeFunds,
             busy: _busy,
-            onUpgrade: () => _upgrade(l, view, i),
+            onUpgrade: () => unawaited(_upgrade(l, view, i)),
             onDownsize: () => _downsize(l, view, i),
             onRename: () => unawaited(_rename(l, view.stadiums[i])),
           ),
@@ -810,6 +836,7 @@ class _StadiumCard extends StatelessWidget {
     required this.onDownsize,
     required this.onRename,
     this.sayClosed = false,
+    this.cheapestEnlarge,
   });
 
   final int index;
@@ -821,8 +848,12 @@ class _StadiumCard extends StatelessWidget {
   /// What it earns at the next cycle start.
   final int income;
 
-  /// What enlarging it costs now; null at the top level.
+  /// What enlarging it to the usual size costs now; null at the top level.
   final int? enlargeCost;
+
+  /// What its smallest enlargement costs now (the size is chosen): the
+  /// button says "from" it when the usual size is beyond the free funds.
+  final int? cheapestEnlarge;
 
   /// What the federation may spend on works now, said beside a price it
   /// cannot meet.
@@ -973,7 +1004,11 @@ class _StadiumCard extends StatelessWidget {
                       minimumSize: const Size(0, 44),
                     ),
                     child: Text(
-                      l.stadiumsUpgrade(formatEuros(cost)),
+                      block == null &&
+                              cost > freeFunds &&
+                              cheapestEnlarge != null
+                          ? l.stadiumsUpgradeFrom(formatEuros(cheapestEnlarge!))
+                          : l.stadiumsUpgrade(formatEuros(cost)),
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -1180,6 +1215,302 @@ class _BuildStadiumDialogState extends State<_BuildStadiumDialog> {
         ),
         TextButton(
           onPressed: _bad ? null : _done,
+          child: Text(l.stadiumsConfirm),
+        ),
+      ],
+    );
+  }
+}
+
+/// An enlargement's order (1.2.3): the new size, picked on a slider from
+/// [min] to [max] on the [StadiumLevels.enlargeStep] and starting at
+/// [start] (the old fixed target where the free funds reach it), with
+/// everything the size moves read live beside it: the price, the seats
+/// added, the upkeep, the build time, the parts of a tournament it could
+/// host and how full an ordinary qualifier would leave it. Pops the seats
+/// chosen, or nothing on cancel.
+class EnlargeStadiumDialog extends StatefulWidget {
+  const EnlargeStadiumDialog({
+    required this.stadium,
+    required this.min,
+    required this.max,
+    required this.start,
+    required this.freeFunds,
+    required this.costOf,
+    required this.upkeepOf,
+    required this.crowdOf,
+    this.confederation,
+    super.key,
+  });
+
+  static const Key sliderKey = Key('stadiums.enlarge.slider');
+  static const Key lessKey = Key('stadiums.enlarge.less');
+  static const Key moreKey = Key('stadiums.enlarge.more');
+  static const Key seatsKey = Key('stadiums.enlarge.seats');
+  static const Key costKey = Key('stadiums.enlarge.cost');
+  static const Key upkeepKey = Key('stadiums.enlarge.upkeep');
+  static const Key timeKey = Key('stadiums.enlarge.time');
+  static const Key fillKey = Key('stadiums.enlarge.fill');
+  static const Key emptyKey = Key('stadiums.enlarge.empty');
+  static const Key confirmKey = Key('stadiums.enlarge.confirm');
+  static Key hostKey(int i) => Key('stadiums.enlarge.host.$i');
+
+  final NationalStadium stadium;
+  final int min;
+  final int max;
+  final int start;
+  final int freeFunds;
+  final int Function(int seats) costOf;
+  final int Function(int seats) upkeepOf;
+  final int Function(int seats) crowdOf;
+
+  /// The nation's confederation, for its championship's hosting line; null
+  /// shows the World Championship's alone.
+  final Confederation? confederation;
+
+  /// Below this share full, the stands lift the side less
+  /// (`StadiumAtmosphere.halfEmptyLine`): the picker warns.
+  static const double emptyLine = 0.75;
+
+  @override
+  State<EnlargeStadiumDialog> createState() => _EnlargeStadiumDialogState();
+}
+
+class _EnlargeStadiumDialogState extends State<EnlargeStadiumDialog> {
+  late int _seats = widget.start;
+
+  void _set(int seats) {
+    const step = StadiumLevels.enlargeStep;
+    setState(
+      () => _seats = ((seats / step).round() * step).clamp(
+        widget.min,
+        widget.max,
+      ),
+    );
+  }
+
+  String _hostLine(
+    AppLocalizations l,
+    NumberFormat format,
+    String competition,
+    HostBar bar,
+  ) {
+    final r = HostStadiumRules.roleOf(_seats, bar);
+    final seats = format.format(r.seats);
+    return switch (r.role) {
+      HostRole.finalGround => l.stadiumsHostFinal(competition, seats),
+      HostRole.semiGround => l.stadiumsHostSemi(competition, seats),
+      HostRole.hostGround => l.stadiumsHostGroup(competition, seats),
+      HostRole.none => l.stadiumsHostBelow(competition, seats),
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final format = NumberFormat.decimalPattern(l.localeName);
+    const step = StadiumLevels.enlargeStep;
+    final divisions = (widget.max - widget.min) ~/ step;
+    final s = widget.stadium;
+    final cost = widget.costOf(_seats);
+    final over = cost > widget.freeFunds;
+    final crowd = widget.crowdOf(_seats);
+    final fill = _seats <= 0 ? 0.0 : (crowd / _seats).clamp(0.0, 1.0);
+    final empty = fill < EnlargeStadiumDialog.emptyLine;
+    // Rounded to the hundred: a hint, not a forecast.
+    final crowdShown = (crowd / 100).round() * 100;
+    final confederation = widget.confederation;
+    final hosts = <(String, HostBar)>[
+      if (confederation != null)
+        (
+          continentalCupLabel(l, confederation),
+          HostStadiumRules.continentalLighter(confederation),
+        ),
+      (
+        competitionLabel(l, 'World Championship'),
+        HostStadiumRules.worldChampionshipLighter,
+      ),
+    ];
+    const muted = AppColors.onSurfaceVariant;
+    Widget figure(Key key, String label, String value, {Color? colour}) =>
+        Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacing.sm,
+            children: [
+              Text(
+                label,
+                style: AppTypography.labelSmall.copyWith(color: muted),
+              ),
+              Text(
+                value,
+                key: key,
+                style: AppTypography.labelLarge.copyWith(color: colour),
+              ),
+            ],
+          ),
+        );
+    return AlertDialog(
+      scrollable: true,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l.stadiumsConfirmUpgrade(s.name, s.level + 1, formatEuros(cost)),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Center(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                format.format(_seats),
+                key: EnlargeStadiumDialog.seatsKey,
+                style: AppTypography.headlineMedium.copyWith(
+                  color: AppColors.primary,
+                ),
+              ),
+            ),
+          ),
+          Text(
+            l.stadiumsEnlargeAdded(format.format(_seats - s.capacity)),
+            textAlign: TextAlign.center,
+            style: AppTypography.labelSmall.copyWith(color: muted),
+          ),
+          if (divisions > 0)
+            Row(
+              children: [
+                IconButton(
+                  key: EnlargeStadiumDialog.lessKey,
+                  onPressed: _seats > widget.min
+                      ? () => _set(_seats - step)
+                      : null,
+                  icon: const Icon(Icons.remove_rounded),
+                  tooltip: '−${format.format(step)}',
+                  visualDensity: VisualDensity.compact,
+                ),
+                Expanded(
+                  child: Slider(
+                    key: EnlargeStadiumDialog.sliderKey,
+                    value: _seats.toDouble(),
+                    min: widget.min.toDouble(),
+                    max: widget.max.toDouble(),
+                    divisions: divisions,
+                    label: format.format(_seats),
+                    onChanged: (v) => _set(v.round()),
+                  ),
+                ),
+                IconButton(
+                  key: EnlargeStadiumDialog.moreKey,
+                  onPressed: _seats < widget.max
+                      ? () => _set(_seats + step)
+                      : null,
+                  icon: const Icon(Icons.add_rounded),
+                  tooltip: '+${format.format(step)}',
+                  visualDensity: VisualDensity.compact,
+                ),
+              ],
+            ),
+          Text(
+            l.stadiumsEnlargeRange(
+              format.format(widget.min),
+              format.format(widget.max),
+            ),
+            textAlign: TextAlign.center,
+            style: AppTypography.labelSmall.copyWith(color: muted),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          figure(
+            EnlargeStadiumDialog.costKey,
+            l.st2Cost,
+            formatEuros(cost),
+            colour: over ? AppColors.warning : null,
+          ),
+          figure(
+            EnlargeStadiumDialog.upkeepKey,
+            l.st2Upkeep,
+            formatEuros(widget.upkeepOf(_seats)),
+          ),
+          figure(
+            EnlargeStadiumDialog.timeKey,
+            l.stadiumsEnlargeBuildTime,
+            l.st2ReadyNow,
+          ),
+          if (over) ...[
+            const SizedBox(height: 2),
+            Text(
+              l.hostBidFreeFunds(formatEuros(widget.freeFunds)),
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.warning,
+              ),
+            ),
+          ],
+          const SizedBox(height: AppSpacing.sm),
+          for (var i = 0; i < hosts.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 1),
+                    child: Icon(
+                      HostStadiumRules.roleOf(_seats, hosts[i].$2).role ==
+                              HostRole.none
+                          ? Icons.remove_circle_outline_rounded
+                          : Icons.check_circle_rounded,
+                      size: 14,
+                      color:
+                          HostStadiumRules.roleOf(_seats, hosts[i].$2).role ==
+                              HostRole.none
+                          ? muted
+                          : AppColors.positive,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.xs),
+                  Expanded(
+                    child: Text(
+                      _hostLine(l, format, hosts[i].$1, hosts[i].$2),
+                      key: EnlargeStadiumDialog.hostKey(i),
+                      style: AppTypography.labelSmall,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            l.stadiumsFillHint(
+              format.format(crowdShown),
+              (fill * 100).round().toString(),
+            ),
+            key: EnlargeStadiumDialog.fillKey,
+            style: AppTypography.labelSmall.copyWith(
+              color: empty ? AppColors.warning : muted,
+            ),
+          ),
+          if (empty) ...[
+            const SizedBox(height: 2),
+            Text(
+              l.stadiumsFillWarn,
+              key: EnlargeStadiumDialog.emptyKey,
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.warning,
+              ),
+            ),
+          ],
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l.stadiumsCancel),
+        ),
+        TextButton(
+          key: EnlargeStadiumDialog.confirmKey,
+          onPressed: over ? null : () => Navigator.of(context).pop(_seats),
           child: Text(l.stadiumsConfirm),
         ),
       ],

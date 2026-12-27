@@ -1262,54 +1262,64 @@ void main() {
       expect(ContinentalBiennial.naQuarterFinalists(leagueA), hasLength(8));
     });
 
-    test('a real Texas run stores that draw', () async {
-      SharedPreferences.setMockInitialValues({});
-      final db = createTestDatabase();
-      addTearDown(db.close);
-      final c = greenlandContainer(db);
-      addTearDown(c.dispose);
-      await c.read(seedLoaderProvider).ensureSeeded();
-      final career =
-          (await c
-                  .read(careerServiceProvider)
-                  .create(
-                    nationId: def.nationId,
-                    managerName: 'M',
-                    rngSeed: def.rngSeed,
-                    currentHostRules: true,
-                    worldMarkers: [DormantNations.markerFor(216)],
-                  ))
-              .valueOrNull!;
-      final tables = await c
-          .read(competitionRepositoryProvider)
-          .tournamentGroupTables(
+    // The groups are the shape a run started before 1.2.2 has; one started
+    // now plays two-legged ties (`NaCupQualifying`, see
+    // texas_world_test.dart).
+    test(
+      'a real Texas run on the shape before 1.2.2 stores that draw',
+      () async {
+        SharedPreferences.setMockInitialValues({});
+        final db = createTestDatabase();
+        addTearDown(db.close);
+        final c = greenlandContainer(db);
+        addTearDown(c.dispose);
+        await c.read(seedLoaderProvider).ensureSeeded();
+        final career =
+            (await c
+                    .read(careerServiceProvider)
+                    .create(
+                      nationId: def.nationId,
+                      managerName: 'M',
+                      rngSeed: def.rngSeed,
+                      currentHostRules: true,
+                      worldMarkers: [DormantNations.markerFor(216)],
+                      naCupQualifying: false,
+                    ))
+                .valueOrNull!;
+        final tables = await c
+            .read(competitionRepositoryProvider)
+            .tournamentGroupTables(
+              career.id,
+              CompetitionKind.continentalQualifying,
+              confederation: Confederation.northAmerica,
+            );
+        final stored = [
+          for (final t in tables)
+            [for (final s in t.standings) s.nationId]..sort(),
+        ];
+        // Its own world: the region's associates join it (1.2.2) and seed its
+        // leagues on the regional ranking.
+        final own = await c.read(nationRepositoryProvider).forCareer(career.id);
+        final rebuilt = [
+          for (final g in naPrelimGroups(def.rngSeed, own)) [...g]..sort(),
+        ];
+        expect(stored, hasLength(ContinentalBiennial.naQualifyingGroups));
+        // The pre-start Nations Cup it was drawn from is kept on the cycle.
+        expect(
+          await CareerService.naPreviousLeagueA(
+            c.read(competitionRepositoryProvider),
             career.id,
-            CompetitionKind.continentalQualifying,
-            confederation: Confederation.northAmerica,
-          );
-      final stored = [
-        for (final t in tables)
-          [for (final s in t.standings) s.nationId]..sort(),
-      ];
-      final rebuilt = [
-        for (final g in naPrelimGroups(def.rngSeed, world)) [...g]..sort(),
-      ];
-      expect(stored, hasLength(ContinentalBiennial.naQualifyingGroups));
-      // The pre-start Nations Cup it was drawn from is kept on the cycle.
-      expect(
-        await CareerService.naPreviousLeagueA(
-          c.read(competitionRepositoryProvider),
-          career.id,
-          0,
-        ),
-        naPreStartLeagueA(def.rngSeed, world),
-      );
-      expect(
-        stored.map((g) => g.join(',')).toSet(),
-        rebuilt.map((g) => g.join(',')).toSet(),
-      );
-      expect(stored.expand((g) => g), contains(216));
-    });
+            0,
+          ),
+          naPreStartLeagueA(def.rngSeed, own),
+        );
+        expect(
+          stored.map((g) => g.join(',')).toSet(),
+          rebuilt.map((g) => g.join(',')).toSet(),
+        );
+        expect(stored.expand((g) => g), contains(216));
+      },
+    );
   });
 
   group('Vatican City', () {

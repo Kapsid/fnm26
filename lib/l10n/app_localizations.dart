@@ -909,6 +909,36 @@ abstract class AppLocalizations {
   /// **'Larger'**
   String get settingsTextSizeLarger;
 
+  /// Date format selector label in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Date format'**
+  String get settingsDateFormatTitle;
+
+  /// Date format selector description: the setting decides whether the day or the month comes first in dates.
+  ///
+  /// In en, this message translates to:
+  /// **'Day or month first in dates.'**
+  String get settingsDateFormatBlurb;
+
+  /// Date format option: follow the language's own order (the default). Shown with an example date in figures after it.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get settingsDateFormatAutomatic;
+
+  /// Date format option: the day first, as in 6/3 for 6 March. Shown with an example date after it.
+  ///
+  /// In en, this message translates to:
+  /// **'Day/Month'**
+  String get settingsDateFormatDayMonth;
+
+  /// Date format option: the month first, as in 3/6 for 6 March. Shown with an example date after it.
+  ///
+  /// In en, this message translates to:
+  /// **'Month/Day'**
+  String get settingsDateFormatMonthDay;
+
   /// Settings: title of the choice of how finals draws (group draws of a finals tournament) are presented.
   ///
   /// In en, this message translates to:
@@ -4580,6 +4610,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Longest winless run'**
   String get statsLongestWinless;
+
+  /// Stats screen label: the winning run the side is on now (its matches won in a row, up to the latest).
+  ///
+  /// In en, this message translates to:
+  /// **'Current winning run'**
+  String get statsCurrentWinRun;
 
   /// Stats screen label: Current unbeaten run
   ///
@@ -8617,101 +8653,125 @@ abstract class AppLocalizations {
   /// **'Take {name} out of that and it is {goals} fewer and a very different afternoon.'**
   String yScorerStar7(String name, int goals);
 
-  /// Y post remarking on a run of wins. Variant 0.
+  /// Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 0.
   ///
   /// In en, this message translates to:
   /// **'{count} on the bounce. Whatever is being said in that dressing room, it is landing.'**
   String yWinStreak0(int count);
 
-  /// Y post remarking on a run of wins. Variant 1.
+  /// Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 1.
   ///
   /// In en, this message translates to:
   /// **'That is {count} straight. Sides do not stumble into runs like this.'**
   String yWinStreak1(int count);
 
-  /// Y post remarking on a run of wins. Variant 2.
+  /// Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 2.
   ///
   /// In en, this message translates to:
   /// **'{count} in a row and counting. The confidence is visible from the stands.'**
   String yWinStreak2(int count);
 
-  /// Y post remarking on a run of wins. Variant 3.
+  /// Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 3.
   ///
   /// In en, this message translates to:
-  /// **'No defeats in {count}. Ask anyone who has managed: that is the hard part.'**
+  /// **'{count} wins in a row. Ask anyone who has managed: that is the hard part.'**
   String yWinStreak3(int count);
 
-  /// Y post: winStreak, variant 4.
+  /// Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 4.
   ///
   /// In en, this message translates to:
   /// **'{count} in a row. Enjoy it while the fixtures are kind.'**
   String yWinStreak4(int count);
 
-  /// Y post: winStreak, variant 5.
+  /// Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 5.
   ///
   /// In en, this message translates to:
   /// **'{count} straight, and we have beaten nobody of consequence.'**
   String yWinStreak5(int count);
 
-  /// Y post: winStreak, variant 6.
+  /// Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 6.
   ///
   /// In en, this message translates to:
   /// **'A run of {count}. Ask me again when it is tested.'**
   String yWinStreak6(int count);
 
-  /// Y post: winStreak, variant 7.
+  /// Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 7.
   ///
   /// In en, this message translates to:
   /// **'{count} on the trot. Every side has one of these in them once.'**
   String yWinStreak7(int count);
 
-  /// Y post remarking on a run without a win. Variant 0.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} without a win now. At some point the excuses run out.'**
-  String yLossStreak0(int count);
-
-  /// Y post remarking on a run without a win. Variant 1.
+  /// Y post remarking on a run of straight defeats; {count} is the defeats in a row. Variant 0.
   ///
   /// In en, this message translates to:
   /// **'That is {count} in a row gone. This is not a blip any more.'**
-  String yLossStreak1(int count);
+  String yLossStreak0(int count);
 
-  /// Y post remarking on a run without a win. Variant 2.
+  /// Y post remarking on a run of straight defeats; {count} is the defeats in a row. Variant 1.
   ///
   /// In en, this message translates to:
   /// **'{count} straight defeats. Somebody has to answer for it.'**
-  String yLossStreak2(int count);
+  String yLossStreak1(int count);
 
-  /// Y post remarking on a run without a win. Variant 3.
-  ///
-  /// In en, this message translates to:
-  /// **'No wins in {count}. You can see it in how they play.'**
-  String yLossStreak3(int count);
-
-  /// Y post: lossStreak, variant 4.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} without a win and the same mistakes every week.'**
-  String yLossStreak4(int count);
-
-  /// Y post: lossStreak, variant 5.
+  /// Y post remarking on a run of straight defeats; {count} is the defeats in a row. Variant 2.
   ///
   /// In en, this message translates to:
   /// **'{count} in a row. Whatever is being tried, it is not working.'**
-  String yLossStreak5(int count);
+  String yLossStreak2(int count);
 
-  /// Y post: lossStreak, variant 6.
+  /// Y post remarking on a run of straight defeats; {count} is the defeats in a row. Variant 3.
   ///
   /// In en, this message translates to:
   /// **'{count} straight. This is a direction, not a dip.'**
-  String yLossStreak6(int count);
+  String yLossStreak3(int count);
 
-  /// Y post: lossStreak, variant 7.
+  /// Y post remarking on a run without a win that has draws in it; {count} is the matches without a win. Variant 0.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} without a win now. At some point the excuses run out.'**
+  String yWinlessRun0(int count);
+
+  /// Y post remarking on a run without a win that has draws in it; {count} is the matches without a win. Variant 1.
+  ///
+  /// In en, this message translates to:
+  /// **'No wins in {count}. You can see it in how they play.'**
+  String yWinlessRun1(int count);
+
+  /// Y post remarking on a run without a win that has draws in it; {count} is the matches without a win. Variant 2.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} without a win and the same mistakes every week.'**
+  String yWinlessRun2(int count);
+
+  /// Y post remarking on a run without a win that has draws in it; {count} is the matches without a win. Variant 3.
   ///
   /// In en, this message translates to:
   /// **'No wins in {count}, and nobody upstairs has said a word.'**
-  String yLossStreak7(int count);
+  String yWinlessRun3(int count);
+
+  /// Y post remarking on a run without a defeat that has draws in it; {count} is the matches unbeaten. Variant 0.
+  ///
+  /// In en, this message translates to:
+  /// **'Unbeaten in {count} now. Sides that are hard to beat are the ones that win things.'**
+  String yUnbeatenRun0(int count);
+
+  /// Y post remarking on a run without a defeat that has draws in it; {count} is the matches unbeaten. Variant 1.
+  ///
+  /// In en, this message translates to:
+  /// **'No defeats in {count}. Ask anyone who has managed: that is the hard part.'**
+  String yUnbeatenRun1(int count);
+
+  /// Y post remarking on a run without a defeat that has draws in it; {count} is the matches unbeaten. Variant 2.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} without a defeat, and too many of them draws to get carried away.'**
+  String yUnbeatenRun2(int count);
+
+  /// Y post remarking on a run without a defeat that has draws in it; {count} is the matches unbeaten. Variant 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Unbeaten in {count}. Not losing is not the same as winning.'**
+  String yUnbeatenRun3(int count);
 
   /// Y post about a result against a rival nation. Variant 0.
   ///
@@ -17944,12 +18004,6 @@ abstract class AppLocalizations {
   /// **'And beat them twice'**
   String get campaignStars3Grudge;
 
-  /// Badge on a campaign that costs nothing.
-  ///
-  /// In en, this message translates to:
-  /// **'Free'**
-  String get campaignFree;
-
   /// Button starting a campaign.
   ///
   /// In en, this message translates to:
@@ -19863,24 +19917,6 @@ abstract class AppLocalizations {
   /// **'Reach the semi-final'**
   String get campaignStars3HomeSoil;
 
-  /// Campaigns list: section heading for the campaigns that last one cycle. Short.
-  ///
-  /// In en, this message translates to:
-  /// **'One cycle'**
-  String get campaignSectionOneCycle;
-
-  /// Campaigns list: section heading for the campaigns of two to four cycles. Short.
-  ///
-  /// In en, this message translates to:
-  /// **'A few cycles'**
-  String get campaignSectionShort;
-
-  /// Campaigns list: section heading for the long campaigns (five cycles or more). Short.
-  ///
-  /// In en, this message translates to:
-  /// **'The long haul'**
-  String get campaignSectionLong;
-
   /// Campaigns list: filter chip showing every campaign. Very short.
   ///
   /// In en, this message translates to:
@@ -19910,6 +19946,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No campaigns here yet.'**
   String get campaignFilterEmpty;
+
+  /// Campaigns list: the badge on a campaign added in this version and not started yet, the heading of their section, and the Category filter's choice of them. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get campaignNew;
+
+  /// Campaigns list: section heading and Category filter choice for the campaigns played with a nation the real world's football leaves out (historic, hypothetical or not recognised). Never name a governing body.
+  ///
+  /// In en, this message translates to:
+  /// **'Unrecognised nations'**
+  String get campaignCategoryUnrecognised;
+
+  /// Campaigns list: section heading and Category filter choice for the campaigns played with a real nation, in a story of their own.
+  ///
+  /// In en, this message translates to:
+  /// **'Real nations, special story'**
+  String get campaignCategoryStory;
+
+  /// Campaigns list: the filter by kind of campaign (New, unrecognised nations, real nations). Chip label, short.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get campaignFilterCategory;
+
+  /// Campaigns list: the filter by how many cycles a campaign lasts. Chip label, short.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get campaignFilterLength;
+
+  /// Campaigns list: the filter by difficulty. Chip label, short.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty'**
+  String get campaignFilterDifficulty;
+
+  /// Campaigns list: the filter by the continent the campaign's nation plays on. Chip label, short.
+  ///
+  /// In en, this message translates to:
+  /// **'Continent'**
+  String get campaignFilterContinent;
+
+  /// Campaigns list: the filter by the manager's progress (not played, in progress, completed). Chip label, short.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get campaignFilterStatus;
+
+  /// Campaigns list: a Length filter choice, the campaigns lasting from {from} to {to} cycles (one cycle is four years).
+  ///
+  /// In en, this message translates to:
+  /// **'{to, plural, one{{from}–{to} cycle} other{{from}–{to} cycles}}'**
+  String campaignLengthBetween(int from, int to);
+
+  /// Campaigns list: a Length filter choice, the campaigns lasting {count} cycles or more.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count}+ cycle} other{{count}+ cycles}}'**
+  String campaignLengthAtLeast(int count);
+
+  /// Campaigns list: how many campaigns the filters let through, above the list.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 campaign} other{{count} campaigns}}'**
+  String campaignCount(int count);
+
+  /// Campaigns list: the order control, with the current order ({order}, e.g. Newest).
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: {order}'**
+  String campaignSortBy(String order);
+
+  /// Campaigns list order: the most recently added campaigns first.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get campaignSortNewest;
+
+  /// Campaigns list order: alphabetical by campaign name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get campaignSortTitle;
+
+  /// Campaigns list order: the campaigns with the fewest cycles first.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortest first'**
+  String get campaignSortLength;
+
+  /// Campaigns list: the row on top that resumes the campaign run played last. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get campaignContinueRun;
+
+  /// Campaigns list: button that resets every filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get campaignFiltersClear;
+
+  /// Campaigns list: tooltip of the info button, and the title of the dialog that explains what campaigns are.
+  ///
+  /// In en, this message translates to:
+  /// **'About campaigns'**
+  String get campaignsAbout;
 
   /// Campaigns list tile, read by a screen reader: how many stars the best finished run earned.
   ///
@@ -28636,6 +28780,66 @@ abstract class AppLocalizations {
   /// **'One match in November, at the Oceania Cup\'s host, for Oceania\'s place at the finals. The loser goes to the intercontinental play-off.'**
   String get newsOfcFinalBody;
 
+  /// Inbox title: the manager's nation plays Oceania's World Championship qualifying preliminary round (semi-final or final).
+  ///
+  /// In en, this message translates to:
+  /// **'Oceania preliminary round: {opponent}'**
+  String newsOfcPrelimTitle(String opponent);
+
+  /// Inbox body: Oceania's preliminary round (the four lowest-ranked sides, one venue, semi-finals and a final).
+  ///
+  /// In en, this message translates to:
+  /// **'The four lowest-ranked sides of Oceania meet at one venue in March: semi-finals, then the final three days later. Only the winner goes on to the qualifying groups.'**
+  String get newsOfcPrelimBody;
+
+  /// Inbox body: the manager's nation plays the preliminary round's final.
+  ///
+  /// In en, this message translates to:
+  /// **'The preliminary round\'s final, at the same venue. The winner goes on to the qualifying groups.'**
+  String get newsOfcPrelimFinalBody;
+
+  /// Inbox title: the manager's nation plays an Oceania qualifying semi-final (November).
+  ///
+  /// In en, this message translates to:
+  /// **'Oceania semi-final: {opponent}'**
+  String newsOfcSemiTitle(String opponent);
+
+  /// Inbox body: Oceania's qualifying semi-finals and final.
+  ///
+  /// In en, this message translates to:
+  /// **'One match in November at the Oceania Cup\'s host, then the final four days later. The final\'s winner goes to the finals; its loser to the intercontinental play-off.'**
+  String get newsOfcSemiBody;
+
+  /// Legend line over Oceania's qualifying tables (three-round shape): the yellow stripe marks sides headed for Oceania's semi-finals.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow: on course for the Oceania semi-finals'**
+  String get qualLegendOfcSemis;
+
+  /// World Championship qualifying ladder: where Oceania's top two of each group go (its own semi-finals), written for the slot in tourThirdsAdvance / tourThirdsNextAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'the Oceania semi-finals'**
+  String get tourCupDestOfcSemis;
+
+  /// World Championship qualifying tab, Oceania: how its three-round qualifying works.
+  ///
+  /// In en, this message translates to:
+  /// **'Oceania qualifies in three rounds. The four lowest-ranked sides play a preliminary round; its winner joins the rest in two groups, each side meeting the others once. The top two of each group play one-off semi-finals and a final: the winner goes to the finals, the loser to the intercontinental play-off.'**
+  String get tourOfcShapeNote;
+
+  /// World Championship qualifying tab, Oceania: the groups are drawn after the preliminary round.
+  ///
+  /// In en, this message translates to:
+  /// **'The groups are drawn once the preliminary round is won.'**
+  String get tourOfcGroupsSoon;
+
+  /// World Championship qualifying tab, Oceania: heading over its semi-finals and final.
+  ///
+  /// In en, this message translates to:
+  /// **'Semi-finals and final'**
+  String get tourOfcFinalRound;
+
   /// Very short label: the first leg of a two-legged tie.
   ///
   /// In en, this message translates to:
@@ -31269,6 +31473,42 @@ abstract class AppLocalizations {
   /// **'Shirts'**
   String get settingsPitchPlayersShirts;
 
+  /// On a small button over the 2D match, and in capitals as the caption while it runs: a TV replay of a goal or a big chance.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay'**
+  String get pitchReplay;
+
+  /// Label in Settings over the choice of which moments of the 2D match are replayed by themselves.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic replays'**
+  String get settingsAutoReplayLabel;
+
+  /// Automatic replays choice: none.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get settingsAutoReplayOff;
+
+  /// Automatic replays choice: after every goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals only'**
+  String get settingsAutoReplayGoals;
+
+  /// Automatic replays choice: after every goal and every big chance.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals and big chances'**
+  String get settingsAutoReplayChances;
+
+  /// Settings hint under the automatic replays choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Off or on, a replay button shows for a few seconds after a goal or a big chance.'**
+  String get settingsAutoReplayHint;
+
   /// Inbox title: the press after a home match played in a ground less than three quarters full.
   ///
   /// In en, this message translates to:
@@ -32354,6 +32594,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Move to the senior pool'**
   String get youthPromoteAction;
+
+  /// Player page, overview: an academy (depth) player who is not in the senior call-up pool until promoted; names the Stats tab and the Youth development card where the button is.
+  ///
+  /// In en, this message translates to:
+  /// **'Academy player: not in the senior call-up until you move him to the senior pool (Stats › Youth development).'**
+  String get youthAcademyNotInSenior;
 
   /// Youth teams stage 3: an academy squad player already in the senior pool.
   ///
@@ -36171,6 +36417,12 @@ abstract class AppLocalizations {
   /// **'{count} CS'**
   String galaStatCleanSheets(int count);
 
+  /// Award ballot, compact mono stat (fits one line at 320 px): assists this year, e.g. '2 A'.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} A'**
+  String galaStatAssists(int count);
+
   /// Nations Cup table legend: green, promoted a league.
   ///
   /// In en, this message translates to:
@@ -37725,6 +37977,24 @@ abstract class AppLocalizations {
   /// **'This career'**
   String get settingsCareerHeading;
 
+  /// Settings: heading over the game settings subsection (how the game presents things, on this device).
+  ///
+  /// In en, this message translates to:
+  /// **'Game settings'**
+  String get settingsGameHeading;
+
+  /// Settings, game settings: switch that shows each nominee's stats of the year (caps, goals, assists, clean sheets) on the Player of the Year ballot.
+  ///
+  /// In en, this message translates to:
+  /// **'Show stats on award ballots'**
+  String get settingsBallotStatsTitle;
+
+  /// Settings, game settings: the line under the award ballot stats switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Caps, goals, assists and clean sheets of the award year beside each nominee.'**
+  String get settingsBallotStatsBlurb;
+
   /// Settings: switch for the Summer Games football tournament.
   ///
   /// In en, this message translates to:
@@ -37856,6 +38126,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Finish'**
   String get studioCardsTourFinish;
+
+  /// Stadium card: the enlarge button when the usual size is beyond the free funds but a smaller one is not (the size is chosen in the dialog).
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade: from {cost}'**
+  String stadiumsUpgradeFrom(String cost);
+
+  /// Enlarge dialog: the smallest and biggest capacity the slider offers.
+  ///
+  /// In en, this message translates to:
+  /// **'{min} to {max} seats'**
+  String stadiumsEnlargeRange(String min, String max);
+
+  /// Enlarge dialog: the seats the chosen size adds (a number with its thousands separator).
+  ///
+  /// In en, this message translates to:
+  /// **'+{seats} seats'**
+  String stadiumsEnlargeAdded(String seats);
+
+  /// Enlarge dialog: label of how long the work takes (the value is e.g. "ready at once"). Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Build time'**
+  String get stadiumsEnlargeBuildTime;
+
+  /// Enlarge dialog: at the chosen size the ground can stage a final of the named tournament, which needs the seats shown.
+  ///
+  /// In en, this message translates to:
+  /// **'{competition}: meets the {seats}+ final requirement'**
+  String stadiumsHostFinal(String competition, String seats);
+
+  /// Enlarge dialog: at the chosen size the ground can stage a semi-final of the named tournament, which needs the seats shown.
+  ///
+  /// In en, this message translates to:
+  /// **'{competition}: meets the {seats}+ semi-final requirement'**
+  String stadiumsHostSemi(String competition, String seats);
+
+  /// Enlarge dialog: at the chosen size the ground counts as a host ground of the named tournament, which needs the seats shown.
+  ///
+  /// In en, this message translates to:
+  /// **'{competition}: meets the {seats}+ host-ground requirement'**
+  String stadiumsHostGroup(String competition, String seats);
+
+  /// Enlarge dialog: at the chosen size the ground is still too small to be a host ground of the named tournament (the seats shown are needed).
+  ///
+  /// In en, this message translates to:
+  /// **'{competition}: below the {seats} a host ground needs'**
+  String stadiumsHostBelow(String competition, String seats);
+
+  /// Enlarge dialog: about how many an ordinary home qualifier draws, and how full that leaves the ground at the chosen size.
+  ///
+  /// In en, this message translates to:
+  /// **'A typical qualifier draws about {crowd}: about {percent}% full'**
+  String stadiumsFillHint(String crowd, String percent);
+
+  /// Enlarge dialog: warning when the chosen size is too big for the nation's crowds (under three quarters full).
+  ///
+  /// In en, this message translates to:
+  /// **'Too big for the crowds: under three quarters full, the stands lift the side less, and empty seats still cost upkeep.'**
+  String get stadiumsFillWarn;
+
+  /// Y post: lossStreak, variant 4.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} without a win and the same mistakes every week.'**
+  String yLossStreak4(int count);
+
+  /// Y post: lossStreak, variant 5.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} in a row. Whatever is being tried, it is not working.'**
+  String yLossStreak5(int count);
+
+  /// Y post: lossStreak, variant 6.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} straight. This is a direction, not a dip.'**
+  String yLossStreak6(int count);
+
+  /// Y post: lossStreak, variant 7.
+  ///
+  /// In en, this message translates to:
+  /// **'No wins in {count}, and nobody upstairs has said a word.'**
+  String yLossStreak7(int count);
+
+  /// Draw ceremony note for the North America Cup's 2027 shape: the eight pots pair into four bands, and each side plays one opponent of each band.
+  ///
+  /// In en, this message translates to:
+  /// **'Four bands: pots 1 and 2, 3 and 4, 5 and 6, 7 and 8. Each side plays one opponent from each band.'**
+  String get tourContBandsDrawNote;
+
+  /// Cup screen group stage note for the North America Cup's 2027 shape: two groups of eight, four bands, four games, top four to the quarter-finals, no third-place match.
+  ///
+  /// In en, this message translates to:
+  /// **'Two groups of eight in four bands (pots 1 and 2, 3 and 4, 5 and 6, 7 and 8): each side plays one opponent from each band, four games. The top four of each group reach the quarter-finals; there is no third-place match.'**
+  String get tourContBandsGroupsNote;
 }
 
 class _AppLocalizationsDelegate

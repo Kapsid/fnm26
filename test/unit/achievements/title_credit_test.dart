@@ -253,6 +253,30 @@ void main() {
         expect(other.golds, before.golds);
         expect(other.achievements, isNot(contains(t.achievement)));
 
+        // Africa plays twice a cycle, and 2028 is one of the board's two
+        // briefs there: graded on the finals the side played, so it plays
+        // (and wins) its final first.
+        if (t.competition == cont(Confederation.africa)) {
+          await comp.createKnockout(
+            careerId: s.id,
+            cycle: 0,
+            confederation: Confederation.africa,
+            kind: CompetitionKind.continentalFinals,
+            name: t.competition,
+            pairings: [(me.id, rival.id)],
+            date: DateTime(t.year, 7, 10),
+            firstRound: 'CFINAL',
+          );
+          final fin = (await comp.fixturesForNation(
+            s.id,
+            me.id,
+          )).singleWhere((f) => f.round == 'CFINAL');
+          await comp.recordResult(
+            fixtureId: fin.id,
+            homeScore: 2,
+            awayScore: 1,
+          );
+        }
         await comp.recordHonour(
           careerId: s.id,
           year: t.year,
@@ -327,6 +351,8 @@ void main() {
         );
         await playAll('NSF');
         await season.progressForTest(id);
+        // The title is filed once the third-place match is played too.
+        await playAll('N3RD');
         final theFinal = (await round('NFINAL')).single;
         final home = theFinal.homeNationId == me;
         expect(home || theFinal.awayNationId == me, isTrue);

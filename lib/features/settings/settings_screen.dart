@@ -17,7 +17,9 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/text_size.dart';
+import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/core/util/date_order.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -206,6 +208,10 @@ class SettingsScreen extends ConsumerWidget {
           const SizedBox(height: AppSpacing.md),
           const _DrawStyleCard(),
           const SizedBox(height: AppSpacing.md),
+          const DateFormatCard(),
+          const SizedBox(height: AppSpacing.md),
+          const GameSettingsCard(),
+          const SizedBox(height: AppSpacing.md),
           const _FromDeveloperCard(),
           const SizedBox(height: AppSpacing.md),
           const _TourCard(),
@@ -277,6 +283,57 @@ class CareerSettingsCard extends ConsumerWidget {
   }
 }
 
+/// The Game settings subsection: how the game presents things, on this
+/// device. For now the award ballot's figures ([ballotStatsProvider]): each
+/// nominee's caps, goals, assists and clean sheets of the award year under
+/// his name on the Player of the Year ballot, on by default.
+class GameSettingsCard extends ConsumerWidget {
+  const GameSettingsCard({super.key});
+
+  static const Key headingKey = Key('settings.gameHeading');
+  static const Key ballotStatsKey = Key('settings.ballotStats');
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final on = ref.watch(ballotStatsProvider);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l.settingsGameHeading.capsIn(l.localeName),
+          key: headingKey,
+          style: AppTypography.labelSmall.copyWith(color: AppColors.primary),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        AppCard(
+          padding: EdgeInsets.zero,
+          child: SwitchListTile(
+            key: ballotStatsKey,
+            value: on,
+            onChanged: (v) => setBallotStats(ref, v),
+            activeColor: AppColors.primary,
+            title: Text(
+              l.settingsBallotStatsTitle,
+              style: AppTypography.bodyMedium,
+            ),
+            subtitle: Text(
+              l.settingsBallotStatsBlurb,
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.onSurfaceVariant,
+              ),
+            ),
+            secondary: const Icon(
+              Icons.how_to_vote_outlined,
+              color: AppColors.primary,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 /// Sound and haptics for match cues, on or off.
 class _SoundHapticsCard extends ConsumerWidget {
   const _SoundHapticsCard();
@@ -337,6 +394,10 @@ class MatchViewCard extends ConsumerWidget {
   static Key playersKey(PitchPlayers p) =>
       Key('settings.pitchPlayers.${p.name}');
 
+  /// The automatic replays' choices, by [AutoReplay].
+  static Key autoReplayKey(AutoReplay a) =>
+      Key('settings.autoReplay.${a.name}');
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
@@ -346,6 +407,7 @@ class MatchViewCard extends ConsumerWidget {
     final lang = Localizations.localeOf(context).languageCode;
     final players =
         ref.watch(pitchPlayersProvider).value ?? kDefaultPitchPlayers;
+    final autoReplay = ref.watch(autoReplayProvider).value ?? AutoReplay.off;
     final caption = AppTypography.labelSmall.copyWith(
       color: AppColors.onSurfaceVariant,
     );
@@ -460,6 +522,33 @@ class MatchViewCard extends ConsumerWidget {
                     ],
                   ),
                 ],
+                const SizedBox(height: AppSpacing.md),
+                label(l.settingsAutoReplayLabel),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.xs,
+                  children: [
+                    for (final a in AutoReplay.values)
+                      chip(
+                        key: autoReplayKey(a),
+                        icon: switch (a) {
+                          AutoReplay.off => Icons.block_rounded,
+                          AutoReplay.goals => Icons.replay_rounded,
+                          AutoReplay.chances => Icons.replay_circle_filled,
+                        },
+                        text: switch (a) {
+                          AutoReplay.off => l.settingsAutoReplayOff,
+                          AutoReplay.goals => l.settingsAutoReplayGoals,
+                          AutoReplay.chances => l.settingsAutoReplayChances,
+                        },
+                        selected: autoReplay == a,
+                        onSelected: () =>
+                            ref.read(autoReplayProvider.notifier).choose(a),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(l.settingsAutoReplayHint, style: caption),
               ],
             ),
           ),
@@ -653,6 +742,81 @@ class _TextSizeCard extends ConsumerWidget {
                     label: Text(label(t)),
                     selected: current == t,
                     onSelected: (_) => setTextSize(ref, t),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Which comes first in a date, the day or the month (Settings → Date
+/// format): Automatic (the language's own order), Day/Month or Month/Day.
+/// Each chip carries the same day written its way, so the choice is seen
+/// rather than described.
+class DateFormatCard extends ConsumerWidget {
+  const DateFormatCard({super.key});
+
+  static const Key tileKey = Key('settings-date-format-tile');
+  static Key chipKey(DateOrder o) => Key('settings-date-format-${o.name}');
+
+  /// The day every chip shows: 6 March, as in the request ("DD/MM to MM/DD").
+  static final DateTime _example = DateTime(2030, 3, 6);
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final current = ref.watch(dateOrderProvider);
+    String label(DateOrder o) {
+      final name = switch (o) {
+        DateOrder.automatic => l.settingsDateFormatAutomatic,
+        DateOrder.dayMonth => l.settingsDateFormatDayMonth,
+        DateOrder.monthDay => l.settingsDateFormatMonthDay,
+      };
+      return '$name (${AppDate.dayMonthNumericAs(context, _example, o)})';
+    }
+
+    return AppCard(
+      padding: EdgeInsets.zero,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ListTile(
+            key: tileKey,
+            leading: const Icon(
+              Icons.calendar_month_rounded,
+              color: AppColors.primary,
+            ),
+            title: Text(
+              l.settingsDateFormatTitle,
+              style: AppTypography.bodyMedium,
+            ),
+            subtitle: Text(
+              l.settingsDateFormatBlurb,
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.onSurfaceVariant,
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.md,
+              0,
+              AppSpacing.md,
+              AppSpacing.md,
+            ),
+            child: Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.xs,
+              children: [
+                for (final o in DateOrder.values)
+                  ChoiceChip(
+                    key: chipKey(o),
+                    label: Text(label(o)),
+                    selected: current == o,
+                    onSelected: (_) => setDateOrder(ref, o),
                   ),
               ],
             ),

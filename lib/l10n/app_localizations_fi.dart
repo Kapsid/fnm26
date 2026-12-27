@@ -455,6 +455,22 @@ class AppLocalizationsFi extends AppLocalizations {
   String get settingsTextSizeLarger => 'Suurempi';
 
   @override
+  String get settingsDateFormatTitle => 'Päivämäärän muoto';
+
+  @override
+  String get settingsDateFormatBlurb =>
+      'Päivä vai kuukausi ensin päivämäärissä.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Automaattinen';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Päivä/Kuukausi';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Kuukausi/Päivä';
+
+  @override
   String get settingsDrawStyleTitle => 'Arvonnan tyyli';
 
   @override
@@ -2713,6 +2729,9 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get statsLongestWinless => 'Pisin voitoton putki';
+
+  @override
+  String get statsCurrentWinRun => 'Nykyinen voittoputki';
 
   @override
   String get statsCurrentRun => 'Nykyinen tappioton putki';
@@ -5597,7 +5616,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Ei tappiota $count ottelussa. Kysy keneltä tahansa valmentajalta: se on vaikein osa.';
+    return '$count voittoa putkeen. Kysy keneltä tahansa valmentajalta: se on vaikein osa.';
   }
 
   @override
@@ -5622,42 +5641,62 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '$count ottelua ilman voittoa. Jossain vaiheessa tekosyyt loppuvat.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return '$count peräkkäin menetetty. Tämä ei ole enää notkahdus.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count tappiota peräkkäin. Jonkun on vastattava tästä.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'Ei voittoa $count ottelussa. Sen näkee siitä, miten he pelaavat.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count ottelua ilman voittoa ja samat virheet joka viikko.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count putkeen. Mitä tahansa kokeillaankin, se ei toimi.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count peräkkäin. Tämä on suunta, ei notkahdus.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '$count ottelua ilman voittoa. Jossain vaiheessa tekosyyt loppuvat.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'Ei voittoa $count ottelussa. Sen näkee siitä, miten he pelaavat.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count ottelua ilman voittoa ja samat virheet joka viikko.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'Ei voittoa $count ottelussa, eikä kukaan ylhäällä ole sanonut sanaakaan.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Nyt $count ottelua ilman tappiota. Vaikeasti voitettavat joukkueet ne pokaaleja voittavat.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Ei tappiota $count ottelussa. Kysy keneltä tahansa valmentajalta: se on vaikein osa.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count ottelua ilman tappiota, mutta liikaa tasapelejä innostumiseen.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Ei tappiota $count ottelussa. Häviämättömyys ei ole sama asia kuin voittaminen.';
   }
 
   @override
@@ -11715,9 +11754,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get campaignStars3Grudge => 'Ja voita heidät kahdesti';
 
   @override
-  String get campaignFree => 'Ilmainen';
-
-  @override
   String get campaignStart => 'Aloita';
 
   @override
@@ -13052,15 +13088,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Pääse välieriin';
 
   @override
-  String get campaignSectionOneCycle => 'Yksi kausi';
-
-  @override
-  String get campaignSectionShort => 'Muutama kausi';
-
-  @override
-  String get campaignSectionLong => 'Pitkä tie';
-
-  @override
   String get campaignFilterAll => 'Kaikki';
 
   @override
@@ -13074,6 +13101,86 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Täällä ei ole vielä kampanjoita.';
+
+  @override
+  String get campaignNew => 'Uusi';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Tunnustamattomat kansat';
+
+  @override
+  String get campaignCategoryStory => 'Oikeat maat, erityinen tarina';
+
+  @override
+  String get campaignFilterCategory => 'Luokka';
+
+  @override
+  String get campaignFilterLength => 'Pituus';
+
+  @override
+  String get campaignFilterDifficulty => 'Vaikeus';
+
+  @override
+  String get campaignFilterContinent => 'Maanosa';
+
+  @override
+  String get campaignFilterStatus => 'Tila';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to kautta',
+      one: '$from–$to kausi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ kautta',
+      one: '$count+ kausi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kampanjaa',
+      one: '1 kampanja',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Järjestys: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Uusimmat';
+
+  @override
+  String get campaignSortTitle => 'Nimi';
+
+  @override
+  String get campaignSortLength => 'Lyhimmät ensin';
+
+  @override
+  String get campaignContinueRun => 'Jatka';
+
+  @override
+  String get campaignFiltersClear => 'Tyhjennä suodattimet';
+
+  @override
+  String get campaignsAbout => 'Tietoa kampanjoista';
 
   @override
   String campaignStarsEarned(int count) {
@@ -18983,6 +19090,45 @@ class AppLocalizationsFi extends AppLocalizations {
       'Yksi ottelu marraskuussa Oseanian cupin isäntämaassa Oseanian paikasta lopputurnauksessa. Häviäjä pääsee mannertenvälisiin karsintapudotuspeleihin.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Oseanian alkukierros: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Oseanian neljä alimmaksi rankattua joukkuetta kohtaavat maaliskuussa yhdellä stadionilla: välierät ja kolme päivää myöhemmin finaali. Vain voittaja jatkaa karsintalohkoihin.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Alkukierroksen finaali samalla stadionilla. Voittaja jatkaa karsintalohkoihin.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Oseanian välierä: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Yksi ottelu marraskuussa Oseanian cupin isäntämaassa ja neljä päivää myöhemmin finaali. Finaalin voittaja pääsee lopputurnaukseen, häviäjä mannertenvälisiin karsintapudotuspeleihin.';
+
+  @override
+  String get qualLegendOfcSemis => 'Keltainen: matkalla Oseanian välieriin';
+
+  @override
+  String get tourCupDestOfcSemis => 'Oseanian välieriin';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Oseania karsii kolmessa kierroksessa. Neljä alimmaksi rankattua joukkuetta pelaa alkukierroksen; sen voittaja liittyy muihin kahteen lohkoon, joissa jokainen kohtaa muut kerran. Kunkin lohkon kaksi parasta pelaa välierät ja finaalin yhden ottelun ratkaisuina: voittaja pääsee lopputurnaukseen, häviäjä mannertenvälisiin karsintapudotuspeleihin.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Lohkot arvotaan, kun alkukierros on ratkennut.';
+
+  @override
+  String get tourOfcFinalRound => 'Välierät ja finaali';
+
+  @override
   String get matchTinyFirstLeg => '1. ott.';
 
   @override
@@ -20623,6 +20769,25 @@ class AppLocalizationsFi extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Paidat';
 
   @override
+  String get pitchReplay => 'Uusinta';
+
+  @override
+  String get settingsAutoReplayLabel => 'Automaattiset uusinnat';
+
+  @override
+  String get settingsAutoReplayOff => 'Pois';
+
+  @override
+  String get settingsAutoReplayGoals => 'Vain maalit';
+
+  @override
+  String get settingsAutoReplayChances => 'Maalit ja isot paikat';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Maalin tai ison paikan jälkeen uusintapainike näkyy aina muutaman sekunnin.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Tyhjiä paikkoja: $stadium';
   }
@@ -21278,6 +21443,10 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get youthPromoteAction => 'Siirrä aikuisten joukkoon';
+
+  @override
+  String get youthAcademyNotInSenior =>
+      'Akatemiapelaaja: ei ole aikuisten kutsuissa ennen kuin siirrät hänet aikuisten joukkoon (Tilastot › Nuorisokehitys).';
 
   @override
   String get youthPromoteDone => 'Aikuisten joukossa';
@@ -23744,6 +23913,11 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count S';
+  }
+
+  @override
   String get ncZonePromoted => 'Nousu';
 
   @override
@@ -24743,6 +24917,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get settingsCareerHeading => 'Tämä ura';
 
   @override
+  String get settingsGameHeading => 'Peliasetukset';
+
+  @override
+  String get settingsBallotStatsTitle => 'Näytä tilastot palkintoäänestyksessä';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Ottelut, maalit, syötöt ja nollapelit palkintovuodelta jokaisen ehdokkaan kohdalla.';
+
+  @override
   String get settingsSummerGamesTitle => 'Kesäkisojen jalkapallo';
 
   @override
@@ -24829,4 +25013,79 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Sijoitus';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Paranna: alkaen $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min–$max paikkaa';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats paikkaa';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Rakennusaika';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: täyttää loppuottelun vaatimuksen ($seats+)';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: täyttää välierän vaatimuksen ($seats+)';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: täyttää isäntästadionin vaatimuksen ($seats+)';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: alle isäntästadionilta vaadittavan $seats';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Tavallinen karsintaottelu vetää noin $crowd: noin $percent % täynnä';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Liian suuri yleisölle: alle kolmen neljäsosan täyttöasteella katsomot kannustavat joukkuetta vähemmän, ja tyhjät paikat maksavat silti ylläpitoa.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count ottelua ilman voittoa ja samat virheet joka viikko.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count putkeen. Mitä tahansa kokeillaankin, se ei toimi.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count peräkkäin. Tämä on suunta, ei notkahdus.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Ei voittoa $count ottelussa, eikä kukaan ylhäällä ole sanonut sanaakaan.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Neljä tasoa: korit 1 ja 2, 3 ja 4, 5 ja 6, 7 ja 8. Jokainen joukkue kohtaa yhden vastustajan kultakin tasolta.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Kaksi kahdeksan joukkueen lohkoa neljällä tasolla (korit 1 ja 2, 3 ja 4, 5 ja 6, 7 ja 8): jokainen joukkue kohtaa yhden vastustajan kultakin tasolta, neljä ottelua. Kunkin lohkon neljä parasta etenee puolivälieriin; pronssiottelua ei pelata.';
 }

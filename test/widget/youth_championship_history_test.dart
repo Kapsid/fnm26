@@ -68,7 +68,9 @@ void main() {
     return e.key;
   }
 
-  testWidgets('phone: empty before any final', (tester) async {
+  testWidgets('phone: a new career opens on the real champions', (
+    tester,
+  ) async {
     final save = await seedSave(tester);
     await pumpRoute(
       tester,
@@ -77,7 +79,10 @@ void main() {
     );
     expect(tester.takeException(), isNull);
     expect(find.text(enL.youthChampHistoryTitle), findsOneWidget);
-    expect(find.byKey(const Key('youthChampHistory.empty')), findsOneWidget);
+    expect(find.byKey(const Key('youthChampHistory.empty')), findsNothing);
+    // The U-21 championship of 2025, on file from the start.
+    expect(find.textContaining('England - Germany'), findsOneWidget);
+    expect(find.text(enL.youthChampHistoryRecordLine(0, 0, 0)), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 
@@ -99,7 +104,7 @@ void main() {
     expect(line.data, contains('2-1'));
     expect(find.text(enL.finishChampions), findsOneWidget);
     expect(find.text(enL.youthChampHistoryRecordLine(1, 1, 1)), findsOneWidget);
-    // The U-19 alone: nothing finished there yet.
+    // The U-19 alone: the U-21 edition is out of the list.
     // The filter is the app's tab strip, which scrolls on a phone.
     await tester.ensureVisible(
       find.byKey(const Key('youthChampHistory.filter.u19')),
@@ -107,7 +112,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.byKey(const Key('youthChampHistory.filter.u19')));
     await settle(tester);
-    expect(find.byKey(const Key('youthChampHistory.empty')), findsOneWidget);
+    expect(find.byKey(Key('youthChampHistory.edition.$key')), findsNothing);
     await tester.ensureVisible(
       find.byKey(const Key('youthChampHistory.filter.all')),
     );

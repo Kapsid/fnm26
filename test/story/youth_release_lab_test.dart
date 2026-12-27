@@ -202,9 +202,8 @@ void main() {
             }
             final ovr = cut.map((p) => p.overall).toList();
             final pk = cut.map(peak).toList();
-            double avg(List<int> xs) => xs.isEmpty
-                ? 0
-                : xs.reduce((a, b) => a + b) / xs.length;
+            double avg(List<int> xs) =>
+                xs.isEmpty ? 0 : xs.reduce((a, b) => a + b) / xs.length;
             // ignore: avoid_print
             print(
               'YOUTHCUT n=$nationId aging=${st.agingYears} ${s.level.name} '
@@ -238,11 +237,11 @@ void main() {
       // Released men in the senior best 23 now, and releases of a line that
       // later went short in the same pool.
       final data = (await read(squadDataProvider(d.careerId).future))!;
-      final best23 = ([...data.pool]
-            ..sort((a, b) => b.overall.compareTo(a.overall)))
-          .take(23)
-          .map((p) => p.id)
-          .toSet();
+      final best23 =
+          ([...data.pool]..sort((a, b) => b.overall.compareTo(a.overall)))
+              .take(23)
+              .map((p) => p.id)
+              .toSet();
       final stillInNation = {for (final p in data.pool) p.id};
       var laterShort = 0;
       for (final r in releases.values) {

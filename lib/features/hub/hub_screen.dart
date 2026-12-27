@@ -220,6 +220,12 @@ class _HubScreenState extends ConsumerState<HubScreen> {
     // And while the walk through is being offered or is running: see
     // [_tourHoldsNews].
     if (_popping || appPopupBusy || !mounted || _tourHoldsNews) return;
+    // Nor from a hub that is on its way out. Tapping the gala replaces the
+    // hub with the ceremony, and the hub stays mounted (and rebuilding) for
+    // the length of that transition: news it popped then landed on top of
+    // the ceremony, before anything had been revealed (player report,
+    // 1.2.3). Its news waits for the hub to come back.
+    if (ModalRoute.of(context)?.isActive == false) return;
     _popping = true;
     try {
       if (mounted) await showUnreadMessagePopups(context, ref, careerId);

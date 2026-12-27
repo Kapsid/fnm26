@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
+import 'package:fnm/features/hub/hub_event.dart' show continentalFinalsDrawKind;
+import 'package:fnm/features/tournaments/animated_draw_ceremony.dart';
 import 'package:fnm/features/tournaments/continental_detail_providers.dart';
 import 'package:fnm/features/tournaments/continental_draw_screen.dart';
 import 'package:fnm/features/tournaments/draw_ceremony.dart';
@@ -200,12 +204,22 @@ void main() {
     expect(find.byKey(const Key('euroPending.path.B')), findsOneWidget);
   });
 
-  testWidgets('the finals draw ceremony: "your group if you win Path B"', (
-    tester,
-  ) async {
-    final db = createTestDatabase();
-    addTearDown(db.close);
+  ContinentalDrawData euroData() {
     final stored = drawWithPlaceholders(finalsSlots);
+    return ContinentalDrawData(
+      draw: FinalsDraw(groups: stored.draw.groups),
+      nations: nations,
+      playerNationId: 16,
+      placeholderLetters: stored.letters,
+      playerPathLetter: 'B',
+    );
+  }
+
+  Future<void> openDraw(
+    WidgetTester tester,
+    AppDatabase db,
+    ContinentalDrawData data,
+  ) async {
     await tester.pumpApp(
       const ContinentalDrawScreen(
         careerId: 1,
@@ -213,27 +227,101 @@ void main() {
       ),
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
-        continentalDrawProvider.overrideWith(
-          (ref, key) async => ContinentalDrawData(
-            draw: FinalsDraw(groups: stored.draw.groups),
-            nations: nations,
-            playerNationId: 16,
-            placeholderLetters: stored.letters,
-            playerPathLetter: 'B',
-          ),
-        ),
+        continentalDrawProvider.overrideWith((ref, key) async => data),
       ],
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
-    expect(find.byKey(ContinentalDrawScreen.pathNoteKey), findsOneWidget);
-    expect(
-      find.text('Your group if you win Path B: Group A'),
-      findsOneWidget,
-    );
+  }
+
+  Future<void> tearDownDraw(WidgetTester tester) async {
     // Let the ceremony's timers run out before the test ends.
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));
+  }
+
+  const pathNote = 'Your group if you win Path B: Group A';
+
+  testWidgets('the finals draw ceremony names "your group if you win Path B" '
+      'only once that ball is drawn', (tester) async {
+    final db = createTestDatabase();
+    addTearDown(db.close);
+    final data = euroData();
+    await openDraw(tester, db, data);
+    expect(find.byKey(ContinentalDrawScreen.pathNoteKey), findsNothing);
+    expect(find.text(pathNote), findsNothing);
+    final at = drawRevealOrder([
+      for (final g in data.draw.groups) (name: g.name, nationIds: g.nationIds),
+    ], 4).indexWhere((s) => s.nationId == data.highlightId);
+    final draw = tester.state<AnimatedDrawCeremonyState>(
+      find.byType(AnimatedDrawCeremony),
+    );
+    draw.freeze(at, 0.7);
+    await tester.pump();
+    await tester.pump();
+    expect(find.byKey(ContinentalDrawScreen.pathNoteKey), findsNothing);
+    draw.freeze(at + 1, 0);
+    await tester.pump();
+    await tester.pump();
+    expect(find.byKey(ContinentalDrawScreen.pathNoteKey), findsOneWidget);
+    expect(find.text(pathNote), findsOneWidget);
+    await tearDownDraw(tester);
+  });
+
+  testWidgets('skipping the continental draw names the path group', (
+    tester,
+  ) async {
+    final db = createTestDatabase();
+    addTearDown(db.close);
+    await openDraw(tester, db, euroData());
+    expect(find.text(pathNote), findsNothing);
+    await tester.tap(find.byKey(AnimatedDrawCeremony.skipKey));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text(pathNote), findsOneWidget);
+    await tearDownDraw(tester);
+  });
+
+  testWidgets('re-watching a continental draw already seen names the path '
+      'group from the start', (tester) async {
+    final db = createTestDatabase();
+    addTearDown(db.close);
+    late int careerId;
+    await tester.runAsync(() async {
+      final container = ProviderContainer(
+        overrides: [appDatabaseProvider.overrideWithValue(db)],
+      );
+      addTearDown(container.dispose);
+      final career = await container
+          .read(careerRepositoryProvider)
+          .create(
+            managerName: 'M',
+            nationId: 16,
+            rngSeed: 1,
+            startDate: DateTime(2028),
+          );
+      careerId = career.id;
+      await container
+          .read(competitionRepositoryProvider)
+          .markDrawWatched(
+            careerId,
+            career.cyclePointer,
+            continentalFinalsDrawKind,
+          );
+    });
+    expect(careerId, 1);
+    await openDraw(tester, db, euroData());
+    // The watched check reads the database: let it answer.
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 200)),
+    );
+    await tester.pump();
+    final draw = tester.state<AnimatedDrawCeremonyState>(
+      find.byType(AnimatedDrawCeremony),
+    );
+    expect(draw.done, isFalse);
+    expect(find.text(pathNote), findsOneWidget);
+    await tearDownDraw(tester);
   });
 
   test('the draw data lights the manager path ball and finds its group', () {

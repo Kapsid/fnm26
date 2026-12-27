@@ -37,12 +37,11 @@ class PromotedDepthCache {
     if (hit != null) return hit[nationId] ?? const [];
     final gen = _generation[careerId] ?? 0;
     final rows =
-        await (db.select(db.youthPlayerMarks)
-              ..where(
-                (t) =>
-                    t.careerId.equals(careerId) &
-                    t.kind.equals(YouthMarkKind.promote),
-              ))
+        await (db.select(db.youthPlayerMarks)..where(
+              (t) =>
+                  t.careerId.equals(careerId) &
+                  t.kind.equals(YouthMarkKind.promote),
+            ))
             .get();
     final byNation = <int, List<int>>{};
     for (final r in rows) {

@@ -73,7 +73,10 @@ const _knockoutRounds = <String, ({int order, String label})>{
   'AQ4': (order: 0, label: 'Fourth round'),
   'AQ5L1': (order: 1, label: 'Fifth round, first leg'),
   'AQ5L2': (order: 2, label: 'Fifth round, second leg'),
-  'OFINAL': (order: 0, label: 'Final'),
+  'OPSF': (order: 0, label: 'Preliminary round, semi-finals'),
+  'OPFINAL': (order: 1, label: 'Preliminary round, final'),
+  'OSF': (order: 2, label: 'Semi-finals'),
+  'OFINAL': (order: 3, label: 'Final'),
 };
 
 /// The localised name for a knockout [round] code (empty/unknown = group stage),

@@ -50,7 +50,9 @@ enum PreviewCampaign {
   /// The campaign a fixture's round code opens, or null when it opens none:
   /// World Championship qualifying carries no round code at all.
   static PreviewCampaign? ofRound(String? round) => switch (round) {
-    null => worldQualifying,
+    // Oceania's preliminary round (`OfcQualifying`) opens its World
+    // Championship qualifying for the four that play it.
+    null || 'OPSF' => worldQualifying,
     'CQ' => continentalQualifying,
     'GROUP' => worldFinals,
     'CGROUP' => continentalFinals,
@@ -63,6 +65,7 @@ enum PreviewCampaign {
     'AFSF' ||
     'AQ4' ||
     'AQ5L1' ||
+    'OSF' ||
     'OFINAL' => worldPlayoff,
     // Europe's play-off: a path's semi-final, or the first leg of a
     // two-legged tie in the EURO 2028 shape (`EuroPlayoffs.legOneRound`).

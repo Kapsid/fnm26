@@ -444,6 +444,21 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsTextSizeLarger => 'بزرگ‌تر';
 
   @override
+  String get settingsDateFormatTitle => 'قالب تاریخ';
+
+  @override
+  String get settingsDateFormatBlurb => 'روز یا ماه، کدام اول بیاید.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'خودکار';
+
+  @override
+  String get settingsDateFormatDayMonth => 'روز/ماه';
+
+  @override
+  String get settingsDateFormatMonthDay => 'ماه/روز';
+
+  @override
   String get settingsDrawStyleTitle => 'سبک قرعه‌کشی';
 
   @override
@@ -2698,6 +2713,9 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get statsLongestWinless => 'طولانی‌ترین روند بدون برد';
+
+  @override
+  String get statsCurrentWinRun => 'روند فعلی برد';
 
   @override
   String get statsCurrentRun => 'روند فعلی بدون شکست';
@@ -5552,7 +5570,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return '$count بازی بدون شکست. از هر مربی‌ای بپرسید: سخت‌ترین بخش همین است.';
+    return '$count برد پیاپی. از هر مربی‌ای بپرسید: سخت‌ترین بخش همین است.';
   }
 
   @override
@@ -5577,42 +5595,62 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '$count بازی بدون برد. یک جایی بهانه‌ها تمام می‌شود.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return '$count بازی پیاپی از دست رفت. دیگر یک لغزش ساده نیست.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count شکست متوالی. یک نفر باید جواب بدهد.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return '$count بازی بدون برد. در بازی‌شان پیداست.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count بازی بدون برد و هر هفته همان اشتباه‌ها.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count پشت سر هم. هر چه امتحان می‌شود، جواب نمی‌دهد.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count پیاپی. این یک مسیر است، نه یک افت.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '$count بازی بدون برد. یک جایی بهانه‌ها تمام می‌شود.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return '$count بازی بدون برد. در بازی‌شان پیداست.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count بازی بدون برد و هر هفته همان اشتباه‌ها.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return '$count بازی بدون برد، و هیچ‌کس آن بالا حرفی نزده.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'حالا $count بازی بدون شکست. تیم‌هایی که سخت شکست می‌خورند، جام می‌برند.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return '$count بازی بدون شکست. از هر مربی‌ای بپرسید: سخت‌ترین بخش همین است.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count بازی بدون شکست، اما تساوی‌ها بیشتر از آن است که هیجان‌زده شویم.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return '$count بازی بدون شکست. نباختن با بردن یکی نیست.';
   }
 
   @override
@@ -11639,9 +11677,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get campaignStars3Grudge => 'و دو بار شکستشان دهید';
 
   @override
-  String get campaignFree => 'رایگان';
-
-  @override
   String get campaignStart => 'شروع';
 
   @override
@@ -12974,15 +13009,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get campaignStars3HomeSoil => 'رسیدن به نیمه‌نهایی';
 
   @override
-  String get campaignSectionOneCycle => 'یک دوره';
-
-  @override
-  String get campaignSectionShort => 'چند دوره';
-
-  @override
-  String get campaignSectionLong => 'مسیر طولانی';
-
-  @override
   String get campaignFilterAll => 'همه';
 
   @override
@@ -12996,6 +13022,86 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'هنوز ماموریتی اینجا نیست.';
+
+  @override
+  String get campaignNew => 'جدید';
+
+  @override
+  String get campaignCategoryUnrecognised => 'ملت‌های به‌رسمیت‌شناخته‌نشده';
+
+  @override
+  String get campaignCategoryStory => 'ملت‌های واقعی، داستان ویژه';
+
+  @override
+  String get campaignFilterCategory => 'دسته';
+
+  @override
+  String get campaignFilterLength => 'مدت';
+
+  @override
+  String get campaignFilterDifficulty => 'سختی';
+
+  @override
+  String get campaignFilterContinent => 'قاره';
+
+  @override
+  String get campaignFilterStatus => 'وضعیت';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to دوره',
+      one: '$from–$to دوره',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ دوره',
+      one: '$count+ دوره',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ماموریت',
+      one: '1 ماموریت',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'مرتب‌سازی: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'جدیدترین';
+
+  @override
+  String get campaignSortTitle => 'نام';
+
+  @override
+  String get campaignSortLength => 'کوتاه‌ترین اول';
+
+  @override
+  String get campaignContinueRun => 'ادامه';
+
+  @override
+  String get campaignFiltersClear => 'پاک کردن فیلترها';
+
+  @override
+  String get campaignsAbout => 'درباره ماموریت‌ها';
 
   @override
   String campaignStarsEarned(int count) {
@@ -18898,6 +19004,45 @@ class AppLocalizationsFa extends AppLocalizations {
       'یک بازی در ماه نوامبر، در کشور میزبان جام اقیانوسیه، برای سهمیه اقیانوسیه در مرحله نهایی. بازنده به پلی‌آف بین‌قاره‌ای می‌رود.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'دور مقدماتی اقیانوسیه: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'چهار تیم اقیانوسیه با پایین‌ترین رده در ماه مارس در یک ورزشگاه روبه‌رو می‌شوند: نیمه‌نهایی و سه روز بعد فینال. فقط برنده به گروه‌های مقدماتی می‌رود.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'فینال دور مقدماتی، در همان ورزشگاه. برنده به گروه‌های مقدماتی می‌رود.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'نیمه‌نهایی اقیانوسیه: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'یک بازی در ماه نوامبر در کشور میزبان جام اقیانوسیه و چهار روز بعد فینال. برنده فینال به مرحله نهایی می‌رود و بازنده به پلی‌آف بین‌قاره‌ای.';
+
+  @override
+  String get qualLegendOfcSemis => 'زرد: در مسیر نیمه‌نهایی اقیانوسیه';
+
+  @override
+  String get tourCupDestOfcSemis => 'نیمه‌نهایی اقیانوسیه';
+
+  @override
+  String get tourOfcShapeNote =>
+      'اقیانوسیه در سه دور مقدماتی بازی می‌کند. چهار تیم با پایین‌ترین رده یک دور مقدماتی بازی می‌کنند؛ برنده آن در دو گروه به بقیه می‌پیوندد و هر تیم یک بار با دیگران روبه‌رو می‌شود. دو تیم اول هر گروه نیمه‌نهایی و فینال تک‌بازی انجام می‌دهند: برنده به مرحله نهایی می‌رود و بازنده به پلی‌آف بین‌قاره‌ای.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'گروه‌ها پس از مشخص شدن برنده دور مقدماتی قرعه‌کشی می‌شوند.';
+
+  @override
+  String get tourOfcFinalRound => 'نیمه‌نهایی و فینال';
+
+  @override
   String get matchTinyFirstLeg => 'رفت';
 
   @override
@@ -20523,6 +20668,25 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'پیراهن';
 
   @override
+  String get pitchReplay => 'بازپخش';
+
+  @override
+  String get settingsAutoReplayLabel => 'بازپخش خودکار';
+
+  @override
+  String get settingsAutoReplayOff => 'خاموش';
+
+  @override
+  String get settingsAutoReplayGoals => 'فقط گل‌ها';
+
+  @override
+  String get settingsAutoReplayChances => 'گل‌ها و موقعیت‌های بزرگ';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'پس از گل یا موقعیت بزرگ، دکمهٔ بازپخش همیشه چند ثانیه نمایش داده می‌شود.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'صندلی‌های خالی در $stadium';
   }
@@ -21179,6 +21343,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get youthPromoteAction => 'انتقال به فهرست بزرگسالان';
+
+  @override
+  String get youthAcademyNotInSenior =>
+      'بازیکن آکادمی: تا او را به فهرست بزرگسالان منتقل نکنید، در دعوت بزرگسالان نیست (آمار › رشد در پایه‌ها).';
 
   @override
   String get youthPromoteDone => 'در فهرست بزرگسالان';
@@ -23641,6 +23809,11 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count پاس گل';
+  }
+
+  @override
   String get ncZonePromoted => 'صعود';
 
   @override
@@ -24633,6 +24806,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsCareerHeading => 'این دوران مربیگری';
 
   @override
+  String get settingsGameHeading => 'تنظیمات بازی';
+
+  @override
+  String get settingsBallotStatsTitle => 'نمایش آمار در برگه‌های رأی جوایز';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'بازی‌ها، گل‌ها، پاس گل‌ها و کلین‌شیت‌های سال جایزه کنار هر نامزد.';
+
+  @override
   String get settingsSummerGamesTitle => 'فوتبال بازی‌های تابستانی';
 
   @override
@@ -24717,4 +24900,79 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'جایگاه';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'ارتقا: از $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return 'از $min تا $max صندلی';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats صندلی';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'مدت ساخت';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: شرط $seats+ برای فینال را دارد';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: شرط $seats+ برای نیمه‌نهایی را دارد';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: شرط $seats+ برای ورزشگاه میزبان را دارد';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: کمتر از $seats صندلی لازم برای ورزشگاه میزبان';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'یک بازی مقدماتی معمولی حدود $crowd تماشاگر می‌آورد: حدود $percent% پر';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'برای تماشاگران بیش از حد بزرگ است: با پر شدن کمتر از سه‌چهارم، سکوها کمتر از تیم پشتیبانی می‌کنند و صندلی‌های خالی هم هزینهٔ نگهداری دارند.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count بازی بدون برد و هر هفته همان اشتباه‌ها.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count پشت سر هم. هر چه امتحان می‌شود، جواب نمی‌دهد.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count پیاپی. این یک مسیر است، نه یک افت.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return '$count بازی بدون برد، و هیچ‌کس آن بالا حرفی نزده.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'چهار سطح: سیدهای ۱ و ۲، ۳ و ۴، ۵ و ۶، ۷ و ۸. هر تیم با یک حریف از هر سطح بازی می‌کند.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'دو گروه هشت‌تیمی در چهار سطح (سیدهای ۱ و ۲، ۳ و ۴، ۵ و ۶، ۷ و ۸): هر تیم با یک حریف از هر سطح بازی می‌کند، در مجموع چهار بازی. چهار تیم اول هر گروه به یک‌چهارم نهایی می‌روند؛ دیدار رده‌بندی برگزار نمی‌شود.';
 }

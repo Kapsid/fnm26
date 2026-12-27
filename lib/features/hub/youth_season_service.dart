@@ -42,6 +42,7 @@ import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/squad/youth_focus_providers.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
+import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/features/tournaments/summer_games_providers.dart';
 import 'package:meta/meta.dart' show visibleForTesting;
@@ -383,8 +384,14 @@ class YouthSeasonService {
   /// can no more come on than start. Each
   /// [MatchTeam.nationId] is the youth TEAM id (`TeamId.nationOf` names the
   /// nation for kit and flag). Null when the match is not his or is played.
-  /// The screen records the result with [recordPlayed].
-  Future<YouthMatchSetup?> matchSetup(int careerId, int fixtureId) async {
+  /// The screen records the result with [recordPlayed]. [takers] are the
+  /// side's named set-piece takers (`loadSetPieceTakers` for its team id:
+  /// they live in the preferences, read by the caller).
+  Future<YouthMatchSetup?> matchSetup(
+    int careerId,
+    int fixtureId, {
+    SetPieceTakers takers = noSetPieceTakers,
+  }) async {
     final career = await _ref.read(careerRepositoryProvider).byId(careerId);
     final f = await _repo.byId(fixtureId);
     if (career == null || f == null || f.played) return null;
@@ -398,6 +405,17 @@ class YouthSeasonService {
     // slot roles and arrows, as the senior match reads its tactic: the
     // engine and the Pitch view place each man by his slot.
     final full = side.xi.length == 11;
+    // The side's own set-piece and throw-in takers, as its Tactics screen
+    // names them (bound to its team id, never the senior side's), each only
+    // while he is in this eleven; else the engine's own pick. Until
+    // 2026-12-27 none was handed over, so the live screen's takers read
+    // "automatic" whatever the side had named.
+    final onPitch = {for (final p in side.xi) p.id};
+    int? inXi(int? id) => id != null && onPitch.contains(id) ? id : null;
+    final throwIn = await DriftTacticsRepository(
+      _ref.read(appDatabaseProvider),
+      team: mine,
+    ).throwInTaker(careerId);
     final his = MatchTeam(
       nationId: mine,
       xi: side.xi,
@@ -407,6 +425,11 @@ class YouthSeasonService {
       switches: full ? tactic.switches : SlotSwitches.none,
       slotRoles: full ? tactic.roles : SlotRoles.none,
       arrows: full ? tactic.arrows : SlotArrows.none,
+      penaltyTakerId: inXi(takers.penalty),
+      cornerTakerId: inXi(takers.corner),
+      freeKickTakerId: inXi(takers.freeKick),
+      throwInStyle: tactic.throwInStyle,
+      throwInTakerId: inXi(throwIn),
     );
     final them = MatchTeam(
       nationId: opponentTeam,
@@ -1732,6 +1755,7 @@ class YouthSeasonService {
     final devMultiplier = YouthCoaching.devMultiplier(eye);
     var squad = const <Player>[];
     var eligible = const <Player>[];
+    var takenElsewhere = const <int>{};
     var seniorSquad = const <int>{};
     var promoteBars = const <PositionCategory, int>{};
     try {
@@ -1741,6 +1765,11 @@ class YouthSeasonService {
       squad =
           squads.where((s) => s.teamId == teamId).firstOrNull?.players ??
           const [];
+      takenElsewhere = {
+        for (final s in squads)
+          if (s.teamId != teamId)
+            for (final p in s.players) p.id,
+      };
       final pools = batch != null
           ? batch.pools
           : await _read(youthPoolsProvider(career.id).future);
@@ -1770,10 +1799,37 @@ class YouthSeasonService {
           career.id,
           carry: _ref.read(youthInjuriesCarryOverProvider),
         );
+    bool fit(Player p) => absent[p.id]?.isAvailable ?? true;
     final available = [
       for (final p in squad)
-        if (absent[p.id]?.isAvailable ?? true) p,
+        if (fit(p)) p,
     ];
+    // A squad with fewer than eleven fit men calls up cover for the match,
+    // best first: boys no other side has, then anyone the side may pick.
+    // Until 2026-12-27 it kicked off with ten (player report).
+    if (available.length < 11) {
+      final inSquad = {for (final p in squad) p.id};
+      final spare = [
+        for (final p in eligible)
+          if (!inSquad.contains(p.id) && fit(p)) p,
+      ]..sort(_byOverall);
+      bool free(Player p) =>
+          !takenElsewhere.contains(p.id) && !seniorSquad.contains(p.id);
+      final cover = [
+        ...spare.where(free),
+        ...spare.where((p) => !free(p)),
+      ];
+      bool keeper(Player p) =>
+          p.position.category == PositionCategory.goalkeeper;
+      if (!available.any(keeper)) {
+        if (cover.where(keeper).firstOrNull case final gk?) {
+          cover
+            ..remove(gk)
+            ..insert(0, gk);
+        }
+      }
+      available.addAll(cover.take(11 - available.length));
+    }
     final plan = await _plan(career.id, teamId, setup);
     final xi = youthEleven(
       plan: plan,

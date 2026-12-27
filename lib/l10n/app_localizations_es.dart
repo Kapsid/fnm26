@@ -453,6 +453,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsTextSizeLarger => 'Más grande';
 
   @override
+  String get settingsDateFormatTitle => 'Formato de fecha';
+
+  @override
+  String get settingsDateFormatBlurb =>
+      'El día o el mes primero en las fechas.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Automático';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Día/Mes';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Mes/Día';
+
+  @override
   String get settingsDrawStyleTitle => 'Estilo del sorteo';
 
   @override
@@ -2715,6 +2731,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get statsLongestWinless => 'Racha más larga sin ganar';
+
+  @override
+  String get statsCurrentWinRun => 'Racha actual de victorias';
 
   @override
   String get statsCurrentRun => 'Racha invicta actual';
@@ -5580,7 +5599,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Sin perder en $count. Pregunta a cualquiera que haya entrenado: eso es lo difícil.';
+    return '$count victorias seguidas. Pregunta a cualquiera que haya entrenado: eso es lo difícil.';
   }
 
   @override
@@ -5605,42 +5624,62 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '$count sin ganar ya. En algún momento se acaban las excusas.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'Ya van $count seguidos tirados. Esto ya no es un bache.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count derrotas seguidas. Alguien tiene que dar explicaciones.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'Sin ganar en $count. Se nota en cómo juegan.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count sin ganar y los mismos errores cada semana.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count seguidos. Lo que sea que se esté probando, no funciona.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count seguidos. Esto es una tendencia, no un bajón.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '$count sin ganar ya. En algún momento se acaban las excusas.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'Sin ganar en $count. Se nota en cómo juegan.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count sin ganar y los mismos errores cada semana.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'Sin ganar en $count, y en los despachos nadie ha dicho ni una palabra.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Ya son $count sin perder. Los equipos difíciles de batir son los que ganan títulos.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Sin perder en $count. Pregunta a cualquiera que haya entrenado: eso es lo difícil.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count sin perder, pero con demasiados empates como para venirse arriba.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Sin perder en $count. No perder no es lo mismo que ganar.';
   }
 
   @override
@@ -11711,9 +11750,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get campaignStars3Grudge => 'Y ganarles dos veces';
 
   @override
-  String get campaignFree => 'Gratis';
-
-  @override
   String get campaignStart => 'Empezar';
 
   @override
@@ -13065,15 +13101,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Llegar a semifinales';
 
   @override
-  String get campaignSectionOneCycle => 'Un ciclo';
-
-  @override
-  String get campaignSectionShort => 'Pocos ciclos';
-
-  @override
-  String get campaignSectionLong => 'A largo plazo';
-
-  @override
   String get campaignFilterAll => 'Todas';
 
   @override
@@ -13087,6 +13114,86 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Todavía no hay campañas aquí.';
+
+  @override
+  String get campaignNew => 'Nuevo';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Naciones no reconocidas';
+
+  @override
+  String get campaignCategoryStory => 'Naciones reales, historia especial';
+
+  @override
+  String get campaignFilterCategory => 'Categoría';
+
+  @override
+  String get campaignFilterLength => 'Duración';
+
+  @override
+  String get campaignFilterDifficulty => 'Dificultad';
+
+  @override
+  String get campaignFilterContinent => 'Continente';
+
+  @override
+  String get campaignFilterStatus => 'Estado';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to ciclos',
+      one: '$from–$to ciclo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ ciclos',
+      one: '$count+ ciclo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count campañas',
+      one: '1 campaña',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Ordenar: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Más recientes';
+
+  @override
+  String get campaignSortTitle => 'Nombre';
+
+  @override
+  String get campaignSortLength => 'Más cortas primero';
+
+  @override
+  String get campaignContinueRun => 'Continuar';
+
+  @override
+  String get campaignFiltersClear => 'Quitar filtros';
+
+  @override
+  String get campaignsAbout => 'Sobre las campañas';
 
   @override
   String campaignStarsEarned(int count) {
@@ -19011,6 +19118,46 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un partido en noviembre, en la sede de la Copa de Oceanía, por la plaza de Oceanía en la fase final. El perdedor va a la repesca intercontinental.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Ronda preliminar de Oceanía: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Las cuatro selecciones de Oceanía peor clasificadas se reúnen en una sola sede en marzo: semifinales y, tres días después, la final. Solo el ganador pasa a los grupos de clasificación.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'La final de la ronda preliminar, en la misma sede. El ganador pasa a los grupos de clasificación.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Semifinal de Oceanía: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Un partido en noviembre en la sede de la Copa de Oceanía y, cuatro días después, la final. El ganador de la final va a la fase final; el perdedor, a la repesca intercontinental.';
+
+  @override
+  String get qualLegendOfcSemis =>
+      'Amarillo: rumbo a las semifinales de Oceanía';
+
+  @override
+  String get tourCupDestOfcSemis => 'las semifinales de Oceanía';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Oceanía se clasifica en tres rondas. Las cuatro selecciones peor clasificadas juegan una ronda preliminar; su ganador se une al resto en dos grupos en los que cada uno se enfrenta una vez a los demás. Los dos primeros de cada grupo juegan semifinales y final a partido único: el ganador va a la fase final y el perdedor, a la repesca intercontinental.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Los grupos se sortean cuando se gane la ronda preliminar.';
+
+  @override
+  String get tourOfcFinalRound => 'Semifinales y final';
+
+  @override
   String get matchTinyFirstLeg => 'Ida';
 
   @override
@@ -20664,6 +20811,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Camisetas';
 
   @override
+  String get pitchReplay => 'Repetición';
+
+  @override
+  String get settingsAutoReplayLabel => 'Repeticiones automáticas';
+
+  @override
+  String get settingsAutoReplayOff => 'Desactivadas';
+
+  @override
+  String get settingsAutoReplayGoals => 'Solo goles';
+
+  @override
+  String get settingsAutoReplayChances => 'Goles y ocasiones claras';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Tras un gol o una ocasión clara siempre aparece unos segundos un botón de repetición.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Asientos vacíos en $stadium';
   }
@@ -21320,6 +21486,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get youthPromoteAction => 'Pasar al grupo absoluto';
+
+  @override
+  String get youthAcademyNotInSenior =>
+      'Jugador de la academia: no aparece en la convocatoria absoluta hasta que lo pases al grupo absoluto (Estadísticas › Desarrollo juvenil).';
 
   @override
   String get youthPromoteDone => 'En el grupo absoluto';
@@ -23791,6 +23961,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count A';
+  }
+
+  @override
   String get ncZonePromoted => 'Asciende';
 
   @override
@@ -24798,6 +24973,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsCareerHeading => 'Esta carrera';
 
   @override
+  String get settingsGameHeading => 'Ajustes del juego';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Mostrar estadísticas en las papeletas de los premios';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Partidos, goles, asistencias y porterías a cero del año del premio junto a cada nominado.';
+
+  @override
   String get settingsSummerGamesTitle => 'Fútbol de los Juegos de Verano';
 
   @override
@@ -24883,4 +25069,79 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Resultado';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Mejorar: desde $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return 'De $min a $max asientos';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats asientos';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Tiempo de obra';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: cumple el requisito de $seats+ para la final';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: cumple el requisito de $seats+ para una semifinal';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: cumple el requisito de $seats+ para una sede';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: por debajo de los $seats que necesita una sede';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Un partido de clasificación típico atrae a unos $crowd: lleno en torno al $percent%';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Demasiado grande para la afición: por debajo de tres cuartos de aforo, la grada empuja menos al equipo y los asientos vacíos siguen costando mantenimiento.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count sin ganar y los mismos errores cada semana.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count seguidos. Lo que sea que se esté probando, no funciona.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count seguidos. Esto es una tendencia, no un bajón.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Sin ganar en $count, y en los despachos nadie ha dicho ni una palabra.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Cuatro niveles: bombos 1 y 2, 3 y 4, 5 y 6, 7 y 8. Cada selección juega contra un rival de cada nivel.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Dos grupos de ocho en cuatro niveles (bombos 1 y 2, 3 y 4, 5 y 6, 7 y 8): cada selección juega contra un rival de cada nivel, cuatro partidos. Los cuatro primeros de cada grupo pasan a cuartos de final; no hay partido por el tercer puesto.';
 }

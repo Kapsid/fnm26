@@ -412,6 +412,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsTextSizeLarger => '特大';
 
   @override
+  String get settingsDateFormatTitle => '日期格式';
+
+  @override
+  String get settingsDateFormatBlurb => '日期中先写日还是先写月。';
+
+  @override
+  String get settingsDateFormatAutomatic => '自动';
+
+  @override
+  String get settingsDateFormatDayMonth => '日/月';
+
+  @override
+  String get settingsDateFormatMonthDay => '月/日';
+
+  @override
   String get settingsDrawStyleTitle => '抽签样式';
 
   @override
@@ -2605,6 +2620,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get statsLongestWinless => '最长不胜';
+
+  @override
+  String get statsCurrentWinRun => '当前连胜';
 
   @override
   String get statsCurrentRun => '当前不败场次';
@@ -5432,7 +5450,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return '连续$count场不败。问问任何当过主帅的人：这才是最难的。';
+    return '$count连胜。问问任何当过主帅的人：这才是最难的。';
   }
 
   @override
@@ -5457,42 +5475,62 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '已经$count场不胜了。借口总有用完的时候。';
+    return '连续$count场输球。这已经不是偶然了。';
   }
 
   @override
   String yLossStreak1(int count) {
-    return '连续$count场没赢。这已经不是偶然了。';
-  }
-
-  @override
-  String yLossStreak2(int count) {
     return '$count连败。必须有人为此负责。';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return '$count场不胜。从他们的踢法里就能看出来。';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count场不胜，每周都犯同样的错误。';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '连续$count场。不管在尝试什么，都没用。';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '连续$count场。这是趋势，不是低谷。';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '已经$count场不胜了。借口总有用完的时候。';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return '$count场不胜。从他们的踢法里就能看出来。';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count场不胜，每周都犯同样的错误。';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return '$count场不胜，高层一句话都没说。';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return '已经$count场不败了。难被击败的球队，才是拿冠军的球队。';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return '连续$count场不败。问问任何当过主帅的人：这才是最难的。';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count场不败，但平局太多，没什么好得意的。';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return '$count场不败。不输球不等于赢球。';
   }
 
   @override
@@ -11281,9 +11319,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get campaignStars3Grudge => '并且两次击败他们';
 
   @override
-  String get campaignFree => '免费';
-
-  @override
   String get campaignStart => '开始';
 
   @override
@@ -12527,15 +12562,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get campaignStars3HomeSoil => '打进四强';
 
   @override
-  String get campaignSectionOneCycle => '一个周期';
-
-  @override
-  String get campaignSectionShort => '数个周期';
-
-  @override
-  String get campaignSectionLong => '长期挑战';
-
-  @override
   String get campaignFilterAll => '全部';
 
   @override
@@ -12549,6 +12575,83 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => '这里还没有征程。';
+
+  @override
+  String get campaignNew => '新增';
+
+  @override
+  String get campaignCategoryUnrecognised => '未获承认的国家';
+
+  @override
+  String get campaignCategoryStory => '真实国家，特别故事';
+
+  @override
+  String get campaignFilterCategory => '类别';
+
+  @override
+  String get campaignFilterLength => '长度';
+
+  @override
+  String get campaignFilterDifficulty => '难度';
+
+  @override
+  String get campaignFilterContinent => '大洲';
+
+  @override
+  String get campaignFilterStatus => '状态';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to个周期',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count个周期以上',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count个挑战征程',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return '排序：$order';
+  }
+
+  @override
+  String get campaignSortNewest => '最新';
+
+  @override
+  String get campaignSortTitle => '名称';
+
+  @override
+  String get campaignSortLength => '最短优先';
+
+  @override
+  String get campaignContinueRun => '继续';
+
+  @override
+  String get campaignFiltersClear => '清除筛选';
+
+  @override
+  String get campaignsAbout => '关于挑战征程';
 
   @override
   String campaignStarsEarned(int count) {
@@ -18248,6 +18351,43 @@ class AppLocalizationsZh extends AppLocalizations {
   String get newsOfcFinalBody => '11月在大洋洲杯东道主进行的单场比赛，争夺大洋洲的决赛圈席位。输家进入洲际附加赛。';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return '大洋洲预选赛：$opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      '大洋洲排名最低的四支球队3月在同一场地交锋：先打半决赛，三天后进行决赛。只有胜者进入预选赛小组。';
+
+  @override
+  String get newsOfcPrelimFinalBody => '预选赛决赛，在同一场地进行。胜者进入预选赛小组。';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return '大洋洲半决赛：$opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      '11月在大洋洲杯东道主进行单场比赛，四天后进行决赛。决赛胜者进入决赛圈，负者进入洲际附加赛。';
+
+  @override
+  String get qualLegendOfcSemis => '黄色：有望进入大洋洲半决赛';
+
+  @override
+  String get tourCupDestOfcSemis => '大洋洲半决赛';
+
+  @override
+  String get tourOfcShapeNote =>
+      '大洋洲预选赛分三轮进行。排名最低的四支球队先打预选赛，胜者与其余球队分入两个小组，每队与其他球队各交手一次。每组前两名进行单场半决赛和决赛：胜者进入决赛圈，负者进入洲际附加赛。';
+
+  @override
+  String get tourOfcGroupsSoon => '预选赛决出胜者后进行小组抽签。';
+
+  @override
+  String get tourOfcFinalRound => '半决赛和决赛';
+
+  @override
   String get matchTinyFirstLeg => '首回合';
 
   @override
@@ -19806,6 +19946,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsPitchPlayersShirts => '球衣';
 
   @override
+  String get pitchReplay => '回放';
+
+  @override
+  String get settingsAutoReplayLabel => '自动回放';
+
+  @override
+  String get settingsAutoReplayOff => '关闭';
+
+  @override
+  String get settingsAutoReplayGoals => '仅进球';
+
+  @override
+  String get settingsAutoReplayChances => '进球和绝佳机会';
+
+  @override
+  String get settingsAutoReplayHint => '进球或绝佳机会之后，回放按钮总会显示几秒钟。';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return '$stadium空座多';
   }
@@ -20445,6 +20603,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get youthPromoteAction => '升入成年队人才库';
+
+  @override
+  String get youthAcademyNotInSenior =>
+      '青训球员：移入成年队人才库前，不会出现在成年队征召名单中（数据 › 青训成长）。';
 
   @override
   String get youthPromoteDone => '已在成年队人才库';
@@ -22834,6 +22996,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count助攻';
+  }
+
+  @override
   String get ncZonePromoted => '升级';
 
   @override
@@ -23797,6 +23964,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsCareerHeading => '本生涯';
 
   @override
+  String get settingsGameHeading => '游戏设置';
+
+  @override
+  String get settingsBallotStatsTitle => '在奖项选票上显示数据';
+
+  @override
+  String get settingsBallotStatsBlurb => '在每位候选人旁显示评奖年度的出场、进球、助攻和零封。';
+
+  @override
   String get settingsSummerGamesTitle => '夏季运动会足球';
 
   @override
@@ -23878,4 +24054,78 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => '成绩';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return '升级：$cost起';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min至$max个座位';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats个座位';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => '工期';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition：满足决赛场馆$seats+座位要求';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition：满足半决赛场馆$seats+座位要求';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition：满足赛事场馆$seats+座位要求';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition：低于赛事场馆所需的$seats个座位';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return '一场普通预选赛约吸引$crowd名观众：上座率约$percent%';
+  }
+
+  @override
+  String get stadiumsFillWarn => '相对观众规模过大：上座率低于四分之三时，看台对球队的助威减弱，空座位仍需维护费用。';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count场不胜，每周都犯同样的错误。';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '连续$count场。不管在尝试什么，都没用。';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '连续$count场。这是趋势，不是低谷。';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return '$count场不胜，高层一句话都没说。';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      '四个档次：第1和第2档、第3和第4档、第5和第6档、第7和第8档。每队与每个档次的一支球队交手。';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      '两个八队小组，分为四个档次（第1和第2档、第3和第4档、第5和第6档、第7和第8档）：每队与每个档次的一支球队交手，共四场。各组前四名进入四分之一决赛；不设三四名决赛。';
 }

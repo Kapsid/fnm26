@@ -157,11 +157,23 @@ enum YTemplate {
   /// A named scorer, and how many he got.
   scorerStar,
 
-  /// A run of wins worth remarking on.
+  /// A run of wins worth remarking on: every match of it won, and its
+  /// wordings say wins.
   winStreak,
 
-  /// A run without a win, ditto.
+  /// A run of defeats, ditto: every match of it lost.
   lossStreak,
+
+  /// A run without a defeat that has draws in it, and is longer than the
+  /// wins at its end (see [YFeed.runOf]). "No defeats in 3" said of three
+  /// straight wins was a winning run told as an unbeaten one, and the
+  /// winning run's count told as the unbeaten run's (a player's report,
+  /// 1.2.3): each run is now worded as what it is, with its own count.
+  unbeatenRun,
+
+  /// A run without a win that has draws in it, and is longer than the
+  /// defeats at its end: [unbeatenRun]'s twin.
+  winlessRun,
 
   /// A result against the neighbours, which is never just a result.
   rivalry,
@@ -589,10 +601,32 @@ typedef YContext = ({
   int? scorerGoals,
   int winStreak,
   int lossStreak,
+
+  /// The matches without a defeat up to this one (draws and wins), and
+  /// without a win (draws and defeats): see [YFeed.runOf].
+  int unbeatenRun,
+  int winlessRun,
   bool isRivalry,
   List<String> injuredNames,
   int boardMood,
 });
+
+/// The runs a side is on after a result: wins and defeats in a row, and
+/// matches without a defeat and without a win (see [YFeed.runOf]).
+typedef YRuns = ({int wins, int losses, int unbeaten, int winless});
+
+/// No result yet: no run of any kind.
+const YRuns noRuns = (wins: 0, losses: 0, unbeaten: 0, winless: 0);
+
+/// [r] after one more result: [won] or [lost], neither for a draw. A tie
+/// settled on penalties is its shoot-out's, as the stats screen reads it
+/// (see `CareerStats.resultOf`), so the feed and the screen count one run.
+YRuns nextRuns(YRuns r, {required bool won, required bool lost}) => (
+  wins: won ? r.wins + 1 : 0,
+  losses: lost ? r.losses + 1 : 0,
+  unbeaten: lost ? 0 : r.unbeaten + 1,
+  winless: won ? 0 : r.winless + 1,
+);
 
 /// A context for a match nothing else is known about — the shape the feed had
 /// before it could read the save.
@@ -602,6 +636,8 @@ YContext plainContext(YMatch match) => (
   scorerGoals: null,
   winStreak: 0,
   lossStreak: 0,
+  unbeatenRun: 0,
+  winlessRun: 0,
   isRivalry: false,
   injuredNames: const [],
   boardMood: 50,
@@ -745,7 +781,6 @@ abstract final class YFeed {
     YTemplate.downGap => extraVariantCount,
     YTemplate.scorerStar ||
     YTemplate.winStreak ||
-    YTemplate.lossStreak ||
     YTemplate.rivalry ||
     YTemplate.injuryBlow ||
     YTemplate.sentOff ||
@@ -989,7 +1024,11 @@ abstract final class YFeed {
     if (round == 'UPFINAL' || round == 'ICFINAL') return YStakes.knockout;
     // And Africa's and Oceania's qualifying play-off finals: a place, not a
     // trophy. Asia's fifth round is a knockout over two legs.
-    if (round == 'AFFINAL' || round == 'OFINAL') return YStakes.knockout;
+    // Oceania's preliminary final too (`OfcQualifying`): a way on, no
+    // trophy.
+    if (round == 'AFFINAL' || round == 'OFINAL' || round == 'OPFINAL') {
+      return YStakes.knockout;
+    }
     if (round == 'AQ5L1' || round == 'AQ5L2') return YStakes.knockout;
     if (round.endsWith('FINAL')) return YStakes.trophyFinal;
     // A two-legged regional final (`RegionalCups`, the Southeast Asian
@@ -1601,19 +1640,14 @@ abstract final class YFeed {
         result,
       ));
     }
-    if (context.winStreak >= streakThreshold) {
-      candidates.add((
-        YVoice.pundit,
-        YTemplate.winStreak,
-        ['${context.winStreak}'],
-      ));
-    }
-    if (context.lossStreak >= streakThreshold && !graceful) {
-      candidates.add((
-        YVoice.pundit,
-        YTemplate.lossStreak,
-        ['${context.lossStreak}'],
-      ));
+    // The run the side is on, worded as the run it is and counted as that
+    // run (see [runOf]); a bad one is not rubbed in after a graceful exit.
+    final run = runOf(context);
+    if (run != null &&
+        !(graceful &&
+            (run.template == YTemplate.lossStreak ||
+                run.template == YTemplate.winlessRun))) {
+      candidates.add((YVoice.pundit, run.template, ['${run.count}']));
     }
     if (context.injuredNames.isNotEmpty) {
       candidates.add((
@@ -2058,6 +2092,41 @@ abstract final class YFeed {
 
   /// How long a run has to be before anybody remarks on it.
   static const int streakThreshold = 3;
+
+  /// How long a run with draws in it (unbeaten, or without a win) has to be
+  /// before it is remarked on rather than the wins or defeats at its end.
+  static const int drawnRunThreshold = 5;
+
+  /// The run [c]'s side is on, as the feed tells it: which kind, and that
+  /// run's own count; null when there is none worth a post.
+  ///
+  /// A side on a winning run is on an unbeaten run at least as long, and a
+  /// side on a losing run is on a winless one: the longer is the story. A
+  /// run of wins is told as wins when it is the whole of the unbeaten run,
+  /// or when the unbeaten run is too short to be remarked on
+  /// ([drawnRunThreshold]); otherwise the unbeaten run is told, with its
+  /// count, and the same for defeats and a run without a win. A run of
+  /// draws alone (unbeaten and winless alike, as long as each other) is
+  /// neither a boast nor a crisis: the draw's own posts speak for it.
+  static ({YTemplate template, int count})? runOf(YContext c) {
+    final unbeaten = c.unbeatenRun > c.winStreak ? c.unbeatenRun : 0;
+    final winless = c.winlessRun > c.lossStreak ? c.winlessRun : 0;
+    final drawnUnbeaten = unbeaten >= drawnRunThreshold && unbeaten != winless;
+    final drawnWinless = winless >= drawnRunThreshold && winless != unbeaten;
+    if (drawnUnbeaten && unbeaten > winless) {
+      return (template: YTemplate.unbeatenRun, count: unbeaten);
+    }
+    if (drawnWinless && winless > unbeaten) {
+      return (template: YTemplate.winlessRun, count: winless);
+    }
+    if (c.winStreak >= streakThreshold) {
+      return (template: YTemplate.winStreak, count: c.winStreak);
+    }
+    if (c.lossStreak >= streakThreshold) {
+      return (template: YTemplate.lossStreak, count: c.lossStreak);
+    }
+    return null;
+  }
 
   /// How many previous meetings make the next one "again".
   static const int callbackMeetings = 2;
@@ -3566,6 +3635,7 @@ abstract final class YFeed {
     YTemplate.finalLooms => YMood.relief,
     YTemplate.lost ||
     YTemplate.lossStreak ||
+    YTemplate.winlessRun ||
     YTemplate.playerGrievance => YMood.fury,
     YTemplate.lostBadly ||
     YTemplate.runnerUp ||
@@ -3579,7 +3649,9 @@ abstract final class YFeed {
     // losing from two up is the one the room does not forgive.
     YTemplate.turnedItRound => YMood.elation,
     YTemplate.threwItAway => YMood.fury,
-    YTemplate.winStreak || YTemplate.toldYouSo => YMood.smugness,
+    YTemplate.winStreak ||
+    YTemplate.unbeatenRun ||
+    YTemplate.toldYouSo => YMood.smugness,
     // A boy handed a shirt is the one bit of good news that is not a result,
     // and a forward who cannot score is the one bit of bad news that is not
     // one either. A rivalry coming up is nerves, which is what relief reads as

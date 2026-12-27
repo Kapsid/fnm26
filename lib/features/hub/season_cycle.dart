@@ -257,6 +257,8 @@ extension SeasonCycle on SeasonService {
     await _announceSouthAmericaCup(careerId);
     if (cal2) {
       await _calendar2Draws(careerId);
+      // Oceania's preliminary round and its groups (see [OfcQualifying]).
+      await _progressOfcQualifying(careerId);
       await _fileNcPlayoffSafetyNets(careerId);
     } else {
       await _drawWorldCupQualifyingIfDue(careerId);
@@ -1572,6 +1574,10 @@ extension SeasonCycle on SeasonService {
         final career = await _careers.byId(careerId);
         if (career != null &&
             await isCalendar2(_comp, careerId, career.cyclePointer)) {
+          // Oceania's groups not drawn yet (its preliminary round still
+          // being played): its qualifying is not over, whatever the rest
+          // say.
+          if (await _ofcGroupsPending(career)) return;
           await _progressWcPlayoffs(careerId);
         } else {
           await _progressPlayoff(careerId);
@@ -1756,7 +1762,9 @@ extension SeasonCycle on SeasonService {
     if (tables.isNotEmpty) {
       final standings = tables.map((t) => t.standings).toList();
       // Copa América: two groups of five, the top four of each into the
-      // quarter-finals (only the fifth-placed side goes out).
+      // quarter-finals (only the fifth-placed side goes out). North
+      // America's two groups of eight (its 2027 shape, see NaCupFormat)
+      // send their top four the same way.
       final copa = tables.length == 2 && standings.every((s) => s.length >= 5);
       final bestThirds = WorldCupFinals.bestThirdsFor(tables.length);
       final firstRound = copa
@@ -1818,7 +1826,10 @@ extension SeasonCycle on SeasonService {
       // [ContinentalCups.hasThirdPlace]):
       // added with its final once the semi-finals are in, so an edition
       // whose final was already drawn before this build plays on without.
-      thirdPlace: ContinentalCups.hasThirdPlace(conf),
+      thirdPlace: ContinentalCups.playsThirdPlace(
+        conf,
+        groupCount: tables.length,
+      ),
       confederation: conf,
     );
     await _recordContinentalHonourIfDecided(careerId, conf);
@@ -2045,12 +2056,15 @@ extension SeasonCycle on SeasonService {
           drawSeedCycle(career.cyclePointer, drawSlotContinentalFinals),
           rankingById,
         );
-    final draw = WorldCupFinals.drawGroups(
-      qualifierIds: field,
-      rankingById: rankingById,
-      rngSeed: career.rngSeed ^ (career.cyclePointer * 0x71) ^ 0xC0FF,
-      hosts: hosts,
-      perGroup: cont.groupSize,
+    final draw = NaCupFormat.shaped(
+      conf,
+      WorldCupFinals.drawGroups(
+        qualifierIds: field,
+        rankingById: rankingById,
+        rngSeed: career.rngSeed ^ (career.cyclePointer * 0x71) ^ 0xC0FF,
+        hosts: hosts,
+        perGroup: ContinentalCups.perGroupFor(conf, field.length),
+      ),
     );
     await _comp.saveTournamentGroups(
       careerId: careerId,
@@ -2443,13 +2457,17 @@ extension SeasonCycle on SeasonService {
     final rngSeed = career.rngSeed ^ (year * 0x33) ^ confederation.index;
 
     // Seed the finals field straight from the confederation ranking, into
-    // groups of four (the largest power-of-the-format that fits).
+    // its groups (four of four, two of eight for North America's 2027
+    // shape).
     final field = members.take(cont.size).map((n) => n.id).toList();
-    final draw = WorldCupFinals.drawGroups(
-      qualifierIds: field,
-      rankingById: {for (final n in allNations) n.id: n.ranking},
-      rngSeed: rngSeed ^ 0xC0FF,
-      perGroup: cont.groupSize,
+    final draw = NaCupFormat.shaped(
+      confederation,
+      WorldCupFinals.drawGroups(
+        qualifierIds: field,
+        rankingById: {for (final n in allNations) n.id: n.ranking},
+        rngSeed: rngSeed ^ 0xC0FF,
+        perGroup: ContinentalCups.perGroupFor(confederation, field.length),
+      ),
     );
     if (draw.groups.isEmpty) return;
 
@@ -2502,7 +2520,8 @@ extension SeasonCycle on SeasonService {
       confederation: confederation,
     );
     final standings = tables.map((t) => t.standings).toList();
-    // Copa América: two groups of five, top four of each into the quarters.
+    // Copa América: two groups of five, top four of each into the quarters
+    // (and North America's two groups of eight, see NaCupFormat).
     final copa = tables.length == 2 && standings.every((s) => s.length >= 5);
     final bestThirds = WorldCupFinals.bestThirdsFor(tables.length);
     final ladder = copa
@@ -2537,7 +2556,10 @@ extension SeasonCycle on SeasonService {
     // final. Most continental championships have no third-place play-off;
     // one that does (see [ContinentalCups.hasThirdPlace]) pairs the beaten
     // semi-finalists the day before the final.
-    final hasThird = ContinentalCups.hasThirdPlace(confederation);
+    final hasThird = ContinentalCups.playsThirdPlace(
+      confederation,
+      groupCount: tables.length,
+    );
     for (var i = 0; i < ladder.length; i++) {
       final round = ladder[i];
       await simRound(round);

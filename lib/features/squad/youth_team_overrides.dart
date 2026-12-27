@@ -99,7 +99,7 @@ Future<Map<int, PlayerAbsence>> _youthAbsences(
 }
 
 /// Who a youth side can name: the U-21 its own pool and the U-19's beneath
-/// it, the U-19 its own; the senior side's named squad left out (it comes
+/// it, the U-19 its own; the senior side's claim left out (it comes
 /// first).
 Future<List<Player>> _eligible(
   ProviderContainer root,
@@ -108,11 +108,13 @@ Future<List<Player>> _eligible(
 ) async {
   final pools = await _get(root, youthPoolsProvider(careerId).future);
   if (pools == null) return const [];
-  // The senior side's named squad, read from its own rows: inside the
-  // scope `squadDataProvider` is this side's.
-  final named = await DriftSquadRepository(
-    root.read(appDatabaseProvider),
-  ).callUps(careerId);
+  // The senior side's claim, read from the app's container (inside the
+  // scope `squadDataProvider` is this side's): its named squad or, with
+  // none named, the best 23 it takes, as the youth squads read it
+  // ([youthSeniorClaimsProvider]). Until 2026-12-27 only a named senior
+  // squad was left out here, so with none named the screen let him name
+  // boys the senior side then took, and his youth squad came up short.
+  final named = await _get(root, youthSeniorClaimsProvider(careerId).future);
   return [
       if (level == TeamLevel.u21) ...pools.split.u21,
       ...pools.split.u19,
@@ -299,6 +301,42 @@ class _YouthSquadService extends SquadService {
       ? eligibleOf!(careerId)
       : _eligible(_root, careerId, level);
 
+  /// The latest naming wins: a boy just named for this youth side leaves the
+  /// other's named squad and eleven, for he plays for one of them at most.
+  /// A naming never lapses, so without this a boy once named for the U-21
+  /// was offered and counted for the U-19 and then missing from its line-up
+  /// (player report, 2026-12-27). The Summer Games' side shares its men with
+  /// both, so it takes nobody from them.
+  Future<void> _releaseFromOtherSide(int careerId, Set<int> ids) async {
+    final other = switch (level) {
+      TeamLevel.u21 => TeamLevel.u19,
+      TeamLevel.u19 => TeamLevel.u21,
+      TeamLevel.senior || TeamLevel.u23 => null,
+    };
+    if (other == null) return;
+    final career = await _r.read(careerRepositoryProvider).byId(careerId);
+    if (career == null) return;
+    final db = _r.read(appDatabaseProvider);
+    final team = TeamId.of(career.nationId, other);
+    final squad = DriftSquadRepository(db, team: team);
+    final named = await squad.callUps(careerId);
+    if (named.any(ids.contains)) {
+      await squad.setCallUps(careerId, named.difference(ids));
+    }
+    final tactics = DriftTacticsRepository(db, team: team);
+    final tactic = await tactics.tacticForCareer(careerId);
+    if (tactic != null && tactic.lineup.any(ids.contains)) {
+      await tactics.saveTactic(
+        careerId,
+        tactic.copyWith(
+          lineup: [
+            for (final id in tactic.lineup) ids.contains(id) ? null : id,
+          ],
+        ),
+      );
+    }
+  }
+
   @override
   Future<bool> setCallUps(int careerId, Set<int> ids) async {
     if (ids.length < YouthSquadSelection.minSquad ||
@@ -315,6 +353,7 @@ class _YouthSquadService extends SquadService {
       }
     }
     await _r.read(squadRepositoryProvider).setCallUps(careerId, ids);
+    await _releaseFromOtherSide(careerId, ids);
     final repo = _r.read(tacticsRepositoryProvider);
     final tactic = await repo.tacticForCareer(careerId);
     if (tactic != null &&
@@ -341,7 +380,9 @@ class _YouthSquadService extends SquadService {
         ),
       );
     }
-    _root.invalidate(youthSquadsProvider(careerId));
+    _root
+      ..invalidate(youthSeniorClaimsProvider(careerId))
+      ..invalidate(youthSquadsProvider(careerId));
     onSaved?.call(careerId);
     _r
       ..invalidate(squadDataProvider)

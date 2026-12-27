@@ -17,18 +17,20 @@ import 'package:fnm/domain/services/competition/nations_cups.dart';
 
 import 'driver.dart';
 
-/// North America's two knockouts play a third-place match (1.2.3, a
-/// player's "should get a third place game"): the North America Cup and the
-/// North America Nations Cup's Finals Four. The beaten semi-finalists meet
-/// the day before the final, the winner is filed as third on the roll of
-/// honour.
+/// North America's Nations Cup Finals Four plays a third-place match
+/// (1.2.3, a player's "should get a third place game"): the beaten
+/// semi-finalists meet the day before the final, the winner is filed as
+/// third on the roll of honour. The North America Cup played one too until
+/// it took the real 2027 shape (no such match, see NaCupFormat); an
+/// edition drawn before keeps it (na_cup_27_story_test).
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   const mexico = 88;
   const na = Confederation.northAmerica;
 
   test(
-    'the North America Cup and the Nations Cup Finals Four play for third',
+    'the Nations Cup Finals Four plays for third; the 2027-shape North '
+    'America Cup shares its bronze',
     () async {
       final db = storyDb();
       final c = storyContainer(db);
@@ -88,7 +90,9 @@ void main() {
         expect(h.championId, winner(fin.single));
       }
 
-      // The North America Cup (its first edition of the cycle).
+      // The North America Cup (its first edition of the cycle) plays none
+      // on its 2027 shape, as the real one (see NaCupFormat and
+      // na_cup_27_story_test): its beaten semi-finalists share the bronze.
       Future<List<Fixture>> cont(String r) => comp.fixturesByRound(
         id,
         r,
@@ -96,11 +100,14 @@ void main() {
         confederation: na,
         edition: 0,
       );
-      check(
-        await cont('CSF'),
-        await cont('C3RD'),
-        await cont('CFINAL'),
-        (await honourOf(naCup))!,
+      expect(await cont('C3RD'), isEmpty);
+      final cupHonour = (await honourOf(naCup))!;
+      expect(
+        {cupHonour.thirdId, cupHonour.thirdId2},
+        {
+          for (final s in await cont('CSF'))
+            s.homeScore! >= s.awayScore! ? s.awayNationId : s.homeNationId,
+        },
       );
 
       // The Nations Cup's Finals Four: whichever edition was crowned.

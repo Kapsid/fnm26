@@ -449,6 +449,21 @@ class AppLocalizationsNl extends AppLocalizations {
   String get settingsTextSizeLarger => 'Groter';
 
   @override
+  String get settingsDateFormatTitle => 'Datumnotatie';
+
+  @override
+  String get settingsDateFormatBlurb => 'Dag of maand eerst in datums.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Automatisch';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Dag/Maand';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Maand/Dag';
+
+  @override
   String get settingsDrawStyleTitle => 'Lotingsstijl';
 
   @override
@@ -2712,6 +2727,9 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get statsLongestWinless => 'Langste reeks zonder winst';
+
+  @override
+  String get statsCurrentWinRun => 'Huidige reeks zeges';
 
   @override
   String get statsCurrentRun => 'Huidige reeks zonder nederlaag';
@@ -5577,7 +5595,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return '$count zonder nederlaag. Vraag het elke trainer: dat is het moeilijkste.';
+    return '$count zeges op rij. Vraag het elke trainer: dat is het moeilijkste.';
   }
 
   @override
@@ -5602,42 +5620,62 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return 'Nu $count zonder winst. Op een gegeven moment zijn de smoesjes op.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'Dat zijn er $count op rij weg. Dit is geen uitschieter meer.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count nederlagen achter elkaar. Iemand moet daar antwoord op geven.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return '$count zonder winst. Je ziet het aan hoe ze spelen.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count zonder winst en elke week dezelfde fouten.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count op rij. Wat er ook geprobeerd wordt, het werkt niet.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count achter elkaar. Dit is een richting, geen dipje.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return 'Nu $count zonder winst. Op een gegeven moment zijn de smoesjes op.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return '$count zonder winst. Je ziet het aan hoe ze spelen.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count zonder winst en elke week dezelfde fouten.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return '$count zonder winst, en niemand boven heeft een woord gezegd.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Nu $count duels zonder nederlaag. Teams die moeilijk te verslaan zijn, winnen prijzen.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return '$count zonder nederlaag. Vraag het elke trainer: dat is het moeilijkste.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count zonder nederlaag, maar te veel gelijke spelen om te gaan zweven.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return '$count zonder nederlaag. Niet verliezen is iets anders dan winnen.';
   }
 
   @override
@@ -11700,9 +11738,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get campaignStars3Grudge => 'En versla ze twee keer';
 
   @override
-  String get campaignFree => 'Gratis';
-
-  @override
   String get campaignStart => 'Start';
 
   @override
@@ -13054,15 +13089,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Bereik de halve finale';
 
   @override
-  String get campaignSectionOneCycle => 'Eén cyclus';
-
-  @override
-  String get campaignSectionShort => 'Een paar cycli';
-
-  @override
-  String get campaignSectionLong => 'Lange adem';
-
-  @override
   String get campaignFilterAll => 'Alle';
 
   @override
@@ -13076,6 +13102,86 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Hier staan nog geen campagnes.';
+
+  @override
+  String get campaignNew => 'Nieuw';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Niet-erkende naties';
+
+  @override
+  String get campaignCategoryStory => 'Echte naties, bijzonder verhaal';
+
+  @override
+  String get campaignFilterCategory => 'Categorie';
+
+  @override
+  String get campaignFilterLength => 'Lengte';
+
+  @override
+  String get campaignFilterDifficulty => 'Moeilijkheid';
+
+  @override
+  String get campaignFilterContinent => 'Continent';
+
+  @override
+  String get campaignFilterStatus => 'Status';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to cycli',
+      one: '$from–$to cyclus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ cycli',
+      one: '$count+ cyclus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count campagnes',
+      one: '1 campagne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Sorteren: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Nieuwste';
+
+  @override
+  String get campaignSortTitle => 'Naam';
+
+  @override
+  String get campaignSortLength => 'Kortste eerst';
+
+  @override
+  String get campaignContinueRun => 'Doorgaan';
+
+  @override
+  String get campaignFiltersClear => 'Filters wissen';
+
+  @override
+  String get campaignsAbout => 'Over campagnes';
 
   @override
   String campaignStarsEarned(int count) {
@@ -19005,6 +19111,46 @@ class AppLocalizationsNl extends AppLocalizations {
       'Eén wedstrijd in november, bij het gastland van de Oceania Cup, om de plek van Oceanië op het eindtoernooi. De verliezer gaat naar de intercontinentale play-off.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Voorronde van Oceanië: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'De vier laagst geklasseerde landen van Oceanië treffen elkaar in maart op één locatie: halve finales en drie dagen later de finale. Alleen de winnaar gaat door naar de kwalificatiegroepen.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'De finale van de voorronde, op dezelfde locatie. De winnaar gaat door naar de kwalificatiegroepen.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Halve finale van Oceanië: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Eén wedstrijd in november bij het gastland van de Oceania Cup, vier dagen later de finale. De winnaar van de finale gaat naar het eindtoernooi, de verliezer naar de intercontinentale play-off.';
+
+  @override
+  String get qualLegendOfcSemis =>
+      'Geel: op weg naar de halve finales van Oceanië';
+
+  @override
+  String get tourCupDestOfcSemis => 'de halve finales van Oceanië';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Oceanië kwalificeert zich in drie rondes. De vier laagst geklasseerde landen spelen een voorronde; de winnaar komt met de rest in twee groepen waarin iedereen één keer tegen elkaar speelt. De nummers een en twee van elke groep spelen halve finales en een finale over één wedstrijd: de winnaar gaat naar het eindtoernooi, de verliezer naar de intercontinentale play-off.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'De groepen worden geloot zodra de voorronde is gewonnen.';
+
+  @override
+  String get tourOfcFinalRound => 'Halve finales en finale';
+
+  @override
   String get matchTinyFirstLeg => 'Heen';
 
   @override
@@ -20649,6 +20795,25 @@ class AppLocalizationsNl extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Shirts';
 
   @override
+  String get pitchReplay => 'Herhaling';
+
+  @override
+  String get settingsAutoReplayLabel => 'Automatische herhalingen';
+
+  @override
+  String get settingsAutoReplayOff => 'Uit';
+
+  @override
+  String get settingsAutoReplayGoals => 'Alleen doelpunten';
+
+  @override
+  String get settingsAutoReplayChances => 'Doelpunten en grote kansen';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Na een doelpunt of grote kans verschijnt altijd een paar seconden een herhalingsknop.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Lege stoelen in $stadium';
   }
@@ -21303,6 +21468,10 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get youthPromoteAction => 'Naar de seniorenselectie';
+
+  @override
+  String get youthAcademyNotInSenior =>
+      'Academiespeler: niet oproepbaar voor de senioren tot je hem naar de seniorenselectie haalt (Stats › Jeugdontwikkeling).';
 
   @override
   String get youthPromoteDone => 'In de seniorenselectie';
@@ -23773,6 +23942,11 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count A';
+  }
+
+  @override
   String get ncZonePromoted => 'Promotie';
 
   @override
@@ -24777,6 +24951,17 @@ class AppLocalizationsNl extends AppLocalizations {
   String get settingsCareerHeading => 'Deze carrière';
 
   @override
+  String get settingsGameHeading => 'Spelinstellingen';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Statistieken tonen op stembiljetten voor prijzen';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Interlands, goals, assists en clean sheets van het prijsjaar bij elke genomineerde.';
+
+  @override
   String get settingsSummerGamesTitle => 'Voetbal op de Zomerspelen';
 
   @override
@@ -24863,4 +25048,79 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Eindklassering';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Uitbreiden: vanaf $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min tot $max plaatsen';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats plaatsen';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Bouwtijd';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: voldoet aan de eis van $seats+ voor de finale';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: voldoet aan de eis van $seats+ voor een halve finale';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: voldoet aan de eis van $seats+ voor een speelstadion';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: onder de $seats die een speelstadion nodig heeft';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Een gewone kwalificatiewedstrijd trekt zo\'n $crowd: ongeveer $percent% vol';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Te groot voor het publiek: onder driekwart bezetting stuwen de tribunes het team minder, en lege stoelen kosten nog steeds onderhoud.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count zonder winst en elke week dezelfde fouten.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count op rij. Wat er ook geprobeerd wordt, het werkt niet.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count achter elkaar. Dit is een richting, geen dipje.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return '$count zonder winst, en niemand boven heeft een woord gezegd.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Vier niveaus: potten 1 en 2, 3 en 4, 5 en 6, 7 en 8. Elk land speelt tegen één tegenstander uit elk niveau.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Twee groepen van acht in vier niveaus (potten 1 en 2, 3 en 4, 5 en 6, 7 en 8): elk land speelt tegen één tegenstander uit elk niveau, vier wedstrijden. De beste vier van elke groep gaan naar de kwartfinales; er is geen wedstrijd om de derde plaats.';
 }

@@ -530,7 +530,13 @@ void main() {
         key: key,
         zoom: PitchZoom.x2,
       );
-      clock.seek(const Duration(seconds: 40));
+      // A moment away from any attack: near one the immersive 1x is pushed in
+      // a little too.
+      final director = CameraDirector(m.script);
+      final calm = [
+        for (var s = 40; s < m.script.totalSeconds; s++) s,
+      ].firstWhere((s) => director.shotAt(s.toDouble(), level: 1).scale == 1);
+      clock.seek(Duration(seconds: calm));
       for (var i = 0; i < 40; i++) {
         await tester.pump(const Duration(milliseconds: 16));
       }

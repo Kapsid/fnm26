@@ -445,6 +445,22 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsTextSizeLarger => 'Lớn hơn';
 
   @override
+  String get settingsDateFormatTitle => 'Định dạng ngày';
+
+  @override
+  String get settingsDateFormatBlurb =>
+      'Ngày hay tháng đứng trước trong ngày tháng.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Tự động';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Ngày/Tháng';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Tháng/Ngày';
+
+  @override
   String get settingsDrawStyleTitle => 'Kiểu bốc thăm';
 
   @override
@@ -2651,6 +2667,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get statsLongestWinless => 'Chuỗi không thắng dài nhất';
+
+  @override
+  String get statsCurrentWinRun => 'Chuỗi thắng hiện tại';
 
   @override
   String get statsCurrentRun => 'Chuỗi bất bại hiện tại';
@@ -5512,7 +5531,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Không thua trong $count trận. Hỏi bất kỳ ai từng cầm quân: đó mới là phần khó.';
+    return '$count trận thắng liên tiếp. Hỏi bất kỳ ai từng cầm quân: đó mới là phần khó.';
   }
 
   @override
@@ -5537,42 +5556,62 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return 'Đã $count trận không thắng. Đến lúc nào đó, lời bào chữa cũng cạn.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'Vậy là $count trận liền mất trắng. Đây không còn là sự cố nhất thời.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count trận thua liên tiếp. Phải có người chịu trách nhiệm.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'Không thắng trong $count trận. Nhìn cách họ chơi là thấy.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count trận không thắng và tuần nào cũng những sai lầm cũ.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count trận liên tiếp. Thử cách gì thì cũng không hiệu quả.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count trận liền. Đây là một xu hướng, không phải một cú sa sút.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return 'Đã $count trận không thắng. Đến lúc nào đó, lời bào chữa cũng cạn.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'Không thắng trong $count trận. Nhìn cách họ chơi là thấy.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count trận không thắng và tuần nào cũng những sai lầm cũ.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'Không thắng trong $count trận, và trên kia không ai nói một lời.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Đã $count trận bất bại. Đội khó bị đánh bại mới là đội giành danh hiệu.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Không thua trong $count trận. Hỏi bất kỳ ai từng cầm quân: đó mới là phần khó.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count trận bất bại, nhưng hòa quá nhiều để mà phấn khích.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Bất bại $count trận. Không thua chưa phải là thắng.';
   }
 
   @override
@@ -11512,9 +11551,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get campaignStars3Grudge => 'Và thắng họ hai lần';
 
   @override
-  String get campaignFree => 'Miễn phí';
-
-  @override
   String get campaignStart => 'Bắt đầu';
 
   @override
@@ -12849,15 +12885,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Vào bán kết';
 
   @override
-  String get campaignSectionOneCycle => 'Một chu kỳ';
-
-  @override
-  String get campaignSectionShort => 'Vài chu kỳ';
-
-  @override
-  String get campaignSectionLong => 'Đường dài';
-
-  @override
   String get campaignFilterAll => 'Tất cả';
 
   @override
@@ -12871,6 +12898,83 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Chưa có chiến dịch nào ở đây.';
+
+  @override
+  String get campaignNew => 'Mới';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Quốc gia chưa được công nhận';
+
+  @override
+  String get campaignCategoryStory => 'Quốc gia thật, câu chuyện đặc biệt';
+
+  @override
+  String get campaignFilterCategory => 'Danh mục';
+
+  @override
+  String get campaignFilterLength => 'Độ dài';
+
+  @override
+  String get campaignFilterDifficulty => 'Độ khó';
+
+  @override
+  String get campaignFilterContinent => 'Châu lục';
+
+  @override
+  String get campaignFilterStatus => 'Trạng thái';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to chu kỳ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ chu kỳ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chiến dịch',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Sắp xếp: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Mới nhất';
+
+  @override
+  String get campaignSortTitle => 'Tên';
+
+  @override
+  String get campaignSortLength => 'Ngắn nhất trước';
+
+  @override
+  String get campaignContinueRun => 'Tiếp tục';
+
+  @override
+  String get campaignFiltersClear => 'Xóa bộ lọc';
+
+  @override
+  String get campaignsAbout => 'Về chiến dịch';
 
   @override
   String campaignStarsEarned(int count) {
@@ -18754,6 +18858,45 @@ class AppLocalizationsVi extends AppLocalizations {
       'Một trận vào tháng 11, tại nước chủ nhà Cúp châu Đại Dương, tranh suất của châu Đại Dương ở vòng chung kết. Đội thua vào play-off liên lục địa.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Vòng sơ loại châu Đại Dương: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Bốn đội châu Đại Dương có thứ hạng thấp nhất gặp nhau tại một địa điểm vào tháng 3: bán kết, rồi chung kết ba ngày sau. Chỉ đội thắng vào các bảng vòng loại.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Chung kết vòng sơ loại, tại cùng địa điểm. Đội thắng vào các bảng vòng loại.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Bán kết châu Đại Dương: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Một trận vào tháng 11 tại nước chủ nhà Cúp châu Đại Dương, rồi chung kết bốn ngày sau. Đội thắng chung kết vào vòng chung kết; đội thua vào play-off liên lục địa.';
+
+  @override
+  String get qualLegendOfcSemis => 'Vàng: hướng tới bán kết châu Đại Dương';
+
+  @override
+  String get tourCupDestOfcSemis => 'bán kết châu Đại Dương';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Châu Đại Dương thi đấu vòng loại qua ba vòng. Bốn đội có thứ hạng thấp nhất đá vòng sơ loại; đội thắng cùng các đội còn lại chia vào hai bảng, mỗi đội gặp các đội khác một lần. Hai đội đầu mỗi bảng đá bán kết và chung kết một trận: đội thắng vào vòng chung kết, đội thua vào play-off liên lục địa.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Các bảng được bốc thăm khi vòng sơ loại có đội thắng.';
+
+  @override
+  String get tourOfcFinalRound => 'Bán kết và chung kết';
+
+  @override
   String get matchTinyFirstLeg => 'Lượt đi';
 
   @override
@@ -20392,6 +20535,25 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Áo đấu';
 
   @override
+  String get pitchReplay => 'Phát lại';
+
+  @override
+  String get settingsAutoReplayLabel => 'Tự động phát lại';
+
+  @override
+  String get settingsAutoReplayOff => 'Tắt';
+
+  @override
+  String get settingsAutoReplayGoals => 'Chỉ bàn thắng';
+
+  @override
+  String get settingsAutoReplayChances => 'Bàn thắng và cơ hội lớn';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Sau bàn thắng hoặc cơ hội lớn, nút phát lại luôn hiện trong vài giây.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Ghế trống tại $stadium';
   }
@@ -21047,6 +21209,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get youthPromoteAction => 'Đưa lên đội tuyển chính';
+
+  @override
+  String get youthAcademyNotInSenior =>
+      'Cầu thủ học viện: chưa có trong danh sách triệu tập đội tuyển chính cho đến khi bạn đưa anh ấy lên (Thống kê › Phát triển trẻ).';
 
   @override
   String get youthPromoteDone => 'Trong đội tuyển chính';
@@ -23507,6 +23673,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count KT';
+  }
+
+  @override
   String get ncZonePromoted => 'Thăng hạng';
 
   @override
@@ -24506,6 +24677,17 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsCareerHeading => 'Sự nghiệp này';
 
   @override
+  String get settingsGameHeading => 'Cài đặt trò chơi';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Hiện thống kê trên phiếu bầu giải thưởng';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Số trận, bàn thắng, kiến tạo và trận giữ sạch lưới của năm trao giải bên cạnh mỗi ứng viên.';
+
+  @override
   String get settingsSummerGamesTitle => 'Bóng đá Đại hội Thể thao Mùa hè';
 
   @override
@@ -24590,4 +24772,79 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Thành tích';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Nâng cấp: từ $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return 'Từ $min đến $max chỗ';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats chỗ';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Thời gian xây';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: đạt yêu cầu $seats+ cho trận chung kết';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: đạt yêu cầu $seats+ cho trận bán kết';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: đạt yêu cầu $seats+ cho sân tổ chức';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: dưới mức $seats chỗ mà một sân tổ chức cần';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Một trận vòng loại thông thường thu hút khoảng $crowd: lấp đầy khoảng $percent%';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Quá lớn so với lượng khán giả: dưới ba phần tư chỗ ngồi, khán đài cổ vũ đội yếu hơn, và ghế trống vẫn tốn phí bảo trì.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count trận không thắng và tuần nào cũng những sai lầm cũ.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count trận liên tiếp. Thử cách gì thì cũng không hiệu quả.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count trận liền. Đây là một xu hướng, không phải một cú sa sút.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Không thắng trong $count trận, và trên kia không ai nói một lời.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Bốn nhóm hạt giống: nhóm 1 và 2, 3 và 4, 5 và 6, 7 và 8. Mỗi đội gặp một đối thủ từ mỗi nhóm.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Hai bảng tám đội chia thành bốn nhóm hạt giống (nhóm 1 và 2, 3 và 4, 5 và 6, 7 và 8): mỗi đội gặp một đối thủ từ mỗi nhóm, tổng cộng bốn trận. Bốn đội đứng đầu mỗi bảng vào tứ kết; không có trận tranh hạng ba.';
 }

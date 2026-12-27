@@ -104,7 +104,9 @@ abstract final class MatchStage {
     'EPSF' ||
     'UPSF' ||
     'ICSF' ||
-    'AFSF' => l.matchTinySemiFinal,
+    'AFSF' ||
+    'OSF' ||
+    'OPSF' => l.matchTinySemiFinal,
     'FINAL' ||
     'NFINAL' ||
     'NBFINAL' ||
@@ -115,7 +117,8 @@ abstract final class MatchStage {
     'UPFINAL' ||
     'ICFINAL' ||
     'AFFINAL' ||
-    'OFINAL' => l.matchTinyFinal,
+    'OFINAL' ||
+    'OPFINAL' => l.matchTinyFinal,
     'AQ4' => l.matchTinyFourthRound,
     'AQ5L1' ||
     'EPL1' ||
@@ -163,12 +166,15 @@ abstract final class MatchStage {
     'CSF' => l.resultsStageSemiFinal,
     'C3RD' => l.resultsStageThirdPlace,
     'CFINAL' => l.resultsStageFinal,
-    'EPSF' || 'UPSF' || 'ICSF' || 'AFSF' => l.resultsStageSemiFinal,
+    'EPSF' || 'UPSF' || 'ICSF' || 'AFSF' || 'OSF' => l.resultsStageSemiFinal,
     'EPFINAL' ||
     'UPFINAL' ||
     'ICFINAL' ||
     'AFFINAL' ||
     'OFINAL' => l.resultsStageFinal,
+    // Oceania's preliminary round (see `OfcQualifying`).
+    'OPSF' => '${l.resultsStagePrelimRound}, ${l.resultsStageSemiFinal}',
+    'OPFINAL' => '${l.resultsStagePrelimRound}, ${l.resultsStageFinal}',
     'AQ4' => l.resultsStageFourthRound,
     // Asia's fifth round is two-legged like its first: each leg says so.
     'AQ5L1' => '${l.resultsStageFifthRound}, ${l.matchTinyFirstLeg}',
@@ -447,7 +453,10 @@ abstract final class MatchStage {
       'AQ5L2' ||
       'AQ1L1' ||
       'AQ1L2' ||
-      'OFINAL' => ('World Championship', true),
+      'OSF' ||
+      'OFINAL' ||
+      'OPSF' ||
+      'OPFINAL' => ('World Championship', true),
       'AQPL1' || 'AQPL2' => (cup, true),
       'CQ' || 'EPSF' || 'EPFINAL' || 'EPL1' || 'EPL2' => (cup, true),
       'FFINAL' => ('Continental Clash', false),
@@ -493,7 +502,9 @@ abstract final class MatchStage {
       'EPSF' ||
       'UPSF' ||
       'ICSF' ||
-      'AFSF' => l.matchTinySemiFinal,
+      'AFSF' ||
+      'OSF' ||
+      'OPSF' => l.matchTinySemiFinal,
       'FINAL' ||
       'NFINAL' ||
       'NBFINAL' ||
@@ -504,7 +515,8 @@ abstract final class MatchStage {
       'UPFINAL' ||
       'ICFINAL' ||
       'AFFINAL' ||
-      'OFINAL' => l.matchTinyFinal,
+      'OFINAL' ||
+      'OPFINAL' => l.matchTinyFinal,
       'AQ4' => l.matchTinyFourthRound,
       'AQ5L1' ||
       'AQ1L1' ||
@@ -581,7 +593,10 @@ abstract final class MatchStage {
       'AQ5L2' ||
       'AQ1L1' ||
       'AQ1L2' ||
-      'OFINAL' => (
+      'OSF' ||
+      'OFINAL' ||
+      'OPSF' ||
+      'OPFINAL' => (
         competition: l.matchTinyQualifying(l.matchTinyWorld),
         stage: knockout(round),
       ),

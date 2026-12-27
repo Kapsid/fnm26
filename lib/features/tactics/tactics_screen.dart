@@ -40,6 +40,7 @@ import 'package:fnm/features/tactics/formation_picker.dart';
 import 'package:fnm/features/tactics/full_back_instructions.dart';
 import 'package:fnm/features/tactics/nation_squad_tab.dart';
 import 'package:fnm/features/tactics/pitch_plan.dart';
+import 'package:fnm/features/tactics/playstyle_picker.dart';
 import 'package:fnm/features/tactics/player_roles_providers.dart';
 import 'package:fnm/features/tactics/player_slot_sheet.dart';
 import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
@@ -56,6 +57,9 @@ import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
+
+export 'package:fnm/features/tactics/playstyle_picker.dart'
+    show playstyleBlurb, playstyleLabel;
 
 part 'tactics_tablet_layout.dart';
 
@@ -1135,30 +1139,6 @@ class TacticsScreen extends ConsumerWidget {
   }
 }
 
-/// The manager-facing name of a playing style.
-String playstyleLabel(AppLocalizations l, Playstyle s) => switch (s) {
-  Playstyle.custom => l.playstyleCustom,
-  Playstyle.balanced => l.playstyleBalanced,
-  Playstyle.possession => l.playstylePossession,
-  Playstyle.gegenpress => l.playstyleGegenpress,
-  Playstyle.counter => l.playstyleCounter,
-  Playstyle.direct => l.playstyleDirect,
-  Playstyle.lowBlock => l.playstyleLowBlock,
-  Playstyle.wingPlay => l.playstyleWingPlay,
-};
-
-/// One line on what a style actually asks the side to do.
-String playstyleBlurb(AppLocalizations l, Playstyle s) => switch (s) {
-  Playstyle.custom => l.tacticsPlaystyleCustom,
-  Playstyle.balanced => l.playstyleBalancedBlurb,
-  Playstyle.possession => l.playstylePossessionBlurb,
-  Playstyle.gegenpress => l.playstyleGegenpressBlurb,
-  Playstyle.counter => l.playstyleCounterBlurb,
-  Playstyle.direct => l.playstyleDirectBlurb,
-  Playstyle.lowBlock => l.playstyleLowBlockBlurb,
-  Playstyle.wingPlay => l.playstyleWingPlayBlurb,
-};
-
 /// The side's way of playing: one named style, and the six dials that trim it.
 ///
 /// This was a bottom sheet behind an icon, which is a poor home for half of
@@ -1268,32 +1248,7 @@ class _InstructionsTabState extends ConsumerState<_InstructionsTab> {
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
-        Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.sm,
-          children: [
-            for (final s in Playstyle.values)
-              if (s != Playstyle.custom)
-                GestureDetector(
-                  onTap: () => _setStyle(s),
-                  child: TacticalChip(
-                    playstyleLabel(l, s),
-                    emphasized: s == _style,
-                  ),
-                ),
-          ],
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        Text(
-          _style == Playstyle.custom
-              ? l.tacticsPlaystyleCustom
-              : playstyleBlurb(l, _style),
-          style: AppTypography.labelSmall.copyWith(
-            color: _style == Playstyle.custom
-                ? AppColors.onSurfaceVariant
-                : AppColors.primary,
-          ),
-        ),
+        PlaystylePicker(selected: _style, onSelected: _setStyle),
         const SizedBox(height: AppSpacing.lg),
         _slider(
           l.tacticsInstrMentality,

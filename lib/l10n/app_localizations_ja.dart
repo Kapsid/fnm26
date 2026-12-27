@@ -412,6 +412,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsTextSizeLarger => '特大';
 
   @override
+  String get settingsDateFormatTitle => '日付の形式';
+
+  @override
+  String get settingsDateFormatBlurb => '日付で日と月のどちらを先にするか。';
+
+  @override
+  String get settingsDateFormatAutomatic => '自動';
+
+  @override
+  String get settingsDateFormatDayMonth => '日/月';
+
+  @override
+  String get settingsDateFormatMonthDay => '月/日';
+
+  @override
   String get settingsDrawStyleTitle => '抽選の表示';
 
   @override
@@ -2571,6 +2586,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get statsLongestWinless => '最長未勝利';
+
+  @override
+  String get statsCurrentWinRun => '現在の連勝';
 
   @override
   String get statsCurrentRun => '現在の無敗記録';
@@ -5399,7 +5417,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return '$count試合負けなし。監督経験者なら誰でも言う、それが一番難しい。';
+    return '$count連勝。監督経験者なら誰でも言う、それが一番難しい。';
   }
 
   @override
@@ -5424,42 +5442,62 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return 'これで$count試合勝ちなし。いずれ言い訳も尽きる。';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return '$count試合連続でダメ。もう一時的な不調じゃない。';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count連敗。誰かが責任を取るべきだ。';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return '$count試合勝ちなし。プレーを見ればわかる。';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count試合勝ちなし、毎週同じミス。';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count試合連続。何を試してるにせよ、うまくいってない。';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count試合連続。これは落ち込みじゃない、方向性だ。';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return 'これで$count試合勝ちなし。いずれ言い訳も尽きる。';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return '$count試合勝ちなし。プレーを見ればわかる。';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count試合勝ちなし、毎週同じミス。';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return '$count試合勝ちなし、なのに上層部は一言もない。';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'これで$count試合負けなし。負けにくいチームこそがタイトルを取る。';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return '$count試合負けなし。監督経験者なら誰でも言う、それが一番難しい。';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count試合負けなし、でも引き分けが多すぎて浮かれてはいられない。';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return '$count試合負けなし。負けないことと勝つことは別物だ。';
   }
 
   @override
@@ -11250,9 +11288,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get campaignStars3Grudge => 'さらに2回勝利';
 
   @override
-  String get campaignFree => '無料';
-
-  @override
   String get campaignStart => '開始';
 
   @override
@@ -12505,15 +12540,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get campaignStars3HomeSoil => '準決勝進出';
 
   @override
-  String get campaignSectionOneCycle => '1サイクル';
-
-  @override
-  String get campaignSectionShort => '数サイクル';
-
-  @override
-  String get campaignSectionLong => '長期戦';
-
-  @override
   String get campaignFilterAll => 'すべて';
 
   @override
@@ -12527,6 +12553,83 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'ここにはまだキャンペーンがありません。';
+
+  @override
+  String get campaignNew => '新着';
+
+  @override
+  String get campaignCategoryUnrecognised => '未承認の国々';
+
+  @override
+  String get campaignCategoryStory => '実在の国、特別な物語';
+
+  @override
+  String get campaignFilterCategory => 'カテゴリー';
+
+  @override
+  String get campaignFilterLength => '長さ';
+
+  @override
+  String get campaignFilterDifficulty => '難易度';
+
+  @override
+  String get campaignFilterContinent => '大陸';
+
+  @override
+  String get campaignFilterStatus => '状況';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from〜$toサイクル',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countサイクル以上',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件のキャンペーン',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return '並べ替え：$order';
+  }
+
+  @override
+  String get campaignSortNewest => '新しい順';
+
+  @override
+  String get campaignSortTitle => '名前順';
+
+  @override
+  String get campaignSortLength => '短い順';
+
+  @override
+  String get campaignContinueRun => '続ける';
+
+  @override
+  String get campaignFiltersClear => 'フィルターをクリア';
+
+  @override
+  String get campaignsAbout => 'キャンペーンについて';
 
   @override
   String campaignStarsEarned(int count) {
@@ -18240,6 +18343,43 @@ class AppLocalizationsJa extends AppLocalizations {
       '11月、オセアニア・カップの開催国で一発勝負。オセアニアの本大会出場枠をかけた試合で、敗者は大陸間プレーオフへ進みます。';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'オセアニア予備予選：$opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'オセアニアのランキング下位4チームが3月に1会場に集まり、準決勝、3日後に決勝を戦います。勝者だけが予選グループへ進みます。';
+
+  @override
+  String get newsOfcPrelimFinalBody => '予備予選の決勝、同じ会場で。勝者が予選グループへ進みます。';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'オセアニア準決勝：$opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      '11月、オセアニア・カップの開催国で一発勝負、4日後に決勝。決勝の勝者は本大会へ、敗者は大陸間プレーオフへ進みます。';
+
+  @override
+  String get qualLegendOfcSemis => '黄：オセアニア準決勝へ';
+
+  @override
+  String get tourCupDestOfcSemis => 'オセアニア準決勝';
+
+  @override
+  String get tourOfcShapeNote =>
+      'オセアニアの予選は3ラウンド制です。ランキング下位4チームが予備予選を戦い、勝者が残りのチームと2つのグループに入り、各チームが他と1回ずつ対戦します。各グループ上位2チームが一発勝負の準決勝と決勝を戦い、勝者は本大会へ、敗者は大陸間プレーオフへ進みます。';
+
+  @override
+  String get tourOfcGroupsSoon => 'グループの組み分けは予備予選の勝者が決まってから抽選されます。';
+
+  @override
+  String get tourOfcFinalRound => '準決勝と決勝';
+
+  @override
   String get matchTinyFirstLeg => '第1戦';
 
   @override
@@ -19803,6 +19943,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'ユニフォーム';
 
   @override
+  String get pitchReplay => 'リプレイ';
+
+  @override
+  String get settingsAutoReplayLabel => '自動リプレイ';
+
+  @override
+  String get settingsAutoReplayOff => 'オフ';
+
+  @override
+  String get settingsAutoReplayGoals => 'ゴールのみ';
+
+  @override
+  String get settingsAutoReplayChances => 'ゴールと決定機';
+
+  @override
+  String get settingsAutoReplayHint => 'ゴールや決定機のあとは、設定にかかわらずリプレイボタンが数秒間表示されます。';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return '$stadiumに空席';
   }
@@ -20443,6 +20601,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get youthPromoteAction => 'A代表候補に加える';
+
+  @override
+  String get youthAcademyNotInSenior =>
+      'アカデミー選手: A代表候補に加えるまでA代表の招集リストには出ません（スタッツ › ユース育成）。';
 
   @override
   String get youthPromoteDone => 'A代表候補';
@@ -22847,6 +23009,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$countアシスト';
+  }
+
+  @override
   String get ncZonePromoted => '昇格';
 
   @override
@@ -23819,6 +23986,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsCareerHeading => 'このキャリア';
 
   @override
+  String get settingsGameHeading => 'ゲーム設定';
+
+  @override
+  String get settingsBallotStatsTitle => '表彰の投票用紙に成績を表示';
+
+  @override
+  String get settingsBallotStatsBlurb => '各候補の横に、表彰年の試合数・得点・アシスト・完封数を表示します。';
+
+  @override
   String get settingsSummerGamesTitle => '夏季競技大会のサッカー';
 
   @override
@@ -23901,4 +24077,79 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => '成績';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return '改修: $costから';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min〜$max席';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats席';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => '工期';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: 決勝会場の基準（$seats席以上）を満たす';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: 準決勝会場の基準（$seats席以上）を満たす';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: 開催会場の基準（$seats席以上）を満たす';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: 開催会場に必要な$seats席に届かない';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return '通常の予選で約$crowd人を集める見込み：収容率は約$percent%';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      '観客数に対して大きすぎます。収容率が4分の3を下回るとスタンドの後押しが弱まり、空席にも維持費がかかります。';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count試合勝ちなし、毎週同じミス。';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count試合連続。何を試してるにせよ、うまくいってない。';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count試合連続。これは落ち込みじゃない、方向性だ。';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return '$count試合勝ちなし、なのに上層部は一言もない。';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      '4つのバンド：ポット1と2、3と4、5と6、7と8。各チームは各バンドから1チームずつと対戦します。';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      '8チームずつ2グループ、4つのバンド（ポット1と2、3と4、5と6、7と8）：各チームは各バンドから1チームずつと対戦し、計4試合。各グループ上位4チームが準々決勝へ進みます。3位決定戦はありません。';
 }

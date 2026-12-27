@@ -445,6 +445,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsTextSizeLarger => 'Daha büyük';
 
   @override
+  String get settingsDateFormatTitle => 'Tarih biçimi';
+
+  @override
+  String get settingsDateFormatBlurb =>
+      'Tarihlerde önce gün mü, ay mı yazılsın.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Otomatik';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Gün/Ay';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Ay/Gün';
+
+  @override
   String get settingsDrawStyleTitle => 'Kura stili';
 
   @override
@@ -2652,6 +2668,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get statsLongestWinless => 'Kazanamadan en uzun seri';
+
+  @override
+  String get statsCurrentWinRun => 'Güncel galibiyet serisi';
 
   @override
   String get statsCurrentRun => 'Güncel yenilgisiz seri';
@@ -5508,7 +5527,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return '$count maçtır yenilgi yok. Teknik direktörlük yapan herkese sor: zor olan bu.';
+    return 'Üst üste $count galibiyet. Teknik direktörlük yapan herkese sor: zor olan bu.';
   }
 
   @override
@@ -5533,42 +5552,62 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '$count maçtır galibiyet yok. Bir noktada bahaneler biter.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'Üst üste $count maç gitti. Bu artık bir aksama değil.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return 'Üst üste $count yenilgi. Birinin bunun hesabını vermesi gerek.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return '$count maçtır galibiyet yok. Oyunlarından belli oluyor.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count maçtır galibiyet yok ve her hafta aynı hatalar.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return 'Üst üste $count. Ne deneniyorsa, işe yaramıyor.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return 'Üst üste $count. Bu bir düşüş değil, bir yön.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '$count maçtır galibiyet yok. Bir noktada bahaneler biter.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return '$count maçtır galibiyet yok. Oyunlarından belli oluyor.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count maçtır galibiyet yok ve her hafta aynı hatalar.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return '$count maçtır galibiyet yok ve yukarıdaki kimse tek kelime etmedi.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return '$count maçtır yenilmiyoruz. Yenilmesi zor takımlar kupa kazanır.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return '$count maçtır yenilgi yok. Teknik direktörlük yapan herkese sor: zor olan bu.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count maçtır yenilgi yok ama heyecanlanmak için fazla beraberlik var.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return '$count maçtır yenilgi yok. Kaybetmemek kazanmakla aynı şey değil.';
   }
 
   @override
@@ -11549,9 +11588,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get campaignStars3Grudge => 'Ve onları iki kez yen';
 
   @override
-  String get campaignFree => 'Ücretsiz';
-
-  @override
   String get campaignStart => 'Başlat';
 
   @override
@@ -12894,15 +12930,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Yarı finale çık';
 
   @override
-  String get campaignSectionOneCycle => 'Tek dönem';
-
-  @override
-  String get campaignSectionShort => 'Birkaç dönem';
-
-  @override
-  String get campaignSectionLong => 'Uzun soluklu';
-
-  @override
   String get campaignFilterAll => 'Tümü';
 
   @override
@@ -12916,6 +12943,86 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Burada henüz kampanya yok.';
+
+  @override
+  String get campaignNew => 'Yeni';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Tanınmayan uluslar';
+
+  @override
+  String get campaignCategoryStory => 'Gerçek uluslar, özel hikâye';
+
+  @override
+  String get campaignFilterCategory => 'Kategori';
+
+  @override
+  String get campaignFilterLength => 'Süre';
+
+  @override
+  String get campaignFilterDifficulty => 'Zorluk';
+
+  @override
+  String get campaignFilterContinent => 'Kıta';
+
+  @override
+  String get campaignFilterStatus => 'Durum';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to dönem',
+      one: '$from–$to dönem',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ dönem',
+      one: '$count+ dönem',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kampanya',
+      one: '1 kampanya',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Sırala: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'En yeni';
+
+  @override
+  String get campaignSortTitle => 'Ad';
+
+  @override
+  String get campaignSortLength => 'Önce en kısa';
+
+  @override
+  String get campaignContinueRun => 'Devam et';
+
+  @override
+  String get campaignFiltersClear => 'Filtreleri temizle';
+
+  @override
+  String get campaignsAbout => 'Kampanyalar hakkında';
 
   @override
   String campaignStarsEarned(int count) {
@@ -18818,6 +18925,45 @@ class AppLocalizationsTr extends AppLocalizations {
       'Kasımda Okyanusya Kupası\'nın ev sahibinde, Okyanusya\'nın finallerdeki yeri için tek maç. Kaybeden kıtalararası play-off\'a gider.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Okyanusya ön eleme turu: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Okyanusya\'nın en düşük sıralamadaki dört takımı martta tek bir sahada buluşur: yarı finaller ve üç gün sonra final. Yalnızca kazanan eleme gruplarına yükselir.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Ön eleme turunun finali, aynı sahada. Kazanan eleme gruplarına yükselir.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Okyanusya yarı finali: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Kasımda Okyanusya Kupası\'nın ev sahibinde tek maç, dört gün sonra final. Finali kazanan finallere, kaybeden kıtalararası play-off\'a gider.';
+
+  @override
+  String get qualLegendOfcSemis => 'Sarı: Okyanusya yarı finallerine gidiyor';
+
+  @override
+  String get tourCupDestOfcSemis => 'Okyanusya yarı finallerine';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Okyanusya elemeleri üç turda oynar. En düşük sıralamadaki dört takım bir ön eleme turu oynar; kazanan, herkesin birbiriyle bir kez karşılaştığı iki grupta diğerlerine katılır. Her grubun ilk ikisi tek maçlık yarı final ve final oynar: kazanan finallere, kaybeden kıtalararası play-off\'a gider.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Gruplar ön eleme turu kazanıldıktan sonra çekilir.';
+
+  @override
+  String get tourOfcFinalRound => 'Yarı finaller ve final';
+
+  @override
   String get matchTinyFirstLeg => '1. maç';
 
   @override
@@ -20459,6 +20605,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Formalar';
 
   @override
+  String get pitchReplay => 'Tekrar';
+
+  @override
+  String get settingsAutoReplayLabel => 'Otomatik tekrarlar';
+
+  @override
+  String get settingsAutoReplayOff => 'Kapalı';
+
+  @override
+  String get settingsAutoReplayGoals => 'Yalnızca goller';
+
+  @override
+  String get settingsAutoReplayChances => 'Goller ve net fırsatlar';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Bir golden veya net fırsattan sonra tekrar düğmesi her durumda birkaç saniye görünür.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return '$stadium içinde boş koltuklar';
   }
@@ -21113,6 +21278,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get youthPromoteAction => 'A takım havuzuna al';
+
+  @override
+  String get youthAcademyNotInSenior =>
+      'Akademi oyuncusu: A takım havuzuna alana kadar A takım kadrosuna çağrılamaz (İstatistik › Altyapı gelişimi).';
 
   @override
   String get youthPromoteDone => 'A takım havuzunda';
@@ -23569,6 +23738,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count A';
+  }
+
+  @override
   String get ncZonePromoted => 'Üst lige çıkar';
 
   @override
@@ -24572,6 +24746,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsCareerHeading => 'Bu kariyer';
 
   @override
+  String get settingsGameHeading => 'Oyun ayarları';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Ödül oy pusulalarında istatistikleri göster';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Ödül yılının maç, gol, asist ve gol yemeden biten maç sayıları her adayın yanında.';
+
+  @override
   String get settingsSummerGamesTitle => 'Yaz Oyunları futbolu';
 
   @override
@@ -24657,4 +24842,79 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Derece';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Geliştir: $cost itibarıyla';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min ile $max koltuk arası';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats koltuk';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'İnşaat süresi';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: final için $seats+ şartını karşılıyor';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: yarı final için $seats+ şartını karşılıyor';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: ev sahibi stat için $seats+ şartını karşılıyor';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: ev sahibi stadın gereken $seats koltuğunun altında';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Sıradan bir eleme maçı yaklaşık $crowd kişi çeker: yaklaşık %$percent dolu';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Seyirciye göre fazla büyük: dörtte üçün altında dolulukta tribünler takımı daha az destekler, boş koltuklar yine de bakım masrafı çıkarır.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count maçtır galibiyet yok ve her hafta aynı hatalar.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return 'Üst üste $count. Ne deneniyorsa, işe yaramıyor.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return 'Üst üste $count. Bu bir düşüş değil, bir yön.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return '$count maçtır galibiyet yok ve yukarıdaki kimse tek kelime etmedi.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Dört seviye: torba 1 ve 2, 3 ve 4, 5 ve 6, 7 ve 8. Her takım her seviyeden bir rakiple oynar.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Dört seviyeli ikişer sekizli grup (torba 1 ve 2, 3 ve 4, 5 ve 6, 7 ve 8): her takım her seviyeden bir rakiple oynar, toplam dört maç. Her grubun ilk dördü çeyrek finale çıkar; üçüncülük maçı yoktur.';
 }

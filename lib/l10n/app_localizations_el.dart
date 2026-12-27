@@ -460,6 +460,22 @@ class AppLocalizationsEl extends AppLocalizations {
   String get settingsTextSizeLarger => 'Μεγαλύτερο';
 
   @override
+  String get settingsDateFormatTitle => 'Μορφή ημερομηνίας';
+
+  @override
+  String get settingsDateFormatBlurb =>
+      'Πρώτα η ημέρα ή ο μήνας στις ημερομηνίες.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Αυτόματα';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Ημέρα/Μήνας';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Μήνας/Ημέρα';
+
+  @override
   String get settingsDrawStyleTitle => 'Στυλ κλήρωσης';
 
   @override
@@ -2713,6 +2729,9 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get statsLongestWinless => 'Μεγαλύτερο σερί χωρίς νίκη';
+
+  @override
+  String get statsCurrentWinRun => 'Τρέχον σερί νικών';
 
   @override
   String get statsCurrentRun => 'Τρέχον αήττητο σερί';
@@ -5584,7 +5603,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Αήττητοι σε $count. Ρώτα όποιον έχει προπονήσει: αυτό είναι το δύσκολο.';
+    return '$count νίκες στη σειρά. Ρώτα όποιον έχει προπονήσει: αυτό είναι το δύσκολο.';
   }
 
   @override
@@ -5609,42 +5628,62 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '$count χωρίς νίκη πλέον. Κάποια στιγμή οι δικαιολογίες τελειώνουν.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'Πάνε $count στη σειρά. Δεν είναι πια τυχαίο.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count συνεχόμενες ήττες. Κάποιος πρέπει να λογοδοτήσει.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'Καμία νίκη σε $count. Φαίνεται στον τρόπο που παίζουν.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count χωρίς νίκη και τα ίδια λάθη κάθε εβδομάδα.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count στη σειρά. Ό,τι κι αν δοκιμάζεται, δεν δουλεύει.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count συνεχόμενες. Αυτό είναι κατεύθυνση, όχι κάμψη.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '$count χωρίς νίκη πλέον. Κάποια στιγμή οι δικαιολογίες τελειώνουν.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'Καμία νίκη σε $count. Φαίνεται στον τρόπο που παίζουν.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count χωρίς νίκη και τα ίδια λάθη κάθε εβδομάδα.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'Καμία νίκη σε $count, και κανείς στον επάνω όροφο δεν είπε λέξη.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Αήττητοι σε $count πλέον. Οι ομάδες που δύσκολα χάνουν είναι αυτές που κερδίζουν τίτλους.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Αήττητοι σε $count. Ρώτα όποιον έχει προπονήσει: αυτό είναι το δύσκολο.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count χωρίς ήττα, αλλά με πάρα πολλές ισοπαλίες για να ενθουσιαζόμαστε.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Αήττητοι σε $count. Το να μη χάνεις δεν είναι το ίδιο με το να κερδίζεις.';
   }
 
   @override
@@ -11709,9 +11748,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get campaignStars3Grudge => 'Και νίκη δύο φορές επί της Αλβανίας';
 
   @override
-  String get campaignFree => 'Δωρεάν';
-
-  @override
   String get campaignStart => 'Έναρξη';
 
   @override
@@ -13055,15 +13091,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Πρόκριση στους ημιτελικούς';
 
   @override
-  String get campaignSectionOneCycle => 'Ένας κύκλος';
-
-  @override
-  String get campaignSectionShort => 'Λίγοι κύκλοι';
-
-  @override
-  String get campaignSectionLong => 'Μακρύς δρόμος';
-
-  @override
   String get campaignFilterAll => 'Όλες';
 
   @override
@@ -13077,6 +13104,86 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Δεν υπάρχουν ακόμη εκστρατείες εδώ.';
+
+  @override
+  String get campaignNew => 'Νέο';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Μη αναγνωρισμένα έθνη';
+
+  @override
+  String get campaignCategoryStory => 'Πραγματικά έθνη, ξεχωριστή ιστορία';
+
+  @override
+  String get campaignFilterCategory => 'Κατηγορία';
+
+  @override
+  String get campaignFilterLength => 'Διάρκεια';
+
+  @override
+  String get campaignFilterDifficulty => 'Δυσκολία';
+
+  @override
+  String get campaignFilterContinent => 'Ήπειρος';
+
+  @override
+  String get campaignFilterStatus => 'Κατάσταση';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to κύκλοι',
+      one: '$from–$to κύκλος',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ κύκλοι',
+      one: '$count+ κύκλος',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count εκστρατείες',
+      one: '1 εκστρατεία',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Ταξινόμηση: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Νεότερες';
+
+  @override
+  String get campaignSortTitle => 'Όνομα';
+
+  @override
+  String get campaignSortLength => 'Πρώτα οι συντομότερες';
+
+  @override
+  String get campaignContinueRun => 'Συνέχεια';
+
+  @override
+  String get campaignFiltersClear => 'Καθαρισμός φίλτρων';
+
+  @override
+  String get campaignsAbout => 'Σχετικά με τις εκστρατείες';
 
   @override
   String campaignStarsEarned(int count) {
@@ -19011,6 +19118,46 @@ class AppLocalizationsEl extends AppLocalizations {
       'Ένας αγώνας τον Νοέμβριο στη διοργανώτρια του Κυπέλλου Ωκεανίας για τη θέση της Ωκεανίας στην τελική φάση. Ο ηττημένος πάει στα διηπειρωτικά μπαράζ.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Προκριματικός γύρος Ωκεανίας: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Οι τέσσερις χαμηλότερα κατατασσόμενες ομάδες της Ωκεανίας συναντιούνται τον Μάρτιο σε μία έδρα: ημιτελικοί και, τρεις μέρες μετά, ο τελικός. Μόνο ο νικητής προχωρά στους προκριματικούς ομίλους.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Ο τελικός του προκριματικού γύρου, στην ίδια έδρα. Ο νικητής προχωρά στους προκριματικούς ομίλους.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Ημιτελικός Ωκεανίας: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Ένας αγώνας τον Νοέμβριο στη διοργανώτρια του Κυπέλλου Ωκεανίας και, τέσσερις μέρες μετά, ο τελικός. Ο νικητής του τελικού πάει στην τελική φάση, ο ηττημένος στα διηπειρωτικά μπαράζ.';
+
+  @override
+  String get qualLegendOfcSemis =>
+      'Κίτρινο: πηγαίνει στους ημιτελικούς της Ωκεανίας';
+
+  @override
+  String get tourCupDestOfcSemis => 'στους ημιτελικούς της Ωκεανίας';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Η Ωκεανία κάνει τα προκριματικά σε τρεις γύρους. Οι τέσσερις χαμηλότερα κατατασσόμενες ομάδες παίζουν έναν προκριματικό γύρο· ο νικητής του μπαίνει με τις υπόλοιπες σε δύο ομίλους, όπου κάθε ομάδα αντιμετωπίζει τις άλλες μία φορά. Οι δύο πρώτες κάθε ομίλου παίζουν ημιτελικούς και τελικό σε έναν αγώνα: ο νικητής πάει στην τελική φάση, ο ηττημένος στα διηπειρωτικά μπαράζ.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Οι όμιλοι κληρώνονται μόλις κριθεί ο προκριματικός γύρος.';
+
+  @override
+  String get tourOfcFinalRound => 'Ημιτελικοί και τελικός';
+
+  @override
   String get matchTinyFirstLeg => '1ος αγ.';
 
   @override
@@ -20658,6 +20805,25 @@ class AppLocalizationsEl extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Φανέλες';
 
   @override
+  String get pitchReplay => 'Ριπλέι';
+
+  @override
+  String get settingsAutoReplayLabel => 'Αυτόματα ριπλέι';
+
+  @override
+  String get settingsAutoReplayOff => 'Ανενεργά';
+
+  @override
+  String get settingsAutoReplayGoals => 'Μόνο γκολ';
+
+  @override
+  String get settingsAutoReplayChances => 'Γκολ και μεγάλες ευκαιρίες';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Μετά από γκολ ή μεγάλη ευκαιρία εμφανίζεται πάντα για λίγα δευτερόλεπτα ένα κουμπί ριπλέι.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Άδειες θέσεις στο $stadium';
   }
@@ -21318,6 +21484,10 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get youthPromoteAction => 'Μεταφορά στο ρόστερ της εθνικής ανδρών';
+
+  @override
+  String get youthAcademyNotInSenior =>
+      'Παίκτης ακαδημίας: δεν εμφανίζεται στις κλήσεις της εθνικής ανδρών μέχρι να τον μεταφέρεις στο ρόστερ (Στατιστικά › Εξέλιξη στις μικρές ομάδες).';
 
   @override
   String get youthPromoteDone => 'Στο ρόστερ της εθνικής ανδρών';
@@ -23789,6 +23959,11 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count ΑΣ';
+  }
+
+  @override
   String get ncZonePromoted => 'Άνοδος';
 
   @override
@@ -24795,6 +24970,17 @@ class AppLocalizationsEl extends AppLocalizations {
   String get settingsCareerHeading => 'Αυτή η καριέρα';
 
   @override
+  String get settingsGameHeading => 'Ρυθμίσεις παιχνιδιού';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Εμφάνιση στατιστικών στα ψηφοδέλτια βραβείων';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Συμμετοχές, γκολ, ασίστ και ανέπαφη εστία της χρονιάς του βραβείου δίπλα σε κάθε υποψήφιο.';
+
+  @override
   String get settingsSummerGamesTitle => 'Ποδόσφαιρο Θερινών Αγώνων';
 
   @override
@@ -24880,4 +25066,79 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Πορεία';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Αναβάθμιση: από $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min έως $max θέσεις';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats θέσεις';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Χρόνος κατασκευής';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: καλύπτει την απαίτηση $seats+ για τον τελικό';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: καλύπτει την απαίτηση $seats+ για ημιτελικό';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: καλύπτει την απαίτηση $seats+ για γήπεδο διοργάνωσης';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: κάτω από τις $seats που χρειάζεται ένα γήπεδο διοργάνωσης';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Ένας συνηθισμένος προκριματικός φέρνει περίπου $crowd: γεμάτο περίπου κατά $percent%';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Πολύ μεγάλο για το κοινό: κάτω από τα τρία τέταρτα πληρότητας οι κερκίδες στηρίζουν λιγότερο την ομάδα, και οι άδειες θέσεις κοστίζουν ακόμα συντήρηση.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count χωρίς νίκη και τα ίδια λάθη κάθε εβδομάδα.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count στη σειρά. Ό,τι κι αν δοκιμάζεται, δεν δουλεύει.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count συνεχόμενες. Αυτό είναι κατεύθυνση, όχι κάμψη.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Καμία νίκη σε $count, και κανείς στον επάνω όροφο δεν είπε λέξη.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Τέσσερα επίπεδα: γκρουπ δυναμικότητας 1 και 2, 3 και 4, 5 και 6, 7 και 8. Κάθε ομάδα παίζει με έναν αντίπαλο από κάθε επίπεδο.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Δύο όμιλοι των οκτώ σε τέσσερα επίπεδα (γκρουπ δυναμικότητας 1 και 2, 3 και 4, 5 και 6, 7 και 8): κάθε ομάδα παίζει με έναν αντίπαλο από κάθε επίπεδο, τέσσερα παιχνίδια. Οι τέσσερις πρώτοι κάθε ομίλου περνούν στους προημιτελικούς· δεν υπάρχει μικρός τελικός.';
 }

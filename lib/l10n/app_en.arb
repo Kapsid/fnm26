@@ -584,6 +584,26 @@
   "@settingsTextSizeLarger": {
     "description": "Text size option: the biggest text."
   },
+  "settingsDateFormatTitle": "Date format",
+  "@settingsDateFormatTitle": {
+    "description": "Date format selector label in Settings."
+  },
+  "settingsDateFormatBlurb": "Day or month first in dates.",
+  "@settingsDateFormatBlurb": {
+    "description": "Date format selector description: the setting decides whether the day or the month comes first in dates."
+  },
+  "settingsDateFormatAutomatic": "Automatic",
+  "@settingsDateFormatAutomatic": {
+    "description": "Date format option: follow the language's own order (the default). Shown with an example date in figures after it."
+  },
+  "settingsDateFormatDayMonth": "Day/Month",
+  "@settingsDateFormatDayMonth": {
+    "description": "Date format option: the day first, as in 6/3 for 6 March. Shown with an example date after it."
+  },
+  "settingsDateFormatMonthDay": "Month/Day",
+  "@settingsDateFormatMonthDay": {
+    "description": "Date format option: the month first, as in 3/6 for 6 March. Shown with an example date after it."
+  },
   "settingsDrawStyleTitle": "Draw style",
   "@settingsDrawStyleTitle": {
     "description": "Settings: title of the choice of how finals draws (group draws of a finals tournament) are presented."
@@ -3901,6 +3921,10 @@
   "statsLongestWinless": "Longest winless run",
   "@statsLongestWinless": {
     "description": "Stats screen label: Longest winless run"
+  },
+  "statsCurrentWinRun": "Current winning run",
+  "@statsCurrentWinRun": {
+    "description": "Stats screen label: the winning run the side is on now (its matches won in a row, up to the latest)."
   },
   "statsCurrentRun": "Current unbeaten run",
   "@statsCurrentRun": {
@@ -9033,7 +9057,7 @@
   },
   "yWinStreak0": "{count} on the bounce. Whatever is being said in that dressing room, it is landing.",
   "@yWinStreak0": {
-    "description": "Y post remarking on a run of wins. Variant 0.",
+    "description": "Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 0.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -9042,7 +9066,7 @@
   },
   "yWinStreak1": "That is {count} straight. Sides do not stumble into runs like this.",
   "@yWinStreak1": {
-    "description": "Y post remarking on a run of wins. Variant 1.",
+    "description": "Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 1.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -9051,16 +9075,16 @@
   },
   "yWinStreak2": "{count} in a row and counting. The confidence is visible from the stands.",
   "@yWinStreak2": {
-    "description": "Y post remarking on a run of wins. Variant 2.",
+    "description": "Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 2.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "yWinStreak3": "No defeats in {count}. Ask anyone who has managed: that is the hard part.",
+  "yWinStreak3": "{count} wins in a row. Ask anyone who has managed: that is the hard part.",
   "@yWinStreak3": {
-    "description": "Y post remarking on a run of wins. Variant 3.",
+    "description": "Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 3.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -9069,7 +9093,7 @@
   },
   "yWinStreak4": "{count} in a row. Enjoy it while the fixtures are kind.",
   "@yWinStreak4": {
-    "description": "Y post: winStreak, variant 4.",
+    "description": "Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 4.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -9078,7 +9102,7 @@
   },
   "yWinStreak5": "{count} straight, and we have beaten nobody of consequence.",
   "@yWinStreak5": {
-    "description": "Y post: winStreak, variant 5.",
+    "description": "Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 5.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -9087,7 +9111,7 @@
   },
   "yWinStreak6": "A run of {count}. Ask me again when it is tested.",
   "@yWinStreak6": {
-    "description": "Y post: winStreak, variant 6.",
+    "description": "Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 6.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -9096,79 +9120,115 @@
   },
   "yWinStreak7": "{count} on the trot. Every side has one of these in them once.",
   "@yWinStreak7": {
-    "description": "Y post: winStreak, variant 7.",
+    "description": "Y post remarking on a run of straight wins; {count} is the wins in a row. Variant 7.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "yLossStreak0": "{count} without a win now. At some point the excuses run out.",
+  "yLossStreak0": "That is {count} in a row gone. This is not a blip any more.",
   "@yLossStreak0": {
-    "description": "Y post remarking on a run without a win. Variant 0.",
+    "description": "Y post remarking on a run of straight defeats; {count} is the defeats in a row. Variant 0.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "yLossStreak1": "That is {count} in a row gone. This is not a blip any more.",
+  "yLossStreak1": "{count} straight defeats. Somebody has to answer for it.",
   "@yLossStreak1": {
-    "description": "Y post remarking on a run without a win. Variant 1.",
+    "description": "Y post remarking on a run of straight defeats; {count} is the defeats in a row. Variant 1.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "yLossStreak2": "{count} straight defeats. Somebody has to answer for it.",
+  "yLossStreak2": "{count} in a row. Whatever is being tried, it is not working.",
   "@yLossStreak2": {
-    "description": "Y post remarking on a run without a win. Variant 2.",
+    "description": "Y post remarking on a run of straight defeats; {count} is the defeats in a row. Variant 2.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "yLossStreak3": "No wins in {count}. You can see it in how they play.",
+  "yLossStreak3": "{count} straight. This is a direction, not a dip.",
   "@yLossStreak3": {
-    "description": "Y post remarking on a run without a win. Variant 3.",
+    "description": "Y post remarking on a run of straight defeats; {count} is the defeats in a row. Variant 3.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "yLossStreak4": "{count} without a win and the same mistakes every week.",
-  "@yLossStreak4": {
-    "description": "Y post: lossStreak, variant 4.",
+  "yWinlessRun0": "{count} without a win now. At some point the excuses run out.",
+  "@yWinlessRun0": {
+    "description": "Y post remarking on a run without a win that has draws in it; {count} is the matches without a win. Variant 0.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "yLossStreak5": "{count} in a row. Whatever is being tried, it is not working.",
-  "@yLossStreak5": {
-    "description": "Y post: lossStreak, variant 5.",
+  "yWinlessRun1": "No wins in {count}. You can see it in how they play.",
+  "@yWinlessRun1": {
+    "description": "Y post remarking on a run without a win that has draws in it; {count} is the matches without a win. Variant 1.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "yLossStreak6": "{count} straight. This is a direction, not a dip.",
-  "@yLossStreak6": {
-    "description": "Y post: lossStreak, variant 6.",
+  "yWinlessRun2": "{count} without a win and the same mistakes every week.",
+  "@yWinlessRun2": {
+    "description": "Y post remarking on a run without a win that has draws in it; {count} is the matches without a win. Variant 2.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "yLossStreak7": "No wins in {count}, and nobody upstairs has said a word.",
-  "@yLossStreak7": {
-    "description": "Y post: lossStreak, variant 7.",
+  "yWinlessRun3": "No wins in {count}, and nobody upstairs has said a word.",
+  "@yWinlessRun3": {
+    "description": "Y post remarking on a run without a win that has draws in it; {count} is the matches without a win. Variant 3.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yUnbeatenRun0": "Unbeaten in {count} now. Sides that are hard to beat are the ones that win things.",
+  "@yUnbeatenRun0": {
+    "description": "Y post remarking on a run without a defeat that has draws in it; {count} is the matches unbeaten. Variant 0.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yUnbeatenRun1": "No defeats in {count}. Ask anyone who has managed: that is the hard part.",
+  "@yUnbeatenRun1": {
+    "description": "Y post remarking on a run without a defeat that has draws in it; {count} is the matches unbeaten. Variant 1.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yUnbeatenRun2": "{count} without a defeat, and too many of them draws to get carried away.",
+  "@yUnbeatenRun2": {
+    "description": "Y post remarking on a run without a defeat that has draws in it; {count} is the matches unbeaten. Variant 2.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yUnbeatenRun3": "Unbeaten in {count}. Not losing is not the same as winning.",
+  "@yUnbeatenRun3": {
+    "description": "Y post remarking on a run without a defeat that has draws in it; {count} is the matches unbeaten. Variant 3.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -17965,10 +18025,6 @@
   "@campaignStars3Grudge": {
     "description": "What earns the third star in the Grudge campaign."
   },
-  "campaignFree": "Free",
-  "@campaignFree": {
-    "description": "Badge on a campaign that costs nothing."
-  },
   "campaignStart": "Start",
   "campaignPartOfUnlimited": "Part of Unlimited",
   "@campaignStart": {
@@ -19943,18 +19999,6 @@
   "@campaignStars3HomeSoil": {
     "description": "What earns the third star in the Home Soil campaign: reach the World Championship semi-final."
   },
-  "campaignSectionOneCycle": "One cycle",
-  "@campaignSectionOneCycle": {
-    "description": "Campaigns list: section heading for the campaigns that last one cycle. Short."
-  },
-  "campaignSectionShort": "A few cycles",
-  "@campaignSectionShort": {
-    "description": "Campaigns list: section heading for the campaigns of two to four cycles. Short."
-  },
-  "campaignSectionLong": "The long haul",
-  "@campaignSectionLong": {
-    "description": "Campaigns list: section heading for the long campaigns (five cycles or more). Short."
-  },
   "campaignFilterAll": "All",
   "@campaignFilterAll": {
     "description": "Campaigns list: filter chip showing every campaign. Very short."
@@ -19974,6 +20018,102 @@
   "campaignFilterEmpty": "No campaigns here yet.",
   "@campaignFilterEmpty": {
     "description": "Campaigns list: shown when the chosen filter matches no campaign."
+  },
+  "campaignNew": "New",
+  "@campaignNew": {
+    "description": "Campaigns list: the badge on a campaign added in this version and not started yet, the heading of their section, and the Category filter's choice of them. Short."
+  },
+  "campaignCategoryUnrecognised": "Unrecognised nations",
+  "@campaignCategoryUnrecognised": {
+    "description": "Campaigns list: section heading and Category filter choice for the campaigns played with a nation the real world's football leaves out (historic, hypothetical or not recognised). Never name a governing body."
+  },
+  "campaignCategoryStory": "Real nations, special story",
+  "@campaignCategoryStory": {
+    "description": "Campaigns list: section heading and Category filter choice for the campaigns played with a real nation, in a story of their own."
+  },
+  "campaignFilterCategory": "Category",
+  "@campaignFilterCategory": {
+    "description": "Campaigns list: the filter by kind of campaign (New, unrecognised nations, real nations). Chip label, short."
+  },
+  "campaignFilterLength": "Length",
+  "@campaignFilterLength": {
+    "description": "Campaigns list: the filter by how many cycles a campaign lasts. Chip label, short."
+  },
+  "campaignFilterDifficulty": "Difficulty",
+  "@campaignFilterDifficulty": {
+    "description": "Campaigns list: the filter by difficulty. Chip label, short."
+  },
+  "campaignFilterContinent": "Continent",
+  "@campaignFilterContinent": {
+    "description": "Campaigns list: the filter by the continent the campaign's nation plays on. Chip label, short."
+  },
+  "campaignFilterStatus": "Status",
+  "@campaignFilterStatus": {
+    "description": "Campaigns list: the filter by the manager's progress (not played, in progress, completed). Chip label, short."
+  },
+  "campaignLengthBetween": "{to, plural, one{{from}–{to} cycle} other{{from}–{to} cycles}}",
+  "@campaignLengthBetween": {
+    "description": "Campaigns list: a Length filter choice, the campaigns lasting from {from} to {to} cycles (one cycle is four years).",
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignLengthAtLeast": "{count, plural, one{{count}+ cycle} other{{count}+ cycles}}",
+  "@campaignLengthAtLeast": {
+    "description": "Campaigns list: a Length filter choice, the campaigns lasting {count} cycles or more.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignCount": "{count, plural, one{1 campaign} other{{count} campaigns}}",
+  "@campaignCount": {
+    "description": "Campaigns list: how many campaigns the filters let through, above the list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignSortBy": "Sort: {order}",
+  "@campaignSortBy": {
+    "description": "Campaigns list: the order control, with the current order ({order}, e.g. Newest).",
+    "placeholders": {
+      "order": {
+        "type": "String",
+        "example": "Newest"
+      }
+    }
+  },
+  "campaignSortNewest": "Newest",
+  "@campaignSortNewest": {
+    "description": "Campaigns list order: the most recently added campaigns first."
+  },
+  "campaignSortTitle": "Name",
+  "@campaignSortTitle": {
+    "description": "Campaigns list order: alphabetical by campaign name."
+  },
+  "campaignSortLength": "Shortest first",
+  "@campaignSortLength": {
+    "description": "Campaigns list order: the campaigns with the fewest cycles first."
+  },
+  "campaignContinueRun": "Continue",
+  "@campaignContinueRun": {
+    "description": "Campaigns list: the row on top that resumes the campaign run played last. Short."
+  },
+  "campaignFiltersClear": "Clear filters",
+  "@campaignFiltersClear": {
+    "description": "Campaigns list: button that resets every filter."
+  },
+  "campaignsAbout": "About campaigns",
+  "@campaignsAbout": {
+    "description": "Campaigns list: tooltip of the info button, and the title of the dialog that explains what campaigns are."
   },
   "campaignStarsEarned": "{count, plural, =0{No stars} =1{1 star} other{{count} stars}}",
   "@campaignStarsEarned": {
@@ -29151,6 +29291,56 @@
   "@newsOfcFinalBody": {
     "description": "Inbox body: Oceania's qualifying final."
   },
+  "newsOfcPrelimTitle": "Oceania preliminary round: {opponent}",
+  "@newsOfcPrelimTitle": {
+    "description": "Inbox title: the manager's nation plays Oceania's World Championship qualifying preliminary round (semi-final or final).",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "newsOfcPrelimBody": "The four lowest-ranked sides of Oceania meet at one venue in March: semi-finals, then the final three days later. Only the winner goes on to the qualifying groups.",
+  "@newsOfcPrelimBody": {
+    "description": "Inbox body: Oceania's preliminary round (the four lowest-ranked sides, one venue, semi-finals and a final)."
+  },
+  "newsOfcPrelimFinalBody": "The preliminary round's final, at the same venue. The winner goes on to the qualifying groups.",
+  "@newsOfcPrelimFinalBody": {
+    "description": "Inbox body: the manager's nation plays the preliminary round's final."
+  },
+  "newsOfcSemiTitle": "Oceania semi-final: {opponent}",
+  "@newsOfcSemiTitle": {
+    "description": "Inbox title: the manager's nation plays an Oceania qualifying semi-final (November).",
+    "placeholders": {
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "newsOfcSemiBody": "One match in November at the Oceania Cup's host, then the final four days later. The final's winner goes to the finals; its loser to the intercontinental play-off.",
+  "@newsOfcSemiBody": {
+    "description": "Inbox body: Oceania's qualifying semi-finals and final."
+  },
+  "qualLegendOfcSemis": "Yellow: on course for the Oceania semi-finals",
+  "@qualLegendOfcSemis": {
+    "description": "Legend line over Oceania's qualifying tables (three-round shape): the yellow stripe marks sides headed for Oceania's semi-finals."
+  },
+  "tourCupDestOfcSemis": "the Oceania semi-finals",
+  "@tourCupDestOfcSemis": {
+    "description": "World Championship qualifying ladder: where Oceania's top two of each group go (its own semi-finals), written for the slot in tourThirdsAdvance / tourThirdsNextAdvance."
+  },
+  "tourOfcShapeNote": "Oceania qualifies in three rounds. The four lowest-ranked sides play a preliminary round; its winner joins the rest in two groups, each side meeting the others once. The top two of each group play one-off semi-finals and a final: the winner goes to the finals, the loser to the intercontinental play-off.",
+  "@tourOfcShapeNote": {
+    "description": "World Championship qualifying tab, Oceania: how its three-round qualifying works."
+  },
+  "tourOfcGroupsSoon": "The groups are drawn once the preliminary round is won.",
+  "@tourOfcGroupsSoon": {
+    "description": "World Championship qualifying tab, Oceania: the groups are drawn after the preliminary round."
+  },
+  "tourOfcFinalRound": "Semi-finals and final",
+  "@tourOfcFinalRound": {
+    "description": "World Championship qualifying tab, Oceania: heading over its semi-finals and final."
+  },
   "matchTinyFirstLeg": "1st leg",
   "@matchTinyFirstLeg": {
     "description": "Very short label: the first leg of a two-legged tie."
@@ -31594,6 +31784,30 @@
   "@settingsPitchPlayersShirts": {
     "description": "Settings choice: draw the players on the 2D match pitch as shirt tokens."
   },
+  "pitchReplay": "Replay",
+  "@pitchReplay": {
+    "description": "On a small button over the 2D match, and in capitals as the caption while it runs: a TV replay of a goal or a big chance."
+  },
+  "settingsAutoReplayLabel": "Automatic replays",
+  "@settingsAutoReplayLabel": {
+    "description": "Label in Settings over the choice of which moments of the 2D match are replayed by themselves."
+  },
+  "settingsAutoReplayOff": "Off",
+  "@settingsAutoReplayOff": {
+    "description": "Automatic replays choice: none."
+  },
+  "settingsAutoReplayGoals": "Goals only",
+  "@settingsAutoReplayGoals": {
+    "description": "Automatic replays choice: after every goal."
+  },
+  "settingsAutoReplayChances": "Goals and big chances",
+  "@settingsAutoReplayChances": {
+    "description": "Automatic replays choice: after every goal and every big chance."
+  },
+  "settingsAutoReplayHint": "Off or on, a replay button shows for a few seconds after a goal or a big chance.",
+  "@settingsAutoReplayHint": {
+    "description": "Settings hint under the automatic replays choice."
+  },
   "msgStadiumEmptyTitle": "Empty seats at {stadium}",
   "@msgStadiumEmptyTitle": {
     "description": "Inbox title: the press after a home match played in a ground less than three quarters full.",
@@ -32634,6 +32848,10 @@
   "youthPromoteAction": "Move to the senior pool",
   "@youthPromoteAction": {
     "description": "Youth teams stage 3: button that moves an academy squad player into the senior pool."
+  },
+  "youthAcademyNotInSenior": "Academy player: not in the senior call-up until you move him to the senior pool (Stats › Youth development).",
+  "@youthAcademyNotInSenior": {
+    "description": "Player page, overview: an academy (depth) player who is not in the senior call-up pool until promoted; names the Stats tab and the Youth development card where the button is."
   },
   "youthPromoteDone": "In the senior pool",
   "@youthPromoteDone": {
@@ -36657,6 +36875,15 @@
       }
     }
   },
+  "galaStatAssists": "{count} A",
+  "@galaStatAssists": {
+    "description": "Award ballot, compact mono stat (fits one line at 320 px): assists this year, e.g. '2 A'.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ncZonePromoted": "Promoted",
   "@ncZonePromoted": {
     "description": "Nations Cup table legend: green, promoted a league."
@@ -38193,6 +38420,18 @@
   "@settingsCareerHeading": {
     "description": "Settings: heading over the open career's own settings."
   },
+  "settingsGameHeading": "Game settings",
+  "@settingsGameHeading": {
+    "description": "Settings: heading over the game settings subsection (how the game presents things, on this device)."
+  },
+  "settingsBallotStatsTitle": "Show stats on award ballots",
+  "@settingsBallotStatsTitle": {
+    "description": "Settings, game settings: switch that shows each nominee's stats of the year (caps, goals, assists, clean sheets) on the Player of the Year ballot."
+  },
+  "settingsBallotStatsBlurb": "Caps, goals, assists and clean sheets of the award year beside each nominee.",
+  "@settingsBallotStatsBlurb": {
+    "description": "Settings, game settings: the line under the award ballot stats switch."
+  },
   "settingsSummerGamesTitle": "Summer Games football",
   "@settingsSummerGamesTitle": {
     "description": "Settings: switch for the Summer Games football tournament."
@@ -38319,5 +38558,147 @@
   "studioCardsTourFinish": "Finish",
   "@studioCardsTourFinish": {
     "description": "Tournament edition card back: how far the nation went (label)."
+  },
+  "stadiumsUpgradeFrom": "Upgrade: from {cost}",
+  "@stadiumsUpgradeFrom": {
+    "description": "Stadium card: the enlarge button when the usual size is beyond the free funds but a smaller one is not (the size is chosen in the dialog).",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "stadiumsEnlargeRange": "{min} to {max} seats",
+  "@stadiumsEnlargeRange": {
+    "description": "Enlarge dialog: the smallest and biggest capacity the slider offers.",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "stadiumsEnlargeAdded": "+{seats} seats",
+  "@stadiumsEnlargeAdded": {
+    "description": "Enlarge dialog: the seats the chosen size adds (a number with its thousands separator).",
+    "placeholders": {
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "stadiumsEnlargeBuildTime": "Build time",
+  "@stadiumsEnlargeBuildTime": {
+    "description": "Enlarge dialog: label of how long the work takes (the value is e.g. \"ready at once\"). Short."
+  },
+  "stadiumsHostFinal": "{competition}: meets the {seats}+ final requirement",
+  "@stadiumsHostFinal": {
+    "description": "Enlarge dialog: at the chosen size the ground can stage a final of the named tournament, which needs the seats shown.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "stadiumsHostSemi": "{competition}: meets the {seats}+ semi-final requirement",
+  "@stadiumsHostSemi": {
+    "description": "Enlarge dialog: at the chosen size the ground can stage a semi-final of the named tournament, which needs the seats shown.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "stadiumsHostGroup": "{competition}: meets the {seats}+ host-ground requirement",
+  "@stadiumsHostGroup": {
+    "description": "Enlarge dialog: at the chosen size the ground counts as a host ground of the named tournament, which needs the seats shown.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "stadiumsHostBelow": "{competition}: below the {seats} a host ground needs",
+  "@stadiumsHostBelow": {
+    "description": "Enlarge dialog: at the chosen size the ground is still too small to be a host ground of the named tournament (the seats shown are needed).",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      },
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "stadiumsFillHint": "A typical qualifier draws about {crowd}: about {percent}% full",
+  "@stadiumsFillHint": {
+    "description": "Enlarge dialog: about how many an ordinary home qualifier draws, and how full that leaves the ground at the chosen size.",
+    "placeholders": {
+      "crowd": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "stadiumsFillWarn": "Too big for the crowds: under three quarters full, the stands lift the side less, and empty seats still cost upkeep.",
+  "@stadiumsFillWarn": {
+    "description": "Enlarge dialog: warning when the chosen size is too big for the nation's crowds (under three quarters full)."
+  },
+  "yLossStreak4": "{count} without a win and the same mistakes every week.",
+  "@yLossStreak4": {
+    "description": "Y post: lossStreak, variant 4.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yLossStreak5": "{count} in a row. Whatever is being tried, it is not working.",
+  "@yLossStreak5": {
+    "description": "Y post: lossStreak, variant 5.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yLossStreak6": "{count} straight. This is a direction, not a dip.",
+  "@yLossStreak6": {
+    "description": "Y post: lossStreak, variant 6.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yLossStreak7": "No wins in {count}, and nobody upstairs has said a word.",
+  "@yLossStreak7": {
+    "description": "Y post: lossStreak, variant 7.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tourContBandsDrawNote": "Four bands: pots 1 and 2, 3 and 4, 5 and 6, 7 and 8. Each side plays one opponent from each band.",
+  "@tourContBandsDrawNote": {
+    "description": "Draw ceremony note for the North America Cup's 2027 shape: the eight pots pair into four bands, and each side plays one opponent of each band."
+  },
+  "tourContBandsGroupsNote": "Two groups of eight in four bands (pots 1 and 2, 3 and 4, 5 and 6, 7 and 8): each side plays one opponent from each band, four games. The top four of each group reach the quarter-finals; there is no third-place match.",
+  "@tourContBandsGroupsNote": {
+    "description": "Cup screen group stage note for the North America Cup's 2027 shape: two groups of eight, four bands, four games, top four to the quarter-finals, no third-place match."
   }
 }

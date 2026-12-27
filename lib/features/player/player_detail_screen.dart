@@ -511,6 +511,9 @@ _playerSections(
         playerId: p.id,
         nationId: p.nationId,
       ),
+      // An academy boy is not in the senior call-up until he is moved to
+      // the senior pool: say so here, where a manager looking for him lands.
+      AcademyCallUpNote(careerId: careerId, playerId: p.id),
       // Abilities as bars with the number at the end: a lopsided player
       // reads as lopsided at a glance.
       ProfileBlock(

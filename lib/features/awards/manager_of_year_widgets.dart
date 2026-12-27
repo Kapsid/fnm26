@@ -7,13 +7,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/awards/coach_vote.dart';
 import 'package:fnm/domain/services/awards/manager_of_year.dart';
 import 'package:fnm/features/awards/award_providers.dart';
 import 'package:fnm/features/messages/poty_card.dart';
 import 'package:fnm/features/nations/career_nations_providers.dart';
+import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/adaptive_sheet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -255,7 +258,11 @@ Future<void> askCoachBallot(
 /// tap giving the next place (5, 3 and 1 points), a second tap taking it
 /// back. As in the real coaches' vote, his own nation's men may be picked:
 /// only a vote for oneself is barred, and he is not on the ballot.
-class CoachBallotSheet extends StatefulWidget {
+///
+/// Under each name, unless the manager turned it off in Settings
+/// ([ballotStatsProvider]), his figures of the award year as the vote
+/// stored them (see [ballotFigures]).
+class CoachBallotSheet extends ConsumerStatefulWidget {
   const CoachBallotSheet({
     required this.year,
     required this.places,
@@ -272,10 +279,25 @@ class CoachBallotSheet extends StatefulWidget {
   final Future<void> Function() onSkip;
 
   @override
-  State<CoachBallotSheet> createState() => _CoachBallotSheetState();
+  ConsumerState<CoachBallotSheet> createState() => _CoachBallotSheetState();
 }
 
-class _CoachBallotSheetState extends State<CoachBallotSheet> {
+/// The figures a ballot row shows for [p], as the vote stored them for the
+/// award year: his caps, then goals and assists for an outfield man, and
+/// clean sheets for a goalkeeper or a defender (a goalkeeper's goals and
+/// assists say nothing, and are left out).
+List<String> ballotFigures(AppLocalizations l, PotyPlace p) {
+  final category = p.position.category;
+  final keeper = category == PositionCategory.goalkeeper;
+  return [
+    l.galaStatCaps(p.apps),
+    if (!keeper) ...[l.galaStatGoals(p.goals), l.galaStatAssists(p.assists)],
+    if (keeper || category == PositionCategory.defender)
+      l.galaStatCleanSheets(p.cleanSheets),
+  ];
+}
+
+class _CoachBallotSheetState extends ConsumerState<CoachBallotSheet> {
   final List<int> _picks = [];
   var _busy = false;
 
@@ -331,7 +353,10 @@ class _CoachBallotSheetState extends State<CoachBallotSheet> {
             Flexible(
               child: ListView(
                 shrinkWrap: true,
-                children: [for (final p in _shown) _row(l, p)],
+                children: [
+                  for (final p in _shown)
+                    _row(l, p, stats: ref.watch(ballotStatsProvider)),
+                ],
               ),
             ),
             const SizedBox(height: AppSpacing.md),
@@ -362,7 +387,7 @@ class _CoachBallotSheetState extends State<CoachBallotSheet> {
     );
   }
 
-  Widget _row(AppLocalizations l, PotyPlace p) {
+  Widget _row(AppLocalizations l, PotyPlace p, {required bool stats}) {
     final at = _picks.indexOf(p.playerId);
     final nation = widget.nations[p.nationId];
     return Padding(
@@ -374,44 +399,102 @@ class _CoachBallotSheetState extends State<CoachBallotSheet> {
         border: at >= 0
             ? Border.all(color: AppColors.primary, width: 1.5)
             : null,
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            FlagDisc(nation?.shortCode ?? p.nationCode, size: 32),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    p.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTypography.titleMedium.copyWith(
-                      color: p.own ? AppColors.positive : null,
-                    ),
+            Row(
+              children: [
+                FlagDisc(nation?.shortCode ?? p.nationCode, size: 32),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        p.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.titleMedium.copyWith(
+                          color: p.own ? AppColors.positive : null,
+                        ),
+                      ),
+                      Text(
+                        nation?.name ?? '',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.bodySmall.copyWith(
+                          color: AppColors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
                   ),
-                  Text(
-                    nation?.name ?? '',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (at >= 0)
-              Text(
-                '${at + 1}.  ${l.coachPoints(CoachVote.ballotPoints[at])}',
-                key: ValueKey('ballot.pick.${p.playerId}'),
-                style: AppTypography.labelMedium.copyWith(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w800,
                 ),
+                if (at >= 0)
+                  Text(
+                    '${at + 1}.  '
+                    '${l.coachPoints(CoachVote.ballotPoints[at])}',
+                    key: ValueKey('ballot.pick.${p.playerId}'),
+                    style: AppTypography.labelMedium.copyWith(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+              ],
+            ),
+            // Under the name, across the card's whole width (under the
+            // pick too), so the figures keep one line on a narrow phone.
+            if (stats)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(
+                  start: 32 + AppSpacing.sm,
+                ),
+                child: _BallotFigures(place: p),
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// A ballot row's figures: the position's code, then [ballotFigures], in
+/// mono under a 1px rule. Each figure is kept whole and the line wraps
+/// between them, should a language's labels ever outgrow a 320 px row,
+/// rather than cutting a number off.
+class _BallotFigures extends StatelessWidget {
+  const _BallotFigures({required this.place});
+
+  final PotyPlace place;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final mono = AppTypography.labelSmall.copyWith(
+      color: AppColors.onSurfaceVariant,
+      fontSize: 11,
+      letterSpacing: 0.5,
+    );
+    return Container(
+      key: ValueKey('ballot.stats.${place.playerId}'),
+      margin: const EdgeInsets.only(top: AppSpacing.xs),
+      padding: const EdgeInsets.only(top: AppSpacing.xs),
+      decoration: const BoxDecoration(
+        border: Border(top: BorderSide(color: AppColors.outlineVariant)),
+      ),
+      child: Wrap(
+        spacing: AppSpacing.sm,
+        runSpacing: 2,
+        children: [
+          Text(
+            place.position.label,
+            style: mono.copyWith(
+              color: AppColors.onSurface,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          for (final f in ballotFigures(l, place))
+            Text(f.capsIn(l.localeName), softWrap: false, style: mono),
+        ],
       ),
     );
   }

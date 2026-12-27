@@ -269,11 +269,24 @@ Future<YouthMatchLoad?> loadYouthMatch(
   required AppLocalizations l,
 }) async {
   final service = read(youthSeasonServiceProvider);
-  final setup = await service.matchSetup(careerId, fixtureId);
   final career = await read(careerRepositoryProvider).byId(careerId);
-  if (setup == null || career == null) return null;
+  final fixture = await read(
+    youthCompetitionRepositoryProvider,
+  ).byId(fixtureId);
+  if (career == null || fixture == null) return null;
+  final mine = TeamId.nationOf(fixture.home) == career.nationId
+      ? fixture.home
+      : fixture.away;
+  // The side's own takers, named on its Tactics (never the senior side's).
+  var takers = noSetPieceTakers;
+  try {
+    takers = await loadSetPieceTakers(careerId, team: mine);
+  } on Object {
+    // Unreadable preferences: the engine picks, as with none named.
+  }
+  final setup = await service.matchSetup(careerId, fixtureId, takers: takers);
+  if (setup == null) return null;
   final f = setup.fixture;
-  final mine = TeamId.nationOf(f.home) == career.nationId ? f.home : f.away;
   final all = {
     for (final n in await read(nationRepositoryProvider).forCareer(careerId))
       n.id: n,

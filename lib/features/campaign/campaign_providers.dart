@@ -199,6 +199,9 @@ typedef CampaignMilestones = ({
 /// play-off. A World Championship finals place counts too (see
 /// [campaignMilestones]).
 const Set<String> campaignFinalRoundRounds = {
+  // The three-round shape's last round opens with its semi-finals (see
+  // `OfcQualifying`).
+  ConfedPlayoffs.ofcSemi,
   ConfedPlayoffs.ofcFinal,
   'ICSF',
   'ICFINAL',
@@ -1041,6 +1044,8 @@ class CampaignService {
       await _ref.read(careerServiceProvider).delete(career.id);
       rethrow;
     }
+    // The list's New badge goes once the campaign has been started.
+    await _ref.read(campaignRecordStoreProvider).markStarted(def.id);
     _ref
       ..invalidate(savesProvider)
       ..invalidate(campaignRunsProvider);

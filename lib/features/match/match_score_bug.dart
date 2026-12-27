@@ -128,6 +128,9 @@ class _ScoreBug extends StatelessWidget {
   /// The stripe's height: one line.
   static const double barHeight = 28;
 
+  /// The room above the bar, and below it.
+  static const double _margin = 2;
+
   // The score bug reads home left, away right in every language.
 
   @override
@@ -176,13 +179,17 @@ class _ScoreBug extends StatelessWidget {
     return Padding(
       // Two px above and below: stripe and margin together stay the 32 px
       // the Pitch layout below was measured for.
-      // With a tab, the room under the bar is the tab's: the pitch below
-      // moves down by its height rather than have the tab over the picture.
+      // The tab takes no room of its own while the match is on: it hangs
+      // over the top of the picture (see [MatchAggregateTab.overhang]). At
+      // full time there is no picture under the bar, only the tabs, so there
+      // the room is the tab's.
       padding: EdgeInsets.fromLTRB(
         AppSpacing.marginMobile,
-        2,
+        _margin,
         AppSpacing.marginMobile,
-        aggregate == null ? 2 : 2 + MatchAggregateTab.height,
+        aggregate == null || live
+            ? _margin
+            : _margin + MatchAggregateTab.height,
       ),
       child: Stack(
         clipBehavior: Clip.none,
@@ -403,7 +410,7 @@ class _ScoreBugBar extends StatelessWidget {
 /// rule down its sides and along its foot, as if it were part of the bar.
 ///
 /// One fixed height like the bar it hangs from: a larger text size scales
-/// the words down inside it rather than push the pitch further down.
+/// the words down inside it rather than cover more of the pitch.
 class MatchAggregateTab extends StatelessWidget {
   const MatchAggregateTab(this.text, {super.key});
 
@@ -411,6 +418,10 @@ class MatchAggregateTab extends StatelessWidget {
 
   /// The tab's height, below the bar.
   static const double height = 16;
+
+  /// How far the tab reaches over the picture under the live bug: its height
+  /// less the bug's own margin.
+  static const double overhang = height - _ScoreBug._margin;
 
   static const Key tabKey = Key('match.aggregateTab');
 

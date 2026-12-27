@@ -12,6 +12,7 @@ import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/youth_team_repository.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/features/federation/budget_setup_screen.dart';
+import 'package:fnm/features/federation/ticket_pricing_marks.dart';
 import 'package:fnm/features/federation/youth_setup_marks.dart';
 import 'package:fnm/features/federation/youth_setup_screen.dart';
 import 'package:fnm/features/hub/hub_event.dart';
@@ -95,12 +96,21 @@ void main() {
     await tester.tap(find.text(enL.youthSetupBack));
     await settle(tester);
     expect(save.container.read(routerProvider).state.uri.path, Routes.hub);
-    // Owed and not yet taken: the hub offers it (youth_setup_event_test).
+    // Owed and not yet taken: the hub offers it (youth_setup_event_test),
+    // once the cycle's ticket prices are set.
     await tester.runAsync(() async {
       final comp = save.container.read(competitionRepositoryProvider);
       expect(await comp.hasWatchedDraw(id, 0, youthSetupDueKind), isTrue);
       expect(await comp.hasWatchedDraw(id, 0, youthSetupKind), isFalse);
     });
+    expect(find.text(enL.hubEventTicketPricingSub), findsWidgets);
+    await tester.runAsync(
+      () => save.container
+          .read(competitionRepositoryProvider)
+          .markDrawWatched(id, 0, ticketsSetKind),
+    );
+    save.container.invalidate(nextEventProvider(id));
+    await settle(tester);
     expect(find.text(enL.hubEventYouthSetupSub), findsWidgets);
   });
 

@@ -131,7 +131,6 @@ void main() {
     '205/60/17': 4094205081,
   };
 
-
   test('the senior pool is what it was before the depth intake', () {
     final got = <String, int>{};
     for (final n in nations) {

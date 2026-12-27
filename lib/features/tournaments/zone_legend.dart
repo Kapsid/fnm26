@@ -22,6 +22,10 @@ typedef ZoneSpec = ({
   /// calendar2 rhythm (Africa, Asia, Oceania): yellow leads there.
   bool wcStep,
 
+  /// With [wcStep], Oceania on the three-round shape (`OfcQualifying`):
+  /// yellow leads to its semi-finals.
+  bool ofcSemis,
+
   /// Europe's World Cup play-off paths: yellow is a path. [allRunnersUp]
   /// when every runner-up goes.
   bool wcPaths,
@@ -47,6 +51,7 @@ ZoneSpec zoneSpec({
   required CompetitionKind kind,
   required Confederation confederation,
   bool wcStep = false,
+  bool ofcSemis = false,
   bool wcPaths = false,
   bool allRunnersUp = false,
   int runnersUpCut = 0,
@@ -57,6 +62,7 @@ ZoneSpec zoneSpec({
   kind: kind,
   confederation: confederation,
   wcStep: wcStep,
+  ofcSemis: ofcSemis,
   wcPaths: wcPaths,
   allRunnersUp: allRunnersUp,
   runnersUpCut: runnersUpCut,
@@ -111,7 +117,8 @@ List<(Color?, String)> zoneLegendLines(
       ? switch (spec.confederation) {
           Confederation.asia => l.qualLegendAfcStep,
           Confederation.africa => l.qualLegendCafStep,
-          Confederation.oceania => l.qualLegendOfcStep,
+          Confederation.oceania =>
+            spec.ofcSemis ? l.qualLegendOfcSemis : l.qualLegendOfcStep,
           _ => l.qualLegendIntercont,
         }
       : l.qualLegendIntercont;

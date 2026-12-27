@@ -52,7 +52,16 @@ const _icPlayoffRounds = {'ICSF', 'ICFINAL'};
 /// Africa's and Oceania's World Championship qualifying play-off steps on
 /// the calendar2 rhythm (`ConfedPlayoffs.neutralRounds`): played at the
 /// host of the confederation's championship, as the real ones were.
-const _confedPlayoffRounds = {'AFSF', 'AFFINAL', 'OFINAL'};
+/// Oceania's semi-finals and its preliminary round (the three-round shape,
+/// `OfcQualifying`) are each played at one venue too.
+const _confedPlayoffRounds = {
+  'AFSF',
+  'AFFINAL',
+  'OSF',
+  'OFINAL',
+  'OPSF',
+  'OPFINAL',
+};
 
 /// The showpiece rounds, played at the tournament's marquee ground (the primary
 /// host's largest stadium) rather than moving around the country.

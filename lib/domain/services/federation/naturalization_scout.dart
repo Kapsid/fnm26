@@ -410,6 +410,9 @@ abstract final class NaturalizationScout {
         if (slot < special.length) (band: special[slot], draws: 1),
         (band: normal, draws: draws),
         (band: wide, draws: draws),
+        // Last resort (owner, 2026-12-26): any eligible man no better than
+        // the ordinary band, so a report finds somebody rather than nobody.
+        (band: (lo: 0, hi: normal.hi), draws: 1),
       ];
       Player? chosen;
       for (final b in bands) {
@@ -484,13 +487,19 @@ abstract final class NaturalizationScout {
   /// spent (an ordinary find), up to three (a better one).
   static int qualityDraws(double score) => 1 + (2 * score).round();
 
-  /// How many names this report brings: [maxCandidates] slots, each filled
-  /// with [slotChance]. Can be none.
+  /// The chance the first slot is filled, whatever the spend (owner,
+  /// 2026-12-26: a report too often found nobody). A small budget still
+  /// brings a name; it brings a weaker one ([qualityDraws]).
+  static const double firstSlotChance = 0.98;
+
+  /// How many names this report brings: [maxCandidates] slots, the first
+  /// filled with [firstSlotChance], the others with [slotChance]. Rarely
+  /// none.
   static int rollCount(double score, SeededRng rng) {
     var n = 0;
     final p = slotChance(score);
     for (var i = 0; i < maxCandidates(score); i++) {
-      if (rng.nextDouble() < p) n++;
+      if (rng.nextDouble() < (i == 0 ? firstSlotChance : p)) n++;
     }
     return n;
   }

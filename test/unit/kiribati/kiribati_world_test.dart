@@ -7,6 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/campaign/campaigns.dart';
+import 'package:fnm/domain/services/competition/confed_playoffs.dart';
+import 'package:fnm/domain/services/competition/ofc_qualifying.dart';
 import 'package:fnm/domain/services/nation/dormant_nations.dart';
 import 'package:fnm/features/campaign/campaign_providers.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -147,5 +149,57 @@ void main() {
     expect(p.reached, 3);
     expect(p.settled, isTrue);
     expect(p.stars, 3);
+  });
+
+  test("its World Championship qualifying: Oceania's twelve on the three "
+      'rounds, Kiribati in the preliminary round, nine in two groups of '
+      'five and four', () async {
+    final c = storyContainer();
+    addTearDown(c.dispose);
+    final d = await StoryDriver.startCampaign(c, def);
+    final id = d.careerId;
+    final comp = c.read(competitionRepositoryProvider);
+    const ofc = Confederation.oceania;
+
+    var steps = 0;
+    while (!await comp.hasTournament(
+      id,
+      CompetitionKind.worldCupQualifying,
+      confederation: ofc,
+    )) {
+      if (++steps > 8000) fail('no Oceania groups');
+      await d.step();
+    }
+    expect(await OfcQualifying.isOn(comp, id, 0), isTrue);
+    final semis = await comp.fixturesByRound(
+      id,
+      OfcQualifying.prelimSemi,
+      kind: ConfedPlayoffs.kind,
+      confederation: ofc,
+    );
+    final four = {
+      for (final f in semis) ...[f.homeNationId, f.awayNationId],
+    };
+    expect(four, hasLength(4));
+    expect(four, contains(kiribati));
+    final fin = (await comp.fixturesByRound(
+      id,
+      OfcQualifying.prelimFinal,
+      kind: ConfedPlayoffs.kind,
+      confederation: ofc,
+    )).single;
+    final winner = OfcQualifying.prelimWinner([fin])!;
+    final tables = await comp.allGroupTablesByConfederation(
+      id,
+      confederation: ofc,
+    );
+    expect([for (final t in tables) t.standings.length]..sort(), [4, 5]);
+    final inGroups = {
+      for (final t in tables)
+        for (final s in t.standings) s.nationId,
+    };
+    expect(inGroups, hasLength(9));
+    expect(inGroups, contains(winner));
+    expect(inGroups.intersection(four), {winner});
   });
 }

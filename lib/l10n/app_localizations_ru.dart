@@ -445,6 +445,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsTextSizeLarger => 'Крупнее';
 
   @override
+  String get settingsDateFormatTitle => 'Формат даты';
+
+  @override
+  String get settingsDateFormatBlurb => 'День или месяц первым в датах.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Автоматически';
+
+  @override
+  String get settingsDateFormatDayMonth => 'День/Месяц';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Месяц/День';
+
+  @override
   String get settingsDrawStyleTitle => 'Стиль жеребьёвки';
 
   @override
@@ -2740,6 +2755,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get statsLongestWinless => 'Самая длинная серия без побед';
+
+  @override
+  String get statsCurrentWinRun => 'Текущая победная серия';
 
   @override
   String get statsCurrentRun => 'Текущая серия без поражений';
@@ -5630,7 +5648,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Без поражений: $count. Спросите любого тренера: это самое трудное.';
+    return 'Побед подряд: $count. Спросите любого тренера: это самое трудное.';
   }
 
   @override
@@ -5655,42 +5673,62 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return 'Уже $count без побед. Когда-то оправдания закончатся.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'Это $count подряд мимо. Это уже не случайность.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count поражений подряд. Кто-то должен за это ответить.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'Без побед: $count. Это видно по их игре.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count без побед и одни и те же ошибки каждую неделю.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count подряд. Что бы ни пробовали, это не работает.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count подряд. Это тенденция, а не спад.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return 'Уже $count без побед. Когда-то оправдания закончатся.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'Без побед: $count. Это видно по их игре.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count без побед и одни и те же ошибки каждую неделю.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'Без побед: $count, и наверху никто не сказал ни слова.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Матчей без поражений: $count. Кого трудно обыграть, тот и выигрывает трофеи.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Без поражений: $count. Спросите любого тренера: это самое трудное.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return 'Без поражений: $count, но слишком много ничьих, чтобы радоваться.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Без поражений: $count. Не проигрывать ещё не значит побеждать.';
   }
 
   @override
@@ -11824,9 +11862,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get campaignStars3Grudge => 'И обыграть их дважды';
 
   @override
-  String get campaignFree => 'Бесплатно';
-
-  @override
   String get campaignStart => 'Начать';
 
   @override
@@ -13179,15 +13214,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Выйти в полуфинал';
 
   @override
-  String get campaignSectionOneCycle => 'Один цикл';
-
-  @override
-  String get campaignSectionShort => 'Несколько циклов';
-
-  @override
-  String get campaignSectionLong => 'Долгая дистанция';
-
-  @override
   String get campaignFilterAll => 'Все';
 
   @override
@@ -13201,6 +13227,92 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Здесь пока нет кампаний.';
+
+  @override
+  String get campaignNew => 'Новое';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Непризнанные нации';
+
+  @override
+  String get campaignCategoryStory => 'Реальные страны, особая история';
+
+  @override
+  String get campaignFilterCategory => 'Категория';
+
+  @override
+  String get campaignFilterLength => 'Длительность';
+
+  @override
+  String get campaignFilterDifficulty => 'Сложность';
+
+  @override
+  String get campaignFilterContinent => 'Континент';
+
+  @override
+  String get campaignFilterStatus => 'Статус';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to цикла',
+      many: '$from–$to циклов',
+      few: '$from–$to цикла',
+      one: '$from–$to цикл',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ цикла',
+      many: '$count+ циклов',
+      few: '$count+ цикла',
+      one: '$count+ цикл',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count кампании',
+      many: '$count кампаний',
+      few: '$count кампании',
+      one: '$count кампания',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Сортировка: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Сначала новые';
+
+  @override
+  String get campaignSortTitle => 'Название';
+
+  @override
+  String get campaignSortLength => 'Сначала короткие';
+
+  @override
+  String get campaignContinueRun => 'Продолжить';
+
+  @override
+  String get campaignFiltersClear => 'Сбросить фильтры';
+
+  @override
+  String get campaignsAbout => 'О кампаниях';
 
   @override
   String campaignStarsEarned(int count) {
@@ -19178,6 +19290,45 @@ class AppLocalizationsRu extends AppLocalizations {
       'Один матч в ноябре у хозяина Кубка Океании за место Океании в финальном турнире. Проигравший выходит в межконтинентальный плей-офф.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Предварительный раунд Океании: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Четыре сборные Океании с самым низким рейтингом встречаются в марте на одном стадионе: полуфиналы, а через три дня финал. Только победитель выходит в отборочные группы.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Финал предварительного раунда, на том же стадионе. Победитель выходит в отборочные группы.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Полуфинал Океании: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Один матч в ноябре у хозяина Кубка Океании, а через четыре дня финал. Победитель финала едет на финальный турнир, проигравший выходит в межконтинентальный плей-офф.';
+
+  @override
+  String get qualLegendOfcSemis => 'Жёлтый: идёт в полуфинал Океании';
+
+  @override
+  String get tourCupDestOfcSemis => 'полуфинал Океании';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Океания проводит отбор в три раунда. Четыре сборные с самым низким рейтингом играют предварительный раунд; его победитель присоединяется к остальным в двух группах, где каждая команда встречается с каждой по одному разу. Две лучшие команды каждой группы играют полуфиналы и финал в один матч: победитель едет на финальный турнир, проигравший выходит в межконтинентальный плей-офф.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Группы разыгрываются после того, как сыгран предварительный раунд.';
+
+  @override
+  String get tourOfcFinalRound => 'Полуфиналы и финал';
+
+  @override
   String get matchTinyFirstLeg => '1-й матч';
 
   @override
@@ -20814,6 +20965,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Футболки';
 
   @override
+  String get pitchReplay => 'Повтор';
+
+  @override
+  String get settingsAutoReplayLabel => 'Автоматические повторы';
+
+  @override
+  String get settingsAutoReplayOff => 'Выключены';
+
+  @override
+  String get settingsAutoReplayGoals => 'Только голы';
+
+  @override
+  String get settingsAutoReplayChances => 'Голы и опасные моменты';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'После гола или опасного момента кнопка повтора всегда появляется на несколько секунд.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Пустые места на стадионе $stadium';
   }
@@ -21470,6 +21640,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get youthPromoteAction => 'Перевести в основной резерв';
+
+  @override
+  String get youthAcademyNotInSenior =>
+      'Игрок академии: его нет в вызове основной сборной, пока вы не переведёте его в основной резерв (Статистика › Развитие в молодёжке).';
 
   @override
   String get youthPromoteDone => 'В основном резерве';
@@ -23950,6 +24124,11 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count П';
+  }
+
+  @override
   String get ncZonePromoted => 'Повышение';
 
   @override
@@ -24951,6 +25130,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsCareerHeading => 'Эта карьера';
 
   @override
+  String get settingsGameHeading => 'Настройки игры';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Показывать статистику в бюллетенях наград';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Матчи, голы, передачи и сухие матчи за год награды рядом с каждым номинантом.';
+
+  @override
   String get settingsSummerGamesTitle => 'Футбол на Летних играх';
 
   @override
@@ -25039,4 +25229,79 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Итог';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Улучшить: от $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return 'От $min до $max мест';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats мест';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Срок строительства';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: соответствует требованию $seats+ для финала';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: соответствует требованию $seats+ для полуфинала';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: соответствует требованию $seats+ для стадиона турнира';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: меньше $seats, нужных стадиону турнира';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Обычный отборочный матч собирает около $crowd: заполнен примерно на $percent%';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Слишком велик для публики: при заполнении меньше трёх четвертей трибуны слабее поддерживают команду, а пустые места всё равно требуют содержания.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count без побед и одни и те же ошибки каждую неделю.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count подряд. Что бы ни пробовали, это не работает.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count подряд. Это тенденция, а не спад.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Без побед: $count, и наверху никто не сказал ни слова.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Четыре уровня: корзины 1 и 2, 3 и 4, 5 и 6, 7 и 8. Каждая команда играет с одним соперником из каждого уровня.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Две группы по восемь команд в четырёх уровнях (корзины 1 и 2, 3 и 4, 5 и 6, 7 и 8): каждая команда играет с одним соперником из каждого уровня, всего четыре матча. Первые четыре команды каждой группы выходят в четвертьфинал; матча за третье место нет.';
 }

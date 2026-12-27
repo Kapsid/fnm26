@@ -349,7 +349,10 @@ void main() {
         salt: 3,
         exclude: any.accepted.toSet(),
       );
-      expect(excluded.accepted.toSet().intersection(any.accepted.toSet()), isEmpty);
+      expect(
+        excluded.accepted.toSet().intersection(any.accepted.toSet()),
+        isEmpty,
+      );
     });
 
     test('too few free sides: the field is short', () {

@@ -127,6 +127,7 @@ class CampaignDef {
     this.regionalCup,
     this.startingBuildingLevels = const {},
     this.startingBudget,
+    this.addedIn = '1.2.0',
   });
 
   final String id;
@@ -237,6 +238,12 @@ class CampaignDef {
   /// The federation's opening balance, in place of the one its world rank
   /// gives (`FederationFinance.initialBudget`). Null keeps that one.
   final int? startingBudget;
+
+  /// The app version the campaign arrived in (`major.minor.patch`). The
+  /// campaigns list pins a campaign added in the running version under New
+  /// until the manager first starts it. Flavour for the list only: no run
+  /// reads it. The first batch predates the changelogs and says 1.2.0.
+  final String addedIn;
 
   /// The [cycles] of a campaign with no end. Not a number anyone reaches (a
   /// cycle is four years: this is four thousand), so a run of it only ends
@@ -553,12 +560,15 @@ abstract final class Campaigns {
   /// Antarctica XI: the research stations' staff, a nation the world does
   /// not have, join Oceania (an addition, not a replacement: no Pacific
   /// island loses its football for them, and the confederation's 11 become
-  /// 12, still two qualifying groups of six). They start at the very bottom
+  /// 12: its World Championship qualifying keeps the three rounds of
+  /// `OfcQualifying`, the four lowest-ranked in the preliminary round and
+  /// nine in two groups). They start at the very bottom
   /// of the ranking (210th) with a squad of meteorologists, mechanics and
   /// cooks, American Samoa's slots at 0.90 (see `antarcticaAttributeFactor`):
   /// the weakest side in Oceania. Fifty cycles (owner, 2026-12-03), Pro, hard. Every point counts: the
   /// stars are a first point, a first win and a first place in Oceania's
-  /// final round (its play-off final for the World Championship place, the
+  /// final round (its semi-finals and final for the World Championship place
+  /// on the three-round shape, its final on the shape before; the
   /// intercontinental play-off, or the finals themselves), the highest
   /// reached; the third settles the run. Seed 218 keeps Antarctica from
   /// hosting either the World Championship or the Oceania Cup in all fifty
@@ -646,6 +656,7 @@ abstract final class Campaigns {
   /// either championship in all thirty cycles (campaign_seeds_test.dart).
   static const siberia = CampaignDef(
     id: 'siberia',
+    addedIn: '1.2.2',
     nationId: 219, // DormantNations.siberiaId
     dormantNationId: 219,
     goal: CampaignGoal.outOfGroupThenWorldThenKnockout,
@@ -661,7 +672,9 @@ abstract final class Campaigns {
   /// The Frigatebirds: Kiribati, an associate of the region's confederation
   /// that the world body has never admitted, joins Oceania as an addition
   /// (as Antarctica XI does, in a world of its own: the confederation's 11
-  /// become 12, still two qualifying groups of six), for twenty-five cycles,
+  /// become 12, and Kiribati, last on the ranking, opens its World
+  /// Championship qualifying in the preliminary round of `OfcQualifying`;
+  /// nine play the groups), for twenty-five cycles,
   /// from the very bottom of the ranking (210th). In the game's world an
   /// Oceanian side plays one qualifying road, for the Oceania Cup and the
   /// World Championship both, so Kiribati's first official matches are
@@ -679,6 +692,7 @@ abstract final class Campaigns {
   /// badge is the design's call.
   static const kiribati = CampaignDef(
     id: 'kiribati',
+    addedIn: '1.2.3',
     nationId: 226, // DormantNations.kiribatiId
     dormantNationId: 226,
     goal: CampaignGoal.firstWinThenContinentalThenKnockout,
@@ -711,6 +725,7 @@ abstract final class Campaigns {
   /// (campaign_lab_test.dart); the badge is the design's call.
   static const bali = CampaignDef(
     id: 'bali',
+    addedIn: '1.2.3',
     nationId: 227, // DormantNations.baliId
     dormantNationId: 227,
     goal: CampaignGoal.regionalThenWorldThenContinental,

@@ -449,6 +449,22 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsTextSizeLarger => 'Lebih besar';
 
   @override
+  String get settingsDateFormatTitle => 'Format tanggal';
+
+  @override
+  String get settingsDateFormatBlurb =>
+      'Hari atau bulan lebih dulu dalam tanggal.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Otomatis';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Hari/Bulan';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Bulan/Hari';
+
+  @override
   String get settingsDrawStyleTitle => 'Gaya undian';
 
   @override
@@ -2654,6 +2670,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get statsLongestWinless => 'Rentetan tanpa kemenangan terpanjang';
+
+  @override
+  String get statsCurrentWinRun => 'Rentetan menang saat ini';
 
   @override
   String get statsCurrentRun => 'Rentetan tak terkalahkan saat ini';
@@ -5512,7 +5531,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Tak terkalahkan dalam $count laga. Tanya siapa pun yang pernah melatih: itu bagian tersulit.';
+    return '$count kemenangan beruntun. Tanya siapa pun yang pernah melatih: itu bagian tersulit.';
   }
 
   @override
@@ -5537,42 +5556,62 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '$count laga tanpa kemenangan. Pada suatu titik alasan akan habis.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'Sudah $count beruntun lewat. Ini bukan lagi kebetulan.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count kekalahan beruntun. Harus ada yang bertanggung jawab.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'Tanpa kemenangan dalam $count laga. Terlihat dari cara mereka bermain.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count laga tanpa menang dan kesalahan yang sama tiap pekan.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count beruntun. Apa pun yang dicoba, tidak berhasil.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count beruntun. Ini arah, bukan penurunan sesaat.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '$count laga tanpa kemenangan. Pada suatu titik alasan akan habis.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'Tanpa kemenangan dalam $count laga. Terlihat dari cara mereka bermain.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count laga tanpa menang dan kesalahan yang sama tiap pekan.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'Tanpa kemenangan dalam $count laga, dan tak ada yang di atas bersuara.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Kini tak terkalahkan dalam $count laga. Tim yang sulit dikalahkan adalah tim yang meraih trofi.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Tak terkalahkan dalam $count laga. Tanya siapa pun yang pernah melatih: itu bagian tersulit.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count laga tanpa kalah, tapi terlalu banyak seri untuk berbangga.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Tak terkalahkan dalam $count laga. Tidak kalah tidak sama dengan menang.';
   }
 
   @override
@@ -11551,9 +11590,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get campaignStars3Grudge => 'Dan kalahkan mereka dua kali';
 
   @override
-  String get campaignFree => 'Gratis';
-
-  @override
   String get campaignStart => 'Mulai';
 
   @override
@@ -12888,15 +12924,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Capai semifinal';
 
   @override
-  String get campaignSectionOneCycle => 'Satu siklus';
-
-  @override
-  String get campaignSectionShort => 'Beberapa siklus';
-
-  @override
-  String get campaignSectionLong => 'Jangka panjang';
-
-  @override
   String get campaignFilterAll => 'Semua';
 
   @override
@@ -12910,6 +12937,83 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Belum ada kampanye di sini.';
+
+  @override
+  String get campaignNew => 'Baru';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Bangsa tak diakui';
+
+  @override
+  String get campaignCategoryStory => 'Negara nyata, kisah istimewa';
+
+  @override
+  String get campaignFilterCategory => 'Kategori';
+
+  @override
+  String get campaignFilterLength => 'Durasi';
+
+  @override
+  String get campaignFilterDifficulty => 'Kesulitan';
+
+  @override
+  String get campaignFilterContinent => 'Benua';
+
+  @override
+  String get campaignFilterStatus => 'Status';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to siklus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ siklus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kampanye',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Urutkan: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Terbaru';
+
+  @override
+  String get campaignSortTitle => 'Nama';
+
+  @override
+  String get campaignSortLength => 'Terpendek dulu';
+
+  @override
+  String get campaignContinueRun => 'Lanjutkan';
+
+  @override
+  String get campaignFiltersClear => 'Hapus filter';
+
+  @override
+  String get campaignsAbout => 'Tentang kampanye';
 
   @override
   String campaignStarsEarned(int count) {
@@ -18822,6 +18926,45 @@ class AppLocalizationsId extends AppLocalizations {
       'Satu laga pada November, di tuan rumah Piala Oseania, untuk jatah Oseania di putaran final. Yang kalah masuk play-off antarbenua.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Babak pendahuluan Oseania: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Empat tim Oseania dengan peringkat terendah bertemu di satu tempat pada Maret: semifinal, lalu final tiga hari kemudian. Hanya pemenangnya yang lanjut ke grup kualifikasi.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Final babak pendahuluan, di tempat yang sama. Pemenangnya lanjut ke grup kualifikasi.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Semifinal Oseania: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Satu laga pada November di tuan rumah Piala Oseania, lalu final empat hari kemudian. Pemenang final ke putaran final; yang kalah ke play-off antarbenua.';
+
+  @override
+  String get qualLegendOfcSemis => 'Kuning: menuju semifinal Oseania';
+
+  @override
+  String get tourCupDestOfcSemis => 'semifinal Oseania';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Oseania menjalani kualifikasi dalam tiga babak. Empat tim berperingkat terendah memainkan babak pendahuluan; pemenangnya bergabung dengan tim lain di dua grup, setiap tim bertemu tim lain sekali. Dua teratas tiap grup memainkan semifinal dan final satu laga: pemenang ke putaran final, yang kalah ke play-off antarbenua.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Grup diundi setelah babak pendahuluan dimenangi.';
+
+  @override
+  String get tourOfcFinalRound => 'Semifinal dan final';
+
+  @override
   String get matchTinyFirstLeg => 'Leg 1';
 
   @override
@@ -20455,6 +20598,25 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsPitchPlayersShirts => 'Kaus';
 
   @override
+  String get pitchReplay => 'Tayangan ulang';
+
+  @override
+  String get settingsAutoReplayLabel => 'Tayangan ulang otomatis';
+
+  @override
+  String get settingsAutoReplayOff => 'Mati';
+
+  @override
+  String get settingsAutoReplayGoals => 'Hanya gol';
+
+  @override
+  String get settingsAutoReplayChances => 'Gol dan peluang besar';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Setelah gol atau peluang besar, tombol tayangan ulang selalu muncul selama beberapa detik.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return 'Kursi kosong di $stadium';
   }
@@ -21113,6 +21275,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get youthPromoteAction => 'Pindahkan ke skuad senior';
+
+  @override
+  String get youthAcademyNotInSenior =>
+      'Pemain akademi: tidak ada di panggilan senior sampai kamu memindahkannya ke skuad senior (Statistik › Perkembangan muda).';
 
   @override
   String get youthPromoteDone => 'Di skuad senior';
@@ -23567,6 +23733,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count A';
+  }
+
+  @override
   String get ncZonePromoted => 'Promosi';
 
   @override
@@ -24562,6 +24733,17 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsCareerHeading => 'Karier ini';
 
   @override
+  String get settingsGameHeading => 'Pengaturan game';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Tampilkan statistik di surat suara penghargaan';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Laga, gol, assist, dan clean sheet tahun penghargaan di samping setiap nomine.';
+
+  @override
   String get settingsSummerGamesTitle =>
       'Sepak bola Pesta Olahraga Musim Panas';
 
@@ -24648,4 +24830,79 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => 'Hasil';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Tingkatkan: mulai $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min sampai $max kursi';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats kursi';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Waktu pembangunan';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: memenuhi syarat $seats+ untuk final';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: memenuhi syarat $seats+ untuk semifinal';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: memenuhi syarat $seats+ untuk stadion tuan rumah';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: di bawah $seats yang dibutuhkan stadion tuan rumah';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Laga kualifikasi biasa menarik sekitar $crowd: terisi sekitar $percent%';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Terlalu besar untuk penontonnya: di bawah tiga perempat terisi, tribun kurang mendorong tim, dan kursi kosong tetap butuh biaya perawatan.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count laga tanpa menang dan kesalahan yang sama tiap pekan.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count beruntun. Apa pun yang dicoba, tidak berhasil.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count beruntun. Ini arah, bukan penurunan sesaat.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Tanpa kemenangan dalam $count laga, dan tak ada yang di atas bersuara.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Empat tingkat: pot 1 dan 2, 3 dan 4, 5 dan 6, 7 dan 8. Setiap tim melawan satu lawan dari setiap tingkat.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Dua grup berisi delapan dalam empat tingkat (pot 1 dan 2, 3 dan 4, 5 dan 6, 7 dan 8): setiap tim melawan satu lawan dari setiap tingkat, empat laga. Empat teratas tiap grup lolos ke perempat final; tidak ada laga perebutan tempat ketiga.';
 }

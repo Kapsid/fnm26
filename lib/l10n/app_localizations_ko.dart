@@ -412,6 +412,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsTextSizeLarger => '더 크게';
 
   @override
+  String get settingsDateFormatTitle => '날짜 형식';
+
+  @override
+  String get settingsDateFormatBlurb => '날짜에서 일과 월 중 무엇을 먼저 쓸지 정합니다.';
+
+  @override
+  String get settingsDateFormatAutomatic => '자동';
+
+  @override
+  String get settingsDateFormatDayMonth => '일/월';
+
+  @override
+  String get settingsDateFormatMonthDay => '월/일';
+
+  @override
   String get settingsDrawStyleTitle => '추첨 방식';
 
   @override
@@ -2579,6 +2594,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get statsLongestWinless => '최장 무승';
+
+  @override
+  String get statsCurrentWinRun => '현재 연승';
 
   @override
   String get statsCurrentRun => '현재 무패 행진';
@@ -5409,7 +5427,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return '$count경기 무패. 감독 해 본 사람한테 물어봐라, 그게 어려운 거다.';
+    return '$count연승. 감독 해 본 사람한테 물어봐라, 그게 어려운 거다.';
   }
 
   @override
@@ -5434,42 +5452,62 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '벌써 $count경기 무승. 언젠가는 변명도 바닥난다.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return '$count경기 연속으로 날렸다. 더 이상 일시적인 부진이 아니다.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count연패. 누군가 책임져야 한다.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return '$count경기 무승. 경기하는 모습에서 다 보인다.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count경기 무승, 매주 같은 실수.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count경기 연속. 뭘 시도하든 안 통하고 있다.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count경기 연속. 이건 일시적 하락이 아니라 방향이다.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '벌써 $count경기 무승. 언젠가는 변명도 바닥난다.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return '$count경기 무승. 경기하는 모습에서 다 보인다.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count경기 무승, 매주 같은 실수.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return '$count경기 무승인데, 윗선에서는 한마디도 없다.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return '이제 $count경기 무패. 지지 않는 팀이 결국 우승한다.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return '$count경기 무패. 감독 해 본 사람한테 물어봐라, 그게 어려운 거다.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count경기 무패지만, 들뜨기엔 무승부가 너무 많다.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return '$count경기 무패. 지지 않는 것과 이기는 것은 다르다.';
   }
 
   @override
@@ -11273,9 +11311,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get campaignStars3Grudge => '그리고 두 번 모두 승리';
 
   @override
-  String get campaignFree => '무료';
-
-  @override
   String get campaignStart => '시작';
 
   @override
@@ -12538,15 +12573,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get campaignStars3HomeSoil => '4강 진출';
 
   @override
-  String get campaignSectionOneCycle => '한 주기';
-
-  @override
-  String get campaignSectionShort => '몇 주기';
-
-  @override
-  String get campaignSectionLong => '장기전';
-
-  @override
   String get campaignFilterAll => '전체';
 
   @override
@@ -12560,6 +12586,83 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => '아직 캠페인이 없습니다.';
+
+  @override
+  String get campaignNew => '신규';
+
+  @override
+  String get campaignCategoryUnrecognised => '미승인 국가';
+
+  @override
+  String get campaignCategoryStory => '실제 국가, 특별한 이야기';
+
+  @override
+  String get campaignFilterCategory => '카테고리';
+
+  @override
+  String get campaignFilterLength => '길이';
+
+  @override
+  String get campaignFilterDifficulty => '난이도';
+
+  @override
+  String get campaignFilterContinent => '대륙';
+
+  @override
+  String get campaignFilterStatus => '상태';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from~$to개 대회 주기',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개 대회 주기 이상',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '캠페인 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return '정렬: $order';
+  }
+
+  @override
+  String get campaignSortNewest => '최신순';
+
+  @override
+  String get campaignSortTitle => '이름순';
+
+  @override
+  String get campaignSortLength => '짧은 순';
+
+  @override
+  String get campaignContinueRun => '계속하기';
+
+  @override
+  String get campaignFiltersClear => '필터 지우기';
+
+  @override
+  String get campaignsAbout => '캠페인 소개';
 
   @override
   String campaignStarsEarned(int count) {
@@ -18286,6 +18389,44 @@ class AppLocalizationsKo extends AppLocalizations {
       '11월 오세아니아컵 개최국에서 오세아니아의 본선 티켓을 놓고 단판 승부를 벌입니다. 패자는 대륙 간 플레이오프에 나갑니다.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return '오세아니아 예비 라운드: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      '오세아니아 랭킹 하위 4개 팀이 3월에 한 경기장에 모여 준결승을 치르고, 3일 뒤 결승을 치릅니다. 승자만 예선 조별리그에 오릅니다.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      '예비 라운드 결승, 같은 경기장에서. 승자가 예선 조별리그에 오릅니다.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return '오세아니아 준결승: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      '11월 오세아니아컵 개최국에서 단판 승부를 치르고, 4일 뒤 결승을 치릅니다. 결승 승자는 본선으로, 패자는 대륙 간 플레이오프로 갑니다.';
+
+  @override
+  String get qualLegendOfcSemis => '노랑: 오세아니아 준결승 진출';
+
+  @override
+  String get tourCupDestOfcSemis => '오세아니아 준결승';
+
+  @override
+  String get tourOfcShapeNote =>
+      '오세아니아 예선은 세 라운드로 치러집니다. 랭킹 하위 4개 팀이 예비 라운드를 치르고, 승자는 나머지 팀과 함께 두 조로 나뉘어 서로 한 번씩 맞붙습니다. 각 조 상위 2개 팀이 단판 준결승과 결승을 치러 승자는 본선으로, 패자는 대륙 간 플레이오프로 갑니다.';
+
+  @override
+  String get tourOfcGroupsSoon => '조 추첨은 예비 라운드 승자가 가려진 뒤 진행됩니다.';
+
+  @override
+  String get tourOfcFinalRound => '준결승과 결승';
+
+  @override
   String get matchTinyFirstLeg => '1차전';
 
   @override
@@ -19855,6 +19996,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsPitchPlayersShirts => '유니폼';
 
   @override
+  String get pitchReplay => '리플레이';
+
+  @override
+  String get settingsAutoReplayLabel => '자동 리플레이';
+
+  @override
+  String get settingsAutoReplayOff => '끔';
+
+  @override
+  String get settingsAutoReplayGoals => '골만';
+
+  @override
+  String get settingsAutoReplayChances => '골과 결정적 기회';
+
+  @override
+  String get settingsAutoReplayHint =>
+      '골이나 결정적 기회 뒤에는 항상 몇 초 동안 리플레이 버튼이 표시됩니다.';
+
+  @override
   String msgStadiumEmptyTitle(String stadium) {
     return '$stadium의 빈자리';
   }
@@ -20499,6 +20659,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get youthPromoteAction => '성인 대표 후보로 올리기';
+
+  @override
+  String get youthAcademyNotInSenior =>
+      '아카데미 선수: 성인 대표 후보로 올리기 전까지는 성인 대표 소집 명단에 없습니다 (기록 › 유스 성장).';
 
   @override
   String get youthPromoteDone => '성인 대표 후보';
@@ -22911,6 +23075,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count도움';
+  }
+
+  @override
   String get ncZonePromoted => '승격';
 
   @override
@@ -23887,6 +24056,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsCareerHeading => '이 커리어';
 
   @override
+  String get settingsGameHeading => '게임 설정';
+
+  @override
+  String get settingsBallotStatsTitle => '시상 투표 용지에 기록 표시';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      '후보마다 시상 연도의 경기 수, 골, 도움, 클린시트를 표시합니다.';
+
+  @override
   String get settingsSummerGamesTitle => '하계 경기대회 축구';
 
   @override
@@ -23970,4 +24149,79 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get studioCardsTourFinish => '성적';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return '개보수: $cost부터';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min~$max석';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats석';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => '공사 기간';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: 결승 경기장 기준($seats석 이상) 충족';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: 준결승 경기장 기준($seats석 이상) 충족';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: 개최 경기장 기준($seats석 이상) 충족';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: 개최 경기장에 필요한 $seats석 미만';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return '일반 예선 경기 관중 약 $crowd명: 약 $percent% 채움';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      '관중 규모에 비해 너무 큽니다. 4분의 3 미만으로 차면 관중석의 응원 효과가 줄고, 빈 좌석에도 유지비가 듭니다.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count경기 무승, 매주 같은 실수.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count경기 연속. 뭘 시도하든 안 통하고 있다.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count경기 연속. 이건 일시적 하락이 아니라 방향이다.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return '$count경기 무승인데, 윗선에서는 한마디도 없다.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      '네 개의 밴드: 포트 1과 2, 3과 4, 5와 6, 7과 8. 각 팀은 밴드마다 한 팀씩 상대합니다.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      '8개 팀씩 두 조, 네 개의 밴드(포트 1과 2, 3과 4, 5와 6, 7과 8): 각 팀은 밴드마다 한 팀씩 상대해 모두 네 경기를 치릅니다. 각 조 상위 네 팀이 8강에 오르며, 3위 결정전은 없습니다.';
 }

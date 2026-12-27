@@ -125,8 +125,7 @@ abstract final class ClassicMedals {
   /// Championship; Europe's leave out the six confederations.
   static List<OverallMedal> overallOf(ClassicSeries series) => [
     for (final m in OverallMedal.values)
-      if (m != OverallMedal.everyConfederation ||
-          series == ClassicSeries.world)
+      if (m != OverallMedal.everyConfederation || series == ClassicSeries.world)
         m,
   ];
 

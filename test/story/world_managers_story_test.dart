@@ -8,6 +8,7 @@ import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/domain/entities/fixture.dart';
+import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/world_manager.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/nation/nation_identity.dart';
@@ -78,7 +79,15 @@ void main() {
     twin = await StoryDriver.start(c, _seed, nationId: _czechia);
   });
   tearDownAll(() async {
-    c.dispose();
+    // Riverpod throws "Future already completed" disposing a provider the
+    // driver left loading (see nc_playoffs_story_test.dart); not this
+    // story's concern.
+    try {
+      c.dispose();
+      // ignore: avoid_catching_errors, the one known error, named above.
+    } on StateError catch (e) {
+      if (!e.message.contains('Future already completed')) rethrow;
+    }
     await db.close();
   });
 
@@ -112,7 +121,8 @@ void main() {
     final career = (await c.read(careerRepositoryProvider).byId(careerId))!;
     final nations = await c.read(nationRepositoryProvider).forCareer(careerId);
     expect(nations, isNotEmpty);
-    for (final n in nations) {
+    // North America's associates have no managers of their own.
+    for (final n in worldMembers(nations)) {
       final view = await read(
         nationManagerProvider((careerId: careerId, nationId: n.id)),
       );

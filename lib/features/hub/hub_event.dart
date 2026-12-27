@@ -311,7 +311,11 @@ String callUpLabel(
     ConfedPlayoffs.afc4 ||
     ConfedPlayoffs.afc5Leg1 ||
     ConfedPlayoffs.afc5Leg2 ||
+    ConfedPlayoffs.ofcSemi ||
     ConfedPlayoffs.ofcFinal => l.hubCallUpPlayoffs,
+    // Oceania's preliminary round opens its qualifying (`OfcQualifying`).
+    ConfedPlayoffs.ofcPrelimSemi ||
+    ConfedPlayoffs.ofcPrelimFinal => l.hubCallUpQualifying,
     'CQ' || null => l.hubCallUpQualifying,
     _ => l.hubCallUpGeneric,
   };
