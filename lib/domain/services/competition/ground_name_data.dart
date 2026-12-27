@@ -422,7 +422,7 @@ const Map<int, (String, List<String>, List<String>)> groundNameSeeds = {
       'Torrilla',
       'Britto',
       'Olivero',
-      'Sergeant',
+      'Origo',
       'Hernandez',
       'Lopes',
     ],
@@ -4954,6 +4954,31 @@ const Map<int, (String, List<String>, List<String>)> groundNameSeeds = {
       'Sherwin',
     ],
   ), // BOE
+  219: (
+    'ea',
+    [
+      'Kedrov',
+      'Sosnin',
+      'Beregovoy',
+      'Severinov',
+      'Topolsky',
+      'Strelnikov',
+      'Ammosov',
+      'Okhlopkov',
+      'Dorzhiev',
+      'Kuular',
+    ],
+    [
+      'Arseny',
+      'Kirill',
+      'Matvey',
+      'Yaroslav',
+      'Nyurgun',
+      'Bair',
+      'Erdem',
+      'Mergen',
+    ],
+  ), // SIB
   226: (
     'oc',
     [

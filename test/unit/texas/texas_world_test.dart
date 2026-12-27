@@ -120,20 +120,22 @@ void main() {
       base.where((n) => n.confederation == Confederation.northAmerica).length,
     );
 
-    // A North American qualifying group of five or more that Texas heads as
-    // a top seed, the United States elsewhere (seed 221,
-    // campaign_seeds_test.dart).
-    final groups = await comp.tournamentGroupTables(
+    // One two-legged tie of the North America Cup's preliminary round, Texas
+    // the stronger side (at home second), the United States straight in
+    // (since 1.2.2 the round is ties, see `NaCupQualifying`, where it was
+    // groups).
+    final legs = await CareerService.naCupPrelimLegs(
+      comp,
       id,
-      CompetitionKind.continentalQualifying,
-      confederation: Confederation.northAmerica,
+      wcYear: CareerService.worldCupYear(0),
+      edition: 0,
     );
-    final mine = groups.where(
-      (g) => g.standings.any((s) => s.nationId == texas),
-    );
-    expect(mine, hasLength(1));
-    expect(mine.single.standings.length, greaterThanOrEqualTo(5));
-    expect(mine.single.standings.map((s) => s.nationId), isNot(contains(usa)));
+    final mine = legs.where((f) => names(f, texas)).toList();
+    expect(mine, hasLength(2));
+    expect(mine.first.awayNationId, texas);
+    expect(mine.last.homeNationId, texas);
+    expect(mine.last.awayNationId, mine.first.homeNationId);
+    expect(legs.where((f) => names(f, usa)), isEmpty);
 
     // On day one Texas stands on its own rank, between Honduras and
     // Jamaica, not at the foot of the table where Anguilla stood.

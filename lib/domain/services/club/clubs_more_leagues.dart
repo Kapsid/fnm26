@@ -1508,7 +1508,7 @@ const List<_League> _moreLeagues = [
     'Denpasar Temple Lions',
     'Gianyar Rice Terraces',
     'Singaraja Harbour',
-    'Tabanan Highlanders',
+    'Tabanan Hillmen',
     'Kuta Surfers',
     'Ubud Monkey Forest',
     'Negara Buffaloes',

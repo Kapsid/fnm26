@@ -108,25 +108,31 @@ void main() {
     save.container.read(classicSeriesProvider.notifier).state =
         ClassicSeries.europe;
     await pumpRoute(tester, save, Routes.classic);
-    await tap(tester, find.byKey(ClassicCupsScreen.editionKey(1968)));
+    // 1968's final was replayed.
+    await pumpRoute(tester, save, '${Routes.classicEdition}?year=1968');
+    expect(
+      tester.widget<Text>(find.byKey(ClassicEditionScreen.rulesKey)).data,
+      contains('A final level after extra time is replayed'),
+    );
+    await pumpRoute(tester, save, Routes.classic);
+    await tap(tester, find.byKey(ClassicCupsScreen.editionKey(1972)));
     expect(find.byType(ClassicEditionScreen), findsOneWidget);
     final rules = tester.widget<Text>(
       find.byKey(ClassicEditionScreen.rulesKey),
     );
     expect(rules.data, contains('Four teams in the finals'));
-    expect(rules.data, contains('A final level after extra time is replayed'));
     // Free: no Unlimited note.
     expect(find.byKey(ClassicEditionScreen.lockedNoteKey), findsNothing);
   });
 
-  testWidgets('2004 says silver goal; 2024 needs Unlimited', (tester) async {
+  testWidgets('2004 says silver goal; 2020 needs Unlimited', (tester) async {
     final save = await seed(tester);
     await pumpRoute(tester, save, '${Routes.classicEdition}?year=2004');
     expect(
       tester.widget<Text>(find.byKey(ClassicEditionScreen.rulesKey)).data,
       contains('Silver goal'),
     );
-    await pumpRoute(tester, save, '${Routes.classicEdition}?year=2024');
+    await pumpRoute(tester, save, '${Routes.classicEdition}?year=2020');
     expect(find.byKey(ClassicEditionScreen.lockedNoteKey), findsOneWidget);
   });
 

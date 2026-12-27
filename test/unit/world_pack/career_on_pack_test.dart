@@ -7,6 +7,7 @@ import 'package:fnm/domain/services/world_pack/world_pack.dart';
 import 'package:fnm/features/campaign/campaign_providers.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/world_pack/world_pack_providers.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/test_database.dart';
 import '../greenland/greenland_fixtures.dart';
@@ -48,6 +49,9 @@ WorldPack _allNineties(WorldPack pack, int nationId) => pack.copyWith(
 );
 
 void main() {
+  // A campaign's start and abandoning it are marked in the preferences.
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   test(
     'an untouched pack gives exactly the base ranks',
     timeout: const Timeout.factor(4),

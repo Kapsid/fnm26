@@ -110,7 +110,16 @@ void main() {
       expect(find.text('U-21 ${counts[TeamLevel.u21]}'), findsOneWidget);
       expect(find.text('SENIOR ${counts[TeamLevel.senior]}'), findsOneWidget);
 
-      for (final band in TeamLevel.values) {
+      // The under-23s are no band of their own: a Summer Games side only.
+      expect(
+        find.byKey(SquadScreen.bandFilterKey(TeamLevel.u23)),
+        findsNothing,
+      );
+      for (final band in const [
+        TeamLevel.senior,
+        TeamLevel.u21,
+        TeamLevel.u19,
+      ]) {
         await tester.tap(find.byKey(SquadScreen.bandFilterKey(band)));
         await tester.pump();
         for (final p in squad.take(9)) {

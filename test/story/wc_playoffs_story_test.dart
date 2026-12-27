@@ -50,7 +50,8 @@ void main() {
   // 39 since the regional cups moved the world, 48 since the wonderkids no
   // academy releases did, 53 since the manager's default XI keeps to its
   // lines, 57 since the 1.1.4 goal lull).
-  const curacaoSeed = 57;
+  // 7 since the world of 2026-12-27.
+  const curacaoSeed = 7;
   // Northern Ireland's: since the regional cups it misses pot 4 on seed 35
   // (seed 45 since the wonderkids no academy releases moved the world, 59
   // since the 1.1.3 secondary positions moved background elevens, 76 since
@@ -69,7 +70,8 @@ void main() {
   // match: on 55 it is not a runner-up; 62 since the 1.2.0 world, before
   // the player growth: on 59 it is in no path; 65 since the North America
   // Cup's 2027 shape: on 62 it loses its path semi-final).
-  const turkiyeSeed = 65;
+  // 2 since the world of 2026-12-27.
+  const turkiyeSeed = 2;
   final wcYear = CareerService.worldCupYear(0);
   final dates = Calendar2.wcPlayoffs(wcYear);
 

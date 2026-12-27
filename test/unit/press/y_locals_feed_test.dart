@@ -86,11 +86,22 @@ void main() {
   });
 
   /// A career for [nationId] with its first eight fixtures played.
-  Future<Career> played(ProviderContainer c, int nationId) async {
+  /// ([calendar2] false for Japan: on the new calendar Asia's best go
+  /// straight into the third round and have no fixtures on day one.)
+  Future<Career> played(
+    ProviderContainer c,
+    int nationId, {
+    bool calendar2 = true,
+  }) async {
     final career =
         (await c
                 .read(careerServiceProvider)
-                .create(nationId: nationId, managerName: 'M', rngSeed: 20301))
+                .create(
+                  nationId: nationId,
+                  managerName: 'M',
+                  rngSeed: 20301,
+                  calendar2: calendar2,
+                ))
             .valueOrNull!;
     final comp = c.read(competitionRepositoryProvider);
     final fixtures = (await comp.fixturesForNation(career.id, nationId))
@@ -154,7 +165,7 @@ void main() {
     'a Japanese career has Japanese fans, and the same ones twice',
     () async {
       final c = open();
-      final career = await played(c, japan);
+      final career = await played(c, japan, calendar2: false);
       final feed = (await c.read(yFeedProvider(career.id).future)).posts;
       final mine = localsOf(feed, japan);
       expect(mine, isNotEmpty);

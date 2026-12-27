@@ -14,6 +14,7 @@ import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/tournaments/nations_cup_draw_providers.dart';
 import 'package:fnm/features/tournaments/nations_cup_screen.dart';
+import 'package:fnm/features/tournaments/nc_route_queue_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/app_segmented_tabs.dart';
 
@@ -108,6 +109,13 @@ void main() {
       );
       await Future<void>.delayed(const Duration(milliseconds: 400));
       await tester.pump();
+      // The play-off queue under the tables reads on after the first frame:
+      // let it finish, so no read outlives the test's container.
+      for (final kind in NcQueueKind.values) {
+        await container.read(
+          ncRouteQueueProvider((careerId: careerId, kind: kind)).future,
+        );
+      }
     });
     await tester.pumpAndSettle();
   }

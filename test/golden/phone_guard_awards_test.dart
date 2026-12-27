@@ -5,6 +5,7 @@ import 'package:fnm/core/theme/app_theme.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/features/awards/award_providers.dart';
 import 'package:fnm/features/awards/awards_ceremony_screen.dart';
+import 'package:fnm/features/awards/gala_screen.dart';
 import 'package:fnm/features/messages/poty_card.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
@@ -156,7 +157,8 @@ void main() {
       save,
       '${Routes.awardsCeremony}?careerId=${save.careerId}&year=2030',
     );
-    expect(find.byType(PotyTopList), findsOneWidget);
+    // The gala's full list since 1.2.3 (it was the vote's top five alone).
+    expect(find.byType(GalaResultsList), findsOneWidget);
     await expectAppGolden('goldens/awards_list_phone.png');
     await tester.pumpWidget(const SizedBox());
   });

@@ -555,6 +555,13 @@ void main() {
         );
         await _open(tester, c, Routes.settings, size: size);
         final rowFinder = find.byKey(SettingsScreen.defaultWorldKey);
+        if (rowFinder.evaluate().isEmpty) {
+          await tester.scrollUntilVisible(
+            rowFinder,
+            200,
+            scrollable: find.byType(Scrollable).first,
+          );
+        }
         await tester.ensureVisible(rowFinder);
         await tester.tap(rowFinder);
         await settle(tester);

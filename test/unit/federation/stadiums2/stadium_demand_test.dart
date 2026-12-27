@@ -199,7 +199,7 @@ void main() {
           upkeep: 0,
           grant: 16000000,
         ),
-        1600000,
+        3200000, // 20% of the grant
       );
     });
 
@@ -219,8 +219,8 @@ void main() {
         ),
         89600,
       );
-      // The matchday takes most of it.
-      expect(StadiumEconomy.matchdayCost(80000), 70000);
+      // The matchday takes three quarters of it.
+      expect(StadiumEconomy.matchdayCost(80000), 60000);
     });
   });
 

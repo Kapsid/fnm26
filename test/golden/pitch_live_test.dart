@@ -55,14 +55,16 @@ void main() {
         final atFlag =
             (b.x < 1.5 || b.x > PitchDims.length - 1.5) &&
             (b.y < 1.5 || b.y > PitchDims.width - 1.5);
-        if (atFlag && !nearCut(s, t)) {
+        // The corner's own cut is close by (it is struck soon after): only
+        // the frame itself has to be clear of a transition.
+        if (atFlag) {
           // On its way in: just after it leaves the arc.
           for (var u = t; u < w.end; u += 0.05) {
             final b = s.sample(dur(u)).ball;
             final away =
                 (b.x - (b.x < 50 ? 0 : PitchDims.length)).abs() +
                 (b.y - (b.y < 34 ? 0 : PitchDims.width)).abs();
-            if (away > 6) return u;
+            if (away > 6 && CutTransition.at(s, u) == null) return u;
           }
         }
       }

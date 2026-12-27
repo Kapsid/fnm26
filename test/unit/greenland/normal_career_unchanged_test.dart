@@ -59,14 +59,15 @@ Future<({ProviderContainer c, Career career})> _start(
 }
 
 /// [world] without the host-rules markers every new career carries (see
-/// `HostBidding.rulesKind`): they ride on the nations but are no part of
+/// `HostBidding.rulesKind` and `HostBidding.edition2Kind`): they ride on the nations but are no part of
 /// the world itself.
 List<Nation> _bare(List<Nation> world) => [
   for (final n in world)
     n.copyWith(
       hostBids: {
         for (final e in n.hostBids.entries)
-          if (!e.key.startsWith('mgr:')) e.key: e.value,
+          if (!e.key.startsWith('mgr:') && !e.key.startsWith('e2:'))
+            e.key: e.value,
       },
     ),
 ];
