@@ -668,7 +668,18 @@ extension SeasonRollover on SeasonService {
       ..invalidate(publicMoodProvider)
       ..invalidate(yMilestonesProvider)
       ..invalidate(fanMoodProvider)
-      ..invalidate(moraleProvider);
+      ..invalidate(moraleProvider)
+      // And the youth sides, of the nation and the year it now is: a reading
+      // still held (a youth screen on its way out) kept the old nation's
+      // team ids after a move, so the squad and line-up the manager then set
+      // for the new nation's U-19 went under the old one's, and its match
+      // never saw them (player report, 2026-12-27).
+      ..invalidate(squadDataProvider)
+      ..invalidate(youthTeamsProvider)
+      ..invalidate(youthReleasesProvider)
+      ..invalidate(youthPoolsProvider)
+      ..invalidate(youthSeniorClaimsProvider)
+      ..invalidate(youthSquadsProvider);
   }
 
   /// Runs [step] (a move of the clock: an advance, a skip, a simulated

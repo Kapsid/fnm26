@@ -425,6 +425,13 @@ abstract interface class CompetitionRepository {
   /// The group table containing [nationId] for this save, or null.
   Future<GroupTable?> groupTableForNation(int careerId, int nationId);
 
+  /// The nations of the group [groupId] and every fixture it holds, played or
+  /// not, as its table is made from (empty when the group is unknown). Not
+  /// readable off one side's fixtures: a group is not always a round robin.
+  Future<({List<int> members, List<Fixture> fixtures})> groupContents(
+    int groupId,
+  );
+
   /// Every group table of the competition the group [groupId] belongs to,
   /// the group itself included (empty when the group is unknown). The
   /// Nations Cup ladder needs them all: who drops out of a league depends on

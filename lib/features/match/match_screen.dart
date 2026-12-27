@@ -2134,7 +2134,10 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   /// How many substitutions the live lineup has spent (starters no longer on).
   int _subsUsed(MatchPreview preview) {
     final on = _liveLineup.whereType<int>().toSet();
-    return _playerTeam(preview).xi.where((p) => !on.contains(p.id)).length;
+    final sentOff = _sentOffIds();
+    return _playerTeam(
+      preview,
+    ).xi.where((p) => !on.contains(p.id) && !sentOff.contains(p.id)).length;
   }
 
   /// Interpolated live energy per player (0–100). The engine only reports each

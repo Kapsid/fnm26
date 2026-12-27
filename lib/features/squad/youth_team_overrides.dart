@@ -380,7 +380,9 @@ class _YouthSquadService extends SquadService {
         ),
       );
     }
-    _root.invalidate(youthSquadsProvider(careerId));
+    _root
+      ..invalidate(youthSeniorClaimsProvider(careerId))
+      ..invalidate(youthSquadsProvider(careerId));
     onSaved?.call(careerId);
     _r
       ..invalidate(squadDataProvider)

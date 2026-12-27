@@ -1755,6 +1755,7 @@ class YouthSeasonService {
     final devMultiplier = YouthCoaching.devMultiplier(eye);
     var squad = const <Player>[];
     var eligible = const <Player>[];
+    var takenElsewhere = const <int>{};
     var seniorSquad = const <int>{};
     var promoteBars = const <PositionCategory, int>{};
     try {
@@ -1764,6 +1765,11 @@ class YouthSeasonService {
       squad =
           squads.where((s) => s.teamId == teamId).firstOrNull?.players ??
           const [];
+      takenElsewhere = {
+        for (final s in squads)
+          if (s.teamId != teamId)
+            for (final p in s.players) p.id,
+      };
       final pools = batch != null
           ? batch.pools
           : await _read(youthPoolsProvider(career.id).future);
@@ -1793,10 +1799,37 @@ class YouthSeasonService {
           career.id,
           carry: _ref.read(youthInjuriesCarryOverProvider),
         );
+    bool fit(Player p) => absent[p.id]?.isAvailable ?? true;
     final available = [
       for (final p in squad)
-        if (absent[p.id]?.isAvailable ?? true) p,
+        if (fit(p)) p,
     ];
+    // A squad with fewer than eleven fit men calls up cover for the match,
+    // best first: boys no other side has, then anyone the side may pick.
+    // Until 2026-12-27 it kicked off with ten (player report).
+    if (available.length < 11) {
+      final inSquad = {for (final p in squad) p.id};
+      final spare = [
+        for (final p in eligible)
+          if (!inSquad.contains(p.id) && fit(p)) p,
+      ]..sort(_byOverall);
+      bool free(Player p) =>
+          !takenElsewhere.contains(p.id) && !seniorSquad.contains(p.id);
+      final cover = [
+        ...spare.where(free),
+        ...spare.where((p) => !free(p)),
+      ];
+      bool keeper(Player p) =>
+          p.position.category == PositionCategory.goalkeeper;
+      if (!available.any(keeper)) {
+        if (cover.where(keeper).firstOrNull case final gk?) {
+          cover
+            ..remove(gk)
+            ..insert(0, gk);
+        }
+      }
+      available.addAll(cover.take(11 - available.length));
+    }
     final plan = await _plan(career.id, teamId, setup);
     final xi = youthEleven(
       plan: plan,
