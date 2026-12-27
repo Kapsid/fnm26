@@ -74,7 +74,7 @@ class SheetPitch {
                             lineup: [...tactic.lineup]..[slot] = on.id,
                           ),
                         );
-                        return on;
+                        return SlotSheetMan(player: on);
                       },
                 onProfile: playerPages ? () => profileOpened++ : null,
                 advanced: [
