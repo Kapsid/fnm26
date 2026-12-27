@@ -180,6 +180,7 @@ import 'package:fnm/features/squad/youth_competition_providers.dart'
 import 'package:fnm/features/squad/youth_providers.dart';
 import 'package:fnm/features/squad/youth_side_providers.dart'
     show youthWindowProvider;
+import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/squad/youth_watch_providers.dart';
 import 'package:fnm/features/stats/stats_providers.dart'
     show careerStatsProvider, teamOverallHistoryProvider, teamStatsProvider;

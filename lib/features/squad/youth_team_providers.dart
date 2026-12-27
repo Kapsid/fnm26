@@ -5,6 +5,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/repositories/drift_squad_repository.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/formation.dart';
@@ -261,7 +262,8 @@ typedef YouthSquad = ({
 
 /// The players the senior side claims before either youth side names
 /// anyone ([YouthSquadSelection.seniorClaims]): its named squad or, with
-/// none named, the best 23 of its pool. One reading for the youth squads
+/// none named, the best 23 of its pool the manager has not named for a
+/// youth side ([_managerNamedYouth]). One reading for the youth squads
 /// and the youth call-up screens, so a boy the senior side takes is never
 /// offered for a youth squad he cannot then join.
 final AutoDisposeFutureProviderFamily<Set<int>, int> youthSeniorClaimsProvider =
@@ -271,21 +273,53 @@ final AutoDisposeFutureProviderFamily<Set<int>, int> youthSeniorClaimsProvider =
       final formation = await ref.watch(
         currentFormationProvider(careerId).future,
       );
-      return youthSeniorClaims(squad, formation);
+      final teams = await ref.watch(youthTeamsProvider(careerId).future);
+      final named = await _managerNamedYouth(
+        ref.watch(appDatabaseProvider),
+        careerId,
+        teams,
+      );
+      return youthSeniorClaims(
+        squad,
+        formation,
+        namedYouth: {for (final ids in named.values) ...ids},
+      );
     });
 
+/// The squad the manager named for each youth side he runs, by team id
+/// (empty for a coach-run side, or with none named).
+Future<Map<int, Set<int>>> _managerNamedYouth(
+  AppDatabase db,
+  int careerId,
+  List<YouthTeam> teams,
+) async => {
+  for (final team in teams)
+    team.teamId: team.setup.hasCoach
+        ? const <int>{}
+        : await DriftSquadRepository(db, team: team.teamId).callUps(careerId),
+};
+
 /// [youthSeniorClaimsProvider]'s reading of the senior side's [squad] with
-/// its [formation].
-Set<int> youthSeniorClaims(SquadData squad, Formation formation) =>
-    YouthSquadSelection.seniorClaims(
-      namedSenior: squad.hasPreviousSquad ? squad.callUps : const {},
-      seniorPool: [
-        for (final p in squad.pool)
-          if (p.age >= PlayerLifecycle.seniorMinAge) p,
-      ],
-      formation: formation,
-      absences: squad.absences,
-    );
+/// its [formation]. With no senior squad named, the boys the manager named
+/// for a youth side ([namedYouth]) stay there: who the best 23 are moves
+/// with every injury, and until 2026-12-27 each such move took boys from
+/// under a youth squad and line-up he had set himself, with nobody having
+/// called them up (player report). A senior squad he names still comes
+/// first.
+Set<int> youthSeniorClaims(
+  SquadData squad,
+  Formation formation, {
+  Set<int> namedYouth = const {},
+}) => YouthSquadSelection.seniorClaims(
+  namedSenior: squad.hasPreviousSquad ? squad.callUps : const {},
+  seniorPool: [
+    for (final p in squad.pool)
+      if (p.age >= PlayerLifecycle.seniorMinAge && !namedYouth.contains(p.id))
+        p,
+  ],
+  formation: formation,
+  absences: squad.absences,
+);
 
 /// Both youth squads of the manager's nation, U-21 first: the senior side
 /// first, then the U-21, then the U-19; a player is in one squad at most.
@@ -300,23 +334,19 @@ youthSquadsProvider = FutureProvider.autoDispose.family<List<YouthSquad>, int>((
   if (career == null || pools == null || squad == null) return const [];
   final teams = await ref.watch(youthTeamsProvider(careerId).future);
   final formation = await ref.watch(currentFormationProvider(careerId).future);
-  final senior = youthSeniorClaims(squad, formation);
   final db = ref.watch(appDatabaseProvider);
   final coachTier = await ref.watch(youthCoachTierProvider(careerId).future);
-  final claimed = {...senior};
-  final out = <YouthSquad>[];
   // Each manager-run side's own naming, read up front: a squad he named
   // for one side is his word on those boys, so the other side's pick
   // leaves them alone (below).
-  final namedBy = <int, Set<int>>{
-    for (final team in teams)
-      team.teamId: team.setup.hasCoach
-          ? const <int>{}
-          : await DriftSquadRepository(
-              db,
-              team: team.teamId,
-            ).callUps(careerId),
-  };
+  final namedBy = await _managerNamedYouth(db, careerId, teams);
+  final senior = youthSeniorClaims(
+    squad,
+    formation,
+    namedYouth: {for (final ids in namedBy.values) ...ids},
+  );
+  final claimed = {...senior};
+  final out = <YouthSquad>[];
   // A boy named for both is the U-19's. Naming him for one side now takes
   // him out of the other's squad (`_YouthSquadService`), so only a save from
   // before that holds such a boy, and there the U-21 (built first) took him
