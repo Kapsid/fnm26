@@ -565,6 +565,10 @@ class TacticsScreen extends ConsumerWidget {
     if (ref.watch(tacticsHostProvider).career) {
       ref.watch(squadShirtNumbersProvider(careerId));
     }
+    // And who is captain, for the same sheets.
+    if (ref.watch(tacticsHostProvider).armband) {
+      ref.watch(armbandProvider(careerId));
+    }
     return TacticsPitch(
       injuredIds: injuredIds,
       formation: tactic.formation,
@@ -628,30 +632,57 @@ class TacticsScreen extends ConsumerWidget {
     final legacy =
         ref.read(playerRolesProvider(careerId)).valueOrNull ??
         const <int, PlayerRole>{};
-    final absence = data.absences[player.id];
-    final absent = data.unavailable.any((p) => p.id == player.id);
+    final man = _sheetMan(context, ref, l, data, player);
     return showPlayerSlotSheet(
       context,
       tactic: tactic,
       slot: slot,
       player: player,
       legacy: legacy,
-      condition: _conditionsOf(ref, watch: false)[player.id],
-      status: !absent
-          ? null
-          : (absence?.injuryMatches ?? 0) > 0
-          ? l.tacticsInjuredShort
-          : l.tacticsSuspendedShort,
+      condition: man.condition,
+      status: man.status,
       onPosition: (p) => service.setSlotPosition(careerId, slot, p),
       onRole: (r) => unawaited(service.setSlotRole(careerId, slot, r)),
       onArrow: (a) => unawaited(service.setSlotArrow(careerId, slot, a)),
       onSwap: (sheetContext) async {
-        final picked = await _pickCandidate(sheetContext, ref, data, slot);
+        // The eleven as it stands: this sheet may have swapped already.
+        final now = ref.read(tacticDataProvider(careerId)).valueOrNull ?? data;
+        final picked = await _pickCandidate(sheetContext, ref, now, slot);
         if (picked == null) return null;
         await service.setSlot(careerId, slot, picked);
-        return data.byId[picked];
+        // Read again, so his duties are worked out over the eleven he is
+        // now in, and a captain named a moment ago in this sheet counts.
+        final next = await ref.read(tacticDataProvider(careerId).future);
+        if (host.armband) await ref.read(armbandProvider(careerId).future);
+        final on = (next ?? now).byId[picked];
+        if (on == null || !context.mounted) return null;
+        return _sheetMan(context, ref, l, next ?? now, on);
       },
-      onProfile: !host.playerPages
+      onProfile: man.onProfile,
+      advanced: man.advanced,
+      shirt: man.shirt,
+    );
+  }
+
+  /// What [player]'s sheet shows and changes that is his own: how he is,
+  /// his page, his duties and his number.
+  SlotSheetMan _sheetMan(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l,
+    TacticData data,
+    Player player,
+  ) {
+    final absent = data.unavailable.any((p) => p.id == player.id);
+    return SlotSheetMan(
+      player: player,
+      condition: _conditionsOf(ref, watch: false)[player.id],
+      status: !absent
+          ? null
+          : (data.absences[player.id]?.injuryMatches ?? 0) > 0
+          ? l.tacticsInjuredShort
+          : l.tacticsSuspendedShort,
+      onProfile: !ref.read(tacticsHostProvider).playerPages
           ? null
           : () {
               // The sheet goes first: on a tablet it is a root dialog, and
