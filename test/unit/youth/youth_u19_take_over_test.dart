@@ -311,4 +311,48 @@ void main() {
     },
     timeout: const Timeout(Duration(minutes: 3)),
   );
+
+  test(
+    'a save with the same boy named for both sides: the U-19 has him, the '
+    'U-21 is made up without him',
+    () async {
+      final s = await _save();
+      final id = s.id;
+      final u21 = TeamId.of(s.nation, TeamLevel.u21);
+      final u19 = TeamId.of(s.nation, TeamLevel.u19);
+      final teams = s.c.read(youthTeamRepositoryProvider);
+      for (final team in [u21, u19]) {
+        await teams.save(
+          id,
+          team,
+          (await teams.setup(id, team)).runningBy(YouthRunBy.manager),
+        );
+      }
+      final pools = (await _read(s.c, youthPoolsProvider(id).future))!;
+      final claims = await _read(s.c, youthSeniorClaimsProvider(id).future);
+      List<int> free(List<Player> pool) => [
+        for (final p in pool)
+          if (!claims.contains(p.id)) p.id,
+      ];
+      final his19 = free(pools.split.u19).take(20).toSet();
+      final shared = his19.take(2).toSet();
+      final his21 = {...shared, ...free(pools.split.u21).take(15)};
+      // Straight into the save, as a version that let both keep him left it.
+      await DriftSquadRepository(s.db, team: u21).setCallUps(id, his21);
+      await DriftSquadRepository(s.db, team: u19).setCallUps(id, his19);
+      final squads = await _read(s.c, youthSquadsProvider(id).future);
+      Set<int> of(int team) => {
+        for (final p in squads.firstWhere((q) => q.teamId == team).players)
+          p.id,
+      };
+      expect(of(u19), his19);
+      expect(of(u21), containsAll(his21.difference(shared)));
+      expect(of(u21).intersection(his19), isEmpty);
+      expect(
+        of(u21).length,
+        greaterThanOrEqualTo(YouthSquadSelection.minSquad),
+      );
+    },
+    timeout: const Timeout(Duration(minutes: 3)),
+  );
 }
