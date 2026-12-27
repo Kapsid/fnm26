@@ -23746,6 +23746,11 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count A';
+  }
+
+  @override
   String get ncZonePromoted => 'Rykker op';
 
   @override
@@ -24744,6 +24749,17 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get settingsCareerHeading => 'Denne karriere';
+
+  @override
+  String get settingsGameHeading => 'Spilindstillinger';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Vis statistik på stemmesedler til priser';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Landskampe, mål, assists og rent bur fra prisåret ved hver nomineret.';
 
   @override
   String get settingsSummerGamesTitle => 'Fodbold ved Sommerlegene';

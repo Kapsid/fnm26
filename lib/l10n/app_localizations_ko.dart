@@ -22991,6 +22991,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count도움';
+  }
+
+  @override
   String get ncZonePromoted => '승격';
 
   @override
@@ -23965,6 +23970,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsCareerHeading => '이 커리어';
+
+  @override
+  String get settingsGameHeading => '게임 설정';
+
+  @override
+  String get settingsBallotStatsTitle => '시상 투표 용지에 기록 표시';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      '후보마다 시상 연도의 경기 수, 골, 도움, 클린시트를 표시합니다.';
 
   @override
   String get settingsSummerGamesTitle => '하계 경기대회 축구';

@@ -22913,6 +22913,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count助攻';
+  }
+
+  @override
   String get ncZonePromoted => '升级';
 
   @override
@@ -23874,6 +23879,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsCareerHeading => '本生涯';
+
+  @override
+  String get settingsGameHeading => '游戏设置';
+
+  @override
+  String get settingsBallotStatsTitle => '在奖项选票上显示数据';
+
+  @override
+  String get settingsBallotStatsBlurb => '在每位候选人旁显示评奖年度的出场、进球、助攻和零封。';
 
   @override
   String get settingsSummerGamesTitle => '夏季运动会足球';

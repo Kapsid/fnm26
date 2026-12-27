@@ -23370,6 +23370,11 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count แอสซิสต์';
+  }
+
+  @override
   String get ncZonePromoted => 'เลื่อนชั้น';
 
   @override
@@ -24357,6 +24362,16 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsCareerHeading => 'อาชีพนี้';
+
+  @override
+  String get settingsGameHeading => 'การตั้งค่าเกม';
+
+  @override
+  String get settingsBallotStatsTitle => 'แสดงสถิติในบัตรลงคะแนนรางวัล';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'จำนวนนัด ประตู แอสซิสต์ และคลีนชีตของปีที่มอบรางวัล ข้างผู้เข้าชิงแต่ละคน';
 
   @override
   String get settingsSummerGamesTitle => 'ฟุตบอลมหกรรมกีฬาฤดูร้อน';

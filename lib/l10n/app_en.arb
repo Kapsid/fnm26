@@ -36771,6 +36771,15 @@
       }
     }
   },
+  "galaStatAssists": "{count} A",
+  "@galaStatAssists": {
+    "description": "Award ballot, compact mono stat (fits one line at 320 px): assists this year, e.g. '2 A'.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ncZonePromoted": "Promoted",
   "@ncZonePromoted": {
     "description": "Nations Cup table legend: green, promoted a league."
@@ -38306,6 +38315,18 @@
   "settingsCareerHeading": "This career",
   "@settingsCareerHeading": {
     "description": "Settings: heading over the open career's own settings."
+  },
+  "settingsGameHeading": "Game settings",
+  "@settingsGameHeading": {
+    "description": "Settings: heading over the game settings subsection (how the game presents things, on this device)."
+  },
+  "settingsBallotStatsTitle": "Show stats on award ballots",
+  "@settingsBallotStatsTitle": {
+    "description": "Settings, game settings: switch that shows each nominee's stats of the year (caps, goals, assists, clean sheets) on the Player of the Year ballot."
+  },
+  "settingsBallotStatsBlurb": "Caps, goals, assists and clean sheets of the award year beside each nominee.",
+  "@settingsBallotStatsBlurb": {
+    "description": "Settings, game settings: the line under the award ballot stats switch."
   },
   "settingsSummerGamesTitle": "Summer Games football",
   "@settingsSummerGamesTitle": {

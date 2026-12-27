@@ -23649,6 +23649,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count A';
+  }
+
+  @override
   String get ncZonePromoted => 'Promosi';
 
   @override
@@ -24642,6 +24647,17 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsCareerHeading => 'Karier ini';
+
+  @override
+  String get settingsGameHeading => 'Pengaturan game';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Tampilkan statistik di surat suara penghargaan';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Laga, gol, assist, dan clean sheet tahun penghargaan di samping setiap nomine.';
 
   @override
   String get settingsSummerGamesTitle =>

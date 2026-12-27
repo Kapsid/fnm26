@@ -24088,6 +24088,11 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count П';
+  }
+
+  @override
   String get ncZonePromoted => 'Підвищення';
 
   @override
@@ -25088,6 +25093,17 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsCareerHeading => 'Ця кар\'єра';
+
+  @override
+  String get settingsGameHeading => 'Налаштування гри';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Показувати статистику в бюлетенях нагород';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Матчі, голи, асисти та сухі матчі за рік нагороди поруч із кожним номінантом.';
 
   @override
   String get settingsSummerGamesTitle => 'Футбол на Літніх іграх';

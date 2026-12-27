@@ -231,6 +231,27 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('the Game settings close the left column, and the ballot '
+      "stats switch writes the phone's setting", (tester) async {
+    final save = await _open(tester, kTabletSize);
+    await tester.scrollUntilVisible(
+      find.byKey(GameSettingsCard.ballotStatsKey),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await settle(tester);
+    final heading = tester.getRect(find.byKey(GameSettingsCard.headingKey));
+    final date = tester.getRect(find.byType(DateFormatCard));
+    expect(heading.top, greaterThan(date.bottom));
+    expect(heading.left, date.left);
+    expect(save.container.read(ballotStatsProvider), isTrue);
+    await tester.tap(find.byKey(GameSettingsCard.ballotStatsKey));
+    await settle(tester);
+    expect(save.container.read(ballotStatsProvider), isFalse);
+    expect((await _prefs(tester)).getBool(kBallotStatsPrefKey), isFalse);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('the language dialog closes itself and the choice is kept', (
     tester,
   ) async {

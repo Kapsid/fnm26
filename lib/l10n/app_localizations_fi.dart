@@ -23826,6 +23826,11 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count S';
+  }
+
+  @override
   String get ncZonePromoted => 'Nousu';
 
   @override
@@ -24823,6 +24828,16 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get settingsCareerHeading => 'Tämä ura';
+
+  @override
+  String get settingsGameHeading => 'Peliasetukset';
+
+  @override
+  String get settingsBallotStatsTitle => 'Näytä tilastot palkintoäänestyksessä';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Ottelut, maalit, syötöt ja nollapelit palkintovuodelta jokaisen ehdokkaan kohdalla.';
 
   @override
   String get settingsSummerGamesTitle => 'Kesäkisojen jalkapallo';

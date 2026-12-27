@@ -36297,6 +36297,12 @@ abstract class AppLocalizations {
   /// **'{count} CS'**
   String galaStatCleanSheets(int count);
 
+  /// Award ballot, compact mono stat (fits one line at 320 px): assists this year, e.g. '2 A'.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} A'**
+  String galaStatAssists(int count);
+
   /// Nations Cup table legend: green, promoted a league.
   ///
   /// In en, this message translates to:
@@ -37850,6 +37856,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This career'**
   String get settingsCareerHeading;
+
+  /// Settings: heading over the game settings subsection (how the game presents things, on this device).
+  ///
+  /// In en, this message translates to:
+  /// **'Game settings'**
+  String get settingsGameHeading;
+
+  /// Settings, game settings: switch that shows each nominee's stats of the year (caps, goals, assists, clean sheets) on the Player of the Year ballot.
+  ///
+  /// In en, this message translates to:
+  /// **'Show stats on award ballots'**
+  String get settingsBallotStatsTitle;
+
+  /// Settings, game settings: the line under the award ballot stats switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Caps, goals, assists and clean sheets of the award year beside each nominee.'**
+  String get settingsBallotStatsBlurb;
 
   /// Settings: switch for the Summer Games football tournament.
   ///

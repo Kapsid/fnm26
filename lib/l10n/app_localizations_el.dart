@@ -23872,6 +23872,11 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$count ΑΣ';
+  }
+
+  @override
   String get ncZonePromoted => 'Άνοδος';
 
   @override
@@ -24876,6 +24881,17 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get settingsCareerHeading => 'Αυτή η καριέρα';
+
+  @override
+  String get settingsGameHeading => 'Ρυθμίσεις παιχνιδιού';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Εμφάνιση στατιστικών στα ψηφοδέλτια βραβείων';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Συμμετοχές, γκολ, ασίστ και ανέπαφη εστία της χρονιάς του βραβείου δίπλα σε κάθε υποψήφιο.';
 
   @override
   String get settingsSummerGamesTitle => 'Ποδόσφαιρο Θερινών Αγώνων';

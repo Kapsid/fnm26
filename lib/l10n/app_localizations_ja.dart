@@ -22926,6 +22926,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String galaStatAssists(int count) {
+    return '$countアシスト';
+  }
+
+  @override
   String get ncZonePromoted => '昇格';
 
   @override
@@ -23896,6 +23901,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsCareerHeading => 'このキャリア';
+
+  @override
+  String get settingsGameHeading => 'ゲーム設定';
+
+  @override
+  String get settingsBallotStatsTitle => '表彰の投票用紙に成績を表示';
+
+  @override
+  String get settingsBallotStatsBlurb => '各候補の横に、表彰年の試合数・得点・アシスト・完封数を表示します。';
 
   @override
   String get settingsSummerGamesTitle => '夏季競技大会のサッカー';
