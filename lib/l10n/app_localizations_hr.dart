@@ -21617,6 +21617,10 @@ class AppLocalizationsHr extends AppLocalizations {
   String get youthPromoteAction => 'Prebaci u seniorski bazen';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Igrač akademije: nema ga u seniorskom pozivu dok ga ne prebaciš u seniorski bazen (Statistika › Razvoj u mladim reprezentacijama).';
+
+  @override
   String get youthPromoteDone => 'U seniorskom bazenu';
 
   @override

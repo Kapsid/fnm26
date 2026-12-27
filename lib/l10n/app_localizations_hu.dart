@@ -21228,6 +21228,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get youthPromoteAction => 'Felnőtt keretbe emelés';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Akadémiai játékos: addig nem hívható be a felnőttekhez, amíg fel nem emeled a felnőtt keretbe (Statisztika › Utánpótlás-fejlődés).';
+
+  @override
   String get youthPromoteDone => 'A felnőtt keretben';
 
   @override

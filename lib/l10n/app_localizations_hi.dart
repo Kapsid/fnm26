@@ -21182,6 +21182,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get youthPromoteAction => 'सीनियर पूल में भेजें';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'अकादमी खिलाड़ी: जब तक आप उसे सीनियर पूल में नहीं भेजते, वह सीनियर कॉल-अप में नहीं दिखेगा (आँकड़े › युवा विकास)।';
+
+  @override
   String get youthPromoteDone => 'सीनियर पूल में';
 
   @override

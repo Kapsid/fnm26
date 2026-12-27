@@ -21355,6 +21355,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String get youthPromoteAction => 'Премести в мъжкия състав';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Играч от академията: няма го в повикванията на мъжете, докато не го преместиш в мъжкия състав (Статистика › Развитие в младежките отбори).';
+
+  @override
   String get youthPromoteDone => 'В мъжкия състав';
 
   @override

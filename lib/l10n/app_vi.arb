@@ -5368,6 +5368,7 @@
   "youthDevInjuries": "Chấn thương ở đội trẻ: {count} (vắng {matches} trận)",
   "youthDevUnbanked": "Số trận trẻ năm nay: {count}, được tính vào sự phát triển từ tháng 12 tới",
   "youthPromoteAction": "Đưa lên đội tuyển chính",
+  "youthAcademyNotInSenior": "Cầu thủ học viện: chưa có trong danh sách triệu tập đội tuyển chính cho đến khi bạn đưa anh ấy lên (Thống kê › Phát triển trẻ).",
   "youthPromoteDone": "Trong đội tuyển chính",
   "youthPromoteConfirm": "{name} gia nhập đội tuyển chính vĩnh viễn. Cậu vẫn có thể chơi cho các đội trẻ khi còn đủ điều kiện.",
   "msgYouthGraduatesTitle": "Học viên tốt nghiệp học viện lên đội tuyển chính",

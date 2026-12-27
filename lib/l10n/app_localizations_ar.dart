@@ -21592,6 +21592,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get youthPromoteAction => 'انقله إلى قائمة الكبار';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'لاعب أكاديمية: لن يظهر في استدعاءات الكبار حتى تنقله إلى قائمة الكبار (الإحصاءات › تطور الناشئين).';
+
+  @override
   String get youthPromoteDone => 'ضمن قائمة الكبار';
 
   @override

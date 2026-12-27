@@ -5368,6 +5368,7 @@
   "youthDevInjuries": "Cedera di tim muda: {count} ({matches} laga absen)",
   "youthDevUnbanked": "Laga tim muda tahun ini: {count}, dihitung untuk perkembangannya mulai Desember depan",
   "youthPromoteAction": "Pindahkan ke skuad senior",
+  "youthAcademyNotInSenior": "Pemain akademi: tidak ada di panggilan senior sampai kamu memindahkannya ke skuad senior (Statistik › Perkembangan muda).",
   "youthPromoteDone": "Di skuad senior",
   "youthPromoteConfirm": "{name} bergabung dengan skuad senior untuk seterusnya. Ia tetap bisa bermain untuk tim muda selama masih memenuhi syarat.",
   "msgYouthGraduatesTitle": "Lulusan akademi masuk skuad senior",

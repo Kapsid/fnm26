@@ -21388,6 +21388,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get youthPromoteAction => 'Porta nel gruppo maggiore';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Giocatore dell\'accademia: non è convocabile in nazionale maggiore finché non lo porti nel gruppo maggiore (Statistiche › Crescita giovanile).';
+
+  @override
   String get youthPromoteDone => 'Nel gruppo maggiore';
 
   @override

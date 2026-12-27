@@ -20577,6 +20577,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get youthPromoteAction => '성인 대표 후보로 올리기';
 
   @override
+  String get youthAcademyNotInSenior =>
+      '아카데미 선수: 성인 대표 후보로 올리기 전까지는 성인 대표 소집 명단에 없습니다 (기록 › 유스 성장).';
+
+  @override
   String get youthPromoteDone => '성인 대표 후보';
 
   @override

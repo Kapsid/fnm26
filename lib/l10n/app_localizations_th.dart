@@ -20922,6 +20922,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get youthPromoteAction => 'ย้ายเข้าทีมชุดใหญ่';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'นักเตะอะคาเดมี: จะไม่อยู่ในรายชื่อเรียกตัวชุดใหญ่จนกว่าคุณจะย้ายเข้าทีมชุดใหญ่ (สถิติ › พัฒนาการเยาวชน)';
+
+  @override
   String get youthPromoteDone => 'อยู่ในทีมชุดใหญ่';
 
   @override

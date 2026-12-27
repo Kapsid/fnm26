@@ -21318,6 +21318,10 @@ class AppLocalizationsFil extends AppLocalizations {
   String get youthPromoteAction => 'Ilipat sa senior pool';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Manlalaro ng akademya: wala siya sa senior call-up hangga\'t hindi mo siya inililipat sa senior pool (Stats › Pag-unlad sa kabataan).';
+
+  @override
   String get youthPromoteDone => 'Nasa senior pool';
 
   @override

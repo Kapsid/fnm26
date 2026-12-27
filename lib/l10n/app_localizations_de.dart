@@ -21442,6 +21442,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get youthPromoteAction => 'In den A-Kader-Pool aufnehmen';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Akademiespieler: erst nominierbar, wenn Sie ihn in den A-Kader-Pool aufnehmen (Statistik › Nachwuchsentwicklung).';
+
+  @override
   String get youthPromoteDone => 'Im A-Kader-Pool';
 
   @override

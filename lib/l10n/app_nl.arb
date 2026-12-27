@@ -5368,6 +5368,7 @@
   "youthDevInjuries": "Jeugdblessures: {count} ({matches} wedstrijden gemist)",
   "youthDevUnbanked": "Jeugdwedstrijden dit jaar: {count}, tellen vanaf volgende december mee voor zijn ontwikkeling",
   "youthPromoteAction": "Naar de seniorenselectie",
+  "youthAcademyNotInSenior": "Academiespeler: niet oproepbaar voor de senioren tot je hem naar de seniorenselectie haalt (Stats › Jeugdontwikkeling).",
   "youthPromoteDone": "In de seniorenselectie",
   "youthPromoteConfirm": "{name} hoort voorgoed bij de seniorenselectie. Zolang hij speelgerechtigd is, kan hij nog voor de jeugdteams uitkomen.",
   "msgYouthGraduatesTitle": "Academiespelers stromen door naar de seniorenselectie",

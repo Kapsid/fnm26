@@ -21258,6 +21258,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get youthPromoteAction => 'Pindahkan ke kumpulan senior';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Pemain akademi: tiada dalam panggilan senior sehingga anda memindahkannya ke kumpulan senior (Statistik › Perkembangan belia).';
+
+  @override
   String get youthPromoteDone => 'Dalam kumpulan senior';
 
   @override

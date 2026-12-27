@@ -21401,6 +21401,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get youthPromoteAction => 'Pasar al grupo absoluto';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Jugador de la academia: no aparece en la convocatoria absoluta hasta que lo pases al grupo absoluto (Estadísticas › Desarrollo juvenil).';
+
+  @override
   String get youthPromoteDone => 'En el grupo absoluto';
 
   @override

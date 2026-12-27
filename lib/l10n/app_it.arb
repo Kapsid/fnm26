@@ -5368,6 +5368,7 @@
   "youthDevInjuries": "Infortuni giovanili: {count} ({matches} partite saltate)",
   "youthDevUnbanked": "Partite giovanili quest’anno: {count}, contano per la sua crescita dal prossimo dicembre",
   "youthPromoteAction": "Porta nel gruppo maggiore",
+  "youthAcademyNotInSenior": "Giocatore dell'accademia: non è convocabile in nazionale maggiore finché non lo porti nel gruppo maggiore (Statistiche › Crescita giovanile).",
   "youthPromoteDone": "Nel gruppo maggiore",
   "youthPromoteConfirm": "{name} entra per sempre nel gruppo maggiore. Può ancora giocare con le giovanili finché ne ha l’età.",
   "msgYouthGraduatesTitle": "I diplomati dell’accademia entrano nel gruppo maggiore",

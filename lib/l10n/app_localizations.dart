@@ -32475,6 +32475,12 @@ abstract class AppLocalizations {
   /// **'Move to the senior pool'**
   String get youthPromoteAction;
 
+  /// Player page, overview: an academy (depth) player who is not in the senior call-up pool until promoted; names the Stats tab and the Youth development card where the button is.
+  ///
+  /// In en, this message translates to:
+  /// **'Academy player: not in the senior call-up until you move him to the senior pool (Stats › Youth development).'**
+  String get youthAcademyNotInSenior;
+
   /// Youth teams stage 3: an academy squad player already in the senior pool.
   ///
   /// In en, this message translates to:

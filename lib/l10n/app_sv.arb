@@ -5368,6 +5368,7 @@
   "youthDevInjuries": "Ungdomsskador: {count} ({matches} missade matcher)",
   "youthDevUnbanked": "Ungdomsmatcher i år: {count}, räknas in i utvecklingen från nästa december",
   "youthPromoteAction": "Flytta till seniortruppen",
+  "youthAcademyNotInSenior": "Akademispelare: finns inte i seniortruppens uttagning förrän du flyttar honom till seniortruppen (Statistik › Ungdomsutveckling).",
   "youthPromoteDone": "I seniortruppen",
   "youthPromoteConfirm": "{name} går med i seniortruppen för gott. Han kan fortfarande spela för ungdomslagen så länge han är spelberättigad.",
   "msgYouthGraduatesTitle": "Akademiens produkter går med i seniortruppen",

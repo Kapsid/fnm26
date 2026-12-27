@@ -5368,6 +5368,7 @@
   "youthDevInjuries": "Blessures chez les jeunes : {count} ({matches} matchs manqués)",
   "youthDevUnbanked": "Matchs chez les jeunes cette année : {count}, comptés dans sa progression dès décembre prochain",
   "youthPromoteAction": "Intégrer le groupe senior",
+  "youthAcademyNotInSenior": "Joueur du centre de formation : absent des convocations senior tant que vous ne l'intégrez pas au groupe senior (Stats › Formation chez les jeunes).",
   "youthPromoteDone": "Dans le groupe senior",
   "youthPromoteConfirm": "{name} intègre le groupe senior pour de bon. Il peut encore jouer avec les équipes de jeunes tant qu’il en a l’âge.",
   "msgYouthGraduatesTitle": "Des diplômés de l’académie rejoignent le groupe senior",

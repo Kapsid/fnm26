@@ -21258,6 +21258,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get youthPromoteAction => 'انتقال به فهرست بزرگسالان';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'بازیکن آکادمی: تا او را به فهرست بزرگسالان منتقل نکنید، در دعوت بزرگسالان نیست (آمار › رشد در پایه‌ها).';
+
+  @override
   String get youthPromoteDone => 'در فهرست بزرگسالان';
 
   @override

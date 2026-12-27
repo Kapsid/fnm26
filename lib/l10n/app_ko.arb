@@ -5368,6 +5368,7 @@
   "youthDevInjuries": "유스 부상: {count}회 ({matches}경기 결장)",
   "youthDevUnbanked": "올해 유스 경기: {count}경기, 다음 12월부터 성장에 반영",
   "youthPromoteAction": "성인 대표 후보로 올리기",
+  "youthAcademyNotInSenior": "아카데미 선수: 성인 대표 후보로 올리기 전까지는 성인 대표 소집 명단에 없습니다 (기록 › 유스 성장).",
   "youthPromoteDone": "성인 대표 후보",
   "youthPromoteConfirm": "{name}은(는) 성인 대표 후보에 영구 합류합니다. 자격이 있는 동안은 유스 팀에서도 뛸 수 있습니다.",
   "msgYouthGraduatesTitle": "아카데미 졸업생, 성인 대표 후보 합류",

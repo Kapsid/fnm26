@@ -5368,6 +5368,7 @@
   "youthDevInjuries": "Accidentări la tineret: {count} (meciuri ratate: {matches})",
   "youthDevUnbanked": "Meciuri la tineret anul acesta: {count}, contează la dezvoltare din decembrie viitor",
   "youthPromoteAction": "Mută în lotul de seniori",
+  "youthAcademyNotInSenior": "Jucător de academie: nu apare la convocările seniorilor până nu îl mutați în lotul de seniori (Statistici › Dezvoltare la tineret).",
   "youthPromoteDone": "În lotul de seniori",
   "youthPromoteConfirm": "{name} intră definitiv în lotul de seniori. Poate juca în continuare la tineret cât timp este eligibil.",
   "msgYouthGraduatesTitle": "Absolvenții academiei intră în lotul de seniori",

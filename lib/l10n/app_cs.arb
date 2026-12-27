@@ -5368,6 +5368,7 @@
   "youthDevInjuries": "Mládežnická zranění: {count} (zmeškané zápasy: {matches})",
   "youthDevUnbanked": "Mládežnické zápasy letos: {count}, do vývoje se započtou od příštího prosince",
   "youthPromoteAction": "Přesunout do seniorského kádru",
+  "youthAcademyNotInSenior": "Hráč akademie: v nominaci seniorů nebude, dokud ho nepřesunete do seniorského kádru (Statistiky › Mládežnický vývoj).",
   "youthPromoteDone": "V seniorském kádru",
   "youthPromoteConfirm": "{name} se natrvalo připojí k seniorskému kádru. Za mládežnické výběry může hrát, dokud na ně věkem stačí.",
   "msgYouthGraduatesTitle": "Absolventi akademie míří do seniorského kádru",

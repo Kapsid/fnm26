@@ -5368,6 +5368,7 @@
   "youthDevInjuries": "Ozljede u mladima: {count} (propuštene utakmice: {matches})",
   "youthDevUnbanked": "Utakmice za mlade ove godine: {count}, računaju se u razvoj od sljedećeg prosinca",
   "youthPromoteAction": "Prebaci u seniorski bazen",
+  "youthAcademyNotInSenior": "Igrač akademije: nema ga u seniorskom pozivu dok ga ne prebaciš u seniorski bazen (Statistika › Razvoj u mladim reprezentacijama).",
   "youthPromoteDone": "U seniorskom bazenu",
   "youthPromoteConfirm": "{name} trajno ulazi u seniorski bazen. Za mlade reprezentacije može igrati dok ima pravo nastupa.",
   "msgYouthGraduatesTitle": "Polaznici akademije ulaze u seniorski bazen",

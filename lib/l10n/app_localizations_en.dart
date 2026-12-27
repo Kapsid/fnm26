@@ -21313,6 +21313,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get youthPromoteAction => 'Move to the senior pool';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Academy player: not in the senior call-up until you move him to the senior pool (Stats › Youth development).';
+
+  @override
   String get youthPromoteDone => 'In the senior pool';
 
   @override

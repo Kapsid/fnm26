@@ -21266,6 +21266,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get youthPromoteAction => 'Flytt til seniortroppen';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Akademispiller: er ikke med i seniortroppen før du flytter ham dit (Statistikk › Ungdomsutvikling).';
+
+  @override
   String get youthPromoteDone => 'I seniortroppen';
 
   @override

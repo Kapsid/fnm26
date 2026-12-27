@@ -21635,6 +21635,10 @@ class AppLocalizationsSr extends AppLocalizations {
   String get youthPromoteAction => 'Пребаци у сениорски избор';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Играч академије: нема га у сениорском позиву док га не пребациш у сениорски избор (Статистика › Развој у млађим селекцијама).';
+
+  @override
   String get youthPromoteDone => 'У сениорском избору';
 
   @override

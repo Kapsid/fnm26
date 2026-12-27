@@ -21680,6 +21680,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get youthPromoteAction => 'Přesunout do seniorského kádru';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Hráč akademie: v nominaci seniorů nebude, dokud ho nepřesunete do seniorského kádru (Statistiky › Mládežnický vývoj).';
+
+  @override
   String get youthPromoteDone => 'V seniorském kádru';
 
   @override

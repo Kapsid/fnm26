@@ -21549,6 +21549,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get youthPromoteAction => 'Перевести в основной резерв';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Игрок академии: его нет в вызове основной сборной, пока вы не переведёте его в основной резерв (Статистика › Развитие в молодёжке).';
+
+  @override
   String get youthPromoteDone => 'В основном резерве';
 
   @override

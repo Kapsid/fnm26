@@ -21483,6 +21483,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get youthPromoteAction => 'Przenieś do kadry seniorów';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Zawodnik akademii: nie ma go w powołaniach seniorów, dopóki nie przeniesiesz go do kadry seniorów (Statystyki › Rozwój w młodzieżówce).';
+
+  @override
   String get youthPromoteDone => 'W kadrze seniorów';
 
   @override

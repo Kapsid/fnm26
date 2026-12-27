@@ -5368,6 +5368,7 @@
   "youthDevInjuries": "ユースでの負傷: {count}回（欠場{matches}試合）",
   "youthDevUnbanked": "今年のユース出場: {count}試合（来年12月から成長に反映）",
   "youthPromoteAction": "A代表候補に加える",
+  "youthAcademyNotInSenior": "アカデミー選手: A代表候補に加えるまでA代表の招集リストには出ません（スタッツ › ユース育成）。",
   "youthPromoteDone": "A代表候補",
   "youthPromoteConfirm": "{name}はA代表候補に正式に加わる。資格がある間はユースでもプレーできる。",
   "msgYouthGraduatesTitle": "アカデミー卒業生がA代表候補に",

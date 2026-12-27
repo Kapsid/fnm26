@@ -21193,6 +21193,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get youthPromoteAction => 'A takım havuzuna al';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Akademi oyuncusu: A takım havuzuna alana kadar A takım kadrosuna çağrılamaz (İstatistik › Altyapı gelişimi).';
+
+  @override
   String get youthPromoteDone => 'A takım havuzunda';
 
   @override

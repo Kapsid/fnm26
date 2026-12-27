@@ -5368,6 +5368,7 @@
   "youthDevInjuries": "青年队伤病：{count}次（缺阵{matches}场）",
   "youthDevUnbanked": "今年青年队比赛：{count}场，从明年12月起计入成长",
   "youthPromoteAction": "升入成年队人才库",
+  "youthAcademyNotInSenior": "青训球员：移入成年队人才库前，不会出现在成年队征召名单中（数据 › 青训成长）。",
   "youthPromoteDone": "已在成年队人才库",
   "youthPromoteConfirm": "{name}将永久加入成年队人才库。只要年龄符合，他仍可为青年队出战。",
   "msgYouthGraduatesTitle": "青训毕业生加入成年队人才库",
