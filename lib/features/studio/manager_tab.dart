@@ -163,6 +163,20 @@ class _StudioManagerTabState extends ConsumerState<StudioManagerTab> {
             height: 1.5,
           ),
         ),
+        // The face first, above the outfits: who the manager is before what
+        // he wears.
+        const SizedBox(height: AppSpacing.md + 4),
+        Text(l.studioManagerFace.toUpperCase(), style: label),
+        const SizedBox(height: 10),
+        _FacePicker(
+          key: StudioManagerTab.faceKey,
+          stored: ref.watch(storedManagerFaceProvider),
+          shown: look.face,
+          perks: perks,
+          accent: accent,
+          onPick: (face) => unawaited(applyManagerFace(ref, face)),
+          onLocked: widget.onOpenSupport,
+        ),
         const SizedBox(height: AppSpacing.md + 4),
         Text(l.studioManagerOutfit.toUpperCase(), style: label),
         const SizedBox(height: 10),
@@ -367,19 +381,6 @@ class _StudioManagerTabState extends ConsumerState<StudioManagerTab> {
             ],
           ),
         ],
-        // The face last: the longest section, each part a row of its own.
-        const SizedBox(height: AppSpacing.md + 4),
-        Text(l.studioManagerFace.toUpperCase(), style: label),
-        const SizedBox(height: 10),
-        _FacePicker(
-          key: StudioManagerTab.faceKey,
-          stored: ref.watch(storedManagerFaceProvider),
-          shown: look.face,
-          perks: perks,
-          accent: accent,
-          onPick: (face) => unawaited(applyManagerFace(ref, face)),
-          onLocked: widget.onOpenSupport,
-        ),
       ],
     );
   }
