@@ -23,6 +23,7 @@ import 'package:fnm/domain/services/squad/youth_squad_selection.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/federation/federation_service.dart';
+import 'package:fnm/features/player/current_player.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 
 /// The two youth levels, U-21 first (the order squads are picked in).
@@ -166,9 +167,21 @@ youthPoolsProvider = FutureProvider.autoDispose.family<YouthPoolsState?, int>((
     released: released,
     seeded: squad.pool,
   );
+  final repo = ref.watch(playerRepositoryProvider);
+  final split = await withCoverAsRead(
+    lines.split,
+    (id) async => resolveCurrentPlayer(repo, career, id, (
+      youthBonusByCycle: await ref.watch(
+        youthBonusByCycleProvider(careerId).future,
+      ),
+      careerStartsByPlayer: await ref.watch(
+        careerDevBonusProvider(careerId).future,
+      ),
+    )),
+  );
   final kept = released.difference(lines.restored);
   return (
-    split: lines.split,
+    split: split,
     agingYears: years,
     nationId: career.nationId,
     released: kept,
@@ -235,6 +248,21 @@ youthPoolsProvider = FutureProvider.autoDispose.family<YouthPoolsState?, int>((
       );
     },
   );
+}
+
+/// [split] with each cover boy as [read] finds him by id: named, rated and
+/// at the club his own page shows, not as [PlayerLifecycle.coverBoys] drew
+/// him from whoever is in the pool today. Everyone else is left alone, and
+/// so is a cover boy [read] cannot find: the line still needs him.
+Future<YouthPoolSplit> withCoverAsRead(
+  YouthPoolSplit split,
+  Future<Player?> Function(int id) read,
+) async {
+  Future<List<Player>> each(List<Player> pool) async => [
+    for (final p in pool)
+      if (PlayerLifecycle.isCoverId(p.id)) await read(p.id) ?? p else p,
+  ];
+  return (u21: await each(split.u21), u19: await each(split.u19));
 }
 
 extension on List<Player> {
