@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/config/contact.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/layout/form_factor.dart';
@@ -448,7 +449,7 @@ class _WebEditorRow extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            l.editorWebAnother.toUpperCase(),
+            l.editorWebAnother.caps,
             style: AppTypography.labelSmall.copyWith(
               color: AppColors.onSurfaceVariant,
               letterSpacing: 1.2,

@@ -10,6 +10,7 @@ import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
@@ -442,7 +443,7 @@ String _optionName(Object? value) => value is Enum ? value.name : 'all';
 
 /// The list's look: flat dark panels, 1px lines, mono caps labels.
 abstract final class _Look {
-  static const Color silver = Color(0xFFC9CDD2);
+  static const Color silver = ThemeColor(0xFFC9CDD2, 0xFF36414C);
   static const Color line = AppColors.outlineVariant;
   static const Color panel = AppColors.surfaceContainer;
 
