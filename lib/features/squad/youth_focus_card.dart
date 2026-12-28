@@ -44,7 +44,7 @@ class YouthFocusCard extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            capsFor(l.youthFocusTitle, lang),
+            l.youthFocusTitle.capsIn(lang),
             style: AppTypography.labelSmall.copyWith(color: AppColors.primary),
           ),
           const SizedBox(height: AppSpacing.sm),

@@ -246,6 +246,54 @@ class _DesktopEnterActionState extends State<DesktopEnterAction> {
   Widget build(BuildContext context) => widget.child;
 }
 
+/// Single-letter shortcuts of one screen, such as P, S and T in a match. They
+/// work while this widget's route is the top one, no text field is being
+/// typed in and no Ctrl, Alt or ⌘ is held. A key with no action is ignored.
+class DesktopKeyActions extends StatefulWidget {
+  const DesktopKeyActions({
+    required this.actions,
+    required this.child,
+    super.key,
+  });
+
+  final Map<LogicalKeyboardKey, VoidCallback?> actions;
+  final Widget child;
+
+  @override
+  State<DesktopKeyActions> createState() => _DesktopKeyActionsState();
+}
+
+class _DesktopKeyActionsState extends State<DesktopKeyActions> {
+  @override
+  void initState() {
+    super.initState();
+    HardwareKeyboard.instance.addHandler(_onKey);
+  }
+
+  @override
+  void dispose() {
+    HardwareKeyboard.instance.removeHandler(_onKey);
+    super.dispose();
+  }
+
+  bool _onKey(KeyEvent event) {
+    if (event is! KeyDownEvent || !mounted) return false;
+    final action = widget.actions[event.logicalKey];
+    if (action == null) return false;
+    final keys = HardwareKeyboard.instance;
+    if (keys.isControlPressed || keys.isAltPressed || keys.isMetaPressed) {
+      return false;
+    }
+    if (ModalRoute.of(context)?.isCurrent == false) return false;
+    if (textFieldHasFocus()) return false;
+    action();
+    return true;
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
 /// Caps how wide the desktop app is drawn ([kDesktopMaxContentWidth]):
 /// beyond it the app sits centred between flat side bands with a 1px line
 /// on each edge, and sees only its own width (its [MediaQuery] size), so a

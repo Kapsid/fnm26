@@ -5,7 +5,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:fnm/core/theme/app_colors.dart';
+import 'package:fnm/core/theme/night_colors.dart';
 
 /// Gold confetti over the pitch after a final's whistle
 /// (`PitchScript.confettiAt`): [t] seconds since it started. Seeded, so the
@@ -18,10 +18,10 @@ class ConfettiPainter extends CustomPainter {
   final int count;
 
   static const List<Color> _golds = [
-    AppColors.medalGold,
+    NightColors.medalGold,
     Color(0xFFD9B243),
     Color(0xFFF3DD8A),
-    AppColors.medalSilver,
+    NightColors.medalSilver,
   ];
 
   @override

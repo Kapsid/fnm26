@@ -5,10 +5,10 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:fnm/core/theme/night_colors.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/core/theme/kit_design.dart';
 import 'package:fnm/domain/services/match/card_status.dart';
@@ -616,7 +616,7 @@ class ActorsPainter extends CustomPainter {
         fill: keeper
             ? (home ? PlayerToken.homeKeeper : PlayerToken.awayKeeper)
             : dress.fill,
-        trim: keeper ? AppColors.surfaceContainerLowest : dress.trim,
+        trim: keeper ? NightColors.surfaceContainerLowest : dress.trim,
         pattern: keeper ? KitPattern.plain : dress.pattern,
         number: script.actorList[m.index].shirt,
         facing: m.facing,

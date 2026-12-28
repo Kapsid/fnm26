@@ -140,6 +140,9 @@ class _Zh = AppLocalizationsZh with _SentenceCase;
 
 mixin _SentenceCase on AppLocalizations {
   @override
+  String get absenceTapForDetails => _s(super.absenceTapForDetails);
+
+  @override
   String get achMotm10Desc => _s(super.achMotm10Desc);
 
   @override
@@ -167,6 +170,9 @@ mixin _SentenceCase on AppLocalizations {
 
   @override
   String get backupCancel => _s(super.backupCancel);
+
+  @override
+  String get backupCloudListBlurb => _s(super.backupCloudListBlurb);
 
   @override
   String get backupDriveSignOut => _s(super.backupDriveSignOut);
@@ -231,6 +237,9 @@ mixin _SentenceCase on AppLocalizations {
 
   @override
   String campusProgressTo(int level) => _s(super.campusProgressTo(level));
+
+  @override
+  String get captainCurrent => _s(super.captainCurrent);
 
   @override
   String get careerBackupAll => _s(super.careerBackupAll);
@@ -459,6 +468,10 @@ mixin _SentenceCase on AppLocalizations {
   String get federationUnallocated => _s(super.federationUnallocated);
 
   @override
+  String friendliesArrangeIntro(int count) =>
+      _s(super.friendliesArrangeIntro(count));
+
+  @override
   String get friendliesAway => _s(super.friendliesAway);
 
   @override
@@ -685,6 +698,27 @@ mixin _SentenceCase on AppLocalizations {
 
   @override
   String get matchScoutWeakSlowDefence => _s(super.matchScoutWeakSlowDefence);
+
+  @override
+  String get matchSetupWarnBoth => _s(super.matchSetupWarnBoth);
+
+  @override
+  String get matchSetupWarnCaptain => _s(super.matchSetupWarnCaptain);
+
+  @override
+  String matchSetupWarnCaptainDropped(String name) =>
+      _s(super.matchSetupWarnCaptainDropped(name));
+
+  @override
+  String matchSetupWarnCaptainInjured(String name) =>
+      _s(super.matchSetupWarnCaptainInjured(name));
+
+  @override
+  String matchSetupWarnCaptainSuspended(String name) =>
+      _s(super.matchSetupWarnCaptainSuspended(name));
+
+  @override
+  String get matchSetupWarnSetPieces => _s(super.matchSetupWarnSetPieces);
 
   @override
   String matchShootoutKickMissed(String name) =>
@@ -927,6 +961,9 @@ mixin _SentenceCase on AppLocalizations {
   String get newsAfcFifthRoundBody => _s(super.newsAfcFifthRoundBody);
 
   @override
+  String get newsBackupReminderBody => _s(super.newsBackupReminderBody);
+
+  @override
   String newsNcPromotedBody(String cup) => _s(super.newsNcPromotedBody(cup));
 
   @override
@@ -967,6 +1004,9 @@ mixin _SentenceCase on AppLocalizations {
 
   @override
   String get paywallUnlocksLabel => _s(super.paywallUnlocksLabel);
+
+  @override
+  String get penaltyOrderBlurb => _s(super.penaltyOrderBlurb);
 
   @override
   String get penaltyOrderPickBlurb => _s(super.penaltyOrderPickBlurb);
@@ -1301,6 +1341,9 @@ mixin _SentenceCase on AppLocalizations {
   String get recordsRecordBook => _s(super.recordsRecordBook);
 
   @override
+  String get recordsTapOpponent => _s(super.recordsTapOpponent);
+
+  @override
   String get recordsTopScorers => _s(super.recordsTopScorers);
 
   @override
@@ -1492,6 +1535,9 @@ mixin _SentenceCase on AppLocalizations {
   String get st2PartFacilities => _s(super.st2PartFacilities);
 
   @override
+  String get stadiumsMapPickCity => _s(super.stadiumsMapPickCity);
+
+  @override
   String get statsBestAverageRating => _s(super.statsBestAverageRating);
 
   @override
@@ -1611,6 +1657,9 @@ mixin _SentenceCase on AppLocalizations {
   String tacticsMinuteTitle(int minute) => _s(super.tacticsMinuteTitle(minute));
 
   @override
+  String get tacticsNoPresetsYet => _s(super.tacticsNoPresetsYet);
+
+  @override
   String get tacticsNominationOpen => _s(super.tacticsNominationOpen);
 
   @override
@@ -1644,6 +1693,10 @@ mixin _SentenceCase on AppLocalizations {
   String get tacticsPickLeftWing => _s(super.tacticsPickLeftWing);
 
   @override
+  String tacticsPickReplacementFor(String name) =>
+      _s(super.tacticsPickReplacementFor(name));
+
+  @override
   String get tacticsPickRightBack => _s(super.tacticsPickRightBack);
 
   @override
@@ -1654,6 +1707,9 @@ mixin _SentenceCase on AppLocalizations {
 
   @override
   String get tacticsPickStriker => _s(super.tacticsPickStriker);
+
+  @override
+  String get tacticsPitchHint => _s(super.tacticsPitchHint);
 
   @override
   String get tacticsPlanMovementHeading => _s(super.tacticsPlanMovementHeading);
@@ -1692,6 +1748,9 @@ mixin _SentenceCase on AppLocalizations {
   String get tacticsSetPieceTakers => _s(super.tacticsSetPieceTakers);
 
   @override
+  String get tacticsSheetRunHint => _s(super.tacticsSheetRunHint);
+
+  @override
   String get tacticsSkillFin => _s(super.tacticsSkillFin);
 
   @override
@@ -1706,6 +1765,9 @@ mixin _SentenceCase on AppLocalizations {
 
   @override
   String get tacticsSquadLocked => _s(super.tacticsSquadLocked);
+
+  @override
+  String get tacticsSubHint => _s(super.tacticsSubHint);
 
   @override
   String tacticsSubsUsed(int used, int max) =>
@@ -1743,6 +1805,9 @@ mixin _SentenceCase on AppLocalizations {
 
   @override
   String get tacticsTacticPresets => _s(super.tacticsTacticPresets);
+
+  @override
+  String get tacticsTapSpotReplace => _s(super.tacticsTapSpotReplace);
 
   @override
   String get tacticsTeamInstructions => _s(super.tacticsTeamInstructions);
@@ -2080,6 +2145,9 @@ mixin _SentenceCase on AppLocalizations {
   String get tourSharedMapHeading => _s(super.tourSharedMapHeading);
 
   @override
+  String get tourSharedMapTapHint => _s(super.tourSharedMapTapHint);
+
+  @override
   String get tourSharedMascot => _s(super.tourSharedMascot);
 
   @override
@@ -2118,6 +2186,15 @@ mixin _SentenceCase on AppLocalizations {
 
   @override
   String get tourSharedSoon => _s(super.tourSharedSoon);
+
+  @override
+  String get tourSharedTapDrawAll => _s(super.tourSharedTapDrawAll);
+
+  @override
+  String get tourSharedTapDrawPot => _s(super.tourSharedTapDrawPot);
+
+  @override
+  String get tourSharedTapDrawTeam => _s(super.tourSharedTapDrawTeam);
 
   @override
   String get tourSharedTeamOfTournament => _s(super.tourSharedTeamOfTournament);
@@ -2426,5 +2503,5 @@ mixin _SentenceCase on AppLocalizations {
   @override
   String get youthWatchSenior => _s(super.youthWatchSenior);
 
-  String _s(String s) => s.sentenceIn(localeName);
+  String _s(String s) => s.sentenceIn(localeName).forMouse(localeName);
 }

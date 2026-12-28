@@ -24,7 +24,7 @@ import 'dart:ui' show PointMode;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
-import 'package:fnm/core/theme/app_colors.dart';
+import 'package:fnm/core/theme/night_colors.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/stadium/daylight.dart';
 import 'package:fnm/domain/services/match/stadium/ground_look.dart';
@@ -503,7 +503,7 @@ class GoalNetPainter extends CustomPainter {
         projection.toScreenOpen(x0 + dir * d, y, z);
     final old = style == GoalStyle.oldGround;
     final face = gold
-        ? AppColors.medalGold
+        ? NightColors.medalGold
         : old
         ? const Color(0xFFE6E0CF)
         : const Color(0xFFF2F4F3);
@@ -513,9 +513,10 @@ class GoalNetPainter extends CustomPainter {
     _support
       ..strokeWidth = math.max(0.8, 0.06 * ppm)
       ..color = _modulate(
-        (gold ? AppColors.medalGold : AppColors.onSurfaceVariant).withValues(
-          alpha: 0.75,
-        ),
+        (gold ? NightColors.medalGold : NightColors.onSurfaceVariant)
+            .withValues(
+              alpha: 0.75,
+            ),
         half,
       );
     for (final y in [yf, yn]) {

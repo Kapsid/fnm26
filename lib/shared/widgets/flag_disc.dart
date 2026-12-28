@@ -48,7 +48,10 @@ class FlagDisc extends StatelessWidget {
                   width: highlighted ? 2 : 1,
                 ),
               ),
-              child: CountryFlag(code),
+              // No nation chosen yet: an empty plate, not a black one.
+              child: code == '??'
+                  ? const ColoredBox(color: AppColors.surfaceContainerHigh)
+                  : CountryFlag(code),
             ),
           ),
         ),

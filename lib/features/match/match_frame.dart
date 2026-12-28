@@ -691,17 +691,20 @@ class MatchControlBar extends StatelessWidget {
                 iconSize: 30,
                 style: IconButton.styleFrom(
                   backgroundColor: SilverInk.active,
-                  foregroundColor: AppColors.primaryFixed,
+                  foregroundColor: NightColors.primaryFixed,
                 ),
                 icon: Icon(
                   playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
                 ),
+                // The desktop game's shortcuts, named on their keys.
+                tooltip: AppLook.desktop ? 'P' : null,
                 onPressed: onPlayPause,
               ),
             ),
             gap,
             _PillButton(
               onTap: onSpeed,
+              tooltip: AppLook.desktop ? 'S' : null,
               tight: narrow,
               child: Text(
                 '$speed×',
@@ -720,6 +723,7 @@ class MatchControlBar extends StatelessWidget {
               _PillButton(
                 expand: true,
                 onTap: open,
+                tooltip: AppLook.desktop ? 'T' : null,
                 alert: tired,
                 child: MatchTacticsPillContent(
                   showIcon: !narrow,

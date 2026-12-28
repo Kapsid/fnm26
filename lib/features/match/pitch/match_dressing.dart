@@ -4,7 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:ui' show Color;
 
-import 'package:fnm/core/theme/app_colors.dart';
+import 'package:fnm/core/theme/night_colors.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 
@@ -18,17 +18,17 @@ class MatchDressing {
 
   static const MatchDressing none = MatchDressing._(
     DressingKind.none,
-    AppColors.primary,
+    NightColors.primary,
   );
 
   /// A finals tournament, in [colour] (or the app's own silver accent).
-  const MatchDressing.tournament([Color colour = AppColors.primary])
+  const MatchDressing.tournament([Color colour = NightColors.primary])
     : this._(DressingKind.tournament, colour);
 
   /// The final: gold.
   static const MatchDressing theFinal = MatchDressing._(
     DressingKind.theFinal,
-    AppColors.medalGold,
+    NightColors.medalGold,
   );
 
   final DressingKind kind;
@@ -56,7 +56,7 @@ class MatchDressing {
         if (round != null && round.endsWith('FINAL')) {
           return theFinal;
         }
-        return MatchDressing.tournament(colour ?? AppColors.primary);
+        return MatchDressing.tournament(colour ?? NightColors.primary);
       // A regional cup in its own colour (the Gulf's sand, Southeast Asia's
       // green, Southern Africa's sunset amber), its final, either leg, in
       // gold.

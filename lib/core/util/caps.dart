@@ -84,8 +84,9 @@ extension LocaleCaps on String {
         final word = m[0]!;
         final opens = first;
         first = false;
-        // A letter on its own at the end is a name: Group C.
-        final letter = word.length == 1 && m.end == length;
+        // A letter on its own that closes a phrase is a name: Group C.
+        final rest = substring(m.end).trimLeft();
+        final letter = word.length == 1 && (rest.isEmpty || rest[0] == '·');
         if (letter || _kept.hasMatch(word)) return word;
         final lower = languageCode == 'tr'
             ? word.replaceAll('I', 'ı').replaceAll('İ', 'i').toLowerCase()
@@ -100,4 +101,16 @@ extension LocaleCaps on String {
   static final RegExp _kept = RegExp(
     r'\d|^[B-DF-HJ-NP-TV-XZ]{2}$|(^|-)XI$|^MVP$',
   );
+
+  /// A hint written for a finger, for a mouse: "Tap a player" reads "Click a
+  /// player" on the desktop game. The languages whose word for it is a tap
+  /// and nothing else; the rest use one word for both.
+  String forMouse(String languageCode) => switch (languageCode) {
+    'en' => replaceAll(
+      RegExp(r'\bTap\b'),
+      'Click',
+    ).replaceAll(RegExp(r'\btap\b'), 'click'),
+    'cs' => replaceAll('Klepn', 'Klikn').replaceAll('klepn', 'klikn'),
+    _ => this,
+  };
 }

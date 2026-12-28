@@ -6,7 +6,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
-import 'package:fnm/core/theme/app_colors.dart';
+import 'package:fnm/core/theme/night_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/services/match/card_status.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
@@ -177,8 +177,8 @@ class PitchCalloutPainter extends CustomPainter {
   /// The plate's colours: the app's darkest surface, its outline, the
   /// woodwork's mark in the pitch lines' white.
   static const Color plate = Color(0xEB101317);
-  static const Color edge = AppColors.outlineVariant;
-  static const Color ink = AppColors.onSurface;
+  static const Color edge = NightColors.outlineVariant;
+  static const Color ink = NightColors.onSurface;
   static const Color frameLit = Color(0xFFF3F4F1);
 
   static const double _margin = 8, _padX = 7, _padY = 4, _icon = 11;

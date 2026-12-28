@@ -20,7 +20,7 @@ import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:fnm/core/theme/app_colors.dart';
+import 'package:fnm/core/theme/night_colors.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/core/theme/kit_design.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
@@ -799,7 +799,7 @@ class ShootoutPainter extends CustomPainter {
         Offset(w, roofY - 2),
         Paint()
           ..strokeWidth = 1
-          ..color = AppColors.primary.withValues(alpha: 0.35),
+          ..color = NightColors.primary.withValues(alpha: 0.35),
       );
     // The front wall under the first row.
     final wall = Path()

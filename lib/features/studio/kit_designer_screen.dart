@@ -8,6 +8,7 @@ import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/features/studio/kits_tab.dart';
 import 'package:fnm/features/studio/studio_screen.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -57,7 +58,9 @@ class KitDesignerScreen extends ConsumerWidget {
                   child: Align(
                     alignment: Alignment.topCenter,
                     child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 560),
+                      constraints: BoxConstraints(
+                        maxWidth: AppLook.desktop ? 1280 : 560,
+                      ),
                       child: tab,
                     ),
                   ),

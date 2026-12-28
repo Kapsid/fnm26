@@ -27,6 +27,7 @@ void main() {
     for (final MapEntry(:key, :value) in arb.entries) {
       if (key.startsWith('@') || value is! String) continue;
       if (inCapitals(value)) keys.add(key);
+      if (arb['@@locale'] == 'en' && _tap.hasMatch(value)) keys.add(key);
     }
   }
   final base = File('lib/l10n/app_localizations.dart').readAsStringSync();
@@ -63,7 +64,10 @@ void main() {
       '  @override\n  String $key($params) => _s(super.$key($names));\n',
     );
   }
-  out.write('  String _s(String s) => s.sentenceIn(localeName);\n}\n');
+  out.write(
+    '  String _s(String s) =>\n'
+    '      s.sentenceIn(localeName).forMouse(localeName);\n}\n',
+  );
   File('lib/l10n/desktop_localizations.dart').writeAsStringSync('$out');
   stdout.writeln('${keys.length} strings, ${locales.length} languages');
 }
@@ -77,6 +81,9 @@ bool inCapitals(String value) {
       words != words.toLowerCase() &&
       RegExp(r'\p{L}', unicode: true).allMatches(words).length >= 4;
 }
+
+/// A hint that tells the player to tap something.
+final RegExp _tap = RegExp(r'\b[Tt]ap\b');
 
 String _name(String locale) => locale[0].toUpperCase() + locale.substring(1);
 

@@ -10,7 +10,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fnm/core/theme/app_colors.dart';
+import 'package:fnm/core/theme/night_colors.dart';
 import 'package:fnm/core/util/text_variety.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
 import 'package:fnm/domain/services/match/pitch/match_officials.dart';
@@ -1073,7 +1073,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
         // Waiting to re-bake: the picture as baked, scaled to the new size.
         final drawSize = current || looks == null ? size : looks.size;
         return ColoredBox(
-          color: AppColors.surfaceContainerLowest,
+          color: NightColors.surfaceContainerLowest,
           child: Stack(
             fit: StackFit.expand,
             children: [

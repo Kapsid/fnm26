@@ -1309,6 +1309,7 @@ class _MomentumBar extends StatelessWidget {
     required this.awayCode,
     required this.homeColor,
     required this.awayColor,
+    this.onDark = false,
   });
 
   final double homePercent; // 0..100
@@ -1321,6 +1322,9 @@ class _MomentumBar extends StatelessWidget {
   /// nothing about who was who.
   final Color homeColor;
   final Color awayColor;
+
+  /// On the picture's black board, whatever the look of the game around it.
+  final bool onDark;
 
   static const _duration = Duration(milliseconds: 450);
   static const Curve _curve = Curves.easeOutCubic;
@@ -1341,6 +1345,10 @@ class _MomentumBar extends StatelessWidget {
     final leaningHome = h >= 0.5;
     final homeC = homeColor;
     final awayC = awayColor;
+    final ink = onDark ? NightColors.onSurface : AppColors.onSurface;
+    final quiet = onDark
+        ? NightColors.onSurfaceVariant
+        : AppColors.onSurfaceVariant;
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.marginMobile,
@@ -1359,16 +1367,19 @@ class _MomentumBar extends StatelessWidget {
               Text(
                 '$homePct%',
                 style: AppTypography.labelMedium.copyWith(
-                  color: leaningHome ? homeC : AppColors.onSurfaceVariant,
+                  color: leaningHome ? homeC : quiet,
                 ),
               ),
               const Spacer(),
-              Text(l.matchMomentum, style: AppTypography.labelSmall),
+              Text(
+                l.matchMomentum,
+                style: AppTypography.labelSmall.copyWith(color: ink),
+              ),
               const Spacer(),
               Text(
                 '${100 - homePct}%',
                 style: AppTypography.labelMedium.copyWith(
-                  color: leaningHome ? AppColors.onSurfaceVariant : awayC,
+                  color: leaningHome ? quiet : awayC,
                 ),
               ),
               const SizedBox(width: AppSpacing.xs),
@@ -1421,7 +1432,7 @@ class _MomentumBar extends StatelessWidget {
                         width: 3,
                         height: double.infinity,
                         decoration: BoxDecoration(
-                          color: AppColors.onSurface,
+                          color: ink,
                           borderRadius: AppRadii.smAll,
                           boxShadow: [
                             BoxShadow(

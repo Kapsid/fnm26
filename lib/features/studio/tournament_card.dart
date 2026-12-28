@@ -893,8 +893,7 @@ class TournamentCardBack extends StatelessWidget {
                     ],
                     Expanded(
                       child: Text(
-                        '${l.studioCardsCareer} · ${cardCareerText(c)}'
-                            .caps,
+                        '${l.studioCardsCareer} · ${cardCareerText(c)}'.caps,
                         key: careerKey,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,

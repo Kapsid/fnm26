@@ -296,7 +296,7 @@ extension _StadiumFeatures on StadiumPainter {
           (t) => _standPoint(s, t, o, z),
           (t) => _standPoint(s, t, o, z + 0.9),
         ),
-        Paint()..color = AppColors.surfaceContainerHigh,
+        Paint()..color = NightColors.surfaceContainerHigh,
       )
       ..drawPath(
         StadiumPainter._line((t) => _standPoint(s, t, o, z + 0.9)),
@@ -589,7 +589,7 @@ extension _StadiumFeatures on StadiumPainter {
   }
 
   Color get _accent =>
-      dressing.isFinal ? AppColors.medalGold : AppColors.primary;
+      dressing.isFinal ? NightColors.medalGold : NightColors.primary;
 
   /// The height of the far stand's roof line, metres.
   double get _farRoofTop {
@@ -621,7 +621,7 @@ extension _StadiumFeatures on StadiumPainter {
 
         final cable = Paint()
           ..strokeWidth = 0.5
-          ..color = AppColors.outline.withValues(alpha: 0.6);
+          ..color = NightColors.outline.withValues(alpha: 0.6);
         for (var i = 1; i < 14; i++) {
           final t = i / 14;
           final a = at(t);
@@ -698,10 +698,10 @@ extension _StadiumFeatures on StadiumPainter {
     for (final (x, y) in StadiumPainter.towers) {
       final ppm = _ppm(y);
       final leg = Paint()
-        ..color = AppColors.outlineVariant
+        ..color = NightColors.outlineVariant
         ..strokeWidth = math.max(0.7, ppm * 0.22);
       final brace = Paint()
-        ..color = AppColors.outlineVariant.withValues(alpha: 0.8)
+        ..color = NightColors.outlineVariant.withValues(alpha: 0.8)
         ..strokeWidth = math.max(0.4, ppm * 0.1);
       Offset at(double side, double z) {
         final spread = 1.3 - 0.9 * z / h;
