@@ -45,18 +45,28 @@ class FanMoodRow extends StatelessWidget {
     required this.band,
     required this.label,
     this.detail,
+    this.plain = false,
     super.key,
   });
 
   final FanMoodBand band;
   final String label;
 
+  /// Drawn in the sans, and coloured only when the fans are unhappy: the
+  /// match preview's venue card.
+  final bool plain;
+
   /// A second, quieter line under it (what the mood does to the money).
   final String? detail;
 
   @override
   Widget build(BuildContext context) {
-    final color = fanMoodColor(band);
+    final color = !plain
+        ? fanMoodColor(band)
+        : switch (band) {
+            FanMoodBand.furious || FanMoodBand.restless => AppColors.warning,
+            _ => AppColors.onSurfaceVariant,
+          };
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -68,7 +78,11 @@ class FanMoodRow extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: AppTypography.labelMedium.copyWith(color: color),
+                style:
+                    (plain
+                            ? AppTypography.plainSmall
+                            : AppTypography.labelMedium)
+                        .copyWith(color: color),
               ),
               if (detail != null)
                 Text(

@@ -88,7 +88,7 @@ class _MatchPreviewTabletLayout extends ConsumerWidget {
                     Expanded(
                       child: Text(
                         screenHost.stageLabel ??
-                            MatchStage.label(
+                            MatchStage.labelPlain(
                               l10n,
                               p.fixture,
                               conf:
@@ -100,7 +100,7 @@ class _MatchPreviewTabletLayout extends ConsumerWidget {
                             ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TabletText.barMeta.copyWith(
+                        style: AppTypography.plainMedium.copyWith(
                           color: p.hosted ? accent : AppColors.primary,
                         ),
                       ),
@@ -142,7 +142,6 @@ class _MatchPreviewTabletLayout extends ConsumerWidget {
                             Expanded(
                               child: ListView(
                                 children: [
-                                  ...p.venue(),
                                   if (p.career)
                                     p.briefing(capitals: true)
                                   else
@@ -151,9 +150,7 @@ class _MatchPreviewTabletLayout extends ConsumerWidget {
                                     const SizedBox(height: AppSpacing.lg),
                                     p.headToHead(),
                                   ],
-                                  const SizedBox(height: AppSpacing.lg),
-                                  p.groundTitle(),
-                                  const SizedBox(height: AppSpacing.sm),
+                                  const SizedBox(height: AppSpacing.md),
                                   p.ground(),
                                 ],
                               ),

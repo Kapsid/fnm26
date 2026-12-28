@@ -9,7 +9,7 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
-  String get matchPreviewTitle => 'PRE-PARTITA';
+  String get matchPreviewTitle => 'Pre-partita';
 
   @override
   String get matchKickOff => 'Calcio d\'inizio';
@@ -18,10 +18,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get matchTactics => 'Tattica';
 
   @override
-  String get matchYourXi => 'I TUOI 11';
+  String get matchYourXi => 'I tuoi 11';
 
   @override
-  String get matchHeadToHead => 'PRECEDENTI';
+  String get matchHeadToHead => 'Precedenti';
 
   @override
   String matchCouldNotLoad(String error) {
@@ -72,16 +72,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get matchDossierTitle => 'Rapporto osservatori';
 
   @override
-  String get matchDossierForm => 'FORMA';
+  String get matchDossierForm => 'Forma';
 
   @override
   String get matchDossierNoGames => 'Nessuna partita recente';
 
   @override
-  String get matchDossierKeyMen => 'UOMINI CHIAVE';
+  String get matchDossierKeyMen => 'Uomini chiave';
 
   @override
-  String get matchDossierHowTheyPlay => 'COME GIOCANO';
+  String get matchDossierHowTheyPlay => 'Come giocano';
 
   @override
   String matchScoutFormation1(String formation) {
@@ -491,7 +491,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get matchPreviewAllMeetings => 'Tutti i precedenti';
 
   @override
-  String get recordsMeetings => 'PRECEDENTI';
+  String get recordsMeetings => 'Precedenti';
+
+  @override
+  String get recordsResultWon => 'Vittoria';
+
+  @override
+  String get recordsResultDrawn => 'Pareggio';
+
+  @override
+  String get recordsResultLost => 'Sconfitta';
 
   @override
   String get recordsLegends => 'LEGGENDE';
@@ -7063,7 +7072,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get matchSoldOut => 'TUTTO ESAURITO';
+  String get matchSoldOut => 'Tutto esaurito';
 
   @override
   String matchAttendanceOf(String attendance, String capacity) {
@@ -7071,7 +7080,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get matchGroundTitle => 'STADIO';
+  String get matchGroundTitle => 'Stadio';
 
   @override
   String get absenceInjured => 'Infortunato';
@@ -7222,7 +7231,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get pressNoEffect => 'Nessuno ci dà troppo peso';
 
   @override
-  String get matchNeutralGround => 'CAMPO NEUTRO';
+  String get matchNeutralGround => 'Campo neutro';
 
   @override
   String get matchExtraTimeAhead => 'SUPPLEMENTARI';
@@ -9671,7 +9680,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tacticsUndoLastChange => 'Annulla l\'ultima modifica';
 
   @override
-  String get matchStrengthTitle => 'COSA INFLUISCE SULLA SQUADRA';
+  String get matchStrengthTitle => 'Cosa influisce sulla squadra';
 
   @override
   String get strengthFactorFamiliarity => 'Assetto assimilato';

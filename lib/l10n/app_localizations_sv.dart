@@ -9,7 +9,7 @@ class AppLocalizationsSv extends AppLocalizations {
   AppLocalizationsSv([String locale = 'sv']) : super(locale);
 
   @override
-  String get matchPreviewTitle => 'MATCHFÖRHANDSTITT';
+  String get matchPreviewTitle => 'Matchförhandstitt';
 
   @override
   String get matchKickOff => 'Avspark';
@@ -18,10 +18,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get matchTactics => 'Taktik';
 
   @override
-  String get matchYourXi => 'DIN STARTELVA';
+  String get matchYourXi => 'Din startelva';
 
   @override
-  String get matchHeadToHead => 'INBÖRDES MÖTEN';
+  String get matchHeadToHead => 'Inbördes möten';
 
   @override
   String matchCouldNotLoad(String error) {
@@ -72,16 +72,16 @@ class AppLocalizationsSv extends AppLocalizations {
   String get matchDossierTitle => 'Scoutrapport';
 
   @override
-  String get matchDossierForm => 'FORM';
+  String get matchDossierForm => 'Form';
 
   @override
   String get matchDossierNoGames => 'Inga senaste matcher';
 
   @override
-  String get matchDossierKeyMen => 'NYCKELSPELARE';
+  String get matchDossierKeyMen => 'Nyckelspelare';
 
   @override
-  String get matchDossierHowTheyPlay => 'SÅ SPELAR DE';
+  String get matchDossierHowTheyPlay => 'Så spelar de';
 
   @override
   String matchScoutFormation1(String formation) {
@@ -482,7 +482,16 @@ class AppLocalizationsSv extends AppLocalizations {
   String get matchPreviewAllMeetings => 'Alla möten';
 
   @override
-  String get recordsMeetings => 'MÖTEN';
+  String get recordsMeetings => 'Möten';
+
+  @override
+  String get recordsResultWon => 'Vinst';
+
+  @override
+  String get recordsResultDrawn => 'Oavgjort';
+
+  @override
+  String get recordsResultLost => 'Förlust';
 
   @override
   String get recordsLegends => 'LEGENDER';
@@ -7018,7 +7027,7 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get matchSoldOut => 'SLUTSÅLT';
+  String get matchSoldOut => 'Slutsålt';
 
   @override
   String matchAttendanceOf(String attendance, String capacity) {
@@ -7026,7 +7035,7 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get matchGroundTitle => 'ARENA';
+  String get matchGroundTitle => 'Arena';
 
   @override
   String get absenceInjured => 'Skadad';
@@ -7177,7 +7186,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get pressNoEffect => 'Ingen läser in så mycket i det';
 
   @override
-  String get matchNeutralGround => 'NEUTRAL';
+  String get matchNeutralGround => 'Neutral';
 
   @override
   String get matchExtraTimeAhead => 'FÖRLÄNGNING';
@@ -9622,7 +9631,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get tacticsUndoLastChange => 'Ångra senaste ändring';
 
   @override
-  String get matchStrengthTitle => 'VAD SOM PÅVERKAR LAGET';
+  String get matchStrengthTitle => 'Vad som påverkar laget';
 
   @override
   String get strengthFactorFamiliarity => 'Inövad formation';

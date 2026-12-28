@@ -9,7 +9,7 @@ class AppLocalizationsHu extends AppLocalizations {
   AppLocalizationsHu([String locale = 'hu']) : super(locale);
 
   @override
-  String get matchPreviewTitle => 'MECCSELŐZETES';
+  String get matchPreviewTitle => 'Meccselőzetes';
 
   @override
   String get matchKickOff => 'Kezdőrúgás';
@@ -18,10 +18,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get matchTactics => 'Taktika';
 
   @override
-  String get matchYourXi => 'A KEZDŐCSAPATOD';
+  String get matchYourXi => 'A kezdőcsapatod';
 
   @override
-  String get matchHeadToHead => 'EGYMÁS ELLEN';
+  String get matchHeadToHead => 'Egymás ellen';
 
   @override
   String matchCouldNotLoad(String error) {
@@ -66,16 +66,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get matchDossierTitle => 'Megfigyelői jelentés';
 
   @override
-  String get matchDossierForm => 'FORMA';
+  String get matchDossierForm => 'Forma';
 
   @override
   String get matchDossierNoGames => 'Nincs friss mérkőzés';
 
   @override
-  String get matchDossierKeyMen => 'KULCSEMBEREK';
+  String get matchDossierKeyMen => 'Kulcsemberek';
 
   @override
-  String get matchDossierHowTheyPlay => 'JÁTÉKSTÍLUS';
+  String get matchDossierHowTheyPlay => 'Játékstílus';
 
   @override
   String matchScoutFormation1(String formation) {
@@ -482,7 +482,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get matchPreviewAllMeetings => 'Összes találkozó';
 
   @override
-  String get recordsMeetings => 'TALÁLKOZÓK';
+  String get recordsMeetings => 'Találkozók';
+
+  @override
+  String get recordsResultWon => 'Győzelem';
+
+  @override
+  String get recordsResultDrawn => 'Döntetlen';
+
+  @override
+  String get recordsResultLost => 'Vereség';
 
   @override
   String get recordsLegends => 'LEGENDÁK';
@@ -6984,7 +6993,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get matchSoldOut => 'TELT HÁZ';
+  String get matchSoldOut => 'Telt ház';
 
   @override
   String matchAttendanceOf(String attendance, String capacity) {
@@ -6992,7 +7001,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get matchGroundTitle => 'HELYSZÍN';
+  String get matchGroundTitle => 'Helyszín';
 
   @override
   String get absenceInjured => 'Sérült';
@@ -7137,7 +7146,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pressNoEffect => 'Senki sem tulajdonít neki nagy jelentőséget';
 
   @override
-  String get matchNeutralGround => 'SEMLEGES';
+  String get matchNeutralGround => 'Semleges';
 
   @override
   String get matchExtraTimeAhead => 'HOSSZABBÍTÁS';
@@ -9568,7 +9577,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get tacticsUndoLastChange => 'Utolsó csere visszavonása';
 
   @override
-  String get matchStrengthTitle => 'MI MOZGATJA A CSAPATOT';
+  String get matchStrengthTitle => 'Mi mozgatja a csapatot';
 
   @override
   String get strengthFactorFamiliarity => 'Begyakorolt felállás';

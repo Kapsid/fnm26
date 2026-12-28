@@ -649,9 +649,9 @@ void main() {
         ),
       );
       expect(find.text('NED 2–1 ENG'), findsOneWidget);
-      expect(find.text('1ST LEG'), findsOneWidget);
+      expect(find.text('1st leg'), findsOneWidget);
       expect(
-        find.text('LEVEL ON AGGREGATE: EXTRA TIME, THEN PENALTIES'),
+        find.text('Level on aggregate: extra time, then penalties'),
         findsOneWidget,
       );
     });
@@ -705,7 +705,7 @@ void main() {
         width: 320,
         scale: 2,
       );
-      final label = tester.getRect(find.text('1ST LEG'));
+      final label = tester.getRect(find.text('1st leg'));
       final score = tester.getRect(find.byKey(MatchFirstLegPanel.scoreKey));
       expect(score.top, greaterThanOrEqualTo(label.bottom));
       expectWhole(find.byKey(MatchFirstLegPanel.scoreKey), 'the score');

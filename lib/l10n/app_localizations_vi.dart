@@ -9,7 +9,7 @@ class AppLocalizationsVi extends AppLocalizations {
   AppLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
-  String get matchPreviewTitle => 'NHẬN ĐỊNH TRẬN ĐẤU';
+  String get matchPreviewTitle => 'Nhận định trận đấu';
 
   @override
   String get matchKickOff => 'Giao bóng';
@@ -18,10 +18,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get matchTactics => 'Chiến thuật';
 
   @override
-  String get matchYourXi => 'ĐỘI HÌNH CỦA BẠN';
+  String get matchYourXi => 'Đội hình của bạn';
 
   @override
-  String get matchHeadToHead => 'ĐỐI ĐẦU';
+  String get matchHeadToHead => 'Đối đầu';
 
   @override
   String matchCouldNotLoad(String error) {
@@ -66,16 +66,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get matchDossierTitle => 'Báo cáo tuyển trạch';
 
   @override
-  String get matchDossierForm => 'PHONG ĐỘ';
+  String get matchDossierForm => 'Phong độ';
 
   @override
   String get matchDossierNoGames => 'Chưa có trận gần đây';
 
   @override
-  String get matchDossierKeyMen => 'TRỤ CỘT';
+  String get matchDossierKeyMen => 'Trụ cột';
 
   @override
-  String get matchDossierHowTheyPlay => 'LỐI CHƠI';
+  String get matchDossierHowTheyPlay => 'Lối chơi';
 
   @override
   String matchScoutFormation1(String formation) {
@@ -477,7 +477,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get matchPreviewAllMeetings => 'Tất cả các lần gặp';
 
   @override
-  String get recordsMeetings => 'CÁC LẦN GẶP';
+  String get recordsMeetings => 'Các lần gặp';
+
+  @override
+  String get recordsResultWon => 'Thắng';
+
+  @override
+  String get recordsResultDrawn => 'Hòa';
+
+  @override
+  String get recordsResultLost => 'Thua';
 
   @override
   String get recordsLegends => 'HUYỀN THOẠI';
@@ -6961,7 +6970,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get matchSoldOut => 'HẾT VÉ';
+  String get matchSoldOut => 'Hết vé';
 
   @override
   String matchAttendanceOf(String attendance, String capacity) {
@@ -6969,7 +6978,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get matchGroundTitle => 'SÂN ĐẤU';
+  String get matchGroundTitle => 'Sân đấu';
 
   @override
   String get absenceInjured => 'Chấn thương';
@@ -7114,7 +7123,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pressNoEffect => 'Chẳng ai để tâm nhiều';
 
   @override
-  String get matchNeutralGround => 'TRUNG LẬP';
+  String get matchNeutralGround => 'Trung lập';
 
   @override
   String get matchExtraTimeAhead => 'HIỆP PHỤ';
@@ -9494,7 +9503,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tacticsUndoLastChange => 'Hoàn tác thay đổi cuối';
 
   @override
-  String get matchStrengthTitle => 'ĐIỀU ĐANG TÁC ĐỘNG ĐẾN ĐỘI';
+  String get matchStrengthTitle => 'Điều đang tác động đến đội';
 
   @override
   String get strengthFactorFamiliarity => 'Sơ đồ đã tập kỹ';

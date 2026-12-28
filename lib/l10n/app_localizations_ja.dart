@@ -445,6 +445,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get recordsMeetings => '対戦履歴';
 
   @override
+  String get recordsResultWon => '勝ち';
+
+  @override
+  String get recordsResultDrawn => '引き分け';
+
+  @override
+  String get recordsResultLost => '負け';
+
+  @override
   String get recordsLegends => 'レジェンド';
 
   @override

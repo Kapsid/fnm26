@@ -425,10 +425,8 @@ class _RivalryPreviewStripState extends ConsumerState<RivalryPreviewStrip> {
         const Duration(days: 1),
       ),
     );
-    final caption = AppTypography.labelSmall.copyWith(
-      fontFamily: AppFonts.mono,
+    final caption = AppTypography.plainSmall.copyWith(
       color: AppColors.onSurfaceVariant,
-      letterSpacing: 0.8,
     );
     return Padding(
       key: RivalryPreviewStrip.stripKey,
@@ -439,7 +437,7 @@ class _RivalryPreviewStripState extends ConsumerState<RivalryPreviewStrip> {
           TierBadge(rivalry.tier),
           if (lastWord != null) ...[
             const SizedBox(height: AppSpacing.xs),
-            Text(l.rivalryLastWord.capsIn(l.localeName), style: caption),
+            Text(l.rivalryLastWord, style: caption),
             Text(
               lastWord,
               key: RivalryPreviewStrip.lastWordKey,
@@ -467,13 +465,11 @@ class _RivalryPreviewStripState extends ConsumerState<RivalryPreviewStrip> {
                 _GestureButton(
                   key: RivalryPreviewStrip.praiseKey,
                   label: l.rivalryGesturePraise,
-                  color: AppColors.positive,
                   onTap: _busy ? null : () => _gesture(TieKind.praise),
                 ),
                 _GestureButton(
                   key: RivalryPreviewStrip.mindGamesKey,
                   label: l.rivalryGestureMindGames,
-                  color: AppColors.error,
                   onTap: _busy ? null : () => _gesture(TieKind.mindGames),
                 ),
               ],
@@ -487,18 +483,15 @@ class _RivalryPreviewStripState extends ConsumerState<RivalryPreviewStrip> {
 class _GestureButton extends StatelessWidget {
   const _GestureButton({
     required this.label,
-    required this.color,
     required this.onTap,
     super.key,
   });
 
   final String label;
-  final Color color;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
     return InkWell(
       onTap: onTap,
       borderRadius: AppRadii.smAll,
@@ -509,16 +502,14 @@ class _GestureButton extends StatelessWidget {
           vertical: 6,
         ),
         decoration: BoxDecoration(
-          border: Border.all(color: color.withValues(alpha: 0.7)),
+          border: Border.all(color: AppColors.outlineVariant),
           borderRadius: AppRadii.smAll,
         ),
         child: Text(
-          label.capsIn(l.localeName),
-          style: AppTypography.labelSmall.copyWith(
-            fontFamily: AppFonts.mono,
-            color: color,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0.6,
+          label,
+          style: AppTypography.plainSmall.copyWith(
+            color: AppColors.primary,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),

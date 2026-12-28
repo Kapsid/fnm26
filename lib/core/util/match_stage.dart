@@ -361,6 +361,44 @@ abstract final class MatchStage {
     int? year,
   }) => _label(l, f, false, conf, year);
 
+  /// [label] in ordinary writing, for the match preview's headline: the
+  /// competition by its name and the round in its short form ("Continental
+  /// Cup Qualifying · MD 1", "World Championship Finals · QF"). The long
+  /// round names are translated in capitals only.
+  static String labelPlain(
+    AppLocalizations l,
+    Fixture f, {
+    Confederation? conf,
+  }) {
+    final round = f.round;
+    final cup = round == 'FRIENDLY'
+        ? FriendlyTournamentLabels.of(f.competitionId)
+        : null;
+    if (cup != null) {
+      final stage = switch (FriendlyTournamentLabels.stageOf(f)) {
+        FriendlyCupStage.quarterFinal => l.matchTinyQuarterFinal,
+        FriendlyCupStage.semiFinal => l.matchTinySemiFinal,
+        FriendlyCupStage.thirdPlace => l.matchTinyThirdPlace,
+        FriendlyCupStage.finalMatch => l.matchTinyFinal,
+        _ => l.matchStageMatchday(f.matchday),
+      };
+      return '${withYear(cup, ContinentalEditionYears.of(f.competitionId))}'
+          ' · $stage';
+    }
+    final name = category(
+      l,
+      round,
+      conf: conf,
+      competitionId: f.competitionId,
+    );
+    return switch (round) {
+      'FRIENDLY' || 'FFINAL' || 'GROUP' || 'CGROUP' || 'NGROUP' || 'NL' => name,
+      null || 'CQ' => '$name · ${l.matchStageMatchday(f.matchday)}',
+      _ when RegionalCups.isGroupRound(round) => name,
+      _ => '$name · ${ladderLabel(l, round)}',
+    };
+  }
+
   /// [name] with the edition's [year] after it ("Nations Championship
   /// 2028"): as it is when [year] is null or [name] already carries a
   /// year of its own.

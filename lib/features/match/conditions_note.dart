@@ -104,7 +104,7 @@ class ConditionsNote extends StatelessWidget {
                   Expanded(
                     child: Text(
                       text,
-                      style: AppTypography.labelSmall.copyWith(
+                      style: AppTypography.plainSmall.copyWith(
                         color: AppColors.onSurfaceVariant,
                       ),
                     ),

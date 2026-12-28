@@ -17,7 +17,12 @@ import 'package:fnm/shared/widgets/widgets.dart';
 /// Lively", with five small bars filled to the [level] (see
 /// [MatchAtmosphere]). Flat: no gradient, no glow.
 class AtmosphereLine extends StatelessWidget {
-  const AtmosphereLine({required this.ground, required this.level, super.key});
+  const AtmosphereLine({
+    required this.ground,
+    required this.level,
+    this.showCrowd = true,
+    super.key,
+  });
 
   /// The key of the line.
   static const Key lineKey = Key('match.atmosphereLine');
@@ -26,6 +31,10 @@ class AtmosphereLine extends StatelessWidget {
 
   /// The match's atmosphere before kick-off, 0..1.
   final double level;
+
+  /// Whether the crowd is named before the atmosphere. Not on the match
+  /// preview's venue card, whose own line already counts it.
+  final bool showCrowd;
 
   /// [band] in a word.
   static String label(AppLocalizations l, AtmosphereBand band) =>
@@ -50,9 +59,7 @@ class AtmosphereLine extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final band = MatchAtmosphere.band(level);
     final lit = band.index + 1;
-    final colour = band.index >= AtmosphereBand.roaring.index
-        ? AppColors.positive
-        : AppColors.primary;
+    const colour = AppColors.primary;
     return Padding(
       key: lineKey,
       padding: const EdgeInsets.only(top: AppSpacing.xs),
@@ -79,9 +86,9 @@ class AtmosphereLine extends StatelessWidget {
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: WholeText(
-              text(l, ground, level),
+              showCrowd ? text(l, ground, level) : label(l, band),
               maxLines: 1,
-              style: AppTypography.labelSmall.copyWith(
+              style: AppTypography.plainSmall.copyWith(
                 color: AppColors.onSurfaceVariant,
                 fontWeight: FontWeight.w600,
               ),

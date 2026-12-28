@@ -211,7 +211,7 @@ class SquadSetupWarning extends ConsumerWidget {
 
     final card = Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
-      child: AppCard(
+      child: PlainCard(
         // Straight to the tab that holds both the armband and the takers,
         // rather than the lineup the manager then has to navigate off. Index 2
         // since the instructions took a tab of their own.
@@ -232,7 +232,7 @@ class SquadSetupWarning extends ConsumerWidget {
             Expanded(
               child: Text(
                 message,
-                style: AppTypography.labelSmall.copyWith(
+                style: AppTypography.plainSmall.copyWith(
                   color: AppColors.warning,
                 ),
               ),
@@ -265,7 +265,7 @@ class SquadSetupWarning extends ConsumerWidget {
                   ref.read(setPieceTakersStoreProvider).acceptAuto(careerId),
               child: Text(
                 l.matchSetupLeaveToCoach,
-                style: AppTypography.labelSmall.copyWith(
+                style: AppTypography.plainSmall.copyWith(
                   color: AppColors.onSurfaceVariant,
                 ),
               ),

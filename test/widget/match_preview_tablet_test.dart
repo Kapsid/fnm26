@@ -284,7 +284,7 @@ void main() {
     expect(tester.takeException(), isNull);
     final stage = find.descendant(
       of: find.byKey(MatchPreviewScreen.tabletLayoutKey),
-      matching: find.text(MatchStage.label(enL, friendly.fixture)),
+      matching: find.text(MatchStage.labelPlain(enL, friendly.fixture)),
     );
     expect(stage, findsWidgets);
     expect(find.byType(WcHostBanner), findsNothing);

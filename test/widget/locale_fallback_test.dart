@@ -57,7 +57,7 @@ void main() {
       'en',
       reason: 'a Swahili phone is being handed a language nobody asked for',
     );
-    expect(swahili.greeting, 'MATCH PREVIEW');
+    expect(swahili.greeting, 'Match preview');
   });
 
   testWidgets('every unsupported language reads English, not just Swahili', (
@@ -69,7 +69,7 @@ void main() {
       final rendered = await render(tester, [Locale(code)]);
       expect(
         rendered.greeting,
-        'MATCH PREVIEW',
+        'Match preview',
         reason: 'a phone set to "$code" is not reading English',
       );
     }
@@ -81,7 +81,7 @@ void main() {
     expect(czech.locale.languageCode, 'cs');
     expect(
       czech.greeting,
-      'NÁHLED ZÁPASU',
+      'Náhled zápasu',
       reason: 'the fallback has been fixed by taking Czech away',
     );
   });
@@ -90,14 +90,14 @@ void main() {
     final russian = await render(tester, [const Locale('ru', 'RU')]);
 
     expect(russian.locale.languageCode, 'ru');
-    expect(russian.greeting, 'ПРЕВЬЮ МАТЧА');
+    expect(russian.greeting, 'Превью матча');
   });
 
   testWidgets('a Slovak phone reads Slovak', (tester) async {
     final slovak = await render(tester, [const Locale('sk', 'SK')]);
 
     expect(slovak.locale.languageCode, 'sk');
-    expect(slovak.greeting, 'NÁHĽAD ZÁPASU');
+    expect(slovak.greeting, 'Náhľad zápasu');
   });
 
   testWidgets('a Simplified Chinese phone reads Chinese, however it is '
@@ -165,7 +165,7 @@ void main() {
       const Locale('cs', 'CZ'),
     ]);
 
-    expect(rendered.greeting, 'NÁHLED ZÁPASU');
+    expect(rendered.greeting, 'Náhled zápasu');
   });
 
   test('English is first in the supported list, which is what makes it the '

@@ -9,7 +9,7 @@ class AppLocalizationsRo extends AppLocalizations {
   AppLocalizationsRo([String locale = 'ro']) : super(locale);
 
   @override
-  String get matchPreviewTitle => 'PREVIZUALIZARE MECI';
+  String get matchPreviewTitle => 'Previzualizare meci';
 
   @override
   String get matchKickOff => 'Start';
@@ -18,10 +18,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get matchTactics => 'Tactică';
 
   @override
-  String get matchYourXi => 'PRIMUL 11';
+  String get matchYourXi => 'Primul 11';
 
   @override
-  String get matchHeadToHead => 'MECIURI DIRECTE';
+  String get matchHeadToHead => 'Meciuri directe';
 
   @override
   String matchCouldNotLoad(String error) {
@@ -66,16 +66,16 @@ class AppLocalizationsRo extends AppLocalizations {
   String get matchDossierTitle => 'Raport de scouting';
 
   @override
-  String get matchDossierForm => 'FORMĂ';
+  String get matchDossierForm => 'Formă';
 
   @override
   String get matchDossierNoGames => 'Niciun meci recent';
 
   @override
-  String get matchDossierKeyMen => 'OAMENI-CHEIE';
+  String get matchDossierKeyMen => 'Oameni-cheie';
 
   @override
-  String get matchDossierHowTheyPlay => 'CUM JOACĂ';
+  String get matchDossierHowTheyPlay => 'Cum joacă';
 
   @override
   String matchScoutFormation1(String formation) {
@@ -473,7 +473,16 @@ class AppLocalizationsRo extends AppLocalizations {
   String get matchPreviewAllMeetings => 'Toate întâlnirile';
 
   @override
-  String get recordsMeetings => 'ÎNTÂLNIRI';
+  String get recordsMeetings => 'Întâlniri';
+
+  @override
+  String get recordsResultWon => 'Victorie';
+
+  @override
+  String get recordsResultDrawn => 'Egal';
+
+  @override
+  String get recordsResultLost => 'Înfrângere';
 
   @override
   String get recordsLegends => 'LEGENDE';
@@ -7203,7 +7212,7 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get matchSoldOut => 'SOLD OUT';
+  String get matchSoldOut => 'Sold out';
 
   @override
   String matchAttendanceOf(String attendance, String capacity) {
@@ -7211,7 +7220,7 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get matchGroundTitle => 'STADION';
+  String get matchGroundTitle => 'Stadion';
 
   @override
   String get absenceInjured => 'Accidentat';
@@ -7365,7 +7374,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get pressNoEffect => 'Nimeni nu dă prea mare importanță';
 
   @override
-  String get matchNeutralGround => 'NEUTRU';
+  String get matchNeutralGround => 'Neutru';
 
   @override
   String get matchExtraTimeAhead => 'PRELUNGIRI';
@@ -9927,7 +9936,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get tacticsUndoLastChange => 'Anulați ultima schimbare';
 
   @override
-  String get matchStrengthTitle => 'CE INFLUENȚEAZĂ ECHIPA';
+  String get matchStrengthTitle => 'Ce influențează echipa';
 
   @override
   String get strengthFactorFamiliarity => 'Sistem asimilat';

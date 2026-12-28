@@ -20,6 +20,7 @@ import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/features/classic/classic_run_screen.dart';
 import 'package:fnm/features/classic/classic_tactics_host.dart';
 import 'package:fnm/features/match/match_preview_screen.dart';
+import 'package:fnm/features/match/match_venue_card.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/match_screen.dart';
 import 'package:fnm/features/match/penalty_order_sheet.dart';
@@ -187,7 +188,7 @@ void main() {
     expect(find.byType(OpponentBriefing), findsNothing);
     expect(find.byType(SquadSetupWarning), findsNothing);
     expect(find.byType(StrengthPanel), findsNothing);
-    expect(find.text(enL.matchGroundTitle), findsOneWidget);
+    expect(find.byKey(MatchVenueCard.cardKey), findsOneWidget);
     expect(find.text(enL.matchYourXi), findsOneWidget);
     expect(find.textContaining('World Cup'), findsNothing);
     expect(find.textContaining('FIFA'), findsNothing);

@@ -9,7 +9,7 @@ class AppLocalizationsHr extends AppLocalizations {
   AppLocalizationsHr([String locale = 'hr']) : super(locale);
 
   @override
-  String get matchPreviewTitle => 'NAJAVA UTAKMICE';
+  String get matchPreviewTitle => 'Najava utakmice';
 
   @override
   String get matchKickOff => 'Početni udarac';
@@ -18,10 +18,10 @@ class AppLocalizationsHr extends AppLocalizations {
   String get matchTactics => 'Taktika';
 
   @override
-  String get matchYourXi => 'TVOJIH 11';
+  String get matchYourXi => 'Tvojih 11';
 
   @override
-  String get matchHeadToHead => 'MEĐUSOBNI ODNOS';
+  String get matchHeadToHead => 'Međusobni odnos';
 
   @override
   String matchCouldNotLoad(String error) {
@@ -73,16 +73,16 @@ class AppLocalizationsHr extends AppLocalizations {
   String get matchDossierTitle => 'Skautsko izvješće';
 
   @override
-  String get matchDossierForm => 'FORMA';
+  String get matchDossierForm => 'Forma';
 
   @override
   String get matchDossierNoGames => 'Nema nedavnih utakmica';
 
   @override
-  String get matchDossierKeyMen => 'KLJUČNI IGRAČI';
+  String get matchDossierKeyMen => 'Ključni igrači';
 
   @override
-  String get matchDossierHowTheyPlay => 'KAKO IGRAJU';
+  String get matchDossierHowTheyPlay => 'Kako igraju';
 
   @override
   String matchScoutFormation1(String formation) {
@@ -482,7 +482,16 @@ class AppLocalizationsHr extends AppLocalizations {
   String get matchPreviewAllMeetings => 'Svi susreti';
 
   @override
-  String get recordsMeetings => 'SUSRETI';
+  String get recordsMeetings => 'Susreti';
+
+  @override
+  String get recordsResultWon => 'Pobjeda';
+
+  @override
+  String get recordsResultDrawn => 'Remi';
+
+  @override
+  String get recordsResultLost => 'Poraz';
 
   @override
   String get recordsLegends => 'LEGENDE';
@@ -7183,7 +7192,7 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
-  String get matchSoldOut => 'RASPRODANO';
+  String get matchSoldOut => 'Rasprodano';
 
   @override
   String matchAttendanceOf(String attendance, String capacity) {
@@ -7191,7 +7200,7 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
-  String get matchGroundTitle => 'STADION';
+  String get matchGroundTitle => 'Stadion';
 
   @override
   String get absenceInjured => 'Ozlijeđen';
@@ -7345,7 +7354,7 @@ class AppLocalizationsHr extends AppLocalizations {
   String get pressNoEffect => 'Nitko tome ne pridaje važnost';
 
   @override
-  String get matchNeutralGround => 'NEUTRALNO';
+  String get matchNeutralGround => 'Neutralno';
 
   @override
   String get matchExtraTimeAhead => 'PRODUŽECI';
@@ -9893,7 +9902,7 @@ class AppLocalizationsHr extends AppLocalizations {
   String get tacticsUndoLastChange => 'Poništi zadnju izmjenu';
 
   @override
-  String get matchStrengthTitle => 'ŠTO POMIČE MOMČAD';
+  String get matchStrengthTitle => 'Što pomiče momčad';
 
   @override
   String get strengthFactorFamiliarity => 'Uigrana formacija';
