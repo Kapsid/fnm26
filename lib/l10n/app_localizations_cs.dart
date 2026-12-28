@@ -20543,8 +20543,8 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'Ročník $year: v limitu, platí po celý cyklus';
+  String callUpYouthOverAge(String team, String year) {
+    return 'Ročník $year: za $team může hrát celý cyklus';
   }
 
   @override

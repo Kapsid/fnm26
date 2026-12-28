@@ -19413,8 +19413,8 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return '$year年生まれ：サイクル全体で固定の基準内';
+  String callUpYouthOverAge(String team, String year) {
+    return '$year年生まれ：このサイクル中は$teamでプレー可能';
   }
 
   @override

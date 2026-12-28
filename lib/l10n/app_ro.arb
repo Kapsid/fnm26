@@ -5037,7 +5037,7 @@
   "youthTeamRunByYou": "Conduci tu această echipă",
   "youthTeamEligibility": "Născuți în {year} sau mai târziu",
   "callUpYouthEligible": "Eligibili: născuți în {year} sau mai târziu",
-  "callUpYouthOverAge": "Născut în {year}: în limita valabilă pentru tot ciclul",
+  "callUpYouthOverAge": "Născut în {year}: poate juca la {team} pe tot parcursul ciclului",
   "youthTeamSquad": "Lot",
   "youthTeamShortSquad": "Prea puțini jucători eligibili: completat din grupa de vârstă de dedesubt",
   "youthTeamReleasedToSenior": "Cedat echipei mari",

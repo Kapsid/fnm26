@@ -385,6 +385,12 @@ void main() {
           find.byKey(CallUpScreen.overAgeKey(p.id)),
           p.age >= 21 ? findsOneWidget : findsNothing,
         );
+        if (p.age >= 21) {
+          expect(
+            find.text(enL.callUpYouthOverAge('U-21', '${2026 - p.age}')),
+            findsWidgets,
+          );
+        }
       }
     },
   );

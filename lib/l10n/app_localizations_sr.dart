@@ -20497,8 +20497,8 @@ class AppLocalizationsSr extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'Рођен $year.: у оквиру границе за цео циклус';
+  String callUpYouthOverAge(String team, String year) {
+    return 'Рођен $year.: може да игра за $team цео циклус';
   }
 
   @override

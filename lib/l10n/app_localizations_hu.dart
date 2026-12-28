@@ -20085,8 +20085,8 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return '$year-ben született: belefér a korhatárba, amely a teljes ciklusra szól';
+  String callUpYouthOverAge(String team, String year) {
+    return '$year-ben született: a teljes ciklusban játszhat ebben a csapatban: $team';
   }
 
   @override

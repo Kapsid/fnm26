@@ -5037,7 +5037,7 @@
   "youthTeamRunByYou": "Вие водите този отбор",
   "youthTeamEligibility": "Родени {year} или по-късно",
   "callUpYouthEligible": "Допустими: родени {year} или по-късно",
-  "callUpYouthOverAge": "Роден {year}: в рамките на границата за целия цикъл",
+  "callUpYouthOverAge": "Роден {year}: има право да играе за {team} през целия цикъл",
   "youthTeamSquad": "Състав",
   "youthTeamShortSquad": "Няма достатъчно допустими играчи: допълнено от по-младата възраст",
   "youthTeamReleasedToSenior": "Освободен за мъжкия отбор",

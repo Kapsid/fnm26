@@ -5037,7 +5037,7 @@
   "youthTeamRunByYou": "Questa squadra la guidi tu",
   "youthTeamEligibility": "Nati nel {year} o dopo",
   "callUpYouthEligible": "Convocabili: nati nel {year} o dopo",
-  "callUpYouthOverAge": "Nato nel {year}: rientra nel limite, valido per tutto il ciclo",
+  "callUpYouthOverAge": "Nato nel {year}: può giocare con l'{team} per tutto il ciclo",
   "youthTeamSquad": "Rosa",
   "youthTeamShortSquad": "Pochi giocatori convocabili: completata con la categoria inferiore",
   "youthTeamReleasedToSenior": "Ceduto alla nazionale maggiore",

@@ -20140,8 +20140,8 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'Født $year: inden for grænsen, der gælder hele cyklussen';
+  String callUpYouthOverAge(String team, String year) {
+    return 'Født $year: spilleberettiget for $team i hele cyklussen';
   }
 
   @override

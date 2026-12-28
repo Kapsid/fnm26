@@ -5037,7 +5037,7 @@
   "youthTeamRunByYou": "Эту команду ведёте вы",
   "youthTeamEligibility": "Родившиеся в {year} году и позже",
   "callUpYouthEligible": "Допускаются: родившиеся в {year} году и позже",
-  "callUpYouthOverAge": "{year} года рождения: проходит по возрастному порогу всего цикла",
+  "callUpYouthOverAge": "{year} года рождения: может играть за {team} весь цикл",
   "youthTeamSquad": "Состав",
   "youthTeamShortSquad": "Не хватает подходящих игроков: добрали из младшего возраста",
   "youthTeamReleasedToSenior": "Отдан в первую сборную",

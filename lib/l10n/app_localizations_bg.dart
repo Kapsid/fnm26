@@ -20216,8 +20216,8 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'Роден $year: в рамките на границата за целия цикъл';
+  String callUpYouthOverAge(String team, String year) {
+    return 'Роден $year: има право да играе за $team през целия цикъл';
   }
 
   @override

@@ -19983,8 +19983,8 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'Sinh năm $year: trong giới hạn áp dụng cho cả chu kỳ';
+  String callUpYouthOverAge(String team, String year) {
+    return 'Sinh năm $year: được thi đấu cho $team trong cả chu kỳ';
   }
 
   @override

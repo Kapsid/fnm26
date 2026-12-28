@@ -20467,8 +20467,8 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'مواليد $year: ضمن الحد المعتمد للدورة كاملة';
+  String callUpYouthOverAge(String team, String year) {
+    return 'مواليد $year: مؤهل للعب مع $team طوال هذه الدورة';
   }
 
   @override

@@ -19421,8 +19421,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return '$year年出生：在整个周期固定的年龄线之内';
+  String callUpYouthOverAge(String team, String year) {
+    return '$year年出生：本周期内可代表$team出场';
   }
 
   @override

@@ -5037,7 +5037,7 @@
   "youthTeamRunByYou": "이 팀은 직접 이끕니다",
   "youthTeamEligibility": "{year}년 이후 출생",
   "callUpYouthEligible": "출전 자격: {year}년 이후 출생",
-  "callUpYouthOverAge": "{year}년생: 사이클 전체에 적용되는 기준 이내",
+  "callUpYouthOverAge": "{year}년생: 이번 사이클 내내 {team} 출전 가능",
   "youthTeamSquad": "선수단",
   "youthTeamShortSquad": "대상 선수가 부족해 아래 연령대에서 채웠습니다",
   "youthTeamReleasedToSenior": "성인 대표팀에 차출",

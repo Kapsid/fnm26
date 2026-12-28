@@ -5037,7 +5037,7 @@
   "youthTeamRunByYou": "أنت تدير هذا المنتخب",
   "youthTeamEligibility": "مواليد {year} فما بعد",
   "callUpYouthEligible": "المؤهلون: مواليد {year} فما بعد",
-  "callUpYouthOverAge": "مواليد {year}: ضمن الحد المعتمد للدورة كاملة",
+  "callUpYouthOverAge": "مواليد {year}: مؤهل للعب مع {team} طوال هذه الدورة",
   "youthTeamSquad": "التشكيلة",
   "youthTeamShortSquad": "لا يكفي اللاعبون المؤهلون: أُكمل العدد من الفئة الأصغر",
   "youthTeamReleasedToSenior": "استُدعي إلى المنتخب الأول",
