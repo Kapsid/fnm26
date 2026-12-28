@@ -31,6 +31,7 @@ import 'package:fnm/features/match/pitch/card_marks.dart';
 import 'package:fnm/features/match/pitch/figure_director.dart';
 import 'package:fnm/features/match/pitch/figure_painter.dart';
 import 'package:fnm/features/match/pitch/figure_sprites.dart';
+import 'package:fnm/features/match/pitch/figure_turf.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
 import 'package:fnm/features/match/pitch/referee_painter.dart';
 import 'package:fnm/features/match/pitch/stadium_looks.dart';
@@ -486,6 +487,23 @@ class FigureLayer {
       final d = a.y.compareTo(b.y);
       return d != 0 ? d : a.id.compareTo(b.id);
     });
+    final turf = AppLook.desktop ? _turf : null;
+    if (turf != null) {
+      turf.begin(t);
+      for (final m in men) {
+        turf.man(
+          m.id,
+          m.c,
+          m.h,
+          m.cast.blendStep >= 2 ? m.cast.act : null,
+          m.cast.actPhase,
+          m.facing,
+          t,
+        );
+      }
+      turf.paintStreaks(canvas);
+      _castShadows(canvas, men, shadows, towers);
+    }
     for (final m in men) {
       _shadow(canvas, m, shadows);
     }
@@ -513,6 +531,7 @@ class FigureLayer {
 
     if (carrier == null) {
       men.forEach(draw);
+      turf?.paintBits(canvas);
       return placed;
     }
     // The man on the ball: his ring on the grass, everybody else a shade
@@ -527,6 +546,7 @@ class FigureLayer {
     }
     if (mute) canvas.restore();
     draw(carrier);
+    turf?.paintBits(canvas);
     return placed;
   }
 
@@ -712,6 +732,61 @@ class FigureLayer {
   // Reused on every frame: each use sets every value its shape reads.
   static final Paint _shadowPaint = Paint();
 
+  /// What the men do to the grass, on the desktop.
+  final FigureTurf _turf = FigureTurf();
+
+  /// The desktop's shadows: every man's own shape laid on the grass away
+  /// from the sun, and under the floodlights away from each of the four
+  /// towers. One path a light, so a whole team's shadows are one draw.
+  void _castShadows(
+    Canvas canvas,
+    List<_Man> men,
+    TokenShadows s,
+    List<Offset> towers,
+  ) {
+    if (s.sunAlpha > 0.02) {
+      final path = Path();
+      final long = (s.sunLength * 0.8).clamp(0.4, 1.7);
+      for (final m in men) {
+        FigurePainter.castShadow(
+          path,
+          m.skeleton,
+          m.dirFacing,
+          m.h,
+          m.c,
+          s.sunDirection * (m.h * long),
+        );
+      }
+      canvas.drawPath(
+        path,
+        _shadowPaint..color = Color.fromRGBO(6, 14, 20, s.sunAlpha * 0.85),
+      );
+    }
+    if (s.towerAlpha > 0.02) {
+      for (final tower in towers) {
+        final path = Path();
+        for (final m in men) {
+          final d = m.c - tower;
+          final far = d.distance;
+          if (far < 1) continue;
+          FigurePainter.castShadow(
+            path,
+            m.skeleton,
+            m.dirFacing,
+            m.h,
+            m.c,
+            // Flat on the grass: less of it down the screen than across.
+            Offset(d.dx / far, d.dy / far * 0.7) * (m.h * 0.62),
+          );
+        }
+        canvas.drawPath(
+          path,
+          _shadowPaint..color = Color.fromRGBO(4, 10, 14, s.towerAlpha * 0.95),
+        );
+      }
+    }
+  }
+
   /// A short soft shadow under [m]: one flat ellipse of low alpha on the
   /// grass, leant a little away from the sun (no blur, nothing long).
   void _shadow(Canvas canvas, _Man m, TokenShadows s) {
@@ -730,7 +805,12 @@ class FigureLayer {
         height: math.max(m.h * 0.16, 1.2 / _zoom),
       ),
       _shadowPaint
-        ..color = Color.fromRGBO(0, 0, 0, (0.24 + s.sunAlpha * 0.1) * up),
+        ..color = Color.fromRGBO(
+          0,
+          0,
+          0,
+          (0.24 + s.sunAlpha * 0.1) * up * (AppLook.desktop ? 0.7 : 1),
+        ),
     );
   }
 

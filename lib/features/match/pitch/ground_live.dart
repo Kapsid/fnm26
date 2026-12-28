@@ -5,6 +5,7 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/animation.dart' show Curves;
 import 'package:flutter/rendering.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/domain/services/match/stadium/choreo.dart';
@@ -60,6 +61,51 @@ class GroundLive extends ChangeNotifier {
 
   /// Whether a penalty shootout is being taken.
   bool shootout = false;
+
+  // --- the desktop's own (see `CrowdLife`) -----------------------------------
+
+  /// The light the ground is graded with now (see `SceneLook.grade`), and
+  /// whether it blows: set by the view.
+  Color grade = const Color(0xFFFFFFFF);
+  bool windy = false;
+
+  /// The ground nation's flag, for the poles on the roof; owned here.
+  ui.Image? get nationFlag => _nationFlag;
+  ui.Image? _nationFlag;
+  set nationFlag(ui.Image? f) {
+    _nationFlag?.dispose();
+    _nationFlag = f;
+    _lifePing.ping();
+  }
+
+  /// Ticks when the living stands and the touchline want drawing again.
+  Listenable get life => _lifePing;
+  final _Ping _lifePing = _Ping();
+  int _lifeStep = -1;
+
+  /// How many times a second they move in quiet play; while somebody jumps
+  /// they move with every frame.
+  static const double lifeRate = 24;
+
+  void _tickLife() {
+    if (_anchors?.detail == null) return;
+    final s = sinceGoal;
+    final busy = !still && ((s != null && s < 11) || waveAt != null);
+    final step = busy ? -1 : (t * (still ? 1 : lifeRate)).floor();
+    if (!busy && step == _lifeStep) return;
+    _lifeStep = step;
+    _lifePing.ping();
+  }
+
+  /// The latest net the ball went into, from the front.
+  NetHit? get lastNet {
+    NetHit? hit;
+    for (final n in nets) {
+      if (n.t > t) break;
+      if (!n.side) hit = n;
+    }
+    return hit;
+  }
 
   /// The flag a big match's home fans hold up (the card mosaic and the
   /// giant flag, see `Choreo`); null when they stage none.
@@ -225,11 +271,14 @@ class GroundLive extends ChangeNotifier {
   void tick(double seconds) {
     t = seconds;
     _refresh();
+    _tickLife();
   }
 
   @override
   void dispose() {
     _netPing.dispose();
+    _lifePing.dispose();
+    _nationFlag?.dispose();
     super.dispose();
   }
 
@@ -238,25 +287,33 @@ class GroundLive extends ChangeNotifier {
     if (moving || _netMoving) _netPing.ping();
     _netMoving = moving;
     final since = sinceGoal;
+    // The desktop's fans, flags and flashes are `CrowdLife`'s to draw.
+    final own = _anchors?.detail != null;
     final key = (
       _score,
       _anchors,
       (t / ledStep).floor(),
+      // The desktop's boards slide from one brand to the next.
+      own ? (t % ledStep / LedBoards.slide * 24).floor().clamp(0, 24) : -1,
       (mosaic * 20).round(),
       giantFlag > 0.01 ? (t * 6).floor() : -1,
       (giantFlag * 20).round(),
       switch (waveAt) {
-        final w? => (w * 80).floor(),
-        null => -1,
+        final w? when !own => (w * 80).floor(),
+        _ => -1,
       },
-      since != null && since < CrowdMoments.length ? (since * 2).floor() : -1,
+      !own && since != null && since < CrowdMoments.length
+          ? (since * 2).floor()
+          : -1,
       torches > 0 ? t.floor() : -1,
       (_atmosphere * 20).round(),
       // The flags wave and the cameras flash a few times a second.
-      flags > 0 || flashing ? (t * CrowdMoments.flagSteps).floor() : -1,
+      !own && (flags > 0 || flashing)
+          ? (t * CrowdMoments.flagSteps).floor()
+          : -1,
       switch (chance) {
-        final c? => (c.since * 8).floor(),
-        null => -1,
+        final c? when !own => (c.since * 8).floor(),
+        _ => -1,
       },
     );
     if (!force && key == _key) return;
@@ -286,6 +343,28 @@ class LiveGroundPainter extends CustomPainter {
       );
       CrowdMoments.giantFlag(canvas, a.mainFlag, flag, live.giantFlag, live.t);
     }
+    final detail = a.detail;
+    if (detail == null) _moments(canvas, a);
+    final torches = live._torches;
+    if (torches != null && live.torches > 0) {
+      CrowdMoments.torches(
+        canvas,
+        torches,
+        live.t.floor(),
+        live.torches,
+      );
+    }
+    if (detail == null) {
+      LedBoards.paint(canvas, a.led, live, _textOf);
+      return;
+    }
+    LedBoards.paintLit(canvas, a.led, live, _textOf);
+    LedBoards.paintLit(canvas, detail.ends, live, _textOf, from: 5);
+  }
+
+  /// The fans' moments as a phone shows them: whole blocks washed and
+  /// lifted.
+  void _moments(Canvas canvas, GroundAnchors a) {
     final wave = live.waveAt;
     if (wave != null) CrowdMoments.wave(canvas, a.slices, wave);
     final atmosphere = live.atmosphere;
@@ -317,16 +396,6 @@ class LiveGroundPainter extends CustomPainter {
     if (live.flashing) {
       CrowdMoments.flashes(canvas, a.slices, atmosphere, live.t);
     }
-    final torches = live._torches;
-    if (torches != null && live.torches > 0) {
-      CrowdMoments.torches(
-        canvas,
-        torches,
-        live.t.floor(),
-        live.torches,
-      );
-    }
-    LedBoards.paint(canvas, a.led, live, _textOf);
   }
 
   TextPainter _textOf(String s, double size, Color c, {bool bold = true}) {
@@ -436,6 +505,115 @@ abstract final class BoardPainter {
 /// The LED boards along the far touchline: each panel a brand, the brands
 /// stepping one panel along every [GroundLive.ledStep] seconds.
 abstract final class LedBoards {
+  /// How long the desktop's boards take to slide to the next brand, seconds.
+  static const double slide = 0.7;
+
+  /// The desktop's boards: each a lit screen with its brand sliding by, the
+  /// dots of its LEDs, and its light lying on the grass in front of it
+  /// (more of it the darker it is). [from]: where in the brands they start.
+  static void paintLit(
+    Canvas canvas,
+    List<List<Offset>> panels,
+    GroundLive live,
+    BoardText text, {
+    int from = 0,
+  }) {
+    if (panels.isEmpty) return;
+    final names = live.sponsors;
+    final step = (live.t / GroundLive.ledStep).floor();
+    final u = live.still
+        ? 1.0
+        : Curves.easeInOut.transform(
+            (live.t % GroundLive.ledStep / slide).clamp(0.0, 1.0),
+          );
+    final flood = live.flood;
+    final fill = Paint();
+    (String, Color) brand(int i) {
+      if (names.isEmpty) return ('', const Color(0xFF1B222A));
+      final k = i % names.length;
+      return (names[k], _lit[(k * 7 + names[k].length) % _lit.length]);
+    }
+
+    for (var i = 0; i < panels.length; i++) {
+      final q = panels[i];
+      final (was, wasC) = brand(from + i + step - 1);
+      final (now, nowC) = brand(from + i + step);
+      final colour = Color.lerp(wasC, nowC, u)!;
+      // Its light on the grass, out from its foot toward the pitch.
+      final bl = q[0], br = q[1];
+      final mid = Offset.lerp(bl, br, 0.5)!;
+      final run = br - bl;
+      final deep = (q[3] - bl).distance * 1.9;
+      final n = Offset(-run.dy, run.dx) / run.distance * deep;
+      canvas.drawPath(
+        Path()..addPolygon([bl, br, br + n, bl + n], true),
+        fill
+          ..blendMode = BlendMode.screen
+          ..shader = ui.Gradient.linear(mid, mid + n, [
+            colour.withValues(alpha: 0.18 + 0.3 * flood),
+            colour.withValues(alpha: 0),
+          ]),
+      );
+      fill
+        ..blendMode = BlendMode.srcOver
+        ..shader = null;
+      canvas.drawPath(
+        Path()..addPolygon(q, true),
+        fill..color = colour,
+      );
+      BoardPainter.inQuad(canvas, q, (size) {
+        canvas
+          ..save()
+          ..clipRect(Offset.zero & size);
+        void name(String s, double dx) {
+          if (s.isEmpty) return;
+          BoardPainter.centred(
+            canvas,
+            text(s, size.height * 0.66, const Color(0xFFFFFFFF)),
+            size.center(Offset(dx * size.width, size.height * 0.02)),
+            size.width * 0.88,
+          );
+        }
+
+        if (u < 1) name(was, -u);
+        name(now, 1 - u);
+        // The rows of LEDs, and the light falling off to the edges.
+        final row = Paint()
+          ..strokeWidth = size.height * 0.022
+          ..color = const Color(0x30000000);
+        for (var k = 1; k < 9; k++) {
+          final y = size.height * k / 9;
+          canvas.drawLine(Offset(0, y), Offset(size.width, y), row);
+        }
+        canvas
+          ..drawRect(
+            Rect.fromLTWH(0, 0, size.width, size.height * 0.07),
+            Paint()..color = const Color(0x55FFFFFF),
+          )
+          ..drawRect(
+            Rect.fromLTWH(
+              size.width - size.height * 0.05,
+              0,
+              size.height * 0.05,
+              size.height,
+            ),
+            Paint()..color = const Color(0x99000000),
+          )
+          ..restore();
+      });
+    }
+  }
+
+  /// The lit panels' grounds.
+  static const List<Color> _lit = [
+    Color(0xFF174A86),
+    Color(0xFF8A1F33),
+    Color(0xFF176B48),
+    Color(0xFF39424C),
+    Color(0xFF8F5E0C),
+    Color(0xFF56288A),
+  ];
+
   /// The panels' backgrounds, picked by the brand.
   static const List<Color> _grounds = [
     Color(0xFF0E2A47),

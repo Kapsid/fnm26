@@ -138,7 +138,9 @@ class _DetailedFigure {
     final a = proj(l.a), b = proj(l.b), c = proj(l.c), toe = proj(toeAt);
     final back = _z(l) < _torsoZ - 0.01;
     final dim = back ? -0.18 : 0.0;
-    final skin = shade(look.skin, dim), sock = shade(kit.socks, dim);
+    final long = kit.trousers;
+    final skin = shade(long ? kit.shorts : look.skin, dim);
+    final sock = shade(long ? kit.shorts : kit.socks, dim);
     // The boot, its white sole under it.
     _limb(
       c.translate(0, h * 0.02),
@@ -160,6 +162,7 @@ class _DetailedFigure {
     final calf = _along(b, c, 0.4);
     _muscle(calf, c, 0.08, 0.046, sock);
     _muscle(_along(b, c, 0.1), calf, 0.066, 0.082, sock, rim: 0);
+    if (long) return;
     // The turnover at the top of the sock.
     _cloth(
       _along(b, c, 0.1),

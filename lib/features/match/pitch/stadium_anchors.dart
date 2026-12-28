@@ -50,6 +50,7 @@ class GroundAnchors {
     required this.slices,
     required this.mainFlag,
     required this.homeEnd,
+    this.detail,
   });
 
   /// The LED boards along the far touchline, left to right, each a face
@@ -66,6 +67,31 @@ class GroundAnchors {
   /// The home end's lower tier, for a card mosaic: (front left, front
   /// right, back right, back left); null when the home end is a bank.
   final List<Offset>? homeEnd;
+
+  /// The desktop's own live parts; null on a phone or a tablet.
+  final GroundDetail? detail;
+}
+
+/// Where the desktop's own live parts sit on screen.
+class GroundDetail {
+  const GroundDetail({
+    required this.fans,
+    required this.poles,
+    required this.ends,
+    required this.boardEdge,
+  });
+
+  /// The fans who can get up, in drawing order.
+  final List<LiveFan> fans;
+
+  /// The far roof's flagpoles.
+  final List<RoofPole> poles;
+
+  /// The LED boards behind the goals, faces as [GroundAnchors.led]'s.
+  final List<List<Offset>> ends;
+
+  /// The top edge of the far boards, left to right.
+  final List<Offset> boardEdge;
 }
 
 extension _StadiumAnchors on StadiumPainter {

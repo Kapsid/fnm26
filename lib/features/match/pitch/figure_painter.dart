@@ -47,6 +47,7 @@ class FigureKit {
     this.pattern = KitPattern.plain,
     this.band,
     this.neck = KitCollar.crew,
+    this.trousers = false,
   });
 
   /// A kit from the Studio's designer ([KitDesign]), its colours already
@@ -119,6 +120,10 @@ class FigureKit {
   /// The shirt's cut at the neck.
   final KitCollar neck;
 
+  /// Long trousers in the shorts' colour, down to the shoes (the coaches,
+  /// the stewards: drawn on the desktop only).
+  final bool trousers;
+
   /// One number for the whole kit (the sprite cache's key).
   int get code => Object.hash(
     Object.hash(shirt, trim, sleeve, shorts, socks, number),
@@ -128,6 +133,7 @@ class FigureKit {
     pattern,
     band,
     neck,
+    trousers,
   );
 
   /// The bright keeper colours the figures choose from, in order.
@@ -418,6 +424,54 @@ abstract final class FigurePainter {
   /// facing the screen direction [facing] (a tag over it, his breath).
   static Offset headOf(FigureSkeleton p, double facing, double h) =>
       _proj(_joints(p).head, math.cos(facing), math.sin(facing), h);
+
+  /// Adds [p]'s shadow to [path] as one light throws it: his body laid out
+  /// on the grass from [at], every point of it moved by [cast] for each
+  /// figure height it stands over the ground. Every piece winds the same
+  /// way, so one fill of the path is one even shadow however many men and
+  /// limbs lie over each other in it.
+  static void castShadow(
+    Path path,
+    FigureSkeleton p,
+    double facing,
+    double h,
+    Offset at,
+    Offset cast,
+  ) {
+    final j = _joints(p);
+    final fx = math.cos(facing), fz = math.sin(facing);
+    Offset on(_V v) =>
+        at + _proj(_V(v.s, v.f, 0), fx, fz, h) + cast * math.max(0, v.u);
+    void bone(_V a, _V b, double wa, double wb) {
+      final o = on(a), q = on(b);
+      final d = q - o;
+      final len = d.distance;
+      final u = len < 1e-6 ? const Offset(1, 0) : d / len;
+      final n = Offset(-u.dy, u.dx);
+      final ra = wa * h / 2, rb = wb * h / 2;
+      path.addPolygon([
+        o + n * ra,
+        o - u * (ra * 0.8) + n * (ra * 0.5),
+        o - u * (ra * 0.8) - n * (ra * 0.5),
+        o - n * ra,
+        q - n * rb,
+        q + u * (rb * 0.8) - n * (rb * 0.5),
+        q + u * (rb * 0.8) + n * (rb * 0.5),
+        q + n * rb,
+      ], true);
+    }
+
+    for (final l in [j.legL, j.legR]) {
+      bone(l.a, l.b, 0.13, 0.09);
+      bone(l.b, l.c, 0.085, 0.06);
+    }
+    bone(j.hip, j.neck, 0.19, 0.24);
+    bone(j.head, j.head, 0.17, 0.17);
+    for (final l in [j.armL, j.armR]) {
+      bone(l.a, l.b, 0.085, 0.07);
+      bone(l.b, l.c, 0.06, 0.05);
+    }
+  }
 
   /// Where [p]'s shadow falls, from his feet: under his body on the grass
   /// however high he is, [spread] wider lying down, and how far [lift] off

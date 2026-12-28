@@ -36,6 +36,12 @@ desktopu si ho zapne přes `AppLook.debugDesktop = true`.
   najíždí blíž (`CameraDirector.desktopPush`) a postavy kreslí
   `figure_detail.dart`: stejné pózy, dresy a vzhled jako na mobilu, jen
   s detaily. Mobil a tablet kreslí postavy postaru.
+- **Stadion v zápase**: podrobnosti pečeného stadionu (diváci, schodiště,
+  tráva, fotografové) jsou v `stadium_detail.dart`. Živé tribuny kreslí
+  `crowd_life.dart`: každý divák je jeden obrázek na místě, kde sedí, a co
+  dělá, plyne z času zápasu a jeho čísla. Lavičky, trenéry a pořadatele
+  kreslí `sideline.dart`, stíny a drny `figure_layer.dart`
+  a `figure_turf.dart`. Po gólu tribuny ani panely neblikají.
 
 ![Soupiska ve světlém režimu](screens/squad-light-1440x900.png)
 

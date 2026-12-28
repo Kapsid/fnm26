@@ -25,6 +25,7 @@ import 'package:fnm/domain/services/match/stadium/match_weather.dart';
 import 'package:fnm/features/match/pitch/actors_painter.dart';
 import 'package:fnm/features/match/pitch/confetti_painter.dart';
 import 'package:fnm/features/match/pitch/goal_net_painter.dart';
+import 'package:fnm/features/match/pitch/crowd_life.dart';
 import 'package:fnm/features/match/pitch/ground_live.dart';
 import 'package:fnm/features/match/pitch/net_ripple.dart';
 import 'package:fnm/features/match/pitch/pitch_callouts.dart';
@@ -211,6 +212,9 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     sponsors: widget.stadium.sponsors,
   );
   late final LiveGroundPainter _livePainter = LiveGroundPainter(_live);
+
+  /// The desktop's living stands and touchline, over [_livePainter]'s.
+  CrowdLifePainter? _lifePainter;
 
   /// The live parts (for tests).
   @visibleForTesting
@@ -402,6 +406,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     _weather?.dispose();
     _penalty?.dispose();
     _live.choreoFlag?.dispose();
+    _lifePainter?.dispose();
     _live.dispose();
     super.dispose();
   }
@@ -424,7 +429,8 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       _showOpacity.value = widget.stadium.showOpacityAt(m.minute);
       _live
         ..minute = m.minute
-        ..flood = SceneLook.at(_light.value).flood;
+        ..flood = SceneLook.at(_light.value).flood
+        ..grade = SceneLook.at(_light.value).grade;
     }
     _live.shootout = widget.shootout?.active.value ?? false;
     final at = widget.script.confettiAt;
@@ -638,6 +644,11 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
         _live
           ..projection = projection
           ..goalStyle = want.stadium.spec.goalStyle;
+        if (AppLook.desktop) {
+          _live
+            ..windy = want.stadium.spec.weather == WeatherKind.windy
+            ..nationFlag = flag?.clone();
+        }
         _live.anchors = StadiumPainter(
           want.stadium.spec,
           projection,
@@ -1138,6 +1149,14 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
                             RepaintBoundary(
                               child: CustomPaint(painter: _livePainter),
                             ),
+                            if (AppLook.desktop)
+                              RepaintBoundary(
+                                child: CustomPaint(
+                                  painter: _lifePainter ??= CrowdLifePainter(
+                                    _live,
+                                  ),
+                                ),
+                              ),
                             _netLayer(drawSize, left: true),
                             _netLayer(drawSize, left: false),
                             _actorsLayer(drawSize),
