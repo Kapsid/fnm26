@@ -2166,6 +2166,7 @@
   "tourZoneAfrica": "CHÂU PHI",
   "tourZoneAsia": "CHÂU Á",
   "tourZoneOceania": "CHÂU ĐẠI DƯƠNG",
+  "tourBetweenContinents": "Liên lục địa",
   "tourZoneIntercontinental": "LIÊN LỤC ĐỊA",
   "tourZoneLeague": "HẠNG {league}",
   "tourHostedBy": "CHỦ NHÀ  {hosts}",

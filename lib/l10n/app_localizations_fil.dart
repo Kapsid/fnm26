@@ -8644,6 +8644,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get tourZoneOceania => 'OCEANIA';
 
   @override
+  String get tourBetweenContinents => 'Intercontinental';
+
+  @override
   String get tourZoneIntercontinental => 'INTERCONTINENTAL';
 
   @override

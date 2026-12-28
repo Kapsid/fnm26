@@ -8913,6 +8913,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tourZoneOceania => 'أوقيانوسيا';
 
   @override
+  String get tourBetweenContinents => 'عابر للقارات';
+
+  @override
   String get tourZoneIntercontinental => 'عابر للقارات';
 
   @override

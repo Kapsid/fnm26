@@ -2182,6 +2182,7 @@
   "tourZoneAfrica": "آفریقا",
   "tourZoneAsia": "آسیا",
   "tourZoneOceania": "اقیانوسیه",
+  "tourBetweenContinents": "بین‌قاره‌ای",
   "tourZoneIntercontinental": "بین‌قاره‌ای",
   "tourZoneLeague": "لیگ {league}",
   "tourHostedBy": "میزبان:  {hosts}",

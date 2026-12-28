@@ -2166,6 +2166,7 @@
   "tourZoneAfrica": "AFRİKA",
   "tourZoneAsia": "ASYA",
   "tourZoneOceania": "OKYANUSYA",
+  "tourBetweenContinents": "Kıtalar arası",
   "tourZoneIntercontinental": "KITALAR ARASI",
   "tourZoneLeague": "{league} LİGİ",
   "tourHostedBy": "EV SAHİBİ  {hosts}",

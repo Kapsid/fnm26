@@ -8542,6 +8542,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tourZoneOceania => 'CHÂU ĐẠI DƯƠNG';
 
   @override
+  String get tourBetweenContinents => 'Liên lục địa';
+
+  @override
   String get tourZoneIntercontinental => 'LIÊN LỤC ĐỊA';
 
   @override

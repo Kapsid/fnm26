@@ -8471,6 +8471,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tourZoneOceania => '大洋洲';
 
   @override
+  String get tourBetweenContinents => '洲际';
+
+  @override
   String get tourZoneIntercontinental => '洲际';
 
   @override

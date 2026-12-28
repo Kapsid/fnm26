@@ -8741,6 +8741,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tourZoneOceania => 'OZEANIEN';
 
   @override
+  String get tourBetweenContinents => 'Interkontinental';
+
+  @override
   String get tourZoneIntercontinental => 'INTERKONTINENTAL';
 
   @override

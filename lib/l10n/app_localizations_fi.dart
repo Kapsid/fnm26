@@ -8740,6 +8740,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get tourZoneOceania => 'OSEANIA';
 
   @override
+  String get tourBetweenContinents => 'Maanosien väliset';
+
+  @override
   String get tourZoneIntercontinental => 'MAANOSIEN VÄLINEN';
 
   @override

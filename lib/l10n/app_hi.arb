@@ -2166,6 +2166,7 @@
   "tourZoneAfrica": "अफ़्रीका",
   "tourZoneAsia": "एशिया",
   "tourZoneOceania": "ओशिनिया",
+  "tourBetweenContinents": "अंतर-महाद्वीपीय",
   "tourZoneIntercontinental": "अंतर-महाद्वीपीय",
   "tourZoneLeague": "लीग {league}",
   "tourHostedBy": "मेज़बान  {hosts}",

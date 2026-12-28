@@ -8982,6 +8982,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tourZoneOceania => 'OCEÁNIE';
 
   @override
+  String get tourBetweenContinents => 'Mezi kontinenty';
+
+  @override
   String get tourZoneIntercontinental => 'MEZI KONTINENTY';
 
   @override

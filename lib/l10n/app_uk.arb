@@ -2166,6 +2166,7 @@
   "tourZoneAfrica": "АФРИКА",
   "tourZoneAsia": "АЗІЯ",
   "tourZoneOceania": "ОКЕАНІЯ",
+  "tourBetweenContinents": "Міжконтинентальні",
   "tourZoneIntercontinental": "МІЖКОНТИНЕНТ.",
   "tourZoneLeague": "ЛІГА {league}",
   "tourHostedBy": "ГОСПОДАР  {hosts}",

@@ -2166,6 +2166,7 @@
   "tourZoneAfrica": "AFRIKA",
   "tourZoneAsia": "ASIA",
   "tourZoneOceania": "OSEANIA",
+  "tourBetweenContinents": "Antarbenua",
   "tourZoneIntercontinental": "ANTARBENUA",
   "tourZoneLeague": "LIGA {league}",
   "tourHostedBy": "TUAN RUMAH  {hosts}",

@@ -8612,6 +8612,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get tourZoneOceania => 'OCEANIA';
 
   @override
+  String get tourBetweenContinents => 'Antara benua';
+
+  @override
   String get tourZoneIntercontinental => 'ANTARA BENUA';
 
   @override

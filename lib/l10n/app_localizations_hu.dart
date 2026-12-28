@@ -8621,6 +8621,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get tourZoneOceania => 'ÓCEÁNIA';
 
   @override
+  String get tourBetweenContinents => 'Kontinensek között';
+
+  @override
   String get tourZoneIntercontinental => 'KONTINENSEK KÖZÖTT';
 
   @override

@@ -8782,6 +8782,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tourZoneOceania => 'OCEANIA';
 
   @override
+  String get tourBetweenContinents => 'Międzykontynentalne';
+
+  @override
   String get tourZoneIntercontinental => 'MIĘDZYKONTYNENTALNE';
 
   @override

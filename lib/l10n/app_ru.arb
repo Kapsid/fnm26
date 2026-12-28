@@ -2182,6 +2182,7 @@
   "tourZoneAfrica": "АФРИКА",
   "tourZoneAsia": "АЗИЯ",
   "tourZoneOceania": "ОКЕАНИЯ",
+  "tourBetweenContinents": "Межконтинентальные",
   "tourZoneIntercontinental": "МЕЖКОНТИНЕНТАЛЬНЫЙ",
   "tourZoneLeague": "ЛИГА {league}",
   "tourHostedBy": "ХОЗЯЕВА:  {hosts}",
