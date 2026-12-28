@@ -36,6 +36,7 @@ import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/domain/services/youth/youth_development.dart';
 import 'package:fnm/domain/services/youth/youth_focus.dart';
 import 'package:fnm/domain/services/youth/youth_match_sim.dart';
+import 'package:fnm/features/campaign/campaign_providers.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/messages/youth_messages.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
@@ -886,15 +887,35 @@ class YouthSeasonService {
       .read(competitionRepositoryProvider)
       .hasWatchedDraw(careerId, cycle, SummerGames.kind);
 
+  /// Whether [careerId] has "Summer Games football" on: what the manager
+  /// chose, and on for a save that never had the choice (owner, 2026-12-28:
+  /// old careers join from their next cycle). Off without a mark:
+  ///
+  /// - a career with a cycle stamped to play them but no setting: it was
+  ///   turned off before [SummerGames.offKind] was kept;
+  /// - a campaign run not moved into the saves, whose world is designed.
+  Future<bool> summerGamesSetting(int careerId) async {
+    final comp = _ref.read(competitionRepositoryProvider);
+    if (await comp.hasWatchedDraw(careerId, 0, SummerGames.settingKind)) {
+      return true;
+    }
+    if (await comp.hasWatchedDraw(careerId, 0, SummerGames.offKind)) {
+      return false;
+    }
+    final stamped = await comp.watchedKindsWithPrefix(SummerGames.kind);
+    if (stamped.any((r) => r.careerId == careerId)) return false;
+    return countsAsSave((await campaignTags(comp))[careerId]);
+  }
+
   /// Stamps [cycle] as playing the Summer Games when the career's setting
-  /// ([SummerGames.settingKind]) is on: at career creation and every
-  /// rollover, never in a cycle under way, so turning the setting on in an
-  /// old save takes effect from its next cycle.
+  /// ([summerGamesSetting]) is on: at career creation and every rollover,
+  /// never in a cycle under way, so an old save plays them from its next
+  /// cycle. The setting is kept with it, so a stamped cycle without one
+  /// always means it was turned off.
   Future<void> stampSummerGames(int careerId, int cycle) async {
     final comp = _ref.read(competitionRepositoryProvider);
-    if (!await comp.hasWatchedDraw(careerId, 0, SummerGames.settingKind)) {
-      return;
-    }
+    if (!await summerGamesSetting(careerId)) return;
+    await comp.markDrawWatched(careerId, 0, SummerGames.settingKind);
     await comp.markDrawWatched(careerId, cycle, SummerGames.kind);
   }
 
