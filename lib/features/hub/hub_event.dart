@@ -26,7 +26,6 @@ import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
-import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/kickoff_keys.dart';
 import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
@@ -1159,15 +1158,8 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
       ? null
       : (await ref.watch(
           friendlyTournamentsProvider(careerId).future,
-        ))?.pending;
-  final cupDue =
-      cup != null &&
-      friendlies != null &&
-      FriendlyTournaments.windowsFor(
-        friendlies.windows,
-        cup.year,
-        cup.series.month,
-      ).isNotEmpty;
+        ))?.pendingIn(friendlies.windows);
+  final cupDue = cup != null;
   HubEvent friendliesEvent(FriendliesPlan plan) => HubEvent(
     kind: HubEventKind.friendlies,
     label: cupDue
