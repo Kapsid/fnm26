@@ -25,7 +25,6 @@ import 'package:fnm/core/util/date_order.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/features/career/career_providers.dart';
-import 'package:fnm/features/match/match3d/match3d_settings_card.dart';
 import 'package:fnm/features/match/pitch/pitch_camera.dart' show PitchZoom;
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
 import 'package:fnm/features/onboarding/tour_providers.dart';
@@ -193,7 +192,6 @@ class SettingsScreen extends ConsumerWidget {
         ),
         children: [
           const FullscreenCard(),
-          const Match3dSettingsCard(),
           if (careerId case final id?) ...[
             CareerSettingsCard(careerId: id),
             const SizedBox(height: AppSpacing.md),

@@ -40,7 +40,6 @@ class _SettingsTabletLayout extends StatelessWidget {
                       child: ListView(
                         children: [
                           const FullscreenCard(),
-                          const Match3dSettingsCard(),
                           if (careerId case final id?) ...[
                             CareerSettingsCard(careerId: id),
                             const SizedBox(height: AppSpacing.md),
