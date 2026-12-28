@@ -20168,8 +20168,8 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'Ipinanganak noong $year: pasok sa limitasyong nakatakda sa buong siklo';
+  String callUpYouthOverAge(String team, String year) {
+    return 'Ipinanganak noong $year: puwedeng maglaro sa $team sa buong siklo';
   }
 
   @override

@@ -20108,8 +20108,8 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'Lahir $year: dalam had yang ditetapkan untuk seluruh kitaran';
+  String callUpYouthOverAge(String team, String year) {
+    return 'Lahir $year: layak bermain untuk $team sepanjang kitaran ini';
   }
 
   @override

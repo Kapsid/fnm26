@@ -20296,8 +20296,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'Jahrgang $year: innerhalb des Stichtags, der für den ganzen Zyklus gilt';
+  String callUpYouthOverAge(String team, String year) {
+    return 'Jahrgang $year: für die $team im ganzen Zyklus spielberechtigt';
   }
 
   @override

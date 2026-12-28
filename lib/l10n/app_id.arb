@@ -5037,7 +5037,7 @@
   "youthTeamRunByYou": "Anda yang memimpin tim ini",
   "youthTeamEligibility": "Lahir {year} atau sesudahnya",
   "callUpYouthEligible": "Memenuhi syarat: lahir {year} atau sesudahnya",
-  "callUpYouthOverAge": "Lahir {year}: masih dalam batas yang berlaku sepanjang siklus",
+  "callUpYouthOverAge": "Lahir {year}: boleh bermain untuk {team} sepanjang siklus ini",
   "youthTeamSquad": "Skuad",
   "youthTeamShortSquad": "Pemain yang memenuhi syarat kurang: dilengkapi dari kelompok usia di bawahnya",
   "youthTeamReleasedToSenior": "Dilepas ke tim senior",

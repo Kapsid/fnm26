@@ -20215,8 +20215,8 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'Syntynyt $year: rajan sisällä, joka pätee koko syklin';
+  String callUpYouthOverAge(String team, String year) {
+    return 'Syntynyt $year: pelikelpoinen joukkueeseen $team koko syklin ajan';
   }
 
   @override

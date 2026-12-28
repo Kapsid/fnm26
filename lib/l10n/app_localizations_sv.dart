@@ -20132,8 +20132,8 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'Född $year: inom gränsen, som gäller hela cykeln';
+  String callUpYouthOverAge(String team, String year) {
+    return 'Född $year: spelklar för $team under hela cykeln';
   }
 
   @override

@@ -5037,7 +5037,7 @@
   "youthTeamRunByYou": "Du styrer holdet selv",
   "youthTeamEligibility": "Født {year} eller senere",
   "callUpYouthEligible": "Spilleberettigede: født {year} eller senere",
-  "callUpYouthOverAge": "Født {year}: inden for grænsen, der gælder hele cyklussen",
+  "callUpYouthOverAge": "Født {year}: spilleberettiget for {team} i hele cyklussen",
   "youthTeamSquad": "Trup",
   "youthTeamShortSquad": "For få spillere med alderen: fyldt op fra årgangen under",
   "youthTeamReleasedToSenior": "Afgivet til A-landsholdet",

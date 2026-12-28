@@ -20047,8 +20047,8 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'Lahir $year: masih dalam batas yang berlaku sepanjang siklus';
+  String callUpYouthOverAge(String team, String year) {
+    return 'Lahir $year: boleh bermain untuk $team sepanjang siklus ini';
   }
 
   @override

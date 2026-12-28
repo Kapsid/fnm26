@@ -20119,8 +20119,8 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'متولد $year: در محدوده‌ی سنی که برای کل دوره ثابت است';
+  String callUpYouthOverAge(String team, String year) {
+    return 'متولد $year: در کل این دوره مجاز به بازی برای $team است';
   }
 
   @override

@@ -20480,8 +20480,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return '$year року народження: проходить за віковим порогом усього циклу';
+  String callUpYouthOverAge(String team, String year) {
+    return '$year року народження: може грати за $team весь цикл';
   }
 
   @override

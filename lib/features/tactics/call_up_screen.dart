@@ -32,6 +32,7 @@ import 'package:fnm/features/player/player_detail_screen.dart'
     show PlayerTraitGlyphs;
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/features/squad/camp_scandal_providers.dart';
+import 'package:fnm/features/squad/youth_identity.dart' show teamLevelLabel;
 import 'package:fnm/features/tactics/absence_details.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/age_cap_banner.dart';
@@ -1102,7 +1103,13 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
                 condition: condition[p.id],
                 coverage: coverage,
                 saveSeed: saveSeed,
-                overAgeBirthYear: host.youthOverAgeBirthYear(p),
+                overAgeNote: switch (host.youthOverAgeBirthYear(p)) {
+                  final born? => l.callUpYouthOverAge(
+                    teamLevelLabel(l, host.team),
+                    '$born',
+                  ),
+                  null => null,
+                },
                 summerOverAge: host.isOverAge(p),
                 // A banned or injured player CAN be named in the squad — real
                 // managers call up someone serving a one-game ban or returning
@@ -1324,16 +1331,16 @@ class _PlayerToggle extends StatelessWidget {
     this.coverage = 1,
     this.yellowWarning = false,
     this.yellowCompetition,
-    this.overAgeBirthYear,
+    this.overAgeNote,
     this.summerOverAge = false,
   });
 
   /// One of the Summer Games side's over-age men (1.2.3).
   final bool summerOverAge;
 
-  /// A youth side's over-age man's birth year
-  /// ([TacticsHost.youthOverAgeBirthYear]): the row says why he may be named.
-  final int? overAgeBirthYear;
+  /// Why a man older than the youth side's name may be named
+  /// ([TacticsHost.youthOverAgeBirthYear]); null for everyone else.
+  final String? overAgeNote;
 
   /// One booking from a ban ("one more yellow = ban"), and in what.
   final bool yellowWarning;
@@ -1456,9 +1463,9 @@ class _PlayerToggle extends StatelessWidget {
                 color: AppColors.youthU23,
               ),
             ),
-          if (overAgeBirthYear case final born?)
+          if (overAgeNote case final note?)
             Text(
-              l.callUpYouthOverAge('$born'),
+              note,
               key: CallUpScreen.overAgeKey(player.id),
               style: AppTypography.labelSmall.copyWith(
                 color: AppColors.primary,

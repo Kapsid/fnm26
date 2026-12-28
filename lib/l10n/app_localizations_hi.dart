@@ -20043,8 +20043,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return '$year में जन्मे: पूरे चक्र के लिए तय सीमा के भीतर';
+  String callUpYouthOverAge(String team, String year) {
+    return '$year में जन्मे: पूरे चक्र में $team के लिए खेल सकते हैं';
   }
 
   @override

@@ -20332,8 +20332,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'Né en $year : éligible, la date limite vaut pour tout le cycle';
+  String callUpYouthOverAge(String team, String year) {
+    return 'Né en $year : peut jouer avec les $team pendant tout le cycle';
   }
 
   @override

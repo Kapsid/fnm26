@@ -20414,8 +20414,8 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return '$year года рождения: проходит по возрастному порогу всего цикла';
+  String callUpYouthOverAge(String team, String year) {
+    return '$year года рождения: может играть за $team весь цикл';
   }
 
   @override

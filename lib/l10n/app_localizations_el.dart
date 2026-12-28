@@ -20250,8 +20250,8 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'Γεννήθηκε το $year: εντός του ορίου, που ισχύει για όλο τον κύκλο';
+  String callUpYouthOverAge(String team, String year) {
+    return 'Γεννήθηκε το $year: μπορεί να παίζει στην $team σε όλο τον κύκλο';
   }
 
   @override

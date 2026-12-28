@@ -5037,7 +5037,7 @@
   "youthTeamRunByYou": "Bu takımı siz yönetiyorsunuz",
   "youthTeamEligibility": "{year} ve sonrası doğumlular",
   "callUpYouthEligible": "Uygun: {year} ve sonrası doğumlular",
-  "callUpYouthOverAge": "{year} doğumlu: tüm döngü boyunca geçerli yaş sınırı içinde",
+  "callUpYouthOverAge": "{year} doğumlu: tüm döngü boyunca {team} takımında oynayabilir",
   "youthTeamSquad": "Kadro",
   "youthTeamShortSquad": "Yeterli uygun oyuncu yok: alt yaş grubundan tamamlandı",
   "youthTeamReleasedToSenior": "A takıma verildi",

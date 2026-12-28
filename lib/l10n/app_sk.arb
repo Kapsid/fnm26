@@ -5037,7 +5037,7 @@
   "youthTeamRunByYou": "Tento tím vediete vy",
   "youthTeamEligibility": "Ročník {year} a mladší",
   "callUpYouthEligible": "Oprávnení: ročník {year} a mladší",
-  "callUpYouthOverAge": "Ročník {year}: v limite, platí počas celého cyklu",
+  "callUpYouthOverAge": "Ročník {year}: za {team} môže hrať celý cyklus",
   "youthTeamSquad": "Káder",
   "youthTeamShortSquad": "Málo hráčov vo veku: doplnené z mladšieho ročníka",
   "youthTeamReleasedToSenior": "Uvoľnený do A-tímu",

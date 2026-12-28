@@ -19465,8 +19465,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return '$year년생: 사이클 전체에 적용되는 기준 이내';
+  String callUpYouthOverAge(String team, String year) {
+    return '$year년생: 이번 사이클 내내 $team 출전 가능';
   }
 
   @override

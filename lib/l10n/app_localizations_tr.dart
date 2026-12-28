@@ -20051,8 +20051,8 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return '$year doğumlu: tüm döngü boyunca geçerli yaş sınırı içinde';
+  String callUpYouthOverAge(String team, String year) {
+    return '$year doğumlu: tüm döngü boyunca $team takımında oynayabilir';
   }
 
   @override

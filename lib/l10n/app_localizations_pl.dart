@@ -20345,8 +20345,8 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'Rocznik $year: mieści się w limicie obowiązującym przez cały cykl';
+  String callUpYouthOverAge(String team, String year) {
+    return 'Rocznik $year: może grać w $team przez cały cykl';
   }
 
   @override

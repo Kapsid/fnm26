@@ -20571,8 +20571,8 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'Născut în $year: în limita valabilă pentru tot ciclul';
+  String callUpYouthOverAge(String team, String year) {
+    return 'Născut în $year: poate juca la $team pe tot parcursul ciclului';
   }
 
   @override
