@@ -110,6 +110,7 @@ abstract final class Trophies {
 
   /// The trophy key an [asset] path belongs to, or null if it is not ours.
   static String? keyForAsset(String asset) {
+    if (asset == summerGames) return summerGamesKey;
     for (final t in cabinet) {
       if (t.asset == asset) return t.key;
     }

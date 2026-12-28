@@ -32,6 +32,7 @@ class TournamentSummaryTab extends StatelessWidget {
     this.groundPlan,
     this.identity,
     this.trophyAsset,
+    this.notes = const [],
     super.key,
   });
 
@@ -57,6 +58,10 @@ class TournamentSummaryTab extends StatelessWidget {
 
   /// This competition's trophy artwork, shown at the top of the summary.
   final String? trophyAsset;
+
+  /// Cards between the trophy and the hosts, for a competition with
+  /// something of its own to say or do there (the Summer Games' squad).
+  final List<Widget> notes;
   final String Function(int) code;
   final String Function(int) name;
 
@@ -69,6 +74,8 @@ class TournamentSummaryTab extends StatelessWidget {
         padding: const EdgeInsets.all(AppSpacing.marginMobile),
         children: [
           if (trophy != null) _TrophyBanner(asset: trophy),
+          if (notes.isNotEmpty) const SizedBox(height: AppSpacing.md),
+          ...notes,
           TournamentSoon(message: l.tourSharedSummaryEmpty),
         ],
       );
@@ -90,6 +97,7 @@ class TournamentSummaryTab extends StatelessWidget {
           _TrophyBanner(asset: trophy),
           const SizedBox(height: AppSpacing.md),
         ],
+        ...notes,
         Text(
           hostIds.length == 1
               ? l.tourSharedHostHeading

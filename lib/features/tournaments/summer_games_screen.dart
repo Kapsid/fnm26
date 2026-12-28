@@ -4,44 +4,63 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
-import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/team_id.dart';
-import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/domain/services/youth/summer_games.dart';
+import 'package:fnm/domain/services/youth/summer_games_history.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
-import 'package:fnm/domain/services/youth/youth_competitions.dart';
-import 'package:fnm/features/squad/youth_competition_cards.dart'
-    show youthStageLabel;
+import 'package:fnm/features/squad/youth_senior_adapter.dart';
+import 'package:fnm/features/squad/youth_side_hub_screen.dart' show YouthTable;
+import 'package:fnm/features/tournaments/afc_rounds_view.dart'
+    show QualifyingNoteCard, QualifyingSectionHeading;
 import 'package:fnm/features/tournaments/summer_games_providers.dart';
+import 'package:fnm/features/tournaments/tournament_bracket.dart';
+import 'package:fnm/features/tournaments/tournament_history.dart';
+import 'package:fnm/features/tournaments/tournament_holders_row.dart';
+import 'package:fnm/features/tournaments/tournament_stats.dart';
+import 'package:fnm/features/tournaments/tournament_summary.dart';
+import 'package:fnm/features/tournaments/zone_legend.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
-/// The Summer Games' page (`/summer-games`, 1.2.3): what the tournament is,
-/// this cycle's edition (its host, the play-off, the groups and the
-/// knockout, and the manager's squad while his side is in it) and the roll
-/// of honour, every edition's gold, silver and bronze. Flat panels, 1px
-/// lines, mono capitals: the house style.
+/// The Summer Games' page (`/summer-games`, 1.2.3), laid out as every other
+/// tournament's (`ContinentalDetailScreen`): the same tabs, the holders over
+/// them and the same widgets in each. What it has of its own: the squad
+/// button and the notes on the summary (the tournament is named for by the
+/// manager and can be switched off), and no awards tab, since no player
+/// ratings are kept for the other sides.
 class SummerGamesScreen extends ConsumerWidget {
   const SummerGamesScreen({required this.careerId, super.key});
 
   final int careerId;
 
   static const Key squadButtonKey = Key('summerGames.squad');
-  static const Key honoursKey = Key('summerGames.honours');
   static const Key offNoteKey = Key('summerGames.offNote');
+  static const Key nextCycleNoteKey = Key('summerGames.nextCycleNote');
   static const Key tabletLayoutKey = Key('summerGames.tabletLayout');
 
-  /// A roll-of-honour row of [year].
-  static Key honourRowKey(int year) => Key('summerGames.honour.$year');
+  /// A tab's key, for tests.
+  static Key tabKey(SummerGamesTab t) => Key('summerGames.tab.${t.name}');
+
+  /// The tab to land on: wherever the tournament is, and its history in a
+  /// cycle that plays none.
+  static SummerGamesTab _liveTab(SummerGamesPage? page) {
+    if (page == null) return SummerGamesTab.summary;
+    if (!page.view.on) return SummerGamesTab.history;
+    if (_knockoutOf(page).isNotEmpty) return SummerGamesTab.bracket;
+    if (page.edition.groups.isNotEmpty && page.drawSeen) {
+      return SummerGamesTab.finals;
+    }
+    return SummerGamesTab.qualifying;
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -49,521 +68,443 @@ class SummerGamesScreen extends ConsumerWidget {
     void back() => context.canPop()
         ? context.pop()
         : context.go('${Routes.tournaments}?careerId=$careerId');
-    // A tablet carries the title and back arrow in its own header.
-    if (useTabletLayout(context, ref)) {
-      return TabletPage(
+    final async = ref.watch(summerGamesPageProvider(careerId));
+    final view = async.valueOrNull?.view;
+    final title = [
+      l.compSummerGames,
+      if (view != null && view.on) '${view.year}',
+    ].join(' ').capsIn(l.localeName);
+    if (TabletShellScope.isActive(context)) {
+      return TabletDetailPage(
         scaffoldKey: tabletLayoutKey,
-        title: l.compSummerGames,
+        title: title,
         onBack: back,
-        child: SummerGamesBody(careerId: careerId),
+        child: SummerGamesDetailView(careerId: careerId),
       );
     }
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.primary),
-          onPressed: back,
+    final live = _liveTab(async.valueOrNull).index;
+    return DefaultTabController(
+      // See CupDetailScreen: initialIndex is read once, before the data lands.
+      key: ValueKey(live),
+      length: SummerGamesTab.values.length,
+      initialIndex: live,
+      child: Scaffold(
+        appBar: AppBar(
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back, color: AppColors.primary),
+            onPressed: back,
+          ),
+          title: Text(
+            title,
+            style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
+          ),
+          centerTitle: true,
+          bottom: AppSegmentedTabBar(tabs: _tabs(l)),
         ),
-        title: Text(
-          l.compSummerGames.capsIn(l.localeName),
-          style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
-        ),
-        centerTitle: true,
+        body: _Body(careerId: careerId),
       ),
-      body: SummerGamesBody(careerId: careerId),
     );
   }
 }
 
-/// The Summer Games' page without its app bar: the phone screen's body and
-/// the tablet's competition pane.
-class SummerGamesBody extends ConsumerWidget {
-  const SummerGamesBody({required this.careerId, super.key});
+/// The Summer Games' tabs and bodies for a tablet, the tab bar across the top
+/// of the area it is given: the tablet page and the Tournaments pane.
+class SummerGamesDetailView extends ConsumerWidget {
+  const SummerGamesDetailView({required this.careerId, super.key});
 
   final int careerId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final async = ref.watch(summerGamesViewProvider(careerId));
-    return async.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (_, _) => Center(child: Text(l.tourSharedCouldNotLoadTournaments)),
-      data: (view) {
-        if (view == null) return const SizedBox.shrink();
-        return ListView(
-          padding: EdgeInsets.fromLTRB(
-            AppSpacing.marginMobile,
-            AppSpacing.marginMobile,
-            AppSpacing.marginMobile,
-            AppSpacing.marginMobile + MediaQuery.viewPaddingOf(context).bottom,
-          ),
-          children: [
-            _Header(view: view),
-            const SizedBox(height: AppSpacing.md),
-            if (!view.setting)
-              _Note(
-                key: SummerGamesScreen.offNoteKey,
-                text: l.summerGamesOffNote,
-              )
-            else if (!view.on)
-              _Note(text: l.summerGamesNextCycleNote),
-            if (view.on) ...[
-              _Edition(careerId: careerId, view: view),
-              const SizedBox(height: AppSpacing.lg),
-            ],
-            _Label(l.tourSharedPastWinners),
-            const SizedBox(height: AppSpacing.sm),
-            _Honours(key: SummerGamesScreen.honoursKey, view: view),
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _Label extends StatelessWidget {
-  const _Label(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return Text(
-      text.capsIn(l.localeName),
-      style: AppTypography.labelSmall.copyWith(color: AppColors.primary),
-    );
-  }
-}
-
-class _Note extends StatelessWidget {
-  const _Note({required this.text, super.key});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: AppSpacing.md),
-    child: AppCard(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    final live = SummerGamesScreen._liveTab(
+      ref.watch(summerGamesPageProvider(careerId)).valueOrNull,
+    ).index;
+    return DefaultTabController(
+      key: ValueKey(live),
+      length: SummerGamesTab.values.length,
+      initialIndex: live,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Icon(
-            Icons.info_outline,
-            size: 18,
-            color: AppColors.onSurfaceVariant,
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(child: Text(text, style: AppTypography.bodySmall)),
-        ],
-      ),
-    ),
-  );
-}
-
-/// The medal, the name and what the tournament is.
-class _Header extends StatelessWidget {
-  const _Header({required this.view});
-
-  final SummerGamesView view;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final holder = view.honours.firstOrNull;
-    final holderName = holder == null
-        ? null
-        : view.nations[holder.championId]?.name;
-    return AppCard(
-      child: Row(
-        children: [
-          Image.asset(Trophies.summerGames, height: 84),
-          const SizedBox(width: AppSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l.compSummerGames, style: AppTypography.titleMedium),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  l.summerGamesAbout(SummerGames.maxOverAge),
-                  style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.onSurfaceVariant,
-                  ),
-                ),
-                if (holder != null && holderName != null) ...[
-                  const SizedBox(height: AppSpacing.sm),
-                  Text(
-                    '${l.tourHolders} · $holderName · ${holder.year}'.capsIn(
-                      l.localeName,
-                    ),
-                    style: AppTypography.labelSmall.copyWith(
-                      color: AppColors.medalGold,
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
+          TabletTabBar(tabs: _tabs(l)),
+          Expanded(child: _Body(careerId: careerId, grid: true)),
         ],
       ),
     );
   }
 }
 
-/// This cycle's edition.
-class _Edition extends StatelessWidget {
-  const _Edition({required this.careerId, required this.view});
+/// The page's tabs, in order.
+enum SummerGamesTab {
+  summary,
+  qualifying,
+  finals,
+  bracket,
+  scorers,
+  history,
+  records,
+}
+
+List<SegmentTab> _tabs(AppLocalizations l) => [
+  for (final t in SummerGamesTab.values)
+    SegmentTab(switch (t) {
+      SummerGamesTab.summary => l.tourContTabSummary,
+      SummerGamesTab.qualifying => l.tourContTabQualifying,
+      SummerGamesTab.finals => l.tourContTabFinals,
+      SummerGamesTab.bracket => l.tourContTabBracket,
+      SummerGamesTab.scorers => l.tourContTabScorers,
+      SummerGamesTab.history => l.tourContTabHistory,
+      SummerGamesTab.records => l.tourContTabRecords,
+    }, key: SummerGamesScreen.tabKey(t)),
+];
+
+/// The edition's knockout matches as senior fixtures, the bronze match
+/// included.
+List<Fixture> _knockoutOf(SummerGamesPage page) => [
+  for (final f in page.view.fixtures)
+    if (YouthStage.isKnockout(f.stage) && f.stage != YouthStage.playoff)
+      youthAsFixture(f),
+];
+
+class _Body extends ConsumerWidget {
+  const _Body({required this.careerId, this.grid = false});
 
   final int careerId;
-  final SummerGamesView view;
+
+  /// A tablet: the group tables in columns, the bracket full width.
+  final bool grid;
+
+  static const List<BracketRound> _rounds = [
+    ('QF', 'Quarter-finals'),
+    ('SF', 'Semi-finals'),
+    ('3RD', 'Third place'),
+    ('FINAL', 'Final'),
+  ];
+  static const List<BracketRound> _ladder = [
+    ('QF', 'QF'),
+    ('SF', 'SF'),
+    ('FINAL', 'Final'),
+  ];
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    String name(int teamId) =>
-        view.nations[TeamId.nationOf(teamId)]?.name ?? '?';
-    List<YouthMatch> stage(String s) => [
-      for (final f in view.fixtures)
-        if (f.stage == s) f,
-    ]..sort((a, b) => a.matchday.compareTo(b.matchday));
-    final group = stage(YouthStage.group);
-    final mineLeft = view.fixtures.any(
-      (f) => f.involves(view.myTeam) && !f.played,
+    return ref
+        .watch(summerGamesPageProvider(careerId))
+        .when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) =>
+              Center(child: Text(l.tourContCouldNotLoadCup(e.toString()))),
+          data: (page) => page == null
+              ? Center(child: Text(l.tourContNoCupData))
+              : _loaded(context, l, page),
+        );
+  }
+
+  Widget _loaded(
+    BuildContext context,
+    AppLocalizations l,
+    SummerGamesPage page,
+  ) {
+    final v = page.view;
+    // East Germany's silver of 1980: no nation of the world, named here.
+    String code(int id) =>
+        id == SummerGamesHistory.unknown ? 'GDR' : v.nations[id]?.code ?? '??';
+    String name(int id) => id == SummerGamesHistory.unknown
+        ? l.classicNationEastGermany
+        : v.nations[id]?.name ?? l.tourContUnknown;
+    void openPlayer(int playerId) => context.push(
+      '${Routes.player}?careerId=$careerId&playerId=$playerId',
     );
-    final host = view.host == null ? null : view.nations[view.host!];
-    final groups = <String, List<YouthMatch>>{};
-    for (final f in group) {
-      (groups[f.group ?? '?'] ??= []).add(f);
-    }
-    final knockout = [
-      for (final s in [
-        YouthStage.quarterFinal,
-        YouthStage.semiFinal,
-        YouthStage.bronze,
-        YouthStage.finalMatch,
-      ])
-        if (stage(s).isNotEmpty) (s, stage(s)),
-    ];
+    final me = TeamId.nationOf(v.myTeam);
+    final knockout = _knockoutOf(page);
+    final groups = youthFinalsGroups(page.edition);
+    final champion = v.honours
+        .where((h) => v.played && h.year == v.year)
+        .firstOrNull
+        ?.championId;
+    final title = '${l.compSummerGames} ${v.year}';
+
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Label('${l.compSummerGames} ${view.year}'),
-        const SizedBox(height: AppSpacing.sm),
-        AppCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        TournamentHoldersRow(holders: page.holders, code: code, name: name),
+        Expanded(
+          child: TabBarView(
             children: [
-              if (host != null)
-                Text(
-                  '${l.hubHost}: ${host.name}',
-                  style: AppTypography.bodyMedium,
-                ),
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                l.summerGamesQualifyingNote('${view.year - 1}'),
-                style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.onSurfaceVariant,
-                ),
-              ),
-              if (view.qualified && mineLeft) ...[
-                const SizedBox(height: AppSpacing.md),
-                PrimaryButton(
-                  key: SummerGamesScreen.squadButtonKey,
-                  label: l.summerGamesNameSquad,
-                  icon: Icons.groups_rounded,
-                  onPressed: () => context.go(
-                    teamRoute(Routes.callUps, careerId, TeamLevel.u23),
+              for (final t in SummerGamesTab.values)
+                switch (t) {
+                  SummerGamesTab.summary => TournamentSummaryTab(
+                    trophyAsset: Trophies.summerGames,
+                    notes: _notes(context, l, page),
+                    hostIds: [?v.host],
+                    hostCities: page.hostCities,
+                    hostEstates: page.hostEstates,
+                    venueRules: page.venueRules,
+                    identity: page.identity,
+                    teamCount: SummerGames.finalsSize,
+                    code: code,
+                    name: name,
                   ),
-                ),
-              ] else if (view.field != null && !view.qualified) ...[
-                const SizedBox(height: AppSpacing.sm),
-                Text(
-                  l.summerGamesNotQualified,
-                  style: AppTypography.bodySmall,
-                ),
-              ],
+                  SummerGamesTab.qualifying => _qualifying(l, page, code, name),
+                  SummerGamesTab.finals => _finals(l, page, code),
+                  SummerGamesTab.bracket =>
+                    knockout.isEmpty
+                        ? TournamentSoon(message: l.tourCupKnockoutSoon)
+                        : TournamentBracket(
+                            careerId: careerId,
+                            fixtures: knockout,
+                            wide: grid,
+                            rounds: _rounds,
+                            ladder: _ladder,
+                            champion: champion,
+                            championLabel: l.tourContChampionsHeading(
+                              title.capsIn(l.localeName),
+                            ),
+                            playerNationId: me,
+                            runSummary: playerRunSummary(
+                              l,
+                              playerNationId: me,
+                              champion: champion,
+                              knockout: knockout,
+                              groups: groups,
+                              championTitle: l.tourContWinnersTitle(title),
+                            ),
+                            groupSeeds: groupSeedsOf(groups),
+                            code: code,
+                            name: name,
+                          ),
+                  SummerGamesTab.scorers => TournamentScorers(
+                    scorers: page.scorers,
+                    playerNames: page.playerNames,
+                    allTime: page.allTimeScorers,
+                    code: code,
+                    emptyMessage: l.tourContNoGoalsYet,
+                    highlightNations: page.myNationIds,
+                    onPlayerTap: openPlayer,
+                  ),
+                  SummerGamesTab.history => TournamentHistory(
+                    honours: v.honours,
+                    name: name,
+                    code: code,
+                    emptyMessage: l.summerGamesNoHistory,
+                    careerId: careerId,
+                    // 1920's final was abandoned: no score to show.
+                    resultOf: (h) => h.finalHomeScore == null ? '\u2013' : null,
+                  ),
+                  SummerGamesTab.records => TournamentStatsTab(
+                    honours: v.honours,
+                    allTimeScorers: page.allTimeScorers,
+                    topGames: page.topGames,
+                    highlightNations: page.myNationIds,
+                    code: code,
+                    name: name,
+                  ),
+                },
             ],
           ),
         ),
-        for (final f in stage(YouthStage.playoff)) ...[
-          const SizedBox(height: AppSpacing.md),
-          _Label(l.tourCupIntercontPlayoff),
-          const SizedBox(height: AppSpacing.sm),
+      ],
+    );
+  }
+
+  /// The summary's own cards: what the tournament is, whether the career
+  /// plays it, and the manager's squad.
+  List<Widget> _notes(
+    BuildContext context,
+    AppLocalizations l,
+    SummerGamesPage page,
+  ) {
+    final v = page.view;
+    final mineLeft = v.fixtures.any((f) => f.involves(v.myTeam) && !f.played);
+    return [
+      QualifyingNoteCard(text: l.summerGamesAbout(SummerGames.maxOverAge)),
+      if (!v.setting)
+        QualifyingNoteCard(
+          key: SummerGamesScreen.offNoteKey,
+          text: l.summerGamesOffNote,
+        )
+      else if (!v.on)
+        QualifyingNoteCard(
+          key: SummerGamesScreen.nextCycleNoteKey,
+          text: l.summerGamesNextCycleNote,
+        ),
+      if (v.on && v.qualified && mineLeft) ...[
+        PrimaryButton(
+          key: SummerGamesScreen.squadButtonKey,
+          label: l.summerGamesNameSquad,
+          icon: Icons.groups_rounded,
+          onPressed: () =>
+              context.go(teamRoute(Routes.callUps, careerId, TeamLevel.u23)),
+        ),
+        const SizedBox(height: AppSpacing.md),
+      ] else if (v.on && v.field != null && !v.qualified)
+        QualifyingNoteCard(text: l.summerGamesNotQualified),
+    ];
+  }
+
+  /// Who goes: read off the U-21 championships, so a note, the play-off for
+  /// the last place and the sides through, rather than groups.
+  Widget _qualifying(
+    AppLocalizations l,
+    SummerGamesPage page,
+    String Function(int) code,
+    String Function(int) name,
+  ) {
+    final v = page.view;
+    if (!v.on) {
+      return TournamentSoon(
+        message: v.setting ? l.summerGamesNextCycleNote : l.summerGamesOffNote,
+      );
+    }
+    final me = TeamId.nationOf(v.myTeam);
+    final playoff = [
+      for (final f in v.fixtures)
+        if (f.stage == YouthStage.playoff) f,
+    ];
+    final through = [
+      ...?v.field?.direct,
+      for (final f in playoff)
+        if (f.winner case final w?) TeamId.nationOf(w),
+    ];
+    return ListView(
+      padding: const EdgeInsets.all(AppSpacing.marginMobile),
+      children: [
+        QualifyingNoteCard(
+          text: l.summerGamesQualifyingNote('${v.year - 1}'),
+        ),
+        if (playoff.isNotEmpty) ...[
+          QualifyingSectionHeading(text: l.tourCupIntercontPlayoff),
           AppCard(
-            padding: EdgeInsets.zero,
-            child: _FixtureRow(f: f, name: name, mine: view.myTeam),
-          ),
-        ],
-        for (final e
-            in (groups.entries.toList()
-              ..sort((a, b) => a.key.compareTo(b.key)))) ...[
-          const SizedBox(height: AppSpacing.md),
-          _Label(l.tourGroupNamed(e.key)),
-          const SizedBox(height: AppSpacing.sm),
-          _GroupTable(
-            fixtures: e.value,
-            nations: view.nations,
-            mine: view.myTeam,
-          ),
-        ],
-        for (final (s, fs) in knockout) ...[
-          const SizedBox(height: AppSpacing.md),
-          _Label(youthStageLabel(l, fs.first)),
-          const SizedBox(height: AppSpacing.sm),
-          AppCard(
-            padding: EdgeInsets.zero,
             child: Column(
               children: [
-                for (final (i, f) in fs.indexed) ...[
-                  if (i > 0)
-                    const Divider(height: 1, color: AppColors.outlineVariant),
-                  _FixtureRow(
-                    key: ValueKey('summerGames.$s.${f.id}'),
-                    f: f,
-                    name: name,
-                    mine: view.myTeam,
+                for (final f in playoff)
+                  MatchResultRow(
+                    fixture: youthAsFixture(f),
+                    code: code,
+                    careerId: careerId,
+                    emphasiseNationId: me,
+                    emphasiseWinner: true,
                   ),
-                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+        ],
+        if (through.isNotEmpty) ...[
+          QualifyingSectionHeading(text: l.euroPlayoffQualified),
+          AppCard(
+            child: Column(
+              children: [
+                for (final id in through)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: NationTap(
+                      careerId: careerId,
+                      nationId: id,
+                      child: Row(
+                        children: [
+                          FlagDisc(code(id), size: 22),
+                          const SizedBox(width: AppSpacing.sm),
+                          Expanded(
+                            child: NationNameText(
+                              name(id),
+                              code: code(id),
+                              style: AppTypography.bodySmall.copyWith(
+                                fontWeight: id == me
+                                    ? FontWeight.w700
+                                    : FontWeight.w400,
+                              ),
+                            ),
+                          ),
+                          if (id == v.host)
+                            Text(
+                              l.hubHost,
+                              style: AppTypography.labelSmall.copyWith(
+                                color: AppColors.onSurfaceVariant,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),
         ],
+        const SizedBox(height: AppSpacing.xl),
       ],
     );
   }
-}
 
-/// One fixture: the two sides and the score (the shoot-out under a level
-/// knockout).
-class _FixtureRow extends StatelessWidget {
-  const _FixtureRow({
-    required this.f,
-    required this.name,
-    required this.mine,
-    super.key,
-  });
-
-  final YouthMatch f;
-  final String Function(int teamId) name;
-  final int mine;
-
-  @override
-  Widget build(BuildContext context) {
-    TextStyle side(int t) => AppTypography.bodySmall.copyWith(
-      color: t == mine ? AppColors.youthU23 : AppColors.onSurface,
-      fontWeight: f.winner == t ? FontWeight.w700 : FontWeight.w400,
-    );
-    final pens = f.homePens != null && f.awayPens != null
-        ? ' (${f.homePens}-${f.awayPens})'
-        : '';
-    final score = f.played ? '${f.homeScore}-${f.awayScore}$pens' : '-';
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.sm,
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              name(f.home),
-              style: side(f.home),
-              textAlign: TextAlign.end,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-            child: Text(score, style: AppTypography.labelMedium),
-          ),
-          Expanded(
-            child: Text(
-              name(f.away),
-              style: side(f.away),
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// A group's table: place, side, played, goal difference, points.
-class _GroupTable extends StatelessWidget {
-  const _GroupTable({
-    required this.fixtures,
-    required this.nations,
-    required this.mine,
-  });
-
-  final List<YouthMatch> fixtures;
-  final Map<int, Nation> nations;
-  final int mine;
-
-  @override
-  Widget build(BuildContext context) {
-    final rows = YouthCompetitions.table({
-      for (final f in fixtures) ...[f.home, f.away],
-    }, fixtures);
-    TextStyle mono(int t) => AppTypography.labelSmall.copyWith(
-      color: t == mine ? AppColors.youthU23 : AppColors.onSurface,
-    );
-    return AppCard(
-      padding: EdgeInsets.zero,
-      child: Column(
-        children: [
-          for (final (i, r) in rows.indexed) ...[
-            if (i > 0)
-              const Divider(height: 1, color: AppColors.outlineVariant),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md,
-                vertical: AppSpacing.sm,
-              ),
-              child: Row(
-                children: [
-                  SizedBox(
-                    width: 20,
-                    child: Text('${i + 1}', style: mono(r.teamId)),
-                  ),
-                  Expanded(
-                    child: Text(
-                      nations[TeamId.nationOf(r.teamId)]?.name ?? '?',
-                      style: AppTypography.bodySmall.copyWith(
-                        color: r.teamId == mine
-                            ? AppColors.youthU23
-                            : AppColors.onSurface,
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                  SizedBox(
-                    width: 28,
-                    child: Text('${r.played}', style: mono(r.teamId)),
-                  ),
-                  SizedBox(
-                    width: 36,
-                    child: Text(
-                      r.goalDifference > 0
-                          ? '+${r.goalDifference}'
-                          : '${r.goalDifference}',
-                      style: mono(r.teamId),
-                    ),
-                  ),
-                  SizedBox(
-                    width: 28,
-                    child: Text(
-                      '${r.points}',
-                      style: mono(r.teamId),
-                      textAlign: TextAlign.end,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-/// Every edition's gold, silver and bronze, newest first, with its host.
-class _Honours extends StatelessWidget {
-  const _Honours({required this.view, super.key});
-
-  final SummerGamesView view;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    if (view.honours.isEmpty) {
-      return AppCard(
-        child: Text(l.summerGamesNoHistory, style: AppTypography.bodySmall),
-      );
+  /// The finals groups: matches on top, then the table, as every tournament
+  /// draws them.
+  Widget _finals(
+    AppLocalizations l,
+    SummerGamesPage page,
+    String Function(int) code,
+  ) {
+    final v = page.view;
+    final groups = page.edition.groups;
+    if (groups.isEmpty) {
+      return TournamentSoon(message: l.tourContFinalsDrawAfterQual);
     }
-    return AppCard(
-      padding: EdgeInsets.zero,
-      child: Column(
-        children: [
-          for (final (i, h) in view.honours.indexed) ...[
-            if (i > 0)
-              const Divider(height: 1, color: AppColors.outlineVariant),
-            _HonourRow(
-              key: SummerGamesScreen.honourRowKey(h.year),
-              h: h,
-              view: view,
-            ),
+    if (!page.drawSeen) {
+      return TournamentSoon(message: l.tourContGroupsToBeDrawnFinals);
+    }
+    final marks = youthMarks(page.edition, YouthStage.group);
+    final cards = [
+      for (final g in groups)
+        AppCard(
+          key: ValueKey('summerGames.group.${g.group}'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l.tourContGroupHeading(g.group),
+                style: AppTypography.labelSmall.copyWith(
+                  color: AppColors.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              for (final f in [
+                ...g.matches,
+              ]..sort((a, b) => a.date.compareTo(b.date)))
+                MatchResultRow(
+                  fixture: youthAsFixture(f),
+                  code: code,
+                  careerId: careerId,
+                ),
+              const Divider(height: AppSpacing.lg),
+              const SizedBox(height: AppSpacing.sm),
+              YouthTable(
+                table: g.table,
+                nations: v.nations,
+                mine: v.myTeam,
+                marks: marks,
+                careerId: careerId,
+              ),
+            ],
+          ),
+        ),
+    ];
+    return ListView(
+      padding: const EdgeInsets.all(AppSpacing.marginMobile),
+      children: [
+        ZoneLegend(
+          lines: zoneLegendLines(l, marks.zone, {
+            if (marks.through.isNotEmpty) AppColors.positive,
+          }),
+        ),
+        if (grid)
+          ColumnFlow(children: cards)
+        else
+          for (final c in cards) ...[
+            c,
+            const SizedBox(height: AppSpacing.md),
           ],
-        ],
-      ),
-    );
-  }
-}
-
-class _HonourRow extends StatelessWidget {
-  const _HonourRow({required this.h, required this.view, super.key});
-
-  final Honour h;
-  final SummerGamesView view;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    String name(int? id) => id == null ? '-' : (view.nations[id]?.name ?? '-');
-    Widget medal(Color c, String label, int? id) => Padding(
-      padding: const EdgeInsets.only(top: 2),
-      child: Row(
-        children: [
-          Container(
-            width: 8,
-            height: 8,
-            decoration: BoxDecoration(color: c, shape: BoxShape.circle),
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          SizedBox(
-            width: 72,
-            child: Text(
-              label.capsIn(l.localeName),
-              style: AppTypography.labelSmall.copyWith(color: c),
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          Expanded(
-            child: Text(
-              name(id),
-              style: AppTypography.bodySmall,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-        ],
-      ),
-    );
-    final host = h.hostIds.isNotEmpty ? h.hostIds.first : h.hostId;
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.sm,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            host == null
-                ? '${h.year}'
-                : '${h.year} · ${l.hubHost} ${name(host)}'.capsIn(l.localeName),
-            style: AppTypography.labelSmall.copyWith(
-              color: AppColors.onSurfaceVariant,
-            ),
-          ),
-          medal(AppColors.medalGold, l.summerGamesGold, h.championId),
-          medal(AppColors.medalSilver, l.summerGamesSilver, h.runnerUpId),
-          medal(AppColors.medalBronze, l.summerGamesBronze, h.thirdId),
-        ],
-      ),
+        const SizedBox(height: AppSpacing.xl),
+      ],
     );
   }
 }
