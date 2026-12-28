@@ -1487,7 +1487,19 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
                     cycle,
                     continentalFinalsDrawKind,
                   )));
-      if (!euroUpcoming) {
+      // North America's first championship of the cycle has no qualifying
+      // groups on the real region's shape (see NaCupQualifying), so a side
+      // straight in to it, or left out of it, has the Nations Cup as its next
+      // match on the cycle's first day, two years ahead. The draw waits for
+      // that championship to be drawn, as everybody else's does.
+      final naCupUpcoming =
+          playerConf == Confederation.northAmerica &&
+          !await comp.hasTournament(
+            careerId,
+            CompetitionKind.continentalFinals,
+            confederation: playerConf,
+          );
+      if (!euroUpcoming && !naCupUpcoming) {
         return drawEvent(
           l.hubEventWatchNationsCupDraw,
           '${Routes.nationsCupDraw}?careerId=$careerId',
