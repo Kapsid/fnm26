@@ -4540,7 +4540,7 @@
   "pitchComBigSave1": "Mikä torjunta! {keeper} pysäyttää {player}n läheltä.",
   "pitchComBigSave2": "Loistava torjunta, {keeper}!",
   "pitchComBigSave3": "{player} näytti varmalta maalintekijältä, mutta {keeper} torjuu jotenkin.",
-  "matchTimelineWoodwork": "{name} osui tolppaan",
+  "matchTimelineWoodwork": "{name} osui maalikehykseen",
   "matchTimelineBigSave": "Iso torjunta: {name}",
   "matchChartXg": "xG ottelun aikana",
   "matchChartMomentum": "Kumpi hallitsi",

@@ -17468,7 +17468,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String pitchComPenaltyReboundWoodwork2(String player) {
-    return 'Bară! Reluarea lui $player revine în teren!';
+    return 'Buturile! Reluarea lui $player revine în teren!';
   }
 
   @override
@@ -18656,7 +18656,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String matchTimelineWoodwork(String name) {
-    return '$name a nimerit bara';
+    return '$name a nimerit buturile porții';
   }
 
   @override

@@ -17098,7 +17098,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String pitchComShotWoodwork2(String player) {
-    return '$player trefuje tyč!';
+    return '$player trefuje brankovou konstrukci!';
   }
 
   @override
@@ -17178,7 +17178,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String pitchComHeaderWoodwork3(String player) {
-    return '$player hlavou otřásá břevnem!';
+    return '$player hlavou otřásá brankovou konstrukcí!';
   }
 
   @override
@@ -17253,7 +17253,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String pitchComSetPieceWoodwork3(String player) {
-    return 'Tyč! $player po centru gól jen o chlup nedává.';
+    return 'Branková konstrukce! $player po centru gól jen o chlup nedává.';
   }
 
   @override
@@ -17328,7 +17328,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String pitchComDirectFreeKickWoodwork3(String player) {
-    return 'Brankáře zachraňuje břevno, $player má smůlu.';
+    return 'Brankáře zachraňuje branková konstrukce, $player má smůlu.';
   }
 
   @override
@@ -17388,7 +17388,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String pitchComPenaltyWoodwork3(String player) {
-    return 'Tyč! $player nevěří vlastním očím.';
+    return 'Branková konstrukce! $player nevěří vlastním očím.';
   }
 
   @override
@@ -17458,7 +17458,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String pitchComPenaltyReboundWoodwork2(String player) {
-    return 'Brankové konstrukce! Dorážka $player se odráží zpátky!';
+    return 'Branková konstrukce! Dorážka $player se odráží zpátky!';
   }
 
   @override
@@ -18641,7 +18641,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String matchTimelineWoodwork(String name) {
-    return '$name trefil tyč';
+    return '$name trefil brankovou konstrukci';
   }
 
   @override

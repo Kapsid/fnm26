@@ -17213,12 +17213,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String pitchComPenaltyReboundWoodwork2(String player) {
-    return 'Sur le montant ! La reprise de $player revient en jeu !';
+    return 'Le cadre ! La reprise de $player revient en jeu !';
   }
 
   @override
   String pitchComPenaltyReboundWoodwork3(String player) {
-    return '$player reprend le rebond et fait trembler les montants !';
+    return '$player reprend le rebond et fait trembler le cadre !';
   }
 
   @override

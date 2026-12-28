@@ -3,6 +3,7 @@ import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_pacer.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
+import 'package:fnm/features/match/pitch/pitch_callouts.dart';
 import 'package:fnm/features/match/pitch/pitch_commentary.dart';
 import 'package:fnm/features/match/pitch/pitch_playback.dart';
 import 'package:fnm/l10n/app_localizations_en.dart';
@@ -27,6 +28,9 @@ Map<int, String> _names(MatchResult r) => {
     if (e.secondaryPlayerId != null)
       e.secondaryPlayerId!: 'P${e.secondaryPlayerId}',
 };
+
+ShotKey _key(ShotMoment m) =>
+    (minute: m.minute, stoppage: m.stoppage, seq: m.seq);
 
 Duration _at(double s) => Duration(microseconds: (s * 1e6).round());
 
@@ -122,6 +126,74 @@ void main() {
     }
     expect(goals, greaterThan(40));
     expect(cards, greaterThan(40));
+  });
+
+  test('a shot off the woodwork is told as the picture draws it, and still '
+      'is after a resume', () {
+    final post = RegExp(r'\bpost\b');
+    final crossbar = RegExp(r'\b([Cc]rossbar|bar)\b');
+    var posts = 0;
+    var bars = 0;
+    var penalties = 0;
+    for (var seed = 0; seed < 600 && (seed < 60 || penalties < 2); seed++) {
+      final m = labMatch(seed);
+      final shots = [
+        for (final x in m.result.moments)
+          if (x is ShotMoment && x.outcome == ShotOutcome.woodwork) x,
+      ];
+      if (shots.isEmpty) continue;
+      // Past the first sixty, only a penalty off the woodwork (a rare one).
+      if (seed >= 60 && !shots.any((s) => s.origin == ShotOrigin.penalty)) {
+        continue;
+      }
+      final speed = PitchSpeed.values[seed % 3];
+      final pb = PitchPlayback(labScript(m, speed, seed: seed));
+      final names = _names(pb.result);
+      expect(pb.barHits, hasLength(shots.length), reason: 'match $seed');
+      for (final c in PitchCallouts.of(pb.script).where((c) => c.woodwork)) {
+        final bar = c.kind == PitchCalloutKind.crossbar;
+        bar ? bars++ : posts++;
+        final line = pb.lineAt(_l, _at(c.t), names, seed)!;
+        expect(
+          (bar ? post : crossbar).hasMatch(line),
+          isFalse,
+          reason: 'match $seed ${c.kind.name}: "$line"',
+        );
+      }
+      for (final s in shots.where((s) => s.origin == ShotOrigin.penalty)) {
+        // Its close-up draws a post.
+        penalties++;
+        expect(
+          pb.barHits[_key(s)],
+          isFalse,
+        );
+      }
+      if (seed > 12) continue;
+      final at = pb.halfTime;
+      final resumed = PitchPlayback.build(
+        result: m.result,
+        lineups: m.lineups,
+        speed: speed,
+        seed: seed,
+        resumeState: pb.script.stateAt(at),
+        barHits: pb.barHits,
+      );
+      final before = pb.linesUpTo(_l, at, names, seed);
+      expect(
+        resumed
+            .linesUpTo(_l, resumed.start, names, seed)
+            .where(
+              (x) => post.hasMatch(x) || crossbar.hasMatch(x),
+            ),
+        before.where((x) => post.hasMatch(x) || crossbar.hasMatch(x)),
+        reason: 'match $seed',
+      );
+    }
+    // ignore: avoid_print
+    print('posts $posts, bars $bars, penalties $penalties');
+    expect(posts, greaterThan(10));
+    expect(bars, greaterThan(5));
+    expect(penalties, greaterThan(0));
   });
 
   test('the commentary never runs ahead of the score', () {
@@ -287,6 +359,7 @@ void main() {
             names,
             seed,
             events: r.events,
+            offTheBar: pb.barHits[_key(first)],
           );
           if (!first.outcome.inNet) {
             expect(lineAt(strike.first.t), shotLine);
@@ -305,7 +378,14 @@ void main() {
           if (!shot.outcome.inNet) {
             expect(
               lineAt(strike.first.t),
-              pitchLine(_l, shot, names, seed, events: r.events),
+              pitchLine(
+                _l,
+                shot,
+                names,
+                seed,
+                events: r.events,
+                offTheBar: pb.barHits[_key(shot)],
+              ),
             );
             folded++;
           }

@@ -16636,7 +16636,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String pitchComShotWoodwork2(String player) {
-    return '$player a kapufát találja el!';
+    return '$player a kapu keretét találja el!';
   }
 
   @override
@@ -16996,12 +16996,12 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String pitchComPenaltyReboundWoodwork2(String player) {
-    return 'Kapufa! $player kipattanóból leadott lövése visszapattan!';
+    return 'A kapu kerete! $player kipattanóból leadott lövése visszapattan!';
   }
 
   @override
   String pitchComPenaltyReboundWoodwork3(String player) {
-    return '$player odaér a kipattanóhoz, és megreszketteti a kapufát!';
+    return '$player odaér a kipattanóhoz, és megreszketteti a kapu keretét!';
   }
 
   @override
@@ -18187,7 +18187,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String matchTimelineWoodwork(String name) {
-    return '$name kapufát talált';
+    return '$name a kapu keretét találta el';
   }
 
   @override

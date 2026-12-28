@@ -17128,7 +17128,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String pitchComShotWoodwork2(String player) {
-    return '$player trafil žrď!';
+    return '$player trafil konštrukciu brány!';
   }
 
   @override
@@ -17208,7 +17208,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String pitchComHeaderWoodwork3(String player) {
-    return '$player hlavou otriasol brvnom!';
+    return '$player hlavou otriasol konštrukciou brány!';
   }
 
   @override
@@ -17283,7 +17283,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String pitchComSetPieceWoodwork3(String player) {
-    return 'Žrď! $player po centri o vlások nedal gól.';
+    return 'Konštrukcia brány! $player po centri o vlások nedal gól.';
   }
 
   @override
@@ -17358,7 +17358,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String pitchComDirectFreeKickWoodwork3(String player) {
-    return 'Brankára zachraňuje brvno, $player má smolu.';
+    return 'Brankára zachraňuje konštrukcia brány, $player má smolu.';
   }
 
   @override
@@ -17418,7 +17418,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String pitchComPenaltyWoodwork3(String player) {
-    return 'Žrď! $player neverí vlastným očiam.';
+    return 'Konštrukcia brány! $player neverí vlastným očiam.';
   }
 
   @override
@@ -18673,7 +18673,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String matchTimelineWoodwork(String name) {
-    return '$name trafil žrď';
+    return '$name trafil konštrukciu brány';
   }
 
   @override

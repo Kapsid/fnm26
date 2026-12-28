@@ -4134,7 +4134,7 @@
   "pitchComShotBlocked2": "ถูกบล็อก! {player} หาช่องทางไม่ได้",
   "pitchComShotBlocked3": "{player} ยิง แต่กองหลังพุ่งเข้ามาขวาง",
   "pitchComShotWoodwork1": "ติดเสา! {player} โชคไม่เข้าข้าง",
-  "pitchComShotWoodwork2": "{player} ยิงเข้ากรอบประตูเต็มๆ!",
+  "pitchComShotWoodwork2": "{player} ยิงโดนกรอบประตูเต็มๆ!",
   "pitchComShotWoodwork3": "ติดคานประตู! ลูกยิงของ {player} สะท้อนกลับมา",
   "pitchComHeaderGoal1": "ประตู! {player} โหม่งเข้าไป!",
   "pitchComHeaderGoal2": "{player} กระโดดสูงที่สุดและทำประตูได้! ประตู!",

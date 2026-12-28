@@ -4135,7 +4135,7 @@
   "pitchComShotBlocked3": "{player} skyter, men en forsvarer kaster seg imellom.",
   "pitchComShotWoodwork1": "Stolpe! {player} er uheldig.",
   "pitchComShotWoodwork2": "{player} treffer tregrensen!",
-  "pitchComShotWoodwork3": "Tverrligger! {player} stoppes av list og stolpe.",
+  "pitchComShotWoodwork3": "Tverrligger! {player} stoppes av tverrliggeren.",
   "pitchComHeaderGoal1": "MÅL! {player} nikker den inn!",
   "pitchComHeaderGoal2": "{player} hopper høyest og scorer! MÅL!",
   "pitchComHeaderGoal3": "MÅL! Kraftig hodestøt av {player}.",

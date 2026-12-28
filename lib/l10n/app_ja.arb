@@ -4206,7 +4206,7 @@
   "pitchComPenaltyReboundBlocked2": "{player}がこぼれ球に飛び込むも、シュートはブロックされた！",
   "pitchComPenaltyReboundBlocked3": "こぼれ球は{player}の前に、しかしシュートはブロック！",
   "pitchComPenaltyReboundWoodwork1": "{player}が詰めるも、ポストに当たった！",
-  "pitchComPenaltyReboundWoodwork2": "ポスト直撃！{player}の詰めは跳ね返された！",
+  "pitchComPenaltyReboundWoodwork2": "ゴールの枠を直撃！{player}の詰めは跳ね返された！",
   "pitchComPenaltyReboundWoodwork3": "{player}がこぼれ球に詰めるも、ゴールの枠を叩いた！",
   "pitchComPenaltyReboundCleared1": "ボックス内にこぼれるも、{defender}がクリア！",
   "pitchComPenaltyReboundCleared2": "{defender}がいち早くこぼれ球に反応してクリア！",

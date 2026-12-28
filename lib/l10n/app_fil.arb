@@ -4540,7 +4540,7 @@
   "pitchComBigSave1": "Napakagandang save! Pinigilan ni {keeper} si {player} mula sa malapitan.",
   "pitchComBigSave2": "Napakahusay na save ni {keeper}!",
   "pitchComBigSave3": "Mukhang siguradong makakaiskor si {player}, pero kahit paano ay napigilan ito ni {keeper}.",
-  "matchTimelineWoodwork": "Tumama sa poste ang tira ni {name}",
+  "matchTimelineWoodwork": "Tumama sa frame ng goal ang tira ni {name}",
   "matchTimelineBigSave": "Malaking save ni {name}",
   "matchChartXg": "xG sa buong laro",
   "matchChartMomentum": "Sino ang nakalamang",
