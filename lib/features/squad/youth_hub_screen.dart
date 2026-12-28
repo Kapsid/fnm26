@@ -337,8 +337,7 @@ class _YouthOverview extends ConsumerWidget {
                   ],
                 ),
               ),
-              const Icon(
-                DirectionalIcons.onward,
+              const RowChevron.onward(
                 size: 18,
                 color: AppColors.onSurfaceVariant,
               ),
@@ -483,8 +482,7 @@ class YouthHubSettings extends ConsumerWidget {
                   style: AppTypography.bodyMedium,
                 ),
               ),
-              const Icon(
-                DirectionalIcons.onward,
+              const RowChevron.onward(
                 size: 18,
                 color: AppColors.onSurfaceVariant,
               ),
@@ -574,8 +572,7 @@ class _TeamCard extends StatelessWidget {
             children: [
               YouthLevelBadge(team.level),
               const Spacer(),
-              Icon(
-                DirectionalIcons.onward,
+              RowChevron.onward(
                 size: 18,
                 color: youthAccent(team.level),
               ),

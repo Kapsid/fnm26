@@ -99,6 +99,7 @@ class _HomeDesktopLayout extends StatelessWidget {
           Expanded(
             child: SteelPlate(
               border: const Border(),
+              gradient: Steel.sheet,
               child: Stack(
                 children: [
                   Center(

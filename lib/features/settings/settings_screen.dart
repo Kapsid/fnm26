@@ -19,7 +19,9 @@ import 'package:fnm/core/platform/desktop_window.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/theme/desktop_look.dart';
 import 'package:fnm/core/theme/text_size.dart';
 import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/caps.dart';
@@ -37,11 +39,14 @@ import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/tournaments/summer_games_providers.dart';
 import 'package:fnm/features/world_pack/world_choice.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_title_bar.dart';
+import 'package:fnm/shared/desktop/steel.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+part 'settings_desktop_layout.dart';
 part 'settings_tablet_layout.dart';
 
 /// Opens the language picker: "System" plus one radio row per language.

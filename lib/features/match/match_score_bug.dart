@@ -361,7 +361,7 @@ class _ScoreBugBar extends StatelessWidget {
         ],
       ),
       child: ClipRRect(
-        borderRadius: const BorderRadius.all(Radius.circular(AppRadii.sm - 1)),
+        borderRadius: const LookRadius(Radius.circular(AppRadii.sm - 1)),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -537,7 +537,7 @@ class _BugFlag extends StatelessWidget {
   final double width;
   final double height;
 
-  static const _radius = BorderRadius.all(Radius.circular(2));
+  static const _radius = LookRadius(Radius.circular(2));
 
   @override
   Widget build(BuildContext context) {
@@ -977,7 +977,7 @@ class _BugClock extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),
                 decoration: const BoxDecoration(
                   color: AppColors.warning,
-                  borderRadius: BorderRadius.all(Radius.circular(2)),
+                  borderRadius: LookRadius(Radius.circular(2)),
                 ),
                 child: Text(
                   added,

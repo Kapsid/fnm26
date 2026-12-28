@@ -7,6 +7,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/config/testing_flags.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/rng/seeded_rng.dart';
@@ -3691,7 +3692,13 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                               foregroundColor: SilverInk.active,
                               backgroundColor: const Color(0x66FFFFFF),
                               side: const BorderSide(color: SilverInk.idle),
-                              shape: const StadiumBorder(),
+                              shape: AppLook.desktop
+                                  ? const RoundedRectangleBorder()
+                                  : const RoundedRectangleBorder(
+                                      borderRadius: LookRadius(
+                                        Radius.circular(999),
+                                      ),
+                                    ),
                             ),
                           ),
                         ),

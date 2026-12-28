@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_look.dart';
+import 'package:fnm/shared/widgets/directional_icons.dart';
 
 /// The chevron at the end of a row that opens something: how a phone says a
 /// row can be tapped. The desktop game says it with the pointer and the lit
@@ -15,6 +16,10 @@ class RowChevron extends StatelessWidget {
   /// The same with rounded ends.
   const RowChevron.rounded({this.color, this.size, super.key})
     : _icon = Icons.chevron_right_rounded;
+
+  /// The long arrow of a card that opens a screen.
+  const RowChevron.onward({this.color, this.size, super.key})
+    : _icon = DirectionalIcons.onward;
 
   final IconData _icon;
 

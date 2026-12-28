@@ -456,7 +456,7 @@ class _MatchTvHeaderState extends State<MatchTvHeader> {
 /// The box the header's strip sits in, figures or a moment alike.
 BoxDecoration _tvStripBox() => BoxDecoration(
   color: const Color(0xB30C0E10),
-  borderRadius: const BorderRadius.all(Radius.circular(7)),
+  borderRadius: const LookRadius(Radius.circular(7)),
   border: Border.all(color: const Color(0xFF33363A)),
 );
 
@@ -653,7 +653,7 @@ class _TvEventStrip extends StatelessWidget {
       key: matchTvEventStripKey,
       decoration: _tvStripBox(),
       child: ClipRRect(
-        borderRadius: const BorderRadius.all(Radius.circular(6)),
+        borderRadius: const LookRadius(Radius.circular(6)),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -783,7 +783,7 @@ class _TvStatStrip extends StatelessWidget {
     return Container(
       decoration: _tvStripBox(),
       child: ClipRRect(
-        borderRadius: const BorderRadius.all(Radius.circular(6)),
+        borderRadius: const LookRadius(Radius.circular(6)),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: children,

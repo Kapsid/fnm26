@@ -1061,7 +1061,7 @@ class _PillButton extends StatelessWidget {
   final bool alert;
 
   /// A key's corners: round ends, like the plate's.
-  static const BorderRadius radius = BorderRadius.all(Radius.circular(26));
+  static const BorderRadius radius = LookRadius(Radius.circular(26));
 
   @override
   Widget build(BuildContext context) {

@@ -40,6 +40,14 @@ abstract final class Steel {
     stops: [0, 0.46, 0.54, 1],
   );
 
+  /// A whole wall of steel: lit from the top left, with no crease.
+  static const LinearGradient sheet = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFFE6EBF0), Color(0xFFC5CED8), Color(0xFFA9B4C0)],
+    stops: [0, 0.5, 1],
+  );
+
   /// [plate] under the pointer.
   static const LinearGradient plateHover = LinearGradient(
     begin: Alignment.topCenter,
@@ -114,6 +122,7 @@ class SteelPlate extends StatelessWidget {
     this.height,
     this.padding = EdgeInsets.zero,
     this.border,
+    this.gradient = Steel.plate,
     super.key,
   });
 
@@ -123,15 +132,18 @@ class SteelPlate extends StatelessWidget {
 
   /// The plate's edges; by default a hard line along the bottom.
   final BoxBorder? border;
+  final Gradient gradient;
 
   @override
   Widget build(BuildContext context) => Container(
     height: height,
-    decoration: const BoxDecoration(gradient: Steel.plate),
+    decoration: BoxDecoration(gradient: gradient),
     foregroundDecoration: BoxDecoration(
       border: border ?? const Border(bottom: BorderSide(color: Steel.shade)),
     ),
     child: Stack(
+      // The child fills the plate, so what is on it can centre itself.
+      fit: StackFit.passthrough,
       children: [
         const Positioned.fill(
           child: RepaintBoundary(

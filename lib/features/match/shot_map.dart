@@ -189,7 +189,7 @@ class _ShotMapPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final grass = Paint()..color = const Color(0xFF1F3A2A);
     canvas.drawRRect(
-      RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(6)),
+      RRect.fromRectAndRadius(Offset.zero & size, AppRadii.corner(6)),
       grass,
     );
     final line = Paint()

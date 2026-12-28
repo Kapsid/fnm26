@@ -18,6 +18,7 @@ class _SettingsTabletLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (AppLook.desktop) return _SettingsDesktopLayout(careerId: careerId);
     final l = AppLocalizations.of(context);
     return Scaffold(
       key: SettingsScreen.tabletLayoutKey,

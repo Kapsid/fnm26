@@ -84,7 +84,9 @@ extension LocaleCaps on String {
         final word = m[0]!;
         final opens = first;
         first = false;
-        if (_kept.hasMatch(word)) return word;
+        // A letter on its own at the end is a name: Group C.
+        final letter = word.length == 1 && m.end == length;
+        if (letter || _kept.hasMatch(word)) return word;
         final lower = languageCode == 'tr'
             ? word.replaceAll('I', 'ı').replaceAll('İ', 'i').toLowerCase()
             : word.toLowerCase();

@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -141,11 +142,14 @@ class _CurrentCompetition extends ConsumerWidget {
       child: Material(
         key: TabletSidebar.currentCompetitionKey,
         color: AppColors.primaryContainer.withValues(alpha: 0.16),
-        shape: StadiumBorder(
+        shape: RoundedRectangleBorder(
+          borderRadius: const LookRadius(Radius.circular(999)),
           side: BorderSide(color: AppColors.primary.withValues(alpha: 0.4)),
         ),
         child: InkWell(
-          customBorder: const StadiumBorder(),
+          customBorder: const RoundedRectangleBorder(
+            borderRadius: LookRadius(Radius.circular(999)),
+          ),
           onTap: () => context.go(current.location),
           child: ConstrainedBox(
             constraints: const BoxConstraints(
