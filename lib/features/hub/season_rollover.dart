@@ -518,8 +518,8 @@ extension SeasonRollover on SeasonService {
     // save upgraded mid-cycle starts them here, never in the cycle under
     // way (owner answer 3).
     await _ref.read(youthSeasonServiceProvider).stamp(careerId, nextCycle);
-    // And the Summer Games, while the career has them on (1.2.3): a setting
-    // turned on mid-cycle starts here, never in the cycle under way.
+    // And the Summer Games, unless the manager turned them off (1.2.3): an
+    // old save joins here, never in the cycle under way.
     await _ref
         .read(youthSeasonServiceProvider)
         .stampSummerGames(careerId, nextCycle);

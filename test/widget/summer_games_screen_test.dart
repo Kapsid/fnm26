@@ -13,18 +13,19 @@ import 'package:fnm/l10n/app_localizations_en.dart';
 import '../helpers/seeded_save.dart';
 
 /// The Summer Games' page and the career's setting (1.2.3): an older save
-/// has it off, and says so; Settings opened from the career turns it on,
-/// for the next cycle, never the one under way.
+/// has it on from its next cycle, never the one under way, and says so;
+/// Settings opened from the career turns it off and on again.
 void main() {
   final enL = AppLocalizationsEn();
 
-  testWidgets('an older save: off, said on the page; turned on in Settings '
-      'for the next cycle', (tester) async {
+  testWidgets('an older save: on from the next cycle, said on the page; '
+      'turned off and on in Settings', (tester) async {
     final save = await seedSave(tester);
     final id = save.careerId;
     await pumpRoute(tester, save, '${Routes.summerGames}?careerId=$id');
     expect(find.byType(SummerGamesScreen), findsOneWidget);
-    expect(find.byKey(SummerGamesScreen.offNoteKey), findsOneWidget);
+    expect(find.byKey(SummerGamesScreen.offNoteKey), findsNothing);
+    expect(find.text(enL.summerGamesNextCycleNote), findsOneWidget);
     expect(find.text(enL.summerGamesNoHistory), findsOneWidget);
 
     await pumpRoute(tester, save, '${Routes.settings}?careerId=$id');
@@ -33,6 +34,16 @@ void main() {
     await settle(tester);
     final comp = save.container.read(competitionRepositoryProvider);
     await tester.runAsync(() async {
+      expect(await comp.hasWatchedDraw(id, 0, SummerGames.offKind), isTrue);
+    });
+    await pumpRoute(tester, save, '${Routes.summerGames}?careerId=$id');
+    expect(find.byKey(SummerGamesScreen.offNoteKey), findsOneWidget);
+
+    await pumpRoute(tester, save, '${Routes.settings}?careerId=$id');
+    await tester.tap(find.byKey(CareerSettingsCard.summerGamesKey));
+    await settle(tester);
+    await tester.runAsync(() async {
+      expect(await comp.hasWatchedDraw(id, 0, SummerGames.offKind), isFalse);
       expect(await comp.hasWatchedDraw(id, 0, SummerGames.settingKind), isTrue);
       // The cycle under way is left as it was.
       expect(await comp.hasWatchedDraw(id, 0, SummerGames.kind), isFalse);
