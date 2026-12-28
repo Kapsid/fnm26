@@ -26,6 +26,7 @@ class CrowdBlock {
     required this.seed,
     this.visibleDepth = 1,
     this.standing = false,
+    this.aisleEvery = 0,
   });
 
   final Offset Function(double u, double v, double up) at;
@@ -47,7 +48,60 @@ class CrowdBlock {
 
   /// An end terrace: fans stand, so they are taller and packed tighter.
   final bool standing;
+
+  /// Metres between two stairways up the block, kept clear of fans; 0 for
+  /// none (a phone's stands).
+  final double aisleEvery;
+
+  /// Half a stairway's width, metres.
+  static const double aisleHalf = 0.7;
+
+  /// The middles of the block's stairways, 0 to 1 along it.
+  List<double> get aisles {
+    if (aisleEvery <= 0) return const [];
+    final n = (lengthMetres / aisleEvery).round();
+    return [for (var i = 1; i < n; i++) i / n];
+  }
+
   final String seed;
+}
+
+/// Whose fan somebody in the stands is.
+enum FanSide { home, away, own }
+
+/// One fan in his seat, as the desktop's stands draw him: the same man
+/// baked sitting there ([CrowdPainter.buildDetailed]) and up on his feet in
+/// the live crowd (`CrowdLife`).
+class CrowdFan {
+  const CrowdFan({
+    required this.foot,
+    required this.neck,
+    required this.crown,
+    required this.width,
+    required this.u,
+    required this.v,
+    required this.side,
+    required this.shirt,
+    required this.look,
+    required this.chance,
+  });
+
+  /// His seat, his neck and the top of his head, sitting.
+  final Offset foot, neck, crown;
+
+  /// His width across the shoulders, pixels.
+  final double width;
+
+  /// Where he sits along the block and up it.
+  final double u, v;
+  final FanSide side;
+
+  /// His shirt's colour, and his skin, hair and own clothes by number.
+  final Color shirt;
+  final int look;
+
+  /// His own number in [0, 1): what he does, and when.
+  final double chance;
 }
 
 /// The crowd, one small figure per occupied seat: a shirt in the side's kit
@@ -201,6 +255,250 @@ class CrowdPainter {
       colors: Int32List.fromList(col),
     );
   }
+
+  /// The block's fans one by one, the back row first: the desktop's crowd.
+  /// Everybody sits exactly where [build] seats him.
+  List<CrowdFan> fansOf(CrowdBlock b) {
+    final pitch = b.standing ? _standPitch : _seatPitch;
+    final depth = b.standing ? _standDepth : _rowDepth;
+    final seats = math.max(4, (b.lengthMetres / pitch).round());
+    final rows = math.max(1, (b.depthMetres * b.visibleDepth / depth).round());
+    final base = varietySeed(b.seed);
+    final homeShirt = shirtTone(home), awayShirt = shirtTone(away);
+    final height = b.standing ? 1.7 : 1.2;
+    final aisles = b.aisles;
+    final half = CrowdBlock.aisleHalf / b.lengthMetres;
+    final out = <CrowdFan>[];
+    for (var r = rows - 1; r >= 0; r--) {
+      final v = (r + 0.5) / rows * b.visibleDepth;
+      final stagger = r.isOdd ? 0.5 : 0.0;
+      for (var j = 0; j < seats; j++) {
+        final h0 = _hash(base, r, j, 0);
+        final u = ((j + stagger + (h0 - 0.5) * 0.45) / seats).clamp(0.0, 1.0);
+        if (_hash(base, r, j, 1) >= _taken(b, u, v, r, j, base)) continue;
+        if (aisles.isNotEmpty) {
+          final n = aisles.length + 1;
+          final k = (u * n).round();
+          if (k > 0 && k < n && (u - k / n).abs() < half) continue;
+        }
+        final vj = (v + (_hash(base, r, j, 2) - 0.5) * 0.25 / rows).clamp(
+          0.0,
+          1.0,
+        );
+        final size = 0.88 + _hash(base, r, j, 3) * 0.24;
+        final own = _hash(base, r, j, 5) < neutralShare;
+        final theirs = _hash(base, r, j, 4) < b.awayChance(u);
+        final look = (_hash(base, r, j, 9) * 0xffff).floor();
+        final cloth = own
+            ? _ownClothes[(_hash(base, r, j, 6) * _ownClothes.length).floor()]
+            : (theirs ? awayShirt : homeShirt);
+        final tone = (_hash(base, r, j, 7) - 0.5) * 0.2;
+        out.add(
+          CrowdFan(
+            foot: b.at(u, vj, 0.15),
+            neck: b.at(u, vj, height * 0.7 * size),
+            crown: b.at(u, vj, height * size),
+            width: math.max(1, b.pxPerMetre(u) * _width * size),
+            u: u,
+            v: vj,
+            side: own
+                ? FanSide.own
+                : theirs
+                ? FanSide.away
+                : FanSide.home,
+            shirt: Color.lerp(
+              cloth,
+              tone >= 0 ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
+              tone.abs(),
+            )!,
+            look: look,
+            chance: _hash(base, r, j, 13),
+          ),
+        );
+      }
+    }
+    return out;
+  }
+
+  /// A fan's skin and hair by his [look].
+  static Color skinOf(int look) => _skin[look % _skin.length];
+  static Color hairOf(int look) => _hair[(look ~/ 7) % _hair.length];
+
+  /// The desktop's fans: round shoulders, arms, a scarf in the side's
+  /// second colour or a cap here and there, a round head with a face. Big
+  /// enough there (a head some fifteen pixels wide at the closest view) for
+  /// a box on a box to show. One [ui.Vertices] a block, like [build].
+  ui.Vertices? buildDetailed(
+    List<CrowdFan> fans, {
+    required Color homeScarf,
+    required Color awayScarf,
+  }) {
+    if (fans.isEmpty) return null;
+    const white = Color(0xFFFFFFFF), black = Color(0xFF000000);
+    // At most this many triangles a fan ([_fanTriangles]).
+    final pos = Float32List(fans.length * _fanTriangles * 6);
+    final col = Int32List(fans.length * _fanTriangles * 3);
+    var n = 0;
+    void tri(
+      double ax,
+      double ay,
+      double bx,
+      double by,
+      double cx,
+      double cy,
+      int a,
+      int b,
+      int c,
+    ) {
+      pos[n * 2] = ax;
+      pos[n * 2 + 1] = ay;
+      pos[n * 2 + 2] = bx;
+      pos[n * 2 + 3] = by;
+      pos[n * 2 + 4] = cx;
+      pos[n * 2 + 5] = cy;
+      col[n] = a;
+      col[n + 1] = b;
+      col[n + 2] = c;
+      n += 3;
+    }
+
+    for (final f in fans) {
+      final w = f.width;
+      final lit = Color.lerp(f.shirt, white, 0.16)!.toARGB32();
+      final mid = f.shirt.toARGB32();
+      final low = Color.lerp(f.shirt, black, 0.5)!.toARGB32();
+      final sleeve = Color.lerp(f.shirt, black, 0.24)!.toARGB32();
+      final x = f.neck.dx, y = f.neck.dy;
+      final by = f.foot.dy;
+      final tall = by - y;
+      final sy = y + tall * 0.2;
+      // The body, lit from the upper left: neck, shoulders, waist.
+      final bx = f.foot.dx;
+      tri(x - w * 0.2, y, x + w * 0.2, y, x + w * 0.45, sy, lit, mid, sleeve);
+      tri(x - w * 0.2, y, x + w * 0.45, sy, x - w * 0.45, sy, lit, sleeve, lit);
+      tri(
+        x - w * 0.45,
+        sy,
+        x + w * 0.45,
+        sy,
+        bx + w * 0.46,
+        by,
+        lit,
+        sleeve,
+        low,
+      );
+      tri(
+        x - w * 0.45,
+        sy,
+        bx + w * 0.46,
+        by,
+        bx - w * 0.46,
+        by,
+        lit,
+        low,
+        low,
+      );
+      // The arms down to the lap, the hands meeting there.
+      final skin = skinOf(f.look), hair = hairOf(f.look);
+      final skinC = skin.toARGB32();
+      final hy = y + tall * 0.78;
+      for (final s in const [-1.0, 1.0]) {
+        tri(
+          x + s * w * 0.46,
+          sy,
+          x + s * w * 0.3,
+          sy + tall * 0.08,
+          x + s * w * 0.4,
+          hy,
+          sleeve,
+          sleeve,
+          low,
+        );
+        tri(
+          x + s * w * 0.4,
+          hy - tall * 0.12,
+          x + s * w * 0.1,
+          hy - tall * 0.02,
+          x + s * w * 0.12,
+          hy + tall * 0.1,
+          skinC,
+          skinC,
+          skinC,
+        );
+      }
+      // A scarf round one neck in four of those in the colours.
+      if (f.side != FanSide.own && f.look % 4 == 0) {
+        final c = (f.side == FanSide.home ? homeScarf : awayScarf).toARGB32();
+        tri(
+          x - w * 0.24,
+          y - tall * 0.03,
+          x + w * 0.24,
+          y - tall * 0.03,
+          x,
+          y + tall * 0.2,
+          c,
+          c,
+          c,
+        );
+        tri(
+          x + w * 0.02,
+          y,
+          x + w * 0.2,
+          y,
+          x + w * 0.13,
+          y + tall * 0.55,
+          c,
+          c,
+          c,
+        );
+      }
+      // The head: a round face, hair over the top (or a cap).
+      final ry = (y - f.crown.dy) * 0.56;
+      final rx = math.min(w * 0.26, ry * 0.92);
+      final cx = x + (f.chance - 0.5) * w * 0.14, cy = y - ry * 0.86;
+      final chin = Color.lerp(skin, black, 0.3)!.toARGB32();
+      final cap = f.look % 9 == 1;
+      final top = cap
+          ? (f.side == FanSide.own
+                ? const Color(0xFF30353B)
+                : Color.lerp(f.shirt, black, 0.2)!)
+          : hair;
+      final topC = top.toARGB32();
+      final topLit = Color.lerp(top, white, 0.18)!.toARGB32();
+      for (var i = 0; i < 8; i++) {
+        final (ax, ay) = _ring[i];
+        final (bx2, by2) = _ring[(i + 1) % 8];
+        final upper = ay + by2 < -0.3;
+        final a = upper ? (ax < 0 ? topLit : topC) : (ay > 0 ? chin : skinC);
+        final b = upper ? topC : (by2 > 0 ? chin : skinC);
+        tri(
+          cx,
+          cy + (upper ? -ry * 0.2 : 0),
+          cx + ax * rx,
+          cy + ay * ry,
+          cx + bx2 * rx,
+          cy + by2 * ry,
+          upper ? topC : skinC,
+          a,
+          b,
+        );
+      }
+    }
+    return ui.Vertices.raw(
+      ui.VertexMode.triangles,
+      Float32List.sublistView(pos, 0, n * 2),
+      colors: Int32List.sublistView(col, 0, n),
+    );
+  }
+
+  static const int _fanTriangles = 18;
+  static final List<(double, double)> _ring = [
+    for (var i = 0; i < 8; i++)
+      (
+        math.cos(i * math.pi / 4 + math.pi / 8),
+        math.sin(i * math.pi / 4 + math.pi / 8),
+      ),
+  ];
 
   /// The chance seat [j] in row [r] is taken. A full ground is full; a thin
   /// one keeps to the middle of each stand and its front rows, in patches.

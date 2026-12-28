@@ -3,12 +3,14 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/night_colors.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/core/util/text_variety.dart';
@@ -26,12 +28,15 @@ import 'package:fnm/domain/services/match/stadium/stadium_spec.dart';
 import 'package:fnm/features/match/pitch/backdrop_painter.dart';
 import 'package:fnm/features/match/pitch/board_names.dart';
 import 'package:fnm/features/match/pitch/crowd_painter.dart';
+import 'package:fnm/features/match/pitch/figure_painter.dart';
+import 'package:fnm/features/match/pitch/figure_poses.dart';
 import 'package:fnm/features/match/pitch/match_dressing.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
 import 'package:fnm/features/match/pitch/scene_look.dart';
 import 'package:fnm/features/match/pitch/stadium_looks.dart' show TokenShadows;
 
 part 'stadium_anchors.dart';
+part 'stadium_detail.dart';
 part 'stadium_features.dart';
 part 'stadium_settings.dart';
 
@@ -94,6 +99,10 @@ class StadiumPainter extends CustomPainter {
   /// ripples and a frame that shakes). Either way a change of view never
   /// bakes the ground again.
   final bool goals;
+
+  /// The desktop's ground: detailed fans, turf and people, its flags, its
+  /// benches and the boards behind the goals left to the live layers.
+  final bool detailed = AppLook.desktop;
 
   /// The [left] goal (or the right one) as the looks draw it, without its
   /// shadow, graded as they grade it: for the classic view's live goal.
@@ -229,15 +238,24 @@ class StadiumPainter extends CustomPainter {
     _scaffolding(canvas);
     _roofCrown(canvas);
     _snowOnRoofs(canvas);
+    if (detailed) {
+      ungrade();
+      grade(_pitchGrade);
+    }
     _boards(canvas, near: false);
     _grass(canvas);
+    if (detailed) _turf(canvas);
     _wear(canvas);
     _wetGrass(canvas);
     _gridironLines(canvas);
     if (standShadow) _standShadow(canvas);
     _markings(canvas);
     _dugouts(canvas);
-    _photographers(canvas);
+    if (detailed) {
+      _pressRow(canvas);
+    } else {
+      _photographers(canvas);
+    }
     _boards(canvas, near: true);
     ungrade();
 
@@ -277,6 +295,14 @@ class StadiumPainter extends CustomPainter {
     slices: _slices,
     mainFlag: _mainFlagQuad,
     homeEnd: _homeEndQuad,
+    detail: detailed
+        ? GroundDetail(
+            fans: _liveFans,
+            poles: _roofPoles,
+            ends: _endPanels,
+            boardEdge: _boardEdge,
+          )
+        : null,
   );
 
   /// The far stand's shadow on the grass alone, in this painter's light:
@@ -706,6 +732,36 @@ class StadiumPainter extends CustomPainter {
         (u) => _standPoint(s, u, t.o1, t.z1),
       );
 
+  /// The seats of tier [k] on [s], and who sits in them.
+  CrowdBlock _blockOf(_Seg s, int k) {
+    final terrace = _isTerraceEnd(s);
+    final t = terrace ? _terrace : _tierOf(s, k);
+    final top = k == _tiersOf(s) - 1;
+    return CrowdBlock(
+      at: (u, v, up) => _standPoint(
+        s,
+        u,
+        t.o0 + (t.o1 - t.o0) * v,
+        t.z0 + (t.z1 - t.z0) * v + up,
+      ),
+      pxPerMetre: (u) => _ppm(_segY(s, u, (t.o0 + t.o1) / 2)),
+      lengthMetres: _segLength(s),
+      depthMetres: _isWall(s) ? _StadiumFeatures._wallSlope : t.o1 - t.o0,
+      // The back rows of a lower tier are under the one above.
+      visibleDepth: top || terrace
+          ? 1
+          : _isWall(s)
+          ? (_StadiumFeatures._wallDepth - _StadiumFeatures._wallOverhang) /
+                _StadiumFeatures._wallDepth
+          : (_tierDepth - _overhang) / _tierDepth,
+      fill: spec.fill,
+      awayChance: (u) => _awayChance(s, u),
+      standing: terrace,
+      aisleEvery: detailed ? _StadiumDetail._aisleEvery : 0,
+      seed: '${spec.flagCode}:${spec.tiers}:$k:${s.name}',
+    );
+  }
+
   void _tierBand(
     Canvas canvas,
     _Seg s,
@@ -738,31 +794,9 @@ class StadiumPainter extends CustomPainter {
         rowPaint,
       );
     }
-    final top = k == _tiersOf(s) - 1;
-    final fans = crowd.build(
-      CrowdBlock(
-        at: (u, v, up) => _standPoint(
-          s,
-          u,
-          t.o0 + (t.o1 - t.o0) * v,
-          t.z0 + (t.z1 - t.z0) * v + up,
-        ),
-        pxPerMetre: (u) => _ppm(_segY(s, u, (t.o0 + t.o1) / 2)),
-        lengthMetres: _segLength(s),
-        depthMetres: _isWall(s) ? _StadiumFeatures._wallSlope : t.o1 - t.o0,
-        // The back rows of a lower tier are under the one above.
-        visibleDepth: top || terrace
-            ? 1
-            : _isWall(s)
-            ? (_StadiumFeatures._wallDepth - _StadiumFeatures._wallOverhang) /
-                  _StadiumFeatures._wallDepth
-            : (_tierDepth - _overhang) / _tierDepth,
-        fill: spec.fill,
-        awayChance: (u) => _awayChance(s, u),
-        standing: terrace,
-        seed: '${spec.flagCode}:${spec.tiers}:$k:${s.name}',
-      ),
-    );
+    final block = _blockOf(s, k);
+    if (detailed) _aisles(canvas, s, t, block);
+    final fans = detailed ? _detailedFans(crowd, block) : crowd.build(block);
     if (fans != null) {
       canvas
         ..save()
@@ -949,36 +983,16 @@ class StadiumPainter extends CustomPainter {
   /// The ground nation's flags on poles along the far stand's roof, lit
   /// from below at night.
   void _flags(Canvas canvas) {
-    final top = _tier(spec.tiers - 1);
-    final cut = _roofed(_Seg.far) ? _roofCut : null;
-    final (a, b) = _roofSpan(_Seg.far);
-    // Clear of the middle, where a city's landmark rises; on a part roof,
-    // along the roof alone.
-    final poles = cut != null && (a, b) != (0.0, 1.0)
-        ? [
-            a + 0.04,
-            if (spec.scale != GroundScale.old) a + (b - a) * 0.22,
-            if (spec.scale != GroundScale.old) b - (b - a) * 0.22,
-            b - 0.04,
-          ]
-        : const [0.08, 0.24, 0.76, 0.92];
     final ppm = _ppm(0);
-    final poleH = 4.2 * ppm * projection.rise * 1.6;
-    final w = math.max(9.0, ppm * 3.4);
-    final h = w * 2 / 3;
+    final h = math.max(9.0, ppm * 3.4) * 2 / 3;
     final polePaint = Paint()
       ..color = NightColors.outline
       ..strokeWidth = math.max(0.8, ppm * 0.22);
-    for (final t in poles) {
-      // Along the open rim, or the back of the roof.
-      final roofed = cut != null && t >= a && t <= b;
-      final o = top.o1 - (roofed ? 0 : 0.5);
-      final z = top.z1 + (roofed ? cut.back : 0.4);
-      final base = _standPoint(_Seg.far, t, o, z);
-      final tip = base.translate(0, -poleH);
+    for (final (:t, :base, :tip, width: w) in _polePlaces) {
       canvas.drawLine(base, tip, polePaint);
       final img = flag;
-      if (img == null) continue;
+      // The desktop's flags fly live (`CrowdLife`).
+      if (img == null || detailed) continue;
       final dst = Rect.fromLTWH(tip.dx, tip.dy, w, h);
       if (look.flood > 0.05) {
         canvas.drawRect(
@@ -1028,11 +1042,45 @@ class StadiumPainter extends CustomPainter {
     }
   }
 
+  /// The poles along the far stand's roof: how far along it, foot and tip,
+  /// and the flag's width.
+  List<({double t, Offset base, Offset tip, double width})> get _polePlaces {
+    final top = _tier(spec.tiers - 1);
+    final cut = _roofed(_Seg.far) ? _roofCut : null;
+    final (a, b) = _roofSpan(_Seg.far);
+    // Clear of the middle, where a city's landmark rises; on a part roof,
+    // along the roof alone.
+    final poles = cut != null && (a, b) != (0.0, 1.0)
+        ? [
+            a + 0.04,
+            if (spec.scale != GroundScale.old) a + (b - a) * 0.22,
+            if (spec.scale != GroundScale.old) b - (b - a) * 0.22,
+            b - 0.04,
+          ]
+        : const [0.08, 0.24, 0.76, 0.92];
+    final ppm = _ppm(0);
+    final poleH = 4.2 * ppm * projection.rise * 1.6;
+    final w = math.max(9.0, ppm * 3.4);
+    final out = <({double t, Offset base, Offset tip, double width})>[];
+    for (final t in poles) {
+      // Along the open rim, or the back of the roof.
+      final roofed = cut != null && t >= a && t <= b;
+      final o = top.o1 - (roofed ? 0 : 0.5);
+      final z = top.z1 + (roofed ? cut.back : 0.4);
+      final base = _standPoint(_Seg.far, t, o, z);
+      final tip = base.translate(0, -poleH);
+      out.add((t: t, base: base, tip: tip, width: w));
+    }
+    return out;
+  }
+
   // --- Life between the pitch and the stands ---------------------------------
 
   /// The two dugouts in front of the far boards either side of halfway, the
   /// substitutes on their benches under a clear roof.
   void _dugouts(Canvas canvas) {
+    // The desktop's benches are full of men who get up (`Sideline`).
+    if (detailed) return;
     const y0 = -3.3, y1 = -2.2;
     for (final (x0, x1, kit) in [
       (37.0, 46.0, spec.homeColour),
@@ -1159,7 +1207,7 @@ class StadiumPainter extends CustomPainter {
       // The ends' boards carry the sponsors' names, every other panel,
       // read as a fan facing them would (the far touchline's are LED
       // boards, lit by the live layer; the near ones face away).
-      final named = !near && r < 2 && sponsors.isNotEmpty;
+      final named = !near && r < 2 && sponsors.isNotEmpty && !detailed;
       for (var i = 0; i < count; i++, n++) {
         final f0 = i / count, f1 = (i + 1) / count;
         final x0 = lerp(ax, bx, f0), y0 = lerp(ay, by, f0);
@@ -1307,10 +1355,13 @@ class StadiumPainter extends CustomPainter {
   void _grass(Canvas canvas) {
     final field = _field;
     canvas
-      ..drawPath(field, Paint()..color = _grassA)
+      ..drawPath(
+        field,
+        Paint()..color = detailed ? _StadiumDetail._lawnA : _grassA,
+      )
       ..save()
       ..clipPath(field);
-    final cut = Paint()..color = _grassB;
+    final cut = Paint()..color = detailed ? _StadiumDetail._lawnB : _grassB;
     const l = PitchDims.length, w = PitchDims.width;
     switch (spec.mowing) {
       case MowingPattern.stripes:
@@ -1472,6 +1523,11 @@ class StadiumPainter extends CustomPainter {
     canvas
       ..save()
       ..clipPath(_field);
+    if (detailed) {
+      _softPools(canvas, f);
+      canvas.restore();
+      return;
+    }
     for (final (tx, ty) in towers) {
       final px = tx + (c.x - tx) * 0.42, py = ty + (c.y - ty) * 0.42;
       final centre = _p(px, py);
