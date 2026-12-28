@@ -15,8 +15,8 @@
 ///
 /// * [ReplayMoment.of] reads what can be replayed off a picture: each goal
 ///   that stands and each big chance.
-/// * [ReplayPlan] is how one is shown: its passes, and where the camera
-///   looks in each.
+/// * [ReplayPlan] is how one is shown, once: how slow, and where the camera
+///   looks.
 /// * [PitchReplayController] offers them as the live clock passes them, and
 ///   runs the one on show.
 library;
@@ -44,14 +44,9 @@ class ReplayMoment {
     required this.playback,
     required this.goal,
     required this.from,
-    required this.strike,
     required this.at,
     required this.to,
     required this.offerAt,
-    required this.shooterId,
-    required this.scorerId,
-    required this.keeperId,
-    required this.closeUp,
   });
 
   final PitchPlayback playback;
@@ -59,10 +54,9 @@ class ReplayMoment {
   /// The goal, when it is one that stands; null for a big chance.
   final MatchEvent? goal;
 
-  /// Where the replay starts (the build-up), the strike, the moment itself
+  /// Where the replay starts (the build-up), the moment itself
   /// (the ball going in, the save, the post) and where the replay ends.
   final double from;
-  final double strike;
   final double at;
   final double to;
 
@@ -70,15 +64,6 @@ class ReplayMoment {
   /// the video referee checks never before his call. An offer any earlier
   /// would give the call away, as only a goal that stands is replayed.
   final double offerAt;
-
-  /// Who shot, who scored (a rebound's scorer is not the shooter) and the
-  /// keeper beaten or saving, if any.
-  final int shooterId;
-  final int scorerId;
-  final int? keeperId;
-
-  /// A penalty: shown in its own close-up, which no camera reframes.
-  final bool closeUp;
 
   /// A replay starts where its move does, but never less than [leadMin] nor
   /// more than [leadMax] seconds before the moment.
@@ -145,12 +130,10 @@ class ReplayMoment {
         c.kind == PitchCueKind.shot || c.kind == PitchCueKind.followUp;
     double? strike;
     double? at;
-    var scorer = m.shooterId;
     if (goal != null) {
       for (final c in w.cues) {
         if (c.kind != PitchCueKind.goal) continue;
         at = c.t;
-        scorer = c.playerId;
         break;
       }
       if (at == null) return null;
@@ -193,17 +176,12 @@ class ReplayMoment {
       playback: pb,
       goal: goal,
       from: from,
-      strike: math.max(from, hit),
       at: at,
       to: to,
       offerAt: math.max(
         at + offerDelay,
         goal == null ? 0 : pb.revealAt(i!),
       ),
-      shooterId: m.shooterId,
-      scorerId: scorer,
-      keeperId: m.keeperId,
-      closeUp: m.origin == ShotOrigin.penalty,
     );
   }
 
@@ -214,32 +192,21 @@ class ReplayMoment {
       '${to.toStringAsFixed(2)}, offered ${offerAt.toStringAsFixed(2)})';
 }
 
-/// Where the camera looks in a pass.
-enum ReplayFocus {
-  /// On the ball, all the way.
-  ball,
+/// How a [moment] is replayed when the picture has been seen up to
+/// `seenTo`, never past it: once, from [from] to [to] (screen seconds),
+/// slow until [slowUntil] and at normal speed after.
+class ReplayPlan {
+  ReplayPlan(this.moment, {required double seenTo})
+    : to = math.min(moment.to, seenTo);
 
-  /// On the scorer as he strikes it, then on the keeper.
-  scorerThenKeeper,
-}
-
-/// One run through a replay: screen seconds [from] to [to], slow until
-/// [slowUntil] and at normal speed after, [closer] times the live zoom.
-@immutable
-class ReplayPass {
-  const ReplayPass({
-    required this.from,
-    required this.to,
-    required this.slowUntil,
-    required this.focus,
-    required this.closer,
-  });
-
-  final double from;
+  final ReplayMoment moment;
   final double to;
-  final double slowUntil;
-  final ReplayFocus focus;
-  final double closer;
+
+  double get from => moment.from;
+  double get slowUntil => moment.at + 0.3;
+
+  /// Whether enough of the move has been seen to be worth showing.
+  bool get worthShowing => to - from >= 1;
 
   /// The playback rates, whatever speed the match is played at: normal is
   /// the 1x live rate, slow is half of it.
@@ -247,130 +214,40 @@ class ReplayPass {
   static double get slowRate => normalRate * 0.5;
 
   double rateAt(double t) => t < slowUntil ? slowRate : normalRate;
-}
 
-/// How a [moment] is replayed when the picture has been seen up to
-/// `seenTo`: never past it. The first pass is the whole move, slow to the
-/// finish; a goal then has a closer look at the finish alone.
-class ReplayPlan {
-  ReplayPlan(this.moment, {required double seenTo, bool secondLook = true})
-    : passes = _passes(moment, seenTo, secondLook && !moment.closeUp);
-
-  final ReplayMoment moment;
-  final List<ReplayPass> passes;
-
-  /// How much closer than the live camera the two passes are.
+  /// How much closer than the live camera it is.
   static const double closer = 4 / 3;
-  static const double closerStill = closer * 1.2;
 
   /// The closest a replay goes, unless the manager's own zoom is closer.
   static const double maxScale = 3;
 
-  static List<ReplayPass> _passes(
-    ReplayMoment m,
-    double seenTo,
-    bool secondLook,
-  ) {
-    final end = math.min(m.to, seenTo);
-    final out = <ReplayPass>[];
-    if (end - m.from >= 1) {
-      out.add(
-        ReplayPass(
-          from: m.from,
-          to: end,
-          slowUntil: m.at + 0.3,
-          focus: ReplayFocus.ball,
-          closer: closer,
-        ),
-      );
-    }
-    if (m.goal != null && secondLook) {
-      final from = math.max(m.from, m.strike - 1.5);
-      final to = math.min(end, m.at + 0.8);
-      if (to - from >= 1) {
-        out.add(
-          ReplayPass(
-            from: from,
-            to: to,
-            slowUntil: to,
-            focus: ReplayFocus.scorerThenKeeper,
-            closer: closerStill,
-          ),
-        );
-      }
-    }
-    return out;
-  }
+  static const List<double> _taps = [-0.3, -0.15, 0, 0.15, 0.3];
 
-  /// The camera's shot in [pass] at screen second [t], from the [live]
-  /// camera's shots at the manager's [level]: closer, and centred on the
-  /// ball, or on the scorer and then the keeper. A replay knows where play
-  /// is going, so the shot is read a little either side of [t] and needs no
-  /// spring to smooth it: the camera is never behind the ball.
+  /// The camera's shot at screen second [t], from the [live] camera's
+  /// shots at the manager's [level]: closer, and centred on the ball. A
+  /// replay knows where play is going, so the shot is read a little either
+  /// side of [t] and needs no spring to smooth it: the camera is never
+  /// behind the ball.
   CameraShot shotAt(
-    ReplayPass pass,
     double t, {
     required CameraShot Function(double t) live,
     required double level,
   }) {
+    final script = moment.playback.script;
     var x = 0.0;
     var y = 0.0;
-    var scale = 0.0;
     for (final d in _taps) {
-      final at = (t + d).clamp(pass.from, pass.to);
-      final shot = _shotAt(pass, at, live: live(at), level: level);
-      x += shot.aim.x;
-      y += shot.aim.y;
-      scale += shot.scale;
-    }
-    final n = _taps.length;
-    return (aim: Offset2(x / n, y / n), scale: scale / n);
-  }
-
-  static const List<double> _taps = [-0.3, -0.15, 0, 0.15, 0.3];
-
-  CameraShot _shotAt(
-    ReplayPass pass,
-    double t, {
-    required CameraShot live,
-    required double level,
-  }) {
-    final s = moment.playback.script;
-    Offset2? man(int id) {
-      final i = s.actorIndexOf(id);
-      if (i == null) return null;
-      final (p, _) = s.actorAt(i, t);
-      return p.x.isNaN || p.y.isNaN ? null : p;
-    }
-
-    final ball = s.ballAt(t).$1;
-    var target = ball;
-    var pull = 0.8;
-    if (pass.focus == ReplayFocus.scorerThenKeeper) {
-      pull = 0.9;
-      final striker = Offset2.lerp(man(moment.scorerId) ?? ball, ball, 0.3);
-      final keeperId = moment.keeperId;
-      final keeper = keeperId == null ? null : man(keeperId);
-      target = keeper == null
-          ? striker
-          // Across to the keeper as the ball leaves the scorer's foot.
-          : Offset2.lerp(
-              striker,
-              Offset2.lerp(keeper, ball, 0.3),
-              Curves.easeInOut.transform(
-                ((t - moment.strike + 0.1) / 0.6).clamp(0.0, 1.0),
-              ),
-            );
+      final at = (t + d).clamp(from, to);
+      final aim = Offset2.lerp(live(at).aim, script.ballAt(at).$1, 0.8);
+      x += aim.x;
+      y += aim.y;
     }
     return (
-      aim: Offset2.lerp(live.aim, target, pull),
-      scale: math.min(level * pass.closer, math.max(level, maxScale)),
+      aim: Offset2(x / _taps.length, y / _taps.length),
+      scale: math.min(level * closer, math.max(level, maxScale)),
     );
   }
 }
-
-/// A replay on show: its plan and the pass it is in.
-typedef ReplayShow = ({ReplayPlan plan, ReplayPass pass});
 
 /// Offers the match's replays as the live clock passes their moments, and
 /// runs the one on show on a clock of its own.
@@ -415,7 +292,6 @@ class PitchReplayController extends ChangeNotifier {
   ReplayMoment? _autoPending;
 
   ReplayPlan? _plan;
-  int _pass = 0;
   PitchClock? _clock;
   bool _paused = false;
   bool _away = false;
@@ -427,10 +303,7 @@ class PitchReplayController extends ChangeNotifier {
   bool get replaying => _plan != null;
 
   /// The replay on show, or null.
-  ReplayShow? get show => switch (_plan) {
-    final p? => (plan: p, pass: p.passes[_pass]),
-    null => null,
-  };
+  ReplayPlan? get show => _plan;
 
   /// The clock and the picture of the replay on show.
   PitchClock? get clock => _clock;
@@ -512,58 +385,42 @@ class PitchReplayController extends ChangeNotifier {
     return null;
   }
 
-  /// Replays [m]. With [secondLook] false (reduced motion) a goal is shown
-  /// once, without the closer look. Returns whether it started.
-  bool start(ReplayMoment m, {bool secondLook = true}) {
+  /// Replays [m], once. Returns whether it started.
+  bool start(ReplayMoment m) {
     var seenTo = _seen;
     for (final e in _earlier) {
       if (identical(e.moment, m)) seenTo = e.seenTo;
     }
-    final plan = ReplayPlan(m, seenTo: seenTo, secondLook: secondLook);
-    if (plan.passes.isEmpty) return false;
+    final plan = ReplayPlan(m, seenTo: seenTo);
+    if (!plan.worthShowing) return false;
     _drop();
     _autoPending = null;
     _offerTimer?.cancel();
     _offered = null;
     _plan = plan;
     _paused = false;
-    _clock = PitchClock(vsync: _vsync, pacer: m.playback.pacer);
-    _toPass(0);
-    _clock!.addListener(_onTick);
+    _clock = PitchClock(
+      vsync: _vsync,
+      pacer: m.playback.pacer,
+      start: Duration(microseconds: (plan.from * 1e6).round()),
+      speed: plan.rateAt(plan.from),
+    )..addListener(_onTick);
     _run();
     notifyListeners();
     return true;
   }
 
-  void _toPass(int i) {
-    _pass = i;
-    final p = _plan!.passes[i];
-    _clock!
-      ..speed = p.rateAt(p.from)
-      ..seek(Duration(microseconds: (p.from * 1e6).round()));
-  }
-
-  bool _busy = false;
-
   void _onTick() {
     final c = _clock;
     final plan = _plan;
-    if (_busy || c == null || plan == null) return;
+    if (c == null || plan == null) return;
     final t = c.value.inMicroseconds / 1e6;
-    final p = plan.passes[_pass];
-    if (t < p.to - 1e-6 && !c.finished) {
-      final rate = p.rateAt(t);
-      if (c.speed != rate) c.speed = rate;
+    if (t >= plan.to - 1e-6 || c.finished) {
+      skip();
       return;
     }
-    if (_pass + 1 < plan.passes.length) {
-      _busy = true;
-      _toPass(_pass + 1);
-      _busy = false;
-      notifyListeners();
-    } else {
-      skip();
-    }
+    final rate = plan.rateAt(t);
+    if (c.speed != rate) c.speed = rate;
   }
 
   void _run() {
@@ -606,7 +463,6 @@ class PitchReplayController extends ChangeNotifier {
   void _drop() {
     final c = _clock;
     _plan = null;
-    _pass = 0;
     _clock = null;
     if (c == null) return;
     c

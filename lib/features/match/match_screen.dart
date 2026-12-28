@@ -1709,8 +1709,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   void _replay(ReplayMoment m) {
     final ready = _pitchViewKey.currentState?.ready.value ?? false;
     if (!_onPitch || !ready || _whistled || _pc.building) return;
-    final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    if (_replays.start(m, secondLook: !still)) _syncPitchClock();
+    if (_replays.start(m)) _syncPitchClock();
   }
 
   /// Plays goal [e] again, or null when the pitch has no replay of it now.
