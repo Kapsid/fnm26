@@ -56,6 +56,22 @@ void main() {
     );
   });
 
+  test('every final has its score but 1920, abandoned', () {
+    expect(
+      [
+        for (final h in real)
+          if (h.finalHomeScore == null) h.year,
+      ],
+      [1920],
+    );
+    for (final h in real) {
+      expect(
+        h.finalHomeScore ?? 0,
+        greaterThanOrEqualTo(h.finalAwayScore ?? 0),
+      );
+    }
+  });
+
   test("a save's own edition comes first and replaces a real one", () {
     final own = real.last;
     final all = SummerGamesHistory.withSaved(nations, [own]);

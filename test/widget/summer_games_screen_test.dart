@@ -7,11 +7,27 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/services/youth/summer_games.dart';
+import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/settings/settings_screen.dart';
+import 'package:fnm/features/squad/youth_side_hub_screen.dart' show YouthTable;
+import 'package:fnm/features/tournaments/afc_rounds_view.dart'
+    show QualifyingNoteCard;
 import 'package:fnm/features/tournaments/summer_games_screen.dart';
+import 'package:fnm/features/tournaments/tournament_bracket.dart';
+import 'package:fnm/features/tournaments/tournament_history.dart';
+import 'package:fnm/features/tournaments/tournament_holders_row.dart';
+import 'package:fnm/features/tournaments/tournament_stats.dart';
+import 'package:fnm/features/tournaments/tournament_summary.dart';
 import 'package:fnm/l10n/app_localizations_en.dart';
 
 import '../helpers/seeded_save.dart';
+
+Future<void> _open(WidgetTester tester, SummerGamesTab t) async {
+  final tab = find.byKey(SummerGamesScreen.tabKey(t));
+  await tester.ensureVisible(tab);
+  await tester.tap(tab);
+  await settle(tester);
+}
 
 /// The Summer Games' page and the career's setting (1.2.3): an older save
 /// has it on from its next cycle, never the one under way, and says so;
@@ -25,11 +41,14 @@ void main() {
     final id = save.careerId;
     await pumpRoute(tester, save, '${Routes.summerGames}?careerId=$id');
     expect(find.byType(SummerGamesScreen), findsOneWidget);
+    // It opens on the real past winners, as the other tournaments show
+    // theirs, before the save has played an edition.
+    expect(find.byType(TournamentHistory), findsOneWidget);
+    expect(find.text('2024'), findsOneWidget);
+    expect(find.byType(TournamentHoldersRow), findsOneWidget);
+    await _open(tester, SummerGamesTab.summary);
     expect(find.byKey(SummerGamesScreen.offNoteKey), findsNothing);
     expect(find.text(enL.summerGamesNextCycleNote), findsOneWidget);
-    // The real past winners, before the save has played an edition.
-    expect(find.text(enL.summerGamesNoHistory), findsNothing);
-    expect(find.byKey(SummerGamesScreen.honourRowKey(2024)), findsOneWidget);
 
     await pumpRoute(tester, save, '${Routes.settings}?careerId=$id');
     expect(find.byKey(CareerSettingsCard.summerGamesKey), findsOneWidget);
@@ -40,6 +59,7 @@ void main() {
       expect(await comp.hasWatchedDraw(id, 0, SummerGames.offKind), isTrue);
     });
     await pumpRoute(tester, save, '${Routes.summerGames}?careerId=$id');
+    await _open(tester, SummerGamesTab.summary);
     expect(find.byKey(SummerGamesScreen.offNoteKey), findsOneWidget);
 
     await pumpRoute(tester, save, '${Routes.settings}?careerId=$id');
@@ -53,6 +73,7 @@ void main() {
     });
 
     await pumpRoute(tester, save, '${Routes.summerGames}?careerId=$id');
+    await _open(tester, SummerGamesTab.summary);
     expect(find.byKey(SummerGamesScreen.offNoteKey), findsNothing);
     expect(find.text(enL.summerGamesNextCycleNote), findsOneWidget);
   });
@@ -75,7 +96,48 @@ void main() {
     await settle(tester);
     expect(find.text(enL.tourSharedComingSoon), findsNothing);
     expect(find.byType(SummerGamesScreen), findsOneWidget);
-    expect(find.byKey(SummerGamesScreen.honourRowKey(2024)), findsOneWidget);
+    expect(find.byType(TournamentHistory), findsOneWidget);
+  });
+
+  testWidgets('a played edition: every tab, laid out as the other '
+      'tournaments', (tester) async {
+    final save = await seedSave(tester);
+    final id = save.careerId;
+    await tester.runAsync(() async {
+      final c = save.container;
+      final comp = c.read(competitionRepositoryProvider);
+      await comp.markDrawWatched(id, 0, SummerGames.settingKind);
+      await comp.markDrawWatched(id, 0, SummerGames.kind);
+      final youth = c.read(youthSeasonServiceProvider);
+      for (final d in [DateTime(2027, 9), DateTime(2028, 8, 20)]) {
+        await c.read(careerRepositoryProvider).updateInGameDate(id, d);
+        await youth.catchUp(id, d);
+      }
+    });
+    await pumpRoute(tester, save, '${Routes.summerGames}?careerId=$id');
+    // It opens where the tournament is: its bracket, the bronze match in it.
+    final bracket = tester.widget<TournamentBracket>(
+      find.byType(TournamentBracket),
+    );
+    expect(bracket.champion, isNotNull);
+    expect(
+      bracket.fixtures.map((f) => f.round).toSet(),
+      {'QF', 'SF', '3RD', 'FINAL'},
+    );
+    for (final t in SummerGamesTab.values) {
+      await _open(tester, t);
+      expect(tester.takeException(), isNull, reason: t.name);
+      final type = switch (t) {
+        SummerGamesTab.summary => TournamentSummaryTab,
+        SummerGamesTab.qualifying => QualifyingNoteCard,
+        SummerGamesTab.finals => YouthTable,
+        SummerGamesTab.bracket => TournamentBracket,
+        SummerGamesTab.scorers => TournamentScorers,
+        SummerGamesTab.history => TournamentHistory,
+        SummerGamesTab.records => TournamentStatsTab,
+      };
+      expect(find.byType(type), findsWidgets, reason: t.name);
+    }
   });
 
   testWidgets('Settings outside a career has no career card', (tester) async {
