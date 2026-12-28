@@ -499,6 +499,43 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('phone: an edition whose year had no free window is offered in '
+      'the next one, next year included', (tester) async {
+    final save = await _open(tester, plan: _plan([DateTime(2027, 3, 14)]));
+    await tester.runAsync(() async {
+      await save.container
+          .read(competitionRepositoryProvider)
+          .saveFriendlyTournamentSeries(
+            save.careerId,
+            stored: const FriendlyTournamentSeries(
+              id: 0,
+              name: 'Valley Cup',
+              every: 2,
+              month: 9,
+              firstYear: 2023,
+              nextYear: 2025,
+            ).encode(),
+          );
+    });
+    save.container.invalidate(friendlyTournamentsProvider(save.careerId));
+    await settle(tester);
+    expect(find.text('VALLEY CUP 2027'), findsOneWidget);
+    // Not "due this year": its window is next year's.
+    expect(find.text(enL.ftourDueBody), findsNothing);
+    expect(find.text(enL.hubEventConfirmTournamentSub(2027)), findsOneWidget);
+    final hold = find.byKey(FriendlyTournamentKeys.hold);
+    await tester.ensureVisible(hold);
+    await tester.tap(hold);
+    await settle(tester);
+    final create = find.byKey(FriendlyTournamentKeys.create);
+    await tester.ensureVisible(create);
+    await tester.tap(create);
+    await settle(tester);
+    expect((await _editions(tester, save)).single.year, 2027);
+    expect((await _series(tester, save)).single.nextYear, 2029);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('phone: skipping and ending a due edition', (tester) async {
     final save = await _open(tester, plan: _plan([DateTime(2026, 9, 14)]));
     await tester.runAsync(() async {

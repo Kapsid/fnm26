@@ -322,6 +322,10 @@ class StoryDriver {
   /// A lab's friendly opponents (overrides England's rivals).
   List<int>? friendlyRivals;
 
+  /// Runs before the friendlies on offer are booked; returning true means it
+  /// answered the event itself. Null: as before.
+  Future<bool> Function(FriendliesPlan plan)? answerFriendlies;
+
   static Future<StoryDriver> start(
     ProviderContainer c,
     int seed, {
@@ -753,6 +757,7 @@ class StoryDriver {
 
   Future<void> _friendlies() async {
     final plan = (await _read(friendliesPlanProvider(careerId)))!;
+    if (await answerFriendlies?.call(plan) ?? false) return;
     final picks = <DateTime, int>{};
     for (final w in plan.windows.take(friendliesPerEvent)) {
       final rivals = friendlyRivals ?? rivalIds;

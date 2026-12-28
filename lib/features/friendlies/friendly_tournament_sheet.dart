@@ -90,7 +90,7 @@ class FriendlyTournamentPanel extends ConsumerWidget {
     final windows = plan == null
         ? const <DateTime>[]
         : _tournamentWindows(plan);
-    final pending = data.pending;
+    final pending = data.pendingIn(windows);
     final dueWindows = pending == null
         ? const <DateTime>[]
         : FriendlyTournaments.windowsFor(
@@ -110,7 +110,12 @@ class FriendlyTournamentPanel extends ConsumerWidget {
           style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
         ),
         const SizedBox(height: AppSpacing.xs),
-        Text(l.ftourDueBody, style: AppTypography.bodySmall),
+        Text(
+          pending.year == data.today.year
+              ? l.ftourDueBody
+              : l.hubEventConfirmTournamentSub(pending.year),
+          style: AppTypography.bodySmall,
+        ),
         const SizedBox(height: AppSpacing.sm),
         Wrap(
           spacing: AppSpacing.sm,
@@ -296,7 +301,8 @@ FriendlyTournamentAgain? friendlyTournamentAgainOf(
   if (series == null || series.recurring || plan == null) return null;
   final last = data.editionsOf(seriesId).lastOrNull;
   if (last == null || !last.finished) return null;
-  if (data.pending != null || _tournamentWindows(plan).isEmpty) return null;
+  final windows = _tournamentWindows(plan);
+  if (windows.isEmpty || data.pendingIn(windows) != null) return null;
   return (
     name: series.name,
     plan: last.plan,

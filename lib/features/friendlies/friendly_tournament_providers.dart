@@ -52,12 +52,13 @@ class FriendlyTournamentsData {
       if (e.seriesId == seriesId) e,
   ];
 
-  /// The first live series whose next edition is due this year or before
-  /// and not yet held: the one the manager is asked to confirm.
-  PendingFriendlyTournament? get pending {
+  /// The first live series whose next edition can be played in one of
+  /// [windows] (the free windows on offer) and is not yet held: the one the
+  /// manager is asked to confirm (see [FriendlyTournaments.offeredYear]).
+  PendingFriendlyTournament? pendingIn(List<DateTime> windows) {
     for (final s in series) {
-      final year = FriendlyTournaments.dueYear(s, today);
-      if (year == null || year > today.year) continue;
+      final year = FriendlyTournaments.offeredYear(s, today, windows);
+      if (year == null) continue;
       // Already held this year (an edition stored, the series not yet moved
       // on by a failed write): nothing to ask.
       if (editionsOf(s.id).any((e) => e.year == year)) continue;
