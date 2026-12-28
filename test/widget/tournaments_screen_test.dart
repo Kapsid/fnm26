@@ -217,7 +217,7 @@ void main() {
         find.text('Southern African Cup'),
         head(Confederation.asia),
         find.text('Asian Championship'),
-        find.text('Gulf Cup'),
+        find.text('Oasis Cup'),
         find.text('Central Asia Cup'),
         head(Confederation.northAmerica),
         find.text('North America Cup'),
