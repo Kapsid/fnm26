@@ -6339,5 +6339,6 @@
   "settingsLookSystem": "Giống máy tính",
   "desktopSearch": "Tìm kiếm",
   "settingsCatDisplay": "Màn hình",
-  "settingsCatGame": "Trò chơi"
+  "settingsCatGame": "Trò chơi",
+  "desktopQuit": "Thoát trò chơi"
 }

@@ -6339,5 +6339,6 @@
   "settingsLookSystem": "Ca pe computer",
   "desktopSearch": "Caută",
   "settingsCatDisplay": "Ecran",
-  "settingsCatGame": "Joc"
+  "settingsCatGame": "Joc",
+  "desktopQuit": "Ieși din joc"
 }

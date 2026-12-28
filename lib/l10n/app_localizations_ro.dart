@@ -25531,4 +25531,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get settingsCatGame => 'Joc';
+
+  @override
+  String get desktopQuit => 'Ieși din joc';
 }

@@ -6339,5 +6339,6 @@
   "settingsLookSystem": "Bilgisayarla aynı",
   "desktopSearch": "Ara",
   "settingsCatDisplay": "Ekran",
-  "settingsCatGame": "Oyun"
+  "settingsCatGame": "Oyun",
+  "desktopQuit": "Oyundan çık"
 }

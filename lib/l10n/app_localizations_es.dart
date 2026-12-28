@@ -25213,4 +25213,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsCatGame => 'Juego';
+
+  @override
+  String get desktopQuit => 'Salir del juego';
 }

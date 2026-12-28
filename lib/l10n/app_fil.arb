@@ -6339,5 +6339,6 @@
   "settingsLookSystem": "Kapareho ng computer",
   "desktopSearch": "Maghanap",
   "settingsCatDisplay": "Display",
-  "settingsCatGame": "Laro"
+  "settingsCatGame": "Laro",
+  "desktopQuit": "Lumabas sa laro"
 }

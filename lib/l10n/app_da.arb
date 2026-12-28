@@ -6339,5 +6339,6 @@
   "settingsLookSystem": "Som computeren",
   "desktopSearch": "Søg",
   "settingsCatDisplay": "Skærm",
-  "settingsCatGame": "Spil"
+  "settingsCatGame": "Spil",
+  "desktopQuit": "Afslut spillet"
 }

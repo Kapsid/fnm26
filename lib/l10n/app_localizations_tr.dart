@@ -24986,4 +24986,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsCatGame => 'Oyun';
+
+  @override
+  String get desktopQuit => 'Oyundan çık';
 }

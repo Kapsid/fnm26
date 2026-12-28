@@ -25192,4 +25192,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settingsCatGame => 'Spel';
+
+  @override
+  String get desktopQuit => 'Spel afsluiten';
 }

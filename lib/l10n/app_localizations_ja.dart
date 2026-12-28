@@ -24218,4 +24218,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsCatGame => 'ゲーム';
+
+  @override
+  String get desktopQuit => 'ゲームを終了';
 }

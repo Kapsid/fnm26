@@ -6339,5 +6339,6 @@
   "settingsLookSystem": "Sama seperti komputer",
   "desktopSearch": "Cari",
   "settingsCatDisplay": "Layar",
-  "settingsCatGame": "Permainan"
+  "settingsCatGame": "Permainan",
+  "desktopQuit": "Keluar dari permainan"
 }

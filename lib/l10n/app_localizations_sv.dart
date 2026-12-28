@@ -25068,4 +25068,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get settingsCatGame => 'Spel';
+
+  @override
+  String get desktopQuit => 'Avsluta spelet';
 }

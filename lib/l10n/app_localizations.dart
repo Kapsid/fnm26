@@ -38348,6 +38348,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Game'**
   String get settingsCatGame;
+
+  /// Desktop: main menu item that closes the game.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit game'**
+  String get desktopQuit;
 }
 
 class _AppLocalizationsDelegate

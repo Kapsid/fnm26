@@ -38787,5 +38787,9 @@
   "settingsCatGame": "Game",
   "@settingsCatGame": {
     "description": "Settings, desktop: the category with how the game itself plays."
+  },
+  "desktopQuit": "Quit game",
+  "@desktopQuit": {
+    "description": "Desktop: main menu item that closes the game."
   }
 }

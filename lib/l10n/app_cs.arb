@@ -6339,5 +6339,6 @@
   "settingsLookSystem": "Podle počítače",
   "desktopSearch": "Hledat",
   "settingsCatDisplay": "Zobrazení",
-  "settingsCatGame": "Hra"
+  "settingsCatGame": "Hra",
+  "desktopQuit": "Ukončit hru"
 }

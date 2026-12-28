@@ -25300,4 +25300,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get settingsCatGame => 'Gra';
+
+  @override
+  String get desktopQuit => 'Zakończ grę';
 }

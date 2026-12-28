@@ -25049,4 +25049,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get settingsCatGame => 'Permainan';
+
+  @override
+  String get desktopQuit => 'Keluar dari permainan';
 }

@@ -25125,4 +25125,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get settingsCatGame => 'Laro';
+
+  @override
+  String get desktopQuit => 'Lumabas sa laro';
 }

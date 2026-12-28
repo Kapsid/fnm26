@@ -24975,4 +24975,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get settingsCatGame => 'खेल';
+
+  @override
+  String get desktopQuit => 'खेल बंद करें';
 }

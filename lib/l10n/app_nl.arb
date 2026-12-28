@@ -6339,5 +6339,6 @@
   "settingsLookSystem": "Zoals de computer",
   "desktopSearch": "Zoeken",
   "settingsCatDisplay": "Beeld",
-  "settingsCatGame": "Spel"
+  "settingsCatGame": "Spel",
+  "desktopQuit": "Spel afsluiten"
 }

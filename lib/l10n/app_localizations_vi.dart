@@ -24916,4 +24916,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsCatGame => 'Trò chơi';
+
+  @override
+  String get desktopQuit => 'Thoát trò chơi';
 }

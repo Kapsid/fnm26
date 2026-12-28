@@ -6339,5 +6339,6 @@
   "settingsLookSystem": "Sama kuin tietokoneessa",
   "desktopSearch": "Hae",
   "settingsCatDisplay": "Näyttö",
-  "settingsCatGame": "Peli"
+  "settingsCatGame": "Peli",
+  "desktopQuit": "Lopeta peli"
 }

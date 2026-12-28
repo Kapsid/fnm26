@@ -25017,4 +25017,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get settingsCatGame => 'Játék';
+
+  @override
+  String get desktopQuit => 'Kilépés a játékból';
 }

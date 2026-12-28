@@ -25373,4 +25373,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsCatGame => 'Игра';
+
+  @override
+  String get desktopQuit => 'Выйти из игры';
 }

@@ -6339,5 +6339,6 @@
   "settingsLookSystem": "Mint a számítógépen",
   "desktopSearch": "Keresés",
   "settingsCatDisplay": "Kijelző",
-  "settingsCatGame": "Játék"
+  "settingsCatGame": "Játék",
+  "desktopQuit": "Kilépés a játékból"
 }

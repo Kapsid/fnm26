@@ -25430,4 +25430,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsCatGame => 'Гра';
+
+  @override
+  String get desktopQuit => 'Вийти з гри';
 }

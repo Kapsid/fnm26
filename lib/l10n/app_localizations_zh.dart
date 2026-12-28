@@ -24193,4 +24193,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsCatGame => '游戏';
+
+  @override
+  String get desktopQuit => '退出游戏';
 }

@@ -6339,5 +6339,6 @@
   "settingsLookSystem": "Jak w komputerze",
   "desktopSearch": "Szukaj",
   "settingsCatDisplay": "Ekran",
-  "settingsCatGame": "Gra"
+  "settingsCatGame": "Gra",
+  "desktopQuit": "Zakończ grę"
 }

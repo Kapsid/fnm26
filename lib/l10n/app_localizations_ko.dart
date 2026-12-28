@@ -24290,4 +24290,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsCatGame => '게임';
+
+  @override
+  String get desktopQuit => '게임 종료';
 }

@@ -25062,4 +25062,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get settingsCatGame => 'Spill';
+
+  @override
+  String get desktopQuit => 'Avslutt spillet';
 }

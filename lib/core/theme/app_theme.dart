@@ -166,7 +166,31 @@ abstract final class AppTheme {
       ),
       hoverColor: scheme.onSurface.withValues(alpha: 0.07),
       filledButtonTheme: FilledButtonThemeData(
-        style: base.filledButtonTheme.style?.merge(buttonStyle),
+        style: buttonStyle.copyWith(
+          minimumSize: const WidgetStatePropertyAll(Size(0, 36)),
+          foregroundColor: WidgetStatePropertyAll(
+            AppLook.light ? Steel.keyInk : Steel.ink,
+          ),
+          backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
+          shadowColor: const WidgetStatePropertyAll(Colors.transparent),
+          backgroundBuilder: (context, states, child) {
+            final lit = states.contains(WidgetState.hovered);
+            return Opacity(
+              opacity: states.contains(WidgetState.disabled) ? 0.45 : 1,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: AppLook.light
+                      ? (lit ? Steel.keyHover : Steel.key)
+                      : (lit ? Steel.plateHover : Steel.plate),
+                  border: Border.all(
+                    color: AppLook.light ? const Color(0xFF10151A) : Steel.edge,
+                  ),
+                ),
+                child: child,
+              ),
+            );
+          },
+        ),
       ),
       outlinedButtonTheme: const OutlinedButtonThemeData(style: buttonStyle),
       textButtonTheme: const TextButtonThemeData(style: buttonStyle),

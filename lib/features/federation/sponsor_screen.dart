@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/federation_label.dart';
 import 'package:fnm/core/util/sponsor_label.dart';
@@ -16,6 +17,7 @@ import 'package:fnm/domain/services/federation/federation_finance.dart';
 import 'package:fnm/domain/services/federation/sponsors.dart';
 import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/federation/investment_editor.dart';
+import 'package:fnm/features/federation/sponsor_comparison.dart';
 import 'package:fnm/features/federation/sponsor_providers.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
@@ -207,7 +209,9 @@ class _SponsorScreenState extends ConsumerState<SponsorScreen> {
         child: Center(
           child: ConstrainedBox(
             // The offers side by side: room for three tiles.
-            constraints: const BoxConstraints(maxWidth: 1080),
+            constraints: BoxConstraints(
+              maxWidth: AppLook.desktop ? 1280 : 1080,
+            ),
             child: content,
           ),
         ),
@@ -274,6 +278,14 @@ class _SponsorScreenState extends ConsumerState<SponsorScreen> {
   /// On a tablet: the offers as tiles side by side, as tall as the tallest,
   /// each with its Sign at its foot; the way out without one under them.
   Widget _tabletBody(AppLocalizations l, SponsorRound r) {
+    if (AppLook.desktop) {
+      return SponsorComparison(
+        offers: r.offers,
+        busy: _busy,
+        onSign: (o) => unawaited(_answer(o)),
+        onDecline: () => unawaited(_answer(null)),
+      );
+    }
     return ListView(
       key: SponsorScreen.tilesKey,
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),

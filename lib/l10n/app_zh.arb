@@ -6339,5 +6339,6 @@
   "settingsLookSystem": "跟随电脑",
   "desktopSearch": "搜索",
   "settingsCatDisplay": "显示",
-  "settingsCatGame": "游戏"
+  "settingsCatGame": "游戏",
+  "desktopQuit": "退出游戏"
 }

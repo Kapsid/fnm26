@@ -6339,5 +6339,6 @@
   "settingsLookSystem": "Як на комп’ютері",
   "desktopSearch": "Пошук",
   "settingsCatDisplay": "Екран",
-  "settingsCatGame": "Гра"
+  "settingsCatGame": "Гра",
+  "desktopQuit": "Вийти з гри"
 }

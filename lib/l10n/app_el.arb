@@ -6339,5 +6339,6 @@
   "settingsLookSystem": "Όπως ο υπολογιστής",
   "desktopSearch": "Αναζήτηση",
   "settingsCatDisplay": "Οθόνη",
-  "settingsCatGame": "Παιχνίδι"
+  "settingsCatGame": "Παιχνίδι",
+  "desktopQuit": "Έξοδος από το παιχνίδι"
 }

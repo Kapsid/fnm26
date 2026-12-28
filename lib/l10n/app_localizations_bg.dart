@@ -25154,4 +25154,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get settingsCatGame => 'Игра';
+
+  @override
+  String get desktopQuit => 'Изход от играта';
 }

@@ -6339,5 +6339,6 @@
   "settingsLookSystem": "कंप्यूटर जैसा",
   "desktopSearch": "खोजें",
   "settingsCatDisplay": "डिस्प्ले",
-  "settingsCatGame": "खेल"
+  "settingsCatGame": "खेल",
+  "desktopQuit": "खेल बंद करें"
 }

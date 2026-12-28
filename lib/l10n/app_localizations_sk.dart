@@ -25552,4 +25552,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get settingsCatGame => 'Hra';
+
+  @override
+  String get desktopQuit => 'Ukončiť hru';
 }

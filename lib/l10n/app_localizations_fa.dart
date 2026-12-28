@@ -25044,4 +25044,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get settingsCatGame => 'بازی';
+
+  @override
+  String get desktopQuit => 'خروج از بازی';
 }

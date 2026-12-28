@@ -25508,4 +25508,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get settingsCatGame => 'Hra';
+
+  @override
+  String get desktopQuit => 'Ukončit hru';
 }

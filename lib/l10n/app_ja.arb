@@ -6339,5 +6339,6 @@
   "settingsLookSystem": "パソコンの設定に合わせる",
   "desktopSearch": "検索",
   "settingsCatDisplay": "表示",
-  "settingsCatGame": "ゲーム"
+  "settingsCatGame": "ゲーム",
+  "desktopQuit": "ゲームを終了"
 }

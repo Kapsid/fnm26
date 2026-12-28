@@ -6339,5 +6339,6 @@
   "settingsLookSystem": "ตามคอมพิวเตอร์",
   "desktopSearch": "ค้นหา",
   "settingsCatDisplay": "หน้าจอ",
-  "settingsCatGame": "เกม"
+  "settingsCatGame": "เกม",
+  "desktopQuit": "ออกจากเกม"
 }

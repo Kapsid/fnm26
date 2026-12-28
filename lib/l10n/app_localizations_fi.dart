@@ -25157,4 +25157,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get settingsCatGame => 'Peli';
+
+  @override
+  String get desktopQuit => 'Lopeta peli';
 }
