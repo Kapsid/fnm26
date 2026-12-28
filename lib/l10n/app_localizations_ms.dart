@@ -9,7 +9,7 @@ class AppLocalizationsMs extends AppLocalizations {
   AppLocalizationsMs([String locale = 'ms']) : super(locale);
 
   @override
-  String get matchPreviewTitle => 'PRATONTON PERLAWANAN';
+  String get matchPreviewTitle => 'Pratonton perlawanan';
 
   @override
   String get matchKickOff => 'Sepak mula';
@@ -18,10 +18,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get matchTactics => 'Taktik';
 
   @override
-  String get matchYourXi => 'KESEBELASAN ANDA';
+  String get matchYourXi => 'Kesebelasan Anda';
 
   @override
-  String get matchHeadToHead => 'PERTEMUAN BERSEMUKA';
+  String get matchHeadToHead => 'Pertemuan bersemuka';
 
   @override
   String matchCouldNotLoad(String error) {
@@ -66,16 +66,16 @@ class AppLocalizationsMs extends AppLocalizations {
   String get matchDossierTitle => 'Laporan risikan';
 
   @override
-  String get matchDossierForm => 'PRESTASI';
+  String get matchDossierForm => 'Prestasi';
 
   @override
   String get matchDossierNoGames => 'Tiada perlawanan terkini';
 
   @override
-  String get matchDossierKeyMen => 'PEMAIN UTAMA';
+  String get matchDossierKeyMen => 'Pemain utama';
 
   @override
-  String get matchDossierHowTheyPlay => 'CARA MEREKA BERMAIN';
+  String get matchDossierHowTheyPlay => 'Cara mereka bermain';
 
   @override
   String matchScoutFormation1(String formation) {
@@ -480,7 +480,16 @@ class AppLocalizationsMs extends AppLocalizations {
   String get matchPreviewAllMeetings => 'Semua pertemuan';
 
   @override
-  String get recordsMeetings => 'PERTEMUAN';
+  String get recordsMeetings => 'Pertemuan';
+
+  @override
+  String get recordsResultWon => 'Menang';
+
+  @override
+  String get recordsResultDrawn => 'Seri';
+
+  @override
+  String get recordsResultLost => 'Kalah';
 
   @override
   String get recordsLegends => 'LEGENDA';
@@ -6987,7 +6996,7 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get matchSoldOut => 'HABIS DIJUAL';
+  String get matchSoldOut => 'Habis dijual';
 
   @override
   String matchAttendanceOf(String attendance, String capacity) {
@@ -6995,7 +7004,7 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get matchGroundTitle => 'STADIUM';
+  String get matchGroundTitle => 'Stadium';
 
   @override
   String get absenceInjured => 'Cedera';
@@ -7140,7 +7149,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get pressNoEffect => 'Tiada siapa mengambil berat';
 
   @override
-  String get matchNeutralGround => 'NEUTRAL';
+  String get matchNeutralGround => 'Neutral';
 
   @override
   String get matchExtraTimeAhead => 'MASA TAMBAHAN';
@@ -9570,7 +9579,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get tacticsUndoLastChange => 'Buat asal perubahan terakhir';
 
   @override
-  String get matchStrengthTitle => 'APA YANG MEMPENGARUHI PASUKAN';
+  String get matchStrengthTitle => 'Apa yang mempengaruhi pasukan';
 
   @override
   String get strengthFactorFamiliarity => 'Formasi mahir';
@@ -20099,8 +20108,8 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'Lahir $year: dalam had yang ditetapkan untuk seluruh kitaran';
+  String callUpYouthOverAge(String team, String year) {
+    return 'Lahir $year: layak bermain untuk $team sepanjang kitaran ini';
   }
 
   @override

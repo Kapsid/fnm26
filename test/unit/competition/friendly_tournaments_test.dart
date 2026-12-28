@@ -174,10 +174,31 @@ void main() {
       expect(FriendlyTournaments.afterEdition(s, 2031).nextYear, 2035);
     });
 
-    test('a year gone by unconfirmed is skipped a whole interval on', () {
+    test('a year gone by with no edition held: due the next year instead', () {
       final s = _series(every: 4, next: 2029);
-      expect(FriendlyTournaments.dueYear(s, DateTime(2029, 11, 20)), 2033);
-      expect(FriendlyTournaments.dueYear(s, DateTime(2034, 1, 2)), 2037);
+      expect(FriendlyTournaments.dueYear(s, DateTime(2029, 11, 20)), 2030);
+      expect(FriendlyTournaments.dueYear(s, DateTime(2034, 1, 2)), 2034);
+    });
+
+    test('offered in the first free window from the year it is due', () {
+      final s = _series();
+      int? offered(DateTime today, List<DateTime> windows) =>
+          FriendlyTournaments.offeredYear(s, today, windows);
+      // Not before its year, however many windows are free.
+      expect(offered(DateTime(2028, 10), [DateTime(2028, 11, 14)]), isNull);
+      // Next year's window is already on offer.
+      expect(
+        offered(DateTime(2028, 10), [
+          DateTime(2028, 11, 14),
+          DateTime(2029, 3, 14),
+        ]),
+        2029,
+      );
+      // No free window in its year: it waits for the next one.
+      expect(offered(DateTime(2029, 3), const []), isNull);
+      expect(offered(DateTime(2030, 10), [DateTime(2030, 11, 14)]), 2030);
+      // A finals warm-up date is no window for a cup.
+      expect(offered(DateTime(2029, 3), [DateTime(2029, 6, 3)]), isNull);
     });
 
     test('skip moves on and remembers; end stops it; a one-off is done', () {
@@ -255,8 +276,12 @@ void main() {
 
     test('asked in the year it is due, not before, not once held', () {
       final s = _series();
-      expect(data(s, DateTime(2028, 12)).pending, isNull);
-      final p = data(s, DateTime(2029, 1, 5)).pending!;
+      final windows = [DateTime(2029, 3, 14)];
+      expect(
+        data(s, DateTime(2028, 10)).pendingIn([DateTime(2028, 11, 14)]),
+        isNull,
+      );
+      final p = data(s, DateTime(2029, 1, 5)).pendingIn(windows)!;
       expect(p.year, 2029);
       expect(p.series.id, 1);
       final held = FriendlyTournamentEdition(
@@ -267,10 +292,13 @@ void main() {
         fixtures: [_f(1, 1, 2).copyWith(date: DateTime(2029, 3, 8))],
       );
       expect(
-        data(s, DateTime(2029, 1, 5), editions: [held]).pending,
+        data(s, DateTime(2029, 1, 5), editions: [held]).pendingIn(windows),
         isNull,
       );
-      expect(data(_series(ended: true), DateTime(2029, 2)).pending, isNull);
+      expect(
+        data(_series(ended: true), DateTime(2029, 2)).pendingIn(windows),
+        isNull,
+      );
     });
   });
 

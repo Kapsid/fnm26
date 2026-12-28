@@ -9,9 +9,11 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/app_date.dart';
+import 'package:fnm/core/util/bidi.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/features/nations/career_nations_providers.dart';
+import 'package:fnm/features/records/h2h_tally.dart';
 import 'package:fnm/features/records/head_to_head_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
@@ -70,7 +72,7 @@ class H2HMeetingsScreen extends ConsumerWidget {
         ),
         title: Text(
           l.recordsMeetings,
-          style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
+          style: AppTypography.titleMedium,
         ),
         centerTitle: true,
       ),
@@ -150,18 +152,57 @@ class H2hMeetingsView extends ConsumerWidget {
               top,
               const SizedBox(height: AppSpacing.md),
             ],
-            Text(
-              l.recordsVersus(aName, bName),
-              style: AppTypography.titleMedium,
-            ),
-            Text(
-              l.recordsMeetingsWdl(meetings.length, wins, draws, losses),
-              style: AppTypography.labelSmall.copyWith(
-                color: AppColors.onSurfaceVariant,
-              ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: AppSpacing.sm,
+              children: [
+                if (byId[nationA] case final a?) FlagDisc(a.code, size: 32),
+                Flexible(
+                  child: Text(
+                    l.recordsVersus(aName, bName),
+                    textAlign: TextAlign.center,
+                    style: AppTypography.titleMedium,
+                  ),
+                ),
+                if (byId[nationB] case final b?) FlagDisc(b.code, size: 32),
+              ],
             ),
             const SizedBox(height: AppSpacing.md),
-            for (final m in meetings) _MeetingRow(meeting: m),
+            // A header brings the record with it.
+            if (header == null) ...[
+              HeadToHeadTally(
+                won: wins,
+                drawn: draws,
+                lost: losses,
+                goalsFor: meetings.fold(0, (sum, m) => sum + m.forA),
+                goalsAgainst: meetings.fold(0, (sum, m) => sum + m.forB),
+              ),
+              const SizedBox(height: AppSpacing.md),
+            ],
+            PlainCard(
+              padding: EdgeInsets.zero,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.md,
+                      vertical: 12,
+                    ),
+                    child: Text(
+                      l.recordsMeetingsCount(meetings.length),
+                      style: AppTypography.plainSmall.copyWith(
+                        color: AppColors.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                  for (final m in meetings) ...[
+                    const Divider(height: 1),
+                    _MeetingRow(meeting: m),
+                  ],
+                ],
+              ),
+            ),
             const SizedBox(height: AppSpacing.xl),
           ],
         );
@@ -179,80 +220,80 @@ class _MeetingRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final m = meeting;
-    // A shootout decides the tie, so colour the row by the shootout — a 1–1
+    // A shootout decides the tie, so the row reads by the shootout — a 1–1
     // (5–3 pens) semi-final is a win, not a draw.
     final decided = m.penA != null && m.penB != null
         ? (m.penA! - m.penB!)
         : (m.forA - m.forB);
-    final result = decided > 0
-        ? AppColors.positive
+    final (result, fill, ink) = decided > 0
+        ? (l.recordsResultWon, AppColors.primary, AppColors.onPrimary)
         : decided < 0
-        ? AppColors.error
-        : AppColors.onSurfaceVariant;
+        ? (
+            l.recordsResultLost,
+            AppColors.surfaceContainerHighest,
+            AppColors.onSurface,
+          )
+        : (
+            l.recordsResultDrawn,
+            AppColors.surfaceContainerHighest,
+            AppColors.onSurface,
+          );
     // How the tie was settled, when it went past 90 minutes.
     final settled = m.penA != null && m.penB != null
         ? l.recordsOnPenalties(m.penA!, m.penB!)
         : m.afterExtraTime
         ? l.recordsAfterExtraTime
         : null;
+    final muted = AppTypography.plainSmall.copyWith(
+      color: AppColors.onSurfaceVariant,
+    );
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-      child: AppCard(
-        padding: const EdgeInsets.symmetric(
-          vertical: AppSpacing.sm,
-          horizontal: AppSpacing.md,
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 44,
-              alignment: Alignment.center,
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              decoration: BoxDecoration(
-                color: result.withValues(alpha: 0.14),
-                borderRadius: AppRadii.smAll,
-              ),
-              child: Text(
-                '${m.forA}–${m.forB}',
-                style: AppTypography.titleMedium.copyWith(color: result),
-              ),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: 12,
+      ),
+      child: Row(
+        children: [
+          Container(
+            constraints: const BoxConstraints(minWidth: 56),
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+            decoration: BoxDecoration(
+              color: fill,
+              borderRadius: AppRadii.baseAll,
             ),
-            const SizedBox(width: AppSpacing.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    competitionLabel(l, m.competition),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTypography.bodyMedium,
-                  ),
-                  Row(
-                    children: [
-                      Text(
-                        AppDate.dayMonthYear(context, m.date),
-                        style: AppTypography.labelSmall.copyWith(
-                          color: AppColors.onSurfaceVariant,
-                        ),
-                      ),
-                      if (settled != null) ...[
-                        const SizedBox(width: AppSpacing.xs),
-                        Text(
-                          '· $settled',
-                          style: AppTypography.labelSmall.copyWith(
-                            color: AppColors.primary,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ],
-              ),
+            child: Text(
+              BidiRun.ltr(context, '${m.forA}–${m.forB}'),
+              style: AppTypography.titleMedium.copyWith(color: ink),
             ),
-          ],
-        ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  competitionLabel(l, m.competition),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.plainMedium,
+                ),
+                Text(
+                  [
+                    AppDate.dayMonthYear(context, m.date),
+                    ?settled,
+                  ].join(' · '),
+                  style: muted,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppSpacing.sm),
+          Text(
+            result,
+            style: muted.copyWith(fontWeight: FontWeight.w600),
+          ),
+        ],
       ),
     );
   }

@@ -215,7 +215,10 @@ class _CallUpTabletLayout extends StatelessWidget {
                 .youthOverAgeBirthYear(p)) {
               final born? => Tooltip(
                 key: CallUpScreen.overAgeKey(p.id),
-                message: l.callUpYouthOverAge('$born'),
+                message: l.callUpYouthOverAge(
+                  teamLevelLabel(l, state.ref.read(tacticsHostProvider).team),
+                  '$born',
+                ),
                 child: Text(
                   '${p.age}*',
                   style: const TextStyle(color: AppColors.primary),

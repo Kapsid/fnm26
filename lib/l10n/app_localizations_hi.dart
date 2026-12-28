@@ -478,6 +478,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get recordsMeetings => 'मुक़ाबले';
 
   @override
+  String get recordsResultWon => 'जीत';
+
+  @override
+  String get recordsResultDrawn => 'ड्रॉ';
+
+  @override
+  String get recordsResultLost => 'हार';
+
+  @override
   String get recordsLegends => 'दिग्गज';
 
   @override
@@ -20034,8 +20043,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return '$year में जन्मे: पूरे चक्र के लिए तय सीमा के भीतर';
+  String callUpYouthOverAge(String team, String year) {
+    return '$year में जन्मे: पूरे चक्र में $team के लिए खेल सकते हैं';
   }
 
   @override

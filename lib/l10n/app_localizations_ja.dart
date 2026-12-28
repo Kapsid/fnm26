@@ -445,6 +445,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get recordsMeetings => '対戦履歴';
 
   @override
+  String get recordsResultWon => '勝ち';
+
+  @override
+  String get recordsResultDrawn => '引き分け';
+
+  @override
+  String get recordsResultLost => '負け';
+
+  @override
   String get recordsLegends => 'レジェンド';
 
   @override
@@ -19404,8 +19413,8 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return '$year年生まれ：サイクル全体で固定の基準内';
+  String callUpYouthOverAge(String team, String year) {
+    return '$year年生まれ：このサイクル中は$teamでプレー可能';
   }
 
   @override

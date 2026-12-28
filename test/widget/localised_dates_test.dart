@@ -361,24 +361,24 @@ void main() {
         await pumpAt(tester, headline(), width: width, locale: 'en');
         final english = dateWidth(tester);
         expect(
-          find.text('SAT 30 NOV'),
+          find.text('Sat 30 Nov'),
           findsOneWidget,
-          reason: 'the English stamp reads as a label',
+          reason: 'the English date',
         );
         expectNothingCut(tester, 'the match headline in en');
 
         await pumpAt(tester, headline(), width: width, locale: 'cs');
         final czech = dateWidth(tester);
         expect(
-          find.text('SO 30. LIS'),
+          find.text('so 30. lis'),
           findsOneWidget,
-          reason: 'the Czech stamp reads as a label, diacritics intact',
+          reason: 'the Czech date, diacritics intact',
         );
         expectNothingCut(tester, 'the match headline in cs');
 
         expect(
           czech - english,
-          lessThanOrEqualTo(oneCharacter(12)), // labelSmall, monospace
+          lessThanOrEqualTo(oneCharacter(13)), // plainSmall
           reason:
               'the Czech kick-off stamp wants ${(czech - english).toStringAsFixed(0)}px '
               'more than the English one',

@@ -9,7 +9,7 @@ class AppLocalizationsEl extends AppLocalizations {
   AppLocalizationsEl([String locale = 'el']) : super(locale);
 
   @override
-  String get matchPreviewTitle => 'ΠΡΟΕΠΙΣΚΟΠΗΣΗ ΑΓΩΝΑ';
+  String get matchPreviewTitle => 'Προεπισκόπηση αγώνα';
 
   @override
   String get matchKickOff => 'Σέντρα';
@@ -18,10 +18,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get matchTactics => 'Τακτική';
 
   @override
-  String get matchYourXi => 'Η ΕΝΔΕΚΑΔΑ ΣΟΥ';
+  String get matchYourXi => 'Η ενδεκάδα σου';
 
   @override
-  String get matchHeadToHead => 'ΜΕΤΑΞΥ ΤΟΥΣ';
+  String get matchHeadToHead => 'Μεταξύ τους';
 
   @override
   String matchCouldNotLoad(String error) {
@@ -72,16 +72,16 @@ class AppLocalizationsEl extends AppLocalizations {
   String get matchDossierTitle => 'Φάκελος αντιπάλου';
 
   @override
-  String get matchDossierForm => 'ΦΟΡΜΑ';
+  String get matchDossierForm => 'Φόρμα';
 
   @override
   String get matchDossierNoGames => 'Χωρίς πρόσφατους αγώνες';
 
   @override
-  String get matchDossierKeyMen => 'ΚΛΕΙΔΙΑ';
+  String get matchDossierKeyMen => 'Κλειδιά';
 
   @override
-  String get matchDossierHowTheyPlay => 'ΠΩΣ ΠΑΙΖΟΥΝ';
+  String get matchDossierHowTheyPlay => 'Πώς παίζουν';
 
   @override
   String matchScoutFormation1(String formation) {
@@ -492,7 +492,16 @@ class AppLocalizationsEl extends AppLocalizations {
   String get matchPreviewAllMeetings => 'Όλες οι αναμετρήσεις';
 
   @override
-  String get recordsMeetings => 'ΑΝΑΜΕΤΡΗΣΕΙΣ';
+  String get recordsMeetings => 'Αναμετρήσεις';
+
+  @override
+  String get recordsResultWon => 'Νίκη';
+
+  @override
+  String get recordsResultDrawn => 'Ισοπαλία';
+
+  @override
+  String get recordsResultLost => 'Ήττα';
 
   @override
   String get recordsLegends => 'ΘΡΥΛΟΙ';
@@ -7065,7 +7074,7 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get matchSoldOut => 'ΠΛΗΡΕΣ';
+  String get matchSoldOut => 'Πλήρες';
 
   @override
   String matchAttendanceOf(String attendance, String capacity) {
@@ -7073,7 +7082,7 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get matchGroundTitle => 'ΓΗΠΕΔΟ';
+  String get matchGroundTitle => 'Γήπεδο';
 
   @override
   String get absenceInjured => 'Τραυματίας';
@@ -7224,7 +7233,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get pressNoEffect => 'Κανείς δεν δίνει σημασία';
 
   @override
-  String get matchNeutralGround => 'ΟΥΔΕΤΕΡΟ';
+  String get matchNeutralGround => 'Ουδέτερο';
 
   @override
   String get matchExtraTimeAhead => 'ΠΑΡΑΤΑΣΗ';
@@ -9681,7 +9690,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get tacticsUndoLastChange => 'Αναίρεση τελευταίας αλλαγής';
 
   @override
-  String get matchStrengthTitle => 'ΤΙ ΚΙΝΕΙ ΤΗΝ ΟΜΑΔΑ';
+  String get matchStrengthTitle => 'Τι κινεί την ομάδα';
 
   @override
   String get strengthFactorFamiliarity => 'Εμπεδωμένο σύστημα';
@@ -20241,8 +20250,8 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'Γεννήθηκε το $year: εντός του ορίου, που ισχύει για όλο τον κύκλο';
+  String callUpYouthOverAge(String team, String year) {
+    return 'Γεννήθηκε το $year: μπορεί να παίζει στην $team σε όλο τον κύκλο';
   }
 
   @override

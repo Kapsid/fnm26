@@ -465,6 +465,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recordsMeetings => 'المواجهات';
 
   @override
+  String get recordsResultWon => 'فوز';
+
+  @override
+  String get recordsResultDrawn => 'تعادل';
+
+  @override
+  String get recordsResultLost => 'خسارة';
+
+  @override
   String get recordsLegends => 'الأساطير';
 
   @override
@@ -20458,8 +20467,8 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'مواليد $year: ضمن الحد المعتمد للدورة كاملة';
+  String callUpYouthOverAge(String team, String year) {
+    return 'مواليد $year: مؤهل للعب مع $team طوال هذه الدورة';
   }
 
   @override

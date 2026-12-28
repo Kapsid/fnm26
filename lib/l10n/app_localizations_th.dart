@@ -470,6 +470,15 @@ class AppLocalizationsTh extends AppLocalizations {
   String get recordsMeetings => 'การพบกัน';
 
   @override
+  String get recordsResultWon => 'ชนะ';
+
+  @override
+  String get recordsResultDrawn => 'เสมอ';
+
+  @override
+  String get recordsResultLost => 'แพ้';
+
+  @override
   String get recordsLegends => 'ตำนาน';
 
   @override
@@ -19779,8 +19788,8 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'เกิดปี $year: อยู่ในเกณฑ์ที่ใช้ตลอดทั้งรอบ';
+  String callUpYouthOverAge(String team, String year) {
+    return 'เกิดปี $year: มีสิทธิ์เล่นให้ $team ได้ตลอดรอบนี้';
   }
 
   @override

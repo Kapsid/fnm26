@@ -141,7 +141,7 @@ void main() {
     // The series moved on four years, and asks nothing before then.
     final series = data.seriesById(seriesId)!;
     expect(series.nextYear, window.year + 4);
-    expect(data.pending, isNull);
+    expect(data.pendingIn([DateTime(window.year + 3, 11, 14)]), isNull);
   }, timeout: const Timeout(Duration(minutes: 8)));
 
   test('groups of four, then semi-finals and a final: every round drawn on '

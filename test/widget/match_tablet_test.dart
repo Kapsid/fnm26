@@ -89,7 +89,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(find.byType(TacticsPitch), findsNothing);
-    await tester.tap(find.text(enL.matchYourXi));
+    await tester.tap(find.text(enL.matchYourXi.toUpperCase()));
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }

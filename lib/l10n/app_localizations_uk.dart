@@ -9,7 +9,7 @@ class AppLocalizationsUk extends AppLocalizations {
   AppLocalizationsUk([String locale = 'uk']) : super(locale);
 
   @override
-  String get matchPreviewTitle => 'ПРЕВ’Ю МАТЧУ';
+  String get matchPreviewTitle => 'Прев’ю матчу';
 
   @override
   String get matchKickOff => 'Стартовий свисток';
@@ -18,10 +18,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get matchTactics => 'Тактика';
 
   @override
-  String get matchYourXi => 'ТВІЙ СТАРТОВИЙ СКЛАД';
+  String get matchYourXi => 'Твій стартовий склад';
 
   @override
-  String get matchHeadToHead => 'ОСОБИСТІ ЗУСТРІЧІ';
+  String get matchHeadToHead => 'Особисті зустрічі';
 
   @override
   String matchCouldNotLoad(String error) {
@@ -66,16 +66,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get matchDossierTitle => 'Скаутський звіт';
 
   @override
-  String get matchDossierForm => 'ФОРМА';
+  String get matchDossierForm => 'Форма';
 
   @override
   String get matchDossierNoGames => 'Недавніх матчів немає';
 
   @override
-  String get matchDossierKeyMen => 'КЛЮЧОВІ ГРАВЦІ';
+  String get matchDossierKeyMen => 'Ключові гравці';
 
   @override
-  String get matchDossierHowTheyPlay => 'ЯК ГРАЮТЬ';
+  String get matchDossierHowTheyPlay => 'Як грають';
 
   @override
   String matchScoutFormation1(String formation) {
@@ -477,7 +477,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get matchPreviewAllMeetings => 'Усі зустрічі';
 
   @override
-  String get recordsMeetings => 'ЗУСТРІЧІ';
+  String get recordsMeetings => 'Зустрічі';
+
+  @override
+  String get recordsResultWon => 'Перемога';
+
+  @override
+  String get recordsResultDrawn => 'Нічия';
+
+  @override
+  String get recordsResultLost => 'Поразка';
 
   @override
   String get recordsLegends => 'ЛЕГЕНДИ';
@@ -7147,7 +7156,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get matchSoldOut => 'АНШЛАГ';
+  String get matchSoldOut => 'Аншлаг';
 
   @override
   String matchAttendanceOf(String attendance, String capacity) {
@@ -7155,7 +7164,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get matchGroundTitle => 'СТАДІОН';
+  String get matchGroundTitle => 'Стадіон';
 
   @override
   String get absenceInjured => 'Травмований';
@@ -7304,7 +7313,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get pressNoEffect => 'Ніхто не надасть цьому значення';
 
   @override
-  String get matchNeutralGround => 'НЕЙТРАЛЬНЕ';
+  String get matchNeutralGround => 'Нейтральне';
 
   @override
   String get matchExtraTimeAhead => 'ДОДАТКОВИЙ ЧАС';
@@ -9853,7 +9862,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tacticsUndoLastChange => 'Скасувати останню зміну';
 
   @override
-  String get matchStrengthTitle => 'ЩО ВПЛИВАЄ НА КОМАНДУ';
+  String get matchStrengthTitle => 'Що впливає на команду';
 
   @override
   String get strengthFactorFamiliarity => 'Відпрацьована схема';
@@ -20471,8 +20480,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return '$year року народження: проходить за віковим порогом усього циклу';
+  String callUpYouthOverAge(String team, String year) {
+    return '$year року народження: може грати за $team весь цикл';
   }
 
   @override

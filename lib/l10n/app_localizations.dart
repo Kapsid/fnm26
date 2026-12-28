@@ -162,7 +162,7 @@ abstract class AppLocalizations {
   /// App-bar title on the pre-match preview screen.
   ///
   /// In en, this message translates to:
-  /// **'MATCH PREVIEW'**
+  /// **'Match preview'**
   String get matchPreviewTitle;
 
   /// Button that starts the live match.
@@ -180,13 +180,13 @@ abstract class AppLocalizations {
   /// Heading above the manager's starting eleven.
   ///
   /// In en, this message translates to:
-  /// **'YOUR XI'**
+  /// **'Your XI'**
   String get matchYourXi;
 
   /// Heading on the head-to-head record card.
   ///
   /// In en, this message translates to:
-  /// **'HEAD TO HEAD'**
+  /// **'Head to head'**
   String get matchHeadToHead;
 
   /// Error shown when the match preview fails to load.
@@ -264,7 +264,7 @@ abstract class AppLocalizations {
   /// Label before the opponent's recent-form strip.
   ///
   /// In en, this message translates to:
-  /// **'FORM'**
+  /// **'Form'**
   String get matchDossierForm;
 
   /// Shown when the opponent has no recent results.
@@ -276,13 +276,13 @@ abstract class AppLocalizations {
   /// Label above the opponent's danger men.
   ///
   /// In en, this message translates to:
-  /// **'KEY MEN'**
+  /// **'Key men'**
   String get matchDossierKeyMen;
 
   /// Label above the scout's lines on how the opponent plays.
   ///
   /// In en, this message translates to:
-  /// **'HOW THEY PLAY'**
+  /// **'How they play'**
   String get matchDossierHowTheyPlay;
 
   /// Scout's line: the opponent's most-used formation (one of three phrasings). The formation reads e.g. 4-1-4-1.
@@ -972,8 +972,26 @@ abstract class AppLocalizations {
   /// App-bar title on the head-to-head meetings list.
   ///
   /// In en, this message translates to:
-  /// **'MEETINGS'**
+  /// **'Meetings'**
   String get recordsMeetings;
+
+  /// Beside one past meeting in the list of meetings: the manager's side won it.
+  ///
+  /// In en, this message translates to:
+  /// **'Won'**
+  String get recordsResultWon;
+
+  /// Beside one past meeting in the list of meetings: the manager's side drew it.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawn'**
+  String get recordsResultDrawn;
+
+  /// Beside one past meeting in the list of meetings: the manager's side lost it.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost'**
+  String get recordsResultLost;
 
   /// Legends screen title / banner.
   ///
@@ -10948,7 +10966,7 @@ abstract class AppLocalizations {
   /// Tag on the ground card when the stadium is full.
   ///
   /// In en, this message translates to:
-  /// **'SOLD OUT'**
+  /// **'Sold out'**
   String get matchSoldOut;
 
   /// Crowd figure against stadium capacity.
@@ -10960,7 +10978,7 @@ abstract class AppLocalizations {
   /// Heading over the match venue on the pre-match screen.
   ///
   /// In en, this message translates to:
-  /// **'VENUE'**
+  /// **'Venue'**
   String get matchGroundTitle;
 
   /// Absence badge: the player has a knock.
@@ -11164,7 +11182,7 @@ abstract class AppLocalizations {
   /// Tag on the ground card when a tie is played on neutral territory.
   ///
   /// In en, this message translates to:
-  /// **'NEUTRAL'**
+  /// **'Neutral'**
   String get matchNeutralGround;
 
   /// Heading of the interval before extra time begins.
@@ -14863,7 +14881,7 @@ abstract class AppLocalizations {
   /// Heading over the pre-match panel listing what is helping or hurting the manager's side, in rating points.
   ///
   /// In en, this message translates to:
-  /// **'WHAT IS MOVING THE SIDE'**
+  /// **'What is moving the side'**
   String get matchStrengthTitle;
 
   /// Pre-match strength line: how well the side knows the formation it is lining up in.
@@ -30574,11 +30592,11 @@ abstract class AppLocalizations {
   /// **'Eligible: born {year} or later'**
   String callUpYouthEligible(String year);
 
-  /// Youth call-up row: a player older than the side's name (e.g. 22 in the U-21) is still eligible, because he was born within the cut-off year, which is fixed for the whole cycle.
+  /// Youth call-up row: a player older than the side's name (e.g. 22 in the U-21) may still be named, because the birth-year limit is fixed for the whole cycle. {team} is the side's label (U-21 or U-19).
   ///
   /// In en, this message translates to:
-  /// **'Born {year}: within the cut-off, fixed for the whole cycle'**
-  String callUpYouthOverAge(String year);
+  /// **'Born {year}: eligible for this {team} cycle'**
+  String callUpYouthOverAge(String team, String year);
 
   /// Youth team card: the squad preview heading.
   ///

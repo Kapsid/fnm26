@@ -9,7 +9,7 @@ class AppLocalizationsPl extends AppLocalizations {
   AppLocalizationsPl([String locale = 'pl']) : super(locale);
 
   @override
-  String get matchPreviewTitle => 'ZAPOWIEDŹ MECZU';
+  String get matchPreviewTitle => 'Zapowiedź meczu';
 
   @override
   String get matchKickOff => 'Rozpocznij mecz';
@@ -18,10 +18,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get matchTactics => 'Taktyka';
 
   @override
-  String get matchYourXi => 'TWOJA JEDENASTKA';
+  String get matchYourXi => 'Twoja jedenastka';
 
   @override
-  String get matchHeadToHead => 'BILANS SPOTKAŃ';
+  String get matchHeadToHead => 'Bilans spotkań';
 
   @override
   String matchCouldNotLoad(String error) {
@@ -66,16 +66,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get matchDossierTitle => 'Raport skautów';
 
   @override
-  String get matchDossierForm => 'FORMA';
+  String get matchDossierForm => 'Forma';
 
   @override
   String get matchDossierNoGames => 'Brak ostatnich meczów';
 
   @override
-  String get matchDossierKeyMen => 'KLUCZOWI ZAWODNICY';
+  String get matchDossierKeyMen => 'Kluczowi zawodnicy';
 
   @override
-  String get matchDossierHowTheyPlay => 'JAK GRAJĄ';
+  String get matchDossierHowTheyPlay => 'Jak grają';
 
   @override
   String matchScoutFormation1(String formation) {
@@ -478,7 +478,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get matchPreviewAllMeetings => 'Wszystkie spotkania';
 
   @override
-  String get recordsMeetings => 'SPOTKANIA';
+  String get recordsMeetings => 'Spotkania';
+
+  @override
+  String get recordsResultWon => 'Wygrana';
+
+  @override
+  String get recordsResultDrawn => 'Remis';
+
+  @override
+  String get recordsResultLost => 'Porażka';
 
   @override
   String get recordsLegends => 'LEGENDY';
@@ -7113,7 +7122,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get matchSoldOut => 'KOMPLET WIDZÓW';
+  String get matchSoldOut => 'Komplet widzów';
 
   @override
   String matchAttendanceOf(String attendance, String capacity) {
@@ -7121,7 +7130,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get matchGroundTitle => 'STADION';
+  String get matchGroundTitle => 'Stadion';
 
   @override
   String get absenceInjured => 'Kontuzja';
@@ -7270,7 +7279,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get pressNoEffect => 'Nikt nie przywiązuje do tego wagi';
 
   @override
-  String get matchNeutralGround => 'NEUTRALNY';
+  String get matchNeutralGround => 'Neutralny';
 
   @override
   String get matchExtraTimeAhead => 'DOGRYWKA';
@@ -9742,7 +9751,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tacticsUndoLastChange => 'Cofnij ostatnią zmianę';
 
   @override
-  String get matchStrengthTitle => 'CO WPŁYWA NA DRUŻYNĘ';
+  String get matchStrengthTitle => 'Co wpływa na drużynę';
 
   @override
   String get strengthFactorFamiliarity => 'Zgranie ustawienia';
@@ -20336,8 +20345,8 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'Rocznik $year: mieści się w limicie obowiązującym przez cały cykl';
+  String callUpYouthOverAge(String team, String year) {
+    return 'Rocznik $year: może grać w $team przez cały cykl';
   }
 
   @override

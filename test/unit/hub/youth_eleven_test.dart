@@ -134,4 +134,68 @@ void main() {
     }
     expect(xi[6], byId(99));
   });
+
+  // Player report, 2026-12-28: priority players were named in the squad but
+  // never favoured for the eleven.
+  group('a priority player', () {
+    final plan = Tactic(
+      formation: Formation.f433,
+      lineup: List.filled(11, null),
+    );
+    // The striker's understudy, [gap] points worse than the first choice.
+    List<Player> withUnderstudy(int gap, {PlayerPosition? position}) => [
+      for (final p in squad)
+        if (p.position != PlayerPosition.st || p.overall == 78) p,
+      player(
+        id: 200,
+        nationId: 1,
+        position: position ?? PlayerPosition.st,
+        attributes: flatAttributes(78 - gap),
+      ),
+    ];
+    List<int> xi(List<Player> pool, Set<int> priority) => idsOf(
+      YouthSeasonService.youthEleven(
+        plan: plan,
+        available: pool,
+        priority: priority,
+      ),
+    );
+
+    test('starts ahead of a slightly better man', () {
+      final pool = withUnderstudy(3);
+      final before = xi(pool, const {});
+      final after = xi(pool, const {200});
+      expect(before, isNot(contains(200)));
+      expect(after[9], 200);
+      // Nobody else moves.
+      expect([...after]..removeAt(9), [...before]..removeAt(9));
+    });
+
+    test('stays out behind a clearly better one', () {
+      expect(xi(withUnderstudy(6), const {200}), isNot(contains(200)));
+    });
+
+    test('does not push an equal natural out of his position', () {
+      final pool = withUnderstudy(0, position: PlayerPosition.lw);
+      final after = xi(pool, const {200});
+      expect(after[9], xi(pool, const {})[9]);
+      expect(after, contains(200));
+    });
+
+    test("does not touch the manager's own lineup", () {
+      final pool = withUnderstudy(3);
+      final lineup = xi(pool, const {});
+      expect(
+        idsOf(
+          YouthSeasonService.youthEleven(
+            plan: Tactic(formation: Formation.f433, lineup: lineup),
+            available: pool,
+            useLineup: true,
+            priority: const {200},
+          ),
+        ),
+        lineup,
+      );
+    });
+  });
 }

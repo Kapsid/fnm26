@@ -445,6 +445,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get recordsMeetings => '交锋';
 
   @override
+  String get recordsResultWon => '胜';
+
+  @override
+  String get recordsResultDrawn => '平';
+
+  @override
+  String get recordsResultLost => '负';
+
+  @override
   String get recordsLegends => '传奇';
 
   @override
@@ -19412,8 +19421,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return '$year年出生：在整个周期固定的年龄线之内';
+  String callUpYouthOverAge(String team, String year) {
+    return '$year年出生：本周期内可代表$team出场';
   }
 
   @override

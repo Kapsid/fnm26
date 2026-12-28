@@ -7,7 +7,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
-import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/text_variety.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/services/match/opponent_scouting.dart';
@@ -127,10 +126,8 @@ class ScoutReportBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final lang = Localizations.localeOf(context).languageCode;
-    final label = AppTypography.labelSmall.copyWith(
+    final label = AppTypography.plainSmall.copyWith(
       color: AppColors.onSurfaceVariant,
-      letterSpacing: 1,
     );
     final lines = scoutReportLines(
       l,
@@ -146,12 +143,12 @@ class ScoutReportBody extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Flexible(
-                child: Text(l.hubWorldRankLabel.capsIn(lang), style: label),
+                child: Text(l.hubWorldRankLabel, style: label),
               ),
               const SizedBox(width: AppSpacing.sm),
               Text(
                 l.hubWorldRank(rank),
-                style: AppTypography.labelSmall.copyWith(
+                style: AppTypography.plainSmall.copyWith(
                   color: AppColors.primary,
                   fontWeight: FontWeight.w700,
                 ),
@@ -171,7 +168,7 @@ class ScoutReportBody extends StatelessWidget {
           Text(
             l.matchScoutHireHint,
             key: ScoutReportSection.hireHintKey,
-            style: AppTypography.labelSmall.copyWith(
+            style: AppTypography.plainSmall.copyWith(
               color: AppColors.onSurfaceVariant,
               fontStyle: FontStyle.italic,
             ),
