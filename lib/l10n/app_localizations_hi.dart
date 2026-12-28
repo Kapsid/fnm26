@@ -16601,7 +16601,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String pitchComShotWoodwork2(String player) {
-    return '$player का शॉट गोलपोस्ट से टकराया!';
+    return '$player का शॉट गोल के ढाँचे से टकराया!';
   }
 
   @override
@@ -16961,7 +16961,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String pitchComPenaltyReboundWoodwork2(String player) {
-    return 'पोस्ट से टकराई! $player का फ़ॉलो-अप वापस लौट आया!';
+    return 'गोल के ढाँचे से टकराई! $player का फ़ॉलो-अप वापस लौट आया!';
   }
 
   @override
@@ -18143,7 +18143,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String matchTimelineWoodwork(String name) {
-    return '$name का शॉट पोस्ट से टकराया';
+    return '$name का शॉट गोल के ढाँचे से टकराया';
   }
 
   @override

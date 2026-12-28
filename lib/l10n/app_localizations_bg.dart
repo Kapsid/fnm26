@@ -16764,7 +16764,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String pitchComShotWoodwork1(String player) {
-    return 'Греда! $player няма късмет.';
+    return 'Стойка! $player няма късмет.';
   }
 
   @override
@@ -16844,7 +16844,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String pitchComHeaderWoodwork2(String player) {
-    return 'Греда! $player с глава, топката се връща в игра.';
+    return 'Стойка! $player с глава, топката се връща в игра.';
   }
 
   @override
@@ -17124,12 +17124,12 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String pitchComPenaltyReboundWoodwork1(String player) {
-    return '$player добива и уцелва гредата!';
+    return '$player добива и уцелва стойката!';
   }
 
   @override
   String pitchComPenaltyReboundWoodwork2(String player) {
-    return 'Греда! Добиването на $player се връща в игра!';
+    return 'Рамката на вратата! Добиването на $player се връща в игра!';
   }
 
   @override

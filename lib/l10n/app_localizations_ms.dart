@@ -16645,7 +16645,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String pitchComShotWoodwork2(String player) {
-    return '$player terkena palang gawang!';
+    return '$player terkena rangka gawang!';
   }
 
   @override
@@ -17005,7 +17005,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String pitchComPenaltyReboundWoodwork2(String player) {
-    return 'Kena tiang! Sambaran $player melantun kembali!';
+    return 'Kena rangka gawang! Sambaran $player melantun kembali!';
   }
 
   @override
@@ -18200,7 +18200,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String matchTimelineWoodwork(String name) {
-    return '$name terkena tiang gol';
+    return '$name terkena rangka gawang';
   }
 
   @override

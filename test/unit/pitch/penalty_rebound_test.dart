@@ -278,6 +278,12 @@ void main() {
               names,
               seed,
               events: m.result.events,
+              offTheBar:
+                  pb.barHits[(
+                    minute: f.minute,
+                    stoppage: f.stoppage,
+                    seq: f.seq,
+                  )],
             )!;
             if (!want.any(line.startsWith)) fails.add('$label: line "$line"');
             if (!lines.any((l) => l.startsWith(line))) {

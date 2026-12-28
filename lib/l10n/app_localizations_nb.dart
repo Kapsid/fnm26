@@ -16692,7 +16692,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String pitchComShotWoodwork3(String player) {
-    return 'Tverrligger! $player stoppes av list og stolpe.';
+    return 'Tverrligger! $player stoppes av tverrliggeren.';
   }
 
   @override

@@ -43,6 +43,10 @@ import 'package:fnm/l10n/app_localizations.dart';
 /// parried, the scorer himself when it came back to him. The goal is then
 /// told as a follow-up; it is ignored for anything but a goal.
 ///
+/// [offTheBar] is what the picture's ball struck, for a shot off the
+/// woodwork: the crossbar (true) or a post (false). The line never names the
+/// other one; null (the picture does not say) and it names neither.
+///
 /// The wording is variant `(seed ^ m.seq ^ m.minute ^ m.stoppage) % n` of
 /// the `n` that can be written: a variant naming the keeper or a second
 /// player is left out when the moment has none.
@@ -55,6 +59,7 @@ String? pitchLine(
   ({int home, int away})? score,
   int? reboundFrom,
   bool clearance = false,
+  bool? offTheBar,
 }) {
   if (isRoutineMoment(m)) return null;
   String name(int? id) {
@@ -106,7 +111,7 @@ String? pitchLine(
                   ? _ownReboundVariants(l, p, k)
                   : _reboundVariants(l, p, name(rebound)),
             )!
-          : pick(_shotVariants(l, s, p, k, o))!;
+          : pick(_shotVariants(l, s, p, k, o, offTheBar))!;
       if (!s.outcome.inNet || score == null) return line;
       return l.pitchComGoalScore(line, score.home, score.away);
     case final SetPieceMoment sp:
@@ -364,9 +369,9 @@ String shootoutKickLine(
       l.pitchComPenaltyMissed2(p),
       l.pitchComPenaltyMissed3(p),
     ],
+    // Always drawn off a post (see ShootoutStaging.arrivalOf), never the bar.
     KickResult.post => [
       l.pitchComPenaltyWoodwork1(p),
-      l.pitchComPenaltyWoodwork2(p),
       l.pitchComPenaltyWoodwork3(p),
     ],
   };
@@ -446,13 +451,15 @@ List<String> _bigSaveVariants(AppLocalizations l, String p, String k) => [
 
 /// A shot's wordings, by where it came from and how it ended. [k] (the
 /// keeper) and [o] (the man who delivered it) are null when the shot has
-/// none; the variants that name them are then left out.
+/// none; the variants that name them are then left out. [offTheBar]: see
+/// [pitchLine].
 List<String> _shotVariants(
   AppLocalizations l,
   ShotMoment s,
   String p,
   String? k,
   String? o,
+  bool? offTheBar,
 ) {
   // A good chance kept out is a big save, whatever it came from (a
   // penalty, its follow-up or a direct free kick keeps its own lines).
@@ -484,8 +491,8 @@ List<String> _shotVariants(
           l.pitchComPenaltyMissed3(p),
         ],
         ShotOutcome.woodwork => [
-          l.pitchComPenaltyWoodwork1(p),
-          l.pitchComPenaltyWoodwork2(p),
+          if (offTheBar == false) l.pitchComPenaltyWoodwork1(p),
+          if (offTheBar ?? false) l.pitchComPenaltyWoodwork2(p),
           l.pitchComPenaltyWoodwork3(p),
         ],
       };
@@ -513,7 +520,7 @@ List<String> _shotVariants(
           l.pitchComPenaltyReboundBlocked3(p),
         ],
         ShotOutcome.woodwork => [
-          l.pitchComPenaltyReboundWoodwork1(p),
+          if (offTheBar == false) l.pitchComPenaltyReboundWoodwork1(p),
           l.pitchComPenaltyReboundWoodwork2(p),
           l.pitchComPenaltyReboundWoodwork3(p),
         ],
@@ -541,8 +548,8 @@ List<String> _shotVariants(
           l.pitchComDirectFreeKickBlocked3(p),
         ],
         ShotOutcome.woodwork => [
-          l.pitchComDirectFreeKickWoodwork1(p),
-          l.pitchComDirectFreeKickWoodwork2(p),
+          if (offTheBar ?? false) l.pitchComDirectFreeKickWoodwork1(p),
+          if (offTheBar == false) l.pitchComDirectFreeKickWoodwork2(p),
           l.pitchComDirectFreeKickWoodwork3(p),
         ],
       };
@@ -569,8 +576,8 @@ List<String> _shotVariants(
           l.pitchComSetPieceBlocked3(p),
         ],
         ShotOutcome.woodwork => [
-          l.pitchComSetPieceWoodwork1(p),
-          l.pitchComSetPieceWoodwork2(p),
+          if (offTheBar == false) l.pitchComSetPieceWoodwork1(p),
+          if (offTheBar ?? false) l.pitchComSetPieceWoodwork2(p),
           l.pitchComSetPieceWoodwork3(p),
         ],
       };
@@ -597,8 +604,8 @@ List<String> _shotVariants(
           l.pitchComHeaderBlocked3(p),
         ],
         ShotOutcome.woodwork => [
-          l.pitchComHeaderWoodwork1(p),
-          l.pitchComHeaderWoodwork2(p),
+          if (offTheBar ?? false) l.pitchComHeaderWoodwork1(p),
+          if (offTheBar == false) l.pitchComHeaderWoodwork2(p),
           l.pitchComHeaderWoodwork3(p),
         ],
       };
@@ -625,9 +632,9 @@ List<String> _shotVariants(
           l.pitchComShotBlocked3(p),
         ],
         ShotOutcome.woodwork => [
-          l.pitchComShotWoodwork1(p),
+          if (offTheBar == false) l.pitchComShotWoodwork1(p),
           l.pitchComShotWoodwork2(p),
-          l.pitchComShotWoodwork3(p),
+          if (offTheBar ?? false) l.pitchComShotWoodwork3(p),
         ],
       };
   }

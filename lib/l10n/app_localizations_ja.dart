@@ -16419,7 +16419,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String pitchComPenaltyReboundWoodwork2(String player) {
-    return 'ポスト直撃！$playerの詰めは跳ね返された！';
+    return 'ゴールの枠を直撃！$playerの詰めは跳ね返された！';
   }
 
   @override

@@ -25532,7 +25532,7 @@
   },
   "pitchComShotWoodwork1": "Off the post! So close from {player}.",
   "@pitchComShotWoodwork1": {
-    "description": "Pitch view commentary line: an open-play shot that hits the post or the bar. {player} is the shooter. Variant 1 of 3.",
+    "description": "Pitch view commentary line: an open-play shot that hits the post or the bar. {player} is the shooter. Variant 1 of 3. Said only of the POST.",
     "placeholders": {
       "player": {
         "type": "String"
@@ -25541,7 +25541,7 @@
   },
   "pitchComShotWoodwork2": "{player} hits the woodwork!",
   "@pitchComShotWoodwork2": {
-    "description": "Pitch view commentary line: an open-play shot that hits the post or the bar. {player} is the shooter. Variant 2 of 3.",
+    "description": "Pitch view commentary line: an open-play shot that hits the post or the bar. {player} is the shooter. Variant 2 of 3. Said of either: must name neither the post nor the bar.",
     "placeholders": {
       "player": {
         "type": "String"
@@ -25550,7 +25550,7 @@
   },
   "pitchComShotWoodwork3": "Crossbar! {player} is denied by the frame.",
   "@pitchComShotWoodwork3": {
-    "description": "Pitch view commentary line: an open-play shot that hits the post or the bar. {player} is the shooter. Variant 3 of 3.",
+    "description": "Pitch view commentary line: an open-play shot that hits the post or the bar. {player} is the shooter. Variant 3 of 3. Said only of the CROSSBAR.",
     "placeholders": {
       "player": {
         "type": "String"
@@ -25673,7 +25673,7 @@
   },
   "pitchComHeaderWoodwork1": "{player} heads against the bar!",
   "@pitchComHeaderWoodwork1": {
-    "description": "Pitch view commentary line: an open-play header that hits the post or the bar. {player} is the player heading. Variant 1 of 3.",
+    "description": "Pitch view commentary line: an open-play header that hits the post or the bar. {player} is the player heading. Variant 1 of 3. Said only of the CROSSBAR.",
     "placeholders": {
       "player": {
         "type": "String"
@@ -25682,7 +25682,7 @@
   },
   "pitchComHeaderWoodwork2": "Off the post! The header from {player} comes back out.",
   "@pitchComHeaderWoodwork2": {
-    "description": "Pitch view commentary line: an open-play header that hits the post or the bar. {player} is the player heading. Variant 2 of 3.",
+    "description": "Pitch view commentary line: an open-play header that hits the post or the bar. {player} is the player heading. Variant 2 of 3. Said only of the POST.",
     "placeholders": {
       "player": {
         "type": "String"
@@ -25691,7 +25691,7 @@
   },
   "pitchComHeaderWoodwork3": "Woodwork! {player} rattles the frame with a header.",
   "@pitchComHeaderWoodwork3": {
-    "description": "Pitch view commentary line: an open-play header that hits the post or the bar. {player} is the player heading. Variant 3 of 3.",
+    "description": "Pitch view commentary line: an open-play header that hits the post or the bar. {player} is the player heading. Variant 3 of 3. Said of either: must name neither the post nor the bar.",
     "placeholders": {
       "player": {
         "type": "String"
@@ -25817,7 +25817,7 @@
   },
   "pitchComSetPieceWoodwork1": "{player} meets it and hits the post!",
   "@pitchComSetPieceWoodwork1": {
-    "description": "Pitch view commentary line: a shot from a corner, a crossed free kick or a long throw that hits the post or the bar. {player} is the shooter. Variant 1 of 3.",
+    "description": "Pitch view commentary line: a shot from a corner, a crossed free kick or a long throw that hits the post or the bar. {player} is the shooter. Variant 1 of 3. Said only of the POST.",
     "placeholders": {
       "player": {
         "type": "String"
@@ -25826,7 +25826,7 @@
   },
   "pitchComSetPieceWoodwork2": "Off the bar! {player} nearly scores from the set piece.",
   "@pitchComSetPieceWoodwork2": {
-    "description": "Pitch view commentary line: a shot from a corner, a crossed free kick or a long throw that hits the post or the bar. {player} is the shooter. Variant 2 of 3.",
+    "description": "Pitch view commentary line: a shot from a corner, a crossed free kick or a long throw that hits the post or the bar. {player} is the shooter. Variant 2 of 3. Said only of the CROSSBAR.",
     "placeholders": {
       "player": {
         "type": "String"
@@ -25835,7 +25835,7 @@
   },
   "pitchComSetPieceWoodwork3": "Woodwork! {player} so close from the delivery.",
   "@pitchComSetPieceWoodwork3": {
-    "description": "Pitch view commentary line: a shot from a corner, a crossed free kick or a long throw that hits the post or the bar. {player} is the shooter. Variant 3 of 3.",
+    "description": "Pitch view commentary line: a shot from a corner, a crossed free kick or a long throw that hits the post or the bar. {player} is the shooter. Variant 3 of 3. Said of either: must name neither the post nor the bar.",
     "placeholders": {
       "player": {
         "type": "String"
@@ -25958,7 +25958,7 @@
   },
   "pitchComDirectFreeKickWoodwork1": "{player} hits the bar with the free kick!",
   "@pitchComDirectFreeKickWoodwork1": {
-    "description": "Pitch view commentary line: a direct free kick that hits the post or the bar. {player} is the taker. Variant 1 of 3.",
+    "description": "Pitch view commentary line: a direct free kick that hits the post or the bar. {player} is the taker. Variant 1 of 3. Said only of the CROSSBAR.",
     "placeholders": {
       "player": {
         "type": "String"
@@ -25967,7 +25967,7 @@
   },
   "pitchComDirectFreeKickWoodwork2": "Off the post! {player} so close from the free kick.",
   "@pitchComDirectFreeKickWoodwork2": {
-    "description": "Pitch view commentary line: a direct free kick that hits the post or the bar. {player} is the taker. Variant 2 of 3.",
+    "description": "Pitch view commentary line: a direct free kick that hits the post or the bar. {player} is the taker. Variant 2 of 3. Said only of the POST.",
     "placeholders": {
       "player": {
         "type": "String"
@@ -25976,7 +25976,7 @@
   },
   "pitchComDirectFreeKickWoodwork3": "The frame saves the keeper! {player} so close.",
   "@pitchComDirectFreeKickWoodwork3": {
-    "description": "Pitch view commentary line: a direct free kick that hits the post or the bar. {player} is the taker. Variant 3 of 3.",
+    "description": "Pitch view commentary line: a direct free kick that hits the post or the bar. {player} is the taker. Variant 3 of 3. Said of either: must name neither the post nor the bar.",
     "placeholders": {
       "player": {
         "type": "String"
@@ -26072,7 +26072,7 @@
   },
   "pitchComPenaltyWoodwork1": "{player} hits the post from the spot!",
   "@pitchComPenaltyWoodwork1": {
-    "description": "Pitch view commentary line: a penalty that hits the post or the bar. {player} is the taker. Variant 1 of 3.",
+    "description": "Pitch view commentary line: a penalty that hits the post or the bar. {player} is the taker. Variant 1 of 3. Said only of the POST.",
     "placeholders": {
       "player": {
         "type": "String"
@@ -26081,7 +26081,7 @@
   },
   "pitchComPenaltyWoodwork2": "Off the bar! The penalty from {player} stays out.",
   "@pitchComPenaltyWoodwork2": {
-    "description": "Pitch view commentary line: a penalty that hits the post or the bar. {player} is the taker. Variant 2 of 3.",
+    "description": "Pitch view commentary line: a penalty that hits the post or the bar. {player} is the taker. Variant 2 of 3. Said only of the CROSSBAR.",
     "placeholders": {
       "player": {
         "type": "String"
@@ -26090,7 +26090,7 @@
   },
   "pitchComPenaltyWoodwork3": "Woodwork! {player} can't believe it.",
   "@pitchComPenaltyWoodwork3": {
-    "description": "Pitch view commentary line: a penalty that hits the post or the bar. {player} is the taker. Variant 3 of 3.",
+    "description": "Pitch view commentary line: a penalty that hits the post or the bar. {player} is the taker. Variant 3 of 3. Said of either: must name neither the post nor the bar.",
     "placeholders": {
       "player": {
         "type": "String"
@@ -26213,7 +26213,7 @@
   },
   "pitchComPenaltyReboundWoodwork1": "{player} follows it up and hits the post!",
   "@pitchComPenaltyReboundWoodwork1": {
-    "description": "Pitch view commentary line: a penalty saved or off the woodwork stays live and {player} follows it up and hits the post. Variant 1 of 3.",
+    "description": "Pitch view commentary line: a penalty saved or off the woodwork stays live and {player} follows it up and hits the post. Variant 1 of 3. Said only of the POST.",
     "placeholders": {
       "player": {
         "type": "String"
@@ -26222,7 +26222,7 @@
   },
   "pitchComPenaltyReboundWoodwork2": "Off the woodwork! {player}'s follow-up comes back out!",
   "@pitchComPenaltyReboundWoodwork2": {
-    "description": "Pitch view commentary line: a penalty saved or off the woodwork stays live and {player} follows it up and hits the woodwork. Variant 2 of 3.",
+    "description": "Pitch view commentary line: a penalty saved or off the woodwork stays live and {player} follows it up and hits the woodwork. Variant 2 of 3. Said of either: must name neither the post nor the bar.",
     "placeholders": {
       "player": {
         "type": "String"
@@ -26231,7 +26231,7 @@
   },
   "pitchComPenaltyReboundWoodwork3": "{player} reaches the rebound and rattles the frame of the goal!",
   "@pitchComPenaltyReboundWoodwork3": {
-    "description": "Pitch view commentary line: a penalty saved or off the woodwork stays live and {player} follows it up and hits the frame of the goal. Variant 3 of 3.",
+    "description": "Pitch view commentary line: a penalty saved or off the woodwork stays live and {player} follows it up and hits the frame of the goal. Variant 3 of 3. Said of either: must name neither the post nor the bar.",
     "placeholders": {
       "player": {
         "type": "String"

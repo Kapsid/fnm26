@@ -836,7 +836,9 @@ class _Shot {
           byPlayerId: by,
         );
       case ShotOutcome.woodwork:
-        final bar = r.chance(0.3);
+        // A penalty always strikes a post: its close-up draws no other
+        // (ShootoutStaging.arrivalOf). The draw is made all the same.
+        final bar = r.chance(0.3) && m.origin != ShotOrigin.penalty;
         final double lane;
         final double height;
         if (bar) {
