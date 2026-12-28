@@ -17,6 +17,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
+import 'package:fnm/domain/services/campaign/campaigns.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/squad/youth_eligibility.dart';
@@ -36,7 +37,7 @@ import '../helpers/test_database.dart';
 /// place); the manager names 18 (under-23s and three over-age men), plays
 /// every one of his side's matches himself and wins them; the gold is on
 /// the roll of honour and in his trophy cabinet, and the news says so. And
-/// a save that never turned the setting on is never touched.
+/// an old save is left alone until its next cycle.
 
 final List<Nation> _nations =
     (jsonDecode(File('assets/data/nations.json').readAsStringSync())
@@ -257,8 +258,8 @@ void main() {
     },
   );
 
-  test('an old save (no setting) plays no Summer Games, and a setting turned '
-      'on mid-cycle waits for the next cycle', () async {
+  test('an old save (no setting) is left alone in the cycle under way and '
+      'plays the Summer Games from the next', () async {
     final s = await _save(summerGames: false);
     final id = s.career.id;
     final comp = s.c.read(competitionRepositoryProvider);
@@ -268,8 +269,8 @@ void main() {
     expect(await youth.summerGamesOn(id, 0), isFalse);
 
     await youth.catchUp(id, DateTime(2027, 7, 15));
-    // Turned on mid-cycle: this cycle is left exactly as it was.
-    await comp.markDrawWatched(id, 0, SummerGames.settingKind);
+    // On without a choice made, but this cycle is left exactly as it was.
+    expect(await youth.summerGamesSetting(id), isTrue);
     await youth.catchUp(id, DateTime(2028, 8, 20));
     expect(await youth.summerField(id, 2028), isNull);
     expect(
@@ -284,5 +285,40 @@ void main() {
     await youth.stampSummerGames(id, 1);
     expect(await youth.summerGamesOn(id, 1), isTrue);
     expect(await youth.summerGamesOn(id, 0), isFalse);
+    expect(await youth.summerGamesSetting(id), isTrue);
+  });
+
+  test('a save that turned them off stays off at the rollover', () async {
+    final s = await _save(summerGames: false);
+    final id = s.career.id;
+    final comp = s.c.read(competitionRepositoryProvider);
+    final youth = s.c.read(youthSeasonServiceProvider);
+    await comp.markDrawWatched(id, 0, SummerGames.offKind);
+    await youth.stampSummerGames(id, 1);
+    expect(await youth.summerGamesSetting(id), isFalse);
+    expect(await youth.summerGamesOn(id, 1), isFalse);
+  });
+
+  test('turned off before the choice was kept: a cycle stamped to play them '
+      'without the setting reads as off', () async {
+    final s = await _save(summerGames: true);
+    final id = s.career.id;
+    final comp = s.c.read(competitionRepositoryProvider);
+    final youth = s.c.read(youthSeasonServiceProvider);
+    await comp.unmarkDrawWatched(id, 0, SummerGames.settingKind);
+    await youth.stampSummerGames(id, 1);
+    expect(await youth.summerGamesSetting(id), isFalse);
+    expect(await youth.summerGamesOn(id, 1), isFalse);
+  });
+
+  test('a campaign run is off until it is moved into the saves', () async {
+    final s = await _save(summerGames: false);
+    final id = s.career.id;
+    final comp = s.c.read(competitionRepositoryProvider);
+    final youth = s.c.read(youthSeasonServiceProvider);
+    await comp.markDrawWatched(id, 0, 'campaign:${Campaigns.all.first.id}');
+    expect(await youth.summerGamesSetting(id), isFalse);
+    await comp.markDrawWatched(id, 0, campaignMovedKind);
+    expect(await youth.summerGamesSetting(id), isTrue);
   });
 }

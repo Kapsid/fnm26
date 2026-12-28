@@ -42,14 +42,13 @@ summerGamesPoolProvider = FutureProvider.autoDispose.family<List<Player>, int>((
   });
 });
 
-/// The career's "Summer Games football" setting (on for every career made
-/// since 1.2.3, off in an older save until turned on). A change takes
-/// effect from the next cycle (see `YouthSeasonService.stampSummerGames`).
+/// The career's "Summer Games football" setting (on unless the manager
+/// turned it off, see `YouthSeasonService.summerGamesSetting`). A change
+/// takes effect from the next cycle (see `YouthSeasonService.stampSummerGames`).
 final AutoDisposeFutureProviderFamily<bool, int> summerGamesSettingProvider =
     FutureProvider.autoDispose.family<bool, int>(
-      (ref, careerId) => ref
-          .watch(competitionRepositoryProvider)
-          .hasWatchedDraw(careerId, 0, SummerGames.settingKind),
+      (ref, careerId) =>
+          ref.watch(youthSeasonServiceProvider).summerGamesSetting(careerId),
     );
 
 /// Turns the career's Summer Games setting on or off.
@@ -59,11 +58,9 @@ Future<void> setSummerGamesSetting(
   required bool on,
 }) async {
   final comp = ref.read(competitionRepositoryProvider);
-  if (on) {
-    await comp.markDrawWatched(careerId, 0, SummerGames.settingKind);
-  } else {
-    await comp.unmarkDrawWatched(careerId, 0, SummerGames.settingKind);
-  }
+  final (onKind, offKind) = (SummerGames.settingKind, SummerGames.offKind);
+  await comp.unmarkDrawWatched(careerId, 0, on ? offKind : onKind);
+  await comp.markDrawWatched(careerId, 0, on ? onKind : offKind);
   ref
     ..invalidate(summerGamesSettingProvider(careerId))
     ..invalidate(summerGamesViewProvider(careerId));
