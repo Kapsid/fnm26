@@ -6332,5 +6332,12 @@
   "backupExportDesktop": "SALVA UN FILE DI BACKUP",
   "backupShareHintDesktop": "Crea un file di backup di tutti i salvataggi e lo salva dove vuoi.",
   "backupSafetySaveDesktop": "SALVA UNA COPIA",
-  "backupCrossPlatformHelpDesktop": "Arrivi da un telefono o un tablet? Fai lì il backup su file, poi ripristinalo qui."
+  "backupCrossPlatformHelpDesktop": "Arrivi da un telefono o un tablet? Fai lì il backup su file, poi ripristinalo qui.",
+  "settingsLookTitle": "Aspetto",
+  "settingsLookDark": "Scuro",
+  "settingsLookLight": "Chiaro",
+  "settingsLookSystem": "Come il computer",
+  "desktopSearch": "Cerca",
+  "settingsCatDisplay": "Schermo",
+  "settingsCatGame": "Gioco"
 }

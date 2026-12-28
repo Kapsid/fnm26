@@ -6,6 +6,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
@@ -363,7 +364,7 @@ class _VariantRow extends StatelessWidget {
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
-                    variants[i].label.toUpperCase(),
+                    variants[i].label.caps,
                     maxLines: 1,
                     style: AppTypography.labelSmall.copyWith(
                       fontSize: 11,

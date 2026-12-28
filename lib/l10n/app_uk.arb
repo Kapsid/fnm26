@@ -6332,5 +6332,12 @@
   "backupExportDesktop": "ЗБЕРЕГТИ ФАЙЛ КОПІЇ",
   "backupShareHintDesktop": "Створює один файл копії всіх збережень і зберігає його, куди ви оберете.",
   "backupSafetySaveDesktop": "ЗБЕРЕГТИ КОПІЮ",
-  "backupCrossPlatformHelpDesktop": "Переходите з телефона чи планшета? Зробіть там копію у файл, а тут відновіть із нього."
+  "backupCrossPlatformHelpDesktop": "Переходите з телефона чи планшета? Зробіть там копію у файл, а тут відновіть із нього.",
+  "settingsLookTitle": "Вигляд",
+  "settingsLookDark": "Темний",
+  "settingsLookLight": "Світлий",
+  "settingsLookSystem": "Як на комп’ютері",
+  "desktopSearch": "Пошук",
+  "settingsCatDisplay": "Екран",
+  "settingsCatGame": "Гра"
 }

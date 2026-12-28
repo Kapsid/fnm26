@@ -677,7 +677,7 @@ class CampaignFilterChips extends StatelessWidget {
               position: PopupMenuPosition.under,
               color: AppColors.surfaceContainerHigh,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: AppRadii.circular(4),
                 side: const BorderSide(color: _Look.line),
               ),
               onSelected: (i) =>
@@ -723,7 +723,7 @@ class _Chip extends StatelessWidget {
       decoration: BoxDecoration(
         color: set ? AppColors.surfaceContainerHigh : null,
         border: Border.all(color: set ? _Look.silver : _Look.line),
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: AppRadii.circular(4),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -813,7 +813,7 @@ class _CountSort extends StatelessWidget {
               position: PopupMenuPosition.under,
               color: AppColors.surfaceContainerHigh,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: AppRadii.circular(4),
                 side: const BorderSide(color: _Look.line),
               ),
               onSelected: onSort,
@@ -907,9 +907,9 @@ class _Panel extends StatelessWidget {
     decoration: BoxDecoration(
       color: _Look.panel,
       border: Border.all(color: _Look.line),
-      borderRadius: BorderRadius.circular(4),
+      borderRadius: AppRadii.circular(4),
     ),
-    child: ClipRRect(borderRadius: BorderRadius.circular(3), child: child),
+    child: ClipRRect(borderRadius: AppRadii.circular(3), child: child),
   );
 }
 
@@ -1118,7 +1118,7 @@ class _NewTag extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
       decoration: BoxDecoration(
         color: _Look.silver,
-        borderRadius: BorderRadius.circular(2),
+        borderRadius: AppRadii.circular(2),
       ),
       child: Text(
         label.capsIn(l.localeName),

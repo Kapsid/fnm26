@@ -1513,7 +1513,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
         career: career,
         removed: ActiveWorld.current.pack?.removedSponsors ?? const {},
       ))
-        sponsorBrandName(l, s).toUpperCase(),
+        sponsorBrandName(l, s).caps,
     ];
   }
 

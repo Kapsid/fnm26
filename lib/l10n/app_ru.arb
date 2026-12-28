@@ -6332,5 +6332,12 @@
   "backupExportDesktop": "СОХРАНИТЬ ФАЙЛ КОПИИ",
   "backupShareHintDesktop": "Создаёт один файл копии всех сохранений и сохраняет его, куда вы выберете.",
   "backupSafetySaveDesktop": "СОХРАНИТЬ КОПИЮ",
-  "backupCrossPlatformHelpDesktop": "Переходите с телефона или планшета? Сделайте там копию в файл, а здесь восстановите из него."
+  "backupCrossPlatformHelpDesktop": "Переходите с телефона или планшета? Сделайте там копию в файл, а здесь восстановите из него.",
+  "settingsLookTitle": "Оформление",
+  "settingsLookDark": "Тёмное",
+  "settingsLookLight": "Светлое",
+  "settingsLookSystem": "Как на компьютере",
+  "desktopSearch": "Поиск",
+  "settingsCatDisplay": "Экран",
+  "settingsCatGame": "Игра"
 }

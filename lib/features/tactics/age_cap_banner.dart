@@ -55,7 +55,7 @@ class SelectionAgeCapBanner extends ConsumerWidget {
         padding: const EdgeInsets.all(AppSpacing.sm),
         decoration: BoxDecoration(
           color: AppColors.warning.withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(AppRadii.base),
+          borderRadius: AppRadii.circular(AppRadii.base),
         ),
         child: Row(
           children: [

@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
 
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/theme/app_colors.dart';
@@ -63,7 +64,7 @@ class _TeamCardScreenState extends ConsumerState<TeamCardScreen> {
 
   Widget _heading(String text) => Padding(
     padding: const EdgeInsets.only(top: AppSpacing.md, bottom: 8),
-    child: Text(text.toUpperCase(), style: _label),
+    child: Text(text.caps, style: _label),
   );
 
   @override
@@ -98,7 +99,7 @@ class _TeamCardScreenState extends ConsumerState<TeamCardScreen> {
           onPressed: () => Navigator.of(context).maybePop(),
         ),
         title: Text(
-          l.studioCardsTeamCard.toUpperCase(),
+          l.studioCardsTeamCard.caps,
           style: AppTypography.labelMedium.copyWith(
             letterSpacing: 1,
             color: AppColors.onSurface,
@@ -266,7 +267,7 @@ class _ShareBar extends StatelessWidget {
                 alignment: Alignment.center,
                 color: AppColors.ySilver,
                 child: Text(
-                  label.toUpperCase(),
+                  label.caps,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.labelMedium.copyWith(

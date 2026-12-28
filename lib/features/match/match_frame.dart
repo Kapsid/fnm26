@@ -325,7 +325,7 @@ class MatchScoreboard extends StatelessWidget {
                   maxLines: 1,
                   softWrap: false,
                   style: AppTypography.labelMedium.copyWith(
-                    fontFamily: AppFonts.mono,
+                    fontFamily: AppFonts.readout,
                     letterSpacing: 0,
                     fontSize: 15,
                     fontWeight: FontWeight.w700,

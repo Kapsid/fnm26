@@ -6332,5 +6332,12 @@
   "backupExportDesktop": "YEDEK DOSYASI KAYDET",
   "backupShareHintDesktop": "Tüm kayıtların tek bir yedek dosyasını oluşturur ve seçtiğin yere kaydeder.",
   "backupSafetySaveDesktop": "KOPYA KAYDET",
-  "backupCrossPlatformHelpDesktop": "Telefondan ya da tabletten mi geliyorsun? Orada bir dosyaya yedekle, sonra burada o dosyadan geri yükle."
+  "backupCrossPlatformHelpDesktop": "Telefondan ya da tabletten mi geliyorsun? Orada bir dosyaya yedekle, sonra burada o dosyadan geri yükle.",
+  "settingsLookTitle": "Görünüm",
+  "settingsLookDark": "Koyu",
+  "settingsLookLight": "Açık",
+  "settingsLookSystem": "Bilgisayarla aynı",
+  "desktopSearch": "Ara",
+  "settingsCatDisplay": "Ekran",
+  "settingsCatGame": "Oyun"
 }

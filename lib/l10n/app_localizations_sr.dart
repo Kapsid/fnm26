@@ -25424,4 +25424,25 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Прелазите са телефона или таблета? Тамо направите копију у датотеку, а овде је вратите.';
+
+  @override
+  String get settingsLookTitle => 'Изглед';
+
+  @override
+  String get settingsLookDark => 'Тамно';
+
+  @override
+  String get settingsLookLight => 'Светло';
+
+  @override
+  String get settingsLookSystem => 'Као на рачунару';
+
+  @override
+  String get desktopSearch => 'Тражи';
+
+  @override
+  String get settingsCatDisplay => 'Екран';
+
+  @override
+  String get settingsCatGame => 'Игра';
 }

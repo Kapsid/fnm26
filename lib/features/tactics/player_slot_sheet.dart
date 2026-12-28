@@ -755,7 +755,7 @@ class _Header extends StatelessWidget {
                   child: Text(
                     '$effective',
                     style: AppTypography.titleMedium.copyWith(
-                      fontFamily: AppFonts.mono,
+                      fontFamily: AppFonts.readout,
                       fontWeight: FontWeight.w800,
                       color: effective < p.overall ? AppColors.warning : null,
                     ),
@@ -1539,5 +1539,5 @@ final ButtonStyle _silverButton = FilledButton.styleFrom(
     fontSize: 15,
     fontWeight: FontWeight.w700,
   ),
-  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
+  shape: RoundedRectangleBorder(borderRadius: AppRadii.circular(9)),
 );

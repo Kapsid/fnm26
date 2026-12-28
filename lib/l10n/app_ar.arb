@@ -6332,5 +6332,12 @@
   "backupExportDesktop": "حفظ ملف نسخة احتياطية",
   "backupShareHintDesktop": "ينشئ ملف نسخة احتياطية واحدا لكل المحفوظات ويحفظه حيث تختار.",
   "backupSafetySaveDesktop": "حفظ نسخة",
-  "backupCrossPlatformHelpDesktop": "قادم من هاتف أو جهاز لوحي؟ انسخ احتياطيا إلى ملف هناك، ثم استعده من الملف هنا."
+  "backupCrossPlatformHelpDesktop": "قادم من هاتف أو جهاز لوحي؟ انسخ احتياطيا إلى ملف هناك، ثم استعده من الملف هنا.",
+  "settingsLookTitle": "المظهر",
+  "settingsLookDark": "داكن",
+  "settingsLookLight": "فاتح",
+  "settingsLookSystem": "حسب الكمبيوتر",
+  "desktopSearch": "بحث",
+  "settingsCatDisplay": "العرض",
+  "settingsCatGame": "اللعبة"
 }

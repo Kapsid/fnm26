@@ -24172,4 +24172,25 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       '从手机或平板转过来？先在那边备份到文件，再在这里用该文件恢复。';
+
+  @override
+  String get settingsLookTitle => '外观';
+
+  @override
+  String get settingsLookDark => '深色';
+
+  @override
+  String get settingsLookLight => '浅色';
+
+  @override
+  String get settingsLookSystem => '跟随电脑';
+
+  @override
+  String get desktopSearch => '搜索';
+
+  @override
+  String get settingsCatDisplay => '显示';
+
+  @override
+  String get settingsCatGame => '游戏';
 }

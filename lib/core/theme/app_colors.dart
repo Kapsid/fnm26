@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
+import 'package:fnm/core/theme/app_look.dart';
 
 /// "Pro Pitch Executive" colour tokens — a restricted, high-contrast dark
 /// palette of brushed-steel silvers over a near-black industrial canvas.
@@ -10,26 +11,35 @@ import 'package:flutter/material.dart';
 /// UI code should read colours from `Theme.of(context).colorScheme`; these
 /// raw tokens exist to build that scheme (and for the few brand-specific
 /// surfaces the scheme doesn't cover, e.g. dividers and the active-row bar).
+///
+/// Most neutrals are a [ThemeColor]: the dark value the app has always had,
+/// and a light one the desktop game's light mode draws instead.
 abstract final class AppColors {
   // Surfaces
-  static const surface = Color(0xFF121416);
-  static const surfaceDim = Color(0xFF121416);
-  static const surfaceBright = Color(0xFF38393C);
-  static const surfaceContainerLowest = Color(0xFF0C0E10);
-  static const surfaceContainerLow = Color(0xFF1A1C1E);
-  static const surfaceContainer = Color(0xFF1E2022);
-  static const surfaceContainerHigh = Color(0xFF282A2C);
-  static const surfaceContainerHighest = Color(0xFF333537);
-  static const surfaceVariant = Color(0xFF333537);
+  static const Color surface = ThemeColor(0xFF121416, 0xFFC4CBD2);
+  static const Color surfaceDim = ThemeColor(0xFF121416, 0xFFB9C1C9);
+  static const Color surfaceBright = ThemeColor(0xFF38393C, 0xFFFFFFFF);
+  static const Color surfaceContainerLowest = ThemeColor(
+    0xFF0C0E10,
+    0xFFFBFCFD,
+  );
+  static const Color surfaceContainerLow = ThemeColor(0xFF1A1C1E, 0xFFF3F5F7);
+  static const Color surfaceContainer = ThemeColor(0xFF1E2022, 0xFFE9EDF1);
+  static const Color surfaceContainerHigh = ThemeColor(0xFF282A2C, 0xFFDDE3E8);
+  static const Color surfaceContainerHighest = ThemeColor(
+    0xFF333537,
+    0xFFCBD4DD,
+  );
+  static const Color surfaceVariant = ThemeColor(0xFF333537, 0xFFCBD4DD);
 
   // On-surface text
-  static const onSurface = Color(0xFFE2E2E5);
-  static const onSurfaceVariant = Color(0xFFC4C6CB);
+  static const Color onSurface = ThemeColor(0xFFE2E2E5, 0xFF161C22);
+  static const Color onSurfaceVariant = ThemeColor(0xFFC4C6CB, 0xFF414C57);
 
   // Inverse
-  static const inverseSurface = Color(0xFFE2E2E5);
-  static const inverseOnSurface = Color(0xFF2F3133);
-  static const inversePrimary = Color(0xFF565F69);
+  static const Color inverseSurface = ThemeColor(0xFFE2E2E5, 0xFF1C2024);
+  static const Color inverseOnSurface = ThemeColor(0xFF2F3133, 0xFFE7EAED);
+  static const Color inversePrimary = ThemeColor(0xFF565F69, 0xFFC3CDD9);
 
   // Neutral change kit, worn by a side whose own colours clash with the
   // opponent's (see KitClash): a soft off-white, or a near-black as backup.
@@ -37,89 +47,95 @@ abstract final class AppColors {
   static const changeKitDark = Color(0xFF1A1C1E);
 
   // Outlines
-  static const outline = Color(0xFF8E9195);
-  static const outlineVariant = Color(0xFF44474B);
+  static const Color outline = ThemeColor(0xFF8E9195, 0xFF5C6872);
+  static const Color outlineVariant = ThemeColor(0xFF44474B, 0xFFAAB4BD);
 
   // Primary (metallic silver)
-  static const surfaceTint = Color(0xFFBEC8D3);
-  static const primary = Color(0xFFC3CDD9);
-  static const onPrimary = Color(0xFF28313A);
-  static const primaryContainer = Color(0xFFA8B2BD);
-  static const onPrimaryContainer = Color(0xFF3B454E);
-  static const primaryFixed = Color(0xFFDAE4EF);
-  static const primaryFixedDim = Color(0xFFBEC8D3);
-  static const onPrimaryFixed = Color(0xFF131D25);
-  static const onPrimaryFixedVariant = Color(0xFF3E4851);
+  static const Color surfaceTint = ThemeColor(0xFFBEC8D3, 0xFF4A5661);
+  static const Color primary = ThemeColor(0xFFC3CDD9, 0xFF36414C);
+  static const Color onPrimary = ThemeColor(0xFF28313A, 0xFFF1F4F7);
+  static const Color primaryContainer = ThemeColor(0xFFA8B2BD, 0xFF4A5661);
+  static const Color onPrimaryContainer = ThemeColor(0xFF3B454E, 0xFFF1F4F7);
+  static const Color primaryFixed = ThemeColor(0xFFDAE4EF, 0xFF38434D);
+  static const Color primaryFixedDim = ThemeColor(0xFFBEC8D3, 0xFF4A5661);
+  static const Color onPrimaryFixed = ThemeColor(0xFF131D25, 0xFFF4F7FA);
+  static const Color onPrimaryFixedVariant = ThemeColor(0xFF3E4851, 0xFFD5DCE3);
 
   // Secondary
-  static const secondary = Color(0xFFC6C6C9);
-  static const onSecondary = Color(0xFF2F3133);
-  static const secondaryContainer = Color(0xFF454749);
-  static const onSecondaryContainer = Color(0xFFB4B5B7);
-  static const secondaryFixed = Color(0xFFE2E2E5);
-  static const secondaryFixedDim = Color(0xFFC6C6C9);
-  static const onSecondaryFixed = Color(0xFF1A1C1E);
-  static const onSecondaryFixedVariant = Color(0xFF454749);
+  static const Color secondary = ThemeColor(0xFFC6C6C9, 0xFF454E57);
+  static const Color onSecondary = ThemeColor(0xFF2F3133, 0xFFF4F7FA);
+  static const Color secondaryContainer = ThemeColor(0xFF454749, 0xFFC9D1D9);
+  static const Color onSecondaryContainer = ThemeColor(0xFFB4B5B7, 0xFF2F383F);
+  static const Color secondaryFixed = ThemeColor(0xFFE2E2E5, 0xFF38434D);
+  static const Color secondaryFixedDim = ThemeColor(0xFFC6C6C9, 0xFF4A5661);
+  static const Color onSecondaryFixed = ThemeColor(0xFF1A1C1E, 0xFFF4F7FA);
+  static const Color onSecondaryFixedVariant = ThemeColor(
+    0xFF454749,
+    0xFFD5DCE3,
+  );
 
   // Tertiary
-  static const tertiary = Color(0xFFC9CCD3);
-  static const onTertiary = Color(0xFF2D3136);
-  static const tertiaryContainer = Color(0xFFAEB1B7);
-  static const onTertiaryContainer = Color(0xFF404449);
-  static const tertiaryFixed = Color(0xFFE0E2E9);
-  static const tertiaryFixedDim = Color(0xFFC3C7CD);
-  static const onTertiaryFixed = Color(0xFF181C21);
-  static const onTertiaryFixedVariant = Color(0xFF43474C);
+  static const Color tertiary = ThemeColor(0xFFC9CCD3, 0xFF414C57);
+  static const Color onTertiary = ThemeColor(0xFF2D3136, 0xFFF4F7FA);
+  static const Color tertiaryContainer = ThemeColor(0xFFAEB1B7, 0xFFBFC8D0);
+  static const Color onTertiaryContainer = ThemeColor(0xFF404449, 0xFF2F383F);
+  static const Color tertiaryFixed = ThemeColor(0xFFE0E2E9, 0xFF38434D);
+  static const Color tertiaryFixedDim = ThemeColor(0xFFC3C7CD, 0xFF4A5661);
+  static const Color onTertiaryFixed = ThemeColor(0xFF181C21, 0xFFF4F7FA);
+  static const Color onTertiaryFixedVariant = ThemeColor(
+    0xFF43474C,
+    0xFFD5DCE3,
+  );
 
   // Error
-  static const error = Color(0xFFFFB4AB);
-  static const onError = Color(0xFF690005);
-  static const errorContainer = Color(0xFF93000A);
-  static const onErrorContainer = Color(0xFFFFDAD6);
+  static const Color error = ThemeColor(0xFFFFB4AB, 0xFFA3231B);
+  static const Color onError = ThemeColor(0xFF690005, 0xFFFFFFFF);
+  static const Color errorContainer = ThemeColor(0xFF93000A, 0xFFF4C9C4);
+  static const Color onErrorContainer = ThemeColor(0xFFFFDAD6, 0xFF5E0A06);
 
   /// Positive accent (qualification / advancing positions).
-  static const positive = Color(0xFF7FD1A6);
+  static const Color positive = ThemeColor(0xFF7FD1A6, 0xFF1B6E42);
 
   /// Caution accent (a best-third place that may advance via the play-off).
-  static const warning = Color(0xFFE7A85A);
+  static const Color warning = ThemeColor(0xFFE7A85A, 0xFF8A4F00);
 
   /// A place that leads to the intercontinental play-off (World Championship
   /// qualifying). A clear yellow, apart from the orange [warning] amber.
-  static const playoff = Color(0xFFF2DC4A);
+  static const Color playoff = ThemeColor(0xFFF2DC4A, 0xFF7A6400);
 
   /// A Nations Cup promotion play-off place: a lighter green than
   /// [positive] (promoted), so "up" and "may go up" read as one family.
-  static const promotionPlayoff = Color(0xFFC3E9A8);
+  static const Color promotionPlayoff = ThemeColor(0xFFC3E9A8, 0xFF4C7A24);
 
   /// A host on a place held for it (Europe's EURO 2028 shape): in the
   /// finals without having qualified, so neither green nor yellow.
-  static const hostPlace = Color(0xFF6FA8FF);
+  static const Color hostPlace = ThemeColor(0xFF6FA8FF, 0xFF1F5FBF);
 
   // --- Youth sides (1.2.0) ---------------------------------------------------
   /// The U-21 side's accent: a cool teal, its badge, header band and
   /// calendar marks. Apart from [positive] green and the blues above.
-  static const youthU21 = Color(0xFF45C4C9);
+  static const Color youthU21 = ThemeColor(0xFF45C4C9, 0xFF0E6F74);
 
   /// The U-19 side's accent: a soft violet, nothing else in the app uses it.
-  static const youthU19 = Color(0xFFB39CF5);
+  static const Color youthU19 = ThemeColor(0xFFB39CF5, 0xFF5B3FB0);
 
   /// The Summer Games' under-23 side's accent (1.2.3): a warm sand, flat.
-  static const youthU23 = Color(0xFFE3B66B);
+  static const Color youthU23 = ThemeColor(0xFFE3B66B, 0xFF7F5A12);
 
   /// Text on a youth accent fill.
-  static const onYouth = Color(0xFF10181C);
+  static const Color onYouth = ThemeColor(0xFF10181C, 0xFFFFFFFF);
 
   // --- Rating / performance marks (match & player ratings) -----------------
   // One scale, used app-wide. Previously these three hexes were copy-pasted
   // into every screen that drew a rating pill; read [ratingColor] instead.
   /// A strong performance (rating ≥ 7.5).
-  static const ratingGreat = Color(0xFF2E9E5B);
+  static const Color ratingGreat = ThemeColor(0xFF2E9E5B, 0xFF1E7C45);
 
   /// A solid performance (rating ≥ 6.5).
-  static const ratingGood = Color(0xFF4C86C6);
+  static const Color ratingGood = ThemeColor(0xFF4C86C6, 0xFF2F68A8);
 
   /// A poor performance (rating < 5.5).
-  static const ratingPoor = Color(0xFFD64545);
+  static const Color ratingPoor = ThemeColor(0xFFD64545, 0xFFB93030);
 
   /// Parses a `#RRGGBB` (or `#AARRGGBB`) hex string — e.g. a nation's team
   /// colour — into a [Color]. Falls back to [primary] on a malformed value.
@@ -141,23 +157,23 @@ abstract final class AppColors {
   // --- Podium / medals ------------------------------------------------------
   // Single source for gold/silver/bronze/platinum; the same four hexes had
   // drifted apart across the medal, achievement and challenge screens.
-  static const medalGold = Color(0xFFEFC94C);
-  static const medalSilver = Color(0xFFBFC7CE);
-  static const medalBronze = Color(0xFFCD8B62);
-  static const medalPlatinum = Color(0xFF8AD9D2);
+  static const Color medalGold = ThemeColor(0xFFEFC94C, 0xFFB88A12);
+  static const Color medalSilver = ThemeColor(0xFFBFC7CE, 0xFF7F8A94);
+  static const Color medalBronze = ThemeColor(0xFFCD8B62, 0xFFA5623A);
+  static const Color medalPlatinum = ThemeColor(0xFF8AD9D2, 0xFF2E8F88);
 
   // --- Y (the fan feed) -----------------------------------------------------
   // Y's own accent: a flat silver, no shading. The action row's icons and
   // counts, a liked or reposted post's filled icon, the wordmark's rule and
   // the account tags.
   /// The Y accent: action icons and counts, the active like and repost.
-  static const ySilver = Color(0xFFC9CDD2);
+  static const Color ySilver = ThemeColor(0xFFC9CDD2, 0xFF4B5661);
 
   /// [ySilver] pressed: the splash and highlight of a Y action.
-  static const ySilverPressed = Color(0xFFA9AEB4);
+  static const Color ySilverPressed = ThemeColor(0xFFA9AEB4, 0xFF36414C);
 
   /// [ySilver] at rest, for an action the manager has not taken.
-  static const ySilverMuted = Color(0xFF8F949A);
+  static const Color ySilverMuted = ThemeColor(0xFF8F949A, 0xFF66717C);
 
   // --- Ink on a medal fill (the classic podium) -----------------------------
   // A dark ink tinted toward each metal; every pair clears 4.5:1 by far.
@@ -175,7 +191,7 @@ abstract final class AppColors {
   static const silverHigh = Color(0xFFEEF1F5);
 
   /// The middle of a silver box, and the chosen record tab's underline.
-  static const silverMid = medalSilver;
+  static const silverMid = Color(0xFFBFC7CE);
 
   /// The shaded end of a silver box.
   static const silverLow = Color(0xFF7D858F);
@@ -199,7 +215,12 @@ abstract final class AppColors {
 
   /// The player of the match's star beside his rating: a blue that reads on
   /// every rating band's fill and on the dark surface.
-  static const Color motmStar = Color(0xFF4DA3FF);
+  static const Color motmStar = ThemeColor(0xFF4DA3FF, 0xFF1F6FD0);
+
+  /// [scheme] as the app is drawn right now: its colours follow the look by
+  /// themselves, only the brightness has to be said.
+  static ColorScheme get currentScheme =>
+      AppLook.light ? scheme.copyWith(brightness: Brightness.light) : scheme;
 
   /// The full dark Material 3 colour scheme for the app.
   static const ColorScheme scheme = ColorScheme(

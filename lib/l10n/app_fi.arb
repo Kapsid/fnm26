@@ -6332,5 +6332,12 @@
   "backupExportDesktop": "TALLENNA VARMUUSKOPIO",
   "backupShareHintDesktop": "Tekee kaikista tallennuksista yhden varmuuskopiotiedoston ja tallentaa sen valitsemaasi paikkaan.",
   "backupSafetySaveDesktop": "TALLENNA KOPIO",
-  "backupCrossPlatformHelpDesktop": "Tuletko puhelimesta tai tabletista? Varmuuskopioi siellä tiedostoon ja palauta se täällä."
+  "backupCrossPlatformHelpDesktop": "Tuletko puhelimesta tai tabletista? Varmuuskopioi siellä tiedostoon ja palauta se täällä.",
+  "settingsLookTitle": "Ulkoasu",
+  "settingsLookDark": "Tumma",
+  "settingsLookLight": "Vaalea",
+  "settingsLookSystem": "Sama kuin tietokoneessa",
+  "desktopSearch": "Hae",
+  "settingsCatDisplay": "Näyttö",
+  "settingsCatGame": "Peli"
 }

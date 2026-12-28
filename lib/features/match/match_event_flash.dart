@@ -39,7 +39,7 @@ class _SubMark extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: size * 0.15),
         decoration: BoxDecoration(
           color: AppColors.primaryFixed,
-          borderRadius: BorderRadius.circular(size * 0.3),
+          borderRadius: AppRadii.circular(size * 0.3),
           boxShadow: const [
             BoxShadow(color: Color(0x66000000), blurRadius: 2),
           ],

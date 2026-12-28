@@ -6332,5 +6332,12 @@
   "backupExportDesktop": "บันทึกไฟล์สำรอง",
   "backupShareHintDesktop": "สร้างไฟล์สำรองหนึ่งไฟล์ของเซฟทั้งหมด แล้วบันทึกไว้ที่ที่คุณเลือก",
   "backupSafetySaveDesktop": "บันทึกสำเนา",
-  "backupCrossPlatformHelpDesktop": "ย้ายมาจากโทรศัพท์หรือแท็บเล็ต? สำรองเป็นไฟล์ที่เครื่องนั้น แล้วกู้คืนจากไฟล์นั้นที่นี่"
+  "backupCrossPlatformHelpDesktop": "ย้ายมาจากโทรศัพท์หรือแท็บเล็ต? สำรองเป็นไฟล์ที่เครื่องนั้น แล้วกู้คืนจากไฟล์นั้นที่นี่",
+  "settingsLookTitle": "รูปลักษณ์",
+  "settingsLookDark": "มืด",
+  "settingsLookLight": "สว่าง",
+  "settingsLookSystem": "ตามคอมพิวเตอร์",
+  "desktopSearch": "ค้นหา",
+  "settingsCatDisplay": "หน้าจอ",
+  "settingsCatGame": "เกม"
 }

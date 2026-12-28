@@ -324,7 +324,7 @@ class YouthBadgeLabel extends StatelessWidget {
     padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: 2),
     decoration: BoxDecoration(
       border: Border.all(color: AppColors.primary),
-      borderRadius: BorderRadius.circular(AppRadii.sm),
+      borderRadius: AppRadii.circular(AppRadii.sm),
     ),
     child: Text(
       text,
@@ -358,7 +358,7 @@ class YouthFormLine extends StatelessWidget {
                 'L' => AppColors.error,
                 _ => AppColors.outline,
               },
-              borderRadius: BorderRadius.circular(AppRadii.sm),
+              borderRadius: AppRadii.circular(AppRadii.sm),
             ),
             child: Text(
               letter,

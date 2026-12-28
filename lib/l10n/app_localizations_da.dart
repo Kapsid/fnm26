@@ -25058,4 +25058,25 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Kommer du fra en telefon eller tablet? Tag backup til en fil der, og gendan fra den her.';
+
+  @override
+  String get settingsLookTitle => 'Udseende';
+
+  @override
+  String get settingsLookDark => 'Mørkt';
+
+  @override
+  String get settingsLookLight => 'Lyst';
+
+  @override
+  String get settingsLookSystem => 'Som computeren';
+
+  @override
+  String get desktopSearch => 'Søg';
+
+  @override
+  String get settingsCatDisplay => 'Skærm';
+
+  @override
+  String get settingsCatGame => 'Spil';
 }

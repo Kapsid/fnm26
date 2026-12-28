@@ -6332,5 +6332,12 @@
   "backupExportDesktop": "ΑΠΟΘΗΚΕΥΣΗ ΑΡΧΕΙΟΥ ΑΝΤΙΓΡΑΦΟΥ",
   "backupShareHintDesktop": "Φτιάχνει ένα αρχείο αντιγράφου με όλες τις αποθηκεύσεις και το αποθηκεύει όπου διαλέξεις.",
   "backupSafetySaveDesktop": "ΑΠΟΘΗΚΕΥΣΗ ΑΝΤΙΓΡΑΦΟΥ",
-  "backupCrossPlatformHelpDesktop": "Έρχεσαι από κινητό ή tablet; Κάνε εκεί αντίγραφο σε αρχείο και επανάφερέ το εδώ."
+  "backupCrossPlatformHelpDesktop": "Έρχεσαι από κινητό ή tablet; Κάνε εκεί αντίγραφο σε αρχείο και επανάφερέ το εδώ.",
+  "settingsLookTitle": "Εμφάνιση",
+  "settingsLookDark": "Σκούρο",
+  "settingsLookLight": "Ανοιχτό",
+  "settingsLookSystem": "Όπως ο υπολογιστής",
+  "desktopSearch": "Αναζήτηση",
+  "settingsCatDisplay": "Οθόνη",
+  "settingsCatGame": "Παιχνίδι"
 }

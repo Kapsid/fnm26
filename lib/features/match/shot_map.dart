@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:math' as math;
 
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -115,7 +116,7 @@ class ShotMapView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l.matchShotMap.toUpperCase(), style: label),
+            Text(l.matchShotMap.caps, style: label),
             const SizedBox(height: AppSpacing.xs),
             Expanded(
               child: Center(

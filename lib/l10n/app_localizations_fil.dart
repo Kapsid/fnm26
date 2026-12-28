@@ -25104,4 +25104,25 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Galing sa phone o tablet? Mag-back up doon sa isang file, saka i-restore dito mula sa file na iyon.';
+
+  @override
+  String get settingsLookTitle => 'Hitsura';
+
+  @override
+  String get settingsLookDark => 'Madilim';
+
+  @override
+  String get settingsLookLight => 'Maliwanag';
+
+  @override
+  String get settingsLookSystem => 'Kapareho ng computer';
+
+  @override
+  String get desktopSearch => 'Maghanap';
+
+  @override
+  String get settingsCatDisplay => 'Display';
+
+  @override
+  String get settingsCatGame => 'Laro';
 }

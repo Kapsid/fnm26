@@ -5,7 +5,9 @@
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/shared/desktop/steel.dart';
 import 'package:fnm/shared/tablet/tablet_text.dart';
 
 /// A titled box for tablet dashboards: tighter than `AppCard`, with a header
@@ -38,28 +40,58 @@ class Panel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
         children: [
-          Container(
-            height: 34,
-            color: AppColors.surfaceContainer,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    title.capsIn(Localizations.localeOf(context).languageCode),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TabletText.panelTitle,
-                  ),
-                ),
-                ?action,
-              ],
-            ),
-          ),
+          PanelHeader(title: title, action: action),
           if (expand) Expanded(child: body) else body,
         ],
       ),
     );
+  }
+}
+
+/// The strip across the top of a [Panel]: the title, and an [action] on its
+/// right. On desktop it is metal, its title in sentence case.
+class PanelHeader extends StatelessWidget {
+  const PanelHeader({
+    required this.title,
+    this.action,
+    this.padding = const EdgeInsets.symmetric(horizontal: 12),
+    super.key,
+  });
+
+  final String title;
+  final Widget? action;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final desktop = AppLook.desktop;
+    final row = Row(
+      children: [
+        Expanded(
+          child: Text(
+            desktop
+                ? title.sentenceIn(
+                    Localizations.localeOf(context).languageCode,
+                  )
+                : title.capsIn(Localizations.localeOf(context).languageCode),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: desktop
+                ? TabletText.barStrong.copyWith(color: Steel.headerInk)
+                : TabletText.panelTitle,
+          ),
+        ),
+        ?action,
+      ],
+    );
+    return desktop
+        ? SteelHeader(height: 34, padding: padding, child: row)
+        : Container(
+            height: 34,
+            color: AppColors.surfaceContainer,
+            padding: padding,
+            child: row,
+          );
   }
 }
 

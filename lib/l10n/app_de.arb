@@ -6332,5 +6332,12 @@
   "backupExportDesktop": "SICHERUNGSDATEI SPEICHERN",
   "backupShareHintDesktop": "Erstellt eine Sicherungsdatei aller Spielstände und speichert sie, wo du willst.",
   "backupSafetySaveDesktop": "KOPIE SPEICHERN",
-  "backupCrossPlatformHelpDesktop": "Du kommst vom Handy oder Tablet? Sichere dort in eine Datei und stelle sie hier wieder her."
+  "backupCrossPlatformHelpDesktop": "Du kommst vom Handy oder Tablet? Sichere dort in eine Datei und stelle sie hier wieder her.",
+  "settingsLookTitle": "Darstellung",
+  "settingsLookDark": "Dunkel",
+  "settingsLookLight": "Hell",
+  "settingsLookSystem": "Wie der Computer",
+  "desktopSearch": "Suchen",
+  "settingsCatDisplay": "Anzeige",
+  "settingsCatGame": "Spiel"
 }

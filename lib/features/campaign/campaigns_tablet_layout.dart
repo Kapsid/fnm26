@@ -136,7 +136,7 @@ class _RailOption extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: AppRadii.circular(4),
         child: Container(
           constraints: const BoxConstraints(minHeight: 34),
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
@@ -145,7 +145,7 @@ class _RailOption extends StatelessWidget {
             border: Border.all(
               color: selected ? _Look.silver : Colors.transparent,
             ),
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: AppRadii.circular(4),
           ),
           child: Row(
             children: [

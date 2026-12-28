@@ -182,7 +182,7 @@ class YouthBadge extends StatelessWidget {
     ),
     decoration: BoxDecoration(
       border: Border.all(color: AppColors.primary),
-      borderRadius: BorderRadius.circular(AppRadii.sm),
+      borderRadius: AppRadii.circular(AppRadii.sm),
     ),
     child: Text(
       text,

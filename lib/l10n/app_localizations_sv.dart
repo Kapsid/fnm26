@@ -25047,4 +25047,25 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Kommer du från en mobil eller surfplatta? Säkerhetskopiera till en fil där och återställ från den här.';
+
+  @override
+  String get settingsLookTitle => 'Utseende';
+
+  @override
+  String get settingsLookDark => 'Mörkt';
+
+  @override
+  String get settingsLookLight => 'Ljust';
+
+  @override
+  String get settingsLookSystem => 'Som datorn';
+
+  @override
+  String get desktopSearch => 'Sök';
+
+  @override
+  String get settingsCatDisplay => 'Skärm';
+
+  @override
+  String get settingsCatGame => 'Spel';
 }

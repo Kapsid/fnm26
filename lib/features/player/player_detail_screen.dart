@@ -721,7 +721,7 @@ class _MakeCardButton extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
-                  l.studioCardsMakeCard.toUpperCase(),
+                  l.studioCardsMakeCard.caps,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.labelMedium.copyWith(

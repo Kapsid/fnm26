@@ -64,7 +64,7 @@ class YouthLevelBadge extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: onAccent ? AppColors.onYouth : accent,
-        borderRadius: BorderRadius.circular(AppRadii.sm),
+        borderRadius: AppRadii.circular(AppRadii.sm),
       ),
       child: Text(
         teamLevelLabel(l, level),

@@ -64,7 +64,7 @@ class ShirtNumberPill extends StatelessWidget {
               Text(
                 n == null ? '#-' : '#$n',
                 style: AppTypography.labelSmall.copyWith(
-                  fontFamily: AppFonts.mono,
+                  fontFamily: AppFonts.readout,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -136,7 +136,7 @@ class ShirtNumberPicker extends StatelessWidget {
           child: Text(
             l.shirtNumberTitle.capsIn(l.localeName),
             style: AppTypography.labelSmall.copyWith(
-              fontFamily: AppFonts.mono,
+              fontFamily: AppFonts.readout,
               letterSpacing: 1.1,
               fontWeight: FontWeight.w700,
               color: AppColors.onSurfaceVariant,
@@ -206,7 +206,7 @@ class ShirtNumberPicker extends StatelessWidget {
               Text(
                 '$n',
                 style: AppTypography.labelLarge.copyWith(
-                  fontFamily: AppFonts.mono,
+                  fontFamily: AppFonts.readout,
                   fontWeight: FontWeight.w700,
                   color: colour,
                 ),

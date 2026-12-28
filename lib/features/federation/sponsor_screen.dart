@@ -77,7 +77,7 @@ class SponsorEffectChips extends StatelessWidget {
               color: (e.good ? AppColors.positive : AppColors.error).withValues(
                 alpha: 0.12,
               ),
-              borderRadius: BorderRadius.circular(AppRadii.sm),
+              borderRadius: AppRadii.circular(AppRadii.sm),
             ),
             child: Text(
               e.label,
@@ -382,7 +382,7 @@ class SponsorOfferCard extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.warning.withValues(alpha: 0.15),
-                      borderRadius: BorderRadius.circular(AppRadii.sm),
+                      borderRadius: AppRadii.circular(AppRadii.sm),
                     ),
                     child: Text(
                       l.sponsorRiskyLabel,

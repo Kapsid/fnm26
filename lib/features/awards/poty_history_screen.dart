@@ -471,7 +471,7 @@ class _YearRow extends StatelessWidget {
               child: Text(
                 '${year.year}',
                 style: AppTypography.labelMedium.copyWith(
-                  fontFamily: AppFonts.mono,
+                  fontFamily: AppFonts.readout,
                   color: AppColors.primary,
                 ),
               ),
@@ -571,7 +571,7 @@ class _CountRow extends StatelessWidget {
             child: Text(
               '$rank',
               style: AppTypography.labelMedium.copyWith(
-                fontFamily: AppFonts.mono,
+                fontFamily: AppFonts.readout,
                 color: AppColors.onSurfaceVariant,
               ),
             ),
@@ -623,7 +623,7 @@ class _OwnRow extends StatelessWidget {
             child: Text(
               '${finish.year}',
               style: AppTypography.labelMedium.copyWith(
-                fontFamily: AppFonts.mono,
+                fontFamily: AppFonts.readout,
                 color: AppColors.primary,
               ),
             ),

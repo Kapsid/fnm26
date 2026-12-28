@@ -47,7 +47,7 @@ class TierBadge extends StatelessWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: AppTypography.labelSmall.copyWith(
-          fontFamily: AppFonts.mono,
+          fontFamily: AppFonts.readout,
           color: color,
           fontWeight: FontWeight.w700,
           letterSpacing: 0.6,
@@ -120,7 +120,7 @@ class RivalryBlock extends ConsumerWidget {
       color: AppColors.onSurfaceVariant,
     );
     final caption = AppTypography.labelSmall.copyWith(
-      fontFamily: AppFonts.mono,
+      fontFamily: AppFonts.readout,
       color: AppColors.onSurfaceVariant,
       letterSpacing: 0.8,
     );
@@ -139,7 +139,7 @@ class RivalryBlock extends ConsumerWidget {
                     ? '+${relation.warmth}'
                     : '${relation.warmth}',
                 style: AppTypography.titleMedium.copyWith(
-                  fontFamily: AppFonts.mono,
+                  fontFamily: AppFonts.readout,
                   color: tierColor(rivalry.tier),
                 ),
               ),
@@ -302,7 +302,7 @@ class _MomentRow extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppTypography.labelSmall.copyWith(
-                fontFamily: AppFonts.mono,
+                fontFamily: AppFonts.readout,
                 color: AppColors.onSurfaceVariant,
               ),
             ),
@@ -327,7 +327,7 @@ class _MomentRow extends StatelessWidget {
           Text(
             delta > 0 ? '+$delta' : '$delta',
             style: AppTypography.labelSmall.copyWith(
-              fontFamily: AppFonts.mono,
+              fontFamily: AppFonts.readout,
               color: deltaColor,
             ),
           ),

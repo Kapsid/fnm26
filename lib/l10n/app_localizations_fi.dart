@@ -25136,4 +25136,25 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Tuletko puhelimesta tai tabletista? Varmuuskopioi siellä tiedostoon ja palauta se täällä.';
+
+  @override
+  String get settingsLookTitle => 'Ulkoasu';
+
+  @override
+  String get settingsLookDark => 'Tumma';
+
+  @override
+  String get settingsLookLight => 'Vaalea';
+
+  @override
+  String get settingsLookSystem => 'Sama kuin tietokoneessa';
+
+  @override
+  String get desktopSearch => 'Hae';
+
+  @override
+  String get settingsCatDisplay => 'Näyttö';
+
+  @override
+  String get settingsCatGame => 'Peli';
 }

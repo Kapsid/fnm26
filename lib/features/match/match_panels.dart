@@ -975,7 +975,7 @@ class MatchLineups extends StatelessWidget {
         maxLines: 1,
         textAlign: TextAlign.end,
         style: AppTypography.labelMedium.copyWith(
-          fontFamily: AppFonts.mono,
+          fontFamily: AppFonts.readout,
           fontWeight: FontWeight.w700,
           color: AppColors.onSurfaceVariant,
         ),
@@ -1603,7 +1603,7 @@ class _VarFlash extends StatelessWidget {
         ? l.pitchVarDisallowedFoul
         : l.pitchVarDisallowedOffside;
     final mono = AppTypography.labelMedium.copyWith(
-      fontFamily: AppFonts.mono,
+      fontFamily: AppFonts.readout,
       fontWeight: FontWeight.w700,
       letterSpacing: 1,
       height: 1,

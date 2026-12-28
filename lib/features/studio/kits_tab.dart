@@ -5,6 +5,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/theme/app_colors.dart';
@@ -158,7 +159,7 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
       padding: const EdgeInsets.only(top: AppSpacing.md, bottom: 6),
       child: Row(
         children: [
-          Expanded(child: Text(text.toUpperCase(), style: label)),
+          Expanded(child: Text(text.caps, style: label)),
           ?trailing,
         ],
       ),
@@ -502,7 +503,7 @@ class _Preview extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  onPitch.toUpperCase(),
+                  onPitch.caps,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.labelSmall.copyWith(
@@ -868,7 +869,7 @@ class _PatternTile extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              name.toUpperCase(),
+              name.caps,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
@@ -999,7 +1000,7 @@ class _Chip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Text(
-      label.toUpperCase(),
+      label.caps,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: AppTypography.labelSmall.copyWith(
@@ -1151,7 +1152,7 @@ class _SavedSetRow extends StatelessWidget {
               key: loadKey,
               onPressed: onLoad,
               child: Text(
-                l.studioKitsLoad.toUpperCase(),
+                l.studioKitsLoad.caps,
                 style: AppTypography.labelSmall.copyWith(
                   fontSize: 10,
                   letterSpacing: 0.8,
@@ -1249,7 +1250,7 @@ class _ApplyBar extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            inUse.toUpperCase(),
+            inUse.caps,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTypography.labelSmall.copyWith(
@@ -1264,7 +1265,7 @@ class _ApplyBar extends StatelessWidget {
               Expanded(
                 child: button(
                   StudioKitsTab.revertKey,
-                  l.studioThemeRevert.toUpperCase(),
+                  l.studioThemeRevert.caps,
                   mono.copyWith(color: AppColors.onSurface),
                   dirty ? onRevert : null,
                   border: AppColors.ySilverMuted,
@@ -1274,7 +1275,7 @@ class _ApplyBar extends StatelessWidget {
               Expanded(
                 child: button(
                   StudioKitsTab.applyKey,
-                  l.studioThemeApply.toUpperCase(),
+                  l.studioThemeApply.caps,
                   mono.copyWith(
                     color: AppColors.surfaceContainerLow,
                     fontWeight: FontWeight.w700,

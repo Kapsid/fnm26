@@ -6332,5 +6332,12 @@
   "backupExportDesktop": "ЗАПАЗИ ФАЙЛ С КОПИЕ",
   "backupShareHintDesktop": "Създава един файл с копие на всички записи и го запазва, където изберете.",
   "backupSafetySaveDesktop": "ЗАПАЗИ КОПИЕ",
-  "backupCrossPlatformHelpDesktop": "Идвате от телефон или таблет? Архивирайте във файл там и го възстановете тук."
+  "backupCrossPlatformHelpDesktop": "Идвате от телефон или таблет? Архивирайте във файл там и го възстановете тук.",
+  "settingsLookTitle": "Облик",
+  "settingsLookDark": "Тъмен",
+  "settingsLookLight": "Светъл",
+  "settingsLookSystem": "Като на компютъра",
+  "desktopSearch": "Търсене",
+  "settingsCatDisplay": "Екран",
+  "settingsCatGame": "Игра"
 }

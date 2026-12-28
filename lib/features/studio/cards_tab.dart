@@ -5,6 +5,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -222,7 +223,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
     padding: const EdgeInsets.only(top: AppSpacing.md, bottom: 8),
     child: Row(
       children: [
-        Expanded(child: Text(text.toUpperCase(), style: _label)),
+        Expanded(child: Text(text.caps, style: _label)),
         ?trailing,
       ],
     ),
@@ -556,7 +557,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: Text(
-            tournamentCardTitle(l, squad.edition).toUpperCase(),
+            tournamentCardTitle(l, squad.edition).caps,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: mono.copyWith(color: AppColors.onSurface),
@@ -605,7 +606,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
                           ),
                           Expanded(
                             child: Text(
-                              p.name.toUpperCase(),
+                              p.name.caps,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: mono.copyWith(
@@ -618,7 +619,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
                           Text(
                             '${p.apps} ${l.studioCardsTourApps} · '
                                     '${p.goals} ${l.studioCardsGoals}'
-                                .toUpperCase(),
+                                .caps,
                             maxLines: 1,
                             style: mono,
                           ),
@@ -685,7 +686,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
               const SizedBox(width: AppSpacing.xs),
               Expanded(
                 child: Text(
-                  l.studioCardsAlbum.toUpperCase(),
+                  l.studioCardsAlbum.caps,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: _label.copyWith(color: AppColors.onSurface),
@@ -890,7 +891,7 @@ class _GoneCard extends StatelessWidget {
     padding: const EdgeInsets.all(16),
     alignment: Alignment.bottomLeft,
     child: Text(
-      name.toUpperCase(),
+      name.caps,
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
       style: AppTypography.headlineMedium.copyWith(
@@ -974,7 +975,7 @@ class CardCareerHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  c.nationName.toUpperCase(),
+                  c.nationName.caps,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.headlineMedium.copyWith(
@@ -996,7 +997,7 @@ class CardCareerHeader extends StatelessWidget {
                     border: Border.all(color: AppColors.ySilverMuted),
                   ),
                   child: Text(
-                    line.toUpperCase(),
+                    line.caps,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.labelSmall.copyWith(
@@ -1127,7 +1128,7 @@ class _CareerChip extends StatelessWidget {
               ],
               Flexible(
                 child: Text(
-                  label.toUpperCase(),
+                  label.caps,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.labelSmall.copyWith(
@@ -1539,7 +1540,7 @@ class AlbumCardViewer extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: 12),
             ),
             icon: Icon(icon, size: 16, color: AppColors.ySilver),
-            label: Text(label.toUpperCase(), style: link),
+            label: Text(label.caps, style: link),
           ),
         );
     return Material(
@@ -1828,7 +1829,7 @@ class CardLookRow extends StatelessWidget {
                               _LookSwatch(f, selected: f == selected),
                               const SizedBox(height: 6),
                               Text(
-                                cardLookName(l, f).toUpperCase(),
+                                cardLookName(l, f).caps,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: small.copyWith(
@@ -2054,7 +2055,7 @@ class _CardFacePickerState extends State<CardFacePicker> {
               ),
             ),
             child: Text(
-              label.toUpperCase(),
+              label.caps,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: mono.copyWith(
@@ -2247,7 +2248,7 @@ class _ResultRow extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             Text(
-              '${capsLabel.toUpperCase()} ${candidate.caps}',
+              '${capsLabel.caps} ${candidate.caps}',
               style: mono,
             ),
             const SizedBox(width: 10),
@@ -2289,7 +2290,7 @@ class CardChip extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              label.toUpperCase(),
+              label.caps,
               style: AppTypography.labelSmall.copyWith(
                 fontSize: 10,
                 letterSpacing: 0.8,
@@ -2318,7 +2319,7 @@ class CardTextLink extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: AppSpacing.minHitArea),
       child: Center(
         child: Text(
-          label.toUpperCase(),
+          label.caps,
           style: AppTypography.labelSmall.copyWith(
             fontSize: 11,
             letterSpacing: 0.9,
@@ -2405,7 +2406,7 @@ class CardActionBar extends StatelessWidget {
                 border: border == null ? null : Border.all(color: border),
               ),
               child: Text(
-                label.toUpperCase(),
+                label.caps,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: style,

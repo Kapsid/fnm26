@@ -263,7 +263,7 @@ class CampaignRuleNote extends StatelessWidget {
     padding: const EdgeInsets.all(AppSpacing.sm),
     decoration: BoxDecoration(
       border: Border.all(color: AppColors.warning),
-      borderRadius: BorderRadius.circular(AppRadii.base),
+      borderRadius: AppRadii.circular(AppRadii.base),
     ),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,

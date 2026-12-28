@@ -57,7 +57,7 @@ String surnameOf(String full) {
 Map<int, String> pitchNameLabels(Iterable<Player> shown) {
   final bySurname = <String, List<Player>>{};
   for (final p in shown) {
-    (bySurname[surnameOf(p.name).toUpperCase()] ??= []).add(p);
+    (bySurname[surnameOf(p.name).caps] ??= []).add(p);
   }
   final out = <int, String>{};
   for (final group in bySurname.values) {
@@ -983,7 +983,7 @@ class _SpaceDropTargetState extends State<_SpaceDropTarget> {
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.surfaceContainerHighest,
-                      borderRadius: BorderRadius.circular(AppRadii.full),
+                      borderRadius: AppRadii.circular(AppRadii.full),
                       border: Border.all(color: switchedAccent),
                     ),
                     child: Text(
@@ -1936,9 +1936,9 @@ class _RimBadge extends StatelessWidget {
         // corner on a "100%" touched the centre-back beside a holding
         // midfielder at 320.
         borderRadius: chip
-            ? BorderRadius.circular(2)
+            ? AppRadii.circular(2)
             : fontSize > 8
-            ? BorderRadius.circular(999)
+            ? AppRadii.circular(999)
             : AppRadii.smAll,
         border: Border.all(color: border ?? color),
       ),
@@ -2408,7 +2408,7 @@ class _GoalMark extends StatelessWidget {
     constraints: BoxConstraints(minWidth: size),
     decoration: BoxDecoration(
       color: Colors.white,
-      borderRadius: BorderRadius.circular(size / 2),
+      borderRadius: AppRadii.circular(size / 2),
       border: Border.all(color: Colors.black26, width: 0.8),
     ),
     child: Row(

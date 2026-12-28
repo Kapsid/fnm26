@@ -16,6 +16,7 @@ library;
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -453,7 +454,7 @@ class ShootoutPainter extends CustomPainter {
     // colour: the GOAL banner and the score bug sit over the top.
     final name = names[takerId];
     if (name != null) {
-      final label = name.toUpperCase();
+      final label = name.caps;
       final tp = PlayerToken.namePainter(
         label,
         ActorsPainter.nameSizeFor(size) * 1.25,

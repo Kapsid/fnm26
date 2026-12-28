@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
 
+import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
@@ -373,7 +374,7 @@ class _StadiumDetailScreenState extends ConsumerState<StadiumDetailScreen> {
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: StadiumColors.infoBg,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: AppRadii.circular(12),
         ),
         child: Text(
           '${l.st2HomeRecord(rec.won, rec.drawn, rec.lost)} '

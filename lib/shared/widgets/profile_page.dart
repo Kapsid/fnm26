@@ -372,7 +372,7 @@ class ProfileBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(height / 2),
+      borderRadius: AppRadii.circular(height / 2),
       child: SizedBox(
         height: height,
         child: Stack(

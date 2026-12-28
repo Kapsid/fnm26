@@ -25171,4 +25171,25 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Kom je van een telefoon of tablet? Maak daar een back-up naar een bestand en zet dat bestand hier terug.';
+
+  @override
+  String get settingsLookTitle => 'Weergave';
+
+  @override
+  String get settingsLookDark => 'Donker';
+
+  @override
+  String get settingsLookLight => 'Licht';
+
+  @override
+  String get settingsLookSystem => 'Zoals de computer';
+
+  @override
+  String get desktopSearch => 'Zoeken';
+
+  @override
+  String get settingsCatDisplay => 'Beeld';
+
+  @override
+  String get settingsCatGame => 'Spel';
 }

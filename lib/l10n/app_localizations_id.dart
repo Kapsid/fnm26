@@ -24953,4 +24953,25 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Pindah dari ponsel atau tablet? Cadangkan ke file di sana, lalu pulihkan dari file itu di sini.';
+
+  @override
+  String get settingsLookTitle => 'Tampilan';
+
+  @override
+  String get settingsLookDark => 'Gelap';
+
+  @override
+  String get settingsLookLight => 'Terang';
+
+  @override
+  String get settingsLookSystem => 'Sama seperti komputer';
+
+  @override
+  String get desktopSearch => 'Cari';
+
+  @override
+  String get settingsCatDisplay => 'Layar';
+
+  @override
+  String get settingsCatGame => 'Permainan';
 }

@@ -5,6 +5,7 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
@@ -679,7 +680,7 @@ class ActorsPainter extends CustomPainter {
       if (name == null) continue;
       final m = men.firstWhere((m) => m.id == id, orElse: () => _Token.none);
       if (identical(m, _Token.none)) continue;
-      final label = name.toUpperCase();
+      final label = name.caps;
       final placed = PlayerToken.paintName(
         canvas,
         m.c,

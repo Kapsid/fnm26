@@ -4,6 +4,8 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
 
+import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
@@ -243,7 +245,7 @@ class _VenueChoiceScreenState extends ConsumerState<VenueChoiceScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          label.toUpperCase(),
+          label.caps,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: stadiumOverline,
@@ -313,7 +315,7 @@ class _VenueChoiceScreenState extends ConsumerState<VenueChoiceScreen> {
                             .venueSiberiaTravel(
                               SiberiaTravel.homeTripKm(o.ground.stadium.city),
                             )
-                            .toUpperCase(),
+                            .caps,
                         key: VenueChoiceScreen.travelKey(o.ground.key),
                         style: AppTypography.labelSmall.copyWith(
                           color: AppColors.onSurfaceVariant,
@@ -438,7 +440,7 @@ class VenueBoardLine extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: AppRadii.circular(10),
       ),
       child: Text.rich(
         TextSpan(
@@ -503,7 +505,7 @@ class VenueStats extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        c.$1.toUpperCase(),
+        c.$1.caps,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: stadiumOverline,

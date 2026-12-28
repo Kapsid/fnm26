@@ -5,7 +5,9 @@
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/shared/desktop/steel.dart';
 
 /// Primary call-to-action button: a brushed silver-to-steel vertical gradient
 /// with a 1px metal stroke and dark text, per the "Pro Pitch Executive" button
@@ -51,8 +53,20 @@ class PrimaryButton extends StatelessWidget {
     final enabled = onPressed != null && !isLoading;
     // The theme's (the app's silver, or a Classic Cups edition's accent).
     final scheme = Theme.of(context).colorScheme;
-    final ink = onSilver ? AppColors.primaryFixed : scheme.onPrimary;
-    final radius = onSilver ? _silverRadius : AppRadii.mdAll;
+    // Desktop: a steel plate on the dark look, a dark key on the light one
+    // and wherever it sits on steel already.
+    final desktop = AppLook.desktop;
+    final darkKey = onSilver || (desktop && AppLook.light);
+    final ink = desktop
+        ? (darkKey ? Steel.keyInk : Steel.ink)
+        : onSilver
+        ? AppColors.primaryFixed
+        : scheme.onPrimary;
+    final radius = desktop
+        ? BorderRadius.zero
+        : onSilver
+        ? _silverRadius
+        : AppRadii.mdAll;
 
     final child = isLoading
         ? SizedBox(
@@ -90,7 +104,14 @@ class PrimaryButton extends StatelessWidget {
           borderRadius: radius,
           child: Ink(
             height: height,
-            decoration: onSilver
+            decoration: desktop
+                ? BoxDecoration(
+                    gradient: darkKey ? Steel.key : Steel.plate,
+                    border: Border.all(
+                      color: darkKey ? const Color(0xFF10151A) : Steel.edge,
+                    ),
+                  )
+                : onSilver
                 ? const BoxDecoration(
                     borderRadius: _silverRadius,
                     gradient: LinearGradient(

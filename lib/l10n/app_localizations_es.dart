@@ -25192,4 +25192,25 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       '¿Vienes de un móvil o una tableta? Haz allí una copia en un archivo y restáurala aquí.';
+
+  @override
+  String get settingsLookTitle => 'Apariencia';
+
+  @override
+  String get settingsLookDark => 'Oscuro';
+
+  @override
+  String get settingsLookLight => 'Claro';
+
+  @override
+  String get settingsLookSystem => 'Como el ordenador';
+
+  @override
+  String get desktopSearch => 'Buscar';
+
+  @override
+  String get settingsCatDisplay => 'Pantalla';
+
+  @override
+  String get settingsCatGame => 'Juego';
 }

@@ -25023,4 +25023,25 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'از گوشی یا تبلت می‌آیید؟ آنجا در یک فایل پشتیبان بگیرید و اینجا از همان فایل بازیابی کنید.';
+
+  @override
+  String get settingsLookTitle => 'ظاهر';
+
+  @override
+  String get settingsLookDark => 'تیره';
+
+  @override
+  String get settingsLookLight => 'روشن';
+
+  @override
+  String get settingsLookSystem => 'مطابق رایانه';
+
+  @override
+  String get desktopSearch => 'جستجو';
+
+  @override
+  String get settingsCatDisplay => 'نمایش';
+
+  @override
+  String get settingsCatGame => 'بازی';
 }

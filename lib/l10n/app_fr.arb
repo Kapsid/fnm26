@@ -6332,5 +6332,12 @@
   "backupExportDesktop": "ENREGISTRER UN FICHIER DE SAUVEGARDE",
   "backupShareHintDesktop": "Crée un fichier de sauvegarde de toutes vos parties et l’enregistre où vous voulez.",
   "backupSafetySaveDesktop": "ENREGISTRER UNE COPIE",
-  "backupCrossPlatformHelpDesktop": "Vous venez d’un téléphone ou d’une tablette ? Sauvegardez dans un fichier là-bas, puis restaurez ce fichier ici."
+  "backupCrossPlatformHelpDesktop": "Vous venez d’un téléphone ou d’une tablette ? Sauvegardez dans un fichier là-bas, puis restaurez ce fichier ici.",
+  "settingsLookTitle": "Apparence",
+  "settingsLookDark": "Sombre",
+  "settingsLookLight": "Clair",
+  "settingsLookSystem": "Comme l’ordinateur",
+  "desktopSearch": "Rechercher",
+  "settingsCatDisplay": "Affichage",
+  "settingsCatGame": "Jeu"
 }

@@ -119,7 +119,7 @@ class ClassicFlag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(3),
+    borderRadius: AppRadii.circular(3),
     child: SizedBox(
       width: width,
       height: width * 2 / 3,
@@ -145,7 +145,7 @@ class ClassicStrengthMeter extends StatelessWidget {
         width: width,
         height: 6,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(3),
+          borderRadius: AppRadii.circular(3),
           child: LinearProgressIndicator(
             value: classicStrengthShare(overall),
             backgroundColor: AppColors.surfaceContainerHighest,
@@ -177,7 +177,7 @@ class ClassicLockBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
         color: AppColors.warning.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: AppRadii.circular(999),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -270,7 +270,7 @@ class ClassicKitSwatch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(2),
+    borderRadius: AppRadii.circular(2),
     child: SizedBox(
       width: 28,
       height: 6,

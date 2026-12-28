@@ -6332,5 +6332,12 @@
   "backupExportDesktop": "SPARA SÄKERHETSKOPIA",
   "backupShareHintDesktop": "Gör en säkerhetskopia av alla sparade spel och sparar den där du väljer.",
   "backupSafetySaveDesktop": "SPARA EN KOPIA",
-  "backupCrossPlatformHelpDesktop": "Kommer du från en mobil eller surfplatta? Säkerhetskopiera till en fil där och återställ från den här."
+  "backupCrossPlatformHelpDesktop": "Kommer du från en mobil eller surfplatta? Säkerhetskopiera till en fil där och återställ från den här.",
+  "settingsLookTitle": "Utseende",
+  "settingsLookDark": "Mörkt",
+  "settingsLookLight": "Ljust",
+  "settingsLookSystem": "Som datorn",
+  "desktopSearch": "Sök",
+  "settingsCatDisplay": "Skärm",
+  "settingsCatGame": "Spel"
 }

@@ -489,7 +489,7 @@ class _TvEventStrip extends StatelessWidget {
       maxLines: 1,
       softWrap: false,
       style: AppTypography.titleMedium.copyWith(
-        fontFamily: AppFonts.mono,
+        fontFamily: AppFonts.readout,
         color: theme?.scoreText ?? AppColors.onPrimaryFixed,
         fontSize: 15,
         height: 1,
@@ -523,9 +523,9 @@ class _TvEventStrip extends StatelessWidget {
     final muted =
         dress
             ?.text(10, color: dress.muted, weight: FontWeight.w600)
-            .copyWith(fontFamily: AppFonts.mono) ??
+            .copyWith(fontFamily: AppFonts.readout) ??
         AppTypography.labelSmall.copyWith(
-          fontFamily: AppFonts.mono,
+          fontFamily: AppFonts.readout,
           fontSize: 10,
           height: 1,
           letterSpacing: 0.6,
@@ -676,7 +676,7 @@ class _TvEventStrip extends StatelessWidget {
                 maxLines: 1,
                 softWrap: false,
                 style: AppTypography.labelLarge.copyWith(
-                  fontFamily: AppFonts.mono,
+                  fontFamily: AppFonts.readout,
                   fontSize: 14,
                   height: 1,
                   fontWeight: FontWeight.w800,
@@ -826,7 +826,7 @@ class _TvSegment extends StatelessWidget {
                 maxLines: 1,
                 softWrap: false,
                 style: AppTypography.labelSmall.copyWith(
-                  fontFamily: AppFonts.mono,
+                  fontFamily: AppFonts.readout,
                   fontSize: 10,
                   height: 1,
                   letterSpacing: 0.6,

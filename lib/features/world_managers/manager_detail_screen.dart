@@ -429,7 +429,7 @@ class _RecordBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(5),
+      borderRadius: AppRadii.circular(5),
       child: SizedBox(
         height: 10,
         child: ColoredBox(

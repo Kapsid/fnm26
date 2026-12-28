@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/widgets.dart';
 import 'package:fnm/core/theme/app_colors.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 
 /// The tablet's denser type: one step smaller than the phone's, for tables,
@@ -27,7 +28,7 @@ abstract final class TabletText {
     fontWeight: FontWeight.w700,
     color: AppColors.onSurface,
   );
-  static const barMeta = TextStyle(
+  static const TextStyle barMeta = LookTextStyle(
     fontFamily: AppFonts.mono,
     fontSize: 12,
     color: AppColors.onSurfaceVariant,
@@ -71,7 +72,7 @@ abstract final class TabletText {
     height: 1.2,
     color: AppColors.onSurface,
   );
-  static const cellNumeric = TextStyle(
+  static const TextStyle cellNumeric = LookTextStyle(
     fontFamily: AppFonts.mono,
     fontSize: 12,
     height: 1.2,

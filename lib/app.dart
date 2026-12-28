@@ -13,6 +13,8 @@ import 'package:fnm/core/platform/desktop.dart';
 import 'package:fnm/core/platform/desktop_window.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/routing/back_navigation.dart';
+import 'package:fnm/core/theme/app_look.dart';
+import 'package:fnm/core/theme/desktop_look.dart';
 import 'package:fnm/core/theme/text_size.dart';
 import 'package:fnm/core/util/date_order.dart';
 import 'package:fnm/domain/services/cloud/cloud_backup_policy.dart';
@@ -32,6 +34,7 @@ import 'package:fnm/features/studio/studio_theme.dart';
 import 'package:fnm/features/world_pack/incoming_file.dart';
 import 'package:fnm/features/world_pack/world_pack_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/l10n/desktop_localizations.dart';
 import 'package:fnm/shared/desktop/desktop_app_frame.dart';
 import 'package:go_router/go_router.dart';
 
@@ -176,8 +179,15 @@ class _FnmAppState extends ConsumerState<FnmApp> {
       title: 'Football Nations Manager',
       debugShowCheckedModeBanner: false,
       theme: theme,
+      // The light and dark looks swap at once, not through a grey middle.
+      themeAnimationDuration: _desktop
+          ? Duration.zero
+          : kThemeAnimationDuration,
       locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: [
+        if (AppLook.desktop) const DesktopLocalizationsDelegate(),
+        ...AppLocalizations.localizationsDelegates,
+      ],
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: router,
       // Desktop: mouse drag and the wheel on horizontal lists. Phones keep
@@ -215,7 +225,7 @@ class _FnmAppState extends ConsumerState<FnmApp> {
           onEscape: _back!.escape,
           onToggleFullscreen: () => unawaited(toggleFullscreen(ref.read)),
           mac: isMacDesktop,
-          child: DesktopContentFrame(child: app),
+          child: DesktopLookSync(child: DesktopContentFrame(child: app)),
         );
       },
     );

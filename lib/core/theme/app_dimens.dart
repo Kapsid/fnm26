@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/widgets.dart';
+import 'package:fnm/core/theme/app_look.dart';
 
 /// Corner-radius tokens (from the `rounded` scale). 1rem = 16px.
 abstract final class AppRadii {
@@ -13,11 +14,20 @@ abstract final class AppRadii {
   static const double xl = 24; // 1.5rem
   static const double full = 9999;
 
-  static const BorderRadius smAll = BorderRadius.all(Radius.circular(sm));
-  static const BorderRadius baseAll = BorderRadius.all(Radius.circular(base));
-  static const BorderRadius mdAll = BorderRadius.all(Radius.circular(md));
-  static const BorderRadius lgAll = BorderRadius.all(Radius.circular(lg));
-  static const BorderRadius xlAll = BorderRadius.all(Radius.circular(xl));
+  /// [radius] on mobile, square on desktop: for a corner with no token.
+  static BorderRadius circular(double radius) =>
+      AppLook.desktop ? BorderRadius.zero : BorderRadius.circular(radius);
+
+  /// [radius] as one corner, square on desktop.
+  static Radius corner(double radius) =>
+      AppLook.desktop ? Radius.zero : Radius.circular(radius);
+
+  // Square on the desktop game ([LookRadius]).
+  static const BorderRadius smAll = LookRadius(Radius.circular(sm));
+  static const BorderRadius baseAll = LookRadius(Radius.circular(base));
+  static const BorderRadius mdAll = LookRadius(Radius.circular(md));
+  static const BorderRadius lgAll = LookRadius(Radius.circular(lg));
+  static const BorderRadius xlAll = LookRadius(Radius.circular(xl));
 }
 
 /// Spacing tokens on an 8px baseline grid.

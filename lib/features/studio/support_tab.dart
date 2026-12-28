@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
 
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/config/testing_flags.dart';
@@ -155,7 +156,7 @@ class _StudioSupportTabState extends ConsumerState<StudioSupportTab> {
           ),
         ),
         const SizedBox(height: 12),
-        Text(l.studioSignature.toUpperCase(), style: muted),
+        Text(l.studioSignature.caps, style: muted),
         const SizedBox(height: 18),
         // The badge picker, also for a lone badge kept from a retired pack
         // (no ticket shows it any more).
@@ -225,7 +226,7 @@ class _StudioSupportTabState extends ConsumerState<StudioSupportTab> {
         if (busy)
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.xs),
-            child: Text(l.studioWaiting.toUpperCase(), style: muted),
+            child: Text(l.studioWaiting.caps, style: muted),
           ),
         if (flow == SupporterFlowState.error &&
             _errorText(l, service.lastError) != null)
@@ -251,7 +252,7 @@ class _StudioSupportTabState extends ConsumerState<StudioSupportTab> {
                   foregroundColor: AppColors.ySilver,
                 ),
                 child: Text(
-                  l.studioRestore.toUpperCase(),
+                  l.studioRestore.caps,
                   style: AppTypography.labelSmall.copyWith(
                     fontSize: 11,
                     letterSpacing: 0.9,
@@ -263,7 +264,7 @@ class _StudioSupportTabState extends ConsumerState<StudioSupportTab> {
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Text(
-                l.studioPayOnce.toUpperCase(),
+                l.studioPayOnce.caps,
                 textAlign: TextAlign.end,
                 style: muted,
               ),
@@ -372,10 +373,10 @@ class SupporterTicket extends StatelessWidget {
                   fit: BoxFit.scaleDown,
                   alignment: AlignmentDirectional.centerStart,
                   child: Text(
-                    name.toUpperCase(),
+                    name.caps,
                     maxLines: 1,
-                    style: const TextStyle(
-                      fontFamily: AppFonts.mono,
+                    style: TextStyle(
+                      fontFamily: AppFonts.readout,
                       fontFamilyFallback: AppFonts.fallback,
                       fontWeight: FontWeight.w800,
                       fontSize: 19,
@@ -387,7 +388,7 @@ class SupporterTicket extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
-              Text(seat.toUpperCase(), style: mono9),
+              Text(seat.caps, style: mono9),
             ],
           ),
           const SizedBox(height: 8),
@@ -410,7 +411,7 @@ class SupporterTicket extends StatelessWidget {
           if (footer != null) ...[
             const SizedBox(height: 6),
             const Spacer(),
-            Text(footer.toUpperCase(), style: mono9),
+            Text(footer.caps, style: mono9),
           ],
         ],
       ),
@@ -432,8 +433,8 @@ class SupporterTicket extends StatelessWidget {
               child: Text(
                 pack.euroPrice,
                 maxLines: 1,
-                style: const TextStyle(
-                  fontFamily: AppFonts.mono,
+                style: TextStyle(
+                  fontFamily: AppFonts.readout,
                   fontFamilyFallback: AppFonts.fallback,
                   fontWeight: FontWeight.w800,
                   fontSize: 15,
@@ -461,7 +462,7 @@ class SupporterTicket extends StatelessWidget {
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
-                (owned ? l.studioTicketOn : l.studioTicketOff).toUpperCase(),
+                (owned ? l.studioTicketOn : l.studioTicketOff).caps,
                 maxLines: 1,
                 style: mono9.copyWith(color: AppColors.ySilver),
               ),
@@ -478,7 +479,7 @@ class SupporterTicket extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              l.studioTicketOwned.toUpperCase(),
+              l.studioTicketOwned.caps,
               style: mono9.copyWith(color: AppColors.ySilver),
             ),
             const SizedBox(height: 4),
@@ -513,8 +514,8 @@ class SupporterTicket extends StatelessWidget {
                             child: Text(
                               product.price,
                               maxLines: 1,
-                              style: const TextStyle(
-                                fontFamily: AppFonts.mono,
+                              style: TextStyle(
+                                fontFamily: AppFonts.readout,
                                 fontFamilyFallback: AppFonts.fallback,
                                 fontWeight: FontWeight.w800,
                                 fontSize: 17,
@@ -644,7 +645,7 @@ class _ThankYou extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(
-                            l.studioThanksTitle.toUpperCase(),
+                            l.studioThanksTitle.caps,
                             style: AppTypography.labelMedium.copyWith(
                               letterSpacing: 1.1,
                               color: AppColors.onSurface,
@@ -702,7 +703,7 @@ class _BadgePicker extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          l.studioBadgeTitle.toUpperCase(),
+          l.studioBadgeTitle.caps,
           style: AppTypography.labelSmall.copyWith(
             fontSize: 11,
             letterSpacing: 0.9,

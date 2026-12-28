@@ -25028,4 +25028,25 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Beralih dari telefon atau tablet? Sandarkan ke fail di sana, kemudian pulihkan daripada fail itu di sini.';
+
+  @override
+  String get settingsLookTitle => 'Penampilan';
+
+  @override
+  String get settingsLookDark => 'Gelap';
+
+  @override
+  String get settingsLookLight => 'Cerah';
+
+  @override
+  String get settingsLookSystem => 'Sama seperti komputer';
+
+  @override
+  String get desktopSearch => 'Cari';
+
+  @override
+  String get settingsCatDisplay => 'Paparan';
+
+  @override
+  String get settingsCatGame => 'Permainan';
 }

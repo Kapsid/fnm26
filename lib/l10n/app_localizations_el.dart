@@ -25189,4 +25189,25 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Έρχεσαι από κινητό ή tablet; Κάνε εκεί αντίγραφο σε αρχείο και επανάφερέ το εδώ.';
+
+  @override
+  String get settingsLookTitle => 'Εμφάνιση';
+
+  @override
+  String get settingsLookDark => 'Σκούρο';
+
+  @override
+  String get settingsLookLight => 'Ανοιχτό';
+
+  @override
+  String get settingsLookSystem => 'Όπως ο υπολογιστής';
+
+  @override
+  String get desktopSearch => 'Αναζήτηση';
+
+  @override
+  String get settingsCatDisplay => 'Οθόνη';
+
+  @override
+  String get settingsCatGame => 'Παιχνίδι';
 }

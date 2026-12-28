@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
+import 'package:fnm/core/theme/app_look.dart';
+import 'package:fnm/features/shell/desktop_shell.dart';
 import 'package:fnm/features/shell/tablet_sidebar.dart';
 import 'package:fnm/features/shell/tablet_top_bar.dart';
 import 'package:fnm/shared/tablet/tablet_shell_scope.dart';
@@ -120,7 +122,8 @@ const Set<String> tabletReadyPaths = <String>{
 };
 
 /// The tablet frame around every in-save screen: sidebar on the left, top bar
-/// above, the routed screen in what is left.
+/// above, the routed screen in what is left. The desktop game has its own
+/// ([DesktopShell]): a steel bar across the top, nothing at the side.
 ///
 /// Steps aside entirely (returns [child]) when there is no save in the link,
 /// or when the window is under [kTabletLayoutMinWidth] wide (iPad split view,
@@ -144,29 +147,35 @@ class TabletShell extends StatelessWidget {
       child: Material(
         color: AppColors.surface,
         child: SafeArea(
-          child: Row(
-            children: [
-              TabletSidebar(careerId: careerId, location: location),
-              const VerticalDivider(
-                width: 1,
-                thickness: 1,
-                color: AppColors.outlineVariant,
-              ),
-              Expanded(
-                child: Column(
+          child: AppLook.desktop
+              ? DesktopShell(
+                  careerId: careerId,
+                  location: location,
+                  child: child,
+                )
+              : Row(
                   children: [
-                    TabletTopBar(careerId: careerId),
-                    const Divider(
-                      height: 1,
+                    TabletSidebar(careerId: careerId, location: location),
+                    const VerticalDivider(
+                      width: 1,
                       thickness: 1,
                       color: AppColors.outlineVariant,
                     ),
-                    Expanded(child: child),
+                    Expanded(
+                      child: Column(
+                        children: [
+                          TabletTopBar(careerId: careerId),
+                          const Divider(
+                            height: 1,
+                            thickness: 1,
+                            color: AppColors.outlineVariant,
+                          ),
+                          Expanded(child: child),
+                        ],
+                      ),
+                    ),
                   ],
                 ),
-              ),
-            ],
-          ),
         ),
       ),
     );

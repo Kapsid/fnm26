@@ -25279,4 +25279,25 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Przechodzisz z telefonu lub tabletu? Zrób tam kopię do pliku i przywróć ją tutaj.';
+
+  @override
+  String get settingsLookTitle => 'Wygląd';
+
+  @override
+  String get settingsLookDark => 'Ciemny';
+
+  @override
+  String get settingsLookLight => 'Jasny';
+
+  @override
+  String get settingsLookSystem => 'Jak w komputerze';
+
+  @override
+  String get desktopSearch => 'Szukaj';
+
+  @override
+  String get settingsCatDisplay => 'Ekran';
+
+  @override
+  String get settingsCatGame => 'Gra';
 }

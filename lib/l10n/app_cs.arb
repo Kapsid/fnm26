@@ -6332,5 +6332,12 @@
   "backupExportDesktop": "ULOŽIT ZÁLOHU DO SOUBORU",
   "backupShareHintDesktop": "Vytvoří jeden soubor se všemi uloženými hrami a uloží ho, kam si vyberete.",
   "backupSafetySaveDesktop": "ULOŽIT KOPII",
-  "backupCrossPlatformHelpDesktop": "Přecházíte z telefonu nebo tabletu? Tam zálohujte do souboru a tady ho obnovte."
+  "backupCrossPlatformHelpDesktop": "Přecházíte z telefonu nebo tabletu? Tam zálohujte do souboru a tady ho obnovte.",
+  "settingsLookTitle": "Vzhled",
+  "settingsLookDark": "Tmavý",
+  "settingsLookLight": "Světlý",
+  "settingsLookSystem": "Podle počítače",
+  "desktopSearch": "Hledat",
+  "settingsCatDisplay": "Zobrazení",
+  "settingsCatGame": "Hra"
 }

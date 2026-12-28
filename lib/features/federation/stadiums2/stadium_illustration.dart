@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:math' as math;
 
+import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:flutter/material.dart';
 import 'package:fnm/domain/services/federation/national_stadiums.dart';
 import 'package:fnm/domain/services/federation/stadiums2/stadium_condition.dart';
@@ -131,7 +132,7 @@ class StadiumIllustration extends StatelessWidget {
     image: true,
     label: label,
     child: ClipRRect(
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: AppRadii.circular(14),
       child: AspectRatio(
         aspectRatio: 358 / 168,
         child: CustomPaint(

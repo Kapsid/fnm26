@@ -4,6 +4,8 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
 
+import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
@@ -264,7 +266,7 @@ class _StadiumRebuildScreenState extends ConsumerState<StadiumRebuildScreen> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label.toUpperCase(), style: stadiumOverline),
+        Text(label.caps, style: stadiumOverline),
         FittedBox(
           fit: BoxFit.scaleDown,
           alignment: AlignmentDirectional.centerStart,
@@ -304,7 +306,7 @@ class _StadiumRebuildScreenState extends ConsumerState<StadiumRebuildScreen> {
                 color: on || built
                     ? StadiumColors.positive
                     : Colors.transparent,
-                borderRadius: BorderRadius.circular(6),
+                borderRadius: AppRadii.circular(6),
                 border: on || built
                     ? null
                     : Border.all(color: AppColors.outline, width: 1.5),

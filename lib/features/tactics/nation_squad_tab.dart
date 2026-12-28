@@ -560,7 +560,7 @@ class _Stat extends StatelessWidget {
               child: Text(
                 value,
                 style: AppTypography.titleMedium.copyWith(
-                  fontFamily: AppFonts.mono,
+                  fontFamily: AppFonts.readout,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -1286,7 +1286,7 @@ class _PlayerRow extends StatelessWidget {
                 '${p.overall}',
                 textAlign: TextAlign.end,
                 style: AppTypography.labelLarge.copyWith(
-                  fontFamily: AppFonts.mono,
+                  fontFamily: AppFonts.readout,
                   fontWeight: FontWeight.w800,
                   color: out ? AppColors.onSurfaceVariant : null,
                 ),

@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
 
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/layout/form_factor.dart';
@@ -1017,7 +1018,7 @@ class _TacticsTab extends StatelessWidget {
           if (byId[id] case final p?)
             _PlayerRow(
               player: p,
-              slot: i < positions.length ? positions[i].name.toUpperCase() : '',
+              slot: i < positions.length ? positions[i].name.caps : '',
               run: run,
               onTap: open,
             ),
@@ -1055,7 +1056,7 @@ class _PlayerRow extends StatelessWidget {
       leading: SizedBox(
         width: 40,
         child: Text(
-          slot.isEmpty ? player.position.name.toUpperCase() : slot,
+          slot.isEmpty ? player.position.name.caps : slot,
           style: AppTypography.labelSmall.copyWith(
             color: slot.isEmpty
                 ? AppColors.onSurfaceVariant

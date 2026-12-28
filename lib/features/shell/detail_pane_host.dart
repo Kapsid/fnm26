@@ -6,8 +6,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:fnm/core/routing/app_router.dart';
-import 'package:fnm/core/theme/app_colors.dart';
-import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/shared/tablet/panel.dart';
 import 'package:fnm/features/nations/nation_vitrine_screen.dart';
 import 'package:fnm/features/player/player_detail_screen.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -68,26 +67,13 @@ class DetailPaneHost extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Container(
-          height: 34,
-          color: AppColors.surfaceContainer,
+        PanelHeader(
+          title: title,
           padding: const EdgeInsetsDirectional.only(start: 12, end: 4),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  title.capsIn(l.localeName),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TabletText.panelTitle,
-                ),
-              ),
-              TextButton(
-                key: fullProfileKey,
-                onPressed: () => context.push(route),
-                child: Text(l.paneFullProfile, style: TabletText.panelLink),
-              ),
-            ],
+          action: TextButton(
+            key: fullProfileKey,
+            onPressed: () => context.push(route),
+            child: Text(l.paneFullProfile, style: TabletText.panelLink),
           ),
         ),
         Expanded(child: body),

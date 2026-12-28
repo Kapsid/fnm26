@@ -6332,5 +6332,12 @@
   "backupExportDesktop": "SALVEAZĂ UN FIȘIER DE BACKUP",
   "backupShareHintDesktop": "Creează un fișier de backup cu toate salvările și îl salvează unde alegi.",
   "backupSafetySaveDesktop": "SALVEAZĂ O COPIE",
-  "backupCrossPlatformHelpDesktop": "Vii de pe telefon sau tabletă? Fă acolo backup într-un fișier, apoi restaurează-l aici."
+  "backupCrossPlatformHelpDesktop": "Vii de pe telefon sau tabletă? Fă acolo backup într-un fișier, apoi restaurează-l aici.",
+  "settingsLookTitle": "Aspect",
+  "settingsLookDark": "Întunecat",
+  "settingsLookLight": "Luminos",
+  "settingsLookSystem": "Ca pe computer",
+  "desktopSearch": "Caută",
+  "settingsCatDisplay": "Ecran",
+  "settingsCatGame": "Joc"
 }

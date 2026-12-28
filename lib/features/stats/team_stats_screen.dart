@@ -321,7 +321,7 @@ class _PodiumPlace extends StatelessWidget {
                 entry.value,
                 maxLines: 1,
                 style: AppTypography.titleMedium.copyWith(
-                  fontFamily: AppFonts.mono,
+                  fontFamily: AppFonts.readout,
                   color: ink,
                   fontWeight: FontWeight.w700,
                   fontSize: first ? 28 : 21,

@@ -6332,5 +6332,12 @@
   "backupExportDesktop": "बैकअप फ़ाइल सेव करें",
   "backupShareHintDesktop": "सभी सेव की एक बैकअप फ़ाइल बनाकर आपकी चुनी जगह पर सेव करता है।",
   "backupSafetySaveDesktop": "एक कॉपी सेव करें",
-  "backupCrossPlatformHelpDesktop": "फ़ोन या टैबलेट से आ रहे हैं? वहाँ फ़ाइल में बैकअप लें, फिर यहाँ उसी फ़ाइल से रीस्टोर करें।"
+  "backupCrossPlatformHelpDesktop": "फ़ोन या टैबलेट से आ रहे हैं? वहाँ फ़ाइल में बैकअप लें, फिर यहाँ उसी फ़ाइल से रीस्टोर करें।",
+  "settingsLookTitle": "रूप",
+  "settingsLookDark": "गहरा",
+  "settingsLookLight": "हल्का",
+  "settingsLookSystem": "कंप्यूटर जैसा",
+  "desktopSearch": "खोजें",
+  "settingsCatDisplay": "डिस्प्ले",
+  "settingsCatGame": "खेल"
 }

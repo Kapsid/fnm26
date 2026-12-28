@@ -12,6 +12,7 @@
 /// is, and the camera eases to a new level.
 library;
 
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/theme/app_colors.dart';
@@ -132,11 +133,11 @@ class _ViewPanel extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            l.settingsMatchViewTitle.toUpperCase(),
+            l.settingsMatchViewTitle.caps,
             style: caption.copyWith(color: AppColors.onSurface),
           ),
           const SizedBox(height: 8),
-          Text(l.settingsPitchStyleLabel.toUpperCase(), style: caption),
+          Text(l.settingsPitchStyleLabel.caps, style: caption),
           const SizedBox(height: 4),
           _Segments(
             children: [
@@ -156,7 +157,7 @@ class _ViewPanel extends ConsumerWidget {
           // view only (the classic one always draws shirts).
           if (style == PitchViewStyle.immersive) ...[
             const SizedBox(height: 8),
-            Text(l.settingsPitchViewLabel.toUpperCase(), style: caption),
+            Text(l.settingsPitchViewLabel.caps, style: caption),
             const SizedBox(height: 4),
             _Segments(
               children: [
@@ -170,7 +171,7 @@ class _ViewPanel extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 8),
-            Text(l.settingsPitchPlayersLabel.toUpperCase(), style: caption),
+            Text(l.settingsPitchPlayersLabel.caps, style: caption),
             const SizedBox(height: 4),
             _Segments(
               children: [
@@ -248,7 +249,7 @@ class _Segment extends StatelessWidget {
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
-            text.toUpperCase(),
+            text.caps,
             maxLines: 1,
             style: AppTypography.labelSmall.copyWith(
               fontSize: 11.5,

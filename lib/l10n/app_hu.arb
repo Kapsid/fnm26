@@ -6332,5 +6332,12 @@
   "backupExportDesktop": "BIZTONSÁGI FÁJL MENTÉSE",
   "backupShareHintDesktop": "Egy biztonsági fájlt készít az összes mentésről, és oda menti, ahová választod.",
   "backupSafetySaveDesktop": "MÁSOLAT MENTÉSE",
-  "backupCrossPlatformHelpDesktop": "Telefonról vagy tabletről jössz? Ott ments fájlba, itt pedig állítsd vissza abból."
+  "backupCrossPlatformHelpDesktop": "Telefonról vagy tabletről jössz? Ott ments fájlba, itt pedig állítsd vissza abból.",
+  "settingsLookTitle": "Megjelenés",
+  "settingsLookDark": "Sötét",
+  "settingsLookLight": "Világos",
+  "settingsLookSystem": "Mint a számítógépen",
+  "desktopSearch": "Keresés",
+  "settingsCatDisplay": "Kijelző",
+  "settingsCatGame": "Játék"
 }
