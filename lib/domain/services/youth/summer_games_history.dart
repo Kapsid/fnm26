@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/classic/classic_nations.dart';
 import 'package:fnm/domain/services/competition/real_history.dart';
 import 'package:fnm/domain/services/youth/summer_games.dart';
 
@@ -14,6 +15,10 @@ typedef SummerGamesHistoryEdition = ({
   String silver,
   String bronze,
   String host,
+
+  /// The final's score, the winner's goals first (level: won on penalties);
+  /// null for 1920, whose final was abandoned.
+  (int, int)? score,
 });
 
 /// The real past medallists of the summer event's men's football, so the
@@ -27,11 +32,12 @@ typedef SummerGamesHistoryEdition = ({
 /// From 1908, the first played by national sides. The British amateurs of
 /// 1908 and 1912 were England's. A dissolved country reads as its successor
 /// ([RealHistory.aliases]); an edition whose winner the world lacks (the
-/// Soviet Union, East Germany) is left out, and a lesser medal of theirs is
-/// left blank.
+/// Soviet Union, East Germany) is left out, as the seniors' are, and a bronze
+/// of theirs is left blank.
 abstract final class SummerGamesHistory {
-  /// The nation id of a silver medallist the world lacks: no nation.
-  static const int unknown = 0;
+  /// The nation id of a silver medallist the world lacks: East Germany's
+  /// (1980), which only the page names (see `SummerGamesView`).
+  static const int unknown = ClassicNations.eastGermanyId;
 
   /// The editions as honours of [nations], oldest first.
   static List<Honour> honours(Iterable<Nation> nations) {
@@ -59,8 +65,8 @@ abstract final class SummerGamesHistory {
             thirdId2: null,
             hostId: resolve(e.host),
             hostIds: [?resolve(e.host)],
-            finalHomeScore: null,
-            finalAwayScore: null,
+            finalHomeScore: e.score?.$1,
+            finalAwayScore: e.score?.$2,
             topScorerName: null,
             topScorerGoals: null,
           ),
@@ -84,6 +90,7 @@ abstract final class SummerGamesHistory {
   static const editions = <SummerGamesHistoryEdition>[
     (
       year: 1908,
+      score: (2, 0),
       gold: 'England',
       silver: 'Denmark',
       bronze: 'Netherlands',
@@ -91,6 +98,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 1912,
+      score: (4, 2),
       gold: 'England',
       silver: 'Denmark',
       bronze: 'Netherlands',
@@ -98,6 +106,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 1920,
+      score: null,
       gold: 'Belgium',
       silver: 'Spain',
       bronze: 'Netherlands',
@@ -105,6 +114,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 1924,
+      score: (3, 0),
       gold: 'Uruguay',
       silver: 'Switzerland',
       bronze: 'Sweden',
@@ -112,6 +122,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 1928,
+      score: (2, 1),
       gold: 'Uruguay',
       silver: 'Argentina',
       bronze: 'Italy',
@@ -119,6 +130,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 1936,
+      score: (2, 1),
       gold: 'Italy',
       silver: 'Austria',
       bronze: 'Norway',
@@ -126,6 +138,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 1948,
+      score: (3, 1),
       gold: 'Sweden',
       silver: 'Yugoslavia',
       bronze: 'Denmark',
@@ -133,6 +146,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 1952,
+      score: (2, 0),
       gold: 'Hungary',
       silver: 'Yugoslavia',
       bronze: 'Sweden',
@@ -140,6 +154,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 1956,
+      score: (1, 0),
       gold: 'Soviet Union',
       silver: 'Yugoslavia',
       bronze: 'Bulgaria',
@@ -147,6 +162,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 1960,
+      score: (3, 1),
       gold: 'Yugoslavia',
       silver: 'Denmark',
       bronze: 'Hungary',
@@ -154,6 +170,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 1964,
+      score: (2, 1),
       gold: 'Hungary',
       silver: 'Czechoslovakia',
       bronze: 'Germany',
@@ -161,6 +178,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 1968,
+      score: (4, 1),
       gold: 'Hungary',
       silver: 'Bulgaria',
       bronze: 'Japan',
@@ -168,6 +186,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 1972,
+      score: (2, 1),
       gold: 'Poland',
       silver: 'Hungary',
       bronze: 'Soviet Union',
@@ -175,6 +194,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 1976,
+      score: (3, 1),
       gold: 'East Germany',
       silver: 'Poland',
       bronze: 'Soviet Union',
@@ -182,6 +202,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 1980,
+      score: (1, 0),
       gold: 'Czechoslovakia',
       silver: 'East Germany',
       bronze: 'Soviet Union',
@@ -189,6 +210,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 1984,
+      score: (2, 0),
       gold: 'France',
       silver: 'Brazil',
       bronze: 'Yugoslavia',
@@ -196,6 +218,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 1988,
+      score: (2, 1),
       gold: 'Soviet Union',
       silver: 'Brazil',
       bronze: 'West Germany',
@@ -203,6 +226,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 1992,
+      score: (3, 2),
       gold: 'Spain',
       silver: 'Poland',
       bronze: 'Ghana',
@@ -210,6 +234,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 1996,
+      score: (3, 2),
       gold: 'Nigeria',
       silver: 'Argentina',
       bronze: 'Brazil',
@@ -217,6 +242,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 2000,
+      score: (2, 2),
       gold: 'Cameroon',
       silver: 'Spain',
       bronze: 'Chile',
@@ -224,6 +250,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 2004,
+      score: (1, 0),
       gold: 'Argentina',
       silver: 'Paraguay',
       bronze: 'Italy',
@@ -231,6 +258,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 2008,
+      score: (1, 0),
       gold: 'Argentina',
       silver: 'Nigeria',
       bronze: 'Brazil',
@@ -238,6 +266,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 2012,
+      score: (2, 1),
       gold: 'Mexico',
       silver: 'Brazil',
       bronze: 'South Korea',
@@ -245,6 +274,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 2016,
+      score: (1, 1),
       gold: 'Brazil',
       silver: 'Germany',
       bronze: 'Nigeria',
@@ -252,6 +282,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 2020,
+      score: (2, 1),
       gold: 'Brazil',
       silver: 'Spain',
       bronze: 'Mexico',
@@ -259,6 +290,7 @@ abstract final class SummerGamesHistory {
     ),
     (
       year: 2024,
+      score: (5, 3),
       gold: 'Spain',
       silver: 'France',
       bronze: 'Morocco',

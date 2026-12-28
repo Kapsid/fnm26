@@ -272,7 +272,7 @@ class _TournamentsTabletLayoutState
         competition: s.pick.letter,
         wide: true,
       ),
-      _PickKind.summerGames => SummerGamesBody(careerId: careerId),
+      _PickKind.summerGames => SummerGamesDetailView(careerId: careerId),
     };
   }
 }
