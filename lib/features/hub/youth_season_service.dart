@@ -475,22 +475,32 @@ class YouthSeasonService {
     }
     // Every line covered (1.2.1): an opponent short of keepers or a line is
     // topped up with cover boys like the manager's own pools.
-    final lines = YouthPools.ensureLines(
-      YouthPools.split(players, years),
-      years,
-      cover: (lvl, line, count) {
-        final age = YouthPools.coverAge(lvl, years);
-        if (age == null) return const [];
-        return PlayerLifecycle.coverBoys(
-          players,
-          nationId,
-          years,
-          age: age,
-          line: line,
-          count: count,
-        );
-      },
-    ).split;
+    final lines = await withCoverAsRead(
+      YouthPools.ensureLines(
+        YouthPools.split(players, years),
+        years,
+        cover: (lvl, line, count) {
+          final age = YouthPools.coverAge(lvl, years);
+          if (age == null) return const [];
+          return PlayerLifecycle.coverBoys(
+            players,
+            nationId,
+            years,
+            age: age,
+            line: line,
+            count: count,
+          );
+        },
+      ).split,
+      (id) => _ref
+          .read(playerRepositoryProvider)
+          .byId(
+            id,
+            agingYears: years,
+            saveSeed: career.rngSeed,
+            careerId: career.id,
+          ),
+    );
     final eligible = [
       ...lines.u19,
       if (level == TeamLevel.u21) ...lines.u21,
