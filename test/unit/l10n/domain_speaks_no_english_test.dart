@@ -144,9 +144,6 @@ const Map<String, Set<String>> _allowed = {
   // A debug toString (test failure output, logs), never on a screen: the
   // slot switches are drawn as position badges through the l10n codes.
   'lib/domain/entities/tactics.dart': {r'SlotSwitches(${toJson()})'},
-  // A debug toString (test failure output, logs), never on a screen: the
-  // desktop's 3D renderer and where it was found.
-  'lib/features/match/match3d/match3d_renderer.dart': {'Match3dRenderer('},
   // A debug toString for test failure output: an added sponsor's id. Its
   // name is printed through `sponsorBrandName`.
   'lib/domain/services/federation/sponsors.dart': {r'Sponsor($id)'},
