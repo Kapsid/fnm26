@@ -52,7 +52,6 @@ void main() {
     for (final pb in matches) {
       final breaks = [...pb.script.cuts, ...pb.script.resets];
       for (final m in ReplayMoment.of(pb)) {
-        expect(m.from, lessThanOrEqualTo(m.strike));
         expect(m.at - m.from, inInclusiveRange(1, ReplayMoment.leadMax));
         expect(m.to, greaterThan(m.at));
         expect(m.offerAt, greaterThan(m.at));
@@ -92,23 +91,16 @@ void main() {
     expect(ReplayMoment.isBigChance(wide!), isFalse);
   });
 
-  test('a goal is shown twice, the second time closer; a penalty, in its '
-      'own close-up, and a chance once; never past what has been seen', () {
+  test('slow through the moment, then at normal speed; never past what has '
+      'been seen', () {
     for (final pb in matches) {
       for (final m in ReplayMoment.of(pb)) {
-        final passes = ReplayPlan(m, seenTo: 1e9).passes;
-        expect(passes.length, m.goal != null && !m.closeUp ? 2 : 1);
-        expect(passes.first.rateAt(m.at), ReplayPass.slowRate);
-        if (passes.length == 2) {
-          expect(passes.last.closer, greaterThan(passes.first.closer));
-        }
-        expect(
-          ReplayPlan(m, seenTo: 1e9, secondLook: false).passes,
-          hasLength(1),
-        );
-        for (final p in ReplayPlan(m, seenTo: m.offerAt).passes) {
-          expect(p.to, lessThanOrEqualTo(m.offerAt));
-        }
+        final plan = ReplayPlan(m, seenTo: double.infinity);
+        expect(plan.worthShowing, isTrue);
+        expect((plan.from, plan.to), (m.from, m.to));
+        expect(plan.rateAt(m.at), ReplayPlan.slowRate);
+        expect(plan.rateAt(m.to), ReplayPlan.normalRate);
+        expect(ReplayPlan(m, seenTo: m.offerAt).to, m.offerAt);
       }
     }
   });

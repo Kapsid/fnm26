@@ -100,7 +100,7 @@ class PitchMatchView extends ConsumerStatefulWidget {
   /// The replay on show, when [clock] and [script] are a replay's: the
   /// camera goes in closer, in either view (with reduced motion it stays as
   /// it is), and the video referee's caption, long read, stays off.
-  final ReplayShow? replay;
+  final ReplayPlan? replay;
 
   /// The match's atmosphere as of the minute shown, 0..1 (see
   /// `MatchAtmosphere`): how many flags wave, how often cameras flash and
@@ -334,7 +334,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       widget.clock.addListener(_onClock);
     }
     if (!identical(old.clock, widget.clock) || old.replay != widget.replay) {
-      // Into a replay, its next look, or back to live play: a cut.
+      // Into a replay, or back to live play: a cut.
       _cameraClock = double.nan;
     }
     if (!identical(old.shootout, widget.shootout)) {
@@ -476,8 +476,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       final replay = _reframes ? widget.replay : null;
       final shot = replay == null
           ? director.shotAt(t, level: level)
-          : replay.plan.shotAt(
-              replay.pass,
+          : replay.shotAt(
               t,
               live: (at) => director.shotAt(at, level: level),
               level: level,
@@ -489,9 +488,8 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       // The ball itself never leaves the window, however close it is
       // (3x) and however fast play goes; not while the camera is on the
       // scorer after a goal.
-      final onBall = replay == null
-          ? !director.celebrating(t) && !director.onSub(t)
-          : replay.pass.focus == ReplayFocus.ball;
+      final onBall =
+          replay != null || !director.celebrating(t) && !director.onSub(t);
       if (widget.script.ballPhases.isNotEmpty && onBall) {
         final (ball, height) = widget.script.ballAt(t);
         keep = projection.toScreenOpen(ball.x, ball.y, height);
