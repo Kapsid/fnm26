@@ -10,6 +10,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/night_colors.dart';
 import 'package:fnm/core/util/text_variety.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
@@ -146,10 +147,20 @@ class PitchMatchView extends ConsumerStatefulWidget {
   static const double cameraZoom = PitchViewGeometry.zoom;
 
   /// The projection the view draws (and bakes) at [size]: always centred.
-  static PitchProjection projectionFor(Size size) => PitchProjection(size, (
-    centreX: PitchDims.length / 2,
-    zoom: cameraZoom,
-  ));
+  /// The desktop's wide picture is seen from lower down.
+  static PitchProjection projectionFor(Size size) {
+    const cam = (centreX: PitchDims.length / 2, zoom: cameraZoom);
+    if (AppLook.desktop &&
+        size.width >= size.height * PitchViewGeometry.desktopWideFrom) {
+      return PitchProjection(
+        size,
+        cam,
+        top: PitchViewGeometry.desktopTop,
+        rise: PitchViewGeometry.desktopRise,
+      );
+    }
+    return PitchProjection(size, cam);
+  }
 
   @override
   ConsumerState<PitchMatchView> createState() => PitchMatchViewState();
@@ -541,14 +552,15 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       bakeRatioFor(dpr, size, _zoom.magFor(size));
 
   /// The widest a baked look may be, in pixels.
-  static const double maxBakeWidth = 4096;
+  /// More on the desktop, whose picture is wider and whose memory larger.
+  static double get maxBakeWidth => AppLook.desktop ? 6144 : 4096;
 
   /// [_bakeRatio] for a [level] (for tests).
   @visibleForTesting
   static double bakeRatioFor(double dpr, Size size, double level) {
     if (level <= 1) return dpr;
-    final cap = math.max(dpr, level >= 3 ? 4.0 : 3.0);
-    final want = math.min(dpr * (level + CameraDirector.maxPush), cap);
+    final cap = math.max(dpr, level >= 3 || AppLook.desktop ? 4.0 : 3.0);
+    final want = math.min(dpr * (level + CameraDirector.pushFor(level)), cap);
     if (size.width <= 0) return want;
     return math.max(dpr, math.min(want, maxBakeWidth / size.width));
   }

@@ -6,6 +6,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
 import 'package:fnm/domain/services/match/pitch/match_officials.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
@@ -382,6 +383,15 @@ class CameraDirector {
   /// dangerous attack (added to the level's magnification).
   static const double maxPush = 0.25;
 
+  /// [maxPush] on the desktop, over any level but the whole ground: its
+  /// picture is wide enough to stand well back in midfield and go right in
+  /// on an attack, where the men are big enough to show their faces.
+  static const double desktopPush = 1.3;
+
+  /// The most the camera pushes in over the zoom level [level].
+  static double pushFor(double level) =>
+      AppLook.desktop && level > 1 ? desktopPush : maxPush;
+
   /// How much of [maxPush] the camera keeps on the scorer after a goal.
   static const double celebrationPush = 0.6;
 
@@ -494,17 +504,17 @@ class CameraDirector {
       final i = c.scorer;
       if (i == null) break;
       final (p, _) = script.actorAt(i, t);
-      return (aim: _clamp(p), scale: level + maxPush * celebrationPush);
+      return (aim: _clamp(p), scale: level + pushFor(level) * celebrationPush);
     }
     for (final p in _penalties) {
       if (t < p.from || t >= p.to) continue;
       return (
         aim: _clamp(p.aim),
-        scale: math.max(level + maxPush, penaltyLevel),
+        scale: math.max(level + pushFor(level), penaltyLevel),
       );
     }
     if (onSub(t)) {
-      return (aim: _clamp(subAim), scale: level + maxPush * subPush);
+      return (aim: _clamp(subAim), scale: level + pushFor(level) * subPush);
     }
     final phases = script.ballPhases;
     if (phases.isEmpty) return (aim: PitchDims.centre, scale: level);
@@ -540,9 +550,17 @@ class CameraDirector {
       aim = Offset2.lerp(aim, mouth, w);
     }
     if (_longAt(t, i)) {
-      return (aim: _clamp(aim), scale: math.max(1.0, level * widest));
+      // Pushing in as far as the desktop does, a cross or a long shot must
+      // not pull it back out as the chance comes.
+      final push = AppLook.desktop && level > 1
+          ? pushFor(level) * dangerAt(t)
+          : 0.0;
+      return (
+        aim: _clamp(aim),
+        scale: math.max(1.0, level * widest + push),
+      );
     }
-    return (aim: _clamp(aim), scale: level + maxPush * dangerAt(t));
+    return (aim: _clamp(aim), scale: level + pushFor(level) * dangerAt(t));
   }
 
   /// How dangerous play is round screen second [t] (0 to 1): the ball in

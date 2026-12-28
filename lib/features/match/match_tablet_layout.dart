@@ -108,6 +108,7 @@ class _MatchTabletLayout extends StatelessWidget {
                               _sideMin,
                               _sideMax,
                             );
+                      if (_wide) return _wideRow(l, c.maxWidth);
                       return Row(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -137,6 +138,32 @@ class _MatchTabletLayout extends StatelessWidget {
       ),
     );
   }
+
+  /// The desktop's Pitch mode: the picture takes all the width it can use,
+  /// and both panels stand one over the other in one column beside it.
+  bool get _wide => AppLook.desktop && _pitchMode;
+
+  /// The widest the desktop's picture is for its height.
+  static const double _wideAspect = 1.9;
+
+  Widget _wideRow(AppLocalizations l, double width) => Row(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Expanded(child: _centre(l)),
+      const SizedBox(width: _gap),
+      SizedBox(
+        width: (width * 0.24).clamp(_sideMin, _sideMax),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(child: _statsColumn(l)),
+            const SizedBox(height: _gap),
+            Expanded(child: _lineupsColumn(l)),
+          ],
+        ),
+      ),
+    ],
+  );
 
   /// The Summary and the match stats, a tab each (in Pitch mode the
   /// momentum is under the TV's header, and the ground in it). Two short
@@ -220,10 +247,12 @@ class _MatchTabletLayout extends StatelessWidget {
       final tv = tvHeader;
       final header = tv is MatchTvHeader ? tv.heightNow : MatchTvHeader.height;
       final band = momentum == null ? 0.0 : _momentumBand;
-      final w = math.max<double>(
-        0,
-        math.min(c.maxWidth, (c.maxHeight - header - band) * kPitchModeAspect),
-      );
+      final room = math.max<double>(1, c.maxHeight - header - band);
+      // The desktop's fills the column; the others keep the one aspect.
+      final aspect = _wide
+          ? (c.maxWidth / room).clamp(kPitchModeAspect, _wideAspect)
+          : kPitchModeAspect;
+      final w = math.min(c.maxWidth, room * aspect);
       return Align(
         alignment: Alignment.topCenter,
         child: ClipRRect(
@@ -245,7 +274,7 @@ class _MatchTabletLayout extends StatelessWidget {
                 // reckoned, the picture gives way in size, never cut off.
                 Flexible(
                   child: AspectRatio(
-                    aspectRatio: kPitchModeAspect,
+                    aspectRatio: aspect,
                     child: pitchView,
                   ),
                 ),

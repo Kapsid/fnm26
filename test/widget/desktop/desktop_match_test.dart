@@ -12,7 +12,9 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/platform/desktop.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_theme.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
@@ -163,13 +165,14 @@ late ui.Image _image;
 Future<void> _pump(
   WidgetTester tester, {
   Map<String, Object> prefs = const {},
+  Size size = const Size(1440, 1000),
 }) async {
   SharedPreferences.setMockInitialValues({
     kMatchViewModePrefsKey: 'pitch',
     ...prefs,
   });
   tester.view
-    ..physicalSize = const Size(1440, 1000)
+    ..physicalSize = size
     ..devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
   final c = ProviderContainer(
@@ -179,6 +182,7 @@ Future<void> _pump(
       matchAttemptSaltProvider.overrideWithValue(() => 7),
       pitchStadiumBakerProvider.overrideWithValue(_InstantBaker(_image)),
       pitchPlaybackBuilderProvider.overrideWithValue((b) async => b.run()),
+      formFactorProvider.overrideWithValue(FormFactor.tablet),
       isDesktopProvider.overrideWithValue(true),
     ],
   );
@@ -241,4 +245,31 @@ void main() {
     await _until(tester, () => !screen.replays.replaying);
     await _until(tester, () => _playing(tester));
   });
+
+  for (final size in const [
+    Size(1100, 720),
+    Size(1440, 900),
+    Size(2560, 1440),
+  ]) {
+    testWidgets('the picture takes most of a ${size.width.round()} wide '
+        'window, both panels in one column beside it', (tester) async {
+      AppLook.debugDesktop = true;
+      addTearDown(() => AppLook.debugDesktop = null);
+      await _pump(tester, size: size);
+      await _until(tester, () => _ready(tester));
+      expect(tester.takeException(), isNull);
+      final picture = tester.getRect(find.byType(PitchMatchView));
+      expect(picture.width, greaterThan(size.width * 0.6));
+      expect(picture.width / picture.height, inInclusiveRange(1.39, 1.91));
+      final tabs = [
+        for (final e in find.byType(TabBarView).evaluate())
+          tester.getRect(find.byWidget(e.widget)),
+      ];
+      expect(tabs, hasLength(2));
+      for (final t in tabs) {
+        expect(t.left, greaterThan(picture.right));
+        expect(t.height, greaterThan(120));
+      }
+    });
+  }
 }
