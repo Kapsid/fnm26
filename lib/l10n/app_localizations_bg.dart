@@ -8763,6 +8763,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get tourZoneOceania => 'ОКЕАНИЯ';
 
   @override
+  String get tourBetweenContinents => 'Междуконтинентални';
+
+  @override
   String get tourZoneIntercontinental => 'МЕЖДУКОНТИНЕНТАЛНО';
 
   @override

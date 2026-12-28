@@ -2182,6 +2182,7 @@
   "tourZoneAfrica": "非洲",
   "tourZoneAsia": "亚洲",
   "tourZoneOceania": "大洋洲",
+  "tourBetweenContinents": "洲际",
   "tourZoneIntercontinental": "洲际",
   "tourZoneLeague": "{league}级联赛",
   "tourHostedBy": "东道主  {hosts}",

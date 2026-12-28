@@ -2166,6 +2166,7 @@
   "tourZoneAfrica": "AFRIKKA",
   "tourZoneAsia": "AASIA",
   "tourZoneOceania": "OSEANIA",
+  "tourBetweenContinents": "Maanosien väliset",
   "tourZoneIntercontinental": "MAANOSIEN VÄLINEN",
   "tourZoneLeague": "DIV. {league}",
   "tourHostedBy": "ISÄNNÄT  {hosts}",

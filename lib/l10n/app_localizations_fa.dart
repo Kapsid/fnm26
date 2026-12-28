@@ -8685,6 +8685,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get tourZoneOceania => 'اقیانوسیه';
 
   @override
+  String get tourBetweenContinents => 'بین‌قاره‌ای';
+
+  @override
   String get tourZoneIntercontinental => 'بین‌قاره‌ای';
 
   @override

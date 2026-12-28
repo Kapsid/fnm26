@@ -2160,6 +2160,7 @@
   "tourZoneAfrica": "أفريقيا",
   "tourZoneAsia": "آسيا",
   "tourZoneOceania": "أوقيانوسيا",
+  "tourBetweenContinents": "عابر للقارات",
   "tourZoneIntercontinental": "عابر للقارات",
   "tourZoneLeague": "الدوري {league}",
   "tourHostedBy": "تستضيفها  {hosts}",

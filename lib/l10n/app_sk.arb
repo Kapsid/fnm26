@@ -2182,6 +2182,7 @@
   "tourZoneAfrica": "AFRIKA",
   "tourZoneAsia": "ÁZIA",
   "tourZoneOceania": "OCEÁNIA",
+  "tourBetweenContinents": "Medzi kontinentmi",
   "tourZoneIntercontinental": "MEDZI KONTINENTMI",
   "tourZoneLeague": "LIGA {league}",
   "tourHostedBy": "USPORIADATEĽ  {hosts}",

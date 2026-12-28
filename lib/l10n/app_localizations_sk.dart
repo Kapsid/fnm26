@@ -8994,6 +8994,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get tourZoneOceania => 'OCEÁNIA';
 
   @override
+  String get tourBetweenContinents => 'Medzi kontinentmi';
+
+  @override
   String get tourZoneIntercontinental => 'MEDZI KONTINENTMI';
 
   @override

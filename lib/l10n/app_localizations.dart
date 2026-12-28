@@ -13312,6 +13312,12 @@ abstract class AppLocalizations {
   /// **'OCEANIA'**
   String get tourZoneOceania;
 
+  /// Tournaments screen: heading, after the continents' own (Europe, Africa, ...), over the cups played between continents.
+  ///
+  /// In en, this message translates to:
+  /// **'Between continents'**
+  String get tourBetweenContinents;
+
   /// Zone strap under the Continental Clash tile.
   ///
   /// In en, this message translates to:
