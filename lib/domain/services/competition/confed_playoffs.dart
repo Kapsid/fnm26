@@ -10,6 +10,7 @@ import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/qualification.dart';
 import 'package:fnm/domain/services/competition/qualification_format.dart';
@@ -42,6 +43,7 @@ abstract final class TwoLegged {
     ...AfcQualifying.firstLegOf,
     ...RegionalCups.firstLegOf,
     ...NaCupQualifying.firstLegOf,
+    ...NaNationsCup.firstLegOf,
   };
 
   /// Whether [round] is the second leg of a two-legged tie.
@@ -120,7 +122,10 @@ typedef AfcGroup = ({String name, List<int> sides});
 /// * Oceania: its place is held back from the groups. The top two of the
 ///   ladder (the group winners) meet in a one-off final at the Oceania Cup's
 ///   host: the winner qualifies, the loser goes to the intercontinental
-///   play-off.
+///   play-off. A cycle on the real three-round shape (see `OfcQualifying`)
+///   sends the top two of each group instead, to one-off semi-finals
+///   ([ofcSemi]) and that final; its preliminary round ([prelimRounds],
+///   March) is a fixture of the same competition.
 ///
 /// Every step is stored (DrawSlots: kind [kind], confederation-scoped) and
 /// every match is a fixture of a competition of [kind] for its
@@ -144,19 +149,44 @@ abstract final class ConfedPlayoffs {
   /// Oceania's final.
   static const String ofcFinal = 'OFINAL';
 
-  /// Every step's round codes.
-  static const Set<String> rounds = {
+  /// Oceania's semi-finals (the three-round shape, see `OfcQualifying`).
+  static const String ofcSemi = 'OSF';
+
+  /// Oceania's preliminary round, March W-1 (the three-round shape): its
+  /// semi-finals and final.
+  static const String ofcPrelimSemi = 'OPSF';
+  static const String ofcPrelimFinal = 'OPFINAL';
+
+  /// The preliminary round's rounds: stored in Oceania's step competition,
+  /// but played months before the November steps (see [stepRounds]).
+  static const Set<String> prelimRounds = {ofcPrelimSemi, ofcPrelimFinal};
+
+  /// The November steps' round codes.
+  static const Set<String> stepRounds = {
     cafSemi,
     cafFinal,
     afc4,
     afc5Leg1,
     afc5Leg2,
+    ofcSemi,
     ofcFinal,
   };
 
+  /// Every round code of the steps' competitions, Oceania's preliminary
+  /// round included.
+  static const Set<String> rounds = {...stepRounds, ...prelimRounds};
+
   /// The rounds played at a confederation's championship host (Africa's and
-  /// Oceania's steps), not at the listed home side's.
-  static const Set<String> neutralRounds = {cafSemi, cafFinal, ofcFinal};
+  /// Oceania's steps, Oceania's preliminary round too), not at the listed
+  /// home side's.
+  static const Set<String> neutralRounds = {
+    cafSemi,
+    cafFinal,
+    ofcSemi,
+    ofcFinal,
+    ofcPrelimSemi,
+    ofcPrelimFinal,
+  };
 
   /// The confederations with a step.
   static const Set<Confederation> confederations = {
@@ -188,14 +218,20 @@ abstract final class ConfedPlayoffs {
       };
 
   /// How many sides [confederation]'s step takes off its ladder, below the
-  /// places its groups still hand out; 0 when it has no step.
-  static int entrantCount(Confederation confederation, int berths) =>
-      switch (confederation) {
-        Confederation.africa => 4,
-        Confederation.asia => heldBack(confederation, berths) == 2 ? 6 : 0,
-        Confederation.oceania => heldBack(confederation, berths) == 1 ? 2 : 0,
-        _ => 0,
-      };
+  /// places its groups still hand out; 0 when it has no step. [ofcSemis]:
+  /// Oceania on the three-round shape (see `OfcQualifying`), the top two of
+  /// each of its two groups to the semi-finals.
+  static int entrantCount(
+    Confederation confederation,
+    int berths, {
+    bool ofcSemis = false,
+  }) => switch (confederation) {
+    Confederation.africa => 4,
+    Confederation.asia => heldBack(confederation, berths) == 2 ? 6 : 0,
+    Confederation.oceania =>
+      heldBack(confederation, berths) == 1 ? (ofcSemis ? 4 : 2) : 0,
+    _ => 0,
+  };
 
   /// The places [confederation]'s groups hand out on the calendar2 rhythm.
   static int groupBerths(Confederation confederation, int hosts) {
@@ -212,11 +248,12 @@ abstract final class ConfedPlayoffs {
     Confederation confederation,
     List<List<GroupStanding>> groups, {
     required int hosts,
+    bool ofcSemis = false,
   }) {
     final berths = QualificationFormat.forConfederation(
       confederation,
     ).qualifyingBerths(hosts);
-    final count = entrantCount(confederation, berths);
+    final count = entrantCount(confederation, berths, ofcSemis: ofcSemis);
     if (count == 0) return const [];
     final direct = groupBerths(confederation, hosts);
     final ladder = Qualification.qualifiers(groups, direct + count);

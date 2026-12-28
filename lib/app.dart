@@ -14,6 +14,7 @@ import 'package:fnm/core/platform/desktop_window.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/routing/back_navigation.dart';
 import 'package:fnm/core/theme/text_size.dart';
+import 'package:fnm/core/util/date_order.dart';
 import 'package:fnm/domain/services/cloud/cloud_backup_policy.dart';
 import 'package:fnm/domain/services/entitlement/entitlement_service.dart';
 import 'package:fnm/domain/services/entitlement/supporter_service.dart';
@@ -164,6 +165,10 @@ class _FnmAppState extends ConsumerState<FnmApp> {
     // A null override follows the device language; a chosen language wins.
     final locale = ref.watch(localeProvider);
     final textSize = ref.watch(textSizeProvider);
+    // The Date format setting: handed down to every date drawn below, and
+    // kept for the dates written with no BuildContext (the inbox's messages).
+    final dateOrder = ref.watch(dateOrderProvider);
+    AppDateOrder.fallback = dateOrder;
     // The game's own look, or the nation theme applied in the Studio.
     final theme = ref.watch(appThemeProvider);
 
@@ -198,7 +203,10 @@ class _FnmAppState extends ConsumerState<FnmApp> {
           child: IncomingFileListener(
             child: AppTextScale(
               size: textSize,
-              child: TourOverlay(child: child ?? const SizedBox.shrink()),
+              child: AppDateOrder(
+                order: dateOrder,
+                child: TourOverlay(child: child ?? const SizedBox.shrink()),
+              ),
             ),
           ),
         );

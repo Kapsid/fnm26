@@ -208,21 +208,28 @@ class EuropeScene extends SceneArt {
   }
 
   void _houses(Canvas c, SceneLights lights, math.Random r) {
+    final shadows = Path();
     var x = townFrom;
     while (x < townTo) {
       final w = 14 + r.nextDouble() * 14;
       final h = 14 + r.nextDouble() * 18;
       final wall = walls[r.nextInt(walls.length)];
       final top = townBase - h;
-      c.drawRect(Rect.fromLTWH(x, top, w, h), fill(wall));
+      litBox(c, Rect.fromLTWH(x, top, w, h), wall, side: 0.34);
       if (pitched) {
-        c.drawPath(
+        litPath(
+          c,
           poly([x - 1, top, x + w / 2, top - w * 0.42, x + w + 1, top]),
-          fill(roof),
+          roof,
+          x + w / 2,
         );
       } else {
-        c.drawRect(Rect.fromLTWH(x - 1, top - 3, w + 2, 3), fill(roof));
+        litBox(c, Rect.fromLTWH(x - 1, top - 3, w + 2, 3), roof, side: 0.34);
       }
+      shadows.addPath(
+        shadowShape(x, x + w, townBase, length: h * 0.35, depth: 3),
+        Offset.zero,
+      );
       for (var wy = top + 4; wy < townBase - 5; wy += 7) {
         for (var wx = x + 3; wx < x + w - 4; wx += 6) {
           lights.window(
@@ -235,11 +242,39 @@ class EuropeScene extends SceneArt {
       }
       x += w + 1;
     }
+    c.drawPath(shadows, fill(kCastShadow));
   }
 
   void _draw(Canvas c, SceneLights lights, EuroPlace p, math.Random r) {
     final o = Offset(p.x, p.base);
     final s = p.size;
+    // The short shadow a standing landmark casts to the lower right.
+    final foot = switch (p.mark) {
+      EuroMark.dome => (34.0, 56.0),
+      EuroMark.spire => (7.0, 92.0),
+      EuroMark.twinSpires => (24.0, 92.0),
+      EuroMark.belfry => (9.0, 96.0),
+      EuroMark.mast => (3.0, 140.0),
+      EuroMark.windmill => (10.0, 48.0),
+      EuroMark.colonnade || EuroMark.gate => (49.0, 60.0),
+      EuroMark.lighthouse => (8.0, 73.0),
+      EuroMark.onion => (9.0, 86.0),
+      EuroMark.cypress => (4.5, 46.0),
+      EuroMark.turbine => (1.5, 86.0),
+      EuroMark.clockTower => (8.0, 124.0),
+      _ => null,
+    };
+    if (foot != null) {
+      final (half, tall) = foot;
+      castShadow(
+        c,
+        o.dx - half * s,
+        o.dx + half * s,
+        o.dy,
+        length: math.min(tall * 0.22, 26) * s,
+        depth: 4 * s,
+      );
+    }
     switch (p.mark) {
       case EuroMark.dome:
         _dome(c, lights, o, s);
@@ -248,9 +283,10 @@ class EuropeScene extends SceneArt {
       case EuroMark.twinSpires:
         _spire(c, lights, o.translate(-16 * s, 0), s);
         _spire(c, lights, o.translate(16 * s, 0), s);
-        c.drawRect(
+        litBox(
+          c,
           Rect.fromLTWH(o.dx - 12 * s, o.dy - 34 * s, 24 * s, 34 * s),
-          fill(shade(stone, -0.08)),
+          shade(stone, -0.08),
         );
       case EuroMark.belfry:
         _belfry(c, lights, o, s);
@@ -277,13 +313,17 @@ class EuropeScene extends SceneArt {
       case EuroMark.volcano:
         _volcano(c, o, s);
       case EuroMark.cypress:
-        c.drawOval(
-          Rect.fromCenter(
-            center: o.translate(0, -22 * s),
-            width: 9 * s,
-            height: 46 * s,
+        litPath(
+          c,
+          Path()..addOval(
+            Rect.fromCenter(
+              center: o.translate(0, -22 * s),
+              width: 9 * s,
+              height: 46 * s,
+            ),
           ),
-          fill(const Color(0xFF2E4A32)),
+          const Color(0xFF2E4A32),
+          o.dx + 1 * s,
         );
       case EuroMark.sail:
         c
@@ -309,7 +349,18 @@ class EuropeScene extends SceneArt {
               o.dx,
               o.dy,
             ]),
-            fill(const Color(0xFFF6F2E8)),
+            fill(const Color(0xFFFAF7F0)),
+          )
+          ..drawPath(
+            poly([
+              o.dx,
+              o.dy - 26 * s,
+              o.dx - 6 * s,
+              o.dy - 2 * s,
+              o.dx,
+              o.dy,
+            ]),
+            fill(const Color(0xFFC8C2B4)),
           );
         lights.lamp(o.translate(0, -2 * s), radius: 0.9, glow: 4);
       case EuroMark.turbine:
@@ -333,17 +384,20 @@ class EuropeScene extends SceneArt {
     }
   }
 
-  Paint get _stone => fill(stone);
+  /// The landmarks' stone on a face turned to the light.
+  Paint get _stone => fill(lit(stone));
 
   void _dome(Canvas c, SceneLights lights, Offset o, double s) {
     final drum = Rect.fromLTWH(o.dx - 20 * s, o.dy - 26 * s, 40 * s, 26 * s);
-    c
-      ..drawRect(
-        Rect.fromLTWH(o.dx - 34 * s, o.dy - 14 * s, 68 * s, 14 * s),
-        fill(shade(stone, -0.1)),
-      )
-      ..drawRect(drum, _stone)
-      ..drawArc(
+    litBox(
+      c,
+      Rect.fromLTWH(o.dx - 34 * s, o.dy - 14 * s, 68 * s, 14 * s),
+      shade(stone, -0.1),
+      side: 0.32,
+    );
+    litBox(c, drum, stone, side: 0.36);
+    final cap = Path()
+      ..addArc(
         Rect.fromCenter(
           center: Offset(o.dx, o.dy - 26 * s),
           width: 40 * s,
@@ -351,14 +405,16 @@ class EuropeScene extends SceneArt {
         ),
         math.pi,
         math.pi,
-        true,
-        fill(shade(stone, 0.12)),
       )
-      ..drawRect(
-        Rect.fromLTWH(o.dx - 3 * s, o.dy - 54 * s, 6 * s, 10 * s),
-        _stone,
-      )
-      ..drawCircle(Offset(o.dx, o.dy - 56 * s), 2.4 * s, fill(accent));
+      ..close();
+    litPath(c, cap, shade(stone, 0.06), o.dx + 6 * s);
+    litBox(
+      c,
+      Rect.fromLTWH(o.dx - 3 * s, o.dy - 54 * s, 6 * s, 10 * s),
+      stone,
+      side: 0.45,
+    );
+    c.drawCircle(Offset(o.dx, o.dy - 56 * s), 2.4 * s, fill(accent));
     for (var i = 0; i < 4; i++) {
       lights.window(
         c,
@@ -369,73 +425,86 @@ class EuropeScene extends SceneArt {
   }
 
   void _spire(Canvas c, SceneLights lights, Offset o, double s) {
-    c
-      ..drawRect(
-        Rect.fromLTWH(o.dx - 7 * s, o.dy - 50 * s, 14 * s, 50 * s),
-        _stone,
-      )
-      ..drawPath(
-        poly([
-          o.dx - 8 * s,
-          o.dy - 50 * s,
-          o.dx,
-          o.dy - 92 * s,
-          o.dx + 8 * s,
-          o.dy - 50 * s,
-        ]),
-        fill(shade(stone, -0.18)),
-      );
+    litBox(
+      c,
+      Rect.fromLTWH(o.dx - 7 * s, o.dy - 50 * s, 14 * s, 50 * s),
+      stone,
+    );
+    litPath(
+      c,
+      poly([
+        o.dx - 8 * s,
+        o.dy - 50 * s,
+        o.dx,
+        o.dy - 92 * s,
+        o.dx + 8 * s,
+        o.dy - 50 * s,
+      ]),
+      shade(stone, -0.18),
+      o.dx,
+    );
     lights.window(
       c,
-      Rect.fromLTWH(o.dx - 2 * s, o.dy - 40 * s, 4 * s, 9 * s),
+      Rect.fromLTWH(o.dx - 3 * s, o.dy - 40 * s, 4 * s, 9 * s),
       shade(stone, -0.45),
     );
   }
 
   void _belfry(Canvas c, SceneLights lights, Offset o, double s) {
-    c
-      ..drawRect(
-        Rect.fromLTWH(o.dx - 9 * s, o.dy - 70 * s, 18 * s, 70 * s),
-        _stone,
-      )
-      ..drawRect(
-        Rect.fromLTWH(o.dx - 11 * s, o.dy - 74 * s, 22 * s, 5 * s),
-        fill(shade(stone, -0.15)),
-      )
-      ..drawRect(
-        Rect.fromLTWH(o.dx - 6 * s, o.dy - 86 * s, 12 * s, 12 * s),
-        _stone,
-      )
-      ..drawPath(
-        poly([
-          o.dx - 7 * s,
-          o.dy - 86 * s,
-          o.dx,
-          o.dy - 96 * s,
-          o.dx + 7 * s,
-          o.dy - 86 * s,
-        ]),
-        fill(shade(stone, -0.2)),
-      )
-      ..drawCircle(Offset(o.dx, o.dy - 60 * s), 4 * s, fill(accent));
+    litBox(
+      c,
+      Rect.fromLTWH(o.dx - 9 * s, o.dy - 70 * s, 18 * s, 70 * s),
+      stone,
+    );
+    litBox(
+      c,
+      Rect.fromLTWH(o.dx - 11 * s, o.dy - 74 * s, 22 * s, 5 * s),
+      shade(stone, -0.15),
+    );
+    litBox(
+      c,
+      Rect.fromLTWH(o.dx - 6 * s, o.dy - 86 * s, 12 * s, 12 * s),
+      stone,
+    );
+    litPath(
+      c,
+      poly([
+        o.dx - 7 * s,
+        o.dy - 86 * s,
+        o.dx,
+        o.dy - 96 * s,
+        o.dx + 7 * s,
+        o.dy - 86 * s,
+      ]),
+      shade(stone, -0.2),
+      o.dx,
+    );
+    c.drawCircle(Offset(o.dx - 1 * s, o.dy - 60 * s), 4 * s, fill(accent));
     lights.window(
       c,
-      Rect.fromLTWH(o.dx - 2 * s, o.dy - 40 * s, 4 * s, 8 * s),
+      Rect.fromLTWH(o.dx - 3 * s, o.dy - 40 * s, 4 * s, 8 * s),
       shade(stone, -0.45),
     );
   }
 
   void _mast(Canvas c, SceneLights lights, Offset o, double s) {
-    c
-      ..drawRect(
-        Rect.fromLTWH(o.dx - 3 * s, o.dy - 110 * s, 6 * s, 110 * s),
-        _stone,
-      )
-      ..drawCircle(Offset(o.dx, o.dy - 92 * s), 9 * s, fill(shade(stone, 0.1)))
-      ..drawRect(
-        Rect.fromLTWH(o.dx - 1 * s, o.dy - 140 * s, 2 * s, 32 * s),
-        fill(shade(stone, -0.2)),
-      );
+    litBox(
+      c,
+      Rect.fromLTWH(o.dx - 3 * s, o.dy - 110 * s, 6 * s, 110 * s),
+      stone,
+      side: 0.45,
+    );
+    final ball = Offset(o.dx, o.dy - 92 * s);
+    litPath(
+      c,
+      Path()..addOval(Rect.fromCircle(center: ball, radius: 9 * s)),
+      shade(stone, 0.06),
+      ball.dx + 2 * s,
+    );
+    c.drawRect(
+      Rect.fromLTWH(o.dx - 1 * s, o.dy - 140 * s, 2 * s, 32 * s),
+      fill(shade(stone, -0.2)),
+    );
     lights
       ..lamp(o.translate(0, -140 * s), color: const Color(0xFFFF6A5A))
       ..window(
@@ -449,10 +518,15 @@ class EuropeScene extends SceneArt {
   void _bridge(Canvas c, SceneLights lights, Offset o, double s) {
     final deck = o.dy - 20 * s;
     final half = 130 * s;
-    c.drawRect(
-      Rect.fromLTWH(o.dx - half, deck - 5 * s, half * 2, 6 * s),
-      _stone,
-    );
+    c
+      ..drawRect(
+        Rect.fromLTWH(o.dx - half, deck - 5 * s, half * 2, 6 * s),
+        _stone,
+      )
+      ..drawRect(
+        Rect.fromLTWH(o.dx - half, deck - 1 * s, half * 2, 2 * s),
+        fill(shadowed(stone)),
+      );
     final arch = Paint()
       ..color = stone
       ..style = PaintingStyle.stroke
@@ -472,8 +546,12 @@ class EuropeScene extends SceneArt {
           arch,
         )
         ..drawRect(
-          Rect.fromLTWH(cx + 24 * s, deck, 6 * s, 20 * s),
+          Rect.fromLTWH(cx + 24 * s, deck, 3.5 * s, 20 * s),
           _stone,
+        )
+        ..drawRect(
+          Rect.fromLTWH(cx + 27.5 * s, deck, 2.5 * s, 20 * s),
+          fill(shadowed(stone)),
         );
       lights.lamp(Offset(cx, deck - 8 * s), radius: 1, glow: 5);
     }
@@ -492,9 +570,11 @@ class EuropeScene extends SceneArt {
       _stone,
     );
     for (final dx in [-span, span]) {
-      c.drawRect(
+      litBox(
+        c,
         Rect.fromLTWH(o.dx + dx - 4 * s, top, 8 * s, o.dy - top),
-        _stone,
+        stone,
+        side: 0.4,
       );
       lights.lamp(Offset(o.dx + dx, top), color: const Color(0xFFFF6A5A));
     }
@@ -530,31 +610,34 @@ class EuropeScene extends SceneArt {
   }
 
   void _windmill(Canvas c, Offset o, double s, double turn) {
-    c
-      ..drawPath(
-        poly([
-          o.dx - 10 * s,
-          o.dy,
-          o.dx - 6 * s,
-          o.dy - 40 * s,
-          o.dx + 6 * s,
-          o.dy - 40 * s,
-          o.dx + 10 * s,
-          o.dy,
-        ]),
-        _stone,
-      )
-      ..drawPath(
-        poly([
-          o.dx - 8 * s,
-          o.dy - 40 * s,
-          o.dx,
-          o.dy - 48 * s,
-          o.dx + 8 * s,
-          o.dy - 40 * s,
-        ]),
-        fill(shade(stone, -0.25)),
-      );
+    litPath(
+      c,
+      poly([
+        o.dx - 10 * s,
+        o.dy,
+        o.dx - 6 * s,
+        o.dy - 40 * s,
+        o.dx + 6 * s,
+        o.dy - 40 * s,
+        o.dx + 10 * s,
+        o.dy,
+      ]),
+      stone,
+      o.dx + 2 * s,
+    );
+    litPath(
+      c,
+      poly([
+        o.dx - 8 * s,
+        o.dy - 40 * s,
+        o.dx,
+        o.dy - 48 * s,
+        o.dx + 8 * s,
+        o.dy - 40 * s,
+      ]),
+      shade(stone, -0.25),
+      o.dx,
+    );
     final hub = Offset(o.dx, o.dy - 42 * s);
     final sail = Paint()
       ..color = shade(stone, -0.35)
@@ -583,15 +666,26 @@ class EuropeScene extends SceneArt {
       lift: 0.04,
     );
     final top = o.dy - 26 * s;
-    c.drawRect(
+    castShadow(
+      c,
+      o.dx - 44 * s,
+      o.dx + 48 * s,
+      top,
+      length: 16 * s,
+      depth: 4 * s,
+    );
+    litBox(
+      c,
       Rect.fromLTWH(o.dx - 44 * s, top - 22 * s, 88 * s, 22 * s),
-      _stone,
+      stone,
+      side: 0.2,
     );
     for (final dx in [-44.0, 0.0, 36.0]) {
       final h = dx == 0 ? 46.0 : 34.0;
-      c.drawRect(
+      litBox(
+        c,
         Rect.fromLTWH(o.dx + dx * s - 4 * s, top - h * s, 12 * s, h * s),
-        fill(shade(stone, 0.06)),
+        shade(stone, 0.04),
       );
       for (var k = 0; k < 3; k++) {
         c.drawRect(
@@ -615,28 +709,40 @@ class EuropeScene extends SceneArt {
   void _colonnade(Canvas c, Offset o, double s, {required bool pediment}) {
     final w = 90 * s;
     final colH = 34 * s;
-    c.drawRect(
+    litBox(
+      c,
       Rect.fromLTWH(o.dx - w / 2 - 4 * s, o.dy - 5 * s, w + 8 * s, 5 * s),
-      fill(shade(stone, -0.1)),
+      shade(stone, -0.1),
+      side: 0.2,
+    );
+    final top = o.dy - 5 * s - colH;
+    // The shade under the entablature, between the columns.
+    c.drawRect(
+      Rect.fromLTWH(o.dx - w / 2, top, w, 5 * s),
+      fill(const Color(0x22000000)),
     );
     for (var i = 0; i < 6; i++) {
-      c.drawRect(
+      litBox(
+        c,
         Rect.fromLTWH(
           o.dx - w / 2 + i * (w - 6 * s) / 5,
-          o.dy - 5 * s - colH,
+          top,
           6 * s,
           colH,
         ),
-        _stone,
+        stone,
+        side: 0.4,
       );
     }
-    final top = o.dy - 5 * s - colH;
-    c.drawRect(
+    litBox(
+      c,
       Rect.fromLTWH(o.dx - w / 2 - 4 * s, top - 8 * s, w + 8 * s, 8 * s),
-      fill(shade(stone, 0.08)),
+      shade(stone, 0.04),
+      side: 0.2,
     );
     if (pediment) {
-      c.drawPath(
+      litPath(
+        c,
         poly([
           o.dx - w / 2 - 4 * s,
           top - 8 * s,
@@ -645,18 +751,21 @@ class EuropeScene extends SceneArt {
           o.dx + w / 2 + 4 * s,
           top - 8 * s,
         ]),
-        fill(shade(stone, 0.04)),
+        stone,
+        o.dx,
       );
     } else {
-      c
-        ..drawRect(
-          Rect.fromLTWH(o.dx - 16 * s, top - 18 * s, 32 * s, 10 * s),
-          fill(shade(stone, 0.04)),
-        )
-        ..drawRect(
-          Rect.fromLTWH(o.dx - 6 * s, top - 26 * s, 12 * s, 8 * s),
-          fill(accent),
-        );
+      litBox(
+        c,
+        Rect.fromLTWH(o.dx - 16 * s, top - 18 * s, 32 * s, 10 * s),
+        stone,
+        side: 0.3,
+      );
+      litBox(
+        c,
+        Rect.fromLTWH(o.dx - 6 * s, top - 26 * s, 12 * s, 8 * s),
+        accent,
+      );
     }
   }
 
@@ -664,59 +773,63 @@ class EuropeScene extends SceneArt {
     for (var k = 0; k < 4; k++) {
       final y0 = o.dy - (k + 1) * 14 * s;
       final inset = k * 1.4 * s;
-      c.drawRect(
+      litBox(
+        c,
         Rect.fromLTWH(o.dx - 8 * s + inset, y0, 16 * s - inset * 2, 14 * s),
-        fill(k.isEven ? const Color(0xFFF4F0E8) : const Color(0xFFB8402E)),
+        k.isEven ? const Color(0xFFEAE6DE) : const Color(0xFFB8402E),
       );
     }
-    c
-      ..drawRect(
-        Rect.fromLTWH(o.dx - 5 * s, o.dy - 66 * s, 10 * s, 10 * s),
-        fill(accent),
-      )
-      ..drawPath(
-        poly([
-          o.dx - 6 * s,
-          o.dy - 66 * s,
-          o.dx,
-          o.dy - 73 * s,
-          o.dx + 6 * s,
-          o.dy - 66 * s,
-        ]),
-        fill(const Color(0xFF3A3A3A)),
-      );
+    litBox(
+      c,
+      Rect.fromLTWH(o.dx - 5 * s, o.dy - 66 * s, 10 * s, 10 * s),
+      accent,
+    );
+    c.drawPath(
+      poly([
+        o.dx - 6 * s,
+        o.dy - 66 * s,
+        o.dx,
+        o.dy - 73 * s,
+        o.dx + 6 * s,
+        o.dy - 66 * s,
+      ]),
+      fill(const Color(0xFF3A3A3A)),
+    );
     lights.lamp(o.translate(0, -61 * s), radius: 2.4, glow: 16);
   }
 
   void _onion(Canvas c, Offset o, double s) {
-    c.drawRect(
+    litBox(
+      c,
       Rect.fromLTWH(o.dx - 9 * s, o.dy - 46 * s, 18 * s, 46 * s),
-      _stone,
+      stone,
     );
     final b = o.dy - 46 * s;
+    litPath(
+      c,
+      Path()
+        ..moveTo(o.dx - 10 * s, b)
+        ..cubicTo(
+          o.dx - 18 * s,
+          b - 12 * s,
+          o.dx - 4 * s,
+          b - 20 * s,
+          o.dx,
+          b - 30 * s,
+        )
+        ..cubicTo(
+          o.dx + 4 * s,
+          b - 20 * s,
+          o.dx + 18 * s,
+          b - 12 * s,
+          o.dx + 10 * s,
+          b,
+        )
+        ..close(),
+      accent,
+      o.dx + 2 * s,
+    );
     c
-      ..drawPath(
-        Path()
-          ..moveTo(o.dx - 10 * s, b)
-          ..cubicTo(
-            o.dx - 18 * s,
-            b - 12 * s,
-            o.dx - 4 * s,
-            b - 20 * s,
-            o.dx,
-            b - 30 * s,
-          )
-          ..cubicTo(
-            o.dx + 4 * s,
-            b - 20 * s,
-            o.dx + 18 * s,
-            b - 12 * s,
-            o.dx + 10 * s,
-            b,
-          )
-          ..close(),
-        fill(accent),
-      )
       ..drawRect(
         Rect.fromLTWH(o.dx - 0.8 * s, b - 40 * s, 1.6 * s, 11 * s),
         fill(shade(accent, -0.2)),
@@ -734,11 +847,14 @@ class EuropeScene extends SceneArt {
       final h = (70 + r.nextDouble() * 50) * s;
       final w = (70 + r.nextDouble() * 30) * s;
       final rock = mix(far, const Color(0xFF7C8A9C), 0.4);
+      final tone = shade(rock, k.isEven ? 0.05 : -0.05);
+      final flank = poly([x, o.dy - h, x + w, o.dy, x + w * 0.25, o.dy]);
       c
         ..drawPath(
           poly([x - w, o.dy, x, o.dy - h, x + w, o.dy]),
-          fill(shade(rock, k.isEven ? 0.05 : -0.05)),
+          fill(lit(tone)),
         )
+        ..drawPath(flank, fill(shadowed(tone)))
         ..drawPath(
           poly([
             x - w * 0.32,
@@ -753,32 +869,70 @@ class EuropeScene extends SceneArt {
             o.dy - h * 0.66,
           ]),
           fill(const Color(0xFFF4F6F8)),
-        );
+        )
+        ..save()
+        ..clipPath(flank)
+        ..drawPath(
+          poly([
+            x - w * 0.32,
+            o.dy - h * 0.68,
+            x,
+            o.dy - h,
+            x + w * 0.32,
+            o.dy - h * 0.68,
+            x + w * 0.1,
+            o.dy - h * 0.6,
+            x - w * 0.08,
+            o.dy - h * 0.66,
+          ]),
+          fill(const Color(0xFFC4CCD8)),
+        )
+        ..restore();
     }
   }
 
   void _volcano(Canvas c, Offset o, double s) {
-    c.drawPath(
-      poly([
-        o.dx - 120 * s,
-        o.dy,
-        o.dx - 18 * s,
-        o.dy - 70 * s,
-        o.dx + 14 * s,
-        o.dy - 66 * s,
-        o.dx + 120 * s,
-        o.dy,
-      ]),
-      fill(shade(far, -0.18)),
-    );
-    for (var k = 0; k < 4; k++) {
-      c.drawOval(
-        Rect.fromCenter(
-          center: Offset(o.dx + k * 14 * s, o.dy - 80 * s - k * 12 * s),
-          width: (26 + k * 8) * s,
-          height: (12 + k * 3) * s,
+    final cone = poly([
+      o.dx - 120 * s,
+      o.dy,
+      o.dx - 18 * s,
+      o.dy - 70 * s,
+      o.dx + 14 * s,
+      o.dy - 66 * s,
+      o.dx + 120 * s,
+      o.dy,
+    ]);
+    c
+      ..drawPath(cone, fill(lit(shade(far, -0.18))))
+      ..drawPath(
+        Path.combine(
+          PathOperation.intersect,
+          cone,
+          poly([
+            o.dx + 14 * s,
+            o.dy - 66 * s,
+            o.dx + 130 * s,
+            o.dy + 2,
+            o.dx + 30 * s,
+            o.dy + 2,
+          ]),
         ),
-        fill(fade(const Color(0xFFF2EEE8), 0.55 - k * 0.1)),
+        fill(shadowed(shade(far, -0.18))),
+      );
+    // The plume: flat capsules drifting up and away.
+    for (var k = 0; k < 4; k++) {
+      final w = (26 + k * 8) * s;
+      final h = (9 + k * 2) * s;
+      c.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(
+            center: Offset(o.dx + k * 14 * s, o.dy - 80 * s - k * 12 * s),
+            width: w,
+            height: h,
+          ),
+          Radius.circular(h / 2),
+        ),
+        fill(fade(const Color(0xFFF2EEE8), 0.6 - k * 0.1)),
       );
     }
   }
@@ -800,27 +954,30 @@ class EuropeScene extends SceneArt {
   }
 
   void _clockTower(Canvas c, SceneLights lights, Offset o, double s) {
-    c
-      ..drawRect(
-        Rect.fromLTWH(o.dx - 8 * s, o.dy - 80 * s, 16 * s, 80 * s),
-        _stone,
-      )
-      ..drawRect(
-        Rect.fromLTWH(o.dx - 10 * s, o.dy - 96 * s, 20 * s, 16 * s),
-        fill(shade(stone, 0.08)),
-      )
-      ..drawPath(
-        poly([
-          o.dx - 10 * s,
-          o.dy - 96 * s,
-          o.dx,
-          o.dy - 124 * s,
-          o.dx + 10 * s,
-          o.dy - 96 * s,
-        ]),
-        fill(shade(stone, -0.2)),
-      )
-      ..drawCircle(Offset(o.dx, o.dy - 88 * s), 6 * s, fill(accent));
+    litBox(
+      c,
+      Rect.fromLTWH(o.dx - 8 * s, o.dy - 80 * s, 16 * s, 80 * s),
+      stone,
+    );
+    litBox(
+      c,
+      Rect.fromLTWH(o.dx - 10 * s, o.dy - 96 * s, 20 * s, 16 * s),
+      shade(stone, 0.04),
+    );
+    litPath(
+      c,
+      poly([
+        o.dx - 10 * s,
+        o.dy - 96 * s,
+        o.dx,
+        o.dy - 124 * s,
+        o.dx + 10 * s,
+        o.dy - 96 * s,
+      ]),
+      shade(stone, -0.2),
+      o.dx,
+    );
+    c.drawCircle(Offset(o.dx - 1 * s, o.dy - 88 * s), 5.5 * s, fill(accent));
     lights.lamp(Offset(o.dx, o.dy - 88 * s), radius: 3 * s, glow: 9);
   }
 }

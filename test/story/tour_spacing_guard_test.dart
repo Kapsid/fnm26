@@ -95,7 +95,7 @@ void main() {
       // Recorded on main (1f004335) before tournament spacing existed: the
       // same seed must still give the same finals, day for day and goal for
       // goal.
-      expect(dump.split('\n'), hasLength(330));
+      expect(dump.split('\n'), hasLength(341));
       // Re-pinned in 1.1.2: the match engine's own changes (keeper errors
       // among them) and the wonderkids no academy releases any more move the
       // scores; the schedule, day for day, is the same. Re-pinned again in
@@ -116,8 +116,50 @@ void main() {
       // lines, and the World Championship's dates are checked unchanged in
       // the test below). Re-pinned 2026-12-20: North America's Nations Cup
       // moves sides directly, without play-offs, so the results after its
-      // March window move.
-      expect(fnv(dump), '-5b07e99d61e0fc9c');
+      // March window move. Re-pinned 2026-12-23 (1.2.3): the North America
+      // Cup plays a third-place match (one C3RD line, 330 -> 331). Every
+      // other line's round, date and sides up to it are unchanged, every
+      // round's date after it too; the scores from its final on move (one
+      // more match played before them), and the World Championship draw
+      // with them. Re-pinned again the same day with the South Asia Cup
+      // (December 2027 and 2029 on this old-calendar cycle): still 331
+      // lines, rounds and dates unchanged; who plays and the scores of the
+      // World Championship move (was -675157b6012711d5 with the third
+      // place alone, 70a0260e73e20b76 with the South Asia Cup alone).
+      // Re-pinned 2026-12-24 (1.2.3) for the East Asia Cup (December 2027
+      // and 2029 here) and the Central Asia Cup (summers 2027 and 2029): the
+      // World Championship's who plays and scores move (was
+      // 30594263e304d73; with both cups left out it still is).
+      // Re-pinned 2026-12-24 (1.2.3) for the real formats' third-place
+      // matches: the South American, African and Oceanian championships
+      // play one too (three C3RD lines, 331 -> 334: Africa's of 3 February
+      // 2028, Oceania's of 26 June, South America's of 6 July). Every line
+      // before the first is unchanged, every other line's round and date
+      // too; who plays and the scores after it move (was
+      // -37dae9b4bb86f34c; with only North America's switches on it still
+      // is).
+      // Re-pinned 2026-12-24 (1.2.4) for North America's associates and
+      // its Nations Cup on the real 2026-27 shape: this career's world now
+      // holds the region's six associates, so its Nations Cup is drawn 16,
+      // 16 and 9 (Swiss groups, November quarter-finals and Play-In, the
+      // three Finals in March) and the North America Cup's road follows it.
+      // Still 334 lines (no finals round is added or lost); the region's
+      // background results, and so who plays and the scores after them,
+      // move (was -c78cbabe631f0b1; a world without the associates, an
+      // older save's, still plays it).
+      // Re-pinned 2026-12-26 (1.2.3, a player's request) for the North
+      // America Cup on the real 2027 shape (NaCupFormat): this unmarked
+      // cycle's edition (June 2028, competition 14) is drawn in two groups
+      // of eight playing four games a side (32 group games, four matchdays
+      // to 17 June), the top four into the quarter-finals, and no
+      // third-place match: 24 + 4 + 2 + 1 + 1 = 32 lines become
+      // 32 + 4 + 2 + 1 = 39, 334 -> 341. Every other competition's lines
+      // keep their round, matchday and date, and every line before the
+      // first after its draw is unchanged; from there the fixture ids
+      // shift with the eight more group rows stored, and with them the
+      // results (who plays and the scores) of the cups drawn after it (was
+      // -207ff4543839c46).
+      expect(fnv(dump), '37607f7f89c53b03');
     },
     timeout: const Timeout(Duration(minutes: 20)),
   );
@@ -199,7 +241,7 @@ void main() {
             expect(
               _days(mine[i - 1].date, mine[i].date),
               greaterThanOrEqualTo(
-                mine[i].round == '3RD'
+                mine[i].round!.endsWith('3RD')
                     ? TournamentCalendar.thirdPlaceRest
                     : TournamentCalendar.minRest,
               ),

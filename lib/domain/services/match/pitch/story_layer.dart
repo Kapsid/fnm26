@@ -121,6 +121,11 @@ typedef TeamSide = ({
   Map<int, PlayerRole> roles,
   Map<int, MoveArrow> arrows,
   FullBackPushes fullBacks,
+
+  /// Shirt numbers by player id, the bench's included: the side's fixed
+  /// numbers when it has them (see `ShirtNumbering`), empty for the dealt
+  /// ones of [teamSideOf].
+  Map<int, int> numbers,
 });
 
 /// A live tactical change as the Pitch view needs it: from [minute] the side
@@ -143,13 +148,16 @@ typedef MatchLineups = ({
   List<LineupChange> changes,
 });
 
-/// [team] as the Pitch view lines it up. The game has no squad numbers, so
-/// shirts are dealt deterministically: the keeper wears 1, the rest of the
-/// eleven 2-11 in slot order, and the bench 12 upward in its order.
+/// [team] as the Pitch view lines it up. Each man wears his number in
+/// [numbers] (player id -> fixed shirt number, the bench's included); with
+/// none given, shirts are dealt deterministically: the keeper wears 1, the
+/// rest of the eleven 2-11 in slot order, and the bench 12 upward in its
+/// order. Display only: no shirt moves a man.
 TeamSide teamSideOf(
   MatchTeam team, {
   List<int> bench = const [],
   MatchPlan? plan,
+  Map<int, int> numbers = const {},
 }) {
   final positions = team.positions;
   final xi = <LineupPlayer>[];
@@ -167,7 +175,7 @@ TeamSide teamSideOf(
     xi.add((
       playerId: team.xi[i].id,
       slot: positions[i],
-      shirt: gk ? 1 : next++,
+      shirt: numbers[team.xi[i].id] ?? (gk ? 1 : next++),
     ));
   }
   return (
@@ -181,6 +189,7 @@ TeamSide teamSideOf(
     roles: roles,
     arrows: arrows,
     fullBacks: team.fullBacks,
+    numbers: numbers,
   );
 }
 
@@ -231,6 +240,8 @@ LineupChange lineupChangeOf(TacticalChange c) {
 /// Both sides' line-ups for a match between [home] and [away]: each side's
 /// [MatchPlan] is the one [result] says it fielded, when known, and
 /// [changes] are the live tactical changes the match was played with.
+/// [homeNumbers] and [awayNumbers] are the sides' shirt numbers (see
+/// [teamSideOf]).
 MatchLineups matchLineupsOf({
   required MatchTeam home,
   required MatchTeam away,
@@ -238,9 +249,21 @@ MatchLineups matchLineupsOf({
   List<int> awayBench = const [],
   MatchResult? result,
   List<TacticalChange> changes = const [],
+  Map<int, int> homeNumbers = const {},
+  Map<int, int> awayNumbers = const {},
 }) => (
-  home: teamSideOf(home, bench: homeBench, plan: result?.homePlan),
-  away: teamSideOf(away, bench: awayBench, plan: result?.awayPlan),
+  home: teamSideOf(
+    home,
+    bench: homeBench,
+    plan: result?.homePlan,
+    numbers: homeNumbers,
+  ),
+  away: teamSideOf(
+    away,
+    bench: awayBench,
+    plan: result?.awayPlan,
+    numbers: awayNumbers,
+  ),
   changes: [for (final c in changes) lineupChangeOf(c)],
 );
 
@@ -1713,6 +1736,7 @@ class _Builder {
       }
     }
     int benchShirt(int s, int id) {
+      if (sides[s].team.numbers[id] case final n?) return n;
       final bench = sides[s].team.bench;
       final b = bench.indexOf(id);
       return b >= 0 ? 12 + b : 12 + bench.length + agents.length;
@@ -1869,6 +1893,14 @@ class _Builder {
             (last.moments.first as ShotMoment).origin == ShotOrigin.penalty) {
           // A penalty's follow-up: staged in the penalty's own window.
           last.moments.add(m);
+        } else if (last != null &&
+            m is SubMoment &&
+            last.moments.any(
+              (x) => identical(x, pacer.subFoldedInto(m)),
+            )) {
+          // A double or treble change: one stoppage, the men going off
+          // together (see `PitchPacer.subFoldedInto`).
+          last.moments.add(m);
         }
       }
       final injuries = injuriesBySlot[key] ?? const [];
@@ -1936,8 +1968,11 @@ class _Builder {
           final atBreak = e.stoppage == 0 && breakMinutes.contains(e.minute);
           if (!atBreak) {
             for (final w in windows) {
-              final m = w.moments.isEmpty ? null : w.moments.first;
-              if (m is SubMoment && m.eventIndex == idx) at = w.end;
+              if (w.moments.any(
+                (m) => m is SubMoment && m.eventIndex == idx,
+              )) {
+                at = w.end;
+              }
             }
           }
           final off = e.secondaryPlayerId;
@@ -2389,6 +2424,15 @@ class _Builder {
         if (a.present) _endWalk(a);
         continue;
       }
+      // Taken off at an interval this picture resumes on (its whistle, the
+      // old picture a hair short of the kick-off): he is gone by the
+      // restart, whatever the state still shows. Put back, he kept his
+      // slot, his substitute never found room to step on at the kick-off,
+      // and a moment of the substitute's was staged with nobody there: the
+      // moment shown plainly, a goal of his scored with no ball going in
+      // (1.2.3, a Classic Cup at 5x: "my opponent randomly scored a goal
+      // and there was no animation"; the AI's extra-time change at 91').
+      if (a.gone) continue;
       a
         ..present = true
         ..appeared = true
@@ -2417,9 +2461,17 @@ class _Builder {
         _aimOff(a);
         departures[a.id] ??= t0;
       } else if (a.walkStart != null) {
-        a
-          ..walkStart = null
-          ..walkTarget = null;
+        // Due off before the resume point by this picture's pacing (a
+        // change of speed, or a change of the manager's the old picture
+        // did not have yet), still on in the old one: he sets off now,
+        // from where the state has him. Called back instead, his departure
+        // was spent, he stayed on for good, his substitute never found
+        // room to step on, and a moment of the substitute's was staged
+        // with nobody there (shown plainly: a goal of his with no ball
+        // going in).
+        a.walkStart = t0;
+        _aimOff(a);
+        departures[a.id] = t0;
       }
     }
     // A substitute the old picture already had on (his man still walking
@@ -2712,6 +2764,22 @@ class _Builder {
     if (duelFor == c && _winDuel(t, a)) return;
     duelFor = null;
     duelBy = null;
+    // Clear in front of goal with no chance of his own to come: the keeper
+    // or a defender wins it off him (see `_smother`), never a pass back.
+    // (Looked at every step he has it, not only when he next looks for a
+    // pass: by then the time to get to him had often gone.)
+    // With a moment of his own just ahead (the picture cuts to it), he
+    // keeps it meanwhile: no ball played back from there either.
+    final ownSoon =
+        leadSide == a.side ||
+        (_nextSide(t) == a.side && stop - t < _ownMomentKeep);
+    if (!ownSoon && _smother(t, a, handover && !handoverDue ? latest : stop)) {
+      return;
+    }
+    if (ownSoon && activeWindow == null && _clearInFront(a, t)) {
+      nextAction = math.max(nextAction, t + 0.25);
+      return;
+    }
     if (t < nextAction - 1e-9 && !handoverDue) return;
     // The ball goes out, and the side the next moment belongs to restarts
     // it: the throw-in or goal kick that opens the build-up.
@@ -4075,8 +4143,10 @@ class _Builder {
       final left = math.max(0.15, f.t1 - t);
       return (spot, math.min(8, a.pos.distanceTo(spot) / left + 1), 2);
     }
-    if (isKeeper) return (anchor, 5.5, 2);
-    final role = _leadRole(a, t, minute);
+    // (A keeper coming off his line for a man clear in front of him: see
+    // `_smother`.)
+    if (isKeeper && a.index != _closerNow(t)) return (anchor, 5.5, 2);
+    final role = isKeeper ? null : _leadRole(a, t, minute);
     if (role != null) return role;
     if (a.index == _closerNow(t)) {
       // Closing the man on the ball down to win it: straight at the ball,

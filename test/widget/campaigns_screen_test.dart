@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/core/config/app_version.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
+import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/campaign/campaigns.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/features/campaign/campaign_brief_screen.dart';
@@ -16,8 +18,9 @@ import 'package:fnm/features/paywall/paywall_sheet.dart';
 
 import '../helpers/seeded_save.dart';
 
-/// The campaigns list: compact tiles in sections by length, a filter by
-/// completion, the stars the manager has earned, and the way into a run
+/// The campaigns list: dense rows in sections (New, unrecognised nations,
+/// real nations with a story), filters and an order, the run played last as
+/// Continue, the stars the manager has earned, and the way into a run
 /// through each campaign's brief. A free manager unless a test says
 /// otherwise: campaigns never ask him to pay for a free one.
 void main() {
@@ -34,50 +37,342 @@ void main() {
     expect(find.byType(CampaignBriefScreen), findsOneWidget);
   }
 
-  testWidgets('the list: a tile per campaign in sections by length, no stars '
+  /// Sets [facet] to [value] through its chip's menu.
+  Future<void> choose(
+    WidgetTester tester,
+    CampaignFacet facet,
+    Object? value,
+  ) async {
+    await tester.tap(find.byKey(CampaignsScreen.facetKey(facet)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(CampaignsScreen.optionKey(facet, value)).last);
+    await tester.pumpAndSettle();
+  }
+
+  /// Orders the list by [sort] through its menu.
+  Future<void> sortBy(WidgetTester tester, CampaignSort sort) async {
+    await tester.tap(find.byKey(CampaignsScreen.sortKey));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(CampaignsScreen.sortOptionKey(sort)).last);
+    await tester.pumpAndSettle();
+  }
+
+  /// The top edge of [id]'s row, scrolled into view.
+  Future<double> topOf(WidgetTester tester, String id) async {
+    await tester.scrollUntilVisible(tile(id), 200);
+    await tester.pumpAndSettle();
+    return tester.getTopLeft(tile(id)).dy;
+  }
+
+  /// That the rows of [ids] stand in this order, top to bottom.
+  Future<void> expectOrder(WidgetTester tester, List<String> ids) async {
+    for (var i = 1; i < ids.length; i++) {
+      final below = await topOf(tester, ids[i]);
+      await tester.scrollUntilVisible(tile(ids[i - 1]), -100);
+      expect(
+        tester.getTopLeft(tile(ids[i - 1])).dy,
+        lessThan(tester.getTopLeft(tile(ids[i])).dy),
+        reason: '${ids[i - 1]} before ${ids[i]}',
+      );
+      expect(below, isNotNull);
+    }
+  }
+
+  testWidgets('the list: New on top (the campaigns of this version), then '
+      'the unrecognised nations and the real ones, newest first; no stars '
       'yet', (tester) async {
     final save = await seedSave(tester, overrides: free);
     await pumpRoute(tester, save, Routes.campaigns);
+    expect(find.text('17 CAMPAIGNS'), findsOneWidget);
+    expect(find.text('SORT: NEWEST'), findsOneWidget);
+    expect(find.byKey(CampaignsScreen.continueKey), findsNothing);
+    expect(find.text('NEW · 2'), findsOneWidget);
+    for (final id in ['bali', 'kiribati']) {
+      expect(
+        find.descendant(
+          of: tile(id),
+          matching: find.byKey(CampaignTile.newBadgeKey),
+        ),
+        findsOneWidget,
+        reason: id,
+      );
+    }
+    // Bali, the last added, first.
     expect(
-      find.byKey(CampaignsScreen.sectionKey(CampaignLength.oneCycle)),
-      findsOneWidget,
+      tester.getTopLeft(tile('bali')).dy,
+      lessThan(tester.getTopLeft(tile('kiribati')).dy),
     );
-    expect(find.text('ONE CYCLE · 4'), findsOneWidget);
-    expect(find.text('The Transplant'), findsOneWidget);
-    expect(find.text('Grudge'), findsOneWidget);
-    expect(find.text('Finish the Legacy'), findsOneWidget);
-    // Home Soil, the last of the one-cycle runs, after Finish the Legacy.
-    await tester.scrollUntilVisible(find.text('Home Soil'), 200);
-    expect(
-      tester.getTopLeft(tile('homeSoil')).dy,
-      greaterThan(tester.getTopLeft(tile('legacy')).dy),
+    expect(find.text('10 CYCLES · MEDIUM · ASIA'), findsOneWidget);
+    expect(find.text('25 CYCLES · HARD · OCEANIA'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(CampaignsScreen.sectionKey(CampaignGroup.unrecognised)),
+      200,
     );
-    expect(find.text('1 cycle'), findsNWidgets(4));
-    await tester.scrollUntilVisible(find.text('Young Finns'), 200);
-    expect(find.text('A FEW CYCLES · 5'), findsOneWidget);
-    expect(find.text('Best of Guineas'), findsOneWidget);
-    expect(find.text('3 cycles'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Reunited'), 200);
-    expect(find.text('2 cycles'), findsNWidgets(2));
-    await tester.scrollUntilVisible(find.text('The Lone Star'), 200);
-    expect(find.text('4 cycles'), findsOneWidget);
-    expect(find.text('5 cycles'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('The Three Legs'), 200);
-    expect(find.text('THE LONG HAUL · 6'), findsOneWidget);
-    expect(find.text('A Greenland Century'), findsOneWidget);
-    expect(find.text('Zanzibar Rising'), findsOneWidget);
-    expect(find.text('25 cycles'), findsNWidgets(3));
-    // Fifty cycles, the longest run.
-    // Fifty cycles, the longest runs (Hail Mary, Antarctica XI).
-    expect(find.text('50 cycles'), findsWidgets);
-    // Antarctica XI, fifty cycles too since 2026-12-03, last.
-    await tester.scrollUntilVisible(find.text('Antarctica XI'), 200);
-    // The Long Road (Siberia), thirty cycles, after it.
-    await tester.scrollUntilVisible(find.text('The Long Road'), 200);
-    expect(find.text('30 cycles'), findsOneWidget);
+    expect(find.text('UNRECOGNISED NATIONS · 8'), findsOneWidget);
+    // The Long Road (1.2.2) heads it, the rest of the catalogue after it,
+    // newest first.
+    final unrecognised = [
+      'siberia',
+      'antarctica',
+      'vatican',
+      'texas',
+      'czechoslovakia',
+      'isleOfMan',
+      'zanzibar',
+      'greenland',
+    ];
+    for (var i = 1; i < unrecognised.length; i++) {
+      final below = await topOf(tester, unrecognised[i]);
+      expect(
+        tester.getTopLeft(tile(unrecognised[i - 1])).dy,
+        lessThan(below),
+        reason: unrecognised[i],
+      );
+    }
+    await tester.scrollUntilVisible(tile('siberia'), -200);
+    expect(find.text('30 CYCLES · HARD · ASIA'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(CampaignsScreen.sectionKey(CampaignGroup.story)),
+      200,
+    );
+    expect(find.text('REAL NATIONS, SPECIAL STORY · 7'), findsOneWidget);
+    for (final id in [
+      'youngFinns',
+      'fallenGiant',
+      'guineas',
+      'homeSoil',
+      'legacy',
+      'grudge',
+      'transplant',
+    ]) {
+      await tester.scrollUntilVisible(tile(id), 200);
+    }
+    expect(find.text('1 CYCLE · HARD · EUROPE'), findsWidgets);
     expect(find.text('No end'), findsNothing);
     expect(find.byKey(CampaignTile.starsKey), findsNothing);
     expect(find.byKey(CampaignTile.inProgressKey), findsNothing);
+    // Every campaign once: New ones only under New.
+    expect(find.byType(CampaignTile, skipOffstage: false), findsWidgets);
+  });
+
+  testWidgets('New goes once a campaign is started, and for good', (
+    tester,
+  ) async {
+    final save = await seedSave(tester, overrides: free);
+    await tester.runAsync(
+      () => save.container
+          .read(campaignRecordStoreProvider)
+          .markStarted('kiribati'),
+    );
+    await pumpRoute(tester, save, Routes.campaigns);
+    expect(find.text('NEW · 1'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: tile('bali'),
+        matching: find.byKey(CampaignTile.newBadgeKey),
+      ),
+      findsOneWidget,
+    );
+    await tester.scrollUntilVisible(tile('kiribati'), 200);
+    expect(
+      find.descendant(
+        of: tile('kiribati'),
+        matching: find.byKey(CampaignTile.newBadgeKey),
+      ),
+      findsNothing,
+    );
+    // Listed with the other unrecognised nations now, at their head.
+    expect(find.text('UNRECOGNISED NATIONS · 9'), findsOneWidget);
+    expect(
+      tester.getTopLeft(tile('kiribati')).dy,
+      lessThan(tester.getTopLeft(tile('siberia')).dy),
+    );
+  });
+
+  testWidgets('starting a run marks the campaign started, so an abandoned '
+      'run does not bring New back', (tester) async {
+    final save = await seedSave(tester, overrides: free);
+    final started = await tester.runAsync(() async {
+      final service = save.container.read(campaignServiceProvider);
+      final career = await service.start(Campaigns.grudge, managerName: 'Me');
+      await service.abandon(career.id);
+      return save.container.read(campaignStartedProvider.future);
+    });
+    expect(started, contains('grudge'));
+  });
+
+  testWidgets('in a later version nothing is new', (tester) async {
+    final later = await seedSave(
+      tester,
+      overrides: [...free, appVersionProvider.overrideWithValue('1.2.4')],
+    );
+    await pumpRoute(tester, later, Routes.campaigns);
+    expect(
+      find.byKey(CampaignsScreen.sectionKey(CampaignGroup.fresh)),
+      findsNothing,
+    );
+    expect(find.text('UNRECOGNISED NATIONS · 10'), findsOneWidget);
+    expect(find.byKey(CampaignTile.newBadgeKey), findsNothing);
+  });
+
+  testWidgets('in 1.2.2 the Long Road was new', (tester) async {
+    final earlier = await seedSave(
+      tester,
+      overrides: [...free, appVersionProvider.overrideWithValue('1.2.2')],
+    );
+    await pumpRoute(tester, earlier, Routes.campaigns);
+    expect(find.text('NEW · 1'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: tile('siberia'),
+        matching: find.byKey(CampaignTile.newBadgeKey),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('the order: by name, and the shortest first', (tester) async {
+    final save = await seedSave(tester, overrides: free);
+    await pumpRoute(tester, save, Routes.campaigns);
+    await sortBy(tester, CampaignSort.title);
+    expect(find.text('SORT: NAME'), findsOneWidget);
+    // Real nations by name: Best of Guineas, Finish the Legacy, Grudge,
+    // Home Soil, The Fallen Giant, The Transplant, Young Finns.
+    final byName = [
+      'guineas',
+      'legacy',
+      'grudge',
+      'homeSoil',
+      'fallenGiant',
+      'transplant',
+      'youngFinns',
+    ];
+    await expectOrder(tester, byName);
+
+    await tester.scrollUntilVisible(
+      find.byKey(CampaignsScreen.sortKey),
+      -300,
+    );
+    await sortBy(tester, CampaignSort.length);
+    // The shortest first, a tie the newest first.
+    await expectOrder(tester, [
+      'czechoslovakia',
+      'texas',
+      'isleOfMan',
+      'zanzibar',
+      'greenland',
+      'siberia',
+      'antarctica',
+      'vatican',
+    ]);
+    await expectOrder(tester, [
+      'homeSoil',
+      'legacy',
+      'grudge',
+      'transplant',
+      'fallenGiant',
+      'guineas',
+      'youngFinns',
+    ]);
+  });
+
+  testWidgets('the filters: category, length, difficulty, continent', (
+    tester,
+  ) async {
+    final save = await seedSave(tester, overrides: free);
+    await pumpRoute(tester, save, Routes.campaigns);
+    Iterable<String> shown() => [
+      for (final def in Campaigns.all)
+        if (tile(def.id).evaluate().isNotEmpty) def.id,
+    ];
+
+    await choose(tester, CampaignFacet.category, CampaignGroup.fresh);
+    expect(shown(), unorderedEquals(['bali', 'kiribati']));
+    expect(find.text('2 CAMPAIGNS'), findsOneWidget);
+    // The chip names the choice.
+    expect(
+      find.descendant(
+        of: find.byKey(CampaignsScreen.facetKey(CampaignFacet.category)),
+        matching: find.text('NEW'),
+      ),
+      findsOneWidget,
+    );
+
+    await choose(tester, CampaignFacet.category, CampaignGroup.story);
+    expect(find.text('7 CAMPAIGNS'), findsOneWidget);
+    await choose(tester, CampaignFacet.length, CampaignLength.oneCycle);
+    expect(
+      shown(),
+      unorderedEquals(['transplant', 'grudge', 'legacy', 'homeSoil']),
+    );
+    await choose(tester, CampaignFacet.difficulty, CampaignDifficulty.medium);
+    expect(shown(), unorderedEquals(['grudge', 'homeSoil']));
+
+    await choose(tester, CampaignFacet.category, null);
+    await choose(tester, CampaignFacet.length, null);
+    await choose(tester, CampaignFacet.difficulty, null);
+    await choose(tester, CampaignFacet.continent, Confederation.africa);
+    expect(shown(), unorderedEquals(['zanzibar', 'guineas']));
+    await choose(tester, CampaignFacet.continent, null);
+
+    await choose(tester, CampaignFacet.length, CampaignLength.long);
+    // Every long campaign runs 25 cycles or more: the band says so.
+    expect(
+      find.descendant(
+        of: find.byKey(CampaignsScreen.facetKey(CampaignFacet.length)),
+        matching: find.text('25+ CYCLES'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('7 CAMPAIGNS'), findsOneWidget);
+    await choose(tester, CampaignFacet.length, CampaignLength.short);
+    // Bali's ten cycles count as short now.
+    expect(find.text('6 CAMPAIGNS'), findsOneWidget);
+    expect(tile('bali'), findsOneWidget);
+  });
+
+  testWidgets('Continue: the run played last, one tap from its hub', (
+    tester,
+  ) async {
+    final save = await seedSave(tester, overrides: free);
+    final career = await tester.runAsync(
+      () => save.container
+          .read(campaignServiceProvider)
+          .start(Campaigns.grudge, managerName: 'Me'),
+    );
+    await pumpRoute(tester, save, Routes.campaigns);
+    final row = find.byKey(CampaignsScreen.continueKey);
+    expect(row, findsOneWidget);
+    // Above New.
+    expect(
+      tester.getTopLeft(row).dy,
+      lessThan(
+        tester
+            .getTopLeft(
+              find.byKey(CampaignsScreen.sectionKey(CampaignGroup.fresh)),
+            )
+            .dy,
+      ),
+    );
+    expect(
+      find.descendant(of: row, matching: find.text('Grudge')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: row, matching: find.text('1/1')),
+      findsOneWidget,
+    );
+    await tester.tap(row);
+    await settle(tester, allowSpinner: true);
+    final uri = save.container
+        .read(routerProvider)
+        .routeInformationProvider
+        .value
+        .uri;
+    expect(uri.path, Routes.hub);
+    expect(uri.queryParameters['careerId'], '${career!.id}');
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
   });
 
   testWidgets('a best of 2 shows two of three stars, 0 a cross; the brief '
@@ -89,6 +384,8 @@ void main() {
       await store.record('grudge', 0);
     });
     await pumpRoute(tester, save, Routes.campaigns);
+    await tester.scrollUntilVisible(tile('transplant'), 200);
+    await tester.pumpAndSettle();
     final transplantStars = find.descendant(
       of: tile('transplant'),
       matching: find.byKey(CampaignTile.starsKey),
@@ -126,8 +423,8 @@ void main() {
     expect(find.text('Conquered'), findsOneWidget);
   });
 
-  testWidgets('a run in progress: the tile says so, and the filters sort the '
-      'campaigns by completion', (tester) async {
+  testWidgets('a run in progress: the row says so, and the Status filter '
+      'sorts the campaigns by completion', (tester) async {
     final save = await seedSave(tester, overrides: free);
     await tester.runAsync(() async {
       await save.container
@@ -138,6 +435,7 @@ void main() {
           .record('transplant', 1);
     });
     await pumpRoute(tester, save, Routes.campaigns);
+    await tester.scrollUntilVisible(tile('grudge'), 200);
     expect(
       find.descendant(
         of: tile('grudge'),
@@ -145,11 +443,13 @@ void main() {
       ),
       findsOneWidget,
     );
+    await tester.scrollUntilVisible(
+      find.byKey(CampaignsScreen.facetKey(CampaignFacet.status)),
+      -300,
+    );
 
-    Future<void> filter(CampaignFilter f) async {
-      await tester.tap(find.byKey(CampaignsScreen.filterKey(f)));
-      await tester.pumpAndSettle();
-    }
+    Future<void> filter(CampaignFilter f) =>
+        choose(tester, CampaignFacet.status, f);
 
     await filter(CampaignFilter.inProgress);
     expect(tile('grudge'), findsOneWidget);
@@ -161,24 +461,40 @@ void main() {
     expect(tile('grudge'), findsNothing);
 
     await filter(CampaignFilter.notPlayed);
+    await tester.scrollUntilVisible(tile('legacy'), 200);
     expect(tile('transplant'), findsNothing);
     expect(tile('grudge'), findsNothing);
-    expect(tile('legacy'), findsOneWidget);
+    expect(find.text('15 CAMPAIGNS', skipOffstage: false), findsOneWidget);
 
+    await tester.scrollUntilVisible(
+      find.byKey(CampaignsScreen.facetKey(CampaignFacet.status)),
+      -300,
+    );
     await filter(CampaignFilter.all);
-    expect(tile('transplant'), findsOneWidget);
+    await tester.scrollUntilVisible(tile('transplant'), 200);
     expect(tile('grudge'), findsOneWidget);
   });
 
-  testWidgets('a filter nothing passes says so', (tester) async {
+  testWidgets('a filter nothing passes says so, and Clear filters brings '
+      'the list back', (tester) async {
     final save = await seedSave(tester, overrides: free);
     await pumpRoute(tester, save, Routes.campaigns);
-    await tester.tap(
-      find.byKey(CampaignsScreen.filterKey(CampaignFilter.completed)),
-    );
-    await tester.pumpAndSettle();
+    await choose(tester, CampaignFacet.status, CampaignFilter.completed);
     expect(find.byKey(CampaignsScreen.emptyKey), findsOneWidget);
     expect(find.byType(CampaignTile), findsNothing);
+    expect(find.text('0 CAMPAIGNS'), findsOneWidget);
+    await tester.tap(find.byKey(CampaignsScreen.clearKey));
+    await tester.pumpAndSettle();
+    expect(find.byKey(CampaignsScreen.emptyKey), findsNothing);
+    expect(find.text('17 CAMPAIGNS'), findsOneWidget);
+  });
+
+  testWidgets('the info button tells what campaigns are', (tester) async {
+    final save = await seedSave(tester, overrides: free);
+    await pumpRoute(tester, save, Routes.campaigns);
+    await tester.tap(find.byKey(CampaignsScreen.introKey));
+    await tester.pumpAndSettle();
+    expect(find.text(enL.campaignsIntro), findsOneWidget);
   });
 
   testWidgets('a tile opens the brief, whose Start lands on the campaign hub', (
@@ -216,6 +532,34 @@ void main() {
     expect(find.text('The Long Road'), findsWidgets);
     expect(
       find.textContaining('eleven hours in the air', findRichText: true),
+      findsOneWidget,
+    );
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
+  });
+
+  testWidgets('The Frigatebirds: its tile opens its brief, the story of the '
+      'atolls', (tester) async {
+    final save = await seedSave(tester, overrides: free);
+    await pumpRoute(tester, save, Routes.campaigns);
+    await openBrief(tester, 'kiribati');
+    expect(find.text('The Frigatebirds'), findsWidgets);
+    expect(
+      find.textContaining('Thirty-three atolls', findRichText: true),
+      findsOneWidget,
+    );
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
+  });
+
+  testWidgets('Island of the Gods: its tile opens its brief, the investors '
+      'and the island', (tester) async {
+    final save = await seedSave(tester, overrides: free);
+    await pumpRoute(tester, save, Routes.campaigns);
+    await openBrief(tester, 'bali');
+    expect(find.text('Island of the Gods'), findsWidgets);
+    expect(
+      find.textContaining('under the volcanoes', findRichText: true),
       findsOneWidget,
     );
     await tester.pumpWidget(const SizedBox());
@@ -283,7 +627,7 @@ void main() {
   });
 
   testWidgets(
-    "a free manager: the lock on Unlimited tiles, and the brief's Start "
+    "a free manager: the lock on Unlimited rows, and the brief's Start "
     'says Part of Unlimited and opens the paywall, never a run',
     (
       tester,
@@ -308,25 +652,21 @@ void main() {
           findsNothing,
         );
         expect(
-          find.descendant(
-            of: badge,
-            matching: find.byWidgetPredicate(
-              (w) => w is Semantics && w.properties.label == 'Unlimited',
-            ),
-          ),
-          findsOneWidget,
+          tester.widget<Semantics>(badge).properties.label,
+          'Unlimited',
         );
         expect(find.text('Pro'), findsNothing);
-        expect(
-          find.descendant(of: tile(id), matching: find.text('Free')),
-          findsNothing,
-        );
       }
-      await tester.scrollUntilVisible(tile('transplant'), -200);
+      // A free campaign wears no lock (and no word either).
+      await tester.scrollUntilVisible(tile('transplant'), 200);
       expect(
-        find.descendant(of: tile('transplant'), matching: find.text('Free')),
-        findsOneWidget,
+        find.descendant(
+          of: tile('transplant'),
+          matching: find.byKey(CampaignTile.proBadgeKey),
+        ),
+        findsNothing,
       );
+      await tester.scrollUntilVisible(tile('guineas'), -200);
 
       await openBrief(tester, 'guineas');
       final start = find.byKey(CampaignBriefScreen.startKey);
@@ -419,21 +759,25 @@ void main() {
     expect(tile('greenland').hitTestable(), findsOneWidget);
 
     await tester.scrollUntilVisible(
-      find.byKey(CampaignsScreen.filterKey(CampaignFilter.completed)),
+      find.byKey(CampaignsScreen.facetKey(CampaignFacet.status)),
       -300,
     );
-    await tester.tap(
-      find.byKey(CampaignsScreen.filterKey(CampaignFilter.completed)),
-    );
-    await tester.pumpAndSettle();
+    await choose(tester, CampaignFacet.status, CampaignFilter.completed);
     expect(find.byType(CampaignTile), findsOneWidget);
     await openBrief(tester, 'greenland');
     await tester.tap(find.byIcon(Icons.arrow_back));
     await settle(tester);
-    final chip = tester.widget<ChoiceChip>(
-      find.byKey(CampaignsScreen.filterKey(CampaignFilter.completed)),
+    expect(
+      save.container.read(campaignFiltersProvider).status,
+      CampaignFilter.completed,
     );
-    expect(chip.selected, isTrue);
+    expect(
+      find.descendant(
+        of: find.byKey(CampaignsScreen.facetKey(CampaignFacet.status)),
+        matching: find.text('COMPLETED'),
+      ),
+      findsOneWidget,
+    );
     expect(find.byType(CampaignTile), findsOneWidget);
   });
 
@@ -485,7 +829,7 @@ void main() {
         );
       }
       // Back up to it: the list is longer than the screen.
-      await tester.scrollUntilVisible(tile('grudge'), -200);
+      await tester.scrollUntilVisible(tile('grudge'), 200);
       await tester.pumpAndSettle();
       expect(
         find.descendant(
@@ -500,13 +844,14 @@ void main() {
 
   group('a catalogue of 24 campaigns', () {
     // Stand-ins: the words fall back to the Transplant's, which is fine for
-    // layout and filtering; the lengths cover every section.
+    // layout and filtering; the lengths cover every band, the nations both
+    // kinds.
     const lengths = [1, 2, 3, 4, 6, 25];
     final catalogue = [
       for (var i = 0; i < 24; i++)
         CampaignDef(
           id: 'c$i',
-          nationId: 50,
+          nationId: i % 4 == 0 ? 212 : 50,
           rngSeed: i,
           goal: CampaignGoal.titleTreble,
           cycles: lengths[i % lengths.length],
@@ -514,6 +859,7 @@ void main() {
           difficulty: i.isEven
               ? CampaignDifficulty.medium
               : CampaignDifficulty.hard,
+          addedIn: i >= 22 ? appVersion : '1.2.0',
         ),
     ];
     final overrides = [
@@ -521,7 +867,7 @@ void main() {
       campaignCatalogProvider.overrideWithValue(catalogue),
     ];
 
-    testWidgets('sections split them by length, and a filter narrows them', (
+    testWidgets('sections split them by kind, and a filter narrows them', (
       tester,
     ) async {
       final save = await seedSave(tester, overrides: overrides);
@@ -531,34 +877,31 @@ void main() {
         await store.record('c6', 0);
       });
       await pumpRoute(tester, save, Routes.campaigns);
-      // 1 cycle: c0, c6, c12, c18. 2 to 5: three in every six. 6 and more:
-      // two in every six.
-      expect(find.text('ONE CYCLE · 4'), findsOneWidget);
+      // New: c22, c23. Greenland's every fourth (c0..c20): six. The rest.
+      expect(find.text('NEW · 2'), findsOneWidget);
       await tester.scrollUntilVisible(
-        find.byKey(CampaignsScreen.sectionKey(CampaignLength.short)),
+        find.byKey(CampaignsScreen.sectionKey(CampaignGroup.unrecognised)),
         300,
       );
-      expect(find.text('A FEW CYCLES · 12'), findsOneWidget);
+      expect(find.text('UNRECOGNISED NATIONS · 6'), findsOneWidget);
       await tester.scrollUntilVisible(
-        find.byKey(CampaignsScreen.sectionKey(CampaignLength.long)),
+        find.byKey(CampaignsScreen.sectionKey(CampaignGroup.story)),
         300,
       );
-      expect(find.text('THE LONG HAUL · 8'), findsOneWidget);
-      await tester.scrollUntilVisible(tile('c23'), 300);
-      expect(tile('c23'), findsOneWidget);
+      expect(find.text('REAL NATIONS, SPECIAL STORY · 16'), findsOneWidget);
+      await tester.scrollUntilVisible(tile('c1'), 300);
+      expect(tile('c1'), findsOneWidget);
 
       await tester.scrollUntilVisible(
-        find.byKey(CampaignsScreen.filterKey(CampaignFilter.completed)),
+        find.byKey(CampaignsScreen.facetKey(CampaignFacet.status)),
         -600,
       );
-      await tester.tap(
-        find.byKey(CampaignsScreen.filterKey(CampaignFilter.completed)),
-      );
-      await tester.pumpAndSettle();
+      await choose(tester, CampaignFacet.status, CampaignFilter.completed);
       expect(find.byType(CampaignTile), findsNWidgets(2));
-      expect(find.text('ONE CYCLE · 2'), findsOneWidget);
+      expect(find.text('UNRECOGNISED NATIONS · 1'), findsOneWidget);
+      expect(find.text('REAL NATIONS, SPECIAL STORY · 1'), findsOneWidget);
       expect(
-        find.byKey(CampaignsScreen.sectionKey(CampaignLength.short)),
+        find.byKey(CampaignsScreen.sectionKey(CampaignGroup.fresh)),
         findsNothing,
       );
     });
@@ -581,14 +924,16 @@ void main() {
           size: const Size(360, 780),
           locale: Locale(locale),
         );
-        // Every tile built once on the way down: an overflow anywhere fails.
-        await tester.scrollUntilVisible(tile('c23'), 300);
+        // Every row built once on the way down: an overflow anywhere fails.
+        await tester.scrollUntilVisible(tile('c1'), 300);
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
       });
     }
 
-    testWidgets('a tablet lays the tiles out in columns', (tester) async {
+    testWidgets('a tablet: the filters a rail, the rows two to a line', (
+      tester,
+    ) async {
       final save = await seedSave(
         tester,
         overrides: overrides,
@@ -596,19 +941,40 @@ void main() {
       );
       await pumpRoute(tester, save, Routes.campaigns, size: kTabletSize);
       expect(find.byKey(CampaignsScreen.tabletLayoutKey), findsOneWidget);
-      final a = tester.getTopLeft(tile('c0'));
-      final b = tester.getTopLeft(tile('c6'));
-      // Side by side, on one row.
+      expect(find.byKey(CampaignsScreen.railKey), findsOneWidget);
+      // No chips on a tablet: the rail holds the filters.
+      expect(find.byType(CampaignFilterChips), findsNothing);
+      // New: c23 on the left, c22 beside it.
+      final a = tester.getTopLeft(tile('c23'));
+      final b = tester.getTopLeft(tile('c22'));
       expect(a.dy, b.dy);
       expect(b.dx, greaterThan(a.dx));
+      // The rail left of both.
+      expect(
+        tester.getTopRight(find.byKey(CampaignsScreen.railKey)).dx,
+        lessThanOrEqualTo(a.dx),
+      );
+
+      // A tap in the rail filters; a second tap on it opens it again.
+      final hard = find.byKey(
+        CampaignsScreen.optionKey(
+          CampaignFacet.difficulty,
+          CampaignDifficulty.hard,
+        ),
+      );
+      await tester.tap(hard);
+      await tester.pumpAndSettle();
+      expect(tile('c22'), findsNothing);
+      expect(tile('c23'), findsOneWidget);
+      await tester.tap(hard);
+      await tester.pumpAndSettle();
+      expect(tile('c22'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
-    // Square tiles, like the nation pick's, several to a row; every tile
-    // built on the way down (an overflow anywhere fails), in long languages.
     for (final size in [const Size(1366, 1024), const Size(1180, 820)]) {
       for (final locale in ['en', 'de', 'hu']) {
-        testWidgets('tablet tiles are squares at ${size.width.toInt()} in '
+        testWidgets('the tablet list fits at ${size.width.toInt()} in '
             '$locale', (tester) async {
           final save = await seedSave(
             tester,
@@ -628,21 +994,19 @@ void main() {
             locale: Locale(locale),
           );
           expect(find.byKey(CampaignsScreen.tabletLayoutKey), findsOneWidget);
-          final first = tester.getRect(tile('c0'));
-          expect(first.width, closeTo(first.height, 0.5));
-          expect(
-            first.width,
-            greaterThanOrEqualTo(CampaignList.minSquareWidth),
-          );
-          expect(find.byType(CampaignSquare), findsWidgets);
-          // At least four to a row.
-          final tops = [
-            for (final e in find.byType(CampaignSquare).evaluate())
-              tester.getTopLeft(find.byWidget(e.widget)).dy,
+          final rows = [
+            for (final e in find.byType(CampaignTile).evaluate())
+              tester.getTopLeft(find.byWidget(e.widget)),
           ];
-          expect(
-            tops.where((t) => t == tops.first).length,
-            greaterThanOrEqualTo(4),
+          // Two columns.
+          expect(rows.map((o) => o.dx).toSet(), hasLength(2));
+          await tester.scrollUntilVisible(
+            tile('c0'),
+            300,
+            scrollable: find.descendant(
+              of: find.byType(CampaignList),
+              matching: find.byType(Scrollable),
+            ),
           );
           expect(
             find.descendant(
@@ -651,7 +1015,10 @@ void main() {
             ),
             findsOneWidget,
           );
-          await tester.scrollUntilVisible(tile('c23'), 300);
+          await tester.drag(
+            find.byKey(CampaignsScreen.railKey),
+            const Offset(0, -600),
+          );
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
         });

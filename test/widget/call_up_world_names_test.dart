@@ -73,6 +73,14 @@ void main() {
         callUpLabel(enL, _at('NGROUP'), eu),
         enL.hubCallUpRegional('Rail League'),
       );
+      // A guest of another continent's championship is called up for that
+      // one (its competition's confederation), not for his own continent's.
+      const asia = Confederation.asia;
+      expect(callUpLabel(enL, _at('CGROUP'), asia), enL.hubCallUpFinals);
+      expect(
+        callUpLabel(enL, _at('CGROUP'), asia, cup: eu),
+        enL.hubCallUpRegional('Steppe Trophy'),
+      );
       // The event's own line, written in the copy's words, is read back too.
       final event = HubEvent(
         kind: HubEventKind.advance,

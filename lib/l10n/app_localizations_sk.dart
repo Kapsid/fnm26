@@ -9,7 +9,7 @@ class AppLocalizationsSk extends AppLocalizations {
   AppLocalizationsSk([String locale = 'sk']) : super(locale);
 
   @override
-  String get matchPreviewTitle => 'NÁHĽAD ZÁPASU';
+  String get matchPreviewTitle => 'Náhľad zápasu';
 
   @override
   String get matchKickOff => 'Výkop';
@@ -18,10 +18,10 @@ class AppLocalizationsSk extends AppLocalizations {
   String get matchTactics => 'Taktika';
 
   @override
-  String get matchYourXi => 'VAŠA ZOSTAVA';
+  String get matchYourXi => 'Vaša zostava';
 
   @override
-  String get matchHeadToHead => 'VZÁJOMNÉ ZÁPASY';
+  String get matchHeadToHead => 'Vzájomné zápasy';
 
   @override
   String matchCouldNotLoad(String error) {
@@ -73,16 +73,16 @@ class AppLocalizationsSk extends AppLocalizations {
   String get matchDossierTitle => 'Správa skautov';
 
   @override
-  String get matchDossierForm => 'FORMA';
+  String get matchDossierForm => 'Forma';
 
   @override
   String get matchDossierNoGames => 'Žiadne nedávne zápasy';
 
   @override
-  String get matchDossierKeyMen => 'KĽÚČOVÍ HRÁČI';
+  String get matchDossierKeyMen => 'Kľúčoví hráči';
 
   @override
-  String get matchDossierHowTheyPlay => 'AKO HRAJÚ';
+  String get matchDossierHowTheyPlay => 'Ako hrajú';
 
   @override
   String matchScoutFormation1(String formation) {
@@ -449,6 +449,22 @@ class AppLocalizationsSk extends AppLocalizations {
   String get settingsTextSizeLarger => 'Väčšia';
 
   @override
+  String get settingsDateFormatTitle => 'Formát dátumu';
+
+  @override
+  String get settingsDateFormatBlurb =>
+      'Či je v dátumoch prvý deň, alebo mesiac.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Automaticky';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Deň/Mesiac';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Mesiac/Deň';
+
+  @override
   String get settingsDrawStyleTitle => 'Štýl žrebu';
 
   @override
@@ -465,7 +481,16 @@ class AppLocalizationsSk extends AppLocalizations {
   String get matchPreviewAllMeetings => 'Všetky zápasy';
 
   @override
-  String get recordsMeetings => 'ZÁPASY';
+  String get recordsMeetings => 'Zápasy';
+
+  @override
+  String get recordsResultWon => 'Výhra';
+
+  @override
+  String get recordsResultDrawn => 'Remíza';
+
+  @override
+  String get recordsResultLost => 'Prehra';
 
   @override
   String get recordsLegends => 'LEGENDY';
@@ -2746,6 +2771,9 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get statsLongestWinless => 'Najdlhšia séria bez výhry';
+
+  @override
+  String get statsCurrentWinRun => 'Aktuálna séria výhier';
 
   @override
   String get statsCurrentRun => 'Aktuálna séria bez prehry';
@@ -5715,7 +5743,14 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Ani jedna prehra v posledných $count zápasoch. Opýtajte sa kohokoľvek, kto kedy trénoval: toto je tá najťažšia časť.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count výhier',
+      few: '$count výhry',
+      one: '1 výhra',
+    );
+    return '$_temp0 za sebou. Opýtajte sa kohokoľvek, kto kedy trénoval: toto je tá najťažšia časť.';
   }
 
   @override
@@ -5764,18 +5799,6 @@ class AppLocalizationsSk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count zápasov',
-      few: '$count zápasy',
-      one: '1 zápas',
-    );
-    return 'Už $_temp0 bez výhry. Výhovorky raz dôjdu.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
       other: 'To je $count prehier za sebou.',
       few: 'To sú $count prehry za sebou.',
       one: 'To je 1 prehra za sebou.',
@@ -5784,7 +5807,7 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -5796,24 +5819,7 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'Žiadna výhra v posledných $count zápasoch. A je to na nich vidieť.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count zápasov',
-      few: '$count zápasy',
-      one: '1 zápas',
-    );
-    return '$_temp0 bez výhry a stále tie isté chyby.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -5825,7 +5831,7 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -5837,8 +5843,71 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zápasov',
+      few: '$count zápasy',
+      one: '1 zápas',
+    );
+    return 'Už $_temp0 bez výhry. Výhovorky raz dôjdu.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'Žiadna výhra v posledných $count zápasoch. A je to na nich vidieť.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zápasov',
+      few: '$count zápasy',
+      one: '1 zápas',
+    );
+    return '$_temp0 bez výhry a stále tie isté chyby.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'Žiadna výhra v posledných $count zápasoch a zo zväzu ani slovo.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zápasov',
+      few: '$count zápasy',
+      one: '1 zápas',
+    );
+    return 'Už $_temp0 bez prehry. Kto sa ťažko poráža, ten vyhráva trofeje.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Ani jedna prehra v posledných $count zápasoch. Opýtajte sa kohokoľvek, kto kedy trénoval: toto je tá najťažšia časť.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zápasov',
+      few: '$count zápasy',
+      one: '1 zápas',
+    );
+    return '$_temp0 bez prehry, ale na nadšenie je v tom priveľa remíz.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Bez prehry v posledných $count zápasoch. Neprehrať ešte neznamená vyhrať.';
   }
 
   @override
@@ -7230,7 +7299,7 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get matchSoldOut => 'VYPREDANÉ';
+  String get matchSoldOut => 'Vypredané';
 
   @override
   String matchAttendanceOf(String attendance, String capacity) {
@@ -7238,7 +7307,7 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get matchGroundTitle => 'ŠTADIÓN';
+  String get matchGroundTitle => 'Štadión';
 
   @override
   String get absenceInjured => 'Zranený';
@@ -7392,7 +7461,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get pressNoEffect => 'Nikto v tom nič nehľadá';
 
   @override
-  String get matchNeutralGround => 'NEUTRÁLNE';
+  String get matchNeutralGround => 'Neutrálne';
 
   @override
   String get matchExtraTimeAhead => 'PREDĹŽENIE';
@@ -8637,6 +8706,12 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get tourDrawHostReveal => 'A usporiadateľom bude…';
+
+  @override
+  String get hostDrawBidWon => 'Naša kandidatúra uspela.';
+
+  @override
+  String get hostDrawBidLost => 'Naša kandidatúra neuspela.';
 
   @override
   String get tourDrawHostCandidates => 'Kandidáti v hre:';
@@ -9903,7 +9978,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get tacticsUndoLastChange => 'Vrátiť zmenu';
 
   @override
-  String get matchStrengthTitle => 'ČO OVPLYVŇUJE TÍM';
+  String get matchStrengthTitle => 'Čo ovplyvňuje tím';
 
   @override
   String get strengthFactorFamiliarity => 'Nacvičené rozostavenie';
@@ -10482,6 +10557,16 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String careerNationsCupSemi(String league) {
     return 'Liga $league · semifinále';
+  }
+
+  @override
+  String careerNationsCupThird(String league) {
+    return 'Liga $league · tretie miesto';
+  }
+
+  @override
+  String careerNationsCupFourth(String league) {
+    return 'Liga $league · štvrté miesto';
   }
 
   @override
@@ -12015,9 +12100,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get campaignStars3Grudge => 'A dvakrát ich poraziť';
 
   @override
-  String get campaignFree => 'Zadarmo';
-
-  @override
   String get campaignStart => 'Začať';
 
   @override
@@ -12073,6 +12155,13 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get campaignVerdictContinue => 'Pokračovať';
+
+  @override
+  String get campaignVerdictKeepPlaying => 'Hrať ďalej';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Kampaň sa presunie medzi uložené hry a pokračuje ako bežná kariéra. Ciele kampane sa už nepočítajú.';
 
   @override
   String campaignProgressQualifying(String position) {
@@ -13350,15 +13439,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Dostať sa do semifinále';
 
   @override
-  String get campaignSectionOneCycle => 'Jeden cyklus';
-
-  @override
-  String get campaignSectionShort => 'Pár cyklov';
-
-  @override
-  String get campaignSectionLong => 'Na dlhú trať';
-
-  @override
   String get campaignFilterAll => 'Všetko';
 
   @override
@@ -13372,6 +13452,89 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Tu zatiaľ nie sú žiadne kampane.';
+
+  @override
+  String get campaignNew => 'Nové';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Neuznané národy';
+
+  @override
+  String get campaignCategoryStory => 'Skutočné národy, zvláštny príbeh';
+
+  @override
+  String get campaignFilterCategory => 'Kategória';
+
+  @override
+  String get campaignFilterLength => 'Dĺžka';
+
+  @override
+  String get campaignFilterDifficulty => 'Obtiažnosť';
+
+  @override
+  String get campaignFilterContinent => 'Kontinent';
+
+  @override
+  String get campaignFilterStatus => 'Stav';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to cyklov',
+      few: '$from–$to cykly',
+      one: '$from–$to cyklus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ cyklov',
+      few: '$count+ cykly',
+      one: '$count+ cyklus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kampaní',
+      few: '$count kampane',
+      one: '1 kampaň',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Zoradiť: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Najnovšie';
+
+  @override
+  String get campaignSortTitle => 'Názov';
+
+  @override
+  String get campaignSortLength => 'Najkratšie';
+
+  @override
+  String get campaignContinueRun => 'Pokračovať';
+
+  @override
+  String get campaignFiltersClear => 'Zrušiť filtre';
+
+  @override
+  String get campaignsAbout => 'O kampaniach';
 
   @override
   String campaignStarsEarned(int count) {
@@ -16000,6 +16163,28 @@ class AppLocalizationsSk extends AppLocalizations {
   String get editorPlayerClub => 'Klub';
 
   @override
+  String get editorPlayerHistory => 'Reprezentačná história';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'Štarty a góly, ktoré už má na začiatku kariéry. Od nich pokračuje ďalej.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return '0 až $max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'Najviac $max na tieto štarty';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: štarty musia byť 0 až $caps a góly 0 až $goals, najviac $perCap na štart';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'Bez klubu';
 
   @override
@@ -16943,7 +17128,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String pitchComShotWoodwork2(String player) {
-    return '$player trafil žrď!';
+    return '$player trafil konštrukciu brány!';
   }
 
   @override
@@ -17023,7 +17208,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String pitchComHeaderWoodwork3(String player) {
-    return '$player hlavou otriasol brvnom!';
+    return '$player hlavou otriasol konštrukciou brány!';
   }
 
   @override
@@ -17098,7 +17283,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String pitchComSetPieceWoodwork3(String player) {
-    return 'Žrď! $player po centri o vlások nedal gól.';
+    return 'Konštrukcia brány! $player po centri o vlások nedal gól.';
   }
 
   @override
@@ -17173,7 +17358,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String pitchComDirectFreeKickWoodwork3(String player) {
-    return 'Brankára zachraňuje brvno, $player má smolu.';
+    return 'Brankára zachraňuje konštrukcia brány, $player má smolu.';
   }
 
   @override
@@ -17233,7 +17418,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String pitchComPenaltyWoodwork3(String player) {
-    return 'Žrď! $player neverí vlastným očiam.';
+    return 'Konštrukcia brány! $player neverí vlastným očiam.';
   }
 
   @override
@@ -17994,6 +18179,39 @@ class AppLocalizationsSk extends AppLocalizations {
       'Tréneri sa objavia po prechode do ďalšej sezóny.';
 
   @override
+  String get mgrRankTab => 'Historické';
+
+  @override
+  String get mgrRankActive => 'Aktívni';
+
+  @override
+  String get mgrRankColManager => 'Tréner';
+
+  @override
+  String get mgrRankColPoints => 'Body';
+
+  @override
+  String get mgrRankColPlayed => 'Z';
+
+  @override
+  String get mgrRankColWinPct => 'Výhry %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'TY #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Zatiaľ nie je koho zoradiť.';
+
+  @override
+  String get mgrRankNoMedals => 'Zatiaľ žiadne medaily.';
+
+  @override
+  String get mgrRankNote =>
+      'Poradie podľa bodov za medaily vážených prestížou turnaja, potom tituly, podiel výhier a zápasy.';
+
+  @override
   String get editorSectionManagers => 'Tréneri';
 
   @override
@@ -18455,7 +18673,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String matchTimelineWoodwork(String name) {
-    return '$name trafil žrď';
+    return '$name trafil konštrukciu brány';
   }
 
   @override
@@ -19255,6 +19473,45 @@ class AppLocalizationsSk extends AppLocalizations {
       'Jeden zápas v novembri u usporiadateľa Pohára Oceánie o miesto Oceánie na záverečnom turnaji. Porazený ide do medzikontinentálnej baráže.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Predkolo Oceánie: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Štyri najnižšie postavené tímy Oceánie sa v marci stretnú na jednom mieste: semifinále a o tri dni neskôr finále. Do kvalifikačných skupín postupuje len víťaz.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Finále predkola, na tom istom mieste. Víťaz postupuje do kvalifikačných skupín.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Semifinále Oceánie: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Jeden zápas v novembri u usporiadateľa Pohára Oceánie a o štyri dni neskôr finále. Víťaz finále ide na záverečný turnaj, porazený do medzikontinentálnej baráže.';
+
+  @override
+  String get qualLegendOfcSemis => 'Žltou: mieri do semifinále Oceánie';
+
+  @override
+  String get tourCupDestOfcSemis => 'semifinále Oceánie';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Oceánia hrá kvalifikáciu v troch kolách. Štyri najnižšie postavené tímy hrajú predkolo; jeho víťaz sa pridá k ostatným v dvoch skupinách, kde sa každý s každým stretne raz. Prví dvaja z každej skupiny hrajú semifinále a finále na jeden zápas: víťaz ide na záverečný turnaj, porazený do medzikontinentálnej baráže.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Skupiny sa žrebujú, keď je predkolo dohrané.';
+
+  @override
+  String get tourOfcFinalRound => 'Semifinále a finále';
+
+  @override
   String get matchTinyFirstLeg => '1. zápas';
 
   @override
@@ -19707,6 +19964,82 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get ncRouteLegendWaiting =>
       'Ďalší na rade, keby niekto pred ním z tejto cesty vypadol';
+
+  @override
+  String get ncQueueProjection => 'Výhľad';
+
+  @override
+  String get ncQueueFinal => 'Vyžrebované';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Výhľad podľa aktuálnych tabuliek: mení sa po každom kole až do konca kvalifikácie.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Kvalifikácia sa skončila a baráž je vyžrebovaná: toto sú účastníci.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Miest cez Pohár národov: $count. Dostanú ich najprv jeho víťazi skupín, ktorí nevyhrajú svoju kvalifikačnú skupinu ani neskončia druhí, potom ďalší podľa jeho poradia.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Miest cez Pohár národov: $count, po tímoch z druhých miest, ktorým ušiel priamy postup. Dostanú ich najprv jeho najlepší víťazi skupín bez postupu, potom ďalší podľa jeho poradia.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Cesta $path je pre Ligu $league: najprv jej víťazi skupín bez postupu, potom jej ďalšie najlepšie tímy, potom najlepšie z nižších líg.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'Liga $league nemá v tomto cykle žiadnu cestu baráže.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'V tomto cykle nevedie cez Pohár národov žiadne miesto v baráži.';
+
+  @override
+  String get ncQueueNoTables =>
+      'Pohár národov, ktorý vedie do tejto baráže, zatiaľ nemá tabuľky.';
+
+  @override
+  String get ncQueueGroupWinner => 'Víťaz';
+
+  @override
+  String get ncQueueTagViaGroups => 'Cez skupinu';
+
+  @override
+  String get ncQueueTagOut => 'Mimo';
+
+  @override
+  String get ncQueueLegendHolds => 'Má miesto v baráži cez Pohár národov';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Postupuje priamo alebo usporiadateľ: preskočený, jeho miesto pripadne ďalšiemu';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'V baráži vďaka svojej kvalifikačnej skupine: preskočený';
+
+  @override
+  String get ncQueueLegendOtherPath => 'V ceste inej ligy: preskočený';
+
+  @override
+  String get ncQueueLegendOut => 'Za miestami, podľa aktuálneho stavu';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Neprešiel';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: kto je na rade o miesta v baráži a kde je tvoj národný tím.';
+  }
 
   @override
   String get statsTabHistory => 'História';
@@ -20250,8 +20583,8 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'Ročník $year: v limite, platí počas celého cyklu';
+  String callUpYouthOverAge(String team, String year) {
+    return 'Ročník $year: za $team môže hrať celý cyklus';
   }
 
   @override
@@ -20807,6 +21140,25 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get settingsPitchPlayersShirts => 'Dresy';
+
+  @override
+  String get pitchReplay => 'Opakovačka';
+
+  @override
+  String get settingsAutoReplayLabel => 'Automatické opakovačky';
+
+  @override
+  String get settingsAutoReplayOff => 'Vypnuté';
+
+  @override
+  String get settingsAutoReplayGoals => 'Len góly';
+
+  @override
+  String get settingsAutoReplayChances => 'Góly a veľké šance';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Po góle alebo veľkej šanci sa na pár sekúnd vždy ukáže tlačidlo opakovačky.';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {
@@ -21467,6 +21819,10 @@ class AppLocalizationsSk extends AppLocalizations {
   String get youthPromoteAction => 'Presunúť do seniorského kádra';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Hráč akadémie: v nominácii seniorov nebude, kým ho nepresuniete do seniorského kádra (Štatistiky › Mládežnícky vývoj).';
+
+  @override
   String get youthPromoteDone => 'V seniorskom kádri';
 
   @override
@@ -21950,6 +22306,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get studioBroadcastSeventies => 'Sedemdesiatky';
 
   @override
+  String get studioBroadcastPaper => 'Papier';
+
+  @override
   String get studioBroadcastApplied => 'Používa sa';
 
   @override
@@ -22417,6 +22776,14 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get historicPunditSurprise0 =>
       'Úprimne, toto som nečakal. Tipoval som im koniec vo štvrťfinále. Nikdy som sa nemýlil radšej.';
+
+  @override
+  String get historicPunditSurpriseSemis =>
+      'Úprimne, toto som nečakal. Tipoval som im koniec v semifinále. Nikdy som sa nemýlil radšej.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Úprimne, toto som nečakal. Tipoval som, že pôjdu domov dlho pred finále. Nikdy som sa nemýlil radšej.';
 
   @override
   String get historicPunditSurprise1 =>
@@ -22911,7 +23278,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Oblečenie trénera · Rámčeky karty · Váš podpis';
+      'Účesy · Oblečenie trénera · Rámčeky karty · Váš podpis';
 
   @override
   String get studioManagerCard => 'Vaša trénerská karta';
@@ -22919,6 +23286,39 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'Na vašej trénerskej karte a na zdieľaných obrázkoch. Vlajka vašej národnosti zostáva vždy.';
+
+  @override
+  String get studioManagerFace => 'Tvár';
+
+  @override
+  String get studioFaceSkin => 'Farba pleti';
+
+  @override
+  String get studioFaceHair => 'Účes';
+
+  @override
+  String get studioFaceHairColour => 'Farba vlasov';
+
+  @override
+  String get studioFaceBrows => 'Obočie';
+
+  @override
+  String get studioFaceEyes => 'Oči';
+
+  @override
+  String get studioFaceNose => 'Nos';
+
+  @override
+  String get studioFaceMouth => 'Ústa';
+
+  @override
+  String get studioFaceBeard => 'Brada';
+
+  @override
+  String get studioFaceGlasses => 'Okuliare';
+
+  @override
+  String get studioFaceLines => 'Pehy a vrásky';
 
   @override
   String get studioManagerOutfit => 'Oblečenie';
@@ -23651,7 +24051,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Skaut podáva správu v 2. roku každého cyklu a občas znova v 4. roku, ak je Oddelenie naturalizácie dobre financované.';
+      'Skaut podáva správu raz v 1. alebo 2. roku každého cyklu a občas znova v 3. alebo 4. roku, ak je Oddelenie naturalizácie dobre financované.';
 
   @override
   String get natzScoutPotential => 'Potenciál';
@@ -23892,6 +24292,11 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String galaStatCleanSheets(int count) {
     return '$count ČK';
+  }
+
+  @override
+  String galaStatAssists(int count) {
+    return '$count AS';
   }
 
   @override
@@ -24275,6 +24680,71 @@ class AppLocalizationsSk extends AppLocalizations {
       'Tentoraz vyhrali vzdialenosti. Cesta tu ostáva pre toho, kto príde po tebe.';
 
   @override
+  String get campaignKiribatiTitle => 'Fregatky';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, ktoré svetová federácia nikdy neprijala, vstupuje do Oceánie s tímom amatérov z atolov, na dvadsaťpäť cyklov';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Tridsaťtri atolov roztrúsených pozdĺž rovníka, sotva 800 štvorcových kilometrov pevniny a okolo nich celý oceán. Kiribati hrá futbal desaťročia, no len na vlastných hrách tichomorských ostrovov: svetová federácia ho nikdy neprijala. Teraz mu Oceánia otvára dvere. V kádri sú rybári, učitelia a námorníci doma na dovolenke a domáce zápasy sa hrajú v Bairiki, kúsok od lagúny. Dvadsaťpäť cyklov na prvé oficiálne víťazstvo, postup na Pohár Oceánie a raz aj postup zo skupiny.';
+
+  @override
+  String get campaignKiribatiGoal =>
+      'Vybojovať pre Kiribati prvé oficiálne víťazstvo';
+
+  @override
+  String get campaignStars1Kiribati => 'Vyhrať prvý súťažný zápas';
+
+  @override
+  String get campaignStars2Kiribati => 'Postúpiť na Pohár Oceánie';
+
+  @override
+  String get campaignStars3Kiribati => 'Postúpiť zo skupiny na Pohári Oceánie';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Na každom atole od Tarawy po Kiritimati sa rádiá pustili naplno. Fregatky vzlietli.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Oceán je široký a cesta bola dlhá. Ďalšia generácia vypláva tam, kde si skončil.';
+
+  @override
+  String get campaignBaliTitle => 'Ostrov bohov';
+
+  @override
+  String get campaignBaliTwist =>
+      'Bali, indonézska provincia, do ktorej vložili peniaze zahraniční investori, vstupuje do Ázie, na desať cyklov';
+
+  @override
+  String get campaignBaliIntro =>
+      'Chrámy, ryžové terasy a surf. Bali je najznámejší ostrov Indonézie, no vlastný tím nikdy nepostavilo. Teraz vstupuje do Ázie popri Indonézii, o niečo slabšie než celoštátny výber, a zahraniční investori naliali do jeho zväzu peniaze. Akadémia a kancelárie začínajú na úrovni 3, kde by tím jeho postavenia začínal na 2. Dar to však nie je navždy: budova, do ktorej neidú peniaze, chátra ako každá iná. Domáce zápasy sa hrajú v Gianyare pod sopkami. Desať cyklov na víťazstvo na majstrovstvách juhovýchodnej Ázie, postup na majstrovstvá sveta a titul majstra Ázie.';
+
+  @override
+  String get campaignBaliGoal =>
+      'Doviesť Bali k titulu na majstrovstvách juhovýchodnej Ázie';
+
+  @override
+  String get campaignStars1Bali => 'Vyhrať majstrovstvá juhovýchodnej Ázie';
+
+  @override
+  String get campaignStars2Bali =>
+      'Účasť na záverečnom turnaji majstrovstiev sveta';
+
+  @override
+  String get campaignStars3Bali => 'Vyhrať majstrovstvá Ázie';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'Od Denpasaru po Singaradžu hral gamelan do noci. Ostrov bohov má svojich hrdinov.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'Peniaze investorov sú minuté a ostrov čaká ďalej. Ďalší tím začne tam, čo si postavil.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours hodín vo vzduchu pred zápasom';
   }
@@ -24329,6 +24799,46 @@ class AppLocalizationsSk extends AppLocalizations {
   String get studioCardsResetFace => 'Obnoviť';
 
   @override
+  String get studioCardsSignature => 'Podpis';
+
+  @override
+  String get studioCardsSignatureNone => 'Žiadny';
+
+  @override
+  String get studioCardsSignatureLeft => 'Vľavo';
+
+  @override
+  String get studioCardsSignatureCentre => 'V strede';
+
+  @override
+  String get studioCardsSignatureRight => 'Vpravo';
+
+  @override
+  String get studioCardsTeamCard => 'Tímová karta';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Tvoj národ na šampionáte na karte na šírku: štadión usporiadateľa, jedenástka a doterajšia cesta turnajom.';
+
+  @override
+  String get studioCardsTeamOpen => 'Vytvoriť tímovú kartu';
+
+  @override
+  String get studioCardsTeamChampionship => 'Šampionát';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Základná zostava';
+
+  @override
+  String get studioCardsTeamStillIn => 'Stále v hre';
+
+  @override
+  String get studioCardsTeamOut => 'Vyradení';
+
+  @override
+  String get studioCardsTeamCoach => 'Tréner';
+
+  @override
   String get studioCardsFlip => 'Otočiť';
 
   @override
@@ -24378,6 +24888,610 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'zápas, ktorý ešte nebol vyžrebovaný';
+
+  @override
+  String get shirtNumberTitle => 'Číslo dresu';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Vyberte voľné číslo alebo obsadené a vymeňte ho s jeho držiteľom.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Číslo dresu $number';
+  }
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Tréner roka $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) bol vyhlásený za trénera roka $year za najlepší rok spomedzi všetkých reprezentačných trénerov.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Boli ste vyhlásený za trénera roka $year. Žiadny reprezentačný tréner nemal lepší rok.';
+  }
+
+  @override
+  String get galaCatManager => 'Tréner roka';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titulov',
+      few: '$count tituly',
+      one: '1 titul',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return 'O $places miest vyššie v rebríčku';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points b.';
+  }
+
+  @override
+  String get coachYourVote => 'Váš hlas';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Váš hlas: $points b.';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Váš hlasovací lístok na hráča roka $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Ako jeden z reprezentačných trénerov sveta máte hlas. Vyberte svoju prvú trojku: 5, 3 a 1 bod.';
+
+  @override
+  String get ballotCast => 'Odoslať hlas';
+
+  @override
+  String get ballotSkip => 'Nehlasovať';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Získajte ocenenie tréner roka na galavečere na konci roka.';
+
+  @override
+  String get compSouthAsiaCup => 'Pohár južnej Ázie';
+
+  @override
+  String get matchTinySouthAsia => 'J. Ázia';
+
+  @override
+  String get tourZoneSouthAsia => 'JUŽNÁ ÁZIA';
+
+  @override
+  String get compEastAsiaCup => 'Pohár východnej Ázie';
+
+  @override
+  String get compCentralAsiaCup => 'Pohár strednej Ázie';
+
+  @override
+  String get matchTinyEastAsia => 'V. Ázia';
+
+  @override
+  String get matchTinyCentralAsia => 'Str. Ázia';
+
+  @override
+  String get tourZoneEastAsia => 'VÝCHODNÁ ÁZIA';
+
+  @override
+  String get tourZoneCentralAsia => 'STREDNÁ ÁZIA';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return 'Vyhrali ste turnaj $cup, finálovú skupinu ste ovládli pred tímom $opponent.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, liga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Priamo do štvrťfinále';
+
+  @override
+  String get tourNaSwissNote =>
+      'Skupiny po šesť: každý tím odohrá štyri zápasy, dva doma a dva vonku. Prví dvaja postupujú do štvrťfinále, piaty a šiesty zostupujú.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Finále ligy $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Rebríček';
+
+  @override
+  String get tourNaRankingTitle => 'Rebríček Severnej Ameriky';
+
+  @override
+  String get tourNaRankingNote =>
+      'Vlastný rebríček regiónu pre všetkých jeho členov vrátane pridružených: výsledky štyroch rokov vážené podľa toho, o čo išlo a aké sú čerstvé. Určuje ligy, koše a štyroch nasadených ligy A, ako aj predkolo majstrovstiev.';
+
+  @override
+  String get tourNaAssociate => 'Pridružený';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Piaty a šiesty z ligy A proti víťazom ligy C a najlepšiemu druhému. Víťazi idú do predkola majstrovstiev.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Koše a nasadenie podľa rebríčka Severnej Ameriky.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Dva zápasy proti tímu $opponent v novembri. Víťaz postupuje do marcovej finálovej štvorky a priamo na $finals, porazený do jeho predkola.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Dva zápasy proti tímu $opponent v novembri. Víťaz ide do predkola turnaja $finals, porazenému sa tu cesta končí.';
+  }
+
+  @override
+  String get youthPyramidSortPromise => 'Prísľub';
+
+  @override
+  String get youthPyramidFilters => 'Filtre';
+
+  @override
+  String get youthPyramidAnyStars => 'Akýkoľvek potenciál';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Hviezdy: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Skokani';
+
+  @override
+  String get youthPyramidWatchedOnly => 'Na mojom zozname sledovaných';
+
+  @override
+  String get youthPyramidClearFilters => 'Zrušiť filtre';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Na tejto úrovni filtrom nikto nezodpovedá.';
+
+  @override
+  String get youthPyramidAscending => 'Vzostupne';
+
+  @override
+  String get youthPyramidDescending => 'Zostupne';
+
+  @override
+  String get scheduleYouthCompU21 => 'Kontinentálne U-21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Kontinentálne U-19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'MS U-20';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vstupné z domácich zápasov ($count)',
+      one: 'Vstupné z 1 domáceho zápasu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Náklady na usporiadanie zápasov';
+
+  @override
+  String get hubStadiumUpkeep => 'Údržba štadiónov';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Obmedzené na $cap, pätinu centrálnych dotácií';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Zväzu zostane zhruba $amount na zápas; zvyšok vstupného pokryje náklady na jeho usporiadanie. Údržba štadiónov sa odpočíta na konci cyklu.';
+  }
+
+  @override
+  String st2NetToFederation(String amount) {
+    return '$amount pre zväz';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Klesá z úrovne $level: na jej udržanie chýba rozpočtu oddelenia v tomto cykle $amount';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'Na samostatnú kandidatúru:';
+
+  @override
+  String get regionalBidSectionTitle => 'Usporiadanie regionálnych pohárov';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Kandidatúry sa otvárajú $date.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Kandidatúry sú otvorené do $date.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'Usporiadateľ bude oznámený $date.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'Členovia pohára sa v usporadúvaní striedajú a usporadúva ten, kto je na rade, ak právo nezíska kandidatúra. Vaše štadióny vám dajú východiskovú šancu a peniaze ju zvýšia. Vklad sa platí hneď, či vyhráte, alebo nie.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Keď vyhráte, pohár sa hrá na vašich štadiónoch: svoje zápasy hráte doma, hneď dostanete jednorazový príspevok $amount a po skončení pohára vstupné zo všetkých zápasov.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Keď vyhráte, usporadúvate spolu s krajinou $nation: hneď dostanete svoj podiel príspevku, $amount, a po skončení pohára polovicu vstupného.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Tento pohár už usporiadali dvaja susedia spoločne. Kandidujte s ďalším členom: počítajú sa štadióny oboch krajín a pri výhre usporadúvajú obe.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Kandidatúra vyšla. Usporiadatelia: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Kandidatúra nevyšla. Usporiadatelia: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'Ste na rade v rotácii usporiadateľov: tento ročník usporadúvate vy.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'Pohár sa bude hrať na našich štadiónoch a svoje zápasy odohráme doma. Jednorazový príspevok na usporiadanie $amount je už v prostriedkoch zväzu a vstupné príde po skončení pohára.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts usporiadajú pohár spoločne a svoje zápasy odohráme doma. Náš podiel príspevku na usporiadanie, $amount, je už v prostriedkoch zväzu a naša polovica vstupného príde po skončení pohára.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Príjem z usporiadania: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Odohraných zápasov: $count. Vstupné pre zväz: $amount.';
+  }
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Letné hry';
+
+  @override
+  String get summerGamesGold => 'Zlato';
+
+  @override
+  String get summerGamesSilver => 'Striebro';
+
+  @override
+  String get summerGamesBronze => 'Bronz';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Letné hry $year: medaily';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Letné hry $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Zlato: $gold. Striebro: $silver. Bronz: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Žreb Letných hier';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: šestnásť tímov do 23 rokov v štyroch skupinách';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => 'Nominuj káder na Letné hry';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'Hráči do 23 rokov a najviac $max starší hráči, spolu 18';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Starší hráči: $count z $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Nad limit';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Najviac $max starší hráči.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Futbalový turnaj Letných hier: každé štyri roky 16 tímov do 23 rokov, každý s najviac $max staršími hráčmi. Do svetového rebríčka sa nezapočítava.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Futbal na Letných hrách je v tejto kariére vypnutý. Zapni ho v Nastaveniach: začne od budúceho cyklu.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Futbal na Letných hrách začne od budúceho cyklu.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Postupuje usporiadateľ a najlepšie tímy kontinentálnych šampionátov U-21 $year.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Nominuj káder';
+
+  @override
+  String get summerGamesNotQualified =>
+      'Tvoj tím sa na tento ročník nekvalifikoval.';
+
+  @override
+  String get summerGamesNoHistory => 'Zatiaľ sa nehral žiadny ročník.';
+
+  @override
+  String get settingsCareerHeading => 'Táto kariéra';
+
+  @override
+  String get settingsGameHeading => 'Nastavenia hry';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Zobraziť štatistiky pri hlasovaní o ceny';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Zápasy, góly, asistencie a čisté kontá za rok ocenenia pri každom nominovanom.';
+
+  @override
+  String get settingsSummerGamesTitle => 'Futbal na Letných hrách';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'Turnaj do 23 rokov každé štyri roky, dva roky po majstrovstvách sveta. Zmena platí od budúceho cyklu.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'Spolu $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'Spolu';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return '1. zápas $score';
+  }
+
+  @override
+  String get matchTieRule => 'Pri rovnosti skóre: predĺženie, potom penalty';
+
+  @override
+  String matchTieThrough(String code) {
+    return 'Postupuje $code';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return 'Postupuje $code po penaltách $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return 'Postupuje $code po predĺžení';
+  }
+
+  @override
+  String get studioCardsTourEdition => 'Turnajová edícia';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'Jeden hráč na jednom záverečnom turnaji: jeho zápasy, góly a ako ďaleko národ došiel.';
+
+  @override
+  String get studioCardsMakeCard => 'Vytvoriť kartu';
+
+  @override
+  String get studioCardsTourNone => 'Zatiaľ žiadny záverečný turnaj';
+
+  @override
+  String get studioCardsTourTournament => 'Turnaj';
+
+  @override
+  String get studioCardsTourApps => 'Zápasy';
+
+  @override
+  String get studioCardsTourRating => 'Známka';
+
+  @override
+  String get studioCardsTourBestMatch => 'Najlepší zápas';
+
+  @override
+  String get studioCardsTourAtTournament => 'Na turnaji';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'Hráč turnaja';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count turnajov',
+      few: '$count turnaje',
+      one: '1 turnaj',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'Celá jeho reprezentačná kariéra na jednej karte.';
+
+  @override
+  String get studioCardsTourFinish => 'Umiestnenie';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Vylepšiť: od $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min až $max miest';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats miest';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Čas výstavby';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: spĺňa požiadavku $seats+ pre finále';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: spĺňa požiadavku $seats+ pre semifinále';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: spĺňa požiadavku $seats+ pre hostiteľský štadión';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: pod $seats, ktoré hostiteľský štadión potrebuje';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Bežný kvalifikačný zápas pritiahne asi $crowd: zaplnený asi na $percent %';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Na divákov príliš veľký: pod tromi štvrtinami zaplnenia tribúny ženú tím menej a prázdne miesta stále stoja údržbu.';
+
+  @override
+  String yLossStreak4(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zápasov',
+      few: '$count zápasy',
+      one: '1 zápas',
+    );
+    return '$_temp0 bez výhry a stále tie isté chyby.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prehier',
+      few: '$count prehry',
+      one: '1 prehra',
+    );
+    return '$_temp0 za sebou. Nech sa skúša čokoľvek, nefunguje to.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prehier',
+      few: '$count prehry',
+      one: '1 prehra',
+    );
+    return '$_temp0 za sebou. Toto nie je prepad, toto je smer.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Žiadna výhra v posledných $count zápasoch a zo zväzu ani slovo.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Štyri úrovne: koše 1 a 2, 3 a 4, 5 a 6, 7 a 8. Každý tím hrá s jedným súperom z každej úrovne.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Dve osemčlenné skupiny v štyroch úrovniach (koše 1 a 2, 3 a 4, 5 a 6, 7 a 8): každý tím hrá s jedným súperom z každej úrovne, štyri zápasy. Prvé štyri tímy z každej skupiny postupujú do štvrťfinále; zápas o tretie miesto sa nehrá.';
 
   @override
   String get settingsFullscreenTitle => 'Celá obrazovka';

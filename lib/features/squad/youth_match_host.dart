@@ -10,6 +10,7 @@ import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/data/repositories/drift_shirt_number_repository.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/team_id.dart';
@@ -31,11 +32,11 @@ import 'package:fnm/features/classic/classic_match_host.dart'
     show classicLivePlay;
 import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/match/live_match_season.dart';
+import 'package:fnm/features/match/match_preview_host.dart';
+import 'package:fnm/features/match/match_preview_screen.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/match_screen.dart';
 import 'package:fnm/features/match/same_day_providers.dart';
-import 'package:fnm/features/match/match_preview_host.dart';
-import 'package:fnm/features/match/match_preview_screen.dart';
 import 'package:fnm/features/records/head_to_head_providers.dart';
 import 'package:fnm/features/squad/youth_competition_cards.dart'
     show youthEditionLabel, youthStageLabel;
@@ -54,6 +55,7 @@ String youthMatchRound(String stage) => switch (stage) {
   YouthStage.quarterFinal => 'YQF',
   YouthStage.semiFinal => 'YSF',
   YouthStage.finalMatch => 'YFINAL',
+  YouthStage.bronze => 'Y3RD',
   _ => 'YGROUP',
 };
 
@@ -67,6 +69,7 @@ MatchPreview youthMatchPreview({
   required int mine,
   required Map<int, Nation> nations,
   required MatchGround ground,
+  Map<int, int> shirtNumbers = const {},
 }) {
   final f = setup.fixture;
   final fixture = Fixture(
@@ -107,6 +110,7 @@ MatchPreview youthMatchPreview({
     neutralVenue: setup.neutral,
     bigMatch: setup.knockout,
     ground: ground,
+    shirtNumbers: shirtNumbers,
   );
   const none = MatchResult(
     homeScore: 0,
@@ -265,11 +269,24 @@ Future<YouthMatchLoad?> loadYouthMatch(
   required AppLocalizations l,
 }) async {
   final service = read(youthSeasonServiceProvider);
-  final setup = await service.matchSetup(careerId, fixtureId);
   final career = await read(careerRepositoryProvider).byId(careerId);
-  if (setup == null || career == null) return null;
+  final fixture = await read(
+    youthCompetitionRepositoryProvider,
+  ).byId(fixtureId);
+  if (career == null || fixture == null) return null;
+  final mine = TeamId.nationOf(fixture.home) == career.nationId
+      ? fixture.home
+      : fixture.away;
+  // The side's own takers, named on its Tactics (never the senior side's).
+  var takers = noSetPieceTakers;
+  try {
+    takers = await loadSetPieceTakers(careerId, team: mine);
+  } on Object {
+    // Unreadable preferences: the engine picks, as with none named.
+  }
+  final setup = await service.matchSetup(careerId, fixtureId, takers: takers);
+  if (setup == null) return null;
   final f = setup.fixture;
-  final mine = TeamId.nationOf(f.home) == career.nationId ? f.home : f.away;
   final all = {
     for (final n in await read(nationRepositoryProvider).forCareer(careerId))
       n.id: n,
@@ -280,12 +297,18 @@ Future<YouthMatchLoad?> loadYouthMatch(
         t: n.copyWith(id: t, name: '${n.name} ${youthTeamLabel(l, t)}'),
   };
   final cities = await read(countryCitiesProvider.future);
+  // The side's own numbers, as its line-up screen gave them.
+  final numbers = await DriftShirtNumberRepository(
+    read(appDatabaseProvider),
+    team: TeamId.stateKey(mine),
+  ).numbers(careerId);
   return (
     preview: youthMatchPreview(
       setup: setup,
       careerId: careerId,
       mine: mine,
       nations: nations,
+      shirtNumbers: numbers,
       ground: youthMatchGround(
         fixture: f,
         neutral: setup.neutral,
@@ -311,6 +334,7 @@ String youthTeamLabel(AppLocalizations l, int teamId) =>
     switch (TeamId.levelOf(teamId)) {
       TeamLevel.u21 => l.teamU21Label,
       TeamLevel.u19 => l.teamU19Label,
+      TeamLevel.u23 => l.teamU23Label,
       TeamLevel.senior => '',
     };
 

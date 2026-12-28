@@ -153,7 +153,54 @@ import '../../helpers/test_database.dart';
 /// rest), so the region's March fixtures, its fields and their hosts move,
 /// and every result after them. Before it, both were
 /// 105972_19c353a8081b37d8.
-const String kSeniorCycleFingerprint = '105416_5c469db9af71ebc1';
+///
+/// Both re-pinned again on 2026-12-23 (1.2.3, a player's request): North
+/// America's championship and its Nations Cup Finals Four play a
+/// third-place match (`ContinentalCups.hasThirdPlace`,
+/// `NationsCups.hasThirdPlace`): three more fixtures in this cycle (two
+/// C3RD, one N3RD). Every fixture up to the first of them (10 July 2027) is
+/// unchanged; the results from the next day on move, and two World
+/// Championship round-of-16 ties are dated a day apart with the pairings.
+/// Before it, both were 105416_5c469db9af71ebc1. With the South Asia Cup
+/// (`RegionalCups.southAsia`) added in the same release the cycle plays its
+/// editions too: 105478_6d95486403d0d1f0 (third place alone) and
+/// 105788_2af29b9d610c8fb3 (South Asia Cup alone) combine to
+/// 105841_415d18da00826b4b.
+///
+/// Re-pinned 2026-12-24 (1.2.3) for the East Asia Cup and the Central Asia
+/// Cup (`RegionalCups.eastAsia`, `RegionalCups.centralAsia`): the cycle plays
+/// their editions (their fixtures, goals, incidents, appearances and
+/// ratings) and the save files their twelve real editions as honours. With
+/// both cups and their history left out the cycle gives
+/// 105841_415d18da00826b4b exactly.
+///
+/// Re-pinned 2026-12-24 (1.2.3) for the real formats' third-place matches
+/// (`ContinentalCups.hasThirdPlace`, `NationsCups.hasThirdPlace`): the South
+/// American, African and Oceanian championships and the European Nations
+/// Cup's Finals Four play one too. With only North America's switches on
+/// (the templates' new third-place days left in) the cycle gives
+/// 107065_7a8330bf6103c2f1 exactly.
+///
+/// Re-pinned 2026-12-26 (1.2.3, a player's request) for the North America
+/// Cup on the real 2027 shape (`NaCupFormat`): both of the cycle's
+/// editions (June 2027 and June 2029) are drawn in two groups of eight
+/// playing four games a side, the top four into the quarter-finals, with
+/// no third-place match (39 finals fixtures an edition, was 32), the
+/// first from 17 June (was 20 June). The region's results from its first
+/// edition on, the fixture ids stored after it and so every result seeded
+/// off them, move. Before it, both were 107199_282cda16c6ab725f.
+/// Re-pinned 2026-12-26 (1.2.3, a player's request) for Oceania's World
+/// Championship qualifying on the real three-round shape (`OfcQualifying`):
+/// the four lowest-ranked at the draw play a one-venue preliminary round in
+/// March of the qualifying year, its winner and the seven above it play two
+/// groups of four once each (not two groups of six and five, home and
+/// away), and the top two of each meet in November's semi-finals before
+/// the final. Oceania plays 18 qualifying matches instead of 51, on other
+/// days, so its results, the ranking and every result after them move.
+/// Youth on, off, with coaches and reports, and with youth injuries
+/// carrying over still agree on the new value. Before it, both were
+/// 107608_74982fb59e41cbfc (106031_65c416dc5dedfcc8 on Oceania alone).
+const String kSeniorCycleFingerprint = '106504_2c6d3173249b5465';
 
 /// The cycle with youth injuries carrying over (see
 /// [kSeniorCycleFingerprint]).
@@ -169,7 +216,7 @@ const String kSeniorCycleFingerprint = '105416_5c469db9af71ebc1';
 /// man and below, who start no senior match and sit on no senior bench
 /// before they heal.
 const String kSeniorCycleFingerprintWithYouthInjuries =
-    '105416_5c469db9af71ebc1';
+    '106504_2c6d3173249b5465';
 
 // Youth teams stage 3 (2026-12-03): youth matches now also earn the
 // manager's boys development credit (`YouthDevelopment`), banked each

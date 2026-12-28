@@ -10,6 +10,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -32,6 +33,10 @@ typedef NationsCupData = ({
   List<Fixture> roundOf16,
   List<Fixture> quarters,
   List<Fixture> semis,
+
+  /// The Finals Four's third-place match, where the cup plays one (North
+  /// America's and Europe's, see `NationsCups.hasThirdPlace`); empty otherwise.
+  List<Fixture> thirdPlace,
   List<Fixture> finalFx,
   List<Honour> honours,
   List<ScorerTally> scorers,
@@ -62,6 +67,17 @@ typedef NationsCupData = ({
   /// `NaCupQualifying`), both legs once drawn: their winners make the
   /// Finals Four and the North America Cup. Empty for every other cup.
   List<Fixture> quarterLegs,
+
+  /// North America's cup drawn on the real 2026-27 shape (see
+  /// `NaNationsCup`): League A's seeds straight into the quarter-finals
+  /// (best first), the Play-In's legs, and League B's and League C's Finals
+  /// by league (1, 2), each as semi-finals, third place and final. Off and
+  /// empty for every other edition.
+  bool na27,
+  List<int> naSeeds,
+  List<Fixture> playInLegs,
+  Map<int, ({List<Fixture> semis, List<Fixture> third, List<Fixture> finalFx})>
+  lowerFinals,
 });
 
 /// Which cup: `confederation`'s, or (null) the manager's own, Europe's for a
@@ -138,6 +154,19 @@ nationsCupProvider = FutureProvider.autoDispose.family<NationsCupData?, NationsC
       break;
     }
   }
+  // The ceremony only ever hides the manager's OWN draw. A side that is not
+  // in any group (North America's League A seeds go straight to the
+  // quarter-finals) is never offered it, so the tables stayed behind
+  // "groups are drawn at the ceremony" all season: there is nothing of his to
+  // keep a surprise. And once a group game has been played the draw is
+  // history whatever the ceremony's state. Read here rather than migrated,
+  // so a save already stuck opens at once.
+  if (!drawWatched &&
+      groups.isNotEmpty &&
+      (playerGroup == null ||
+          groups.any((g) => g.standings.any((s) => s.played > 0)))) {
+    drawWatched = true;
+  }
   // His league is the one his group is drawn in ('B3' -> 'B'); the stored
   // ladder only stands in before the draw. A save seeded before CONCACAF's
   // remainder was folded into League B stores its last three as League C.
@@ -163,6 +192,7 @@ nationsCupProvider = FutureProvider.autoDispose.family<NationsCupData?, NationsC
   final roundOf16 = await round('NR16');
   final quarters = await round('NQF');
   final semis = await round('NSF');
+  final thirdPlace = await round(NationsCups.thirdPlaceRound);
   final finalFx = await round('NFINAL');
   final playoffLegs = [
     ...await round(NationsCup.playoffLeg1),
@@ -174,6 +204,38 @@ nationsCupProvider = FutureProvider.autoDispose.family<NationsCupData?, NationsC
           ...await round(NaCupQualifying.qfLeg1),
           ...await round(NaCupQualifying.qfLeg2),
         ];
+  // North America's cup on the real 2026-27 shape.
+  final ncEdition = edition ?? Calendar2.firstEdition;
+  final na27 =
+      conf == Confederation.northAmerica &&
+      await NaNationsCup.isOn(comp, careerId, career.cyclePointer, ncEdition);
+  final naSeeds = na27
+      ? await NaNationsCup.drawSeeds(
+          comp,
+          careerId,
+          career.cyclePointer,
+          ncEdition,
+        )
+      : const <int>[];
+  final playInLegs = na27
+      ? [
+          ...await round(NaNationsCup.playInLeg1),
+          ...await round(NaNationsCup.playInLeg2),
+        ]
+      : const <Fixture>[];
+  final lowerFinals =
+      <
+        int,
+        ({List<Fixture> semis, List<Fixture> third, List<Fixture> finalFx})
+      >{
+        if (na27)
+          for (final tier in const [1, 2])
+            tier: (
+              semis: await round(NaNationsCup.finalsRounds(tier).semi),
+              third: await round(NaNationsCup.finalsRounds(tier).third),
+              finalFx: await round(NaNationsCup.finalsRounds(tier).finalRound),
+            ),
+      };
   final hasPlayoffs =
       cup.format == NationsCupFormat.ladder &&
       (NationsCups.hasPlayoffs(conf) || playoffLegs.isNotEmpty) &&
@@ -228,6 +290,7 @@ nationsCupProvider = FutureProvider.autoDispose.family<NationsCupData?, NationsC
     roundOf16: roundOf16,
     quarters: quarters,
     semis: semis,
+    thirdPlace: thirdPlace,
     finalFx: finalFx,
     honours: honours,
     scorers: scorers,
@@ -254,5 +317,9 @@ nationsCupProvider = FutureProvider.autoDispose.family<NationsCupData?, NationsC
     hasPlayoffs: hasPlayoffs,
     playoffLegs: playoffLegs,
     quarterLegs: quarterLegs,
+    na27: na27,
+    naSeeds: naSeeds,
+    playInLegs: playInLegs,
+    lowerFinals: lowerFinals,
   );
 });

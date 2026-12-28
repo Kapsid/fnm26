@@ -320,9 +320,12 @@ void main() {
           hasLength((ShootoutStaging.kickSeconds * 10).round() + 1),
         );
         expect(frames.every((f) => f.length == 9), isTrue);
-        // The ball starts on the spot and the taker in the centre circle.
+        // The ball starts on the spot, the taker standing over it.
         expect(frames.first[3], closeTo(ShootoutStaging.spotX, 0.01));
-        expect(frames.first[0] as double, lessThan(70));
+        expect(
+          frames.first[0]! as double,
+          closeTo(ShootoutStaging.spotX - 0.55, 0.01),
+        );
       }
       // The tally after each kick: home 1-0, 1-0, 2-0, 2-0, 2-0, 2-1.
       expect(

@@ -20,6 +20,7 @@ import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/cross_group.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/group_advancement.dart';
+import 'package:fnm/domain/services/competition/nc_route_queue.dart';
 import 'package:fnm/domain/services/competition/qualification_format.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/domain/services/competition/wc_playoffs.dart';
@@ -30,13 +31,13 @@ import 'package:fnm/features/tournaments/best_thirds.dart';
 import 'package:fnm/features/tournaments/confed_playoffs_view.dart';
 import 'package:fnm/features/tournaments/continental_detail_providers.dart'
     show AfcEarlyRounds;
-import 'package:fnm/features/tournaments/continental_detail_screen.dart'
-    show PlayoffCourseFooter;
 import 'package:fnm/features/tournaments/cup_detail_providers.dart';
 import 'package:fnm/features/tournaments/euro_playoff_draw_screen.dart';
 import 'package:fnm/features/tournaments/group_standing_row.dart';
 import 'package:fnm/features/tournaments/intercontinental_playoff_bracket.dart';
 import 'package:fnm/features/tournaments/intercontinental_playoff_providers.dart';
+import 'package:fnm/features/tournaments/nc_route_queue_providers.dart';
+import 'package:fnm/features/tournaments/nc_route_queue_view.dart';
 import 'package:fnm/features/tournaments/tournament_awards.dart';
 import 'package:fnm/features/tournaments/tournament_bracket.dart';
 import 'package:fnm/features/tournaments/tournament_holders_row.dart';
@@ -208,10 +209,10 @@ List<Widget> _cupTabViews(
         name: name,
         hostBerths: data.wcHostBerths,
         europePlayoffPaths: data.europePlayoffPaths,
-        nationsCupCourse: data.europeNationsCupCourse,
         allRunnersUp: data.europeAllRunnersUp,
         confedSteps: data.confedSteps,
-        nationsCupRoute: data.europeNationsCupRoute,
+        ofcSemis: data.ofcSemis,
+        ncQueue: data.europeNcQueue,
         afc: data.afc,
       ),
     // The intercontinental play-off — its own tab, shown as a
@@ -481,10 +482,10 @@ class _Qualifying extends ConsumerStatefulWidget {
     this.grid = false,
     this.hostBerths = const {},
     this.europePlayoffPaths = 0,
-    this.nationsCupCourse = const [],
     this.allRunnersUp = false,
     this.confedSteps = false,
-    this.nationsCupRoute = const [],
+    this.ofcSemis = false,
+    this.ncQueue,
     this.afc,
   });
 
@@ -506,13 +507,13 @@ class _Qualifying extends ConsumerStatefulWidget {
   /// Calendar2's confederation steps (see `CupData.confedSteps`).
   final bool confedSteps;
 
-  /// The Nations Cup's route (see `CupData.europeNationsCupRoute`).
-  final List<NcRouteEntry> nationsCupRoute;
-  final List<ConfederationGroupTable> groups;
+  /// Oceania on the three-round shape (see `CupData.ofcSemis`).
+  final bool ofcSemis;
 
-  /// The Nations Cup's sides on course for Europe's paths (see
-  /// `CupData.europeNationsCupCourse`).
-  final List<int> nationsCupCourse;
+  /// The Nations Cup's queue for Europe's paths (see
+  /// `CupData.europeNcQueue`).
+  final NcRouteQueue? ncQueue;
+  final List<ConfederationGroupTable> groups;
 
   /// Europe's play-off paths on the calendar2 rhythm (see
   /// `CupData.europePlayoffPaths`); 0 otherwise.
@@ -547,7 +548,16 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    if (widget.groups.isEmpty && !widget._afcShown) {
+    // Oceania's preliminary round (the three-round shape) is its
+    // qualifying before its groups exist.
+    final ofcShown =
+        widget.ofcSemis &&
+        (ref
+                    .watch(confedStepFixturesProvider(widget.careerId))
+                    .valueOrNull?[Confederation.oceania] ??
+                const <Fixture>[])
+            .isNotEmpty;
+    if (widget.groups.isEmpty && !widget._afcShown && !ofcShown) {
       return Center(child: Text(l.tourCupNoGroups));
     }
     final byConf = <Confederation, List<ConfederationGroupTable>>{};
@@ -556,6 +566,7 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
     }
     // Asia's early rounds count as its qualifying before its groups exist.
     if (widget._afcShown) byConf.putIfAbsent(Confederation.asia, () => []);
+    if (ofcShown) byConf.putIfAbsent(Confederation.oceania, () => []);
     final regions = byConf.keys.toList()
       ..sort((a, b) => a.index.compareTo(b.index));
     // Default to the manager's own confederation the first time.
@@ -642,12 +653,14 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
     // calendar2 (only for Asia's eight groups does that leave more than one
     // position live): coloured exactly as the hub colours them.
     final steps = widget.confedSteps && conf != Confederation.europe;
+    final ofcSemis = widget.ofcSemis && conf == Confederation.oceania;
     final adv = GroupAdvancement.worldCupQualifying(
       conf,
       byConf[conf]!.length,
       hosts: hosts,
       playoffPaths: paths,
       confedSteps: steps,
+      ofcSemis: ofcSemis,
     );
     // Who is on course for the intercontinental play-off (yellow), from the
     // real format and the live cross-group ladder, never a fixed position.
@@ -661,6 +674,7 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
         hosts: hosts,
         playoffPaths: paths,
         confedSteps: steps,
+        ofcSemis: ofcSemis,
         allRunnersUp: widget.allRunnersUp,
       ),
     };
@@ -673,6 +687,7 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
       hosts: hosts,
       playoffPaths: paths,
       confedSteps: steps,
+      ofcSemis: ofcSemis,
     );
     return (
       directCount: adv.direct,
@@ -708,6 +723,7 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
           kind: CompetitionKind.worldCupQualifying,
           confederation: conf,
           wcStep: m.steps,
+          ofcSemis: widget.ofcSemis && conf == Confederation.oceania,
           wcPaths: m.paths > 0,
           allRunnersUp: widget.allRunnersUp,
           runnersUpCut: widget.allRunnersUp
@@ -901,6 +917,56 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
     ];
   }
 
+  /// Oceania's qualifying on the three-round shape (see `OfcQualifying`):
+  /// the preliminary round, the groups (once drawn, the day it is won), and
+  /// the semi-finals and final under them, each round under its heading.
+  List<Widget> _ofcRounds(
+    AppLocalizations l,
+    Map<Confederation, List<ConfederationGroupTable>> byConf,
+  ) {
+    const ofc = Confederation.oceania;
+    final steps =
+        ref
+            .watch(confedStepFixturesProvider(widget.careerId))
+            .valueOrNull?[ofc] ??
+        const <Fixture>[];
+    final prelim = [
+      for (final f in steps)
+        if (ConfedPlayoffs.prelimRounds.contains(f.round)) f,
+    ];
+    final last = [
+      for (final f in steps)
+        if (!ConfedPlayoffs.prelimRounds.contains(f.round)) f,
+    ];
+    Widget fixtures(List<Fixture> list) => ConfedPlayoffSteps(
+      steps: {ofc: list},
+      code: widget.code,
+      playerNationId: widget.playerNationId,
+      careerId: widget.careerId,
+      name: widget.name,
+      headings: false,
+    );
+    return [
+      QualifyingNoteCard(text: l.tourOfcShapeNote),
+      if (prelim.isNotEmpty) ...[
+        QualifyingSectionHeading(text: l.resultsStagePrelimRound),
+        fixtures(prelim),
+      ],
+      QualifyingSectionHeading(text: l.resultsStageGroupStage),
+      if (byConf[ofc]!.isEmpty)
+        QualifyingNoteCard(text: l.tourOfcGroupsSoon)
+      else ...[
+        _legend(ofc, byConf, l),
+        ..._groupCards(ofc, byConf),
+        _ladders(ofc, byConf, l),
+      ],
+      if (last.isNotEmpty) ...[
+        QualifyingSectionHeading(text: l.tourOfcFinalRound),
+        fixtures(last),
+      ],
+    ];
+  }
+
   // The cross-group ladder for the CONTESTED position — usually the
   // second-placed teams ranked against each other, but the group
   // WINNERS in a confederation with fewer berths than groups (Oceania
@@ -921,7 +987,7 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
       return _RealShapeUnderTables(
         groups: byConf[conf]!,
         paths: widget.europePlayoffPaths,
-        route: widget.nationsCupRoute,
+        queue: widget.ncQueue,
         playerNationId: widget.playerNationId,
         code: widget.code,
         name: widget.name,
@@ -929,13 +995,13 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
       );
     }
     if (conf == Confederation.europe && widget.europePlayoffPaths > 0) {
-      if (widget.nationsCupCourse.isEmpty) {
-        return const SizedBox.shrink();
-      }
+      final queue = widget.ncQueue;
+      if (queue == null) return const SizedBox.shrink();
       return Padding(
         padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-        child: _NationsCupCourseCard(
-          nationIds: widget.nationsCupCourse,
+        child: NcRouteQueueCard(
+          queue: queue,
+          kind: NcQueueKind.worldChampionship,
           playerNationId: widget.playerNationId,
           code: widget.code,
           name: widget.name,
@@ -949,6 +1015,7 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
       l,
       hosts: widget.hostBerths[conf] ?? 0,
       confedSteps: widget.confedSteps && conf != Confederation.europe,
+      ofcSemis: widget.ofcSemis && conf == Confederation.oceania,
     );
     if (ladders.isEmpty) return const SizedBox.shrink();
     return Column(
@@ -999,6 +1066,8 @@ class _QualifyingState extends ConsumerState<_Qualifying> {
           ),
           if (conf == Confederation.asia && widget._afcShown)
             ..._afcRounds(l, byConf)
+          else if (conf == Confederation.oceania && widget.ofcSemis)
+            ..._ofcRounds(l, byConf)
           else ...[
             if (byConf[conf]!.isNotEmpty) ...[
               _legend(conf, byConf, l),
@@ -1079,13 +1148,17 @@ typedef _Ladder = ({
 
 /// Where the sides [conf]'s own play-off step takes go, written for the
 /// ladder card's sentences.
-String _stepDestination(AppLocalizations l, Confederation conf) =>
-    switch (conf) {
-      Confederation.asia => l.tourCupDestAfcFourthRound,
-      Confederation.africa => l.tourCupDestCafPlayoff,
-      Confederation.oceania => l.tourCupDestOfcFinal,
-      _ => l.tourCupDestIntercontPlayoff,
-    };
+String _stepDestination(
+  AppLocalizations l,
+  Confederation conf, {
+  bool ofcSemis = false,
+}) => switch (conf) {
+  Confederation.asia => l.tourCupDestAfcFourthRound,
+  Confederation.africa => l.tourCupDestCafPlayoff,
+  Confederation.oceania =>
+    ofcSemis ? l.tourCupDestOfcSemis : l.tourCupDestOfcFinal,
+  _ => l.tourCupDestIntercontPlayoff,
+};
 
 /// The ladder cards under [conf]'s tables. With its own play-off step
 /// (calendar2: Africa, Asia, Oceania) one card per live position, so Asia
@@ -1101,12 +1174,14 @@ List<_Ladder> _contentionLadders(
   AppLocalizations l, {
   required int hosts,
   bool confedSteps = false,
+  bool ofcSemis = false,
 }) {
   if (groups.length < 2) return const [];
   if (!GroupAdvancement.worldCupHasStep(
     conf,
     hosts: hosts,
     confedSteps: confedSteps,
+    ofcSemis: ofcSemis,
   )) {
     final one = _contentionLadder(
       conf,
@@ -1123,6 +1198,7 @@ List<_Ladder> _contentionLadders(
     groups.length,
     hosts: hosts,
     confedSteps: true,
+    ofcSemis: ofcSemis,
   );
   final from = adv.contention;
   if (from == null) return const [];
@@ -1132,6 +1208,7 @@ List<_Ladder> _contentionLadders(
         groups.length,
         hosts: hosts,
         confedSteps: true,
+        ofcSemis: ofcSemis,
       ) ??
       from;
   final direct = GroupAdvancement.worldCupDirectNations(
@@ -1139,9 +1216,15 @@ List<_Ladder> _contentionLadders(
     tables,
     hosts: hosts,
     confedSteps: true,
+    ofcSemis: ofcSemis,
   );
-  final step = ConfedPlayoffs.entrants(conf, tables, hosts: hosts).toSet();
-  final stepDest = _stepDestination(l, conf);
+  final step = ConfedPlayoffs.entrants(
+    conf,
+    tables,
+    hosts: hosts,
+    ofcSemis: ofcSemis,
+  ).toSet();
+  final stepDest = _stepDestination(l, conf, ofcSemis: ofcSemis);
   final uneven = CrossGroup.isUneven(tables);
   return [
     for (var pos = from; pos <= through; pos++)
@@ -1948,75 +2031,6 @@ class _Soon extends StatelessWidget {
   }
 }
 
-/// Under Europe's qualifying groups on the calendar2 rhythm: the Nations
-/// Cup's sides on course for pot 4 of the play-off paths, as things stand.
-class _NationsCupCourseCard extends StatelessWidget {
-  const _NationsCupCourseCard({
-    required this.nationIds,
-    required this.playerNationId,
-    required this.code,
-    required this.name,
-  });
-
-  final List<int> nationIds;
-  final int playerNationId;
-  final String Function(int) code;
-  final String Function(int) name;
-
-  static const Key cardKey = Key('cup.nationsCupCourse');
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return AppCard(
-      key: cardKey,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l.euroPlayoffCourseTitle.capsIn(l.localeName),
-            style: AppTypography.labelSmall.copyWith(
-              color: AppColors.primary,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            l.wcPlayoffCourseNote,
-            style: AppTypography.bodySmall.copyWith(
-              color: AppColors.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          for (final id in nationIds)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 2),
-              child: Row(
-                children: [
-                  FlagDisc(code(id), size: 18),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: Text(
-                      name(id),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTypography.bodySmall.copyWith(
-                        fontWeight: id == playerNationId
-                            ? FontWeight.w800
-                            : FontWeight.w500,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          const PlayoffCourseFooter(),
-        ],
-      ),
-    );
-  }
-}
-
 /// Under Europe's qualifying tables in the real UEFA shape
 /// (`UefaWcPlayoffs.kind2`): the runners-up table (every one of them goes
 /// to the play-off; it ranks them, the pots are drawn by world ranking),
@@ -2026,7 +2040,7 @@ class _RealShapeUnderTables extends StatelessWidget {
   const _RealShapeUnderTables({
     required this.groups,
     required this.paths,
-    required this.route,
+    required this.queue,
     required this.playerNationId,
     required this.code,
     required this.name,
@@ -2035,7 +2049,7 @@ class _RealShapeUnderTables extends StatelessWidget {
 
   final List<ConfederationGroupTable> groups;
   final int paths;
-  final List<NcRouteEntry> route;
+  final NcRouteQueue? queue;
   final int playerNationId;
   final String Function(int) code;
   final String Function(int) name;
@@ -2116,131 +2130,19 @@ class _RealShapeUnderTables extends StatelessWidget {
               ),
             ),
           )
-        else if (route.isNotEmpty)
+        else if (queue case final q?)
           Padding(
             key: routeKey,
             padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: AppCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l.euroPlayoffCourseTitle.capsIn(l.localeName),
-                    style: AppTypography.labelSmall.copyWith(
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    l.ncRouteNote(ncPlaces),
-                    style: muted,
-                  ),
-                  const SizedBox(height: AppSpacing.xs),
-                  for (final e in route)
-                    Padding(
-                      key: ValueKey('ncRoute${e.nationId}'),
-                      padding: const EdgeInsets.symmetric(vertical: 2),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 3,
-                            height: 18,
-                            color: e.status == NcRouteStatus.holds
-                                ? AppColors.playoff
-                                : Colors.transparent,
-                          ),
-                          const SizedBox(width: AppSpacing.xs),
-                          FlagDisc(code(e.nationId), size: 18),
-                          const SizedBox(width: AppSpacing.sm),
-                          Expanded(
-                            child: Text(
-                              name(e.nationId),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTypography.bodySmall.copyWith(
-                                fontWeight: e.nationId == playerNationId
-                                    ? FontWeight.w800
-                                    : FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: AppSpacing.xs),
-                          _NcRouteTag(e.status),
-                        ],
-                      ),
-                    ),
-                  const SizedBox(height: AppSpacing.xs),
-                  for (final status in NcRouteStatus.values)
-                    if (route.any((e) => e.status == status))
-                      Padding(
-                        padding: const EdgeInsets.only(top: 2),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            _NcRouteTag(status),
-                            const SizedBox(width: AppSpacing.sm),
-                            Expanded(
-                              child: Text(
-                                ncRouteLegend(l, status),
-                                style: AppTypography.labelSmall.copyWith(
-                                  color: AppColors.onSurfaceVariant,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                  const PlayoffCourseFooter(),
-                ],
-              ),
+            child: NcRouteQueueCard(
+              queue: q,
+              kind: NcQueueKind.worldChampionship,
+              playerNationId: playerNationId,
+              code: code,
+              name: name,
             ),
           ),
       ],
-    );
-  }
-}
-
-/// The short tag of an [NcRouteStatus] on the Nations Cup route panel.
-String ncRouteTag(AppLocalizations l, NcRouteStatus s) => switch (s) {
-  NcRouteStatus.holds => l.ncRouteTagHolds,
-  NcRouteStatus.qualified => l.ncRouteTagQualified,
-  NcRouteStatus.runnerUp => l.ncRouteTagRunnerUp,
-  NcRouteStatus.waiting => l.ncRouteTagWaiting,
-};
-
-/// What an [NcRouteStatus] tag means, for the panel's legend.
-String ncRouteLegend(AppLocalizations l, NcRouteStatus s) => switch (s) {
-  NcRouteStatus.holds => l.ncRouteLegendHolds,
-  NcRouteStatus.qualified => l.ncRouteLegendQualified,
-  NcRouteStatus.runnerUp => l.ncRouteLegendRunnerUp,
-  NcRouteStatus.waiting => l.ncRouteLegendWaiting,
-};
-
-class _NcRouteTag extends StatelessWidget {
-  const _NcRouteTag(this.status);
-
-  final NcRouteStatus status;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final color = switch (status) {
-      NcRouteStatus.holds => AppColors.playoff,
-      NcRouteStatus.qualified => AppColors.positive,
-      NcRouteStatus.runnerUp => AppColors.onSurfaceVariant,
-      NcRouteStatus.waiting => AppColors.onSurfaceVariant,
-    };
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color),
-      ),
-      child: Text(
-        ncRouteTag(l, status),
-        style: AppTypography.labelSmall.copyWith(color: color, fontSize: 10),
-      ),
     );
   }
 }

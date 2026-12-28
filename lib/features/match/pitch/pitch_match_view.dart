@@ -30,6 +30,8 @@ import 'package:fnm/features/match/pitch/pitch_callouts.dart';
 import 'package:fnm/features/match/pitch/pitch_camera.dart';
 import 'package:fnm/features/match/pitch/pitch_clock.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
+import 'package:fnm/features/match/pitch/pitch_replay.dart';
+import 'package:fnm/features/match/pitch/sub_board.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
 import 'package:fnm/features/match/pitch/referee_painter.dart';
 import 'package:fnm/features/match/pitch/scene_look.dart';
@@ -91,8 +93,14 @@ class PitchMatchView extends ConsumerStatefulWidget {
     this.players,
     this.viewStyle,
     this.atmosphere,
+    this.replay,
     super.key,
   });
+
+  /// The replay on show, when [clock] and [script] are a replay's: the
+  /// camera goes in closer, in either view (with reduced motion it stays as
+  /// it is), and the video referee's caption, long read, stays off.
+  final ReplayPlan? replay;
 
   /// The match's atmosphere as of the minute shown, 0..1 (see
   /// `MatchAtmosphere`): how many flags wave, how often cameras flash and
@@ -219,7 +227,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
   /// The view style now: the widget's, else the manager's.
   PitchViewStyle get _style =>
       widget.viewStyle ??
-      ref.read(pitchViewStyleProvider).value ??
+      ref.read(pitchViewStyleProvider).valueOrNull ??
       PitchViewStyle.classic;
 
   bool get _classic => _style == PitchViewStyle.classic;
@@ -228,12 +236,16 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
   /// widget's, else the manager's.
   PitchZoom get _zoom => _classic
       ? PitchZoom.x1
-      : widget.zoom ?? ref.read(pitchZoomProvider).value ?? PitchZoom.x1;
+      : widget.zoom ?? ref.read(pitchZoomProvider).valueOrNull ?? PitchZoom.x1;
 
   /// Whether the camera follows play by itself: never in the classic view;
   /// in the immersive one above 1x always, at 1x to push in on an attack
   /// (not with reduced motion).
-  bool get _follows => !_classic && (_zoom != PitchZoom.x1 || !_still);
+  bool get _follows =>
+      _reframes || !_classic && (_zoom != PitchZoom.x1 || !_still);
+
+  /// Whether a replay's own camera is on.
+  bool get _reframes => widget.replay != null && !_still;
 
   /// A penalty shootout or a match penalty's close-up: framed by its own
   /// painter, so the camera stands back to the whole picture.
@@ -321,6 +333,10 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       old.clock.removeListener(_onClock);
       widget.clock.addListener(_onClock);
     }
+    if (!identical(old.clock, widget.clock) || old.replay != widget.replay) {
+      // Into a replay, or back to live play: a cut.
+      _cameraClock = double.nan;
+    }
     if (!identical(old.shootout, widget.shootout)) {
       old.shootout?.active.removeListener(_onCloseUp);
       widget.shootout?.active.addListener(_onCloseUp);
@@ -350,6 +366,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       ..kits = widget.stadium.kits
       ..sponsors = widget.stadium.sponsors;
     if (!identical(old.script, widget.script) ||
+        !identical(old.clock, widget.clock) ||
         !identical(old.stadium, widget.stadium)) {
       _lightKey = null;
       _onClock();
@@ -456,7 +473,14 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     final closeUp = _closeUp;
     final level = _zoom.magFor(size);
     if (!closeUp && (_follows || level > 1)) {
-      final shot = director.shotAt(t, level: level);
+      final replay = _reframes ? widget.replay : null;
+      final shot = replay == null
+          ? director.shotAt(t, level: level)
+          : replay.shotAt(
+              t,
+              live: (at) => director.shotAt(at, level: level),
+              level: level,
+            );
       // Reduced motion: the level alone, never a push.
       scale = _still ? level : shot.scale;
       final projection = PitchMatchView.projectionFor(size);
@@ -464,7 +488,9 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       // The ball itself never leaves the window, however close it is
       // (3x) and however fast play goes; not while the camera is on the
       // scorer after a goal.
-      if (widget.script.ballPhases.isNotEmpty && !director.celebrating(t)) {
+      final onBall =
+          replay != null || !director.celebrating(t) && !director.onSub(t);
+      if (widget.script.ballPhases.isNotEmpty && onBall) {
         final (ball, height) = widget.script.ballAt(t);
         keep = projection.toScreenOpen(ball.x, ball.y, height);
       }
@@ -478,11 +504,11 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       dt,
       target,
       scale,
-      snap: jump || last.isNaN,
+      snap: jump || last.isNaN || (_reframes && !closeUp),
       instantZoom: _still || closeUp,
       keep: keep,
     );
-    if (!moving && !widget.clock.playing) _cameraTicker.stop();
+    if (!moving && !(widget.clock.playing && _follows)) _cameraTicker.stop();
   }
 
   /// The camera, framed for [drawSize] (the ticker kicked after the frame
@@ -773,6 +799,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       lightAt: widget.stadium.lightAt,
       minute: m.minute,
       figures: _figures,
+      spec: widget.stadium.spec,
     );
   }
 
@@ -797,7 +824,8 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       lightAt: widget.stadium.lightAt,
       minute: m.minute,
       figures: figures,
-      bystanders: figures ? () => _penaltyBystanders(penalty) : null,
+      bystanders: () => _penaltyBystanders(penalty),
+      spec: widget.stadium.spec,
     );
   }
 
@@ -932,6 +960,47 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       child: RepaintBoundary(child: CustomPaint(painter: painter)),
     );
   }
+
+  /// The substitutions' number boards in the script on show, and their
+  /// painter.
+  ({PitchScript script, List<SubBoardShow> boards})? _subBoards;
+  SubBoardPainter? _subBoardPainter;
+
+  /// The fourth official's board at a change: over the picture, outside
+  /// the camera, in both views; nothing while a close-up is on.
+  Widget _subBoardLayer(BuildContext context, Size drawSize) {
+    var b = _subBoards;
+    if (b == null || !identical(b.script, widget.script)) {
+      b = _subBoards = (
+        script: widget.script,
+        boards: SubBoards.of(widget.script),
+      );
+    }
+    final label = AppLocalizations.of(context).matchSubShout;
+    final p = _subBoardPainter;
+    final painter =
+        p != null &&
+            identical(p.boards, b.boards) &&
+            identical(p.clock, widget.clock) &&
+            p.projection.viewport == drawSize &&
+            p.label == label
+        ? p
+        : _subBoardPainter = SubBoardPainter(
+            boards: b.boards,
+            clock: widget.clock,
+            projection: PitchMatchView.projectionFor(drawSize),
+            camera: _camera,
+            label: label,
+            hidden: () => _closeUp,
+          );
+    return IgnorePointer(
+      child: RepaintBoundary(child: CustomPaint(painter: painter)),
+    );
+  }
+
+  /// The board the last frame drew ("7>14 3>15"), or null (for tests).
+  @visibleForTesting
+  String? get debugLastSubBoard => _subBoardPainter?.debugLastBoard;
 
   /// The callout the last frame drew ("POST", "YELLOW CARD"...), or null
   /// (for tests).
@@ -1077,11 +1146,13 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
                         ),
                       // The post, the bar, a card: named on the pitch.
                       _calloutLayer(context, drawSize),
+                      // A change: the fourth official's board.
+                      _subBoardLayer(context, drawSize),
                     ],
                   ),
                 ),
               // The video referee's caption, over the top of the pitch.
-              if (looks != null && !looks.isEmpty)
+              if (looks != null && !looks.isEmpty && widget.replay == null)
                 VarCheckOverlay(checks: _varChecksNow(), clock: widget.clock),
               ValueListenableBuilder<double?>(
                 valueListenable: _confetti,

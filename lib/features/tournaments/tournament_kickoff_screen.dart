@@ -278,7 +278,7 @@ regionalKickoffProvider = FutureProvider.autoDispose
         confederation: RegionalCups.confederation,
         edition: RegionalCups.editionOf(cup, slot),
       );
-      final host = RegionalCups.hostOf(
+      final hosts = RegionalCups.hostsOf(
         cup,
         arg.year,
         career.rngSeed,
@@ -292,7 +292,7 @@ regionalKickoffProvider = FutureProvider.autoDispose
         title: competitionLabel(l, cup.name).capsIn(l.localeName),
         year: arg.year,
         trophy: Trophies.forCompetitionName(cup.name) ?? Trophies.worldCup,
-        hosts: [if (host != 0) host],
+        hosts: hosts,
         participants: [
           for (final t in tables)
             for (final s in t.standings) s.nationId,

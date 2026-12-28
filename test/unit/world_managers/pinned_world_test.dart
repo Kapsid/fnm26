@@ -90,6 +90,39 @@ void main() {
     // rows) and the second championship of a cycle has hosts of its own
     // (HostBidding.edition2Kind), so the region's fixtures and the results
     // after them move.
+    // Re-pinned again on 2026-12-23 (1.2.3, a player's request): North
+    // America's championship and its Nations Cup Finals Four play a
+    // third-place match, so two fixtures are added (3584 to 3586 rows:
+    // fixture 1568, the C3RD of 30 June 2028, and the N3RD of 20 June
+    // 2029). Every fixture before 1568 is unchanged and every day keeps its
+    // fixtures; the results after it move, and the draws with them.
+    // Re-pinned again on 2026-12-24 (1.2.3): the real formats' third-place
+    // matches, so the South American, African and Oceanian championships
+    // and the European Nations Cup's Finals Four play one too (3586 to 3590
+    // rows: fixture 1539, Africa's C3RD of 3 February 2028, Oceania's of
+    // 26 June, South America's of 6 July and Europe's N3RD of 20 June 2029).
+    // Every fixture before 1539 is unchanged and every other day keeps its
+    // number of fixtures; the results after it move, and the draws with
+    // them. With only North America's switches on, the old golden passes.
+    // Re-pinned again on 2026-12-24 (1.2.4): the world holds North
+    // America's six associates (an ordinary career created now) and the
+    // region's Nations Cup is drawn on the real 2026-27 shape (16, 16 and
+    // 9: League A's four seeds straight into November's quarter-finals, two
+    // Swiss groups of six playing four, League B four groups of four, League
+    // C three of three, the Play-In), so its league phase has fewer
+    // fixtures (3590 to 3580 rows; 68 of them an associate's). Every
+    // fixture before 1013 (the first league matchday, 9 September 2028) is
+    // unchanged; the results from it on move, and the draws with them.
+    // Re-pinned again on 2026-12-26 (1.2.3, a player's request): the North
+    // America Cup on the real 2027 shape (NaCupFormat). This world's
+    // edition (June 2028, one a cycle here) is drawn in two groups of eight
+    // playing four games a side, the top four into the quarter-finals, and
+    // no third-place match: 39 fixtures, was 32 (fixtures 1389 on, its
+    // group stage, then every fixture stored after it, so their ids
+    // shift). Nothing dated before its opener (8 June 2028) moves; the
+    // results from that day on do, and the draws with them. 3580 to 3589
+    // rows: the cup's seven, and two more of 2030 (14 March and 2 June)
+    // on the calendar as the results after the cup move.
     // Since 1.1.4 a long step pauses a quarter in (stepStopBefore), which
     // adds steps without moving a single result: the walk now runs until as
     // many fixtures are played as the pinned world holds.

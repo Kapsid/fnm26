@@ -44,7 +44,8 @@ abstract final class YouthPools {
   static int maxPool(TeamLevel level) => switch (level) {
     TeamLevel.u19 => 30,
     TeamLevel.u21 => 23,
-    TeamLevel.senior => throw ArgumentError.value(level, 'level'),
+    TeamLevel.senior ||
+    TeamLevel.u23 => throw ArgumentError.value(level, 'level'),
   };
 
   /// [pool] (a nation's players, youth and senior alike) split into its two
@@ -63,7 +64,7 @@ abstract final class YouthPools {
           u19.add(p);
         case TeamLevel.u21:
           u21.add(p);
-        case TeamLevel.senior || null:
+        case TeamLevel.senior || TeamLevel.u23 || null:
           break;
       }
     }

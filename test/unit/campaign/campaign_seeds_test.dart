@@ -18,6 +18,7 @@ import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
+import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/schedule_generator.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/nation/dormant_nations.dart';
@@ -917,6 +918,143 @@ void main() {
     });
   });
 
+  group('Kiribati', () {
+    const def = Campaigns.kiribati;
+    // Its world: Oceania's eleven and Kiribati, added (what forCareer gives
+    // the run).
+    final world = campaignWorld(def, nations);
+
+    test('its world adds Kiribati to Oceania and takes no one out', () {
+      expect(world, hasLength(nations.length + 1));
+      expect(
+        world.where((n) => n.confederation == Confederation.oceania),
+        hasLength(12),
+      );
+      expect(world.map((n) => n.id), isNot(contains(218)));
+      expect(world.firstWhere((n) => n.id == 226).ranking, 210);
+    });
+
+    test('seed 226 keeps Kiribati from hosting either championship in all '
+        'twenty-five cycles of its run', () {
+      expect(def.rngSeed, 226);
+      expect(def.cycles, 25);
+      expect(def.unlimited, isFalse);
+      for (var cycle = 0; cycle < def.cycles; cycle++) {
+        final world0 = WorldCupHosts.hostsFor(
+          year: CareerService.worldCupYear(cycle),
+          nations: world,
+          seed: def.rngSeed,
+        );
+        final oceania = WorldCupHosts.continentalHostsFor(
+          confederation: Confederation.oceania,
+          cycle: cycle,
+          seed: def.rngSeed,
+          nations: world,
+        );
+        expect(world0, isNot(contains(226)), reason: 'cycle $cycle');
+        expect(oceania, isNot(contains(226)), reason: 'cycle $cycle');
+      }
+    });
+
+    test('a real Kiribati run plays in a qualifying group of its own '
+        "confederation's", () async {
+      SharedPreferences.setMockInitialValues({});
+      final db = createTestDatabase();
+      addTearDown(db.close);
+      final c = greenlandContainer(db);
+      addTearDown(c.dispose);
+      await c.read(seedLoaderProvider).ensureSeeded();
+      final career =
+          (await c
+                  .read(careerServiceProvider)
+                  .create(
+                    nationId: def.nationId,
+                    managerName: 'M',
+                    rngSeed: def.rngSeed,
+                    currentHostRules: true,
+                    newCareerNations: def.withBelarus,
+                    worldMarkers: [DormantNations.markerFor(226)],
+                  ))
+              .valueOrNull!;
+      final tables = await c
+          .read(competitionRepositoryProvider)
+          .tournamentGroupTables(
+            career.id,
+            CompetitionKind.continentalQualifying,
+            confederation: Confederation.oceania,
+          );
+      final groups = [
+        for (final t in tables) [for (final s in t.standings) s.nationId],
+      ];
+      // Every Oceanian side but the Oceania Cup's hosts, who qualify.
+      final hosts = WorldCupHosts.continentalHostsFor(
+        confederation: Confederation.oceania,
+        cycle: 0,
+        seed: def.rngSeed,
+        nations: world,
+      );
+      expect(groups.expand((g) => g).toSet(), hasLength(12 - hosts.length));
+      final mine = groups.where((g) => g.contains(226)).toList();
+      expect(mine, hasLength(1));
+      expect(mine.single.length, greaterThanOrEqualTo(5));
+    });
+  });
+
+  group('Bali', () {
+    const def = Campaigns.bali;
+    // Its world: Asia's 46 and Bali, added, Indonesia kept (what forCareer
+    // gives the run).
+    final world = campaignWorld(def, nations);
+
+    test('its world adds Bali to Asia beside Indonesia and takes no one '
+        'out', () {
+      expect(world, hasLength(nations.length + 1));
+      expect(
+        world.where((n) => n.confederation == Confederation.asia),
+        hasLength(47),
+      );
+      expect(world.map((n) => n.id), contains(167));
+      expect(world.map((n) => n.id), contains(164));
+      expect(world.map((n) => n.id), isNot(contains(219)));
+      expect(world.firstWhere((n) => n.id == 227).ranking, 125);
+    });
+
+    test('Bali is in the Southeast Asian Championship field, Indonesia '
+        'too', () {
+      final field = RegionalCups.fieldOf(RegionalCups.southeastAsia, world);
+      expect(field, hasLength(10));
+      expect(field, containsAll([227, 167]));
+      // An ordinary world's field is the one it always was.
+      expect(
+        RegionalCups.fieldOf(RegionalCups.southeastAsia, nations),
+        isNot(contains(227)),
+      );
+      expect(def.regionalCup, RegionalCups.southeastAsia.name);
+    });
+
+    test('seed 227 keeps Bali from hosting either championship in all ten '
+        'cycles of its run', () {
+      expect(def.rngSeed, 227);
+      expect(def.cycles, 10);
+      expect(def.unlimited, isFalse);
+      for (var cycle = 0; cycle < def.cycles; cycle++) {
+        final world0 = WorldCupHosts.hostsFor(
+          year: CareerService.worldCupYear(cycle),
+          nations: world,
+          seed: def.rngSeed,
+        );
+        final asia = WorldCupHosts.continentalHostsFor(
+          confederation: Confederation.asia,
+          cycle: cycle,
+          seed: def.rngSeed,
+          nations: world,
+        );
+        expect(world0, isNot(contains(227)), reason: 'cycle $cycle');
+        expect(asia, isNot(contains(227)), reason: 'cycle $cycle');
+      }
+    });
+  });
+
   group('Siberia', () {
     const def = Campaigns.siberia;
     // Its world: Guam out, Siberia in (what forCareer gives the run).
@@ -1124,54 +1262,64 @@ void main() {
       expect(ContinentalBiennial.naQuarterFinalists(leagueA), hasLength(8));
     });
 
-    test('a real Texas run stores that draw', () async {
-      SharedPreferences.setMockInitialValues({});
-      final db = createTestDatabase();
-      addTearDown(db.close);
-      final c = greenlandContainer(db);
-      addTearDown(c.dispose);
-      await c.read(seedLoaderProvider).ensureSeeded();
-      final career =
-          (await c
-                  .read(careerServiceProvider)
-                  .create(
-                    nationId: def.nationId,
-                    managerName: 'M',
-                    rngSeed: def.rngSeed,
-                    currentHostRules: true,
-                    worldMarkers: [DormantNations.markerFor(216)],
-                  ))
-              .valueOrNull!;
-      final tables = await c
-          .read(competitionRepositoryProvider)
-          .tournamentGroupTables(
+    // The groups are the shape a run started before 1.2.2 has; one started
+    // now plays two-legged ties (`NaCupQualifying`, see
+    // texas_world_test.dart).
+    test(
+      'a real Texas run on the shape before 1.2.2 stores that draw',
+      () async {
+        SharedPreferences.setMockInitialValues({});
+        final db = createTestDatabase();
+        addTearDown(db.close);
+        final c = greenlandContainer(db);
+        addTearDown(c.dispose);
+        await c.read(seedLoaderProvider).ensureSeeded();
+        final career =
+            (await c
+                    .read(careerServiceProvider)
+                    .create(
+                      nationId: def.nationId,
+                      managerName: 'M',
+                      rngSeed: def.rngSeed,
+                      currentHostRules: true,
+                      worldMarkers: [DormantNations.markerFor(216)],
+                      naCupQualifying: false,
+                    ))
+                .valueOrNull!;
+        final tables = await c
+            .read(competitionRepositoryProvider)
+            .tournamentGroupTables(
+              career.id,
+              CompetitionKind.continentalQualifying,
+              confederation: Confederation.northAmerica,
+            );
+        final stored = [
+          for (final t in tables)
+            [for (final s in t.standings) s.nationId]..sort(),
+        ];
+        // Its own world: the region's associates join it (1.2.2) and seed its
+        // leagues on the regional ranking.
+        final own = await c.read(nationRepositoryProvider).forCareer(career.id);
+        final rebuilt = [
+          for (final g in naPrelimGroups(def.rngSeed, own)) [...g]..sort(),
+        ];
+        expect(stored, hasLength(ContinentalBiennial.naQualifyingGroups));
+        // The pre-start Nations Cup it was drawn from is kept on the cycle.
+        expect(
+          await CareerService.naPreviousLeagueA(
+            c.read(competitionRepositoryProvider),
             career.id,
-            CompetitionKind.continentalQualifying,
-            confederation: Confederation.northAmerica,
-          );
-      final stored = [
-        for (final t in tables)
-          [for (final s in t.standings) s.nationId]..sort(),
-      ];
-      final rebuilt = [
-        for (final g in naPrelimGroups(def.rngSeed, world)) [...g]..sort(),
-      ];
-      expect(stored, hasLength(ContinentalBiennial.naQualifyingGroups));
-      // The pre-start Nations Cup it was drawn from is kept on the cycle.
-      expect(
-        await CareerService.naPreviousLeagueA(
-          c.read(competitionRepositoryProvider),
-          career.id,
-          0,
-        ),
-        naPreStartLeagueA(def.rngSeed, world),
-      );
-      expect(
-        stored.map((g) => g.join(',')).toSet(),
-        rebuilt.map((g) => g.join(',')).toSet(),
-      );
-      expect(stored.expand((g) => g), contains(216));
-    });
+            0,
+          ),
+          naPreStartLeagueA(def.rngSeed, own),
+        );
+        expect(
+          stored.map((g) => g.join(',')).toSet(),
+          rebuilt.map((g) => g.join(',')).toSet(),
+        );
+        expect(stored.expand((g) => g), contains(216));
+      },
+    );
   });
 
   group('Vatican City', () {

@@ -32,6 +32,7 @@ import 'package:fnm/features/player/player_detail_screen.dart'
     show PlayerTraitGlyphs;
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/features/squad/camp_scandal_providers.dart';
+import 'package:fnm/features/squad/youth_identity.dart' show teamLevelLabel;
 import 'package:fnm/features/tactics/absence_details.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/age_cap_banner.dart';
@@ -76,6 +77,13 @@ class CallUpScreen extends ConsumerStatefulWidget {
 
   /// The note on an over-age youth player's row saying why he is eligible.
   static Key overAgeKey(int playerId) => Key('callUps.overAge.$playerId');
+
+  /// The Summer Games side's over-age count (1.2.3).
+  static const Key overAgeCountKey = Key('callUps.overAgeCount');
+
+  /// The Summer Games side's over-age tag on a man's row.
+  static Key summerOverAgeKey(int playerId) =>
+      Key('callUps.summerOverAge.$playerId');
 
   /// The row narrowing [line] to one position.
   static Key positionFilterKey(PositionCategory line) =>
@@ -184,12 +192,21 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
   ///
   /// "Fit" is asked of the PERIOD, not of the next kick-off: a man serving one
   /// game of a three-match camp plays the other two.
-  ({int count, int fit, bool ok}) _squadStatus(
+  ({int count, int fit, bool ok, int overAge}) _squadStatus(
     Set<int> selected,
     SquadData data,
     int coverage,
   ) {
     final count = selected.length;
+    final host = ref.read(tacticsHostProvider);
+    final overMax = host.maxOverAge;
+    final byId = _pool = {for (final p in data.pool) p.id: p};
+    final over = overMax == null
+        ? 0
+        : selected.where((id) {
+            final p = byId[id];
+            return p != null && host.isOverAge(p);
+          }).length;
     final fit = selected
         .where(
           (id) => SquadSelection.usableInPeriod(data.absences[id], coverage),
@@ -198,7 +215,12 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
     return (
       count: count,
       fit: fit,
-      ok: count >= kMinSquadSize && count <= _maxSquad && fit >= kMinFitPlayers,
+      overAge: over,
+      ok:
+          count >= kMinSquadSize &&
+          count <= _maxSquad &&
+          fit >= kMinFitPlayers &&
+          (overMax == null || over <= overMax),
     );
   }
 
@@ -219,6 +241,19 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
         ..showSnackBar(SnackBar(content: Text(l.tacticsOutForWholeCamp)));
       return;
     }
+    // The Summer Games' side: no more over-age men than the rules allow.
+    final host = ref.read(tacticsHostProvider);
+    final max = host.maxOverAge;
+    if (on && max != null) {
+      if (host.isOverAge(p) && _overAgeIn(selected) >= max) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(content: Text(l.summerGamesTooManyOverAge(max))),
+          );
+        return;
+      }
+    }
     if (on && selected.length >= _maxSquad) {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
@@ -236,6 +271,36 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
     });
   }
 
+  /// The over-age men already named in [selected], read off the pool the
+  /// screen last built ([_pool]).
+  int _overAgeIn(Set<int> selected) {
+    final host = ref.read(tacticsHostProvider);
+    return selected.where((id) {
+      final q = _pool[id];
+      return q != null && host.isOverAge(q);
+    }).length;
+  }
+
+  /// The players of the pool last built, by id (for the over-age count).
+  Map<int, Player> _pool = const {};
+
+  /// [pool] as an auto-pick may read it: for the Summer Games' side, every
+  /// under-23 and only the best over-age men the rules allow.
+  List<Player> _pickable(List<Player> pool) {
+    final host = ref.read(tacticsHostProvider);
+    final max = host.maxOverAge;
+    if (max == null) return pool;
+    final over = [
+      for (final p in pool)
+        if (host.isOverAge(p)) p,
+    ]..sort((a, b) => b.overall.compareTo(a.overall));
+    final keep = {for (final p in over.take(max)) p.id};
+    return [
+      for (final p in pool)
+        if (!host.isOverAge(p) || keep.contains(p.id)) p,
+    ];
+  }
+
   /// The best available squad for the shape being played.
   void _pickBest(SquadData data, int coverage, Formation formation) =>
       _edit((s) {
@@ -243,7 +308,7 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
           ..clear()
           ..addAll(
             SquadSelection.bestQuality(
-              pool: data.pool,
+              pool: _pickable(data.pool),
               absences: data.absences,
               coverage: coverage,
               formation: formation,
@@ -737,6 +802,26 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
                     ),
                   ),
                 ),
+              // The Summer Games' side: how many over-age men are named,
+              // against the most the rules allow.
+              if (ref.watch(tacticsHostProvider).maxOverAge case final max?)
+                Padding(
+                  key: CallUpScreen.overAgeCountKey,
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.marginMobile,
+                    AppSpacing.xs,
+                    AppSpacing.marginMobile,
+                    0,
+                  ),
+                  child: Text(
+                    l.summerGamesOverAgeCount(status.overAge, max),
+                    style: AppTypography.labelSmall.copyWith(
+                      color: status.overAge > max
+                          ? AppColors.error
+                          : AppColors.onSurfaceVariant,
+                    ),
+                  ),
+                ),
               if (window != null && window.matches.isNotEmpty)
                 _CoverageBanner(
                   window: window,
@@ -1018,7 +1103,14 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
                 condition: condition[p.id],
                 coverage: coverage,
                 saveSeed: saveSeed,
-                overAgeBirthYear: host.youthOverAgeBirthYear(p),
+                overAgeNote: switch (host.youthOverAgeBirthYear(p)) {
+                  final born? => l.callUpYouthOverAge(
+                    teamLevelLabel(l, host.team),
+                    '$born',
+                  ),
+                  null => null,
+                },
+                summerOverAge: host.isOverAge(p),
                 // A banned or injured player CAN be named in the squad — real
                 // managers call up someone serving a one-game ban or returning
                 // from a knock, they just can't field them until they're clear.
@@ -1239,12 +1331,16 @@ class _PlayerToggle extends StatelessWidget {
     this.coverage = 1,
     this.yellowWarning = false,
     this.yellowCompetition,
-    this.overAgeBirthYear,
+    this.overAgeNote,
+    this.summerOverAge = false,
   });
 
-  /// A youth side's over-age man's birth year
-  /// ([TacticsHost.youthOverAgeBirthYear]): the row says why he may be named.
-  final int? overAgeBirthYear;
+  /// One of the Summer Games side's over-age men (1.2.3).
+  final bool summerOverAge;
+
+  /// Why a man older than the youth side's name may be named
+  /// ([TacticsHost.youthOverAgeBirthYear]); null for everyone else.
+  final String? overAgeNote;
 
   /// One booking from a ban ("one more yellow = ban"), and in what.
   final bool yellowWarning;
@@ -1359,9 +1455,17 @@ class _PlayerToggle extends StatelessWidget {
           // Older than the youth side's name, yet eligible: born within
           // the edition's cut-off (player report, 2026-12-19: a 22-year-old
           // in the U-21 read as a bug).
-          if (overAgeBirthYear case final born?)
+          if (summerOverAge)
             Text(
-              l.callUpYouthOverAge('$born'),
+              l.summerGamesOverAgeTag.capsIn(l.localeName),
+              key: CallUpScreen.summerOverAgeKey(player.id),
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.youthU23,
+              ),
+            ),
+          if (overAgeNote case final note?)
+            Text(
+              note,
               key: CallUpScreen.overAgeKey(player.id),
               style: AppTypography.labelSmall.copyWith(
                 color: AppColors.primary,

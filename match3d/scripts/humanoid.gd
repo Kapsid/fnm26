@@ -32,6 +32,8 @@ const FAMILY := {
 	"slideTackle": "slide", "standingTackle": "kick", "lunge": "slide", "barge": "kick", "block": "ready",
 	"wallGuard": "guard",
 	"stumble": "fall", "fallRoll": "fall", "lieDown": "lie", "injured": "lie", "stretcher": "lie",
+	"hamstring": "hurt", "ankleTurn": "hurt", "awkwardLanding": "hurt",
+	"knockedDown": "hurt", "struckDown": "hurt",
 	"getUp": "getup",
 	"protest": "protest", "point": "point", "appeal": "protest",
 	"handsOnHead": "dejected", "handsOnHips": "hips", "headDown": "dejected",
@@ -659,11 +661,9 @@ func _pose_target(name: String, phase: float, side: int, speed: float, dt: float
 			_arm(sh_r, el_r, 2.2 * u, 0.6, 0.4, false)
 			_leg(hip_l, kn_l, ft_l, -0.2, 0.6 * u)
 		"lie":
-			body.rotation.x = -1.52
-			body.position.y = 0.14
-			_leg(hip_l, kn_l, ft_l, 0.6, 1.2)
-			_arm(sh_l, el_l, 0.3, 0.5, 1.8, true)
-			_arm(sh_r, el_r, 0.3, 0.5, 1.8, false)
+			_lie(1.0)
+		"hurt":
+			_hurt(name, clampf(phase, 0.0, 1.0), speed, a, t)
 		"getup":
 			var u := _ease(phase)
 			body.rotation.x = -1.5 * (1.0 - u)
@@ -744,6 +744,84 @@ func _pose_target(name: String, phase: float, side: int, speed: float, dt: float
 				flag.visible = true
 		_:
 			_gait(speed, a, t, name)
+
+
+## On his back, as far as [u] (0: standing, 1: lying): the pose an injury's
+## lead-in ends in.
+func _lie(u: float) -> void:
+	body.rotation = body.rotation.lerp(Vector3(-1.52, 0, 0), u)
+	body.position = body.position.lerp(Vector3(0, 0.14, 0), u)
+	pelvis.position = pelvis.position.lerp(Vector3(0, 0.98, 0), u)
+	for j: Node3D in [spine, head, hip_l, hip_r, kn_l, kn_r, ft_l, ft_r, sh_l, sh_r, el_l, el_r]:
+		j.rotation = j.rotation.lerp(Vector3.ZERO, u)
+	hip_l.rotation.x = lerpf(hip_l.rotation.x, -0.6, u)
+	kn_l.rotation.x = lerpf(kn_l.rotation.x, 1.2, u)
+	ft_l.rotation.x = lerpf(ft_l.rotation.x, -0.14, u)
+	sh_l.rotation = sh_l.rotation.lerp(Vector3(-0.3, 0, 0.5), u)
+	sh_r.rotation = sh_r.rotation.lerp(Vector3(-0.3, 0, -0.5), u)
+	el_l.rotation.x = lerpf(el_l.rotation.x, -1.8, u)
+	el_r.rotation.x = lerpf(el_r.rotation.x, -1.8, u)
+
+
+## An injury's lead-in, as the 2D figures act it: what happens to him ([u]
+## up to about 0.4), down to his knees, and onto his back by the end.
+func _hurt(name: String, u: float, speed: float, a: float, t: float) -> void:
+	var hit := _ease(u / 0.2)
+	var knees := _ease((u - 0.35) / 0.3)
+	var down := _ease((u - 0.6) / 0.35)
+	match name:
+		"hamstring":
+			# Pulls up on a sprint, a hand to the back of his right thigh,
+			# hopping on the other leg.
+			_gait(speed, a, t, name)
+			_leg(hip_r, kn_r, ft_r, -0.35 * hit, 1.4 * hit)
+			_arm(sh_l, el_l, 0.4, 0.8 * hit, 0.5, true)
+			_arm(sh_r, el_r, -0.6 * hit, 0.3, 1.2 * hit, false)
+			pelvis.position.y += 0.05 * sin(clampf((u - 0.2) / 0.3, 0.0, 1.0) * PI)
+			spine.rotation.x = 0.35 * hit
+		"ankleTurn":
+			# Planted to turn, the ankle rolls under him and the knee goes.
+			_leg(hip_l, kn_l, ft_l, -0.1, 0.6 * hit)
+			_leg(hip_r, kn_r, ft_r, 0.15, 0.7 * hit)
+			ft_r.rotation.z = 0.6 * hit
+			body.rotation.z = 0.3 * hit
+			pelvis.position.y -= 0.1 * hit
+			spine.rotation.x = 0.25 * hit
+			_arm(sh_l, el_l, 0.3, 1.1 * hit, 0.3, true)
+			_arm(sh_r, el_r, 0.5, 0.9 * hit, 0.3, false)
+		"awkwardLanding":
+			# Down from a header on one leg, the knee giving way.
+			pelvis.position.y += 0.45 * (1.0 - hit)
+			_leg(hip_l, kn_l, ft_l, lerpf(0.35, -0.3, hit), 1.0)
+			_leg(hip_r, kn_r, ft_r, 0.15, lerpf(0.7, 0.3, hit))
+			body.rotation.z = -0.35 * _ease((u - 0.2) / 0.2)
+			_arm(sh_l, el_l, 0.6, 1.1, 0.4, true)
+			_arm(sh_r, el_r, 0.7, 1.0, 0.4, false)
+		"knockedDown":
+			# Jolted back off the other man, arms flung.
+			_leg(hip_l, kn_l, ft_l, 0.4 * hit, 0.3)
+			_leg(hip_r, kn_r, ft_r, -0.4 * hit, 0.9 * hit)
+			body.rotation.x = -0.35 * hit
+			body.rotation.z = -0.25 * hit
+			head.rotation.x = -0.35 * hit
+			_arm(sh_l, el_l, 0.3, 1.2 * hit, 0.4, true)
+			_arm(sh_r, el_r, -0.2, 1.0 * hit, 0.3, false)
+			knees *= 0.4
+		_:
+			# The ball into him from close range: doubled over it.
+			spine.rotation.x = 0.75 * hit
+			head.rotation.x = 0.4 * hit
+			_leg(hip_l, kn_l, ft_l, 0.2, 0.6 * hit)
+			_leg(hip_r, kn_r, ft_r, 0.1, 0.6 * hit)
+			_arm(sh_l, el_l, 0.7 * hit, 0.05, 1.9 * hit, true)
+			_arm(sh_r, el_r, 0.7 * hit, 0.05, 1.9 * hit, false)
+	# To his knees, the shins on the grass.
+	pelvis.position.y = lerpf(pelvis.position.y, 0.55, knees)
+	hip_l.rotation.x = lerpf(hip_l.rotation.x, 0.0, knees)
+	hip_r.rotation.x = lerpf(hip_r.rotation.x, 0.0, knees)
+	kn_l.rotation.x = lerpf(kn_l.rotation.x, 1.55, knees)
+	kn_r.rotation.x = lerpf(kn_r.rotation.x, 1.55, knees)
+	_lie(down)
 
 
 func _gait(speed: float, a: float, t: float, name: String) -> void:

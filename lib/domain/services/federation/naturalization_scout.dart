@@ -77,6 +77,19 @@ abstract final class NaturalizationScout {
   static const int mainWindow = 2;
   static const int extraWindow = 4;
 
+  /// The cycle year [window]'s report opens in for a cycle (owner,
+  /// 2026-12-24: less predictable): the main report in year 1 or 2, the
+  /// extra one in year 3 or 4, drawn from the save's seed and the cycle so
+  /// it never changes on reload. The old year-1 report ([window] 1) stays
+  /// in year 1.
+  static int openYear(int window, int rngSeed, int cycle) {
+    if (window != mainWindow && window != extraWindow) return window;
+    final late = SeededRng(
+      rngSeed ^ (cycle * 0x5F3B) ^ (window * 0x91E7) ^ 0x7A11,
+    ).nextInt(2);
+    return (window == mainWindow ? 1 : 3) + late;
+  }
+
   /// The chance an earned year-4 report comes at all.
   static const double extraWindowChance = 0.25;
 
@@ -397,6 +410,9 @@ abstract final class NaturalizationScout {
         if (slot < special.length) (band: special[slot], draws: 1),
         (band: normal, draws: draws),
         (band: wide, draws: draws),
+        // Last resort (owner, 2026-12-26): any eligible man no better than
+        // the ordinary band, so a report finds somebody rather than nobody.
+        (band: (lo: 0, hi: normal.hi), draws: 1),
       ];
       Player? chosen;
       for (final b in bands) {
@@ -471,13 +487,19 @@ abstract final class NaturalizationScout {
   /// spent (an ordinary find), up to three (a better one).
   static int qualityDraws(double score) => 1 + (2 * score).round();
 
-  /// How many names this report brings: [maxCandidates] slots, each filled
-  /// with [slotChance]. Can be none.
+  /// The chance the first slot is filled, whatever the spend (owner,
+  /// 2026-12-26: a report too often found nobody). A small budget still
+  /// brings a name; it brings a weaker one ([qualityDraws]).
+  static const double firstSlotChance = 0.98;
+
+  /// How many names this report brings: [maxCandidates] slots, the first
+  /// filled with [firstSlotChance], the others with [slotChance]. Rarely
+  /// none.
   static int rollCount(double score, SeededRng rng) {
     var n = 0;
     final p = slotChance(score);
     for (var i = 0; i < maxCandidates(score); i++) {
-      if (rng.nextDouble() < p) n++;
+      if (rng.nextDouble() < (i == 0 ? firstSlotChance : p)) n++;
     }
     return n;
   }

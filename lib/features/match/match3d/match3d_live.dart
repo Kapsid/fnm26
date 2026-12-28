@@ -33,6 +33,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/domain/services/match/pitch/moment_staging.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/features/match/match3d/match3d_launcher.dart';
+import 'package:fnm/features/match/pitch/figure_director.dart';
 import 'package:window_manager/window_manager.dart';
 
 /// Exports [script]'s timeline from screen second [from] to [to] as
@@ -270,7 +271,14 @@ abstract final class Match3dShootoutExport {
         'shootout': [h, a],
         'frames': [
           for (var i = 0; i <= n; i++)
-            _frame(ShootoutStaging.frameAt(k, i / rate)),
+            _frame(
+              ShootoutStaging.frameAt(
+                k,
+                i / rate,
+                // His own foot, as the 2D close-up has it.
+                foot: FigureDirector.footOf(k.kick.takerId),
+              ),
+            ),
         ],
       });
     }

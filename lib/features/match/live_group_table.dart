@@ -224,7 +224,15 @@ class LiveGroupTableCard extends StatelessWidget {
             ),
           if (zones?.ncMarks case final m?) ...[
             const SizedBox(height: AppSpacing.xs),
-            NcZoneLegend(marks: [for (final s in now) ?m[s.nationId]]),
+            NcZoneLegend(
+              marks: zones!.ncTopLeague
+                  ? const []
+                  : [for (final s in now) ?m[s.nationId]],
+              topMarks: zones!.ncTopLeague
+                  ? [for (final s in now) ?m[s.nationId]]
+                  : const [],
+              route: zones!.zone?.ncRoute ?? NcTopRoute.finalsFour,
+            ),
           ] else if (zones?.zone case final z?) ...[
             const SizedBox(height: AppSpacing.xs),
             ZoneLegend(
@@ -268,7 +276,13 @@ class LiveTableZones {
     this.undecided = const {},
     this.zone,
     this.ncMarks,
+    this.ncTopLeague = false,
   });
+
+  /// Whether [ncMarks] are League A's: its green and red are worded for
+  /// what the place gives there (the Finals Four, North America's
+  /// quarter-finals), never "promoted" (see [NcZoneLegend]).
+  final bool ncTopLeague;
 
   /// A Nations Cup ladder group's marks, worked out from the live table
   /// ([NationsCup.zoneStatus], the one status the cup's tables and play-off

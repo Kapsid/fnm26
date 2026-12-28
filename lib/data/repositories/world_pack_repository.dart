@@ -274,7 +274,11 @@ class WorldPackRepository {
   });
 
   /// Gives career [careerId] its own copy of pack [packId]: the (migrated)
-  /// JSON and every trophy image.
+  /// JSON and every trophy image. The caps each player brings
+  /// ([WorldPack.startingHistory]) open his caps log (`appearances`), for
+  /// the nation he won them for, so every count of caps (his page, the
+  /// records, the milestones, the naturalisation rule) goes on from them;
+  /// his goals are read from the copy ([startingHistory]).
   ///
   /// Opens no transaction of its own: it is meant to run inside the one that
   /// creates the career, so a career never exists without its world.
@@ -307,7 +311,41 @@ class WorldPackRepository {
             ),
           );
     }
+    for (final e in pack.startingHistory.entries) {
+      if (e.value.caps <= 0) continue;
+      await _db
+          .into(_db.appearances)
+          .insertOnConflictUpdate(
+            AppearancesCompanion.insert(
+              careerId: careerId,
+              nationId: e.value.nationId,
+              playerId: e.key,
+              count: Value(e.value.caps),
+            ),
+          );
+    }
   }
+
+  /// The international history each player of career [careerId]'s world
+  /// brought into it ([WorldPack.startingHistory]), by player id; empty for
+  /// a default-world career, a world that gives none, or one that cannot be
+  /// read. Read from the career's copy, so it never changes once the career
+  /// has started. Cheap to ask again: the copy and the map are kept.
+  Future<Map<int, PackHistory>> startingHistory(int careerId) async {
+    final WorldPack? pack;
+    try {
+      pack = await _careerPack(careerId);
+    } on FormatException {
+      return const {};
+    }
+    if (pack == null) return const {};
+    return _histories[pack] ??= Map.unmodifiable(pack.startingHistory);
+  }
+
+  /// [WorldPack.startingHistory] of each decoded career copy.
+  static final Expando<Map<int, PackHistory>> _histories = Expando(
+    'starting history',
+  );
 
   /// The world career [careerId] was started on, or null for the default
   /// world.
@@ -362,9 +400,7 @@ class WorldPackRepository {
   /// and the game's own it deletes (`WorldPack.removedSponsors`,
   /// `SponsorBrand.name`s); none (and no uuid) for the default world. See
   /// [_addedFor] for the cost; a world that cannot be read throws.
-  Future<
-    ({String? world, List<PackSponsor> sponsors, Set<String> removed})
-  >
+  Future<({String? world, List<PackSponsor> sponsors, Set<String> removed})>
   addedSponsorsFor(int careerId) async {
     final added = await _addedFor(careerId);
     return (
@@ -384,9 +420,7 @@ class WorldPackRepository {
   /// world): what a per-language name of an added account is looked up by
   /// (`ActiveWorld.addedYName`); and the game's own accounts that world
   /// deletes (`WorldPack.removedYAccounts`, original names).
-  Future<
-    ({String? world, List<PackYAccount> yAccounts, Set<String> removedY})
-  >
+  Future<({String? world, List<PackYAccount> yAccounts, Set<String> removedY})>
   addedYFor(int careerId) async {
     final added = await _addedFor(careerId);
     return (

@@ -129,6 +129,25 @@ abstract final class AppTypography {
     letterSpacing: 0.6,
   );
 
+  /// [labelMedium] in the sans: the pre-match screens' values and headings,
+  /// where the read-out face made ordinary sentences hard to read.
+  static const plainMedium = TextStyle(
+    fontFamily: AppFonts.sans,
+    fontFamilyFallback: AppFonts.fallback,
+    fontSize: 15,
+    fontWeight: FontWeight.w600,
+    height: 20 / 15,
+  );
+
+  /// [labelSmall] in the sans: the pre-match screens' captions.
+  static const plainSmall = TextStyle(
+    fontFamily: AppFonts.sans,
+    fontFamilyFallback: AppFonts.fallback,
+    fontSize: 13,
+    fontWeight: FontWeight.w400,
+    height: 18 / 13,
+  );
+
   /// The assembled [TextTheme] used by the app's [ThemeData].
   static const TextTheme textTheme = TextTheme(
     displayLarge: displayLarge,

@@ -47,7 +47,9 @@ void main() {
 
   // Task 15c: the goal banner out from under the score stripe.
   testWidgets('phone match in Pitch mode: the goal banner', (tester) async {
-    final save = await seedSave(tester);
+    // Portugal: a first-half goal (a jump over the interval stops at it). The
+    // default nation's opener has had no goal since the world moved.
+    final save = await seedSave(tester, nationId: 41);
     await tester.runAsync(
       () => const MatchViewModeStore().save(MatchViewMode.pitch),
     );
@@ -66,13 +68,14 @@ void main() {
       (e) => e.type == MatchEventType.goal,
     );
     expect(gi, greaterThanOrEqualTo(0), reason: 'a goal to show');
-    // Just short of the goal, playing: the flash fires as it goes in.
+    // Just short of the goal, playing: the flash fires once the ball has
+    // rippled the net (`PitchPlayback.holdAt`).
     screen.seekPitch(
       Duration(microseconds: ((pb.revealAt(gi) - 0.3) * 1e6).round()),
     );
     for (
       var i = 0;
-      i < 120 && find.byKey(matchGoalBannerKey).evaluate().isEmpty;
+      i < 300 && find.byKey(matchGoalBannerKey).evaluate().isEmpty;
       i++
     ) {
       await tester.pump(const Duration(milliseconds: 16));

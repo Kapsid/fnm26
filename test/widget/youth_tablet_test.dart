@@ -8,6 +8,7 @@ import 'package:fnm/domain/services/player/prospects.dart';
 import 'package:fnm/features/player/player_detail_screen.dart';
 import 'package:fnm/features/shell/tablet_shell.dart';
 import 'package:fnm/features/squad/youth_providers.dart';
+import 'package:fnm/features/squad/youth_pyramid_filter.dart';
 import 'package:fnm/features/squad/youth_screen.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 
@@ -89,6 +90,37 @@ void main() {
     expect(watched, hasLength(1));
     expect(watched.single.mark.playerId, boy.player.id);
     expect(watched.single.mark.rating, boy.player.overall);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('the bar filters and orders a level grid', (tester) async {
+    await _open(tester, kTabletSize);
+    await showTab(tester, YouthLevel.values.length);
+    final all = tester.widget<DataGrid<Prospect>>(_levelGrid).rows;
+    expect(all, isNotEmpty);
+    // One line only.
+    final line = all.first.player.category;
+    await tester.tap(find.byKey(YouthPyramidFilterBar.lineKey(line)));
+    await settle(tester);
+    final narrowed = tester.widget<DataGrid<Prospect>>(_levelGrid).rows;
+    expect(narrowed, isNotEmpty);
+    expect(narrowed.length, lessThanOrEqualTo(all.length));
+    expect(narrowed.every((p) => p.player.category == line), isTrue);
+    // By age, youngest first, the grid sorted the same way.
+    await tester.tap(find.byKey(YouthPyramidFilterBar.lineKey(line)));
+    await settle(tester);
+    await tester.tap(find.byKey(YouthPyramidFilterBar.sortKey));
+    await settle(tester);
+    await tester.tap(
+      find.byKey(YouthPyramidFilterBar.sortItemKey(YouthPyramidSort.age)).last,
+    );
+    await settle(tester);
+    final grid = tester.widget<DataGrid<Prospect>>(_levelGrid);
+    expect(grid.initialSortId, 'age');
+    expect(grid.initialAscending, isTrue);
+    final ages = [for (final p in grid.rows) p.player.age];
+    expect(ages, [...ages]..sort());
+    expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });
 }

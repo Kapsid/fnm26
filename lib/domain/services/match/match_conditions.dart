@@ -492,6 +492,12 @@ abstract final class MatchClimate {
     218: ClimateBand.polar,
     // Siberia (dormant), in Guam's place: its long frozen winter.
     219: ClimateBand.siberian,
+    // Kiribati (dormant), added to Oceania: on the equator, hot and humid
+    // the whole year round.
+    226: ClimateBand.tropical,
+    // Bali (dormant), added to Asia: eight degrees south of the equator,
+    // hot and humid, the wet season's rain from November to March.
+    227: ClimateBand.tropical,
     // Belarus (dormant, in new careers from 1.0.9): cold winters, warm
     // summers.
     6: ClimateBand.continental,

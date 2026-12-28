@@ -93,12 +93,18 @@ class _ScoreBug extends StatelessWidget {
     this.noticeForHome = false,
     this.homeReds = 0,
     this.awayReds = 0,
+    this.aggregate,
   });
 
   /// Each side's red cards so far, marked beside its code for the rest of
   /// the match.
   final int homeReds;
   final int awayReds;
+
+  /// A second leg's aggregate ("AGG 3–2"), on a small tab hung under the
+  /// score plate (see [MatchAggregateTab]); null for any other match. The
+  /// goal and substitution banners slide out over it for their few seconds.
+  final String? aggregate;
 
   /// A substitution being shown (see [_EventBanner]); a goal
   /// banner takes its place.
@@ -122,6 +128,9 @@ class _ScoreBug extends StatelessWidget {
   /// The stripe's height: one line.
   static const double barHeight = 28;
 
+  /// The room above the bar, and below it.
+  static const double _margin = 2;
+
   // The score bug reads home left, away right in every language.
 
   @override
@@ -140,7 +149,17 @@ class _ScoreBug extends StatelessWidget {
         ? null
         : (goal.minute, goal.stoppage, goal.playerId, homeScore + awayScore);
     final theme = this.theme;
+    final aggregate = this.aggregate;
+    // The tab hangs from the score plate wherever the plate sits (the clock
+    // on the end puts it left of the bar's centre); a Studio style's own bar
+    // has no plate to hang from, so there it hangs from the bar's middle.
+    final plateLink =
+        aggregate != null &&
+            BroadcastLook.of(context) == BroadcastBugStyle.modern
+        ? LayerLink()
+        : null;
     final bar = _ScoreBugBar(
+      plateLink: plateLink,
       homeCode: homeCode,
       awayCode: awayCode,
       homeScore: homeScore,
@@ -160,14 +179,37 @@ class _ScoreBug extends StatelessWidget {
     return Padding(
       // Two px above and below: stripe and margin together stay the 32 px
       // the Pitch layout below was measured for.
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.marginMobile,
-        vertical: 2,
+      // The tab takes no room of its own while the match is on: it hangs
+      // over the top of the picture (see [MatchAggregateTab.overhang]). At
+      // full time there is no picture under the bar, only the tabs, so there
+      // the room is the tab's.
+      padding: EdgeInsets.fromLTRB(
+        AppSpacing.marginMobile,
+        _margin,
+        AppSpacing.marginMobile,
+        aggregate == null || live
+            ? _margin
+            : _margin + MatchAggregateTab.height,
       ),
       child: Stack(
         clipBehavior: Clip.none,
         children: [
           bar,
+          if (aggregate != null)
+            Positioned(
+              top: barHeight,
+              left: 0,
+              right: plateLink == null ? 0 : null,
+              child: plateLink == null
+                  ? Center(child: MatchAggregateTab(aggregate))
+                  : CompositedTransformFollower(
+                      link: plateLink,
+                      showWhenUnlinked: false,
+                      targetAnchor: Alignment.bottomCenter,
+                      followerAnchor: Alignment.topCenter,
+                      child: MatchAggregateTab(aggregate),
+                    ),
+            ),
           ..._banners(theme, still, goalId),
         ],
       ),
@@ -238,7 +280,12 @@ class _ScoreBugBar extends StatelessWidget {
     this.awayName,
     this.homeReds = 0,
     this.awayReds = 0,
+    this.plateLink,
   });
+
+  /// The score plate's anchor, for a tab hung under it (see
+  /// [MatchAggregateTab]); null: none.
+  final LayerLink? plateLink;
 
   final String homeCode;
   final String awayCode;
@@ -267,6 +314,11 @@ class _ScoreBugBar extends StatelessWidget {
   /// The most the clock segment widens to.
   final double clockMaxWidth;
   final ScoreBugTheme? theme;
+
+  Widget _linked(Widget plate) => switch (plateLink) {
+    final link? => CompositedTransformTarget(link: link, child: plate),
+    null => plate,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -322,13 +374,15 @@ class _ScoreBugBar extends StatelessWidget {
                 reds: homeReds,
               ),
             ),
-            _BugScore(
-              home: homeScore,
-              away: awayScore,
-              pulse: goal == null ? null : (goal, goalForHome),
-              sheen: goalId,
-              still: still,
-              theme: theme,
+            _linked(
+              _BugScore(
+                home: homeScore,
+                away: awayScore,
+                pulse: goal == null ? null : (goal, goalForHome),
+                sheen: goalId,
+                still: still,
+                theme: theme,
+              ),
             ),
             Expanded(
               child: _BugSide(
@@ -350,6 +404,67 @@ class _ScoreBugBar extends StatelessWidget {
     );
   }
 }
+
+/// The tab a second leg hangs under the score bug's plate: the tie's
+/// aggregate ("AGG 3–2") in silver mono capitals on a flat dark plate, a 1 px
+/// rule down its sides and along its foot, as if it were part of the bar.
+///
+/// One fixed height like the bar it hangs from: a larger text size scales
+/// the words down inside it rather than cover more of the pitch.
+class MatchAggregateTab extends StatelessWidget {
+  const MatchAggregateTab(this.text, {super.key});
+
+  final String text;
+
+  /// The tab's height, below the bar.
+  static const double height = 16;
+
+  /// How far the tab reaches over the picture under the live bug: its height
+  /// less the bug's own margin.
+  static const double overhang = height - _ScoreBug._margin;
+
+  static const Key tabKey = Key('match.aggregateTab');
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Container(
+      key: tabKey,
+      height: height,
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      decoration: const BoxDecoration(
+        color: Color(0xFF17191C),
+        border: Border(
+          left: BorderSide(color: AppColors.outlineVariant),
+          right: BorderSide(color: AppColors.outlineVariant),
+          bottom: BorderSide(color: AppColors.outlineVariant),
+        ),
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(3)),
+      ),
+      alignment: Alignment.center,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          text.capsIn(l.localeName),
+          maxLines: 1,
+          softWrap: false,
+          style: const TextStyle(
+            fontFamily: AppFonts.mono,
+            fontSize: 10,
+            height: 1.2,
+            letterSpacing: 0.5,
+            fontWeight: FontWeight.w600,
+            color: kAggregateSilver,
+            fontFeatures: [FontFeature.tabularFigures()],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The silver of the aggregate's tab and lines (the FNM label silver).
+const Color kAggregateSilver = Color(0xFFC9CDD2);
 
 /// A still score bug in [style], for the Studio's Broadcast tab: the very
 /// bar the live match draws, with a sample score and no goal. One line, 28

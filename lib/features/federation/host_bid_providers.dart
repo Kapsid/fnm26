@@ -15,6 +15,7 @@ import 'package:fnm/domain/services/achievements/achievements.dart'
     show worldCupHonourName;
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
+import 'package:fnm/domain/services/competition/host_bid_news.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/host_stadium_rules.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
@@ -624,6 +625,23 @@ rolloverMoneyProvider = FutureProvider.autoDispose
       final career = await ref.watch(careerRepositoryProvider).byId(careerId);
       if (career == null) return null;
       return rolloverMoney(ref, career);
+    });
+
+/// How the stadium income on [careerId]'s rollover screen is made up
+/// ([NationalStadiumService.gateBreakdownAt]): the closing cycle's home
+/// gates, their costs and the upkeep. Null with the 1.2.0 stadiums off.
+final AutoDisposeFutureProviderFamily<StadiumGateBreakdown?, int>
+rolloverStadiumBreakdownProvider = FutureProvider.autoDispose
+    .family<StadiumGateBreakdown?, int>((ref, careerId) async {
+      final career = await ref.watch(careerRepositoryProvider).byId(careerId);
+      if (career == null) return null;
+      return ref
+          .read(nationalStadiumServiceProvider)
+          .gateBreakdownAt(
+            career.id,
+            career.nationId,
+            career.cyclePointer + 1,
+          );
     });
 
 /// Which career, and which nation's bid: the nation the manager takes into
@@ -1628,6 +1646,16 @@ class HostBidService {
         return;
       }
       await comp.markDrawWatched(careerId, bid.editionCycle, resultKind);
+      // Decided as the cycle opens, the result is news only once the
+      // edition's host is revealed (see [HostBidNews]): the message below
+      // waits for it, out of the inbox.
+      if (atRollover) {
+        await comp.markDrawWatched(
+          careerId,
+          bid.editionCycle,
+          HostBidNews.dueKind(bid.comp),
+        );
+      }
       if (bonus > 0) {
         final careers = _ref.read(careerRepositoryProvider);
         final fresh = await careers.byId(careerId);
@@ -1650,7 +1678,7 @@ class HostBidService {
     await comp.addTextMessage(
       l: l,
       careerId: careerId,
-      dedupKey: 'hostBid:${bid.comp.code}:${bid.editionCycle}',
+      dedupKey: HostBidNews.key(bid.comp, bid.editionCycle),
       category: 'draw',
       title: won
           ? MsgText(MsgKey.hostBidWonTitle, [compPart, year])

@@ -15,7 +15,8 @@ void main() {
       '${Routes.callUps}?careerId=${save.careerId}',
     );
     expect(find.byType(CallUpScreen), findsOneWidget);
-    expect(find.byType(AppSegmentedControl), findsOneWidget);
+    // The team switcher and the lines.
+    expect(find.byType(AppSegmentedControl), findsNWidgets(2));
     await expectAppGolden('goldens/call_ups_phone.png');
   });
 

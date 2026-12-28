@@ -290,7 +290,9 @@ abstract final class PlayerLifecycle {
   // still leave a line short, the academy brings in cover boys: fictional
   // youngsters drawn with the depth recipe, one born year and line at a time.
   // They exist only while a pool needs them (the pools derive them on every
-  // read), never join the senior pool and never graduate.
+  // read), never join the senior pool and never graduate. By id they resolve
+  // like any newgen ([newgenById]), so a side that names one, his page and
+  // his records all read the same boy.
 
   /// The first slot of a cover boy's id: past every depth slot.
   static const int coverSlotBase = 600;
@@ -317,14 +319,37 @@ abstract final class PlayerLifecycle {
     required int count,
     int from = 0,
   }) {
-    if (seeded.isEmpty || count <= 0) return const [];
     final intakeYear = agingYears - (age - intakeAge);
-    final firsts = [for (final p in seeded) _firstName(p.name)];
-    final lasts = [for (final p in seeded) _lastName(p.name)];
-    final clubs = [for (final p in seeded) p.club];
+    final last = min(from + count, coverPerLine);
+    return [
+      for (var k = from; k < last; k++)
+        if (_coverIntake(
+              seeded,
+              nationId,
+              intakeYear,
+              coverSlotBase + line.index * coverPerLine + k,
+            )
+            case final g?)
+          PlayerAging.agedYears(g, age - intakeAge),
+    ];
+  }
+
+  /// The cover boy of [slot] (his line and his number in it, see
+  /// [coverBoys]) taken in at [intakeYear], as an eleven-year-old. Null
+  /// without [seeded] players to draw from, or for a slot no line uses.
+  static Player? _coverIntake(
+    List<Player> seeded,
+    int nationId,
+    int intakeYear,
+    int slot,
+  ) {
+    final lineIndex = (slot - coverSlotBase) ~/ coverPerLine;
+    if (seeded.isEmpty || lineIndex >= PositionCategory.values.length) {
+      return null;
+    }
     final ranked = [...seeded]..sort((a, b) => b.overall.compareTo(a.overall));
     final avg = _averageAttributes(ranked.take(30).toList());
-    final positions = switch (line) {
+    final positions = switch (PositionCategory.values[lineIndex]) {
       PositionCategory.goalkeeper => const [PlayerPosition.gk],
       PositionCategory.defender => const [
         PlayerPosition.cb,
@@ -345,36 +370,29 @@ abstract final class PlayerLifecycle {
         PlayerPosition.rw,
       ],
     };
-    final bornYearIndex = _bornYearIndexOf(intakeYear);
-    final out = <Player>[];
-    final last = min(from + count, coverPerLine);
-    for (var k = from; k < last; k++) {
-      final slot = coverSlotBase + line.index * coverPerLine + k;
-      final rng = SeededRng(
-        (nationId * 0x9E3779B1) ^
-            (intakeYear * 0x85EBCA77) ^
-            (slot * 0x27D4EB2F) ^
-            0x0C0FE5,
-      );
-      final talent = (0.50 + rng.nextDouble() * 0.30).clamp(0.40, 1.05);
-      final g = Player(
-        id:
-            _idBase +
-            nationId * _nationStride +
-            bornYearIndex * _cycleStride +
-            slot,
-        nationId: nationId,
-        name:
-            '${firsts[rng.nextInt(firsts.length)]} '
-            '${lasts[rng.nextInt(lasts.length)]}',
-        age: intakeAge,
-        position: positions[k % positions.length],
-        attributes: _asChild(_scale(avg, talent, rng)),
-        club: clubs[rng.nextInt(clubs.length)],
-      );
-      out.add(PlayerAging.agedYears(g, age - intakeAge));
-    }
-    return out;
+    final rng = SeededRng(
+      (nationId * 0x9E3779B1) ^
+          (intakeYear * 0x85EBCA77) ^
+          (slot * 0x27D4EB2F) ^
+          0x0C0FE5,
+    );
+    final talent = (0.50 + rng.nextDouble() * 0.30).clamp(0.40, 1.05);
+    return Player(
+      id:
+          _idBase +
+          nationId * _nationStride +
+          _bornYearIndexOf(intakeYear) * _cycleStride +
+          slot,
+      nationId: nationId,
+      name:
+          '${_firstName(seeded[rng.nextInt(seeded.length)].name)} '
+          '${_lastName(seeded[rng.nextInt(seeded.length)].name)}',
+      age: intakeAge,
+      position:
+          positions[(slot - coverSlotBase) % coverPerLine % positions.length],
+      attributes: _asChild(_scale(avg, talent, rng)),
+      club: seeded[rng.nextInt(seeded.length)].club,
+    );
   }
 
   /// Whether [id] is a depth boy (see [depthPerYear]).
@@ -1003,7 +1021,12 @@ abstract final class PlayerLifecycle {
       intakeYear,
     );
     final focus = YouthFocus.forIntake(youthBonusByCycle, intakeYear);
-    final intake = isDepthId(id)
+    // A cover boy is a depth id too, but no depth intake holds him: he is
+    // drawn on his own. Without this he could be named in a youth side and
+    // then not be found by id (tester, 2026-12-28: "Player not found").
+    final intake = isCoverId(id)
+        ? [?_coverIntake(seeded, nationId, intakeYear, rem % _cycleStride)]
+        : isDepthId(id)
         ? _depthIntake(
             seeded,
             nationId,
@@ -1069,6 +1092,20 @@ abstract final class PlayerLifecycle {
       final intakeYear = intakeYearOf(id);
       if (intakeYear < _firstIntakeFor(id) || intakeYear > season) continue;
       final nationId = rem ~/ _nationStride;
+      if (isCoverId(id)) {
+        final g = _coverIntake(
+          seeded,
+          nationId,
+          intakeYear,
+          rem % _cycleStride,
+        );
+        if (g == null) continue;
+        out[id] = developed(
+          PlayerAging.agedYears(g, season - intakeYear),
+          season,
+        );
+        continue;
+      }
       final depth = isDepthId(id);
       final bonus = GrowthEra.bonusFor(
         youthBonusByCycle,

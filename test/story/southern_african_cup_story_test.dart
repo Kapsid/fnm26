@@ -181,6 +181,9 @@ void main() {
         midYear: true,
         prelims: false,
         quadrennial: false,
+        directPlaces: 0,
+        winnersFinal: false,
+        biennial: false,
       );
       final draw = RegionalCups.draw(
         oldLayout,

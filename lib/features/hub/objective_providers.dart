@@ -13,6 +13,7 @@ import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/achievements/board_satisfaction.dart';
+import 'package:fnm/domain/services/achievements/objective_ladder.dart';
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
@@ -20,8 +21,11 @@ import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
+import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
+import 'package:fnm/domain/services/competition/ofc_qualifying.dart';
 import 'package:fnm/domain/services/competition/qualification_format.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
@@ -70,6 +74,15 @@ typedef CycleObjective = ({
 
   /// A weak side's graded qualifying brief (see [ObjectiveOutcome.graded]).
   bool graded,
+
+  /// How many rounds the run went past (+) or fell short of (−) the brief,
+  /// in the rounds its tournament actually plays (see [ObjectiveLadder.gap]):
+  /// what "a round short" and "beaten by two rounds" say.
+  int rounds,
+
+  /// The same on the board's own ladder, for its mood (see
+  /// [objectiveRungs]).
+  int rungs,
 });
 
 /// The same expectation, WITHOUT any localised wording: the tournament, the
@@ -108,7 +121,35 @@ typedef ObjectiveOutcome = ({
   /// group, with qualifying itself beating it. Worded as a challenge for a
   /// place rather than as the plain qualifying-campaign brief.
   bool graded,
+
+  /// The knockout rounds the tournament plays (see [KnockoutLadder]), so the
+  /// distance between [actual] and [target] is counted in its own rounds.
+  KnockoutLadder ladder,
+
+  /// Whether the run reached the second round of a rung that is two (see
+  /// [ObjectiveLadder.spansTwoRounds]).
+  bool deeper,
 });
+
+/// How many rounds [o] went past (+) or fell short of (−) its brief, in the
+/// rounds its tournament plays.
+int objectiveRounds(ObjectiveOutcome o) => ObjectiveLadder.gap(
+  target: o.target,
+  actual: o.actual,
+  ladder: o.ladder,
+  deeper: o.deeper,
+);
+
+/// [objectiveRounds] as the board grades it: one step a rung the tournament
+/// plays (a 48-team World Championship's round of 32 and round of 16 are its
+/// one knockout rung), none for a rung it does not (Oceania's championship
+/// has no round of 16 or quarter-finals to fall short in).
+int objectiveRungs(ObjectiveOutcome o) => ObjectiveLadder.gap(
+  target: o.target,
+  actual: o.actual,
+  ladder: o.ladder,
+  lumped: true,
+);
 
 /// The board's demand for a target ordinal in [tier], worded for the manager.
 ///
@@ -169,6 +210,15 @@ MsgKey objectiveDemandKey(
     };
   }
   if (graded && target == 1) return MsgKey.objectiveQualifyingChallenge;
+  // A championship with no quarter-finals (Oceania's goes from its groups
+  // into the semi-finals): the rung of a quarter-final is its semi-final,
+  // and the brief says so rather than naming a round it never plays.
+  if (target == 4 &&
+      (tier == TournamentTier.continental ||
+          tier == TournamentTier.continentalSecond) &&
+      _continentalLadderOf(competition) == KnockoutLadder.semiFinals) {
+    return MsgKey.objectiveReachSemis;
+  }
   return switch (target) {
     7 => MsgKey.objectiveWinTournament,
     6 => MsgKey.objectiveReachFinal,
@@ -293,6 +343,17 @@ MsgKey _ncChampions(String? competition) => switch (competition?.trim()) {
   NationsCups.africa => MsgKey.finishNcChampionsAfrica,
   _ => MsgKey.finishNcChampions,
 };
+
+/// The knockout shape of the continental championship stored as
+/// [competition], or null when it is none.
+KnockoutLadder? _continentalLadderOf(String? competition) {
+  for (final e in ContinentalCups.byConfederation.entries) {
+    if (e.value.name == competition?.trim()) {
+      return ObjectiveLadder.continental(e.key);
+    }
+  }
+  return null;
+}
 
 /// Whether [competition] is a zones-format Nations Cup (Africa's).
 bool _isZonesCup(String? competition) =>
@@ -430,6 +491,8 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
           actual: o.actual,
           offTheBottom: false,
           graded: brief.graded,
+          ladder: ObjectiveLadder.continental(conf),
+          deeper: false,
         ));
       }
     }
@@ -465,6 +528,8 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
         actual: actual,
         offTheBottom: false,
         graded: brief.graded,
+        ladder: ObjectiveLadder.continental(conf),
+        deeper: false,
       ));
     }
   }
@@ -626,6 +691,46 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
         }
       }
     }
+    // North America's League A on a shape with quarter-finals (its older
+    // groups of four with them, or the real 2026-27 shape): the top two of
+    // each group are not done when the group is. They play two-legged
+    // quarter-finals, drawn once the league phase is over and played weeks
+    // later, for the Finals Four. A group winner with the Finals Four for a
+    // brief was told "a round short" before a quarter-final was played
+    // (tester, 1.2.3): the board waits for the tie, and a side through it
+    // has reached the Finals Four.
+    if (!zones && NationsCup.tierOfGroupName(myNcGroup.name) == 0) {
+      final ncRoute = await NaNationsCup.topRoute(
+        comp,
+        careerId,
+        career.cyclePointer,
+        ncConf,
+        edition: ncEdition!,
+      );
+      if (ncRoute.quarterFinals && ncStarted) {
+        final qf = await naQuarterFinalRun(
+          comp: comp,
+          careerId: careerId,
+          nationId: career.nationId,
+          edition: ncEdition,
+          route: ncRoute,
+          tables: ncTables,
+          fixtures: ncReadFixtures,
+        );
+        if (qf.pending) decided = false;
+        if (qf.through && actual < 5) actual = 5;
+      }
+    }
+    // North America's 2026-27 League A sends its fifth AND sixth down: a
+    // fifth place is no "stayed up" once the league phase is over.
+    if (decided &&
+        !noDrop &&
+        actual == 2 &&
+        NaNationsCup.isShape(ncTables) &&
+        NaNationsCup.isComplete(myNcGroup.name, myNcGroup.standings) &&
+        NationsCup.relegatedOf(ncTables).contains(career.nationId)) {
+      actual = 1;
+    }
     out.add((
       tier: TournamentTier.nationsCup,
       competition: ncCup.name,
@@ -635,6 +740,9 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
       actual: actual,
       offTheBottom: noDrop && target == 2 && target < usual,
       graded: false,
+      ladder: zones ? KnockoutLadder.zonesNationsCup : KnockoutLadder.roundOf16,
+      deeper:
+          zones && actual == 5 && ncReadFixtures.any((f) => f.round == 'NSF'),
     ));
   }
 
@@ -727,13 +835,24 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
         career.cyclePointer,
         career.nationId,
       );
-  if (afcOut) wcActual = 0;
+  // Out in Oceania's preliminary round (see [OfcQualifying]): no group to
+  // be judged on, the campaign over there and then.
+  final ofcOut =
+      conf == OfcQualifying.confederation &&
+      wcDrawn == null &&
+      await OfcQualifying.outEarly(
+        comp,
+        careerId,
+        career.cyclePointer,
+        career.nationId,
+      );
+  if (afcOut || ofcOut) wcActual = 0;
   // Not in the finals, whether or not a draw is stored: the campaign is
   // judged on its qualifying group. A side that won its group and still
   // missed out (a host took a place, and the play-off went against it)
   // met a "top half" brief; reading the missing draw as a bottom half
   // told it otherwise.
-  if (wcActual == 0 && !afcOut) {
+  if (wcActual == 0 && !afcOut && !ofcOut) {
     wcActual = await _qualifyingOrdinal(
       comp: comp,
       careerId: careerId,
@@ -744,6 +863,7 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
   }
   final wcDecided =
       afcOut ||
+      ofcOut ||
       champion != null ||
       (wcDrawn?.over ?? false) ||
       await _runIsOver(
@@ -754,6 +874,18 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
         prefix: '',
         kind: CompetitionKind.worldCupFinals,
       );
+  // The World Championship's own rounds: a round of 32 at 48 teams; a run
+  // through a round of 16 that had no round of 32 before it was a 32-team
+  // edition's.
+  bool wcFixturesReached(String round) => fixtures.any(
+    (f) =>
+        f.round == round &&
+        (f.homeNationId == career.nationId ||
+            f.awayNationId == career.nationId),
+  );
+  final wcLadder = ObjectiveLadder.world(
+    roundOf16Only: wcFixturesReached('R16') && !wcFixturesReached('R32'),
+  );
   if (wcTarget > 0) {
     out.add((
       tier: TournamentTier.world,
@@ -764,6 +896,8 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
       actual: wcActual,
       offTheBottom: false,
       graded: wcBrief.graded && !handedHost,
+      ladder: wcLadder,
+      deeper: wcActual == 3 && wcFixturesReached('R16'),
     ));
   }
 
@@ -902,14 +1036,14 @@ ObjectiveOutcome _regionalOutcome({
             ? 6
             : honour.thirdId == nationId || honour.thirdId2 == nationId
             ? 5
-            : reached({r.quarter})
+            : reached({r.quarter, r.third})
             ? 4
             : 2)
       : reached({r.finalRound, r.finalLeg1, r.finalLeg2})
       ? 6
       : reached({r.semi, r.semiLeg1, r.semiLeg2})
       ? 5
-      : reached({r.quarter})
+      : reached({r.quarter, r.third})
       ? 4
       : mine.any((f) => f.hasResult)
       ? 2
@@ -924,6 +1058,11 @@ ObjectiveOutcome _regionalOutcome({
     actual: actual,
     offTheBottom: false,
     graded: false,
+    ladder: ObjectiveLadder.regional(
+      cup,
+      playedQuarter: mine.any((f) => f.round == r.quarter),
+    ),
+    deeper: false,
   );
 }
 
@@ -1017,6 +1156,8 @@ cycleObjectivesProvider = FutureProvider.autoDispose
             ),
             offTheBottom: o.offTheBottom,
             graded: o.graded,
+            rounds: objectiveRounds(o),
+            rungs: objectiveRungs(o),
           ),
       ];
     });
@@ -1289,6 +1430,7 @@ Future<({int actual, bool decided})> _biennialEditionBrief({
         prefix: 'C',
         kind: CompetitionKind.continentalFinals,
         confederation: conf,
+        edition: edition,
       );
   return (actual: actual, decided: filed || missed || out);
 }
@@ -1472,6 +1614,11 @@ Future<bool> _runIsOver({
   required String prefix,
   required CompetitionKind kind,
   Confederation? confederation,
+
+  /// A championship played twice a cycle (see [ContinentalBiennial]): the
+  /// edition whose draw is read. Without it, the other edition's knockout
+  /// ties answered for this one's.
+  int? edition,
 }) async {
   final mine = [
     for (final f in fixtures)
@@ -1492,6 +1639,7 @@ Future<bool> _runIsOver({
       '${prefix}GROUP',
       kind: kind,
       confederation: confederation,
+      edition: edition,
     );
     return groups.isNotEmpty;
   }
@@ -1521,6 +1669,7 @@ Future<bool> _runIsOver({
       round,
       kind: kind,
       confederation: confederation,
+      edition: edition,
     );
     if (ties.isEmpty) continue;
     return !ties.any(
@@ -1908,6 +2057,83 @@ int _nationsCupOrdinal({
   if (pos == 1) return 4;
   if (pos <= (standings.length + 1) ~/ 2) return 3;
   return pos < standings.length ? 2 : 1;
+}
+
+/// A North American League A side's quarter-final (see [NcTopRoute]): whether
+/// the board must still wait on it ([pending]: the side is in it, or in a
+/// quarter-final place of a finished group, and the tie is not drawn, not
+/// played, or won with the Finals Four not drawn yet), and whether the side
+/// came through it to the Finals Four ([through]).
+///
+/// Before the quarter-finals are drawn the side's own finished group says
+/// who is in them: the top two (on the older shape, only when League A has
+/// the two groups they need; a smaller League A sends its winners straight
+/// to the Finals Four). Once drawn, the ties do.
+Future<({bool pending, bool through})> naQuarterFinalRun({
+  required CompetitionRepository comp,
+  required int careerId,
+  required int nationId,
+  required int edition,
+  required NcTopRoute route,
+  required List<FinalsGroupTable> tables,
+  required List<Fixture> fixtures,
+}) async {
+  const none = (pending: false, through: false);
+  if (!route.quarterFinals) return none;
+  bool mine(Fixture f) =>
+      f.homeNationId == nationId || f.awayNationId == nationId;
+  final legs = [
+    for (final r in const [NaCupQualifying.qfLeg1, NaCupQualifying.qfLeg2])
+      ...await comp.fixturesByRound(
+        careerId,
+        r,
+        kind: CompetitionKind.nationsLeague,
+        confederation: Confederation.northAmerica,
+        edition: edition,
+      ),
+  ];
+  final myLegs = [
+    for (final f in legs)
+      if (mine(f)) f,
+  ];
+  if (legs.isEmpty) {
+    final group = tables
+        .where((t) => t.standings.any((s) => s.nationId == nationId))
+        .firstOrNull;
+    if (group == null || NationsCup.tierOfGroupName(group.name) != 0) {
+      return none;
+    }
+    final leagueA = [
+      for (final t in tables)
+        if (NationsCup.tierOfGroupName(t.name) == 0 && t.standings.length >= 2)
+          t,
+    ];
+    if (route == NcTopRoute.naQuarterFinals && leagueA.length < 2) {
+      return none;
+    }
+    // The side's own games played but not its group's: its place can still
+    // move into (or out of) the top two.
+    if (!NaNationsCup.isComplete(group.name, group.standings)) {
+      return (pending: true, through: false);
+    }
+    final pos = group.standings.indexWhere((s) => s.nationId == nationId);
+    return (pending: pos >= 0 && pos < 2, through: false);
+  }
+  if (myLegs.isEmpty) return none;
+  if (!myLegs.every((f) => f.hasResult)) {
+    return (pending: true, through: false);
+  }
+  final through = NaCupQualifying.tieWinners(
+    myLegs,
+    NaCupQualifying.qfLeg1,
+    NaCupQualifying.qfLeg2,
+  ).contains(nationId);
+  // Through, and the Finals Four still to be drawn: its semi-final is the
+  // next thing the board grades.
+  final semiDrawn = fixtures.any(
+    (f) => f.round == 'NSF' && mine(f),
+  );
+  return (pending: through && !semiDrawn, through: through);
 }
 
 /// How the nation's QUALIFYING campaign went, for a side that never reached the

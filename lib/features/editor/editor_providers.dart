@@ -1001,6 +1001,8 @@ class PackEditor extends StateNotifier<AsyncValue<WorldPack>> {
                     if (t != name) t,
                 ],
                 secondaries: pl.secondaries,
+                caps: pl.caps,
+                goals: pl.goals,
               );
         Map<int, List<PackPlayer>> each(Map<int, List<PackPlayer>> m) => {
           for (final e in m.entries)

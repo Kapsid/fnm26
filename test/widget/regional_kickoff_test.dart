@@ -205,4 +205,167 @@ void main() {
       expect(await pending(save), isNull);
     });
   });
+
+  // 2026-12-23: the South Asia Cup opens the same way, for a manager of one
+  // of its seven; the Pan-Arab Cup's members are not shown it.
+  testWidgets('the South Asia Cup: due for a South Asian side only', (
+    tester,
+  ) async {
+    const sa = RegionalCups.southAsia;
+    const saYear = 2028;
+    final save = await seedSave(tester);
+    late List<int> field;
+    late int host;
+    await tester.runAsync(() async {
+      expect(await pending(save, code: 'IND'), isNull);
+      final comp = save.container.read(competitionRepositoryProvider);
+      final cycle = save.career.cyclePointer;
+      await comp.markDrawWatched(save.careerId, cycle, RegionalCups.cal2Kind);
+      // The second slot of the cycle (December 2026 is the first).
+      final years = await RegionalCups.yearsFor(
+        comp,
+        save.careerId,
+        cycle,
+        2030,
+        sa,
+      );
+      expect(years, [2026, saYear]);
+      await save.container
+          .read(careerRepositoryProvider)
+          .updateInGameDate(save.careerId, RegionalCups.drawDay(sa, saYear));
+      host = RegionalCups.hostOf(sa, saYear, save.career.rngSeed, save.nations);
+      field = RegionalCups.fieldOf(sa, save.nations, host: host);
+      final days = RegionalCups.groupDays(sa, saYear);
+      await comp.saveTournamentGroups(
+        careerId: save.careerId,
+        cycle: cycle,
+        confederation: RegionalCups.confederation,
+        kind: RegionalCups.kind,
+        name: sa.name,
+        draw: RegionalCups.draw(sa, field, seed: 7, host: host),
+        groupStart: days.first,
+        round: RegionalCups.roundsOf(sa).group,
+        edition: RegionalCups.editionOf(sa, 1),
+        matchdayDates: days,
+      );
+      for (final code in sa.memberCodes) {
+        expect(
+          await pending(save, code: code),
+          (cup: sa, year: saYear),
+          reason: code,
+        );
+      }
+      expect(await pending(save, code: 'KSA'), isNull);
+      expect(await pending(save, code: 'AFG'), isNull);
+    });
+    expect(field, hasLength(7));
+
+    late KickoffData data;
+    await tester.runAsync(() async {
+      final sub = save.container.listen(
+        regionalKickoffProvider((
+          careerId: save.careerId,
+          cup: sa.letter,
+          year: saYear,
+        )).future,
+        (_, _) {},
+      );
+      data = (await sub.read())!;
+      sub.close();
+    });
+    final byId = {for (final n in save.nations) n.id: n};
+    expect(data.trophyAsset, Trophies.southAsia);
+    expect(data.fieldSize, 7);
+    expect(data.hostCodes, [byId[host]!.code]);
+    expect(
+      {for (final t in data.teams) t.code},
+      {for (final id in field) byId[id]!.code},
+    );
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  // 2026-12-24: the East Asia Cup (its final round of four) and the Central
+  // Asia Cup open the same way, each for a manager of one of its members
+  // only.
+  for (final (cup, slot, year, size) in [
+    (RegionalCups.eastAsia, 1, 2028, 4),
+    (RegionalCups.centralAsia, 1, 2029, 6),
+  ]) {
+    testWidgets('the ${cup.name}: due for its members only', (tester) async {
+      final save = await seedSave(tester);
+      late List<int> field;
+      late int host;
+      await tester.runAsync(() async {
+        expect(await pending(save, code: cup.memberCodes.first), isNull);
+        final comp = save.container.read(competitionRepositoryProvider);
+        final cycle = save.career.cyclePointer;
+        await comp.markDrawWatched(save.careerId, cycle, RegionalCups.cal2Kind);
+        final years = await RegionalCups.yearsFor(
+          comp,
+          save.careerId,
+          cycle,
+          2030,
+          cup,
+        );
+        expect(years[slot], year);
+        await save.container
+            .read(careerRepositoryProvider)
+            .updateInGameDate(save.careerId, RegionalCups.drawDay(cup, year));
+        host = RegionalCups.hostOf(
+          cup,
+          year,
+          save.career.rngSeed,
+          save.nations,
+        );
+        field = RegionalCups.fieldOf(cup, save.nations, host: host);
+        final days = RegionalCups.groupDays(cup, year);
+        await comp.saveTournamentGroups(
+          careerId: save.careerId,
+          cycle: cycle,
+          confederation: RegionalCups.confederation,
+          kind: RegionalCups.kind,
+          name: cup.name,
+          draw: RegionalCups.draw(cup, field, seed: 7, host: host),
+          groupStart: days.first,
+          round: RegionalCups.roundsOf(cup).group,
+          edition: RegionalCups.editionOf(cup, slot),
+          matchdayDates: days,
+        );
+        for (final code in cup.memberCodes) {
+          expect(
+            await pending(save, code: code),
+            (cup: cup, year: year),
+            reason: code,
+          );
+        }
+        for (final code in ['KSA', 'IND', 'AUS', 'THA']) {
+          expect(await pending(save, code: code), isNull, reason: code);
+        }
+      });
+      expect(field, hasLength(size));
+
+      late KickoffData data;
+      await tester.runAsync(() async {
+        final sub = save.container.listen(
+          regionalKickoffProvider((
+            careerId: save.careerId,
+            cup: cup.letter,
+            year: year,
+          )).future,
+          (_, _) {},
+        );
+        data = (await sub.read())!;
+        sub.close();
+      });
+      final byId = {for (final n in save.nations) n.id: n};
+      expect(data.trophyAsset, Trophies.forCompetitionName(cup.name));
+      expect(data.fieldSize, size);
+      expect(data.hostCodes, [byId[host]!.code]);
+      expect(
+        {for (final t in data.teams) t.code},
+        {for (final id in field) byId[id]!.code},
+      );
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
 }

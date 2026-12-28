@@ -58,12 +58,13 @@ void main() {
       );
     }
 
-    // The board briefs the cup, lightly: only the field's best four.
+    // The board briefs the cup, lightly: only the field's best four. The
+    // cycle's second edition (2028): the first, December 2026, is history.
     Future<ObjectiveOutcome?> brief() async {
       c.invalidate(cycleObjectiveOutcomesProvider(id));
       return (await c.read(
         cycleObjectiveOutcomesProvider(id).future,
-      )).where((o) => o.tier == TournamentTier.regional).firstOrNull;
+      )).where((o) => o.tier == TournamentTier.regionalSecond).firstOrNull;
     }
 
     final before = await brief();
@@ -98,13 +99,27 @@ void main() {
     for (final cup in RegionalCups.all) {
       // The Pan-Arab Cup is played once a cycle, in December 2029.
       if (cup.quadrennial) continue;
+      // The Central Asia Cup plays the odd summers: 2027, not 2028.
+      final held = cup.biennial && cup.midYear ? year - 1 : year;
       final won = (await comp.honours(
         id,
-      )).where((h) => h.competition == cup.name && h.year == year).toList();
-      expect(won, hasLength(1), reason: '${cup.name} $year decided');
+      )).where((h) => h.competition == cup.name && h.year == held).toList();
+      expect(won, hasLength(1), reason: '${cup.name} $held decided');
       expect(won.single.thirdId, isNotNull);
-      expect(won.single.thirdId2, isNotNull);
-      expect(won.single.finalHomeScore, isNotNull);
+      // One third place where it is played for (the Central Asia Cup) or
+      // read off a single table, which has no final either (the East Asia
+      // Cup); else both beaten semi-finalists.
+      final table = cup.groups == 1;
+      expect(
+        won.single.thirdId2,
+        table || cup.winnersFinal ? isNull : isNotNull,
+        reason: cup.name,
+      );
+      expect(
+        won.single.finalHomeScore,
+        table ? isNull : isNotNull,
+        reason: cup.name,
+      );
     }
 
     final after = (await brief())!;
@@ -112,7 +127,7 @@ void main() {
     expect(after.actual, isIn([2, 5, 6, 7]));
     expect(
       await comp.messageKeys(id),
-      contains('objective:${career.cyclePointer}:regional'),
+      contains('objective:${career.cyclePointer}:regionalSecond'),
     );
 
     // Thailand played four group games, home and away, all in December.
@@ -148,7 +163,8 @@ void main() {
     await db.customStatement(
       'DELETE FROM honours WHERE competition IN '
       "('Gulf Cup', 'Southeast Asian Championship', "
-      "'Southern African Cup', 'Pan-Arab Cup')",
+      "'Southern African Cup', 'Pan-Arab Cup', 'South Asia Cup', "
+      "'East Asia Cup', 'Central Asia Cup')",
     );
     expect(
       (await comp.honours(d.careerId)).where(

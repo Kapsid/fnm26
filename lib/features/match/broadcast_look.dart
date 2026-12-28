@@ -16,7 +16,13 @@ import 'package:fnm/shared/widgets/card_mark.dart' show kRedCardColor;
 /// the match.
 
 /// The score bug's style. [modern] is the bar the game has always drawn.
-enum BroadcastBugStyle { modern, nineties, minimal, seventies }
+///
+/// [paper] (2026-12) is the light one: a sheet of off-white with one-pixel
+/// ink lines, the sides' kits as solid cells, light monospace for the codes
+/// against heavy figures for the score, set compact in the right-hand
+/// corner rather than the left or across. Appended, so stored names and
+/// the order of the others never move.
+enum BroadcastBugStyle { modern, nineties, minimal, seventies, paper }
 
 /// The retro TV filter's strength over the 2D pitch.
 enum RetroFilterLevel { off, subtle, classic, oldSet }
@@ -182,6 +188,19 @@ class BroadcastDress {
     shadows: [Shadow(offset: Offset(1, 1))],
   );
 
+  static const BroadcastDress _paper = BroadcastDress(
+    body: BroadcastBugBar._paperSheet,
+    ink: BroadcastBugBar._paperInk,
+    muted: Color(0xFF5C6066),
+    plate: BroadcastBugBar._paperInk,
+    plateInk: BroadcastBugBar._paperSheet,
+    tagInk: BroadcastBugBar._paperInk,
+    rule: BroadcastBugBar._paperInk,
+    family: AppFonts.mono,
+    weight: FontWeight.w500,
+    tracking: 1,
+  );
+
   /// The dress of [style]; Modern has none of its own (its graphics are the
   /// match's own) and reads as null.
   static BroadcastDress? of(BroadcastBugStyle style) => switch (style) {
@@ -189,6 +208,7 @@ class BroadcastDress {
     BroadcastBugStyle.nineties => _nineties,
     BroadcastBugStyle.minimal => _minimal,
     BroadcastBugStyle.seventies => _seventies,
+    BroadcastBugStyle.paper => _paper,
   };
 
   /// The ink that reads on a solid [fill] (a side's kit).
@@ -206,7 +226,10 @@ class BroadcastDress {
 /// the minute in the yellow box. Minimal: the dark glass line, the kit as
 /// an underline, the shout in heavy type, the minute quiet. The Seventies:
 /// the umber caption box with its cream rule, the kit as a tick, mono with
-/// the hard drop. Square corners all.
+/// the hard drop. Paper: the off-white sheet in its ink rule, the flag on a
+/// square cell of the kit, the shout reversed out of an ink plate, the
+/// minute in light mono; only as wide as it says, from the right. Square
+/// corners all.
 class BroadcastStrip extends StatelessWidget {
   const BroadcastStrip({
     required this.style,
@@ -261,13 +284,26 @@ class BroadcastStrip extends StatelessWidget {
           child: Container(width: 6, height: height * 0.5, color: kit),
         ),
       ),
+      // Paper: the flag sits on a square of the kit, ruled off from the
+      // sheet.
+      BroadcastBugStyle.paper => Container(
+        constraints: BoxConstraints(minWidth: height),
+        padding: EdgeInsets.symmetric(horizontal: pad * 0.6),
+        decoration: BoxDecoration(
+          color: kit,
+          border: Border(right: BorderSide(color: d.rule ?? d.ink)),
+        ),
+        alignment: Alignment.center,
+        child: flag,
+      ),
       _ => const SizedBox.shrink(),
     };
+    final paper = style == BroadcastBugStyle.paper;
     final Widget head = Row(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (flag != null)
+        if (flag != null && !paper)
           Padding(
             padding: EdgeInsets.symmetric(horizontal: pad),
             child: Center(child: flag),
@@ -303,7 +339,10 @@ class BroadcastStrip extends StatelessWidget {
               .text(fs * 0.92, color: d.tagInk, weight: FontWeight.w700)
               .copyWith(fontFamily: AppFonts.mono)
         : d.text(fs * 0.92, color: d.tagInk);
-    final hug = this.hug ?? style == BroadcastBugStyle.minimal;
+    final hug =
+        this.hug ??
+        (style == BroadcastBugStyle.minimal ||
+            style == BroadcastBugStyle.paper);
     final said = Padding(
       padding: EdgeInsets.symmetric(horizontal: pad),
       child: DefaultTextStyle.merge(
@@ -342,7 +381,12 @@ class BroadcastStrip extends StatelessWidget {
             Expanded(child: said),
           if (when != null)
             Container(
-              color: d.tag,
+              decoration: BoxDecoration(
+                color: d.tag,
+                border: paper
+                    ? Border(left: BorderSide(color: d.rule ?? d.ink))
+                    : null,
+              ),
               padding: EdgeInsets.symmetric(horizontal: pad),
               alignment: Alignment.center,
               child: Text(
@@ -357,7 +401,12 @@ class BroadcastStrip extends StatelessWidget {
     );
     return Directionality(
       textDirection: TextDirection.ltr,
-      child: hug ? Align(alignment: Alignment.centerLeft, child: strip) : strip,
+      child: hug
+          ? Align(
+              alignment: paper ? Alignment.centerRight : Alignment.centerLeft,
+              child: strip,
+            )
+          : strip,
     );
   }
 }
@@ -461,6 +510,60 @@ class BroadcastGoalCard extends StatelessWidget {
           ],
         ),
       ),
+      // Paper: the sheet in its ink rule, a band of the kit across the top,
+      // the shout reversed out of ink, the flag on its kit square beside
+      // the scorer, the minute in light mono under a hairline.
+      BroadcastBugStyle.paper => Container(
+        decoration: BoxDecoration(color: d.body, border: d.border),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(height: 8, color: kit),
+            Container(height: 1, color: d.rule),
+            Container(
+              color: d.plate,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              child: shoutText,
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 12, 16, 10),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(5),
+                    decoration: BoxDecoration(
+                      color: kit,
+                      border: Border.all(color: d.rule!),
+                    ),
+                    child: flag,
+                  ),
+                  const SizedBox(width: 10),
+                  Flexible(
+                    child: Text(
+                      scorer,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: d
+                          .text(18, weight: FontWeight.w900)
+                          .copyWith(
+                            fontFamily: AppFonts.sans,
+                            letterSpacing: 0,
+                          ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Container(height: 1, color: d.rule),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
+              child: line(detail.toUpperCase(), d.text(12, color: d.muted)),
+            ),
+          ],
+        ),
+      ),
       // The caption box: cream mono on umber in its rule, the kit as a
       // tick beside the flag.
       _ => Container(
@@ -548,6 +651,10 @@ class BroadcastBugBar extends StatelessWidget {
   static const Color _seventiesBox = Color(0xFF2B2A26);
   static const Color _seventiesInk = Color(0xFFF4EBD0);
 
+  // Paper: an off-white sheet, near-black ink for its type and its lines.
+  static const Color _paperSheet = Color(0xFFF1EFE8);
+  static const Color _paperInk = Color(0xFF17191C);
+
   @override
   Widget build(BuildContext context) => Directionality(
     textDirection: TextDirection.ltr,
@@ -558,6 +665,7 @@ class BroadcastBugBar extends StatelessWidget {
         BroadcastBugStyle.nineties => _nineties(),
         BroadcastBugStyle.minimal => _minimal(),
         BroadcastBugStyle.seventies => _seventies(),
+        BroadcastBugStyle.paper => _paper(),
         BroadcastBugStyle.modern => const SizedBox.shrink(),
       },
     ),
@@ -793,6 +901,107 @@ class BroadcastBugBar extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _paper() {
+    // Two weights of type against each other: the codes and the clock in
+    // light monospace, tracked; the figures in the heaviest sans. Every
+    // cell ruled off from the next by one pixel of ink.
+    final mono = AppTypography.labelLarge.copyWith(
+      fontFamily: AppFonts.mono,
+      fontSize: 13,
+      height: 1,
+      fontWeight: FontWeight.w500,
+      letterSpacing: 1,
+      fontFeatures: const [ui.FontFeature.tabularFigures()],
+    );
+    final figures = AppTypography.labelLarge.copyWith(
+      fontFamily: AppFonts.sans,
+      color: _paperInk,
+      fontSize: 17,
+      height: 1,
+      fontWeight: FontWeight.w900,
+      letterSpacing: 0,
+      fontFeatures: const [ui.FontFeature.tabularFigures()],
+    );
+    const rule = BorderSide(color: _paperInk);
+    Widget kitCell(String code, Color fill, int reds) => Container(
+      constraints: const BoxConstraints(minWidth: 44),
+      color: fill,
+      padding: const EdgeInsets.symmetric(horizontal: 7),
+      alignment: Alignment.center,
+      child: _code(
+        code,
+        mono.copyWith(color: _inkOn(fill)),
+        reds: reds,
+        align: Alignment.center,
+      ),
+    );
+    Widget scoreCell(int score, {required bool ruled}) => Container(
+      constraints: const BoxConstraints(minWidth: 24),
+      decoration: BoxDecoration(
+        color: _paperSheet,
+        border: ruled ? const Border(left: rule) : null,
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      alignment: Alignment.center,
+      child: Text('$score', maxLines: 1, softWrap: false, style: figures),
+    );
+    final home = homeColor ?? const Color(0xFF3B4250);
+    final away = awayColor ?? const Color(0xFF3B4250);
+    // Compact in the right-hand corner, as wide as it needs; too long for
+    // the room, it scales down whole.
+    return Align(
+      alignment: Alignment.centerRight,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerRight,
+        child: Container(
+          height: height,
+          decoration: BoxDecoration(
+            color: _paperSheet,
+            border: Border.all(color: _paperInk),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              kitCell(homeCode, home, homeReds),
+              Container(width: 1, color: _paperInk),
+              scoreCell(homeScore, ruled: false),
+              scoreCell(awayScore, ruled: true),
+              Container(width: 1, color: _paperInk),
+              kitCell(awayCode, away, awayReds),
+              Container(
+                constraints: BoxConstraints(
+                  minWidth: 40,
+                  maxWidth: clockMaxWidth,
+                ),
+                color: _paperInk,
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                // As wide as the minute needs, no wider.
+                child: Center(
+                  widthFactor: 1,
+                  child: _fit(
+                    Text(
+                      clock,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: mono.copyWith(
+                        fontSize: 12,
+                        color: live
+                            ? _paperSheet
+                            : _paperSheet.withValues(alpha: 0.7),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

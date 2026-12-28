@@ -1113,6 +1113,9 @@ class _PlayerRow extends StatelessWidget {
   /// Opens his page; null where players have none.
   final VoidCallback? onOpen;
 
+  /// The line under his name: positions, age, club and record.
+  static Key detailsKey(int playerId) => Key('squad.row.details.$playerId');
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -1197,32 +1200,60 @@ class _PlayerRow extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 2),
-                  Row(
-                    children: [
-                      // The positions he also plays: "LW" on the chip, "(LB)"
-                      // here.
-                      if (SecondaryTag.textOf(p) != null)
-                        Padding(
-                          padding: const EdgeInsetsDirectional.only(end: 6),
-                          child: SecondaryTag(p),
+                  // His positions, age and club first, the record after
+                  // them, wrapping to a line of its own when the row is too
+                  // narrow (a large text size): age and club used to be the
+                  // part squeezed out to nothing.
+                  LayoutBuilder(
+                    builder: (context, box) => Wrap(
+                      key: _PlayerRow.detailsKey(p.id),
+                      spacing: AppSpacing.sm,
+                      runSpacing: 2,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        ConstrainedBox(
+                          constraints: BoxConstraints(maxWidth: box.maxWidth),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              // The positions he also plays: "LW" on the
+                              // chip, "(LB)" here.
+                              if (SecondaryTag.textOf(p) != null)
+                                Padding(
+                                  padding: const EdgeInsetsDirectional.only(
+                                    end: 6,
+                                  ),
+                                  child: SecondaryTag(p),
+                                ),
+                              Flexible(
+                                child: Text(
+                                  l.squadAgeClub(p.age, clubName(l, p.club)),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: muted,
+                                ),
+                              ),
+                              if (p.clubStars > 0) ...[
+                                const SizedBox(width: 3),
+                                ClubStars(p.clubStars, size: 9),
+                              ],
+                            ],
+                          ),
                         ),
-                      Flexible(
-                        child: Text(
-                          l.squadAgeClub(p.age, clubName(l, p.club)),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: muted,
-                        ),
-                      ),
-                      if (p.clubStars > 0) ...[
-                        const SizedBox(width: 3),
-                        ClubStars(p.clubStars, size: 9),
+                        if (record.isNotEmpty)
+                          ConstrainedBox(
+                            constraints: BoxConstraints(
+                              maxWidth: box.maxWidth,
+                            ),
+                            child: Text(
+                              record,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: muted,
+                            ),
+                          ),
                       ],
-                      if (record.isNotEmpty) ...[
-                        const SizedBox(width: AppSpacing.sm),
-                        Text(record, maxLines: 1, style: muted),
-                      ],
-                    ],
+                    ),
                   ),
                   // An absence on a line of its own: "Red card · Back for: vs
                   // NOR (6 Jun)" does not fit beside the age and club on a

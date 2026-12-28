@@ -9,7 +9,7 @@ class AppLocalizationsDa extends AppLocalizations {
   AppLocalizationsDa([String locale = 'da']) : super(locale);
 
   @override
-  String get matchPreviewTitle => 'KAMPOPTAKT';
+  String get matchPreviewTitle => 'Kampoptakt';
 
   @override
   String get matchKickOff => 'Anspark';
@@ -18,10 +18,10 @@ class AppLocalizationsDa extends AppLocalizations {
   String get matchTactics => 'Taktik';
 
   @override
-  String get matchYourXi => 'DIN STARTOPSTILLING';
+  String get matchYourXi => 'Din startopstilling';
 
   @override
-  String get matchHeadToHead => 'OPGØRET MELLEM JER';
+  String get matchHeadToHead => 'Opgøret mellem jer';
 
   @override
   String matchCouldNotLoad(String error) {
@@ -66,16 +66,16 @@ class AppLocalizationsDa extends AppLocalizations {
   String get matchDossierTitle => 'Spejderrapport';
 
   @override
-  String get matchDossierForm => 'FORM';
+  String get matchDossierForm => 'Form';
 
   @override
   String get matchDossierNoGames => 'Ingen seneste kampe';
 
   @override
-  String get matchDossierKeyMen => 'NØGLESPILLERE';
+  String get matchDossierKeyMen => 'Nøglespillere';
 
   @override
-  String get matchDossierHowTheyPlay => 'SÅDAN SPILLER DE';
+  String get matchDossierHowTheyPlay => 'Sådan spiller de';
 
   @override
   String matchScoutFormation1(String formation) {
@@ -445,6 +445,21 @@ class AppLocalizationsDa extends AppLocalizations {
   String get settingsTextSizeLarger => 'Større';
 
   @override
+  String get settingsDateFormatTitle => 'Datoformat';
+
+  @override
+  String get settingsDateFormatBlurb => 'Dag eller måned først i datoer.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Automatisk';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Dag/Måned';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Måned/Dag';
+
+  @override
   String get settingsDrawStyleTitle => 'Lodtrækningsstil';
 
   @override
@@ -461,7 +476,16 @@ class AppLocalizationsDa extends AppLocalizations {
   String get matchPreviewAllMeetings => 'Alle opgør';
 
   @override
-  String get recordsMeetings => 'OPGØR';
+  String get recordsMeetings => 'Opgør';
+
+  @override
+  String get recordsResultWon => 'Sejr';
+
+  @override
+  String get recordsResultDrawn => 'Uafgjort';
+
+  @override
+  String get recordsResultLost => 'Nederlag';
 
   @override
   String get recordsLegends => 'LEGENDER';
@@ -2673,6 +2697,9 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get statsLongestWinless => 'Længste stime uden sejr';
+
+  @override
+  String get statsCurrentWinRun => 'Nuværende sejrsstime';
 
   @override
   String get statsCurrentRun => 'Nuværende ubesejrede stime';
@@ -5542,7 +5569,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Ingen nederlag i $count. Spørg enhver, der har trænet: det er den svære del.';
+    return '$count sejre i træk. Spørg enhver, der har trænet: det er den svære del.';
   }
 
   @override
@@ -5567,42 +5594,62 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '$count uden sejr nu. På et tidspunkt løber undskyldningerne tør.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'Det er $count i træk væk. Det er ikke et udsving længere.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count nederlag i træk. Nogen må stå til ansvar.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'Ingen sejre i $count. Man kan se det på, hvordan de spiller.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count uden sejr og de samme fejl hver uge.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count i træk. Hvad end der bliver prøvet, virker det ikke.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count på stribe. Det er en retning, ikke en dukkert.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '$count uden sejr nu. På et tidspunkt løber undskyldningerne tør.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'Ingen sejre i $count. Man kan se det på, hvordan de spiller.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count uden sejr og de samme fejl hver uge.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'Ingen sejre i $count, og ingen deroppe har sagt et ord.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Ubesejrede i $count kampe nu. Hold, der er svære at slå, er dem, der vinder noget.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Ingen nederlag i $count. Spørg enhver, der har trænet: det er den svære del.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count uden nederlag, men alt for mange uafgjorte til at blive revet med.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Ubesejrede i $count. At undgå nederlag er ikke det samme som at vinde.';
   }
 
   @override
@@ -6982,7 +7029,7 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get matchSoldOut => 'UDSOLGT';
+  String get matchSoldOut => 'Udsolgt';
 
   @override
   String matchAttendanceOf(String attendance, String capacity) {
@@ -6990,7 +7037,7 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get matchGroundTitle => 'STADION';
+  String get matchGroundTitle => 'Stadion';
 
   @override
   String get absenceInjured => 'Skadet';
@@ -7141,7 +7188,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get pressNoEffect => 'Ingen lægger vægt på det';
 
   @override
-  String get matchNeutralGround => 'NEUTRAL';
+  String get matchNeutralGround => 'Neutral';
 
   @override
   String get matchExtraTimeAhead => 'FORLÆNGET SPILLETID';
@@ -8335,6 +8382,12 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get tourDrawHostReveal => 'Og værten bliver…';
+
+  @override
+  String get hostDrawBidWon => 'Vores ansøgning vandt.';
+
+  @override
+  String get hostDrawBidLost => 'Vores ansøgning slog ikke til.';
 
   @override
   String get tourDrawHostCandidates => 'Kandidaterne i opløbet:';
@@ -9580,7 +9633,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get tacticsUndoLastChange => 'Fortryd sidste ændring';
 
   @override
-  String get matchStrengthTitle => 'HVAD FLYTTER HOLDET';
+  String get matchStrengthTitle => 'Hvad flytter holdet';
 
   @override
   String get strengthFactorFamiliarity => 'Indøvet formation';
@@ -10092,6 +10145,16 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String careerNationsCupSemi(String league) {
     return 'Division $league · Semifinalist';
+  }
+
+  @override
+  String careerNationsCupThird(String league) {
+    return 'Division $league · Tredjeplads';
+  }
+
+  @override
+  String careerNationsCupFourth(String league) {
+    return 'Division $league · Fjerdeplads';
   }
 
   @override
@@ -11622,9 +11685,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get campaignStars3Grudge => 'Og slå dem to gange';
 
   @override
-  String get campaignFree => 'Gratis';
-
-  @override
   String get campaignStart => 'Start';
 
   @override
@@ -11681,6 +11741,13 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get campaignVerdictContinue => 'Fortsæt';
+
+  @override
+  String get campaignVerdictKeepPlaying => 'Spil videre';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Forløbet flyttes til dine gemte spil og fortsætter som en normal karriere. Kampagnens mål tæller ikke længere.';
 
   @override
   String campaignProgressQualifying(String position) {
@@ -12963,15 +13030,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Nå semifinalen';
 
   @override
-  String get campaignSectionOneCycle => 'Én cyklus';
-
-  @override
-  String get campaignSectionShort => 'Nogle cyklusser';
-
-  @override
-  String get campaignSectionLong => 'Det lange seje træk';
-
-  @override
   String get campaignFilterAll => 'Alle';
 
   @override
@@ -12985,6 +13043,86 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Her er ingen kampagner endnu.';
+
+  @override
+  String get campaignNew => 'Ny';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Ikke-anerkendte nationer';
+
+  @override
+  String get campaignCategoryStory => 'Rigtige nationer, særlig historie';
+
+  @override
+  String get campaignFilterCategory => 'Kategori';
+
+  @override
+  String get campaignFilterLength => 'Længde';
+
+  @override
+  String get campaignFilterDifficulty => 'Sværhedsgrad';
+
+  @override
+  String get campaignFilterContinent => 'Kontinent';
+
+  @override
+  String get campaignFilterStatus => 'Status';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to cyklusser',
+      one: '$from–$to cyklus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ cyklusser',
+      one: '$count+ cyklus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kampagner',
+      one: '1 kampagne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Sortér: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Nyeste';
+
+  @override
+  String get campaignSortTitle => 'Navn';
+
+  @override
+  String get campaignSortLength => 'Korteste først';
+
+  @override
+  String get campaignContinueRun => 'Fortsæt';
+
+  @override
+  String get campaignFiltersClear => 'Nulstil filtre';
+
+  @override
+  String get campaignsAbout => 'Om kampagner';
 
   @override
   String campaignStarsEarned(int count) {
@@ -15606,6 +15744,28 @@ class AppLocalizationsDa extends AppLocalizations {
   String get editorPlayerClub => 'Klub';
 
   @override
+  String get editorPlayerHistory => 'Landsholdshistorik';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'De landskampe og mål, han allerede har, når en karriere starter. Han fortsætter derfra.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return '0 til $max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'Højst $max for disse landskampe';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: landskampe skal være 0 til $caps og mål 0 til $goals, højst $perCap pr. kamp';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'Klubløs';
 
   @override
@@ -17588,6 +17748,39 @@ class AppLocalizationsDa extends AppLocalizations {
       'Landstrænere vises efter næste sæsonskifte.';
 
   @override
+  String get mgrRankTab => 'Gennem tiden';
+
+  @override
+  String get mgrRankActive => 'Aktive';
+
+  @override
+  String get mgrRankColManager => 'Landstræner';
+
+  @override
+  String get mgrRankColPoints => 'P';
+
+  @override
+  String get mgrRankColPlayed => 'K';
+
+  @override
+  String get mgrRankColWinPct => 'Sejr %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'DIG #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Ingen landstrænere at rangere endnu.';
+
+  @override
+  String get mgrRankNoMedals => 'Ingen medaljer endnu.';
+
+  @override
+  String get mgrRankNote =>
+      'Rangeret efter medaljepoint vægtet efter turneringens prestige, derefter titler, sejrsprocent og kampe.';
+
+  @override
   String get editorSectionManagers => 'Landstrænere';
 
   @override
@@ -18837,6 +19030,45 @@ class AppLocalizationsDa extends AppLocalizations {
       'Én kamp i november hos værten for Oceania Cup om Oceaniens plads ved slutrunden. Taberen går videre til det interkontinentale playoff.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Oceaniens indledende runde: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Oceaniens fire lavest rangerede hold mødes i marts på ét spillested: semifinaler og tre dage senere finalen. Kun vinderen går videre til kvalifikationsgrupperne.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Finalen i den indledende runde, på samme spillested. Vinderen går videre til kvalifikationsgrupperne.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Oceaniens semifinale: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Én kamp i november hos værten for Oceania Cup og fire dage senere finalen. Finalens vinder går til slutrunden, taberen til det interkontinentale playoff.';
+
+  @override
+  String get qualLegendOfcSemis => 'Gul: på vej til Oceaniens semifinaler';
+
+  @override
+  String get tourCupDestOfcSemis => 'Oceaniens semifinaler';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Oceanien kvalificerer sig i tre runder. De fire lavest rangerede hold spiller en indledende runde; vinderen kommer med de øvrige i to grupper, hvor alle møder hinanden én gang. De to bedste i hver gruppe spiller semifinaler og finale over én kamp: vinderen går til slutrunden, taberen til det interkontinentale playoff.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Grupperne trækkes, når den indledende runde er vundet.';
+
+  @override
+  String get tourOfcFinalRound => 'Semifinaler og finale';
+
+  @override
   String get matchTinyFirstLeg => '1. kamp';
 
   @override
@@ -19287,6 +19519,83 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get ncRouteLegendWaiting =>
       'Den næste, hvis et hold foran falder fra denne vej';
+
+  @override
+  String get ncQueueProjection => 'Prognose';
+
+  @override
+  String get ncQueueFinal => 'Trukket';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'En prognose ud fra stillingen lige nu: den ændrer sig efter hver runde, til kvalifikationen slutter.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Kvalifikationen er slut, og playoff-lodtrækningen er foretaget: dette er deltagerne.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Pladser via Nations Cup: $count. De går først til dens gruppevindere, der hverken vinder deres kvalifikationsgruppe eller bliver toere, og derefter videre efter dens rangliste.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Pladser via Nations Cup: $count, efter de toere, der misser den direkte plads. De går først til dens bedste gruppevindere, der ikke er kvalificeret, og derefter videre efter dens rangliste.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Sti $path er Division ${league}s: først dens gruppevindere, der ikke er kvalificeret, så dens næstbedste hold, så de bedste fra divisionerne under.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'Division $league har ingen playoff-sti i denne cyklus.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'Ingen playoff-plads går via Nations Cup i denne cyklus.';
+
+  @override
+  String get ncQueueNoTables =>
+      'Den Nations Cup, der fører til denne playoff, har endnu ingen stillinger.';
+
+  @override
+  String get ncQueueGroupWinner => 'Vinder';
+
+  @override
+  String get ncQueueTagViaGroups => 'Via gruppe';
+
+  @override
+  String get ncQueueTagOut => 'Ude';
+
+  @override
+  String get ncQueueLegendHolds => 'Har en playoff-plads via Nations Cup';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Direkte kvalificeret eller vært: springes over, pladsen går videre';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'I playoffen via sin kvalifikationsgruppe: springes over';
+
+  @override
+  String get ncQueueLegendOtherPath =>
+      'I en anden divisions sti: springes over';
+
+  @override
+  String get ncQueueLegendOut => 'Bag pladserne, som det ser ud nu';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Gik glip';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: hvem der står i kø til playoff-pladserne, og hvor din nation står.';
+  }
 
   @override
   String get statsTabHistory => 'Historik';
@@ -19831,8 +20140,8 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'Født $year: inden for grænsen, der gælder hele cyklussen';
+  String callUpYouthOverAge(String team, String year) {
+    return 'Født $year: spilleberettiget for $team i hele cyklussen';
   }
 
   @override
@@ -20389,6 +20698,25 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get settingsPitchPlayersShirts => 'Trøjer';
+
+  @override
+  String get pitchReplay => 'Gentagelse';
+
+  @override
+  String get settingsAutoReplayLabel => 'Automatiske gentagelser';
+
+  @override
+  String get settingsAutoReplayOff => 'Fra';
+
+  @override
+  String get settingsAutoReplayGoals => 'Kun mål';
+
+  @override
+  String get settingsAutoReplayChances => 'Mål og store chancer';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Efter et mål eller en stor chance vises der altid en gentagelsesknap i nogle sekunder.';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {
@@ -21047,6 +21375,10 @@ class AppLocalizationsDa extends AppLocalizations {
   String get youthPromoteAction => 'Flyt til seniortruppen';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Akademispiller: er ikke med i seniorudtagelsen, før du flytter ham til seniortruppen (Statistik › Ungdomsudvikling).';
+
+  @override
   String get youthPromoteDone => 'I seniortruppen';
 
   @override
@@ -21527,6 +21859,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get studioBroadcastSeventies => 'Halvfjerdserne';
 
   @override
+  String get studioBroadcastPaper => 'Papir';
+
+  @override
   String get studioBroadcastApplied => 'I brug';
 
   @override
@@ -21992,6 +22327,14 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get historicPunditSurprise0 =>
       'Jeg skal være ærlig, det så jeg ikke komme. Jeg havde dem ude i kvartfinalen. Jeg har aldrig været gladere for at tage fejl.';
+
+  @override
+  String get historicPunditSurpriseSemis =>
+      'Jeg skal være ærlig, det så jeg ikke komme. Jeg havde dem ude i semifinalen. Jeg har aldrig været gladere for at tage fejl.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Jeg skal være ærlig, det så jeg ikke komme. Jeg havde dem på vej hjem længe før finalen. Jeg har aldrig været gladere for at tage fejl.';
 
   @override
   String get historicPunditSurprise1 =>
@@ -22486,7 +22829,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Trænerens tøj · Kortrammer · Din underskrift';
+      'Frisurer · Trænerens tøj · Kortrammer · Din underskrift';
 
   @override
   String get studioManagerCard => 'Dit trænerkort';
@@ -22494,6 +22837,39 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'På dit trænerkort og på delte billeder. Flaget for din nationalitet bliver altid stående.';
+
+  @override
+  String get studioManagerFace => 'Ansigt';
+
+  @override
+  String get studioFaceSkin => 'Hudfarve';
+
+  @override
+  String get studioFaceHair => 'Frisure';
+
+  @override
+  String get studioFaceHairColour => 'Hårfarve';
+
+  @override
+  String get studioFaceBrows => 'Øjenbryn';
+
+  @override
+  String get studioFaceEyes => 'Øjne';
+
+  @override
+  String get studioFaceNose => 'Næse';
+
+  @override
+  String get studioFaceMouth => 'Mund';
+
+  @override
+  String get studioFaceBeard => 'Skæg';
+
+  @override
+  String get studioFaceGlasses => 'Briller';
+
+  @override
+  String get studioFaceLines => 'Fregner og rynker';
 
   @override
   String get studioManagerOutfit => 'Tøj';
@@ -23222,7 +23598,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Spejderen rapporterer i år 2 af hver cyklus og nu og da igen i år 4, hvis naturaliseringskontoret er godt finansieret.';
+      'Spejderen rapporterer én gang i år 1 eller 2 af hver cyklus og nu og da igen i år 3 eller 4, hvis naturaliseringskontoret er godt finansieret.';
 
   @override
   String get natzScoutPotential => 'Potentiale';
@@ -23463,6 +23839,11 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String galaStatCleanSheets(int count) {
     return '$count RB';
+  }
+
+  @override
+  String galaStatAssists(int count) {
+    return '$count A';
   }
 
   @override
@@ -23850,6 +24231,69 @@ class AppLocalizationsDa extends AppLocalizations {
       'Denne gang vandt afstandene. Vejen ligger der stadig for dem, der kommer efter dig.';
 
   @override
+  String get campaignKiribatiTitle => 'Fregatfuglene';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Kiribati, som verdensforbundet aldrig har optaget, bliver medlem af Oceanien med en trup af amatører fra atollerne, i femogtyve cyklusser';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Treogtredive atoller spredt langs ækvator, knap 800 kvadratkilometer land og et helt ocean omkring dem. Kiribati har spillet fodbold i årtier, men kun ved Stillehavsøernes egne lege: verdensforbundet har aldrig optaget landet. Nu åbner Oceanien døren. Truppen er fiskere, lærere og sømænd hjemme på orlov, og hjemmekampene spilles i Bairiki, et stenkast fra lagunen. Femogtyve cyklusser til at vinde en første officiel kamp, nå Oceanien Cup og en dag gå videre fra gruppen dér.';
+
+  @override
+  String get campaignKiribatiGoal => 'Giv Kiribati dets første officielle sejr';
+
+  @override
+  String get campaignStars1Kiribati => 'Vind en første officiel kamp';
+
+  @override
+  String get campaignStars2Kiribati => 'Kvalificer dig til en Oceanien Cup';
+
+  @override
+  String get campaignStars3Kiribati =>
+      'Gå videre fra gruppen ved en Oceanien Cup';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'På hver atol fra Tarawa til Kiritimati blev der skruet helt op for radioerne. Fregatfuglene har lettet.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Havet er stort, og vejen var lang. Den næste generation sætter sejl, hvor du slap.';
+
+  @override
+  String get campaignBaliTitle => 'Gudernes ø';
+
+  @override
+  String get campaignBaliTwist =>
+      'Bali, en indonesisk provins, som udenlandske investorer har pumpet penge i, træder ind i Asien i ti cyklusser';
+
+  @override
+  String get campaignBaliIntro =>
+      'Templer, risterrasser og surf. Bali er Indonesiens mest kendte ø, men har aldrig haft sit eget hold. Nu træder den ind i Asien ved siden af Indonesien, lidt svagere end landsholdet, og udenlandske investorer har pumpet penge i forbundet. Akademiet og kontorerne starter på niveau 3, hvor et hold med dens placering ville starte på 2. Gaven varer dog ikke evigt: en bygning uden midler forfalder som alle andre. Hjemmekampene spilles i Gianyar, under vulkanerne. Ti cyklusser til at vinde det sydøstasiatiske mesterskab, nå et VM og vinde det asiatiske mesterskab.';
+
+  @override
+  String get campaignBaliGoal => 'Giv Bali et sydøstasiatisk mesterskab';
+
+  @override
+  String get campaignStars1Bali => 'Vind et sydøstasiatisk mesterskab';
+
+  @override
+  String get campaignStars2Bali => 'Nå en VM-slutrunde';
+
+  @override
+  String get campaignStars3Bali => 'Vind et asiatisk mesterskab';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'Fra Denpasar til Singaraja spillede gamelanen til langt ud på natten. Gudernes ø har sine helte.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'Investorernes penge er brugt, og øen venter stadig. Det næste hold begynder fra det, du byggede.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours timer i luften før kampen';
   }
@@ -23904,6 +24348,46 @@ class AppLocalizationsDa extends AppLocalizations {
   String get studioCardsResetFace => 'Nulstil';
 
   @override
+  String get studioCardsSignature => 'Underskrift';
+
+  @override
+  String get studioCardsSignatureNone => 'Ingen';
+
+  @override
+  String get studioCardsSignatureLeft => 'Venstre';
+
+  @override
+  String get studioCardsSignatureCentre => 'Midte';
+
+  @override
+  String get studioCardsSignatureRight => 'Højre';
+
+  @override
+  String get studioCardsTeamCard => 'Holdkort';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Din nation ved en slutrunde på et kort på tværs: værternes stadion, de elleve og vejen indtil nu.';
+
+  @override
+  String get studioCardsTeamOpen => 'Lav holdkort';
+
+  @override
+  String get studioCardsTeamChampionship => 'Slutrunde';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Startellever';
+
+  @override
+  String get studioCardsTeamStillIn => 'Stadig med';
+
+  @override
+  String get studioCardsTeamOut => 'Slået ud';
+
+  @override
+  String get studioCardsTeamCoach => 'Træner';
+
+  @override
   String get studioCardsFlip => 'Vend';
 
   @override
@@ -23953,6 +24437,588 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'en kamp, der endnu ikke er trukket lod om';
+
+  @override
+  String get shirtNumberTitle => 'Trøjenummer';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Vælg et ledigt nummer, eller et optaget for at bytte med spilleren, der har det.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Trøjenummer $number';
+  }
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Årets landstræner $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return '$name ($nation) er kåret som årets landstræner $year: ingen landstræner havde et bedre år.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Du er kåret som årets landstræner $year. Ingen landstræner havde et bedre år.';
+  }
+
+  @override
+  String get galaCatManager => 'Årets landstræner';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titler',
+      one: '1 titel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return '$places pladser op på ranglisten';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points p.';
+  }
+
+  @override
+  String get coachYourVote => 'Din stemme';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Din stemme: $points p.';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Din stemmeseddel til årets spiller $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Som en af verdens landstrænere har du en stemme. Vælg din top tre: 5, 3 og 1 point.';
+
+  @override
+  String get ballotCast => 'Afgiv stemme';
+
+  @override
+  String get ballotSkip => 'Stem ikke';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Bliv kåret som årets landstræner ved gallaen ved årets afslutning.';
+
+  @override
+  String get compSouthAsiaCup => 'Den sydasiatiske pokal';
+
+  @override
+  String get matchTinySouthAsia => 'Sydasien';
+
+  @override
+  String get tourZoneSouthAsia => 'SYDASIEN';
+
+  @override
+  String get compEastAsiaCup => 'Den østasiatiske pokal';
+
+  @override
+  String get compCentralAsiaCup => 'Den centralasiatiske pokal';
+
+  @override
+  String get matchTinyEastAsia => 'Østasien';
+
+  @override
+  String get matchTinyCentralAsia => 'Centralas.';
+
+  @override
+  String get tourZoneEastAsia => 'ØSTASIEN';
+
+  @override
+  String get tourZoneCentralAsia => 'CENTRALASIEN';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return 'I har vundet turneringen $cup og sluttede øverst i slutrunden foran $opponent.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'Play-in';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Liga $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Direkte i kvartfinalen';
+
+  @override
+  String get tourNaSwissNote =>
+      'Grupper på seks: hvert hold spiller fire kampe, to hjemme og to ude. De to bedste går i kvartfinalen, nummer fem og seks rykker ned.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Liga $letter-finalerne';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Rangliste';
+
+  @override
+  String get tourNaRankingTitle => 'Nordamerikas rangliste';
+
+  @override
+  String get tourNaRankingNote =>
+      'Regionens egen rangliste over alle medlemmer, associerede inklusive: fire års resultater, vægtet efter hvad der stod på spil og hvor nye de er. Den afgør Nations Cuppens ligaer, seedninger og Liga A\'s fire seedede hold samt mesterskabets indledende runde.';
+
+  @override
+  String get tourNaAssociate => 'Associeret';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Nummer fem og seks i Liga A mod Liga C\'s vindere og bedste toer. Vinderne går til mesterskabets indledende runde.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Lodtrækningens seedninger følger Nordamerikas rangliste.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'To kampe mod $opponent i november. Vinderen når Final Four i marts og går direkte til $finals; taberen går til den indledende runde.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, play-in: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'To kampe mod $opponent i november. Vinderen går til den indledende runde af $finals; for taberen slutter vejen her.';
+  }
+
+  @override
+  String get youthPyramidSortPromise => 'Løfte';
+
+  @override
+  String get youthPyramidFilters => 'Filtre';
+
+  @override
+  String get youthPyramidAnyStars => 'Ethvert potentiale';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Stjerner: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Gennembrud';
+
+  @override
+  String get youthPyramidWatchedOnly => 'På min overvågningsliste';
+
+  @override
+  String get youthPyramidClearFilters => 'Ryd filtre';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Ingen på dette niveau matcher de filtre.';
+
+  @override
+  String get youthPyramidAscending => 'Stigende';
+
+  @override
+  String get youthPyramidDescending => 'Faldende';
+
+  @override
+  String get scheduleYouthCompU21 => 'Kontinentalt U21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Kontinentalt U19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'U20-VM';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Billetindtægter fra $count hjemmekampe',
+      one: 'Billetindtægt fra 1 hjemmekamp',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Udgifter til kampdage';
+
+  @override
+  String get hubStadiumUpkeep => 'Vedligehold af stadionerne';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Loftet ved $cap, en femtedel af den centrale støtte';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Omkring $amount pr. kamp går til forbundet; resten af billetindtægten betaler afviklingen. Vedligeholdet af stadionerne trækkes fra ved cyklussens slutning.';
+  }
+
+  @override
+  String st2NetToFederation(String amount) {
+    return '$amount til forbundet';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Falder fra niveau $level: afdelingens budget mangler $amount denne cyklus for at holde det';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'For at byde alene:';
+
+  @override
+  String get regionalBidSectionTitle => 'Værtskab for regionale cups';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Ansøgninger åbner $date.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Ansøgninger er åbne til $date.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'Værten offentliggøres $date.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'Cuppens medlemmer skiftes til at være vært, og den næste i rækken er vært, medmindre en ansøgning vinder retten. Dine stadioner giver dig en startchance, og penge øger den. Indsatsen betales nu, uanset om du vinder.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Vinder du, spilles cuppen på dine stadioner: dine kampe på hjemmebane, et engangstilskud på $amount med det samme og billetindtægterne fra alle kampe, når cuppen er slut.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Vinder du, er du vært sammen med $nation: din del af tilskuddet, $amount, med det samme og halvdelen af billetindtægterne, når cuppen er slut.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Denne cup har før været afholdt af to naboer sammen. Søg med et andet medlem: begge landes stadioner tæller, og vinder I, er begge værter.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Ansøgning vundet. Værter: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Ansøgning tabt. Værter: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'Det er din tur i rotationen: du er vært for denne udgave.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'Cuppen spilles på vores stadioner, og vi spiller vores kampe på hjemmebane. Et engangstilskud for værtskabet på $amount er nu i forbundets midler, og billetindtægterne følger, når cuppen er slut.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts afholder cuppen sammen, og vi spiller vores kampe på hjemmebane. Vores del af værtstilskuddet, $amount, er nu i forbundets midler, og vores halvdel af billetindtægterne følger, når cuppen er slut.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Værtsindtægter: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Afviklede kampe: $count. Billetindtægter til forbundet: $amount.';
+  }
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Sommerlegene';
+
+  @override
+  String get summerGamesGold => 'Guld';
+
+  @override
+  String get summerGamesSilver => 'Sølv';
+
+  @override
+  String get summerGamesBronze => 'Bronze';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Sommerlegene $year: medaljerne';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Sommerlegene $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Guld: $gold. Sølv: $silver. Bronze: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Lodtrækning til Sommerlegene';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: seksten U23-hold i fire grupper';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad => 'Udtag truppen til Sommerlegene';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'U23-spillere og højst $max overårige, 18 i alt';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Overårige: $count af $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Overårig';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Højst $max overårige spillere.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Sommerlegenes fodboldturnering: hvert fjerde år, 16 U23-hold med højst $max overårige spillere hver. Den tæller ikke med på verdensranglisten.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Fodbold ved Sommerlegene er slået fra i denne karriere. Slå det til under Indstillinger: det starter fra næste cyklus.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Fodbold ved Sommerlegene starter fra næste cyklus.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Værtslandet og de bedste hold fra de kontinentale U21-mesterskaber $year kvalificerer sig.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Udtag truppen';
+
+  @override
+  String get summerGamesNotQualified =>
+      'Dit hold kvalificerede sig ikke til denne udgave.';
+
+  @override
+  String get summerGamesNoHistory => 'Der er endnu ikke spillet nogen udgave.';
+
+  @override
+  String get settingsCareerHeading => 'Denne karriere';
+
+  @override
+  String get settingsGameHeading => 'Spilindstillinger';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Vis statistik på stemmesedler til priser';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Landskampe, mål, assists og rent bur fra prisåret ved hver nomineret.';
+
+  @override
+  String get settingsSummerGamesTitle => 'Fodbold ved Sommerlegene';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'En U23-turnering hvert fjerde år, to år efter verdensmesterskabet. En ændring gælder fra næste cyklus.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'Samlet $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'Samlet';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return '1. kamp $score';
+  }
+
+  @override
+  String get matchTieRule =>
+      'Lige samlet: forlænget spilletid, så straffespark';
+
+  @override
+  String matchTieThrough(String code) {
+    return '$code går videre';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return '$code går videre på straffe $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return '$code går videre efter forlænget spilletid';
+  }
+
+  @override
+  String get studioCardsTourEdition => 'Turneringsudgave';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'Én spiller ved én slutrunde: hans kampe, hans mål og hvor langt landet nåede.';
+
+  @override
+  String get studioCardsMakeCard => 'Lav et kort';
+
+  @override
+  String get studioCardsTourNone => 'Ingen slutrunde endnu';
+
+  @override
+  String get studioCardsTourTournament => 'Turnering';
+
+  @override
+  String get studioCardsTourApps => 'Kampe';
+
+  @override
+  String get studioCardsTourRating => 'Karakter';
+
+  @override
+  String get studioCardsTourBestMatch => 'Bedste kamp';
+
+  @override
+  String get studioCardsTourAtTournament => 'Ved turneringen';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'Turneringens spiller';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count turneringer',
+      one: '1 turnering',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'Hele hans landsholdskarriere på ét kort.';
+
+  @override
+  String get studioCardsTourFinish => 'Placering';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Udbyg: fra $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min til $max pladser';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats pladser';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Byggetid';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: opfylder kravet om $seats+ til finalen';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: opfylder kravet om $seats+ til en semifinale';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: opfylder kravet om $seats+ til et værtsstadion';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: under de $seats, et værtsstadion skal have';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'En almindelig kvalifikationskamp trækker omkring $crowd: cirka $percent % fyldt';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'For stort til publikum: under tre fjerdedele fyldt løfter tribunerne holdet mindre, og tomme pladser koster stadig vedligehold.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count uden sejr og de samme fejl hver uge.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count i træk. Hvad end der bliver prøvet, virker det ikke.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count på stribe. Det er en retning, ikke en dukkert.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Ingen sejre i $count, og ingen deroppe har sagt et ord.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Fire niveauer: lagkasse 1 og 2, 3 og 4, 5 og 6, 7 og 8. Hvert hold møder én modstander fra hvert niveau.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'To grupper á otte i fire niveauer (lagkasse 1 og 2, 3 og 4, 5 og 6, 7 og 8): hvert hold møder én modstander fra hvert niveau, fire kampe. De fire bedste i hver gruppe går videre til kvartfinalerne; der spilles ingen bronzekamp.';
 
   @override
   String get settingsFullscreenTitle => 'Fuld skærm';

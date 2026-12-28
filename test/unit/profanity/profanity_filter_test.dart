@@ -362,7 +362,8 @@ void main() {
     // another: refused in a name, expected in that language's own copy.
     const everyday = {
       // Croatian "puta": times ("deset puta").
-      'hr': {'puta'},
+      // And "ždrijebano": drawn.
+      'hr': {'puta', 'ždrijebano'},
       // Polish "paska": of the bar ("styl paska wyniku"); Finnish slang.
       'pl': {'paska'},
     };

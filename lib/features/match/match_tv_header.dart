@@ -145,8 +145,14 @@ class MatchTvHeader extends StatefulWidget {
     this.awayName,
     this.homeReds = 0,
     this.awayReds = 0,
+    this.aggregate,
     super.key,
   });
+
+  /// A second leg's aggregate so far ("AGG 3–2"), on the phone bug's tab
+  /// under the score plate, drawn at the bar's scale; null for any other
+  /// match. The header grows by the tab's room ([heightFor]).
+  final String? aggregate;
 
   /// Each side's red cards so far, marked on the bar beside its name.
   final int homeReds;
@@ -195,6 +201,17 @@ class MatchTvHeader extends StatefulWidget {
       _bugHeight +
       AppSpacing.sm +
       _stripHeight;
+
+  /// The room the aggregate's tab takes under the bar, at the bar's scale.
+  static const double _tabRoom =
+      MatchAggregateTab.height * _bugHeight / _ScoreBug.barHeight;
+
+  /// The header's height with or without a second leg's aggregate tab.
+  static double heightFor({required bool aggregate}) =>
+      aggregate ? height + _tabRoom : height;
+
+  /// This header's height.
+  double get heightNow => heightFor(aggregate: aggregate != null);
 
   @override
   State<MatchTvHeader> createState() => _MatchTvHeaderState();
@@ -292,6 +309,12 @@ class _MatchTvHeaderState extends State<MatchTvHeader> {
     // header's: the same bug, every detail in proportion, across the
     // header's full width (its sides take the room, the score and the clock
     // keep their size).
+    final aggregate = w.aggregate;
+    final plateLink =
+        aggregate != null &&
+            BroadcastLook.of(context) == BroadcastBugStyle.modern
+        ? LayerLink()
+        : null;
     Widget bug(double width) {
       const scale = MatchTvHeader._bugHeight / _ScoreBug.barHeight;
       return SizedBox(
@@ -302,6 +325,7 @@ class _MatchTvHeaderState extends State<MatchTvHeader> {
             width: width / scale,
             height: _ScoreBug.barHeight,
             child: _ScoreBugBar(
+              plateLink: plateLink,
               homeCode: w.homeCode,
               awayCode: w.awayCode,
               homeName: w.homeName,
@@ -374,7 +398,36 @@ class _MatchTvHeaderState extends State<MatchTvHeader> {
               children: [
                 SizedBox(height: MatchTvHeader._groundHeight, child: w.ground),
                 const SizedBox(height: AppSpacing.sm),
-                bug(c.maxWidth),
+                if (aggregate == null)
+                  bug(c.maxWidth)
+                else
+                  // The tab hung under the plate, the phone's own at the
+                  // bar's scale (through the link it takes the bar's
+                  // transform); a Studio style's bar has no plate, so there
+                  // it hangs from the middle at its own size.
+                  SizedBox(
+                    height: MatchTvHeader._bugHeight + MatchTvHeader._tabRoom,
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        bug(c.maxWidth),
+                        Positioned(
+                          top: MatchTvHeader._bugHeight,
+                          left: 0,
+                          right: plateLink == null ? 0 : null,
+                          child: plateLink == null
+                              ? Center(child: MatchAggregateTab(aggregate))
+                              : CompositedTransformFollower(
+                                  link: plateLink,
+                                  showWhenUnlinked: false,
+                                  targetAnchor: Alignment.bottomCenter,
+                                  followerAnchor: Alignment.topCenter,
+                                  child: MatchAggregateTab(aggregate),
+                                ),
+                        ),
+                      ],
+                    ),
+                  ),
                 const SizedBox(height: AppSpacing.sm),
                 SizedBox(
                   height: MatchTvHeader._stripHeight,

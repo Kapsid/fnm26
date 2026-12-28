@@ -16,7 +16,6 @@ import 'package:fnm/domain/services/federation/stadiums2/venue_choice.dart';
 import 'package:fnm/domain/services/match/match_atmosphere.dart';
 import 'package:fnm/features/federation/investment_editor.dart';
 import 'package:fnm/features/federation/stadiums2/stadium_widgets.dart';
-import 'package:fnm/features/federation/stadiums2/venue_planner_screen.dart';
 import 'package:fnm/features/federation/stadiums2_providers.dart';
 import 'package:fnm/features/match/atmosphere_line.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -524,103 +523,4 @@ class VenueStats extends StatelessWidget {
       ),
     ],
   );
-}
-
-/// A home match's ground in the match preview, compact and read-only: where
-/// it is set to be played and the crowd expected there, with a small
-/// "Change" to the venue planner (the one place the venue is decided).
-///
-/// Drawn for every home match of the manager's nation that is not a neutral
-/// finals, friendlies included; never for a youth side. Nothing is drawn
-/// while it loads, with the flag off, or when there is no home match to
-/// place.
-class HomeVenueCard extends ConsumerWidget {
-  const HomeVenueCard({
-    required this.careerId,
-    this.fixtureId,
-    this.onChanged,
-    super.key,
-  });
-
-  static const Key cardKey = Key('stadiums2.venue.card');
-  static const Key changeKey = Key('stadiums2.venue.entry');
-
-  final int careerId;
-
-  /// The fixture, or null for the next home match.
-  final int? fixtureId;
-
-  /// Runs once the manager is back from the planner.
-  final VoidCallback? onChanged;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = AppLocalizations.of(context);
-    final v = ref
-        .watch(venueOptionsProvider((careerId: careerId, fixtureId: fixtureId)))
-        .valueOrNull;
-    if (v == null || v.options.isEmpty) return const SizedBox.shrink();
-    final o =
-        v.options.where((o) => o.ground.ref == v.current).firstOrNull ??
-        v.options.first;
-    final fill = o.demand.fill;
-    Future<void> change() async {
-      await openVenuePlanner(context, careerId, fixtureId: v.fixture.id);
-      onChanged?.call();
-    }
-
-    return StadiumCard(
-      key: cardKey,
-      padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 4, 8),
-      child: Row(
-        children: [
-          const Icon(
-            Icons.stadium_rounded,
-            size: 20,
-            color: AppColors.primary,
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l.st2VenueCardTitle.toUpperCase(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: stadiumOverline,
-                ),
-                Text(
-                  o.ground.stadium.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.titleMedium.copyWith(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                Text(
-                  l.st2VenueCardExpected(
-                    formatSeats(l, o.demand.crowd),
-                    percentOf(fill),
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.labelSmall.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: StadiumColors.ofFill(fill),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          TextButton(
-            key: changeKey,
-            onPressed: () => unawaited(change()),
-            child: Text(l.st2Change),
-          ),
-        ],
-      ),
-    );
-  }
 }

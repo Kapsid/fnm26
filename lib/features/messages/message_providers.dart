@@ -21,9 +21,12 @@ import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/continental_edition_years.dart';
+import 'package:fnm/domain/services/competition/host_bid_news.dart';
+import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
@@ -399,7 +402,68 @@ class MessageService {
           .firstOrNull;
       int opponentOf(Fixture f) =>
           f.homeNationId == me ? f.awayNationId : f.homeNationId;
-      if (await NaCupQualifying.isOn(comp, careerId, cycle, 1)) {
+      // The cup on the real 2026-27 shape (see NaNationsCup): its
+      // quarter-finals and its Play-In, both in November.
+      final na27 = await NaNationsCup.isOn(comp, careerId, cycle, 0);
+      if (na27) {
+        final qf = mineOf(
+          await comp.fixturesByRound(
+            careerId,
+            NaNationsCup.qfLeg1,
+            kind: CompetitionKind.nationsLeague,
+            confederation: Confederation.northAmerica,
+          ),
+          NaNationsCup.qfLeg1,
+        );
+        final key = 'naqf:$cycle';
+        if (qf != null && !existing.contains(key)) {
+          drafts.add(
+            _Draft(
+              key,
+              'draw',
+              MsgText(MsgKey.newsNaQfTitle, [
+                const MsgComp(NationsCups.northAmerica),
+                nameOf(opponentOf(qf)),
+              ]),
+              MsgText(MsgKey.newsNaQfNovemberBody, [
+                nameOf(opponentOf(qf)),
+                await contEdition(edition: 1),
+              ]),
+              qf.date.year,
+              1,
+            ),
+          );
+        }
+        final playIn = mineOf(
+          await comp.fixturesByRound(
+            careerId,
+            NaNationsCup.playInLeg1,
+            kind: CompetitionKind.nationsLeague,
+            confederation: Confederation.northAmerica,
+          ),
+          NaNationsCup.playInLeg1,
+        );
+        final playInKey = 'napi:$cycle';
+        if (playIn != null && !existing.contains(playInKey)) {
+          drafts.add(
+            _Draft(
+              playInKey,
+              'draw',
+              MsgText(MsgKey.newsNaPlayInTitle, [
+                const MsgComp(NationsCups.northAmerica),
+                nameOf(opponentOf(playIn)),
+              ]),
+              MsgText(MsgKey.newsNaPlayInBody, [
+                nameOf(opponentOf(playIn)),
+                await contEdition(edition: 1),
+              ]),
+              playIn.date.year,
+              1,
+            ),
+          );
+        }
+      }
+      if (!na27 && await NaCupQualifying.isOn(comp, careerId, cycle, 1)) {
         final qf = mineOf(
           await comp.fixturesByRound(
             careerId,
@@ -991,6 +1055,11 @@ class MessageService {
     const capTiers = [25, 50, 100, 150];
     const goalTiers = [10, 25, 50, 75, 100];
     final milestoneYear = career.inGameDate.year;
+    // A mark a man had already passed when the career began (the history
+    // his world gave him) is no news: only the ones he reaches in it.
+    final before = await _ref
+        .read(worldPackRepositoryProvider)
+        .startingHistory(careerId);
     final caps = await comp.nationTopAppearances(
       careerId,
       career.nationId,
@@ -998,7 +1067,7 @@ class MessageService {
     );
     for (final c in caps) {
       for (final t in capTiers) {
-        if (c.games < t) continue;
+        if (c.games < t || (before[c.playerId]?.caps ?? 0) >= t) continue;
         final key = 'mile:caps:${c.playerId}:$t';
         if (existing.contains(key)) continue;
         final name = await playerName(c.playerId);
@@ -1021,7 +1090,7 @@ class MessageService {
     );
     for (final s in scorers) {
       for (final t in goalTiers) {
-        if (s.goals < t) continue;
+        if (s.goals < t || (before[s.playerId]?.goals ?? 0) >= t) continue;
         final key = 'mile:goals:${s.playerId}:$t';
         if (existing.contains(key)) continue;
         final name = await playerName(s.playerId);
@@ -1645,6 +1714,11 @@ class MessageService {
         year: d.year,
       );
     }
+    // A hosting bid's result held behind its host reveal (see
+    // [HostBidNews]) is filed again once the reveal has come, as news of
+    // the day: newest in the inbox, after the host news it follows, and
+    // popped like it.
+    await _releaseHostBidNews(comp, careerId, cycle, career.inGameDate.year);
   }
 
   /// Where [nationId] stood once the [cycle] World Championship was over.
@@ -1795,6 +1869,30 @@ String? _newcomerReport(
   ];
   if (rows.isEmpty) return null;
   return encodeSquadDevReport(rows, note: note);
+}
+
+/// Files again each of [cycle]'s hosting bid results whose host reveal has
+/// come (see [HostBidNews.releasable]), dated [year], and marks it shown. A
+/// cycle with no result held reads one mark per tournament.
+Future<void> _releaseHostBidNews(
+  CompetitionRepository comp,
+  int careerId,
+  int cycle,
+  int year,
+) async {
+  for (final c in HostBidComp.values) {
+    if (!await comp.hasWatchedDraw(careerId, cycle, HostBidNews.dueKind(c))) {
+      continue;
+    }
+    final marks = {
+      HostBidNews.dueKind(c),
+      for (final k in [HostBidNews.shownKind(c), ...HostBidNews.releasedBy(c)])
+        if (await comp.hasWatchedDraw(careerId, cycle, k)) k,
+    };
+    if (!HostBidNews.releasable(marks).contains(c)) continue;
+    await comp.refileMessage(careerId, HostBidNews.key(c, cycle), year);
+    await comp.markDrawWatched(careerId, cycle, HostBidNews.shownKind(c));
+  }
 }
 
 final Provider<MessageService> messageServiceProvider =

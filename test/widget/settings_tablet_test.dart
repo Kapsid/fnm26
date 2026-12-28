@@ -180,6 +180,18 @@ void _expectButtonsLive(WidgetTester tester) {
   );
 }
 
+/// The language tile, below the fold of the middle column's list.
+Future<void> _tapLanguage(WidgetTester tester) async {
+  final tile = find.byKey(const Key('settings-language-tile'));
+  await tester.dragUntilVisible(
+    tile,
+    find.byKey(MatchViewCard.cardKey),
+    const Offset(0, -120),
+  );
+  await settle(tester);
+  await tester.tap(tile);
+}
+
 void main() {
   for (final size in kTabletSizes) {
     testWidgets('the game left, the data right, $size', (tester) async {
@@ -231,13 +243,34 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('the Game settings close the left column, and the ballot '
+      "stats switch writes the phone's setting", (tester) async {
+    final save = await _open(tester, kTabletSize);
+    await tester.scrollUntilVisible(
+      find.byKey(GameSettingsCard.ballotStatsKey),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await settle(tester);
+    final heading = tester.getRect(find.byKey(GameSettingsCard.headingKey));
+    final date = tester.getRect(find.byType(DateFormatCard));
+    expect(heading.top, greaterThan(date.bottom));
+    expect(heading.left, date.left);
+    expect(save.container.read(ballotStatsProvider), isTrue);
+    await tester.tap(find.byKey(GameSettingsCard.ballotStatsKey));
+    await settle(tester);
+    expect(save.container.read(ballotStatsProvider), isFalse);
+    expect((await _prefs(tester)).getBool(kBallotStatsPrefKey), isFalse);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('the language dialog closes itself and the choice is kept', (
     tester,
   ) async {
     final save = await _open(tester, kTabletSize);
     expect((await _prefs(tester)).getString('settings.locale'), isNull);
     expect(save.container.read(localeProvider), isNull);
-    await tester.tap(find.byKey(const Key('settings-language-tile')));
+    await _tapLanguage(tester);
     await settle(tester);
     // On a tablet the picker is a root dialog.
     expect(find.byType(Dialog), findsOneWidget);
@@ -257,7 +290,7 @@ void main() {
     expect(save.container.read(localeProvider), isNull);
     expect(find.byKey(SettingsScreen.tabletLayoutKey), findsOneWidget);
     expect(find.text(enL.homeSettings), findsOneWidget);
-    await tester.tap(find.byKey(const Key('settings-language-tile')));
+    await _tapLanguage(tester);
     await settle(tester);
     await tester.tap(find.byKey(const Key('language-option-cs')));
     await settle(tester);
@@ -268,6 +301,17 @@ void main() {
     expect(find.byKey(SettingsScreen.tabletLayoutKey), findsOneWidget);
     expect(find.byType(FullScreenPhoneFrame), findsNothing);
     expect(find.text(cs.homeSettings), findsOneWidget);
+    // Back up to the top of the middle column.
+    await tester.dragUntilVisible(
+      find.text(cs.settingsSoundHapticsTitle),
+      find
+          .ancestor(
+            of: find.byKey(const Key('settings-language-tile')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+      const Offset(0, 120),
+    );
     expect(find.text(cs.settingsSoundHapticsTitle), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });

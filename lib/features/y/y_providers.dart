@@ -11,8 +11,10 @@ import 'package:fnm/core/util/sponsor_label.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/repositories/world_pack_repository.dart';
 import 'package:fnm/data/seed/frozen_name_pools_v6.dart';
+import 'package:fnm/data/seed/frozen_name_pools_v7.dart';
 import 'package:fnm/data/seed/real_internationals.dart';
 import 'package:fnm/data/seed/real_internationals_v7.dart';
+import 'package:fnm/data/seed/real_internationals_v8.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
@@ -21,7 +23,7 @@ import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/repositories/player_repository.dart'
-    show namePoolsV7Kind;
+    show namePoolsV7Kind, namePoolsV8Kind;
 import 'package:fnm/domain/services/achievements/board_satisfaction.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/continental_edition_years.dart';
@@ -405,6 +407,19 @@ Future<YTimeline> _feedOf(
   final scorers = await comp.scorersByFixture(careerId, career.nationId);
   final playerRepo = ref.watch(playerRepositoryProvider);
   final aging = CareerService.agingYears(career);
+  // Each man read once: the same scorer heads result after result, and an
+  // identity read is several queries. Every read below asks with the same
+  // arguments, so a kept answer is the answer the next read would give.
+  final playersRead = <int, Player?>{};
+  Future<Player?> playerById(int id) async {
+    if (playersRead.containsKey(id)) return playersRead[id];
+    return playersRead[id] = await playerRepo.byId(
+      id,
+      agingYears: aging,
+      saveSeed: career.rngSeed,
+      careerId: career.id,
+    );
+  }
 
   // What happened on the pitch, match by match: the sendings-off the
   // press room can also see. Each belongs to the date it happened on, not
@@ -419,13 +434,17 @@ Future<YTimeline> _feedOf(
   // keeps only the end of the story, so without the goal minutes the feed
   // cannot tell a comfortable win from a match that was two down at the
   // break — which is the one afternoon the country talks about for years.
-  final timeline = await comp.goalTimeline(careerId);
+  // Only the nation's own matches are looked up (the results above are
+  // its fixtures), so only theirs are read, not every goal of the world.
+  final timeline = await comp.goalTimeline(
+    careerId,
+    forNations: {career.nationId},
+  );
 
   // Oldest first, so a streak counts the matches BEFORE it.
   final chronological = judged.reversed.toList();
   final meetings = <String, int>{};
-  var wins = 0;
-  var losses = 0;
+  var runs = noRuns;
   final contexts = <YContext>[];
   final incidentPosts = <YPost>[];
   final standingsSoFar = <ResultStanding>[];
@@ -433,10 +452,13 @@ Future<YTimeline> _feedOf(
   // can be toned by what was known on its own day.
   final datedStandings = <({DateTime date, ResultStanding standing})>[];
   for (final j in chronological) {
-    final won = j.scored > j.conceded;
-    final lost = j.scored < j.conceded;
-    wins = won ? wins + 1 : 0;
-    losses = lost ? losses + 1 : 0;
+    // The runs, read as the stats screen reads them: a tie settled on
+    // penalties is won or lost there, not drawn (see [nextRuns]).
+    runs = nextRuns(
+      runs,
+      won: j.shootoutWon ?? j.scored > j.conceded,
+      lost: j.shootoutWon == null ? j.scored < j.conceded : !j.shootoutWon!,
+    );
     final met = meetings.update(
       j.opponent,
       (v) => v + 1,
@@ -452,12 +474,7 @@ Future<YTimeline> _feedOf(
       final best = byPlayer.entries.reduce(
         (a, b) => b.value > a.value ? b : a,
       );
-      final p = await playerRepo.byId(
-        best.key,
-        agingYears: aging,
-        saveSeed: career.rngSeed,
-        careerId: career.id,
-      );
+      final p = await playerById(best.key);
       if (p != null) {
         scorerName = p.name;
         scorerGoals = best.value;
@@ -490,12 +507,7 @@ Future<YTimeline> _feedOf(
     final hurt = <String>[];
     for (final i in incidents[fixtureId] ?? const <MatchIncident>[]) {
       if (i.type != MatchEventType.injury) continue;
-      final p = await playerRepo.byId(
-        i.playerId,
-        agingYears: aging,
-        saveSeed: career.rngSeed,
-        careerId: career.id,
-      );
+      final p = await playerById(i.playerId);
       if (p != null && p.name.trim().isNotEmpty && !hurt.contains(p.name)) {
         hurt.add(p.name);
       }
@@ -512,12 +524,7 @@ Future<YTimeline> _feedOf(
     var redsSoFar = 0;
     for (final i in reds) {
       redsSoFar++;
-      final p = await playerRepo.byId(
-        i.playerId,
-        agingYears: aging,
-        saveSeed: career.rngSeed,
-        careerId: career.id,
-      );
+      final p = await playerById(i.playerId);
       if (p == null) continue;
       incidentPosts.addAll(
         YFeed.forIncident(
@@ -569,8 +576,10 @@ Future<YTimeline> _feedOf(
       match: match,
       scorerName: scorerName,
       scorerGoals: scorerGoals,
-      winStreak: wins,
-      lossStreak: losses,
+      winStreak: runs.wins,
+      lossStreak: runs.losses,
+      unbeatenRun: runs.unbeaten,
+      winlessRun: runs.winless,
       // A fixture the two have played several times over is not just
       // another game — the save's own history is what makes it a rivalry,
       // rather than a list of grudges written in advance.
@@ -590,6 +599,8 @@ Future<YTimeline> _feedOf(
       scorerGoals: last.scorerGoals,
       winStreak: last.winStreak,
       lossStreak: last.lossStreak,
+      unbeatenRun: last.unbeatenRun,
+      winlessRun: last.winlessRun,
       isRivalry: last.isRivalry,
       injuredNames: last.injuredNames,
       boardMood: await ref.watch(satisfactionProvider(careerId).future),
@@ -980,14 +991,7 @@ Future<YTimeline> _feedOf(
     // like a statement (above). A job only changes as a cycle turns, so
     // the spell's first day is the line.
     if (window.isBefore(since)) continue;
-    final name =
-        pending?.playerName ??
-        (await playerRepo.byId(
-          playerId,
-          agingYears: aging,
-          saveSeed: career.rngSeed,
-          careerId: career.id,
-        ))?.name;
+    final name = pending?.playerName ?? (await playerById(playerId))?.name;
     if (name == null) continue;
     // The day it broke, or today if the manager is already answering it
     // before that day: the story is out once the decision is his.
@@ -1190,9 +1194,11 @@ Future<List<YPersona>> _localFans(
   final YNamePool pool;
   // A career created before the 1.1.4 pools (see namePoolsV7Kind) keeps the
   // fans it met: they are named from the lists as they stood then.
-  final v7 = await ref
-      .watch(competitionRepositoryProvider)
-      .hasWatchedDraw(career.id, 0, namePoolsV7Kind);
+  final comp = ref.watch(competitionRepositoryProvider);
+  final v7 = await comp.hasWatchedDraw(career.id, 0, namePoolsV7Kind);
+  // And one created before the small nations' lists changed (see
+  // namePoolsV8Kind) keeps them in the same way.
+  final v8 = v7 && await comp.hasWatchedDraw(career.id, 0, namePoolsV8Kind);
   if (world.pack?.nameLists[career.nationId] case final packLists?) {
     pool = YLocals.poolFromPack(packLists);
   } else {
@@ -1200,8 +1206,12 @@ Future<List<YPersona>> _localFans(
         .watch(seedSourceProvider)
         .nameLists())[career.nationId];
     if (lists == null) return const [];
-    final classic = v7 ? null : namePoolsV6Classic[career.nationId];
-    final extras = v7 ? null : namePoolsV6Extras[career.nationId];
+    final classic =
+        (v7 ? null : namePoolsV6Classic[career.nationId]) ??
+        (v8 ? null : namePoolsV7Classic[career.nationId]);
+    final extras =
+        (v7 ? null : namePoolsV6Extras[career.nationId]) ??
+        (v8 ? null : namePoolsV7Extras[career.nationId]);
     pool = YLocals.poolFrom(
       first: classic?.first ?? lists.first,
       firstMore: extras?.firstMore ?? lists.firstMore,
@@ -1217,6 +1227,7 @@ Future<List<YPersona>> _localFans(
     avoid: {
       ...realInternationalNames,
       if (v7) ...?guardedNamesPoolsV7ByNation[career.nationId],
+      if (v8) ...?realInternationalsV8ByNation[career.nationId],
       for (final p in squad?.pool ?? const <Player>[]) p.name,
       career.managerName,
     },
@@ -1355,6 +1366,9 @@ List<YPost> _tournamentPosts(
           historic: m.template == YTemplate.trophy
               ? historic[int.tryParse(m.key.split(':').last)]
               : null,
+          groupStage: HistoricMoment.runOf([
+            for (final (f, _) in meetings) f.round,
+          ]).groups,
         );
       }(),
   ];

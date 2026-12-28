@@ -97,6 +97,7 @@ abstract final class YoungPlayerOfYear {
       YouthCompKind.u21 => 1.0,
       YouthCompKind.worldU20 => 1.1,
       YouthCompKind.u19 => 0.7,
+      YouthCompKind.summerGames => 1.3,
     };
     final conf = e.confederation;
     return kind * (conf == null ? 1.0 : AwardYear.prestigeOf(conf));

@@ -14,6 +14,8 @@ import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/features/federation/host_bid_providers.dart';
 import 'package:fnm/features/federation/host_bid_screen.dart';
+import 'package:fnm/features/federation/regional_bid_providers.dart';
+import 'package:fnm/features/federation/regional_bid_screen.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -23,7 +25,8 @@ import 'package:intl/intl.dart';
 /// hosts (each only once the manager has been shown it), then where the bid
 /// for the next cycle stands and when the window opens. A bid row opens the
 /// bid screen. Campaigns and free saves get the hosts only: they have no
-/// bids (see [hostBidStatusProvider]).
+/// bids (see [hostBidStatusProvider]). Last, the regional cups the nation
+/// may bid to stage (see [regionalBidStatusProvider]).
 class HostingCard extends ConsumerWidget {
   const HostingCard({required this.careerId, super.key});
 
@@ -31,6 +34,7 @@ class HostingCard extends ConsumerWidget {
   static Key hostsKey(HostBidComp comp) => Key('hosting.hosts.${comp.code}');
   static Key bidKey(HostBidComp comp) => Key('hosting.bid.${comp.code}');
   static const Key bidSectionKey = Key('hosting.bids');
+  static const Key regionalSectionKey = Key('hosting.regional');
 
   final int careerId;
 
@@ -45,7 +49,12 @@ class HostingCard extends ConsumerWidget {
             .watch(hostBidStatusProvider((careerId: careerId, nationId: null)))
             .valueOrNull ??
         const <HostBidStatus>[];
-    if (hosting.isEmpty && statuses.isEmpty) return const SizedBox.shrink();
+    final regional =
+        ref.watch(regionalBidStatusProvider(careerId)).valueOrNull ??
+        const <RegionalBidStatus>[];
+    if (hosting.isEmpty && statuses.isEmpty && regional.isEmpty) {
+      return const SizedBox.shrink();
+    }
     final seats = NumberFormat.decimalPattern(l.localeName);
     const muted = AppColors.onSurfaceVariant;
     Widget heading(String text) => Padding(
@@ -129,6 +138,26 @@ class HostingCard extends ConsumerWidget {
                       style: AppTypography.labelSmall.copyWith(color: muted),
                     ),
                   ),
+              ],
+              // The regional cups the nation may bid to stage (release
+              // 1.2.3): none in a world without them.
+              if (regional.isNotEmpty) ...[
+                heading(l.regionalBidSectionTitle),
+                Column(
+                  key: regionalSectionKey,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final s in regional)
+                      RegionalBidStatusRow(
+                        status: s,
+                        onTap: s.offer == null
+                            ? null
+                            : () => unawaited(
+                                context.push(regionalBidRoute(careerId, s.cup)),
+                              ),
+                      ),
+                  ],
+                ),
               ],
             ],
           ),

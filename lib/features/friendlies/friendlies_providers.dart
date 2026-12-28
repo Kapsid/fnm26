@@ -13,6 +13,7 @@ import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/friendly_invites.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
+import 'package:fnm/domain/services/competition/ofc_qualifying.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/domain/services/competition/warm_ups.dart';
@@ -201,10 +202,16 @@ friendliesPlanProvider = FutureProvider.autoDispose.family<FriendliesPlan?, int>
     // seeded shuffle so the suggested opponents vary cycle to cycle instead of
     // always being the same static nearest-neighbours list.
     final byProximity =
-        live.values.where((n) => n.id != career.nationId).toList()..sort(
-          (a, b) =>
-              (a.ranking - myRank).abs().compareTo((b.ranking - myRank).abs()),
-        );
+        live.values
+            // North America's associates play no friendlies (see
+            // Nation.isAssociate).
+            .where((n) => n.id != career.nationId && !n.isAssociate)
+            .toList()
+          ..sort(
+            (a, b) => (a.ranking - myRank).abs().compareTo(
+              (b.ranking - myRank).abs(),
+            ),
+          );
     final pool = byProximity.take(60).toList();
     final rng = SeededRng(
       career.rngSeed ^ (career.cyclePointer * 0x2F) ^ 0xF1E4,
@@ -437,6 +444,29 @@ Future<Set<(int, int)>> _finalsWindows(
       ? null
       : await _undrawnContinentalStart(comp, career, conf);
   if (start != null) blocked.add((start.year, start.month));
+
+  // Oceania's qualifying groups on the three-round shape (see
+  // [OfcQualifying]) are drawn only once its preliminary round is won, in
+  // March of the year before the finals: until then the windows they are
+  // played in (June to October) are held for them, so a friendly booked
+  // early can never land beside a group game.
+  if (conf == OfcQualifying.confederation &&
+      await OfcQualifying.isOn(comp, career.id, career.cyclePointer) &&
+      !await comp.hasTournament(
+        career.id,
+        CompetitionKind.worldCupQualifying,
+        confederation: conf,
+      ) &&
+      !await OfcQualifying.outEarly(
+        comp,
+        career.id,
+        career.cyclePointer,
+        career.nationId,
+      )) {
+    for (final month in const [6, 9, 10]) {
+      blocked.add((wcYear - 1, month));
+    }
+  }
 
   // The South America Cup, for a manager whose nation is invited and has
   // not declined (see [SouthAmericaCup.invitation]): a friendly in its weeks

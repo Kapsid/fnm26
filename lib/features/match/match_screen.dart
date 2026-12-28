@@ -31,6 +31,7 @@ import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
+import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/federation/sponsors.dart' show Sponsor;
 import 'package:fnm/domain/services/match/attendance.dart';
@@ -88,8 +89,10 @@ import 'package:fnm/features/match/pitch/pitch_commentary.dart';
 import 'package:fnm/features/match/pitch/pitch_match_view.dart';
 import 'package:fnm/features/match/pitch/pitch_mode_controller.dart';
 import 'package:fnm/features/match/pitch/pitch_playback.dart';
+import 'package:fnm/features/match/pitch/pitch_replay.dart';
 import 'package:fnm/features/match/pitch/pitch_view_button.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
+import 'package:fnm/features/match/pitch/replay_overlay.dart';
 import 'package:fnm/features/match/pitch/shootout_stage.dart';
 import 'package:fnm/features/match/same_day_providers.dart';
 import 'package:fnm/features/match/score_bug_theme.dart';
@@ -209,6 +212,7 @@ class MatchScreen extends ConsumerStatefulWidget {
 @visibleForTesting
 abstract interface class MatchScreenProbe {
   PitchModeController get pitchMode;
+  PitchReplayController get replays;
   MatchResult? get result;
   MatchViewMode? get mode;
 
@@ -428,6 +432,10 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   /// Made in [initState], so [dispose] never has to reach for `ref`.
   late final PitchModeController _pc;
 
+  /// The Pitch view's replays (see [PitchReplayController]): while one is
+  /// on, the match's own clock is held.
+  late final PitchReplayController _replays;
+
   /// Watches the app going to the background and back (see [_inForeground]).
   late final AppLifecycleListener _lifecycle;
 
@@ -512,6 +520,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
 
   @override
   PitchModeController get pitchMode => _pc;
+  @override
+  PitchReplayController get replays => _replays;
   @override
   MatchResult? get result => _result;
   @override
@@ -629,6 +639,10 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       onControl: _on3dControl,
       onFallback: _on3dFallback,
     )..addListener(_on3dState);
+    _replays = PitchReplayController(vsync: this, onEnded: _syncPitchClock)
+      ..addListener(() {
+        if (mounted) setState(() {});
+      });
     _lifecycle = AppLifecycleListener(onStateChange: _onAppState);
     // Restore the playback speed chosen in a previous match this session...
     _speedIdx = ref.read(matchSpeedProvider);
@@ -651,6 +665,9 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     final front = state == AppLifecycleState.resumed;
     if (front == _inForeground) return;
     _inForeground = front;
+    // Behind the 3D window he is still watching: a replay left on hold there
+    // would hold the match with it.
+    _replays.hold(away: !front && !_m3d.live);
     _syncPitchClock();
   }
 
@@ -685,6 +702,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       ..removeListener(_on3dState)
       ..dispose();
     _stage?.dispose();
+    _replays.dispose();
     _pc.dispose();
     super.dispose();
   }
@@ -863,6 +881,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   /// Stops whichever clock is running.
   void _stopClock() {
     _timer?.cancel();
+    _replays.clear();
     _pitchClock?.pause();
   }
 
@@ -926,6 +945,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     _playing = false;
     // Full time (or the taker sheet before a shoot-out): the game's window.
     unawaited(_m3d.yieldFocus());
+    _replays.clear();
     MatchFeedback.fullTime(ref.read(soundHapticsEnabledProvider));
     // A level knockout that reached the shootout: name the takers first,
     // then reveal the kicks. The order is asked once, and only of a
@@ -1525,6 +1545,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
 
   void _togglePlay() {
     setState(() => _playing = !_playing);
+    if (_replays.replaying) _replays.hold(paused: !_playing);
     _restartTimer();
   }
 
@@ -1602,6 +1623,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   }) async {
     final r = _result;
     if (r == null || _pc.isCurrentFor(r, _speedIdx)) return;
+    _replays.clear();
     final stadium = _pc.stadium ??= pitchStadiumForPreview(
       preview,
       weather: ref.read(pitchForcedWeatherProvider),
@@ -1740,6 +1762,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
         (_inForeground || _m3d.live) &&
         !_pc.building &&
         _goalFlash == null &&
+        !_replays.replaying &&
         !_atInterval &&
         !_clockDone &&
         // The 3D window is starting: the match waits for it (it falls
@@ -1929,6 +1952,20 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     _m3d.shootoutKick(st.index, seconds: st.seconds);
   }
 
+  /// Plays [m] again on the pitch, the match held meanwhile.
+  void _replay(ReplayMoment m) {
+    final ready = _pitchViewKey.currentState?.ready.value ?? false;
+    if (!_onPitch || !ready || _whistled || _pc.building) return;
+    if (_replays.start(m)) _syncPitchClock();
+  }
+
+  /// Plays goal [e] again, or null when the pitch has no replay of it now.
+  VoidCallback? _replayOf(MatchEvent e) {
+    if (!_onPitch || _whistled || _atInterval) return null;
+    final m = _replays.goalOf(_keyOf(e));
+    return m == null ? null : () => _replay(m);
+  }
+
   /// Every tick of the Pitch clock.
   void _onPitchClock() {
     if (!mounted || !_onPitch) return;
@@ -1966,6 +2003,19 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     _syncPitchState(announce: true);
     if (whistle != null && !_checkHalfTime()) _checkExtraTimeBreaks();
     if (clock.finished && !_whistled) setState(_whistleFullTime);
+    if (_whistled) return;
+    final again = _replays.onLive(
+      pb,
+      clock.value,
+      // The 3D window replays goals itself: one here too would only stop it.
+      _m3d.live
+          ? AutoReplay.off
+          : ref.read(autoReplayProvider).valueOrNull ?? AutoReplay.off,
+    );
+    // Not over a goal flash, an interval or the squad opened on an injury.
+    if (again != null && _playing && !_atInterval && _goalFlash == null) {
+      _replay(again);
+    }
   }
 
   /// Reads the minute, the added minute and what is still to show off the
@@ -2336,7 +2386,10 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   /// How many substitutions the live lineup has spent (starters no longer on).
   int _subsUsed(MatchPreview preview) {
     final on = _liveLineup.whereType<int>().toSet();
-    return _playerTeam(preview).xi.where((p) => !on.contains(p.id)).length;
+    final sentOff = _sentOffIds();
+    return _playerTeam(
+      preview,
+    ).xi.where((p) => !on.contains(p.id) && !sentOff.contains(p.id)).length;
   }
 
   /// Interpolated live energy per player (0–100). The engine only reports each
@@ -2451,6 +2504,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
 
   Future<void> _openTactics(MatchPreview preview) async {
     final wasPlaying = _playing;
+    _replays.clear();
     if (_playing) _togglePlay();
     // The editor is the game's: its window comes forward, the 3D one waits.
     unawaited(_m3d.yieldFocus());
@@ -2948,7 +3002,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                   ref.watch(matchScoreBugThemeProvider) ??
                   ScoreBugTheme.forRound(
                     preview.fixture.round,
-                    preview.nations[preview.playerNationId]?.confederation,
+                    preview.cupConfederation ??
+                        preview.nations[preview.playerNationId]?.confederation,
                   );
               // A Classic Cups match names its historical edition's year
               // ("WORLD CHAMPIONSHIP 1970 · FINAL"), never twice; a career's
@@ -2961,9 +3016,11 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                   : MatchStage.label(
                       l,
                       preview.fixture,
-                      conf: preview
-                          .nations[preview.playerNationId]
-                          ?.confederation,
+                      conf:
+                          preview.cupConfederation ??
+                          preview
+                              .nations[preview.playerNationId]
+                              ?.confederation,
                       year: editionYear,
                     );
               // The 3D window's caption: the same banner, in his language.
@@ -3031,7 +3088,14 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                 for (final e in goalsSoFar)
                   if (e.teamNationId != homeId) goalLine(e),
               ];
+              // A second leg's aggregate, this match's goals as they go in
+              // (the score's own tally: a goal under review is not in it).
+              final aggregate = preview.aggregateWith(homeScore, awayScore);
+              final aggregateLabel = aggregate == null
+                  ? null
+                  : l.matchAggregateShort(aggregate.home, aggregate.away);
               final scoreboard = MatchScoreboard(
+                aggregate: aggregateLabel,
                 homeCode: code(homeId),
                 awayCode: code(awayId),
                 homeName: name(homeId),
@@ -3164,6 +3228,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                 events: timelineEvents,
                 motmId: ft ? r.manOfTheMatch?.playerId : null,
                 live: !ft,
+                numbers: matchShirtNumbers(preview),
               );
               // After the whistle: each side on the pitch with its marks, the
               // list a toggle away.
@@ -3303,6 +3368,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                           ncMarks:
                               hub.groupNcMarksFor?.call(t.now) ??
                               hub.groupNcMarks,
+                          ncTopLeague:
+                              NationsCup.tierOfGroupName(hubGroup.name) == 0,
                         )
                       : null,
                 );
@@ -3370,6 +3437,16 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                     : null,
                 codeOf: code,
                 nameOf: name,
+                tieLine: ft && aggregate != null
+                    ? matchTieLine(
+                        l,
+                        aggregate: aggregate,
+                        homeCode: code(homeId),
+                        awayCode: code(awayId),
+                        outcome: knockout,
+                        rtl: Directionality.of(context) == TextDirection.rtl,
+                      )
+                    : null,
                 // The tablet's centre column already carries the score, so
                 // only the phone's Summary gets the scoreboard card.
                 homeId: tablet ? null : homeId,
@@ -3522,9 +3599,12 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                           level: ref.watch(retroFilterProvider),
                           child: PitchMatchView(
                             key: _pitchViewKey,
-                            script: pb.script,
+                            // A replay draws earlier seconds on its own
+                            // clock, the live one standing still.
+                            script: _replays.script ?? pb.script,
                             stadium: stadium,
-                            clock: clock,
+                            clock: _replays.clock ?? clock,
+                            replay: _replays.show,
                             names: _pc.names,
                             onReady: _syncPitchClock,
                             shootout: _stage,
@@ -3538,6 +3618,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                             atmosphere: atmosphere,
                           ),
                         ),
+                        // A goal or a big chance played again.
+                        ReplayOverlay(replays: _replays, onReplay: _replay),
                         // The view's own settings (Classic or Immersive,
                         // zoom, figures or shirts): a small key in the
                         // picture's bottom corner, clear of the score and
@@ -3563,9 +3645,12 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                         // A sending-off: its banner down from under the
                         // score, unless a goal's is out.
                         // (The tablet's TV has it on its header's strip.)
+                        // A second leg's tab hangs there too: under that.
                         if (red != null && _goalFlash == null && !tablet)
                           PositionedDirectional(
-                            top: 0,
+                            top: aggregateLabel == null
+                                ? 0
+                                : MatchAggregateTab.overhang,
                             start: AppSpacing.marginMobile + AppSpacing.sm,
                             end: AppSpacing.marginMobile + AppSpacing.sm,
                             child: _RedCardBanner(
@@ -3651,8 +3736,16 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                       : _GoalsPanel(
                           homeCode: code(homeId),
                           awayCode: code(awayId),
-                          home: homeScorers,
-                          away: awayScorers,
+                          home: [
+                            for (final e in goalsSoFar)
+                              if (e.teamNationId == homeId)
+                                (text: goalLine(e), replay: _replayOf(e)),
+                          ],
+                          away: [
+                            for (final e in goalsSoFar)
+                              if (e.teamNationId != homeId)
+                                (text: goalLine(e), replay: _replayOf(e)),
+                          ],
                         ),
                   pitch: _livePitch(preview, r),
                   pitchView: _onPitch ? pitchSurface : null,
@@ -3688,6 +3781,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                           homeNationId: homeId,
                           homeReds: homeReds,
                           awayReds: awayReds,
+                          aggregate: aggregateLabel,
                           ground: GroundStrip(
                             ground: preview.ground,
                             neutral: preview.neutralGround,
@@ -3758,6 +3852,9 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                             mainAxisSize: MainAxisSize.min,
                             children: [topBar, scoreboard],
                           ),
+                          headOverhang: aggregateLabel == null
+                              ? 0
+                              : MatchAggregateTab.overhang,
                           pitch: pitchSurface,
                           under: Column(
                             mainAxisSize: MainAxisSize.min,
@@ -3962,6 +4059,51 @@ class _PitchFailed extends StatelessWidget {
 /// given the extra goal the stored result carries (see
 /// [Fixture.shownHomeScore]); the kicks are shown beside the score instead.
 @visibleForTesting
+/// The full-time card's footer for a second leg: the tie's aggregate and
+/// who goes through ("AGGREGATE 3–2 · ENG GO THROUGH", "AGGREGATE 3–3 · BIH
+/// THROUGH ON PENS 5–4", "... AFTER EXTRA TIME"). [outcome] is the second
+/// leg's extra time and shootout, when it had them.
+///
+/// The card mirrors in a right-to-left language (the home side on the
+/// right), so there the aggregate is written with both codes, in the card's
+/// own visual order: the away side's figure stands on the away side's side.
+/// No away-goals rule: a tie level after the second leg was settled in extra
+/// time or on penalties.
+String matchTieLine(
+  AppLocalizations l, {
+  required ({int home, int away}) aggregate,
+  required String homeCode,
+  required String awayCode,
+  required KnockoutOutcome? outcome,
+  required bool rtl,
+}) {
+  final (h, a) = (aggregate.home, aggregate.away);
+  final score = rtl ? '\u2066$awayCode $a–$h $homeCode\u2069' : '$h–$a';
+  final o = outcome;
+  final String? verdict;
+  if (o != null && o.wentToShootout) {
+    final home = o.homeWon;
+    verdict = l.matchTieThroughPens(
+      home ? homeCode : awayCode,
+      home ? o.homePens : o.awayPens,
+      home ? o.awayPens : o.homePens,
+    );
+  } else if (h != a) {
+    final winner = h > a ? homeCode : awayCode;
+    verdict = o != null && o.afterExtraTime
+        ? l.matchTieThroughAet(winner)
+        : l.matchTieThrough(winner);
+  } else {
+    // Level with no shootout: a replayed tie (no such two-legged round in
+    // this build); the aggregate alone.
+    verdict = null;
+  }
+  return [
+    '${l.matchAggregateLabel} $score',
+    ?verdict,
+  ].join(' · ').capsIn(l.localeName);
+}
+
 (int, int) fullTimeShownScore(MatchResult r, KnockoutOutcome? o) =>
     o == null ? (r.homeScore, r.awayScore) : (o.homeScore, o.awayScore);
 

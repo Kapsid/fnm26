@@ -160,3 +160,37 @@ int longRoadStars({required int bestContinental, required int bestWorld}) =>
     : bestContinental >= 3
     ? 1
     : 0;
+
+/// Stars for the Frigatebirds (Kiribati's), each judged across all the
+/// campaign's cycles: a first win in a competitive match ([won]) is one, a
+/// place at the continental championship ([bestContinental] 2 or more on
+/// the board's scale) two, out of the group there (3 or more) three. The
+/// highest tier reached counts on its own: a place at the championship won
+/// on draws alone is still two.
+int firstWinThenContinentalThenKnockoutStars({
+  required bool won,
+  required int bestContinental,
+}) => bestContinental >= 3
+    ? 3
+    : bestContinental >= 2
+    ? 2
+    : won
+    ? 1
+    : 0;
+
+/// Stars for Island of the Gods (Bali's), each judged across all the
+/// campaign's cycles: the regional cup won ([wonRegional]) is one, a place
+/// at a World Championship finals ([qualifiedWorld]) two, the continental
+/// championship won ([wonContinental]) three. The highest tier reached
+/// counts on its own: an Asian title without a regional one is still three.
+int regionalThenWorldThenContinentalStars({
+  required bool wonRegional,
+  required bool qualifiedWorld,
+  required bool wonContinental,
+}) => wonContinental
+    ? 3
+    : qualifiedWorld
+    ? 2
+    : wonRegional
+    ? 1
+    : 0;

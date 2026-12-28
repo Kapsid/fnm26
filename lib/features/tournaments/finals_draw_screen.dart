@@ -33,7 +33,8 @@ class FinalsDrawScreen extends ConsumerStatefulWidget {
   static const Key potsLandscapeKey = Key('finalsDraw.potsLandscape');
 
   /// The line telling a manager in the play-offs where his path's winner
-  /// was drawn.
+  /// was drawn. Shown only once that ball is out (or the draw was already
+  /// watched): before then it would give the group away.
   static const Key pathNoteKey = Key('finalsDraw.pathNote');
 
   @override
@@ -42,6 +43,10 @@ class FinalsDrawScreen extends ConsumerStatefulWidget {
 
 class _FinalsDrawScreenState extends ConsumerState<FinalsDrawScreen> {
   bool _drawing = false;
+
+  /// Whether the manager's path's ball has been drawn into its group in this
+  /// ceremony (or the draw was skipped): the path note may name the group.
+  bool _pathDrawn = false;
 
   Future<void> _finishWatched(FinalsDrawData data) async {
     await ref
@@ -108,29 +113,39 @@ class _FinalsDrawScreenState extends ConsumerState<FinalsDrawScreen> {
               potCount: 4,
               landscape: landscape,
               onContinue: () => _finishWatched(data),
+              onHighlightDrawn: () => setState(() => _pathDrawn = true),
             );
             // A manager in the play-offs follows his path's winner: say so.
             final key = data.playerPathKey;
             final group = data.playerPathGroup;
+            // Only once its ball is out: the note must not spoil the draw.
+            // The Column stays either way, so the ceremony keeps its place.
             if (key == null || group == null) return ceremony;
+            final named = _pathDrawn || data.alreadyWatched;
             return Column(
               children: [
-                Container(
-                  key: FinalsDrawScreen.pathNoteKey,
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
-                  ),
-                  color: AppColors.primary.withValues(alpha: 0.12),
-                  child: Text(
-                    l.euroPlayoffYourGroupIfWin(wcPlaceholderMark(key), group),
-                    textAlign: TextAlign.center,
-                    style: AppTypography.labelMedium.copyWith(
-                      color: AppColors.primary,
+                if (named)
+                  Container(
+                    key: FinalsDrawScreen.pathNoteKey,
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
                     ),
-                  ),
-                ),
+                    color: AppColors.primary.withValues(alpha: 0.12),
+                    child: Text(
+                      l.euroPlayoffYourGroupIfWin(
+                        wcPlaceholderMark(key),
+                        group,
+                      ),
+                      textAlign: TextAlign.center,
+                      style: AppTypography.labelMedium.copyWith(
+                        color: AppColors.primary,
+                      ),
+                    ),
+                  )
+                else
+                  const SizedBox.shrink(),
                 Expanded(child: ceremony),
               ],
             );

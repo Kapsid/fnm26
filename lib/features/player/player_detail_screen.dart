@@ -43,7 +43,7 @@ import 'package:fnm/features/player/current_player.dart';
 import 'package:fnm/features/player/growth_history.dart';
 import 'package:fnm/features/player/growth_read.dart';
 import 'package:fnm/features/squad/youth_development_card.dart';
-import 'package:fnm/features/studio/legend_card_editor.dart';
+import 'package:fnm/features/studio/tournament_card_screen.dart';
 import 'package:fnm/features/tactics/absence_details.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/call_up_screen.dart'
@@ -67,6 +67,10 @@ typedef _PlayerView = ({
   /// needs no nation spelled out on his card.
   int? careerNationId,
   int goals,
+
+  /// His caps as the save's caps log holds them for his nation: background
+  /// matches and what his world gave him before day one included.
+  int loggedCaps,
   PlayerCareerStats? stats,
 
   /// Penalties taken and scored; a keeper's saves and penalties saved.
@@ -127,6 +131,7 @@ _playerDetailProvider = FutureProvider.autoDispose
             );
       Nation? nation;
       var goals = 0;
+      var loggedCaps = 0;
       PlayerCareerStats? stats;
       SpotTotals? spot;
       var history = const <PlayerMatchStat>[];
@@ -162,6 +167,11 @@ _playerDetailProvider = FutureProvider.autoDispose
               .fold(0, (s, t) => s + t.goals);
         }
         stats = await comp.playerCareerStats(arg.careerId, player.id);
+        loggedCaps = await comp.capsFor(
+          arg.careerId,
+          player.nationId,
+          player.id,
+        );
         spot = await comp.playerSpotTotals(arg.careerId, player.id);
         history = await comp.playerMatchHistory(arg.careerId, player.id);
       }
@@ -183,6 +193,7 @@ _playerDetailProvider = FutureProvider.autoDispose
         nation: nation,
         careerNationId: career?.nationId,
         goals: goals,
+        loggedCaps: loggedCaps,
         stats: stats,
         spot: spot,
         history: history,
@@ -401,7 +412,8 @@ _playerSections(
   final a = p.attributes;
 
   // The numbers that identify a footballer, across the header.
-  final caps = view.stats?.caps ?? view.history.length;
+  final rated = view.stats?.caps ?? view.history.length;
+  final caps = view.loggedCaps > rated ? view.loggedCaps : rated;
   final goals = view.goals > (view.stats?.goals ?? 0)
       ? view.goals
       : (view.stats?.goals ?? 0);
@@ -499,6 +511,9 @@ _playerSections(
         playerId: p.id,
         nationId: p.nationId,
       ),
+      // An academy boy is not in the senior call-up until he is moved to
+      // the senior pool: say so here, where a manager looking for him lands.
+      AcademyCallUpNote(careerId: careerId, playerId: p.id),
       // Abilities as bars with the number at the end: a lopsided player
       // reads as lopsided at a glance.
       ProfileBlock(
@@ -589,6 +604,7 @@ _playerSections(
           title: l.playerCareerRecord,
           child: _CareerStatsCard(
             stats: s,
+            caps: caps,
             goals: view.goals,
             spot: view.spot,
             keeper: view.player?.category == PositionCategory.goalkeeper,
@@ -597,7 +613,12 @@ _playerSections(
       else
         ProfileBlock(
           title: l.playerCareerRecord,
-          child: _fact(l.playerInternationalGoals, '${view.goals}'),
+          child: Column(
+            children: [
+              if (caps > 0) _fact(l.playerStatCaps, '$caps'),
+              _fact(l.playerInternationalGoals, '${view.goals}'),
+            ],
+          ),
         ),
       // His youth football (youth teams stage 3): nothing for a player with
       // neither a youth past nor a youth future, or with the teams off.
@@ -631,8 +652,9 @@ _playerSections(
   );
 }
 
-/// The way into his legend card from the page's header: a card icon, shown
-/// once the page knows he can have one (a man of a save with a nation).
+/// The way into his cards (legend, tournament edition) from the page's
+/// header: a card icon, shown once the page knows he can have one (a man of
+/// a save with a nation).
 class _MakeCardAction extends ConsumerWidget {
   const _MakeCardAction({required this.careerId, required this.playerId});
 
@@ -651,21 +673,17 @@ class _MakeCardAction extends ConsumerWidget {
     }
     return IconButton(
       key: PlayerDetailScreen.makeCardActionKey,
-      tooltip: AppLocalizations.of(context).studioCardsMake,
+      tooltip: AppLocalizations.of(context).studioCardsMakeCard,
       icon: const Icon(Icons.style_outlined, color: AppColors.ySilver),
       onPressed: () => unawaited(
-        LegendCardEditorScreen.open(
-          context,
-          careerId: careerId,
-          playerId: playerId,
-        ),
+        CardChoiceScreen.open(context, careerId: careerId, playerId: playerId),
       ),
     );
   }
 }
 
-/// The way into his legend card: a flat row with a silver hairline, the
-/// label in mono capitals.
+/// The way into his cards (legend, tournament edition): a flat row with a
+/// silver hairline, the label in mono capitals.
 class _MakeCardButton extends StatelessWidget {
   const _MakeCardButton({required this.careerId, required this.playerId});
 
@@ -680,7 +698,7 @@ class _MakeCardButton extends StatelessWidget {
       child: InkWell(
         key: PlayerDetailScreen.makeCardKey,
         onTap: () => unawaited(
-          LegendCardEditorScreen.open(
+          CardChoiceScreen.open(
             context,
             careerId: careerId,
             playerId: playerId,
@@ -703,7 +721,7 @@ class _MakeCardButton extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
-                  l.studioCardsMake.toUpperCase(),
+                  l.studioCardsMakeCard.toUpperCase(),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.labelMedium.copyWith(
@@ -1312,12 +1330,17 @@ String _potentialStars(
 class _CareerStatsCard extends StatelessWidget {
   const _CareerStatsCard({
     required this.stats,
+    required this.caps,
     required this.goals,
     this.spot,
     this.keeper = false,
   });
 
   final PlayerCareerStats stats;
+
+  /// All-time caps, from the caps log when it holds more than the rated
+  /// matches (quick-simmed games, a history from his world).
+  final int caps;
   final SpotTotals? spot;
   final bool keeper;
 
@@ -1330,7 +1353,7 @@ class _CareerStatsCard extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final totalGoals = goals > stats.goals ? goals : stats.goals;
     final tiles = <(String, String)>[
-      (l.playerStatCaps, '${stats.caps}'),
+      (l.playerStatCaps, '${caps > stats.caps ? caps : stats.caps}'),
       (l.playerStatGoals, '$totalGoals'),
       (l.playerStatAssists, '${stats.assists}'),
       (l.playerStatAvgRating, stats.avgRating.toStringAsFixed(2)),

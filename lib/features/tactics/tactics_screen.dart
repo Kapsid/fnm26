@@ -40,9 +40,12 @@ import 'package:fnm/features/tactics/formation_picker.dart';
 import 'package:fnm/features/tactics/full_back_instructions.dart';
 import 'package:fnm/features/tactics/nation_squad_tab.dart';
 import 'package:fnm/features/tactics/pitch_plan.dart';
+import 'package:fnm/features/tactics/playstyle_picker.dart';
 import 'package:fnm/features/tactics/player_roles_providers.dart';
 import 'package:fnm/features/tactics/player_slot_sheet.dart';
 import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
+import 'package:fnm/features/tactics/shirt_number_picker.dart';
+import 'package:fnm/features/tactics/shirt_number_providers.dart';
 import 'package:fnm/features/tactics/squad_tablet_layout.dart';
 import 'package:fnm/features/tactics/tactic_library_sheet.dart';
 import 'package:fnm/features/tactics/tactic_preset_providers.dart';
@@ -54,6 +57,9 @@ import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
+
+export 'package:fnm/features/tactics/playstyle_picker.dart'
+    show playstyleBlurb, playstyleLabel;
 
 part 'tactics_tablet_layout.dart';
 
@@ -554,6 +560,15 @@ class TacticsScreen extends ConsumerWidget {
     final legacy =
         ref.watch(playerRolesProvider(careerId)).valueOrNull ??
         const <int, PlayerRole>{};
+    // The squad's shirt numbers, read ahead for the men's sheets (and so
+    // numbered on first sight).
+    if (ref.watch(tacticsHostProvider).career) {
+      ref.watch(squadShirtNumbersProvider(careerId));
+    }
+    // And who is captain, for the same sheets.
+    if (ref.watch(tacticsHostProvider).armband) {
+      ref.watch(armbandProvider(careerId));
+    }
     return TacticsPitch(
       injuredIds: injuredIds,
       formation: tactic.formation,
@@ -617,30 +632,57 @@ class TacticsScreen extends ConsumerWidget {
     final legacy =
         ref.read(playerRolesProvider(careerId)).valueOrNull ??
         const <int, PlayerRole>{};
-    final absence = data.absences[player.id];
-    final absent = data.unavailable.any((p) => p.id == player.id);
+    final man = _sheetMan(context, ref, l, data, player);
     return showPlayerSlotSheet(
       context,
       tactic: tactic,
       slot: slot,
       player: player,
       legacy: legacy,
-      condition: _conditionsOf(ref, watch: false)[player.id],
-      status: !absent
-          ? null
-          : (absence?.injuryMatches ?? 0) > 0
-          ? l.tacticsInjuredShort
-          : l.tacticsSuspendedShort,
+      condition: man.condition,
+      status: man.status,
       onPosition: (p) => service.setSlotPosition(careerId, slot, p),
       onRole: (r) => unawaited(service.setSlotRole(careerId, slot, r)),
       onArrow: (a) => unawaited(service.setSlotArrow(careerId, slot, a)),
       onSwap: (sheetContext) async {
-        final picked = await _pickCandidate(sheetContext, ref, data, slot);
+        // The eleven as it stands: this sheet may have swapped already.
+        final now = ref.read(tacticDataProvider(careerId)).valueOrNull ?? data;
+        final picked = await _pickCandidate(sheetContext, ref, now, slot);
         if (picked == null) return null;
         await service.setSlot(careerId, slot, picked);
-        return data.byId[picked];
+        // Read again, so his duties are worked out over the eleven he is
+        // now in, and a captain named a moment ago in this sheet counts.
+        final next = await ref.read(tacticDataProvider(careerId).future);
+        if (host.armband) await ref.read(armbandProvider(careerId).future);
+        final on = (next ?? now).byId[picked];
+        if (on == null || !context.mounted) return null;
+        return _sheetMan(context, ref, l, next ?? now, on);
       },
-      onProfile: !host.playerPages
+      onProfile: man.onProfile,
+      advanced: man.advanced,
+      shirt: man.shirt,
+    );
+  }
+
+  /// What [player]'s sheet shows and changes that is his own: how he is,
+  /// his page, his duties and his number.
+  SlotSheetMan _sheetMan(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l,
+    TacticData data,
+    Player player,
+  ) {
+    final absent = data.unavailable.any((p) => p.id == player.id);
+    return SlotSheetMan(
+      player: player,
+      condition: _conditionsOf(ref, watch: false)[player.id],
+      status: !absent
+          ? null
+          : (data.absences[player.id]?.injuryMatches ?? 0) > 0
+          ? l.tacticsInjuredShort
+          : l.tacticsSuspendedShort,
+      onProfile: !ref.read(tacticsHostProvider).playerPages
           ? null
           : () {
               // The sheet goes first: on a tablet it is a root dialog, and
@@ -649,6 +691,29 @@ class TacticsScreen extends ConsumerWidget {
               _openPlayer(context, player);
             },
       advanced: _dutyToggles(ref, l, data, player),
+      shirt: _shirtFor(ref, data, player),
+    );
+  }
+
+  /// His shirt number for his sheet, with who wears the squad's others: a
+  /// career's sides only (a Classic Cup's men have none). Null until the
+  /// numbers are read (the pitch watches them).
+  SlotSheetShirt? _shirtFor(WidgetRef ref, TacticData data, Player player) {
+    final host = ref.read(tacticsHostProvider);
+    if (!host.career) return null;
+    final numbers = ref.read(squadShirtNumbersProvider(careerId)).valueOrNull;
+    if (numbers == null) return null;
+    return SlotSheetShirt(
+      number: numbers[player.id],
+      takenBy: {
+        for (final e in numbers.entries)
+          if (e.key != player.id)
+            e.value: surnameOf(data.byId[e.key]?.name ?? ''),
+      },
+      onPick: host.readOnly
+          ? null
+          : (n) =>
+                setShirtNumber(ref, careerId, playerId: player.id, number: n),
     );
   }
 
@@ -1105,30 +1170,6 @@ class TacticsScreen extends ConsumerWidget {
   }
 }
 
-/// The manager-facing name of a playing style.
-String playstyleLabel(AppLocalizations l, Playstyle s) => switch (s) {
-  Playstyle.custom => l.playstyleCustom,
-  Playstyle.balanced => l.playstyleBalanced,
-  Playstyle.possession => l.playstylePossession,
-  Playstyle.gegenpress => l.playstyleGegenpress,
-  Playstyle.counter => l.playstyleCounter,
-  Playstyle.direct => l.playstyleDirect,
-  Playstyle.lowBlock => l.playstyleLowBlock,
-  Playstyle.wingPlay => l.playstyleWingPlay,
-};
-
-/// One line on what a style actually asks the side to do.
-String playstyleBlurb(AppLocalizations l, Playstyle s) => switch (s) {
-  Playstyle.custom => l.tacticsPlaystyleCustom,
-  Playstyle.balanced => l.playstyleBalancedBlurb,
-  Playstyle.possession => l.playstylePossessionBlurb,
-  Playstyle.gegenpress => l.playstyleGegenpressBlurb,
-  Playstyle.counter => l.playstyleCounterBlurb,
-  Playstyle.direct => l.playstyleDirectBlurb,
-  Playstyle.lowBlock => l.playstyleLowBlockBlurb,
-  Playstyle.wingPlay => l.playstyleWingPlayBlurb,
-};
-
 /// The side's way of playing: one named style, and the six dials that trim it.
 ///
 /// This was a bottom sheet behind an icon, which is a poor home for half of
@@ -1238,32 +1279,7 @@ class _InstructionsTabState extends ConsumerState<_InstructionsTab> {
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
-        Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.sm,
-          children: [
-            for (final s in Playstyle.values)
-              if (s != Playstyle.custom)
-                GestureDetector(
-                  onTap: () => _setStyle(s),
-                  child: TacticalChip(
-                    playstyleLabel(l, s),
-                    emphasized: s == _style,
-                  ),
-                ),
-          ],
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        Text(
-          _style == Playstyle.custom
-              ? l.tacticsPlaystyleCustom
-              : playstyleBlurb(l, _style),
-          style: AppTypography.labelSmall.copyWith(
-            color: _style == Playstyle.custom
-                ? AppColors.onSurfaceVariant
-                : AppColors.primary,
-          ),
-        ),
+        PlaystylePicker(selected: _style, onSelected: _setStyle),
         const SizedBox(height: AppSpacing.lg),
         _slider(
           l.tacticsInstrMentality,

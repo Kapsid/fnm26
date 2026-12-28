@@ -425,7 +425,9 @@ abstract final class FriendlyTournaments {
     required Map<int, FriendlyInviteBlock> blocked,
   }) => [
     for (final n in nations)
-      if (n.id != hostId && !blocked.containsKey(n.id)) n,
+      // North America's associates play no friendlies (see
+      // Nation.isAssociate).
+      if (n.id != hostId && !blocked.containsKey(n.id) && !n.isAssociate) n,
   ]..sort((a, b) => a.id.compareTo(b.id));
 
   /// An open field: the game asks the free sides ([available], restricted
@@ -471,16 +473,39 @@ abstract final class FriendlyTournaments {
   }
 
   /// The year the next edition of [series] is due on [today]: its stored
-  /// year, moved on a whole interval at a time past any year whose last
-  /// window has gone by unconfirmed (an edition never held is skipped).
-  /// Null when none is due.
+  /// year or, once that year's last window has gone by with no edition held
+  /// or skipped, the first year that still has a window. An edition waits
+  /// for a free window rather than being dropped: qualifiers and finals fill
+  /// the same years of every cycle, so a cup every two years moved on a
+  /// whole interval lost every other edition, or all of them. Null when none
+  /// is due.
   static int? dueYear(FriendlyTournamentSeries series, DateTime today) {
     if (!series.live) return null;
     var y = series.nextYear!;
     while (today.isAfter(DateTime(y, windowMonths.last, 14))) {
-      y += series.every;
+      y++;
     }
     return y;
+  }
+
+  /// The year of the edition of [series] that can be played in one of
+  /// [windows] (the free windows on offer) on [today]: the first with a
+  /// window, from the year it is due. A window of next year counts as soon
+  /// as it is on offer, for deciding it there closes it. Null when none is
+  /// due or no window is free.
+  static int? offeredYear(
+    FriendlyTournamentSeries series,
+    DateTime today,
+    List<DateTime> windows,
+  ) {
+    final due = dueYear(series, today);
+    if (due == null) return null;
+    final years = [
+      for (final w in windows)
+        if (w.year >= due && windowsFor([w], w.year, series.month).isNotEmpty)
+          w.year,
+    ]..sort();
+    return years.firstOrNull;
   }
 
   /// [series] once an edition in [year] has been held: the next one due

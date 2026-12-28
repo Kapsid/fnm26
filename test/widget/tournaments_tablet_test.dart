@@ -116,6 +116,29 @@ Finder get _layout => find.byKey(TournamentsScreen.tabletLayoutKey);
 
 Future<void> _pick(WidgetTester tester, String key) async {
   final row = find.byKey(Key(key));
+  // The list builds only the rows near the window: from its top, down to it.
+  if (row.evaluate().isEmpty) {
+    final list = find
+        .ancestor(
+          of: find
+              .byWidgetPredicate(
+                (w) => switch (w.key) {
+                  ValueKey<String>(:final value) => value.startsWith(
+                    'competition.',
+                  ),
+                  _ => false,
+                },
+              )
+              .first,
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    tester.state<ScrollableState>(list).position.jumpTo(0);
+    await tester.pump();
+    if (row.evaluate().isEmpty) {
+      await tester.scrollUntilVisible(row, 200, scrollable: list);
+    }
+  }
   await tester.ensureVisible(row);
   await tester.pump();
   await tester.tap(row);

@@ -144,6 +144,7 @@ loop is. A reader maps them into families and falls back by family:
 | throw | `throwIn throwOut throwLong rollOut` |
 | tackle | `slideTackle lunge` |
 | fall | `stumble fallRoll lieDown injured stretcher getUp` |
+| injury lead-in (ends lying) | `hamstring ankleTurn awkwardLanding knockedDown struckDown` |
 | keeper save | `diveLow diveHigh smother catchHigh catchLow punch` |
 | gesture | `protest point appeal handsOnHead handsOnHips headDown wallGuard` |
 | celebration | `celebRunWide celebRunPoint armsUp fistPump airplane kneeSlide hug pileOn clap highFive` |

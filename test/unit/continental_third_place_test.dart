@@ -13,9 +13,10 @@ import 'package:fnm/features/hub/hub_providers.dart';
 
 import '../helpers/test_database.dart';
 
-/// The continental championships have NO third-place play-off (as the real
-/// European Championship): no C3RD fixture is ever scheduled, but the two beaten
-/// semi-finalists SHARE the bronze, so the honour records both of them.
+/// The European Championship has NO third-place play-off (as the real one;
+/// see `ContinentalCups.hasThirdPlace` for the cups that do): no C3RD fixture
+/// is ever scheduled for it, but the two beaten semi-finalists SHARE the
+/// bronze, so the honour records both of them.
 void main() {
   test(
     'the continental cup shares bronze between both beaten semi-finalists',
@@ -101,11 +102,12 @@ void main() {
         reason: 'champion, runner-up and two distinct bronze medallists',
       );
 
-      // No C3RD fixture is ever scheduled.
+      // No C3RD fixture is ever scheduled for it.
       final thirds = await comp.fixturesByRound(
         career.id,
         'C3RD',
         kind: CompetitionKind.continentalFinals,
+        confederation: Confederation.europe,
       );
       expect(thirds, isEmpty, reason: 'no C3RD fixture should exist');
     },

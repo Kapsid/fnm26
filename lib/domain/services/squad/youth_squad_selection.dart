@@ -14,6 +14,7 @@ import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/squad/squad_selection.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
+import 'package:fnm/domain/services/youth/summer_games.dart';
 
 /// A youth side's squad for a window.
 typedef YouthSquadPick = ({
@@ -40,19 +41,20 @@ abstract final class YouthSquadSelection {
   static int squadSize(TeamLevel level) => switch (level) {
     TeamLevel.u21 => 23,
     TeamLevel.u19 => 20,
+    TeamLevel.u23 => SummerGames.squadSize,
     TeamLevel.senior => throw ArgumentError.value(level, 'level'),
   };
 
   /// The players the senior side takes first in a window: the squad the
   /// manager named, or, with nobody named (where every senior counts as
-  /// called up), the 23 [SquadSelection.bestQuality] would name, so the youth
-  /// sides are never stripped bare by "everyone".
+  /// called up), the [SquadSelection.seniorMax] [SquadSelection.bestQuality]
+  /// would name, so the youth sides are never stripped bare by "everyone".
   static Set<int> seniorClaims({
     required Set<int> namedSenior,
     required List<Player> seniorPool,
     required Formation formation,
     required Map<int, PlayerAbsence> absences,
-    int max = 23,
+    int max = SquadSelection.seniorMax,
   }) {
     if (namedSenior.isNotEmpty) return namedSenior;
     return SquadSelection.bestQuality(

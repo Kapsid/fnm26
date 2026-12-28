@@ -29,6 +29,7 @@ import 'package:fnm/features/tactics/formation_picker.dart';
 import 'package:fnm/features/tactics/full_back_instructions.dart';
 import 'package:fnm/features/tactics/pitch_plan.dart';
 import 'package:fnm/features/tactics/player_slot_sheet.dart';
+import 'package:fnm/features/tactics/playstyle_picker.dart';
 import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
 import 'package:fnm/features/tactics/tactic_preset_tile.dart';
 import 'package:fnm/features/tactics/tactics_pitch.dart';
@@ -84,6 +85,9 @@ class InMatchTacticsResult {
 abstract final class InMatchTacticsKeys {
   static const Key tabletLayout = Key('inMatchTactics.tabletLayout');
   static const Key presetsButton = Key('inMatchTactics.presets');
+
+  /// The playing-style chips and their line, on the tactics tab.
+  static const Key playstyle = Key('inMatchTactics.playstyle');
 
   /// The substitution box a tap on a man (or an empty place) opens.
   static const Key subBox = Key('inMatchTactics.subBox');
@@ -1499,12 +1503,27 @@ class _InMatchTacticsEditorState extends State<_InMatchTacticsEditor> {
     return _EnergyGauge(e);
   }
 
-  /// Formation and the tactical instruction sliders.
+  /// A named playing style picked mid-match: all six dials at once, the same
+  /// values the instructions tab sets before kick-off.
+  ///
+  /// Nothing else moves. The shape, the eleven, the full-backs' arrows and
+  /// every duty stay as they are, and no substitution is spent; whatever the
+  /// sheet holds on Apply goes to the engine as ONE change from the next
+  /// minute, exactly as a single slider moved would.
+  void _setPlaystyle(Playstyle style) {
+    final composed = style.instructions;
+    if (composed == null) return;
+    setState(() => _instructions = composed);
+  }
+
+  /// Formation, the playing style and the tactical instruction sliders.
   ///
   /// Shouting a side further forward when you are chasing a game is management,
-  /// not an exploit — the sliders belong here. What does not belong is applying
-  /// a whole prepared PLAYSTYLE mid-match, and that lives on the tactics screen
-  /// rather than in this editor.
+  /// not an exploit — the sliders belong here. So do the named styles: they are
+  /// six slider positions with a name, and a manager asked for them mid-match
+  /// because without the names he had to remember which settings meant which
+  /// way of playing. The style shown is read off the dials, so a dial moved by
+  /// hand afterwards makes it Custom, as it does before kick-off.
   Widget _tacticsTab() {
     final l = AppLocalizations.of(context);
     // Who takes what as things stand: the manager's own picks where he has
@@ -1530,6 +1549,25 @@ class _InMatchTacticsEditorState extends State<_InMatchTacticsEditor> {
         ),
         const SizedBox(height: AppSpacing.lg),
         Text(l.tacticsInstructions, style: AppTypography.labelMedium),
+        const SizedBox(height: AppSpacing.xs),
+        () {
+          final style = PlaystyleX.matching(_instructions);
+          return Column(
+            key: InMatchTacticsKeys.playstyle,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${l.tacticsPlaystyle}  ·  ${playstyleLabel(l, style)}',
+                style: AppTypography.labelSmall.copyWith(
+                  color: AppColors.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              PlaystylePicker(selected: style, onSelected: _setPlaystyle),
+              const SizedBox(height: AppSpacing.sm),
+            ],
+          );
+        }(),
         _slider(
           l.tacticsInstrMentality,
           l.tacticsInstrDefensive,

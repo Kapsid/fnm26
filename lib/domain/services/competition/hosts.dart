@@ -553,7 +553,7 @@ abstract final class WorldCupHosts {
         wcHosts = forcedW;
         wcBars = v2 ? _Bars(HostBidComp.worldChampionship, c, nations) : null;
       } else if (wcBids.isEmpty) {
-        final all = [...nations]
+        final all = worldMembers(nations)
           ..sort((a, b) => a.ranking.compareTo(b.ranking));
         wcHosts = all.isEmpty ? const [] : [all.first.id];
         wcBars = null;
@@ -1232,7 +1232,11 @@ abstract final class WorldCupHosts {
         nations
             .where(
               (n) =>
-                  n.confederation == confederation && !exclude.contains(n.id),
+                  n.confederation == confederation &&
+                  !exclude.contains(n.id) &&
+                  // North America's associates never host (see
+                  // Nation.isAssociate).
+                  !n.isAssociate,
             )
             .toList()
           ..sort((a, b) => a.ranking.compareTo(b.ranking));
@@ -1279,7 +1283,11 @@ abstract final class WorldCupHosts {
         nations
             .where(
               (n) =>
-                  n.confederation == confederation && !exclude.contains(n.id),
+                  n.confederation == confederation &&
+                  !exclude.contains(n.id) &&
+                  // North America's associates never host (see
+                  // Nation.isAssociate).
+                  !n.isAssociate,
             )
             .toList()
           ..sort((a, b) => a.ranking.compareTo(b.ranking));
@@ -1790,7 +1798,8 @@ abstract final class WorldCupHosts {
             .where(
               (n) =>
                   n.confederation != barredConfederation &&
-                  !excludeIds.contains(n.id),
+                  !excludeIds.contains(n.id) &&
+                  !n.isAssociate,
             )
             .toList()
           ..sort((a, b) => a.ranking.compareTo(b.ranking));
@@ -1877,7 +1886,8 @@ abstract final class WorldCupHosts {
     if (bids.isEmpty) {
       // Everyone somehow excluded: fall back to the world's best rather than
       // nobody.
-      final all = [...nations]..sort((a, b) => a.ranking.compareTo(b.ranking));
+      final all = worldMembers(nations)
+        ..sort((a, b) => a.ranking.compareTo(b.ranking));
       return all.isEmpty ? const [] : [all.first.id];
     }
     final lodged = _lodgedWc(year, nations);
@@ -2126,7 +2136,10 @@ abstract final class WorldCupHosts {
     ).toSet();
     return [
       for (final n in nations)
-        if (n.confederation == confederation && !hosts.contains(n.id)) n,
+        if (n.confederation == confederation &&
+            !hosts.contains(n.id) &&
+            !n.isAssociate)
+          n,
     ];
   }
 
@@ -2210,7 +2223,8 @@ abstract final class WorldCupHosts {
       seed: seed,
     );
     if (bids.isEmpty) {
-      final all = [...nations]..sort((a, b) => a.ranking.compareTo(b.ranking));
+      final all = worldMembers(nations)
+        ..sort((a, b) => a.ranking.compareTo(b.ranking));
       return all.isEmpty ? 0 : all.first.id;
     }
     return _pickBid(bids, seed).first;

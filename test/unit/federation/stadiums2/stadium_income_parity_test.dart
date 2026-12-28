@@ -97,7 +97,11 @@ void main() {
   // Andorra to England: microstates, mid-size nations and the biggest.
   const nations = [2, 12, 13, 14, 20, 4, 50, 58, 182, 37, 70, 100];
 
-  test('a typical cycle of gates earns about what the flat income paid', () {
+  // Even with the flat income when a gate's running costs took 87.5% of it;
+  // 1.2.3 (owner, 2026-12-25) left them 75%, so the gates pay twice as much
+  // before upkeep: about two and a half times the flat income after it.
+  test('a typical cycle of gates earns about two and a half times what the '
+      'flat income paid', () {
     final rows = <String>[];
     var ratios = 0.0;
     var counted = 0;
@@ -116,7 +120,7 @@ void main() {
     // ignore: avoid_print
     print('mean ratio ${mean.toStringAsFixed(3)} over $counted nations');
     expect(counted, greaterThanOrEqualTo(6));
-    expect(mean, inInclusiveRange(0.85, 1.15));
+    expect(mean, inInclusiveRange(2.3, 2.9));
   });
 
   test('a competitive home gate is about €0.3M to €1.0M', () {

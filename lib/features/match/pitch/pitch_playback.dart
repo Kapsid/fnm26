@@ -20,6 +20,10 @@ import 'package:fnm/features/match/pitch/net_ripple.dart';
 import 'package:fnm/features/match/pitch/pitch_commentary.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
+/// A shot, told apart from every other in its match, the same after a
+/// re-simulation.
+typedef ShotKey = ({int minute, int stoppage, int seq});
+
 /// A match's [script] as the match screen plays it.
 ///
 /// **Position.** The screen's clock reads a match position: the minute and
@@ -35,19 +39,22 @@ import 'package:fnm/l10n/app_localizations.dart';
 /// score, the Timeline and the goal flash never run ahead of the picture.
 /// Nothing here decides an outcome: every event is the engine's.
 class PitchPlayback {
-  PitchPlayback(this.script) : varChecks = VarCheckShow.of(script) {
+  PitchPlayback(this.script, {Map<ShotKey, bool> barHits = const {}})
+    : varChecks = VarCheckShow.of(script),
+      barHits = {...barHits, ..._barHitsOf(script)} {
     _reveal = _revealTimes(script, varChecks);
     _ballIn = {
       for (final v in varChecks)
         if (!v.onCard) v.eventIndex: v.goalAt,
     };
     _hold = _goalHolds(script, _reveal, _ballIn);
-    _lines = _commentaryCues(script, varChecks);
+    _lines = _commentaryCues(script, varChecks, this.barHits);
   }
 
   /// The picture for [result] at [speed], told from kick-off, or, with
   /// [resumeState] (`PitchScript.stateAt` of the picture on show), from
-  /// there (a re-simulated match or a new speed: no jump).
+  /// there (a re-simulated match or a new speed: no jump). [barHits] is then
+  /// the old picture's own.
   factory PitchPlayback.build({
     required MatchResult result,
     required MatchLineups lineups,
@@ -55,6 +62,7 @@ class PitchPlayback {
     required int seed,
     bool isFinal = false,
     ScriptState? resumeState,
+    Map<ShotKey, bool> barHits = const {},
   }) => PitchPlayback(
     StoryLayer.build(
       result: result,
@@ -64,6 +72,7 @@ class PitchPlayback {
       isFinal: isFinal,
       resumeFrom: resumeState,
     ),
+    barHits: barHits,
   );
 
   final PitchScript script;
@@ -72,6 +81,12 @@ class PitchPlayback {
   /// order (see `VarCheckShow`): the screen shows "VAR check" and the call
   /// over them.
   final List<VarCheckShow> varChecks;
+
+  /// Each shot off the woodwork the picture has shown: whether its ball
+  /// struck the crossbar (else a post), so the commentary names the one
+  /// seen. A resumed script does not draw what came before it, so those are
+  /// carried over from the old picture and their lines read as they did.
+  final Map<ShotKey, bool> barHits;
   late final List<double> _reveal;
   late final Map<int, double> _ballIn;
   late final Map<int, double> _hold;
@@ -232,9 +247,15 @@ class PitchPlayback {
       for (final m in w.moments) {
         switch (m) {
           case ShotMoment(:final goalEventIndex) when valid(goalEventIndex):
-            // As the ball goes in; a window played before a resumed
-            // script began has no cues, and its end is safe.
-            out[goalEventIndex!] = cue(w, {PitchCueKind.goal}) ?? w.end;
+            // As the ball goes in. A window played before a resumed
+            // script began has no cues: its goal went in on the old
+            // picture, so it is in from the start. (At its end, a window
+            // the new pacing has running on past the start, after a change
+            // of speed, took the goal off the score at the swap and put it
+            // back up to a second later, with no ball going in.)
+            out[goalEventIndex!] =
+                cue(w, {PitchCueKind.goal}) ??
+                (w.start < s.start - 1e-9 ? math.min(w.end, s.start) : w.end);
           case FoulMoment(:final cardEventIndex) when valid(cardEventIndex):
             out[cardEventIndex!] =
                 cue(w, {PitchCueKind.yellowCard, PitchCueKind.redCard}) ??
@@ -341,6 +362,7 @@ class PitchPlayback {
       score: c.score,
       reboundFrom: c.reboundFrom,
       clearance: c.clearance,
+      offTheBar: c.offTheBar,
     );
   }
 
@@ -367,9 +389,41 @@ class PitchPlayback {
     return found;
   }
 
+  static ShotKey _keyOf(ShotMoment m) =>
+      (minute: m.minute, stoppage: m.stoppage, seq: m.seq);
+
+  /// What each shot off the woodwork in [s] strikes: the frame hit (the
+  /// one that shakes the goal and shows the callout) of the ball the
+  /// shooter struck at his cue.
+  static Map<ShotKey, bool> _barHitsOf(PitchScript s) {
+    final hits = NetRipples.frameHitsOf(s);
+    final out = <ShotKey, bool>{};
+    if (hits.isEmpty) return out;
+    for (final w in s.windows) {
+      for (final m in w.moments) {
+        if (m is! ShotMoment || m.outcome != ShotOutcome.woodwork) continue;
+        final kind = m.origin == ShotOrigin.penaltyRebound
+            ? PitchCueKind.followUp
+            : PitchCueKind.shot;
+        for (final c in w.cues) {
+          if (c.kind != kind || c.playerId != m.shooterId) continue;
+          for (final h in hits) {
+            if (h.t < c.t) continue;
+            // The ball is at the goal within a couple of seconds.
+            if (h.t < c.t + 3) out[_keyOf(m)] = h.bar;
+            break;
+          }
+          break;
+        }
+      }
+    }
+    return out;
+  }
+
   static List<_Cue> _commentaryCues(
     PitchScript s,
     List<VarCheckShow> checks,
+    Map<ShotKey, bool> barHits,
   ) {
     final r = s.result;
     // The goals the video referee checks, by their shot.
@@ -438,6 +492,7 @@ class PitchPlayback {
         moment: m,
         score: goal && g != null ? scoreAfter(g, asGoal: true) : null,
         reboundFrom: rebound,
+        offTheBar: barHits[_keyOf(m)],
       );
     }
 
@@ -541,6 +596,7 @@ class _Cue {
     this.score,
     this.reboundFrom,
     this.clearance = false,
+    this.offTheBar,
     this.check,
     this.decided = false,
   });
@@ -556,6 +612,10 @@ class _Cue {
 
   /// For a goal drawn as a rebound: whose shot was parried.
   final int? reboundFrom;
+
+  /// For a shot off the woodwork: the crossbar, or a post; null when the
+  /// picture does not say.
+  final bool? offTheBar;
 
   /// A penalty's loose ball cleared ([moment] is the penalty).
   final bool clearance;

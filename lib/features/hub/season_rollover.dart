@@ -236,6 +236,33 @@ extension SeasonRollover on SeasonService {
           edition: Calendar2.gradedEdition(conf, calendar2: closingCal2),
         );
         if (ncTables.isEmpty) continue;
+        // North America's edition on the real 2026-27 shape moves its own
+        // way (see NaNationsCup.promoteRelegate), off the ladder it was
+        // drawn in (its associates and League A's seeds included).
+        final ncEdition = Calendar2.gradedEdition(conf, calendar2: closingCal2);
+        if (conf == Confederation.northAmerica &&
+            await NaNationsCup.isOn(
+              _comp,
+              careerId,
+              career.cyclePointer,
+              ncEdition,
+            )) {
+          final tables = [
+            for (final t in ncTables) (name: t.name, standings: t.standings),
+          ];
+          final seeds = await NaNationsCup.drawSeeds(
+            _comp,
+            careerId,
+            career.cyclePointer,
+            ncEdition,
+          );
+          ncTiers = NaNationsCup.promoteRelegate({
+            ...ncTiers,
+            ...NaNationsCup.ladderOfDraw(tables, seeds),
+          }, tables);
+          moved = true;
+          continue;
+        }
         final groups = NationsCup.ladderGroupsOf(ncTables);
         // The promotion/relegation play-offs decided in March (none for an
         // edition drawn before them: the direct rule alone).
@@ -317,7 +344,24 @@ extension SeasonRollover on SeasonService {
           if (NationsCup.tierOfGroupName(t.name) == 0 && t.standings.isNotEmpty)
             [for (final s in t.standings) s.nationId],
       ];
-      if (leagueA.isNotEmpty) {
+      final ncEdition = Calendar2.gradedEdition(na, calendar2: closingCal2);
+      if (leagueA.isNotEmpty &&
+          await NaNationsCup.isOn(
+            _comp,
+            careerId,
+            career.cyclePointer,
+            ncEdition,
+          )) {
+        // An edition on the real 2026-27 shape keeps the places it decided:
+        // its quarter-final winners and League B's winners straight in, the
+        // preliminary round's claims in order (see NaNationsCup.direct).
+        await _storeNaNationsCupPlaces(
+          careerId,
+          career.cyclePointer,
+          ncEdition,
+          [for (final t in naTables) (name: t.name, standings: t.standings)],
+        );
+      } else if (leagueA.isNotEmpty) {
         // Its quarter-final winners too (the next first edition's sides
         // straight in, see NaCupQualifying); an edition without them
         // (drawn before them) sends its Finals Four, else its League A
@@ -474,6 +518,11 @@ extension SeasonRollover on SeasonService {
     // save upgraded mid-cycle starts them here, never in the cycle under
     // way (owner answer 3).
     await _ref.read(youthSeasonServiceProvider).stamp(careerId, nextCycle);
+    // And the Summer Games, unless the manager turned them off (1.2.3): an
+    // old save joins here, never in the cycle under way.
+    await _ref
+        .read(youthSeasonServiceProvider)
+        .stampSummerGames(careerId, nextCycle);
     // And Europe's World Championship qualifying in the real UEFA shape
     // (1.1.2): from the next cycle on, never the one under way.
     await _comp.markDrawWatched(careerId, nextCycle, UefaWcPlayoffs.kind2);
@@ -546,7 +595,7 @@ extension SeasonRollover on SeasonService {
     // friendlies, mirroring a fresh save.
     await CareerService.buildCalendar(
       comp: _comp,
-      nations: nations.values.toList(),
+      world: nations.values.toList(),
       careerId: careerId,
       nationId: nationId,
       rngSeed: career.rngSeed,
@@ -619,7 +668,18 @@ extension SeasonRollover on SeasonService {
       ..invalidate(publicMoodProvider)
       ..invalidate(yMilestonesProvider)
       ..invalidate(fanMoodProvider)
-      ..invalidate(moraleProvider);
+      ..invalidate(moraleProvider)
+      // And the youth sides, of the nation and the year it now is: a reading
+      // still held (a youth screen on its way out) kept the old nation's
+      // team ids after a move, so the squad and line-up the manager then set
+      // for the new nation's U-19 went under the old one's, and its match
+      // never saw them (player report, 2026-12-27).
+      ..invalidate(squadDataProvider)
+      ..invalidate(youthTeamsProvider)
+      ..invalidate(youthReleasesProvider)
+      ..invalidate(youthPoolsProvider)
+      ..invalidate(youthSeniorClaimsProvider)
+      ..invalidate(youthSquadsProvider);
   }
 
   /// Runs [step] (a move of the clock: an advance, a skip, a simulated
@@ -1125,12 +1185,18 @@ extension SeasonRollover on SeasonService {
     await settleNaturalizationWatchList(careerId);
     final cycle = career.cyclePointer;
     final firstYear = CareerService.worldCupYear(cycle) - 3;
-    // Years 2 and 4 of the cycle (owner, 2026-12-17); February of year 4
-    // is before the World Cup. A cycle that already had the old year-1
-    // report keeps it as its main one.
+    // The main report in year 1 or 2, the extra one in year 3 or 4, drawn
+    // per cycle (owner, 2026-12-24; see [NaturalizationScout.openYear]);
+    // February of year 4 is before the World Cup. A cycle that already had
+    // the old year-1 report keeps it as its main one.
     for (final window in NaturalizationScout.windows) {
+      final year = NaturalizationScout.openYear(
+        window,
+        career.rngSeed,
+        cycle,
+      );
       final opens = DateTime(
-        firstYear + window - 1,
+        firstYear + year - 1,
         NaturalizationScout.openMonth,
       );
       if (career.inGameDate.isBefore(opens)) return;
@@ -1560,6 +1626,65 @@ extension SeasonRollover on SeasonService {
         ]),
         year: career.inGameDate.year,
       );
+    }
+  }
+
+  /// Keeps North America's Nations Cup [edition] of [cycle] (drawn on the
+  /// real 2026-27 shape) places for the next cycle's first championship:
+  /// straight in, and the preliminary round's claims in order (see
+  /// [NaNationsCup.prevKind]).
+  Future<void> _storeNaNationsCupPlaces(
+    int careerId,
+    int cycle,
+    int edition,
+    List<NaTable> tables,
+  ) async {
+    const na = Confederation.northAmerica;
+    const kind = CompetitionKind.nationsLeague;
+    Future<List<Fixture>> legs(String a, String b) async => [
+      for (final r in [a, b])
+        ...await _comp.fixturesByRound(
+          careerId,
+          r,
+          kind: kind,
+          confederation: na,
+          edition: edition,
+        ),
+    ];
+    final qf = await legs(NaNationsCup.qfLeg1, NaNationsCup.qfLeg2);
+    final playIn = await legs(
+      NaNationsCup.playInLeg1,
+      NaNationsCup.playInLeg2,
+    );
+    final direct = NaNationsCup.direct(
+      qfWinners: NaCupQualifying.tieWinners(
+        qf,
+        NaNationsCup.qfLeg1,
+        NaNationsCup.qfLeg2,
+      ),
+      tables: tables,
+    );
+    final claims = NaNationsCup.prelimClaims(
+      qfLosers: NaCupQualifying.tieLosers(
+        qf,
+        NaNationsCup.qfLeg1,
+        NaNationsCup.qfLeg2,
+      ),
+      tables: tables,
+      playInWinners: NaCupQualifying.tieWinners(
+        playIn,
+        NaNationsCup.playInLeg1,
+        NaNationsCup.playInLeg2,
+      ),
+    );
+    for (final (list, ids) in [('d', direct), ('p', claims)]) {
+      for (final (i, id) in ids.indexed) {
+        await _comp.markDrawWatched(
+          careerId,
+          cycle + 1,
+          NaNationsCup.prevKind(cycle + 1, list, i, id),
+        );
+      }
     }
   }
 }

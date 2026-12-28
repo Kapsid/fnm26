@@ -129,7 +129,7 @@ void main() {
   /// to a single date and plays everything due by it. The World Championship is
   /// the only tournament with two fixtures at its end — the third-place
   /// play-off two days before the final — so a manager carried to his own final
-  /// had the play-off resolved silently underneath it. The continental
+  /// had the play-off resolved silently underneath it. The European
   /// championship has no third-place play-off, which is exactly why it looked
   /// fine while this one did not.
   test(

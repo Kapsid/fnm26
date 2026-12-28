@@ -11,6 +11,7 @@ library;
 export 'active_badge.dart';
 export 'app_bottom_nav.dart';
 export 'app_card.dart';
+export 'plain_card.dart';
 export 'app_crash_box.dart';
 export 'app_error_state.dart';
 export 'app_list_row.dart';

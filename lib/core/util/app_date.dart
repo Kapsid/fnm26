@@ -5,6 +5,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:fnm/core/config/ui_language.dart';
 import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/core/util/date_order.dart';
 import 'package:intl/intl.dart';
 import 'package:intl/number_symbols.dart';
 import 'package:intl/number_symbols_data.dart';
@@ -112,24 +113,84 @@ abstract final class AppDate {
     final locale = _locale(context);
     // Japanese, Korean, Hungarian and Chinese put the year first
     // (`2030年9月1日`, `2030년 9월 1일`, `2030. szept. 1.`), so they take
-    // intl's own skeleton for the same fields.
+    // intl's own skeleton for the same fields. Their month is a word or
+    // carries its own mark (月, 월), so nobody misreads its order and the
+    // Date format setting leaves it alone.
     final yearFirst = _yearFirst[en];
-    if (yearFirst != null && const {'ja', 'ko', 'hu', 'zh'}.contains(locale)) {
+    if (yearFirst != null && _monthFirstLocales.contains(locale)) {
       return yearFirst(locale).format(date);
     }
     // German writes its day as an ordinal too (`1. Sep. 2030`), so it takes
     // the Czech pattern; so do Danish, Norwegian, Finnish, Croatian
     // and Serbian.
-    final dotted = const {
-      'cs',
-      'de',
-      'da',
-      'nb',
-      'fi',
-      'hr',
-      'sr',
-    }.contains(locale);
-    return DateFormat(dotted ? cs : en, locale).format(date);
+    var pattern = _dotted.contains(locale) ? cs : en;
+    // Month/Day turns `d MMM` round to `MMM d` and leaves everything else
+    // where it was: the weekday in front, the year behind (after a comma,
+    // or the ordinal's own full stop, so the day and the year are not two
+    // bare numbers side by side).
+    if (AppDateOrder.of(context) == DateOrder.monthDay) {
+      pattern = _monthFirst[pattern] ?? pattern;
+    }
+    return DateFormat(pattern, locale).format(date);
+  }
+
+  /// The languages that write the day as an ordinal, with a full stop.
+  static const Set<String> _dotted = {'cs', 'de', 'da', 'nb', 'fi', 'hr', 'sr'};
+
+  /// `1 Sep` / `Sep 1` / `1. zář`: [dayMonth] for a date written with no
+  /// [BuildContext] (a message in the inbox), in [locale] and the order
+  /// [AppDateOrder.fallback] holds. Under Automatic it is `intl`'s own
+  /// day-and-month for the language (`Sep 1` in English), as messages always
+  /// wrote it.
+  static String dayMonthIn(String locale, DateTime date) {
+    westernDigits();
+    final order = AppDateOrder.fallback;
+    if (order == DateOrder.automatic || _monthFirstLocales.contains(locale)) {
+      return DateFormat.MMMd(locale).format(date);
+    }
+    var pattern = _dotted.contains(locale) ? 'd. MMM' : 'd MMM';
+    if (order == DateOrder.monthDay) pattern = _monthFirst[pattern]!;
+    return DateFormat(pattern, locale).format(date);
+  }
+
+  /// The languages that write the month before the day in figures (`3/6`)
+  /// and put the year first in words.
+  static const Set<String> _monthFirstLocales = {'ja', 'ko', 'hu', 'zh'};
+
+  /// Each day-first pattern above, month first, for [DateOrder.monthDay].
+  static const Map<String, String> _monthFirst = {
+    'd MMM': 'MMM d',
+    'd. MMM': 'MMM d.',
+    'd MMM yyyy': 'MMM d, yyyy',
+    'd. MMM yyyy': 'MMM d. yyyy',
+    'd MMM yy': 'MMM d, yy',
+    'd. MMM yy': 'MMM d. yy',
+    'EEE d MMM': 'EEE MMM d',
+    'EEE d. MMM': 'EEE MMM d.',
+  };
+
+  /// Whether a date in [context] is written month first: the manager's
+  /// choice, or under [DateOrder.automatic] the language's own habit (only
+  /// Japanese, Korean, Hungarian and Chinese).
+  static bool monthFirst(BuildContext context) =>
+      _monthFirstFor(AppDateOrder.of(context), _locale(context));
+
+  /// [day] and [month], already written out, joined in the order the
+  /// manager reads dates in: `8 Jun` or `Jun 8`. For a date whose month name
+  /// comes from our own strings rather than from `intl` (the friendlies'
+  /// windows); [year], when given, stays at the end.
+  ///
+  /// Day first under [DateOrder.automatic], as every such date always was.
+  static String joinDayMonth(
+    BuildContext context,
+    String day,
+    String month, {
+    int? year,
+  }) {
+    if (AppDateOrder.of(context) != DateOrder.monthDay) {
+      return [day, month, ?year?.toString()].join(' ');
+    }
+    return year == null ? '$month $day' : '$month $day, $year';
   }
 
   /// The year-first skeleton for each English pattern above, by locale.
@@ -149,12 +210,42 @@ abstract final class AppDate {
   static String dayMonth(BuildContext context, DateTime date) =>
       _write(context, date, en: 'd MMM', cs: 'd. MMM');
 
-  /// `6/3` — a fixture's day in figures, day first, for the schedule's
-  /// narrow date column (owner, 1.0.9: "6. bře" read slower than "6/3").
-  /// Japanese, Korean and Hungarian write the month first (`3/6`), as they
-  /// write the rest of their dates.
+  /// `6/3` — a fixture's day in figures, for the schedule's narrow date
+  /// columns, the call-up tiles and the hub's fixture cards (owner, 1.0.9:
+  /// "6. bře" read slower than "6/3").
+  ///
+  /// The ONE place a date is written as day and month in figures: the order
+  /// is the manager's Date format ([DateOrder]); under Automatic it is the
+  /// language's, day first except in Japanese, Korean, Hungarian and Chinese,
+  /// which write the month first (`3/6`) as they write the rest of their
+  /// dates.
   static String dayMonthNumeric(BuildContext context, DateTime date) =>
-      const {'ja', 'ko', 'hu', 'zh'}.contains(_locale(context))
+      monthFirst(context)
+      ? '${date.month}/${date.day}'
+      : '${date.day}/${date.month}';
+
+  /// [date] as [dayMonthNumeric] would write it under [order]: the example
+  /// on each of the Date format setting's choices.
+  static String dayMonthNumericAs(
+    BuildContext context,
+    DateTime date,
+    DateOrder order,
+  ) => _monthFirstFor(order, _locale(context))
+      ? '${date.month}/${date.day}'
+      : '${date.day}/${date.month}';
+
+  /// Whether [order] puts the month first in [locale].
+  static bool _monthFirstFor(DateOrder order, String locale) => switch (order) {
+    DateOrder.dayMonth => false,
+    DateOrder.monthDay => true,
+    DateOrder.automatic => _monthFirstLocales.contains(locale),
+  };
+
+  /// `6/3` / `3/6`: [dayMonthNumeric] for a date written with no
+  /// [BuildContext] (a message's fallback), by the setting alone and [locale]
+  /// for Automatic.
+  static String dayMonthNumericIn(String locale, DateTime date) =>
+      _monthFirstFor(AppDateOrder.fallback, locale)
       ? '${date.month}/${date.day}'
       : '${date.day}/${date.month}';
 
@@ -174,6 +265,10 @@ abstract final class AppDate {
   /// `1 Sep 30` / `1. zář 30` — a full date squeezed into a narrow column.
   static String dayMonthShortYear(BuildContext context, DateTime date) =>
       _write(context, date, en: 'd MMM yy', cs: 'd. MMM yy');
+
+  /// `Wed 12 Jun` / `st 12. čvn`: the match preview's date.
+  static String weekdayDayMonth(BuildContext context, DateTime date) =>
+      _write(context, date, en: 'EEE d MMM', cs: 'EEE d. MMM');
 
   /// `WED 12 JUN` / `ST 12. ČVN` — the next match's kick-off stamp.
   ///
@@ -204,7 +299,7 @@ abstract final class AppDate {
   /// the nominative (`září`, `wrzesień`), not the genitive a date uses.
   static String monthYearLongCaps(BuildContext context, DateTime date) {
     final locale = _locale(context);
-    final text = const {'ja', 'ko', 'hu', 'zh'}.contains(locale)
+    final text = _monthFirstLocales.contains(locale)
         ? DateFormat.yMMMM(locale).format(date)
         : DateFormat('LLLL yyyy', locale).format(date);
     return text.capsIn(Localizations.localeOf(context).languageCode);

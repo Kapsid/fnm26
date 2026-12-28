@@ -15,6 +15,7 @@ import 'package:fnm/domain/entities/player_role.dart';
 import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/services/player/discipline.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
+import 'package:fnm/domain/services/squad/squad_selection.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/career_pool.dart';
@@ -30,8 +31,9 @@ import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
 /// Smallest squad a manager may call up (must field an XI plus cover).
 const int kMinSquadSize = 16;
 
-/// Largest squad a manager may call up (a full tournament squad).
-const int kMaxSquadSize = 23;
+/// Largest squad a manager may call up (a full tournament squad, the modern
+/// twenty-six: see [SquadSelection.seniorMax]).
+const int kMaxSquadSize = SquadSelection.seniorMax;
 
 /// The fewest AVAILABLE (unbanned, uninjured) players a squad must contain.
 /// A manager may name someone serving a ban or nursing a knock — that's their

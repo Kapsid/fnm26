@@ -12,6 +12,7 @@ import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/regional_history.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
+import 'package:fnm/domain/services/nation/dormant_nations.dart';
 
 void main() {
   final nations = [
@@ -23,7 +24,11 @@ void main() {
 
   test('every member is in the world, and the fields are full', () {
     for (final cup in RegionalCups.all) {
-      final codes = {for (final n in nations) n.code};
+      // A dormant nation (Bali) is a member only in the world that has it.
+      final codes = {
+        for (final n in nations) n.code,
+        for (final n in DormantNations.all) n.code,
+      };
       expect(codes.containsAll(cup.memberCodes), isTrue, reason: cup.name);
       expect(RegionalCups.fieldOf(cup, nations), hasLength(cup.fieldSize));
     }
@@ -250,13 +255,14 @@ void main() {
           old.fin,
         );
       }
-      // Its editions sit after the Asian cups' in the edition column.
+      // Its editions sit after the Asian cups' in the edition column (the
+      // South, East and Central Asia Cups', 1.2.3, after them all).
       final editions = {
         for (final c in RegionalCups.all)
           for (var s = 0; s < RegionalCups.yearsOfCup(c, 2030).length; s++)
             RegionalCups.editionOf(c, s),
       };
-      expect(editions, {0, 1, 2, 3, 4, 5, 6});
+      expect(editions, {0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13});
     });
 
     test('a new host every year, never one that has never staged it', () {

@@ -4,7 +4,7 @@
 # recreate it. Unauthorized copying may result in legal action. See NOTICE.
 #
 # A penalty shoot-out, staged kick by kick from the game's `shootout`
-# message (BRIDGE.md): the taker walks from the centre circle to the spot,
+# message (BRIDGE.md): the taker steps back from the ball to his mark,
 # runs up and strikes, the keeper dives, and the ball goes in, is saved,
 # goes wide or hits the post. Every position comes from the game (the same
 # frames its 2D close-up draws); this only interpolates them and picks the

@@ -51,7 +51,8 @@ extension SeasonConfedPlayoffs on SeasonService {
     // round added later lands where the first one said it would.
     final existing = <Fixture>[
       for (final conf in ConfedPlayoffs.confederations)
-        for (final round in ConfedPlayoffs.rounds)
+        // Not Oceania's preliminary round, played in March.
+        for (final round in ConfedPlayoffs.stepRounds)
           ...await _comp.fixturesByRound(
             careerId,
             round,
@@ -89,7 +90,17 @@ extension SeasonConfedPlayoffs on SeasonService {
     for (final conf in ConfedPlayoffs.confederations) {
       final groups = grouped[conf] ?? const <List<GroupStanding>>[];
       final hosts = hostBerths[conf] ?? 0;
-      final entrants = ConfedPlayoffs.entrants(conf, groups, hosts: hosts);
+      // Oceania on the three-round shape (see [OfcQualifying]): the top two
+      // of each group to its semi-finals.
+      final ofcSemis =
+          conf == OfcQualifying.confederation &&
+          await OfcQualifying.isOn(_comp, careerId, cycle);
+      final entrants = ConfedPlayoffs.entrants(
+        conf,
+        groups,
+        hosts: hosts,
+        ofcSemis: ofcSemis,
+      );
       if (entrants.isEmpty) continue;
       final berths = QualificationFormat.forConfederation(
         conf,
@@ -326,6 +337,109 @@ extension SeasonConfedPlayoffs on SeasonService {
           final tie = {leg2.first.homeNationId, leg2.first.awayNationId};
           if (tie.contains(me) && winner != me) await miss();
           icEntrants[conf] = [winner];
+
+        case Confederation.oceania when ofcSemis:
+          if (stored[ConfedPlayoffs.ofcGroup] == null) {
+            var semis = OfcQualifying.semis(groups);
+            // Not two groups (never drawn so): the ladder's best four, 1 v
+            // 4 and 2 v 3.
+            if (semis.isEmpty) semis = ConfedPlayoffs.cafSemis(entrants);
+            await _comp.saveDrawSlots(
+              careerId: careerId,
+              cycle: cycle,
+              kind: kind,
+              confederation: conf,
+              slots: ConfedPlayoffs.toSlots({
+                ConfedPlayoffs.ofcGroup: [
+                  for (final (h, a) in semis) ...[h, a],
+                ],
+              }),
+            );
+            await _comp.addKnockoutFixtures(
+              careerId: careerId,
+              round: ConfedPlayoffs.ofcSemi,
+              kind: kind,
+              confederation: conf,
+              pairings: semis,
+              date: dayFor(days.first, semis),
+            );
+            final mine = semis
+                .where((p) => p.$1 == me || p.$2 == me)
+                .firstOrNull;
+            if (mine != null) {
+              await _comp.addTextMessage(
+                l: _l,
+                careerId: careerId,
+                dedupKey: 'confplayoff:$wcYear',
+                category: 'draw',
+                title: MsgText(MsgKey.newsOfcSemiTitle, [
+                  name(mine.$1 == me ? mine.$2 : mine.$1),
+                ]),
+                body: const MsgText(MsgKey.newsOfcSemiBody),
+                year: wcYear - 1,
+              );
+            }
+            pending = true;
+            continue;
+          }
+          final semis = await round(ConfedPlayoffs.ofcSemi);
+          for (final f in semis) {
+            if (f.hasResult &&
+                (f.homeNationId == me || f.awayNationId == me) &&
+                SeasonService._winner(f) != me) {
+              await miss();
+            }
+          }
+          if (semis.length < 2 || !semis.every((f) => f.hasResult)) {
+            pending = true;
+            continue;
+          }
+          final finals = await round(ConfedPlayoffs.ofcFinal);
+          if (finals.isEmpty) {
+            final seeds = stored[ConfedPlayoffs.ofcGroup] ?? const <int>[];
+            int winnerOf(int seed) => SeasonService._winner(
+              semis.firstWhere(
+                (f) => f.homeNationId == seed || f.awayNationId == seed,
+                orElse: () => semis.first,
+              ),
+            );
+            final pairing = seeds.length == 4
+                ? (winnerOf(seeds[0]), winnerOf(seeds[2]))
+                : (
+                    SeasonService._winner(semis[0]),
+                    SeasonService._winner(semis[1]),
+                  );
+            await _comp.addKnockoutFixtures(
+              careerId: careerId,
+              round: ConfedPlayoffs.ofcFinal,
+              kind: kind,
+              confederation: conf,
+              pairings: [pairing],
+              date: dayFor(days.cafFinalDay, [pairing]),
+            );
+            if (pairing.$1 == me || pairing.$2 == me) {
+              await _comp.addTextMessage(
+                l: _l,
+                careerId: careerId,
+                dedupKey: 'ofcfinal:$wcYear',
+                category: 'draw',
+                title: MsgText(MsgKey.newsOfcFinalTitle, [
+                  name(pairing.$1 == me ? pairing.$2 : pairing.$1),
+                ]),
+                body: const MsgText(MsgKey.newsOfcFinalBody),
+                year: wcYear - 1,
+              );
+            }
+            pending = true;
+            continue;
+          }
+          final decider = finals.first;
+          if (!decider.hasResult) {
+            pending = true;
+            continue;
+          }
+          qualified.add(SeasonService._winner(decider));
+          icEntrants[conf] = [SeasonService._loser(decider)];
 
         case Confederation.oceania:
           if (stored.isEmpty) {

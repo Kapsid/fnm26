@@ -68,6 +68,9 @@ String nationsCupFinishLabel(
     return switch (finals) {
       NationsCupFinish.champions => l.careerNationsCupZoneWon(z),
       NationsCupFinish.runnersUp => l.careerNationsCupZoneRunnerUp(z),
+      // The African cup plays no third-place match.
+      NationsCupFinish.thirdPlace ||
+      NationsCupFinish.fourthPlace ||
       NationsCupFinish.semiFinalist => l.careerNationsCupZoneSemi(z),
       NationsCupFinish.quarterFinalist => l.careerNationsCupZoneQuarter(z),
       NationsCupFinish.roundOf16 => l.careerNationsCupZoneRoundOf16(z),
@@ -77,6 +80,8 @@ String nationsCupFinishLabel(
   return switch (finals) {
     NationsCupFinish.champions => l.careerNationsCupWon(league),
     NationsCupFinish.runnersUp => l.careerNationsCupRunnerUp(league),
+    NationsCupFinish.thirdPlace => l.careerNationsCupThird(league),
+    NationsCupFinish.fourthPlace => l.careerNationsCupFourth(league),
     NationsCupFinish.semiFinalist => l.careerNationsCupSemi(league),
     // A ladder cup has no quarter-final; its Finals Four opens at the semis.
     NationsCupFinish.quarterFinalist ||

@@ -11,6 +11,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// run can be abandoned or deleted without losing the stamp it earned.
 String _bestKey(String campaignId) => 'campaign_best_v1:$campaignId';
 
+/// The shared_preferences key marking a campaign the manager has started at
+/// least once on this device, whatever became of the run. Clears the list's
+/// New badge for good.
+const String _startedPrefix = 'campaign_started_v1:';
+
 /// Remembers the best result per campaign on this device.
 class CampaignRecordStore {
   const CampaignRecordStore(this._ref);
@@ -33,6 +38,22 @@ class CampaignRecordStore {
     }
     _ref.invalidate(campaignBestProvider(id));
   }
+
+  /// The campaigns ever started on this device.
+  Future<Set<String>> started() async {
+    final prefs = await SharedPreferences.getInstance();
+    return {
+      for (final k in prefs.getKeys())
+        if (k.startsWith(_startedPrefix)) k.substring(_startedPrefix.length),
+    };
+  }
+
+  /// Marks [id] started: its New badge is gone from then on.
+  Future<void> markStarted(String id) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('$_startedPrefix$id', true);
+    _ref.invalidate(campaignStartedProvider);
+  }
 }
 
 final Provider<CampaignRecordStore> campaignRecordStoreProvider = Provider(
@@ -45,4 +66,12 @@ final Provider<CampaignRecordStore> campaignRecordStoreProvider = Provider(
 final AutoDisposeFutureProviderFamily<int?, String> campaignBestProvider =
     FutureProvider.autoDispose.family<int?, String>(
       (ref, id) => ref.read(campaignRecordStoreProvider).best(id),
+    );
+
+/// The ids of the campaigns ever started on this device (see
+/// [CampaignRecordStore.markStarted]). Reads the store, which invalidates
+/// this after every write, as [campaignBestProvider] does.
+final AutoDisposeFutureProvider<Set<String>> campaignStartedProvider =
+    FutureProvider.autoDispose<Set<String>>(
+      (ref) => ref.read(campaignRecordStoreProvider).started(),
     );

@@ -361,7 +361,10 @@ void main() {
         '${Routes.tournaments}?careerId=${s.save.careerId}',
       );
       await _toStandingsSection(tester);
-      expect(find.text(enL.standingsFriendlyCups.toUpperCase()), findsOneWidget);
+      expect(
+        find.text(enL.standingsFriendlyCups.toUpperCase()),
+        findsOneWidget,
+      );
       final tileG = find.byKey(TournamentsScreen.friendlyCupTileKey(s.groups));
       final tileK = find.byKey(
         TournamentsScreen.friendlyCupTileKey(s.knockout),

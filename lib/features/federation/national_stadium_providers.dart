@@ -6,10 +6,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/career.dart';
+import 'package:fnm/domain/entities/enums.dart' show Confederation;
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/venues.dart';
 import 'package:fnm/domain/services/federation/national_stadiums.dart';
 import 'package:fnm/domain/services/federation/stadiums2/stadium_condition.dart';
+import 'package:fnm/domain/services/federation/stadiums2/stadium_demand.dart';
 import 'package:fnm/domain/services/federation/stadiums2/stadium_economy.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/match/attendance.dart' show MatchGround;
@@ -250,7 +252,31 @@ class NationalStadiumsView {
     required this.building,
     this.inflationCycle,
     this.fanBase = 1,
+    this.confederation,
   });
+
+  /// The nation's confederation, for the capacity picker's hosting lines
+  /// (its continental championship's bar); null when not read.
+  final Confederation? confederation;
+
+  /// About how many an ordinary home qualifier draws to a ground of [seats]
+  /// among the national grounds as they stand (the biggest is the national
+  /// stadium, any other a regional ground), for the capacity picker's fill
+  /// hint ([StadiumDemand.typicalCrowd]).
+  int typicalCrowdAt(NationalStadium s, int seats) {
+    final market = fanBase <= 1
+        ? NationalStadiums.marketOf(nationId)
+        : (NationalStadiums.marketOf(nationId) * fanBase).round();
+    final regional = stadiums.any(
+      (o) => o.ref != s.ref && o.openIn(cycle) && o.capacity > seats,
+    );
+    return StadiumDemand.typicalCrowd(market: market, regional: regional);
+  }
+
+  /// What a ground of [seats] costs to keep for a cycle, its seats alone
+  /// (modules aside), at this cycle's prices.
+  int upkeepAt(int seats) =>
+      StadiumEconomy.upkeep(seats: seats, cycle: inflationCycle ?? 0);
 
   /// The nation's fan base, grown as it rose (`FanBase`; 1 for most): the
   /// market every ground's income reads.
@@ -266,10 +292,39 @@ class NationalStadiumsView {
     return c == null ? euros : StadiumEconomy.inflate(euros, c);
   }
 
-  /// What enlarging [s] costs now, or null at the top level.
-  int? enlargeCostOf(NationalStadium s) {
-    final cost = NationalStadiums.enlargeCost(s.capacity);
+  /// What enlarging [s] costs now, or null at the top level: to the old
+  /// fixed target ([StadiumLevels.enlargedTo]), or to [to] seats when the
+  /// manager chose them (null too when [to] is outside
+  /// [StadiumLevels.enlargeRange]).
+  int? enlargeCostOf(NationalStadium s, {int? to}) {
+    final cost = to == null
+        ? NationalStadiums.enlargeCost(s.capacity)
+        : NationalStadiums.enlargeCostTo(s.capacity, to);
     return cost == null ? null : priced(cost);
+  }
+
+  /// The seats [s] may be enlarged to, or null at the top level.
+  ({int min, int max, int standard})? enlargeRangeOf(NationalStadium s) =>
+      StadiumLevels.enlargeRange(s.capacity);
+
+  /// What the smallest enlargement of [s] costs now (the cheapest the
+  /// manager can choose), or null at the top level.
+  int? cheapestEnlargeOf(NationalStadium s) {
+    final range = enlargeRangeOf(s);
+    return range == null ? null : enlargeCostOf(s, to: range.min);
+  }
+
+  /// The biggest enlargement of [s] the free funds pay for, on the step;
+  /// the smallest when not even that is affordable ([upgradeBlock] says
+  /// so). Null at the top level.
+  int? maxAffordableEnlargeOf(NationalStadium s) {
+    final range = enlargeRangeOf(s);
+    if (range == null) return null;
+    var seats = range.max;
+    while (seats > range.min && enlargeCostOf(s, to: seats)! > freeFunds) {
+      seats -= StadiumLevels.enlargeStep;
+    }
+    return seats;
   }
 
   final int careerId;
@@ -339,10 +394,11 @@ class NationalStadiumsView {
         )
       : 0;
 
-  /// Why [s] cannot be enlarged now, or null when it can.
+  /// Why [s] cannot be enlarged now, or null when it can. The smallest
+  /// enlargement is what has to be affordable: the size is chosen.
   StadiumBlock? upgradeBlock(NationalStadium s) {
     if (!s.openIn(cycle)) return StadiumBlock.underConstruction;
-    final cost = enlargeCostOf(s);
+    final cost = cheapestEnlargeOf(s);
     if (cost == null) return StadiumBlock.topLevel;
     if (resizedThisCycle.contains(s.ref)) return StadiumBlock.doneThisCycle;
     if (!window) return StadiumBlock.closed;
@@ -467,6 +523,10 @@ Future<NationalStadiumsView?> _loadView(
     },
     building: all.any((s) => s.built && !s.openIn(cycle)),
     inflationCycle: ref.read(stadiums2EnabledProvider) ? cycle : null,
+    confederation: !withIncome
+        ? null
+        : (await ref.read(nationRepositoryProvider).byId(nationId))
+              ?.confederation,
   );
 }
 
@@ -513,6 +573,18 @@ stadiumMoodEffectProvider = FutureProvider.autoDispose
       );
     });
 
+/// What the 1.2.0 stadiums pay at a rollover, line by line (see
+/// [NationalStadiumService.gateBreakdownAt]): [gates] less [matchday] less
+/// [upkeep], never below zero and held to [cap], is [income].
+typedef StadiumGateBreakdown = ({
+  int gates,
+  int matchday,
+  int upkeep,
+  int matches,
+  int cap,
+  int income,
+});
+
 /// The marker a cycle-start stadium payment leaves (row = the cycle it opened).
 String stadiumIncomeKind(int cycle, int euros) => 'stadiumIncome:$cycle:$euros';
 
@@ -526,12 +598,15 @@ class NationalStadiumService {
 
   final Ref _ref;
 
-  /// Enlarges [stadium] of the career's nation into the next level. Everything
-  /// is re-read here, never taken from the screen, and the marker is checked
-  /// inside the same transaction that charges: a double tap, or a stale
-  /// screen, never pays twice. Returns whether it was bought.
-  Future<bool> upgrade(int careerId, StadiumRef stadium) =>
-      _resize(careerId, stadium, enlarge: true);
+  /// Enlarges [stadium] of the career's nation into the next level: to
+  /// [seats] when the manager chose them (inside
+  /// [StadiumLevels.enlargeRange], on its step, or the order is refused),
+  /// else to the old fixed target. Everything is re-read here, never taken
+  /// from the screen, and the marker is checked inside the same transaction
+  /// that charges: a double tap, or a stale screen, never pays twice.
+  /// Returns whether it was bought.
+  Future<bool> upgrade(int careerId, StadiumRef stadium, {int? seats}) =>
+      _resize(careerId, stadium, enlarge: true, chosen: seats);
 
   /// Downsizes [stadium] into the level below: fewer seats, less upkeep,
   /// nothing refunded ([NationalStadiums.downsizeRefund]).
@@ -542,6 +617,7 @@ class NationalStadiumService {
     int careerId,
     StadiumRef stadium, {
     required bool enlarge,
+    int? chosen,
   }) async {
     final view = await _loadView(_ref, careerId);
     if (view == null) return false;
@@ -554,9 +630,17 @@ class NationalStadiumService {
         ? view.upgradeBlock(target)
         : view.downsizeBlock(target);
     if (block != null) return false;
-    final seats = enlarge
-        ? StadiumLevels.enlargedTo(target.capacity)
-        : StadiumLevels.downsizedTo(target.capacity);
+    final int? seats;
+    if (!enlarge) {
+      seats = StadiumLevels.downsizedTo(target.capacity);
+    } else if (chosen == null) {
+      seats = StadiumLevels.enlargedTo(target.capacity);
+    } else {
+      // Exactly what the picker offers, or nothing: never a size (or a
+      // price) other than the one the manager saw.
+      final fits = StadiumLevels.enlargeTarget(target.capacity, chosen);
+      seats = fits == chosen ? chosen : null;
+    }
     if (seats == null) return false;
     final work = StadiumWork.resize(
       nationId: view.nationId,
@@ -566,7 +650,7 @@ class NationalStadiumService {
       enlarge: enlarge,
     );
     final cost = enlarge
-        ? view.enlargeCostOf(target)!
+        ? view.enlargeCostOf(target, to: seats)!
         : -NationalStadiums.downsizeRefund;
     return _charge(
       careerId,
@@ -748,27 +832,48 @@ class NationalStadiumService {
     // The stadiums of 1.2.0: the closing cycle's gates less the matchday
     // costs and the upkeep
     // (see `Stadiums2Service.cycleMoney`), held to the same cap.
-    if (_ref.read(stadiums2EnabledProvider)) {
-      final money = await _ref
-          .read(stadiums2ServiceProvider)
-          .cycleMoney(careerId, nationId, intoCycle - 1);
-      final grant =
-          (await _ref
-                  .read(federationServiceProvider)
-                  .incomeForCycle(careerId, intoCycle - 1))
-              .grant;
-      return StadiumEconomy.cycleIncome(
-        gates: money.gates,
-        matchday: money.matchday,
-        upkeep: money.upkeep,
-        grant: grant,
-      );
-    }
+    final gates = await gateBreakdownAt(careerId, nationId, intoCycle);
+    if (gates != null) return gates.income;
     final parts = await incomeParts(careerId, nationId, intoCycle);
     return FanMood.stadiumIncome(
       estate: parts.estate,
       grant: parts.grant,
       mood: parts.mood,
+    );
+  }
+
+  /// The stadiums of 1.2.0's income at the start of [intoCycle], laid out
+  /// as the rollover sums it: the closing cycle's home gates, what staging
+  /// those matches cost, the estate's upkeep, the cap (a tenth of the
+  /// closing cycle's central grant) and what is paid. Null with the flag
+  /// off. [incomeAt] pays [StadiumGateBreakdown.income], so the summary's
+  /// lines and the money always agree.
+  Future<StadiumGateBreakdown?> gateBreakdownAt(
+    int careerId,
+    int nationId,
+    int intoCycle,
+  ) async {
+    if (!_ref.read(stadiums2EnabledProvider)) return null;
+    final money = await _ref
+        .read(stadiums2ServiceProvider)
+        .cycleMoney(careerId, nationId, intoCycle - 1);
+    final grant =
+        (await _ref
+                .read(federationServiceProvider)
+                .incomeForCycle(careerId, intoCycle - 1))
+            .grant;
+    return (
+      gates: money.gates,
+      matchday: money.matchday,
+      upkeep: money.upkeep,
+      matches: money.matches,
+      cap: NationalStadiums.cappedToGrant(1 << 52, grant),
+      income: StadiumEconomy.cycleIncome(
+        gates: money.gates,
+        matchday: money.matchday,
+        upkeep: money.upkeep,
+        grant: grant,
+      ),
     );
   }
 

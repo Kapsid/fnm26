@@ -34,8 +34,16 @@ class MatchSummaryTab extends StatelessWidget {
     this.homeId,
     this.awayId,
     this.onOpenPlayer,
+    this.tieLine,
     super.key,
   });
+
+  /// A second leg's footer on the scoreboard card, under a 1 px rule: the
+  /// tie's aggregate and who goes through (see [matchTieLine]); null for
+  /// any other match.
+  final String? tieLine;
+
+  static const Key tieLineKey = Key('summary.scoreboard.tie');
 
   static const Key scoreboardKey = Key('summary.scoreboard');
   static const Key scoreboardScoreKey = Key('summary.scoreboard.score');
@@ -255,6 +263,24 @@ class MatchSummaryTab extends StatelessWidget {
                 const SizedBox(width: AppSpacing.md),
                 scorerColumn(away, TextAlign.end),
               ],
+            ),
+          ],
+          if (tieLine case final t?) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Container(height: 1, color: AppColors.outlineVariant),
+            const SizedBox(height: AppSpacing.sm),
+            // Whole, on as many lines as it takes (German wraps to two).
+            Text(
+              t,
+              key: tieLineKey,
+              textAlign: TextAlign.center,
+              style: AppTypography.labelSmall.copyWith(
+                fontFamily: AppFonts.mono,
+                fontSize: 11,
+                letterSpacing: 0.5,
+                color: kAggregateSilver,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
             ),
           ],
         ],

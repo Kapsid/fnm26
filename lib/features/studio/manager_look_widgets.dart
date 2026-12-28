@@ -18,8 +18,6 @@ import 'package:fnm/features/studio/studio_manager.dart';
 
 /// Ink for the figure's lines and features.
 const Color _ink = Color(0xFF0F1113);
-const Color _skin = Color(0xFFD5A07C);
-const Color _hair = Color(0xFF2B211B);
 const Color _shirt = Color(0xFFE9E6DF);
 const Color _charcoal = Color(0xFF2E3238);
 const Color _navy = Color(0xFF1F2A44);
@@ -28,14 +26,15 @@ const Color _padded = Color(0xFF24282D);
 const Color _quilt = Color(0xFF3D434B);
 const Color _vest = Color(0xFF3A3F47);
 
-/// The manager, head and shoulders, in [outfit]. [accent] colours his tie,
-/// scarf or tracksuit (the nation's colour on his card). [height] is the
-/// figure's; it is 5:6 wide.
+/// The manager, head and shoulders, in [outfit], with [face]. [accent]
+/// colours his tie, scarf or tracksuit (the nation's colour on his card).
+/// [height] is the figure's; it is 5:6 wide.
 class ManagerFigure extends StatelessWidget {
   const ManagerFigure({
     required this.outfit,
     this.accent = AppColors.primary,
     this.height = 56,
+    this.face = ManagerFace.classic,
     super.key,
   });
 
@@ -44,31 +43,72 @@ class ManagerFigure extends StatelessWidget {
   final ManagerOutfit outfit;
   final Color accent;
   final double height;
+  final ManagerFace face;
 
   @override
   Widget build(BuildContext context) => SizedBox(
     key: keyFor(outfit),
     width: height * 100 / 120,
     height: height,
-    child: CustomPaint(painter: ManagerFigurePainter(outfit, accent)),
+    child: CustomPaint(painter: ManagerFigurePainter(outfit, accent, face)),
   );
 }
 
-/// Draws [ManagerFigure] on a 100 x 120 grid scaled to the canvas.
+/// The manager's head alone, filling a [size] square: what the Studio's
+/// face picker shows for each option.
+class ManagerHead extends StatelessWidget {
+  const ManagerHead({
+    required this.face,
+    this.accent = AppColors.primary,
+    this.size = 48,
+    super.key,
+  });
+
+  final ManagerFace face;
+  final Color accent;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: size,
+    child: CustomPaint(
+      painter: ManagerFigurePainter.head(face, accent),
+    ),
+  );
+}
+
+/// Draws [ManagerFigure] on a 100 x 120 grid scaled to the canvas (or, for
+/// [headOnly], its head's square from 20, 6 to 80, 66).
 class ManagerFigurePainter extends CustomPainter {
-  const ManagerFigurePainter(this.outfit, this.accent);
+  const ManagerFigurePainter(
+    this.outfit,
+    this.accent, [
+    this.face = ManagerFace.classic,
+  ]) : headOnly = false;
+
+  /// [face]'s head alone, in the free shirt and tie.
+  const ManagerFigurePainter.head(this.face, this.accent)
+    : outfit = ManagerOutfit.shirt,
+      headOnly = true;
 
   final ManagerOutfit outfit;
   final Color accent;
+  final ManagerFace face;
+  final bool headOnly;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final s = size.height / 120;
+    final s = headOnly ? size.height / 60 : size.height / 120;
     canvas
       ..save()
-      ..clipRect(Offset.zero & size)
-      ..translate((size.width - 100 * s) / 2, 0)
-      ..scale(s);
+      ..clipRect(Offset.zero & size);
+    if (headOnly) {
+      canvas.translate((size.width - 60 * s) / 2 - 20 * s, -6 * s);
+    } else {
+      canvas.translate((size.width - 100 * s) / 2, 0);
+    }
+    canvas.scale(s);
+    final skin = face.skinColour;
     final line = Paint()
       ..color = _ink
       ..style = PaintingStyle.stroke
@@ -91,7 +131,7 @@ class ManagerFigurePainter extends CustomPainter {
         canvas.drawLine(Offset(x1, y1), Offset(x2, y2), paint ?? line);
 
     // Neck, under everything worn.
-    fill(poly([44, 56, 56, 56, 57, 82, 43, 82]), _skin);
+    fill(poly([44, 56, 56, 56, 57, 82, 43, 82]), skin);
 
     // The torso, shoulders to the foot of the picture.
     final torso = Path()
@@ -231,40 +271,16 @@ class ManagerFigurePainter extends CustomPainter {
       ..drawPath(torso, line);
 
     // Ears, head, hair, face.
-    fill(Path()..addOval(const Rect.fromLTWH(29.5, 38, 6, 10)), _skin);
-    fill(Path()..addOval(const Rect.fromLTWH(64.5, 38, 6, 10)), _skin);
-    fill(Path()..addOval(const Rect.fromLTWH(33, 20, 34, 44)), _skin);
-    final hair = Path()
-      ..moveTo(32.6, 44)
-      ..cubicTo(30, 24, 40, 16, 51, 16)
-      ..cubicTo(62, 16, 70, 24, 67.4, 44)
-      ..lineTo(65.6, 44)
-      ..lineTo(64.6, 33)
-      ..quadraticBezierTo(56, 29, 44, 29.5)
-      ..quadraticBezierTo(37.5, 30.5, 35.6, 36)
-      ..lineTo(34.6, 44)
-      ..close();
-    fill(hair, _hair);
-    final dot = Paint()..color = _ink;
-    canvas
-      ..drawCircle(const Offset(44, 43.5), 1.5, dot)
-      ..drawCircle(const Offset(56, 43.5), 1.5, dot);
-    seg(40.5, 38.6, 46.5, 38);
-    seg(53.5, 38, 59.5, 38.6);
-    canvas.drawPath(
-      Path()
-        ..moveTo(50.5, 45)
-        ..lineTo(49, 51)
-        ..lineTo(51.5, 51),
-      line,
-    );
-    seg(45.5, 55.5, 54.5, 55.5);
+    paintManagerHead(canvas, face, line: line, fill: fill);
     canvas.restore();
   }
 
   @override
   bool shouldRepaint(ManagerFigurePainter oldDelegate) =>
-      oldDelegate.outfit != outfit || oldDelegate.accent != accent;
+      oldDelegate.outfit != outfit ||
+      oldDelegate.accent != accent ||
+      oldDelegate.face != face ||
+      oldDelegate.headOnly != headOnly;
 }
 
 /// The accent the manager's look is drawn in: the theme's nation colour, or
@@ -279,6 +295,7 @@ class ManagerPortrait extends StatelessWidget {
     required this.outfit,
     required this.accent,
     this.size = 56,
+    this.face = ManagerFace.classic,
     super.key,
   });
 
@@ -287,6 +304,7 @@ class ManagerPortrait extends StatelessWidget {
   final ManagerOutfit outfit;
   final Color accent;
   final double size;
+  final ManagerFace face;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -303,6 +321,7 @@ class ManagerPortrait extends StatelessWidget {
       outfit: outfit,
       accent: accent,
       height: size * 1.08,
+      face: face,
     ),
   );
 }

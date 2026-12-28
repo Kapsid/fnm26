@@ -17,18 +17,21 @@ import '../../helpers/fixtures.dart';
 /// Youth teams stage 3: what a youth appearance is worth toward growth, and
 /// that it stays modest.
 void main() {
-  test('the development column: elite > good > manager > basic > caretaker', () {
-    final order = [
-      YouthCoaching.devMultiplier(StaffTier.elite),
-      YouthCoaching.devMultiplier(StaffTier.good),
-      YouthCoaching.managerDevMultiplier,
-      YouthCoaching.devMultiplier(StaffTier.basic),
-      YouthCoaching.devMultiplier(null),
-    ];
-    for (var i = 1; i < order.length; i++) {
-      expect(order[i], lessThan(order[i - 1]));
-    }
-  });
+  test(
+    'the development column: elite > good > manager > basic > caretaker',
+    () {
+      final order = [
+        YouthCoaching.devMultiplier(StaffTier.elite),
+        YouthCoaching.devMultiplier(StaffTier.good),
+        YouthCoaching.managerDevMultiplier,
+        YouthCoaching.devMultiplier(StaffTier.basic),
+        YouthCoaching.devMultiplier(null),
+      ];
+      for (var i = 1; i < order.length; i++) {
+        expect(order[i], lessThan(order[i - 1]));
+      }
+    },
+  );
 
   test('form moves a credit by at most a fifth either way', () {
     expect(YouthDevelopment.formFactor(null), 1);
@@ -130,8 +133,10 @@ void main() {
       basicPoints += basic;
     }
     // ignore: avoid_print
-    print('forty youth matches, 400 boys: elite +$elitePoints, '
-        'basic +$basicPoints');
+    print(
+      'forty youth matches, 400 boys: elite +$elitePoints, '
+      'basic +$basicPoints',
+    );
     expect(elitePoints, greaterThan(0));
     expect(elitePoints, greaterThan(basicPoints));
     // Modest: on average well under a point a boy.

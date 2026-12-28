@@ -1378,18 +1378,23 @@ class _PlayerNode extends StatelessWidget {
                 child: _RimBadge(
                   key: ValueKey('pitchPos$slot'),
                   label: position.label,
-                  // A place changed within the shape keeps its fit colour on
-                  // the text (that is still the thing being read) and wears the
-                  // accent around it, so the change is visible without
-                  // shouting over the fit cue.
-                  color: fit,
-                  border: switched ? switchedAccent : null,
-                  // The darkest surface rather than a tint of the cue: the
-                  // label is the thing being read, so it gets the most contrast
-                  // the palette has.
-                  background: switched
-                      ? switchedAccent.withValues(alpha: 0.24)
-                      : AppColors.surfaceContainerLowest,
+                  // A silver chip, the app's own colour, square-cornered: his
+                  // natural place is the filled chip, the right line in
+                  // another place the outlined one, out of position amber.
+                  // A place changed within the shape wears the accent around
+                  // it, so the change is visible without shouting over the
+                  // fit cue.
+                  color: switch (fit) {
+                    AppColors.positive ||
+                    AppColors.warning => AppColors.surfaceContainerLowest,
+                    _ => fit,
+                  },
+                  border: switched ? switchedAccent : _chipFill(fit),
+                  background: switch (fit) {
+                    AppColors.positive || AppColors.warning => _chipFill(fit),
+                    _ => AppColors.surfaceContainerLowest,
+                  },
+                  chip: true,
                   maxWidth: metrics.node,
                   fontSize: _rimFontSize(metrics.disc),
                 ),
@@ -1881,8 +1886,12 @@ class _RimBadge extends StatelessWidget {
     required this.maxWidth,
     this.border,
     this.fontSize = 8,
+    this.chip = false,
     super.key,
   });
+
+  /// The position's chip: square corners, whatever its size.
+  final bool chip;
 
   final String label;
   final Color color;
@@ -1926,7 +1935,9 @@ class _RimBadge extends StatelessWidget {
         // the part that reaches toward the neighbouring balls, and a square
         // corner on a "100%" touched the centre-back beside a holding
         // midfielder at 320.
-        borderRadius: fontSize > 8
+        borderRadius: chip
+            ? BorderRadius.circular(2)
+            : fontSize > 8
             ? BorderRadius.circular(999)
             : AppRadii.smAll,
         border: Border.all(color: border ?? color),
@@ -1939,6 +1950,11 @@ class _RimBadge extends StatelessWidget {
     );
   }
 }
+
+/// The position chip's fill for a fit colour: his own place is the app's
+/// silver, out of position stays amber; any other cue keeps its colour.
+Color _chipFill(Color fit) =>
+    fit == AppColors.positive ? AppColors.primary : fit;
 
 /// The colour cue for a remaining-energy value: green when fresh, orange once
 /// tiring (below 75%), red when spent (below 50%) — a shared scale so the pitch

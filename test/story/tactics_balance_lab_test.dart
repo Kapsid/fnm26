@@ -23,16 +23,18 @@ void main() => runTacticsLab();
 void runTacticsLab([String? only]) {
   WidgetsFlutterBinding.ensureInitialized();
   final runs = int.parse(Platform.environment['LAB_RUNS'] ?? '0');
-  final nations = (only?.split(':').first ??
-          Platform.environment['LAB_NATIONS'] ??
-          '18,12,16')
-      .split(',')
-      .map(int.parse)
-      .toList();
-  final styles = (only?.split(':').last ??
-          Platform.environment['LAB_STYLES'] ??
-          'balanced,possession,gegenpress,counter,direct,lowBlock,wingPlay')
-      .split(',');
+  final nations =
+      (only?.split(':').first ??
+              Platform.environment['LAB_NATIONS'] ??
+              '18,12,16')
+          .split(',')
+          .map(int.parse)
+          .toList();
+  final styles =
+      (only?.split(':').last ??
+              Platform.environment['LAB_STYLES'] ??
+              'balanced,possession,gegenpress,counter,direct,lowBlock,wingPlay')
+          .split(',');
   final seedOffset =
       int.tryParse(Platform.environment['LAB_SEED_OFFSET'] ?? '') ?? 0;
   final out = File(
@@ -78,7 +80,8 @@ void runTacticsLab([String? only]) {
             final opp = f.homeNationId == nation
                 ? f.awayNationId
                 : f.homeNationId;
-            final gap = (nationById[opp]?.ranking ?? 150) - nationById[nation]!.ranking;
+            final gap =
+                (nationById[opp]?.ranking ?? 150) - nationById[nation]!.ranking;
             final alt = played.isEven;
             if (gap <= -30) return alt ? Playstyle.lowBlock : Playstyle.counter;
             if (gap < 30) return alt ? Playstyle.balanced : Playstyle.direct;
@@ -91,10 +94,12 @@ void runTacticsLab([String? only]) {
                 .read(tacticsRepositoryProvider)
                 .tacticForCareer(d.careerId);
             if (t != null && t.playstyle != want) {
-              await c.read(tacticServiceProvider).setPlaystyle(
-                d.careerId,
-                want,
-              );
+              await c
+                  .read(tacticServiceProvider)
+                  .setPlaystyle(
+                    d.careerId,
+                    want,
+                  );
             }
           };
           d.beforeMatch = (p) async {
@@ -114,15 +119,12 @@ void runTacticsLab([String? only]) {
             final h = home!;
             int cards(MatchEventType t, bool own) => r.events
                 .where(
-                  (e) =>
-                      e.type == t &&
-                      (e.teamNationId == nation) == own,
+                  (e) => e.type == t && (e.teamNationId == nation) == own,
                 )
                 .length;
-            final cycle = (await c
-                    .read(careerRepositoryProvider)
-                    .byId(d.careerId))!
-                .cyclePointer;
+            final cycle =
+                (await c.read(careerRepositoryProvider).byId(d.careerId))!
+                    .cyclePointer;
             final cols = [
               nation,
               style,
@@ -158,10 +160,9 @@ void runTacticsLab([String? only]) {
           var steps = 0;
           while (await d.step()) {
             if (++steps > 6000) throw StateError('runaway');
-            final cyc = (await c
-                    .read(careerRepositoryProvider)
-                    .byId(d.careerId))!
-                .cyclePointer;
+            final cyc =
+                (await c.read(careerRepositoryProvider).byId(d.careerId))!
+                    .cyclePointer;
             if (cyc >= 1) break;
           }
         }, timeout: const Timeout(Duration(minutes: 20)));

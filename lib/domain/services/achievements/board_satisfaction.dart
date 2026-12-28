@@ -556,9 +556,20 @@ abstract final class BoardSatisfaction {
   ///
   /// A missed brief costs a minnow less (see [minnowFactor] and
   /// [minnowMissedShare]); at 0 the swing is exactly the ordinary one.
-  static int objectiveSwing(ObjectiveResult o, {double minnow = 0}) {
+  ///
+  /// [rungs] is how far the brief was beaten (+) or missed (−) counted on the
+  /// rungs the tournament actually plays (`objectiveRungs`); without it, the
+  /// plain distance on the ladder. The two differ only for a tournament with
+  /// fewer knockout rounds than the ladder has: Oceania's championship goes
+  /// from its groups into the semi-finals, and a group exit there is two
+  /// rounds short of the final, not four.
+  static int objectiveSwing(
+    ObjectiveResult o, {
+    double minnow = 0,
+    int? rungs,
+  }) {
     final w = objectiveWeights(o.tier);
-    final gap = (o.actual - o.target).clamp(-5, 3);
+    final gap = (rungs ?? o.actual - o.target).clamp(-5, 3);
     final raw = gap >= 0
         ? w.met + gap * w.step + overachievementBonus(o.tier, gap)
         : -(w.met + (-gap) * w.step);
@@ -621,6 +632,11 @@ abstract final class BoardSatisfaction {
     required int? worldRank,
     Iterable<ObjectiveResult> objectives = const [],
 
+    /// Settled expectations with their distance from the brief already
+    /// counted in the tournament's own rungs (see [objectiveSwing]'s
+    /// `rungs`); weighed alongside [objectives].
+    Iterable<({ObjectiveResult result, int rungs})> gradedObjectives = const [],
+
     /// What the country thinks, 0–100. [PublicMood.neutral] means the board has
     /// no public opinion to weigh and behaves exactly as it did before Y.
     int publicMood = PublicMood.neutral,
@@ -654,6 +670,13 @@ abstract final class BoardSatisfaction {
     var fromObjectives = 0;
     for (final o in objectives) {
       fromObjectives += objectiveSwing(o, minnow: minnow);
+    }
+    for (final o in gradedObjectives) {
+      fromObjectives += objectiveSwing(
+        o.result,
+        minnow: minnow,
+        rungs: o.rungs,
+      );
     }
     return (openingFrom(previousCycle, minnow: minnow) +
             (form ??

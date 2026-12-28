@@ -217,6 +217,10 @@ class _Edition extends StatelessWidget {
         if (f.round == r.semi || f.round == r.semiLeg1 || f.round == r.semiLeg2)
           f,
     ];
+    final thirds = [
+      for (final f in data.knockout)
+        if (f.round == r.third) f,
+    ];
     final finals = [
       for (final f in data.knockout)
         if (f.round == r.finalRound ||
@@ -233,15 +237,23 @@ class _Edition extends StatelessWidget {
     );
     // Who goes through, as things stand: three groups send their winners
     // and the best runner-up; an old seeded edition's two groups their
-    // winners alone; any other two groups their first two.
+    // winners alone; any other two groups their first two (a cup whose
+    // winners meet in the final, its winners alone). A single round-robin
+    // sends nobody on: its table is the medals.
     final tables = [for (final g in data.groups) g.standings];
     final threeGroups = tables.length == 3;
-    final through = threeGroups
+    final roundRobin = cup.groups == 1;
+    final through = roundRobin
+        ? const <int>{}
+        : threeGroups
         ? RegionalCups.throughOfThree(tables)
         : {
             for (final t in tables)
               for (final s in t.take(
-                RegionalCups.isSeededLayout(cup, tables.length) ? 1 : 2,
+                RegionalCups.isSeededLayout(cup, tables.length) ||
+                        cup.winnersFinal
+                    ? 1
+                    : 2,
               ))
                 s.nationId,
           };
@@ -314,13 +326,14 @@ class _Edition extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.sm),
           ],
-          Text(
-            threeGroups ? l.regionalCupLegendBestRunnerUp : l.legendThrough,
-            key: legendKey,
-            style: AppTypography.labelSmall.copyWith(
-              color: AppColors.onSurfaceVariant,
+          if (!roundRobin)
+            Text(
+              threeGroups ? l.regionalCupLegendBestRunnerUp : l.legendThrough,
+              key: legendKey,
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.onSurfaceVariant,
+              ),
             ),
-          ),
         ],
         if (quarters.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.sm),
@@ -346,6 +359,13 @@ class _Edition extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           _Ties(careerId: careerId, fixtures: semis, data: data, code: code),
+        ],
+        // The runners-up's third-place match (the Central Asia Cup's).
+        if (thirds.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.md),
+          Text(MatchStage.stage(l, r.third), style: heading),
+          const SizedBox(height: AppSpacing.sm),
+          _Ties(careerId: careerId, fixtures: thirds, data: data, code: code),
         ],
         if (finals.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.md),

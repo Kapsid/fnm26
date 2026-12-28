@@ -76,6 +76,10 @@ class CampaignHubCard extends ConsumerStatefulWidget {
   /// The Nations Cup line, for a goal that reads it.
   static const Key nationsCupKey = Key('campaign.hubCard.nationsCup');
 
+  /// The regional cup a [CampaignGoal.regionalThenWorldThenContinental]
+  /// run is after first, ticked once won.
+  static const Key regionalKey = Key('campaign.hubCard.regional');
+
   /// Prefs key of one campaign's open/closed choice (outside the save).
   static String prefsKey(String campaignId) =>
       'campaign_card_open_v1:$campaignId';
@@ -140,9 +144,13 @@ class _CampaignHubCardState extends ConsumerState<CampaignHubCard> {
         goal == CampaignGoal.qualifyBothThenWorldTitle ||
         goal == CampaignGoal.qualifyWorldThenSemiThenTitle ||
         goal == CampaignGoal.outOfGroupThenWorldThenKnockout ||
+        goal == CampaignGoal.regionalThenWorldThenContinental ||
         goal == CampaignGoal.titleTreble;
     // A goal judged across its cycles lists each cycle's championship.
-    final perCycle = titles || goal == CampaignGoal.beatRivalsThenContinental;
+    final perCycle =
+        titles ||
+        goal == CampaignGoal.beatRivalsThenContinental ||
+        goal == CampaignGoal.firstWinThenContinentalThenKnockout;
     // A host's World Championship is the whole of its goal: its one line.
     final host = goal == CampaignGoal.hostOutOfGroupThenQuarterThenSemi;
     final cups = perCycle ? _cupTexts(l, progress) : const <String>[];
@@ -160,20 +168,24 @@ class _CampaignHubCardState extends ConsumerState<CampaignHubCard> {
           )
         : null;
     // A side from nowhere's firsts, each with its tick; the summary is the
-    // next one still to come.
+    // next one still to come. The Frigatebirds' road runs on to the Oceania
+    // Cup, its lines below, not to the World Championship's final round.
+    final toCup = goal == CampaignGoal.firstWinThenContinentalThenKnockout;
     final firsts = switch (progress.milestones) {
       final m? => [
         ('goal', l.campaignFirstGoal, m.goal),
         ('point', l.campaignFirstPoint, m.point),
         ('win', l.campaignFirstWin, m.win),
-        ('finalRound', l.campaignFirstFinalRound, m.finalRound),
+        if (!toCup) ('finalRound', l.campaignFirstFinalRound, m.finalRound),
       ],
       null => const <(String, String, bool)>[],
     };
     // The championship of the moment: this cycle's continental one until it
     // is over for the nation, then its World Championship.
     final nextFirst = firsts.where((f) => !f.$3).firstOrNull;
-    final summary = firsts.isNotEmpty
+    final summary = toCup && nextFirst == null && cups.isNotEmpty
+        ? cups.last
+        : firsts.isNotEmpty
         ? (nextFirst == null
               ? firsts.last.$2
               : l.campaignFirstNext(nextFirst.$2))
@@ -277,6 +289,15 @@ class _CampaignHubCardState extends ConsumerState<CampaignHubCard> {
                     children: [
                       const SizedBox(height: AppSpacing.xs),
                       Text(words.goal, style: AppTypography.titleMedium),
+                      // Island of the Gods' regional cup, ticked once won.
+                      if (progress.def.regionalCup case final cup?
+                          when goal ==
+                              CampaignGoal.regionalThenWorldThenContinental)
+                        _tick(
+                          CampaignHubCard.regionalKey,
+                          competitionLabel(l, cup),
+                          progress.regionalTitles.isNotEmpty,
+                        ),
                       for (final (name, text, done) in firsts)
                         Padding(
                           key: CampaignHubCard.milestoneKey(name),
@@ -344,6 +365,25 @@ class _CampaignHubCardState extends ConsumerState<CampaignHubCard> {
       child: card,
     );
   }
+
+  /// One line with its tick: done, or still to come.
+  Widget _tick(Key key, String text, bool done) => Padding(
+    key: key,
+    padding: const EdgeInsets.only(top: AppSpacing.xs),
+    child: Row(
+      children: [
+        Icon(
+          done
+              ? Icons.check_circle_rounded
+              : Icons.radio_button_unchecked_rounded,
+          size: 16,
+          color: done ? AppColors.positive : AppColors.onSurfaceVariant,
+        ),
+        const SizedBox(width: AppSpacing.xs),
+        Expanded(child: Text(text, style: AppTypography.bodyMedium)),
+      ],
+    ),
+  );
 
   /// Each rival to beat, ticked once beaten, then the continental
   /// championship of every cycle played so far: how far it went, no place in

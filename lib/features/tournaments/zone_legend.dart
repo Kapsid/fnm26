@@ -7,6 +7,7 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
@@ -20,6 +21,10 @@ typedef ZoneSpec = ({
   /// World Cup qualifying with the confederation's own step on the
   /// calendar2 rhythm (Africa, Asia, Oceania): yellow leads there.
   bool wcStep,
+
+  /// With [wcStep], Oceania on the three-round shape (`OfcQualifying`):
+  /// yellow leads to its semi-finals.
+  bool ofcSemis,
 
   /// Europe's World Cup play-off paths: yellow is a path. [allRunnersUp]
   /// when every runner-up goes.
@@ -36,26 +41,34 @@ typedef ZoneSpec = ({
 
   /// The Nations Cup's top league: its winners go to the Finals Four.
   bool topLeague,
+
+  /// Where the Nations Cup's League A places lead (North America's
+  /// quarter-finals, see [NcTopRoute]); [NcTopRoute.finalsFour] elsewhere.
+  NcTopRoute ncRoute,
 });
 
 ZoneSpec zoneSpec({
   required CompetitionKind kind,
   required Confederation confederation,
   bool wcStep = false,
+  bool ofcSemis = false,
   bool wcPaths = false,
   bool allRunnersUp = false,
   int runnersUpCut = 0,
   bool euro28 = false,
   bool topLeague = false,
+  NcTopRoute ncRoute = NcTopRoute.finalsFour,
 }) => (
   kind: kind,
   confederation: confederation,
   wcStep: wcStep,
+  ofcSemis: ofcSemis,
   wcPaths: wcPaths,
   allRunnersUp: allRunnersUp,
   runnersUpCut: runnersUpCut,
   euro28: euro28,
   topLeague: topLeague,
+  ncRoute: ncRoute,
 );
 
 /// The marks of a finals group stage: through (green), as a career's
@@ -104,7 +117,8 @@ List<(Color?, String)> zoneLegendLines(
       ? switch (spec.confederation) {
           Confederation.asia => l.qualLegendAfcStep,
           Confederation.africa => l.qualLegendCafStep,
-          Confederation.oceania => l.qualLegendOfcStep,
+          Confederation.oceania =>
+            spec.ofcSemis ? l.qualLegendOfcSemis : l.qualLegendOfcStep,
           _ => l.qualLegendIntercont,
         }
       : l.qualLegendIntercont;

@@ -134,6 +134,7 @@ const List<ShellDestination> shellDestinations = [
       // Tournaments both lead there.
       Routes.nationsCup,
       Routes.continentalClash,
+      Routes.summerGames,
       Routes.intercontinentalPlayoff,
     },
   ),

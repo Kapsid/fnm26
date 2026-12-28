@@ -29,6 +29,7 @@ import 'package:fnm/domain/services/match/stadium/kick_off.dart';
 import 'package:fnm/domain/services/match/stadium/match_weather.dart';
 import 'package:fnm/domain/services/match/stadium/nation_latitudes.dart';
 import 'package:fnm/domain/services/match/stadium/stadium_spec.dart';
+import 'package:fnm/domain/services/squad/shirt_numbers.dart';
 import 'package:fnm/features/match/match_ground.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/pitch/match_dressing.dart';
@@ -61,6 +62,8 @@ MatchLineups matchLineupsFromPreview(
     if (!opponentBench.contains(s.on.id)) opponentBench.add(s.on.id);
   }
   final playerBench = ids(preview.bench);
+  // Keyed by player id, which no two sides share: one map serves both.
+  final numbers = matchShirtNumbers(preview);
   return matchLineupsOf(
     home: preview.homeTeam,
     away: preview.awayTeam,
@@ -68,7 +71,39 @@ MatchLineups matchLineupsFromPreview(
     awayBench: homeIsPlayer ? opponentBench : playerBench,
     result: result ?? preview.result,
     changes: changes,
+    homeNumbers: numbers,
+    awayNumbers: numbers,
   );
+}
+
+/// Every shirt number of the match [preview] pins, both sides' (player id
+/// -> number): the manager's men wear their squad's fixed numbers
+/// ([MatchPreview.shirtNumbers]; a man without one takes the lowest free),
+/// the opponent's are its matchday squad numbered by [ShirtNumbering.assign]
+/// (its best keeper 1, the rest by their positions), the same every time
+/// the same men are named. Nothing here touches a random stream.
+Map<int, int> matchShirtNumbers(MatchPreview preview) {
+  final homeIsPlayer = preview.playerNationId == preview.homeTeam.nationId;
+  final mine = homeIsPlayer ? preview.homeTeam : preview.awayTeam;
+  final theirs = homeIsPlayer ? preview.awayTeam : preview.homeTeam;
+  final opponent = <int, Player>{
+    for (final p in [
+      ...theirs.xi,
+      ...preview.opponentBench,
+      for (final s in preview.opponentSubs) s.on,
+    ])
+      p.id: p,
+  };
+  final squad = [...mine.xi, ...preview.bench];
+  return {
+    ...ShirtNumbering.assign(opponent.values),
+    if (preview.shirtNumbers.isEmpty)
+      ...ShirtNumbering.assign(squad)
+    else
+      ...ShirtNumbering.complete(preview.shirtNumbers, [
+        for (final p in squad) p.id,
+      ]),
+  };
 }
 
 /// Everything the Pitch view needs to know about the ground of one match:
@@ -433,7 +468,7 @@ class PitchZoomStore {
     }
     // The retired 1.5x reads as 2x; anything else unknown as 1x.
     return PitchZoom.fromStored(prefs.getString(kPitchZoomPrefsKey)) ??
-        PitchZoom.x1;
+        kDefaultPitchZoom;
   }
 
   Future<void> save(PitchZoom zoom) async {
@@ -492,7 +527,7 @@ class PitchViewStyleStore {
     for (final s in PitchViewStyle.values) {
       if (s.name == saved) return s;
     }
-    return PitchViewStyle.classic;
+    return kDefaultPitchViewStyle;
   }
 
   Future<void> save(PitchViewStyle style) async {
@@ -531,9 +566,18 @@ pitchViewStyleProvider =
 /// kept for when Immersive is picked ([PitchViewStyle]).
 enum PitchPlayers { figures, shirts }
 
-/// The players' look on a device that has never chosen one (owner, 2026-12:
-/// the default view is in shirts). A stored choice always wins.
-const PitchPlayers kDefaultPitchPlayers = PitchPlayers.shirts;
+/// The players' look on a device that has never chosen one (owner,
+/// 2026-12-24: the first 2D match is Immersive at 2x with figures). A
+/// stored choice always wins.
+const PitchPlayers kDefaultPitchPlayers = PitchPlayers.figures;
+
+/// The Pitch view's style on a device that has never chosen one (owner,
+/// 2026-12-24). A stored choice always wins.
+const PitchViewStyle kDefaultPitchViewStyle = PitchViewStyle.immersive;
+
+/// The zoom level on a device that has never chosen one (owner,
+/// 2026-12-24). A stored choice always wins.
+const PitchZoom kDefaultPitchZoom = PitchZoom.x2;
 
 /// Prefs key for [PitchPlayersStore]: per device, beside
 /// [kPitchZoomPrefsKey].
@@ -580,8 +624,67 @@ pitchPlayersProvider =
       PitchPlayersNotifier.new,
     );
 
-/// Puts the Pitch view back on its defaults and remembers them: the
-/// classic picture ([PitchViewStyle.classic]) at [PitchZoom.x1], in
+/// Which moments the Pitch view replays by itself: none ([off], the
+/// default; the replay key is offered all the same), every goal, or every
+/// goal and every big chance (a good chance saved, the woodwork, a penalty
+/// missed).
+enum AutoReplay {
+  off,
+  goals,
+  chances;
+
+  /// Whether a [goal], or else a big chance, is replayed by itself.
+  bool plays({required bool goal}) => switch (this) {
+    off => false,
+    goals => goal,
+    chances => true,
+  };
+}
+
+/// Prefs key for [AutoReplayStore]: per device, beside
+/// [kPitchZoomPrefsKey].
+const String kAutoReplayPrefsKey = 'match_auto_replay_v1';
+
+/// Remembers the manager's [AutoReplay] choice on this device.
+class AutoReplayStore {
+  const AutoReplayStore();
+
+  Future<AutoReplay> load() async {
+    final prefs = await SharedPreferences.getInstance();
+    return AutoReplay.values.asNameMap()[prefs.getString(
+          kAutoReplayPrefsKey,
+        )] ??
+        AutoReplay.off;
+  }
+
+  Future<void> save(AutoReplay auto) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(kAutoReplayPrefsKey, auto.name);
+  }
+}
+
+final Provider<AutoReplayStore> autoReplayStoreProvider =
+    Provider<AutoReplayStore>((ref) => const AutoReplayStore());
+
+/// Which moments are replayed by themselves (see [AutoReplay]), loaded from
+/// [AutoReplayStore]; [choose] sets it and remembers it.
+class AutoReplayNotifier extends AsyncNotifier<AutoReplay> {
+  @override
+  Future<AutoReplay> build() => ref.read(autoReplayStoreProvider).load();
+
+  Future<void> choose(AutoReplay auto) async {
+    state = AsyncData(auto);
+    await ref.read(autoReplayStoreProvider).save(auto);
+  }
+}
+
+final AsyncNotifierProvider<AutoReplayNotifier, AutoReplay> autoReplayProvider =
+    AsyncNotifierProvider<AutoReplayNotifier, AutoReplay>(
+      AutoReplayNotifier.new,
+    );
+
+/// Puts the Pitch view back on its defaults and remembers them:
+/// [kDefaultPitchViewStyle] at [kDefaultPitchZoom], in
 /// [kDefaultPitchPlayers]. A new career's first match starts here (owner,
 /// 2026-12), so a device left on figures or Immersive by an earlier career
 /// never opens a new one that way.
@@ -593,8 +696,8 @@ Future<void> startOnDefaultPitchView(WidgetRef ref) async {
     ref.read(pitchPlayersProvider.future),
   ]);
   await Future.wait([
-    ref.read(pitchViewStyleProvider.notifier).choose(PitchViewStyle.classic),
-    ref.read(pitchZoomProvider.notifier).choose(PitchZoom.x1),
+    ref.read(pitchViewStyleProvider.notifier).choose(kDefaultPitchViewStyle),
+    ref.read(pitchZoomProvider.notifier).choose(kDefaultPitchZoom),
     ref.read(pitchPlayersProvider.notifier).choose(kDefaultPitchPlayers),
   ]);
 }

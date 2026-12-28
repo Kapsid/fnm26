@@ -3,7 +3,6 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
 import 'package:fnm/features/classic/scenes/scene_art.dart';
@@ -77,12 +76,13 @@ class Spain1982 extends SceneArt {
     }
     houses.sort((a, b) => a.$2.compareTo(b.$2));
     for (final (x, y, w, h) in houses) {
+      castShadow(c, x, x + w, y + h, length: 6, depth: 3);
       c
-        ..drawRect(Rect.fromLTWH(x, y, w, h), fill(const Color(0xFFFBF8F0)))
+        ..drawRect(Rect.fromLTWH(x, y, w, h), fill(const Color(0xFFFCFAF4)))
         // The shaded side, away from the sun.
         ..drawRect(
-          Rect.fromLTWH(x + w * 0.68, y, w * 0.32, h),
-          fill(const Color(0xFFE6DDCB)),
+          Rect.fromLTWH(x + w * 0.64, y, w * 0.36, h),
+          fill(const Color(0xFFCFC4AE)),
         )
         ..drawPath(
           poly([
@@ -123,42 +123,30 @@ class Spain1982 extends SceneArt {
         final leaves = row.isOdd
             ? const Color(0xFF7A8A4A)
             : const Color(0xFF8A9A5A);
-        c
-          ..drawOval(
-            Rect.fromCenter(
-              center: Offset(x + 10, y + 10),
-              width: 24 * s,
-              height: 5,
-            ),
-            fill(const Color(0x33503A20)),
-          )
-          ..drawRect(
-            Rect.fromLTWH(x + 7, y, 3, 10),
-            fill(const Color(0xFF6A4A2A)),
-          )
-          ..drawOval(
+        castShadow(c, x + 2, x + 16, y + 10, length: 10, depth: 3);
+        c.drawRect(
+          Rect.fromLTWH(x + 7, y, 3, 10),
+          fill(const Color(0xFF6A4A2A)),
+        );
+        litPath(
+          c,
+          Path()..addOval(
             Rect.fromCenter(
               center: Offset(x + 8, y - 2),
               width: 25 * s,
               height: 14 * s,
             ),
-            fill(leaves),
-          )
-          ..drawOval(
-            Rect.fromCenter(
-              center: Offset(x + 5, y - 5),
-              width: 12 * s,
-              height: 6 * s,
-            ),
-            fill(shade(leaves, 0.18)),
-          );
+          ),
+          leaves,
+          x + 11,
+        );
       }
     }
   }
 
   void _castle(Canvas c, SceneLights lights) {
-    const stone = Color(0xFFB78A52);
-    final shadow = shade(stone, -0.18);
+    final stone = lit(const Color(0xFFB08250));
+    final shadow = shadowed(const Color(0xFFB08250));
     c
       ..drawRect(const Rect.fromLTWH(570, 94, 60, 34), fill(stone))
       ..drawRect(const Rect.fromLTWH(562, 80, 16, 48), fill(stone))
@@ -215,27 +203,28 @@ class Mexico1986 extends SceneArt {
       const Color(0xFF8A8CA8),
       lift: 0.12,
     );
-    c.drawPath(
-      Path()
-        ..moveTo(518, 90)
-        ..quadraticBezierTo(530, 80, 536, 74)
-        ..quadraticBezierTo(560, 58, 584, 74)
-        ..quadraticBezierTo(592, 80, 604, 90)
-        ..lineTo(592, 100)
-        ..lineTo(584, 92)
-        ..lineTo(574, 104)
-        ..lineTo(562, 92)
-        ..lineTo(550, 102)
-        ..lineTo(540, 92)
-        ..lineTo(528, 98)
-        ..close(),
-      Paint()
-        ..shader = lin(
-          const Offset(520, 70),
-          const Offset(600, 100),
-          [const Color(0xFFFFFFFF), const Color(0xFFDCE2F2)],
-        ),
-    );
+    c
+      ..drawPath(
+        Path()
+          ..moveTo(518, 90)
+          ..quadraticBezierTo(530, 80, 536, 74)
+          ..quadraticBezierTo(560, 58, 584, 74)
+          ..quadraticBezierTo(592, 80, 604, 90)
+          ..lineTo(592, 100)
+          ..lineTo(584, 92)
+          ..lineTo(574, 104)
+          ..lineTo(562, 92)
+          ..lineTo(550, 102)
+          ..lineTo(540, 92)
+          ..lineTo(528, 98)
+          ..close(),
+        fill(const Color(0xFFFBFCFF)),
+      )
+      // The snow on the flank turned from the light.
+      ..drawPath(
+        poly([560, 62, 584, 74, 604, 90, 592, 100, 584, 92, 574, 104, 566, 96]),
+        fill(const Color(0xFFC6CEE2)),
+      );
     layer(
       c,
       ridge(const [
@@ -267,9 +256,8 @@ class Mexico1986 extends SceneArt {
       final w = 17 + r.nextDouble() * 4;
       final h = 238 - y;
       final wall = i.isEven ? const Color(0xFFF2D2A6) : const Color(0xFFEBC394);
-      c
-        ..drawRect(Rect.fromLTWH(x, y, w, h), fill(wall))
-        ..drawRect(Rect.fromLTWH(x, y, w, 2), fill(shade(wall, -0.12)));
+      litBox(c, Rect.fromLTWH(x, y, w, h), wall, side: 0.3);
+      c.drawRect(Rect.fromLTWH(x, y, w, 2), fill(shade(wall, -0.12)));
       lights.window(
         c,
         Rect.fromLTWH(x + w / 2 - 2, y + 8, 3.5, 5),
@@ -299,10 +287,7 @@ class Mexico1986 extends SceneArt {
         final green = row.isOdd
             ? const Color(0xFF5F8A7A)
             : const Color(0xFF6F9A88);
-        c.drawOval(
-          Rect.fromCenter(center: Offset(x, y + 1), width: 30 * s, height: 4),
-          fill(const Color(0x33402A10)),
-        );
+        castShadow(c, x - 8 * s, x + 8 * s, y, length: 10 * s, depth: 3);
         for (var k = -3; k <= 3; k++) {
           final tip = Offset(x + k * 6.5 * s, y - (17 - k.abs() * 3.2) * s);
           leaf(
@@ -321,12 +306,12 @@ class Mexico1986 extends SceneArt {
   void _church(Canvas c, SceneLights lights) {
     const wall = Color(0xFFD99A5A);
     final dark = shade(wall, -0.2);
-    c
-      ..drawRect(const Rect.fromLTWH(150, 160, 70, 58), fill(wall))
-      ..drawRect(const Rect.fromLTWH(140, 120, 18, 98), fill(wall))
-      ..drawRect(const Rect.fromLTWH(212, 120, 18, 98), fill(dark))
-      ..drawPath(poly([140, 120, 149, 102, 158, 120]), fill(wall))
-      ..drawPath(poly([212, 120, 221, 102, 230, 120]), fill(dark));
+    castShadow(c, 140, 230, 218, length: 26, depth: 7);
+    litBox(c, const Rect.fromLTWH(150, 160, 70, 58), wall, side: 0.3);
+    litBox(c, const Rect.fromLTWH(140, 120, 18, 98), wall);
+    litBox(c, const Rect.fromLTWH(212, 120, 18, 98), dark);
+    litPath(c, poly([140, 120, 149, 102, 158, 120]), wall, 149);
+    litPath(c, poly([212, 120, 221, 102, 230, 120]), dark, 221);
     // Belfry arches and the door.
     for (final x in [145.0, 217.0]) {
       c.drawRRect(
@@ -361,26 +346,19 @@ class Mexico1986 extends SceneArt {
     Color tile,
     SceneLights lights,
   ) {
-    c.drawRect(
+    litBox(
+      c,
       Rect.fromLTWH(cx - 18, base - 40, 36, 40),
-      fill(const Color(0xFFE9C79A)),
+      const Color(0xFFE2BE90),
+      side: 0.36,
     );
     final dome = Path()
       ..moveTo(cx - 17, base - 40)
       ..cubicTo(cx - 17, base - 62, cx - 6, base - 72, cx, base - 72)
       ..cubicTo(cx + 6, base - 72, cx + 17, base - 62, cx + 17, base - 40)
       ..close();
+    litPath(c, dome, tile, cx + 4);
     c
-      ..drawPath(
-        dome,
-        Paint()
-          ..shader = lin(
-            Offset(cx - 17, base - 60),
-            Offset(cx + 17, base - 44),
-            [shade(tile, 0.25), tile, shade(tile, -0.25)],
-            const [0, 0.45, 1],
-          ),
-      )
       ..save()
       ..clipPath(dome);
     final band = Paint()
@@ -477,16 +455,14 @@ class Italy1990 extends SceneArt {
     for (var i = 0; i < houses.length; i++) {
       final (x, y, w, h) = houses[i];
       final wall = walls[i % 3];
-      c
-        ..drawRect(Rect.fromLTWH(x, y, w, h), fill(wall))
-        ..drawRect(
-          Rect.fromLTWH(x + w * 0.65, y, w * 0.35, h),
-          fill(shade(wall, -0.14)),
-        )
-        ..drawPath(
-          poly([x - 2, y + 0.5, x + w / 2, y - 7, x + w + 2, y + 0.5]),
-          fill(const Color(0xFFB5532F)),
-        );
+      castShadow(c, x, x + w, y + h, length: 7, depth: 3);
+      litBox(c, Rect.fromLTWH(x, y, w, h), wall, side: 0.35);
+      litPath(
+        c,
+        poly([x - 2, y + 0.5, x + w / 2, y - 7, x + w + 2, y + 0.5]),
+        const Color(0xFFB5532F),
+        x + w / 2,
+      );
       lights.window(
         c,
         Rect.fromLTWH(x + 4, y + 5, 3, 4),
@@ -496,17 +472,15 @@ class Italy1990 extends SceneArt {
     }
     // The bell tower.
     const brick = Color(0xFFC98A5A);
-    c
-      ..drawRect(const Rect.fromLTWH(372, 110, 24, 92), fill(brick))
-      ..drawRect(
-        const Rect.fromLTWH(386, 110, 10, 92),
-        fill(shade(brick, -0.16)),
-      )
-      ..drawRect(const Rect.fromLTWH(369, 108, 30, 4), fill(shade(brick, -0.1)))
-      ..drawPath(
-        poly([368, 110, 384, 88, 400, 110]),
-        fill(const Color(0xFFA5452A)),
-      );
+    castShadow(c, 372, 396, 202, length: 24, depth: 6);
+    litBox(c, const Rect.fromLTWH(372, 110, 24, 92), brick, side: 0.4);
+    litBox(c, const Rect.fromLTWH(369, 108, 30, 4), shade(brick, -0.1));
+    litPath(
+      c,
+      poly([368, 110, 384, 88, 400, 110]),
+      const Color(0xFFA5452A),
+      384,
+    );
     lights
       ..window(
         c,
@@ -535,15 +509,16 @@ class Italy1990 extends SceneArt {
         ..cubicTo(x - 12, y + 24, x - 9, y - 18, x, y - 42)
         ..cubicTo(x + 9, y - 18, x + 12, y + 24, x, y + 50)
         ..close();
+      castShadow(c, x - 6, x + 6, y + 50, length: 16, depth: 4);
       c
-        ..drawPath(p, fill(const Color(0xFF24331F)))
+        ..drawPath(p, fill(const Color(0xFF1E2B1A)))
         ..drawPath(
           Path()
             ..moveTo(x - 1, y + 46)
             ..cubicTo(x - 10, y + 20, x - 7, y - 16, x, y - 40)
             ..cubicTo(x - 3, y - 10, x - 3, y + 24, x - 1, y + 46)
             ..close(),
-          fill(const Color(0xFF34472B)),
+          fill(const Color(0xFF3A5030)),
         );
     }
     layer(
@@ -612,12 +587,7 @@ class Usa1994 extends SceneArt {
       (474.0, 182.0, 16.0),
     ]) {
       const tower = Color(0xFF5B4A78);
-      c
-        ..drawRect(Rect.fromLTWH(x, y, w, 222 - y), fill(tower))
-        ..drawRect(
-          Rect.fromLTWH(x, y, w * 0.3, 222 - y),
-          fill(shade(tower, 0.12)),
-        );
+      litBox(c, Rect.fromLTWH(x, y, w, 222 - y), tower, side: 0.4);
       for (var wy = y + 6; wy < 214; wy += 7) {
         for (var wx = x + 3; wx < x + w - 4; wx += 5) {
           if (r.nextDouble() < 0.45) {
@@ -680,19 +650,10 @@ class Usa1994 extends SceneArt {
   }
 
   /// The big striped sun of the decade, half set, its lower half cut by
-  /// bands of sky.
+  /// bands of sky: flat, no halo.
   void _retroSun(Canvas c) {
     const o = Offset(400, 172);
     const rad = 62.0;
-    c.drawCircle(
-      o,
-      rad * 2.4,
-      Paint()
-        ..shader = ui.Gradient.radial(o, rad * 2.4, [
-          const Color(0x66FFC46A),
-          const Color(0x00FFC46A),
-        ]),
-    );
     var sunPath = Path()..addOval(Rect.fromCircle(center: o, radius: rad));
     for (var i = 0; i < 6; i++) {
       final gap = Path()
@@ -701,19 +662,13 @@ class Usa1994 extends SceneArt {
         );
       sunPath = Path.combine(PathOperation.difference, sunPath, gap);
     }
-    c.drawPath(
-      sunPath,
-      Paint()
-        ..shader = lin(
-          o.translate(0, -rad),
-          o.translate(0, rad),
-          [
-            const Color(0xFFFFE9A0),
-            const Color(0xFFFFB35C),
-            const Color(0xFFF37D5A),
-          ],
-        ),
-    );
+    // Two flat values: pale above the horizon line, deep orange below.
+    c
+      ..drawPath(sunPath, fill(const Color(0xFFFFE29A)))
+      ..save()
+      ..clipRect(Rect.fromLTRB(o.dx - rad, o.dy - 8, o.dx + rad, o.dy + rad))
+      ..drawPath(sunPath, fill(const Color(0xFFFFA65A)))
+      ..restore();
   }
 
   void _palm(Canvas c, double x, double y) {
@@ -789,30 +744,38 @@ class France1998 extends SceneArt {
       final dir = vanish - foot;
       final from = foot;
       final to = foot + dir * 0.86;
-      c.drawPath(
-        Path()
-          ..moveTo(from.dx - 9, from.dy)
-          ..lineTo(to.dx - 0.6, to.dy)
-          ..lineTo(to.dx + 0.6, to.dy)
-          ..lineTo(from.dx + 9, from.dy)
-          ..close(),
-        Paint()
-          ..shader = lin(to, from, [
-            const Color(0xFF9C84CC),
-            const Color(0xFF7B5CB4),
-          ]),
-      );
+      c
+        ..drawPath(
+          Path()
+            ..moveTo(from.dx - 9, from.dy)
+            ..lineTo(to.dx - 0.6, to.dy)
+            ..lineTo(to.dx + 0.6, to.dy)
+            ..lineTo(from.dx + 9, from.dy)
+            ..close(),
+          fill(const Color(0xFF8A6EC2)),
+        )
+        // The right side of each row, turned from the light.
+        ..drawPath(
+          Path()
+            ..moveTo(from.dx + 2, from.dy)
+            ..lineTo(to.dx + 0.2, to.dy)
+            ..lineTo(to.dx + 0.6, to.dy)
+            ..lineTo(from.dx + 9, from.dy)
+            ..close(),
+          fill(const Color(0xFF6A4E9E)),
+        );
     }
-    c.restore();
-    c.drawPath(
-      Path()
-        ..moveTo(0, 221)
-        ..quadraticBezierTo(200, 214, 410, 222),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
-        ..color = const Color(0xFF6B8A4A),
-    );
+    c
+      ..restore()
+      ..drawPath(
+        Path()
+          ..moveTo(0, 221)
+          ..quadraticBezierTo(200, 214, 410, 222),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 3
+          ..color = const Color(0xFF6B8A4A),
+      );
     // The sea and the harbour town.
     gradientRect(
       c,
@@ -831,35 +794,42 @@ class France1998 extends SceneArt {
     while (x < kSceneWidth) {
       final w = 50 + r.nextDouble() * 30;
       final y = 150 + r.nextDouble() * 30;
-      const wall = Color(0xFFEFE6D3);
+      const wall = Color(0xFFE8DFCB);
+      const zinc = Color(0xFF8592A2);
+      litBox(c, Rect.fromLTWH(x, y + 24, w, 230 - y), wall, side: 0.25);
+      // The zinc mansard, its right slope turned from the light.
       c
-        ..drawRect(Rect.fromLTWH(x, y + 24, w, 230 - y), fill(wall))
-        ..drawRect(
-          Rect.fromLTWH(x + w * 0.75, y + 24, w * 0.25, 230 - y),
-          fill(shade(wall, -0.1)),
-        )
-        // The zinc mansard.
         ..drawPath(
           poly([x - 3, y + 26, x + 6, y, x + w - 6, y, x + w + 3, y + 26]),
-          Paint()
-            ..shader = lin(
-              Offset(x, y),
-              Offset(x, y + 26),
-              [const Color(0xFF95A1B0), const Color(0xFF6F7C8C)],
-            ),
+          fill(lit(zinc)),
+        )
+        ..drawPath(
+          poly([
+            x + w * 0.75,
+            y,
+            x + w - 6,
+            y,
+            x + w + 3,
+            y + 26,
+            x + w * 0.75,
+            y + 26,
+          ]),
+          fill(shadowed(zinc)),
         )
         ..drawRect(
           Rect.fromLTWH(x - 2, y + 24, w + 4, 2),
           fill(const Color(0xFFD8CCB4)),
-        )
-        ..drawRect(
-          Rect.fromLTWH(x + w - 14, y - 10, 6, 11),
-          fill(const Color(0xFFA5552F)),
-        )
-        ..drawRect(
-          Rect.fromLTWH(x + w - 15, y - 11, 8, 2),
-          fill(const Color(0xFF8A4424)),
         );
+      litBox(
+        c,
+        Rect.fromLTWH(x + w - 14, y - 10, 6, 11),
+        const Color(0xFFA5552F),
+        side: 0.45,
+      );
+      c.drawRect(
+        Rect.fromLTWH(x + w - 15, y - 11, 8, 2),
+        fill(const Color(0xFF8A4424)),
+      );
       for (var k = 0; k < 3; k++) {
         final wx = x + 8 + k * (w - 20) / 2;
         c.drawRect(

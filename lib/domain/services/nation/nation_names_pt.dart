@@ -227,5 +227,13 @@ const Map<String, String> nationNamesPt = <String, String>{
   'VAT': 'Vaticano',
   'ATA': 'Antártida',
   'SIB': 'Sibéria',
+  'GLP': 'Guadalupe',
+  'MTQ': 'Martinica',
+  'GUF': 'Guiana Francesa',
+  'SMN': 'São Martinho',
+  'SXM': 'Sint Maarten',
+  'BOE': 'Bonaire',
+  'KIR': 'Quiribáti',
+  'BAL': 'Bali',
   'ZIM': 'Zimbábue',
 };
