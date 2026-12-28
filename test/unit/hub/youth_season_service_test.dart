@@ -34,6 +34,7 @@ import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/squad/youth_competition_providers.dart';
 import 'package:fnm/features/squad/youth_match_host.dart';
+import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/l10n/app_localizations_en.dart';
@@ -202,6 +203,66 @@ void main() {
     expect(his.formation, formation);
     expect(his.switches.apply(formation), slots);
   }, timeout: const Timeout(Duration(minutes: 3)));
+
+  test(
+    "a coach's match starts his priority player over a man of similar "
+    'quality; a side the manager runs ignores the mark (2026-12-28)',
+    () async {
+      final s = await _save();
+      final id = s.career.id;
+      final team = TeamId.of(s.career.nationId, TeamLevel.u21);
+      final youth = s.c.read(youthSeasonServiceProvider);
+      final repo = s.c.read(youthCompetitionRepositoryProvider);
+      final teams = s.c.read(youthTeamRepositoryProvider);
+      await youth.catchUp(id, DateTime(2026, 7, 2));
+      final first = (await repo.fixturesForTeam(id, team)).first;
+      await youth.setTakeOver(first.id, takeOver: true);
+      await _advanceUntil(
+        s,
+        (c) async => await youth.pendingManagerMatch(c.id) != null,
+        max: 40,
+      );
+      Future<void> runBy(YouthRunBy who) async {
+        await teams.save(
+          id,
+          team,
+          (await teams.setup(id, team)).runningBy(who),
+        );
+        s.c
+          ..invalidate(youthTeamsProvider)
+          ..invalidate(youthSquadsProvider);
+      }
+
+      Future<({List<Player> xi, List<Player> bench})> read() async {
+        final setup = (await youth.matchSetup(id, first.id))!;
+        final his = setup.home.nationId == team ? setup.home : setup.away;
+        return (xi: his.xi, bench: setup.bench);
+      }
+
+      await runBy(YouthRunBy.coach);
+      final before = await read();
+      // A reserve up to three points behind the starter in his own position.
+      final reserve = before.bench.firstWhere(
+        (b) => before.xi.any(
+          (x) => x.position == b.position && x.overall - b.overall <= 3,
+        ),
+      );
+      await teams.setPriority(
+        id,
+        team,
+        reserve.id,
+        priority: true,
+        agingYear: CareerService.agingYears(await _career(s)),
+      );
+      s.c.invalidate(youthPoolsProvider);
+      Iterable<int> ids(List<Player> xi) => xi.map((p) => p.id);
+      expect(ids((await read()).xi), contains(reserve.id));
+
+      await runBy(YouthRunBy.manager);
+      expect(ids((await read()).xi), isNot(contains(reserve.id)));
+    },
+    timeout: const Timeout(Duration(minutes: 3)),
+  );
 
   test('a new save draws every youth edition of its first cycle', () async {
     final s = await _save();

@@ -179,8 +179,18 @@ Future<Tactic> youthTactic(
     source: setup.tacticSource,
     youthLineup: List<int?>.filled(11, null),
   );
+  // The coach's eleven, his priority players favoured as in the match
+  // (`YouthSeasonService.youthEleven`).
+  final pools = setup.hasCoach && squadOf == null
+      ? await _get(root, youthPoolsProvider(careerId).future)
+      : null;
   return plan.copyWith(
-    lineup: bestEleven(plan.formation, squad, slots: plan.positions),
+    lineup: bestEleven(
+      plan.formation,
+      squad,
+      slots: plan.positions,
+      favoured: pools?.priority[teamId] ?? const {},
+    ),
   );
 }
 
