@@ -252,7 +252,10 @@ class JobDossierBody extends ConsumerWidget {
               children: [
                 Padding(
                   padding: const EdgeInsetsDirectional.only(end: AppSpacing.xs),
-                  child: Text(l.matchDossierForm, style: label),
+                  child: Text(
+                    l.matchDossierForm.capsIn(l.localeName),
+                    style: label,
+                  ),
                 ),
                 if (form == null || form.results.isEmpty)
                   Text(

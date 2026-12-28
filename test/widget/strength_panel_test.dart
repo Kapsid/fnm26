@@ -137,7 +137,7 @@ void main() {
   ) async {
     await pump(tester, const StrengthFactorList(factors: everything));
 
-    expect(find.text('WHAT IS MOVING THE SIDE'), findsOneWidget);
+    expect(find.text('What is moving the side'), findsOneWidget);
     expect(find.text('Drilled shape'), findsOneWidget);
     expect(find.text('Tired legs'), findsOneWidget);
     expect(find.text('Club form'), findsOneWidget);
@@ -166,8 +166,8 @@ void main() {
     // Not an empty card, not a heading over nothing, not a "nothing to
     // report" row. A settled, rested, contented squad is simply not
     // interrupted.
-    expect(find.byType(AppCard), findsNothing);
-    expect(find.text('WHAT IS MOVING THE SIDE'), findsNothing);
+    expect(find.byType(PlainCard), findsNothing);
+    expect(find.text('What is moving the side'), findsNothing);
     expect(find.byType(Text), findsNothing);
   });
 
@@ -180,7 +180,7 @@ void main() {
     // nothing here to subtract it out of — and nothing may creep onto the
     // panel later that there would be. Every word on it is accounted for.
     final allowed = {
-      'WHAT IS MOVING THE SIDE',
+      'What is moving the side',
       '4-3-3',
       ..._labels,
       for (final f in everything) signed(f.delta),
@@ -401,8 +401,8 @@ void main() {
             find.byWidgetPredicate(
               (w) =>
                   w is Text &&
-                  (w.data == 'WHAT IS MOVING THE SIDE' ||
-                      w.data == 'CO OVLIVŇUJE TÝM'),
+                  (w.data == 'What is moving the side' ||
+                      w.data == 'Co ovlivňuje tým'),
             ),
             'the panel heading',
           );

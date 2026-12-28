@@ -470,6 +470,15 @@ class AppLocalizationsTh extends AppLocalizations {
   String get recordsMeetings => 'การพบกัน';
 
   @override
+  String get recordsResultWon => 'ชนะ';
+
+  @override
+  String get recordsResultDrawn => 'เสมอ';
+
+  @override
+  String get recordsResultLost => 'แพ้';
+
+  @override
   String get recordsLegends => 'ตำนาน';
 
   @override

@@ -25,6 +25,7 @@ import 'package:fnm/features/federation/stadiums2/venue_planner_screen.dart';
 import 'package:fnm/features/federation/stadiums2_providers.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/match/match_preview_screen.dart';
+import 'package:fnm/features/match/match_venue_card.dart';
 import 'package:fnm/features/shell/tablet_top_bar.dart';
 
 import '../helpers/seeded_save.dart';
@@ -117,7 +118,7 @@ void main() {
 
   for (final size in _phones) {
     testWidgets('phone ${size.width.toInt()}: the first home match preview '
-        'names the ground and the crowd in one compact line', (tester) async {
+        'names the ground and the crowd in one card', (tester) async {
       final save = await seedSave(tester);
       await pumpRoute(
         tester,
@@ -125,19 +126,20 @@ void main() {
         '${Routes.matchPreview}?careerId=${save.careerId}',
         size: size,
       );
-      final card = find.byKey(HomeVenueCard.cardKey);
+      final card = find.byKey(MatchVenueCard.cardKey);
       expect(card, findsOneWidget);
-      expect(find.byKey(HomeVenueCard.changeKey), findsOneWidget);
+      expect(find.byKey(MatchVenueCard.changeKey), findsOneWidget);
       expect(find.text(enL.st2Change), findsOneWidget);
-      expect(find.textContaining('Expected crowd'), findsOneWidget);
-      // Compact and read-only: no price control, no big button, no hint.
+      // The crowd is counted once, on the same card.
+      expect(find.textContaining('seats filled'), findsOneWidget);
+      // Read-only: no price control, no big button, no hint.
       expect(find.text(enL.st2ChangeVenue), findsNothing);
       expect(find.text(enL.st2VenueCardHint), findsNothing);
       expect(find.byKey(TicketPriceCard.cardKey), findsNothing);
-      expect(tester.getSize(card).height, lessThan(96));
+      expect(tester.getSize(card).height, lessThan(190));
       expect(tester.takeException(), isNull);
       if (size.width >= 390) {
-        expect(tester.getRect(card).top, lessThan(size.height * 0.6));
+        expect(tester.getRect(card).top, lessThan(size.height * 0.62));
       }
       await _shot(tester, 'preview_phone_${size.width.toInt()}');
       await tester.pumpWidget(const SizedBox());
@@ -159,7 +161,7 @@ void main() {
       save,
       '${Routes.matchPreview}?careerId=${save.careerId}',
     );
-    await tester.tap(find.byKey(HomeVenueCard.changeKey));
+    await tester.tap(find.byKey(MatchVenueCard.changeKey));
     await settle(tester);
     expect(find.byKey(VenuePlannerScreen.pageKey), findsOneWidget);
     final match = find.byKey(VenuePlannerScreen.matchKey(first.id));
@@ -191,17 +193,10 @@ void main() {
     expect(find.byType(MatchPreviewScreen), findsOneWidget);
     expect(
       find.descendant(
-        of: find.byKey(HomeVenueCard.cardKey),
-        matching: find.text(picked),
+        of: find.byKey(MatchVenueCard.cardKey),
+        matching: find.textContaining(picked),
       ),
       findsOneWidget,
-    );
-    tester.view.physicalSize = const Size(390, 2000);
-    await tester.pump();
-    await settle(tester);
-    expect(
-      find.textContaining(picked).evaluate().length,
-      greaterThanOrEqualTo(2),
     );
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
@@ -266,14 +261,17 @@ void main() {
       save,
       '${Routes.matchPreview}?careerId=${save.careerId}',
     );
-    final line = find.byKey(HomeVenueCard.cardKey);
+    final line = find.byKey(MatchVenueCard.cardKey);
     expect(line, findsOneWidget);
     expect(
-      tester.widget<HomeVenueCard>(find.byType(HomeVenueCard)).fixtureId,
+      tester
+          .widget<MatchVenueCard>(find.byType(MatchVenueCard))
+          .changeFor
+          ?.fixtureId,
       second.id,
     );
     expect(
-      find.descendant(of: line, matching: find.text(picked)),
+      find.descendant(of: line, matching: find.textContaining(picked)),
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);
@@ -429,12 +427,12 @@ void main() {
         size: size,
       );
       expect(find.byKey(MatchPreviewScreen.tabletLayoutKey), findsOneWidget);
-      expect(find.byKey(HomeVenueCard.cardKey), findsOneWidget);
-      expect(find.byKey(HomeVenueCard.changeKey), findsOneWidget);
+      expect(find.byKey(MatchVenueCard.cardKey), findsOneWidget);
+      expect(find.byKey(MatchVenueCard.changeKey), findsOneWidget);
       expect(tester.takeException(), isNull, reason: '$size');
       if (size == kTabletSizes.first) await _shot(tester, 'preview_tablet');
     }
-    await tester.tap(find.byKey(HomeVenueCard.changeKey));
+    await tester.tap(find.byKey(MatchVenueCard.changeKey));
     await settle(tester);
     expect(find.byKey(VenuePlannerScreen.pageKey), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
@@ -475,7 +473,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.byKey(HomeVenueCard.cardKey), findsNothing);
+      expect(find.byKey(MatchVenueCard.changeKey), findsNothing);
       expect(find.byKey(TicketPriceCard.cardKey), findsOneWidget);
       expect(tester.takeException(), isNull);
       await _shot(
@@ -604,7 +602,7 @@ void main() {
       save,
       '${Routes.matchPreview}?careerId=${save.careerId}',
     );
-    expect(find.byKey(HomeVenueCard.cardKey), findsNothing);
+    expect(find.byKey(MatchVenueCard.changeKey), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
 }

@@ -465,6 +465,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recordsMeetings => 'المواجهات';
 
   @override
+  String get recordsResultWon => 'فوز';
+
+  @override
+  String get recordsResultDrawn => 'تعادل';
+
+  @override
+  String get recordsResultLost => 'خسارة';
+
+  @override
   String get recordsLegends => 'الأساطير';
 
   @override

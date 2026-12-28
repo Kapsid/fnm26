@@ -9,7 +9,7 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
-  String get matchPreviewTitle => 'MAÇ ÖNİZLEMESİ';
+  String get matchPreviewTitle => 'Maç önizlemesi';
 
   @override
   String get matchKickOff => 'Başlat';
@@ -18,10 +18,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get matchTactics => 'Taktik';
 
   @override
-  String get matchYourXi => 'İLK 11\'İN';
+  String get matchYourXi => 'İlk 11\'in';
 
   @override
-  String get matchHeadToHead => 'KARŞILIKLI GEÇMİŞ';
+  String get matchHeadToHead => 'Karşılıklı geçmiş';
 
   @override
   String matchCouldNotLoad(String error) {
@@ -66,16 +66,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get matchDossierTitle => 'Gözlemci raporu';
 
   @override
-  String get matchDossierForm => 'FORM';
+  String get matchDossierForm => 'Form';
 
   @override
   String get matchDossierNoGames => 'Yakın zamanda maç yok';
 
   @override
-  String get matchDossierKeyMen => 'KİLİT OYUNCULAR';
+  String get matchDossierKeyMen => 'Kilit oyuncular';
 
   @override
-  String get matchDossierHowTheyPlay => 'OYUN TARZI';
+  String get matchDossierHowTheyPlay => 'Oyun tarzı';
 
   @override
   String matchScoutFormation1(String formation) {
@@ -477,7 +477,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get matchPreviewAllMeetings => 'Tüm karşılaşmalar';
 
   @override
-  String get recordsMeetings => 'KARŞILAŞMALAR';
+  String get recordsMeetings => 'Karşılaşmalar';
+
+  @override
+  String get recordsResultWon => 'Galibiyet';
+
+  @override
+  String get recordsResultDrawn => 'Beraberlik';
+
+  @override
+  String get recordsResultLost => 'Mağlubiyet';
 
   @override
   String get recordsLegends => 'EFSANELER';
@@ -6960,7 +6969,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get matchSoldOut => 'BİLETLER TÜKENDİ';
+  String get matchSoldOut => 'Biletler tükendi';
 
   @override
   String matchAttendanceOf(String attendance, String capacity) {
@@ -6968,7 +6977,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get matchGroundTitle => 'STAT';
+  String get matchGroundTitle => 'Stat';
 
   @override
   String get absenceInjured => 'Sakat';
@@ -7113,7 +7122,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pressNoEffect => 'Kimse üzerinde pek durmuyor';
 
   @override
-  String get matchNeutralGround => 'TARAFSIZ';
+  String get matchNeutralGround => 'Tarafsız';
 
   @override
   String get matchExtraTimeAhead => 'UZATMALAR';
@@ -9536,7 +9545,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tacticsUndoLastChange => 'Son değişikliği geri al';
 
   @override
-  String get matchStrengthTitle => 'TAKIMI NE HAREKETE GEÇİRİYOR';
+  String get matchStrengthTitle => 'Takımı ne harekete geçiriyor';
 
   @override
   String get strengthFactorFamiliarity => 'Oturmuş diziliş';

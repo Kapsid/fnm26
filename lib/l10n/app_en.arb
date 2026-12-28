@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "matchPreviewTitle": "MATCH PREVIEW",
+  "matchPreviewTitle": "Match preview",
   "@matchPreviewTitle": {
     "description": "App-bar title on the pre-match preview screen."
   },
@@ -12,11 +12,11 @@
   "@matchTactics": {
     "description": "Button opening the lineup & tactics editor."
   },
-  "matchYourXi": "YOUR XI",
+  "matchYourXi": "Your XI",
   "@matchYourXi": {
     "description": "Heading above the manager's starting eleven."
   },
-  "matchHeadToHead": "HEAD TO HEAD",
+  "matchHeadToHead": "Head to head",
   "@matchHeadToHead": {
     "description": "Heading on the head-to-head record card."
   },
@@ -83,7 +83,7 @@
   "@matchDossierTitle": {
     "description": "Heading on the pre-match opponent dossier card."
   },
-  "matchDossierForm": "FORM",
+  "matchDossierForm": "Form",
   "@matchDossierForm": {
     "description": "Label before the opponent's recent-form strip."
   },
@@ -91,11 +91,11 @@
   "@matchDossierNoGames": {
     "description": "Shown when the opponent has no recent results."
   },
-  "matchDossierKeyMen": "KEY MEN",
+  "matchDossierKeyMen": "Key men",
   "@matchDossierKeyMen": {
     "description": "Label above the opponent's danger men."
   },
-  "matchDossierHowTheyPlay": "HOW THEY PLAY",
+  "matchDossierHowTheyPlay": "How they play",
   "@matchDossierHowTheyPlay": {
     "description": "Label above the scout's lines on how the opponent plays."
   },
@@ -624,9 +624,21 @@
   "@matchPreviewAllMeetings": {
     "description": "Match preview: opens the list of every past meeting with this opponent. Sentence case on purpose, so it reads as something to tap rather than as a heading."
   },
-  "recordsMeetings": "MEETINGS",
+  "recordsMeetings": "Meetings",
   "@recordsMeetings": {
     "description": "App-bar title on the head-to-head meetings list."
+  },
+  "recordsResultWon": "Won",
+  "@recordsResultWon": {
+    "description": "Beside one past meeting in the list of meetings: the manager's side won it."
+  },
+  "recordsResultDrawn": "Drawn",
+  "@recordsResultDrawn": {
+    "description": "Beside one past meeting in the list of meetings: the manager's side drew it."
+  },
+  "recordsResultLost": "Lost",
+  "@recordsResultLost": {
+    "description": "Beside one past meeting in the list of meetings: the manager's side lost it."
   },
   "recordsLegends": "LEGENDS",
   "@recordsLegends": {
@@ -11188,7 +11200,7 @@
       }
     }
   },
-  "matchSoldOut": "SOLD OUT",
+  "matchSoldOut": "Sold out",
   "@matchSoldOut": {
     "description": "Tag on the ground card when the stadium is full."
   },
@@ -11204,7 +11216,7 @@
       }
     }
   },
-  "matchGroundTitle": "VENUE",
+  "matchGroundTitle": "Venue",
   "@matchGroundTitle": {
     "description": "Heading over the match venue on the pre-match screen."
   },
@@ -11388,7 +11400,7 @@
   "@pressNoEffect": {
     "description": "Shown on an answer that moves nothing."
   },
-  "matchNeutralGround": "NEUTRAL",
+  "matchNeutralGround": "Neutral",
   "@matchNeutralGround": {
     "description": "Tag on the ground card when a tie is played on neutral territory."
   },
@@ -15094,7 +15106,7 @@
   "@tacticsUndoLastChange": {
     "description": "Button in the in-match lineup tab that takes back the last change made in this sheet."
   },
-  "matchStrengthTitle": "WHAT IS MOVING THE SIDE",
+  "matchStrengthTitle": "What is moving the side",
   "@matchStrengthTitle": {
     "description": "Heading over the pre-match panel listing what is helping or hurting the manager's side, in rating points."
   },

@@ -266,6 +266,10 @@ abstract final class AppDate {
   static String dayMonthShortYear(BuildContext context, DateTime date) =>
       _write(context, date, en: 'd MMM yy', cs: 'd. MMM yy');
 
+  /// `Wed 12 Jun` / `st 12. čvn`: the match preview's date.
+  static String weekdayDayMonth(BuildContext context, DateTime date) =>
+      _write(context, date, en: 'EEE d MMM', cs: 'EEE d. MMM');
+
   /// `WED 12 JUN` / `ST 12. ČVN` — the next match's kick-off stamp.
   ///
   /// Upper case because both call sites are set as a label, and `toUpperCase`

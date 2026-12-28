@@ -187,10 +187,10 @@ class StrengthFactorList extends StatelessWidget {
       children: [
         Text(
           l10n.matchStrengthTitle,
-          style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
+          style: AppTypography.plainMedium.copyWith(color: AppColors.primary),
         ),
         const SizedBox(height: AppSpacing.sm),
-        AppCard(
+        PlainCard(
           padding: const EdgeInsets.symmetric(
             vertical: AppSpacing.sm,
             horizontal: AppSpacing.md,
@@ -220,7 +220,8 @@ class _FactorRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final up = factor.delta > 0;
-    final colour = up ? AppColors.positive : AppColors.error;
+    // The arrow and the sign say which way; the colour only how loudly.
+    final colour = up ? AppColors.onSurface : AppColors.onSurfaceVariant;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
       child: Row(
@@ -244,7 +245,7 @@ class _FactorRow extends StatelessWidget {
             const SizedBox(width: AppSpacing.xs),
             Text(
               factor.subject!,
-              style: AppTypography.labelSmall.copyWith(
+              style: AppTypography.plainSmall.copyWith(
                 color: AppColors.onSurfaceVariant,
               ),
             ),
@@ -252,7 +253,7 @@ class _FactorRow extends StatelessWidget {
           const SizedBox(width: AppSpacing.sm),
           Text(
             BidiRun.ltr(context, signed(factor.delta)),
-            style: AppTypography.labelMedium.copyWith(color: colour),
+            style: AppTypography.plainMedium.copyWith(color: colour),
           ),
         ],
       ),

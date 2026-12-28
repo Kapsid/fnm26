@@ -139,7 +139,7 @@ void main() {
       );
       expect(find.text(enL.matchTabCommentary), findsOneWidget);
       expect(find.text(enL.matchTabLineups), findsNothing);
-      expect(find.text(enL.matchYourXi), findsOneWidget);
+      expect(find.text(enL.matchYourXi.toUpperCase()), findsOneWidget);
       // The phone's one-line commentary is not used here.
       expect(find.byType(PitchCommentaryLine), findsNothing);
       await tester.pumpWidget(const SizedBox());
@@ -389,7 +389,7 @@ void main() {
     expect(find.byType(PitchMatchView), findsNothing);
     expect(find.byType(PitchCommentaryFeed), findsNothing);
     expect(find.text(enL.matchTabTimeline.toUpperCase()), findsOneWidget);
-    expect(find.text(enL.matchYourXi), findsOneWidget);
+    expect(find.text(enL.matchYourXi.toUpperCase()), findsOneWidget);
     // The toggle on the bottom bar offers the pitch, and takes the manager
     // there; the stats panel's header no longer carries a switch.
     expect(find.byKey(matchViewSwitchKey), findsNothing);
@@ -466,8 +466,8 @@ void main() {
       // half time, whose card covers the column.
       await tester.tap(find.byIcon(Icons.pause_rounded));
       await tester.pump();
-      expect(find.text(enL.matchYourXi), findsOneWidget);
-      await tester.tap(find.text(enL.matchYourXi));
+      expect(find.text(enL.matchYourXi.toUpperCase()), findsOneWidget);
+      await tester.tap(find.text(enL.matchYourXi.toUpperCase()));
       await tester.pumpAndSettle();
       expect(find.byType(TacticsPitch), findsOneWidget);
       final rect = tester.getRect(

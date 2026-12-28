@@ -477,6 +477,15 @@ class AppLocalizationsFa extends AppLocalizations {
   String get recordsMeetings => 'دیدارها';
 
   @override
+  String get recordsResultWon => 'برد';
+
+  @override
+  String get recordsResultDrawn => 'مساوی';
+
+  @override
+  String get recordsResultLost => 'باخت';
+
+  @override
   String get recordsLegends => 'اسطوره‌ها';
 
   @override

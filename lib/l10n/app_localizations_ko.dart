@@ -445,6 +445,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get recordsMeetings => '맞대결';
 
   @override
+  String get recordsResultWon => '승리';
+
+  @override
+  String get recordsResultDrawn => '무승부';
+
+  @override
+  String get recordsResultLost => '패배';
+
+  @override
   String get recordsLegends => '레전드';
 
   @override

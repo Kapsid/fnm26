@@ -445,6 +445,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get recordsMeetings => '交锋';
 
   @override
+  String get recordsResultWon => '胜';
+
+  @override
+  String get recordsResultDrawn => '平';
+
+  @override
+  String get recordsResultLost => '负';
+
+  @override
   String get recordsLegends => '传奇';
 
   @override

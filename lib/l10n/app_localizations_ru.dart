@@ -9,7 +9,7 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get matchPreviewTitle => 'ПРЕВЬЮ МАТЧА';
+  String get matchPreviewTitle => 'Превью матча';
 
   @override
   String get matchKickOff => 'Начать матч';
@@ -18,10 +18,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get matchTactics => 'Тактика';
 
   @override
-  String get matchYourXi => 'ТВОЙ СОСТАВ';
+  String get matchYourXi => 'Твой состав';
 
   @override
-  String get matchHeadToHead => 'ЛИЧНЫЕ ВСТРЕЧИ';
+  String get matchHeadToHead => 'Личные встречи';
 
   @override
   String matchCouldNotLoad(String error) {
@@ -66,16 +66,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get matchDossierTitle => 'Скаутский отчёт';
 
   @override
-  String get matchDossierForm => 'ФОРМА';
+  String get matchDossierForm => 'Форма';
 
   @override
   String get matchDossierNoGames => 'Нет недавних матчей';
 
   @override
-  String get matchDossierKeyMen => 'КЛЮЧЕВЫЕ ИГРОКИ';
+  String get matchDossierKeyMen => 'Ключевые игроки';
 
   @override
-  String get matchDossierHowTheyPlay => 'КАК ОНИ ИГРАЮТ';
+  String get matchDossierHowTheyPlay => 'Как они играют';
 
   @override
   String matchScoutFormation1(String formation) {
@@ -476,7 +476,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get matchPreviewAllMeetings => 'Все встречи';
 
   @override
-  String get recordsMeetings => 'ВСТРЕЧИ';
+  String get recordsMeetings => 'Встречи';
+
+  @override
+  String get recordsResultWon => 'Победа';
+
+  @override
+  String get recordsResultDrawn => 'Ничья';
+
+  @override
+  String get recordsResultLost => 'Поражение';
 
   @override
   String get recordsLegends => 'ЛЕГЕНДЫ';
@@ -7132,7 +7141,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get matchSoldOut => 'АНШЛАГ';
+  String get matchSoldOut => 'Аншлаг';
 
   @override
   String matchAttendanceOf(String attendance, String capacity) {
@@ -7140,7 +7149,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get matchGroundTitle => 'СТАДИОН';
+  String get matchGroundTitle => 'Стадион';
 
   @override
   String get absenceInjured => 'Травма';
@@ -7297,7 +7306,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pressNoEffect => 'Никто не придаёт этому значения';
 
   @override
-  String get matchNeutralGround => 'НЕЙТРАЛЬНОЕ ПОЛЕ';
+  String get matchNeutralGround => 'Нейтральное поле';
 
   @override
   String get matchExtraTimeAhead => 'ДОПОЛНИТЕЛЬНОЕ ВРЕМЯ';
@@ -9799,7 +9808,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tacticsUndoLastChange => 'Отменить последнюю замену';
 
   @override
-  String get matchStrengthTitle => 'ЧТО ВЛИЯЕТ НА КОМАНДУ';
+  String get matchStrengthTitle => 'Что влияет на команду';
 
   @override
   String get strengthFactorFamiliarity => 'Отработанная схема';

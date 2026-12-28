@@ -478,6 +478,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get recordsMeetings => 'मुक़ाबले';
 
   @override
+  String get recordsResultWon => 'जीत';
+
+  @override
+  String get recordsResultDrawn => 'ड्रॉ';
+
+  @override
+  String get recordsResultLost => 'हार';
+
+  @override
   String get recordsLegends => 'दिग्गज';
 
   @override

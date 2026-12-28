@@ -9,7 +9,7 @@ class AppLocalizationsFil extends AppLocalizations {
   AppLocalizationsFil([String locale = 'fil']) : super(locale);
 
   @override
-  String get matchPreviewTitle => 'PREVIEW NG LARO';
+  String get matchPreviewTitle => 'Preview ng laro';
 
   @override
   String get matchKickOff => 'Kick-off';
@@ -18,10 +18,10 @@ class AppLocalizationsFil extends AppLocalizations {
   String get matchTactics => 'Taktika';
 
   @override
-  String get matchYourXi => 'ANG IYONG XI';
+  String get matchYourXi => 'Ang iyong XI';
 
   @override
-  String get matchHeadToHead => 'HEAD TO HEAD';
+  String get matchHeadToHead => 'Head to head';
 
   @override
   String matchCouldNotLoad(String error) {
@@ -66,16 +66,16 @@ class AppLocalizationsFil extends AppLocalizations {
   String get matchDossierTitle => 'Ulat ng scout';
 
   @override
-  String get matchDossierForm => 'PORMA';
+  String get matchDossierForm => 'Porma';
 
   @override
   String get matchDossierNoGames => 'Walang kamakailang laro';
 
   @override
-  String get matchDossierKeyMen => 'MGA SUSING MANLALARO';
+  String get matchDossierKeyMen => 'Mga susing manlalaro';
 
   @override
-  String get matchDossierHowTheyPlay => 'PAANO SILA MAGLARO';
+  String get matchDossierHowTheyPlay => 'Paano sila maglaro';
 
   @override
   String matchScoutFormation1(String formation) {
@@ -482,7 +482,16 @@ class AppLocalizationsFil extends AppLocalizations {
   String get matchPreviewAllMeetings => 'Lahat ng pagkikita';
 
   @override
-  String get recordsMeetings => 'MGA PAGKIKITA';
+  String get recordsMeetings => 'Mga pagkikita';
+
+  @override
+  String get recordsResultWon => 'Panalo';
+
+  @override
+  String get recordsResultDrawn => 'Tabla';
+
+  @override
+  String get recordsResultLost => 'Talo';
 
   @override
   String get recordsLegends => 'MGA ALAMAT';
@@ -7004,7 +7013,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get matchSoldOut => 'UBOS ANG TIKET';
+  String get matchSoldOut => 'Ubos ang tiket';
 
   @override
   String matchAttendanceOf(String attendance, String capacity) {
@@ -7012,7 +7021,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get matchGroundTitle => 'VENUE';
+  String get matchGroundTitle => 'Venue';
 
   @override
   String get absenceInjured => 'Injured';
@@ -7157,7 +7166,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get pressNoEffect => 'Walang masyadong nag-iisip dito';
 
   @override
-  String get matchNeutralGround => 'NEUTRAL';
+  String get matchNeutralGround => 'Neutral';
 
   @override
   String get matchExtraTimeAhead => 'EXTRA TIME';
@@ -9603,7 +9612,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get tacticsUndoLastChange => 'I-undo ang huling pagpapalit';
 
   @override
-  String get matchStrengthTitle => 'ANO ANG KUMIKILOS SA KOPONAN';
+  String get matchStrengthTitle => 'Ano ang kumikilos sa koponan';
 
   @override
   String get strengthFactorFamiliarity => 'Sanay na shape';

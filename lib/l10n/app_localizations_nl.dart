@@ -9,7 +9,7 @@ class AppLocalizationsNl extends AppLocalizations {
   AppLocalizationsNl([String locale = 'nl']) : super(locale);
 
   @override
-  String get matchPreviewTitle => 'WEDSTRIJDVOORBESCHOUWING';
+  String get matchPreviewTitle => 'Wedstrijdvoorbeschouwing';
 
   @override
   String get matchKickOff => 'Aftrap';
@@ -18,10 +18,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get matchTactics => 'Tactiek';
 
   @override
-  String get matchYourXi => 'JOUW BASISELF';
+  String get matchYourXi => 'Jouw basiself';
 
   @override
-  String get matchHeadToHead => 'ONDERLINGE DUELLEN';
+  String get matchHeadToHead => 'Onderlinge duellen';
 
   @override
   String matchCouldNotLoad(String error) {
@@ -66,16 +66,16 @@ class AppLocalizationsNl extends AppLocalizations {
   String get matchDossierTitle => 'Scoutingrapport';
 
   @override
-  String get matchDossierForm => 'VORM';
+  String get matchDossierForm => 'Vorm';
 
   @override
   String get matchDossierNoGames => 'Geen recente wedstrijden';
 
   @override
-  String get matchDossierKeyMen => 'SLEUTELSPELERS';
+  String get matchDossierKeyMen => 'Sleutelspelers';
 
   @override
-  String get matchDossierHowTheyPlay => 'SPEELWIJZE';
+  String get matchDossierHowTheyPlay => 'Speelwijze';
 
   @override
   String matchScoutFormation1(String formation) {
@@ -480,7 +480,16 @@ class AppLocalizationsNl extends AppLocalizations {
   String get matchPreviewAllMeetings => 'Alle ontmoetingen';
 
   @override
-  String get recordsMeetings => 'ONTMOETINGEN';
+  String get recordsMeetings => 'Ontmoetingen';
+
+  @override
+  String get recordsResultWon => 'Winst';
+
+  @override
+  String get recordsResultDrawn => 'Gelijk';
+
+  @override
+  String get recordsResultLost => 'Verlies';
 
   @override
   String get recordsLegends => 'LEGENDES';
@@ -7053,7 +7062,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get matchSoldOut => 'UITVERKOCHT';
+  String get matchSoldOut => 'Uitverkocht';
 
   @override
   String matchAttendanceOf(String attendance, String capacity) {
@@ -7061,7 +7070,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get matchGroundTitle => 'STADION';
+  String get matchGroundTitle => 'Stadion';
 
   @override
   String get absenceInjured => 'Geblesseerd';
@@ -7212,7 +7221,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get pressNoEffect => 'Niemand leest er veel in';
 
   @override
-  String get matchNeutralGround => 'NEUTRAAL';
+  String get matchNeutralGround => 'Neutraal';
 
   @override
   String get matchExtraTimeAhead => 'VERLENGING';
@@ -9674,7 +9683,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get tacticsUndoLastChange => 'Laatste wijziging ongedaan maken';
 
   @override
-  String get matchStrengthTitle => 'WAT DE PLOEG BEÏNVLOEDT';
+  String get matchStrengthTitle => 'Wat de ploeg beïnvloedt';
 
   @override
   String get strengthFactorFamiliarity => 'Ingespeelde formatie';

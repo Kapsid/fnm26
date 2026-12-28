@@ -9,7 +9,7 @@ class AppLocalizationsCs extends AppLocalizations {
   AppLocalizationsCs([String locale = 'cs']) : super(locale);
 
   @override
-  String get matchPreviewTitle => 'NÁHLED ZÁPASU';
+  String get matchPreviewTitle => 'Náhled zápasu';
 
   @override
   String get matchKickOff => 'Výkop';
@@ -18,10 +18,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get matchTactics => 'Taktika';
 
   @override
-  String get matchYourXi => 'VAŠE SESTAVA';
+  String get matchYourXi => 'Vaše sestava';
 
   @override
-  String get matchHeadToHead => 'VZÁJEMNÉ ZÁPASY';
+  String get matchHeadToHead => 'Vzájemné zápasy';
 
   @override
   String matchCouldNotLoad(String error) {
@@ -73,16 +73,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get matchDossierTitle => 'Zpráva skautů';
 
   @override
-  String get matchDossierForm => 'FORMA';
+  String get matchDossierForm => 'Forma';
 
   @override
   String get matchDossierNoGames => 'Žádné nedávné zápasy';
 
   @override
-  String get matchDossierKeyMen => 'KLÍČOVÍ HRÁČI';
+  String get matchDossierKeyMen => 'Klíčoví hráči';
 
   @override
-  String get matchDossierHowTheyPlay => 'JAK HRAJÍ';
+  String get matchDossierHowTheyPlay => 'Jak hrají';
 
   @override
   String matchScoutFormation1(String formation) {
@@ -481,7 +481,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get matchPreviewAllMeetings => 'Všechna utkání';
 
   @override
-  String get recordsMeetings => 'ZÁPASY';
+  String get recordsMeetings => 'Zápasy';
+
+  @override
+  String get recordsResultWon => 'Výhra';
+
+  @override
+  String get recordsResultDrawn => 'Remíza';
+
+  @override
+  String get recordsResultLost => 'Prohra';
 
   @override
   String get recordsLegends => 'LEGENDY';
@@ -7278,7 +7287,7 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get matchSoldOut => 'VYPRODÁNO';
+  String get matchSoldOut => 'Vyprodáno';
 
   @override
   String matchAttendanceOf(String attendance, String capacity) {
@@ -7286,7 +7295,7 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get matchGroundTitle => 'STADION';
+  String get matchGroundTitle => 'Stadion';
 
   @override
   String get absenceInjured => 'Zraněn';
@@ -7440,7 +7449,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get pressNoEffect => 'Nikdo v tom nic nehledá';
 
   @override
-  String get matchNeutralGround => 'NEUTRÁLNÍ';
+  String get matchNeutralGround => 'Neutrální';
 
   @override
   String get matchExtraTimeAhead => 'PRODLOUŽENÍ';
@@ -9956,7 +9965,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tacticsUndoLastChange => 'Vrátit změnu';
 
   @override
-  String get matchStrengthTitle => 'CO OVLIVŇUJE TÝM';
+  String get matchStrengthTitle => 'Co ovlivňuje tým';
 
   @override
   String get strengthFactorFamiliarity => 'Nacvičené rozestavení';

@@ -9,7 +9,7 @@ class AppLocalizationsFi extends AppLocalizations {
   AppLocalizationsFi([String locale = 'fi']) : super(locale);
 
   @override
-  String get matchPreviewTitle => 'OTTELUN ESITTELY';
+  String get matchPreviewTitle => 'Ottelun esittely';
 
   @override
   String get matchKickOff => 'Aloita ottelu';
@@ -18,10 +18,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get matchTactics => 'Taktiikka';
 
   @override
-  String get matchYourXi => 'AVAUSKOKOONPANOSI';
+  String get matchYourXi => 'Avauskokoonpanosi';
 
   @override
-  String get matchHeadToHead => 'KESKINÄISET OTTELUT';
+  String get matchHeadToHead => 'Keskinäiset ottelut';
 
   @override
   String matchCouldNotLoad(String error) {
@@ -72,16 +72,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get matchDossierTitle => 'Scouttiraportti';
 
   @override
-  String get matchDossierForm => 'VIRE';
+  String get matchDossierForm => 'Vire';
 
   @override
   String get matchDossierNoGames => 'Ei viimeaikaisia otteluita';
 
   @override
-  String get matchDossierKeyMen => 'AVAINPELAAJAT';
+  String get matchDossierKeyMen => 'Avainpelaajat';
 
   @override
-  String get matchDossierHowTheyPlay => 'PELITAPA';
+  String get matchDossierHowTheyPlay => 'Pelitapa';
 
   @override
   String matchScoutFormation1(String formation) {
@@ -487,7 +487,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get matchPreviewAllMeetings => 'Kaikki kohtaamiset';
 
   @override
-  String get recordsMeetings => 'KOHTAAMISET';
+  String get recordsMeetings => 'Kohtaamiset';
+
+  @override
+  String get recordsResultWon => 'Voitto';
+
+  @override
+  String get recordsResultDrawn => 'Tasapeli';
+
+  @override
+  String get recordsResultLost => 'Tappio';
 
   @override
   String get recordsLegends => 'LEGENDAT';
@@ -7073,7 +7082,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get matchSoldOut => 'LOPPUUNMYYTY';
+  String get matchSoldOut => 'Loppuunmyyty';
 
   @override
   String matchAttendanceOf(String attendance, String capacity) {
@@ -7081,7 +7090,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get matchGroundTitle => 'OTTELUPAIKKA';
+  String get matchGroundTitle => 'Ottelupaikka';
 
   @override
   String get absenceInjured => 'Loukkaantunut';
@@ -7232,7 +7241,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get pressNoEffect => 'Kukaan ei lue tästä paljoakaan';
 
   @override
-  String get matchNeutralGround => 'NEUTRAALI';
+  String get matchNeutralGround => 'Neutraali';
 
   @override
   String get matchExtraTimeAhead => 'JATKOAIKA';
@@ -9694,7 +9703,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get tacticsUndoLastChange => 'Peru viimeisin muutos';
 
   @override
-  String get matchStrengthTitle => 'MIKÄ LIIKUTTAA JOUKKUETTA';
+  String get matchStrengthTitle => 'Mikä liikuttaa joukkuetta';
 
   @override
   String get strengthFactorFamiliarity => 'Harjoiteltu muoto';

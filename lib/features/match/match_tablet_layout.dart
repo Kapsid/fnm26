@@ -276,7 +276,7 @@ class _MatchTabletLayout extends StatelessWidget {
                 TabletTabBar(
                   tabs: [
                     SegmentTab(l.matchTabLineups),
-                    SegmentTab(l.matchYourXi),
+                    SegmentTab(l.matchYourXi.capsIn(l.localeName)),
                   ],
                 ),
                 Expanded(
@@ -308,7 +308,9 @@ class _MatchTabletLayout extends StatelessWidget {
           TabletTabBar(
             tabs: [
               SegmentTab(l.matchTabCommentary),
-              SegmentTab(ft ? l.matchTabLineups : l.matchYourXi),
+              SegmentTab(
+                ft ? l.matchTabLineups : l.matchYourXi.capsIn(l.localeName),
+              ),
             ],
           ),
           Expanded(
