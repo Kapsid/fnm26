@@ -561,14 +561,15 @@ class TournamentsScreen extends ConsumerWidget {
       };
 
   /// The Summer Games' tile (1.2.3), among the manager's own competitions:
-  /// shown while the career plays them, or once any edition has been won.
-  /// Null otherwise.
+  /// shown while the career plays them, or once it has played an edition.
+  /// Null otherwise. Never [TournamentPhase.upcoming], which locks a tile:
+  /// its page has the past winners to read before the first edition.
   static _Spec? _summerSpec(
     AppLocalizations l,
     int careerId,
     SummerGamesView? v,
   ) {
-    if (v == null || (!v.setting && v.honours.isEmpty)) return null;
+    if (v == null || (!v.setting && !v.played)) return null;
     final latest = v.honours.firstOrNull;
     final edition = [
       for (final f in v.fixtures)
@@ -588,9 +589,7 @@ class TournamentsScreen extends ConsumerWidget {
             ? TournamentPhase.decided
             : started
             ? TournamentPhase.live
-            : latest != null
-            ? TournamentPhase.history
-            : TournamentPhase.upcoming,
+            : TournamentPhase.history,
         label: decided
             ? l.tourStatusDecided
             : started
