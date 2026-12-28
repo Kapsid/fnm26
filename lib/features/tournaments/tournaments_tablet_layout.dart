@@ -5,9 +5,9 @@
 part of 'tournaments_screen.dart';
 
 /// The Tournaments screen on a tablet: every competition listed on the left
-/// (the world ranking first, then yours, then the other continents'), the
-/// picked one open on the right in its own tabs. Until the manager picks,
-/// the pane shows the competition being played now.
+/// (the world ranking first, then yours, then the other continents', grouped
+/// by continent), the picked one open on the right in its own tabs. Until the
+/// manager picks, the pane shows the competition being played now.
 class _TournamentsTabletLayout extends ConsumerStatefulWidget {
   const _TournamentsTabletLayout({required this.careerId});
 
@@ -134,7 +134,10 @@ class _TournamentsTabletLayoutState
             ...TournamentsScreen._mineSpecs(careerId, overview),
             ?summer,
           ];
-          final others = TournamentsScreen._otherSpecs(careerId, overview);
+          final otherGroups = TournamentsScreen._otherGroups(
+            careerId,
+            overview,
+          );
           _Pick cupPick(FriendlyCupEntry e) => (
             kind: _PickKind.friendlyCup,
             conf: null,
@@ -144,7 +147,7 @@ class _TournamentsTabletLayoutState
           final shown =
               [
                 ...mine,
-                ...others,
+                for (final g in otherGroups) ...g.specs,
               ].where((s) => s.pick == _picked).firstOrNull ??
               mine.firstWhere(
                 (s) => s.status?.phase == TournamentPhase.live,
@@ -175,7 +178,13 @@ class _TournamentsTabletLayoutState
               _ListLabel(l.tourYourCompetitions),
               for (final s in mine) row(s),
               _ListLabel(l.tourOtherContinents),
-              for (final s in others) row(s),
+              for (final g in otherGroups) ...[
+                _ListGroupLabel(
+                  TournamentsScreen._groupLabel(l, g.conf),
+                  key: TournamentsScreen.otherGroupKey(g.conf),
+                ),
+                for (final s in g.specs) row(s),
+              ],
               // Last of all: the friendly cups he has hosted, a row
               // each like every competition above.
               if (cupSpecs.isNotEmpty) ...[
@@ -290,6 +299,19 @@ class _ListLabel extends StatelessWidget {
       text.capsIn(Localizations.localeOf(context).languageCode),
       style: TabletText.sectionLabel,
     ),
+  );
+}
+
+/// A continent's heading under the other continents' label.
+class _ListGroupLabel extends StatelessWidget {
+  const _ListGroupLabel(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+    child: Text(text, style: AppTypography.plainSmall),
   );
 }
 

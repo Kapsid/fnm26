@@ -10,6 +10,7 @@ import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/youth/summer_games.dart';
+import 'package:fnm/domain/services/youth/summer_games_history.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
@@ -99,7 +100,11 @@ typedef SummerGamesView = ({
   /// Whether he has named his squad for it.
   bool squadNamed,
 
-  /// Every edition's medals, newest first.
+  /// Whether the save has played an edition to its medals.
+  bool played,
+
+  /// Every edition's medals, newest first: the save's own, and the real ones
+  /// before them ([SummerGamesHistory]).
   List<Honour> honours,
 });
 
@@ -132,10 +137,10 @@ summerGamesViewProvider = FutureProvider.autoDispose
         ref.watch(appDatabaseProvider),
         team: myTeam,
       ).callUps(careerId);
-      final honours = [
+      final saved = [
         for (final h in await comp.honours(careerId))
           if (h.competition == SummerGames.name) h,
-      ]..sort((a, b) => b.year.compareTo(a.year));
+      ];
       return (
         setting: await ref.watch(summerGamesSettingProvider(careerId).future),
         on: on,
@@ -147,6 +152,7 @@ summerGamesViewProvider = FutureProvider.autoDispose
         myTeam: myTeam,
         qualified: qualified,
         squadNamed: named.isNotEmpty,
-        honours: honours,
+        played: saved.isNotEmpty,
+        honours: SummerGamesHistory.withSaved(nations.values, saved),
       );
     });

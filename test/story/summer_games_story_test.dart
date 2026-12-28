@@ -254,7 +254,7 @@ void main() {
       expect(view.on, isTrue);
       expect(view.qualified, isTrue);
       expect(view.squadNamed, isTrue);
-      expect(view.honours.single.championId, s.career.nationId);
+      expect(view.honours.first.championId, s.career.nationId);
     },
   );
 

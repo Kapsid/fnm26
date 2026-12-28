@@ -13799,6 +13799,10 @@
   "@tourZoneOceania": {
     "description": "Zone strap under a competition tile."
   },
+  "tourBetweenContinents": "Between continents",
+  "@tourBetweenContinents": {
+    "description": "Tournaments screen: heading, after the continents' own (Europe, Africa, ...), over the cups played between continents."
+  },
   "tourZoneIntercontinental": "INTERCONTINENTAL",
   "@tourZoneIntercontinental": {
     "description": "Zone strap under the Continental Clash tile."

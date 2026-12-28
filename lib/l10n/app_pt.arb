@@ -2166,6 +2166,7 @@
   "tourZoneAfrica": "ÁFRICA",
   "tourZoneAsia": "ÁSIA",
   "tourZoneOceania": "OCEANIA",
+  "tourBetweenContinents": "Intercontinentais",
   "tourZoneIntercontinental": "INTERCONTINENTAL",
   "tourZoneLeague": "LIGA {league}",
   "tourHostedBy": "ANFITRIÃO  {hosts}",

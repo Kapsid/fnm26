@@ -513,7 +513,7 @@ class _HonourRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    String name(int? id) => id == null ? '-' : (view.nations[id]?.name ?? '?');
+    String name(int? id) => id == null ? '-' : (view.nations[id]?.name ?? '-');
     Widget medal(Color c, String label, int? id) => Padding(
       padding: const EdgeInsets.only(top: 2),
       child: Row(
