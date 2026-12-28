@@ -318,8 +318,7 @@ class _RankingListRow extends StatelessWidget {
                   style: TabletText.cell.copyWith(fontWeight: FontWeight.w600),
                 ),
               ),
-              const Icon(
-                Icons.chevron_right,
+              const RowChevron(
                 size: 18,
                 color: AppColors.onSurfaceVariant,
               ),

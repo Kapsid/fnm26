@@ -5,7 +5,11 @@
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
+import 'package:fnm/shared/desktop/steel.dart';
+import 'package:fnm/shared/tablet/tablet_shell_scope.dart';
 import 'package:fnm/shared/tablet/tablet_text.dart';
+import 'package:go_router/go_router.dart';
 
 /// A tablet screen's heading row: a back arrow when the screen has somewhere
 /// to go back to, the title, and an action on the right (a Continue button).
@@ -33,18 +37,37 @@ class TabletScreenHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // The ribbon already names the page it opens, and is the way off it: only
+    // a page opened over another has somewhere to go back to.
+    final desktop = AppLook.desktop;
+    final back =
+        desktop &&
+            TabletShellScope.isActive(context) &&
+            !(GoRouter.maybeOf(context)?.canPop() ?? false)
+        ? null
+        : onBack;
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: Row(
         children: [
-          if (onBack != null) ...[
+          if (back != null && desktop) ...[
+            SteelButton(
+              key: backKey,
+              label:
+                  backTooltip ??
+                  MaterialLocalizations.of(context).backButtonTooltip,
+              height: 30,
+              onPressed: back,
+            ),
+            const SizedBox(width: 12),
+          ] else if (back != null) ...[
             IconButton(
               key: backKey,
               tooltip:
                   backTooltip ??
                   MaterialLocalizations.of(context).backButtonTooltip,
               icon: const Icon(Icons.arrow_back, color: AppColors.primary),
-              onPressed: onBack,
+              onPressed: back,
             ),
             const SizedBox(width: AppSpacing.xs),
           ],

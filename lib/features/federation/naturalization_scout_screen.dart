@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
 
+import 'package:fnm/shared/widgets/row_chevron.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -812,8 +813,7 @@ class NaturalizationScoutEntry extends ConsumerWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.xs),
-              const Icon(
-                Icons.chevron_right_rounded,
+              const RowChevron.rounded(
                 size: 18,
                 color: AppColors.onSurfaceVariant,
               ),

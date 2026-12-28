@@ -5,7 +5,9 @@
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/shared/desktop/steel.dart';
 import 'package:fnm/shared/tablet/tablet_text.dart';
 
 /// One column of a [DataGrid].
@@ -101,11 +103,12 @@ class DataGrid<T> extends StatefulWidget {
     super.key,
   }) : assert(columnSets.length > 0, 'at least one column set');
 
-  static const double rowHeight = 36;
+  /// Tighter on desktop, where a pointer needs no fingertip's room.
+  static double get rowHeight => AppLook.desktop ? 30 : 36;
 
   /// The header row: as tall as a body row, so each column title is a whole
   /// tap target rather than a strip of text.
-  static const double headerHeight = 36;
+  static double get headerHeight => AppLook.desktop ? 32 : 36;
   static const Key headerKey = Key('dataGrid.header');
   static const Key scrollKey = Key('dataGrid.scroll');
 
@@ -348,8 +351,11 @@ class _DataGridState<T> extends State<DataGrid<T>> {
         Material(
           key: DataGrid.headerKey,
           color: AppColors.surfaceContainer,
-          child: SizedBox(
+          child: Ink(
             height: DataGrid.headerHeight,
+            decoration: AppLook.desktop
+                ? BoxDecoration(gradient: Steel.header)
+                : null,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               // Stretched, so each title is tappable over the header's whole
@@ -381,6 +387,8 @@ class _DataGridState<T> extends State<DataGrid<T>> {
                                     style: TabletText.header.copyWith(
                                       color: c.id == _sortId
                                           ? AppColors.onSurface
+                                          : AppLook.desktop
+                                          ? AppColors.onSurfaceVariant
                                           : null,
                                     ),
                                   ),
@@ -417,7 +425,9 @@ class _DataGridState<T> extends State<DataGrid<T>> {
                 color: selected
                     ? AppColors.surfaceContainerHighest
                     : i.isOdd
-                    ? AppColors.onSurface.withValues(alpha: 0.015)
+                    ? AppColors.onSurface.withValues(
+                        alpha: AppLook.desktop ? 0.035 : 0.015,
+                      )
                     : Colors.transparent,
                 child: InkWell(
                   onTap: widget.onSelect == null

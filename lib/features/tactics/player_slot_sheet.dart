@@ -5,6 +5,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:fnm/shared/widgets/row_chevron.dart';
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -829,7 +830,7 @@ class _Header extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(l.tacticsSheetProfile),
-                            const Icon(Icons.chevron_right_rounded, size: 20),
+                            const RowChevron.rounded(size: 20),
                           ],
                         ),
                       ),

@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
+import 'package:fnm/shared/desktop/steel.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/nation_theme.dart';
 
@@ -60,7 +62,7 @@ class AppTabSegment extends StatelessWidget {
   final Color? selectedColor;
 
   /// The space between a label and the segment's edge.
-  static const double horizontalPadding = 12;
+  static double get horizontalPadding => AppLook.desktop ? 18 : 12;
 
   /// The space between the label and its badge.
   static const double badgeGap = 6;
@@ -89,7 +91,14 @@ class AppTabSegment extends StatelessWidget {
         : (ThemeData.estimateBrightnessForColor(fill) == Brightness.dark
               ? Colors.white
               : Colors.black);
-    final fg = selected ? onFill : AppColors.onSurfaceVariant;
+    // Desktop: joined plates, the chosen one of steel (a dark key on the
+    // light look); a colour of its own stays that colour.
+    final steel = AppLook.desktop && selectedColor == null;
+    final fg = !selected
+        ? AppColors.onSurfaceVariant
+        : steel
+        ? (AppLook.light ? Steel.keyInk : Steel.ink)
+        : onFill;
     final localizations = MaterialLocalizations.of(context);
     final label = Text(
       tab.label,
@@ -146,18 +155,23 @@ class AppTabSegment extends StatelessWidget {
             borderRadius: AppRadii.mdAll,
             child: Ink(
               decoration: BoxDecoration(
-                color: selected ? fill : null,
+                gradient: steel
+                    ? (selected
+                          ? (AppLook.light ? Steel.key : Steel.plate)
+                          : Steel.header)
+                    : null,
+                color: selected && !steel ? fill : null,
                 borderRadius: AppRadii.mdAll,
                 border: Border.all(
-                  color: selected ? fill : AppColors.outlineVariant,
+                  color: selected && !steel ? fill : AppColors.outlineVariant,
                 ),
               ),
               child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  minHeight: AppSpacing.minHitArea - 8,
+                constraints: BoxConstraints(
+                  minHeight: AppLook.desktop ? 32 : AppSpacing.minHitArea - 8,
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(
+                  padding: EdgeInsets.symmetric(
                     horizontal: horizontalPadding - _borderWidth,
                     vertical: 6,
                   ),
@@ -196,7 +210,7 @@ class AppSegmentedControl extends StatefulWidget {
   final Color? selectedColor;
 
   /// The space between two segments.
-  static const double gap = 6;
+  static double get gap => AppLook.desktop ? 0 : 6;
 
   /// How [tabs] lay out across [width] at the current text scale.
   static AppTabsLayout layoutFor(
@@ -205,6 +219,9 @@ class AppSegmentedControl extends StatefulWidget {
     double width,
   ) {
     if (tabs.isEmpty) return AppTabsLayout.even;
+    // Desktop: each plate as wide as its label, the strip at the left; a strip
+    // stretched over a monitor is a phone's.
+    if (AppLook.desktop) return AppTabsLayout.scrolls;
     final natural = [for (final t in tabs) _naturalWidth(context, t)];
     final gaps = gap * (tabs.length - 1);
     final share = (width - gaps) / tabs.length;
@@ -350,7 +367,7 @@ class _AppSegmentedControlState extends State<AppSegmentedControl> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (var i = 0; i < tabs.length; i++) ...[
-                    if (i > 0) const SizedBox(width: AppSegmentedControl.gap),
+                    if (i > 0) SizedBox(width: AppSegmentedControl.gap),
                     Expanded(
                       flex: layout == AppTabsLayout.even
                           ? 1
@@ -375,7 +392,7 @@ class _AppSegmentedControlState extends State<AppSegmentedControl> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (var i = 0; i < tabs.length; i++) ...[
-                  if (i > 0) const SizedBox(width: AppSegmentedControl.gap),
+                  if (i > 0) SizedBox(width: AppSegmentedControl.gap),
                   _segment(i),
                 ],
               ],

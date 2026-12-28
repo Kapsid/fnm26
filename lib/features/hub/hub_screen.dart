@@ -5,6 +5,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:fnm/shared/widgets/row_chevron.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
@@ -859,8 +860,7 @@ class _Upcoming extends StatelessWidget {
                           color: AppColors.onSurface,
                         ),
                       ),
-                      const Icon(
-                        Icons.chevron_right,
+                      const RowChevron(
                         size: 18,
                         color: AppColors.onSurface,
                       ),
@@ -1174,8 +1174,7 @@ class _GroupTable extends StatelessWidget {
                 ),
               ),
               if (onTap != null)
-                const Icon(
-                  Icons.chevron_right,
+                const RowChevron(
                   size: 18,
                   color: AppColors.onSurfaceVariant,
                 ),

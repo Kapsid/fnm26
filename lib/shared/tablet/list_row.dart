@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/shared/tablet/tablet_text.dart';
 
 /// One line of a tablet master list (an achievement category, a challenge
@@ -13,7 +14,7 @@ import 'package:fnm/shared/tablet/tablet_text.dart';
 ///
 /// The fixed [height] of 44 px is deliberate tablet density: a master list
 /// holds many lines beside its detail, so the row is as tall as a comfortable
-/// touch target and no taller (the phone's list tiles are not reused here).
+/// touch target and no taller (the phone's list tiles are not reused here). Tighter still on desktop.
 class TabletListRow extends StatelessWidget {
   const TabletListRow({
     required this.label,
@@ -24,7 +25,7 @@ class TabletListRow extends StatelessWidget {
     super.key,
   });
 
-  static const double height = 44;
+  static double get height => AppLook.desktop ? 34 : 44;
 
   final String label;
   final VoidCallback onTap;

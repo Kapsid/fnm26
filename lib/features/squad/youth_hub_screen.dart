@@ -519,7 +519,7 @@ class YouthMessagesSwitch extends ConsumerWidget {
     final prefs = ref.watch(youthPrefsProvider(careerId)).valueOrNull;
     return AppCard(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-      child: SwitchListTile(
+      child: lookSwitchTile(
         key: switchKey,
         value: prefs?.popups ?? false,
         onChanged: prefs == null

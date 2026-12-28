@@ -5,6 +5,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:fnm/shared/widgets/look_switch_tile.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -342,7 +343,7 @@ class _BackupsCardState extends ConsumerState<BackupsCard> {
           ],
           const SizedBox(height: AppSpacing.sm),
           const Divider(height: 1),
-          SwitchListTile(
+          lookSwitchTile(
             key: BackupsCard.remindersKey,
             contentPadding: EdgeInsets.zero,
             value: settings.remindersOn,
@@ -482,7 +483,7 @@ class _AutoBackupTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return SwitchListTile(
+    return lookSwitchTile(
       key: BackupsCard.autoKey,
       contentPadding: EdgeInsets.zero,
       value: enabled,

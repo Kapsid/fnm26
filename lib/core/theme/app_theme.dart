@@ -10,6 +10,7 @@ import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/nation_theme.dart';
 import 'package:fnm/core/theme/rating_colors.dart';
+import 'package:fnm/shared/desktop/steel.dart';
 
 /// Assembles the "Pro Pitch Executive" [ThemeData].
 ///
@@ -141,7 +142,14 @@ abstract final class AppTheme {
     final outlined = RoundedRectangleBorder(
       side: BorderSide(color: scheme.outline),
     );
+    const words = TextStyle(
+      fontFamily: AppFonts.sans,
+      fontFamilyFallback: AppFonts.fallback,
+      fontSize: 14,
+      fontWeight: FontWeight.w600,
+    );
     const buttonStyle = ButtonStyle(
+      textStyle: WidgetStatePropertyAll(words),
       shape: WidgetStatePropertyAll(square),
       visualDensity: VisualDensity.compact,
       mouseCursor: WidgetStateMouseCursor.clickable,
@@ -164,11 +172,63 @@ abstract final class AppTheme {
       textButtonTheme: const TextButtonThemeData(style: buttonStyle),
       elevatedButtonTheme: const ElevatedButtonThemeData(style: buttonStyle),
       iconButtonTheme: const IconButtonThemeData(style: buttonStyle),
-      segmentedButtonTheme: const SegmentedButtonThemeData(style: buttonStyle),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          shape: const WidgetStatePropertyAll(square),
+          visualDensity: VisualDensity.compact,
+          textStyle: const WidgetStatePropertyAll(AppTypography.bodySmall),
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected)
+                ? scheme.primaryFixed
+                : scheme.surfaceContainer,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected)
+                ? scheme.onPrimaryFixed
+                : scheme.onSurface,
+          ),
+        ),
+      ),
+      appBarTheme: base.appBarTheme.copyWith(
+        toolbarHeight: 46,
+        backgroundColor: scheme.surfaceContainerLow,
+        titleTextStyle: AppTypography.titleMedium.copyWith(
+          fontSize: 17,
+          color: scheme.onSurface,
+        ),
+        shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+      ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         shape: square,
       ),
-      chipTheme: const ChipThemeData(shape: square),
+      chipTheme: ChipThemeData(
+        shape: square,
+        showCheckmark: false,
+        side: BorderSide(color: scheme.outlineVariant),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+        color: WidgetStateColor.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? scheme.primaryFixed
+              : scheme.surfaceContainer,
+        ),
+        labelStyle: AppTypography.bodySmall.copyWith(
+          fontWeight: FontWeight.w600,
+          color: WidgetStateColor.resolveWith(
+            (s) => s.contains(WidgetState.selected)
+                ? scheme.onPrimaryFixed
+                : scheme.onSurface,
+          ),
+        ),
+      ),
+      sliderTheme: SliderThemeData(
+        trackShape: const RectangularSliderTrackShape(),
+        thumbShape: const _SteelThumb(),
+        overlayShape: SliderComponentShape.noOverlay,
+        tickMarkShape: SliderTickMarkShape.noTickMark,
+        trackHeight: 4,
+        activeTrackColor: scheme.primary,
+        inactiveTrackColor: scheme.surfaceContainerHighest,
+      ),
       dialogTheme: DialogThemeData(
         shape: outlined,
         backgroundColor: scheme.surfaceContainerLow,
@@ -206,7 +266,7 @@ abstract final class AppTheme {
       ),
       scrollbarTheme: ScrollbarThemeData(
         radius: Radius.zero,
-        thickness: const WidgetStatePropertyAll(10),
+        thickness: const WidgetStatePropertyAll(9),
         thumbColor: WidgetStatePropertyAll(
           scheme.outline.withValues(alpha: 0.6),
         ),
@@ -215,6 +275,52 @@ abstract final class AppTheme {
   }
 }
 
+/// A slider's handle on desktop: a small upright steel block.
+class _SteelThumb extends SliderComponentShape {
+  const _SteelThumb();
+
+  static const Size _size = Size(12, 20);
+
+  @override
+  Size getPreferredSize(bool isEnabled, bool isDiscrete) => _size;
+
+  @override
+  void paint(
+    PaintingContext context,
+    Offset center, {
+    required Animation<double> activationAnimation,
+    required Animation<double> enableAnimation,
+    required bool isDiscrete,
+    required TextPainter labelPainter,
+    required RenderBox parentBox,
+    required SliderThemeData sliderTheme,
+    required TextDirection textDirection,
+    required double value,
+    required double textScaleFactor,
+    required Size sizeWithOverflow,
+  }) {
+    final rect = Rect.fromCenter(
+      center: center,
+      width: _size.width,
+      height: _size.height,
+    );
+    context.canvas
+      ..drawRect(rect, Paint()..shader = Steel.plate.createShader(rect))
+      ..drawRect(
+        rect.deflate(0.5),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..color = Steel.edge,
+      )
+      ..drawLine(
+        center - const Offset(0, 5),
+        center + const Offset(0, 5),
+        Paint()..color = Steel.edge,
+      );
+  }
+}
+
+/// Pages that change without sliding or fading.
 class _InstantPage extends PageTransitionsBuilder {
   const _InstantPage();
 

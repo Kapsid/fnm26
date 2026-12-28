@@ -5,6 +5,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:fnm/shared/widgets/row_chevron.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -624,8 +625,7 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
                             style: mono,
                           ),
                           const SizedBox(width: 4),
-                          const Icon(
-                            Icons.chevron_right,
+                          const RowChevron(
                             size: 18,
                             color: AppColors.ySilverMuted,
                           ),

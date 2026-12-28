@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
 
+import 'package:fnm/shared/widgets/row_chevron.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:flutter/material.dart';
@@ -567,8 +568,7 @@ class VenuePlannerEntryCard extends ConsumerWidget {
               ],
             ),
           ),
-          const Icon(
-            Icons.chevron_right_rounded,
+          const RowChevron.rounded(
             color: AppColors.onSurfaceVariant,
           ),
         ],
