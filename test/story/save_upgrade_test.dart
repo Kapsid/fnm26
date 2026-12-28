@@ -10,6 +10,7 @@ import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/db/career_bundle.dart';
 import 'package:fnm/data/db/save_backup.dart';
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
@@ -38,6 +39,12 @@ final Set<int> _newDormant = {
   DormantNations.texasId,
   DormantNations.vaticanId,
   DormantNations.antarcticaId,
+  DormantNations.siberiaId,
+  DormantNations.kiribatiId,
+  DormantNations.baliId,
+  // North America's associates (1.2.4): rows every database gains, in a
+  // save's world only once it is opened (AssociateNations.addToSave).
+  ...DormantNations.associates,
 };
 
 void main() {
@@ -471,7 +478,8 @@ void main() {
                   .read(nationRepositoryProvider)
                   .forCareer(manifest.careerId);
               expect(nations, isNotEmpty);
-              for (final n in nations) {
+              // North America's associates have no managers of their own.
+              for (final n in worldMembers(nations)) {
                 if (n.id == career.nationId) continue;
                 expect(
                   await repo.inChargeOn(manifest.careerId, n.id, opens),

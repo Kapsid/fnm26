@@ -42,8 +42,13 @@ class AnimatedDrawCeremony extends StatefulWidget {
     this.placeholders = const {},
     this.placeholderSeeds = const {},
     this.guestIds = const {},
+    this.onHighlightDrawn,
     super.key,
   });
+
+  /// See [DrawCeremony.onHighlightDrawn]: fired once the highlighted ball has
+  /// landed in its group (or the draw was skipped or shown finished).
+  final VoidCallback? onHighlightDrawn;
 
   final List<DrawGroup> groups;
   final Map<int, Nation> nations;
@@ -191,6 +196,7 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
       _justLanded = null;
       _c.duration = _durationOf(_current);
     });
+    _notifyHighlight();
     if (!done) {
       _c.value = phase;
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -260,6 +266,7 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
     if (MediaQuery.disableAnimationsOf(context)) {
       // No motion wanted: the finished draw, at once.
       _landed = _steps.length;
+      _notifyHighlight();
       return;
     }
     // After the first layout, so the stage and slots can be measured.
@@ -290,7 +297,24 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
       _justLanded = _steps[_landed].nationId;
       _landed++;
     });
+    _notifyHighlight();
     if (!done) _run();
+  }
+
+  bool _highlightNotified = false;
+
+  /// Tells [AnimatedDrawCeremony.onHighlightDrawn] once the highlighted ball
+  /// has landed.
+  void _notifyHighlight() {
+    final own = widget.highlightNationId;
+    if (_highlightNotified || own == null) return;
+    if (!_steps.take(_landed).any((s) => s.nationId == own)) return;
+    _highlightNotified = true;
+    final cb = widget.onHighlightDrawn;
+    if (cb == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) cb();
+    });
   }
 
   /// Scrolls the target group into view when it is off screen.
@@ -325,6 +349,7 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
       _landed = _steps.length;
       _justLanded = null;
     });
+    _notifyHighlight();
   }
 
   @override

@@ -20,8 +20,11 @@ import 'package:fnm/domain/services/manager/stints.dart';
 import 'package:fnm/domain/services/press/historic_moment.dart';
 import 'package:fnm/features/federation/stadiums2_providers.dart'
     show stadiumBoardTermProvider;
+import 'package:fnm/features/awards/award_providers.dart'
+    show managerOfYearWinners, pendingCeremonyYears;
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/career_pool.dart';
+import 'package:fnm/features/federation/regional_bid_providers.dart';
 import 'package:fnm/features/historic/historic_moment_providers.dart'
     show historicTiersByHonour;
 import 'package:fnm/features/hub/objective_providers.dart';
@@ -144,6 +147,10 @@ Future<bool> _isSecondEdition(
     'mega_goldenboot' => (
       title: l.achGoldenboot,
       description: l.achGoldenbootDesc,
+    ),
+    'mega_manager_of_year' => (
+      title: l.galaCatManager,
+      description: l.achManagerOfYearDesc,
     ),
     'mega_demolition' => (
       title: l.achDemolition,
@@ -316,11 +323,16 @@ satisfactionProvider = FutureProvider.autoDispose.family<int, int>((
         result: (tier: o.tier, target: o.target, actual: o.actual),
         decided: o.decided,
         met: o.met,
+        rungs: o.rungs,
       ),
   ];
+  // Each with its distance from the brief on the rungs its tournament plays
+  // (see [objectiveRungs]): Oceania's championship has no round of 16 or
+  // quarter-finals to be charged for.
   final settled = [
     for (final o in graded)
-      if (o.decided || BoardSatisfaction.lockedIn(o.result)) o.result,
+      if (o.decided || BoardSatisfaction.lockedIn(o.result))
+        (result: o.result, rungs: o.rungs),
   ];
 
   // This cycle's games at finals whose brief is already locked in: they come
@@ -435,6 +447,12 @@ satisfactionProvider = FutureProvider.autoDispose.family<int, int>((
   // after a bad run.
   final stadiums = await ref.watch(stadiumBoardTermProvider(careerId).future);
 
+  // A regional cup the federation won the bid to stage, this cycle or
+  // still ahead: a small credit (0 for a save that never won one).
+  final regionalHost = await ref.watch(
+    regionalHostBoardTermProvider(careerId).future,
+  );
+
   final base =
       (BoardSatisfaction.compute(
                 recent: const [],
@@ -445,7 +463,7 @@ satisfactionProvider = FutureProvider.autoDispose.family<int, int>((
                 ),
                 honours: honours,
                 worldRank: ranking?.position[career.nationId],
-                objectives: settled,
+                gradedObjectives: settled,
                 // The board reads the room. A neutral public contributes
                 // exactly nothing, so the gauge only moves once the country
                 // has an opinion.
@@ -463,6 +481,7 @@ satisfactionProvider = FutureProvider.autoDispose.family<int, int>((
               ) +
               press.board +
               stadiums +
+              regionalHost +
               historicBonus)
           .clamp(0, 100);
 
@@ -740,7 +759,23 @@ class AchievementService {
       shootoutsWon: cs.shootoutsWon,
       bestPlayerRating: cs.bestPlayerRating,
       fairytaleTitles: await _fairytaleTitles(comp, careerId),
+      managerOfYearWins: await _managerOfYearWins(comp, careerId),
     );
+  }
+
+  /// The years the manager was named Manager of the Year, once each gala
+  /// has been held (a ceremony still to watch keeps its secret).
+  Future<int> _managerOfYearWins(
+    CompetitionRepository comp,
+    int careerId,
+  ) async {
+    final career = await _ref.read(careerRepositoryProvider).byId(careerId);
+    if (career == null) return 0;
+    final winners = managerOfYearWinners(
+      await comp.messages(careerId, includeHeld: true),
+      waiting: await pendingCeremonyYears(comp, career),
+    );
+    return winners.where((w) => w.winner.own).length;
   }
 
   /// The titles of this save read as fairytales (see [HistoricMoment]) once

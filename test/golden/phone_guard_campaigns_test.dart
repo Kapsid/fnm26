@@ -6,9 +6,9 @@ import 'package:fnm/features/campaign/campaigns_screen.dart';
 
 import '../helpers/seeded_save.dart';
 
-/// The phone campaigns list after the rework into compact tiles in sections
-/// by length (one campaign conquered, one failed), and the Finish the Legacy
-/// brief. A free manager, so the Pro tiles wear the lock.
+/// The phone campaigns list: filter chips, New on top, then the unrecognised
+/// nations and the real ones (one campaign conquered, one failed), and the
+/// Finish the Legacy brief. A free manager, so the Pro rows wear the lock.
 void main() {
   final free = [premiumUnlockedProvider.overrideWith((ref) => false)];
 

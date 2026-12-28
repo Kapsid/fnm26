@@ -22,6 +22,8 @@ import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/euro_qualifying28.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/group_advancement.dart';
+import 'package:fnm/domain/services/competition/na_cup_format.dart';
+import 'package:fnm/domain/services/competition/nc_route_queue.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/features/tournaments/afc_rounds_view.dart';
 import 'package:fnm/features/tournaments/best_thirds.dart';
@@ -29,6 +31,8 @@ import 'package:fnm/features/tournaments/continental_detail_providers.dart';
 import 'package:fnm/features/tournaments/euro28_runners_up.dart';
 import 'package:fnm/features/tournaments/euro_playoff_draw_screen.dart';
 import 'package:fnm/features/tournaments/euro_playoff_providers.dart';
+import 'package:fnm/features/tournaments/nc_route_queue_providers.dart';
+import 'package:fnm/features/tournaments/nc_route_queue_view.dart';
 import 'package:fnm/features/tournaments/tournament_awards.dart';
 import 'package:fnm/features/tournaments/tournament_bracket.dart';
 import 'package:fnm/features/tournaments/tournament_history.dart';
@@ -60,6 +64,9 @@ class ContinentalDetailScreen extends ConsumerWidget {
     ('CR16', 'Round of 16'),
     ('CQF', 'Quarter-finals'),
     ('CSF', 'Semi-finals'),
+    // Only some cups play one (see `ContinentalCups.hasThirdPlace`): a round
+    // with no ties is not shown.
+    ('C3RD', 'Third place'),
     ('CFINAL', 'Final'),
   ];
 
@@ -73,6 +80,10 @@ class ContinentalDetailScreen extends ConsumerWidget {
   ];
 
   static const Key tabletLayoutKey = Key('continentalDetail.tabletLayout');
+
+  /// The note over a group stage on North America's 2027 shape (see
+  /// [NaCupFormat]).
+  static const Key bandsNoteKey = Key('continentalDetail.bandsNote');
 
   /// Whether this cup is reached through a qualifying campaign at all.
   ///
@@ -376,6 +387,7 @@ List<Widget> _continentalTabViews(
       contentionPos: adv.contention,
       contentionQualify: adv.contentionQualify,
       playoffCourse: data.playoffRoute ? data.playoffCourse : const [],
+      ncQueue: data.playoffRoute ? data.ncQueue : null,
       playoffs: data.playoffs,
       euro28: data.euro28,
       hostIds: data.hostIds,
@@ -454,6 +466,11 @@ List<Widget> _continentalTabViews(
               ? 0
               : WorldCupFinals.bestThirdsFor(data.groups.length),
           guestIds: data.guestIds,
+          // North America's 2027 shape (see NaCupFormat): how two groups
+          // of eight play four games a side.
+          bands:
+              data.confederation == NaCupFormat.confederation &&
+              NaCupFormat.isBandShape(data.groups),
           code: code,
           name: name,
           grid: grid,
@@ -576,6 +593,7 @@ class _Groups extends StatelessWidget {
     this.contentionDestination,
     this.grid = false,
     this.playoffCourse = const [],
+    this.ncQueue,
     this.playoffs,
     this.euro28 = false,
     this.hostIds = const [],
@@ -620,6 +638,10 @@ class _Groups extends StatelessWidget {
   /// fourth place only puzzled (owner, 1.1.2). The tables' colours read off
   /// the tables alone.
   final List<PlayoffPath> playoffCourse;
+
+  /// The Nations Cup's queue for the play-offs (see `NcRouteQueueCard`),
+  /// after them.
+  final NcRouteQueue? ncQueue;
 
   /// Positions that advance/qualify outright (green).
   final int directCount;
@@ -781,6 +803,16 @@ class _Groups extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
       ],
+      if (ncQueue case final q?) ...[
+        NcRouteQueueCard(
+          queue: q,
+          kind: NcQueueKind.continental,
+          playerNationId: playerNationId,
+          code: code,
+          name: name,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+      ],
       // Europe's runners-up have their own table above.
       if (contentionPos case final pos? when !euro28)
         if (contentionQualify > 0 && contended.length > contentionQualify)
@@ -915,7 +947,12 @@ class _ContFinalsGroups extends StatefulWidget {
     required this.name,
     this.grid = false,
     this.guestIds = const {},
+    this.bands = false,
   });
+
+  /// A group stage on North America's 2027 shape (see [NaCupFormat]): a
+  /// note over the tables says how it is played.
+  final bool bands;
 
   final int careerId;
   final List<FinalsGroupTable> groups;
@@ -1013,6 +1050,11 @@ class _ContFinalsGroupsState extends State<_ContFinalsGroups> {
             note: widget.guestIds.isEmpty ? null : l.tourLegendGuests,
           ),
         ),
+        if (widget.bands)
+          QualifyingNoteCard(
+            key: ContinentalDetailScreen.bandsNoteKey,
+            text: l.tourContBandsGroupsNote,
+          ),
         if (widget.grid) ...[
           ColumnFlow(children: [for (final g in ordered) card(g)]),
           const SizedBox(height: AppSpacing.md),

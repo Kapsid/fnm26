@@ -306,17 +306,22 @@ extension SeasonBiennial on SeasonService {
           drawSeedCycle(cycle, drawSlotContinentalFinals),
           rankById,
         );
-    final draw = WorldCupFinals.drawGroups(
-      qualifierIds: field,
-      rankingById: rankById,
-      rngSeed:
-          career.rngSeed ^
-          (cycle * 0x71) ^
-          0xC0FF ^
-          (conf.index * 7) ^
-          (edition * 0xB1E2),
-      hosts: hosts,
-      perGroup: cont.groupSize,
+    // North America's on its 2027 shape: two groups of eight, each side
+    // playing one of each band (see NaCupFormat).
+    final draw = NaCupFormat.shaped(
+      conf,
+      WorldCupFinals.drawGroups(
+        qualifierIds: field,
+        rankingById: rankById,
+        rngSeed:
+            career.rngSeed ^
+            (cycle * 0x71) ^
+            0xC0FF ^
+            (conf.index * 7) ^
+            (edition * 0xB1E2),
+        hosts: hosts,
+        perGroup: ContinentalCups.perGroupFor(conf, field.length),
+      ),
     );
     await _comp.saveTournamentGroups(
       careerId: careerId,

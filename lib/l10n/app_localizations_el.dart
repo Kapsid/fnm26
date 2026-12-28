@@ -9,7 +9,7 @@ class AppLocalizationsEl extends AppLocalizations {
   AppLocalizationsEl([String locale = 'el']) : super(locale);
 
   @override
-  String get matchPreviewTitle => 'ΠΡΟΕΠΙΣΚΟΠΗΣΗ ΑΓΩΝΑ';
+  String get matchPreviewTitle => 'Προεπισκόπηση αγώνα';
 
   @override
   String get matchKickOff => 'Σέντρα';
@@ -18,10 +18,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get matchTactics => 'Τακτική';
 
   @override
-  String get matchYourXi => 'Η ΕΝΔΕΚΑΔΑ ΣΟΥ';
+  String get matchYourXi => 'Η ενδεκάδα σου';
 
   @override
-  String get matchHeadToHead => 'ΜΕΤΑΞΥ ΤΟΥΣ';
+  String get matchHeadToHead => 'Μεταξύ τους';
 
   @override
   String matchCouldNotLoad(String error) {
@@ -72,16 +72,16 @@ class AppLocalizationsEl extends AppLocalizations {
   String get matchDossierTitle => 'Φάκελος αντιπάλου';
 
   @override
-  String get matchDossierForm => 'ΦΟΡΜΑ';
+  String get matchDossierForm => 'Φόρμα';
 
   @override
   String get matchDossierNoGames => 'Χωρίς πρόσφατους αγώνες';
 
   @override
-  String get matchDossierKeyMen => 'ΚΛΕΙΔΙΑ';
+  String get matchDossierKeyMen => 'Κλειδιά';
 
   @override
-  String get matchDossierHowTheyPlay => 'ΠΩΣ ΠΑΙΖΟΥΝ';
+  String get matchDossierHowTheyPlay => 'Πώς παίζουν';
 
   @override
   String matchScoutFormation1(String formation) {
@@ -460,6 +460,22 @@ class AppLocalizationsEl extends AppLocalizations {
   String get settingsTextSizeLarger => 'Μεγαλύτερο';
 
   @override
+  String get settingsDateFormatTitle => 'Μορφή ημερομηνίας';
+
+  @override
+  String get settingsDateFormatBlurb =>
+      'Πρώτα η ημέρα ή ο μήνας στις ημερομηνίες.';
+
+  @override
+  String get settingsDateFormatAutomatic => 'Αυτόματα';
+
+  @override
+  String get settingsDateFormatDayMonth => 'Ημέρα/Μήνας';
+
+  @override
+  String get settingsDateFormatMonthDay => 'Μήνας/Ημέρα';
+
+  @override
   String get settingsDrawStyleTitle => 'Στυλ κλήρωσης';
 
   @override
@@ -476,7 +492,16 @@ class AppLocalizationsEl extends AppLocalizations {
   String get matchPreviewAllMeetings => 'Όλες οι αναμετρήσεις';
 
   @override
-  String get recordsMeetings => 'ΑΝΑΜΕΤΡΗΣΕΙΣ';
+  String get recordsMeetings => 'Αναμετρήσεις';
+
+  @override
+  String get recordsResultWon => 'Νίκη';
+
+  @override
+  String get recordsResultDrawn => 'Ισοπαλία';
+
+  @override
+  String get recordsResultLost => 'Ήττα';
 
   @override
   String get recordsLegends => 'ΘΡΥΛΟΙ';
@@ -2713,6 +2738,9 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get statsLongestWinless => 'Μεγαλύτερο σερί χωρίς νίκη';
+
+  @override
+  String get statsCurrentWinRun => 'Τρέχον σερί νικών';
 
   @override
   String get statsCurrentRun => 'Τρέχον αήττητο σερί';
@@ -5584,7 +5612,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String yWinStreak3(int count) {
-    return 'Αήττητοι σε $count. Ρώτα όποιον έχει προπονήσει: αυτό είναι το δύσκολο.';
+    return '$count νίκες στη σειρά. Ρώτα όποιον έχει προπονήσει: αυτό είναι το δύσκολο.';
   }
 
   @override
@@ -5609,42 +5637,62 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String yLossStreak0(int count) {
-    return '$count χωρίς νίκη πλέον. Κάποια στιγμή οι δικαιολογίες τελειώνουν.';
-  }
-
-  @override
-  String yLossStreak1(int count) {
     return 'Πάνε $count στη σειρά. Δεν είναι πια τυχαίο.';
   }
 
   @override
-  String yLossStreak2(int count) {
+  String yLossStreak1(int count) {
     return '$count συνεχόμενες ήττες. Κάποιος πρέπει να λογοδοτήσει.';
   }
 
   @override
-  String yLossStreak3(int count) {
-    return 'Καμία νίκη σε $count. Φαίνεται στον τρόπο που παίζουν.';
-  }
-
-  @override
-  String yLossStreak4(int count) {
-    return '$count χωρίς νίκη και τα ίδια λάθη κάθε εβδομάδα.';
-  }
-
-  @override
-  String yLossStreak5(int count) {
+  String yLossStreak2(int count) {
     return '$count στη σειρά. Ό,τι κι αν δοκιμάζεται, δεν δουλεύει.';
   }
 
   @override
-  String yLossStreak6(int count) {
+  String yLossStreak3(int count) {
     return '$count συνεχόμενες. Αυτό είναι κατεύθυνση, όχι κάμψη.';
   }
 
   @override
-  String yLossStreak7(int count) {
+  String yWinlessRun0(int count) {
+    return '$count χωρίς νίκη πλέον. Κάποια στιγμή οι δικαιολογίες τελειώνουν.';
+  }
+
+  @override
+  String yWinlessRun1(int count) {
+    return 'Καμία νίκη σε $count. Φαίνεται στον τρόπο που παίζουν.';
+  }
+
+  @override
+  String yWinlessRun2(int count) {
+    return '$count χωρίς νίκη και τα ίδια λάθη κάθε εβδομάδα.';
+  }
+
+  @override
+  String yWinlessRun3(int count) {
     return 'Καμία νίκη σε $count, και κανείς στον επάνω όροφο δεν είπε λέξη.';
+  }
+
+  @override
+  String yUnbeatenRun0(int count) {
+    return 'Αήττητοι σε $count πλέον. Οι ομάδες που δύσκολα χάνουν είναι αυτές που κερδίζουν τίτλους.';
+  }
+
+  @override
+  String yUnbeatenRun1(int count) {
+    return 'Αήττητοι σε $count. Ρώτα όποιον έχει προπονήσει: αυτό είναι το δύσκολο.';
+  }
+
+  @override
+  String yUnbeatenRun2(int count) {
+    return '$count χωρίς ήττα, αλλά με πάρα πολλές ισοπαλίες για να ενθουσιαζόμαστε.';
+  }
+
+  @override
+  String yUnbeatenRun3(int count) {
+    return 'Αήττητοι σε $count. Το να μη χάνεις δεν είναι το ίδιο με το να κερδίζεις.';
   }
 
   @override
@@ -7026,7 +7074,7 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get matchSoldOut => 'ΠΛΗΡΕΣ';
+  String get matchSoldOut => 'Πλήρες';
 
   @override
   String matchAttendanceOf(String attendance, String capacity) {
@@ -7034,7 +7082,7 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get matchGroundTitle => 'ΓΗΠΕΔΟ';
+  String get matchGroundTitle => 'Γήπεδο';
 
   @override
   String get absenceInjured => 'Τραυματίας';
@@ -7185,7 +7233,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get pressNoEffect => 'Κανείς δεν δίνει σημασία';
 
   @override
-  String get matchNeutralGround => 'ΟΥΔΕΤΕΡΟ';
+  String get matchNeutralGround => 'Ουδέτερο';
 
   @override
   String get matchExtraTimeAhead => 'ΠΑΡΑΤΑΣΗ';
@@ -8384,6 +8432,12 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get tourDrawHostReveal => 'Και ο οικοδεσπότης θα είναι…';
+
+  @override
+  String get hostDrawBidWon => 'Η υποψηφιότητά μας κέρδισε.';
+
+  @override
+  String get hostDrawBidLost => 'Η υποψηφιότητά μας δεν τα κατάφερε.';
 
   @override
   String get tourDrawHostCandidates =>
@@ -9636,7 +9690,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get tacticsUndoLastChange => 'Αναίρεση τελευταίας αλλαγής';
 
   @override
-  String get matchStrengthTitle => 'ΤΙ ΚΙΝΕΙ ΤΗΝ ΟΜΑΔΑ';
+  String get matchStrengthTitle => 'Τι κινεί την ομάδα';
 
   @override
   String get strengthFactorFamiliarity => 'Εμπεδωμένο σύστημα';
@@ -10154,6 +10208,16 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String careerNationsCupSemi(String league) {
     return 'Κατηγορία $league · Ημιτελικός';
+  }
+
+  @override
+  String careerNationsCupThird(String league) {
+    return 'Κατηγορία $league · Τρίτη θέση';
+  }
+
+  @override
+  String careerNationsCupFourth(String league) {
+    return 'Κατηγορία $league · Τέταρτη θέση';
   }
 
   @override
@@ -11693,9 +11757,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get campaignStars3Grudge => 'Και νίκη δύο φορές επί της Αλβανίας';
 
   @override
-  String get campaignFree => 'Δωρεάν';
-
-  @override
   String get campaignStart => 'Έναρξη';
 
   @override
@@ -11752,6 +11813,13 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get campaignVerdictContinue => 'Συνέχεια';
+
+  @override
+  String get campaignVerdictKeepPlaying => 'Συνέχισε να παίζεις';
+
+  @override
+  String get campaignVerdictKeepPlayingNote =>
+      'Η εκστρατεία μεταφέρεται στις αποθηκεύσεις και συνεχίζει ως κανονική καριέρα. Οι στόχοι της εκστρατείας δεν μετράνε πια.';
 
   @override
   String campaignProgressQualifying(String position) {
@@ -13032,15 +13100,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get campaignStars3HomeSoil => 'Πρόκριση στους ημιτελικούς';
 
   @override
-  String get campaignSectionOneCycle => 'Ένας κύκλος';
-
-  @override
-  String get campaignSectionShort => 'Λίγοι κύκλοι';
-
-  @override
-  String get campaignSectionLong => 'Μακρύς δρόμος';
-
-  @override
   String get campaignFilterAll => 'Όλες';
 
   @override
@@ -13054,6 +13113,86 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get campaignFilterEmpty => 'Δεν υπάρχουν ακόμη εκστρατείες εδώ.';
+
+  @override
+  String get campaignNew => 'Νέο';
+
+  @override
+  String get campaignCategoryUnrecognised => 'Μη αναγνωρισμένα έθνη';
+
+  @override
+  String get campaignCategoryStory => 'Πραγματικά έθνη, ξεχωριστή ιστορία';
+
+  @override
+  String get campaignFilterCategory => 'Κατηγορία';
+
+  @override
+  String get campaignFilterLength => 'Διάρκεια';
+
+  @override
+  String get campaignFilterDifficulty => 'Δυσκολία';
+
+  @override
+  String get campaignFilterContinent => 'Ήπειρος';
+
+  @override
+  String get campaignFilterStatus => 'Κατάσταση';
+
+  @override
+  String campaignLengthBetween(int from, int to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      to,
+      locale: localeName,
+      other: '$from–$to κύκλοι',
+      one: '$from–$to κύκλος',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignLengthAtLeast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count+ κύκλοι',
+      one: '$count+ κύκλος',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count εκστρατείες',
+      one: '1 εκστρατεία',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String campaignSortBy(String order) {
+    return 'Ταξινόμηση: $order';
+  }
+
+  @override
+  String get campaignSortNewest => 'Νεότερες';
+
+  @override
+  String get campaignSortTitle => 'Όνομα';
+
+  @override
+  String get campaignSortLength => 'Πρώτα οι συντομότερες';
+
+  @override
+  String get campaignContinueRun => 'Συνέχεια';
+
+  @override
+  String get campaignFiltersClear => 'Καθαρισμός φίλτρων';
+
+  @override
+  String get campaignsAbout => 'Σχετικά με τις εκστρατείες';
 
   @override
   String campaignStarsEarned(int count) {
@@ -15682,6 +15821,28 @@ class AppLocalizationsEl extends AppLocalizations {
   String get editorPlayerClub => 'Σύλλογος';
 
   @override
+  String get editorPlayerHistory => 'Ιστορικό στην εθνική';
+
+  @override
+  String get editorPlayerHistoryHint =>
+      'Οι συμμετοχές και τα γκολ που έχει ήδη όταν ξεκινά μια καριέρα. Συνεχίζει από εκεί.';
+
+  @override
+  String editorPlayerCapsRange(int max) {
+    return 'Από 0 έως $max';
+  }
+
+  @override
+  String editorPlayerGoalsRange(int max) {
+    return 'Έως $max για αυτές τις συμμετοχές';
+  }
+
+  @override
+  String editorIssueHistory(String name, int caps, int goals, int perCap) {
+    return '$name: οι συμμετοχές πρέπει να είναι από 0 έως $caps και τα γκολ από 0 έως $goals, έως $perCap ανά συμμετοχή';
+  }
+
+  @override
   String get editorPlayerFreeAgent => 'Ελεύθερος';
 
   @override
@@ -17680,6 +17841,39 @@ class AppLocalizationsEl extends AppLocalizations {
       'Οι προπονητές εμφανίζονται μετά την επόμενη αλλαγή σεζόν.';
 
   @override
+  String get mgrRankTab => 'Όλων των εποχών';
+
+  @override
+  String get mgrRankActive => 'Ενεργοί';
+
+  @override
+  String get mgrRankColManager => 'Προπονητής';
+
+  @override
+  String get mgrRankColPoints => 'Βαθ.';
+
+  @override
+  String get mgrRankColPlayed => 'Αγ.';
+
+  @override
+  String get mgrRankColWinPct => 'Νίκες %';
+
+  @override
+  String mgrRankYou(int rank) {
+    return 'ΕΣΥ #$rank';
+  }
+
+  @override
+  String get mgrRankEmpty => 'Δεν υπάρχουν ακόμη προπονητές για κατάταξη.';
+
+  @override
+  String get mgrRankNoMedals => 'Κανένα μετάλλιο ακόμη.';
+
+  @override
+  String get mgrRankNote =>
+      'Κατάταξη με βαθμούς μεταλλίων σταθμισμένους με το κύρος του τουρνουά, μετά τίτλοι, ποσοστό νικών και αγώνες.';
+
+  @override
   String get editorSectionManagers => 'Ομοσπονδιακοί προπονητές';
 
   @override
@@ -18933,6 +19127,46 @@ class AppLocalizationsEl extends AppLocalizations {
       'Ένας αγώνας τον Νοέμβριο στη διοργανώτρια του Κυπέλλου Ωκεανίας για τη θέση της Ωκεανίας στην τελική φάση. Ο ηττημένος πάει στα διηπειρωτικά μπαράζ.';
 
   @override
+  String newsOfcPrelimTitle(String opponent) {
+    return 'Προκριματικός γύρος Ωκεανίας: $opponent';
+  }
+
+  @override
+  String get newsOfcPrelimBody =>
+      'Οι τέσσερις χαμηλότερα κατατασσόμενες ομάδες της Ωκεανίας συναντιούνται τον Μάρτιο σε μία έδρα: ημιτελικοί και, τρεις μέρες μετά, ο τελικός. Μόνο ο νικητής προχωρά στους προκριματικούς ομίλους.';
+
+  @override
+  String get newsOfcPrelimFinalBody =>
+      'Ο τελικός του προκριματικού γύρου, στην ίδια έδρα. Ο νικητής προχωρά στους προκριματικούς ομίλους.';
+
+  @override
+  String newsOfcSemiTitle(String opponent) {
+    return 'Ημιτελικός Ωκεανίας: $opponent';
+  }
+
+  @override
+  String get newsOfcSemiBody =>
+      'Ένας αγώνας τον Νοέμβριο στη διοργανώτρια του Κυπέλλου Ωκεανίας και, τέσσερις μέρες μετά, ο τελικός. Ο νικητής του τελικού πάει στην τελική φάση, ο ηττημένος στα διηπειρωτικά μπαράζ.';
+
+  @override
+  String get qualLegendOfcSemis =>
+      'Κίτρινο: πηγαίνει στους ημιτελικούς της Ωκεανίας';
+
+  @override
+  String get tourCupDestOfcSemis => 'στους ημιτελικούς της Ωκεανίας';
+
+  @override
+  String get tourOfcShapeNote =>
+      'Η Ωκεανία κάνει τα προκριματικά σε τρεις γύρους. Οι τέσσερις χαμηλότερα κατατασσόμενες ομάδες παίζουν έναν προκριματικό γύρο· ο νικητής του μπαίνει με τις υπόλοιπες σε δύο ομίλους, όπου κάθε ομάδα αντιμετωπίζει τις άλλες μία φορά. Οι δύο πρώτες κάθε ομίλου παίζουν ημιτελικούς και τελικό σε έναν αγώνα: ο νικητής πάει στην τελική φάση, ο ηττημένος στα διηπειρωτικά μπαράζ.';
+
+  @override
+  String get tourOfcGroupsSoon =>
+      'Οι όμιλοι κληρώνονται μόλις κριθεί ο προκριματικός γύρος.';
+
+  @override
+  String get tourOfcFinalRound => 'Ημιτελικοί και τελικός';
+
+  @override
   String get matchTinyFirstLeg => '1ος αγ.';
 
   @override
@@ -19388,6 +19622,84 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get ncRouteLegendWaiting =>
       'Η επόμενη, αν κάποια ομάδα μπροστά βγει από αυτή τη διαδρομή';
+
+  @override
+  String get ncQueueProjection => 'Πρόβλεψη';
+
+  @override
+  String get ncQueueFinal => 'Κληρώθηκε';
+
+  @override
+  String get ncQueueProjectionNote =>
+      'Πρόβλεψη με βάση τις τρέχουσες βαθμολογίες: αλλάζει μετά από κάθε αγωνιστική μέχρι το τέλος των προκριματικών.';
+
+  @override
+  String get ncQueueFinalNote =>
+      'Τα προκριματικά τελείωσαν και η κλήρωση των μπαράζ έγινε: αυτοί είναι οι συμμετέχοντες.';
+
+  @override
+  String ncQueueRuleWc(int count) {
+    return 'Θέσεις μέσω του Κυπέλλου Εθνών: $count. Τις παίρνουν πρώτα οι νικητές ομίλων του που ούτε κερδίζουν τον προκριματικό τους όμιλο ούτε τερματίζουν δεύτεροι, και μετά οι επόμενοι με βάση την κατάταξή του.';
+  }
+
+  @override
+  String ncQueueRule28(int count) {
+    return 'Θέσεις μέσω του Κυπέλλου Εθνών: $count, μετά τους δεύτερους που χάνουν την απευθείας πρόκριση. Τις παίρνουν πρώτα οι καλύτεροι νικητές ομίλων του χωρίς πρόκριση, και μετά οι επόμενοι με βάση την κατάταξή του.';
+  }
+
+  @override
+  String ncQueueRulePath(String path, String league) {
+    return 'Η διαδρομή $path ανήκει στην Κατηγορία $league: πρώτα οι νικητές ομίλων της χωρίς πρόκριση, μετά οι επόμενες καλύτερες ομάδες της, μετά οι καλύτερες των κατηγοριών από κάτω.';
+  }
+
+  @override
+  String ncQueueNoPath(String league) {
+    return 'Η Κατηγορία $league δεν έχει διαδρομή μπαράζ σε αυτόν τον κύκλο.';
+  }
+
+  @override
+  String get ncQueueNone =>
+      'Σε αυτόν τον κύκλο καμία θέση μπαράζ δεν περνά από το Κύπελλο Εθνών.';
+
+  @override
+  String get ncQueueNoTables =>
+      'Το Κύπελλο Εθνών που οδηγεί σε αυτά τα μπαράζ δεν έχει ακόμη βαθμολογίες.';
+
+  @override
+  String get ncQueueGroupWinner => 'Νικητής';
+
+  @override
+  String get ncQueueTagViaGroups => 'Από όμιλο';
+
+  @override
+  String get ncQueueTagOut => 'Εκτός';
+
+  @override
+  String get ncQueueLegendHolds =>
+      'Έχει θέση στα μπαράζ μέσω του Κυπέλλου Εθνών';
+
+  @override
+  String get ncQueueLegendQualified =>
+      'Προκρίνεται απευθείας ή διοργανώτρια: παραλείπεται, η θέση της περνά παρακάτω';
+
+  @override
+  String get ncQueueLegendViaGroups =>
+      'Στα μπαράζ μέσω του προκριματικού της ομίλου: παραλείπεται';
+
+  @override
+  String get ncQueueLegendOtherPath =>
+      'Στη διαδρομή άλλης κατηγορίας: παραλείπεται';
+
+  @override
+  String get ncQueueLegendOut => 'Πίσω από τις θέσεις, με τα σημερινά δεδομένα';
+
+  @override
+  String get ncQueueLegendOutFinal => 'Έμεινε εκτός';
+
+  @override
+  String ncQueueLinkNote(String worldChampionship, String championship) {
+    return '$worldChampionship · $championship: ποιοι είναι στη σειρά για τις θέσεις των μπαράζ και πού βρίσκεται η εθνική σου.';
+  }
 
   @override
   String get statsTabHistory => 'Ιστορικό';
@@ -19938,8 +20250,8 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String callUpYouthOverAge(String year) {
-    return 'Γεννήθηκε το $year: εντός του ορίου, που ισχύει για όλο τον κύκλο';
+  String callUpYouthOverAge(String team, String year) {
+    return 'Γεννήθηκε το $year: μπορεί να παίζει στην $team σε όλο τον κύκλο';
   }
 
   @override
@@ -20500,6 +20812,25 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get settingsPitchPlayersShirts => 'Φανέλες';
+
+  @override
+  String get pitchReplay => 'Ριπλέι';
+
+  @override
+  String get settingsAutoReplayLabel => 'Αυτόματα ριπλέι';
+
+  @override
+  String get settingsAutoReplayOff => 'Ανενεργά';
+
+  @override
+  String get settingsAutoReplayGoals => 'Μόνο γκολ';
+
+  @override
+  String get settingsAutoReplayChances => 'Γκολ και μεγάλες ευκαιρίες';
+
+  @override
+  String get settingsAutoReplayHint =>
+      'Μετά από γκολ ή μεγάλη ευκαιρία εμφανίζεται πάντα για λίγα δευτερόλεπτα ένα κουμπί ριπλέι.';
 
   @override
   String msgStadiumEmptyTitle(String stadium) {
@@ -21164,6 +21495,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get youthPromoteAction => 'Μεταφορά στο ρόστερ της εθνικής ανδρών';
 
   @override
+  String get youthAcademyNotInSenior =>
+      'Παίκτης ακαδημίας: δεν εμφανίζεται στις κλήσεις της εθνικής ανδρών μέχρι να τον μεταφέρεις στο ρόστερ (Στατιστικά › Εξέλιξη στις μικρές ομάδες).';
+
+  @override
   String get youthPromoteDone => 'Στο ρόστερ της εθνικής ανδρών';
 
   @override
@@ -21644,6 +21979,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get studioBroadcastSeventies => 'Δεκαετία του \'70';
 
   @override
+  String get studioBroadcastPaper => 'Χαρτί';
+
+  @override
   String get studioBroadcastApplied => 'Σε χρήση';
 
   @override
@@ -22112,6 +22450,14 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get historicPunditSurprise0 =>
       'Θα είμαι ειλικρινής, δεν το περίμενα. Τους έβλεπα να αποκλείονται στους οκτώ. Ποτέ δεν χάρηκα τόσο που έκανα λάθος.';
+
+  @override
+  String get historicPunditSurpriseSemis =>
+      'Θα είμαι ειλικρινής, δεν το περίμενα. Τους έβλεπα να αποκλείονται στους ημιτελικούς. Ποτέ δεν χάρηκα τόσο που έκανα λάθος.';
+
+  @override
+  String get historicPunditSurpriseEarly =>
+      'Θα είμαι ειλικρινής, δεν το περίμενα. Τους έβλεπα να γυρίζουν σπίτι πολύ πριν από τον τελικό. Ποτέ δεν χάρηκα τόσο που έκανα λάθος.';
 
   @override
   String get historicPunditSurprise1 =>
@@ -22607,7 +22953,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get studioTicketPerksManager =>
-      'Ενδυμασίες προπονητή · Πλαίσια κάρτας · Η υπογραφή σου';
+      'Χτενίσματα · Ενδυμασίες προπονητή · Πλαίσια κάρτας · Η υπογραφή σου';
 
   @override
   String get studioManagerCard => 'Η κάρτα προπονητή σου';
@@ -22615,6 +22961,39 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get studioManagerBlurb =>
       'Στην κάρτα προπονητή σου και στις εικόνες που μοιράζεσαι. Η σημαία της εθνικότητάς σου μένει πάντα.';
+
+  @override
+  String get studioManagerFace => 'Πρόσωπο';
+
+  @override
+  String get studioFaceSkin => 'Τόνος δέρματος';
+
+  @override
+  String get studioFaceHair => 'Χτένισμα';
+
+  @override
+  String get studioFaceHairColour => 'Χρώμα μαλλιών';
+
+  @override
+  String get studioFaceBrows => 'Φρύδια';
+
+  @override
+  String get studioFaceEyes => 'Μάτια';
+
+  @override
+  String get studioFaceNose => 'Μύτη';
+
+  @override
+  String get studioFaceMouth => 'Στόμα';
+
+  @override
+  String get studioFaceBeard => 'Γένια';
+
+  @override
+  String get studioFaceGlasses => 'Γυαλιά';
+
+  @override
+  String get studioFaceLines => 'Φακίδες και ρυτίδες';
 
   @override
   String get studioManagerOutfit => 'Ενδυμασία';
@@ -23344,7 +23723,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get natzScoutBetween =>
-      'Ο σκάουτ αναφέρει το 2ο έτος κάθε κύκλου και κάποιες φορές ξανά το 4ο, αν το Γραφείο Πολιτογραφήσεων χρηματοδοτείται καλά.';
+      'Ο σκάουτ αναφέρει μία φορά το 1ο ή το 2ο έτος κάθε κύκλου και κάποιες φορές ξανά το 3ο ή το 4ο, αν το Γραφείο Πολιτογράφησης χρηματοδοτείται καλά.';
 
   @override
   String get natzScoutPotential => 'Δυναμικό';
@@ -23586,6 +23965,11 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String galaStatCleanSheets(int count) {
     return '$count ΑΠ';
+  }
+
+  @override
+  String galaStatAssists(int count) {
+    return '$count ΑΣ';
   }
 
   @override
@@ -23974,6 +24358,72 @@ class AppLocalizationsEl extends AppLocalizations {
       'Αυτή τη φορά νίκησαν οι αποστάσεις. Ο δρόμος μένει για όσους έρθουν μετά από σένα.';
 
   @override
+  String get campaignKiribatiTitle => 'Οι Φρεγάτες';
+
+  @override
+  String get campaignKiribatiTwist =>
+      'Το Κιριμπάτι, που η παγκόσμια ομοσπονδία δεν δέχτηκε ποτέ, μπαίνει στην Ωκεανία με ομάδα από ερασιτέχνες των ατολλών, για είκοσι πέντε κύκλους';
+
+  @override
+  String get campaignKiribatiIntro =>
+      'Τριάντα τρεις ατόλλες κατά μήκος του ισημερινού, μόλις 800 τετραγωνικά χιλιόμετρα στεριάς και ένας ολόκληρος ωκεανός γύρω τους. Το Κιριμπάτι παίζει ποδόσφαιρο εδώ και δεκαετίες, αλλά μόνο στους αγώνες των νησιών του Ειρηνικού: η παγκόσμια ομοσπονδία δεν το δέχτηκε ποτέ. Τώρα η Ωκεανία του ανοίγει την πόρτα. Το ρόστερ είναι ψαράδες, δάσκαλοι και ναυτικοί σε άδεια, και οι εντός έδρας αγώνες γίνονται στο Μπαϊρίκι, δυο βήματα από τη λιμνοθάλασσα. Είκοσι πέντε κύκλοι για μια πρώτη επίσημη νίκη, για το Κύπελλο Ωκεανίας και, κάποια μέρα, για πρόκριση από τους ομίλους του.';
+
+  @override
+  String get campaignKiribatiGoal => 'Η πρώτη επίσημη νίκη για το Κιριμπάτι';
+
+  @override
+  String get campaignStars1Kiribati => 'Πρώτη νίκη σε επίσημο αγώνα';
+
+  @override
+  String get campaignStars2Kiribati => 'Πρόκριση σε Κύπελλο Ωκεανίας';
+
+  @override
+  String get campaignStars3Kiribati =>
+      'Πρόκριση από τους ομίλους σε Κύπελλο Ωκεανίας';
+
+  @override
+  String get campaignVerdictKiribatiWon =>
+      'Σε κάθε ατόλλη, από την Ταράουα ως το Κιριτιμάτι, τα ραδιόφωνα ακούστηκαν στη διαπασών. Οι Φρεγάτες πέταξαν.';
+
+  @override
+  String get campaignVerdictKiribatiLost =>
+      'Ο ωκεανός είναι απέραντος και ο δρόμος ήταν μακρύς. Η επόμενη γενιά θα σαλπάρει από εκεί που σταμάτησες.';
+
+  @override
+  String get campaignBaliTitle => 'Το νησί των θεών';
+
+  @override
+  String get campaignBaliTwist =>
+      'Το Μπαλί, μια ινδονησιακή επαρχία όπου ξένοι επενδυτές έριξαν χρήματα, μπαίνει στην Ασία για δέκα κύκλους';
+
+  @override
+  String get campaignBaliIntro =>
+      'Ναοί, ορυζώνες σε αναβαθμίδες και σέρφινγκ. Το Μπαλί είναι το πιο γνωστό νησί της Ινδονησίας, αλλά δεν είχε ποτέ δική του ομάδα. Τώρα μπαίνει στην Ασία δίπλα στην Ινδονησία, λίγο πιο αδύναμο από την εθνική της χώρας, και ξένοι επενδυτές έριξαν χρήματα στην ομοσπονδία του. Η ακαδημία και τα γραφεία ξεκινούν από το επίπεδο 3, εκεί που μια ομάδα της θέσης του θα ξεκινούσε από το 2. Το δώρο όμως δεν είναι παντοτινό: ένα κτίριο χωρίς χρηματοδότηση φθείρεται όπως κάθε άλλο. Οι εντός έδρας αγώνες γίνονται στο Γκιανιάρ, κάτω από τα ηφαίστεια. Δέκα κύκλοι για να κατακτήσεις το Πρωτάθλημα Νοτιοανατολικής Ασίας, να φτάσεις σε Παγκόσμιο Πρωτάθλημα και να κατακτήσεις το Πρωτάθλημα Ασίας.';
+
+  @override
+  String get campaignBaliGoal =>
+      'Ένα Πρωτάθλημα Νοτιοανατολικής Ασίας για το Μπαλί';
+
+  @override
+  String get campaignStars1Bali =>
+      'Κατάκτηση ενός Πρωταθλήματος Νοτιοανατολικής Ασίας';
+
+  @override
+  String get campaignStars2Bali =>
+      'Συμμετοχή στην τελική φάση ενός Παγκοσμίου Πρωταθλήματος';
+
+  @override
+  String get campaignStars3Bali => 'Κατάκτηση ενός Πρωταθλήματος Ασίας';
+
+  @override
+  String get campaignVerdictBaliWon =>
+      'Από το Ντενπασάρ ως τη Σινγκαράτζα το γκαμελάν έπαιζε ως αργά τη νύχτα. Το νησί των θεών έχει τους ήρωές του.';
+
+  @override
+  String get campaignVerdictBaliLost =>
+      'Τα χρήματα των επενδυτών τελείωσαν και το νησί περιμένει ακόμα. Η επόμενη ομάδα θα ξεκινήσει από ό,τι έχτισες.';
+
+  @override
   String msgSiberiaTripTitle(int hours) {
     return '$hours ώρες στον αέρα πριν από τον αγώνα';
   }
@@ -24028,6 +24478,46 @@ class AppLocalizationsEl extends AppLocalizations {
   String get studioCardsResetFace => 'Επαναφορά';
 
   @override
+  String get studioCardsSignature => 'Υπογραφή';
+
+  @override
+  String get studioCardsSignatureNone => 'Καμία';
+
+  @override
+  String get studioCardsSignatureLeft => 'Αριστερά';
+
+  @override
+  String get studioCardsSignatureCentre => 'Κέντρο';
+
+  @override
+  String get studioCardsSignatureRight => 'Δεξιά';
+
+  @override
+  String get studioCardsTeamCard => 'Κάρτα ομάδας';
+
+  @override
+  String get studioCardsTeamBlurb =>
+      'Η εθνική σου σε μια διοργάνωση, σε οριζόντια κάρτα: το γήπεδο των διοργανωτών, η ενδεκάδα και η πορεία ως τώρα.';
+
+  @override
+  String get studioCardsTeamOpen => 'Δημιουργία κάρτας ομάδας';
+
+  @override
+  String get studioCardsTeamChampionship => 'Διοργάνωση';
+
+  @override
+  String get studioCardsTeamStartingXi => 'Βασική ενδεκάδα';
+
+  @override
+  String get studioCardsTeamStillIn => 'Ακόμα μέσα';
+
+  @override
+  String get studioCardsTeamOut => 'Αποκλείστηκαν';
+
+  @override
+  String get studioCardsTeamCoach => 'Προπονητής';
+
+  @override
   String get studioCardsFlip => 'Γύρισμα';
 
   @override
@@ -24077,6 +24567,589 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get absenceUndrawnMatch => 'ένας αγώνας που δεν έχει κληρωθεί ακόμη';
+
+  @override
+  String get shirtNumberTitle => 'Αριθμός φανέλας';
+
+  @override
+  String get shirtNumberSwapHint =>
+      'Διάλεξε έναν ελεύθερο αριθμό ή έναν πιασμένο για να τον ανταλλάξεις με τον κάτοχό του.';
+
+  @override
+  String shirtNumberSemantics(int number) {
+    return 'Αριθμός φανέλας $number';
+  }
+
+  @override
+  String newsMoyTitle(int year) {
+    return 'Προπονητής της χρονιάς $year';
+  }
+
+  @override
+  String newsMoyBody(String name, String nation, int year) {
+    return 'Ο $name ($nation) αναδείχθηκε προπονητής της χρονιάς $year: κανένας ομοσπονδιακός προπονητής δεν είχε καλύτερη χρονιά.';
+  }
+
+  @override
+  String newsMoyOwnBody(int year) {
+    return 'Αναδείχθηκες προπονητής της χρονιάς $year. Κανένας ομοσπονδιακός προπονητής δεν είχε καλύτερη χρονιά.';
+  }
+
+  @override
+  String get galaCatManager => 'Προπονητής της χρονιάς';
+
+  @override
+  String moyTitles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count τίτλοι',
+      one: '1 τίτλος',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String moyRise(int places) {
+    return '$places θέσεις πάνω στην κατάταξη';
+  }
+
+  @override
+  String coachPoints(int points) {
+    return '$points βαθ.';
+  }
+
+  @override
+  String get coachYourVote => 'Η ψήφος σου';
+
+  @override
+  String coachYourPoints(int points) {
+    return 'Η ψήφος σου: $points βαθ.';
+  }
+
+  @override
+  String ballotTitle(int year) {
+    return 'Το ψηφοδέλτιό σου για τον παίκτη της χρονιάς $year';
+  }
+
+  @override
+  String get ballotSub =>
+      'Ως ένας από τους ομοσπονδιακούς προπονητές του κόσμου, ψηφίζεις. Διάλεξε την τριάδα σου: 5, 3 και 1 βαθμός.';
+
+  @override
+  String get ballotCast => 'Ψήφισε';
+
+  @override
+  String get ballotSkip => 'Χωρίς ψήφο';
+
+  @override
+  String get achManagerOfYearDesc =>
+      'Αναδείξου προπονητής της χρονιάς στο γκαλά στο τέλος της χρονιάς.';
+
+  @override
+  String get compSouthAsiaCup => 'Κύπελλο Νότιας Ασίας';
+
+  @override
+  String get matchTinySouthAsia => 'Ν. Ασία';
+
+  @override
+  String get tourZoneSouthAsia => 'ΝΟΤΙΑ ΑΣΙΑ';
+
+  @override
+  String get compEastAsiaCup => 'Κύπελλο Ανατολικής Ασίας';
+
+  @override
+  String get compCentralAsiaCup => 'Κύπελλο Κεντρικής Ασίας';
+
+  @override
+  String get matchTinyEastAsia => 'Α. Ασία';
+
+  @override
+  String get matchTinyCentralAsia => 'Κ. Ασία';
+
+  @override
+  String get tourZoneEastAsia => 'ΑΝΑΤΟΛΙΚΗ ΑΣΙΑ';
+
+  @override
+  String get tourZoneCentralAsia => 'ΚΕΝΤΡΙΚΗ ΑΣΙΑ';
+
+  @override
+  String newsRegionalWonTableBody(String cup, String opponent) {
+    return 'Κατέκτησες τη διοργάνωση $cup, τερματίζοντας πρώτος στην τελική φάση μπροστά από $opponent.';
+  }
+
+  @override
+  String get resultsStagePlayIn => 'Πλέι-ιν';
+
+  @override
+  String compNcLowerLeague(String cup, String letter) {
+    return '$cup, Λίγκα $letter';
+  }
+
+  @override
+  String get tourNaSeedsTitle => 'Απευθείας στους προημιτελικούς';
+
+  @override
+  String get tourNaSwissNote =>
+      'Όμιλοι των έξι: κάθε ομάδα δίνει τέσσερα παιχνίδια, δύο εντός και δύο εκτός. Οι δύο πρώτοι πάνε στους προημιτελικούς, ο πέμπτος και ο έκτος υποβιβάζονται.';
+
+  @override
+  String tourNaLeagueFinals(String letter) {
+    return 'Τελική φάση Λίγκας $letter';
+  }
+
+  @override
+  String get tourNaRankingTab => 'Κατάταξη';
+
+  @override
+  String get tourNaRankingTitle => 'Κατάταξη Βόρειας Αμερικής';
+
+  @override
+  String get tourNaRankingNote =>
+      'Η δική της κατάταξη της περιοχής για όλα τα μέλη, και τα συνδεδεμένα: αποτελέσματα τεσσάρων ετών, σταθμισμένα με τη σημασία και το πόσο πρόσφατα είναι. Ορίζει λίγκες, γκρουπ δυναμικότητας, τους τέσσερις πρώτους της Λίγκας A και τον προκαταρκτικό γύρο του πρωταθλήματος.';
+
+  @override
+  String get tourNaAssociate => 'Συνδεδεμένο';
+
+  @override
+  String get tourNaPlayInNote =>
+      'Ο πέμπτος και ο έκτος της Λίγκας A απέναντι στους νικητές και τον καλύτερο δεύτερο της Λίγκας C. Οι νικητές πάνε στον προκαταρκτικό γύρο του πρωταθλήματος.';
+
+  @override
+  String get tourNaRankingLine =>
+      'Γκρουπ και επικεφαλής ακολουθούν την κατάταξη Βόρειας Αμερικής.';
+
+  @override
+  String newsNaQfNovemberBody(String opponent, String finals) {
+    return 'Δύο αγώνες με $opponent τον Νοέμβριο. Ο νικητής πάει στο Φάιναλ Φορ τον Μάρτιο και απευθείας στο $finals, ο ηττημένος στον προκαταρκτικό του γύρο.';
+  }
+
+  @override
+  String newsNaPlayInTitle(String cup, String opponent) {
+    return '$cup, πλέι-ιν: $opponent';
+  }
+
+  @override
+  String newsNaPlayInBody(String opponent, String finals) {
+    return 'Δύο αγώνες με $opponent τον Νοέμβριο. Ο νικητής πάει στον προκαταρκτικό γύρο του $finals, για τον ηττημένο ο δρόμος τελειώνει εδώ.';
+  }
+
+  @override
+  String get youthPyramidSortPromise => 'Προοπτική';
+
+  @override
+  String get youthPyramidFilters => 'Φίλτρα';
+
+  @override
+  String get youthPyramidAnyStars => 'Οποιοδήποτε δυναμικό';
+
+  @override
+  String youthPyramidMinStars(int count) {
+    return 'Αστέρια: $count+';
+  }
+
+  @override
+  String get youthPyramidBreakouts => 'Αποκαλύψεις';
+
+  @override
+  String get youthPyramidWatchedOnly => 'Στη λίστα παρακολούθησής μου';
+
+  @override
+  String get youthPyramidClearFilters => 'Καθαρισμός φίλτρων';
+
+  @override
+  String get youthPyramidNobodyMatches =>
+      'Κανείς σε αυτό το επίπεδο δεν ταιριάζει με αυτά τα φίλτρα.';
+
+  @override
+  String get youthPyramidAscending => 'Αύξουσα';
+
+  @override
+  String get youthPyramidDescending => 'Φθίνουσα';
+
+  @override
+  String get scheduleYouthCompU21 => 'Ηπειρωτικό U-21';
+
+  @override
+  String get scheduleYouthCompU19 => 'Ηπειρωτικό U-19';
+
+  @override
+  String get scheduleYouthCompWorldU20 => 'Παγκόσμιο U-20';
+
+  @override
+  String hubStadiumGates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Εισπράξεις από $count εντός έδρας αγώνες',
+      one: 'Εισπράξεις από 1 εντός έδρας αγώνα',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubStadiumMatchdayCosts => 'Κόστος διοργάνωσης αγώνων';
+
+  @override
+  String get hubStadiumUpkeep => 'Συντήρηση των γηπέδων';
+
+  @override
+  String hubStadiumCapped(String cap) {
+    return 'Περιορίζεται σε $cap, το ένα πέμπτο της κεντρικής χρηματοδότησης';
+  }
+
+  @override
+  String st2GateNetNote(String amount) {
+    return 'Περίπου $amount ανά αγώνα φτάνουν στην ομοσπονδία· τα υπόλοιπα των εισπράξεων καλύπτουν τη διοργάνωση. Η συντήρηση των γηπέδων αφαιρείται στο τέλος του κύκλου.';
+  }
+
+  @override
+  String st2NetToFederation(String amount) {
+    return '$amount για την ομοσπονδία';
+  }
+
+  @override
+  String campusFadingShort(int level, String amount) {
+    return 'Πέφτει από το επίπεδο $level: στον προϋπολογισμό του τμήματος λείπουν $amount αυτόν τον κύκλο για να το κρατήσει';
+  }
+
+  @override
+  String get hostBidAloneNeeds => 'Για υποψηφιότητα μόνη:';
+
+  @override
+  String get regionalBidSectionTitle => 'Διοργάνωση περιφερειακών κυπέλλων';
+
+  @override
+  String regionalBidOpensOn(String date) {
+    return 'Οι υποψηφιότητες ανοίγουν στις $date.';
+  }
+
+  @override
+  String regionalBidOpenUntil(String date) {
+    return 'Οι υποψηφιότητες είναι ανοιχτές έως τις $date.';
+  }
+
+  @override
+  String regionalBidDecidedOn(String date) {
+    return 'Ο διοργανωτής ανακοινώνεται στις $date.';
+  }
+
+  @override
+  String get regionalBidBlurb =>
+      'Τα μέλη του κυπέλλου το διοργανώνουν εκ περιτροπής, και διοργανώνει ο επόμενος στη σειρά, εκτός αν μια υποψηφιότητα κερδίσει το δικαίωμα. Τα γήπεδά σας δίνουν μια αρχική πιθανότητα και τα χρήματα την αυξάνουν. Το ποσό καταβάλλεται τώρα, είτε κερδίσετε είτε όχι.';
+
+  @override
+  String regionalBidPrize(String amount) {
+    return 'Αν κερδίσετε, το κύπελλο γίνεται στα γήπεδά σας: τα παιχνίδια σας εντός έδρας, μια εφάπαξ ενίσχυση $amount αμέσως και τα έσοδα εισιτηρίων όλων των αγώνων μετά το κύπελλο.';
+  }
+
+  @override
+  String regionalBidPrizeJoint(String nation, String amount) {
+    return 'Αν κερδίσετε, διοργανώνετε μαζί με $nation: το μερίδιό σας από την ενίσχυση, $amount, αμέσως και τα μισά έσοδα εισιτηρίων μετά το κύπελλο.';
+  }
+
+  @override
+  String get regionalBidPartnerBlurb =>
+      'Αυτό το κύπελλο το έχουν διοργανώσει ήδη δύο γείτονες μαζί. Κάντε υποψηφιότητα με άλλο μέλος: μετρούν τα γήπεδα και των δύο χωρών και, αν κερδίσετε, διοργανώνουν και οι δύο.';
+
+  @override
+  String regionalBidWonNote(String hosts) {
+    return 'Η υποψηφιότητα κέρδισε. Διοργανωτές: $hosts.';
+  }
+
+  @override
+  String regionalBidLostNote(String hosts) {
+    return 'Η υποψηφιότητα έχασε. Διοργανωτές: $hosts.';
+  }
+
+  @override
+  String get regionalBidRotation =>
+      'Είναι η σειρά σας στην εναλλαγή: διοργανώνετε αυτή τη διοργάνωση.';
+
+  @override
+  String regionalBidWonBody(String amount) {
+    return 'Το κύπελλο θα γίνει στα γήπεδά μας και θα παίξουμε εντός έδρας. Μια εφάπαξ ενίσχυση διοργάνωσης $amount είναι πλέον στα κεφάλαια της ομοσπονδίας, και τα έσοδα εισιτηρίων έρχονται μετά το κύπελλο.';
+  }
+
+  @override
+  String regionalBidWonJointBody(String hosts, String amount) {
+    return '$hosts θα διοργανώσουν μαζί το κύπελλο και θα παίξουμε εντός έδρας. Το μερίδιό μας από την ενίσχυση, $amount, είναι πλέον στα κεφάλαια της ομοσπονδίας, και τα μισά έσοδα εισιτηρίων έρχονται μετά το κύπελλο.';
+  }
+
+  @override
+  String regionalHostIncomeTitle(String competition, int year) {
+    return 'Έσοδα διοργάνωσης: $competition $year';
+  }
+
+  @override
+  String regionalHostIncomeBody(int count, String amount) {
+    return 'Αγώνες που φιλοξενήθηκαν: $count. Έσοδα εισιτηρίων για την ομοσπονδία: $amount.';
+  }
+
+  @override
+  String get teamU23Label => 'U-23';
+
+  @override
+  String get compSummerGames => 'Θερινοί Αγώνες';
+
+  @override
+  String get summerGamesGold => 'Χρυσό';
+
+  @override
+  String get summerGamesSilver => 'Ασημένιο';
+
+  @override
+  String get summerGamesBronze => 'Χάλκινο';
+
+  @override
+  String msgSummerGamesMedalsTitle(String year) {
+    return 'Θερινοί Αγώνες $year: τα μετάλλια';
+  }
+
+  @override
+  String msgSummerGamesOwnMedalTitle(String nation, String medal, String year) {
+    return '$nation: $medal · Θερινοί Αγώνες $year';
+  }
+
+  @override
+  String msgSummerGamesMedalsBody(String gold, String silver, String bronze) {
+    return 'Χρυσό: $gold. Ασημένιο: $silver. Χάλκινο: $bronze.';
+  }
+
+  @override
+  String get hubEventSummerGamesDraw => 'Κλήρωση Θερινών Αγώνων';
+
+  @override
+  String hubEventSummerGamesDrawSub(String year) {
+    return '$year: δεκαέξι ομάδες U-23 σε τέσσερις ομίλους';
+  }
+
+  @override
+  String get hubEventSummerGamesSquad =>
+      'Δήλωσε την αποστολή για τους Θερινούς Αγώνες';
+
+  @override
+  String hubEventSummerGamesSquadSub(int max) {
+    return 'Παίκτες U-23 και έως $max μεγαλύτεροι, 18 συνολικά';
+  }
+
+  @override
+  String summerGamesOverAgeCount(int count, int max) {
+    return 'Μεγαλύτεροι παίκτες: $count από $max';
+  }
+
+  @override
+  String get summerGamesOverAgeTag => 'Πάνω από το όριο';
+
+  @override
+  String summerGamesTooManyOverAge(int max) {
+    return 'Έως $max μεγαλύτεροι παίκτες.';
+  }
+
+  @override
+  String summerGamesAbout(int max) {
+    return 'Το ποδοσφαιρικό τουρνουά των Θερινών Αγώνων: κάθε τέσσερα χρόνια, 16 ομάδες U-23 με έως $max μεγαλύτερους παίκτες η καθεμία. Δεν μετράει στην παγκόσμια κατάταξη.';
+  }
+
+  @override
+  String get summerGamesOffNote =>
+      'Το ποδόσφαιρο των Θερινών Αγώνων είναι απενεργοποιημένο σε αυτή την καριέρα. Ενεργοποίησέ το στις Ρυθμίσεις: ξεκινά από τον επόμενο κύκλο.';
+
+  @override
+  String get summerGamesNextCycleNote =>
+      'Το ποδόσφαιρο των Θερινών Αγώνων ξεκινά από τον επόμενο κύκλο.';
+
+  @override
+  String summerGamesQualifyingNote(String year) {
+    return 'Προκρίνονται η διοργανώτρια και οι καλύτερες ομάδες των ηπειρωτικών πρωταθλημάτων U-21 του $year.';
+  }
+
+  @override
+  String get summerGamesNameSquad => 'Δήλωσε την αποστολή';
+
+  @override
+  String get summerGamesNotQualified =>
+      'Η ομάδα σου δεν προκρίθηκε σε αυτή τη διοργάνωση.';
+
+  @override
+  String get summerGamesNoHistory =>
+      'Δεν έχει διεξαχθεί ακόμη καμία διοργάνωση.';
+
+  @override
+  String get settingsCareerHeading => 'Αυτή η καριέρα';
+
+  @override
+  String get settingsGameHeading => 'Ρυθμίσεις παιχνιδιού';
+
+  @override
+  String get settingsBallotStatsTitle =>
+      'Εμφάνιση στατιστικών στα ψηφοδέλτια βραβείων';
+
+  @override
+  String get settingsBallotStatsBlurb =>
+      'Συμμετοχές, γκολ, ασίστ και ανέπαφη εστία της χρονιάς του βραβείου δίπλα σε κάθε υποψήφιο.';
+
+  @override
+  String get settingsSummerGamesTitle => 'Ποδόσφαιρο Θερινών Αγώνων';
+
+  @override
+  String get settingsSummerGamesBlurb =>
+      'Ένα τουρνουά U-23 κάθε τέσσερα χρόνια, δύο χρόνια μετά το Παγκόσμιο Πρωτάθλημα. Η αλλαγή ισχύει από τον επόμενο κύκλο.';
+
+  @override
+  String matchAggregateShort(int home, int away) {
+    return 'Σύνολο $home–$away';
+  }
+
+  @override
+  String get matchAggregateLabel => 'Σύνολο';
+
+  @override
+  String matchFirstLegScore(String score) {
+    return '1ος αγώνας $score';
+  }
+
+  @override
+  String get matchTieRule => 'Ισοπαλία στο σύνολο: παράταση, μετά πέναλτι';
+
+  @override
+  String matchTieThrough(String code) {
+    return 'Προκρίνεται η $code';
+  }
+
+  @override
+  String matchTieThroughPens(String code, int a, int b) {
+    return 'Προκρίνεται η $code στα πέναλτι $a–$b';
+  }
+
+  @override
+  String matchTieThroughAet(String code) {
+    return 'Προκρίνεται η $code στην παράταση';
+  }
+
+  @override
+  String get studioCardsTourEdition => 'Έκδοση τουρνουά';
+
+  @override
+  String get studioCardsTourBlurb =>
+      'Ένας παίκτης σε μία τελική φάση: οι αγώνες του, τα γκολ του και πόσο μακριά έφτασε η εθνική.';
+
+  @override
+  String get studioCardsMakeCard => 'Φτιάξε κάρτα';
+
+  @override
+  String get studioCardsTourNone => 'Καμία τελική φάση ακόμη';
+
+  @override
+  String get studioCardsTourTournament => 'Τουρνουά';
+
+  @override
+  String get studioCardsTourApps => 'Συμμ.';
+
+  @override
+  String get studioCardsTourRating => 'Βαθμός';
+
+  @override
+  String get studioCardsTourBestMatch => 'Καλύτερος αγώνας';
+
+  @override
+  String get studioCardsTourAtTournament => 'Στο τουρνουά';
+
+  @override
+  String get studioCardsTourPlayerOfTournament => 'Παίκτης του τουρνουά';
+
+  @override
+  String studioCardsTourCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count τουρνουά',
+      one: '1 τουρνουά',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studioCardsTourLegendHint =>
+      'Όλη η διεθνής καριέρα του σε μία κάρτα.';
+
+  @override
+  String get studioCardsTourFinish => 'Πορεία';
+
+  @override
+  String stadiumsUpgradeFrom(String cost) {
+    return 'Αναβάθμιση: από $cost';
+  }
+
+  @override
+  String stadiumsEnlargeRange(String min, String max) {
+    return '$min έως $max θέσεις';
+  }
+
+  @override
+  String stadiumsEnlargeAdded(String seats) {
+    return '+$seats θέσεις';
+  }
+
+  @override
+  String get stadiumsEnlargeBuildTime => 'Χρόνος κατασκευής';
+
+  @override
+  String stadiumsHostFinal(String competition, String seats) {
+    return '$competition: καλύπτει την απαίτηση $seats+ για τον τελικό';
+  }
+
+  @override
+  String stadiumsHostSemi(String competition, String seats) {
+    return '$competition: καλύπτει την απαίτηση $seats+ για ημιτελικό';
+  }
+
+  @override
+  String stadiumsHostGroup(String competition, String seats) {
+    return '$competition: καλύπτει την απαίτηση $seats+ για γήπεδο διοργάνωσης';
+  }
+
+  @override
+  String stadiumsHostBelow(String competition, String seats) {
+    return '$competition: κάτω από τις $seats που χρειάζεται ένα γήπεδο διοργάνωσης';
+  }
+
+  @override
+  String stadiumsFillHint(String crowd, String percent) {
+    return 'Ένας συνηθισμένος προκριματικός φέρνει περίπου $crowd: γεμάτο περίπου κατά $percent%';
+  }
+
+  @override
+  String get stadiumsFillWarn =>
+      'Πολύ μεγάλο για το κοινό: κάτω από τα τρία τέταρτα πληρότητας οι κερκίδες στηρίζουν λιγότερο την ομάδα, και οι άδειες θέσεις κοστίζουν ακόμα συντήρηση.';
+
+  @override
+  String yLossStreak4(int count) {
+    return '$count χωρίς νίκη και τα ίδια λάθη κάθε εβδομάδα.';
+  }
+
+  @override
+  String yLossStreak5(int count) {
+    return '$count στη σειρά. Ό,τι κι αν δοκιμάζεται, δεν δουλεύει.';
+  }
+
+  @override
+  String yLossStreak6(int count) {
+    return '$count συνεχόμενες. Αυτό είναι κατεύθυνση, όχι κάμψη.';
+  }
+
+  @override
+  String yLossStreak7(int count) {
+    return 'Καμία νίκη σε $count, και κανείς στον επάνω όροφο δεν είπε λέξη.';
+  }
+
+  @override
+  String get tourContBandsDrawNote =>
+      'Τέσσερα επίπεδα: γκρουπ δυναμικότητας 1 και 2, 3 και 4, 5 και 6, 7 και 8. Κάθε ομάδα παίζει με έναν αντίπαλο από κάθε επίπεδο.';
+
+  @override
+  String get tourContBandsGroupsNote =>
+      'Δύο όμιλοι των οκτώ σε τέσσερα επίπεδα (γκρουπ δυναμικότητας 1 και 2, 3 και 4, 5 και 6, 7 και 8): κάθε ομάδα παίζει με έναν αντίπαλο από κάθε επίπεδο, τέσσερα παιχνίδια. Οι τέσσερις πρώτοι κάθε ομίλου περνούν στους προημιτελικούς· δεν υπάρχει μικρός τελικός.';
 
   @override
   String get settingsFullscreenTitle => 'Πλήρης οθόνη';

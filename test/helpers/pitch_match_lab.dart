@@ -56,8 +56,13 @@ LabMatch labMatch(int seed) => labMatchWith(seed);
 /// [labMatch] with a substitution of the manager's (home) made on the match
 /// screen from [changeAt] on, as the screen makes it: a [TacticalChange]
 /// from that minute, the match re-simulated with it. The man in home slot
-/// 6 goes off for 160. With no [changeAt], [labMatch] itself.
-LabMatch labMatchWith(int seed, {int? changeAt}) {
+/// 6 goes off for 160 (each of [slots], in order, for 160, 161, ...: a
+/// double or treble change). With no [changeAt], [labMatch] itself.
+LabMatch labMatchWith(
+  int seed, {
+  int? changeAt,
+  List<int> slots = const [6],
+}) {
   final r = SeededRng(seed * 7919 + 13);
   const fs = Formation.values;
   final home = labTeam(
@@ -98,15 +103,22 @@ LabMatch labMatchWith(int seed, {int? changeAt}) {
   }
   final changes = <TacticalChange>[];
   if (changeAt != null) {
-    final on = player(id: 160, nationId: 1, position: home.xi[6].position);
-    homeBench.add(on.id);
+    final on = {
+      for (var i = 0; i < slots.length; i++)
+        slots[i]: player(
+          id: 160 + i,
+          nationId: 1,
+          position: home.xi[slots[i]].position,
+        ),
+    };
+    homeBench.addAll([for (final p in on.values) p.id]);
     changes.add(
       TacticalChange(
         teamNationId: 1,
         minute: changeAt,
         formation: home.formation,
         instructions: home.instructions,
-        xi: [for (var k = 0; k < 11; k++) k == 6 ? on : home.xi[k]],
+        xi: [for (var k = 0; k < 11; k++) on[k] ?? home.xi[k]],
       ),
     );
   }

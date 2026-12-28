@@ -22,6 +22,7 @@ import 'package:fnm/domain/services/tactics/position_fit.dart';
 import 'package:fnm/features/tactics/condition_mark.dart';
 import 'package:fnm/features/tactics/pitch_plan.dart';
 import 'package:fnm/features/tactics/player_form_look.dart';
+import 'package:fnm/features/tactics/shirt_number_picker.dart';
 import 'package:fnm/features/tactics/tactics_pitch.dart'
     show energyColor, switchedAccent;
 import 'package:fnm/l10n/app_localizations.dart';
@@ -73,6 +74,30 @@ class SlotSheetToggle {
   final bool value;
   final bool auto;
   final ValueChanged<bool> onChanged;
+}
+
+/// Who the sheet is about once its Swap has put another man in the slot:
+/// [player], with everything the sheet shows and changes that is HIS. The
+/// duties and the shirt number write to the man they were built for, so they
+/// have to change hands with the slot: kept from the man before, a tap on
+/// "Captain" under the new man's name gave the armband back to the old one.
+@immutable
+class SlotSheetMan {
+  const SlotSheetMan({
+    required this.player,
+    this.condition,
+    this.status,
+    this.onProfile,
+    this.advanced = const [],
+    this.shirt,
+  });
+
+  final Player player;
+  final PlayerCondition? condition;
+  final String? status;
+  final VoidCallback? onProfile;
+  final List<SlotSheetToggle> advanced;
+  final SlotSheetShirt? shirt;
 }
 
 /// How well [p] suits [slot], out of five: the rating multiplier the engine
@@ -133,7 +158,8 @@ String postBlurb(AppLocalizations l, PlayerPosition p) => switch (p) {
 /// stays open until it is closed.
 ///
 /// [onSwap] opens the list of men for the slot over the sheet and answers
-/// with whoever plays there afterwards (null leaves it as it was). [onProfile]
+/// with whoever plays there afterwards, his own duties and number with him
+/// (null leaves it as it was). [onProfile]
 /// opens his full page; null hides the link (Classic Cups' generated players
 /// have none). [legacy] is the old per-player role store, read as a fallback
 /// ([Tactic.effectiveRoleAt]).
@@ -150,9 +176,10 @@ Future<void> showPlayerSlotSheet(
   int? energy,
   MatchCard? card,
   String? status,
-  Future<Player?> Function(BuildContext sheetContext)? onSwap,
+  Future<SlotSheetMan?> Function(BuildContext sheetContext)? onSwap,
   VoidCallback? onProfile,
   List<SlotSheetToggle> advanced = const [],
+  SlotSheetShirt? shirt,
 }) {
   Widget body({ScrollController? controller, bool panel = false}) =>
       PlayerSlotSheet(
@@ -170,6 +197,7 @@ Future<void> showPlayerSlotSheet(
         onSwap: onSwap,
         onProfile: onProfile,
         advanced: advanced,
+        shirt: shirt,
         scrollController: controller,
         panel: panel,
       );
@@ -257,10 +285,15 @@ class PlayerSlotSheet extends StatefulWidget {
     this.onSwap,
     this.onProfile,
     this.advanced = const [],
+    this.shirt,
     this.scrollController,
     this.panel = false,
     super.key,
   });
+
+  /// His shirt number and its picker; null hides it (a side without fixed
+  /// numbers).
+  final SlotSheetShirt? shirt;
 
   /// The scroll of the phone's draggable sheet, which the whole body scrolls
   /// with so a drag anywhere pulls the sheet up first.
@@ -280,7 +313,7 @@ class PlayerSlotSheet extends StatefulWidget {
   final Future<bool> Function(PlayerPosition position) onPosition;
   final ValueChanged<PlayerRole> onRole;
   final ValueChanged<MoveArrow> onArrow;
-  final Future<Player?> Function(BuildContext sheetContext)? onSwap;
+  final Future<SlotSheetMan?> Function(BuildContext sheetContext)? onSwap;
   final VoidCallback? onProfile;
   final List<SlotSheetToggle> advanced;
 
@@ -292,11 +325,43 @@ class _PlayerSlotSheetState extends State<PlayerSlotSheet> {
   /// The tactic as this sheet has changed it: the same pure rules the store
   /// applies, so what the sheet shows is what was written.
   late Tactic _t = widget.tactic;
-  late Player _player = widget.player;
+  late SlotSheetMan _man = SlotSheetMan(
+    player: widget.player,
+    condition: widget.condition,
+    status: widget.status,
+    onProfile: widget.onProfile,
+    advanced: widget.advanced,
+    shirt: widget.shirt,
+  );
+  Player get _player => _man.player;
   late Map<int, PlayerRole> _legacy = widget.legacy;
-  late final List<bool> _toggles = [for (final t in widget.advanced) t.value];
-  late final List<bool> _autos = [for (final t in widget.advanced) t.auto];
+  late List<bool> _toggles = [for (final t in _man.advanced) t.value];
+  late List<bool> _autos = [for (final t in _man.advanced) t.auto];
   bool _advancedOpen = false;
+  late int? _shirt = _man.shirt?.number;
+  late Map<int, String> _takenBy = _man.shirt?.takenBy ?? const {};
+
+  /// The picker, then the pick stored: a taken number swaps, its holder
+  /// taking his old one.
+  Future<void> _pickShirt() async {
+    final pick = _man.shirt?.onPick;
+    if (pick == null) return;
+    final n = await showShirtNumberPicker(
+      context,
+      current: _shirt,
+      takenBy: _takenBy,
+    );
+    if (!mounted || n == null || n == _shirt) return;
+    final old = _shirt;
+    setState(() {
+      final taken = {..._takenBy};
+      final holder = taken.remove(n);
+      if (holder != null && old != null) taken[old] = holder;
+      _takenBy = taken;
+      _shirt = n;
+    });
+    await pick(n);
+  }
 
   int get _slot => widget.slot;
   PlayerPosition get _position => _t.positions[_slot];
@@ -329,10 +394,14 @@ class _PlayerSlotSheetState extends State<PlayerSlotSheet> {
     final swap = widget.onSwap;
     if (swap == null) return;
     final now = await swap(context);
-    if (!mounted || now == null || now.id == _player.id) return;
+    if (!mounted || now == null || now.player.id == _player.id) return;
     setState(() {
-      _player = now;
-      _t = _t.copyWith(lineup: [..._t.lineup]..[_slot] = now.id);
+      _man = now;
+      _toggles = [for (final t in now.advanced) t.value];
+      _autos = [for (final t in now.advanced) t.auto];
+      _shirt = now.shirt?.number;
+      _takenBy = now.shirt?.takenBy ?? const {};
+      _t = _t.copyWith(lineup: [..._t.lineup]..[_slot] = now.player.id);
     });
   }
 
@@ -365,12 +434,20 @@ class _PlayerSlotSheetState extends State<PlayerSlotSheet> {
           player: _player,
           position: _position,
           role: _role,
-          condition: widget.condition,
+          condition: _man.condition,
           energy: widget.energy,
           card: widget.card,
-          status: widget.status,
+          status: _man.status,
           onSwap: widget.onSwap == null ? null : _swap,
-          onProfile: widget.onProfile,
+          onProfile: _man.onProfile,
+          shirt: _man.shirt == null
+              ? null
+              : ShirtNumberPill(
+                  number: _shirt,
+                  onTap: _man.shirt?.onPick == null
+                      ? null
+                      : () => unawaited(_pickShirt()),
+                ),
         ),
         const Divider(height: 1),
         Padding(
@@ -409,7 +486,7 @@ class _PlayerSlotSheetState extends State<PlayerSlotSheet> {
                 arrow: _arrow,
                 onPick: _setArrow,
               ),
-              if (widget.advanced.isNotEmpty) ...[
+              if (_man.advanced.isNotEmpty) ...[
                 const SizedBox(height: _sectionGap),
                 _advancedSection(l),
               ],
@@ -460,12 +537,12 @@ class _PlayerSlotSheetState extends State<PlayerSlotSheet> {
                   ),
                   // What is on, folded: a glance says whether he has a duty.
                   if (!_advancedOpen)
-                    for (var i = 0; i < widget.advanced.length; i++)
+                    for (var i = 0; i < _man.advanced.length; i++)
                       if (_toggles[i])
                         Padding(
                           padding: const EdgeInsetsDirectional.only(end: 4),
                           child: Icon(
-                            widget.advanced[i].icon,
+                            _man.advanced[i].icon,
                             size: 16,
                             color: AppColors.primary,
                           ),
@@ -481,14 +558,14 @@ class _PlayerSlotSheetState extends State<PlayerSlotSheet> {
             ),
           ),
           if (_advancedOpen)
-            for (var i = 0; i < widget.advanced.length; i++) _toggleRow(l, i),
+            for (var i = 0; i < _man.advanced.length; i++) _toggleRow(l, i),
         ],
       ),
     );
   }
 
   Widget _toggleRow(AppLocalizations l, int i) {
-    final t = widget.advanced[i];
+    final t = _man.advanced[i];
     final on = _toggles[i];
     return InkWell(
       key: SlotSheetKeys.toggle(t.id),
@@ -581,8 +658,11 @@ class _Header extends StatelessWidget {
     required this.status,
     required this.onSwap,
     required this.onProfile,
+    this.shirt,
   });
 
+  /// His shirt number, first of the line under his name.
+  final Widget? shirt;
   final Player player;
   final PlayerPosition position;
   final PlayerRole role;
@@ -608,6 +688,7 @@ class _Header extends StatelessWidget {
     final form = c == null ? null : formLook(c.form);
     final leans = role.leansOn.toSet();
     final metaBits = <Widget>[
+      ?shirt,
       TacticalChip(p.position.label),
       Text(l.tacticsAgeOnly(p.age), style: muted),
       if (e != null)

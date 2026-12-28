@@ -91,6 +91,7 @@ class BuildingDetail extends ConsumerWidget {
   static const Key totalKey = Key('campus.detail.total');
   static const Key setBudgetKey = Key('campus.detail.setBudget');
   static const Key lockedKey = Key('campus.detail.locked');
+  static const Key fadingKey = Key('campus.detail.fading');
   static const Key expectedIntakeKey = Key('campus.detail.expectedIntake');
   static const Key scoutTimingKey = Key('campus.detail.scoutTiming');
 
@@ -151,8 +152,16 @@ class BuildingDetail extends ConsumerWidget {
         ),
         if (b.decaying) ...[
           const SizedBox(height: AppSpacing.xs),
+          // With no money it fades; with too little for what it lost over
+          // the cycle it slips a level, and the line says by how much.
           Text(
-            l.campusFading,
+            b.spend == 0
+                ? l.campusFading
+                : l.campusFadingShort(
+                    b.levelBefore,
+                    formatEuros(b.shortOfHolding),
+                  ),
+            key: fadingKey,
             style: AppTypography.labelSmall.copyWith(color: AppColors.warning),
           ),
         ],

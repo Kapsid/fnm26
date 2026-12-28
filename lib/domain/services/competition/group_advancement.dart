@@ -54,6 +54,10 @@ abstract final class GroupAdvancement {
     /// rhythm (see `ConfedPlayoffs`): the groups hand out the places the
     /// step does not hold back, and the sides below them go to the step.
     bool confedSteps = false,
+
+    /// Oceania on the three-round shape (see `OfcQualifying`): the top two
+    /// of each group go to its semi-finals.
+    bool ofcSemis = false,
   }) {
     final fmt = QualificationFormat.forConfederation(confederation);
     final groups = groupCount < 1 ? 1 : groupCount;
@@ -61,6 +65,7 @@ abstract final class GroupAdvancement {
         ConfedPlayoffs.entrantCount(
               confederation,
               fmt.qualifyingBerths(hosts),
+              ofcSemis: ofcSemis,
             ) >
             0) {
       final berths = ConfedPlayoffs.groupBerths(confederation, hosts);
@@ -74,6 +79,7 @@ abstract final class GroupAdvancement {
             : ConfedPlayoffs.entrantCount(
                 confederation,
                 fmt.qualifyingBerths(hosts),
+                ofcSemis: ofcSemis,
               ),
       );
     }
@@ -103,6 +109,7 @@ abstract final class GroupAdvancement {
     required int hosts,
     int playoffPaths = 0,
     bool confedSteps = false,
+    bool ofcSemis = false,
   }) {
     final adv = worldCupQualifying(
       confederation,
@@ -110,13 +117,18 @@ abstract final class GroupAdvancement {
       hosts: hosts,
       playoffPaths: playoffPaths,
       confedSteps: confedSteps,
+      ofcSemis: ofcSemis,
     );
     final pos = adv.contention;
     if (pos == null || !confedSteps) return pos;
     final berths = QualificationFormat.forConfederation(
       confederation,
     ).qualifyingBerths(hosts);
-    final entrants = ConfedPlayoffs.entrantCount(confederation, berths);
+    final entrants = ConfedPlayoffs.entrantCount(
+      confederation,
+      berths,
+      ofcSemis: ofcSemis,
+    );
     if (entrants <= 0) return pos;
     final groups = groupCount < 1 ? 1 : groupCount;
     final reach =
@@ -135,6 +147,7 @@ abstract final class GroupAdvancement {
     Confederation confederation, {
     required int hosts,
     bool confedSteps = false,
+    bool ofcSemis = false,
   }) =>
       confedSteps &&
       ConfedPlayoffs.entrantCount(
@@ -142,6 +155,7 @@ abstract final class GroupAdvancement {
             QualificationFormat.forConfederation(
               confederation,
             ).qualifyingBerths(hosts),
+            ofcSemis: ofcSemis,
           ) >
           0;
 
@@ -158,10 +172,16 @@ abstract final class GroupAdvancement {
     required int hosts,
     int playoffPaths = 0,
     bool confedSteps = false,
+    bool ofcSemis = false,
   }) {
     final fmt = QualificationFormat.forConfederation(confederation);
     final berths =
-        worldCupHasStep(confederation, hosts: hosts, confedSteps: confedSteps)
+        worldCupHasStep(
+          confederation,
+          hosts: hosts,
+          confedSteps: confedSteps,
+          ofcSemis: ofcSemis,
+        )
         ? ConfedPlayoffs.groupBerths(confederation, hosts)
         : (fmt.qualifyingBerths(hosts) - playoffPaths).clamp(0, 99);
     if (berths <= 0) return const {};
@@ -187,6 +207,9 @@ abstract final class GroupAdvancement {
     /// own step.
     bool confedSteps = false,
 
+    /// See [worldCupQualifying].
+    bool ofcSemis = false,
+
     /// Europe in the real UEFA shape (`UefaWcPlayoffs.kind2`): EVERY
     /// runner-up is headed for the paths (up to four a path), not the best
     /// three a path.
@@ -207,6 +230,7 @@ abstract final class GroupAdvancement {
         confederation,
         groups,
         hosts: hosts,
+        ofcSemis: ofcSemis,
       );
       if (entrants.isNotEmpty) return entrants.toSet();
     }
@@ -290,6 +314,7 @@ abstract final class GroupAdvancement {
     int worldCupHosts = 0,
     int worldCupPlayoffPaths = 0,
     bool worldCupConfedSteps = false,
+    bool worldCupOfcSemis = false,
     int continentalHosts = 0,
     bool continentalPlayoffRoute = false,
 
@@ -305,6 +330,7 @@ abstract final class GroupAdvancement {
           hosts: worldCupHosts,
           playoffPaths: worldCupPlayoffPaths,
           confedSteps: worldCupConfedSteps,
+          ofcSemis: worldCupOfcSemis,
         );
         return (direct: adv.direct, contention: adv.contention, relegate: 0);
       case CompetitionKind.continentalQualifying when continentalEuro28:

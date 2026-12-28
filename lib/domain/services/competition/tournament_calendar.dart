@@ -70,34 +70,61 @@ abstract final class TournamentCalendar {
     },
   );
 
-  /// 24 teams in six groups (European, African and Asian championships).
+  /// 24 teams in six groups (European, African and Asian championships);
+  /// the African one plays its third-place match the day before the final
+  /// (see `ContinentalCups.hasThirdPlace`).
   static const TournamentTemplate twentyFour = (
     gaps: [5, 4],
     knockouts: {
       'R16': (15, 18),
       'QF': (21, 22),
       'SF': (25, 26),
+      '3RD': (29, 29),
       'FINAL': (30, 30),
     },
   );
 
-  /// 16 teams in four groups (the North America Cup).
+  /// 16 teams in four groups (the South America Cup of a marked cycle, and
+  /// a North America Cup drawn before its 2027 shape), its third-place
+  /// match the day before the final (see `ContinentalCups.hasThirdPlace`).
   static const TournamentTemplate sixteen = (
     gaps: [4, 4],
-    knockouts: {'QF': (12, 13), 'SF': (16, 17), 'FINAL': (21, 21)},
+    knockouts: {
+      'QF': (12, 13),
+      'SF': (16, 17),
+      '3RD': (20, 20),
+      'FINAL': (21, 21),
+    },
+  );
+
+  /// 16 teams in two groups of eight, four games a side (the North America
+  /// Cup on its 2027 shape, see `NaCupFormat`): the real 2027 plan from a
+  /// 17 June opener, groups on 17, 21, 25 and 29 June, quarter-finals on 3
+  /// and 4 July, semi-finals on 7 and 8 July. The real final is on 11 July,
+  /// three days after the second semi-final; here it is on the 12th, so its
+  /// finalists keep [minRest]. No third-place match.
+  static const TournamentTemplate sixteenInEights = (
+    gaps: [4, 4, 4],
+    knockouts: {'QF': (16, 17), 'SF': (20, 21), 'FINAL': (25, 25)},
   );
 
   /// Ten teams in two groups of five (the South America Cup): one team rests
-  /// on each matchday.
+  /// on each matchday. Its third-place match is the day before the final.
   static const TournamentTemplate tenCopa = (
     gaps: [4, 4, 4, 4],
-    knockouts: {'QF': (21, 22), 'SF': (25, 26), 'FINAL': (30, 30)},
+    knockouts: {
+      'QF': (21, 22),
+      'SF': (25, 26),
+      '3RD': (29, 29),
+      'FINAL': (30, 30),
+    },
   );
 
-  /// Eight teams in two groups of four (the Oceania Cup).
+  /// Eight teams in two groups of four (the Oceania Cup), its third-place
+  /// match the day before the final.
   static const TournamentTemplate eight = (
     gaps: [4, 4],
-    knockouts: {'SF': (13, 14), 'FINAL': (18, 18)},
+    knockouts: {'SF': (13, 14), '3RD': (17, 17), 'FINAL': (18, 18)},
   );
 
   /// The template for a draw of [groups] groups of up to [groupSize]. A shape
@@ -112,6 +139,7 @@ abstract final class TournamentCalendar {
     (6, 4) => twentyFour,
     (4, 4) => sixteen,
     (2, 5) => tenCopa,
+    (2, 8) => sixteenInEights,
     (2, 4) => eight,
     _ => (
       gaps: [if (_slots(groups) > minRest) _slots(groups) else minRest],

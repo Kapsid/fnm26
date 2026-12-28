@@ -61,8 +61,7 @@ class MatchBalance {
   static const String kind = 'balance3';
 
   /// The profile for a cycle, by its marker.
-  static MatchBalance of({required bool balance3}) =>
-      balance3 ? v3 : classic;
+  static MatchBalance of({required bool balance3}) => balance3 ? v3 : classic;
 
   /// How loudly the strength gap speaks in chance creation (the exponent on
   /// the attack-to-defence ratio).

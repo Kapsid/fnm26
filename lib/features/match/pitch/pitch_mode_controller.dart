@@ -68,6 +68,7 @@ class PitchBuild {
     required this.seed,
     required this.isFinal,
     this.resume,
+    this.barHits = const {},
   });
 
   final MatchResult result;
@@ -80,6 +81,10 @@ class PitchBuild {
   /// new speed); null to tell it from kick-off.
   final ScriptState? resume;
 
+  /// What the old picture's shots off the woodwork struck (see
+  /// [PitchPlayback.barHits]).
+  final Map<ShotKey, bool> barHits;
+
   PitchPlayback run() => PitchPlayback.build(
     result: result,
     lineups: lineups,
@@ -87,6 +92,7 @@ class PitchBuild {
     seed: seed,
     isFinal: isFinal,
     resumeState: resume,
+    barHits: barHits,
   );
 }
 
@@ -237,6 +243,7 @@ class PitchModeController {
       seed: seed,
       isFinal: isFinal,
       resume: state,
+      barHits: state == null ? const {} : old!.barHits,
     );
     PitchPlayback? pb;
     // Set when the picture had to be told from kick-off after all: the

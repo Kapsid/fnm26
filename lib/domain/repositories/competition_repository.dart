@@ -425,6 +425,13 @@ abstract interface class CompetitionRepository {
   /// The group table containing [nationId] for this save, or null.
   Future<GroupTable?> groupTableForNation(int careerId, int nationId);
 
+  /// The nations of the group [groupId] and every fixture it holds, played or
+  /// not, as its table is made from (empty when the group is unknown). Not
+  /// readable off one side's fixtures: a group is not always a round robin.
+  Future<({List<int> members, List<Fixture> fixtures})> groupContents(
+    int groupId,
+  );
+
   /// Every group table of the competition the group [groupId] belongs to,
   /// the group itself included (empty when the group is unknown). The
   /// Nations Cup ladder needs them all: who drops out of a league depends on
@@ -1211,6 +1218,15 @@ abstract interface class CompetitionRepository {
   /// Every individual trophy handed out for [year], all players.
   Future<List<PlayerAward>> playerHonoursForYear(int careerId, int year);
 
+  /// Takes back [year]'s yearly trophies of [kinds] (competition-less rows):
+  /// a year-end gala recounted after the manager's own ballot moved its
+  /// winner is handed out afresh.
+  Future<void> clearYearHonours(
+    int careerId,
+    int year,
+    Set<AwardKind> kinds,
+  );
+
   /// Every player's year across the WHOLE WORLD, for the yearly awards. Reads
   /// the per-match ratings the world simulation writes for every game played
   /// anywhere, not only the manager's own.
@@ -1239,6 +1255,18 @@ abstract interface class CompetitionRepository {
     required int year,
     String? spec,
   });
+
+  /// Rewrites the stored body of the message [dedupKey] (an encoded report
+  /// whose results changed, the gala's after the manager's ballot).
+  Future<void> replaceMessageBody(int careerId, String dedupKey, String body);
+
+  /// Removes the message [dedupKey] (no-op when there is none).
+  Future<void> deleteMessage(int careerId, String dedupKey);
+
+  /// Files the message [dedupKey] again as news of [year]: the same message,
+  /// newest in the inbox (a result held behind its reveal, see
+  /// `HostBidNews`). No-op when there is none.
+  Future<void> refileMessage(int careerId, String dedupKey, int year);
 
   /// The inbox, newest first. News held behind a ceremony still to be
   /// watched (a draw's, the year-end gala's) is left out, unless

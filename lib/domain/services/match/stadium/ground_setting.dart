@@ -72,9 +72,7 @@ enum GroundSetting {
         confederation == Confederation.southAmerica ||
         mountainNations.contains(code);
     if (altitude >= highFrom && roll < 0.2) return hillside;
-    if (features.contains(CityFeature.mountains) &&
-        mountainous &&
-        roll < 0.1) {
+    if (features.contains(CityFeature.mountains) && mountainous && roll < 0.1) {
       return hillside;
     }
     if (features.contains(CityFeature.coast) &&

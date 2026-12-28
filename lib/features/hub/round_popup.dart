@@ -54,7 +54,8 @@ const _knockoutRounds = <String, ({int order, String label})>{
   'NR16': (order: 0, label: 'Round of 16'),
   'NQF': (order: 1, label: 'Quarter-finals'),
   'NSF': (order: 2, label: 'Semi-finals'),
-  'NFINAL': (order: 3, label: 'Final'),
+  'N3RD': (order: 3, label: 'Third-place play-off'),
+  'NFINAL': (order: 4, label: 'Final'),
   'NPOL1': (order: -2, label: 'Play-off, first leg'),
   'NPOL2': (order: -1, label: 'Play-off, second leg'),
   'NQF1': (order: 0, label: 'Quarter-final, first leg'),
@@ -72,7 +73,10 @@ const _knockoutRounds = <String, ({int order, String label})>{
   'AQ4': (order: 0, label: 'Fourth round'),
   'AQ5L1': (order: 1, label: 'Fifth round, first leg'),
   'AQ5L2': (order: 2, label: 'Fifth round, second leg'),
-  'OFINAL': (order: 0, label: 'Final'),
+  'OPSF': (order: 0, label: 'Preliminary round, semi-finals'),
+  'OPFINAL': (order: 1, label: 'Preliminary round, final'),
+  'OSF': (order: 2, label: 'Semi-finals'),
+  'OFINAL': (order: 3, label: 'Final'),
 };
 
 /// The localised name for a knockout [round] code (empty/unknown = group stage),
@@ -84,7 +88,7 @@ String stageLabelFor(AppLocalizations l, String round) => switch (round) {
   'R16' || 'CR16' || 'NR16' => l.finishRoundOf16,
   'QF' || 'CQF' || 'NQF' => l.finishQuarterFinals,
   'SF' || 'CSF' || 'NSF' => l.finishSemiFinals,
-  '3RD' || 'C3RD' => l.hubStageThirdPlace,
+  '3RD' || 'C3RD' || 'N3RD' => l.hubStageThirdPlace,
   'FINAL' || 'CFINAL' || 'NFINAL' => l.hubFinal,
   // Every other knockout round the popup knows (the play-off paths'
   // semi-finals and finals, the intercontinental and confederation
@@ -199,7 +203,15 @@ latestRoundPopupProvider = FutureProvider.autoDispose.family<RoundPopup?, int>((
                 NationsCups.forConfederation(ncConf)!.format ==
                     NationsCupFormat.zones
                 ? const ['NR16', 'NQF', 'NSF', 'NFINAL']
-                : const ['NPOL1', 'NPOL2', 'NQF1', 'NQF2', 'NSF', 'NFINAL'],
+                : const [
+                    'NPOL1',
+                    'NPOL2',
+                    'NQF1',
+                    'NQF2',
+                    'NSF',
+                    'N3RD',
+                    'NFINAL',
+                  ],
             confederation: ncConf,
           ),
       ];

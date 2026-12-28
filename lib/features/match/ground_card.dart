@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/domain/services/match/attendance.dart';
 import 'package:fnm/domain/services/match/stadium/kick_off.dart';
 import 'package:fnm/domain/services/match/stadium/match_weather.dart';
@@ -83,8 +84,10 @@ class GroundCard extends StatelessWidget {
       ),
     );
     final badges = [
-      if (neutral) badge(l.matchNeutralGround, AppColors.primary),
-      if (ground.soldOut) badge(l.matchSoldOut, AppColors.positive),
+      if (neutral)
+        badge(l.matchNeutralGround.capsIn(l.localeName), AppColors.primary),
+      if (ground.soldOut)
+        badge(l.matchSoldOut.capsIn(l.localeName), AppColors.positive),
     ];
     final line = Row(
       children: [
@@ -151,20 +154,7 @@ class GroundCard extends StatelessWidget {
             key: conditionsKey,
             children: [
               Icon(
-                switch (weather) {
-                  WeatherKind.clear => Icons.wb_sunny_rounded,
-                  WeatherKind.rain => Icons.umbrella_rounded,
-                  WeatherKind.snow => Icons.ac_unit_rounded,
-                  WeatherKind.haze => Icons.blur_on_rounded,
-                  WeatherKind.heavyRain => Icons.water_drop_rounded,
-                  WeatherKind.thunderstorm => Icons.thunderstorm_rounded,
-                  WeatherKind.fog => Icons.foggy,
-                  WeatherKind.windy => Icons.air_rounded,
-                  WeatherKind.dustStorm => Icons.grain_rounded,
-                  WeatherKind.frostyNight => Icons.severe_cold_rounded,
-                  WeatherKind.drizzle => Icons.cloud_rounded,
-                  WeatherKind.frost => Icons.severe_cold_rounded,
-                },
+                weatherIcon(weather),
                 size: 16,
                 color: AppColors.onSurfaceVariant,
               ),
@@ -245,6 +235,22 @@ class GroundCard extends StatelessWidget {
       ),
     );
   }
+
+  /// The weather, as an icon.
+  static IconData weatherIcon(WeatherKind w) => switch (w) {
+    WeatherKind.clear => Icons.wb_sunny_rounded,
+    WeatherKind.rain => Icons.umbrella_rounded,
+    WeatherKind.snow => Icons.ac_unit_rounded,
+    WeatherKind.haze => Icons.blur_on_rounded,
+    WeatherKind.heavyRain => Icons.water_drop_rounded,
+    WeatherKind.thunderstorm => Icons.thunderstorm_rounded,
+    WeatherKind.fog => Icons.foggy,
+    WeatherKind.windy => Icons.air_rounded,
+    WeatherKind.dustStorm => Icons.grain_rounded,
+    WeatherKind.frostyNight => Icons.severe_cold_rounded,
+    WeatherKind.drizzle => Icons.cloud_rounded,
+    WeatherKind.frost => Icons.severe_cold_rounded,
+  };
 
   /// The weather, in a word.
   static String weatherLabel(AppLocalizations l, WeatherKind w) => switch (w) {

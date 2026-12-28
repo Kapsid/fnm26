@@ -272,9 +272,12 @@ final AutoDisposeFutureProviderFamily<RankingData?, int> worldRankingProvider =
     FutureProvider.autoDispose.family<RankingData?, int>((ref, careerId) async {
       await ref.watch(seedLoaderProvider).ensureSeeded();
       final career = await ref.watch(careerRepositoryProvider).byId(careerId);
-      final nations = await ref
-          .watch(nationRepositoryProvider)
-          .forCareer(careerId);
+      // The world body's members: North America's associates are never on
+      // the world ranking (see Nation.isAssociate; the region's own ranking
+      // lists them).
+      final nations = worldMembers(
+        await ref.watch(nationRepositoryProvider).forCareer(careerId),
+      );
 
       final seed = {
         for (final n in nations) n.id: Elo.seedFromRanking(n.ranking),

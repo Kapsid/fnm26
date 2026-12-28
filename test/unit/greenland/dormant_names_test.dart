@@ -219,10 +219,29 @@ void main() {
       'VAT': 'italyMalta',
       'ATA': 'antarctica',
       'SIB': 'northAsia',
+      // North America's associates (see AssociateNations).
+      'GLP': 'caribbean',
+      'MTQ': 'caribbean',
+      'GUF': 'northSouthAmerica',
+      'SMN': 'caribbean',
+      'SXM': 'caribbean',
+      'BOE': 'caribbean',
+      'KIR': 'micronesia',
+      'BAL': 'southeastAsia',
     };
     // Every one a minnow but Czechoslovakia, the 1976 European champions,
     // and Texas, a tier above.
-    const pedigree = {'TCH': 2, 'TEX': 4, 'SIB': 4};
+    // The three strongest associates a tier above too.
+    const pedigree = {
+      'TCH': 2,
+      'TEX': 4,
+      'SIB': 4,
+      'GLP': 4,
+      'MTQ': 4,
+      'GUF': 4,
+      // Bali, a little below Indonesia's 3.
+      'BAL': 4,
+    };
     for (final n in DormantNations.all) {
       expect(NationNames.csByCode[n.code], isNotNull);
       expect(NationNames.csDativeByCode[n.code], isNotNull);
@@ -288,5 +307,14 @@ void main() {
     expect(NationNames.display('ATA', 'Antarctica', 'fi'), 'Etelämanner');
     expect(NationNames.display('ATA', 'Antarctica', 'ja'), '南極');
     expect(NationNames.display('ATA', 'Antarctica', 'en'), 'Antarctica');
+    expect(NationNames.display('KIR', 'Kiribati', 'cs'), 'Kiribati');
+    expect(NationNames.displayDative('KIR', 'Kiribati', 'cs'), 'Kiribati');
+    expect(NationNames.display('KIR', 'Kiribati', 'ja'), 'キリバス');
+    expect(NationNames.display('KIR', 'Kiribati', 'en'), 'Kiribati');
+    expect(NationNames.display('BAL', 'Bali', 'cs'), 'Bali');
+    expect(NationNames.displayDative('BAL', 'Bali', 'cs'), 'Bali');
+    expect(NationNames.display('BAL', 'Bali', 'ja'), 'バリ');
+    expect(NationNames.display('BAL', 'Bali', 'ru'), 'Бали');
+    expect(NationNames.display('BAL', 'Bali', 'en'), 'Bali');
   });
 }

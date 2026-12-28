@@ -11,6 +11,7 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/repositories/drift_absence_repository.dart';
+import 'package:fnm/data/repositories/drift_shirt_number_repository.dart';
 import 'package:fnm/data/repositories/drift_squad_repository.dart';
 import 'package:fnm/data/repositories/drift_tactic_familiarity_repository.dart';
 import 'package:fnm/data/repositories/drift_tactics_repository.dart';
@@ -41,10 +42,12 @@ import 'package:fnm/features/tactics/familiarity_providers.dart';
 import 'package:fnm/features/tactics/nomination_providers.dart';
 import 'package:fnm/features/tactics/player_roles_providers.dart';
 import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
+import 'package:fnm/features/tactics/shirt_number_providers.dart';
 import 'package:fnm/features/tactics/tactic_preset_providers.dart';
 import 'package:fnm/features/tactics/tactics_host.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/features/tactics/tactics_screen.dart';
+import 'package:fnm/features/tournaments/summer_games_team_route.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -96,7 +99,7 @@ Future<Map<int, PlayerAbsence>> _youthAbsences(
 }
 
 /// Who a youth side can name: the U-21 its own pool and the U-19's beneath
-/// it, the U-19 its own; the senior side's named squad left out (it comes
+/// it, the U-19 its own; the senior side's claim left out (it comes
 /// first).
 Future<List<Player>> _eligible(
   ProviderContainer root,
@@ -105,11 +108,13 @@ Future<List<Player>> _eligible(
 ) async {
   final pools = await _get(root, youthPoolsProvider(careerId).future);
   if (pools == null) return const [];
-  // The senior side's named squad, read from its own rows: inside the
-  // scope `squadDataProvider` is this side's.
-  final named = await DriftSquadRepository(
-    root.read(appDatabaseProvider),
-  ).callUps(careerId);
+  // The senior side's claim, read from the app's container (inside the
+  // scope `squadDataProvider` is this side's): its named squad or, with
+  // none named, the best 23 it takes, as the youth squads read it
+  // ([youthSeniorClaimsProvider]). Until 2026-12-27 only a named senior
+  // squad was left out here, so with none named the screen let him name
+  // boys the senior side then took, and his youth squad came up short.
+  final named = await _get(root, youthSeniorClaimsProvider(careerId).future);
   return [
       if (level == TeamLevel.u21) ...pools.split.u21,
       ...pools.split.u19,
@@ -148,6 +153,7 @@ Future<Tactic> youthTactic(
   required TeamLevel level,
   required YouthTeamSetup setup,
   required bool editable,
+  Future<List<Player>> Function(int careerId)? squadOf,
 }) async {
   final repo = DriftTacticsRepository(
     root.read(appDatabaseProvider),
@@ -155,7 +161,9 @@ Future<Tactic> youthTactic(
   );
   final senior = await _seniorTactic(root, careerId);
   final own = await repo.tacticForCareer(careerId);
-  final squad = await _squad(root, careerId, level);
+  final squad = squadOf != null
+      ? await squadOf(careerId)
+      : await _squad(root, careerId, level);
   if (editable) {
     if (own != null) return own;
     final start = YouthTacticResolver.copyForOwn(senior);
@@ -171,8 +179,18 @@ Future<Tactic> youthTactic(
     source: setup.tacticSource,
     youthLineup: List<int?>.filled(11, null),
   );
+  // The coach's eleven, his priority players favoured as in the match
+  // (`YouthSeasonService.youthEleven`).
+  final pools = setup.hasCoach && squadOf == null
+      ? await _get(root, youthPoolsProvider(careerId).future)
+      : null;
   return plan.copyWith(
-    lineup: bestEleven(plan.formation, squad, slots: plan.positions),
+    lineup: bestEleven(
+      plan.formation,
+      squad,
+      slots: plan.positions,
+      favoured: pools?.priority[teamId] ?? const {},
+    ),
   );
 }
 
@@ -265,12 +283,69 @@ class _ReadOnlyPresets extends TacticPresetStore {
 /// A youth side's call-ups: its own rows, and its own tactic repaired around
 /// whoever has left the squad, as [SquadService] does the senior side's.
 class _YouthSquadService extends SquadService {
-  _YouthSquadService(this._r, this._root, {required this.level}) : super(_r);
+  _YouthSquadService(
+    this._r,
+    this._root, {
+    required this.level,
+    this.eligibleOf,
+    this.accepts,
+    this.onSaved,
+  }) : super(_r);
 
   final ProviderContainer _root;
 
   final Ref _r;
   final TeamLevel level;
+
+  /// Who the side may name, when not its youth pools (the Summer Games').
+  final Future<List<Player>> Function(int careerId)? eligibleOf;
+
+  /// A rule of the side's own the squad must keep (the Summer Games'
+  /// over-age limit), read on the named men.
+  final bool Function(List<Player> named)? accepts;
+
+  /// Called once a squad is saved.
+  final void Function(int careerId)? onSaved;
+
+  Future<List<Player>> _pool(int careerId) => eligibleOf != null
+      ? eligibleOf!(careerId)
+      : _eligible(_root, careerId, level);
+
+  /// The latest naming wins: a boy just named for this youth side leaves the
+  /// other's named squad and eleven, for he plays for one of them at most.
+  /// A naming never lapses, so without this a boy once named for the U-21
+  /// was offered and counted for the U-19 and then missing from its line-up
+  /// (player report, 2026-12-27). The Summer Games' side shares its men with
+  /// both, so it takes nobody from them.
+  Future<void> _releaseFromOtherSide(int careerId, Set<int> ids) async {
+    final other = switch (level) {
+      TeamLevel.u21 => TeamLevel.u19,
+      TeamLevel.u19 => TeamLevel.u21,
+      TeamLevel.senior || TeamLevel.u23 => null,
+    };
+    if (other == null) return;
+    final career = await _r.read(careerRepositoryProvider).byId(careerId);
+    if (career == null) return;
+    final db = _r.read(appDatabaseProvider);
+    final team = TeamId.of(career.nationId, other);
+    final squad = DriftSquadRepository(db, team: team);
+    final named = await squad.callUps(careerId);
+    if (named.any(ids.contains)) {
+      await squad.setCallUps(careerId, named.difference(ids));
+    }
+    final tactics = DriftTacticsRepository(db, team: team);
+    final tactic = await tactics.tacticForCareer(careerId);
+    if (tactic != null && tactic.lineup.any(ids.contains)) {
+      await tactics.saveTactic(
+        careerId,
+        tactic.copyWith(
+          lineup: [
+            for (final id in tactic.lineup) ids.contains(id) ? null : id,
+          ],
+        ),
+      );
+    }
+  }
 
   @override
   Future<bool> setCallUps(int careerId, Set<int> ids) async {
@@ -278,12 +353,22 @@ class _YouthSquadService extends SquadService {
         ids.length > YouthSquadSelection.squadSize(level)) {
       return false;
     }
+    if (accepts case final rule?) {
+      final pool = await _pool(careerId);
+      if (!rule([
+        for (final p in pool)
+          if (ids.contains(p.id)) p,
+      ])) {
+        return false;
+      }
+    }
     await _r.read(squadRepositoryProvider).setCallUps(careerId, ids);
+    await _releaseFromOtherSide(careerId, ids);
     final repo = _r.read(tacticsRepositoryProvider);
     final tactic = await repo.tacticForCareer(careerId);
     if (tactic != null &&
         tactic.lineup.whereType<int>().any((id) => !ids.contains(id))) {
-      final pool = await _eligible(_root, careerId, level);
+      final pool = await _pool(careerId);
       final absences = await _r
           .read(absenceRepositoryProvider)
           .forCareer(
@@ -305,7 +390,10 @@ class _YouthSquadService extends SquadService {
         ),
       );
     }
-    _root.invalidate(youthSquadsProvider(careerId));
+    _root
+      ..invalidate(youthSeniorClaimsProvider(careerId))
+      ..invalidate(youthSquadsProvider(careerId));
+    onSaved?.call(careerId);
     _r
       ..invalidate(squadDataProvider)
       ..invalidate(tacticDataProvider);
@@ -335,7 +423,16 @@ List<Override> youthTeamOverrides({
   required bool readOnly,
   WidgetBuilder? banner,
   int? agingYears,
+  TacticsHost? host,
+  Future<List<Player>> Function(int careerId)? eligibleOf,
+  Future<List<Player>> Function(int careerId)? squadOf,
+  bool Function(List<Player> named)? acceptsSquad,
+  void Function(int careerId)? onSquadSaved,
 }) {
+  Future<List<Player>> eligible(int id) =>
+      eligibleOf != null ? eligibleOf(id) : _eligible(root, id, level);
+  Future<List<Player>> squadFor(int id) =>
+      squadOf != null ? squadOf(id) : _squad(root, id, level);
   Future<Tactic?> tactic(int id) => youthTactic(
     root,
     careerId: id,
@@ -343,24 +440,26 @@ List<Override> youthTeamOverrides({
     level: level,
     setup: setup,
     editable: !readOnly,
+    squadOf: squadOf,
   );
   return [
     tacticsHostProvider.overrideWithValue(
-      TacticsHost(
-        team: level,
-        readOnly: readOnly,
-        readOnlyBanner: banner,
-        maxSquad: YouthSquadSelection.squadSize(level),
-        exitRoute: '${Routes.youthHub}?careerId=$careerId',
-        // The edition's birth-year cut-off, said on the call-up screen so a
-        // man of 22 in the U-21 reads as eligible rather than a mistake.
-        youthCutYear: agingYears == null
-            ? null
-            : YouthEligibility.currentCutYear(level, agingYears),
-        youthSeasonYear: agingYears == null
-            ? null
-            : YouthEligibility.seasonYear(agingYears),
-      ),
+      host ??
+          TacticsHost(
+            team: level,
+            readOnly: readOnly,
+            readOnlyBanner: banner,
+            maxSquad: YouthSquadSelection.squadSize(level),
+            exitRoute: '${Routes.youthHub}?careerId=$careerId',
+            // The edition's birth-year cut-off, said on the call-up screen so a
+            // man of 22 in the U-21 reads as eligible rather than a mistake.
+            youthCutYear: agingYears == null
+                ? null
+                : YouthEligibility.currentCutYear(level, agingYears),
+            youthSeasonYear: agingYears == null
+                ? null
+                : YouthEligibility.seasonYear(agingYears),
+          ),
     ),
     // The side's own state, bound to its team id.
     tacticsRepositoryProvider.overrideWith(
@@ -382,6 +481,14 @@ List<Override> youthTeamOverrides({
       (ref) =>
           DriftAbsenceRepository(ref.watch(appDatabaseProvider), team: teamId),
     ),
+    shirtNumberRepositoryProvider.overrideWith((ref) {
+      final repo = DriftShirtNumberRepository(
+        ref.watch(appDatabaseProvider),
+        team: teamId,
+      );
+      return readOnly ? ReadOnlyShirtNumbers(repo) : repo;
+    }),
+    squadShirtNumbersProvider.overrideWith(squadShirtNumbersFor),
     tacticFamiliarityRepositoryProvider.overrideWith(
       (ref) => DriftTacticFamiliarityRepository(
         ref.watch(appDatabaseProvider),
@@ -392,13 +499,20 @@ List<Override> youthTeamOverrides({
       (ref) => TacticService(
         ref,
         pool: (id) async => selectable(
-          await _squad(root, id, level),
+          await squadFor(id),
           await _youthAbsences(ref, id, teamId),
         ),
       ),
     ),
     squadServiceProvider.overrideWith(
-      (ref) => _YouthSquadService(ref, root, level: level),
+      (ref) => _YouthSquadService(
+        ref,
+        root,
+        level: level,
+        eligibleOf: eligibleOf,
+        accepts: acceptsSquad,
+        onSaved: onSquadSaved,
+      ),
     ),
     // What the screens show.
     tacticDataProvider.overrideWith((ref, id) async {
@@ -407,11 +521,11 @@ List<Override> youthTeamOverrides({
           : await ref.watch(tacticsRepositoryProvider).tacticForCareer(id) ??
                 await tactic(id);
       if (t == null) return null;
-      final squad = await _squad(root, id, level);
-      final eligible = await _eligible(root, id, level);
+      final squad = await squadFor(id);
+      final pool = await eligible(id);
       final absences = await _youthAbsences(ref, id, teamId);
       final byId = {
-        for (final p in [...eligible, ...squad]) p.id: p,
+        for (final p in [...pool, ...squad]) p.id: p,
       };
       bool out(Player p) => !(absences[p.id]?.isAvailable ?? true);
       return TacticData(
@@ -427,11 +541,11 @@ List<Override> youthTeamOverrides({
       return data?.tactic.formation ?? Formation.f433;
     }),
     squadDataProvider.overrideWith((ref, id) async {
-      final eligible = await _eligible(root, id, level);
+      final pool = await eligible(id);
       final stored = await ref.watch(squadRepositoryProvider).callUps(id);
-      final squad = await _squad(root, id, level);
+      final squad = await squadFor(id);
       return SquadData(
-        pool: eligible,
+        pool: pool,
         callUps: stored.isEmpty ? {for (final p in squad) p.id} : stored,
         absences: await _youthAbsences(ref, id, teamId),
         hasPreviousSquad: stored.isNotEmpty,
@@ -544,6 +658,10 @@ class YouthTeamRoute extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     if (level == TeamLevel.senior || !ref.watch(youthTeamsEnabledProvider)) {
       return senior;
+    }
+    // The Summer Games' side (1.2.3): the manager's own, by its own rules.
+    if (level == TeamLevel.u23) {
+      return SummerGamesTeamRoute(careerId: careerId, callUps: callUps);
     }
     final teams = ref.watch(youthTeamsProvider(careerId)).valueOrNull;
     final team = teams?.where((t) => t.level == level).firstOrNull;

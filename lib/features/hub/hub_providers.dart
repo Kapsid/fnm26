@@ -51,9 +51,12 @@ import 'package:fnm/domain/services/competition/group_advancement.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/kickoff_keys.dart';
+import 'package:fnm/domain/services/competition/na_cup_format.dart';
 import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
+import 'package:fnm/domain/services/competition/ofc_qualifying.dart';
 import 'package:fnm/domain/services/competition/qualification.dart';
 import 'package:fnm/domain/services/competition/qualification_format.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
@@ -91,6 +94,7 @@ import 'package:fnm/domain/services/player/learned_positions.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/press/playoff_draw_note.dart';
 import 'package:fnm/domain/services/ranking/elo.dart';
+import 'package:fnm/domain/services/ranking/na_ranking.dart';
 import 'package:fnm/domain/services/ranking/world_position.dart';
 import 'package:fnm/domain/services/squad/absence_outlook.dart';
 import 'package:fnm/domain/services/squad/friendly_rotation.dart';
@@ -118,6 +122,7 @@ import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/federation/host_bid_providers.dart';
 import 'package:fnm/features/federation/national_stadium_providers.dart';
+import 'package:fnm/features/federation/regional_bid_providers.dart';
 import 'package:fnm/features/federation/naturalization_providers.dart';
 import 'package:fnm/features/federation/sponsor_providers.dart';
 import 'package:fnm/features/federation/stadiums2_providers.dart';
@@ -175,6 +180,7 @@ import 'package:fnm/features/squad/youth_competition_providers.dart'
 import 'package:fnm/features/squad/youth_providers.dart';
 import 'package:fnm/features/squad/youth_side_providers.dart'
     show youthWindowProvider;
+import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/squad/youth_watch_providers.dart';
 import 'package:fnm/features/stats/stats_providers.dart'
     show careerStatsProvider, teamOverallHistoryProvider, teamStatsProvider;
@@ -212,7 +218,9 @@ part 'season_euro_playoffs.dart';
 part 'season_finals.dart';
 part 'season_friendly_cups.dart';
 part 'season_na_cup.dart';
+part 'season_na_nations_cup.dart';
 part 'season_nc_playoffs.dart';
+part 'season_ofc.dart';
 part 'season_regional_cups.dart';
 part 'season_rollover.dart';
 part 'season_sa_cup.dart';
@@ -364,6 +372,9 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
   // A save updated to a release with new real editions files them as it
   // opens (see [historyTopUpProvider]).
   await ref.read(historyTopUpProvider(careerId).future);
+  // And North America's associates join a save from before them (see
+  // [associatesOnOpenProvider]).
+  await ref.read(associatesOnOpenProvider(careerId).future);
 
   // Independent reads, issued together (Future.wait rethrows the first
   // error as it is).
@@ -464,6 +475,7 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
   GroupLiveMarks Function(List<GroupStanding> now)? groupMarksFor;
   Map<int, NcZoneMark> Function(List<GroupStanding> now)? groupNcMarksFor;
   var groupDrawWatched = true;
+  var groupNcRoute = NcTopRoute.finalsFour;
   if (group != null) {
     final conf =
         nations[career.nationId]?.confederation ?? Confederation.europe;
@@ -483,6 +495,13 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
       );
       final siblings = await compRepo.siblingGroupTables(group.groupId);
       final names = [for (final t in siblings) t.name];
+      // Where League A's places lead: North America's quarter-finals.
+      groupNcRoute = await NaNationsCup.topRoute(
+        compRepo,
+        careerId,
+        career.cyclePointer,
+        conf,
+      );
       groupMarksFor = (now) {
         final live = CrossGroup.withGroup([
           for (final t in siblings) t.standings,
@@ -541,6 +560,7 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
             [for (final (i, t) in live.indexed) (name: names[i], standings: t)],
             playoffs: marksPlayoffs,
             drawn: drawn.isEmpty ? null : drawn,
+            topTwo: groupNcRoute == NcTopRoute.naQuarterFinals,
           );
         };
       }
@@ -555,6 +575,12 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
     final wcCal2 =
         group.kind == CompetitionKind.worldCupQualifying &&
         await isCalendar2(compRepo, careerId, career.cyclePointer);
+    // Oceania on the three-round shape: the top two of each group to its
+    // semi-finals (see OfcQualifying).
+    final wcOfcSemis =
+        wcCal2 &&
+        conf == OfcQualifying.confederation &&
+        await OfcQualifying.isOn(compRepo, careerId, career.cyclePointer);
     final wcPaths = group.kind != CompetitionKind.worldCupQualifying
         ? 0
         : UefaWcPlayoffs.pathsFor(
@@ -588,6 +614,7 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
       continentalPlayoffRoute: contShape?.playoffRoute ?? false,
       continentalEuro28: contShape?.euro28 ?? false,
       worldCupConfedSteps: wcCal2,
+      worldCupOfcSemis: wcOfcSemis,
     );
     groupDirect = adv.direct;
     // Europe's real shape sends EVERY runner-up to the paths, exactly
@@ -614,6 +641,7 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
       kind: group.kind,
       confederation: conf,
       wcStep: wcCal2 && conf != Confederation.europe,
+      ofcSemis: wcOfcSemis,
       wcPaths: wcPaths > 0,
       allRunnersUp: wcAllRunnersUp,
       runnersUpCut: wcRunnersUpCut,
@@ -621,6 +649,7 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
       topLeague:
           group.kind == CompetitionKind.nationsLeague &&
           NationsCup.tierOfGroupName(group.name) == 0,
+      ncRoute: groupNcRoute,
     );
     groupRelegate = adv.relegate;
     if (group.kind == CompetitionKind.worldCupQualifying) {
@@ -640,6 +669,7 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
             hosts: wcHosts,
             playoffPaths: wcPaths,
             confedSteps: wcCal2,
+            ofcSemis: wcOfcSemis,
           ),
           playoff: GroupAdvancement.worldCupPlayoffNations(
             conf,
@@ -647,6 +677,7 @@ hubDataProvider = FutureProvider.autoDispose.family<HubData?, int>((
             hosts: wcHosts,
             playoffPaths: wcPaths,
             confedSteps: wcCal2,
+            ofcSemis: wcOfcSemis,
             allRunnersUp: wcAllRunnersUp,
           ),
           undecided: groupUndecided,
@@ -1627,8 +1658,11 @@ class SeasonService implements LiveMatchSeason {
   Future<void> _ensureRank(int careerId) async {
     if (_rankCareer == careerId && _rankPoints != null) return;
     final nations = await _nationsById(careerId);
+    // The world body's members only: North America's associates are never
+    // on the world ranking (see Nation.isAssociate).
     final seed = {
-      for (final n in nations.values) n.id: Elo.seedFromRanking(n.ranking),
+      for (final n in nations.values)
+        if (!n.isAssociate) n.id: Elo.seedFromRanking(n.ranking),
     };
     _rankPoints = await _ref
         .read(rankingRepositoryProvider)
@@ -1647,11 +1681,12 @@ class SeasonService implements LiveMatchSeason {
   ({int home, int away})? _kickoffRanks(Fixture f, Iterable<Nation> world) {
     final pts = _rankPoints;
     if (pts == null) return null;
+    final members = worldMembers(world);
     int at(int id) {
-      for (final n in world) {
-        if (n.id == id) return worldPositionOf(n, world, pts);
+      for (final n in members) {
+        if (n.id == id) return worldPositionOf(n, members, pts);
       }
-      return world.length;
+      return members.length;
     }
 
     return (home: at(f.homeNationId), away: at(f.awayNationId));
@@ -1674,6 +1709,12 @@ class SeasonService implements LiveMatchSeason {
     final pts = _rankPoints;
     if (pts == null) return;
     if (_isWcFinalsMatch(f)) return; // settled post-tournament, not live
+    // A match against one of North America's associates is no match for
+    // the world ranking: the world body counts its members' games only.
+    if (associateNationIds.contains(home) ||
+        associateNationIds.contains(away)) {
+      return;
+    }
     final hp = pts[home] ?? Elo.base;
     final ap = pts[away] ?? Elo.base;
     final weight = Elo.weightForRound(f.round);
@@ -1961,10 +2002,11 @@ class SeasonService implements LiveMatchSeason {
   /// World positions (1 = top) from the live points held in memory, tie-broken
   /// by the static seed order. Used to freeze a cycle's seeding ranking.
   Map<int, int> _liveRankById(Map<int, Nation> nations) {
+    final members = worldMembers(nations.values);
     final pts =
         _rankPoints ??
-        {for (final n in nations.values) n.id: Elo.seedFromRanking(n.ranking)};
-    final seedRank = {for (final n in nations.values) n.id: n.ranking};
+        {for (final n in members) n.id: Elo.seedFromRanking(n.ranking)};
+    final seedRank = {for (final n in members) n.id: n.ranking};
     return Elo.positions(pts, seedRankById: seedRank);
   }
 
@@ -2480,8 +2522,7 @@ class SeasonService implements LiveMatchSeason {
   /// Queued behind any running step like one ([_exclusive]): it reads the
   /// caches a step fills.
   /// [ours]'s group as it stood before its day: its sides and every group
-  /// match already played on an earlier day (both from the sides' own
-  /// fixtures, a group being a round robin). Null outside a group.
+  /// match already played on an earlier day. Null outside a group.
   @override
   Future<({List<int> members, List<Fixture> before})?> groupBefore(
     int careerId,
@@ -2495,40 +2536,24 @@ class SeasonService implements LiveMatchSeason {
     final group = ours.groupId;
     if (group == null || ours.round == Rounds.friendly) return null;
     final day = DateTime(ours.date.year, ours.date.month, ours.date.day);
-    bool inGroup(Fixture f) =>
-        f.groupId == group && f.competitionId == ours.competitionId;
-    final mine = [
-      for (final f in await _comp.cycleFixturesForNation(
-        careerId,
-        ours.homeNationId,
-      ))
-        if (inGroup(f)) f,
-    ];
-    final members = <int>{
-      for (final f in mine) ...[f.homeNationId, f.awayNationId],
-    };
+    // The group as the hub's table reads it: a side need not meet every
+    // other (the North America Cup's groups of eight are played in four
+    // rounds), so neither the members nor their results can be told from
+    // one side's own fixtures.
+    final (:members, :fixtures) = await _comp.groupContents(group);
     if (members.length < 3) return null;
-    // One read for every side (oldest first, as each side's own read was),
-    // then taken side by side in the same order as before.
-    final all = await _comp.fixturesForNations(careerId, members);
-    final byId = <int, Fixture>{};
-    for (final n in members) {
-      for (final f in all) {
-        if (f.homeNationId != n && f.awayNationId != n) continue;
-        // Every result the group's table holds but the day's own (those
-        // come in live, from [sameDayResults]): by DAY, not by order, so a
-        // result stored for a fixture dated after ours (a group of five's
-        // bye moves a side's games around the window; a rescheduled game)
-        // is still in the table the hub shows, as here.
-        if (inGroup(f) &&
-            f.hasResult &&
-            f.id != ours.id &&
-            !_sameDay(f.date, day)) {
-          byId[f.id] = f;
-        }
-      }
-    }
-    return (members: members.toList()..sort(), before: byId.values.toList());
+    return (
+      members: members,
+      before: [
+        for (final f in fixtures)
+          // Every result the group's table holds but the day's own (those
+          // come in live, from [sameDayResults]): by DAY, not by order, so a
+          // result stored for a fixture dated after ours (a group of five's
+          // bye moves a side's games around the window; a rescheduled game)
+          // is still in the table the hub shows, as here.
+          if (f.hasResult && f.id != ours.id && !_sameDay(f.date, day)) f,
+      ],
+    );
   }
 
   static bool _sameDay(DateTime a, DateTime b) =>
@@ -4765,8 +4790,10 @@ class SeasonService implements LiveMatchSeason {
       for (final f in played) {
         final round = f.round;
         if (!Rounds.isKnockout(round)) continue;
-        final core = round!.startsWith('C') ? round.substring(1) : round;
-        if (core == '3RD') continue;
+        // Any third-place match: the World Championship's, a continental
+        // championship's ('C3RD') or a Nations Cup Finals Four's ('N3RD').
+        if (round!.endsWith('3RD')) continue;
+        final core = round.startsWith('C') ? round.substring(1) : round;
         final home = f.homeNationId == me;
         final mineScore = home ? f.homeScore! : f.awayScore!;
         final theirs = home ? f.awayScore! : f.homeScore!;

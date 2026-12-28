@@ -12,6 +12,7 @@ import 'package:fnm/data/repositories/drift_tactics_repository.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/player.dart';
+import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/squad/youth_eligibility.dart';
@@ -270,6 +271,74 @@ void main() {
     });
   });
 
+  /// Player report (Thomas S., 2026-12-27): a right-back named for the U-19
+  /// (20/20) was missing from the list its line-up is picked from. He was in
+  /// the U-21's named squad too, and the U-21 kept him.
+  testWidgets('a boy named for the U-19 leaves the U-21 squad and eleven, and '
+      'the U-19 line-up can pick him', (tester) async {
+    final save = await seedSave(tester);
+    final id = save.careerId;
+    final u21 = TeamId.of(save.nationId, TeamLevel.u21);
+    final u19 = TeamId.of(save.nationId, TeamLevel.u19);
+    final db = save.container.read(appDatabaseProvider);
+    // The U-19 his own, with its own tactic: its line-up can be changed.
+    await tester.runAsync(() async {
+      final teams = save.container.read(youthTeamRepositoryProvider);
+      await teams.save(
+        id,
+        u19,
+        (await teams.setup(id, u19)).copyWith(
+          tacticSource: YouthTacticSource.own,
+        ),
+      );
+    });
+    await pumpRoute(tester, save, '${Routes.callUps}?careerId=$id&team=u19');
+    final scope = scopeOf(tester, CallUpScreen);
+    final pool = scope.read(squadDataProvider(id)).requireValue!.pool;
+    final named = pool.take(18).map((p) => p.id).toSet();
+    final shared = named.take(3).toSet();
+    final others = pool.skip(18).take(15).map((p) => p.id).toSet();
+    expect(others, isNotEmpty);
+    await tester.runAsync(() async {
+      // The U-21 named first, three of the same boys in it and in its
+      // eleven.
+      await DriftSquadRepository(
+        db,
+        team: u21,
+      ).setCallUps(id, {...shared, ...others});
+      await DriftTacticsRepository(db, team: u21).saveTactic(
+        id,
+        Tactic(
+          formation: Formation.f433,
+          lineup: [
+            ...shared,
+            ...others.take(8),
+            for (var i = shared.length + others.take(8).length; i < 11; i++)
+              null,
+          ],
+        ),
+      );
+    });
+    final ok = scope.read(squadServiceProvider).setCallUps(id, named);
+    await settle(tester);
+    await tester.runAsync(() async {
+      expect(await ok, isTrue);
+      expect(await DriftSquadRepository(db, team: u19).callUps(id), named);
+      expect(await DriftSquadRepository(db, team: u21).callUps(id), others);
+      final eleven = (await DriftTacticsRepository(
+        db,
+        team: u21,
+      ).tacticForCareer(id))!.lineup;
+      expect(eleven.take(3), everyElement(isNull));
+      expect(eleven.skip(3).take(8).toSet(), others.take(8).toSet());
+    });
+    // The list the line-up is picked from holds every boy he named.
+    await pumpRoute(tester, save, '${Routes.tactics}?careerId=$id&team=u19');
+    final tactics = scopeOf(tester, TacticsScreen);
+    final data = tactics.read(tacticDataProvider(id)).requireValue!;
+    expect({for (final p in data.pool) p.id}, containsAll(shared));
+  });
+
   testWidgets(
     "a U-21's call-ups state the cycle's birth-year cut-off and why an "
     'over-age man is eligible',
@@ -316,6 +385,12 @@ void main() {
           find.byKey(CallUpScreen.overAgeKey(p.id)),
           p.age >= 21 ? findsOneWidget : findsNothing,
         );
+        if (p.age >= 21) {
+          expect(
+            find.text(enL.callUpYouthOverAge('U-21', '${2026 - p.age}')),
+            findsWidgets,
+          );
+        }
       }
     },
   );

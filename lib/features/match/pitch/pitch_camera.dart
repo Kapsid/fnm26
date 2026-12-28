@@ -6,11 +6,13 @@ import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
+import 'package:fnm/domain/services/match/match_moments.dart';
 import 'package:fnm/domain/services/match/pitch/match_officials.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/features/match/pitch/net_ripple.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
+import 'package:fnm/features/match/pitch/sub_board.dart';
 
 /// How close the Pitch view's camera sits: 1x (the whole ground, the
 /// view's own framing), 2x or 3x, on a phone and on a tablet alike, as
@@ -297,14 +299,19 @@ typedef CameraShot = ({Offset2 aim, double scale});
 /// wider for a long ball (never wider than the whole ground). On a
 /// dangerous attack it pushes in gently ([maxPush] at most over the level:
 /// the ball in or near a box, toward the middle, read a little ahead so
-/// the camera is in as the chance comes) and eases back out after. Pure
+/// the camera is in as the chance comes) and eases back out after; for a
+/// penalty it stands in on the spot and the goal ([penaltyLevel]). Pure
 /// and deterministic: the same script, level and second always make the
 /// same shot.
 class CameraDirector {
   CameraDirector(this.script)
     : _celebrations = _celebrationsOf(script),
+      _penalties = _penaltiesOf(script),
       _var = [
         for (final v in VarCheckShow.of(script)) (v.checkFrom, v.until),
+      ],
+      _subs = [
+        for (final b in SubBoards.of(script)) (b.from, b.to),
       ];
 
   final PitchScript script;
@@ -313,7 +320,63 @@ class CameraDirector {
   /// kick-off, and the scorer's actor index.
   final List<({double from, double to, int? scorer})> _celebrations;
   final List<(double, double)> _var;
+
+  /// Each penalty: from a moment before the kick to just after it lands,
+  /// and where the camera aims (between the spot and the goal).
+  final List<({double from, double to, Offset2 aim})> _penalties;
   int _phase = 0;
+
+  /// How close the camera stands for a penalty, at least: the taker, the
+  /// keeper and the men on the edge of the area in one picture.
+  static const double penaltyLevel = 2.2;
+
+  /// How long before the kick the camera is in for a penalty, and how
+  /// long it stays after (seconds).
+  static const double penaltyBefore = 2.6, penaltyAfter = 1.8;
+
+  static List<({double from, double to, Offset2 aim})> _penaltiesOf(
+    PitchScript script,
+  ) {
+    final out = <({double from, double to, Offset2 aim})>[];
+    for (final w in script.windows) {
+      for (final m in w.moments) {
+        if (m is! ShotMoment || m.origin != ShotOrigin.penalty) continue;
+        double? kick;
+        for (final c in w.cues) {
+          if (c.kind == PitchCueKind.shot && c.playerId == m.shooterId) {
+            kick = c.t;
+            break;
+          }
+        }
+        if (kick == null) continue;
+        final (ball, _) = script.ballAt(kick);
+        final mouth = Offset2(
+          ball.x < PitchDims.length / 2 ? 0 : PitchDims.length,
+          PitchDims.width / 2,
+        );
+        out.add((
+          from: kick - penaltyBefore,
+          to: kick + penaltyAfter,
+          aim: Offset2.lerp(ball, mouth, 0.3),
+        ));
+      }
+    }
+    return out;
+  }
+
+  /// A substitution's stoppage, while its board is up (see [SubBoards]).
+  final List<(double, double)> _subs;
+
+  /// How much of [maxPush] the camera keeps on the board at a change.
+  static const double subPush = 0.6;
+
+  /// Where the camera looks at a change: halfway, by the near touchline
+  /// the substitutes come on from, the fourth official's board and the
+  /// men crossing the line there.
+  static const Offset2 subAim = Offset2(
+    PitchDims.length / 2,
+    PitchDims.width - 8,
+  );
 
   /// The most the camera pushes in over the manager's level on a
   /// dangerous attack (added to the level's magnification).
@@ -406,6 +469,16 @@ class CameraDirector {
     return false;
   }
 
+  /// Whether play is stopped for a change at [t], its board up: the
+  /// camera is on the touchline, not the ball (developer, 2026-12: "focus
+  /// on the substitution at that moment").
+  bool onSub(double t) {
+    for (final (a, b) in _subs) {
+      if (t >= a && t < b) return true;
+    }
+    return false;
+  }
+
   bool _inVar(double t) {
     for (final (a, b) in _var) {
       if (t >= a && t < b) return true;
@@ -422,6 +495,16 @@ class CameraDirector {
       if (i == null) break;
       final (p, _) = script.actorAt(i, t);
       return (aim: _clamp(p), scale: level + maxPush * celebrationPush);
+    }
+    for (final p in _penalties) {
+      if (t < p.from || t >= p.to) continue;
+      return (
+        aim: _clamp(p.aim),
+        scale: math.max(level + maxPush, penaltyLevel),
+      );
+    }
+    if (onSub(t)) {
+      return (aim: _clamp(subAim), scale: level + maxPush * subPush);
     }
     final phases = script.ballPhases;
     if (phases.isEmpty) return (aim: PitchDims.centre, scale: level);

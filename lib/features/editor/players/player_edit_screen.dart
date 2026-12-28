@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/theme/app_colors.dart';
@@ -190,6 +191,10 @@ class PlayerEditForm extends ConsumerStatefulWidget {
   static const Key removeKey = Key('editorPlayer.remove');
   static const Key clubSearchKey = Key('editorPlayer.club.search');
 
+  /// His international history on day one: caps and goals.
+  static const Key capsKey = Key('editorPlayer.caps');
+  static const Key goalsKey = Key('editorPlayer.goals');
+
   /// The traits picker's Random chip.
   static const Key randomTraitsKey = Key('editorPlayer.traits.random');
 
@@ -240,6 +245,13 @@ class PlayerEditForm extends ConsumerStatefulWidget {
 class _PlayerEditFormState extends ConsumerState<PlayerEditForm> {
   final _name = TextEditingController();
   final _nameFocus = FocusNode();
+  final _caps = TextEditingController();
+  final _capsFocus = FocusNode();
+  final _goals = TextEditingController();
+  final _goalsFocus = FocusNode();
+
+  /// One spell of typing in the caps or the goals field: one undo step.
+  Object? _historyRun;
 
   /// The type the chips show: the one last picked here, else the one the
   /// stored attributes were made with ([PlayerBuild.typeOf]).
@@ -283,6 +295,8 @@ class _PlayerEditFormState extends ConsumerState<PlayerEditForm> {
 
   void _fill(PackPlayer p) {
     _name.text = p.name;
+    _caps.text = _countText(p.caps);
+    _goals.text = _countText(p.goals);
     _type = PlayerBuild.typeOf(p.position, p.attributes);
     _wrote = p.attributes;
     _filled = true;
@@ -300,12 +314,66 @@ class _PlayerEditFormState extends ConsumerState<PlayerEditForm> {
       _nameRun = null;
       _edit((p) => SquadEdits.copy(p, name: p.name.trim()), group: run);
     });
+    for (final f in [_capsFocus, _goalsFocus]) {
+      f.addListener(() {
+        if (f.hasFocus || !mounted) return;
+        // Done typing: the field shows what is stored (a number out of
+        // range was never saved).
+        _historyRun = null;
+        final p = _of(ref.read(packEditorProvider(widget.packId)).valueOrNull);
+        if (p != null) setState(() => _syncHistory(p, force: true));
+      });
+    }
+  }
+
+  /// A count as its field shows it: blank for none.
+  static String _countText(int n) => n == 0 ? '' : '$n';
+
+  /// A field's text as a count: blank is none, anything else not a number.
+  static int? _countOf(String text) =>
+      text.trim().isEmpty ? 0 : int.tryParse(text.trim());
+
+  /// The caps and goals fields brought to [p]'s, unless one being typed in
+  /// already reads the same ([force]: even then).
+  void _syncHistory(PackPlayer p, {bool force = false}) {
+    for (final (c, f, n) in [
+      (_caps, _capsFocus, p.caps),
+      (_goals, _goalsFocus, p.goals),
+    ]) {
+      if (!force && f.hasFocus && _countOf(c.text) == n) continue;
+      if (_countOf(c.text) == n && c.text == _countText(n)) continue;
+      final text = _countText(n);
+      c.value = TextEditingValue(
+        text: text,
+        selection: TextSelection.collapsed(offset: text.length),
+      );
+    }
+  }
+
+  /// Stores the caps and goals the fields hold, when both are in range.
+  void _saveHistory() {
+    final caps = _countOf(_caps.text);
+    final goals = _countOf(_goals.text);
+    setState(() {});
+    if (caps == null || caps < 0 || caps > PackRules.capsMax) return;
+    if (goals == null || goals < 0) return;
+    // Fewer caps than the goals need: the caps are kept and the goals cut
+    // to what they hold, unless it is the goals being typed.
+    if (goals > PackRules.goalsMaxFor(caps) && _goalsFocus.hasFocus) return;
+    _edit(
+      (p) => SquadEdits.withHistory(p, caps: caps, goals: goals),
+      group: _historyRun ??= Object(),
+    );
   }
 
   @override
   void dispose() {
     _name.dispose();
     _nameFocus.dispose();
+    _caps.dispose();
+    _capsFocus.dispose();
+    _goals.dispose();
+    _goalsFocus.dispose();
     super.dispose();
   }
 
@@ -422,6 +490,7 @@ class _PlayerEditFormState extends ConsumerState<PlayerEditForm> {
           selection: TextSelection.collapsed(offset: p.name.length),
         );
       }
+      _syncHistory(p);
       if (p.attributes != _wrote) {
         setState(() {
           _type = PlayerBuild.typeOf(p.position, p.attributes);
@@ -454,6 +523,8 @@ class _PlayerEditFormState extends ConsumerState<PlayerEditForm> {
       _positions(l, p, type),
       const SizedBox(height: AppSpacing.lg),
       _clubField(l, pack, p),
+      const SizedBox(height: AppSpacing.lg),
+      _history(l),
     ];
     final howGood = [
       _overall(l, p, overall, type),
@@ -704,6 +775,79 @@ class _PlayerEditFormState extends ConsumerState<PlayerEditForm> {
       ),
     ],
   );
+
+  /// His caps and goals on a career's first day, side by side: the history
+  /// he brings and goes on from.
+  Widget _history(AppLocalizations l) {
+    final caps = _countOf(_caps.text);
+    final goals = _countOf(_goals.text);
+    final capsOk = caps != null && caps >= 0 && caps <= PackRules.capsMax;
+    final goalsMax = PackRules.goalsMaxFor(capsOk ? caps : 0);
+    final goalsOk = goals != null && goals >= 0 && goals <= goalsMax;
+    Widget field(
+      Key key,
+      TextEditingController c,
+      FocusNode f,
+      String label,
+      String? error,
+    ) => TextField(
+      key: key,
+      controller: c,
+      focusNode: f,
+      keyboardType: TextInputType.number,
+      inputFormatters: [
+        FilteringTextInputFormatter.digitsOnly,
+        LengthLimitingTextInputFormatter(3),
+      ],
+      textInputAction: TextInputAction.done,
+      style: AppTypography.bodyLarge.copyWith(color: AppColors.onSurface),
+      onChanged: (_) => _saveHistory(),
+      onSubmitted: (_) => f.unfocus(),
+      decoration: InputDecoration(
+        labelText: label,
+        hintText: '0',
+        errorText: error,
+        errorMaxLines: 2,
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _label(l.editorPlayerHistory),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: field(
+                PlayerEditForm.capsKey,
+                _caps,
+                _capsFocus,
+                l.playerStatCaps,
+                capsOk ? null : l.editorPlayerCapsRange(PackRules.capsMax),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: field(
+                PlayerEditForm.goalsKey,
+                _goals,
+                _goalsFocus,
+                l.playerStatGoals,
+                goalsOk || !capsOk ? null : l.editorPlayerGoalsRange(goalsMax),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          l.editorPlayerHistoryHint,
+          style: AppTypography.bodySmall.copyWith(
+            color: AppColors.onSurfaceVariant,
+          ),
+        ),
+      ],
+    );
+  }
 
   Widget _overall(
     AppLocalizations l,

@@ -103,6 +103,11 @@ class ScheduleGenerator {
     /// instead of drawing [nations] here: Europe's EURO 2028 shape, drawn by
     /// `Euro28.drawGroups`. Null keeps every other draw exactly as it was.
     List<List<int>>? drawnGroups,
+
+    /// Every side meets the others once, not home and away (Oceania's
+    /// groups on the three-round shape, see `OfcQualifying`). Off keeps
+    /// every other draw exactly as it was.
+    bool singleRound = false,
   }) {
     final rng = SeededRng(rngSeed ^ 0x5151A);
     final format = QualificationFormat.forConfederation(confederation);
@@ -118,7 +123,7 @@ class ScheduleGenerator {
 
     // One shared matchday→date map sized to the largest group.
     final maxRounds = groups
-        .map((g) => _roundCount(g.length))
+        .map((g) => _roundCount(g.length) ~/ (singleRound ? 2 : 1))
         .fold(0, (m, r) => r > m ? r : m);
     final dates =
         (windows == null
@@ -150,7 +155,14 @@ class ScheduleGenerator {
           noJuneDates != null && ids.any(noJuneNationIds.contains)
           ? noJuneDates
           : dates;
-      final rounds = balancedHomeAway
+      // A single round is the first leg of the balanced double round: no
+      // side three home or three away running there either.
+      final rounds = singleRound
+          ? (() {
+              final both = balancedDoubleRoundRobin(ids, rng: rng);
+              return both.sublist(0, both.length ~/ 2);
+            })()
+          : balancedHomeAway
           ? balancedDoubleRoundRobin(ids, rng: rng)
           : doubleRoundRobin(ids, rng: rng);
       final fixtures = <GeneratedFixture>[];

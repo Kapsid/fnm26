@@ -13,6 +13,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
+import 'package:fnm/domain/services/competition/ofc_qualifying.dart';
 import 'package:fnm/domain/services/competition/qualification.dart';
 import 'package:fnm/domain/services/competition/wc_playoffs.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
@@ -171,17 +172,21 @@ void main() {
         confederationOf: (i) => confOf[i],
         byConfederation: grouped,
       );
+      // Oceania on the three-round shape (see OfcQualifying): the top two
+      // of each group to its semi-finals.
       List<int> entrantsOf(Confederation conf) => ConfedPlayoffs.entrants(
         conf,
         grouped[conf]!,
         hosts: hostBerths[conf] ?? 0,
+        ofcSemis: conf == oceania,
       );
       final caf = entrantsOf(africa);
       final afc = entrantsOf(asia);
       final ofc = entrantsOf(oceania);
       expect(caf, hasLength(4));
       expect(afc, hasLength(6));
-      expect(ofc, hasLength(2));
+      expect(ofc, hasLength(4));
+      expect(await OfcQualifying.isOn(comp, id, 0), isTrue);
 
       await season.progressForTest(id);
       // Nothing of the World Championship is drawn while the steps run.
@@ -256,7 +261,41 @@ void main() {
       );
       expect(afcGroups.keys.toSet(), {'A', 'B'});
 
-      // Oceania: its two group winners.
+      // Oceania: the top two of each group, winners against the other
+      // group's runners-up, at the Oceania Cup's host.
+      final ofcSemis = await fixturesOf(
+        id,
+        kind,
+        round: ConfedPlayoffs.ofcSemi,
+        confederation: oceania,
+      );
+      final ofcGroups = grouped[oceania]!;
+      expect(ofcGroups, hasLength(2));
+      expect(
+        {for (final f in ofcSemis) (f.homeNationId, f.awayNationId)},
+        {
+          (ofcGroups[0][0].nationId, ofcGroups[1][1].nationId),
+          (ofcGroups[1][0].nationId, ofcGroups[0][1].nationId),
+        },
+      );
+      for (final f in ofcSemis) {
+        expect(f.date.year, wcYear - 1);
+        expect(f.date.month, 11);
+      }
+      expect(
+        await fixturesOf(
+          id,
+          kind,
+          round: ConfedPlayoffs.ofcFinal,
+          confederation: oceania,
+        ),
+        isEmpty,
+      );
+
+      // Round one in: Africa's final, Oceania's and both legs of Asia's
+      // fifth round.
+      await play([...cafSemis, ...afc4, ...ofcSemis]);
+      await season.progressForTest(id);
       final ofcFinal = await fixturesOf(
         id,
         kind,
@@ -264,14 +303,12 @@ void main() {
         confederation: oceania,
       );
       expect(ofcFinal, hasLength(1));
-      expect({
-        ofcFinal.single.homeNationId,
-        ofcFinal.single.awayNationId,
-      }, ofc.toSet());
-
-      // Round one in: Africa's final and both legs of Asia's fifth round.
-      await play([...cafSemis, ...afc4, ...ofcFinal]);
-      await season.progressForTest(id);
+      expect(
+        {ofcFinal.single.homeNationId, ofcFinal.single.awayNationId},
+        {
+          for (final f in ofcSemis) better(f.homeNationId, f.awayNationId),
+        },
+      );
       expect(
         await comp.drawSlots(id, 0, CompetitionKind.worldCupFinals),
         isEmpty,
@@ -327,7 +364,7 @@ void main() {
       // The underdog wins the first leg 2-0 at home and loses 3-0 away: the
       // favourite through on aggregate.
       await score(leg1.single.id, 2, 0);
-      await play(cafFinal);
+      await play([...cafFinal, ...ofcFinal]);
       await season.progressForTest(id);
       expect(
         await comp.drawSlots(id, 0, CompetitionKind.worldCupFinals),

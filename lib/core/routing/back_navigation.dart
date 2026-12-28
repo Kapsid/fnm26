@@ -60,6 +60,7 @@ const Set<String> _stayPut = {
   Routes.qualifyingDraw,
   Routes.continentalDraw,
   Routes.nationsCupDraw,
+  Routes.summerGamesDraw,
   Routes.cycleRollover,
   Routes.tournamentKickoff,
 };
@@ -74,6 +75,7 @@ const Map<String, String> _inSaveParents = {
   Routes.cup: Routes.tournaments,
   Routes.continental: Routes.tournaments,
   Routes.continentalClash: Routes.tournaments,
+  Routes.summerGames: Routes.tournaments,
   Routes.regionalCup: Routes.tournaments,
   Routes.nationsCup: Routes.tournaments,
   Routes.nationVitrine: Routes.ranking,
@@ -82,6 +84,8 @@ const Map<String, String> _inSaveParents = {
   Routes.headToHead: Routes.records,
   Routes.h2hMeetings: Routes.headToHead,
   Routes.hostBid: Routes.cycleRollover,
+  // Reached from the finances' Hosting card (or the rollover).
+  Routes.regionalBid: Routes.finances,
   // Reached from the budget and from the finances; the finances are always
   // there to land on.
   Routes.stadiums: Routes.finances,

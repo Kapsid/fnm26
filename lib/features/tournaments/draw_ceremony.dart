@@ -80,8 +80,15 @@ class DrawCeremony extends StatefulWidget {
     this.placeholders = const {},
     this.placeholderSeeds = const {},
     this.guestIds = const {},
+    this.onHighlightDrawn,
     super.key,
   });
+
+  /// Called once, after the frame, when the [highlightNationId]'s ball has
+  /// been drawn into its group (one ball at a time, a pot, all, or a skip).
+  /// A screen that names the manager's group waits for this, so it never
+  /// gives the group away before its ball is out.
+  final VoidCallback? onHighlightDrawn;
 
   /// Invited guests of another confederation's championship (the South
   /// America Cup's, see `SouthAmericaCup`): tagged in the groups.
@@ -224,6 +231,22 @@ class DrawCeremonyState extends State<DrawCeremony> {
         _steps.skip(from).take(target - from).any((s) => s.nationId == own)) {
       HapticFeedback.heavyImpact();
     }
+    _notifyHighlight();
+  }
+
+  bool _highlightNotified = false;
+
+  /// Tells [DrawCeremony.onHighlightDrawn] once the highlighted ball is out.
+  void _notifyHighlight() {
+    final own = widget.highlightNationId;
+    if (_highlightNotified || own == null) return;
+    if (!_steps.take(_revealed).any((s) => s.nationId == own)) return;
+    _highlightNotified = true;
+    final cb = widget.onHighlightDrawn;
+    if (cb == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) cb();
+    });
   }
 
   @override
@@ -253,6 +276,7 @@ class DrawCeremonyState extends State<DrawCeremony> {
       _revealed = _steps.length;
       _auto = false;
     });
+    _notifyHighlight();
   }
 
   String _code(int id) => widget.placeholders.containsKey(id)

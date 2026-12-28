@@ -16,14 +16,13 @@ import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/features/federation/budget_setup_screen.dart';
-import 'package:fnm/features/federation/stadiums2/venue_choice_screen.dart'
-    show HomeVenueCard;
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/hub/schedule_screen.dart';
 import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/match/live_match_season.dart';
 import 'package:fnm/features/match/match_preview_screen.dart';
+import 'package:fnm/features/match/match_venue_card.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/match_screen.dart';
 import 'package:fnm/features/squad/youth_competition_screen.dart';
@@ -464,7 +463,7 @@ void main() {
       }
       expect(find.byKey(MatchPreviewScreen.opponentKey), findsOneWidget);
       expect(find.byKey(MatchPreviewScreen.headToHeadKey), findsOneWidget);
-      expect(find.byType(HomeVenueCard), findsNothing);
+      expect(find.byKey(MatchVenueCard.changeKey), findsNothing);
       expect(find.textContaining('${opp.name} U-21'), findsWidgets);
       final scope = ProviderScope.containerOf(
         tester.element(find.byType(MatchPreviewScreen)),

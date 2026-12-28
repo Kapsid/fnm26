@@ -105,8 +105,16 @@ void main() {
     expect(await comp.hasWatchedDraw(id, 0, marker), isTrue);
     final world = await repo.forCareer(id);
     final base = await repo.all();
-    expect(world, hasLength(base.length + 1));
-    expect(world.map((n) => n.id).toSet(), {...base.map((n) => n.id), belarus});
+    // Belarus, and North America's six associates (see AssociateNations).
+    expect(
+      world,
+      hasLength(base.length + 1 + DormantNations.associates.length),
+    );
+    expect(world.map((n) => n.id).toSet(), {
+      ...base.map((n) => n.id),
+      belarus,
+      ...DormantNations.associates,
+    });
     expect(
       world.where((n) => n.confederation == Confederation.europe),
       hasLength(54),
@@ -182,7 +190,7 @@ void main() {
       final cycle = career.cyclePointer;
       await CareerService.buildWorldCupQualifying(
         comp: c.read(competitionRepositoryProvider),
-        nations: await c.read(nationRepositoryProvider).forCareer(id),
+        world: await c.read(nationRepositoryProvider).forCareer(id),
         careerId: id,
         nationId: career.nationId,
         rngSeed: career.rngSeed,

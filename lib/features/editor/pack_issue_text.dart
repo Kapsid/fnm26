@@ -230,6 +230,12 @@ PackIssueText _badField(
         'club' => nameProblem(player?.club ?? ''),
         'attributes' => l.editorIssueRating(name),
         'potential' => l.editorIssuePotential(name),
+        'caps' || 'goals' => l.editorIssueHistory(
+          name,
+          PackRules.capsMax,
+          PackRules.goalsMax,
+          PackRules.goalsPerCapMax,
+        ),
         _ => l.editorIssueValue,
       };
       return (

@@ -97,9 +97,12 @@ void main() {
       expect(ties.any((t) => t.upper == third), isFalse);
     }
     // The cross-group ranking of the fourths, best first.
-    expect([
-      for (final s in NationsCup.bottomRanking(tables, 2)) s.nationId,
-    ], [303, 313, 323, 333]);
+    expect(
+      [
+        for (final s in NationsCup.bottomRanking(tables, 2)) s.nationId,
+      ],
+      [303, 313, 323, 333],
+    );
     expect(NationsCup.bottomRanking(tables, 3), isEmpty);
 
     // The ladder: D's winners up, the worst two fourths down, the play-offs

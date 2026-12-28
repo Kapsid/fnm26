@@ -3465,11 +3465,15 @@ class MatchEngine {
   /// (2026-11-12): about 8% of shots from the six-yard area, 50% from the
   /// rest of the box and 42% from outside it, the closer ones going in far
   /// more often. A goal is in the six-yard area 27% of the time, elsewhere
-  /// in the box 61%, from outside it 12% (9% its edge, 3% distance); the
-  /// picture loses a few box finishes to strikes a stride short of it, so
-  /// it shows about one goal in five from outside. A miss is 5% six-yard
-  /// area, 47% box, 27% edge, 21% distance. A long shot still goes in now
-  /// and then; a tap-in is no longer as rare as a 30-yarder.
+  /// in the box 61%, from outside it 12% (9% its edge, 3% distance). The
+  /// picture draws them there too: since 1.2.3 (player report, "very often
+  /// goals from long range") a goal is no longer struck from wherever its
+  /// scorer stood when it fell due, and of every non-penalty goal it shows
+  /// about 82% in the box, 9% from just outside and 9% from distance, a
+  /// third of those direct free kicks (`goal_location_mix_test`). A miss
+  /// is 5% six-yard area, 47% box, 27% edge, 21% distance. A long shot
+  /// still goes in now and then; a tap-in is no longer as rare as a
+  /// 30-yarder.
   ///
   /// [xg] tilts it a little: placed on its measured range (2026-11-05,
   /// 3000 matches of the baseline pairs, about 47,000 shots), [_lowXg] (p5)

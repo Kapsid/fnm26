@@ -34,6 +34,7 @@ import 'package:fnm/features/match/match_screen.dart';
 import 'package:fnm/features/match/pitch/pitch_match_view.dart';
 import 'package:fnm/features/match/pitch/pitch_mode_controller.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
+import 'package:fnm/features/match/pitch/pitch_replay.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -446,6 +447,44 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
     expect(_playing(tester), isTrue);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+  });
+
+  testWidgets('a goal watched in the 3D window is not replayed in 2D too', (
+    tester,
+  ) async {
+    final rig = _Rig();
+    await _pump(
+      tester,
+      rig: rig,
+      desktop: true,
+      prefs: {kMatch3dViewPrefKey: '3d', kAutoReplayPrefsKey: 'chances'},
+    );
+    await _until(tester, () => _panel(tester).state == Match3dState.live);
+    await _until(tester, () => _ready(tester) && _playing(tester));
+    final screen = _screen(tester);
+    final m = ReplayMoment.of(
+      screen.pitchMode.playback!,
+    ).firstWhere((m) => m.goal != null);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    screen.seekPitch(Duration(microseconds: ((m.at - 1) * 1e6).round()));
+    // Offered, but play goes on well past the goal with no replay started.
+    var replayed = false;
+    await _until(tester, () {
+      replayed |= screen.replays.replaying;
+      final t = screen.pitchMode.clock!.value.inMicroseconds / 1e6;
+      return replayed || t > m.to + 2;
+    });
+    expect(replayed, isFalse);
+
+    // One he asks for plays through with the 3D window in front, and the
+    // match goes on after it.
+    expect(screen.replays.start(m), isTrue);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    await _until(tester, () => !screen.replays.replaying);
+    await _until(tester, () => _playing(tester));
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pump();
   });

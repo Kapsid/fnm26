@@ -231,6 +231,21 @@ abstract final class NationIdentity {
       pedigree: 3,
     ),
     'CUW': (nickname: 'Blue Stars', style: NationStyle.balanced, pedigree: 3),
+    // North America's associates (see DormantNations.guadeloupeId).
+    'GLP': (nickname: 'Gwada Boys', style: NationStyle.balanced, pedigree: 4),
+    'MTQ': (nickname: 'Matinino', style: NationStyle.balanced, pedigree: 4),
+    'GUF': (nickname: 'Yana Dòkò', style: NationStyle.direct, pedigree: 4),
+    'SMN': (
+      nickname: 'Friendly Islanders',
+      style: NationStyle.defensive,
+      pedigree: 5,
+    ),
+    'SXM': (
+      nickname: 'The Soualigans',
+      style: NationStyle.defensive,
+      pedigree: 5,
+    ),
+    'BOE': (nickname: 'Flamingos', style: NationStyle.defensive, pedigree: 5),
     'SLV': (nickname: 'La Selecta', style: NationStyle.balanced, pedigree: 3),
     'GRN': (nickname: 'Spice Boyz', style: NationStyle.balanced, pedigree: 3),
     'GUA': (nickname: 'Los Chapines', style: NationStyle.balanced, pedigree: 3),
@@ -473,6 +488,20 @@ abstract final class NationIdentity {
     'SIB': (
       nickname: 'The Snow Leopards',
       style: NationStyle.defensive,
+      pedigree: 4,
+    ),
+    // Kiribati, a dormant nation: the atolls' amateurs, who sit deep and
+    // run the ball out on the break like a canoe on the swell.
+    'KIR': (
+      nickname: 'The Frigatebirds',
+      style: NationStyle.defensive,
+      pedigree: 5,
+    ),
+    // Bali, a dormant nation: the island's quick, small footballers, who
+    // keep the ball on the ground and dance round a tackle like a barong.
+    'BAL': (
+      nickname: 'The Barongs',
+      style: NationStyle.flair,
       pedigree: 4,
     ),
     'PNG': (nickname: 'Kapuls', style: NationStyle.balanced, pedigree: 3),

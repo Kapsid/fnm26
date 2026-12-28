@@ -412,7 +412,11 @@ class _RefusingService extends NationalStadiumService {
   _RefusingService(super.ref);
 
   @override
-  Future<bool> upgrade(int careerId, StadiumRef stadium) async => false;
+  Future<bool> upgrade(
+    int careerId,
+    StadiumRef stadium, {
+    int? seats,
+  }) async => false;
 
   @override
   Future<bool> downsize(int careerId, StadiumRef stadium) async => false;

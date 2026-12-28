@@ -27,7 +27,6 @@ import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/l10n/app_localizations.dart';
-import 'package:intl/intl.dart';
 
 /// Every string a stored message can be made of.
 ///
@@ -190,6 +189,7 @@ enum MsgKey {
   newsRegionalSeededBody,
   newsRegionalWonTitle,
   newsRegionalWonBody,
+  newsRegionalWonTableBody,
   newsRegionalTieTitle,
   newsRegionalTieBody,
   newsEuroPlayoffPathTitle,
@@ -211,6 +211,11 @@ enum MsgKey {
   newsAfcFifthRoundBody,
   newsOfcFinalTitle,
   newsOfcFinalBody,
+  newsOfcPrelimTitle,
+  newsOfcPrelimBody,
+  newsOfcPrelimFinalBody,
+  newsOfcSemiTitle,
+  newsOfcSemiBody,
   newsNcPromotedTitle,
   newsNcPromotedBody,
   newsNcRelegatedTitle,
@@ -221,6 +226,9 @@ enum MsgKey {
   newsNcPlayoffBody,
   newsNaQfTitle,
   newsNaQfBody,
+  newsNaQfNovemberBody,
+  newsNaPlayInTitle,
+  newsNaPlayInBody,
   newsNaPrelimTitle,
   newsNaPrelimBody,
   newsNcPlayoffWonTitle,
@@ -239,6 +247,9 @@ enum MsgKey {
   newsPotyYoungSuffix,
   newsGalaOwnTitle,
   newsGalaOwnBody,
+  newsMoyTitle,
+  newsMoyBody,
+  newsMoyOwnBody,
   newsWatchTitle,
   newsWatchJump,
   newsWatchBand,
@@ -436,6 +447,13 @@ enum MsgKey {
   compYouthU21,
   compYouthU19,
   compWorldU20,
+  compSummerGames,
+  summerGamesGold,
+  summerGamesSilver,
+  summerGamesBronze,
+  msgSummerGamesMedalsTitle,
+  msgSummerGamesOwnMedalTitle,
+  msgSummerGamesMedalsBody,
   youthInjuryTitle,
   youthInjuryBody,
   warmUpOfferMsgTitle,
@@ -481,6 +499,10 @@ enum MsgKey {
   msgSaCupInviteWithdrawnBody,
   msgSiberiaTripTitle,
   msgSiberiaTripBody,
+  regionalBidWonBody,
+  regionalBidWonJointBody,
+  regionalHostIncomeTitle,
+  regionalHostIncomeBody,
 }
 
 /// The words for one [MsgText], in the language of [l].
@@ -747,6 +769,7 @@ String _renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.newsRegionalSeededBody => l.newsRegionalSeededBody(s(0), s(1)),
     MsgKey.newsRegionalWonTitle => l.newsRegionalWonTitle(s(0)),
     MsgKey.newsRegionalWonBody => l.newsRegionalWonBody(s(0), s(1), s(2)),
+    MsgKey.newsRegionalWonTableBody => l.newsRegionalWonTableBody(s(0), s(1)),
     MsgKey.newsRegionalTieTitle => l.newsRegionalTieTitle(s(0)),
     MsgKey.newsRegionalTieBody => l.newsRegionalTieBody(s(0), s(1)),
     MsgKey.newsEuroPlayoffPathTitle => l.newsEuroPlayoffPathTitle(s(0), s(1)),
@@ -768,6 +791,11 @@ String _renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.newsAfcFifthRoundBody => l.newsAfcFifthRoundBody,
     MsgKey.newsOfcFinalTitle => l.newsOfcFinalTitle(s(0)),
     MsgKey.newsOfcFinalBody => l.newsOfcFinalBody,
+    MsgKey.newsOfcPrelimTitle => l.newsOfcPrelimTitle(s(0)),
+    MsgKey.newsOfcPrelimBody => l.newsOfcPrelimBody,
+    MsgKey.newsOfcPrelimFinalBody => l.newsOfcPrelimFinalBody,
+    MsgKey.newsOfcSemiTitle => l.newsOfcSemiTitle(s(0)),
+    MsgKey.newsOfcSemiBody => l.newsOfcSemiBody,
     MsgKey.newsNcPromotedTitle => l.newsNcPromotedTitle(s(0)),
     MsgKey.newsNcPromotedBody => l.newsNcPromotedBody(s(0)),
     MsgKey.newsNcRelegatedTitle => l.newsNcRelegatedTitle(s(0)),
@@ -778,6 +806,9 @@ String _renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.newsNcPlayoffBody => l.newsNcPlayoffBody(s(0), s(1), s(2)),
     MsgKey.newsNaQfTitle => l.newsNaQfTitle(s(0), s(1)),
     MsgKey.newsNaQfBody => l.newsNaQfBody(s(0), s(1)),
+    MsgKey.newsNaQfNovemberBody => l.newsNaQfNovemberBody(s(0), s(1)),
+    MsgKey.newsNaPlayInTitle => l.newsNaPlayInTitle(s(0), s(1)),
+    MsgKey.newsNaPlayInBody => l.newsNaPlayInBody(s(0), s(1)),
     MsgKey.newsNaPrelimTitle => l.newsNaPrelimTitle(s(0)),
     MsgKey.newsNaPrelimBody => l.newsNaPrelimBody(s(0), s(1)),
     MsgKey.newsNcPlayoffWonTitle => l.newsNcPlayoffWonTitle(s(0)),
@@ -796,6 +827,9 @@ String _renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.newsPotyYoungSuffix => l.newsPotyYoungSuffix(s(0)),
     MsgKey.newsGalaOwnTitle => l.newsGalaOwnTitle(n(0)),
     MsgKey.newsGalaOwnBody => l.newsGalaOwnBody(s(0)),
+    MsgKey.newsMoyTitle => l.newsMoyTitle(n(0)),
+    MsgKey.newsMoyBody => l.newsMoyBody(s(0), s(1), n(2)),
+    MsgKey.newsMoyOwnBody => l.newsMoyOwnBody(n(0)),
     MsgKey.newsWatchTitle => l.newsWatchTitle(n(0)),
     MsgKey.newsWatchJump => l.newsWatchJump(s(0), n(1), n(2)),
     MsgKey.newsYouthTitle1 => l.newsYouthTitle1(s(0), s(1)),
@@ -1049,6 +1083,21 @@ String _renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.compYouthU21 => l.compYouthU21,
     MsgKey.compYouthU19 => l.compYouthU19,
     MsgKey.compWorldU20 => l.compWorldU20,
+    MsgKey.compSummerGames => l.compSummerGames,
+    MsgKey.summerGamesGold => l.summerGamesGold,
+    MsgKey.summerGamesSilver => l.summerGamesSilver,
+    MsgKey.summerGamesBronze => l.summerGamesBronze,
+    MsgKey.msgSummerGamesMedalsTitle => l.msgSummerGamesMedalsTitle(s(0)),
+    MsgKey.msgSummerGamesOwnMedalTitle => l.msgSummerGamesOwnMedalTitle(
+      s(0),
+      s(1),
+      s(2),
+    ),
+    MsgKey.msgSummerGamesMedalsBody => l.msgSummerGamesMedalsBody(
+      s(0),
+      s(1),
+      s(2),
+    ),
     MsgKey.msgStadiumEmptyTitle => l.msgStadiumEmptyTitle(s(0)),
     MsgKey.msgStadiumEmptyBody => l.msgStadiumEmptyBody(s(0), n(1)),
     MsgKey.msgStadiumMovedTitle => l.msgStadiumMovedTitle(s(0)),
@@ -1057,6 +1106,10 @@ String _renderMsgKey(AppLocalizations l, MsgText text) {
     MsgKey.youthInjuryBody => l.youthInjuryBody(s(0), s(1), n(2)),
     MsgKey.msgSiberiaTripTitle => l.msgSiberiaTripTitle(n(0)),
     MsgKey.msgSiberiaTripBody => l.msgSiberiaTripBody(s(0), n(1)),
+    MsgKey.regionalBidWonBody => l.regionalBidWonBody(s(0)),
+    MsgKey.regionalBidWonJointBody => l.regionalBidWonJointBody(s(0), s(1)),
+    MsgKey.regionalHostIncomeTitle => l.regionalHostIncomeTitle(s(0), n(1)),
+    MsgKey.regionalHostIncomeBody => l.regionalHostIncomeBody(n(0), s(1)),
   };
 }
 
@@ -1143,15 +1196,14 @@ String renderMsgPart(AppLocalizations l, MsgPart part) => switch (part) {
 /// [date] as a short day and month in [l]'s language, as `AppDate.dayMonth`
 /// writes it on the screens (a message is read without a `BuildContext`).
 String _msgDay(AppLocalizations l, DateTime date) {
-  AppDate.westernDigits();
   // The date symbols are loaded with the app's localizations
   // (`GlobalMaterialLocalizations.delegate`); a message written before they
   // are (a background step, a test) falls back to the day and month in
-  // figures, which every reader reads.
+  // figures, which every reader reads. Both follow the Date format setting.
   try {
-    return DateFormat.MMMd(l.localeName).format(date);
+    return AppDate.dayMonthIn(l.localeName, date);
   } on Object {
-    return '${date.day}/${date.month}';
+    return AppDate.dayMonthNumericIn(l.localeName, date);
   }
 }
 
@@ -1169,14 +1221,19 @@ MsgKey stageMsgKey(String round) => switch (round) {
   'SF' ||
   'CSF' ||
   'NSF' ||
+  'NBSF' ||
+  'NCSF' ||
   'EPSF' ||
   'UPSF' ||
   'ICSF' ||
-  'AFSF' => MsgKey.finishSemiFinals,
-  '3RD' || 'C3RD' => MsgKey.hubStageThirdPlace,
+  'AFSF' ||
+  'OSF' => MsgKey.finishSemiFinals,
+  '3RD' || 'C3RD' || 'N3RD' || 'NB3RD' || 'NC3RD' => MsgKey.hubStageThirdPlace,
   'FINAL' ||
   'CFINAL' ||
   'NFINAL' ||
+  'NBFINAL' ||
+  'NCFINAL' ||
   'EPFINAL' ||
   'UPFINAL' ||
   'ICFINAL' ||

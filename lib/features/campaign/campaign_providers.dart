@@ -19,6 +19,7 @@ import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
+import 'package:fnm/domain/services/federation/federation_finance.dart';
 import 'package:fnm/domain/services/nation/dormant_nations.dart';
 import 'package:fnm/domain/services/player/golden_generation.dart';
 import 'package:fnm/domain/services/player/selection_age_cap.dart';
@@ -156,8 +157,12 @@ bool countsAsSave(CampaignTag? tag) => tag == null || tag.moved;
 /// read only for a [CampaignGoal.titleTreble] and null for every other goal.
 /// `reached` is the grade the run stands at now, settled or not; `stars` only
 /// takes it at the verdict. `milestones` are the firsts of a run graded by
-/// [CampaignGoal.pointThenWinThenFinalRound] (see [campaignMilestones]),
-/// null for every other goal.
+/// [CampaignGoal.pointThenWinThenFinalRound] or
+/// [CampaignGoal.firstWinThenContinentalThenKnockout] (see
+/// [campaignMilestones]), null for every other goal. `regionalTitles` are
+/// the years the nation won [CampaignDef.regionalCup] within the campaign's
+/// cycles (read only for a [CampaignGoal.regionalThenWorldThenContinental],
+/// empty for every other goal).
 typedef CampaignProgress = ({
   CampaignDef def,
   bool settled,
@@ -174,6 +179,7 @@ typedef CampaignProgress = ({
   List<({int ordinal, bool over})> worldRuns,
   ({int ordinal, bool over})? nationsCupRun,
   CampaignMilestones? milestones,
+  Set<int> regionalTitles,
 });
 
 /// A side from nowhere's firsts, across every cycle of its run so far, in
@@ -193,6 +199,9 @@ typedef CampaignMilestones = ({
 /// play-off. A World Championship finals place counts too (see
 /// [campaignMilestones]).
 const Set<String> campaignFinalRoundRounds = {
+  // The three-round shape's last round opens with its semi-finals (see
+  // `OfcQualifying`).
+  ConfedPlayoffs.ofcSemi,
   ConfedPlayoffs.ofcFinal,
   'ICSF',
   'ICFINAL',
@@ -360,7 +369,8 @@ campaignProgressProvider = FutureProvider.autoDispose
           def.goal == CampaignGoal.titleTreble ||
           def.goal == CampaignGoal.hostOutOfGroupThenQuarterThenSemi ||
           def.goal == CampaignGoal.qualifyWorldThenSemiThenTitle ||
-          def.goal == CampaignGoal.outOfGroupThenWorldThenKnockout;
+          def.goal == CampaignGoal.outOfGroupThenWorldThenKnockout ||
+          def.goal == CampaignGoal.regionalThenWorldThenContinental;
       final cycleRuns = <({int ordinal, bool over})>[];
       final worldRuns = <({int ordinal, bool over})>[];
       // Read once: a century-long campaign has up to 24 past cycles.
@@ -442,7 +452,9 @@ campaignProgressProvider = FutureProvider.autoDispose
 
       // A side from nowhere's firsts, across the campaign's cycles: read only
       // for the goal that asks them.
-      final milestones = def.goal == CampaignGoal.pointThenWinThenFinalRound
+      final milestones =
+          def.goal == CampaignGoal.pointThenWinThenFinalRound ||
+              def.goal == CampaignGoal.firstWinThenContinentalThenKnockout
           ? campaignMilestones(
               await campaignSpanFixtures(
                 comp,
@@ -454,6 +466,22 @@ campaignProgressProvider = FutureProvider.autoDispose
               def.nationId,
             )
           : null;
+
+      // The regional cup's titles within the campaign's cycles: read only for
+      // the goal that asks them. A December cup of a World Championship year
+      // is filed under the cycle after it, as every trophy reader files it.
+      final regionalTitles = <int>{};
+      if (def.goal == CampaignGoal.regionalThenWorldThenContinental &&
+          def.regionalCup != null) {
+        for (final h in await comp.honours(careerId)) {
+          if (h.competition == def.regionalCup &&
+              h.championId == def.nationId &&
+              CareerService.isOwnHonourYear(h.year) &&
+              CareerService.honourCycle(h.competition, h.year) < def.cycles) {
+            regionalTitles.add(h.year);
+          }
+        }
+      }
 
       final aboveRival =
           myPosition != null &&
@@ -515,6 +543,17 @@ campaignProgressProvider = FutureProvider.autoDispose
               .map((r) => r.ordinal)
               .reduce((a, b) => a > b ? a : b),
         ),
+        CampaignGoal.firstWinThenContinentalThenKnockout =>
+          firstWinThenContinentalThenKnockoutStars(
+            won: milestones!.win,
+            bestContinental: bestOrdinal,
+          ),
+        CampaignGoal.regionalThenWorldThenContinental =>
+          regionalThenWorldThenContinentalStars(
+            wonRegional: regionalTitles.isNotEmpty,
+            qualifiedWorld: worldRuns.any((r) => r.ordinal >= 2),
+            wonContinental: cycleRuns.any((r) => r.ordinal >= 7),
+          ),
       };
       var settled = switch (def.goal) {
         CampaignGoal.qualifyContinental => run.over,
@@ -561,6 +600,10 @@ campaignProgressProvider = FutureProvider.autoDispose
         CampaignGoal.pointThenWinThenFinalRound => reached == 3,
         // The knockouts of a World Championship end the long road.
         CampaignGoal.outOfGroupThenWorldThenKnockout => reached == 3,
+        // Out of the group at the Oceania Cup ends the Frigatebirds' run.
+        CampaignGoal.firstWinThenContinentalThenKnockout => reached == 3,
+        // The Asian title ends Island of the Gods' run.
+        CampaignGoal.regionalThenWorldThenContinental => reached == 3,
       };
       // A cycle is over. At the end of the campaign's LAST cycle whatever is
       // still open is judged as it stands; at the end of any cycle a manager
@@ -600,6 +643,7 @@ campaignProgressProvider = FutureProvider.autoDispose
         worldRuns: worldRuns,
         nationsCupRun: nationsCupRun,
         milestones: milestones,
+        regionalTitles: regionalTitles,
       );
     });
 
@@ -657,7 +701,7 @@ Future<({int ordinal, bool over})> campaignNationsCupRun({
     if (f.round != 'NFINAL' || !f.hasResult) continue;
     return (ordinal: campaignNationWon(f, nationId) ? 7 : 6, over: true);
   }
-  const knockouts = {'NR16', 'NQF', 'NSF', 'NFINAL'};
+  const knockouts = {'NR16', 'NQF', 'NSF', 'N3RD', 'NFINAL'};
   final ties = [
     for (final f in fixtures)
       if (knockouts.contains(f.round)) f,
@@ -917,6 +961,31 @@ class CampaignService {
       if (def.friendlyNationId case final opponent?) {
         await _bookOpeningFriendly(career, opponent);
       }
+      // A designed start for the federation (Bali's investors): its
+      // buildings, as money kept up before the first cycle, so each fades
+      // like any other when left unfunded, and its opening balance.
+      if (def.startingBuildingLevels.isNotEmpty) {
+        final repo = _ref.read(careerRepositoryProvider);
+        final before = await repo.investment(
+          career.id,
+          FederationBuildings.startingCycle,
+        );
+        int at(Department d, int kept) =>
+            switch (def.startingBuildingLevels[d]) {
+              final level? => FederationBuildings.startingEurosAt(level),
+              null => kept,
+            };
+        await repo.setInvestment(career.id, FederationBuildings.startingCycle, (
+          youth: at(Department.youth, before.youth),
+          commercial: at(Department.commercial, before.commercial),
+          medical: at(Department.medical, before.medical),
+          naturalization: at(Department.naturalization, before.naturalization),
+          boardRelations: at(Department.boardRelations, before.boardRelations),
+        ));
+      }
+      if (def.startingBudget case final budget?) {
+        await _ref.read(careerRepositoryProvider).setBudget(career.id, budget);
+      }
       if (def.goldenGeneration) {
         // From here every read of the nation's players in this run is the
         // cohort (see GoldenGeneration). The repository keeps only a yes, so
@@ -975,6 +1044,8 @@ class CampaignService {
       await _ref.read(careerServiceProvider).delete(career.id);
       rethrow;
     }
+    // The list's New badge goes once the campaign has been started.
+    await _ref.read(campaignRecordStoreProvider).markStarted(def.id);
     _ref
       ..invalidate(savesProvider)
       ..invalidate(campaignRunsProvider);

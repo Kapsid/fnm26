@@ -262,14 +262,14 @@ void main() {
       for (final id in [14, 20, 50]) {
         final total = NationalStadiums.incomeOf(_estate(id), id);
         expect(total, greaterThan(topGrant * 0.05), reason: '$id');
-        // The cap holds the whole to a tenth of the grant.
+        // The cap holds the whole to a fifth of the grant (1.2.3).
         expect(
           NationalStadiums.cappedToGrant(total, topGrant.round()),
-          lessThanOrEqualTo(topGrant * 0.10),
+          lessThanOrEqualTo(topGrant * NationalStadiums.maxGrantShare),
           reason: '$id',
         );
       }
-      expect(NationalStadiums.cappedToGrant(1717000, 16200000), 1620000);
+      expect(NationalStadiums.cappedToGrant(3517000, 16200000), 3240000);
       expect(NationalStadiums.cappedToGrant(500000, 16200000), 500000);
       // A microstate's estate earns tens of thousands.
       expect(NationalStadiums.incomeOf(_estate(2), 2), lessThan(60000));

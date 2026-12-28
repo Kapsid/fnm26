@@ -447,11 +447,10 @@ void main() {
       final cycle = await comp.cycleFixtures(id, 0);
       final lastQualifier = [
         for (final f in cycle.fixtures)
-          if (cycle.competitions[f.competitionId]
-              case (
-                kind: CompetitionKind.continentalQualifying,
-                confederation: europe,
-              ))
+          if (cycle.competitions[f.competitionId] case (
+            kind: CompetitionKind.continentalQualifying,
+            confederation: europe,
+          ))
             f.date,
       ].reduce((a, b) => a.isAfter(b) ? a : b);
       expect(drawnOn, lastQualifier);
@@ -472,7 +471,8 @@ void main() {
       // 104 before every background XI kept to its lines, 110 before the
       // 1.1.5 pace of the match, 113 before the 1.2.0 world: on 113 it
       // is in no path.
-      () => entrantStory(118, 24, euro28: false),
+      // Seed 10 since the world of 2026-12-27 (118 until then).
+      () => entrantStory(10, 24, euro28: false),
       timeout: const Timeout(Duration(minutes: 30)),
     );
     test(
@@ -491,7 +491,9 @@ void main() {
       // XI kept to its lines; seed 70 and the 16th since, seed 127 since
       // the 1.1.5 pace of the match; seed 45 and the 22nd since the 1.1.4
       // Faroe Islands squad; the 24th since the 1.2.0 world: the 22nd loses
-      // its path final.)
+      // its path final; seed 91 since the 2026-12 fatigue nerf: on 45 the
+      // 24th loses its path final.)
+      // Seed 45 since the world of 2026-12-27 (91 until then).
       () => entrantStory(45, 24, euro28: true, ties: false),
       timeout: const Timeout(Duration(minutes: 30)),
     );
@@ -501,8 +503,10 @@ void main() {
       // openness blend; seed 23 and the 24th European before every
       // background XI kept to its lines; seed 31 before the 1.1.5 pace of
       // the match; seed 42 before the 1.1.4 Faroe Islands squad; seed 25
-      // since the 1.2.0 world: on 23 the 18th loses its tie.)
-      () => entrantStory(25, 18, euro28: true, ties: true),
+      // since the 1.2.0 world: on 23 the 18th loses its tie; seed 35 since
+      // the 2026-12 fatigue nerf: on 25 the 18th loses its tie.)
+      // Seed 1 since the world of 2026-12-27 (35 until then).
+      () => entrantStory(1, 18, euro28: true, ties: true),
       timeout: const Timeout(Duration(minutes: 30)),
     );
     test(

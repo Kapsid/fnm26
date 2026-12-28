@@ -60,7 +60,7 @@ class _FriendliesTabletLayout extends ConsumerWidget {
               plan.windows.length,
             );
             return _WindowCard(
-              label: _label(l, window),
+              label: _label(context, l, window),
               home: friendlyIsHome(window),
               opponents: offered,
               // The head of this window's own deal: the sides the line on
@@ -123,7 +123,7 @@ class _FriendliesTabletLayout extends ConsumerWidget {
                           children: [
                             for (final w in plan.windows)
                               _PickLine(
-                                label: _label(l, w),
+                                label: _label(context, l, w),
                                 home: friendlyIsHome(w),
                                 pick: picks[w] == null
                                     ? null

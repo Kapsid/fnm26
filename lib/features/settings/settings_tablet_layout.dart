@@ -6,12 +6,15 @@ part of 'settings_screen.dart';
 
 /// Settings on a landscape tablet in three columns: the game's own settings
 /// (sound, the match view, language, text size, the default world, what
-/// the free game covers) on the left; the maker's note, the walk through,
-/// the log and the ways to reach the maker in the middle; the saves'
-/// backups, the tallest card, alone on the right. Every card is the
-/// phone's own, writes and share sheet included.
+/// the free game covers, the draw, the date format and the game settings)
+/// on the left; the maker's note, the walk through, the log and the ways to
+/// reach the maker in the middle; the saves' backups, the tallest card,
+/// alone on the right. Every card is the phone's own, writes and share sheet
+/// included.
 class _SettingsTabletLayout extends StatelessWidget {
-  const _SettingsTabletLayout();
+  const _SettingsTabletLayout({this.careerId});
+
+  final int? careerId;
 
   @override
   Widget build(BuildContext context) {
@@ -35,23 +38,31 @@ class _SettingsTabletLayout extends StatelessWidget {
                   children: [
                     Expanded(
                       child: ListView(
-                        children: const [
-                          FullscreenCard(),
-                          Match3dSettingsCard(),
-                          _SoundHapticsCard(),
-                          SizedBox(height: AppSpacing.md),
-                          MatchViewCard(),
-                          SizedBox(height: AppSpacing.md),
-                          _LanguageCard(),
-                          SizedBox(height: AppSpacing.md),
-                          _TextSizeCard(),
-                          SizedBox(height: AppSpacing.md),
-                          _DefaultWorldCard(),
-                          SizedBox(height: AppSpacing.md),
-                          _FreeScopeCard(),
-                          StudioSettingsRow(),
-                          SizedBox(height: AppSpacing.md),
-                          _DrawStyleCard(),
+                        children: [
+                          const FullscreenCard(),
+                          const Match3dSettingsCard(),
+                          if (careerId case final id?) ...[
+                            CareerSettingsCard(careerId: id),
+                            const SizedBox(height: AppSpacing.md),
+                          ],
+                          const _SoundHapticsCard(),
+                          const SizedBox(height: AppSpacing.md),
+                          const MatchViewCard(),
+                          const SizedBox(height: AppSpacing.md),
+                          const _LanguageCard(),
+                          const SizedBox(height: AppSpacing.md),
+                          const _TextSizeCard(),
+                          const SizedBox(height: AppSpacing.md),
+                          const _DefaultWorldCard(),
+                          const SizedBox(height: AppSpacing.md),
+                          const _FreeScopeCard(),
+                          const StudioSettingsRow(),
+                          const SizedBox(height: AppSpacing.md),
+                          const _DrawStyleCard(),
+                          const SizedBox(height: AppSpacing.md),
+                          const DateFormatCard(),
+                          const SizedBox(height: AppSpacing.md),
+                          const GameSettingsCard(),
                         ],
                       ),
                     ),

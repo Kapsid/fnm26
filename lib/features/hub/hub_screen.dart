@@ -23,6 +23,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
@@ -55,10 +56,9 @@ import 'package:fnm/features/tactics/condition_providers.dart';
 import 'package:fnm/features/tournaments/friendly_cups_section.dart'
     show openFriendlyCup;
 import 'package:fnm/features/tournaments/group_standing_row.dart';
+import 'package:fnm/features/tournaments/nc_zone_marks.dart';
 import 'package:fnm/features/tournaments/wc_host_theme.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
-import 'package:fnm/domain/services/competition/nations_cup.dart';
-import 'package:fnm/features/tournaments/nc_zone_marks.dart';
 import 'package:fnm/features/y/y_providers.dart';
 import 'package:fnm/features/y/y_screen.dart' show yPostBody;
 import 'package:fnm/l10n/app_localizations.dart';
@@ -220,6 +220,12 @@ class _HubScreenState extends ConsumerState<HubScreen> {
     // And while the walk through is being offered or is running: see
     // [_tourHoldsNews].
     if (_popping || appPopupBusy || !mounted || _tourHoldsNews) return;
+    // Nor from a hub that is on its way out. Tapping the gala replaces the
+    // hub with the ceremony, and the hub stays mounted (and rebuilding) for
+    // the length of that transition: news it popped then landed on top of
+    // the ceremony, before anything had been revealed (player report,
+    // 1.2.3). Its news waits for the hub to come back.
+    if (ModalRoute.of(context)?.isActive == false) return;
     _popping = true;
     try {
       if (mounted) await showUnreadMessagePopups(context, ref, careerId);
@@ -345,7 +351,9 @@ class _HubScreenState extends ConsumerState<HubScreen> {
             tooltip: l.homeSettings,
             icon: Icon(Icons.settings_outlined, color: accent),
             // push (not go) so Settings' back button returns to the hub.
-            onPressed: () => context.push(Routes.settings),
+            // The career's own settings come first there.
+            onPressed: () =>
+                context.push('${Routes.settings}?careerId=$careerId'),
           ),
         ],
       ),
@@ -1181,10 +1189,15 @@ class _GroupTable extends StatelessWidget {
           _standingRow(i + 1, group.standings[i]),
         if (ncMarks case final m?) ...[
           const SizedBox(height: AppSpacing.sm),
-          NcZoneLegend(
-            topLeague: NationsCup.tierOfGroupName(group.name) == 0,
-            marks: [for (final s in group.standings) ?m[s.nationId]],
-          ),
+          if (NationsCup.tierOfGroupName(group.name) == 0)
+            NcZoneLegend(
+              topMarks: [for (final s in group.standings) ?m[s.nationId]],
+              route: zone?.ncRoute ?? NcTopRoute.finalsFour,
+            )
+          else
+            NcZoneLegend(
+              marks: [for (final s in group.standings) ?m[s.nationId]],
+            ),
         ] else if (zone case final z?) ...[
           const SizedBox(height: AppSpacing.sm),
           ZoneLegend(

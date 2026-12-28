@@ -1188,6 +1188,8 @@ abstract final class PackMerge {
         traits: p.traits,
         unknownTraits: p.unknownTraits,
         secondaries: p.secondaries,
+        caps: p.caps,
+        goals: p.goals,
       );
     }
 

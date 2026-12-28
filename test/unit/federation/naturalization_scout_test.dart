@@ -29,7 +29,8 @@ void main() {
       total += n;
       if (n == 0) empty++;
     }
-    expect(empty, greaterThan(0), reason: 'a report can always be empty');
+    // Rarely empty, whatever the spend (owner, 2026-12-26: 98% find one).
+    expect(empty, lessThan(2000 * 0.03), reason: 'rarely an empty report');
     return total / 2000;
   }
 
@@ -38,7 +39,7 @@ void main() {
     final some = meanCount(10000000, 1);
     final full = meanCount(40000000, 1);
     final fullBuilt = meanCount(40000000, 7);
-    expect(none, lessThan(0.5), reason: 'nothing spent: mostly nobody');
+    expect(none, inInclusiveRange(0.95, 1.0), reason: 'nothing spent: one');
     expect(some, greaterThan(none));
     expect(full, greaterThan(some));
     expect(fullBuilt, greaterThan(full));
@@ -246,5 +247,41 @@ void main() {
       expect(NaturalizationScout.poolFloor(55.6), 49);
       expect(NaturalizationScout.poolFloor(87), 62);
     });
+  });
+
+  test('the main report opens in year 1 or 2, the extra in year 3 or 4, '
+      'both years drawn, and the same on every call', () {
+    final main = <int>{};
+    final extra = <int>{};
+    for (var seed = 1; seed <= 40; seed++) {
+      for (var cycle = 0; cycle < 4; cycle++) {
+        final m = NaturalizationScout.openYear(
+          NaturalizationScout.mainWindow,
+          seed,
+          cycle,
+        );
+        final e = NaturalizationScout.openYear(
+          NaturalizationScout.extraWindow,
+          seed,
+          cycle,
+        );
+        expect(m, inInclusiveRange(1, 2));
+        expect(e, inInclusiveRange(3, 4));
+        expect(
+          NaturalizationScout.openYear(
+            NaturalizationScout.mainWindow,
+            seed,
+            cycle,
+          ),
+          m,
+        );
+        main.add(m);
+        extra.add(e);
+      }
+    }
+    expect(main, {1, 2});
+    expect(extra, {3, 4});
+    // The old year-1 report stays in year 1.
+    expect(NaturalizationScout.openYear(1, 7, 0), 1);
   });
 }

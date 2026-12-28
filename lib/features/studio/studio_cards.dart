@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:convert';
 
+import 'package:characters/characters.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/util/competition_label.dart';
@@ -13,6 +14,7 @@ import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/domain/services/player/player_traits.dart';
 import 'package:fnm/features/awards/award_name.dart';
+import 'package:fnm/features/studio/studio_manager.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -488,6 +490,53 @@ enum CardLayout {
       name == 'pass' ? pass : collector;
 }
 
+/// Where a card's front carries the player's signature, if it does: across
+/// the foot of the portrait, at its start, its middle or its end. Every
+/// layout keeps the three clear of its ribbon.
+enum CardSignature {
+  /// No signature: every card made before there were any.
+  none,
+  left,
+  centre,
+  right;
+
+  /// A stored name read back; anything else is [none].
+  static CardSignature fromStored(Object? name) =>
+      values.asNameMap()[name] ?? none;
+}
+
+/// The player's signature: the manager's own lettering (a typed signature,
+/// see [ManagerSignature]) of his name, its style and its form ("A. Name",
+/// the surname alone, or the name in full) fixed by his id, so a man signs
+/// every card he is on the same way.
+ManagerSignature playerSignatureFor(String name, int playerId) {
+  final parts = name
+      .trim()
+      .split(RegExp(r'\s+'))
+      .where((p) => p.isNotEmpty)
+      .toList();
+  if (parts.isEmpty) return ManagerSignature.none;
+  // A small integer hash of the id: stable on every platform.
+  var h = (playerId * 0x9E3779B1) & 0x7fffffff;
+  h ^= h >> 15;
+  final style = SignatureStyle.values[h % SignatureStyle.values.length];
+  final first = parts.first;
+  final last = parts.last;
+  final text = parts.length == 1
+      ? last
+      : switch ((h ~/ 7) % 3) {
+          0 => '${first.characters.first}. $last',
+          1 => last,
+          _ => '$first $last',
+        };
+  // A long name signs short: the surname, the first part of a double one.
+  var kept = text;
+  if (kept.characters.length > 16) kept = last;
+  if (kept.characters.length > 16) kept = last.split('-').first;
+  kept = kept.characters.take(kSignatureMaxChars).toString();
+  return ManagerSignature(mode: SignatureMode.typed, text: kept, style: style);
+}
+
 /// Whether a look can be used on a card.
 enum CardLookState {
   /// Yes.
@@ -509,6 +558,52 @@ CardLook cardLookWorn(CardLook wanted, SupporterPerks perks) =>
     ? wanted
     : CardLook.black;
 
+/// A tournament card's place in the album: the tournament it is of, stored
+/// with a [SavedCard] (under `t`, see [SavedCard.toJson]).
+@immutable
+class CardEditionRef {
+  const CardEditionRef({
+    required this.competitionId,
+    required this.competition,
+    required this.year,
+  });
+
+  final int competitionId;
+
+  /// The stored (English) name, a label for a card whose save is gone.
+  final String competition;
+  final int year;
+
+  Map<String, Object?> toJson() => {
+    'c': competitionId,
+    if (competition.isNotEmpty) 'n': competition,
+    'y': year,
+  };
+
+  /// Null for anything unreadable.
+  static CardEditionRef? fromJson(Object? json) {
+    if (json is! Map) return null;
+    final c = json['c'];
+    final n = json['n'];
+    final y = json['y'];
+    if (c is! int || y is! int) return null;
+    return CardEditionRef(
+      competitionId: c,
+      competition: n is String ? n : '',
+      year: y,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is CardEditionRef &&
+      other.competitionId == competitionId &&
+      other.year == year;
+
+  @override
+  int get hashCode => Object.hash(competitionId, year);
+}
+
 /// One card in the album: whose, in which look, with which ribbon and which
 /// face, laid out how. The rest is read from the save each time it is
 /// drawn. [name] is
@@ -525,15 +620,27 @@ class SavedCard {
     required this.ribbon,
     this.layout = CardLayout.collector,
     this.face = 0,
+    this.signature = CardSignature.none,
     this.name = '',
+    this.edition,
   });
 
   final int careerId;
   final int playerId;
   final CardLook look;
   final CardRibbon ribbon;
+
+  /// The tournament of a tournament edition card; null for a legend card
+  /// (every card saved before there were any).
+  final CardEditionRef? edition;
+
+  /// Whether it is a tournament edition card.
+  bool get isTournament => edition != null;
   final CardLayout layout;
   final int face;
+
+  /// Where his signature is, or [CardSignature.none].
+  final CardSignature signature;
   final String name;
 
   /// Whether [other] is the same card (the label aside).
@@ -543,11 +650,15 @@ class SavedCard {
       other.look == look &&
       other.ribbon == ribbon &&
       other.layout == layout &&
-      other.face == face;
+      other.face == face &&
+      other.signature == signature &&
+      other.edition == edition;
 
   /// The look is stored under `f`, where the old frames were, so an old
   /// album reads back ([CardLook.fromStored]); the layout under `a` and the
-  /// face under `v`, each left out for the first.
+  /// face under `v` and the signature under `g`, each left out for the
+  /// first. A tournament edition card's tournament is under `t` (an app
+  /// from before them reads it as his legend card).
   Map<String, Object?> toJson() => {
     's': careerId,
     'p': playerId,
@@ -555,7 +666,9 @@ class SavedCard {
     'r': ribbon.toJson(),
     if (layout != CardLayout.collector) 'a': layout.name,
     if (face != 0) 'v': face,
+    if (signature != CardSignature.none) 'g': signature.name,
     if (name.isNotEmpty) 'n': name,
+    if (edition case final e?) 't': e.toJson(),
   };
 
   /// Tolerant: an unknown or missing look reads as black, an unreadable
@@ -576,7 +689,9 @@ class SavedCard {
       ribbon: ribbon,
       layout: CardLayout.fromStored(json['a']),
       face: v is int && v >= 0 ? v : 0,
+      signature: CardSignature.fromStored(json['g']),
       name: n is String ? n : '',
+      edition: CardEditionRef.fromJson(json['t']),
     );
   }
 }

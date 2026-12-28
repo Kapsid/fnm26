@@ -14,8 +14,8 @@ import 'package:fnm/domain/services/competition/nations_cup.dart';
 /// With W the World Championship year of a cycle marked [kind]:
 ///
 /// * **North America** plays in the odd years, mid-year: edition 0 opens on
-///   20 June W-3 (its final on 11 July), edition 1 on 26 June W-1 (final on
-///   17 July), after the June window and the Nations Cup's Finals Four
+///   17 June W-3 (its final on 12 July), edition 1 on 26 June W-1 (final on
+///   21 July), after the June window and the Nations Cup's Finals Four
 ///   (18/21 June W-1). No North America Cup in June W-2 any more.
 ///   - Edition 0's field, read off the previous Nations Cup as the real
 ///     regional competition does: the top two of each League A group of
@@ -112,7 +112,9 @@ abstract final class ContinentalBiennial {
   }) {
     final year = finalsYear(conf, wcYear, edition, biennial: biennial);
     if (biennial && conf == Confederation.northAmerica) {
-      return DateTime(year, 6, edition == 0 ? 20 : 26);
+      // The first on the real 2027 dates (17 June to 11 July, see
+      // NaCupFormat); it opened on 20 June before that shape.
+      return DateTime(year, 6, edition == 0 ? 17 : 26);
     }
     return DateTime(year, month, 8);
   }

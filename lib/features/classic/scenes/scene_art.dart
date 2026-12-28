@@ -12,6 +12,11 @@ import 'package:fnm/features/classic/scenes/scene_kit.dart';
 ///
 /// Only landscape and mood: never a tournament's emblem, character, poster or
 /// ball, and never a real stadium. Everything is drawn here in code.
+///
+/// The manner is flat with a hint of depth: the sky in flat bands, a flat
+/// sun or moon, flat capsule clouds, and every solid in two values, lit
+/// from the upper left and shadowed on its right, casting a short shadow
+/// to the lower right. No gradients and no outlines.
 abstract class SceneArt {
   const SceneArt();
 
@@ -74,20 +79,20 @@ abstract class SceneArt {
       gradientRect(c, nightSky);
       stars(c, seed, count: 110, depth: 190);
       crescent(c, moon, 15, const Color(0xFFF4ECD6));
-      // The towns' glow on the horizon.
-      c.drawRect(
-        const Rect.fromLTWH(0, 130, kSceneWidth, 120),
-        Paint()
-          ..shader = ui.Gradient.linear(
-            const Offset(0, 130),
-            const Offset(0, 250),
-            [const Color(0x00FFB86A), const Color(0x22FFB86A)],
-          ),
-      );
-      c.saveLayer(
-        kSceneRect,
-        Paint()..colorFilter = nightGrade(nightStrength),
-      );
+      // The towns' glow on the horizon: a flat translucent band.
+      c
+        ..drawRect(
+          const Rect.fromLTWH(0, 170, kSceneWidth, 80),
+          fill(const Color(0x10FFB86A)),
+        )
+        ..drawRect(
+          const Rect.fromLTWH(0, 205, kSceneWidth, 45),
+          fill(const Color(0x10FFB86A)),
+        )
+        ..saveLayer(
+          kSceneRect,
+          Paint()..colorFilter = nightGrade(nightStrength),
+        );
       land(c, lights);
       c.restore();
       lights.paint(c);

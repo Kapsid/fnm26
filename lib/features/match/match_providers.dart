@@ -9,6 +9,7 @@ import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/repositories/drift_absence_repository.dart';
+import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/nation.dart';
@@ -18,6 +19,7 @@ import 'package:fnm/domain/services/player/discipline.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/federation/building_split.dart';
@@ -41,6 +43,7 @@ import 'package:fnm/domain/services/player/player_traits.dart';
 import 'package:fnm/domain/services/press/fan_mood.dart';
 import 'package:fnm/domain/services/squad/condition.dart';
 import 'package:fnm/domain/services/squad/friendly_rotation.dart';
+import 'package:fnm/domain/services/squad/shirt_numbers.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/career_pool.dart';
@@ -106,8 +109,10 @@ class MatchSpeedStore {
 final Provider<MatchSpeedStore> matchSpeedStoreProvider =
     Provider<MatchSpeedStore>((ref) => const MatchSpeedStore());
 
-/// How many substitutes are named on a teamsheet — the rest of a twenty-three
-/// man squad once the eleven are picked.
+/// How many substitutes are named on a teamsheet: a matchday sheet of
+/// twenty-three, the eleven and twelve more. A squad of up to twenty-six is
+/// called up for the window; those left off the sheet watch from the stand,
+/// as qualifying's rules have it.
 const int kBenchSize = 12;
 
 /// Plays a live fixture through [play] and, when it goes to extra time, plays
@@ -237,6 +242,7 @@ class MatchPreview {
     required this.ground,
     this.homeFans,
     this.secondLegMargin,
+    this.firstLeg,
     this.talkScaleByNation = const {},
     this.atmosphereScale = 1.0,
     this.shootoutWeights,
@@ -247,7 +253,19 @@ class MatchPreview {
     this.crowdAtmosphere,
     this.pitch = 100,
     this.replayIfLevel = false,
+    this.shirtNumbers = const {},
+    this.cupConfederation,
   });
+
+  /// The manager's squad's fixed shirt numbers (player id -> number; see
+  /// `ShirtNumbering`), empty where his side has none (a Classic Cup). Display
+  /// only: the engine never reads them. See `matchShirtNumbers`.
+  final Map<int, int> shirtNumbers;
+
+  /// The confederation whose continental finals this fixture belongs to,
+  /// read from its competition; null for anything else. Names the cup: a
+  /// guest of the South America Cup is not at its own championship.
+  final Confederation? cupConfederation;
 
   /// The engine's balance for this match ([MatchBalance.v3] in a `balance3`
   /// cycle): every (re-)sim plays on it, so a change on the live screen
@@ -409,6 +427,22 @@ class MatchPreview {
   /// The first leg's margin a second leg ends level on (see [TwoLegged]),
   /// when this is a second leg whose first leg is in; else null.
   final int? secondLegMargin;
+
+  /// The first leg's score, when this is a second leg whose first leg is in;
+  /// else null. Turned round to THIS match's sides: [home] is what this
+  /// match's home side scored in the first leg (where it was the away side),
+  /// [away] what this match's away side scored. Display only: the engine
+  /// reads [secondLegMargin].
+  final ({int home, int away})? firstLeg;
+
+  /// The tie's aggregate with [home] and [away] scored in this match, seen
+  /// from this match's sides; null when this is no second leg with its first
+  /// leg in.
+  ({int home, int away})? aggregateWith(int home, int away) =>
+      switch (firstLeg) {
+        final f? => (home: f.home + home, away: f.away + away),
+        null => null,
+      };
 
   /// The ninety-minute margin (home less away) at which this match goes to
   /// extra time and penalties: level for a knockout, [secondLegMargin] for a
@@ -798,11 +832,15 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
 
   // A finals match is played at a neutral host — only the host keeps a home
   // crowd. Qualifiers, friendlies and the Nations Cup are home-and-away.
+  // Its championship off its competition: a guest of the South America Cup
+  // listed first is not at home (see continentalConfederationOf).
+  final cupConfederation = await finalsConfederationOf(ref, fixture);
   final venue = venueForFixture(
     fixture: fixture,
     nations: allNations,
     seed: career.rngSeed,
     cycle: career.cyclePointer,
+    confederation: cupConfederation,
   );
 
   // A knockout tie is the occasion a big-game player rises to.
@@ -811,6 +849,7 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
   // A second leg goes to extra time when it leaves the tie level on
   // aggregate, so the engine is told the first leg's margin.
   int? secondLegMargin;
+  ({int home, int away})? firstLegScore;
   if (TwoLegged.isSecondLeg(fixture.round)) {
     final first = TwoLegged.firstLegAmong(fixture, [
       for (final c
@@ -824,6 +863,8 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
     ]);
     if (first != null && first.hasResult) {
       secondLegMargin = TwoLegged.levelMargin(first);
+      // The first leg was played the other way round.
+      firstLegScore = (home: first.awayScore!, away: first.homeScore!);
     }
   }
 
@@ -930,6 +971,7 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
 
   final nations = {for (final n in allNations) n.id: n};
   return MatchPreview(
+    cupConfederation: cupConfederation,
     fixture: fixture,
     result: result,
     nations: nations,
@@ -950,6 +992,7 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
     ground: ground,
     homeFans: fans?.band,
     secondLegMargin: secondLegMargin,
+    firstLeg: firstLegScore,
     talkScaleByNation: talkScaleByNation,
     atmosphereScale: atmosphereScale,
     shootoutWeights: shootoutWeights,
@@ -957,6 +1000,12 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
     balance: balance,
     crowdAtmosphere: home?.atmosphere,
     pitch: home?.pitch ?? 100,
+    shirtNumbers: await numberSquad(
+      ref.read(shirtNumberRepositoryProvider),
+      careerId,
+      calledUp,
+      persist: callUps.isNotEmpty,
+    ),
   );
 });
 
@@ -1036,7 +1085,7 @@ List<Player> _xiFrom(List<Player> pool, List<int?> ids) {
 /// ordinary nights.
 bool _isKnockout(String? round) {
   if (round == null) return false;
-  const knockouts = {
+  final knockouts = {
     'R32',
     'R16',
     'QF',
@@ -1052,9 +1101,12 @@ bool _isKnockout(String? round) {
     'NR16',
     'NQF',
     'NSF',
+    'N3RD',
     'NFINAL',
     'NPOL1',
     'NPOL2',
+    // North America's League B and League C Finals (see NaNationsCup).
+    ...NaNationsCup.lowerFinalsRounds,
   };
   return knockouts.contains(round);
 }

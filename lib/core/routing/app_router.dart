@@ -40,9 +40,10 @@ import 'package:fnm/features/editor/trophy_section_screen.dart';
 import 'package:fnm/features/federation/budget_setup_screen.dart';
 import 'package:fnm/features/federation/finances_screen.dart';
 import 'package:fnm/features/federation/host_bid_screen.dart';
+import 'package:fnm/features/federation/regional_bid_screen.dart';
 import 'package:fnm/features/federation/national_stadiums_screen.dart';
-import 'package:fnm/features/federation/naturalization_screen.dart';
 import 'package:fnm/features/federation/naturalization_scout_screen.dart';
+import 'package:fnm/features/federation/naturalization_screen.dart';
 import 'package:fnm/features/federation/sponsor_screen.dart';
 import 'package:fnm/features/federation/stadiums2/stadium_attendance_screen.dart';
 import 'package:fnm/features/federation/stadiums2/stadium_detail_screen.dart';
@@ -105,9 +106,14 @@ import 'package:fnm/features/tournaments/host_draw_screen.dart';
 import 'package:fnm/features/tournaments/intercontinental_playoff_screen.dart';
 import 'package:fnm/features/tournaments/nations_cup_draw_screen.dart';
 import 'package:fnm/features/tournaments/nations_cup_screen.dart';
+import 'package:fnm/features/tournaments/nc_route_queue_providers.dart'
+    show NcQueueKind;
+import 'package:fnm/features/tournaments/nc_route_queue_view.dart';
 import 'package:fnm/features/tournaments/qualifying_draw_screen.dart';
 import 'package:fnm/features/tournaments/regional_cup_screen.dart';
 import 'package:fnm/features/tournaments/standings_team.dart';
+import 'package:fnm/features/tournaments/summer_games_draw_screen.dart';
+import 'package:fnm/features/tournaments/summer_games_screen.dart';
 import 'package:fnm/features/tournaments/tournament_kickoff_screen.dart';
 import 'package:fnm/features/tournaments/tournaments_screen.dart';
 import 'package:fnm/features/tournaments/wc_playoff_draw_screen.dart';
@@ -311,6 +317,12 @@ abstract final class Routes {
   /// and the roll of honour. Expects `?careerId=`.
   static const youthHistory = '/youth-history';
 
+  /// The Summer Games' page: this edition and the roll of honour (1.2.3).
+  static const summerGames = '/summer-games';
+
+  /// The Summer Games' group draw.
+  static const summerGamesDraw = '/summer-games-draw';
+
   /// The youth championships' past editions: winners, finals, the
   /// manager's sides' finishes and scorers. Expects `?careerId=`, and
   /// `&comp=u21|u19|worldU20` to open on one competition.
@@ -354,6 +366,11 @@ abstract final class Routes {
   /// [Confederation] name) picks the cup, the manager's own when absent.
   static const nationsCup = '/nations-cup';
   static const nationsCupDraw = '/nations-cup-draw';
+
+  /// The Nations Cup's route into Europe's play-offs, as a queue (see
+  /// `NcRouteScreen`). Expects `?careerId=`; `&kind=continental` opens on
+  /// the continental championship's.
+  static const ncRoute = '/nc-route';
   static const naturalization = '/naturalization';
 
   /// The naturalisation scout's report and watch list. Expects `?careerId=`.
@@ -362,6 +379,10 @@ abstract final class Routes {
   /// A bid to host the next cycle's championship. Expects
   /// `?careerId=&comp=` (`wc` or `cont`).
   static const hostBid = '/host-bid';
+
+  /// A bid to host a regional cup's next edition. Expects
+  /// `?careerId=&cup=` (the cup's round letter).
+  static const regionalBid = '/regional-bid';
 
   /// The nation's national stadiums: upgrades and new builds. Expects
   /// `?careerId=`.
@@ -644,7 +665,9 @@ final routerProvider = Provider<GoRouter>((ref) {
     ),
     GoRoute(
       path: Routes.settings,
-      builder: (context, state) => const SettingsScreen(),
+      builder: (context, state) => SettingsScreen(
+        careerId: int.tryParse(state.uri.queryParameters['careerId'] ?? ''),
+      ),
     ),
     GoRoute(
       path: Routes.studio,
@@ -986,6 +1009,20 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
     ),
     GoRoute(
+      path: Routes.summerGames,
+      builder: (context, state) => SummerGamesScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+      ),
+    ),
+    GoRoute(
+      path: Routes.summerGamesDraw,
+      builder: (context, state) => SummerGamesDrawScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+      ),
+    ),
+    GoRoute(
       path: Routes.youthHistory,
       builder: (context, state) => YouthHistoryScreen(
         careerId:
@@ -1107,6 +1144,18 @@ final routerProvider = Provider<GoRouter>((ref) {
       },
     ),
     GoRoute(
+      path: Routes.ncRoute,
+      builder: (context, state) {
+        final q = state.uri.queryParameters;
+        return NcRouteScreen(
+          careerId: int.tryParse(q['careerId'] ?? '') ?? 0,
+          initial: q['kind'] == NcQueueKind.continental.name
+              ? NcQueueKind.continental
+              : NcQueueKind.worldChampionship,
+        );
+      },
+    ),
+    GoRoute(
       path: Routes.nationsCupDraw,
       builder: (context, state) {
         final id =
@@ -1156,6 +1205,14 @@ final routerProvider = Provider<GoRouter>((ref) {
           nationId: int.tryParse(state.uri.queryParameters['nation'] ?? ''),
         );
       },
+    ),
+    GoRoute(
+      path: Routes.regionalBid,
+      builder: (context, state) => RegionalBidScreen(
+        careerId:
+            int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
+        cupLetter: state.uri.queryParameters['cup'] ?? '',
+      ),
     ),
     GoRoute(
       path: Routes.stadiums,

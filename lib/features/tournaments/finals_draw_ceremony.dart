@@ -29,8 +29,12 @@ class FinalsDrawCeremony extends ConsumerWidget {
     this.placeholders = const {},
     this.placeholderSeeds = const {},
     this.guestIds = const {},
+    this.onHighlightDrawn,
     super.key,
   });
+
+  /// See [DrawCeremony.onHighlightDrawn].
+  final VoidCallback? onHighlightDrawn;
 
   final List<DrawGroup> groups;
   final Map<int, Nation> nations;
@@ -59,6 +63,7 @@ class FinalsDrawCeremony extends ConsumerWidget {
         placeholders: placeholders,
         placeholderSeeds: placeholderSeeds,
         guestIds: guestIds,
+        onHighlightDrawn: onHighlightDrawn,
       ),
       DrawStyle.classic => DrawCeremony(
         groups: groups,
@@ -71,6 +76,7 @@ class FinalsDrawCeremony extends ConsumerWidget {
         placeholders: placeholders,
         placeholderSeeds: placeholderSeeds,
         guestIds: guestIds,
+        onHighlightDrawn: onHighlightDrawn,
       ),
     };
   }

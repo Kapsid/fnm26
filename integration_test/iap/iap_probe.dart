@@ -31,7 +31,9 @@ Future<void> wait(double s) =>
     Future<void>.delayed(Duration(milliseconds: (s * 1000).round()));
 
 Future<bool> until(bool Function() ok, {double timeout = 15}) async {
-  final end = DateTime.now().add(Duration(milliseconds: (timeout * 1000).round()));
+  final end = DateTime.now().add(
+    Duration(milliseconds: (timeout * 1000).round()),
+  );
   while (DateTime.now().isBefore(end)) {
     if (ok()) return true;
     await wait(0.1);
@@ -43,7 +45,9 @@ Future<void> refund(String productId) async {
   File('$dir/sig/refund.$productId').writeAsStringSync('1');
   final done = File('$dir/sig/refund.$productId.done');
   await until(done.existsSync, timeout: 20);
-  log('REFUNDED $productId: ${done.existsSync() ? done.readAsStringSync() : 'TIMEOUT'} transaction(s)');
+  log(
+    'REFUNDED $productId: ${done.existsSync() ? done.readAsStringSync() : 'TIMEOUT'} transaction(s)',
+  );
 }
 
 Future<String> prefsState() async {
@@ -57,7 +61,9 @@ Future<String> prefsState() async {
 Future<void> rawTransactions() async {
   final all = await SK2Transaction.transactions();
   for (final t in all) {
-    log('  TX ${t.productId} id=${t.id} revoked=${isRevokedTransaction(t.jsonRepresentation)}');
+    log(
+      '  TX ${t.productId} id=${t.id} revoked=${isRevokedTransaction(t.jsonRepresentation)}',
+    );
   }
   log('  owned per readAppleEntitlements: ${await readAppleEntitlements()}');
 }
@@ -66,8 +72,10 @@ Future<ProviderContainer> launch(String label) async {
   final c = ProviderContainer();
   await c.read(entitlementServiceProvider).init();
   await wait(2);
-  log('$label: premium=${c.read(premiumUnlockedProvider)} '
-      'settled=${c.read(entitlementSettledProvider)} ${await prefsState()}');
+  log(
+    '$label: premium=${c.read(premiumUnlockedProvider)} '
+    'settled=${c.read(entitlementSettledProvider)} ${await prefsState()}',
+  );
   return c;
 }
 
@@ -75,10 +83,12 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   Directory('$dir/sig').createSync(recursive: true);
   _log = File('$dir/probe.log').openWrite();
-  runApp(const Directionality(
-    textDirection: TextDirection.ltr,
-    child: Center(child: Text('IAP probe')),
-  ));
+  runApp(
+    const Directionality(
+      textDirection: TextDirection.ltr,
+      child: Center(child: Text('IAP probe')),
+    ),
+  );
   await until(() => File('$dir/sig/READY').existsSync(), timeout: 120);
   log('READY');
   try {
@@ -88,25 +98,33 @@ Future<void> main() async {
     var c = await launch('LAUNCH 1 (fresh)');
     final service = c.read(entitlementServiceProvider);
     final product = await service.product();
-    log('product: ${product?.id} ${product?.price} diag=${service.storeDiagnostic}');
+    log(
+      'product: ${product?.id} ${product?.price} diag=${service.storeDiagnostic}',
+    );
     final started = await service.buy();
     log('buy started=$started');
     final ok = await until(() => c.read(premiumUnlockedProvider));
-    log('AFTER BUY: premium=$ok flow=${c.read(purchaseFlowProvider)} ${await prefsState()}');
+    log(
+      'AFTER BUY: premium=$ok flow=${c.read(purchaseFlowProvider)} ${await prefsState()}',
+    );
     await rawTransactions();
 
     // Let the clock move so a re-stamped confirmation is visible.
     await wait(3);
     await refund(kPremiumProductId);
     await wait(4);
-    log('AFTER REFUND (same session): premium=${c.read(premiumUnlockedProvider)} '
-        '${await prefsState()}');
+    log(
+      'AFTER REFUND (same session): premium=${c.read(premiumUnlockedProvider)} '
+      '${await prefsState()}',
+    );
     await rawTransactions();
 
     c.dispose();
     c = await launch('LAUNCH 2 (after refund)');
     await wait(3);
-    log('LAUNCH 2 +3s: premium=${c.read(premiumUnlockedProvider)} ${await prefsState()}');
+    log(
+      'LAUNCH 2 +3s: premium=${c.read(premiumUnlockedProvider)} ${await prefsState()}',
+    );
     c.dispose();
   } on Object catch (e, st) {
     log('FAILED $e\n$st');

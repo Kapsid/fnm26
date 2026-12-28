@@ -159,12 +159,19 @@ class CardLookStyle {
 }
 
 /// The card's sheet in [look]: the plate (brushed on metal), its two rims,
-/// and the content on it.
+/// and the content on it. [size] is the card's: upright unless a landscape
+/// card (the team card) asks for it on its side.
 class CardSheet extends StatelessWidget {
-  const CardSheet({required this.look, required this.child, super.key});
+  const CardSheet({
+    required this.look,
+    required this.child,
+    this.size = const Size(kCardWidth, kCardHeight),
+    super.key,
+  });
 
   final CardLook look;
   final Widget child;
+  final Size size;
 
   @override
   Widget build(BuildContext context) {
@@ -178,8 +185,8 @@ class CardSheet extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(kCardRadius),
         child: SizedBox(
-          width: kCardWidth,
-          height: kCardHeight,
+          width: size.width,
+          height: size.height,
           child: DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(

@@ -224,12 +224,12 @@ class OpponentManagerLine extends ConsumerWidget {
         ),
         child: Row(
           children: [
-            Flexible(
+            Expanded(
               child: Text(
                 l.mgrPreviewLine(l.managerNameAge(view.m.name, view.age)),
-                maxLines: 1,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: AppTypography.labelMedium,
+                style: AppTypography.plainMedium,
               ),
             ),
             if (tie != null && tie != TieLabel.neutral) ...[
@@ -252,6 +252,7 @@ class OpponentManagerLine extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
+        const Divider(height: 1),
         line,
         RivalryPreviewStrip(
           careerId: careerId,

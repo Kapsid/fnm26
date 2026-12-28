@@ -131,8 +131,8 @@ void main() {
     final id = await insertPack(tester, c, testPack('Cups'));
     await pumpEditorRoute(tester, c, _at(id));
     expect(find.byType(TrophySectionScreen), findsOneWidget);
-    // Every trophy (the Pan-Arab Cup's too since 1.2.2: it may sit below
-    // the fold), none custom yet.
+    // Every trophy (the Pan-Arab Cup's too since 1.2.2, the South Asia
+    // Cup's since 1.2.3: they may sit below the fold), none custom yet.
     for (final key in TrophySectionScreen.keys) {
       await tester.scrollUntilVisible(
         find.byKey(TrophySectionScreen.tileKey(key)),

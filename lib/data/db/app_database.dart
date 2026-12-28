@@ -91,6 +91,7 @@ const int _newgenIdBase = 1000000000;
     YouthDevCredits,
     YouthWatchlist,
     GrowthBoosts,
+    ShirtNumbers,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -111,7 +112,7 @@ class AppDatabase extends _$AppDatabase {
   /// full set of upgrade paths from it — see `schema_migration_test.dart`.
   /// A hand-written list of paths is a step somebody forgets on the bump that
   /// matters.
-  static const int currentSchemaVersion = 67;
+  static const int currentSchemaVersion = 68;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -510,6 +511,13 @@ class AppDatabase extends _$AppDatabase {
             await m.addColumn(schema.playerAbsences, column);
           }
         },
+        // 67 -> 68: fixed shirt numbers. The table starts empty: a squad is
+        // numbered the first time it is read (`ShirtNumbering.assign`, its
+        // keeper 1 and the rest by their positions), and keeps its numbers
+        // from then on.
+        from67To68: (m, schema) async {
+          await m.createTable(schema.shirtNumbers);
+        },
       )(m, from, to);
     },
     // Every open: a save whose youth setup has never been done (no
@@ -558,6 +566,15 @@ const List<String> lookupIndexes = [
   'CREATE INDEX IF NOT EXISTS perf_players_nation ON players (nation_id)',
   'CREATE INDEX IF NOT EXISTS perf_player_ratings_player '
       'ON player_ratings (player_id)',
+  // A nation's ratings (its stats, the Y feed, the press, the call-up): one
+  // row per man per match of the whole world, so a full career's walk got
+  // slower every cycle. Not single-column, yet order-safe all the same: an
+  // equality on both leading columns walks the rest of the key, the
+  // primary key's own (fixture, player) order, and a read of one career
+  // alone cannot use it (nation_id leads). The one read by several nations
+  // orders by the primary key itself (`careerPlayerLines`).
+  'CREATE INDEX IF NOT EXISTS perf_player_ratings_nation '
+      'ON player_ratings (nation_id, career_id, fixture_id, player_id)',
 ];
 
 /// Marks `youthSetupDue` (cycle 0) on every career whose youth setup has

@@ -125,7 +125,15 @@ class _TournamentsTabletLayoutState
         error: (_, _) =>
             Center(child: Text(l.tourSharedCouldNotLoadTournaments)),
         data: (overview) {
-          final mine = TournamentsScreen._mineSpecs(careerId, overview);
+          final summer = TournamentsScreen._summerSpec(
+            l,
+            careerId,
+            ref.watch(summerGamesViewProvider(careerId)).valueOrNull,
+          );
+          final mine = [
+            ...TournamentsScreen._mineSpecs(careerId, overview),
+            ?summer,
+          ];
           final others = TournamentsScreen._otherSpecs(careerId, overview);
           _Pick cupPick(FriendlyCupEntry e) => (
             kind: _PickKind.friendlyCup,
@@ -255,6 +263,7 @@ class _TournamentsTabletLayoutState
         competition: s.pick.letter,
         wide: true,
       ),
+      _PickKind.summerGames => SummerGamesBody(careerId: careerId),
     };
   }
 }

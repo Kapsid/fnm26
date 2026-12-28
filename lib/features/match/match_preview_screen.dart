@@ -10,6 +10,7 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/app_date.dart';
+import 'package:fnm/core/util/bidi.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/match_stage.dart';
 import 'package:fnm/core/util/nation_label.dart';
@@ -31,19 +32,19 @@ import 'package:fnm/domain/services/rating/overall_rating.dart';
 import 'package:fnm/domain/services/squad/absence_outlook.dart';
 import 'package:fnm/domain/services/tactics/position_fit.dart';
 import 'package:fnm/features/federation/career_pool.dart';
-import 'package:fnm/features/federation/stadiums2/venue_choice_screen.dart';
-import 'package:fnm/features/match/atmosphere_line.dart';
 import 'package:fnm/features/match/conditions_note.dart';
 import 'package:fnm/features/match/ground_card.dart';
 import 'package:fnm/features/match/match_preview_host.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/match_team_level.dart';
+import 'package:fnm/features/match/match_venue_card.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
 import 'package:fnm/features/match/scout_report_view.dart';
 import 'package:fnm/features/match/setup_warning.dart';
 import 'package:fnm/features/match/strength_panel.dart';
 import 'package:fnm/features/player/player_detail_screen.dart'
     show PlayerTraitGlyphs;
+import 'package:fnm/features/records/h2h_tally.dart';
 import 'package:fnm/features/records/head_to_head_providers.dart';
 import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/features/tactics/absence_details.dart';
@@ -159,7 +160,9 @@ class MatchPreviewScreen extends ConsumerWidget {
         ),
         title: Text(
           l10n.matchPreviewTitle,
-          style: AppTypography.labelMedium.copyWith(color: accent),
+          style: AppTypography.titleMedium.copyWith(
+            color: host == null ? AppColors.onSurface : accent,
+          ),
         ),
         centerTitle: true,
       ),
@@ -190,38 +193,33 @@ class MatchPreviewScreen extends ConsumerWidget {
                 WcHostBanner(theme: host!, code: p.code),
                 const SizedBox(height: AppSpacing.md),
               ],
-              Center(
-                child: Text(
-                  screenHost.stageLabel ??
-                      MatchStage.label(
-                        l10n,
-                        p.fixture,
-                        conf: p
-                            .preview
-                            .nations[p.preview.playerNationId]
-                            ?.confederation,
-                      ),
-                  style: AppTypography.labelSmall.copyWith(
-                    color: p.hosted ? accent : AppColors.primary,
-                  ),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.md),
               // Both the armband and the set-piece takers default to "let the
               // engine decide", which is fine to play with and terrible to
               // never be told about.
               if (p.career) SquadSetupWarning(careerId: careerId),
-              p.headline(),
+              p.headline(
+                stage:
+                    screenHost.stageLabel ??
+                    MatchStage.labelPlain(
+                      l10n,
+                      p.fixture,
+                      conf:
+                          p.preview.cupConfederation ??
+                          p
+                              .preview
+                              .nations[p.preview.playerNationId]
+                              ?.confederation,
+                    ),
+                stageColor: p.hosted ? accent : null,
+              ),
+              ...p.firstLeg(),
               const SizedBox(height: AppSpacing.lg),
-              ...p.venue(),
               if (p.career) p.briefing() else p.opponent(),
               if (!p.career && screenHost.headToHead) ...[
                 const SizedBox(height: AppSpacing.lg),
                 p.headToHead(),
               ],
-              const SizedBox(height: AppSpacing.lg),
-              p.groundTitle(),
-              const SizedBox(height: AppSpacing.sm),
+              const SizedBox(height: AppSpacing.md),
               p.ground(),
               const SizedBox(height: AppSpacing.lg),
               if (p.career) p.strength(),
@@ -344,7 +342,13 @@ class _PreviewParts {
 
   String name(int id) => preview.nations[id]?.name ?? l10n.matchUnknownNation;
 
-  Widget headline() => MatchHeadline(
+  Widget headline({String? stage, Color? stageColor}) => MatchHeadline(
+    stage: stage,
+    stageColor: stageColor,
+    homeName: name(fixture.homeNationId),
+    awayName: name(fixture.awayNationId),
+    kickOff: shown.kickOff,
+    weather: shown.weather,
     homeCode: code(fixture.homeNationId),
     homeOverall: squadOverall(preview.homeTeam.xi),
     awayCode: code(fixture.awayNationId),
@@ -355,6 +359,22 @@ class _PreviewParts {
     homeNationId: fixture.homeNationId,
     awayNationId: fixture.awayNationId,
   );
+
+  /// A second leg's first leg and the tie's rule, under the headline (see
+  /// [MatchFirstLegPanel]); nothing for any other match.
+  List<Widget> firstLeg() => switch (preview.firstLeg) {
+    final f? => [
+      const SizedBox(height: AppSpacing.md),
+      MatchFirstLegPanel(
+        // Played the other way round: this match's away side at home.
+        homeCode: code(fixture.awayNationId),
+        awayCode: code(fixture.homeNationId),
+        homeGoals: f.away,
+        awayGoals: f.home,
+      ),
+    ],
+    null => const [],
+  };
 
   // Head-to-head and the scouting report share one card as two tabs: they
   // were stacked, which pushed the starting XI (the thing the manager is
@@ -386,7 +406,7 @@ class _PreviewParts {
     final keyMen = _keyMen(
       preview.playerIsHome ? preview.awayTeam.xi : preview.homeTeam.xi,
     );
-    return AppCard(
+    return PlainCard(
       key: MatchPreviewScreen.opponentKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -402,9 +422,8 @@ class _PreviewParts {
             const SizedBox(height: AppSpacing.md),
             Text(
               l10n.matchDossierKeyMen,
-              style: AppTypography.labelSmall.copyWith(
+              style: AppTypography.plainSmall.copyWith(
                 color: AppColors.onSurfaceVariant,
-                letterSpacing: 1,
               ),
             ),
             const SizedBox(height: AppSpacing.xs),
@@ -418,16 +437,15 @@ class _PreviewParts {
 
   /// The head-to-head alone, for a host without a career's briefing that
   /// keeps it (see [MatchPreviewHost.headToHead]).
-  Widget headToHead() => AppCard(
+  Widget headToHead() => PlainCard(
     key: MatchPreviewScreen.headToHeadKey,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           l10n.matchHeadToHead,
-          style: AppTypography.labelSmall.copyWith(
+          style: AppTypography.plainSmall.copyWith(
             color: AppColors.onSurfaceVariant,
-            letterSpacing: 1,
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -442,27 +460,19 @@ class _PreviewParts {
     ),
   );
 
-  Widget groundTitle() => Text(
-    l10n.matchGroundTitle,
-    style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
-  );
-
   // The ground, and under it what its altitude and heat will do to the legs.
   Widget ground() => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      GroundCard(
+      MatchVenueCard(
         ground: preview.ground,
+        atmosphere: preview.atmosphereLevel,
         neutral: preview.neutralGround,
         groundNationCode: code(preview.ground.groundNationId),
         fans: preview.homeFans,
-        kickOff: shown.kickOff,
-        weather: shown.weather,
-      ),
-      // The crowd expected and the atmosphere in a word.
-      AtmosphereLine(
-        ground: preview.ground,
-        level: preview.atmosphereLevel,
+        changeFor: choosesVenue
+            ? (careerId: careerId, fixtureId: preview.fixture.id)
+            : null,
       ),
       ConditionsNote(
         conditions: preview.conditions,
@@ -481,16 +491,6 @@ class _PreviewParts {
       !preview.neutralGround &&
       !preview.fixture.hasResult;
 
-  /// Where the match is set and the crowd expected there, in one compact
-  /// line near the top, with "Change" to the venue planner (where the venue
-  /// and the ticket price are decided).
-  List<Widget> venue() => choosesVenue
-      ? [
-          HomeVenueCard(careerId: careerId, fixtureId: preview.fixture.id),
-          const SizedBox(height: AppSpacing.md),
-        ]
-      : const [];
-
   // What is helping and what is hurting, before he picks. Every line of it
   // already moved the result and none of it was ever said out loud.
   Widget strength() => StrengthPanel(
@@ -505,12 +505,12 @@ class _PreviewParts {
     children: [
       Text(
         l10n.matchYourXi,
-        style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
+        style: AppTypography.plainMedium.copyWith(color: AppColors.primary),
       ),
       const SizedBox(width: AppSpacing.sm),
       Text(
         team.formation.label,
-        style: AppTypography.labelSmall.copyWith(
+        style: AppTypography.plainSmall.copyWith(
           color: AppColors.onSurfaceVariant,
         ),
       ),
@@ -535,7 +535,7 @@ class _PreviewParts {
             t.competitionId == 0 || t.competitionId == fixture.competitionId,
           _ => false,
         };
-        return AppCard(
+        return PlainCard(
           padding: const EdgeInsets.symmetric(
             vertical: AppSpacing.sm,
             horizontal: AppSpacing.md,
@@ -610,35 +610,30 @@ class _OpponentBriefingState extends State<OpponentBriefing> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return AppCard(
+    return PlainCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: _tabButton(
-                  label: l.matchHeadToHead,
-                  icon: Icons.compare_arrows,
-                  index: 0,
-                ),
-              ),
-              const SizedBox(width: AppSpacing.xs),
-              Expanded(
-                child: _tabButton(
-                  label: l.matchDossierTitle,
-                  icon: Icons.assignment_rounded,
-                  index: 1,
-                ),
-              ),
-            ],
-          ),
-          if (widget.fixtureDate case final date?)
-            OpponentManagerLine(
-              careerId: widget.careerId,
-              nationId: widget.oppNationId,
-              date: date,
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.surface,
+              borderRadius: AppRadii.mdAll,
             ),
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.xs),
+              child: Row(
+                spacing: AppSpacing.xs,
+                children: [
+                  Expanded(
+                    child: _tabButton(label: l.matchHeadToHead, index: 0),
+                  ),
+                  Expanded(
+                    child: _tabButton(label: l.matchDossierTitle, index: 1),
+                  ),
+                ],
+              ),
+            ),
+          ),
           const SizedBox(height: AppSpacing.md),
           if (_tab == 0)
             _H2HBody(
@@ -658,58 +653,53 @@ class _OpponentBriefingState extends State<OpponentBriefing> {
               saveSeed: widget.saveSeed,
               fixtureDate: widget.fixtureDate,
             ),
+          if (widget.fixtureDate case final date?) ...[
+            const SizedBox(height: AppSpacing.sm),
+            OpponentManagerLine(
+              careerId: widget.careerId,
+              nationId: widget.oppNationId,
+              date: date,
+            ),
+          ],
         ],
       ),
     );
   }
 
-  Widget _tabButton({
-    required String label,
-    required IconData icon,
-    required int index,
-  }) {
+  Widget _tabButton({required String label, required int index}) {
     final active = _tab == index;
     return MouseRegion(
       cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        onTap: () => setState(() => _tab = index),
-        behavior: HitTestBehavior.opaque,
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-          decoration: BoxDecoration(
-            color: active ? AppColors.secondaryContainer : Colors.transparent,
-            borderRadius: AppRadii.smAll,
-            border: Border.all(
-              color: active ? AppColors.primary : AppColors.outlineVariant,
+      child: Semantics(
+        button: true,
+        selected: active,
+        child: GestureDetector(
+          onTap: () => setState(() => _tab = index),
+          behavior: HitTestBehavior.opaque,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 40),
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+            decoration: BoxDecoration(
+              color: active ? AppColors.surfaceBright : Colors.transparent,
+              borderRadius: AppRadii.baseAll,
             ),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                icon,
-                size: 16,
-                color: active ? AppColors.primary : AppColors.onSurfaceVariant,
-              ),
-              const SizedBox(width: AppSpacing.xs),
-              Flexible(
-                child: Text(
-                  widget.capitals
-                      ? label.capsIn(
-                          Localizations.localeOf(context).languageCode,
-                        )
-                      : label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.labelSmall.copyWith(
-                    color: active
-                        ? AppColors.primary
-                        : AppColors.onSurfaceVariant,
-                    fontWeight: active ? FontWeight.w700 : FontWeight.w500,
-                  ),
+            // Shrinks rather than cuts, in a long language at a large text size.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                widget.capitals
+                    ? label.capsIn(Localizations.localeOf(context).languageCode)
+                    : label,
+                maxLines: 1,
+                style: AppTypography.plainSmall.copyWith(
+                  color: active
+                      ? AppColors.onSurface
+                      : AppColors.onSurfaceVariant,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ),
@@ -756,52 +746,21 @@ class _H2HBody extends ConsumerWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              h.played == 0 ? '—' : l.matchH2hMet(h.played),
-              style: AppTypography.labelSmall.copyWith(
-                color: AppColors.onSurfaceVariant,
+            if (h.played > 0)
+              HeadToHeadTally(
+                won: h.winsA,
+                drawn: h.draws,
+                lost: h.winsB,
+                goalsFor: h.goalsA,
+                goalsAgainst: h.goalsB,
               ),
-            ),
-            if (h.played > 0) ...[
-              const SizedBox(height: AppSpacing.sm),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  _Tally(
-                    value: h.winsA,
-                    label: l.matchH2hWon,
-                    color: AppColors.positive,
-                  ),
-                  _Tally(
-                    value: h.draws,
-                    label: l.matchH2hDrawn,
-                    color: AppColors.onSurfaceVariant,
-                  ),
-                  _Tally(
-                    value: h.winsB,
-                    label: l.matchH2hLost,
-                    color: AppColors.error,
-                  ),
-                  _Tally(
-                    value: h.goalsA,
-                    label: 'GF',
-                    color: AppColors.onSurface,
-                  ),
-                  _Tally(
-                    value: h.goalsB,
-                    label: 'GA',
-                    color: AppColors.onSurface,
-                  ),
-                ],
-              ),
-            ],
             const SizedBox(height: AppSpacing.sm),
             Row(
               children: [
                 Expanded(
                   child: Text(
-                    edge,
-                    style: AppTypography.labelSmall.copyWith(
+                    h.played == 0 ? edge : '${l.matchH2hMet(h.played)} · $edge',
+                    style: AppTypography.plainSmall.copyWith(
                       color: AppColors.onSurfaceVariant,
                     ),
                   ),
@@ -834,7 +793,7 @@ class _H2HBody extends ConsumerWidget {
                     label: Text(
                       l.matchPreviewAllMeetings,
                       maxLines: 1,
-                      style: AppTypography.labelMedium.copyWith(
+                      style: AppTypography.plainMedium.copyWith(
                         color: AppColors.primary,
                       ),
                     ),
@@ -927,17 +886,18 @@ class _DossierBody extends ConsumerWidget {
           children: [
             Text(
               l.matchDossierForm,
-              style: AppTypography.labelSmall.copyWith(
+              style: AppTypography.plainSmall.copyWith(
                 color: AppColors.onSurfaceVariant,
-                letterSpacing: 1,
               ),
             ),
             const SizedBox(width: AppSpacing.sm),
             if (form == null || form.results.isEmpty)
-              Text(
-                l.matchDossierNoGames,
-                style: AppTypography.labelSmall.copyWith(
-                  color: AppColors.onSurfaceVariant,
+              Expanded(
+                child: Text(
+                  l.matchDossierNoGames,
+                  style: AppTypography.plainSmall.copyWith(
+                    color: AppColors.onSurfaceVariant,
+                  ),
                 ),
               )
             else
@@ -945,16 +905,14 @@ class _DossierBody extends ConsumerWidget {
                 _FormPip(result: r),
                 const SizedBox(width: 4),
               ],
-            const Spacer(),
+            if (form != null && form.results.isNotEmpty) const Spacer(),
             if (form != null)
               Text(
                 moraleLabel(l, form.morale),
-                style: AppTypography.labelSmall.copyWith(
+                style: AppTypography.plainSmall.copyWith(
                   color: form.morale >= 60
-                      ? AppColors.positive
-                      : form.morale >= 42
-                      ? AppColors.onSurfaceVariant
-                      : AppColors.error,
+                      ? AppColors.onSurface
+                      : AppColors.onSurfaceVariant,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -978,9 +936,8 @@ class _DossierBody extends ConsumerWidget {
           const SizedBox(height: AppSpacing.md),
           Text(
             l.matchDossierKeyMen,
-            style: AppTypography.labelSmall.copyWith(
+            style: AppTypography.plainSmall.copyWith(
               color: AppColors.onSurfaceVariant,
-              letterSpacing: 1,
             ),
           ),
           const SizedBox(height: AppSpacing.xs),
@@ -1010,7 +967,7 @@ class _OpponentTitle extends StatelessWidget {
           name,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: AppTypography.labelMedium,
+          style: AppTypography.plainMedium,
         ),
       ),
       if (nickname case final nick?)
@@ -1021,7 +978,7 @@ class _OpponentTitle extends StatelessWidget {
               '“$nick”',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppTypography.labelSmall.copyWith(
+              style: AppTypography.plainSmall.copyWith(
                 color: AppColors.onSurfaceVariant,
                 fontStyle: FontStyle.italic,
               ),
@@ -1041,24 +998,43 @@ class _FormPip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (label, color) = switch (result) {
-      > 0 => ('W', AppColors.positive),
-      < 0 => ('L', AppColors.error),
-      _ => ('D', AppColors.onSurfaceVariant),
+    // A win is filled, a draw outlined, a defeat only a dim letter: told
+    // apart without a good and a bad colour.
+    final (label, fill, edge, ink) = switch (result) {
+      > 0 => (
+        'W',
+        AppColors.primary,
+        AppColors.primary,
+        AppColors.onPrimary,
+      ),
+      < 0 => (
+        'L',
+        AppColors.surfaceContainerHigh,
+        AppColors.surfaceContainerHigh,
+        AppColors.onSurfaceVariant,
+      ),
+      _ => (
+        'D',
+        Colors.transparent,
+        AppColors.outline,
+        AppColors.onSurface,
+      ),
     };
     return Container(
-      width: 18,
-      height: 18,
+      width: 22,
+      height: 22,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.18),
+        color: fill,
         borderRadius: AppRadii.smAll,
-        border: Border.all(color: color.withValues(alpha: 0.5)),
+        border: Border.all(color: edge),
       ),
       child: Text(
         label,
-        style: AppTypography.labelSmall.copyWith(
-          color: color,
+        style: AppTypography.plainSmall.copyWith(
+          color: ink,
+          fontSize: 12,
+          height: 1,
           fontWeight: FontWeight.w700,
         ),
       ),
@@ -1083,7 +1059,7 @@ class _KeyManRow extends StatelessWidget {
             width: 34,
             child: Text(
               player.position.label,
-              style: AppTypography.labelSmall.copyWith(
+              style: AppTypography.plainSmall.copyWith(
                 color: AppColors.onSurfaceVariant,
                 fontWeight: FontWeight.w700,
               ),
@@ -1103,7 +1079,7 @@ class _KeyManRow extends StatelessWidget {
           const SizedBox(width: AppSpacing.xs),
           Text(
             '${player.overall}',
-            style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
+            style: AppTypography.plainMedium.copyWith(color: AppColors.primary),
           ),
         ],
       ),
@@ -1111,45 +1087,110 @@ class _KeyManRow extends StatelessWidget {
   }
 }
 
-class _Tally extends StatelessWidget {
-  const _Tally({
-    required this.value,
-    required this.label,
-    required this.color,
+/// The preview of a second leg: a flat panel under the headline with the
+/// first leg as it was played ("1ST LEG [flag] NED 2–1 ENG [flag]", its home
+/// side first) over a 1 px rule, and under it the rule for a level tie
+/// ("LEVEL ON AGGREGATE: EXTRA TIME, THEN PENALTIES": no away goals).
+///
+/// Where the score does not fit beside its label (a narrow phone at a large
+/// text size) it takes a line of its own rather than be cut.
+class MatchFirstLegPanel extends StatelessWidget {
+  const MatchFirstLegPanel({
+    required this.homeCode,
+    required this.awayCode,
+    required this.homeGoals,
+    required this.awayGoals,
+    super.key,
   });
 
-  final int value;
-  final String label;
-  final Color color;
+  /// The first leg's home and away side, and what each scored in it.
+  final String homeCode;
+  final String awayCode;
+  final int homeGoals;
+  final int awayGoals;
+
+  static const Key panelKey = Key('preview.firstLeg');
+  static const Key scoreKey = Key('preview.firstLeg.score');
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(
-          '$value',
-          style: AppTypography.titleMedium.copyWith(color: color),
-        ),
-        Text(
-          label.capsIn(Localizations.localeOf(context).languageCode),
-          style: AppTypography.labelSmall.copyWith(
-            color: AppColors.onSurfaceVariant,
+    final l = AppLocalizations.of(context);
+    final small = AppTypography.plainSmall.copyWith(
+      color: AppColors.onSurfaceVariant,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
+    // A scoreline reads home left, away right in every language, its codes
+    // saying which side is which.
+    final score = Directionality(
+      textDirection: TextDirection.ltr,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FlagDisc(homeCode, size: 14),
+          const SizedBox(width: 4),
+          Flexible(
+            child: Text(
+              '$homeCode $homeGoals–$awayGoals $awayCode',
+              key: scoreKey,
+              maxLines: 1,
+              softWrap: false,
+              overflow: TextOverflow.ellipsis,
+              style: small.copyWith(
+                fontWeight: FontWeight.w600,
+                color: AppColors.onSurface,
+              ),
+            ),
           ),
-        ),
-      ],
+          const SizedBox(width: 4),
+          FlagDisc(awayCode, size: 14),
+        ],
+      ),
+    );
+    return Container(
+      key: panelKey,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.sm,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceContainerLow,
+        borderRadius: AppRadii.mdAll,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: 2,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                l.matchTinyFirstLeg,
+                style: small,
+              ),
+              score,
+            ],
+          ),
+          Container(
+            height: 1,
+            margin: const EdgeInsets.symmetric(vertical: 6),
+            color: AppColors.outlineVariant,
+          ),
+          Text(
+            l.matchTieRule,
+            style: small,
+          ),
+        ],
+      ),
     );
   }
 }
 
-/// The fixture's headline: both squads' strength either side of the kick-off.
+/// The fixture's headline: the competition and the date, and under them both
+/// sides with their strength either side of the kick-off.
 ///
 /// Its own widget so the width guard can pump the one row on this screen that
-/// is genuinely tight — three columns laid out `spaceEvenly` with no [Expanded]
-/// anywhere, so every one of them takes the width its longest word asks for
-/// and the row bursts rather than ellipsising when they do not fit. Czech asks
-/// for more of that width than English at every point: a longer word for the
-/// squad's overall, and a date that carries a full stop the English one does
-/// not.
+/// is genuinely tight.
 class MatchHeadline extends StatelessWidget {
   const MatchHeadline({
     required this.homeCode,
@@ -1157,11 +1198,31 @@ class MatchHeadline extends StatelessWidget {
     required this.awayCode,
     required this.awayOverall,
     required this.date,
+    this.homeName,
+    this.awayName,
+    this.stage,
+    this.stageColor,
+    this.kickOff,
+    this.weather,
     this.careerId,
     this.homeNationId,
     this.awayNationId,
     super.key,
   });
+
+  /// Each side's name under its flag; its code where none is given.
+  final String? homeName;
+  final String? awayName;
+
+  /// The competition, written before the date, and its colour under a
+  /// finals host's skin. Null where the page's heading already has it.
+  final String? stage;
+  final Color? stageColor;
+
+  /// When the match kicks off, local time at the ground, and the weather it
+  /// is played in: between the two sides, or "VS" where they are not given.
+  final KickOffTime? kickOff;
+  final WeatherKind? weather;
 
   final String homeCode;
   final int homeOverall;
@@ -1177,62 +1238,103 @@ class MatchHeadline extends StatelessWidget {
   final int? awayNationId;
 
   @override
-  Widget build(BuildContext context) => Row(
-    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+  Widget build(BuildContext context) => Column(
     children: [
-      // Flexible, all three: every child here used to take the width its
-      // longest word asked for, so two overalls plus the date came to more
-      // than a 360pt phone has and the row painted outside its own card.
-      //
-      // The share of the width is only half the fix. The Czech label read
-      // "Celkový přehled" — fifteen characters against the English seven —
-      // and a share it could be held to still cut the NUMBER off the end,
-      // which is the one thing on this card the manager came to read. So the
-      // label gave way instead: "Celkově" says the same thing in seven.
-      Flexible(
-        child: _Side(
-          code: homeCode,
-          overall: homeOverall,
-          careerId: careerId,
-          nationId: homeNationId,
+      Text(
+        [
+          ?stage,
+          AppDate.weekdayDayMonth(context, date),
+        ].join(' · '),
+        textAlign: TextAlign.center,
+        style: AppTypography.plainSmall.copyWith(
+          color: stageColor ?? AppColors.onSurfaceVariant,
         ),
       ),
-      Flexible(
-        child: Column(
+      const SizedBox(height: AppSpacing.md),
+      // Three equal shares: a long name wraps inside its own.
+      Row(
+        children: [
+          Expanded(
+            child: _Side(
+              code: homeCode,
+              name: homeName,
+              overall: homeOverall,
+              careerId: careerId,
+              nationId: homeNationId,
+            ),
+          ),
+          Expanded(child: _centre(context)),
+          Expanded(
+            child: _Side(
+              code: awayCode,
+              name: awayName,
+              overall: awayOverall,
+              careerId: careerId,
+              nationId: awayNationId,
+            ),
+          ),
+        ],
+      ),
+    ],
+  );
+
+  Widget _centre(BuildContext context) {
+    final time = kickOff;
+    final sky = weather;
+    if (time == null || sky == null) {
+      return const Text(
+        'VS',
+        textAlign: TextAlign.center,
+        style: AppTypography.labelLarge,
+      );
+    }
+    return Column(
+      key: GroundCard.conditionsKey,
+      children: [
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            BidiRun.ltr(context, time.label),
+            maxLines: 1,
+            style: AppTypography.headlineMedium.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text('VS', style: AppTypography.labelLarge),
-            const SizedBox(height: 2),
-            Text(
-              AppDate.weekdayDayMonthCaps(context, date),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTypography.labelSmall.copyWith(
-                color: AppColors.onSurfaceVariant,
+            Icon(
+              GroundCard.weatherIcon(sky),
+              size: 16,
+              color: AppColors.onSurfaceVariant,
+            ),
+            const SizedBox(width: AppSpacing.xs),
+            Flexible(
+              child: Text(
+                GroundCard.weatherLabel(AppLocalizations.of(context), sky),
+                style: AppTypography.plainSmall.copyWith(
+                  color: AppColors.onSurfaceVariant,
+                ),
               ),
             ),
           ],
         ),
-      ),
-      Flexible(
-        child: _Side(
-          code: awayCode,
-          overall: awayOverall,
-          careerId: careerId,
-          nationId: awayNationId,
-        ),
-      ),
-    ],
-  );
+      ],
+    );
+  }
 }
 
 class _Side extends StatelessWidget {
   const _Side({
     required this.code,
     required this.overall,
+    this.name,
     this.careerId,
     this.nationId,
   });
   final String code;
+  final String? name;
   final int? careerId;
   final int? nationId;
 
@@ -1246,13 +1348,15 @@ class _Side extends StatelessWidget {
     // A youth side's level beside its code: "USA [U-21]".
     final level = MatchTeamLevel.ofTeam(nationId ?? 0);
     final codeText = Text(
-      nationCodeLabel(code),
-      maxLines: 1,
-      style: AppTypography.labelMedium,
+      name ?? nationCodeLabel(code),
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      textAlign: TextAlign.center,
+      style: AppTypography.titleMedium.copyWith(fontSize: 17, height: 1.2),
     );
     final block = Column(
       children: [
-        FlagDisc(code, size: 48),
+        FlagDisc(code, size: 60),
         const SizedBox(height: AppSpacing.xs),
         if (level == TeamLevel.senior)
           codeText
@@ -1271,7 +1375,7 @@ class _Side extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           textAlign: TextAlign.center,
-          style: AppTypography.labelSmall.copyWith(
+          style: AppTypography.plainSmall.copyWith(
             color: AppColors.onSurfaceVariant,
           ),
         ),
@@ -1321,10 +1425,10 @@ class MatchUnavailableCard extends ConsumerWidget {
       children: [
         Text(
           l.absenceUnavailableTitle,
-          style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
+          style: AppTypography.plainMedium.copyWith(color: AppColors.primary),
         ),
         const SizedBox(height: AppSpacing.sm),
-        AppCard(
+        PlainCard(
           padding: const EdgeInsets.symmetric(
             vertical: AppSpacing.sm,
             horizontal: AppSpacing.md,
@@ -1379,7 +1483,7 @@ class _UnavailableRow extends StatelessWidget {
               width: 34,
               child: Text(
                 player.position.label,
-                style: AppTypography.labelSmall.copyWith(
+                style: AppTypography.plainSmall.copyWith(
                   color: AppColors.onSurfaceVariant,
                   fontWeight: FontWeight.w700,
                 ),
@@ -1440,11 +1544,11 @@ class _XiRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color fit;
     if (player.position == slot) {
-      fit = AppColors.positive;
+      fit = AppColors.onSurfaceVariant;
     } else if (player.category == slot.category) {
       fit = AppColors.primary;
     } else {
-      fit = AppColors.error;
+      fit = AppColors.warning;
     }
     // The player's overall is shown as-is — the same number the squad screen
     // and the live match show. Only the positional dock is annotated, so a
@@ -1459,7 +1563,7 @@ class _XiRow extends StatelessWidget {
             width: 34,
             child: Text(
               slot.label,
-              style: AppTypography.labelSmall.copyWith(
+              style: AppTypography.plainSmall.copyWith(
                 color: fit,
                 fontWeight: FontWeight.w700,
               ),
@@ -1480,8 +1584,8 @@ class _XiRow extends StatelessWidget {
           ],
           Text(
             '${player.overall}',
-            style: AppTypography.labelMedium.copyWith(
-              color: penalised ? AppColors.error : AppColors.primary,
+            style: AppTypography.plainMedium.copyWith(
+              color: penalised ? AppColors.warning : AppColors.primary,
             ),
           ),
           if (penalised)
@@ -1489,8 +1593,8 @@ class _XiRow extends StatelessWidget {
               padding: const EdgeInsetsDirectional.only(start: 2),
               child: Text(
                 '→$effective',
-                style: AppTypography.labelSmall.copyWith(
-                  color: AppColors.error,
+                style: AppTypography.plainSmall.copyWith(
+                  color: AppColors.warning,
                 ),
               ),
             ),

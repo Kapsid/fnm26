@@ -1,14 +1,21 @@
+import 'dart:collection';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/util/message_text.dart';
+import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/repositories/career_repository.dart';
+import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/career/job_dossier_view.dart';
 import 'package:fnm/features/career/nation_offers_providers.dart';
+import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/hub/cycle_rollover_screen.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
+import 'package:fnm/features/tactics/nation_squad_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 
@@ -34,16 +41,35 @@ class _RecordingSeason extends SeasonService {
   }
 }
 
+/// Every player read as a regular of many tournament starts: the club
+/// development the manager's own squad screens fold in.
+class _EveryoneStarted extends MapBase<int, int> {
+  @override
+  int? operator [](Object? key) => key is int ? 60 : null;
+  @override
+  void operator []=(int key, int value) {}
+  @override
+  void clear() {}
+  @override
+  Iterable<int> get keys => const [];
+  @override
+  int? remove(Object? key) => null;
+}
+
 Future<SeededSave> _open(
   WidgetTester tester, {
   Size size = kPhoneSize,
   FormFactor formFactor = FormFactor.phone,
   Locale locale = const Locale('en'),
+  List<Override> overrides = const [],
 }) async {
   final save = await seedSave(
     tester,
     formFactor: formFactor,
-    overrides: [seasonServiceProvider.overrideWith(_RecordingSeason.new)],
+    overrides: [
+      seasonServiceProvider.overrideWith(_RecordingSeason.new),
+      ...overrides,
+    ],
   );
   await pumpRoute(
     tester,
@@ -115,6 +141,70 @@ Future<void> _scout(WidgetTester tester, int nationId) async {
 }
 
 void main() {
+  testWidgets('the dossier on his own job rates his men as his squad does', (
+    tester,
+  ) async {
+    // A tester managing Trinidad and Tobago saw his full-backs listed at 72
+    // and 70 among the dossier's top players while the lineup sheet read
+    // them at 78 and 79: the dossier took the world's read of the pool,
+    // without the club development his own squad screens fold in.
+    final save = await _open(
+      tester,
+      overrides: [
+        careerDevBonusProvider.overrideWith(
+          (ref, _) async => _EveryoneStarted(),
+        ),
+      ],
+    );
+    final d = await _dossier(tester, save, save.nationId);
+    late NationSquadData squad;
+    late List<Player> world;
+    await tester.runAsync(() async {
+      final sub = save.container.listen(
+        nationSquadProvider(save.careerId).future,
+        (_, _) {},
+      );
+      try {
+        squad = (await sub.read())!;
+      } finally {
+        sub.close();
+      }
+      final career = (await save.container
+          .read(careerRepositoryProvider)
+          .byId(save.careerId))!;
+      world = await save.container
+          .read(playerRepositoryProvider)
+          .byNation(
+            save.nationId,
+            agingYears: CareerService.agingYears(career),
+            saveSeed: career.rngSeed,
+            careerId: career.id,
+          );
+    });
+    final squadOverall = {
+      for (final r in squad.rows) r.player.id: r.player.overall,
+    };
+    final worldOverall = {for (final p in world) p.id: p.overall};
+    expect(d.squad.top, hasLength(5));
+    for (final p in d.squad.top) {
+      expect(p.overall, squadOverall[p.id], reason: p.name);
+    }
+    expect(
+      d.squad.top.any((p) => p.overall > (worldOverall[p.id] ?? 0)),
+      isTrue,
+      reason: 'the development shows: the world read is lower',
+    );
+    // The team rating is the best eleven of the same read.
+    final best = squad.rows.map((r) => r.player.overall).toList()
+      ..sort((a, b) => b.compareTo(a));
+    final xi = best.take(11).toList();
+    expect(
+      d.squad.rating,
+      (xi.fold<int>(0, (s, o) => s + o) / xi.length).round(),
+    );
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('an offer opens a dossier, and taking the job from it picks it', (
     tester,
   ) async {

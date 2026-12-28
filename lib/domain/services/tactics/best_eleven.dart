@@ -32,10 +32,15 @@ import 'package:fnm/domain/services/tactics/position_fit.dart';
 /// [slots] overrides the place each slot plays, for a tactic with places
 /// changed within the formation (`Tactic.positions`); null reads
 /// [formation]'s own.
+///
+/// [favoured] (a youth side's priority players) are read [favouredEdge]
+/// better than they are, so each starts ahead of a man of similar quality
+/// but never ahead of a clearly better one.
 List<int?> bestEleven(
   Formation formation,
   List<Player> pool, {
   List<PlayerPosition>? slots,
+  Set<int> favoured = const {},
 }) {
   final rated = _rated(pool);
   final places = slots ?? formation.positions;
@@ -45,7 +50,12 @@ List<int?> bestEleven(
   ];
   final score = [
     for (final slot in wanted)
-      [for (final r in rated) r.overall - _lineMisfit(slot, r.p, r.overall)],
+      [
+        for (final r in rated)
+          r.overall -
+              _lineMisfit(slot, r.p, r.overall) +
+              (favoured.contains(r.p.id) ? favouredEdge : 0),
+      ],
   ];
   final columns = _bestAssignment(score, rated.length);
   return [for (final c in columns) c == null ? null : rated[c].p.id];
@@ -63,6 +73,11 @@ List<({Player p, int overall})> _rated(List<Player> pool) =>
 /// What playing a man in another position of his own line costs, in rating
 /// points.
 const double sameLinePenalty = 4;
+
+/// How many rating points better than he is a favoured man is read when the
+/// eleven is picked. No more than [sameLinePenalty], so the favour alone never
+/// moves him into another position ahead of an equal natural there.
+const double favouredEdge = 4;
 
 /// The manager's own default XI: exactly [bestEleven]'s pick. The manager may
 /// still put anyone anywhere himself.

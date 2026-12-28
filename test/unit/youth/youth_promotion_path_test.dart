@@ -85,17 +85,20 @@ void main() {
     depthFrom: -PlayerLifecycle.backfillYears,
   ).firstWhere((p) => p.age == 22);
 
-  test('no mark, no change: the senior pool is the one it always was', () async {
-    final id = await career();
-    for (final years in [0, 5, 9]) {
-      final pool = await senior(id, years);
-      expect(pool.where((p) => PlayerLifecycle.isDepthId(p.id)), isEmpty);
-    }
-    // A mark for another nation changes nothing here either.
-    final before = [for (final p in await senior(id, 5)) p.id];
-    await youth.promote(id, nation + 1, [depthBoyAt22().id], agingYear: 5);
-    expect([for (final p in await senior(id, 5)) p.id], before);
-  });
+  test(
+    'no mark, no change: the senior pool is the one it always was',
+    () async {
+      final id = await career();
+      for (final years in [0, 5, 9]) {
+        final pool = await senior(id, years);
+        expect(pool.where((p) => PlayerLifecycle.isDepthId(p.id)), isEmpty);
+      }
+      // A mark for another nation changes nothing here either.
+      final before = [for (final p in await senior(id, 5)) p.id];
+      await youth.promote(id, nation + 1, [depthBoyAt22().id], agingYear: 5);
+      expect([for (final p in await senior(id, 5)) p.id], before);
+    },
+  );
 
   test('a promoted depth boy plays on in the senior pool past 23', () async {
     final id = await career();

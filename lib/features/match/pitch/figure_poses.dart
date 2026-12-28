@@ -230,6 +230,16 @@ enum FigureMotion {
   fallRoll,
   lieDown,
   injured,
+
+  /// An injury's lead-ins (see `InjuryLeadIn`), each ending on his back
+  /// as [injured] begins: a hamstring going on a sprint, an ankle turned
+  /// as he plants, an awkward landing from a header, knocked off his feet
+  /// in a collision, a ball struck into him.
+  hamstring,
+  ankleTurn,
+  awkwardLanding,
+  knockedDown,
+  struckDown,
   getUp,
   stretcher,
   protest,
@@ -391,6 +401,19 @@ abstract final class FigurePoses {
     armL: limb(0.25, 0.38, 0.55),
     armR: limb(0.25, 0.38, 0.55),
   );
+
+  /// Face down on the grass (an injury's lead-in on its way to [_hurt]).
+  static final FigureSkeleton _downFront = FigureSkeleton(
+    lean: 0,
+    legL: limb(0.2, 0.12, 0.6),
+    legR: limb(-0.1, 0.12, 0.3),
+    armL: limb(1.2, 0.5, 0.4),
+    armR: limb(1.4, 0.4, 0.3),
+    df: -0.45,
+  );
+
+  /// On his back, hurt: [FigureMotion.injured] as it begins.
+  static final FigureSkeleton _hurt = _pose(FigureMotion.injured, 0, false);
 
   /// [m] at [phase] (0 to 1), toward his right ([side] 1) or left (-1).
   /// [heavy]: legs gone late in a match (gaits only).
@@ -1416,6 +1439,234 @@ abstract final class FigurePoses {
           armL: limb(1.25, 0.25, 0.35),
           armR: limb(1.25, 0.25, 0.35),
         );
+      case FigureMotion.hamstring:
+        // Pulls up mid-sprint, a hand to the back of his right thigh, a
+        // hop on the other leg, and down onto the grass.
+        final clutch = limb(-0.6, 0.3, 1.2, -0.5);
+        return _seq([
+          (
+            0,
+            gait(
+              0.25,
+              k: 1.05,
+              lean: 0.25,
+              armSwing: 0.95,
+              armBend: 1.45,
+              kneeLift: 1.6,
+              hip: 0.45,
+            ),
+          ),
+          (
+            0.2,
+            FigureSkeleton(
+              hip: 0.46,
+              lean: 0.02,
+              nod: 0.12,
+              legL: limb(0.15, 0.08, 0.2),
+              legR: limb(-0.35, 0.08, 1.5),
+              armL: limb(0.5, 0.7, 0.5),
+              armR: clutch,
+            ),
+          ),
+          (
+            0.38,
+            FigureSkeleton(
+              hip: 0.46,
+              lean: 0.08,
+              nod: 0.05,
+              du: 0.035,
+              legL: limb(0.05, 0.08, 0.45),
+              legR: limb(-0.3, 0.08, 1.4),
+              armL: limb(0.3, 0.95, 0.4),
+              armR: clutch,
+            ),
+          ),
+          (
+            0.55,
+            FigureSkeleton(
+              hip: 0.42,
+              lean: 0.35,
+              nod: -0.15,
+              legL: limb(0.2, 0.1, 0.7),
+              legR: limb(-0.1, 0.08, 0.9),
+              armL: limb(0.9, 0.4, 0.5),
+              armR: clutch,
+            ),
+          ),
+          (
+            0.72,
+            FigureSkeleton(
+              hip: 0.22,
+              lean: 0.5,
+              nod: -0.2,
+              legL: limb(1.3, 0.1, 2),
+              legR: limb(0.4, 0.1, 0.6),
+              armL: limb(1.2, 0.3, 0.4),
+              armR: clutch,
+            ),
+          ),
+          (0.86, _downFront.copyWith(yaw: 1.4, tip: 1.4, armR: clutch)),
+          (1, _hurt),
+        ], p);
+      case FigureMotion.ankleTurn:
+        // Planted to turn, the ankle rolls under him, the knee goes, and
+        // he is down holding it.
+        return _seq([
+          (
+            0,
+            FigureSkeleton(
+              hip: 0.44,
+              lean: 0.15,
+              roll: 0.12,
+              legL: limb(-0.3, 0.08, 0.7),
+              legR: limb(0.35, 0.3, 0.35),
+              armL: limb(0.4, 0.5, 0.6),
+              armR: limb(0.4, 0.5, 0.6),
+            ),
+          ),
+          (
+            0.2,
+            FigureSkeleton(
+              hip: 0.41,
+              lean: 0.2,
+              roll: -0.3,
+              nod: -0.1,
+              legL: limb(-0.1, 0.1, 0.6),
+              legR: limb(0.15, 0.42, 0.7),
+              armL: limb(0.3, 1.1, 0.3),
+              armR: limb(0.5, 0.9, 0.3),
+            ),
+          ),
+          (
+            0.42,
+            FigureSkeleton(
+              hip: 0.26,
+              lean: 0.3,
+              roll: -0.5,
+              tip: 0.5,
+              legL: limb(0.6, 0.1, 1.4),
+              legR: limb(0.5, 0.35, 1.5),
+              armL: limb(1.1, 0.6, 0.2),
+              armR: limb(1.1, 0.6, 0.2),
+            ),
+          ),
+          (0.62, _downFront.copyWith(tip: 1.45, roll: -0.25)),
+          (0.8, _downFront.copyWith(yaw: 1.6, roll: -0.1)),
+          (1, _hurt),
+        ], p);
+      case FigureMotion.awkwardLanding:
+        // Coming down from a header on one leg, the knee giving way.
+        return _seq([
+          (
+            0,
+            FigureSkeleton(
+              lean: 0.05,
+              nod: 0.15,
+              du: 0.24,
+              legL: limb(0.35, 0.1, 1),
+              legR: limb(0.15, 0.1, 0.7),
+              armL: limb(0.7, 1, 0.5),
+              armR: limb(0.9, 0.8, 0.4),
+            ),
+          ),
+          (
+            0.22,
+            FigureSkeleton(
+              hip: 0.45,
+              lean: -0.1,
+              legL: limb(-0.3, 0.1, 1),
+              legR: limb(0.15, 0.2, 0.25),
+              armL: limb(0.4, 1.1, 0.3),
+              armR: limb(0.4, 1.1, 0.3),
+            ),
+          ),
+          (
+            0.42,
+            FigureSkeleton(
+              hip: 0.3,
+              lean: 0.25,
+              roll: 0.35,
+              nod: -0.2,
+              legL: limb(0.3, 0.1, 0.9),
+              legR: limb(0.4, 0.35, 1.6),
+              armL: limb(0.6, 1, 0.3),
+              armR: limb(1, 0.7, 0.2),
+            ),
+          ),
+          (0.62, _downFront.copyWith(tip: 1.4, roll: 0.35)),
+          (0.82, _downFront.copyWith(yaw: 1.7, roll: 0.1)),
+          (1, _hurt),
+        ], p);
+      case FigureMotion.knockedDown:
+        // Running into the other man: jolted back, arms flung, spun down.
+        return _seq([
+          (0, gait(0.6, k: 0.9, lean: 0.2)),
+          (
+            0.18,
+            FigureSkeleton(
+              lean: -0.25,
+              nod: 0.35,
+              roll: 0.25,
+              du: 0.05,
+              legL: limb(0.4, 0.15, 0.3),
+              legR: limb(-0.4, 0.1, 0.9),
+              armL: limb(0.3, 1.2, 0.4),
+              armR: limb(-0.2, 1, 0.3),
+            ),
+          ),
+          (
+            0.4,
+            FigureSkeleton(
+              hip: 0.3,
+              tip: 0.8,
+              roll: 0.5,
+              yaw: 0.6,
+              df: -0.15,
+              legL: limb(0.3, 0.15, 0.6),
+              legR: limb(-0.2, 0.15, 0.8),
+              armL: limb(1.3, 0.6, 0.2),
+              armR: limb(1.3, 0.6, 0.2),
+            ),
+          ),
+          (0.6, _downFront.copyWith(tip: 1.5, roll: 0.2, yaw: 1.2)),
+          (0.8, _downFront.copyWith(yaw: 2.4)),
+          (1, _hurt),
+        ], p);
+      case FigureMotion.struckDown:
+        // The ball into him from close range: doubled over, to his knees,
+        // and down.
+        final belly = limb(0.5, 0.2, 1.8, -0.8);
+        return _seq([
+          (0, ready),
+          (
+            0.15,
+            FigureSkeleton(
+              hip: 0.42,
+              lean: 0.55,
+              nod: -0.4,
+              df: -0.05,
+              legL: limb(0.2, 0.1, 0.6),
+              legR: limb(0.1, 0.1, 0.6),
+              armL: belly,
+              armR: belly,
+            ),
+          ),
+          (
+            0.4,
+            FigureSkeleton(
+              hip: 0.22,
+              lean: 0.6,
+              nod: -0.35,
+              legL: limb(1.3, 0.1, 2),
+              legR: limb(1.1, 0.12, 1.9),
+              armL: belly,
+              armR: belly,
+            ),
+          ),
+          (0.65, _downFront.copyWith(tip: 1.3, roll: 0.3, armL: belly)),
+          (0.85, _downFront.copyWith(tip: 1.5, yaw: 1.8)),
+          (1, _hurt),
+        ], p);
       case FigureMotion.getUp:
         final onBack = FigureSkeleton(
           tip: 1.52,

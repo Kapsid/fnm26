@@ -9,9 +9,12 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/continental_edition_years.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
+import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
+import 'package:fnm/domain/services/youth/summer_games.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
 /// Writing continents and competitions in the manager's own language.
@@ -216,12 +219,24 @@ Map<String, String> _byEnglishName(AppLocalizations l) => {
   'Friendlies': l.compFriendlies,
   'Nations Cup': l.compNationsCup,
   NationsCups.northAmerica: l.compNorthAmericaNationsCup,
+  // Its League B and League C Finals, honours of their own (see
+  // NaNationsCup.lowerHonourName).
+  for (final tier in const [1, 2])
+    NaNationsCup.lowerHonourName(NationsCups.northAmerica, tier): l
+        .compNcLowerLeague(
+          l.compNorthAmericaNationsCup,
+          NationsCup.leagueLetter(tier),
+        ),
   NationsCups.africa: l.compAfricanNationsCup,
   'Continental Clash': l.compContinentalClash,
+  SummerGames.name: l.compSummerGames,
   RegionalCups.gulf.name: l.compGulfCup,
   RegionalCups.southeastAsia.name: l.compSoutheastAsianChampionship,
   RegionalCups.southernAfrica.name: l.compSouthernAfricanCup,
   RegionalCups.panArab.name: l.compPanArabCup,
+  RegionalCups.southAsia.name: l.compSouthAsiaCup,
+  RegionalCups.eastAsia.name: l.compEastAsiaCup,
+  RegionalCups.centralAsia.name: l.compCentralAsiaCup,
   'Intercontinental Play-off': l.compIntercontinentalPlayoff,
   // Africa's, Asia's and Oceania's own qualifying play-off steps
   // (`ConfedPlayoffs.name`).
@@ -331,6 +346,9 @@ List<(String, String)> _gameNames(AppLocalizations l) => [
   (RegionalCups.southeastAsia.name, l.compSoutheastAsianChampionship),
   (RegionalCups.southernAfrica.name, l.compSouthernAfricanCup),
   (RegionalCups.panArab.name, l.compPanArabCup),
+  (RegionalCups.southAsia.name, l.compSouthAsiaCup),
+  (RegionalCups.eastAsia.name, l.compEastAsiaCup),
+  (RegionalCups.centralAsia.name, l.compCentralAsiaCup),
 ];
 
 /// [withWorldNames] for copy written earlier in the active world's language

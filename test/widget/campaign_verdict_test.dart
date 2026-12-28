@@ -54,6 +54,7 @@ void main() {
         worldRuns: const <({int ordinal, bool over})>[],
         nationsCupRun: null,
         milestones: null,
+        regionalTitles: const <int>{},
       ),
     ),
   ];
@@ -75,6 +76,7 @@ void main() {
     );
     expect(find.byKey(CampaignVerdictScreen.cannotContinueKey), findsOneWidget);
     expect(find.textContaining('too far from the real one'), findsOneWidget);
+    expect(find.byKey(CampaignVerdictScreen.keepPlayingKey), findsNothing);
   });
 
   testWidgets('a settled Grudge has no such note', (tester) async {
@@ -88,6 +90,42 @@ void main() {
       '${Routes.campaignVerdict}?careerId=${save.careerId}',
     );
     expect(find.byKey(CampaignVerdictScreen.cannotContinueKey), findsNothing);
+  });
+
+  testWidgets('Keep playing files the verdict, moves the run to the saves '
+      'and opens its hub', (tester) async {
+    final save = await seedSave(
+      tester,
+      overrides: grudge(settled: true, stars: 1),
+    );
+    await pumpRoute(
+      tester,
+      save,
+      '${Routes.campaignVerdict}?careerId=${save.careerId}',
+    );
+    expect(find.textContaining('goals no longer count'), findsOneWidget);
+    await tester.ensureVisible(
+      find.byKey(CampaignVerdictScreen.keepPlayingKey),
+    );
+    await tester.tap(find.byKey(CampaignVerdictScreen.keepPlayingKey));
+    await settle(tester);
+    final comp = save.container.read(competitionRepositoryProvider);
+    final verdict = await tester.runAsync(
+      () => comp.hasWatchedDraw(save.careerId, 0, campaignVerdictKind),
+    );
+    final moved = await tester.runAsync(
+      () => comp.hasWatchedDraw(save.careerId, 0, campaignMovedKind),
+    );
+    expect(verdict, isTrue);
+    expect(moved, isTrue);
+    final uri = save.container
+        .read(routerProvider)
+        .routeInformationProvider
+        .value
+        .uri;
+    expect(uri.path, Routes.hub);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
   });
 
   testWidgets(
@@ -240,6 +278,7 @@ void main() {
             worldRuns: const <({int ordinal, bool over})>[],
             nationsCupRun: null,
             milestones: null,
+            regionalTitles: const <int>{},
           ),
         ),
       ],
@@ -300,6 +339,8 @@ void main() {
           goal == CampaignGoal.qualifyWorldThenSemiThenTitle ||
           goal == CampaignGoal.pointThenWinThenFinalRound ||
           goal == CampaignGoal.outOfGroupThenWorldThenKnockout ||
+          goal == CampaignGoal.firstWinThenContinentalThenKnockout ||
+          goal == CampaignGoal.regionalThenWorldThenContinental ||
           goal == CampaignGoal.titleTreble) {
         continue;
       }
@@ -361,12 +402,24 @@ void main() {
       campaignRunCounts(CampaignGoal.qualifyBothThenTitle, 'FRIENDLY'),
       isFalse,
     );
-    // The Fallen Giant and Antarctica XI: every competitive match too.
+    // The Fallen Giant, Antarctica XI, the Frigatebirds and Island of the
+    // Gods: every competitive match too, a regional cup's included.
     for (final goal in [
       CampaignGoal.qualifyWorldThenSemiThenTitle,
       CampaignGoal.pointThenWinThenFinalRound,
+      CampaignGoal.firstWinThenContinentalThenKnockout,
+      CampaignGoal.regionalThenWorldThenContinental,
     ]) {
-      for (final round in [null, 'CQ', 'NGROUP', 'OFINAL', 'ICSF', 'SF']) {
+      for (final round in [
+        null,
+        'CQ',
+        'NGROUP',
+        'OFINAL',
+        'ICSF',
+        'SF',
+        'XAGROUP',
+        'XAFL2',
+      ]) {
         expect(campaignRunCounts(goal, round), isTrue, reason: '$goal $round');
       }
       expect(campaignRunCounts(goal, 'FRIENDLY'), isFalse);

@@ -286,4 +286,49 @@ void main() {
       );
     }
   }
+
+  testWidgets(
+    'at a large text size the age and club stay readable; the record wraps',
+    (tester) async {
+      // The reported bug: with a second position and caps on the row, the age
+      // and club were squeezed to nothing at a large text size.
+      tester.view
+        ..physicalSize = const Size(360, 780)
+        ..devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.pumpApp(
+        const Scaffold(body: NationSquadTab(careerId: 1)),
+        overrides: [
+          nationSquadProvider(1).overrideWith(
+            (ref) async => NationSquadData(
+              rows: [
+                _row(
+                  _p(1, 'Kwanairara', PlayerPosition.cm, 52),
+                  caps: 14,
+                  goals: 1,
+                ),
+              ],
+              calledUp: 0,
+              saveSeed: 7,
+            ),
+          ),
+          absenceOutlookProvider(
+            1,
+          ).overrideWith((ref) async => const <int, AbsenceOutlook>{}),
+          captainProvider(1).overrideWith((ref) async => null),
+          captainMoraleProvider(1).overrideWith((ref) async => 0),
+        ],
+      );
+      await tester.pumpAndSettle();
+      final ageClub = find.textContaining('Club 1');
+      expect(ageClub, findsOneWidget);
+      expect(tester.getSize(ageClub).width, greaterThan(60));
+      final record = find.text('14 Caps · 1 Gls');
+      expect(record, findsOneWidget);
+      expect(tester.getSize(record).width, greaterThan(40));
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

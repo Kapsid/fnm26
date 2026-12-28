@@ -217,7 +217,8 @@ class _MatchTabletLayout extends StatelessWidget {
   /// its own aspect; the room it does not need is left below.
   Widget _tv() => LayoutBuilder(
     builder: (context, c) {
-      const header = MatchTvHeader.height;
+      final tv = tvHeader;
+      final header = tv is MatchTvHeader ? tv.heightNow : MatchTvHeader.height;
       final band = momentum == null ? 0.0 : _momentumBand;
       final w = math.max<double>(
         0,
@@ -275,7 +276,7 @@ class _MatchTabletLayout extends StatelessWidget {
                 TabletTabBar(
                   tabs: [
                     SegmentTab(l.matchTabLineups),
-                    SegmentTab(l.matchYourXi),
+                    SegmentTab(l.matchYourXi.capsIn(l.localeName)),
                   ],
                 ),
                 Expanded(
@@ -307,7 +308,9 @@ class _MatchTabletLayout extends StatelessWidget {
           TabletTabBar(
             tabs: [
               SegmentTab(l.matchTabCommentary),
-              SegmentTab(ft ? l.matchTabLineups : l.matchYourXi),
+              SegmentTab(
+                ft ? l.matchTabLineups : l.matchYourXi.capsIn(l.localeName),
+              ),
             ],
           ),
           Expanded(
@@ -331,6 +334,10 @@ class _MatchTabletLayout extends StatelessWidget {
 }
 
 /// The goals so far on a tablet: each side's code over its scorers.
+/// A goal in [_GoalsPanel]: its line ("Name 23'"), and what plays it again
+/// on the pitch, when the pitch can.
+typedef _GoalLine = ({String text, VoidCallback? replay});
+
 class _GoalsPanel extends StatelessWidget {
   const _GoalsPanel({
     required this.homeCode,
@@ -341,8 +348,8 @@ class _GoalsPanel extends StatelessWidget {
 
   final String homeCode;
   final String awayCode;
-  final List<String> home;
-  final List<String> away;
+  final List<_GoalLine> home;
+  final List<_GoalLine> away;
 
   @override
   Widget build(BuildContext context) {
@@ -351,21 +358,48 @@ class _GoalsPanel extends StatelessWidget {
       fontWeight: FontWeight.w800,
     );
     final line = AppTypography.bodySmall.copyWith(color: AppColors.onSurface);
-    Widget side(String code, List<String> goals, bool end) => Expanded(
+    Widget goalRow(_GoalLine g, bool end) {
+      final text = Text(
+        g.text,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        textAlign: end ? TextAlign.end : TextAlign.start,
+        style: line,
+      );
+      final replay = g.replay;
+      if (replay == null) return text;
+      return Semantics(
+        button: true,
+        hint: AppLocalizations.of(context).pitchReplay,
+        child: InkWell(
+          onTap: replay,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(child: text),
+                const SizedBox(width: 3),
+                const Icon(
+                  Icons.replay_rounded,
+                  size: 14,
+                  color: AppColors.onSurfaceVariant,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    Widget side(String code, List<_GoalLine> goals, bool end) => Expanded(
       child: Column(
         crossAxisAlignment: end
             ? CrossAxisAlignment.end
             : CrossAxisAlignment.start,
         children: [
           Text(matchSideCode(context, code), style: head),
-          for (final g in goals)
-            Text(
-              g,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: end ? TextAlign.end : TextAlign.start,
-              style: line,
-            ),
+          for (final g in goals) goalRow(g, end),
         ],
       ),
     );

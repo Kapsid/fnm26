@@ -10,6 +10,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/player_absence.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
+import 'package:fnm/domain/services/player/discipline.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/match/match_providers.dart';
@@ -134,17 +135,24 @@ void main() {
         c.invalidate(matchPreviewProvider);
         continue;
       }
-      final before = await absRepo.forCareer(careerId);
+      // An injury keeps a man out of every match; a ban only out of the
+      // competition it was earned in, and never out of a friendly
+      // (BanScopes, 1.2.2). So the bans are read for THIS fixture, the
+      // injuries straight off the stored rows. Both sides' men are in here.
+      final stored = await absRepo.forCareer(careerId);
+      final forMatch = await absencesForFixture(comp, careerId, stored, next);
       final out = {
-        for (final e in before.entries)
-          if (!e.value.isAvailable) e.key,
+        for (final e in stored.entries)
+          if (e.value.injuryMatches > 0 || !forMatch[e.key]!.isAvailable) e.key,
       };
       if (out.isNotEmpty) absencesSeen++;
       c.invalidate(matchPreviewProvider);
       final preview = await c.read(matchPreviewProvider(careerId).future);
       if (preview == null) break;
-      final mine = preview.playerIsHome ? preview.homeTeam : preview.awayTeam;
-      final fielded = mine.xi.map((p) => p.id).toSet();
+      expect(preview.fixture.id, next.id, reason: 'the bans read for it');
+      final fielded = {
+        for (final p in [...preview.homeTeam.xi, ...preview.awayTeam.xi]) p.id,
+      };
       expect(
         fielded.intersection(out),
         isEmpty,
@@ -152,8 +160,7 @@ void main() {
             'match ${preview.fixture.id}: a banned/injured man was in the XI',
       );
       final featured = {
-        for (final r in preview.result.ratings)
-          if (r.teamNationId == now.nationId) r.playerId,
+        for (final r in preview.result.ratings) r.playerId,
       };
       expect(
         featured.intersection(out),

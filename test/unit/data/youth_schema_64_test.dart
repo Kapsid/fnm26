@@ -48,7 +48,10 @@ void main() {
     expect(await db.select(db.youthDevCredits).get(), isEmpty);
     expect(await db.select(db.youthWatchlist).get(), isEmpty);
     // No credit, no change: the development starts read as before.
-    expect(await DriftCompetitionRepository(db).careerStartsByPlayer(1), <int, int>{});
+    expect(
+      await DriftCompetitionRepository(db).careerStartsByPlayer(1),
+      <int, int>{},
+    );
   });
 
   test('a career bundle carries the new tables', () {
@@ -83,17 +86,15 @@ void main() {
       ),
     ]);
     final fixture = (await youth.fixtures(1)).single;
-    Future<void> credit(int year, Map<int, int> credits) =>
-        youth.addDevCredits(
-          1,
-          fixtureId: fixture.id,
-          teamId: 20037,
-          agingYear: year,
-          lines: {
-            for (final e in credits.entries)
-              e.key: (rating: 7.0, credit: e.value),
-          },
-        );
+    Future<void> credit(int year, Map<int, int> credits) => youth.addDevCredits(
+      1,
+      fixtureId: fixture.id,
+      teamId: 20037,
+      agingYear: year,
+      lines: {
+        for (final e in credits.entries) e.key: (rating: 7.0, credit: e.value),
+      },
+    );
     // Aging year 1: banked. Two appearances of 120 and 100 hundredths make
     // 2.2 appearances, worth one start (half, rounded).
     await credit(1, {501: 120, 502: 100});
@@ -106,10 +107,13 @@ void main() {
     // up); 503 has nothing banked yet.
     expect(Map.of(starts), {501: 1, 502: 1});
     final rows = await youth.devCreditsFor(1, 501);
-    expect([for (final r in rows) (r.agingYear, r.apps, r.credit)], [
-      (1, 2, 220),
-      (2, 1, 300),
-    ]);
+    expect(
+      [for (final r in rows) (r.agingYear, r.apps, r.credit)],
+      [
+        (1, 2, 220),
+        (2, 1, 300),
+      ],
+    );
     expect(rows.first.ratingTenths, 140);
     // A credit from a cycle on the 1.1.2 difficulty is marked like a senior
     // start of that cycle.

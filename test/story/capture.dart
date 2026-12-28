@@ -131,6 +131,7 @@ Future<void> pumpApp(
   ProviderContainer container,
   String location, {
   Locale locale = const Locale('en'),
+  Widget? overlay,
 }) async {
   if (locale.languageCode != 'en') {
     // As the Settings picker sets it, so screens that read the language
@@ -138,26 +139,32 @@ Future<void> pumpApp(
     container.read(localeProvider.notifier).state = locale;
   }
   final router = container.read(routerProvider)..go(location);
-  await tester.pumpWidget(
-    RepaintBoundary(
-      key: kStoryRoot,
-      child: UncontrolledProviderScope(
-        container: container,
-        child: MaterialApp.router(
-          debugShowCheckedModeBanner: false,
-          theme: storyTheme,
-          builder: (context, child) => DefaultTextStyle.merge(
-            style: const TextStyle(fontFamilyFallback: _fallback),
-            child: child!,
-          ),
-          locale: locale,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          routerConfig: router,
-        ),
+  Widget app = UncontrolledProviderScope(
+    container: container,
+    child: MaterialApp.router(
+      debugShowCheckedModeBanner: false,
+      theme: storyTheme,
+      builder: (context, child) => DefaultTextStyle.merge(
+        style: const TextStyle(fontFamilyFallback: _fallback),
+        child: child!,
       ),
+      locale: locale,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      routerConfig: router,
     ),
   );
+  // Drawn over the whole app (a capture's touch marks), never hit-tested.
+  if (overlay != null) {
+    app = Stack(
+      textDirection: TextDirection.ltr,
+      children: [
+        app,
+        Positioned.fill(child: IgnorePointer(child: overlay)),
+      ],
+    );
+  }
+  await tester.pumpWidget(RepaintBoundary(key: kStoryRoot, child: app));
 }
 
 /// Writes what the screen shows now to `<storyOut>/<name>.png`.

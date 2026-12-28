@@ -117,7 +117,7 @@ him), `result` (`scored`, `saved`, `wide`, `post`), `lane`, `diveLane`,
 `rate` a second over `kickSeconds`, each `[taker x, y, facing, ball x, y,
 z, keeper x, y, height]` in pitch metres, the goal at x = 105. They are
 the same frames the game's 2D close-up draws (`ShootoutStaging.frameAt`),
-so both pictures show the same walk, run-up, strike, dive and result. The
+so both pictures show the same step back, run-up, strike, dive and result. The
 view picks the poses (walk, run-up, shot, the keeper's ready stance and
 dive, a fist pump or hands on head), lines the others up in the centre
 circle, and moves on to the next kick by itself after `kickSeconds`;
