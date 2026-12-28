@@ -478,8 +478,13 @@ extension SeasonCycle on SeasonService {
         );
         // Both editions share the one ceremony key: the first's is long
         // watched and every match of it played, so it is cleared for the
-        // second's draw to be offered in its turn.
-        await _comp.unmarkDrawWatched(careerId, cycle, nationsCupDrawKind);
+        // second's draw to be offered in its turn. Only for a manager in
+        // Europe: the key is that of HIS cup, and lifted for anybody else it
+        // hid a one-edition cup he had already seen drawn (North America's,
+        // Africa's) and offered him the very same draw again.
+        if (await _managerConfederation(careerId) == europe) {
+          await _comp.unmarkDrawWatched(careerId, cycle, nationsCupDrawKind);
+        }
       }
     }
 

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_pacer.dart';
@@ -443,6 +444,63 @@ Map<int, String> _labNames(MatchResult r) => {
 };
 
 void main() {
+  test('a shot off the woodwork names the post or the bar it struck, never '
+      'the other', () {
+    // Discord, 2026-12: "the commentary says blocked by the crossbar when it
+    // was the post".
+    final post = {'en': RegExp(r'\bpost\b'), 'cs': RegExp('[Tt]yč')};
+    final bar = {'en': RegExp(r'\b([Cc]rossbar|bar)\b'), 'cs': RegExp('řev')};
+    for (final loc in _locales.entries) {
+      final l = loc.value;
+      final p = post[loc.key]!;
+      final b = bar[loc.key]!;
+      for (final (origin, header) in [
+        for (final o in ShotOrigin.values) (o, false),
+        (ShotOrigin.openPlay, true),
+      ]) {
+        final m = _shot(origin, ShotOutcome.woodwork, header: header);
+        Set<String> said({bool? offTheBar}) => {
+          for (var seed = 0; seed < 64; seed++)
+            pitchLine(
+              l,
+              m,
+              _names,
+              seed,
+              events: _cards,
+              offTheBar: offTheBar,
+            )!,
+        };
+        final why = '${loc.key} ${origin.name} header $header';
+        final offPost = said(offTheBar: false);
+        expect(offPost.where(b.hasMatch), isEmpty, reason: why);
+        expect(offPost.where(p.hasMatch), isNotEmpty, reason: why);
+        expect(offPost.length, greaterThan(1), reason: why);
+        final offBar = said(offTheBar: true);
+        expect(offBar.where(p.hasMatch), isEmpty, reason: why);
+        expect(offBar.length, greaterThan(1), reason: why);
+        final unknown = said();
+        expect(unknown.where(p.hasMatch), isEmpty, reason: why);
+        expect(unknown.where(b.hasMatch), isEmpty, reason: why);
+      }
+      // A shootout's kick is always drawn off a post.
+      for (var i = 0; i < 64; i++) {
+        final line = shootoutKickLine(
+          l,
+          const ShootoutKick(
+            takerId: _shooter,
+            result: KickResult.post,
+            lane: 0,
+            diveLane: 1,
+          ),
+          _names,
+          7,
+          index: i,
+        );
+        expect(b.hasMatch(line), isFalse, reason: '${loc.key} "$line"');
+      }
+    }
+  });
+
   test('every staged moment kind has ≥3 variants in en and cs', () {
     expect(_shotLines(), hasLength(ShotOrigin.values.length * 5 + 5));
     for (final loc in _locales.entries) {
@@ -450,8 +508,18 @@ void main() {
       for (final kind in _stagedKinds().entries) {
         final (moment, expected) = kind.value;
         final lines = {
-          for (var seed = 0; seed < 64; seed++)
-            pitchLine(l, moment, _names, seed, events: _cards),
+          // Off a post, then off the bar: a shot off the woodwork names only
+          // the one it struck (its own test).
+          for (final bar in [false, true])
+            for (var seed = 0; seed < 64; seed++)
+              pitchLine(
+                l,
+                moment,
+                _names,
+                seed,
+                events: _cards,
+                offTheBar: bar,
+              ),
         };
         final want = expected(l).toSet();
         expect(want, hasLength(3), reason: '${loc.key} ${kind.key}');

@@ -16671,7 +16671,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String pitchComShotWoodwork2(String player) {
-    return '$player به تیرک می‌زند!';
+    return '$player به چارچوب دروازه می‌زند!';
   }
 
   @override
@@ -18219,7 +18219,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String matchTimelineWoodwork(String name) {
-    return '$name به تیرک زد';
+    return '$name به چارچوب دروازه زد';
   }
 
   @override

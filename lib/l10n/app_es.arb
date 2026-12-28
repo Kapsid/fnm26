@@ -4206,7 +4206,7 @@
   "pitchComPenaltyReboundBlocked2": "¡{player} caza el rechace, pero le bloquean el disparo!",
   "pitchComPenaltyReboundBlocked3": "¡El rechace le cae a {player}, pero su disparo es bloqueado!",
   "pitchComPenaltyReboundWoodwork1": "¡{player} remata el rechace y da en el poste!",
-  "pitchComPenaltyReboundWoodwork2": "¡Al palo! ¡El remate de {player} vuelve al campo!",
+  "pitchComPenaltyReboundWoodwork2": "¡Madera! ¡El remate de {player} vuelve al campo!",
   "pitchComPenaltyReboundWoodwork3": "¡{player} llega al rechace y hace temblar la portería!",
   "pitchComPenaltyReboundCleared1": "¡Balón suelto en el área, pero {defender} la despeja!",
   "pitchComPenaltyReboundCleared2": "¡{defender} gana a todos el balón suelto y despeja!",

@@ -17231,7 +17231,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String pitchComPenaltyReboundWoodwork2(String player) {
-    return 'Obramowanie! Dobitka $player odbija się od słupka!';
+    return 'Obramowanie! Dobitka $player wraca w pole!';
   }
 
   @override

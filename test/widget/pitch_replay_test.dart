@@ -334,7 +334,7 @@ void main() {
     _image = await createTestImage(width: 4, height: 4);
   });
 
-  testWidgets('the replay key plays the goal again, twice over, the match '
+  testWidgets('the replay key plays the goal again, once, the match '
       'held meanwhile, then play goes on from where it stood', (tester) async {
     final m = await _toGoal(tester);
     final screen = _screen(tester);
@@ -349,13 +349,15 @@ void main() {
     expect(find.byKey(ReplayOverlay.buttonKey), findsNothing);
     expect(_clock(tester).playing, isFalse);
 
-    final passes = <ReplayFocus>{};
+    var last = Duration.zero;
     var closest = 0.0;
     final view = tester.state<PitchMatchViewState>(find.byType(PitchMatchView));
     await _until(tester, () {
-      final show = _replays(tester).show;
-      if (show == null) return true;
-      passes.add(show.pass.focus);
+      final clock = _replays(tester).clock;
+      if (clock == null) return true;
+      // Never back to a second showing.
+      expect(clock.value, greaterThanOrEqualTo(last));
+      last = clock.value;
       closest = closest > view.debugCameraScale
           ? closest
           : view.debugCameraScale;
@@ -366,7 +368,7 @@ void main() {
       expect(screen.shownEvents.length, shown);
       return false;
     });
-    expect(passes, ReplayFocus.values.toSet());
+    expect(last, greaterThan(_secs(m.at)));
     expect(closest, greaterThan(2), reason: 'closer than the live 2x');
     await tester.pump();
     expect(view.widget.clock, same(_clock(tester)));

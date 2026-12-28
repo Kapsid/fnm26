@@ -32,14 +32,21 @@ abstract final class SummerGames {
 
   /// The per-cycle mark: a cycle stamped with it plays the tournament (at
   /// career creation and at every rollover, while the career's setting is
-  /// on). A cycle under way when the setting is turned on has no mark, so an
-  /// old save is never altered mid-cycle.
+  /// on). An old save's cycle under way has no mark, so it is never altered
+  /// mid-cycle.
   static const String kind = 'summerGames1';
 
-  /// The career's setting ("Summer Games football"), stored at cycle 0: on
-  /// for every career created since 1.2.3, absent (off) in every older save
-  /// until the manager turns it on.
+  /// The career's setting ("Summer Games football") on, stored at cycle 0:
+  /// from the start for every career created since 1.2.3, and in an older
+  /// save from its first rollover. A save with neither this nor [offKind]
+  /// reads as on, unless it was plainly turned off (see
+  /// `YouthSeasonService.summerGamesSetting`).
   static const String settingKind = 'summerGamesOn';
+
+  /// The career's setting turned off by the manager, stored at cycle 0: what
+  /// tells his choice apart from a save older than the setting. Must not
+  /// begin with [kind].
+  static const String offKind = 'summerGamesOff';
 
   /// Watched once the manager has seen an edition's draw (per cycle).
   static const String drawWatchedKind = 'summerGamesDraw';

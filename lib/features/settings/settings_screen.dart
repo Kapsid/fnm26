@@ -232,7 +232,7 @@ class SettingsScreen extends ConsumerWidget {
 }
 
 /// The open career's own settings (1.2.3): "Summer Games football", on by
-/// default for a new career, off in an older save until turned on. A change
+/// default (an older save plays them from its next cycle). A change
 /// takes effect from the career's next cycle, so a cycle under way is never
 /// altered.
 class CareerSettingsCard extends ConsumerWidget {

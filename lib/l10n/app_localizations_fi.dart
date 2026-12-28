@@ -18311,7 +18311,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String matchTimelineWoodwork(String name) {
-    return '$name osui tolppaan';
+    return '$name osui maalikehykseen';
   }
 
   @override

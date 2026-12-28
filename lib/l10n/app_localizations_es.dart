@@ -17149,7 +17149,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String pitchComPenaltyReboundWoodwork2(String player) {
-    return '¡Al palo! ¡El remate de $player vuelve al campo!';
+    return '¡Madera! ¡El remate de $player vuelve al campo!';
   }
 
   @override

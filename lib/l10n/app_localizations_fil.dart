@@ -18257,7 +18257,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String matchTimelineWoodwork(String name) {
-    return 'Tumama sa poste ang tira ni $name';
+    return 'Tumama sa frame ng goal ang tira ni $name';
   }
 
   @override

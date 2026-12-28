@@ -25330,19 +25330,19 @@ abstract class AppLocalizations {
   /// **'{player} lets fly, but a defender gets in the way.'**
   String pitchComShotBlocked3(String player);
 
-  /// Pitch view commentary line: an open-play shot that hits the post or the bar. {player} is the shooter. Variant 1 of 3.
+  /// Pitch view commentary line: an open-play shot that hits the post or the bar. {player} is the shooter. Variant 1 of 3. Said only of the POST.
   ///
   /// In en, this message translates to:
   /// **'Off the post! So close from {player}.'**
   String pitchComShotWoodwork1(String player);
 
-  /// Pitch view commentary line: an open-play shot that hits the post or the bar. {player} is the shooter. Variant 2 of 3.
+  /// Pitch view commentary line: an open-play shot that hits the post or the bar. {player} is the shooter. Variant 2 of 3. Said of either: must name neither the post nor the bar.
   ///
   /// In en, this message translates to:
   /// **'{player} hits the woodwork!'**
   String pitchComShotWoodwork2(String player);
 
-  /// Pitch view commentary line: an open-play shot that hits the post or the bar. {player} is the shooter. Variant 3 of 3.
+  /// Pitch view commentary line: an open-play shot that hits the post or the bar. {player} is the shooter. Variant 3 of 3. Said only of the CROSSBAR.
   ///
   /// In en, this message translates to:
   /// **'Crossbar! {player} is denied by the frame.'**
@@ -25420,19 +25420,19 @@ abstract class AppLocalizations {
   /// **'Blocked! {player} meets it, but a defender is there.'**
   String pitchComHeaderBlocked3(String player);
 
-  /// Pitch view commentary line: an open-play header that hits the post or the bar. {player} is the player heading. Variant 1 of 3.
+  /// Pitch view commentary line: an open-play header that hits the post or the bar. {player} is the player heading. Variant 1 of 3. Said only of the CROSSBAR.
   ///
   /// In en, this message translates to:
   /// **'{player} heads against the bar!'**
   String pitchComHeaderWoodwork1(String player);
 
-  /// Pitch view commentary line: an open-play header that hits the post or the bar. {player} is the player heading. Variant 2 of 3.
+  /// Pitch view commentary line: an open-play header that hits the post or the bar. {player} is the player heading. Variant 2 of 3. Said only of the POST.
   ///
   /// In en, this message translates to:
   /// **'Off the post! The header from {player} comes back out.'**
   String pitchComHeaderWoodwork2(String player);
 
-  /// Pitch view commentary line: an open-play header that hits the post or the bar. {player} is the player heading. Variant 3 of 3.
+  /// Pitch view commentary line: an open-play header that hits the post or the bar. {player} is the player heading. Variant 3 of 3. Said of either: must name neither the post nor the bar.
   ///
   /// In en, this message translates to:
   /// **'Woodwork! {player} rattles the frame with a header.'**
@@ -25510,19 +25510,19 @@ abstract class AppLocalizations {
   /// **'{player} tries to force it in, but it\'s cleared.'**
   String pitchComSetPieceBlocked3(String player);
 
-  /// Pitch view commentary line: a shot from a corner, a crossed free kick or a long throw that hits the post or the bar. {player} is the shooter. Variant 1 of 3.
+  /// Pitch view commentary line: a shot from a corner, a crossed free kick or a long throw that hits the post or the bar. {player} is the shooter. Variant 1 of 3. Said only of the POST.
   ///
   /// In en, this message translates to:
   /// **'{player} meets it and hits the post!'**
   String pitchComSetPieceWoodwork1(String player);
 
-  /// Pitch view commentary line: a shot from a corner, a crossed free kick or a long throw that hits the post or the bar. {player} is the shooter. Variant 2 of 3.
+  /// Pitch view commentary line: a shot from a corner, a crossed free kick or a long throw that hits the post or the bar. {player} is the shooter. Variant 2 of 3. Said only of the CROSSBAR.
   ///
   /// In en, this message translates to:
   /// **'Off the bar! {player} nearly scores from the set piece.'**
   String pitchComSetPieceWoodwork2(String player);
 
-  /// Pitch view commentary line: a shot from a corner, a crossed free kick or a long throw that hits the post or the bar. {player} is the shooter. Variant 3 of 3.
+  /// Pitch view commentary line: a shot from a corner, a crossed free kick or a long throw that hits the post or the bar. {player} is the shooter. Variant 3 of 3. Said of either: must name neither the post nor the bar.
   ///
   /// In en, this message translates to:
   /// **'Woodwork! {player} so close from the delivery.'**
@@ -25600,19 +25600,19 @@ abstract class AppLocalizations {
   /// **'The wall stands firm against {player}.'**
   String pitchComDirectFreeKickBlocked3(String player);
 
-  /// Pitch view commentary line: a direct free kick that hits the post or the bar. {player} is the taker. Variant 1 of 3.
+  /// Pitch view commentary line: a direct free kick that hits the post or the bar. {player} is the taker. Variant 1 of 3. Said only of the CROSSBAR.
   ///
   /// In en, this message translates to:
   /// **'{player} hits the bar with the free kick!'**
   String pitchComDirectFreeKickWoodwork1(String player);
 
-  /// Pitch view commentary line: a direct free kick that hits the post or the bar. {player} is the taker. Variant 2 of 3.
+  /// Pitch view commentary line: a direct free kick that hits the post or the bar. {player} is the taker. Variant 2 of 3. Said only of the POST.
   ///
   /// In en, this message translates to:
   /// **'Off the post! {player} so close from the free kick.'**
   String pitchComDirectFreeKickWoodwork2(String player);
 
-  /// Pitch view commentary line: a direct free kick that hits the post or the bar. {player} is the taker. Variant 3 of 3.
+  /// Pitch view commentary line: a direct free kick that hits the post or the bar. {player} is the taker. Variant 3 of 3. Said of either: must name neither the post nor the bar.
   ///
   /// In en, this message translates to:
   /// **'The frame saves the keeper! {player} so close.'**
@@ -25672,19 +25672,19 @@ abstract class AppLocalizations {
   /// **'Over the bar! {player} blazes the penalty high.'**
   String pitchComPenaltyMissed3(String player);
 
-  /// Pitch view commentary line: a penalty that hits the post or the bar. {player} is the taker. Variant 1 of 3.
+  /// Pitch view commentary line: a penalty that hits the post or the bar. {player} is the taker. Variant 1 of 3. Said only of the POST.
   ///
   /// In en, this message translates to:
   /// **'{player} hits the post from the spot!'**
   String pitchComPenaltyWoodwork1(String player);
 
-  /// Pitch view commentary line: a penalty that hits the post or the bar. {player} is the taker. Variant 2 of 3.
+  /// Pitch view commentary line: a penalty that hits the post or the bar. {player} is the taker. Variant 2 of 3. Said only of the CROSSBAR.
   ///
   /// In en, this message translates to:
   /// **'Off the bar! The penalty from {player} stays out.'**
   String pitchComPenaltyWoodwork2(String player);
 
-  /// Pitch view commentary line: a penalty that hits the post or the bar. {player} is the taker. Variant 3 of 3.
+  /// Pitch view commentary line: a penalty that hits the post or the bar. {player} is the taker. Variant 3 of 3. Said of either: must name neither the post nor the bar.
   ///
   /// In en, this message translates to:
   /// **'Woodwork! {player} can\'t believe it.'**
@@ -25762,19 +25762,19 @@ abstract class AppLocalizations {
   /// **'The rebound falls to {player}, whose shot is blocked!'**
   String pitchComPenaltyReboundBlocked3(String player);
 
-  /// Pitch view commentary line: a penalty saved or off the woodwork stays live and {player} follows it up and hits the post. Variant 1 of 3.
+  /// Pitch view commentary line: a penalty saved or off the woodwork stays live and {player} follows it up and hits the post. Variant 1 of 3. Said only of the POST.
   ///
   /// In en, this message translates to:
   /// **'{player} follows it up and hits the post!'**
   String pitchComPenaltyReboundWoodwork1(String player);
 
-  /// Pitch view commentary line: a penalty saved or off the woodwork stays live and {player} follows it up and hits the woodwork. Variant 2 of 3.
+  /// Pitch view commentary line: a penalty saved or off the woodwork stays live and {player} follows it up and hits the woodwork. Variant 2 of 3. Said of either: must name neither the post nor the bar.
   ///
   /// In en, this message translates to:
   /// **'Off the woodwork! {player}\'s follow-up comes back out!'**
   String pitchComPenaltyReboundWoodwork2(String player);
 
-  /// Pitch view commentary line: a penalty saved or off the woodwork stays live and {player} follows it up and hits the frame of the goal. Variant 3 of 3.
+  /// Pitch view commentary line: a penalty saved or off the woodwork stays live and {player} follows it up and hits the frame of the goal. Variant 3 of 3. Said of either: must name neither the post nor the bar.
   ///
   /// In en, this message translates to:
   /// **'{player} reaches the rebound and rattles the frame of the goal!'**

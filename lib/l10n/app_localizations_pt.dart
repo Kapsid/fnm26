@@ -16795,7 +16795,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String pitchComShotWoodwork2(String player) {
-    return '$player acerta no poste!';
+    return '$player acerta no ferro!';
   }
 
   @override

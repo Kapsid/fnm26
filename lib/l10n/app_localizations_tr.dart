@@ -16600,7 +16600,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String pitchComShotWoodwork2(String player) {
-    return '$player kale direğini buluyor!';
+    return '$player kale çerçevesini buluyor!';
   }
 
   @override
@@ -16960,7 +16960,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String pitchComPenaltyReboundWoodwork2(String player) {
-    return 'Direk! $player oyuncusunun takip vuruşu geri dönüyor!';
+    return 'Kale çerçevesi! $player oyuncusunun takip vuruşu geri dönüyor!';
   }
 
   @override
@@ -18145,7 +18145,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String matchTimelineWoodwork(String name) {
-    return '$name direğe takıldı';
+    return '$name kale çerçevesine takıldı';
   }
 
   @override

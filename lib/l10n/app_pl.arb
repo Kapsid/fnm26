@@ -4206,7 +4206,7 @@
   "pitchComPenaltyReboundBlocked2": "{player} dopada do dobitki, ale strzał zostaje zablokowany!",
   "pitchComPenaltyReboundBlocked3": "Piłka spada pod nogi {player}, ale jego strzał jest zablokowany!",
   "pitchComPenaltyReboundWoodwork1": "{player} dobija i trafia w słupek!",
-  "pitchComPenaltyReboundWoodwork2": "Obramowanie! Dobitka {player} odbija się od słupka!",
+  "pitchComPenaltyReboundWoodwork2": "Obramowanie! Dobitka {player} wraca w pole!",
   "pitchComPenaltyReboundWoodwork3": "{player} dopada do dobitki i trafia w obramowanie bramki!",
   "pitchComPenaltyReboundCleared1": "Piłka krąży w polu karnym, ale {defender} ją wybija!",
   "pitchComPenaltyReboundCleared2": "{defender} pierwszy dopada do luźnej piłki i ją wybija!",

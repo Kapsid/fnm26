@@ -16371,7 +16371,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String pitchComShotWoodwork2(String player) {
-    return '$player ยิงเข้ากรอบประตูเต็มๆ!';
+    return '$player ยิงโดนกรอบประตูเต็มๆ!';
   }
 
   @override
