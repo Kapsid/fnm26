@@ -2166,6 +2166,7 @@
   "tourZoneAfrica": "APRIKA",
   "tourZoneAsia": "ASYA",
   "tourZoneOceania": "OCEANIA",
+  "tourBetweenContinents": "Intercontinental",
   "tourZoneIntercontinental": "INTERCONTINENTAL",
   "tourZoneLeague": "LIGA {league}",
   "tourHostedBy": "HOST:  {hosts}",

@@ -8425,6 +8425,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tourZoneOceania => '오세아니아';
 
   @override
+  String get tourBetweenContinents => '대륙 간';
+
+  @override
   String get tourZoneIntercontinental => '대륙 간';
 
   @override

@@ -8515,6 +8515,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get tourZoneOceania => 'โอเชียเนีย';
 
   @override
+  String get tourBetweenContinents => 'ข้ามทวีป';
+
+  @override
   String get tourZoneIntercontinental => 'ข้ามทวีป';
 
   @override

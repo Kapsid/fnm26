@@ -8596,6 +8596,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get tourZoneOceania => 'ओशिनिया';
 
   @override
+  String get tourBetweenContinents => 'अंतर-महाद्वीपीय';
+
+  @override
   String get tourZoneIntercontinental => 'अंतर-महाद्वीपीय';
 
   @override

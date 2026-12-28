@@ -179,6 +179,59 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    testWidgets('the other competitions are grouped by continent', (
+      tester,
+    ) async {
+      const soon = TournamentStatus(
+        phase: TournamentPhase.upcoming,
+        label: 'SOON',
+        championId: null,
+      );
+      await open(
+        tester,
+        const TournamentsOverview(
+          playerConfederation: Confederation.europe,
+          nations: {},
+          nextMatches: {},
+          playerGroup: null,
+          worldCupHostId: null,
+          statuses: {},
+          otherNationsCups: {Confederation.africa: soon},
+          continentalClash: soon,
+        ),
+        size: const Size(393, 4000),
+      );
+      double y(Finder f) => tester.getTopLeft(f).dy;
+      Finder head(Confederation? c) =>
+          find.byKey(TournamentsScreen.otherGroupKey(c));
+      // Yours is not among the others.
+      expect(head(Confederation.europe), findsNothing);
+      // Each continent: its championship, Nations Cup, regional cups.
+      final order = [
+        find.text('OTHER CONTINENTS'),
+        head(Confederation.southAmerica),
+        find.text('South America Cup'),
+        head(Confederation.africa),
+        find.text('African Championship'),
+        find.text('Nations Cup'),
+        find.text('Southern African Cup'),
+        head(Confederation.asia),
+        find.text('Asian Championship'),
+        find.text('Oasis Cup'),
+        find.text('Central Asia Cup'),
+        head(Confederation.northAmerica),
+        find.text('North America Cup'),
+        head(Confederation.oceania),
+        find.text('Oceania Cup'),
+        // What crosses continents closes the list.
+        head(null),
+        find.text('Continental Clash'),
+        find.text('Pan-Arab Cup'),
+      ].map(y).toList();
+      expect(order, [...order]..sort());
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('decided and past rows: flag, name, year, no chip', (
       tester,
     ) async {
