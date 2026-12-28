@@ -6,7 +6,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
-import 'package:fnm/core/theme/app_colors.dart';
+import 'package:fnm/core/theme/night_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
@@ -128,10 +128,10 @@ class SubBoardPainter extends CustomPainter {
   String? debugLastBoard;
 
   static const Color plate = Color(0xEB101317);
-  static const Color edge = AppColors.outlineVariant;
-  static const Color ink = AppColors.onSurface;
-  static const Color off = AppColors.error;
-  static const Color on = AppColors.positive;
+  static const Color edge = NightColors.outlineVariant;
+  static const Color ink = NightColors.onSurface;
+  static const Color off = NightColors.error;
+  static const Color on = NightColors.positive;
 
   static const double _margin = 8, _padX = 7, _padY = 4, _mark = 6;
   static const double _gap = 4, _lift = 10, _rowGap = 2, _colGap = 10;

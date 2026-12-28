@@ -234,7 +234,8 @@ class _ScoreBug extends StatelessWidget {
             )),
             event: notice!,
             code: noticeForHome ? homeCode : awayCode,
-            color: (noticeForHome ? homeColor : awayColor) ?? AppColors.primary,
+            color:
+                (noticeForHome ? homeColor : awayColor) ?? NightColors.primary,
             still: still,
             theme: theme,
           ),
@@ -248,7 +249,7 @@ class _ScoreBug extends StatelessWidget {
             key: ValueKey(('banner', goalId)),
             event: goal,
             code: goalForHome ? homeCode : awayCode,
-            color: (goalForHome ? homeColor : awayColor) ?? AppColors.primary,
+            color: (goalForHome ? homeColor : awayColor) ?? NightColors.primary,
             still: still,
             theme: theme,
           ),
@@ -350,7 +351,7 @@ class _ScoreBugBar extends StatelessWidget {
         borderRadius: AppRadii.smAll,
         border: Border.all(
           color:
-              theme?.rim ?? AppColors.primaryContainer.withValues(alpha: 0.6),
+              theme?.rim ?? NightColors.primaryContainer.withValues(alpha: 0.6),
         ),
         boxShadow: const [
           BoxShadow(
@@ -361,7 +362,7 @@ class _ScoreBugBar extends StatelessWidget {
         ],
       ),
       child: ClipRRect(
-        borderRadius: const BorderRadius.all(Radius.circular(AppRadii.sm - 1)),
+        borderRadius: const LookRadius(Radius.circular(AppRadii.sm - 1)),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -435,9 +436,9 @@ class MatchAggregateTab extends StatelessWidget {
       decoration: const BoxDecoration(
         color: Color(0xFF17191C),
         border: Border(
-          left: BorderSide(color: AppColors.outlineVariant),
-          right: BorderSide(color: AppColors.outlineVariant),
-          bottom: BorderSide(color: AppColors.outlineVariant),
+          left: BorderSide(color: NightColors.outlineVariant),
+          right: BorderSide(color: NightColors.outlineVariant),
+          bottom: BorderSide(color: NightColors.outlineVariant),
         ),
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(3)),
       ),
@@ -537,7 +538,7 @@ class _BugFlag extends StatelessWidget {
   final double width;
   final double height;
 
-  static const _radius = BorderRadius.all(Radius.circular(2));
+  static const _radius = LookRadius(Radius.circular(2));
 
   @override
   Widget build(BuildContext context) {
@@ -614,7 +615,7 @@ class _BugSide extends StatelessWidget {
   final int reds;
 
   static final TextStyle _style = AppTypography.labelMedium.copyWith(
-    color: AppColors.onSurface,
+    color: NightColors.onSurface,
     fontSize: 13,
     height: 1,
     fontWeight: FontWeight.w800,
@@ -623,7 +624,7 @@ class _BugSide extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = Container(width: 3, color: color ?? AppColors.primary);
+    final accent = Container(width: 3, color: color ?? NightColors.primary);
     final flag = _BugFlag(code);
     final align = alignEnd ? Alignment.centerRight : Alignment.centerLeft;
     // The code scales down before it is ever cut: a long one still fits.
@@ -811,7 +812,7 @@ class _BugScore extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = this.theme;
     final style = AppTypography.labelLarge.copyWith(
-      color: theme?.scoreText ?? AppColors.onPrimaryFixed,
+      color: theme?.scoreText ?? NightColors.onPrimaryFixed,
       fontSize: 16,
       height: 1,
       fontWeight: FontWeight.w800,
@@ -857,7 +858,7 @@ class _BugScore extends StatelessWidget {
           margin: const EdgeInsets.symmetric(horizontal: 5),
           color:
               theme?.divider ??
-              (theme == null ? AppColors.onPrimaryContainer : theme.scoreText)
+              (theme == null ? NightColors.onPrimaryContainer : theme.scoreText)
                   .withValues(alpha: 0.55),
         ),
         SizedBox(
@@ -950,7 +951,7 @@ class _BugClock extends StatelessWidget {
       fontFeatures: const [FontFeature.tabularFigures()],
       color: switch (theme) {
         final t? => live ? t.clockText : t.clockText.withValues(alpha: 0.75),
-        null => live ? AppColors.onSurface : AppColors.onSurfaceVariant,
+        null => live ? NightColors.onSurface : NightColors.onSurfaceVariant,
       },
     );
     return Container(
@@ -962,7 +963,7 @@ class _BugClock extends StatelessWidget {
           end: Alignment.bottomCenter,
           colors: [Color(0xFF3B3E42), Color(0xFF25282B)],
         ),
-        border: Border(left: BorderSide(color: AppColors.primaryContainer)),
+        border: Border(left: BorderSide(color: NightColors.primaryContainer)),
       ),
       alignment: Alignment.center,
       child: FittedBox(
@@ -976,8 +977,8 @@ class _BugClock extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),
                 decoration: const BoxDecoration(
-                  color: AppColors.warning,
-                  borderRadius: BorderRadius.all(Radius.circular(2)),
+                  color: NightColors.warning,
+                  borderRadius: LookRadius(Radius.circular(2)),
                 ),
                 child: Text(
                   added,
@@ -986,7 +987,7 @@ class _BugClock extends StatelessWidget {
                   style: style.copyWith(
                     fontSize: 10,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.surfaceContainerLowest,
+                    color: NightColors.surfaceContainerLowest,
                   ),
                 ),
               ),
@@ -1035,7 +1036,7 @@ class _GoalBanner extends StatelessWidget {
         borderRadius: radius,
         border: Border.all(
           color:
-              theme?.rim ?? AppColors.primaryContainer.withValues(alpha: 0.6),
+              theme?.rim ?? NightColors.primaryContainer.withValues(alpha: 0.6),
         ),
       ),
       child: ClipRRect(
@@ -1065,7 +1066,7 @@ class _GoalBanner extends StatelessWidget {
                 maxLines: 1,
                 softWrap: false,
                 style: AppTypography.labelMedium.copyWith(
-                  color: theme?.scoreText ?? AppColors.onPrimaryFixed,
+                  color: theme?.scoreText ?? NightColors.onPrimaryFixed,
                   fontWeight: FontWeight.w800,
                   height: 1,
                   letterSpacing: 1,
@@ -1085,7 +1086,7 @@ class _GoalBanner extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.labelMedium.copyWith(
-                      color: AppColors.onSurface,
+                      color: NightColors.onSurface,
                       fontWeight: FontWeight.w700,
                       height: 1,
                     ),
@@ -1105,7 +1106,7 @@ class _GoalBanner extends StatelessWidget {
                     letterSpacing: 0,
                     height: 1,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.onSurfaceVariant,
+                    color: NightColors.onSurfaceVariant,
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),

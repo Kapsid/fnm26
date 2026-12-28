@@ -8595,6 +8595,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tourZoneOceania => 'OKYANUSYA';
 
   @override
+  String get tourBetweenContinents => 'Kıtalar arası';
+
+  @override
   String get tourZoneIntercontinental => 'KITALAR ARASI';
 
   @override
@@ -24965,4 +24968,28 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Telefondan ya da tabletten mi geliyorsun? Orada bir dosyaya yedekle, sonra burada o dosyadan geri yükle.';
+
+  @override
+  String get settingsLookTitle => 'Görünüm';
+
+  @override
+  String get settingsLookDark => 'Koyu';
+
+  @override
+  String get settingsLookLight => 'Açık';
+
+  @override
+  String get settingsLookSystem => 'Bilgisayarla aynı';
+
+  @override
+  String get desktopSearch => 'Ara';
+
+  @override
+  String get settingsCatDisplay => 'Ekran';
+
+  @override
+  String get settingsCatGame => 'Oyun';
+
+  @override
+  String get desktopQuit => 'Oyundan çık';
 }

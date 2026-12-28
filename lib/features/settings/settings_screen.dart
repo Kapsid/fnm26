@@ -5,6 +5,8 @@
 import 'dart:async';
 
 import 'package:collection/collection.dart';
+import 'package:fnm/shared/widgets/look_switch_tile.dart';
+import 'package:fnm/shared/widgets/row_chevron.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,7 +19,9 @@ import 'package:fnm/core/platform/desktop_window.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/theme/desktop_look.dart';
 import 'package:fnm/core/theme/text_size.dart';
 import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/caps.dart';
@@ -35,11 +39,14 @@ import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/tournaments/summer_games_providers.dart';
 import 'package:fnm/features/world_pack/world_choice.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_title_bar.dart';
+import 'package:fnm/shared/desktop/steel.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+part 'settings_desktop_layout.dart';
 part 'settings_tablet_layout.dart';
 
 /// Opens the language picker: "System" plus one radio row per language.
@@ -251,7 +258,7 @@ class FullscreenCard extends ConsumerWidget {
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
       child: AppCard(
         padding: EdgeInsets.zero,
-        child: SwitchListTile(
+        child: lookSwitchTile(
           key: switchKey,
           value: on,
           onChanged: (v) => unawaited(setFullscreen(ref.read, v)),
@@ -304,7 +311,7 @@ class CareerSettingsCard extends ConsumerWidget {
         const SizedBox(height: AppSpacing.sm),
         AppCard(
           padding: EdgeInsets.zero,
-          child: SwitchListTile(
+          child: lookSwitchTile(
             key: summerGamesKey,
             value: on,
             onChanged: (v) => setSummerGamesSetting(ref, careerId, on: v),
@@ -355,7 +362,7 @@ class GameSettingsCard extends ConsumerWidget {
         const SizedBox(height: AppSpacing.sm),
         AppCard(
           padding: EdgeInsets.zero,
-          child: SwitchListTile(
+          child: lookSwitchTile(
             key: ballotStatsKey,
             value: on,
             onChanged: (v) => setBallotStats(ref, v),
@@ -391,7 +398,7 @@ class _SoundHapticsCard extends ConsumerWidget {
     final soundHaptics = ref.watch(soundHapticsEnabledProvider);
     return AppCard(
       padding: EdgeInsets.zero,
-      child: SwitchListTile(
+      child: lookSwitchTile(
         value: soundHaptics,
         onChanged: (v) => setSoundHaptics(ref, v),
         activeColor: AppColors.primary,
@@ -611,7 +618,7 @@ class MatchViewCard extends ConsumerWidget {
             ),
             title: Text(l.kitDesignerTitle, style: AppTypography.bodyMedium),
             subtitle: Text(l.settingsKitDesignerBlurb, style: caption),
-            trailing: const Icon(Icons.chevron_right, color: AppColors.primary),
+            trailing: const RowChevron(color: AppColors.primary),
           ),
         ],
       ),
@@ -1035,7 +1042,7 @@ class StudioSettingsRow extends ConsumerWidget {
               color: AppColors.onSurfaceVariant,
             ),
           ),
-          trailing: const Icon(Icons.chevron_right, color: AppColors.primary),
+          trailing: const RowChevron(color: AppColors.primary),
         ),
       ),
     );
@@ -1142,8 +1149,7 @@ class _TourCard extends ConsumerWidget {
             color: AppColors.onSurfaceVariant,
           ),
         ),
-        trailing: const Icon(
-          Icons.chevron_right,
+        trailing: const RowChevron(
           size: 18,
           color: AppColors.primary,
         ),
@@ -1177,8 +1183,7 @@ class _DiagnosticsCard extends StatelessWidget {
             color: AppColors.onSurfaceVariant,
           ),
         ),
-        trailing: const Icon(
-          Icons.chevron_right,
+        trailing: const RowChevron(
           size: 18,
           color: AppColors.primary,
         ),

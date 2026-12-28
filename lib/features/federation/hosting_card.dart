@@ -219,7 +219,7 @@ class _HostsRow extends StatelessWidget {
                         width: 22,
                         height: 15,
                         child: ClipRRect(
-                          borderRadius: BorderRadius.circular(2),
+                          borderRadius: AppRadii.circular(2),
                           child: CountryFlag(n.code),
                         ),
                       ),

@@ -325,7 +325,7 @@ class MatchScoreboard extends StatelessWidget {
                   maxLines: 1,
                   softWrap: false,
                   style: AppTypography.labelMedium.copyWith(
-                    fontFamily: AppFonts.mono,
+                    fontFamily: AppFonts.readout,
                     letterSpacing: 0,
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -691,17 +691,20 @@ class MatchControlBar extends StatelessWidget {
                 iconSize: 30,
                 style: IconButton.styleFrom(
                   backgroundColor: SilverInk.active,
-                  foregroundColor: AppColors.primaryFixed,
+                  foregroundColor: NightColors.primaryFixed,
                 ),
                 icon: Icon(
                   playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
                 ),
+                // The desktop game's shortcuts, named on their keys.
+                tooltip: AppLook.desktop ? 'P' : null,
                 onPressed: onPlayPause,
               ),
             ),
             gap,
             _PillButton(
               onTap: onSpeed,
+              tooltip: AppLook.desktop ? 'S' : null,
               tight: narrow,
               child: Text(
                 '$speed×',
@@ -720,6 +723,7 @@ class MatchControlBar extends StatelessWidget {
               _PillButton(
                 expand: true,
                 onTap: open,
+                tooltip: AppLook.desktop ? 'T' : null,
                 alert: tired,
                 child: MatchTacticsPillContent(
                   showIcon: !narrow,
@@ -1061,7 +1065,7 @@ class _PillButton extends StatelessWidget {
   final bool alert;
 
   /// A key's corners: round ends, like the plate's.
-  static const BorderRadius radius = BorderRadius.all(Radius.circular(26));
+  static const BorderRadius radius = LookRadius(Radius.circular(26));
 
   @override
   Widget build(BuildContext context) {

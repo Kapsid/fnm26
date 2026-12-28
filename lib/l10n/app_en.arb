@@ -13799,6 +13799,10 @@
   "@tourZoneOceania": {
     "description": "Zone strap under a competition tile."
   },
+  "tourBetweenContinents": "Between continents",
+  "@tourBetweenContinents": {
+    "description": "Tournaments screen: heading, after the continents' own (Europe, Africa, ...), over the cups played between continents."
+  },
   "tourZoneIntercontinental": "INTERCONTINENTAL",
   "@tourZoneIntercontinental": {
     "description": "Zone strap under the Continental Clash tile."
@@ -38759,5 +38763,37 @@
   "backupCrossPlatformHelpDesktop": "Coming from a phone or tablet? Back up to a file there, then restore from that file here.",
   "@backupCrossPlatformHelpDesktop": {
     "description": "Desktop only: the Backups card's closing help line (in place of backupCrossPlatformHelp)."
+  },
+  "settingsLookTitle": "Appearance",
+  "@settingsLookTitle": {
+    "description": "Settings, desktop: heading of the dark/light choice."
+  },
+  "settingsLookDark": "Dark",
+  "@settingsLookDark": {
+    "description": "Settings, desktop: the dark look."
+  },
+  "settingsLookLight": "Light",
+  "@settingsLookLight": {
+    "description": "Settings, desktop: the light look."
+  },
+  "settingsLookSystem": "Same as the computer",
+  "@settingsLookSystem": {
+    "description": "Settings, desktop: dark or light, whichever the computer itself uses."
+  },
+  "desktopSearch": "Search",
+  "@desktopSearch": {
+    "description": "Desktop: the search over players, nations and screens (a verb or a noun, short)."
+  },
+  "settingsCatDisplay": "Display",
+  "@settingsCatDisplay": {
+    "description": "Settings, desktop: the category with fullscreen, look and text size."
+  },
+  "settingsCatGame": "Game",
+  "@settingsCatGame": {
+    "description": "Settings, desktop: the category with how the game itself plays."
+  },
+  "desktopQuit": "Quit game",
+  "@desktopQuit": {
+    "description": "Desktop: main menu item that closes the game."
   }
 }

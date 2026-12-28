@@ -8827,6 +8827,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tourZoneOceania => 'ОКЕАНІЯ';
 
   @override
+  String get tourBetweenContinents => 'Міжконтинентальні';
+
+  @override
   String get tourZoneIntercontinental => 'МІЖКОНТИНЕНТ.';
 
   @override
@@ -25409,4 +25412,28 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Переходите з телефона чи планшета? Зробіть там копію у файл, а тут відновіть із нього.';
+
+  @override
+  String get settingsLookTitle => 'Вигляд';
+
+  @override
+  String get settingsLookDark => 'Темний';
+
+  @override
+  String get settingsLookLight => 'Світлий';
+
+  @override
+  String get settingsLookSystem => 'Як на комп’ютері';
+
+  @override
+  String get desktopSearch => 'Пошук';
+
+  @override
+  String get settingsCatDisplay => 'Екран';
+
+  @override
+  String get settingsCatGame => 'Гра';
+
+  @override
+  String get desktopQuit => 'Вийти з гри';
 }

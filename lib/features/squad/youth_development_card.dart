@@ -474,7 +474,7 @@ class _Trend extends StatelessWidget {
                     margin: const EdgeInsets.symmetric(horizontal: 3),
                     decoration: BoxDecoration(
                       color: AppColors.primary.withValues(alpha: 0.6),
-                      borderRadius: BorderRadius.circular(2),
+                      borderRadius: AppRadii.circular(2),
                     ),
                   ),
                   const SizedBox(height: 4),

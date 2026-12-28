@@ -5,6 +5,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:fnm/shared/widgets/row_chevron.dart';
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -755,7 +756,7 @@ class _Header extends StatelessWidget {
                   child: Text(
                     '$effective',
                     style: AppTypography.titleMedium.copyWith(
-                      fontFamily: AppFonts.mono,
+                      fontFamily: AppFonts.readout,
                       fontWeight: FontWeight.w800,
                       color: effective < p.overall ? AppColors.warning : null,
                     ),
@@ -829,7 +830,7 @@ class _Header extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(l.tacticsSheetProfile),
-                            const Icon(Icons.chevron_right_rounded, size: 20),
+                            const RowChevron.rounded(size: 20),
                           ],
                         ),
                       ),
@@ -1539,5 +1540,5 @@ final ButtonStyle _silverButton = FilledButton.styleFrom(
     fontSize: 15,
     fontWeight: FontWeight.w700,
   ),
-  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
+  shape: RoundedRectangleBorder(borderRadius: AppRadii.circular(9)),
 );

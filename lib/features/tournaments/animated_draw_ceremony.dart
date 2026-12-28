@@ -6,6 +6,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
@@ -855,7 +856,7 @@ class AnimatedDrawCeremonyState extends State<AnimatedDrawCeremony>
               child: const DecoratedBox(
                 decoration: BoxDecoration(
                   color: AppColors.ySilver,
-                  borderRadius: BorderRadius.all(Radius.circular(2)),
+                  borderRadius: LookRadius(Radius.circular(2)),
                 ),
               ),
             ),
@@ -1494,7 +1495,7 @@ class _Slip extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerLowest,
         border: Border.all(color: accent),
-        borderRadius: const BorderRadius.all(Radius.circular(2)),
+        borderRadius: const LookRadius(Radius.circular(2)),
       ),
       foregroundDecoration: own
           ? BoxDecoration(

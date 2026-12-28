@@ -264,7 +264,7 @@ class HostTag extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
       decoration: BoxDecoration(
         border: Border.all(color: AppColors.hostPlace),
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: AppRadii.circular(4),
       ),
       child: Text(
         AppLocalizations.of(context).hubHost,
@@ -293,7 +293,7 @@ class GuestTag extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
       decoration: BoxDecoration(
         border: Border.all(color: AppColors.outline),
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: AppRadii.circular(4),
       ),
       child: Text(
         AppLocalizations.of(context).tourGuestTag,

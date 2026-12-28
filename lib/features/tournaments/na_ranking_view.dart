@@ -151,7 +151,7 @@ class _Row extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                 decoration: BoxDecoration(
                   border: Border.all(color: AppColors.onSurfaceVariant),
-                  borderRadius: BorderRadius.circular(4),
+                  borderRadius: AppRadii.circular(4),
                 ),
                 child: Text(
                   l.tourNaAssociate,

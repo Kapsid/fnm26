@@ -2166,6 +2166,7 @@
   "tourZoneAfrica": "아프리카",
   "tourZoneAsia": "아시아",
   "tourZoneOceania": "오세아니아",
+  "tourBetweenContinents": "대륙 간",
   "tourZoneIntercontinental": "대륙 간",
   "tourZoneLeague": "리그 {league}",
   "tourHostedBy": "개최국  {hosts}",
@@ -6332,5 +6333,13 @@
   "backupExportDesktop": "백업 파일 저장",
   "backupShareHintDesktop": "모든 저장 데이터를 백업 파일 하나로 만들어 원하는 곳에 저장합니다.",
   "backupSafetySaveDesktop": "사본 저장",
-  "backupCrossPlatformHelpDesktop": "휴대폰이나 태블릿에서 옮겨 오나요? 그쪽에서 파일로 백업한 뒤 여기서 그 파일로 복원하세요."
+  "backupCrossPlatformHelpDesktop": "휴대폰이나 태블릿에서 옮겨 오나요? 그쪽에서 파일로 백업한 뒤 여기서 그 파일로 복원하세요.",
+  "settingsLookTitle": "화면 모드",
+  "settingsLookDark": "어둡게",
+  "settingsLookLight": "밝게",
+  "settingsLookSystem": "컴퓨터 설정과 동일",
+  "desktopSearch": "검색",
+  "settingsCatDisplay": "화면",
+  "settingsCatGame": "게임",
+  "desktopQuit": "게임 종료"
 }

@@ -8763,6 +8763,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get tourZoneOceania => 'ОКЕАНИЯ';
 
   @override
+  String get tourBetweenContinents => 'Междуконтинентални';
+
+  @override
   String get tourZoneIntercontinental => 'МЕЖДУКОНТИНЕНТАЛНО';
 
   @override
@@ -25133,4 +25136,28 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Идвате от телефон или таблет? Архивирайте във файл там и го възстановете тук.';
+
+  @override
+  String get settingsLookTitle => 'Облик';
+
+  @override
+  String get settingsLookDark => 'Тъмен';
+
+  @override
+  String get settingsLookLight => 'Светъл';
+
+  @override
+  String get settingsLookSystem => 'Като на компютъра';
+
+  @override
+  String get desktopSearch => 'Търсене';
+
+  @override
+  String get settingsCatDisplay => 'Екран';
+
+  @override
+  String get settingsCatGame => 'Игра';
+
+  @override
+  String get desktopQuit => 'Изход от играта';
 }

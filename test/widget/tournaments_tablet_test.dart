@@ -218,7 +218,17 @@ void main() {
   ) async {
     await _open(tester, kTabletSize, fake: true, winners: true);
     final row = find.byKey(const Key('competition.continental.africa'));
-    await tester.ensureVisible(row);
+    // The list builds only the rows near the window: down to it.
+    await tester.scrollUntilVisible(
+      row,
+      200,
+      scrollable: find
+          .ancestor(
+            of: find.byKey(TourKeys.worldRanking),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     await tester.pump();
     expect(
       find.descendant(

@@ -8913,6 +8913,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tourZoneOceania => 'أوقيانوسيا';
 
   @override
+  String get tourBetweenContinents => 'عابر للقارات';
+
+  @override
   String get tourZoneIntercontinental => 'عابر للقارات';
 
   @override
@@ -25393,4 +25396,28 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'قادم من هاتف أو جهاز لوحي؟ انسخ احتياطيا إلى ملف هناك، ثم استعده من الملف هنا.';
+
+  @override
+  String get settingsLookTitle => 'المظهر';
+
+  @override
+  String get settingsLookDark => 'داكن';
+
+  @override
+  String get settingsLookLight => 'فاتح';
+
+  @override
+  String get settingsLookSystem => 'حسب الكمبيوتر';
+
+  @override
+  String get desktopSearch => 'بحث';
+
+  @override
+  String get settingsCatDisplay => 'العرض';
+
+  @override
+  String get settingsCatGame => 'اللعبة';
+
+  @override
+  String get desktopQuit => 'الخروج من اللعبة';
 }

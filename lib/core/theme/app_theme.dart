@@ -6,13 +6,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/nation_theme.dart';
 import 'package:fnm/core/theme/rating_colors.dart';
+import 'package:fnm/shared/desktop/steel.dart';
 
 /// Assembles the "Pro Pitch Executive" [ThemeData].
 ///
-/// The app is dark-only by design, so a single [theme] is exposed.
+/// [theme] is the app's one theme, drawn for the look of the moment
+/// ([AppLook]): dark on mobile, dark or light on the desktop game.
 abstract final class AppTheme {
   /// The system bars over the dark UI: light icons on both, nothing painted
   /// behind them.
@@ -42,16 +45,19 @@ abstract final class AppTheme {
       palette == null ? theme : applyNationPalette(theme, palette);
 
   static ThemeData get theme {
-    const scheme = AppColors.scheme;
+    final scheme = AppColors.currentScheme;
+    final desktop = AppLook.desktop;
 
-    return ThemeData(
+    final base = ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
       scaffoldBackgroundColor: scheme.surface,
       fontFamily: AppFonts.sans,
       fontFamilyFallback: AppFonts.fallback,
       textTheme: AppTypography.textTheme,
-      extensions: const [RatingBandColors.dark],
+      extensions: [
+        if (AppLook.light) RatingBandColors.light else RatingBandColors.dark,
+      ],
       dividerTheme: DividerThemeData(
         color: AppColors.divider,
         thickness: 1,
@@ -125,5 +131,232 @@ abstract final class AppTheme {
         shape: const RoundedRectangleBorder(borderRadius: AppRadii.baseAll),
       ),
     );
+    return desktop ? _desktop(base) : base;
   }
+
+  /// The desktop game's component shapes: square corners, tighter controls,
+  /// hover tips that answer at once.
+  static ThemeData _desktop(ThemeData base) {
+    final scheme = base.colorScheme;
+    const square = RoundedRectangleBorder();
+    final outlined = RoundedRectangleBorder(
+      side: BorderSide(color: scheme.outline),
+    );
+    const words = TextStyle(
+      fontFamily: AppFonts.sans,
+      fontFamilyFallback: AppFonts.fallback,
+      fontSize: 14,
+      fontWeight: FontWeight.w600,
+    );
+    const buttonStyle = ButtonStyle(
+      textStyle: WidgetStatePropertyAll(words),
+      shape: WidgetStatePropertyAll(square),
+      visualDensity: VisualDensity.compact,
+      mouseCursor: WidgetStateMouseCursor.clickable,
+    );
+    return base.copyWith(
+      splashFactory: NoSplash.splashFactory,
+      // A page is there at once, as in any desktop program.
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.windows: _InstantPage(),
+          TargetPlatform.macOS: _InstantPage(),
+          TargetPlatform.linux: _InstantPage(),
+        },
+      ),
+      hoverColor: scheme.onSurface.withValues(alpha: 0.07),
+      filledButtonTheme: FilledButtonThemeData(
+        style: buttonStyle.copyWith(
+          minimumSize: const WidgetStatePropertyAll(Size(0, 36)),
+          foregroundColor: WidgetStatePropertyAll(
+            AppLook.light ? Steel.keyInk : Steel.ink,
+          ),
+          backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
+          shadowColor: const WidgetStatePropertyAll(Colors.transparent),
+          backgroundBuilder: (context, states, child) {
+            final lit = states.contains(WidgetState.hovered);
+            return Opacity(
+              opacity: states.contains(WidgetState.disabled) ? 0.45 : 1,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: AppLook.light
+                      ? (lit ? Steel.keyHover : Steel.key)
+                      : (lit ? Steel.plateHover : Steel.plate),
+                  border: Border.all(
+                    color: AppLook.light ? const Color(0xFF10151A) : Steel.edge,
+                  ),
+                ),
+                child: child,
+              ),
+            );
+          },
+        ),
+      ),
+      outlinedButtonTheme: const OutlinedButtonThemeData(style: buttonStyle),
+      textButtonTheme: const TextButtonThemeData(style: buttonStyle),
+      elevatedButtonTheme: const ElevatedButtonThemeData(style: buttonStyle),
+      iconButtonTheme: const IconButtonThemeData(style: buttonStyle),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          shape: const WidgetStatePropertyAll(square),
+          visualDensity: VisualDensity.compact,
+          textStyle: const WidgetStatePropertyAll(AppTypography.bodySmall),
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected)
+                ? scheme.primaryFixed
+                : scheme.surfaceContainer,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected)
+                ? scheme.onPrimaryFixed
+                : scheme.onSurface,
+          ),
+        ),
+      ),
+      appBarTheme: base.appBarTheme.copyWith(
+        toolbarHeight: 46,
+        backgroundColor: scheme.surfaceContainerLow,
+        titleTextStyle: AppTypography.titleMedium.copyWith(
+          fontSize: 17,
+          color: scheme.onSurface,
+        ),
+        shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+      ),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        shape: square,
+      ),
+      chipTheme: ChipThemeData(
+        shape: square,
+        showCheckmark: false,
+        side: BorderSide(color: scheme.outlineVariant),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+        color: WidgetStateColor.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? scheme.primaryFixed
+              : scheme.surfaceContainer,
+        ),
+        labelStyle: AppTypography.bodySmall.copyWith(
+          fontWeight: FontWeight.w600,
+          color: WidgetStateColor.resolveWith(
+            (s) => s.contains(WidgetState.selected)
+                ? scheme.onPrimaryFixed
+                : scheme.onSurface,
+          ),
+        ),
+      ),
+      sliderTheme: SliderThemeData(
+        trackShape: const RectangularSliderTrackShape(),
+        thumbShape: const _SteelThumb(),
+        overlayShape: SliderComponentShape.noOverlay,
+        tickMarkShape: SliderTickMarkShape.noTickMark,
+        trackHeight: 4,
+        activeTrackColor: scheme.primary,
+        inactiveTrackColor: scheme.surfaceContainerHighest,
+      ),
+      dialogTheme: DialogThemeData(
+        shape: outlined,
+        backgroundColor: scheme.surfaceContainerLow,
+        surfaceTintColor: Colors.transparent,
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        shape: outlined,
+        backgroundColor: scheme.surfaceContainerLow,
+        surfaceTintColor: Colors.transparent,
+        showDragHandle: false,
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        shape: outlined,
+        color: scheme.surfaceContainerLow,
+        surfaceTintColor: Colors.transparent,
+      ),
+      menuTheme: MenuThemeData(
+        style: MenuStyle(shape: WidgetStatePropertyAll(outlined)),
+      ),
+      checkboxTheme: const CheckboxThemeData(shape: square),
+      listTileTheme: const ListTileThemeData(shape: square),
+      badgeTheme: BadgeThemeData(
+        backgroundColor: AppColors.warning,
+        textColor: scheme.surface,
+      ),
+      tooltipTheme: TooltipThemeData(
+        waitDuration: const Duration(milliseconds: 400),
+        decoration: BoxDecoration(
+          color: scheme.inverseSurface,
+          border: Border.all(color: scheme.outline),
+        ),
+        textStyle: AppTypography.bodySmall.copyWith(
+          color: scheme.onInverseSurface,
+        ),
+      ),
+      scrollbarTheme: ScrollbarThemeData(
+        radius: Radius.zero,
+        thickness: const WidgetStatePropertyAll(9),
+        thumbColor: WidgetStatePropertyAll(
+          scheme.outline.withValues(alpha: 0.6),
+        ),
+      ),
+    );
+  }
+}
+
+/// A slider's handle on desktop: a small upright steel block.
+class _SteelThumb extends SliderComponentShape {
+  const _SteelThumb();
+
+  static const Size _size = Size(12, 20);
+
+  @override
+  Size getPreferredSize(bool isEnabled, bool isDiscrete) => _size;
+
+  @override
+  void paint(
+    PaintingContext context,
+    Offset center, {
+    required Animation<double> activationAnimation,
+    required Animation<double> enableAnimation,
+    required bool isDiscrete,
+    required TextPainter labelPainter,
+    required RenderBox parentBox,
+    required SliderThemeData sliderTheme,
+    required TextDirection textDirection,
+    required double value,
+    required double textScaleFactor,
+    required Size sizeWithOverflow,
+  }) {
+    final rect = Rect.fromCenter(
+      center: center,
+      width: _size.width,
+      height: _size.height,
+    );
+    context.canvas
+      ..drawRect(rect, Paint()..shader = Steel.plate.createShader(rect))
+      ..drawRect(
+        rect.deflate(0.5),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..color = Steel.edge,
+      )
+      ..drawLine(
+        center - const Offset(0, 5),
+        center + const Offset(0, 5),
+        Paint()..color = Steel.edge,
+      );
+  }
+}
+
+/// Pages that change without sliding or fading.
+class _InstantPage extends PageTransitionsBuilder {
+  const _InstantPage();
+
+  @override
+  Duration get transitionDuration => Duration.zero;
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) => child;
 }

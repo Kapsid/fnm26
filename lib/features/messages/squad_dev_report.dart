@@ -948,7 +948,7 @@ class _Tag extends StatelessWidget {
     padding: const EdgeInsets.symmetric(horizontal: padding),
     decoration: BoxDecoration(
       color: color.withValues(alpha: 0.12),
-      borderRadius: BorderRadius.circular(2),
+      borderRadius: AppRadii.circular(2),
     ),
     child: Text(
       label,

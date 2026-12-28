@@ -549,7 +549,7 @@ class RankRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     const edge = BorderSide(color: AppColors.outlineVariant);
-    const corner = Radius.circular(AppRadii.base);
+    final corner = AppRadii.corner(AppRadii.base);
     // One visible colour on every side drawn, so a rounded slice can carry a
     // border whose top or foot is simply absent.
     // Both sides carry the same edge, so a plain Border is already

@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
 
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
@@ -134,7 +135,7 @@ class _LegendCardEditorScreenState
     padding: const EdgeInsets.only(top: AppSpacing.md, bottom: 8),
     child: Row(
       children: [
-        Expanded(child: Text(text.toUpperCase(), style: _label)),
+        Expanded(child: Text(text.caps, style: _label)),
         ?trailing,
       ],
     ),
@@ -180,7 +181,7 @@ class _LegendCardEditorScreenState
           onPressed: () => Navigator.of(context).maybePop(),
         ),
         title: Text(
-          l.studioCardsEditorTitle.toUpperCase(),
+          l.studioCardsEditorTitle.caps,
           style: AppTypography.labelMedium.copyWith(
             letterSpacing: 1,
             color: AppColors.onSurface,
@@ -455,7 +456,7 @@ class _TrophyList extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      cardTrophyText(l, trophies[i]).toUpperCase(),
+                      cardTrophyText(l, trophies[i]).caps,
                       style: mono.copyWith(color: AppColors.onSurface),
                     ),
                   ),

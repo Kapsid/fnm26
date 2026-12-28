@@ -244,8 +244,7 @@ class FriendlyTournamentPanel extends ConsumerWidget {
                       ],
                     ),
                   ),
-                  const Icon(
-                    Icons.chevron_right_rounded,
+                  const RowChevron.rounded(
                     color: AppColors.onSurfaceVariant,
                   ),
                 ],

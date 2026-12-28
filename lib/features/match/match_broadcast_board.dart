@@ -54,7 +54,7 @@ class _BroadcastBoard extends StatelessWidget {
         softWrap: false,
         textAlign: TextAlign.center,
         style: style == BroadcastBugStyle.minimal
-            ? clockStyle.copyWith(fontFamily: AppFonts.mono, fontSize: 13)
+            ? clockStyle.copyWith(fontFamily: AppFonts.readout, fontSize: 13)
             : clockStyle,
       ),
     );
@@ -288,7 +288,7 @@ class _BroadcastBoard extends StatelessWidget {
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(
-                      b.clock.toUpperCase(),
+                      b.clock.caps,
                       maxLines: 1,
                       softWrap: false,
                       style: d.text(13, color: d.body),

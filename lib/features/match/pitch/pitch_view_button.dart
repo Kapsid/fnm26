@@ -12,9 +12,10 @@
 /// is, and the camera eases to a new level.
 library;
 
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fnm/core/theme/app_colors.dart';
+import 'package:fnm/core/theme/night_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/features/match/pitch/pitch_camera.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
@@ -43,7 +44,7 @@ class _PitchViewButtonState extends ConsumerState<PitchViewButton> {
   bool _open = false;
 
   static const _panelColor = Color(0xF20C0E10);
-  static const _line = AppColors.outlineVariant;
+  static const _line = NightColors.outlineVariant;
 
   @override
   Widget build(BuildContext context) {
@@ -66,14 +67,14 @@ class _PitchViewButtonState extends ConsumerState<PitchViewButton> {
                 width: 30,
                 height: 30,
                 decoration: BoxDecoration(
-                  color: _open ? AppColors.surfaceContainerHigh : _panelColor,
+                  color: _open ? NightColors.surfaceContainerHigh : _panelColor,
                   borderRadius: BorderRadius.circular(4),
                   border: Border.all(color: _line),
                 ),
                 child: Icon(
                   _open ? Icons.close_rounded : Icons.tune_rounded,
                   size: 17,
-                  color: AppColors.onSurface,
+                  color: NightColors.onSurface,
                 ),
               ),
             ),
@@ -116,7 +117,7 @@ class _ViewPanel extends ConsumerWidget {
         ref.watch(pitchPlayersProvider).value ?? kDefaultPitchPlayers;
     final caption = AppTypography.labelSmall.copyWith(
       fontSize: 10.5,
-      color: AppColors.onSurfaceVariant,
+      color: NightColors.onSurfaceVariant,
       letterSpacing: 1,
     );
     return Container(
@@ -132,11 +133,11 @@ class _ViewPanel extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            l.settingsMatchViewTitle.toUpperCase(),
-            style: caption.copyWith(color: AppColors.onSurface),
+            l.settingsMatchViewTitle.caps,
+            style: caption.copyWith(color: NightColors.onSurface),
           ),
           const SizedBox(height: 8),
-          Text(l.settingsPitchStyleLabel.toUpperCase(), style: caption),
+          Text(l.settingsPitchStyleLabel.caps, style: caption),
           const SizedBox(height: 4),
           _Segments(
             children: [
@@ -156,7 +157,7 @@ class _ViewPanel extends ConsumerWidget {
           // view only (the classic one always draws shirts).
           if (style == PitchViewStyle.immersive) ...[
             const SizedBox(height: 8),
-            Text(l.settingsPitchViewLabel.toUpperCase(), style: caption),
+            Text(l.settingsPitchViewLabel.caps, style: caption),
             const SizedBox(height: 4),
             _Segments(
               children: [
@@ -170,7 +171,7 @@ class _ViewPanel extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 8),
-            Text(l.settingsPitchPlayersLabel.toUpperCase(), style: caption),
+            Text(l.settingsPitchPlayersLabel.caps, style: caption),
             const SizedBox(height: 4),
             _Segments(
               children: [
@@ -243,19 +244,19 @@ class _Segment extends StatelessWidget {
         height: PitchViewButton.hit,
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(horizontal: 4),
-        color: selected ? AppColors.onSurface : null,
+        color: selected ? NightColors.onSurface : null,
         // A long word ("Mukaansatempaava") shrinks to fit, never cut.
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
-            text.toUpperCase(),
+            text.caps,
             maxLines: 1,
             style: AppTypography.labelSmall.copyWith(
               fontSize: 11.5,
               fontWeight: FontWeight.w700,
               color: selected
-                  ? AppColors.surfaceContainerLowest
-                  : AppColors.onSurface,
+                  ? NightColors.surfaceContainerLowest
+                  : NightColors.onSurface,
             ),
           ),
         ),

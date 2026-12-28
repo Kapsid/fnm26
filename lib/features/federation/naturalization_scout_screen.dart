@@ -4,6 +4,8 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
 
+import 'package:fnm/shared/widgets/row_chevron.dart';
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
@@ -201,7 +203,7 @@ class _NaturalizationScoutScreenState
       appBar: AppBar(
         automaticallyImplyLeading: false,
         title: Text(
-          l.natzScoutTitle.toUpperCase(),
+          l.natzScoutTitle.caps,
           style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
         ),
         centerTitle: true,
@@ -365,7 +367,7 @@ class _Header extends StatelessWidget {
           if (window != null) ...[
             const SizedBox(height: AppSpacing.sm),
             Text(
-              l.natzScoutReportLabel(report.openYear ?? window).toUpperCase(),
+              l.natzScoutReportLabel(report.openYear ?? window).caps,
               style: AppTypography.labelSmall.copyWith(
                 color: AppColors.primary,
               ),
@@ -425,7 +427,7 @@ class _Section extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                label.toUpperCase(),
+                label.caps,
                 style: AppTypography.labelSmall.copyWith(
                   color: AppColors.onSurfaceVariant,
                 ),
@@ -513,7 +515,7 @@ class _CandidateCard extends StatelessWidget {
                         ),
                         Text(
                           '${p.position.label} · ${p.age} · '
-                          '${c.nation.name.toUpperCase()}',
+                          '${c.nation.name.caps}',
                           style: AppTypography.labelSmall.copyWith(
                             color: AppColors.onSurfaceVariant,
                           ),
@@ -600,7 +602,7 @@ class _CandidateCard extends StatelessWidget {
                   onPressed: busy
                       ? null
                       : () => unawaited(state._setStatus(c, 'declined')),
-                  child: Text(l.natzScoutDismiss.toUpperCase()),
+                  child: Text(l.natzScoutDismiss.caps),
                 ),
                 if (!watched)
                   OutlinedButton(
@@ -613,7 +615,7 @@ class _CandidateCard extends StatelessWidget {
                               NaturalizationScout.statusWatching,
                             ),
                           ),
-                    child: Text(l.natzScoutWatch.toUpperCase()),
+                    child: Text(l.natzScoutWatch.caps),
                   ),
                 // A watched man can be approached at any time; a scouted
                 // one only while his report is open.
@@ -623,7 +625,7 @@ class _CandidateCard extends StatelessWidget {
                     onPressed: busy
                         ? null
                         : () => unawaited(state._approach(report, c)),
-                    child: Text(l.natzScoutApproach.toUpperCase()),
+                    child: Text(l.natzScoutApproach.caps),
                   ),
               ],
             ),
@@ -653,7 +655,7 @@ class _Stat extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              label.toUpperCase(),
+              label.caps,
               style: AppTypography.labelSmall.copyWith(
                 color: AppColors.onSurfaceVariant,
                 fontSize: 10,
@@ -726,7 +728,7 @@ class _ResultPopup extends StatelessWidget {
               (result == ApproachResult.joined
                       ? l.natzScoutResultJoined
                       : l.natzScoutResultKept)
-                  .toUpperCase(),
+                  .caps,
               style: AppTypography.labelSmall.copyWith(
                 color: result == ApproachResult.joined
                     ? AppColors.positive
@@ -795,7 +797,7 @@ class NaturalizationScoutEntry extends ConsumerWidget {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
-                  l.natzScoutTitle.toUpperCase(),
+                  l.natzScoutTitle.caps,
                   style: AppTypography.labelSmall.copyWith(
                     color: AppColors.onSurface,
                   ),
@@ -805,14 +807,13 @@ class NaturalizationScoutEntry extends ConsumerWidget {
               ),
               const SizedBox(width: AppSpacing.sm),
               Text(
-                l.natzScoutWatchedCount(count).toUpperCase(),
+                l.natzScoutWatchedCount(count).caps,
                 style: AppTypography.labelSmall.copyWith(
                   color: AppColors.primary,
                 ),
               ),
               const SizedBox(width: AppSpacing.xs),
-              const Icon(
-                Icons.chevron_right_rounded,
+              const RowChevron.rounded(
                 size: 18,
                 color: AppColors.onSurfaceVariant,
               ),

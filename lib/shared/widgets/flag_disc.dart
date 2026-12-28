@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/shared/widgets/country_flag.dart';
 
 /// A circular national flag "enamel disc": the flag clipped to a circle inside
@@ -28,6 +29,34 @@ class FlagDisc extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // The desktop game shows a flag as a flag: a plate three wide by two
+    // high, in the middle of the room the disc takes.
+    if (AppLook.desktop) {
+      return SizedBox(
+        width: size,
+        height: size,
+        child: Center(
+          child: AspectRatio(
+            aspectRatio: 3 / 2,
+            child: DecoratedBox(
+              position: DecorationPosition.foreground,
+              decoration: BoxDecoration(
+                border: Border.all(
+                  color: highlighted
+                      ? AppColors.primary
+                      : AppColors.outlineVariant,
+                  width: highlighted ? 2 : 1,
+                ),
+              ),
+              // No nation chosen yet: an empty plate, not a black one.
+              child: code == '??'
+                  ? const ColoredBox(color: AppColors.surfaceContainerHigh)
+                  : CountryFlag(code),
+            ),
+          ),
+        ),
+      );
+    }
     return Container(
       width: size,
       height: size,

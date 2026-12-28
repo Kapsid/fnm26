@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:typed_data';
 
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
@@ -293,7 +294,7 @@ class _Identity extends StatelessWidget {
                     children: [
                       Flexible(
                         child: Text(
-                          l.managerTitle.toUpperCase(),
+                          l.managerTitle.caps,
                           style: caption,
                         ),
                       ),
@@ -309,7 +310,7 @@ class _Identity extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   ShareFitText(
-                    data.managerName.toUpperCase(),
+                    data.managerName.caps,
                     textAlign: TextAlign.start,
                     maxLines: 2,
                     minSize: 30,
@@ -492,7 +493,7 @@ class _Headline extends StatelessWidget {
             ),
             SizedBox(height: story ? 24 : 12),
             ShareFitText(
-              trophy.label.toUpperCase(),
+              trophy.label.caps,
               minSize: 24,
               style: AppTypography.displayLarge.copyWith(
                 fontSize: nameSize,
@@ -653,7 +654,7 @@ extension on _Shelf {
     final style = _ShelfItem.labelStyleFor(story: story);
     for (final t in trophies) {
       final tp = TextPainter(
-        text: TextSpan(text: t.label.toUpperCase(), style: style),
+        text: TextSpan(text: t.label.caps, style: style),
         textDirection: TextDirection.ltr,
         maxLines: 1,
       )..layout(maxWidth: width);
@@ -723,7 +724,7 @@ class _ShelfItem extends StatelessWidget {
             height: labelStyle.fontSize! * labelStyle.height! * labelLines,
             child: Center(
               child: ShareFitText(
-                trophy.label.toUpperCase(),
+                trophy.label.caps,
                 maxLines: 2,
                 minSize: 13,
                 style: labelStyle,

@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
+import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/rating_colors.dart';
@@ -61,7 +62,7 @@ class RatingBadge extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: fill,
-        borderRadius: BorderRadius.circular(compact ? 4 : 5),
+        borderRadius: AppRadii.circular(compact ? 4 : 5),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

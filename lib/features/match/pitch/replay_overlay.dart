@@ -4,7 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 
 import 'package:flutter/material.dart';
-import 'package:fnm/core/theme/app_colors.dart';
+import 'package:fnm/core/theme/night_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/features/match/pitch/pitch_replay.dart';
@@ -116,12 +116,12 @@ class _Plate extends StatelessWidget {
     decoration: BoxDecoration(
       color: const Color(0xF20C0E10),
       borderRadius: BorderRadius.circular(4),
-      border: Border.all(color: AppColors.outlineVariant),
+      border: Border.all(color: NightColors.outlineVariant),
     ),
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 17, color: AppColors.onSurface),
+        Icon(icon, size: 17, color: NightColors.onSurface),
         const SizedBox(width: 5),
         Text(
           text,
@@ -129,7 +129,7 @@ class _Plate extends StatelessWidget {
           style: AppTypography.labelSmall.copyWith(
             fontSize: 12,
             fontWeight: FontWeight.w700,
-            color: AppColors.onSurface,
+            color: NightColors.onSurface,
           ),
         ),
       ],

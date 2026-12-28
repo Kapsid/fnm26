@@ -2166,6 +2166,7 @@
   "tourZoneAfrica": "アフリカ",
   "tourZoneAsia": "アジア",
   "tourZoneOceania": "オセアニア",
+  "tourBetweenContinents": "大陸間",
   "tourZoneIntercontinental": "大陸間",
   "tourZoneLeague": "リーグ{league}",
   "tourHostedBy": "開催国  {hosts}",
@@ -6332,5 +6333,13 @@
   "backupExportDesktop": "バックアップファイルを保存",
   "backupShareHintDesktop": "すべてのセーブを1つのバックアップファイルにまとめ、選んだ場所に保存します。",
   "backupSafetySaveDesktop": "コピーを保存",
-  "backupCrossPlatformHelpDesktop": "スマートフォンやタブレットから移行しますか？そちらでファイルにバックアップし、ここでそのファイルから復元してください。"
+  "backupCrossPlatformHelpDesktop": "スマートフォンやタブレットから移行しますか？そちらでファイルにバックアップし、ここでそのファイルから復元してください。",
+  "settingsLookTitle": "外観",
+  "settingsLookDark": "ダーク",
+  "settingsLookLight": "ライト",
+  "settingsLookSystem": "パソコンの設定に合わせる",
+  "desktopSearch": "検索",
+  "settingsCatDisplay": "表示",
+  "settingsCatGame": "ゲーム",
+  "desktopQuit": "ゲームを終了"
 }

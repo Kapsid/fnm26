@@ -2182,6 +2182,7 @@
   "tourZoneAfrica": "АФРИКА",
   "tourZoneAsia": "АЗИЈА",
   "tourZoneOceania": "ОКЕАНИЈА",
+  "tourBetweenContinents": "Интерконтинентална",
   "tourZoneIntercontinental": "ИНТЕРКОНТИНЕНТАЛНО",
   "tourZoneLeague": "ЛИГА {league}",
   "tourHostedBy": "ДОМАЋИН  {hosts}",
@@ -6332,5 +6333,13 @@
   "backupExportDesktop": "САЧУВАЈ ДАТОТЕКУ КОПИЈЕ",
   "backupShareHintDesktop": "Прави једну датотеку копије свих сачуваних игара и чува је где изаберете.",
   "backupSafetySaveDesktop": "САЧУВАЈ КОПИЈУ",
-  "backupCrossPlatformHelpDesktop": "Прелазите са телефона или таблета? Тамо направите копију у датотеку, а овде је вратите."
+  "backupCrossPlatformHelpDesktop": "Прелазите са телефона или таблета? Тамо направите копију у датотеку, а овде је вратите.",
+  "settingsLookTitle": "Изглед",
+  "settingsLookDark": "Тамно",
+  "settingsLookLight": "Светло",
+  "settingsLookSystem": "Као на рачунару",
+  "desktopSearch": "Тражи",
+  "settingsCatDisplay": "Екран",
+  "settingsCatGame": "Игра",
+  "desktopQuit": "Изађи из игре"
 }

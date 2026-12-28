@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:ui' as ui;
 
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
@@ -559,7 +560,7 @@ class BroadcastGoalCard extends StatelessWidget {
             Container(height: 1, color: d.rule),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
-              child: line(detail.toUpperCase(), d.text(12, color: d.muted)),
+              child: line(detail.caps, d.text(12, color: d.muted)),
             ),
           ],
         ),

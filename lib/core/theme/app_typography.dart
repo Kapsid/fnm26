@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
+import 'package:fnm/core/theme/app_look.dart';
 
 /// Bundled font families (variable TTFs; weight drives the `wght` axis).
 ///
@@ -15,6 +16,9 @@ abstract final class AppFonts {
 
   /// Monospace for technical read-outs (stats, timers, positions).
   static const mono = 'JetBrains Mono';
+
+  /// [mono] on mobile, [sans] on the desktop game, which has one typeface.
+  static String get readout => AppLook.desktop ? sans : mono;
 
   /// Drawn where neither face above has the glyph: the Arabic script (Arabic,
   /// and Persian, whose letters and ZWNJ this face also carries), the one script
@@ -100,7 +104,7 @@ abstract final class AppTypography {
   );
 
   /// Monospace "tactical read-out" label (positions, stat values, timers).
-  static const labelMedium = TextStyle(
+  static const TextStyle labelMedium = LookTextStyle(
     fontFamily: AppFonts.mono,
     fontFamilyFallback: AppFonts.fallback,
     fontSize: 14,
@@ -120,7 +124,7 @@ abstract final class AppTypography {
   );
 
   /// Small monospace label (e.g. compact chips).
-  static const labelSmall = TextStyle(
+  static const TextStyle labelSmall = LookTextStyle(
     fontFamily: AppFonts.mono,
     fontFamilyFallback: AppFonts.fallback,
     fontSize: 12,

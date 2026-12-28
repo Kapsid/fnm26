@@ -5,6 +5,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:fnm/core/theme/app_look.dart';
 
 // The brushed silver of the score bug and the primary button.
 const Color _silverHi = Color(0xFFF2F6FA);
@@ -49,11 +50,11 @@ class SilverDock extends StatelessWidget {
   /// Between the plate's edge and [child].
   final EdgeInsets padding;
 
-  /// The capsule's corners.
-  static const BorderRadius radius = BorderRadius.all(Radius.circular(34));
+  /// The capsule's corners (a square plate on desktop).
+  static const BorderRadius radius = LookRadius(Radius.circular(34));
 
   /// The corners of a frosted pill sitting in the capsule.
-  static const BorderRadius pillRadius = BorderRadius.all(Radius.circular(29));
+  static const BorderRadius pillRadius = LookRadius(Radius.circular(29));
 
   @override
   Widget build(BuildContext context) => Container(

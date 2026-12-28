@@ -13312,6 +13312,12 @@ abstract class AppLocalizations {
   /// **'OCEANIA'**
   String get tourZoneOceania;
 
+  /// Tournaments screen: heading, after the continents' own (Europe, Africa, ...), over the cups played between continents.
+  ///
+  /// In en, this message translates to:
+  /// **'Between continents'**
+  String get tourBetweenContinents;
+
   /// Zone strap under the Continental Clash tile.
   ///
   /// In en, this message translates to:
@@ -38306,6 +38312,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coming from a phone or tablet? Back up to a file there, then restore from that file here.'**
   String get backupCrossPlatformHelpDesktop;
+
+  /// Settings, desktop: heading of the dark/light choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsLookTitle;
+
+  /// Settings, desktop: the dark look.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsLookDark;
+
+  /// Settings, desktop: the light look.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsLookLight;
+
+  /// Settings, desktop: dark or light, whichever the computer itself uses.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the computer'**
+  String get settingsLookSystem;
+
+  /// Desktop: the search over players, nations and screens (a verb or a noun, short).
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get desktopSearch;
+
+  /// Settings, desktop: the category with fullscreen, look and text size.
+  ///
+  /// In en, this message translates to:
+  /// **'Display'**
+  String get settingsCatDisplay;
+
+  /// Settings, desktop: the category with how the game itself plays.
+  ///
+  /// In en, this message translates to:
+  /// **'Game'**
+  String get settingsCatGame;
+
+  /// Desktop: main menu item that closes the game.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit game'**
+  String get desktopQuit;
 }
 
 class _AppLocalizationsDelegate

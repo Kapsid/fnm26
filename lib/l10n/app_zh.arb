@@ -2182,6 +2182,7 @@
   "tourZoneAfrica": "非洲",
   "tourZoneAsia": "亚洲",
   "tourZoneOceania": "大洋洲",
+  "tourBetweenContinents": "洲际",
   "tourZoneIntercontinental": "洲际",
   "tourZoneLeague": "{league}级联赛",
   "tourHostedBy": "东道主  {hosts}",
@@ -6332,5 +6333,13 @@
   "backupExportDesktop": "保存备份文件",
   "backupShareHintDesktop": "将所有存档生成一个备份文件，并保存到你选择的位置。",
   "backupSafetySaveDesktop": "保存副本",
-  "backupCrossPlatformHelpDesktop": "从手机或平板转过来？先在那边备份到文件，再在这里用该文件恢复。"
+  "backupCrossPlatformHelpDesktop": "从手机或平板转过来？先在那边备份到文件，再在这里用该文件恢复。",
+  "settingsLookTitle": "外观",
+  "settingsLookDark": "深色",
+  "settingsLookLight": "浅色",
+  "settingsLookSystem": "跟随电脑",
+  "desktopSearch": "搜索",
+  "settingsCatDisplay": "显示",
+  "settingsCatGame": "游戏",
+  "desktopQuit": "退出游戏"
 }

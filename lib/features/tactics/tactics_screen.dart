@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
 
+import 'package:fnm/shared/widgets/row_chevron.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
@@ -470,8 +471,7 @@ class TacticsScreen extends ConsumerWidget {
                                         ],
                                       ),
                                     ),
-                                    const Icon(
-                                      Icons.chevron_right,
+                                    const RowChevron(
                                       size: 18,
                                       color: AppColors.onSurfaceVariant,
                                     ),
@@ -1890,7 +1890,7 @@ class _ArmbandRow extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: AppColors.onSurfaceVariant),
+            const RowChevron(color: AppColors.onSurfaceVariant),
           ],
         ),
       ),

@@ -4,6 +4,9 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
 
+import 'package:fnm/shared/widgets/row_chevron.dart';
+import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
@@ -284,7 +287,7 @@ class VenuePlannerScreen extends ConsumerWidget {
             children: [
               Expanded(
                 child: Text(
-                  '$date · $competition'.toUpperCase(),
+                  '$date · $competition'.caps,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: stadiumOverline,
@@ -389,7 +392,7 @@ class VenuePlannerScreen extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             decoration: BoxDecoration(
               color: bg,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: AppRadii.circular(10),
             ),
             child: Text.rich(
               TextSpan(
@@ -517,7 +520,7 @@ class VenuePlannerEntryCard extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  l.st2VenuesTitle.toUpperCase(),
+                  l.st2VenuesTitle.caps,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: stadiumOverline.copyWith(color: AppColors.primary),
@@ -565,8 +568,7 @@ class VenuePlannerEntryCard extends ConsumerWidget {
               ],
             ),
           ),
-          const Icon(
-            Icons.chevron_right_rounded,
+          const RowChevron.rounded(
             color: AppColors.onSurfaceVariant,
           ),
         ],

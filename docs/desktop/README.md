@@ -1,10 +1,38 @@
 # FNM pro desktop (Windows, macOS, Linux)
 
 Desktopová verze žije **jen na větvi `claude/desktop-godot`**. `main` ani mobilní
-větev ji nedostávají. Je to tatáž hra 1:1, jen vždy v tabletovém layoutu
-(sidebar + top bar), s oknem, klávesnicí a myší.
+větev ji nedostávají. Je to tatáž hra, ale s vlastním vzhledem pro počítač:
+hranatá, s plechovou lištou nahoře, tmavá nebo světlá, s klávesnicí a myší.
 
 ![Hub](screens/hub-1440x900.png)
+
+## Vzhled
+
+Všechny rozdíly proti mobilu visí na `AppLook.desktop`
+(`lib/core/theme/app_look.dart`). Pod `flutter test` je `false`; test
+desktopu si ho zapne přes `AppLook.debugDesktop = true`.
+
+- **Plechová lišta** (`lib/features/shell/desktop_shell.dart`) místo bočního
+  menu a horní lišty tabletu: pět oblastí, pod nimi stránky oblasti, dole
+  stavový řádek se zkratkami.
+- **Plech** (`lib/shared/desktop/steel.dart`): `SteelPlate`, `SteelHeader`,
+  `SteelButton`. Jiné přechody a stíny na desktopu nepoužívat.
+- **Hranaté rohy**: rádiusy brát z `AppRadii` nebo `LookRadius`, ty jsou na
+  desktopu nulové. Kulaté zůstávají jen žetony hráčů v sestavě.
+- **Tmavý a světlý režim** (`lib/core/theme/desktop_look.dart`): barvy
+  z `AppColors` jsou `ThemeColor` a znají obě hodnoty. Co leží na vždy tmavém
+  podkladu (TV tabule a hřiště v zápase), bere barvy z `NightColors`.
+- **Texty**: popisky psané v překladech verzálkami se na desktopu píší větou
+  a „klepněte“ je „klikněte“ (`lib/l10n/desktop_localizations.dart`,
+  generovaný). Po `flutter gen-l10n` spustit
+  `dart run tool/gen_desktop_l10n.dart`.
+- **Bez mobilních prvků**: šipky u řádků (`RowChevron`) a přepínače
+  (`lookSwitchTile` je zaškrtávací políčko) se na desktopu nekreslí, nabídky
+  sponzorů jsou tabulka, zprávy nevyskakují a čekají v poště.
+
+![Soupiska ve světlém režimu](screens/squad-light-1440x900.png)
+
+![Zápas](screens/match-1440x900.png)
 
 ## Co funguje
 
@@ -12,7 +40,7 @@ větev ji nedostávají. Je to tatáž hra 1:1, jen vždy v tabletovém layoutu
   okno má minimum **1100 × 720** a startuje na **1440 × 900**, takže tablet
   shell (`TabletShell`, `kTabletLayoutMinWidth = 1000`) je vždy aktivní.
   Na hodně širokém okně (ultrawide, 4K na 100 %) se aplikace kreslí nejvýš
-  **1920 logických px** široká, uprostřed, po stranách plochý pás s 1px
+  **2560 logických px** široká, uprostřed, po stranách plochý pás s 1px
   linkou (`DesktopContentFrame`, `kDesktopMaxContentWidth`).
 
   ![Ultrawide 2560 × 1080](screens/home-ultrawide-2560x1080.png)
@@ -29,6 +57,8 @@ větev ji nedostávají. Je to tatáž hra 1:1, jen vždy v tabletovém layoutu
   v AppBaru; na úvodní obrazovce nedělá nic, aplikaci nezavírá). V textovém
   poli Esc jen opustí pole. **Enter = Pokračovat** v hubu (hlavní tlačítko
   v top baru), jen když je hub nahoře a nic jiného nemá fokus.
+  **Ctrl+K** (⌘K) hledá obrazovky, země a hráče, **Ctrl+1 až 5** otevírá
+  oblasti. V zápase **P** pauza, **S** rychlost, **T** taktika.
 - **Myš**: kolečko scrolluje i horizontální seznamy (pokud se ještě mají kam
   posunout, jinak scrolluje stránka), seznamy jdou táhnout myší
   (`DesktopScrollBehavior`). Kurzor „ruka“ mají InkWell prvky (sdílené

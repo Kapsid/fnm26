@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:math' as math;
 
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
@@ -259,7 +260,7 @@ class TeamCard extends StatelessWidget {
       else
         l.tourSharedHostHeading,
       for (final h in data.hosts) h.name,
-    ].join(' · ').toUpperCase();
+    ].join(' · ').caps;
 
     final header = Row(
       children: [
@@ -276,7 +277,7 @@ class TeamCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               ShareFitText(
-                data.nation.name.toUpperCase(),
+                data.nation.name.caps,
                 minSize: cq(4),
                 textAlign: TextAlign.start,
                 style: st.heavy(cq(8)),
@@ -288,7 +289,7 @@ class TeamCard extends StatelessWidget {
                   competition: data.competition,
                   year: data.year,
                   confederation: data.confederation,
-                ).toUpperCase(),
+                ).caps,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: st.mono(cq(3), colour: st.muted),
@@ -309,7 +310,7 @@ class TeamCard extends StatelessWidget {
               ),
               constraints: BoxConstraints(maxWidth: cq(46)),
               child: Text(
-                teamCardFinishText(l, data).toUpperCase(),
+                teamCardFinishText(l, data).caps,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: st
@@ -320,7 +321,7 @@ class TeamCard extends StatelessWidget {
             if (status != null) ...[
               SizedBox(height: cq(1)),
               Text(
-                status.toUpperCase(),
+                status.caps,
                 maxLines: 1,
                 style: st.mono(cq(2.6), colour: st.muted),
               ),
@@ -392,7 +393,7 @@ class TeamCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          l.studioCardsTeamStartingXi.toUpperCase(),
+          l.studioCardsTeamStartingXi.caps,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: small,
@@ -430,7 +431,7 @@ class TeamCard extends StatelessWidget {
                 ),
                 Expanded(
                   child: Text(
-                    p.short.toUpperCase(),
+                    p.short.caps,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     softWrap: false,
@@ -495,7 +496,7 @@ class TeamCard extends StatelessWidget {
                               r.penaltiesFor!,
                               r.penaltiesAgainst!,
                             )
-                            .toUpperCase(),
+                            .caps,
                         maxLines: 1,
                         style: st.mono(cq(2.2), colour: st.muted),
                       ),
@@ -533,7 +534,7 @@ class TeamCard extends StatelessWidget {
           color: st.line,
         ),
         Text(
-          '${l.studioCardsTeamCoach} · ${data.coach}'.toUpperCase(),
+          '${l.studioCardsTeamCoach} · ${data.coach}'.caps,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: small,
@@ -575,7 +576,7 @@ class TeamCard extends StatelessWidget {
                       if (shown.isNotEmpty) results,
                       SizedBox(height: cq(1.2)),
                       Text(
-                        record.toUpperCase(),
+                        record.caps,
                         maxLines: 1,
                         style: small,
                       ),

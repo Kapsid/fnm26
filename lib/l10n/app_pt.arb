@@ -2166,6 +2166,7 @@
   "tourZoneAfrica": "ÁFRICA",
   "tourZoneAsia": "ÁSIA",
   "tourZoneOceania": "OCEANIA",
+  "tourBetweenContinents": "Intercontinentais",
   "tourZoneIntercontinental": "INTERCONTINENTAL",
   "tourZoneLeague": "LIGA {league}",
   "tourHostedBy": "ANFITRIÃO  {hosts}",
@@ -6332,5 +6333,13 @@
   "backupExportDesktop": "GUARDAR FICHEIRO DE CÓPIA",
   "backupShareHintDesktop": "Cria um ficheiro de cópia de todos os jogos gravados e guarda-o onde escolheres.",
   "backupSafetySaveDesktop": "GUARDAR UMA CÓPIA",
-  "backupCrossPlatformHelpDesktop": "Vens de um telemóvel ou tablet? Faz lá a cópia para um ficheiro e restaura-o aqui."
+  "backupCrossPlatformHelpDesktop": "Vens de um telemóvel ou tablet? Faz lá a cópia para um ficheiro e restaura-o aqui.",
+  "settingsLookTitle": "Aparência",
+  "settingsLookDark": "Escuro",
+  "settingsLookLight": "Claro",
+  "settingsLookSystem": "Igual ao computador",
+  "desktopSearch": "Pesquisar",
+  "settingsCatDisplay": "Ecrã",
+  "settingsCatGame": "Jogo",
+  "desktopQuit": "Sair do jogo"
 }

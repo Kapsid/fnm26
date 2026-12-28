@@ -5,10 +5,12 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
@@ -158,7 +160,7 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
       padding: const EdgeInsets.only(top: AppSpacing.md, bottom: 6),
       child: Row(
         children: [
-          Expanded(child: Text(text.toUpperCase(), style: label)),
+          Expanded(child: Text(text.caps, style: label)),
           ?trailing,
         ],
       ),
@@ -214,200 +216,225 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
     final canSave =
         _name.text.trim().isNotEmpty && (sets.length < slots || nameTaken);
 
+    final look = <Widget>[
+      Row(
+        children: [
+          for (final p in KitPart.values) ...[
+            if (p != KitPart.home) const SizedBox(width: 6),
+            Expanded(
+              child: _Chip(
+                key: StudioKitsTab.partKey(p),
+                label: kitPartName(l, p),
+                selected: p == part,
+                onTap: () => setState(() => _part = p),
+                expand: true,
+              ),
+            ),
+          ],
+        ],
+      ),
+      const SizedBox(height: 14),
+      _Preview(
+        key: StudioKitsTab.previewKey,
+        design: shown,
+        keeper: part == KitPart.keeper,
+        partName: kitPartName(l, part),
+        onPitch: l.studioKitsOnPitch,
+      ),
+    ];
+    final choices = <Widget>[
+      heading(l.studioKitsColours),
+      swatches(_Ink.base, l.studioKitsBase),
+      const SizedBox(height: 6),
+      swatches(_Ink.detail, l.studioKitsDetail),
+      const SizedBox(height: 6),
+      swatches(_Ink.number, l.studioKitsNumber),
+      heading(l.studioKitsPattern),
+      LayoutBuilder(
+        builder: (context, box) {
+          final across = box.maxWidth >= 440 ? 7 : 4;
+          const gap = 6.0;
+          final w = (box.maxWidth - gap * (across - 1)) / across;
+          return Wrap(
+            spacing: gap,
+            runSpacing: gap,
+            children: [
+              for (final p in KitPattern.values)
+                SizedBox(
+                  width: w,
+                  child: _PatternTile(
+                    key: StudioKitsTab.patternKey(p),
+                    pattern: p,
+                    design: design,
+                    name: kitPatternName(l, p),
+                    selected: p == design.pattern,
+                    onTap: () => edit(design.copyWith(pattern: p)),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+      heading(l.studioKitsCollar),
+      Wrap(
+        spacing: 6,
+        runSpacing: 6,
+        children: [
+          for (final c in KitCollar.values)
+            _Chip(
+              key: StudioKitsTab.collarKey(c),
+              label: kitCollarName(l, c),
+              selected: c == design.collar,
+              onTap: () => edit(design.copyWith(collar: c)),
+            ),
+        ],
+      ),
+    ];
+    final sheets = <Widget>[
+      if (worn.homeNearReferee)
+        _Warning(
+          key: StudioKitsTab.refereeWarningKey,
+          text: l.studioKitsRefereeWarning,
+        ),
+      if (worn.awayLikeHome)
+        _Warning(
+          key: StudioKitsTab.awayLikeHomeKey,
+          text: l.studioKitsAwayLikeHome,
+        ),
+      heading(
+        l.studioKitsSavedSets,
+        trailing: Text(
+          l.studioKitsSlots(math.min(sets.length, slots), slots),
+          style: label,
+        ),
+      ),
+      for (var i = 0; i < sets.length; i++)
+        _SavedSetRow(
+          name: sets[i].name,
+          set: sets[i].set,
+          usable: i < slots,
+          loadKey: StudioKitsTab.loadSetKey(i),
+          deleteKey: StudioKitsTab.deleteSetKey(i),
+          kitKey: (p) => StudioKitsTab.savedKitKey(i, p),
+          onLoad: () => i < slots ? setState(() => _draft = sets[i].set) : null,
+          onDelete: () => unawaited(deleteKitSet(ref, i)),
+        ),
+      Row(
+        children: [
+          Expanded(
+            child: SizedBox(
+              height: AppSpacing.minHitArea,
+              child: TextField(
+                key: StudioKitsTab.setNameKey,
+                controller: _name,
+                maxLength: 24,
+                onChanged: (_) => setState(() {}),
+                style: AppTypography.bodyMedium.copyWith(
+                  color: AppColors.onSurface,
+                ),
+                decoration: InputDecoration(
+                  hintText: l.studioKitsSetName,
+                  counterText: '',
+                  isDense: true,
+                  filled: true,
+                  fillColor: AppColors.surfaceContainerLow,
+                  border: const OutlineInputBorder(
+                    borderRadius: AppRadii.baseAll,
+                    borderSide: BorderSide(
+                      color: AppColors.outlineVariant,
+                    ),
+                  ),
+                  enabledBorder: const OutlineInputBorder(
+                    borderRadius: AppRadii.baseAll,
+                    borderSide: BorderSide(
+                      color: AppColors.outlineVariant,
+                    ),
+                  ),
+                  focusedBorder: const OutlineInputBorder(
+                    borderRadius: AppRadii.baseAll,
+                    borderSide: BorderSide(
+                      color: AppColors.onSurface,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 6),
+          _Chip(
+            key: StudioKitsTab.saveSetKey,
+            label: l.studioKitsSave,
+            selected: false,
+            onTap: canSave ? () => unawaited(_save(set)) : null,
+          ),
+        ],
+      ),
+      if (sets.length >= slots && !nameTaken)
+        Padding(
+          key: StudioKitsTab.setsFullKey,
+          padding: const EdgeInsets.only(top: 6),
+          child: Text(
+            l.studioKitsSlotsFull,
+            style: AppTypography.bodySmall.copyWith(
+              color: AppColors.outline,
+            ),
+          ),
+        ),
+      const SizedBox(height: AppSpacing.md),
+      Text(
+        l.studioKitsBlurb,
+        style: AppTypography.bodySmall.copyWith(
+          color: AppColors.outline,
+          height: 1.5,
+        ),
+      ),
+      if (set != defaults) ...[
+        const SizedBox(height: AppSpacing.sm),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: _Chip(
+            key: StudioKitsTab.resetKey,
+            label: l.studioKitsReset,
+            selected: false,
+            onTap: () => setState(() => _draft = defaults),
+          ),
+        ),
+      ],
+    ];
+    const listPadding = EdgeInsets.fromLTRB(
+      AppSpacing.md,
+      AppSpacing.md - 2,
+      AppSpacing.md,
+      AppSpacing.lg,
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.md,
-              AppSpacing.md - 2,
-              AppSpacing.md,
-              AppSpacing.lg,
-            ),
-            children: [
-              Row(
-                children: [
-                  for (final p in KitPart.values) ...[
-                    if (p != KitPart.home) const SizedBox(width: 6),
+          // A monitor has the room for the shirt beside its colours, so the
+          // shirt stays in sight while they are chosen.
+          child: AppLook.desktop
+              ? Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
                     Expanded(
-                      child: _Chip(
-                        key: StudioKitsTab.partKey(p),
-                        label: kitPartName(l, p),
-                        selected: p == part,
-                        onTap: () => setState(() => _part = p),
-                        expand: true,
+                      flex: 5,
+                      child: ListView(
+                        padding: listPadding,
+                        children: [...look, ...sheets],
                       ),
+                    ),
+                    Expanded(
+                      flex: 6,
+                      child: ListView(padding: listPadding, children: choices),
                     ),
                   ],
-                ],
-              ),
-              const SizedBox(height: 14),
-              _Preview(
-                key: StudioKitsTab.previewKey,
-                design: shown,
-                keeper: part == KitPart.keeper,
-                partName: kitPartName(l, part),
-                onPitch: l.studioKitsOnPitch,
-              ),
-              heading(l.studioKitsColours),
-              swatches(_Ink.base, l.studioKitsBase),
-              const SizedBox(height: 6),
-              swatches(_Ink.detail, l.studioKitsDetail),
-              const SizedBox(height: 6),
-              swatches(_Ink.number, l.studioKitsNumber),
-              heading(l.studioKitsPattern),
-              LayoutBuilder(
-                builder: (context, box) {
-                  final across = box.maxWidth >= 440 ? 7 : 4;
-                  const gap = 6.0;
-                  final w = (box.maxWidth - gap * (across - 1)) / across;
-                  return Wrap(
-                    spacing: gap,
-                    runSpacing: gap,
-                    children: [
-                      for (final p in KitPattern.values)
-                        SizedBox(
-                          width: w,
-                          child: _PatternTile(
-                            key: StudioKitsTab.patternKey(p),
-                            pattern: p,
-                            design: design,
-                            name: kitPatternName(l, p),
-                            selected: p == design.pattern,
-                            onTap: () => edit(design.copyWith(pattern: p)),
-                          ),
-                        ),
-                    ],
-                  );
-                },
-              ),
-              heading(l.studioKitsCollar),
-              Wrap(
-                spacing: 6,
-                runSpacing: 6,
-                children: [
-                  for (final c in KitCollar.values)
-                    _Chip(
-                      key: StudioKitsTab.collarKey(c),
-                      label: kitCollarName(l, c),
-                      selected: c == design.collar,
-                      onTap: () => edit(design.copyWith(collar: c)),
-                    ),
-                ],
-              ),
-              if (worn.homeNearReferee)
-                _Warning(
-                  key: StudioKitsTab.refereeWarningKey,
-                  text: l.studioKitsRefereeWarning,
+                )
+              : ListView(
+                  padding: listPadding,
+                  children: [...look, ...choices, ...sheets],
                 ),
-              if (worn.awayLikeHome)
-                _Warning(
-                  key: StudioKitsTab.awayLikeHomeKey,
-                  text: l.studioKitsAwayLikeHome,
-                ),
-              heading(
-                l.studioKitsSavedSets,
-                trailing: Text(
-                  l.studioKitsSlots(math.min(sets.length, slots), slots),
-                  style: label,
-                ),
-              ),
-              for (var i = 0; i < sets.length; i++)
-                _SavedSetRow(
-                  name: sets[i].name,
-                  set: sets[i].set,
-                  usable: i < slots,
-                  loadKey: StudioKitsTab.loadSetKey(i),
-                  deleteKey: StudioKitsTab.deleteSetKey(i),
-                  kitKey: (p) => StudioKitsTab.savedKitKey(i, p),
-                  onLoad: () =>
-                      i < slots ? setState(() => _draft = sets[i].set) : null,
-                  onDelete: () => unawaited(deleteKitSet(ref, i)),
-                ),
-              Row(
-                children: [
-                  Expanded(
-                    child: SizedBox(
-                      height: AppSpacing.minHitArea,
-                      child: TextField(
-                        key: StudioKitsTab.setNameKey,
-                        controller: _name,
-                        maxLength: 24,
-                        onChanged: (_) => setState(() {}),
-                        style: AppTypography.bodyMedium.copyWith(
-                          color: AppColors.onSurface,
-                        ),
-                        decoration: InputDecoration(
-                          hintText: l.studioKitsSetName,
-                          counterText: '',
-                          isDense: true,
-                          filled: true,
-                          fillColor: AppColors.surfaceContainerLow,
-                          border: const OutlineInputBorder(
-                            borderRadius: AppRadii.baseAll,
-                            borderSide: BorderSide(
-                              color: AppColors.outlineVariant,
-                            ),
-                          ),
-                          enabledBorder: const OutlineInputBorder(
-                            borderRadius: AppRadii.baseAll,
-                            borderSide: BorderSide(
-                              color: AppColors.outlineVariant,
-                            ),
-                          ),
-                          focusedBorder: const OutlineInputBorder(
-                            borderRadius: AppRadii.baseAll,
-                            borderSide: BorderSide(
-                              color: AppColors.onSurface,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  _Chip(
-                    key: StudioKitsTab.saveSetKey,
-                    label: l.studioKitsSave,
-                    selected: false,
-                    onTap: canSave ? () => unawaited(_save(set)) : null,
-                  ),
-                ],
-              ),
-              if (sets.length >= slots && !nameTaken)
-                Padding(
-                  key: StudioKitsTab.setsFullKey,
-                  padding: const EdgeInsets.only(top: 6),
-                  child: Text(
-                    l.studioKitsSlotsFull,
-                    style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.outline,
-                    ),
-                  ),
-                ),
-              const SizedBox(height: AppSpacing.md),
-              Text(
-                l.studioKitsBlurb,
-                style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.outline,
-                  height: 1.5,
-                ),
-              ),
-              if (set != defaults) ...[
-                const SizedBox(height: AppSpacing.sm),
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: _Chip(
-                    key: StudioKitsTab.resetKey,
-                    label: l.studioKitsReset,
-                    selected: false,
-                    onTap: () => setState(() => _draft = defaults),
-                  ),
-                ),
-              ],
-            ],
-          ),
         ),
         _ApplyBar(
           inUse: custom ? l.studioKitsInUseCustom : l.studioKitsInUseDefault,
@@ -502,7 +529,7 @@ class _Preview extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  onPitch.toUpperCase(),
+                  onPitch.caps,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.labelSmall.copyWith(
@@ -812,7 +839,7 @@ class _Swatch extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: colour,
-              borderRadius: BorderRadius.circular(selected ? 1 : 3),
+              borderRadius: AppRadii.circular(selected ? 1 : 3),
             ),
           ),
         ),
@@ -868,7 +895,7 @@ class _PatternTile extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              name.toUpperCase(),
+              name.caps,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
@@ -999,7 +1026,7 @@ class _Chip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Text(
-      label.toUpperCase(),
+      label.caps,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: AppTypography.labelSmall.copyWith(
@@ -1151,7 +1178,7 @@ class _SavedSetRow extends StatelessWidget {
               key: loadKey,
               onPressed: onLoad,
               child: Text(
-                l.studioKitsLoad.toUpperCase(),
+                l.studioKitsLoad.caps,
                 style: AppTypography.labelSmall.copyWith(
                   fontSize: 10,
                   letterSpacing: 0.8,
@@ -1249,7 +1276,7 @@ class _ApplyBar extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            inUse.toUpperCase(),
+            inUse.caps,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTypography.labelSmall.copyWith(
@@ -1264,7 +1291,7 @@ class _ApplyBar extends StatelessWidget {
               Expanded(
                 child: button(
                   StudioKitsTab.revertKey,
-                  l.studioThemeRevert.toUpperCase(),
+                  l.studioThemeRevert.caps,
                   mono.copyWith(color: AppColors.onSurface),
                   dirty ? onRevert : null,
                   border: AppColors.ySilverMuted,
@@ -1274,7 +1301,7 @@ class _ApplyBar extends StatelessWidget {
               Expanded(
                 child: button(
                   StudioKitsTab.applyKey,
-                  l.studioThemeApply.toUpperCase(),
+                  l.studioThemeApply.caps,
                   mono.copyWith(
                     color: AppColors.surfaceContainerLow,
                     fontWeight: FontWeight.w700,

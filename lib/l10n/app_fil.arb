@@ -2166,6 +2166,7 @@
   "tourZoneAfrica": "APRIKA",
   "tourZoneAsia": "ASYA",
   "tourZoneOceania": "OCEANIA",
+  "tourBetweenContinents": "Intercontinental",
   "tourZoneIntercontinental": "INTERCONTINENTAL",
   "tourZoneLeague": "LIGA {league}",
   "tourHostedBy": "HOST:  {hosts}",
@@ -6332,5 +6333,13 @@
   "backupExportDesktop": "I-SAVE ANG BACKUP FILE",
   "backupShareHintDesktop": "Gumagawa ng isang backup file ng lahat ng save at sine-save ito kung saan mo gusto.",
   "backupSafetySaveDesktop": "I-SAVE ANG KOPYA",
-  "backupCrossPlatformHelpDesktop": "Galing sa phone o tablet? Mag-back up doon sa isang file, saka i-restore dito mula sa file na iyon."
+  "backupCrossPlatformHelpDesktop": "Galing sa phone o tablet? Mag-back up doon sa isang file, saka i-restore dito mula sa file na iyon.",
+  "settingsLookTitle": "Hitsura",
+  "settingsLookDark": "Madilim",
+  "settingsLookLight": "Maliwanag",
+  "settingsLookSystem": "Kapareho ng computer",
+  "desktopSearch": "Maghanap",
+  "settingsCatDisplay": "Display",
+  "settingsCatGame": "Laro",
+  "desktopQuit": "Lumabas sa laro"
 }

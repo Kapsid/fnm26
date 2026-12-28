@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/theme/night_colors.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/domain/services/match/attendance.dart';
 import 'package:fnm/domain/services/match/stadium/kick_off.dart';
@@ -330,7 +331,7 @@ class GroundStrip extends StatelessWidget {
     ].join(' · ');
     // The sans, not the mono: a whole line of facts in the header's width.
     final style = AppTypography.bodySmall.copyWith(
-      color: AppColors.onSurfaceVariant,
+      color: NightColors.onSurfaceVariant,
       fontSize: 12,
       height: 1,
     );
@@ -345,7 +346,7 @@ class GroundStrip extends StatelessWidget {
           const Icon(
             Icons.stadium_outlined,
             size: 14,
-            color: AppColors.onSurfaceVariant,
+            color: NightColors.onSurfaceVariant,
           ),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
@@ -360,9 +361,9 @@ class GroundStrip extends StatelessWidget {
             child: LinearProgressIndicator(
               value: fill,
               minHeight: 4,
-              backgroundColor: AppColors.surfaceContainerHighest,
+              backgroundColor: NightColors.surfaceContainerHighest,
               valueColor: AlwaysStoppedAnimation<Color>(
-                fill >= 0.95 ? AppColors.positive : AppColors.primary,
+                fill >= 0.95 ? NightColors.positive : AppColors.primary,
               ),
             ),
           ),
@@ -374,7 +375,7 @@ class GroundStrip extends StatelessWidget {
           maxLines: 1,
           softWrap: false,
           style: style.copyWith(
-            color: AppColors.onSurface,
+            color: NightColors.onSurface,
             fontWeight: FontWeight.w700,
             fontFeatures: const [FontFeature.tabularFigures()],
           ),

@@ -177,7 +177,7 @@ class _FormationPill extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(AppRadii.full),
+        borderRadius: AppRadii.circular(AppRadii.full),
         border: Border.all(color: AppColors.outlineVariant),
       ),
       child: Text(

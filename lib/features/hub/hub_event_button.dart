@@ -38,6 +38,7 @@ import 'package:fnm/features/squad/grievance_providers.dart';
 import 'package:fnm/features/squad/grievance_sheet.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/desktop/desktop_app_frame.dart';
+import 'package:fnm/shared/desktop/steel.dart';
 import 'package:fnm/shared/tablet/adaptive_sheet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -63,6 +64,7 @@ class HubEventButton extends ConsumerStatefulWidget {
     required this.careerId,
     this.compact = false,
     this.tourTarget,
+    this.onSteel = false,
     super.key,
   });
 
@@ -82,6 +84,9 @@ class HubEventButton extends ConsumerStatefulWidget {
   /// full-size (in-body) button. The tablet top bar sets it, because the
   /// tablet hub has no in-body button; one GlobalKey, one widget, always.
   final bool? tourTarget;
+
+  /// On the desktop game's steel bar: a dark key, its side actions in ink.
+  final bool onSteel;
 
   @override
   ConsumerState<HubEventButton> createState() => _HubEventButtonState();
@@ -111,9 +116,14 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
           ? Icons.refresh_rounded
           : event?.icon ?? Icons.play_arrow_rounded,
       isLoading: busy,
+      onSilver: widget.onSteel,
       // The tablet top bar gives the button room to read as metal: 44 tall
       // with breathing space above and below.
-      height: widget.compact ? 44 : AppSpacing.minHitArea + 8,
+      height: widget.onSteel
+          ? 38
+          : widget.compact
+          ? 44
+          : AppSpacing.minHitArea + 8,
       onPressed: failed
           ? () => ref
               ..invalidate(sponsorRoundProvider(careerId))
@@ -150,6 +160,7 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
         event?.youthLevel == null &&
         hubNext?.round == Rounds.friendly;
     void delegate() => _delegate(context);
+    final side = widget.onSteel ? Steel.ink : accentOf(context);
     if (widget.compact) {
       if (assistant) {
         return Row(
@@ -161,7 +172,7 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
               onPressed: busy ? null : delegate,
               icon: Icon(
                 Icons.assignment_ind_outlined,
-                color: accentOf(context),
+                color: side,
               ),
             ),
           ],
@@ -174,7 +185,7 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
           IconButton(
             tooltip: l.hubSimToFinal,
             onPressed: busy ? null : simulate,
-            icon: Icon(Icons.skip_next_rounded, color: accentOf(context)),
+            icon: Icon(Icons.skip_next_rounded, color: side),
           ),
         ],
       );

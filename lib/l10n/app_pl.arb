@@ -2166,6 +2166,7 @@
   "tourZoneAfrica": "AFRYKA",
   "tourZoneAsia": "AZJA",
   "tourZoneOceania": "OCEANIA",
+  "tourBetweenContinents": "Międzykontynentalne",
   "tourZoneIntercontinental": "MIĘDZYKONTYNENTALNE",
   "tourZoneLeague": "DYWIZJA {league}",
   "tourHostedBy": "GOSPODARZ:  {hosts}",
@@ -6332,5 +6333,13 @@
   "backupExportDesktop": "ZAPISZ PLIK KOPII",
   "backupShareHintDesktop": "Tworzy jeden plik kopii wszystkich zapisów i zapisuje go, gdzie wybierzesz.",
   "backupSafetySaveDesktop": "ZAPISZ KOPIĘ",
-  "backupCrossPlatformHelpDesktop": "Przechodzisz z telefonu lub tabletu? Zrób tam kopię do pliku i przywróć ją tutaj."
+  "backupCrossPlatformHelpDesktop": "Przechodzisz z telefonu lub tabletu? Zrób tam kopię do pliku i przywróć ją tutaj.",
+  "settingsLookTitle": "Wygląd",
+  "settingsLookDark": "Ciemny",
+  "settingsLookLight": "Jasny",
+  "settingsLookSystem": "Jak w komputerze",
+  "desktopSearch": "Szukaj",
+  "settingsCatDisplay": "Ekran",
+  "settingsCatGame": "Gra",
+  "desktopQuit": "Zakończ grę"
 }

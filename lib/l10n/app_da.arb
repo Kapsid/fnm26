@@ -2166,6 +2166,7 @@
   "tourZoneAfrica": "AFRIKA",
   "tourZoneAsia": "ASIEN",
   "tourZoneOceania": "OCEANIEN",
+  "tourBetweenContinents": "Interkontinentale",
   "tourZoneIntercontinental": "INTERKONTINENTAL",
   "tourZoneLeague": "DIVISION {league}",
   "tourHostedBy": "VÆRT  {hosts}",
@@ -6332,5 +6333,13 @@
   "backupExportDesktop": "GEM BACKUPFIL",
   "backupShareHintDesktop": "Laver én backupfil af alle gemte spil og gemmer den, hvor du vil.",
   "backupSafetySaveDesktop": "GEM EN KOPI",
-  "backupCrossPlatformHelpDesktop": "Kommer du fra en telefon eller tablet? Tag backup til en fil der, og gendan fra den her."
+  "backupCrossPlatformHelpDesktop": "Kommer du fra en telefon eller tablet? Tag backup til en fil der, og gendan fra den her.",
+  "settingsLookTitle": "Udseende",
+  "settingsLookDark": "Mørkt",
+  "settingsLookLight": "Lyst",
+  "settingsLookSystem": "Som computeren",
+  "desktopSearch": "Søg",
+  "settingsCatDisplay": "Skærm",
+  "settingsCatGame": "Spil",
+  "desktopQuit": "Afslut spillet"
 }

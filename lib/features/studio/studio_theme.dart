@@ -4,7 +4,9 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_theme.dart';
+import 'package:fnm/core/theme/desktop_look.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -50,7 +52,12 @@ final FutureProvider<List<Nation>> studioThemeNationsProvider =
 /// The theme the whole app is drawn with: always the game's own. A nation
 /// theme stored by an older version is ignored.
 final Provider<ThemeData> appThemeProvider = Provider<ThemeData>(
-  (ref) => AppTheme.themed(null),
+  (ref) {
+    // The colour tokens answer for this flag, so it is set before the theme
+    // built from them.
+    AppLook.light = ref.watch(lightLookProvider);
+    return AppTheme.themed(null);
+  },
 );
 
 /// Clears a nation theme an older version stored, once at app start, so it

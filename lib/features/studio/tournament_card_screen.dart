@@ -4,6 +4,8 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
 
+import 'package:fnm/shared/widgets/row_chevron.dart';
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
@@ -126,7 +128,7 @@ class _TournamentCardScreenState extends ConsumerState<TournamentCardScreen> {
 
   Widget _heading(String text) => Padding(
     padding: const EdgeInsets.only(top: AppSpacing.md, bottom: 8),
-    child: Text(text.toUpperCase(), style: _label),
+    child: Text(text.caps, style: _label),
   );
 
   Widget get _spinner => const Center(
@@ -183,7 +185,7 @@ class _TournamentCardScreenState extends ConsumerState<TournamentCardScreen> {
           onPressed: () => Navigator.of(context).maybePop(),
         ),
         title: Text(
-          l.studioCardsTourEdition.toUpperCase(),
+          l.studioCardsTourEdition.caps,
           style: AppTypography.labelMedium.copyWith(
             letterSpacing: 1,
             color: AppColors.onSurface,
@@ -440,7 +442,7 @@ class CardChoiceScreen extends ConsumerWidget {
           onPressed: () => Navigator.of(context).maybePop(),
         ),
         title: Text(
-          l.studioCardsMakeCard.toUpperCase(),
+          l.studioCardsMakeCard.caps,
           style: AppTypography.labelMedium.copyWith(
             letterSpacing: 1,
             color: AppColors.onSurface,
@@ -530,7 +532,7 @@ class _ChoiceRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      title.toUpperCase(),
+                      title.caps,
                       style: AppTypography.labelMedium.copyWith(
                         letterSpacing: 0.9,
                         color: AppColors.onSurface,
@@ -548,8 +550,7 @@ class _ChoiceRow extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(
-                Icons.chevron_right,
+              const RowChevron(
                 size: 18,
                 color: AppColors.ySilverMuted,
               ),

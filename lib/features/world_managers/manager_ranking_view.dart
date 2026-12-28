@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
 
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
@@ -187,7 +188,7 @@ class _ManagerRankingViewState extends ConsumerState<ManagerRankingView> {
   Widget _header(AppLocalizations l, bool wide) {
     Widget cell(String t, double w) => SizedBox(
       width: w,
-      child: Text(t.toUpperCase(), style: _label, textAlign: TextAlign.end),
+      child: Text(t.caps, style: _label, textAlign: TextAlign.end),
     );
     return Container(
       padding: const EdgeInsets.symmetric(
@@ -207,7 +208,7 @@ class _ManagerRankingViewState extends ConsumerState<ManagerRankingView> {
             child: Text('#', style: _label),
           ),
           Expanded(
-            child: Text(l.mgrRankColManager.toUpperCase(), style: _label),
+            child: Text(l.mgrRankColManager.caps, style: _label),
           ),
           _medalHead(AppColors.medalGold),
           _medalHead(AppColors.medalSilver),
@@ -432,7 +433,7 @@ class _ManagerRankingViewState extends ConsumerState<ManagerRankingView> {
               key: ManagerRankingView.profileKey,
               onPressed: () => _profile(e),
               child: Text(
-                l.tacticsSheetProfile.toUpperCase(),
+                l.tacticsSheetProfile.caps,
                 style: AppTypography.labelSmall.copyWith(
                   color: AppColors.primary,
                 ),
@@ -543,7 +544,7 @@ class _ManagerRankingViewState extends ConsumerState<ManagerRankingView> {
                 ),
               ),
               Text(
-                '${e.points} ${l.mgrRankColPoints.toUpperCase()}',
+                '${e.points} ${l.mgrRankColPoints.caps}',
                 style: AppTypography.labelMedium,
               ),
             ],

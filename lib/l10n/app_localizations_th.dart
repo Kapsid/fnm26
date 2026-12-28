@@ -8515,6 +8515,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get tourZoneOceania => 'โอเชียเนีย';
 
   @override
+  String get tourBetweenContinents => 'ข้ามทวีป';
+
+  @override
   String get tourZoneIntercontinental => 'ข้ามทวีป';
 
   @override
@@ -24666,4 +24669,28 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'ย้ายมาจากโทรศัพท์หรือแท็บเล็ต? สำรองเป็นไฟล์ที่เครื่องนั้น แล้วกู้คืนจากไฟล์นั้นที่นี่';
+
+  @override
+  String get settingsLookTitle => 'รูปลักษณ์';
+
+  @override
+  String get settingsLookDark => 'มืด';
+
+  @override
+  String get settingsLookLight => 'สว่าง';
+
+  @override
+  String get settingsLookSystem => 'ตามคอมพิวเตอร์';
+
+  @override
+  String get desktopSearch => 'ค้นหา';
+
+  @override
+  String get settingsCatDisplay => 'หน้าจอ';
+
+  @override
+  String get settingsCatGame => 'เกม';
+
+  @override
+  String get desktopQuit => 'ออกจากเกม';
 }

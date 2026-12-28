@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/entities/team_id.dart';
@@ -82,7 +83,7 @@ class MatchLevelTag extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: youthAccent(level),
-        borderRadius: BorderRadius.all(Radius.circular(fontSize * 0.3)),
+        borderRadius: LookRadius(Radius.circular(fontSize * 0.3)),
       ),
       child: Text(
         teamLevelLabel(AppLocalizations.of(context), level),

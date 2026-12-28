@@ -331,7 +331,7 @@ class _MicPainter extends CustomPainter {
 
     final head = RRect.fromRectAndRadius(
       const Rect.fromLTWH(35, 6, 50, 78),
-      const Radius.circular(25),
+      AppRadii.corner(25),
     );
     canvas
       ..drawRRect(head, Paint()..color = AppColors.surfaceContainerHigh)

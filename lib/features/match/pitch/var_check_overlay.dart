@@ -6,6 +6,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
@@ -167,7 +168,7 @@ class _VarCheckOverlayState extends State<VarCheckOverlay> {
       key: varCheckOverlayKey,
       height: height,
       child: ClipRRect(
-        borderRadius: const BorderRadius.all(Radius.circular(3)),
+        borderRadius: const LookRadius(Radius.circular(3)),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

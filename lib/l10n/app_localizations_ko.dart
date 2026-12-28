@@ -8425,6 +8425,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tourZoneOceania => '오세아니아';
 
   @override
+  String get tourBetweenContinents => '대륙 간';
+
+  @override
   String get tourZoneIntercontinental => '대륙 간';
 
   @override
@@ -24269,4 +24272,28 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       '휴대폰이나 태블릿에서 옮겨 오나요? 그쪽에서 파일로 백업한 뒤 여기서 그 파일로 복원하세요.';
+
+  @override
+  String get settingsLookTitle => '화면 모드';
+
+  @override
+  String get settingsLookDark => '어둡게';
+
+  @override
+  String get settingsLookLight => '밝게';
+
+  @override
+  String get settingsLookSystem => '컴퓨터 설정과 동일';
+
+  @override
+  String get desktopSearch => '검색';
+
+  @override
+  String get settingsCatDisplay => '화면';
+
+  @override
+  String get settingsCatGame => '게임';
+
+  @override
+  String get desktopQuit => '게임 종료';
 }

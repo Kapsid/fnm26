@@ -5,6 +5,7 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
@@ -419,7 +420,7 @@ class ShareCaption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-    text.toUpperCase(),
+    text.caps,
     textAlign: TextAlign.center,
     maxLines: 1,
     overflow: TextOverflow.ellipsis,
@@ -493,7 +494,7 @@ class ShareWatermark extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  ShareBrand.name.toUpperCase(),
+                  ShareBrand.name.caps,
                   style: AppTypography.headlineMedium.copyWith(
                     fontSize: story ? 30 : 27,
                     height: 1.1,

@@ -38,6 +38,9 @@ class _HomeTabletLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (AppLook.desktop) {
+      return _HomeDesktopLayout(hasSave: hasSave, hero: hero, second: second);
+    }
     return Scaffold(
       key: HomeScreen.tabletLayoutKey,
       body: DecoratedBox(

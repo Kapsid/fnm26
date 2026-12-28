@@ -9,7 +9,7 @@ import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:fnm/core/theme/app_colors.dart';
+import 'package:fnm/core/theme/night_colors.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/core/util/text_variety.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
@@ -653,7 +653,7 @@ class StadiumPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 0.9
-        ..color = AppColors.outline.withValues(alpha: 0.7),
+        ..color = NightColors.outline.withValues(alpha: 0.7),
     );
   }
 
@@ -686,15 +686,15 @@ class StadiumPainter extends CustomPainter {
           ..color =
               _fasciaTone(s, k) ??
               (k == 0
-                  ? AppColors.surfaceContainer
-                  : AppColors.surfaceContainerHigh),
+                  ? NightColors.surfaceContainer
+                  : NightColors.surfaceContainerHigh),
       )
       ..drawPath(
         _line((t) => _standPoint(s, t, o, z)),
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = k == 0 ? 0.6 : 0.9
-          ..color = AppColors.primary.withValues(alpha: k == 0 ? 0.22 : 0.40),
+          ..color = NightColors.primary.withValues(alpha: k == 0 ? 0.22 : 0.40),
       );
   }
 
@@ -880,12 +880,12 @@ class StadiumPainter extends CustomPainter {
         );
       }
       canvas
-        ..drawRect(rect, Paint()..color = AppColors.surfaceContainerHighest)
+        ..drawRect(rect, Paint()..color = NightColors.surfaceContainerHighest)
         ..drawRect(
           rect.deflate(ppm * 0.35),
           Paint()
             ..color = Color.lerp(
-              AppColors.outline,
+              NightColors.outline,
               _lampLight,
               0.25 + 0.75 * f,
             )!.withValues(alpha: 0.6 + 0.4 * f),
@@ -911,7 +911,7 @@ class StadiumPainter extends CustomPainter {
       ),
       Paint()
         ..color = Color.lerp(
-          AppColors.outline,
+          NightColors.outline,
           _lampLight,
           0.3 + 0.7 * f,
         )!.withValues(alpha: 0.55 + 0.4 * f),
@@ -938,7 +938,7 @@ class StadiumPainter extends CustomPainter {
         _p(x, y),
         _p(x, y, _towerHeight),
         Paint()
-          ..color = AppColors.outlineVariant
+          ..color = NightColors.outlineVariant
           ..strokeWidth = math.max(1.0, ppm * 0.45),
       );
     }
@@ -965,7 +965,7 @@ class StadiumPainter extends CustomPainter {
     final w = math.max(9.0, ppm * 3.4);
     final h = w * 2 / 3;
     final polePaint = Paint()
-      ..color = AppColors.outline
+      ..color = NightColors.outline
       ..strokeWidth = math.max(0.8, ppm * 0.22);
     for (final t in poles) {
       // Along the open rim, or the back of the roof.
@@ -1039,7 +1039,7 @@ class StadiumPainter extends CustomPainter {
       final ppm = _ppm(y0);
       canvas.drawPath(
         _poly([_p(x0, y0), _p(x1, y0), _p(x1, y0, 1.5), _p(x0, y0, 1.5)]),
-        Paint()..color = AppColors.surfaceContainerHigh,
+        Paint()..color = NightColors.surfaceContainerHigh,
       );
       // The bench: a row of seated men in their side's colours.
       final man = Paint()..color = _crowdTone(kit);
@@ -1075,7 +1075,7 @@ class StadiumPainter extends CustomPainter {
           _p(x1, y1, 1.15),
           Paint()
             ..strokeWidth = math.max(0.7, ppm * 0.12)
-            ..color = AppColors.primary.withValues(alpha: 0.6),
+            ..color = NightColors.primary.withValues(alpha: 0.6),
         );
     }
   }
@@ -1139,11 +1139,13 @@ class StadiumPainter extends CustomPainter {
           ];
     const panel = 6.0;
     const tones = [
-      AppColors.surfaceContainerHigh,
+      NightColors.surfaceContainerHigh,
       Color(0xFF2E3237),
-      AppColors.surfaceContainer,
+      NightColors.surfaceContainer,
     ];
-    final accent = dressing.isFinal ? AppColors.medalGold : AppColors.primary;
+    final accent = dressing.isFinal
+        ? NightColors.medalGold
+        : NightColors.primary;
     final band = dressing.dressed ? _dressTone(dressing.colour) : null;
     var n = 0;
     double lerp(double a, double b, double t) => a + (b - a) * t;
@@ -1824,7 +1826,7 @@ class StadiumPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
       ..color = gold
-          ? AppColors.medalGold
+          ? NightColors.medalGold
           : old
           ? const Color(0xFFE6E0CF)
           : const Color(0xFFF2F4F3);
@@ -1834,7 +1836,7 @@ class StadiumPainter extends CustomPainter {
     final support = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = math.max(0.9, 0.08 * ppm)
-      ..color = (gold ? AppColors.medalGold : AppColors.onSurfaceVariant)
+      ..color = (gold ? NightColors.medalGold : NightColors.onSurfaceVariant)
           .withValues(alpha: 0.8);
     for (final y in [yf, yn]) {
       switch (style) {
@@ -1979,7 +1981,7 @@ class StadiumPainter extends CustomPainter {
         ..shader = ui.Gradient.linear(
           Offset(0, top),
           Offset(0, size.height),
-          [AppColors.surface.withValues(alpha: 0), AppColors.surface],
+          [NightColors.surface.withValues(alpha: 0), NightColors.surface],
         ),
     );
   }

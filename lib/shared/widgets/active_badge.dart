@@ -35,7 +35,7 @@ class ActiveBadge extends StatelessWidget {
         AppLocalizations.of(context).recordsActive,
         maxLines: 1,
         style: AppTypography.labelSmall.copyWith(
-          fontFamily: AppFonts.mono,
+          fontFamily: AppFonts.readout,
           color: AppColors.ySilver,
           fontSize: 9,
           fontWeight: FontWeight.w700,

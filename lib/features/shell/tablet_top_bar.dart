@@ -8,6 +8,7 @@ import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/core/theme/nation_theme.dart';
 import 'package:fnm/core/util/app_date.dart';
@@ -167,20 +168,12 @@ class TabletTopBar extends ConsumerWidget {
           // The chip takes ALL the free space and sits at its left. Sharing
           // it with a Spacer gave it half, and it ellipsised long before the
           // bar was full.
-          if (hub != null && youth != null) ...[
+          if (hub != null && (youth != null || next != null)) ...[
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: _YouthNextChip(hub: hub, match: youth),
-              ),
-            ),
-          ] else if (hub != null && next != null) ...[
-            const SizedBox(width: AppSpacing.md),
-            Expanded(
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: _NextChip(hub: hub, next: next),
+                child: TopBarNext(careerId: careerId),
               ),
             ),
           ] else
@@ -207,6 +200,28 @@ class TabletTopBar extends ConsumerWidget {
         ],
       ),
     );
+  }
+}
+
+/// What comes next for the managed side, on one line: the youth match waiting
+/// today, else the senior fixture. Nothing when there is neither.
+class TopBarNext extends ConsumerWidget {
+  const TopBarNext({required this.careerId, super.key});
+
+  final int careerId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final hub = ref.watch(hubDataProvider(careerId)).valueOrNull;
+    if (hub == null) return const SizedBox.shrink();
+    final youth = ref.watch(youthTeamsEnabledProvider)
+        ? ref.watch(youthPendingMatchProvider(careerId)).valueOrNull
+        : null;
+    if (youth != null) return _YouthNextChip(hub: hub, match: youth);
+    final next = hub.next;
+    return next == null
+        ? const SizedBox.shrink()
+        : _NextChip(hub: hub, next: next);
   }
 }
 
@@ -348,9 +363,14 @@ class _ChipFrame extends StatelessWidget {
         child: Container(
           padding: _padding,
           decoration: BoxDecoration(
-            color: AppColors.surfaceContainerLow,
+            color: AppLook.desktop ? null : AppColors.surfaceContainerLow,
             borderRadius: AppRadii.lgAll,
-            border: Border.all(color: AppColors.outlineVariant),
+            // The ribbon is a line of text already: no pill around it there.
+            border: Border.all(
+              color: AppLook.desktop
+                  ? Colors.transparent
+                  : AppColors.outlineVariant,
+            ),
           ),
           child: Text.rich(
             shown,

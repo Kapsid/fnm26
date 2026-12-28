@@ -8719,6 +8719,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get tourZoneOceania => 'ΩΚΕΑΝΙΑ';
 
   @override
+  String get tourBetweenContinents => 'Διηπειρωτικά';
+
+  @override
   String get tourZoneIntercontinental => 'ΔΙΗΠΕΙΡΩΤΙΚΟ';
 
   @override
@@ -25189,4 +25192,28 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Έρχεσαι από κινητό ή tablet; Κάνε εκεί αντίγραφο σε αρχείο και επανάφερέ το εδώ.';
+
+  @override
+  String get settingsLookTitle => 'Εμφάνιση';
+
+  @override
+  String get settingsLookDark => 'Σκούρο';
+
+  @override
+  String get settingsLookLight => 'Ανοιχτό';
+
+  @override
+  String get settingsLookSystem => 'Όπως ο υπολογιστής';
+
+  @override
+  String get desktopSearch => 'Αναζήτηση';
+
+  @override
+  String get settingsCatDisplay => 'Οθόνη';
+
+  @override
+  String get settingsCatGame => 'Παιχνίδι';
+
+  @override
+  String get desktopQuit => 'Έξοδος από το παιχνίδι';
 }

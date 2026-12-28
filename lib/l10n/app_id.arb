@@ -2166,6 +2166,7 @@
   "tourZoneAfrica": "AFRIKA",
   "tourZoneAsia": "ASIA",
   "tourZoneOceania": "OSEANIA",
+  "tourBetweenContinents": "Antarbenua",
   "tourZoneIntercontinental": "ANTARBENUA",
   "tourZoneLeague": "LIGA {league}",
   "tourHostedBy": "TUAN RUMAH  {hosts}",
@@ -6332,5 +6333,13 @@
   "backupExportDesktop": "SIMPAN FILE CADANGAN",
   "backupShareHintDesktop": "Membuat satu file cadangan dari semua simpanan dan menyimpannya di tempat pilihanmu.",
   "backupSafetySaveDesktop": "SIMPAN SALINAN",
-  "backupCrossPlatformHelpDesktop": "Pindah dari ponsel atau tablet? Cadangkan ke file di sana, lalu pulihkan dari file itu di sini."
+  "backupCrossPlatformHelpDesktop": "Pindah dari ponsel atau tablet? Cadangkan ke file di sana, lalu pulihkan dari file itu di sini.",
+  "settingsLookTitle": "Tampilan",
+  "settingsLookDark": "Gelap",
+  "settingsLookLight": "Terang",
+  "settingsLookSystem": "Sama seperti komputer",
+  "desktopSearch": "Cari",
+  "settingsCatDisplay": "Layar",
+  "settingsCatGame": "Permainan",
+  "desktopQuit": "Keluar dari permainan"
 }

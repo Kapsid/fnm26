@@ -2166,6 +2166,7 @@
   "tourZoneAfrica": "ÁFRICA",
   "tourZoneAsia": "ASIA",
   "tourZoneOceania": "OCEANÍA",
+  "tourBetweenContinents": "Intercontinentales",
   "tourZoneIntercontinental": "INTERCONTINENTAL",
   "tourZoneLeague": "LIGA {league}",
   "tourHostedBy": "ORGANIZA  {hosts}",
@@ -6332,5 +6333,13 @@
   "backupExportDesktop": "GUARDAR ARCHIVO DE COPIA",
   "backupShareHintDesktop": "Crea un archivo de copia con todas las partidas y lo guarda donde elijas.",
   "backupSafetySaveDesktop": "GUARDAR UNA COPIA",
-  "backupCrossPlatformHelpDesktop": "¿Vienes de un móvil o una tableta? Haz allí una copia en un archivo y restáurala aquí."
+  "backupCrossPlatformHelpDesktop": "¿Vienes de un móvil o una tableta? Haz allí una copia en un archivo y restáurala aquí.",
+  "settingsLookTitle": "Apariencia",
+  "settingsLookDark": "Oscuro",
+  "settingsLookLight": "Claro",
+  "settingsLookSystem": "Como el ordenador",
+  "desktopSearch": "Buscar",
+  "settingsCatDisplay": "Pantalla",
+  "settingsCatGame": "Juego",
+  "desktopQuit": "Salir del juego"
 }

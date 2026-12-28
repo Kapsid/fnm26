@@ -275,7 +275,7 @@ class MatchSummaryTab extends StatelessWidget {
               key: tieLineKey,
               textAlign: TextAlign.center,
               style: AppTypography.labelSmall.copyWith(
-                fontFamily: AppFonts.mono,
+                fontFamily: AppFonts.readout,
                 fontSize: 11,
                 letterSpacing: 0.5,
                 color: kAggregateSilver,

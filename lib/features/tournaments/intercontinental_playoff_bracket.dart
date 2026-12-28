@@ -185,8 +185,8 @@ class IntercontinentalPlayoffBracket extends StatelessWidget {
             // Tint the advancing side green so the winner reads at a glance.
             color: won ? AppColors.positive.withValues(alpha: 0.10) : null,
             borderRadius: BorderRadius.vertical(
-              top: top ? const Radius.circular(AppRadii.base) : Radius.zero,
-              bottom: top ? Radius.zero : const Radius.circular(AppRadii.base),
+              top: top ? AppRadii.corner(AppRadii.base) : Radius.zero,
+              bottom: top ? Radius.zero : AppRadii.corner(AppRadii.base),
             ),
           ),
           child: Row(

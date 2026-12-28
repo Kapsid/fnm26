@@ -50,4 +50,4 @@ const double kDesktopDefaultWindowHeight = 900;
 /// (an ultrawide monitor, a 4K screen at 100 %) the tablet layout is centred
 /// on the app's background instead of being stretched into rows nobody can
 /// read across.
-const double kDesktopMaxContentWidth = 1920;
+const double kDesktopMaxContentWidth = 2560;

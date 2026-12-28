@@ -7,7 +7,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:fnm/core/theme/app_colors.dart';
+import 'package:fnm/core/theme/night_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/core/theme/kit_design.dart';
@@ -165,7 +165,7 @@ abstract final class PlayerToken {
         ..style = PaintingStyle.stroke
         ..strokeWidth = math.max(0.7, r * 0.08)
         ..strokeJoin = StrokeJoin.round
-        ..color = AppColors.surfaceContainerLowest.withValues(alpha: 0.8),
+        ..color = NightColors.surfaceContainerLowest.withValues(alpha: 0.8),
     );
     final on = fill.computeLuminance() > 0.5 ? Colors.black : Colors.white;
     if (cachedNumber) {
@@ -249,7 +249,7 @@ abstract final class PlayerToken {
           ..strokeWidth = math.max(1.6, r * 0.24)
           ..strokeCap = StrokeCap.round
           ..strokeJoin = StrokeJoin.round
-          ..color = AppColors.surfaceContainerLowest.withValues(alpha: 0.55),
+          ..color = NightColors.surfaceContainerLowest.withValues(alpha: 0.55),
       )
       ..drawPath(
         path,
@@ -258,7 +258,7 @@ abstract final class PlayerToken {
           ..strokeWidth = math.max(1.0, r * 0.13)
           ..strokeCap = StrokeCap.round
           ..strokeJoin = StrokeJoin.round
-          ..color = AppColors.primaryFixed,
+          ..color = NightColors.primaryFixed,
       );
   }
 
@@ -316,14 +316,14 @@ abstract final class PlayerToken {
         height: 1,
         letterSpacing: 0.5,
         fontWeight: FontWeight.w700,
-        color: AppColors.onSurface,
+        color: NightColors.onSurface,
         shadows: [
           Shadow(
-            color: AppColors.surfaceContainerLowest.withValues(alpha: 0.95),
+            color: NightColors.surfaceContainerLowest.withValues(alpha: 0.95),
             blurRadius: 2.5,
           ),
           Shadow(
-            color: AppColors.surfaceContainerLowest.withValues(alpha: 0.9),
+            color: NightColors.surfaceContainerLowest.withValues(alpha: 0.9),
             offset: const Offset(0, 0.8),
             blurRadius: 0.8,
           ),
@@ -384,7 +384,7 @@ abstract final class PlayerToken {
         Paint()
           ..strokeWidth = 1.2
           ..strokeCap = StrokeCap.round
-          ..color = accent ?? AppColors.onSurface,
+          ..color = accent ?? NightColors.onSurface,
       );
     }
     tp.paint(canvas, box_.topLeft);

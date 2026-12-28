@@ -163,7 +163,7 @@ class _ElsewhereBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    const radius = BorderRadius.all(Radius.circular(AppRadii.sm));
+    const radius = LookRadius(Radius.circular(AppRadii.sm));
     TextStyle side(bool scored) => AppTypography.labelMedium.copyWith(
       color: AppColors.onSurface,
       fontWeight: scored ? FontWeight.w900 : FontWeight.w600,
@@ -279,7 +279,7 @@ class _ElsewhereBanner extends StatelessWidget {
                   maxLines: 1,
                   softWrap: false,
                   style: AppTypography.labelSmall.copyWith(
-                    fontFamily: AppFonts.mono,
+                    fontFamily: AppFonts.readout,
                     letterSpacing: 0,
                     height: 1,
                     fontWeight: FontWeight.w700,

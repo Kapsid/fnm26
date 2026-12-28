@@ -127,7 +127,7 @@ class _RedCardBanner extends StatelessWidget {
                   maxLines: 1,
                   softWrap: false,
                   style: AppTypography.labelSmall.copyWith(
-                    fontFamily: AppFonts.mono,
+                    fontFamily: AppFonts.readout,
                     letterSpacing: 0,
                     height: 1,
                     fontWeight: FontWeight.w700,

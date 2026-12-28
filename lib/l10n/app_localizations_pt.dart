@@ -8742,6 +8742,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get tourZoneOceania => 'OCEANIA';
 
   @override
+  String get tourBetweenContinents => 'Intercontinentais';
+
+  @override
   String get tourZoneIntercontinental => 'INTERCONTINENTAL';
 
   @override
@@ -25185,4 +25188,28 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Vens de um telemóvel ou tablet? Faz lá a cópia para um ficheiro e restaura-o aqui.';
+
+  @override
+  String get settingsLookTitle => 'Aparência';
+
+  @override
+  String get settingsLookDark => 'Escuro';
+
+  @override
+  String get settingsLookLight => 'Claro';
+
+  @override
+  String get settingsLookSystem => 'Igual ao computador';
+
+  @override
+  String get desktopSearch => 'Pesquisar';
+
+  @override
+  String get settingsCatDisplay => 'Ecrã';
+
+  @override
+  String get settingsCatGame => 'Jogo';
+
+  @override
+  String get desktopQuit => 'Sair do jogo';
 }

@@ -2182,6 +2182,7 @@
   "tourZoneAfrica": "آفریقا",
   "tourZoneAsia": "آسیا",
   "tourZoneOceania": "اقیانوسیه",
+  "tourBetweenContinents": "بین‌قاره‌ای",
   "tourZoneIntercontinental": "بین‌قاره‌ای",
   "tourZoneLeague": "لیگ {league}",
   "tourHostedBy": "میزبان:  {hosts}",
@@ -6332,5 +6333,13 @@
   "backupExportDesktop": "ذخیرهٔ فایل پشتیبان",
   "backupShareHintDesktop": "یک فایل پشتیبان از همهٔ ذخیره‌ها می‌سازد و هر جا بخواهید ذخیره می‌کند.",
   "backupSafetySaveDesktop": "ذخیرهٔ یک نسخه",
-  "backupCrossPlatformHelpDesktop": "از گوشی یا تبلت می‌آیید؟ آنجا در یک فایل پشتیبان بگیرید و اینجا از همان فایل بازیابی کنید."
+  "backupCrossPlatformHelpDesktop": "از گوشی یا تبلت می‌آیید؟ آنجا در یک فایل پشتیبان بگیرید و اینجا از همان فایل بازیابی کنید.",
+  "settingsLookTitle": "ظاهر",
+  "settingsLookDark": "تیره",
+  "settingsLookLight": "روشن",
+  "settingsLookSystem": "مطابق رایانه",
+  "desktopSearch": "جستجو",
+  "settingsCatDisplay": "نمایش",
+  "settingsCatGame": "بازی",
+  "desktopQuit": "خروج از بازی"
 }

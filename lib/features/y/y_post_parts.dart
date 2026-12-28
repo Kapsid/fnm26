@@ -149,7 +149,7 @@ class YAccountTag extends StatelessWidget {
     padding: const EdgeInsets.symmetric(horizontal: 4),
     decoration: BoxDecoration(
       border: Border.all(color: AppColors.ySilverMuted),
-      borderRadius: BorderRadius.circular(2),
+      borderRadius: AppRadii.circular(2),
     ),
     child: Text(
       text.capsIn(Localizations.localeOf(context).languageCode),
@@ -223,7 +223,7 @@ class YResultCardView extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerLow,
         border: Border.all(color: AppColors.outlineVariant),
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: AppRadii.circular(4),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -262,7 +262,7 @@ class YQuoteCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
         border: Border.all(color: AppColors.outlineVariant),
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: AppRadii.circular(4),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -410,7 +410,7 @@ class _YAction extends StatelessWidget {
         alignment: AlignmentDirectional.centerStart,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(4),
+          borderRadius: AppRadii.circular(4),
           splashColor: AppColors.ySilverPressed.withValues(alpha: 0.24),
           highlightColor: AppColors.ySilverPressed.withValues(alpha: 0.12),
           child: ConstrainedBox(

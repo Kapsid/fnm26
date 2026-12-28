@@ -182,7 +182,7 @@ class YouthBadge extends StatelessWidget {
     ),
     decoration: BoxDecoration(
       border: Border.all(color: AppColors.primary),
-      borderRadius: BorderRadius.circular(AppRadii.sm),
+      borderRadius: AppRadii.circular(AppRadii.sm),
     ),
     child: Text(
       text,
@@ -337,8 +337,7 @@ class _YouthOverview extends ConsumerWidget {
                   ],
                 ),
               ),
-              const Icon(
-                DirectionalIcons.onward,
+              const RowChevron.onward(
                 size: 18,
                 color: AppColors.onSurfaceVariant,
               ),
@@ -483,8 +482,7 @@ class YouthHubSettings extends ConsumerWidget {
                   style: AppTypography.bodyMedium,
                 ),
               ),
-              const Icon(
-                DirectionalIcons.onward,
+              const RowChevron.onward(
                 size: 18,
                 color: AppColors.onSurfaceVariant,
               ),
@@ -519,7 +517,7 @@ class YouthMessagesSwitch extends ConsumerWidget {
     final prefs = ref.watch(youthPrefsProvider(careerId)).valueOrNull;
     return AppCard(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-      child: SwitchListTile(
+      child: lookSwitchTile(
         key: switchKey,
         value: prefs?.popups ?? false,
         onChanged: prefs == null
@@ -574,8 +572,7 @@ class _TeamCard extends StatelessWidget {
             children: [
               YouthLevelBadge(team.level),
               const Spacer(),
-              Icon(
-                DirectionalIcons.onward,
+              RowChevron.onward(
                 size: 18,
                 color: youthAccent(team.level),
               ),

@@ -161,7 +161,7 @@ class _RecordBookTabletLayoutState
 }
 
 /// A board's panel: the tabs, the grid's header and all five places.
-const double _boardHeight =
+double get _boardHeight =>
     64 + DataGrid.headerHeight + 5 * DataGrid.rowHeight + 16;
 
 /// The master column's least width for the team records and the rival side

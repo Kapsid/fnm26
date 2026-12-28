@@ -8884,6 +8884,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get tourZoneOceania => 'OCEANIJA';
 
   @override
+  String get tourBetweenContinents => 'Interkontinentalna';
+
+  @override
   String get tourZoneIntercontinental => 'INTERKONTINENTALNO';
 
   @override
@@ -25406,4 +25409,28 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Dolazite s mobitela ili tableta? Ondje napravite kopiju u datoteku, a ovdje je vratite.';
+
+  @override
+  String get settingsLookTitle => 'Izgled';
+
+  @override
+  String get settingsLookDark => 'Tamno';
+
+  @override
+  String get settingsLookLight => 'Svijetlo';
+
+  @override
+  String get settingsLookSystem => 'Kao na računalu';
+
+  @override
+  String get desktopSearch => 'Traži';
+
+  @override
+  String get settingsCatDisplay => 'Zaslon';
+
+  @override
+  String get settingsCatGame => 'Igra';
+
+  @override
+  String get desktopQuit => 'Izađi iz igre';
 }

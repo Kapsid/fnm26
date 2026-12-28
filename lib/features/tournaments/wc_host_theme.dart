@@ -409,5 +409,5 @@ class WcHostBanner extends StatelessWidget {
   /// The [i]th host's 3-letter code.
   String _codeAt(int i) =>
       (i < theme.hostCodes.length ? theme.hostCodes[i] : code(theme.hostIds[i]))
-          .toUpperCase();
+          .caps;
 }

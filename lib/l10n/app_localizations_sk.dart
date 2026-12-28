@@ -8994,6 +8994,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get tourZoneOceania => 'OCEÁNIA';
 
   @override
+  String get tourBetweenContinents => 'Medzi kontinentmi';
+
+  @override
   String get tourZoneIntercontinental => 'MEDZI KONTINENTMI';
 
   @override
@@ -25531,4 +25534,28 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Prechádzate z telefónu alebo tabletu? Tam zálohujte do súboru a tu ho obnovte.';
+
+  @override
+  String get settingsLookTitle => 'Vzhľad';
+
+  @override
+  String get settingsLookDark => 'Tmavý';
+
+  @override
+  String get settingsLookLight => 'Svetlý';
+
+  @override
+  String get settingsLookSystem => 'Podľa počítača';
+
+  @override
+  String get desktopSearch => 'Hľadať';
+
+  @override
+  String get settingsCatDisplay => 'Zobrazenie';
+
+  @override
+  String get settingsCatGame => 'Hra';
+
+  @override
+  String get desktopQuit => 'Ukončiť hru';
 }

@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:typed_data';
 
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
@@ -251,7 +252,7 @@ class _Header extends StatelessWidget {
           SizedBox(height: story ? 22 : 12),
         ],
         ShareFitText(
-          data.competition.toUpperCase(),
+          data.competition.caps,
           style: AppTypography.displayLarge.copyWith(
             fontSize: story ? 50 : 40,
             height: 1.1,
@@ -307,8 +308,8 @@ class _Scoreline extends StatelessWidget {
           child: Align(
             alignment: Alignment.topCenter,
             child: ShareFitText(
-              s.name.toUpperCase(),
-              matching: [other.name.toUpperCase()],
+              s.name.caps,
+              matching: [other.name.caps],
               maxLines: 2,
               minSize: 24,
               style: AppTypography.headlineLarge.copyWith(
@@ -454,7 +455,7 @@ class _PensPill extends StatelessWidget {
       color: accent.withValues(alpha: 0.12),
     ),
     child: Text(
-      text.toUpperCase(),
+      text.caps,
       style: AppTypography.labelMedium.copyWith(
         fontSize: story ? 26 : 22,
         height: 1.2,
@@ -645,7 +646,7 @@ class _Footer extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      l.matchPlayerOfTheMatch.toUpperCase(),
+                      l.matchPlayerOfTheMatch.caps,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTypography.labelSmall.copyWith(
@@ -825,7 +826,7 @@ class _StatBar extends StatelessWidget {
             Text('$home$suffix', style: num),
             Expanded(
               child: Text(
-                label.toUpperCase(),
+                label.caps,
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

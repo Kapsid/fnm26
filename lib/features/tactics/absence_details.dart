@@ -410,7 +410,7 @@ class YellowWarningMark extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: kYellowCardColor,
-            borderRadius: BorderRadius.circular(1.5),
+            borderRadius: AppRadii.circular(1.5),
           ),
           child: Text(
             '$count',

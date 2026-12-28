@@ -6,6 +6,7 @@ import 'dart:async';
 import 'dart:io' show Platform;
 import 'dart:math' as math;
 
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -567,7 +568,7 @@ class CardFlipButton extends StatelessWidget {
             const Icon(Icons.flip, size: 16, color: AppColors.ySilver),
             const SizedBox(width: 8),
             Text(
-              label.toUpperCase(),
+              label.caps,
               style: AppTypography.labelSmall.copyWith(
                 fontSize: 11,
                 letterSpacing: 0.9,

@@ -565,8 +565,8 @@ class _NationTile extends StatelessWidget {
 
 /// The selected tile's gradient, top left to bottom right. The mockup's
 /// steel-tinted greys have no theme token.
-const _selectedTileTop = Color(0xFF3A3F45);
-const _selectedTileBottom = Color(0xFF23272B);
+const _selectedTileTop = ThemeColor(0xFF3A3F45, 0xFFE3E9EF);
+const _selectedTileBottom = ThemeColor(0xFF23272B, 0xFFBAC5CF);
 
 /// Every tile sits on a small drop shadow; the selected one lifts higher.
 const _tileRestShadow = BoxShadow(
@@ -592,7 +592,11 @@ class _TileFlag extends StatelessWidget {
   static const double _size = 56;
 
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) => AppLook.desktop
+      ? FlagDisc(code, size: _size, highlighted: selected)
+      : _enamel();
+
+  Widget _enamel() => Container(
     width: _size,
     height: _size,
     decoration: const BoxDecoration(

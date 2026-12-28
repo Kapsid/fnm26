@@ -8957,6 +8957,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get tourZoneOceania => 'OCEANIA';
 
   @override
+  String get tourBetweenContinents => 'Intercontinentale';
+
+  @override
   String get tourZoneIntercontinental => 'INTERCONTINENTAL';
 
   @override
@@ -25510,4 +25513,28 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Vii de pe telefon sau tabletă? Fă acolo backup într-un fișier, apoi restaurează-l aici.';
+
+  @override
+  String get settingsLookTitle => 'Aspect';
+
+  @override
+  String get settingsLookDark => 'Întunecat';
+
+  @override
+  String get settingsLookLight => 'Luminos';
+
+  @override
+  String get settingsLookSystem => 'Ca pe computer';
+
+  @override
+  String get desktopSearch => 'Caută';
+
+  @override
+  String get settingsCatDisplay => 'Ecran';
+
+  @override
+  String get settingsCatGame => 'Joc';
+
+  @override
+  String get desktopQuit => 'Ieși din joc';
 }

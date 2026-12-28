@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
 
+import 'package:fnm/core/util/caps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -152,7 +153,7 @@ class _StudioManagerTabState extends ConsumerState<StudioManagerTab> {
         AppSpacing.lg,
       ),
       children: [
-        Text(l.studioManagerCard.toUpperCase(), style: label),
+        Text(l.studioManagerCard.caps, style: label),
         const SizedBox(height: 10),
         _CardPreview(key: StudioManagerTab.previewKey, look: look),
         const SizedBox(height: AppSpacing.sm),
@@ -166,7 +167,7 @@ class _StudioManagerTabState extends ConsumerState<StudioManagerTab> {
         // The face first, above the outfits: who the manager is before what
         // he wears.
         const SizedBox(height: AppSpacing.md + 4),
-        Text(l.studioManagerFace.toUpperCase(), style: label),
+        Text(l.studioManagerFace.caps, style: label),
         const SizedBox(height: 10),
         _FacePicker(
           key: StudioManagerTab.faceKey,
@@ -178,7 +179,7 @@ class _StudioManagerTabState extends ConsumerState<StudioManagerTab> {
           onLocked: widget.onOpenSupport,
         ),
         const SizedBox(height: AppSpacing.md + 4),
-        Text(l.studioManagerOutfit.toUpperCase(), style: label),
+        Text(l.studioManagerOutfit.caps, style: label),
         const SizedBox(height: 10),
         _TileGrid(
           minTileWidth: 96,
@@ -227,7 +228,7 @@ class _StudioManagerTabState extends ConsumerState<StudioManagerTab> {
           ),
         ],
         const SizedBox(height: AppSpacing.md + 4),
-        Text(l.studioManagerFrame.toUpperCase(), style: label),
+        Text(l.studioManagerFrame.caps, style: label),
         const SizedBox(height: 10),
         _TileGrid(
           minTileWidth: 96,
@@ -265,7 +266,7 @@ class _StudioManagerTabState extends ConsumerState<StudioManagerTab> {
         Row(
           children: [
             Expanded(
-              child: Text(l.studioManagerSignature.toUpperCase(), style: label),
+              child: Text(l.studioManagerSignature.caps, style: label),
             ),
             if (!signOpen)
               const SupporterTag(
@@ -322,7 +323,7 @@ class _StudioManagerTabState extends ConsumerState<StudioManagerTab> {
                 onPressed: stored.strokes.isEmpty
                     ? null
                     : () => _sign(stored.copyWith(strokes: const [])),
-                child: Text(l.studioSignatureClear.toUpperCase()),
+                child: Text(l.studioSignatureClear.caps),
               ),
             ],
           ),
@@ -560,7 +561,7 @@ class _FacePickerState extends State<_FacePicker> {
                           : Border.all(color: AppColors.outlineVariant),
                     ),
                     child: Text(
-                      managerFacePartName(l, p).toUpperCase(),
+                      managerFacePartName(l, p).caps,
                       maxLines: 1,
                       softWrap: false,
                       style: AppTypography.labelSmall.copyWith(
@@ -805,7 +806,7 @@ class _Segment extends StatelessWidget {
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
-            label.toUpperCase(),
+            label.caps,
             maxLines: 1,
             softWrap: false,
             style: AppTypography.labelSmall.copyWith(

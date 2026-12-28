@@ -2166,6 +2166,7 @@
   "tourZoneAfrica": "AFRIKA",
   "tourZoneAsia": "AZIË",
   "tourZoneOceania": "OCEANIË",
+  "tourBetweenContinents": "Intercontinentaal",
   "tourZoneIntercontinental": "INTERCONTINENTAAL",
   "tourZoneLeague": "DIVISIE {league}",
   "tourHostedBy": "GASTHEER  {hosts}",
@@ -6332,5 +6333,13 @@
   "backupExportDesktop": "BACK-UPBESTAND OPSLAAN",
   "backupShareHintDesktop": "Maakt één back-upbestand van alle spellen en slaat het op waar je wilt.",
   "backupSafetySaveDesktop": "KOPIE OPSLAAN",
-  "backupCrossPlatformHelpDesktop": "Kom je van een telefoon of tablet? Maak daar een back-up naar een bestand en zet dat bestand hier terug."
+  "backupCrossPlatformHelpDesktop": "Kom je van een telefoon of tablet? Maak daar een back-up naar een bestand en zet dat bestand hier terug.",
+  "settingsLookTitle": "Weergave",
+  "settingsLookDark": "Donker",
+  "settingsLookLight": "Licht",
+  "settingsLookSystem": "Zoals de computer",
+  "desktopSearch": "Zoeken",
+  "settingsCatDisplay": "Beeld",
+  "settingsCatGame": "Spel",
+  "desktopQuit": "Spel afsluiten"
 }

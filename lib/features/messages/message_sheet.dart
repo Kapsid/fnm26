@@ -469,7 +469,7 @@ class YouthMessageTag extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
       decoration: BoxDecoration(
         border: Border.all(color: AppColors.outline),
-        borderRadius: BorderRadius.circular(AppRadii.sm),
+        borderRadius: AppRadii.circular(AppRadii.sm),
       ),
       child: Text(
         level == TeamLevel.u21 ? l.teamU21Label : l.teamU19Label,

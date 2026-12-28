@@ -8596,6 +8596,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get tourZoneOceania => 'ओशिनिया';
 
   @override
+  String get tourBetweenContinents => 'अंतर-महाद्वीपीय';
+
+  @override
   String get tourZoneIntercontinental => 'अंतर-महाद्वीपीय';
 
   @override
@@ -24954,4 +24957,28 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'फ़ोन या टैबलेट से आ रहे हैं? वहाँ फ़ाइल में बैकअप लें, फिर यहाँ उसी फ़ाइल से रीस्टोर करें।';
+
+  @override
+  String get settingsLookTitle => 'रूप';
+
+  @override
+  String get settingsLookDark => 'गहरा';
+
+  @override
+  String get settingsLookLight => 'हल्का';
+
+  @override
+  String get settingsLookSystem => 'कंप्यूटर जैसा';
+
+  @override
+  String get desktopSearch => 'खोजें';
+
+  @override
+  String get settingsCatDisplay => 'डिस्प्ले';
+
+  @override
+  String get settingsCatGame => 'खेल';
+
+  @override
+  String get desktopQuit => 'खेल बंद करें';
 }

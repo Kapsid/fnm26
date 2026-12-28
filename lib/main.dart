@@ -17,6 +17,7 @@ import 'package:fnm/core/platform/desktop_window.dart';
 import 'package:fnm/core/theme/app_theme.dart';
 import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/shared/widgets/app_crash_box.dart';
+import 'package:fnm/core/theme/desktop_look.dart';
 import 'package:fnm/shared/widgets/save_open_gate.dart';
 
 void main() {
@@ -44,6 +45,7 @@ void main() {
       // so the shell and the tablet layouts are always there.
       if (isDesktop) {
         await openDesktopWindow();
+        await readDesktopLook();
         runApp(const FnmRoot(formFactor: FormFactor.tablet));
         return;
       }

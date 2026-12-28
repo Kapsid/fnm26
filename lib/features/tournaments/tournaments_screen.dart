@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 
+import 'package:fnm/shared/widgets/row_chevron.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
@@ -80,7 +81,7 @@ class _Championship {
   final IconData icon;
 
   /// The confederation this championship belongs to, or null for the global
-  /// World Championship.
+  /// World Championship and for a cup played across two of them.
   final Confederation? confederation;
 }
 
@@ -309,8 +310,7 @@ class TournamentsScreen extends ConsumerWidget {
                                 style: AppTypography.titleMedium,
                               ),
                             ),
-                            const Icon(
-                              Icons.chevron_right,
+                            const RowChevron(
                               color: AppColors.onSurfaceVariant,
                               size: 20,
                             ),
@@ -338,10 +338,21 @@ class TournamentsScreen extends ConsumerWidget {
                         ),
                       ),
                       const SizedBox(height: AppSpacing.sm),
-                      _tileGrid(context, [
-                        for (final s in _otherSpecs(careerId, overview))
-                          _specTile(context, s),
-                      ]),
+                      for (final (i, g) in _otherGroups(
+                        careerId,
+                        overview,
+                      ).indexed) ...[
+                        if (i > 0) const SizedBox(height: AppSpacing.sm),
+                        Text(
+                          _groupLabel(l, g.conf),
+                          key: otherGroupKey(g.conf),
+                          style: AppTypography.plainMedium,
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        _tileGrid(context, [
+                          for (final s in g.specs) _specTile(context, s),
+                        ]),
+                      ],
                       // Last of all: the friendly cups he has hosted, a
                       // tile each like every competition above.
                       if (cups.isNotEmpty) ...[
@@ -528,6 +539,7 @@ class TournamentsScreen extends ConsumerWidget {
             ? l.tourZoneLeague(overview.nationsCupLeague)
             : _confederationZone(l, conf),
         icon: Icons.military_tech,
+        confederation: conf,
       ),
       status: status,
       championName: overview.nations[status.championId]?.name,
@@ -549,14 +561,15 @@ class TournamentsScreen extends ConsumerWidget {
       };
 
   /// The Summer Games' tile (1.2.3), among the manager's own competitions:
-  /// shown while the career plays them, or once any edition has been won.
-  /// Null otherwise.
+  /// shown while the career plays them, or once it has played an edition.
+  /// Null otherwise. Never [TournamentPhase.upcoming], which locks a tile:
+  /// its page has the past winners to read before the first edition.
   static _Spec? _summerSpec(
     AppLocalizations l,
     int careerId,
     SummerGamesView? v,
   ) {
-    if (v == null || (!v.setting && v.honours.isEmpty)) return null;
+    if (v == null || (!v.setting && !v.played)) return null;
     final latest = v.honours.firstOrNull;
     final edition = [
       for (final f in v.fixtures)
@@ -576,9 +589,7 @@ class TournamentsScreen extends ConsumerWidget {
             ? TournamentPhase.decided
             : started
             ? TournamentPhase.live
-            : latest != null
-            ? TournamentPhase.history
-            : TournamentPhase.upcoming,
+            : TournamentPhase.history,
         label: decided
             ? l.tourStatusDecided
             : started
@@ -642,6 +653,12 @@ class TournamentsScreen extends ConsumerWidget {
           5 => Icons.filter_hdr_rounded,
           _ => Icons.grass_rounded,
         },
+        confederation: switch (cup.index) {
+          2 => Confederation.africa,
+          // The Pan-Arab Cup spans Asia and Africa.
+          3 => null,
+          _ => Confederation.asia,
+        },
       ),
       status: status,
       championName: champ == null ? null : overview.nations[champ]?.name,
@@ -680,11 +697,17 @@ class TournamentsScreen extends ConsumerWidget {
     ];
   }
 
-  /// The other continents' championships (most relevant first), their
-  /// Nations Cups, and the Clash when your nation is not in it.
-  static List<_Spec> _otherSpecs(int careerId, TournamentsOverview? overview) {
+  /// The other competitions by continent: each one's championship, its
+  /// Nations Cup, then its regional cups. The continents keep the
+  /// championships' order (most relevant first); what is played between
+  /// continents (the Clash when your nation is not in it, the Pan-Arab Cup)
+  /// closes the list under a null confederation.
+  static List<({Confederation? conf, List<_Spec> specs})> _otherGroups(
+    int careerId,
+    TournamentsOverview? overview,
+  ) {
     final playerConf = overview?.playerConfederation;
-    return [
+    final specs = [
       for (final c in _ordered(overview))
         if (c.confederation != null && c.confederation != playerConf)
           _championshipSpec(careerId, overview, c),
@@ -698,7 +721,26 @@ class TournamentsScreen extends ConsumerWidget {
           if (!overview.regionalMine.contains(cup.name))
             _regionalSpec(careerId, overview, cup),
     ];
+    final byConf = <Confederation?, List<_Spec>>{};
+    for (final s in specs) {
+      byConf.putIfAbsent(s.championship.confederation, () => []).add(s);
+    }
+    final between = byConf.remove(null);
+    return [
+      for (final e in byConf.entries) (conf: e.key, specs: e.value),
+      if (between != null) (conf: null, specs: between),
+    ];
   }
+
+  /// A continent's heading among the other competitions; null is what is
+  /// played between continents.
+  static String _groupLabel(AppLocalizations l, Confederation? conf) =>
+      conf == null ? l.tourBetweenContinents : confederationLabel(l, conf);
+
+  /// The heading of [conf]'s group among the other competitions (null: those
+  /// between continents), found by tests.
+  static Key otherGroupKey(Confederation? conf) =>
+      Key('standings.otherGroup.${conf?.name ?? 'between'}');
 
   /// A spec as the phone draws it: a tile opening the competition's page
   /// (a friendly cup's over the list, as the friendlies open it).

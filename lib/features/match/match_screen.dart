@@ -6,13 +6,16 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/config/testing_flags.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/theme/night_colors.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/match_stage.dart';
@@ -104,6 +107,7 @@ import 'package:fnm/features/tactics/tactic_preset_providers.dart';
 import 'package:fnm/features/tactics/tactics_pitch.dart'
     show energyColor, surnameOf, TacticsPitch;
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_app_frame.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -1513,7 +1517,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
         career: career,
         removed: ActiveWorld.current.pack?.removedSponsors ?? const {},
       ))
-        sponsorBrandName(l, s).toUpperCase(),
+        sponsorBrandName(l, s).caps,
     ];
   }
 
@@ -2868,6 +2872,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
               );
               final Widget? momentum = !ft && !showingShootout
                   ? _MomentumBar(
+                      onDark: _onPitch,
                       homePercent: _homeMomentum(preview, homeId),
                       homeCode: code(homeId),
                       awayCode: code(awayId),
@@ -3691,7 +3696,13 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                               foregroundColor: SilverInk.active,
                               backgroundColor: const Color(0x66FFFFFF),
                               side: const BorderSide(color: SilverInk.idle),
-                              shape: const StadiumBorder(),
+                              shape: AppLook.desktop
+                                  ? const RoundedRectangleBorder()
+                                  : const RoundedRectangleBorder(
+                                      borderRadius: LookRadius(
+                                        Radius.circular(999),
+                                      ),
+                                    ),
                             ),
                           ),
                         ),
@@ -3735,7 +3746,30 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                     onSkip: kShowSkipMatch ? _skip : null,
                     viewToggle: toggle,
                   );
-            return MatchBarDock(maxWidth: tablet ? 900 : null, child: bar);
+            final dock = MatchBarDock(
+              maxWidth: tablet ? 900 : null,
+              child: bar,
+            );
+            if (!AppLook.desktop) return dock;
+            // P plays and pauses, S changes the speed, T opens the tactics;
+            // Enter leaves a finished match.
+            return DesktopEnterAction(
+              onEnter: _fullTime && !_committing
+                  ? () => _continue(preview, r)
+                  : null,
+              child: DesktopKeyActions(
+                actions: _fullTime
+                    ? const <LogicalKeyboardKey, VoidCallback?>{}
+                    : {
+                        LogicalKeyboardKey.keyP: _togglePlay,
+                        LogicalKeyboardKey.keyS: _cycleSpeed,
+                        LogicalKeyboardKey.keyT: _isShootout && _clockDone
+                            ? null
+                            : () => _openTactics(preview),
+                      },
+                child: dock,
+              ),
+            );
           },
         ),
       ),

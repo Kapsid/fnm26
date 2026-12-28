@@ -278,8 +278,8 @@ class _MatchTvHeaderState extends State<MatchTvHeader> {
   }
 
   Color _sideColor(int nationId) => nationId == widget.homeNationId
-      ? widget.homeColor ?? AppColors.primary
-      : widget.awayColor ?? AppColors.secondary;
+      ? widget.homeColor ?? NightColors.primary
+      : widget.awayColor ?? NightColors.secondary;
 
   String _sideCode(int nationId) =>
       nationId == widget.homeNationId ? widget.homeCode : widget.awayCode;
@@ -456,7 +456,7 @@ class _MatchTvHeaderState extends State<MatchTvHeader> {
 /// The box the header's strip sits in, figures or a moment alike.
 BoxDecoration _tvStripBox() => BoxDecoration(
   color: const Color(0xB30C0E10),
-  borderRadius: const BorderRadius.all(Radius.circular(7)),
+  borderRadius: const LookRadius(Radius.circular(7)),
   border: Border.all(color: const Color(0xFF33363A)),
 );
 
@@ -489,8 +489,8 @@ class _TvEventStrip extends StatelessWidget {
       maxLines: 1,
       softWrap: false,
       style: AppTypography.titleMedium.copyWith(
-        fontFamily: AppFonts.mono,
-        color: theme?.scoreText ?? AppColors.onPrimaryFixed,
+        fontFamily: AppFonts.readout,
+        color: theme?.scoreText ?? NightColors.onPrimaryFixed,
         fontSize: 15,
         height: 1,
         fontWeight: FontWeight.w800,
@@ -514,7 +514,7 @@ class _TvEventStrip extends StatelessWidget {
     final strong =
         dress?.text(15, weight: FontWeight.w800) ??
         AppTypography.labelLarge.copyWith(
-          color: AppColors.onSurface,
+          color: NightColors.onSurface,
           fontSize: 15,
           fontWeight: FontWeight.w800,
           height: 1,
@@ -523,13 +523,13 @@ class _TvEventStrip extends StatelessWidget {
     final muted =
         dress
             ?.text(10, color: dress.muted, weight: FontWeight.w600)
-            .copyWith(fontFamily: AppFonts.mono) ??
+            .copyWith(fontFamily: AppFonts.readout) ??
         AppTypography.labelSmall.copyWith(
-          fontFamily: AppFonts.mono,
+          fontFamily: AppFonts.readout,
           fontSize: 10,
           height: 1,
           letterSpacing: 0.6,
-          color: AppColors.onSurfaceVariant,
+          color: NightColors.onSurfaceVariant,
         );
     Widget plate(String shout) {
       shoutOf = shout;
@@ -591,7 +591,7 @@ class _TvEventStrip extends StatelessWidget {
               : e.longThrow
               ? l.matchGoalLongThrow
               : assist != null && assist.isNotEmpty
-              ? capsFor(l.matchGoalAssist(_abbrevName(assist)), lang)
+              ? l.matchGoalAssist(_abbrevName(assist)).capsIn(lang)
               : null;
           lead = plate(l.matchGoalShout);
           body = who(initialledName(e.playerName), how: how);
@@ -614,7 +614,7 @@ class _TvEventStrip extends StatelessWidget {
             const Icon(
               Icons.medical_services,
               size: 16,
-              color: AppColors.error,
+              color: NightColors.error,
             ),
           );
           body = who(e.playerName);
@@ -624,7 +624,7 @@ class _TvEventStrip extends StatelessWidget {
         case MatchEventType.disallowedGoal:
           // The video referee's screen, and whose goal it would have been.
           lead = mark(
-            const Icon(Icons.tv, size: 16, color: AppColors.onSurfaceVariant),
+            const Icon(Icons.tv, size: 16, color: NightColors.onSurfaceVariant),
           );
           body = who(initialledName(e.playerName), how: varCallLabel(l, e));
       }
@@ -653,7 +653,7 @@ class _TvEventStrip extends StatelessWidget {
       key: matchTvEventStripKey,
       decoration: _tvStripBox(),
       child: ClipRRect(
-        borderRadius: const BorderRadius.all(Radius.circular(6)),
+        borderRadius: const LookRadius(Radius.circular(6)),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -676,12 +676,12 @@ class _TvEventStrip extends StatelessWidget {
                 maxLines: 1,
                 softWrap: false,
                 style: AppTypography.labelLarge.copyWith(
-                  fontFamily: AppFonts.mono,
+                  fontFamily: AppFonts.readout,
                   fontSize: 14,
                   height: 1,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0,
-                  color: theme?.clockText ?? AppColors.onSurface,
+                  color: theme?.clockText ?? NightColors.onSurface,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
@@ -715,11 +715,11 @@ class _TvStatStrip extends StatelessWidget {
     final (hr, ar) = stats.reds;
     final segments = <(String, String)>[
       if (stats.possession case (final hp, final ap))
-        (capsFor(l.tacticsInstrPossession, lang), pair(hp, ap)),
-      (capsFor(l.matchStatShots, lang), pair(hs, as_)),
+        (l.tacticsInstrPossession.capsIn(lang), pair(hp, ap)),
+      (l.matchStatShots.capsIn(lang), pair(hs, as_)),
       ('XG', '${xg(hx)} · ${xg(ax)}'),
-      (capsFor(l.matchStatYellowCards, lang), pair(hy, ay)),
-      if (hr + ar > 0) (capsFor(l.matchStatRedCards, lang), pair(hr, ar)),
+      (l.matchStatYellowCards.capsIn(lang), pair(hy, ay)),
+      if (hr + ar > 0) (l.matchStatRedCards.capsIn(lang), pair(hr, ar)),
     ];
     final goal = stats.lastGoal;
     // The scorer drops first when the strip runs out of room.
@@ -747,7 +747,7 @@ class _TvStatStrip extends StatelessWidget {
                   const Icon(
                     Icons.sports_soccer,
                     size: 14,
-                    color: AppColors.onSurface,
+                    color: NightColors.onSurface,
                   ),
                   const SizedBox(width: 6),
                   Flexible(
@@ -756,7 +756,7 @@ class _TvStatStrip extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTypography.labelMedium.copyWith(
-                        color: AppColors.onSurface,
+                        color: NightColors.onSurface,
                         fontWeight: FontWeight.w600,
                         height: 1,
                       ),
@@ -783,7 +783,7 @@ class _TvStatStrip extends StatelessWidget {
     return Container(
       decoration: _tvStripBox(),
       child: ClipRRect(
-        borderRadius: const BorderRadius.all(Radius.circular(6)),
+        borderRadius: const LookRadius(Radius.circular(6)),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: children,
@@ -826,11 +826,11 @@ class _TvSegment extends StatelessWidget {
                 maxLines: 1,
                 softWrap: false,
                 style: AppTypography.labelSmall.copyWith(
-                  fontFamily: AppFonts.mono,
+                  fontFamily: AppFonts.readout,
                   fontSize: 10,
                   height: 1,
                   letterSpacing: 0.6,
-                  color: dress?.muted ?? AppColors.onSurfaceVariant,
+                  color: dress?.muted ?? NightColors.onSurfaceVariant,
                 ),
               ),
               const SizedBox(width: 6),
@@ -845,7 +845,7 @@ class _TvSegment extends StatelessWidget {
                       height: 1,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0,
-                      color: AppColors.onSurface,
+                      color: NightColors.onSurface,
                       fontFeatures: const [FontFeature.tabularFigures()],
                     ),
               ),

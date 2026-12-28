@@ -8621,6 +8621,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get tourZoneOceania => 'ÓCEÁNIA';
 
   @override
+  String get tourBetweenContinents => 'Kontinensek között';
+
+  @override
   String get tourZoneIntercontinental => 'KONTINENSEK KÖZÖTT';
 
   @override
@@ -24996,4 +24999,28 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Telefonról vagy tabletről jössz? Ott ments fájlba, itt pedig állítsd vissza abból.';
+
+  @override
+  String get settingsLookTitle => 'Megjelenés';
+
+  @override
+  String get settingsLookDark => 'Sötét';
+
+  @override
+  String get settingsLookLight => 'Világos';
+
+  @override
+  String get settingsLookSystem => 'Mint a számítógépen';
+
+  @override
+  String get desktopSearch => 'Keresés';
+
+  @override
+  String get settingsCatDisplay => 'Kijelző';
+
+  @override
+  String get settingsCatGame => 'Játék';
+
+  @override
+  String get desktopQuit => 'Kilépés a játékból';
 }

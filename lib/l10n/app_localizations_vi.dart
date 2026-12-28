@@ -8542,6 +8542,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tourZoneOceania => 'CHÂU ĐẠI DƯƠNG';
 
   @override
+  String get tourBetweenContinents => 'Liên lục địa';
+
+  @override
   String get tourZoneIntercontinental => 'LIÊN LỤC ĐỊA';
 
   @override
@@ -24895,4 +24898,28 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Chuyển từ điện thoại hoặc máy tính bảng? Sao lưu ra tệp ở đó rồi khôi phục từ tệp đó ở đây.';
+
+  @override
+  String get settingsLookTitle => 'Giao diện';
+
+  @override
+  String get settingsLookDark => 'Tối';
+
+  @override
+  String get settingsLookLight => 'Sáng';
+
+  @override
+  String get settingsLookSystem => 'Giống máy tính';
+
+  @override
+  String get desktopSearch => 'Tìm kiếm';
+
+  @override
+  String get settingsCatDisplay => 'Màn hình';
+
+  @override
+  String get settingsCatGame => 'Trò chơi';
+
+  @override
+  String get desktopQuit => 'Thoát trò chơi';
 }

@@ -8674,6 +8674,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get tourZoneOceania => 'OSEANIA';
 
   @override
+  String get tourBetweenContinents => 'Interkontinentale';
+
+  @override
   String get tourZoneIntercontinental => 'INTERKONTINENTAL';
 
   @override
@@ -25041,4 +25044,28 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get backupCrossPlatformHelpDesktop =>
       'Kommer du fra mobil eller nettbrett? Ta sikkerhetskopi til en fil der, og gjenopprett fra den her.';
+
+  @override
+  String get settingsLookTitle => 'Utseende';
+
+  @override
+  String get settingsLookDark => 'Mørkt';
+
+  @override
+  String get settingsLookLight => 'Lyst';
+
+  @override
+  String get settingsLookSystem => 'Som datamaskinen';
+
+  @override
+  String get desktopSearch => 'Søk';
+
+  @override
+  String get settingsCatDisplay => 'Skjerm';
+
+  @override
+  String get settingsCatGame => 'Spill';
+
+  @override
+  String get desktopQuit => 'Avslutt spillet';
 }

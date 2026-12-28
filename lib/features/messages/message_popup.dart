@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/features/achievements/achievement_popup.dart';
 import 'package:fnm/features/awards/award_providers.dart';
@@ -97,7 +98,9 @@ Future<int> showUnreadMessagePopups(
         // The inbox is newest first; a run of events reads better in the order
         // it happened.
         ..sort((a, b) => a.id.compareTo(b.id));
-  if (unread.isEmpty) {
+  // The desktop game never stops the manager for news: it waits in the inbox,
+  // counted on the bar at the top.
+  if (unread.isEmpty || AppLook.desktop) {
     // Achievements the step unlocked come after the news it made (there may
     // be none: an achievement can arrive on its own).
     if (context.mounted) {

@@ -279,7 +279,7 @@ class _Fact extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTypography.titleMedium.copyWith(
-              fontFamily: AppFonts.mono,
+              fontFamily: AppFonts.readout,
             ),
           ),
         ],
@@ -343,7 +343,7 @@ class _BestPlayer extends StatelessWidget {
           Text(
             '${player.overall}',
             style: AppTypography.headlineMedium.copyWith(
-              fontFamily: AppFonts.mono,
+              fontFamily: AppFonts.readout,
               color: AppColors.medalGold,
             ),
           ),
