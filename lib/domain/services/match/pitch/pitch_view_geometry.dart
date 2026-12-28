@@ -21,6 +21,15 @@ abstract final class PitchViewGeometry {
   /// both end stands keep clear of the frame's edges. It never pans.
   static const double zoom = 0.94;
 
+  /// The desktop's picture is wider than a phone's or a tablet's, so its
+  /// camera looks from lower down: the far touchline sits a little lower in
+  /// the frame ([desktopTop]), which leaves the far stand its height, and
+  /// whatever stands up is drawn taller ([desktopRise], against [tilt]).
+  static const double desktopTop = 0.36, desktopRise = 0.9;
+
+  /// A picture at least this wide for its height is seen from lower down.
+  static const double desktopWideFrom = 1.55;
+
   /// A token's half-width at the near touchline: [phoneToken] on a
   /// [phoneWidth]-wide pitch, [tabletToken] on a [tabletWidth]-wide one,
   /// in between (and a little past) by width.

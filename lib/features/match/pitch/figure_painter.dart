@@ -22,12 +22,15 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/core/theme/kit_design.dart';
 import 'package:fnm/features/match/pitch/figure_poses.dart';
 
 export 'package:fnm/features/match/pitch/figure_poses.dart';
+
+part 'figure_detail.dart';
 
 /// What a figure wears.
 class FigureKit {
@@ -591,6 +594,28 @@ abstract final class FigurePainter {
           card,
           Paint()..color = prop == FigureProp.redCard ? _red : _yellow,
         );
+    }
+
+    // The desktop's man is big enough to be drawn in detail.
+    if (AppLook.desktop) {
+      final held = prop == FigureProp.none ? null : drawProp;
+      _DetailedFigure(
+        canvas,
+        h,
+        p: p,
+        kit: kit,
+        look: look,
+        facing: facing,
+      ).paint(
+        part,
+        shirt: number,
+        showNumber: showNumber,
+        propL: propLeft ? held : null,
+        propR: propLeft ? null : held,
+        torsoSprite: torsoSprite,
+        headSprite: headSprite,
+      );
+      return;
     }
 
     void drawArm(_Chain l, double dark, bool right) {

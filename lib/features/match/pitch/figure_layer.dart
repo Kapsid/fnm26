@@ -17,6 +17,7 @@ library;
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/core/theme/kit_design.dart';
@@ -178,10 +179,10 @@ class FigureLayer {
 
   /// How tall (pixels, before any camera zoom) a man standing at pitch
   /// depth [y] is drawn: [manHeight] at the pitch's scale where he stands
-  /// (heights are drawn `PitchProjection.tilt` of a metre across, as the
+  /// (heights are drawn `PitchProjection.rise` of a metre across, as the
   /// goals are).
   double heightAt(double y) =>
-      manHeight * trueScale * projection.pxPerMetreAt(y) * projection.tilt;
+      manHeight * trueScale * projection.pxPerMetreAt(y) * projection.rise;
 
   /// A man's real height (metres) the figures stand for.
   static const double manHeight = 1.8;
@@ -193,7 +194,7 @@ class FigureLayer {
       heightAt(PitchDims.width / 2) /
       (manHeight *
           projection.pxPerMetreAt(PitchDims.width / 2) *
-          projection.tilt);
+          projection.rise);
 
   /// The ball's radius against a man's height: a 22 cm ball by a 1.8 m man
   /// is 0.061; a touch more, so it reads.
@@ -517,11 +518,14 @@ class FigureLayer {
     // The man on the ball: his ring on the grass, everybody else a shade
     // muted (one layer for them all), then him over them.
     _ring(canvas, carrier);
-    canvas.saveLayer(null, _muted);
+    // Big as he is on the desktop, his ring is enough there, and the men
+    // keep their colours.
+    final mute = !AppLook.desktop;
+    if (mute) canvas.saveLayer(null, _muted);
     for (final m in men) {
       if (!identical(m, carrier)) draw(m);
     }
-    canvas.restore();
+    if (mute) canvas.restore();
     draw(carrier);
     return placed;
   }
@@ -948,7 +952,7 @@ abstract final class FigureSkeletons {
     final code = cast.poseCode;
     final had = _cache[code];
     if (had != null) return had;
-    if (_cache.length >= 1500) _cache.remove(_cache.keys.first);
+    if (_cache.length >= 4000) _cache.remove(_cache.keys.first);
     return _cache[code] = cast.skeleton();
   }
 }

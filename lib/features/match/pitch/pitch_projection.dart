@@ -18,11 +18,16 @@ class PitchProjection {
     this.tilt = PitchViewGeometry.tilt,
     this.top = PitchViewGeometry.top,
     this.bottom = PitchViewGeometry.bottom,
-  });
+    double? rise,
+  }) : rise = rise ?? tilt;
 
   final Size viewport;
   final PitchCamera cam;
   final double tilt;
+
+  /// How tall a metre of height is drawn against a metre along the pitch:
+  /// more the lower the camera sits. [tilt] unless given.
+  final double rise;
 
   /// Where the far and the near touchline sit, as fractions of the viewport
   /// height. What is above [top] is the far stand's and the skyline's: three
@@ -70,6 +75,6 @@ class PitchProjection {
     final frac = v * s;
     final sy = viewport.height * (top + (bottom - top) * frac);
     final pxPerMetre = viewport.width / visibleW * s;
-    return Offset(sx, sy - z * pxPerMetre * tilt);
+    return Offset(sx, sy - z * pxPerMetre * rise);
   }
 }

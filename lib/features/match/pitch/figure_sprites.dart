@@ -20,6 +20,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
 
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/features/match/pitch/figure_painter.dart';
 
 /// Everything one sprite shows: the kit and the look ([FigureKit.code],
@@ -37,7 +38,8 @@ typedef FigureSpriteKey = ({
 });
 
 class FigureSprites {
-  FigureSprites({this.capacity = 2400});
+  FigureSprites({int? capacity})
+    : capacity = capacity ?? (AppLook.desktop ? 8000 : 2400);
 
   /// The one cache the pitch views share. Kept to [capacity] pictures (a
   /// few megabytes at most): phones with 3 or 4 GB of memory are the
@@ -45,7 +47,7 @@ class FigureSprites {
   static final FigureSprites shared = FigureSprites();
 
   /// How many directions a figure is drawn facing.
-  static const int directions = 16;
+  static int get directions => AppLook.desktop ? 32 : 16;
 
   /// One size bucket to the next: sprites are recorded at the bucket's
   /// height and scaled the rest of the way (they are vector pictures, so

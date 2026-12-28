@@ -382,7 +382,9 @@ class StadiumPainter extends CustomPainter {
       !listEquals(old.sponsors, sponsors) ||
       old.projection.viewport != projection.viewport ||
       old.projection.cam != projection.cam ||
-      old.projection.tilt != projection.tilt;
+      old.projection.tilt != projection.tilt ||
+      old.projection.top != projection.top ||
+      old.projection.rise != projection.rise;
 
   /// The verge from the boards to the stands, and a concrete edge in front
   /// of the front row all round. Beyond the stands (an open corner, the
@@ -961,7 +963,7 @@ class StadiumPainter extends CustomPainter {
           ]
         : const [0.08, 0.24, 0.76, 0.92];
     final ppm = _ppm(0);
-    final poleH = 4.2 * ppm * projection.tilt * 1.6;
+    final poleH = 4.2 * ppm * projection.rise * 1.6;
     final w = math.max(9.0, ppm * 3.4);
     final h = w * 2 / 3;
     final polePaint = Paint()
@@ -1744,7 +1746,7 @@ class StadiumPainter extends CustomPainter {
         shadows.sunDirection *
         (bar *
             ppm *
-            projection.tilt *
+            projection.rise *
             0.55 *
             shadows.sunLength.clamp(0.6, 1.6));
     final feet = [_p(x0, yf), _p(x0, yn)];

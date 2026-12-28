@@ -33,6 +33,7 @@ library;
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
@@ -89,16 +90,21 @@ class FigureCast {
   static const double bankStep = 0.09;
   static const int maxBank = 3;
 
+  /// How many pictures [m] is drawn in: twice a phone's on the desktop,
+  /// where a man is big enough for the steps between them to show.
+  static int framesOf(FigureMotion m) =>
+      AppLook.desktop && m.frames >= 8 ? m.frames * 2 : m.frames;
+
   /// Where [phase] of [m] rounds to among its frames.
   static int frameOf(FigureMotion m, double phase) {
-    final n = m.frames;
+    final n = framesOf(m);
     if (n <= 1) return 0;
     if (m.loops) return ((phase - phase.floorToDouble()) * n).floor() % n;
     return (phase.clamp(0.0, 1.0) * (n - 1)).round();
   }
 
   static double phaseOfFrame(FigureMotion m, int f) {
-    final n = m.frames;
+    final n = framesOf(m);
     if (n <= 1) return 0;
     return m.loops ? f / n : f / (n - 1);
   }
@@ -123,13 +129,13 @@ class FigureCast {
   /// rounded frames, the blend, the sides and the tired legs.
   int get poseCode {
     final w = blendStep;
-    final a = w == 3 ? 0 : base.index * 16 + baseFrame;
+    final a = w == 3 ? 0 : base.index * 32 + baseFrame;
     final m = act;
-    final b = (w == 0 || m == null) ? 0 : m.index * 16 + actFrame + 1;
+    final b = (w == 0 || m == null) ? 0 : m.index * 32 + actFrame + 1;
     final legs = (base.gait && w < 3 && heavy) ? 1 : 0;
     final bs = (w == 3 || baseSide > 0) ? 1 : 0;
     final as = (w == 0 || side > 0) ? 1 : 0;
-    return a | (b << 11) | (w << 23) | (bs << 25) | (as << 26) | (legs << 27);
+    return a | (b << 12) | (w << 24) | (bs << 26) | (as << 27) | (legs << 28);
   }
 
   /// The skeleton [poseCode] stands for.

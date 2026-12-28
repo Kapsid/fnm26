@@ -30,6 +30,13 @@ desktopu si ho zapne přes `AppLook.debugDesktop = true`.
   (`lookSwitchTile` je zaškrtávací políčko) se na desktopu nekreslí, nabídky
   sponzorů jsou tabulka, zprávy nevyskakují a čekají v poště.
 
+- **Zápas**: hřiště zabírá většinu okna a oba panely stojí pod sebou vpravo
+  (`_wideRow` v `match_tablet_layout.dart`). Široký obraz se dívá z menší
+  výšky (`PitchViewGeometry.desktopTop` a `desktopRise`), kamera při útoku
+  najíždí blíž (`CameraDirector.desktopPush`) a postavy kreslí
+  `figure_detail.dart`: stejné pózy, dresy a vzhled jako na mobilu, jen
+  s detaily. Mobil a tablet kreslí postavy postaru.
+
 ![Soupiska ve světlém režimu](screens/squad-light-1440x900.png)
 
 ![Zápas](screens/match-1440x900.png)
