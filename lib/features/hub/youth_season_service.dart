@@ -1768,6 +1768,7 @@ class YouthSeasonService {
     var takenElsewhere = const <int>{};
     var seniorSquad = const <int>{};
     var promoteBars = const <PositionCategory, int>{};
+    var priority = const <int>{};
     try {
       final squads = batch != null
           ? batch.squads
@@ -1787,6 +1788,9 @@ class YouthSeasonService {
         eligible = TeamId.levelOf(teamId) == TeamLevel.u21
             ? [...pools.split.u21, ...pools.split.u19]
             : pools.split.u19;
+        // The manager's instruction to the coach: a side he runs himself
+        // has none (there a mark only keeps the boy in the pool).
+        if (coachRuns) priority = pools.priority[teamId] ?? const {};
       }
       if (await _senior(career) case final senior?) {
         seniorSquad = senior.squad;
@@ -1845,6 +1849,7 @@ class YouthSeasonService {
       plan: plan,
       available: available,
       useLineup: _ownLineup(setup),
+      priority: priority,
     );
     final bestXi = youthEleven(plan: plan, available: eligible);
     return _Side(
@@ -1923,8 +1928,9 @@ class YouthSeasonService {
   /// [useLineup], the manager's saved lineup, each man in the slot he put
   /// him in, and only a man not [available] (injured, banned, out of the
   /// squad) replaced by the best fit for that slot; else the best eleven
-  /// for the plan's slots. Either way read off the plan's own places (its
-  /// switches applied), never the bare formation's.
+  /// for the plan's slots, the [priority] players favoured over men of
+  /// similar quality ([favouredEdge]). Either way read off the plan's own
+  /// places (its switches applied), never the bare formation's.
   ///
   /// Until 2026-12-16 the match ignored the saved lineup and auto-picked the
   /// eleven for the bare formation (a tester: "after setting them up, some
@@ -1936,6 +1942,7 @@ class YouthSeasonService {
     required Tactic plan,
     required List<Player> available,
     bool useLineup = false,
+    Set<int> priority = const {},
   }) {
     if (available.isEmpty) return const [];
     final byId = {for (final p in available) p.id: p};
@@ -1947,7 +1954,12 @@ class YouthSeasonService {
             available,
             slots: slots,
           )
-        : bestEleven(plan.formation, available, slots: slots);
+        : bestEleven(
+            plan.formation,
+            available,
+            slots: slots,
+            favoured: priority,
+          );
     return [
       for (final id in ids)
         if (id != null && byId[id] != null) byId[id]!,
