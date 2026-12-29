@@ -34,6 +34,7 @@ GroupStanding youthAsGroupStanding(YouthStanding s) =>
 String? youthRoundCode(String stage) => switch (stage) {
   YouthStage.quarterFinal => 'QF',
   YouthStage.semiFinal => 'SF',
+  YouthStage.bronze => '3RD',
   YouthStage.finalMatch => 'FINAL',
   _ => null,
 };
