@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_pacer.dart';
+import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/features/match/pitch/pitch_mode_controller.dart';
 import 'package:fnm/features/match/pitch/pitch_playback.dart';
 import 'package:fnm/features/match/pitch/pitch_replay.dart';
@@ -69,6 +70,51 @@ void main() {
       }
     }
     expect(checked, greaterThan(0), reason: 'a goal the referee checked');
+  });
+
+  test('no offer or replay runs into the next attack, nor comes between a '
+      'penalty and its follow-up', () {
+    var cut = 0;
+    var followed = 0;
+    // 192: a penalty saved, the rebound put in. 55: the rebound blocked.
+    for (final pb in [...matches, _playback(55), _playback(192)]) {
+      final moments = ReplayMoment.of(pb);
+      for (final w in pb.script.windows) {
+        final shots = w.moments.whereType<ShotMoment>();
+        for (final m in moments) {
+          final own = m.at >= w.start && m.at <= w.end;
+          if (shots.isNotEmpty && w.start > m.at) {
+            expect(m.until, lessThanOrEqualTo(w.start), reason: '$m');
+            expect(m.to, lessThan(w.start), reason: '$m');
+          }
+          if (!own) continue;
+          expect(m.offerAt, lessThan(m.until), reason: '$m');
+          for (final c in w.cues) {
+            if (c.kind != PitchCueKind.followUp) continue;
+            followed++;
+            expect(m.offerAt, greaterThan(c.t), reason: '$m');
+          }
+        }
+      }
+
+      // Played through: never up once the next one is under way.
+      final c = PitchReplayController(vsync: const _Vsync(), onEnded: () {});
+      addTearDown(c.dispose);
+      for (final m in moments) {
+        c.onLive(pb, _at(m.offerAt - 0.1), AutoReplay.off);
+        for (var t = m.offerAt + 0.01; t < m.until + 0.5; t += 0.1) {
+          c.onLive(pb, _at(t), AutoReplay.off);
+          if (t < m.until) {
+            expect(c.offered?.at, m.at);
+          } else {
+            expect(c.offered?.at, isNot(m.at));
+            cut++;
+          }
+        }
+      }
+    }
+    expect(cut, greaterThan(0));
+    expect(followed, 2);
   });
 
   test('big chances: a good chance saved, the woodwork, a penalty missed', () {
