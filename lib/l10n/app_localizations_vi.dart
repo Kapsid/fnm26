@@ -16480,6 +16480,36 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other sút trúng cột dọc, và $player đá bồi! VÀO!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other sút trúng xà ngang, và $player đá bồi! VÀO!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Trúng cột dọc, bóng bật lại cho $player, và vào lưới! VÀO!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'Trúng xà ngang, bóng bật lại cho $player, và vào lưới! VÀO!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'VÀO! $player vượt qua hậu vệ và tự mình dứt điểm!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Pha đi bóng solo tuyệt vời của $player! VÀO!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player sút, nhưng $keeper cản phá.';
   }

@@ -17050,6 +17050,36 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other trefí tyč a $player doráží do sítě! GÓL!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other trefí břevno a $player doráží do sítě! GÓL!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Tyč, míč se vrací a $player ho dorazí do sítě! GÓL!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'Břevno, míč se vrací a $player ho dorazí do sítě! GÓL!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'GÓL! $player obešel obránce a sám zakončil!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Parádní sólo, $player skóruje! GÓL!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player střílí, ale $keeper chytá.';
   }

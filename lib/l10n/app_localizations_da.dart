@@ -16646,6 +16646,36 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other rammer stolpen, og $player sætter returen ind! MÅL!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other rammer overliggeren, og $player sætter returen ind! MÅL!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'På stolpen, tilbage til $player, og inde! MÅL!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'På overliggeren, tilbage til $player, og inde! MÅL!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'MÅL! $player går forbi sin mand og afslutter selv!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Sikke et soloridt af $player! MÅL!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player skyder, men $keeper redder.';
   }

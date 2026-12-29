@@ -16323,6 +16323,36 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other ยิงชนเสา และ $player ซ้ำเข้าไป! ประตู!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other ยิงชนคาน และ $player ซ้ำเข้าไป! ประตู!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'ชนเสา บอลกลับมาหา $player และเข้าไป! ประตู!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'ชนคาน บอลกลับมาหา $player และเข้าไป! ประตู!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'ประตู! $player เลี้ยงผ่านกองหลังแล้วจบสกอร์เอง!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return '$player โซโล่เดี่ยวสุดยอด! ประตู!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player ยิง แต่ $keeper เซฟไว้ได้';
   }

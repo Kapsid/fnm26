@@ -16588,6 +16588,36 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other a kapufát találja el, de $player bevágja a kipattanót! GÓL!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other a felső lécet találja el, de $player bevágja a kipattanót! GÓL!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Kapufa, a labda visszapattan, és $player bevágja! GÓL!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'Felső léc, a labda visszapattan, és $player bevágja! GÓL!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'GÓL! $player elmegy a védő mellett, és maga fejezi be!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Micsoda szóló! $player a hálóba talál! GÓL!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player lő, de $keeper véd.';
   }

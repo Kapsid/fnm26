@@ -16966,6 +16966,36 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other влучає у штангу, а $player добиває! ГОЛ!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other влучає у поперечину, а $player добиває! ГОЛ!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Штанга, м\'яч відскакує, і $player добиває! ГОЛ!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'Поперечина, м\'яч відскакує, і $player добиває! ГОЛ!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'ГОЛ! $player обігрує захисника і сам завершує атаку!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Який сольний прохід! $player забиває! ГОЛ!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player б\'є, але $keeper відбиває.';
   }

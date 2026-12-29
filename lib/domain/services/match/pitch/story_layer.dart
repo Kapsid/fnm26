@@ -309,6 +309,7 @@ final class CutAction extends BallAction {
     this.offside,
     this.onside = const {},
     this.carrierId,
+    this.lane,
   });
 
   final Offset2 ballAt;
@@ -323,6 +324,38 @@ final class CutAction extends BallAction {
   /// For a phase cut: the man the picture cuts to on the move with the
   /// ball at his feet, carrying it on (null: it lies where [ballAt] is).
   final int? carrierId;
+
+  /// The path of a run with the ball about to be seen: the men the cut does
+  /// not place stand clear of it ([offLane]), so it is one man against the
+  /// men in his way rather than a run through a crowd.
+  final (Offset2, Offset2)? lane;
+
+  /// Where a man at [p] stands to be [room] metres clear of [lane], or null
+  /// when he is already: to the side of a run up the pitch (no line of
+  /// offside moves); of one across it, the side defending ([dir] the way
+  /// the other attacks) goal-side of it and the side attacking short of it.
+  static Offset2? offLane(
+    Offset2 p,
+    (Offset2, Offset2) lane, {
+    required int dir,
+    required bool defending,
+    double room = 6,
+  }) {
+    final (a, b) = lane;
+    final ab = b - a;
+    final l2 = ab.x * ab.x + ab.y * ab.y;
+    if (l2 < 1) return null;
+    final u = (((p.x - a.x) * ab.x + (p.y - a.y) * ab.y) / l2).clamp(0.0, 1.0);
+    final on = a + ab * u;
+    if (on.distanceTo(p) >= room) return null;
+    if (ab.x.abs() >= ab.y.abs()) {
+      final out = p.y == on.y
+          ? (on.y > PitchDims.width / 2 ? -1.0 : 1.0)
+          : (p.y - on.y).sign;
+      return Offset2(p.x, on.y + room * out);
+    }
+    return Offset2(on.x + room * (defending ? dir : -dir), p.y);
+  }
 }
 
 /// Kick (or head, or throw) the ball from wherever it is (at its carrier's

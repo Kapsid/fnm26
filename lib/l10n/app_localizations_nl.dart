@@ -16724,6 +16724,36 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other raakt de paal en $player schiet de rebound binnen! DOELPUNT!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other raakt de lat en $player schiet de rebound binnen! DOELPUNT!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Op de paal, terug bij $player, en erin! DOELPUNT!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'Op de lat, terug bij $player, en erin! DOELPUNT!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'DOELPUNT! $player passeert zijn man en maakt het zelf af!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Wat een solo van $player! DOELPUNT!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player schiet, maar $keeper houdt hem tegen.';
   }

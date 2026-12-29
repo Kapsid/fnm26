@@ -12,7 +12,8 @@ bool _boxZone(PitchZone z) =>
     z == PitchZone.boxRight;
 
 /// A goal drawn as a rebound, display only: a first shot the keeper
-/// parries into the six-yard area or round the penalty spot, and the
+/// parries into the six-yard area or round the penalty spot, or one that
+/// comes back there off the post or the bar ([offBar]), and the
 /// recorded scorer following it up from close range. The first shot is the
 /// assist's maker's when the goal has one (he still sets it up); else a
 /// team-mate's or the scorer's own, parried back to him. The record is
@@ -41,8 +42,25 @@ class _Rebound {
   /// Where the scorer follows it up.
   final Offset2 tap;
 
-  /// 0: to be struck; 1: on its way to the keeper; 2: parried, on its way
-  /// to the scorer. [done] once he has it (or it went astray and the plan
+  /// The frame the first shot comes back off: the bar (true) or a post
+  /// (false), or null when the keeper parries it. Drawn from the window's
+  /// seed alone, never from what the follow-up comes to.
+  late final bool? offBar = () {
+    final roll = p._mixed(283);
+    if (roll < _offPostShare) return false;
+    if (roll < _offPostShare + _offBarShare) return true;
+    return null;
+  }();
+
+  /// The shares of rebounds whose first shot comes back off a post and off
+  /// the bar; the keeper parries the rest.
+  static const double _offPostShare = 0.30, _offBarShare = 0.12;
+
+  /// How high the first shot met the frame.
+  double _frameH = 0;
+
+  /// 0: to be struck; 1: on its way to the keeper (or the frame); 2: back
+  /// off him (or it), on its way to the scorer. [done] once he has it (or it went astray and the plan
   /// finishes the goal its usual way).
   int stage = 0;
   bool done = false;
@@ -268,6 +286,8 @@ class _Rebound {
         keeper = k;
         final r = _unit(p.c.seed, 149);
         final side = r < 0.5 ? -1.0 : 1.0;
+        final bar = offBar;
+        if (bar != null) return _atTheFrame(t, now, kp, side, bar: bar);
         keeperTo = p.at(
           p.depthOf(kp),
           (p.latOf(kp) + side * (0.5 + 1.2 * r)).clamp(
@@ -292,6 +312,8 @@ class _Rebound {
         );
       case 1:
         if (now.flight != null) return null;
+        if (offBar != null && now.carrierId == null)
+          return _offTheFrame(t, now);
         final k = now.carrierId;
         if (k == null || k != keeper) {
           done = true;
@@ -330,6 +352,62 @@ class _Rebound {
     }
   }
 
+  /// The first shot against the frame: the post on the [side] side, or the
+  /// bar, past the keeper (at [kp]) going for it.
+  KickAction _atTheFrame(
+    double t,
+    ScriptState now,
+    Offset2 kp,
+    double side, {
+    required bool bar,
+  }) {
+    final u = p._mixed(293);
+    final lat = side * (bar ? 0.6 + 2 * u : PitchDims.goalHalfWidth);
+    _frameH = bar ? PitchDims.crossbarHeight : 0.3 + 1.2 * u;
+    keeperTo = p.at(p.depthOf(kp), lat * 0.55);
+    final to = p.at(_goalLine - _Shot.woodTouch, lat);
+    final d = now.ball.distanceTo(to);
+    // Leaves the ball back out and the follow-up their time.
+    final limit = math.min(p.pEnd, p.c.hardEnd) - 1.6;
+    final quickest = d / 34;
+    stage = 1;
+    p.cue(t, PitchCueKind.shot, first);
+    p.cue(t, PitchCueKind.rebound, first);
+    return KickAction(
+      shot: true,
+      to: to,
+      arriveAt:
+          t +
+          math.max(d / 24, 0.42).clamp(quickest, math.max(quickest, limit - t)),
+      peak: bar ? 0.4 : 0.15,
+      toHeight: _frameH,
+      byPlayerId: now.carrierId == null ? first : null,
+    );
+  }
+
+  /// Back out off the frame, into the scorer's path.
+  KickAction? _offTheFrame(double t, ScriptState now) {
+    final sp = now.players[scorer];
+    if (sp == null) {
+      done = true;
+      return null;
+    }
+    stage = 2;
+    final pace = p.m.zone == PitchZone.sixYard ? (own ? 4.6 : 7.0) : 7.8;
+    return KickAction(
+      toPlayerId: scorer,
+      leadTo: tap,
+      arriveAt:
+          t +
+          math.max(
+            math.max(now.ball.distanceTo(tap) / 13, sp.distanceTo(tap) / pace),
+            0.4,
+          ),
+      peak: 0.4,
+      fromHeight: _frameH,
+    );
+  }
+
   /// Where the men the rebound names go, or null for the plan's usual.
   PlayerDrive? steer(int id, ScriptState now) {
     if (done) return null;
@@ -338,7 +416,7 @@ class _Rebound {
     final f = now.flight;
     if (id == keeper && stage >= 1) {
       if (now.carrierId == id) return (target: q, maxSpeed: 0);
-      // Down to it, then up again.
+      // Down to it (or past it), then up again.
       if (stage == 1) return (target: keeperTo!, maxSpeed: 8.8);
       return (target: q, maxSpeed: 0.8);
     }

@@ -16941,6 +16941,36 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '⁨$other⁩ يصيب القائم و⁨$player⁩ يتابع المرتدة! هدف!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '⁨$other⁩ يصيب العارضة و⁨$player⁩ يتابع المرتدة! هدف!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'من القائم تعود إلى ⁨$player⁩ وفي الشباك! هدف!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'من العارضة تعود إلى ⁨$player⁩ وفي الشباك! هدف!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'هدف! ⁨$player⁩ يتجاوز المدافع وينهيها بنفسه!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'يا له من مجهود فردي من ⁨$player⁩! هدف!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '⁨$player⁩ يسدد، لكن ⁨$keeper⁩ يتصدى.';
   }

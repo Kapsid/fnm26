@@ -16017,6 +16017,36 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other击中立柱，$player补射！球进了！';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other击中横梁，$player补射！球进了！';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return '击中立柱，球弹回给$player，补射！球进了！';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return '击中横梁，球弹回给$player，补射！球进了！';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return '球进了！$player突破防守，自己完成了射门！';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return '$player精彩的个人突破！球进了！';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player射门，被$keeper扑出。';
   }

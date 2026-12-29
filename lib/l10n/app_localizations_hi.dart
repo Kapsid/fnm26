@@ -16553,6 +16553,36 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other का शॉट पोस्ट से टकराया, और $player ने रिबाउंड पर गोल कर दिया! गोल!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other का शॉट क्रॉसबार से टकराया, और $player ने रिबाउंड पर गोल कर दिया! गोल!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'पोस्ट से टकराकर गेंद $player के पास लौटी, और अंदर! गोल!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'क्रॉसबार से टकराकर गेंद $player के पास लौटी, और अंदर! गोल!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'गोल! $player ने डिफ़ेंडर को छकाया और ख़ुद ही गोल कर दिया!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return '$player की शानदार एकल दौड़! गोल!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player का शॉट, लेकिन $keeper ने बचा लिया।';
   }

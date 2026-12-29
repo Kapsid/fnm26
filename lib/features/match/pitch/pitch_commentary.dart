@@ -45,7 +45,12 @@ import 'package:fnm/l10n/app_localizations.dart';
 ///
 /// [offTheBar] is what the picture's ball struck, for a shot off the
 /// woodwork: the crossbar (true) or a post (false). The line never names the
-/// other one; null (the picture does not say) and it names neither.
+/// other one; null (the picture does not say) and it names neither. For a
+/// goal drawn as a rebound it is what the first shot came back off, null
+/// when the keeper parried it.
+///
+/// With [soloRun], the scorer ran the ball in past his man, and a goal is
+/// told as that.
 ///
 /// The wording is variant `(seed ^ m.seq ^ m.minute ^ m.stoppage) % n` of
 /// the `n` that can be written: a variant naming the keeper or a second
@@ -60,6 +65,7 @@ String? pitchLine(
   int? reboundFrom,
   bool clearance = false,
   bool? offTheBar,
+  bool soloRun = false,
 }) {
   if (isRoutineMoment(m)) return null;
   String name(int? id) {
@@ -105,6 +111,15 @@ String? pitchLine(
                 keeper: events[goal].playerId == s.keeperId,
               ),
             )!
+          : rebound != null && offTheBar != null
+          ? _offFrameLine(
+              l,
+              p,
+              rebound == s.shooterId ? null : name(rebound),
+              bar: offTheBar,
+            )
+          : s.outcome.inNet && soloRun
+          ? pick([l.pitchComSoloGoal1(p), l.pitchComSoloGoal2(p)])!
           : rebound != null
           ? pick(
               rebound == s.shooterId
@@ -423,6 +438,18 @@ List<String> _ownGoalVariants(
   l.pitchComOwnGoal2(d, p),
   if (!keeper) l.pitchComOwnGoal3(d),
 ];
+
+/// A goal drawn as a rebound off the frame, the [bar] or a post: the
+/// scorer [p] puts in team-mate [o]'s shot, or (null) his own.
+String _offFrameLine(
+  AppLocalizations l,
+  String p,
+  String? o, {
+  required bool bar,
+}) => switch (o) {
+  null => bar ? l.pitchComBarReboundOwn(p) : l.pitchComPostReboundOwn(p),
+  _ => bar ? l.pitchComBarRebound(p, o) : l.pitchComPostRebound(p, o),
+};
 
 /// A goal drawn as a rebound of a team-mate's shot: [p] the scorer who
 /// followed it up, [o] the man whose shot the keeper parried.

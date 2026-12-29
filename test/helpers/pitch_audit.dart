@@ -394,6 +394,19 @@ class PitchAudit {
         break;
       }
     }
+    // (The scorer's own first shot, back off the frame, is not his goal.)
+    if (rebound != null && shot != null && rebound.playerId == m.shooterId) {
+      final first = shot;
+      final goalAt = w.cues
+          .where((c) => c.kind == PitchCueKind.goal)
+          .firstOrNull
+          ?.t;
+      if (_onFrame(first, dirOf(m.teamNationId, first.t0))) {
+        shot = flights(first.t1, goalAt ?? _until(w))
+            .where((f) => f.fromActor == si && !f.pass && f.toActor == null)
+            .firstOrNull;
+      }
+    }
     if (shot == null) {
       fail(w.start, 'shot by ${m.shooterId} (${m.outcome.name}) never struck');
       return;
@@ -434,6 +447,21 @@ class PitchAudit {
       shot = next;
     }
     final dir = dirOf(m.teamNationId, shot.t0);
+    // In off the inside of a post or the underside of the bar: the strike to
+    // the frame, and the very next ball on from there is the one judged.
+    if (m.outcome.inNet && _onFrame(shot, dir)) {
+      count('goal in off the frame');
+      final i = s.ballPhases.indexOf(shot) + 1;
+      final next = i < s.ballPhases.length ? s.ballPhases[i] : null;
+      if (next is! FlightPhase ||
+          next.pass ||
+          next.toActor != null ||
+          next.from.distanceTo(shot.to) > 1e-6) {
+        fail(shot.t1, 'off the frame, but not on into the net');
+        return;
+      }
+      shot = next;
+    }
     final fromD = depth(shot.from, dir);
     final toD = depth(shot.to, dir);
     // Where it crosses the goal line, and how high.
@@ -684,16 +712,54 @@ class PitchAudit {
     }
   }
 
+  /// Whether [f] ends against a post or the bar, short of the line.
+  bool _onFrame(FlightPhase f, int dir) {
+    final short = PitchDims.length - depth(f.to, dir);
+    if (f.toActor != null || short < 0.05 || short > 0.3) return false;
+    final l = lat(f.to, dir).abs();
+    return (l - PitchDims.goalHalfWidth).abs() < 0.3 ||
+        (l < PitchDims.goalHalfWidth &&
+            (f.toHeight - PitchDims.crossbarHeight).abs() < 0.2);
+  }
+
   /// A goal drawn as a rebound: [cue]'s man strikes a shot at their keeper
   /// (no pass, from the box), the keeper parries it to the scorer, who was
   /// onside as it was struck, and the scorer's follow-up [shot] is the very
   /// next ball, from close range.
+  ///
+  /// Or the first shot strikes the frame and comes straight back off it.
   void _rebound(ShotMoment m, PitchCue cue, FlightPhase shot) {
     count('goal as a rebound');
     final si = idx(m.shooterId)!;
     final fi = idx(cue.playerId);
     final all = flights(cue.t - 1e-6, shot.t0 + 1e-6);
     final first = all.firstOrNull;
+    if (first != null &&
+        first.toActor == null &&
+        _onFrame(first, dirOf(m.teamNationId, first.t0))) {
+      count('goal as a rebound off the frame');
+      final dir = dirOf(m.teamNationId, first.t0);
+      if (first.fromActor != fi || first.pass) {
+        fail(cue.t, 'rebound: first shot not its own man\'s');
+      }
+      if (depth(first.from, dir) < PitchDims.length - PitchDims.boxDepth) {
+        fail(first.t0, 'rebound: first shot from outside the box');
+      }
+      if (fi != si && !onsideAt(si, first.from, first.t0)) {
+        fail(first.t0, 'rebound: scorer offside as it is struck');
+      }
+      if (all.length != 3 ||
+          all[1].toActor != si ||
+          all[1].pass ||
+          all[1].from.distanceTo(first.to) > 1e-6 ||
+          all[2] != shot) {
+        fail(first.t1, 'rebound: not off the frame straight to the scorer');
+      }
+      final out = PitchDims.length - depth(shot.from, dir);
+      note('off the frame follow-up distance (m)', out);
+      if (out > 13) fail(shot.t0, 'rebound: follow-up from ${out.round()} m');
+      return;
+    }
     if (fi == null ||
         first == null ||
         first.fromActor != fi ||

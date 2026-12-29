@@ -16056,6 +16056,36 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other의 슛이 골대를 맞고 나오자 $player 선수가 밀어 넣습니다! 골!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other의 슛이 크로스바를 맞고 나오자 $player 선수가 밀어 넣습니다! 골!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return '골대를 맞고 나온 공을 $player 선수가 다시 밀어 넣습니다! 골!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return '크로스바를 맞고 나온 공을 $player 선수가 다시 밀어 넣습니다! 골!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return '골! $player 선수가 수비를 제치고 직접 마무리합니다!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return '$player 선수의 환상적인 단독 돌파! 골!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player의 슛, 하지만 $keeper 골키퍼가 막아냅니다.';
   }
