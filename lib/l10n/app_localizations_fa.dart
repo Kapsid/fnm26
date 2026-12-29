@@ -25017,4 +25017,16 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'دو گروه هشت‌تیمی در چهار سطح (سیدهای ۱ و ۲، ۳ و ۴، ۵ و ۶، ۷ و ۸): هر تیم با یک حریف از هر سطح بازی می‌کند، در مجموع چهار بازی. چهار تیم اول هر گروه به یک‌چهارم نهایی می‌روند؛ دیدار رده‌بندی برگزار نمی‌شود.';
+
+  @override
+  String get rankingOwnTeam => 'تیم شما';
+
+  @override
+  String get rankingColWas => 'قبلی';
+
+  @override
+  String get rankingBiggestClimb => 'بیشترین صعود';
+
+  @override
+  String get rankingBiggestFall => 'بیشترین سقوط';
 }

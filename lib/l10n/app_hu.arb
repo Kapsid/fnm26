@@ -6328,5 +6328,9 @@
   "campaignSortLength": "Legrövidebbek elöl",
   "campaignContinueRun": "Folytatás",
   "campaignFiltersClear": "Szűrők törlése",
-  "campaignsAbout": "A kampányokról"
+  "campaignsAbout": "A kampányokról",
+  "rankingOwnTeam": "A te csapatod",
+  "rankingColWas": "Előbb",
+  "rankingBiggestClimb": "Legnagyobb emelkedés",
+  "rankingBiggestFall": "Legnagyobb esés"
 }

@@ -6328,5 +6328,9 @@
   "campaignSortLength": "Πρώτα οι συντομότερες",
   "campaignContinueRun": "Συνέχεια",
   "campaignFiltersClear": "Καθαρισμός φίλτρων",
-  "campaignsAbout": "Σχετικά με τις εκστρατείες"
+  "campaignsAbout": "Σχετικά με τις εκστρατείες",
+  "rankingOwnTeam": "Η ομάδα σου",
+  "rankingColWas": "Πριν",
+  "rankingBiggestClimb": "Μεγαλύτερη άνοδος",
+  "rankingBiggestFall": "Μεγαλύτερη πτώση"
 }

@@ -6328,5 +6328,9 @@
   "campaignSortLength": "Korteste først",
   "campaignContinueRun": "Fortsæt",
   "campaignFiltersClear": "Nulstil filtre",
-  "campaignsAbout": "Om kampagner"
+  "campaignsAbout": "Om kampagner",
+  "rankingOwnTeam": "Dit hold",
+  "rankingColWas": "Før",
+  "rankingBiggestClimb": "Største fremgang",
+  "rankingBiggestFall": "Største fald"
 }

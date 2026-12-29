@@ -38282,6 +38282,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Two groups of eight in four bands (pots 1 and 2, 3 and 4, 5 and 6, 7 and 8): each side plays one opponent from each band, four games. The top four of each group reach the quarter-finals; there is no third-place match.'**
   String get tourContBandsGroupsNote;
+
+  /// Ranking screen: small caption over the manager's own nation on its card.
+  ///
+  /// In en, this message translates to:
+  /// **'Your team'**
+  String get rankingOwnTeam;
+
+  /// Ranking table column title, very short: the place a nation held when the arrows' baseline was frozen.
+  ///
+  /// In en, this message translates to:
+  /// **'Was'**
+  String get rankingColWas;
+
+  /// Ranking screen: the nation that has climbed the most places.
+  ///
+  /// In en, this message translates to:
+  /// **'Biggest climb'**
+  String get rankingBiggestClimb;
+
+  /// Ranking screen: the nation that has dropped the most places.
+  ///
+  /// In en, this message translates to:
+  /// **'Biggest fall'**
+  String get rankingBiggestFall;
 }
 
 class _AppLocalizationsDelegate

@@ -25346,4 +25346,16 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Две группы по восемь команд в четырёх уровнях (корзины 1 и 2, 3 и 4, 5 и 6, 7 и 8): каждая команда играет с одним соперником из каждого уровня, всего четыре матча. Первые четыре команды каждой группы выходят в четвертьфинал; матча за третье место нет.';
+
+  @override
+  String get rankingOwnTeam => 'Твоя команда';
+
+  @override
+  String get rankingColWas => 'Было';
+
+  @override
+  String get rankingBiggestClimb => 'Лучший рост';
+
+  @override
+  String get rankingBiggestFall => 'Худшее падение';
 }

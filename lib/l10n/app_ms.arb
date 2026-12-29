@@ -6328,5 +6328,9 @@
   "campaignSortLength": "Terpendek dahulu",
   "campaignContinueRun": "Teruskan",
   "campaignFiltersClear": "Kosongkan penapis",
-  "campaignsAbout": "Tentang kempen"
+  "campaignsAbout": "Tentang kempen",
+  "rankingOwnTeam": "Pasukan anda",
+  "rankingColWas": "Dulu",
+  "rankingBiggestClimb": "Kenaikan terbesar",
+  "rankingBiggestFall": "Kejatuhan terbesar"
 }

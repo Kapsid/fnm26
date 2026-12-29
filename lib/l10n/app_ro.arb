@@ -6328,5 +6328,9 @@
   "campaignSortLength": "Cele mai scurte întâi",
   "campaignContinueRun": "Continuă",
   "campaignFiltersClear": "Șterge filtrele",
-  "campaignsAbout": "Despre campanii"
+  "campaignsAbout": "Despre campanii",
+  "rankingOwnTeam": "Echipa dvs.",
+  "rankingColWas": "Înainte",
+  "rankingBiggestClimb": "Cea mai mare urcare",
+  "rankingBiggestFall": "Cea mai mare cădere"
 }

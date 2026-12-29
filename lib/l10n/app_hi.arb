@@ -6328,5 +6328,9 @@
   "campaignSortLength": "सबसे छोटे पहले",
   "campaignContinueRun": "जारी रखें",
   "campaignFiltersClear": "फ़िल्टर हटाएँ",
-  "campaignsAbout": "अभियानों के बारे में"
+  "campaignsAbout": "अभियानों के बारे में",
+  "rankingOwnTeam": "आपकी टीम",
+  "rankingColWas": "पहले",
+  "rankingBiggestClimb": "सबसे बड़ी बढ़त",
+  "rankingBiggestFall": "सबसे बड़ी गिरावट"
 }

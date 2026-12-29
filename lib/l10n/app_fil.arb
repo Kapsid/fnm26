@@ -6328,5 +6328,9 @@
   "campaignSortLength": "Pinakamaikli muna",
   "campaignContinueRun": "Ituloy",
   "campaignFiltersClear": "I-clear ang mga filter",
-  "campaignsAbout": "Tungkol sa mga kampanya"
+  "campaignsAbout": "Tungkol sa mga kampanya",
+  "rankingOwnTeam": "Koponan mo",
+  "rankingColWas": "Dati",
+  "rankingBiggestClimb": "Pinakamalaking pag-akyat",
+  "rankingBiggestFall": "Pinakamalaking pagbaba"
 }

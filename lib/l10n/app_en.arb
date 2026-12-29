@@ -38779,5 +38779,21 @@
   "tourContBandsGroupsNote": "Two groups of eight in four bands (pots 1 and 2, 3 and 4, 5 and 6, 7 and 8): each side plays one opponent from each band, four games. The top four of each group reach the quarter-finals; there is no third-place match.",
   "@tourContBandsGroupsNote": {
     "description": "Cup screen group stage note for the North America Cup's 2027 shape: two groups of eight, four bands, four games, top four to the quarter-finals, no third-place match."
+  },
+  "rankingOwnTeam": "Your team",
+  "@rankingOwnTeam": {
+    "description": "Ranking screen: small caption over the manager's own nation on its card."
+  },
+  "rankingColWas": "Was",
+  "@rankingColWas": {
+    "description": "Ranking table column title, very short: the place a nation held when the arrows' baseline was frozen."
+  },
+  "rankingBiggestClimb": "Biggest climb",
+  "@rankingBiggestClimb": {
+    "description": "Ranking screen: the nation that has climbed the most places."
+  },
+  "rankingBiggestFall": "Biggest fall",
+  "@rankingBiggestFall": {
+    "description": "Ranking screen: the nation that has dropped the most places."
   }
 }

@@ -24948,4 +24948,16 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'चार स्तरों में आठ-आठ टीमों के दो ग्रुप (पॉट 1 और 2, 3 और 4, 5 और 6, 7 और 8): हर टीम हर स्तर से एक प्रतिद्वंद्वी से खेलती है, कुल चार मैच। हर ग्रुप की शीर्ष चार टीमें क्वार्टर-फ़ाइनल में पहुँचती हैं; तीसरे स्थान का मैच नहीं होता।';
+
+  @override
+  String get rankingOwnTeam => 'आपकी टीम';
+
+  @override
+  String get rankingColWas => 'पहले';
+
+  @override
+  String get rankingBiggestClimb => 'सबसे बड़ी बढ़त';
+
+  @override
+  String get rankingBiggestFall => 'सबसे बड़ी गिरावट';
 }

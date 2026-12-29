@@ -6328,5 +6328,9 @@
   "campaignSortLength": "Lyhimmät ensin",
   "campaignContinueRun": "Jatka",
   "campaignFiltersClear": "Tyhjennä suodattimet",
-  "campaignsAbout": "Tietoa kampanjoista"
+  "campaignsAbout": "Tietoa kampanjoista",
+  "rankingOwnTeam": "Sinun joukkueesi",
+  "rankingColWas": "Ennen",
+  "rankingBiggestClimb": "Suurin nousu",
+  "rankingBiggestFall": "Suurin pudotus"
 }

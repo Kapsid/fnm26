@@ -25179,4 +25179,16 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Dois grupos de oito em quatro níveis (potes 1 e 2, 3 e 4, 5 e 6, 7 e 8): cada seleção enfrenta um adversário de cada nível, quatro jogos. Os quatro primeiros de cada grupo vão às quartas de final; não há disputa de terceiro lugar.';
+
+  @override
+  String get rankingOwnTeam => 'Sua seleção';
+
+  @override
+  String get rankingColWas => 'Antes';
+
+  @override
+  String get rankingBiggestClimb => 'Maior subida';
+
+  @override
+  String get rankingBiggestFall => 'Maior queda';
 }

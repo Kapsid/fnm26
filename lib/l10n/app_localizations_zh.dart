@@ -24170,4 +24170,16 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       '两个八队小组，分为四个档次（第1和第2档、第3和第4档、第5和第6档、第7和第8档）：每队与每个档次的一支球队交手，共四场。各组前四名进入四分之一决赛；不设三四名决赛。';
+
+  @override
+  String get rankingOwnTeam => '你的球队';
+
+  @override
+  String get rankingColWas => '此前';
+
+  @override
+  String get rankingBiggestClimb => '最大升幅';
+
+  @override
+  String get rankingBiggestFall => '最大跌幅';
 }

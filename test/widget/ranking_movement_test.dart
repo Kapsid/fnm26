@@ -128,7 +128,7 @@ void main() {
     });
 
     // The dense row is 44 high: its flag must still come out round, on the
-    // manager's own row (with its tag) as on any other.
+    // manager's own row as on any other.
     for (final (movement, mine) in [(0, false), (-13, true)]) {
       testWidgets('the flag stays square at the row height ($movement)', (
         tester,
@@ -159,7 +159,7 @@ void main() {
           expectNothingCut(tester);
         });
 
-        testWidgets('the own row with its tag fits at $width in $locale', (
+        testWidgets('the own row fits at $width in $locale', (
           tester,
         ) async {
           await pumpAt(
@@ -168,8 +168,6 @@ void main() {
             width: width,
             locale: locale,
           );
-          final l = AppLocalizations.of(tester.element(find.byType(RankRow)));
-          expectWhole(find.text(l.rankingYourTeam), 'the your-team tag');
           expectWhole(find.text('1987'), 'the points');
           expectNothingCut(tester);
         });

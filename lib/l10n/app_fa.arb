@@ -6328,5 +6328,9 @@
   "campaignSortLength": "کوتاه‌ترین اول",
   "campaignContinueRun": "ادامه",
   "campaignFiltersClear": "پاک کردن فیلترها",
-  "campaignsAbout": "درباره ماموریت‌ها"
+  "campaignsAbout": "درباره ماموریت‌ها",
+  "rankingOwnTeam": "تیم شما",
+  "rankingColWas": "قبلی",
+  "rankingBiggestClimb": "بیشترین صعود",
+  "rankingBiggestFall": "بیشترین سقوط"
 }

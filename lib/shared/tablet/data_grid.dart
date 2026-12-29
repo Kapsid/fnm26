@@ -7,6 +7,7 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/shared/tablet/tablet_text.dart';
+import 'package:fnm/shared/widgets/silver_plate.dart';
 
 /// One column of a [DataGrid].
 class GridColumn<T> {
@@ -98,6 +99,7 @@ class DataGrid<T> extends StatefulWidget {
     this.rowsController,
     this.initialSortId,
     this.initialAscending = false,
+    this.isPlate,
     super.key,
   }) : assert(columnSets.length > 0, 'at least one column set');
 
@@ -134,6 +136,10 @@ class DataGrid<T> extends StatefulWidget {
 
   /// The direction of [initialSortId]'s order: false is high to low.
   final bool initialAscending;
+
+  /// The rows drawn on a silver plate under dark ink (the manager's own).
+  /// Cells that colour their own text choose an ink for it themselves.
+  final bool Function(T row)? isPlate;
 
   @override
   State<DataGrid<T>> createState() => _DataGridState<T>();
@@ -413,6 +419,7 @@ class _DataGridState<T> extends State<DataGrid<T>> {
               final row = rows[i];
               final selected =
                   widget.selected != null && row == widget.selected;
+              final plate = widget.isPlate?.call(row) ?? false;
               return Material(
                 color: selected
                     ? AppColors.surfaceContainerHighest
@@ -423,9 +430,10 @@ class _DataGridState<T> extends State<DataGrid<T>> {
                   onTap: widget.onSelect == null
                       ? null
                       : () => widget.onSelect!(row),
-                  child: Container(
+                  child: Ink(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     decoration: BoxDecoration(
+                      gradient: plate ? SilverPlate.gradient : null,
                       border: Border(
                         bottom: BorderSide(color: AppColors.divider),
                       ),
@@ -440,9 +448,13 @@ class _DataGridState<T> extends State<DataGrid<T>> {
                                   ? AlignmentDirectional.centerEnd
                                   : AlignmentDirectional.centerStart,
                               child: DefaultTextStyle.merge(
-                                style: c.numeric
-                                    ? TabletText.cellNumeric
-                                    : TabletText.cell,
+                                style:
+                                    (c.numeric
+                                            ? TabletText.cellNumeric
+                                            : TabletText.cell)
+                                        .copyWith(
+                                          color: plate ? SilverPlate.ink : null,
+                                        ),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 child: c.cell(row),

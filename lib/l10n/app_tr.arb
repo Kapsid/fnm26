@@ -6328,5 +6328,9 @@
   "campaignSortLength": "Önce en kısa",
   "campaignContinueRun": "Devam et",
   "campaignFiltersClear": "Filtreleri temizle",
-  "campaignsAbout": "Kampanyalar hakkında"
+  "campaignsAbout": "Kampanyalar hakkında",
+  "rankingOwnTeam": "Takımın",
+  "rankingColWas": "Önce",
+  "rankingBiggestClimb": "En büyük yükseliş",
+  "rankingBiggestFall": "En büyük düşüş"
 }

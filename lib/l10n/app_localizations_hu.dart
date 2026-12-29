@@ -24990,4 +24990,16 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Két nyolcas csoport négy szinten (1. és 2., 3. és 4., 5. és 6., 7. és 8. kalap): minden csapat minden szintről egy ellenféllel játszik, négy meccset. Csoportonként az első négy jut a negyeddöntőbe; bronzmérkőzés nincs.';
+
+  @override
+  String get rankingOwnTeam => 'A te csapatod';
+
+  @override
+  String get rankingColWas => 'Előbb';
+
+  @override
+  String get rankingBiggestClimb => 'Legnagyobb emelkedés';
+
+  @override
+  String get rankingBiggestFall => 'Legnagyobb esés';
 }

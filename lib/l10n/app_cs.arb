@@ -6328,5 +6328,9 @@
   "campaignSortLength": "Nejkratší",
   "campaignContinueRun": "Pokračovat",
   "campaignFiltersClear": "Zrušit filtry",
-  "campaignsAbout": "O kampaních"
+  "campaignsAbout": "O kampaních",
+  "rankingOwnTeam": "Váš tým",
+  "rankingColWas": "Dříve",
+  "rankingBiggestClimb": "Největší vzestup",
+  "rankingBiggestFall": "Největší pád"
 }

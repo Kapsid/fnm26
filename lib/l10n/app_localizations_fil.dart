@@ -25098,4 +25098,16 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Dalawang grupo ng walo sa apat na antas (pot 1 at 2, 3 at 4, 5 at 6, 7 at 8): bawat koponan ay may isang kalaban mula sa bawat antas, apat na laro. Ang nangungunang apat ng bawat grupo ay papasok sa quarter-finals; walang laban para sa ikatlong puwesto.';
+
+  @override
+  String get rankingOwnTeam => 'Koponan mo';
+
+  @override
+  String get rankingColWas => 'Dati';
+
+  @override
+  String get rankingBiggestClimb => 'Pinakamalaking pag-akyat';
+
+  @override
+  String get rankingBiggestFall => 'Pinakamalaking pagbaba';
 }

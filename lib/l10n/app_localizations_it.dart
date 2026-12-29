@@ -25166,4 +25166,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Due gironi da otto in quattro fasce (urne 1 e 2, 3 e 4, 5 e 6, 7 e 8): ogni squadra affronta un avversario per fascia, quattro partite. Le prime quattro di ogni girone vanno ai quarti di finale; non c’è la finale per il terzo posto.';
+
+  @override
+  String get rankingOwnTeam => 'La tua squadra';
+
+  @override
+  String get rankingColWas => 'Prima';
+
+  @override
+  String get rankingBiggestClimb => 'Salita più grande';
+
+  @override
+  String get rankingBiggestFall => 'Calo più grande';
 }
