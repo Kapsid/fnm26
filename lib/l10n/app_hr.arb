@@ -6328,5 +6328,9 @@
   "campaignSortLength": "Najkraće prvo",
   "campaignContinueRun": "Nastavi",
   "campaignFiltersClear": "Poništi filtre",
-  "campaignsAbout": "O kampanjama"
+  "campaignsAbout": "O kampanjama",
+  "rankingOwnTeam": "Tvoja momčad",
+  "rankingColWas": "Prije",
+  "rankingBiggestClimb": "Najveći uspon",
+  "rankingBiggestFall": "Najveći pad"
 }

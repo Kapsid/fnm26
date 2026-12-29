@@ -6328,5 +6328,9 @@
   "campaignSortLength": "Първо най-кратките",
   "campaignContinueRun": "Продължи",
   "campaignFiltersClear": "Изчисти филтрите",
-  "campaignsAbout": "За кампаниите"
+  "campaignsAbout": "За кампаниите",
+  "rankingOwnTeam": "Твоят отбор",
+  "rankingColWas": "Преди",
+  "rankingBiggestClimb": "Най-голямо изкачване",
+  "rankingBiggestFall": "Най-голям спад"
 }

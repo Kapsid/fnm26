@@ -6328,5 +6328,9 @@
   "campaignSortLength": "Kürzeste zuerst",
   "campaignContinueRun": "Weiterspielen",
   "campaignFiltersClear": "Filter zurücksetzen",
-  "campaignsAbout": "Über Kampagnen"
+  "campaignsAbout": "Über Kampagnen",
+  "rankingOwnTeam": "Ihr Team",
+  "rankingColWas": "Vorher",
+  "rankingBiggestClimb": "Größter Aufstieg",
+  "rankingBiggestFall": "Größter Absturz"
 }

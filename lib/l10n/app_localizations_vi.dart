@@ -24889,4 +24889,16 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Hai bảng tám đội chia thành bốn nhóm hạt giống (nhóm 1 và 2, 3 và 4, 5 và 6, 7 và 8): mỗi đội gặp một đối thủ từ mỗi nhóm, tổng cộng bốn trận. Bốn đội đứng đầu mỗi bảng vào tứ kết; không có trận tranh hạng ba.';
+
+  @override
+  String get rankingOwnTeam => 'Đội của bạn';
+
+  @override
+  String get rankingColWas => 'Trước';
+
+  @override
+  String get rankingBiggestClimb => 'Tăng nhiều nhất';
+
+  @override
+  String get rankingBiggestFall => 'Giảm nhiều nhất';
 }

@@ -25052,4 +25052,16 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'To grupper á otte i fire niveauer (lagkasse 1 og 2, 3 og 4, 5 og 6, 7 og 8): hvert hold møder én modstander fra hvert niveau, fire kampe. De fire bedste i hver gruppe går videre til kvartfinalerne; der spilles ingen bronzekamp.';
+
+  @override
+  String get rankingOwnTeam => 'Dit hold';
+
+  @override
+  String get rankingColWas => 'Før';
+
+  @override
+  String get rankingBiggestClimb => 'Største fremgang';
+
+  @override
+  String get rankingBiggestFall => 'Største fald';
 }

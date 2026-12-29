@@ -25093,4 +25093,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Two groups of eight in four bands (pots 1 and 2, 3 and 4, 5 and 6, 7 and 8): each side plays one opponent from each band, four games. The top four of each group reach the quarter-finals; there is no third-place match.';
+
+  @override
+  String get rankingOwnTeam => 'Your team';
+
+  @override
+  String get rankingColWas => 'Was';
+
+  @override
+  String get rankingBiggestClimb => 'Biggest climb';
+
+  @override
+  String get rankingBiggestFall => 'Biggest fall';
 }

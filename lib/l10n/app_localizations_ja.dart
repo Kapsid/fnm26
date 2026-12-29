@@ -24194,4 +24194,16 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       '8チームずつ2グループ、4つのバンド（ポット1と2、3と4、5と6、7と8）：各チームは各バンドから1チームずつと対戦し、計4試合。各グループ上位4チームが準々決勝へ進みます。3位決定戦はありません。';
+
+  @override
+  String get rankingOwnTeam => '自国';
+
+  @override
+  String get rankingColWas => '以前';
+
+  @override
+  String get rankingBiggestClimb => '最大の上昇';
+
+  @override
+  String get rankingBiggestFall => '最大の下降';
 }

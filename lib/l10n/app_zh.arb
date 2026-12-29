@@ -6328,5 +6328,9 @@
   "campaignSortLength": "最短优先",
   "campaignContinueRun": "继续",
   "campaignFiltersClear": "清除筛选",
-  "campaignsAbout": "关于挑战征程"
+  "campaignsAbout": "关于挑战征程",
+  "rankingOwnTeam": "你的球队",
+  "rankingColWas": "此前",
+  "rankingBiggestClimb": "最大升幅",
+  "rankingBiggestFall": "最大跌幅"
 }

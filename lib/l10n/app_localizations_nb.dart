@@ -25035,4 +25035,16 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'To grupper på åtte i fire nivåer (seedingpotte 1 og 2, 3 og 4, 5 og 6, 7 og 8): hvert lag møter én motstander fra hvert nivå, fire kamper. De fire beste i hver gruppe går til kvartfinale; det spilles ingen bronsefinale.';
+
+  @override
+  String get rankingOwnTeam => 'Ditt lag';
+
+  @override
+  String get rankingColWas => 'Før';
+
+  @override
+  String get rankingBiggestClimb => 'Største klatring';
+
+  @override
+  String get rankingBiggestFall => 'Største fall';
 }

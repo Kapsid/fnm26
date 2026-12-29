@@ -6328,5 +6328,9 @@
   "campaignSortLength": "Más cortas primero",
   "campaignContinueRun": "Continuar",
   "campaignFiltersClear": "Quitar filtros",
-  "campaignsAbout": "Sobre las campañas"
+  "campaignsAbout": "Sobre las campañas",
+  "rankingOwnTeam": "Tu equipo",
+  "rankingColWas": "Antes",
+  "rankingBiggestClimb": "Mayor subida",
+  "rankingBiggestFall": "Mayor caída"
 }

@@ -6328,5 +6328,9 @@
   "campaignSortLength": "Ngắn nhất trước",
   "campaignContinueRun": "Tiếp tục",
   "campaignFiltersClear": "Xóa bộ lọc",
-  "campaignsAbout": "Về chiến dịch"
+  "campaignsAbout": "Về chiến dịch",
+  "rankingOwnTeam": "Đội của bạn",
+  "rankingColWas": "Trước",
+  "rankingBiggestClimb": "Tăng nhiều nhất",
+  "rankingBiggestFall": "Giảm nhiều nhất"
 }

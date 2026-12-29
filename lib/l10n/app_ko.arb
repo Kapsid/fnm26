@@ -6328,5 +6328,9 @@
   "campaignSortLength": "짧은 순",
   "campaignContinueRun": "계속하기",
   "campaignFiltersClear": "필터 지우기",
-  "campaignsAbout": "캠페인 소개"
+  "campaignsAbout": "캠페인 소개",
+  "rankingOwnTeam": "우리 팀",
+  "rankingColWas": "이전",
+  "rankingBiggestClimb": "최대 상승",
+  "rankingBiggestFall": "최대 하락"
 }

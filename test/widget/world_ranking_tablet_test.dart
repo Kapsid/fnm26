@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
-import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
@@ -42,7 +41,9 @@ void main() {
       expect(find.byType(PhoneWidthFrame), findsNothing);
       expect(find.byType(AppBottomNav), findsNothing);
       expect(_grid, findsOneWidget);
-      // The phone's "your team" card sits over the table here too.
+      // Every column whole: the table never scrolls sideways.
+      expect(find.byKey(DataGrid.scrollKey), findsNothing);
+      // The phone's silver plate sits over the picked nation, beside the grid.
       expect(find.byKey(WorldRankingScreen.teamCardKey), findsOneWidget);
       expect(
         tester.widget<NationView>(find.byType(NationView)).nationId,
@@ -50,20 +51,21 @@ void main() {
       );
       expect(
         tester.getCenter(_grid).dx,
-        lessThan(tester.getCenter(find.byType(NationView)).dx),
+        greaterThan(tester.getCenter(find.byType(NationView)).dx),
       );
       await tester.pumpWidget(const SizedBox());
     });
   }
 
   for (final size in const [Size(1080, 810), Size(1366, 1024)]) {
-    testWidgets('a narrow right-aligned rank, the move in its own column clear '
-        'of the nation, and its baseline a tooltip at $size', (tester) async {
+    testWidgets('a narrow right-aligned rank, the move in its own column after '
+        'the nation, and its baseline a tooltip at $size', (tester) async {
       final save = await _open(tester, size);
       // No sentence over the table: the Move header carries it.
       expect(find.byType(RankMovementHeader), findsNothing);
       expect(find.text(enL.rankingSinceCycleStart), findsNothing);
-      expect(find.byTooltip(enL.rankingSinceCycleStart), findsOneWidget);
+      // (So does Was, the place the move is counted from.)
+      expect(find.byTooltip(enL.rankingSinceCycleStart), findsNWidgets(2));
 
       final grid = tester.widget<DataGrid<Nation>>(_grid);
       final first = grid.rows.first;
@@ -74,7 +76,7 @@ void main() {
         matching: find.byType(InkWell),
       );
       final place = tester.getRect(
-        find.descendant(of: rowFinder.first, matching: find.text('1')),
+        find.descendant(of: rowFinder.first, matching: find.text('1')).first,
       );
       final rankCell = tester.getRect(
         find
@@ -89,51 +91,29 @@ void main() {
       );
       expect(rankCell.width, lessThanOrEqualTo(48));
       expect((place.right - rankCell.right).abs(), lessThan(2));
-      // The movement stands clear of the nation's flag.
+      // The nation reads first, then its movement.
       final move = tester.getRect(
         find.descendant(
           of: rowFinder.first,
-          matching: find.byType(RankMovementInline),
+          matching: find.byType(RankMovement),
         ),
       );
       final flag = tester.getRect(
         find.descendant(of: rowFinder.first, matching: find.byType(FlagDisc)),
       );
-      expect(flag.left - move.right, greaterThanOrEqualTo(16));
+      expect(move.left, greaterThan(flag.right));
       expect(save.nationId, isNonZero);
       await tester.pumpWidget(const SizedBox());
     });
   }
 
-  testWidgets('the movement reads on one line, coloured by direction', (
+  testWidgets("the manager's row is the silver plate, no other", (
     tester,
   ) async {
-    await tester.pumpWidget(
-      const Directionality(
-        textDirection: TextDirection.ltr,
-        child: Column(
-          children: [
-            RankMovementInline(3),
-            RankMovementInline(-12),
-            RankMovementInline(0),
-          ],
-        ),
-      ),
-    );
-    final up = tester.widget<Text>(find.text('3'));
-    final down = tester.widget<Text>(find.text('12'));
-    expect(up.style?.color, AppColors.up);
-    expect(down.style?.color, AppColors.down);
-    expect(find.byIcon(Icons.arrow_drop_up), findsOneWidget);
-    expect(find.byIcon(Icons.arrow_drop_down), findsOneWidget);
-    expect(find.byIcon(Icons.remove), findsOneWidget);
-    // Arrow and figure side by side, not stacked.
-    expect(
-      (tester.getCenter(find.byIcon(Icons.arrow_drop_up)).dy -
-              tester.getCenter(find.text('3')).dy)
-          .abs(),
-      lessThan(2),
-    );
+    final save = await _open(tester, kTabletSize);
+    final grid = tester.widget<DataGrid<Nation>>(_grid);
+    expect(grid.rows.where(grid.isPlate!).map((n) => n.id), [save.nationId]);
+    await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('picking a row puts that nation in the pane', (tester) async {
@@ -177,10 +157,8 @@ void main() {
   testWidgets('a region chip narrows the grid', (tester) async {
     await _open(tester, kTabletSize);
     // The chips come before the grid in the tree, and scroll sideways: Asia
-    // sits past the edge of the 58% master column.
-    final chip = find
-        .text(confederationLabel(enL, Confederation.asia).toUpperCase())
-        .first;
+    // sits past the edge of the table's column.
+    final chip = find.text(confederationLabel(enL, Confederation.asia)).first;
     await tester.ensureVisible(chip);
     await tester.pump();
     await tester.tap(chip);

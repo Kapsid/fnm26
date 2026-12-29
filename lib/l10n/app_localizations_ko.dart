@@ -24266,4 +24266,16 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       '8개 팀씩 두 조, 네 개의 밴드(포트 1과 2, 3과 4, 5와 6, 7과 8): 각 팀은 밴드마다 한 팀씩 상대해 모두 네 경기를 치릅니다. 각 조 상위 네 팀이 8강에 오르며, 3위 결정전은 없습니다.';
+
+  @override
+  String get rankingOwnTeam => '우리 팀';
+
+  @override
+  String get rankingColWas => '이전';
+
+  @override
+  String get rankingBiggestClimb => '최대 상승';
+
+  @override
+  String get rankingBiggestFall => '최대 하락';
 }

@@ -25525,4 +25525,16 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Dve osemčlenné skupiny v štyroch úrovniach (koše 1 a 2, 3 a 4, 5 a 6, 7 a 8): každý tím hrá s jedným súperom z každej úrovne, štyri zápasy. Prvé štyri tímy z každej skupiny postupujú do štvrťfinále; zápas o tretie miesto sa nehrá.';
+
+  @override
+  String get rankingOwnTeam => 'Váš tím';
+
+  @override
+  String get rankingColWas => 'Predtým';
+
+  @override
+  String get rankingBiggestClimb => 'Najväčší vzostup';
+
+  @override
+  String get rankingBiggestFall => 'Najväčší pád';
 }

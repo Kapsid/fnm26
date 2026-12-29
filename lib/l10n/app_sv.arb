@@ -6328,5 +6328,9 @@
   "campaignSortLength": "Kortaste först",
   "campaignContinueRun": "Fortsätt",
   "campaignFiltersClear": "Rensa filter",
-  "campaignsAbout": "Om kampanjer"
+  "campaignsAbout": "Om kampanjer",
+  "rankingOwnTeam": "Ditt lag",
+  "rankingColWas": "Förut",
+  "rankingBiggestClimb": "Största klättring",
+  "rankingBiggestFall": "Största fall"
 }

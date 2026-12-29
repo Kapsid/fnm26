@@ -25127,4 +25127,16 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Две групи по осем в четири нива (урни 1 и 2, 3 и 4, 5 и 6, 7 и 8): всеки отбор играе с по един съперник от всяко ниво, четири мача. Първите четири от всяка група отиват на четвъртфинал; мач за третото място няма.';
+
+  @override
+  String get rankingOwnTeam => 'Твоят отбор';
+
+  @override
+  String get rankingColWas => 'Преди';
+
+  @override
+  String get rankingBiggestClimb => 'Най-голямо изкачване';
+
+  @override
+  String get rankingBiggestFall => 'Най-голям спад';
 }

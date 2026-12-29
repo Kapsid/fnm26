@@ -24959,4 +24959,16 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Dört seviyeli ikişer sekizli grup (torba 1 ve 2, 3 ve 4, 5 ve 6, 7 ve 8): her takım her seviyeden bir rakiple oynar, toplam dört maç. Her grubun ilk dördü çeyrek finale çıkar; üçüncülük maçı yoktur.';
+
+  @override
+  String get rankingOwnTeam => 'Takımın';
+
+  @override
+  String get rankingColWas => 'Önce';
+
+  @override
+  String get rankingBiggestClimb => 'En büyük yükseliş';
+
+  @override
+  String get rankingBiggestFall => 'En büyük düşüş';
 }

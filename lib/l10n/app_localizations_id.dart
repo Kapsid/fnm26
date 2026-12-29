@@ -24947,4 +24947,16 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Dua grup berisi delapan dalam empat tingkat (pot 1 dan 2, 3 dan 4, 5 dan 6, 7 dan 8): setiap tim melawan satu lawan dari setiap tingkat, empat laga. Empat teratas tiap grup lolos ke perempat final; tidak ada laga perebutan tempat ketiga.';
+
+  @override
+  String get rankingOwnTeam => 'Tim Anda';
+
+  @override
+  String get rankingColWas => 'Dulu';
+
+  @override
+  String get rankingBiggestClimb => 'Kenaikan terbesar';
+
+  @override
+  String get rankingBiggestFall => 'Penurunan terbesar';
 }

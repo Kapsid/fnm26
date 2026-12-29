@@ -6328,5 +6328,9 @@
   "campaignSortLength": "短い順",
   "campaignContinueRun": "続ける",
   "campaignFiltersClear": "フィルターをクリア",
-  "campaignsAbout": "キャンペーンについて"
+  "campaignsAbout": "キャンペーンについて",
+  "rankingOwnTeam": "自国",
+  "rankingColWas": "以前",
+  "rankingBiggestClimb": "最大の上昇",
+  "rankingBiggestFall": "最大の下降"
 }

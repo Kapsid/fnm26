@@ -25130,4 +25130,16 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Kaksi kahdeksan joukkueen lohkoa neljällä tasolla (korit 1 ja 2, 3 ja 4, 5 ja 6, 7 ja 8): jokainen joukkue kohtaa yhden vastustajan kultakin tasolta, neljä ottelua. Kunkin lohkon neljä parasta etenee puolivälieriin; pronssiottelua ei pelata.';
+
+  @override
+  String get rankingOwnTeam => 'Sinun joukkueesi';
+
+  @override
+  String get rankingColWas => 'Ennen';
+
+  @override
+  String get rankingBiggestClimb => 'Suurin nousu';
+
+  @override
+  String get rankingBiggestFall => 'Suurin pudotus';
 }

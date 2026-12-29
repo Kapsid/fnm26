@@ -6328,5 +6328,9 @@
   "campaignSortLength": "สั้นสุดก่อน",
   "campaignContinueRun": "เล่นต่อ",
   "campaignFiltersClear": "ล้างตัวกรอง",
-  "campaignsAbout": "เกี่ยวกับแคมเปญ"
+  "campaignsAbout": "เกี่ยวกับแคมเปญ",
+  "rankingOwnTeam": "ทีมของคุณ",
+  "rankingColWas": "เดิม",
+  "rankingBiggestClimb": "ขึ้นมากที่สุด",
+  "rankingBiggestFall": "ตกมากที่สุด"
 }

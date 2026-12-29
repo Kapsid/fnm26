@@ -25504,4 +25504,16 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Două grupe de opt în patru niveluri (urnele 1 și 2, 3 și 4, 5 și 6, 7 și 8): fiecare echipă joacă cu un adversar din fiecare nivel, patru meciuri. Primele patru din fiecare grupă merg în sferturi; nu există finală mică.';
+
+  @override
+  String get rankingOwnTeam => 'Echipa dvs.';
+
+  @override
+  String get rankingColWas => 'Înainte';
+
+  @override
+  String get rankingBiggestClimb => 'Cea mai mare urcare';
+
+  @override
+  String get rankingBiggestFall => 'Cea mai mare cădere';
 }

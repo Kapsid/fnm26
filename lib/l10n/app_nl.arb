@@ -6328,5 +6328,9 @@
   "campaignSortLength": "Kortste eerst",
   "campaignContinueRun": "Doorgaan",
   "campaignFiltersClear": "Filters wissen",
-  "campaignsAbout": "Over campagnes"
+  "campaignsAbout": "Over campagnes",
+  "rankingOwnTeam": "Jouw team",
+  "rankingColWas": "Eerst",
+  "rankingBiggestClimb": "Grootste stijging",
+  "rankingBiggestFall": "Grootste daling"
 }

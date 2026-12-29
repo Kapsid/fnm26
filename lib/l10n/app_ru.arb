@@ -6328,5 +6328,9 @@
   "campaignSortLength": "Сначала короткие",
   "campaignContinueRun": "Продолжить",
   "campaignFiltersClear": "Сбросить фильтры",
-  "campaignsAbout": "О кампаниях"
+  "campaignsAbout": "О кампаниях",
+  "rankingOwnTeam": "Твоя команда",
+  "rankingColWas": "Было",
+  "rankingBiggestClimb": "Лучший рост",
+  "rankingBiggestFall": "Худшее падение"
 }

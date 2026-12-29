@@ -25387,4 +25387,16 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'مجموعتان من ثمانية منتخبات في أربعة مستويات (الوعاءان 1 و2، و3 و4، و5 و6، و7 و8): يلعب كل منتخب مع منافس واحد من كل مستوى، أي أربع مباريات. يتأهل أول أربعة من كل مجموعة إلى ربع النهائي، ولا توجد مباراة على المركز الثالث.';
+
+  @override
+  String get rankingOwnTeam => 'فريقك';
+
+  @override
+  String get rankingColWas => 'السابق';
+
+  @override
+  String get rankingBiggestClimb => 'أكبر صعود';
+
+  @override
+  String get rankingBiggestFall => 'أكبر هبوط';
 }
