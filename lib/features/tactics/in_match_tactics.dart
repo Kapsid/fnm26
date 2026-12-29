@@ -92,8 +92,11 @@ abstract final class InMatchTacticsKeys {
   /// The substitution box a tap on a man (or an empty place) opens.
   static const Key subBox = Key('inMatchTactics.subBox');
 
-  /// The button at the top of [subBox] that opens the man's own sheet.
+  /// The button in [subBox] that opens the man's own sheet.
   static const Key subBoxDetails = Key('inMatchTactics.subBox.details');
+
+  /// The cross of [subBox]: closes it with nobody changed.
+  static const Key subBoxClose = Key('inMatchTactics.subBox.close');
 }
 
 /// Opens the full in-match tactics editor (shape, XI, subs and instructions) as
@@ -1781,7 +1784,7 @@ class _InMatchTacticsEditorState extends State<_InMatchTacticsEditor> {
     final picked = await showAdaptiveSheet<int>(
       context: over,
       backgroundColor: AppColors.surfaceContainer,
-      isScrollControlled: true,
+      window: true,
       builder: (sheetContext) => _SlotPickerSheet(
         choices: () => _slotChoices(slot, l),
         details: occupant != null
@@ -1907,34 +1910,31 @@ class _InMatchTacticsEditorState extends State<_InMatchTacticsEditor> {
       // never said: whether he may come on at all.
       // The "On" mark rides on the age line, not beside the rating: there it
       // took the room the name needed.
-      subtitle: Row(
+      // The line wraps: the tags go under it on a narrow phone.
+      subtitle: Wrap(
+        spacing: AppSpacing.sm,
+        runSpacing: 2,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Flexible(
-            child: Text(
-              standing.note == null
-                  ? l.tacticsAgeOnly(p.age)
-                  : '${l.tacticsAgeOnly(p.age)} · ${standing.note}',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTypography.labelSmall.copyWith(
-                color: standing.note == null
-                    ? AppColors.onSurfaceVariant
-                    : standing.color,
-              ),
+          Text(
+            standing.note == null
+                ? l.tacticsAgeOnly(p.age)
+                : '${l.tacticsAgeOnly(p.age)} · ${standing.note}',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTypography.labelSmall.copyWith(
+              color: standing.note == null
+                  ? AppColors.onSurfaceVariant
+                  : standing.color,
             ),
           ),
           // This place is one of his secondary positions.
-          if (PositionFit.secondaryAt(p, position) != null) ...[
-            const SizedBox(width: AppSpacing.sm),
+          if (PositionFit.secondaryAt(p, position) != null)
             TacticalChip(
               l.tacticsSecondBadge,
               key: SecondaryTag.secondBadgeKey(p.id),
             ),
-          ],
-          if (onPitch.contains(p.id)) ...[
-            const SizedBox(width: AppSpacing.sm),
-            TacticalChip(l.tacticsOn),
-          ],
+          if (onPitch.contains(p.id)) TacticalChip(l.tacticsOn),
         ],
       ),
       trailing: Row(
@@ -2008,6 +2008,43 @@ class _SlotPickerSheet extends StatefulWidget {
 class _SlotPickerSheetState extends State<_SlotPickerSheet> {
   _SquadTab _tab = _SquadTab.suitable;
 
+  /// The men under [tab], or a line saying there are none.
+  Widget _list(AppLocalizations l, _SlotChoices c, _SquadTab tab) {
+    final men = switch (tab) {
+      _SquadTab.suitable => c.suitable,
+      _SquadTab.onPitch => c.onPitch,
+      _SquadTab.other => c.other,
+    };
+    final note = tab == _SquadTab.suitable ? c.noFitNote : null;
+    if (men.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+        child: Text(
+          tab == _SquadTab.other ? l.tacticsNobodyElse : l.tacticsNoSubs,
+          style: AppTypography.bodySmall.copyWith(
+            color: AppColors.onSurfaceVariant,
+          ),
+        ),
+      );
+    }
+    return ListView(
+      shrinkWrap: true,
+      children: [
+        if (note != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+            child: Text(
+              note,
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.onSurfaceVariant,
+              ),
+            ),
+          ),
+        for (final p in men) c.row(context, p),
+      ],
+    );
+  }
+
   Future<void> _openDetails() async {
     await widget.details!.open(context);
     // His place may have moved under the box: re-read what it lists.
@@ -2019,11 +2056,6 @@ class _SlotPickerSheetState extends State<_SlotPickerSheet> {
     final l = AppLocalizations.of(context);
     final c = widget.choices();
     final details = widget.details;
-    final shown = switch (_tab) {
-      _SquadTab.suitable => c.suitable,
-      _SquadTab.onPitch => c.onPitch,
-      _SquadTab.other => c.other,
-    };
     return SafeArea(
       key: InMatchTacticsKeys.subBox,
       top: false,
@@ -2033,18 +2065,35 @@ class _SlotPickerSheetState extends State<_SlotPickerSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // His own sheet, first thing in the box: in a match a tap on a
-            // man opens the change, and setting him up is one tap further.
-            if (details != null) ...[
-              _DetailsButton(player: details.player, onTap: _openDetails),
-              const SizedBox(height: AppSpacing.md),
-            ],
-            Text(
-              c.title,
-              style: AppTypography.labelMedium.copyWith(
-                color: AppColors.primary,
-              ),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    c.title,
+                    style: AppTypography.labelMedium.copyWith(
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  key: InMatchTacticsKeys.subBoxClose,
+                  tooltip: MaterialLocalizations.of(
+                    context,
+                  ).closeButtonTooltip,
+                  icon: const Icon(
+                    Icons.close,
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                  onPressed: () => Navigator.of(context).pop(),
+                ),
+              ],
             ),
+            // His own sheet, over the lists: in a match a tap on a man opens
+            // the change, and setting him up is one tap further.
+            if (details != null) ...[
+              const SizedBox(height: AppSpacing.xs),
+              _DetailsButton(player: details.player, onTap: _openDetails),
+            ],
             _SquadTabs(
               tab: _tab,
               suitableLabel: l.tacticsTabSuitable,
@@ -2057,35 +2106,13 @@ class _SlotPickerSheetState extends State<_SlotPickerSheet> {
               onSelected: (t) => setState(() => _tab = t),
             ),
             const SizedBox(height: AppSpacing.sm),
-            if (_tab == _SquadTab.suitable && c.noFitNote != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-                child: Text(
-                  c.noFitNote!,
-                  style: AppTypography.labelSmall.copyWith(
-                    color: AppColors.onSurfaceVariant,
-                  ),
-                ),
-              ),
+            // All three lists are laid out, so the window keeps the height
+            // of the longest and its tabs stay put under the finger.
             Flexible(
-              child: shown.isEmpty
-                  ? Padding(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: AppSpacing.md,
-                      ),
-                      child: Text(
-                        _tab == _SquadTab.other
-                            ? l.tacticsNobodyElse
-                            : l.tacticsNoSubs,
-                        style: AppTypography.bodySmall.copyWith(
-                          color: AppColors.onSurfaceVariant,
-                        ),
-                      ),
-                    )
-                  : ListView(
-                      shrinkWrap: true,
-                      children: [for (final p in shown) c.row(context, p)],
-                    ),
+              child: IndexedStack(
+                index: _tab.index,
+                children: [for (final t in _SquadTab.values) _list(l, c, t)],
+              ),
             ),
           ],
         ),

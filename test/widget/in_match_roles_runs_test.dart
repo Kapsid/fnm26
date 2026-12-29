@@ -140,6 +140,36 @@ void main() {
     expect(outcome.result!.switches.bySlot[5], PlayerPosition.lw);
   });
 
+  for (final size in [const Size(390, 844), const Size(320, 568)]) {
+    testWidgets('the box is a window that keeps its place at $size', (
+      tester,
+    ) async {
+      await openEditor(tester, size: size);
+      final disc = find.byKey(const ValueKey('pitchDisc9'));
+      await tester.ensureVisible(disc);
+      await tester.pumpAndSettle();
+      await tester.tap(disc);
+      await tester.pumpAndSettle();
+      final box = find.byKey(InMatchTacticsKeys.subBox);
+      expect(
+        find.ancestor(of: box, matching: find.byType(Dialog)),
+        findsOneWidget,
+      );
+      final rect = tester.getRect(box);
+      expect(rect.center.dy, closeTo(size.height / 2, 2));
+      // Another tab: the window does not resize under the finger.
+      for (final tab in [enL.tacticsTabOnPitch, enL.tacticsTabOtherPositions]) {
+        await tester.tap(find.descendant(of: box, matching: find.text(tab)));
+        await tester.pumpAndSettle();
+        expect(tester.getRect(box), rect);
+      }
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.byKey(InMatchTacticsKeys.subBoxClose));
+      await tester.pumpAndSettle();
+      expect(box, findsNothing);
+    });
+  }
+
   testWidgets('a pick in the box brings a man on through the sub rules', (
     tester,
   ) async {
