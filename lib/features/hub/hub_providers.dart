@@ -199,6 +199,7 @@ import 'package:fnm/features/tournaments/nations_cup_draw_providers.dart'
     show nationsCupDrawKind;
 import 'package:fnm/features/tournaments/nations_cup_providers.dart';
 import 'package:fnm/features/tournaments/playoff_paths.dart';
+import 'package:fnm/features/tournaments/summer_games_providers.dart';
 import 'package:fnm/features/tournaments/tournaments_providers.dart';
 import 'package:fnm/features/tournaments/wc_host_berths.dart';
 import 'package:fnm/features/tournaments/wc_host_theme.dart';
@@ -1304,7 +1305,7 @@ class SeasonService implements LiveMatchSeason {
   Future<void> _serveYouthInjuries(int careerId, int nationId) async {
     if (!_carryYouthInjuries) return;
     final db = _ref.read(appDatabaseProvider);
-    for (final level in [TeamLevel.u21, TeamLevel.u19]) {
+    for (final level in [TeamLevel.u21, TeamLevel.u19, TeamLevel.u23]) {
       await DriftAbsenceRepository(
         db,
         team: TeamId.of(nationId, level),
@@ -4030,7 +4031,9 @@ class SeasonService implements LiveMatchSeason {
       // played some and moved the clock past others, and the hub keeps both
       // alive, so they were never read again ("in -67 days").
       ..invalidate(youthPendingMatchProvider)
-      ..invalidate(youthWindowProvider);
+      ..invalidate(youthWindowProvider)
+      // His Summer Games on the hub, for the same reason.
+      ..invalidate(summerGamesViewProvider);
     _invalidateCompetitionViews();
   }
 

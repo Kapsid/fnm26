@@ -61,6 +61,30 @@ class YouthMatch {
 
   bool get played => homeScore != null && awayScore != null;
 
+  /// This match with the score it ended on.
+  YouthMatch withScore({
+    required int home,
+    required int away,
+    int? homePens,
+    int? awayPens,
+  }) => YouthMatch(
+    id: id,
+    edition: edition,
+    stage: stage,
+    group: group,
+    matchday: matchday,
+    date: date,
+    home: this.home,
+    away: this.away,
+    homeScore: home,
+    awayScore: away,
+    homePens: homePens,
+    awayPens: awayPens,
+    playedBy: playedBy,
+    takeOver: takeOver,
+    report: report,
+  );
+
   bool involves(int teamId) => home == teamId || away == teamId;
 
   /// The winner of a played knockout tie (penalties included); null for a

@@ -14,6 +14,7 @@ import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/match_stage.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/team_id.dart';
+import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/features/hub/hub_event_button.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
@@ -22,6 +23,7 @@ import 'package:fnm/features/squad/youth_competition_cards.dart'
     show youthEditionLabel, youthEditionShortLabel;
 import 'package:fnm/features/squad/youth_competition_providers.dart'
     show youthPendingMatchProvider;
+import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet_text.dart';
 import 'package:fnm/shared/widgets/flag_disc.dart';
@@ -268,9 +270,7 @@ class _YouthNextChip extends StatelessWidget {
     final mine = TeamId.nationOf(match.home) == hub.career.nationId
         ? match.home
         : match.away;
-    final side = TeamId.levelOf(mine) == TeamLevel.u19
-        ? l.teamU19Label
-        : l.teamU21Label;
+    final side = teamLevelLabel(l, TeamId.levelOf(mine));
     String name(int team) =>
         hub.nations[TeamId.nationOf(team)]?.name ?? l.hubUnknown;
     final teams =
@@ -287,7 +287,10 @@ class _YouthNextChip extends StatelessWidget {
       tail: '  $full, $day',
       // The side's level is already before the teams: the championship's
       // short name ("Continental Championship 2027") where room is short.
-      shortTail: '  ${youthEditionShortLabel(l, match.edition)}, $day',
+      // The Summer Games have no shorter one: the bar already says the day.
+      shortTail: match.edition.kind == YouthCompKind.summerGames
+          ? '  ${l.compSummerGames}'
+          : '  ${youthEditionShortLabel(l, match.edition)}, $day',
       tooltip: '$side $teams, $full, $day',
     );
   }

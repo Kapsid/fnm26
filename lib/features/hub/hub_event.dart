@@ -64,8 +64,6 @@ import 'package:fnm/features/squad/camp_scandal_providers.dart';
 import 'package:fnm/features/squad/grievance_providers.dart';
 import 'package:fnm/features/squad/injury_cover_providers.dart';
 import 'package:fnm/features/squad/training_camp_providers.dart';
-import 'package:fnm/features/squad/youth_competition_cards.dart'
-    show youthEditionLabel;
 import 'package:fnm/features/squad/youth_competition_providers.dart'
     show youthPendingMatchProvider;
 import 'package:fnm/features/squad/youth_identity.dart';
@@ -769,7 +767,8 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
         route:
             '${Routes.youthMatchPreview}?careerId=$careerId'
             '&fixtureId=${youth.id}',
-        subtitle: youthEditionLabel(l, youth.edition),
+        // No subtitle: the match's own card, right under the button, names
+        // the championship (owner, 2026-12-29).
         youthLevel: level,
       );
     }
