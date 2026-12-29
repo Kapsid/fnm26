@@ -34,6 +34,11 @@ bool sheetIsDialog(BuildContext context) => context.isTabletWindow;
 /// the screen from the shell navigator. And pop BEFORE navigating (go/push)
 /// from inside sheet content, or the new page lands underneath the dialog.
 ///
+/// [window] shows a centred dialog on a phone too (for a list the manager
+/// works in, such as the slot picker). There it stays on the screen's own
+/// navigator, as a phone's sheet does, so a page pushed from it opens over it
+/// and comes back to it.
+///
 /// Deliberate: a 600-999 wide tablet window shows the phone layouts but still
 /// gets dialog sheets (see [sheetIsDialog]), so those windows also need the
 /// pop-before-navigate rule.
@@ -47,8 +52,10 @@ Future<T?> showAdaptiveSheet<T>({
   bool? showDragHandle,
   bool useSafeArea = false,
   ShapeBorder? shape,
+  bool window = false,
 }) {
-  if (!sheetIsDialog(context)) {
+  final tablet = sheetIsDialog(context);
+  if (!tablet && !window) {
     return showModalBottomSheet<T>(
       context: context,
       builder: (_) => SheetBottomSafeArea(child: Builder(builder: builder)),
@@ -64,15 +71,21 @@ Future<T?> showAdaptiveSheet<T>({
   return showDialog<T>(
     context: context,
     barrierDismissible: isDismissible,
+    useRootNavigator: tablet,
     builder: (dialogContext) {
       final size = MediaQuery.sizeOf(dialogContext);
       final height = size.height;
       // A definite width: sheet content is built for a full-width sheet and
       // would shrink to its content inside a loose dialog.
-      final width = math.min<double>(560, size.width - 2 * AppSpacing.xl);
+      // A phone has no width to spare: the names in a list need it.
+      final side = tablet ? AppSpacing.xl : AppSpacing.md;
+      final width = math.min<double>(560, size.width - 2 * side);
       return Dialog(
         backgroundColor: backgroundColor ?? AppColors.surfaceContainer,
-        insetPadding: const EdgeInsets.all(AppSpacing.xl),
+        insetPadding: EdgeInsets.symmetric(
+          horizontal: side,
+          vertical: tablet ? AppSpacing.xl : AppSpacing.lg,
+        ),
         shape: const RoundedRectangleBorder(borderRadius: AppRadii.lgAll),
         clipBehavior: Clip.antiAlias,
         child: ConstrainedBox(

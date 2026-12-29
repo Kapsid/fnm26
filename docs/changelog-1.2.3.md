@@ -25,6 +25,7 @@
 
 ## Nové
 
+- **Výběr hráče do sestavy** (Vyměnit) je okno uprostřed místo panelu zespodu, s filtrem podle pozice a řazením podle hodnocení, potenciálu, atributů, věku nebo jména.
 - **Fotbal na Letních hrách:** turnaj do 23 let (+3 starší) každé 4 roky, 16 týmů, kvalifikace přes mládežnická mistrovství U-21, nominace 18 hráčů a živé zápasy, medaile ve vitríně, historie skutečných vítězů od roku 1908, stránka se stejnými kartami jako ostatní turnaje; přepínač v nastavení kariéry (zapnuto; starší kariéry od dalšího cyklu).
 - **Kandidatura na regionální poháry** (South Asia, East Asia, Central Asia, Gulf, Pan-Arab, Southern African): vklad, šance, společná kandidatura, domácí zápasy a vstupné.
 - **Nové regionální poháry:** South Asia Cup, East Asia Cup, Central Asia Cup se skutečnou historií.
