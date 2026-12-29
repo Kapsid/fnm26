@@ -11,7 +11,6 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
-import 'package:fnm/core/util/squad_label.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/player.dart';
@@ -46,6 +45,7 @@ import 'package:fnm/features/tactics/player_slot_sheet.dart';
 import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
 import 'package:fnm/features/tactics/shirt_number_picker.dart';
 import 'package:fnm/features/tactics/shirt_number_providers.dart';
+import 'package:fnm/features/tactics/slot_player_picker.dart';
 import 'package:fnm/features/tactics/squad_tablet_layout.dart';
 import 'package:fnm/features/tactics/tactic_library_sheet.dart';
 import 'package:fnm/features/tactics/tactic_preset_providers.dart';
@@ -1012,135 +1012,30 @@ class TacticsScreen extends ConsumerWidget {
       candidates = [...data.pool]..sort(PositionFit.bySlotFit(position));
     }
 
-    final l = AppLocalizations.of(context);
     final conditions = _conditionsOf(ref, watch: false);
-    final playerPages = ref.read(tacticsHostProvider).playerPages;
+    final host = ref.read(tacticsHostProvider);
     return showAdaptiveSheet<int>(
       context: context,
       backgroundColor: AppColors.surfaceContainer,
-      builder: (sheetContext) => ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        children: [
-          Text(
-            pickPositionTitle(l, position),
-            style: AppTypography.labelMedium.copyWith(color: AppColors.primary),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          for (final p in candidates)
-            () {
-              final inXi = data.tactic.lineup.contains(p.id);
-              final eff = PositionFit.effectiveOverall(p, position);
-              return ListTile(
-                dense: true,
-                // Tighter sides and gap than a stock tile: on a 320 phone the
-                // name is what needs the width.
-                contentPadding: _pickerRowPadding,
-                horizontalTitleGap: _pickerRowGap,
-                leading: TacticalChip(p.position.label),
-                // ONE line: the trailing side is kept to the numbers, so the
-                // name has most of the row (it used to wrap over three lines
-                // on a narrow Android phone with the "In XI" chip beside it).
-                title: Text(
-                  p.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.bodyMedium.copyWith(
-                    color: inXi ? AppColors.onSurfaceVariant : null,
-                    fontWeight: inXi ? FontWeight.w400 : FontWeight.w600,
-                  ),
-                ),
-                // Age, and only age — the same row the in-match sheet shows.
-                // The row ALREADY says he is out of position twice over: the
-                // leading chip names the position he actually plays, and the
-                // trailing rating is docked and amber with his real overall in
-                // brackets behind it. Naming the position a third time in
-                // words made the row shout, and the amber that matters — the
-                // number the match is decided on — stopped standing out for
-                // being one of three.
-                // The "In XI" mark rides on the age line, not beside the
-                // rating: there it took the room the name needed.
-                subtitle: Row(
-                  children: [
-                    Flexible(
-                      child: Text(
-                        l.tacticsAgeOnly(p.age),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTypography.labelSmall.copyWith(
-                          color: AppColors.onSurfaceVariant,
-                        ),
-                      ),
-                    ),
-                    // This slot is one of his secondary positions: he
-                    // plays it almost as well, and the rating says so.
-                    if (PositionFit.secondaryAt(p, position) != null) ...[
-                      const SizedBox(width: AppSpacing.sm),
-                      TacticalChip(
-                        l.tacticsSecondBadge,
-                        key: SecondaryTag.secondBadgeKey(p.id),
-                      ),
-                    ],
-                    if (inXi) ...[
-                      const SizedBox(width: AppSpacing.sm),
-                      TacticalChip(l.tacticsInXi),
-                    ],
-                  ],
-                ),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // The rating in THIS slot leads — the number the match
-                    // engine uses — in amber when it is docked, with the
-                    // player's own overall behind it for the comparison.
-                    Text(
-                      '$eff',
-                      style: AppTypography.labelMedium.copyWith(
-                        color: eff < p.overall ? AppColors.warning : null,
-                      ),
-                    ),
-                    if (eff < p.overall)
-                      Text(
-                        ' (${p.overall})',
-                        style: AppTypography.labelSmall.copyWith(
-                          color: AppColors.onSurfaceVariant,
-                        ),
-                      ),
-                    // Tired legs and his own shift next match, so the pick
-                    // is made on the number that will actually play.
-                    if (conditionNoteworthy(conditions[p.id])) ...[
-                      const SizedBox(width: AppSpacing.xs),
-                      ConditionMark(condition: conditions[p.id]),
-                    ],
-                    if (playerPages)
-                      IconButton(
-                        tooltip: l.tacticsSheetProfile,
-                        visualDensity: VisualDensity.compact,
-                        icon: const Icon(
-                          Icons.info_outline,
-                          size: 20,
-                          color: AppColors.onSurfaceVariant,
-                        ),
-                        onPressed: () {
-                          final route =
-                              '${Routes.player}?careerId=$careerId&playerId=${p.id}';
-                          // On a tablet the sheet is a root dialog: a push from
-                          // here would land on the shell navigator UNDER it, so
-                          // close it first. On a phone the sheet stays open
-                          // beneath the player page, as before.
-                          if (sheetIsDialog(context)) {
-                            Navigator.of(sheetContext).pop();
-                          }
-                          context.push(route);
-                        },
-                      ),
-                  ],
-                ),
-                selected: inXi,
-                selectedTileColor: AppColors.surfaceContainerHigh,
-                onTap: () => Navigator.of(sheetContext).pop(p.id),
-              );
-            }(),
-        ],
+      window: true,
+      builder: (sheetContext) => SlotPlayerPicker(
+        careerId: careerId,
+        position: position,
+        candidates: candidates,
+        lineup: {...data.tactic.lineup.whereType<int>()},
+        conditions: conditions,
+        potential: host.career,
+        onProfile: !host.playerPages
+            ? null
+            : (p) {
+                final route =
+                    '${Routes.player}?careerId=$careerId&playerId=${p.id}';
+                // On a tablet the window is a root dialog: a push from here
+                // would land on the shell navigator UNDER it, so close it
+                // first. On a phone it stays open beneath the player page.
+                if (sheetIsDialog(context)) Navigator.of(sheetContext).pop();
+                context.push(route);
+              },
       ),
     );
   }
@@ -1897,8 +1792,3 @@ class _ArmbandRow extends StatelessWidget {
     );
   }
 }
-
-/// The slot picker rows' side padding and chip-to-name gap: tighter than a
-/// stock [ListTile] so the player's name keeps most of a narrow phone's row.
-const EdgeInsets _pickerRowPadding = EdgeInsets.symmetric(horizontal: 8);
-const double _pickerRowGap = 10;
