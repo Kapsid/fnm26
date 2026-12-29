@@ -16747,6 +16747,36 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other acerta no poste e $player faz a recarga! GOLO!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other acerta na barra e $player faz a recarga! GOLO!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Ao poste, a bola volta para $player e entra! GOLO!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'À barra, a bola volta para $player e entra! GOLO!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'GOLO! $player passa pelo defesa e finaliza sozinho!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Que jogada individual de $player! GOLO!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player remata, mas $keeper defende.';
   }

@@ -24,6 +24,12 @@ import 'package:fnm/l10n/app_localizations.dart';
 /// re-simulation.
 typedef ShotKey = ({int minute, int stoppage, int seq});
 
+/// How the picture drew a goal, for its commentary: the man whose first shot
+/// it followed (null: no rebound) and what that shot came back off, the
+/// crossbar (true) or a post (false), null for the keeper; or the scorer's
+/// own run past his man.
+typedef GoalStory = ({int? reboundFrom, bool? offTheBar, bool solo});
+
 /// A match's [script] as the match screen plays it.
 ///
 /// **Position.** The screen's clock reads a match position: the minute and
@@ -39,22 +45,31 @@ typedef ShotKey = ({int minute, int stoppage, int seq});
 /// score, the Timeline and the goal flash never run ahead of the picture.
 /// Nothing here decides an outcome: every event is the engine's.
 class PitchPlayback {
-  PitchPlayback(this.script, {Map<ShotKey, bool> barHits = const {}})
-    : varChecks = VarCheckShow.of(script),
-      barHits = {...barHits, ..._barHitsOf(script)} {
+  PitchPlayback(
+    this.script, {
+    Map<ShotKey, bool> barHits = const {},
+    Map<ShotKey, GoalStory> goalStories = const {},
+  }) : varChecks = VarCheckShow.of(script),
+       barHits = {...barHits, ..._barHitsOf(script)},
+       goalStories = {...goalStories, ..._goalStoriesOf(script)} {
     _reveal = _revealTimes(script, varChecks);
     _ballIn = {
       for (final v in varChecks)
         if (!v.onCard) v.eventIndex: v.goalAt,
     };
     _hold = _goalHolds(script, _reveal, _ballIn);
-    _lines = _commentaryCues(script, varChecks, this.barHits);
+    _lines = _commentaryCues(
+      script,
+      varChecks,
+      this.barHits,
+      this.goalStories,
+    );
   }
 
   /// The picture for [result] at [speed], told from kick-off, or, with
   /// [resumeState] (`PitchScript.stateAt` of the picture on show), from
-  /// there (a re-simulated match or a new speed: no jump). [barHits] is then
-  /// the old picture's own.
+  /// there (a re-simulated match or a new speed: no jump). [barHits] and
+  /// [goalStories] are then the old picture's own.
   factory PitchPlayback.build({
     required MatchResult result,
     required MatchLineups lineups,
@@ -63,6 +78,7 @@ class PitchPlayback {
     bool isFinal = false,
     ScriptState? resumeState,
     Map<ShotKey, bool> barHits = const {},
+    Map<ShotKey, GoalStory> goalStories = const {},
   }) => PitchPlayback(
     StoryLayer.build(
       result: result,
@@ -73,6 +89,7 @@ class PitchPlayback {
       resumeFrom: resumeState,
     ),
     barHits: barHits,
+    goalStories: goalStories,
   );
 
   final PitchScript script;
@@ -87,6 +104,10 @@ class PitchPlayback {
   /// seen. A resumed script does not draw what came before it, so those are
   /// carried over from the old picture and their lines read as they did.
   final Map<ShotKey, bool> barHits;
+
+  /// How the picture drew each goal it told as more than a plain finish,
+  /// for its line; carried over to a resumed script as [barHits] is.
+  final Map<ShotKey, GoalStory> goalStories;
   late final List<double> _reveal;
   late final Map<int, double> _ballIn;
   late final Map<int, double> _hold;
@@ -363,6 +384,7 @@ class PitchPlayback {
       reboundFrom: c.reboundFrom,
       clearance: c.clearance,
       offTheBar: c.offTheBar,
+      soloRun: c.soloRun,
     );
   }
 
@@ -420,10 +442,41 @@ class PitchPlayback {
     return out;
   }
 
+  /// The goals [s] draws as a rebound or a solo run (see [goalStories]).
+  static Map<ShotKey, GoalStory> _goalStoriesOf(PitchScript s) {
+    final hits = NetRipples.frameHitsOf(s);
+    final out = <ShotKey, GoalStory>{};
+    for (final w in s.windows) {
+      final m = w.moments.firstOrNull;
+      if (m is! ShotMoment || !m.outcome.inNet) continue;
+      final rebound = w.cues
+          .where((c) => c.kind == PitchCueKind.rebound)
+          .firstOrNull;
+      if (rebound == null) {
+        if (w.soloRun) {
+          out[_keyOf(m)] = (reboundFrom: null, offTheBar: null, solo: true);
+        }
+        continue;
+      }
+      final goal = w.cues.where((c) => c.kind == PitchCueKind.goal).firstOrNull;
+      // Its first shot back off the frame, not off the keeper.
+      final hit = hits
+          .where((h) => h.t > rebound.t && h.t < (goal?.t ?? w.end))
+          .firstOrNull;
+      out[_keyOf(m)] = (
+        reboundFrom: rebound.playerId,
+        offTheBar: hit?.bar,
+        solo: false,
+      );
+    }
+    return out;
+  }
+
   static List<_Cue> _commentaryCues(
     PitchScript s,
     List<VarCheckShow> checks,
     Map<ShotKey, bool> barHits,
+    Map<ShotKey, GoalStory> goalStories,
   ) {
     final r = s.result;
     // The goals the video referee checks, by their shot.
@@ -481,18 +534,14 @@ class PitchPlayback {
       final g = m.goalEventIndex;
       // One the video referee chalks off later is a goal as it goes in.
       final goal = m.outcome.inNet;
-      int? rebound;
-      if (goal && w != null) {
-        for (final c in w.cues) {
-          if (c.kind == PitchCueKind.rebound) rebound = c.playerId;
-        }
-      }
+      final story = goal ? goalStories[_keyOf(m)] : null;
       return _Cue(
         t,
         moment: m,
         score: goal && g != null ? scoreAfter(g, asGoal: true) : null,
-        reboundFrom: rebound,
-        offTheBar: barHits[_keyOf(m)],
+        reboundFrom: story?.reboundFrom,
+        offTheBar: goal ? story?.offTheBar : barHits[_keyOf(m)],
+        soloRun: story?.solo ?? false,
       );
     }
 
@@ -597,6 +646,7 @@ class _Cue {
     this.reboundFrom,
     this.clearance = false,
     this.offTheBar,
+    this.soloRun = false,
     this.check,
     this.decided = false,
   });
@@ -610,12 +660,16 @@ class _Cue {
   final MatchEvent? injury;
   final ({int home, int away})? score;
 
-  /// For a goal drawn as a rebound: whose shot was parried.
+  /// For a goal drawn as a rebound: whose shot was parried, or came back
+  /// off the frame.
   final int? reboundFrom;
 
-  /// For a shot off the woodwork: the crossbar, or a post; null when the
-  /// picture does not say.
+  /// For a shot off the woodwork (or a goal's rebound off it): the
+  /// crossbar, or a post; null when the picture does not say.
   final bool? offTheBar;
+
+  /// For a goal: whether the scorer ran it in past his man.
+  final bool soloRun;
 
   /// A penalty's loose ball cleared ([moment] is the penalty).
   final bool clearance;

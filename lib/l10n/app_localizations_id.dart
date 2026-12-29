@@ -16544,6 +16544,36 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other mengenai tiang, dan $player menyambar bola pantulan! GOL!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other mengenai mistar, dan $player menyambar bola pantulan! GOL!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Kena tiang, bola kembali ke $player, dan masuk! GOL!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'Kena mistar, bola kembali ke $player, dan masuk! GOL!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'GOL! $player melewati pengawalnya dan menyelesaikannya sendiri!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Aksi solo luar biasa dari $player! GOL!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player menembak, tetapi $keeper menyelamatkan.';
   }

@@ -16721,6 +16721,36 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other уцелва стойката, а $player довършва! ГОЛ!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other уцелва напречната греда, а $player довършва! ГОЛ!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Стойка, топката се връща и $player я праща в мрежата! ГОЛ!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'Напречна греда, топката се връща и $player я праща в мрежата! ГОЛ!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'ГОЛ! $player преодолява защитника и сам завършва атаката!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Какъв солов пробив! $player намира мрежата! ГОЛ!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player стреля, но $keeper спасява.';
   }

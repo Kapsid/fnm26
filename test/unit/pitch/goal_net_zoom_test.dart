@@ -305,10 +305,20 @@ void main() {
             for (final mo in w.moments)
               if (mo is ShotMoment && mo.outcome == ShotOutcome.woodwork) mo,
         ];
+        final others = [
+          for (final w in m.script.windows)
+            if (w.cues.any(
+              (c) =>
+                  c.kind == PitchCueKind.rebound || c.kind == PitchCueKind.goal,
+            ))
+              w,
+        ];
         final hits = NetRipples.frameHitsOf(m.script);
         expect(
           hits.length,
-          lessThanOrEqualTo(woodwork.length),
+          // (And the balls off the frame that go in, or that are followed
+          // up: see `solo_and_frame_goals_test.dart`.)
+          lessThanOrEqualTo(woodwork.length + others.length),
           reason: 'seed $seed',
         );
         found += hits.length;

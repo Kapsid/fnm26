@@ -69,6 +69,7 @@ class PitchBuild {
     required this.isFinal,
     this.resume,
     this.barHits = const {},
+    this.goalStories = const {},
   });
 
   final MatchResult result;
@@ -85,6 +86,9 @@ class PitchBuild {
   /// [PitchPlayback.barHits]).
   final Map<ShotKey, bool> barHits;
 
+  /// How the old picture drew its goals (see [PitchPlayback.goalStories]).
+  final Map<ShotKey, GoalStory> goalStories;
+
   PitchPlayback run() => PitchPlayback.build(
     result: result,
     lineups: lineups,
@@ -93,6 +97,7 @@ class PitchBuild {
     isFinal: isFinal,
     resumeState: resume,
     barHits: barHits,
+    goalStories: goalStories,
   );
 }
 
@@ -244,6 +249,7 @@ class PitchModeController {
       isFinal: isFinal,
       resume: state,
       barHits: state == null ? const {} : old!.barHits,
+      goalStories: state == null ? const {} : old!.goalStories,
     );
     PitchPlayback? pb;
     // Set when the picture had to be told from kick-off after all: the

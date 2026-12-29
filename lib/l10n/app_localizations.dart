@@ -25282,6 +25282,42 @@ abstract class AppLocalizations {
   /// **'GOAL! Parried, and {player} is quickest to the rebound!'**
   String pitchComReboundOwn3(String player);
 
+  /// Pitch view commentary line: an open-play goal drawn as a rebound. {other}'s shot came back off the post and {player} (the scorer) put it in.
+  ///
+  /// In en, this message translates to:
+  /// **'{other} hits the post, and {player} puts in the rebound! GOAL!'**
+  String pitchComPostRebound(String player, String other);
+
+  /// Pitch view commentary line: an open-play goal drawn as a rebound. {other}'s shot came back off the crossbar and {player} (the scorer) put it in.
+  ///
+  /// In en, this message translates to:
+  /// **'{other} hits the crossbar, and {player} puts in the rebound! GOAL!'**
+  String pitchComBarRebound(String player, String other);
+
+  /// Pitch view commentary line: an open-play goal drawn as a rebound of the scorer's own shot. {player} hit the post, the ball came back to him and he scored.
+  ///
+  /// In en, this message translates to:
+  /// **'Off the post, back to {player}, and in! GOAL!'**
+  String pitchComPostReboundOwn(String player);
+
+  /// Pitch view commentary line: an open-play goal drawn as a rebound of the scorer's own shot. {player} hit the crossbar, the ball came back to him and he scored.
+  ///
+  /// In en, this message translates to:
+  /// **'Off the crossbar, back to {player}, and in! GOAL!'**
+  String pitchComBarReboundOwn(String player);
+
+  /// Pitch view commentary line: an open-play goal the scorer {player} made himself, running the ball past a defender. Variant 1 of 2.
+  ///
+  /// In en, this message translates to:
+  /// **'GOAL! {player} goes past his man and finishes it himself!'**
+  String pitchComSoloGoal1(String player);
+
+  /// Pitch view commentary line: an open-play goal the scorer {player} made himself, running the ball past a defender. Variant 2 of 2.
+  ///
+  /// In en, this message translates to:
+  /// **'What a solo run from {player}! GOAL!'**
+  String pitchComSoloGoal2(String player);
+
   /// Pitch view commentary line: an open-play shot the goalkeeper saves. {player} is the shooter, {keeper} the goalkeeper. Variant 1 of 3.
   ///
   /// In en, this message translates to:

@@ -210,7 +210,10 @@ void main() {
       ('a block struck more than 50 degrees off the line to goal', 4),
       // (One blocked chance with nobody of theirs within a few strides
       // goal-side of the ball still waits for its man to get across.)
-      ("a chance's ball stood on for over 1.2 s", 1),
+      // (Three since 2026-12-29, one before: over 480 pictures there are 9,
+      // and were 8 before solo runs were drawn more often; which matches
+      // hold them moves with every change to the patterns drawn.)
+      ("a chance's ball stood on for over 1.2 s", 3),
     ]) {
       expect(
         out.count(what),

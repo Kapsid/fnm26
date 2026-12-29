@@ -596,7 +596,8 @@ abstract class _Plan implements StagedPlan {
   /// model). [extra] places a few named men exactly; [offside] is put
   /// beyond the line and [onside] behind it. The defending keeper is set
   /// for the ball; men walking off are left alone. With [carry], [anchor]
-  /// has it at his feet on the move, carrying it on.
+  /// has it at his feet on the move, carrying it on; [lane] is the way he
+  /// is going, kept clear (see [CutAction.lane]).
   CutAction cutToPhase(
     ScriptState now,
     int anchor,
@@ -605,6 +606,7 @@ abstract class _Plan implements StagedPlan {
     int? offside,
     Set<int> onside = const {},
     bool carry = false,
+    (Offset2, Offset2)? lane,
   }) {
     sceneCut = true;
     final toGoal = (goal - anchorAt).unit;
@@ -631,6 +633,7 @@ abstract class _Plan implements StagedPlan {
       offside: offside,
       onside: onside,
       carrierId: carry ? anchor : null,
+      lane: lane,
     );
   }
 

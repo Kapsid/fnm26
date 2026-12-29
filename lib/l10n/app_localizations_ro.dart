@@ -17060,6 +17060,36 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other lovește bara, iar $player reia în poartă! GOL!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other lovește transversala, iar $player reia în poartă! GOL!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Bară, mingea revine la $player și intră! GOL!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'Transversală, mingea revine la $player și intră! GOL!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'GOL! $player trece de fundaș și finalizează singur!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Ce acțiune individuală a lui $player! GOL!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player șutează, dar $keeper apără.';
   }

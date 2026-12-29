@@ -16805,6 +16805,36 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other touche le poteau et $player a bien suivi ! BUT !';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other touche la barre et $player a bien suivi ! BUT !';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Le poteau, le ballon revient sur $player, et c\'est dedans ! BUT !';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'La barre, le ballon revient sur $player, et c\'est dedans ! BUT !';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'BUT ! $player efface son défenseur et conclut tout seul !';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Quel exploit individuel de $player ! BUT !';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player tire, mais $keeper détourne.';
   }

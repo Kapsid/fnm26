@@ -16011,6 +16011,36 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$otherのシュートはポスト！こぼれ球を$playerが押し込んだ！ゴール！';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$otherのシュートはクロスバー！こぼれ球を$playerが押し込んだ！ゴール！';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'ポストに跳ね返ったボールを$playerが押し込んだ！ゴール！';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'クロスバーに跳ね返ったボールを$playerが押し込んだ！ゴール！';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'ゴール！$playerが相手をかわして自ら決めた！';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return '$playerの見事な単独突破！ゴール！';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$playerのシュート、しかし$keeperがセーブ。';
   }

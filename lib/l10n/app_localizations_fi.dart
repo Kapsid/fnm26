@@ -16712,6 +16712,36 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other osuu tolppaan, ja $player iskee irtopallon sisään! MAALI!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other osuu ylärimaan, ja $player iskee irtopallon sisään! MAALI!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Tolppaan, pallo palaa, ja $player iskee sen sisään! MAALI!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'Ylärimaan, pallo palaa, ja $player iskee sen sisään! MAALI!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'MAALI! $player ohittaa puolustajan ja viimeistelee itse!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Mikä soolo! $player iskee pallon verkkoon! MAALI!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player laukoo, mutta $keeper torjuu.';
   }

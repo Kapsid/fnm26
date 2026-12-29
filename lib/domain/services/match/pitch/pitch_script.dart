@@ -375,6 +375,10 @@ class StagedWindow {
   /// anybody else, never fully.
   final Set<int> formation = {};
 
+  /// Whether the chance's man ran the ball in on his own past a man of
+  /// theirs before he struck it (display only; the commentary tells it).
+  bool soloRun = false;
+
   /// The state handed over as the window opens and the one play resumes
   /// from as it closes. In a resumed script, a window that ended before the
   /// script's start was never played here: both carry the resume state.
