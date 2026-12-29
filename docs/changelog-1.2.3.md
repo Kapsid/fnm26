@@ -37,7 +37,7 @@
 - **Pevná čísla dresů** pro kádry manažera.
 - **Kampaně:** Kiribati (The Frigatebirds) a Bali (Island of the Gods, budovy od investorů na úrovni 3); po konci kampaně „Hrát dál" jako běžná kariéra.
 - **Mládež:** filtry a řazení v pyramidě.
-- **Naturalizace:** první report v 1. nebo 2. roce cyklu, druhý ve 3. nebo 4.
+- **Naturalizace:** první report v 1. nebo 2. roce cyklu, druhý ve 3. nebo 4. Hráči v jednom reportu jsou většinou z různých národů.
 - **Editor:** starty a góly hráčů v jejich historii na startu hry.
 - **Supporter packy:** TV grafika Paper, tvář manažera (16 odstínů pleti zdarma, víc účesů), podpis hráče na kartě, karta týmu na šířku na šampionátu.
 

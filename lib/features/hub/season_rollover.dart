@@ -1498,9 +1498,8 @@ extension SeasonRollover on SeasonService {
     final seen = <int>{};
     const tries = 25;
     const enough = 60;
-    for (var i = 0; i < tries && pool.length < enough; i++) {
-      final n = NaturalizationSuitors.pick(sources, rng)!;
-      if (!seen.add(n.id)) continue;
+    Future<List<Player>> eligible(Nation n) async {
+      final men = <Player>[];
       for (final p in await playerRepo.byNation(
         n.id,
         agingYears: years,
@@ -1520,8 +1519,15 @@ extension SeasonRollover on SeasonService {
         )) {
           continue;
         }
-        pool.add(p);
+        men.add(p);
       }
+      return men;
+    }
+
+    for (var i = 0; i < tries && pool.length < enough; i++) {
+      final n = NaturalizationSuitors.pick(sources, rng)!;
+      if (!seen.add(n.id)) continue;
+      pool.addAll(await eligible(n));
     }
     final out = <Player>[];
     final draws = NaturalizationScout.qualityDraws(score);
@@ -1546,7 +1552,7 @@ extension SeasonRollover on SeasonService {
                 cycle,
                 NaturalizationScout.starKind,
               ));
-      final picked = NaturalizationScout.pickForSquad(
+      var picked = NaturalizationScout.pickForSquad(
         pool,
         own,
         count: count,
@@ -1557,6 +1563,24 @@ extension SeasonRollover on SeasonService {
         starBlocked: starBlocked,
         extraWindow: window == NaturalizationScout.extraWindow,
       );
+      // Names sharing a nation give way to equals from elsewhere (Martin,
+      // 2026-12-29), looked for in further nations when the pool has none.
+      // A stream of its own: how good the names are is settled above.
+      final spreadRng = rng.fork(0x5B8EAD);
+      picked = NaturalizationScout.spreadNations(picked, pool, spreadRng);
+      for (
+        var i = 0;
+        i < 6 * tries && NaturalizationScout.sharesNation(picked);
+        i++
+      ) {
+        final n = NaturalizationSuitors.pick(sources, spreadRng)!;
+        if (!seen.add(n.id)) continue;
+        picked = NaturalizationScout.spreadNations(
+          picked,
+          await eligible(n),
+          spreadRng,
+        );
+      }
       final best = own.map((p) => p.overall).reduce((a, b) => a > b ? a : b);
       if (!probe && picked.any((p) => p.overall > best)) {
         await _comp.markDrawWatched(
