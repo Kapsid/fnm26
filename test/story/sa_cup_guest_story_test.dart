@@ -12,6 +12,7 @@ import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/domain/services/competition/south_america_cup.dart';
+import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/messages/sa_cup_invite_actions.dart';
 
@@ -166,12 +167,15 @@ void main() {
     final sub = c.listen(saCupInviteProvider(arg).future, (_, _) {});
     expect(await sub.read(), (answer: InviteAnswer.pending, open: true));
     sub.close();
+    final asking = (await c.read(careerRepositoryProvider).byId(id))!;
+    expect((await openSaCupInvite(comp, asking))?.id, invite.id);
 
     await SouthAmericaCup.answerInvitation(comp, id, 0, accept: true);
     expect(
       await SouthAmericaCup.invitation(comp, id, 0, japan),
       InviteAnswer.accepted,
     );
+    expect(await openSaCupInvite(comp, asking), isNull);
 
     // A guest who must answer on the draw's day stops there, like the
     // confederation's own manager.
@@ -291,6 +295,17 @@ void main() {
     final id = d.careerId;
     final comp = c.read(competitionRepositoryProvider);
     final careers = c.read(careerRepositoryProvider);
+    d.ignoreCupInvitation = true;
+    // The invitation read as news and forgotten: the hub asks again, and
+    // keeps asking for as long as it is open (player report, 1.2.3: "I
+    // never got an invitation").
+    await comp.markMessagesRead(id);
+    var asked = 0;
+    d.beforeEvent = (e) async {
+      if (e.kind != HubEventKind.cupInvitation) return;
+      asked++;
+      expect(e.label, '$cup 2028: an invitation for you');
+    };
     // The answer due on the draw's day: the clock stops there.
     var steps = 0;
     while ((await careers.byId(id))!.inGameDate.isBefore(
@@ -300,6 +315,9 @@ void main() {
       if (!await d.step(stopAtRollover: true)) break;
     }
     expect((await careers.byId(id))!.inGameDate, DateTime(2028, 4, 15));
+    expect(asked, greaterThan(1));
+    // The deadline reached, there is nothing left to ask.
+    expect((await d.nextEvent()).kind, isNot(HubEventKind.cupInvitation));
     await c.read(seasonServiceProvider).progressForTest(id);
     final drawn = await field(c, id);
     expect(drawn.toSet(), hasLength(16));
