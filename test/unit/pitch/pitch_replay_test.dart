@@ -53,7 +53,7 @@ void main() {
     for (final pb in matches) {
       final breaks = [...pb.script.cuts, ...pb.script.resets];
       for (final m in ReplayMoment.of(pb)) {
-        expect(m.at - m.from, inInclusiveRange(1, ReplayMoment.leadMax));
+        expect(m.at - m.from, inInclusiveRange(0.8, 6));
         expect(m.to, greaterThan(m.at));
         expect(m.offerAt, greaterThan(m.at));
         expect(
@@ -117,6 +117,50 @@ void main() {
     expect(followed, 2);
   });
 
+  test('a replay is the finish and the last of its move: seconds long, from '
+      'before the first shot, never from the other half', () {
+    final seconds = <double>[];
+    for (final pb in [
+      ...matches,
+      // 37, 67, 72: a cut from the other end just before the shot. 192: a
+      // penalty saved, the rebound put in.
+      for (final seed in [37, 67, 72, 192]) _playback(seed),
+    ]) {
+      for (final m in ReplayMoment.of(pb)) {
+        final w = pb.script.windows.lastWhere((w) => w.start <= m.at);
+        final struck = [
+          for (final c in w.cues)
+            if (c.kind == PitchCueKind.shot && c.t <= m.at) c.t,
+        ];
+        expect(m.from, lessThan(struck.first), reason: '$m');
+        final goalX = pb.script.ballAt(m.at).$1.x < 52.5 ? 0.0 : 105.0;
+        final away = (pb.script.ballAt(m.from).$1.x - goalX).abs();
+        expect(away, lessThan(52.5), reason: '$m');
+        final slow = m.at + 0.3 - m.from;
+        seconds.add(
+          slow / ReplayPlan.slowRate +
+              (m.to - m.at - 0.3) / ReplayPlan.normalRate,
+        );
+      }
+    }
+    seconds.sort();
+    printOnFailure('$seconds');
+    expect(seconds[seconds.length ~/ 2], lessThan(8));
+    expect(seconds.last, lessThan(11));
+  });
+
+  test('a chance the next attack follows at once is neither '
+      'offered nor replayed by itself', () {
+    final pb = _playback(191);
+    final m = ReplayMoment.of(pb).firstWhere((m) => m.offerAt >= m.until);
+    final c = PitchReplayController(vsync: const _Vsync(), onEnded: () {});
+    addTearDown(c.dispose);
+    for (var t = m.from; t < m.offerAt + 1; t += 0.05) {
+      expect(c.onLive(pb, _at(t), AutoReplay.chances)?.at, isNot(m.at));
+      expect(c.offered?.at, isNot(m.at));
+    }
+  });
+
   test('big chances: a good chance saved, the woodwork, a penalty missed', () {
     ShotMoment? find(bool Function(ShotMoment m) test) {
       for (final pb in matches) {
@@ -146,7 +190,7 @@ void main() {
         expect((plan.from, plan.to), (m.from, m.to));
         expect(plan.rateAt(m.at), ReplayPlan.slowRate);
         expect(plan.rateAt(m.to), ReplayPlan.normalRate);
-        expect(ReplayPlan(m, seenTo: m.offerAt).to, m.offerAt);
+        expect(ReplayPlan(m, seenTo: m.at + 0.5).to, m.at + 0.5);
       }
     }
   });

@@ -55,7 +55,7 @@ class ReplayMoment {
   /// The goal, when it is one that stands; null for a big chance.
   final MatchEvent? goal;
 
-  /// Where the replay starts (the build-up), the moment itself
+  /// Where the replay starts (just before the finish), the moment itself
   /// (the ball going in, the save, the post) and where the replay ends.
   final double from;
   final double at;
@@ -86,17 +86,24 @@ class ReplayMoment {
     return next;
   }
 
-  /// A replay starts where its move does, but never less than [leadMin] nor
-  /// more than [leadMax] seconds before the moment.
-  static const double leadMin = 6;
-  static const double leadMax = 10;
+  /// A replay is the finish and the last of the move that led to it, never
+  /// the move from the other end: it starts at most [leadMax] seconds before
+  /// the ball is struck, and only from where the ball had come within
+  /// [nearGoal] metres of the goal for good (but [leadMin] at least). A goal
+  /// put in off a first shot counts from that shot.
+  static const double leadMin = 0.7;
+  static const double leadMax = 3;
+  static const double nearGoal = 35;
+
+  /// A penalty's: its close-up from the run-up on.
+  static const double leadPenalty = 1.6;
 
   /// The least of the move a cut may leave before the moment.
-  static const double cutLead = 1.5;
+  static const double cutLead = 0.9;
 
   /// How long it runs on after a goal (the celebration) or a chance.
-  static const double tailGoal = 3.6;
-  static const double tailChance = 2.2;
+  static const double tailGoal = 1.6;
+  static const double tailChance = 1;
 
   /// How long after the moment it is offered.
   static const double offerDelay = 0.6;
@@ -211,18 +218,39 @@ class ReplayMoment {
     var after = math.min(s.totalSeconds, until - 0.05);
     for (final b in breaks) {
       if (b <= hit + 1e-6) {
-        if (at - b >= cutLead) before = math.max(before, b + 0.05);
+        if (at - b >= cutLead && hit - b >= 0.3) {
+          before = math.max(before, b + 0.05);
+        }
       } else if (b > at + 1e-6) {
         after = math.min(after, b - 0.05);
         break;
       }
     }
-    final from = math.max(
-      before,
-      w.start.clamp(at - leadMax, at - leadMin),
-    );
+    // The finish begins with the shot a rebound came off, the penalty's own
+    // kick for its follow-up.
+    var finish = hit;
+    for (final c in w.cues) {
+      final first = m.origin == ShotOrigin.penaltyRebound
+          ? c.kind == PitchCueKind.shot
+          : c.kind == PitchCueKind.rebound;
+      if (first) finish = math.min(finish, c.t);
+    }
+    var lead = leadPenalty;
+    if (m.origin != ShotOrigin.penalty &&
+        m.origin != ShotOrigin.penaltyRebound) {
+      final goalX = s.ballAt(at).$1.x < PitchDims.length / 2
+          ? 0.0
+          : PitchDims.length;
+      lead = leadMin;
+      while (lead < leadMax &&
+          finish - lead > s.start &&
+          (s.ballAt(finish - lead).$1.x - goalX).abs() <= nearGoal) {
+        lead += 0.1;
+      }
+    }
+    final from = math.max(before, finish - lead);
     final to = math.min(after, at + (goal != null ? tailGoal : tailChance));
-    if (to <= at || at - from < 1) return null;
+    if (to <= at || at - from < 0.8) return null;
     return ReplayMoment(
       playback: pb,
       goal: goal,
@@ -390,7 +418,8 @@ class PitchReplayController extends ChangeNotifier {
         _offerUntil = m.until;
         _offer(m);
       }
-      _autoPending = auto.plays(goal: m.goal != null) ? m : null;
+      // Already into the next attack: too late to break off for it.
+      _autoPending = s < m.until && auto.plays(goal: m.goal != null) ? m : null;
     }
     final due = _autoPending;
     if (due == null || s < math.max(due.to, due.offerAt) - 1e-6) return null;
