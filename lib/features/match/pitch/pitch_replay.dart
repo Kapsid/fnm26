@@ -47,6 +47,7 @@ class ReplayMoment {
     required this.at,
     required this.to,
     required this.offerAt,
+    required this.until,
   });
 
   final PitchPlayback playback;
@@ -64,6 +65,26 @@ class ReplayMoment {
   /// the video referee checks never before his call. An offer any earlier
   /// would give the call away, as only a goal that stands is replayed.
   final double offerAt;
+
+  /// When the match moves on to its next attack or foul (see
+  /// [nextActionAfter]): the offer is withdrawn and the replay's own run is
+  /// over by then. Left up, it stood over the next penalty or goal as if it
+  /// were that one's, before it was taken.
+  final double until;
+
+  /// When the first shot or foul staged after screen second [t] opens, or
+  /// the end of the picture. Every one counts, whatever comes of it: an
+  /// offer withdrawn only ahead of a goal would give the goal away.
+  static double nextActionAfter(PitchScript s, double t) {
+    var next = s.totalSeconds;
+    for (final w in s.windows) {
+      if (w.start <= t + 1e-6 || w.start >= next) continue;
+      if (w.moments.any((m) => m is ShotMoment || m is FoulMoment)) {
+        next = w.start;
+      }
+    }
+    return next;
+  }
 
   /// A replay starts where its move does, but never less than [leadMin] nor
   /// more than [leadMax] seconds before the moment.
@@ -126,6 +147,22 @@ class ReplayMoment {
         : null;
     if (goal == null && !isBigChance(m)) return null;
 
+    // A penalty that stayed live is one moment with its follow-up. When
+    // that goes in (the video referee's call to come or not) or is the
+    // bigger chance, its own replay shows the kick too, and the kick has
+    // none: offered between the two, it came before the goal.
+    ShotMoment? followUp;
+    if (m.origin == ShotOrigin.penalty) {
+      for (final f in w.moments) {
+        if (f is ShotMoment && f.origin == ShotOrigin.penaltyRebound) {
+          followUp = f;
+        }
+      }
+    }
+    if (followUp != null && (followUp.outcome.inNet || isBigChance(followUp))) {
+      return null;
+    }
+
     bool struck(PitchCue c) =>
         c.kind == PitchCueKind.shot || c.kind == PitchCueKind.followUp;
     double? strike;
@@ -142,8 +179,12 @@ class ReplayMoment {
         if (struck(c) && c.t <= at + 1e-6) strike = c.t;
       }
     } else {
+      // A follow-up by its own cue: the taker following up his own kick
+      // has struck twice.
+      final rebound = m.origin == ShotOrigin.penaltyRebound;
       for (final c in w.cues) {
-        if (!struck(c) || c.playerId != m.shooterId) continue;
+        if (rebound ? c.kind != PitchCueKind.followUp : !struck(c)) continue;
+        if (c.playerId != m.shooterId) continue;
         strike = c.t;
         break;
       }
@@ -151,13 +192,23 @@ class ReplayMoment {
       at = strike + 0.35;
     }
     final hit = strike ?? at - 0.5;
+    // Not before a follow-up that came to nothing is over either.
+    var settled = at;
+    if (followUp != null) {
+      for (final c in w.cues) {
+        if (c.kind == PitchCueKind.followUp) {
+          settled = math.max(settled, c.t + 0.35);
+        }
+      }
+    }
+    final until = nextActionAfter(s, math.max(w.start, at));
 
     // One shot of the match, start to end: from the last cut before it to
     // the next after. Only a cut that leaves less than [cutLead] of the move
     // (one right on a penalty's kick, or a beat before a quick shot) is
     // played through, as it was live.
     var before = s.start;
-    var after = s.totalSeconds;
+    var after = math.min(s.totalSeconds, until - 0.05);
     for (final b in breaks) {
       if (b <= hit + 1e-6) {
         if (at - b >= cutLead) before = math.max(before, b + 0.05);
@@ -179,9 +230,10 @@ class ReplayMoment {
       at: at,
       to: to,
       offerAt: math.max(
-        at + offerDelay,
+        settled + offerDelay,
         goal == null ? 0 : pb.revealAt(i!),
       ),
+      until: until,
     );
   }
 
@@ -189,7 +241,8 @@ class ReplayMoment {
   String toString() =>
       'ReplayMoment(${goal == null ? 'chance' : 'goal'} '
       '${from.toStringAsFixed(2)}..${at.toStringAsFixed(2)}..'
-      '${to.toStringAsFixed(2)}, offered ${offerAt.toStringAsFixed(2)})';
+      '${to.toStringAsFixed(2)}, offered ${offerAt.toStringAsFixed(2)}..'
+      '${until.toStringAsFixed(2)})';
 }
 
 /// How a [moment] is replayed when the picture has been seen up to
@@ -272,7 +325,8 @@ class PitchReplayController extends ChangeNotifier {
   /// A replay played out or was skipped: live play may go on.
   final VoidCallback _onEnded;
 
-  /// How long an offer stays up.
+  /// How long an offer stays up at most: it goes sooner when the match
+  /// moves on (see [ReplayMoment.until]).
   static const Duration offerFor = Duration(seconds: 6);
 
   /// A live step longer than this (screen seconds) is a jump, not play:
@@ -288,6 +342,9 @@ class PitchReplayController extends ChangeNotifier {
   final List<({ReplayMoment moment, double seenTo})> _earlier = [];
 
   ReplayMoment? _offered;
+
+  /// When the offer that is up goes, in screen seconds of [_playback].
+  double _offerUntil = 0;
   Timer? _offerTimer;
   ReplayMoment? _autoPending;
 
@@ -321,7 +378,7 @@ class PitchReplayController extends ChangeNotifier {
     final played = (s - _seen).abs() <= _jump;
     _seen = s;
     // Another moment of the match: what was offered is long gone.
-    if (!played) _offer(null);
+    if (!played || s >= _offerUntil) _offer(null);
     // The clock put back (never in play): what lies ahead comes again.
     while (_next > 0 && _moments[_next - 1].offerAt > s) {
       _next--;
@@ -329,7 +386,10 @@ class PitchReplayController extends ChangeNotifier {
     while (_next < _moments.length && _moments[_next].offerAt <= s) {
       final m = _moments[_next++];
       if (!played) continue;
-      _offer(m);
+      if (s < m.until) {
+        _offerUntil = m.until;
+        _offer(m);
+      }
       _autoPending = auto.plays(goal: m.goal != null) ? m : null;
     }
     final due = _autoPending;
@@ -358,6 +418,8 @@ class PitchReplayController extends ChangeNotifier {
       _next++;
     }
     _autoPending = null;
+    // An offer still up is timed on the new picture.
+    _offerUntil = ReplayMoment.nextActionAfter(pb.script, s);
   }
 
   void _offer(ReplayMoment? m) {
