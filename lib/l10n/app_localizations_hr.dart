@@ -16974,6 +16974,36 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other pogađa stativu, a $player zabija odbijanac! GOL!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other pogađa prečku, a $player zabija odbijanac! GOL!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Stativa, lopta se vraća, a $player je sprema u mrežu! GOL!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'Prečka, lopta se vraća, a $player je sprema u mrežu! GOL!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'GOL! $player prolazi braniča i sam završava akciju!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Kakav solo prodor! $player pogađa mrežu! GOL!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player puca, ali $keeper brani.';
   }
@@ -25370,6 +25400,18 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Dvije skupine po osam u četiri razine (šeširi 1 i 2, 3 i 4, 5 i 6, 7 i 8): svaka momčad igra protiv jednog suparnika iz svake razine, četiri utakmice. Prve četiri iz svake skupine idu u četvrtfinale; nema utakmice za treće mjesto.';
+
+  @override
+  String get rankingOwnTeam => 'Tvoja momčad';
+
+  @override
+  String get rankingColWas => 'Prije';
+
+  @override
+  String get rankingBiggestClimb => 'Najveći uspon';
+
+  @override
+  String get rankingBiggestFall => 'Najveći pad';
 
   @override
   String get settingsFullscreenTitle => 'Cijeli zaslon';

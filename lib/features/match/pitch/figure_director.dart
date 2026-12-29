@@ -745,15 +745,18 @@ class FigureDirector {
 
   /// A man running with the ball past an opponent close by, and keeping
   /// it: he takes him on (a step-over, a feint, a cut inside, a nutmeg
-  /// when he goes straight through), and the man beaten lunges at it. One
-  /// per run with the ball.
+  /// when he goes straight through), and the man beaten lunges at it. Two
+  /// at most in a run with the ball, never the same man twice.
   void _readTakeOn(CarryPhase p) {
     if (p.t1 - p.t0 < 0.7) return;
     final i = p.carrier;
     final id = _idOf(i);
     if (id == null || _keeperAt(id, p.t0)) return;
     final team = script.actorList[i].teamNationId;
+    int? first;
+    var after = double.negativeInfinity;
     for (var t = p.t0 + 0.2; t < p.t1 - 0.35; t += 0.1) {
+      if (t < after) continue;
       final v = velocity(i, t);
       final speed = v.length;
       if (speed < 3) continue;
@@ -761,6 +764,7 @@ class FigureDirector {
       if (at == null) continue;
       for (final o in script.actorList) {
         if (o.teamNationId == team || _keeperAt(o.playerId, t)) continue;
+        if (o.playerId == first) continue;
         final q = _at(o.playerId, t);
         if (q == null) continue;
         final rel = q - at;
@@ -795,7 +799,10 @@ class FigureDirector {
           ),
         );
         takeOns.add((t: t, carrierId: id, defenderId: o.playerId));
-        return;
+        if (first != null) return;
+        first = o.playerId;
+        after = t + 0.8;
+        break;
       }
     }
   }

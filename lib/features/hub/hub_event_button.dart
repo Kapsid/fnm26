@@ -28,6 +28,8 @@ import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/hub/round_popup.dart';
 import 'package:fnm/features/messages/message_popup.dart';
 import 'package:fnm/features/messages/message_providers.dart';
+import 'package:fnm/features/messages/message_sheet.dart';
+import 'package:fnm/features/messages/sa_cup_invite_actions.dart';
 import 'package:fnm/features/onboarding/tour_keys.dart';
 import 'package:fnm/features/press/press_copy.dart';
 import 'package:fnm/features/press/press_desk.dart';
@@ -503,6 +505,35 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
             ),
           );
         }());
+      case HubEventKind.cupInvitation:
+        // The invitation itself, with its accept and decline. Closed without
+        // an answer it is asked again here, until the draw.
+        _guarded(context, () async {
+          final career = await ref
+              .read(careerRepositoryProvider)
+              .byId(careerId);
+          final message = career == null
+              ? null
+              : await openSaCupInvite(
+                  ref.read(competitionRepositoryProvider),
+                  career,
+                );
+          if (message == null) {
+            ref.invalidate(nextEventProvider(careerId));
+            return;
+          }
+          if (!context.mounted) return;
+          await showAppPopup<void>(
+            context: context,
+            builder: (popupContext) => MessageSheet(
+              message: message,
+              action: (
+                label: AppLocalizations.of(popupContext).messagesDone,
+                onPressed: () => Navigator.of(popupContext).pop(),
+              ),
+            ),
+          );
+        });
       case HubEventKind.managerSkills:
         // Marked seen as it is TAKEN, not when the points are spent: a manager
         // who looks at his skills and decides to bank them has answered the

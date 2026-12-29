@@ -16887,6 +16887,36 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other попадает в штангу, а $player добивает! ГОЛ!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other попадает в перекладину, а $player добивает! ГОЛ!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Штанга, мяч отскакивает, и $player добивает! ГОЛ!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'Перекладина, мяч отскакивает, и $player добивает! ГОЛ!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'ГОЛ! $player обыгрывает защитника и сам завершает атаку!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Какой сольный проход! $player забивает! ГОЛ!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player бьёт, но $keeper спасает.';
   }
@@ -25316,6 +25346,18 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Две группы по восемь команд в четырёх уровнях (корзины 1 и 2, 3 и 4, 5 и 6, 7 и 8): каждая команда играет с одним соперником из каждого уровня, всего четыре матча. Первые четыре команды каждой группы выходят в четвертьфинал; матча за третье место нет.';
+
+  @override
+  String get rankingOwnTeam => 'Твоя команда';
+
+  @override
+  String get rankingColWas => 'Было';
+
+  @override
+  String get rankingBiggestClimb => 'Лучший рост';
+
+  @override
+  String get rankingBiggestFall => 'Худшее падение';
 
   @override
   String get settingsFullscreenTitle => 'Полный экран';

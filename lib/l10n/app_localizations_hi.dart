@@ -16553,6 +16553,36 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other का शॉट पोस्ट से टकराया, और $player ने रिबाउंड पर गोल कर दिया! गोल!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other का शॉट क्रॉसबार से टकराया, और $player ने रिबाउंड पर गोल कर दिया! गोल!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'पोस्ट से टकराकर गेंद $player के पास लौटी, और अंदर! गोल!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'क्रॉसबार से टकराकर गेंद $player के पास लौटी, और अंदर! गोल!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'गोल! $player ने डिफ़ेंडर को छकाया और ख़ुद ही गोल कर दिया!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return '$player की शानदार एकल दौड़! गोल!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player का शॉट, लेकिन $keeper ने बचा लिया।';
   }
@@ -24918,6 +24948,18 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'चार स्तरों में आठ-आठ टीमों के दो ग्रुप (पॉट 1 और 2, 3 और 4, 5 और 6, 7 और 8): हर टीम हर स्तर से एक प्रतिद्वंद्वी से खेलती है, कुल चार मैच। हर ग्रुप की शीर्ष चार टीमें क्वार्टर-फ़ाइनल में पहुँचती हैं; तीसरे स्थान का मैच नहीं होता।';
+
+  @override
+  String get rankingOwnTeam => 'आपकी टीम';
+
+  @override
+  String get rankingColWas => 'पहले';
+
+  @override
+  String get rankingBiggestClimb => 'सबसे बड़ी बढ़त';
+
+  @override
+  String get rankingBiggestFall => 'सबसे बड़ी गिरावट';
 
   @override
   String get settingsFullscreenTitle => 'फ़ुलस्क्रीन';

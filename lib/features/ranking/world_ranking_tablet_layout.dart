@@ -4,9 +4,10 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 part of 'world_ranking_screen.dart';
 
-/// The world ranking on a tablet: every nation in a sortable table, the
-/// picked one's record in the pane beside it (the manager's own until he
-/// picks another). Above the table, the phone's "your team" card.
+/// The world ranking on a tablet: every nation in a sortable table on the
+/// right. Beside it the phone's silver team plate and the biggest movers, and
+/// under them the picked nation's record (the manager's own until he picks
+/// another).
 class _WorldRankingTabletLayout extends ConsumerStatefulWidget {
   const _WorldRankingTabletLayout({required this.careerId});
 
@@ -53,13 +54,19 @@ class _WorldRankingTabletLayoutState
 
   AppLocalizations? _setsL;
   RankingData? _setsData;
+  bool _setsRegion = true;
   List<GridColumnSet<Nation>> _sets = const [];
 
-  List<GridColumnSet<Nation>> _setsFor(AppLocalizations l, RankingData data) {
-    if (_setsL != l || !identical(_setsData, data)) {
+  List<GridColumnSet<Nation>> _setsFor(
+    AppLocalizations l,
+    RankingData data, {
+    required bool region,
+  }) {
+    if (_setsL != l || !identical(_setsData, data) || _setsRegion != region) {
       _setsL = l;
       _setsData = data;
-      _sets = rankingColumnSets(l, data);
+      _setsRegion = region;
+      _sets = rankingColumnSets(l, data, region: region);
     }
     return _sets;
   }
@@ -86,137 +93,143 @@ class _WorldRankingTabletLayoutState
     final region = ref.watch(selectedRankRegionProvider);
     return Scaffold(
       key: WorldRankingScreen.tabletLayoutKey,
-      body: dataAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => AppErrorState(
-          message: l.rankingCouldNotLoad('').trim(),
-          onRetry: () => ref.invalidate(worldRankingProvider(careerId)),
-        ),
-        data: (data) {
-          if (data == null) return Center(child: Text(l.rankingNoRanking));
-          final rows = _rowsFor(data, region);
-          final sets = _setsFor(l, data);
-          final player = rows
-              .where((n) => n.id == data.playerNationId)
-              .firstOrNull;
-          final now = data.position[data.playerNationId];
-          _focus(region, player, now);
-          return DetailPaneScope(
-            controller: _pane,
-            child: ListenableBuilder(
-              listenable: _pane,
-              builder: (context, _) {
-                final target = _pane.value ?? NationTarget(data.playerNationId);
-                final selectedId = switch (target) {
-                  NationTarget(:final nationId) => nationId,
-                  _ => null,
-                };
-                final selected = rows
-                    .where((n) => n.id == selectedId)
-                    .firstOrNull;
-                return Padding(
-                  padding: const EdgeInsets.all(AppSpacing.md),
-                  child: MasterDetail(
-                    initialFraction: 0.58,
-                    minFraction: 0.45,
-                    maxFraction: 0.7,
-                    minDetailWidth: 320,
-                    master: PanelBox(
-                      child: Column(
+      body: LayoutBuilder(
+        builder: (context, box) => dataAsync.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => AppErrorState(
+            message: l.rankingCouldNotLoad('').trim(),
+            onRetry: () => ref.invalidate(worldRankingProvider(careerId)),
+          ),
+          data: (data) {
+            if (data == null) return Center(child: Text(l.rankingNoRanking));
+            final rows = _rowsFor(data, region);
+            // The smaller tablets have no room for the region beside a readable
+            // nation record; the chips over the table still tell it.
+            final wide = box.maxWidth >= 900;
+            final sets = _setsFor(l, data, region: wide);
+            final player = rows
+                .where((n) => n.id == data.playerNationId)
+                .firstOrNull;
+            final now = data.position[data.playerNationId];
+            _focus(region, player, now);
+            return DetailPaneScope(
+              controller: _pane,
+              child: ListenableBuilder(
+                listenable: _pane,
+                builder: (context, _) {
+                  final target =
+                      _pane.value ?? NationTarget(data.playerNationId);
+                  final selectedId = switch (target) {
+                    NationTarget(:final nationId) => nationId,
+                    _ => null,
+                  };
+                  final selected = rows
+                      .where((n) => n.id == selectedId)
+                      .firstOrNull;
+                  return Padding(
+                    padding: const EdgeInsets.all(AppSpacing.md),
+                    child: MasterDetail(
+                      initialFraction: 0.42,
+                      minFraction: 0.32,
+                      maxFraction: 0.5,
+                      // Every column whole, without a sideways scroll.
+                      minDetailWidth: wide ? 552 : 432,
+                      master: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Padding(
-                            padding: const EdgeInsetsDirectional.fromSTEB(
-                              12,
-                              8,
-                              4,
-                              0,
-                            ),
-                            child: TabletScreenHeader(
-                              title: l.tourSharedWorldRankingTitle,
-                              trailing: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  IconButton(
-                                    tooltip: l.mgrListTitle,
-                                    icon: const Icon(
-                                      Icons.badge_outlined,
-                                      color: AppColors.primary,
-                                    ),
-                                    onPressed: () => context.go(
-                                      '${Routes.managers}?careerId=$careerId',
-                                    ),
-                                  ),
-                                  IconButton(
-                                    tooltip: l.rankingCentreOnMe,
-                                    icon: const Icon(
-                                      Icons.my_location_rounded,
-                                      color: AppColors.primary,
-                                    ),
-                                    onPressed: () =>
-                                        _centre(player, animate: true),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          // The phone's "your team" card, the same tap to
-                          // the full chart (a dialog here).
-                          Padding(
-                            padding: const EdgeInsets.fromLTRB(
-                              AppSpacing.md,
-                              AppSpacing.xs,
-                              AppSpacing.md,
-                              0,
-                            ),
-                            child: RankTeamCard(
-                              careerId: careerId,
-                              data: data,
-                            ),
-                          ),
-                          _RegionFilter(
-                            selected: region,
-                            onSelect: (r) =>
-                                ref
-                                        .read(
-                                          selectedRankRegionProvider.notifier,
-                                        )
-                                        .state =
-                                    r,
-                          ),
+                          // The phone's plate, the same tap to the full chart
+                          // (a dialog here).
+                          RankTeamCard(careerId: careerId, data: data),
+                          RankMovers(careerId: careerId, data: data),
+                          const SizedBox(height: AppSpacing.sm),
                           Expanded(
-                            child: DataGrid<Nation>(
-                              rows: rows,
-                              columnSets: sets,
-                              // The nations arrive in ranking order: the
-                              // arrow says so, and a tap on Rank reverses it.
-                              initialSortId: rankingDefaultSortId,
-                              initialAscending: true,
-                              selected: selected,
-                              rowsController: _rowsController,
-                              onSelect: (n) => openNation(
-                                context,
+                            child: PanelBox(
+                              child: DetailPaneHost(
                                 careerId: careerId,
-                                nationId: n.id,
+                                target: target,
+                                placeholder: l.panePickNation,
                               ),
                             ),
                           ),
                         ],
                       ),
-                    ),
-                    detail: PanelBox(
-                      child: DetailPaneHost(
-                        careerId: careerId,
-                        target: target,
-                        placeholder: l.panePickNation,
+                      detail: PanelBox(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsetsDirectional.fromSTEB(
+                                12,
+                                8,
+                                4,
+                                0,
+                              ),
+                              child: TabletScreenHeader(
+                                title: l.tourSharedWorldRankingTitle,
+                                trailing: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    IconButton(
+                                      tooltip: l.mgrListTitle,
+                                      icon: const Icon(
+                                        Icons.badge_outlined,
+                                        color: AppColors.primary,
+                                      ),
+                                      onPressed: () => context.go(
+                                        '${Routes.managers}?careerId=$careerId',
+                                      ),
+                                    ),
+                                    IconButton(
+                                      tooltip: l.rankingCentreOnMe,
+                                      icon: const Icon(
+                                        Icons.my_location_rounded,
+                                        color: AppColors.primary,
+                                      ),
+                                      onPressed: () =>
+                                          _centre(player, animate: true),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            _RegionFilter(
+                              selected: region,
+                              onSelect: (r) =>
+                                  ref
+                                          .read(
+                                            selectedRankRegionProvider.notifier,
+                                          )
+                                          .state =
+                                      r,
+                            ),
+                            Expanded(
+                              child: DataGrid<Nation>(
+                                rows: rows,
+                                columnSets: sets,
+                                // The nations arrive in ranking order: the
+                                // arrow says so, and a tap on Rank reverses it.
+                                initialSortId: rankingDefaultSortId,
+                                initialAscending: true,
+                                selected: selected,
+                                isPlate: (n) => n.id == data.playerNationId,
+                                rowsController: _rowsController,
+                                onSelect: (n) => openNation(
+                                  context,
+                                  careerId: careerId,
+                                  nationId: n.id,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                );
-              },
-            ),
-          );
-        },
+                  );
+                },
+              ),
+            );
+          },
+        ),
       ),
     );
   }
@@ -225,17 +238,21 @@ class _WorldRankingTabletLayoutState
 /// The column the ranking's rows arrive sorted by, best place first.
 const String rankingDefaultSortId = 'rank';
 
-/// The ranking table's one view: place, movement, nation, region, points.
-/// Rank sorts best first on the first tap; movement and points biggest first.
+/// The ranking table's one view: place, nation, region, the place held at the
+/// last freeze, the movement since, points. Rank sorts best first on the
+/// first tap; movement and points biggest first.
 ///
-/// The place is a narrow right-aligned figure, the movement its own compact
-/// column (an arrow and the places, coloured), and the nation set off from it
-/// by a clear gap. What the movement is measured from is the Move header's
-/// tooltip, not a sentence over the table.
+/// What the movement is measured from is the Move header's tooltip, not a
+/// sentence over the table.
 List<GridColumnSet<Nation>> rankingColumnSets(
   AppLocalizations l,
-  RankingData data,
-) {
+  RankingData data, {
+  bool region = true,
+}) {
+  final since = switch (data.baseline) {
+    RankBaseline.worldChampionshipDraw => l.rankingSinceWcDraw,
+    RankBaseline.cycleStart => l.rankingSinceCycleStart,
+  };
   return [
     GridColumnSet<Nation>(
       id: 'overview',
@@ -252,18 +269,6 @@ List<GridColumnSet<Nation>> rankingColumnSets(
               Text('${data.position[n.id] ?? data.nations.indexOf(n) + 1}'),
         ),
         GridColumn<Nation>(
-          id: 'move',
-          label: l.gridColMove,
-          tooltip: switch (data.baseline) {
-            RankBaseline.worldChampionshipDraw => l.rankingSinceWcDraw,
-            RankBaseline.cycleStart => l.rankingSinceCycleStart,
-          },
-          width: 64,
-          numeric: true,
-          sortKey: (n) => data.movement[n.id] ?? 0,
-          cell: (n) => RankMovementInline(data.movement[n.id] ?? 0),
-        ),
-        GridColumn<Nation>(
           id: 'nation',
           label: l.gridColNation,
           flex: 3,
@@ -273,25 +278,15 @@ List<GridColumnSet<Nation>> rankingColumnSets(
             final mine = n.id == data.playerNationId;
             return Row(
               children: [
-                FlagDisc(n.code, size: 22, highlighted: mine),
+                FlagDisc(n.code, size: 22),
                 const SizedBox(width: AppSpacing.sm),
                 Flexible(
-                  child: WholeText(
-                    n.name,
-                    shortText:
-                        NationShortNames.shortFor(
-                          n.code,
-                          n.name,
-                          l.localeName,
-                        ) ??
-                        n.shortCode,
-                    maxLines: 1,
-                    shrinkBeforeShortening: 1,
-                    breakWords: false,
+                  child: _NationName(
+                    n,
                     style: mine
                         ? TabletText.cell.copyWith(
                             fontWeight: FontWeight.w700,
-                            color: AppColors.primary,
+                            color: SilverPlate.ink,
                           )
                         : null,
                   ),
@@ -300,12 +295,42 @@ List<GridColumnSet<Nation>> rankingColumnSets(
             );
           },
         ),
+        if (region)
+          GridColumn<Nation>(
+            id: 'region',
+            label: l.gridColRegion,
+            flex: 2,
+            sortKey: (n) => n.confederation.index,
+            cell: (n) => Text(confederationLabel(l, n.confederation)),
+          ),
         GridColumn<Nation>(
-          id: 'region',
-          label: l.gridColRegion,
-          flex: 2,
-          sortKey: (n) => n.confederation.index,
-          cell: (n) => Text(confederationLabel(l, n.confederation)),
+          id: 'was',
+          label: l.rankingColWas,
+          tooltip: since,
+          width: 60,
+          numeric: true,
+          firstAscending: true,
+          sortKey: (n) =>
+              (data.position[n.id] ?? 0) + (data.movement[n.id] ?? 0),
+          cell: (n) => Text(
+            '${(data.position[n.id] ?? 0) + (data.movement[n.id] ?? 0)}',
+          ),
+        ),
+        GridColumn<Nation>(
+          id: 'move',
+          label: l.gridColMove,
+          tooltip: since,
+          width: 76,
+          gapBefore: 12,
+          numeric: true,
+          sortKey: (n) => data.movement[n.id] ?? 0,
+          cell: (n) => SizedBox(
+            width: 48,
+            child: RankMovement(
+              data.movement[n.id] ?? 0,
+              onPlate: n.id == data.playerNationId,
+            ),
+          ),
         ),
         GridColumn<Nation>(
           id: 'points',
@@ -318,44 +343,4 @@ List<GridColumnSet<Nation>> rankingColumnSets(
       ],
     ),
   ];
-}
-
-/// A nation's movement on one line, for the tablet table: a coloured arrow
-/// and the places beside it (3 up, 2 down), or a dash for no change. The
-/// phone's [RankMovement] stacks the two, which a table row has no room for.
-class RankMovementInline extends StatelessWidget {
-  const RankMovementInline(this.delta, {super.key});
-
-  /// Places climbed (positive) or dropped (negative).
-  final int delta;
-
-  @override
-  Widget build(BuildContext context) {
-    if (delta == 0) {
-      return const Icon(
-        Icons.remove,
-        size: 14,
-        color: AppColors.outlineVariant,
-      );
-    }
-    final up = delta > 0;
-    final color = up ? AppColors.up : AppColors.down;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(
-          up ? Icons.arrow_drop_up : Icons.arrow_drop_down,
-          size: 18,
-          color: color,
-        ),
-        Text(
-          '${delta.abs()}',
-          style: TabletText.cellNumeric.copyWith(
-            color: color,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ],
-    );
-  }
 }

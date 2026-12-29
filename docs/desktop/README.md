@@ -17,6 +17,10 @@ desktopu si ho zapne přes `AppLook.debugDesktop = true`.
   stavový řádek se zkratkami.
 - **Plech** (`lib/shared/desktop/steel.dart`): `SteelPlate`, `SteelHeader`,
   `SteelButton`. Jiné přechody a stíny na desktopu nepoužívat.
+- **Stříbrná plocha** (`lib/shared/widgets/silver_plate.dart`): probíhající
+  soutěž, splněný úspěch a vlastní tým v žebříčku. Na desktopu je z plechu
+  lišty (`Steel.sheet`) a je stejná v obou režimech, takže co na ní leží,
+  bere barvy ze `SilverPlate`, ne z `AppColors`.
 - **Hranaté rohy**: rádiusy brát z `AppRadii` nebo `LookRadius`, ty jsou na
   desktopu nulové. Kulaté zůstávají jen žetony hráčů v sestavě.
 - **Tmavý a světlý režim** (`lib/core/theme/desktop_look.dart`): barvy

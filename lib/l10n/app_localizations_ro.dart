@@ -17060,6 +17060,36 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other lovește bara, iar $player reia în poartă! GOL!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other lovește transversala, iar $player reia în poartă! GOL!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Bară, mingea revine la $player și intră! GOL!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'Transversală, mingea revine la $player și intră! GOL!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'GOL! $player trece de fundaș și finalizează singur!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Ce acțiune individuală a lui $player! GOL!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player șutează, dar $keeper apără.';
   }
@@ -25474,6 +25504,18 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Două grupe de opt în patru niveluri (urnele 1 și 2, 3 și 4, 5 și 6, 7 și 8): fiecare echipă joacă cu un adversar din fiecare nivel, patru meciuri. Primele patru din fiecare grupă merg în sferturi; nu există finală mică.';
+
+  @override
+  String get rankingOwnTeam => 'Echipa dvs.';
+
+  @override
+  String get rankingColWas => 'Înainte';
+
+  @override
+  String get rankingBiggestClimb => 'Cea mai mare urcare';
+
+  @override
+  String get rankingBiggestFall => 'Cea mai mare cădere';
 
   @override
   String get settingsFullscreenTitle => 'Ecran complet';

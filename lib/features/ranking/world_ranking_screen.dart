@@ -13,16 +13,17 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/text_size.dart';
 import 'package:fnm/core/util/app_date.dart';
-import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/nation/nation_short_names.dart';
+import 'package:fnm/features/hub/progress_providers.dart' show rankingHintOf;
 import 'package:fnm/features/hub/progress_views.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/features/shell/detail_pane_host.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
+import 'package:fnm/shared/widgets/silver_plate.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -31,9 +32,11 @@ part 'world_ranking_tablet_layout.dart';
 /// The world ranking of every nation, filterable by confederation, with
 /// the player's team highlighted. Opens focused on the manager's own nation.
 ///
-/// The phone reads top down: the manager's own nation on a card (place,
-/// movement, points, a small trend line; a tap opens the full chart), the
-/// region chips, then the whole table as ONE card of dense rows.
+/// The phone reads top down: the manager's own nation on a silver plate
+/// (place, movement, trend, points; a tap opens the full chart), the
+/// ranking's biggest climb and fall, the region chips, then the whole table
+/// as ONE card of dense rows under its column titles. A short phone, or a
+/// large text size, keeps the plate to its essentials so the table stays.
 class WorldRankingScreen extends ConsumerStatefulWidget {
   const WorldRankingScreen({required this.careerId, super.key});
 
@@ -41,6 +44,9 @@ class WorldRankingScreen extends ConsumerStatefulWidget {
 
   /// The "your team" card above the table.
   static const Key teamCardKey = Key('ranking.teamCard');
+
+  /// The biggest climb and fall in the world, under the team card.
+  static const Key moversKey = Key('ranking.movers');
 
   /// The full ranking-history chart the team card opens.
   static const Key historySheetKey = Key('ranking.historySheet');
@@ -74,8 +80,9 @@ const double _rowLine = kRankRowHeight - 2 * _rowPadV;
 double _rowHeight(BuildContext context) =>
     kRankRowHeight + textScaleGrowth(context, _rowLine);
 
-/// Space above the table card, inside the scroll view.
-const double _listPadTop = AppSpacing.xs;
+/// The room (dock excluded, normal text size) under which the phone drops the
+/// plate's trend and the movers, to leave the table a handful of rows.
+const double _fullHeaderMinRoom = 580;
 
 class _WorldRankingScreenState extends ConsumerState<WorldRankingScreen> {
   final _controller = ScrollController();
@@ -113,12 +120,11 @@ class _WorldRankingScreenState extends ConsumerState<WorldRankingScreen> {
     // that can be seen.
     final viewport = _controller.position.viewportDimension - _navClearance;
     final extent = _rowHeight(context);
-    // Item `index` starts at listPadTop + index * extent; centre its middle.
-    final target = (_listPadTop + index * extent + extent / 2 - viewport / 2)
-        .clamp(
-          0.0,
-          _controller.position.maxScrollExtent,
-        );
+    // Item `index` starts at index * extent; centre its middle.
+    final target = (index * extent + extent / 2 - viewport / 2).clamp(
+      0.0,
+      _controller.position.maxScrollExtent,
+    );
     if (animate) {
       _controller.animateTo(
         target,
@@ -193,35 +199,54 @@ class _WorldRankingScreenState extends ConsumerState<WorldRankingScreen> {
           _focusPlayer(region, _playerIndex);
           final extent = _rowHeight(context);
 
-          return Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.marginMobile,
-                  AppSpacing.xs,
-                  AppSpacing.marginMobile,
-                  0,
-                ),
-                child: RankTeamCard(careerId: careerId, data: data),
-              ),
-              _RegionFilter(
-                selected: region,
-                onSelect: (r) =>
-                    ref.read(selectedRankRegionProvider.notifier).state = r,
-              ),
-              Expanded(
-                // A Builder for the body's own context: the dock's clearance
-                // is read from the padding the Scaffold gives its body.
-                child: Builder(
-                  builder: (context) {
-                    _navClearance = AppBottomNav.clearance(context);
-                    return ListView.builder(
+          return LayoutBuilder(
+            // The body's own context: the dock's clearance is read from the
+            // padding the Scaffold gives its body.
+            builder: (context, box) {
+              _navClearance = AppBottomNav.clearance(context);
+              final compact =
+                  box.maxHeight - _navClearance <
+                  MediaQuery.textScalerOf(context).scale(_fullHeaderMinRoom);
+              return Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.marginMobile,
+                      AppSpacing.xs,
+                      AppSpacing.marginMobile,
+                      0,
+                    ),
+                    child: Column(
+                      children: [
+                        RankTeamCard(
+                          careerId: careerId,
+                          data: data,
+                          compact: compact,
+                        ),
+                        if (!compact)
+                          RankMovers(careerId: careerId, data: data),
+                      ],
+                    ),
+                  ),
+                  _RegionFilter(
+                    selected: region,
+                    onSelect: (r) =>
+                        ref.read(selectedRankRegionProvider.notifier).state = r,
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: AppSpacing.marginMobile,
+                    ),
+                    child: _RankTableHeader(),
+                  ),
+                  Expanded(
+                    child: ListView.builder(
                       controller: _controller,
                       padding: AppBottomNav.padScroll(
                         context,
                         const EdgeInsets.fromLTRB(
                           AppSpacing.marginMobile,
-                          _listPadTop,
+                          0,
                           AppSpacing.marginMobile,
                           AppSpacing.marginMobile,
                         ),
@@ -236,7 +261,8 @@ class _WorldRankingScreenState extends ConsumerState<WorldRankingScreen> {
                         points: data.points[filtered[i].id] ?? 0,
                         movement: data.movement[filtered[i].id] ?? 0,
                         isPlayer: filtered[i].id == data.playerNationId,
-                        first: i == 0,
+                        // The column titles are the card's top.
+                        first: false,
                         last: i == filtered.length - 1,
                         onTap: () => openNation(
                           context,
@@ -244,11 +270,11 @@ class _WorldRankingScreenState extends ConsumerState<WorldRankingScreen> {
                           nationId: filtered[i].id,
                         ),
                       ),
-                    );
-                  },
-                ),
-              ),
-            ],
+                    ),
+                  ),
+                ],
+              );
+            },
           );
         },
       ),
@@ -279,7 +305,7 @@ class _RegionFilter extends StatelessWidget {
           children: [
             _chip(
               context,
-              l.rankingAll,
+              l.mgrListFilterAll,
               selected == null,
               () => onSelect(null),
             ),
@@ -288,7 +314,7 @@ class _RegionFilter extends StatelessWidget {
                 padding: const EdgeInsetsDirectional.only(start: AppSpacing.sm),
                 child: _chip(
                   context,
-                  confederationLabel(l, c).capsIn(l.localeName),
+                  confederationLabel(l, c),
                   selected == c,
                   () => onSelect(c),
                 ),
@@ -313,20 +339,17 @@ class _RegionFilter extends StatelessWidget {
           alignment: Alignment.center,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
           decoration: BoxDecoration(
-            color: active
-                ? AppColors.secondaryContainer
-                : AppColors.surfaceContainer,
+            color: active ? AppColors.silverMid : AppColors.surfaceContainer,
             borderRadius: AppRadii.xlAll,
             border: Border.all(
-              color: active ? AppColors.primary : AppColors.outlineVariant,
+              color: active ? SilverPlate.edge : AppColors.outlineVariant,
             ),
           ),
           child: Text(
             label,
-            style: AppTypography.labelSmall.copyWith(
-              color: active
-                  ? AppColors.onSecondaryContainer
-                  : AppColors.onSurfaceVariant,
+            style: AppTypography.plainSmall.copyWith(
+              fontWeight: FontWeight.w600,
+              color: active ? SilverPlate.ink : AppColors.onSurfaceVariant,
             ),
           ),
         ),
@@ -335,14 +358,21 @@ class _RegionFilter extends StatelessWidget {
   }
 }
 
-/// The manager's own nation on a card above the table: flag, "#10 England",
-/// the move since the freeze the arrows measure from and the points, and a
-/// small line of the recent releases. A tap opens the full chart.
+/// The manager's own nation on a silver plate above the table: its place and
+/// the move since the freeze the arrows measure from, the line of the recent
+/// releases, its points and what one more place costs. A tap opens the full
+/// chart. [compact] keeps the first and the last line only.
 class RankTeamCard extends ConsumerWidget {
-  const RankTeamCard({required this.careerId, required this.data, super.key});
+  const RankTeamCard({
+    required this.careerId,
+    required this.data,
+    this.compact = false,
+    super.key,
+  });
 
   final int careerId;
   final RankingData data;
+  final bool compact;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -353,17 +383,27 @@ class RankTeamCard extends ConsumerWidget {
     final rank = data.position[data.playerNationId];
     if (me == null || rank == null) return const SizedBox.shrink();
     final movement = data.movement[me.id] ?? 0;
-    final points = data.points[me.id] ?? 0;
-    final caption = switch (data.baseline) {
+    final gap = rankingHintOf(data)?.gapToNext;
+    final since = switch (data.baseline) {
       RankBaseline.worldChampionshipDraw => l.rankingSinceWcDrawShort,
       RankBaseline.cycleStart => l.rankingSinceCycleStartShort,
     };
     final history = ref.watch(rankHistoryProvider(careerId)).valueOrNull;
+    final soft = AppTypography.plainSmall.copyWith(
+      color: SilverPlate.softInk,
+      fontWeight: FontWeight.w500,
+    );
+    final strong = soft.copyWith(
+      color: SilverPlate.ink,
+      fontWeight: FontWeight.w700,
+    );
     return AppCard(
       key: WorldRankingScreen.teamCardKey,
+      gradient: SilverPlate.gradient,
+      border: Border.all(color: SilverPlate.edge),
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,
-        vertical: 14,
+        vertical: 12,
       ),
       onTap: () => _openRankHistory(context, careerId: careerId, data: data),
       child: Column(
@@ -379,48 +419,212 @@ class RankTeamCard extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
+                    Text(
+                      l.rankingOwnTeam,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: soft,
+                    ),
                     WholeText(
-                      '#$rank ${me.name}',
-                      shortText: '#$rank ${me.shortCode}',
+                      compact ? '#$rank ${me.name}' : me.name,
+                      shortText: compact
+                          ? '#$rank ${me.shortCode}'
+                          : me.shortCode,
                       maxLines: 1,
                       shrinkBeforeShortening: 1,
                       breakWords: false,
-                      style: AppTypography.titleMedium,
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      '${_movementGlyph(movement)} '
-                              '${caption.capsIn(l.localeName)} · $points'
-                          .trimLeft(),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTypography.labelSmall.copyWith(
-                        color: _movementColor(movement),
-                        letterSpacing: 0,
+                      style: AppTypography.titleMedium.copyWith(
+                        color: SilverPlate.ink,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ],
                 ),
               ),
-              if (history != null && history.length >= 2) ...[
-                const SizedBox(width: 12),
-                Semantics(
-                  label: l.rankingTrend,
-                  child: SizedBox(
-                    width: 80,
-                    height: 36,
-                    child: CustomPaint(painter: RankSparklinePainter(history)),
+              const SizedBox(width: 12),
+              RankMovement(movement, onPlate: true, large: true),
+            ],
+          ),
+          if (!compact) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Row(
+              children: [
+                Text(
+                  '#$rank',
+                  maxLines: 1,
+                  style: AppTypography.displayLarge.copyWith(
+                    fontSize: 52,
+                    height: 1.1,
+                    letterSpacing: -1.5,
+                    color: SilverPlate.ink,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.lg),
+                Expanded(
+                  child: history != null && history.length >= 2
+                      ? Semantics(
+                          label: l.rankingTrend,
+                          child: SizedBox(
+                            height: 64,
+                            child: CustomPaint(
+                              painter: _PlateTrendPainter(history),
+                            ),
+                          ),
+                        )
+                      : const SizedBox.shrink(),
+                ),
+              ],
+            ),
+          ],
+          const SizedBox(height: 2),
+          Text(
+            movement == 0
+                ? since
+                : '${l.rankingMovedFromTo(rank + movement, rank)} · $since',
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: soft,
+          ),
+          Container(
+            margin: const EdgeInsets.only(top: AppSpacing.sm),
+            padding: const EdgeInsets.only(top: AppSpacing.sm),
+            decoration: BoxDecoration(
+              border: Border(
+                top: BorderSide(color: SilverPlate.ink.withValues(alpha: 0.2)),
+              ),
+            ),
+            child: Row(
+              children: [
+                Text(
+                  l.coachPoints(data.points[me.id] ?? 0),
+                  maxLines: 1,
+                  style: strong,
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Text(
+                    gap == null ? l.rankingHintTop : l.rankingHintNext(gap),
+                    textAlign: TextAlign.end,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: soft,
                   ),
                 ),
               ],
-            ],
+            ),
           ),
-          // What one more place costs, and what a result is worth.
-          RankingHintLine(data: data),
         ],
       ),
     );
   }
+}
+
+/// The nations that have climbed and fallen the furthest in the whole world
+/// since the freeze the arrows measure from. Nothing until somebody moves.
+class RankMovers extends StatelessWidget {
+  const RankMovers({required this.careerId, required this.data, super.key});
+
+  final int careerId;
+  final RankingData data;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    int move(Nation n) => data.movement[n.id] ?? 0;
+    // Ties go to the better placed: the nations arrive in ranking order.
+    Nation? climb;
+    Nation? fall;
+    for (final n in data.nations) {
+      if (move(n) > (climb == null ? 0 : move(climb))) climb = n;
+      if (move(n) < (fall == null ? 0 : move(fall))) fall = n;
+    }
+    if (climb == null && fall == null) return const SizedBox.shrink();
+    return Padding(
+      key: WorldRankingScreen.moversKey,
+      padding: const EdgeInsets.only(top: AppSpacing.sm),
+      child: Row(
+        children: [
+          if (climb != null)
+            Expanded(child: _mover(context, l.rankingBiggestClimb, climb)),
+          if (climb != null && fall != null)
+            const SizedBox(width: AppSpacing.sm),
+          if (fall != null)
+            Expanded(child: _mover(context, l.rankingBiggestFall, fall)),
+        ],
+      ),
+    );
+  }
+
+  Widget _mover(BuildContext context, String title, Nation n) {
+    final l = AppLocalizations.of(context);
+    final soft = AppTypography.plainSmall.copyWith(
+      color: AppColors.onSurfaceVariant,
+    );
+    return AppCard(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      onTap: () => openNation(context, careerId: careerId, nationId: n.id),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: soft,
+          ),
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              FlagDisc(n.code, size: 24),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _NationName(n, style: AppTypography.plainMedium),
+                    Text(
+                      l.rankingNowRank(data.position[n.id] ?? n.ranking),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: soft,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 6),
+              RankMovement(data.movement[n.id] ?? 0),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A nation's name on one line. A name too long for its place gives way to
+/// its short form ("Bosnia and Herzegovina" to "Bosnia"), or else its code,
+/// rather than an ellipsis.
+class _NationName extends StatelessWidget {
+  const _NationName(this.nation, {this.style});
+
+  final Nation nation;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) => WholeText(
+    nation.name,
+    shortText:
+        NationShortNames.shortFor(
+          nation.code,
+          nation.name,
+          Localizations.localeOf(context).languageCode,
+        ) ??
+        nation.shortCode,
+    maxLines: 1,
+    shrinkBeforeShortening: 1,
+    breakWords: false,
+    style: style,
+  );
 }
 
 /// The full chart of the manager's nation's place over the recent releases,
@@ -450,6 +654,13 @@ void _openRankHistory(
             children: [
               _RankHistoryChart(careerId: careerId),
               RankMovementHeader(baseline: data.baseline, from: from, now: now),
+              // What one more place costs, and what a result is worth.
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.marginMobile,
+                ),
+                child: RankingHintLine(data: data),
+              ),
             ],
           ),
         ),
@@ -464,12 +675,6 @@ String _movementGlyph(int delta) => delta == 0
     : delta > 0
     ? '▲$delta'
     : '▼${-delta}';
-
-Color _movementColor(int delta) => delta == 0
-    ? AppColors.outline
-    : delta > 0
-    ? AppColors.positive
-    : AppColors.error;
 
 /// A bare trend line of the recent ranking releases: rank 1 at the top.
 class RankSparklinePainter extends CustomPainter {
@@ -511,8 +716,160 @@ class RankSparklinePainter extends CustomPainter {
       old.points != points;
 }
 
-/// One nation's line in the world ranking table: its place, how far it has
-/// moved since the last freeze, its flag, its name and its points.
+/// The recent releases in dark ink on the silver plate, rank 1 at the top,
+/// with the first and the latest place written on the line's ends.
+class _PlateTrendPainter extends CustomPainter {
+  _PlateTrendPainter(this.points);
+
+  final List<RankHistoryPoint> points;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (points.length < 2) return;
+    final ranks = points.map((p) => p.rank).toList();
+    final best = ranks.reduce((a, b) => a < b ? a : b);
+    final worst = ranks.reduce((a, b) => a > b ? a : b);
+    const side = 10.0;
+    const pad = 17.0;
+    Offset at(int i) => Offset(
+      side + (size.width - 2 * side) * i / (points.length - 1),
+      best == worst
+          ? size.height / 2
+          : pad + (size.height - 2 * pad) * (ranks[i] - best) / (worst - best),
+    );
+    final path = Path()..moveTo(at(0).dx, at(0).dy);
+    for (var i = 1; i < points.length; i++) {
+      path.lineTo(at(i).dx, at(i).dy);
+    }
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = SilverPlate.ink
+        ..strokeWidth = 2.2
+        ..style = PaintingStyle.stroke
+        ..strokeJoin = StrokeJoin.round
+        ..strokeCap = StrokeCap.round,
+    );
+    final dot = Paint()..color = SilverPlate.ink;
+    final last = points.length - 1;
+    for (var i = 0; i <= last; i++) {
+      canvas.drawCircle(at(i), i == last ? 4.5 : 2.5, dot);
+    }
+    for (final i in [0, last]) {
+      final text = TextPainter(
+        text: TextSpan(
+          text: '${ranks[i]}',
+          style: AppTypography.plainSmall.copyWith(
+            fontSize: 12,
+            height: 1,
+            color: i == last ? SilverPlate.ink : SilverPlate.softInk,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        textDirection: ui.TextDirection.ltr,
+      )..layout();
+      // On the side the line does not run to: under an end it climbs from
+      // or falls to, over the others.
+      final other = ranks[i == 0 ? last : 0];
+      final under = ranks[i] > other;
+      text.paint(
+        canvas,
+        Offset(
+          (at(i).dx - text.width / 2).clamp(0.0, size.width - text.width),
+          under ? at(i).dy + 5 : at(i).dy - 5 - text.height,
+        ),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _PlateTrendPainter old) => old.points != points;
+}
+
+/// Where a phone row's figures sit, shared by the rows and their titles.
+/// The cells grow with the reader's text size; the place the nation came
+/// from gives way when that leaves the name too little room.
+class _RankColumns {
+  _RankColumns(BuildContext context)
+    : scale = MediaQuery.textScalerOf(context).scale(1);
+
+  final double scale;
+
+  double get rank => 30 * scale;
+  double get was => 28 * scale;
+  double get move => _movementWidth * scale;
+  double get points => 38 * scale;
+  bool get showWas => scale <= 1.15;
+
+  static const double gap = 8;
+  static const double side = 13;
+}
+
+/// The table's column titles: the top edge of its card.
+class _RankTableHeader extends StatelessWidget {
+  const _RankTableHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final c = _RankColumns(context);
+    Widget title(String text, Alignment alignment) => FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: alignment,
+      child: Text(
+        text,
+        maxLines: 1,
+        style: AppTypography.plainSmall.copyWith(
+          fontSize: 12,
+          color: AppColors.onSurfaceVariant,
+        ),
+      ),
+    );
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final start = rtl ? Alignment.centerRight : Alignment.centerLeft;
+    final end = rtl ? Alignment.centerLeft : Alignment.centerRight;
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: _RankColumns.side,
+        vertical: 6,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceContainer,
+        borderRadius: BorderRadius.vertical(
+          top: AppRadii.corner(AppRadii.base),
+        ),
+        border: const Border(
+          top: BorderSide(color: AppColors.outlineVariant),
+          left: BorderSide(color: AppColors.outlineVariant),
+          right: BorderSide(color: AppColors.outlineVariant),
+          bottom: BorderSide(color: AppColors.outlineVariant),
+        ),
+      ),
+      child: Row(
+        children: [
+          SizedBox(width: c.rank, child: title('#', start)),
+          const SizedBox(width: _RankColumns.gap),
+          Expanded(child: title(l.gridColNation, start)),
+          if (c.showWas) ...[
+            const SizedBox(width: _RankColumns.gap),
+            SizedBox(width: c.was, child: title(l.rankingColWas, end)),
+          ],
+          const SizedBox(width: _RankColumns.gap),
+          SizedBox(
+            width: c.move,
+            child: title(l.gridColMove, Alignment.center),
+          ),
+          const SizedBox(width: _RankColumns.gap),
+          SizedBox(width: c.points, child: title(l.gridColPoints, end)),
+        ],
+      ),
+    );
+  }
+}
+
+/// One nation's line in the world ranking table: its place, its flag and
+/// name, the place it held at the last freeze, how far it has moved since,
+/// and its points. The manager's own line is a silver plate.
 ///
 /// The rows together make ONE card: [first] carries the card's top edge and
 /// rounded corners, [last] its foot, and every other row a hairline divider
@@ -547,7 +904,7 @@ class RankRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
+    final columns = _RankColumns(context);
     const edge = BorderSide(color: AppColors.outlineVariant);
     final corner = AppRadii.corner(AppRadii.base);
     // One visible colour on every side drawn, so a rounded slice can carry a
@@ -565,8 +922,15 @@ class RankRow extends StatelessWidget {
       top: first ? corner : Radius.zero,
       bottom: last ? corner : Radius.zero,
     );
+    final ink = isPlayer ? SilverPlate.ink : AppColors.onSurface;
     final nameStyle = AppTypography.bodyMedium.copyWith(
+      color: ink,
       fontWeight: isPlayer ? FontWeight.w700 : null,
+    );
+    final figure = AppTypography.plainMedium.copyWith(
+      color: ink,
+      fontWeight: isPlayer ? FontWeight.w700 : null,
+      fontFeatures: const [ui.FontFeature.tabularFigures()],
     );
     return MouseRegion(
       cursor: SystemMouseCursors.click,
@@ -576,29 +940,20 @@ class RankRow extends StatelessWidget {
         child: Container(
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            color: isPlayer
-                ? AppColors.surfaceContainerHigh
-                : AppColors.surfaceContainer,
+            color: AppColors.surfaceContainer,
+            gradient: isPlayer ? SilverPlate.gradient : null,
             borderRadius: radius,
             border: border,
           ),
           child: Stack(
             children: [
-              if (!first)
+              if (!first && !isPlayer)
                 const PositionedDirectional(
                   start: 0,
                   end: 0,
                   top: 0,
                   height: 1,
                   child: ColoredBox(color: AppColors.surfaceContainerHighest),
-                ),
-              if (isPlayer)
-                const PositionedDirectional(
-                  start: 0,
-                  top: 0,
-                  bottom: 0,
-                  width: 3,
-                  child: ColoredBox(color: AppColors.primary),
                 ),
               Padding(
                 padding: const EdgeInsets.symmetric(
@@ -611,45 +966,45 @@ class RankRow extends StatelessWidget {
                     // tighter fit shrinks the number rather than cut it (a
                     // fixed 30 showed 194th as "19" under a larger text size).
                     SizedBox(
-                      width: MediaQuery.textScalerOf(context).scale(30),
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: AlignmentDirectional.centerStart,
-                        child: Text('$rank', maxLines: 1, style: nameStyle),
-                      ),
+                      width: columns.rank,
+                      child: _fit(Text('$rank', maxLines: 1, style: nameStyle)),
                     ),
-                    SizedBox(
-                      width: _movementWidth,
-                      child: RankMovement(movement),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
+                    const SizedBox(width: _RankColumns.gap),
                     FlagDisc(nation.code, size: 22),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      // A name too long for the row gives way to its short
-                      // form ("Bosnia and Herzegovina" to "Bosnia"), or else
-                      // its code, rather than an ellipsis.
-                      child: WholeText(
-                        nation.name,
-                        shortText:
-                            NationShortNames.shortFor(
-                              nation.code,
-                              nation.name,
-                              Localizations.localeOf(context).languageCode,
-                            ) ??
-                            nation.shortCode,
-                        maxLines: 1,
-                        shrinkBeforeShortening: 1,
-                        breakWords: false,
-                        style: nameStyle,
+                    const SizedBox(width: _RankColumns.gap),
+                    Expanded(child: _NationName(nation, style: nameStyle)),
+                    if (columns.showWas) ...[
+                      const SizedBox(width: _RankColumns.gap),
+                      SizedBox(
+                        width: columns.was,
+                        child: _fit(
+                          end: true,
+                          Text(
+                            '${rank + movement}',
+                            maxLines: 1,
+                            style: figure.copyWith(
+                              fontWeight: FontWeight.w400,
+                              color: isPlayer
+                                  ? SilverPlate.softInk
+                                  : AppColors.outline,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                    const SizedBox(width: _RankColumns.gap),
+                    SizedBox(
+                      width: columns.move,
+                      child: RankMovement(movement, onPlate: isPlayer),
+                    ),
+                    const SizedBox(width: _RankColumns.gap),
+                    SizedBox(
+                      width: columns.points,
+                      child: _fit(
+                        end: true,
+                        Text('$points', maxLines: 1, style: figure),
                       ),
                     ),
-                    if (isPlayer) ...[
-                      const SizedBox(width: AppSpacing.sm),
-                      TacticalChip(l.rankingYourTeam),
-                    ],
-                    const SizedBox(width: 10),
-                    Text('$points', style: AppTypography.labelMedium),
                   ],
                 ),
               ),
@@ -659,32 +1014,70 @@ class RankRow extends StatelessWidget {
       ),
     );
   }
+
+  static Widget _fit(Widget child, {bool end = false}) => FittedBox(
+    fit: BoxFit.scaleDown,
+    alignment: end
+        ? AlignmentDirectional.centerEnd
+        : AlignmentDirectional.centerStart,
+    child: child,
+  );
 }
 
 /// Width of the movement cell in a rank row: three digits and the arrow, the
 /// worst a 200-nation table can produce after a World Championship.
-const double _movementWidth = 36;
+const double _movementWidth = 44;
 
-/// A nation's movement since the last ranking freeze, as a mono read-out: an
-/// arrow glyph and the places ("▲14", "▼5"), or a dash for no change.
+/// A nation's movement since the last ranking freeze, on a small label: an
+/// arrow glyph and the places ("▲14", "▼5"), or a bare dash for no change. A
+/// climb is silver and a fall dark steel; on a silver plate both are black.
 class RankMovement extends StatelessWidget {
-  const RankMovement(this.delta, {super.key});
+  const RankMovement(
+    this.delta, {
+    this.onPlate = false,
+    this.large = false,
+    super.key,
+  });
 
   /// Places climbed (positive) or dropped (negative).
   final int delta;
 
+  /// On silver, where only a black label stands out.
+  final bool onPlate;
+
+  /// The team card's size.
+  final bool large;
+
   @override
   Widget build(BuildContext context) {
+    final (Color? fill, Color ink) = switch (delta) {
+      0 => (null, onPlate ? SilverPlate.softInk : AppColors.outline),
+      _ when onPlate => (SilverPlate.label, SilverPlate.labelInk),
+      > 0 => (AppColors.silverMid, SilverPlate.ink),
+      _ => (AppColors.surfaceContainerHighest, AppColors.onSurfaceVariant),
+    };
     // A plain Text, deliberately: WholeText scales itself down to fit, so a
     // width guard reading didExceedMaxLines can never fail inside one.
-    return Text(
-      _movementGlyph(delta),
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      style: AppTypography.labelSmall.copyWith(
-        fontSize: 11,
-        color: _movementColor(delta),
-        letterSpacing: 0,
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: large ? 10 : 4,
+        vertical: large ? 5 : 2,
+      ),
+      decoration: BoxDecoration(color: fill, borderRadius: AppRadii.smAll),
+      child: Text(
+        _movementGlyph(delta),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        textAlign: TextAlign.center,
+        style: AppTypography.plainSmall.copyWith(
+          fontSize: large ? 16 : 12,
+          height: large ? 20 / 16 : 16 / 12,
+          // The sans has no arrows: the bundled mono draws them, rather
+          // than whatever the system falls back to.
+          fontFamilyFallback: const [AppFonts.mono, ...AppFonts.fallback],
+          fontWeight: FontWeight.w700,
+          color: ink,
+        ),
       ),
     );
   }

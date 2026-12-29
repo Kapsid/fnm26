@@ -9,6 +9,8 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/message_text.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/entities/career.dart';
+import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
@@ -56,6 +58,32 @@ saCupInviteProvider = FutureProvider.autoDispose
           career.inGameDate.isBefore(SouthAmericaCup.drawDay(wcYear));
       return (answer: answer, open: open);
     });
+
+/// The inbox message of the invitation [career]'s manager can still answer in
+/// this cycle, or null: not invited, answered already, or the draw's day
+/// reached.
+Future<MessageItem?> openSaCupInvite(
+  CompetitionRepository comp,
+  Career career,
+) async {
+  final cycle = career.cyclePointer;
+  final drawDay = SouthAmericaCup.drawDay(CareerService.worldCupYear(cycle));
+  if (!career.inGameDate.isBefore(drawDay)) return null;
+  final answer = await SouthAmericaCup.invitation(
+    comp,
+    career.id,
+    cycle,
+    career.nationId,
+  );
+  if (answer != InviteAnswer.pending) return null;
+  for (final m in await comp.messages(career.id)) {
+    if (m.category == SouthAmericaCup.inviteCategory &&
+        saCupInviteCycleOf(m.spec) == cycle) {
+      return m;
+    }
+  }
+  return null;
+}
 
 /// The manager's answer to his nation's invitation to the South America
 /// Cup (see [SouthAmericaCup.invitation]): stamped for the cycle, read by

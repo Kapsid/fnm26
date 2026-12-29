@@ -16597,6 +16597,36 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other terkena tiang, dan $player menyambar bola lantunan! GOL!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other terkena palang, dan $player menyambar bola lantunan! GOL!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Terkena tiang, bola kembali kepada $player, dan masuk! GOL!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'Terkena palang, bola kembali kepada $player, dan masuk! GOL!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'GOL! $player melepasi pengawalnya dan menyudahkannya sendiri!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Larian solo yang hebat daripada $player! GOL!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player menembak, tetapi $keeper menyelamatkan.';
   }
@@ -24992,6 +25022,18 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Dua kumpulan lapan dalam empat peringkat (pot 1 dan 2, 3 dan 4, 5 dan 6, 7 dan 8): setiap pasukan menentang seorang lawan dari setiap peringkat, empat perlawanan. Empat teratas setiap kumpulan mara ke suku akhir; tiada perlawanan tempat ketiga.';
+
+  @override
+  String get rankingOwnTeam => 'Pasukan anda';
+
+  @override
+  String get rankingColWas => 'Dulu';
+
+  @override
+  String get rankingBiggestClimb => 'Kenaikan terbesar';
+
+  @override
+  String get rankingBiggestFall => 'Kejatuhan terbesar';
 
   @override
   String get settingsFullscreenTitle => 'Skrin penuh';

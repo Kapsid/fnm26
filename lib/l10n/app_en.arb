@@ -25447,6 +25447,66 @@
       }
     }
   },
+  "pitchComPostRebound": "{other} hits the post, and {player} puts in the rebound! GOAL!",
+  "@pitchComPostRebound": {
+    "description": "Pitch view commentary line: an open-play goal drawn as a rebound. {other}'s shot came back off the post and {player} (the scorer) put it in.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "pitchComBarRebound": "{other} hits the crossbar, and {player} puts in the rebound! GOAL!",
+  "@pitchComBarRebound": {
+    "description": "Pitch view commentary line: an open-play goal drawn as a rebound. {other}'s shot came back off the crossbar and {player} (the scorer) put it in.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "pitchComPostReboundOwn": "Off the post, back to {player}, and in! GOAL!",
+  "@pitchComPostReboundOwn": {
+    "description": "Pitch view commentary line: an open-play goal drawn as a rebound of the scorer's own shot. {player} hit the post, the ball came back to him and he scored.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "pitchComBarReboundOwn": "Off the crossbar, back to {player}, and in! GOAL!",
+  "@pitchComBarReboundOwn": {
+    "description": "Pitch view commentary line: an open-play goal drawn as a rebound of the scorer's own shot. {player} hit the crossbar, the ball came back to him and he scored.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "pitchComSoloGoal1": "GOAL! {player} goes past his man and finishes it himself!",
+  "@pitchComSoloGoal1": {
+    "description": "Pitch view commentary line: an open-play goal the scorer {player} made himself, running the ball past a defender. Variant 1 of 2.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "pitchComSoloGoal2": "What a solo run from {player}! GOAL!",
+  "@pitchComSoloGoal2": {
+    "description": "Pitch view commentary line: an open-play goal the scorer {player} made himself, running the ball past a defender. Variant 2 of 2.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
   "pitchComShotSaved1": "{player} shoots, but {keeper} saves.",
   "@pitchComShotSaved1": {
     "description": "Pitch view commentary line: an open-play shot the goalkeeper saves. {player} is the shooter, {keeper} the goalkeeper. Variant 1 of 3.",
@@ -38719,6 +38779,22 @@
   "tourContBandsGroupsNote": "Two groups of eight in four bands (pots 1 and 2, 3 and 4, 5 and 6, 7 and 8): each side plays one opponent from each band, four games. The top four of each group reach the quarter-finals; there is no third-place match.",
   "@tourContBandsGroupsNote": {
     "description": "Cup screen group stage note for the North America Cup's 2027 shape: two groups of eight, four bands, four games, top four to the quarter-finals, no third-place match."
+  },
+  "rankingOwnTeam": "Your team",
+  "@rankingOwnTeam": {
+    "description": "Ranking screen: small caption over the manager's own nation on its card."
+  },
+  "rankingColWas": "Was",
+  "@rankingColWas": {
+    "description": "Ranking table column title, very short: the place a nation held when the arrows' baseline was frozen."
+  },
+  "rankingBiggestClimb": "Biggest climb",
+  "@rankingBiggestClimb": {
+    "description": "Ranking screen: the nation that has climbed the most places."
+  },
+  "rankingBiggestFall": "Biggest fall",
+  "@rankingBiggestFall": {
+    "description": "Ranking screen: the nation that has dropped the most places."
   },
   "settingsFullscreenTitle": "Fullscreen",
   "@settingsFullscreenTitle": {

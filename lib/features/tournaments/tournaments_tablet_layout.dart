@@ -277,14 +277,14 @@ class _TournamentsTabletLayoutState
   }
 }
 
-/// A status's colour: green while it is being played, the accent once there
-/// is something to see, grey before.
+/// A status's colour: the accent once there is something to see, grey before.
+/// One being played wears the silver plate instead.
 Color _accentOf(TournamentStatus? status) {
   if (!(status?.available ?? false)) return AppColors.onSurfaceVariant;
-  return status?.phase == TournamentPhase.live
-      ? AppColors.positive
-      : AppColors.primary;
+  return AppColors.primary;
 }
+
+bool _isLive(TournamentStatus? status) => status?.phase == TournamentPhase.live;
 
 /// A heading in the competition list.
 class _ListLabel extends StatelessWidget {
@@ -374,114 +374,163 @@ class _CompetitionListRow extends StatelessWidget {
     final c = spec.championship;
     final available = spec.status?.available ?? false;
     final accent = _accentOf(spec.status);
+    final live = _isLive(spec.status);
+    final barred = live && selected && AppLook.desktop;
+    final iconInk = live ? SilverPlate.wellInk : accent;
     final trophy = c.custom ? null : Trophies.keyForCompetitionName(c.name);
     return Material(
       color: selected ? AppColors.surfaceContainerHighest : Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: Row(
-            children: [
-              SizedBox(
-                width: 32,
-                height: 32,
-                child: trophy == null
-                    ? Icon(c.icon, size: 22, color: accent)
-                    : Opacity(
-                        opacity: available ? 1 : 0.5,
-                        child: TrophyImage(
-                          trophy,
-                          fit: BoxFit.contain,
-                          errorBuilder: (_, _, _) =>
-                              Icon(c.icon, size: 22, color: accent),
+        child: Ink(
+          decoration: live
+              ? BoxDecoration(
+                  gradient: SilverPlate.gradient,
+                  border: const Border(
+                    bottom: BorderSide(color: AppColors.surfaceContainer),
+                  ),
+                )
+              : null,
+          padding: EdgeInsetsDirectional.fromSTEB(barred ? 4 : 12, 8, 12, 8),
+          child: _barred(
+            barred,
+            Row(
+              children: [
+                SizedBox(
+                  width: 32,
+                  height: 32,
+                  child: _well(
+                    live,
+                    trophy == null
+                        ? Icon(c.icon, size: 22, color: iconInk)
+                        : Opacity(
+                            opacity: available ? 1 : 0.5,
+                            child: TrophyImage(
+                              trophy,
+                              fit: BoxFit.contain,
+                              errorBuilder: (_, _, _) =>
+                                  Icon(c.icon, size: 22, color: iconInk),
+                            ),
+                          ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        // As on the phone tile: a Nations Cup says just that,
+                        // and its strap names the continent.
+                        c.custom
+                            ? c.name
+                            : NationsCups.isNationsCup(c.name) &&
+                                  ActiveWorld.current.competition(c.name) ==
+                                      null
+                            ? l.compNationsCup
+                            : competitionLabel(
+                                l,
+                                c.name,
+                                year: spec.status?.editionYear,
+                              ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TabletText.cell.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: live ? SilverPlate.ink : null,
                         ),
                       ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      // As on the phone tile: a Nations Cup says just that,
-                      // and its strap names the continent.
-                      c.custom
-                          ? c.name
-                          : NationsCups.isNationsCup(c.name) &&
-                                ActiveWorld.current.competition(c.name) == null
-                          ? l.compNationsCup
-                          : competitionLabel(
-                              l,
-                              c.name,
-                              year: spec.status?.editionYear,
+                      const SizedBox(height: 4),
+                      // The strap is read whole: on a Nations Cup row it is all
+                      // that tells "LEAGUE A" from "N. AMERICA". The status
+                      // follows it on its line while there is room, and drops
+                      // under it when there is not, rather than cutting it.
+                      if (spec.status?.phase != TournamentPhase.live &&
+                          available &&
+                          spec.championName != null)
+                        Row(
+                          key: _ChampionshipTile.winnerKey,
+                          children: [
+                            if (spec.championCode != null) ...[
+                              FlagDisc(spec.championCode!, size: 14),
+                              const SizedBox(width: AppSpacing.xs),
+                            ],
+                            Flexible(
+                              child: Text(
+                                spec.championName!,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TabletText.sectionLabel,
+                              ),
                             ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TabletText.cell.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    // The strap is read whole: on a Nations Cup row it is all
-                    // that tells "LEAGUE A" from "N. AMERICA". The status
-                    // follows it on its line while there is room, and drops
-                    // under it when there is not, rather than cutting it.
-                    if (spec.status?.phase != TournamentPhase.live &&
-                        available &&
-                        spec.championName != null)
-                      Row(
-                        key: _ChampionshipTile.winnerKey,
-                        children: [
-                          if (spec.championCode != null) ...[
-                            FlagDisc(spec.championCode!, size: 14),
-                            const SizedBox(width: AppSpacing.xs),
+                            if (spec.championYear != null)
+                              Text(
+                                ' \u00b7 ${spec.championYear}',
+                                maxLines: 1,
+                                softWrap: false,
+                                style: TabletText.sectionLabel,
+                              ),
                           ],
-                          Flexible(
-                            child: Text(
-                              spec.championName!,
+                        )
+                      else
+                        Wrap(
+                          spacing: AppSpacing.sm,
+                          runSpacing: 4,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(
+                              c.zone(l),
+                              key: _CompetitionListRow.strapKey,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: TabletText.sectionLabel,
+                              style: live
+                                  ? TabletText.sectionLabel.copyWith(
+                                      color: SilverPlate.softInk,
+                                    )
+                                  : TabletText.sectionLabel,
                             ),
-                          ),
-                          if (spec.championYear != null)
-                            Text(
-                              ' \u00b7 ${spec.championYear}',
-                              maxLines: 1,
-                              softWrap: false,
-                              style: TabletText.sectionLabel,
+                            _StatusChip(
+                              label: spec.status?.label ?? l.tourSharedSoon,
+                              accent: accent,
+                              live: live,
                             ),
-                        ],
-                      )
-                    else
-                      Wrap(
-                        spacing: AppSpacing.sm,
-                        runSpacing: 4,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          Text(
-                            c.zone(l),
-                            key: _CompetitionListRow.strapKey,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TabletText.sectionLabel,
-                          ),
-                          _StatusChip(
-                            label: spec.status?.label ?? l.tourSharedSoon,
-                            accent: accent,
-                          ),
-                        ],
-                      ),
-                  ],
+                          ],
+                        ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+                // Every live row is silver, so the open one also points at its
+                // pane (on desktop with the bar at its start).
+                if (live && selected && !AppLook.desktop)
+                  const Icon(
+                    Icons.chevron_right,
+                    size: 20,
+                    color: SilverPlate.ink,
+                  ),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
+
+  /// The open silver row's mark on desktop, which has no arrows in its rows:
+  /// a dark bar at its start, the row's content where it always is.
+  static Widget _barred(bool on, Widget child) => on
+      ? Container(
+          padding: const EdgeInsetsDirectional.only(start: 4),
+          decoration: const BoxDecoration(
+            border: BorderDirectional(
+              start: BorderSide(color: SilverPlate.ink, width: 4),
+            ),
+          ),
+          child: child,
+        )
+      : child;
+
+  static Widget _well(bool live, Widget child) =>
+      live ? SilverPlateWell(child: child) : child;
 }
 
 /// The pane's heading: the competition's full name, its champion, its
@@ -523,6 +572,7 @@ class _PaneHeader extends StatelessWidget {
           _StatusChip(
             label: spec.status?.label ?? l.tourSharedSoon,
             accent: _accentOf(spec.status),
+            live: _isLive(spec.status),
           ),
         ],
       ),
@@ -532,26 +582,35 @@ class _PaneHeader extends StatelessWidget {
 
 /// A competition's status, in its colour, never wider than a column allows.
 class _StatusChip extends StatelessWidget {
-  const _StatusChip({required this.label, required this.accent});
+  const _StatusChip({
+    required this.label,
+    required this.accent,
+    required this.live,
+  });
 
   final String label;
   final Color accent;
 
+  /// Being played: the black label of the silver plate.
+  final bool live;
+
   @override
   Widget build(BuildContext context) => ConstrainedBox(
     constraints: const BoxConstraints(maxWidth: 120),
-    child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-      decoration: BoxDecoration(
-        color: accent.withValues(alpha: 0.14),
-        borderRadius: AppRadii.smAll,
-      ),
-      child: Text(
-        label,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: AppTypography.labelSmall.copyWith(color: accent),
-      ),
-    ),
+    child: live
+        ? SilverPlateChip(label)
+        : Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            decoration: BoxDecoration(
+              color: accent.withValues(alpha: 0.14),
+              borderRadius: AppRadii.smAll,
+            ),
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.labelSmall.copyWith(color: accent),
+            ),
+          ),
   );
 }

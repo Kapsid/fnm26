@@ -16588,6 +16588,36 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other a kapufát találja el, de $player bevágja a kipattanót! GÓL!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other a felső lécet találja el, de $player bevágja a kipattanót! GÓL!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Kapufa, a labda visszapattan, és $player bevágja! GÓL!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'Felső léc, a labda visszapattan, és $player bevágja! GÓL!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'GÓL! $player elmegy a védő mellett, és maga fejezi be!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Micsoda szóló! $player a hálóba talál! GÓL!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player lő, de $keeper véd.';
   }
@@ -24960,6 +24990,18 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Két nyolcas csoport négy szinten (1. és 2., 3. és 4., 5. és 6., 7. és 8. kalap): minden csapat minden szintről egy ellenféllel játszik, négy meccset. Csoportonként az első négy jut a negyeddöntőbe; bronzmérkőzés nincs.';
+
+  @override
+  String get rankingOwnTeam => 'A te csapatod';
+
+  @override
+  String get rankingColWas => 'Előbb';
+
+  @override
+  String get rankingBiggestClimb => 'Legnagyobb emelkedés';
+
+  @override
+  String get rankingBiggestFall => 'Legnagyobb esés';
 
   @override
   String get settingsFullscreenTitle => 'Teljes képernyő';

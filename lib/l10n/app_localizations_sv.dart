@@ -16632,6 +16632,36 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other träffar stolpen, och $player sätter returen! MÅL!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other träffar ribban, och $player sätter returen! MÅL!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'I stolpen, tillbaka till $player, och i mål! MÅL!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'I ribban, tillbaka till $player, och i mål! MÅL!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'MÅL! $player går förbi sin back och avslutar själv!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Vilken soloräd av $player! MÅL!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player skjuter, men $keeper räddar.';
   }
@@ -25011,6 +25041,18 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Två grupper om åtta i fyra nivåer (seedningsgrupp 1 och 2, 3 och 4, 5 och 6, 7 och 8): varje lag möter en motståndare från varje nivå, fyra matcher. De fyra bästa i varje grupp går till kvartsfinal; ingen bronsmatch spelas.';
+
+  @override
+  String get rankingOwnTeam => 'Ditt lag';
+
+  @override
+  String get rankingColWas => 'Förut';
+
+  @override
+  String get rankingBiggestClimb => 'Största klättring';
+
+  @override
+  String get rankingBiggestFall => 'Största fall';
 
   @override
   String get settingsFullscreenTitle => 'Helskärm';

@@ -10,6 +10,7 @@ import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_pacer.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
+import 'package:fnm/features/match/pitch/net_ripple.dart';
 import 'package:fnm/features/match/pitch/pitch_commentary.dart';
 import 'package:fnm/features/match/pitch/pitch_playback.dart';
 import 'package:fnm/l10n/app_localizations_en.dart';
@@ -63,6 +64,7 @@ void main() {
     var eligible = 0;
     var rebounds = 0;
     var own = 0;
+    var offFrame = 0;
     final fails = <String>[];
     for (var seed = 0; seed < 240; seed++) {
       final m = labMatch(seed);
@@ -92,6 +94,8 @@ void main() {
             .whereType<FlightPhase>()
             .where((p) => !p.resting && p.t1 <= goal.first.t + 1e-6)
             .lastOrNull;
+        // (In off the frame, or back off it, the ball's last man is the one
+        // who struck it.)
         final lastFrom = last?.fromActor;
         final og = m.result.events[g].ownGoal;
         if (og
@@ -132,7 +136,19 @@ void main() {
               p.toActor == si &&
               s.actorList[p.fromActor!].keeper,
         );
-        if (parry.isEmpty || ki == null) {
+        // Or back off the post or the bar straight to him.
+        final first1 = flights.firstOrNull;
+        final hit = NetRipples.frameHitsOf(s).any(
+          (h) => first1 != null && (h.t - first1.t1).abs() < 1e-6,
+        );
+        if (hit) {
+          offFrame++;
+          if (flights.length < 3 ||
+              flights[1].toActor != si ||
+              flights[1].from.distanceTo(first1!.to) > 1e-6) {
+            fails.add('match $seed min ${first.minute}: not off the frame');
+          }
+        } else if (parry.isEmpty || ki == null) {
           fails.add('match $seed min ${first.minute}: no parry to the scorer');
         }
       }
@@ -144,15 +160,17 @@ void main() {
       'goals $goals, eligible $eligible, rebounds $rebounds '
       '(${(share * 100).toStringAsFixed(1)}% of goals, '
       '${(rebounds / eligible * 100).toStringAsFixed(1)}% of eligible), '
-      'own follow-ups $own',
+      'own follow-ups $own, off the frame $offFrame',
     );
     expect(fails.take(10), isEmpty);
     expect(share, inInclusiveRange(0.10, 0.18));
+    expect(offFrame / rebounds, inInclusiveRange(0.25, 0.60));
   });
 
   test('the commentary tells a drawn rebound as a follow-up', () {
     final l = AppLocalizationsEn();
     var told = 0;
+    var offFrame = 0;
     for (var seed = 0; seed < 60; seed++) {
       final m = labMatch(seed);
       final pb = PitchPlayback(
@@ -190,6 +208,10 @@ void main() {
             away++;
           }
         }
+        final hit = NetRipples.frameHitsOf(pb.script)
+            .where((h) => h.t > rb.single.t && h.t < goal.first.t)
+            .firstOrNull;
+        if (hit != null) offFrame++;
         expect(
           pb.lineAt(l, at, names, seed),
           pitchLine(
@@ -200,12 +222,14 @@ void main() {
             events: r.events,
             score: (home: home, away: away),
             reboundFrom: rb.single.playerId,
+            offTheBar: hit?.bar,
           ),
         );
         told++;
       }
     }
     expect(told, greaterThan(5));
+    expect(offFrame, greaterThan(0));
   });
 
   test('the engine result is unchanged (fingerprint of 80 lab matches)', () {

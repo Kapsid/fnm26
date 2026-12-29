@@ -38,6 +38,22 @@ PitchPlayback _playback(int seed) => PitchPlayback(
   labScript(labMatch(seed), PitchSpeed.values[seed % 3], seed: seed),
 );
 
+/// Whether the frame struck at [t] is a shot's recorded woodwork.
+bool _ownWoodwork(PitchScript s, double t) => s.windows.any(
+  (w) => w.moments.whereType<ShotMoment>().any(
+    (m) =>
+        m.outcome == ShotOutcome.woodwork &&
+        w.cues.any(
+          (c) =>
+              (c.kind == PitchCueKind.shot ||
+                  c.kind == PitchCueKind.followUp) &&
+              c.playerId == m.shooterId &&
+              t > c.t &&
+              t < c.t + 3,
+        ),
+  ),
+);
+
 void main() {
   test('the position reads like the Timeline clock', () {
     for (var seed = 0; seed < 12; seed++) {
@@ -153,6 +169,9 @@ void main() {
       for (final c in PitchCallouts.of(pb.script).where((c) => c.woodwork)) {
         final bar = c.kind == PitchCalloutKind.crossbar;
         bar ? bars++ : posts++;
+        // (A shot's own: the first shot of a rebound, or a goal in off the
+        // frame, strikes it before its line is up.)
+        if (!_ownWoodwork(pb.script, c.t)) continue;
         final line = pb.lineAt(_l, _at(c.t), names, seed)!;
         expect(
           (bar ? post : crossbar).hasMatch(line),
@@ -177,6 +196,7 @@ void main() {
         seed: seed,
         resumeState: pb.script.stateAt(at),
         barHits: pb.barHits,
+        goalStories: pb.goalStories,
       );
       final before = pb.linesUpTo(_l, at, names, seed);
       expect(
@@ -244,6 +264,8 @@ void main() {
             events: r.events,
             score: (home: home, away: away),
             reboundFrom: rebound,
+            offTheBar: pb.goalStories[_key(shot)]?.offTheBar,
+            soloRun: pb.goalStories[_key(shot)]?.solo ?? false,
           ),
           reason: 'match $seed goal $i',
         );

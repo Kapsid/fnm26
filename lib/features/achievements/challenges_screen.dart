@@ -13,6 +13,7 @@ import 'package:fnm/domain/services/achievements/challenges.dart';
 import 'package:fnm/features/achievements/challenge_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
+import 'package:fnm/shared/widgets/silver_plate.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -208,6 +209,9 @@ class _ChallengeCard extends StatelessWidget {
     final complete = view.complete;
     final brutal = view.def.brutal;
     return AppCard(
+      // A conquered one is a silver plate.
+      gradient: complete ? SilverPlate.gradient : null,
+      border: complete ? Border.all(color: SilverPlate.edge) : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -217,9 +221,7 @@ class _ChallengeCard extends StatelessWidget {
                 complete
                     ? Icons.check_circle_rounded
                     : Icons.radio_button_unchecked,
-                color: complete
-                    ? AppColors.positive
-                    : AppColors.onSurfaceVariant,
+                color: complete ? SilverPlate.ink : AppColors.onSurfaceVariant,
                 size: 20,
               ),
               const SizedBox(width: AppSpacing.sm),
@@ -227,19 +229,23 @@ class _ChallengeCard extends StatelessWidget {
                 child: Text(
                   text.title,
                   style: AppTypography.titleMedium.copyWith(
-                    color: complete ? AppColors.positive : null,
+                    color: complete ? SilverPlate.ink : null,
                   ),
                 ),
               ),
               if (brutal)
-                TacticalChip(l.achievementsBrutalBadge, emphasized: true),
+                complete
+                    ? SilverPlateChip(l.achievementsBrutalBadge)
+                    : TacticalChip(l.achievementsBrutalBadge, emphasized: true),
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
             text.description,
             style: AppTypography.bodySmall.copyWith(
-              color: AppColors.onSurfaceVariant,
+              color: complete
+                  ? SilverPlate.softInk
+                  : AppColors.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
@@ -253,7 +259,7 @@ class _ChallengeCard extends StatelessWidget {
                     minHeight: 6,
                     backgroundColor: AppColors.surfaceContainerHigh,
                     valueColor: AlwaysStoppedAnimation(
-                      complete ? AppColors.positive : AppColors.primary,
+                      complete ? SilverPlate.ink : AppColors.primary,
                     ),
                   ),
                 ),
@@ -263,7 +269,7 @@ class _ChallengeCard extends StatelessWidget {
                 '${view.current}/${view.target}',
                 style: AppTypography.labelMedium.copyWith(
                   color: complete
-                      ? AppColors.positive
+                      ? SilverPlate.ink
                       : AppColors.onSurfaceVariant,
                 ),
               ),

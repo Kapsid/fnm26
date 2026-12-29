@@ -16666,6 +16666,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other hits the post, and $player puts in the rebound! GOAL!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other hits the crossbar, and $player puts in the rebound! GOAL!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Off the post, back to $player, and in! GOAL!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'Off the crossbar, back to $player, and in! GOAL!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'GOAL! $player goes past his man and finishes it himself!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'What a solo run from $player! GOAL!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player shoots, but $keeper saves.';
   }
@@ -25063,6 +25093,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Two groups of eight in four bands (pots 1 and 2, 3 and 4, 5 and 6, 7 and 8): each side plays one opponent from each band, four games. The top four of each group reach the quarter-finals; there is no third-place match.';
+
+  @override
+  String get rankingOwnTeam => 'Your team';
+
+  @override
+  String get rankingColWas => 'Was';
+
+  @override
+  String get rankingBiggestClimb => 'Biggest climb';
+
+  @override
+  String get rankingBiggestFall => 'Biggest fall';
 
   @override
   String get settingsFullscreenTitle => 'Fullscreen';

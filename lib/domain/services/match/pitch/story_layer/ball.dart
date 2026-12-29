@@ -173,6 +173,24 @@ extension _BallMechanics on _Builder {
       }
       placed.add(i);
     }
+    // The way clear for a run with the ball.
+    final lane = k.lane;
+    if (lane != null && poss != null) {
+      final att = poss == lineups.home.nationId ? 0 : 1;
+      for (final a in agents) {
+        if (!a.present || a.walkStart != null || placed.contains(a.index)) {
+          continue;
+        }
+        if (a.slot == sides[a.side].gkSlot) continue;
+        final to = CutAction.offLane(
+          a.pos,
+          lane,
+          dir: _dir(att, minute),
+          defending: a.side != att,
+        );
+        if (to != null) a.pos = _Builder._clampPitch(to);
+      }
+    }
     // Nobody heaped on anybody on screen: the men not placed step aside,
     // across the pitch only, so no line of offside moves. The moment's own
     // men (the one cut to, or the one under way) stay exactly where they

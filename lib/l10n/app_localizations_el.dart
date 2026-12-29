@@ -16735,6 +16735,36 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return 'Ο $other χτυπά το δοκάρι και ο $player σκοράρει στην επαναφορά! ΓΚΟΛ!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return 'Ο $other χτυπά το οριζόντιο δοκάρι και ο $player σκοράρει στην επαναφορά! ΓΚΟΛ!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Στο δοκάρι, η μπάλα γυρίζει στον $player και μέσα! ΓΚΟΛ!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'Στο οριζόντιο δοκάρι, η μπάλα γυρίζει στον $player και μέσα! ΓΚΟΛ!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'ΓΚΟΛ! Ο $player περνά τον αμυντικό και τελειώνει μόνος του τη φάση!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Τι ατομική ενέργεια από τον $player! ΓΚΟΛ!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return 'Ο $player σουτάρει, αλλά ο $keeper αποκρούει.';
   }
@@ -25153,6 +25183,18 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Δύο όμιλοι των οκτώ σε τέσσερα επίπεδα (γκρουπ δυναμικότητας 1 και 2, 3 και 4, 5 και 6, 7 και 8): κάθε ομάδα παίζει με έναν αντίπαλο από κάθε επίπεδο, τέσσερα παιχνίδια. Οι τέσσερις πρώτοι κάθε ομίλου περνούν στους προημιτελικούς· δεν υπάρχει μικρός τελικός.';
+
+  @override
+  String get rankingOwnTeam => 'Η ομάδα σου';
+
+  @override
+  String get rankingColWas => 'Πριν';
+
+  @override
+  String get rankingBiggestClimb => 'Μεγαλύτερη άνοδος';
+
+  @override
+  String get rankingBiggestFall => 'Μεγαλύτερη πτώση';
 
   @override
   String get settingsFullscreenTitle => 'Πλήρης οθόνη';

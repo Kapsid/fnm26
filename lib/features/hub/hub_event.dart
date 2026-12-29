@@ -9,6 +9,7 @@ import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/core/util/match_stage.dart';
+import 'package:fnm/core/util/message_text.dart';
 import 'package:fnm/core/util/nation_label.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/career.dart';
@@ -55,6 +56,7 @@ import 'package:fnm/features/friendlies/warm_up_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/manager/manager_providers.dart';
+import 'package:fnm/features/messages/sa_cup_invite_actions.dart';
 import 'package:fnm/features/press/press_copy.dart';
 import 'package:fnm/features/press/press_providers.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
@@ -112,6 +114,11 @@ enum HubEventKind {
   /// A qualified nation invites the manager's side, which is not in its
   /// tournament, to a send-off friendly: accept or decline.
   warmUpOffer,
+
+  /// The manager's nation is invited to the South America Cup as a guest:
+  /// accept or decline before its draw. Opens the invitation itself, in
+  /// place.
+  cupInvitation,
 
   /// A press conference the manager must face (the opening of a tournament),
   /// opened in place rather than on its own screen.
@@ -632,6 +639,20 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
       icon: Icons.travel_explore_rounded,
       route: '${Routes.naturalizationScout}?careerId=$careerId',
       subtitle: l.natzScoutHubSub,
+    );
+  }
+
+  // 1b-i'. The manager's nation is invited to the South America Cup (see
+  //         [SouthAmericaCup.invitation]). Asked here until he answers: the
+  //         message alone, filed at the cycle's first step, a year and a
+  //         half before the draw, was easily lost among the other news, and
+  //         the next he heard was that it had lapsed (player report, 1.2.3).
+  final invitation = await openSaCupInvite(comp, hub.career);
+  if (invitation != null) {
+    return HubEvent(
+      kind: HubEventKind.cupInvitation,
+      label: readMessage(l, invitation).title,
+      icon: Icons.mail_rounded,
     );
   }
 
