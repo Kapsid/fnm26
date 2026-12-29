@@ -97,6 +97,74 @@ void main() {
     expect(tester.widget<PrimaryButton>(create).onPressed, isNull);
   });
 
+  testWidgets('phone: the next edition is held under its own name even '
+      'when another cup of the save shares it', (tester) async {
+    final june = DateTime(2027, 6, 14);
+    final save = await seedSave(
+      tester,
+      overrides: [
+        friendliesPlanProvider(kSeededCareerId).overrideWith(
+          (ref) async => _plan([june]),
+        ),
+      ],
+    );
+    final guests = fieldOf(
+      seededNationId,
+      5,
+    ).skip(1).map((n) => n.id).take(3).toList();
+    // A one-off, then the same cup hosted again as a series every 4 years.
+    await tester.runAsync(() async {
+      final service = save.container.read(friendlyTournamentServiceProvider);
+      for (final (year, every) in [(2019, 0), (2023, 4)]) {
+        await service.host(save.careerId, (
+          window: DateTime(year, 6, 14),
+          name: 'Trinidad Cup',
+          every: every,
+          open: true,
+          confederation: null,
+          guests: guests,
+        ));
+      }
+    });
+    await pumpRoute(
+      tester,
+      save,
+      '${Routes.friendlies}?careerId=${save.careerId}',
+      size: kPhoneSize,
+    );
+    final hold = find.byKey(FriendlyTournamentKeys.hold);
+    await tester.ensureVisible(hold);
+    await tester.tap(hold);
+    await settle(tester);
+    expect(find.text(enL.ftourNameTaken), findsNothing);
+    final create = find.byKey(FriendlyTournamentKeys.create);
+    await tester.ensureVisible(create);
+    await tester.tap(create);
+    await settle(tester);
+
+    late List<({int seriesId, String name, int year})> held;
+    await tester.runAsync(() async {
+      final rows = await save.container
+          .read(competitionRepositoryProvider)
+          .friendlyTournamentEditions(save.careerId);
+      held = [
+        for (final e in rows)
+          (
+            seriesId: e.seriesId,
+            name: e.name,
+            year: e.fixtures.first.date.year,
+          ),
+      ];
+    });
+    final edition = held.singleWhere((e) => e.year == 2027);
+    expect(edition.name, 'Trinidad Cup');
+    expect(
+      edition.seriesId,
+      held.singleWhere((e) => e.year == 2023).seriesId,
+    );
+    await settle(tester);
+  });
+
   testWidgets('phone: greyed-out formats say why when the window has begun', (
     tester,
   ) async {
