@@ -277,14 +277,14 @@ class _TournamentsTabletLayoutState
   }
 }
 
-/// A status's colour: green while it is being played, the accent once there
-/// is something to see, grey before.
+/// A status's colour: the accent once there is something to see, grey before.
+/// One being played wears the silver plate instead.
 Color _accentOf(TournamentStatus? status) {
   if (!(status?.available ?? false)) return AppColors.onSurfaceVariant;
-  return status?.phase == TournamentPhase.live
-      ? AppColors.positive
-      : AppColors.primary;
+  return AppColors.primary;
 }
+
+bool _isLive(TournamentStatus? status) => status?.phase == TournamentPhase.live;
 
 /// A heading in the competition list.
 class _ListLabel extends StatelessWidget {
@@ -375,29 +375,41 @@ class _CompetitionListRow extends StatelessWidget {
     final c = spec.championship;
     final available = spec.status?.available ?? false;
     final accent = _accentOf(spec.status);
+    final live = _isLive(spec.status);
     final trophy = c.custom ? null : Trophies.keyForCompetitionName(c.name);
     return Material(
       color: selected ? AppColors.surfaceContainerHighest : Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        child: Padding(
+        child: Ink(
+          decoration: live
+              ? const BoxDecoration(
+                  gradient: SilverPlate.gradient,
+                  border: Border(
+                    bottom: BorderSide(color: AppColors.surfaceContainer),
+                  ),
+                )
+              : null,
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           child: Row(
             children: [
               SizedBox(
                 width: 32,
                 height: 32,
-                child: trophy == null
-                    ? Icon(c.icon, size: 22, color: accent)
-                    : Opacity(
-                        opacity: available ? 1 : 0.5,
-                        child: TrophyImage(
-                          trophy,
-                          fit: BoxFit.contain,
-                          errorBuilder: (_, _, _) =>
-                              Icon(c.icon, size: 22, color: accent),
+                child: _well(
+                  live,
+                  trophy == null
+                      ? Icon(c.icon, size: 22, color: accent)
+                      : Opacity(
+                          opacity: available ? 1 : 0.5,
+                          child: TrophyImage(
+                            trophy,
+                            fit: BoxFit.contain,
+                            errorBuilder: (_, _, _) =>
+                                Icon(c.icon, size: 22, color: accent),
+                          ),
                         ),
-                      ),
+                ),
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -421,6 +433,7 @@ class _CompetitionListRow extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TabletText.cell.copyWith(
                         fontWeight: FontWeight.w600,
+                        color: live ? SilverPlate.ink : null,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -466,23 +479,39 @@ class _CompetitionListRow extends StatelessWidget {
                             key: _CompetitionListRow.strapKey,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TabletText.sectionLabel,
+                            style: live
+                                ? TabletText.sectionLabel.copyWith(
+                                    color: SilverPlate.softInk,
+                                  )
+                                : TabletText.sectionLabel,
                           ),
                           _StatusChip(
                             label: spec.status?.label ?? l.tourSharedSoon,
                             accent: accent,
+                            live: live,
                           ),
                         ],
                       ),
                   ],
                 ),
               ),
+              // Every live row is silver, so the open one also points at its
+              // pane.
+              if (live && selected)
+                const Icon(
+                  Icons.chevron_right,
+                  size: 20,
+                  color: SilverPlate.ink,
+                ),
             ],
           ),
         ),
       ),
     );
   }
+
+  static Widget _well(bool live, Widget child) =>
+      live ? SilverPlateWell(child: child) : child;
 }
 
 /// The pane's heading: the competition's full name, its champion, its
@@ -524,6 +553,7 @@ class _PaneHeader extends StatelessWidget {
           _StatusChip(
             label: spec.status?.label ?? l.tourSharedSoon,
             accent: _accentOf(spec.status),
+            live: _isLive(spec.status),
           ),
         ],
       ),
@@ -533,26 +563,35 @@ class _PaneHeader extends StatelessWidget {
 
 /// A competition's status, in its colour, never wider than a column allows.
 class _StatusChip extends StatelessWidget {
-  const _StatusChip({required this.label, required this.accent});
+  const _StatusChip({
+    required this.label,
+    required this.accent,
+    required this.live,
+  });
 
   final String label;
   final Color accent;
 
+  /// Being played: the black label of the silver plate.
+  final bool live;
+
   @override
   Widget build(BuildContext context) => ConstrainedBox(
     constraints: const BoxConstraints(maxWidth: 120),
-    child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-      decoration: BoxDecoration(
-        color: accent.withValues(alpha: 0.14),
-        borderRadius: AppRadii.smAll,
-      ),
-      child: Text(
-        label,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: AppTypography.labelSmall.copyWith(color: accent),
-      ),
-    ),
+    child: live
+        ? SilverPlateChip(label)
+        : Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            decoration: BoxDecoration(
+              color: accent.withValues(alpha: 0.14),
+              borderRadius: AppRadii.smAll,
+            ),
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.labelSmall.copyWith(color: accent),
+            ),
+          ),
   );
 }
