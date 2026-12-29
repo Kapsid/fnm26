@@ -13,6 +13,7 @@ import 'package:fnm/domain/services/achievements/achievements.dart';
 import 'package:fnm/features/achievements/achievement_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
+import 'package:fnm/shared/widgets/silver_plate.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -174,12 +175,15 @@ class _AchievementCard extends StatelessWidget {
     final earned = view.earned;
     final showProgress = !earned && view.current != null && view.target != null;
     return AppCard(
+      // An earned one is a silver plate.
+      gradient: earned ? SilverPlate.gradient : null,
+      border: earned ? Border.all(color: SilverPlate.edge) : null,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(
             earned ? Icons.emoji_events : Icons.lock_outline,
-            color: earned ? AppColors.primary : AppColors.onSurfaceVariant,
+            color: earned ? SilverPlate.ink : AppColors.onSurfaceVariant,
             size: 24,
           ),
           const SizedBox(width: AppSpacing.md),
@@ -194,7 +198,7 @@ class _AchievementCard extends StatelessWidget {
                         text.title,
                         style: AppTypography.titleMedium.copyWith(
                           color: earned
-                              ? AppColors.onSurface
+                              ? SilverPlate.ink
                               : AppColors.onSurfaceVariant,
                         ),
                       ),
@@ -207,7 +211,9 @@ class _AchievementCard extends StatelessWidget {
                 Text(
                   text.description,
                   style: AppTypography.labelSmall.copyWith(
-                    color: AppColors.onSurfaceVariant,
+                    color: earned
+                        ? SilverPlate.softInk
+                        : AppColors.onSurfaceVariant,
                   ),
                 ),
                 if (showProgress) ...[
@@ -222,7 +228,7 @@ class _AchievementCard extends StatelessWidget {
               padding: EdgeInsetsDirectional.only(start: AppSpacing.sm),
               child: Icon(
                 Icons.check_circle,
-                color: AppColors.positive,
+                color: SilverPlate.ink,
                 size: 20,
               ),
             ),
@@ -233,7 +239,7 @@ class _AchievementCard extends StatelessWidget {
 }
 
 /// A small rarity pill (Bronze / Silver / Gold / Platinum), coloured by tier
-/// and greyed while the achievement is still locked.
+/// on the plate's black, and greyed while the achievement is still locked.
 class _TierBadge extends StatelessWidget {
   const _TierBadge(this.tier, {required this.dimmed});
 
@@ -254,7 +260,7 @@ class _TierBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.16),
+        color: dimmed ? color.withValues(alpha: 0.16) : SilverPlate.label,
         borderRadius: AppRadii.smAll,
         border: Border.all(color: color.withValues(alpha: 0.55)),
       ),

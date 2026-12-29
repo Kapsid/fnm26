@@ -15,6 +15,7 @@ class AppCard extends StatelessWidget {
     this.padding = const EdgeInsets.all(AppSpacing.md),
     this.color,
     this.border,
+    this.gradient,
     super.key,
   });
 
@@ -28,6 +29,9 @@ class AppCard extends StatelessWidget {
   /// Overrides the edge border (defaults to a subtle `outlineVariant`).
   final BoxBorder? border;
 
+  /// Painted over the fill colour when given.
+  final Gradient? gradient;
+
   @override
   Widget build(BuildContext context) {
     // The theme's surfaces (the app's own, or a Classic Cups edition's
@@ -35,6 +39,7 @@ class AppCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final decoration = BoxDecoration(
       color: color ?? scheme.surfaceContainer,
+      gradient: gradient,
       borderRadius: AppRadii.baseAll,
       border: border ?? Border.all(color: scheme.outlineVariant),
     );
