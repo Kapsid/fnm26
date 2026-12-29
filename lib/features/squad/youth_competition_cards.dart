@@ -107,6 +107,8 @@ String youthScheduleMetaLine(
         YouthStage.group => l.tourGroupNamed(f.group ?? ''),
         YouthStage.quarterFinal => l.finishQuarterFinals,
         YouthStage.semiFinal => l.finishSemiFinals,
+        YouthStage.bronze => l.hubStageThirdPlace,
+        YouthStage.playoff => l.tourCupIntercontPlayoff,
         _ => l.hubFinal,
       },
     ],

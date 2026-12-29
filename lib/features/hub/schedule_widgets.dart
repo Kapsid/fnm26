@@ -14,6 +14,7 @@ import 'package:fnm/core/util/bidi.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/core/util/match_stage.dart';
+import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart'
     show TwoLegged;
 import 'package:fnm/domain/services/competition/continental_cups.dart';
@@ -24,10 +25,14 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
 import 'package:fnm/domain/services/competition/match_schedule.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
+import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/hub/schedule_providers.dart';
 import 'package:fnm/features/shell/detail_pane_host.dart';
+import 'package:fnm/features/squad/youth_competition_cards.dart';
+import 'package:fnm/features/squad/youth_identity.dart';
+import 'package:fnm/features/tournaments/summer_games_hub.dart';
 import 'package:fnm/features/tournaments/wc_host_theme.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/app_card.dart';
@@ -547,9 +552,16 @@ class ScheduleDrawRow extends StatelessWidget {
 
 /// The row for a stage that exists in the cycle but is not drawn yet.
 class SchedulePendingRow extends StatelessWidget {
-  const SchedulePendingRow({required this.pending, super.key});
+  const SchedulePendingRow({
+    required this.pending,
+    this.competition,
+    super.key,
+  });
 
   final SchedulePending pending;
+
+  /// Names the tournament, when it is not the senior side's.
+  final String? competition;
 
   @override
   Widget build(BuildContext context) {
@@ -558,7 +570,10 @@ class SchedulePendingRow extends StatelessWidget {
       title: pending.knockoutStage
           ? l.scheduleKnockoutPending
           : l.scheduleNextRoundPending,
-      subtitle: l.scheduleFromDate(AppDate.dayMonth(context, pending.from)),
+      subtitle: [
+        ?competition,
+        l.scheduleFromDate(AppDate.dayMonth(context, pending.from)),
+      ].join(' · '),
     );
   }
 }
@@ -668,6 +683,9 @@ List<Fixture> _upcoming(ScheduleData data) => [
 /// call-up for the next match is still open. Shared by the phone hub and the
 /// tablet's next-match panel.
 ///
+/// While the under-23s play the Summer Games their matches are in it too, by
+/// date: the manager plays them himself ([summerGamesHubProvider]).
+///
 /// Plain `Row`/`Column`, no list or `LayoutBuilder`, so the tablet dashboard
 /// tile keeps an intrinsic height. Draw gating and taps come from the shared
 /// row rules, so an undrawn opponent is never named or tappable here either.
@@ -693,13 +711,23 @@ class UpcomingStrip extends ConsumerWidget {
       return schedule.isLoading ? const SizedBox.shrink() : _noMore(l);
     }
     final groups = ref.watch(scheduleGroupNamesProvider(careerId)).valueOrNull;
-    final upcoming = _upcoming(data);
+    final games = ref.watch(summerGamesHubProvider(careerId)).valueOrNull;
+    final senior = _upcoming(data);
+    final upcoming = <({DateTime date, Fixture? senior, YouthMatch? games})>[
+      for (final f in senior) (date: f.date, senior: f, games: null),
+      for (final f in games?.upcoming ?? const <YouthMatch>[])
+        (date: f.date, senior: null, games: f),
+    ]..sort((a, b) => a.date.compareTo(b.date));
     // With nothing to play, a stage that is still to be drawn (a group stage
     // played out, a knockout won) is what comes next, not "no more fixtures".
-    final pending = data.blocks.lastOrNull?.pending;
+    final gamesPending = games?.pending;
+    final pending = gamesPending ?? data.blocks.lastOrNull?.pending;
     if (upcoming.isEmpty) {
       return pending != null
-          ? SchedulePendingRow(pending: pending)
+          ? SchedulePendingRow(
+              pending: pending,
+              competition: gamesPending == null ? null : l.compSummerGames,
+            )
           : _noMore(l);
     }
     final shown = upcoming.take(cards).toList();
@@ -732,10 +760,10 @@ class UpcomingStrip extends ConsumerWidget {
         // The senior side's: the Summer Games' squad is no window's.
         next?.youthLevel == null &&
         (next?.route?.startsWith(Routes.callUps) ?? false);
-    final days = today == null
+    final days = today == null || senior.isEmpty
         ? null
         : DateUtils.dateOnly(
-            upcoming.first.date,
+            senior.first.date,
           ).difference(DateUtils.dateOnly(today)).inDays;
 
     return Column(
@@ -749,34 +777,45 @@ class UpcomingStrip extends ConsumerWidget {
                 if (i > 0) const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   flex: 7,
-                  child: i < shown.length
-                      ? UpcomingFixtureCard(
-                          fixture: shown[i],
+                  child: i >= shown.length
+                      ? const SizedBox.shrink()
+                      : shown[i].games != null
+                      ? UpcomingGamesCard(
+                          match: shown[i].games!,
+                          myTeam: games!.myTeam,
+                          nations: games.nations,
+                          highlighted: i == 0,
+                          onTap: () => SummerGamesGroupCard.open(
+                            context,
+                            careerId,
+                          ),
+                        )
+                      : UpcomingFixtureCard(
+                          fixture: shown[i].senior!,
                           nationId: data.nationId,
                           confederation:
                               data.nations[data.nationId]?.confederation,
                           opponent:
-                              data.nations[shown[i].homeNationId ==
+                              data.nations[shown[i].senior!.homeNationId ==
                                       data.nationId
-                                  ? shown[i].awayNationId
-                                  : shown[i].homeNationId],
-                          opponentKnown: opponentKnown(data, shown[i]),
+                                  ? shown[i].senior!.awayNationId
+                                  : shown[i].senior!.homeNationId],
+                          opponentKnown: opponentKnown(data, shown[i].senior!),
                           groupName: _groupFor(
-                            shown[i],
-                            opponentKnown(data, shown[i]),
+                            shown[i].senior!,
+                            opponentKnown(data, shown[i].senior!),
                             groups,
                           ),
                           highlighted: i == 0,
-                          firstLeg: scheduleFirstLeg(data, shown[i]),
+                          firstLeg: scheduleFirstLeg(data, shown[i].senior!),
                           onTap: scheduleRowTap(
                             context,
                             careerId: careerId,
                             data: data,
-                            fixture: shown[i],
+                            fixture: shown[i].senior!,
                             next: next,
                           ),
-                        )
-                      : const SizedBox.shrink(),
+                        ),
                 ),
               ],
               const SizedBox(width: AppSpacing.sm),
@@ -891,29 +930,128 @@ class UpcomingFixtureCard extends StatelessWidget {
       withVenue: false,
       firstLeg: first,
     );
+    return _UpcomingCard(
+      onTap: onTap,
+      date: date,
+      code: named?.code,
+      name: named?.name ?? l.topBarDrawPending,
+      edge: highlighted ? AppColors.primary : null,
+      meta: ScheduleMetaText(
+        bare: meta(null),
+        full:
+            scheduleTieTag(l, f, firstLeg: firstLeg, nationId: nationId) == null
+            ? null
+            : meta(firstLeg),
+      ),
+    );
+  }
+}
+
+/// An under-23s' match of the Summer Games among the hub's next fixtures,
+/// laid out as [UpcomingFixtureCard], in the side's own colour.
+class UpcomingGamesCard extends StatelessWidget {
+  const UpcomingGamesCard({
+    required this.match,
+    required this.myTeam,
+    required this.nations,
+    this.highlighted = false,
+    this.onTap,
+    super.key,
+  });
+
+  final YouthMatch match;
+
+  /// The manager's side (a youth team id).
+  final int myTeam;
+  final Map<int, Nation> nations;
+  final bool highlighted;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final f = match;
+    final opponent =
+        nations[TeamId.nationOf(f.home == myTeam ? f.away : f.home)];
+    return _UpcomingCard(
+      onTap: onTap,
+      date:
+          '${AppDate.weekdayCaps(context, f.date)} '
+          '${AppDate.dayMonthNumeric(context, f.date)}',
+      badge: const YouthLevelBadge(TeamLevel.u23, dense: true),
+      code: opponent?.code,
+      name: opponent?.name ?? l.topBarDrawPending,
+      edge: highlighted ? youthAccent(TeamLevel.u23) : null,
+      meta: Text(
+        youthScheduleMetaLine(l, f, home: f.home == myTeam),
+        maxLines: 3,
+        overflow: TextOverflow.ellipsis,
+        style: scheduleMetaStyle,
+      ),
+    );
+  }
+}
+
+/// What the hub's next-fixture cards share: the date, the flag and the
+/// opponent, and what the match is.
+class _UpcomingCard extends StatelessWidget {
+  const _UpcomingCard({
+    required this.date,
+    required this.code,
+    required this.name,
+    required this.meta,
+    this.badge,
+    this.edge,
+    this.onTap,
+  });
+
+  final String date;
+
+  /// The opponent's flag; null while it is still to be drawn.
+  final String? code;
+  final String name;
+  final Widget meta;
+
+  /// Whose match it is, when it is not the senior side's.
+  final Widget? badge;
+
+  /// The lit edge of the very next match.
+  final Color? edge;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    // Three lines at most: a long home/away word ("LAMAN SENDIRI") wraps
+    // under the day on a 320 phone.
+    final day = Text(
+      date,
+      maxLines: 3,
+      style: AppTypography.labelSmall.copyWith(
+        color: edge ?? AppColors.onSurfaceVariant,
+      ),
+    );
     return AppCard(
       onTap: onTap,
       padding: const EdgeInsets.all(AppSpacing.sm + 4),
-      border: highlighted ? Border.all(color: AppColors.primary) : null,
+      border: edge == null ? null : Border.all(color: edge!),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Three lines at most: a long home/away word ("LAMAN SENDIRI")
-          // wraps under the day on a 320 phone.
-          Text(
-            date,
-            maxLines: 3,
-            style: AppTypography.labelSmall.copyWith(
-              color: highlighted
-                  ? AppColors.primary
-                  : AppColors.onSurfaceVariant,
-            ),
-          ),
+          if (badge case final b?)
+            Row(
+              children: [
+                Expanded(child: day),
+                const SizedBox(width: AppSpacing.xs),
+                b,
+              ],
+            )
+          else
+            day,
           const SizedBox(height: AppSpacing.sm),
           Row(
             children: [
-              if (named != null)
-                FlagDisc(named.code, size: 20)
+              if (code case final c?)
+                FlagDisc(c, size: 20)
               else
                 const SizedBox(width: 20, height: 20),
               const SizedBox(width: AppSpacing.sm),
@@ -922,10 +1060,10 @@ class UpcomingFixtureCard extends StatelessWidget {
                 // the name shrinks until its longest word fits instead.
                 child: WordSafeText(
                   child: Text(
-                    named?.name ?? l.topBarDrawPending,
+                    name,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: named == null
+                    style: code == null
                         ? AppTypography.bodySmall.copyWith(
                             color: AppColors.onSurfaceVariant,
                           )
@@ -938,14 +1076,7 @@ class UpcomingFixtureCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
-          ScheduleMetaText(
-            bare: meta(null),
-            full:
-                scheduleTieTag(l, f, firstLeg: firstLeg, nationId: nationId) ==
-                    null
-                ? null
-                : meta(firstLeg),
-          ),
+          meta,
         ],
       ),
     );
