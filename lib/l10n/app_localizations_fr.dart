@@ -16805,6 +16805,36 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other touche le poteau et $player a bien suivi ! BUT !';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other touche la barre et $player a bien suivi ! BUT !';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Le poteau, le ballon revient sur $player, et c\'est dedans ! BUT !';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'La barre, le ballon revient sur $player, et c\'est dedans ! BUT !';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'BUT ! $player efface son défenseur et conclut tout seul !';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Quel exploit individuel de $player ! BUT !';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player tire, mais $keeper détourne.';
   }
@@ -25231,6 +25261,18 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Deux groupes de huit en quatre niveaux (chapeaux 1 et 2, 3 et 4, 5 et 6, 7 et 8) : chaque équipe affronte un adversaire de chaque niveau, soit quatre matchs. Les quatre premiers de chaque groupe vont en quarts de finale ; il n’y a pas de match pour la troisième place.';
+
+  @override
+  String get rankingOwnTeam => 'Votre équipe';
+
+  @override
+  String get rankingColWas => 'Avant';
+
+  @override
+  String get rankingBiggestClimb => 'Plus forte hausse';
+
+  @override
+  String get rankingBiggestFall => 'Plus forte baisse';
 
   @override
   String get settingsFullscreenTitle => 'Plein écran';

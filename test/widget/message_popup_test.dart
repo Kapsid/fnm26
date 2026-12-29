@@ -7,6 +7,7 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/achievements/achievements.dart';
+import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/features/awards/award_providers.dart';
 import 'package:fnm/features/achievements/achievement_providers.dart';
 import 'package:fnm/features/messages/message_popup.dart';
@@ -298,6 +299,27 @@ void main() {
     await pumpAndPop(tester);
     expect(find.text('Report 3'), findsNothing);
     expect(find.byType(MessageSheet), findsNothing);
+  });
+
+  testWidgets('an invitation is never lost behind the cap', (tester) async {
+    // It has a deadline: news filed before it must not push it into the
+    // inbox unseen (player report, 1.2.3: "I never got an invitation").
+    for (var i = 0; i < kMaxMessagePopups + 2; i++) {
+      await addMessage('m$i', 'News $i');
+    }
+    await comp.addMessage(
+      careerId: careerId,
+      dedupKey: 'saCupInvite:0',
+      category: SouthAmericaCup.inviteCategory,
+      title: 'An invitation for you',
+      body: 'Accept or decline',
+      year: 2026,
+    );
+    await pumpAndPop(tester);
+    expect(find.text('An invitation for you'), findsOneWidget);
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('News 0'), findsOneWidget);
   });
 
   testWidgets('nothing pops when everything has been read', (tester) async {

@@ -16323,6 +16323,36 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other ยิงชนเสา และ $player ซ้ำเข้าไป! ประตู!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other ยิงชนคาน และ $player ซ้ำเข้าไป! ประตู!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'ชนเสา บอลกลับมาหา $player และเข้าไป! ประตู!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'ชนคาน บอลกลับมาหา $player และเข้าไป! ประตู!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'ประตู! $player เลี้ยงผ่านกองหลังแล้วจบสกอร์เอง!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return '$player โซโล่เดี่ยวสุดยอด! ประตู!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player ยิง แต่ $keeper เซฟไว้ได้';
   }
@@ -24630,6 +24660,18 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'สองกลุ่ม กลุ่มละแปดทีม แบ่งเป็นสี่ระดับ (โถ 1 และ 2, 3 และ 4, 5 และ 6, 7 และ 8): แต่ละทีมพบคู่แข่งหนึ่งทีมจากทุกระดับ รวมสี่นัด สี่อันดับแรกของแต่ละกลุ่มเข้ารอบก่อนรองชนะเลิศ ไม่มีนัดชิงอันดับสาม';
+
+  @override
+  String get rankingOwnTeam => 'ทีมของคุณ';
+
+  @override
+  String get rankingColWas => 'เดิม';
+
+  @override
+  String get rankingBiggestClimb => 'ขึ้นมากที่สุด';
+
+  @override
+  String get rankingBiggestFall => 'ตกมากที่สุด';
 
   @override
   String get settingsFullscreenTitle => 'เต็มหน้าจอ';

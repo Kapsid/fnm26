@@ -16623,6 +16623,36 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other به تیرک می‌زند و $player توپ برگشتی را گل می‌کند! گل!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other به تیر افقی می‌زند و $player توپ برگشتی را گل می‌کند! گل!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'به تیرک خورد، توپ به $player برگشت و وارد دروازه شد! گل!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'به تیر افقی خورد، توپ به $player برگشت و وارد دروازه شد! گل!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'گل! $player از مدافع می‌گذرد و خودش کار را تمام می‌کند!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'چه حرکت انفرادی زیبایی از $player! گل!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player شوت می‌زند، اما $keeper مهار می‌کند.';
   }
@@ -24987,6 +25017,18 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'دو گروه هشت‌تیمی در چهار سطح (سیدهای ۱ و ۲، ۳ و ۴، ۵ و ۶، ۷ و ۸): هر تیم با یک حریف از هر سطح بازی می‌کند، در مجموع چهار بازی. چهار تیم اول هر گروه به یک‌چهارم نهایی می‌روند؛ دیدار رده‌بندی برگزار نمی‌شود.';
+
+  @override
+  String get rankingOwnTeam => 'تیم شما';
+
+  @override
+  String get rankingColWas => 'قبلی';
+
+  @override
+  String get rankingBiggestClimb => 'بیشترین صعود';
+
+  @override
+  String get rankingBiggestFall => 'بیشترین سقوط';
 
   @override
   String get settingsFullscreenTitle => 'تمام‌صفحه';

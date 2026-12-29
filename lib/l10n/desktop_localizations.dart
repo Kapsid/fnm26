@@ -152,15 +152,13 @@ mixin _SentenceCase on AppLocalizations {
   String get achShootoutDesc => _s(super.achShootoutDesc);
 
   @override
-  String get achievementsBoardSatisfaction =>
-      _s(super.achievementsBoardSatisfaction);
+  String get achievementsBoardSatisfaction => _s(super.achievementsBoardSatisfaction);
 
   @override
   String get achievementsBrutalBadge => _s(super.achievementsBrutalBadge);
 
   @override
-  String get achievementsChallengesHeading =>
-      _s(super.achievementsChallengesHeading);
+  String get achievementsChallengesHeading => _s(super.achievementsChallengesHeading);
 
   @override
   String get achievementsScreenTitle => _s(super.achievementsScreenTitle);
@@ -214,8 +212,7 @@ mixin _SentenceCase on AppLocalizations {
   String get backupTitle => _s(super.backupTitle);
 
   @override
-  String boardObjectiveSoFar(String result) =>
-      _s(super.boardObjectiveSoFar(result));
+  String boardObjectiveSoFar(String result) => _s(super.boardObjectiveSoFar(result));
 
   @override
   String get boardObjectivesPending => _s(super.boardObjectivesPending);
@@ -248,23 +245,18 @@ mixin _SentenceCase on AppLocalizations {
   String get careerCycleByCycle => _s(super.careerCycleByCycle);
 
   @override
-  String careerCycleRecordLine(
-    int won,
+  String careerCycleRecordLine(int won,
     int drawn,
     int lost,
     int goalsFor,
     int goalsAgainst,
-    String gd,
-  ) => _s(
-    super.careerCycleRecordLine(won, drawn, lost, goalsFor, goalsAgainst, gd),
-  );
+    String gd) => _s(super.careerCycleRecordLine(won, drawn, lost, goalsFor, goalsAgainst, gd));
 
   @override
   String get careerImport => _s(super.careerImport);
 
   @override
-  String get careerImportFailedUnreadable =>
-      _s(super.careerImportFailedUnreadable);
+  String get careerImportFailedUnreadable => _s(super.careerImportFailedUnreadable);
 
   @override
   String get careerManagerCareerTitle => _s(super.careerManagerCareerTitle);
@@ -297,8 +289,7 @@ mixin _SentenceCase on AppLocalizations {
   String get careerShareSubject => _s(super.careerShareSubject);
 
   @override
-  String careerSlotsCount(int used, int limit) =>
-      _s(super.careerSlotsCount(used, limit));
+  String careerSlotsCount(int used, int limit) => _s(super.careerSlotsCount(used, limit));
 
   @override
   String careerSlotsUsed(int used) => _s(super.careerSlotsUsed(used));
@@ -343,8 +334,7 @@ mixin _SentenceCase on AppLocalizations {
   String ceremonyWorldCupYear(int year) => _s(super.ceremonyWorldCupYear(year));
 
   @override
-  String classicHistoryRecord(int won, int drawn, int lost) =>
-      _s(super.classicHistoryRecord(won, drawn, lost));
+  String classicHistoryRecord(int won, int drawn, int lost) => _s(super.classicHistoryRecord(won, drawn, lost));
 
   @override
   String get classicNationSovietUnion => _s(super.classicNationSovietUnion);
@@ -365,16 +355,13 @@ mixin _SentenceCase on AppLocalizations {
   String get editorAboutY => _s(super.editorAboutY);
 
   @override
-  String editorClassicKeepersNeeded(int count) =>
-      _s(super.editorClassicKeepersNeeded(count));
+  String editorClassicKeepersNeeded(int count) => _s(super.editorClassicKeepersNeeded(count));
 
   @override
-  String editorClassicSquadRule(int min, int max, int keepers) =>
-      _s(super.editorClassicSquadRule(min, max, keepers));
+  String editorClassicSquadRule(int min, int max, int keepers) => _s(super.editorClassicSquadRule(min, max, keepers));
 
   @override
-  String editorExportTooBig(String size, String limit) =>
-      _s(super.editorExportTooBig(size, limit));
+  String editorExportTooBig(String size, String limit) => _s(super.editorExportTooBig(size, limit));
 
   @override
   String get editorHandleBadCharacters => _s(super.editorHandleBadCharacters);
@@ -398,14 +385,7 @@ mixin _SentenceCase on AppLocalizations {
   String get editorShareSubject => _s(super.editorShareSubject);
 
   @override
-  String editorSquadRules(
-    int min,
-    int max,
-    int gk,
-    int def,
-    int mid,
-    int fwd,
-  ) => _s(super.editorSquadRules(min, max, gk, def, mid, fwd));
+  String editorSquadRules(int min, int max, int gk, int def, int mid, int fwd) => _s(super.editorSquadRules(min, max, gk, def, mid, fwd));
 
   @override
   String get editorTrophiesIntro => _s(super.editorTrophiesIntro);
@@ -441,8 +421,7 @@ mixin _SentenceCase on AppLocalizations {
   String get federationFinances => _s(super.federationFinances);
 
   @override
-  String get federationInvestForNextSeason =>
-      _s(super.federationInvestForNextSeason);
+  String get federationInvestForNextSeason => _s(super.federationInvestForNextSeason);
 
   @override
   String get federationNaturalisation => _s(super.federationNaturalisation);
@@ -451,12 +430,10 @@ mixin _SentenceCase on AppLocalizations {
   String get federationNextSeasonImpact => _s(super.federationNextSeasonImpact);
 
   @override
-  String get federationOfferToSwitchAllegiance =>
-      _s(super.federationOfferToSwitchAllegiance);
+  String get federationOfferToSwitchAllegiance => _s(super.federationOfferToSwitchAllegiance);
 
   @override
-  String get federationProjectedAtSeasonEnd =>
-      _s(super.federationProjectedAtSeasonEnd);
+  String get federationProjectedAtSeasonEnd => _s(super.federationProjectedAtSeasonEnd);
 
   @override
   String get federationSetYourBudget => _s(super.federationSetYourBudget);
@@ -468,8 +445,7 @@ mixin _SentenceCase on AppLocalizations {
   String get federationUnallocated => _s(super.federationUnallocated);
 
   @override
-  String friendliesArrangeIntro(int count) =>
-      _s(super.friendliesArrangeIntro(count));
+  String friendliesArrangeIntro(int count) => _s(super.friendliesArrangeIntro(count));
 
   @override
   String get friendliesAway => _s(super.friendliesAway);
@@ -511,22 +487,19 @@ mixin _SentenceCase on AppLocalizations {
   String get historicFans => _s(super.historicFans);
 
   @override
-  String historicFinalLinePens(String score, String opponent) =>
-      _s(super.historicFinalLinePens(score, opponent));
+  String historicFinalLinePens(String score, String opponent) => _s(super.historicFinalLinePens(score, opponent));
 
   @override
   String get historicFrontPages => _s(super.historicFrontPages);
 
   @override
-  String historicHeadlineFairytale1(String nation) =>
-      _s(super.historicHeadlineFairytale1(nation));
+  String historicHeadlineFairytale1(String nation) => _s(super.historicHeadlineFairytale1(nation));
 
   @override
   String get historicPundits => _s(super.historicPundits);
 
   @override
-  String historicSwipe(int index, int count) =>
-      _s(super.historicSwipe(index, count));
+  String historicSwipe(int index, int count) => _s(super.historicSwipe(index, count));
 
   @override
   String get historicTitle => _s(super.historicTitle);
@@ -550,12 +523,10 @@ mixin _SentenceCase on AppLocalizations {
   String get hubEventReshapeXi => _s(super.hubEventReshapeXi);
 
   @override
-  String hubEventSummerGamesDrawSub(String year) =>
-      _s(super.hubEventSummerGamesDrawSub(year));
+  String hubEventSummerGamesDrawSub(String year) => _s(super.hubEventSummerGamesDrawSub(year));
 
   @override
-  String hubEventSummerGamesSquadSub(int max) =>
-      _s(super.hubEventSummerGamesSquadSub(max));
+  String hubEventSummerGamesSquadSub(int max) => _s(super.hubEventSummerGamesSquadSub(max));
 
   @override
   String get hubEventYouthSetupSub => _s(super.hubEventYouthSetupSub);
@@ -576,8 +547,7 @@ mixin _SentenceCase on AppLocalizations {
   String hubObjectiveMet(String result) => _s(super.hubObjectiveMet(result));
 
   @override
-  String hubObjectiveMissed(String result) =>
-      _s(super.hubObjectiveMissed(result));
+  String hubObjectiveMissed(String result) => _s(super.hubObjectiveMissed(result));
 
   @override
   String get hubOffersOnTable => _s(super.hubOffersOnTable);
@@ -604,8 +574,7 @@ mixin _SentenceCase on AppLocalizations {
   String get hubWorldChampions => _s(super.hubWorldChampions);
 
   @override
-  String hubWorldChampionsYear(int year) =>
-      _s(super.hubWorldChampionsYear(year));
+  String hubWorldChampionsYear(int year) => _s(super.hubWorldChampionsYear(year));
 
   @override
   String get hubYourJob => _s(super.hubYourJob);
@@ -632,8 +601,7 @@ mixin _SentenceCase on AppLocalizations {
   String get matchClockFullTime => _s(super.matchClockFullTime);
 
   @override
-  String get matchClockFullTimePenalties =>
-      _s(super.matchClockFullTimePenalties);
+  String get matchClockFullTimePenalties => _s(super.matchClockFullTimePenalties);
 
   @override
   String get matchClockPenalties => _s(super.matchClockPenalties);
@@ -690,8 +658,7 @@ mixin _SentenceCase on AppLocalizations {
   String get matchRedCardShout => _s(super.matchRedCardShout);
 
   @override
-  String get matchScoutStrengthQuickForwards =>
-      _s(super.matchScoutStrengthQuickForwards);
+  String get matchScoutStrengthQuickForwards => _s(super.matchScoutStrengthQuickForwards);
 
   @override
   String get matchScoutWeakBluntAttack => _s(super.matchScoutWeakBluntAttack);
@@ -706,35 +673,28 @@ mixin _SentenceCase on AppLocalizations {
   String get matchSetupWarnCaptain => _s(super.matchSetupWarnCaptain);
 
   @override
-  String matchSetupWarnCaptainDropped(String name) =>
-      _s(super.matchSetupWarnCaptainDropped(name));
+  String matchSetupWarnCaptainDropped(String name) => _s(super.matchSetupWarnCaptainDropped(name));
 
   @override
-  String matchSetupWarnCaptainInjured(String name) =>
-      _s(super.matchSetupWarnCaptainInjured(name));
+  String matchSetupWarnCaptainInjured(String name) => _s(super.matchSetupWarnCaptainInjured(name));
 
   @override
-  String matchSetupWarnCaptainSuspended(String name) =>
-      _s(super.matchSetupWarnCaptainSuspended(name));
+  String matchSetupWarnCaptainSuspended(String name) => _s(super.matchSetupWarnCaptainSuspended(name));
 
   @override
   String get matchSetupWarnSetPieces => _s(super.matchSetupWarnSetPieces);
 
   @override
-  String matchShootoutKickMissed(String name) =>
-      _s(super.matchShootoutKickMissed(name));
+  String matchShootoutKickMissed(String name) => _s(super.matchShootoutKickMissed(name));
 
   @override
-  String matchShootoutKickScored(String name) =>
-      _s(super.matchShootoutKickScored(name));
+  String matchShootoutKickScored(String name) => _s(super.matchShootoutKickScored(name));
 
   @override
-  String matchShootoutScore(int home, int away) =>
-      _s(super.matchShootoutScore(home, away));
+  String matchShootoutScore(int home, int away) => _s(super.matchShootoutScore(home, away));
 
   @override
-  String matchStageMatchday(int matchday) =>
-      _s(super.matchStageMatchday(matchday));
+  String matchStageMatchday(int matchday) => _s(super.matchStageMatchday(matchday));
 
   @override
   String get matchStatsAtFullTime => _s(super.matchStatsAtFullTime);
@@ -782,8 +742,7 @@ mixin _SentenceCase on AppLocalizations {
   String get matchTieRule => _s(super.matchTieRule);
 
   @override
-  String matchTieThroughPens(String code, int a, int b) =>
-      _s(super.matchTieThroughPens(code, a, b));
+  String matchTieThroughPens(String code, int a, int b) => _s(super.matchTieThroughPens(code, a, b));
 
   @override
   String get matchTinyWorld => _s(super.matchTinyWorld);
@@ -807,91 +766,67 @@ mixin _SentenceCase on AppLocalizations {
   String mgrRankYou(int rank) => _s(super.mgrRankYou(rank));
 
   @override
-  String msgCapsTitle(String name, int count) =>
-      _s(super.msgCapsTitle(name, count));
+  String msgCapsTitle(String name, int count) => _s(super.msgCapsTitle(name, count));
 
   @override
   String msgChampTitleMine1(String comp) => _s(super.msgChampTitleMine1(comp));
 
   @override
-  String msgFinalPensSuffix(int home, int away) =>
-      _s(super.msgFinalPensSuffix(home, away));
+  String msgFinalPensSuffix(int home, int away) => _s(super.msgFinalPensSuffix(home, away));
 
   @override
-  String msgGoalsBody(String name, int count) =>
-      _s(super.msgGoalsBody(name, count));
+  String msgGoalsBody(String name, int count) => _s(super.msgGoalsBody(name, count));
 
   @override
-  String msgGoalsTitle(String name, int count) =>
-      _s(super.msgGoalsTitle(name, count));
+  String msgGoalsTitle(String name, int count) => _s(super.msgGoalsTitle(name, count));
 
   @override
-  String msgNaEntryBodyDirect(
-    String cup,
+  String msgNaEntryBodyDirect(String cup, int year, String nation, int ncYear) => _s(super.msgNaEntryBodyDirect(cup, year, nation, ncYear));
+
+  @override
+  String msgNaEntryBodyNoPlace(String cup,
     int year,
     String nation,
     int ncYear,
-  ) => _s(super.msgNaEntryBodyDirect(cup, year, nation, ncYear));
+    int count) => _s(super.msgNaEntryBodyNoPlace(cup, year, nation, ncYear, count));
 
   @override
-  String msgNaEntryBodyNoPlace(
-    String cup,
+  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) => _s(super.msgNaEntryBodyOut(cup, year, nation, ncYear));
+
+  @override
+  String msgNaEntryBodyPrelim(String cup, int year, String nation, int ncYear) => _s(super.msgNaEntryBodyPrelim(cup, year, nation, ncYear));
+
+  @override
+  String msgNaEntryBodyQf(String cup,
     int year,
     String nation,
     int ncYear,
-    int count,
-  ) => _s(super.msgNaEntryBodyNoPlace(cup, year, nation, ncYear, count));
+    int count) => _s(super.msgNaEntryBodyQf(cup, year, nation, ncYear, count));
 
   @override
-  String msgNaEntryBodyOut(String cup, int year, String nation, int ncYear) =>
-      _s(super.msgNaEntryBodyOut(cup, year, nation, ncYear));
-
-  @override
-  String msgNaEntryBodyPrelim(
-    String cup,
+  String msgNaEntryBodyQual(String cup,
     int year,
     String nation,
     int ncYear,
-  ) => _s(super.msgNaEntryBodyPrelim(cup, year, nation, ncYear));
-
-  @override
-  String msgNaEntryBodyQf(
-    String cup,
-    int year,
-    String nation,
-    int ncYear,
-    int count,
-  ) => _s(super.msgNaEntryBodyQf(cup, year, nation, ncYear, count));
-
-  @override
-  String msgNaEntryBodyQual(
-    String cup,
-    int year,
-    String nation,
-    int ncYear,
-    int count,
-  ) => _s(super.msgNaEntryBodyQual(cup, year, nation, ncYear, count));
+    int count) => _s(super.msgNaEntryBodyQual(cup, year, nation, ncYear, count));
 
   @override
   String get msgThroughNote => _s(super.msgThroughNote);
 
   @override
-  String msgYouthDebutBody(String name, int apps) =>
-      _s(super.msgYouthDebutBody(name, apps));
+  String msgYouthDebutBody(String name, int apps) => _s(super.msgYouthDebutBody(name, apps));
 
   @override
   String msgYouthDebutTitle(String name) => _s(super.msgYouthDebutTitle(name));
 
   @override
-  String msgYouthGraduatesBody(String names) =>
-      _s(super.msgYouthGraduatesBody(names));
+  String msgYouthGraduatesBody(String names) => _s(super.msgYouthGraduatesBody(names));
 
   @override
   String get msgYouthGraduatesTitle => _s(super.msgYouthGraduatesTitle);
 
   @override
-  String msgYouthReadyTitle(String team, String name) =>
-      _s(super.msgYouthReadyTitle(team, name));
+  String msgYouthReadyTitle(String team, String name) => _s(super.msgYouthReadyTitle(team, name));
 
   @override
   String get nationBestYoung => _s(super.nationBestYoung);
@@ -900,8 +835,7 @@ mixin _SentenceCase on AppLocalizations {
   String get nationFactAgainstYou => _s(super.nationFactAgainstYou);
 
   @override
-  String nationNowRecord(int w, int d, int l) =>
-      _s(super.nationNowRecord(w, d, l));
+  String nationNowRecord(int w, int d, int l) => _s(super.nationNowRecord(w, d, l));
 
   @override
   String get nationsHonours => _s(super.nationsHonours);
@@ -940,8 +874,7 @@ mixin _SentenceCase on AppLocalizations {
   String get nationsYourTeam => _s(super.nationsYourTeam);
 
   @override
-  String ncNaRouteLeagueBWinners(int count, String cup, int year) =>
-      _s(super.ncNaRouteLeagueBWinners(count, cup, year));
+  String ncNaRouteLeagueBWinners(int count, String cup, int year) => _s(super.ncNaRouteLeagueBWinners(count, cup, year));
 
   @override
   String ncNaRoutePrelims(String cup) => _s(super.ncNaRoutePrelims(cup));
@@ -950,12 +883,10 @@ mixin _SentenceCase on AppLocalizations {
   String ncNaRouteQf(String cup, int year) => _s(super.ncNaRouteQf(cup, year));
 
   @override
-  String ncNaRouteTopTwo(String cup, int year) =>
-      _s(super.ncNaRouteTopTwo(cup, year));
+  String ncNaRouteTopTwo(String cup, int year) => _s(super.ncNaRouteTopTwo(cup, year));
 
   @override
-  String newsAfcAcPlayoffBody(String cup) =>
-      _s(super.newsAfcAcPlayoffBody(cup));
+  String newsAfcAcPlayoffBody(String cup) => _s(super.newsAfcAcPlayoffBody(cup));
 
   @override
   String get newsAfcFifthRoundBody => _s(super.newsAfcFifthRoundBody);
@@ -967,12 +898,10 @@ mixin _SentenceCase on AppLocalizations {
   String newsNcPromotedBody(String cup) => _s(super.newsNcPromotedBody(cup));
 
   @override
-  String newsWatchDebutBody(String name, int age, int rating) =>
-      _s(super.newsWatchDebutBody(name, age, rating));
+  String newsWatchDebutBody(String name, int age, int rating) => _s(super.newsWatchDebutBody(name, age, rating));
 
   @override
-  String newsWatchDebutTitle(String name) =>
-      _s(super.newsWatchDebutTitle(name));
+  String newsWatchDebutTitle(String name) => _s(super.newsWatchDebutTitle(name));
 
   @override
   String get newsYouthDevClose1 => _s(super.newsYouthDevClose1);
@@ -996,8 +925,7 @@ mixin _SentenceCase on AppLocalizations {
   String get newsYouthDevReady2 => _s(super.newsYouthDevReady2);
 
   @override
-  String get newsYouthStrengthFwdStamina =>
-      _s(super.newsYouthStrengthFwdStamina);
+  String get newsYouthStrengthFwdStamina => _s(super.newsYouthStrengthFwdStamina);
 
   @override
   String get paywallGoPro => _s(super.paywallGoPro);
@@ -1024,135 +952,103 @@ mixin _SentenceCase on AppLocalizations {
   String get pitchCalloutYellowCard => _s(super.pitchCalloutYellowCard);
 
   @override
-  String pitchComDirectFreeKickGoal3(String player) =>
-      _s(super.pitchComDirectFreeKickGoal3(player));
+  String pitchComDirectFreeKickGoal3(String player) => _s(super.pitchComDirectFreeKickGoal3(player));
 
   @override
-  String pitchComDirectFreeKickWoodwork3(String player) =>
-      _s(super.pitchComDirectFreeKickWoodwork3(player));
+  String pitchComDirectFreeKickWoodwork3(String player) => _s(super.pitchComDirectFreeKickWoodwork3(player));
 
   @override
-  String pitchComHandballPenalty1(String player) =>
-      _s(super.pitchComHandballPenalty1(player));
+  String pitchComHandballPenalty1(String player) => _s(super.pitchComHandballPenalty1(player));
 
   @override
-  String pitchComHandballPenalty2(String player) =>
-      _s(super.pitchComHandballPenalty2(player));
+  String pitchComHandballPenalty2(String player) => _s(super.pitchComHandballPenalty2(player));
 
   @override
-  String pitchComHandballPenaltyRed(String player) =>
-      _s(super.pitchComHandballPenaltyRed(player));
+  String pitchComHandballPenaltyRed(String player) => _s(super.pitchComHandballPenaltyRed(player));
 
   @override
-  String pitchComHandballPenaltyYellow(String player) =>
-      _s(super.pitchComHandballPenaltyYellow(player));
+  String pitchComHandballPenaltyYellow(String player) => _s(super.pitchComHandballPenaltyYellow(player));
 
   @override
-  String pitchComHeaderSaved2(String player) =>
-      _s(super.pitchComHeaderSaved2(player));
+  String pitchComHeaderSaved2(String player) => _s(super.pitchComHeaderSaved2(player));
 
   @override
-  String pitchComPenaltyAwarded1(String player) =>
-      _s(super.pitchComPenaltyAwarded1(player));
+  String pitchComPenaltyAwarded1(String player) => _s(super.pitchComPenaltyAwarded1(player));
 
   @override
-  String pitchComPenaltyAwarded3(String player, String other) =>
-      _s(super.pitchComPenaltyAwarded3(player, other));
+  String pitchComPenaltyAwarded3(String player, String other) => _s(super.pitchComPenaltyAwarded3(player, other));
 
   @override
-  String pitchComPenaltyAwardedRed1(String player, String other) =>
-      _s(super.pitchComPenaltyAwardedRed1(player, other));
+  String pitchComPenaltyAwardedRed1(String player, String other) => _s(super.pitchComPenaltyAwardedRed1(player, other));
 
   @override
-  String pitchComPenaltyAwardedRed2(String player, String other) =>
-      _s(super.pitchComPenaltyAwardedRed2(player, other));
+  String pitchComPenaltyAwardedRed2(String player, String other) => _s(super.pitchComPenaltyAwardedRed2(player, other));
 
   @override
-  String pitchComPenaltyAwardedRed3(String player, String other) =>
-      _s(super.pitchComPenaltyAwardedRed3(player, other));
+  String pitchComPenaltyAwardedRed3(String player, String other) => _s(super.pitchComPenaltyAwardedRed3(player, other));
 
   @override
-  String pitchComPenaltyAwardedSecondYellow1(String player, String other) =>
-      _s(super.pitchComPenaltyAwardedSecondYellow1(player, other));
+  String pitchComPenaltyAwardedSecondYellow1(String player, String other) => _s(super.pitchComPenaltyAwardedSecondYellow1(player, other));
 
   @override
-  String pitchComPenaltyAwardedSecondYellow2(String player, String other) =>
-      _s(super.pitchComPenaltyAwardedSecondYellow2(player, other));
+  String pitchComPenaltyAwardedSecondYellow2(String player, String other) => _s(super.pitchComPenaltyAwardedSecondYellow2(player, other));
 
   @override
-  String pitchComPenaltyAwardedSecondYellow3(String player, String other) =>
-      _s(super.pitchComPenaltyAwardedSecondYellow3(player, other));
+  String pitchComPenaltyAwardedSecondYellow3(String player, String other) => _s(super.pitchComPenaltyAwardedSecondYellow3(player, other));
 
   @override
-  String pitchComPenaltyAwardedYellow1(String player, String other) =>
-      _s(super.pitchComPenaltyAwardedYellow1(player, other));
+  String pitchComPenaltyAwardedYellow1(String player, String other) => _s(super.pitchComPenaltyAwardedYellow1(player, other));
 
   @override
-  String pitchComPenaltyAwardedYellow2(String player, String other) =>
-      _s(super.pitchComPenaltyAwardedYellow2(player, other));
+  String pitchComPenaltyAwardedYellow2(String player, String other) => _s(super.pitchComPenaltyAwardedYellow2(player, other));
 
   @override
-  String pitchComPenaltyAwardedYellow3(String player, String other) =>
-      _s(super.pitchComPenaltyAwardedYellow3(player, other));
+  String pitchComPenaltyAwardedYellow3(String player, String other) => _s(super.pitchComPenaltyAwardedYellow3(player, other));
 
   @override
-  String pitchComPenaltyGoal1(String player) =>
-      _s(super.pitchComPenaltyGoal1(player));
+  String pitchComPenaltyGoal1(String player) => _s(super.pitchComPenaltyGoal1(player));
 
   @override
-  String pitchComPenaltyGoal3(String player) =>
-      _s(super.pitchComPenaltyGoal3(player));
+  String pitchComPenaltyGoal3(String player) => _s(super.pitchComPenaltyGoal3(player));
 
   @override
-  String pitchComPenaltyMissed1(String player) =>
-      _s(super.pitchComPenaltyMissed1(player));
+  String pitchComPenaltyMissed1(String player) => _s(super.pitchComPenaltyMissed1(player));
 
   @override
-  String pitchComPenaltyMissed2(String player) =>
-      _s(super.pitchComPenaltyMissed2(player));
+  String pitchComPenaltyMissed2(String player) => _s(super.pitchComPenaltyMissed2(player));
 
   @override
-  String pitchComPenaltyMissed3(String player) =>
-      _s(super.pitchComPenaltyMissed3(player));
+  String pitchComPenaltyMissed3(String player) => _s(super.pitchComPenaltyMissed3(player));
 
   @override
-  String pitchComPenaltyReboundBlocked1(String player) =>
-      _s(super.pitchComPenaltyReboundBlocked1(player));
+  String pitchComPenaltyReboundBlocked1(String player) => _s(super.pitchComPenaltyReboundBlocked1(player));
 
   @override
-  String pitchComPenaltySaved1(String player, String keeper) =>
-      _s(super.pitchComPenaltySaved1(player, keeper));
+  String pitchComPenaltySaved1(String player, String keeper) => _s(super.pitchComPenaltySaved1(player, keeper));
 
   @override
-  String pitchComPenaltySaved2(String player) =>
-      _s(super.pitchComPenaltySaved2(player));
+  String pitchComPenaltySaved2(String player) => _s(super.pitchComPenaltySaved2(player));
 
   @override
-  String pitchComPenaltySaved3(String player, String keeper) =>
-      _s(super.pitchComPenaltySaved3(player, keeper));
+  String pitchComPenaltySaved3(String player, String keeper) => _s(super.pitchComPenaltySaved3(player, keeper));
 
   @override
-  String pitchComPenaltyWoodwork1(String player) =>
-      _s(super.pitchComPenaltyWoodwork1(player));
+  String pitchComPenaltyWoodwork1(String player) => _s(super.pitchComPenaltyWoodwork1(player));
 
   @override
-  String pitchComPenaltyWoodwork2(String player) =>
-      _s(super.pitchComPenaltyWoodwork2(player));
+  String pitchComPenaltyWoodwork2(String player) => _s(super.pitchComPenaltyWoodwork2(player));
 
   @override
-  String pitchComSetPieceSaved2(String player) =>
-      _s(super.pitchComSetPieceSaved2(player));
+  String pitchComSetPieceSaved2(String player) => _s(super.pitchComSetPieceSaved2(player));
 
   @override
-  String pitchComShotSaved2(String player) =>
-      _s(super.pitchComShotSaved2(player));
+  String pitchComShotSaved2(String player) => _s(super.pitchComShotSaved2(player));
 
   @override
   String get pitchComVarCheck1 => _s(super.pitchComVarCheck1);
 
   @override
-  String pitchComVarCheck2(String player) =>
-      _s(super.pitchComVarCheck2(player));
+  String pitchComVarCheck2(String player) => _s(super.pitchComVarCheck2(player));
 
   @override
   String get pitchComVarConfirmed1 => _s(super.pitchComVarConfirmed1);
@@ -1167,8 +1063,7 @@ mixin _SentenceCase on AppLocalizations {
   String get pitchComVarOffside1 => _s(super.pitchComVarOffside1);
 
   @override
-  String pitchComVarOffside2(String player) =>
-      _s(super.pitchComVarOffside2(player));
+  String pitchComVarOffside2(String player) => _s(super.pitchComVarOffside2(player));
 
   @override
   String get pitchComVarOnside1 => _s(super.pitchComVarOnside1);
@@ -1177,8 +1072,7 @@ mixin _SentenceCase on AppLocalizations {
   String get pitchComVarRedCheck1 => _s(super.pitchComVarRedCheck1);
 
   @override
-  String pitchComVarRedCheck2(String player) =>
-      _s(super.pitchComVarRedCheck2(player));
+  String pitchComVarRedCheck2(String player) => _s(super.pitchComVarRedCheck2(player));
 
   @override
   String get pitchComVarRedUpheld1 => _s(super.pitchComVarRedUpheld1);
@@ -1187,12 +1081,10 @@ mixin _SentenceCase on AppLocalizations {
   String get pitchComVarYellowCheck1 => _s(super.pitchComVarYellowCheck1);
 
   @override
-  String pitchComVarYellowCheck2(String player) =>
-      _s(super.pitchComVarYellowCheck2(player));
+  String pitchComVarYellowCheck2(String player) => _s(super.pitchComVarYellowCheck2(player));
 
   @override
-  String pitchComVarYellowToRed2(String player) =>
-      _s(super.pitchComVarYellowToRed2(player));
+  String pitchComVarYellowToRed2(String player) => _s(super.pitchComVarYellowToRed2(player));
 
   @override
   String get playerAttributes => _s(super.playerAttributes);
@@ -1258,8 +1150,7 @@ mixin _SentenceCase on AppLocalizations {
   String get pressPromiseHeading => _s(super.pressPromiseHeading);
 
   @override
-  String pressTickerStanding(String code, int points, String place) =>
-      _s(super.pressTickerStanding(code, points, place));
+  String pressTickerStanding(String code, int points, String place) => _s(super.pressTickerStanding(code, points, place));
 
   @override
   String get pressTomorrowsHeadline => _s(super.pressTomorrowsHeadline);
@@ -1313,8 +1204,7 @@ mixin _SentenceCase on AppLocalizations {
   String get recordsLegendsSubtitle => _s(super.recordsLegendsSubtitle);
 
   @override
-  String recordsMeetingsWdl(int meetings, int wins, int draws, int losses) =>
-      _s(super.recordsMeetingsWdl(meetings, wins, draws, losses));
+  String recordsMeetingsWdl(int meetings, int wins, int draws, int losses) => _s(super.recordsMeetingsWdl(meetings, wins, draws, losses));
 
   @override
   String get recordsMostAssists => _s(super.recordsMostAssists);
@@ -1347,8 +1237,7 @@ mixin _SentenceCase on AppLocalizations {
   String get recordsTopScorers => _s(super.recordsTopScorers);
 
   @override
-  String recordsWdl(int wins, int draws, int losses) =>
-      _s(super.recordsWdl(wins, draws, losses));
+  String recordsWdl(int wins, int draws, int losses) => _s(super.recordsWdl(wins, draws, losses));
 
   @override
   String get recordsYourRecord => _s(super.recordsYourRecord);
@@ -1357,16 +1246,13 @@ mixin _SentenceCase on AppLocalizations {
   String get regionalCupGroups => _s(super.regionalCupGroups);
 
   @override
-  String get resultsCategoryWorldCupQualifyingShort =>
-      _s(super.resultsCategoryWorldCupQualifyingShort);
+  String get resultsCategoryWorldCupQualifyingShort => _s(super.resultsCategoryWorldCupQualifyingShort);
 
   @override
-  String resultsCycleRecord(int played, int won, int drawn, int lost) =>
-      _s(super.resultsCycleRecord(played, won, drawn, lost));
+  String resultsCycleRecord(int played, int won, int drawn, int lost) => _s(super.resultsCycleRecord(played, won, drawn, lost));
 
   @override
-  String get resultsFriendlyInternationals =>
-      _s(super.resultsFriendlyInternationals);
+  String get resultsFriendlyInternationals => _s(super.resultsFriendlyInternationals);
 
   @override
   String resultsGroup(String name) => _s(super.resultsGroup(name));
@@ -1381,8 +1267,7 @@ mixin _SentenceCase on AppLocalizations {
   String get resultsRoundResults => _s(super.resultsRoundResults);
 
   @override
-  String get resultsStageContinentalClash =>
-      _s(super.resultsStageContinentalClash);
+  String get resultsStageContinentalClash => _s(super.resultsStageContinentalClash);
 
   @override
   String get resultsStageFinal => _s(super.resultsStageFinal);
@@ -1571,8 +1456,7 @@ mixin _SentenceCase on AppLocalizations {
   String get studioBroadcastFilterBlurb => _s(super.studioBroadcastFilterBlurb);
 
   @override
-  String get studioBroadcastFilterOldSet =>
-      _s(super.studioBroadcastFilterOldSet);
+  String get studioBroadcastFilterOldSet => _s(super.studioBroadcastFilterOldSet);
 
   @override
   String get studioKitsBlurb => _s(super.studioKitsBlurb);
@@ -1590,8 +1474,7 @@ mixin _SentenceCase on AppLocalizations {
   String summerGamesAbout(int max) => _s(super.summerGamesAbout(max));
 
   @override
-  String summerGamesQualifyingNote(String year) =>
-      _s(super.summerGamesQualifyingNote(year));
+  String summerGamesQualifyingNote(String year) => _s(super.summerGamesQualifyingNote(year));
 
   @override
   String get tacticsApply => _s(super.tacticsApply);
@@ -1693,8 +1576,7 @@ mixin _SentenceCase on AppLocalizations {
   String get tacticsPickLeftWing => _s(super.tacticsPickLeftWing);
 
   @override
-  String tacticsPickReplacementFor(String name) =>
-      _s(super.tacticsPickReplacementFor(name));
+  String tacticsPickReplacementFor(String name) => _s(super.tacticsPickReplacementFor(name));
 
   @override
   String get tacticsPickRightBack => _s(super.tacticsPickRightBack);
@@ -1727,16 +1609,13 @@ mixin _SentenceCase on AppLocalizations {
   String get tacticsRowStarted => _s(super.tacticsRowStarted);
 
   @override
-  String tacticsSectionAvailable(int count) =>
-      _s(super.tacticsSectionAvailable(count));
+  String tacticsSectionAvailable(int count) => _s(super.tacticsSectionAvailable(count));
 
   @override
-  String tacticsSectionOnPitch(int count, int max) =>
-      _s(super.tacticsSectionOnPitch(count, max));
+  String tacticsSectionOnPitch(int count, int max) => _s(super.tacticsSectionOnPitch(count, max));
 
   @override
-  String tacticsSectionSuitable(int count) =>
-      _s(super.tacticsSectionSuitable(count));
+  String tacticsSectionSuitable(int count) => _s(super.tacticsSectionSuitable(count));
 
   @override
   String get tacticsSentOffShort => _s(super.tacticsSentOffShort);
@@ -1760,8 +1639,7 @@ mixin _SentenceCase on AppLocalizations {
   String get tacticsSquad => _s(super.tacticsSquad);
 
   @override
-  String tacticsSquadCount(int count, int max) =>
-      _s(super.tacticsSquadCount(count, max));
+  String tacticsSquadCount(int count, int max) => _s(super.tacticsSquadCount(count, max));
 
   @override
   String get tacticsSquadLocked => _s(super.tacticsSquadLocked);
@@ -1770,8 +1648,7 @@ mixin _SentenceCase on AppLocalizations {
   String get tacticsSubHint => _s(super.tacticsSubHint);
 
   @override
-  String tacticsSubsUsed(int used, int max) =>
-      _s(super.tacticsSubsUsed(used, max));
+  String tacticsSubsUsed(int used, int max) => _s(super.tacticsSubsUsed(used, max));
 
   @override
   String get tacticsSuspendedShort => _s(super.tacticsSuspendedShort);
@@ -1825,8 +1702,7 @@ mixin _SentenceCase on AppLocalizations {
   String get tourCandidates => _s(super.tourCandidates);
 
   @override
-  String tourContBestPlaced(String position) =>
-      _s(super.tourContBestPlaced(position));
+  String tourContBestPlaced(String position) => _s(super.tourContBestPlaced(position));
 
   @override
   String get tourContBestRunnersUp => _s(super.tourContBestRunnersUp);
@@ -1838,8 +1714,7 @@ mixin _SentenceCase on AppLocalizations {
   String get tourContBestWinners => _s(super.tourContBestWinners);
 
   @override
-  String tourContChampionsHeading(String name) =>
-      _s(super.tourContChampionsHeading(name));
+  String tourContChampionsHeading(String name) => _s(super.tourContChampionsHeading(name));
 
   @override
   String get tourContChampionship => _s(super.tourContChampionship);
@@ -1860,20 +1735,16 @@ mixin _SentenceCase on AppLocalizations {
   String get tourContGroupDraw => _s(super.tourContGroupDraw);
 
   @override
-  String tourContGroupHeading(String name) =>
-      _s(super.tourContGroupHeading(name));
+  String tourContGroupHeading(String name) => _s(super.tourContGroupHeading(name));
 
   @override
-  String get tourContIntercontinentalPlayoff =>
-      _s(super.tourContIntercontinentalPlayoff);
+  String get tourContIntercontinentalPlayoff => _s(super.tourContIntercontinentalPlayoff);
 
   @override
-  String tourContLeagueHeading(String letter) =>
-      _s(super.tourContLeagueHeading(letter));
+  String tourContLeagueHeading(String letter) => _s(super.tourContLeagueHeading(letter));
 
   @override
-  String tourContLeagueHeadingYours(String letter) =>
-      _s(super.tourContLeagueHeadingYours(letter));
+  String tourContLeagueHeadingYours(String letter) => _s(super.tourContLeagueHeadingYours(letter));
 
   @override
   String get tourContMatches => _s(super.tourContMatches);
@@ -1888,52 +1759,40 @@ mixin _SentenceCase on AppLocalizations {
   String get tourContPlayoffFinals => _s(super.tourContPlayoffFinals);
 
   @override
-  String tourContQualNaCupNow(String cup) =>
-      _s(super.tourContQualNaCupNow(cup));
+  String tourContQualNaCupNow(String cup) => _s(super.tourContQualNaCupNow(cup));
 
   @override
-  String tourContQualNaCupPrev(String cup) =>
-      _s(super.tourContQualNaCupPrev(cup));
+  String tourContQualNaCupPrev(String cup) => _s(super.tourContQualNaCupPrev(cup));
 
   @override
-  String tourContQualNaDirect(int count, String cup) =>
-      _s(super.tourContQualNaDirect(count, cup));
+  String tourContQualNaDirect(int count, String cup) => _s(super.tourContQualNaDirect(count, cup));
 
   @override
-  String tourContQualNaPrev(int count, String cup) =>
-      _s(super.tourContQualNaPrev(count, cup));
+  String tourContQualNaPrev(int count, String cup) => _s(super.tourContQualNaPrev(count, cup));
 
   @override
-  String tourContQualNaPrevStart(int count, String cup) =>
-      _s(super.tourContQualNaPrevStart(count, cup));
+  String tourContQualNaPrevStart(int count, String cup) => _s(super.tourContQualNaPrevStart(count, cup));
 
   @override
-  String tourContQualNaPrevTies(String season, String ties) =>
-      _s(super.tourContQualNaPrevTies(season, ties));
+  String tourContQualNaPrevTies(String season, String ties) => _s(super.tourContQualNaPrevTies(season, ties));
 
   @override
-  String tourContQualNaStart(int count, String cup) =>
-      _s(super.tourContQualNaStart(count, cup));
+  String tourContQualNaStart(int count, String cup) => _s(super.tourContQualNaStart(count, cup));
 
   @override
-  String tourContQualNaYouDirect(String nation) =>
-      _s(super.tourContQualNaYouDirect(nation));
+  String tourContQualNaYouDirect(String nation) => _s(super.tourContQualNaYouDirect(nation));
 
   @override
-  String tourContQualNaYouDirectStart(String nation) =>
-      _s(super.tourContQualNaYouDirectStart(nation));
+  String tourContQualNaYouDirectStart(String nation) => _s(super.tourContQualNaYouDirectStart(nation));
 
   @override
-  String tourContQualNaYouLeagueB(String nation) =>
-      _s(super.tourContQualNaYouLeagueB(nation));
+  String tourContQualNaYouLeagueB(String nation) => _s(super.tourContQualNaYouLeagueB(nation));
 
   @override
-  String tourContQualNaYouQf(String nation) =>
-      _s(super.tourContQualNaYouQf(nation));
+  String tourContQualNaYouQf(String nation) => _s(super.tourContQualNaYouQf(nation));
 
   @override
-  String tourContQualNaYouQfStart(String nation) =>
-      _s(super.tourContQualNaYouQfStart(nation));
+  String tourContQualNaYouQfStart(String nation) => _s(super.tourContQualNaYouQfStart(nation));
 
   @override
   String get tourContQualifyingDraw => _s(super.tourContQualifyingDraw);
@@ -1987,12 +1846,10 @@ mixin _SentenceCase on AppLocalizations {
   String get tourContTabZones => _s(super.tourContTabZones);
 
   @override
-  String get tourContTwoContinentsOneMatch =>
-      _s(super.tourContTwoContinentsOneMatch);
+  String get tourContTwoContinentsOneMatch => _s(super.tourContTwoContinentsOneMatch);
 
   @override
-  String get tourContWorldQualifyingDraw =>
-      _s(super.tourContWorldQualifyingDraw);
+  String get tourContWorldQualifyingDraw => _s(super.tourContWorldQualifyingDraw);
 
   @override
   String get tourCupAllTimeScorers => _s(super.tourCupAllTimeScorers);
@@ -2046,8 +1903,7 @@ mixin _SentenceCase on AppLocalizations {
   String tourDrawContHost(String cup) => _s(super.tourDrawContHost(cup));
 
   @override
-  String tourDrawContQualifying(String cup) =>
-      _s(super.tourDrawContQualifying(cup));
+  String tourDrawContQualifying(String cup) => _s(super.tourDrawContQualifying(cup));
 
   @override
   String get tourDrawWcHost => _s(super.tourDrawWcHost);
@@ -2125,8 +1981,7 @@ mixin _SentenceCase on AppLocalizations {
   String get tourSharedGoldenGlove => _s(super.tourSharedGoldenGlove);
 
   @override
-  String tourSharedGroupName(String name) =>
-      _s(super.tourSharedGroupName(name));
+  String tourSharedGroupName(String name) => _s(super.tourSharedGroupName(name));
 
   @override
   String get tourSharedHostHeading => _s(super.tourSharedHostHeading);
@@ -2135,8 +1990,7 @@ mixin _SentenceCase on AppLocalizations {
   String get tourSharedHostTbc => _s(super.tourSharedHostTbc);
 
   @override
-  String tourSharedHostedBy(String hosts) =>
-      _s(super.tourSharedHostedBy(hosts));
+  String tourSharedHostedBy(String hosts) => _s(super.tourSharedHostedBy(hosts));
 
   @override
   String get tourSharedHostsHeading => _s(super.tourSharedHostsHeading);
@@ -2175,8 +2029,7 @@ mixin _SentenceCase on AppLocalizations {
   String get tourSharedPastWinners => _s(super.tourSharedPastWinners);
 
   @override
-  String tourSharedPotNumber(int number) =>
-      _s(super.tourSharedPotNumber(number));
+  String tourSharedPotNumber(int number) => _s(super.tourSharedPotNumber(number));
 
   @override
   String get tourSharedPrestigeStage => _s(super.tourSharedPrestigeStage);
@@ -2329,8 +2182,7 @@ mixin _SentenceCase on AppLocalizations {
   String yDebut4(String name) => _s(super.yDebut4(name));
 
   @override
-  String yKnockoutLoss4(String opponent, String score) =>
-      _s(super.yKnockoutLoss4(opponent, score));
+  String yKnockoutLoss4(String opponent, String score) => _s(super.yKnockoutLoss4(opponent, score));
 
   @override
   String yLostShootout0(String opponent) => _s(super.yLostShootout0(opponent));
@@ -2423,12 +2275,10 @@ mixin _SentenceCase on AppLocalizations {
   String yWinShootout8(String opponent) => _s(super.yWinShootout8(opponent));
 
   @override
-  String yYouthTitle2(String side, String competition) =>
-      _s(super.yYouthTitle2(side, competition));
+  String yYouthTitle2(String side, String competition) => _s(super.yYouthTitle2(side, competition));
 
   @override
-  String yYouthTitle3(String side, String competition) =>
-      _s(super.yYouthTitle3(side, competition));
+  String yYouthTitle3(String side, String competition) => _s(super.yYouthTitle3(side, competition));
 
   @override
   String get youthAcademyNotInSenior => _s(super.youthAcademyNotInSenior);
@@ -2479,8 +2329,7 @@ mixin _SentenceCase on AppLocalizations {
   String get youthPromoteAction => _s(super.youthPromoteAction);
 
   @override
-  String youthPromoteConfirm(String name) =>
-      _s(super.youthPromoteConfirm(name));
+  String youthPromoteConfirm(String name) => _s(super.youthPromoteConfirm(name));
 
   @override
   String get youthPromoteDone => _s(super.youthPromoteDone);
@@ -2503,5 +2352,6 @@ mixin _SentenceCase on AppLocalizations {
   @override
   String get youthWatchSenior => _s(super.youthWatchSenior);
 
-  String _s(String s) => s.sentenceIn(localeName).forMouse(localeName);
+  String _s(String s) =>
+      s.sentenceIn(localeName).forMouse(localeName);
 }

@@ -16966,6 +16966,36 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other влучає у штангу, а $player добиває! ГОЛ!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other влучає у поперечину, а $player добиває! ГОЛ!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Штанга, м\'яч відскакує, і $player добиває! ГОЛ!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'Поперечина, м\'яч відскакує, і $player добиває! ГОЛ!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'ГОЛ! $player обігрує захисника і сам завершує атаку!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Який сольний прохід! $player забиває! ГОЛ!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player б\'є, але $keeper відбиває.';
   }
@@ -25373,6 +25403,18 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Дві групи по вісім команд у чотирьох рівнях (кошики 1 і 2, 3 і 4, 5 і 6, 7 і 8): кожна команда грає з одним суперником із кожного рівня, усього чотири матчі. Перші чотири команди кожної групи виходять до чвертьфіналу; матчу за третє місце немає.';
+
+  @override
+  String get rankingOwnTeam => 'Твоя команда';
+
+  @override
+  String get rankingColWas => 'Було';
+
+  @override
+  String get rankingBiggestClimb => 'Найбільший підйом';
+
+  @override
+  String get rankingBiggestFall => 'Найбільше падіння';
 
   @override
   String get settingsFullscreenTitle => 'Повний екран';

@@ -16552,6 +16552,36 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other direğe takılıyor, $player dönen topu tamamlıyor! GOL!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other üst direğe takılıyor, $player dönen topu tamamlıyor! GOL!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Direkten dönen topu $player ağlara gönderiyor! GOL!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'Üst direkten dönen topu $player ağlara gönderiyor! GOL!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'GOL! $player rakibini geçiyor ve işi kendi bitiriyor!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Ne solo ama! $player ağları buluyor! GOL!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player vuruyor, ama $keeper kurtarıyor.';
   }
@@ -24929,6 +24959,18 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Dört seviyeli ikişer sekizli grup (torba 1 ve 2, 3 ve 4, 5 ve 6, 7 ve 8): her takım her seviyeden bir rakiple oynar, toplam dört maç. Her grubun ilk dördü çeyrek finale çıkar; üçüncülük maçı yoktur.';
+
+  @override
+  String get rankingOwnTeam => 'Takımın';
+
+  @override
+  String get rankingColWas => 'Önce';
+
+  @override
+  String get rankingBiggestClimb => 'En büyük yükseliş';
+
+  @override
+  String get rankingBiggestFall => 'En büyük düşüş';
 
   @override
   String get settingsFullscreenTitle => 'Tam ekran';

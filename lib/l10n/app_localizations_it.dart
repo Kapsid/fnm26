@@ -16724,6 +16724,36 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other colpisce il palo e $player ribadisce in rete! GOL!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other colpisce la traversa e $player ribadisce in rete! GOL!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Palo, il pallone torna a $player ed è dentro! GOL!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'Traversa, il pallone torna a $player ed è dentro! GOL!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'GOL! $player salta l\'uomo e conclude da solo!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Che azione personale di $player! GOL!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player tira, ma $keeper para.';
   }
@@ -25136,6 +25166,18 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Due gironi da otto in quattro fasce (urne 1 e 2, 3 e 4, 5 e 6, 7 e 8): ogni squadra affronta un avversario per fascia, quattro partite. Le prime quattro di ogni girone vanno ai quarti di finale; non c’è la finale per il terzo posto.';
+
+  @override
+  String get rankingOwnTeam => 'La tua squadra';
+
+  @override
+  String get rankingColWas => 'Prima';
+
+  @override
+  String get rankingBiggestClimb => 'Salita più grande';
+
+  @override
+  String get rankingBiggestFall => 'Calo più grande';
 
   @override
   String get settingsFullscreenTitle => 'Schermo intero';

@@ -16056,6 +16056,36 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other의 슛이 골대를 맞고 나오자 $player 선수가 밀어 넣습니다! 골!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other의 슛이 크로스바를 맞고 나오자 $player 선수가 밀어 넣습니다! 골!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return '골대를 맞고 나온 공을 $player 선수가 다시 밀어 넣습니다! 골!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return '크로스바를 맞고 나온 공을 $player 선수가 다시 밀어 넣습니다! 골!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return '골! $player 선수가 수비를 제치고 직접 마무리합니다!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return '$player 선수의 환상적인 단독 돌파! 골!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player의 슛, 하지만 $keeper 골키퍼가 막아냅니다.';
   }
@@ -24236,6 +24266,18 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       '8개 팀씩 두 조, 네 개의 밴드(포트 1과 2, 3과 4, 5와 6, 7과 8): 각 팀은 밴드마다 한 팀씩 상대해 모두 네 경기를 치릅니다. 각 조 상위 네 팀이 8강에 오르며, 3위 결정전은 없습니다.';
+
+  @override
+  String get rankingOwnTeam => '우리 팀';
+
+  @override
+  String get rankingColWas => '이전';
+
+  @override
+  String get rankingBiggestClimb => '최대 상승';
+
+  @override
+  String get rankingBiggestFall => '최대 하락';
 
   @override
   String get settingsFullscreenTitle => '전체 화면';

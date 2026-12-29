@@ -11,6 +11,8 @@ import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/features/shell/desktop_search.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/l10n/desktop_localizations.dart';
+import 'package:fnm/shared/desktop/steel.dart';
+import 'package:fnm/shared/widgets/silver_plate.dart';
 
 void main() {
   tearDown(() {
@@ -36,6 +38,25 @@ void main() {
     expect(AppRadii.mdAll.topLeft, isNot(Radius.zero));
     AppLook.debugDesktop = true;
     expect(AppRadii.mdAll.topLeft, Radius.zero);
+  });
+
+  test('the silver plate reads the same in the light look', () {
+    double contrast(Color a, Color b) {
+      final (x, y) = (a.computeLuminance(), b.computeLuminance());
+      return x > y ? (x + 0.05) / (y + 0.05) : (y + 0.05) / (x + 0.05);
+    }
+
+    AppLook.debugDesktop = true;
+    for (final light in [false, true]) {
+      AppLook.light = light;
+      expect(SilverPlate.gradient, Steel.sheet);
+      for (final c in SilverPlate.gradient.colors) {
+        expect(contrast(SilverPlate.ink, c), greaterThan(4.5));
+        expect(contrast(SilverPlate.softInk, c), greaterThan(4.5));
+      }
+      expect(contrast(SilverPlate.labelInk, SilverPlate.label), greaterThan(7));
+      expect(contrast(SilverPlate.wellInk, SilverPlate.label), greaterThan(7));
+    }
   });
 
   test('the look follows the computer only when told to', () {

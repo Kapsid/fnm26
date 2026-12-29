@@ -16712,6 +16712,36 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other osuu tolppaan, ja $player iskee irtopallon sisään! MAALI!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other osuu ylärimaan, ja $player iskee irtopallon sisään! MAALI!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Tolppaan, pallo palaa, ja $player iskee sen sisään! MAALI!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'Ylärimaan, pallo palaa, ja $player iskee sen sisään! MAALI!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'MAALI! $player ohittaa puolustajan ja viimeistelee itse!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Mikä soolo! $player iskee pallon verkkoon! MAALI!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player laukoo, mutta $keeper torjuu.';
   }
@@ -25100,6 +25130,18 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Kaksi kahdeksan joukkueen lohkoa neljällä tasolla (korit 1 ja 2, 3 ja 4, 5 ja 6, 7 ja 8): jokainen joukkue kohtaa yhden vastustajan kultakin tasolta, neljä ottelua. Kunkin lohkon neljä parasta etenee puolivälieriin; pronssiottelua ei pelata.';
+
+  @override
+  String get rankingOwnTeam => 'Sinun joukkueesi';
+
+  @override
+  String get rankingColWas => 'Ennen';
+
+  @override
+  String get rankingBiggestClimb => 'Suurin nousu';
+
+  @override
+  String get rankingBiggestFall => 'Suurin pudotus';
 
   @override
   String get settingsFullscreenTitle => 'Koko näyttö';

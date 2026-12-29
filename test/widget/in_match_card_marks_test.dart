@@ -81,8 +81,8 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('pitchDisc6')));
       await tester.pumpAndSettle();
       // In a match the tap opens the substitution box itself.
-      final sheet = find.byType(BottomSheet).last;
-      expect(find.byType(BottomSheet), findsOneWidget);
+      final sheet = find.byType(Dialog).last;
+      expect(find.byType(Dialog), findsOneWidget);
       expect(find.byKey(InMatchTacticsKeys.subBox), findsOneWidget);
       Finder inSheet(String name) => find.descendant(
         of: find

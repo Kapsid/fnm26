@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
@@ -41,6 +42,7 @@ import 'package:fnm/features/tournaments/youth_standings_providers.dart';
 import 'package:fnm/features/world_pack/trophy_image.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
+import 'package:fnm/shared/widgets/silver_plate.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -776,7 +778,7 @@ class TournamentsScreen extends ConsumerWidget {
 
   /// The friendly cups the manager's side hosts or plays, each as a
   /// competition like any other: its name, "friendly tournament" under it,
-  /// where its latest edition stands (green while it is on), its winner
+  /// where its latest edition stands (silver while it is on), its winner
   /// once it is over; its own page on a tap.
   static List<_Spec> _friendlyCupSpecs(
     AppLocalizations l,
@@ -913,13 +915,9 @@ class _ChampionshipTile extends StatelessWidget {
     final c = championship;
     final available = status?.available ?? false;
     final label = status?.label ?? l.tourSharedSoon;
-    // The competition being contested right now is highlighted green.
+    // The competition being contested right now is a silver plate.
     final live = status?.phase == TournamentPhase.live;
-    final accent = !available
-        ? AppColors.onSurfaceVariant
-        : live
-        ? AppColors.positive
-        : AppColors.primary;
+    final accent = !available ? AppColors.onSurfaceVariant : AppColors.primary;
     // A Nations Cup row says just that: the zone names the continent.
     final name = c.custom
         ? c.name
@@ -942,15 +940,12 @@ class _ChampionshipTile extends StatelessWidget {
           horizontal: AppSpacing.md,
           vertical: AppSpacing.sm,
         ),
-        color: live
-            ? AppColors.positive.withValues(alpha: 0.08)
-            : AppColors.surfaceContainerHigh,
+        color: AppColors.surfaceContainerHigh,
+        gradient: live ? SilverPlate.gradient : null,
         // The hub's card edge (AppCard's own), so these tiles and the hub's
         // board and funds tiles read as one set; only a live competition
-        // trades it for its green.
-        border: live
-            ? Border.all(color: AppColors.positive.withValues(alpha: 0.6))
-            : null,
+        // trades it for its silver.
+        border: live ? Border.all(color: SilverPlate.edge) : null,
         onTap: available
             ? onView
             : () => ScaffoldMessenger.of(context)
@@ -966,10 +961,17 @@ class _ChampionshipTile extends StatelessWidget {
                 final trophy = c.custom
                     ? null
                     : Trophies.keyForCompetitionName(c.name);
-                final icon = Icon(c.icon, size: 26, color: accent);
-                if (trophy == null) return Center(child: icon);
+                final icon = Icon(
+                  c.icon,
+                  size: 26,
+                  color: live ? SilverPlate.wellInk : accent,
+                );
+                if (trophy == null) {
+                  final centred = Center(child: icon);
+                  return live ? SilverPlateWell(child: centred) : centred;
+                }
                 // The trophy artwork, dimmed until this competition is live.
-                return Opacity(
+                final art = Opacity(
                   opacity: available ? 1 : 0.5,
                   child: TrophyImage(
                     trophy,
@@ -978,6 +980,7 @@ class _ChampionshipTile extends StatelessWidget {
                     errorBuilder: (_, _, _) => Center(child: icon),
                   ),
                 );
+                return live ? SilverPlateWell(child: art) : art;
               }(),
             ),
             const SizedBox(width: AppSpacing.md),
@@ -990,7 +993,10 @@ class _ChampionshipTile extends StatelessWidget {
                     name,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTypography.titleMedium.copyWith(height: 1.15),
+                    style: AppTypography.titleMedium.copyWith(
+                      height: 1.15,
+                      color: live ? SilverPlate.ink : null,
+                    ),
                   ),
                   const SizedBox(height: 3),
                   if (winnerOnly)
@@ -1031,7 +1037,9 @@ class _ChampionshipTile extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTypography.labelSmall.copyWith(
-                              color: AppColors.outline,
+                              color: live
+                                  ? SilverPlate.softInk
+                                  : AppColors.outline,
                             ),
                           ),
                         ),
@@ -1047,7 +1055,9 @@ class _ChampionshipTile extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: AppTypography.labelSmall.copyWith(
-                                color: AppColors.onSurfaceVariant,
+                                color: live
+                                    ? SilverPlate.softInk
+                                    : AppColors.onSurfaceVariant,
                               ),
                             ),
                           ),
@@ -1062,23 +1072,27 @@ class _ChampionshipTile extends StatelessWidget {
               // The status chip keeps its size: it gives way by ellipsis.
               ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 120),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 6,
-                    vertical: 3,
-                  ),
-                  decoration: BoxDecoration(
-                    color: accent.withValues(alpha: 0.14),
-                    borderRadius: AppRadii.smAll,
-                  ),
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    softWrap: false,
-                    style: AppTypography.labelSmall.copyWith(color: accent),
-                  ),
-                ),
+                child: live
+                    ? SilverPlateChip(label)
+                    : Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          color: accent.withValues(alpha: 0.14),
+                          borderRadius: AppRadii.smAll,
+                        ),
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          softWrap: false,
+                          style: AppTypography.labelSmall.copyWith(
+                            color: accent,
+                          ),
+                        ),
+                      ),
               ),
             ],
           ],

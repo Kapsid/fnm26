@@ -17050,6 +17050,36 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String pitchComPostRebound(String player, String other) {
+    return '$other trefí tyč a $player doráží do sítě! GÓL!';
+  }
+
+  @override
+  String pitchComBarRebound(String player, String other) {
+    return '$other trefí břevno a $player doráží do sítě! GÓL!';
+  }
+
+  @override
+  String pitchComPostReboundOwn(String player) {
+    return 'Tyč, míč se vrací a $player ho dorazí do sítě! GÓL!';
+  }
+
+  @override
+  String pitchComBarReboundOwn(String player) {
+    return 'Břevno, míč se vrací a $player ho dorazí do sítě! GÓL!';
+  }
+
+  @override
+  String pitchComSoloGoal1(String player) {
+    return 'GÓL! $player obešel obránce a sám zakončil!';
+  }
+
+  @override
+  String pitchComSoloGoal2(String player) {
+    return 'Parádní sólo, $player skóruje! GÓL!';
+  }
+
+  @override
   String pitchComShotSaved1(String player, String keeper) {
     return '$player střílí, ale $keeper chytá.';
   }
@@ -25451,6 +25481,18 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get tourContBandsGroupsNote =>
       'Dvě osmičlenné skupiny ve čtyřech úrovních (koše 1 a 2, 3 a 4, 5 a 6, 7 a 8): každý tým hraje s jedním soupeřem z každé úrovně, čtyři zápasy. První čtyři z každé skupiny postupují do čtvrtfinále; zápas o třetí místo se nehraje.';
+
+  @override
+  String get rankingOwnTeam => 'Váš tým';
+
+  @override
+  String get rankingColWas => 'Dříve';
+
+  @override
+  String get rankingBiggestClimb => 'Největší vzestup';
+
+  @override
+  String get rankingBiggestFall => 'Největší pád';
 
   @override
   String get settingsFullscreenTitle => 'Celá obrazovka';

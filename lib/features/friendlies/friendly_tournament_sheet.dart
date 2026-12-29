@@ -475,16 +475,18 @@ class _FriendlyTournamentSheetState
   /// The cup as chosen.
   FriendlyCupPlan get _plan => FriendlyCupPlan(_format, _size);
 
-  /// The names of the save's other cups, which this one may not take: all
-  /// but the series being confirmed, and but a finished one-off hosted
-  /// again under its own name.
-  List<String> get _otherNames => [
-    for (final s in widget.data.series)
-      if (s.id != widget.series?.id &&
-          !(widget.again != null &&
-              FriendlyTournaments.nameTaken(s.name, [widget.again!.name])))
-        s.name,
-  ];
+  /// The names of the save's other cups, which this one may not take. The
+  /// name it already goes by (the series being confirmed, or the one-off
+  /// hosted again) is always its own to keep, even when another cup of the
+  /// save shares it: a one-off hosted again leaves two of the same name.
+  List<String> get _otherNames {
+    final own = widget.series?.name ?? widget.again?.name;
+    return [
+      for (final s in widget.data.series)
+        if (own == null || !FriendlyTournaments.nameTaken(s.name, [own]))
+          s.name,
+    ];
+  }
 
   /// Whether the name written is another cup's.
   bool get _nameTaken => FriendlyTournaments.nameTaken(_name.text, _otherNames);
