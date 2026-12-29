@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
+import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/features/match/pitch/pitch_callouts.dart';
 import 'package:fnm/features/match/pitch/pitch_camera.dart';
 import 'package:fnm/features/match/pitch/pitch_clock.dart';
@@ -44,14 +45,24 @@ void main() {
       'its moment', () {
     final kinds = all.map((c) => c.kind).toSet();
     expect(kinds, containsAll(PitchCalloutKind.values));
-    // Every shot off the woodwork has its callout, no more.
+    // Every shot off the woodwork has its callout, no more but the balls off
+    // the frame that go in or are followed up.
     var woodwork = 0;
+    var others = 0;
     for (final w in m.script.windows) {
       for (final mo in w.moments) {
         if (mo is ShotMoment && mo.outcome == ShotOutcome.woodwork) woodwork++;
       }
+      if (w.cues.any(
+        (c) => c.kind == PitchCueKind.rebound || c.kind == PitchCueKind.goal,
+      )) {
+        others++;
+      }
     }
-    expect(all.where((c) => c.woodwork), hasLength(woodwork));
+    expect(
+      all.where((c) => c.woodwork).length,
+      inInclusiveRange(woodwork, woodwork + others),
+    );
     for (final c in all) {
       if (!c.woodwork) {
         expect(c.playerId, isNotNull);

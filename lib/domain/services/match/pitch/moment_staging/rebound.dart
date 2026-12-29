@@ -343,7 +343,7 @@ class _Rebound {
         if (!atFeet(scorer)) return null;
         // First time, from close range.
         p.delivered = true;
-        p.zone = tap;
+        p.zone = offBar == null ? tap : now.ball;
         return p.shot.strike(
           t,
           now,
@@ -393,17 +393,29 @@ class _Rebound {
       return null;
     }
     stage = 2;
-    final pace = p.m.zone == PitchZone.sixYard ? (own ? 4.6 : 7.0) : 7.8;
+    final six = p.m.zone == PitchZone.sixYard;
+    final pace = six ? (own ? 4.6 : 7.0) : 7.8;
+    double time(Offset2 at) => math.max(
+      math.max(now.ball.distanceTo(at) / 13, sp.distanceTo(at) / pace),
+      0.4,
+    );
+    // It comes off the frame with some pace: with the scorer still a way
+    // off, further out to meet him, never crawling to a spot by the keeper's
+    // feet until he gets there (a six-yard goal's still inside the six).
+    var to = tap;
+    for (var k = 0.1; k < 0.75; k += 0.1) {
+      if (now.ball.distanceTo(to) / time(to) >= 6) break;
+      final next = tap + (sp - tap) * k;
+      if (_goalLine - p.depthOf(next) > (six ? 5.3 : 11.5)) break;
+      to = next;
+    }
+    final air = time(to);
     return KickAction(
       toPlayerId: scorer,
-      leadTo: tap,
-      arriveAt:
-          t +
-          math.max(
-            math.max(now.ball.distanceTo(tap) / 13, sp.distanceTo(tap) / pace),
-            0.4,
-          ),
-      peak: 0.4,
+      leadTo: to,
+      arriveAt: t + air,
+      // Up off the frame, as long as it hangs.
+      peak: (1.2 * air * air).clamp(0.4, 1.6),
       fromHeight: _frameH,
     );
   }
