@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
+import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
@@ -211,10 +212,12 @@ class ProfileHeaderCard extends StatelessWidget {
     required this.meta,
     required this.stats,
     this.notes = const [],
+    this.portrait,
     super.key,
   });
 
   final String disc;
+  final Widget? portrait;
   final String name;
 
   /// The muted line under the name, laid out in one row; give its text
@@ -271,7 +274,7 @@ class ProfileHeaderCard extends StatelessWidget {
               final narrow = box.maxWidth < narrowNameFrom;
               return Row(
                 children: [
-                  ProfileDisc(disc),
+                  portrait ?? ProfileDisc(disc),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Column(

@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/routing/back_navigation.dart';
 import 'package:fnm/core/theme/app_colors.dart';
@@ -429,6 +430,7 @@ _playerSections(
   final header = ProfileHeaderCard(
     key: PlayerDetailScreen.headerKey,
     disc: '${p.overall}',
+    portrait: _protoPortrait(p),
     name: p.name,
     meta: [
       if (view.nation != null) ...[
@@ -1904,4 +1906,25 @@ class _PositionRatings extends StatelessWidget {
       ],
     );
   }
+}
+
+Widget? _protoPortrait(Player p) {
+  if (protoFaces == 0) return null;
+  return SizedBox(
+    width: 88,
+    height: 92,
+    child: Stack(
+      children: [
+        PlayerPortrait(p, size: 84, round: protoFaces == 2),
+        PositionedDirectional(
+          end: 0,
+          bottom: 0,
+          child: SizedBox.square(
+            dimension: 34,
+            child: FittedBox(child: ProfileDisc('${p.overall}')),
+          ),
+        ),
+      ],
+    ),
+  );
 }

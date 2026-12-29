@@ -6,6 +6,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
@@ -1131,7 +1132,7 @@ class _PlayerRow extends StatelessWidget {
         ),
         child: Row(
           children: [
-            SizedBox(width: 38, child: TacticalChip(p.position.label)),
+            if (protoFaces > 0) ProtoLead(p) else SizedBox(width: 38, child: TacticalChip(p.position.label)),
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Column(
@@ -1208,6 +1209,8 @@ class _PlayerRow extends StatelessWidget {
                             children: [
                               // The positions he also plays: "LW" on the
                               // chip, "(LB)" here.
+                              if (protoFaces == 2)
+                                Padding(padding: const EdgeInsetsDirectional.only(end: 6), child: Text(p.position.label, style: muted.copyWith(color: AppColors.onSurface, fontWeight: FontWeight.w800))),
                               if (SecondaryTag.textOf(p) != null)
                                 Padding(
                                   padding: const EdgeInsetsDirectional.only(
